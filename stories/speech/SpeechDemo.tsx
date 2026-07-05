@@ -1,9 +1,10 @@
+import { globalKeywords } from "@teacss/rule-helpers/constants";
 import type { CSSProperties, ReactNode } from "react";
-import { DemoCanvas } from "../_shared/DemoCanvas";
+import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
 import { demoChip, demoFrame } from "../_shared/DemoPrimitives";
-import { GeneratedRuleGuidanceSection } from "../_shared/GeneratedRuleGuidanceSection";
-import { cascadeGuidance, type GeneratedVocabTable } from "../_shared/generatedGuidance";
-import { BrowserGatedNote } from "../_shared/SupportNotes";
+import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
+import type { RuleReferenceGroup } from "../_shared/RuleTokenGallery";
+import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
 import tables from "../_vocab/tables.generated.json";
 
 const speechTable = tables.speech as GeneratedVocabTable;
@@ -14,6 +15,12 @@ const pill: CSSProperties = { ...demoChip, background: "color-mix(in oklab, curr
 const miniLabel: CSSProperties = { margin: 0, color: "color-mix(in oklab, currentColor 58%, transparent)", fontSize: 12 };
 const auralRail: CSSProperties = { ...demoFrame, display: "grid", gridTemplateColumns: "repeat(7,minmax(88px,1fr))", gap: 8, overflowX: "auto" };
 const auralCell: CSSProperties = { ...pill, minHeight: 58, display: "grid", placeItems: "center", textAlign: "center", fontSize: 12 };
+const examplesStack: CSSProperties = { display: "grid", gap: 12 };
+
+type SpeechExampleSample = {
+  key: string;
+  node: ReactNode;
+};
 
 function speechGuidance(property: string, value: string) {
   const cascade = cascadeGuidance(property, value);
@@ -32,12 +39,62 @@ function speechGuidance(property: string, value: string) {
   return `Sets ${property} to ${value}.`;
 }
 
-function GuidedSpeechSection({ property, note, children }: { property: string; note: ReactNode; children: ReactNode }) {
+function referenceRows(rows: readonly GeneratedGuidanceRow[]) {
+  return rows.map((row) => ({ className: row.className, css: row.css, guidance: row.guidance }));
+}
+
+function isGlobalKeywordValue(value: string) {
+  return (globalKeywords as readonly string[]).includes(value);
+}
+
+function isSupportedSpeechForm(value: string) {
+  return value.startsWith("$") || value.startsWith("[") || value.includes("(") || /^-?\d/.test(value);
+}
+
+function SpeechTokenReference({ property }: { property: string }) {
+  const rows = rowsForGeneratedGuidance(speechTable, property, (value) => speechGuidance(property, value));
+  const supportedRows = rows.filter((row) => isSupportedSpeechForm(row.value));
+  const globalRows = rows.filter((row) => isGlobalKeywordValue(row.value));
+  const cssKeywordRows = rows.filter((row) => !isSupportedSpeechForm(row.value) && !isGlobalKeywordValue(row.value));
+  const groups: RuleReferenceGroup[] = [
+    {
+      title: tokenReferenceTitles.cssKeywords,
+      dataValue: "css-keywords",
+      rows: referenceRows(cssKeywordRows),
+    },
+  ];
+
+  if (supportedRows.length) {
+    groups.push({
+      title: tokenReferenceTitles.supportedForms,
+      dataValue: "supported-forms",
+      rows: referenceRows(supportedRows),
+    });
+  }
+
+  groups.push({
+    title: tokenReferenceTitles.globalKeywords,
+    dataValue: "global-keywords",
+    rows: referenceRows(globalRows),
+  });
+
+  return <TokenReferenceGroups anchorPrefix={`speech-${property}`} groups={groups} />;
+}
+
+function SpeechCoreExamples({ groups }: { groups: readonly CoreExampleGroup<SpeechExampleSample>[] }) {
   return (
-    <GeneratedRuleGuidanceSection table={speechTable} property={property} note={note} guidance={(value) => speechGuidance(property, value)} anchorPrefix={`speech-${property}`}>
-      <BrowserGatedNote>Browser-gated non-visual reference: current browsers may return false for CSS.supports on CSS Speech values, so these rows keep the real TeaCSS classes inspectable and describe expected aural semantics instead of promising visible output.</BrowserGatedNote>
-      {children}
-    </GeneratedRuleGuidanceSection>
+    <CoreExampleGroups
+      groups={groups}
+      listAttribute="data-speech-example-list"
+      renderSamples={(group) => (
+        <div style={examplesStack}>
+          {group.samples.map((sample) => (
+            <div key={sample.key}>{sample.node}</div>
+          ))}
+        </div>
+      )}
+      rowAttribute="data-speech-example-row"
+    />
   );
 }
 
@@ -138,31 +195,43 @@ function SpeakSamples() {
   );
 }
 
-function SpeechDemo({ property, intro, note, children }: { property: string; intro: ReactNode; note: ReactNode; children: ReactNode }) {
+const speechReferenceNote = "CSS keywords, TeaCSS-supported forms, and global keywords for CSS Speech. Browser support is non-visual and currently uneven, so these rows keep the real TeaCSS classes inspectable without promising visible output.";
+
+function SpeechDemo({ property, intro, examplesNote, groups }: { property: string; intro: ReactNode; examplesNote: ReactNode; groups: readonly CoreExampleGroup<SpeechExampleSample>[] }) {
   return (
-    <DemoCanvas title={property} intro={intro}>
-      <GuidedSpeechSection property={property} note={note}>
-        {children}
-      </GuidedSpeechSection>
-    </DemoCanvas>
+    <DemoCanvasWithReference title={property} intro={intro} examplesNote={examplesNote} reference={<SpeechTokenReference property={property} />} referenceNote={speechReferenceNote}>
+      <SpeechCoreExamples groups={groups} />
+    </DemoCanvasWithReference>
   );
 }
 
 function BoundaryDemo({ property, subject }: { property: string; subject: string }) {
-  return (
-    <SpeechDemo property={property} intro={`${property} controls ${subject} in the CSS Speech aural box model.`} note="The aural box order is pause, cue, rest, spoken content, rest, cue, pause.">
-      <AuralBoxDiagram />
-      <BoundarySamples />
-    </SpeechDemo>
-  );
+  const groups: readonly CoreExampleGroup<SpeechExampleSample>[] = [
+    {
+      title: "Aural box order",
+      note: "The aural box order is pause, cue, rest, spoken content, rest, cue, pause.",
+      samples: [{ key: "aural-order", node: <AuralBoxDiagram /> }],
+    },
+    {
+      title: "Boundary shorthands",
+      note: "Pause, rest, and cue shorthands set the outer and inner aural boundaries around spoken content.",
+      samples: [{ key: "boundary-samples", node: <BoundarySamples /> }],
+    },
+  ];
+
+  return <SpeechDemo property={property} intro={`${property} controls ${subject} in the CSS Speech aural box model.`} examplesNote="Each row shows where aural boundary utilities sit in the speech box model and how shorthands author before/after values together." groups={groups} />;
 }
 
 function VoiceDemo({ property, subject }: { property: string; subject: string }) {
-  return (
-    <SpeechDemo property={property} intro={`${property} controls ${subject} for aural speech synthesis voice output.`} note="Voice utilities affect the synthesized voice, not the visual layout box.">
-      <VoiceSamples />
-    </SpeechDemo>
-  );
+  const groups: readonly CoreExampleGroup<SpeechExampleSample>[] = [
+    {
+      title: "Voice output",
+      note: "Voice utilities tune the synthesized voice, not the visual layout box.",
+      samples: [{ key: "voice-samples", node: <VoiceSamples /> }],
+    },
+  ];
+
+  return <SpeechDemo property={property} intro={`${property} controls ${subject} for aural speech synthesis voice output.`} examplesNote="Each example combines speech synthesis controls so the emitted classes stay inspectable even when the browser has no visible effect." groups={groups} />;
 }
 
 export function PauseDemo() {
@@ -202,19 +271,27 @@ export function CueAfterDemo() {
 }
 
 export function SpeakDemo() {
-  return (
-    <SpeechDemo property="speak" intro="speak controls whether an element is included in aural rendering." note="Use speak when the speech tree needs a different inclusion decision from the visual tree.">
-      <SpeakSamples />
-    </SpeechDemo>
-  );
+  const groups: readonly CoreExampleGroup<SpeechExampleSample>[] = [
+    {
+      title: "Aural inclusion",
+      note: "speak controls whether content participates in aural rendering independently from visual display.",
+      samples: [{ key: "speak-samples", node: <SpeakSamples /> }],
+    },
+  ];
+
+  return <SpeechDemo property="speak" intro="speak controls whether an element is included in aural rendering." examplesNote="Each example keeps the aural rendering class visible while documenting the intended speech-tree behavior." groups={groups} />;
 }
 
 export function SpeakAsDemo() {
-  return (
-    <SpeechDemo property="speak-as" intro="speak-as controls how text is pronounced during aural rendering." note="Pronunciation modes help speech synthesis spell out words, read digits, or preserve punctuation.">
-      <SpeakSamples />
-    </SpeechDemo>
-  );
+  const groups: readonly CoreExampleGroup<SpeechExampleSample>[] = [
+    {
+      title: "Pronunciation modes",
+      note: "speak-as helps speech synthesis spell out words, read digits, or preserve punctuation.",
+      samples: [{ key: "speak-as-samples", node: <SpeakSamples /> }],
+    },
+  ];
+
+  return <SpeechDemo property="speak-as" intro="speak-as controls how text is pronounced during aural rendering." examplesNote="Each example keeps the pronunciation token visible while describing the aural rendering mode." groups={groups} />;
 }
 
 export function VoiceBalanceDemo() {

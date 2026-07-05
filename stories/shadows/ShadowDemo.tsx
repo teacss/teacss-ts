@@ -1,8 +1,10 @@
+import { cssNamedColors, globalKeywords } from "@teacss/rule-helpers/constants";
 import type { CSSProperties, ReactNode } from "react";
-import { DemoCanvas, DemoSection } from "../_shared/DemoCanvas";
+import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
 import { demoSampleGrid, LabeledSample } from "../_shared/DemoPrimitives";
-import { GeneratedRuleGuidanceSection } from "../_shared/GeneratedRuleGuidanceSection";
-import { cascadeGuidance, type GeneratedVocabTable } from "../_shared/generatedGuidance";
+import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
+import type { RuleReferenceGroup } from "../_shared/RuleTokenGallery";
+import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceNaturalColumnsCss, tokenReferenceTitles } from "../_shared/StandardStorySections";
 import { BrowserGatedCssNote, BrowserGatedNote } from "../_shared/SupportNotes";
 import tables from "../_vocab/tables.generated.json";
 
@@ -13,12 +15,23 @@ const ringBox = { ...box, margin: 6 } as const;
 const wellBox = { ...box, background: "#f4f4f5" } as const;
 const textBox = { minWidth: 116, minHeight: 56, display: "grid", placeItems: "center", fontSize: 28, fontWeight: 800, color: "#0f766e" } as const;
 const shadowsTable = tables.shadows as GeneratedVocabTable;
+const hairline = "color-mix(in oklab, currentColor 13%, transparent)";
 
 type ShadowSample = {
   className: string;
   sampleClassName?: string;
   children?: ReactNode;
   style?: CSSProperties;
+};
+
+type PaletteSwatchRow = GeneratedGuidanceRow & {
+  family: string;
+  step: string;
+};
+
+type ShadowExampleSample = {
+  key: string;
+  node: ReactNode;
 };
 
 function tokenValue(className: string) {
@@ -57,6 +70,241 @@ function ShadowSamples({ samples, sampleStyle = box }: { samples: readonly Shado
         </LabeledSample>
       ))}
     </div>
+  );
+}
+
+function referenceRows(rows: readonly GeneratedGuidanceRow[]) {
+  return rows.map((row) => ({ className: row.className, css: row.css, guidance: row.guidance }));
+}
+
+function isGlobalKeywordValue(value: string) {
+  return (globalKeywords as readonly string[]).includes(value);
+}
+
+function parsePaletteSwatch(row: GeneratedGuidanceRow): PaletteSwatchRow | null {
+  const dash = row.value.lastIndexOf("-");
+  if (dash <= 0) return null;
+  const family = row.value.slice(0, dash);
+  const step = row.value.slice(dash + 1);
+  if (!/^\d+$/.test(step)) return null;
+  return { ...row, family, step };
+}
+
+function paletteGroups(rows: readonly GeneratedGuidanceRow[]) {
+  const groups = new Map<string, PaletteSwatchRow[]>();
+  const special: GeneratedGuidanceRow[] = [];
+
+  for (const row of rows) {
+    const swatchRow = parsePaletteSwatch(row);
+    if (!swatchRow) {
+      special.push(row);
+      continue;
+    }
+
+    const groupRows = groups.get(swatchRow.family);
+    if (groupRows) groupRows.push(swatchRow);
+    else groups.set(swatchRow.family, [swatchRow]);
+  }
+
+  return {
+    palettes: Array.from(groups, ([family, rows]) => ({ family, rows })),
+    special,
+  };
+}
+
+function withAdditionalRows(rows: readonly GeneratedGuidanceRow[], additionalRows: readonly GeneratedGuidanceRow[]) {
+  const seen = new Set(rows.map((row) => row.className));
+  return [
+    ...rows,
+    ...additionalRows.filter((row) => {
+      if (seen.has(row.className)) return false;
+      seen.add(row.className);
+      return true;
+    }),
+  ];
+}
+
+const paletteRamp: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 3, alignItems: "center" };
+const paletteRampSwatch: CSSProperties = { width: 11, height: 11, borderRadius: 2, outline: `1px solid ${hairline}`, outlineOffset: -1 };
+
+function shadowColorVar(property: string) {
+  if (property === "box-shadow-color") return "";
+  return `--T-${property}`;
+}
+
+function shadowColorCss(property: string, cssValue: string) {
+  const colorVar = shadowColorVar(property);
+  return colorVar ? `${colorVar}:${cssValue};` : `${property}:${cssValue};`;
+}
+
+function shadowColorValue(row: GeneratedGuidanceRow, property: string) {
+  const colorVar = shadowColorVar(property);
+  if (colorVar) return row.css?.match(new RegExp(`${colorVar}:([^;]+);`))?.[1]?.trim();
+  return row.css?.match(new RegExp(`${property}:([^;]+);`))?.[1]?.trim();
+}
+
+function ShadowColorRampPreview({ rows, property }: { rows: readonly PaletteSwatchRow[]; property: string }) {
+  return (
+    <div style={paletteRamp}>
+      {rows.map((row) => (
+        <span key={row.className} style={{ ...paletteRampSwatch, backgroundColor: shadowColorValue(row, property) }} data-step={row.step} />
+      ))}
+    </div>
+  );
+}
+
+function shadowColorInputRow(property: string, value: string, cssValue: string, guidance: ReactNode): GeneratedGuidanceRow {
+  return {
+    className: `${property}:${value}`,
+    css: shadowColorCss(property, cssValue),
+    guidance,
+    value,
+  };
+}
+
+function isSupportedShadowColorValue(value: string) {
+  return value.startsWith("$") || value.startsWith("[") || value.includes("/");
+}
+
+function ShadowColorTokenReference({ property, rows }: { property: string; rows: readonly GeneratedGuidanceRow[] }) {
+  const target = shadowColorTarget(property);
+  const grouped = paletteGroups(rows);
+  const generatedSupportedRows = grouped.special.filter((row) => isSupportedShadowColorValue(row.value));
+  const specialColorRows = grouped.special.filter((row) => !isSupportedShadowColorValue(row.value));
+  const cssKeywordRows: GeneratedGuidanceRow[] = [
+    ...specialColorRows,
+    ...Array.from(cssNamedColors)
+      .filter((value) => !specialColorRows.some((row) => row.value === value))
+      .map((value) => shadowColorInputRow(property, value, value, `Passes the CSS ${value} color keyword through as the ${target}.`)),
+  ];
+  const supportedRows: GeneratedGuidanceRow[] = withAdditionalRows(generatedSupportedRows, [
+    shadowColorInputRow(property, "[#abc]", "#abc", `Uses a bracketed arbitrary color for the ${target}.`),
+    shadowColorInputRow(property, "$value", "var(--value)", `Reads the ${target} from a value-side CSS variable.`),
+    shadowColorInputRow(property, "$value|black", "var(--value, black)", `Reads a CSS variable and falls back to black for the ${target}.`),
+    shadowColorInputRow(property, "red-500/50", "color-mix(in oklab, var(--color-red-500) 50%, transparent)", `Applies TeaCSS opacity syntax to a palette color for the ${target}.`),
+    shadowColorInputRow(property, "current/50", "color-mix(in oklab, currentColor 50%, transparent)", `Applies TeaCSS opacity syntax to currentColor for the ${target}.`),
+    shadowColorInputRow(property, "$value/50", "color-mix(in oklab, var(--value) 50%, transparent)", `Applies TeaCSS opacity syntax to a CSS variable color for the ${target}.`),
+    shadowColorInputRow(property, "[#abc]/30", "color-mix(in oklab, #abc 30%, transparent)", `Applies TeaCSS opacity syntax to a bracketed arbitrary color for the ${target}.`),
+  ]);
+  const globalKeywordRows: GeneratedGuidanceRow[] = globalKeywords.map((value) => shadowColorInputRow(property, value, value, cascadeGuidance(property, value)));
+  const scopeAttribute = `data-${property.replaceAll("-", "")}-token-reference` as `data-${string}`;
+  const groups: RuleReferenceGroup[] = [
+    ...grouped.palettes.map((group) => ({
+      title: group.family,
+      dataValue: group.family,
+      hideTitle: true,
+      preview: <ShadowColorRampPreview rows={group.rows} property={property} />,
+      tokenColumns: 6,
+      rows: referenceRows(group.rows),
+    })),
+    {
+      title: tokenReferenceTitles.cssColorKeywords,
+      dataValue: "css-color-keywords",
+      rows: referenceRows(cssKeywordRows),
+    },
+    {
+      title: tokenReferenceTitles.supportedForms,
+      dataValue: "supported-forms",
+      rows: referenceRows(supportedRows),
+    },
+    {
+      title: tokenReferenceTitles.globalKeywords,
+      dataValue: "global-keywords",
+      rows: referenceRows(globalKeywordRows),
+    },
+  ];
+
+  return <TokenReferenceGroups anchorPrefix={property} css={tokenReferenceNaturalColumnsCss(scopeAttribute, 6)} groupDataAttribute="data-family" groups={groups} scopeAttribute={scopeAttribute} title={tokenReferenceTitles.themeTokens} />;
+}
+
+function isThemeShadowRow(row: GeneratedGuidanceRow) {
+  return /^[1-9]x$/.test(row.value) && /var\(--(?:inset-)?shadow-|var\(--text-shadow-/.test(row.css ?? "");
+}
+
+function isSupportedShadowValue(row: GeneratedGuidanceRow) {
+  if (row.className === "ring" || row.className === "inset-ring") return true;
+  if (row.value === "px") return true;
+  if (row.value.startsWith("$") || row.value.startsWith("[")) return true;
+  if (/^-?\d/.test(row.value) && !/^\d+x$/.test(row.value)) return true;
+  return false;
+}
+
+function ShadowTokenReference({ property }: { property: string }) {
+  const rows = rowsForGeneratedGuidance(shadowsTable, property, (value, className) => shadowGuidance(property, value, className));
+  if (shadowColorTarget(property)) return <ShadowColorTokenReference property={property} rows={rows} />;
+
+  const themeRows = rows.filter((row) => isThemeShadowRow(row));
+  const supportedRows = rows.filter((row) => isSupportedShadowValue(row));
+  const globalRows = rows.filter((row) => isGlobalKeywordValue(row.value));
+  const cssKeywordRows = rows.filter((row) => !isThemeShadowRow(row) && !isSupportedShadowValue(row) && !isGlobalKeywordValue(row.value));
+  const groups: RuleReferenceGroup[] = [];
+
+  if (themeRows.length) {
+    groups.push({
+      title: tokenReferenceTitles.themeTokens,
+      dataValue: "theme-tokens",
+      rows: referenceRows(themeRows),
+    });
+  }
+
+  if (cssKeywordRows.length) {
+    groups.push({
+      title: tokenReferenceTitles.cssKeywords,
+      dataValue: "css-keywords",
+      rows: referenceRows(cssKeywordRows),
+    });
+  }
+
+  if (supportedRows.length) {
+    groups.push({
+      title: tokenReferenceTitles.supportedForms,
+      dataValue: "supported-forms",
+      rows: referenceRows(supportedRows),
+    });
+  }
+
+  if (globalRows.length) {
+    groups.push({
+      title: tokenReferenceTitles.globalKeywords,
+      dataValue: "global-keywords",
+      rows: referenceRows(globalRows),
+    });
+  }
+
+  return <TokenReferenceGroups anchorPrefix={property} groups={groups} />;
+}
+
+function shadowSamplesNode(key: string, samples: readonly ShadowSample[], sampleStyle?: CSSProperties): ShadowExampleSample {
+  return {
+    key,
+    node: <ShadowSamples samples={samples} sampleStyle={sampleStyle} />,
+  };
+}
+
+function ShadowExamplesSection({ groups }: { groups: readonly CoreExampleGroup<ShadowExampleSample>[] }) {
+  return (
+    <CoreExampleGroups
+      groups={groups}
+      listAttribute="data-shadows-example-list"
+      renderSamples={(group) => (
+        <div style={{ display: "grid", gap: 12 }}>
+          {group.samples.map((sample) => (
+            <div key={sample.key}>{sample.node}</div>
+          ))}
+        </div>
+      )}
+      rowAttribute="data-shadows-example-row"
+    />
+  );
+}
+
+function ShadowDemoCanvas({ title, intro, examplesNote, groups }: { title: string; intro: ReactNode; examplesNote: ReactNode; groups: readonly CoreExampleGroup<ShadowExampleSample>[] }) {
+  const referenceNote = shadowColorTarget(title) ? `Theme color tokens, CSS color keywords, TeaCSS-supported color forms, and global keywords for ${title}.` : `Theme tokens when available, CSS keywords, TeaCSS-supported forms, and global keywords for ${title}.`;
+
+  return (
+    <DemoCanvasWithReference title={title} intro={intro} examplesNote={examplesNote} reference={<ShadowTokenReference property={title} />} referenceNote={referenceNote}>
+      <ShadowExamplesSection groups={groups} />
+    </DemoCanvasWithReference>
   );
 }
 
@@ -126,14 +374,6 @@ function shadowGuidance(property: string, value: string, className: string) {
     return `Creates a ${value}px gap between the box and the ring.`;
   }
   return `Sets ${property} to ${value}.`;
-}
-
-function GuidedShadowSection({ property, label, note, children }: { property: string; label: string; note: ReactNode; children: ReactNode }) {
-  return (
-    <GeneratedRuleGuidanceSection table={shadowsTable} property={property} label={label} note={note} guidance={(value, className) => shadowGuidance(property, value, className)} anchorPrefix={`shadows-${property}`}>
-      {children}
-    </GeneratedRuleGuidanceSection>
-  );
 }
 
 function ShadowColorProofNote({ token }: { token: string }) {
@@ -239,272 +479,327 @@ const ringOffsetSamples = [
 // illustrating representative values along the scale.
 
 export function BoxShadowDemo() {
-  return (
-    <DemoCanvas title="box-shadow" intro="Box shadows draw outside the box. The generated scale runs from none through 1x-6x, and larger steps make the element read as more elevated. Shadow layers compose, so a box-shadow can stack with a ring or inset shadow.">
-      <GuidedShadowSection property="box-shadow" label="box-shadow:" note="Every generated elevation token is shown as a real box so the scale can be compared at a glance.">
-        <ShadowSamples samples={boxShadowSamples} />
-      </GuidedShadowSection>
+  const groups: readonly CoreExampleGroup<ShadowExampleSample>[] = [
+    {
+      title: "box-shadow:",
+      note: "Every generated elevation token is shown as a real box so the scale can be compared at a glance.",
+      samples: [shadowSamplesNode("box-shadow-scale", boxShadowSamples)],
+    },
+    {
+      title: "shadow color composition",
+      note: "A colored shadow uses shadow-color to tint the themed box-shadow layer.",
+      samples: [shadowSamplesNode("box-shadow-color-composition", [{ className: "box-shadow:4x shadow-color:teal-700", children: "tinted" }])],
+    },
+  ];
 
-      <DemoSection label="box-shadow:4x shadow-color:teal-700" note="A colored shadow — shadow-color tints the themed layer.">
-        <div className="box-shadow:4x shadow-color:teal-700" style={box}>
-          tinted
-        </div>
-      </DemoSection>
-    </DemoCanvas>
+  return (
+    <ShadowDemoCanvas
+      title="box-shadow"
+      intro="Box shadows draw outside the box. The generated scale runs from none through 1x-6x, and larger steps make the element read as more elevated. Shadow layers compose, so a box-shadow can stack with a ring or inset shadow."
+      examplesNote="Each row shows the generated elevation scale or a composed color-shadow example."
+      groups={groups}
+    />
   );
 }
 
 export function BoxShadowColorDemo() {
+  const groups: readonly CoreExampleGroup<ShadowExampleSample>[] = [
+    {
+      title: "box-shadow-color:",
+      note: "Use this longhand when you are teaching or composing CSS Borders 4 shadow parts directly. Comma lists line up with the other box-shadow longhands.",
+      samples: [{ key: "support", node: <BrowserGatedCssNote property="box-shadow-color" value="red" effect="a guaranteed live CSS box-shadow longhand rendering" /> }, shadowSamplesNode("box-shadow-color-samples", boxShadowColorSamples)],
+    },
+  ];
+
   return (
-    <DemoCanvas title="box-shadow-color" intro="box-shadow-color is the real CSS longhand for the color list inside box-shadow. It is separate from TeaCSS shadow-color, which only tints the generated theme shadow layer.">
-      <GuidedShadowSection property="box-shadow-color" label="box-shadow-color:" note="Use this longhand when you are teaching or composing CSS Borders 4 shadow parts directly. Comma lists line up with the other box-shadow longhands.">
-        <BrowserGatedCssNote property="box-shadow-color" value="red" effect="a guaranteed live CSS box-shadow longhand rendering" />
-        <ShadowSamples samples={boxShadowColorSamples} />
-      </GuidedShadowSection>
-    </DemoCanvas>
+    <ShadowDemoCanvas
+      title="box-shadow-color"
+      intro="box-shadow-color is the real CSS longhand for the color list inside box-shadow. It is separate from TeaCSS shadow-color, which only tints the generated theme shadow layer."
+      examplesNote="Examples show color tokens, CSS color lists, and browser-gated box-shadow longhand behavior."
+      groups={groups}
+    />
   );
 }
 
 export function BoxShadowOffsetDemo() {
+  const groups: readonly CoreExampleGroup<ShadowExampleSample>[] = [
+    {
+      title: "box-shadow-offset:",
+      note: "The offset longhand accepts none, one length, two lengths, or a comma-separated list of those layer entries.",
+      samples: [{ key: "support", node: <BrowserGatedCssNote property="box-shadow-offset" value="8px 8px" effect="a guaranteed live CSS box-shadow longhand rendering" /> }, shadowSamplesNode("box-shadow-offset-samples", boxShadowOffsetSamples)],
+    },
+  ];
+
   return (
-    <DemoCanvas title="box-shadow-offset" intro="box-shadow-offset sets the horizontal and vertical distance for each CSS box-shadow layer. A single length applies to both axes; bracket values can express separate axes or comma-separated layers.">
-      <GuidedShadowSection property="box-shadow-offset" label="box-shadow-offset:" note="The offset longhand accepts none, one length, two lengths, or a comma-separated list of those layer entries.">
-        <BrowserGatedCssNote property="box-shadow-offset" value="8px 8px" effect="a guaranteed live CSS box-shadow longhand rendering" />
-        <ShadowSamples samples={boxShadowOffsetSamples} />
-      </GuidedShadowSection>
-    </DemoCanvas>
+    <ShadowDemoCanvas
+      title="box-shadow-offset"
+      intro="box-shadow-offset sets the horizontal and vertical distance for each CSS box-shadow layer. A single length applies to both axes; bracket values can express separate axes or comma-separated layers."
+      examplesNote="Examples compare no offset, positive and negative offsets, and bracketed two-axis values."
+      groups={groups}
+    />
   );
 }
 
 export function BoxShadowBlurDemo() {
-  return (
-    <DemoCanvas title="box-shadow-blur" intro="box-shadow-blur sets the blur radius for each CSS box-shadow layer. Zero stays sharp, and larger non-negative values soften the edge.">
-      <GuidedShadowSection property="box-shadow-blur" label="box-shadow-blur:" note="Bare numbers become px. Negative bare values are rejected because CSS Borders 4 marks negative blur radii invalid.">
-        <BrowserGatedCssNote property="box-shadow-blur" value="12px" effect="a guaranteed live CSS box-shadow longhand rendering" />
-        <ShadowSamples samples={boxShadowBlurSamples} />
-      </GuidedShadowSection>
-    </DemoCanvas>
-  );
+  const groups: readonly CoreExampleGroup<ShadowExampleSample>[] = [
+    {
+      title: "box-shadow-blur:",
+      note: "Bare numbers become px. Negative bare values are rejected because CSS Borders 4 marks negative blur radii invalid.",
+      samples: [{ key: "support", node: <BrowserGatedCssNote property="box-shadow-blur" value="12px" effect="a guaranteed live CSS box-shadow longhand rendering" /> }, shadowSamplesNode("box-shadow-blur-samples", boxShadowBlurSamples)],
+    },
+  ];
+
+  return <ShadowDemoCanvas title="box-shadow-blur" intro="box-shadow-blur sets the blur radius for each CSS box-shadow layer. Zero stays sharp, and larger non-negative values soften the edge." examplesNote="Examples compare sharp, soft, and layered blur-radius values." groups={groups} />;
 }
 
 export function BoxShadowSpreadDemo() {
-  return (
-    <DemoCanvas title="box-shadow-spread" intro="box-shadow-spread grows or shrinks the shadow shape before blur is applied. Positive values expand the shadow; negative values contract it.">
-      <GuidedShadowSection property="box-shadow-spread" label="box-shadow-spread:" note="Spread can be negative, and comma-list arbitrary values let layered shadows use different spread distances.">
-        <BrowserGatedCssNote property="box-shadow-spread" value="2px" effect="a guaranteed live CSS box-shadow longhand rendering" />
-        <ShadowSamples samples={boxShadowSpreadSamples} />
-      </GuidedShadowSection>
-    </DemoCanvas>
-  );
+  const groups: readonly CoreExampleGroup<ShadowExampleSample>[] = [
+    {
+      title: "box-shadow-spread:",
+      note: "Spread can be negative, and comma-list arbitrary values let layered shadows use different spread distances.",
+      samples: [{ key: "support", node: <BrowserGatedCssNote property="box-shadow-spread" value="2px" effect="a guaranteed live CSS box-shadow longhand rendering" /> }, shadowSamplesNode("box-shadow-spread-samples", boxShadowSpreadSamples)],
+    },
+  ];
+
+  return <ShadowDemoCanvas title="box-shadow-spread" intro="box-shadow-spread grows or shrinks the shadow shape before blur is applied. Positive values expand the shadow; negative values contract it." examplesNote="Examples compare zero, positive, negative, and layered spread values." groups={groups} />;
 }
 
 export function BoxShadowPositionDemo() {
-  return (
-    <DemoCanvas title="box-shadow-position" intro="box-shadow-position chooses whether each CSS box-shadow layer is outside the box or inset inside it. The W3C keywords are outset and inset.">
-      <GuidedShadowSection property="box-shadow-position" label="box-shadow-position:" note="Use comma lists when one shadow stack mixes outer and inner layers.">
-        <BrowserGatedCssNote property="box-shadow-position" value="inset" effect="a guaranteed live CSS box-shadow longhand rendering" />
-        <ShadowSamples samples={boxShadowPositionSamples} sampleStyle={wellBox} />
-      </GuidedShadowSection>
-    </DemoCanvas>
-  );
+  const groups: readonly CoreExampleGroup<ShadowExampleSample>[] = [
+    {
+      title: "box-shadow-position:",
+      note: "Use comma lists when one shadow stack mixes outer and inner layers.",
+      samples: [{ key: "support", node: <BrowserGatedCssNote property="box-shadow-position" value="inset" effect="a guaranteed live CSS box-shadow longhand rendering" /> }, shadowSamplesNode("box-shadow-position-samples", boxShadowPositionSamples, wellBox)],
+    },
+  ];
+
+  return <ShadowDemoCanvas title="box-shadow-position" intro="box-shadow-position chooses whether each CSS box-shadow layer is outside the box or inset inside it. The W3C keywords are outset and inset." examplesNote="Examples compare outer, inner, and mixed-position shadow layers." groups={groups} />;
 }
 
 export function InsetShadowDemo() {
+  const groups: readonly CoreExampleGroup<ShadowExampleSample>[] = [
+    {
+      title: "inset-shadow:",
+      note: "The full generated inset scale is shown here, including none for clearing the inset layer.",
+      samples: [shadowSamplesNode("inset-shadow-samples", insetShadowSamples, wellBox)],
+    },
+  ];
+
   return (
-    <DemoCanvas title="inset-shadow" intro="Inset shadows are cast inside the box edge. They carve a recessed well and can compose with the outer box-shadow layer on the same element.">
-      <GuidedShadowSection property="inset-shadow" label="inset-shadow:" note="The full generated inset scale is shown here, including none for clearing the inset layer.">
-        <ShadowSamples samples={insetShadowSamples} sampleStyle={wellBox} />
-      </GuidedShadowSection>
-    </DemoCanvas>
+    <ShadowDemoCanvas title="inset-shadow" intro="Inset shadows are cast inside the box edge. They carve a recessed well and can compose with the outer box-shadow layer on the same element." examplesNote="Examples show the generated inset-shadow scale from none through the strongest inset step." groups={groups} />
   );
 }
 
 export function TextShadowDemo() {
-  return (
-    <DemoCanvas title="text-shadow" intro="Text shadow applies to text glyphs, not the element's rectangle. The generated scale runs from none through 1x-5x.">
-      <GuidedShadowSection property="text-shadow" label="text-shadow:" note="Each token is shown on the same word weight so the glyph shadow strength is easy to compare.">
-        <ShadowSamples samples={textShadowSamples} sampleStyle={textBox} />
-      </GuidedShadowSection>
-    </DemoCanvas>
-  );
+  const groups: readonly CoreExampleGroup<ShadowExampleSample>[] = [
+    {
+      title: "text-shadow:",
+      note: "Each token is shown on the same word weight so the glyph shadow strength is easy to compare.",
+      samples: [shadowSamplesNode("text-shadow-samples", textShadowSamples, textBox)],
+    },
+  ];
+
+  return <ShadowDemoCanvas title="text-shadow" intro="Text shadow applies to text glyphs, not the element's rectangle. The generated scale runs from none through 1x-5x." examplesNote="Examples compare the text-shadow scale on the same glyph style." groups={groups} />;
 }
 
 export function RingDemo() {
-  return (
-    <DemoCanvas title="ring" intro="Bare ring draws the default 1px outside ring. It is a fast visible focus-ring primitive that composes with ring-color, ring-width, and ring-offset.">
-      <GuidedShadowSection property="ring" label="ring" note="The bare token writes the default outside ring width; the examples show it alone and combined with the rest of the ring family.">
-        <DemoSection label="ring" note="Default 1px outside ring using the current ring color.">
-          <div className="ring" style={ringBox}>
-            ring
-          </div>
-        </DemoSection>
+  const groups: readonly CoreExampleGroup<ShadowExampleSample>[] = [
+    {
+      title: "ring",
+      note: "The bare token writes the default outside ring width; the examples show it alone and combined with the rest of the ring family.",
+      samples: [
+        shadowSamplesNode(
+          "ring-samples",
+          [
+            { className: "ring", children: "ring" },
+            { className: "ring ring-color:teal-500", children: "color" },
+            { className: "ring ring-color:teal-500 ring-offset:2 ring-offset-color:white", children: "offset", style: { margin: 14 } },
+          ],
+          ringBox,
+        ),
+      ],
+    },
+  ];
 
-        <DemoSection label="ring ring-color:teal-500" note="Color the outside ring without changing its default width.">
-          <div className="ring ring-color:teal-500" style={ringBox}>
-            color
-          </div>
-        </DemoSection>
-
-        <DemoSection label="ring ring-color:teal-500 ring-offset:2 ring-offset-color:white" note="Offset creates a visible gap between the element and the outside ring.">
-          <div className="ring ring-color:teal-500 ring-offset:2 ring-offset-color:white" style={{ ...ringBox, margin: 14 }}>
-            offset
-          </div>
-        </DemoSection>
-      </GuidedShadowSection>
-    </DemoCanvas>
-  );
+  return <ShadowDemoCanvas title="ring" intro="Bare ring draws the default 1px outside ring. It is a fast visible focus-ring primitive that composes with ring-color, ring-width, and ring-offset." examplesNote="Examples show the bare ring alone and composed with color and offset tokens." groups={groups} />;
 }
 
 export function RingWidthDemo() {
+  const groups: readonly CoreExampleGroup<ShadowExampleSample>[] = [
+    {
+      title: "ring / ring-width:",
+      note: "Bare ring applies the default 1px outside ring. The samples pair each width with ring-color so the outside ring remains visible, including the zero-width reset.",
+      samples: [shadowSamplesNode("ring-width-samples", ringWidthSamples, ringBox)],
+    },
+  ];
+
   return (
-    <DemoCanvas title="ring-width" intro="A ring is drawn outside the box through the box-shadow stack. Bare ring is the 1px default, while ring-width: sets an explicit width.">
-      <GuidedShadowSection property="ring-width" label="ring / ring-width:" note="Bare ring applies the default 1px outside ring. The samples pair each width with ring-color so the outside ring remains visible, including the zero-width reset.">
-        <ShadowSamples samples={ringWidthSamples} sampleStyle={ringBox} />
-      </GuidedShadowSection>
-    </DemoCanvas>
+    <ShadowDemoCanvas title="ring-width" intro="A ring is drawn outside the box through the box-shadow stack. Bare ring is the 1px default, while ring-width: sets an explicit width." examplesNote="Examples compare the outside ring width scale, including the bare 1px form and the zero-width reset." groups={groups} />
   );
 }
 
 export function InsetRingWidthDemo() {
+  const groups: readonly CoreExampleGroup<ShadowExampleSample>[] = [
+    {
+      title: "inset-ring / inset-ring-width:",
+      note: "The samples pair each width with inset-ring-color so the inside ring remains visible.",
+      samples: [shadowSamplesNode("inset-ring-width-samples", insetRingWidthSamples, box)],
+    },
+  ];
+
   return (
-    <DemoCanvas title="inset-ring-width" intro="Inset ring is drawn inside the box edge. Bare inset-ring is the 1px default, while inset-ring-width: sets an explicit inner width.">
-      <GuidedShadowSection property="inset-ring-width" label="inset-ring / inset-ring-width:" note="The samples pair each width with inset-ring-color so the inside ring remains visible.">
-        <ShadowSamples samples={insetRingWidthSamples} sampleStyle={box} />
-      </GuidedShadowSection>
-    </DemoCanvas>
+    <ShadowDemoCanvas title="inset-ring-width" intro="Inset ring is drawn inside the box edge. Bare inset-ring is the 1px default, while inset-ring-width: sets an explicit inner width." examplesNote="Examples compare the inside ring width scale, including the bare 1px form and the zero-width reset." groups={groups} />
   );
 }
 
 export function InsetRingDemo() {
-  return (
-    <DemoCanvas title="inset-ring" intro="Bare inset-ring draws the default 1px ring inside the box edge. It is useful when an outside ring would collide with nearby layout.">
-      <GuidedShadowSection property="inset-ring" label="inset-ring" note="The bare token writes the default inside ring width; pair it with inset-ring-color for explicit color.">
-        <DemoSection label="inset-ring" note="Default 1px inside ring.">
-          <div className="inset-ring" style={box}>
-            inset
-          </div>
-        </DemoSection>
+  const groups: readonly CoreExampleGroup<ShadowExampleSample>[] = [
+    {
+      title: "inset-ring",
+      note: "The bare token writes the default inside ring width; pair it with inset-ring-color for explicit color.",
+      samples: [
+        shadowSamplesNode("inset-ring-samples", [
+          { className: "inset-ring", children: "inset" },
+          { className: "inset-ring inset-ring-color:pink-500", children: "color" },
+          { className: "inset-ring inset-ring-width:4 inset-ring-color:pink-500", children: "width" },
+        ]),
+      ],
+    },
+  ];
 
-        <DemoSection label="inset-ring inset-ring-color:pink-500" note="Color the inner ring while keeping the default width.">
-          <div className="inset-ring inset-ring-color:pink-500" style={box}>
-            color
-          </div>
-        </DemoSection>
-
-        <DemoSection label="inset-ring inset-ring-width:4 inset-ring-color:pink-500" note="Use inset-ring-width when the inner ring should be stronger than the bare default.">
-          <div className="inset-ring inset-ring-width:4 inset-ring-color:pink-500" style={box}>
-            width
-          </div>
-        </DemoSection>
-      </GuidedShadowSection>
-    </DemoCanvas>
-  );
+  return <ShadowDemoCanvas title="inset-ring" intro="Bare inset-ring draws the default 1px ring inside the box edge. It is useful when an outside ring would collide with nearby layout." examplesNote="Examples show the bare inset ring alone and composed with color and explicit width tokens." groups={groups} />;
 }
 
 export function RingOffsetDemo() {
-  return (
-    <DemoCanvas title="ring-offset" intro="Ring offset creates a gap between the box and the ring. The gap is filled by ring-offset-color, while the ring itself keeps its own ring-color.">
-      <GuidedShadowSection property="ring-offset" label="ring-offset:" note="Each sample keeps the same ring width and color so only the offset gap changes across the generated scale.">
-        <ShadowSamples samples={ringOffsetSamples} sampleStyle={{ ...ringBox, margin: 14 }} />
-      </GuidedShadowSection>
-    </DemoCanvas>
-  );
+  const groups: readonly CoreExampleGroup<ShadowExampleSample>[] = [
+    {
+      title: "ring-offset:",
+      note: "Each sample keeps the same ring width and color so only the offset gap changes across the generated scale.",
+      samples: [shadowSamplesNode("ring-offset-samples", ringOffsetSamples, { ...ringBox, margin: 14 })],
+    },
+  ];
+
+  return <ShadowDemoCanvas title="ring-offset" intro="Ring offset creates a gap between the box and the ring. The gap is filled by ring-offset-color, while the ring itself keeps its own ring-color." examplesNote="Examples compare ring offset gap widths while keeping ring width and color constant." groups={groups} />;
 }
 
 export function RingColorDemo() {
-  return (
-    <DemoCanvas title="ring-color" intro="ring-color tints the ring layer — and shadow layers compose, so a drop shadow and a colored ring can render at once.">
-      <GuidedShadowSection property="ring-color" label="ring-color:" note="Use ring-color to tint the outside ring independently from the box fill and shadow layers.">
-        <ShadowSamples
-          samples={[
+  const groups: readonly CoreExampleGroup<ShadowExampleSample>[] = [
+    {
+      title: "ring-color:",
+      note: "Use ring-color to tint the outside ring independently from the box fill and shadow layers.",
+      samples: [
+        shadowSamplesNode(
+          "ring-color-samples",
+          [
             { className: "ring-color:teal-500", sampleClassName: "ring-width:2 ring-color:teal-500", children: "teal" },
             { className: "ring-color:sky-500", sampleClassName: "ring-width:2 ring-color:sky-500", children: "sky" },
             { className: "box-shadow:4x", sampleClassName: "box-shadow:4x ring-width:2 ring-color:teal-500", children: "shadow + ring", style: { margin: 10 } },
-          ]}
-          sampleStyle={ringBox}
-        />
-      </GuidedShadowSection>
-    </DemoCanvas>
-  );
+          ],
+          ringBox,
+        ),
+      ],
+    },
+  ];
+
+  return <ShadowDemoCanvas title="ring-color" intro="ring-color tints the ring layer — and shadow layers compose, so a drop shadow and a colored ring can render at once." examplesNote="Examples show outside ring colors and composition with a box-shadow layer." groups={groups} />;
 }
 
 export function ShadowColorDemo() {
-  return (
-    <DemoCanvas title="shadow-color" intro="shadow-color recolors the themed box-shadow layer.">
-      <GuidedShadowSection property="shadow-color" label="shadow-color:" note="Use shadow-color with a box-shadow scale token; the color changes the shadow layer, not the box fill.">
-        <ShadowColorProofNote token="shadow-color:*" />
-        <ShadowSamples
-          samples={[
-            { className: "shadow-color:teal-700", sampleClassName: "box-shadow:4x shadow-color:teal-700", children: "teal" },
-            { className: "shadow-color:sky-600", sampleClassName: "box-shadow:4x shadow-color:sky-600", children: "sky" },
-          ]}
-        />
-      </GuidedShadowSection>
-    </DemoCanvas>
-  );
+  const groups: readonly CoreExampleGroup<ShadowExampleSample>[] = [
+    {
+      title: "shadow-color:",
+      note: "Use shadow-color with a box-shadow scale token; the color changes the shadow layer, not the box fill.",
+      samples: [
+        { key: "proof", node: <ShadowColorProofNote token="shadow-color:*" /> },
+        shadowSamplesNode("shadow-color-samples", [
+          { className: "shadow-color:teal-700", sampleClassName: "box-shadow:4x shadow-color:teal-700", children: "teal" },
+          { className: "shadow-color:sky-600", sampleClassName: "box-shadow:4x shadow-color:sky-600", children: "sky" },
+        ]),
+      ],
+    },
+  ];
+
+  return <ShadowDemoCanvas title="shadow-color" intro="shadow-color recolors the themed box-shadow layer." examplesNote="Examples show theme shadow color tokens applied to a generated box-shadow layer." groups={groups} />;
 }
 
 export function InsetShadowColorDemo() {
-  return (
-    <DemoCanvas title="inset-shadow-color" intro="inset-shadow-color recolors the inward-cast inset shadow layer.">
-      <GuidedShadowSection property="inset-shadow-color" label="inset-shadow-color:" note="Use inset-shadow-color with an inset-shadow scale token; the color is cast inward from the edge.">
-        <ShadowColorProofNote token="inset-shadow-color:*" />
-        <ShadowSamples
-          samples={[
+  const groups: readonly CoreExampleGroup<ShadowExampleSample>[] = [
+    {
+      title: "inset-shadow-color:",
+      note: "Use inset-shadow-color with an inset-shadow scale token; the color is cast inward from the edge.",
+      samples: [
+        { key: "proof", node: <ShadowColorProofNote token="inset-shadow-color:*" /> },
+        shadowSamplesNode(
+          "inset-shadow-color-samples",
+          [
             { className: "inset-shadow-color:teal-500", sampleClassName: "inset-shadow:3x inset-shadow-color:teal-500", children: "teal" },
             { className: "inset-shadow-color:pink-500", sampleClassName: "inset-shadow:3x inset-shadow-color:pink-500", children: "pink" },
-          ]}
-          sampleStyle={wellBox}
-        />
-      </GuidedShadowSection>
-    </DemoCanvas>
-  );
+          ],
+          wellBox,
+        ),
+      ],
+    },
+  ];
+
+  return <ShadowDemoCanvas title="inset-shadow-color" intro="inset-shadow-color recolors the inward-cast inset shadow layer." examplesNote="Examples show inset shadow color tokens applied to the generated inset-shadow scale." groups={groups} />;
 }
 
 export function TextShadowColorDemo() {
-  return (
-    <DemoCanvas title="text-shadow-color" intro="text-shadow-color recolors the text-shadow layer on glyphs.">
-      <GuidedShadowSection property="text-shadow-color" label="text-shadow-color:" note="Use text-shadow-color with a text-shadow scale token; the color follows the glyph shadow, not the text fill.">
-        <ShadowColorProofNote token="text-shadow-color:*" />
-        <ShadowSamples
-          samples={[
+  const groups: readonly CoreExampleGroup<ShadowExampleSample>[] = [
+    {
+      title: "text-shadow-color:",
+      note: "Use text-shadow-color with a text-shadow scale token; the color follows the glyph shadow, not the text fill.",
+      samples: [
+        { key: "proof", node: <ShadowColorProofNote token="text-shadow-color:*" /> },
+        shadowSamplesNode(
+          "text-shadow-color-samples",
+          [
             { className: "text-shadow-color:pink-500", sampleClassName: "text-shadow:4x text-shadow-color:pink-500", children: "pink" },
             { className: "text-shadow-color:teal-500", sampleClassName: "text-shadow:4x text-shadow-color:teal-500", children: "teal" },
-          ]}
-          sampleStyle={textBox}
-        />
-      </GuidedShadowSection>
-    </DemoCanvas>
-  );
+          ],
+          textBox,
+        ),
+      ],
+    },
+  ];
+
+  return <ShadowDemoCanvas title="text-shadow-color" intro="text-shadow-color recolors the text-shadow layer on glyphs." examplesNote="Examples show text shadow color tokens applied to the generated glyph shadow scale." groups={groups} />;
 }
 
 export function InsetRingColorDemo() {
-  return (
-    <DemoCanvas title="inset-ring-color" intro="inset-ring-color tints the inset-ring layer drawn inside the edge.">
-      <GuidedShadowSection property="inset-ring-color" label="inset-ring-color:" note="Use inset-ring-color to tint the inside ring independently from outside rings and shadows.">
-        <ShadowSamples
-          samples={[
-            { className: "inset-ring-color:teal-500", sampleClassName: "inset-ring-width:3 inset-ring-color:teal-500", children: "teal" },
-            { className: "inset-ring-color:jade-500", sampleClassName: "inset-ring-width:3 inset-ring-color:jade-500", children: "jade" },
-          ]}
-        />
-      </GuidedShadowSection>
-    </DemoCanvas>
-  );
+  const groups: readonly CoreExampleGroup<ShadowExampleSample>[] = [
+    {
+      title: "inset-ring-color:",
+      note: "Use inset-ring-color to tint the inside ring independently from outside rings and shadows.",
+      samples: [
+        shadowSamplesNode("inset-ring-color-samples", [
+          { className: "inset-ring-color:teal-500", sampleClassName: "inset-ring-width:3 inset-ring-color:teal-500", children: "teal" },
+          { className: "inset-ring-color:jade-500", sampleClassName: "inset-ring-width:3 inset-ring-color:jade-500", children: "jade" },
+        ]),
+      ],
+    },
+  ];
+
+  return <ShadowDemoCanvas title="inset-ring-color" intro="inset-ring-color tints the inset-ring layer drawn inside the edge." examplesNote="Examples show color tokens applied to the inside ring layer." groups={groups} />;
 }
 
 export function RingOffsetColorDemo() {
-  return (
-    <DemoCanvas title="ring-offset-color" intro="ring-offset-color fills the offset gap between the box and its ring.">
-      <GuidedShadowSection property="ring-offset-color" label="ring-offset-color:" note="Use ring-offset-color with ring-offset; it fills only the gap between the box and the outside ring.">
-        <ShadowSamples
-          samples={[
+  const groups: readonly CoreExampleGroup<ShadowExampleSample>[] = [
+    {
+      title: "ring-offset-color:",
+      note: "Use ring-offset-color with ring-offset; it fills only the gap between the box and the outside ring.",
+      samples: [
+        shadowSamplesNode(
+          "ring-offset-color-samples",
+          [
             { className: "ring-offset-color:amber-400", sampleClassName: "ring-width:2 ring-color:jade-500 ring-offset:3 ring-offset-color:amber-400", children: "amber gap" },
             { className: "ring-offset-color:sky-300", sampleClassName: "ring-width:2 ring-color:jade-500 ring-offset:3 ring-offset-color:sky-300", children: "sky gap" },
-          ]}
-          sampleStyle={{ ...ringBox, margin: 10 }}
-        />
-      </GuidedShadowSection>
-    </DemoCanvas>
-  );
+          ],
+          { ...ringBox, margin: 10 },
+        ),
+      ],
+    },
+  ];
+
+  return <ShadowDemoCanvas title="ring-offset-color" intro="ring-offset-color fills the offset gap between the box and its ring." examplesNote="Examples show color tokens applied to the offset gap while ring width and ring color stay constant." groups={groups} />;
 }

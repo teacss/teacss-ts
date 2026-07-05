@@ -1,9 +1,10 @@
+import { globalKeywords } from "@teacss/rule-helpers/constants";
 import type { CSSProperties, ReactNode } from "react";
-import { DemoCanvas } from "../_shared/DemoCanvas";
+import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
 import { demoSampleGrid as exampleGrid } from "../_shared/DemoPrimitives";
-import { GeneratedRuleGuidanceSection } from "../_shared/GeneratedRuleGuidanceSection";
-import { cascadeGuidance, type GeneratedVocabTable } from "../_shared/generatedGuidance";
-import { ruleFrame, ruleMono } from "../_shared/RuleTokenGallery";
+import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
+import { type RuleReferenceGroup, ruleFrame, ruleMono } from "../_shared/RuleTokenGallery";
+import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
 import { BrowserGatedCssNote } from "../_shared/SupportNotes";
 import tables from "../_vocab/tables.generated.json";
 
@@ -215,18 +216,104 @@ function FontSample({ row }: { row: FontSampleRow }) {
   );
 }
 
-function FontGuidedDemo({ title, intro, property, label, note, guidance, samples, children }: { title: string; intro: ReactNode; property: string; label: string; note: ReactNode; guidance: (value: string, className: string) => ReactNode; samples: readonly FontSampleRow[]; children?: ReactNode }) {
+function referenceRows(rows: readonly GeneratedGuidanceRow[]) {
+  return rows.map((row) => ({ className: row.className, css: row.css, guidance: row.guidance }));
+}
+
+function isGlobalKeywordValue(value: string) {
+  return (globalKeywords as readonly string[]).includes(value);
+}
+
+function isThemeFontRow(row: GeneratedGuidanceRow) {
+  return !row.value.startsWith("$") && /var\(--font-(family|size|weight)-/.test(row.css ?? "");
+}
+
+function isSupportedFontForm(row: GeneratedGuidanceRow) {
+  if (row.value.startsWith("$") || row.value.startsWith("[")) return true;
+  if (/^-?\d/.test(row.value) && !/^\d+x$/.test(row.value)) return true;
+  return false;
+}
+
+function FontTokenReference({ property, guidance, title }: { property: string; guidance: (value: string, className: string) => ReactNode; title: string }) {
+  const rows = rowsForGeneratedGuidance(fontsTable, property, guidance);
+  const themeRows = rows.filter((row) => isThemeFontRow(row));
+  const supportedRows = rows.filter((row) => isSupportedFontForm(row));
+  const globalRows = rows.filter((row) => isGlobalKeywordValue(row.value));
+  const cssKeywordRows = rows.filter((row) => !isThemeFontRow(row) && !isSupportedFontForm(row) && !isGlobalKeywordValue(row.value));
+  const groups: RuleReferenceGroup[] = [];
+
+  if (themeRows.length) {
+    groups.push({
+      title: tokenReferenceTitles.themeTokens,
+      dataValue: "theme-tokens",
+      rows: referenceRows(themeRows),
+    });
+  }
+
+  if (cssKeywordRows.length) {
+    groups.push({
+      title: tokenReferenceTitles.cssKeywords,
+      dataValue: "css-keywords",
+      rows: referenceRows(cssKeywordRows),
+    });
+  }
+
+  if (supportedRows.length) {
+    groups.push({
+      title: tokenReferenceTitles.supportedForms,
+      dataValue: "supported-forms",
+      rows: referenceRows(supportedRows),
+    });
+  }
+
+  if (globalRows.length) {
+    groups.push({
+      title: tokenReferenceTitles.globalKeywords,
+      dataValue: "global-keywords",
+      rows: referenceRows(globalRows),
+    });
+  }
+
+  return <TokenReferenceGroups anchorPrefix={`fonts-${title}`} groups={groups} />;
+}
+
+function FontExamplesSection({ label, note, samples }: { label: string; note: ReactNode; samples: readonly FontSampleRow[] }) {
+  const groups: readonly CoreExampleGroup<FontSampleRow>[] = [
+    {
+      title: label,
+      note,
+      samples,
+    },
+  ];
+
   return (
-    <DemoCanvas title={title} intro={intro}>
-      <GeneratedRuleGuidanceSection table={fontsTable} property={property} label={label} note={note} guidance={guidance} anchorPrefix={`fonts-${title}`}>
+    <CoreExampleGroups
+      groups={groups}
+      listAttribute="data-fonts-example-list"
+      renderSamples={(group) => (
         <div style={exampleGrid}>
-          {samples.map((row) => (
+          {group.samples.map((row) => (
             <FontSample key={row.className} row={row} />
           ))}
         </div>
-      </GeneratedRuleGuidanceSection>
+      )}
+      rowAttribute="data-fonts-example-row"
+    />
+  );
+}
+
+function FontGuidedDemo({ title, intro, property, label, note, guidance, samples, children }: { title: string; intro: ReactNode; property: string; label: string; note: ReactNode; guidance: (value: string, className: string) => ReactNode; samples: readonly FontSampleRow[]; children?: ReactNode }) {
+  return (
+    <DemoCanvasWithReference
+      title={title}
+      intro={intro}
+      examplesNote="Representative authored examples for the main TeaCSS forms on this page. Each sample applies the real class being taught."
+      reference={<FontTokenReference property={property} guidance={guidance} title={title} />}
+      referenceNote={`Theme tokens when available, CSS keywords, TeaCSS-supported forms, and global keywords for ${title}.`}
+    >
+      <FontExamplesSection label={label} note={note} samples={samples} />
       {children}
-    </DemoCanvas>
+    </DemoCanvasWithReference>
   );
 }
 
