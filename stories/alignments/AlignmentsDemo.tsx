@@ -1,7 +1,8 @@
-import { DemoCanvas, DemoSection } from "../_shared/DemoCanvas";
+import type { ReactNode } from "react";
+import { DemoSection } from "../_shared/DemoCanvas";
 import { demoCompactFrame as frame } from "../_shared/DemoPrimitives";
-import { GeneratedRuleGuidanceSection } from "../_shared/GeneratedRuleGuidanceSection";
 import { cascadeGuidance, type GeneratedVocabTable } from "../_shared/generatedGuidance";
+import { StandardGeneratedDemo } from "../_shared/StandardGeneratedSections";
 import tables from "../_vocab/tables.generated.json";
 
 const alignmentsTable = tables.alignments as GeneratedVocabTable;
@@ -35,8 +36,22 @@ function alignmentGuidance(property: string, value: string) {
   return `Sets ${property} to ${value}.`;
 }
 
-function AlignmentGuidance({ property, note }: { property: string; note: string }) {
-  return <GeneratedRuleGuidanceSection table={alignmentsTable} property={property} label={`${property}:`} note={`${note} CSS-wide keywords are included; hover any token for details.`} guidance={(value) => alignmentGuidance(property, value)} anchorPrefix={`alignments-${property}`} />;
+function AlignmentCanvas({ property, intro, note, children }: { property: string; intro: string; note: string; children: ReactNode }) {
+  return (
+    <StandardGeneratedDemo
+      anchorPrefix={`alignments-${property}`}
+      guidance={(value) => alignmentGuidance(property, value)}
+      intro={intro}
+      label={`${property}:`}
+      note={`${note} CSS-wide keywords are included; hover any token for details.`}
+      property={property}
+      referenceNote={`CSS box-alignment keywords and global keywords for ${property}.`}
+      table={alignmentsTable}
+      title={property}
+    >
+      {children}
+    </StandardGeneratedDemo>
+  );
 }
 
 // Box-alignment demos (justify-* / align-* / place-*): each renders above its
@@ -57,8 +72,7 @@ function Boxes({ n = 3 }: { n?: number }) {
 
 export function JustifyContentDemo() {
   return (
-    <DemoCanvas title="justify-content" intro="Distributes free space along the main (inline) axis of a flex/grid container.">
-      <AlignmentGuidance property="justify-content" note="Use justify-content on the container when the whole row or track group needs inline-axis packing." />
+    <AlignmentCanvas property="justify-content" intro="Distributes free space along the main (inline) axis of a flex/grid container." note="Use justify-content on the container when the whole row or track group needs inline-axis packing.">
       <DemoSection label="justify-content:normal" note="Lets the layout mode choose its normal packing behavior; in flex rows this reads like start.">
         <div className="flex justify-content:normal" style={frame}>
           <Boxes />
@@ -111,14 +125,13 @@ export function JustifyContentDemo() {
           <Boxes />
         </div>
       </DemoSection>
-    </DemoCanvas>
+    </AlignmentCanvas>
   );
 }
 
 export function AlignItemsDemo() {
   return (
-    <DemoCanvas title="align-items" intro="Aligns items along the cross (block) axis of a flex/grid container.">
-      <AlignmentGuidance property="align-items" note="Use align-items on the container to set the default cross-axis alignment for every child." />
+    <AlignmentCanvas property="align-items" intro="Aligns items along the cross (block) axis of a flex/grid container." note="Use align-items on the container to set the default cross-axis alignment for every child.">
       <DemoSection label="align-items:start" note="Aligns items to the cross-axis start.">
         <div className="flex align-items:start gap:2x" style={{ ...frame, height: 64 }}>
           <Boxes />
@@ -171,14 +184,13 @@ export function AlignItemsDemo() {
           <span style={box}>3</span>
         </div>
       </DemoSection>
-    </DemoCanvas>
+    </AlignmentCanvas>
   );
 }
 
 export function AlignContentDemo() {
   return (
-    <DemoCanvas title="align-content" intro="Distributes free space between rows on the cross (block) axis; it only matters after content wraps onto multiple lines.">
-      <AlignmentGuidance property="align-content" note="Use align-content on a multi-line container when wrapped rows or grid tracks need cross-axis distribution." />
+    <AlignmentCanvas property="align-content" intro="Distributes free space between rows on the cross (block) axis; it only matters after content wraps onto multiple lines." note="Use align-content on a multi-line container when wrapped rows or grid tracks need cross-axis distribution.">
       <DemoSection label="align-content:normal" note="Lets the layout mode pick its normal wrapped-row distribution.">
         <div className="flex flex-wrap gap:2x align-content:normal" style={{ ...frame, height: 150, width: 150 }}>
           <Boxes n={6} />
@@ -229,14 +241,13 @@ export function AlignContentDemo() {
           <Boxes n={6} />
         </div>
       </DemoSection>
-    </DemoCanvas>
+    </AlignmentCanvas>
   );
 }
 
 export function JustifyItemsDemo() {
   return (
-    <DemoCanvas title="justify-items" intro="Sets the default inline-axis alignment of every grid item within its cell.">
-      <AlignmentGuidance property="justify-items" note="Use justify-items on a grid container to set the default inline-axis position inside each grid cell." />
+    <AlignmentCanvas property="justify-items" intro="Sets the default inline-axis alignment of every grid item within its cell." note="Use justify-items on a grid container to set the default inline-axis position inside each grid cell.">
       <DemoSection label="justify-items:normal" note="Lets the grid item's normal inline alignment apply, usually stretching auto-sized items.">
         <div className="grid grid-columns:3 gap:2x justify-items:normal" style={frame}>
           <Boxes />
@@ -276,14 +287,13 @@ export function JustifyItemsDemo() {
           <Boxes />
         </div>
       </DemoSection>
-    </DemoCanvas>
+    </AlignmentCanvas>
   );
 }
 
 export function JustifySelfDemo() {
   return (
-    <DemoCanvas title="justify-self" intro="Aligns a single grid item on the inline axis, overriding the container's justify-items.">
-      <AlignmentGuidance property="justify-self" note="Use justify-self on one grid item when it needs a different inline-axis alignment from its siblings." />
+    <AlignmentCanvas property="justify-self" intro="Aligns a single grid item on the inline axis, overriding the container's justify-items." note="Use justify-self on one grid item when it needs a different inline-axis alignment from its siblings.">
       <DemoSection label="justify-self:auto / stretch" note="auto follows the container's justify-items; stretch makes a single grid item fill its cell inline.">
         <div className="grid grid-columns:2 gap:2x justify-items:center" style={frame}>
           <span className="justify-self:auto" style={box}>
@@ -317,14 +327,13 @@ export function JustifySelfDemo() {
           </span>
         </div>
       </DemoSection>
-    </DemoCanvas>
+    </AlignmentCanvas>
   );
 }
 
 export function AlignSelfDemo() {
   return (
-    <DemoCanvas title="align-self" intro="Aligns a single item on the cross axis, overriding the container's align-items.">
-      <AlignmentGuidance property="align-self" note="Use align-self on one item when it needs a different cross-axis alignment from the container default." />
+    <AlignmentCanvas property="align-self" intro="Aligns a single item on the cross axis, overriding the container's align-items." note="Use align-self on one item when it needs a different cross-axis alignment from the container default.">
       <DemoSection label="align-self:auto / stretch" note="auto inherits the container alignment; stretch fills the cross-axis space for that one item.">
         <div className="flex gap:2x align-items:center" style={{ ...frame, height: 96 }}>
           <span className="align-self:auto" style={box}>
@@ -370,14 +379,13 @@ export function AlignSelfDemo() {
           </span>
         </div>
       </DemoSection>
-    </DemoCanvas>
+    </AlignmentCanvas>
   );
 }
 
 export function PlaceContentDemo() {
   return (
-    <DemoCanvas title="place-content" intro="Shorthand for align-content + justify-content — aligns content tracks on both axes at once.">
-      <AlignmentGuidance property="place-content" note="Use place-content when both content-track axes should receive the same packing or distribution value." />
+    <AlignmentCanvas property="place-content" intro="Shorthand for align-content + justify-content — aligns content tracks on both axes at once." note="Use place-content when both content-track axes should receive the same packing or distribution value.">
       <DemoSection label="place-content:center" note="Centers the whole grid of items on both axes.">
         <div className="grid grid-columns:2 gap:2x place-content:center" style={{ ...frame, height: 150 }}>
           <Boxes n={4} />
@@ -425,14 +433,13 @@ export function PlaceContentDemo() {
           <Boxes n={4} />
         </div>
       </DemoSection>
-    </DemoCanvas>
+    </AlignmentCanvas>
   );
 }
 
 export function PlaceItemsDemo() {
   return (
-    <DemoCanvas title="place-items" intro="Shorthand for align-items + justify-items — aligns every item within its cell on both axes.">
-      <AlignmentGuidance property="place-items" note="Use place-items when the default item alignment should be the same on the block and inline axes." />
+    <AlignmentCanvas property="place-items" intro="Shorthand for align-items + justify-items — aligns every item within its cell on both axes." note="Use place-items when the default item alignment should be the same on the block and inline axes.">
       <DemoSection label="place-items:center" note="Centers every item within its cell on both axes.">
         <div className="grid grid-columns:3 gap:2x place-items:center" style={{ ...frame, height: 96 }}>
           <Boxes />
@@ -474,14 +481,13 @@ export function PlaceItemsDemo() {
           <Boxes />
         </div>
       </DemoSection>
-    </DemoCanvas>
+    </AlignmentCanvas>
   );
 }
 
 export function PlaceSelfDemo() {
   return (
-    <DemoCanvas title="place-self" intro="Aligns a single item within its cell on both axes, overriding the container's place-items.">
-      <AlignmentGuidance property="place-self" note="Use place-self on one item when both axes need a local override from the container's place-items value." />
+    <AlignmentCanvas property="place-self" intro="Aligns a single item within its cell on both axes, overriding the container's place-items." note="Use place-self on one item when both axes need a local override from the container's place-items value.">
       <DemoSection label="place-self:auto / stretch" note="auto follows the container's place-items; stretch makes one item fill its grid cell on both axes.">
         <div className="grid grid-columns:2 gap:2x place-items:center" style={{ ...frame, height: 80 }}>
           <span className="place-self:auto" style={box}>
@@ -515,6 +521,6 @@ export function PlaceSelfDemo() {
           </span>
         </div>
       </DemoSection>
-    </DemoCanvas>
+    </AlignmentCanvas>
   );
 }

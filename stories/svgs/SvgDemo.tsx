@@ -1,16 +1,33 @@
+import { cssNamedColors, globalKeywords } from "@teacss/rule-helpers/constants";
 import type { CSSProperties, ReactNode } from "react";
 import { type CssWideKeyword, cssWideKeywordGuidance } from "../_shared/cssWideKeywords";
-import { DemoCanvas } from "../_shared/DemoCanvas";
+import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
 import { demoFrame, demoSampleGrid, LabeledSample } from "../_shared/DemoPrimitives";
-import { GeneratedRuleGuidanceSection } from "../_shared/GeneratedRuleGuidanceSection";
-import type { GeneratedVocabTable } from "../_shared/generatedGuidance";
-import { type RuleGuidanceRow, RuleGuidanceSection } from "../_shared/RuleTokenGallery";
+import { type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
+import type { RuleReferenceGroup } from "../_shared/RuleTokenGallery";
+import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceNaturalColumnsCss, tokenReferenceTitles } from "../_shared/StandardStorySections";
 import { BrowserGatedCssNote } from "../_shared/SupportNotes";
 import tables from "../_vocab/tables.generated.json";
 
-type SvgDemoRow = RuleGuidanceRow & {
+type SvgDemoRow = {
+  className: string;
+  css: string;
+  guidance: ReactNode;
   sample: ReactNode;
 };
+
+type PaletteSwatchRow = GeneratedGuidanceRow & {
+  family: string;
+  step: string;
+};
+
+type SvgExampleSample = {
+  key: string;
+  node: ReactNode;
+};
+
+type SvgColorProperty = "fill-color" | "stroke-color";
+type SvgColorTarget = "fill" | "stroke";
 
 const svgTable = tables.svgs as GeneratedVocabTable;
 const svgViewport: CSSProperties = { display: "block", width: 92, height: 92, overflow: "visible" };
@@ -75,24 +92,300 @@ function SvgSamples({ rows }: { rows: readonly SvgDemoRow[] }) {
   );
 }
 
-function SvgGuidedDemo({ title, intro, label, note, rows, children }: { title: string; intro: ReactNode; label: string; note: ReactNode; rows: readonly SvgDemoRow[]; children?: ReactNode }) {
+function dataKey(value: string) {
+  return value.replace(/[^a-z0-9]+/g, "");
+}
+
+function referenceRows(rows: readonly GeneratedGuidanceRow[]) {
+  return rows.map((row) => ({ className: row.className, css: row.css, guidance: row.guidance }));
+}
+
+function asReferenceRow(row: SvgDemoRow): GeneratedGuidanceRow {
+  return {
+    className: row.className,
+    css: row.css,
+    guidance: row.guidance,
+    value: tokenValue(row.className),
+  };
+}
+
+function withAdditionalRows(rows: readonly GeneratedGuidanceRow[], additionalRows: readonly GeneratedGuidanceRow[]) {
+  const seen = new Set(rows.map((row) => row.className));
+  return [
+    ...rows,
+    ...additionalRows.filter((row) => {
+      if (seen.has(row.className)) return false;
+      seen.add(row.className);
+      return true;
+    }),
+  ];
+}
+
+function isGlobalKeywordValue(value: string) {
+  return (globalKeywords as readonly string[]).includes(value);
+}
+
+function parsePaletteSwatch(row: GeneratedGuidanceRow): PaletteSwatchRow | null {
+  const dash = row.value.lastIndexOf("-");
+  if (dash <= 0) return null;
+  const family = row.value.slice(0, dash);
+  const step = row.value.slice(dash + 1);
+  if (!/^\d+$/.test(step)) return null;
+  return { ...row, family, step };
+}
+
+function colorPaletteGroups(rows: readonly GeneratedGuidanceRow[]) {
+  const groups = new Map<string, PaletteSwatchRow[]>();
+  const special: GeneratedGuidanceRow[] = [];
+
+  for (const row of rows) {
+    const swatchRow = parsePaletteSwatch(row);
+    if (!swatchRow) {
+      special.push(row);
+      continue;
+    }
+
+    const groupRows = groups.get(swatchRow.family);
+    if (groupRows) groupRows.push(swatchRow);
+    else groups.set(swatchRow.family, [swatchRow]);
+  }
+
+  return {
+    palettes: Array.from(groups, ([family, rows]) => ({ family, rows })),
+    special,
+  };
+}
+
+const paletteRamp: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 3, alignItems: "center" };
+const paletteRampSwatch: CSSProperties = { width: 11, height: 11, borderRadius: 2, outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)", outlineOffset: -1 };
+
+function svgColorValue(row: GeneratedGuidanceRow, target: SvgColorTarget) {
+  return (row.css ?? "").match(new RegExp(`${target}:([^;]+);`))?.[1]?.trim();
+}
+
+function ColorRampPreview({ rows, target }: { rows: readonly PaletteSwatchRow[]; target: SvgColorTarget }) {
   return (
-    <DemoCanvas title={title} intro={intro}>
-      <RuleGuidanceSection label={label} note={note} rows={rows} guidanceHeader="Description" anchorPrefix={`svg-${title}`}>
-        {children}
-        <SvgSamples rows={rows} />
-      </RuleGuidanceSection>
-    </DemoCanvas>
+    <div style={paletteRamp}>
+      {rows.map((row) => (
+        <span key={row.className} style={{ ...paletteRampSwatch, backgroundColor: svgColorValue(row, target) }} data-step={row.step} />
+      ))}
+    </div>
   );
 }
 
-function SvgColorGuidedDemo({ title, intro, label, note, property, target, rows }: { title: string; intro: ReactNode; label: string; note: ReactNode; property: "fill-color" | "stroke-color"; target: "fill" | "stroke"; rows: readonly SvgDemoRow[] }) {
+function svgColorReferenceRow(property: SvgColorProperty, value: string, cssValue: string, guidance: ReactNode): GeneratedGuidanceRow {
+  const target = property === "fill-color" ? "fill" : "stroke";
+  return {
+    className: `${property}:${value}`,
+    css: `${target}:${cssValue};`,
+    guidance,
+    value,
+  };
+}
+
+function SvgColorTokenReference({ property, rows, target }: { property: SvgColorProperty; rows: readonly SvgDemoRow[]; target: SvgColorTarget }) {
+  const generatedRows = rowsForGeneratedGuidance(svgTable, property, (value) => svgColorGuidance(target, value));
+  const colorRows = withAdditionalRows(generatedRows, rows.map(asReferenceRow));
+  const paletteGroups = colorPaletteGroups(colorRows);
+  const cssKeywordRows: GeneratedGuidanceRow[] = [
+    ...paletteGroups.special,
+    ...Array.from(cssNamedColors)
+      .filter((value) => !paletteGroups.special.some((row) => row.value === value))
+      .map((value) => svgColorReferenceRow(property, value, value, `Passes the CSS ${value} color keyword through to SVG ${target}.`)),
+  ];
+  const supportedFormRows: GeneratedGuidanceRow[] = [
+    svgColorReferenceRow(property, "[#abc]", "#abc", `Uses a bracketed arbitrary color for SVG ${target}.`),
+    svgColorReferenceRow(property, "$value", "var(--value)", `Reads the SVG ${target} color from a value-side CSS variable.`),
+    svgColorReferenceRow(property, "$value|transparent", "var(--value, transparent)", `Reads a CSS variable and falls back to transparent for SVG ${target}.`),
+    svgColorReferenceRow(property, "blue-800/50", "color-mix(in oklab, var(--color-blue-800) 50%, transparent)", `Applies TeaCSS opacity syntax to a palette color for SVG ${target}.`),
+    svgColorReferenceRow(property, "current/50", "color-mix(in oklab, currentColor 50%, transparent)", `Applies TeaCSS opacity syntax to currentColor for SVG ${target}.`),
+    svgColorReferenceRow(property, "$value/50", "color-mix(in oklab, var(--value) 50%, transparent)", `Applies TeaCSS opacity syntax to a CSS variable color for SVG ${target}.`),
+    svgColorReferenceRow(property, "[#abc]/30", "color-mix(in oklab, #abc 30%, transparent)", `Applies TeaCSS opacity syntax to a bracketed arbitrary color for SVG ${target}.`),
+  ];
+  const globalKeywordRows: GeneratedGuidanceRow[] = globalKeywords.map((value) => svgColorReferenceRow(property, value, value, `Uses the CSS-wide ${value} keyword for SVG ${target}.`));
+  const scopeAttribute = `data-svg${dataKey(property)}-token-reference` as `data-${string}`;
+  const groups: RuleReferenceGroup[] = [
+    ...paletteGroups.palettes.map((group) => ({
+      title: group.family,
+      dataValue: group.family,
+      hideTitle: true,
+      preview: <ColorRampPreview rows={group.rows} target={target} />,
+      tokenColumns: 6,
+      rows: referenceRows(group.rows),
+    })),
+    {
+      title: tokenReferenceTitles.cssColorKeywords,
+      dataValue: "css-color-keywords",
+      rows: referenceRows(cssKeywordRows),
+    },
+    {
+      title: tokenReferenceTitles.supportedForms,
+      dataValue: "supported-forms",
+      rows: referenceRows(supportedFormRows),
+    },
+    {
+      title: tokenReferenceTitles.globalKeywords,
+      dataValue: "global-keywords",
+      rows: referenceRows(globalKeywordRows),
+    },
+  ];
+
+  return <TokenReferenceGroups anchorPrefix={`svg-${property}`} css={tokenReferenceNaturalColumnsCss(scopeAttribute, 6)} groupDataAttribute="data-family" groups={groups} scopeAttribute={scopeAttribute} title={tokenReferenceTitles.themeTokens} />;
+}
+
+function svgReferenceGuidance(property: string, value: string) {
+  if (isGlobalKeywordValue(value)) return cssWideKeywordGuidance(property, value as CssWideKeyword);
+  if (property.startsWith("marker-")) return markerGuidance(property, value);
+  if (property === "fill-opacity") return opacityGuidance("fill", value);
+  if (property === "stroke-opacity") return opacityGuidance("stroke", value);
+  if (property === "stroke-width") return `Sets the SVG stroke thickness to ${value}.`;
+  if (property === "stroke-dasharray") return `Uses ${value} as the SVG dash pattern.`;
+  if (property === "stroke-dashoffset") return `Shifts the SVG dash pattern by ${value}.`;
+  return `Sets ${property} to ${value}.`;
+}
+
+function svgPropertyReferenceRow(classPrefix: string, cssProperty: string, value: string, cssValue: string, guidance: ReactNode): GeneratedGuidanceRow {
+  return {
+    className: `${classPrefix}:${value}`,
+    css: `${cssProperty}:${cssValue};`,
+    guidance,
+    value,
+  };
+}
+
+function svgGlobalKeywordRows(property: string, classPrefix = property): GeneratedGuidanceRow[] {
+  return globalKeywords.map((value) => svgPropertyReferenceRow(classPrefix, property, value, value, cssWideKeywordGuidance(property, value as CssWideKeyword)));
+}
+
+function svgSupportedFormRows(property: string, classPrefix = property): GeneratedGuidanceRow[] {
+  switch (property) {
+    case "fill-opacity":
+    case "stroke-opacity":
+      return [svgPropertyReferenceRow(classPrefix, property, "$value", "var(--value)", `Reads ${property} from a value-side CSS variable.`), svgPropertyReferenceRow(classPrefix, property, "[.5]", ".5", `Uses bracket syntax for an exact ${property} value.`)];
+    case "stroke-width":
+      return [svgPropertyReferenceRow(classPrefix, property, "$value", "var(--value)", "Reads the stroke width from a value-side CSS variable."), svgPropertyReferenceRow(classPrefix, property, "[2px]", "2px", "Uses bracket syntax for a CSS length stroke width.")];
+    case "stroke-dasharray":
+      return [svgPropertyReferenceRow(classPrefix, property, "$value", "var(--value)", "Reads the dash pattern from a value-side CSS variable."), svgPropertyReferenceRow(classPrefix, property, "[6_4]", "6 4", "Uses bracket syntax for an explicit dash and gap list.")];
+    case "stroke-dashoffset":
+      return [svgPropertyReferenceRow(classPrefix, property, "$value", "var(--value)", "Reads the dash offset from a value-side CSS variable."), svgPropertyReferenceRow(classPrefix, property, "[4px]", "4px", "Uses bracket syntax for an exact dash offset length.")];
+    case "stroke-miterlimit":
+      return [svgPropertyReferenceRow(classPrefix, property, "$value", "var(--value)", "Reads the miter limit from a value-side CSS variable."), svgPropertyReferenceRow(classPrefix, property, "[2.5]", "2.5", "Uses bracket syntax for a fractional miter limit.")];
+    case "fill-rule":
+    case "clip-rule":
+      return [svgPropertyReferenceRow(classPrefix, property, "$value", "var(--value)", `Reads ${property} from a value-side CSS variable.`), svgPropertyReferenceRow(classPrefix, property, "[evenodd]", "evenodd", `Uses bracket syntax for an exact ${property} keyword.`)];
+    case "stroke-linecap":
+      return [svgPropertyReferenceRow(classPrefix, property, "$value", "var(--value)", "Reads the linecap from a value-side CSS variable."), svgPropertyReferenceRow(classPrefix, property, "[round]", "round", "Uses bracket syntax for an exact linecap keyword.")];
+    case "stroke-linejoin":
+      return [svgPropertyReferenceRow(classPrefix, property, "$value", "var(--value)", "Reads the linejoin from a value-side CSS variable."), svgPropertyReferenceRow(classPrefix, property, "[miter-clip]", "miter-clip", "Uses bracket syntax for an exact linejoin keyword.")];
+    case "paint-order":
+      return [svgPropertyReferenceRow(classPrefix, property, "$value", "var(--value)", "Reads the paint-order sequence from a value-side CSS variable."), svgPropertyReferenceRow(classPrefix, property, "[stroke_fill]", "stroke fill", "Uses bracket syntax for an explicit paint order sequence.")];
+    case "marker-start":
+    case "marker-mid":
+    case "marker-end":
+      return [svgPropertyReferenceRow(classPrefix, property, "$value", "var(--value)", `Reads ${property} from a value-side CSS variable.`), svgPropertyReferenceRow(classPrefix, property, "$value|none", "var(--value, none)", `Reads a CSS variable and falls back to no ${property} marker.`)];
+    default:
+      return [];
+  }
+}
+
+function isSupportedSvgForm(row: GeneratedGuidanceRow, property: string) {
+  if (row.value.startsWith("$") || row.value.startsWith("[")) return true;
+  if (property.startsWith("marker-") && row.value.startsWith("url(")) return true;
+  if (/^-?\d/.test(row.value)) return true;
+  return false;
+}
+
+function SvgTokenReference({ property, rows, classPrefix = property }: { property: string; rows: readonly SvgDemoRow[]; classPrefix?: string }) {
+  const generatedRows = rowsForGeneratedGuidance(svgTable, property, (value) => svgReferenceGuidance(property, value));
+  const allRows = withAdditionalRows(withAdditionalRows(rows.map(asReferenceRow), generatedRows), [...svgSupportedFormRows(property, classPrefix), ...svgGlobalKeywordRows(property, classPrefix)]);
+  const cssKeywordRows = allRows.filter((row) => !isSupportedSvgForm(row, property) && !isGlobalKeywordValue(row.value));
+  const supportedRows = allRows.filter((row) => isSupportedSvgForm(row, property));
+  const globalRows = allRows.filter((row) => isGlobalKeywordValue(row.value));
+  const groups: RuleReferenceGroup[] = [];
+
+  if (cssKeywordRows.length) {
+    groups.push({
+      title: tokenReferenceTitles.cssKeywords,
+      dataValue: "css-keywords",
+      rows: referenceRows(cssKeywordRows),
+    });
+  }
+
+  if (supportedRows.length) {
+    groups.push({
+      title: tokenReferenceTitles.supportedForms,
+      dataValue: "supported-forms",
+      rows: referenceRows(supportedRows),
+    });
+  }
+
+  if (globalRows.length) {
+    groups.push({
+      title: tokenReferenceTitles.globalKeywords,
+      dataValue: "global-keywords",
+      rows: referenceRows(globalRows),
+    });
+  }
+
+  return <TokenReferenceGroups anchorPrefix={`svg-${property}`} groups={groups} />;
+}
+
+function SvgExamplesSection({ children, label, note, rows, title }: { children?: ReactNode; label: string; note: ReactNode; rows: readonly SvgDemoRow[]; title: string }) {
+  const groups: readonly CoreExampleGroup<SvgExampleSample>[] = [
+    {
+      title: label,
+      note,
+      samples: [
+        {
+          key: title,
+          node: (
+            <div style={{ display: "grid", gap: 12 }}>
+              {children}
+              <SvgSamples rows={rows} />
+            </div>
+          ),
+        },
+      ],
+    },
+  ];
+
   return (
-    <DemoCanvas title={title} intro={intro}>
-      <GeneratedRuleGuidanceSection table={svgTable} property={property} label={label} note={note} guidance={(value) => svgColorGuidance(target, value)} anchorPrefix={`svg-${property}`}>
-        <SvgSamples rows={rows} />
-      </GeneratedRuleGuidanceSection>
-    </DemoCanvas>
+    <CoreExampleGroups
+      groups={groups}
+      listAttribute={`data-svg${dataKey(title)}-example-list` as `data-${string}`}
+      renderSamples={(group) => (
+        <div>
+          {group.samples.map((sample) => (
+            <div key={sample.key}>{sample.node}</div>
+          ))}
+        </div>
+      )}
+      rowAttribute={`data-svg${dataKey(title)}-example-row` as `data-${string}`}
+    />
+  );
+}
+
+function SvgGuidedDemo({ title, intro, label, note, rows, children }: { title: string; intro: ReactNode; label: string; note: ReactNode; rows: readonly SvgDemoRow[]; children?: ReactNode }) {
+  return (
+    <DemoCanvasWithReference title={title} intro={intro} examplesNote={`Representative SVG examples for ${title}.`} reference={<SvgTokenReference property={title} rows={rows} />} referenceNote={`CSS keywords, TeaCSS-supported forms, and global keywords for ${title}.`}>
+      <SvgExamplesSection label={label} note={note} rows={rows} title={title}>
+        {children}
+      </SvgExamplesSection>
+    </DemoCanvasWithReference>
+  );
+}
+
+function SvgColorGuidedDemo({ title, intro, label, note, property, target, rows }: { title: string; intro: ReactNode; label: string; note: ReactNode; property: SvgColorProperty; target: SvgColorTarget; rows: readonly SvgDemoRow[] }) {
+  return (
+    <DemoCanvasWithReference
+      title={title}
+      intro={intro}
+      examplesNote={`Representative SVG ${target} color examples.`}
+      reference={<SvgColorTokenReference property={property} rows={rows} target={target} />}
+      referenceNote={`Theme color tokens, CSS color keywords, TeaCSS-supported color forms, and global keywords for ${title}.`}
+    >
+      <SvgExamplesSection label={label} note={note} rows={rows} title={title} />
+    </DemoCanvasWithReference>
   );
 }
 
@@ -272,19 +565,17 @@ function markerGuidance(property: string, value: string) {
 }
 
 function MarkerDemo({ property, intro, rows }: { property: "marker-start" | "marker-mid" | "marker-end"; intro: ReactNode; rows: readonly SvgDemoRow[] }) {
+  const classPrefix = `svg-${property}`;
   return (
-    <DemoCanvas title={property} intro={intro}>
-      <GeneratedRuleGuidanceSection
-        table={svgTable}
-        property={property}
-        label={`${property}:`}
-        note="SVG markers are reusable arrowheads or symbols defined in a <marker> element, then attached to vertices with a url(#id) reference."
-        guidance={(value) => markerGuidance(property, value)}
-        anchorPrefix={`svg-${property}`}
-      >
-        <SvgSamples rows={rows} />
-      </GeneratedRuleGuidanceSection>
-    </DemoCanvas>
+    <DemoCanvasWithReference
+      title={property}
+      intro={intro}
+      examplesNote={`Representative SVG marker examples for ${property}.`}
+      reference={<SvgTokenReference classPrefix={classPrefix} property={property} rows={rows} />}
+      referenceNote={`CSS keywords, TeaCSS-supported marker reference forms, and global keywords for ${property}.`}
+    >
+      <SvgExamplesSection label={`${property}:`} note="SVG markers are reusable arrowheads or symbols defined in a <marker> element, then attached to vertices with a url(#id) reference." rows={rows} title={property} />
+    </DemoCanvasWithReference>
   );
 }
 

@@ -1,0 +1,172 @@
+import { globalKeywords } from "@teacss/rule-helpers/constants";
+import type { ReactNode } from "react";
+import { DemoCanvasWithReference } from "./DemoCanvas";
+import { type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "./generatedGuidance";
+import type { RuleReferenceGroup } from "./RuleTokenGallery";
+import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "./StandardStorySections";
+
+type DataAttribute = `data-${string}`;
+
+type GeneratedExampleSample = {
+  key: string;
+  node: ReactNode;
+};
+
+type StandardGeneratedTokenReferenceProps = {
+  anchorPrefix: string;
+  cssKeywordTitle?: string;
+  extraRows?: readonly GeneratedGuidanceRow[];
+  isSupportedForm?: (row: GeneratedGuidanceRow) => boolean;
+  rows: readonly GeneratedGuidanceRow[];
+};
+
+type StandardGeneratedDemoProps = {
+  anchorPrefix?: string;
+  children: ReactNode;
+  cssKeywordTitle?: string;
+  examplesNote?: ReactNode;
+  extraReferenceRows?: readonly GeneratedGuidanceRow[];
+  guidance: (value: string, className: string) => ReactNode;
+  intro: ReactNode;
+  isSupportedForm?: (row: GeneratedGuidanceRow) => boolean;
+  label?: ReactNode;
+  listAttribute?: DataAttribute;
+  note?: ReactNode;
+  property: string;
+  referenceNote?: ReactNode;
+  rowAttribute?: DataAttribute;
+  table: GeneratedVocabTable;
+  title: ReactNode;
+};
+
+export function standardGeneratedReferenceRow(className: string, css: string, guidance: ReactNode): GeneratedGuidanceRow {
+  const colonIndex = className.indexOf(":");
+  return {
+    className,
+    css,
+    guidance,
+    value: colonIndex === -1 ? className : className.slice(colonIndex + 1),
+  };
+}
+
+export function standardGeneratedRows(table: GeneratedVocabTable, property: string, guidance: (value: string, className: string) => ReactNode) {
+  return rowsForGeneratedGuidance(table, property, guidance);
+}
+
+function dataKey(value: ReactNode) {
+  if (typeof value === "string" || typeof value === "number") return String(value).replace(/[^a-z0-9]+/g, "");
+  return "generated";
+}
+
+function referenceRows(rows: readonly GeneratedGuidanceRow[]) {
+  return rows.map((row) => ({ className: row.className, css: row.css, guidance: row.guidance }));
+}
+
+function isGlobalKeywordValue(value: string) {
+  return (globalKeywords as readonly string[]).includes(value);
+}
+
+function defaultIsSupportedForm(row: GeneratedGuidanceRow) {
+  if (row.value.startsWith("$") || row.value.startsWith("[")) return true;
+  if (/^-?\d/.test(row.value)) return true;
+  if (row.value.startsWith("url(")) return true;
+  return false;
+}
+
+function withAdditionalRows(rows: readonly GeneratedGuidanceRow[], additionalRows: readonly GeneratedGuidanceRow[] = []) {
+  const seen = new Set(rows.map((row) => row.className));
+  return [
+    ...rows,
+    ...additionalRows.filter((row) => {
+      if (seen.has(row.className)) return false;
+      seen.add(row.className);
+      return true;
+    }),
+  ];
+}
+
+export function StandardGeneratedTokenReference({ anchorPrefix, cssKeywordTitle = tokenReferenceTitles.cssKeywords, extraRows, isSupportedForm = defaultIsSupportedForm, rows }: StandardGeneratedTokenReferenceProps) {
+  const allRows = withAdditionalRows(rows, extraRows);
+  const cssKeywordRows = allRows.filter((row) => !isSupportedForm(row) && !isGlobalKeywordValue(row.value));
+  const supportedRows = allRows.filter((row) => isSupportedForm(row));
+  const globalRows = allRows.filter((row) => isGlobalKeywordValue(row.value));
+  const groups: RuleReferenceGroup[] = [];
+
+  if (cssKeywordRows.length) {
+    groups.push({
+      title: cssKeywordTitle,
+      dataValue: "css-keywords",
+      rows: referenceRows(cssKeywordRows),
+    });
+  }
+
+  if (supportedRows.length) {
+    groups.push({
+      title: tokenReferenceTitles.supportedForms,
+      dataValue: "supported-forms",
+      rows: referenceRows(supportedRows),
+    });
+  }
+
+  if (globalRows.length) {
+    groups.push({
+      title: tokenReferenceTitles.globalKeywords,
+      dataValue: "global-keywords",
+      rows: referenceRows(globalRows),
+    });
+  }
+
+  return <TokenReferenceGroups anchorPrefix={anchorPrefix} groups={groups} />;
+}
+
+export function StandardGeneratedDemo({
+  anchorPrefix,
+  children,
+  cssKeywordTitle,
+  examplesNote = "Representative authored examples for the main TeaCSS forms on this page. Each sample applies the real class being taught.",
+  extraReferenceRows,
+  guidance,
+  intro,
+  isSupportedForm,
+  label,
+  listAttribute,
+  note,
+  property,
+  referenceNote,
+  rowAttribute,
+  table,
+  title,
+}: StandardGeneratedDemoProps) {
+  const rows = standardGeneratedRows(table, property, guidance);
+  const key = dataKey(title);
+  const groups: readonly CoreExampleGroup<GeneratedExampleSample>[] = [
+    {
+      title: label ?? `${property}:`,
+      note,
+      samples: [{ key, node: children }],
+    },
+  ];
+
+  return (
+    <DemoCanvasWithReference
+      title={title}
+      intro={intro}
+      examplesNote={examplesNote}
+      reference={<StandardGeneratedTokenReference anchorPrefix={anchorPrefix ?? property} cssKeywordTitle={cssKeywordTitle} extraRows={extraReferenceRows} isSupportedForm={isSupportedForm} rows={rows} />}
+      referenceNote={referenceNote ?? `CSS keywords, TeaCSS-supported forms, and global keywords for ${property}.`}
+    >
+      <CoreExampleGroups
+        groups={groups}
+        listAttribute={listAttribute ?? (`data-${key}-example-list` as DataAttribute)}
+        renderSamples={(group) => (
+          <div style={{ display: "grid", gap: 12 }}>
+            {group.samples.map((sample) => (
+              <div key={sample.key}>{sample.node}</div>
+            ))}
+          </div>
+        )}
+        rowAttribute={rowAttribute ?? (`data-${key}-example-row` as DataAttribute)}
+      />
+    </DemoCanvasWithReference>
+  );
+}

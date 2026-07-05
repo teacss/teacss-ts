@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
-import { DemoCanvas, DemoSection } from "../_shared/DemoCanvas";
-import { GeneratedRuleGuidanceSection } from "../_shared/GeneratedRuleGuidanceSection";
+import { DemoSection } from "../_shared/DemoCanvas";
 import { cascadeGuidance, type GeneratedVocabTable } from "../_shared/generatedGuidance";
+import { StandardGeneratedDemo } from "../_shared/StandardGeneratedSections";
 import { BrowserGatedCssNote } from "../_shared/SupportNotes";
 import tables from "../_vocab/tables.generated.json";
 
@@ -106,16 +106,21 @@ function transformGuidance(property: string, value: string) {
   return `Sets ${property} to ${value}.`;
 }
 
-function TransformGuidance({ property }: { property: string }) {
-  return <GeneratedRuleGuidanceSection table={transformsTable} property={property} label={`${property}:`} note="Hover any token for usage and emitted CSS." guidance={(value) => transformGuidance(property, value)} anchorPrefix={`transforms-${property}`} />;
-}
-
 function TransformCanvas({ property, intro, children }: { property: string; intro: ReactNode; children: ReactNode }) {
   return (
-    <DemoCanvas title={property} intro={intro}>
-      <TransformGuidance property={property} />
+    <StandardGeneratedDemo
+      anchorPrefix={`transforms-${property}`}
+      guidance={(value) => transformGuidance(property, value)}
+      intro={intro}
+      label={`${property}:`}
+      note="Hover any token for usage and emitted CSS."
+      property={property}
+      referenceNote={`CSS transform keywords, TeaCSS-supported forms, and global keywords for ${property}.`}
+      table={transformsTable}
+      title={property}
+    >
       {children}
-    </DemoCanvas>
+    </StandardGeneratedDemo>
   );
 }
 
