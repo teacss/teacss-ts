@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { FlexDirectionDemo, FlexGrowDemo, FlexShrinkDemo, OrderDemo } from "./FlexboxDemo";
+import { FlexBasisDemo, FlexDirectionDemo, FlexGrowDemo, FlexShrinkDemo, OrderDemo } from "./FlexboxDemo";
 
 describe("FlexDirectionDemo", () => {
   it("organizes examples across implemented flex-direction forms", () => {
@@ -86,5 +86,37 @@ describe("FlexGrowDemo", () => {
     expect(html.includes("flex-grow:revert")).toEqual(true);
     expect(html.includes("flex-grow:revert-layer")).toEqual(true);
     expect(html.includes("flex-grow:unset")).toEqual(true);
+  });
+});
+
+describe("FlexBasisDemo", () => {
+  it("organizes examples across flex-basis keywords, tokens, values, dynamic forms, and globals", () => {
+    const html = renderToStaticMarkup(<FlexBasisDemo />);
+
+    expect(html.includes("CSS keywords")).toEqual(true);
+    expect(html.includes("Container tokens")).toEqual(true);
+    expect(html.includes("Spacing and fractions")).toEqual(true);
+    expect(html.includes("Dynamic values")).toEqual(true);
+    expect(html.includes("Global keywords")).toEqual(true);
+    expect(html.includes("flex-basis:auto")).toEqual(true);
+    expect(html.includes("flex-basis:content")).toEqual(true);
+    expect(html.includes("flex-basis:min")).toEqual(true);
+    expect(html.includes("flex-basis:max")).toEqual(true);
+    expect(html.includes("flex-basis:fit")).toEqual(true);
+    expect(html.includes("flex-basis:stretch")).toEqual(true);
+    expect(html.includes("flex-basis:1c")).toEqual(true);
+    expect(html.includes("flex-basis:9c")).toEqual(true);
+    expect(html.includes("flex-basis:full")).toEqual(true);
+    expect(html.includes("flex-basis:px")).toEqual(true);
+    expect(html.includes("flex-basis:1x")).toEqual(true);
+    expect(html.includes("flex-basis:2")).toEqual(true);
+    expect(html.includes("flex-basis:1/2")).toEqual(true);
+    expect(html.includes("flex-basis:[10rem]")).toEqual(true);
+    expect(html.includes("flex-basis:$x")).toEqual(true);
+    expect(html.includes("flex-basis:inherit")).toEqual(true);
+    expect(html.includes("flex-basis:initial")).toEqual(true);
+    expect(html.includes("flex-basis:revert")).toEqual(true);
+    expect(html.includes("flex-basis:revert-layer")).toEqual(true);
+    expect(html.includes("flex-basis:unset")).toEqual(true);
   });
 });

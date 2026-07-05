@@ -20,6 +20,10 @@ const flexDirectionSampleLabel: CSSProperties = { margin: 0, fontSize: 12, color
 const orderSamples: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 10, alignItems: "flex-start" };
 const orderSample: CSSProperties = { display: "grid", gap: 6, flex: "1 1 300px", minWidth: 0 };
 const orderSampleLabel: CSSProperties = { margin: 0, fontSize: 12, color: "color-mix(in oklab, currentColor 58%, transparent)", overflowWrap: "anywhere", wordBreak: "break-word" };
+const flexBasisSamples: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 10, alignItems: "flex-start" };
+const flexBasisSample: CSSProperties = { display: "grid", gap: 6, flex: "1 1 320px", minWidth: 0 };
+const flexBasisSampleLabel: CSSProperties = { margin: 0, fontSize: 12, color: "color-mix(in oklab, currentColor 58%, transparent)", overflowWrap: "anywhere", wordBreak: "break-word" };
+const flexBasisReadableToken: CSSProperties = { flexShrink: 0, minWidth: 124, whiteSpace: "nowrap" };
 const flexGrowSamples: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 10, alignItems: "flex-start" };
 const flexGrowSample: CSSProperties = { display: "grid", gap: 6, flex: "1 1 320px", minWidth: 0 };
 const flexGrowSampleLabel: CSSProperties = { margin: 0, fontSize: 12, color: "color-mix(in oklab, currentColor 58%, transparent)", overflowWrap: "anywhere", wordBreak: "break-word" };
@@ -27,7 +31,7 @@ const flexShrinkSamples: CSSProperties = { display: "flex", flexWrap: "wrap", ga
 const flexShrinkSample: CSSProperties = { display: "grid", gap: 6, flex: "1 1 300px", minWidth: 0 };
 const flexShrinkSampleLabel: CSSProperties = { margin: 0, fontSize: 12, color: "color-mix(in oklab, currentColor 58%, transparent)", overflowWrap: "anywhere", wordBreak: "break-word" };
 const flexboxSourceHint =
-  "flex flex-direction:row flex-direction:row-reverse flex-direction:column flex-direction:column-reverse flex-row flex-row-reverse flex-column flex-column-reverse flex-wrap:nowrap flex-wrap:wrap flex-wrap:wrap-reverse flex-nowrap flex-wrap flex-wrap-reverse flex:none flex:initial flex:auto flex:1 flex:2 flex:[2_2_0%] flex:$x flex-basis:auto flex-basis:full flex-basis:content flex-basis:min flex-basis:max flex-basis:fit flex-basis:stretch flex-basis:1c flex-basis:2c flex-basis:3c flex-basis:4c flex-basis:5c flex-basis:6c flex-basis:7c flex-basis:8c flex-basis:9c flex-basis:[10rem] flex-basis:$x flex-grow:0 flex-grow:1 flex-grow:2 flex-grow:[--var] flex-grow:$x flex-grow:inherit flex-grow:initial flex-grow:revert flex-grow:revert-layer flex-grow:unset flex-shrink:0 flex-shrink:1 flex-shrink:none flex-shrink:[--var] flex-shrink:$x flex-shrink:inherit flex-shrink:initial flex-shrink:revert flex-shrink:revert-layer flex-shrink:unset order:first order:last order:none order:0 order:1 order:2 order:-2 order:[3] order:$x order:inherit order:initial order:revert order:revert-layer order:unset gap:0 gap:normal gap:1x gap:2x gap:3x gap:4x gap:5x gap:6x gap:7x gap:8x gap:9x gap-x:1x gap-x:4x gap-y:1x gap-y:4x grid grid-columns:3";
+  "flex flex-direction:row flex-direction:row-reverse flex-direction:column flex-direction:column-reverse flex-row flex-row-reverse flex-column flex-column-reverse flex-wrap:nowrap flex-wrap:wrap flex-wrap:wrap-reverse flex-nowrap flex-wrap flex-wrap-reverse flex:none flex:initial flex:auto flex:1 flex:2 flex:[2_2_0%] flex:$x flex-basis:auto flex-basis:full flex-basis:content flex-basis:min flex-basis:max flex-basis:fit flex-basis:stretch flex-basis:px flex-basis:1x flex-basis:2 flex-basis:1/2 flex-basis:1c flex-basis:2c flex-basis:3c flex-basis:4c flex-basis:5c flex-basis:6c flex-basis:7c flex-basis:8c flex-basis:9c flex-basis:[10rem] flex-basis:$x flex-basis:inherit flex-basis:initial flex-basis:revert flex-basis:revert-layer flex-basis:unset flex-grow:0 flex-grow:1 flex-grow:2 flex-grow:[--var] flex-grow:$x flex-grow:inherit flex-grow:initial flex-grow:revert flex-grow:revert-layer flex-grow:unset flex-shrink:0 flex-shrink:1 flex-shrink:none flex-shrink:[--var] flex-shrink:$x flex-shrink:inherit flex-shrink:initial flex-shrink:revert flex-shrink:revert-layer flex-shrink:unset order:first order:last order:none order:0 order:1 order:2 order:-2 order:[3] order:$x order:inherit order:initial order:revert order:revert-layer order:unset gap:0 gap:normal gap:1x gap:2x gap:3x gap:4x gap:5x gap:6x gap:7x gap:8x gap:9x gap-x:1x gap-x:4x gap-y:1x gap-y:4x grid grid-columns:3";
 
 type FlexboxExampleGroup = CoreExampleGroup<ReactNode>;
 type FlexboxRow = GeneratedGuidanceRow;
@@ -284,6 +288,19 @@ function OrderSample({ children, label, style }: { children: ReactNode; label: s
   );
 }
 
+function FlexBasisSample({ children, label, style }: { children: ReactNode; label: string; style?: CSSProperties }) {
+  return (
+    <div style={flexBasisSample}>
+      <p style={flexBasisSampleLabel}>
+        <TokenLabel>{label}</TokenLabel>
+      </p>
+      <div className="flex flex-wrap:wrap gap:2x" style={{ ...frame, width: "min(100%, 360px)", minHeight: 78, alignItems: "center", overflow: "hidden", ...style }}>
+        {children}
+      </div>
+    </div>
+  );
+}
+
 function FlexGrowSample({ children, label, style }: { children: ReactNode; label: string; style?: CSSProperties }) {
   return (
     <div style={flexGrowSample}>
@@ -474,7 +491,7 @@ export function FlexBasisDemo() {
     <FlexboxCanvas
       title="flex-basis"
       intro="Sets a flex item's initial main-size before grow or shrink is applied."
-      examplesNote="Core flex-basis examples: CSS keywords, theme container tokens, and authored value forms."
+      examplesNote="Core flex-basis examples: CSS keywords, container tokens, spacing and fraction values, dynamic values, and global cascade keywords."
       reference={
         <FlexboxTokenReference
           anchorPrefix="flexbox-flex-basis"
@@ -494,44 +511,98 @@ export function FlexBasisDemo() {
             title: "CSS keywords",
             note: "auto uses the item's own size; intrinsic keywords let content size participate before flexing.",
             samples: [
-              <div key="auto" className="flex gap:2x" style={frame}>
-                <DemoBox className="flex-basis:auto">basis:auto</DemoBox>
-                <DemoBox>rest</DemoBox>
-              </div>,
-              <div key="intrinsic" className="flex flex-wrap:wrap gap:2x" style={frame}>
-                <DemoBox className="flex-basis:content">content</DemoBox>
-                <DemoBox className="flex-basis:min">min</DemoBox>
-                <DemoBox className="flex-basis:max">max-content label</DemoBox>
-                <DemoBox className="flex-basis:fit">fit</DemoBox>
-                <DemoBox className="flex-basis:stretch">stretch</DemoBox>
+              <div key="keywords" style={flexBasisSamples}>
+                <FlexBasisSample label="flex-basis:auto">
+                  <DemoBox className="flex-basis:auto">flex-basis:auto</DemoBox>
+                  <DemoBox>rest</DemoBox>
+                </FlexBasisSample>
+                <FlexBasisSample label="intrinsic basis keywords" style={{ width: "min(100%, 560px)" }}>
+                  <DemoBox className="flex-basis:content" style={flexBasisReadableToken}>
+                    flex-basis:content
+                  </DemoBox>
+                  <DemoBox className="flex-basis:min" style={flexBasisReadableToken}>
+                    flex-basis:min
+                  </DemoBox>
+                  <DemoBox className="flex-basis:max" style={flexBasisReadableToken}>
+                    flex-basis:max
+                  </DemoBox>
+                  <DemoBox className="flex-basis:fit" style={flexBasisReadableToken}>
+                    flex-basis:fit
+                  </DemoBox>
+                  <DemoBox className="flex-basis:stretch">flex-basis:stretch</DemoBox>
+                </FlexBasisSample>
               </div>,
             ],
           },
           {
-            title: "Theme tokens",
+            title: "Container tokens",
             note: "Container scale values make basis choices predictable across components that share the same sizing scale.",
             samples: [
-              <div key="container-scale" className="flex flex-wrap:wrap gap:2x" style={frame}>
-                {containerValues.map((value) => (
-                  <DemoBox key={value} className={`flex-basis:${value}`} style={{ flexShrink: 0 }}>
-                    {value}
-                  </DemoBox>
-                ))}
+              <div key="container-scale" style={flexBasisSamples}>
+                <FlexBasisSample label="flex-basis:1c through flex-basis:9c" style={{ width: "min(100%, 760px)" }}>
+                  {containerValues.map((value) => (
+                    <DemoBox key={value} className={`flex-basis:${value}`} style={{ flexShrink: 0 }}>
+                      flex-basis:{value}
+                    </DemoBox>
+                  ))}
+                </FlexBasisSample>
               </div>,
             ],
           },
           {
-            title: "Supported forms",
-            note: "full, arbitrary values, and CSS variables cover cases that should stay explicit in markup.",
+            title: "Spacing and fractions",
+            note: "full, px, spacing keys, numeric spacing multiples, and fractions all keep the initial main-size explicit.",
             samples: [
-              <div key="full" className="flex flex-wrap:wrap gap:2x" style={frame}>
-                <DemoBox className="flex-basis:full">basis:full</DemoBox>
-                <DemoBox>rest</DemoBox>
+              <div key="spacing-values" style={flexBasisSamples}>
+                <FlexBasisSample label="flex-basis:full">
+                  <DemoBox className="flex-basis:full">flex-basis:full</DemoBox>
+                  <DemoBox>rest</DemoBox>
+                </FlexBasisSample>
+                <FlexBasisSample label="spacing-scale basis values" style={{ width: "min(100%, 560px)" }}>
+                  <DemoBox className="flex-basis:px" style={flexBasisReadableToken}>
+                    flex-basis:px
+                  </DemoBox>
+                  <DemoBox className="flex-basis:1x" style={flexBasisReadableToken}>
+                    flex-basis:1x
+                  </DemoBox>
+                  <DemoBox className="flex-basis:2" style={flexBasisReadableToken}>
+                    flex-basis:2
+                  </DemoBox>
+                  <DemoBox className="flex-basis:1/2" style={flexBasisReadableToken}>
+                    flex-basis:1/2
+                  </DemoBox>
+                </FlexBasisSample>
               </div>,
-              <div key="dynamic" className="flex gap:2x" style={{ ...frame, "--x": "7rem" } as CSSProperties}>
-                <DemoBox className="flex-basis:[10rem]">flex-basis:[10rem]</DemoBox>
-                <DemoBox className="flex-basis:$x">flex-basis:$x</DemoBox>
-                <DemoBox>rest</DemoBox>
+            ],
+          },
+          {
+            title: "Dynamic values",
+            note: "Bracket syntax and value-side variables cover authored values that should stay explicit in markup.",
+            samples: [
+              <div key="dynamic" style={flexBasisSamples}>
+                <FlexBasisSample label="flex-basis:[10rem]" style={{ "--x": "7rem" } as CSSProperties}>
+                  <DemoBox className="flex-basis:[10rem]">flex-basis:[10rem]</DemoBox>
+                  <DemoBox>rest</DemoBox>
+                </FlexBasisSample>
+                <FlexBasisSample label="flex-basis:$x" style={{ "--x": "7rem" } as CSSProperties}>
+                  <DemoBox className="flex-basis:$x">flex-basis:$x</DemoBox>
+                  <DemoBox>rest</DemoBox>
+                </FlexBasisSample>
+              </div>,
+            ],
+          },
+          {
+            title: "Global keywords",
+            note: "Global cascade keywords are available when basis behavior should inherit, reset, or roll back through the cascade.",
+            samples: [
+              <div key="globals" style={flexBasisSamples}>
+                <FlexBasisSample label="flex-basis global keywords" style={{ width: "min(100%, 560px)" }}>
+                  <DemoBox className="flex-basis:inherit">flex-basis:inherit</DemoBox>
+                  <DemoBox className="flex-basis:initial">flex-basis:initial</DemoBox>
+                  <DemoBox className="flex-basis:revert">flex-basis:revert</DemoBox>
+                  <DemoBox className="flex-basis:revert-layer">flex-basis:revert-layer</DemoBox>
+                  <DemoBox className="flex-basis:unset">flex-basis:unset</DemoBox>
+                </FlexBasisSample>
               </div>,
             ],
           },
