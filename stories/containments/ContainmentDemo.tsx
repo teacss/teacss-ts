@@ -275,6 +275,22 @@ const containIntrinsicHeightGlobalRows: ContainmentReferenceRow[] = cssWideGuida
   value: row.className.slice(row.className.indexOf(":") + 1),
 }));
 
+const containIntrinsicBlockSizeSupportedFormRows: ContainmentReferenceRow[] = [
+  {
+    className: "contain-intrinsic-block-size:$x",
+    css: "contain-intrinsic-block-size:var(--x);",
+    guidance: "Reads the skipped-content logical block placeholder size from a value-side CSS variable.",
+    value: "$x",
+  },
+];
+
+const containIntrinsicBlockSizeGlobalRows: ContainmentReferenceRow[] = cssWideGuidanceRows("contain-intrinsic-block-size", "contain-intrinsic-block-size").map((row) => ({
+  className: row.className,
+  css: row.css ?? `contain-intrinsic-block-size:${row.className.slice(row.className.indexOf(":") + 1)};`,
+  guidance: row.guidance,
+  value: row.className.slice(row.className.indexOf(":") + 1),
+}));
+
 function ContainBox({ children, className, label, style }: { children: ReactNode; className: string; label: ReactNode; style?: CSSProperties }) {
   return (
     <Sample label={label} style={containSample}>
@@ -310,6 +326,18 @@ function ContainIntrinsicWidthBox({ children, className, label, skipped = true, 
 }
 
 function ContainIntrinsicHeightBox({ children, className, label, skipped = true, style }: { children: ReactNode; className: string; label: ReactNode; skipped?: boolean; style?: CSSProperties }) {
+  return (
+    <Sample label={label} style={intrinsicSizeSample}>
+      <div style={intrinsicSizeStage}>
+        <div className={skipped ? `content-vis:hidden ${className}` : className} style={{ ...intrinsicSizePlaceholder, width: 180, ...style }}>
+          {children}
+        </div>
+      </div>
+    </Sample>
+  );
+}
+
+function ContainIntrinsicBlockSizeBox({ children, className, label, skipped = true, style }: { children: ReactNode; className: string; label: ReactNode; skipped?: boolean; style?: CSSProperties }) {
   return (
     <Sample label={label} style={intrinsicSizeSample}>
       <div style={intrinsicSizeStage}>
@@ -1022,26 +1050,76 @@ export function ContainIntrinsicBlockSizeDemo() {
     <DemoCanvasWithReference
       title="contain-intrinsic-block-size"
       intro="Logical block-axis placeholder size for skipped content. In horizontal writing modes, this is height."
-      examplesNote="Core contain-intrinsic-block-size examples: explicit lengths and auto fallback forms."
-      reference={<ContainmentTokenReference property="contain-intrinsic-block-size" cssKeywordValues={["none"]} supportedFormValues={["100px", "100", "[auto_100px]"]} />}
-      referenceNote="CSS keywords and TeaCSS-supported forms for contain-intrinsic-block-size."
+      examplesNote="Core contain-intrinsic-block-size examples: no placeholder, explicit block sizes, px shorthand, auto fallback forms, dynamic values, and cascade keywords."
+      reference={<ContainmentTokenReference property="contain-intrinsic-block-size" cssKeywordValues={["none"]} supportedFormValues={["100px", "100", "[auto_100px]", "$x"]} supportedFormRows={containIntrinsicBlockSizeSupportedFormRows} globalKeywordRows={containIntrinsicBlockSizeGlobalRows} />}
+      referenceNote="CSS keywords, TeaCSS-supported forms, and global keywords for contain-intrinsic-block-size."
     >
       <ContainmentCoreExamples
         groups={[
           {
-            title: "Supported forms",
-            note: "The sample is horizontal writing mode, so block size appears as reserved height.",
+            title: "No placeholder",
+            note: "contain-intrinsic-block-size:none clears the skipped-content logical block placeholder, so hidden content contributes no reserved block size.",
             samples: [
-              <Sample key="100px" label="contain-intrinsic-block-size:100px">
-                <div className="content-vis:hidden contain-intrinsic-block-size:100px" style={{ ...intrinsicBox, width: 180 }}>
-                  hidden block size
-                </div>
-              </Sample>,
-              <Sample key="auto" label="contain-intrinsic-block-size:[auto_100px]">
-                <div className="content-vis:hidden contain-intrinsic-block-size:[auto_100px]" style={{ ...intrinsicBox, width: 180 }}>
-                  hidden block size
-                </div>
-              </Sample>,
+              <ContainIntrinsicBlockSizeBox key="none" label="contain-intrinsic-block-size:none" className="contain-intrinsic-block-size:none">
+                hidden block size
+              </ContainIntrinsicBlockSizeBox>,
+            ],
+          },
+          {
+            title: "Exact CSS length",
+            note: "An explicit CSS length reserves that logical block size while rendering is skipped.",
+            samples: [
+              <ContainIntrinsicBlockSizeBox key="100px" label="contain-intrinsic-block-size:100px" className="contain-intrinsic-block-size:100px">
+                hidden block size
+              </ContainIntrinsicBlockSizeBox>,
+            ],
+          },
+          {
+            title: "TeaCSS px shorthand",
+            note: "A bare number is normalized to px, so contain-intrinsic-block-size:100 emits a 100px logical block placeholder.",
+            samples: [
+              <ContainIntrinsicBlockSizeBox key="100" label="contain-intrinsic-block-size:100" className="contain-intrinsic-block-size:100">
+                hidden block size
+              </ContainIntrinsicBlockSizeBox>,
+            ],
+          },
+          {
+            title: "Auto fallback",
+            note: "auto plus a fallback length lets the browser reuse the last remembered block size, then fall back to the authored length.",
+            samples: [
+              <ContainIntrinsicBlockSizeBox key="auto" label="contain-intrinsic-block-size:[auto_100px]" className="contain-intrinsic-block-size:[auto_100px]">
+                hidden block size
+              </ContainIntrinsicBlockSizeBox>,
+            ],
+          },
+          {
+            title: "Supported value forms",
+            note: "Value-side variables keep project-level logical block placeholders inspectable in markup.",
+            samples: [
+              <ContainIntrinsicBlockSizeBox key="variable" label="contain-intrinsic-block-size:$x" className="contain-intrinsic-block-size:$x" style={{ "--x": "auto 100px" } as CSSProperties}>
+                hidden block size
+              </ContainIntrinsicBlockSizeBox>,
+            ],
+          },
+          {
+            title: "Global keywords",
+            note: "Cascade keywords let contain-intrinsic-block-size inherit, reset, or roll back without changing the utility prefix.",
+            samples: [
+              <ContainIntrinsicBlockSizeBox key="inherit" label="contain-intrinsic-block-size:inherit" className="contain-intrinsic-block-size:inherit" skipped={false}>
+                inherit
+              </ContainIntrinsicBlockSizeBox>,
+              <ContainIntrinsicBlockSizeBox key="initial" label="contain-intrinsic-block-size:initial" className="contain-intrinsic-block-size:initial" skipped={false}>
+                initial
+              </ContainIntrinsicBlockSizeBox>,
+              <ContainIntrinsicBlockSizeBox key="revert" label="contain-intrinsic-block-size:revert" className="contain-intrinsic-block-size:revert" skipped={false}>
+                revert
+              </ContainIntrinsicBlockSizeBox>,
+              <ContainIntrinsicBlockSizeBox key="revert-layer" label="contain-intrinsic-block-size:revert-layer" className="contain-intrinsic-block-size:revert-layer" skipped={false}>
+                revert-layer
+              </ContainIntrinsicBlockSizeBox>,
+              <ContainIntrinsicBlockSizeBox key="unset" label="contain-intrinsic-block-size:unset" className="contain-intrinsic-block-size:unset" skipped={false}>
+                unset
+              </ContainIntrinsicBlockSizeBox>,
             ],
           },
         ]}
