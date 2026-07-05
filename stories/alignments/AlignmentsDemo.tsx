@@ -32,6 +32,10 @@ const alignSelfBaselineLastFrame: CSSProperties = { ...alignSelfFrame, height: 8
 const alignContentSamples: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 10, alignItems: "flex-start" };
 const alignContentSample: CSSProperties = { display: "grid", gap: 6, flex: "1 1 150px", minWidth: 0 };
 const alignContentFrame: CSSProperties = { ...frame, width: "min(100%, 150px)", height: 128 };
+const placeContentSamples: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 10, alignItems: "flex-start" };
+const placeContentSample: CSSProperties = { display: "grid", gap: 6, flex: "1 1 300px", minWidth: 0 };
+const placeContentFrame: CSSProperties = { ...frame, width: "min(100%, 300px)", height: 128 };
+const placeContentSafeFrame: CSSProperties = { ...frame, width: "min(100%, 220px)", height: 92, overflow: "auto" };
 
 function alignmentTarget(property: string) {
   if (property.endsWith("-content")) return "content tracks";
@@ -139,6 +143,14 @@ function AlignSelfSample({ label, children }: { label: string; children: ReactNo
 function AlignContentSample({ label, children }: { label: string; children: ReactNode }) {
   return (
     <LabeledSample label={<TokenLabel>{label}</TokenLabel>} style={alignContentSample}>
+      {children}
+    </LabeledSample>
+  );
+}
+
+function PlaceContentSample({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <LabeledSample label={<TokenLabel>{label}</TokenLabel>} style={placeContentSample}>
       {children}
     </LabeledSample>
   );
@@ -1069,55 +1081,150 @@ export function AlignSelfDemo() {
 
 export function PlaceContentDemo() {
   return (
-    <AlignmentCanvas property="place-content" intro="Shorthand for align-content + justify-content — aligns content tracks on both axes at once." note="Use place-content when both content-track axes should receive the same packing or distribution value.">
-      <DemoSection label="place-content:center" note="Centers the whole grid of items on both axes.">
-        <div className="grid grid-columns:2 gap:2x place-content:center" style={{ ...frame, height: 150 }}>
-          <Boxes n={4} />
-        </div>
-      </DemoSection>
-      <DemoSection label="place-content:center-safe" note="Centers content tracks on both axes when they fit; safe avoids clipping overflowing tracks.">
-        <div className="grid grid-columns:2 gap:2x place-content:center-safe" style={{ ...frame, height: 90, overflow: "auto" }}>
-          <span style={{ ...box, minWidth: 92, minHeight: 42 }}>wide</span>
-          <span style={{ ...box, minWidth: 92, minHeight: 42 }}>wide</span>
-        </div>
-      </DemoSection>
-      <DemoSection label="place-content:start" note="Packs the tracks at the start on both axes.">
-        <div className="grid grid-columns:2 gap:2x place-content:start" style={{ ...frame, height: 150 }}>
-          <Boxes n={4} />
-        </div>
-      </DemoSection>
-      <DemoSection label="place-content:end" note="Packs the tracks at the end on both axes.">
-        <div className="grid grid-columns:2 gap:2x place-content:end" style={{ ...frame, height: 150 }}>
-          <Boxes n={4} />
-        </div>
-      </DemoSection>
-      <DemoSection label="place-content:end-safe" note="Tries end alignment on both axes but falls back if content would disappear outside the container.">
-        <div className="grid grid-columns:2 gap:2x place-content:end-safe" style={{ ...frame, height: 90, overflow: "auto" }}>
-          <span style={{ ...box, minWidth: 92, minHeight: 42 }}>wide</span>
-          <span style={{ ...box, minWidth: 92, minHeight: 42 }}>wide</span>
-        </div>
-      </DemoSection>
-      <DemoSection label="place-content:between" note="Distributes the rows with space between, columns at the start.">
-        <div className="grid grid-columns:2 gap:2x place-content:between" style={{ ...frame, height: 150 }}>
-          <Boxes n={4} />
-        </div>
-      </DemoSection>
-      <DemoSection label="place-content:around" note="Places equal space around each row/column track, with half gaps at the outer edges.">
-        <div className="grid grid-columns:2 gap:2x place-content:around" style={{ ...frame, height: 150 }}>
-          <Boxes n={4} />
-        </div>
-      </DemoSection>
-      <DemoSection label="place-content:evenly" note="Places equal space between tracks and at every edge on both axes.">
-        <div className="grid grid-columns:2 gap:2x place-content:evenly" style={{ ...frame, height: 150 }}>
-          <Boxes n={4} />
-        </div>
-      </DemoSection>
-      <DemoSection label="place-content:stretch" note="Stretches auto-sized tracks across both axes when the grid has extra space.">
-        <div className="grid grid-columns:[auto_auto] gap:2x place-content:stretch" style={{ ...frame, height: 150 }}>
-          <Boxes n={4} />
-        </div>
-      </DemoSection>
-    </AlignmentCanvas>
+    <AlignmentCanvas
+      property="place-content"
+      intro="Shorthand for align-content + justify-content — aligns content tracks on both axes at once."
+      note="Use place-content when both content-track axes should receive the same packing or distribution value."
+      exampleGroups={[
+        {
+          title: "Two-axis packing",
+          note: "center, start, and end move the whole grid-track group on both the block and inline axes.",
+          samples: [
+            {
+              key: "two-axis-packing",
+              node: (
+                <div style={placeContentSamples}>
+                  <PlaceContentSample label="place-content:center">
+                    <div className="grid grid-columns:[auto_auto] gap:2x place-content:center" style={placeContentFrame}>
+                      <Boxes n={4} />
+                    </div>
+                  </PlaceContentSample>
+                  <PlaceContentSample label="place-content:start">
+                    <div className="grid grid-columns:[auto_auto] gap:2x place-content:start" style={placeContentFrame}>
+                      <Boxes n={4} />
+                    </div>
+                  </PlaceContentSample>
+                  <PlaceContentSample label="place-content:end">
+                    <div className="grid grid-columns:[auto_auto] gap:2x place-content:end" style={placeContentFrame}>
+                      <Boxes n={4} />
+                    </div>
+                  </PlaceContentSample>
+                </div>
+              ),
+            },
+          ],
+        },
+        {
+          title: "Safe overflow alignment",
+          note: "safe variants request center or end alignment only while overflowing tracks can remain visible.",
+          samples: [
+            {
+              key: "safe-overflow",
+              node: (
+                <div style={placeContentSamples}>
+                  <PlaceContentSample label="place-content:center-safe">
+                    <div className="grid grid-columns:[auto_auto] gap:2x place-content:center-safe" style={placeContentSafeFrame}>
+                      <span style={{ ...box, minWidth: 104, minHeight: 38 }}>wide</span>
+                      <span style={{ ...box, minWidth: 104, minHeight: 38 }}>wide</span>
+                    </div>
+                  </PlaceContentSample>
+                  <PlaceContentSample label="place-content:end-safe">
+                    <div className="grid grid-columns:[auto_auto] gap:2x place-content:end-safe" style={placeContentSafeFrame}>
+                      <span style={{ ...box, minWidth: 104, minHeight: 38 }}>wide</span>
+                      <span style={{ ...box, minWidth: 104, minHeight: 38 }}>wide</span>
+                    </div>
+                  </PlaceContentSample>
+                </div>
+              ),
+            },
+          ],
+        },
+        {
+          title: "Distributed track spacing",
+          note: "between, around, and evenly distribute free space between content tracks on both axes.",
+          samples: [
+            {
+              key: "distributed-track-spacing",
+              node: (
+                <div style={placeContentSamples}>
+                  <PlaceContentSample label="place-content:between">
+                    <div className="grid grid-columns:[auto_auto] gap:2x place-content:between" style={placeContentFrame}>
+                      <Boxes n={4} />
+                    </div>
+                  </PlaceContentSample>
+                  <PlaceContentSample label="place-content:around">
+                    <div className="grid grid-columns:[auto_auto] gap:2x place-content:around" style={placeContentFrame}>
+                      <Boxes n={4} />
+                    </div>
+                  </PlaceContentSample>
+                  <PlaceContentSample label="place-content:evenly">
+                    <div className="grid grid-columns:[auto_auto] gap:2x place-content:evenly" style={placeContentFrame}>
+                      <Boxes n={4} />
+                    </div>
+                  </PlaceContentSample>
+                </div>
+              ),
+            },
+          ],
+        },
+        {
+          title: "Track stretching",
+          note: "stretch expands auto-sized grid tracks through the available block and inline space.",
+          samples: [
+            {
+              key: "track-stretching",
+              node: (
+                <div style={placeContentSamples}>
+                  <PlaceContentSample label="place-content:stretch">
+                    <div className="grid grid-columns:[auto_auto] gap:2x place-content:stretch" style={placeContentFrame}>
+                      <Boxes n={4} />
+                    </div>
+                  </PlaceContentSample>
+                </div>
+              ),
+            },
+          ],
+        },
+        {
+          title: "Global keywords",
+          note: "CSS-wide keywords are valid authoring forms when both content-track axes need cascade-level control.",
+          samples: [
+            {
+              key: "global-keywords",
+              node: (
+                <div style={placeContentSamples}>
+                  <PlaceContentSample label="place-content:inherit">
+                    <div className="grid grid-columns:[auto_auto] gap:2x place-content:inherit" style={placeContentFrame}>
+                      <Boxes n={4} />
+                    </div>
+                  </PlaceContentSample>
+                  <PlaceContentSample label="place-content:initial">
+                    <div className="grid grid-columns:[auto_auto] gap:2x place-content:initial" style={placeContentFrame}>
+                      <Boxes n={4} />
+                    </div>
+                  </PlaceContentSample>
+                  <PlaceContentSample label="place-content:revert">
+                    <div className="grid grid-columns:[auto_auto] gap:2x place-content:revert" style={placeContentFrame}>
+                      <Boxes n={4} />
+                    </div>
+                  </PlaceContentSample>
+                  <PlaceContentSample label="place-content:revert-layer">
+                    <div className="grid grid-columns:[auto_auto] gap:2x place-content:revert-layer" style={placeContentFrame}>
+                      <Boxes n={4} />
+                    </div>
+                  </PlaceContentSample>
+                  <PlaceContentSample label="place-content:unset">
+                    <div className="grid grid-columns:[auto_auto] gap:2x place-content:unset" style={placeContentFrame}>
+                      <Boxes n={4} />
+                    </div>
+                  </PlaceContentSample>
+                </div>
+              ),
+            },
+          ],
+        },
+      ]}
+    />
   );
 }
 

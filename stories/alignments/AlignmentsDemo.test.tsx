@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { AlignContentDemo, AlignItemsDemo, AlignSelfDemo, JustifyContentDemo, JustifyItemsDemo, JustifySelfDemo } from "./AlignmentsDemo";
+import { AlignContentDemo, AlignItemsDemo, AlignSelfDemo, JustifyContentDemo, JustifyItemsDemo, JustifySelfDemo, PlaceContentDemo } from "./AlignmentsDemo";
 
 describe("JustifyContentDemo", () => {
   it("organizes examples across packing, safe overflow, distribution, stretch, and globals", () => {
@@ -147,5 +147,31 @@ describe("AlignSelfDemo", () => {
     expect(html.includes("align-self:revert")).toEqual(true);
     expect(html.includes("align-self:revert-layer")).toEqual(true);
     expect(html.includes("align-self:unset")).toEqual(true);
+  });
+});
+
+describe("PlaceContentDemo", () => {
+  it("organizes examples across two-axis packing, safe overflow, distribution, stretching, and globals", () => {
+    const html = renderToStaticMarkup(<PlaceContentDemo />);
+
+    expect(html.includes("Two-axis packing")).toEqual(true);
+    expect(html.includes("Safe overflow alignment")).toEqual(true);
+    expect(html.includes("Distributed track spacing")).toEqual(true);
+    expect(html.includes("Track stretching")).toEqual(true);
+    expect(html.includes("Global keywords")).toEqual(true);
+    expect(html.includes("place-content:center")).toEqual(true);
+    expect(html.includes("place-content:start")).toEqual(true);
+    expect(html.includes("place-content:end")).toEqual(true);
+    expect(html.includes("place-content:center-safe")).toEqual(true);
+    expect(html.includes("place-content:end-safe")).toEqual(true);
+    expect(html.includes("place-content:between")).toEqual(true);
+    expect(html.includes("place-content:around")).toEqual(true);
+    expect(html.includes("place-content:evenly")).toEqual(true);
+    expect(html.includes("place-content:stretch")).toEqual(true);
+    expect(html.includes("place-content:inherit")).toEqual(true);
+    expect(html.includes("place-content:initial")).toEqual(true);
+    expect(html.includes("place-content:revert")).toEqual(true);
+    expect(html.includes("place-content:revert-layer")).toEqual(true);
+    expect(html.includes("place-content:unset")).toEqual(true);
   });
 });
