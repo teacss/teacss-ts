@@ -21,9 +21,18 @@ export type RuleGuidanceRow = {
   css?: string;
 };
 
+export type RuleReferenceSubgroup = {
+  title: string;
+  rows: readonly RuleGuidanceRow[];
+  dataValue?: string;
+  hideTitle?: boolean;
+  tokenColumns?: number;
+};
+
 export type RuleReferenceGroup = {
   title: string;
   rows: readonly RuleGuidanceRow[];
+  sections?: readonly RuleReferenceSubgroup[];
   dataValue?: string;
   hideTitle?: boolean;
   preview?: ReactNode;
@@ -41,6 +50,9 @@ const separatedReferenceGroup: CSSProperties = { ...referenceGroup, borderTop: "
 const referenceGroupHeader: CSSProperties = { display: "flex", flexWrap: "wrap", alignItems: "center", gap: "6px 10px", minWidth: 0 };
 const referenceGroupTitle: CSSProperties = { margin: 0, fontFamily: ruleMono, fontSize: 12, fontWeight: 650, color: "color-mix(in oklab, currentColor 55%, transparent)" };
 const referenceGroupPreview: CSSProperties = { display: "flex", flexWrap: "wrap", alignItems: "center", gap: 3, minWidth: 0 };
+const referenceSubgroups: CSSProperties = { display: "grid", gap: 8, minWidth: 0 };
+const referenceSubgroup: CSSProperties = { display: "grid", gap: 4, minWidth: 0 };
+const referenceSubgroupTitle: CSSProperties = { margin: 0, fontFamily: ruleMono, fontSize: 11.5, fontWeight: 650, color: "color-mix(in oklab, currentColor 48%, transparent)" };
 const referenceTokenList: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 8, minWidth: 0, fontFamily: ruleMono, fontSize: 12.5, whiteSpace: "normal", overflowWrap: "anywhere" };
 const referenceTokenItem: CSSProperties = { maxWidth: "100%", minWidth: 0, overflowWrap: "anywhere", wordBreak: "break-word" };
 const referenceTokenGrid = (columns: number): CSSProperties => ({ ...referenceTokenList, "--rr-token-columns": columns, display: "grid", alignItems: "center" }) as CSSProperties;
@@ -248,6 +260,22 @@ function StaticRuleToken({ className }: { className: string }) {
   );
 }
 
+function RuleReferenceTokenList({ anchorPrefix, groupIndex, rows, sectionIndex, tokenColumns }: { anchorPrefix: string; groupIndex: number; rows: readonly RuleGuidanceRow[]; sectionIndex?: number; tokenColumns?: number }) {
+  const anchorPart = sectionIndex == null ? `${groupIndex}` : `${groupIndex}-${sectionIndex}`;
+
+  return (
+    <div className="rr-token-list" style={tokenColumns ? referenceTokenGrid(tokenColumns) : referenceTokenList} data-token-columns={tokenColumns}>
+      {rows.map((row, rowIndex) => {
+        const anchor = `--rr-${anchorPrefix}-${anchorPart}-${rowIndex}`;
+        const tooltipId = `rr-${anchorPrefix}-${anchorPart}-${rowIndex}`;
+
+        if (row.css) return <RuleGuidanceToken key={row.className} row={{ className: row.className, css: row.css }} anchor={anchor} tooltipId={tooltipId} guidance={row.guidance} />;
+        return <StaticRuleToken key={row.className} className={row.className} />;
+      })}
+    </div>
+  );
+}
+
 export function RuleReferenceSection({ groups, anchorPrefix, groupDataAttribute }: { groups: readonly RuleReferenceGroup[]; anchorPrefix: string; groupDataAttribute?: `data-${string}` }) {
   const examplesContext = useStandardExamplesContext();
   if (examplesContext?.suppressInlineReferences) return null;
@@ -269,15 +297,18 @@ export function RuleReferenceSection({ groups, anchorPrefix, groupDataAttribute 
                   </div>
                 ) : null}
               </div>
-              <div className="rr-token-list" style={group.tokenColumns ? referenceTokenGrid(group.tokenColumns) : referenceTokenList} data-token-columns={group.tokenColumns}>
-                {group.rows.map((row, rowIndex) =>
-                  row.css ? (
-                    <RuleGuidanceToken key={row.className} row={{ className: row.className, css: row.css }} anchor={`--rr-${anchorPrefix}-${groupIndex}-${rowIndex}`} tooltipId={`rr-${anchorPrefix}-${groupIndex}-${rowIndex}`} guidance={row.guidance} />
-                  ) : (
-                    <StaticRuleToken key={row.className} className={row.className} />
-                  ),
-                )}
-              </div>
+              {group.sections ? (
+                <div style={referenceSubgroups}>
+                  {group.sections.map((section, sectionIndex) => (
+                    <div key={`${section.title}-${sectionIndex}`} style={referenceSubgroup} data-reference-subgroup={section.dataValue ?? section.title}>
+                      {section.hideTitle ? null : <p style={referenceSubgroupTitle}>{section.title}</p>}
+                      <RuleReferenceTokenList anchorPrefix={anchorPrefix} groupIndex={groupIndex} rows={section.rows} sectionIndex={sectionIndex} tokenColumns={section.tokenColumns ?? group.tokenColumns} />
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <RuleReferenceTokenList anchorPrefix={anchorPrefix} groupIndex={groupIndex} rows={group.rows} tokenColumns={group.tokenColumns} />
+              )}
             </fieldset>
           );
         })}

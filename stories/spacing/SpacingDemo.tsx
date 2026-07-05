@@ -2,7 +2,7 @@ import { type CSSProperties, Fragment, type ReactNode } from "react";
 import { type CssWideKeyword, cssWideKeywordGuidance, cssWideKeywords } from "../_shared/cssWideKeywords";
 import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
 import { TokenLabel } from "../_shared/DemoPrimitives";
-import { type RuleGuidanceRow, type RuleReferenceGroup, type RuleTokenGroup, type RuleTokenRow } from "../_shared/RuleTokenGallery";
+import { type RuleGuidanceRow, type RuleReferenceGroup, type RuleReferenceSubgroup, type RuleTokenGroup, type RuleTokenRow } from "../_shared/RuleTokenGallery";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
 import { tokenGroupsByTokenValue, tokenValueFromClassName } from "../_shared/tokenReferenceRows";
 
@@ -672,6 +672,18 @@ function guidanceRowsForSpacingGroups(groups: readonly RuleTokenGroup[], kind: "
   );
 }
 
+function guidanceSectionsForSpacingGroups(groups: readonly RuleTokenGroup[], kind: "padding" | "margin" | "space"): RuleReferenceSubgroup[] {
+  return groups.map((group) => ({
+    title: group.title,
+    dataValue: group.title,
+    rows: group.rows.map((row) => ({
+      className: row.className,
+      css: row.css,
+      guidance: spacingValueGuidance(tokenValueFromClassName(row.className), group.title, kind),
+    })),
+  }));
+}
+
 function spacingGlobalRows(groups: readonly RuleTokenGroup[]): RuleGuidanceRow[] {
   return groups.flatMap((group) => {
     const prefix = group.rows[0]?.className.split(":")[0];
@@ -682,6 +694,24 @@ function spacingGlobalRows(groups: readonly RuleTokenGroup[]): RuleGuidanceRow[]
       css: `${group.title}:${keyword};`,
       guidance: cssWideKeywordGuidance(readableTarget(group.title), keyword),
     }));
+  });
+}
+
+function spacingGlobalSections(groups: readonly RuleTokenGroup[]): RuleReferenceSubgroup[] {
+  return groups.map((group) => {
+    const prefix = group.rows[0]?.className.split(":")[0];
+
+    return {
+      title: group.title,
+      dataValue: group.title,
+      rows: prefix
+        ? cssWideKeywords.map((keyword: CssWideKeyword) => ({
+            className: `${prefix}:${keyword}`,
+            css: `${group.title}:${keyword};`,
+            guidance: cssWideKeywordGuidance(readableTarget(group.title), keyword),
+          }))
+        : [],
+    };
   });
 }
 
@@ -697,12 +727,8 @@ function PaddingReferencePreview({ labels }: { labels: readonly string[] }) {
   );
 }
 
-function paddingReferenceRows(groups: readonly RuleTokenGroup[]) {
-  return guidanceRowsForSpacingGroups(groups, "padding");
-}
-
-function paddingReferenceRowsForValues(groups: readonly RuleTokenGroup[], values: readonly string[]) {
-  return paddingReferenceRows(tokenGroupsByTokenValue(groups, values));
+function paddingReferenceSectionsForValues(groups: readonly RuleTokenGroup[], values: readonly string[]) {
+  return guidanceSectionsForSpacingGroups(tokenGroupsByTokenValue(groups, values), "padding");
 }
 
 function marginReferenceRows(groups: readonly RuleTokenGroup[]) {
@@ -731,19 +757,22 @@ function PaddingTokenReference() {
       title: tokenReferenceTitles.themeTokens,
       dataValue: "theme-tokens",
       preview: <PaddingReferencePreview labels={["p:1x", "px:1x", "pt:1x", "..."]} />,
-      rows: paddingReferenceRowsForValues(paddingReferenceGroups, paddingThemeScaleValues),
+      rows: [],
+      sections: paddingReferenceSectionsForValues(paddingReferenceGroups, paddingThemeScaleValues),
     },
     {
       title: tokenReferenceTitles.supportedForms,
       dataValue: "supported-forms",
       preview: <PaddingReferencePreview labels={["p:0", "p:10px", "px:*", "pt:*", "$value", "[...]"]} />,
-      rows: paddingReferenceRowsForValues(paddingReferenceGroups, paddingSupportedFormValues),
+      rows: [],
+      sections: paddingReferenceSectionsForValues(paddingReferenceGroups, paddingSupportedFormValues),
     },
     {
       title: tokenReferenceTitles.globalKeywords,
       dataValue: "global-keywords",
       preview: <PaddingReferencePreview labels={["inherit", "initial", "unset"]} />,
-      rows: spacingGlobalRows(paddingReferenceGroups),
+      rows: [],
+      sections: spacingGlobalSections(paddingReferenceGroups),
     },
   ];
 
