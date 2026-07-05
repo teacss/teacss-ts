@@ -19,6 +19,7 @@ type StandardGeneratedTokenReferenceProps = {
   cssKeywordTitle?: string;
   extraRows?: readonly GeneratedGuidanceRow[];
   isSupportedForm?: (row: GeneratedGuidanceRow) => boolean;
+  property?: string;
   rows: readonly GeneratedGuidanceRow[];
 };
 
@@ -68,7 +69,22 @@ function defaultIsSupportedForm(row: GeneratedGuidanceRow) {
   return false;
 }
 
-export function StandardGeneratedTokenReference({ anchorPrefix, cssKeywordTitle = tokenReferenceTitles.cssKeywords, extraRows, isSupportedForm = defaultIsSupportedForm, rows }: StandardGeneratedTokenReferenceProps) {
+function displayCssKeywordSections(rows: readonly GeneratedGuidanceRow[]) {
+  return [
+    {
+      title: "display",
+      dataValue: "display",
+      rows: referenceRows(rows.filter((row) => row.className.startsWith("display:"))),
+    },
+    {
+      title: "display aliases",
+      dataValue: "display-aliases",
+      rows: referenceRows(rows.filter((row) => !row.className.includes(":"))),
+    },
+  ].filter((section) => section.rows.length > 0);
+}
+
+export function StandardGeneratedTokenReference({ anchorPrefix, cssKeywordTitle = tokenReferenceTitles.cssKeywords, extraRows, isSupportedForm = defaultIsSupportedForm, property = "", rows }: StandardGeneratedTokenReferenceProps) {
   const allRows = withAdditionalRows(rows, extraRows);
   const cssKeywordRows = allRows.filter((row) => !isSupportedForm(row) && !isGlobalKeywordValue(row.value));
   const supportedRows = allRows.filter((row) => isSupportedForm(row));
@@ -76,11 +92,20 @@ export function StandardGeneratedTokenReference({ anchorPrefix, cssKeywordTitle 
   const groups: RuleReferenceGroup[] = [];
 
   if (cssKeywordRows.length) {
-    groups.push({
-      title: cssKeywordTitle,
-      dataValue: "css-keywords",
-      rows: referenceRows(cssKeywordRows),
-    });
+    if (property === "display") {
+      groups.push({
+        title: cssKeywordTitle,
+        dataValue: "css-keywords",
+        rows: [],
+        sections: displayCssKeywordSections(cssKeywordRows),
+      });
+    } else {
+      groups.push({
+        title: cssKeywordTitle,
+        dataValue: "css-keywords",
+        rows: referenceRows(cssKeywordRows),
+      });
+    }
   }
 
   if (supportedRows.length) {
@@ -136,7 +161,7 @@ export function StandardGeneratedDemo({
       title={title}
       intro={intro}
       examplesNote={examplesNote}
-      reference={<StandardGeneratedTokenReference anchorPrefix={anchorPrefix ?? property} cssKeywordTitle={cssKeywordTitle} extraRows={extraReferenceRows} isSupportedForm={isSupportedForm} rows={rows} />}
+      reference={<StandardGeneratedTokenReference anchorPrefix={anchorPrefix ?? property} cssKeywordTitle={cssKeywordTitle} extraRows={extraReferenceRows} isSupportedForm={isSupportedForm} property={property} rows={rows} />}
       referenceNote={referenceNote ?? `CSS keywords, TeaCSS-supported forms, and global keywords for ${property}.`}
     >
       <CoreExampleGroups
