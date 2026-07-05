@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { FlexDirectionDemo, OrderDemo } from "./FlexboxDemo";
+import { FlexDirectionDemo, FlexShrinkDemo, OrderDemo } from "./FlexboxDemo";
 
 describe("FlexDirectionDemo", () => {
   it("organizes examples across implemented flex-direction forms", () => {
@@ -44,5 +44,26 @@ describe("OrderDemo", () => {
     expect(html.includes("order:revert")).toEqual(true);
     expect(html.includes("order:revert-layer")).toEqual(true);
     expect(html.includes("order:unset")).toEqual(true);
+  });
+});
+
+describe("FlexShrinkDemo", () => {
+  it("organizes examples across flex-shrink values, aliases, dynamic forms, and globals", () => {
+    const html = renderToStaticMarkup(<FlexShrinkDemo />);
+
+    expect(html.includes("Default shrinking")).toEqual(true);
+    expect(html.includes("No shrinking")).toEqual(true);
+    expect(html.includes("Dynamic values")).toEqual(true);
+    expect(html.includes("Global keywords")).toEqual(true);
+    expect(html.includes("flex-shrink:1")).toEqual(true);
+    expect(html.includes("flex-shrink:0")).toEqual(true);
+    expect(html.includes("flex-shrink:none")).toEqual(true);
+    expect(html.includes("flex-shrink:[--var]")).toEqual(true);
+    expect(html.includes("flex-shrink:$x")).toEqual(true);
+    expect(html.includes("flex-shrink:inherit")).toEqual(true);
+    expect(html.includes("flex-shrink:initial")).toEqual(true);
+    expect(html.includes("flex-shrink:revert")).toEqual(true);
+    expect(html.includes("flex-shrink:revert-layer")).toEqual(true);
+    expect(html.includes("flex-shrink:unset")).toEqual(true);
   });
 });

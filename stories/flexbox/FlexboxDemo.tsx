@@ -20,8 +20,11 @@ const flexDirectionSampleLabel: CSSProperties = { margin: 0, fontSize: 12, color
 const orderSamples: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 10, alignItems: "flex-start" };
 const orderSample: CSSProperties = { display: "grid", gap: 6, flex: "1 1 300px", minWidth: 0 };
 const orderSampleLabel: CSSProperties = { margin: 0, fontSize: 12, color: "color-mix(in oklab, currentColor 58%, transparent)", overflowWrap: "anywhere", wordBreak: "break-word" };
+const flexShrinkSamples: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 10, alignItems: "flex-start" };
+const flexShrinkSample: CSSProperties = { display: "grid", gap: 6, flex: "1 1 300px", minWidth: 0 };
+const flexShrinkSampleLabel: CSSProperties = { margin: 0, fontSize: 12, color: "color-mix(in oklab, currentColor 58%, transparent)", overflowWrap: "anywhere", wordBreak: "break-word" };
 const flexboxSourceHint =
-  "flex flex-direction:row flex-direction:row-reverse flex-direction:column flex-direction:column-reverse flex-row flex-row-reverse flex-column flex-column-reverse flex-wrap:nowrap flex-wrap:wrap flex-wrap:wrap-reverse flex-nowrap flex-wrap flex-wrap-reverse flex:none flex:initial flex:auto flex:1 flex:2 flex:[2_2_0%] flex:$x flex-basis:auto flex-basis:full flex-basis:content flex-basis:min flex-basis:max flex-basis:fit flex-basis:stretch flex-basis:1c flex-basis:2c flex-basis:3c flex-basis:4c flex-basis:5c flex-basis:6c flex-basis:7c flex-basis:8c flex-basis:9c flex-basis:[10rem] flex-basis:$x flex-grow:0 flex-grow:1 flex-grow:2 flex-shrink:0 flex-shrink:1 flex-shrink:none order:first order:last order:none order:0 order:1 order:2 order:-2 order:[3] order:$x order:inherit order:initial order:revert order:revert-layer order:unset gap:0 gap:normal gap:1x gap:2x gap:3x gap:4x gap:5x gap:6x gap:7x gap:8x gap:9x gap-x:1x gap-x:4x gap-y:1x gap-y:4x grid grid-columns:3";
+  "flex flex-direction:row flex-direction:row-reverse flex-direction:column flex-direction:column-reverse flex-row flex-row-reverse flex-column flex-column-reverse flex-wrap:nowrap flex-wrap:wrap flex-wrap:wrap-reverse flex-nowrap flex-wrap flex-wrap-reverse flex:none flex:initial flex:auto flex:1 flex:2 flex:[2_2_0%] flex:$x flex-basis:auto flex-basis:full flex-basis:content flex-basis:min flex-basis:max flex-basis:fit flex-basis:stretch flex-basis:1c flex-basis:2c flex-basis:3c flex-basis:4c flex-basis:5c flex-basis:6c flex-basis:7c flex-basis:8c flex-basis:9c flex-basis:[10rem] flex-basis:$x flex-grow:0 flex-grow:1 flex-grow:2 flex-shrink:0 flex-shrink:1 flex-shrink:none flex-shrink:[--var] flex-shrink:$x flex-shrink:inherit flex-shrink:initial flex-shrink:revert flex-shrink:revert-layer flex-shrink:unset order:first order:last order:none order:0 order:1 order:2 order:-2 order:[3] order:$x order:inherit order:initial order:revert order:revert-layer order:unset gap:0 gap:normal gap:1x gap:2x gap:3x gap:4x gap:5x gap:6x gap:7x gap:8x gap:9x gap-x:1x gap-x:4x gap-y:1x gap-y:4x grid grid-columns:3";
 
 type FlexboxExampleGroup = CoreExampleGroup<ReactNode>;
 type FlexboxRow = GeneratedGuidanceRow;
@@ -272,6 +275,19 @@ function OrderSample({ children, label, style }: { children: ReactNode; label: s
         <TokenLabel>{label}</TokenLabel>
       </p>
       <div className="flex gap:2x" style={{ ...frame, minHeight: 78, alignItems: "center", flexWrap: "wrap", ...style }}>
+        {children}
+      </div>
+    </div>
+  );
+}
+
+function FlexShrinkSample({ children, label, style }: { children: ReactNode; label: string; style?: CSSProperties }) {
+  return (
+    <div style={flexShrinkSample}>
+      <p style={flexShrinkSampleLabel}>
+        <TokenLabel>{label}</TokenLabel>
+      </p>
+      <div className="flex gap:2x" style={{ ...frame, width: "min(100%, 270px)", minHeight: 78, alignItems: "center", overflow: "hidden", ...style }}>
         {children}
       </div>
     </div>
@@ -558,33 +574,78 @@ export function FlexShrinkDemo() {
     <FlexboxCanvas
       title="flex-shrink"
       intro="Controls how much an item shrinks when space runs short."
-      examplesNote="Core flex-shrink examples: default shrinking, no shrinking, and the readable none alias."
+      examplesNote="Core flex-shrink examples: default shrinking, no shrinking, dynamic values, and global cascade keywords."
       reference={<FlexboxTokenReference anchorPrefix="flexbox-flex-shrink" globalKeywordPrefixes={[{ prefix: "flex-shrink", property: "flex-shrink" }]} rows={rows} supportedFormRows={supportedFormRows} supportedFormValues={["0", "1", "none"]} />}
       referenceNote="Numeric values, the TeaCSS none alias, dynamic forms, and global keywords for flex-shrink."
     >
       <FlexboxCoreExamples
         groups={[
           {
-            title: "Supported forms",
-            note: "flex-shrink:1 allows a tight line to compress the item; 0 and none keep the item at its basis.",
+            title: "Default shrinking",
+            note: "flex-shrink:1 lets the item compress when the flex line is tighter than its preferred width.",
             samples: [
-              <div key="one" className="flex gap:2x" style={{ ...frame, width: 220 }}>
-                <DemoBox className="flex-shrink:1" style={{ width: 160 }}>
-                  shrink:1
-                </DemoBox>
-                <DemoBox>other</DemoBox>
+              <div key="default" style={flexShrinkSamples}>
+                <FlexShrinkSample label="flex-shrink:1">
+                  <DemoBox className="flex-shrink:1" style={{ width: 190, minWidth: 0 }}>
+                    flex-shrink:1
+                  </DemoBox>
+                  <DemoBox style={{ flexShrink: 0 }}>other</DemoBox>
+                </FlexShrinkSample>
               </div>,
-              <div key="zero" className="flex gap:2x" style={{ ...frame, width: 220 }}>
-                <DemoBox className="flex-shrink:0" style={{ width: 160 }}>
-                  shrink:0
-                </DemoBox>
-                <DemoBox>other</DemoBox>
+            ],
+          },
+          {
+            title: "No shrinking",
+            note: "flex-shrink:0 and flex-shrink:none both keep the item at its basis when the line gets tight.",
+            samples: [
+              <div key="no-shrink" style={flexShrinkSamples}>
+                <FlexShrinkSample label="flex-shrink:0">
+                  <DemoBox className="flex-shrink:0" style={{ width: 190 }}>
+                    flex-shrink:0
+                  </DemoBox>
+                  <DemoBox style={{ flexShrink: 0 }}>other</DemoBox>
+                </FlexShrinkSample>
+                <FlexShrinkSample label="flex-shrink:none">
+                  <DemoBox className="flex-shrink:none" style={{ width: 190 }}>
+                    flex-shrink:none
+                  </DemoBox>
+                  <DemoBox style={{ flexShrink: 0 }}>other</DemoBox>
+                </FlexShrinkSample>
               </div>,
-              <div key="none" className="flex gap:2x" style={{ ...frame, width: 220 }}>
-                <DemoBox className="flex-shrink:none" style={{ width: 160 }}>
-                  shrink:none
-                </DemoBox>
-                <DemoBox>other</DemoBox>
+            ],
+          },
+          {
+            title: "Dynamic values",
+            note: "Bracket syntax and value-side variables keep custom shrink factors explicit when component data supplies them.",
+            samples: [
+              <div key="dynamic" style={flexShrinkSamples}>
+                <FlexShrinkSample label="flex-shrink:[--var]" style={{ "--var": "2" } as CSSProperties}>
+                  <DemoBox className="flex-shrink:[--var]" style={{ width: 190, minWidth: 0 }}>
+                    flex-shrink:[--var]
+                  </DemoBox>
+                  <DemoBox style={{ flexShrink: 0 }}>other</DemoBox>
+                </FlexShrinkSample>
+                <FlexShrinkSample label="flex-shrink:$x" style={{ "--x": "0" } as CSSProperties}>
+                  <DemoBox className="flex-shrink:$x" style={{ width: 190 }}>
+                    flex-shrink:$x
+                  </DemoBox>
+                  <DemoBox style={{ flexShrink: 0 }}>other</DemoBox>
+                </FlexShrinkSample>
+              </div>,
+            ],
+          },
+          {
+            title: "Global keywords",
+            note: "Global cascade keywords are available when shrink behavior should inherit, reset, or roll back through the cascade.",
+            samples: [
+              <div key="globals" style={flexShrinkSamples}>
+                <FlexShrinkSample label="flex-shrink global keywords" style={{ width: "min(100%, 520px)" }}>
+                  <DemoBox className="flex-shrink:inherit">flex-shrink:inherit</DemoBox>
+                  <DemoBox className="flex-shrink:initial">flex-shrink:initial</DemoBox>
+                  <DemoBox className="flex-shrink:revert">flex-shrink:revert</DemoBox>
+                  <DemoBox className="flex-shrink:revert-layer">flex-shrink:revert-layer</DemoBox>
+                  <DemoBox className="flex-shrink:unset">flex-shrink:unset</DemoBox>
+                </FlexShrinkSample>
               </div>,
             ],
           },
