@@ -69,16 +69,36 @@ function defaultIsSupportedForm(row: GeneratedGuidanceRow) {
   return false;
 }
 
-function displayCssKeywordSections(rows: readonly GeneratedGuidanceRow[]) {
+const groupedCssKeywordProperties = {
+  display: {
+    aliasDataValue: "display-aliases",
+    aliasTitle: "display aliases",
+    prefixedDataValue: "display",
+    prefixedPrefix: "display:",
+    prefixedTitle: "display",
+  },
+  visibility: {
+    aliasDataValue: "visibility-aliases",
+    aliasTitle: "visibility aliases",
+    prefixedDataValue: "visibility",
+    prefixedPrefix: "vis:",
+    prefixedTitle: "visibility",
+  },
+} as const;
+
+function groupedCssKeywordSections(property: string, rows: readonly GeneratedGuidanceRow[]) {
+  const group = groupedCssKeywordProperties[property as keyof typeof groupedCssKeywordProperties];
+  if (!group) return null;
+
   return [
     {
-      title: "display",
-      dataValue: "display",
-      rows: referenceRows(rows.filter((row) => row.className.startsWith("display:"))),
+      title: group.prefixedTitle,
+      dataValue: group.prefixedDataValue,
+      rows: referenceRows(rows.filter((row) => row.className.startsWith(group.prefixedPrefix))),
     },
     {
-      title: "display aliases",
-      dataValue: "display-aliases",
+      title: group.aliasTitle,
+      dataValue: group.aliasDataValue,
       rows: referenceRows(rows.filter((row) => !row.className.includes(":"))),
     },
   ].filter((section) => section.rows.length > 0);
@@ -92,12 +112,13 @@ export function StandardGeneratedTokenReference({ anchorPrefix, cssKeywordTitle 
   const groups: RuleReferenceGroup[] = [];
 
   if (cssKeywordRows.length) {
-    if (property === "display") {
+    const cssKeywordSections = groupedCssKeywordSections(property, cssKeywordRows);
+    if (cssKeywordSections) {
       groups.push({
         title: cssKeywordTitle,
         dataValue: "css-keywords",
         rows: [],
-        sections: displayCssKeywordSections(cssKeywordRows),
+        sections: cssKeywordSections,
       });
     } else {
       groups.push({

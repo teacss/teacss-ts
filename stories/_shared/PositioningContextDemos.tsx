@@ -125,6 +125,95 @@ const displayExampleGroups: readonly StandardGeneratedExampleGroup[] = [
   },
 ];
 
+const visibilitySamples: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 10, alignItems: "flex-start" };
+const visibilitySample: CSSProperties = { display: "grid", gap: 6, flex: "1 1 220px", minWidth: 0 };
+const visibilitySampleLabel: CSSProperties = { margin: 0, fontSize: 12, color: "color-mix(in oklab, currentColor 58%, transparent)", overflowWrap: "anywhere", wordBreak: "break-word" };
+const visibilitySurface: CSSProperties = { ...frame, minHeight: 74, padding: 12, overflow: "auto", boxSizing: "border-box" };
+
+function VisibilityToken({ className }: { className: string }) {
+  return <TokenLabel>{className}</TokenLabel>;
+}
+
+function VisibilityInlineSample({ className, target = "target" }: { className: string; target?: string }) {
+  return (
+    <div style={visibilitySample}>
+      <p style={visibilitySampleLabel}>
+        <VisibilityToken className={className} />
+      </p>
+      <div style={{ ...visibilitySurface, display: "flex", gap: 8, alignItems: "center" }}>
+        <span style={box}>before</span>
+        <span className={className} style={box}>
+          {target}
+        </span>
+        <span style={box}>after</span>
+      </div>
+    </div>
+  );
+}
+
+function VisibilityCollapseSample({ className }: { className: string }) {
+  return (
+    <div style={visibilitySample}>
+      <p style={visibilitySampleLabel}>
+        <VisibilityToken className={className} />
+      </p>
+      <div style={visibilitySurface}>
+        <table style={{ borderCollapse: "collapse", minWidth: 180 }}>
+          <tbody>
+            <tr>
+              <td style={box}>row 1</td>
+            </tr>
+            <tr className={className}>
+              <td style={box}>row 2</td>
+            </tr>
+            <tr>
+              <td style={box}>row 3</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+}
+
+const visibilityExampleGroups: readonly StandardGeneratedExampleGroup[] = [
+  {
+    title: "Visibility keywords",
+    note: "vis:visible paints the element normally. vis:hidden hides painting while preserving the element's layout slot.",
+    samples: [
+      {
+        key: "visibility-keywords",
+        node: (
+          <div style={visibilitySamples}>
+            <VisibilityInlineSample className="vis:visible" target="visible" />
+            <VisibilityInlineSample className="vis:hidden" target="hidden" />
+          </div>
+        ),
+      },
+    ],
+  },
+  {
+    title: "Bare aliases",
+    note: "visible and invisible emit the same common visibility states without the vis: prefix.",
+    samples: [
+      {
+        key: "visibility-aliases",
+        node: (
+          <div style={visibilitySamples}>
+            <VisibilityInlineSample className="visible" target="visible" />
+            <VisibilityInlineSample className="invisible" target="invisible" />
+          </div>
+        ),
+      },
+    ],
+  },
+  {
+    title: "Table collapse",
+    note: "vis:collapse collapses table rows or columns where supported; otherwise it behaves much like hidden.",
+    samples: [{ key: "visibility-collapse", node: <VisibilityCollapseSample className="vis:collapse" /> }],
+  },
+];
+
 // Per-property demos keep reference tokens and visual examples together; each
 // token carries its specific usage explanation in the hover card.
 
@@ -175,41 +264,14 @@ export function PositionDemo() {
 
 export function VisibilityDemo() {
   return (
-    <PositioningCanvas title="visibility" intro="Hides an element while keeping (or collapsing) its layout space." property="visibility" label="vis:" note="Visibility changes painting without removing the element from layout. Bare aliases cover the common visible, invisible, and collapse states.">
-      <div style={{ ...frame, display: "flex", gap: 8 }}>
-        <span style={box}>visible</span>
-        <span className="vis:hidden" style={box}>
-          hidden
-        </span>
-        <span style={box}>visible</span>
-      </div>
-
-      <div style={{ ...frame, display: "flex", gap: 8 }}>
-        <span className="visible" style={box}>
-          visible
-        </span>
-        <span className="invisible" style={box}>
-          invisible
-        </span>
-        <span className="visible" style={box}>
-          visible
-        </span>
-      </div>
-
-      <table style={{ ...frame, borderCollapse: "collapse" }}>
-        <tbody>
-          <tr>
-            <td style={{ ...box }}>row 1</td>
-          </tr>
-          <tr className="vis:collapse">
-            <td style={{ ...box }}>row 2 (collapsed)</td>
-          </tr>
-          <tr>
-            <td style={{ ...box }}>row 3</td>
-          </tr>
-        </tbody>
-      </table>
-    </PositioningCanvas>
+    <PositioningCanvas
+      title="visibility"
+      intro="Hides an element while keeping (or collapsing) its layout space."
+      property="visibility"
+      label="vis:"
+      note="Visibility changes painting without removing the element from layout. Bare aliases cover the common visible, invisible, and collapse states."
+      exampleGroups={visibilityExampleGroups}
+    />
   );
 }
 
