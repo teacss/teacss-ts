@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { ContainDemo, ContainerNameDemo, ContainerTypeDemo, ContainIntrinsicSizeDemo, ContentVisibilityDemo } from "./ContainmentDemo";
+import { ContainDemo, ContainerNameDemo, ContainerTypeDemo, ContainIntrinsicSizeDemo, ContainIntrinsicWidthDemo, ContentVisibilityDemo } from "./ContainmentDemo";
 
 describe("ContainerTypeDemo", () => {
   it("organizes examples across query container modes, dynamic forms, and globals", () => {
@@ -66,6 +66,29 @@ describe("ContainIntrinsicSizeDemo", () => {
     expect(html.includes("contain-intrinsic-size:revert")).toEqual(true);
     expect(html.includes("contain-intrinsic-size:revert-layer")).toEqual(true);
     expect(html.includes("contain-intrinsic-size:unset")).toEqual(true);
+  });
+});
+
+describe("ContainIntrinsicWidthDemo", () => {
+  it("organizes examples across width placeholders, value forms, and globals", () => {
+    const html = renderToStaticMarkup(<ContainIntrinsicWidthDemo />);
+
+    expect(html.includes("No placeholder")).toEqual(true);
+    expect(html.includes("Exact CSS length")).toEqual(true);
+    expect(html.includes("TeaCSS px shorthand")).toEqual(true);
+    expect(html.includes("Auto fallback")).toEqual(true);
+    expect(html.includes("Supported value forms")).toEqual(true);
+    expect(html.includes("Global keywords")).toEqual(true);
+    expect(html.includes("contain-intrinsic-width:none")).toEqual(true);
+    expect(html.includes("contain-intrinsic-width:300px")).toEqual(true);
+    expect(html.includes("contain-intrinsic-width:300")).toEqual(true);
+    expect(html.includes("contain-intrinsic-width:[auto_300px]")).toEqual(true);
+    expect(html.includes("contain-intrinsic-width:$x")).toEqual(true);
+    expect(html.includes("contain-intrinsic-width:inherit")).toEqual(true);
+    expect(html.includes("contain-intrinsic-width:initial")).toEqual(true);
+    expect(html.includes("contain-intrinsic-width:revert")).toEqual(true);
+    expect(html.includes("contain-intrinsic-width:revert-layer")).toEqual(true);
+    expect(html.includes("contain-intrinsic-width:unset")).toEqual(true);
   });
 });
 

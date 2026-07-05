@@ -243,6 +243,22 @@ const containIntrinsicSizeGlobalRows: ContainmentReferenceRow[] = cssWideGuidanc
   value: row.className.slice(row.className.indexOf(":") + 1),
 }));
 
+const containIntrinsicWidthSupportedFormRows: ContainmentReferenceRow[] = [
+  {
+    className: "contain-intrinsic-width:$x",
+    css: "contain-intrinsic-width:var(--x);",
+    guidance: "Reads the skipped-content placeholder width from a value-side CSS variable.",
+    value: "$x",
+  },
+];
+
+const containIntrinsicWidthGlobalRows: ContainmentReferenceRow[] = cssWideGuidanceRows("contain-intrinsic-width", "contain-intrinsic-width").map((row) => ({
+  className: row.className,
+  css: row.css ?? `contain-intrinsic-width:${row.className.slice(row.className.indexOf(":") + 1)};`,
+  guidance: row.guidance,
+  value: row.className.slice(row.className.indexOf(":") + 1),
+}));
+
 function ContainBox({ children, className, label, style }: { children: ReactNode; className: string; label: ReactNode; style?: CSSProperties }) {
   return (
     <Sample label={label} style={containSample}>
@@ -258,6 +274,18 @@ function ContainIntrinsicSizeBox({ children, className, label, skipped = true, s
     <Sample label={label} style={intrinsicSizeSample}>
       <div style={intrinsicSizeStage}>
         <div className={skipped ? `content-vis:hidden ${className}` : className} style={{ ...intrinsicSizePlaceholder, ...style }}>
+          {children}
+        </div>
+      </div>
+    </Sample>
+  );
+}
+
+function ContainIntrinsicWidthBox({ children, className, label, skipped = true, style }: { children: ReactNode; className: string; label: ReactNode; skipped?: boolean; style?: CSSProperties }) {
+  return (
+    <Sample label={label} style={intrinsicSizeSample}>
+      <div style={intrinsicSizeStage}>
+        <div className={skipped ? `content-vis:hidden ${className}` : className} style={{ ...intrinsicSizePlaceholder, minHeight: 44, ...style }}>
           {children}
         </div>
       </div>
@@ -800,26 +828,76 @@ export function ContainIntrinsicWidthDemo() {
     <DemoCanvasWithReference
       title="contain-intrinsic-width"
       intro="The width axis of contain-intrinsic-size: placeholder width for skipped content."
-      examplesNote="Core contain-intrinsic-width examples: explicit lengths and auto fallback forms."
-      reference={<ContainmentTokenReference property="contain-intrinsic-width" cssKeywordValues={["none"]} supportedFormValues={["300px", "300", "[auto_300px]"]} />}
-      referenceNote="CSS keywords and TeaCSS-supported forms for contain-intrinsic-width."
+      examplesNote="Core contain-intrinsic-width examples: no placeholder, explicit widths, px shorthand, auto fallback forms, dynamic values, and cascade keywords."
+      reference={<ContainmentTokenReference property="contain-intrinsic-width" cssKeywordValues={["none"]} supportedFormValues={["300px", "300", "[auto_300px]", "$x"]} supportedFormRows={containIntrinsicWidthSupportedFormRows} globalKeywordRows={containIntrinsicWidthGlobalRows} />}
+      referenceNote="CSS keywords, TeaCSS-supported forms, and global keywords for contain-intrinsic-width."
     >
       <ContainmentCoreExamples
         groups={[
           {
-            title: "Supported forms",
-            note: "The element is inline-block and hidden, so its visible width comes from the class.",
+            title: "No placeholder",
+            note: "contain-intrinsic-width:none clears the skipped-content width placeholder, so hidden content contributes no reserved inline width.",
             samples: [
-              <Sample key="300px" label="contain-intrinsic-width:300px">
-                <div className="content-vis:hidden contain-intrinsic-width:300px" style={{ ...intrinsicBox, minHeight: 44 }}>
-                  hidden width
-                </div>
-              </Sample>,
-              <Sample key="auto" label="contain-intrinsic-width:[auto_300px]">
-                <div className="content-vis:hidden contain-intrinsic-width:[auto_300px]" style={{ ...intrinsicBox, minHeight: 44 }}>
-                  hidden width
-                </div>
-              </Sample>,
+              <ContainIntrinsicWidthBox key="none" label="contain-intrinsic-width:none" className="contain-intrinsic-width:none">
+                hidden width
+              </ContainIntrinsicWidthBox>,
+            ],
+          },
+          {
+            title: "Exact CSS length",
+            note: "An explicit CSS length reserves that placeholder width while rendering is skipped.",
+            samples: [
+              <ContainIntrinsicWidthBox key="300px" label="contain-intrinsic-width:300px" className="contain-intrinsic-width:300px">
+                hidden width
+              </ContainIntrinsicWidthBox>,
+            ],
+          },
+          {
+            title: "TeaCSS px shorthand",
+            note: "A bare number is normalized to px, so contain-intrinsic-width:300 emits a 300px placeholder width.",
+            samples: [
+              <ContainIntrinsicWidthBox key="300" label="contain-intrinsic-width:300" className="contain-intrinsic-width:300">
+                hidden width
+              </ContainIntrinsicWidthBox>,
+            ],
+          },
+          {
+            title: "Auto fallback",
+            note: "auto plus a fallback length lets the browser reuse the last remembered width, then fall back to the authored length.",
+            samples: [
+              <ContainIntrinsicWidthBox key="auto" label="contain-intrinsic-width:[auto_300px]" className="contain-intrinsic-width:[auto_300px]">
+                hidden width
+              </ContainIntrinsicWidthBox>,
+            ],
+          },
+          {
+            title: "Supported value forms",
+            note: "Value-side variables keep project-level placeholder widths inspectable in markup.",
+            samples: [
+              <ContainIntrinsicWidthBox key="variable" label="contain-intrinsic-width:$x" className="contain-intrinsic-width:$x" style={{ "--x": "auto 300px" } as CSSProperties}>
+                hidden width
+              </ContainIntrinsicWidthBox>,
+            ],
+          },
+          {
+            title: "Global keywords",
+            note: "Cascade keywords let contain-intrinsic-width inherit, reset, or roll back without changing the utility prefix.",
+            samples: [
+              <ContainIntrinsicWidthBox key="inherit" label="contain-intrinsic-width:inherit" className="contain-intrinsic-width:inherit" skipped={false}>
+                inherit
+              </ContainIntrinsicWidthBox>,
+              <ContainIntrinsicWidthBox key="initial" label="contain-intrinsic-width:initial" className="contain-intrinsic-width:initial" skipped={false}>
+                initial
+              </ContainIntrinsicWidthBox>,
+              <ContainIntrinsicWidthBox key="revert" label="contain-intrinsic-width:revert" className="contain-intrinsic-width:revert" skipped={false}>
+                revert
+              </ContainIntrinsicWidthBox>,
+              <ContainIntrinsicWidthBox key="revert-layer" label="contain-intrinsic-width:revert-layer" className="contain-intrinsic-width:revert-layer" skipped={false}>
+                revert-layer
+              </ContainIntrinsicWidthBox>,
+              <ContainIntrinsicWidthBox key="unset" label="contain-intrinsic-width:unset" className="contain-intrinsic-width:unset" skipped={false}>
+                unset
+              </ContainIntrinsicWidthBox>,
             ],
           },
         ]}
