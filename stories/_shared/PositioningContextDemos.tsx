@@ -1,8 +1,129 @@
+import type { CSSProperties, ReactNode } from "react";
 import { DemoSection } from "./DemoCanvas";
-import { demoCompactFrame as frame } from "./DemoPrimitives";
+import { demoCompactFrame as frame, TokenLabel } from "./DemoPrimitives";
 import { PositioningCanvas } from "./PositioningGuidance";
+import type { StandardGeneratedExampleGroup } from "./StandardGeneratedSections";
 
 const box = { background: "#0f766e", color: "#fff", padding: "6px 10px" } as const;
+const displaySamples: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 10, alignItems: "flex-start" };
+const displaySample: CSSProperties = { display: "grid", gap: 6, flex: "1 1 190px", minWidth: 0 };
+const displaySampleLabel: CSSProperties = { margin: 0, fontSize: 12, color: "color-mix(in oklab, currentColor 58%, transparent)", overflowWrap: "anywhere", wordBreak: "break-word" };
+const displaySurface: CSSProperties = { ...frame, minHeight: 74, padding: 12, overflow: "auto", boxSizing: "border-box" };
+const displayTextSurface: CSSProperties = { ...frame, minHeight: 74, padding: 12, overflow: "auto", boxSizing: "border-box", lineHeight: 1.8 };
+
+function DisplayToken({ className }: { className: string }) {
+  return <TokenLabel>{className}</TokenLabel>;
+}
+
+function DisplayContainerSample({ className, children, style }: { className: string; children: ReactNode; style?: CSSProperties }) {
+  return (
+    <div style={displaySample}>
+      <p style={displaySampleLabel}>
+        <DisplayToken className={className} />
+      </p>
+      <div className={className} style={{ ...displaySurface, ...style }}>
+        {children}
+      </div>
+    </div>
+  );
+}
+
+function DisplayTextSample({ className, children, style }: { className: string; children: ReactNode; style?: CSSProperties }) {
+  return (
+    <div style={displaySample}>
+      <p style={displaySampleLabel}>
+        <DisplayToken className={className} />
+      </p>
+      <div style={displayTextSurface}>
+        text{" "}
+        <span className={className} style={{ ...box, width: 92, ...style }}>
+          {children}
+        </span>{" "}
+        text wraps beside it
+      </div>
+    </div>
+  );
+}
+
+function DisplayNoneSample({ className }: { className: string }) {
+  return (
+    <div style={displaySample}>
+      <p style={displaySampleLabel}>
+        <DisplayToken className={className} />
+      </p>
+      <div style={{ ...displaySurface, display: "flex", gap: 8, alignItems: "center" }}>
+        <span style={box}>before</span>
+        <span className={className} style={box}>
+          removed
+        </span>
+        <span style={box}>after</span>
+      </div>
+    </div>
+  );
+}
+
+const displayExampleGroups: readonly StandardGeneratedExampleGroup[] = [
+  {
+    title: "Flex and grid containers",
+    note: "display:flex creates a one-dimensional flex container. display:grid creates a two-dimensional grid container.",
+    samples: [
+      {
+        key: "display-containers",
+        node: (
+          <div style={displaySamples}>
+            <DisplayContainerSample className="display:flex" style={{ gap: 8, alignItems: "center" }}>
+              <span style={box}>a</span>
+              <span style={box}>b</span>
+            </DisplayContainerSample>
+            <DisplayContainerSample className="display:grid" style={{ gap: 8, gridTemplateColumns: "repeat(3, minmax(0, 1fr))" }}>
+              <span style={box}>1</span>
+              <span style={box}>2</span>
+              <span style={box}>3</span>
+            </DisplayContainerSample>
+          </div>
+        ),
+      },
+    ],
+  },
+  {
+    title: "Inline participation",
+    note: "display:inline-block stays in text flow while accepting width and height. display:inline flows as text and ignores normal box sizing.",
+    samples: [
+      {
+        key: "display-inline",
+        node: (
+          <div style={displaySamples}>
+            <DisplayTextSample className="display:inline-block">inline-block</DisplayTextSample>
+            <DisplayTextSample className="display:inline">inline</DisplayTextSample>
+          </div>
+        ),
+      },
+    ],
+  },
+  {
+    title: "Removed boxes",
+    note: "display:none removes the element and its children from layout and painting, so adjacent content closes the gap.",
+    samples: [{ key: "display-none", node: <DisplayNoneSample className="display:none" /> }],
+  },
+  {
+    title: "Bare aliases",
+    note: "Bare display keywords emit the same display CSS when the shorter class is easier to read in markup.",
+    samples: [
+      {
+        key: "display-bare",
+        node: (
+          <div style={displaySamples}>
+            <DisplayContainerSample className="flex" style={{ gap: 8, alignItems: "center" }}>
+              <span style={box}>flex</span>
+              <span style={box}>alias</span>
+            </DisplayContainerSample>
+            <DisplayNoneSample className="hidden" />
+          </div>
+        ),
+      },
+    ],
+  },
+];
 
 // Per-property demos keep reference tokens and visual examples together; each
 // token carries its specific usage explanation in the hover card.
@@ -15,52 +136,8 @@ export function DisplayDemo() {
       property="display"
       label="display: / display"
       note="Display controls whether a box behaves like block, inline, flex, grid, table, ruby, list item, contents, or none. Bare aliases emit the same display CSS."
-    >
-      <DemoSection label="display:flex" note="Lays children out in a row on the main axis.">
-        <div className="display:flex" style={{ ...frame, gap: 8 }}>
-          <span style={box}>a</span>
-          <span style={box}>b</span>
-        </div>
-      </DemoSection>
-
-      <DemoSection label="display:grid" note="Lays children out on a grid of columns.">
-        <div className="display:grid" style={{ ...frame, gap: 8, gridTemplateColumns: "repeat(3, 1fr)" }}>
-          <span style={box}>1</span>
-          <span style={box}>2</span>
-          <span style={box}>3</span>
-        </div>
-      </DemoSection>
-
-      <DemoSection label="display:inline-block" note="Flows inline but accepts width/height like a block.">
-        <div style={frame}>
-          text{" "}
-          <span className="display:inline-block" style={{ ...box, width: 80 }}>
-            inline-block
-          </span>{" "}
-          text
-        </div>
-      </DemoSection>
-
-      <DemoSection label="display:inline" note="Flows with surrounding text and ignores width/height.">
-        <div style={frame}>
-          text{" "}
-          <span className="display:inline" style={{ ...box, width: 80 }}>
-            inline
-          </span>{" "}
-          text wraps right alongside it
-        </div>
-      </DemoSection>
-
-      <DemoSection label="display:none" note="Removes the box entirely — it takes up no layout space.">
-        <div style={{ ...frame, display: "flex", gap: 8 }}>
-          <span style={box}>before</span>
-          <span className="display:none" style={box}>
-            gone
-          </span>
-          <span style={box}>after</span>
-        </div>
-      </DemoSection>
-    </PositioningCanvas>
+      exampleGroups={displayExampleGroups}
+    />
   );
 }
 

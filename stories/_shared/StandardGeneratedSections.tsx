@@ -12,6 +12,8 @@ type GeneratedExampleSample = {
   node: ReactNode;
 };
 
+export type StandardGeneratedExampleGroup = CoreExampleGroup<GeneratedExampleSample>;
+
 type StandardGeneratedTokenReferenceProps = {
   anchorPrefix: string;
   cssKeywordTitle?: string;
@@ -25,6 +27,7 @@ type StandardGeneratedDemoProps = {
   children: ReactNode;
   cssKeywordTitle?: string;
   examplesNote?: ReactNode;
+  exampleGroups?: readonly StandardGeneratedExampleGroup[];
   extraReferenceRows?: readonly GeneratedGuidanceRow[];
   guidance: (value: string, className: string) => ReactNode;
   intro: ReactNode;
@@ -104,6 +107,7 @@ export function StandardGeneratedDemo({
   children,
   cssKeywordTitle,
   examplesNote = "Representative authored examples for the main TeaCSS forms on this page. Each sample applies the real class being taught.",
+  exampleGroups,
   extraReferenceRows,
   guidance,
   intro,
@@ -119,7 +123,7 @@ export function StandardGeneratedDemo({
 }: StandardGeneratedDemoProps) {
   const rows = standardGeneratedRows(table, property, guidance);
   const key = dataKey(title);
-  const groups: readonly CoreExampleGroup<GeneratedExampleSample>[] = [
+  const groups: readonly StandardGeneratedExampleGroup[] = exampleGroups ?? [
     {
       title: label ?? `${property}:`,
       note,

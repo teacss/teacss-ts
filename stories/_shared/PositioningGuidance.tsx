@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import tables from "../_vocab/tables.generated.json";
 import { cascadeGuidance, type GeneratedVocabTable } from "./generatedGuidance";
-import { StandardGeneratedDemo } from "./StandardGeneratedSections";
+import { StandardGeneratedDemo, type StandardGeneratedExampleGroup } from "./StandardGeneratedSections";
 
 const positioningTable = { ...tables.layouts, ...tables.anchors } as GeneratedVocabTable;
 
@@ -163,9 +163,9 @@ function positioningGuidance(property: string, value: string, className: string)
   return `Sets ${property} to ${value}.`;
 }
 
-export function PositioningCanvas({ title, intro, property, label = `${property}:`, note, children }: { title: string; intro: ReactNode; property: string; label?: ReactNode; note: ReactNode; children?: ReactNode }) {
+export function PositioningCanvas({ title, intro, property, label = `${property}:`, note, children, exampleGroups }: { title: string; intro: ReactNode; property: string; label?: ReactNode; note: ReactNode; children?: ReactNode; exampleGroups?: readonly StandardGeneratedExampleGroup[] }) {
   return (
-    <StandardGeneratedDemo anchorPrefix={`positioning-${property}`} guidance={(value, className) => positioningGuidance(property, value, className)} intro={intro} label={label} note={note} property={property} table={positioningTable} title={title}>
+    <StandardGeneratedDemo anchorPrefix={`positioning-${property}`} exampleGroups={exampleGroups} guidance={(value, className) => positioningGuidance(property, value, className)} intro={intro} label={label} note={note} property={property} table={positioningTable} title={title}>
       {children}
     </StandardGeneratedDemo>
   );
