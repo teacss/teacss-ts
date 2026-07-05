@@ -2,7 +2,7 @@ import type { CSSProperties, ReactNode } from "react";
 import { DemoSection } from "../_shared/DemoCanvas";
 import { LabeledSample } from "../_shared/DemoPrimitives";
 import { cascadeGuidance, type GeneratedVocabTable } from "../_shared/generatedGuidance";
-import { StandardGeneratedDemo } from "../_shared/StandardGeneratedSections";
+import { StandardGeneratedDemo, type StandardGeneratedExampleGroup, standardGeneratedReferenceRow } from "../_shared/StandardGeneratedSections";
 import { BrowserGatedCssNote } from "../_shared/SupportNotes";
 import tables from "../_vocab/tables.generated.json";
 
@@ -31,13 +31,49 @@ function publishingGuidance(property: string, value: string) {
   return `Sets ${property} to ${value}.`;
 }
 
-function PublishingCanvas({ title, intro, property = title, label = `${property}:`, note = `Representative authored examples for ${property}.`, children }: { title: string; intro: ReactNode; property?: string; label?: ReactNode; note?: ReactNode; children: ReactNode }) {
+type PublishingCanvasProps = {
+  children: ReactNode;
+  exampleGroups?: readonly StandardGeneratedExampleGroup[];
+  examplesNote?: ReactNode;
+  extraReferenceRows?: Parameters<typeof StandardGeneratedDemo>[0]["extraReferenceRows"];
+  intro: ReactNode;
+  label?: ReactNode;
+  note?: ReactNode;
+  property?: string;
+  referenceNote?: ReactNode;
+  title: string;
+};
+
+function PublishingCanvas({ title, intro, property = title, label = `${property}:`, note = `Representative authored examples for ${property}.`, examplesNote, exampleGroups, extraReferenceRows, referenceNote, children }: PublishingCanvasProps) {
   return (
-    <StandardGeneratedDemo anchorPrefix={`publishing-${property}`} guidance={(value) => publishingGuidance(property, value)} intro={intro} label={label} note={note} property={property} table={publishingTable} title={title}>
+    <StandardGeneratedDemo
+      anchorPrefix={`publishing-${property}`}
+      examplesNote={examplesNote}
+      exampleGroups={exampleGroups}
+      extraReferenceRows={extraReferenceRows}
+      guidance={(value) => publishingGuidance(property, value)}
+      intro={intro}
+      label={label}
+      note={note}
+      property={property}
+      referenceNote={referenceNote}
+      table={publishingTable}
+      title={title}
+    >
       {children}
     </StandardGeneratedDemo>
   );
 }
+
+const columnCountExtraReferenceRows = [
+  standardGeneratedReferenceRow("column-count:[4]", "column-count:4;", "Uses bracket syntax for an exact positive integer column count."),
+  standardGeneratedReferenceRow("column-count:$cols", "column-count:var(--cols);", "Reads the preferred column count from a value-side CSS variable."),
+  standardGeneratedReferenceRow("column-count:inherit", "column-count:inherit;", "Inherits the column-count value from the parent."),
+  standardGeneratedReferenceRow("column-count:initial", "column-count:initial;", "Resets column-count to its CSS initial value."),
+  standardGeneratedReferenceRow("column-count:revert", "column-count:revert;", "Reverts column-count to the previous cascade origin."),
+  standardGeneratedReferenceRow("column-count:revert-layer", "column-count:revert-layer;", "Reverts column-count within the current cascade layer."),
+  standardGeneratedReferenceRow("column-count:unset", "column-count:unset;", "Unsets column-count according to inheritance rules."),
+];
 
 function MultiColumnBlock({ className, children, style }: { className: string; children?: ReactNode; style?: CSSProperties }) {
   return (
@@ -128,15 +164,92 @@ function PagedMediaCard({ className, title, detail, style }: { className: string
 
 export function ColumnCountDemo() {
   return (
-    <PublishingCanvas title="column-count" intro="Sets the preferred number of columns for multi-column content.">
+    <PublishingCanvas
+      title="column-count"
+      intro="Sets the preferred number of columns for multi-column content."
+      examplesNote="Core column-count examples: automatic layout, generated count tokens, dynamic forms, and cascade keywords."
+      extraReferenceRows={columnCountExtraReferenceRows}
+      exampleGroups={[
+        {
+          title: "Automatic count",
+          note: "column-count:auto lets column-width and available inline size choose the number of columns.",
+          samples: [
+            {
+              key: "auto",
+              node: <MultiColumnBlock className="column-count:auto column-width:[20ch]" />,
+            },
+          ],
+        },
+        {
+          title: "Generated counts",
+          note: "The generated vocabulary lists the common positive integer counts directly.",
+          samples: [
+            {
+              key: "1",
+              node: <MultiColumnBlock className="column-count:1" />,
+            },
+            {
+              key: "2",
+              node: <MultiColumnBlock className="column-count:2" />,
+            },
+            {
+              key: "3",
+              node: <MultiColumnBlock className="column-count:3" />,
+            },
+            {
+              key: "4",
+              node: <MultiColumnBlock className="column-count:4" />,
+            },
+            {
+              key: "5",
+              node: <MultiColumnBlock className="column-count:5" />,
+            },
+          ],
+        },
+        {
+          title: "Dynamic values",
+          note: "Bracket syntax and value-side variables cover positive integer counts beyond the generated list.",
+          samples: [
+            {
+              key: "bracket",
+              node: <MultiColumnBlock className="column-count:[4]" />,
+            },
+            {
+              key: "variable",
+              node: <MultiColumnBlock className="column-count:$cols" style={{ "--cols": "3" } as CSSProperties} />,
+            },
+          ],
+        },
+        {
+          title: "Global keywords",
+          note: "Cascade keywords inherit, reset, or roll back the preferred column count without changing the utility prefix.",
+          samples: [
+            {
+              key: "inherit",
+              node: <MultiColumnBlock className="column-count:inherit" />,
+            },
+            {
+              key: "initial",
+              node: <MultiColumnBlock className="column-count:initial" />,
+            },
+            {
+              key: "revert",
+              node: <MultiColumnBlock className="column-count:revert" />,
+            },
+            {
+              key: "revert-layer",
+              node: <MultiColumnBlock className="column-count:revert-layer" />,
+            },
+            {
+              key: "unset",
+              node: <MultiColumnBlock className="column-count:unset" />,
+            },
+          ],
+        },
+      ]}
+    >
       <DemoSection label="column-count:2" note="Splits article copy into two balanced reading columns.">
         <MultiColumnBlock className="column-count:2" />
-      </DemoSection>
-      <DemoSection label="column-count:3" note="Adds another column for denser magazine-style copy.">
-        <MultiColumnBlock className="column-count:3" />
-      </DemoSection>
-      <DemoSection label="column-count:auto" note="Lets column-width and available inline size choose the count.">
-        <MultiColumnBlock className="column-count:auto column-width:[20ch]" />
       </DemoSection>
     </PublishingCanvas>
   );
