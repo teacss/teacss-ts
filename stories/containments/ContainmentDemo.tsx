@@ -5,7 +5,7 @@ import { demoChip as chip, demoFrame as frame, LabeledSample as Sample } from ".
 import { cascadeGuidance, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
 import { type RuleReferenceGroup, ruleFrame, rulePreviewRow } from "../_shared/RuleTokenGallery";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
-import { referenceRows, rowsByValue } from "../_shared/tokenReferenceRows";
+import { referenceRows, rowsByValue, withAdditionalRows } from "../_shared/tokenReferenceRows";
 import tables from "../_vocab/tables.generated.json";
 
 const containmentTable = tables.containments as GeneratedVocabTable;
@@ -33,7 +33,26 @@ const intrinsicBox: CSSProperties = {
   background: "#f5f3ff",
   verticalAlign: "top",
 };
+const containSample: CSSProperties = { flex: "1 1 158px", minWidth: 0 };
+const containCard: CSSProperties = {
+  ...ruleFrame,
+  minHeight: 58,
+  minWidth: 142,
+  padding: 10,
+  background: "#f5f3ff",
+};
+const containKeywordChip: CSSProperties = {
+  ...chip,
+  color: "#fff",
+  background: "#0f766e",
+};
 type ContainmentExampleGroup = CoreExampleGroup<ReactNode>;
+type ContainmentReferenceRow = {
+  className: string;
+  css: string;
+  guidance: ReactNode;
+  value: string;
+};
 
 function containmentRows(property: string) {
   return rowsForGeneratedGuidance(containmentTable, property, (value) => containmentGuidance(property, value));
@@ -43,10 +62,10 @@ function ContainmentCoreExamples({ groups }: { groups: readonly ContainmentExamp
   return <CoreExampleGroups groups={groups} listAttribute="data-containment-example-list" renderSamples={(group) => <div style={rulePreviewRow}>{group.samples}</div>} rowAttribute="data-containment-example-row" />;
 }
 
-function ContainmentTokenReference({ property, cssKeywordValues, supportedFormValues = [] }: { property: string; cssKeywordValues: readonly string[]; supportedFormValues?: readonly string[] }) {
+function ContainmentTokenReference({ property, cssKeywordValues, supportedFormValues = [], supportedFormRows = [] }: { property: string; cssKeywordValues: readonly string[]; supportedFormRows?: readonly ContainmentReferenceRow[]; supportedFormValues?: readonly string[] }) {
   const rows = containmentRows(property);
   const cssKeywordRows = rowsByValue(rows, cssKeywordValues);
-  const supportedFormRows = rowsByValue(rows, supportedFormValues);
+  const resolvedSupportedFormRows = withAdditionalRows(rowsByValue(rows, supportedFormValues), supportedFormRows);
   const globalKeywordRows = rows.filter((row) => (cssWideKeywords as readonly string[]).includes(row.value));
   const groups: RuleReferenceGroup[] = [];
 
@@ -58,11 +77,11 @@ function ContainmentTokenReference({ property, cssKeywordValues, supportedFormVa
     });
   }
 
-  if (supportedFormRows.length) {
+  if (resolvedSupportedFormRows.length) {
     groups.push({
       title: tokenReferenceTitles.supportedForms,
       dataValue: "supported-forms",
-      rows: referenceRows(supportedFormRows),
+      rows: referenceRows(resolvedSupportedFormRows),
     });
   }
 
@@ -82,6 +101,31 @@ const sizeContainBox: CSSProperties = {
   background: "#f5f3ff",
   verticalAlign: "top",
 };
+
+const containSupportedFormRows: ContainmentReferenceRow[] = [
+  {
+    className: "contain:[layout_paint]",
+    css: "contain:layout paint;",
+    guidance: "Uses bracket syntax to combine multiple containment keywords in one authored value.",
+    value: "[layout_paint]",
+  },
+  {
+    className: "contain:$x",
+    css: "contain:var(--x);",
+    guidance: "Reads the containment mode from a value-side CSS variable.",
+    value: "$x",
+  },
+];
+
+function ContainBox({ children, className, label, style }: { children: ReactNode; className: string; label: ReactNode; style?: CSSProperties }) {
+  return (
+    <Sample label={label} style={containSample}>
+      <div className={className} style={{ ...containCard, ...style }}>
+        {children}
+      </div>
+    </Sample>
+  );
+}
 
 function containGuidance(value: string) {
   const cascade = cascadeGuidance("contain", value);
@@ -252,31 +296,97 @@ export function ContainDemo() {
     <DemoCanvasWithReference
       title="contain"
       intro="Promises a subtree is independent so the browser can isolate layout, paint, style, or size work."
-      examplesNote="Core contain examples: no containment, paint clipping, and size containment with an intrinsic placeholder."
-      reference={<ContainmentTokenReference property="contain" cssKeywordValues={["none", "strict", "content", "size", "inline-size", "layout", "style", "paint"]} />}
-      referenceNote="CSS keywords and global keywords for contain."
+      examplesNote="Core contain examples: CSS keywords, combined containment forms, dynamic values, and cascade keywords."
+      reference={<ContainmentTokenReference property="contain" cssKeywordValues={["none", "strict", "content", "size", "inline-size", "layout", "style", "paint"]} supportedFormValues={["[layout_paint]", "$x"]} supportedFormRows={containSupportedFormRows} />}
+      referenceNote="CSS keywords, TeaCSS-supported forms, and global keywords for contain."
     >
       <ContainmentCoreExamples
         groups={[
           {
-            title: "CSS keywords",
-            note: "paint containment clips descendant painting to the containing box; strict combines size, layout, style, and paint; size containment ignores a subtree's intrinsic size.",
+            title: "No containment",
+            note: "contain:none leaves the subtree connected to outside layout and lets descendants paint outside the box.",
             samples: [
-              <Sample key="none" label="contain:none">
+              <Sample key="none" label="contain:none" style={containSample}>
                 <div className="contain:none" style={paintBox}>
                   <span style={overflowingChip}>overflow</span>
                 </div>
               </Sample>,
-              <Sample key="paint" label="contain:paint">
-                <div className="contain:paint" style={paintBox}>
-                  <span style={overflowingChip}>clipped</span>
-                </div>
-              </Sample>,
-              <Sample key="size" label="contain:size + contain-intrinsic-size:[140px_56px]">
+            ],
+          },
+          {
+            title: "Full isolation",
+            note: "strict combines size, layout, style, and paint containment; content keeps layout, style, and paint isolation without size containment.",
+            samples: [
+              <ContainBox key="strict" label="contain:strict" className="contain:strict">
+                <span style={containKeywordChip}>strict widget</span>
+              </ContainBox>,
+              <ContainBox key="content" label="contain:content" className="contain:content">
+                <span style={containKeywordChip}>content boundary</span>
+              </ContainBox>,
+            ],
+          },
+          {
+            title: "Size containment",
+            note: "size removes the subtree's intrinsic contribution; inline-size isolates only the inline axis.",
+            samples: [
+              <Sample key="size" label="contain:size + contain-intrinsic-size:[140px_56px]" style={containSample}>
                 <div className="contain:size contain-intrinsic-size:[140px_56px]" style={sizeContainBox}>
                   <span style={{ ...chip, display: "inline-block", width: 220 }}>child is wider than the placeholder</span>
                 </div>
               </Sample>,
+              <ContainBox key="inline-size" label="contain:inline-size" className="contain:inline-size">
+                <span style={containKeywordChip}>inline axis isolated</span>
+              </ContainBox>,
+            ],
+          },
+          {
+            title: "Layout, style, and paint",
+            note: "layout isolates outside layout calculations, style keeps counters and style effects local, and paint clips descendant painting.",
+            samples: [
+              <ContainBox key="layout" label="contain:layout" className="contain:layout">
+                <span style={containKeywordChip}>layout boundary</span>
+              </ContainBox>,
+              <ContainBox key="style" label="contain:style" className="contain:style">
+                <span style={containKeywordChip}>style boundary</span>
+              </ContainBox>,
+              <Sample key="paint" label="contain:paint" style={containSample}>
+                <div className="contain:paint" style={paintBox}>
+                  <span style={overflowingChip}>clipped</span>
+                </div>
+              </Sample>,
+            ],
+          },
+          {
+            title: "Supported value forms",
+            note: "Bracket syntax can combine contain keywords, and value-side variables keep project tokens or runtime choices inspectable.",
+            samples: [
+              <ContainBox key="bracket" label="contain:[layout_paint]" className="contain:[layout_paint]">
+                <span style={containKeywordChip}>layout + paint</span>
+              </ContainBox>,
+              <ContainBox key="variable" label="contain:$x" className="contain:$x" style={{ "--x": "paint" } as CSSProperties}>
+                <span style={containKeywordChip}>from --x</span>
+              </ContainBox>,
+            ],
+          },
+          {
+            title: "Global keywords",
+            note: "Cascade keywords let contain inherit, reset, or roll back without changing the authored property.",
+            samples: [
+              <ContainBox key="inherit" label="contain:inherit" className="contain:inherit">
+                <span style={containKeywordChip}>inherit</span>
+              </ContainBox>,
+              <ContainBox key="initial" label="contain:initial" className="contain:initial">
+                <span style={containKeywordChip}>initial</span>
+              </ContainBox>,
+              <ContainBox key="revert" label="contain:revert" className="contain:revert">
+                <span style={containKeywordChip}>revert</span>
+              </ContainBox>,
+              <ContainBox key="revert-layer" label="contain:revert-layer" className="contain:revert-layer">
+                <span style={containKeywordChip}>revert-layer</span>
+              </ContainBox>,
+              <ContainBox key="unset" label="contain:unset" className="contain:unset">
+                <span style={containKeywordChip}>unset</span>
+              </ContainBox>,
             ],
           },
         ]}
