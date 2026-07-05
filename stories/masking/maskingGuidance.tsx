@@ -1,9 +1,14 @@
+import { globalKeywords } from "@teacss/rule-helpers/constants";
 import type { ReactNode } from "react";
-import { GeneratedRuleGuidanceSection } from "../_shared/GeneratedRuleGuidanceSection";
-import { cascadeGuidance, type GeneratedVocabTable } from "../_shared/generatedGuidance";
+import { demoSampleGrid } from "../_shared/DemoPrimitives";
+import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
+import type { RuleReferenceGroup } from "../_shared/RuleTokenGallery";
+import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
 import tables from "../_vocab/tables.generated.json";
 
 const maskingTable = tables.masking as GeneratedVocabTable;
+
+export type MaskExampleGroup = CoreExampleGroup<ReactNode>;
 
 const boxNames: Record<string, string> = {
   border: "border box",
@@ -180,6 +185,116 @@ function maskGuidance(property: string, value: string, className: string) {
   return `Sets ${property} to ${value}.`;
 }
 
-export function MaskGuidance({ property, note }: { property: string; note: ReactNode }) {
-  return <GeneratedRuleGuidanceSection table={maskingTable} property={property} label={`${property}:`} note={note} guidance={(value, className) => maskGuidance(property, value, className)} anchorPrefix={`masking-${property}`} />;
+function isGlobalKeywordValue(value: string) {
+  return (globalKeywords as readonly string[]).includes(value);
+}
+
+function rowsByValue(rows: readonly GeneratedGuidanceRow[], values: readonly string[]) {
+  const valueSet = new Set(values);
+  return rows.filter((row) => valueSet.has(row.value));
+}
+
+function referenceRows(rows: readonly GeneratedGuidanceRow[]) {
+  return rows.map((row) => ({ className: row.className, css: row.css, guidance: row.guidance }));
+}
+
+function withAdditionalRows(rows: readonly GeneratedGuidanceRow[], additionalRows: readonly GeneratedGuidanceRow[]) {
+  const seen = new Set(rows.map((row) => row.className));
+  return [
+    ...rows,
+    ...additionalRows.filter((row) => {
+      if (seen.has(row.className)) return false;
+      seen.add(row.className);
+      return true;
+    }),
+  ];
+}
+
+export function maskReferenceRow(className: string, css: string, guidance: ReactNode): GeneratedGuidanceRow {
+  const colonIndex = className.indexOf(":");
+  return {
+    className,
+    css,
+    guidance,
+    value: colonIndex === -1 ? className : className.slice(colonIndex + 1),
+  };
+}
+
+export function maskGlobalKeywordRows(property: string) {
+  return (globalKeywords as readonly string[]).map((value) => maskReferenceRow(`${property}:${value}`, `${property}:${value};`, cascadeGuidance(property, value)));
+}
+
+export function rowsForMasking(property: string) {
+  return rowsForGeneratedGuidance(maskingTable, property, (value, className) => maskGuidance(property, value, className));
+}
+
+export function MaskCoreExamples({ groups, sourceHint }: { groups: readonly MaskExampleGroup[]; sourceHint?: string }) {
+  return <CoreExampleGroups groups={groups} listAttribute="data-mask-example-list" renderSamples={(group) => <div style={demoSampleGrid}>{group.samples}</div>} rowAttribute="data-mask-example-row" sourceHint={sourceHint} />;
+}
+
+export function MaskTokenReference({
+  anchorPrefix,
+  cssColorKeywordValues = [],
+  cssKeywordValues = [],
+  globalKeywordRows: additionalGlobalKeywordRows = [],
+  property,
+  supportedFormRows = [],
+  supportedFormValues,
+}: {
+  anchorPrefix?: string;
+  cssColorKeywordValues?: readonly string[];
+  cssKeywordValues?: readonly string[];
+  globalKeywordRows?: readonly GeneratedGuidanceRow[];
+  property: string;
+  supportedFormRows?: readonly GeneratedGuidanceRow[];
+  supportedFormValues?: readonly string[];
+}) {
+  const rows = rowsForMasking(property);
+  const cssColorKeywordRows = rowsByValue(rows, cssColorKeywordValues);
+  const cssKeywordRows = rowsByValue(rows, cssKeywordValues).filter((row) => !cssColorKeywordRows.includes(row));
+  const assignedRows = new Set([...cssColorKeywordRows, ...cssKeywordRows].map((row) => row.className));
+  const generatedSupportedRows = rows.filter((row) => !assignedRows.has(row.className) && !isGlobalKeywordValue(row.value));
+  const supportedRows = withAdditionalRows(
+    generatedSupportedRows.filter((row) => !supportedFormValues || supportedFormValues.includes(row.value)),
+    supportedFormRows,
+  );
+  const globalKeywordRows = withAdditionalRows(
+    rows.filter((row) => isGlobalKeywordValue(row.value)),
+    additionalGlobalKeywordRows,
+  );
+  const groups: RuleReferenceGroup[] = [];
+
+  if (cssColorKeywordRows.length) {
+    groups.push({
+      title: tokenReferenceTitles.cssColorKeywords,
+      dataValue: "css-color-keywords",
+      rows: referenceRows(cssColorKeywordRows),
+    });
+  }
+
+  if (cssKeywordRows.length) {
+    groups.push({
+      title: tokenReferenceTitles.cssKeywords,
+      dataValue: "css-keywords",
+      rows: referenceRows(cssKeywordRows),
+    });
+  }
+
+  if (supportedRows.length) {
+    groups.push({
+      title: tokenReferenceTitles.supportedForms,
+      dataValue: "supported-forms",
+      rows: referenceRows(supportedRows),
+    });
+  }
+
+  if (globalKeywordRows.length) {
+    groups.push({
+      title: tokenReferenceTitles.globalKeywords,
+      dataValue: "global-keywords",
+      rows: referenceRows(globalKeywordRows),
+    });
+  }
+
+  return <TokenReferenceGroups anchorPrefix={anchorPrefix ?? `masking-${property}`} groups={groups} />;
 }

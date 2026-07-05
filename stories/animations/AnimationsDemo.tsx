@@ -1,20 +1,8 @@
 import type { CSSProperties, ReactNode } from "react";
-import { DemoCanvas } from "../_shared/DemoCanvas";
-import { demoSampleGrid, LabeledSample } from "../_shared/DemoPrimitives";
-import { cascadeGuidance, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
-import { type RuleGuidanceRow, RuleGuidanceSection } from "../_shared/RuleTokenGallery";
-import tables from "../_vocab/tables.generated.json";
+import { LabeledSample } from "../_shared/DemoPrimitives";
+import { type AnimationDemoRow, type AnimationExampleGroup, AnimationStoryCanvas, animationGlobalKeywordRows, animationReferenceRow, animationRows } from "./animationGuidance";
 
-type AnimationDemoRow = RuleGuidanceRow & {
-  preview?: boolean;
-  sampleClassName?: string;
-  sampleLabel?: ReactNode;
-  sampleStyle?: CSSProperties;
-};
-
-type AuthoredAnimationRow = Omit<AnimationDemoRow, "css">;
-
-const animationsTable = tables.animations as GeneratedVocabTable;
+export { AnimationRangeDemo, AnimationRangeEndDemo, AnimationRangeStartDemo, AnimationTimelineDemo } from "./AnimationAuthoredDemo";
 
 const box: CSSProperties = {
   width: 56,
@@ -39,95 +27,112 @@ const stage: CSSProperties = {
   overflow: "hidden",
 };
 
-const scrollStage: CSSProperties = {
-  ...stage,
-  minHeight: 112,
-  placeItems: "stretch",
-  padding: 10,
-};
-
-const scrollRail: CSSProperties = {
-  display: "grid",
-  alignItems: "center",
-  gap: 8,
-  background: "linear-gradient(90deg, color-mix(in oklab, #0f766e 24%, transparent), color-mix(in oklab, #22d3ee 18%, transparent))",
-  padding: 10,
-};
-
-const scrollMarker: CSSProperties = {
-  height: 10,
-  borderRadius: 999,
-  background: "#0f766e",
-};
-
 const sampleText = (className: string) => {
   const colonIndex = className.indexOf(":");
   return colonIndex === -1 ? className : className.slice(colonIndex + 1);
 };
 
-function animationFallbackGuidance(property: string, value: string) {
-  const cascade = cascadeGuidance(property, value);
-  if (cascade) return cascade;
-  return `Sets ${property} to ${value}.`;
-}
+const animationSupportedRows = [
+  animationReferenceRow("animation:$value", "animation:var(--value);", "Reads the full animation shorthand from a value-side CSS variable."),
+  animationReferenceRow("animation:[spin_1s_linear_infinite]", "animation:spin 1s linear infinite;", "Uses bracket syntax for a complete one-off animation shorthand."),
+] as const;
 
-function animationRows(property: string, rows: readonly AuthoredAnimationRow[]): AnimationDemoRow[] {
-  const authoredRows = new Map(rows.map((row) => [row.className, row]));
-  return rowsForGeneratedGuidance(animationsTable, property, (value, className) => authoredRows.get(className)?.guidance ?? animationFallbackGuidance(property, value)).map((row) => {
-    const authored = authoredRows.get(row.className);
-    return {
-      ...row,
-      preview: Boolean(authored),
-      guidance: authored?.guidance ?? row.guidance,
-      sampleClassName: authored?.sampleClassName,
-      sampleLabel: authored?.sampleLabel,
-      sampleStyle: authored?.sampleStyle,
-    };
-  });
-}
+const animationNameSupportedRows = [
+  animationReferenceRow("animation-name:$value", "animation-name:var(--value);", "Reads animation-name from a value-side CSS variable."),
+  animationReferenceRow("animation-name:[fade-in,spin]", "animation-name:fade-in,spin;", "Uses bracket syntax for a comma-separated animation-name list."),
+] as const;
+
+const animationDurationSupportedRows = [
+  animationReferenceRow("animation-duration:$value", "animation-duration:var(--value);", "Reads animation-duration from a value-side CSS variable."),
+  animationReferenceRow("animation-duration:[2s]", "animation-duration:2s;", "Uses bracket syntax for an exact CSS time value."),
+] as const;
+
+const animationDelaySupportedRows = [animationReferenceRow("animation-delay:$value", "animation-delay:var(--value);", "Reads animation-delay from a value-side CSS variable."), animationReferenceRow("animation-delay:[-200ms]", "animation-delay:-200ms;", "Uses bracket syntax for a negative CSS time value.")] as const;
+
+const animationTimingSupportedRows = [
+  animationReferenceRow("animation-timing:$value", "animation-timing-function:var(--value);", "Reads animation-timing-function from a value-side CSS variable."),
+  animationReferenceRow("animation-timing:[cubic-bezier(.2,0,.1,1)]", "animation-timing-function:cubic-bezier(.2,0,.1,1);", "Uses bracket syntax for a custom cubic-bezier easing function."),
+] as const;
+
+const animationIterationSupportedRows = [
+  animationReferenceRow("animation-iteration:$value", "animation-iteration-count:var(--value);", "Reads animation-iteration-count from a value-side CSS variable."),
+  animationReferenceRow("animation-iteration:[2.5]", "animation-iteration-count:2.5;", "Uses bracket syntax for a fractional iteration count."),
+] as const;
+
+const animationCompositionSupportedRows = [animationReferenceRow("animation-composition:$value", "animation-composition:var(--value);", "Reads animation-composition from a value-side CSS variable.")] as const;
 
 function AnimationSamples({ rows }: { rows: readonly AnimationDemoRow[] }) {
-  const previewRows = rows.filter((row) => row.preview);
   return (
-    <div style={demoSampleGrid}>
-      {previewRows.map((row) => (
-        <LabeledSample key={row.className} label={row.className}>
-          <div style={{ ...stage, ...row.sampleStyle }}>
-            <div className={row.sampleClassName ?? row.className} style={box}>
-              {row.sampleLabel ?? sampleText(row.className)}
+    <>
+      {rows
+        .filter((row) => row.preview)
+        .map((row) => (
+          <LabeledSample key={row.className} label={row.className}>
+            <div style={{ ...stage, ...row.sampleStyle }}>
+              <div className={row.sampleClassName ?? row.className} style={box}>
+                {row.sampleLabel ?? sampleText(row.className)}
+              </div>
             </div>
-          </div>
-        </LabeledSample>
-      ))}
-    </div>
+          </LabeledSample>
+        ))}
+    </>
   );
 }
 
-function ScrollDrivenSamples({ rows }: { rows: readonly AnimationDemoRow[] }) {
-  const previewRows = rows.filter((row) => row.preview);
-  return (
-    <div style={demoSampleGrid}>
-      {previewRows.map((row) => (
-        <LabeledSample key={row.className} label={row.className}>
-          <div style={scrollStage}>
-            <div className={row.sampleClassName ?? row.className} style={scrollRail}>
-              <div style={{ ...scrollMarker, width: row.sampleLabel === "normal" || row.sampleLabel === "auto" ? "34%" : "70%" }} />
-              <span style={{ fontFamily: "ui-monospace, monospace", fontSize: 12 }}>{row.sampleLabel ?? sampleText(row.className)}</span>
-            </div>
-          </div>
-        </LabeledSample>
-      ))}
-    </div>
-  );
+function themeTokenValues(rows: readonly AnimationDemoRow[], exclude: readonly string[] = []) {
+  const excluded = new Set(exclude);
+  return rows.filter((row) => !excluded.has(row.value)).map((row) => row.value);
 }
 
-function AnimationGuidedDemo({ title, intro, label, note, rows, children }: { title: string; intro: ReactNode; label: string; note: ReactNode; rows: readonly AnimationDemoRow[]; children?: ReactNode }) {
+function AnimationGuidedDemo({
+  cssKeywordValues,
+  examplesNote,
+  globalKeywordRows,
+  groupNote,
+  groupTitle,
+  intro,
+  property,
+  referenceNote,
+  rows,
+  supportedFormRows,
+  supportedFormValues,
+  themeTokenValues,
+}: {
+  cssKeywordValues?: readonly string[];
+  examplesNote: ReactNode;
+  globalKeywordRows?: readonly ReturnType<typeof animationReferenceRow>[];
+  groupNote: ReactNode;
+  groupTitle: ReactNode;
+  intro: ReactNode;
+  property: string;
+  referenceNote: ReactNode;
+  rows: readonly AnimationDemoRow[];
+  supportedFormRows?: readonly ReturnType<typeof animationReferenceRow>[];
+  supportedFormValues?: readonly string[];
+  themeTokenValues?: readonly string[];
+}) {
+  const groups: readonly AnimationExampleGroup[] = [
+    {
+      title: groupTitle,
+      note: groupNote,
+      samples: [<AnimationSamples key="samples" rows={rows} />],
+    },
+  ];
+
   return (
-    <DemoCanvas title={title} intro={intro}>
-      <RuleGuidanceSection label={label} note={note} rows={rows} guidanceHeader="Description" anchorPrefix={`animations-${title}`}>
-        {children ?? <AnimationSamples rows={rows} />}
-      </RuleGuidanceSection>
-    </DemoCanvas>
+    <AnimationStoryCanvas
+      property={property}
+      intro={intro}
+      examplesNote={examplesNote}
+      referenceNote={referenceNote}
+      rows={rows}
+      groups={groups}
+      cssKeywordValues={cssKeywordValues}
+      globalKeywordRows={globalKeywordRows}
+      supportedFormRows={supportedFormRows}
+      supportedFormValues={supportedFormValues}
+      themeTokenValues={themeTokenValues}
+    />
   );
 }
 
@@ -141,7 +146,20 @@ export function AnimationDemo() {
     { className: "animation:flash", guidance: "Flashes opacity on and off once, a stronger attention-seeking motion.", sampleLabel: "flash" },
     { className: "animation:heart-beat", guidance: "Uses a named keyframes preset with a custom duration and easing from the theme.", sampleLabel: "heart" },
   ]);
-  return <AnimationGuidedDemo title="animation" intro="The animation shorthand chooses a named theme animation or clears animation entirely." label="animation:" note="Use animation:<name> when the theme already defines the keyframes, duration, timing, and iteration behavior you want." rows={rows} />;
+  return (
+    <AnimationGuidedDemo
+      property="animation"
+      intro="The animation shorthand chooses a named theme animation or clears animation entirely."
+      examplesNote="Core animation forms: clearing animation, named theme animations, and full shorthand values."
+      referenceNote="Theme animation tokens, CSS keywords, and TeaCSS-supported shorthand forms."
+      rows={rows}
+      cssKeywordValues={["none"]}
+      themeTokenValues={themeTokenValues(rows, ["none"])}
+      supportedFormRows={animationSupportedRows}
+      groupTitle="Theme animation shorthands"
+      groupNote="Use animation:<name> when the theme already defines the keyframes, duration, timing, and iteration behavior you want."
+    />
+  );
 }
 
 export function AnimationNameDemo() {
@@ -151,7 +169,21 @@ export function AnimationNameDemo() {
     { className: "animation-name:pulse", sampleClassName: "keyframes:pulse animation-name:pulse animation-duration:1000 animation-iteration:infinite", guidance: "Names a reusable keyframes block without using the all-in-one animation shorthand.", sampleLabel: "pulse" },
     { className: "animation-name:fade-in", sampleClassName: "keyframes:fade-in animation-name:fade-in animation-duration:1000 animation-iteration:infinite", guidance: "Targets custom-ident keyframes directly; useful when the animation name comes from your own keyframes.", sampleLabel: "fade" },
   ]);
-  return <AnimationGuidedDemo title="animation-name" intro="animation-name chooses which @keyframes rule the element should play." label="animation-name:" note="Use animation-name when you want to separate the keyframes identity from duration, timing, iteration, and fill behavior." rows={rows} />;
+  return (
+    <AnimationGuidedDemo
+      property="animation-name"
+      intro="animation-name chooses which @keyframes rule the element should play."
+      examplesNote="Core animation-name forms: none, named keyframes, comma-separated names, and value-side variables."
+      referenceNote="Theme keyframe-name tokens, CSS keywords, TeaCSS-supported forms, and global keywords."
+      rows={rows}
+      cssKeywordValues={["none"]}
+      themeTokenValues={themeTokenValues(rows, ["none"])}
+      supportedFormRows={animationNameSupportedRows}
+      globalKeywordRows={animationGlobalKeywordRows("animation-name", "animation-name")}
+      groupTitle="Named keyframes"
+      groupNote="Use animation-name when you want to separate the keyframes identity from duration, timing, iteration, and fill behavior."
+    />
+  );
 }
 
 export function AnimationDurationDemo() {
@@ -162,7 +194,20 @@ export function AnimationDurationDemo() {
     { className: "animation-duration:700", sampleClassName: "animation:spin animation-duration:700", guidance: "A slower motion that gives the eye more time to follow.", sampleLabel: "700" },
     { className: "animation-duration:1000", sampleClassName: "animation:spin animation-duration:1000", guidance: "One full second; use for deliberate, readable motion.", sampleLabel: "1000" },
   ]);
-  return <AnimationGuidedDemo title="animation-duration" intro="animation-duration sets how long one animation cycle takes." label="animation-duration:" note="Bare numbers become milliseconds, so animation-duration:500 emits animation-duration: 500ms." rows={rows} />;
+  return (
+    <AnimationGuidedDemo
+      property="animation-duration"
+      intro="animation-duration sets how long one animation cycle takes."
+      examplesNote="Core animation-duration forms: theme duration tokens, exact CSS time values, and value-side variables."
+      referenceNote="Theme duration tokens, TeaCSS-supported forms, and global keywords."
+      rows={rows}
+      themeTokenValues={themeTokenValues(rows)}
+      supportedFormRows={animationDurationSupportedRows}
+      globalKeywordRows={animationGlobalKeywordRows("animation-duration", "animation-duration")}
+      groupTitle="Theme duration tokens"
+      groupNote="Bare numbers use the motion duration scale; animation-duration:500 emits a 500ms cycle."
+    />
+  );
 }
 
 export function AnimationDelayDemo() {
@@ -174,7 +219,20 @@ export function AnimationDelayDemo() {
     { className: "animation-delay:700", sampleClassName: "animation:flash animation-delay:700 animation-duration:1000", guidance: "A slower stagger for choreographed sequences.", sampleLabel: "700" },
     { className: "animation-delay:1000", sampleClassName: "animation:flash animation-delay:1000 animation-duration:1000", guidance: "Waits a full second before the first cycle; use sparingly.", sampleLabel: "1000" },
   ]);
-  return <AnimationGuidedDemo title="animation-delay" intro="animation-delay waits before the first animation cycle starts." label="animation-delay:" note="Delay affects the start of the first cycle; it does not slow the cycle itself." rows={rows} />;
+  return (
+    <AnimationGuidedDemo
+      property="animation-delay"
+      intro="animation-delay waits before the first animation cycle starts."
+      examplesNote="Core animation-delay forms: theme delay tokens, exact CSS time values, and value-side variables."
+      referenceNote="Theme delay tokens, TeaCSS-supported forms, and global keywords."
+      rows={rows}
+      themeTokenValues={themeTokenValues(rows)}
+      supportedFormRows={animationDelaySupportedRows}
+      globalKeywordRows={animationGlobalKeywordRows("animation-delay", "animation-delay")}
+      groupTitle="Theme delay tokens"
+      groupNote="Delay affects the start of the first cycle; it does not slow the cycle itself."
+    />
+  );
 }
 
 export function AnimationDirectionDemo() {
@@ -184,7 +242,19 @@ export function AnimationDirectionDemo() {
     { className: "animation-direction:alternate", sampleClassName: "animation:spin animation-duration:1000 animation-direction:alternate", guidance: "Odd cycles play forward, even cycles play backward.", sampleLabel: "alt" },
     { className: "animation-direction:alternate-reverse", sampleClassName: "animation:spin animation-duration:1000 animation-direction:alternate-reverse", guidance: "Odd cycles play backward, even cycles play forward.", sampleLabel: "alt-rev" },
   ]);
-  return <AnimationGuidedDemo title="animation-direction" intro="animation-direction controls whether each keyframe cycle plays forward, backward, or alternates." label="animation-direction:" note="Direction changes the order of keyframes; duration and timing still control speed." rows={rows} />;
+  return (
+    <AnimationGuidedDemo
+      property="animation-direction"
+      intro="animation-direction controls whether each keyframe cycle plays forward, backward, or alternates."
+      examplesNote="Core animation-direction forms: normal, reverse, alternate, and alternate-reverse."
+      referenceNote="CSS keywords and global keywords for animation-direction."
+      rows={rows}
+      cssKeywordValues={["normal", "reverse", "alternate", "alternate-reverse"]}
+      globalKeywordRows={animationGlobalKeywordRows("animation-direction", "animation-direction")}
+      groupTitle="CSS keywords"
+      groupNote="Direction changes the order of keyframes; duration and timing still control speed."
+    />
+  );
 }
 
 export function AnimationIterationCountDemo() {
@@ -194,7 +264,20 @@ export function AnimationIterationCountDemo() {
     { className: "animation-iteration:2", sampleClassName: "animation:ping animation-iteration:2", guidance: "Runs twice; useful for a bounded attention cue.", sampleLabel: "2" },
     { className: "animation-iteration:3", sampleClassName: "animation:ping animation-iteration:3", guidance: "Runs three cycles, then stops.", sampleLabel: "3" },
   ]);
-  return <AnimationGuidedDemo title="animation-iteration-count" intro="animation-iteration-count sets how many cycles should play." label="animation-iteration:" note="Use a number for finite playback, or infinite for loading and ambient motion." rows={rows} />;
+  return (
+    <AnimationGuidedDemo
+      property="animation-iteration-count"
+      intro="animation-iteration-count sets how many cycles should play."
+      examplesNote="Core animation-iteration forms: infinite loops, finite counts, fractional counts, and variables."
+      referenceNote="CSS keywords, TeaCSS-supported forms, and global keywords for animation-iteration-count."
+      rows={rows}
+      cssKeywordValues={["infinite"]}
+      supportedFormRows={animationIterationSupportedRows}
+      globalKeywordRows={animationGlobalKeywordRows("animation-iteration", "animation-iteration-count")}
+      groupTitle="Loop count"
+      groupNote="Use a number for finite playback, or infinite for loading and ambient motion."
+    />
+  );
 }
 
 export function AnimationPlayStateDemo() {
@@ -202,7 +285,19 @@ export function AnimationPlayStateDemo() {
     { className: "animation-play:paused", sampleClassName: "animation:spin animation-play:paused", guidance: "Loads the animation but freezes it at its current position.", sampleLabel: "paused" },
     { className: "animation-play:running", sampleClassName: "animation:spin animation-play:running", guidance: "Lets the animation timeline advance normally.", sampleLabel: "run" },
   ]);
-  return <AnimationGuidedDemo title="animation-play-state" intro="animation-play-state switches an existing animation between paused and running." label="animation-play:" note="Use play state for interactive pauses instead of removing the animation definition." rows={rows} />;
+  return (
+    <AnimationGuidedDemo
+      property="animation-play-state"
+      intro="animation-play-state switches an existing animation between paused and running."
+      examplesNote="Core animation-play-state forms: paused and running."
+      referenceNote="CSS keywords and global keywords for animation-play-state."
+      rows={rows}
+      cssKeywordValues={["paused", "running"]}
+      globalKeywordRows={animationGlobalKeywordRows("animation-play", "animation-play-state")}
+      groupTitle="CSS keywords"
+      groupNote="Use play state for interactive pauses instead of removing the animation definition."
+    />
+  );
 }
 
 export function AnimationFillModeDemo() {
@@ -212,7 +307,19 @@ export function AnimationFillModeDemo() {
     { className: "animation-fill:backwards", sampleClassName: "keyframes:fade-in animation-name:fade-in animation-duration:1000 animation-delay:500 animation-fill:backwards", guidance: "Before the animation starts, the first keyframe styles apply during the delay.", sampleLabel: "back" },
     { className: "animation-fill:both", sampleClassName: "keyframes:fade-in animation-name:fade-in animation-duration:1000 animation-delay:500 animation-fill:both", guidance: "Combines backwards before playback and forwards after playback.", sampleLabel: "both" },
   ]);
-  return <AnimationGuidedDemo title="animation-fill-mode" intro="animation-fill-mode decides whether keyframe styles apply before the first frame and after the last frame." label="animation-fill:" note="Fill mode is easiest to understand as before/after behavior around a finite animation." rows={rows} />;
+  return (
+    <AnimationGuidedDemo
+      property="animation-fill-mode"
+      intro="animation-fill-mode decides whether keyframe styles apply before the first frame and after the last frame."
+      examplesNote="Core animation-fill forms: none, forwards, backwards, and both."
+      referenceNote="CSS keywords and global keywords for animation-fill-mode."
+      rows={rows}
+      cssKeywordValues={["none", "forwards", "backwards", "both"]}
+      globalKeywordRows={animationGlobalKeywordRows("animation-fill", "animation-fill-mode")}
+      groupTitle="CSS keywords"
+      groupNote="Fill mode is easiest to understand as before and after behavior around a finite animation."
+    />
+  );
 }
 
 export function AnimationTimingFunctionDemo() {
@@ -225,7 +332,20 @@ export function AnimationTimingFunctionDemo() {
     { className: "animation-timing:step-start", sampleClassName: "animation:bounce animation-timing:step-start animation-duration:1000", guidance: "Jumps at the start of each interval instead of interpolating smoothly.", sampleLabel: "start" },
     { className: "animation-timing:step-end", sampleClassName: "animation:bounce animation-timing:step-end animation-duration:1000", guidance: "Jumps at the end of each interval.", sampleLabel: "end" },
   ]);
-  return <AnimationGuidedDemo title="animation-timing-function" intro="animation-timing-function controls the easing curve between keyframes." label="animation-timing:" note="Every sample uses the same animation and duration; only the pacing curve changes." rows={rows} />;
+  return (
+    <AnimationGuidedDemo
+      property="animation-timing-function"
+      intro="animation-timing-function controls the easing curve between keyframes."
+      examplesNote="Core animation-timing forms: CSS timing keywords, custom easing functions, and value-side variables."
+      referenceNote="CSS keywords, TeaCSS-supported forms, and global keywords for animation-timing-function."
+      rows={rows}
+      cssKeywordValues={["linear", "ease", "ease-in", "ease-out", "ease-in-out", "step-start", "step-end"]}
+      supportedFormRows={animationTimingSupportedRows}
+      globalKeywordRows={animationGlobalKeywordRows("animation-timing", "animation-timing-function")}
+      groupTitle="CSS timing keywords"
+      groupNote="Every sample uses the same animation and duration; only the pacing curve changes."
+    />
+  );
 }
 
 export function AnimationCompositionDemo() {
@@ -234,61 +354,18 @@ export function AnimationCompositionDemo() {
     { className: "animation-composition:add", sampleClassName: "animation:spin animation-composition:add", guidance: "Adds the animated effect onto the underlying value when the property supports addition.", sampleLabel: "add" },
     { className: "animation-composition:accumulate", sampleClassName: "animation:spin animation-composition:accumulate", guidance: "Accumulates repeated animated values instead of replacing them.", sampleLabel: "acc" },
   ]);
-  return <AnimationGuidedDemo title="animation-composition" intro="animation-composition controls how animated values combine with the element's underlying value." label="animation-composition:" note="This is an advanced control; the visible result depends on which animated property is being composed." rows={rows} />;
-}
-
-export function AnimationTimelineDemo() {
-  const rows = animationRows("animation-timeline", [
-    { className: "animation-timeline:auto", sampleClassName: "animation:fade-in animation-timeline:auto", guidance: "The baseline: the animation uses the default document time timeline.", sampleLabel: "auto" },
-    { className: "animation-timeline:none", sampleClassName: "animation:fade-in animation-timeline:none", guidance: "Detaches the animation from a timeline so it does not progress.", sampleLabel: "none" },
-    { className: "animation-timeline:[scroll()]", sampleClassName: "animation:fade-in animation-timeline:[scroll()]", guidance: "Uses scroll-driven progress from the nearest scroller.", sampleLabel: "scroll()" },
-    { className: "animation-timeline:[view()]", sampleClassName: "animation:fade-in animation-timeline:[view()]", guidance: "Uses a view timeline: progress is based on how the element enters and leaves the viewport.", sampleLabel: "view()" },
-  ]);
   return (
-    <AnimationGuidedDemo title="animation-timeline" intro="animation-timeline drives an animation from time, scroll progress, or view timeline progress." label="animation-timeline:" note="scroll() and view() are functions, so TeaCSS writes them in brackets." rows={rows}>
-      <ScrollDrivenSamples rows={rows} />
-    </AnimationGuidedDemo>
-  );
-}
-
-export function AnimationRangeDemo() {
-  const rows = animationRows("animation-range", [
-    { className: "animation-range:normal", sampleClassName: "animation:fade-in animation-timeline:[view()] animation-range:normal", guidance: "The baseline: the animation attaches across the normal range of its timeline.", sampleLabel: "normal" },
-    { className: "animation-range:[cover]", sampleClassName: "animation:fade-in animation-timeline:[view()] animation-range:[cover]", guidance: "Maps playback while the target covers the timeline's subject area.", sampleLabel: "cover" },
-    { className: "animation-range:[entry]", sampleClassName: "animation:fade-in animation-timeline:[view()] animation-range:[entry]", guidance: "Maps playback to the entry phase as the element comes into view.", sampleLabel: "entry" },
-    { className: "animation-range:[exit]", sampleClassName: "animation:fade-in animation-timeline:[view()] animation-range:[exit]", guidance: "Maps playback to the exit phase as the element leaves view.", sampleLabel: "exit" },
-  ]);
-  return (
-    <AnimationGuidedDemo title="animation-range" intro="animation-range sets the start and end range of a scroll-driven animation." label="animation-range:" note="Use range names such as cover, entry, and exit to describe which part of the scroll or view timeline drives playback." rows={rows}>
-      <ScrollDrivenSamples rows={rows} />
-    </AnimationGuidedDemo>
-  );
-}
-
-export function AnimationRangeStartDemo() {
-  const rows = animationRows("animation-range-start", [
-    { className: "animation-range-start:normal", sampleClassName: "animation:fade-in animation-timeline:[view()] animation-range-start:normal", guidance: "The baseline start point from the timeline's normal attachment range.", sampleLabel: "normal" },
-    { className: "animation-range-start:[cover]", sampleClassName: "animation:fade-in animation-timeline:[view()] animation-range-start:[cover]", guidance: "Starts the attachment when the cover phase begins.", sampleLabel: "cover" },
-    { className: "animation-range-start:[entry]", sampleClassName: "animation:fade-in animation-timeline:[view()] animation-range-start:[entry]", guidance: "Starts playback during the element's entry phase.", sampleLabel: "entry" },
-    { className: "animation-range-start:[exit]", sampleClassName: "animation:fade-in animation-timeline:[view()] animation-range-start:[exit]", guidance: "Starts playback as the element begins its exit phase.", sampleLabel: "exit" },
-  ]);
-  return (
-    <AnimationGuidedDemo title="animation-range-start" intro="animation-range-start sets only where a scroll-driven animation begins." label="animation-range-start:" note="Use this when only the start boundary needs to differ from the shorthand range." rows={rows}>
-      <ScrollDrivenSamples rows={rows} />
-    </AnimationGuidedDemo>
-  );
-}
-
-export function AnimationRangeEndDemo() {
-  const rows = animationRows("animation-range-end", [
-    { className: "animation-range-end:normal", sampleClassName: "animation:fade-in animation-timeline:[view()] animation-range-end:normal", guidance: "The baseline end point from the timeline's normal attachment range.", sampleLabel: "normal" },
-    { className: "animation-range-end:[cover]", sampleClassName: "animation:fade-in animation-timeline:[view()] animation-range-end:[cover]", guidance: "Ends the attachment at the cover boundary.", sampleLabel: "cover" },
-    { className: "animation-range-end:[entry]", sampleClassName: "animation:fade-in animation-timeline:[view()] animation-range-end:[entry]", guidance: "Ends playback at an entry-phase boundary.", sampleLabel: "entry" },
-    { className: "animation-range-end:[exit]", sampleClassName: "animation:fade-in animation-timeline:[view()] animation-range-end:[exit]", guidance: "Ends playback at the exit phase boundary.", sampleLabel: "exit" },
-  ]);
-  return (
-    <AnimationGuidedDemo title="animation-range-end" intro="animation-range-end sets only where a scroll-driven animation finishes." label="animation-range-end:" note="Pair range-start and range-end when the start and end boundaries need separate control." rows={rows}>
-      <ScrollDrivenSamples rows={rows} />
-    </AnimationGuidedDemo>
+    <AnimationGuidedDemo
+      property="animation-composition"
+      intro="animation-composition controls how animated values combine with the element's underlying value."
+      examplesNote="Core animation-composition forms: replace, add, accumulate, variables, and global keywords."
+      referenceNote="CSS keywords, TeaCSS-supported forms, and global keywords for animation-composition."
+      rows={rows}
+      cssKeywordValues={["replace", "add", "accumulate"]}
+      supportedFormRows={animationCompositionSupportedRows}
+      globalKeywordRows={animationGlobalKeywordRows("animation-composition", "animation-composition")}
+      groupTitle="CSS keywords"
+      groupNote="This is an advanced control; the visible result depends on which animated property is being composed."
+    />
   );
 }

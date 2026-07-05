@@ -1,174 +1,292 @@
-import { DemoCanvas, DemoSection } from "../_shared/DemoCanvas";
-import { MaskGuidance } from "./maskingGuidance";
+import type { CSSProperties } from "react";
+import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
+import { LabeledSample } from "../_shared/DemoPrimitives";
+import { MaskCoreExamples, type MaskExampleGroup, MaskTokenReference, maskReferenceRow } from "./maskingGuidance";
 
-// A filled, photo-like backdrop so the mask's transparency reads against the page.
 const filled = { width: 280, height: 88, background: "linear-gradient(135deg,#0f766e,#ec4899)" } as const;
+const colorStopKeywords = ["black", "transparent", "white", "current"] as const;
 
-// Gradient masks fade an element's own pixels to transparent: each box is a solid
-// fill, and the mask carves away the parts that reach the `…-to:transparent` stop.
-// Stops are `…-from:` / `…-via:` / `…-to:` — only their alpha matters (black = keep,
-// transparent = hide). Each type page renders above its property's reference list.
+type MaskSampleProps = {
+  className: string;
+  label?: string;
+  style?: CSSProperties;
+};
+
+function MaskSample({ className, label = className, style }: MaskSampleProps) {
+  return (
+    <LabeledSample label={label}>
+      <div className={className} style={{ ...filled, ...style }} />
+    </LabeledSample>
+  );
+}
+
+const linearSupportedRows = [
+  maskReferenceRow(
+    "mask-linear-from:$fade|black",
+    "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear-stops:var(--T-mask-linear-via-stops, var(--T-mask-linear-position), var(--T-mask-linear-from-color) var(--T-mask-linear-from-position), var(--T-mask-linear-to-color) var(--T-mask-linear-to-position));--T-mask-linear:linear-gradient(var(--T-mask-linear-stops));--T-mask-linear-from-color:var(--fade, black);",
+    "Reads the first linear stop from a value-side CSS variable and falls back to black.",
+  ),
+  maskReferenceRow(
+    "mask-linear-from:[rgba(0,0,0,.85)]",
+    "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear-stops:var(--T-mask-linear-via-stops, var(--T-mask-linear-position), var(--T-mask-linear-from-color) var(--T-mask-linear-from-position), var(--T-mask-linear-to-color) var(--T-mask-linear-to-position));--T-mask-linear:linear-gradient(var(--T-mask-linear-stops));--T-mask-linear-from-color:rgba(0,0,0,.85);",
+    "Uses bracket syntax for an arbitrary first stop color. The alpha channel controls visibility.",
+  ),
+  maskReferenceRow(
+    "mask-linear-via:50%",
+    "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear-via-stops:var(--T-mask-linear-position), var(--T-mask-linear-from-color) var(--T-mask-linear-from-position), var(--T-mask-linear-via-color) var(--T-mask-linear-via-position), var(--T-mask-linear-to-color) var(--T-mask-linear-to-position);--T-mask-linear-stops:var(--T-mask-linear-via-stops);--T-mask-linear:linear-gradient(var(--T-mask-linear-stops));--T-mask-linear-via-position:50%;",
+    "Pins the middle linear stop at 50%.",
+  ),
+  maskReferenceRow(
+    "mask-linear-to:70%",
+    "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear-stops:var(--T-mask-linear-via-stops, var(--T-mask-linear-position), var(--T-mask-linear-from-color) var(--T-mask-linear-from-position), var(--T-mask-linear-to-color) var(--T-mask-linear-to-position));--T-mask-linear:linear-gradient(var(--T-mask-linear-stops));--T-mask-linear-to-position:70%;",
+    "Ends the linear fade at 70% instead of the far edge.",
+  ),
+] as const;
+
+const radialSupportedRows = [
+  maskReferenceRow("mask-radial:[120px]", "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-radial:radial-gradient(var(--T-mask-radial-stops, var(--T-mask-radial-size)));--T-mask-radial-size:120px;", "Uses bracket syntax for an exact radial mask size."),
+  maskReferenceRow(
+    "mask-radial-via:$mid|black",
+    "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-radial-via-stops:var(--T-mask-radial-shape) var(--T-mask-radial-size) at var(--T-mask-radial-position), var(--T-mask-radial-from-color) var(--T-mask-radial-from-position), var(--T-mask-radial-via-color) var(--T-mask-radial-via-position), var(--T-mask-radial-to-color) var(--T-mask-radial-to-position);--T-mask-radial-stops:var(--T-mask-radial-via-stops);--T-mask-radial:radial-gradient(var(--T-mask-radial-stops));--T-mask-radial-via-color:var(--mid, black);",
+    "Reads the middle radial stop from a value-side CSS variable and falls back to black.",
+  ),
+  maskReferenceRow(
+    "mask-radial-via:45%",
+    "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-radial-via-stops:var(--T-mask-radial-shape) var(--T-mask-radial-size) at var(--T-mask-radial-position), var(--T-mask-radial-from-color) var(--T-mask-radial-from-position), var(--T-mask-radial-via-color) var(--T-mask-radial-via-position), var(--T-mask-radial-to-color) var(--T-mask-radial-to-position);--T-mask-radial-stops:var(--T-mask-radial-via-stops);--T-mask-radial:radial-gradient(var(--T-mask-radial-stops));--T-mask-radial-via-position:45%;",
+    "Pins the radial middle stop at 45%.",
+  ),
+] as const;
+
+const conicSupportedRows = [
+  maskReferenceRow(
+    "mask-conic:[0.25turn]",
+    "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic:conic-gradient(var(--T-mask-conic-stops, var(--T-mask-conic-position)));--T-mask-conic-position:0.25turn;",
+    "Uses bracket syntax for an exact conic start angle.",
+  ),
+  maskReferenceRow(
+    "mask-conic-via:$sweep|black",
+    "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic-via-stops:from var(--T-mask-conic-position) at var(--T-mask-conic-at), var(--T-mask-conic-from-color) var(--T-mask-conic-from-position), var(--T-mask-conic-via-color) var(--T-mask-conic-via-position), var(--T-mask-conic-to-color) var(--T-mask-conic-to-position);--T-mask-conic-stops:var(--T-mask-conic-via-stops);--T-mask-conic:conic-gradient(var(--T-mask-conic-stops));--T-mask-conic-via-color:var(--sweep, black);",
+    "Reads the middle conic stop from a value-side CSS variable and falls back to black.",
+  ),
+  maskReferenceRow(
+    "mask-conic-via:60%",
+    "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic-via-stops:from var(--T-mask-conic-position) at var(--T-mask-conic-at), var(--T-mask-conic-from-color) var(--T-mask-conic-from-position), var(--T-mask-conic-via-color) var(--T-mask-conic-via-position), var(--T-mask-conic-to-color) var(--T-mask-conic-to-position);--T-mask-conic-stops:var(--T-mask-conic-via-stops);--T-mask-conic:conic-gradient(var(--T-mask-conic-stops));--T-mask-conic-via-position:60%;",
+    "Pins the conic middle stop at 60%.",
+  ),
+  maskReferenceRow(
+    "mask-conic-to:75%",
+    "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic-stops:var(--T-mask-conic-via-stops, from var(--T-mask-conic-position) at var(--T-mask-conic-at), var(--T-mask-conic-from-color) var(--T-mask-conic-from-position), var(--T-mask-conic-to-color) var(--T-mask-conic-to-position));--T-mask-conic:conic-gradient(var(--T-mask-conic-stops));--T-mask-conic-to-position:75%;",
+    "Ends the conic fade at 75% of the sweep.",
+  ),
+] as const;
+
+const edgeSupportedRows = [
+  maskReferenceRow(
+    "mask-b-from:20%",
+    "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-bottom:linear-gradient(to bottom, var(--T-mask-bottom-from-color) var(--T-mask-bottom-from-position), var(--T-mask-bottom-to-color) var(--T-mask-bottom-to-position));--T-mask-bottom-from-position:20%;",
+    "Starts the bottom-edge fade at 20%.",
+  ),
+  maskReferenceRow(
+    "mask-b-to:80%",
+    "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-bottom:linear-gradient(to bottom, var(--T-mask-bottom-from-color) var(--T-mask-bottom-from-position), var(--T-mask-bottom-to-color) var(--T-mask-bottom-to-position));--T-mask-bottom-to-position:80%;",
+    "Finishes the bottom-edge fade at 80%.",
+  ),
+  maskReferenceRow(
+    "mask-l-from:4",
+    "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-left:linear-gradient(to left, var(--T-mask-left-from-color) var(--T-mask-left-from-position), var(--T-mask-left-to-color) var(--T-mask-left-to-position));--T-mask-left-from-position:calc(var(--spacing) * 4);",
+    "Uses the spacing scale for the left-edge fade start.",
+  ),
+  maskReferenceRow(
+    "mask-l-to:80%",
+    "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-left:linear-gradient(to left, var(--T-mask-left-from-color) var(--T-mask-left-from-position), var(--T-mask-left-to-color) var(--T-mask-left-to-position));--T-mask-left-to-position:80%;",
+    "Finishes the left-edge fade at 80%.",
+  ),
+  maskReferenceRow(
+    "mask-x-from:20%",
+    "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-left:linear-gradient(to left, var(--T-mask-left-from-color) var(--T-mask-left-from-position), var(--T-mask-left-to-color) var(--T-mask-left-to-position));--T-mask-left-from-position:20%;--T-mask-right:linear-gradient(to right, var(--T-mask-right-from-color) var(--T-mask-right-from-position), var(--T-mask-right-to-color) var(--T-mask-right-to-position));--T-mask-right-from-position:20%;",
+    "Starts both horizontal edge fades at 20%.",
+  ),
+  maskReferenceRow(
+    "mask-x-to:80%",
+    "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-left:linear-gradient(to left, var(--T-mask-left-from-color) var(--T-mask-left-from-position), var(--T-mask-left-to-color) var(--T-mask-left-to-position));--T-mask-left-to-position:80%;--T-mask-right:linear-gradient(to right, var(--T-mask-right-from-color) var(--T-mask-right-from-position), var(--T-mask-right-to-color) var(--T-mask-right-to-position));--T-mask-right-to-position:80%;",
+    "Finishes both horizontal edge fades at 80%.",
+  ),
+  maskReferenceRow(
+    "mask-y-from:15%",
+    "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-top:linear-gradient(to top, var(--T-mask-top-from-color) var(--T-mask-top-from-position), var(--T-mask-top-to-color) var(--T-mask-top-to-position));--T-mask-top-from-position:15%;--T-mask-bottom:linear-gradient(to bottom, var(--T-mask-bottom-from-color) var(--T-mask-bottom-from-position), var(--T-mask-bottom-to-color) var(--T-mask-bottom-to-position));--T-mask-bottom-from-position:15%;",
+    "Starts both vertical edge fades at 15%.",
+  ),
+  maskReferenceRow(
+    "mask-y-to:85%",
+    "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-top:linear-gradient(to top, var(--T-mask-top-from-color) var(--T-mask-top-from-position), var(--T-mask-top-to-color) var(--T-mask-top-to-position));--T-mask-top-to-position:85%;--T-mask-bottom:linear-gradient(to bottom, var(--T-mask-bottom-from-color) var(--T-mask-bottom-from-position), var(--T-mask-bottom-to-color) var(--T-mask-bottom-to-position));--T-mask-bottom-to-position:85%;",
+    "Finishes both vertical edge fades at 85%.",
+  ),
+] as const;
+
+const linearGroups: readonly MaskExampleGroup[] = [
+  {
+    title: "Gradient direction",
+    note: "Use unitless angles for degrees, or bracket syntax when the angle needs an explicit CSS unit.",
+    samples: [
+      <MaskSample key="linear-90" className="mask-linear:90 mask-linear-from:black mask-linear-to:transparent" label="mask-linear:90 mask-linear-from:black mask-linear-to:transparent" />,
+      <MaskSample key="linear-0" className="mask-linear:0 mask-linear-from:black mask-linear-to:transparent" label="mask-linear:0 mask-linear-from:black mask-linear-to:transparent" />,
+      <MaskSample key="linear-45" className="mask-linear:45 mask-linear-from:black mask-linear-to:transparent" label="mask-linear:45 mask-linear-from:black mask-linear-to:transparent" />,
+      <MaskSample key="linear-turn" className="mask-linear:[0.5turn] mask-linear-from:black mask-linear-to:transparent" label="mask-linear:[0.5turn] mask-linear-from:black mask-linear-to:transparent" />,
+    ],
+  },
+  {
+    title: "Stop colors",
+    note: "Black, white, currentColor, arbitrary colors, and CSS variables all become gradient stops. In masks, alpha decides what remains visible.",
+    samples: [
+      <MaskSample key="linear-var" className="mask-linear:90 mask-linear-from:$fade|black mask-linear-to:transparent" label="mask-linear-from:$fade|black" />,
+      <MaskSample key="linear-arbitrary" className="mask-linear:90 mask-linear-from:[rgba(0,0,0,.85)] mask-linear-to:transparent" label="mask-linear-from:[rgba(0,0,0,.85)]" />,
+    ],
+  },
+  {
+    title: "Stop positions",
+    note: "Color stops and position stops are separate tokens, so you can pin the middle or final fade point independently.",
+    samples: [
+      <MaskSample key="linear-via-position" className="mask-linear:90 mask-linear-from:transparent mask-linear-via:black mask-linear-via:50% mask-linear-to:transparent" label="mask-linear-via:black mask-linear-via:50%" />,
+      <MaskSample key="linear-to-position" className="mask-linear:90 mask-linear-from:black mask-linear-to:transparent mask-linear-to:70%" label="mask-linear-to:transparent mask-linear-to:70%" />,
+      <MaskSample key="linear-three-stop" className="mask-linear:90 mask-linear-from:transparent mask-linear-via:black mask-linear-to:transparent" label="mask-linear-from:transparent mask-linear-via:black mask-linear-to:transparent" />,
+    ],
+  },
+];
+
+const radialGroups: readonly MaskExampleGroup[] = [
+  {
+    title: "Shape and reach",
+    note: "Use the bare token for the default radial mask, shape keywords for circle or ellipse, size keywords for reach, and bracket syntax for exact sizes.",
+    samples: [
+      <MaskSample key="radial-default" className="mask-radial mask-radial-from:black mask-radial-to:transparent" label="mask-radial mask-radial-from:black mask-radial-to:transparent" />,
+      <MaskSample key="radial-circle" className="mask-radial:circle mask-radial-from:black mask-radial-to:transparent" label="mask-radial:circle mask-radial-from:black mask-radial-to:transparent" />,
+      <MaskSample key="radial-closest" className="mask-radial:closest-side mask-radial-from:black mask-radial-to:transparent" label="mask-radial:closest-side mask-radial-from:black mask-radial-to:transparent" />,
+      <MaskSample key="radial-farthest" className="mask-radial:farthest-corner mask-radial-from:black mask-radial-to:transparent" label="mask-radial:farthest-corner mask-radial-from:black mask-radial-to:transparent" />,
+      <MaskSample key="radial-size" className="mask-radial:circle mask-radial:[120px] mask-radial-from:black mask-radial-to:transparent" label="mask-radial:circle mask-radial:[120px] mask-radial-from:black mask-radial-to:transparent" />,
+    ],
+  },
+  {
+    title: "Center position",
+    note: "Move the radial origin with mask-radial-at when the visible area should grow from a corner or edge.",
+    samples: [
+      <MaskSample key="radial-top-left" className="mask-radial:circle mask-radial-at:top-left mask-radial-from:black mask-radial-to:transparent" label="mask-radial-at:top-left" />,
+      <MaskSample key="radial-bottom-right" className="mask-radial:circle mask-radial-at:bottom-right mask-radial-from:black mask-radial-to:transparent" label="mask-radial-at:bottom-right" />,
+    ],
+  },
+  {
+    title: "Ring stops",
+    note: "A middle stop can come from a CSS variable or be pinned to a percentage, making rings and spotlights predictable.",
+    samples: [
+      <MaskSample key="radial-var" className="mask-radial mask-radial-from:transparent mask-radial-via:$mid|black mask-radial-via:45% mask-radial-to:transparent" label="mask-radial-via:$mid|black mask-radial-via:45%" />,
+      <MaskSample key="radial-ring" className="mask-radial mask-radial-from:transparent mask-radial-via:black mask-radial-to:transparent" label="mask-radial-from:transparent mask-radial-via:black mask-radial-to:transparent" />,
+    ],
+  },
+];
+
+const conicGroups: readonly MaskExampleGroup[] = [
+  {
+    title: "Angle and pivot",
+    note: "Use conic angles to rotate the sweep and mask-conic-at to move the pivot point.",
+    samples: [
+      <MaskSample key="conic-default" className="mask-conic mask-conic-from:black mask-conic-to:transparent" label="mask-conic mask-conic-from:black mask-conic-to:transparent" />,
+      <MaskSample key="conic-90" className="mask-conic:90 mask-conic-from:black mask-conic-to:transparent" label="mask-conic:90 mask-conic-from:black mask-conic-to:transparent" />,
+      <MaskSample key="conic-turn" className="mask-conic:[0.25turn] mask-conic-from:black mask-conic-to:transparent" label="mask-conic:[0.25turn] mask-conic-from:black mask-conic-to:transparent" />,
+      <MaskSample key="conic-top-left" className="mask-conic mask-conic-at:top-left mask-conic-from:black mask-conic-to:transparent" label="mask-conic-at:top-left" />,
+      <MaskSample key="conic-bottom-right" className="mask-conic mask-conic-at:bottom-right mask-conic-from:black mask-conic-to:transparent" label="mask-conic-at:bottom-right" />,
+    ],
+  },
+  {
+    title: "Stop positions",
+    note: "Pin conic middle and final stops when the visible sweep should end before a full turn.",
+    samples: [
+      <MaskSample key="conic-var" className="mask-conic mask-conic-from:transparent mask-conic-via:$sweep|black mask-conic-via:60% mask-conic-to:transparent" label="mask-conic-via:$sweep|black mask-conic-via:60%" />,
+      <MaskSample key="conic-to" className="mask-conic mask-conic-from:black mask-conic-to:transparent mask-conic-to:75%" label="mask-conic-to:transparent mask-conic-to:75%" />,
+    ],
+  },
+];
+
+const edgeGroups: readonly MaskExampleGroup[] = [
+  {
+    title: "Single-edge fades",
+    note: "Use t, b, l, or r when only one edge should fade. Color stops decide visible versus hidden pixels.",
+    samples: [
+      <MaskSample key="edge-bottom" className="mask-b-from:black mask-b-to:transparent" label="mask-b-from:black mask-b-to:transparent" />,
+      <MaskSample key="edge-top" className="mask-t-from:black mask-t-to:transparent" label="mask-t-from:black mask-t-to:transparent" />,
+      <MaskSample key="edge-right" className="mask-r-from:black mask-r-to:transparent" label="mask-r-from:black mask-r-to:transparent" />,
+      <MaskSample key="edge-left" className="mask-l-from:black mask-l-to:transparent" label="mask-l-from:black mask-l-to:transparent" />,
+    ],
+  },
+  {
+    title: "Axis fades",
+    note: "Use x or y to apply the same fade to both ends of an axis.",
+    samples: [<MaskSample key="edge-x" className="mask-x-from:transparent mask-x-to:black" label="mask-x-from:transparent mask-x-to:black" />, <MaskSample key="edge-y" className="mask-y-from:transparent mask-y-to:black" label="mask-y-from:transparent mask-y-to:black" />],
+  },
+  {
+    title: "Stop positions",
+    note: "Percentage stops and spacing stops control how far each edge fade travels.",
+    samples: [
+      <MaskSample key="edge-bottom-position" className="mask-b-from:black mask-b-from:20% mask-b-to:transparent mask-b-to:80%" label="mask-b-from:20% mask-b-to:80%" />,
+      <MaskSample key="edge-left-spacing" className="mask-l-from:black mask-l-from:4 mask-l-to:transparent mask-l-to:80%" label="mask-l-from:4 mask-l-to:80%" />,
+      <MaskSample key="edge-x-position" className="mask-x-from:transparent mask-x-from:20% mask-x-to:black mask-x-to:80%" label="mask-x-from:20% mask-x-to:80%" />,
+      <MaskSample key="edge-y-position" className="mask-y-from:transparent mask-y-from:15% mask-y-to:black mask-y-to:85%" label="mask-y-from:15% mask-y-to:85%" />,
+    ],
+  },
+];
 
 export function MaskLinearDemo() {
   return (
-    <DemoCanvas title="mask-linear" intro="Linear gradient mask — fades along a straight line. `mask-linear:<angle>` accepts numbers, CSS angle units, or bracketed exact CSS. The stop tokens set alpha: black/white/current keep pixels, transparent hides them.">
-      <MaskGuidance property="mask-linear" note="Linear mask tokens assemble one mask-image layer: enable the layer, set an angle, then add from/via/to color stops." />
-      <DemoSection label="mask-linear:90  from:black → to:transparent" note="90° fades out to the right — opaque on the left.">
-        <div className="mask-linear:90 mask-linear-from:black mask-linear-to:transparent" style={filled} />
-      </DemoSection>
-
-      <DemoSection label="mask-linear:0  …" note="Rotated to 0° it fades upward instead.">
-        <div className="mask-linear:0 mask-linear-from:black mask-linear-to:transparent" style={filled} />
-      </DemoSection>
-
-      <DemoSection label="mask-linear:45  …" note="A diagonal fade.">
-        <div className="mask-linear:45 mask-linear-from:black mask-linear-to:transparent" style={filled} />
-      </DemoSection>
-
-      <DemoSection label="mask-linear:[0.5turn]  …" note="Bracketed values pass exact CSS through, useful when a token needs a unit such as turn/rad/grad.">
-        <div className="mask-linear:[0.5turn] mask-linear-from:black mask-linear-to:transparent" style={filled} />
-      </DemoSection>
-
-      <DemoSection label="mask-linear-from:$fade|black" note="A CSS variable stop can carry a clear fallback after `|`, so the mask still works before the variable is defined.">
-        <div className="mask-linear:90 mask-linear-from:$fade|black mask-linear-to:transparent" style={filled} />
-      </DemoSection>
-
-      <DemoSection label="mask-linear-from:[rgba(0,0,0,.85)]" note="Arbitrary color values work too. In masks, the alpha channel controls how much of the element remains visible.">
-        <div className="mask-linear:90 mask-linear-from:[rgba(0,0,0,.85)] mask-linear-to:transparent" style={filled} />
-      </DemoSection>
-
-      <DemoSection label="mask-linear-via:black  mask-linear-via:50%" note="A transparent → black → transparent run keeps an opaque band in the middle; the second `via` token pins the middle stop at 50%.">
-        <div className="mask-linear:90 mask-linear-from:transparent mask-linear-via:black mask-linear-via:50% mask-linear-to:transparent" style={filled} />
-      </DemoSection>
-
-      <DemoSection label="mask-linear-to:transparent  mask-linear-to:70%" note="Color and position stops are separate tokens: this keeps the fade transparent by 70% instead of at the far edge.">
-        <div className="mask-linear:90 mask-linear-from:black mask-linear-to:transparent mask-linear-to:70%" style={filled} />
-      </DemoSection>
-
-      <DemoSection label="mask-linear-via:black  (three-stop)" note="Without an explicit position, the browser distributes the middle stop between `from` and `to`.">
-        <div className="mask-linear:90 mask-linear-from:transparent mask-linear-via:black mask-linear-to:transparent" style={filled} />
-      </DemoSection>
-    </DemoCanvas>
+    <DemoCanvasWithReference
+      title="mask-linear"
+      intro="Linear gradient mask: fades an element's pixels along a straight line. The stop tokens set alpha: black, white, and current keep pixels; transparent hides them."
+      examplesNote="Core linear mask forms: direction, stop colors, value-side variables, arbitrary colors, and stop positions."
+      reference={<MaskTokenReference property="mask-linear" cssColorKeywordValues={colorStopKeywords} supportedFormRows={linearSupportedRows} />}
+      referenceNote="CSS color keywords and TeaCSS-supported forms for linear mask gradients."
+    >
+      <MaskCoreExamples groups={linearGroups} />
+    </DemoCanvasWithReference>
   );
 }
 
 export function MaskRadialDemo() {
   return (
-    <DemoCanvas title="mask-radial" intro="Radial gradient mask — fades outward from a center point. `mask-radial:` controls shape or size, `mask-radial-at:` moves the origin, and the stop tokens again describe visible vs hidden alpha.">
-      <MaskGuidance property="mask-radial" note="Radial mask tokens assemble one radial layer: choose shape or size, move the center, then add visible and hidden stops." />
-      <DemoSection label="mask-radial  from:black → to:transparent" note="Opaque at the center, fading out to the edges — a vignette.">
-        <div className="mask-radial mask-radial-from:black mask-radial-to:transparent" style={filled} />
-      </DemoSection>
-
-      <DemoSection label="mask-radial:circle  …" note="A circular reach instead of an ellipse stretched to the box.">
-        <div className="mask-radial:circle mask-radial-from:black mask-radial-to:transparent" style={filled} />
-      </DemoSection>
-
-      <DemoSection label="mask-radial:closest-side  …" note="`closest-side` stops the radial mask at the nearest box side, so it feels tighter.">
-        <div className="mask-radial:closest-side mask-radial-from:black mask-radial-to:transparent" style={filled} />
-      </DemoSection>
-
-      <DemoSection label="mask-radial:farthest-corner  …" note="`farthest-corner` stretches the mask until it reaches the farthest corner, making a softer full-box fade.">
-        <div className="mask-radial:farthest-corner mask-radial-from:black mask-radial-to:transparent" style={filled} />
-      </DemoSection>
-
-      <DemoSection label="mask-radial:circle mask-radial:[120px]  …" note="Shape and size are separate tokens: circle plus a fixed 120px reach emits a valid radial-gradient size.">
-        <div className="mask-radial:circle mask-radial:[120px] mask-radial-from:black mask-radial-to:transparent" style={filled} />
-      </DemoSection>
-
-      <DemoSection label="mask-radial:circle  mask-radial-at:top-left  …" note="`mask-radial-at:` moves the center — here to the top-left corner.">
-        <div className="mask-radial:circle mask-radial-at:top-left mask-radial-from:black mask-radial-to:transparent" style={filled} />
-      </DemoSection>
-
-      <DemoSection label="mask-radial-at:bottom-right  …" note="Moving the origin to the bottom-right shows how the same stop colors can reveal a different part of the element.">
-        <div className="mask-radial:circle mask-radial-at:bottom-right mask-radial-from:black mask-radial-to:transparent" style={filled} />
-      </DemoSection>
-
-      <DemoSection label="mask-radial-via:$mid|black  mask-radial-via:45%" note="The middle stop can come from a CSS variable with a fallback, and a position token pins the ring's radius.">
-        <div className="mask-radial mask-radial-from:transparent mask-radial-via:$mid|black mask-radial-via:45% mask-radial-to:transparent" style={filled} />
-      </DemoSection>
-
-      <DemoSection label="from:transparent  via:black  to:transparent" note="A three-stop radial keeps an opaque ring between a hidden center and hidden edges.">
-        <div className="mask-radial mask-radial-from:transparent mask-radial-via:black mask-radial-to:transparent" style={filled} />
-      </DemoSection>
-    </DemoCanvas>
+    <DemoCanvasWithReference
+      title="mask-radial"
+      intro="Radial gradient mask: fades outward from a center point. Shape, size, center, and stop tokens combine into one radial mask layer."
+      examplesNote="Core radial mask forms: shape and size, center position, value-side variables, and ring stops."
+      reference={
+        <MaskTokenReference property="mask-radial" cssColorKeywordValues={colorStopKeywords} cssKeywordValues={["circle", "ellipse", "closest-side", "farthest-corner", "top", "bottom", "left", "right", "center", "top-left", "top-right", "bottom-left", "bottom-right"]} supportedFormRows={radialSupportedRows} />
+      }
+      referenceNote="CSS keywords, CSS color keywords, and TeaCSS-supported forms for radial mask gradients."
+    >
+      <MaskCoreExamples groups={radialGroups} />
+    </DemoCanvasWithReference>
   );
 }
 
 export function MaskConicDemo() {
   return (
-    <DemoCanvas title="mask-conic" intro="Conic gradient mask — opacity sweeps around a center point like a clock hand. `mask-conic:<angle>` rotates the start, `mask-conic-at:` moves the pivot, and stop positions choose where the sweep changes.">
-      <MaskGuidance property="mask-conic" note="Conic mask tokens assemble a clock-like sweep: enable the layer, rotate it, move the pivot, then set color stops." />
-      <DemoSection label="mask-conic  from:black → to:transparent" note="Opacity sweeps from opaque around to transparent.">
-        <div className="mask-conic mask-conic-from:black mask-conic-to:transparent" style={filled} />
-      </DemoSection>
-
-      <DemoSection label="mask-conic:90  …" note="A start angle rotates where the sweep begins.">
-        <div className="mask-conic:90 mask-conic-from:black mask-conic-to:transparent" style={filled} />
-      </DemoSection>
-
-      <DemoSection label="mask-conic:[0.25turn]  …" note="Exact CSS angle values are useful for turns/grad/rad units; 0.25turn is a quarter rotation.">
-        <div className="mask-conic:[0.25turn] mask-conic-from:black mask-conic-to:transparent" style={filled} />
-      </DemoSection>
-
-      <DemoSection label="mask-conic-at:top-left  …" note="`mask-conic-at:` pivots the sweep off-center.">
-        <div className="mask-conic mask-conic-at:top-left mask-conic-from:black mask-conic-to:transparent" style={filled} />
-      </DemoSection>
-
-      <DemoSection label="mask-conic-at:bottom-right  …" note="The pivot can move to any named corner, shifting where the fan of visibility opens.">
-        <div className="mask-conic mask-conic-at:bottom-right mask-conic-from:black mask-conic-to:transparent" style={filled} />
-      </DemoSection>
-
-      <DemoSection label="mask-conic-via:$sweep|black  mask-conic-via:60%" note="A variable middle stop with a fallback keeps the example predictable while still showing runtime theming.">
-        <div className="mask-conic mask-conic-from:transparent mask-conic-via:$sweep|black mask-conic-via:60% mask-conic-to:transparent" style={filled} />
-      </DemoSection>
-
-      <DemoSection label="mask-conic-to:transparent  mask-conic-to:75%" note="A position stop can end the fade before the sweep completes the full circle.">
-        <div className="mask-conic mask-conic-from:black mask-conic-to:transparent mask-conic-to:75%" style={filled} />
-      </DemoSection>
-    </DemoCanvas>
+    <DemoCanvasWithReference
+      title="mask-conic"
+      intro="Conic gradient mask: opacity sweeps around a center point like a clock hand. Angle, pivot, and stop positions choose where visibility changes."
+      examplesNote="Core conic mask forms: sweep angle, pivot position, value-side variables, and stop positions."
+      reference={<MaskTokenReference property="mask-conic" cssColorKeywordValues={colorStopKeywords} cssKeywordValues={["top", "bottom", "left", "right", "center", "top-left", "top-right", "bottom-left", "bottom-right"]} supportedFormRows={conicSupportedRows} />}
+      referenceNote="CSS keywords, CSS color keywords, and TeaCSS-supported forms for conic mask gradients."
+    >
+      <MaskCoreExamples groups={conicGroups} />
+    </DemoCanvasWithReference>
   );
 }
 
 export function MaskEdgesDemo() {
   return (
-    <DemoCanvas title="mask-edges" intro="Directional edge fades — the most common mask. `mask-t/b/l/r` fade one side; `mask-x/y` fade both ends of an axis. Use color stops for visibility and percentage/spacing stops to control how far the fade travels.">
-      <MaskGuidance property="mask-edges" note="Edge mask tokens build common one-side and two-side fades with from/to stops for each direction." />
-      <DemoSection label="mask-b-from:black  mask-b-to:transparent" note="Fades out toward the bottom — the classic 'fade the end of a scroll area' effect.">
-        <div className="mask-b-from:black mask-b-to:transparent" style={filled} />
-      </DemoSection>
-
-      <DemoSection label="mask-b-from:20%  mask-b-to:80%" note="Position stops make the bottom fade start after 20% and finish by 80%, leaving a clearer middle.">
-        <div className="mask-b-from:black mask-b-from:20% mask-b-to:transparent mask-b-to:80%" style={filled} />
-      </DemoSection>
-
-      <DemoSection label="mask-t-from:black  mask-t-to:transparent" note="Fades out toward the top.">
-        <div className="mask-t-from:black mask-t-to:transparent" style={filled} />
-      </DemoSection>
-
-      <DemoSection label="mask-r-from:black  mask-r-to:transparent" note="Fades out toward the right.">
-        <div className="mask-r-from:black mask-r-to:transparent" style={filled} />
-      </DemoSection>
-
-      <DemoSection label="mask-l-from:4  mask-l-to:80%" note="Spacing stops also work: `4` maps to the spacing scale for a precise left-edge fade start.">
-        <div className="mask-l-from:black mask-l-from:4 mask-l-to:transparent mask-l-to:80%" style={filled} />
-      </DemoSection>
-
-      <DemoSection label="mask-x-from:transparent  mask-x-to:black" note="The x-axis helper fades both left and right edges in symmetrically.">
-        <div className="mask-x-from:transparent mask-x-to:black" style={filled} />
-      </DemoSection>
-
-      <DemoSection label="mask-x-from:20%  mask-x-to:80%" note="The x-axis position stops apply to both left and right masks, keeping both sides balanced.">
-        <div className="mask-x-from:transparent mask-x-from:20% mask-x-to:black mask-x-to:80%" style={filled} />
-      </DemoSection>
-
-      <DemoSection label="mask-y-from:transparent  mask-y-to:black" note="The y-axis helper fades both top and bottom edges in.">
-        <div className="mask-y-from:transparent mask-y-to:black" style={filled} />
-      </DemoSection>
-
-      <DemoSection label="mask-y-from:15%  mask-y-to:85%" note="Vertical position stops let a scroll or media block keep a strong center while both ends fade.">
-        <div className="mask-y-from:transparent mask-y-from:15% mask-y-to:black mask-y-to:85%" style={filled} />
-      </DemoSection>
-    </DemoCanvas>
+    <DemoCanvasWithReference
+      title="mask-edges"
+      intro="Directional edge fades: mask-t, mask-b, mask-l, and mask-r fade one side; mask-x and mask-y fade both ends of an axis."
+      examplesNote="Core edge mask forms: single-edge fades, axis fades, and position stops."
+      reference={<MaskTokenReference property="mask-edges" cssColorKeywordValues={colorStopKeywords} supportedFormRows={edgeSupportedRows} />}
+      referenceNote="CSS color keywords and TeaCSS-supported forms for directional edge masks."
+    >
+      <MaskCoreExamples groups={edgeGroups} />
+    </DemoCanvasWithReference>
   );
 }
