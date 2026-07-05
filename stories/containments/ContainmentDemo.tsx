@@ -1,9 +1,10 @@
 import type { CSSProperties, ReactNode } from "react";
-import { DemoCanvas } from "../_shared/DemoCanvas";
+import { cssWideKeywords } from "../_shared/cssWideKeywords";
+import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
 import { demoChip as chip, demoFrame as frame, LabeledSample as Sample } from "../_shared/DemoPrimitives";
-import { GeneratedRuleGuidanceSection } from "../_shared/GeneratedRuleGuidanceSection";
-import { cascadeGuidance, type GeneratedVocabTable } from "../_shared/generatedGuidance";
-import { ruleFrame, rulePreviewRow } from "../_shared/RuleTokenGallery";
+import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
+import { type RuleReferenceGroup, ruleFrame, rulePreviewRow } from "../_shared/RuleTokenGallery";
+import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
 import tables from "../_vocab/tables.generated.json";
 
 const containmentTable = tables.containments as GeneratedVocabTable;
@@ -31,6 +32,58 @@ const intrinsicBox: CSSProperties = {
   background: "#f5f3ff",
   verticalAlign: "top",
 };
+type ContainmentExampleGroup = CoreExampleGroup<ReactNode>;
+
+function referenceRows(rows: readonly GeneratedGuidanceRow[]) {
+  return rows.map((row) => ({ className: row.className, css: row.css, guidance: row.guidance }));
+}
+
+function rowsByValue(rows: readonly GeneratedGuidanceRow[], values: readonly string[]) {
+  const valueSet = new Set(values);
+  return rows.filter((row) => valueSet.has(row.value));
+}
+
+function containmentRows(property: string) {
+  return rowsForGeneratedGuidance(containmentTable, property, (value) => containmentGuidance(property, value));
+}
+
+function ContainmentCoreExamples({ groups }: { groups: readonly ContainmentExampleGroup[] }) {
+  return <CoreExampleGroups groups={groups} listAttribute="data-containment-example-list" renderSamples={(group) => <div style={rulePreviewRow}>{group.samples}</div>} rowAttribute="data-containment-example-row" />;
+}
+
+function ContainmentTokenReference({ property, cssKeywordValues, supportedFormValues = [] }: { property: string; cssKeywordValues: readonly string[]; supportedFormValues?: readonly string[] }) {
+  const rows = containmentRows(property);
+  const cssKeywordRows = rowsByValue(rows, cssKeywordValues);
+  const supportedFormRows = rowsByValue(rows, supportedFormValues);
+  const globalKeywordRows = rows.filter((row) => (cssWideKeywords as readonly string[]).includes(row.value));
+  const groups: RuleReferenceGroup[] = [];
+
+  if (cssKeywordRows.length) {
+    groups.push({
+      title: tokenReferenceTitles.cssKeywords,
+      dataValue: "css-keywords",
+      rows: referenceRows(cssKeywordRows),
+    });
+  }
+
+  if (supportedFormRows.length) {
+    groups.push({
+      title: tokenReferenceTitles.supportedForms,
+      dataValue: "supported-forms",
+      rows: referenceRows(supportedFormRows),
+    });
+  }
+
+  if (globalKeywordRows.length) {
+    groups.push({
+      title: tokenReferenceTitles.globalKeywords,
+      dataValue: "global-keywords",
+      rows: referenceRows(globalKeywordRows),
+    });
+  }
+
+  return <TokenReferenceGroups anchorPrefix={property} groups={groups} />;
+}
 const sizeContainBox: CSSProperties = {
   ...ruleFrame,
   display: "inline-block",
@@ -87,157 +140,320 @@ function containmentGuidance(property: string, value: string) {
   return intrinsicSizeGuidance(property, value);
 }
 
-function ContainmentGuidanceSection({ property, label, note, children }: { property: string; label: string; note: ReactNode; children: ReactNode }) {
-  return (
-    <GeneratedRuleGuidanceSection table={containmentTable} property={property} label={label} note={note} anchorPrefix={property} guidance={(value) => containmentGuidance(property, value)}>
-      {children}
-    </GeneratedRuleGuidanceSection>
-  );
-}
-
 export function ContainerTypeDemo() {
   return (
-    <DemoCanvas title="container-type" intro="Makes the element a query container so descendants can react to its size.">
-      <ContainmentGuidanceSection property="container-type" label="container-type:" note="The child switches from column to row at @container-sm because the parent is an inline-size query container.">
-        <div className="container-type:inline-size" style={{ ...frame, resize: "horizontal", overflow: "auto", width: 420, minWidth: 220, maxWidth: "100%" }}>
-          <div className="flex flex-column flex-row@container-sm" style={{ gap: 10 }}>
-            <span className="bg-color:teal-700 text-color:white" style={chip}>
-              item one
-            </span>
-            <span className="bg-color:teal-700 text-color:white" style={chip}>
-              item two
-            </span>
-          </div>
-        </div>
-      </ContainmentGuidanceSection>
-    </DemoCanvas>
+    <DemoCanvasWithReference
+      title="container-type"
+      intro="Makes the element a query container so descendants can react to its size."
+      examplesNote="Core container-type examples: opt out, inline-size queries, and two-axis size queries."
+      reference={<ContainmentTokenReference property="container-type" cssKeywordValues={["normal", "inline-size", "size"]} />}
+      referenceNote="CSS keywords and global keywords for container-type."
+    >
+      <ContainmentCoreExamples
+        groups={[
+          {
+            title: "CSS keywords",
+            note: "The child switches from column to row at @container-sm because the parent is an inline-size query container.",
+            samples: [
+              <Sample key="inline-size" label="container-type:inline-size">
+                <div className="container-type:inline-size" style={{ ...frame, resize: "horizontal", overflow: "auto", width: 420, minWidth: 220, maxWidth: "100%" }}>
+                  <div className="flex flex-column flex-row@container-sm" style={{ gap: 10 }}>
+                    <span className="bg-color:teal-700 text-color:white" style={chip}>
+                      item one
+                    </span>
+                    <span className="bg-color:teal-700 text-color:white" style={chip}>
+                      item two
+                    </span>
+                  </div>
+                </div>
+              </Sample>,
+              <Sample key="normal" label="container-type:normal">
+                <div className="container-type:normal" style={{ ...frame, width: 220 }}>
+                  normal container
+                </div>
+              </Sample>,
+            ],
+          },
+        ]}
+      />
+    </DemoCanvasWithReference>
   );
 }
 
 export function ContainerNameDemo() {
   return (
-    <DemoCanvas title="container-name" intro="Names a query container so @container rules can target it specifically.">
-      <ContainmentGuidanceSection property="container-name" label="container-name:" note="Only the named sidebar container satisfies @container-sm/sidebar; the unnamed container stays on the base color.">
-        <div style={rulePreviewRow}>
-          <Sample label="named sidebar">
-            <div className="container-name:sidebar container-type:inline-size" style={{ ...frame, width: 420 }}>
-              <span className="text-color:green-700 text-color:pink-500@container-sm/sidebar" style={{ ...chip, background: "#fff" }}>
-                named query turns pink
-              </span>
-            </div>
-          </Sample>
-          <Sample label="unnamed container">
-            <div className="container-type:inline-size" style={{ ...frame, width: 420 }}>
-              <span className="text-color:green-700 text-color:pink-500@container-sm/sidebar" style={{ ...chip, background: "#fff" }}>
-                stays green
-              </span>
-            </div>
-          </Sample>
-        </div>
-      </ContainmentGuidanceSection>
-    </DemoCanvas>
+    <DemoCanvasWithReference
+      title="container-name"
+      intro="Names a query container so @container rules can target it specifically."
+      examplesNote="Core container-name examples: named query containers and the none keyword."
+      reference={<ContainmentTokenReference property="container-name" cssKeywordValues={["none"]} supportedFormValues={["sidebar", "main", "card"]} />}
+      referenceNote="CSS keywords and TeaCSS-supported container name forms."
+    >
+      <ContainmentCoreExamples
+        groups={[
+          {
+            title: "Supported forms",
+            note: "Only the named sidebar container satisfies @container-sm/sidebar; the unnamed container stays on the base color.",
+            samples: [
+              <Sample key="named-sidebar" label="container-name:sidebar">
+                <div className="container-name:sidebar container-type:inline-size" style={{ ...frame, width: 420 }}>
+                  <span className="text-color:green-700 text-color:pink-500@container-sm/sidebar" style={{ ...chip, background: "#fff" }}>
+                    named query turns pink
+                  </span>
+                </div>
+              </Sample>,
+              <Sample key="none" label="container-name:none">
+                <div className="container-name:none container-type:inline-size" style={{ ...frame, width: 420 }}>
+                  <span className="text-color:green-700 text-color:pink-500@container-sm/sidebar" style={{ ...chip, background: "#fff" }}>
+                    stays green
+                  </span>
+                </div>
+              </Sample>,
+            ],
+          },
+        ]}
+      />
+    </DemoCanvasWithReference>
   );
 }
 
 export function ContentVisibilityDemo() {
   return (
-    <DemoCanvas title="content-visibility" intro="Lets the browser skip rendering content until it is needed, while the element can still reserve layout space.">
-      <ContainmentGuidanceSection property="content-visibility" label="content-vis:*" note="The hidden sample keeps its outer box but skips drawing the text inside it.">
-        <div style={rulePreviewRow}>
-          <div className="content-vis:visible" style={{ ...frame, width: 210, minHeight: 56 }}>
-            visible content
-          </div>
-          <div className="content-vis:hidden" style={{ ...frame, width: 210, minHeight: 56 }}>
-            hidden content
-          </div>
-        </div>
-      </ContainmentGuidanceSection>
-    </DemoCanvas>
+    <DemoCanvasWithReference
+      title="content-visibility"
+      intro="Lets the browser skip rendering content until it is needed, while the element can still reserve layout space."
+      examplesNote="Core content-visibility examples: visible, hidden, and automatic rendering skips."
+      reference={<ContainmentTokenReference property="content-visibility" cssKeywordValues={["visible", "hidden", "auto"]} />}
+      referenceNote="CSS keywords for content-visibility."
+    >
+      <ContainmentCoreExamples
+        groups={[
+          {
+            title: "CSS keywords",
+            note: "The hidden sample keeps its outer box but skips drawing the text inside it.",
+            samples: [
+              <Sample key="visible" label="content-vis:visible">
+                <div className="content-vis:visible" style={{ ...frame, width: 210, minHeight: 56 }}>
+                  visible content
+                </div>
+              </Sample>,
+              <Sample key="hidden" label="content-vis:hidden">
+                <div className="content-vis:hidden" style={{ ...frame, width: 210, minHeight: 56 }}>
+                  hidden content
+                </div>
+              </Sample>,
+              <Sample key="auto" label="content-vis:auto">
+                <div className="content-vis:auto" style={{ ...frame, width: 210, minHeight: 56 }}>
+                  auto content
+                </div>
+              </Sample>,
+            ],
+          },
+        ]}
+      />
+    </DemoCanvasWithReference>
   );
 }
 
 export function ContainDemo() {
   return (
-    <DemoCanvas title="contain" intro="Promises a subtree is independent so the browser can isolate layout, paint, style, or size work.">
-      <ContainmentGuidanceSection property="contain" label="contain:*" note="paint containment clips descendant painting to the containing box; strict combines size, layout, style, and paint; size containment ignores a subtree's intrinsic size.">
-        <div style={rulePreviewRow}>
-          <Sample label="contain:none">
-            <div className="contain:none" style={paintBox}>
-              <span style={overflowingChip}>overflow</span>
-            </div>
-          </Sample>
-          <Sample label="contain:paint">
-            <div className="contain:paint" style={paintBox}>
-              <span style={overflowingChip}>clipped</span>
-            </div>
-          </Sample>
-          <Sample label="contain:size + intrinsic size">
-            <div className="contain:size contain-intrinsic-size:[140px_56px]" style={sizeContainBox}>
-              <span style={{ ...chip, display: "inline-block", width: 220 }}>child is wider than the placeholder</span>
-            </div>
-          </Sample>
-        </div>
-      </ContainmentGuidanceSection>
-    </DemoCanvas>
+    <DemoCanvasWithReference
+      title="contain"
+      intro="Promises a subtree is independent so the browser can isolate layout, paint, style, or size work."
+      examplesNote="Core contain examples: no containment, paint clipping, and size containment with an intrinsic placeholder."
+      reference={<ContainmentTokenReference property="contain" cssKeywordValues={["none", "strict", "content", "size", "inline-size", "layout", "style", "paint"]} />}
+      referenceNote="CSS keywords and global keywords for contain."
+    >
+      <ContainmentCoreExamples
+        groups={[
+          {
+            title: "CSS keywords",
+            note: "paint containment clips descendant painting to the containing box; strict combines size, layout, style, and paint; size containment ignores a subtree's intrinsic size.",
+            samples: [
+              <Sample key="none" label="contain:none">
+                <div className="contain:none" style={paintBox}>
+                  <span style={overflowingChip}>overflow</span>
+                </div>
+              </Sample>,
+              <Sample key="paint" label="contain:paint">
+                <div className="contain:paint" style={paintBox}>
+                  <span style={overflowingChip}>clipped</span>
+                </div>
+              </Sample>,
+              <Sample key="size" label="contain:size + contain-intrinsic-size:[140px_56px]">
+                <div className="contain:size contain-intrinsic-size:[140px_56px]" style={sizeContainBox}>
+                  <span style={{ ...chip, display: "inline-block", width: 220 }}>child is wider than the placeholder</span>
+                </div>
+              </Sample>,
+            ],
+          },
+        ]}
+      />
+    </DemoCanvasWithReference>
   );
 }
 
 export function ContainIntrinsicSizeDemo() {
   return (
-    <DemoCanvas title="contain-intrinsic-size" intro="Reserves a placeholder size for skipped content, keeping layout stable while rendering is skipped.">
-      <ContainmentGuidanceSection property="contain-intrinsic-size" label="contain-intrinsic-size:*" note="The content is hidden, so the visible box comes from contain-intrinsic-size rather than the text.">
-        <div className="content-vis:hidden contain-intrinsic-size:300" style={intrinsicBox}>
-          hidden content
-        </div>
-      </ContainmentGuidanceSection>
-    </DemoCanvas>
+    <DemoCanvasWithReference
+      title="contain-intrinsic-size"
+      intro="Reserves a placeholder size for skipped content, keeping layout stable while rendering is skipped."
+      examplesNote="Core contain-intrinsic-size examples: none, px shorthand, and auto fallback forms."
+      reference={<ContainmentTokenReference property="contain-intrinsic-size" cssKeywordValues={["none"]} supportedFormValues={["300px", "300", "[auto_300px]"]} />}
+      referenceNote="CSS keywords and TeaCSS-supported forms for contain-intrinsic-size."
+    >
+      <ContainmentCoreExamples
+        groups={[
+          {
+            title: "Supported forms",
+            note: "The content is hidden, so the visible box comes from contain-intrinsic-size rather than the text.",
+            samples: [
+              <Sample key="300" label="contain-intrinsic-size:300">
+                <div className="content-vis:hidden contain-intrinsic-size:300" style={intrinsicBox}>
+                  hidden content
+                </div>
+              </Sample>,
+              <Sample key="auto" label="contain-intrinsic-size:[auto_300px]">
+                <div className="content-vis:hidden contain-intrinsic-size:[auto_300px]" style={intrinsicBox}>
+                  hidden content
+                </div>
+              </Sample>,
+            ],
+          },
+        ]}
+      />
+    </DemoCanvasWithReference>
   );
 }
 
 export function ContainIntrinsicWidthDemo() {
   return (
-    <DemoCanvas title="contain-intrinsic-width" intro="The width axis of contain-intrinsic-size: placeholder width for skipped content.">
-      <ContainmentGuidanceSection property="contain-intrinsic-width" label="contain-intrinsic-width:" note="The element is inline-block and hidden, so its visible width comes from the class.">
-        <div className="content-vis:hidden contain-intrinsic-width:300px" style={{ ...intrinsicBox, minHeight: 44 }}>
-          hidden width
-        </div>
-      </ContainmentGuidanceSection>
-    </DemoCanvas>
+    <DemoCanvasWithReference
+      title="contain-intrinsic-width"
+      intro="The width axis of contain-intrinsic-size: placeholder width for skipped content."
+      examplesNote="Core contain-intrinsic-width examples: explicit lengths and auto fallback forms."
+      reference={<ContainmentTokenReference property="contain-intrinsic-width" cssKeywordValues={["none"]} supportedFormValues={["300px", "300", "[auto_300px]"]} />}
+      referenceNote="CSS keywords and TeaCSS-supported forms for contain-intrinsic-width."
+    >
+      <ContainmentCoreExamples
+        groups={[
+          {
+            title: "Supported forms",
+            note: "The element is inline-block and hidden, so its visible width comes from the class.",
+            samples: [
+              <Sample key="300px" label="contain-intrinsic-width:300px">
+                <div className="content-vis:hidden contain-intrinsic-width:300px" style={{ ...intrinsicBox, minHeight: 44 }}>
+                  hidden width
+                </div>
+              </Sample>,
+              <Sample key="auto" label="contain-intrinsic-width:[auto_300px]">
+                <div className="content-vis:hidden contain-intrinsic-width:[auto_300px]" style={{ ...intrinsicBox, minHeight: 44 }}>
+                  hidden width
+                </div>
+              </Sample>,
+            ],
+          },
+        ]}
+      />
+    </DemoCanvasWithReference>
   );
 }
 
 export function ContainIntrinsicHeightDemo() {
   return (
-    <DemoCanvas title="contain-intrinsic-height" intro="The height axis of contain-intrinsic-size: placeholder height for skipped content.">
-      <ContainmentGuidanceSection property="contain-intrinsic-height" label="contain-intrinsic-height:" note="The visible height is reserved by the class while the content itself is skipped.">
-        <div className="content-vis:hidden contain-intrinsic-height:200px" style={{ ...intrinsicBox, width: 180 }}>
-          hidden height
-        </div>
-      </ContainmentGuidanceSection>
-    </DemoCanvas>
+    <DemoCanvasWithReference
+      title="contain-intrinsic-height"
+      intro="The height axis of contain-intrinsic-size: placeholder height for skipped content."
+      examplesNote="Core contain-intrinsic-height examples: explicit lengths and auto fallback forms."
+      reference={<ContainmentTokenReference property="contain-intrinsic-height" cssKeywordValues={["none"]} supportedFormValues={["200px", "200", "[auto_200px]"]} />}
+      referenceNote="CSS keywords and TeaCSS-supported forms for contain-intrinsic-height."
+    >
+      <ContainmentCoreExamples
+        groups={[
+          {
+            title: "Supported forms",
+            note: "The visible height is reserved by the class while the content itself is skipped.",
+            samples: [
+              <Sample key="200px" label="contain-intrinsic-height:200px">
+                <div className="content-vis:hidden contain-intrinsic-height:200px" style={{ ...intrinsicBox, width: 180 }}>
+                  hidden height
+                </div>
+              </Sample>,
+              <Sample key="auto" label="contain-intrinsic-height:[auto_200px]">
+                <div className="content-vis:hidden contain-intrinsic-height:[auto_200px]" style={{ ...intrinsicBox, width: 180 }}>
+                  hidden height
+                </div>
+              </Sample>,
+            ],
+          },
+        ]}
+      />
+    </DemoCanvasWithReference>
   );
 }
 
 export function ContainIntrinsicBlockSizeDemo() {
   return (
-    <DemoCanvas title="contain-intrinsic-block-size" intro="Logical block-axis placeholder size for skipped content. In horizontal writing modes, this is height.">
-      <ContainmentGuidanceSection property="contain-intrinsic-block-size" label="contain-intrinsic-block-size:" note="The sample is horizontal writing mode, so block size appears as reserved height.">
-        <div className="content-vis:hidden contain-intrinsic-block-size:100px" style={{ ...intrinsicBox, width: 180 }}>
-          hidden block size
-        </div>
-      </ContainmentGuidanceSection>
-    </DemoCanvas>
+    <DemoCanvasWithReference
+      title="contain-intrinsic-block-size"
+      intro="Logical block-axis placeholder size for skipped content. In horizontal writing modes, this is height."
+      examplesNote="Core contain-intrinsic-block-size examples: explicit lengths and auto fallback forms."
+      reference={<ContainmentTokenReference property="contain-intrinsic-block-size" cssKeywordValues={["none"]} supportedFormValues={["100px", "100", "[auto_100px]"]} />}
+      referenceNote="CSS keywords and TeaCSS-supported forms for contain-intrinsic-block-size."
+    >
+      <ContainmentCoreExamples
+        groups={[
+          {
+            title: "Supported forms",
+            note: "The sample is horizontal writing mode, so block size appears as reserved height.",
+            samples: [
+              <Sample key="100px" label="contain-intrinsic-block-size:100px">
+                <div className="content-vis:hidden contain-intrinsic-block-size:100px" style={{ ...intrinsicBox, width: 180 }}>
+                  hidden block size
+                </div>
+              </Sample>,
+              <Sample key="auto" label="contain-intrinsic-block-size:[auto_100px]">
+                <div className="content-vis:hidden contain-intrinsic-block-size:[auto_100px]" style={{ ...intrinsicBox, width: 180 }}>
+                  hidden block size
+                </div>
+              </Sample>,
+            ],
+          },
+        ]}
+      />
+    </DemoCanvasWithReference>
   );
 }
 
 export function ContainIntrinsicInlineSizeDemo() {
   return (
-    <DemoCanvas title="contain-intrinsic-inline-size" intro="Logical inline-axis placeholder size for skipped content. In horizontal writing modes, this is width.">
-      <ContainmentGuidanceSection property="contain-intrinsic-inline-size" label="contain-intrinsic-inline-size:" note="The sample is inline-block, so the reserved inline size appears as width.">
-        <div className="content-vis:hidden contain-intrinsic-inline-size:50px" style={{ ...intrinsicBox, minHeight: 44 }}>
-          hidden inline size
-        </div>
-      </ContainmentGuidanceSection>
-    </DemoCanvas>
+    <DemoCanvasWithReference
+      title="contain-intrinsic-inline-size"
+      intro="Logical inline-axis placeholder size for skipped content. In horizontal writing modes, this is width."
+      examplesNote="Core contain-intrinsic-inline-size examples: explicit lengths and auto fallback forms."
+      reference={<ContainmentTokenReference property="contain-intrinsic-inline-size" cssKeywordValues={["none"]} supportedFormValues={["50px", "50", "[auto_50px]"]} />}
+      referenceNote="CSS keywords and TeaCSS-supported forms for contain-intrinsic-inline-size."
+    >
+      <ContainmentCoreExamples
+        groups={[
+          {
+            title: "Supported forms",
+            note: "The sample is inline-block, so the reserved inline size appears as width.",
+            samples: [
+              <Sample key="50px" label="contain-intrinsic-inline-size:50px">
+                <div className="content-vis:hidden contain-intrinsic-inline-size:50px" style={{ ...intrinsicBox, minHeight: 44 }}>
+                  hidden inline size
+                </div>
+              </Sample>,
+              <Sample key="auto" label="contain-intrinsic-inline-size:[auto_50px]">
+                <div className="content-vis:hidden contain-intrinsic-inline-size:[auto_50px]" style={{ ...intrinsicBox, minHeight: 44 }}>
+                  hidden inline size
+                </div>
+              </Sample>,
+            ],
+          },
+        ]}
+      />
+    </DemoCanvasWithReference>
   );
 }

@@ -1,10 +1,12 @@
 import type { CSSProperties, ReactNode } from "react";
 import { cssWideGuidanceRows } from "../_shared/cssWideKeywords";
-import { DemoCanvas } from "../_shared/DemoCanvas";
+import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
 import { LabeledSample, demoSampleGrid as sampleGrid } from "../_shared/DemoPrimitives";
-import { type RuleGuidanceRow, RuleGuidanceSection, ruleFrame } from "../_shared/RuleTokenGallery";
+import { type RuleGuidanceRow, type RuleReferenceGroup, ruleFrame } from "../_shared/RuleTokenGallery";
+import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
 
 type CompositingRow = RuleGuidanceRow;
+type CompositingExampleGroup = CoreExampleGroup<ReactNode>;
 
 const box: CSSProperties = { width: 120, height: 56, display: "grid", placeItems: "center", color: "#fff", background: "#0f766e" };
 const chip: CSSProperties = { background: "#0f766e", color: "#fff", padding: "6px 10px" };
@@ -19,16 +21,56 @@ const compositingSourceHint = [
   "mix-blend-mode:normal mix-blend-mode:multiply mix-blend-mode:screen mix-blend-mode:overlay mix-blend-mode:darken mix-blend-mode:lighten mix-blend-mode:color-dodge mix-blend-mode:color-burn mix-blend-mode:hard-light mix-blend-mode:soft-light mix-blend-mode:difference mix-blend-mode:exclusion mix-blend-mode:hue mix-blend-mode:saturation mix-blend-mode:color mix-blend-mode:luminosity mix-blend-mode:plus-darker mix-blend-mode:plus-lighter",
   "bg-blend-mode:normal bg-blend-mode:multiply bg-blend-mode:screen bg-blend-mode:overlay bg-blend-mode:darken bg-blend-mode:lighten bg-blend-mode:color-dodge bg-blend-mode:color-burn bg-blend-mode:hard-light bg-blend-mode:soft-light bg-blend-mode:difference bg-blend-mode:exclusion bg-blend-mode:hue bg-blend-mode:saturation bg-blend-mode:color bg-blend-mode:luminosity",
 ].join(" ");
+function tokenValue(className: string) {
+  const colonIndex = className.indexOf(":");
+  return colonIndex === -1 ? className : className.slice(colonIndex + 1);
+}
 
-function CompositingGuidedDemo({ title, intro, label, note, rows, children }: { title: string; intro: ReactNode; label: string; note: ReactNode; rows: readonly CompositingRow[]; children: ReactNode }) {
-  return (
-    <DemoCanvas title={title} intro={intro}>
-      <RuleGuidanceSection label={label} note={note} rows={rows} anchorPrefix={`compositing-${title}`} guidanceHeader="Description">
-        <div style={sampleGrid}>{children}</div>
-        <span hidden data-source={compositingSourceHint} />
-      </RuleGuidanceSection>
-    </DemoCanvas>
-  );
+function referenceRows(rows: readonly CompositingRow[]) {
+  return rows.map((row) => ({ className: row.className, css: row.css, guidance: row.guidance }));
+}
+
+function rowsByValue(rows: readonly CompositingRow[], values: readonly string[]) {
+  const valueSet = new Set(values);
+  return rows.filter((row) => valueSet.has(tokenValue(row.className)));
+}
+
+function CompositingCoreExamples({ groups }: { groups: readonly CompositingExampleGroup[] }) {
+  return <CoreExampleGroups groups={groups} listAttribute="data-compositing-example-list" renderSamples={(group) => <div style={sampleGrid}>{group.samples}</div>} rowAttribute="data-compositing-example-row" sourceHint={compositingSourceHint} />;
+}
+
+function cssKeywordTokenReference(anchorPrefix: string, rows: readonly CompositingRow[], cssKeywordValues: readonly string[]) {
+  const cssKeywordRows = rowsByValue(rows, cssKeywordValues);
+  const globalKeywordRows = rows.filter((row) => !cssKeywordRows.includes(row));
+  const groups: RuleReferenceGroup[] = [
+    {
+      title: tokenReferenceTitles.cssKeywords,
+      dataValue: "css-keywords",
+      rows: referenceRows(cssKeywordRows),
+    },
+  ];
+
+  if (globalKeywordRows.length) {
+    groups.push({
+      title: tokenReferenceTitles.globalKeywords,
+      dataValue: "global-keywords",
+      rows: referenceRows(globalKeywordRows),
+    });
+  }
+
+  return <TokenReferenceGroups anchorPrefix={anchorPrefix} groups={groups} />;
+}
+
+function supportedFormsTokenReference(anchorPrefix: string, rows: readonly CompositingRow[]) {
+  const groups: RuleReferenceGroup[] = [
+    {
+      title: tokenReferenceTitles.supportedForms,
+      dataValue: "supported-forms",
+      rows: referenceRows(rows),
+    },
+  ];
+
+  return <TokenReferenceGroups anchorPrefix={anchorPrefix} groups={groups} />;
 }
 
 function opacityGuidance(value: (typeof opacityValues)[number]) {
@@ -98,22 +140,51 @@ function BackgroundBlendSample({ mode }: { mode: Exclude<BlendMode, "plus-darker
 export function OpacityDemo() {
   const rows: CompositingRow[] = opacityValues.map((value) => ({ className: `opacity:${value}`, css: `opacity:${value}%;`, guidance: opacityGuidance(value) }));
   return (
-    <CompositingGuidedDemo title="opacity" intro="Opacity controls how transparent the whole element is, including its descendants." label="opacity:" note="Use opacity for whole-element transparency; use color alpha utilities when only a color should become translucent." rows={rows}>
-      {opacityValues.map((value) => (
-        <OpacitySample key={value} value={value} />
-      ))}
-    </CompositingGuidedDemo>
+    <DemoCanvasWithReference
+      title="opacity"
+      intro="Opacity controls how transparent the whole element is, including its descendants."
+      examplesNote="Core opacity examples: transparent, muted, blended, and fully opaque whole-element states."
+      reference={supportedFormsTokenReference("compositing-opacity", rows)}
+      referenceNote="TeaCSS-supported opacity percentage forms."
+    >
+      <CompositingCoreExamples
+        groups={[
+          {
+            title: "Whole-element opacity",
+            note: "Use opacity for whole-element transparency; use color alpha utilities when only a color should become translucent.",
+            samples: [<OpacitySample key="0" value="0" />, <OpacitySample key="25" value="25" />, <OpacitySample key="50" value="50" />, <OpacitySample key="75" value="75" />, <OpacitySample key="100" value="100" />],
+          },
+        ]}
+      />
+    </DemoCanvasWithReference>
   );
 }
 
 export function MixBlendModeDemo() {
   const rows: CompositingRow[] = blendModes.map((mode) => ({ className: `mix-blend-mode:${mode}`, css: `mix-blend-mode:${mode};`, guidance: blendGuidance(mode, "element") }));
   return (
-    <CompositingGuidedDemo title="mix-blend-mode" intro="Mix blend mode blends an element with whatever is behind it." label="mix-blend-mode:" note="Use blend modes for deliberate visual compositing. Separable modes work channel by channel; component modes swap hue, saturation, color, or luminosity." rows={rows}>
-      {blendModes.map((mode) => (
-        <MixBlendSample key={mode} mode={mode} />
-      ))}
-    </CompositingGuidedDemo>
+    <DemoCanvasWithReference
+      title="mix-blend-mode"
+      intro="Mix blend mode blends an element with whatever is behind it."
+      examplesNote="Core mix-blend-mode examples: normal painting, contrast blends, component blends, and additive transition blends."
+      reference={cssKeywordTokenReference("compositing-mix-blend-mode", rows, blendModes)}
+      referenceNote="CSS blend-mode keywords for mix-blend-mode."
+    >
+      <CompositingCoreExamples
+        groups={[
+          {
+            title: "Separable blend modes",
+            note: "Use blend modes for deliberate visual compositing. Separable modes work channel by channel.",
+            samples: [<MixBlendSample key="normal" mode="normal" />, <MixBlendSample key="multiply" mode="multiply" />, <MixBlendSample key="screen" mode="screen" />, <MixBlendSample key="overlay" mode="overlay" />],
+          },
+          {
+            title: "Component and additive modes",
+            note: "Component modes swap hue, saturation, color, or luminosity; plus modes are useful for view-transition cross-fades.",
+            samples: [<MixBlendSample key="color" mode="color" />, <MixBlendSample key="luminosity" mode="luminosity" />, <MixBlendSample key="plus-darker" mode="plus-darker" />, <MixBlendSample key="plus-lighter" mode="plus-lighter" />],
+          },
+        ]}
+      />
+    </DemoCanvasWithReference>
   );
 }
 
@@ -124,28 +195,56 @@ export function IsolationDemo() {
     ...cssWideGuidanceRows("isolation", "isolation"),
   ];
   return (
-    <CompositingGuidedDemo title="isolation" intro="Isolation controls whether an element creates a new stacking context for compositing." label="isolation:" note="It has no standalone visual effect; it matters when descendants blend, overlap, or stack." rows={rows}>
-      <div data-compositing-subject="isolation:auto" className="isolation:auto relative" style={{ ...frame, height: 48, position: "relative" }}>
-        <span className="absolute top:2x left:2x" style={{ ...chip, position: "absolute", top: 8, left: 8 }}>
-          auto
-        </span>
-      </div>
-      <div data-compositing-subject="isolation:isolate" className="isolation:isolate relative" style={{ ...frame, height: 48, position: "relative" }}>
-        <span className="absolute top:2x left:2x" style={{ ...chip, position: "absolute", top: 8, left: 8 }}>
-          isolated
-        </span>
-      </div>
-    </CompositingGuidedDemo>
+    <DemoCanvasWithReference
+      title="isolation"
+      intro="Isolation controls whether an element creates a new stacking context for compositing."
+      examplesNote="Core isolation examples: normal compositing and an isolated stacking context."
+      reference={cssKeywordTokenReference("compositing-isolation", rows, ["auto", "isolate"])}
+      referenceNote="CSS keywords and global keywords for isolation."
+    >
+      <CompositingCoreExamples
+        groups={[
+          {
+            title: "CSS keywords",
+            note: "It has no standalone visual effect; it matters when descendants blend, overlap, or stack.",
+            samples: [
+              <div key="auto" data-compositing-subject="isolation:auto" className="isolation:auto relative" style={{ ...frame, height: 48, position: "relative" }}>
+                <span className="absolute top:2x left:2x" style={{ ...chip, position: "absolute", top: 8, left: 8 }}>
+                  auto
+                </span>
+              </div>,
+              <div key="isolate" data-compositing-subject="isolation:isolate" className="isolation:isolate relative" style={{ ...frame, height: 48, position: "relative" }}>
+                <span className="absolute top:2x left:2x" style={{ ...chip, position: "absolute", top: 8, left: 8 }}>
+                  isolated
+                </span>
+              </div>,
+            ],
+          },
+        ]}
+      />
+    </DemoCanvasWithReference>
   );
 }
 
 export function BackgroundBlendModeDemo() {
   const rows: CompositingRow[] = backgroundBlendModes.map((mode) => ({ className: `bg-blend-mode:${mode}`, css: `background-blend-mode:${mode};`, guidance: blendGuidance(mode, "background") }));
   return (
-    <CompositingGuidedDemo title="background-blend-mode" intro="Background blend mode blends an element's own background layers with each other." label="bg-blend-mode:" note="Use this when the blend should happen within one element rather than between an element and its backdrop." rows={rows}>
-      {backgroundBlendModes.map((mode) => (
-        <BackgroundBlendSample key={mode} mode={mode} />
-      ))}
-    </CompositingGuidedDemo>
+    <DemoCanvasWithReference
+      title="background-blend-mode"
+      intro="Background blend mode blends an element's own background layers with each other."
+      examplesNote="Core background-blend-mode examples: normal painting, darkening, lightening, and component blends."
+      reference={cssKeywordTokenReference("compositing-background-blend-mode", rows, backgroundBlendModes)}
+      referenceNote="CSS blend-mode keywords for background-blend-mode."
+    >
+      <CompositingCoreExamples
+        groups={[
+          {
+            title: "Layer blend modes",
+            note: "Use this when the blend should happen within one element rather than between an element and its backdrop.",
+            samples: [<BackgroundBlendSample key="normal" mode="normal" />, <BackgroundBlendSample key="multiply" mode="multiply" />, <BackgroundBlendSample key="screen" mode="screen" />, <BackgroundBlendSample key="overlay" mode="overlay" />, <BackgroundBlendSample key="color" mode="color" />],
+          },
+        ]}
+      />
+    </DemoCanvasWithReference>
   );
 }

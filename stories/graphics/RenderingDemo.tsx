@@ -1,13 +1,15 @@
 import type { CSSProperties, ReactNode } from "react";
 import { cssWideGuidanceRows } from "../_shared/cssWideKeywords";
-import { DemoCanvas } from "../_shared/DemoCanvas";
+import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
 import { LabeledSample, demoSampleGrid as sampleGrid } from "../_shared/DemoPrimitives";
-import { type RuleGuidanceRow, RuleGuidanceSection, ruleFrame } from "../_shared/RuleTokenGallery";
+import { type RuleGuidanceRow, type RuleReferenceGroup, ruleFrame } from "../_shared/RuleTokenGallery";
+import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
 import { BrowserGatedCssNote } from "../_shared/SupportNotes";
 
 type RenderingRow = RuleGuidanceRow & {
   sample: ReactNode;
 };
+type RenderingExampleGroup = CoreExampleGroup<RenderingRow>;
 
 const frame: CSSProperties = { ...ruleFrame, padding: 12 };
 const keywordFrame: CSSProperties = { ...frame, display: "inline-grid", placeItems: "center", minWidth: 128, minHeight: 56, boxSizing: "border-box" };
@@ -77,15 +79,60 @@ function cssWideRenderingRows(prefix: string, property: string): RenderingRow[] 
   }));
 }
 
-function RenderingGuidedDemo({ title, intro, label, note, rows, children }: { title: string; intro: ReactNode; label: string; note: ReactNode; rows: readonly RenderingRow[]; children?: ReactNode }) {
+function tokenValue(className: string) {
+  const colonIndex = className.indexOf(":");
+  return colonIndex === -1 ? className : className.slice(colonIndex + 1);
+}
+
+function referenceRows(rows: readonly RenderingRow[]) {
+  return rows.map((row) => ({ className: row.className, css: row.css, guidance: row.guidance }));
+}
+
+function rowsByValue(rows: readonly RenderingRow[], values: readonly string[]) {
+  const valueSet = new Set(values);
+  return rows.filter((row) => valueSet.has(tokenValue(row.className)));
+}
+
+function RenderingCoreExamples({ children, groups }: { children?: ReactNode; groups: readonly RenderingExampleGroup[] }) {
   return (
-    <DemoCanvas title={title} intro={intro}>
-      <RuleGuidanceSection label={label} note={note} rows={rows} guidanceHeader="Description" anchorPrefix={`rendering-${title}`}>
-        {children}
-        <div style={sampleGrid}>{rows.map((row) => row.sample)}</div>
-      </RuleGuidanceSection>
-    </DemoCanvas>
+    <>
+      {children}
+      <CoreExampleGroups groups={groups} listAttribute="data-rendering-example-list" renderSamples={(group) => <div style={sampleGrid}>{group.samples.map((row) => row.sample)}</div>} rowAttribute="data-rendering-example-row" />
+    </>
   );
+}
+
+function RenderingTokenReference({ anchorPrefix, rows, cssKeywordValues, supportedFormValues = [] }: { anchorPrefix: string; rows: readonly RenderingRow[]; cssKeywordValues: readonly string[]; supportedFormValues?: readonly string[] }) {
+  const cssKeywordRows = rowsByValue(rows, cssKeywordValues);
+  const supportedFormRows = rowsByValue(rows, supportedFormValues);
+  const globalKeywordRows = rows.filter((row) => !cssKeywordRows.includes(row) && !supportedFormRows.includes(row));
+  const groups: RuleReferenceGroup[] = [];
+
+  if (cssKeywordRows.length) {
+    groups.push({
+      title: tokenReferenceTitles.cssKeywords,
+      dataValue: "css-keywords",
+      rows: referenceRows(cssKeywordRows),
+    });
+  }
+
+  if (supportedFormRows.length) {
+    groups.push({
+      title: tokenReferenceTitles.supportedForms,
+      dataValue: "supported-forms",
+      rows: referenceRows(supportedFormRows),
+    });
+  }
+
+  if (globalKeywordRows.length) {
+    groups.push({
+      title: tokenReferenceTitles.globalKeywords,
+      dataValue: "global-keywords",
+      rows: referenceRows(globalKeywordRows),
+    });
+  }
+
+  return <TokenReferenceGroups anchorPrefix={anchorPrefix} groups={groups} />;
 }
 
 export function ImageRenderingDemo() {
@@ -128,7 +175,30 @@ export function ImageRenderingDemo() {
     },
     ...cssWideRenderingRows("image-rendering", "image-rendering"),
   ];
-  return <RenderingGuidedDemo title="image-rendering" intro="Image rendering controls how the browser scales raster images." label="image-rendering:" note="Use this when scaled pixel art, icons, photos, or low-resolution images need a specific interpolation style." rows={rows} />;
+  return (
+    <DemoCanvasWithReference
+      title="image-rendering"
+      intro="Image rendering controls how the browser scales raster images."
+      examplesNote="Core image-rendering examples: browser default, TeaCSS alias, pixel art, and smooth interpolation."
+      reference={<RenderingTokenReference anchorPrefix="rendering-image-rendering" rows={rows} cssKeywordValues={["auto", "crisp-edges", "pixelated", "smooth", "high-quality"]} supportedFormValues={["edge"]} />}
+      referenceNote="CSS keywords, TeaCSS-supported aliases, and global keywords for image-rendering."
+    >
+      <RenderingCoreExamples
+        groups={[
+          {
+            title: "CSS keywords",
+            note: "Use this when scaled pixel art, icons, photos, or low-resolution images need a specific interpolation style.",
+            samples: rowsByValue(rows, ["auto", "crisp-edges", "pixelated", "smooth"]),
+          },
+          {
+            title: "TeaCSS aliases",
+            note: "edge maps to crisp-edges for shorter authoring when the intent is sharp pixel edges.",
+            samples: rowsByValue(rows, ["edge"]),
+          },
+        ]}
+      />
+    </DemoCanvasWithReference>
+  );
 }
 
 export function WillChangeDemo() {
@@ -175,7 +245,30 @@ export function WillChangeDemo() {
     },
     ...cssWideRenderingRows("will-change", "will-change"),
   ];
-  return <RenderingGuidedDemo title="will-change" intro="Will-change hints which properties may animate or update soon." label="will-change:" note="Use only for elements that are about to change; leaving it on permanently can waste memory." rows={rows} />;
+  return (
+    <DemoCanvasWithReference
+      title="will-change"
+      intro="Will-change hints which properties may animate or update soon."
+      examplesNote="Core will-change examples: default, common CSS keywords, and the TeaCSS scroll alias."
+      reference={<RenderingTokenReference anchorPrefix="rendering-will-change" rows={rows} cssKeywordValues={["auto", "contents", "transform"]} supportedFormValues={["scroll"]} />}
+      referenceNote="CSS keywords, TeaCSS-supported aliases, and global keywords for will-change."
+    >
+      <RenderingCoreExamples
+        groups={[
+          {
+            title: "CSS keywords",
+            note: "Use only for elements that are about to change; leaving it on permanently can waste memory.",
+            samples: rowsByValue(rows, ["auto", "contents", "transform"]),
+          },
+          {
+            title: "TeaCSS aliases",
+            note: "scroll maps to scroll-position for concise authoring around imminent scroll updates.",
+            samples: rowsByValue(rows, ["scroll"]),
+          },
+        ]}
+      />
+    </DemoCanvasWithReference>
+  );
 }
 
 export function TextRenderingDemo() {
@@ -225,13 +318,28 @@ export function TextRenderingDemo() {
     ...cssWideRenderingRows("text-rendering", "text-rendering"),
   ];
   return (
-    <RenderingGuidedDemo
+    <DemoCanvasWithReference
       title="text-rendering"
       intro="Text rendering hints whether to optimize for speed, legibility, or geometry."
-      label="text-rendering:"
-      note="Aliases map to the longer CSS keywords. The visual effect is subtle and browser dependent, so use it as a rendering hint rather than a layout control."
-      rows={rows}
-    />
+      examplesNote="Core text-rendering examples: canonical CSS keywords and shorter TeaCSS aliases."
+      reference={<RenderingTokenReference anchorPrefix="rendering-text-rendering" rows={rows} cssKeywordValues={["auto", "optimizeSpeed", "optimizeLegibility", "geometricPrecision"]} supportedFormValues={["speed", "legibility", "precision"]} />}
+      referenceNote="CSS keywords, TeaCSS-supported aliases, and global keywords for text-rendering."
+    >
+      <RenderingCoreExamples
+        groups={[
+          {
+            title: "CSS keywords",
+            note: "The visual effect is subtle and browser dependent, so use it as a rendering hint rather than a layout control.",
+            samples: rowsByValue(rows, ["auto", "optimizeSpeed", "optimizeLegibility", "geometricPrecision"]),
+          },
+          {
+            title: "TeaCSS aliases",
+            note: "Aliases map to the longer CSS keywords when the intent is speed, legibility, or geometric precision.",
+            samples: rowsByValue(rows, ["speed", "legibility", "precision"]),
+          },
+        ]}
+      />
+    </DemoCanvasWithReference>
   );
 }
 
@@ -258,9 +366,29 @@ export function ImageOrientationDemo() {
     },
   ];
   return (
-    <RenderingGuidedDemo title="image-orientation" intro="Image orientation controls whether an image honors source metadata or a manual rotation/flip." label="image-orientation:" note="The visible effect requires image orientation data or a source where rotation and flip are meaningful." rows={rows}>
+    <DemoCanvasWithReference
+      title="image-orientation"
+      intro="Image orientation controls whether an image honors source metadata or a manual rotation/flip."
+      examplesNote="Core image-orientation examples: source metadata, no metadata, and bracketed manual orientation."
+      reference={<RenderingTokenReference anchorPrefix="rendering-image-orientation" rows={rows} cssKeywordValues={["from-image", "none"]} supportedFormValues={["[90deg_flip]"]} />}
+      referenceNote="CSS keywords, TeaCSS-supported arbitrary forms, and global keywords for image-orientation."
+    >
       <BrowserGatedCssNote property="image-orientation" value="90deg flip" effect="a guaranteed live manual rotation/flip rendering" />
-    </RenderingGuidedDemo>
+      <RenderingCoreExamples
+        groups={[
+          {
+            title: "CSS keywords",
+            note: "The visible effect requires image orientation data or a source where rotation and flip are meaningful.",
+            samples: rowsByValue(rows, ["from-image", "none"]),
+          },
+          {
+            title: "Supported forms",
+            note: "Bracket syntax keeps a manual orientation fragment intact; underscores become spaces in the emitted CSS.",
+            samples: rowsByValue(rows, ["[90deg_flip]"]),
+          },
+        ]}
+      />
+    </DemoCanvasWithReference>
   );
 }
 
@@ -349,15 +477,29 @@ export function ImageResolutionDemo() {
     },
   ];
   return (
-    <RenderingGuidedDemo
+    <DemoCanvasWithReference
       title="image-resolution"
       intro="Image resolution sets the preferred pixel density used to determine raster image sizing."
-      label="image-resolution:"
-      note="This affects raster images, including content images and decorative image layers; vector formats do not have a natural pixel density to override."
-      rows={rows}
+      examplesNote="Core image-resolution examples: image metadata, density values, and bracketed snap forms."
+      reference={<RenderingTokenReference anchorPrefix="rendering-image-resolution" rows={rows} cssKeywordValues={["from-image"]} supportedFormValues={["[from-image_snap]", "1dppx", "2dppx", "96dpi", "300dpi", "[from-image_300dpi]", "[300dpi_snap]"]} />}
+      referenceNote="CSS keywords, TeaCSS-supported density forms, arbitrary forms, and global keywords for image-resolution."
     >
       <BrowserGatedCssNote property="image-resolution" value="1dppx" effect="a guaranteed live raster density effect in current Chromium" />
-    </RenderingGuidedDemo>
+      <RenderingCoreExamples
+        groups={[
+          {
+            title: "CSS keywords",
+            note: "This affects raster images, including content images and decorative image layers; vector formats do not have a natural pixel density to override.",
+            samples: rowsByValue(rows, ["from-image"]),
+          },
+          {
+            title: "Supported forms",
+            note: "Density values and bracketed fragments keep resolution plus snap fallback syntax inspectable.",
+            samples: rowsByValue(rows, ["1dppx", "2dppx", "300dpi", "[from-image_300dpi]", "[300dpi_snap]"]),
+          },
+        ]}
+      />
+    </DemoCanvasWithReference>
   );
 }
 
@@ -395,12 +537,27 @@ export function ViewTransitionNameDemo() {
     },
   ];
   return (
-    <RenderingGuidedDemo
+    <DemoCanvasWithReference
       title="view-transition-name"
       intro="View transition name marks an element for independent View Transitions API animation."
-      label="view-transition-name:"
-      note="This is a marker for transitions between document states, so the static demo shows the named element rather than an animation."
-      rows={rows}
-    />
+      examplesNote="Core view-transition-name examples: opting out and naming transition groups."
+      reference={<RenderingTokenReference anchorPrefix="rendering-view-transition-name" rows={rows} cssKeywordValues={["none"]} supportedFormValues={["header", "[a]"]} />}
+      referenceNote="CSS keywords and TeaCSS-supported custom-ident forms for view-transition-name."
+    >
+      <RenderingCoreExamples
+        groups={[
+          {
+            title: "CSS keywords",
+            note: "none opts an element out of having its own named view transition group.",
+            samples: rowsByValue(rows, ["none"]),
+          },
+          {
+            title: "Supported forms",
+            note: "This is a marker for transitions between document states, so the static demo shows the named element rather than an animation.",
+            samples: rowsByValue(rows, ["header", "[a]"]),
+          },
+        ]}
+      />
+    </DemoCanvasWithReference>
   );
 }
