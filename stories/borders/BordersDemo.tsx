@@ -158,10 +158,10 @@ const radiusCssProperties: Record<string, string> = {
   "radius-tr": "border-top-right-radius",
   "radius-br": "border-bottom-right-radius",
   "radius-bl": "border-bottom-left-radius",
-  "radius-us": "border-start-start-radius",
-  "radius-ue": "border-start-end-radius",
-  "radius-ds": "border-end-start-radius",
-  "radius-de": "border-end-end-radius",
+  "radius-ss": "border-start-start-radius",
+  "radius-se": "border-start-end-radius",
+  "radius-es": "border-end-start-radius",
+  "radius-ee": "border-end-end-radius",
 };
 const radiusPrefixes = Object.keys(radiusCssProperties);
 const radiusGuidanceRows = rowsForGeneratedGuidance(bordersTable, "border-radius", (value, className) => borderGuidance("border-radius", value, className));
@@ -284,8 +284,8 @@ const borderRadiusExampleGroups: readonly CoreExampleGroup<BorderSample>[] = [
   },
   {
     title: "Logical corners",
-    note: "Logical corner tokens use block edge plus inline edge: us, ue, ds, and de. They track direction and writing mode instead of physical top/left names.",
-    samples: [radiusSample("radius-us:4x", "start start"), radiusSample("radius-ue:4x", "start end"), radiusSample("radius-ds:4x", "end start"), radiusSample("radius-de:4x", "end end")],
+    note: "Logical corner tokens use CSS logical corner pairs: ss, se, es, and ee for start-start, start-end, end-start, and end-end.",
+    samples: [radiusSample("radius-ss:4x", "start start"), radiusSample("radius-se:4x", "start end"), radiusSample("radius-es:4x", "end start"), radiusSample("radius-ee:4x", "end end")],
   },
   {
     title: "Supported value forms",

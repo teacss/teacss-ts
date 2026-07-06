@@ -39,12 +39,12 @@ const radiusCornerPropertyMap = {
   tr: "border-top-right-radius",
   br: "border-bottom-right-radius",
   bl: "border-bottom-left-radius",
-  us: "border-start-start-radius",
-  ue: "border-start-end-radius",
-  ds: "border-end-start-radius",
-  de: "border-end-end-radius",
+  ss: "border-start-start-radius",
+  se: "border-start-end-radius",
+  es: "border-end-start-radius",
+  ee: "border-end-end-radius",
 } as const;
-const radiusSuffixPattern = "(?:t|r|b|l|tl|tr|br|bl|s|e|u|d|us|ue|ds|de)";
+const radiusSuffixPattern = "(?:t|r|b|l|tl|tr|br|bl|s|e|u|d|ss|se|es|ee)";
 const superellipsePattern = /^superellipse\((?:-?(?:\d+(?:\.\d+)?|\.\d+)|-?infinity)\)$/;
 
 // Width side: width + the default-style var on each segment of `dir` (so width-only is visible).
@@ -309,7 +309,7 @@ export const borders: Rule<Theme>[] = [
       const property = radiusCornerPropertyMap[suffix as keyof typeof radiusCornerPropertyMap];
       return property == null ? undefined : { [property]: v };
     }) as never,
-    { autocomplete: ["radius:$radius", "radius:full", "radius:none", "radius-(t|r|b|l|tl|tr|br|bl|s|e|u|d|us|ue|ds|de):$radius"] },
+    { autocomplete: ["radius:$radius", "radius:full", "radius:none", "radius-(t|r|b|l|tl|tr|br|bl|s|e|u|d|ss|se|es|ee):$radius"] },
   ],
 
   // ── border-image (source / slice / width / outset / repeat + shorthand) ──────

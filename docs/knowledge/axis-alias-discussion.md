@@ -35,7 +35,7 @@ TeaCSS v00 把 `x = inline axis`、`y = block axis` 定义成全局轴向别名�
 | spacing | `p-x:` / `p-y:` / `m-x:` / `m-y:` / `space-x:` / `space-y:` 表示 logical inline/block;physical pair 不再使用 `x/y`,需要显式 `t/r/b/l` 边 | v00.01 已实现 |
 | sizing | 使用 `x-size:` / `y-size:` / `min-x-size:` / `max-y-size:` 等 logical size alias;physical `w/h` 不变;移除 paired size shorthand | v00.01 已实现 |
 | border line / paint / width / style / color | 可使用 `border-x`、`border-y`、`border-x-start`、`border-y-end` 等家族局部 axis/edge 词汇 | 工作方案 |
-| radius | 不再归入 `border-*`;改为 `radius-*`;logical side 使用 `s` / `e` / `u` / `d`;logical corner 使用 `us` / `ue` / `ds` / `de`;不提供 `x/y` pair;旧 `rounded-*`、direct `border-*-radius:`、`xs/xe/ys/ye` 和 `ss/se/es/ee` 旧 radius 形态不保留兼容写法 | 已实现 v00.05 |
+| radius | 不再归入 `border-*`;改为 `radius-*`;logical side 使用 `s` / `e` / `u` / `d`;logical corner 使用 CSS logical corner start/end pair `ss` / `se` / `es` / `ee`;不提供 `x/y` pair;旧 `rounded-*`、direct `border-*-radius:`、`xs/xe/ys/ye` 和 `us/ue/ds/de` 旧 radius 形态不保留兼容写法 | 已实现 v00.05 |
 | inset | `inset-x:` / `inset-y:` 表示 logical inline/block,`inset-s:` / `inset-e:` / `inset-u:` / `inset-d:` 表示 logical edges;physical edges 保持 `top:` / `right:` / `bottom:` / `left:` | v00.03 已实现 |
 | transform | 继续表示 CSS transform 的 Cartesian/physical `x/y/z` | 不变 |
 | touch-action / resize | 继续遵循 CSS 自身的 horizontal/vertical 或属性值语义 | 不变 |
@@ -155,13 +155,13 @@ Radius 未来改成 `radius-*` 家族。CSS 的 `border-radius`、physical/logic
 | physical side corner pair | `radius-t:` / `radius-r:` / `radius-b:` / `radius-l:` | `rounded-t:` / `rounded-r:` / `rounded-b:` / `rounded-l:` and direct `border-*-radius:` |
 | physical corner radius | `radius-tl:` / `radius-tr:` / `radius-bl:` / `radius-br:` | `rounded-tl:` / `rounded-tr:` / `rounded-bl:` / `rounded-br:` |
 | logical side corner pair | `radius-s:` / `radius-e:` / `radius-u:` / `radius-d:` | `rounded-bs:` / `rounded-be:` / `rounded-is:` / `rounded-ie:` and direct logical radius tokens |
-| logical corner radius | `radius-us:` / `radius-ue:` / `radius-ds:` / `radius-de:` | `rounded-bs-is:` / `rounded-bs-ie:` / `rounded-be-is:` / `rounded-be-ie:` |
+| logical corner radius | `radius-ss:` / `radius-se:` / `radius-es:` / `radius-ee:` | `rounded-bs-is:` / `rounded-bs-ie:` / `rounded-be-is:` / `rounded-be-ie:` |
 
 `radius-t:`、`radius-r:`、`radius-b:`、`radius-l:`、`radius-s:`、`radius-e:`、`radius-u:`、`radius-d:` 是 radius 家族批准的 shorthand。它们输出自己拥有的两个 corner longhand,并且会把双值和 slash syntax 拆给对应 corner,例如 `radius-t:[10px_28px]`、`radius-u:[10px_28px/16px_32px]`。
 
 Logical side radius 使用 v00 logical edge shorthand:`radius-s:` / `radius-e:` / `radius-u:` / `radius-d:`。`s/e` 表示 inline-start / inline-end,`u/d` 表示 block-start / block-end。不新增 `radius-x:` / `radius-y:` pair,不使用 `radius-x-start:` / `radius-x-end:` / `radius-y-start:` / `radius-y-end:` 作为 canonical,也不使用 CSS logical-side 缩写 `radius-is:` / `radius-ie:` / `radius-bs:` / `radius-be:` 作为 canonical。
 
-这个结论沿用短码白名单:`radius-t:` / `radius-r:` / `radius-b:` / `radius-l:` 使用常见 physical side 短码,`radius-s:` / `radius-e:` / `radius-u:` / `radius-d:` 使用 logical edge 短码,`radius-us:` / `radius-ue:` / `radius-ds:` / `radius-de:` 使用 block edge + inline edge 的 logical corner 短码。
+这个结论沿用短码白名单:`radius-t:` / `radius-r:` / `radius-b:` / `radius-l:` 使用常见 physical side 短码,`radius-s:` / `radius-e:` / `radius-u:` / `radius-d:` 使用 logical edge 短码,`radius-ss:` / `radius-se:` / `radius-es:` / `radius-ee:` 使用 CSS logical corner 属性名里的 start/end pair。
 
 ### Radius 移除项
 
@@ -171,7 +171,7 @@ Logical side radius 使用 v00 logical edge shorthand:`radius-s:` / `radius-e:` 
 | `border-top-radius:` / `border-block-start-radius:` 等 direct radius token | pre-1.0 移除,不保留 alias |
 | `border-y-start-radius:` / `border-x-end-radius:` 等中间形态 | 不新增,不作为 canonical |
 | `radius-xs:` / `radius-xe:` / `radius-ys:` / `radius-ye:` | 移除,用 `radius-s:` / `radius-e:` / `radius-u:` / `radius-d:` |
-| `radius-ss:` / `radius-se:` / `radius-es:` / `radius-ee:` | 移除,用 `radius-us:` / `radius-ue:` / `radius-ds:` / `radius-de:` |
+| `radius-us:` / `radius-ue:` / `radius-ds:` / `radius-de:` | 移除,用 `radius-ss:` / `radius-se:` / `radius-es:` / `radius-ee:` |
 | `radius-x-start:` / `radius-x-end:` / `radius-y-start:` / `radius-y-end:` | 不新增,用 `radius-s:` / `radius-e:` / `radius-u:` / `radius-d:` |
 | `radius-inline-start:` / `radius-inline-end:` / `radius-block-start:` / `radius-block-end:` | 不作为 canonical,用 `radius-s:` / `radius-e:` / `radius-u:` / `radius-d:` |
 | `radius-is:` / `radius-ie:` / `radius-bs:` / `radius-be:` | 不作为 canonical,用 `radius-s:` / `radius-e:` / `radius-u:` / `radius-d:` |

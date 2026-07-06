@@ -303,7 +303,7 @@ function overlapProbe(prefix: string): string {
   };
   if (exact[prefix]) return exact[prefix];
 
-  if (/^radius(?:-(?:t|r|b|l|tl|tr|br|bl|s|e|u|d|us|ue|ds|de))?$/.test(prefix)) return `${prefix}:1x`;
+  if (/^radius(?:-(?:t|r|b|l|tl|tr|br|bl|s|e|u|d|ss|se|es|ee))?$/.test(prefix)) return `${prefix}:1x`;
   if (/^corner(?:-[a-z]+(?:-[a-z]+)*)?(?:-shape)?$/.test(prefix)) return `${prefix}:bevel`;
   if (/^border(?:-(?:x|y|t|r|b|l|is|ie|bs|be))?$/.test(prefix)) return `${prefix}:[1px_solid_red]`;
   if (/^border(?:-(?:x|y|t|r|b|l|is|ie|bs|be))?-width$/.test(prefix)) return `${prefix}:1`;
@@ -510,15 +510,15 @@ describe("standard conflict table", () => {
     expect(conflicts.overlaps["radius-u"]).toEqual(["border-start-start-radius", "border-start-end-radius"]);
     expect(conflicts.overlaps["radius-d"]).toEqual(["border-end-start-radius", "border-end-end-radius"]);
     expect(conflicts.overlaps["radius-tl"]).toEqual(["border-top-left-radius"]);
-    expect(conflicts.overlaps["radius-us"]).toEqual(["border-start-start-radius"]);
+    expect(conflicts.overlaps["radius-ss"]).toEqual(["border-start-start-radius"]);
     expect(conflicts.overlaps["radius-xs"]).toBeUndefined();
     expect(conflicts.overlaps["radius-xe"]).toBeUndefined();
     expect(conflicts.overlaps["radius-ys"]).toBeUndefined();
     expect(conflicts.overlaps["radius-ye"]).toBeUndefined();
-    expect(conflicts.overlaps["radius-ss"]).toBeUndefined();
-    expect(conflicts.overlaps["radius-se"]).toBeUndefined();
-    expect(conflicts.overlaps["radius-es"]).toBeUndefined();
-    expect(conflicts.overlaps["radius-ee"]).toBeUndefined();
+    expect(conflicts.overlaps["radius-us"]).toBeUndefined();
+    expect(conflicts.overlaps["radius-ue"]).toBeUndefined();
+    expect(conflicts.overlaps["radius-ds"]).toBeUndefined();
+    expect(conflicts.overlaps["radius-de"]).toBeUndefined();
     expect(conflicts.overlaps.rounded).toBeUndefined();
     expect(conflicts.overlaps["rounded-t"]).toBeUndefined();
     expect(conflicts.overlaps["border-top-radius"]).toBeUndefined();

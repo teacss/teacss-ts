@@ -61,18 +61,18 @@ p-d:4
 | `p-u:` | `padding-block-start` |
 | `p-d:` | `padding-block-end` |
 
-Spacing、inset 和 radius 已按这个逻辑边短码合同实现。旧的 `xs` / `xe` / `ys` / `ye` edge 形态以及 radius 旧 corner 形态 `ss` / `se` / `es` / `ee` 不保留兼容 alias。
+Spacing、inset 和 radius side 已按这个逻辑边短码合同实现。旧的 `xs` / `xe` / `ys` / `ye` edge 形态不保留兼容 alias。Radius logical corner 使用 CSS logical corner 的 start/end pair 形态 `ss` / `se` / `es` / `ee`;旧的 `us` / `ue` / `ds` / `de` 不保留兼容 alias。
 
 ## Corner 组合
 
-当属性族需要表达 logical corner 时,优先把 block 方向放在 inline 方向前面,因为 CSS logical corner longhand 也按 block-start/block-end 再 inline-start/inline-end 来命名。
+当属性族需要表达 CSS logical corner longhand 时,使用 CSS 属性名中的 start/end pair,而不是把 `u` / `d` edge code 与 `s` / `e` edge code 拼接。这样 token 后缀能直接对应 `border-start-start-radius`、`border-start-end-radius`、`border-end-start-radius`、`border-end-end-radius`。
 
 | 组合 | 含义 | CSS 概念 |
 | --- | --- | --- |
-| `us` | block-start + inline-start | `start-start` corner |
-| `ue` | block-start + inline-end | `start-end` corner |
-| `ds` | block-end + inline-start | `end-start` corner |
-| `de` | block-end + inline-end | `end-end` corner |
+| `ss` | start + start | `start-start` corner |
+| `se` | start + end | `start-end` corner |
+| `es` | end + start | `end-start` corner |
+| `ee` | end + end | `end-end` corner |
 
 Radius 家族采用这套逻辑方向码后,对应 token 是:
 
@@ -81,10 +81,10 @@ radius-s:4x   /* inline-start corner pair */
 radius-e:4x   /* inline-end corner pair */
 radius-u:4x   /* block-start corner pair */
 radius-d:4x   /* block-end corner pair */
-radius-us:4x  /* block-start + inline-start corner */
+radius-ss:4x  /* start-start logical corner */
 ```
 
-具体 token 是否成为 canonical,仍要由对应家族 spec 决定。当前已批准的逻辑 corner 组合是 `radius-us:`、`radius-ue:`、`radius-ds:`、`radius-de:`。
+具体 token 是否成为 canonical,仍要由对应家族 spec 决定。当前已批准的逻辑 corner 组合是 `radius-ss:`、`radius-se:`、`radius-es:`、`radius-ee:`。
 
 ## 与现有实现的关系
 
@@ -92,10 +92,10 @@ radius-us:4x  /* block-start + inline-start corner */
 
 - Spacing / sizing 已通过人工检查并锁定。修改 `p-s:` / `p-e:` / `p-u:` / `p-d:`、`m-s:` / `m-e:` / `m-u:` / `m-d:` 或 `x-size:` / `y-size:` 前,必须先获得明确批准。
 - Inset 当前使用 `inset-x:` / `inset-y:` 和 `inset-s:` / `inset-e:` / `inset-u:` / `inset-d:`。
-- Radius 当前使用 `radius-t:` / `radius-r:` / `radius-b:` / `radius-l:`、`radius-s:` / `radius-e:` / `radius-u:` / `radius-d:` 和 `radius-us:` / `radius-ue:` / `radius-ds:` / `radius-de:`。
+- Radius 当前使用 `radius-t:` / `radius-r:` / `radius-b:` / `radius-l:`、`radius-s:` / `radius-e:` / `radius-u:` / `radius-d:` 和 `radius-ss:` / `radius-se:` / `radius-es:` / `radius-ee:`。
 - Border line 仍是工作方案,可在后续 spec 中决定是否采用 `s` / `e` / `u` / `d` 作为 logical edge slot。
 
-这份词典的作用是给后续迁移和新家族提供一个集中参考:先区分 physical side、logical axis 和 logical edge,再由每个属性族决定是否采用以及是否迁移旧写法。Spacing、inset 和 radius 的旧 `xs` / `xe` / `ys` / `ye` 与旧 radius `ss` / `se` / `es` / `ee` 已由对应 spec 明确移除;其他历史实现不会因为这份词典自动失效。
+这份词典的作用是给后续迁移和新家族提供一个集中参考:先区分 physical side、logical axis 和 logical edge,再由每个属性族决定是否采用以及是否迁移旧写法。Spacing、inset 和 radius side 的旧 `xs` / `xe` / `ys` / `ye` 与旧 radius corner `us` / `ue` / `ds` / `de` 已由对应 spec 明确移除;其他历史实现不会因为这份词典自动失效。
 
 ## 设计守则
 
@@ -103,5 +103,6 @@ radius-us:4x  /* block-start + inline-start corner */
 - `x` / `y` 只表示 logical axis 或 pair,不表示 physical horizontal / vertical。
 - `s` / `e` 只表示 inline-start / inline-end logical edge。
 - `u` / `d` 只表示 block-start / block-end logical edge。
+- Logical corner pair 中的 `s` / `e` 是 CSS logical corner 属性名里的 start / end slot,只在 `ss` / `se` / `es` / `ee` 这种 corner 组合里成立。
 - 物理 pair 不使用 `x` / `y`;需要 left + right 或 top + bottom 时显式组合 physical side token,除非某个家族另有已批准 shorthand。
 - 新短码不是自动全局开启。每个家族必须单独确认 canonical、移除项、兼容 alias、冲突合并和文档迁移。

@@ -3824,7 +3824,8 @@ Group order:
 | `radius-t:2x` | `border-top-left-radius:var(--radius-2x);border-top-right-radius:var(--radius-2x);` |
 | `radius-s:2x` | `border-start-start-radius:var(--radius-2x);border-end-start-radius:var(--radius-2x);` |
 | `radius-u:[10px_20px/30px_40px]` | `border-start-start-radius:10px 30px;border-start-end-radius:20px 40px;` |
-| … | Storybook 展示剩余 198 条生成示例 |
+| `radius-ss:2x` | `border-start-start-radius:var(--radius-2x);` |
+| … | Storybook 展示剩余 197 条生成示例 |
 
 ### corner
 

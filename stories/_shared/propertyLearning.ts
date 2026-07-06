@@ -15,7 +15,7 @@ const directIntros: Record<string, string> = {
   "bookmark-level": "Sets the outline depth for generated document or PDF bookmarks.",
   "bookmark-state": "Chooses whether a generated document bookmark starts open or closed.",
   "border-width": "Sets the thickness of the border line.",
-  "border-radius": "Rounds border corners. Use radius: for every corner, radius-t:/radius-r:/radius-b:/radius-l: for two-corner side shorthands, and radius-tl:/radius-us: style tokens for one corner.",
+  "border-radius": "Rounds border corners. Use radius: for every corner, radius-t:/radius-r:/radius-b:/radius-l: for two-corner side shorthands, and radius-tl:/radius-ss: style tokens for one corner.",
   "border-shape": "Replaces the normal rectangular border path with one or two CSS basic shapes. It is separate from border-radius and corner-shape.",
   "box-shadow": "Adds shadow layers around the element's border box, often for elevation or focus emphasis.",
   "box-shadow-blur": "Sets the blur radius for each CSS box-shadow layer.",
