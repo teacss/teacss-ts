@@ -1,7 +1,7 @@
 import { cssNamedColors } from "@teacss/rule-helpers/constants";
 import type { CSSProperties, ReactNode } from "react";
 import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
-import { demoSampleGridClassName, demoCompactFrame as frame, LabeledSample } from "../_shared/DemoPrimitives";
+import { demoSampleGridClassName, demoCompactFrameClassName as frameClassName, LabeledSample } from "../_shared/DemoPrimitives";
 import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
 import type { RuleReferenceGroup } from "../_shared/RuleTokenGallery";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceNaturalColumnsCss, tokenReferenceTitles } from "../_shared/StandardStorySections";
@@ -11,23 +11,9 @@ import tables from "../_vocab/tables.generated.json";
 
 const guttersTable = tables.gutters as GeneratedVocabTable;
 
-const cellStyle: CSSProperties = {
-  display: "grid",
-  placeItems: "center",
-  minWidth: 42,
-  minHeight: 32,
-  background: "color-mix(in oklab, Canvas 82%, currentColor 18%)",
-  border: "1px solid color-mix(in oklab, currentColor 13%, transparent)",
-  font: "11px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
-};
-
-const boardStyle: CSSProperties = {
-  ...frame,
-  display: "grid",
-  gridTemplateColumns: "repeat(3, 42px)",
-  gridTemplateRows: "repeat(3, 32px)",
-  gap: 12,
-  width: "max-content",
+const cellClassName = "display:grid place-items:center min-w:[42px] min-h:[32px] bg-color:[color-mix(in_oklab,Canvas_82%,currentColor_18%)] border:[1px_solid_color-mix(in_oklab,currentColor_13%,transparent)] font-size:[11px] font-family:mono";
+const boardClassName = `${frameClassName} display:grid grid-columns:[repeat(3,42px)] grid-rows:[repeat(3,32px)] gap:3x w:max`;
+const boardGuideStyle: CSSProperties = {
   backgroundImage:
     "linear-gradient(to right, transparent 0 42px, var(--preview-column-rule) 42px 54px, transparent 54px 96px, var(--preview-column-rule) 96px 108px, transparent 108px), linear-gradient(to bottom, transparent 0 32px, var(--preview-row-rule) 32px 44px, transparent 44px 76px, var(--preview-row-rule) 76px 88px, transparent 88px)",
 };
@@ -98,20 +84,14 @@ function colorCssValue(row: GeneratedGuidanceRow, property: string) {
   return row.css?.match(new RegExp(`${property}:([^;]+);`))?.[1]?.trim();
 }
 
-const paletteRamp: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 3, alignItems: "center" };
-const paletteRampSwatch: CSSProperties = {
-  width: 11,
-  height: 11,
-  borderRadius: 2,
-  outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)",
-  outlineOffset: -1,
-};
+const paletteRampClassName = "display:flex flex-wrap:wrap gap:[3px] align-items:center";
+const paletteRampSwatchClassName = "w:[11px] h:[11px] rounded:[2px] outline:[1px_solid_color-mix(in_oklab,currentColor_13%,transparent)] outline-offset:[-1px]";
 
 function ColorRampPreview({ property, rows }: { property: string; rows: readonly PaletteSwatchRow[] }) {
   return (
-    <div style={paletteRamp}>
+    <div className={paletteRampClassName}>
       {rows.map((row) => (
-        <span key={row.className} style={{ ...paletteRampSwatch, backgroundColor: colorCssValue(row, property) }} data-step={row.step} />
+        <span key={row.className} className={paletteRampSwatchClassName} style={{ backgroundColor: colorCssValue(row, property) }} data-step={row.step} />
       ))}
     </div>
   );
@@ -332,7 +312,7 @@ export function GapsSourceScanAnchors() {
 
 function GapBoard({ token, columnColor = "#0f766e66", rowColor = "#0f766e66", mode, children }: { token: string; columnColor?: string; rowColor?: string; mode?: string; children?: ReactNode }) {
   const style = {
-    ...boardStyle,
+    ...boardGuideStyle,
     "--preview-column-rule": columnColor,
     "--preview-row-rule": rowColor,
     "--inset": "8px",
@@ -340,12 +320,12 @@ function GapBoard({ token, columnColor = "#0f766e66", rowColor = "#0f766e66", mo
     "--ruleStyle": "dashed",
     "--ruleWidth": "3px",
   } as CSSProperties;
-  const classes = ["display:grid", "gap:3x", token].join(" ");
+  const classes = token;
 
   return (
-    <div data-example-mode={mode} className={classes} style={style} role="img" aria-label={token}>
+    <div data-example-mode={mode} className={`${classes} ${boardClassName}`} style={style} role="img" aria-label={token}>
       {Array.from({ length: 9 }, (_, index) => (
-        <span key={index} style={cellStyle}>
+        <span key={index} className={cellClassName}>
           {children ?? index + 1}
         </span>
       ))}

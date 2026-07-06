@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from "react";
+import type { ReactNode } from "react";
 import { cssWideGuidanceRows } from "../_shared/cssWideKeywords";
 import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
 import { LabeledSample as TableSample } from "../_shared/DemoPrimitives";
@@ -6,8 +6,10 @@ import { type RuleGuidanceRow, type RuleReferenceGroup, rulePreviewRowClassName 
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
 import { referenceRows, rowsByClassName, rowsByTokenValue } from "../_shared/tokenReferenceRows";
 
-const cell: CSSProperties = { border: "1px solid #5eead4", padding: "6px 10px", background: "#fff" };
-const caption: CSSProperties = { padding: 4, color: "#71717a" };
+const cellClassName = "border:[1px_solid_rgb(94_234_212)] py:[6px] px:[10px] bg-color:white";
+const captionClassName = "p:[4px] text-color:zinc-500";
+const tableWidthClassName = "w:[320px]";
+const narrowColumnClassName = "w:[80px]";
 const spacingValues = ["1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x"] as const;
 type TableExampleGroup = CoreExampleGroup<ReactNode>;
 
@@ -172,12 +174,12 @@ function ProduceRows() {
   return (
     <>
       <tr>
-        <td style={cell}>Apple</td>
-        <td style={cell}>Fruit</td>
+        <td className={cellClassName}>Apple</td>
+        <td className={cellClassName}>Fruit</td>
       </tr>
       <tr>
-        <td style={cell}>Carrot</td>
-        <td style={cell}>Vegetable</td>
+        <td className={cellClassName}>Carrot</td>
+        <td className={cellClassName}>Vegetable</td>
       </tr>
     </>
   );
@@ -187,12 +189,12 @@ function GappyRows() {
   return (
     <>
       <tr>
-        <td style={cell}>Apple</td>
-        <td style={cell}>Fruit</td>
+        <td className={cellClassName}>Apple</td>
+        <td className={cellClassName}>Fruit</td>
       </tr>
       <tr>
-        <td style={cell}>Mystery</td>
-        <td style={cell} />
+        <td className={cellClassName}>Mystery</td>
+        <td className={cellClassName} />
       </tr>
     </>
   );
@@ -322,26 +324,26 @@ export function TableLayoutDemo() {
             note: "Both tables have the same width; fixed layout ignores the long cell when assigning columns.",
             samples: [
               <TableSample key="fixed" label="table-layout:fixed">
-                <table className="border-collapse table-layout:fixed" style={{ width: 320 }}>
+                <table className={`border-collapse table-layout:fixed ${tableWidthClassName}`}>
                   <colgroup>
-                    <col style={{ width: 80 }} />
+                    <col className={narrowColumnClassName} />
                     <col />
                   </colgroup>
                   <tbody>
                     <tr>
-                      <td style={cell}>A</td>
-                      <td style={cell}>A very long cell that would otherwise widen this column</td>
+                      <td className={cellClassName}>A</td>
+                      <td className={cellClassName}>A very long cell that would otherwise widen this column</td>
                     </tr>
                     <ProduceRows />
                   </tbody>
                 </table>
               </TableSample>,
               <TableSample key="auto" label="table-layout:auto">
-                <table className="border-collapse table-layout:auto" style={{ width: 320 }}>
+                <table className={`border-collapse table-layout:auto ${tableWidthClassName}`}>
                   <tbody>
                     <tr>
-                      <td style={cell}>A</td>
-                      <td style={cell}>A very long cell that widens this column to fit</td>
+                      <td className={cellClassName}>A</td>
+                      <td className={cellClassName}>A very long cell that widens this column to fit</td>
                     </tr>
                     <ProduceRows />
                   </tbody>
@@ -366,7 +368,7 @@ export function CaptionSideDemo() {
             samples: [
               <TableSample key="top" label="caption-side:top">
                 <table className="border-collapse caption-side:top">
-                  <caption style={caption}>Produce</caption>
+                  <caption className={captionClassName}>Produce</caption>
                   <tbody>
                     <ProduceRows />
                   </tbody>
@@ -374,7 +376,7 @@ export function CaptionSideDemo() {
               </TableSample>,
               <TableSample key="bottom" label="caption-side:bottom">
                 <table className="border-collapse caption-side:bottom">
-                  <caption style={caption}>Produce</caption>
+                  <caption className={captionClassName}>Produce</caption>
                   <tbody>
                     <ProduceRows />
                   </tbody>
@@ -388,7 +390,7 @@ export function CaptionSideDemo() {
             samples: [
               <TableSample key="inline-start" label="caption-side:inline-start">
                 <table className="border-collapse caption-side:inline-start">
-                  <caption style={caption}>Produce</caption>
+                  <caption className={captionClassName}>Produce</caption>
                   <tbody>
                     <ProduceRows />
                   </tbody>
@@ -396,7 +398,7 @@ export function CaptionSideDemo() {
               </TableSample>,
               <TableSample key="inline-end" label="caption-side:inline-end">
                 <table className="border-collapse caption-side:inline-end">
-                  <caption style={caption}>Produce</caption>
+                  <caption className={captionClassName}>Produce</caption>
                   <tbody>
                     <ProduceRows />
                   </tbody>
