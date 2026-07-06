@@ -56,9 +56,9 @@ Spacing 和 sizing 的执行合同已迁移到 [`v00.01-spacing-sizing-axis-alia
 - `square:`、`min-square:`、`max-square:` 移除,不提供替代 shorthand;需要同时设置两轴时使用成对的 physical size token。
 - `min-intrinsic-sizing:` 和 `interpolate-size:` 不变。
 
-## 已实施: Inset
+## 修订中: Inset
 
-执行合同见 [`v00.03-inset-spacing-axis-migration.md`](../specs/v00.03-inset-spacing-axis-migration.md)。本节保留讨论摘要和设计理由。
+执行合同见 [`v00.03-inset-spacing-axis-migration.md`](../specs/v00.03-inset-spacing-axis-migration.md)。v00.03 已从原先的 `inset-x:` / `inset-y:` 实施合同重开为 Draft,目标是把 logical inset token 改回 CSS logical property 全写。
 
 Inset 曾经同时包含 physical pair shorthand、physical edges、bare logical inline edges,以及 W3C logical longhand tokens:
 
@@ -67,36 +67,37 @@ Inset 曾经同时包含 physical pair shorthand、physical edges、bare logical
 - `start:`、`end:` 输出 `inset-inline-start` / `inset-inline-end`。
 - `inset-inline:`、`inset-block:`、`inset-block-start:`、`inset-block-end:` 直接输出对应 W3C logical property。
 
-参考 padding 的做法简化后,inset 采用同构的 family-local axis-edge 模型:
+最新修订方向保留 spacing ownership,但不再把 padding/margin 的 `x/y` shorthand 扩展到 inset。Inset 的 logical token 直接使用 CSS logical property 名称:
 
-| CSS 输出属性 | canonical | 旧实现 |
+| CSS 输出属性 | 修订 canonical | 当前实现 / 旧 v00.03 |
 | --- | --- | --- |
 | `inset` | `inset:` | `inset:` |
-| `inset-inline` | `inset-x:` | `inset-inline:` |
-| `inset-block` | `inset-y:` | `inset-block:` |
-| `inset-inline-start` | `inset-x-start:` | `start:` |
-| `inset-inline-end` | `inset-x-end:` | `end:` |
-| `inset-block-start` | `inset-y-start:` | `inset-block-start:` |
-| `inset-block-end` | `inset-y-end:` | `inset-block-end:` |
+| `inset-inline` | `inset-inline:` | `inset-x:` |
+| `inset-block` | `inset-block:` | `inset-y:` |
+| `inset-inline-start` | `inset-inline-start:` | `inset-x-start:`; older `start:` |
+| `inset-inline-end` | `inset-inline-end:` | `inset-x-end:`; older `end:` |
+| `inset-block-start` | `inset-block-start:` | `inset-y-start:` |
+| `inset-block-end` | `inset-block-end:` | `inset-y-end:` |
 | physical edges | `top:` / `right:` / `bottom:` / `left:` | 同左 |
 
 这个方向的好处是:
 
-- 和 spacing 的 `px:` / `py:` / `px-start:` / `py-end:` 形成同一心智模型。
-- 避免同时教 `start:`、`end:`、`inset-inline:`、`inset-block-start:` 这几套不同长度和不同词序的写法。
+- 让 inset token 与实际 CSS logical property 一致,降低 LLM 推断成本。
+- 避免把 `x = inline`、`y = block` 从 padding/margin 扩散到 inset。
+- 避免同时教 `start:`、`end:` 和 `inset-x-start:` / `inset-y-end:` 这几套旧写法。
 - 保留 physical single-edge tokens,因为 `top:` / `right:` / `bottom:` / `left:` 已经足够清晰。
 - 避免新增或保留 physical pair shorthand;需要 physical pair 时显式组合 `left:` + `right:` 或 `top:` + `bottom:`。
 
-需要特别注意:`inset-x:` / `inset-y:` 在旧实现里是 physical pair,实施后变为 logical pair。这是公开语义变化,已通过独立 spec 同步 rule、conflict metadata、Storybook、generated vocabulary、`docs/knowledge/vocabulary.md`、Tailwind 对照和 agent-facing skill。
+需要特别注意:当前实现中的 `inset-x:` / `inset-y:` 已经是 logical pair,但最新 v00.03 修订不再把它们作为 canonical。后续实现应移除这些兼容写法,改用 `inset-inline:` / `inset-block:`。
 
 ### Inset 候选移除项
 
 | 现有或候选 token | 处理方向 |
 | --- | --- |
-| `start:` / `end:` | 已移除,用 `inset-x-start:` / `inset-x-end:` |
-| `inset-inline:` / `inset-block:` | 已移除,用 `inset-x:` / `inset-y:` |
-| `inset-block-start:` / `inset-block-end:` | 已移除,用 `inset-y-start:` / `inset-y-end:` |
-| `inset-inline-start:` / `inset-inline-end:` | 不新增为 canonical,用 `inset-x-start:` / `inset-x-end:` |
+| `start:` / `end:` | 移除,用 `inset-inline-start:` / `inset-inline-end:` |
+| `inset-x:` / `inset-y:` | 移除,用 `inset-inline:` / `inset-block:` |
+| `inset-x-start:` / `inset-x-end:` | 移除,用 `inset-inline-start:` / `inset-inline-end:` |
+| `inset-y-start:` / `inset-y-end:` | 移除,用 `inset-block-start:` / `inset-block-end:` |
 | physical pair shorthand with `x/y` | 不保留为 canonical;显式使用 physical edges |
 
 ## 工作方案: Border Line
@@ -173,7 +174,7 @@ Logical side radius 使用完整 logical side 名称,即 `radius-inline-start:`�
 ## 仍待确认的问题
 
 - Border line 是否直接进入独立 spec,以及是否和 radius 分开实现。
-- Inset draft spec 是否接受:尤其是 `inset-x:` / `inset-y:` 从 current physical pair 改为 logical pair 的语义迁移。
+- Inset v00.03 修订何时实现:把当前 `inset-x:` / `inset-y:` logical pair 改回 `inset-inline:` / `inset-block:` 全写 token,并移除兼容 alias。
 - Scroll、overflow、gradient、position 等其他家族是否也需要家族级 axis vocabulary;不能从 spacing、sizing、border 或 inset 自动外推。
 - 一旦进入实现阶段,需要同步 rule matcher、normalization、Storybook sidebar/docs、vocabulary 文档、agent skill 文档和相关测试。
 
