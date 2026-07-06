@@ -26,6 +26,8 @@ TeaCSS 不把 `x = inline`、`y = block` 定义成全局规则。
 - 它能减少心智成本,而不是只追求字符最短。
 - 同一行为仍然只选一套 canonical;旧写法是否保留 alias 必须逐项明确决定。
 
+短码采用白名单策略:`t` / `r` / `b` / `l` 可在 physical side 语境中表示 top / right / bottom / left,`s` / `e` 可在已经批准的 logical start / end 语境中表示 start / end。除此之外,凡是 token 需要表达 `inline` 或 `block`,默认保留全写 `inline` / `block`,不缩成 `i` / `b` / `x` / `y` 或组合短码。尤其是 `b` 在 side shorthand 中表示 bottom,不表示 block。
+
 ## 家族状态
 
 | 家族 | `x/y` 语义 | 状态 |
@@ -151,6 +153,8 @@ Radius 未来改成 `radius-*` 家族。CSS 的 `border-radius`、`border-top-ra
 
 Logical side radius 使用完整 logical side 名称,即 `radius-inline-start:`、`radius-inline-end:`、`radius-block-start:`、`radius-block-end:`。不新增 `radius-x:` / `radius-y:` pair,不使用 `radius-x-start:` / `radius-x-end:` / `radius-y-start:` / `radius-y-end:` 作为 canonical,也不使用 `radius-xs:` / `radius-xe:` / `radius-ys:` / `radius-ye:` 或 CSS logical-side 缩写 `radius-is:` / `radius-ie:` / `radius-bs:` / `radius-be:` 作为 canonical。
 
+这个结论沿用短码白名单:`radius-t:` / `radius-r:` / `radius-b:` / `radius-l:` 使用常见 physical side 短码,`radius-ss:` / `radius-se:` / `radius-es:` / `radius-ee:` 使用 start / end 短码;但任何直接写到 inline / block 的 side radius 都保留全写。
+
 ### Radius 移除项
 
 | 现有或候选 token | 处理方向 |
@@ -178,5 +182,6 @@ Logical side radius 使用完整 logical side 名称,即 `radius-inline-start:`�
 - 只选一套 canonical。旧写法是否保留必须显式决定;spacing、sizing、radius 已决定不保留旧写法兼容 alias。
 - 保持 token 词序尽量贴近 CSS 属性词序,例如 `border-x-start-width:` 对应 `border-inline-start-width`;radius 例外归入 `radius-*` 词汇边界。
 - 经审查的 shorthand 可以保留或新增,例如 `pt:`、`mt:`、`w:`、`h:`、`radius-t:`;但 shorthand 需要逐属性族确认。
+- `t` / `r` / `b` / `l` / `s` / `e` 属于已批准的常用短码;其他涉及 `inline` / `block` 的 token 默认全写,避免 `b` 同时承担 bottom 和 block。
 - 不让局部 `x/y` 语义污染 transform、touch-action、resize 等已有 CSS 语义。
 - 文档中必须区分"当前实现"、"已固化 spec"和"候选 canonical",避免把讨论稿误当成已发布语法。
