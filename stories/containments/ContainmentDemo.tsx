@@ -1,81 +1,30 @@
 import type { CSSProperties, ReactNode } from "react";
 import { cssWideGuidanceRows, cssWideKeywords } from "../_shared/cssWideKeywords";
 import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
-import { demoChip as chip, demoFrame as frame, LabeledSample as Sample } from "../_shared/DemoPrimitives";
+import { demoChipClassName as chipClassName, demoFrameClassName as frameClassName, LabeledSample as Sample } from "../_shared/DemoPrimitives";
 import { cascadeGuidance, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
-import { type RuleReferenceGroup, ruleFrame, rulePreviewRowClassName } from "../_shared/RuleTokenGallery";
+import { type RuleReferenceGroup, ruleFrameClassName, rulePreviewRowClassName } from "../_shared/RuleTokenGallery";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
 import { referenceRows, rowsByValue, withAdditionalRows } from "../_shared/tokenReferenceRows";
 import tables from "../_vocab/tables.generated.json";
 
 const containmentTable = tables.containments as GeneratedVocabTable;
-const paintBox: CSSProperties = {
-  ...ruleFrame,
-  position: "relative",
-  width: 170,
-  height: 72,
-  padding: 0,
-  overflow: "visible",
-  background: "#f5f3ff",
-};
-const overflowingChip: CSSProperties = {
-  position: "absolute",
-  left: 92,
-  top: 18,
-  width: 110,
-  padding: "8px 10px",
-  color: "#fff",
-  background: "#0f766e",
-};
-const intrinsicSizeSample: CSSProperties = { flex: "1 1 190px", minWidth: 0 };
-const intrinsicSizeStage: CSSProperties = {
-  ...ruleFrame,
-  boxSizing: "border-box",
-  minHeight: 86,
-  minWidth: 168,
-  padding: 8,
-};
-const intrinsicSizePlaceholder: CSSProperties = {
-  ...ruleFrame,
-  display: "inline-block",
-  maxWidth: "100%",
-  color: "transparent",
-  background: "#f5f3ff",
-  verticalAlign: "top",
-};
-const containSample: CSSProperties = { flex: "1 1 158px", minWidth: 0 };
-const containCard: CSSProperties = {
-  ...ruleFrame,
-  minHeight: 58,
-  minWidth: 142,
-  padding: 10,
-  background: "#f5f3ff",
-};
-const containKeywordChip: CSSProperties = {
-  ...chip,
-  color: "#fff",
-  background: "#0f766e",
-};
-const contentVisibilitySample: CSSProperties = { flex: "1 1 190px", minWidth: 0 };
-const contentVisibilityBox: CSSProperties = {
-  ...frame,
-  minHeight: 62,
-  minWidth: 168,
-};
-const containerTypeSample: CSSProperties = { flex: "1 1 190px", minWidth: 0 };
-const containerTypeCard: CSSProperties = {
-  ...frame,
-  minHeight: 62,
-  minWidth: 168,
-};
-const containerNameSample: CSSProperties = { flex: "1 1 390px", minWidth: 0 };
-const containerNameCard: CSSProperties = {
-  ...frame,
-  boxSizing: "border-box",
-  minHeight: 62,
-  minWidth: 168,
-  width: "100%",
-};
+const paintBoxClassName = `${ruleFrameClassName} position:relative w:[170px] h:[72px] p:0 overflow:visible bg-color:[rgb(245_243_255)]`;
+const overflowingChipClassName = "position:absolute left:[92px] top:[18px] w:[110px] py:[8px] px:[10px] text-color:white bg-color:teal-700";
+const intrinsicSizeSampleClassName = "flex:[1_1_190px] min-w:0";
+const intrinsicSizeStageClassName = `${ruleFrameClassName} box-sizing:border-box min-h:[86px] min-w:[168px] p:[8px]`;
+const intrinsicSizePlaceholderClassName = `${ruleFrameClassName} display:inline-block max-w:[100%] text-color:transparent bg-color:[rgb(245_243_255)] vertical-align:top`;
+const intrinsicSizePlaceholderMinHeightClassName = `${intrinsicSizePlaceholderClassName} min-h:[44px]`;
+const intrinsicSizePlaceholderWidthClassName = `${intrinsicSizePlaceholderClassName} w:[180px]`;
+const containSampleClassName = "flex:[1_1_158px] min-w:0";
+const containCardClassName = `${ruleFrameClassName} min-h:[58px] min-w:[142px] p:[10px] bg-color:[rgb(245_243_255)]`;
+const containKeywordChipClassName = `${chipClassName} text-color:white bg-color:teal-700`;
+const contentVisibilitySampleClassName = "flex:[1_1_190px] min-w:0";
+const contentVisibilityBoxClassName = `${frameClassName} min-h:[62px] min-w:[168px]`;
+const containerTypeSampleClassName = "flex:[1_1_190px] min-w:0";
+const containerTypeCardClassName = `${frameClassName} min-h:[62px] min-w:[168px]`;
+const containerNameSampleClassName = "flex:[1_1_390px] min-w:0";
+const containerNameCardClassName = `${frameClassName} box-sizing:border-box min-h:[62px] min-w:[168px] w:full`;
 type ContainmentExampleGroup = CoreExampleGroup<ReactNode>;
 type ContainmentReferenceRow = {
   className: string;
@@ -140,12 +89,7 @@ function ContainmentTokenReference({
 
   return <TokenReferenceGroups anchorPrefix={property} groups={groups} />;
 }
-const sizeContainBox: CSSProperties = {
-  ...ruleFrame,
-  display: "inline-block",
-  background: "#f5f3ff",
-  verticalAlign: "top",
-};
+const sizeContainBoxClassName = `${ruleFrameClassName} display:inline-block bg-color:[rgb(245_243_255)] vertical-align:top`;
 
 const containSupportedFormRows: ContainmentReferenceRow[] = [
   {
@@ -303,8 +247,8 @@ const containIntrinsicInlineSizeGlobalRows: ContainmentReferenceRow[] = cssWideG
 
 function ContainBox({ children, className, label, style }: { children: ReactNode; className: string; label: ReactNode; style?: CSSProperties }) {
   return (
-    <Sample label={label} style={containSample}>
-      <div className={className} style={{ ...containCard, ...style }}>
+    <Sample label={label} className={containSampleClassName}>
+      <div className={`${className} ${containCardClassName}`} style={style}>
         {children}
       </div>
     </Sample>
@@ -313,9 +257,9 @@ function ContainBox({ children, className, label, style }: { children: ReactNode
 
 function ContainIntrinsicSizeBox({ children, className, label, skipped = true, style }: { children: ReactNode; className: string; label: ReactNode; skipped?: boolean; style?: CSSProperties }) {
   return (
-    <Sample label={label} style={intrinsicSizeSample}>
-      <div style={intrinsicSizeStage}>
-        <div className={skipped ? `content-vis:hidden ${className}` : className} style={{ ...intrinsicSizePlaceholder, ...style }}>
+    <Sample label={label} className={intrinsicSizeSampleClassName}>
+      <div className={intrinsicSizeStageClassName}>
+        <div className={`${skipped ? "content-vis:hidden " : ""}${className} ${intrinsicSizePlaceholderClassName}`} style={style}>
           {children}
         </div>
       </div>
@@ -325,9 +269,9 @@ function ContainIntrinsicSizeBox({ children, className, label, skipped = true, s
 
 function ContainIntrinsicWidthBox({ children, className, label, skipped = true, style }: { children: ReactNode; className: string; label: ReactNode; skipped?: boolean; style?: CSSProperties }) {
   return (
-    <Sample label={label} style={intrinsicSizeSample}>
-      <div style={intrinsicSizeStage}>
-        <div className={skipped ? `content-vis:hidden ${className}` : className} style={{ ...intrinsicSizePlaceholder, minHeight: 44, ...style }}>
+    <Sample label={label} className={intrinsicSizeSampleClassName}>
+      <div className={intrinsicSizeStageClassName}>
+        <div className={`${skipped ? "content-vis:hidden " : ""}${className} ${intrinsicSizePlaceholderMinHeightClassName}`} style={style}>
           {children}
         </div>
       </div>
@@ -337,9 +281,9 @@ function ContainIntrinsicWidthBox({ children, className, label, skipped = true, 
 
 function ContainIntrinsicHeightBox({ children, className, label, skipped = true, style }: { children: ReactNode; className: string; label: ReactNode; skipped?: boolean; style?: CSSProperties }) {
   return (
-    <Sample label={label} style={intrinsicSizeSample}>
-      <div style={intrinsicSizeStage}>
-        <div className={skipped ? `content-vis:hidden ${className}` : className} style={{ ...intrinsicSizePlaceholder, width: 180, ...style }}>
+    <Sample label={label} className={intrinsicSizeSampleClassName}>
+      <div className={intrinsicSizeStageClassName}>
+        <div className={`${skipped ? "content-vis:hidden " : ""}${className} ${intrinsicSizePlaceholderWidthClassName}`} style={style}>
           {children}
         </div>
       </div>
@@ -349,9 +293,9 @@ function ContainIntrinsicHeightBox({ children, className, label, skipped = true,
 
 function ContainIntrinsicBlockSizeBox({ children, className, label, skipped = true, style }: { children: ReactNode; className: string; label: ReactNode; skipped?: boolean; style?: CSSProperties }) {
   return (
-    <Sample label={label} style={intrinsicSizeSample}>
-      <div style={intrinsicSizeStage}>
-        <div className={skipped ? `content-vis:hidden ${className}` : className} style={{ ...intrinsicSizePlaceholder, width: 180, ...style }}>
+    <Sample label={label} className={intrinsicSizeSampleClassName}>
+      <div className={intrinsicSizeStageClassName}>
+        <div className={`${skipped ? "content-vis:hidden " : ""}${className} ${intrinsicSizePlaceholderWidthClassName}`} style={style}>
           {children}
         </div>
       </div>
@@ -361,9 +305,9 @@ function ContainIntrinsicBlockSizeBox({ children, className, label, skipped = tr
 
 function ContainIntrinsicInlineSizeBox({ children, className, label, skipped = true, style }: { children: ReactNode; className: string; label: ReactNode; skipped?: boolean; style?: CSSProperties }) {
   return (
-    <Sample label={label} style={intrinsicSizeSample}>
-      <div style={intrinsicSizeStage}>
-        <div className={skipped ? `content-vis:hidden ${className}` : className} style={{ ...intrinsicSizePlaceholder, minHeight: 44, ...style }}>
+    <Sample label={label} className={intrinsicSizeSampleClassName}>
+      <div className={intrinsicSizeStageClassName}>
+        <div className={`${skipped ? "content-vis:hidden " : ""}${className} ${intrinsicSizePlaceholderMinHeightClassName}`} style={style}>
           {children}
         </div>
       </div>
@@ -373,8 +317,8 @@ function ContainIntrinsicInlineSizeBox({ children, className, label, skipped = t
 
 function ContainerNameBox({ children, className, label, style }: { children: ReactNode; className: string; label: ReactNode; style?: CSSProperties }) {
   return (
-    <Sample label={label} style={containerNameSample}>
-      <div className={className} style={{ ...containerNameCard, ...style }}>
+    <Sample label={label} className={containerNameSampleClassName}>
+      <div className={`${className} ${containerNameCardClassName}`} style={style}>
         {children}
       </div>
     </Sample>
@@ -383,8 +327,8 @@ function ContainerNameBox({ children, className, label, style }: { children: Rea
 
 function ContainerTypeBox({ children, className, label, style }: { children: ReactNode; className: string; label: ReactNode; style?: CSSProperties }) {
   return (
-    <Sample label={label} style={containerTypeSample}>
-      <div className={className} style={{ ...containerTypeCard, ...style }}>
+    <Sample label={label} className={containerTypeSampleClassName}>
+      <div className={`${className} ${containerTypeCardClassName}`} style={style}>
         {children}
       </div>
     </Sample>
@@ -393,8 +337,8 @@ function ContainerTypeBox({ children, className, label, style }: { children: Rea
 
 function ContentVisibilityBox({ children, className, label, style }: { children: ReactNode; className: string; label: ReactNode; style?: CSSProperties }) {
   return (
-    <Sample label={label} style={contentVisibilitySample}>
-      <div className={className} style={{ ...contentVisibilityBox, ...style }}>
+    <Sample label={label} className={contentVisibilitySampleClassName}>
+      <div className={`${className} ${contentVisibilityBoxClassName}`} style={style}>
         {children}
       </div>
     </Sample>
@@ -490,14 +434,10 @@ export function ContainerTypeDemo() {
             note: "container-type:inline-size lets descendants react to available inline width.",
             samples: [
               <Sample key="inline-size" label="container-type:inline-size">
-                <div className="container-type:inline-size" style={{ ...frame, resize: "horizontal", overflow: "auto", width: 420, minWidth: 220, maxWidth: "100%" }}>
-                  <div className="flex flex-column flex-row@container-sm" style={{ gap: 10 }}>
-                    <span className="bg-color:teal-700 text-color:white" style={chip}>
-                      item one
-                    </span>
-                    <span className="bg-color:teal-700 text-color:white" style={chip}>
-                      item two
-                    </span>
+                <div className={`container-type:inline-size ${frameClassName} resize:horizontal overflow:auto w:[420px] min-w:[220px] max-w:[100%]`}>
+                  <div className="flex flex-column flex-row@container-sm gap:[10px]">
+                    <span className={`${chipClassName} bg-color:teal-700 text-color:white`}>item one</span>
+                    <span className={`${chipClassName} bg-color:teal-700 text-color:white`}>item two</span>
                   </div>
                 </div>
               </Sample>,
@@ -507,7 +447,7 @@ export function ContainerTypeDemo() {
             title: "Size query container",
             note: "container-type:size exposes both inline and block dimensions for descendants that need two-axis query context.",
             samples: [
-              <ContainerTypeBox key="size" label="container-type:size" className="container-type:size" style={{ minHeight: 92 }}>
+              <ContainerTypeBox key="size" label="container-type:size" className="container-type:size min-h:[92px]">
                 two-axis container
               </ContainerTypeBox>,
             ],
@@ -516,7 +456,7 @@ export function ContainerTypeDemo() {
             title: "Supported value forms",
             note: "Bracket syntax and value-side variables keep exact or project-level container modes inspectable.",
             samples: [
-              <ContainerTypeBox key="bracket" label="container-type:[size]" className="container-type:[size]" style={{ minHeight: 92 }}>
+              <ContainerTypeBox key="bracket" label="container-type:[size]" className="container-type:[size] min-h:[92px]">
                 bracket size
               </ContainerTypeBox>,
               <ContainerTypeBox key="variable" label="container-type:$x" className="container-type:$x" style={{ "--x": "inline-size" } as CSSProperties}>
@@ -567,9 +507,7 @@ export function ContainerNameDemo() {
             note: "container-name:none keeps the container queryable by size, but not targetable by a name.",
             samples: [
               <ContainerNameBox key="none" label="container-name:none" className="container-name:none container-type:inline-size">
-                <span className="text-color:green-700 text-color:pink-500@container-sm/sidebar" style={{ ...chip, background: "#fff" }}>
-                  stays green
-                </span>
+                <span className={`${chipClassName} bg-color:white text-color:green-700 text-color:pink-500@container-sm/sidebar`}>stays green</span>
               </ContainerNameBox>,
             ],
           },
@@ -578,19 +516,13 @@ export function ContainerNameDemo() {
             note: "Raw identifiers let descendant @container rules target the intended ancestor by name.",
             samples: [
               <ContainerNameBox key="named-sidebar" label="container-name:sidebar" className="container-name:sidebar container-type:inline-size">
-                <span className="text-color:green-700 text-color:pink-500@container-sm/sidebar" style={{ ...chip, background: "#fff" }}>
-                  named query turns pink
-                </span>
+                <span className={`${chipClassName} bg-color:white text-color:green-700 text-color:pink-500@container-sm/sidebar`}>named query turns pink</span>
               </ContainerNameBox>,
               <ContainerNameBox key="main" label="container-name:main" className="container-name:main container-type:inline-size">
-                <span className="text-color:green-700 text-color:pink-500@container-sm/main" style={{ ...chip, background: "#fff" }}>
-                  main query turns pink
-                </span>
+                <span className={`${chipClassName} bg-color:white text-color:green-700 text-color:pink-500@container-sm/main`}>main query turns pink</span>
               </ContainerNameBox>,
               <ContainerNameBox key="card" label="container-name:card" className="container-name:card container-type:inline-size">
-                <span className="text-color:green-700 text-color:pink-500@container-sm/card" style={{ ...chip, background: "#fff" }}>
-                  card query turns pink
-                </span>
+                <span className={`${chipClassName} bg-color:white text-color:green-700 text-color:pink-500@container-sm/card`}>card query turns pink</span>
               </ContainerNameBox>,
             ],
           },
@@ -599,14 +531,10 @@ export function ContainerNameDemo() {
             note: "Bracket syntax preserves multi-name values, while variables let projects provide names from component state.",
             samples: [
               <ContainerNameBox key="bracket" label="container-name:[sidebar_card]" className="container-name:[sidebar_card] container-type:inline-size">
-                <span className="text-color:green-700 text-color:pink-500@container-sm/sidebar" style={{ ...chip, background: "#fff" }}>
-                  sidebar or card target
-                </span>
+                <span className={`${chipClassName} bg-color:white text-color:green-700 text-color:pink-500@container-sm/sidebar`}>sidebar or card target</span>
               </ContainerNameBox>,
               <ContainerNameBox key="variable" label="container-name:$x" className="container-name:$x container-type:inline-size" style={{ "--x": "sidebar" } as CSSProperties}>
-                <span className="text-color:green-700 text-color:pink-500@container-sm/sidebar" style={{ ...chip, background: "#fff" }}>
-                  name from --x
-                </span>
+                <span className={`${chipClassName} bg-color:white text-color:green-700 text-color:pink-500@container-sm/sidebar`}>name from --x</span>
               </ContainerNameBox>,
             ],
           },
@@ -729,9 +657,9 @@ export function ContainDemo() {
             title: "No containment",
             note: "contain:none leaves the subtree connected to outside layout and lets descendants paint outside the box.",
             samples: [
-              <Sample key="none" label="contain:none" style={containSample}>
-                <div className="contain:none" style={paintBox}>
-                  <span style={overflowingChip}>overflow</span>
+              <Sample key="none" label="contain:none" className={containSampleClassName}>
+                <div className={`contain:none ${paintBoxClassName}`}>
+                  <span className={overflowingChipClassName}>overflow</span>
                 </div>
               </Sample>,
             ],
@@ -741,10 +669,10 @@ export function ContainDemo() {
             note: "strict combines size, layout, style, and paint containment; content keeps layout, style, and paint isolation without size containment.",
             samples: [
               <ContainBox key="strict" label="contain:strict" className="contain:strict">
-                <span style={containKeywordChip}>strict widget</span>
+                <span className={containKeywordChipClassName}>strict widget</span>
               </ContainBox>,
               <ContainBox key="content" label="contain:content" className="contain:content">
-                <span style={containKeywordChip}>content boundary</span>
+                <span className={containKeywordChipClassName}>content boundary</span>
               </ContainBox>,
             ],
           },
@@ -752,13 +680,13 @@ export function ContainDemo() {
             title: "Size containment",
             note: "size removes the subtree's intrinsic contribution; inline-size isolates only the inline axis.",
             samples: [
-              <Sample key="size" label="contain:size + contain-intrinsic-size:[140px_56px]" style={containSample}>
-                <div className="contain:size contain-intrinsic-size:[140px_56px]" style={sizeContainBox}>
-                  <span style={{ ...chip, display: "inline-block", width: 220 }}>child is wider than the placeholder</span>
+              <Sample key="size" label="contain:size + contain-intrinsic-size:[140px_56px]" className={containSampleClassName}>
+                <div className={`contain:size contain-intrinsic-size:[140px_56px] ${sizeContainBoxClassName}`}>
+                  <span className={`${chipClassName} display:inline-block w:[220px]`}>child is wider than the placeholder</span>
                 </div>
               </Sample>,
               <ContainBox key="inline-size" label="contain:inline-size" className="contain:inline-size">
-                <span style={containKeywordChip}>inline axis isolated</span>
+                <span className={containKeywordChipClassName}>inline axis isolated</span>
               </ContainBox>,
             ],
           },
@@ -767,14 +695,14 @@ export function ContainDemo() {
             note: "layout isolates outside layout calculations, style keeps counters and style effects local, and paint clips descendant painting.",
             samples: [
               <ContainBox key="layout" label="contain:layout" className="contain:layout">
-                <span style={containKeywordChip}>layout boundary</span>
+                <span className={containKeywordChipClassName}>layout boundary</span>
               </ContainBox>,
               <ContainBox key="style" label="contain:style" className="contain:style">
-                <span style={containKeywordChip}>style boundary</span>
+                <span className={containKeywordChipClassName}>style boundary</span>
               </ContainBox>,
-              <Sample key="paint" label="contain:paint" style={containSample}>
-                <div className="contain:paint" style={paintBox}>
-                  <span style={overflowingChip}>clipped</span>
+              <Sample key="paint" label="contain:paint" className={containSampleClassName}>
+                <div className={`contain:paint ${paintBoxClassName}`}>
+                  <span className={overflowingChipClassName}>clipped</span>
                 </div>
               </Sample>,
             ],
@@ -784,10 +712,10 @@ export function ContainDemo() {
             note: "Bracket syntax can combine contain keywords, and value-side variables keep project tokens or runtime choices inspectable.",
             samples: [
               <ContainBox key="bracket" label="contain:[layout_paint]" className="contain:[layout_paint]">
-                <span style={containKeywordChip}>layout + paint</span>
+                <span className={containKeywordChipClassName}>layout + paint</span>
               </ContainBox>,
               <ContainBox key="variable" label="contain:$x" className="contain:$x" style={{ "--x": "paint" } as CSSProperties}>
-                <span style={containKeywordChip}>from --x</span>
+                <span className={containKeywordChipClassName}>from --x</span>
               </ContainBox>,
             ],
           },
@@ -796,19 +724,19 @@ export function ContainDemo() {
             note: "Cascade keywords let contain inherit, reset, or roll back without changing the authored property.",
             samples: [
               <ContainBox key="inherit" label="contain:inherit" className="contain:inherit">
-                <span style={containKeywordChip}>inherit</span>
+                <span className={containKeywordChipClassName}>inherit</span>
               </ContainBox>,
               <ContainBox key="initial" label="contain:initial" className="contain:initial">
-                <span style={containKeywordChip}>initial</span>
+                <span className={containKeywordChipClassName}>initial</span>
               </ContainBox>,
               <ContainBox key="revert" label="contain:revert" className="contain:revert">
-                <span style={containKeywordChip}>revert</span>
+                <span className={containKeywordChipClassName}>revert</span>
               </ContainBox>,
               <ContainBox key="revert-layer" label="contain:revert-layer" className="contain:revert-layer">
-                <span style={containKeywordChip}>revert-layer</span>
+                <span className={containKeywordChipClassName}>revert-layer</span>
               </ContainBox>,
               <ContainBox key="unset" label="contain:unset" className="contain:unset">
-                <span style={containKeywordChip}>unset</span>
+                <span className={containKeywordChipClassName}>unset</span>
               </ContainBox>,
             ],
           },
