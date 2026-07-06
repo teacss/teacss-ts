@@ -15,16 +15,16 @@ function bracketDashedIdentList(value: string): string | undefined {
 }
 
 export const anchors: Rule<Theme>[] = [
+  ...makeStaticRules("anchor-scope", constants.anchorScopeValues),
+  ...makeStaticRules("position-area", constants.positionAreaValues),
+  ...makeStaticRules("position-try-fallbacks", constants.positionTryFallbackValues),
+  ...makeStaticRules("position-try-order", constants.positionTryOrderValues),
+  ...makeStaticRules("position-vis", constants.positionVisibilityValues, { property: "position-visibility" }),
   [/^anchor-name:(.+)$/, ([, v]) => ({ "anchor-name": h.bracket.cssvar.none.global(v) ?? v }), { autocomplete: ["anchor-name:none", "anchor-name:[]"] }],
   [/^position-anchor:(.+)$/, ([, v]) => ({ "position-anchor": h.bracket.cssvar.global(v) ?? v }), { autocomplete: ["position-anchor:auto", "position-anchor:[]"] }],
-  ...makeStaticRules("anchor-scope", constants.anchorScopeValues),
   [/^anchor-scope:(.+)$/, ([, v]) => ({ "anchor-scope": bracketDashedIdentList(v) ?? h.bracket.cssvar.none.global(v) ?? dashedIdent(v) }), { autocomplete: ["anchor-scope:none", "anchor-scope:all", "anchor-scope:[]"] }],
-  ...makeStaticRules("position-area", constants.positionAreaValues),
   [/^position-area:(.+)$/, ([, v]) => ({ "position-area": h.bracket.cssvar.none.global(v) }), { autocomplete: ["position-area:top", "position-area:none", "position-area:[]"] }],
-  ...makeStaticRules("position-try-fallbacks", constants.positionTryFallbackValues),
   [/^position-try-fallbacks:(.+)$/, ([, v]) => ({ "position-try-fallbacks": h.bracket.cssvar.none.global(v) ?? dashedIdent(v) }), { autocomplete: ["position-try-fallbacks:none", "position-try-fallbacks:flip-inline", "position-try-fallbacks:[]"] }],
-  ...makeStaticRules("position-try-order", constants.positionTryOrderValues),
   [/^position-try-order:(.+)$/, ([, v]) => ({ "position-try-order": h.bracket.cssvar.global(v) }), { autocomplete: ["position-try-order:normal", "position-try-order:most-inline-size", "position-try-order:[]"] }],
-  ...makeStaticRules("position-vis", constants.positionVisibilityValues, { property: "position-visibility" }),
   [/^position-vis:(.+)$/, ([, v]) => ({ "position-visibility": h.bracket.cssvar.global(v) }), { autocomplete: ["position-vis:always", "position-vis:anchors-visible", "position-vis:[]"] }],
 ];

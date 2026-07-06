@@ -16,19 +16,13 @@ function resolveInteger(value: string): string | number | undefined {
 
 export const navigations: Rule<Theme>[] = [
   ...makeStaticRules("reading-flow", constants.readingFlowValues),
-  [/^reading-flow:(.+)$/, ([, v]) => ({ "reading-flow": h.bracket.cssvar.global(v) }), { autocomplete: ["reading-flow:normal", "reading-flow:source-order", "reading-flow:grid-rows"] }],
-  [/^reading-order:(.+)$/, ([, v]) => ({ "reading-order": resolveInteger(v) }), { autocomplete: ["reading-order:<integer>"] }],
   ...makeStaticRules("nav-up", constants.navValues),
   ...makeStaticRules("nav-right", constants.navValues),
   ...makeStaticRules("nav-down", constants.navValues),
   ...makeStaticRules("nav-left", constants.navValues),
-  [/^nav-(up|right|down|left):(.+)$/, ([, side, v]) => ({ [`nav-${side}`]: h.bracket.cssvar.global(v) }), { autocomplete: "nav-(up|right|down|left):[]" }],
   ...makeStaticRules("spatial-navigation-contain", constants.spatialNavigationContainValues),
   ...makeStaticRules("spatial-navigation-action", constants.spatialNavigationActionValues),
   ...makeStaticRules("spatial-navigation-function", constants.spatialNavigationFunctionValues),
-  [/^spatial-navigation-contain:(.+)$/, ([, v]) => ({ "spatial-navigation-contain": h.bracket.cssvar.global(v) }), { autocomplete: ["spatial-navigation-contain:auto", "spatial-navigation-contain:contain"] }],
-  [/^spatial-navigation-action:(.+)$/, ([, v]) => ({ "spatial-navigation-action": h.bracket.cssvar.global(v) }), { autocomplete: ["spatial-navigation-action:auto", "spatial-navigation-action:focus", "spatial-navigation-action:scroll"] }],
-  [/^spatial-navigation-function:(.+)$/, ([, v]) => ({ "spatial-navigation-function": h.bracket.cssvar.global(v) }), { autocomplete: ["spatial-navigation-function:normal", "spatial-navigation-function:grid"] }],
   ...makeStaticRules("sr", constants.screenReadersValues, {
     valueMap: {
       only: {
@@ -54,4 +48,10 @@ export const navigations: Rule<Theme>[] = [
       },
     },
   }),
+  [/^reading-flow:(.+)$/, ([, v]) => ({ "reading-flow": h.bracket.cssvar.global(v) }), { autocomplete: ["reading-flow:normal", "reading-flow:source-order", "reading-flow:grid-rows"] }],
+  [/^reading-order:(.+)$/, ([, v]) => ({ "reading-order": resolveInteger(v) }), { autocomplete: ["reading-order:<integer>"] }],
+  [/^nav-(up|right|down|left):(.+)$/, ([, side, v]) => ({ [`nav-${side}`]: h.bracket.cssvar.global(v) }), { autocomplete: "nav-(up|right|down|left):[]" }],
+  [/^spatial-navigation-contain:(.+)$/, ([, v]) => ({ "spatial-navigation-contain": h.bracket.cssvar.global(v) }), { autocomplete: ["spatial-navigation-contain:auto", "spatial-navigation-contain:contain"] }],
+  [/^spatial-navigation-action:(.+)$/, ([, v]) => ({ "spatial-navigation-action": h.bracket.cssvar.global(v) }), { autocomplete: ["spatial-navigation-action:auto", "spatial-navigation-action:focus", "spatial-navigation-action:scroll"] }],
+  [/^spatial-navigation-function:(.+)$/, ([, v]) => ({ "spatial-navigation-function": h.bracket.cssvar.global(v) }), { autocomplete: ["spatial-navigation-function:normal", "spatial-navigation-function:grid"] }],
 ];

@@ -45,6 +45,24 @@ function resolveColumnWidth(value: string, theme: Theme): string | number | unde
 }
 
 export const publishing: Rule<Theme>[] = [
+  // Multicol longhands: `column-count` is a positive integer, `column-width` is a non-negative
+  // length (bare numbers use px), and `column-fill` is a keyword enum.
+  ...makeStaticRules("column-count", constants.columnCountValues),
+  ...makeStaticRules("column-width", constants.columnWidthValues),
+  ...makeStaticRules("column-fill", constants.columnFillValues),
+  // column-span (multicol): W3C `none | all`; `[…]`/`$var`/globals via fallback.
+  ...makeStaticRules("column-span", constants.columnSpanValues),
+  ...makeStaticRules("break-before", constants.breakBeforeValues),
+  ...makeStaticRules("break-after", constants.breakAfterValues),
+  ...makeStaticRules("break-inside", constants.breakInsideValues),
+  ...makeStaticRules("box-decoration", constants.boxDecorationValues, { property: "box-decoration-break" }),
+  ...makeStaticRules("page", constants.pageValues),
+  ...makeStaticRules("margin-trim", constants.marginTrimValues),
+  ...makeStaticRules("bookmark-level", constants.bookmarkLevelValues),
+  ...makeStaticRules("bookmark-state", constants.bookmarkStateValues),
+  ...makeStaticRules("running", constants.runningValues),
+  ...makeStaticRules("footnote-display", constants.footnoteDisplayValues),
+  ...makeStaticRules("footnote-policy", constants.footnotePolicyValues),
   // columns: container keys (`3c` → var(--container-3c)), `auto`, a column count
   // (number), or arbitrary / css-var.
   [
@@ -55,22 +73,10 @@ export const publishing: Rule<Theme>[] = [
     },
     { autocomplete: ["columns:auto", "columns:$container", "columns:<num>"] },
   ],
-  // Multicol longhands: `column-count` is a positive integer, `column-width` is a non-negative
-  // length (bare numbers use px), and `column-fill` is a keyword enum.
-  ...makeStaticRules("column-count", constants.columnCountValues),
   [/^column-count:(.+)$/, ([, v]) => ({ "column-count": resolvePositiveInteger(v) }), { autocomplete: ["column-count:auto", "column-count:<integer>"] }],
-  ...makeStaticRules("column-width", constants.columnWidthValues),
   [/^column-width:(.+)$/, ([, v], { theme }) => ({ "column-width": resolveColumnWidth(v, theme) }), { autocomplete: ["column-width:auto", "column-width:<length>"] }],
-  ...makeStaticRules("column-fill", constants.columnFillValues),
   [/^column-fill:(.+)$/, ([, v]) => ({ "column-fill": h.bracket.cssvar.global(v) }), { autocomplete: ["column-fill:balance", "column-fill:auto"] }],
-  // column-span (multicol): W3C `none | all`; `[…]`/`$var`/globals via fallback.
-  ...makeStaticRules("column-span", constants.columnSpanValues),
   [/^column-span:(.+)$/, ([, v]) => ({ "column-span": h.bracket.cssvar.global(v) }), { autocomplete: "column-span:[]" }],
-  ...makeStaticRules("break-before", constants.breakBeforeValues),
-  ...makeStaticRules("break-after", constants.breakAfterValues),
-  ...makeStaticRules("break-inside", constants.breakInsideValues),
-  ...makeStaticRules("box-decoration", constants.boxDecorationValues, { property: "box-decoration-break" }),
-  ...makeStaticRules("page", constants.pageValues),
   [
     /^page:(.+)$/,
     ([, v]) => {
@@ -79,19 +85,13 @@ export const publishing: Rule<Theme>[] = [
     },
     { autocomplete: ["page:auto", "page:<custom-ident>", "page:[]"] },
   ],
-  ...makeStaticRules("margin-trim", constants.marginTrimValues),
   [/^margin-trim:(.+)$/, ([, v]) => ({ "margin-trim": h.bracket.cssvar.global(v) }), { autocomplete: ["margin-trim:none", "margin-trim:block", "margin-trim:[]"] }],
   [/^orphans:(.+)$/, ([, v]) => ({ orphans: resolvePositiveInteger(v) }), { autocomplete: ["orphans:<integer>"] }],
   [/^widows:(.+)$/, ([, v]) => ({ widows: resolvePositiveInteger(v) }), { autocomplete: ["widows:<integer>"] }],
-  ...makeStaticRules("bookmark-level", constants.bookmarkLevelValues),
   [/^bookmark-level:(.+)$/, ([, s]) => ({ "bookmark-level": positiveInteger(s) }), { autocomplete: ["bookmark-level:none", "bookmark-level:<integer>"] }],
   [/^bookmark-label:(.+)$/, ([, s]) => ({ "bookmark-label": h.bracket.cssvar.global(s) }), { autocomplete: ["bookmark-label:[content(text)]", "bookmark-label:[attr(title)]", "bookmark-label:$label"] }],
-  ...makeStaticRules("bookmark-state", constants.bookmarkStateValues),
   [/^bookmark-state:(.+)$/, ([, s]) => ({ "bookmark-state": h.bracket.cssvar.global(s) }), { autocomplete: ["bookmark-state:open", "bookmark-state:closed"] }],
-  ...makeStaticRules("running", constants.runningValues),
   [/^running:(.+)$/, ([, s]) => ({ running: customIdent(s) }), { autocomplete: ["running:none", "running:<custom-ident>", "running:$name"] }],
-  ...makeStaticRules("footnote-display", constants.footnoteDisplayValues),
   [/^footnote-display:(.+)$/, ([, s]) => ({ "footnote-display": h.bracket.cssvar.global(s) }), { autocomplete: ["footnote-display:block", "footnote-display:inline", "footnote-display:compact"] }],
-  ...makeStaticRules("footnote-policy", constants.footnotePolicyValues),
   [/^footnote-policy:(.+)$/, ([, s]) => ({ "footnote-policy": h.bracket.cssvar.global(s) }), { autocomplete: ["footnote-policy:auto", "footnote-policy:line", "footnote-policy:block"] }],
 ];

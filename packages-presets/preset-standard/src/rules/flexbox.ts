@@ -30,6 +30,11 @@ export const flexbox: Rule<Theme>[] = [
   // flex-wrap: colon `flex-wrap:nowrap` + bare convenience `flex-wrap` / `flex-nowrap` / `flex-wrap-reverse`
   ...makeStaticRules("flex-wrap", constants.flexWrapValues),
   ...constants.flexWrapValues.map((v): Rule<Theme> => [`flex-${v}`, { "flex-wrap": v }]),
+
+  // ── order ────────────────────────────────────────────────────────────────
+  ["order:first", { order: "calc(-infinity)" }],
+  ["order:last", { order: "calc(infinity)" }],
+  ["order:none", { order: "0" }],
   // flex:<number> / flex:[…] / flex:$x
   [/^flex:(.+)$/, ([, d]) => ({ flex: h.bracket.cssvar.global.number(d) }), { autocomplete: ["flex:1", "flex:auto", "flex:none", "flex:<num>"] }],
 
@@ -44,10 +49,5 @@ export const flexbox: Rule<Theme>[] = [
   [/^flex-grow:(.+)$/, ([, d]) => ({ "flex-grow": h.bracket.cssvar.global.number(d) }), { autocomplete: ["flex-grow:<num>"] }],
   // ── flex-shrink (`flex-shrink:` / `shrink:`); `none` is a convenience for 0 ─
   [/^flex-shrink:(.+)$/, ([, d]) => ({ "flex-shrink": d === "none" ? "0" : h.bracket.cssvar.global.number(d) }), { autocomplete: ["flex-shrink:<num>", "flex-shrink:none"] }],
-
-  // ── order ────────────────────────────────────────────────────────────────
-  ["order:first", { order: "calc(-infinity)" }],
-  ["order:last", { order: "calc(infinity)" }],
-  ["order:none", { order: "0" }],
   [/^order:(.+)$/, ([, v]) => ({ order: h.bracket.cssvar.global.number(v) }), { autocomplete: ["order:<num>", "order:first", "order:last", "order:none"] }],
 ];

@@ -23,6 +23,14 @@ function resolveAnimation(a: Theme["animation"], name: string) {
 }
 
 export const animations: Rule<Theme>[] = [
+  ...makeStaticRules("animation-direction", ["normal", "reverse", "alternate", "alternate-reverse", ...globalKeywords]),
+  // canonical short names (drop trailing -mode/-state); property is the real CSS name.
+  ...makeStaticRules("animation-fill", ["none", "forwards", "backwards", "both", ...globalKeywords], { property: "animation-fill-mode" }),
+  ...makeStaticRules("animation-play", ["paused", "running", ...globalKeywords], { property: "animation-play-state" }),
+
+  // ── scroll-driven animations ─────────────────────────────────────────────────
+  // animation-composition: `replace | add | accumulate`.
+  ...makeStaticRules("animation-composition", constants.animationCompositionValues),
   // animation:<name> — named theme animation → full shorthand (duration/timing/count from the theme)
   // + per-name extra declarations + on-demand @keyframes (emitted only for names used). `animation:none`
   // resets. `animation:[…]` / `animation:$var` are the raw shorthand escape hatch — verbatim, no theme
@@ -76,15 +84,6 @@ export const animations: Rule<Theme>[] = [
     },
     { autocomplete: "animation-iteration:<num>" },
   ],
-
-  ...makeStaticRules("animation-direction", ["normal", "reverse", "alternate", "alternate-reverse", ...globalKeywords]),
-  // canonical short names (drop trailing -mode/-state); property is the real CSS name.
-  ...makeStaticRules("animation-fill", ["none", "forwards", "backwards", "both", ...globalKeywords], { property: "animation-fill-mode" }),
-  ...makeStaticRules("animation-play", ["paused", "running", ...globalKeywords], { property: "animation-play-state" }),
-
-  // ── scroll-driven animations ─────────────────────────────────────────────────
-  // animation-composition: `replace | add | accumulate`.
-  ...makeStaticRules("animation-composition", constants.animationCompositionValues),
   [/^animation-composition:(.+)$/, ([, s]) => ({ "animation-composition": h.bracket.cssvar.global(s) }), { autocomplete: "animation-composition:[]" }],
   // animation-timeline: `auto | none | <dashed-ident> | scroll()/view()` (functions via `[…]`); idents pass through.
   [/^animation-timeline:(.+)$/, ([, s]) => ({ "animation-timeline": h.bracket.cssvar.global(s) ?? s }), { autocomplete: ["animation-timeline:auto", "animation-timeline:[]"] }],

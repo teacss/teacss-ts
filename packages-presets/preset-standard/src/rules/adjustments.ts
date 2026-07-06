@@ -17,17 +17,15 @@ export const adjustments: Rule<Theme>[] = [
   ...makeStaticRules("resize", constants.resizeValues, { valueMap: { x: "horizontal", y: "vertical" } }),
   ...makeStaticRules("touch-action", constants.touchActionValues),
   ...makeStaticRules("user-select", constants.userSelectValues),
-  // Emit the unprefixed `user-drag`; browser-specific prefixing is handled by PostCSS.
   ...makeStaticRules("user-drag", constants.userDragValues),
+  ...makeStaticRules("caret-shape", constants.caretShapeValues),
   ...makeStaticRules("caret-animation", constants.caretAnimationValues),
   ...makeStaticRules("interactivity", constants.interactivityValues),
   ...makeStaticRules("window-drag", constants.windowDragValues),
   ...makeStaticRules("forced-color-adjust", constants.forcedColorAdjustValues),
+  ...makeStaticRules("print-color-adjust", constants.printColorAdjustValues),
 
   // Dynamic arbitrary-value / css-var fallbacks. Static enums above win first
-  // (exact rulesStaticMap match); these only run when no enum matched. A null
-  // handler result (un-parseable value) is dropped by the engine.
-  // `appearance:[foo]` -> appearance:foo, `appearance:$x` -> appearance:var(--x).
   [/^appearance:(.+)$/, ([, v]) => ({ appearance: h.bracket.cssvar(v) }), { autocomplete: "appearance:[]" }],
   [/^color-scheme:(.+)$/, ([, v]) => ({ "color-scheme": h.bracket.cssvar(v) }), { autocomplete: ["color-scheme:[]"] }],
   [/^cursor:(.+)$/, ([, v]) => ({ cursor: h.bracket.cssvar(v) }), { autocomplete: "cursor:[]" }],
@@ -43,19 +41,8 @@ export const adjustments: Rule<Theme>[] = [
   [/^interest-delay-start:(.+)$/, ([, v]) => ({ "interest-delay-start": resolveInterestDelay(v) }), { autocomplete: ["interest-delay-start:<ms>", "interest-delay-start:normal"] }],
   [/^interest-delay-end:(.+)$/, ([, v]) => ({ "interest-delay-end": resolveInterestDelay(v) }), { autocomplete: ["interest-delay-end:<ms>", "interest-delay-end:normal"] }],
   [/^window-drag:(.+)$/, ([, v]) => ({ "window-drag": h.bracket.cssvar.global(v) }), { autocomplete: "window-drag:[]" }],
-
-  // accent-color (full + `accent:` shorthand). A color rule: reuses the shared
-  // color grammar (palette `name-NN`, `[…]`, `$var`, `current`, `/NN` opacity,
-  // raw passthrough). The CSS keyword `auto` passes through as a raw value.
   [/^accent-color:([^-].*)$/, colorHandler("accent-color"), { autocomplete: ["accent-color:$colors", "accent-color:auto"] }],
-
-  // caret-color (full + `caret:` shorthand). Same color grammar as accent-color;
-  // the CSS keyword `auto` passes through as a raw value.
   [/^caret-color:([^-].*)$/, colorHandler("caret-color"), { autocomplete: ["caret-color:$colors", "caret-color:auto"] }],
-  // caret-shape: `auto | bar | block | underscore`.
-  ...makeStaticRules("caret-shape", constants.caretShapeValues),
   [/^caret-shape:(.+)$/, ([, v]) => ({ "caret-shape": h.bracket.cssvar.global(v) }), { autocomplete: "caret-shape:[]" }],
-  // print-color-adjust: `economy | exact`.
-  ...makeStaticRules("print-color-adjust", constants.printColorAdjustValues),
   [/^print-color-adjust:(.+)$/, ([, v]) => ({ "print-color-adjust": h.bracket.cssvar.global(v) }), { autocomplete: "print-color-adjust:[]" }],
 ];

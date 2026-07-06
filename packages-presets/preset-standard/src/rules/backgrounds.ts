@@ -71,9 +71,6 @@ function gradientColor([, pos, raw]: string[], { theme }: RuleContext<Theme>): (
 const bgGradientMatcher = new RegExp(`^bg-(linear|radial|conic):(${gradientAnglePattern}|\\[.+?\\]|[a-z][a-z0-9-]*)(?:\\/(.+))?$`);
 
 export const backgrounds: Rule<Theme>[] = [
-  // ── non-gradient longhands ───────────────────────────────────────────────────
-  // background-color — `bg-color:` only (no bare `bg:` / `background:` shorthand).
-  [/^bg-color:([^-].*)$/, bgColor, { autocomplete: "bg-color:$colors" }],
   ...makeStaticRules("bg-position", constants.backgroundPositionValues, { property: "background-position", valueMap: placementMap }),
   ...makeStaticRules("bg-position-x", constants.backgroundPositionXValues, { property: "background-position-x" }),
   ...makeStaticRules("bg-position-y", constants.backgroundPositionYValues, { property: "background-position-y" }),
@@ -83,6 +80,12 @@ export const backgrounds: Rule<Theme>[] = [
   ...makeStaticRules("bg-image", constants.backgroundImageValues, { property: "background-image" }),
   ...makeStaticRules("bg-attachment", constants.backgroundAttachmentValues, { property: "background-attachment" }),
   ...makeStaticRules("bg-size", constants.backgroundSizeValues, { property: "background-size", valueMap: { full: "100%" } }),
+
+  // ── gradient engine ───────────────────────────────────────────────────────────
+  ...(["linear", "radial", "conic"] as const).map((type) => [`bg-${type}`, { "background-image": `${type}-gradient(var(--T-bg-gradient-stops))` }] as Rule<Theme>),
+  // ── non-gradient longhands ───────────────────────────────────────────────────
+  // background-color — `bg-color:` only (no bare `bg:` / `background:` shorthand).
+  [/^bg-color:([^-].*)$/, bgColor, { autocomplete: "bg-color:$colors" }],
 
   // Arbitrary-value / css-var fallbacks.
   // background-position: `bg-position:`. Keywords/combos static; <length-percentage> (`rem`)/`[…]`/`$var`/global via fallback.
@@ -96,8 +99,6 @@ export const backgrounds: Rule<Theme>[] = [
   [/^bg-origin:(.+)$/, ([, s]) => ({ "background-origin": h.bracket.cssvar.global(s) })],
   [/^bg-attachment:(.+)$/, ([, s]) => ({ "background-attachment": h.bracket.cssvar.global(s) })],
 
-  // ── gradient engine ───────────────────────────────────────────────────────────
-  ...(["linear", "radial", "conic"] as const).map((type) => [`bg-${type}`, { "background-image": `${type}-gradient(var(--T-bg-gradient-stops))` }] as Rule<Theme>),
   // `bg-linear-to:<side-or-corner>` → `--T-bg-gradient-position: to <side>` (its own var; pure direction value). Optional `/<interpolation>`.
   [
     /^bg-linear-to:([^/]+)(?:\/(.+))?$/,

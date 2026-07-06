@@ -17,6 +17,10 @@ const DEFAULT_TRANSITION = "color, background-color, border-color, outline-color
 export const transitions: Rule<Theme>[] = [
   // bare `transition` → animate the common property set.
   ["transition", { "transition-property": DEFAULT_TRANSITION, "transition-timing-function": "ease", "transition-duration": "150ms" }],
+  // transition-behavior
+  ...makeStaticRules("transition-behavior", constants.transitionBehaviorValues, { valueMap: { discrete: "allow-discrete" } }),
+  ...makeStaticRules("view-transition-group", constants.viewTransitionGroupValues),
+  ...makeStaticRules("view-transition-scope", constants.viewTransitionScopeValues),
   // transition:<keyword> → property list.
   [
     /^transition:(.+)$/,
@@ -26,8 +30,6 @@ export const transitions: Rule<Theme>[] = [
     },
     { autocomplete: ["transition:(none|all|colors|opacity|shadow|transform)"] },
   ],
-  // transition-behavior
-  ...makeStaticRules("transition-behavior", constants.transitionBehaviorValues, { valueMap: { discrete: "allow-discrete" } }),
   // transition-property (full name only — no `property:` abbrev)
   [/^transition-property:(.+)$/, ([, v]) => ({ "transition-property": PROPERTY_MAP[v] ?? h.bracket.cssvar.global(v) }), { autocomplete: ["transition-property:(none|all|colors|opacity|shadow|transform)"] }],
 
@@ -47,8 +49,6 @@ export const transitions: Rule<Theme>[] = [
   ],
   [/^view-transition-name:(.+)$/, ([, v]) => ({ "view-transition-name": h.bracket.cssvar.none.global(v) ?? v }), { autocomplete: ["view-transition-name:none", "view-transition-name:[]"] }],
   [/^view-transition-class:(.+)$/, ([, v]) => ({ "view-transition-class": h.bracket.cssvar.none.global(v) ?? v }), { autocomplete: ["view-transition-class:none", "view-transition-class:[]"] }],
-  ...makeStaticRules("view-transition-group", constants.viewTransitionGroupValues),
   [/^view-transition-group:(.+)$/, ([, v]) => ({ "view-transition-group": h.bracket.cssvar.global(v) ?? v }), { autocomplete: ["view-transition-group:normal", "view-transition-group:contain", "view-transition-group:[]"] }],
-  ...makeStaticRules("view-transition-scope", constants.viewTransitionScopeValues),
   [/^view-transition-scope:(.+)$/, ([, v]) => ({ "view-transition-scope": h.bracket.cssvar.global(v) }), { autocomplete: ["view-transition-scope:none", "view-transition-scope:all"] }],
 ];

@@ -28,6 +28,35 @@ function rulesIndexImports() {
   return [...source.matchAll(/from "\.\/([^"]+)"/g)].map((match) => match[1]).sort();
 }
 
+function isDynamicRuleLine(line: string) {
+  return /^\[\s*(?:\/|new RegExp|[A-Za-z_$][\w$]*RE\b)/.test(line);
+}
+
+function isStaticRuleLine(line: string) {
+  return line.includes("makeStaticRules(") || /^\[\s*["'`]/.test(line) || /^\.{3}\s*constants\.[\w.]+\.map\(/.test(line) || /^\.{3}\s*percentDefaultFilterNames\.flatMap\(percentDefaultFilterRules\)/.test(line) || /^\.{3}\s*MASK_GRADIENTS\.map\(/.test(line) || /^\.{3}\s*(?:\(|\[)/.test(line);
+}
+
+function staticRuleOrderViolations(file: string) {
+  const source = readFileSync(`${rulesDir}/${file}.ts`, "utf8");
+  const start = source.search(new RegExp(`export const ${file}: Rule<Theme>\\[\\] = \\[`));
+  const end = source.indexOf("\n];", start);
+  const ruleArraySource = source.slice(start, end === -1 ? source.indexOf(";", start) : end);
+  const startLine = source.slice(0, start).split("\n").length;
+  const violations: string[] = [];
+  let sawDynamicRule = false;
+  let openArrayRule = false;
+
+  for (const [index, line] of ruleArraySource.split("\n").entries()) {
+    const trimmed = line.trim();
+    if (openArrayRule && /^(?:\/|new RegExp|[A-Za-z_$][\w$]*RE\b)/.test(trimmed)) sawDynamicRule = true;
+    if (isDynamicRuleLine(trimmed)) sawDynamicRule = true;
+    if (sawDynamicRule && isStaticRuleLine(trimmed)) violations.push(`${file}.ts:${startLine + index}`);
+    openArrayRule = trimmed === "[";
+  }
+
+  return violations;
+}
+
 describe("rule file structure", () => {
   const groups = canonicalGroups().sort();
 
@@ -51,5 +80,9 @@ describe("rule file structure", () => {
     });
 
     expect(missingExports).toEqual([]);
+  });
+
+  test("static rules are listed before dynamic fallbacks", () => {
+    expect(ruleFiles().flatMap(staticRuleOrderViolations)).toEqual([]);
   });
 });

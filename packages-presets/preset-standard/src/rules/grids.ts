@@ -18,6 +18,17 @@ function gridTemplateValue(v: string): string | number | undefined {
 }
 
 export const grids: Rule<Theme>[] = [
+  // ── grid-auto-flow / grid-auto-columns/rows ──────────────────────────────
+  ...makeStaticRules("grid-auto-flow", constants.gridAutoFlowValues, { valueMap: { "row-dense": "row dense", "column-dense": "column dense" } }),
+
+  // ── CSS Grid 3 generic item-flow longhands ───────────────────────────────
+  // `item-flow` itself is a W3C shorthand, so TeaCSS exposes only the longhand-like controls here.
+  ...makeStaticRules("item-direction", constants.itemDirectionValues),
+  ...makeStaticRules("item-track", constants.itemDirectionValues),
+  ...makeStaticRules("item-wrap", constants.itemWrapValues),
+  ...makeStaticRules("item-cross", constants.itemWrapValues),
+  ...makeStaticRules("item-pack", constants.itemPackValues, { valueMap: { "dense-balance": "dense balance" } }),
+  ...makeStaticRules("flow-tolerance", constants.flowToleranceValues),
   // ── grid templates ─────────────────────────────────────────────────────────
   [
     /^(grid-columns|grid-rows|grid-template-columns|grid-template-rows):(.+)$/,
@@ -41,23 +52,11 @@ export const grids: Rule<Theme>[] = [
   ],
   [/^grid-(column|row)-(start|end):(.+)$/, ([, c, d, v]) => ({ [`grid-${c}-${d}`]: h.bracket.cssvar.global.auto.number(v) }), { autocomplete: ["(grid-column|grid-row)-(start|end):<num>"] }],
   [/^grid-(column|row):(.+)$/, ([, c, v]) => ({ [`grid-${c}`]: h.bracket.cssvar.global.auto.number(v) }), { autocomplete: ["(grid-column|grid-row):<num>", "(grid-column|grid-row):auto"] }],
-
-  // ── grid-auto-flow / grid-auto-columns/rows ──────────────────────────────
-  ...makeStaticRules("grid-auto-flow", constants.gridAutoFlowValues, { valueMap: { "row-dense": "row dense", "column-dense": "column dense" } }),
-
-  // ── CSS Grid 3 generic item-flow longhands ───────────────────────────────
-  // `item-flow` itself is a W3C shorthand, so TeaCSS exposes only the longhand-like controls here.
-  ...makeStaticRules("item-direction", constants.itemDirectionValues),
   [/^item-direction:(.+)$/, ([, v]) => ({ "item-direction": h.bracket.cssvar.global(v) }), { autocomplete: ["item-direction:(auto|row|column|row-reverse|column-reverse)"] }],
-  ...makeStaticRules("item-track", constants.itemDirectionValues),
   [/^item-track:(.+)$/, ([, v]) => ({ "item-track": h.bracket.cssvar.global(v) }), { autocomplete: ["item-track:(auto|row|column|row-reverse|column-reverse)"] }],
-  ...makeStaticRules("item-wrap", constants.itemWrapValues),
   [/^item-wrap:(.+)$/, ([, v]) => ({ "item-wrap": h.bracket.cssvar.global(v) }), { autocomplete: ["item-wrap:(auto|nowrap|wrap|normal|reverse|wrap-reverse)", "item-wrap:[wrap_reverse]"] }],
-  ...makeStaticRules("item-cross", constants.itemWrapValues),
   [/^item-cross:(.+)$/, ([, v]) => ({ "item-cross": h.bracket.cssvar.global(v) }), { autocomplete: ["item-cross:(auto|nowrap|wrap|normal|reverse|wrap-reverse)", "item-cross:[nowrap_reverse]"] }],
-  ...makeStaticRules("item-pack", constants.itemPackValues, { valueMap: { "dense-balance": "dense balance" } }),
   [/^item-pack:(.+)$/, ([, v]) => ({ "item-pack": h.bracket.cssvar.global(v) }), { autocomplete: ["item-pack:(normal|dense|balance|dense-balance)", "item-pack:[balance_dense]"] }],
-  ...makeStaticRules("flow-tolerance", constants.flowToleranceValues),
   [/^flow-tolerance:(.+)$/, ([, v]) => ({ "flow-tolerance": h.bracket.cssvar.global.rem(v) }), { autocomplete: ["flow-tolerance:(normal|infinite)", "flow-tolerance:<length-percentage>", "flow-tolerance:[]"] }],
 
   [/^grid-auto-(columns|rows):(.+)$/, ([, c, v]) => ({ [`grid-auto-${c}`]: gridDirectionMap[v] ?? h.bracket.cssvar.global.auto.rem(v) }), { autocomplete: ["(grid-auto-columns|grid-auto-rows):<num>"] }],

@@ -55,6 +55,14 @@ export const scrolling: Rule<Theme>[] = [
   ...makeStaticRules("snap-type", constants.scrollSnapTypeValues, { valueMap: snapTypeMap, property: "scroll-snap-type" }),
   ...makeStaticRules("snap-align", constants.scrollSnapAlignValues, { property: "scroll-snap-align" }),
   ...makeStaticRules("snap-stop", constants.scrollSnapStopValues, { property: "scroll-snap-stop" }),
+  ...makeStaticRules("scroll-timeline-axis", constants.timelineAxisValues),
+  ...makeStaticRules("view-timeline-axis", constants.timelineAxisValues),
+
+  // ── scroll marker / target grouping (Overflow L5) ────────────────────────────
+  ...makeStaticRules("scroll-marker-group", constants.scrollMarkerGroupValues),
+  ...makeStaticRules("scroll-target-group", constants.scrollTargetGroupValues),
+  ...makeStaticRules("scroll-start-target", constants.scrollStartTargetValues),
+  ...makeStaticRules("scroll-initial-target", constants.scrollInitialTargetValues),
 
   // scroll-margin / scroll-padding: spacing-scale, direction-suffixed, mirroring p/m.
   [new RegExp(`^scroll-m(${directionPattern}):(.+)$`), directionSize("scroll-margin"), { autocomplete: ["scroll-m:<multiplier>", "scroll-m(x|y|t|r|b|l|is|ie|bs|be):<multiplier>", "scroll-m:<num>"] }],
@@ -75,23 +83,15 @@ export const scrolling: Rule<Theme>[] = [
   [/^scroll-timeline-name:(.+)$/, ([, v]) => ({ "scroll-timeline-name": h.bracket.cssvar.none.global(v) ?? v }), { autocomplete: ["scroll-timeline-name:none", "scroll-timeline-name:[]"] }],
   [/^view-timeline-name:(.+)$/, ([, v]) => ({ "view-timeline-name": h.bracket.cssvar.none.global(v) ?? v }), { autocomplete: ["view-timeline-name:none", "view-timeline-name:[]"] }],
   [/^timeline-scope:(.+)$/, ([, v]) => ({ "timeline-scope": dashedIdentList(v) }), { autocomplete: ["timeline-scope:none", "timeline-scope:--reveal", "timeline-scope:[--reveal,--page]"] }],
-  ...makeStaticRules("scroll-timeline-axis", constants.timelineAxisValues),
   [/^scroll-timeline-axis:(.+)$/, ([, v]) => ({ "scroll-timeline-axis": h.bracket.cssvar.global(v) }), { autocomplete: "scroll-timeline-axis:[]" }],
-  ...makeStaticRules("view-timeline-axis", constants.timelineAxisValues),
   [/^view-timeline-axis:(.+)$/, ([, v]) => ({ "view-timeline-axis": h.bracket.cssvar.global(v) }), { autocomplete: "view-timeline-axis:[]" }],
   // view-timeline-inset: `[ auto | <length-percentage> ]{1,2}` (pairs via `[…]`).
   [/^view-timeline-inset:(.+)$/, ([, v]) => ({ "view-timeline-inset": h.auto.bracket.cssvar.global.rem(v) }), { autocomplete: "view-timeline-inset:<num>" }],
   // shorthands: `<name> <axis>?` (idents passthrough; combos via `[…]`).
   [/^scroll-timeline:(.+)$/, ([, v]) => ({ "scroll-timeline": h.bracket.cssvar.none.global(v) ?? v }), { autocomplete: "scroll-timeline:[]" }],
   [/^view-timeline:(.+)$/, ([, v]) => ({ "view-timeline": h.bracket.cssvar.none.global(v) ?? v }), { autocomplete: "view-timeline:[]" }],
-
-  // ── scroll marker / target grouping (Overflow L5) ────────────────────────────
-  ...makeStaticRules("scroll-marker-group", constants.scrollMarkerGroupValues),
   [/^scroll-marker-group:(.+)$/, ([, v]) => ({ "scroll-marker-group": h.bracket.cssvar.global(v) }), { autocomplete: ["scroll-marker-group:before", "scroll-marker-group:after", "scroll-marker-group:[]"] }],
-  ...makeStaticRules("scroll-target-group", constants.scrollTargetGroupValues),
   [/^scroll-target-group:(.+)$/, ([, v]) => ({ "scroll-target-group": h.bracket.cssvar.global(v) }), { autocomplete: ["scroll-target-group:auto", "scroll-target-group:none"] }],
-  ...makeStaticRules("scroll-start-target", constants.scrollStartTargetValues),
   [/^scroll-start-target:(.+)$/, ([, v]) => ({ "scroll-start-target": h.bracket.cssvar.global(v) }), { autocomplete: ["scroll-start-target:none", "scroll-start-target:auto"] }],
-  ...makeStaticRules("scroll-initial-target", constants.scrollInitialTargetValues),
   [/^scroll-initial-target:(.+)$/, ([, v]) => ({ "scroll-initial-target": h.bracket.cssvar.global(v) }), { autocomplete: ["scroll-initial-target:none", "scroll-initial-target:nearest"] }],
 ];

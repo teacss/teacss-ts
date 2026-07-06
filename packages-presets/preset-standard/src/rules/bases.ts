@@ -13,4 +13,4 @@ function variableDefine([, name, value]: RegExpMatchArray, _ctx: RuleContext<The
   return { [`--${name}`]: h.bracket.cssvar(value) ?? value };
 }
 
-export const bases: Rule<Theme>[] = [[variableDefineRE, variableDefine], ...makeStaticRules("all", constants.allValues), [/^all:(.+)$/, ([, v]) => ({ all: h.cssvar(v) }), { autocomplete: ["all:initial", "all:unset", "all:revert-layer"] }]];
+export const bases: Rule<Theme>[] = [...makeStaticRules("all", constants.allValues), [variableDefineRE, variableDefine], [/^all:(.+)$/, ([, v]) => ({ all: h.cssvar(v) }), { autocomplete: ["all:initial", "all:unset", "all:revert-layer"] }]];

@@ -50,6 +50,12 @@ function percentDefaultFilterRules(name: (typeof percentDefaultFilterNames)[numb
 
 export const filters: Rule<Theme>[] = [
   ...percentDefaultFilterNames.flatMap(percentDefaultFilterRules),
+  ...makeStaticRules("filter", constants.filterValues),
+  ...makeStaticRules("backdrop-filter", constants.filterValues),
+
+  // base composite + reset keywords
+  ["filter", { filter: filterCSS }],
+  ["backdrop-filter", { "-webkit-backdrop-filter": backdropCSS, "backdrop-filter": backdropCSS }],
   [/^(?:(backdrop-)|filter-)?blur:(.+)$/, toFilter("blur", (s, theme) => (s && theme.blur?.[s] != null ? `var(--blur-${s})` : h.bracket.cssvar.px(s))) as never, { autocomplete: ["blur:$blur", "backdrop-blur:$blur"] }],
   [/^(?:(backdrop-)|filter-)?brightness:(.+)$/, toFilter("brightness", (s) => h.bracket.cssvar.percent(s)) as never, { autocomplete: ["brightness:<percent>"] }],
   [/^(?:(backdrop-)|filter-)?contrast:(.+)$/, toFilter("contrast", (s) => h.bracket.cssvar.percent(s)) as never, { autocomplete: ["contrast:<percent>"] }],
@@ -81,10 +87,4 @@ export const filters: Rule<Theme>[] = [
   // arbitrary composite
   [/^filter:(.+)$/, ([, s]) => ({ filter: h.bracket.cssvar(s) })],
   [/^backdrop-filter:(.+)$/, ([, s]) => ({ "-webkit-backdrop-filter": h.bracket.cssvar(s), "backdrop-filter": h.bracket.cssvar(s) })],
-
-  // base composite + reset keywords
-  ["filter", { filter: filterCSS }],
-  ["backdrop-filter", { "-webkit-backdrop-filter": backdropCSS, "backdrop-filter": backdropCSS }],
-  ...makeStaticRules("filter", constants.filterValues),
-  ...makeStaticRules("backdrop-filter", constants.filterValues),
 ];

@@ -142,6 +142,20 @@ export const masking: Rule<Theme>[] = [
   //   position: mask-radial-at:<pos> / mask-conic-at:<pos> (placement keyword → spaced)
   //   gradient setup (bare/default + value): mask-linear · mask-linear:45 · mask-radial:closest-side · mask-conic:90
   ...MASK_GRADIENTS.map((gradient) => [`mask-${gradient}`, maskGradientSetup(gradient)!] as Rule<Theme>),
+  ...makeStaticRules("mask-clip", constants.maskClipValues, { valueMap: { ...boxMap, none: "no-clip" } }),
+  ...makeStaticRules("mask-origin", constants.maskOriginValues, { valueMap: boxMap }),
+  ...makeStaticRules("mask-repeat", constants.maskRepeatValues, { valueMap: repeatMap }),
+  ...makeStaticRules("mask-type", constants.maskTypeValues),
+  ...makeStaticRules("mask-mode", constants.maskModeValues, { valueMap: { match: "match-source" } }),
+  ...makeStaticRules("mask-composite", constants.maskCompositeValues),
+  ...makeStaticRules("mask-size", constants.maskSizeValues, { valueMap: { full: "100%" } }),
+  ...makeStaticRules("mask-position", constants.backgroundPositionValues, { valueMap: placementMap }),
+  // mask-image: `none | <image>`; image via `[…]`, `$var`, globals.
+  ...makeStaticRules("mask-image", constants.maskImageValues),
+  // mask-border-repeat: `[stretch|repeat|round|space]{1,2}`. Single keyword enum; combos via `[round_space]`; `$var`/globals.
+  ...makeStaticRules("mask-border-repeat", constants.maskBorderRepeatValues),
+  // mask-border-mode: `luminance | alpha`. Enum; `[…]`/`$var`/globals via fallback.
+  ...makeStaticRules("mask-border-mode", constants.maskBorderModeValues),
   [/^mask-(linear|radial|conic|x|y|t|b|l|r)-(from|to):(.+)$/, ((m: string[], ctx: RuleContext<Theme>) => handleMaskImage([m[0], m[1], m[2], m[3]], ctx)) as never, { autocomplete: ["mask-(linear|radial|conic|x|y|t|b|l|r)-(from|to):$colors", "mask-(linear|radial|conic|x|y|t|b|l|r)-(from|to):<percent>"] }],
   // `via` (middle color stop): linear/radial/conic only (edge masks stay from/to).
   [/^mask-(linear|radial|conic)-via:(.+)$/, ((m: string[], ctx: RuleContext<Theme>) => handleMaskImage([m[0], m[1], "via", m[2]], ctx)) as never, { autocomplete: ["mask-(linear|radial|conic)-via:$colors", "mask-(linear|radial|conic)-via:<percent>"] }],
@@ -166,24 +180,14 @@ export const masking: Rule<Theme>[] = [
   // ── mask static (non-gradient) properties ────────────────────────────────────
   // clip-path: `none | <basic-shape> | <geometry-box> | url(…)`. `none`/`$var`/globals direct; shapes via `[…]`.
   [/^clip-path:(.+)$/, ([, s]) => ({ "clip-path": h.bracket.cssvar.none.global(s) }), { autocomplete: ["clip-path:none", "clip-path:[]"] }],
-  ...makeStaticRules("mask-clip", constants.maskClipValues, { valueMap: { ...boxMap, none: "no-clip" } }),
   [/^mask-clip:(.+)$/, ([, s]) => ({ "mask-clip": h.bracket.cssvar.global(s) }), { autocomplete: "mask-clip:[]" }],
-  ...makeStaticRules("mask-origin", constants.maskOriginValues, { valueMap: boxMap }),
   [/^mask-origin:(.+)$/, ([, s]) => ({ "mask-origin": h.bracket.cssvar.global(s) }), { autocomplete: "mask-origin:[]" }],
-  ...makeStaticRules("mask-repeat", constants.maskRepeatValues, { valueMap: repeatMap }),
   [/^mask-repeat:(.+)$/, ([, s]) => ({ "mask-repeat": h.bracket.cssvar.global(s) }), { autocomplete: "mask-repeat:[]" }],
-  ...makeStaticRules("mask-type", constants.maskTypeValues),
   [/^mask-type:(.+)$/, ([, s]) => ({ "mask-type": h.bracket.cssvar.global(s) }), { autocomplete: "mask-type:[]" }],
-  ...makeStaticRules("mask-mode", constants.maskModeValues, { valueMap: { match: "match-source" } }),
   [/^mask-mode:(.+)$/, ([, s]) => ({ "mask-mode": h.bracket.cssvar.global(s) }), { autocomplete: "mask-mode:[]" }],
-  ...makeStaticRules("mask-composite", constants.maskCompositeValues),
   [/^mask-composite:(.+)$/, ([, s]) => ({ "mask-composite": h.bracket.cssvar.global(s) }), { autocomplete: "mask-composite:[]" }],
-  ...makeStaticRules("mask-size", constants.maskSizeValues, { valueMap: { full: "100%" } }),
   [/^mask-size:(.+)$/, ([, s]) => ({ "mask-size": h.bracket.cssvar.global.rem(s) }), { autocomplete: "mask-size:[]" }],
-  ...makeStaticRules("mask-position", constants.backgroundPositionValues, { valueMap: placementMap }),
   [/^mask-position:(.+)$/, ([, s]) => ({ "mask-position": h.bracket.cssvar.global.rem(s) }), { autocomplete: "mask-position:[]" }],
-  // mask-image: `none | <image>`; image via `[…]`, `$var`, globals.
-  ...makeStaticRules("mask-image", constants.maskImageValues),
   [/^mask-image:(.+)$/, ([, v]) => ({ "mask-image": h.bracket.cssvar.global(v) }), { autocomplete: "mask-image:[]" }],
 
   // ── mask-border (source / slice / width / outset / repeat / mode) ─────────────
@@ -196,10 +200,6 @@ export const masking: Rule<Theme>[] = [
   [/^mask-border-width:(.+)$/, ([, s]) => ({ "mask-border-width": h.bracket.cssvar.global.auto(s) ?? s }), { autocomplete: ["mask-border-width:auto", "mask-border-width:<num>"] }],
   // mask-border-outset: `[<length>|<number>]{1,4}`. Bare values pass through; `$var`/globals; combos via `[…]`.
   [/^mask-border-outset:(.+)$/, ([, s]) => ({ "mask-border-outset": h.bracket.cssvar.global(s) ?? s }), { autocomplete: ["mask-border-outset:<num>", "mask-border-outset:[2_4]"] }],
-  // mask-border-repeat: `[stretch|repeat|round|space]{1,2}`. Single keyword enum; combos via `[round_space]`; `$var`/globals.
-  ...makeStaticRules("mask-border-repeat", constants.maskBorderRepeatValues),
   [/^mask-border-repeat:(.+)$/, ([, s]) => ({ "mask-border-repeat": h.bracket.cssvar.global(s) }), { autocomplete: ["mask-border-repeat:(stretch|repeat|round|space)", "mask-border-repeat:[round_space]"] }],
-  // mask-border-mode: `luminance | alpha`. Enum; `[…]`/`$var`/globals via fallback.
-  ...makeStaticRules("mask-border-mode", constants.maskBorderModeValues),
   [/^mask-border-mode:(.+)$/, ([, s]) => ({ "mask-border-mode": h.bracket.cssvar.global(s) }), { autocomplete: "mask-border-mode:(luminance|alpha)" }],
 ];

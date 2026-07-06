@@ -53,21 +53,21 @@ export const layouts: Rule<Theme>[] = [
   ["visible", { visibility: "visible" }],
   ["invisible", { visibility: "hidden" }],
   ["collapse", { visibility: "collapse" }],
-  [/^display:(.+)$/, ([, v]) => ({ display: h.bracket.cssvar.global(v) }), { autocomplete: ["display:[]"] }],
 
   // ── positioned layout ───────────────────────────────────────────────────────
   ...makeStaticRules("float", constants.floatValues, { valueMap: { start: "inline-start", end: "inline-end" } }),
   ...makeStaticRules("clear", constants.clearValues, { valueMap: { start: "inline-start", end: "inline-end" } }),
   ...makeStaticRules("position", constants.positionValues),
+  ...makeStaticRules("z", constants.zIndexValues, { property: "z-index" }),
+
+  ...makeStaticRules("overlay", constants.overlayValues),
   // bare `static` / `fixed` / `absolute` / `relative` / `sticky` also set position directly.
   ...(["static", "fixed", "absolute", "relative", "sticky"] as const).map((v): Rule<Theme> => [v, { position: v }]),
-  ...makeStaticRules("z", constants.zIndexValues, { property: "z-index" }),
+  [/^display:(.+)$/, ([, v]) => ({ display: h.bracket.cssvar.global(v) }), { autocomplete: ["display:[]"] }],
 
   // inset edge rules (spacing scale, mirrors m:/p:)
   ...Object.entries(insetEdgeMap).map(([token, props]) => edgeRule(token, props)),
 
   [/^z:(.+)$/, ([, v]) => ({ "z-index": h.bracket.cssvar.global.number(v) }), { autocomplete: ["z:<num>"] }],
-
-  ...makeStaticRules("overlay", constants.overlayValues),
   [/^overlay:(.+)$/, ([, v]) => ({ overlay: h.bracket.cssvar.global(v) }), { autocomplete: ["overlay:auto", "overlay:none"] }],
 ];

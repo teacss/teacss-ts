@@ -26,40 +26,40 @@ export const svgs: Rule<Theme>[] = [
   // fill
   // fill-color (v00.02: renamed `fill:`→`fill-color:` for color-family consistency, pairs with fill-opacity).
   ["fill-color:none", { fill: "none" }],
-  [/^fill-color:(.+)$/, colorHandler("fill"), { autocomplete: "fill-color:$colors" }],
+
+  // stroke-linecap / stroke-linejoin — standard names; enums static, arbitrary/$var/global via the dynamic fallback.
+  ...makeStaticRules("stroke-linecap", constants.strokeLinecapValues),
+  ...makeStaticRules("stroke-linejoin", constants.strokeLinejoinValues),
+
+  // fill-rule / clip-rule — `nonzero | evenodd`; paint-order — `normal | [fill || stroke || markers]` (combos via `[…]`).
+  ...makeStaticRules("fill-rule", constants.fillRuleValues),
+  ...makeStaticRules("clip-rule", constants.fillRuleValues),
+  ...makeStaticRules("paint-order", constants.paintOrderValues),
+
+  // SVG marker presentation attributes.
+  ...makeStaticRules("svg-marker-start", constants.markerValues, { property: "marker-start" }),
+  ...makeStaticRules("svg-marker-mid", constants.markerValues, { property: "marker-mid" }),
+  ...makeStaticRules("svg-marker-end", constants.markerValues, { property: "marker-end" }),
 
   // stroke-color — paint only (maps to `stroke`; v00.02 renamed `stroke:`→`stroke-color:`, pairs with stroke-opacity/stroke-width). Width → stroke-width:.
   ["stroke-color:none", { stroke: "none" }],
+  [/^fill-color:(.+)$/, colorHandler("fill"), { autocomplete: "fill-color:$colors" }],
   [/^stroke-color:(.+)$/, strokePaint, { autocomplete: "stroke-color:$colors" }],
   [/^stroke-width:(.+)$/, ([, b]) => ({ "stroke-width": h.bracket.cssvar.global.fraction.number(b) }), { autocomplete: "stroke-width:<num>" }],
   // stroke-dasharray / stroke-dashoffset — standard names; number/list/none, arbitrary/$var/global.
   [/^stroke-dasharray:(.+)$/, ([, s]) => ({ "stroke-dasharray": h.bracket.cssvar.global.none.number(s) }), { autocomplete: ["stroke-dasharray:<num>", "stroke-dasharray:none"] }],
   [/^stroke-dashoffset:(.+)$/, ([, s]) => ({ "stroke-dashoffset": h.bracket.cssvar.global.px.numberWithUnit(s) }), { autocomplete: "stroke-dashoffset:<num>" }],
-
-  // stroke-linecap / stroke-linejoin — standard names; enums static, arbitrary/$var/global via the dynamic fallback.
-  ...makeStaticRules("stroke-linecap", constants.strokeLinecapValues),
   [/^stroke-linecap:(.+)$/, ([, s]) => ({ "stroke-linecap": h.bracket.cssvar.global(s) }), { autocomplete: "stroke-linecap:[]" }],
-  ...makeStaticRules("stroke-linejoin", constants.strokeLinejoinValues),
   [/^stroke-linejoin:(.+)$/, ([, s]) => ({ "stroke-linejoin": h.bracket.cssvar.global(s) }), { autocomplete: "stroke-linejoin:[]" }],
   [/^stroke-miterlimit:(.+)$/, ([, s]) => ({ "stroke-miterlimit": h.bracket.cssvar.global.number(s) }), { autocomplete: "stroke-miterlimit:<num>" }],
 
   // fill-opacity / stroke-opacity — `<alpha-value>`: a bare decimal stays as-is, otherwise number → `%` (same as `opacity:`).
   [/^fill-opacity:(.+)$/, ([, d]) => ({ "fill-opacity": alphaValue(d) }), { autocomplete: "fill-opacity:<percent>" }],
   [/^stroke-opacity:(.+)$/, ([, d]) => ({ "stroke-opacity": alphaValue(d) }), { autocomplete: "stroke-opacity:<percent>" }],
-
-  // fill-rule / clip-rule — `nonzero | evenodd`; paint-order — `normal | [fill || stroke || markers]` (combos via `[…]`).
-  ...makeStaticRules("fill-rule", constants.fillRuleValues),
   [/^fill-rule:(.+)$/, ([, s]) => ({ "fill-rule": h.bracket.cssvar.global(s) }), { autocomplete: "fill-rule:[]" }],
-  ...makeStaticRules("clip-rule", constants.fillRuleValues),
   [/^clip-rule:(.+)$/, ([, s]) => ({ "clip-rule": h.bracket.cssvar.global(s) }), { autocomplete: "clip-rule:[]" }],
-  ...makeStaticRules("paint-order", constants.paintOrderValues),
   [/^paint-order:(.+)$/, ([, s]) => ({ "paint-order": h.bracket.cssvar.global(s) }), { autocomplete: "paint-order:[]" }],
-
-  // SVG marker presentation attributes.
-  ...makeStaticRules("svg-marker-start", constants.markerValues, { property: "marker-start" }),
   [/^svg-marker-start:(.+)$/, ([, s]) => ({ "marker-start": markerValue(s) }), { autocomplete: ["svg-marker-start:none", "svg-marker-start:url(#arrow)", "svg-marker-start:[]"] }],
-  ...makeStaticRules("svg-marker-mid", constants.markerValues, { property: "marker-mid" }),
   [/^svg-marker-mid:(.+)$/, ([, s]) => ({ "marker-mid": markerValue(s) }), { autocomplete: ["svg-marker-mid:none", "svg-marker-mid:url(#dot)", "svg-marker-mid:[]"] }],
-  ...makeStaticRules("svg-marker-end", constants.markerValues, { property: "marker-end" }),
   [/^svg-marker-end:(.+)$/, ([, s]) => ({ "marker-end": markerValue(s) }), { autocomplete: ["svg-marker-end:none", "svg-marker-end:url(#arrow)", "svg-marker-end:[]"] }],
 ];

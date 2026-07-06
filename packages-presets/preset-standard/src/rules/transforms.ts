@@ -113,16 +113,24 @@ const transformProps = ["--T-rotate-x", "--T-rotate-y", "--T-rotate-z", "--T-ske
 export const transforms: Rule<Theme>[] = [
   // backface-visibility: `backface-visibility:` (full) + `backface-vis:` (abbrev). W3C `visible | hidden`; `[…]`/`$var`/globals via fallback.
   ...makeStaticRules("backface-vis", constants.backfaceVisibilityValues, { property: "backface-visibility" }),
-  [/^backface-vis:(.+)$/, ([, s]) => ({ "backface-visibility": h.bracket.cssvar.global(s) }), { autocomplete: "backface-vis:[]" }],
 
   // perspective / perspective-origin
   ...makeStaticRules("perspective", ["none"]),
-  [/^perspective:(.+)$/, ([, s]) => ({ perspective: h.bracket.cssvar.global.px.numberWithUnit(s) }), { autocomplete: "perspective:<num>" }],
   ...makeStaticRules("perspective-origin", constants.transformOriginValues, { valueMap: placementMap }),
-  [/^perspective-origin:(.+)$/, ([, s]) => ({ "perspective-origin": h.bracket.cssvar.global(s) })],
 
   // transform-origin (full name only — no `origin:` abbrev)
   ...makeStaticRules("transform-origin", constants.transformOriginValues, { valueMap: placementMap }),
+
+  // transform-box / transform-style / transform shorthand
+  ...makeStaticRules("transform-box", constants.transformBoxValues, { valueMap: { border: "border-box", content: "content-box", fill: "fill-box", stroke: "stroke-box", view: "view-box" } }),
+  ...makeStaticRules("transform-style", constants.transformStyleValues, { valueMap: { "3d": "preserve-3d" } }),
+  ...makeStaticRules("transform", ["none"]),
+  // zoom: number/percent/normal/reset.
+  ["zoom:normal", { zoom: "normal" }],
+  ["zoom:reset", { zoom: "reset" }],
+  [/^backface-vis:(.+)$/, ([, s]) => ({ "backface-visibility": h.bracket.cssvar.global(s) }), { autocomplete: "backface-vis:[]" }],
+  [/^perspective:(.+)$/, ([, s]) => ({ perspective: h.bracket.cssvar.global.px.numberWithUnit(s) }), { autocomplete: "perspective:<num>" }],
+  [/^perspective-origin:(.+)$/, ([, s]) => ({ "perspective-origin": h.bracket.cssvar.global(s) })],
   [/^transform-origin:(.+)$/, ([, s]) => ({ "transform-origin": h.bracket.cssvar.global(s) }), { autocomplete: "transform-origin:[]" }],
 
   // translate (individual property) — composed from per-axis vars so axes stack.
@@ -193,14 +201,6 @@ export const transforms: Rule<Theme>[] = [
     }) as never,
     { autocomplete: ["skew:<degree>", "skew-(x|y):<degree>"] },
   ],
-
-  // transform-box / transform-style / transform shorthand
-  ...makeStaticRules("transform-box", constants.transformBoxValues, { valueMap: { border: "border-box", content: "content-box", fill: "fill-box", stroke: "stroke-box", view: "view-box" } }),
-  ...makeStaticRules("transform-style", constants.transformStyleValues, { valueMap: { "3d": "preserve-3d" } }),
-  ...makeStaticRules("transform", ["none"]),
   [/^transform:(.+)$/, ([, s]) => ({ transform: h.bracket.cssvar.global(s) }), { autocomplete: "transform:[]" }],
-  // zoom: number/percent/normal/reset.
-  ["zoom:normal", { zoom: "normal" }],
-  ["zoom:reset", { zoom: "reset" }],
   [/^zoom:(.+)$/, ([, v]) => ({ zoom: h.bracket.cssvar.global.percent(v) }), { autocomplete: "zoom:<percent>" }],
 ];

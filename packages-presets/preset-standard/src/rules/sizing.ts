@@ -53,8 +53,8 @@ function sizeProp(minmax: string, axis: "w" | "h"): string {
 
 export const sizing: Rule<Theme>[] = [
   ...makeStaticRules("min-intrinsic-sizing", constants.minIntrinsicSizingValues),
-  [/^min-intrinsic-sizing:(.+)$/, ([, v]) => ({ "min-intrinsic-sizing": h.bracket.cssvar.global(v) }), { autocomplete: ["min-intrinsic-sizing:legacy", "min-intrinsic-sizing:zero-if-scroll", "min-intrinsic-sizing:[]"] }],
   ...makeStaticRules("interpolate-size", constants.interpolateSizeValues),
+  [/^min-intrinsic-sizing:(.+)$/, ([, v]) => ({ "min-intrinsic-sizing": h.bracket.cssvar.global(v) }), { autocomplete: ["min-intrinsic-sizing:legacy", "min-intrinsic-sizing:zero-if-scroll", "min-intrinsic-sizing:[]"] }],
   [/^interpolate-size:(.+)$/, ([, v]) => ({ "interpolate-size": h.bracket.cssvar.global(v) }), { autocomplete: ["interpolate-size:numeric-only", "interpolate-size:allow-keywords"] }],
 
   // w: / h: / min-w: / max-w: / min-h: / max-h:

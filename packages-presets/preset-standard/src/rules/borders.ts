@@ -111,6 +111,16 @@ export const borders: Rule<Theme>[] = [
   // bare `border` → 1px all sides; `border-t`/`border-x` etc → directional 1px. Each emits width + the
   // default-style var so it's visible without a separate style utility. (No `b` abbrev.)
   ...["", ...BORDER_DIRS].map((d) => [`border${d ? `-${d}` : ""}`, [Object.fromEntries(borderWidthStyleVar(d, "1px")), BORDER_STYLE_PROP] as never] as Rule<Theme>),
+  // `border-repeat:` (v00.03) — short prefix aligning with bg-repeat/mask-repeat; property stays border-image-repeat.
+  ...makeStaticRules("border-repeat", constants.borderImageRepeatValues, { property: "border-image-repeat" }),
+
+  // ── gradient borders (composable engine; → border-image-source + slice:1) ─────
+  // Pair with a width: `border` / `border-<n>`. Geometry classes emit the image;
+  // `border-from:` / `-via:` / `-to:` set the color stops (each its own component var).
+  //   linear: border-linear · border-linear:45 · border-linear-to:right
+  //   radial: border-radial:circle · border-radial:closest-side · border-radial-at:center
+  //   conic:  border-conic:90 · border-conic-at:center      interpolation: border-linear:oklch
+  ...(["linear", "radial", "conic"] as const).map((type) => [`border-${type}`, borderGradientImage(type)] as Rule<Theme>),
   // `border-width:`/`border-t-width:` etc — spacing / px / arbitrary / $var / global; also emit the default-style var.
   [
     new RegExp(`^border(?:-(${dirPattern}))?-width:(.+)$`),
@@ -245,18 +255,8 @@ export const borders: Rule<Theme>[] = [
   [/^border-image-slice:(.+)$/, ([, s]) => ({ "border-image-slice": h.bracket.cssvar.global.number(s) }), { autocomplete: "border-image-slice:<num>" }],
   [/^border-image-width:(.+)$/, ([, s]) => ({ "border-image-width": h.bracket.cssvar.global.number(s) }), { autocomplete: "border-image-width:<num>" }],
   [/^border-image-outset:(.+)$/, ([, s]) => ({ "border-image-outset": h.bracket.cssvar.global.number(s) }), { autocomplete: "border-image-outset:<num>" }],
-  // `border-repeat:` (v00.03) — short prefix aligning with bg-repeat/mask-repeat; property stays border-image-repeat.
-  ...makeStaticRules("border-repeat", constants.borderImageRepeatValues, { property: "border-image-repeat" }),
   [/^border-repeat:(.+)$/, ([, s]) => ({ "border-image-repeat": h.bracket.cssvar.global(s) }), { autocomplete: "border-repeat:[]" }],
   [/^border-image:(.+)$/, ([, s]) => ({ "border-image": h.bracket.cssvar.global(s) }), { autocomplete: "border-image:[]" }],
-
-  // ── gradient borders (composable engine; → border-image-source + slice:1) ─────
-  // Pair with a width: `border` / `border-<n>`. Geometry classes emit the image;
-  // `border-from:` / `-via:` / `-to:` set the color stops (each its own component var).
-  //   linear: border-linear · border-linear:45 · border-linear-to:right
-  //   radial: border-radial:circle · border-radial:closest-side · border-radial-at:center
-  //   conic:  border-conic:90 · border-conic-at:center      interpolation: border-linear:oklch
-  ...(["linear", "radial", "conic"] as const).map((type) => [`border-${type}`, borderGradientImage(type)] as Rule<Theme>),
   [
     /^border-linear-to:([^/]+)(?:\/(.+))?$/,
     (([, side, mod]: string[]) => {

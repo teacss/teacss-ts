@@ -19,7 +19,6 @@ function imageResolutionValue(value: string) {
 }
 
 export const graphics: Rule<Theme>[] = [
-  [/^aspect-ratio:(.+)$/, ([, v]) => ({ "aspect-ratio": h.square.video.cssvar.bracket(v) ?? v }), { autocomplete: ["aspect-ratio:square", "aspect-ratio:video", "aspect-ratio:<num>/<num>"] }],
   ...makeStaticRules("object-fit", constants.objectFitValues),
   ...makeStaticRules("object-position", constants.objectPositionValues, { valueMap: { "top-left": "top left", "top-right": "top right", "bottom-left": "bottom left", "bottom-right": "bottom right" } }),
   ...makeStaticRules("will-change", constants.willChangeValues, { valueMap: { scroll: "scroll-position" } }),
@@ -30,6 +29,7 @@ export const graphics: Rule<Theme>[] = [
   // image-resolution: single keywords/resolutions direct; combinations like `from-image 300dpi` use arbitrary brackets.
   ...makeStaticRules("image-resolution", constants.imageResolutionValues),
   ...makeStaticRules("dynamic-range-limit", constants.dynamicRangeLimitValues),
+  [/^aspect-ratio:(.+)$/, ([, v]) => ({ "aspect-ratio": h.square.video.cssvar.bracket(v) ?? v }), { autocomplete: ["aspect-ratio:square", "aspect-ratio:video", "aspect-ratio:<num>/<num>"] }],
 
   // Dynamic arbitrary-value / css-var fallbacks (static enums above win first).
   // will-change values are <custom-ident> (property names) — pass bare idents through (e.g. opacity, scroll-position).
