@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { BoxSizingDemo, ClearDemo, DisplayDemo, FloatDemo, InsetDemo, OverlayDemo, PositionDemo, VisibilityDemo, ZIndexDemo } from "../_shared/PositioningContextDemos";
+import { BoxSizingDemo, ClearDemo, DisplayDemo, FloatDemo, OverlayDemo, PositionDemo, VisibilityDemo, ZIndexDemo } from "../_shared/PositioningContextDemos";
 import { standardStory } from "../_vocab/standardStory";
 
 const meta = {
@@ -15,6 +15,5 @@ export const Position: Story = standardStory("layouts", "position", PositionDemo
 export const BoxSizing: Story = standardStory("layouts", "box-sizing", BoxSizingDemo);
 export const Float: Story = standardStory("layouts", "float", FloatDemo);
 export const Clear: Story = standardStory("layouts", "clear", ClearDemo);
-export const Inset: Story = standardStory("layouts", "inset", InsetDemo);
 export const ZIndex: Story = standardStory("layouts", "z-index", ZIndexDemo);
 export const Overlay: Story = standardStory("layouts", "overlay", OverlayDemo);

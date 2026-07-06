@@ -11,7 +11,7 @@ function overlapProbe(prefix: string): string {
   if (new RegExp(`^(p|m)${spacingDirections}$`).test(prefix)) return `${prefix}:1`;
   if (new RegExp(`^scroll-[mp]${directions}$`).test(prefix)) return `${prefix}:1`;
   if (/^(?:min-|max-)?(?:w|h|x-size|y-size)$/.test(prefix)) return `${prefix}:1`;
-  if (/^(?:inset|inset-x|inset-y|inset-block|inset-block-start|inset-block-end|inset-inline|top|right|bottom|left|start|end)$/.test(prefix)) return `${prefix}:1`;
+  if (/^(?:inset|inset-x|inset-y|inset-x-start|inset-x-end|inset-y-start|inset-y-end|top|right|bottom|left)$/.test(prefix)) return `${prefix}:1`;
   if (/^(?:gap|gap-x|gap-y)$/.test(prefix)) return `${prefix}:1`;
   if (/^(?:place|align|justify)-(?:content|items|self)$/.test(prefix)) return `${prefix}:center`;
 
@@ -361,6 +361,18 @@ describe("standard conflict table", () => {
     expect(conflicts.overlaps["mx-end"]).toEqual(["margin-right"]);
     expect(conflicts.overlaps["my-start"]).toEqual(["margin-top"]);
     expect(conflicts.overlaps["my-end"]).toEqual(["margin-bottom"]);
+    expect(conflicts.overlaps["inset-x"]).toEqual(["inset-left", "inset-right"]);
+    expect(conflicts.overlaps["inset-y"]).toEqual(["inset-top", "inset-bottom"]);
+    expect(conflicts.overlaps["inset-x-start"]).toEqual(["inset-left"]);
+    expect(conflicts.overlaps["inset-x-end"]).toEqual(["inset-right"]);
+    expect(conflicts.overlaps["inset-y-start"]).toEqual(["inset-top"]);
+    expect(conflicts.overlaps["inset-y-end"]).toEqual(["inset-bottom"]);
+    expect(conflicts.overlaps.start).toBeUndefined();
+    expect(conflicts.overlaps.end).toBeUndefined();
+    expect(conflicts.overlaps["inset-inline"]).toBeUndefined();
+    expect(conflicts.overlaps["inset-block"]).toBeUndefined();
+    expect(conflicts.overlaps["inset-block-start"]).toBeUndefined();
+    expect(conflicts.overlaps["inset-block-end"]).toBeUndefined();
     expect(conflicts.overlaps["scroll-mis"]).toEqual(["scroll-margin-left"]);
     expect(conflicts.overlaps["scroll-mie"]).toEqual(["scroll-margin-right"]);
     expect(conflicts.overlaps["scroll-pis"]).toEqual(["scroll-padding-left"]);

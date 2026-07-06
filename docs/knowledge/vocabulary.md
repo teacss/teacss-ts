@@ -4,7 +4,7 @@
 
 - 语法以 v00 为准:冒号 `property:value`、统一 `@cond` 条件轴、值后 `!` important。
 - 本文件列每页的代表性生成示例;完整逐值表以 Storybook `standard/<group>` 页面和 `stories/_vocab/tables.generated.json` 为准。
-- 所有 utility 仍支持条件和 important 管线;分组迁移不改变 public class token、输出 CSS 或 merge 语义。
+- 所有 utility 仍支持条件和 important 管线;若 spec 批准 token 迁移或重命名,以对应 spec 的 public contract 为准。
 - 颜色值共用调色板 / 原始 CSS color / `$var` / `$var|fallback` / `/NN` 透明度语法,由各颜色属性自己的前缀承载。
 - `bases/reset` 承载 cascade-wide `all:*`;不再有独立 `all` group/page。
 
@@ -100,6 +100,22 @@ Group order:
 | `m:5x` | `margin:var(--spacing-5x);` |
 | `m:6x` | `margin:var(--spacing-6x);` |
 | … | Storybook 展示剩余 104 条生成示例 |
+
+### inset
+
+| 名称 | 结果 |
+|---|---|
+| `inset:4x` | `inset:var(--spacing-4x);` |
+| `inset-x:4x` | `inset-inline:var(--spacing-4x);` |
+| `inset-y:full` | `inset-block:100%;` |
+| `inset-x-start:2x` | `inset-inline-start:var(--spacing-2x);` |
+| `inset-x-end:2x` | `inset-inline-end:var(--spacing-2x);` |
+| `inset-y-start:-1x` | `inset-block-start:calc(var(--spacing-1x) * -1);` |
+| `inset-y-end:auto` | `inset-block-end:auto;` |
+| `top:4x` | `top:var(--spacing-4x);` |
+| `right:-2x` | `right:calc(var(--spacing-2x) * -1);` |
+| `left:0` | `left:0;` |
+| … | Storybook 展示剩余 221 条生成示例 |
 
 ### space
 
@@ -273,18 +289,6 @@ Group order:
 | `clear:end` | `clear:inline-end;` |
 | `clear:inline-start` | `clear:inline-start;` |
 | … | Storybook 展示剩余 7 条生成示例 |
-
-### inset
-
-| 名称 | 结果 |
-|---|---|
-| `inset:auto` | `inset:auto;` |
-| `inset:full` | `inset:100%;` |
-| `inset:0` | `inset:0;` |
-| `inset:1x` | `inset:var(--spacing-1x);` |
-| `inset:2x` | `inset:var(--spacing-2x);` |
-| `inset:3x` | `inset:var(--spacing-3x);` |
-| … | Storybook 展示剩余 267 条生成示例 |
 
 ### z-index
 

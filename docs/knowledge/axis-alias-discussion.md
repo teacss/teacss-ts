@@ -34,9 +34,10 @@ TeaCSS 不把 `x = inline`、`y = block` 定义成全局规则。
 | sizing | 只在 logical size 名称里用 `x/y`;physical `w/h` 不变;移除 paired size shorthand | 已固化到 spec |
 | border line / paint / width / style / color | 可使用 `border-x`、`border-y`、`border-x-start`、`border-y-end` 等家族局部 axis/edge 词汇 | 工作方案 |
 | radius | 不再归入 `border-*`;改为 `radius-*`;旧 `rounded-*` 和 direct `border-*-radius:` 不保留兼容写法 | 已确认未来方向,待独立 spec |
+| inset | 参考 spacing:`x` 表示 logical inline pair,`y` 表示 logical block pair;`x-start` 等表示 logical edge | 已进入 draft spec |
 | transform | 继续表示 CSS transform 的 Cartesian/physical `x/y/z` | 不变 |
 | touch-action / resize | 继续遵循 CSS 自身的 horizontal/vertical 或属性值语义 | 不变 |
-| scroll / overflow / inset / gradient / 其他边角相关家族 | 逐个讨论,不从 spacing、sizing 或 border 自动外推 | 待讨论 |
+| scroll / overflow / gradient / 其他边角相关家族 | 逐个讨论,不从 spacing、sizing、border 或 inset 自动外推 | 待讨论 |
 
 实现层面上,这些都是 `presetStandard` 的词汇设计,不是 core parser 语法变化。
 
@@ -52,6 +53,49 @@ Spacing 和 sizing 的执行合同已迁移到 [`v00.01-spacing-sizing-axis-alia
 - Physical size 保持 `w:`、`h:`、`min-w:`、`max-w:`、`min-h:`、`max-h:`。
 - `square:`、`min-square:`、`max-square:` 移除,不提供替代 shorthand;需要同时设置两轴时使用成对的 physical size token。
 - `min-intrinsic-sizing:` 和 `interpolate-size:` 不变。
+
+## 已实施: Inset
+
+执行合同见 [`v00.03-inset-spacing-axis-migration.md`](../specs/v00.03-inset-spacing-axis-migration.md)。本节保留讨论摘要和设计理由。
+
+Inset 曾经同时包含 physical pair shorthand、physical edges、bare logical inline edges,以及 W3C logical longhand tokens:
+
+- `inset-x:` 输出 `left` + `right`;`inset-y:` 输出 `top` + `bottom`。
+- `top:`、`right:`、`bottom:`、`left:` 输出 physical edge。
+- `start:`、`end:` 输出 `inset-inline-start` / `inset-inline-end`。
+- `inset-inline:`、`inset-block:`、`inset-block-start:`、`inset-block-end:` 直接输出对应 W3C logical property。
+
+参考 padding 的做法简化后,inset 采用同构的 family-local axis-edge 模型:
+
+| CSS 输出属性 | canonical | 旧实现 |
+| --- | --- | --- |
+| `inset` | `inset:` | `inset:` |
+| `inset-inline` | `inset-x:` | `inset-inline:` |
+| `inset-block` | `inset-y:` | `inset-block:` |
+| `inset-inline-start` | `inset-x-start:` | `start:` |
+| `inset-inline-end` | `inset-x-end:` | `end:` |
+| `inset-block-start` | `inset-y-start:` | `inset-block-start:` |
+| `inset-block-end` | `inset-y-end:` | `inset-block-end:` |
+| physical edges | `top:` / `right:` / `bottom:` / `left:` | 同左 |
+
+这个方向的好处是:
+
+- 和 spacing 的 `px:` / `py:` / `px-start:` / `py-end:` 形成同一心智模型。
+- 避免同时教 `start:`、`end:`、`inset-inline:`、`inset-block-start:` 这几套不同长度和不同词序的写法。
+- 保留 physical single-edge tokens,因为 `top:` / `right:` / `bottom:` / `left:` 已经足够清晰。
+- 避免新增或保留 physical pair shorthand;需要 physical pair 时显式组合 `left:` + `right:` 或 `top:` + `bottom:`。
+
+需要特别注意:`inset-x:` / `inset-y:` 在旧实现里是 physical pair,实施后变为 logical pair。这是公开语义变化,已通过独立 spec 同步 rule、conflict metadata、Storybook、generated vocabulary、`docs/knowledge/vocabulary.md`、Tailwind 对照和 agent-facing skill。
+
+### Inset 候选移除项
+
+| 现有或候选 token | 处理方向 |
+| --- | --- |
+| `start:` / `end:` | 已移除,用 `inset-x-start:` / `inset-x-end:` |
+| `inset-inline:` / `inset-block:` | 已移除,用 `inset-x:` / `inset-y:` |
+| `inset-block-start:` / `inset-block-end:` | 已移除,用 `inset-y-start:` / `inset-y-end:` |
+| `inset-inline-start:` / `inset-inline-end:` | 不新增为 canonical,用 `inset-x-start:` / `inset-x-end:` |
+| physical pair shorthand with `x/y` | 不保留为 canonical;显式使用 physical edges |
 
 ## 工作方案: Border Line
 
@@ -121,7 +165,8 @@ Logical side radius 需要显式 edge,即 `radius-x-start:`、`radius-x-end:`、
 
 - Border line 是否直接进入独立 spec,以及是否和 radius 分开实现。
 - `radius-t:` 等 side radius 如何承载 W3C side-radius shorthand:普通单值是否直接输出 side shorthand,还是继续输出 corner longhands;多值/slash syntax 必须能表达。
-- Scroll、overflow、inset、gradient、position 等其他家族是否也需要家族级 axis vocabulary;不能从 spacing、sizing 或 border 自动外推。
+- Inset draft spec 是否接受:尤其是 `inset-x:` / `inset-y:` 从 current physical pair 改为 logical pair 的语义迁移。
+- Scroll、overflow、gradient、position 等其他家族是否也需要家族级 axis vocabulary;不能从 spacing、sizing、border 或 inset 自动外推。
 - 一旦进入实现阶段,需要同步 rule matcher、normalization、Storybook sidebar/docs、vocabulary 文档、agent skill 文档和相关测试。
 
 ## 设计守则

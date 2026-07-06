@@ -64,61 +64,6 @@ describe("z-index", () => {
   assertRule("z:inherit", ".z\\:inherit{z-index:inherit;}");
 });
 
-describe("inset edges", () => {
-  assertRule("top:4", ".top\\:4{top:calc(var(--spacing) * 4);}");
-  assertRule("right:0", ".right\\:0{right:0;}");
-  assertRule("bottom:1x", ".bottom\\:1x{bottom:var(--spacing-1x);}");
-  assertRule("left:-4", ".left\\:-4{left:calc(var(--spacing) * -4);}");
-  assertRule("inset:4", ".inset\\:4{inset:calc(var(--spacing) * 4);}");
-  assertRule("inset-x:2", ".inset-x\\:2{left:calc(var(--spacing) * 2);right:calc(var(--spacing) * 2);}");
-  assertRule("inset-y:auto", ".inset-y\\:auto{top:auto;bottom:auto;}");
-  assertRule("start:4", ".start\\:4{inset-inline-start:calc(var(--spacing) * 4);}");
-  assertRule("end:4", ".end\\:4{inset-inline-end:calc(var(--spacing) * 4);}");
-
-  assertRule("top:full", ".top\\:full{top:100%;}");
-  assertRule("top:1/2", ".top\\:1\\/2{top:50%;}");
-  assertRule("inset:full", ".inset\\:full{inset:100%;}");
-
-  assertRule("top:[10px]", ".top\\:\\[10px\\]{top:10px;}");
-  assertRule("top:$x", ".top\\:\\$x{top:var(--x);}");
-  assertRule("top:inherit", ".top\\:inherit{top:inherit;}");
-  assertRule("top:foo", "");
-
-  assertMerge(["inset:4", "inset-x:8"], "inset:4 inset-x:8");
-  assertMerge(["inset-x:8", "inset:4"], "inset:4");
-  assertMerge(["inset:4", "top:8"], "inset:4 top:8");
-  assertMerge(["top:8", "inset:4"], "inset:4");
-  assertMerge(["inset:4", "start:8"], "inset:4 start:8");
-  assertMerge(["start:8", "inset:4"], "inset:4");
-  assertMerge(["inset-x:4", "left:8"], "inset-x:4 left:8");
-  assertMerge(["left:8", "inset-x:4"], "inset-x:4");
-  assertMerge(["inset-y:4", "top:8"], "inset-y:4 top:8");
-  assertMerge(["top:8", "inset-y:4"], "inset-y:4");
-  assertMerge(["inset:4", "inset:8"], "inset:8");
-  assertMerge(["inset:4!", "top:8"], "inset:4!");
-  assertMerge(["top:8", "inset:4!"], "inset:4!");
-  assertMerge(["inset:4@hover", "top:8"], "inset:4@hover top:8");
-  assertMerge(["top:8@hover", "inset:4@hover"], "inset:4@hover");
-});
-
-describe("W3C logical inset longhands", () => {
-  assertRule("inset-block:4", ".inset-block\\:4{inset-block:calc(var(--spacing) * 4);}");
-  assertRule("inset-block-start:auto", ".inset-block-start\\:auto{inset-block-start:auto;}");
-  assertRule("inset-block-end:full", ".inset-block-end\\:full{inset-block-end:100%;}");
-  assertRule("inset-inline:1/2", ".inset-inline\\:1\\/2{inset-inline:50%;}");
-  assertRule("inset-inline:[2ch]", ".inset-inline\\:\\[2ch\\]{inset-inline:2ch;}");
-  assertRule("inset-block:$gap", ".inset-block\\:\\$gap{inset-block:var(--gap);}");
-  assertRule("inset-inline:inherit", ".inset-inline\\:inherit{inset-inline:inherit;}");
-  assertRule("inset-block:foo", "");
-
-  assertMerge(["inset:4", "inset-block:8"], "inset:4 inset-block:8");
-  assertMerge(["inset-block:8", "inset:4"], "inset:4");
-  assertMerge(["inset-block:4", "inset-block-start:8"], "inset-block:4 inset-block-start:8");
-  assertMerge(["inset-block-start:8", "inset-block:4"], "inset-block:4");
-  assertMerge(["inset-inline:4", "start:8"], "inset-inline:4 start:8");
-  assertMerge(["start:8", "inset-inline:4"], "inset-inline:4");
-});
-
 describe("anchor positioning (anchor-name / position-anchor / position-area)", () => {
   assertRule("anchor-name:none", ".anchor-name\\:none{anchor-name:none;}");
   assertRule("anchor-name:--btn", ".anchor-name\\:--btn{anchor-name:--btn;}");

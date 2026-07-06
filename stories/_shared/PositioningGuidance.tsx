@@ -3,7 +3,7 @@ import tables from "../_vocab/tables.generated.json";
 import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable } from "./generatedGuidance";
 import { StandardGeneratedDemo, type StandardGeneratedExampleGroup } from "./StandardGeneratedSections";
 
-const positioningTable = { ...tables.layouts, ...tables.anchors } as GeneratedVocabTable;
+const positioningTable = { ...tables.layouts, ...tables.anchors, ...tables.spacing } as GeneratedVocabTable;
 
 function displayGuidance(value: string, className: string) {
   const prefix = className.includes(":") ? "" : "Bare shorthand: ";
@@ -49,22 +49,18 @@ function insetGuidance(value: string, className: string) {
     prefix === "inset"
       ? "all four inset edges"
       : prefix === "inset-x"
-        ? "physical left and right"
+        ? "logical inline start and inline end"
         : prefix === "inset-y"
-          ? "physical top and bottom"
-          : prefix === "inset-block"
-            ? "logical block start and block end"
-            : prefix === "inset-block-start"
-              ? "logical block start"
-              : prefix === "inset-block-end"
-                ? "logical block end"
-                : prefix === "inset-inline"
-                  ? "logical inline start and inline end"
-                  : prefix === "start"
-                    ? "logical inline start"
-                    : prefix === "end"
-                      ? "logical inline end"
-                      : `the physical ${prefix} edge`;
+          ? "logical block start and block end"
+          : prefix === "inset-x-start"
+            ? "logical inline start"
+            : prefix === "inset-x-end"
+              ? "logical inline end"
+              : prefix === "inset-y-start"
+                ? "logical block start"
+                : prefix === "inset-y-end"
+                  ? "logical block end"
+                  : `the physical ${prefix} edge`;
 
   if (value === "auto") return `Leaves ${target} as auto, so normal positioning rules decide that edge.`;
   if (value === "full") return `Offsets ${target} by 100%, often moving the positioned box completely across that side.`;

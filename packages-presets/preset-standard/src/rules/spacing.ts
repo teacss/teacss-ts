@@ -1,5 +1,5 @@
-import type { Rule, RuleContext } from "@teacss/core";
-import { defineProperty, directionMap, directionSize, h, notLastChildSelector, numberResolver, resolveThemeVariable } from "../helpers";
+import type { CSSEntries, Rule, RuleContext } from "@teacss/core";
+import { defineProperty, directionMap, directionSize, h, insetEdgeMap, notLastChildSelector, numberResolver, resolveSpacingValue, resolveThemeVariable } from "../helpers";
 import type { Theme } from "../types";
 
 const directionPattern = "(?:x-start|x-end|y-start|y-end|x|y|r|l|t|b)?";
@@ -46,9 +46,33 @@ function createSpacingRule(prefix: "p" | "m", property: "padding" | "margin", au
   return [new RegExp(`^${prefix}(${directionPattern}):(.+)$`), directionSize(property), { autocomplete }];
 }
 
+// Inset values mirror the spacing scale for integers/named keys, but fractions
+// and `full` resolve to containing-block percentages (`top:1/2` -> 50%).
+function resolveInsetValue(size: string, theme: Theme): string | number | undefined {
+  if (size === "full" || /^-?\d+\/\d+$/.test(size)) {
+    const pct = h.fraction(size);
+    if (pct != null) return pct;
+  }
+  return resolveSpacingValue(size, theme);
+}
+
+function edgeRule(token: string, properties: string[]): Rule<Theme> {
+  return [
+    new RegExp(`^${token}:(.+)$`),
+    (([, size]: string[], { theme }: RuleContext<Theme>): CSSEntries | undefined => {
+      const v = resolveInsetValue(size, theme);
+      if (v == null) return;
+      return properties.map((p) => [p, v]);
+    }) as never,
+    { autocomplete: [`${token}:<multiplier>`, `${token}:<num>`, `${token}:auto`, `${token}:full`] },
+  ];
+}
+
 export const spacing: Rule<Theme>[] = [
   createSpacingRule("p", "padding", ["p:<multiplier>", "p(x|y|t|r|b|l|x-start|x-end|y-start|y-end):<multiplier>", "p:0", "p(x|y|t|r|b|l|x-start|x-end|y-start|y-end):0", "p:<num>", "p(x|y|t|r|b|l|x-start|x-end|y-start|y-end):<num>"]),
   createSpacingRule("m", "margin", ["m:<multiplier>", "m(x|y|t|r|b|l|x-start|x-end|y-start|y-end):<multiplier>", "m:auto", "m(x|y|t|r|b|l|x-start|x-end|y-start|y-end):auto", "m:0", "m(x|y|t|r|b|l|x-start|x-end|y-start|y-end):0", "m:<num>", "m(x|y|t|r|b|l|x-start|x-end|y-start|y-end):<num>"]),
+
+  ...Object.entries(insetEdgeMap).map(([token, props]) => edgeRule(token, props)),
 
   [/^space-([xy]):(.+)$/, handlerSpace, { autocomplete: ["space-(x|y):$spacing", "space-(x|y):reverse"] }],
 ];

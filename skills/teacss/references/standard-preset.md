@@ -26,9 +26,9 @@ context-dependent guessing.
 | Family | Examples |
 | --- | --- |
 | variable | `$gap:1rem`, `$brand:#0f766e`, `$x:$y|1rem` |
-| spacing | `p:4`, `px:4`, `px-start:1x`, `m:auto`, `m:-4`, `space-x:4` |
+| spacing | `p:4`, `px:4`, `px-start:1x`, `m:auto`, `m:-4`, `inset-x:4`, `inset-x-start:1x`, `top:4`, `space-x:4` |
 | sizing | `w:4`, `w:1/2`, `h:screen`, `x-size:full`, `min-y-size:4` |
-| layouts/anchors | `display:flex`, `hidden`, `box-sizing:border`, `float:left`, `z:10`, `top:4`, `anchor-name:--menu` |
+| layouts/anchors | `display:flex`, `hidden`, `box-sizing:border`, `float:left`, `z:10`, `anchor-name:--menu` |
 | flexbox/grids/gutters | `flex-row`, `flex:1`, `gap:4`, `grid-columns:3`, `grid-area:[a]` |
 | alignments | `justify-content:center`, `align-items:center`, `place-self:end` |
 | fonts/typography/decorations/contents | `text:sm`, `font-weight:bold`, `text-color:red-800`, `underline`, `content:[attr(data-label)]` |
@@ -60,12 +60,19 @@ Spacing and many size rules consume the spacing scale:
 ```txt
 p:4 px:4 py:2 pt:1 pb:1
 m:4 mx:auto mt:-2 mx-start:4
+inset:4 inset-x:4 inset-y:2 inset-x-start:1x top:4
 w:4 w:1/2 w:full h:screen x-size:full
 ```
 
 Named spacing keys such as `1x` through `9x` and container keys such as `1c`
 through `9c` are common preset vocabulary, but support is rule-specific. When in
 doubt, prefer the explicit examples documented for that utility family.
+
+Inside the inset spacing family, `x` means logical inline and `y` means logical
+block: `inset-x:4` emits `inset-inline`, `inset-y:4` emits `inset-block`,
+`inset-x-start:4` emits `inset-inline-start`, and `inset-y-end:4` emits
+`inset-block-end`. Physical pairs should be written explicitly, such as
+`left:4 right:4`.
 
 ## Bare Keywords
 

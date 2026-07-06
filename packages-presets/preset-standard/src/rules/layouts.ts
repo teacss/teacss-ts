@@ -1,42 +1,16 @@
-import type { CSSEntries, Rule, RuleContext } from "@teacss/core";
+import type { Rule } from "@teacss/core";
 import * as constants from "../constants";
-import { h, insetEdgeMap, makeStaticRules, resolveSpacingValue } from "../helpers";
+import { h, makeStaticRules } from "../helpers";
 import type { Theme } from "../types";
 
 /**
  * Display + positioned-layout utilities (merged group):
  *   - display: `display`, `box-sizing`, `box-decoration-break`, `visibility`.
- *   - positioned layout: `position` (+ bare `static`/`relative`/…), the inset edge
- *     rules (top/right/bottom/left/inset[-x/-y]/start/end), `z-index`, `float`,
- *     `clear`, and CSS anchor positioning (`anchor-name`, `position-anchor`, `position-area`).
- *
- * Edge rules walk the spacing scale via the shared `resolveSpacingValue` (so
- * `top:4` mirrors `m:4`).
+ *   - positioned layout: `position` (+ bare `static`/`relative`/…), `z-index`,
+ *     `float`, `clear`, and CSS anchor positioning (`anchor-name`,
+ *     `position-anchor`, `position-area`). Positioned inset offset tokens live
+ *     in the spacing family.
  */
-
-// Inset values mirror the spacing scale for integers/named keys, but — per
-// positioned-layout convention — fractions and `full` resolve to a percentage of
-// the containing block (`top:1/2` → 50%, `inset:full` → 100%), not a spacing
-// multiplier. Everything else delegates to the shared spacing resolver.
-function resolveInsetValue(size: string, theme: Theme): string | number | undefined {
-  if (size === "full" || /^-?\d+\/\d+$/.test(size)) {
-    const pct = h.fraction(size);
-    if (pct != null) return pct;
-  }
-  return resolveSpacingValue(size, theme);
-}
-
-function edgeRule(token: string, properties: string[]): Rule<Theme> {
-  return [
-    new RegExp(`^${token}:(.+)$`),
-    (([, size]: string[], { theme }: RuleContext<Theme>): CSSEntries | undefined => {
-      const v = resolveInsetValue(size, theme);
-      if (v == null) return;
-      return properties.map((p) => [p, v]);
-    }) as never,
-    { autocomplete: [`${token}:<multiplier>`, `${token}:<num>`, `${token}:auto`, `${token}:full`] },
-  ];
-}
 
 export const layouts: Rule<Theme>[] = [
   // ── display (CSS Display module): display, box-sizing, visibility ──
@@ -64,9 +38,6 @@ export const layouts: Rule<Theme>[] = [
   // bare `static` / `fixed` / `absolute` / `relative` / `sticky` also set position directly.
   ...(["static", "fixed", "absolute", "relative", "sticky"] as const).map((v): Rule<Theme> => [v, { position: v }]),
   [/^display:(.+)$/, ([, v]) => ({ display: h.bracket.cssvar.global(v) }), { autocomplete: ["display:[]"] }],
-
-  // inset edge rules (spacing scale, mirrors m:/p:)
-  ...Object.entries(insetEdgeMap).map(([token, props]) => edgeRule(token, props)),
 
   [/^z:(.+)$/, ([, v]) => ({ "z-index": h.bracket.cssvar.global.number(v) }), { autocomplete: ["z:<num>"] }],
   [/^overlay:(.+)$/, ([, v]) => ({ overlay: h.bracket.cssvar.global(v) }), { autocomplete: ["overlay:auto", "overlay:none"] }],
