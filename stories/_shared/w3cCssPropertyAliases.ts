@@ -31,6 +31,7 @@ export const w3cCssPropertyAliases: Record<string, string | null> = {
   "font-smoothing": "font-smooth",
   grayscale: "filter",
   "grid-column-span": "grid-column",
+  "grid-areas": "grid-template-areas",
   "grid-columns": "grid-template-columns",
   "grid-row-span": "grid-row",
   "grid-rows": "grid-template-rows",

@@ -518,12 +518,12 @@ Group order:
 | `grid-area:[a]` | `grid-area:a;` |
 | `grid-area:auto` | `grid-area:auto;` |
 
-### grid-template-areas
+### grid-areas
 
 | 名称 | 结果 |
 |---|---|
-| `grid-template-areas:none` | `grid-template-areas:none;` |
-| `grid-template-areas:$layout` | `grid-template-areas:var(--layout);` |
+| `grid-areas:none` | `grid-template-areas:none;` |
+| `grid-areas:$layout` | `grid-template-areas:var(--layout);` |
 
 ### grid-column
 

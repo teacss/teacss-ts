@@ -3361,7 +3361,7 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "unsupported",
         "w3cStatus": "CRD",
         "syntax": [],
-        "note": "Not provided because `grid-template` is a shorthand in `css-grid-2` whose expansion would hide multiple independent choices behind one class. TeaCSS favors atomic declarations that keep cascade order and generated CSS predictable, especially for model-authored code. Use `grid-template-areas:`, `grid-columns:`, and `grid-rows:` when the individual pieces are needed."
+        "note": "Not provided because `grid-template` is a shorthand in `css-grid-2` whose expansion would hide multiple independent choices behind one class. TeaCSS favors atomic declarations that keep cascade order and generated CSS predictable, especially for model-authored code. Use `grid-areas:`, `grid-columns:`, and `grid-rows:` when the individual pieces are needed."
       },
       {
         "property": "grid-template-areas",
@@ -3369,9 +3369,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "CRD",
         "syntax": [
-          "grid-template-areas:"
+          "grid-areas:"
         ],
-        "note": "Supported because `grid-template-areas` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `grid-template-areas:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It changes box geometry or placement in a way authors routinely combine with other utilities, so a direct TeaCSS entry keeps cascade and layout intent readable. Its Candidate Recommendation status gives enough stability for default documentation while still leaving room for examples to clarify browser behavior."
+        "note": "Supported because `grid-template-areas` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `grid-areas:` so the named-area utility stays short and parallel with `grid-area:`, while the emitted declaration remains `grid-template-areas`. It changes box geometry or placement in a way authors routinely combine with other utilities, so a direct TeaCSS entry keeps cascade and layout intent readable. Its Candidate Recommendation status gives enough stability for default documentation while still leaving room for examples to clarify browser behavior."
       },
       {
         "property": "grid-template-columns",

@@ -105,7 +105,7 @@ function gridGuidance(property: string, value: string) {
 
   if (property === "grid-area") {
     if (value === "auto") return "Returns the item to normal auto-placement.";
-    if (value === "[a]") return "Places the item into a named grid-template-areas region called a.";
+    if (value === "[a]") return "Places the item into a named grid area called a.";
     return "Places the item using row-start / column-start / row-end / column-end line numbers.";
   }
 
@@ -129,7 +129,7 @@ function gridGuidance(property: string, value: string) {
     return `Targets grid line ${value}.`;
   }
 
-  if (property === "grid-template-areas") {
+  if (property === "grid-areas") {
     if (value === "none") return "Clears any named template so child grid-area names no longer map to regions.";
     return "Reads a quoted area template from the --layout CSS variable.";
   }
@@ -830,7 +830,7 @@ export function GridAreaDemo() {
   return (
     <GridCanvas
       property="grid-area"
-      intro="Places an item by row and column lines at once, or places it into a named grid-template-areas region."
+      intro="Places an item by row and column lines at once, or places it into a named grid area."
       note="Use grid-area on a grid item when a child needs a named area or all four line positions at once."
       cssKeywordValues={gridPlacementCssKeywordValues}
       globalKeywordPrefixes={[{ prefix: "grid-area", property: "grid-area" }]}
@@ -843,8 +843,8 @@ export function GridAreaDemo() {
           <span className={boxClassName}>c</span>
         </div>
       </DemoSection>
-      <DemoSection label="grid-area:[content]  inside grid-template-areas:$layout" note="Named areas are easier to read than line numbers for app shells: the parent names regions, and the child selects one.">
-        <div className={`grid grid-template-areas:$layout grid-columns:[72px_1fr] gap:2x ${frameClassName}`} style={namedAreaStyle}>
+      <DemoSection label="grid-area:[content]  inside grid-areas:$layout" note="Named areas are easier to read than line numbers for app shells: the parent names regions, and the child selects one.">
+        <div className={`grid grid-areas:$layout grid-columns:[72px_1fr] gap:2x ${frameClassName}`} style={namedAreaStyle}>
           <span className={`grid-area:[header] ${boxClassName}`}>header</span>
           <span className={`grid-area:[aside] ${boxClassName}`}>aside</span>
           <span className={`grid-area:[content] ${boxClassName}`}>content</span>
@@ -1087,7 +1087,7 @@ export function GridRowEndDemo() {
   );
 }
 
-export function GridTemplateAreasDemo() {
+export function GridAreasDemo() {
   // Named-area templates are quoted row strings, so a CSS variable keeps the
   // template readable while TeaCSS still owns the utility class.
   const layoutStyle = {
@@ -1096,21 +1096,21 @@ export function GridTemplateAreasDemo() {
 
   return (
     <GridCanvas
-      property="grid-template-areas"
+      property="grid-areas"
       intro="Names grid cells so items can be placed by `grid-area`. Put the quoted row template in a CSS variable, then place children with TeaCSS grid-area tokens."
-      note="Use grid-template-areas on the grid container when layout regions are easier to understand by name than by line number."
+      note="Use grid-areas on the grid container when layout regions are easier to understand by name than by line number; it emits CSS grid-template-areas."
       cssKeywordValues={["none"]}
-      globalKeywordPrefixes={[{ prefix: "grid-template-areas", property: "grid-template-areas" }]}
+      globalKeywordPrefixes={[{ prefix: "grid-areas", property: "grid-template-areas" }]}
     >
-      <DemoSection label='grid-template-areas:$layout  (--layout: "head head" "nav main")' note="The parent defines named regions, then each child chooses one region with grid-area:[name].">
-        <div className={`grid grid-template-areas:$layout grid-columns:[72px_1fr] gap:2x ${frameClassName}`} style={layoutStyle}>
+      <DemoSection label='grid-areas:$layout  (--layout: "head head" "nav main")' note="The parent defines named regions, then each child chooses one region with grid-area:[name].">
+        <div className={`grid grid-areas:$layout grid-columns:[72px_1fr] gap:2x ${frameClassName}`} style={layoutStyle}>
           <span className={`grid-area:[head] ${boxClassName}`}>head</span>
           <span className={`grid-area:[nav] ${boxClassName}`}>nav</span>
           <span className={`grid-area:[main] ${boxClassName}`}>main</span>
         </div>
       </DemoSection>
-      <DemoSection label="grid-template-areas:none" note="Clears any inherited named template.">
-        <div className={`grid-template-areas:none ${frameClassName} display:inline-block`}>no named areas</div>
+      <DemoSection label="grid-areas:none" note="Clears any inherited named template.">
+        <div className={`grid-areas:none ${frameClassName} display:inline-block`}>no named areas</div>
       </DemoSection>
     </GridCanvas>
   );

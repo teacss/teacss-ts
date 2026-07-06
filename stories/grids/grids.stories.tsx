@@ -3,6 +3,7 @@ import { standardStory } from "../_vocab/standardStory";
 import {
   FlowToleranceDemo,
   GridAreaDemo,
+  GridAreasDemo,
   GridAutoColumnsDemo,
   GridAutoFlowDemo,
   GridAutoRowsDemo,
@@ -16,7 +17,6 @@ import {
   GridRowSpanDemo,
   GridRowStartDemo,
   GridRowsDemo,
-  GridTemplateAreasDemo,
   ItemCrossDemo,
   ItemDirectionDemo,
   ItemPackDemo,
@@ -37,7 +37,7 @@ export const GridAutoFlow: Story = standardStory("grids", "grid-auto-flow", Grid
 export const GridAutoColumns: Story = standardStory("grids", "grid-auto-columns", GridAutoColumnsDemo);
 export const GridAutoRows: Story = standardStory("grids", "grid-auto-rows", GridAutoRowsDemo);
 export const GridArea: Story = standardStory("grids", "grid-area", GridAreaDemo);
-export const GridTemplateAreas: Story = standardStory("grids", "grid-template-areas", GridTemplateAreasDemo);
+export const GridAreas: Story = standardStory("grids", "grid-areas", GridAreasDemo);
 export const GridColumn: Story = standardStory("grids", "grid-column", GridColumnDemo);
 export const GridColumnSpan: Story = standardStory("grids", "grid-column-span", GridColumnSpanDemo);
 export const GridColumnStart: Story = standardStory("grids", "grid-column-start", GridColumnStartDemo);

@@ -4606,13 +4606,13 @@
         "css": "grid-area:auto;"
       }
     ],
-    "grid-template-areas": [
+    "grid-areas": [
       {
-        "class": "grid-template-areas:none",
+        "class": "grid-areas:none",
         "css": "grid-template-areas:none;"
       },
       {
-        "class": "grid-template-areas:$layout",
+        "class": "grid-areas:$layout",
         "css": "grid-template-areas:var(--layout);"
       }
     ],

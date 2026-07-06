@@ -160,7 +160,7 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "grid-auto-columns", prefixes: ["grid-auto-columns"], values: c.gridAutoRowsColumnsValues },
     { property: "grid-auto-rows", prefixes: ["grid-auto-rows"], values: c.gridAutoRowsColumnsValues },
     { property: "grid-area", prefixes: ["grid-area"], values: ["[1/1/2/3]", "[a]", "auto"] },
-    { property: "grid-template-areas", prefixes: ["grid-template-areas"], values: ["none", "$layout"] },
+    { property: "grid-areas", prefixes: ["grid-areas"], values: ["none", "$layout"] },
     { property: "grid-column", prefixes: ["grid-column"], values: ["[1/3]", "[span_2/auto]", "auto"] },
     { property: "grid-column-span", prefixes: ["grid-column-span"], values: ["1", "2", "3", "full"] },
     { property: "grid-column-start", prefixes: ["grid-column-start"], values: ["1", "2", "-1", "auto", "[span_2]"] },

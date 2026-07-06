@@ -254,17 +254,18 @@ describe("grid-area", () => {
   assertMerge(["grid-column-start:2@hover", "grid-area:auto@hover"], "grid-area:auto@hover");
 });
 
-describe("grid-template-areas", () => {
-  assertRule("grid-template-areas:none", ".grid-template-areas\\:none{grid-template-areas:none;}");
-  assertRule("grid-template-areas:$layout", ".grid-template-areas\\:\\$layout{grid-template-areas:var(--layout);}");
-  assertRule("grid-template-areas:inherit", ".grid-template-areas\\:inherit{grid-template-areas:inherit;}");
-  assertRule("grid-template-areas:initial", ".grid-template-areas\\:initial{grid-template-areas:initial;}");
-  assertRule("grid-template-areas:revert", ".grid-template-areas\\:revert{grid-template-areas:revert;}");
-  assertRule("grid-template-areas:revert-layer", ".grid-template-areas\\:revert-layer{grid-template-areas:revert-layer;}");
-  assertRule("grid-template-areas:unset", ".grid-template-areas\\:unset{grid-template-areas:unset;}");
+describe("grid-areas", () => {
+  assertRule("grid-areas:none", ".grid-areas\\:none{grid-template-areas:none;}");
+  assertRule("grid-areas:$layout", ".grid-areas\\:\\$layout{grid-template-areas:var(--layout);}");
+  assertRule("grid-areas:inherit", ".grid-areas\\:inherit{grid-template-areas:inherit;}");
+  assertRule("grid-areas:initial", ".grid-areas\\:initial{grid-template-areas:initial;}");
+  assertRule("grid-areas:revert", ".grid-areas\\:revert{grid-template-areas:revert;}");
+  assertRule("grid-areas:revert-layer", ".grid-areas\\:revert-layer{grid-template-areas:revert-layer;}");
+  assertRule("grid-areas:unset", ".grid-areas\\:unset{grid-template-areas:unset;}");
+  assertRule("grid-template-areas:none", "");
 
-  assertMerge(["grid-template-areas:none", "grid-template-areas:$layout"], "grid-template-areas:$layout");
-  assertMerge(["grid-template-areas:none!", "grid-template-areas:$layout"], "grid-template-areas:none!");
-  assertMerge(["grid-template-areas:none@hover", "grid-template-areas:$layout"], "grid-template-areas:none@hover grid-template-areas:$layout");
-  assertMerge(["grid-template-areas:none@hover", "grid-template-areas:$layout@hover"], "grid-template-areas:$layout@hover");
+  assertMerge(["grid-areas:none", "grid-areas:$layout"], "grid-areas:$layout");
+  assertMerge(["grid-areas:none!", "grid-areas:$layout"], "grid-areas:none!");
+  assertMerge(["grid-areas:none@hover", "grid-areas:$layout"], "grid-areas:none@hover grid-areas:$layout");
+  assertMerge(["grid-areas:none@hover", "grid-areas:$layout@hover"], "grid-areas:$layout@hover");
 });
