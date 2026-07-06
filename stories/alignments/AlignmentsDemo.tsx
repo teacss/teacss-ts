@@ -1,33 +1,34 @@
-import type { CSSProperties, ReactNode } from "react";
-import { demoCompactFrame as frame, LabeledSample, TokenLabel } from "../_shared/DemoPrimitives";
+import type { ReactNode } from "react";
+import { demoCompactFrameClassName as frameClassName, LabeledSample, TokenLabel } from "../_shared/DemoPrimitives";
 import { cascadeGuidance, type GeneratedVocabTable } from "../_shared/generatedGuidance";
 import { StandardGeneratedDemo, type StandardGeneratedExampleGroup } from "../_shared/StandardGeneratedSections";
 import tables from "../_vocab/tables.generated.json";
 
 const alignmentsTable = tables.alignments as GeneratedVocabTable;
 const box = { background: "#0f766e", color: "#fff", padding: "6px 10px", minWidth: 18, textAlign: "center" } as const;
+const boxClassName = "display:inline-block bg-color:teal-700 text-color:white py:[6px] px:[10px] min-w:[18px] text-align:center";
 const alignmentSamplesClassName = "display:flex flex-wrap:wrap gap:[10px] align-items:start";
 const alignmentSampleWideClassName = "flex:[1_1_300px] min-w:0";
 const alignmentSampleNarrowClassName = "flex:[1_1_150px] min-w:0";
-const justifyContentFrame: CSSProperties = { ...frame, minHeight: 58 };
-const justifyContentSafeFrame: CSSProperties = { ...frame, width: "min(100%, 150px)", minHeight: 58, overflow: "auto" };
-const justifyItemsFrame: CSSProperties = { ...frame, minHeight: 58 };
-const justifyItemsSafeFrame: CSSProperties = { ...frame, width: "min(100%, 270px)", minHeight: 58, overflow: "auto" };
-const justifySelfFrame: CSSProperties = { ...frame, minHeight: 58 };
-const justifySelfSafeFrame: CSSProperties = { ...frame, width: "min(100%, 260px)", minHeight: 58, overflow: "auto" };
-const alignItemsFrame: CSSProperties = { ...frame, width: "min(100%, 150px)", height: 70 };
-const alignItemsSafeFrame: CSSProperties = { ...alignItemsFrame, height: 48, overflow: "auto" };
-const alignItemsBaselineLastFrame: CSSProperties = { ...alignItemsFrame, height: 84 };
-const alignSelfFrame: CSSProperties = { ...frame, width: "min(100%, 150px)", height: 72 };
-const alignSelfSafeFrame: CSSProperties = { ...alignSelfFrame, height: 48, overflow: "auto" };
-const alignSelfBaselineLastFrame: CSSProperties = { ...alignSelfFrame, height: 84 };
-const alignContentFrame: CSSProperties = { ...frame, width: "min(100%, 150px)", height: 128 };
-const placeContentFrame: CSSProperties = { ...frame, width: "min(100%, 300px)", height: 128 };
-const placeContentSafeFrame: CSSProperties = { ...frame, width: "min(100%, 220px)", height: 92, overflow: "auto" };
-const placeItemsFrame: CSSProperties = { ...frame, width: "min(100%, 300px)", height: 96 };
-const placeItemsSafeFrame: CSSProperties = { ...frame, width: "min(100%, 270px)", height: 72, overflow: "auto" };
-const placeSelfFrame: CSSProperties = { ...frame, width: "min(100%, 300px)", height: 96 };
-const placeSelfSafeFrame: CSSProperties = { ...frame, width: "min(100%, 260px)", height: 72, overflow: "auto" };
+const justifyContentFrameClassName = `${frameClassName} min-h:[58px]`;
+const justifyContentSafeFrameClassName = `${frameClassName} w:[min(100%,150px)] min-h:[58px] overflow:auto`;
+const justifyItemsFrameClassName = `${frameClassName} min-h:[58px]`;
+const justifyItemsSafeFrameClassName = `${frameClassName} w:[min(100%,270px)] min-h:[58px] overflow:auto`;
+const justifySelfFrameClassName = `${frameClassName} min-h:[58px]`;
+const justifySelfSafeFrameClassName = `${frameClassName} w:[min(100%,260px)] min-h:[58px] overflow:auto`;
+const alignItemsFrameClassName = `${frameClassName} w:[min(100%,150px)] h:[70px]`;
+const alignItemsSafeFrameClassName = `${frameClassName} w:[min(100%,150px)] h:[48px] overflow:auto`;
+const alignItemsBaselineLastFrameClassName = `${frameClassName} w:[min(100%,150px)] h:[84px]`;
+const alignSelfFrameClassName = `${frameClassName} w:[min(100%,150px)] h:[72px]`;
+const alignSelfSafeFrameClassName = `${frameClassName} w:[min(100%,150px)] h:[48px] overflow:auto`;
+const alignSelfBaselineLastFrameClassName = `${frameClassName} w:[min(100%,150px)] h:[84px]`;
+const alignContentFrameClassName = `${frameClassName} w:[min(100%,150px)] h:[128px]`;
+const placeContentFrameClassName = `${frameClassName} w:[min(100%,300px)] h:[128px]`;
+const placeContentSafeFrameClassName = `${frameClassName} w:[min(100%,220px)] h:[92px] overflow:auto`;
+const placeItemsFrameClassName = `${frameClassName} w:[min(100%,300px)] h:[96px]`;
+const placeItemsSafeFrameClassName = `${frameClassName} w:[min(100%,270px)] h:[72px] overflow:auto`;
+const placeSelfFrameClassName = `${frameClassName} w:[min(100%,300px)] h:[96px]`;
+const placeSelfSafeFrameClassName = `${frameClassName} w:[min(100%,260px)] h:[72px] overflow:auto`;
 
 function alignmentTarget(property: string) {
   if (property.endsWith("-content")) return "content tracks";
@@ -84,7 +85,7 @@ function Boxes({ n = 3 }: { n?: number }) {
   return (
     <>
       {Array.from({ length: n }, (_, i) => (
-        <span key={i} style={box}>
+        <span key={i} className={boxClassName}>
           {i + 1}
         </span>
       ))}
@@ -180,22 +181,22 @@ export function JustifyContentDemo() {
               node: (
                 <div className={alignmentSamplesClassName}>
                   <JustifyContentSample label="justify-content:normal">
-                    <div className="flex justify-content:normal gap:2x" style={justifyContentFrame}>
+                    <div className={`flex justify-content:normal gap:2x ${justifyContentFrameClassName}`}>
                       <Boxes />
                     </div>
                   </JustifyContentSample>
                   <JustifyContentSample label="justify-content:start">
-                    <div className="flex justify-content:start gap:2x" style={justifyContentFrame}>
+                    <div className={`flex justify-content:start gap:2x ${justifyContentFrameClassName}`}>
                       <Boxes />
                     </div>
                   </JustifyContentSample>
                   <JustifyContentSample label="justify-content:center">
-                    <div className="flex justify-content:center gap:2x" style={justifyContentFrame}>
+                    <div className={`flex justify-content:center gap:2x ${justifyContentFrameClassName}`}>
                       <Boxes />
                     </div>
                   </JustifyContentSample>
                   <JustifyContentSample label="justify-content:end">
-                    <div className="flex justify-content:end gap:2x" style={justifyContentFrame}>
+                    <div className={`flex justify-content:end gap:2x ${justifyContentFrameClassName}`}>
                       <Boxes />
                     </div>
                   </JustifyContentSample>
@@ -213,13 +214,13 @@ export function JustifyContentDemo() {
               node: (
                 <div className={alignmentSamplesClassName}>
                   <JustifyContentSample label="justify-content:center-safe">
-                    <div className="flex justify-content:center-safe gap:2x" style={justifyContentSafeFrame}>
+                    <div className={`flex justify-content:center-safe gap:2x ${justifyContentSafeFrameClassName}`}>
                       <span style={{ ...box, minWidth: 84 }}>wide</span>
                       <span style={{ ...box, minWidth: 84 }}>wide</span>
                     </div>
                   </JustifyContentSample>
                   <JustifyContentSample label="justify-content:end-safe">
-                    <div className="flex justify-content:end-safe gap:2x" style={justifyContentSafeFrame}>
+                    <div className={`flex justify-content:end-safe gap:2x ${justifyContentSafeFrameClassName}`}>
                       <span style={{ ...box, minWidth: 84 }}>wide</span>
                       <span style={{ ...box, minWidth: 84 }}>wide</span>
                     </div>
@@ -238,17 +239,17 @@ export function JustifyContentDemo() {
               node: (
                 <div className={alignmentSamplesClassName}>
                   <JustifyContentSample label="justify-content:between">
-                    <div className="flex justify-content:between gap:2x" style={justifyContentFrame}>
+                    <div className={`flex justify-content:between gap:2x ${justifyContentFrameClassName}`}>
                       <Boxes />
                     </div>
                   </JustifyContentSample>
                   <JustifyContentSample label="justify-content:around">
-                    <div className="flex justify-content:around gap:2x" style={justifyContentFrame}>
+                    <div className={`flex justify-content:around gap:2x ${justifyContentFrameClassName}`}>
                       <Boxes />
                     </div>
                   </JustifyContentSample>
                   <JustifyContentSample label="justify-content:evenly">
-                    <div className="flex justify-content:evenly gap:2x" style={justifyContentFrame}>
+                    <div className={`flex justify-content:evenly gap:2x ${justifyContentFrameClassName}`}>
                       <Boxes />
                     </div>
                   </JustifyContentSample>
@@ -266,7 +267,7 @@ export function JustifyContentDemo() {
               node: (
                 <div className={alignmentSamplesClassName}>
                   <JustifyContentSample label="justify-content:stretch">
-                    <div className="grid grid-columns:[auto_auto_auto] justify-content:stretch gap:2x" style={justifyContentFrame}>
+                    <div className={`grid grid-columns:[auto_auto_auto] justify-content:stretch gap:2x ${justifyContentFrameClassName}`}>
                       <Boxes />
                     </div>
                   </JustifyContentSample>
@@ -284,27 +285,27 @@ export function JustifyContentDemo() {
               node: (
                 <div className={alignmentSamplesClassName}>
                   <JustifyContentSample label="justify-content:inherit">
-                    <div className="flex justify-content:inherit gap:2x" style={justifyContentFrame}>
+                    <div className={`flex justify-content:inherit gap:2x ${justifyContentFrameClassName}`}>
                       <Boxes />
                     </div>
                   </JustifyContentSample>
                   <JustifyContentSample label="justify-content:initial">
-                    <div className="flex justify-content:initial gap:2x" style={justifyContentFrame}>
+                    <div className={`flex justify-content:initial gap:2x ${justifyContentFrameClassName}`}>
                       <Boxes />
                     </div>
                   </JustifyContentSample>
                   <JustifyContentSample label="justify-content:revert">
-                    <div className="flex justify-content:revert gap:2x" style={justifyContentFrame}>
+                    <div className={`flex justify-content:revert gap:2x ${justifyContentFrameClassName}`}>
                       <Boxes />
                     </div>
                   </JustifyContentSample>
                   <JustifyContentSample label="justify-content:revert-layer">
-                    <div className="flex justify-content:revert-layer gap:2x" style={justifyContentFrame}>
+                    <div className={`flex justify-content:revert-layer gap:2x ${justifyContentFrameClassName}`}>
                       <Boxes />
                     </div>
                   </JustifyContentSample>
                   <JustifyContentSample label="justify-content:unset">
-                    <div className="flex justify-content:unset gap:2x" style={justifyContentFrame}>
+                    <div className={`flex justify-content:unset gap:2x ${justifyContentFrameClassName}`}>
                       <Boxes />
                     </div>
                   </JustifyContentSample>
@@ -334,17 +335,17 @@ export function AlignItemsDemo() {
               node: (
                 <div className={alignmentSamplesClassName}>
                   <AlignItemsSample label="align-items:start">
-                    <div className="flex align-items:start gap:2x" style={alignItemsFrame}>
+                    <div className={`flex align-items:start gap:2x ${alignItemsFrameClassName}`}>
                       <Boxes />
                     </div>
                   </AlignItemsSample>
                   <AlignItemsSample label="align-items:center">
-                    <div className="flex align-items:center gap:2x" style={alignItemsFrame}>
+                    <div className={`flex align-items:center gap:2x ${alignItemsFrameClassName}`}>
                       <Boxes />
                     </div>
                   </AlignItemsSample>
                   <AlignItemsSample label="align-items:end">
-                    <div className="flex align-items:end gap:2x" style={alignItemsFrame}>
+                    <div className={`flex align-items:end gap:2x ${alignItemsFrameClassName}`}>
                       <Boxes />
                     </div>
                   </AlignItemsSample>
@@ -362,15 +363,15 @@ export function AlignItemsDemo() {
               node: (
                 <div className={alignmentSamplesClassName}>
                   <AlignItemsSample label="align-items:center-safe">
-                    <div className="flex align-items:center-safe gap:2x" style={alignItemsSafeFrame}>
+                    <div className={`flex align-items:center-safe gap:2x ${alignItemsSafeFrameClassName}`}>
                       <span style={{ ...box, minHeight: 58 }}>tall</span>
-                      <span style={box}>2</span>
+                      <span className={boxClassName}>2</span>
                     </div>
                   </AlignItemsSample>
                   <AlignItemsSample label="align-items:end-safe">
-                    <div className="flex align-items:end-safe gap:2x" style={alignItemsSafeFrame}>
+                    <div className={`flex align-items:end-safe gap:2x ${alignItemsSafeFrameClassName}`}>
                       <span style={{ ...box, minHeight: 58 }}>tall</span>
-                      <span style={box}>2</span>
+                      <span className={boxClassName}>2</span>
                     </div>
                   </AlignItemsSample>
                 </div>
@@ -387,25 +388,25 @@ export function AlignItemsDemo() {
               node: (
                 <div className={alignmentSamplesClassName}>
                   <AlignItemsSample label="align-items:baseline">
-                    <div className="flex align-items:baseline gap:2x" style={alignItemsFrame}>
+                    <div className={`flex align-items:baseline gap:2x ${alignItemsFrameClassName}`}>
                       <span style={{ ...box, fontSize: 22 }}>1</span>
-                      <span style={box}>2</span>
+                      <span className={boxClassName}>2</span>
                       <span style={{ ...box, fontSize: 13, paddingTop: 14 }}>3</span>
                     </div>
                   </AlignItemsSample>
                   <AlignItemsSample label="align-items:baseline-last">
-                    <div className="flex align-items:baseline-last gap:2x" style={alignItemsBaselineLastFrame}>
+                    <div className={`flex align-items:baseline-last gap:2x ${alignItemsBaselineLastFrameClassName}`}>
                       <span style={{ ...box, lineHeight: 1.1 }}>
                         first
                         <br />
                         last
                       </span>
                       <span style={{ ...box, fontSize: 22 }}>2</span>
-                      <span style={box}>3</span>
+                      <span className={boxClassName}>3</span>
                     </div>
                   </AlignItemsSample>
                   <AlignItemsSample label="align-items:stretch">
-                    <div className="flex align-items:stretch gap:2x" style={alignItemsFrame}>
+                    <div className={`flex align-items:stretch gap:2x ${alignItemsFrameClassName}`}>
                       <span style={{ ...box, padding: "0 10px", display: "grid", placeItems: "center" }}>1</span>
                       <span style={{ ...box, padding: "0 10px", display: "grid", placeItems: "center" }}>2</span>
                       <span style={{ ...box, padding: "0 10px", display: "grid", placeItems: "center" }}>3</span>
@@ -425,27 +426,27 @@ export function AlignItemsDemo() {
               node: (
                 <div className={alignmentSamplesClassName}>
                   <AlignItemsSample label="align-items:inherit">
-                    <div className="flex align-items:inherit gap:2x" style={alignItemsFrame}>
+                    <div className={`flex align-items:inherit gap:2x ${alignItemsFrameClassName}`}>
                       <Boxes />
                     </div>
                   </AlignItemsSample>
                   <AlignItemsSample label="align-items:initial">
-                    <div className="flex align-items:initial gap:2x" style={alignItemsFrame}>
+                    <div className={`flex align-items:initial gap:2x ${alignItemsFrameClassName}`}>
                       <Boxes />
                     </div>
                   </AlignItemsSample>
                   <AlignItemsSample label="align-items:revert">
-                    <div className="flex align-items:revert gap:2x" style={alignItemsFrame}>
+                    <div className={`flex align-items:revert gap:2x ${alignItemsFrameClassName}`}>
                       <Boxes />
                     </div>
                   </AlignItemsSample>
                   <AlignItemsSample label="align-items:revert-layer">
-                    <div className="flex align-items:revert-layer gap:2x" style={alignItemsFrame}>
+                    <div className={`flex align-items:revert-layer gap:2x ${alignItemsFrameClassName}`}>
                       <Boxes />
                     </div>
                   </AlignItemsSample>
                   <AlignItemsSample label="align-items:unset">
-                    <div className="flex align-items:unset gap:2x" style={alignItemsFrame}>
+                    <div className={`flex align-items:unset gap:2x ${alignItemsFrameClassName}`}>
                       <Boxes />
                     </div>
                   </AlignItemsSample>
@@ -475,22 +476,22 @@ export function AlignContentDemo() {
               node: (
                 <div className={alignmentSamplesClassName}>
                   <AlignContentSample label="align-content:normal">
-                    <div className="flex flex-wrap gap:2x align-content:normal" style={alignContentFrame}>
+                    <div className={`flex flex-wrap gap:2x align-content:normal ${alignContentFrameClassName}`}>
                       <Boxes n={6} />
                     </div>
                   </AlignContentSample>
                   <AlignContentSample label="align-content:start">
-                    <div className="flex flex-wrap gap:2x align-content:start" style={alignContentFrame}>
+                    <div className={`flex flex-wrap gap:2x align-content:start ${alignContentFrameClassName}`}>
                       <Boxes n={6} />
                     </div>
                   </AlignContentSample>
                   <AlignContentSample label="align-content:center">
-                    <div className="flex flex-wrap gap:2x align-content:center" style={alignContentFrame}>
+                    <div className={`flex flex-wrap gap:2x align-content:center ${alignContentFrameClassName}`}>
                       <Boxes n={6} />
                     </div>
                   </AlignContentSample>
                   <AlignContentSample label="align-content:end">
-                    <div className="flex flex-wrap gap:2x align-content:end" style={alignContentFrame}>
+                    <div className={`flex flex-wrap gap:2x align-content:end ${alignContentFrameClassName}`}>
                       <Boxes n={6} />
                     </div>
                   </AlignContentSample>
@@ -508,17 +509,17 @@ export function AlignContentDemo() {
               node: (
                 <div className={alignmentSamplesClassName}>
                   <AlignContentSample label="align-content:between">
-                    <div className="flex flex-wrap gap:2x align-content:between" style={alignContentFrame}>
+                    <div className={`flex flex-wrap gap:2x align-content:between ${alignContentFrameClassName}`}>
                       <Boxes n={6} />
                     </div>
                   </AlignContentSample>
                   <AlignContentSample label="align-content:around">
-                    <div className="flex flex-wrap gap:2x align-content:around" style={alignContentFrame}>
+                    <div className={`flex flex-wrap gap:2x align-content:around ${alignContentFrameClassName}`}>
                       <Boxes n={6} />
                     </div>
                   </AlignContentSample>
                   <AlignContentSample label="align-content:evenly">
-                    <div className="flex flex-wrap gap:2x align-content:evenly" style={alignContentFrame}>
+                    <div className={`flex flex-wrap gap:2x align-content:evenly ${alignContentFrameClassName}`}>
                       <Boxes n={6} />
                     </div>
                   </AlignContentSample>
@@ -536,17 +537,17 @@ export function AlignContentDemo() {
               node: (
                 <div className={alignmentSamplesClassName}>
                   <AlignContentSample label="align-content:baseline">
-                    <div className="flex flex-wrap gap:2x align-content:baseline" style={alignContentFrame}>
+                    <div className={`flex flex-wrap gap:2x align-content:baseline ${alignContentFrameClassName}`}>
                       <span style={{ ...box, fontSize: 22 }}>1</span>
-                      <span style={box}>2</span>
+                      <span className={boxClassName}>2</span>
                       <span style={{ ...box, fontSize: 13 }}>3</span>
                       <span style={{ ...box, fontSize: 22 }}>4</span>
-                      <span style={box}>5</span>
+                      <span className={boxClassName}>5</span>
                       <span style={{ ...box, fontSize: 13 }}>6</span>
                     </div>
                   </AlignContentSample>
                   <AlignContentSample label="align-content:stretch">
-                    <div className="flex flex-wrap gap:2x align-content:stretch" style={alignContentFrame}>
+                    <div className={`flex flex-wrap gap:2x align-content:stretch ${alignContentFrameClassName}`}>
                       <Boxes n={6} />
                     </div>
                   </AlignContentSample>
@@ -564,27 +565,27 @@ export function AlignContentDemo() {
               node: (
                 <div className={alignmentSamplesClassName}>
                   <AlignContentSample label="align-content:inherit">
-                    <div className="flex flex-wrap gap:2x align-content:inherit" style={alignContentFrame}>
+                    <div className={`flex flex-wrap gap:2x align-content:inherit ${alignContentFrameClassName}`}>
                       <Boxes n={6} />
                     </div>
                   </AlignContentSample>
                   <AlignContentSample label="align-content:initial">
-                    <div className="flex flex-wrap gap:2x align-content:initial" style={alignContentFrame}>
+                    <div className={`flex flex-wrap gap:2x align-content:initial ${alignContentFrameClassName}`}>
                       <Boxes n={6} />
                     </div>
                   </AlignContentSample>
                   <AlignContentSample label="align-content:revert">
-                    <div className="flex flex-wrap gap:2x align-content:revert" style={alignContentFrame}>
+                    <div className={`flex flex-wrap gap:2x align-content:revert ${alignContentFrameClassName}`}>
                       <Boxes n={6} />
                     </div>
                   </AlignContentSample>
                   <AlignContentSample label="align-content:revert-layer">
-                    <div className="flex flex-wrap gap:2x align-content:revert-layer" style={alignContentFrame}>
+                    <div className={`flex flex-wrap gap:2x align-content:revert-layer ${alignContentFrameClassName}`}>
                       <Boxes n={6} />
                     </div>
                   </AlignContentSample>
                   <AlignContentSample label="align-content:unset">
-                    <div className="flex flex-wrap gap:2x align-content:unset" style={alignContentFrame}>
+                    <div className={`flex flex-wrap gap:2x align-content:unset ${alignContentFrameClassName}`}>
                       <Boxes n={6} />
                     </div>
                   </AlignContentSample>
@@ -614,12 +615,12 @@ export function JustifyItemsDemo() {
               node: (
                 <div className={alignmentSamplesClassName}>
                   <JustifyItemsSample label="justify-items:normal">
-                    <div className="grid grid-columns:3 gap:2x justify-items:normal" style={justifyItemsFrame}>
+                    <div className={`grid grid-columns:3 gap:2x justify-items:normal ${justifyItemsFrameClassName}`}>
                       <Boxes />
                     </div>
                   </JustifyItemsSample>
                   <JustifyItemsSample label="justify-items:stretch">
-                    <div className="grid grid-columns:3 gap:2x justify-items:stretch" style={justifyItemsFrame}>
+                    <div className={`grid grid-columns:3 gap:2x justify-items:stretch ${justifyItemsFrameClassName}`}>
                       <Boxes />
                     </div>
                   </JustifyItemsSample>
@@ -637,17 +638,17 @@ export function JustifyItemsDemo() {
               node: (
                 <div className={alignmentSamplesClassName}>
                   <JustifyItemsSample label="justify-items:start">
-                    <div className="grid grid-columns:3 gap:2x justify-items:start" style={justifyItemsFrame}>
+                    <div className={`grid grid-columns:3 gap:2x justify-items:start ${justifyItemsFrameClassName}`}>
                       <Boxes />
                     </div>
                   </JustifyItemsSample>
                   <JustifyItemsSample label="justify-items:center">
-                    <div className="grid grid-columns:3 gap:2x justify-items:center" style={justifyItemsFrame}>
+                    <div className={`grid grid-columns:3 gap:2x justify-items:center ${justifyItemsFrameClassName}`}>
                       <Boxes />
                     </div>
                   </JustifyItemsSample>
                   <JustifyItemsSample label="justify-items:end">
-                    <div className="grid grid-columns:3 gap:2x justify-items:end" style={justifyItemsFrame}>
+                    <div className={`grid grid-columns:3 gap:2x justify-items:end ${justifyItemsFrameClassName}`}>
                       <Boxes />
                     </div>
                   </JustifyItemsSample>
@@ -665,14 +666,14 @@ export function JustifyItemsDemo() {
               node: (
                 <div className={alignmentSamplesClassName}>
                   <JustifyItemsSample label="justify-items:center-safe">
-                    <div className="grid grid-columns:3 gap:2x justify-items:center-safe" style={justifyItemsSafeFrame}>
+                    <div className={`grid grid-columns:3 gap:2x justify-items:center-safe ${justifyItemsSafeFrameClassName}`}>
                       <span style={{ ...box, minWidth: 108 }}>wide</span>
                       <span style={{ ...box, minWidth: 108 }}>wide</span>
                       <span style={{ ...box, minWidth: 108 }}>wide</span>
                     </div>
                   </JustifyItemsSample>
                   <JustifyItemsSample label="justify-items:end-safe">
-                    <div className="grid grid-columns:3 gap:2x justify-items:end-safe" style={justifyItemsSafeFrame}>
+                    <div className={`grid grid-columns:3 gap:2x justify-items:end-safe ${justifyItemsSafeFrameClassName}`}>
                       <span style={{ ...box, minWidth: 108 }}>wide</span>
                       <span style={{ ...box, minWidth: 108 }}>wide</span>
                       <span style={{ ...box, minWidth: 108 }}>wide</span>
@@ -692,27 +693,27 @@ export function JustifyItemsDemo() {
               node: (
                 <div className={alignmentSamplesClassName}>
                   <JustifyItemsSample label="justify-items:inherit">
-                    <div className="grid grid-columns:3 gap:2x justify-items:inherit" style={justifyItemsFrame}>
+                    <div className={`grid grid-columns:3 gap:2x justify-items:inherit ${justifyItemsFrameClassName}`}>
                       <Boxes />
                     </div>
                   </JustifyItemsSample>
                   <JustifyItemsSample label="justify-items:initial">
-                    <div className="grid grid-columns:3 gap:2x justify-items:initial" style={justifyItemsFrame}>
+                    <div className={`grid grid-columns:3 gap:2x justify-items:initial ${justifyItemsFrameClassName}`}>
                       <Boxes />
                     </div>
                   </JustifyItemsSample>
                   <JustifyItemsSample label="justify-items:revert">
-                    <div className="grid grid-columns:3 gap:2x justify-items:revert" style={justifyItemsFrame}>
+                    <div className={`grid grid-columns:3 gap:2x justify-items:revert ${justifyItemsFrameClassName}`}>
                       <Boxes />
                     </div>
                   </JustifyItemsSample>
                   <JustifyItemsSample label="justify-items:revert-layer">
-                    <div className="grid grid-columns:3 gap:2x justify-items:revert-layer" style={justifyItemsFrame}>
+                    <div className={`grid grid-columns:3 gap:2x justify-items:revert-layer ${justifyItemsFrameClassName}`}>
                       <Boxes />
                     </div>
                   </JustifyItemsSample>
                   <JustifyItemsSample label="justify-items:unset">
-                    <div className="grid grid-columns:3 gap:2x justify-items:unset" style={justifyItemsFrame}>
+                    <div className={`grid grid-columns:3 gap:2x justify-items:unset ${justifyItemsFrameClassName}`}>
                       <Boxes />
                     </div>
                   </JustifyItemsSample>
@@ -742,21 +743,19 @@ export function JustifySelfDemo() {
               node: (
                 <div className={alignmentSamplesClassName}>
                   <JustifySelfSample label="justify-self:auto">
-                    <div className="grid grid-columns:3 gap:2x justify-items:center" style={justifySelfFrame}>
-                      <span style={box}>1</span>
-                      <span className="justify-self:auto" style={box}>
-                        auto
-                      </span>
-                      <span style={box}>3</span>
+                    <div className={`grid grid-columns:3 gap:2x justify-items:center ${justifySelfFrameClassName}`}>
+                      <span className={boxClassName}>1</span>
+                      <span className={`justify-self:auto ${boxClassName}`}>auto</span>
+                      <span className={boxClassName}>3</span>
                     </div>
                   </JustifySelfSample>
                   <JustifySelfSample label="justify-self:stretch">
-                    <div className="grid grid-columns:3 gap:2x justify-items:center" style={justifySelfFrame}>
-                      <span style={box}>1</span>
+                    <div className={`grid grid-columns:3 gap:2x justify-items:center ${justifySelfFrameClassName}`}>
+                      <span className={boxClassName}>1</span>
                       <span className="justify-self:stretch" style={{ ...box, display: "block" }}>
                         stretch
                       </span>
-                      <span style={box}>3</span>
+                      <span className={boxClassName}>3</span>
                     </div>
                   </JustifySelfSample>
                 </div>
@@ -773,30 +772,24 @@ export function JustifySelfDemo() {
               node: (
                 <div className={alignmentSamplesClassName}>
                   <JustifySelfSample label="justify-self:start">
-                    <div className="grid grid-columns:3 gap:2x justify-items:center" style={justifySelfFrame}>
-                      <span style={box}>1</span>
-                      <span className="justify-self:start" style={box}>
-                        start
-                      </span>
-                      <span style={box}>3</span>
+                    <div className={`grid grid-columns:3 gap:2x justify-items:center ${justifySelfFrameClassName}`}>
+                      <span className={boxClassName}>1</span>
+                      <span className={`justify-self:start ${boxClassName}`}>start</span>
+                      <span className={boxClassName}>3</span>
                     </div>
                   </JustifySelfSample>
                   <JustifySelfSample label="justify-self:center">
-                    <div className="grid grid-columns:3 gap:2x justify-items:start" style={justifySelfFrame}>
-                      <span style={box}>1</span>
-                      <span className="justify-self:center" style={box}>
-                        center
-                      </span>
-                      <span style={box}>3</span>
+                    <div className={`grid grid-columns:3 gap:2x justify-items:start ${justifySelfFrameClassName}`}>
+                      <span className={boxClassName}>1</span>
+                      <span className={`justify-self:center ${boxClassName}`}>center</span>
+                      <span className={boxClassName}>3</span>
                     </div>
                   </JustifySelfSample>
                   <JustifySelfSample label="justify-self:end">
-                    <div className="grid grid-columns:3 gap:2x justify-items:center" style={justifySelfFrame}>
-                      <span style={box}>1</span>
-                      <span className="justify-self:end" style={box}>
-                        end
-                      </span>
-                      <span style={box}>3</span>
+                    <div className={`grid grid-columns:3 gap:2x justify-items:center ${justifySelfFrameClassName}`}>
+                      <span className={boxClassName}>1</span>
+                      <span className={`justify-self:end ${boxClassName}`}>end</span>
+                      <span className={boxClassName}>3</span>
                     </div>
                   </JustifySelfSample>
                 </div>
@@ -813,16 +806,16 @@ export function JustifySelfDemo() {
               node: (
                 <div className={alignmentSamplesClassName}>
                   <JustifySelfSample label="justify-self:center-safe">
-                    <div className="grid grid-columns:2 gap:2x justify-items:start" style={justifySelfSafeFrame}>
-                      <span style={box}>1</span>
+                    <div className={`grid grid-columns:2 gap:2x justify-items:start ${justifySelfSafeFrameClassName}`}>
+                      <span className={boxClassName}>1</span>
                       <span className="justify-self:center-safe" style={{ ...box, minWidth: 112 }}>
                         center safe
                       </span>
                     </div>
                   </JustifySelfSample>
                   <JustifySelfSample label="justify-self:end-safe">
-                    <div className="grid grid-columns:2 gap:2x justify-items:start" style={justifySelfSafeFrame}>
-                      <span style={box}>1</span>
+                    <div className={`grid grid-columns:2 gap:2x justify-items:start ${justifySelfSafeFrameClassName}`}>
+                      <span className={boxClassName}>1</span>
                       <span className="justify-self:end-safe" style={{ ...box, minWidth: 112 }}>
                         end safe
                       </span>
@@ -842,48 +835,38 @@ export function JustifySelfDemo() {
               node: (
                 <div className={alignmentSamplesClassName}>
                   <JustifySelfSample label="justify-self:inherit">
-                    <div className="grid grid-columns:3 gap:2x justify-items:center" style={justifySelfFrame}>
-                      <span style={box}>1</span>
-                      <span className="justify-self:inherit" style={box}>
-                        inherit
-                      </span>
-                      <span style={box}>3</span>
+                    <div className={`grid grid-columns:3 gap:2x justify-items:center ${justifySelfFrameClassName}`}>
+                      <span className={boxClassName}>1</span>
+                      <span className={`justify-self:inherit ${boxClassName}`}>inherit</span>
+                      <span className={boxClassName}>3</span>
                     </div>
                   </JustifySelfSample>
                   <JustifySelfSample label="justify-self:initial">
-                    <div className="grid grid-columns:3 gap:2x justify-items:center" style={justifySelfFrame}>
-                      <span style={box}>1</span>
-                      <span className="justify-self:initial" style={box}>
-                        initial
-                      </span>
-                      <span style={box}>3</span>
+                    <div className={`grid grid-columns:3 gap:2x justify-items:center ${justifySelfFrameClassName}`}>
+                      <span className={boxClassName}>1</span>
+                      <span className={`justify-self:initial ${boxClassName}`}>initial</span>
+                      <span className={boxClassName}>3</span>
                     </div>
                   </JustifySelfSample>
                   <JustifySelfSample label="justify-self:revert">
-                    <div className="grid grid-columns:3 gap:2x justify-items:center" style={justifySelfFrame}>
-                      <span style={box}>1</span>
-                      <span className="justify-self:revert" style={box}>
-                        revert
-                      </span>
-                      <span style={box}>3</span>
+                    <div className={`grid grid-columns:3 gap:2x justify-items:center ${justifySelfFrameClassName}`}>
+                      <span className={boxClassName}>1</span>
+                      <span className={`justify-self:revert ${boxClassName}`}>revert</span>
+                      <span className={boxClassName}>3</span>
                     </div>
                   </JustifySelfSample>
                   <JustifySelfSample label="justify-self:revert-layer">
-                    <div className="grid grid-columns:3 gap:2x justify-items:center" style={justifySelfFrame}>
-                      <span style={box}>1</span>
-                      <span className="justify-self:revert-layer" style={box}>
-                        revert-layer
-                      </span>
-                      <span style={box}>3</span>
+                    <div className={`grid grid-columns:3 gap:2x justify-items:center ${justifySelfFrameClassName}`}>
+                      <span className={boxClassName}>1</span>
+                      <span className={`justify-self:revert-layer ${boxClassName}`}>revert-layer</span>
+                      <span className={boxClassName}>3</span>
                     </div>
                   </JustifySelfSample>
                   <JustifySelfSample label="justify-self:unset">
-                    <div className="grid grid-columns:3 gap:2x justify-items:center" style={justifySelfFrame}>
-                      <span style={box}>1</span>
-                      <span className="justify-self:unset" style={box}>
-                        unset
-                      </span>
-                      <span style={box}>3</span>
+                    <div className={`grid grid-columns:3 gap:2x justify-items:center ${justifySelfFrameClassName}`}>
+                      <span className={boxClassName}>1</span>
+                      <span className={`justify-self:unset ${boxClassName}`}>unset</span>
+                      <span className={boxClassName}>3</span>
                     </div>
                   </JustifySelfSample>
                 </div>
@@ -912,16 +895,14 @@ export function AlignSelfDemo() {
               node: (
                 <div className={alignmentSamplesClassName}>
                   <AlignSelfSample label="align-self:auto">
-                    <div className="flex align-items:end gap:2x" style={alignSelfFrame}>
-                      <span style={box}>1</span>
-                      <span className="align-self:auto" style={box}>
-                        auto
-                      </span>
+                    <div className={`flex align-items:end gap:2x ${alignSelfFrameClassName}`}>
+                      <span className={boxClassName}>1</span>
+                      <span className={`align-self:auto ${boxClassName}`}>auto</span>
                     </div>
                   </AlignSelfSample>
                   <AlignSelfSample label="align-self:stretch">
-                    <div className="flex align-items:center gap:2x" style={alignSelfFrame}>
-                      <span style={box}>1</span>
+                    <div className={`flex align-items:center gap:2x ${alignSelfFrameClassName}`}>
+                      <span className={boxClassName}>1</span>
                       <span className="align-self:stretch" style={{ ...box, display: "grid", placeItems: "center" }}>
                         stretch
                       </span>
@@ -941,27 +922,21 @@ export function AlignSelfDemo() {
               node: (
                 <div className={alignmentSamplesClassName}>
                   <AlignSelfSample label="align-self:start">
-                    <div className="flex align-items:center gap:2x" style={alignSelfFrame}>
-                      <span style={box}>1</span>
-                      <span className="align-self:start" style={box}>
-                        start
-                      </span>
+                    <div className={`flex align-items:center gap:2x ${alignSelfFrameClassName}`}>
+                      <span className={boxClassName}>1</span>
+                      <span className={`align-self:start ${boxClassName}`}>start</span>
                     </div>
                   </AlignSelfSample>
                   <AlignSelfSample label="align-self:center">
-                    <div className="flex align-items:start gap:2x" style={alignSelfFrame}>
-                      <span style={box}>1</span>
-                      <span className="align-self:center" style={box}>
-                        center
-                      </span>
+                    <div className={`flex align-items:start gap:2x ${alignSelfFrameClassName}`}>
+                      <span className={boxClassName}>1</span>
+                      <span className={`align-self:center ${boxClassName}`}>center</span>
                     </div>
                   </AlignSelfSample>
                   <AlignSelfSample label="align-self:end">
-                    <div className="flex align-items:center gap:2x" style={alignSelfFrame}>
-                      <span style={box}>1</span>
-                      <span className="align-self:end" style={box}>
-                        end
-                      </span>
+                    <div className={`flex align-items:center gap:2x ${alignSelfFrameClassName}`}>
+                      <span className={boxClassName}>1</span>
+                      <span className={`align-self:end ${boxClassName}`}>end</span>
                     </div>
                   </AlignSelfSample>
                 </div>
@@ -978,16 +953,16 @@ export function AlignSelfDemo() {
               node: (
                 <div className={alignmentSamplesClassName}>
                   <AlignSelfSample label="align-self:center-safe">
-                    <div className="flex align-items:start gap:2x" style={alignSelfSafeFrame}>
-                      <span style={box}>1</span>
+                    <div className={`flex align-items:start gap:2x ${alignSelfSafeFrameClassName}`}>
+                      <span className={boxClassName}>1</span>
                       <span className="align-self:center-safe" style={{ ...box, minHeight: 58 }}>
                         center safe
                       </span>
                     </div>
                   </AlignSelfSample>
                   <AlignSelfSample label="align-self:end-safe">
-                    <div className="flex align-items:start gap:2x" style={alignSelfSafeFrame}>
-                      <span style={box}>1</span>
+                    <div className={`flex align-items:start gap:2x ${alignSelfSafeFrameClassName}`}>
+                      <span className={boxClassName}>1</span>
                       <span className="align-self:end-safe" style={{ ...box, minHeight: 58 }}>
                         end safe
                       </span>
@@ -1007,15 +982,13 @@ export function AlignSelfDemo() {
               node: (
                 <div className={alignmentSamplesClassName}>
                   <AlignSelfSample label="align-self:baseline">
-                    <div className="flex align-items:center gap:2x" style={alignSelfFrame}>
+                    <div className={`flex align-items:center gap:2x ${alignSelfFrameClassName}`}>
                       <span style={{ ...box, fontSize: 22 }}>1</span>
-                      <span className="align-self:baseline" style={box}>
-                        baseline
-                      </span>
+                      <span className={`align-self:baseline ${boxClassName}`}>baseline</span>
                     </div>
                   </AlignSelfSample>
                   <AlignSelfSample label="align-self:baseline-last">
-                    <div className="flex align-items:center gap:2x" style={alignSelfBaselineLastFrame}>
+                    <div className={`flex align-items:center gap:2x ${alignSelfBaselineLastFrameClassName}`}>
                       <span style={{ ...box, fontSize: 22 }}>1</span>
                       <span className="align-self:baseline-last" style={{ ...box, lineHeight: 1.1 }}>
                         first
@@ -1038,43 +1011,33 @@ export function AlignSelfDemo() {
               node: (
                 <div className={alignmentSamplesClassName}>
                   <AlignSelfSample label="align-self:inherit">
-                    <div className="flex align-items:center gap:2x" style={alignSelfFrame}>
-                      <span style={box}>1</span>
-                      <span className="align-self:inherit" style={box}>
-                        inherit
-                      </span>
+                    <div className={`flex align-items:center gap:2x ${alignSelfFrameClassName}`}>
+                      <span className={boxClassName}>1</span>
+                      <span className={`align-self:inherit ${boxClassName}`}>inherit</span>
                     </div>
                   </AlignSelfSample>
                   <AlignSelfSample label="align-self:initial">
-                    <div className="flex align-items:center gap:2x" style={alignSelfFrame}>
-                      <span style={box}>1</span>
-                      <span className="align-self:initial" style={box}>
-                        initial
-                      </span>
+                    <div className={`flex align-items:center gap:2x ${alignSelfFrameClassName}`}>
+                      <span className={boxClassName}>1</span>
+                      <span className={`align-self:initial ${boxClassName}`}>initial</span>
                     </div>
                   </AlignSelfSample>
                   <AlignSelfSample label="align-self:revert">
-                    <div className="flex align-items:center gap:2x" style={alignSelfFrame}>
-                      <span style={box}>1</span>
-                      <span className="align-self:revert" style={box}>
-                        revert
-                      </span>
+                    <div className={`flex align-items:center gap:2x ${alignSelfFrameClassName}`}>
+                      <span className={boxClassName}>1</span>
+                      <span className={`align-self:revert ${boxClassName}`}>revert</span>
                     </div>
                   </AlignSelfSample>
                   <AlignSelfSample label="align-self:revert-layer">
-                    <div className="flex align-items:center gap:2x" style={alignSelfFrame}>
-                      <span style={box}>1</span>
-                      <span className="align-self:revert-layer" style={box}>
-                        revert-layer
-                      </span>
+                    <div className={`flex align-items:center gap:2x ${alignSelfFrameClassName}`}>
+                      <span className={boxClassName}>1</span>
+                      <span className={`align-self:revert-layer ${boxClassName}`}>revert-layer</span>
                     </div>
                   </AlignSelfSample>
                   <AlignSelfSample label="align-self:unset">
-                    <div className="flex align-items:center gap:2x" style={alignSelfFrame}>
-                      <span style={box}>1</span>
-                      <span className="align-self:unset" style={box}>
-                        unset
-                      </span>
+                    <div className={`flex align-items:center gap:2x ${alignSelfFrameClassName}`}>
+                      <span className={boxClassName}>1</span>
+                      <span className={`align-self:unset ${boxClassName}`}>unset</span>
                     </div>
                   </AlignSelfSample>
                 </div>
@@ -1103,17 +1066,17 @@ export function PlaceContentDemo() {
               node: (
                 <div className={alignmentSamplesClassName}>
                   <PlaceContentSample label="place-content:center">
-                    <div className="grid grid-columns:[auto_auto] gap:2x place-content:center" style={placeContentFrame}>
+                    <div className={`grid grid-columns:[auto_auto] gap:2x place-content:center ${placeContentFrameClassName}`}>
                       <Boxes n={4} />
                     </div>
                   </PlaceContentSample>
                   <PlaceContentSample label="place-content:start">
-                    <div className="grid grid-columns:[auto_auto] gap:2x place-content:start" style={placeContentFrame}>
+                    <div className={`grid grid-columns:[auto_auto] gap:2x place-content:start ${placeContentFrameClassName}`}>
                       <Boxes n={4} />
                     </div>
                   </PlaceContentSample>
                   <PlaceContentSample label="place-content:end">
-                    <div className="grid grid-columns:[auto_auto] gap:2x place-content:end" style={placeContentFrame}>
+                    <div className={`grid grid-columns:[auto_auto] gap:2x place-content:end ${placeContentFrameClassName}`}>
                       <Boxes n={4} />
                     </div>
                   </PlaceContentSample>
@@ -1131,13 +1094,13 @@ export function PlaceContentDemo() {
               node: (
                 <div className={alignmentSamplesClassName}>
                   <PlaceContentSample label="place-content:center-safe">
-                    <div className="grid grid-columns:[auto_auto] gap:2x place-content:center-safe" style={placeContentSafeFrame}>
+                    <div className={`grid grid-columns:[auto_auto] gap:2x place-content:center-safe ${placeContentSafeFrameClassName}`}>
                       <span style={{ ...box, minWidth: 104, minHeight: 38 }}>wide</span>
                       <span style={{ ...box, minWidth: 104, minHeight: 38 }}>wide</span>
                     </div>
                   </PlaceContentSample>
                   <PlaceContentSample label="place-content:end-safe">
-                    <div className="grid grid-columns:[auto_auto] gap:2x place-content:end-safe" style={placeContentSafeFrame}>
+                    <div className={`grid grid-columns:[auto_auto] gap:2x place-content:end-safe ${placeContentSafeFrameClassName}`}>
                       <span style={{ ...box, minWidth: 104, minHeight: 38 }}>wide</span>
                       <span style={{ ...box, minWidth: 104, minHeight: 38 }}>wide</span>
                     </div>
@@ -1156,17 +1119,17 @@ export function PlaceContentDemo() {
               node: (
                 <div className={alignmentSamplesClassName}>
                   <PlaceContentSample label="place-content:between">
-                    <div className="grid grid-columns:[auto_auto] gap:2x place-content:between" style={placeContentFrame}>
+                    <div className={`grid grid-columns:[auto_auto] gap:2x place-content:between ${placeContentFrameClassName}`}>
                       <Boxes n={4} />
                     </div>
                   </PlaceContentSample>
                   <PlaceContentSample label="place-content:around">
-                    <div className="grid grid-columns:[auto_auto] gap:2x place-content:around" style={placeContentFrame}>
+                    <div className={`grid grid-columns:[auto_auto] gap:2x place-content:around ${placeContentFrameClassName}`}>
                       <Boxes n={4} />
                     </div>
                   </PlaceContentSample>
                   <PlaceContentSample label="place-content:evenly">
-                    <div className="grid grid-columns:[auto_auto] gap:2x place-content:evenly" style={placeContentFrame}>
+                    <div className={`grid grid-columns:[auto_auto] gap:2x place-content:evenly ${placeContentFrameClassName}`}>
                       <Boxes n={4} />
                     </div>
                   </PlaceContentSample>
@@ -1184,7 +1147,7 @@ export function PlaceContentDemo() {
               node: (
                 <div className={alignmentSamplesClassName}>
                   <PlaceContentSample label="place-content:stretch">
-                    <div className="grid grid-columns:[auto_auto] gap:2x place-content:stretch" style={placeContentFrame}>
+                    <div className={`grid grid-columns:[auto_auto] gap:2x place-content:stretch ${placeContentFrameClassName}`}>
                       <Boxes n={4} />
                     </div>
                   </PlaceContentSample>
@@ -1202,27 +1165,27 @@ export function PlaceContentDemo() {
               node: (
                 <div className={alignmentSamplesClassName}>
                   <PlaceContentSample label="place-content:inherit">
-                    <div className="grid grid-columns:[auto_auto] gap:2x place-content:inherit" style={placeContentFrame}>
+                    <div className={`grid grid-columns:[auto_auto] gap:2x place-content:inherit ${placeContentFrameClassName}`}>
                       <Boxes n={4} />
                     </div>
                   </PlaceContentSample>
                   <PlaceContentSample label="place-content:initial">
-                    <div className="grid grid-columns:[auto_auto] gap:2x place-content:initial" style={placeContentFrame}>
+                    <div className={`grid grid-columns:[auto_auto] gap:2x place-content:initial ${placeContentFrameClassName}`}>
                       <Boxes n={4} />
                     </div>
                   </PlaceContentSample>
                   <PlaceContentSample label="place-content:revert">
-                    <div className="grid grid-columns:[auto_auto] gap:2x place-content:revert" style={placeContentFrame}>
+                    <div className={`grid grid-columns:[auto_auto] gap:2x place-content:revert ${placeContentFrameClassName}`}>
                       <Boxes n={4} />
                     </div>
                   </PlaceContentSample>
                   <PlaceContentSample label="place-content:revert-layer">
-                    <div className="grid grid-columns:[auto_auto] gap:2x place-content:revert-layer" style={placeContentFrame}>
+                    <div className={`grid grid-columns:[auto_auto] gap:2x place-content:revert-layer ${placeContentFrameClassName}`}>
                       <Boxes n={4} />
                     </div>
                   </PlaceContentSample>
                   <PlaceContentSample label="place-content:unset">
-                    <div className="grid grid-columns:[auto_auto] gap:2x place-content:unset" style={placeContentFrame}>
+                    <div className={`grid grid-columns:[auto_auto] gap:2x place-content:unset ${placeContentFrameClassName}`}>
                       <Boxes n={4} />
                     </div>
                   </PlaceContentSample>
@@ -1252,17 +1215,17 @@ export function PlaceItemsDemo() {
               node: (
                 <div className={alignmentSamplesClassName}>
                   <PlaceItemsSample label="place-items:center">
-                    <div className="grid grid-columns:3 gap:2x place-items:center" style={placeItemsFrame}>
+                    <div className={`grid grid-columns:3 gap:2x place-items:center ${placeItemsFrameClassName}`}>
                       <Boxes />
                     </div>
                   </PlaceItemsSample>
                   <PlaceItemsSample label="place-items:start">
-                    <div className="grid grid-columns:3 gap:2x place-items:start" style={placeItemsFrame}>
+                    <div className={`grid grid-columns:3 gap:2x place-items:start ${placeItemsFrameClassName}`}>
                       <Boxes />
                     </div>
                   </PlaceItemsSample>
                   <PlaceItemsSample label="place-items:end">
-                    <div className="grid grid-columns:3 gap:2x place-items:end" style={placeItemsFrame}>
+                    <div className={`grid grid-columns:3 gap:2x place-items:end ${placeItemsFrameClassName}`}>
                       <Boxes />
                     </div>
                   </PlaceItemsSample>
@@ -1280,14 +1243,14 @@ export function PlaceItemsDemo() {
               node: (
                 <div className={alignmentSamplesClassName}>
                   <PlaceItemsSample label="place-items:center-safe">
-                    <div className="grid grid-columns:3 gap:2x place-items:center-safe" style={placeItemsSafeFrame}>
+                    <div className={`grid grid-columns:3 gap:2x place-items:center-safe ${placeItemsSafeFrameClassName}`}>
                       <span style={{ ...box, minWidth: 84, minHeight: 44 }}>wide</span>
                       <span style={{ ...box, minWidth: 84, minHeight: 44 }}>wide</span>
                       <span style={{ ...box, minWidth: 84, minHeight: 44 }}>wide</span>
                     </div>
                   </PlaceItemsSample>
                   <PlaceItemsSample label="place-items:end-safe">
-                    <div className="grid grid-columns:3 gap:2x place-items:end-safe" style={placeItemsSafeFrame}>
+                    <div className={`grid grid-columns:3 gap:2x place-items:end-safe ${placeItemsSafeFrameClassName}`}>
                       <span style={{ ...box, minWidth: 84, minHeight: 44 }}>wide</span>
                       <span style={{ ...box, minWidth: 84, minHeight: 44 }}>wide</span>
                       <span style={{ ...box, minWidth: 84, minHeight: 44 }}>wide</span>
@@ -1307,14 +1270,14 @@ export function PlaceItemsDemo() {
               node: (
                 <div className={alignmentSamplesClassName}>
                   <PlaceItemsSample label="place-items:baseline">
-                    <div className="grid grid-columns:3 gap:2x place-items:baseline" style={placeItemsFrame}>
+                    <div className={`grid grid-columns:3 gap:2x place-items:baseline ${placeItemsFrameClassName}`}>
                       <span style={{ ...box, fontSize: 22 }}>1</span>
-                      <span style={box}>2</span>
+                      <span className={boxClassName}>2</span>
                       <span style={{ ...box, fontSize: 13 }}>3</span>
                     </div>
                   </PlaceItemsSample>
                   <PlaceItemsSample label="place-items:stretch">
-                    <div className="grid grid-columns:3 gap:2x place-items:stretch" style={placeItemsFrame}>
+                    <div className={`grid grid-columns:3 gap:2x place-items:stretch ${placeItemsFrameClassName}`}>
                       <Boxes />
                     </div>
                   </PlaceItemsSample>
@@ -1332,27 +1295,27 @@ export function PlaceItemsDemo() {
               node: (
                 <div className={alignmentSamplesClassName}>
                   <PlaceItemsSample label="place-items:inherit">
-                    <div className="grid grid-columns:3 gap:2x place-items:inherit" style={placeItemsFrame}>
+                    <div className={`grid grid-columns:3 gap:2x place-items:inherit ${placeItemsFrameClassName}`}>
                       <Boxes />
                     </div>
                   </PlaceItemsSample>
                   <PlaceItemsSample label="place-items:initial">
-                    <div className="grid grid-columns:3 gap:2x place-items:initial" style={placeItemsFrame}>
+                    <div className={`grid grid-columns:3 gap:2x place-items:initial ${placeItemsFrameClassName}`}>
                       <Boxes />
                     </div>
                   </PlaceItemsSample>
                   <PlaceItemsSample label="place-items:revert">
-                    <div className="grid grid-columns:3 gap:2x place-items:revert" style={placeItemsFrame}>
+                    <div className={`grid grid-columns:3 gap:2x place-items:revert ${placeItemsFrameClassName}`}>
                       <Boxes />
                     </div>
                   </PlaceItemsSample>
                   <PlaceItemsSample label="place-items:revert-layer">
-                    <div className="grid grid-columns:3 gap:2x place-items:revert-layer" style={placeItemsFrame}>
+                    <div className={`grid grid-columns:3 gap:2x place-items:revert-layer ${placeItemsFrameClassName}`}>
                       <Boxes />
                     </div>
                   </PlaceItemsSample>
                   <PlaceItemsSample label="place-items:unset">
-                    <div className="grid grid-columns:3 gap:2x place-items:unset" style={placeItemsFrame}>
+                    <div className={`grid grid-columns:3 gap:2x place-items:unset ${placeItemsFrameClassName}`}>
                       <Boxes />
                     </div>
                   </PlaceItemsSample>
@@ -1382,16 +1345,14 @@ export function PlaceSelfDemo() {
               node: (
                 <div className={alignmentSamplesClassName}>
                   <PlaceSelfSample label="place-self:auto">
-                    <div className="grid grid-columns:2 gap:2x place-items:center" style={placeSelfFrame}>
-                      <span className="place-self:auto" style={box}>
-                        auto
-                      </span>
-                      <span style={box}>2</span>
+                    <div className={`grid grid-columns:2 gap:2x place-items:center ${placeSelfFrameClassName}`}>
+                      <span className={`place-self:auto ${boxClassName}`}>auto</span>
+                      <span className={boxClassName}>2</span>
                     </div>
                   </PlaceSelfSample>
                   <PlaceSelfSample label="place-self:stretch">
-                    <div className="grid grid-columns:2 gap:2x place-items:center" style={placeSelfFrame}>
-                      <span style={box}>1</span>
+                    <div className={`grid grid-columns:2 gap:2x place-items:center ${placeSelfFrameClassName}`}>
+                      <span className={boxClassName}>1</span>
                       <span className="place-self:stretch" style={{ ...box, display: "grid", placeItems: "center" }}>
                         stretch
                       </span>
@@ -1411,30 +1372,24 @@ export function PlaceSelfDemo() {
               node: (
                 <div className={alignmentSamplesClassName}>
                   <PlaceSelfSample label="place-self:start">
-                    <div className="grid grid-columns:3 gap:2x place-items:center" style={placeSelfFrame}>
-                      <span style={box}>1</span>
-                      <span className="place-self:start" style={box}>
-                        start
-                      </span>
-                      <span style={box}>3</span>
+                    <div className={`grid grid-columns:3 gap:2x place-items:center ${placeSelfFrameClassName}`}>
+                      <span className={boxClassName}>1</span>
+                      <span className={`place-self:start ${boxClassName}`}>start</span>
+                      <span className={boxClassName}>3</span>
                     </div>
                   </PlaceSelfSample>
                   <PlaceSelfSample label="place-self:center">
-                    <div className="grid grid-columns:3 gap:2x place-items:start" style={placeSelfFrame}>
-                      <span style={box}>1</span>
-                      <span className="place-self:center" style={box}>
-                        center
-                      </span>
-                      <span style={box}>3</span>
+                    <div className={`grid grid-columns:3 gap:2x place-items:start ${placeSelfFrameClassName}`}>
+                      <span className={boxClassName}>1</span>
+                      <span className={`place-self:center ${boxClassName}`}>center</span>
+                      <span className={boxClassName}>3</span>
                     </div>
                   </PlaceSelfSample>
                   <PlaceSelfSample label="place-self:end">
-                    <div className="grid grid-columns:3 gap:2x place-items:center" style={placeSelfFrame}>
-                      <span style={box}>1</span>
-                      <span className="place-self:end" style={box}>
-                        end
-                      </span>
-                      <span style={box}>3</span>
+                    <div className={`grid grid-columns:3 gap:2x place-items:center ${placeSelfFrameClassName}`}>
+                      <span className={boxClassName}>1</span>
+                      <span className={`place-self:end ${boxClassName}`}>end</span>
+                      <span className={boxClassName}>3</span>
                     </div>
                   </PlaceSelfSample>
                 </div>
@@ -1451,16 +1406,16 @@ export function PlaceSelfDemo() {
               node: (
                 <div className={alignmentSamplesClassName}>
                   <PlaceSelfSample label="place-self:center-safe">
-                    <div className="grid grid-columns:2 gap:2x place-items:start" style={placeSelfSafeFrame}>
-                      <span style={box}>1</span>
+                    <div className={`grid grid-columns:2 gap:2x place-items:start ${placeSelfSafeFrameClassName}`}>
+                      <span className={boxClassName}>1</span>
                       <span className="place-self:center-safe" style={{ ...box, minWidth: 96, minHeight: 44 }}>
                         center safe
                       </span>
                     </div>
                   </PlaceSelfSample>
                   <PlaceSelfSample label="place-self:end-safe">
-                    <div className="grid grid-columns:2 gap:2x place-items:start" style={placeSelfSafeFrame}>
-                      <span style={box}>1</span>
+                    <div className={`grid grid-columns:2 gap:2x place-items:start ${placeSelfSafeFrameClassName}`}>
+                      <span className={boxClassName}>1</span>
                       <span className="place-self:end-safe" style={{ ...box, minWidth: 96, minHeight: 44 }}>
                         end safe
                       </span>
@@ -1480,48 +1435,38 @@ export function PlaceSelfDemo() {
               node: (
                 <div className={alignmentSamplesClassName}>
                   <PlaceSelfSample label="place-self:inherit">
-                    <div className="grid grid-columns:3 gap:2x place-items:center" style={placeSelfFrame}>
-                      <span style={box}>1</span>
-                      <span className="place-self:inherit" style={box}>
-                        inherit
-                      </span>
-                      <span style={box}>3</span>
+                    <div className={`grid grid-columns:3 gap:2x place-items:center ${placeSelfFrameClassName}`}>
+                      <span className={boxClassName}>1</span>
+                      <span className={`place-self:inherit ${boxClassName}`}>inherit</span>
+                      <span className={boxClassName}>3</span>
                     </div>
                   </PlaceSelfSample>
                   <PlaceSelfSample label="place-self:initial">
-                    <div className="grid grid-columns:3 gap:2x place-items:center" style={placeSelfFrame}>
-                      <span style={box}>1</span>
-                      <span className="place-self:initial" style={box}>
-                        initial
-                      </span>
-                      <span style={box}>3</span>
+                    <div className={`grid grid-columns:3 gap:2x place-items:center ${placeSelfFrameClassName}`}>
+                      <span className={boxClassName}>1</span>
+                      <span className={`place-self:initial ${boxClassName}`}>initial</span>
+                      <span className={boxClassName}>3</span>
                     </div>
                   </PlaceSelfSample>
                   <PlaceSelfSample label="place-self:revert">
-                    <div className="grid grid-columns:3 gap:2x place-items:center" style={placeSelfFrame}>
-                      <span style={box}>1</span>
-                      <span className="place-self:revert" style={box}>
-                        revert
-                      </span>
-                      <span style={box}>3</span>
+                    <div className={`grid grid-columns:3 gap:2x place-items:center ${placeSelfFrameClassName}`}>
+                      <span className={boxClassName}>1</span>
+                      <span className={`place-self:revert ${boxClassName}`}>revert</span>
+                      <span className={boxClassName}>3</span>
                     </div>
                   </PlaceSelfSample>
                   <PlaceSelfSample label="place-self:revert-layer">
-                    <div className="grid grid-columns:3 gap:2x place-items:center" style={placeSelfFrame}>
-                      <span style={box}>1</span>
-                      <span className="place-self:revert-layer" style={box}>
-                        revert-layer
-                      </span>
-                      <span style={box}>3</span>
+                    <div className={`grid grid-columns:3 gap:2x place-items:center ${placeSelfFrameClassName}`}>
+                      <span className={boxClassName}>1</span>
+                      <span className={`place-self:revert-layer ${boxClassName}`}>revert-layer</span>
+                      <span className={boxClassName}>3</span>
                     </div>
                   </PlaceSelfSample>
                   <PlaceSelfSample label="place-self:unset">
-                    <div className="grid grid-columns:3 gap:2x place-items:center" style={placeSelfFrame}>
-                      <span style={box}>1</span>
-                      <span className="place-self:unset" style={box}>
-                        unset
-                      </span>
-                      <span style={box}>3</span>
+                    <div className={`grid grid-columns:3 gap:2x place-items:center ${placeSelfFrameClassName}`}>
+                      <span className={boxClassName}>1</span>
+                      <span className={`place-self:unset ${boxClassName}`}>unset</span>
+                      <span className={boxClassName}>3</span>
                     </div>
                   </PlaceSelfSample>
                 </div>
