@@ -34,9 +34,11 @@ describe("BorderRadiusDemo", () => {
     expect(html.includes('data-reference-subgroup="radius-xs"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="radius-ss"')).toEqual(true);
     expect(html.includes(">border-radius</p>")).toEqual(true);
-    expect(html.includes(">border-top-radius</p>")).toEqual(true);
-    expect(html.includes(">border-inline-start-radius</p>")).toEqual(true);
+    expect(html.includes(">border-top-left-radius + border-top-right-radius</p>")).toEqual(true);
+    expect(html.includes(">border-start-start-radius + border-end-start-radius</p>")).toEqual(true);
     expect(html.includes(">border-start-start-radius</p>")).toEqual(true);
+    expect(html.includes(">border-top-radius</p>")).toEqual(false);
+    expect(html.includes(">border-inline-start-radius</p>")).toEqual(false);
     expect(html.includes(">radius-t</p>")).toEqual(false);
     expect(html.includes(">radius-xs</p>")).toEqual(false);
     expect(html.includes(">radius-ss</p>")).toEqual(false);

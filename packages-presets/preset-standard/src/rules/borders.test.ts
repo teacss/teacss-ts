@@ -176,14 +176,15 @@ describe("border-radius (radius family)", () => {
   assertRule("radius:1/2", ".radius\\:1\\/2{border-radius:50%;}");
   assertRule("radius:inherit", ".radius\\:inherit{border-radius:inherit;}");
 
-  assertRule("radius-t:2x", ".radius-t\\:2x{border-top-radius:var(--radius-2x);}");
-  assertRule("radius-r:[10px_28px]", ".radius-r\\:\\[10px_28px\\]{border-right-radius:10px 28px;}");
-  assertRule("radius-b:inherit", ".radius-b\\:inherit{border-bottom-radius:inherit;}");
-  assertRule("radius-l:$edge-radius", ".radius-l\\:\\$edge-radius{border-left-radius:var(--edge-radius);}");
-  assertRule("radius-xs:2x", ".radius-xs\\:2x{border-inline-start-radius:var(--radius-2x);}");
-  assertRule("radius-xe:$edge-radius", ".radius-xe\\:\\$edge-radius{border-inline-end-radius:var(--edge-radius);}");
-  assertRule("radius-ys:[10px_20px/30px_40px]", ".radius-ys\\:\\[10px_20px\\/30px_40px\\]{border-block-start-radius:10px 20px/30px 40px;}");
-  assertRule("radius-ye:2x", ".radius-ye\\:2x{border-block-end-radius:var(--radius-2x);}");
+  assertRule("radius-t:2x", ".radius-t\\:2x{border-top-left-radius:var(--radius-2x);border-top-right-radius:var(--radius-2x);}");
+  assertRule("radius-t:[10px_28px]", ".radius-t\\:\\[10px_28px\\]{border-top-left-radius:10px;border-top-right-radius:28px;}");
+  assertRule("radius-r:[10px_28px]", ".radius-r\\:\\[10px_28px\\]{border-top-right-radius:10px;border-bottom-right-radius:28px;}");
+  assertRule("radius-b:inherit", ".radius-b\\:inherit{border-bottom-right-radius:inherit;border-bottom-left-radius:inherit;}");
+  assertRule("radius-l:$edge-radius", ".radius-l\\:\\$edge-radius{border-top-left-radius:var(--edge-radius);border-bottom-left-radius:var(--edge-radius);}");
+  assertRule("radius-xs:2x", ".radius-xs\\:2x{border-start-start-radius:var(--radius-2x);border-end-start-radius:var(--radius-2x);}");
+  assertRule("radius-xe:$edge-radius", ".radius-xe\\:\\$edge-radius{border-start-end-radius:var(--edge-radius);border-end-end-radius:var(--edge-radius);}");
+  assertRule("radius-ys:[10px_20px/30px_40px]", ".radius-ys\\:\\[10px_20px\\/30px_40px\\]{border-start-start-radius:10px 30px;border-start-end-radius:20px 40px;}");
+  assertRule("radius-ye:2x", ".radius-ye\\:2x{border-end-start-radius:var(--radius-2x);border-end-end-radius:var(--radius-2x);}");
 
   assertRule("radius-tl:1x", ".radius-tl\\:1x{border-top-left-radius:var(--radius-1x);}");
   assertRule("radius-tr:1x", ".radius-tr\\:1x{border-top-right-radius:var(--radius-1x);}");

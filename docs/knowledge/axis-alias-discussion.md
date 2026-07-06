@@ -141,21 +141,21 @@ Width、style、color 采用 `border-<side>-<facet>:` 的顺序。`<side>` 可�
 
 执行合同见 [`v00.05-border-radius-family-migration.md`](../specs/v00.05-border-radius-family-migration.md)。本节保留讨论摘要和设计理由。
 
-Radius 未来改成 `radius-*` 家族。CSS 的 `border-radius`、`border-top-radius`、`border-block-start-radius`、`border-start-start-radius` 等属性,在 TeaCSS 词汇层都归到 `radius-*` 下。
+Radius 未来改成 `radius-*` 家族。CSS 的 `border-radius`、physical/logical corner longhand 等属性,在 TeaCSS 词汇层都归到 `radius-*` 下。`radius-t:` / `radius-xs:` 等 side token 是 TeaCSS 自己的 side-to-corners shorthand,输出两个浏览器已支持的 corner longhand。
 
 旧 `rounded-*` 写法和 direct `border-*-radius:` 写法不保留兼容 alias。因为 TeaCSS 仍处于 pre-1.0 阶段,实现时可以直接迁移 Storybook、vocabulary、skills、测试和示例中的公开写法。
 
 ### Radius 摘要
 
-| CSS 输出属性 | 候选 canonical | 当前实现 |
+| 输出范围 | 候选 canonical | 当前实现 |
 | --- | --- | --- |
 | `border-radius` | `radius:` | `rounded:` |
-| physical side radius | `radius-t:` / `radius-r:` / `radius-b:` / `radius-l:` | `rounded-t:` / `rounded-r:` / `rounded-b:` / `rounded-l:` and direct `border-*-radius:` |
+| physical side corner pair | `radius-t:` / `radius-r:` / `radius-b:` / `radius-l:` | `rounded-t:` / `rounded-r:` / `rounded-b:` / `rounded-l:` and direct `border-*-radius:` |
 | physical corner radius | `radius-tl:` / `radius-tr:` / `radius-bl:` / `radius-br:` | `rounded-tl:` / `rounded-tr:` / `rounded-bl:` / `rounded-br:` |
-| logical side radius | `radius-xs:` / `radius-xe:` / `radius-ys:` / `radius-ye:` | `rounded-bs:` / `rounded-be:` / `rounded-is:` / `rounded-ie:` and direct logical radius tokens |
+| logical side corner pair | `radius-xs:` / `radius-xe:` / `radius-ys:` / `radius-ye:` | `rounded-bs:` / `rounded-be:` / `rounded-is:` / `rounded-ie:` and direct logical radius tokens |
 | logical corner radius | `radius-ss:` / `radius-se:` / `radius-es:` / `radius-ee:` | `rounded-bs-is:` / `rounded-bs-ie:` / `rounded-be-is:` / `rounded-be-ie:` |
 
-`radius-t:`、`radius-r:`、`radius-b:`、`radius-l:`、`radius-xs:`、`radius-xe:`、`radius-ys:`、`radius-ye:` 是 radius 家族批准的 shorthand。它们需要承载 W3C side-radius shorthand 的能力,包括双值和 slash syntax,例如 `radius-t:[10px_28px]`、`radius-ys:[10px_28px/16px_32px]`。
+`radius-t:`、`radius-r:`、`radius-b:`、`radius-l:`、`radius-xs:`、`radius-xe:`、`radius-ys:`、`radius-ye:` 是 radius 家族批准的 shorthand。它们输出自己拥有的两个 corner longhand,并且会把双值和 slash syntax 拆给对应 corner,例如 `radius-t:[10px_28px]`、`radius-ys:[10px_28px/16px_32px]`。
 
 Logical side radius 使用 v00 axis shorthand:`radius-xs:` / `radius-xe:` / `radius-ys:` / `radius-ye:`。这里 `x/y` 表示 inline/block,`s/e` 表示 start/end。不新增 `radius-x:` / `radius-y:` pair,不使用 `radius-x-start:` / `radius-x-end:` / `radius-y-start:` / `radius-y-end:` 作为 canonical,也不使用 CSS logical-side 缩写 `radius-is:` / `radius-ie:` / `radius-bs:` / `radius-be:` 作为 canonical。
 

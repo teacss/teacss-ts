@@ -3821,9 +3821,9 @@ Group order:
 | `radius:none` | `border-radius:0px;` |
 | `radius:full` | `border-radius:calc(infinity * 1px);` |
 | `radius:3x` | `border-radius:var(--radius-3x);` |
-| `radius-t:2x` | `border-top-radius:var(--radius-2x);` |
-| `radius-xs:2x` | `border-inline-start-radius:var(--radius-2x);` |
-| `radius-ys:[10px_20px/30px_40px]` | `border-block-start-radius:10px 20px/30px 40px;` |
+| `radius-t:2x` | `border-top-left-radius:var(--radius-2x);border-top-right-radius:var(--radius-2x);` |
+| `radius-xs:2x` | `border-start-start-radius:var(--radius-2x);border-end-start-radius:var(--radius-2x);` |
+| `radius-ys:[10px_20px/30px_40px]` | `border-start-start-radius:10px 30px;border-start-end-radius:20px 40px;` |
 | … | Storybook 展示剩余 198 条生成示例 |
 
 ### corner

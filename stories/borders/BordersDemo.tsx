@@ -146,14 +146,14 @@ function divideWidthGuidance(value: string, className: string) {
 
 const radiusCssProperties: Record<string, string> = {
   radius: "border-radius",
-  "radius-t": "border-top-radius",
-  "radius-r": "border-right-radius",
-  "radius-b": "border-bottom-radius",
-  "radius-l": "border-left-radius",
-  "radius-xs": "border-inline-start-radius",
-  "radius-xe": "border-inline-end-radius",
-  "radius-ys": "border-block-start-radius",
-  "radius-ye": "border-block-end-radius",
+  "radius-t": "border-top-left-radius + border-top-right-radius",
+  "radius-r": "border-top-right-radius + border-bottom-right-radius",
+  "radius-b": "border-bottom-right-radius + border-bottom-left-radius",
+  "radius-l": "border-top-left-radius + border-bottom-left-radius",
+  "radius-xs": "border-start-start-radius + border-end-start-radius",
+  "radius-xe": "border-start-end-radius + border-end-end-radius",
+  "radius-ys": "border-start-start-radius + border-start-end-radius",
+  "radius-ye": "border-end-start-radius + border-end-end-radius",
   "radius-tl": "border-top-left-radius",
   "radius-tr": "border-top-right-radius",
   "radius-br": "border-bottom-right-radius",
@@ -167,7 +167,7 @@ const radiusPrefixes = Object.keys(radiusCssProperties);
 const radiusGuidanceRows = rowsForGeneratedGuidance(bordersTable, "border-radius", (value, className) => borderGuidance("border-radius", value, className));
 const borderRadiusExampleBaseClassName = "border-width:2 border-color:teal-500";
 const borderRadiusExamplesNote = "Each example focuses on one radius authoring form: all corners, physical side shorthands, logical side shorthands, physical corners, logical corners, and supported value forms.";
-const borderRadiusReferenceNote = "Complete list of theme radius tokens, supported TeaCSS forms, directional radius prefixes, and global keywords. Open when you need the full generated surface.";
+const borderRadiusReferenceNote = "Complete list of theme radius tokens, supported TeaCSS forms, directional radius prefixes, emitted corner properties, and global keywords. Open when you need the full generated surface.";
 const borderRadiusSourceHint = "radius:[10px_20px]";
 
 function radiusCssProperty(className: string) {
@@ -183,14 +183,14 @@ function radiusTarget(className: string) {
   const token = className.slice(0, className.indexOf(":"));
   const key = token.replace(/^radius-?/, "");
   if (key === "") return "all corners";
-  if (key === "t") return "the top side radius shorthand";
-  if (key === "r") return "the right side radius shorthand";
-  if (key === "b") return "the bottom side radius shorthand";
-  if (key === "l") return "the left side radius shorthand";
-  if (key === "xs") return "the inline-start side radius shorthand";
-  if (key === "xe") return "the inline-end side radius shorthand";
-  if (key === "ys") return "the block-start side radius shorthand";
-  if (key === "ye") return "the block-end side radius shorthand";
+  if (key === "t") return "the top corner pair";
+  if (key === "r") return "the right corner pair";
+  if (key === "b") return "the bottom corner pair";
+  if (key === "l") return "the left corner pair";
+  if (key === "xs") return "the inline-start logical corner pair";
+  if (key === "xe") return "the inline-end logical corner pair";
+  if (key === "ys") return "the block-start logical corner pair";
+  if (key === "ye") return "the block-end logical corner pair";
   if (key === "tl") return "the top-left corner";
   if (key === "tr") return "the top-right corner";
   if (key === "bl") return "the bottom-left corner";
@@ -269,12 +269,12 @@ const borderRadiusExampleGroups: readonly CoreExampleGroup<BorderSample>[] = [
   },
   {
     title: "Physical side shorthands",
-    note: "radius-t:, radius-r:, radius-b:, and radius-l: emit the real CSS side-radius shorthand for top, right, bottom, and left.",
+    note: "radius-t:, radius-r:, radius-b:, and radius-l: expand to the two browser-supported corner longhands on that physical side.",
     samples: [radiusSample("radius-t:4x", "top"), radiusSample("radius-r:4x", "right"), radiusSample("radius-b:4x", "bottom"), radiusSample("radius-l:4x", "left")],
   },
   {
     title: "Logical side shorthands",
-    note: "radius-xs:, radius-xe:, radius-ys:, and radius-ye: follow inline/block start and end, so the same class can respond to direction and writing mode.",
+    note: "radius-xs:, radius-xe:, radius-ys:, and radius-ye: expand to the two logical corner longhands on that inline or block side.",
     samples: [radiusSample("radius-xs:4x", "inline start"), radiusSample("radius-xe:4x", "inline end"), radiusSample("radius-ys:4x", "block start"), radiusSample("radius-ye:4x", "block end")],
   },
   {
@@ -289,7 +289,7 @@ const borderRadiusExampleGroups: readonly CoreExampleGroup<BorderSample>[] = [
   },
   {
     title: "Supported value forms",
-    note: "Radius accepts bracketed W3C values, slash syntax for elliptical radii, CSS variables, and global cascade keywords.",
+    note: "Radius accepts bracketed values, slash syntax for elliptical radii, CSS variables, and global cascade keywords. Side shorthands split paired values across their two corners.",
     samples: [radiusSample("radius:[10px_20px]", "two values"), radiusSample("radius-t:[10px_28px]", "side pair"), radiusSample("radius-ys:[10px_28px/16px_32px]", "slash"), radiusSample("radius:$edgeRadius", "variable")],
   },
 ];
@@ -306,10 +306,10 @@ function borderRadiusGuidance(value: string, className: string) {
   if (value === "none") return `Removes rounding from ${target}.`;
   if (value === "full") return `Uses a full pill radius on ${target}.`;
   if (sideShorthand) {
-    if (value.startsWith("[") && value.includes("/")) return `Sets ${target} with W3C slash syntax, so each side corner can have separate horizontal and vertical radii.`;
+    if (value.startsWith("[") && value.includes("/")) return `Sets ${target} with slash syntax, so each owned corner can have separate horizontal and vertical radii.`;
     if (value.startsWith("[") && value.includes("_")) return `Sets ${target}; the two values map to the two corners on that side.`;
     if (value.startsWith("$")) return `Uses a custom property for ${target}.`;
-    return `Uses radius scale ${value} on ${target} and emits the real CSS side-radius shorthand.`;
+    return `Uses radius scale ${value} on ${target} and emits both supported corner longhands.`;
   }
   return `Uses radius scale ${value} on ${target}.`;
 }

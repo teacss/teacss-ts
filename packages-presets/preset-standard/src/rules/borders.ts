@@ -24,15 +24,15 @@ const dirPattern = `(?:${BORDER_DIRS.join("|")})?`;
 const reqDirPattern = `(?:${BORDER_DIRS.join("|")})`; // required direction (no all-sides empty match)
 const cornerSidePattern = "(?:top|right|bottom|left|block-start|block-end|inline-start|inline-end)";
 const cornerNamePattern = "(?:top-left|top-right|bottom-right|bottom-left|start-start|start-end|end-start|end-end)";
-const radiusSidePropertyMap = {
-  t: "border-top-radius",
-  r: "border-right-radius",
-  b: "border-bottom-radius",
-  l: "border-left-radius",
-  xs: "border-inline-start-radius",
-  xe: "border-inline-end-radius",
-  ys: "border-block-start-radius",
-  ye: "border-block-end-radius",
+const radiusSideCornerPropertyMap = {
+  t: ["border-top-left-radius", "border-top-right-radius"],
+  r: ["border-top-right-radius", "border-bottom-right-radius"],
+  b: ["border-bottom-right-radius", "border-bottom-left-radius"],
+  l: ["border-top-left-radius", "border-bottom-left-radius"],
+  xs: ["border-start-start-radius", "border-end-start-radius"],
+  xe: ["border-start-end-radius", "border-end-end-radius"],
+  ys: ["border-start-start-radius", "border-start-end-radius"],
+  ye: ["border-end-start-radius", "border-end-end-radius"],
 } as const;
 const radiusCornerPropertyMap = {
   tl: "border-top-left-radius",
@@ -64,6 +64,62 @@ function radiusValue(value: string, theme: Theme): string | number | undefined {
   if (value === "full") return "calc(infinity * 1px)";
   if (value === "none") return "0px";
   return resolveThemeVariable(theme, "radius", value) ?? h.bracket.cssvar.none.global.fraction.rem(value);
+}
+
+function splitTopLevelSlash(value: string): [string, string | undefined] {
+  let depth = 0;
+  for (let i = 0; i < value.length; i++) {
+    const char = value[i];
+    if (char === "(") depth++;
+    else if (char === ")" && depth > 0) depth--;
+    else if (char === "/" && depth === 0) return [value.slice(0, i).trim(), value.slice(i + 1).trim()];
+  }
+  return [value.trim(), undefined];
+}
+
+function splitTopLevelWhitespace(value: string): string[] {
+  const parts: string[] = [];
+  let depth = 0;
+  let start = 0;
+  for (let i = 0; i < value.length; i++) {
+    const char = value[i];
+    if (char === "(") depth++;
+    else if (char === ")" && depth > 0) depth--;
+    else if (/\s/.test(char) && depth === 0) {
+      const part = value.slice(start, i).trim();
+      if (part) parts.push(part);
+      start = i + 1;
+    }
+  }
+  const tail = value.slice(start).trim();
+  if (tail) parts.push(tail);
+  return parts;
+}
+
+function radiusSideCornerValues(value: string): [string, string] {
+  const [horizontalRaw, verticalRaw] = splitTopLevelSlash(value);
+  const horizontalParts = splitTopLevelWhitespace(horizontalRaw);
+  if (horizontalParts.length === 0 || horizontalParts.length > 2) return [value, value];
+
+  const firstHorizontal = horizontalParts[0];
+  const secondHorizontal = horizontalParts[1] ?? firstHorizontal;
+  if (verticalRaw == null) return [firstHorizontal, secondHorizontal];
+
+  const verticalParts = splitTopLevelWhitespace(verticalRaw);
+  if (verticalParts.length === 0 || verticalParts.length > 2) return [value, value];
+  const firstVertical = verticalParts[0];
+  const secondVertical = verticalParts[1] ?? firstVertical;
+
+  return [`${firstHorizontal} ${firstVertical}`, `${secondHorizontal} ${secondVertical}`];
+}
+
+function radiusSideDeclarations(suffix: keyof typeof radiusSideCornerPropertyMap, value: string | number): Record<string, string | number> {
+  const properties = radiusSideCornerPropertyMap[suffix];
+  const [firstValue, secondValue] = typeof value === "string" ? radiusSideCornerValues(value) : [value, value];
+  return {
+    [properties[0]]: firstValue,
+    [properties[1]]: secondValue,
+  };
 }
 
 function cornerShapeValue(value: string): string | undefined {
@@ -240,14 +296,17 @@ export const borders: Rule<Theme>[] = [
   ],
 
   // ── radius — no bare `radius`, no legacy `rounded-*` aliases ───────────────
-  // Side tokens emit the W3C side-radius shorthands; corner tokens emit the
-  // corresponding corner longhands.
+  // Side tokens emit the two browser-supported corner longhands they own;
+  // corner tokens emit the corresponding single corner longhand.
   [
     new RegExp(`^radius(?:-(${radiusSuffixPattern}))?:(.+)$`),
     (([, suffix, s]: string[], { theme }: RuleContext<Theme>) => {
       const v = radiusValue(s, theme);
       if (v == null) return;
-      const property = suffix ? (radiusSidePropertyMap[suffix as keyof typeof radiusSidePropertyMap] ?? radiusCornerPropertyMap[suffix as keyof typeof radiusCornerPropertyMap]) : "border-radius";
+      if (!suffix) return { "border-radius": v };
+      const side = radiusSideCornerPropertyMap[suffix as keyof typeof radiusSideCornerPropertyMap];
+      if (side) return radiusSideDeclarations(suffix as keyof typeof radiusSideCornerPropertyMap, v);
+      const property = radiusCornerPropertyMap[suffix as keyof typeof radiusCornerPropertyMap];
       return property == null ? undefined : { [property]: v };
     }) as never,
     { autocomplete: ["radius:$radius", "radius:full", "radius:none", "radius-(t|r|b|l|tl|tr|br|bl|xs|xe|ys|ye|ss|se|es|ee):$radius"] },
