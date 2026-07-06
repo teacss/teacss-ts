@@ -3,7 +3,7 @@ import type { CSSProperties, ReactNode } from "react";
 import { DemoCanvasWithReference, DemoSection } from "../_shared/DemoCanvas";
 import { demoSampleGrid, LabeledSample } from "../_shared/DemoPrimitives";
 import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
-import type { RuleReferenceGroup } from "../_shared/RuleTokenGallery";
+import type { RuleReferenceGroup, RuleReferenceSubgroup } from "../_shared/RuleTokenGallery";
 import { StandardGeneratedDemo } from "../_shared/StandardGeneratedSections";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceNaturalColumnsCss, tokenReferenceTitles } from "../_shared/StandardStorySections";
 import { BrowserGatedCssNote } from "../_shared/SupportNotes";
@@ -163,10 +163,20 @@ const radiusCssProperties: Record<string, string> = {
   "radius-es": "border-end-start-radius",
   "radius-ee": "border-end-end-radius",
 };
+const radiusPrefixes = Object.keys(radiusCssProperties);
+const radiusGuidanceRows = rowsForGeneratedGuidance(bordersTable, "border-radius", (value, className) => borderGuidance("border-radius", value, className));
+const borderRadiusExampleBaseClassName = "border-width:2 border-color:teal-500";
+const borderRadiusExamplesNote = "Each example focuses on one radius authoring form: all corners, physical side shorthands, logical side shorthands, physical corners, logical corners, and supported value forms.";
+const borderRadiusReferenceNote = "Complete list of theme radius tokens, supported TeaCSS forms, directional radius prefixes, and global keywords. Open when you need the full generated surface.";
+const borderRadiusSourceHint = "radius:[10px_20px]";
 
 function radiusCssProperty(className: string) {
   const token = className.slice(0, className.indexOf(":"));
   return radiusCssProperties[token] ?? "border-radius";
+}
+
+function radiusPrefix(className: string) {
+  return className.slice(0, className.indexOf(":"));
 }
 
 function radiusTarget(className: string) {
@@ -195,6 +205,97 @@ function radiusTarget(className: string) {
 function isRadiusSideShorthand(className: string) {
   const token = className.slice(0, className.indexOf(":"));
   return /^radius-(?:t|r|b|l|xs|xe|ys|ye)$/.test(token);
+}
+
+function isRadiusThemeRow(row: GeneratedGuidanceRow) {
+  return row.css?.includes("var(--radius-") ?? false;
+}
+
+function radiusReferenceSections(rows: readonly GeneratedGuidanceRow[]): RuleReferenceSubgroup[] {
+  return radiusPrefixes
+    .map((prefix) => {
+      const sectionRows = rows.filter((row) => radiusPrefix(row.className) === prefix);
+      return {
+        title: radiusCssProperties[prefix],
+        dataValue: prefix,
+        rows: referenceRows(sectionRows),
+      };
+    })
+    .filter((section) => section.rows.length > 0);
+}
+
+function BorderRadiusTokenReference() {
+  const themeRows = radiusGuidanceRows.filter(isRadiusThemeRow);
+  const globalRows = radiusGuidanceRows.filter((row) => isGlobalKeywordValue(row.value));
+  const supportedRows = radiusGuidanceRows.filter((row) => !isRadiusThemeRow(row) && !isGlobalKeywordValue(row.value));
+  const groups: RuleReferenceGroup[] = [
+    {
+      title: tokenReferenceTitles.themeTokens,
+      dataValue: "theme-tokens",
+      rows: [],
+      sections: radiusReferenceSections(themeRows),
+    },
+    {
+      title: tokenReferenceTitles.supportedForms,
+      dataValue: "supported-forms",
+      rows: [],
+      sections: radiusReferenceSections(supportedRows),
+    },
+    {
+      title: tokenReferenceTitles.globalKeywords,
+      dataValue: "global-keywords",
+      rows: [],
+      sections: radiusReferenceSections(globalRows),
+    },
+  ];
+
+  return <TokenReferenceGroups groups={groups} anchorPrefix="border-radius" groupDataAttribute="data-family" />;
+}
+
+function radiusSample(className: string, children?: ReactNode, style?: CSSProperties): BorderSample {
+  return {
+    children: children ?? tokenValueFromClassName(className),
+    className,
+    sampleClassName: `${className} ${borderRadiusExampleBaseClassName}`,
+    style,
+  };
+}
+
+const borderRadiusExampleGroups: readonly CoreExampleGroup<BorderSample>[] = [
+  {
+    title: "All corners",
+    note: "radius:* writes border-radius for every corner. Use none for square corners, scale tokens for normal rounding, and full for pill ends.",
+    samples: [radiusSample("radius:none", "none"), radiusSample("radius:1x", "1x"), radiusSample("radius:3x", "3x"), radiusSample("radius:full", "pill")],
+  },
+  {
+    title: "Physical side shorthands",
+    note: "radius-t:, radius-r:, radius-b:, and radius-l: emit the real CSS side-radius shorthand for top, right, bottom, and left.",
+    samples: [radiusSample("radius-t:4x", "top"), radiusSample("radius-r:4x", "right"), radiusSample("radius-b:4x", "bottom"), radiusSample("radius-l:4x", "left")],
+  },
+  {
+    title: "Logical side shorthands",
+    note: "radius-xs:, radius-xe:, radius-ys:, and radius-ye: follow inline/block start and end, so the same class can respond to direction and writing mode.",
+    samples: [radiusSample("radius-xs:4x", "inline start"), radiusSample("radius-xe:4x", "inline end"), radiusSample("radius-ys:4x", "block start"), radiusSample("radius-ye:4x", "block end")],
+  },
+  {
+    title: "Physical corners",
+    note: "Physical corner tokens target one concrete corner. Combine them when opposite or adjacent corners need different rounding.",
+    samples: [radiusSample("radius-tl:4x", "top left"), radiusSample("radius-tr:4x", "top right"), radiusSample("radius-br:4x", "bottom right"), radiusSample("radius-bl:4x", "bottom left")],
+  },
+  {
+    title: "Logical corners",
+    note: "Logical corner tokens use start/end pairs: ss, se, es, and ee. They track direction and writing mode instead of physical top/left names.",
+    samples: [radiusSample("radius-ss:4x", "start start"), radiusSample("radius-se:4x", "start end"), radiusSample("radius-es:4x", "end start"), radiusSample("radius-ee:4x", "end end")],
+  },
+  {
+    title: "Supported value forms",
+    note: "Radius accepts bracketed W3C values, slash syntax for elliptical radii, CSS variables, and global cascade keywords.",
+    samples: [radiusSample("radius:[10px_20px]", "two values"), radiusSample("radius-t:[10px_28px]", "side pair"), radiusSample("radius-ys:[10px_28px/16px_32px]", "slash"), radiusSample("radius:$edgeRadius", "variable")],
+  },
+];
+
+function BorderRadiusExamplesSection() {
+  return <CoreExampleGroups groups={borderRadiusExampleGroups} listAttribute="data-borderradius-example-list" renderSamples={(group) => <BorderSamples samples={group.samples} />} rowAttribute="data-borderradius-example-row" sourceHint={borderRadiusSourceHint} />;
 }
 
 function borderRadiusGuidance(value: string, className: string) {
@@ -696,61 +797,9 @@ export function BorderStyleDemo() {
 
 export function BorderRadiusDemo() {
   return (
-    <BorderCanvas
-      title="border-radius"
-      intro="Corner rounding from the scale, per-side radius shorthands, and physical or logical corners."
-      property="border-radius"
-      label="radius:"
-      note="radius:* writes border-radius. Side tokens such as radius-t: and radius-ys: emit the W3C side-radius shorthand; x/y mean inline/block, and s/e mean start/end."
-    >
-      <DemoSection label="radius:none" note="Square corners - no rounding.">
-        <div className="radius:none border-width:2 border-color:teal-500" style={box}>
-          none
-        </div>
-      </DemoSection>
-
-      <DemoSection label="radius:1x" note="A small radius from the scale.">
-        <div className="radius:1x border-width:2 border-color:teal-500" style={box}>
-          1x
-        </div>
-      </DemoSection>
-
-      <DemoSection label="radius:3x" note="A larger radius from the scale.">
-        <div className="radius:3x border-width:2 border-color:teal-500" style={box}>
-          3x
-        </div>
-      </DemoSection>
-
-      <DemoSection label="radius-t:3x" note="Uses the top side-radius shorthand.">
-        <div className="radius-t:3x border-width:2 border-color:teal-500" style={box}>
-          top side
-        </div>
-      </DemoSection>
-
-      <DemoSection label="radius-tl:4x radius-br:4x" note="Per-corner radii on opposite corners.">
-        <div className="radius-tl:4x radius-br:4x border-width:2 border-color:teal-500" style={box}>
-          diagonal corners
-        </div>
-      </DemoSection>
-
-      <DemoSection label="radius:full" note="A full radius rounds the ends into a pill (or a circle when square).">
-        <div className="radius:full border-width:2 border-color:teal-500" style={box}>
-          pill
-        </div>
-      </DemoSection>
-
-      <DemoSection label="radius-t:[10px_28px]" note="The side shorthand maps the first value to the first corner on that side and the second value to the other corner.">
-        <div className="radius-t:[10px_28px] border-width:2 border-color:teal-500" style={box}>
-          top side shorthand
-        </div>
-      </DemoSection>
-
-      <DemoSection label="radius-ys:[10px_28px/16px_32px]" note="Slash syntax gives each block-start corner separate horizontal and vertical radii.">
-        <div className="radius-ys:[10px_28px/16px_32px] border-width:2 border-color:teal-500" style={box}>
-          logical side shorthand
-        </div>
-      </DemoSection>
-    </BorderCanvas>
+    <DemoCanvasWithReference title="border-radius" intro="Corner rounding from the scale, per-side radius shorthands, and physical or logical corners." examplesNote={borderRadiusExamplesNote} reference={<BorderRadiusTokenReference />} referenceNote={borderRadiusReferenceNote}>
+      <BorderRadiusExamplesSection />
+    </DemoCanvasWithReference>
   );
 }
 
