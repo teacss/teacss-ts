@@ -164,7 +164,7 @@ describe("StandardGeneratedTokenReference", () => {
     expect(html.match(/class="rr-token-list"/g)?.length).toEqual(2);
   });
 
-  it("splits inset references by concrete TeaCSS prefix across value groups", () => {
+  it("labels inset references by CSS property while preserving TeaCSS prefix groups", () => {
     const rows = [
       standardGeneratedReferenceRow("inset-y:auto", "inset-block:auto;", "Leaves the block axis auto."),
       standardGeneratedReferenceRow("top:full", "top:100%;", "Moves from the top edge by the full size."),
@@ -176,6 +176,7 @@ describe("StandardGeneratedTokenReference", () => {
       standardGeneratedReferenceRow("inset:inherit", "inset:inherit;", "Inherits all inset edges."),
       standardGeneratedReferenceRow("top:unset", "top:unset;", "Unsets top."),
       standardGeneratedReferenceRow("inset-x-end:revert", "inset-inline-end:revert;", "Reverts the inline end edge."),
+      standardGeneratedReferenceRow("inset-y-end:unset", "inset-block-end:unset;", "Unsets the block end edge."),
     ];
 
     const html = renderToStaticMarkup(<StandardGeneratedTokenReference anchorPrefix="inset-test" property="inset" rows={rows} />);
@@ -190,9 +191,20 @@ describe("StandardGeneratedTokenReference", () => {
     expect(html.includes('data-reference-subgroup="inset-x-start"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="inset-x-end"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="inset-y-start"')).toEqual(true);
+    expect(html.includes('data-reference-subgroup="inset-y-end"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="start"')).toEqual(false);
     expect(html.includes('data-reference-subgroup="inset-block"')).toEqual(false);
     expect(html.includes('data-reference-subgroup="inset-inline"')).toEqual(false);
-    expect(html.match(/class="rr-token-list"/g)?.length).toEqual(10);
+    expect(html.includes(">inset-inline<")).toEqual(true);
+    expect(html.includes(">inset-block<")).toEqual(true);
+    expect(html.includes(">inset-inline-start<")).toEqual(true);
+    expect(html.includes(">inset-inline-end<")).toEqual(true);
+    expect(html.includes(">inset-block-start<")).toEqual(true);
+    expect(html.includes(">inset-block-end<")).toEqual(true);
+    expect(/<p style="[^"]*">inset-x<\/p>/.test(html)).toEqual(false);
+    expect(/<p style="[^"]*">inset-y<\/p>/.test(html)).toEqual(false);
+    expect(/<p style="[^"]*">inset-x-start<\/p>/.test(html)).toEqual(false);
+    expect(/<p style="[^"]*">inset-y-end<\/p>/.test(html)).toEqual(false);
+    expect(html.match(/class="rr-token-list"/g)?.length).toEqual(11);
   });
 });
