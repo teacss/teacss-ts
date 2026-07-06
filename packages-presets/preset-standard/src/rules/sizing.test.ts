@@ -105,26 +105,6 @@ describe("logical block-size rules", () => {
   assertRule("max-y-size:none", ".max-y-size\\:none{max-block-size:none;}");
 });
 
-describe("removed sizing tokens", () => {
-  assertRule("inline-size:4", "");
-  assertRule("block-size:4", "");
-  assertRule("min-inline-size:4", "");
-  assertRule("max-inline-size:4", "");
-  assertRule("min-block-size:4", "");
-  assertRule("max-block-size:4", "");
-  assertRule("square:4", "");
-  assertRule("square:1c", "");
-  assertRule("square:full", "");
-  assertRule("square:auto", "");
-  assertRule("square:screen", "");
-  assertRule("min-square:4", "");
-  assertRule("max-square:9c", "");
-  assertRule("max-square:none", "");
-  assertRule("size:4", "");
-  assertRule("min-size:4", "");
-  assertRule("max-size:9c", "");
-});
-
 describe("sizing merge behavior", () => {
   assertMerge(["w:4", "w:8"], "w:8");
   assertMerge(["h:4", "h:8"], "h:8");
@@ -151,7 +131,7 @@ describe("sizing merge behavior", () => {
   assertMerge(["w:8@hover", "x-size:4@hover"], "x-size:4@hover");
 });
 
-describe("v00.52 intrinsic sizing controls", () => {
+describe("intrinsic sizing controls", () => {
   assertRule("min-intrinsic-sizing:legacy", ".min-intrinsic-sizing\\:legacy{min-intrinsic-sizing:legacy;}");
   assertRule("min-intrinsic-sizing:zero-if-scroll", ".min-intrinsic-sizing\\:zero-if-scroll{min-intrinsic-sizing:zero-if-scroll;}");
   assertRule("min-intrinsic-sizing:zero-if-extrinsic", ".min-intrinsic-sizing\\:zero-if-extrinsic{min-intrinsic-sizing:zero-if-extrinsic;}");

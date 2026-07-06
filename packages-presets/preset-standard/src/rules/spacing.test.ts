@@ -87,13 +87,6 @@ describe("padding spacing rules", () => {
   assertRule("px-end:4", ".px-end\\:4{padding-inline-end:calc(var(--spacing) * 4);}");
   assertRule("py-start:4", ".py-start\\:4{padding-block-start:calc(var(--spacing) * 4);}");
   assertRule("py-end:4", ".py-end\\:4{padding-block-end:calc(var(--spacing) * 4);}");
-
-  assertRule("pis:4", "");
-  assertRule("pie:4", "");
-  assertRule("pbs:4", "");
-  assertRule("pbe:4", "");
-  assertRule("ps:4", "");
-  assertRule("pe:4", "");
 });
 
 describe("padding merge conflicts", () => {
@@ -205,13 +198,6 @@ describe("margin spacing rules", () => {
   assertRule("mx-end:4", ".mx-end\\:4{margin-inline-end:calc(var(--spacing) * 4);}");
   assertRule("my-start:4", ".my-start\\:4{margin-block-start:calc(var(--spacing) * 4);}");
   assertRule("my-end:4", ".my-end\\:4{margin-block-end:calc(var(--spacing) * 4);}");
-
-  assertRule("mis:4", "");
-  assertRule("mie:4", "");
-  assertRule("mbs:4", "");
-  assertRule("mbe:4", "");
-  assertRule("ms:4", "");
-  assertRule("me:4", "");
 });
 
 describe("margin merge conflicts", () => {

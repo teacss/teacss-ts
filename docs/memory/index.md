@@ -14,3 +14,4 @@ This folder stores durable project notes explicitly requested by the user or dis
 
 - [Language Contract](language-contract.md): durable syntax and package-boundary rules for TeaCSS.
 - [Documentation Standard](documentation-standard.md): durable documentation placement and writing rules.
+- [Sizing and Spacing Review Lock](sizing-spacing-review-lock.md): user-approved sizing and spacing standard rule families require explicit approval before future changes.
