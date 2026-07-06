@@ -33,7 +33,7 @@ TeaCSS 不把 `x = inline`、`y = block` 定义成全局规则。
 | 家族 | `x/y` 语义 | 状态 |
 | --- | --- | --- |
 | spacing | `x` 表示 inline pair,`y` 表示 block pair;`x-start` 等表示 logical edge | 已固化到 spec |
-| sizing | 只在 logical size 名称里用 `x/y`;physical `w/h` 不变;移除 paired size shorthand | 已固化到 spec |
+| sizing | logical size 使用完整 `inline-size` / `block-size`;physical `w/h` 不变;移除 paired size shorthand | 已固化到 spec |
 | border line / paint / width / style / color | 可使用 `border-x`、`border-y`、`border-x-start`、`border-y-end` 等家族局部 axis/edge 词汇 | 工作方案 |
 | radius | 不再归入 `border-*`;改为 `radius-*`;logical side 使用 `inline-start` / `inline-end` / `block-start` / `block-end`;不提供 `x/y` pair;旧 `rounded-*` 和 direct `border-*-radius:` 不保留兼容写法 | 已拆成 draft spec |
 | inset | 参考 spacing:`x` 表示 logical inline pair,`y` 表示 logical block pair;`x-start` 等表示 logical edge | 已进入 draft spec |
@@ -51,7 +51,7 @@ Spacing 和 sizing 的执行合同已迁移到 [`v00.01-spacing-sizing-axis-alia
 - `pis:`、`pie:`、`pbs:`、`pbe:`、`mis:`、`mie:`、`mbs:`、`mbe:` 不保留兼容 alias。
 - Physical spacing side 保持 `pt:`、`pr:`、`pb:`、`pl:`、`mt:`、`mr:`、`mb:`、`ml:`,不改成 `p-top:` 或 `m-right:`。
 - `space-x:` / `space-y:` 保持 canonical,不新增 `space-x-start:` 或 `space-y-end:`。
-- Logical size 改用 `x-size:`、`y-size:`、`min-x-size:`、`max-x-size:`、`min-y-size:`、`max-y-size:`。
+- Logical size 使用 `inline-size:`、`block-size:`、`min-inline-size:`、`max-inline-size:`、`min-block-size:`、`max-block-size:`;不使用 `x-size:` / `y-size:` 这一组 alias。
 - Physical size 保持 `w:`、`h:`、`min-w:`、`max-w:`、`min-h:`、`max-h:`。
 - `square:`、`min-square:`、`max-square:` 移除,不提供替代 shorthand;需要同时设置两轴时使用成对的 physical size token。
 - `min-intrinsic-sizing:` 和 `interpolate-size:` 不变。
