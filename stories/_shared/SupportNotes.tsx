@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-const supportNoteClassName = "mt:[10px] mx:0 mb:0 max-w:[680px] font-size:[13px] line-height:[1.5] text-color:[color-mix(in_oklab,currentColor_72%,transparent)]";
+const supportNoteClassName = "mt:[10px] m-x:0 mb:0 max-w:[680px] font-size:[13px] line-height:[1.5] text-color:[color-mix(in_oklab,currentColor_72%,transparent)]";
 
 export function BrowserGatedNote({ children }: { children: ReactNode }) {
   return (

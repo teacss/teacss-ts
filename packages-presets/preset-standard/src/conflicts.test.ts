@@ -4,7 +4,7 @@ import { conflicts } from "./conflicts";
 import { presetStandard } from "./index";
 import { cn } from "./merge";
 
-const spacingDirections = "(?:xs|xe|ys|ye|x|y|t|r|b|l)?";
+const spacingDirections = "(?:-(?:xs|xe|ys|ye|x|y)|[trbl])?";
 const directions = "(?:x|y|t|r|b|l|is|ie|bs|be)?";
 
 function overlapProbe(prefix: string): string {
@@ -360,18 +360,30 @@ describe("standard conflict table", () => {
     expect(conflicts.keywords["text-truncate"]).toContain("text-overflow");
     expect(conflicts.overlaps.p).toContain("padding-left");
     expect(conflicts.overlaps.p).toContain("padding-inline-start");
-    expect(conflicts.overlaps.px).toEqual(["padding-inline-start", "padding-inline-end"]);
-    expect(conflicts.overlaps.py).toEqual(["padding-block-start", "padding-block-end"]);
-    expect(conflicts.overlaps.pxs).toEqual(["padding-inline-start"]);
-    expect(conflicts.overlaps.pxe).toEqual(["padding-inline-end"]);
-    expect(conflicts.overlaps.pys).toEqual(["padding-block-start"]);
-    expect(conflicts.overlaps.pye).toEqual(["padding-block-end"]);
-    expect(conflicts.overlaps.mx).toEqual(["margin-inline-start", "margin-inline-end"]);
-    expect(conflicts.overlaps.my).toEqual(["margin-block-start", "margin-block-end"]);
-    expect(conflicts.overlaps.mxs).toEqual(["margin-inline-start"]);
-    expect(conflicts.overlaps.mxe).toEqual(["margin-inline-end"]);
-    expect(conflicts.overlaps.mys).toEqual(["margin-block-start"]);
-    expect(conflicts.overlaps.mye).toEqual(["margin-block-end"]);
+    expect(conflicts.overlaps["p-x"]).toEqual(["padding-inline-start", "padding-inline-end"]);
+    expect(conflicts.overlaps["p-y"]).toEqual(["padding-block-start", "padding-block-end"]);
+    expect(conflicts.overlaps["p-xs"]).toEqual(["padding-inline-start"]);
+    expect(conflicts.overlaps["p-xe"]).toEqual(["padding-inline-end"]);
+    expect(conflicts.overlaps["p-ys"]).toEqual(["padding-block-start"]);
+    expect(conflicts.overlaps["p-ye"]).toEqual(["padding-block-end"]);
+    expect(conflicts.overlaps["m-x"]).toEqual(["margin-inline-start", "margin-inline-end"]);
+    expect(conflicts.overlaps["m-y"]).toEqual(["margin-block-start", "margin-block-end"]);
+    expect(conflicts.overlaps["m-xs"]).toEqual(["margin-inline-start"]);
+    expect(conflicts.overlaps["m-xe"]).toEqual(["margin-inline-end"]);
+    expect(conflicts.overlaps["m-ys"]).toEqual(["margin-block-start"]);
+    expect(conflicts.overlaps["m-ye"]).toEqual(["margin-block-end"]);
+    expect(conflicts.overlaps.px).toBeUndefined();
+    expect(conflicts.overlaps.py).toBeUndefined();
+    expect(conflicts.overlaps.pxs).toBeUndefined();
+    expect(conflicts.overlaps.pxe).toBeUndefined();
+    expect(conflicts.overlaps.pys).toBeUndefined();
+    expect(conflicts.overlaps.pye).toBeUndefined();
+    expect(conflicts.overlaps.mx).toBeUndefined();
+    expect(conflicts.overlaps.my).toBeUndefined();
+    expect(conflicts.overlaps.mxs).toBeUndefined();
+    expect(conflicts.overlaps.mxe).toBeUndefined();
+    expect(conflicts.overlaps.mys).toBeUndefined();
+    expect(conflicts.overlaps.mye).toBeUndefined();
     expect(conflicts.overlaps["padding-inline"]).toBeUndefined();
     expect(conflicts.overlaps["padding-inline-start"]).toBeUndefined();
     expect(conflicts.overlaps["padding-inline-end"]).toBeUndefined();
@@ -519,7 +531,7 @@ describe("standard conflict table", () => {
 describe("pre-bound cn (preset-standard/merge)", () => {
   it("merges with the standard table, zero-config", () => {
     expect(cn("p:4 flex", "p:8")).toBe("flex p:8");
-    expect(cn("p:4", "px:8")).toBe("p:4 px:8");
+    expect(cn("p:4", "p-x:8")).toBe("p:4 p-x:8");
     expect(cn("flex", "hidden")).toBe("hidden");
     expect(cn("display:block", "hidden")).toBe("hidden");
     expect(cn("border-box", "box-sizing:content")).toBe("box-sizing:content");
@@ -530,8 +542,8 @@ describe("pre-bound cn (preset-standard/merge)", () => {
 describe("generator.merge (bound to resolved conflicts)", () => {
   it("merges using the preset's conflicts", async () => {
     const tea = await createGenerator({ presets: [presetStandard()] });
-    expect(tea.merge("p:4", "px:8")).toBe("p:4 px:8");
-    expect(tea.merge("pxs:4", "px:8")).toBe("px:8");
+    expect(tea.merge("p:4", "p-x:8")).toBe("p:4 p-x:8");
+    expect(tea.merge("p-xs:4", "p-x:8")).toBe("p-x:8");
     expect(tea.merge("flex", "hidden")).toBe("hidden");
     expect(tea.merge("transition-duration:300", "transition")).toBe("transition");
   });

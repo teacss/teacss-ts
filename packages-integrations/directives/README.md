@@ -9,13 +9,13 @@ This package expands authoring helpers such as `@apply`, `@screen`,
 
 ```css
 .button {
-  @apply px:4 py:2 border-radius:2;
+  @apply p-x:4 p-y:2 radius:2;
   color: theme("colors.red.500");
 }
 
 @screen md {
   .button {
-    @apply px:6;
+    @apply p-x:6;
   }
 }
 ```

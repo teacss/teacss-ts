@@ -6,7 +6,7 @@ import { type RuleGuidanceRow, type RuleReferenceGroup, rulePreviewRowClassName 
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
 import { referenceRows, rowsByClassName, rowsByTokenValue } from "../_shared/tokenReferenceRows";
 
-const cellClassName = "border:[1px_solid_rgb(94_234_212)] py:[6px] px:[10px] bg-color:white";
+const cellClassName = "border:[1px_solid_rgb(94_234_212)] p-y:[6px] p-x:[10px] bg-color:white";
 const captionClassName = "p:[4px] text-color:zinc-500";
 const tableWidthClassName = "w:[320px]";
 const narrowColumnClassName = "w:[80px]";

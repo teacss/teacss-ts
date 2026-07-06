@@ -39,12 +39,12 @@ function spacingAtoms(family: string): string[] {
 function spacingBox(prefix: string, family: string): Overlaps {
   return {
     [`${prefix}`]: spacingAtoms(family),
-    [`${prefix}x`]: [`${family}-inline-start`, `${family}-inline-end`],
-    [`${prefix}y`]: [`${family}-block-start`, `${family}-block-end`],
-    [`${prefix}xs`]: [`${family}-inline-start`],
-    [`${prefix}xe`]: [`${family}-inline-end`],
-    [`${prefix}ys`]: [`${family}-block-start`],
-    [`${prefix}ye`]: [`${family}-block-end`],
+    [`${prefix}-x`]: [`${family}-inline-start`, `${family}-inline-end`],
+    [`${prefix}-y`]: [`${family}-block-start`, `${family}-block-end`],
+    [`${prefix}-xs`]: [`${family}-inline-start`],
+    [`${prefix}-xe`]: [`${family}-inline-end`],
+    [`${prefix}-ys`]: [`${family}-block-start`],
+    [`${prefix}-ye`]: [`${family}-block-end`],
     [`${prefix}t`]: sideAtoms(family, physicalDirectionMap.t),
     [`${prefix}r`]: sideAtoms(family, physicalDirectionMap.r),
     [`${prefix}b`]: sideAtoms(family, physicalDirectionMap.b),

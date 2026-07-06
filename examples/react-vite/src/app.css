@@ -7,7 +7,7 @@
 }
 
 .demo-button {
-  @apply inline-flex align-items:center radius:2x bg-color:brand-500 px:4 py:2 text-color:white transition:colors;
+  @apply inline-flex align-items:center radius:2x bg-color:brand-500 p-x:4 p-y:2 text-color:white transition:colors;
 }
 
 .demo-button:hover {

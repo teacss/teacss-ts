@@ -2,7 +2,8 @@ import type { CSSEntries, Rule, RuleContext } from "@teacss/core";
 import { defineProperty, h, insetEdgeMap, notLastChildSelector, numberResolver, resolveSpacingValue, resolveThemeVariable } from "../helpers";
 import type { Theme } from "../types";
 
-const directionPattern = "(?:xs|xe|ys|ye|x|y|r|l|t|b)?";
+const logicalDirectionPattern = "(?:xs|xe|ys|ye|x|y)";
+const physicalDirectionPattern = "(?:r|l|t|b)";
 
 const spacingDirectionMap = {
   "": [""],
@@ -59,10 +60,11 @@ function createSpacingRule(prefix: "p" | "m", property: "padding" | "margin", au
   // Negative is written in the value (`m:-4`), per v00 §值 4 — there is no
   // property-side `-m:4`. The value may therefore start with `-`.
   return [
-    new RegExp(`^${prefix}(${directionPattern}):(.+)$`),
-    (([, direction, size]: string[], { theme }: RuleContext<Theme>): CSSEntries | undefined => {
+    new RegExp(`^${prefix}(?:-(${logicalDirectionPattern})|(${physicalDirectionPattern}))?:(.+)$`),
+    (([, logicalDirection, physicalDirection, size]: string[], { theme }: RuleContext<Theme>): CSSEntries | undefined => {
       const v = resolveSpacingValue(size, theme);
       if (v == null) return;
+      const direction = (logicalDirection || physicalDirection || "") as SpacingDirection;
       return spacingDirectionMap[direction as SpacingDirection].map((item) => [`${property}${item}`, v]);
     }) as never,
     { autocomplete },
@@ -92,8 +94,8 @@ function edgeRule(token: string, properties: string[]): Rule<Theme> {
 }
 
 export const spacing: Rule<Theme>[] = [
-  createSpacingRule("p", "padding", ["p:<multiplier>", "p(x|y|xs|xe|ys|ye|t|r|b|l):<multiplier>", "p:0", "p(x|y|xs|xe|ys|ye|t|r|b|l):0", "p:<num>", "p(x|y|xs|xe|ys|ye|t|r|b|l):<num>"]),
-  createSpacingRule("m", "margin", ["m:<multiplier>", "m(x|y|xs|xe|ys|ye|t|r|b|l):<multiplier>", "m:auto", "m(x|y|xs|xe|ys|ye|t|r|b|l):auto", "m:0", "m(x|y|xs|xe|ys|ye|t|r|b|l):0", "m:<num>", "m(x|y|xs|xe|ys|ye|t|r|b|l):<num>"]),
+  createSpacingRule("p", "padding", ["p:<multiplier>", "p-(x|y|xs|xe|ys|ye):<multiplier>", "p(t|r|b|l):<multiplier>", "p:0", "p-(x|y|xs|xe|ys|ye):0", "p(t|r|b|l):0", "p:<num>", "p-(x|y|xs|xe|ys|ye):<num>", "p(t|r|b|l):<num>"]),
+  createSpacingRule("m", "margin", ["m:<multiplier>", "m-(x|y|xs|xe|ys|ye):<multiplier>", "m(t|r|b|l):<multiplier>", "m:auto", "m-(x|y|xs|xe|ys|ye):auto", "m(t|r|b|l):auto", "m:0", "m-(x|y|xs|xe|ys|ye):0", "m(t|r|b|l):0", "m:<num>", "m-(x|y|xs|xe|ys|ye):<num>", "m(t|r|b|l):<num>"]),
 
   ...Object.entries(insetEdgeMap).map(([token, props]) => edgeRule(token, props)),
 

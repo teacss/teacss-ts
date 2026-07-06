@@ -12,7 +12,7 @@ const helperClassName = cn("mt:1 text-color:slate-850", expanded && "text-color:
 export function ColorCases() {
   return (
     <main className="flex flex-direction:column gap:4 p:4 bg-color:slate-950 text-color:slate-100">
-      <section data-case="property operator number" className="p:4 m:-4 px:8 py:2 gap:4 w:full h:32 top:4 inset:0 z:10 opacity:50" />
+      <section data-case="property operator number" className="p:4 m:-4 p-x:8 p-y:2 gap:4 w:full h:32 top:4 inset:0 z:10 opacity:50" />
 
       <section data-case="bare class utilities" className="flex block hidden relative grid inline-flex" />
 

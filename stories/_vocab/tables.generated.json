@@ -92,219 +92,219 @@
         "css": "padding:var(--spacing-9x);"
       },
       {
-        "class": "px:1x",
+        "class": "p-x:1x",
         "css": "padding-inline:var(--spacing-1x);"
       },
       {
-        "class": "px:2x",
+        "class": "p-x:2x",
         "css": "padding-inline:var(--spacing-2x);"
       },
       {
-        "class": "px:3x",
+        "class": "p-x:3x",
         "css": "padding-inline:var(--spacing-3x);"
       },
       {
-        "class": "px:4x",
+        "class": "p-x:4x",
         "css": "padding-inline:var(--spacing-4x);"
       },
       {
-        "class": "px:5x",
+        "class": "p-x:5x",
         "css": "padding-inline:var(--spacing-5x);"
       },
       {
-        "class": "px:6x",
+        "class": "p-x:6x",
         "css": "padding-inline:var(--spacing-6x);"
       },
       {
-        "class": "px:7x",
+        "class": "p-x:7x",
         "css": "padding-inline:var(--spacing-7x);"
       },
       {
-        "class": "px:8x",
+        "class": "p-x:8x",
         "css": "padding-inline:var(--spacing-8x);"
       },
       {
-        "class": "px:9x",
+        "class": "p-x:9x",
         "css": "padding-inline:var(--spacing-9x);"
       },
       {
-        "class": "py:1x",
+        "class": "p-y:1x",
         "css": "padding-block:var(--spacing-1x);"
       },
       {
-        "class": "py:2x",
+        "class": "p-y:2x",
         "css": "padding-block:var(--spacing-2x);"
       },
       {
-        "class": "py:3x",
+        "class": "p-y:3x",
         "css": "padding-block:var(--spacing-3x);"
       },
       {
-        "class": "py:4x",
+        "class": "p-y:4x",
         "css": "padding-block:var(--spacing-4x);"
       },
       {
-        "class": "py:5x",
+        "class": "p-y:5x",
         "css": "padding-block:var(--spacing-5x);"
       },
       {
-        "class": "py:6x",
+        "class": "p-y:6x",
         "css": "padding-block:var(--spacing-6x);"
       },
       {
-        "class": "py:7x",
+        "class": "p-y:7x",
         "css": "padding-block:var(--spacing-7x);"
       },
       {
-        "class": "py:8x",
+        "class": "p-y:8x",
         "css": "padding-block:var(--spacing-8x);"
       },
       {
-        "class": "py:9x",
+        "class": "p-y:9x",
         "css": "padding-block:var(--spacing-9x);"
       },
       {
-        "class": "pxs:1x",
+        "class": "p-xs:1x",
         "css": "padding-inline-start:var(--spacing-1x);"
       },
       {
-        "class": "pxs:2x",
+        "class": "p-xs:2x",
         "css": "padding-inline-start:var(--spacing-2x);"
       },
       {
-        "class": "pxs:3x",
+        "class": "p-xs:3x",
         "css": "padding-inline-start:var(--spacing-3x);"
       },
       {
-        "class": "pxs:4x",
+        "class": "p-xs:4x",
         "css": "padding-inline-start:var(--spacing-4x);"
       },
       {
-        "class": "pxs:5x",
+        "class": "p-xs:5x",
         "css": "padding-inline-start:var(--spacing-5x);"
       },
       {
-        "class": "pxs:6x",
+        "class": "p-xs:6x",
         "css": "padding-inline-start:var(--spacing-6x);"
       },
       {
-        "class": "pxs:7x",
+        "class": "p-xs:7x",
         "css": "padding-inline-start:var(--spacing-7x);"
       },
       {
-        "class": "pxs:8x",
+        "class": "p-xs:8x",
         "css": "padding-inline-start:var(--spacing-8x);"
       },
       {
-        "class": "pxs:9x",
+        "class": "p-xs:9x",
         "css": "padding-inline-start:var(--spacing-9x);"
       },
       {
-        "class": "pxe:1x",
+        "class": "p-xe:1x",
         "css": "padding-inline-end:var(--spacing-1x);"
       },
       {
-        "class": "pxe:2x",
+        "class": "p-xe:2x",
         "css": "padding-inline-end:var(--spacing-2x);"
       },
       {
-        "class": "pxe:3x",
+        "class": "p-xe:3x",
         "css": "padding-inline-end:var(--spacing-3x);"
       },
       {
-        "class": "pxe:4x",
+        "class": "p-xe:4x",
         "css": "padding-inline-end:var(--spacing-4x);"
       },
       {
-        "class": "pxe:5x",
+        "class": "p-xe:5x",
         "css": "padding-inline-end:var(--spacing-5x);"
       },
       {
-        "class": "pxe:6x",
+        "class": "p-xe:6x",
         "css": "padding-inline-end:var(--spacing-6x);"
       },
       {
-        "class": "pxe:7x",
+        "class": "p-xe:7x",
         "css": "padding-inline-end:var(--spacing-7x);"
       },
       {
-        "class": "pxe:8x",
+        "class": "p-xe:8x",
         "css": "padding-inline-end:var(--spacing-8x);"
       },
       {
-        "class": "pxe:9x",
+        "class": "p-xe:9x",
         "css": "padding-inline-end:var(--spacing-9x);"
       },
       {
-        "class": "pys:1x",
+        "class": "p-ys:1x",
         "css": "padding-block-start:var(--spacing-1x);"
       },
       {
-        "class": "pys:2x",
+        "class": "p-ys:2x",
         "css": "padding-block-start:var(--spacing-2x);"
       },
       {
-        "class": "pys:3x",
+        "class": "p-ys:3x",
         "css": "padding-block-start:var(--spacing-3x);"
       },
       {
-        "class": "pys:4x",
+        "class": "p-ys:4x",
         "css": "padding-block-start:var(--spacing-4x);"
       },
       {
-        "class": "pys:5x",
+        "class": "p-ys:5x",
         "css": "padding-block-start:var(--spacing-5x);"
       },
       {
-        "class": "pys:6x",
+        "class": "p-ys:6x",
         "css": "padding-block-start:var(--spacing-6x);"
       },
       {
-        "class": "pys:7x",
+        "class": "p-ys:7x",
         "css": "padding-block-start:var(--spacing-7x);"
       },
       {
-        "class": "pys:8x",
+        "class": "p-ys:8x",
         "css": "padding-block-start:var(--spacing-8x);"
       },
       {
-        "class": "pys:9x",
+        "class": "p-ys:9x",
         "css": "padding-block-start:var(--spacing-9x);"
       },
       {
-        "class": "pye:1x",
+        "class": "p-ye:1x",
         "css": "padding-block-end:var(--spacing-1x);"
       },
       {
-        "class": "pye:2x",
+        "class": "p-ye:2x",
         "css": "padding-block-end:var(--spacing-2x);"
       },
       {
-        "class": "pye:3x",
+        "class": "p-ye:3x",
         "css": "padding-block-end:var(--spacing-3x);"
       },
       {
-        "class": "pye:4x",
+        "class": "p-ye:4x",
         "css": "padding-block-end:var(--spacing-4x);"
       },
       {
-        "class": "pye:5x",
+        "class": "p-ye:5x",
         "css": "padding-block-end:var(--spacing-5x);"
       },
       {
-        "class": "pye:6x",
+        "class": "p-ye:6x",
         "css": "padding-block-end:var(--spacing-6x);"
       },
       {
-        "class": "pye:7x",
+        "class": "p-ye:7x",
         "css": "padding-block-end:var(--spacing-7x);"
       },
       {
-        "class": "pye:8x",
+        "class": "p-ye:8x",
         "css": "padding-block-end:var(--spacing-8x);"
       },
       {
-        "class": "pye:9x",
+        "class": "p-ye:9x",
         "css": "padding-block-end:var(--spacing-9x);"
       },
       {
@@ -494,243 +494,243 @@
         "css": "margin:auto;"
       },
       {
-        "class": "mx:1x",
+        "class": "m-x:1x",
         "css": "margin-inline:var(--spacing-1x);"
       },
       {
-        "class": "mx:2x",
+        "class": "m-x:2x",
         "css": "margin-inline:var(--spacing-2x);"
       },
       {
-        "class": "mx:3x",
+        "class": "m-x:3x",
         "css": "margin-inline:var(--spacing-3x);"
       },
       {
-        "class": "mx:4x",
+        "class": "m-x:4x",
         "css": "margin-inline:var(--spacing-4x);"
       },
       {
-        "class": "mx:5x",
+        "class": "m-x:5x",
         "css": "margin-inline:var(--spacing-5x);"
       },
       {
-        "class": "mx:6x",
+        "class": "m-x:6x",
         "css": "margin-inline:var(--spacing-6x);"
       },
       {
-        "class": "mx:7x",
+        "class": "m-x:7x",
         "css": "margin-inline:var(--spacing-7x);"
       },
       {
-        "class": "mx:8x",
+        "class": "m-x:8x",
         "css": "margin-inline:var(--spacing-8x);"
       },
       {
-        "class": "mx:9x",
+        "class": "m-x:9x",
         "css": "margin-inline:var(--spacing-9x);"
       },
       {
-        "class": "mx:auto",
+        "class": "m-x:auto",
         "css": "margin-inline:auto;"
       },
       {
-        "class": "my:1x",
+        "class": "m-y:1x",
         "css": "margin-block:var(--spacing-1x);"
       },
       {
-        "class": "my:2x",
+        "class": "m-y:2x",
         "css": "margin-block:var(--spacing-2x);"
       },
       {
-        "class": "my:3x",
+        "class": "m-y:3x",
         "css": "margin-block:var(--spacing-3x);"
       },
       {
-        "class": "my:4x",
+        "class": "m-y:4x",
         "css": "margin-block:var(--spacing-4x);"
       },
       {
-        "class": "my:5x",
+        "class": "m-y:5x",
         "css": "margin-block:var(--spacing-5x);"
       },
       {
-        "class": "my:6x",
+        "class": "m-y:6x",
         "css": "margin-block:var(--spacing-6x);"
       },
       {
-        "class": "my:7x",
+        "class": "m-y:7x",
         "css": "margin-block:var(--spacing-7x);"
       },
       {
-        "class": "my:8x",
+        "class": "m-y:8x",
         "css": "margin-block:var(--spacing-8x);"
       },
       {
-        "class": "my:9x",
+        "class": "m-y:9x",
         "css": "margin-block:var(--spacing-9x);"
       },
       {
-        "class": "my:auto",
+        "class": "m-y:auto",
         "css": "margin-block:auto;"
       },
       {
-        "class": "mxs:1x",
+        "class": "m-xs:1x",
         "css": "margin-inline-start:var(--spacing-1x);"
       },
       {
-        "class": "mxs:2x",
+        "class": "m-xs:2x",
         "css": "margin-inline-start:var(--spacing-2x);"
       },
       {
-        "class": "mxs:3x",
+        "class": "m-xs:3x",
         "css": "margin-inline-start:var(--spacing-3x);"
       },
       {
-        "class": "mxs:4x",
+        "class": "m-xs:4x",
         "css": "margin-inline-start:var(--spacing-4x);"
       },
       {
-        "class": "mxs:5x",
+        "class": "m-xs:5x",
         "css": "margin-inline-start:var(--spacing-5x);"
       },
       {
-        "class": "mxs:6x",
+        "class": "m-xs:6x",
         "css": "margin-inline-start:var(--spacing-6x);"
       },
       {
-        "class": "mxs:7x",
+        "class": "m-xs:7x",
         "css": "margin-inline-start:var(--spacing-7x);"
       },
       {
-        "class": "mxs:8x",
+        "class": "m-xs:8x",
         "css": "margin-inline-start:var(--spacing-8x);"
       },
       {
-        "class": "mxs:9x",
+        "class": "m-xs:9x",
         "css": "margin-inline-start:var(--spacing-9x);"
       },
       {
-        "class": "mxs:auto",
+        "class": "m-xs:auto",
         "css": "margin-inline-start:auto;"
       },
       {
-        "class": "mxe:1x",
+        "class": "m-xe:1x",
         "css": "margin-inline-end:var(--spacing-1x);"
       },
       {
-        "class": "mxe:2x",
+        "class": "m-xe:2x",
         "css": "margin-inline-end:var(--spacing-2x);"
       },
       {
-        "class": "mxe:3x",
+        "class": "m-xe:3x",
         "css": "margin-inline-end:var(--spacing-3x);"
       },
       {
-        "class": "mxe:4x",
+        "class": "m-xe:4x",
         "css": "margin-inline-end:var(--spacing-4x);"
       },
       {
-        "class": "mxe:5x",
+        "class": "m-xe:5x",
         "css": "margin-inline-end:var(--spacing-5x);"
       },
       {
-        "class": "mxe:6x",
+        "class": "m-xe:6x",
         "css": "margin-inline-end:var(--spacing-6x);"
       },
       {
-        "class": "mxe:7x",
+        "class": "m-xe:7x",
         "css": "margin-inline-end:var(--spacing-7x);"
       },
       {
-        "class": "mxe:8x",
+        "class": "m-xe:8x",
         "css": "margin-inline-end:var(--spacing-8x);"
       },
       {
-        "class": "mxe:9x",
+        "class": "m-xe:9x",
         "css": "margin-inline-end:var(--spacing-9x);"
       },
       {
-        "class": "mxe:auto",
+        "class": "m-xe:auto",
         "css": "margin-inline-end:auto;"
       },
       {
-        "class": "mys:1x",
+        "class": "m-ys:1x",
         "css": "margin-block-start:var(--spacing-1x);"
       },
       {
-        "class": "mys:2x",
+        "class": "m-ys:2x",
         "css": "margin-block-start:var(--spacing-2x);"
       },
       {
-        "class": "mys:3x",
+        "class": "m-ys:3x",
         "css": "margin-block-start:var(--spacing-3x);"
       },
       {
-        "class": "mys:4x",
+        "class": "m-ys:4x",
         "css": "margin-block-start:var(--spacing-4x);"
       },
       {
-        "class": "mys:5x",
+        "class": "m-ys:5x",
         "css": "margin-block-start:var(--spacing-5x);"
       },
       {
-        "class": "mys:6x",
+        "class": "m-ys:6x",
         "css": "margin-block-start:var(--spacing-6x);"
       },
       {
-        "class": "mys:7x",
+        "class": "m-ys:7x",
         "css": "margin-block-start:var(--spacing-7x);"
       },
       {
-        "class": "mys:8x",
+        "class": "m-ys:8x",
         "css": "margin-block-start:var(--spacing-8x);"
       },
       {
-        "class": "mys:9x",
+        "class": "m-ys:9x",
         "css": "margin-block-start:var(--spacing-9x);"
       },
       {
-        "class": "mys:auto",
+        "class": "m-ys:auto",
         "css": "margin-block-start:auto;"
       },
       {
-        "class": "mye:1x",
+        "class": "m-ye:1x",
         "css": "margin-block-end:var(--spacing-1x);"
       },
       {
-        "class": "mye:2x",
+        "class": "m-ye:2x",
         "css": "margin-block-end:var(--spacing-2x);"
       },
       {
-        "class": "mye:3x",
+        "class": "m-ye:3x",
         "css": "margin-block-end:var(--spacing-3x);"
       },
       {
-        "class": "mye:4x",
+        "class": "m-ye:4x",
         "css": "margin-block-end:var(--spacing-4x);"
       },
       {
-        "class": "mye:5x",
+        "class": "m-ye:5x",
         "css": "margin-block-end:var(--spacing-5x);"
       },
       {
-        "class": "mye:6x",
+        "class": "m-ye:6x",
         "css": "margin-block-end:var(--spacing-6x);"
       },
       {
-        "class": "mye:7x",
+        "class": "m-ye:7x",
         "css": "margin-block-end:var(--spacing-7x);"
       },
       {
-        "class": "mye:8x",
+        "class": "m-ye:8x",
         "css": "margin-block-end:var(--spacing-8x);"
       },
       {
-        "class": "mye:9x",
+        "class": "m-ye:9x",
         "css": "margin-block-end:var(--spacing-9x);"
       },
       {
-        "class": "mye:auto",
+        "class": "m-ye:auto",
         "css": "margin-block-end:auto;"
       },
       {

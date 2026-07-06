@@ -9,9 +9,9 @@ describe("PaddingDemo", () => {
 
     expect(html.includes('data-reference-preview=""')).toEqual(false);
     expect(html.includes('data-reference-subgroup="padding"')).toEqual(true);
-    expect(html.includes('data-reference-subgroup="px"')).toEqual(true);
-    expect(html.includes('data-reference-subgroup="pxs"')).toEqual(true);
-    expect(html.includes("pxs:8x")).toEqual(true);
+    expect(html.includes('data-reference-subgroup="p-x"')).toEqual(true);
+    expect(html.includes('data-reference-subgroup="p-xs"')).toEqual(true);
+    expect(html.includes("p-xs:8x")).toEqual(true);
     expect(html.includes("padding-inline-start:8x")).toEqual(false);
     expect(html.includes("px-start:8x")).toEqual(false);
   });
@@ -24,10 +24,10 @@ describe("MarginDemo", () => {
     expect(html.includes('data-reference-preview=""')).toEqual(false);
     expect(html.includes('data-family="theme-tokens"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="margin"')).toEqual(true);
-    expect(html.includes('data-reference-subgroup="mx"')).toEqual(true);
-    expect(html.includes('data-reference-subgroup="mxs"')).toEqual(true);
+    expect(html.includes('data-reference-subgroup="m-x"')).toEqual(true);
+    expect(html.includes('data-reference-subgroup="m-xs"')).toEqual(true);
     expect(html.includes("m:1x")).toEqual(true);
-    expect(html.includes("mxs:6x")).toEqual(true);
+    expect(html.includes("m-xs:6x")).toEqual(true);
     expect(html.includes("margin-inline-start:6x")).toEqual(false);
     expect(html.includes("mx-start:6x")).toEqual(false);
   });

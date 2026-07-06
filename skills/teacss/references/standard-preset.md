@@ -26,7 +26,7 @@ context-dependent guessing.
 | Family | Examples |
 | --- | --- |
 | variable | `$gap:1rem`, `$brand:#0f766e`, `$x:$y|1rem` |
-| spacing | `p:4`, `px:4`, `pxs:1x`, `m:auto`, `m:-4`, `mxs:1x`, `space-x:4`, `inset-x:4`, `inset-xs:1x`, `top:4` |
+| spacing | `p:4`, `p-x:4`, `p-xs:1x`, `m:auto`, `m:-4`, `m-xs:1x`, `space-x:4`, `inset-x:4`, `inset-xs:1x`, `top:4` |
 | sizing | `w:4`, `w:1/2`, `h:screen`, `x-size:full`, `min-y-size:4` |
 | layouts | `display:flex`, `hidden`, `box-sizing:border`, `float:left`, `z-index:10`, `anchor-name:--menu` |
 | flexbox/grids/gutters | `flex-direction:row`, `flex:1`, `gap:4`, `column-gap:2`, `row-gap:4`, `grid-columns:3`, `grid-area:[a]` |
@@ -58,8 +58,8 @@ text-color:$ink|black
 Spacing and many size rules consume the spacing scale:
 
 ```txt
-p:4 px:4 py:2 pt:1 pb:1 pxs:2 pye:2
-m:4 mx:auto mt:-2 mxs:4
+p:4 p-x:4 p-y:2 pt:1 pb:1 p-xs:2 p-ye:2
+m:4 m-x:auto mt:-2 m-xs:4
 space-x:4 space-y:2 space-x:reverse
 inset:4 inset-x:4 inset-y:2 inset-xs:1x top:4
 w:4 w:1/2 w:full h:screen x-size:full
@@ -69,10 +69,11 @@ Named spacing keys such as `1x` through `9x` and container keys such as `1c`
 through `9c` are common preset vocabulary, but support is rule-specific. When in
 doubt, prefer the explicit examples documented for that utility family.
 
-`x` / `y` mean logical inline / block across this surface. `px:` / `py:` and
-`mx:` / `my:` write logical pair properties. Logical edges use `s` / `e` for
-start / end: `pxs:`, `pxe:`, `pys:`, `pye:`, `mxs:`, `mxe:`, `mys:`, `mye:`.
-Physical sides use only `t` / `r` / `b` / `l`, such as `pt:` or `ml:`.
+`x` / `y` mean logical inline / block across this surface. `p-x:` / `p-y:`
+and `m-x:` / `m-y:` write logical pair properties. Logical edges use `s` /
+`e` for start / end: `p-xs:`, `p-xe:`, `p-ys:`, `p-ye:`, `m-xs:`, `m-xe:`,
+`m-ys:`, `m-ye:`. Physical sides use only `t` / `r` / `b` / `l`, such as
+`pt:` or `ml:`.
 
 `space-x:` and `space-y:` are logical child-spacing shorthands for inline and
 block axes. Use `space-x:reverse` or `space-y:reverse` for reversed child flow.

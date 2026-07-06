@@ -6,7 +6,7 @@ import tables from "../_vocab/tables.generated.json";
 
 const alignmentsTable = tables.alignments as GeneratedVocabTable;
 const box = { background: "#0f766e", color: "#fff", padding: "6px 10px", minWidth: 18, textAlign: "center" } as const;
-const boxClassName = "display:inline-block bg-color:teal-700 text-color:white py:[6px] px:[10px] min-w:[18px] text-align:center";
+const boxClassName = "display:inline-block bg-color:teal-700 text-color:white p-y:[6px] p-x:[10px] min-w:[18px] text-align:center";
 const alignmentSamplesClassName = "display:flex flex-wrap:wrap gap:[10px] align-items:start";
 const alignmentSampleWideClassName = "flex:[1_1_300px] min-w:0";
 const alignmentSampleNarrowClassName = "flex:[1_1_150px] min-w:0";

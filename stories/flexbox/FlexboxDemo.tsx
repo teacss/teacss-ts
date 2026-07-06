@@ -8,7 +8,7 @@ import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenRe
 import { referenceRows, rowsByValue, tokenValueFromClassName, withAdditionalRows } from "../_shared/tokenReferenceRows";
 import tables from "../_vocab/tables.generated.json";
 
-const boxClassName = "display:inline-block bg-color:teal-700 text-color:white py:[6px] px:[10px] min-w:[18px] text-align:center";
+const boxClassName = "display:inline-block bg-color:teal-700 text-color:white p-y:[6px] p-x:[10px] min-w:[18px] text-align:center";
 const flexboxTable = tables.flexbox as GeneratedVocabTable;
 const guttersTable = tables.gutters as GeneratedVocabTable;
 const flexboxSampleStackClassName = "display:grid gap:[10px] min-w:0";

@@ -32,7 +32,7 @@ TeaCSS v00 把 `x = inline axis`、`y = block axis` 定义成全局轴向别名�
 
 | 家族 | `x/y` 语义 | 状态 |
 | --- | --- | --- |
-| spacing | `px:` / `py:` / `mx:` / `my:` / `space-x:` / `space-y:` 表示 logical inline/block;physical pair 不再使用 `x/y`,需要显式 `t/r/b/l` 边 | v00.01 已实现 |
+| spacing | `p-x:` / `p-y:` / `m-x:` / `m-y:` / `space-x:` / `space-y:` 表示 logical inline/block;physical pair 不再使用 `x/y`,需要显式 `t/r/b/l` 边 | v00.01 已实现 |
 | sizing | 使用 `x-size:` / `y-size:` / `min-x-size:` / `max-y-size:` 等 logical size alias;physical `w/h` 不变;移除 paired size shorthand | v00.01 已实现 |
 | border line / paint / width / style / color | 可使用 `border-x`、`border-y`、`border-x-start`、`border-y-end` 等家族局部 axis/edge 词汇 | 工作方案 |
 | radius | 不再归入 `border-*`;改为 `radius-*`;logical side 使用 `xs` / `xe` / `ys` / `ye`;不提供 `x/y` pair;旧 `rounded-*` 和 direct `border-*-radius:` 不保留兼容写法 | 已实现 v00.05 |
@@ -47,8 +47,8 @@ TeaCSS v00 把 `x = inline axis`、`y = block axis` 定义成全局轴向别名�
 
 Spacing 和 sizing 的合同见 [`v00.01-spacing-sizing-axis-aliases.md`](../specs/v00.01-spacing-sizing-axis-aliases.md)。v00.01 已按全局 logical `x/y` 规则实现。当前 review-locked surface 摘要:
 
-- Padding / margin 的 `px:`、`py:`、`mx:`、`my:` 改为 logical pair 语义:`px:` / `mx:` 设置 inline,`py:` / `my:` 设置 block。
-- Logical spacing edge 使用 compact axis-edge token:`pxs:` / `pxe:` / `pys:` / `pye:` 和 `mxs:` / `mxe:` / `mys:` / `mye:`。
+- Padding / margin 的 logical pair 语义使用 hyphenated family/axis token:`p-x:` / `m-x:` 设置 inline,`p-y:` / `m-y:` 设置 block。
+- Logical spacing edge 使用 hyphenated compact axis-edge token:`p-xs:` / `p-xe:` / `p-ys:` / `p-ye:` 和 `m-xs:` / `m-xe:` / `m-ys:` / `m-ye:`。
 - 不再保留 parallel full logical property tokens,例如 `padding-inline:`、`padding-inline-start:`、`margin-block:`、`margin-block-end:`。
 - `px-start:`、`px-end:`、`py-start:`、`py-end:`、`mx-start:`、`mx-end:`、`my-start:`、`my-end:` 移除且不保留 alias。
 - `pis:`、`pie:`、`pbs:`、`pbe:`、`mis:`、`mie:`、`mbs:`、`mbe:` 不保留兼容 alias。

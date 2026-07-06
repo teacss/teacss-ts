@@ -9,7 +9,7 @@ import { BrowserGatedCssNote } from "../_shared/SupportNotes";
 import { isGlobalKeywordValue, referenceRows, rowsByValue, tokenValueFromClassName, withAdditionalRows } from "../_shared/tokenReferenceRows";
 import tables from "../_vocab/tables.generated.json";
 
-const boxClassName = "display:inline-block bg-color:teal-700 text-color:white py:[6px] px:[10px] min-w:[18px] text-align:center";
+const boxClassName = "display:inline-block bg-color:teal-700 text-color:white p-y:[6px] p-x:[10px] min-w:[18px] text-align:center";
 const implicitTrackFrameClassName = `${frameClassName} overflow:auto`;
 const longBoxClassName = `${boxClassName} max-w:[150px] white-space:normal`;
 const gridTable = tables.grids as GeneratedVocabTable;
@@ -794,7 +794,7 @@ export function GridAutoRowsDemo() {
       <DemoSection label="grid-auto-rows:max" note="Implicit rows grow to fit their tallest content.">
         <RowTrackPreview className="grid-auto-rows:max">
           <span className={boxClassName}>a</span>
-          <span className={`${boxClassName} py:[18px]`}>tall</span>
+          <span className={`${boxClassName} p-y:[18px]`}>tall</span>
           <span className={boxClassName}>c</span>
           <span className={boxClassName}>d</span>
         </RowTrackPreview>
