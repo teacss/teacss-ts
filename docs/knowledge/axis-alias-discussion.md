@@ -4,7 +4,7 @@
 
 日期:2026-07-04
 
-范围:这是一份词汇设计知识库,记录 `x/y` 轴向别名的原则、已固化结论和仍待拆分讨论的家族。已进入执行阶段的 spacing / sizing 行为以 [`v00.01-spacing-sizing-axis-aliases.md`](../specs/v00.01-spacing-sizing-axis-aliases.md) 为准。
+范围:这是一份词汇设计知识库,记录 `x/y` 轴向别名的原则、已固化结论、修订中 spec 和仍待拆分讨论的家族。已拆入 spec 的 spacing / sizing 行为以 [`v00.01-spacing-sizing-axis-aliases.md`](../specs/v00.01-spacing-sizing-axis-aliases.md) 为准。
 
 ## 核心结论
 
@@ -32,23 +32,25 @@ TeaCSS 不把 `x = inline`、`y = block` 定义成全局规则。
 
 | 家族 | `x/y` 语义 | 状态 |
 | --- | --- | --- |
-| spacing | `x` 表示 inline pair,`y` 表示 block pair;`x-start` 等表示 logical edge | 已固化到 spec |
+| spacing | `x` / `y` 只表示 physical horizontal / vertical pair;logical spacing 使用 `padding-inline:` / `margin-block-start:` 等全写属性 | v00.01 修订中 |
 | sizing | logical size 使用完整 `inline-size` / `block-size`;physical `w/h` 不变;移除 paired size shorthand | 已固化到 spec |
 | border line / paint / width / style / color | 可使用 `border-x`、`border-y`、`border-x-start`、`border-y-end` 等家族局部 axis/edge 词汇 | 工作方案 |
 | radius | 不再归入 `border-*`;改为 `radius-*`;logical side 使用 `inline-start` / `inline-end` / `block-start` / `block-end`;不提供 `x/y` pair;旧 `rounded-*` 和 direct `border-*-radius:` 不保留兼容写法 | 已拆成 draft spec |
-| inset | 参考 spacing:`x` 表示 logical inline pair,`y` 表示 logical block pair;`x-start` 等表示 logical edge | 已进入 draft spec |
+| inset | 不使用 `x/y` 作为 canonical;logical inset 使用 `inset-inline:` / `inset-block-start:` 等全写属性 | v00.03 修订中 |
 | transform | 继续表示 CSS transform 的 Cartesian/physical `x/y/z` | 不变 |
 | touch-action / resize | 继续遵循 CSS 自身的 horizontal/vertical 或属性值语义 | 不变 |
 | scroll / overflow / gradient / 其他边角相关家族 | 逐个讨论,不从 spacing、sizing、border 或 inset 自动外推 | 待讨论 |
 
 实现层面上,这些都是 `presetStandard` 的词汇设计,不是 core parser 语法变化。
 
-## 已固化: Spacing / Sizing
+## 修订中: Spacing / Sizing
 
-Spacing 和 sizing 的执行合同已迁移到 [`v00.01-spacing-sizing-axis-aliases.md`](../specs/v00.01-spacing-sizing-axis-aliases.md)。知识库只保留摘要:
+Spacing 和 sizing 的执行合同见 [`v00.01-spacing-sizing-axis-aliases.md`](../specs/v00.01-spacing-sizing-axis-aliases.md)。v00.01 已从原先的 logical `x/y` spacing 合同重开为 Draft。知识库只保留摘要:
 
-- Padding / margin logical edge 改用 `px-start:`、`px-end:`、`py-start:`、`py-end:`、`mx-start:`、`mx-end:`、`my-start:`、`my-end:`。
-- `pis:`、`pie:`、`pbs:`、`pbe:`、`mis:`、`mie:`、`mbs:`、`mbe:` 不保留兼容 alias。
+- Padding / margin 的 `px:`、`py:`、`mx:`、`my:` 回到 physical pair 语义:`px:` / `mx:` 设置 left + right,`py:` / `my:` 设置 top + bottom。
+- Logical spacing 使用全写 CSS logical property token:`padding-inline:`、`padding-block:`、`padding-inline-start:`、`padding-inline-end:`、`padding-block-start:`、`padding-block-end:`;margin 同理使用 `margin-inline:`、`margin-block:`、`margin-inline-start:`、`margin-inline-end:`、`margin-block-start:`、`margin-block-end:`。
+- `px-start:`、`px-end:`、`py-start:`、`py-end:`、`mx-start:`、`mx-end:`、`my-start:`、`my-end:` 不作为 canonical,后续实现应移除且不保留 alias。
+- `pis:`、`pie:`、`pbs:`、`pbe:`、`mis:`、`mie:`、`mbs:`、`mbe:` 仍不保留兼容 alias。
 - Physical spacing side 保持 `pt:`、`pr:`、`pb:`、`pl:`、`mt:`、`mr:`、`mb:`、`ml:`,不改成 `p-top:` 或 `m-right:`。
 - `space-x:` / `space-y:` 保持 canonical,不新增 `space-x-start:` 或 `space-y-end:`。
 - Logical size 使用 `inline-size:`、`block-size:`、`min-inline-size:`、`max-inline-size:`、`min-block-size:`、`max-block-size:`;不使用 `x-size:` / `y-size:` 这一组 alias。
@@ -173,6 +175,7 @@ Logical side radius 使用完整 logical side 名称,即 `radius-inline-start:`�
 
 ## 仍待确认的问题
 
+- Spacing v00.01 修订何时实现:把当前 logical `px:` / `py:` / `mx:` / `my:` 改回 physical pair,新增全写 logical spacing token,并移除 `px-start:` / `mx-start:` 等兼容写法。
 - Border line 是否直接进入独立 spec,以及是否和 radius 分开实现。
 - Inset v00.03 修订何时实现:把当前 `inset-x:` / `inset-y:` logical pair 改回 `inset-inline:` / `inset-block:` 全写 token,并移除兼容 alias。
 - Scroll、overflow、gradient、position 等其他家族是否也需要家族级 axis vocabulary;不能从 spacing、sizing、border 或 inset 自动外推。
