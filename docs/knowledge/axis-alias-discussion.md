@@ -33,7 +33,7 @@ TeaCSS 不把 `x = inline`、`y = block` 定义成全局规则。
 | spacing | `x` 表示 inline pair,`y` 表示 block pair;`x-start` 等表示 logical edge | 已固化到 spec |
 | sizing | 只在 logical size 名称里用 `x/y`;physical `w/h` 不变;移除 paired size shorthand | 已固化到 spec |
 | border line / paint / width / style / color | 可使用 `border-x`、`border-y`、`border-x-start`、`border-y-end` 等家族局部 axis/edge 词汇 | 工作方案 |
-| radius | 不再归入 `border-*`;改为 `radius-*`;logical side 使用 `is` / `ie` / `bs` / `be`;不提供 `x/y` pair;旧 `rounded-*` 和 direct `border-*-radius:` 不保留兼容写法 | 已拆成 draft spec |
+| radius | 不再归入 `border-*`;改为 `radius-*`;logical side 使用 `xs` / `xe` / `ys` / `ye`;不提供 `x/y` pair;旧 `rounded-*` 和 direct `border-*-radius:` 不保留兼容写法 | 已拆成 draft spec |
 | inset | 参考 spacing:`x` 表示 logical inline pair,`y` 表示 logical block pair;`x-start` 等表示 logical edge | 已进入 draft spec |
 | transform | 继续表示 CSS transform 的 Cartesian/physical `x/y/z` | 不变 |
 | touch-action / resize | 继续遵循 CSS 自身的 horizontal/vertical 或属性值语义 | 不变 |
@@ -144,12 +144,12 @@ Radius 未来改成 `radius-*` 家族。CSS 的 `border-radius`、`border-top-ra
 | `border-radius` | `radius:` | `rounded:` |
 | physical side radius | `radius-t:` / `radius-r:` / `radius-b:` / `radius-l:` | `rounded-t:` / `rounded-r:` / `rounded-b:` / `rounded-l:` and direct `border-*-radius:` |
 | physical corner radius | `radius-tl:` / `radius-tr:` / `radius-bl:` / `radius-br:` | `rounded-tl:` / `rounded-tr:` / `rounded-bl:` / `rounded-br:` |
-| logical side radius | `radius-bs:` / `radius-be:` / `radius-is:` / `radius-ie:` | `rounded-bs:` / `rounded-be:` / `rounded-is:` / `rounded-ie:` and direct logical radius tokens |
+| logical side radius | `radius-xs:` / `radius-xe:` / `radius-ys:` / `radius-ye:` | `rounded-bs:` / `rounded-be:` / `rounded-is:` / `rounded-ie:` and direct logical radius tokens |
 | logical corner radius | `radius-ss:` / `radius-se:` / `radius-es:` / `radius-ee:` | `rounded-bs-is:` / `rounded-bs-ie:` / `rounded-be-is:` / `rounded-be-ie:` |
 
-`radius-t:`、`radius-r:`、`radius-b:`、`radius-l:`、`radius-is:`、`radius-ie:`、`radius-bs:`、`radius-be:` 是 radius 家族批准的 shorthand。它们需要承载 W3C side-radius shorthand 的能力,包括双值和 slash syntax,例如 `radius-t:[10px_28px]`、`radius-bs:[10px_28px/16px_32px]`。
+`radius-t:`、`radius-r:`、`radius-b:`、`radius-l:`、`radius-xs:`、`radius-xe:`、`radius-ys:`、`radius-ye:` 是 radius 家族批准的 shorthand。它们需要承载 W3C side-radius shorthand 的能力,包括双值和 slash syntax,例如 `radius-t:[10px_28px]`、`radius-ys:[10px_28px/16px_32px]`。
 
-Logical side radius 使用 CSS logical-side 缩写,即 `radius-is:`、`radius-ie:`、`radius-bs:`、`radius-be:`。不新增 `radius-x:` / `radius-y:` pair,不使用 `radius-x-start:` / `radius-x-end:` / `radius-y-start:` / `radius-y-end:` 作为 canonical,也不引入 `xs` / `xe` / `ys` / `ye` 轴向缩写。
+Logical side radius 使用 radius 家族局部的 axis-edge 缩写,即 `radius-xs:`、`radius-xe:`、`radius-ys:`、`radius-ye:`。这里的 `x/y` 只出现在四个 side code 中,不新增 `radius-x:` / `radius-y:` pair,不使用 `radius-x-start:` / `radius-x-end:` / `radius-y-start:` / `radius-y-end:` 作为 canonical,也不使用 CSS logical-side 缩写 `radius-is:` / `radius-ie:` / `radius-bs:` / `radius-be:` 作为 canonical。
 
 ### Radius 移除项
 
@@ -158,7 +158,8 @@ Logical side radius 使用 CSS logical-side 缩写,即 `radius-is:`、`radius-ie
 | `rounded:` / `rounded-t:` / `rounded-tl:` 等现有 rounded token | pre-1.0 移除,不保留 alias |
 | `border-top-radius:` / `border-block-start-radius:` 等 direct radius token | pre-1.0 移除,不保留 alias |
 | `border-y-start-radius:` / `border-x-end-radius:` 等中间形态 | 不新增,不作为 canonical |
-| `radius-x-start:` / `radius-x-end:` / `radius-y-start:` / `radius-y-end:` | 不新增,用 `radius-is:` / `radius-ie:` / `radius-bs:` / `radius-be:` |
+| `radius-x-start:` / `radius-x-end:` / `radius-y-start:` / `radius-y-end:` | 不新增,用 `radius-xs:` / `radius-xe:` / `radius-ys:` / `radius-ye:` |
+| `radius-is:` / `radius-ie:` / `radius-bs:` / `radius-be:` | 不作为 canonical,用 `radius-xs:` / `radius-xe:` / `radius-ys:` / `radius-ye:` |
 | `rounded-bs:` / `rounded-be:` / `rounded-is:` / `rounded-ie:` | pre-1.0 移除,不保留 alias |
 | `rounded-bs-is:` / `rounded-bs-ie:` / `rounded-be-is:` / `rounded-be-ie:` | pre-1.0 移除,不保留 alias |
 | `rounded-x:` / `rounded-y:` | pre-1.0 移除,不保留 alias,不提供 direct replacement |
