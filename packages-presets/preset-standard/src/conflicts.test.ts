@@ -304,7 +304,7 @@ function overlapProbe(prefix: string): string {
   };
   if (exact[prefix]) return exact[prefix];
 
-  if (/^radius(?:-(?:t|r|b|l|tl|tr|br|bl|block-start|block-end|inline-start|inline-end|ss|se|es|ee))?$/.test(prefix)) return `${prefix}:1x`;
+  if (/^radius(?:-(?:t|r|b|l|tl|tr|br|bl|xs|xe|ys|ye|ss|se|es|ee))?$/.test(prefix)) return `${prefix}:1x`;
   if (/^corner(?:-[a-z]+(?:-[a-z]+)*)?(?:-shape)?$/.test(prefix)) return `${prefix}:bevel`;
   if (/^border(?:-(?:x|y|t|r|b|l|is|ie|bs|be))?$/.test(prefix)) return `${prefix}:[1px_solid_red]`;
   if (/^border(?:-(?:x|y|t|r|b|l|is|ie|bs|be))?-width$/.test(prefix)) return `${prefix}:1`;
@@ -447,10 +447,10 @@ describe("standard conflict table", () => {
     expect(conflicts.overlaps["radius-r"]).toEqual(["border-top-right-radius", "border-bottom-right-radius"]);
     expect(conflicts.overlaps["radius-b"]).toEqual(["border-bottom-right-radius", "border-bottom-left-radius"]);
     expect(conflicts.overlaps["radius-l"]).toEqual(["border-top-left-radius", "border-bottom-left-radius"]);
-    expect(conflicts.overlaps["radius-block-start"]).toEqual(["border-start-start-radius", "border-start-end-radius"]);
-    expect(conflicts.overlaps["radius-block-end"]).toEqual(["border-end-start-radius", "border-end-end-radius"]);
-    expect(conflicts.overlaps["radius-inline-start"]).toEqual(["border-start-start-radius", "border-end-start-radius"]);
-    expect(conflicts.overlaps["radius-inline-end"]).toEqual(["border-start-end-radius", "border-end-end-radius"]);
+    expect(conflicts.overlaps["radius-xs"]).toEqual(["border-start-start-radius", "border-end-start-radius"]);
+    expect(conflicts.overlaps["radius-xe"]).toEqual(["border-start-end-radius", "border-end-end-radius"]);
+    expect(conflicts.overlaps["radius-ys"]).toEqual(["border-start-start-radius", "border-start-end-radius"]);
+    expect(conflicts.overlaps["radius-ye"]).toEqual(["border-end-start-radius", "border-end-end-radius"]);
     expect(conflicts.overlaps["radius-tl"]).toEqual(["border-top-left-radius"]);
     expect(conflicts.overlaps["radius-ss"]).toEqual(["border-start-start-radius"]);
     expect(conflicts.overlaps.rounded).toBeUndefined();

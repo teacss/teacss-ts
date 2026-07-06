@@ -3820,10 +3820,10 @@ Group order:
 |---|---|
 | `radius:none` | `border-radius:0px;` |
 | `radius:full` | `border-radius:calc(infinity * 1px);` |
-| `radius:1x` | `border-radius:var(--radius-1x);` |
-| `radius:2x` | `border-radius:var(--radius-2x);` |
 | `radius:3x` | `border-radius:var(--radius-3x);` |
-| `radius:4x` | `border-radius:var(--radius-4x);` |
+| `radius-t:2x` | `border-top-radius:var(--radius-2x);` |
+| `radius-xs:2x` | `border-inline-start-radius:var(--radius-2x);` |
+| `radius-ys:[10px_20px/30px_40px]` | `border-block-start-radius:10px 20px/30px 40px;` |
 | … | Storybook 展示剩余 198 条生成示例 |
 
 ### corner

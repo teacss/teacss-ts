@@ -29,10 +29,10 @@ const radiusSidePropertyMap = {
   r: "border-right-radius",
   b: "border-bottom-radius",
   l: "border-left-radius",
-  "block-start": "border-block-start-radius",
-  "block-end": "border-block-end-radius",
-  "inline-start": "border-inline-start-radius",
-  "inline-end": "border-inline-end-radius",
+  xs: "border-inline-start-radius",
+  xe: "border-inline-end-radius",
+  ys: "border-block-start-radius",
+  ye: "border-block-end-radius",
 } as const;
 const radiusCornerPropertyMap = {
   tl: "border-top-left-radius",
@@ -44,7 +44,7 @@ const radiusCornerPropertyMap = {
   es: "border-end-start-radius",
   ee: "border-end-end-radius",
 } as const;
-const radiusSuffixPattern = "(?:t|r|b|l|tl|tr|br|bl|block-start|block-end|inline-start|inline-end|ss|se|es|ee)";
+const radiusSuffixPattern = "(?:t|r|b|l|tl|tr|br|bl|xs|xe|ys|ye|ss|se|es|ee)";
 const superellipsePattern = /^superellipse\((?:-?(?:\d+(?:\.\d+)?|\.\d+)|-?infinity)\)$/;
 
 // Width side: width + the default-style var on each segment of `dir` (so width-only is visible).
@@ -250,7 +250,7 @@ export const borders: Rule<Theme>[] = [
       const property = suffix ? (radiusSidePropertyMap[suffix as keyof typeof radiusSidePropertyMap] ?? radiusCornerPropertyMap[suffix as keyof typeof radiusCornerPropertyMap]) : "border-radius";
       return property == null ? undefined : { [property]: v };
     }) as never,
-    { autocomplete: ["radius:$radius", "radius:full", "radius:none", "radius-(t|r|b|l|tl|tr|br|bl|block-start|block-end|inline-start|inline-end|ss|se|es|ee):$radius"] },
+    { autocomplete: ["radius:$radius", "radius:full", "radius:none", "radius-(t|r|b|l|tl|tr|br|bl|xs|xe|ys|ye|ss|se|es|ee):$radius"] },
   ],
 
   // ── border-image (source / slice / width / outset / repeat + shorthand) ──────

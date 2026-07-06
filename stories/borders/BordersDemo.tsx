@@ -150,10 +150,10 @@ const radiusCssProperties: Record<string, string> = {
   "radius-r": "border-right-radius",
   "radius-b": "border-bottom-radius",
   "radius-l": "border-left-radius",
-  "radius-block-start": "border-block-start-radius",
-  "radius-block-end": "border-block-end-radius",
-  "radius-inline-start": "border-inline-start-radius",
-  "radius-inline-end": "border-inline-end-radius",
+  "radius-xs": "border-inline-start-radius",
+  "radius-xe": "border-inline-end-radius",
+  "radius-ys": "border-block-start-radius",
+  "radius-ye": "border-block-end-radius",
   "radius-tl": "border-top-left-radius",
   "radius-tr": "border-top-right-radius",
   "radius-br": "border-bottom-right-radius",
@@ -177,10 +177,10 @@ function radiusTarget(className: string) {
   if (key === "r") return "the right side radius shorthand";
   if (key === "b") return "the bottom side radius shorthand";
   if (key === "l") return "the left side radius shorthand";
-  if (key === "block-start") return "the block-start side radius shorthand";
-  if (key === "block-end") return "the block-end side radius shorthand";
-  if (key === "inline-start") return "the inline-start side radius shorthand";
-  if (key === "inline-end") return "the inline-end side radius shorthand";
+  if (key === "xs") return "the inline-start side radius shorthand";
+  if (key === "xe") return "the inline-end side radius shorthand";
+  if (key === "ys") return "the block-start side radius shorthand";
+  if (key === "ye") return "the block-end side radius shorthand";
   if (key === "tl") return "the top-left corner";
   if (key === "tr") return "the top-right corner";
   if (key === "bl") return "the bottom-left corner";
@@ -194,7 +194,7 @@ function radiusTarget(className: string) {
 
 function isRadiusSideShorthand(className: string) {
   const token = className.slice(0, className.indexOf(":"));
-  return /^radius-(?:t|r|b|l|block-start|block-end|inline-start|inline-end)$/.test(token);
+  return /^radius-(?:t|r|b|l|xs|xe|ys|ye)$/.test(token);
 }
 
 function borderRadiusGuidance(value: string, className: string) {
@@ -701,7 +701,7 @@ export function BorderRadiusDemo() {
       intro="Corner rounding from the scale, per-side radius shorthands, and physical or logical corners."
       property="border-radius"
       label="radius:"
-      note="radius:* writes border-radius. Side tokens such as radius-t: and radius-block-start: emit the W3C side-radius shorthand; corner tokens such as radius-tl: and radius-ss: emit one corner longhand."
+      note="radius:* writes border-radius. Side tokens such as radius-t: and radius-ys: emit the W3C side-radius shorthand; x/y mean inline/block, and s/e mean start/end."
     >
       <DemoSection label="radius:none" note="Square corners - no rounding.">
         <div className="radius:none border-width:2 border-color:teal-500" style={box}>
@@ -745,8 +745,8 @@ export function BorderRadiusDemo() {
         </div>
       </DemoSection>
 
-      <DemoSection label="radius-block-start:[10px_28px/16px_32px]" note="Slash syntax gives each block-start corner separate horizontal and vertical radii.">
-        <div className="radius-block-start:[10px_28px/16px_32px] border-width:2 border-color:teal-500" style={box}>
+      <DemoSection label="radius-ys:[10px_28px/16px_32px]" note="Slash syntax gives each block-start corner separate horizontal and vertical radii.">
+        <div className="radius-ys:[10px_28px/16px_32px] border-width:2 border-color:teal-500" style={box}>
           logical side shorthand
         </div>
       </DemoSection>

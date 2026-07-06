@@ -8,11 +8,11 @@
 
 ## 核心结论
 
-TeaCSS 不把 `x = inline`、`y = block` 定义成全局规则。
+TeaCSS v00 把 `x = inline axis`、`y = block axis` 定义成全局轴向别名规则。
 
-`x/y` 只能作为 family-local vocabulary 使用。每个 utility 家族必须单独判断 `x/y` 在该家族里是否成立,以及它表示 logical axis、physical axis、Cartesian axis,还是不应该使用。
+`x/y` 在 TeaCSS vocabulary 中不表示物理 horizontal / vertical 坐标。物理方向必须使用 `t` / `r` / `b` / `l` 或完整 `top` / `right` / `bottom` / `left` 属性名。
 
-这条原则避免把 `px:`、`mx:` 的先例误扩展成全语言规则,也避免破坏 transform、touch-action、resize 等 CSS 自身已有的 `x/y` 语义。
+当前 pre-1.0 vocabulary 中仍有 physical `x/y` 的既有实现;这些是后续迁移项,不是新先例。涉及 spacing / sizing 时仍受 [`docs/memory/sizing-spacing-review-lock.md`](../memory/sizing-spacing-review-lock.md) 约束。
 
 ## Shorthand 原则
 
@@ -26,16 +26,16 @@ TeaCSS 不把 `x = inline`、`y = block` 定义成全局规则。
 - 它能减少心智成本,而不是只追求字符最短。
 - 同一行为仍然只选一套 canonical;旧写法是否保留 alias 必须逐项明确决定。
 
-短码采用白名单策略:`t` / `r` / `b` / `l` 可在 physical side 语境中表示 top / right / bottom / left,`s` / `e` 可在已经批准的 logical start / end 语境中表示 start / end。除此之外,凡是 token 需要表达 `inline` 或 `block`,默认保留全写 `inline` / `block`,不缩成 `i` / `b` / `x` / `y` 或组合短码。尤其是 `b` 在 side shorthand 中表示 bottom,不表示 block。
+短码采用白名单策略:`t` / `r` / `b` / `l` 可在 physical side 语境中表示 top / right / bottom / left,`x` / `y` 在批准使用轴向 shorthand 的家族中表示 inline / block,`s` / `e` 可在已经批准的 logical start / end 语境中表示 start / end。没有批准 axis shorthand 的家族继续使用全写 `inline` / `block`。尤其是 `b` 在 side shorthand 中表示 bottom,不表示 block。
 
 ## 家族状态
 
 | 家族 | `x/y` 语义 | 状态 |
 | --- | --- | --- |
-| spacing | `x` / `y` 只表示 physical horizontal / vertical axis;logical spacing 使用 `padding-inline:` / `margin-block-start:` / `space-inline:` 等全写属性或显式 logical token | v00.01 已实现 |
+| spacing | 当前实现里 `px:` / `py:` / `mx:` / `my:` / `space-x:` / `space-y:` 仍是 physical pair;按 v00 全局规则属于待迁移例外,logical spacing 目前使用 `padding-inline:` / `margin-block-start:` / `space-inline:` 等全写 token | v00.01 已实现;受 review lock |
 | sizing | logical size 使用完整 `inline-size` / `block-size`;physical `w/h` 不变;移除 paired size shorthand | 已固化到 spec |
 | border line / paint / width / style / color | 可使用 `border-x`、`border-y`、`border-x-start`、`border-y-end` 等家族局部 axis/edge 词汇 | 工作方案 |
-| radius | 不再归入 `border-*`;改为 `radius-*`;logical side 使用 `inline-start` / `inline-end` / `block-start` / `block-end`;不提供 `x/y` pair;旧 `rounded-*` 和 direct `border-*-radius:` 不保留兼容写法 | 已实现 v00.05 |
+| radius | 不再归入 `border-*`;改为 `radius-*`;logical side 使用 `xs` / `xe` / `ys` / `ye`;不提供 `x/y` pair;旧 `rounded-*` 和 direct `border-*-radius:` 不保留兼容写法 | 已实现 v00.05 |
 | inset | 不使用 `x/y` 作为 canonical;logical inset 使用 `inset-inline:` / `inset-block-start:` 等全写属性 | v00.03 已实现 |
 | transform | 继续表示 CSS transform 的 Cartesian/physical `x/y/z` | 不变 |
 | touch-action / resize | 继续遵循 CSS 自身的 horizontal/vertical 或属性值语义 | 不变 |
@@ -86,7 +86,7 @@ Inset 曾经同时包含 physical pair shorthand、physical edges、bare logical
 这个设计的好处是:
 
 - 让 inset token 与实际 CSS logical property 一致,降低 LLM 推断成本。
-- 避免把 `x = inline`、`y = block` 从 padding/margin 扩散到 inset。
+- v00.03 已实现状态仍使用完整 logical property 名称;若后续改成 `inset-x:` / `inset-y:` 需单独迁移 spec。
 - 避免同时教 `start:`、`end:` 和 `inset-x-start:` / `inset-y-end:` 这几套旧写法。
 - 保留 physical single-edge tokens,因为 `top:` / `right:` / `bottom:` / `left:` 已经足够清晰。
 - 避免新增或保留 physical pair shorthand;需要 physical pair 时显式组合 `left:` + `right:` 或 `top:` + `bottom:`。
@@ -150,14 +150,14 @@ Radius 未来改成 `radius-*` 家族。CSS 的 `border-radius`、`border-top-ra
 | `border-radius` | `radius:` | `rounded:` |
 | physical side radius | `radius-t:` / `radius-r:` / `radius-b:` / `radius-l:` | `rounded-t:` / `rounded-r:` / `rounded-b:` / `rounded-l:` and direct `border-*-radius:` |
 | physical corner radius | `radius-tl:` / `radius-tr:` / `radius-bl:` / `radius-br:` | `rounded-tl:` / `rounded-tr:` / `rounded-bl:` / `rounded-br:` |
-| logical side radius | `radius-inline-start:` / `radius-inline-end:` / `radius-block-start:` / `radius-block-end:` | `rounded-bs:` / `rounded-be:` / `rounded-is:` / `rounded-ie:` and direct logical radius tokens |
+| logical side radius | `radius-xs:` / `radius-xe:` / `radius-ys:` / `radius-ye:` | `rounded-bs:` / `rounded-be:` / `rounded-is:` / `rounded-ie:` and direct logical radius tokens |
 | logical corner radius | `radius-ss:` / `radius-se:` / `radius-es:` / `radius-ee:` | `rounded-bs-is:` / `rounded-bs-ie:` / `rounded-be-is:` / `rounded-be-ie:` |
 
-`radius-t:`、`radius-r:`、`radius-b:`、`radius-l:`、`radius-inline-start:`、`radius-inline-end:`、`radius-block-start:`、`radius-block-end:` 是 radius 家族批准的 shorthand。它们需要承载 W3C side-radius shorthand 的能力,包括双值和 slash syntax,例如 `radius-t:[10px_28px]`、`radius-block-start:[10px_28px/16px_32px]`。
+`radius-t:`、`radius-r:`、`radius-b:`、`radius-l:`、`radius-xs:`、`radius-xe:`、`radius-ys:`、`radius-ye:` 是 radius 家族批准的 shorthand。它们需要承载 W3C side-radius shorthand 的能力,包括双值和 slash syntax,例如 `radius-t:[10px_28px]`、`radius-ys:[10px_28px/16px_32px]`。
 
-Logical side radius 使用完整 logical side 名称,即 `radius-inline-start:`、`radius-inline-end:`、`radius-block-start:`、`radius-block-end:`。不新增 `radius-x:` / `radius-y:` pair,不使用 `radius-x-start:` / `radius-x-end:` / `radius-y-start:` / `radius-y-end:` 作为 canonical,也不使用 `radius-xs:` / `radius-xe:` / `radius-ys:` / `radius-ye:` 或 CSS logical-side 缩写 `radius-is:` / `radius-ie:` / `radius-bs:` / `radius-be:` 作为 canonical。
+Logical side radius 使用 v00 axis shorthand:`radius-xs:` / `radius-xe:` / `radius-ys:` / `radius-ye:`。这里 `x/y` 表示 inline/block,`s/e` 表示 start/end。不新增 `radius-x:` / `radius-y:` pair,不使用 `radius-x-start:` / `radius-x-end:` / `radius-y-start:` / `radius-y-end:` 作为 canonical,也不使用 CSS logical-side 缩写 `radius-is:` / `radius-ie:` / `radius-bs:` / `radius-be:` 作为 canonical。
 
-这个结论沿用短码白名单:`radius-t:` / `radius-r:` / `radius-b:` / `radius-l:` 使用常见 physical side 短码,`radius-ss:` / `radius-se:` / `radius-es:` / `radius-ee:` 使用 start / end 短码;但任何直接写到 inline / block 的 side radius 都保留全写。
+这个结论沿用短码白名单:`radius-t:` / `radius-r:` / `radius-b:` / `radius-l:` 使用常见 physical side 短码,`radius-xs:` / `radius-xe:` / `radius-ys:` / `radius-ye:` 使用 logical axis + side 短码,`radius-ss:` / `radius-se:` / `radius-es:` / `radius-ee:` 使用 start / end corner 短码。
 
 ### Radius 移除项
 
@@ -166,9 +166,9 @@ Logical side radius 使用完整 logical side 名称,即 `radius-inline-start:`�
 | `rounded:` / `rounded-t:` / `rounded-tl:` 等现有 rounded token | pre-1.0 移除,不保留 alias |
 | `border-top-radius:` / `border-block-start-radius:` 等 direct radius token | pre-1.0 移除,不保留 alias |
 | `border-y-start-radius:` / `border-x-end-radius:` 等中间形态 | 不新增,不作为 canonical |
-| `radius-x-start:` / `radius-x-end:` / `radius-y-start:` / `radius-y-end:` | 不新增,用 `radius-inline-start:` / `radius-inline-end:` / `radius-block-start:` / `radius-block-end:` |
-| `radius-xs:` / `radius-xe:` / `radius-ys:` / `radius-ye:` | 不作为 canonical,用 `radius-inline-start:` / `radius-inline-end:` / `radius-block-start:` / `radius-block-end:` |
-| `radius-is:` / `radius-ie:` / `radius-bs:` / `radius-be:` | 不作为 canonical,用 `radius-inline-start:` / `radius-inline-end:` / `radius-block-start:` / `radius-block-end:` |
+| `radius-x-start:` / `radius-x-end:` / `radius-y-start:` / `radius-y-end:` | 不新增,用 `radius-xs:` / `radius-xe:` / `radius-ys:` / `radius-ye:` |
+| `radius-inline-start:` / `radius-inline-end:` / `radius-block-start:` / `radius-block-end:` | 不作为 canonical,用 `radius-xs:` / `radius-xe:` / `radius-ys:` / `radius-ye:` |
+| `radius-is:` / `radius-ie:` / `radius-bs:` / `radius-be:` | 不作为 canonical,用 `radius-xs:` / `radius-xe:` / `radius-ys:` / `radius-ye:` |
 | `rounded-bs:` / `rounded-be:` / `rounded-is:` / `rounded-ie:` | pre-1.0 移除,不保留 alias |
 | `rounded-bs-is:` / `rounded-bs-ie:` / `rounded-be-is:` / `rounded-be-ie:` | pre-1.0 移除,不保留 alias |
 | `rounded-x:` / `rounded-y:` | pre-1.0 移除,不保留 alias,不提供 direct replacement |
@@ -185,6 +185,6 @@ Logical side radius 使用完整 logical side 名称,即 `radius-inline-start:`�
 - 只选一套 canonical。旧写法是否保留必须显式决定;spacing、sizing、radius 已决定不保留旧写法兼容 alias。
 - 保持 token 词序尽量贴近 CSS 属性词序,例如 `border-x-start-width:` 对应 `border-inline-start-width`;radius 例外归入 `radius-*` 词汇边界。
 - 经审查的 shorthand 可以保留或新增,例如 `pt:`、`mt:`、`w:`、`h:`、`radius-t:`;但 shorthand 需要逐属性族确认。
-- `t` / `r` / `b` / `l` / `s` / `e` 属于已批准的常用短码;其他涉及 `inline` / `block` 的 token 默认全写,避免 `b` 同时承担 bottom 和 block。
+- `t` / `r` / `b` / `l` / `x` / `y` / `s` / `e` 属于已批准的常用短码;`x/y` 只能表示 logical inline / block,物理方向必须用 `t/r/b/l` 或完整物理属性名,并避免 `b` 同时承担 bottom 和 block。
 - 不让局部 `x/y` 语义污染 transform、touch-action、resize 等已有 CSS 语义。
 - 文档中必须区分"当前实现"、"已固化 spec"和"候选 canonical",避免把讨论稿误当成已发布语法。
