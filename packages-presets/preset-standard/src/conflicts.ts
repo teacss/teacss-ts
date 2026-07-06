@@ -28,26 +28,27 @@ function box(prefix: string, family: string): Overlaps {
   return out;
 }
 
+function logicalSpacingAtoms(family: string): string[] {
+  return [`${family}-inline-start`, `${family}-inline-end`, `${family}-block-start`, `${family}-block-end`];
+}
+
+function spacingAtoms(family: string): string[] {
+  return unique([...sideAtoms(family, physicalDirectionMap[""]), ...logicalSpacingAtoms(family)]);
+}
+
 function spacingBox(prefix: string, family: string): Overlaps {
   return {
-    [`${prefix}`]: sideAtoms(family, physicalDirectionMap[""]),
-    [`${prefix}x`]: sideAtoms(family, physicalDirectionMap.x),
-    [`${prefix}y`]: sideAtoms(family, physicalDirectionMap.y),
+    [`${prefix}`]: spacingAtoms(family),
+    [`${prefix}x`]: [`${family}-inline-start`, `${family}-inline-end`],
+    [`${prefix}y`]: [`${family}-block-start`, `${family}-block-end`],
+    [`${prefix}xs`]: [`${family}-inline-start`],
+    [`${prefix}xe`]: [`${family}-inline-end`],
+    [`${prefix}ys`]: [`${family}-block-start`],
+    [`${prefix}ye`]: [`${family}-block-end`],
     [`${prefix}t`]: sideAtoms(family, physicalDirectionMap.t),
     [`${prefix}r`]: sideAtoms(family, physicalDirectionMap.r),
     [`${prefix}b`]: sideAtoms(family, physicalDirectionMap.b),
     [`${prefix}l`]: sideAtoms(family, physicalDirectionMap.l),
-  };
-}
-
-function logicalSpacingBox(family: "padding" | "margin"): Overlaps {
-  return {
-    [`${family}-inline`]: [`${family}-inline-start`, `${family}-inline-end`],
-    [`${family}-inline-start`]: [`${family}-inline-start`],
-    [`${family}-inline-end`]: [`${family}-inline-end`],
-    [`${family}-block`]: [`${family}-block-start`, `${family}-block-end`],
-    [`${family}-block-start`]: [`${family}-block-start`],
-    [`${family}-block-end`]: [`${family}-block-end`],
   };
 }
 
@@ -133,8 +134,8 @@ function size(prefix: "" | "min-" | "max-", atomPrefix: "" | "min-" | "max-"): O
   return {
     [`${prefix}w`]: [`${atomPrefix}width`],
     [`${prefix}h`]: [`${atomPrefix}height`],
-    [`${prefix}inline-size`]: [`${atomPrefix}width`],
-    [`${prefix}block-size`]: [`${atomPrefix}height`],
+    [`${prefix}x-size`]: [`${atomPrefix}width`],
+    [`${prefix}y-size`]: [`${atomPrefix}height`],
   };
 }
 
@@ -143,7 +144,7 @@ const columnAtoms = ["column-width", "column-count"];
 const overflowAtoms = ["overflow-x", "overflow-y", "overflow-block", "overflow-inline"];
 const textWrapAtoms = ["text-wrap-mode", "text-wrap-style"];
 const whiteSpaceAtoms = ["white-space-collapse", "text-wrap-mode", "white-space-trim"];
-const screenReaderAtoms = unique(["position", "width", "height", ...sideAtoms("padding", physicalDirectionMap[""]), ...sideAtoms("margin", physicalDirectionMap[""]), ...overflowAtoms, "clip", ...whiteSpaceAtoms, ...sideAtoms("border-width", physicalDirectionMap[""])]);
+const screenReaderAtoms = unique(["position", "width", "height", ...spacingAtoms("padding"), ...spacingAtoms("margin"), ...overflowAtoms, "clip", ...whiteSpaceAtoms, ...sideAtoms("border-width", physicalDirectionMap[""])]);
 const transitionAtoms = ["transition-property", "transition-timing-function", "transition-duration"];
 const animationAtoms = ["animation-name", "animation-duration", "animation-timing-function", "animation-delay", "animation-iteration-count", "animation-direction", "animation-fill-mode", "animation-play-state"];
 const textSpacingAtoms = ["text-spacing-trim", "text-autospace"];
@@ -208,8 +209,6 @@ const overlaps: Overlaps = {
 
   ...spacingBox("p", "padding"),
   ...spacingBox("m", "margin"),
-  ...logicalSpacingBox("padding"),
-  ...logicalSpacingBox("margin"),
   ...box("scroll-m", "scroll-margin"),
   ...box("scroll-p", "scroll-padding"),
 

@@ -47,7 +47,7 @@ export const rulePreviewRow: CSSProperties = { display: "flex", flexWrap: "wrap"
 
 const referenceSectionClassName = "display:grid gap:3x pt:[2px]";
 const referenceGroupsClassName = "display:grid gap:0";
-const referenceGroupBaseClassName = "display:grid gap:1x align-items:start min-inline-size:0 m:0 px:0 pb:[7px] border-r-width:0 border-b-width:0 border-l-width:0";
+const referenceGroupBaseClassName = "display:grid gap:1x align-items:start min-x-size:0 m:0 px:0 pb:[7px] border-r-width:0 border-b-width:0 border-l-width:0";
 const referenceGroupClassName = `${referenceGroupBaseClassName} pt:0 border-t-width:0`;
 const separatedReferenceGroupClassName = `${referenceGroupBaseClassName} pt:[9px] border-t-width:1 border-t-style:dashed border-t-color:[color-mix(in_oklab,currentColor_13%,transparent)]`;
 const referenceGroupHeaderClassName = "display:flex flex-wrap:wrap align-items:center gap:[6px_10px] min-w:0";

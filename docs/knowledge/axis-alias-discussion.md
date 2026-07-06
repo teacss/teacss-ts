@@ -32,11 +32,11 @@ TeaCSS v00 把 `x = inline axis`、`y = block axis` 定义成全局轴向别名�
 
 | 家族 | `x/y` 语义 | 状态 |
 | --- | --- | --- |
-| spacing | 当前实现里 `px:` / `py:` / `mx:` / `my:` / `space-x:` / `space-y:` 仍是 physical pair;按 v00 全局规则属于待迁移例外,logical spacing 目前使用 `padding-inline:` / `margin-block-start:` / `space-inline:` 等全写 token | v00.01 已实现;受 review lock |
-| sizing | logical size 使用完整 `inline-size` / `block-size`;physical `w/h` 不变;移除 paired size shorthand | 已固化到 spec |
+| spacing | `px:` / `py:` / `mx:` / `my:` / `space-x:` / `space-y:` 表示 logical inline/block;physical pair 不再使用 `x/y`,需要显式 `t/r/b/l` 边 | v00.01 已实现 |
+| sizing | 使用 `x-size:` / `y-size:` / `min-x-size:` / `max-y-size:` 等 logical size alias;physical `w/h` 不变;移除 paired size shorthand | v00.01 已实现 |
 | border line / paint / width / style / color | 可使用 `border-x`、`border-y`、`border-x-start`、`border-y-end` 等家族局部 axis/edge 词汇 | 工作方案 |
 | radius | 不再归入 `border-*`;改为 `radius-*`;logical side 使用 `xs` / `xe` / `ys` / `ye`;不提供 `x/y` pair;旧 `rounded-*` 和 direct `border-*-radius:` 不保留兼容写法 | 已实现 v00.05 |
-| inset | 不使用 `x/y` 作为 canonical;logical inset 使用 `inset-inline:` / `inset-block-start:` 等全写属性 | v00.03 已实现 |
+| inset | `inset-x:` / `inset-y:` 表示 logical inline/block,`inset-xs:` / `inset-xe:` / `inset-ys:` / `inset-ye:` 表示 logical edges;physical edges 保持 `top:` / `right:` / `bottom:` / `left:` | v00.03 已实现 |
 | transform | 继续表示 CSS transform 的 Cartesian/physical `x/y/z` | 不变 |
 | touch-action / resize | 继续遵循 CSS 自身的 horizontal/vertical 或属性值语义 | 不变 |
 | scroll / overflow / gradient / 其他边角相关家族 | 逐个讨论,不从 spacing、sizing、border 或 inset 自动外推 | 待讨论 |
@@ -45,62 +45,64 @@ TeaCSS v00 把 `x = inline axis`、`y = block axis` 定义成全局轴向别名�
 
 ## 已实现: Spacing / Sizing
 
-Spacing 和 sizing 的执行合同见 [`v00.01-spacing-sizing-axis-aliases.md`](../specs/v00.01-spacing-sizing-axis-aliases.md)。v00.01 已从原先的 logical `x/y` spacing 合同重开并实现。知识库只保留摘要:
+Spacing 和 sizing 的合同见 [`v00.01-spacing-sizing-axis-aliases.md`](../specs/v00.01-spacing-sizing-axis-aliases.md)。v00.01 已按全局 logical `x/y` 规则实现。当前 review-locked surface 摘要:
 
-- Padding / margin 的 `px:`、`py:`、`mx:`、`my:` 回到 physical pair 语义:`px:` / `mx:` 设置 left + right,`py:` / `my:` 设置 top + bottom。
-- Child spacing 的 `space-x:` / `space-y:` 也回到 physical axis 语义:`space-x:` 设置 child left + right margin,`space-y:` 设置 child top + bottom margin;当前 logical child spacing 行为改由 `space-inline:` / `space-block:` 承接。
-- Logical spacing 使用全写 CSS logical property token:`padding-inline:`、`padding-block:`、`padding-inline-start:`、`padding-inline-end:`、`padding-block-start:`、`padding-block-end:`;margin 同理使用 `margin-inline:`、`margin-block:`、`margin-inline-start:`、`margin-inline-end:`、`margin-block-start:`、`margin-block-end:`。
-- `px-start:`、`px-end:`、`py-start:`、`py-end:`、`mx-start:`、`mx-end:`、`my-start:`、`my-end:` 已移除且不保留 alias。
-- `pis:`、`pie:`、`pbs:`、`pbe:`、`mis:`、`mie:`、`mbs:`、`mbe:` 仍不保留兼容 alias。
+- Padding / margin 的 `px:`、`py:`、`mx:`、`my:` 改为 logical pair 语义:`px:` / `mx:` 设置 inline,`py:` / `my:` 设置 block。
+- Logical spacing edge 使用 compact axis-edge token:`pxs:` / `pxe:` / `pys:` / `pye:` 和 `mxs:` / `mxe:` / `mys:` / `mye:`。
+- 不再保留 parallel full logical property tokens,例如 `padding-inline:`、`padding-inline-start:`、`margin-block:`、`margin-block-end:`。
+- `px-start:`、`px-end:`、`py-start:`、`py-end:`、`mx-start:`、`mx-end:`、`my-start:`、`my-end:` 移除且不保留 alias。
+- `pis:`、`pie:`、`pbs:`、`pbe:`、`mis:`、`mie:`、`mbs:`、`mbe:` 不保留兼容 alias。
 - Physical spacing side 保持 `pt:`、`pr:`、`pb:`、`pl:`、`mt:`、`mr:`、`mb:`、`ml:`,不改成 `p-top:` 或 `m-right:`。
-- `space-x:` / `space-y:` 保持 canonical,但只表示 physical child spacing;logical child spacing 使用 `space-inline:` / `space-block:`。不新增 `space-x-start:` 或 `space-y-end:`。
-- Logical size 使用 `inline-size:`、`block-size:`、`min-inline-size:`、`max-inline-size:`、`min-block-size:`、`max-block-size:`;不使用 `x-size:` / `y-size:` 这一组 alias。
+- Physical spacing pair 不再有 `x/y` shorthand;需要 left + right 或 top + bottom 时显式组合 physical sides。
+- `space-x:` / `space-y:` 改为 logical child spacing;不再保留 `space-inline:` / `space-block:` parallel alias。
+- Logical size 使用 `x-size:`、`y-size:`、`min-x-size:`、`max-x-size:`、`min-y-size:`、`max-y-size:`;不再保留 `inline-size:` / `block-size:` parallel alias。
 - Physical size 保持 `w:`、`h:`、`min-w:`、`max-w:`、`min-h:`、`max-h:`。
 - `square:`、`min-square:`、`max-square:` 移除,不提供替代 shorthand;需要同时设置两轴时使用成对的 physical size token。
 - `min-intrinsic-sizing:` 和 `interpolate-size:` 不变。
 
 ## 已实现: Inset
 
-执行合同见 [`v00.03-inset-spacing-axis-migration.md`](../specs/v00.03-inset-spacing-axis-migration.md)。v00.03 已从原先的 `inset-x:` / `inset-y:` 实施合同重开并实现,把 logical inset token 改回 CSS logical property 全写。
+合同见 [`v00.03-inset-spacing-axis-migration.md`](../specs/v00.03-inset-spacing-axis-migration.md)。v00.03 已按全局 logical `x/y` 规则实现,并保持 inset 属于 spacing surface。
 
 Inset 曾经同时包含 physical pair shorthand、physical edges、bare logical inline edges,以及 W3C logical longhand tokens:
 
-- `inset-x:` 输出 `left` + `right`;`inset-y:` 输出 `top` + `bottom`。
+- 早期 `inset-x:` / `inset-y:` 曾表示 logical pair,后来 v00.03 实现改回 full logical names。
 - `top:`、`right:`、`bottom:`、`left:` 输出 physical edge。
 - `start:`、`end:` 输出 `inset-inline-start` / `inset-inline-end`。
 - `inset-inline:`、`inset-block:`、`inset-block-start:`、`inset-block-end:` 直接输出对应 W3C logical property。
 
-当前实现保留 spacing ownership,但不再把 padding/margin 的 `x/y` shorthand 扩展到 inset。Inset 的 logical token 直接使用 CSS logical property 名称:
+当前合同保留 spacing ownership,并把 inset 纳入全局 logical `x/y` shorthand:
 
 | CSS 输出属性 | canonical | 旧实现 / 旧 v00.03 |
 | --- | --- | --- |
 | `inset` | `inset:` | `inset:` |
-| `inset-inline` | `inset-inline:` | `inset-x:` |
-| `inset-block` | `inset-block:` | `inset-y:` |
-| `inset-inline-start` | `inset-inline-start:` | `inset-x-start:`; older `start:` |
-| `inset-inline-end` | `inset-inline-end:` | `inset-x-end:`; older `end:` |
-| `inset-block-start` | `inset-block-start:` | `inset-y-start:` |
-| `inset-block-end` | `inset-block-end:` | `inset-y-end:` |
+| `inset-inline` | `inset-x:` | `inset-inline:` |
+| `inset-block` | `inset-y:` | `inset-block:` |
+| `inset-inline-start` | `inset-xs:` | `inset-inline-start:`; old `inset-x-start:`; older `start:` |
+| `inset-inline-end` | `inset-xe:` | `inset-inline-end:`; old `inset-x-end:`; older `end:` |
+| `inset-block-start` | `inset-ys:` | `inset-block-start:`; old `inset-y-start:` |
+| `inset-block-end` | `inset-ye:` | `inset-block-end:`; old `inset-y-end:` |
 | physical edges | `top:` / `right:` / `bottom:` / `left:` | 同左 |
 
 这个设计的好处是:
 
-- 让 inset token 与实际 CSS logical property 一致,降低 LLM 推断成本。
-- v00.03 已实现状态仍使用完整 logical property 名称;若后续改成 `inset-x:` / `inset-y:` 需单独迁移 spec。
-- 避免同时教 `start:`、`end:` 和 `inset-x-start:` / `inset-y-end:` 这几套旧写法。
+- 让 inset token 使用和 spacing / sizing / radius 一致的 logical axis grammar。
+- 避免同时教 `start:`、`end:`、`inset-inline-start:` 和 `inset-x-start:` / `inset-y-end:` 这几套写法。
 - 保留 physical single-edge tokens,因为 `top:` / `right:` / `bottom:` / `left:` 已经足够清晰。
 - 避免新增或保留 physical pair shorthand;需要 physical pair 时显式组合 `left:` + `right:` 或 `top:` + `bottom:`。
 
-旧实现中的 `inset-x:` / `inset-y:` 曾经是 logical pair,但 v00.03 不再把它们作为 canonical。当前实现已移除这些兼容写法,改用 `inset-inline:` / `inset-block:`。
+当前合同中 `inset-x:` / `inset-y:` 是 logical pair canonical。`inset-inline:` / `inset-block:` 已移除,不保留兼容 alias。
 
 ### Inset 移除项
 
 | 旧 token | 处理结果 |
 | --- | --- |
-| `start:` / `end:` | 移除,用 `inset-inline-start:` / `inset-inline-end:` |
-| `inset-x:` / `inset-y:` | 移除,用 `inset-inline:` / `inset-block:` |
-| `inset-x-start:` / `inset-x-end:` | 移除,用 `inset-inline-start:` / `inset-inline-end:` |
-| `inset-y-start:` / `inset-y-end:` | 移除,用 `inset-block-start:` / `inset-block-end:` |
+| `start:` / `end:` | 移除,用 `inset-xs:` / `inset-xe:` |
+| `inset-inline:` / `inset-block:` | 移除,用 `inset-x:` / `inset-y:` |
+| `inset-inline-start:` / `inset-inline-end:` | 移除,用 `inset-xs:` / `inset-xe:` |
+| `inset-block-start:` / `inset-block-end:` | 移除,用 `inset-ys:` / `inset-ye:` |
+| `inset-x-start:` / `inset-x-end:` | 移除,用 `inset-xs:` / `inset-xe:` |
+| `inset-y-start:` / `inset-y-end:` | 移除,用 `inset-ys:` / `inset-ye:` |
 | physical pair shorthand with `x/y` | 不保留为 canonical;显式使用 physical edges |
 
 ## 工作方案: Border Line

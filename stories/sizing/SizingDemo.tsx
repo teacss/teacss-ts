@@ -547,8 +547,8 @@ function MaxHeightPreview() {
 function InlineSizePreview() {
   return (
     <div style={{ ...track, ...previewGrid }}>
-      <HorizontalSizeSample className="inline-size:1c" />
-      <HorizontalSizeSample className="inline-size:2c" />
+      <HorizontalSizeSample className="x-size:1c" />
+      <HorizontalSizeSample className="x-size:2c" />
     </div>
   );
 }
@@ -556,8 +556,8 @@ function InlineSizePreview() {
 function BlockSizePreview() {
   return (
     <div style={{ ...track, ...previewColumns }}>
-      <VerticalSizeSample className="block-size:4x" />
-      <VerticalSizeSample className="block-size:8x" />
+      <VerticalSizeSample className="y-size:4x" />
+      <VerticalSizeSample className="y-size:8x" />
     </div>
   );
 }
@@ -565,8 +565,8 @@ function BlockSizePreview() {
 function MinInlineSizePreview() {
   return (
     <div style={{ ...track, ...previewGrid }}>
-      <HorizontalSizeSample className="min-inline-size:6x" baseStyle={{ inlineSize: 12 }} />
-      <HorizontalSizeSample className="min-inline-size:9x" baseStyle={{ inlineSize: 12 }} />
+      <HorizontalSizeSample className="min-x-size:6x" baseStyle={{ inlineSize: 12 }} />
+      <HorizontalSizeSample className="min-x-size:9x" baseStyle={{ inlineSize: 12 }} />
     </div>
   );
 }
@@ -574,8 +574,8 @@ function MinInlineSizePreview() {
 function MaxInlineSizePreview() {
   return (
     <div style={{ ...track, ...previewGrid }}>
-      <HorizontalSizeSample className="max-inline-size:1c" baseStyle={{ inlineSize: "100%" }} />
-      <HorizontalSizeSample className="max-inline-size:2c" baseStyle={{ inlineSize: "100%" }} />
+      <HorizontalSizeSample className="max-x-size:1c" baseStyle={{ inlineSize: "100%" }} />
+      <HorizontalSizeSample className="max-x-size:2c" baseStyle={{ inlineSize: "100%" }} />
     </div>
   );
 }
@@ -583,8 +583,8 @@ function MaxInlineSizePreview() {
 function MinBlockSizePreview() {
   return (
     <div style={{ ...track, ...previewColumns }}>
-      <VerticalSizeSample className="min-block-size:6x" baseStyle={{ blockSize: 12 }} />
-      <VerticalSizeSample className="min-block-size:9x" baseStyle={{ blockSize: 12 }} />
+      <VerticalSizeSample className="min-y-size:6x" baseStyle={{ blockSize: 12 }} />
+      <VerticalSizeSample className="min-y-size:9x" baseStyle={{ blockSize: 12 }} />
     </div>
   );
 }
@@ -592,16 +592,16 @@ function MinBlockSizePreview() {
 function MaxBlockSizePreview() {
   return (
     <div style={previewColumns}>
-      <VerticalSizeSample className="max-block-size:4x overflow:hidden" baseStyle={{ blockSize: 112, ...clippedFill }} />
-      <VerticalSizeSample className="max-block-size:8x overflow:hidden" baseStyle={{ blockSize: 112, ...clippedFill }} />
+      <VerticalSizeSample className="max-y-size:4x overflow:hidden" baseStyle={{ blockSize: 112, ...clippedFill }} />
+      <VerticalSizeSample className="max-y-size:8x overflow:hidden" baseStyle={{ blockSize: 112, ...clippedFill }} />
     </div>
   );
 }
 
 const widthGroups = [sizeGroup("width", "w", [{ property: "width", axis: "w" }]), sizeGroup("min-width", "min-w", [{ property: "min-width", axis: "w" }]), sizeGroup("max-width", "max-w", [{ property: "max-width", axis: "w" }], true)];
 const heightGroups = [sizeGroup("height", "h", [{ property: "height", axis: "h" }]), sizeGroup("min-height", "min-h", [{ property: "min-height", axis: "h" }]), sizeGroup("max-height", "max-h", [{ property: "max-height", axis: "h" }], true)];
-const inlineSizeGroups = [sizeGroup("inline-size", "inline-size", [{ property: "inline-size", axis: "w" }]), sizeGroup("min-inline-size", "min-inline-size", [{ property: "min-inline-size", axis: "w" }]), sizeGroup("max-inline-size", "max-inline-size", [{ property: "max-inline-size", axis: "w" }], true)];
-const blockSizeGroups = [sizeGroup("block-size", "block-size", [{ property: "block-size", axis: "h" }]), sizeGroup("min-block-size", "min-block-size", [{ property: "min-block-size", axis: "h" }]), sizeGroup("max-block-size", "max-block-size", [{ property: "max-block-size", axis: "h" }], true)];
+const inlineSizeGroups = [sizeGroup("inline-size", "x-size", [{ property: "inline-size", axis: "w" }]), sizeGroup("min-inline-size", "min-x-size", [{ property: "min-inline-size", axis: "w" }]), sizeGroup("max-inline-size", "max-x-size", [{ property: "max-inline-size", axis: "w" }], true)];
+const blockSizeGroups = [sizeGroup("block-size", "y-size", [{ property: "block-size", axis: "h" }]), sizeGroup("min-block-size", "min-y-size", [{ property: "min-block-size", axis: "h" }]), sizeGroup("max-block-size", "max-y-size", [{ property: "max-block-size", axis: "h" }], true)];
 
 export function WidthDemo() {
   return (
@@ -640,9 +640,9 @@ export function InlineSizeDemo() {
       intro="Inline-size groups the logical inline-size controls, following the element's writing mode."
       groups={inlineSizeGroups}
       exampleGroups={[
-        sizingExample("inline-size", "inline-size:* sets the CSS inline-size property: the element's preferred logical inline size, following writing mode instead of physical left-to-right assumptions.", <InlineSizePreview />),
-        sizingExample("min-inline-size", "min-inline-size:* sets the CSS min-inline-size property. It keeps enough logical inline space for readable content while still allowing growth.", <MinInlineSizePreview />),
-        sizingExample("max-inline-size", "max-inline-size:* sets the CSS max-inline-size property. It caps logical inline growth without hard-coding a physical width.", <MaxInlineSizePreview />),
+        sizingExample("inline-size", "x-size:* sets the CSS inline-size property: the element's preferred logical inline size, following writing mode instead of physical left-to-right assumptions.", <InlineSizePreview />),
+        sizingExample("min-inline-size", "min-x-size:* sets the CSS min-inline-size property. It keeps enough logical inline space for readable content while still allowing growth.", <MinInlineSizePreview />),
+        sizingExample("max-inline-size", "max-x-size:* sets the CSS max-inline-size property. It caps logical inline growth without hard-coding a physical width.", <MaxInlineSizePreview />),
       ]}
     />
   );
@@ -655,9 +655,9 @@ export function BlockSizeDemo() {
       intro="Block-size groups the logical block-size controls, following the element's writing mode."
       groups={blockSizeGroups}
       exampleGroups={[
-        sizingExample("block-size", "block-size:* sets the CSS block-size property: the element's preferred logical block size, so vertical and horizontal writing modes stay predictable.", <BlockSizePreview />),
-        sizingExample("min-block-size", "min-block-size:* sets the CSS min-block-size property for a logical block floor when a component needs stable depth.", <MinBlockSizePreview />),
-        sizingExample("max-block-size", "max-block-size:* sets the CSS max-block-size property for a logical block ceiling when overflow or clipping should begin after a limit.", <MaxBlockSizePreview />),
+        sizingExample("block-size", "y-size:* sets the CSS block-size property: the element's preferred logical block size, so vertical and horizontal writing modes stay predictable.", <BlockSizePreview />),
+        sizingExample("min-block-size", "min-y-size:* sets the CSS min-block-size property for a logical block floor when a component needs stable depth.", <MinBlockSizePreview />),
+        sizingExample("max-block-size", "max-y-size:* sets the CSS max-block-size property for a logical block ceiling when overflow or clipping should begin after a limit.", <MaxBlockSizePreview />),
       ]}
     />
   );

@@ -3851,9 +3851,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "block-size:"
+          "y-size:"
         ],
-        "note": "Supported because `block-size` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it directly as `block-size:` so logical sizing reads like the emitted CSS property instead of relying on a family-local axis alias. It changes box geometry or placement in a way authors routinely combine with other utilities, so a direct TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `block-size` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it through `y-size:` so the public token follows the global logical axis contract while emitting the CSS block-size property. It changes box geometry or placement in a way authors routinely combine with other utilities, so the TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "inline-size",
@@ -3861,9 +3861,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "inline-size:"
+          "x-size:"
         ],
-        "note": "Supported because `inline-size` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it directly as `inline-size:` so logical sizing reads like the emitted CSS property instead of relying on a family-local axis alias. It changes box geometry or placement in a way authors routinely combine with other utilities, so a direct TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `inline-size` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it through `x-size:` so the public token follows the global logical axis contract while emitting the CSS inline-size property. It changes box geometry or placement in a way authors routinely combine with other utilities, so the TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "inset",
@@ -3881,9 +3881,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "inset-block:"
+          "inset-y:"
         ],
-        "note": "Supported because `inset-block` is a common CSS shorthand that authors use as one coherent layout and positioning control, not as an accidental bundle of unrelated declarations. TeaCSS exposes it directly as `inset-block:` inside the spacing-owned inset family so logical inset reads like the emitted CSS property. It changes box geometry or placement in a way authors routinely combine with spacing utilities, so a direct TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `inset-block` is a common CSS shorthand that authors use as one coherent layout and positioning control, not as an accidental bundle of unrelated declarations. TeaCSS exposes it through `inset-y:` inside the spacing-owned inset family so public syntax follows the logical axis contract while emitting the CSS inset-block property. It changes box geometry or placement in a way authors routinely combine with spacing utilities, so the TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "inset-block-end",
@@ -3891,9 +3891,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "inset-block-end:"
+          "inset-ye:"
         ],
-        "note": "Supported because `inset-block-end` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it directly as `inset-block-end:` inside the spacing-owned inset family, matching the CSS logical property name. It changes box geometry or placement in a way authors routinely combine with spacing utilities, so a direct TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `inset-block-end` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it through `inset-ye:` inside the spacing-owned inset family, using y for block axis and e for end while emitting inset-block-end. It changes box geometry or placement in a way authors routinely combine with spacing utilities, so the TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "inset-block-start",
@@ -3901,9 +3901,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "inset-block-start:"
+          "inset-ys:"
         ],
-        "note": "Supported because `inset-block-start` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it directly as `inset-block-start:` inside the spacing-owned inset family, matching the CSS logical property name. It changes box geometry or placement in a way authors routinely combine with spacing utilities, so a direct TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `inset-block-start` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it through `inset-ys:` inside the spacing-owned inset family, using y for block axis and s for start while emitting inset-block-start. It changes box geometry or placement in a way authors routinely combine with spacing utilities, so the TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "inset-inline",
@@ -3911,9 +3911,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "inset-inline:"
+          "inset-x:"
         ],
-        "note": "Supported because `inset-inline` is a common CSS shorthand that authors use as one coherent layout and positioning control, not as an accidental bundle of unrelated declarations. TeaCSS exposes it directly as `inset-inline:` inside the spacing-owned inset family so logical inset reads like the emitted CSS property. It changes box geometry or placement in a way authors routinely combine with spacing utilities, so a direct TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `inset-inline` is a common CSS shorthand that authors use as one coherent layout and positioning control, not as an accidental bundle of unrelated declarations. TeaCSS exposes it through `inset-x:` inside the spacing-owned inset family so public syntax follows the logical axis contract while emitting the CSS inset-inline property. It changes box geometry or placement in a way authors routinely combine with spacing utilities, so the TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "inset-inline-end",
@@ -3921,9 +3921,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "inset-inline-end:"
+          "inset-xe:"
         ],
-        "note": "Supported because `inset-inline-end` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it directly as `inset-inline-end:` inside the spacing-owned inset family, matching the CSS logical property name. It changes box geometry or placement in a way authors routinely combine with spacing utilities, so a direct TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `inset-inline-end` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it through `inset-xe:` inside the spacing-owned inset family, using x for inline axis and e for end while emitting inset-inline-end. It changes box geometry or placement in a way authors routinely combine with spacing utilities, so the TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "inset-inline-start",
@@ -3931,9 +3931,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "inset-inline-start:"
+          "inset-xs:"
         ],
-        "note": "Supported because `inset-inline-start` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it directly as `inset-inline-start:` inside the spacing-owned inset family, matching the CSS logical property name. It changes box geometry or placement in a way authors routinely combine with spacing utilities, so a direct TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `inset-inline-start` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it through `inset-xs:` inside the spacing-owned inset family, using x for inline axis and s for start while emitting inset-inline-start. It changes box geometry or placement in a way authors routinely combine with spacing utilities, so the TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "margin-block",
@@ -3941,9 +3941,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "margin-block:"
+          "my:"
         ],
-        "note": "Supported because `margin-block` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it directly as `margin-block:` so logical margin reads like the emitted CSS property instead of sharing the physical `my:` shorthand. It changes box geometry or placement in a way authors routinely combine with other utilities, so a direct TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `margin-block` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it through `my:` so public syntax follows the global logical axis contract while emitting margin-block. It changes box geometry or placement in a way authors routinely combine with other utilities, so the TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "margin-block-end",
@@ -3951,9 +3951,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "margin-block-end:"
+          "mye:"
         ],
-        "note": "Supported because `margin-block-end` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it directly as `margin-block-end:` so logical margin reads like the emitted CSS property. It changes box geometry or placement in a way authors routinely combine with other utilities, so a direct TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `margin-block-end` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it through `mye:` using y for block axis and e for end while emitting margin-block-end. It changes box geometry or placement in a way authors routinely combine with other utilities, so the TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "margin-block-start",
@@ -3961,9 +3961,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "margin-block-start:"
+          "mys:"
         ],
-        "note": "Supported because `margin-block-start` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it directly as `margin-block-start:` so logical margin reads like the emitted CSS property. It changes box geometry or placement in a way authors routinely combine with other utilities, so a direct TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `margin-block-start` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it through `mys:` using y for block axis and s for start while emitting margin-block-start. It changes box geometry or placement in a way authors routinely combine with other utilities, so the TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "margin-inline",
@@ -3971,9 +3971,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "margin-inline:"
+          "mx:"
         ],
-        "note": "Supported because `margin-inline` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it directly as `margin-inline:` so logical margin reads like the emitted CSS property instead of sharing the physical `mx:` shorthand. It changes box geometry or placement in a way authors routinely combine with other utilities, so a direct TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `margin-inline` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it through `mx:` so public syntax follows the global logical axis contract while emitting margin-inline. It changes box geometry or placement in a way authors routinely combine with other utilities, so the TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "margin-inline-end",
@@ -3981,9 +3981,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "margin-inline-end:"
+          "mxe:"
         ],
-        "note": "Supported because `margin-inline-end` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it directly as `margin-inline-end:` so logical margin reads like the emitted CSS property. It changes box geometry or placement in a way authors routinely combine with other utilities, so a direct TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `margin-inline-end` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it through `mxe:` using x for inline axis and e for end while emitting margin-inline-end. It changes box geometry or placement in a way authors routinely combine with other utilities, so the TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "margin-inline-start",
@@ -3991,9 +3991,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "margin-inline-start:"
+          "mxs:"
         ],
-        "note": "Supported because `margin-inline-start` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it directly as `margin-inline-start:` so logical margin reads like the emitted CSS property. It changes box geometry or placement in a way authors routinely combine with other utilities, so a direct TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `margin-inline-start` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it through `mxs:` using x for inline axis and s for start while emitting margin-inline-start. It changes box geometry or placement in a way authors routinely combine with other utilities, so the TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "max-block-size",
@@ -4001,9 +4001,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "max-block-size:"
+          "max-y-size:"
         ],
-        "note": "Supported because `max-block-size` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it directly as `max-block-size:` so logical sizing reads like the emitted CSS property instead of relying on a family-local axis alias. It changes box geometry or placement in a way authors routinely combine with other utilities, so a direct TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `max-block-size` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it through `max-y-size:` so public syntax follows the logical axis contract while emitting max-block-size. It changes box geometry or placement in a way authors routinely combine with other utilities, so the TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "max-inline-size",
@@ -4011,9 +4011,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "max-inline-size:"
+          "max-x-size:"
         ],
-        "note": "Supported because `max-inline-size` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it directly as `max-inline-size:` so logical sizing reads like the emitted CSS property instead of relying on a family-local axis alias. It changes box geometry or placement in a way authors routinely combine with other utilities, so a direct TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `max-inline-size` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it through `max-x-size:` so public syntax follows the logical axis contract while emitting max-inline-size. It changes box geometry or placement in a way authors routinely combine with other utilities, so the TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "min-block-size",
@@ -4021,9 +4021,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "min-block-size:"
+          "min-y-size:"
         ],
-        "note": "Supported because `min-block-size` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it directly as `min-block-size:` so logical sizing reads like the emitted CSS property instead of relying on a family-local axis alias. It changes box geometry or placement in a way authors routinely combine with other utilities, so a direct TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `min-block-size` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it through `min-y-size:` so public syntax follows the logical axis contract while emitting min-block-size. It changes box geometry or placement in a way authors routinely combine with other utilities, so the TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "min-inline-size",
@@ -4031,9 +4031,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "min-inline-size:"
+          "min-x-size:"
         ],
-        "note": "Supported because `min-inline-size` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it directly as `min-inline-size:` so logical sizing reads like the emitted CSS property instead of relying on a family-local axis alias. It changes box geometry or placement in a way authors routinely combine with other utilities, so a direct TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `min-inline-size` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it through `min-x-size:` so public syntax follows the logical axis contract while emitting min-inline-size. It changes box geometry or placement in a way authors routinely combine with other utilities, so the TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "padding-block",
@@ -4041,9 +4041,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "padding-block:"
+          "py:"
         ],
-        "note": "Supported because `padding-block` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it directly as `padding-block:` so logical padding reads like the emitted CSS property instead of sharing the physical `py:` shorthand. It changes box geometry or placement in a way authors routinely combine with other utilities, so a direct TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `padding-block` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it through `py:` so public syntax follows the global logical axis contract while emitting padding-block. It changes box geometry or placement in a way authors routinely combine with other utilities, so the TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "padding-block-end",
@@ -4051,9 +4051,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "padding-block-end:"
+          "pye:"
         ],
-        "note": "Supported because `padding-block-end` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it directly as `padding-block-end:` so logical padding reads like the emitted CSS property. It changes box geometry or placement in a way authors routinely combine with other utilities, so a direct TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `padding-block-end` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it through `pye:` using y for block axis and e for end while emitting padding-block-end. It changes box geometry or placement in a way authors routinely combine with other utilities, so the TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "padding-block-start",
@@ -4061,9 +4061,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "padding-block-start:"
+          "pys:"
         ],
-        "note": "Supported because `padding-block-start` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it directly as `padding-block-start:` so logical padding reads like the emitted CSS property. It changes box geometry or placement in a way authors routinely combine with other utilities, so a direct TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `padding-block-start` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it through `pys:` using y for block axis and s for start while emitting padding-block-start. It changes box geometry or placement in a way authors routinely combine with other utilities, so the TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "padding-inline",
@@ -4071,9 +4071,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "padding-inline:"
+          "px:"
         ],
-        "note": "Supported because `padding-inline` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it directly as `padding-inline:` so logical padding reads like the emitted CSS property instead of sharing the physical `px:` shorthand. It changes box geometry or placement in a way authors routinely combine with other utilities, so a direct TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `padding-inline` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it through `px:` so public syntax follows the global logical axis contract while emitting padding-inline. It changes box geometry or placement in a way authors routinely combine with other utilities, so the TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "padding-inline-end",
@@ -4081,9 +4081,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "padding-inline-end:"
+          "pxe:"
         ],
-        "note": "Supported because `padding-inline-end` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it directly as `padding-inline-end:` so logical padding reads like the emitted CSS property. It changes box geometry or placement in a way authors routinely combine with other utilities, so a direct TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `padding-inline-end` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it through `pxe:` using x for inline axis and e for end while emitting padding-inline-end. It changes box geometry or placement in a way authors routinely combine with other utilities, so the TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "padding-inline-start",
@@ -4091,9 +4091,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "padding-inline-start:"
+          "pxs:"
         ],
-        "note": "Supported because `padding-inline-start` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it directly as `padding-inline-start:` so logical padding reads like the emitted CSS property. It changes box geometry or placement in a way authors routinely combine with other utilities, so a direct TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `padding-inline-start` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it through `pxs:` using x for inline axis and s for start while emitting padding-inline-start. It changes box geometry or placement in a way authors routinely combine with other utilities, so the TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       }
     ],
     "supported": 25,

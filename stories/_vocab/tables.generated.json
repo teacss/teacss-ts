@@ -93,75 +93,219 @@
       },
       {
         "class": "px:1x",
-        "css": "padding-left:var(--spacing-1x);padding-right:var(--spacing-1x);"
+        "css": "padding-inline:var(--spacing-1x);"
       },
       {
         "class": "px:2x",
-        "css": "padding-left:var(--spacing-2x);padding-right:var(--spacing-2x);"
+        "css": "padding-inline:var(--spacing-2x);"
       },
       {
         "class": "px:3x",
-        "css": "padding-left:var(--spacing-3x);padding-right:var(--spacing-3x);"
+        "css": "padding-inline:var(--spacing-3x);"
       },
       {
         "class": "px:4x",
-        "css": "padding-left:var(--spacing-4x);padding-right:var(--spacing-4x);"
+        "css": "padding-inline:var(--spacing-4x);"
       },
       {
         "class": "px:5x",
-        "css": "padding-left:var(--spacing-5x);padding-right:var(--spacing-5x);"
+        "css": "padding-inline:var(--spacing-5x);"
       },
       {
         "class": "px:6x",
-        "css": "padding-left:var(--spacing-6x);padding-right:var(--spacing-6x);"
+        "css": "padding-inline:var(--spacing-6x);"
       },
       {
         "class": "px:7x",
-        "css": "padding-left:var(--spacing-7x);padding-right:var(--spacing-7x);"
+        "css": "padding-inline:var(--spacing-7x);"
       },
       {
         "class": "px:8x",
-        "css": "padding-left:var(--spacing-8x);padding-right:var(--spacing-8x);"
+        "css": "padding-inline:var(--spacing-8x);"
       },
       {
         "class": "px:9x",
-        "css": "padding-left:var(--spacing-9x);padding-right:var(--spacing-9x);"
+        "css": "padding-inline:var(--spacing-9x);"
       },
       {
         "class": "py:1x",
-        "css": "padding-top:var(--spacing-1x);padding-bottom:var(--spacing-1x);"
+        "css": "padding-block:var(--spacing-1x);"
       },
       {
         "class": "py:2x",
-        "css": "padding-top:var(--spacing-2x);padding-bottom:var(--spacing-2x);"
+        "css": "padding-block:var(--spacing-2x);"
       },
       {
         "class": "py:3x",
-        "css": "padding-top:var(--spacing-3x);padding-bottom:var(--spacing-3x);"
+        "css": "padding-block:var(--spacing-3x);"
       },
       {
         "class": "py:4x",
-        "css": "padding-top:var(--spacing-4x);padding-bottom:var(--spacing-4x);"
+        "css": "padding-block:var(--spacing-4x);"
       },
       {
         "class": "py:5x",
-        "css": "padding-top:var(--spacing-5x);padding-bottom:var(--spacing-5x);"
+        "css": "padding-block:var(--spacing-5x);"
       },
       {
         "class": "py:6x",
-        "css": "padding-top:var(--spacing-6x);padding-bottom:var(--spacing-6x);"
+        "css": "padding-block:var(--spacing-6x);"
       },
       {
         "class": "py:7x",
-        "css": "padding-top:var(--spacing-7x);padding-bottom:var(--spacing-7x);"
+        "css": "padding-block:var(--spacing-7x);"
       },
       {
         "class": "py:8x",
-        "css": "padding-top:var(--spacing-8x);padding-bottom:var(--spacing-8x);"
+        "css": "padding-block:var(--spacing-8x);"
       },
       {
         "class": "py:9x",
-        "css": "padding-top:var(--spacing-9x);padding-bottom:var(--spacing-9x);"
+        "css": "padding-block:var(--spacing-9x);"
+      },
+      {
+        "class": "pxs:1x",
+        "css": "padding-inline-start:var(--spacing-1x);"
+      },
+      {
+        "class": "pxs:2x",
+        "css": "padding-inline-start:var(--spacing-2x);"
+      },
+      {
+        "class": "pxs:3x",
+        "css": "padding-inline-start:var(--spacing-3x);"
+      },
+      {
+        "class": "pxs:4x",
+        "css": "padding-inline-start:var(--spacing-4x);"
+      },
+      {
+        "class": "pxs:5x",
+        "css": "padding-inline-start:var(--spacing-5x);"
+      },
+      {
+        "class": "pxs:6x",
+        "css": "padding-inline-start:var(--spacing-6x);"
+      },
+      {
+        "class": "pxs:7x",
+        "css": "padding-inline-start:var(--spacing-7x);"
+      },
+      {
+        "class": "pxs:8x",
+        "css": "padding-inline-start:var(--spacing-8x);"
+      },
+      {
+        "class": "pxs:9x",
+        "css": "padding-inline-start:var(--spacing-9x);"
+      },
+      {
+        "class": "pxe:1x",
+        "css": "padding-inline-end:var(--spacing-1x);"
+      },
+      {
+        "class": "pxe:2x",
+        "css": "padding-inline-end:var(--spacing-2x);"
+      },
+      {
+        "class": "pxe:3x",
+        "css": "padding-inline-end:var(--spacing-3x);"
+      },
+      {
+        "class": "pxe:4x",
+        "css": "padding-inline-end:var(--spacing-4x);"
+      },
+      {
+        "class": "pxe:5x",
+        "css": "padding-inline-end:var(--spacing-5x);"
+      },
+      {
+        "class": "pxe:6x",
+        "css": "padding-inline-end:var(--spacing-6x);"
+      },
+      {
+        "class": "pxe:7x",
+        "css": "padding-inline-end:var(--spacing-7x);"
+      },
+      {
+        "class": "pxe:8x",
+        "css": "padding-inline-end:var(--spacing-8x);"
+      },
+      {
+        "class": "pxe:9x",
+        "css": "padding-inline-end:var(--spacing-9x);"
+      },
+      {
+        "class": "pys:1x",
+        "css": "padding-block-start:var(--spacing-1x);"
+      },
+      {
+        "class": "pys:2x",
+        "css": "padding-block-start:var(--spacing-2x);"
+      },
+      {
+        "class": "pys:3x",
+        "css": "padding-block-start:var(--spacing-3x);"
+      },
+      {
+        "class": "pys:4x",
+        "css": "padding-block-start:var(--spacing-4x);"
+      },
+      {
+        "class": "pys:5x",
+        "css": "padding-block-start:var(--spacing-5x);"
+      },
+      {
+        "class": "pys:6x",
+        "css": "padding-block-start:var(--spacing-6x);"
+      },
+      {
+        "class": "pys:7x",
+        "css": "padding-block-start:var(--spacing-7x);"
+      },
+      {
+        "class": "pys:8x",
+        "css": "padding-block-start:var(--spacing-8x);"
+      },
+      {
+        "class": "pys:9x",
+        "css": "padding-block-start:var(--spacing-9x);"
+      },
+      {
+        "class": "pye:1x",
+        "css": "padding-block-end:var(--spacing-1x);"
+      },
+      {
+        "class": "pye:2x",
+        "css": "padding-block-end:var(--spacing-2x);"
+      },
+      {
+        "class": "pye:3x",
+        "css": "padding-block-end:var(--spacing-3x);"
+      },
+      {
+        "class": "pye:4x",
+        "css": "padding-block-end:var(--spacing-4x);"
+      },
+      {
+        "class": "pye:5x",
+        "css": "padding-block-end:var(--spacing-5x);"
+      },
+      {
+        "class": "pye:6x",
+        "css": "padding-block-end:var(--spacing-6x);"
+      },
+      {
+        "class": "pye:7x",
+        "css": "padding-block-end:var(--spacing-7x);"
+      },
+      {
+        "class": "pye:8x",
+        "css": "padding-block-end:var(--spacing-8x);"
+      },
+      {
+        "class": "pye:9x",
+        "css": "padding-block-end:var(--spacing-9x);"
       },
       {
         "class": "pt:1x",
@@ -306,222 +450,6 @@
       {
         "class": "pl:9x",
         "css": "padding-left:var(--spacing-9x);"
-      },
-      {
-        "class": "padding-inline:1x",
-        "css": "padding-inline:var(--spacing-1x);"
-      },
-      {
-        "class": "padding-inline:2x",
-        "css": "padding-inline:var(--spacing-2x);"
-      },
-      {
-        "class": "padding-inline:3x",
-        "css": "padding-inline:var(--spacing-3x);"
-      },
-      {
-        "class": "padding-inline:4x",
-        "css": "padding-inline:var(--spacing-4x);"
-      },
-      {
-        "class": "padding-inline:5x",
-        "css": "padding-inline:var(--spacing-5x);"
-      },
-      {
-        "class": "padding-inline:6x",
-        "css": "padding-inline:var(--spacing-6x);"
-      },
-      {
-        "class": "padding-inline:7x",
-        "css": "padding-inline:var(--spacing-7x);"
-      },
-      {
-        "class": "padding-inline:8x",
-        "css": "padding-inline:var(--spacing-8x);"
-      },
-      {
-        "class": "padding-inline:9x",
-        "css": "padding-inline:var(--spacing-9x);"
-      },
-      {
-        "class": "padding-block:1x",
-        "css": "padding-block:var(--spacing-1x);"
-      },
-      {
-        "class": "padding-block:2x",
-        "css": "padding-block:var(--spacing-2x);"
-      },
-      {
-        "class": "padding-block:3x",
-        "css": "padding-block:var(--spacing-3x);"
-      },
-      {
-        "class": "padding-block:4x",
-        "css": "padding-block:var(--spacing-4x);"
-      },
-      {
-        "class": "padding-block:5x",
-        "css": "padding-block:var(--spacing-5x);"
-      },
-      {
-        "class": "padding-block:6x",
-        "css": "padding-block:var(--spacing-6x);"
-      },
-      {
-        "class": "padding-block:7x",
-        "css": "padding-block:var(--spacing-7x);"
-      },
-      {
-        "class": "padding-block:8x",
-        "css": "padding-block:var(--spacing-8x);"
-      },
-      {
-        "class": "padding-block:9x",
-        "css": "padding-block:var(--spacing-9x);"
-      },
-      {
-        "class": "padding-inline-start:1x",
-        "css": "padding-inline-start:var(--spacing-1x);"
-      },
-      {
-        "class": "padding-inline-start:2x",
-        "css": "padding-inline-start:var(--spacing-2x);"
-      },
-      {
-        "class": "padding-inline-start:3x",
-        "css": "padding-inline-start:var(--spacing-3x);"
-      },
-      {
-        "class": "padding-inline-start:4x",
-        "css": "padding-inline-start:var(--spacing-4x);"
-      },
-      {
-        "class": "padding-inline-start:5x",
-        "css": "padding-inline-start:var(--spacing-5x);"
-      },
-      {
-        "class": "padding-inline-start:6x",
-        "css": "padding-inline-start:var(--spacing-6x);"
-      },
-      {
-        "class": "padding-inline-start:7x",
-        "css": "padding-inline-start:var(--spacing-7x);"
-      },
-      {
-        "class": "padding-inline-start:8x",
-        "css": "padding-inline-start:var(--spacing-8x);"
-      },
-      {
-        "class": "padding-inline-start:9x",
-        "css": "padding-inline-start:var(--spacing-9x);"
-      },
-      {
-        "class": "padding-inline-end:1x",
-        "css": "padding-inline-end:var(--spacing-1x);"
-      },
-      {
-        "class": "padding-inline-end:2x",
-        "css": "padding-inline-end:var(--spacing-2x);"
-      },
-      {
-        "class": "padding-inline-end:3x",
-        "css": "padding-inline-end:var(--spacing-3x);"
-      },
-      {
-        "class": "padding-inline-end:4x",
-        "css": "padding-inline-end:var(--spacing-4x);"
-      },
-      {
-        "class": "padding-inline-end:5x",
-        "css": "padding-inline-end:var(--spacing-5x);"
-      },
-      {
-        "class": "padding-inline-end:6x",
-        "css": "padding-inline-end:var(--spacing-6x);"
-      },
-      {
-        "class": "padding-inline-end:7x",
-        "css": "padding-inline-end:var(--spacing-7x);"
-      },
-      {
-        "class": "padding-inline-end:8x",
-        "css": "padding-inline-end:var(--spacing-8x);"
-      },
-      {
-        "class": "padding-inline-end:9x",
-        "css": "padding-inline-end:var(--spacing-9x);"
-      },
-      {
-        "class": "padding-block-start:1x",
-        "css": "padding-block-start:var(--spacing-1x);"
-      },
-      {
-        "class": "padding-block-start:2x",
-        "css": "padding-block-start:var(--spacing-2x);"
-      },
-      {
-        "class": "padding-block-start:3x",
-        "css": "padding-block-start:var(--spacing-3x);"
-      },
-      {
-        "class": "padding-block-start:4x",
-        "css": "padding-block-start:var(--spacing-4x);"
-      },
-      {
-        "class": "padding-block-start:5x",
-        "css": "padding-block-start:var(--spacing-5x);"
-      },
-      {
-        "class": "padding-block-start:6x",
-        "css": "padding-block-start:var(--spacing-6x);"
-      },
-      {
-        "class": "padding-block-start:7x",
-        "css": "padding-block-start:var(--spacing-7x);"
-      },
-      {
-        "class": "padding-block-start:8x",
-        "css": "padding-block-start:var(--spacing-8x);"
-      },
-      {
-        "class": "padding-block-start:9x",
-        "css": "padding-block-start:var(--spacing-9x);"
-      },
-      {
-        "class": "padding-block-end:1x",
-        "css": "padding-block-end:var(--spacing-1x);"
-      },
-      {
-        "class": "padding-block-end:2x",
-        "css": "padding-block-end:var(--spacing-2x);"
-      },
-      {
-        "class": "padding-block-end:3x",
-        "css": "padding-block-end:var(--spacing-3x);"
-      },
-      {
-        "class": "padding-block-end:4x",
-        "css": "padding-block-end:var(--spacing-4x);"
-      },
-      {
-        "class": "padding-block-end:5x",
-        "css": "padding-block-end:var(--spacing-5x);"
-      },
-      {
-        "class": "padding-block-end:6x",
-        "css": "padding-block-end:var(--spacing-6x);"
-      },
-      {
-        "class": "padding-block-end:7x",
-        "css": "padding-block-end:var(--spacing-7x);"
-      },
-      {
-        "class": "padding-block-end:8x",
-        "css": "padding-block-end:var(--spacing-8x);"
-      },
-      {
-        "class": "padding-block-end:9x",
-        "css": "padding-block-end:var(--spacing-9x);"
       }
     ],
     "margin": [
@@ -567,83 +495,243 @@
       },
       {
         "class": "mx:1x",
-        "css": "margin-left:var(--spacing-1x);margin-right:var(--spacing-1x);"
+        "css": "margin-inline:var(--spacing-1x);"
       },
       {
         "class": "mx:2x",
-        "css": "margin-left:var(--spacing-2x);margin-right:var(--spacing-2x);"
+        "css": "margin-inline:var(--spacing-2x);"
       },
       {
         "class": "mx:3x",
-        "css": "margin-left:var(--spacing-3x);margin-right:var(--spacing-3x);"
+        "css": "margin-inline:var(--spacing-3x);"
       },
       {
         "class": "mx:4x",
-        "css": "margin-left:var(--spacing-4x);margin-right:var(--spacing-4x);"
+        "css": "margin-inline:var(--spacing-4x);"
       },
       {
         "class": "mx:5x",
-        "css": "margin-left:var(--spacing-5x);margin-right:var(--spacing-5x);"
+        "css": "margin-inline:var(--spacing-5x);"
       },
       {
         "class": "mx:6x",
-        "css": "margin-left:var(--spacing-6x);margin-right:var(--spacing-6x);"
+        "css": "margin-inline:var(--spacing-6x);"
       },
       {
         "class": "mx:7x",
-        "css": "margin-left:var(--spacing-7x);margin-right:var(--spacing-7x);"
+        "css": "margin-inline:var(--spacing-7x);"
       },
       {
         "class": "mx:8x",
-        "css": "margin-left:var(--spacing-8x);margin-right:var(--spacing-8x);"
+        "css": "margin-inline:var(--spacing-8x);"
       },
       {
         "class": "mx:9x",
-        "css": "margin-left:var(--spacing-9x);margin-right:var(--spacing-9x);"
+        "css": "margin-inline:var(--spacing-9x);"
       },
       {
         "class": "mx:auto",
-        "css": "margin-left:auto;margin-right:auto;"
+        "css": "margin-inline:auto;"
       },
       {
         "class": "my:1x",
-        "css": "margin-top:var(--spacing-1x);margin-bottom:var(--spacing-1x);"
+        "css": "margin-block:var(--spacing-1x);"
       },
       {
         "class": "my:2x",
-        "css": "margin-top:var(--spacing-2x);margin-bottom:var(--spacing-2x);"
+        "css": "margin-block:var(--spacing-2x);"
       },
       {
         "class": "my:3x",
-        "css": "margin-top:var(--spacing-3x);margin-bottom:var(--spacing-3x);"
+        "css": "margin-block:var(--spacing-3x);"
       },
       {
         "class": "my:4x",
-        "css": "margin-top:var(--spacing-4x);margin-bottom:var(--spacing-4x);"
+        "css": "margin-block:var(--spacing-4x);"
       },
       {
         "class": "my:5x",
-        "css": "margin-top:var(--spacing-5x);margin-bottom:var(--spacing-5x);"
+        "css": "margin-block:var(--spacing-5x);"
       },
       {
         "class": "my:6x",
-        "css": "margin-top:var(--spacing-6x);margin-bottom:var(--spacing-6x);"
+        "css": "margin-block:var(--spacing-6x);"
       },
       {
         "class": "my:7x",
-        "css": "margin-top:var(--spacing-7x);margin-bottom:var(--spacing-7x);"
+        "css": "margin-block:var(--spacing-7x);"
       },
       {
         "class": "my:8x",
-        "css": "margin-top:var(--spacing-8x);margin-bottom:var(--spacing-8x);"
+        "css": "margin-block:var(--spacing-8x);"
       },
       {
         "class": "my:9x",
-        "css": "margin-top:var(--spacing-9x);margin-bottom:var(--spacing-9x);"
+        "css": "margin-block:var(--spacing-9x);"
       },
       {
         "class": "my:auto",
-        "css": "margin-top:auto;margin-bottom:auto;"
+        "css": "margin-block:auto;"
+      },
+      {
+        "class": "mxs:1x",
+        "css": "margin-inline-start:var(--spacing-1x);"
+      },
+      {
+        "class": "mxs:2x",
+        "css": "margin-inline-start:var(--spacing-2x);"
+      },
+      {
+        "class": "mxs:3x",
+        "css": "margin-inline-start:var(--spacing-3x);"
+      },
+      {
+        "class": "mxs:4x",
+        "css": "margin-inline-start:var(--spacing-4x);"
+      },
+      {
+        "class": "mxs:5x",
+        "css": "margin-inline-start:var(--spacing-5x);"
+      },
+      {
+        "class": "mxs:6x",
+        "css": "margin-inline-start:var(--spacing-6x);"
+      },
+      {
+        "class": "mxs:7x",
+        "css": "margin-inline-start:var(--spacing-7x);"
+      },
+      {
+        "class": "mxs:8x",
+        "css": "margin-inline-start:var(--spacing-8x);"
+      },
+      {
+        "class": "mxs:9x",
+        "css": "margin-inline-start:var(--spacing-9x);"
+      },
+      {
+        "class": "mxs:auto",
+        "css": "margin-inline-start:auto;"
+      },
+      {
+        "class": "mxe:1x",
+        "css": "margin-inline-end:var(--spacing-1x);"
+      },
+      {
+        "class": "mxe:2x",
+        "css": "margin-inline-end:var(--spacing-2x);"
+      },
+      {
+        "class": "mxe:3x",
+        "css": "margin-inline-end:var(--spacing-3x);"
+      },
+      {
+        "class": "mxe:4x",
+        "css": "margin-inline-end:var(--spacing-4x);"
+      },
+      {
+        "class": "mxe:5x",
+        "css": "margin-inline-end:var(--spacing-5x);"
+      },
+      {
+        "class": "mxe:6x",
+        "css": "margin-inline-end:var(--spacing-6x);"
+      },
+      {
+        "class": "mxe:7x",
+        "css": "margin-inline-end:var(--spacing-7x);"
+      },
+      {
+        "class": "mxe:8x",
+        "css": "margin-inline-end:var(--spacing-8x);"
+      },
+      {
+        "class": "mxe:9x",
+        "css": "margin-inline-end:var(--spacing-9x);"
+      },
+      {
+        "class": "mxe:auto",
+        "css": "margin-inline-end:auto;"
+      },
+      {
+        "class": "mys:1x",
+        "css": "margin-block-start:var(--spacing-1x);"
+      },
+      {
+        "class": "mys:2x",
+        "css": "margin-block-start:var(--spacing-2x);"
+      },
+      {
+        "class": "mys:3x",
+        "css": "margin-block-start:var(--spacing-3x);"
+      },
+      {
+        "class": "mys:4x",
+        "css": "margin-block-start:var(--spacing-4x);"
+      },
+      {
+        "class": "mys:5x",
+        "css": "margin-block-start:var(--spacing-5x);"
+      },
+      {
+        "class": "mys:6x",
+        "css": "margin-block-start:var(--spacing-6x);"
+      },
+      {
+        "class": "mys:7x",
+        "css": "margin-block-start:var(--spacing-7x);"
+      },
+      {
+        "class": "mys:8x",
+        "css": "margin-block-start:var(--spacing-8x);"
+      },
+      {
+        "class": "mys:9x",
+        "css": "margin-block-start:var(--spacing-9x);"
+      },
+      {
+        "class": "mys:auto",
+        "css": "margin-block-start:auto;"
+      },
+      {
+        "class": "mye:1x",
+        "css": "margin-block-end:var(--spacing-1x);"
+      },
+      {
+        "class": "mye:2x",
+        "css": "margin-block-end:var(--spacing-2x);"
+      },
+      {
+        "class": "mye:3x",
+        "css": "margin-block-end:var(--spacing-3x);"
+      },
+      {
+        "class": "mye:4x",
+        "css": "margin-block-end:var(--spacing-4x);"
+      },
+      {
+        "class": "mye:5x",
+        "css": "margin-block-end:var(--spacing-5x);"
+      },
+      {
+        "class": "mye:6x",
+        "css": "margin-block-end:var(--spacing-6x);"
+      },
+      {
+        "class": "mye:7x",
+        "css": "margin-block-end:var(--spacing-7x);"
+      },
+      {
+        "class": "mye:8x",
+        "css": "margin-block-end:var(--spacing-8x);"
+      },
+      {
+        "class": "mye:9x",
+        "css": "margin-block-end:var(--spacing-9x);"
+      },
+      {
+        "class": "mye:auto",
+        "css": "margin-block-end:auto;"
       },
       {
         "class": "mt:1x",
@@ -804,392 +892,80 @@
       {
         "class": "ml:auto",
         "css": "margin-left:auto;"
-      },
-      {
-        "class": "margin-inline:1x",
-        "css": "margin-inline:var(--spacing-1x);"
-      },
-      {
-        "class": "margin-inline:2x",
-        "css": "margin-inline:var(--spacing-2x);"
-      },
-      {
-        "class": "margin-inline:3x",
-        "css": "margin-inline:var(--spacing-3x);"
-      },
-      {
-        "class": "margin-inline:4x",
-        "css": "margin-inline:var(--spacing-4x);"
-      },
-      {
-        "class": "margin-inline:5x",
-        "css": "margin-inline:var(--spacing-5x);"
-      },
-      {
-        "class": "margin-inline:6x",
-        "css": "margin-inline:var(--spacing-6x);"
-      },
-      {
-        "class": "margin-inline:7x",
-        "css": "margin-inline:var(--spacing-7x);"
-      },
-      {
-        "class": "margin-inline:8x",
-        "css": "margin-inline:var(--spacing-8x);"
-      },
-      {
-        "class": "margin-inline:9x",
-        "css": "margin-inline:var(--spacing-9x);"
-      },
-      {
-        "class": "margin-inline:auto",
-        "css": "margin-inline:auto;"
-      },
-      {
-        "class": "margin-block:1x",
-        "css": "margin-block:var(--spacing-1x);"
-      },
-      {
-        "class": "margin-block:2x",
-        "css": "margin-block:var(--spacing-2x);"
-      },
-      {
-        "class": "margin-block:3x",
-        "css": "margin-block:var(--spacing-3x);"
-      },
-      {
-        "class": "margin-block:4x",
-        "css": "margin-block:var(--spacing-4x);"
-      },
-      {
-        "class": "margin-block:5x",
-        "css": "margin-block:var(--spacing-5x);"
-      },
-      {
-        "class": "margin-block:6x",
-        "css": "margin-block:var(--spacing-6x);"
-      },
-      {
-        "class": "margin-block:7x",
-        "css": "margin-block:var(--spacing-7x);"
-      },
-      {
-        "class": "margin-block:8x",
-        "css": "margin-block:var(--spacing-8x);"
-      },
-      {
-        "class": "margin-block:9x",
-        "css": "margin-block:var(--spacing-9x);"
-      },
-      {
-        "class": "margin-block:auto",
-        "css": "margin-block:auto;"
-      },
-      {
-        "class": "margin-inline-start:1x",
-        "css": "margin-inline-start:var(--spacing-1x);"
-      },
-      {
-        "class": "margin-inline-start:2x",
-        "css": "margin-inline-start:var(--spacing-2x);"
-      },
-      {
-        "class": "margin-inline-start:3x",
-        "css": "margin-inline-start:var(--spacing-3x);"
-      },
-      {
-        "class": "margin-inline-start:4x",
-        "css": "margin-inline-start:var(--spacing-4x);"
-      },
-      {
-        "class": "margin-inline-start:5x",
-        "css": "margin-inline-start:var(--spacing-5x);"
-      },
-      {
-        "class": "margin-inline-start:6x",
-        "css": "margin-inline-start:var(--spacing-6x);"
-      },
-      {
-        "class": "margin-inline-start:7x",
-        "css": "margin-inline-start:var(--spacing-7x);"
-      },
-      {
-        "class": "margin-inline-start:8x",
-        "css": "margin-inline-start:var(--spacing-8x);"
-      },
-      {
-        "class": "margin-inline-start:9x",
-        "css": "margin-inline-start:var(--spacing-9x);"
-      },
-      {
-        "class": "margin-inline-start:auto",
-        "css": "margin-inline-start:auto;"
-      },
-      {
-        "class": "margin-inline-end:1x",
-        "css": "margin-inline-end:var(--spacing-1x);"
-      },
-      {
-        "class": "margin-inline-end:2x",
-        "css": "margin-inline-end:var(--spacing-2x);"
-      },
-      {
-        "class": "margin-inline-end:3x",
-        "css": "margin-inline-end:var(--spacing-3x);"
-      },
-      {
-        "class": "margin-inline-end:4x",
-        "css": "margin-inline-end:var(--spacing-4x);"
-      },
-      {
-        "class": "margin-inline-end:5x",
-        "css": "margin-inline-end:var(--spacing-5x);"
-      },
-      {
-        "class": "margin-inline-end:6x",
-        "css": "margin-inline-end:var(--spacing-6x);"
-      },
-      {
-        "class": "margin-inline-end:7x",
-        "css": "margin-inline-end:var(--spacing-7x);"
-      },
-      {
-        "class": "margin-inline-end:8x",
-        "css": "margin-inline-end:var(--spacing-8x);"
-      },
-      {
-        "class": "margin-inline-end:9x",
-        "css": "margin-inline-end:var(--spacing-9x);"
-      },
-      {
-        "class": "margin-inline-end:auto",
-        "css": "margin-inline-end:auto;"
-      },
-      {
-        "class": "margin-block-start:1x",
-        "css": "margin-block-start:var(--spacing-1x);"
-      },
-      {
-        "class": "margin-block-start:2x",
-        "css": "margin-block-start:var(--spacing-2x);"
-      },
-      {
-        "class": "margin-block-start:3x",
-        "css": "margin-block-start:var(--spacing-3x);"
-      },
-      {
-        "class": "margin-block-start:4x",
-        "css": "margin-block-start:var(--spacing-4x);"
-      },
-      {
-        "class": "margin-block-start:5x",
-        "css": "margin-block-start:var(--spacing-5x);"
-      },
-      {
-        "class": "margin-block-start:6x",
-        "css": "margin-block-start:var(--spacing-6x);"
-      },
-      {
-        "class": "margin-block-start:7x",
-        "css": "margin-block-start:var(--spacing-7x);"
-      },
-      {
-        "class": "margin-block-start:8x",
-        "css": "margin-block-start:var(--spacing-8x);"
-      },
-      {
-        "class": "margin-block-start:9x",
-        "css": "margin-block-start:var(--spacing-9x);"
-      },
-      {
-        "class": "margin-block-start:auto",
-        "css": "margin-block-start:auto;"
-      },
-      {
-        "class": "margin-block-end:1x",
-        "css": "margin-block-end:var(--spacing-1x);"
-      },
-      {
-        "class": "margin-block-end:2x",
-        "css": "margin-block-end:var(--spacing-2x);"
-      },
-      {
-        "class": "margin-block-end:3x",
-        "css": "margin-block-end:var(--spacing-3x);"
-      },
-      {
-        "class": "margin-block-end:4x",
-        "css": "margin-block-end:var(--spacing-4x);"
-      },
-      {
-        "class": "margin-block-end:5x",
-        "css": "margin-block-end:var(--spacing-5x);"
-      },
-      {
-        "class": "margin-block-end:6x",
-        "css": "margin-block-end:var(--spacing-6x);"
-      },
-      {
-        "class": "margin-block-end:7x",
-        "css": "margin-block-end:var(--spacing-7x);"
-      },
-      {
-        "class": "margin-block-end:8x",
-        "css": "margin-block-end:var(--spacing-8x);"
-      },
-      {
-        "class": "margin-block-end:9x",
-        "css": "margin-block-end:var(--spacing-9x);"
-      },
-      {
-        "class": "margin-block-end:auto",
-        "css": "margin-block-end:auto;"
       }
     ],
     "space": [
       {
         "class": "space-x:1x",
-        "css": "--T-space-x-reverse:0;margin-left: calc(var(--spacing-1x) * var(--T-space-x-reverse));margin-right: calc(var(--spacing-1x) * calc(1 - var(--T-space-x-reverse)));"
+        "css": "--T-space-x-reverse:0;margin-inline-start: calc(var(--spacing-1x) * var(--T-space-x-reverse));margin-inline-end: calc(var(--spacing-1x) * calc(1 - var(--T-space-x-reverse)));"
       },
       {
         "class": "space-x:2x",
-        "css": "--T-space-x-reverse:0;margin-left: calc(var(--spacing-2x) * var(--T-space-x-reverse));margin-right: calc(var(--spacing-2x) * calc(1 - var(--T-space-x-reverse)));"
+        "css": "--T-space-x-reverse:0;margin-inline-start: calc(var(--spacing-2x) * var(--T-space-x-reverse));margin-inline-end: calc(var(--spacing-2x) * calc(1 - var(--T-space-x-reverse)));"
       },
       {
         "class": "space-x:3x",
-        "css": "--T-space-x-reverse:0;margin-left: calc(var(--spacing-3x) * var(--T-space-x-reverse));margin-right: calc(var(--spacing-3x) * calc(1 - var(--T-space-x-reverse)));"
+        "css": "--T-space-x-reverse:0;margin-inline-start: calc(var(--spacing-3x) * var(--T-space-x-reverse));margin-inline-end: calc(var(--spacing-3x) * calc(1 - var(--T-space-x-reverse)));"
       },
       {
         "class": "space-x:4x",
-        "css": "--T-space-x-reverse:0;margin-left: calc(var(--spacing-4x) * var(--T-space-x-reverse));margin-right: calc(var(--spacing-4x) * calc(1 - var(--T-space-x-reverse)));"
+        "css": "--T-space-x-reverse:0;margin-inline-start: calc(var(--spacing-4x) * var(--T-space-x-reverse));margin-inline-end: calc(var(--spacing-4x) * calc(1 - var(--T-space-x-reverse)));"
       },
       {
         "class": "space-x:5x",
-        "css": "--T-space-x-reverse:0;margin-left: calc(var(--spacing-5x) * var(--T-space-x-reverse));margin-right: calc(var(--spacing-5x) * calc(1 - var(--T-space-x-reverse)));"
+        "css": "--T-space-x-reverse:0;margin-inline-start: calc(var(--spacing-5x) * var(--T-space-x-reverse));margin-inline-end: calc(var(--spacing-5x) * calc(1 - var(--T-space-x-reverse)));"
       },
       {
         "class": "space-x:6x",
-        "css": "--T-space-x-reverse:0;margin-left: calc(var(--spacing-6x) * var(--T-space-x-reverse));margin-right: calc(var(--spacing-6x) * calc(1 - var(--T-space-x-reverse)));"
+        "css": "--T-space-x-reverse:0;margin-inline-start: calc(var(--spacing-6x) * var(--T-space-x-reverse));margin-inline-end: calc(var(--spacing-6x) * calc(1 - var(--T-space-x-reverse)));"
       },
       {
         "class": "space-x:7x",
-        "css": "--T-space-x-reverse:0;margin-left: calc(var(--spacing-7x) * var(--T-space-x-reverse));margin-right: calc(var(--spacing-7x) * calc(1 - var(--T-space-x-reverse)));"
+        "css": "--T-space-x-reverse:0;margin-inline-start: calc(var(--spacing-7x) * var(--T-space-x-reverse));margin-inline-end: calc(var(--spacing-7x) * calc(1 - var(--T-space-x-reverse)));"
       },
       {
         "class": "space-x:8x",
-        "css": "--T-space-x-reverse:0;margin-left: calc(var(--spacing-8x) * var(--T-space-x-reverse));margin-right: calc(var(--spacing-8x) * calc(1 - var(--T-space-x-reverse)));"
+        "css": "--T-space-x-reverse:0;margin-inline-start: calc(var(--spacing-8x) * var(--T-space-x-reverse));margin-inline-end: calc(var(--spacing-8x) * calc(1 - var(--T-space-x-reverse)));"
       },
       {
         "class": "space-x:9x",
-        "css": "--T-space-x-reverse:0;margin-left: calc(var(--spacing-9x) * var(--T-space-x-reverse));margin-right: calc(var(--spacing-9x) * calc(1 - var(--T-space-x-reverse)));"
+        "css": "--T-space-x-reverse:0;margin-inline-start: calc(var(--spacing-9x) * var(--T-space-x-reverse));margin-inline-end: calc(var(--spacing-9x) * calc(1 - var(--T-space-x-reverse)));"
       },
       {
         "class": "space-y:1x",
-        "css": "--T-space-y-reverse:0;margin-top: calc(var(--spacing-1x) * var(--T-space-y-reverse));margin-bottom: calc(var(--spacing-1x) * calc(1 - var(--T-space-y-reverse)));"
+        "css": "--T-space-y-reverse:0;margin-block-start: calc(var(--spacing-1x) * var(--T-space-y-reverse));margin-block-end: calc(var(--spacing-1x) * calc(1 - var(--T-space-y-reverse)));"
       },
       {
         "class": "space-y:2x",
-        "css": "--T-space-y-reverse:0;margin-top: calc(var(--spacing-2x) * var(--T-space-y-reverse));margin-bottom: calc(var(--spacing-2x) * calc(1 - var(--T-space-y-reverse)));"
+        "css": "--T-space-y-reverse:0;margin-block-start: calc(var(--spacing-2x) * var(--T-space-y-reverse));margin-block-end: calc(var(--spacing-2x) * calc(1 - var(--T-space-y-reverse)));"
       },
       {
         "class": "space-y:3x",
-        "css": "--T-space-y-reverse:0;margin-top: calc(var(--spacing-3x) * var(--T-space-y-reverse));margin-bottom: calc(var(--spacing-3x) * calc(1 - var(--T-space-y-reverse)));"
+        "css": "--T-space-y-reverse:0;margin-block-start: calc(var(--spacing-3x) * var(--T-space-y-reverse));margin-block-end: calc(var(--spacing-3x) * calc(1 - var(--T-space-y-reverse)));"
       },
       {
         "class": "space-y:4x",
-        "css": "--T-space-y-reverse:0;margin-top: calc(var(--spacing-4x) * var(--T-space-y-reverse));margin-bottom: calc(var(--spacing-4x) * calc(1 - var(--T-space-y-reverse)));"
+        "css": "--T-space-y-reverse:0;margin-block-start: calc(var(--spacing-4x) * var(--T-space-y-reverse));margin-block-end: calc(var(--spacing-4x) * calc(1 - var(--T-space-y-reverse)));"
       },
       {
         "class": "space-y:5x",
-        "css": "--T-space-y-reverse:0;margin-top: calc(var(--spacing-5x) * var(--T-space-y-reverse));margin-bottom: calc(var(--spacing-5x) * calc(1 - var(--T-space-y-reverse)));"
+        "css": "--T-space-y-reverse:0;margin-block-start: calc(var(--spacing-5x) * var(--T-space-y-reverse));margin-block-end: calc(var(--spacing-5x) * calc(1 - var(--T-space-y-reverse)));"
       },
       {
         "class": "space-y:6x",
-        "css": "--T-space-y-reverse:0;margin-top: calc(var(--spacing-6x) * var(--T-space-y-reverse));margin-bottom: calc(var(--spacing-6x) * calc(1 - var(--T-space-y-reverse)));"
+        "css": "--T-space-y-reverse:0;margin-block-start: calc(var(--spacing-6x) * var(--T-space-y-reverse));margin-block-end: calc(var(--spacing-6x) * calc(1 - var(--T-space-y-reverse)));"
       },
       {
         "class": "space-y:7x",
-        "css": "--T-space-y-reverse:0;margin-top: calc(var(--spacing-7x) * var(--T-space-y-reverse));margin-bottom: calc(var(--spacing-7x) * calc(1 - var(--T-space-y-reverse)));"
+        "css": "--T-space-y-reverse:0;margin-block-start: calc(var(--spacing-7x) * var(--T-space-y-reverse));margin-block-end: calc(var(--spacing-7x) * calc(1 - var(--T-space-y-reverse)));"
       },
       {
         "class": "space-y:8x",
-        "css": "--T-space-y-reverse:0;margin-top: calc(var(--spacing-8x) * var(--T-space-y-reverse));margin-bottom: calc(var(--spacing-8x) * calc(1 - var(--T-space-y-reverse)));"
+        "css": "--T-space-y-reverse:0;margin-block-start: calc(var(--spacing-8x) * var(--T-space-y-reverse));margin-block-end: calc(var(--spacing-8x) * calc(1 - var(--T-space-y-reverse)));"
       },
       {
         "class": "space-y:9x",
-        "css": "--T-space-y-reverse:0;margin-top: calc(var(--spacing-9x) * var(--T-space-y-reverse));margin-bottom: calc(var(--spacing-9x) * calc(1 - var(--T-space-y-reverse)));"
-      },
-      {
-        "class": "space-inline:1x",
-        "css": "--T-space-inline-reverse:0;margin-inline-start: calc(var(--spacing-1x) * var(--T-space-inline-reverse));margin-inline-end: calc(var(--spacing-1x) * calc(1 - var(--T-space-inline-reverse)));"
-      },
-      {
-        "class": "space-inline:2x",
-        "css": "--T-space-inline-reverse:0;margin-inline-start: calc(var(--spacing-2x) * var(--T-space-inline-reverse));margin-inline-end: calc(var(--spacing-2x) * calc(1 - var(--T-space-inline-reverse)));"
-      },
-      {
-        "class": "space-inline:3x",
-        "css": "--T-space-inline-reverse:0;margin-inline-start: calc(var(--spacing-3x) * var(--T-space-inline-reverse));margin-inline-end: calc(var(--spacing-3x) * calc(1 - var(--T-space-inline-reverse)));"
-      },
-      {
-        "class": "space-inline:4x",
-        "css": "--T-space-inline-reverse:0;margin-inline-start: calc(var(--spacing-4x) * var(--T-space-inline-reverse));margin-inline-end: calc(var(--spacing-4x) * calc(1 - var(--T-space-inline-reverse)));"
-      },
-      {
-        "class": "space-inline:5x",
-        "css": "--T-space-inline-reverse:0;margin-inline-start: calc(var(--spacing-5x) * var(--T-space-inline-reverse));margin-inline-end: calc(var(--spacing-5x) * calc(1 - var(--T-space-inline-reverse)));"
-      },
-      {
-        "class": "space-inline:6x",
-        "css": "--T-space-inline-reverse:0;margin-inline-start: calc(var(--spacing-6x) * var(--T-space-inline-reverse));margin-inline-end: calc(var(--spacing-6x) * calc(1 - var(--T-space-inline-reverse)));"
-      },
-      {
-        "class": "space-inline:7x",
-        "css": "--T-space-inline-reverse:0;margin-inline-start: calc(var(--spacing-7x) * var(--T-space-inline-reverse));margin-inline-end: calc(var(--spacing-7x) * calc(1 - var(--T-space-inline-reverse)));"
-      },
-      {
-        "class": "space-inline:8x",
-        "css": "--T-space-inline-reverse:0;margin-inline-start: calc(var(--spacing-8x) * var(--T-space-inline-reverse));margin-inline-end: calc(var(--spacing-8x) * calc(1 - var(--T-space-inline-reverse)));"
-      },
-      {
-        "class": "space-inline:9x",
-        "css": "--T-space-inline-reverse:0;margin-inline-start: calc(var(--spacing-9x) * var(--T-space-inline-reverse));margin-inline-end: calc(var(--spacing-9x) * calc(1 - var(--T-space-inline-reverse)));"
-      },
-      {
-        "class": "space-block:1x",
-        "css": "--T-space-block-reverse:0;margin-block-start: calc(var(--spacing-1x) * var(--T-space-block-reverse));margin-block-end: calc(var(--spacing-1x) * calc(1 - var(--T-space-block-reverse)));"
-      },
-      {
-        "class": "space-block:2x",
-        "css": "--T-space-block-reverse:0;margin-block-start: calc(var(--spacing-2x) * var(--T-space-block-reverse));margin-block-end: calc(var(--spacing-2x) * calc(1 - var(--T-space-block-reverse)));"
-      },
-      {
-        "class": "space-block:3x",
-        "css": "--T-space-block-reverse:0;margin-block-start: calc(var(--spacing-3x) * var(--T-space-block-reverse));margin-block-end: calc(var(--spacing-3x) * calc(1 - var(--T-space-block-reverse)));"
-      },
-      {
-        "class": "space-block:4x",
-        "css": "--T-space-block-reverse:0;margin-block-start: calc(var(--spacing-4x) * var(--T-space-block-reverse));margin-block-end: calc(var(--spacing-4x) * calc(1 - var(--T-space-block-reverse)));"
-      },
-      {
-        "class": "space-block:5x",
-        "css": "--T-space-block-reverse:0;margin-block-start: calc(var(--spacing-5x) * var(--T-space-block-reverse));margin-block-end: calc(var(--spacing-5x) * calc(1 - var(--T-space-block-reverse)));"
-      },
-      {
-        "class": "space-block:6x",
-        "css": "--T-space-block-reverse:0;margin-block-start: calc(var(--spacing-6x) * var(--T-space-block-reverse));margin-block-end: calc(var(--spacing-6x) * calc(1 - var(--T-space-block-reverse)));"
-      },
-      {
-        "class": "space-block:7x",
-        "css": "--T-space-block-reverse:0;margin-block-start: calc(var(--spacing-7x) * var(--T-space-block-reverse));margin-block-end: calc(var(--spacing-7x) * calc(1 - var(--T-space-block-reverse)));"
-      },
-      {
-        "class": "space-block:8x",
-        "css": "--T-space-block-reverse:0;margin-block-start: calc(var(--spacing-8x) * var(--T-space-block-reverse));margin-block-end: calc(var(--spacing-8x) * calc(1 - var(--T-space-block-reverse)));"
-      },
-      {
-        "class": "space-block:9x",
-        "css": "--T-space-block-reverse:0;margin-block-start: calc(var(--spacing-9x) * var(--T-space-block-reverse));margin-block-end: calc(var(--spacing-9x) * calc(1 - var(--T-space-block-reverse)));"
+        "css": "--T-space-y-reverse:0;margin-block-start: calc(var(--spacing-9x) * var(--T-space-y-reverse));margin-block-end: calc(var(--spacing-9x) * calc(1 - var(--T-space-y-reverse)));"
       }
     ],
     "inset": [
@@ -1278,507 +1054,507 @@
         "css": "inset:calc(var(--spacing-9x) * -1);"
       },
       {
-        "class": "inset-inline:auto",
+        "class": "inset-x:auto",
         "css": "inset-inline:auto;"
       },
       {
-        "class": "inset-inline:full",
+        "class": "inset-x:full",
         "css": "inset-inline:100%;"
       },
       {
-        "class": "inset-inline:0",
+        "class": "inset-x:0",
         "css": "inset-inline:0;"
       },
       {
-        "class": "inset-inline:1x",
+        "class": "inset-x:1x",
         "css": "inset-inline:var(--spacing-1x);"
       },
       {
-        "class": "inset-inline:2x",
+        "class": "inset-x:2x",
         "css": "inset-inline:var(--spacing-2x);"
       },
       {
-        "class": "inset-inline:3x",
+        "class": "inset-x:3x",
         "css": "inset-inline:var(--spacing-3x);"
       },
       {
-        "class": "inset-inline:4x",
+        "class": "inset-x:4x",
         "css": "inset-inline:var(--spacing-4x);"
       },
       {
-        "class": "inset-inline:5x",
+        "class": "inset-x:5x",
         "css": "inset-inline:var(--spacing-5x);"
       },
       {
-        "class": "inset-inline:6x",
+        "class": "inset-x:6x",
         "css": "inset-inline:var(--spacing-6x);"
       },
       {
-        "class": "inset-inline:7x",
+        "class": "inset-x:7x",
         "css": "inset-inline:var(--spacing-7x);"
       },
       {
-        "class": "inset-inline:8x",
+        "class": "inset-x:8x",
         "css": "inset-inline:var(--spacing-8x);"
       },
       {
-        "class": "inset-inline:9x",
+        "class": "inset-x:9x",
         "css": "inset-inline:var(--spacing-9x);"
       },
       {
-        "class": "inset-inline:-1x",
+        "class": "inset-x:-1x",
         "css": "inset-inline:calc(var(--spacing-1x) * -1);"
       },
       {
-        "class": "inset-inline:-2x",
+        "class": "inset-x:-2x",
         "css": "inset-inline:calc(var(--spacing-2x) * -1);"
       },
       {
-        "class": "inset-inline:-3x",
+        "class": "inset-x:-3x",
         "css": "inset-inline:calc(var(--spacing-3x) * -1);"
       },
       {
-        "class": "inset-inline:-4x",
+        "class": "inset-x:-4x",
         "css": "inset-inline:calc(var(--spacing-4x) * -1);"
       },
       {
-        "class": "inset-inline:-5x",
+        "class": "inset-x:-5x",
         "css": "inset-inline:calc(var(--spacing-5x) * -1);"
       },
       {
-        "class": "inset-inline:-6x",
+        "class": "inset-x:-6x",
         "css": "inset-inline:calc(var(--spacing-6x) * -1);"
       },
       {
-        "class": "inset-inline:-7x",
+        "class": "inset-x:-7x",
         "css": "inset-inline:calc(var(--spacing-7x) * -1);"
       },
       {
-        "class": "inset-inline:-8x",
+        "class": "inset-x:-8x",
         "css": "inset-inline:calc(var(--spacing-8x) * -1);"
       },
       {
-        "class": "inset-inline:-9x",
+        "class": "inset-x:-9x",
         "css": "inset-inline:calc(var(--spacing-9x) * -1);"
       },
       {
-        "class": "inset-block:auto",
+        "class": "inset-y:auto",
         "css": "inset-block:auto;"
       },
       {
-        "class": "inset-block:full",
+        "class": "inset-y:full",
         "css": "inset-block:100%;"
       },
       {
-        "class": "inset-block:0",
+        "class": "inset-y:0",
         "css": "inset-block:0;"
       },
       {
-        "class": "inset-block:1x",
+        "class": "inset-y:1x",
         "css": "inset-block:var(--spacing-1x);"
       },
       {
-        "class": "inset-block:2x",
+        "class": "inset-y:2x",
         "css": "inset-block:var(--spacing-2x);"
       },
       {
-        "class": "inset-block:3x",
+        "class": "inset-y:3x",
         "css": "inset-block:var(--spacing-3x);"
       },
       {
-        "class": "inset-block:4x",
+        "class": "inset-y:4x",
         "css": "inset-block:var(--spacing-4x);"
       },
       {
-        "class": "inset-block:5x",
+        "class": "inset-y:5x",
         "css": "inset-block:var(--spacing-5x);"
       },
       {
-        "class": "inset-block:6x",
+        "class": "inset-y:6x",
         "css": "inset-block:var(--spacing-6x);"
       },
       {
-        "class": "inset-block:7x",
+        "class": "inset-y:7x",
         "css": "inset-block:var(--spacing-7x);"
       },
       {
-        "class": "inset-block:8x",
+        "class": "inset-y:8x",
         "css": "inset-block:var(--spacing-8x);"
       },
       {
-        "class": "inset-block:9x",
+        "class": "inset-y:9x",
         "css": "inset-block:var(--spacing-9x);"
       },
       {
-        "class": "inset-block:-1x",
+        "class": "inset-y:-1x",
         "css": "inset-block:calc(var(--spacing-1x) * -1);"
       },
       {
-        "class": "inset-block:-2x",
+        "class": "inset-y:-2x",
         "css": "inset-block:calc(var(--spacing-2x) * -1);"
       },
       {
-        "class": "inset-block:-3x",
+        "class": "inset-y:-3x",
         "css": "inset-block:calc(var(--spacing-3x) * -1);"
       },
       {
-        "class": "inset-block:-4x",
+        "class": "inset-y:-4x",
         "css": "inset-block:calc(var(--spacing-4x) * -1);"
       },
       {
-        "class": "inset-block:-5x",
+        "class": "inset-y:-5x",
         "css": "inset-block:calc(var(--spacing-5x) * -1);"
       },
       {
-        "class": "inset-block:-6x",
+        "class": "inset-y:-6x",
         "css": "inset-block:calc(var(--spacing-6x) * -1);"
       },
       {
-        "class": "inset-block:-7x",
+        "class": "inset-y:-7x",
         "css": "inset-block:calc(var(--spacing-7x) * -1);"
       },
       {
-        "class": "inset-block:-8x",
+        "class": "inset-y:-8x",
         "css": "inset-block:calc(var(--spacing-8x) * -1);"
       },
       {
-        "class": "inset-block:-9x",
+        "class": "inset-y:-9x",
         "css": "inset-block:calc(var(--spacing-9x) * -1);"
       },
       {
-        "class": "inset-inline-start:auto",
+        "class": "inset-xs:auto",
         "css": "inset-inline-start:auto;"
       },
       {
-        "class": "inset-inline-start:full",
+        "class": "inset-xs:full",
         "css": "inset-inline-start:100%;"
       },
       {
-        "class": "inset-inline-start:0",
+        "class": "inset-xs:0",
         "css": "inset-inline-start:0;"
       },
       {
-        "class": "inset-inline-start:1x",
+        "class": "inset-xs:1x",
         "css": "inset-inline-start:var(--spacing-1x);"
       },
       {
-        "class": "inset-inline-start:2x",
+        "class": "inset-xs:2x",
         "css": "inset-inline-start:var(--spacing-2x);"
       },
       {
-        "class": "inset-inline-start:3x",
+        "class": "inset-xs:3x",
         "css": "inset-inline-start:var(--spacing-3x);"
       },
       {
-        "class": "inset-inline-start:4x",
+        "class": "inset-xs:4x",
         "css": "inset-inline-start:var(--spacing-4x);"
       },
       {
-        "class": "inset-inline-start:5x",
+        "class": "inset-xs:5x",
         "css": "inset-inline-start:var(--spacing-5x);"
       },
       {
-        "class": "inset-inline-start:6x",
+        "class": "inset-xs:6x",
         "css": "inset-inline-start:var(--spacing-6x);"
       },
       {
-        "class": "inset-inline-start:7x",
+        "class": "inset-xs:7x",
         "css": "inset-inline-start:var(--spacing-7x);"
       },
       {
-        "class": "inset-inline-start:8x",
+        "class": "inset-xs:8x",
         "css": "inset-inline-start:var(--spacing-8x);"
       },
       {
-        "class": "inset-inline-start:9x",
+        "class": "inset-xs:9x",
         "css": "inset-inline-start:var(--spacing-9x);"
       },
       {
-        "class": "inset-inline-start:-1x",
+        "class": "inset-xs:-1x",
         "css": "inset-inline-start:calc(var(--spacing-1x) * -1);"
       },
       {
-        "class": "inset-inline-start:-2x",
+        "class": "inset-xs:-2x",
         "css": "inset-inline-start:calc(var(--spacing-2x) * -1);"
       },
       {
-        "class": "inset-inline-start:-3x",
+        "class": "inset-xs:-3x",
         "css": "inset-inline-start:calc(var(--spacing-3x) * -1);"
       },
       {
-        "class": "inset-inline-start:-4x",
+        "class": "inset-xs:-4x",
         "css": "inset-inline-start:calc(var(--spacing-4x) * -1);"
       },
       {
-        "class": "inset-inline-start:-5x",
+        "class": "inset-xs:-5x",
         "css": "inset-inline-start:calc(var(--spacing-5x) * -1);"
       },
       {
-        "class": "inset-inline-start:-6x",
+        "class": "inset-xs:-6x",
         "css": "inset-inline-start:calc(var(--spacing-6x) * -1);"
       },
       {
-        "class": "inset-inline-start:-7x",
+        "class": "inset-xs:-7x",
         "css": "inset-inline-start:calc(var(--spacing-7x) * -1);"
       },
       {
-        "class": "inset-inline-start:-8x",
+        "class": "inset-xs:-8x",
         "css": "inset-inline-start:calc(var(--spacing-8x) * -1);"
       },
       {
-        "class": "inset-inline-start:-9x",
+        "class": "inset-xs:-9x",
         "css": "inset-inline-start:calc(var(--spacing-9x) * -1);"
       },
       {
-        "class": "inset-inline-end:auto",
+        "class": "inset-xe:auto",
         "css": "inset-inline-end:auto;"
       },
       {
-        "class": "inset-inline-end:full",
+        "class": "inset-xe:full",
         "css": "inset-inline-end:100%;"
       },
       {
-        "class": "inset-inline-end:0",
+        "class": "inset-xe:0",
         "css": "inset-inline-end:0;"
       },
       {
-        "class": "inset-inline-end:1x",
+        "class": "inset-xe:1x",
         "css": "inset-inline-end:var(--spacing-1x);"
       },
       {
-        "class": "inset-inline-end:2x",
+        "class": "inset-xe:2x",
         "css": "inset-inline-end:var(--spacing-2x);"
       },
       {
-        "class": "inset-inline-end:3x",
+        "class": "inset-xe:3x",
         "css": "inset-inline-end:var(--spacing-3x);"
       },
       {
-        "class": "inset-inline-end:4x",
+        "class": "inset-xe:4x",
         "css": "inset-inline-end:var(--spacing-4x);"
       },
       {
-        "class": "inset-inline-end:5x",
+        "class": "inset-xe:5x",
         "css": "inset-inline-end:var(--spacing-5x);"
       },
       {
-        "class": "inset-inline-end:6x",
+        "class": "inset-xe:6x",
         "css": "inset-inline-end:var(--spacing-6x);"
       },
       {
-        "class": "inset-inline-end:7x",
+        "class": "inset-xe:7x",
         "css": "inset-inline-end:var(--spacing-7x);"
       },
       {
-        "class": "inset-inline-end:8x",
+        "class": "inset-xe:8x",
         "css": "inset-inline-end:var(--spacing-8x);"
       },
       {
-        "class": "inset-inline-end:9x",
+        "class": "inset-xe:9x",
         "css": "inset-inline-end:var(--spacing-9x);"
       },
       {
-        "class": "inset-inline-end:-1x",
+        "class": "inset-xe:-1x",
         "css": "inset-inline-end:calc(var(--spacing-1x) * -1);"
       },
       {
-        "class": "inset-inline-end:-2x",
+        "class": "inset-xe:-2x",
         "css": "inset-inline-end:calc(var(--spacing-2x) * -1);"
       },
       {
-        "class": "inset-inline-end:-3x",
+        "class": "inset-xe:-3x",
         "css": "inset-inline-end:calc(var(--spacing-3x) * -1);"
       },
       {
-        "class": "inset-inline-end:-4x",
+        "class": "inset-xe:-4x",
         "css": "inset-inline-end:calc(var(--spacing-4x) * -1);"
       },
       {
-        "class": "inset-inline-end:-5x",
+        "class": "inset-xe:-5x",
         "css": "inset-inline-end:calc(var(--spacing-5x) * -1);"
       },
       {
-        "class": "inset-inline-end:-6x",
+        "class": "inset-xe:-6x",
         "css": "inset-inline-end:calc(var(--spacing-6x) * -1);"
       },
       {
-        "class": "inset-inline-end:-7x",
+        "class": "inset-xe:-7x",
         "css": "inset-inline-end:calc(var(--spacing-7x) * -1);"
       },
       {
-        "class": "inset-inline-end:-8x",
+        "class": "inset-xe:-8x",
         "css": "inset-inline-end:calc(var(--spacing-8x) * -1);"
       },
       {
-        "class": "inset-inline-end:-9x",
+        "class": "inset-xe:-9x",
         "css": "inset-inline-end:calc(var(--spacing-9x) * -1);"
       },
       {
-        "class": "inset-block-start:auto",
+        "class": "inset-ys:auto",
         "css": "inset-block-start:auto;"
       },
       {
-        "class": "inset-block-start:full",
+        "class": "inset-ys:full",
         "css": "inset-block-start:100%;"
       },
       {
-        "class": "inset-block-start:0",
+        "class": "inset-ys:0",
         "css": "inset-block-start:0;"
       },
       {
-        "class": "inset-block-start:1x",
+        "class": "inset-ys:1x",
         "css": "inset-block-start:var(--spacing-1x);"
       },
       {
-        "class": "inset-block-start:2x",
+        "class": "inset-ys:2x",
         "css": "inset-block-start:var(--spacing-2x);"
       },
       {
-        "class": "inset-block-start:3x",
+        "class": "inset-ys:3x",
         "css": "inset-block-start:var(--spacing-3x);"
       },
       {
-        "class": "inset-block-start:4x",
+        "class": "inset-ys:4x",
         "css": "inset-block-start:var(--spacing-4x);"
       },
       {
-        "class": "inset-block-start:5x",
+        "class": "inset-ys:5x",
         "css": "inset-block-start:var(--spacing-5x);"
       },
       {
-        "class": "inset-block-start:6x",
+        "class": "inset-ys:6x",
         "css": "inset-block-start:var(--spacing-6x);"
       },
       {
-        "class": "inset-block-start:7x",
+        "class": "inset-ys:7x",
         "css": "inset-block-start:var(--spacing-7x);"
       },
       {
-        "class": "inset-block-start:8x",
+        "class": "inset-ys:8x",
         "css": "inset-block-start:var(--spacing-8x);"
       },
       {
-        "class": "inset-block-start:9x",
+        "class": "inset-ys:9x",
         "css": "inset-block-start:var(--spacing-9x);"
       },
       {
-        "class": "inset-block-start:-1x",
+        "class": "inset-ys:-1x",
         "css": "inset-block-start:calc(var(--spacing-1x) * -1);"
       },
       {
-        "class": "inset-block-start:-2x",
+        "class": "inset-ys:-2x",
         "css": "inset-block-start:calc(var(--spacing-2x) * -1);"
       },
       {
-        "class": "inset-block-start:-3x",
+        "class": "inset-ys:-3x",
         "css": "inset-block-start:calc(var(--spacing-3x) * -1);"
       },
       {
-        "class": "inset-block-start:-4x",
+        "class": "inset-ys:-4x",
         "css": "inset-block-start:calc(var(--spacing-4x) * -1);"
       },
       {
-        "class": "inset-block-start:-5x",
+        "class": "inset-ys:-5x",
         "css": "inset-block-start:calc(var(--spacing-5x) * -1);"
       },
       {
-        "class": "inset-block-start:-6x",
+        "class": "inset-ys:-6x",
         "css": "inset-block-start:calc(var(--spacing-6x) * -1);"
       },
       {
-        "class": "inset-block-start:-7x",
+        "class": "inset-ys:-7x",
         "css": "inset-block-start:calc(var(--spacing-7x) * -1);"
       },
       {
-        "class": "inset-block-start:-8x",
+        "class": "inset-ys:-8x",
         "css": "inset-block-start:calc(var(--spacing-8x) * -1);"
       },
       {
-        "class": "inset-block-start:-9x",
+        "class": "inset-ys:-9x",
         "css": "inset-block-start:calc(var(--spacing-9x) * -1);"
       },
       {
-        "class": "inset-block-end:auto",
+        "class": "inset-ye:auto",
         "css": "inset-block-end:auto;"
       },
       {
-        "class": "inset-block-end:full",
+        "class": "inset-ye:full",
         "css": "inset-block-end:100%;"
       },
       {
-        "class": "inset-block-end:0",
+        "class": "inset-ye:0",
         "css": "inset-block-end:0;"
       },
       {
-        "class": "inset-block-end:1x",
+        "class": "inset-ye:1x",
         "css": "inset-block-end:var(--spacing-1x);"
       },
       {
-        "class": "inset-block-end:2x",
+        "class": "inset-ye:2x",
         "css": "inset-block-end:var(--spacing-2x);"
       },
       {
-        "class": "inset-block-end:3x",
+        "class": "inset-ye:3x",
         "css": "inset-block-end:var(--spacing-3x);"
       },
       {
-        "class": "inset-block-end:4x",
+        "class": "inset-ye:4x",
         "css": "inset-block-end:var(--spacing-4x);"
       },
       {
-        "class": "inset-block-end:5x",
+        "class": "inset-ye:5x",
         "css": "inset-block-end:var(--spacing-5x);"
       },
       {
-        "class": "inset-block-end:6x",
+        "class": "inset-ye:6x",
         "css": "inset-block-end:var(--spacing-6x);"
       },
       {
-        "class": "inset-block-end:7x",
+        "class": "inset-ye:7x",
         "css": "inset-block-end:var(--spacing-7x);"
       },
       {
-        "class": "inset-block-end:8x",
+        "class": "inset-ye:8x",
         "css": "inset-block-end:var(--spacing-8x);"
       },
       {
-        "class": "inset-block-end:9x",
+        "class": "inset-ye:9x",
         "css": "inset-block-end:var(--spacing-9x);"
       },
       {
-        "class": "inset-block-end:-1x",
+        "class": "inset-ye:-1x",
         "css": "inset-block-end:calc(var(--spacing-1x) * -1);"
       },
       {
-        "class": "inset-block-end:-2x",
+        "class": "inset-ye:-2x",
         "css": "inset-block-end:calc(var(--spacing-2x) * -1);"
       },
       {
-        "class": "inset-block-end:-3x",
+        "class": "inset-ye:-3x",
         "css": "inset-block-end:calc(var(--spacing-3x) * -1);"
       },
       {
-        "class": "inset-block-end:-4x",
+        "class": "inset-ye:-4x",
         "css": "inset-block-end:calc(var(--spacing-4x) * -1);"
       },
       {
-        "class": "inset-block-end:-5x",
+        "class": "inset-ye:-5x",
         "css": "inset-block-end:calc(var(--spacing-5x) * -1);"
       },
       {
-        "class": "inset-block-end:-6x",
+        "class": "inset-ye:-6x",
         "css": "inset-block-end:calc(var(--spacing-6x) * -1);"
       },
       {
-        "class": "inset-block-end:-7x",
+        "class": "inset-ye:-7x",
         "css": "inset-block-end:calc(var(--spacing-7x) * -1);"
       },
       {
-        "class": "inset-block-end:-8x",
+        "class": "inset-ye:-8x",
         "css": "inset-block-end:calc(var(--spacing-8x) * -1);"
       },
       {
-        "class": "inset-block-end:-9x",
+        "class": "inset-ye:-9x",
         "css": "inset-block-end:calc(var(--spacing-9x) * -1);"
       },
       {
@@ -2878,757 +2654,757 @@
     ],
     "inline-size": [
       {
-        "class": "inline-size:auto",
+        "class": "x-size:auto",
         "css": "inline-size:auto;"
       },
       {
-        "class": "inline-size:full",
+        "class": "x-size:full",
         "css": "inline-size:100%;"
       },
       {
-        "class": "inline-size:1c",
+        "class": "x-size:1c",
         "css": "inline-size:var(--container-1c);"
       },
       {
-        "class": "inline-size:2c",
+        "class": "x-size:2c",
         "css": "inline-size:var(--container-2c);"
       },
       {
-        "class": "inline-size:3c",
+        "class": "x-size:3c",
         "css": "inline-size:var(--container-3c);"
       },
       {
-        "class": "inline-size:4c",
+        "class": "x-size:4c",
         "css": "inline-size:var(--container-4c);"
       },
       {
-        "class": "inline-size:5c",
+        "class": "x-size:5c",
         "css": "inline-size:var(--container-5c);"
       },
       {
-        "class": "inline-size:6c",
+        "class": "x-size:6c",
         "css": "inline-size:var(--container-6c);"
       },
       {
-        "class": "inline-size:7c",
+        "class": "x-size:7c",
         "css": "inline-size:var(--container-7c);"
       },
       {
-        "class": "inline-size:8c",
+        "class": "x-size:8c",
         "css": "inline-size:var(--container-8c);"
       },
       {
-        "class": "inline-size:9c",
+        "class": "x-size:9c",
         "css": "inline-size:var(--container-9c);"
       },
       {
-        "class": "inline-size:1x",
+        "class": "x-size:1x",
         "css": "inline-size:var(--spacing-1x);"
       },
       {
-        "class": "inline-size:2x",
+        "class": "x-size:2x",
         "css": "inline-size:var(--spacing-2x);"
       },
       {
-        "class": "inline-size:3x",
+        "class": "x-size:3x",
         "css": "inline-size:var(--spacing-3x);"
       },
       {
-        "class": "inline-size:4x",
+        "class": "x-size:4x",
         "css": "inline-size:var(--spacing-4x);"
       },
       {
-        "class": "inline-size:5x",
+        "class": "x-size:5x",
         "css": "inline-size:var(--spacing-5x);"
       },
       {
-        "class": "inline-size:6x",
+        "class": "x-size:6x",
         "css": "inline-size:var(--spacing-6x);"
       },
       {
-        "class": "inline-size:7x",
+        "class": "x-size:7x",
         "css": "inline-size:var(--spacing-7x);"
       },
       {
-        "class": "inline-size:8x",
+        "class": "x-size:8x",
         "css": "inline-size:var(--spacing-8x);"
       },
       {
-        "class": "inline-size:9x",
+        "class": "x-size:9x",
         "css": "inline-size:var(--spacing-9x);"
       },
       {
-        "class": "inline-size:screen",
+        "class": "x-size:screen",
         "css": "inline-size:100vw;"
       },
       {
-        "class": "inline-size:dvw",
+        "class": "x-size:dvw",
         "css": "inline-size:100dvw;"
       },
       {
-        "class": "inline-size:dvh",
+        "class": "x-size:dvh",
         "css": "inline-size:100dvh;"
       },
       {
-        "class": "inline-size:lvw",
+        "class": "x-size:lvw",
         "css": "inline-size:100lvw;"
       },
       {
-        "class": "inline-size:lvh",
+        "class": "x-size:lvh",
         "css": "inline-size:100lvh;"
       },
       {
-        "class": "inline-size:svw",
+        "class": "x-size:svw",
         "css": "inline-size:100svw;"
       },
       {
-        "class": "inline-size:svh",
+        "class": "x-size:svh",
         "css": "inline-size:100svh;"
       },
       {
-        "class": "inline-size:min",
+        "class": "x-size:min",
         "css": "inline-size:min-content;"
       },
       {
-        "class": "inline-size:max",
+        "class": "x-size:max",
         "css": "inline-size:max-content;"
       },
       {
-        "class": "inline-size:fit",
+        "class": "x-size:fit",
         "css": "inline-size:fit-content;"
       },
       {
-        "class": "inline-size:stretch",
+        "class": "x-size:stretch",
         "css": "inline-size:stretch;"
       },
       {
-        "class": "min-inline-size:auto",
+        "class": "min-x-size:auto",
         "css": "min-inline-size:auto;"
       },
       {
-        "class": "min-inline-size:full",
+        "class": "min-x-size:full",
         "css": "min-inline-size:100%;"
       },
       {
-        "class": "min-inline-size:1c",
+        "class": "min-x-size:1c",
         "css": "min-inline-size:var(--container-1c);"
       },
       {
-        "class": "min-inline-size:2c",
+        "class": "min-x-size:2c",
         "css": "min-inline-size:var(--container-2c);"
       },
       {
-        "class": "min-inline-size:3c",
+        "class": "min-x-size:3c",
         "css": "min-inline-size:var(--container-3c);"
       },
       {
-        "class": "min-inline-size:4c",
+        "class": "min-x-size:4c",
         "css": "min-inline-size:var(--container-4c);"
       },
       {
-        "class": "min-inline-size:5c",
+        "class": "min-x-size:5c",
         "css": "min-inline-size:var(--container-5c);"
       },
       {
-        "class": "min-inline-size:6c",
+        "class": "min-x-size:6c",
         "css": "min-inline-size:var(--container-6c);"
       },
       {
-        "class": "min-inline-size:7c",
+        "class": "min-x-size:7c",
         "css": "min-inline-size:var(--container-7c);"
       },
       {
-        "class": "min-inline-size:8c",
+        "class": "min-x-size:8c",
         "css": "min-inline-size:var(--container-8c);"
       },
       {
-        "class": "min-inline-size:9c",
+        "class": "min-x-size:9c",
         "css": "min-inline-size:var(--container-9c);"
       },
       {
-        "class": "min-inline-size:1x",
+        "class": "min-x-size:1x",
         "css": "min-inline-size:var(--spacing-1x);"
       },
       {
-        "class": "min-inline-size:2x",
+        "class": "min-x-size:2x",
         "css": "min-inline-size:var(--spacing-2x);"
       },
       {
-        "class": "min-inline-size:3x",
+        "class": "min-x-size:3x",
         "css": "min-inline-size:var(--spacing-3x);"
       },
       {
-        "class": "min-inline-size:4x",
+        "class": "min-x-size:4x",
         "css": "min-inline-size:var(--spacing-4x);"
       },
       {
-        "class": "min-inline-size:5x",
+        "class": "min-x-size:5x",
         "css": "min-inline-size:var(--spacing-5x);"
       },
       {
-        "class": "min-inline-size:6x",
+        "class": "min-x-size:6x",
         "css": "min-inline-size:var(--spacing-6x);"
       },
       {
-        "class": "min-inline-size:7x",
+        "class": "min-x-size:7x",
         "css": "min-inline-size:var(--spacing-7x);"
       },
       {
-        "class": "min-inline-size:8x",
+        "class": "min-x-size:8x",
         "css": "min-inline-size:var(--spacing-8x);"
       },
       {
-        "class": "min-inline-size:9x",
+        "class": "min-x-size:9x",
         "css": "min-inline-size:var(--spacing-9x);"
       },
       {
-        "class": "min-inline-size:screen",
+        "class": "min-x-size:screen",
         "css": "min-inline-size:100vw;"
       },
       {
-        "class": "min-inline-size:dvw",
+        "class": "min-x-size:dvw",
         "css": "min-inline-size:100dvw;"
       },
       {
-        "class": "min-inline-size:dvh",
+        "class": "min-x-size:dvh",
         "css": "min-inline-size:100dvh;"
       },
       {
-        "class": "min-inline-size:lvw",
+        "class": "min-x-size:lvw",
         "css": "min-inline-size:100lvw;"
       },
       {
-        "class": "min-inline-size:lvh",
+        "class": "min-x-size:lvh",
         "css": "min-inline-size:100lvh;"
       },
       {
-        "class": "min-inline-size:svw",
+        "class": "min-x-size:svw",
         "css": "min-inline-size:100svw;"
       },
       {
-        "class": "min-inline-size:svh",
+        "class": "min-x-size:svh",
         "css": "min-inline-size:100svh;"
       },
       {
-        "class": "min-inline-size:min",
+        "class": "min-x-size:min",
         "css": "min-inline-size:min-content;"
       },
       {
-        "class": "min-inline-size:max",
+        "class": "min-x-size:max",
         "css": "min-inline-size:max-content;"
       },
       {
-        "class": "min-inline-size:fit",
+        "class": "min-x-size:fit",
         "css": "min-inline-size:fit-content;"
       },
       {
-        "class": "min-inline-size:stretch",
+        "class": "min-x-size:stretch",
         "css": "min-inline-size:stretch;"
       },
       {
-        "class": "max-inline-size:auto",
+        "class": "max-x-size:auto",
         "css": "max-inline-size:auto;"
       },
       {
-        "class": "max-inline-size:full",
+        "class": "max-x-size:full",
         "css": "max-inline-size:100%;"
       },
       {
-        "class": "max-inline-size:1c",
+        "class": "max-x-size:1c",
         "css": "max-inline-size:var(--container-1c);"
       },
       {
-        "class": "max-inline-size:2c",
+        "class": "max-x-size:2c",
         "css": "max-inline-size:var(--container-2c);"
       },
       {
-        "class": "max-inline-size:3c",
+        "class": "max-x-size:3c",
         "css": "max-inline-size:var(--container-3c);"
       },
       {
-        "class": "max-inline-size:4c",
+        "class": "max-x-size:4c",
         "css": "max-inline-size:var(--container-4c);"
       },
       {
-        "class": "max-inline-size:5c",
+        "class": "max-x-size:5c",
         "css": "max-inline-size:var(--container-5c);"
       },
       {
-        "class": "max-inline-size:6c",
+        "class": "max-x-size:6c",
         "css": "max-inline-size:var(--container-6c);"
       },
       {
-        "class": "max-inline-size:7c",
+        "class": "max-x-size:7c",
         "css": "max-inline-size:var(--container-7c);"
       },
       {
-        "class": "max-inline-size:8c",
+        "class": "max-x-size:8c",
         "css": "max-inline-size:var(--container-8c);"
       },
       {
-        "class": "max-inline-size:9c",
+        "class": "max-x-size:9c",
         "css": "max-inline-size:var(--container-9c);"
       },
       {
-        "class": "max-inline-size:1x",
+        "class": "max-x-size:1x",
         "css": "max-inline-size:var(--spacing-1x);"
       },
       {
-        "class": "max-inline-size:2x",
+        "class": "max-x-size:2x",
         "css": "max-inline-size:var(--spacing-2x);"
       },
       {
-        "class": "max-inline-size:3x",
+        "class": "max-x-size:3x",
         "css": "max-inline-size:var(--spacing-3x);"
       },
       {
-        "class": "max-inline-size:4x",
+        "class": "max-x-size:4x",
         "css": "max-inline-size:var(--spacing-4x);"
       },
       {
-        "class": "max-inline-size:5x",
+        "class": "max-x-size:5x",
         "css": "max-inline-size:var(--spacing-5x);"
       },
       {
-        "class": "max-inline-size:6x",
+        "class": "max-x-size:6x",
         "css": "max-inline-size:var(--spacing-6x);"
       },
       {
-        "class": "max-inline-size:7x",
+        "class": "max-x-size:7x",
         "css": "max-inline-size:var(--spacing-7x);"
       },
       {
-        "class": "max-inline-size:8x",
+        "class": "max-x-size:8x",
         "css": "max-inline-size:var(--spacing-8x);"
       },
       {
-        "class": "max-inline-size:9x",
+        "class": "max-x-size:9x",
         "css": "max-inline-size:var(--spacing-9x);"
       },
       {
-        "class": "max-inline-size:screen",
+        "class": "max-x-size:screen",
         "css": "max-inline-size:100vw;"
       },
       {
-        "class": "max-inline-size:dvw",
+        "class": "max-x-size:dvw",
         "css": "max-inline-size:100dvw;"
       },
       {
-        "class": "max-inline-size:dvh",
+        "class": "max-x-size:dvh",
         "css": "max-inline-size:100dvh;"
       },
       {
-        "class": "max-inline-size:lvw",
+        "class": "max-x-size:lvw",
         "css": "max-inline-size:100lvw;"
       },
       {
-        "class": "max-inline-size:lvh",
+        "class": "max-x-size:lvh",
         "css": "max-inline-size:100lvh;"
       },
       {
-        "class": "max-inline-size:svw",
+        "class": "max-x-size:svw",
         "css": "max-inline-size:100svw;"
       },
       {
-        "class": "max-inline-size:svh",
+        "class": "max-x-size:svh",
         "css": "max-inline-size:100svh;"
       },
       {
-        "class": "max-inline-size:min",
+        "class": "max-x-size:min",
         "css": "max-inline-size:min-content;"
       },
       {
-        "class": "max-inline-size:max",
+        "class": "max-x-size:max",
         "css": "max-inline-size:max-content;"
       },
       {
-        "class": "max-inline-size:fit",
+        "class": "max-x-size:fit",
         "css": "max-inline-size:fit-content;"
       },
       {
-        "class": "max-inline-size:stretch",
+        "class": "max-x-size:stretch",
         "css": "max-inline-size:stretch;"
       },
       {
-        "class": "max-inline-size:none",
+        "class": "max-x-size:none",
         "css": "max-inline-size:none;"
       }
     ],
     "block-size": [
       {
-        "class": "block-size:auto",
+        "class": "y-size:auto",
         "css": "block-size:auto;"
       },
       {
-        "class": "block-size:full",
+        "class": "y-size:full",
         "css": "block-size:100%;"
       },
       {
-        "class": "block-size:1c",
+        "class": "y-size:1c",
         "css": "block-size:var(--container-1c);"
       },
       {
-        "class": "block-size:2c",
+        "class": "y-size:2c",
         "css": "block-size:var(--container-2c);"
       },
       {
-        "class": "block-size:3c",
+        "class": "y-size:3c",
         "css": "block-size:var(--container-3c);"
       },
       {
-        "class": "block-size:4c",
+        "class": "y-size:4c",
         "css": "block-size:var(--container-4c);"
       },
       {
-        "class": "block-size:5c",
+        "class": "y-size:5c",
         "css": "block-size:var(--container-5c);"
       },
       {
-        "class": "block-size:6c",
+        "class": "y-size:6c",
         "css": "block-size:var(--container-6c);"
       },
       {
-        "class": "block-size:7c",
+        "class": "y-size:7c",
         "css": "block-size:var(--container-7c);"
       },
       {
-        "class": "block-size:8c",
+        "class": "y-size:8c",
         "css": "block-size:var(--container-8c);"
       },
       {
-        "class": "block-size:9c",
+        "class": "y-size:9c",
         "css": "block-size:var(--container-9c);"
       },
       {
-        "class": "block-size:1x",
+        "class": "y-size:1x",
         "css": "block-size:var(--spacing-1x);"
       },
       {
-        "class": "block-size:2x",
+        "class": "y-size:2x",
         "css": "block-size:var(--spacing-2x);"
       },
       {
-        "class": "block-size:3x",
+        "class": "y-size:3x",
         "css": "block-size:var(--spacing-3x);"
       },
       {
-        "class": "block-size:4x",
+        "class": "y-size:4x",
         "css": "block-size:var(--spacing-4x);"
       },
       {
-        "class": "block-size:5x",
+        "class": "y-size:5x",
         "css": "block-size:var(--spacing-5x);"
       },
       {
-        "class": "block-size:6x",
+        "class": "y-size:6x",
         "css": "block-size:var(--spacing-6x);"
       },
       {
-        "class": "block-size:7x",
+        "class": "y-size:7x",
         "css": "block-size:var(--spacing-7x);"
       },
       {
-        "class": "block-size:8x",
+        "class": "y-size:8x",
         "css": "block-size:var(--spacing-8x);"
       },
       {
-        "class": "block-size:9x",
+        "class": "y-size:9x",
         "css": "block-size:var(--spacing-9x);"
       },
       {
-        "class": "block-size:screen",
+        "class": "y-size:screen",
         "css": "block-size:100vh;"
       },
       {
-        "class": "block-size:dvw",
+        "class": "y-size:dvw",
         "css": "block-size:100dvw;"
       },
       {
-        "class": "block-size:dvh",
+        "class": "y-size:dvh",
         "css": "block-size:100dvh;"
       },
       {
-        "class": "block-size:lvw",
+        "class": "y-size:lvw",
         "css": "block-size:100lvw;"
       },
       {
-        "class": "block-size:lvh",
+        "class": "y-size:lvh",
         "css": "block-size:100lvh;"
       },
       {
-        "class": "block-size:svw",
+        "class": "y-size:svw",
         "css": "block-size:100svw;"
       },
       {
-        "class": "block-size:svh",
+        "class": "y-size:svh",
         "css": "block-size:100svh;"
       },
       {
-        "class": "block-size:min",
+        "class": "y-size:min",
         "css": "block-size:min-content;"
       },
       {
-        "class": "block-size:max",
+        "class": "y-size:max",
         "css": "block-size:max-content;"
       },
       {
-        "class": "block-size:fit",
+        "class": "y-size:fit",
         "css": "block-size:fit-content;"
       },
       {
-        "class": "block-size:stretch",
+        "class": "y-size:stretch",
         "css": "block-size:stretch;"
       },
       {
-        "class": "min-block-size:auto",
+        "class": "min-y-size:auto",
         "css": "min-block-size:auto;"
       },
       {
-        "class": "min-block-size:full",
+        "class": "min-y-size:full",
         "css": "min-block-size:100%;"
       },
       {
-        "class": "min-block-size:1c",
+        "class": "min-y-size:1c",
         "css": "min-block-size:var(--container-1c);"
       },
       {
-        "class": "min-block-size:2c",
+        "class": "min-y-size:2c",
         "css": "min-block-size:var(--container-2c);"
       },
       {
-        "class": "min-block-size:3c",
+        "class": "min-y-size:3c",
         "css": "min-block-size:var(--container-3c);"
       },
       {
-        "class": "min-block-size:4c",
+        "class": "min-y-size:4c",
         "css": "min-block-size:var(--container-4c);"
       },
       {
-        "class": "min-block-size:5c",
+        "class": "min-y-size:5c",
         "css": "min-block-size:var(--container-5c);"
       },
       {
-        "class": "min-block-size:6c",
+        "class": "min-y-size:6c",
         "css": "min-block-size:var(--container-6c);"
       },
       {
-        "class": "min-block-size:7c",
+        "class": "min-y-size:7c",
         "css": "min-block-size:var(--container-7c);"
       },
       {
-        "class": "min-block-size:8c",
+        "class": "min-y-size:8c",
         "css": "min-block-size:var(--container-8c);"
       },
       {
-        "class": "min-block-size:9c",
+        "class": "min-y-size:9c",
         "css": "min-block-size:var(--container-9c);"
       },
       {
-        "class": "min-block-size:1x",
+        "class": "min-y-size:1x",
         "css": "min-block-size:var(--spacing-1x);"
       },
       {
-        "class": "min-block-size:2x",
+        "class": "min-y-size:2x",
         "css": "min-block-size:var(--spacing-2x);"
       },
       {
-        "class": "min-block-size:3x",
+        "class": "min-y-size:3x",
         "css": "min-block-size:var(--spacing-3x);"
       },
       {
-        "class": "min-block-size:4x",
+        "class": "min-y-size:4x",
         "css": "min-block-size:var(--spacing-4x);"
       },
       {
-        "class": "min-block-size:5x",
+        "class": "min-y-size:5x",
         "css": "min-block-size:var(--spacing-5x);"
       },
       {
-        "class": "min-block-size:6x",
+        "class": "min-y-size:6x",
         "css": "min-block-size:var(--spacing-6x);"
       },
       {
-        "class": "min-block-size:7x",
+        "class": "min-y-size:7x",
         "css": "min-block-size:var(--spacing-7x);"
       },
       {
-        "class": "min-block-size:8x",
+        "class": "min-y-size:8x",
         "css": "min-block-size:var(--spacing-8x);"
       },
       {
-        "class": "min-block-size:9x",
+        "class": "min-y-size:9x",
         "css": "min-block-size:var(--spacing-9x);"
       },
       {
-        "class": "min-block-size:screen",
+        "class": "min-y-size:screen",
         "css": "min-block-size:100vh;"
       },
       {
-        "class": "min-block-size:dvw",
+        "class": "min-y-size:dvw",
         "css": "min-block-size:100dvw;"
       },
       {
-        "class": "min-block-size:dvh",
+        "class": "min-y-size:dvh",
         "css": "min-block-size:100dvh;"
       },
       {
-        "class": "min-block-size:lvw",
+        "class": "min-y-size:lvw",
         "css": "min-block-size:100lvw;"
       },
       {
-        "class": "min-block-size:lvh",
+        "class": "min-y-size:lvh",
         "css": "min-block-size:100lvh;"
       },
       {
-        "class": "min-block-size:svw",
+        "class": "min-y-size:svw",
         "css": "min-block-size:100svw;"
       },
       {
-        "class": "min-block-size:svh",
+        "class": "min-y-size:svh",
         "css": "min-block-size:100svh;"
       },
       {
-        "class": "min-block-size:min",
+        "class": "min-y-size:min",
         "css": "min-block-size:min-content;"
       },
       {
-        "class": "min-block-size:max",
+        "class": "min-y-size:max",
         "css": "min-block-size:max-content;"
       },
       {
-        "class": "min-block-size:fit",
+        "class": "min-y-size:fit",
         "css": "min-block-size:fit-content;"
       },
       {
-        "class": "min-block-size:stretch",
+        "class": "min-y-size:stretch",
         "css": "min-block-size:stretch;"
       },
       {
-        "class": "max-block-size:auto",
+        "class": "max-y-size:auto",
         "css": "max-block-size:auto;"
       },
       {
-        "class": "max-block-size:full",
+        "class": "max-y-size:full",
         "css": "max-block-size:100%;"
       },
       {
-        "class": "max-block-size:1c",
+        "class": "max-y-size:1c",
         "css": "max-block-size:var(--container-1c);"
       },
       {
-        "class": "max-block-size:2c",
+        "class": "max-y-size:2c",
         "css": "max-block-size:var(--container-2c);"
       },
       {
-        "class": "max-block-size:3c",
+        "class": "max-y-size:3c",
         "css": "max-block-size:var(--container-3c);"
       },
       {
-        "class": "max-block-size:4c",
+        "class": "max-y-size:4c",
         "css": "max-block-size:var(--container-4c);"
       },
       {
-        "class": "max-block-size:5c",
+        "class": "max-y-size:5c",
         "css": "max-block-size:var(--container-5c);"
       },
       {
-        "class": "max-block-size:6c",
+        "class": "max-y-size:6c",
         "css": "max-block-size:var(--container-6c);"
       },
       {
-        "class": "max-block-size:7c",
+        "class": "max-y-size:7c",
         "css": "max-block-size:var(--container-7c);"
       },
       {
-        "class": "max-block-size:8c",
+        "class": "max-y-size:8c",
         "css": "max-block-size:var(--container-8c);"
       },
       {
-        "class": "max-block-size:9c",
+        "class": "max-y-size:9c",
         "css": "max-block-size:var(--container-9c);"
       },
       {
-        "class": "max-block-size:1x",
+        "class": "max-y-size:1x",
         "css": "max-block-size:var(--spacing-1x);"
       },
       {
-        "class": "max-block-size:2x",
+        "class": "max-y-size:2x",
         "css": "max-block-size:var(--spacing-2x);"
       },
       {
-        "class": "max-block-size:3x",
+        "class": "max-y-size:3x",
         "css": "max-block-size:var(--spacing-3x);"
       },
       {
-        "class": "max-block-size:4x",
+        "class": "max-y-size:4x",
         "css": "max-block-size:var(--spacing-4x);"
       },
       {
-        "class": "max-block-size:5x",
+        "class": "max-y-size:5x",
         "css": "max-block-size:var(--spacing-5x);"
       },
       {
-        "class": "max-block-size:6x",
+        "class": "max-y-size:6x",
         "css": "max-block-size:var(--spacing-6x);"
       },
       {
-        "class": "max-block-size:7x",
+        "class": "max-y-size:7x",
         "css": "max-block-size:var(--spacing-7x);"
       },
       {
-        "class": "max-block-size:8x",
+        "class": "max-y-size:8x",
         "css": "max-block-size:var(--spacing-8x);"
       },
       {
-        "class": "max-block-size:9x",
+        "class": "max-y-size:9x",
         "css": "max-block-size:var(--spacing-9x);"
       },
       {
-        "class": "max-block-size:screen",
+        "class": "max-y-size:screen",
         "css": "max-block-size:100vh;"
       },
       {
-        "class": "max-block-size:dvw",
+        "class": "max-y-size:dvw",
         "css": "max-block-size:100dvw;"
       },
       {
-        "class": "max-block-size:dvh",
+        "class": "max-y-size:dvh",
         "css": "max-block-size:100dvh;"
       },
       {
-        "class": "max-block-size:lvw",
+        "class": "max-y-size:lvw",
         "css": "max-block-size:100lvw;"
       },
       {
-        "class": "max-block-size:lvh",
+        "class": "max-y-size:lvh",
         "css": "max-block-size:100lvh;"
       },
       {
-        "class": "max-block-size:svw",
+        "class": "max-y-size:svw",
         "css": "max-block-size:100svw;"
       },
       {
-        "class": "max-block-size:svh",
+        "class": "max-y-size:svh",
         "css": "max-block-size:100svh;"
       },
       {
-        "class": "max-block-size:min",
+        "class": "max-y-size:min",
         "css": "max-block-size:min-content;"
       },
       {
-        "class": "max-block-size:max",
+        "class": "max-y-size:max",
         "css": "max-block-size:max-content;"
       },
       {
-        "class": "max-block-size:fit",
+        "class": "max-y-size:fit",
         "css": "max-block-size:fit-content;"
       },
       {
-        "class": "max-block-size:stretch",
+        "class": "max-y-size:stretch",
         "css": "max-block-size:stretch;"
       },
       {
-        "class": "max-block-size:none",
+        "class": "max-y-size:none",
         "css": "max-block-size:none;"
       }
     ],

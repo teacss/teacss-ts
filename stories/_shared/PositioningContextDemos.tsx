@@ -1040,14 +1040,14 @@ const insetExampleGroups: readonly StandardGeneratedExampleGroup[] = [
   },
   {
     title: "Axis shorthands",
-    note: "inset-inline:* writes logical inline offsets. inset-block:* writes logical block offsets.",
+    note: "inset-x:* writes logical inline offsets. inset-y:* writes logical block offsets.",
     samples: [
       {
         key: "inset-axis",
         node: (
           <div style={insetSamples}>
-            <InsetBoxSample className="inset-inline:4x" label="inset-inline:4x" style={{ top: 34, height: 30 }} />
-            <InsetBoxSample className="inset-block:4x" label="inset-block:4x" style={{ left: 64, width: 94 }} />
+            <InsetBoxSample className="inset-x:4x" label="inset-x:4x" style={{ top: 34, height: 30 }} />
+            <InsetBoxSample className="inset-y:4x" label="inset-y:4x" style={{ left: 64, width: 94 }} />
           </div>
         ),
       },
@@ -1072,14 +1072,14 @@ const insetExampleGroups: readonly StandardGeneratedExampleGroup[] = [
   },
   {
     title: "Logical inline edges",
-    note: "inset-inline-start:* and inset-inline-end:* write logical inline offsets, so the physical side follows writing direction.",
+    note: "inset-xs:* and inset-xe:* write logical inline offsets, so the physical side follows writing direction.",
     samples: [
       {
         key: "inset-logical-edges",
         node: (
           <div style={insetSamples}>
-            <InsetBoxSample className="inset-inline-start:2x" label="inset-inline-start:2x" style={{ top: 34, minWidth: 168 }} />
-            <InsetBoxSample className="inset-inline-end:2x" label="inset-inline-end:2x" style={{ top: 34, minWidth: 160 }} />
+            <InsetBoxSample className="inset-xs:2x" label="inset-xs:2x" style={{ top: 34, minWidth: 168 }} />
+            <InsetBoxSample className="inset-xe:2x" label="inset-xe:2x" style={{ top: 34, minWidth: 160 }} />
           </div>
         ),
       },
@@ -1087,14 +1087,14 @@ const insetExampleGroups: readonly StandardGeneratedExampleGroup[] = [
   },
   {
     title: "Logical block edges",
-    note: "inset-block-start:* and inset-block-end:* target one logical block side.",
+    note: "inset-ys:* and inset-ye:* target one logical block side.",
     samples: [
       {
         key: "inset-logical-block-edges",
         node: (
           <div style={insetSamples}>
-            <InsetBoxSample className="inset-block-start:2x" label="inset-block-start:2x" style={{ left: 20, minWidth: 164 }} />
-            <InsetBoxSample className="inset-block-end:2x" label="inset-block-end:2x" style={{ left: 20, minWidth: 156 }} />
+            <InsetBoxSample className="inset-ys:2x" label="inset-ys:2x" style={{ left: 20, minWidth: 164 }} />
+            <InsetBoxSample className="inset-ye:2x" label="inset-ye:2x" style={{ left: 20, minWidth: 156 }} />
           </div>
         ),
       },
@@ -1127,8 +1127,8 @@ export function InsetDemo() {
       title="inset"
       intro="Offsets positioned elements with the spacing axis model: all edges, logical axes, logical edges, or physical edges."
       property="inset"
-      label="inset: / inset-inline: / inset-block: / inset-*-*: / physical edges"
-      note="Inset utilities live in the spacing family because their values are distances. They affect positioned elements; top/right/bottom/left are physical edges, while inset-inline/inset-block follow logical axes."
+      label="inset: / inset-x: / inset-y: / inset-x*: / inset-y*: / physical edges"
+      note="Inset utilities live in the spacing family because their values are distances. They affect positioned elements; top/right/bottom/left are physical edges, while inset-x/inset-y follow logical axes."
       exampleGroups={insetExampleGroups}
       extraReferenceRows={insetExtraReferenceRows}
     />

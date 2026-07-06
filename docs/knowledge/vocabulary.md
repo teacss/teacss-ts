@@ -104,25 +104,25 @@ Group order:
 
 | 名称 | 结果 |
 |---|---|
-| `space-x:1x` | `--T-space-x-reverse:0;margin-left: calc(var(--spacing-1x) * var(--T-space-x-reverse));margin-right: calc(var(--spacing-1x) * calc(1 - var(--T-space-x-reverse)));` |
-| `space-x:2x` | `--T-space-x-reverse:0;margin-left: calc(var(--spacing-2x) * var(--T-space-x-reverse));margin-right: calc(var(--spacing-2x) * calc(1 - var(--T-space-x-reverse)));` |
-| `space-x:3x` | `--T-space-x-reverse:0;margin-left: calc(var(--spacing-3x) * var(--T-space-x-reverse));margin-right: calc(var(--spacing-3x) * calc(1 - var(--T-space-x-reverse)));` |
-| `space-x:4x` | `--T-space-x-reverse:0;margin-left: calc(var(--spacing-4x) * var(--T-space-x-reverse));margin-right: calc(var(--spacing-4x) * calc(1 - var(--T-space-x-reverse)));` |
-| `space-x:5x` | `--T-space-x-reverse:0;margin-left: calc(var(--spacing-5x) * var(--T-space-x-reverse));margin-right: calc(var(--spacing-5x) * calc(1 - var(--T-space-x-reverse)));` |
-| `space-x:6x` | `--T-space-x-reverse:0;margin-left: calc(var(--spacing-6x) * var(--T-space-x-reverse));margin-right: calc(var(--spacing-6x) * calc(1 - var(--T-space-x-reverse)));` |
-| … | Storybook 展示剩余 30 条生成示例 |
+| `space-x:1x` | `--T-space-x-reverse:0;margin-inline-start: calc(var(--spacing-1x) * var(--T-space-x-reverse));margin-inline-end: calc(var(--spacing-1x) * calc(1 - var(--T-space-x-reverse)));` |
+| `space-x:2x` | `--T-space-x-reverse:0;margin-inline-start: calc(var(--spacing-2x) * var(--T-space-x-reverse));margin-inline-end: calc(var(--spacing-2x) * calc(1 - var(--T-space-x-reverse)));` |
+| `space-x:3x` | `--T-space-x-reverse:0;margin-inline-start: calc(var(--spacing-3x) * var(--T-space-x-reverse));margin-inline-end: calc(var(--spacing-3x) * calc(1 - var(--T-space-x-reverse)));` |
+| `space-x:4x` | `--T-space-x-reverse:0;margin-inline-start: calc(var(--spacing-4x) * var(--T-space-x-reverse));margin-inline-end: calc(var(--spacing-4x) * calc(1 - var(--T-space-x-reverse)));` |
+| `space-x:5x` | `--T-space-x-reverse:0;margin-inline-start: calc(var(--spacing-5x) * var(--T-space-x-reverse));margin-inline-end: calc(var(--spacing-5x) * calc(1 - var(--T-space-x-reverse)));` |
+| `space-x:6x` | `--T-space-x-reverse:0;margin-inline-start: calc(var(--spacing-6x) * var(--T-space-x-reverse));margin-inline-end: calc(var(--spacing-6x) * calc(1 - var(--T-space-x-reverse)));` |
+| … | Storybook 展示剩余 12 条生成示例 |
 
 ### inset
 
 | 名称 | 结果 |
 |---|---|
 | `inset:4x` | `inset:var(--spacing-4x);` |
-| `inset-inline:4x` | `inset-inline:var(--spacing-4x);` |
-| `inset-block:full` | `inset-block:100%;` |
-| `inset-inline-start:2x` | `inset-inline-start:var(--spacing-2x);` |
-| `inset-inline-end:2x` | `inset-inline-end:var(--spacing-2x);` |
-| `inset-block-start:-1x` | `inset-block-start:calc(var(--spacing-1x) * -1);` |
-| `inset-block-end:auto` | `inset-block-end:auto;` |
+| `inset-x:4x` | `inset-inline:var(--spacing-4x);` |
+| `inset-y:full` | `inset-block:100%;` |
+| `inset-xs:2x` | `inset-inline-start:var(--spacing-2x);` |
+| `inset-xe:2x` | `inset-inline-end:var(--spacing-2x);` |
+| `inset-ys:-1x` | `inset-block-start:calc(var(--spacing-1x) * -1);` |
+| `inset-ye:auto` | `inset-block-end:auto;` |
 | `top:4x` | `top:var(--spacing-4x);` |
 | `right:-2x` | `right:calc(var(--spacing-2x) * -1);` |
 | `left:0` | `left:0;` |
@@ -165,30 +165,30 @@ Group order:
 
 | 名称 | 结果 |
 |---|---|
-| `inline-size:auto` | `inline-size:auto;` |
-| `inline-size:full` | `inline-size:100%;` |
-| `inline-size:1c` | `inline-size:var(--container-1c);` |
-| `min-inline-size:auto` | `min-inline-size:auto;` |
-| `min-inline-size:full` | `min-inline-size:100%;` |
-| `min-inline-size:1c` | `min-inline-size:var(--container-1c);` |
-| `max-inline-size:auto` | `max-inline-size:auto;` |
-| `max-inline-size:full` | `max-inline-size:100%;` |
-| `max-inline-size:none` | `max-inline-size:none;` |
+| `x-size:auto` | `inline-size:auto;` |
+| `x-size:full` | `inline-size:100%;` |
+| `x-size:1c` | `inline-size:var(--container-1c);` |
+| `min-x-size:auto` | `min-inline-size:auto;` |
+| `min-x-size:full` | `min-inline-size:100%;` |
+| `min-x-size:1c` | `min-inline-size:var(--container-1c);` |
+| `max-x-size:auto` | `max-inline-size:auto;` |
+| `max-x-size:full` | `max-inline-size:100%;` |
+| `max-x-size:none` | `max-inline-size:none;` |
 | … | Storybook 展示剩余 85 条生成示例 |
 
 ### block-size
 
 | 名称 | 结果 |
 |---|---|
-| `block-size:auto` | `block-size:auto;` |
-| `block-size:full` | `block-size:100%;` |
-| `block-size:1c` | `block-size:var(--container-1c);` |
-| `min-block-size:auto` | `min-block-size:auto;` |
-| `min-block-size:full` | `min-block-size:100%;` |
-| `min-block-size:1c` | `min-block-size:var(--container-1c);` |
-| `max-block-size:auto` | `max-block-size:auto;` |
-| `max-block-size:full` | `max-block-size:100%;` |
-| `max-block-size:none` | `max-block-size:none;` |
+| `y-size:auto` | `block-size:auto;` |
+| `y-size:full` | `block-size:100%;` |
+| `y-size:1c` | `block-size:var(--container-1c);` |
+| `min-y-size:auto` | `min-block-size:auto;` |
+| `min-y-size:full` | `min-block-size:100%;` |
+| `min-y-size:1c` | `min-block-size:var(--container-1c);` |
+| `max-y-size:auto` | `max-block-size:auto;` |
+| `max-y-size:full` | `max-block-size:100%;` |
+| `max-y-size:none` | `max-block-size:none;` |
 | … | Storybook 展示剩余 85 条生成示例 |
 
 ### min-intrinsic-sizing

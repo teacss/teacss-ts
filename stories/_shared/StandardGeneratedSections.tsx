@@ -178,12 +178,12 @@ const groupedCssKeywordProperties = {
 const groupedPrefixReferenceProperties = {
   inset: [
     { title: "inset", dataValue: "inset", prefix: "inset:" },
-    { title: "inset-inline", dataValue: "inset-inline", prefix: "inset-inline:" },
-    { title: "inset-block", dataValue: "inset-block", prefix: "inset-block:" },
-    { title: "inset-inline-start", dataValue: "inset-inline-start", prefix: "inset-inline-start:" },
-    { title: "inset-inline-end", dataValue: "inset-inline-end", prefix: "inset-inline-end:" },
-    { title: "inset-block-start", dataValue: "inset-block-start", prefix: "inset-block-start:" },
-    { title: "inset-block-end", dataValue: "inset-block-end", prefix: "inset-block-end:" },
+    { title: "inset-x", dataValue: "inset-x", prefix: "inset-x:" },
+    { title: "inset-y", dataValue: "inset-y", prefix: "inset-y:" },
+    { title: "inset-xs", dataValue: "inset-xs", prefix: "inset-xs:" },
+    { title: "inset-xe", dataValue: "inset-xe", prefix: "inset-xe:" },
+    { title: "inset-ys", dataValue: "inset-ys", prefix: "inset-ys:" },
+    { title: "inset-ye", dataValue: "inset-ye", prefix: "inset-ye:" },
     { title: "top", dataValue: "top", prefix: "top:" },
     { title: "right", dataValue: "right", prefix: "right:" },
     { title: "bottom", dataValue: "bottom", prefix: "bottom:" },

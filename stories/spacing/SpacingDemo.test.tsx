@@ -9,8 +9,10 @@ describe("PaddingDemo", () => {
 
     expect(html.includes('data-reference-preview=""')).toEqual(false);
     expect(html.includes('data-reference-subgroup="padding"')).toEqual(true);
-    expect(html.includes('data-reference-subgroup="padding-inline"')).toEqual(true);
-    expect(html.includes("padding-inline-start:8x")).toEqual(true);
+    expect(html.includes('data-reference-subgroup="px"')).toEqual(true);
+    expect(html.includes('data-reference-subgroup="pxs"')).toEqual(true);
+    expect(html.includes("pxs:8x")).toEqual(true);
+    expect(html.includes("padding-inline-start:8x")).toEqual(false);
     expect(html.includes("px-start:8x")).toEqual(false);
   });
 });
@@ -22,9 +24,11 @@ describe("MarginDemo", () => {
     expect(html.includes('data-reference-preview=""')).toEqual(false);
     expect(html.includes('data-family="theme-tokens"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="margin"')).toEqual(true);
-    expect(html.includes('data-reference-subgroup="margin-inline"')).toEqual(true);
+    expect(html.includes('data-reference-subgroup="mx"')).toEqual(true);
+    expect(html.includes('data-reference-subgroup="mxs"')).toEqual(true);
     expect(html.includes("m:1x")).toEqual(true);
-    expect(html.includes("margin-inline-start:6x")).toEqual(true);
+    expect(html.includes("mxs:6x")).toEqual(true);
+    expect(html.includes("margin-inline-start:6x")).toEqual(false);
     expect(html.includes("mx-start:6x")).toEqual(false);
   });
 });
@@ -33,11 +37,13 @@ describe("InsetDemo", () => {
   it("keeps inset under spacing with logical axis subgroups", () => {
     const html = renderToStaticMarkup(<InsetDemo />);
 
-    expect(html.includes("inset-inline:* writes logical inline offsets")).toEqual(true);
-    expect(html.includes('data-reference-subgroup="inset-inline-start"')).toEqual(true);
-    expect(html.includes('data-reference-subgroup="inset-block-end"')).toEqual(true);
-    expect(html.includes("inset-inline-start:2x")).toEqual(true);
-    expect(html.includes("inset-block-end:2x")).toEqual(true);
+    expect(html.includes("inset-x:* writes logical inline offsets")).toEqual(true);
+    expect(html.includes('data-reference-subgroup="inset-xs"')).toEqual(true);
+    expect(html.includes('data-reference-subgroup="inset-ye"')).toEqual(true);
+    expect(html.includes("inset-xs:2x")).toEqual(true);
+    expect(html.includes("inset-ye:2x")).toEqual(true);
+    expect(html.includes("inset-inline-start:2x")).toEqual(false);
+    expect(html.includes("inset-block-end:2x")).toEqual(false);
     expect(html.includes("inset-x-start:2x")).toEqual(false);
     expect(html.includes("inset-y-end:2x")).toEqual(false);
   });

@@ -26,8 +26,8 @@ context-dependent guessing.
 | Family | Examples |
 | --- | --- |
 | variable | `$gap:1rem`, `$brand:#0f766e`, `$x:$y|1rem` |
-| spacing | `p:4`, `px:4`, `padding-inline-start:1x`, `m:auto`, `m:-4`, `space-x:4`, `space-inline:4`, `inset-inline:4`, `inset-inline-start:1x`, `top:4` |
-| sizing | `w:4`, `w:1/2`, `h:screen`, `inline-size:full`, `min-block-size:4` |
+| spacing | `p:4`, `px:4`, `pxs:1x`, `m:auto`, `m:-4`, `mxs:1x`, `space-x:4`, `inset-x:4`, `inset-xs:1x`, `top:4` |
+| sizing | `w:4`, `w:1/2`, `h:screen`, `x-size:full`, `min-y-size:4` |
 | layouts | `display:flex`, `hidden`, `box-sizing:border`, `float:left`, `z-index:10`, `anchor-name:--menu` |
 | flexbox/grids/gutters | `flex-direction:row`, `flex:1`, `gap:4`, `column-gap:2`, `row-gap:4`, `grid-columns:3`, `grid-area:[a]` |
 | alignments | `justify-content:center`, `align-items:center`, `place-self:end` |
@@ -58,28 +58,28 @@ text-color:$ink|black
 Spacing and many size rules consume the spacing scale:
 
 ```txt
-p:4 px:4 py:2 pt:1 pb:1 padding-inline:4 padding-inline-start:2
-m:4 mx:auto mt:-2 margin-inline-start:4
-space-x:4 space-y:2 space-inline:4 space-x:reverse
-inset:4 inset-inline:4 inset-block:2 inset-inline-start:1x top:4
-w:4 w:1/2 w:full h:screen inline-size:full
+p:4 px:4 py:2 pt:1 pb:1 pxs:2 pye:2
+m:4 mx:auto mt:-2 mxs:4
+space-x:4 space-y:2 space-x:reverse
+inset:4 inset-x:4 inset-y:2 inset-xs:1x top:4
+w:4 w:1/2 w:full h:screen x-size:full
 ```
 
 Named spacing keys such as `1x` through `9x` and container keys such as `1c`
 through `9c` are common preset vocabulary, but support is rule-specific. When in
 doubt, prefer the explicit examples documented for that utility family.
 
-`px:` / `py:` and `mx:` / `my:` are physical pair shorthands: horizontal
-maps to left + right, and vertical maps to top + bottom. Logical padding and
-margin use full CSS logical property names such as `padding-inline:` and
-`margin-block-start:`.
+`x` / `y` mean logical inline / block across this surface. `px:` / `py:` and
+`mx:` / `my:` write logical pair properties. Logical edges use `s` / `e` for
+start / end: `pxs:`, `pxe:`, `pys:`, `pye:`, `mxs:`, `mxe:`, `mys:`, `mye:`.
+Physical sides use only `t` / `r` / `b` / `l`, such as `pt:` or `ml:`.
 
-`space-x:` and `space-y:` are physical child-spacing shorthands. Use
-`space-inline:` and `space-block:` for logical child spacing.
+`space-x:` and `space-y:` are logical child-spacing shorthands for inline and
+block axes. Use `space-x:reverse` or `space-y:reverse` for reversed child flow.
 
-Inside the inset spacing family, logical tokens use full CSS logical property
-names: `inset-inline:`, `inset-block:`, `inset-inline-start:`, and
-`inset-block-end:`. Physical pairs should be written explicitly, such as
+Inside the inset spacing family, logical tokens use the same axis contract:
+`inset-x:`, `inset-y:`, `inset-xs:`, `inset-xe:`, `inset-ys:`, and
+`inset-ye:`. Physical pairs should be written explicitly, such as
 `left:4 right:4`.
 
 ## Bare Keywords
