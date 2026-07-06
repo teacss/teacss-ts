@@ -4,7 +4,7 @@
 
 ## 约定
 
-- **声明**:Tailwind 的 `prop-value` → TeaCSS `prop:value`;**值-only 关键字**(`flex`/`block`/`italic`)两边同名。
+- **声明**:Tailwind 的 `prop-value` → TeaCSS `prop:value`;**仅值关键字**(`flex`/`block`/`italic`)两边同名。
 - **`<n>`**:间距/尺寸 scale,`p-4` → `p:4`(`4 = 1rem`,由 rule 启用 scale)。
 - **颜色**:TeaCSS 用 12 档语义编号 **`100…950`**(含半档 `150`/`850`)。号段与 Tailwind 的 `50–950` 大致对齐,常见值同号直译:`bg-red-500` → `bg-color:red-500`。但底层是另一条 ramp(不是 Tailwind 同一条曲线,且无 `50`、多 `150`/`850`),颜色值会有差异。透明度 `/n`:`bg-red-500/50` → `bg-color:red-500/50`。
 - **任意值**:`[...]` → `:[...]`(`w-[50%]` → `w:[50%]`,空格用 `_`)。
@@ -66,6 +66,8 @@
 
 TeaCSS 的 `x` / `y` 表示 logical inline / block axis:`p-x:` / `p-y:`、`m-x:` / `m-y:`、`space-x:` / `space-y:` 都是 logical axis。逻辑 edge 使用 `xs` / `xe` / `ys` / `ye`,例如 `p-xs:`、`m-xe:`、`inset-ys:`。物理方向只使用 `t/r/b/l` 或完整物理属性名;如果要保留 Tailwind `inset-x-*` / `inset-y-*` 的物理 pair 语义,迁移时写 `left:* right:*` 或 `top:* bottom:*`。
 
+TeaCSS spacing 的 family + edge token 一律带 hyphen:`p-t:`、`p-r:`、`m-b:`、`m-l:`。不要把 Tailwind 的 `pt-*` / `mt-*` 迁成旧 TeaCSS compact 形态 `pt:` / `mt:`。
+
 ## Sizing
 
 | Tailwind | TeaCSS |
@@ -124,7 +126,7 @@ TeaCSS 的 `x` / `y` 表示 logical inline / block axis:`p-x:` / `p-y:`、`m-x:`
 
 | Tailwind | TeaCSS |
 | --- | --- |
-| `rounded` `rounded-md` `rounded-t-lg` `rounded-[6px]` | no bare radius token; use `radius:3x` / `radius-t:4x` / `radius:[6px]` |
+| `rounded` `rounded-md` `rounded-t-lg` `rounded-[6px]` | no `rounded` alias; use `radius:3x` / `radius-t:4x` / `radius:[6px]` |
 | `border` `border-2` `border-x` `border-[3px]` | `border` `border-width:2` `border-x` `border:[3px]` |
 | `border-red-500` `border-[#333]` | `border-color:red-500` `border:[#333]` |
 | `border-solid` `border-dashed` `border-none` | `border-style:solid` `border-style:dashed` `border-style:none` |

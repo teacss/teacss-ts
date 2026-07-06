@@ -72,8 +72,10 @@ doubt, prefer the explicit examples documented for that utility family.
 `x` / `y` mean logical inline / block across this surface. `p-x:` / `p-y:`
 and `m-x:` / `m-y:` write logical pair properties. Logical edges use `s` /
 `e` for start / end: `p-xs:`, `p-xe:`, `p-ys:`, `p-ye:`, `m-xs:`, `m-xe:`,
-`m-ys:`, `m-ye:`. Physical sides use only `t` / `r` / `b` / `l`, such as
-`p-t:` or `m-l:`.
+`m-ys:`, `m-ye:`. Physical sides use family + hyphen + edge, with `t` / `r` /
+`b` / `l` for top / right / bottom / left: `p-t:`, `p-r:`, `m-b:`, `m-l:`.
+Compact physical edge aliases such as `pt:` or `mt:` are not part of the
+standard preset.
 
 `space-x:` and `space-y:` are logical child-spacing shorthands for inline and
 block axes. Use `space-x:reverse` or `space-y:reverse` for reversed child flow.

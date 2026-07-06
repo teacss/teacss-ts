@@ -86,7 +86,10 @@ After registration, `bg-color:brand-500` resolves to
 
 ```txt
 p:4                         padding from spacing scale
+p-x:4                       logical inline padding
+p-t:2                       physical top padding
 m:-2                        negative margin, value-side negative
+m-t:-2                      physical top margin, value-side negative
 bg-color:red-500            palette color
 bg-color:red-500/50         palette color with opacity
 text-color:white            raw CSS color value
@@ -102,5 +105,7 @@ p:4@md                      responsive condition
 
 - Do not write Tailwind dash utilities like `p-4`.
 - Do not write `-m-t:2`; write `m-t:-2`.
+- Do not write compact edge tokens like `pt:2` or `mt:2`; write `p-t:2`
+  or `m-t:2`.
 - Do not assume `@theme` exists; use `@custom`.
 - Do not assume app code can define JS rules. Rules are preset/tooling work.

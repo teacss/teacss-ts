@@ -4,7 +4,7 @@
 
 日期:2026-07-04
 
-范围:这是一份词汇设计知识库,记录 `x/y` 轴向别名的原则、已固化结论、已实现 spec 和仍待拆分讨论的家族。已拆入 spec 的 spacing / sizing 行为以 [`v00.01-spacing-sizing-axis-aliases.md`](../specs/v00.01-spacing-sizing-axis-aliases.md) 为准。
+范围:这是一份词汇设计知识库,记录 `x/y` 轴向别名的原则、已固化结论、已实现 spec 和仍待拆分讨论的家族。已拆入 spec 的行为以对应 spec 为准;spacing / sizing 的 source of truth 是 [`v00.01-spacing-sizing-axis-aliases.md`](../specs/v00.01-spacing-sizing-axis-aliases.md)。
 
 ## 核心结论
 
@@ -12,7 +12,7 @@ TeaCSS v00 把 `x = inline axis`、`y = block axis` 定义成全局轴向别名�
 
 `x/y` 在 TeaCSS vocabulary 中不表示物理 horizontal / vertical 坐标。物理方向必须使用 `t` / `r` / `b` / `l` 或完整 `top` / `right` / `bottom` / `left` 属性名。
 
-当前 pre-1.0 vocabulary 中仍有 physical `x/y` 的既有实现;这些是后续迁移项,不是新先例。涉及 spacing / sizing 时仍受 [`docs/memory/sizing-spacing-review-lock.md`](../memory/sizing-spacing-review-lock.md) 约束。
+当前 pre-1.0 vocabulary 中仍可能有 physical `x/y` 的既有实现;这些是后续迁移项,不是新先例。涉及 spacing / sizing 时仍受 [`docs/memory/sizing-spacing-review-lock.md`](../memory/sizing-spacing-review-lock.md) 约束。
 
 ## Shorthand 原则
 
@@ -64,9 +64,9 @@ Spacing 和 sizing 的合同见 [`v00.01-spacing-sizing-axis-aliases.md`](../spe
 
 合同见 [`v00.03-inset-spacing-axis-migration.md`](../specs/v00.03-inset-spacing-axis-migration.md)。v00.03 已按全局 logical `x/y` 规则实现,并保持 inset 属于 spacing surface。
 
-Inset 曾经同时包含 physical pair shorthand、physical edges、bare logical inline edges,以及 W3C logical longhand tokens:
+Inset 旧实现曾经同时包含 physical pair shorthand、physical edges、bare logical inline edges,以及 W3C logical longhand tokens:
 
-- 早期 `inset-x:` / `inset-y:` 曾表示 logical pair,后来 v00.03 实现改回 full logical names。
+- 早期 `inset-x:` / `inset-y:` 曾表示 logical pair;中间实现改回 full logical names;当前合同又统一回 logical `x/y` shorthand。
 - `top:`、`right:`、`bottom:`、`left:` 输出 physical edge。
 - `start:`、`end:` 输出 `inset-inline-start` / `inset-inline-end`。
 - `inset-inline:`、`inset-block:`、`inset-block-start:`、`inset-block-end:` 直接输出对应 W3C logical property。
