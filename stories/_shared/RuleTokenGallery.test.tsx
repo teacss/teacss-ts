@@ -2,6 +2,10 @@ import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
 import { type RuleReferenceGroup, RuleReferenceSection } from "./RuleTokenGallery";
 
+function tokenListCount(html: string) {
+  return html.match(/class="[^"]*\brr-token-list\b[^"]*"/g)?.length;
+}
+
 describe("RuleReferenceSection", () => {
   it("renders subgrouped reference rows as separate token lists", () => {
     const groups: RuleReferenceGroup[] = [
@@ -25,7 +29,7 @@ describe("RuleReferenceSection", () => {
 
     expect(html).toContain('data-reference-subgroup="padding"');
     expect(html).toContain('data-reference-subgroup="padding-top"');
-    expect(html.match(/class="rr-token-list"/g)?.length).toEqual(2);
+    expect(tokenListCount(html)).toEqual(2);
   });
 
   it("omits reference preview labels from the rendered output", () => {

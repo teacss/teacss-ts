@@ -1,11 +1,20 @@
 import { type CSSProperties, type ReactNode } from "react";
-import { ruleFrame, rulePreviewRow } from "./RuleTokenGallery";
+import { ruleFrame, ruleFrameClassName, rulePreviewRow, rulePreviewRowClassName } from "./RuleTokenGallery";
 
+export const demoFrameClassName = `${ruleFrameClassName} bg-color:[color-mix(in_oklab,currentColor_3%,transparent)] p:3x`;
 export const demoFrame: CSSProperties = {
   ...ruleFrame,
   background: "color-mix(in oklab, currentColor 3%, transparent)",
   padding: 12,
 };
+
+export const demoCompactFrameClassName = `${ruleFrameClassName} bg-color:[color-mix(in_oklab,currentColor_3%,transparent)] p:2x`;
+export const demoChipClassName = "display:inline-block rounded:2x px:[10px] py:2x";
+export const demoSampleLabelClassName = "m:0 font-size:[12px] text-color:[color-mix(in_oklab,currentColor_58%,transparent)]";
+export const demoLabeledSampleClassName = "display:grid gap:[6px]";
+export const demoSampleGridClassName = `${rulePreviewRowClassName} gap:3x`;
+export const demoWrapRowClassName = `${rulePreviewRowClassName} gap:[10px] align-items:center`;
+export const demoTokenLabelClassName = "font-family:mono overflow-wrap:anywhere word-break:break-word";
 
 export const demoCompactFrame: CSSProperties = { ...demoFrame, padding: 8 };
 export const demoChip: CSSProperties = { padding: "8px 10px", borderRadius: 6, display: "inline-block" };
@@ -17,13 +26,13 @@ export const demoTokenLabel: CSSProperties = { fontFamily: "ui-monospace, SFMono
 
 export function LabeledSample({ label, children, style }: { label: ReactNode; children: ReactNode; style?: CSSProperties }) {
   return (
-    <div style={{ ...demoLabeledSample, ...style }}>
-      <p style={demoSampleLabel}>{label}</p>
+    <div className={demoLabeledSampleClassName} style={style}>
+      <p className={demoSampleLabelClassName}>{label}</p>
       {children}
     </div>
   );
 }
 
 export function TokenLabel({ children }: { children: ReactNode }) {
-  return <code style={demoTokenLabel}>{children}</code>;
+  return <code className={demoTokenLabelClassName}>{children}</code>;
 }

@@ -1,5 +1,5 @@
-import type { CSSProperties, ReactNode } from "react";
-import { type RuleReferenceGroup, RuleReferenceSection, ruleMono } from "./RuleTokenGallery";
+import type { ReactNode } from "react";
+import { type RuleReferenceGroup, RuleReferenceSection } from "./RuleTokenGallery";
 
 type DataAttribute = `data-${string}`;
 
@@ -34,14 +34,13 @@ type TokenReferenceGroupsProps = {
   title?: ReactNode;
 };
 
-const muted = "color-mix(in oklab, currentColor 55%, transparent)";
 const hairline = "color-mix(in oklab, currentColor 13%, transparent)";
-const examplesStack: CSSProperties = { display: "grid", gap: 18 };
-const exampleList: CSSProperties = { display: "grid", gap: 0 };
-const exampleInfo: CSSProperties = { display: "grid", alignContent: "start", gap: 5, minWidth: 0 };
-const exampleTitle: CSSProperties = { margin: 0, fontSize: 12.5, fontWeight: 650 };
-const exampleNote: CSSProperties = { margin: 0, color: muted, fontSize: 12.5, lineHeight: 1.5, maxWidth: "58ch" };
-const tokenReferenceTitle: CSSProperties = { margin: "0 0 8px", fontFamily: ruleMono, fontSize: 12, fontWeight: 650, color: muted };
+const examplesStackClassName = "display:grid gap:[18px]";
+const exampleListClassName = "display:grid gap:0";
+const exampleInfoClassName = "display:grid align-content:start gap:1x min-w:0";
+const exampleTitleClassName = "m:0 font-size:[12.5px] font-weight:7x";
+const exampleNoteClassName = "m:0 max-w:[58ch] font-size:[12.5px] line-height:[1.5] text-color:[color-mix(in_oklab,currentColor_55%,transparent)]";
+const tokenReferenceTitleClassName = "mt:0 mx:0 mb:2x font-family:mono font-size:[12px] font-weight:7x text-color:[color-mix(in_oklab,currentColor_55%,transparent)]";
 
 function dataAttribute(name: DataAttribute) {
   return { [name]: "" };
@@ -88,13 +87,13 @@ export function tokenReferenceNaturalColumnsCss(scopeAttribute: DataAttribute, c
 
 export function CoreExampleGroups<TSample, TGroup extends CoreExampleGroup<TSample> = CoreExampleGroup<TSample>>({ groups, listAttribute, renderSamples, rowAttribute, sourceHint }: CoreExampleGroupsProps<TSample, TGroup>) {
   return (
-    <section style={examplesStack} aria-label="Examples">
-      <div style={exampleList} {...dataAttribute(listAttribute)}>
+    <section className={examplesStackClassName} aria-label="Examples">
+      <div className={exampleListClassName} {...dataAttribute(listAttribute)}>
         {groups.map((group, index) => (
           <article key={typeof group.title === "string" || typeof group.title === "number" ? `${group.title}-${index}` : index} {...dataAttribute(rowAttribute)}>
-            <div style={exampleInfo}>
-              <h4 style={exampleTitle}>{group.title}</h4>
-              <p style={exampleNote}>{group.note}</p>
+            <div className={exampleInfoClassName}>
+              <h4 className={exampleTitleClassName}>{group.title}</h4>
+              <p className={exampleNoteClassName}>{group.note}</p>
             </div>
             {renderSamples(group, index)}
           </article>
@@ -110,7 +109,7 @@ export function TokenReferenceGroups({ anchorPrefix, css, groupDataAttribute, gr
   const body = (
     <>
       {css ? <style>{css}</style> : null}
-      {title ? <h3 style={tokenReferenceTitle}>{title}</h3> : null}
+      {title ? <h3 className={tokenReferenceTitleClassName}>{title}</h3> : null}
       <RuleReferenceSection groups={groups} anchorPrefix={anchorPrefix} groupDataAttribute={groupDataAttribute} />
     </>
   );

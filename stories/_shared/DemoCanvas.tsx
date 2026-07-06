@@ -1,46 +1,28 @@
-import { type CSSProperties, createContext, type ReactNode, useContext } from "react";
+import { createContext, type ReactNode, useContext } from "react";
 import { w3cCssPropertyReferenceForTitle } from "./w3cCss";
 
-// Inline-style scaffolding shared by every rules gallery demo. Restrained and
-// theme-aware (neutral surfaces and hairlines derive from `currentColor` so they
-// adapt to light/dark). A docs-style header (neutral title + muted description
-// under a hairline) tops a stack of "example" blocks: each pairs a code-chip
-// class label with the real element it's applied to. Section dividers keep the
-// examples distinct.
+// Shared Storybook chrome is authored with TeaCSS utilities so the docs UI
+// follows the same preset-standard style system that it teaches.
 
-const fg = "var(--color-foreground, #18181b)";
-const mono = "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace";
-const sans = "ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif";
-const muted = "color-mix(in oklab, currentColor 55%, transparent)";
-const neutralMuted = "color-mix(in oklab, var(--color-foreground, #18181b) 55%, transparent)";
 const hairline = "color-mix(in oklab, currentColor 10%, transparent)";
-const accent = "var(--teacss-accent, #0f766e)";
-
-const canvasStyle: CSSProperties = { display: "grid", gap: 20, color: fg, fontFamily: sans, fontSize: 14, lineHeight: 1.5 };
-const headerStyle: CSSProperties = { display: "grid", gap: 5, paddingBottom: 16, borderBottom: `1px solid ${hairline}` };
-const titleStyle: CSSProperties = { margin: 0, fontFamily: sans, fontSize: 16, fontWeight: 600, letterSpacing: 0, color: fg };
-const introStyle: CSSProperties = { margin: 0, fontSize: 13.5, lineHeight: 1.6, color: muted, maxWidth: "67ch" };
-const sectionStyle: CSSProperties = { display: "grid", gap: 16, alignItems: "start", minWidth: 0 };
-const sectionInfoStyle: CSSProperties = { display: "grid", alignContent: "start", gap: 5, minWidth: 0 };
-const sectionTitleStyle: CSSProperties = { margin: 0, fontSize: 12.5, fontWeight: 650 };
-const sectionSampleStyle: CSSProperties = { minWidth: 0 };
-const labelStyle: CSSProperties = { fontFamily: mono, fontSize: 12.5, color: accent, background: "color-mix(in oklab, currentColor 7%, transparent)", padding: "2px 7px", overflowWrap: "anywhere", wordBreak: "break-word" };
-const noteStyle: CSSProperties = { margin: 0, fontSize: 12.5, lineHeight: 1.5, color: muted };
-const referenceLinkStyle: CSSProperties = { color: accent };
 const RuleReferenceContext = createContext<{ content: ReactNode; note?: ReactNode } | null>(null);
 const StandardExamplesContext = createContext<{ suppressInlineReferences: boolean } | null>(null);
 
-const collapsibleDetails: CSSProperties = {};
-const collapsibleSummary: CSSProperties = {
-  cursor: "pointer",
-  color: accent,
-  fontSize: 13,
-  fontWeight: 650,
-  outlineOffset: 3,
-};
-const collapsibleTitle: CSSProperties = { fontWeight: 650 };
-const collapsibleNote: CSSProperties = { marginTop: 4, color: neutralMuted, fontSize: 12.5, fontWeight: 400, lineHeight: 1.45, maxWidth: "72ch" };
-const collapsibleBody: CSSProperties = { paddingTop: 8 };
+const canvasClassName = "display:grid gap:5x text-color:$color-foreground font-family:sans font-size:[14px] line-height:[1.5]";
+const headerClassName = "display:grid gap:1x pb:4x border-b border-b-color:[color-mix(in_oklab,currentColor_10%,transparent)]";
+const titleClassName = "m:0 font-family:sans font-size:[16px] font-weight:6x letter-spacing:0 text-color:$color-foreground";
+const introClassName = "m:0 max-w:[67ch] font-size:[13.5px] line-height:[1.6] text-color:[color-mix(in_oklab,currentColor_55%,transparent)]";
+const sectionClassName = "display:grid gap:4x align-items:start min-w:0";
+const sectionInfoClassName = "display:grid align-content:start gap:1x min-w:0";
+const sectionTitleClassName = "m:0 font-size:[12.5px] font-weight:7x";
+const sectionSampleClassName = "min-w:0";
+const labelClassName = "font-family:mono font-size:[12.5px] text-color:$teacss-accent bg-color:[color-mix(in_oklab,currentColor_7%,transparent)] px:2x overflow-wrap:anywhere word-break:break-word";
+const noteClassName = "m:0 font-size:[12.5px] line-height:[1.5] text-color:[color-mix(in_oklab,currentColor_55%,transparent)]";
+const referenceLinkClassName = "text-color:$teacss-accent";
+const collapsibleSummaryClassName = "cursor:pointer text-color:$teacss-accent font-size:[13px] font-weight:7x outline-offset:3";
+const collapsibleTitleClassName = "font-weight:7x";
+const collapsibleNoteClassName = "mt:1x mx:0 mb:0 max-w:[72ch] text-color:[color-mix(in_oklab,var(--color-foreground,#18181b)_55%,transparent)] font-size:[12.5px] font-weight:normal line-height:[1.45]";
+const collapsibleBodyClassName = "pt:2x";
 const collapsibleCss = `[data-collapsible-reference]:not([open]) [data-collapsible-body] {
   display: none !important;
 }`;
@@ -65,14 +47,14 @@ export function PropertyIntro({ title, intro }: { title: ReactNode; intro?: Reac
   if (!intro && !w3cReference) return null;
 
   return (
-    <header style={headerStyle}>
-      <h2 style={titleStyle}>{title}</h2>
-      <p style={introStyle}>
+    <header className={headerClassName}>
+      <h2 className={titleClassName}>{title}</h2>
+      <p className={introClassName}>
         {intro}
         {w3cReference ? (
           <>
             {intro ? " " : null}
-            <a href={w3cReference.url} target="_blank" rel="noreferrer" style={referenceLinkStyle}>
+            <a href={w3cReference.url} target="_blank" rel="noreferrer" className={referenceLinkClassName}>
               W3C CSS: {w3cReference.property}
             </a>
           </>
@@ -86,7 +68,7 @@ export function DemoCanvas({ title, intro, examplesNote, children }: { title: Re
   const ruleReference = useContext(RuleReferenceContext);
   const ruleReferenceContent = ruleReference?.content;
   return (
-    <section style={canvasStyle}>
+    <section className={canvasClassName}>
       <style>{sectionsCss}</style>
       <PropertyIntro title={title} intro={intro} />
       <CoreExamplesSection note={examplesNote} suppressInlineReferences={Boolean(ruleReferenceContent)}>
@@ -121,12 +103,12 @@ export function CoreExamplesSection({ note = "Representative authored examples f
   if (parentContext) return <>{children}</>;
 
   return (
-    <details open style={collapsibleDetails} data-collapsible-reference="" data-examples-reference="open">
-      <summary style={collapsibleSummary}>
-        <span style={collapsibleTitle}>Core examples</span>
-        <p style={collapsibleNote}>{note}</p>
+    <details open data-collapsible-reference="" data-examples-reference="open">
+      <summary className={collapsibleSummaryClassName}>
+        <span className={collapsibleTitleClassName}>Core examples</span>
+        <p className={collapsibleNoteClassName}>{note}</p>
       </summary>
-      <div style={collapsibleBody} data-collapsible-body="" data-examples-reference-body="">
+      <div className={collapsibleBodyClassName} data-collapsible-body="" data-examples-reference-body="">
         <StandardExamplesContext.Provider value={{ suppressInlineReferences }}>
           <div className="dc-sections">{children}</div>
         </StandardExamplesContext.Provider>
@@ -144,12 +126,12 @@ export function TokenReferenceSection({ note = "Complete list of theme tokens, C
   return (
     <>
       <style>{collapsibleCss}</style>
-      <details style={collapsibleDetails} data-collapsible-reference="" data-token-reference="collapsed">
-        <summary style={collapsibleSummary}>
-          <span style={collapsibleTitle}>Token reference</span>
-          <p style={collapsibleNote}>{note}</p>
+      <details data-collapsible-reference="" data-token-reference="collapsed">
+        <summary className={collapsibleSummaryClassName}>
+          <span className={collapsibleTitleClassName}>Token reference</span>
+          <p className={collapsibleNoteClassName}>{note}</p>
         </summary>
-        <div style={collapsibleBody} data-collapsible-body="" data-token-reference-body="">
+        <div className={collapsibleBodyClassName} data-collapsible-body="" data-token-reference-body="">
           {children}
         </div>
       </details>
@@ -161,14 +143,14 @@ export function TokenReferenceSection({ note = "Complete list of theme tokens, C
 // as a code chip; the same string is applied as a className on `children`.
 export function DemoSection({ label, note, children }: { label: string; note?: ReactNode; children: ReactNode }) {
   return (
-    <article style={sectionStyle} data-demo-section-row="">
-      <div style={sectionInfoStyle}>
-        <h4 style={sectionTitleStyle}>
-          <code style={labelStyle}>{label}</code>
+    <article className={sectionClassName} data-demo-section-row="">
+      <div className={sectionInfoClassName}>
+        <h4 className={sectionTitleClassName}>
+          <code className={labelClassName}>{label}</code>
         </h4>
-        {note ? <p style={noteStyle}>{note}</p> : null}
+        {note ? <p className={noteClassName}>{note}</p> : null}
       </div>
-      <div style={sectionSampleStyle} data-demo-section-samples="">
+      <div className={sectionSampleClassName} data-demo-section-samples="">
         {children}
       </div>
     </article>

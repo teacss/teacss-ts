@@ -1,16 +1,10 @@
-import type { CSSProperties, ReactNode } from "react";
+import type { ReactNode } from "react";
 
-const supportNoteStyle: CSSProperties = {
-  margin: "10px 0 0",
-  maxWidth: 680,
-  fontSize: 13,
-  lineHeight: 1.5,
-  color: "color-mix(in oklab, currentColor 72%, transparent)",
-};
+const supportNoteClassName = "mt:[10px] mx:0 mb:0 max-w:[680px] font-size:[13px] line-height:[1.5] text-color:[color-mix(in_oklab,currentColor_72%,transparent)]";
 
 export function BrowserGatedNote({ children }: { children: ReactNode }) {
   return (
-    <p data-support="browser-gated" style={supportNoteStyle}>
+    <p data-support="browser-gated" className={supportNoteClassName}>
       {children}
     </p>
   );

@@ -3,6 +3,10 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { StandardGeneratedTokenReference, standardGeneratedReferenceRow } from "./StandardGeneratedSections";
 import { coreExampleGroupsCss } from "./StandardStorySections";
 
+function tokenListCount(html: string) {
+  return html.match(/class="[^"]*\brr-token-list\b[^"]*"/g)?.length;
+}
+
 describe("coreExampleGroupsCss", () => {
   it("keeps the core sample area wider than the guidance column", () => {
     const css = coreExampleGroupsCss("data-standard-example-row");
@@ -27,7 +31,7 @@ describe("StandardGeneratedTokenReference", () => {
     expect(html.includes('data-reference-group="css-keywords"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="box-sizing"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="box-sizing-aliases"')).toEqual(true);
-    expect(html.match(/class="rr-token-list"/g)?.length).toEqual(2);
+    expect(tokenListCount(html)).toEqual(2);
   });
 
   it("groups clear keywords under the clear subgroup", () => {
@@ -47,7 +51,7 @@ describe("StandardGeneratedTokenReference", () => {
     expect(html.includes('data-reference-group="css-keywords"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="clear"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="clear-aliases"')).toEqual(false);
-    expect(html.match(/class="rr-token-list"/g)?.length).toEqual(1);
+    expect(tokenListCount(html)).toEqual(1);
   });
 
   it("splits display keywords into prefixed and bare alias groups", () => {
@@ -65,7 +69,7 @@ describe("StandardGeneratedTokenReference", () => {
     expect(html.includes('data-reference-group="css-keywords"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="display"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="display-aliases"')).toEqual(true);
-    expect(html.match(/class="rr-token-list"/g)?.length).toEqual(2);
+    expect(tokenListCount(html)).toEqual(2);
   });
 
   it("groups float keywords under the float subgroup", () => {
@@ -84,7 +88,7 @@ describe("StandardGeneratedTokenReference", () => {
     expect(html.includes('data-reference-group="css-keywords"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="float"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="float-aliases"')).toEqual(false);
-    expect(html.match(/class="rr-token-list"/g)?.length).toEqual(1);
+    expect(tokenListCount(html)).toEqual(1);
   });
 
   it("splits visibility keywords into prefixed and bare alias groups", () => {
@@ -102,7 +106,7 @@ describe("StandardGeneratedTokenReference", () => {
     expect(html.includes('data-reference-group="css-keywords"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="visibility"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="visibility-aliases"')).toEqual(true);
-    expect(html.match(/class="rr-token-list"/g)?.length).toEqual(2);
+    expect(tokenListCount(html)).toEqual(2);
   });
 
   it("groups z-index keywords while keeping supported forms separate", () => {
@@ -122,7 +126,7 @@ describe("StandardGeneratedTokenReference", () => {
     expect(html.includes('data-reference-subgroup="z-index-aliases"')).toEqual(false);
     expect(html.includes('data-reference-group="supported-forms"')).toEqual(true);
     expect(html.includes('data-reference-group="global-keywords"')).toEqual(true);
-    expect(html.match(/class="rr-token-list"/g)?.length).toEqual(3);
+    expect(tokenListCount(html)).toEqual(3);
   });
 
   it("groups overlay keywords while keeping supported forms separate", () => {
@@ -141,7 +145,7 @@ describe("StandardGeneratedTokenReference", () => {
     expect(html.includes('data-reference-subgroup="overlay-aliases"')).toEqual(false);
     expect(html.includes('data-reference-group="supported-forms"')).toEqual(true);
     expect(html.includes('data-reference-group="global-keywords"')).toEqual(true);
-    expect(html.match(/class="rr-token-list"/g)?.length).toEqual(3);
+    expect(tokenListCount(html)).toEqual(3);
   });
 
   it("splits position keywords into prefixed and bare alias groups", () => {
@@ -161,7 +165,7 @@ describe("StandardGeneratedTokenReference", () => {
     expect(html.includes('data-reference-group="css-keywords"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="position"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="position-aliases"')).toEqual(true);
-    expect(html.match(/class="rr-token-list"/g)?.length).toEqual(2);
+    expect(tokenListCount(html)).toEqual(2);
   });
 
   it("labels inset references by CSS property while preserving TeaCSS prefix groups", () => {
@@ -205,6 +209,6 @@ describe("StandardGeneratedTokenReference", () => {
     expect(/<p style="[^"]*">inset-y<\/p>/.test(html)).toEqual(false);
     expect(/<p style="[^"]*">inset-x-start<\/p>/.test(html)).toEqual(false);
     expect(/<p style="[^"]*">inset-y-end<\/p>/.test(html)).toEqual(false);
-    expect(html.match(/class="rr-token-list"/g)?.length).toEqual(11);
+    expect(tokenListCount(html)).toEqual(11);
   });
 });
