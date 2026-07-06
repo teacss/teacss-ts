@@ -1,6 +1,33 @@
 import { describe } from "bun:test";
 import { assertMerge, assertRule } from "../../tests/testers";
 
+describe("reading-flow", () => {
+  assertRule("reading-flow:normal", ".reading-flow\\:normal{reading-flow:normal;}");
+  assertRule("reading-flow:source-order", ".reading-flow\\:source-order{reading-flow:source-order;}");
+  assertRule("reading-flow:flex-visual", ".reading-flow\\:flex-visual{reading-flow:flex-visual;}");
+  assertRule("reading-flow:flex-flow", ".reading-flow\\:flex-flow{reading-flow:flex-flow;}");
+  assertRule("reading-flow:grid-rows", ".reading-flow\\:grid-rows{reading-flow:grid-rows;}");
+  assertRule("reading-flow:grid-columns", ".reading-flow\\:grid-columns{reading-flow:grid-columns;}");
+  assertRule("reading-flow:grid-order", ".reading-flow\\:grid-order{reading-flow:grid-order;}");
+  assertRule("reading-flow:$flow", ".reading-flow\\:\\$flow{reading-flow:var(--flow);}");
+  assertRule("reading-flow:inherit", ".reading-flow\\:inherit{reading-flow:inherit;}");
+  assertRule("reading-flow:visual", "");
+
+  assertMerge(["reading-flow:normal", "reading-flow:grid-rows"], "reading-flow:grid-rows");
+});
+
+describe("reading-order", () => {
+  assertRule("reading-order:0", ".reading-order\\:0{reading-order:0;}");
+  assertRule("reading-order:3", ".reading-order\\:3{reading-order:3;}");
+  assertRule("reading-order:-1", ".reading-order\\:-1{reading-order:-1;}");
+  assertRule("reading-order:$order", ".reading-order\\:\\$order{reading-order:var(--order);}");
+  assertRule("reading-order:inherit", ".reading-order\\:inherit{reading-order:inherit;}");
+  assertRule("reading-order:1.5", "");
+  assertRule("reading-order:first", "");
+
+  assertMerge(["reading-order:0", "reading-order:-1"], "reading-order:-1");
+});
+
 describe("screen-reader", () => {
   assertRule("sr:only", ".sr\\:only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0;}");
   assertRule("sr:visible", ".sr\\:visible{position:static;width:auto;height:auto;padding:0;margin:0;overflow:visible;clip:auto;white-space:normal;}");

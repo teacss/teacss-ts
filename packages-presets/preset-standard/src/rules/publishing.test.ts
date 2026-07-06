@@ -116,6 +116,12 @@ describe("break-inside (CSS Fragmentation L4 full value set)", () => {
   assertRule("break-inside:page", "");
 });
 
+describe("box-decoration-break", () => {
+  assertRule("box-decoration:slice", ".box-decoration\\:slice{box-decoration-break:slice;}");
+  assertRule("box-decoration-break:slice", "");
+  assertRule("box:slice", "");
+});
+
 describe("page (CSS Paged Media named page)", () => {
   assertRule("page:auto", ".page\\:auto{page:auto;}");
   assertRule("page:invoice", ".page\\:invoice{page:invoice;}");
