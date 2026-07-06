@@ -78,10 +78,10 @@ describe("InsetDemo", () => {
     expect(html.includes("right:2x")).toEqual(true);
     expect(html.includes("bottom:2x")).toEqual(true);
     expect(html.includes("left:2x")).toEqual(true);
-    expect(html.includes("inset-xs:2x")).toEqual(true);
-    expect(html.includes("inset-xe:2x")).toEqual(true);
-    expect(html.includes("inset-ys:2x")).toEqual(true);
-    expect(html.includes("inset-ye:2x")).toEqual(true);
+    expect(html.includes("inset-s:2x")).toEqual(true);
+    expect(html.includes("inset-e:2x")).toEqual(true);
+    expect(html.includes("inset-u:2x")).toEqual(true);
+    expect(html.includes("inset-d:2x")).toEqual(true);
     expect(html.includes(">start:2x<")).toEqual(false);
     expect(html.includes(">end:2x<")).toEqual(false);
     expect(html.includes("inset-inline:4x")).toEqual(false);

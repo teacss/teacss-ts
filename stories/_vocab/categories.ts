@@ -28,8 +28,8 @@ const colorValues = [...palette, "transparent", "current", "black", "white"];
 
 // 1x…9x. DEFAULT is a theme-internal passthrough key, not a user-facing value.
 const spacingValues = Object.keys(spacing).filter((k) => k !== "DEFAULT");
-const paddingPrefixes = ["p", "p-x", "p-y", "p-xs", "p-xe", "p-ys", "p-ye", "p-t", "p-r", "p-b", "p-l"];
-const marginPrefixes = ["m", "m-x", "m-y", "m-xs", "m-xe", "m-ys", "m-ye", "m-t", "m-r", "m-b", "m-l"];
+const paddingPrefixes = ["p", "p-x", "p-y", "p-s", "p-e", "p-u", "p-d", "p-t", "p-r", "p-b", "p-l"];
+const marginPrefixes = ["m", "m-x", "m-y", "m-s", "m-e", "m-u", "m-d", "m-t", "m-r", "m-b", "m-l"];
 const gapReferenceValues = [...c.gapValues, "normal"] as const;
 const gapRuleInsetEndpointValues = ["0", "1", "1x", "2", "[10%]", "[-5px]", "$inset", ...c.gapRuleInsetValues] as const;
 const gapRuleColorValues = [...colorValues, "[red,_blue]", "[repeat(2,_red,_blue)]", "$ruleColor"] as const;
@@ -40,7 +40,7 @@ const boxShadowOffsetValues = ["none", "0", "1", "2", "-1", "[2px_4px]", "[2px_4
 const boxShadowBlurValues = ["0", "1", "2", "4", "[4px,_8px]", "$shadowBlur", ...c.globalKeywords] as const;
 const boxShadowSpreadValues = ["0", "1", "2", "-1", "[2px,_-1px]", "$shadowSpread", ...c.globalKeywords] as const;
 const boxShadowPositionValues = [...c.boxShadowPositionValues, "[outset,_inset]", "$shadowPosition"] as const;
-const borderRadiusPrefixes = ["radius", "radius-t", "radius-r", "radius-b", "radius-l", "radius-tl", "radius-tr", "radius-br", "radius-bl", "radius-xs", "radius-xe", "radius-ys", "radius-ye", "radius-ss", "radius-se", "radius-es", "radius-ee"];
+const borderRadiusPrefixes = ["radius", "radius-t", "radius-r", "radius-b", "radius-l", "radius-tl", "radius-tr", "radius-br", "radius-bl", "radius-s", "radius-e", "radius-u", "radius-d", "radius-us", "radius-ue", "radius-ds", "radius-de"];
 const borderRadiusValues = [...c.borderRadiusValues, "[10px_20px]", "[10px_20px/30px_40px]", "$edgeRadius", "inherit"] as const;
 const cornerShapePrefixes = [
   "corner-shape",
@@ -99,7 +99,7 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "padding", prefixes: paddingPrefixes, values: spacingValues },
     { property: "margin", prefixes: marginPrefixes, values: [...spacingValues, "auto"] },
     { property: "space", prefixes: ["space-x", "space-y"], values: spacingValues },
-    { property: "inset", prefixes: ["inset", "inset-x", "inset-y", "inset-xs", "inset-xe", "inset-ys", "inset-ye", "top", "right", "bottom", "left"], values: c.positionEdgeValues },
+    { property: "inset", prefixes: ["inset", "inset-x", "inset-y", "inset-s", "inset-e", "inset-u", "inset-d", "top", "right", "bottom", "left"], values: c.positionEdgeValues },
   ],
 
   sizing: [

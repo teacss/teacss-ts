@@ -2,16 +2,16 @@ import type { CSSEntries, Rule, RuleContext } from "@teacss/core";
 import { defineProperty, h, insetEdgeMap, notLastChildSelector, numberResolver, resolveSpacingValue, resolveThemeVariable } from "../helpers";
 import type { Theme } from "../types";
 
-const spacingDirectionPattern = "(?:xs|xe|ys|ye|x|y|r|l|t|b)";
+const spacingDirectionPattern = "(?:s|e|u|d|x|y|r|l|t|b)";
 
 const spacingDirectionMap = {
   "": [""],
   x: ["-inline"],
   y: ["-block"],
-  xs: ["-inline-start"],
-  xe: ["-inline-end"],
-  ys: ["-block-start"],
-  ye: ["-block-end"],
+  s: ["-inline-start"],
+  e: ["-inline-end"],
+  u: ["-block-start"],
+  d: ["-block-end"],
   t: ["-top"],
   r: ["-right"],
   b: ["-bottom"],
@@ -93,8 +93,8 @@ function edgeRule(token: string, properties: string[]): Rule<Theme> {
 }
 
 export const spacing: Rule<Theme>[] = [
-  createSpacingRule("p", "padding", ["p:<multiplier>", "p-(x|y|xs|xe|ys|ye|t|r|b|l):<multiplier>", "p:0", "p-(x|y|xs|xe|ys|ye|t|r|b|l):0", "p:<num>", "p-(x|y|xs|xe|ys|ye|t|r|b|l):<num>"]),
-  createSpacingRule("m", "margin", ["m:<multiplier>", "m-(x|y|xs|xe|ys|ye|t|r|b|l):<multiplier>", "m:auto", "m-(x|y|xs|xe|ys|ye|t|r|b|l):auto", "m:0", "m-(x|y|xs|xe|ys|ye|t|r|b|l):0", "m:<num>", "m-(x|y|xs|xe|ys|ye|t|r|b|l):<num>"]),
+  createSpacingRule("p", "padding", ["p:<multiplier>", "p-(x|y|s|e|u|d|t|r|b|l):<multiplier>", "p:0", "p-(x|y|s|e|u|d|t|r|b|l):0", "p:<num>", "p-(x|y|s|e|u|d|t|r|b|l):<num>"]),
+  createSpacingRule("m", "margin", ["m:<multiplier>", "m-(x|y|s|e|u|d|t|r|b|l):<multiplier>", "m:auto", "m-(x|y|s|e|u|d|t|r|b|l):auto", "m:0", "m-(x|y|s|e|u|d|t|r|b|l):0", "m:<num>", "m-(x|y|s|e|u|d|t|r|b|l):<num>"]),
 
   ...Object.entries(insetEdgeMap).map(([token, props]) => edgeRule(token, props)),
 

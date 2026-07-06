@@ -1,6 +1,6 @@
 # 方向码词典
 
-状态:design record / vocabulary guideline
+状态:implemented vocabulary guideline
 
 日期:2026-07-07
 
@@ -61,7 +61,7 @@ p-d:4
 | `p-u:` | `padding-block-start` |
 | `p-d:` | `padding-block-end` |
 
-上表中的 `p-s:` / `p-e:` / `p-u:` / `p-d:` 是逻辑边短码的目标形状,不是当前 spacing 合同的实现声明。当前 spacing / inset / radius 已实现的 `xs` / `xe` / `ys` / `ye` 形态只有在新 spec 明确迁移后才会改变。
+Spacing、inset 和 radius 已按这个逻辑边短码合同实现。旧的 `xs` / `xe` / `ys` / `ye` edge 形态以及 radius 旧 corner 形态 `ss` / `se` / `es` / `ee` 不保留兼容 alias。
 
 ## Corner 组合
 
@@ -74,28 +74,28 @@ p-d:4
 | `ds` | block-end + inline-start | `end-start` corner |
 | `de` | block-end + inline-end | `end-end` corner |
 
-例如,如果 radius 家族未来采用这套逻辑方向码,可以讨论:
+Radius 家族采用这套逻辑方向码后,对应 token 是:
 
 ```txt
-radius-u:4x   /* block-start corner pair */
-radius-d:4x   /* block-end corner pair */
 radius-s:4x   /* inline-start corner pair */
 radius-e:4x   /* inline-end corner pair */
+radius-u:4x   /* block-start corner pair */
+radius-d:4x   /* block-end corner pair */
 radius-us:4x  /* block-start + inline-start corner */
 ```
 
-这只是方向码词典给出的组合规则。具体 token 是否成为 canonical,仍要由对应家族 spec 决定。
+具体 token 是否成为 canonical,仍要由对应家族 spec 决定。当前已批准的逻辑 corner 组合是 `radius-us:`、`radius-ue:`、`radius-ds:`、`radius-de:`。
 
 ## 与现有实现的关系
 
 已实现并 review-locked 的合同不能被这份词典直接覆盖:
 
-- Spacing / sizing 已通过人工检查并锁定。修改 `p-xs:` / `p-xe:` / `p-ys:` / `p-ye:`、`m-xs:` / `m-xe:` / `m-ys:` / `m-ye:` 或 `x-size:` / `y-size:` 前,必须先获得明确批准。
-- Inset 当前使用 `inset-x:` / `inset-y:` 和 `inset-xs:` / `inset-xe:` / `inset-ys:` / `inset-ye:`。
-- Radius 当前使用 `radius-t:` / `radius-r:` / `radius-b:` / `radius-l:`、`radius-xs:` / `radius-xe:` / `radius-ys:` / `radius-ye:` 和 `radius-ss:` / `radius-se:` / `radius-es:` / `radius-ee:`。
+- Spacing / sizing 已通过人工检查并锁定。修改 `p-s:` / `p-e:` / `p-u:` / `p-d:`、`m-s:` / `m-e:` / `m-u:` / `m-d:` 或 `x-size:` / `y-size:` 前,必须先获得明确批准。
+- Inset 当前使用 `inset-x:` / `inset-y:` 和 `inset-s:` / `inset-e:` / `inset-u:` / `inset-d:`。
+- Radius 当前使用 `radius-t:` / `radius-r:` / `radius-b:` / `radius-l:`、`radius-s:` / `radius-e:` / `radius-u:` / `radius-d:` 和 `radius-us:` / `radius-ue:` / `radius-ds:` / `radius-de:`。
 - Border line 仍是工作方案,可在后续 spec 中决定是否采用 `s` / `e` / `u` / `d` 作为 logical edge slot。
 
-这份词典的作用是给后续迁移和新家族提供一个集中参考:先区分 physical side、logical axis 和 logical edge,再由每个属性族决定是否采用以及是否迁移旧写法。历史实现中已经存在的 `xs` / `xe` / `ys` / `ye` 或 `ss` / `se` / `es` / `ee` 不会因为这份词典自动失效。
+这份词典的作用是给后续迁移和新家族提供一个集中参考:先区分 physical side、logical axis 和 logical edge,再由每个属性族决定是否采用以及是否迁移旧写法。Spacing、inset 和 radius 的旧 `xs` / `xe` / `ys` / `ye` 与旧 radius `ss` / `se` / `es` / `ee` 已由对应 spec 明确移除;其他历史实现不会因为这份词典自动失效。
 
 ## 设计守则
 

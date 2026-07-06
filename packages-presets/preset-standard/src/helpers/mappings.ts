@@ -37,17 +37,17 @@ export const physicalDirectionMap: Record<PhysicalDirectionKey, readonly Physica
   be: ["bottom"],
 };
 
-export const insetEdgeKeys = ["inset", "inset-x", "inset-y", "inset-xs", "inset-xe", "inset-ys", "inset-ye", "top", "right", "bottom", "left"] as const;
+export const insetEdgeKeys = ["inset", "inset-x", "inset-y", "inset-s", "inset-e", "inset-u", "inset-d", "top", "right", "bottom", "left"] as const;
 export type InsetEdgeKey = (typeof insetEdgeKeys)[number];
 
 export const insetEdgeMap: Record<InsetEdgeKey, string[]> = {
   inset: ["inset"],
   "inset-x": ["inset-inline"],
   "inset-y": ["inset-block"],
-  "inset-xs": ["inset-inline-start"],
-  "inset-xe": ["inset-inline-end"],
-  "inset-ys": ["inset-block-start"],
-  "inset-ye": ["inset-block-end"],
+  "inset-s": ["inset-inline-start"],
+  "inset-e": ["inset-inline-end"],
+  "inset-u": ["inset-block-start"],
+  "inset-d": ["inset-block-end"],
   top: ["top"],
   right: ["right"],
   bottom: ["bottom"],
@@ -58,10 +58,10 @@ export const physicalInsetEdgeMap: Record<InsetEdgeKey, string[]> = {
   inset: ["inset-top", "inset-right", "inset-bottom", "inset-left"],
   "inset-x": ["inset-left", "inset-right"],
   "inset-y": ["inset-top", "inset-bottom"],
-  "inset-xs": ["inset-left"],
-  "inset-xe": ["inset-right"],
-  "inset-ys": ["inset-top"],
-  "inset-ye": ["inset-bottom"],
+  "inset-s": ["inset-left"],
+  "inset-e": ["inset-right"],
+  "inset-u": ["inset-top"],
+  "inset-d": ["inset-bottom"],
   top: ["inset-top"],
   right: ["inset-right"],
   bottom: ["inset-bottom"],
@@ -107,7 +107,7 @@ export const cornerMap: Record<string, string[]> = {
   "be-ie": ["-end-end"],
 };
 
-export const radiusConflictKeys = ["", "t", "r", "b", "l", "tl", "tr", "br", "bl", "xs", "xe", "ys", "ye", "ss", "se", "es", "ee"] as const;
+export const radiusConflictKeys = ["", "t", "r", "b", "l", "tl", "tr", "br", "bl", "s", "e", "u", "d", "us", "ue", "ds", "de"] as const;
 
 const radiusConflictOrder = ["top-left", "top-right", "bottom-right", "bottom-left", "start-start", "start-end", "end-start", "end-end"];
 const radiusConflictMap: Record<string, string[]> = {
@@ -120,10 +120,10 @@ const radiusConflictMap: Record<string, string[]> = {
   tr: ["top-right"],
   br: ["bottom-right"],
   bl: ["bottom-left"],
-  xs: ["start-start", "end-start"],
-  xe: ["start-end", "end-end"],
-  ys: ["start-start", "start-end"],
-  ye: ["end-start", "end-end"],
+  s: ["start-start", "end-start"],
+  e: ["start-end", "end-end"],
+  u: ["start-start", "start-end"],
+  d: ["end-start", "end-end"],
   bs: ["start-start", "start-end"],
   be: ["end-start", "end-end"],
   is: ["start-start", "end-start"],
@@ -132,10 +132,10 @@ const radiusConflictMap: Record<string, string[]> = {
   "bs-ie": ["start-end"],
   "be-is": ["end-start"],
   "be-ie": ["end-end"],
-  ss: ["start-start"],
-  se: ["start-end"],
-  es: ["end-start"],
-  ee: ["end-end"],
+  us: ["start-start"],
+  ue: ["start-end"],
+  ds: ["end-start"],
+  de: ["end-end"],
 };
 
 export function radiusCornersForConflict(key: string): string[] {

@@ -17,9 +17,9 @@ describe("BorderRadiusDemo", () => {
     expect(html.includes(">Physical corners</h4>")).toEqual(true);
     expect(html.includes(">Logical corners</h4>")).toEqual(true);
     expect(html.includes(">Supported value forms</h4>")).toEqual(true);
-    expect(html.includes("radius-xs:4x")).toEqual(true);
-    expect(html.includes("radius-ss:4x")).toEqual(true);
-    expect(html.includes("radius-ys:[10px_28px/16px_32px]")).toEqual(true);
+    expect(html.includes("radius-s:4x")).toEqual(true);
+    expect(html.includes("radius-us:4x")).toEqual(true);
+    expect(html.includes("radius-u:[10px_28px/16px_32px]")).toEqual(true);
     expect(html.includes("rounded:")).toEqual(false);
   });
 
@@ -31,8 +31,8 @@ describe("BorderRadiusDemo", () => {
     expect(html.includes('data-family="global-keywords"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="radius"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="radius-t"')).toEqual(true);
-    expect(html.includes('data-reference-subgroup="radius-xs"')).toEqual(true);
-    expect(html.includes('data-reference-subgroup="radius-ss"')).toEqual(true);
+    expect(html.includes('data-reference-subgroup="radius-s"')).toEqual(true);
+    expect(html.includes('data-reference-subgroup="radius-us"')).toEqual(true);
     expect(html.includes(">border-radius</p>")).toEqual(true);
     expect(html.includes(">border-top-left-radius + border-top-right-radius</p>")).toEqual(true);
     expect(html.includes(">border-start-start-radius + border-end-start-radius</p>")).toEqual(true);
@@ -40,7 +40,7 @@ describe("BorderRadiusDemo", () => {
     expect(html.includes(">border-top-radius</p>")).toEqual(false);
     expect(html.includes(">border-inline-start-radius</p>")).toEqual(false);
     expect(html.includes(">radius-t</p>")).toEqual(false);
-    expect(html.includes(">radius-xs</p>")).toEqual(false);
-    expect(html.includes(">radius-ss</p>")).toEqual(false);
+    expect(html.includes(">radius-s</p>")).toEqual(false);
+    expect(html.includes(">radius-us</p>")).toEqual(false);
   });
 });

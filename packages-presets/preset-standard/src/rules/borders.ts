@@ -29,22 +29,22 @@ const radiusSideCornerPropertyMap = {
   r: ["border-top-right-radius", "border-bottom-right-radius"],
   b: ["border-bottom-right-radius", "border-bottom-left-radius"],
   l: ["border-top-left-radius", "border-bottom-left-radius"],
-  xs: ["border-start-start-radius", "border-end-start-radius"],
-  xe: ["border-start-end-radius", "border-end-end-radius"],
-  ys: ["border-start-start-radius", "border-start-end-radius"],
-  ye: ["border-end-start-radius", "border-end-end-radius"],
+  s: ["border-start-start-radius", "border-end-start-radius"],
+  e: ["border-start-end-radius", "border-end-end-radius"],
+  u: ["border-start-start-radius", "border-start-end-radius"],
+  d: ["border-end-start-radius", "border-end-end-radius"],
 } as const;
 const radiusCornerPropertyMap = {
   tl: "border-top-left-radius",
   tr: "border-top-right-radius",
   br: "border-bottom-right-radius",
   bl: "border-bottom-left-radius",
-  ss: "border-start-start-radius",
-  se: "border-start-end-radius",
-  es: "border-end-start-radius",
-  ee: "border-end-end-radius",
+  us: "border-start-start-radius",
+  ue: "border-start-end-radius",
+  ds: "border-end-start-radius",
+  de: "border-end-end-radius",
 } as const;
-const radiusSuffixPattern = "(?:t|r|b|l|tl|tr|br|bl|xs|xe|ys|ye|ss|se|es|ee)";
+const radiusSuffixPattern = "(?:t|r|b|l|tl|tr|br|bl|s|e|u|d|us|ue|ds|de)";
 const superellipsePattern = /^superellipse\((?:-?(?:\d+(?:\.\d+)?|\.\d+)|-?infinity)\)$/;
 
 // Width side: width + the default-style var on each segment of `dir` (so width-only is visible).
@@ -309,7 +309,7 @@ export const borders: Rule<Theme>[] = [
       const property = radiusCornerPropertyMap[suffix as keyof typeof radiusCornerPropertyMap];
       return property == null ? undefined : { [property]: v };
     }) as never,
-    { autocomplete: ["radius:$radius", "radius:full", "radius:none", "radius-(t|r|b|l|tl|tr|br|bl|xs|xe|ys|ye|ss|se|es|ee):$radius"] },
+    { autocomplete: ["radius:$radius", "radius:full", "radius:none", "radius-(t|r|b|l|tl|tr|br|bl|s|e|u|d|us|ue|ds|de):$radius"] },
   ],
 
   // ── border-image (source / slice / width / outset / repeat + shorthand) ──────

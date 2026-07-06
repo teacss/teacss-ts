@@ -106,12 +106,12 @@ const physicalPaddingGroups = [
   { title: "p-l", prefix: "p-l", property: "padding-left" },
 ] as const;
 const logicalInlinePaddingGroups = [
-  { title: "p-xs", prefix: "p-xs", property: "padding-inline-start" },
-  { title: "p-xe", prefix: "p-xe", property: "padding-inline-end" },
+  { title: "p-s", prefix: "p-s", property: "padding-inline-start" },
+  { title: "p-e", prefix: "p-e", property: "padding-inline-end" },
 ] as const;
 const logicalBlockPaddingGroups = [
-  { title: "p-ys", prefix: "p-ys", property: "padding-block-start" },
-  { title: "p-ye", prefix: "p-ye", property: "padding-block-end" },
+  { title: "p-u", prefix: "p-u", property: "padding-block-start" },
+  { title: "p-d", prefix: "p-d", property: "padding-block-end" },
 ] as const;
 const physicalMarginGroups = [
   { title: "m-t", prefix: "m-t", property: "margin-top" },
@@ -120,12 +120,12 @@ const physicalMarginGroups = [
   { title: "m-l", prefix: "m-l", property: "margin-left" },
 ] as const;
 const logicalInlineMarginGroups = [
-  { title: "m-xs", prefix: "m-xs", property: "margin-inline-start" },
-  { title: "m-xe", prefix: "m-xe", property: "margin-inline-end" },
+  { title: "m-s", prefix: "m-s", property: "margin-inline-start" },
+  { title: "m-e", prefix: "m-e", property: "margin-inline-end" },
 ] as const;
 const logicalBlockMarginGroups = [
-  { title: "m-ys", prefix: "m-ys", property: "margin-block-start" },
-  { title: "m-ye", prefix: "m-ye", property: "margin-block-end" },
+  { title: "m-u", prefix: "m-u", property: "margin-block-start" },
+  { title: "m-d", prefix: "m-d", property: "margin-block-end" },
 ] as const;
 const allSidesPaddingRows = [
   { className: "p:1x", css: "padding:var(--spacing-1x);" },
@@ -417,25 +417,25 @@ function PaddingExamplesSection() {
         ...groups,
         spacingExample(
           "Logical inline edges",
-          "p-xs:* and p-xe:* follow inline start/end, so the same class responds to the element direction instead of hard-coding left or right.",
+          "p-s:* and p-e:* follow inline start/end, so the same class responds to the element direction instead of hard-coding left or right.",
           <>
             <PaddingScenario label="dir=ltr">
               <div dir="ltr" style={previewRow}>
-                <div className="p-xs:8x" style={paddingTarget}>
-                  <span style={paddingContent}>p-xs:8x</span>
+                <div className="p-s:8x" style={paddingTarget}>
+                  <span style={paddingContent}>p-s:8x</span>
                 </div>
-                <div className="p-xe:8x" style={paddingTarget}>
-                  <span style={paddingContent}>p-xe:8x</span>
+                <div className="p-e:8x" style={paddingTarget}>
+                  <span style={paddingContent}>p-e:8x</span>
                 </div>
               </div>
             </PaddingScenario>
             <PaddingScenario label="dir=rtl">
               <div dir="rtl" style={previewRow}>
-                <div className="p-xs:8x" style={paddingTarget}>
-                  <span style={paddingContent}>p-xs:8x</span>
+                <div className="p-s:8x" style={paddingTarget}>
+                  <span style={paddingContent}>p-s:8x</span>
                 </div>
-                <div className="p-xe:8x" style={paddingTarget}>
-                  <span style={paddingContent}>p-xe:8x</span>
+                <div className="p-e:8x" style={paddingTarget}>
+                  <span style={paddingContent}>p-e:8x</span>
                 </div>
               </div>
             </PaddingScenario>
@@ -443,25 +443,25 @@ function PaddingExamplesSection() {
         ),
         spacingExample(
           "Logical block edges",
-          "p-ys:* and p-ye:* follow block start/end. They become especially useful when writing-mode changes.",
+          "p-u:* and p-d:* follow block start/end. They become especially useful when writing-mode changes.",
           <>
             <PaddingScenario label="writing-mode=horizontal-tb">
               <div style={previewRow}>
-                <div className="p-ys:8x" style={paddingTarget}>
-                  <span style={paddingContent}>p-ys:8x</span>
+                <div className="p-u:8x" style={paddingTarget}>
+                  <span style={paddingContent}>p-u:8x</span>
                 </div>
-                <div className="p-ye:8x" style={paddingTarget}>
-                  <span style={paddingContent}>p-ye:8x</span>
+                <div className="p-d:8x" style={paddingTarget}>
+                  <span style={paddingContent}>p-d:8x</span>
                 </div>
               </div>
             </PaddingScenario>
             <PaddingScenario label="writing-mode=vertical-rl">
               <div style={previewRow}>
-                <div className="p-ys:8x" style={verticalPaddingTarget}>
-                  <span style={paddingContent}>p-ys:8x</span>
+                <div className="p-u:8x" style={verticalPaddingTarget}>
+                  <span style={paddingContent}>p-u:8x</span>
                 </div>
-                <div className="p-ye:8x" style={verticalPaddingTarget}>
-                  <span style={paddingContent}>p-ye:8x</span>
+                <div className="p-d:8x" style={verticalPaddingTarget}>
+                  <span style={paddingContent}>p-d:8x</span>
                 </div>
               </div>
             </PaddingScenario>
@@ -550,25 +550,25 @@ function MarginExamplesSection() {
         ),
         spacingExample(
           "Logical inline edges",
-          "m-xs:* and m-xe:* follow inline start/end, so the same class responds to text direction instead of hard-coding left or right.",
+          "m-s:* and m-e:* follow inline start/end, so the same class responds to text direction instead of hard-coding left or right.",
           <>
             <MarginScenario label="dir=ltr">
               <div dir="ltr" style={previewRow}>
-                <div className="m-xs:6x" style={marginSampleTarget}>
-                  m-xs:6x
+                <div className="m-s:6x" style={marginSampleTarget}>
+                  m-s:6x
                 </div>
-                <div className="m-xe:6x" style={marginSampleTarget}>
-                  m-xe:6x
+                <div className="m-e:6x" style={marginSampleTarget}>
+                  m-e:6x
                 </div>
               </div>
             </MarginScenario>
             <MarginScenario label="dir=rtl">
               <div dir="rtl" style={previewRow}>
-                <div className="m-xs:6x" style={marginSampleTarget}>
-                  m-xs:6x
+                <div className="m-s:6x" style={marginSampleTarget}>
+                  m-s:6x
                 </div>
-                <div className="m-xe:6x" style={marginSampleTarget}>
-                  m-xe:6x
+                <div className="m-e:6x" style={marginSampleTarget}>
+                  m-e:6x
                 </div>
               </div>
             </MarginScenario>
@@ -576,25 +576,25 @@ function MarginExamplesSection() {
         ),
         spacingExample(
           "Logical block edges",
-          "m-ys:* and m-ye:* follow block start/end. They become useful when writing-mode changes.",
+          "m-u:* and m-d:* follow block start/end. They become useful when writing-mode changes.",
           <>
             <MarginScenario label="writing-mode=horizontal-tb">
               <div style={previewRow}>
-                <div className="m-ys:6x" style={marginSampleTarget}>
-                  m-ys:6x
+                <div className="m-u:6x" style={marginSampleTarget}>
+                  m-u:6x
                 </div>
-                <div className="m-ye:6x" style={marginSampleTarget}>
-                  m-ye:6x
+                <div className="m-d:6x" style={marginSampleTarget}>
+                  m-d:6x
                 </div>
               </div>
             </MarginScenario>
             <MarginScenario label="writing-mode=vertical-rl">
               <div style={previewRow}>
-                <div className="m-ys:6x" style={{ ...marginSampleTarget, writingMode: "vertical-rl" }}>
-                  m-ys:6x
+                <div className="m-u:6x" style={{ ...marginSampleTarget, writingMode: "vertical-rl" }}>
+                  m-u:6x
                 </div>
-                <div className="m-ye:6x" style={{ ...marginSampleTarget, writingMode: "vertical-rl" }}>
-                  m-ye:6x
+                <div className="m-d:6x" style={{ ...marginSampleTarget, writingMode: "vertical-rl" }}>
+                  m-d:6x
                 </div>
               </div>
             </MarginScenario>
@@ -842,7 +842,7 @@ export function PaddingDemo() {
   return (
     <DemoCanvasWithReference
       title="padding"
-      intro="Padding is the space inside an element, between its content and border. Use `p:*` for all sides, `p-x:*` / `p-y:*` for logical axes, `p-xs:*` / `p-xe:*` / `p-ys:*` / `p-ye:*` for logical edges, and `p-t:*` / `p-r:*` / `p-b:*` / `p-l:*` for physical edges. CSS padding cannot be negative; use margin for outside spacing."
+      intro="Padding is the space inside an element, between its content and border. Use `p:*` for all sides, `p-x:*` / `p-y:*` for logical axes, `p-s:*` / `p-e:*` / `p-u:*` / `p-d:*` for logical edges, and `p-t:*` / `p-r:*` / `p-b:*` / `p-l:*` for physical edges. CSS padding cannot be negative; use margin for outside spacing."
       examplesNote="Each example focuses on one padding authoring form: all sides, logical axis shorthands, physical edges, logical edges, and supported value forms."
       reference={<PaddingTokenReference />}
       referenceNote={paddingReferenceNote}
@@ -856,7 +856,7 @@ export function MarginDemo() {
   return (
     <DemoCanvasWithReference
       title="margin"
-      intro="Margin creates outside space around an element. Use `m:*` for all sides, `m-x:*` / `m-y:*` for logical axes, `m-xs:*` / `m-xe:*` / `m-ys:*` / `m-ye:*` for logical edges, and `m-t:*` / `m-r:*` / `m-b:*` / `m-l:*` for physical edges. Margin also supports `auto` and negative values on the value side."
+      intro="Margin creates outside space around an element. Use `m:*` for all sides, `m-x:*` / `m-y:*` for logical axes, `m-s:*` / `m-e:*` / `m-u:*` / `m-d:*` for logical edges, and `m-t:*` / `m-r:*` / `m-b:*` / `m-l:*` for physical edges. Margin also supports `auto` and negative values on the value side."
       examplesNote="Each example focuses on one margin authoring form: all sides, logical axis shorthands, physical edges, logical edges, and supported value forms."
       reference={<MarginTokenReference />}
       referenceNote={marginReferenceNote}

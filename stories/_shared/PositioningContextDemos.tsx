@@ -1072,14 +1072,14 @@ const insetExampleGroups: readonly StandardGeneratedExampleGroup[] = [
   },
   {
     title: "Logical inline edges",
-    note: "inset-xs:* and inset-xe:* write logical inline offsets, so the physical side follows writing direction.",
+    note: "inset-s:* and inset-e:* write logical inline offsets, so the physical side follows writing direction.",
     samples: [
       {
         key: "inset-logical-edges",
         node: (
           <div style={insetSamples}>
-            <InsetBoxSample className="inset-xs:2x" label="inset-xs:2x" style={{ top: 34, minWidth: 168 }} />
-            <InsetBoxSample className="inset-xe:2x" label="inset-xe:2x" style={{ top: 34, minWidth: 160 }} />
+            <InsetBoxSample className="inset-s:2x" label="inset-s:2x" style={{ top: 34, minWidth: 168 }} />
+            <InsetBoxSample className="inset-e:2x" label="inset-e:2x" style={{ top: 34, minWidth: 160 }} />
           </div>
         ),
       },
@@ -1087,14 +1087,14 @@ const insetExampleGroups: readonly StandardGeneratedExampleGroup[] = [
   },
   {
     title: "Logical block edges",
-    note: "inset-ys:* and inset-ye:* target one logical block side.",
+    note: "inset-u:* and inset-d:* target one logical block side.",
     samples: [
       {
         key: "inset-logical-block-edges",
         node: (
           <div style={insetSamples}>
-            <InsetBoxSample className="inset-ys:2x" label="inset-ys:2x" style={{ left: 20, minWidth: 164 }} />
-            <InsetBoxSample className="inset-ye:2x" label="inset-ye:2x" style={{ left: 20, minWidth: 156 }} />
+            <InsetBoxSample className="inset-u:2x" label="inset-u:2x" style={{ left: 20, minWidth: 164 }} />
+            <InsetBoxSample className="inset-d:2x" label="inset-d:2x" style={{ left: 20, minWidth: 156 }} />
           </div>
         ),
       },

@@ -181,19 +181,19 @@ describe("border-radius (radius family)", () => {
   assertRule("radius-r:[10px_28px]", ".radius-r\\:\\[10px_28px\\]{border-top-right-radius:10px;border-bottom-right-radius:28px;}");
   assertRule("radius-b:inherit", ".radius-b\\:inherit{border-bottom-right-radius:inherit;border-bottom-left-radius:inherit;}");
   assertRule("radius-l:$edge-radius", ".radius-l\\:\\$edge-radius{border-top-left-radius:var(--edge-radius);border-bottom-left-radius:var(--edge-radius);}");
-  assertRule("radius-xs:2x", ".radius-xs\\:2x{border-start-start-radius:var(--radius-2x);border-end-start-radius:var(--radius-2x);}");
-  assertRule("radius-xe:$edge-radius", ".radius-xe\\:\\$edge-radius{border-start-end-radius:var(--edge-radius);border-end-end-radius:var(--edge-radius);}");
-  assertRule("radius-ys:[10px_20px/30px_40px]", ".radius-ys\\:\\[10px_20px\\/30px_40px\\]{border-start-start-radius:10px 30px;border-start-end-radius:20px 40px;}");
-  assertRule("radius-ye:2x", ".radius-ye\\:2x{border-end-start-radius:var(--radius-2x);border-end-end-radius:var(--radius-2x);}");
+  assertRule("radius-s:2x", ".radius-s\\:2x{border-start-start-radius:var(--radius-2x);border-end-start-radius:var(--radius-2x);}");
+  assertRule("radius-e:$edge-radius", ".radius-e\\:\\$edge-radius{border-start-end-radius:var(--edge-radius);border-end-end-radius:var(--edge-radius);}");
+  assertRule("radius-u:[10px_20px/30px_40px]", ".radius-u\\:\\[10px_20px\\/30px_40px\\]{border-start-start-radius:10px 30px;border-start-end-radius:20px 40px;}");
+  assertRule("radius-d:2x", ".radius-d\\:2x{border-end-start-radius:var(--radius-2x);border-end-end-radius:var(--radius-2x);}");
 
   assertRule("radius-tl:1x", ".radius-tl\\:1x{border-top-left-radius:var(--radius-1x);}");
   assertRule("radius-tr:1x", ".radius-tr\\:1x{border-top-right-radius:var(--radius-1x);}");
   assertRule("radius-br:1x", ".radius-br\\:1x{border-bottom-right-radius:var(--radius-1x);}");
   assertRule("radius-bl:1x", ".radius-bl\\:1x{border-bottom-left-radius:var(--radius-1x);}");
-  assertRule("radius-ss:2x", ".radius-ss\\:2x{border-start-start-radius:var(--radius-2x);}");
-  assertRule("radius-se:2x", ".radius-se\\:2x{border-start-end-radius:var(--radius-2x);}");
-  assertRule("radius-es:2x", ".radius-es\\:2x{border-end-start-radius:var(--radius-2x);}");
-  assertRule("radius-ee:2x", ".radius-ee\\:2x{border-end-end-radius:var(--radius-2x);}");
+  assertRule("radius-us:2x", ".radius-us\\:2x{border-start-start-radius:var(--radius-2x);}");
+  assertRule("radius-ue:2x", ".radius-ue\\:2x{border-start-end-radius:var(--radius-2x);}");
+  assertRule("radius-ds:2x", ".radius-ds\\:2x{border-end-start-radius:var(--radius-2x);}");
+  assertRule("radius-de:2x", ".radius-de\\:2x{border-end-end-radius:var(--radius-2x);}");
 
   assertRule("rounded", "");
   assertRule("rounded:3x", "");
@@ -203,6 +203,14 @@ describe("border-radius (radius family)", () => {
   assertRule("rounded-y:2x", "");
   assertRule("border-top-radius:2x", "");
   assertRule("border-block-start-radius:[10px_20px]", "");
+  assertRule("radius-xs:2x", "");
+  assertRule("radius-xe:2x", "");
+  assertRule("radius-ys:2x", "");
+  assertRule("radius-ye:2x", "");
+  assertRule("radius-ss:2x", "");
+  assertRule("radius-se:2x", "");
+  assertRule("radius-es:2x", "");
+  assertRule("radius-ee:2x", "");
   assertRule("radius-x:2x", "");
   assertRule("radius-y:2x", "");
   assertRule("radius-x-start:2x", "");
@@ -221,13 +229,13 @@ describe("border-radius (radius family)", () => {
 
   assertMerge(["radius:2x", "radius-t:4x"], "radius:2x radius-t:4x");
   assertMerge(["radius-t:4x", "radius:2x"], "radius:2x");
-  assertMerge(["radius:2x", "radius-ss:4x"], "radius:2x radius-ss:4x");
-  assertMerge(["radius-ss:4x", "radius:2x"], "radius:2x");
+  assertMerge(["radius:2x", "radius-us:4x"], "radius:2x radius-us:4x");
+  assertMerge(["radius-us:4x", "radius:2x"], "radius:2x");
   assertMerge(["radius-t:2x", "radius-tl:4x"], "radius-t:2x radius-tl:4x");
   assertMerge(["radius-tl:4x", "radius-t:2x"], "radius-t:2x");
-  assertMerge(["radius-ys:2x", "radius-ss:4x"], "radius-ys:2x radius-ss:4x");
-  assertMerge(["radius-ss:4x", "radius-ys:2x"], "radius-ys:2x");
-  assertMerge(["radius-tl:2x", "radius-ss:4x"], "radius-tl:2x radius-ss:4x");
+  assertMerge(["radius-u:2x", "radius-us:4x"], "radius-u:2x radius-us:4x");
+  assertMerge(["radius-us:4x", "radius-u:2x"], "radius-u:2x");
+  assertMerge(["radius-tl:2x", "radius-us:4x"], "radius-tl:2x radius-us:4x");
   assertMerge(["radius:2x", "radius:4x"], "radius:4x");
   assertMerge(["radius:2x!", "radius-t:4x"], "radius:2x!");
   assertMerge(["radius-t:4x", "radius:2x!"], "radius:2x!");

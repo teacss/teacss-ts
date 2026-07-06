@@ -150,18 +150,18 @@ const radiusCssProperties: Record<string, string> = {
   "radius-r": "border-top-right-radius + border-bottom-right-radius",
   "radius-b": "border-bottom-right-radius + border-bottom-left-radius",
   "radius-l": "border-top-left-radius + border-bottom-left-radius",
-  "radius-xs": "border-start-start-radius + border-end-start-radius",
-  "radius-xe": "border-start-end-radius + border-end-end-radius",
-  "radius-ys": "border-start-start-radius + border-start-end-radius",
-  "radius-ye": "border-end-start-radius + border-end-end-radius",
+  "radius-s": "border-start-start-radius + border-end-start-radius",
+  "radius-e": "border-start-end-radius + border-end-end-radius",
+  "radius-u": "border-start-start-radius + border-start-end-radius",
+  "radius-d": "border-end-start-radius + border-end-end-radius",
   "radius-tl": "border-top-left-radius",
   "radius-tr": "border-top-right-radius",
   "radius-br": "border-bottom-right-radius",
   "radius-bl": "border-bottom-left-radius",
-  "radius-ss": "border-start-start-radius",
-  "radius-se": "border-start-end-radius",
-  "radius-es": "border-end-start-radius",
-  "radius-ee": "border-end-end-radius",
+  "radius-us": "border-start-start-radius",
+  "radius-ue": "border-start-end-radius",
+  "radius-ds": "border-end-start-radius",
+  "radius-de": "border-end-end-radius",
 };
 const radiusPrefixes = Object.keys(radiusCssProperties);
 const radiusGuidanceRows = rowsForGeneratedGuidance(bordersTable, "border-radius", (value, className) => borderGuidance("border-radius", value, className));
@@ -187,24 +187,24 @@ function radiusTarget(className: string) {
   if (key === "r") return "the right corner pair";
   if (key === "b") return "the bottom corner pair";
   if (key === "l") return "the left corner pair";
-  if (key === "xs") return "the inline-start logical corner pair";
-  if (key === "xe") return "the inline-end logical corner pair";
-  if (key === "ys") return "the block-start logical corner pair";
-  if (key === "ye") return "the block-end logical corner pair";
+  if (key === "s") return "the inline-start logical corner pair";
+  if (key === "e") return "the inline-end logical corner pair";
+  if (key === "u") return "the block-start logical corner pair";
+  if (key === "d") return "the block-end logical corner pair";
   if (key === "tl") return "the top-left corner";
   if (key === "tr") return "the top-right corner";
   if (key === "bl") return "the bottom-left corner";
   if (key === "br") return "the bottom-right corner";
-  if (key === "ss") return "the start-start logical corner";
-  if (key === "se") return "the start-end logical corner";
-  if (key === "es") return "the end-start logical corner";
-  if (key === "ee") return "the end-end logical corner";
+  if (key === "us") return "the start-start logical corner";
+  if (key === "ue") return "the start-end logical corner";
+  if (key === "ds") return "the end-start logical corner";
+  if (key === "de") return "the end-end logical corner";
   return `the ${key.replaceAll("-", " ")} logical corner`;
 }
 
 function isRadiusSideShorthand(className: string) {
   const token = className.slice(0, className.indexOf(":"));
-  return /^radius-(?:t|r|b|l|xs|xe|ys|ye)$/.test(token);
+  return /^radius-(?:t|r|b|l|s|e|u|d)$/.test(token);
 }
 
 function isRadiusThemeRow(row: GeneratedGuidanceRow) {
@@ -274,8 +274,8 @@ const borderRadiusExampleGroups: readonly CoreExampleGroup<BorderSample>[] = [
   },
   {
     title: "Logical side shorthands",
-    note: "radius-xs:, radius-xe:, radius-ys:, and radius-ye: expand to the two logical corner longhands on that inline or block side.",
-    samples: [radiusSample("radius-xs:4x", "inline start"), radiusSample("radius-xe:4x", "inline end"), radiusSample("radius-ys:4x", "block start"), radiusSample("radius-ye:4x", "block end")],
+    note: "radius-s:, radius-e:, radius-u:, and radius-d: expand to the two logical corner longhands on that inline or block side.",
+    samples: [radiusSample("radius-s:4x", "inline start"), radiusSample("radius-e:4x", "inline end"), radiusSample("radius-u:4x", "block start"), radiusSample("radius-d:4x", "block end")],
   },
   {
     title: "Physical corners",
@@ -284,13 +284,13 @@ const borderRadiusExampleGroups: readonly CoreExampleGroup<BorderSample>[] = [
   },
   {
     title: "Logical corners",
-    note: "Logical corner tokens use start/end pairs: ss, se, es, and ee. They track direction and writing mode instead of physical top/left names.",
-    samples: [radiusSample("radius-ss:4x", "start start"), radiusSample("radius-se:4x", "start end"), radiusSample("radius-es:4x", "end start"), radiusSample("radius-ee:4x", "end end")],
+    note: "Logical corner tokens use block edge plus inline edge: us, ue, ds, and de. They track direction and writing mode instead of physical top/left names.",
+    samples: [radiusSample("radius-us:4x", "start start"), radiusSample("radius-ue:4x", "start end"), radiusSample("radius-ds:4x", "end start"), radiusSample("radius-de:4x", "end end")],
   },
   {
     title: "Supported value forms",
     note: "Radius accepts bracketed values, slash syntax for elliptical radii, CSS variables, and global cascade keywords. Side shorthands split paired values across their two corners.",
-    samples: [radiusSample("radius:[10px_20px]", "two values"), radiusSample("radius-t:[10px_28px]", "side pair"), radiusSample("radius-ys:[10px_28px/16px_32px]", "slash"), radiusSample("radius:$edgeRadius", "variable")],
+    samples: [radiusSample("radius:[10px_20px]", "two values"), radiusSample("radius-t:[10px_28px]", "side pair"), radiusSample("radius-u:[10px_28px/16px_32px]", "slash"), radiusSample("radius:$edgeRadius", "variable")],
   },
 ];
 

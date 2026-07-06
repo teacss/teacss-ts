@@ -59,12 +59,12 @@
 
 | Tailwind | TeaCSS |
 | --- | --- |
-| `p-4` `px-4` `py-2` `pt-1` `ps-3` `pe-3` | `p:4` `p-x:4` `p-y:2` `p-t:1` `p-xs:3` `p-xe:3` |
-| `m-4` `mx-auto` `-mt-2` `ms-4` | `m:4` `m-x:auto` `m-t:-2` `m-xs:4` |
+| `p-4` `px-4` `py-2` `pt-1` `ps-3` `pe-3` | `p:4` `p-x:4` `p-y:2` `p-t:1` `p-s:3` `p-e:3` |
+| `m-4` `mx-auto` `-mt-2` `ms-4` | `m:4` `m-x:auto` `m-t:-2` `m-s:4` |
 | `space-x-4` / `space-y-2` / `-space-x-2` | `space-x:4` / `space-y:2` / `space-x:-2`(rule 输出 `& > * + *`) |
-| `inset-4` `inset-inline-4` `inset-block-2` `start-3` `end-3` | `inset:4` `inset-x:4` `inset-y:2` `inset-xs:3` `inset-xe:3` |
+| `inset-4` `inset-inline-4` `inset-block-2` `start-3` `end-3` | `inset:4` `inset-x:4` `inset-y:2` `inset-s:3` `inset-e:3` |
 
-TeaCSS 的 `x` / `y` 表示 logical inline / block axis:`p-x:` / `p-y:`、`m-x:` / `m-y:`、`space-x:` / `space-y:` 都是 logical axis。逻辑 edge 使用 `xs` / `xe` / `ys` / `ye`,例如 `p-xs:`、`m-xe:`、`inset-ys:`。物理方向只使用 `t/r/b/l` 或完整物理属性名;如果要保留 Tailwind `inset-x-*` / `inset-y-*` 的物理 pair 语义,迁移时写 `left:* right:*` 或 `top:* bottom:*`。
+TeaCSS 的 `x` / `y` 表示 logical inline / block axis:`p-x:` / `p-y:`、`m-x:` / `m-y:`、`space-x:` / `space-y:` 都是 logical axis。逻辑 edge 使用 `s` / `e` / `u` / `d`:inline-start、inline-end、block-start、block-end,例如 `p-s:`、`m-e:`、`inset-u:`。物理方向只使用 `t/r/b/l` 或完整物理属性名;如果要保留 Tailwind `inset-x-*` / `inset-y-*` 的物理 pair 语义,迁移时写 `left:* right:*` 或 `top:* bottom:*`。
 
 TeaCSS spacing 的 family + edge token 一律带 hyphen:`p-t:`、`p-r:`、`m-b:`、`m-l:`。不要把 Tailwind 的 `pt-*` / `mt-*` 迁成旧 TeaCSS compact 形态 `pt:` / `mt:`。
 

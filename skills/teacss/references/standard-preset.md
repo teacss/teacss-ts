@@ -26,7 +26,7 @@ context-dependent guessing.
 | Family | Examples |
 | --- | --- |
 | variable | `$gap:1rem`, `$brand:#0f766e`, `$x:$y|1rem` |
-| spacing | `p:4`, `p-x:4`, `p-xs:1x`, `m:auto`, `m:-4`, `m-xs:1x`, `space-x:4`, `inset-x:4`, `inset-xs:1x`, `top:4` |
+| spacing | `p:4`, `p-x:4`, `p-s:1x`, `m:auto`, `m:-4`, `m-s:1x`, `space-x:4`, `inset-x:4`, `inset-s:1x`, `top:4` |
 | sizing | `w:4`, `w:1/2`, `h:screen`, `x-size:full`, `min-y-size:4` |
 | layouts | `display:flex`, `hidden`, `box-sizing:border`, `float:left`, `z-index:10`, `anchor-name:--menu` |
 | flexbox/grids/gutters | `flex-direction:row`, `flex:1`, `gap:4`, `column-gap:2`, `row-gap:4`, `grid-columns:3`, `grid-area:[a]` |
@@ -58,10 +58,10 @@ text-color:$ink|black
 Spacing and many size rules consume the spacing scale:
 
 ```txt
-p:4 p-x:4 p-y:2 p-t:1 p-b:1 p-xs:2 p-ye:2
-m:4 m-x:auto m-t:-2 m-xs:4
+p:4 p-x:4 p-y:2 p-t:1 p-b:1 p-s:2 p-d:2
+m:4 m-x:auto m-t:-2 m-s:4
 space-x:4 space-y:2 space-x:reverse
-inset:4 inset-x:4 inset-y:2 inset-xs:1x top:4
+inset:4 inset-x:4 inset-y:2 inset-s:1x top:4
 w:4 w:1/2 w:full h:screen x-size:full
 ```
 
@@ -71,8 +71,9 @@ doubt, prefer the explicit examples documented for that utility family.
 
 `x` / `y` mean logical inline / block across this surface. `p-x:` / `p-y:`
 and `m-x:` / `m-y:` write logical pair properties. Logical edges use `s` /
-`e` for start / end: `p-xs:`, `p-xe:`, `p-ys:`, `p-ye:`, `m-xs:`, `m-xe:`,
-`m-ys:`, `m-ye:`. Physical sides use family + hyphen + edge, with `t` / `r` /
+`e` / `u` / `d` for inline-start / inline-end / block-start / block-end:
+`p-s:`, `p-e:`, `p-u:`, `p-d:`, `m-s:`, `m-e:`,
+`m-u:`, `m-d:`. Physical sides use family + hyphen + edge, with `t` / `r` /
 `b` / `l` for top / right / bottom / left: `p-t:`, `p-r:`, `m-b:`, `m-l:`.
 Compact physical edge aliases such as `pt:` or `mt:` are not part of the
 standard preset.
@@ -81,8 +82,8 @@ standard preset.
 block axes. Use `space-x:reverse` or `space-y:reverse` for reversed child flow.
 
 Inside the inset spacing family, logical tokens use the same axis contract:
-`inset-x:`, `inset-y:`, `inset-xs:`, `inset-xe:`, `inset-ys:`, and
-`inset-ye:`. Physical pairs should be written explicitly, such as
+`inset-x:`, `inset-y:`, `inset-s:`, `inset-e:`, `inset-u:`, and
+`inset-d:`. Physical pairs should be written explicitly, such as
 `left:4 right:4`.
 
 ## Bare Keywords
