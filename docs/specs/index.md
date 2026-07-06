@@ -18,3 +18,4 @@ The current v0 language and status overview lives in [`docs/proposals/v00-teacss
 - [v00.01 Spacing and sizing axis aliases](v00.01-spacing-sizing-axis-aliases.md) - Accepted / P1: locks the spacing and sizing vocabulary changes from the family-local `x/y` decision.
 - [v00.02 Standard Story learning gallery](v00.02-standard-story-learning-gallery.md) - In Progress / P1: tracks the full Standard Storybook rewrite toward padding/background-color quality.
 - [v00.03 Inset spacing axis migration](v00.03-inset-spacing-axis-migration.md) - Implemented / P1: moves inset offsets into the spacing family and renames logical inset axes to the spacing `x/y` model.
+- [v00.04 Storybook TeaCSS style system](v00.04-storybook-teacss-style-system.md) - Draft / P1: plans the migration of Storybook's own docs chrome and demo scaffolding from static inline styles to `preset-standard` TeaCSS utilities.
