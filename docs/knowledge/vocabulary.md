@@ -165,30 +165,30 @@ Group order:
 
 | 名称 | 结果 |
 |---|---|
-| `x-size:auto` | `inline-size:auto;` |
-| `x-size:full` | `inline-size:100%;` |
-| `x-size:1c` | `inline-size:var(--container-1c);` |
-| `min-x-size:auto` | `min-inline-size:auto;` |
-| `min-x-size:full` | `min-inline-size:100%;` |
-| `min-x-size:1c` | `min-inline-size:var(--container-1c);` |
-| `max-x-size:auto` | `max-inline-size:auto;` |
-| `max-x-size:full` | `max-inline-size:100%;` |
-| `max-x-size:none` | `max-inline-size:none;` |
+| `inline-size:auto` | `inline-size:auto;` |
+| `inline-size:full` | `inline-size:100%;` |
+| `inline-size:1c` | `inline-size:var(--container-1c);` |
+| `min-inline-size:auto` | `min-inline-size:auto;` |
+| `min-inline-size:full` | `min-inline-size:100%;` |
+| `min-inline-size:1c` | `min-inline-size:var(--container-1c);` |
+| `max-inline-size:auto` | `max-inline-size:auto;` |
+| `max-inline-size:full` | `max-inline-size:100%;` |
+| `max-inline-size:none` | `max-inline-size:none;` |
 | … | Storybook 展示剩余 85 条生成示例 |
 
 ### block-size
 
 | 名称 | 结果 |
 |---|---|
-| `y-size:auto` | `block-size:auto;` |
-| `y-size:full` | `block-size:100%;` |
-| `y-size:1c` | `block-size:var(--container-1c);` |
-| `min-y-size:auto` | `min-block-size:auto;` |
-| `min-y-size:full` | `min-block-size:100%;` |
-| `min-y-size:1c` | `min-block-size:var(--container-1c);` |
-| `max-y-size:auto` | `max-block-size:auto;` |
-| `max-y-size:full` | `max-block-size:100%;` |
-| `max-y-size:none` | `max-block-size:none;` |
+| `block-size:auto` | `block-size:auto;` |
+| `block-size:full` | `block-size:100%;` |
+| `block-size:1c` | `block-size:var(--container-1c);` |
+| `min-block-size:auto` | `min-block-size:auto;` |
+| `min-block-size:full` | `min-block-size:100%;` |
+| `min-block-size:1c` | `min-block-size:var(--container-1c);` |
+| `max-block-size:auto` | `max-block-size:auto;` |
+| `max-block-size:full` | `max-block-size:100%;` |
+| `max-block-size:none` | `max-block-size:none;` |
 | … | Storybook 展示剩余 85 条生成示例 |
 
 ### min-intrinsic-sizing

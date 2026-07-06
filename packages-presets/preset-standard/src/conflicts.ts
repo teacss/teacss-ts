@@ -134,8 +134,8 @@ function size(prefix: "" | "min-" | "max-", atomPrefix: "" | "min-" | "max-"): O
   return {
     [`${prefix}w`]: [`${atomPrefix}width`],
     [`${prefix}h`]: [`${atomPrefix}height`],
-    [`${prefix}x-size`]: [`${atomPrefix}width`],
-    [`${prefix}y-size`]: [`${atomPrefix}height`],
+    [`${prefix}inline-size`]: [`${atomPrefix}width`],
+    [`${prefix}block-size`]: [`${atomPrefix}height`],
   };
 }
 

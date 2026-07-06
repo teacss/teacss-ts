@@ -6,7 +6,7 @@ import type { Theme } from "../types";
 /**
  * Sizing utilities: `w:` `h:` plus the
  * `min-w:` / `max-w:` / `min-h:` / `max-h:` clamps plus logical
- * `x-size:` / `y-size:` aliases.
+ * `inline-size:` / `block-size:` properties.
  *
  * Value resolution:
  * 1. container key `1c`–`9c` → `var(--container-Nc)`
@@ -70,16 +70,15 @@ export const sizing: Rule<Theme>[] = [
     },
   ],
 
-  // logical sizes: x-size / y-size are family-local aliases for
-  // inline-size / block-size. (+ min/max)
+  // logical sizes: inline-size / block-size (+ min/max)
   [
-    /^(?:(min|max)-)?([xy])-size:(.+)$/,
+    /^(?:(min|max)-)?(inline|block)-size:(.+)$/,
     (([, mm, axis, s]: string[], { theme }: RuleContext<Theme>): CSSEntries | undefined => {
       // resolve via the inline (w) or block (h) screen axis
-      const v = resolveSize(theme, axis === "x" ? "w" : "h", s, mm === "max");
+      const v = resolveSize(theme, axis === "inline" ? "w" : "h", s, mm === "max");
       if (v == null) return;
-      return [[`${mm ? `${mm}-` : ""}${axis === "x" ? "inline" : "block"}-size`, v]];
+      return [[`${mm ? `${mm}-` : ""}${axis}-size`, v]];
     }) as never,
-    { autocomplete: ["(x|y)-size:<num>", "(min|max)-(x|y)-size:<num>"] },
+    { autocomplete: ["(inline|block)-size:<num>", "(min|max)-(inline|block)-size:<num>"] },
   ],
 ];

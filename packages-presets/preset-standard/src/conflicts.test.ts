@@ -10,7 +10,7 @@ const directions = "(?:x|y|t|r|b|l|is|ie|bs|be)?";
 function overlapProbe(prefix: string): string {
   if (new RegExp(`^(p|m)${spacingDirections}$`).test(prefix)) return `${prefix}:1`;
   if (new RegExp(`^scroll-[mp]${directions}$`).test(prefix)) return `${prefix}:1`;
-  if (/^(?:min-|max-)?(?:w|h|x-size|y-size)$/.test(prefix)) return `${prefix}:1`;
+  if (/^(?:(?:min-|max-)?(?:w|h)|(?:min-|max-)?(?:inline-size|block-size))$/.test(prefix)) return `${prefix}:1`;
   if (/^(?:inset|inset-x|inset-y|inset-x-start|inset-x-end|inset-y-start|inset-y-end|top|right|bottom|left)$/.test(prefix)) return `${prefix}:1`;
   if (/^(?:gap|gap-x|gap-y)$/.test(prefix)) return `${prefix}:1`;
   if (/^(?:place|align|justify)-(?:content|items|self)$/.test(prefix)) return `${prefix}:center`;
