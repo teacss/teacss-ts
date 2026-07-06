@@ -40,8 +40,8 @@ const boxShadowOffsetValues = ["none", "0", "1", "2", "-1", "[2px_4px]", "[2px_4
 const boxShadowBlurValues = ["0", "1", "2", "4", "[4px,_8px]", "$shadowBlur", ...c.globalKeywords] as const;
 const boxShadowSpreadValues = ["0", "1", "2", "-1", "[2px,_-1px]", "$shadowSpread", ...c.globalKeywords] as const;
 const boxShadowPositionValues = [...c.boxShadowPositionValues, "[outset,_inset]", "$shadowPosition"] as const;
-const borderRadiusSidePrefixes = ["border-top-radius", "border-right-radius", "border-bottom-radius", "border-left-radius", "border-block-start-radius", "border-block-end-radius", "border-inline-start-radius", "border-inline-end-radius"];
-const borderRadiusSideValues = [...c.borderRadiusValues, "[10px_20px]", "[10px_20px/30px_40px]", "$edgeRadius", "inherit"] as const;
+const borderRadiusPrefixes = ["radius", "radius-t", "radius-r", "radius-b", "radius-l", "radius-tl", "radius-tr", "radius-br", "radius-bl", "radius-block-start", "radius-block-end", "radius-inline-start", "radius-inline-end", "radius-ss", "radius-se", "radius-es", "radius-ee"];
+const borderRadiusValues = [...c.borderRadiusValues, "[10px_20px]", "[10px_20px/30px_40px]", "$edgeRadius", "inherit"] as const;
 const cornerShapePrefixes = [
   "corner-shape",
   "corner-top-shape",
@@ -188,7 +188,7 @@ export const categories: Record<string, VocabGroup[]> = {
   ],
 
   gutters: [
-    { property: "gap", prefixes: ["gap", "gap-x", "gap-y"], values: gapReferenceValues },
+    { property: "gap", prefixes: ["gap", "column-gap", "row-gap"], values: gapReferenceValues },
     { property: "column-rule-break", prefixes: ["column-rule-break"], values: c.gapRuleBreakValues },
     { property: "column-rule-color", prefixes: ["column-rule-color"], values: gapRuleColorValues },
     { property: "column-rule-style", prefixes: ["column-rule-style"], values: gapRuleStyleValues },
@@ -524,13 +524,8 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "border-to", prefixes: ["border-to-position"], values: ["50%", "75%", "100%"] },
     {
       property: "border-radius",
-      prefixes: ["border-radius", "rounded", "rounded-t", "rounded-r", "rounded-b", "rounded-l", "rounded-tl", "rounded-tr", "rounded-bl", "rounded-br", "rounded-bs", "rounded-be", "rounded-is", "rounded-ie", "rounded-bs-is", "rounded-bs-ie", "rounded-be-is", "rounded-be-ie"],
-      values: c.borderRadiusValues,
-    },
-    {
-      property: "border-radius",
-      prefixes: borderRadiusSidePrefixes,
-      values: borderRadiusSideValues,
+      prefixes: borderRadiusPrefixes,
+      values: borderRadiusValues,
     },
     { property: "corner", prefixes: cornerPrefixes, values: cornerValues },
     { property: "corner-shape", prefixes: cornerShapePrefixes, values: cornerShapeValues },

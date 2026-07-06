@@ -85,7 +85,7 @@ function colorCssValue(row: GeneratedGuidanceRow, property: string) {
 }
 
 const paletteRampClassName = "display:flex flex-wrap:wrap gap:[3px] align-items:center";
-const paletteRampSwatchClassName = "w:[11px] h:[11px] rounded:[2px] outline:[1px_solid_color-mix(in_oklab,currentColor_13%,transparent)] outline-offset:[-1px]";
+const paletteRampSwatchClassName = "w:[11px] h:[11px] radius:[2px] outline:[1px_solid_color-mix(in_oklab,currentColor_13%,transparent)] outline-offset:[-1px]";
 
 function ColorRampPreview({ property, rows }: { property: string; rows: readonly PaletteSwatchRow[] }) {
   return (

@@ -16,7 +16,7 @@ function App() {
           This example imports the Rsbuild integration from <code>teacss/rsbuild</code>, then lets the plugin replace <code>@teacss</code> inside <code>index.css</code>.
         </p>
 
-        <div className={cn("mt:5 rounded:3x border border-color:slate-500 p:4", active && "bg-color:rs-500 text-color:white")}>
+        <div className={cn("mt:5 radius:3x border border-color:slate-500 p:4", active && "bg-color:rs-500 text-color:white")}>
           <p className="font-weight:7x">Runtime merge demo</p>
           <p className={cn("mt:1 text-color:slate-850", active && "text-color:white")}>
             The <code>cn</code> call keeps conditional class output predictable as state changes.

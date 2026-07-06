@@ -747,9 +747,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "border-block-end-radius:"
+          "radius-block-end:"
         ],
-        "note": "Supported because `border-block-end-radius` is a common CSS shorthand that authors use as one coherent paint and visual-rendering control, not as an accidental bundle of unrelated declarations. TeaCSS exposes it as `border-block-end-radius:` only where that authoring intent is clearer than forcing several separate classes; related longhands remain available when order or override control matters. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `border-block-end-radius` is a common CSS shorthand that authors use as one coherent paint and visual-rendering control, not as an accidental bundle of unrelated declarations. TeaCSS exposes it as `radius-block-end:` only where that authoring intent is clearer than forcing several separate classes; related longhands remain available when order or override control matters. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "border-block-end-style",
@@ -805,9 +805,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "border-block-start-radius:"
+          "radius-block-start:"
         ],
-        "note": "Supported because `border-block-start-radius` is a common CSS shorthand that authors use as one coherent paint and visual-rendering control, not as an accidental bundle of unrelated declarations. TeaCSS exposes it as `border-block-start-radius:` only where that authoring intent is clearer than forcing several separate classes; related longhands remain available when order or override control matters. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `border-block-start-radius` is a common CSS shorthand that authors use as one coherent paint and visual-rendering control, not as an accidental bundle of unrelated declarations. TeaCSS exposes it as `radius-block-start:` only where that authoring intent is clearer than forcing several separate classes; related longhands remain available when order or override control matters. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "border-block-start-style",
@@ -883,9 +883,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "rounded-bl:"
+          "radius-bl:"
         ],
-        "note": "Supported because `border-bottom-left-radius` is a focused paint and visual-rendering control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `rounded-bl:` because that is the established project vocabulary for this area; the coverage row keeps the W3C property visible so the alias remains auditable. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `border-bottom-left-radius` is a focused paint and visual-rendering control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `radius-bl:` because that is the established project vocabulary for this area; the coverage row keeps the W3C property visible so the alias remains auditable. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "border-bottom-radius",
@@ -893,9 +893,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "border-bottom-radius:"
+          "radius-b:"
         ],
-        "note": "Supported because `border-bottom-radius` is a common CSS shorthand that authors use as one coherent paint and visual-rendering control, not as an accidental bundle of unrelated declarations. TeaCSS exposes it as `border-bottom-radius:` only where that authoring intent is clearer than forcing several separate classes; related longhands remain available when order or override control matters. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `border-bottom-radius` is a common CSS shorthand that authors use as one coherent paint and visual-rendering control, not as an accidental bundle of unrelated declarations. TeaCSS exposes it as `radius-b:` only where that authoring intent is clearer than forcing several separate classes; related longhands remain available when order or override control matters. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "border-bottom-right-radius",
@@ -903,9 +903,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "rounded-br:"
+          "radius-br:"
         ],
-        "note": "Supported because `border-bottom-right-radius` is a focused paint and visual-rendering control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `rounded-br:` because that is the established project vocabulary for this area; the coverage row keeps the W3C property visible so the alias remains auditable. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `border-bottom-right-radius` is a focused paint and visual-rendering control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `radius-br:` because that is the established project vocabulary for this area; the coverage row keeps the W3C property visible so the alias remains auditable. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "border-bottom-style",
@@ -951,9 +951,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "rounded-be-ie:"
+          "radius-ee:"
         ],
-        "note": "Supported because `border-end-end-radius` is a focused paint and visual-rendering control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `rounded-be-ie:` because that is the established project vocabulary for this area; the coverage row keeps the W3C property visible so the alias remains auditable. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `border-end-end-radius` is a focused paint and visual-rendering control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `radius-ee:` because that is the established project vocabulary for this area; the coverage row keeps the W3C property visible so the alias remains auditable. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "border-end-start-radius",
@@ -961,9 +961,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "rounded-be-is:"
+          "radius-es:"
         ],
-        "note": "Supported because `border-end-start-radius` is a focused paint and visual-rendering control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `rounded-be-is:` because that is the established project vocabulary for this area; the coverage row keeps the W3C property visible so the alias remains auditable. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `border-end-start-radius` is a focused paint and visual-rendering control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `radius-es:` because that is the established project vocabulary for this area; the coverage row keeps the W3C property visible so the alias remains auditable. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "border-image",
@@ -1087,9 +1087,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "border-inline-end-radius:"
+          "radius-inline-end:"
         ],
-        "note": "Supported because `border-inline-end-radius` is a common CSS shorthand that authors use as one coherent paint and visual-rendering control, not as an accidental bundle of unrelated declarations. TeaCSS exposes it as `border-inline-end-radius:` only where that authoring intent is clearer than forcing several separate classes; related longhands remain available when order or override control matters. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `border-inline-end-radius` is a common CSS shorthand that authors use as one coherent paint and visual-rendering control, not as an accidental bundle of unrelated declarations. TeaCSS exposes it as `radius-inline-end:` only where that authoring intent is clearer than forcing several separate classes; related longhands remain available when order or override control matters. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "border-inline-end-style",
@@ -1145,9 +1145,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "border-inline-start-radius:"
+          "radius-inline-start:"
         ],
-        "note": "Supported because `border-inline-start-radius` is a common CSS shorthand that authors use as one coherent paint and visual-rendering control, not as an accidental bundle of unrelated declarations. TeaCSS exposes it as `border-inline-start-radius:` only where that authoring intent is clearer than forcing several separate classes; related longhands remain available when order or override control matters. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `border-inline-start-radius` is a common CSS shorthand that authors use as one coherent paint and visual-rendering control, not as an accidental bundle of unrelated declarations. TeaCSS exposes it as `radius-inline-start:` only where that authoring intent is clearer than forcing several separate classes; related longhands remain available when order or override control matters. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "border-inline-start-style",
@@ -1223,9 +1223,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "border-left-radius:"
+          "radius-l:"
         ],
-        "note": "Supported because `border-left-radius` is a common CSS shorthand that authors use as one coherent paint and visual-rendering control, not as an accidental bundle of unrelated declarations. TeaCSS exposes it as `border-left-radius:` only where that authoring intent is clearer than forcing several separate classes; related longhands remain available when order or override control matters. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `border-left-radius` is a common CSS shorthand that authors use as one coherent paint and visual-rendering control, not as an accidental bundle of unrelated declarations. TeaCSS exposes it as `radius-l:` only where that authoring intent is clearer than forcing several separate classes; related longhands remain available when order or override control matters. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "border-left-style",
@@ -1261,9 +1261,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "rounded:"
+          "radius:"
         ],
-        "note": "Supported because `border-radius` is a common CSS shorthand that authors use as one coherent paint and visual-rendering control, not as an accidental bundle of unrelated declarations. TeaCSS exposes it as `rounded:` only where that authoring intent is clearer than forcing several separate classes; related longhands remain available when order or override control matters. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `border-radius` is a common CSS shorthand that authors use as one coherent paint and visual-rendering control, not as an accidental bundle of unrelated declarations. TeaCSS exposes it as `radius:` in the radius family; related side and corner tokens remain available when order or override control matters. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "border-right",
@@ -1299,9 +1299,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "border-right-radius:"
+          "radius-r:"
         ],
-        "note": "Supported because `border-right-radius` is a common CSS shorthand that authors use as one coherent paint and visual-rendering control, not as an accidental bundle of unrelated declarations. TeaCSS exposes it as `border-right-radius:` only where that authoring intent is clearer than forcing several separate classes; related longhands remain available when order or override control matters. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `border-right-radius` is a common CSS shorthand that authors use as one coherent paint and visual-rendering control, not as an accidental bundle of unrelated declarations. TeaCSS exposes it as `radius-r:` only where that authoring intent is clearer than forcing several separate classes; related longhands remain available when order or override control matters. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "border-right-style",
@@ -1339,9 +1339,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "rounded-bs-ie:"
+          "radius-se:"
         ],
-        "note": "Supported because `border-start-end-radius` is a focused paint and visual-rendering control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `rounded-bs-ie:` because that is the established project vocabulary for this area; the coverage row keeps the W3C property visible so the alias remains auditable. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `border-start-end-radius` is a focused paint and visual-rendering control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `radius-se:` because that is the established project vocabulary for this area; the coverage row keeps the W3C property visible so the alias remains auditable. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "border-start-start-radius",
@@ -1349,9 +1349,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "rounded-bs-is:"
+          "radius-ss:"
         ],
-        "note": "Supported because `border-start-start-radius` is a focused paint and visual-rendering control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `rounded-bs-is:` because that is the established project vocabulary for this area; the coverage row keeps the W3C property visible so the alias remains auditable. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `border-start-start-radius` is a focused paint and visual-rendering control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `radius-ss:` because that is the established project vocabulary for this area; the coverage row keeps the W3C property visible so the alias remains auditable. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "border-style",
@@ -1397,9 +1397,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "rounded-tl:"
+          "radius-tl:"
         ],
-        "note": "Supported because `border-top-left-radius` is a focused paint and visual-rendering control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `rounded-tl:` because that is the established project vocabulary for this area; the coverage row keeps the W3C property visible so the alias remains auditable. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `border-top-left-radius` is a focused paint and visual-rendering control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `radius-tl:` because that is the established project vocabulary for this area; the coverage row keeps the W3C property visible so the alias remains auditable. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "border-top-radius",
@@ -1407,9 +1407,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "border-top-radius:"
+          "radius-t:"
         ],
-        "note": "Supported because `border-top-radius` is a common CSS shorthand that authors use as one coherent paint and visual-rendering control, not as an accidental bundle of unrelated declarations. TeaCSS exposes it as `border-top-radius:` only where that authoring intent is clearer than forcing several separate classes; related longhands remain available when order or override control matters. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `border-top-radius` is a common CSS shorthand that authors use as one coherent paint and visual-rendering control, not as an accidental bundle of unrelated declarations. TeaCSS exposes it as `radius-t:` only where that authoring intent is clearer than forcing several separate classes; related longhands remain available when order or override control matters. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "border-top-right-radius",
@@ -1417,9 +1417,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "rounded-tr:"
+          "radius-tr:"
         ],
-        "note": "Supported because `border-top-right-radius` is a focused paint and visual-rendering control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `rounded-tr:` because that is the established project vocabulary for this area; the coverage row keeps the W3C property visible so the alias remains auditable. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `border-top-right-radius` is a focused paint and visual-rendering control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `radius-tr:` because that is the established project vocabulary for this area; the coverage row keeps the W3C property visible so the alias remains auditable. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "border-top-style",
@@ -2799,9 +2799,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "gap-x:"
+          "column-gap:"
         ],
-        "note": "Supported because `column-gap` is a focused document and publishing control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `gap-x:` because that is the established project vocabulary for this area; the coverage row keeps the W3C property visible so the alias remains auditable. It is useful for long-form, paged, or fragmented content where authors need each control to stay explicit because output depends heavily on the formatter. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `column-gap` is a focused document and publishing control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `column-gap:` because that is the established project vocabulary for this area; the coverage row keeps the W3C property visible so the alias remains auditable. It is useful for long-form, paged, or fragmented content where authors need each control to stay explicit because output depends heavily on the formatter. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "column-rule",
@@ -2957,9 +2957,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "gap-y:"
+          "row-gap:"
         ],
-        "note": "Supported because `row-gap` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `gap-y:` because that is the established project vocabulary for this area; the coverage row keeps the W3C property visible so the alias remains auditable. It changes box geometry or placement in a way authors routinely combine with other utilities, so a direct TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `row-gap` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `row-gap:` because that is the established project vocabulary for this area; the coverage row keeps the W3C property visible so the alias remains auditable. It changes box geometry or placement in a way authors routinely combine with other utilities, so a direct TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "row-rule",

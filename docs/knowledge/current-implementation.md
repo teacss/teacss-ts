@@ -79,7 +79,7 @@
 
 ```css
 .btn {
-  @apply inline-flex p:4 rounded:2x bg-color:red-500;
+  @apply inline-flex p:4 radius:2x bg-color:red-500;
 }
 ```
 

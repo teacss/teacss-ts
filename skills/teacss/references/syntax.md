@@ -76,7 +76,7 @@ class with the same name and output to the `shortcuts` layer.
 
 ```ts
 shortcuts: {
-  btn: "inline-flex align-items:center p:4 rounded:2x",
+  btn: "inline-flex align-items:center p:4 radius:2x",
 }
 ```
 
@@ -110,7 +110,7 @@ In ordinary CSS rules, `@apply` inlines TeaCSS declarations:
 
 ```css
 .btn {
-  @apply inline-flex p:4 rounded:2x bg-color:red-500;
+  @apply inline-flex p:4 radius:2x bg-color:red-500;
 }
 ```
 

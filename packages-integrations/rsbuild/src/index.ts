@@ -53,7 +53,7 @@ export interface TeacssPluginOptions extends TeacssGenerateOptions {
   test?: RegExp;
   /**
    * Inline `@apply` (plus `@screen` / `theme()` / `icon()`) in `.css` files —
-   * `@apply p:4 rounded:2x;` inside a rule becomes the resolved declarations,
+   * `@apply p:4 radius:2x;` inside a rule becomes the resolved declarations,
    * conditioned tokens (`@apply p:4@hover`) become host-scoped rules. The
    * transformer fast-bails on files with none of these, so scanning every `.css`
    * is cheap. `false` disables it; `{ test }` narrows the scope (default: all CSS).

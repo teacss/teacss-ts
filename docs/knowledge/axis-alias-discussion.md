@@ -35,7 +35,7 @@ TeaCSS 不把 `x = inline`、`y = block` 定义成全局规则。
 | spacing | `x` / `y` 只表示 physical horizontal / vertical axis;logical spacing 使用 `padding-inline:` / `margin-block-start:` / `space-inline:` 等全写属性或显式 logical token | v00.01 已实现 |
 | sizing | logical size 使用完整 `inline-size` / `block-size`;physical `w/h` 不变;移除 paired size shorthand | 已固化到 spec |
 | border line / paint / width / style / color | 可使用 `border-x`、`border-y`、`border-x-start`、`border-y-end` 等家族局部 axis/edge 词汇 | 工作方案 |
-| radius | 不再归入 `border-*`;改为 `radius-*`;logical side 使用 `inline-start` / `inline-end` / `block-start` / `block-end`;不提供 `x/y` pair;旧 `rounded-*` 和 direct `border-*-radius:` 不保留兼容写法 | 已拆成 draft spec |
+| radius | 不再归入 `border-*`;改为 `radius-*`;logical side 使用 `inline-start` / `inline-end` / `block-start` / `block-end`;不提供 `x/y` pair;旧 `rounded-*` 和 direct `border-*-radius:` 不保留兼容写法 | 已实现 v00.05 |
 | inset | 不使用 `x/y` 作为 canonical;logical inset 使用 `inset-inline:` / `inset-block-start:` 等全写属性 | v00.03 已实现 |
 | transform | 继续表示 CSS transform 的 Cartesian/physical `x/y/z` | 不变 |
 | touch-action / resize | 继续遵循 CSS 自身的 horizontal/vertical 或属性值语义 | 不变 |

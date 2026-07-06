@@ -3818,13 +3818,13 @@ Group order:
 
 | 名称 | 结果 |
 |---|---|
-| `rounded:none` | `border-radius:0px;` |
-| `rounded:full` | `border-radius:calc(infinity * 1px);` |
-| `rounded:1x` | `border-radius:var(--radius-1x);` |
-| `rounded:2x` | `border-radius:var(--radius-2x);` |
-| `rounded:3x` | `border-radius:var(--radius-3x);` |
-| `rounded:4x` | `border-radius:var(--radius-4x);` |
-| … | Storybook 展示剩余 226 条生成示例 |
+| `radius:none` | `border-radius:0px;` |
+| `radius:full` | `border-radius:calc(infinity * 1px);` |
+| `radius:1x` | `border-radius:var(--radius-1x);` |
+| `radius:2x` | `border-radius:var(--radius-2x);` |
+| `radius:3x` | `border-radius:var(--radius-3x);` |
+| `radius:4x` | `border-radius:var(--radius-4x);` |
+| … | Storybook 展示剩余 198 条生成示例 |
 
 ### corner
 

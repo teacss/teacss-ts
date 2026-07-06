@@ -1,7 +1,7 @@
 .astro-card {
-  @apply rounded:4x border border-color:slate-500 bg-color:white p:6 box-shadow:2x;
+  @apply radius:4x border border-color:slate-500 bg-color:white p:6 box-shadow:2x;
 }
 
 .astro-status {
-  @apply rounded:3x p:4;
+  @apply radius:3x p:4;
 }

@@ -2,7 +2,7 @@ import { useState } from "react";
 import { fetchRepl } from "../api";
 import { useAsync, useDebounced } from "../hooks";
 
-const SAMPLE = "flex p:4 bg-color:red-500 text-color:white rounded:2x\nfont-weight:bold hover:bg-color:red-600";
+const SAMPLE = "flex p:4 bg-color:red-500 text-color:white radius:2x\nfont-weight:bold hover:bg-color:red-600";
 
 export function Repl() {
   const [input, setInput] = useState(SAMPLE);

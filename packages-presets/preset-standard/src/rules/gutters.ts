@@ -40,21 +40,19 @@ function singlePropertyRule(property: string, autocomplete: string, resolve: (va
 }
 
 /**
- * CSS Gaps Level 1 gap decoration utilities. Existing `gap:`/`gap-x:`/`gap-y:`
- * live in flexbox.ts; this file only covers the row/column decoration longhands.
- * W3C aggregate forms such as `rule-color` and `column-rule-inset` are shorthands
- * and intentionally stay out of presetStandard.
+ * CSS Gaps Level 1 gap and gap decoration utilities. W3C aggregate forms such
+ * as `rule-color` and `column-rule-inset` are shorthands and intentionally stay
+ * out of presetStandard.
  */
 export const gutters: Rule<Theme>[] = [
   [
-    /^(gap|gap-x|gap-y):(.+)$/,
+    /^(gap|column-gap|row-gap):(.+)$/,
     (([, prefix, size]: string[], { theme }: RuleContext<Theme>): CSSEntries | undefined => {
       const v = size === "normal" ? "normal" : spacingScale(theme, size);
       if (v == null) return;
-      const prop = prefix === "gap-x" ? "column-gap" : prefix === "gap-y" ? "row-gap" : "gap";
-      return [[prop, v]];
+      return [[prefix, v]];
     }) as never,
-    { autocomplete: ["gap:$spacing", "gap:<num>", "gap:normal", "(gap-x|gap-y):<num>"] },
+    { autocomplete: ["gap:$spacing", "gap:<num>", "gap:normal", "(column-gap|row-gap):<num>"] },
   ],
 
   ...breakProperties.map((property) => singlePropertyRule(property, `${property}:(normal|none|intersection)`, (value) => enumOrEscape(constants.gapRuleBreakValues, value))),

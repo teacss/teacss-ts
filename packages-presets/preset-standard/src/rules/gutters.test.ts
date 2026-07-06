@@ -14,47 +14,49 @@ describe("gap", () => {
   assertRule("gap:revert-layer", ".gap\\:revert-layer{gap:revert-layer;}");
   assertRule("gap:unset", ".gap\\:unset{gap:unset;}");
 
-  assertMerge(["gap:4", "gap-x:8"], "gap:4 gap-x:8");
-  assertMerge(["gap-x:8", "gap:4"], "gap:4");
-  assertMerge(["gap:4", "gap-y:8"], "gap:4 gap-y:8");
-  assertMerge(["gap-y:8", "gap:4"], "gap:4");
+  assertMerge(["gap:4", "column-gap:8"], "gap:4 column-gap:8");
+  assertMerge(["column-gap:8", "gap:4"], "gap:4");
+  assertMerge(["gap:4", "row-gap:8"], "gap:4 row-gap:8");
+  assertMerge(["row-gap:8", "gap:4"], "gap:4");
   assertMerge(["gap:4", "gap:8"], "gap:8");
-  assertMerge(["gap:4!", "gap-x:8"], "gap:4!");
-  assertMerge(["gap-x:8", "gap:4!"], "gap:4!");
-  assertMerge(["gap:4@hover", "gap-x:8"], "gap:4@hover gap-x:8");
-  assertMerge(["gap-x:8@hover", "gap:4@hover"], "gap:4@hover");
+  assertMerge(["gap:4!", "column-gap:8"], "gap:4!");
+  assertMerge(["column-gap:8", "gap:4!"], "gap:4!");
+  assertMerge(["gap:4@hover", "column-gap:8"], "gap:4@hover column-gap:8");
+  assertMerge(["column-gap:8@hover", "gap:4@hover"], "gap:4@hover");
 });
 
-describe("column-gap (gap-x only)", () => {
-  assertRule("gap-x:2", ".gap-x\\:2{column-gap:calc(var(--spacing) * 2);}");
-  assertRule("gap-x:1x", ".gap-x\\:1x{column-gap:var(--spacing-1x);}");
-  assertRule("gap-x:[10px]", ".gap-x\\:\\[10px\\]{column-gap:10px;}");
-  assertRule("gap-x:normal", ".gap-x\\:normal{column-gap:normal;}");
-  assertRule("gap-x:$x", ".gap-x\\:\\$x{column-gap:var(--x);}");
-  assertRule("gap-x:inherit", ".gap-x\\:inherit{column-gap:inherit;}");
-  assertRule("gap-x:unset", ".gap-x\\:unset{column-gap:unset;}");
-  assertRule("column-gap:2", "");
+describe("column-gap", () => {
+  assertRule("column-gap:2", ".column-gap\\:2{column-gap:calc(var(--spacing) * 2);}");
+  assertRule("column-gap:1x", ".column-gap\\:1x{column-gap:var(--spacing-1x);}");
+  assertRule("column-gap:[10px]", ".column-gap\\:\\[10px\\]{column-gap:10px;}");
+  assertRule("column-gap:normal", ".column-gap\\:normal{column-gap:normal;}");
+  assertRule("column-gap:$x", ".column-gap\\:\\$x{column-gap:var(--x);}");
+  assertRule("column-gap:inherit", ".column-gap\\:inherit{column-gap:inherit;}");
+  assertRule("column-gap:unset", ".column-gap\\:unset{column-gap:unset;}");
+  assertRule("gap-x:2", "");
 
-  assertMerge(["gap-x:2", "gap-x:4"], "gap-x:4");
-  assertMerge(["gap-x:2!", "gap-x:4"], "gap-x:2!");
-  assertMerge(["gap-x:2@hover", "gap-x:4"], "gap-x:2@hover gap-x:4");
-  assertMerge(["gap-x:2@hover", "gap-x:4@hover"], "gap-x:4@hover");
+  assertMerge(["column-gap:2", "column-gap:4"], "column-gap:4");
+  assertMerge(["column-gap:2!", "column-gap:4"], "column-gap:2!");
+  assertMerge(["column-gap:2@hover", "column-gap:4"], "column-gap:2@hover column-gap:4");
+  assertMerge(["column-gap:2@hover", "column-gap:4@hover"], "column-gap:4@hover");
+  assertMerge(["column-gap:2", "row-gap:4"], "column-gap:2 row-gap:4");
 });
 
-describe("row-gap (gap-y only)", () => {
-  assertRule("gap-y:4", ".gap-y\\:4{row-gap:calc(var(--spacing) * 4);}");
-  assertRule("gap-y:1x", ".gap-y\\:1x{row-gap:var(--spacing-1x);}");
-  assertRule("gap-y:[10px]", ".gap-y\\:\\[10px\\]{row-gap:10px;}");
-  assertRule("gap-y:normal", ".gap-y\\:normal{row-gap:normal;}");
-  assertRule("gap-y:$x", ".gap-y\\:\\$x{row-gap:var(--x);}");
-  assertRule("gap-y:inherit", ".gap-y\\:inherit{row-gap:inherit;}");
-  assertRule("gap-y:unset", ".gap-y\\:unset{row-gap:unset;}");
-  assertRule("row-gap:4", "");
+describe("row-gap", () => {
+  assertRule("row-gap:4", ".row-gap\\:4{row-gap:calc(var(--spacing) * 4);}");
+  assertRule("row-gap:1x", ".row-gap\\:1x{row-gap:var(--spacing-1x);}");
+  assertRule("row-gap:[10px]", ".row-gap\\:\\[10px\\]{row-gap:10px;}");
+  assertRule("row-gap:normal", ".row-gap\\:normal{row-gap:normal;}");
+  assertRule("row-gap:$x", ".row-gap\\:\\$x{row-gap:var(--x);}");
+  assertRule("row-gap:inherit", ".row-gap\\:inherit{row-gap:inherit;}");
+  assertRule("row-gap:unset", ".row-gap\\:unset{row-gap:unset;}");
+  assertRule("gap-y:4", "");
 
-  assertMerge(["gap-y:2", "gap-y:4"], "gap-y:4");
-  assertMerge(["gap-y:2!", "gap-y:4"], "gap-y:2!");
-  assertMerge(["gap-y:2@hover", "gap-y:4"], "gap-y:2@hover gap-y:4");
-  assertMerge(["gap-y:2@hover", "gap-y:4@hover"], "gap-y:4@hover");
+  assertMerge(["row-gap:2", "row-gap:4"], "row-gap:4");
+  assertMerge(["row-gap:2!", "row-gap:4"], "row-gap:2!");
+  assertMerge(["row-gap:2@hover", "row-gap:4"], "row-gap:2@hover row-gap:4");
+  assertMerge(["row-gap:2@hover", "row-gap:4@hover"], "row-gap:4@hover");
+  assertMerge(["row-gap:4", "column-gap:2"], "row-gap:4 column-gap:2");
 });
 
 describe("CSS Gaps decoration break controls", () => {

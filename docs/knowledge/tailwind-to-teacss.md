@@ -50,7 +50,7 @@
 | `grid-rows-4` / `row-span-2` | `grid-rows:4` / `row-span:2` |
 | `grid-flow-row-dense` | `grid-flow:row-dense` |
 | `auto-cols-fr` / `auto-rows-min` | `grid-auto-columns:fr` / `grid-auto-rows:min` |
-| `gap-4` / `gap-x-2` / `gap-y-6` | `gap:4` / `gap-x:2` / `gap-y:6` |
+| `gap-4` / `gap-x-2` / `gap-y-6` | `gap:4` / `column-gap:2` / `row-gap:6` |
 | `justify-center` `justify-between` `justify-items-start` `justify-self-end` | `justify-content:center` `justify-content:between` `justify-items:start` `justify-self:end` |
 | `items-center` `content-center` `self-start` | `align-items:center` `align-content:center` `align-self:start` |
 | `place-content-center` `place-items-center` `place-self-center` | `place-content:center` `place-items:center` `place-self:center` |
@@ -124,7 +124,7 @@ TeaCSS 的 `px:` / `py:`、`mx:` / `my:`、`space-x:` / `space-y:` 是物理 hor
 
 | Tailwind | TeaCSS |
 | --- | --- |
-| `rounded` `rounded-md` `rounded-t-lg` `rounded-[6px]` | `rounded` `rounded:3x` `rounded-t:4x` `rounded:[6px]` |
+| `rounded` `rounded-md` `rounded-t-lg` `rounded-[6px]` | no bare radius token; use `radius:3x` / `radius-t:4x` / `radius:[6px]` |
 | `border` `border-2` `border-x` `border-[3px]` | `border` `border-width:2` `border-x` `border:[3px]` |
 | `border-red-500` `border-[#333]` | `border-color:red-500` `border:[#333]` |
 | `border-solid` `border-dashed` `border-none` | `border-style:solid` `border-style:dashed` `border-style:none` |

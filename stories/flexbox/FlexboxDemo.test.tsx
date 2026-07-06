@@ -138,7 +138,7 @@ describe("FlexWrapDemo", () => {
 });
 
 describe("GapDemo", () => {
-  it("organizes examples across gap, gap-x, gap-y, supported values, and globals", () => {
+  it("organizes examples across gap, column-gap, row-gap, supported values, and globals", () => {
     const html = renderToStaticMarkup(<GapDemo />);
 
     expect(html.includes("Uniform gap")).toEqual(true);
@@ -150,32 +150,34 @@ describe("GapDemo", () => {
     expect(html.includes("gap:normal")).toEqual(true);
     expect(html.includes("gap:1x")).toEqual(true);
     expect(html.includes("gap:9x")).toEqual(true);
-    expect(html.includes("gap-x:0")).toEqual(true);
-    expect(html.includes("gap-x:normal")).toEqual(true);
-    expect(html.includes("gap-x:1x")).toEqual(true);
-    expect(html.includes("gap-x:9x")).toEqual(true);
-    expect(html.includes("gap-y:0")).toEqual(true);
-    expect(html.includes("gap-y:normal")).toEqual(true);
-    expect(html.includes("gap-y:1x")).toEqual(true);
-    expect(html.includes("gap-y:9x")).toEqual(true);
+    expect(html.includes("column-gap:0")).toEqual(true);
+    expect(html.includes("column-gap:normal")).toEqual(true);
+    expect(html.includes("column-gap:1x")).toEqual(true);
+    expect(html.includes("column-gap:9x")).toEqual(true);
+    expect(html.includes("row-gap:0")).toEqual(true);
+    expect(html.includes("row-gap:normal")).toEqual(true);
+    expect(html.includes("row-gap:1x")).toEqual(true);
+    expect(html.includes("row-gap:9x")).toEqual(true);
     expect(html.includes("gap:2")).toEqual(true);
     expect(html.includes("gap:[10px]")).toEqual(true);
     expect(html.includes("gap:$x")).toEqual(true);
-    expect(html.includes("gap-x:2")).toEqual(true);
-    expect(html.includes("gap-x:[10px]")).toEqual(true);
-    expect(html.includes("gap-x:$x")).toEqual(true);
-    expect(html.includes("gap-y:2")).toEqual(true);
-    expect(html.includes("gap-y:[10px]")).toEqual(true);
-    expect(html.includes("gap-y:$x")).toEqual(true);
+    expect(html.includes("column-gap:2")).toEqual(true);
+    expect(html.includes("column-gap:[10px]")).toEqual(true);
+    expect(html.includes("column-gap:$x")).toEqual(true);
+    expect(html.includes("row-gap:2")).toEqual(true);
+    expect(html.includes("row-gap:[10px]")).toEqual(true);
+    expect(html.includes("row-gap:$x")).toEqual(true);
     expect(html.includes("gap:inherit")).toEqual(true);
     expect(html.includes("gap:initial")).toEqual(true);
     expect(html.includes("gap:revert")).toEqual(true);
     expect(html.includes("gap:revert-layer")).toEqual(true);
     expect(html.includes("gap:unset")).toEqual(true);
-    expect(html.includes("gap-x:inherit")).toEqual(true);
-    expect(html.includes("gap-y:unset")).toEqual(true);
+    expect(html.includes("column-gap:inherit")).toEqual(true);
+    expect(html.includes("row-gap:unset")).toEqual(true);
     expect(html.includes('data-reference-subgroup="gap"')).toEqual(true);
-    expect(html.includes('data-reference-subgroup="gap-x"')).toEqual(true);
-    expect(html.includes('data-reference-subgroup="gap-y"')).toEqual(true);
+    expect(html.includes('data-reference-subgroup="column-gap"')).toEqual(true);
+    expect(html.includes('data-reference-subgroup="row-gap"')).toEqual(true);
+    expect(html.includes("gap-x:")).toEqual(false);
+    expect(html.includes("gap-y:")).toEqual(false);
   });
 });

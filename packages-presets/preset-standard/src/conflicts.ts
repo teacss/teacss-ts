@@ -75,6 +75,11 @@ function borderWidthKeywordAtoms(direction: PhysicalDirectionKey): string[] {
 }
 
 function radiusAtoms(key: string): string[] {
+  const corners = key === "" ? ["top-left", "top-right", "bottom-right", "bottom-left", "start-start", "start-end", "end-start", "end-end"] : radiusCornersForConflict(key);
+  return corners.map((corner) => `border-${corner}-radius`);
+}
+
+function cornerRadiusAtoms(key: string): string[] {
   return radiusCornersForConflict(key).map((corner) => `border-${corner}-radius`);
 }
 
@@ -82,23 +87,10 @@ function cornerShapeAtoms(key: string): string[] {
   return radiusCornersForConflict(key).map((corner) => `corner-${corner}-shape`);
 }
 
-function roundedOverlaps(): Overlaps {
+function radiusOverlaps(): Overlaps {
   const out: Overlaps = {};
-  for (const key of radiusConflictKeys) out[`rounded${key ? `-${key}` : ""}`] = radiusAtoms(key);
+  for (const key of radiusConflictKeys) out[`radius${key ? `-${key}` : ""}`] = radiusAtoms(key);
   return out;
-}
-
-function borderRadiusSideOverlaps(): Overlaps {
-  return {
-    "border-top-radius": radiusAtoms("t"),
-    "border-right-radius": radiusAtoms("r"),
-    "border-bottom-radius": radiusAtoms("b"),
-    "border-left-radius": radiusAtoms("l"),
-    "border-block-start-radius": radiusAtoms("bs"),
-    "border-block-end-radius": radiusAtoms("be"),
-    "border-inline-start-radius": radiusAtoms("is"),
-    "border-inline-end-radius": radiusAtoms("ie"),
-  };
 }
 
 const cornerSideKeys: Record<string, string> = {
@@ -131,9 +123,9 @@ function cornerShapeOverlaps(): Overlaps {
 }
 
 function cornerOverlaps(): Overlaps {
-  const out: Overlaps = { corner: unique([...radiusAtoms(""), ...cornerShapeAtoms("")]) };
-  for (const [side, key] of Object.entries(cornerSideKeys)) out[`corner-${side}`] = unique([...radiusAtoms(key), ...cornerShapeAtoms(key)]);
-  for (const [corner, key] of Object.entries(cornerNameKeys)) out[`corner-${corner}`] = unique([...radiusAtoms(key), ...cornerShapeAtoms(key)]);
+  const out: Overlaps = { corner: unique([...cornerRadiusAtoms(""), ...cornerShapeAtoms("")]) };
+  for (const [side, key] of Object.entries(cornerSideKeys)) out[`corner-${side}`] = unique([...cornerRadiusAtoms(key), ...cornerShapeAtoms(key)]);
+  for (const [corner, key] of Object.entries(cornerNameKeys)) out[`corner-${corner}`] = unique([...cornerRadiusAtoms(key), ...cornerShapeAtoms(key)]);
   return out;
 }
 
@@ -230,8 +222,8 @@ const overlaps: Overlaps = {
   ...physicalInsetEdgeMap,
 
   gap: ["column-gap", "row-gap"],
-  "gap-x": ["column-gap"],
-  "gap-y": ["row-gap"],
+  "column-gap": ["column-gap"],
+  "row-gap": ["row-gap"],
   ...Object.fromEntries(gapDecorationLonghandAtoms.map((property) => [property, [property]])),
   "place-content": ["align-content", "justify-content"],
   "align-content": ["align-content"],
@@ -393,8 +385,7 @@ const overlaps: Overlaps = {
   ...borderLonghand("style"),
   ...borderLonghand("color"),
   ...borderShorthand(),
-  ...borderRadiusSideOverlaps(),
-  ...roundedOverlaps(),
+  ...radiusOverlaps(),
   ...cornerShapeOverlaps(),
   ...cornerOverlaps(),
   "border-shape": ["border-shape"],
@@ -564,7 +555,6 @@ for (const key of physicalDirectionKeys) {
   keyword(`border${key ? `-${key}` : ""}`, borderWidthKeywordAtoms(key));
 }
 keyword("outline", "outline-width");
-for (const key of radiusConflictKeys) keyword(`rounded${key ? `-${key}` : ""}`, radiusAtoms(key));
 keyword("divide-x", "divide-x-width");
 keyword("divide-y", "divide-y-width");
 

@@ -1,6 +1,6 @@
 import type { CSSEntries, CSSValueInput, Rule, RuleContext } from "@teacss/core";
 import * as constants from "../constants";
-import { applyColor, cornerMap, defineProperty, directionMap, gradientAnglePattern, gradientRadialShapeSizes, gradientRadialShapes, h, isGradientAngle, makeStaticRules, resolveGradientAngle, resolveGradientDirective, resolveGradientInterpolation, resolveStopColor, resolveThemeVariable } from "../helpers";
+import { applyColor, defineProperty, directionMap, gradientAnglePattern, gradientRadialShapeSizes, gradientRadialShapes, h, isGradientAngle, makeStaticRules, resolveGradientAngle, resolveGradientDirective, resolveGradientInterpolation, resolveStopColor, resolveThemeVariable } from "../helpers";
 import type { Theme } from "../types";
 
 // border default-style mechanism (mirrors outline): width-side utilities emit
@@ -11,7 +11,7 @@ const BORDER_STYLE_VAR = "var(--T-border-style, solid)";
 const BORDER_STYLE_PROP = defineProperty("--T-border-style");
 
 /**
- * Border utilities: border width/color/style, radius (rounded), outline-*, and
+ * Border utilities: border width/color/style, radius, outline-*, and
  * divide-*. TeaCSS colon syntax.
  *
  * Colors reuse the shared colorHandler; widths walk the spacing scale; radius
@@ -22,10 +22,29 @@ const BORDER_STYLE_PROP = defineProperty("--T-border-style");
 const BORDER_DIRS = ["bs", "be", "is", "ie", "x", "y", "r", "l", "t", "b"] as const;
 const dirPattern = `(?:${BORDER_DIRS.join("|")})?`;
 const reqDirPattern = `(?:${BORDER_DIRS.join("|")})`; // required direction (no all-sides empty match)
-const cornerPattern = "(?:bs-is|bs-ie|be-is|be-ie|bs|be|is|ie|tl|tr|bl|br|lt|rt|lb|rb|x|y|r|l|t|b)?";
-const borderRadiusSidePattern = "(?:top|right|bottom|left|block-start|block-end|inline-start|inline-end)";
 const cornerSidePattern = "(?:top|right|bottom|left|block-start|block-end|inline-start|inline-end)";
 const cornerNamePattern = "(?:top-left|top-right|bottom-right|bottom-left|start-start|start-end|end-start|end-end)";
+const radiusSidePropertyMap = {
+  t: "border-top-radius",
+  r: "border-right-radius",
+  b: "border-bottom-radius",
+  l: "border-left-radius",
+  "block-start": "border-block-start-radius",
+  "block-end": "border-block-end-radius",
+  "inline-start": "border-inline-start-radius",
+  "inline-end": "border-inline-end-radius",
+} as const;
+const radiusCornerPropertyMap = {
+  tl: "border-top-left-radius",
+  tr: "border-top-right-radius",
+  br: "border-bottom-right-radius",
+  bl: "border-bottom-left-radius",
+  ss: "border-start-start-radius",
+  se: "border-start-end-radius",
+  es: "border-end-start-radius",
+  ee: "border-end-end-radius",
+} as const;
+const radiusSuffixPattern = "(?:t|r|b|l|tl|tr|br|bl|block-start|block-end|inline-start|inline-end|ss|se|es|ee)";
 const superellipsePattern = /^superellipse\((?:-?(?:\d+(?:\.\d+)?|\.\d+)|-?infinity)\)$/;
 
 // Width side: width + the default-style var on each segment of `dir` (so width-only is visible).
@@ -220,33 +239,18 @@ export const borders: Rule<Theme>[] = [
     { autocomplete: "corner-(top-left|top-right|bottom-left|bottom-right|start-start|start-end|end-start|end-end):[]" },
   ],
 
-  // ── radius (rounded) — no `rd` abbrev ───────────────────────────────────────
-  // W3C CSS Borders 4 side-radius shorthands. Keep these direct property names separate from
-  // `rounded-*`, whose historical behavior writes the corresponding corner longhands.
+  // ── radius — no bare `radius`, no legacy `rounded-*` aliases ───────────────
+  // Side tokens emit the W3C side-radius shorthands; corner tokens emit the
+  // corresponding corner longhands.
   [
-    new RegExp(`^border-(${borderRadiusSidePattern})-radius:(.+)$`),
-    (([, side, s]: string[], { theme }: RuleContext<Theme>) => {
-      const v = radiusValue(s, theme);
-      return v == null ? undefined : { [`border-${side}-radius`]: v };
-    }) as never,
-    { autocomplete: "border-(top|right|bottom|left|block-start|block-end|inline-start|inline-end)-radius:$radius" },
-  ],
-  [
-    new RegExp(`^rounded(?:-(${cornerPattern}))?$`),
-    (([, c = ""]: string[], { theme }: RuleContext<Theme>): CSSEntries | undefined => {
-      const v = resolveThemeVariable(theme, "radius", "DEFAULT") ?? "0.25rem";
-      return (cornerMap[c] ?? [""]).map((i) => [`border${i}-radius`, v]);
-    }) as never,
-    { autocomplete: ["rounded", "rounded-(t|r|b|l|tl|tr|bl|br|bs|be|is|ie|bs-is|bs-ie|be-is|be-ie)"] },
-  ],
-  [
-    new RegExp(`^rounded(?:-(${cornerPattern}))?:(.+)$`),
-    (([, c = "", s]: string[], { theme }: RuleContext<Theme>): CSSEntries | undefined => {
+    new RegExp(`^radius(?:-(${radiusSuffixPattern}))?:(.+)$`),
+    (([, suffix, s]: string[], { theme }: RuleContext<Theme>) => {
       const v = radiusValue(s, theme);
       if (v == null) return;
-      return (cornerMap[c] ?? [""]).map((i) => [`border${i}-radius`, v]);
+      const property = suffix ? (radiusSidePropertyMap[suffix as keyof typeof radiusSidePropertyMap] ?? radiusCornerPropertyMap[suffix as keyof typeof radiusCornerPropertyMap]) : "border-radius";
+      return property == null ? undefined : { [property]: v };
     }) as never,
-    { autocomplete: ["rounded:$radius", "rounded:full", "rounded:none"] },
+    { autocomplete: ["radius:$radius", "radius:full", "radius:none", "radius-(t|r|b|l|tl|tr|br|bl|block-start|block-end|inline-start|inline-end|ss|se|es|ee):$radius"] },
   ],
 
   // ── border-image (source / slice / width / outset / repeat + shorthand) ──────

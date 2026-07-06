@@ -144,43 +144,63 @@ function divideWidthGuidance(value: string, className: string) {
   return `Sets ${axis} to ${width}.`;
 }
 
+const radiusCssProperties: Record<string, string> = {
+  radius: "border-radius",
+  "radius-t": "border-top-radius",
+  "radius-r": "border-right-radius",
+  "radius-b": "border-bottom-radius",
+  "radius-l": "border-left-radius",
+  "radius-block-start": "border-block-start-radius",
+  "radius-block-end": "border-block-end-radius",
+  "radius-inline-start": "border-inline-start-radius",
+  "radius-inline-end": "border-inline-end-radius",
+  "radius-tl": "border-top-left-radius",
+  "radius-tr": "border-top-right-radius",
+  "radius-br": "border-bottom-right-radius",
+  "radius-bl": "border-bottom-left-radius",
+  "radius-ss": "border-start-start-radius",
+  "radius-se": "border-start-end-radius",
+  "radius-es": "border-end-start-radius",
+  "radius-ee": "border-end-end-radius",
+};
+
+function radiusCssProperty(className: string) {
+  const token = className.slice(0, className.indexOf(":"));
+  return radiusCssProperties[token] ?? "border-radius";
+}
+
 function radiusTarget(className: string) {
   const token = className.slice(0, className.indexOf(":"));
-  if (token === "border-radius") return "all corners";
-  if (token === "border-top-radius") return "the top side radius shorthand";
-  if (token === "border-right-radius") return "the right side radius shorthand";
-  if (token === "border-bottom-radius") return "the bottom side radius shorthand";
-  if (token === "border-left-radius") return "the left side radius shorthand";
-  if (token === "border-block-start-radius") return "the block-start side radius shorthand";
-  if (token === "border-block-end-radius") return "the block-end side radius shorthand";
-  if (token === "border-inline-start-radius") return "the inline-start side radius shorthand";
-  if (token === "border-inline-end-radius") return "the inline-end side radius shorthand";
-  const key = token.replace(/^rounded-?/, "");
+  const key = token.replace(/^radius-?/, "");
   if (key === "") return "all corners";
-  if (key === "t") return "the top-left and top-right corners";
-  if (key === "r") return "the top-right and bottom-right corners";
-  if (key === "b") return "the bottom-left and bottom-right corners";
-  if (key === "l") return "the top-left and bottom-left corners";
+  if (key === "t") return "the top side radius shorthand";
+  if (key === "r") return "the right side radius shorthand";
+  if (key === "b") return "the bottom side radius shorthand";
+  if (key === "l") return "the left side radius shorthand";
+  if (key === "block-start") return "the block-start side radius shorthand";
+  if (key === "block-end") return "the block-end side radius shorthand";
+  if (key === "inline-start") return "the inline-start side radius shorthand";
+  if (key === "inline-end") return "the inline-end side radius shorthand";
   if (key === "tl") return "the top-left corner";
   if (key === "tr") return "the top-right corner";
   if (key === "bl") return "the bottom-left corner";
   if (key === "br") return "the bottom-right corner";
-  if (key === "bs") return "the block-start corners";
-  if (key === "be") return "the block-end corners";
-  if (key === "is") return "the inline-start corners";
-  if (key === "ie") return "the inline-end corners";
+  if (key === "ss") return "the start-start logical corner";
+  if (key === "se") return "the start-end logical corner";
+  if (key === "es") return "the end-start logical corner";
+  if (key === "ee") return "the end-end logical corner";
   return `the ${key.replaceAll("-", " ")} logical corner`;
 }
 
-function isBorderRadiusSideShorthand(className: string) {
+function isRadiusSideShorthand(className: string) {
   const token = className.slice(0, className.indexOf(":"));
-  return /^border-(?:top|right|bottom|left|block-start|block-end|inline-start|inline-end)-radius$/.test(token);
+  return /^radius-(?:t|r|b|l|block-start|block-end|inline-start|inline-end)$/.test(token);
 }
 
 function borderRadiusGuidance(value: string, className: string) {
   const target = radiusTarget(className);
-  const sideShorthand = isBorderRadiusSideShorthand(className);
-  const cascade = cascadeGuidance(className.startsWith("border-") ? className.slice(0, className.indexOf(":")) : "border-radius", value);
+  const sideShorthand = isRadiusSideShorthand(className);
+  const cascade = cascadeGuidance(radiusCssProperty(className), value);
   if (cascade) return cascade;
   if (value === "none") return `Removes rounding from ${target}.`;
   if (value === "full") return `Uses a full pill radius on ${target}.`;
@@ -678,55 +698,55 @@ export function BorderRadiusDemo() {
   return (
     <BorderCanvas
       title="border-radius"
-      intro="Corner rounding from the scale, per-corner helpers, and direct CSS side-radius shorthands."
+      intro="Corner rounding from the scale, per-side radius shorthands, and physical or logical corners."
       property="border-radius"
-      label="rounded:"
-      note="rounded:* writes corner longhands for the selected corner set. Direct border-*-radius: prefixes emit the W3C side-radius shorthand when one side needs two independent corner radii or slash syntax."
+      label="radius:"
+      note="radius:* writes border-radius. Side tokens such as radius-t: and radius-block-start: emit the W3C side-radius shorthand; corner tokens such as radius-tl: and radius-ss: emit one corner longhand."
     >
-      <DemoSection label="rounded:none" note="Square corners — no rounding.">
-        <div className="rounded:none border-width:2 border-color:teal-500" style={box}>
+      <DemoSection label="radius:none" note="Square corners - no rounding.">
+        <div className="radius:none border-width:2 border-color:teal-500" style={box}>
           none
         </div>
       </DemoSection>
 
-      <DemoSection label="rounded:1x" note="A small radius from the scale.">
-        <div className="rounded:1x border-width:2 border-color:teal-500" style={box}>
+      <DemoSection label="radius:1x" note="A small radius from the scale.">
+        <div className="radius:1x border-width:2 border-color:teal-500" style={box}>
           1x
         </div>
       </DemoSection>
 
-      <DemoSection label="rounded:3x" note="A larger radius from the scale.">
-        <div className="rounded:3x border-width:2 border-color:teal-500" style={box}>
+      <DemoSection label="radius:3x" note="A larger radius from the scale.">
+        <div className="radius:3x border-width:2 border-color:teal-500" style={box}>
           3x
         </div>
       </DemoSection>
 
-      <DemoSection label="rounded-t:3x" note="Rounds only the top two corners.">
-        <div className="rounded-t:3x border-width:2 border-color:teal-500" style={box}>
-          top corners
+      <DemoSection label="radius-t:3x" note="Uses the top side-radius shorthand.">
+        <div className="radius-t:3x border-width:2 border-color:teal-500" style={box}>
+          top side
         </div>
       </DemoSection>
 
-      <DemoSection label="rounded-tl:4x rounded-br:4x" note="Per-corner radii on opposite corners.">
-        <div className="rounded-tl:4x rounded-br:4x border-width:2 border-color:teal-500" style={box}>
+      <DemoSection label="radius-tl:4x radius-br:4x" note="Per-corner radii on opposite corners.">
+        <div className="radius-tl:4x radius-br:4x border-width:2 border-color:teal-500" style={box}>
           diagonal corners
         </div>
       </DemoSection>
 
-      <DemoSection label="rounded:full" note="A full radius rounds the ends into a pill (or a circle when square).">
-        <div className="rounded:full border-width:2 border-color:teal-500" style={box}>
+      <DemoSection label="radius:full" note="A full radius rounds the ends into a pill (or a circle when square).">
+        <div className="radius:full border-width:2 border-color:teal-500" style={box}>
           pill
         </div>
       </DemoSection>
 
-      <DemoSection label="border-top-radius:[10px_28px]" note="The direct W3C side shorthand maps the first value to the first corner on that side and the second value to the other corner.">
-        <div className="border-top-radius:[10px_28px] border-width:2 border-color:teal-500" style={box}>
+      <DemoSection label="radius-t:[10px_28px]" note="The side shorthand maps the first value to the first corner on that side and the second value to the other corner.">
+        <div className="radius-t:[10px_28px] border-width:2 border-color:teal-500" style={box}>
           top side shorthand
         </div>
       </DemoSection>
 
-      <DemoSection label="border-block-start-radius:[10px_28px/16px_32px]" note="Slash syntax gives each block-start corner separate horizontal and vertical radii.">
-        <div className="border-block-start-radius:[10px_28px/16px_32px] border-width:2 border-color:teal-500" style={box}>
+      <DemoSection label="radius-block-start:[10px_28px/16px_32px]" note="Slash syntax gives each block-start corner separate horizontal and vertical radii.">
+        <div className="radius-block-start:[10px_28px/16px_32px] border-width:2 border-color:teal-500" style={box}>
           logical side shorthand
         </div>
       </DemoSection>
@@ -744,20 +764,20 @@ export function CornerShapeDemo() {
       label="corner-shape:"
       note="corner-shape needs a nonzero radius to be visible. Use corner-shape: for every corner, side shorthands for two corners, and corner-*-*-shape for one physical or logical corner."
     >
-      <DemoSection label="rounded:4x corner-shape:bevel" note="A bevel cuts the radius area with a straight diagonal line.">
-        <div className="rounded:4x corner-shape:bevel border-width:4 border-color:teal-500" style={sample}>
+      <DemoSection label="radius:4x corner-shape:bevel" note="A bevel cuts the radius area with a straight diagonal line.">
+        <div className="radius:4x corner-shape:bevel border-width:4 border-color:teal-500" style={sample}>
           bevel
         </div>
       </DemoSection>
 
-      <DemoSection label="rounded:4x corner-top-shape:[scoop_notch]" note="Side shape shorthands can give the two corners on that side different curves.">
-        <div className="rounded:4x corner-top-shape:[scoop_notch] border-width:4 border-color:teal-500" style={sample}>
+      <DemoSection label="radius:4x corner-top-shape:[scoop_notch]" note="Side shape shorthands can give the two corners on that side different curves.">
+        <div className="radius:4x corner-top-shape:[scoop_notch] border-width:4 border-color:teal-500" style={sample}>
           scoop + notch
         </div>
       </DemoSection>
 
-      <DemoSection label="rounded:4x corner-top-left-shape:superellipse(2)" note="superellipse() exposes the W3C curve parameter directly.">
-        <div className="rounded:4x corner-top-left-shape:superellipse(2) border-width:4 border-color:teal-500" style={sample}>
+      <DemoSection label="radius:4x corner-top-left-shape:superellipse(2)" note="superellipse() exposes the W3C curve parameter directly.">
+        <div className="radius:4x corner-top-left-shape:superellipse(2) border-width:4 border-color:teal-500" style={sample}>
           superellipse
         </div>
       </DemoSection>

@@ -20,7 +20,7 @@ export function ColorCases() {
 
       <section data-case="theme literal and color-like values" className="bg-color:red-500 text-color:blue-400 border-color:slate-600 bg-color:#3b82f6 fill-color:current stroke-color:transparent" />
 
-      <section data-case="numbers scale keywords and strings" className="text-size:16px text-size:sm text-size:lg rounded:4 shadow:md" />
+      <section data-case="numbers scale keywords and strings" className="text-size:16px text-size:sm text-size:lg radius:4 shadow:md" />
 
       <section data-case="important flag and variable sigil" className="bg-color:red-500! p:4! flex! p:$space-4 text-color:$color-card" />
 

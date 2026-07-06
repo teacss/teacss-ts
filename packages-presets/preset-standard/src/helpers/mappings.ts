@@ -107,18 +107,40 @@ export const cornerMap: Record<string, string[]> = {
   "be-ie": ["-end-end"],
 };
 
-export const radiusConflictKeys = ["", "x", "y", "t", "r", "b", "l", "tl", "lt", "tr", "rt", "br", "rb", "bl", "lb", "bs", "be", "is", "ie", "bs-is", "bs-ie", "be-is", "be-ie"] as const;
+export const radiusConflictKeys = ["", "t", "r", "b", "l", "tl", "tr", "br", "bl", "block-start", "block-end", "inline-start", "inline-end", "ss", "se", "es", "ee"] as const;
 
 const radiusConflictOrder = ["top-left", "top-right", "bottom-right", "bottom-left", "start-start", "start-end", "end-start", "end-end"];
+const radiusConflictMap: Record<string, string[]> = {
+  "": radiusConflictOrder.slice(0, 4),
+  t: ["top-left", "top-right"],
+  r: ["top-right", "bottom-right"],
+  b: ["bottom-right", "bottom-left"],
+  l: ["top-left", "bottom-left"],
+  tl: ["top-left"],
+  tr: ["top-right"],
+  br: ["bottom-right"],
+  bl: ["bottom-left"],
+  "block-start": ["start-start", "start-end"],
+  "block-end": ["end-start", "end-end"],
+  "inline-start": ["start-start", "end-start"],
+  "inline-end": ["start-end", "end-end"],
+  bs: ["start-start", "start-end"],
+  be: ["end-start", "end-end"],
+  is: ["start-start", "end-start"],
+  ie: ["start-end", "end-end"],
+  "bs-is": ["start-start"],
+  "bs-ie": ["start-end"],
+  "be-is": ["end-start"],
+  "be-ie": ["end-end"],
+  ss: ["start-start"],
+  se: ["start-end"],
+  es: ["end-start"],
+  ee: ["end-end"],
+};
 
 export function radiusCornersForConflict(key: string): string[] {
-  if (key === "" || key === "x" || key === "y") return radiusConflictOrder.slice(0, 4);
-  const corners = cornerMap[key];
-  if (!corners) return radiusConflictOrder.slice(0, 4);
-  return corners
-    .map((corner) => corner.replace(/^-/, ""))
-    .filter(Boolean)
-    .sort((a, b) => radiusConflictOrder.indexOf(a) - radiusConflictOrder.indexOf(b));
+  const corners = radiusConflictMap[key] ?? radiusConflictOrder;
+  return corners.slice().sort((a, b) => radiusConflictOrder.indexOf(a) - radiusConflictOrder.indexOf(b));
 }
 
 export const placementMap: Record<string, string> = {

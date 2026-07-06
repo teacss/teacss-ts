@@ -29,10 +29,10 @@ context-dependent guessing.
 | spacing | `p:4`, `px:4`, `padding-inline-start:1x`, `m:auto`, `m:-4`, `space-x:4`, `space-inline:4`, `inset-inline:4`, `inset-inline-start:1x`, `top:4` |
 | sizing | `w:4`, `w:1/2`, `h:screen`, `inline-size:full`, `min-block-size:4` |
 | layouts | `display:flex`, `hidden`, `box-sizing:border`, `float:left`, `z-index:10`, `anchor-name:--menu` |
-| flexbox/grids/gutters | `flex-direction:row`, `flex:1`, `gap:4`, `grid-columns:3`, `grid-area:[a]` |
+| flexbox/grids/gutters | `flex-direction:row`, `flex:1`, `gap:4`, `column-gap:2`, `row-gap:4`, `grid-columns:3`, `grid-area:[a]` |
 | alignments | `justify-content:center`, `align-items:center`, `place-self:end` |
 | fonts/typography/decorations/contents | `text:sm`, `font-weight:bold`, `text-color:red-800`, `underline`, `content:[attr(data-label)]` |
-| backgrounds/borders | `bg-color:red-500`, `bg-image:[url(/x.png)]`, `rounded:2x`, `border-color:red-500` |
+| backgrounds/borders | `bg-color:red-500`, `bg-image:[url(/x.png)]`, `radius:2x`, `border-color:red-500` |
 | shadows/graphics/svgs/filters/transforms | `box-shadow:md`, `will-change:transform`, `fill-color:red-500`, `blur:sm`, `scale:110` |
 | transitions/motions/animations | `transition:colors`, `duration:200`, `view-transition-name:card`, `animation:spin` |
 | scrolling/scrollbars/tables/adjustments/navigations | `overscroll:auto`, `scrollbar-width:thin`, `border-collapse`, `cursor:pointer`, `sr-only` |
