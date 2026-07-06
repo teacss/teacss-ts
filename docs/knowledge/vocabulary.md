@@ -100,6 +100,18 @@ Group order:
 | `m:6x` | `margin:var(--spacing-6x);` |
 | … | Storybook 展示剩余 104 条生成示例 |
 
+### space
+
+| 名称 | 结果 |
+|---|---|
+| `space-x:1x` | `--T-space-x-reverse:0;margin-inline-start: calc(var(--spacing-1x) * var(--T-space-x-reverse));margin-inline-end: calc(var(--spacing-1x) * calc(1 - var(--T-space-x-reverse)));` |
+| `space-x:2x` | `--T-space-x-reverse:0;margin-inline-start: calc(var(--spacing-2x) * var(--T-space-x-reverse));margin-inline-end: calc(var(--spacing-2x) * calc(1 - var(--T-space-x-reverse)));` |
+| `space-x:3x` | `--T-space-x-reverse:0;margin-inline-start: calc(var(--spacing-3x) * var(--T-space-x-reverse));margin-inline-end: calc(var(--spacing-3x) * calc(1 - var(--T-space-x-reverse)));` |
+| `space-x:4x` | `--T-space-x-reverse:0;margin-inline-start: calc(var(--spacing-4x) * var(--T-space-x-reverse));margin-inline-end: calc(var(--spacing-4x) * calc(1 - var(--T-space-x-reverse)));` |
+| `space-x:5x` | `--T-space-x-reverse:0;margin-inline-start: calc(var(--spacing-5x) * var(--T-space-x-reverse));margin-inline-end: calc(var(--spacing-5x) * calc(1 - var(--T-space-x-reverse)));` |
+| `space-x:6x` | `--T-space-x-reverse:0;margin-inline-start: calc(var(--spacing-6x) * var(--T-space-x-reverse));margin-inline-end: calc(var(--spacing-6x) * calc(1 - var(--T-space-x-reverse)));` |
+| … | Storybook 展示剩余 12 条生成示例 |
+
 ### inset
 
 | 名称 | 结果 |
@@ -115,18 +127,6 @@ Group order:
 | `right:-2x` | `right:calc(var(--spacing-2x) * -1);` |
 | `left:0` | `left:0;` |
 | … | Storybook 展示剩余 221 条生成示例 |
-
-### space
-
-| 名称 | 结果 |
-|---|---|
-| `space-x:1x` | `--T-space-x-reverse:0;margin-inline-start: calc(var(--spacing-1x) * var(--T-space-x-reverse));margin-inline-end: calc(var(--spacing-1x) * calc(1 - var(--T-space-x-reverse)));` |
-| `space-x:2x` | `--T-space-x-reverse:0;margin-inline-start: calc(var(--spacing-2x) * var(--T-space-x-reverse));margin-inline-end: calc(var(--spacing-2x) * calc(1 - var(--T-space-x-reverse)));` |
-| `space-x:3x` | `--T-space-x-reverse:0;margin-inline-start: calc(var(--spacing-3x) * var(--T-space-x-reverse));margin-inline-end: calc(var(--spacing-3x) * calc(1 - var(--T-space-x-reverse)));` |
-| `space-x:4x` | `--T-space-x-reverse:0;margin-inline-start: calc(var(--spacing-4x) * var(--T-space-x-reverse));margin-inline-end: calc(var(--spacing-4x) * calc(1 - var(--T-space-x-reverse)));` |
-| `space-x:5x` | `--T-space-x-reverse:0;margin-inline-start: calc(var(--spacing-5x) * var(--T-space-x-reverse));margin-inline-end: calc(var(--spacing-5x) * calc(1 - var(--T-space-x-reverse)));` |
-| `space-x:6x` | `--T-space-x-reverse:0;margin-inline-start: calc(var(--spacing-6x) * var(--T-space-x-reverse));margin-inline-end: calc(var(--spacing-6x) * calc(1 - var(--T-space-x-reverse)));` |
-| … | Storybook 展示剩余 12 条生成示例 |
 
 
 ## sizing

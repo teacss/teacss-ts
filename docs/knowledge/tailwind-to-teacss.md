@@ -61,8 +61,8 @@
 | --- | --- |
 | `p-4` `px-4` `py-2` `pt-1` `ps-3` `pe-3` | `p:4` `px:4` `py:2` `pt:1` `px-start:3` `px-end:3` |
 | `m-4` `mx-auto` `-mt-2` `ms-4` | `m:4` `mx:auto` `mt:-2` `mx-start:4` |
-| `inset-4` `inset-inline-4` `inset-block-2` `start-3` `end-3` | `inset:4` `inset-x:4` `inset-y:2` `inset-x-start:3` `inset-x-end:3` |
 | `space-x-4` / `space-y-2` / `-space-x-2` | `space-x:4` / `space-y:2` / `space-x:-2`(rule 输出 `& > * + *`) |
+| `inset-4` `inset-inline-4` `inset-block-2` `start-3` `end-3` | `inset:4` `inset-x:4` `inset-y:2` `inset-x-start:3` `inset-x-end:3` |
 
 TeaCSS 的 `inset-x:` / `inset-y:` 是 spacing family 内的 logical axis 模型,分别输出 `inset-inline` / `inset-block`。Tailwind 的 `inset-x-*` / `inset-y-*` 是 physical pair 时,迁移时用 `left:* right:*` 或 `top:* bottom:*` 保留物理语义。
 

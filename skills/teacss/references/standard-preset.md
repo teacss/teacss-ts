@@ -26,7 +26,7 @@ context-dependent guessing.
 | Family | Examples |
 | --- | --- |
 | variable | `$gap:1rem`, `$brand:#0f766e`, `$x:$y|1rem` |
-| spacing | `p:4`, `px:4`, `px-start:1x`, `m:auto`, `m:-4`, `inset-x:4`, `inset-x-start:1x`, `top:4`, `space-x:4` |
+| spacing | `p:4`, `px:4`, `px-start:1x`, `m:auto`, `m:-4`, `space-x:4`, `inset-x:4`, `inset-x-start:1x`, `top:4` |
 | sizing | `w:4`, `w:1/2`, `h:screen`, `inline-size:full`, `min-block-size:4` |
 | layouts | `display:flex`, `hidden`, `box-sizing:border`, `float:left`, `z-index:10`, `anchor-name:--menu` |
 | flexbox/grids/gutters | `flex-direction:row`, `flex:1`, `gap:4`, `grid-columns:3`, `grid-area:[a]` |
@@ -60,6 +60,7 @@ Spacing and many size rules consume the spacing scale:
 ```txt
 p:4 px:4 py:2 pt:1 pb:1
 m:4 mx:auto mt:-2 mx-start:4
+space-x:4 space-y:2 space-x:reverse
 inset:4 inset-x:4 inset-y:2 inset-x-start:1x top:4
 w:4 w:1/2 w:full h:screen inline-size:full
 ```

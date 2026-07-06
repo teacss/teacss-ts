@@ -12,5 +12,5 @@ type Story = StoryObj<typeof meta>;
 
 export const Padding: Story = standardStory("spacing", "padding", PaddingDemo);
 export const Margin: Story = standardStory("spacing", "margin", MarginDemo);
-export const Inset: Story = standardStory("spacing", "inset", InsetDemo);
 export const Space: Story = standardStory("spacing", "space", SpaceDemo);
+export const Inset: Story = standardStory("spacing", "inset", InsetDemo);

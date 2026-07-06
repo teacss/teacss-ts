@@ -1,4 +1,6 @@
 import { describe, expect, it } from "bun:test";
+import { readFileSync } from "node:fs";
+import { categories } from "../stories/_vocab/categories.ts";
 import { createStandardStoryAudit, parseStandardStories, uniqueProperties } from "./audit-standard-stories.mjs";
 
 describe("audit-standard-stories", () => {
@@ -22,6 +24,21 @@ describe("audit-standard-stories", () => {
     ]);
 
     expect(properties).toEqual(["width", "height"]);
+  });
+
+  it("keeps spacing space before inset in vocabulary and Storybook navigation", () => {
+    const properties = uniqueProperties(categories.spacing);
+    const stories = parseStandardStories(readFileSync(new URL("../stories/spacing/spacing.stories.tsx", import.meta.url), "utf8"));
+
+    expect(properties[0]).toEqual("padding");
+    expect(properties[1]).toEqual("margin");
+    expect(properties[2]).toEqual("space");
+    expect(properties[3]).toEqual("inset");
+
+    expect(stories[0]).toEqual({ category: "spacing", property: "padding", demo: "PaddingDemo" });
+    expect(stories[1]).toEqual({ category: "spacing", property: "margin", demo: "MarginDemo" });
+    expect(stories[2]).toEqual({ category: "spacing", property: "space", demo: "SpaceDemo" });
+    expect(stories[3]).toEqual({ category: "spacing", property: "inset", demo: "InsetDemo" });
   });
 
   it("audits the current standard story surface", () => {

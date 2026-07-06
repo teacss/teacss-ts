@@ -98,8 +98,8 @@ export const categories: Record<string, VocabGroup[]> = {
   spacing: [
     { property: "padding", prefixes: paddingPrefixes, values: spacingValues },
     { property: "margin", prefixes: marginPrefixes, values: [...spacingValues, "auto"] },
-    { property: "inset", prefixes: ["inset", "inset-x", "inset-y", "inset-x-start", "inset-x-end", "inset-y-start", "inset-y-end", "top", "right", "bottom", "left"], values: c.positionEdgeValues },
     { property: "space", prefixes: ["space-x", "space-y"], values: spacingValues },
+    { property: "inset", prefixes: ["inset", "inset-x", "inset-y", "inset-x-start", "inset-x-end", "inset-y-start", "inset-y-end", "top", "right", "bottom", "left"], values: c.positionEdgeValues },
   ],
 
   sizing: [
