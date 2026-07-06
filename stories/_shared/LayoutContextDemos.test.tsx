@@ -1,10 +1,7 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
 import { BreakAfterDemo, BreakBeforeDemo, BreakInsideDemo } from "./LayoutContextDemos";
-
-function exampleHeadingCount(html: string, title: string) {
-  return (html.match(new RegExp(`<h4[^>]*>${title}</h4>`, "g")) ?? []).length;
-}
+import { exampleHeadingCount } from "./testHtmlAssertions";
 
 describe("BreakBeforeDemo", () => {
   it("organizes examples across neutral, forced, page, column, region, and global break values", () => {

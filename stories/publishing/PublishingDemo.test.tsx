@@ -1,10 +1,7 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
+import { exampleHeadingCount } from "../_shared/testHtmlAssertions";
 import { BoxDecorationBreakPublishingDemo, ColumnCountDemo, ColumnFillDemo, ColumnSpanPublishingDemo, ColumnWidthDemo, MarginTrimDemo } from "./PublishingDemo";
-
-function exampleHeadingCount(html: string, title: string) {
-  return (html.match(new RegExp(`<h4[^>]*>${title}</h4>`, "g")) ?? []).length;
-}
 
 describe("ColumnCountDemo", () => {
   it("organizes examples across automatic counts, generated counts, dynamic forms, and globals", () => {

@@ -2,7 +2,7 @@ import type { CSSProperties, ReactNode } from "react";
 import { DemoSection } from "../_shared/DemoCanvas";
 import { LabeledSample } from "../_shared/DemoPrimitives";
 import { cascadeGuidance, type GeneratedVocabTable } from "../_shared/generatedGuidance";
-import { StandardGeneratedDemo, type StandardGeneratedExampleGroup, standardGeneratedReferenceRow } from "../_shared/StandardGeneratedSections";
+import { StandardGeneratedDemo, type StandardGeneratedExampleGroup, standardGeneratedExampleGroups, standardGeneratedReferenceRow } from "../_shared/StandardGeneratedSections";
 import { BrowserGatedCssNote } from "../_shared/SupportNotes";
 import tables from "../_vocab/tables.generated.json";
 
@@ -232,9 +232,8 @@ export function ColumnCountDemo() {
       intro="Sets the preferred number of columns for multi-column content."
       examplesNote="Core column-count examples: automatic layout, generated count tokens, dynamic forms, and cascade keywords."
       extraReferenceRows={columnCountExtraReferenceRows}
-      exampleGroups={[
+      exampleGroups={standardGeneratedExampleGroups("column-count", [
         {
-          title: "column-count",
           note: "column-count:auto lets column-width and available inline size choose the number of columns.",
           samples: [
             {
@@ -244,7 +243,6 @@ export function ColumnCountDemo() {
           ],
         },
         {
-          title: "column-count",
           note: "The generated vocabulary lists the common positive integer counts directly.",
           samples: [
             {
@@ -270,7 +268,6 @@ export function ColumnCountDemo() {
           ],
         },
         {
-          title: "column-count",
           note: "Bracket syntax and value-side variables cover positive integer counts beyond the generated list.",
           samples: [
             {
@@ -284,7 +281,6 @@ export function ColumnCountDemo() {
           ],
         },
         {
-          title: "column-count",
           note: "Cascade keywords inherit, reset, or roll back the preferred column count without changing the utility prefix.",
           samples: [
             {
@@ -309,7 +305,7 @@ export function ColumnCountDemo() {
             },
           ],
         },
-      ]}
+      ])}
     >
       <DemoSection label="column-count:2" note="Splits article copy into two balanced reading columns.">
         <MultiColumnBlock className="column-count:2" />
@@ -325,9 +321,8 @@ export function ColumnWidthDemo() {
       intro="Sets the preferred width of columns in a multi-column container."
       examplesNote="Core column-width examples: automatic layout, generated width values, dynamic forms, and cascade keywords."
       extraReferenceRows={columnWidthExtraReferenceRows}
-      exampleGroups={[
+      exampleGroups={standardGeneratedExampleGroups("column-width", [
         {
-          title: "column-width",
           note: "column-width:auto leaves the preferred column measure to the browser, often paired with a column count.",
           samples: [
             {
@@ -337,7 +332,6 @@ export function ColumnWidthDemo() {
           ],
         },
         {
-          title: "column-width",
           note: "Generated examples cover a bare pixel number and the theme container scale.",
           samples: [
             {
@@ -355,7 +349,6 @@ export function ColumnWidthDemo() {
           ],
         },
         {
-          title: "column-width",
           note: "Bracket syntax and value-side variables cover exact measures outside the generated list.",
           samples: [
             {
@@ -373,7 +366,6 @@ export function ColumnWidthDemo() {
           ],
         },
         {
-          title: "column-width",
           note: "Cascade keywords inherit, reset, or roll back the preferred column width with the same explicit prefix.",
           samples: [
             {
@@ -398,7 +390,7 @@ export function ColumnWidthDemo() {
             },
           ],
         },
-      ]}
+      ])}
     >
       <DemoSection label="column-width:12" note="Creates narrow columns when the container has room.">
         <MultiColumnBlock className="column-width:12" style={{ width: 300 }} />
@@ -414,9 +406,8 @@ export function ColumnFillDemo() {
       intro="Chooses whether multi-column content is balanced across columns or filled sequentially."
       examplesNote="Core column-fill examples: fill keywords, dynamic forms, and cascade keywords."
       extraReferenceRows={columnFillExtraReferenceRows}
-      exampleGroups={[
+      exampleGroups={standardGeneratedExampleGroups("column-fill", [
         {
-          title: "column-fill",
           note: "The generated keywords cover sequential filling, balanced columns, and balancing across fragments.",
           samples: [
             {
@@ -434,7 +425,6 @@ export function ColumnFillDemo() {
           ],
         },
         {
-          title: "column-fill",
           note: "Bracket syntax and value-side variables keep project-specific fill behavior explicit.",
           samples: [
             {
@@ -448,7 +438,6 @@ export function ColumnFillDemo() {
           ],
         },
         {
-          title: "column-fill",
           note: "Cascade keywords inherit, reset, or roll back column-fill with the same explicit prefix.",
           samples: [
             {
@@ -473,7 +462,7 @@ export function ColumnFillDemo() {
             },
           ],
         },
-      ]}
+      ])}
     >
       <DemoSection label="column-fill:balance" note="Balances content so columns end at similar heights.">
         <ColumnFillBlock className="column-fill:balance" label="balanced columns" />
@@ -489,9 +478,8 @@ export function ColumnSpanPublishingDemo() {
       intro="Controls whether an element stays in one column or spans across all columns in a multi-column layout."
       examplesNote="Core column-span examples: span keywords, dynamic forms, and cascade keywords."
       extraReferenceRows={columnSpanExtraReferenceRows}
-      exampleGroups={[
+      exampleGroups={standardGeneratedExampleGroups("column-span", [
         {
-          title: "column-span",
           note: "The generated keywords cover staying in the current column flow or spanning the full column set.",
           samples: [
             {
@@ -505,7 +493,6 @@ export function ColumnSpanPublishingDemo() {
           ],
         },
         {
-          title: "column-span",
           note: "Bracket syntax and value-side variables keep project-specific span behavior explicit.",
           samples: [
             {
@@ -519,7 +506,6 @@ export function ColumnSpanPublishingDemo() {
           ],
         },
         {
-          title: "column-span",
           note: "Cascade keywords inherit, reset, or roll back column-span with the same explicit prefix.",
           samples: [
             {
@@ -544,7 +530,7 @@ export function ColumnSpanPublishingDemo() {
             },
           ],
         },
-      ]}
+      ])}
     >
       <DemoSection label="column-span:all" note="A heading can interrupt the full column set before prose continues below it.">
         <ColumnSpanBlock className="column-span:all" label="spans all columns" />
@@ -560,9 +546,8 @@ export function MarginTrimDemo() {
       intro="Lets a container trim child margins at its own block or inline edges."
       examplesNote="Core margin-trim examples: disabled trimming, axis trims, edge trims, dynamic forms, and cascade keywords."
       extraReferenceRows={marginTrimExtraReferenceRows}
-      exampleGroups={[
+      exampleGroups={standardGeneratedExampleGroups("margin-trim", [
         {
-          title: "margin-trim",
           note: "none leaves child margins untouched, which is useful when the container should preserve normal spacing.",
           samples: [
             {
@@ -572,7 +557,6 @@ export function MarginTrimDemo() {
           ],
         },
         {
-          title: "margin-trim",
           note: "block trims block-start and block-end child margins; inline trims inline-start and inline-end child margins.",
           samples: [
             {
@@ -586,7 +570,6 @@ export function MarginTrimDemo() {
           ],
         },
         {
-          title: "margin-trim",
           note: "Directional values target one container edge at a time for precise generated-document cleanup.",
           samples: [
             {
@@ -608,7 +591,6 @@ export function MarginTrimDemo() {
           ],
         },
         {
-          title: "margin-trim",
           note: "Bracket syntax combines multiple edge keywords, and CSS variables keep project-specific trim sets explicit.",
           samples: [
             {
@@ -622,7 +604,6 @@ export function MarginTrimDemo() {
           ],
         },
         {
-          title: "margin-trim",
           note: "Cascade keywords inherit, reset, or roll back margin trimming without changing the explicit property prefix.",
           samples: [
             {
@@ -647,7 +628,7 @@ export function MarginTrimDemo() {
             },
           ],
         },
-      ]}
+      ])}
     />
   );
 }
@@ -709,9 +690,8 @@ export function BoxDecorationBreakPublishingDemo() {
       title="box-decoration-break"
       intro="Controls how borders/backgrounds render when an inline box wraps lines."
       examplesNote="Core box-decoration-break examples: fragment painting keywords and cascade keywords."
-      exampleGroups={[
+      exampleGroups={standardGeneratedExampleGroups("box-decoration-break", [
         {
-          title: "box-decoration-break",
           note: "slice paints one continuous decoration across wrapped fragments; clone paints each fragment independently.",
           samples: [
             {
@@ -725,7 +705,6 @@ export function BoxDecorationBreakPublishingDemo() {
           ],
         },
         {
-          title: "box-decoration-break",
           note: "Cascade keywords inherit, reset, or roll back fragment decoration behavior with the same explicit prefix.",
           samples: [
             {
@@ -750,7 +729,7 @@ export function BoxDecorationBreakPublishingDemo() {
             },
           ],
         },
-      ]}
+      ])}
     >
       <DemoSection label="box-decoration:slice" note="The border and background are sliced across wrapped line fragments.">
         <BoxDecorationInlineSample className="box-decoration:slice">this highlighted phrase wraps onto two lines</BoxDecorationInlineSample>

@@ -13,6 +13,7 @@ type GeneratedExampleSample = {
 };
 
 export type StandardGeneratedExampleGroup = CoreExampleGroup<GeneratedExampleSample>;
+export type StandardGeneratedExampleGroupInput = Omit<StandardGeneratedExampleGroup, "title">;
 
 type DemoSectionProps = {
   children: ReactNode;
@@ -62,6 +63,10 @@ export function standardGeneratedReferenceRow(className: string, css: string, gu
 
 export function standardGeneratedRows(table: GeneratedVocabTable, property: string, guidance: (value: string, className: string) => ReactNode) {
   return rowsForGeneratedGuidance(table, property, guidance);
+}
+
+export function standardGeneratedExampleGroups(title: ReactNode, groups: readonly StandardGeneratedExampleGroupInput[]): readonly StandardGeneratedExampleGroup[] {
+  return groups.map((group) => ({ ...group, title }));
 }
 
 function dataKey(value: ReactNode) {
