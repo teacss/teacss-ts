@@ -96,6 +96,14 @@ function GuidedTransitionDemo({ title, intro, property, label, note, guidance, c
   );
 }
 
+function ViewTransitionDemo({ children, intro, note, property, referenceNote }: { children: ReactNode; intro: ReactNode; note: ReactNode; property: "view-transition-class" | "view-transition-group" | "view-transition-scope"; referenceNote: ReactNode }) {
+  return (
+    <StandardGeneratedDemo anchorPrefix={`transition-${property}`} guidance={(value) => viewTransitionGuidance(property, value)} intro={intro} label={property} note={note} property={property} referenceNote={referenceNote} splitDemoSections table={transitionTable} title={property}>
+      {children}
+    </StandardGeneratedDemo>
+  );
+}
+
 export function TransitionDemo() {
   return (
     <GuidedTransitionDemo title="transition" intro="The transition shorthand animates a state change with TeaCSS's common UI defaults." property="transition" label="transition" note="Put transition on the element whose hover, focus, active, or data-state styles will change." guidance={transitionGuidance}>
@@ -283,16 +291,11 @@ function MiniPage({ active = false }: { active?: boolean }) {
 
 export function ViewTransitionScopeDemo() {
   return (
-    <StandardGeneratedDemo
-      anchorPrefix="transition-view-transition-scope"
-      guidance={(value) => viewTransitionGuidance("view-transition-scope", value)}
+    <ViewTransitionDemo
       intro="Limits which subtree contributes to a View Transition capture."
-      label="view-transition-scope:"
       note="Use scope tokens on a subtree boundary when only part of the page should participate in a transition capture."
       property="view-transition-scope"
       referenceNote="CSS keywords and global keywords for view-transition-scope."
-      table={transitionTable}
-      title="view-transition-scope"
     >
       <DemoSection label="view-transition-scope:none" note="Keeps this subtree out of the View Transition capture.">
         <ViewTransitionPanel className="view-transition-scope:none" title="local update only" detail="no transition capture">
@@ -304,23 +307,13 @@ export function ViewTransitionScopeDemo() {
           <MiniPage active />
         </ViewTransitionPanel>
       </DemoSection>
-    </StandardGeneratedDemo>
+    </ViewTransitionDemo>
   );
 }
 
 export function ViewTransitionGroupDemo() {
   return (
-    <StandardGeneratedDemo
-      anchorPrefix="transition-view-transition-group"
-      guidance={(value) => viewTransitionGuidance("view-transition-group", value)}
-      intro="Controls how an element participates in View Transition grouping."
-      label="view-transition-group:"
-      note="Use grouping tokens to keep captured elements together or name related transition groups."
-      property="view-transition-group"
-      referenceNote="CSS keywords, named groups, and global keywords for view-transition-group."
-      table={transitionTable}
-      title="view-transition-group"
-    >
+    <ViewTransitionDemo intro="Controls how an element participates in View Transition grouping." note="Use grouping tokens to keep captured elements together or name related transition groups." property="view-transition-group" referenceNote="CSS keywords, named groups, and global keywords for view-transition-group.">
       <DemoSection label="view-transition-group:normal" note="Uses the default grouping behavior for the captured element.">
         <ViewTransitionPanel className="view-transition-group:normal" title="normal group" detail="default transition group">
           <MiniPage />
@@ -340,22 +333,17 @@ export function ViewTransitionGroupDemo() {
           </div>
         </ViewTransitionPanel>
       </DemoSection>
-    </StandardGeneratedDemo>
+    </ViewTransitionDemo>
   );
 }
 
 export function ViewTransitionClassDemo() {
   return (
-    <StandardGeneratedDemo
-      anchorPrefix="transition-view-transition-class"
-      guidance={(value) => viewTransitionGuidance("view-transition-class", value)}
+    <ViewTransitionDemo
       intro="Assigns one or more classes to generated View Transition pseudo-elements."
-      label="view-transition-class:"
       note="Use class tokens when generated View Transition pseudo-elements need shared styling hooks."
       property="view-transition-class"
       referenceNote="CSS keywords and TeaCSS-supported class name forms for view-transition-class."
-      table={transitionTable}
-      title="view-transition-class"
     >
       <DemoSection label="view-transition-class:none" note="Does not add an extra transition class to the generated pseudo-elements.">
         <ViewTransitionPanel className="view-transition-class:none" title="unclassified transition" detail="default pseudo-element styling">
@@ -372,6 +360,6 @@ export function ViewTransitionClassDemo() {
           <div style={{ padding: 10, background: viewAccent, color: "#fff", fontWeight: 700 }}>featured card</div>
         </ViewTransitionPanel>
       </DemoSection>
-    </StandardGeneratedDemo>
+    </ViewTransitionDemo>
   );
 }

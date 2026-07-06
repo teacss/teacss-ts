@@ -104,15 +104,17 @@ function transformGuidance(property: string, value: string) {
 }
 
 function TransformCanvas({ property, intro, children }: { property: string; intro: ReactNode; children: ReactNode }) {
+  const note = "Hover any token for usage and emitted CSS.";
   return (
     <StandardGeneratedDemo
       anchorPrefix={`transforms-${property}`}
       guidance={(value) => transformGuidance(property, value)}
       intro={intro}
       label={`${property}:`}
-      note="Hover any token for usage and emitted CSS."
+      note={note}
       property={property}
       referenceNote={`CSS transform keywords, TeaCSS-supported forms, and global keywords for ${property}.`}
+      splitDemoSections
       table={transformsTable}
       title={property}
     >

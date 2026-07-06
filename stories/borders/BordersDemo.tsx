@@ -331,7 +331,7 @@ function borderGuidance(property: string, value: string, className: string) {
 
 function BorderCanvas({ title, intro, property, label, note, children }: { title: string; intro: ReactNode; property: string; label: ReactNode; note: ReactNode; children: ReactNode }) {
   return (
-    <StandardGeneratedDemo anchorPrefix={`borders-${property}`} guidance={(value, className) => borderGuidance(property, value, className)} intro={intro} label={label} note={note} property={property} table={bordersTable} title={title}>
+    <StandardGeneratedDemo anchorPrefix={`borders-${property}`} guidance={(value, className) => borderGuidance(property, value, className)} intro={intro} label={label} note={note} property={property} splitDemoSections table={bordersTable} title={title}>
       {children}
     </StandardGeneratedDemo>
   );
@@ -471,27 +471,27 @@ const borderColorSamples = [
 
 const borderColorExampleGroups: readonly CoreExampleGroup<BorderSample>[] = [
   {
-    title: "Theme palette",
+    title: "border-color",
     note: "Use palette tokens for stable border colors that follow TeaCSS theme variables.",
     samples: borderColorSamples.slice(0, 2),
   },
   {
-    title: "Directional edges",
+    title: "border-color",
     note: "Physical and logical edge prefixes override one side or axis while the base border keeps the other edges readable.",
     samples: borderColorSamples.slice(2, 3),
   },
   {
-    title: "Opacity suffix",
+    title: "border-color",
     note: "Add /NN when the same color needs alpha. TeaCSS emits a color-mix() form, keeping the source token readable.",
     samples: borderColorSamples.slice(3, 4),
   },
   {
-    title: "CSS variable fallback",
+    title: "border-color",
     note: "Use $name|fallback when the border color is supplied at runtime but still needs a predictable fallback color.",
     samples: borderColorSamples.slice(4, 5),
   },
   {
-    title: "CSS color keywords and arbitrary colors",
+    title: "border-color",
     note: "Raw CSS color keywords and bracketed arbitrary colors work when the value is not part of the TeaCSS theme palette.",
     samples: borderColorSamples.slice(5),
   },
@@ -554,12 +554,12 @@ const borderRepeatSamples = [
 ] as const;
 const borderRepeatExampleGroups: readonly CoreExampleGroup<BorderSample>[] = [
   {
-    title: "Stretch and tile",
+    title: "border-repeat",
     note: "stretch scales each border-image slice to fill the edge. repeat tiles the slices and clips partial tiles.",
     samples: borderRepeatSamples.slice(0, 2),
   },
   {
-    title: "Fit whole tiles",
+    title: "border-repeat",
     note: "round scales whole tiles to fit exactly, while space distributes leftover room between whole tiles.",
     samples: borderRepeatSamples.slice(2),
   },

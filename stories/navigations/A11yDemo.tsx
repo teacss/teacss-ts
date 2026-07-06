@@ -122,7 +122,7 @@ export function ForcedColorAdjustDemo() {
       <A11yCoreExamples
         groups={[
           {
-            title: "CSS keywords",
+            title: "forced-color-adjust",
             note: "Use this sparingly; forced-colors overrides usually improve accessibility for users who enabled them.",
             samples: [
               <LabeledSample key="none" label="forced-color-adjust:none">

@@ -169,7 +169,7 @@ function textGuidance(property: string, value: string, className: string): React
 
 function TextCanvas({ title, intro, property, label, note, children }: { title: string; intro: ReactNode; property: string; label: ReactNode; note: ReactNode; children: ReactNode }) {
   return (
-    <StandardGeneratedDemo anchorPrefix={`text-${property}`} guidance={(value, className) => textGuidance(property, value, className)} intro={intro} label={label} note={note} property={property} table={textTable} title={title}>
+    <StandardGeneratedDemo anchorPrefix={`text-${property}`} guidance={(value, className) => textGuidance(property, value, className)} intro={intro} label={label} note={note} property={property} splitDemoSections table={textTable} title={title}>
       {children}
     </StandardGeneratedDemo>
   );

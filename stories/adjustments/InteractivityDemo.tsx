@@ -1,14 +1,34 @@
-import type { ReactNode } from "react";
+import { Children, Fragment, isValidElement, type ReactNode } from "react";
+import { DemoCanvasWithReference, DemoSection } from "../_shared/DemoCanvas";
 import { demoChip, demoFrame } from "../_shared/DemoPrimitives";
 import { cascadeGuidance, type GeneratedVocabTable } from "../_shared/generatedGuidance";
 import { rulePreviewRow } from "../_shared/RuleTokenGallery";
-import { StandardGeneratedDemo } from "../_shared/StandardGeneratedSections";
+import { StandardGeneratedTokenReference, standardGeneratedRows } from "../_shared/StandardGeneratedSections";
+import { type CoreExampleGroup, CoreExampleGroups } from "../_shared/StandardStorySections";
 import { BrowserGatedCssNote } from "../_shared/SupportNotes";
 import tables from "../_vocab/tables.generated.json";
 
 const frame = demoFrame;
 const chip = { ...demoChip, padding: "6px 10px", background: "#fff" } as const;
 export const adjustmentsTable = { ...tables.adjustments, ...tables.navigations } as GeneratedVocabTable;
+const adjustmentExamplesCss = `
+[data-adjustment-example-samples] {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
+[data-adjustment-example-samples] > * {
+  min-width: 0;
+}
+`;
+
+type AdjustmentExampleGroup = CoreExampleGroup<ReactNode>;
+type AdjustmentDemoSectionProps = {
+  children: ReactNode;
+  label: string;
+  note?: ReactNode;
+};
 
 // Per-property demos: each renders above its property's reference list.
 
@@ -196,11 +216,90 @@ export function interactivityGuidance(property: string, value: string, className
   return `Uses ${className} to set ${property} to ${value}.`;
 }
 
-function InteractivityCanvas({ title, intro, property, label = `${property}:`, note, children }: { title: string; intro: ReactNode; property: string; label?: ReactNode; note: ReactNode; children: ReactNode }) {
+function isAdjustmentDemoSection(child: ReactNode): child is React.ReactElement<AdjustmentDemoSectionProps> {
+  return isValidElement<AdjustmentDemoSectionProps>(child) && child.type === DemoSection;
+}
+
+function adjustmentExampleGroupsFromChildren(children: ReactNode, fallbackTitle: ReactNode, fallbackNote: ReactNode) {
+  const groups: AdjustmentExampleGroup[] = [];
+  const leading: ReactNode[] = [];
+
+  for (const child of Children.toArray(children)) {
+    if (isAdjustmentDemoSection(child)) {
+      groups.push({
+        title: fallbackTitle,
+        note: child.props.note,
+        samples: [child.props.children],
+      });
+      continue;
+    }
+
+    leading.push(child);
+  }
+
+  if (!groups.length) {
+    return {
+      groups: [{ title: fallbackTitle, note: fallbackNote, samples: [children] }],
+      leading: [],
+    };
+  }
+
+  return { groups, leading };
+}
+
+function AdjustmentCoreExamples({ groups, leading }: { groups: readonly AdjustmentExampleGroup[]; leading?: readonly ReactNode[] }) {
   return (
-    <StandardGeneratedDemo anchorPrefix={`adjustments-${property}`} guidance={(value, className) => interactivityGuidance(property, value, className)} intro={intro} label={label} note={note} property={property} table={adjustmentsTable} title={title}>
+    <>
+      {leading?.length ? <div data-adjustment-example-samples="">{leading}</div> : null}
+      <CoreExampleGroups
+        groups={groups}
+        listAttribute="data-adjustment-example-list"
+        renderSamples={(group) => (
+          <div data-adjustment-example-samples="">
+            {group.samples.map((sample, index) => (
+              <Fragment key={index}>{sample}</Fragment>
+            ))}
+          </div>
+        )}
+        rowAttribute="data-adjustment-example-row"
+      />
+      <style>{adjustmentExamplesCss}</style>
+    </>
+  );
+}
+
+export function AdjustmentGeneratedCanvas({
+  children,
+  examplesNote = "Core adjustment examples: representative authored examples for the main TeaCSS forms on this page.",
+  intro,
+  note,
+  property,
+  referenceNote,
+  title,
+}: {
+  children: ReactNode;
+  examplesNote?: ReactNode;
+  intro: ReactNode;
+  note: ReactNode;
+  property: string;
+  referenceNote?: ReactNode;
+  title: ReactNode;
+}) {
+  const rows = standardGeneratedRows(adjustmentsTable, property, (value, className) => interactivityGuidance(property, value, className));
+  const examples = adjustmentExampleGroupsFromChildren(children, property, note);
+
+  return (
+    <DemoCanvasWithReference title={title} intro={intro} examplesNote={examplesNote} reference={<StandardGeneratedTokenReference anchorPrefix={`adjustments-${property}`} property={property} rows={rows} />} referenceNote={referenceNote ?? `CSS keywords, TeaCSS-supported forms, and global keywords for ${property}.`}>
+      <AdjustmentCoreExamples groups={examples.groups} leading={examples.leading} />
+    </DemoCanvasWithReference>
+  );
+}
+
+function InteractivityCanvas({ title, intro, property, note, children }: { title: string; intro: ReactNode; property: string; label?: ReactNode; note: ReactNode; children: ReactNode }) {
+  return (
+    <AdjustmentGeneratedCanvas intro={intro} note={note} property={property} title={title}>
       {children}
-    </StandardGeneratedDemo>
+    </AdjustmentGeneratedCanvas>
   );
 }
 

@@ -1,9 +1,8 @@
 import type { CSSProperties, ReactNode } from "react";
 import { DemoSection } from "../_shared/DemoCanvas";
 import { LabeledSample } from "../_shared/DemoPrimitives";
-import { StandardGeneratedDemo } from "../_shared/StandardGeneratedSections";
 import { BrowserGatedCssNote } from "../_shared/SupportNotes";
-import { adjustmentsTable, interactivityGuidance } from "./InteractivityDemo";
+import { AdjustmentGeneratedCanvas } from "./InteractivityDemo";
 
 const frame = { outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)", background: "color-mix(in oklab, currentColor 3%, transparent)", padding: 10 } as const;
 const muted = "color-mix(in oklab, currentColor 58%, transparent)";
@@ -103,11 +102,11 @@ function PrintSheet({ className, title, exact = false }: { className: string; ti
   );
 }
 
-function AuthoredInteractivityCanvas({ title, intro, property = title, label = `${property}:`, note = `Representative authored examples for ${property}.`, children }: { title: string; intro: ReactNode; property?: string; label?: ReactNode; note?: ReactNode; children: ReactNode }) {
+function AuthoredInteractivityCanvas({ title, intro, property = title, note = `Representative authored examples for ${property}.`, children }: { title: string; intro: ReactNode; property?: string; note?: ReactNode; children: ReactNode }) {
   return (
-    <StandardGeneratedDemo anchorPrefix={`adjustments-${property}`} guidance={(value, className) => interactivityGuidance(property, value, className)} intro={intro} label={label} note={note} property={property} table={adjustmentsTable} title={title}>
+    <AdjustmentGeneratedCanvas intro={intro} note={note} property={property} title={title}>
       {children}
-    </StandardGeneratedDemo>
+    </AdjustmentGeneratedCanvas>
   );
 }
 

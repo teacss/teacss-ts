@@ -1,5 +1,5 @@
-import type { ReactNode } from "react";
-import { DemoCanvasWithReference } from "./DemoCanvas";
+import { Children, isValidElement, type ReactElement, type ReactNode } from "react";
+import { DemoCanvasWithReference, DemoSection } from "./DemoCanvas";
 import { type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "./generatedGuidance";
 import type { RuleReferenceGroup, RuleReferenceSubgroup } from "./RuleTokenGallery";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "./StandardStorySections";
@@ -13,6 +13,12 @@ type GeneratedExampleSample = {
 };
 
 export type StandardGeneratedExampleGroup = CoreExampleGroup<GeneratedExampleSample>;
+
+type DemoSectionProps = {
+  children: ReactNode;
+  label: string;
+  note?: ReactNode;
+};
 
 type StandardGeneratedTokenReferenceProps = {
   anchorPrefix: string;
@@ -39,6 +45,7 @@ type StandardGeneratedDemoProps = {
   property: string;
   referenceNote?: ReactNode;
   rowAttribute?: DataAttribute;
+  splitDemoSections?: boolean;
   table: GeneratedVocabTable;
   title: ReactNode;
 };
@@ -67,6 +74,41 @@ function defaultIsSupportedForm(row: GeneratedGuidanceRow) {
   if (/^-?\d/.test(row.value)) return true;
   if (row.value.startsWith("url(")) return true;
   return false;
+}
+
+function isDemoSection(child: ReactNode): child is ReactElement<DemoSectionProps> {
+  return isValidElement<DemoSectionProps>(child) && child.type === DemoSection;
+}
+
+function exampleGroupsFromDemoSections(children: ReactNode, title: ReactNode, note: ReactNode): readonly StandardGeneratedExampleGroup[] {
+  const groups: StandardGeneratedExampleGroup[] = [];
+  const leading: ReactNode[] = [];
+
+  for (const child of Children.toArray(children)) {
+    if (isDemoSection(child)) {
+      groups.push({
+        title,
+        note: child.props.note,
+        samples: [{ key: `section-${groups.length}`, node: child.props.children }],
+      });
+      continue;
+    }
+
+    leading.push(child);
+  }
+
+  if (!groups.length) {
+    return [{ title, note, samples: [{ key: "fallback", node: children }] }];
+  }
+
+  if (leading.length) {
+    groups[0] = {
+      ...groups[0],
+      samples: [...leading.map((node, index) => ({ key: `leading-${index}`, node })), ...groups[0].samples],
+    };
+  }
+
+  return groups;
 }
 
 const groupedCssKeywordProperties = {
@@ -246,18 +288,23 @@ export function StandardGeneratedDemo({
   property,
   referenceNote,
   rowAttribute,
+  splitDemoSections,
   table,
   title,
 }: StandardGeneratedDemoProps) {
   const rows = standardGeneratedRows(table, property, guidance);
   const key = dataKey(title);
-  const groups: readonly StandardGeneratedExampleGroup[] = exampleGroups ?? [
-    {
-      title: label ?? `${property}:`,
-      note,
-      samples: [{ key, node: children }],
-    },
-  ];
+  const groups: readonly StandardGeneratedExampleGroup[] =
+    exampleGroups ??
+    (splitDemoSections
+      ? exampleGroupsFromDemoSections(children, property, note)
+      : [
+          {
+            title: label ?? `${property}:`,
+            note,
+            samples: [{ key, node: children }],
+          },
+        ]);
 
   return (
     <DemoCanvasWithReference

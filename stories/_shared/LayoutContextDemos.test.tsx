@@ -2,16 +2,15 @@ import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
 import { BreakAfterDemo, BreakBeforeDemo, BreakInsideDemo } from "./LayoutContextDemos";
 
+function exampleHeadingCount(html: string, title: string) {
+  return (html.match(new RegExp(`<h4[^>]*>${title}</h4>`, "g")) ?? []).length;
+}
+
 describe("BreakBeforeDemo", () => {
   it("organizes examples across neutral, forced, page, column, region, and global break values", () => {
     const html = renderToStaticMarkup(<BreakBeforeDemo />);
 
-    expect(html.includes("Neutral breaks")).toEqual(true);
-    expect(html.includes("Forced breaks")).toEqual(true);
-    expect(html.includes("Page breaks")).toEqual(true);
-    expect(html.includes("Column breaks")).toEqual(true);
-    expect(html.includes("Region breaks")).toEqual(true);
-    expect(html.includes("Global keywords")).toEqual(true);
+    expect(exampleHeadingCount(html, "break-before")).toEqual(6);
     expect(html.includes("break-before:auto")).toEqual(true);
     expect(html.includes("break-before:avoid")).toEqual(true);
     expect(html.includes("break-before:always")).toEqual(true);
@@ -38,12 +37,7 @@ describe("BreakAfterDemo", () => {
   it("organizes examples across neutral, forced, page, column, region, and global break values", () => {
     const html = renderToStaticMarkup(<BreakAfterDemo />);
 
-    expect(html.includes("Neutral breaks")).toEqual(true);
-    expect(html.includes("Forced breaks")).toEqual(true);
-    expect(html.includes("Page breaks")).toEqual(true);
-    expect(html.includes("Column breaks")).toEqual(true);
-    expect(html.includes("Region breaks")).toEqual(true);
-    expect(html.includes("Global keywords")).toEqual(true);
+    expect(exampleHeadingCount(html, "break-after")).toEqual(6);
     expect(html.includes("break-after:auto")).toEqual(true);
     expect(html.includes("break-after:avoid")).toEqual(true);
     expect(html.includes("break-after:always")).toEqual(true);
@@ -70,12 +64,7 @@ describe("BreakInsideDemo", () => {
   it("organizes examples across neutral, avoid, page, column, region, and global break values", () => {
     const html = renderToStaticMarkup(<BreakInsideDemo />);
 
-    expect(html.includes("Neutral splitting")).toEqual(true);
-    expect(html.includes("Avoid all breaks")).toEqual(true);
-    expect(html.includes("Page splits")).toEqual(true);
-    expect(html.includes("Column splits")).toEqual(true);
-    expect(html.includes("Region splits")).toEqual(true);
-    expect(html.includes("Global keywords")).toEqual(true);
+    expect(exampleHeadingCount(html, "break-inside")).toEqual(6);
     expect(html.includes("break-inside:auto")).toEqual(true);
     expect(html.includes("break-inside:avoid")).toEqual(true);
     expect(html.includes("break-inside:avoid-page")).toEqual(true);

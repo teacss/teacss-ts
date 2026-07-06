@@ -91,7 +91,7 @@ export function CoreExampleGroups<TSample, TGroup extends CoreExampleGroup<TSamp
     <section style={examplesStack} aria-label="Examples">
       <div style={exampleList} {...dataAttribute(listAttribute)}>
         {groups.map((group, index) => (
-          <article key={typeof group.title === "string" || typeof group.title === "number" ? group.title : index} {...dataAttribute(rowAttribute)}>
+          <article key={typeof group.title === "string" || typeof group.title === "number" ? `${group.title}-${index}` : index} {...dataAttribute(rowAttribute)}>
             <div style={exampleInfo}>
               <h4 style={exampleTitle}>{group.title}</h4>
               <p style={exampleNote}>{group.note}</p>

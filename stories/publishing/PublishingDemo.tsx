@@ -77,6 +77,7 @@ function PublishingCanvas({ title, intro, property = title, label = `${property}
       note={note}
       property={property}
       referenceNote={referenceNote}
+      splitDemoSections
       table={publishingTable}
       title={title}
     >
@@ -233,7 +234,7 @@ export function ColumnCountDemo() {
       extraReferenceRows={columnCountExtraReferenceRows}
       exampleGroups={[
         {
-          title: "Automatic count",
+          title: "column-count",
           note: "column-count:auto lets column-width and available inline size choose the number of columns.",
           samples: [
             {
@@ -243,7 +244,7 @@ export function ColumnCountDemo() {
           ],
         },
         {
-          title: "Generated counts",
+          title: "column-count",
           note: "The generated vocabulary lists the common positive integer counts directly.",
           samples: [
             {
@@ -269,7 +270,7 @@ export function ColumnCountDemo() {
           ],
         },
         {
-          title: "Dynamic values",
+          title: "column-count",
           note: "Bracket syntax and value-side variables cover positive integer counts beyond the generated list.",
           samples: [
             {
@@ -283,7 +284,7 @@ export function ColumnCountDemo() {
           ],
         },
         {
-          title: "Global keywords",
+          title: "column-count",
           note: "Cascade keywords inherit, reset, or roll back the preferred column count without changing the utility prefix.",
           samples: [
             {
@@ -326,7 +327,7 @@ export function ColumnWidthDemo() {
       extraReferenceRows={columnWidthExtraReferenceRows}
       exampleGroups={[
         {
-          title: "Automatic width",
+          title: "column-width",
           note: "column-width:auto leaves the preferred column measure to the browser, often paired with a column count.",
           samples: [
             {
@@ -336,7 +337,7 @@ export function ColumnWidthDemo() {
           ],
         },
         {
-          title: "Generated widths",
+          title: "column-width",
           note: "Generated examples cover a bare pixel number and the theme container scale.",
           samples: [
             {
@@ -354,7 +355,7 @@ export function ColumnWidthDemo() {
           ],
         },
         {
-          title: "Dynamic values",
+          title: "column-width",
           note: "Bracket syntax and value-side variables cover exact measures outside the generated list.",
           samples: [
             {
@@ -372,7 +373,7 @@ export function ColumnWidthDemo() {
           ],
         },
         {
-          title: "Global keywords",
+          title: "column-width",
           note: "Cascade keywords inherit, reset, or roll back the preferred column width with the same explicit prefix.",
           samples: [
             {
@@ -415,7 +416,7 @@ export function ColumnFillDemo() {
       extraReferenceRows={columnFillExtraReferenceRows}
       exampleGroups={[
         {
-          title: "Fill keywords",
+          title: "column-fill",
           note: "The generated keywords cover sequential filling, balanced columns, and balancing across fragments.",
           samples: [
             {
@@ -433,7 +434,7 @@ export function ColumnFillDemo() {
           ],
         },
         {
-          title: "Dynamic values",
+          title: "column-fill",
           note: "Bracket syntax and value-side variables keep project-specific fill behavior explicit.",
           samples: [
             {
@@ -447,7 +448,7 @@ export function ColumnFillDemo() {
           ],
         },
         {
-          title: "Global keywords",
+          title: "column-fill",
           note: "Cascade keywords inherit, reset, or roll back column-fill with the same explicit prefix.",
           samples: [
             {
@@ -490,7 +491,7 @@ export function ColumnSpanPublishingDemo() {
       extraReferenceRows={columnSpanExtraReferenceRows}
       exampleGroups={[
         {
-          title: "Span keywords",
+          title: "column-span",
           note: "The generated keywords cover staying in the current column flow or spanning the full column set.",
           samples: [
             {
@@ -504,7 +505,7 @@ export function ColumnSpanPublishingDemo() {
           ],
         },
         {
-          title: "Dynamic values",
+          title: "column-span",
           note: "Bracket syntax and value-side variables keep project-specific span behavior explicit.",
           samples: [
             {
@@ -518,7 +519,7 @@ export function ColumnSpanPublishingDemo() {
           ],
         },
         {
-          title: "Global keywords",
+          title: "column-span",
           note: "Cascade keywords inherit, reset, or roll back column-span with the same explicit prefix.",
           samples: [
             {
@@ -561,7 +562,7 @@ export function MarginTrimDemo() {
       extraReferenceRows={marginTrimExtraReferenceRows}
       exampleGroups={[
         {
-          title: "No trimming",
+          title: "margin-trim",
           note: "none leaves child margins untouched, which is useful when the container should preserve normal spacing.",
           samples: [
             {
@@ -571,7 +572,7 @@ export function MarginTrimDemo() {
           ],
         },
         {
-          title: "Axis trimming",
+          title: "margin-trim",
           note: "block trims block-start and block-end child margins; inline trims inline-start and inline-end child margins.",
           samples: [
             {
@@ -585,7 +586,7 @@ export function MarginTrimDemo() {
           ],
         },
         {
-          title: "Edge trimming",
+          title: "margin-trim",
           note: "Directional values target one container edge at a time for precise generated-document cleanup.",
           samples: [
             {
@@ -607,7 +608,7 @@ export function MarginTrimDemo() {
           ],
         },
         {
-          title: "Dynamic values",
+          title: "margin-trim",
           note: "Bracket syntax combines multiple edge keywords, and CSS variables keep project-specific trim sets explicit.",
           samples: [
             {
@@ -621,7 +622,7 @@ export function MarginTrimDemo() {
           ],
         },
         {
-          title: "Global keywords",
+          title: "margin-trim",
           note: "Cascade keywords inherit, reset, or roll back margin trimming without changing the explicit property prefix.",
           samples: [
             {
@@ -710,7 +711,7 @@ export function BoxDecorationBreakPublishingDemo() {
       examplesNote="Core box-decoration-break examples: fragment painting keywords and cascade keywords."
       exampleGroups={[
         {
-          title: "Fragment keywords",
+          title: "box-decoration-break",
           note: "slice paints one continuous decoration across wrapped fragments; clone paints each fragment independently.",
           samples: [
             {
@@ -724,7 +725,7 @@ export function BoxDecorationBreakPublishingDemo() {
           ],
         },
         {
-          title: "Global keywords",
+          title: "box-decoration-break",
           note: "Cascade keywords inherit, reset, or roll back fragment decoration behavior with the same explicit prefix.",
           samples: [
             {

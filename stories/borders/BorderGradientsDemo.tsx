@@ -229,6 +229,7 @@ function GradientBorderCanvas({ property, intro, children }: { property: string;
       label={`${property}:`}
       note="Hover any gradient-border token for usage and emitted border-image CSS."
       property={property}
+      splitDemoSections
       table={bordersTable}
       title={property}
     >
@@ -292,32 +293,32 @@ const borderRadialSamples = [
 
 const borderRadialExampleGroups: readonly CoreExampleGroup<BorderGradientSample>[] = [
   {
-    title: "Default gradient",
+    title: "border-radial",
     note: "border-radial creates a radial-gradient border image. Pair it with a border width and from/to stops so the border has visible paint.",
     samples: borderRadialSamples.slice(0, 1),
   },
   {
-    title: "Shape keywords",
+    title: "border-radial",
     note: "circle and ellipse choose the radial border gradient shape while keeping stop colors independent.",
     samples: borderRadialSamples.slice(1, 3),
   },
   {
-    title: "Size keywords",
+    title: "border-radial",
     note: "Size keywords control how far the radial border gradient reaches before it resolves to the final color stop.",
     samples: borderRadialSamples.slice(3, 5),
   },
   {
-    title: "Position anchors",
+    title: "border-radial",
     note: "border-radial-at: moves the border gradient center to a side, corner, or center position.",
     samples: borderRadialSamples.slice(5, 7),
   },
   {
-    title: "Arbitrary geometry",
+    title: "border-radial",
     note: "Use bracket syntax when the radial border geometry or center position needs spaces, percentages, or a complete CSS fragment.",
     samples: borderRadialSamples.slice(7, 9),
   },
   {
-    title: "Slash modifiers",
+    title: "border-radial",
     note: "Use /<interpolation> when the geometry and color interpolation should live in one authored token.",
     samples: borderRadialSamples.slice(9),
   },
@@ -390,27 +391,27 @@ const borderConicSamples = [
 
 const borderConicExampleGroups: readonly CoreExampleGroup<BorderGradientSample>[] = [
   {
-    title: "Default sweep",
+    title: "border-conic",
     note: "border-conic creates a conic-gradient border image. Pair it with a border width and gradient stops so the border has visible paint.",
     samples: borderConicSamples.slice(0, 1),
   },
   {
-    title: "Start angles",
+    title: "border-conic",
     note: "border-conic:<angle> rotates where the border sweep begins. Unitless values resolve to degrees, and CSS angle units are also supported.",
     samples: borderConicSamples.slice(1, 3),
   },
   {
-    title: "Position anchors",
+    title: "border-conic",
     note: "border-conic-at: moves the center point while keeping the same sweep and color stops.",
     samples: borderConicSamples.slice(3, 5),
   },
   {
-    title: "Arbitrary geometry",
+    title: "border-conic",
     note: "Use bracket syntax when the conic border start or center needs spaces, percentages, or a complete CSS fragment.",
     samples: borderConicSamples.slice(5, 7),
   },
   {
-    title: "Slash modifiers",
+    title: "border-conic",
     note: "Use /<interpolation> when the angle or geometry and color interpolation should live in one token.",
     samples: borderConicSamples.slice(7),
   },
@@ -455,22 +456,22 @@ const borderToSamples = [
 
 const borderFromExampleGroups: readonly CoreExampleGroup<BorderGradientSample>[] = [
   {
-    title: "Theme color stop",
+    title: "border-from",
     note: "border-from:<color> sets the start color of the gradient border. Pair it with border-to: so the border has a visible endpoint.",
     samples: borderFromSamples.slice(0, 1),
   },
   {
-    title: "Special colors and opacity",
+    title: "border-from",
     note: "transparent fades the border in. Add /NN to make the same stop partially transparent while preserving the source color.",
     samples: borderFromSamples.slice(1, 3),
   },
   {
-    title: "CSS variable fallback",
+    title: "border-from",
     note: "Use $name|fallback when the start color is supplied at runtime but the border still needs a predictable fallback.",
     samples: borderFromSamples.slice(3, 4),
   },
   {
-    title: "Stop positions",
+    title: "border-from",
     note: "border-from-position: moves where the start stop sits along the border gradient. Brackets preserve exact CSS lengths.",
     samples: borderFromSamples.slice(4),
   },
@@ -478,22 +479,22 @@ const borderFromExampleGroups: readonly CoreExampleGroup<BorderGradientSample>[]
 
 const borderToExampleGroups: readonly CoreExampleGroup<BorderGradientSample>[] = [
   {
-    title: "Theme color stop",
+    title: "border-to",
     note: "border-to:<color> sets the end color of the gradient border. The stop composes with border-linear, border-radial, and border-conic geometry tokens.",
     samples: borderToSamples.slice(0, 1),
   },
   {
-    title: "Special colors, opacity, and arbitrary colors",
+    title: "border-to",
     note: "transparent fades the border out, /NN makes a palette stop partially transparent, and bracket syntax accepts raw CSS colors outside the TeaCSS palette.",
     samples: borderToSamples.slice(1, 4),
   },
   {
-    title: "CSS variable fallback",
+    title: "border-to",
     note: "Use $name|fallback when the end color is supplied by theme or component state.",
     samples: borderToSamples.slice(4, 5),
   },
   {
-    title: "Stop positions",
+    title: "border-to",
     note: "border-to-position: moves where the final stop is reached. Bracket syntax keeps calc() offsets exact.",
     samples: borderToSamples.slice(5),
   },

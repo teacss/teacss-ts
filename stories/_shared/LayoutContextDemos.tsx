@@ -157,7 +157,7 @@ function GuidedContextDemo({ title, intro, label, note, rows, children, support,
   const guidance = (value: string, className: string) => rows.find((row) => row.className === className)?.guidance ?? rows.find((row) => row.value === value)?.guidance ?? `Sets ${title} to ${value}.`;
 
   return (
-    <StandardGeneratedDemo anchorPrefix={`context-${title}`} exampleGroups={exampleGroups} guidance={guidance} intro={intro} label={label ?? `${title}:`} note={note} property={title} table={contextTable} title={title}>
+    <StandardGeneratedDemo anchorPrefix={`context-${title}`} exampleGroups={exampleGroups} guidance={guidance} intro={intro} label={label ?? `${title}:`} note={note} property={title} splitDemoSections table={contextTable} title={title}>
       {children}
       {support}
     </StandardGeneratedDemo>
@@ -223,7 +223,7 @@ function FragmentationSample({ className, children }: { className: string; child
 
 const breakBeforeExampleGroups: readonly StandardGeneratedExampleGroup[] = [
   {
-    title: "Neutral breaks",
+    title: "break-before",
     note: "auto lets the formatter decide; avoid asks every fragmentation context to keep the element with previous content when possible.",
     samples: [
       {
@@ -238,7 +238,7 @@ const breakBeforeExampleGroups: readonly StandardGeneratedExampleGroup[] = [
     ],
   },
   {
-    title: "Forced breaks",
+    title: "break-before",
     note: "always requests a break in the current fragmentation context; all forces every relevant fragmentation context.",
     samples: [
       {
@@ -253,7 +253,7 @@ const breakBeforeExampleGroups: readonly StandardGeneratedExampleGroup[] = [
     ],
   },
   {
-    title: "Page breaks",
+    title: "break-before",
     note: "page-oriented values target printed or paged output, including left/right page sides and recto/verso book sides.",
     samples: [
       {
@@ -272,7 +272,7 @@ const breakBeforeExampleGroups: readonly StandardGeneratedExampleGroup[] = [
     ],
   },
   {
-    title: "Column breaks",
+    title: "break-before",
     note: "column and avoid-column are the easiest values to inspect in the browser because they affect multi-column layout.",
     samples: [
       {
@@ -287,7 +287,7 @@ const breakBeforeExampleGroups: readonly StandardGeneratedExampleGroup[] = [
     ],
   },
   {
-    title: "Region breaks",
+    title: "break-before",
     note: "region values document CSS Region intent for engines or output targets that support region fragmentation.",
     samples: [
       {
@@ -302,7 +302,7 @@ const breakBeforeExampleGroups: readonly StandardGeneratedExampleGroup[] = [
     ],
   },
   {
-    title: "Global keywords",
+    title: "break-before",
     note: "Global cascade keywords are available when a break decision needs to inherit, reset, or roll back through the cascade.",
     samples: [
       {
@@ -323,7 +323,7 @@ const breakBeforeExampleGroups: readonly StandardGeneratedExampleGroup[] = [
 
 const breakAfterExampleGroups: readonly StandardGeneratedExampleGroup[] = [
   {
-    title: "Neutral breaks",
+    title: "break-after",
     note: "auto lets the formatter decide; avoid asks every fragmentation context to keep following content with this element when possible.",
     samples: [
       {
@@ -338,7 +338,7 @@ const breakAfterExampleGroups: readonly StandardGeneratedExampleGroup[] = [
     ],
   },
   {
-    title: "Forced breaks",
+    title: "break-after",
     note: "always requests a break in the current fragmentation context; all forces every relevant fragmentation context.",
     samples: [
       {
@@ -353,7 +353,7 @@ const breakAfterExampleGroups: readonly StandardGeneratedExampleGroup[] = [
     ],
   },
   {
-    title: "Page breaks",
+    title: "break-after",
     note: "page-oriented values target printed or paged output, including left/right page sides and recto/verso book sides.",
     samples: [
       {
@@ -372,7 +372,7 @@ const breakAfterExampleGroups: readonly StandardGeneratedExampleGroup[] = [
     ],
   },
   {
-    title: "Column breaks",
+    title: "break-after",
     note: "column and avoid-column are the easiest values to inspect in the browser because they affect multi-column layout.",
     samples: [
       {
@@ -387,7 +387,7 @@ const breakAfterExampleGroups: readonly StandardGeneratedExampleGroup[] = [
     ],
   },
   {
-    title: "Region breaks",
+    title: "break-after",
     note: "region values document CSS Region intent for engines or output targets that support region fragmentation.",
     samples: [
       {
@@ -402,7 +402,7 @@ const breakAfterExampleGroups: readonly StandardGeneratedExampleGroup[] = [
     ],
   },
   {
-    title: "Global keywords",
+    title: "break-after",
     note: "Global cascade keywords are available when a break decision needs to inherit, reset, or roll back through the cascade.",
     samples: [
       {
@@ -423,7 +423,7 @@ const breakAfterExampleGroups: readonly StandardGeneratedExampleGroup[] = [
 
 const breakInsideExampleGroups: readonly StandardGeneratedExampleGroup[] = [
   {
-    title: "Neutral splitting",
+    title: "break-inside",
     note: "auto leaves the split decision to the formatter when content crosses a page, column, or region boundary.",
     samples: [
       {
@@ -437,7 +437,7 @@ const breakInsideExampleGroups: readonly StandardGeneratedExampleGroup[] = [
     ],
   },
   {
-    title: "Avoid all breaks",
+    title: "break-inside",
     note: "avoid asks every fragmentation context to keep the element together when possible.",
     samples: [
       {
@@ -451,7 +451,7 @@ const breakInsideExampleGroups: readonly StandardGeneratedExampleGroup[] = [
     ],
   },
   {
-    title: "Page splits",
+    title: "break-inside",
     note: "avoid-page protects the element from being split across printed or paged output.",
     samples: [
       {
@@ -465,7 +465,7 @@ const breakInsideExampleGroups: readonly StandardGeneratedExampleGroup[] = [
     ],
   },
   {
-    title: "Column splits",
+    title: "break-inside",
     note: "avoid-column is the browser-visible value for multi-column layouts.",
     samples: [
       {
@@ -479,7 +479,7 @@ const breakInsideExampleGroups: readonly StandardGeneratedExampleGroup[] = [
     ],
   },
   {
-    title: "Region splits",
+    title: "break-inside",
     note: "avoid-region documents CSS Region intent for engines or output targets that support region fragmentation.",
     samples: [
       {
@@ -493,7 +493,7 @@ const breakInsideExampleGroups: readonly StandardGeneratedExampleGroup[] = [
     ],
   },
   {
-    title: "Global keywords",
+    title: "break-inside",
     note: "Global cascade keywords are available when a split decision needs to inherit, reset, or roll back through the cascade.",
     samples: [
       {

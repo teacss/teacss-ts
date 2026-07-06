@@ -1,10 +1,12 @@
-import type { CSSProperties, ReactNode } from "react";
-import { DemoSection } from "../_shared/DemoCanvas";
+import { Children, type CSSProperties, Fragment, isValidElement, type ReactNode } from "react";
+import { cssWideGuidanceRows } from "../_shared/cssWideKeywords";
+import { DemoCanvasWithReference, DemoSection } from "../_shared/DemoCanvas";
 import { demoCompactFrame as frame } from "../_shared/DemoPrimitives";
-import { cascadeGuidance, type GeneratedVocabTable } from "../_shared/generatedGuidance";
-import { rulePreviewRow } from "../_shared/RuleTokenGallery";
-import { StandardGeneratedDemo } from "../_shared/StandardGeneratedSections";
+import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
+import { type RuleReferenceGroup, rulePreviewRow } from "../_shared/RuleTokenGallery";
+import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
 import { BrowserGatedCssNote } from "../_shared/SupportNotes";
+import { isGlobalKeywordValue, referenceRows, rowsByValue, tokenValueFromClassName, withAdditionalRows } from "../_shared/tokenReferenceRows";
 import tables from "../_vocab/tables.generated.json";
 
 const box = { background: "#0f766e", color: "#fff", padding: "6px 10px", minWidth: 18, textAlign: "center" } as const;
@@ -13,6 +15,40 @@ const longBox = { ...box, maxWidth: 150, whiteSpace: "normal" } as const;
 const gridTable = tables.grids as GeneratedVocabTable;
 const gridColumnScaleClasses = ["grid-columns:1", "grid-columns:2", "grid-columns:3", "grid-columns:4", "grid-columns:5", "grid-columns:6", "grid-columns:7", "grid-columns:8", "grid-columns:9"] as const;
 const gridRowScaleClasses = ["grid-rows:1", "grid-rows:2", "grid-rows:3", "grid-rows:4", "grid-rows:5", "grid-rows:6", "grid-rows:7", "grid-rows:8", "grid-rows:9"] as const;
+const gridExamplesCss = `
+[data-grid-example-samples] {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
+[data-grid-example-samples] > * {
+  min-width: 0;
+}
+`;
+
+type GridExampleGroup = CoreExampleGroup<ReactNode>;
+type GridRow = GeneratedGuidanceRow;
+type GridReferenceRow = GeneratedGuidanceRow;
+type GridDemoSectionProps = {
+  children: ReactNode;
+  label: string;
+  note?: ReactNode;
+};
+type GlobalKeywordPrefix = {
+  excludeValues?: readonly string[];
+  prefix: string;
+  property: string;
+};
+
+const gridTemplateCssKeywordValues = ["none", "subgrid", "stretch"] as const;
+const gridAutoFlowCssKeywordValues = ["row", "column", "dense", "row-dense", "column-dense"] as const;
+const gridAutoTrackCssKeywordValues = ["auto", "min", "max", "fr"] as const;
+const gridPlacementCssKeywordValues = ["auto"] as const;
+const itemDirectionCssKeywordValues = ["auto", "row", "column", "row-reverse", "column-reverse"] as const;
+const itemWrapCssKeywordValues = ["auto", "nowrap", "wrap", "normal", "reverse", "wrap-reverse"] as const;
+const itemPackCssKeywordValues = ["normal", "dense", "balance", "dense-balance"] as const;
+const flowToleranceCssKeywordValues = ["normal", "infinite"] as const;
 
 function gridGuidance(property: string, value: string) {
   const cascade = cascadeGuidance(property, value);
@@ -105,11 +141,167 @@ function gridGuidance(property: string, value: string) {
   return `Sets ${property} to ${value}.`;
 }
 
-function GridCanvas({ property, intro, note, children }: { property: string; intro: ReactNode; note: ReactNode; children: ReactNode }) {
+function rowsForGrid(property: string) {
+  return rowsForGeneratedGuidance(gridTable, property, (value) => gridGuidance(property, value));
+}
+
+function referenceRow(className: string, css: string, guidance: ReactNode): GridReferenceRow {
+  return { className, css, guidance, value: tokenValueFromClassName(className) };
+}
+
+function valueRow(prefix: string, cssProperty: string, value: string, cssValue: string, guidance: ReactNode) {
+  return referenceRow(`${prefix}:${value}`, `${cssProperty}:${cssValue};`, guidance);
+}
+
+function globalRows(prefix: string, cssProperty: string, excludeValues: readonly string[] = []) {
+  const excluded = new Set(excludeValues);
+  return cssWideGuidanceRows(prefix, cssProperty)
+    .filter((row) => !excluded.has(tokenValueFromClassName(row.className)))
+    .map((row) => referenceRow(row.className, row.css ?? `${cssProperty}:${tokenValueFromClassName(row.className)};`, row.guidance));
+}
+
+function isGridDemoSection(child: ReactNode): child is React.ReactElement<GridDemoSectionProps> {
+  return isValidElement<GridDemoSectionProps>(child) && child.type === DemoSection;
+}
+
+function gridExampleGroupsFromChildren(children: ReactNode, fallbackTitle: ReactNode, fallbackNote: ReactNode) {
+  const groups: GridExampleGroup[] = [];
+  const leading: ReactNode[] = [];
+
+  for (const child of Children.toArray(children)) {
+    if (isGridDemoSection(child)) {
+      groups.push({
+        title: fallbackTitle,
+        note: child.props.note,
+        samples: [child.props.children],
+      });
+      continue;
+    }
+
+    leading.push(child);
+  }
+
+  return {
+    groups: groups.length ? groups : [{ title: fallbackTitle, note: fallbackNote, samples: [children] }],
+    leading,
+  };
+}
+
+function GridCoreExamples({ groups, leading, sourceHint }: { groups: readonly GridExampleGroup[]; leading?: readonly ReactNode[]; sourceHint?: string }) {
   return (
-    <StandardGeneratedDemo anchorPrefix={`grid-${property}`} guidance={(value) => gridGuidance(property, value)} intro={intro} label={`${property}:`} note={note} property={property} referenceNote={`CSS grid keywords, TeaCSS-supported forms, and global keywords for ${property}.`} table={gridTable} title={property}>
-      {children}
-    </StandardGeneratedDemo>
+    <>
+      {leading?.length ? <div data-grid-example-samples="">{leading}</div> : null}
+      <CoreExampleGroups
+        groups={groups}
+        listAttribute="data-grid-example-list"
+        renderSamples={(group) => (
+          <div data-grid-example-samples="">
+            {group.samples.map((sample, index) => (
+              <Fragment key={index}>{sample}</Fragment>
+            ))}
+          </div>
+        )}
+        rowAttribute="data-grid-example-row"
+        sourceHint={sourceHint}
+      />
+      <style>{gridExamplesCss}</style>
+    </>
+  );
+}
+
+function GridTokenReference({
+  anchorPrefix,
+  cssKeywordValues = [],
+  globalKeywordPrefixes = [],
+  rows,
+  supportedFormRows = [],
+  supportedFormValues,
+}: {
+  anchorPrefix: string;
+  cssKeywordValues?: readonly string[];
+  globalKeywordPrefixes?: readonly GlobalKeywordPrefix[];
+  rows: readonly GridRow[];
+  supportedFormRows?: readonly GridReferenceRow[];
+  supportedFormValues?: readonly string[];
+}) {
+  const cssKeywordRows = rowsByValue(rows, cssKeywordValues);
+  const assignedRows = new Set(cssKeywordRows.map((row) => row.className));
+  const generatedSupportedRows = rows.filter((row) => !assignedRows.has(row.className) && !isGlobalKeywordValue(row.value));
+  const supportedRows = withAdditionalRows(
+    generatedSupportedRows.filter((row) => !supportedFormValues || supportedFormValues.includes(row.value)),
+    supportedFormRows,
+  );
+  const globalKeywordRows = withAdditionalRows(
+    rows.filter((row) => isGlobalKeywordValue(row.value)),
+    globalKeywordPrefixes.flatMap(({ excludeValues, prefix, property: cssProperty }) => globalRows(prefix, cssProperty, excludeValues)),
+  );
+  const groups: RuleReferenceGroup[] = [];
+
+  if (cssKeywordRows.length) {
+    groups.push({
+      title: tokenReferenceTitles.cssKeywords,
+      dataValue: "css-keywords",
+      rows: referenceRows(cssKeywordRows),
+    });
+  }
+
+  if (supportedRows.length) {
+    groups.push({
+      title: tokenReferenceTitles.supportedForms,
+      dataValue: "supported-forms",
+      rows: referenceRows(supportedRows),
+    });
+  }
+
+  if (globalKeywordRows.length) {
+    groups.push({
+      title: tokenReferenceTitles.globalKeywords,
+      dataValue: "global-keywords",
+      rows: referenceRows(globalKeywordRows),
+    });
+  }
+
+  return <TokenReferenceGroups anchorPrefix={anchorPrefix} groups={groups} />;
+}
+
+function GridCanvas({
+  children,
+  cssKeywordValues,
+  examplesNote = "Core grid examples: representative authored examples for the main TeaCSS forms on this page.",
+  globalKeywordPrefixes,
+  intro,
+  note,
+  property,
+  referenceNote,
+  sourceHint,
+  supportedFormRows,
+  supportedFormValues,
+}: {
+  children: ReactNode;
+  cssKeywordValues?: readonly string[];
+  examplesNote?: ReactNode;
+  globalKeywordPrefixes?: readonly GlobalKeywordPrefix[];
+  intro: ReactNode;
+  note: ReactNode;
+  property: string;
+  referenceNote?: ReactNode;
+  sourceHint?: string;
+  supportedFormRows?: readonly GridReferenceRow[];
+  supportedFormValues?: readonly string[];
+}) {
+  const rows = rowsForGrid(property);
+  const examples = gridExampleGroupsFromChildren(children, property, note);
+
+  return (
+    <DemoCanvasWithReference
+      title={property}
+      intro={intro}
+      examplesNote={examplesNote}
+      reference={<GridTokenReference anchorPrefix={`grids-${property}`} cssKeywordValues={cssKeywordValues} globalKeywordPrefixes={globalKeywordPrefixes} rows={rows} supportedFormRows={supportedFormRows} supportedFormValues={supportedFormValues} />}
+      referenceNote={referenceNote ?? `CSS grid keywords, TeaCSS-supported forms, and global keywords for ${property}.`}
+    >
+      <GridCoreExamples groups={examples.groups} leading={examples.leading} sourceHint={sourceHint} />
+    </DemoCanvasWithReference>
   );
 }
 
@@ -188,8 +380,17 @@ function RowTrackPreview({ className, children, height, style }: { className: st
 }
 
 export function GridColumnsDemo() {
+  const supportedFormRows = [valueRow("grid-columns", "grid-template-columns", "[--var]", "var(--var)", "Uses bracket syntax for a custom-property track list."), valueRow("grid-columns", "grid-template-columns", "$tracks", "var(--tracks)", "Reads the explicit column track list from a value-side CSS variable.")];
+
   return (
-    <GridCanvas property="grid-columns" intro="Defines the explicit column tracks in a grid: equal repeat counts for common layouts, or a CSS variable for a custom track list." note="Use grid-columns on the grid container when you know the explicit column structure before items are placed.">
+    <GridCanvas
+      property="grid-columns"
+      intro="Defines the explicit column tracks in a grid: equal repeat counts for common layouts, or a CSS variable for a custom track list."
+      note="Use grid-columns on the grid container when you know the explicit column structure before items are placed."
+      cssKeywordValues={gridTemplateCssKeywordValues}
+      globalKeywordPrefixes={[{ prefix: "grid-columns", property: "grid-template-columns" }]}
+      supportedFormRows={supportedFormRows}
+    >
       <DemoSection label="grid-columns:1 through grid-columns:9" note="The numeric scale creates equal-width explicit columns. More columns make each track narrower inside the same container.">
         <GridColumnScalePreview />
       </DemoSection>
@@ -218,8 +419,17 @@ export function GridColumnsDemo() {
 }
 
 export function GridRowsDemo() {
+  const supportedFormRows = [valueRow("grid-rows", "grid-template-rows", "[--var]", "var(--var)", "Uses bracket syntax for a custom-property row track list."), valueRow("grid-rows", "grid-template-rows", "$rows", "var(--rows)", "Reads the explicit row track list from a value-side CSS variable.")];
+
   return (
-    <GridCanvas property="grid-rows" intro="Defines the explicit row tracks in a grid: equal repeat counts for simple stacks, or a CSS variable for a custom track list." note="Use grid-rows on the grid container when you know the explicit row structure before items are placed.">
+    <GridCanvas
+      property="grid-rows"
+      intro="Defines the explicit row tracks in a grid: equal repeat counts for simple stacks, or a CSS variable for a custom track list."
+      note="Use grid-rows on the grid container when you know the explicit row structure before items are placed."
+      cssKeywordValues={gridTemplateCssKeywordValues}
+      globalKeywordPrefixes={[{ prefix: "grid-rows", property: "grid-template-rows" }]}
+      supportedFormRows={supportedFormRows}
+    >
       <DemoSection label="grid-rows:1 through grid-rows:9" note="The numeric scale creates equal-height explicit rows. The preview keeps the same height so the tracks get tighter as the count grows.">
         <GridRowScalePreview />
       </DemoSection>
@@ -244,7 +454,7 @@ export function GridRowsDemo() {
 
 export function GridAutoFlowDemo() {
   return (
-    <GridCanvas property="grid-auto-flow" intro="Controls the direction and packing of auto-placed items." note="Use grid-auto-flow on the grid container to decide how auto-placed children fill available cells.">
+    <GridCanvas property="grid-auto-flow" intro="Controls the direction and packing of auto-placed items." note="Use grid-auto-flow on the grid container to decide how auto-placed children fill available cells." cssKeywordValues={gridAutoFlowCssKeywordValues}>
       <DemoSection label="grid-auto-flow:row" note="Auto-placed items fill across each row, then wrap down (the default).">
         <div className="grid grid-columns:3 grid-auto-flow:row gap:2x" style={frame}>
           <Boxes n={6} />
@@ -309,11 +519,15 @@ function ItemFlowPreview({ className, children, style }: { className: string; ch
 }
 
 export function ItemDirectionDemo() {
+  const supportedFormRows = [valueRow("item-direction", "item-direction", "$axis", "var(--axis)", "Reads item-direction from a value-side CSS variable.")];
+
   return (
     <GridCanvas
       property="item-direction"
       intro="Draft flow-oriented generic item placement control. It asks flex, grid, and grid-lanes style layouts whether items should flow as rows or columns, including reverse directions."
       note="Use item-direction as the flow-oriented draft name when the primary item placement axis should be explicit."
+      cssKeywordValues={itemDirectionCssKeywordValues}
+      supportedFormRows={supportedFormRows}
     >
       <GridDraftSupportNote property="item-direction" value="row" />
       <DemoSection label="item-direction:row" note="The flow-oriented row value matches the usual left-to-right row-primary mental model.">
@@ -334,8 +548,16 @@ export function ItemDirectionDemo() {
 }
 
 export function ItemTrackDemo() {
+  const supportedFormRows = [valueRow("item-track", "item-track", "$track", "var(--track)", "Reads item-track from a value-side CSS variable.")];
+
   return (
-    <GridCanvas property="item-track" intro="Draft track-oriented pair for item-direction. It uses the same value grammar, but describes the orientation of the tracks items are placed into." note="Use item-track when following the track-oriented name from the Grid 3 draft discussion.">
+    <GridCanvas
+      property="item-track"
+      intro="Draft track-oriented pair for item-direction. It uses the same value grammar, but describes the orientation of the tracks items are placed into."
+      note="Use item-track when following the track-oriented name from the Grid 3 draft discussion."
+      cssKeywordValues={itemDirectionCssKeywordValues}
+      supportedFormRows={supportedFormRows}
+    >
       <GridDraftSupportNote property="item-track" value="column" />
       <DemoSection label="item-track:column" note="The track-oriented column value describes placement into column-oriented tracks.">
         <ItemFlowPreview className="item-track:column" />
@@ -355,8 +577,16 @@ export function ItemTrackDemo() {
 }
 
 export function ItemWrapDemo() {
+  const supportedFormRows = [valueRow("item-wrap", "item-wrap", "$wrap", "var(--wrap)", "Reads item-wrap from a value-side CSS variable.")];
+
   return (
-    <GridCanvas property="item-wrap" intro="Draft flow-oriented control for whether generic layout items wrap, and which cross-axis direction wrapped tracks use." note="Use item-wrap as the generic counterpart to flex-wrap and the new Grid 3 wrapping controls.">
+    <GridCanvas
+      property="item-wrap"
+      intro="Draft flow-oriented control for whether generic layout items wrap, and which cross-axis direction wrapped tracks use."
+      note="Use item-wrap as the generic counterpart to flex-wrap and the new Grid 3 wrapping controls."
+      cssKeywordValues={itemWrapCssKeywordValues}
+      supportedFormRows={supportedFormRows}
+    >
       <GridDraftSupportNote property="item-wrap" value="wrap" />
       <DemoSection label="item-wrap:wrap" note="Wrap lets items move onto another track when the primary axis runs out of room.">
         <ItemFlowPreview className="item-wrap:wrap" />
@@ -374,8 +604,16 @@ export function ItemWrapDemo() {
 }
 
 export function ItemCrossDemo() {
+  const supportedFormRows = [valueRow("item-cross", "item-cross", "$cross", "var(--cross)", "Reads item-cross from a value-side CSS variable.")];
+
   return (
-    <GridCanvas property="item-cross" intro="Draft track-oriented pair for item-wrap. It has the same grammar as item-wrap, but describes placement in the axis opposite the primary track axis." note="Use item-cross when following the track-oriented spelling from the draft; it shares the same grammar as item-wrap.">
+    <GridCanvas
+      property="item-cross"
+      intro="Draft track-oriented pair for item-wrap. It has the same grammar as item-wrap, but describes placement in the axis opposite the primary track axis."
+      note="Use item-cross when following the track-oriented spelling from the draft; it shares the same grammar as item-wrap."
+      cssKeywordValues={itemWrapCssKeywordValues}
+      supportedFormRows={supportedFormRows}
+    >
       <GridDraftSupportNote property="item-cross" value="nowrap" />
       <DemoSection label="item-cross:nowrap" note="No wrapping means items keep occupying the primary placement axis.">
         <ItemFlowPreview className="item-cross:nowrap" />
@@ -395,8 +633,16 @@ export function ItemCrossDemo() {
 }
 
 export function ItemPackDemo() {
+  const supportedFormRows = [valueRow("item-pack", "item-pack", "$pack", "var(--pack)", "Reads item-pack from a value-side CSS variable.")];
+
   return (
-    <GridCanvas property="item-pack" intro="Configures how generic layout items are packed into tracks: normal placement, dense backfilling, balancing, or the combined dense balance form." note="Use item-pack to describe the packing strategy separately from the item direction and wrap controls.">
+    <GridCanvas
+      property="item-pack"
+      intro="Configures how generic layout items are packed into tracks: normal placement, dense backfilling, balancing, or the combined dense balance form."
+      note="Use item-pack to describe the packing strategy separately from the item direction and wrap controls."
+      cssKeywordValues={itemPackCssKeywordValues}
+      supportedFormRows={supportedFormRows}
+    >
       <GridDraftSupportNote property="item-pack" value="dense" />
       <DemoSection label="item-pack:dense" note="Dense packing allows later items to fill earlier skipped spaces when they fit.">
         <ItemFlowPreview className="item-pack:dense">
@@ -422,7 +668,12 @@ export function ItemPackDemo() {
 
 export function FlowToleranceDemo() {
   return (
-    <GridCanvas property="flow-tolerance" intro="Sets the placement slack used when Grid 3 layout decides whether candidate tracks are close enough to be treated as tied." note="Use flow-tolerance on Grid 3 lanes containers when small differences in track height should not cause visual backtracking.">
+    <GridCanvas
+      property="flow-tolerance"
+      intro="Sets the placement slack used when Grid 3 layout decides whether candidate tracks are close enough to be treated as tied."
+      note="Use flow-tolerance on Grid 3 lanes containers when small differences in track height should not cause visual backtracking."
+      cssKeywordValues={flowToleranceCssKeywordValues}
+    >
       <GridDraftSupportNote property="flow-tolerance" value="infinite" />
       <DemoSection label="flow-tolerance:normal" note="Normal uses the browser's default placement slack.">
         <ItemFlowPreview className="flow-tolerance:normal">
@@ -449,8 +700,22 @@ export function FlowToleranceDemo() {
 }
 
 export function GridAutoColumnsDemo() {
+  const supportedFormRows = [
+    valueRow("grid-auto-columns", "grid-auto-columns", "2", "0.5rem", "Uses a numeric spacing multiple for each implicit column."),
+    valueRow("grid-auto-columns", "grid-auto-columns", "$track", "var(--track)", "Reads the implicit column size from a value-side CSS variable."),
+    valueRow("grid-auto-columns", "grid-auto-columns", "[200px]", "200px", "Uses bracket syntax for an exact implicit column size."),
+    valueRow("grid-auto-columns", "grid-auto-columns", "[minmax(80px,_1fr)]", "minmax(80px, 1fr)", "Uses bracket syntax for a full CSS track sizing function."),
+  ];
+
   return (
-    <GridCanvas property="grid-auto-columns" intro="Sizes column tracks that CSS Grid creates implicitly when auto-placement or an explicit placement needs columns beyond the grid you declared." note="Use grid-auto-columns for columns that Grid creates after the explicit template runs out.">
+    <GridCanvas
+      property="grid-auto-columns"
+      intro="Sizes column tracks that CSS Grid creates implicitly when auto-placement or an explicit placement needs columns beyond the grid you declared."
+      note="Use grid-auto-columns for columns that Grid creates after the explicit template runs out."
+      cssKeywordValues={gridAutoTrackCssKeywordValues}
+      globalKeywordPrefixes={[{ prefix: "grid-auto-columns", property: "grid-auto-columns" }]}
+      supportedFormRows={supportedFormRows}
+    >
       <DemoSection label="grid-auto-columns:auto" note="The browser chooses the implicit column width from the item content and the available inline space.">
         <ColumnTrackPreview className="grid-auto-columns:auto">
           <span style={box}>a</span>
@@ -501,8 +766,22 @@ export function GridAutoColumnsDemo() {
 }
 
 export function GridAutoRowsDemo() {
+  const supportedFormRows = [
+    valueRow("grid-auto-rows", "grid-auto-rows", "2", "0.5rem", "Uses a numeric spacing multiple for each implicit row."),
+    valueRow("grid-auto-rows", "grid-auto-rows", "$track", "var(--track)", "Reads the implicit row size from a value-side CSS variable."),
+    valueRow("grid-auto-rows", "grid-auto-rows", "[56px]", "56px", "Uses bracket syntax for an exact implicit row size."),
+    valueRow("grid-auto-rows", "grid-auto-rows", "[minmax(48px,_1fr)]", "minmax(48px, 1fr)", "Uses bracket syntax for a full CSS track sizing function."),
+  ];
+
   return (
-    <GridCanvas property="grid-auto-rows" intro="Sizes row tracks that CSS Grid creates implicitly when auto-placement or an explicit placement needs rows beyond the grid you declared." note="Use grid-auto-rows for rows that Grid creates after the explicit template runs out.">
+    <GridCanvas
+      property="grid-auto-rows"
+      intro="Sizes row tracks that CSS Grid creates implicitly when auto-placement or an explicit placement needs rows beyond the grid you declared."
+      note="Use grid-auto-rows for rows that Grid creates after the explicit template runs out."
+      cssKeywordValues={gridAutoTrackCssKeywordValues}
+      globalKeywordPrefixes={[{ prefix: "grid-auto-rows", property: "grid-auto-rows" }]}
+      supportedFormRows={supportedFormRows}
+    >
       <DemoSection label="grid-auto-rows:auto" note="The browser chooses the implicit row height from the row's content and the available block space.">
         <RowTrackPreview className="grid-auto-rows:auto">
           <Boxes n={4} />
@@ -558,9 +837,17 @@ export function GridAreaDemo() {
     "--layout": '"header header" "aside content"',
     gridTemplateColumns: "72px 1fr",
   } as CSSProperties;
+  const supportedFormRows = [valueRow("grid-area", "grid-area", "$area", "var(--area)", "Reads the grid-area value from a value-side CSS variable.")];
 
   return (
-    <GridCanvas property="grid-area" intro="Places an item by row and column lines at once, or places it into a named grid-template-areas region." note="Use grid-area on a grid item when a child needs a named area or all four line positions at once.">
+    <GridCanvas
+      property="grid-area"
+      intro="Places an item by row and column lines at once, or places it into a named grid-template-areas region."
+      note="Use grid-area on a grid item when a child needs a named area or all four line positions at once."
+      cssKeywordValues={gridPlacementCssKeywordValues}
+      globalKeywordPrefixes={[{ prefix: "grid-area", property: "grid-area" }]}
+      supportedFormRows={supportedFormRows}
+    >
       <DemoSection label="grid-area:[1/1/2/3]" note="The item spans both columns of the top row (rows 1→2, columns 1→3).">
         <div className="grid grid-columns:2 gap:2x" style={frame}>
           <span className="grid-area:[1/1/2/3]" style={box}>
@@ -597,8 +884,17 @@ export function GridAreaDemo() {
 }
 
 export function GridColumnDemo() {
+  const supportedFormRows = [valueRow("grid-column", "grid-column", "2", "2", "Places the item using a single column line value."), valueRow("grid-column", "grid-column", "$line", "var(--line)", "Reads the grid-column line pair from a value-side CSS variable.")];
+
   return (
-    <GridCanvas property="grid-column" intro="Sets which column lines an item starts and ends on." note="Use grid-column on an item when both column start and end need to travel together.">
+    <GridCanvas
+      property="grid-column"
+      intro="Sets which column lines an item starts and ends on."
+      note="Use grid-column on an item when both column start and end need to travel together."
+      cssKeywordValues={gridPlacementCssKeywordValues}
+      globalKeywordPrefixes={[{ prefix: "grid-column", property: "grid-column" }]}
+      supportedFormRows={supportedFormRows}
+    >
       <DemoSection label="grid-column:[1/3]" note="The item stretches from column line 1 to line 3, covering two tracks.">
         <div className="grid grid-columns:2 gap:2x" style={frame}>
           <span className="grid-column:[1/3]" style={box}>
@@ -622,8 +918,17 @@ export function GridColumnDemo() {
 }
 
 export function GridRowDemo() {
+  const supportedFormRows = [valueRow("grid-row", "grid-row", "2", "2", "Places the item using a single row line value."), valueRow("grid-row", "grid-row", "$line", "var(--line)", "Reads the grid-row line pair from a value-side CSS variable.")];
+
   return (
-    <GridCanvas property="grid-row" intro="Sets which row lines an item starts and ends on." note="Use grid-row on an item when both row start and end need to travel together.">
+    <GridCanvas
+      property="grid-row"
+      intro="Sets which row lines an item starts and ends on."
+      note="Use grid-row on an item when both row start and end need to travel together."
+      cssKeywordValues={gridPlacementCssKeywordValues}
+      globalKeywordPrefixes={[{ prefix: "grid-row", property: "grid-row" }]}
+      supportedFormRows={supportedFormRows}
+    >
       <DemoSection label="grid-row:[1/3]" note="The item stretches down from row line 1 to line 3, covering two tracks.">
         <div className="grid grid-columns:2 grid-rows:2 gap:2x" style={frame}>
           <span className="grid-row:[1/3]" style={{ ...box, height: "100%" }}>
@@ -648,7 +953,7 @@ export function GridRowDemo() {
 
 export function GridColumnSpanDemo() {
   return (
-    <GridCanvas property="grid-column-span" intro="Spans an item across a number of column tracks." note="Use grid-column-span when the item should keep its auto start line but cover more column tracks.">
+    <GridCanvas property="grid-column-span" intro="Spans an item across a number of column tracks." note="Use grid-column-span when the item should keep its auto start line but cover more column tracks." referenceNote="TeaCSS-supported numeric spans and the full-column shorthand for grid-column-span.">
       <DemoSection label="grid-column-span:2" note="The first item spans two columns.">
         <div className="grid grid-columns:3 gap:2x" style={frame}>
           <span className="grid-column-span:2" style={box}>
@@ -686,7 +991,7 @@ export function GridColumnSpanDemo() {
 
 export function GridRowSpanDemo() {
   return (
-    <GridCanvas property="grid-row-span" intro="Spans an item across a number of row tracks." note="Use grid-row-span when the item should keep its auto start line but cover more row tracks.">
+    <GridCanvas property="grid-row-span" intro="Spans an item across a number of row tracks." note="Use grid-row-span when the item should keep its auto start line but cover more row tracks." referenceNote="TeaCSS-supported numeric spans and the full-row shorthand for grid-row-span.">
       <DemoSection label="grid-row-span:2" note="The first item spans two rows.">
         <div className="grid grid-columns:2 grid-rows:2 gap:2x" style={frame}>
           <span className="grid-row-span:2" style={{ ...box, height: "100%" }}>
@@ -721,8 +1026,17 @@ export function GridRowSpanDemo() {
 }
 
 export function GridColumnStartDemo() {
+  const supportedFormRows = [valueRow("grid-column-start", "grid-column-start", "$line", "var(--line)", "Reads the column start line from a value-side CSS variable.")];
+
   return (
-    <GridCanvas property="grid-column-start" intro="The column grid line where an item starts — one half of the grid-column shorthand. (Lines in a 3-column grid run 1…4.)" note="Use grid-column-start when only the starting column line should be controlled.">
+    <GridCanvas
+      property="grid-column-start"
+      intro="The column grid line where an item starts — one half of the grid-column shorthand. (Lines in a 3-column grid run 1…4.)"
+      note="Use grid-column-start when only the starting column line should be controlled."
+      cssKeywordValues={gridPlacementCssKeywordValues}
+      globalKeywordPrefixes={[{ prefix: "grid-column-start", property: "grid-column-start" }]}
+      supportedFormRows={supportedFormRows}
+    >
       <DemoSection label="grid-column-start:1  (… end:4)" note="Starting at line 1, the item begins in the first track and spans the full width.">
         <div className="grid grid-columns:3 gap:2x" style={frame}>
           <span className="grid-column-start:1 grid-column-end:4" style={box}>
@@ -742,8 +1056,17 @@ export function GridColumnStartDemo() {
 }
 
 export function GridColumnEndDemo() {
+  const supportedFormRows = [valueRow("grid-column-end", "grid-column-end", "$line", "var(--line)", "Reads the column end line from a value-side CSS variable.")];
+
   return (
-    <GridCanvas property="grid-column-end" intro="The column grid line where an item ends — one half of the grid-column shorthand." note="Use grid-column-end when only the ending column line should be controlled.">
+    <GridCanvas
+      property="grid-column-end"
+      intro="The column grid line where an item ends — one half of the grid-column shorthand."
+      note="Use grid-column-end when only the ending column line should be controlled."
+      cssKeywordValues={gridPlacementCssKeywordValues}
+      globalKeywordPrefixes={[{ prefix: "grid-column-end", property: "grid-column-end" }]}
+      supportedFormRows={supportedFormRows}
+    >
       <DemoSection label="grid-column-start:1  grid-column-end:2" note="Ending at line 2 stops the item after the first track.">
         <div className="grid grid-columns:3 gap:2x" style={frame}>
           <span className="grid-column-start:1 grid-column-end:2" style={box}>
@@ -763,8 +1086,17 @@ export function GridColumnEndDemo() {
 }
 
 export function GridRowStartDemo() {
+  const supportedFormRows = [valueRow("grid-row-start", "grid-row-start", "$line", "var(--line)", "Reads the row start line from a value-side CSS variable.")];
+
   return (
-    <GridCanvas property="grid-row-start" intro="The row grid line where an item starts — one half of the grid-row shorthand." note="Use grid-row-start when only the starting row line should be controlled.">
+    <GridCanvas
+      property="grid-row-start"
+      intro="The row grid line where an item starts — one half of the grid-row shorthand."
+      note="Use grid-row-start when only the starting row line should be controlled."
+      cssKeywordValues={gridPlacementCssKeywordValues}
+      globalKeywordPrefixes={[{ prefix: "grid-row-start", property: "grid-row-start" }]}
+      supportedFormRows={supportedFormRows}
+    >
       <DemoSection label="grid-row-start:1  (… end:4)" note="Starting at line 1, the item begins in the top row and fills the full height.">
         <div className="grid grid-rows:3 gap:2x" style={{ ...frame, height: 150 }}>
           <span className="grid-row-start:1 grid-row-end:4" style={{ ...box, display: "grid", placeItems: "center" }}>
@@ -784,8 +1116,17 @@ export function GridRowStartDemo() {
 }
 
 export function GridRowEndDemo() {
+  const supportedFormRows = [valueRow("grid-row-end", "grid-row-end", "$line", "var(--line)", "Reads the row end line from a value-side CSS variable.")];
+
   return (
-    <GridCanvas property="grid-row-end" intro="The row grid line where an item ends — one half of the grid-row shorthand." note="Use grid-row-end when only the ending row line should be controlled.">
+    <GridCanvas
+      property="grid-row-end"
+      intro="The row grid line where an item ends — one half of the grid-row shorthand."
+      note="Use grid-row-end when only the ending row line should be controlled."
+      cssKeywordValues={gridPlacementCssKeywordValues}
+      globalKeywordPrefixes={[{ prefix: "grid-row-end", property: "grid-row-end" }]}
+      supportedFormRows={supportedFormRows}
+    >
       <DemoSection label="grid-row-start:1  grid-row-end:2" note="Ending at line 2 stops the item after the top row.">
         <div className="grid grid-rows:3 gap:2x" style={{ ...frame, height: 150 }}>
           <span className="grid-row-start:1 grid-row-end:2" style={{ ...box, display: "grid", placeItems: "center" }}>
@@ -818,6 +1159,8 @@ export function GridTemplateAreasDemo() {
       property="grid-template-areas"
       intro="Names grid cells so items can be placed by `grid-area`. Put the quoted row template in a CSS variable, then place children with TeaCSS grid-area tokens."
       note="Use grid-template-areas on the grid container when layout regions are easier to understand by name than by line number."
+      cssKeywordValues={["none"]}
+      globalKeywordPrefixes={[{ prefix: "grid-template-areas", property: "grid-template-areas" }]}
     >
       <DemoSection label='grid-template-areas:$layout  (--layout: "head head" "nav main")' note="The parent defines named regions, then each child chooses one region with grid-area:[name].">
         <div className="grid grid-template-areas:$layout gap:2x" style={layoutStyle}>

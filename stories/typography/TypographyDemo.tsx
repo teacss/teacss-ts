@@ -342,7 +342,7 @@ function TypographyTokenReference({ rows, title }: { rows: readonly TypographyRo
 function TypographyExamplesSection({ note, title, children }: { note: ReactNode; title: string; children: ReactNode }) {
   const groups: readonly CoreExampleGroup<TypographyExampleSample>[] = [
     {
-      title: `${title}:`,
+      title,
       note,
       samples: [{ key: "examples", node: children }],
     },
