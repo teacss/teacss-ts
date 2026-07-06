@@ -6,6 +6,15 @@ function countOccurrences(source: string, needle: string) {
   return source.split(needle).length - 1;
 }
 
+function expectNoDeprecatedLogicalSizingAliases(html: string) {
+  expect(html.includes("x-size:")).toEqual(false);
+  expect(html.includes("y-size:")).toEqual(false);
+  expect(html.includes("min-x-size:")).toEqual(false);
+  expect(html.includes("max-x-size:")).toEqual(false);
+  expect(html.includes("min-y-size:")).toEqual(false);
+  expect(html.includes("max-y-size:")).toEqual(false);
+}
+
 describe("WidthDemo", () => {
   it("organizes examples by concrete width property", () => {
     const html = renderToStaticMarkup(<WidthDemo />);
@@ -61,6 +70,18 @@ describe("InlineSizeDemo", () => {
     expect(html.includes('data-reference-subgroup="min-inline-size"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="max-inline-size"')).toEqual(true);
   });
+
+  it("uses explicit logical inline-size tokens in examples and references", () => {
+    const html = renderToStaticMarkup(<InlineSizeDemo />);
+
+    expect(html.includes("inline-size:1c")).toEqual(true);
+    expect(html.includes("inline-size:2c")).toEqual(true);
+    expect(html.includes("min-inline-size:6x")).toEqual(true);
+    expect(html.includes("min-inline-size:9x")).toEqual(true);
+    expect(html.includes("max-inline-size:1c")).toEqual(true);
+    expect(html.includes("max-inline-size:2c")).toEqual(true);
+    expectNoDeprecatedLogicalSizingAliases(html);
+  });
 });
 
 describe("BlockSizeDemo", () => {
@@ -79,6 +100,18 @@ describe("BlockSizeDemo", () => {
     expect(html.includes('data-reference-subgroup="block-size"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="min-block-size"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="max-block-size"')).toEqual(true);
+  });
+
+  it("uses explicit logical block-size tokens in examples and references", () => {
+    const html = renderToStaticMarkup(<BlockSizeDemo />);
+
+    expect(html.includes("block-size:4x")).toEqual(true);
+    expect(html.includes("block-size:8x")).toEqual(true);
+    expect(html.includes("min-block-size:6x")).toEqual(true);
+    expect(html.includes("min-block-size:9x")).toEqual(true);
+    expect(html.includes("max-block-size:4x")).toEqual(true);
+    expect(html.includes("max-block-size:8x")).toEqual(true);
+    expectNoDeprecatedLogicalSizingAliases(html);
   });
 });
 
