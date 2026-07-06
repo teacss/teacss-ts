@@ -28,7 +28,7 @@ describe("audit-standard-stories", () => {
     const audit = createStandardStoryAudit();
 
     expect(audit.summary).toEqual({
-      categories: 37,
+      categories: 36,
       pages: 518,
       tokens: 22434,
       withDemo: 518,
@@ -37,5 +37,7 @@ describe("audit-standard-stories", () => {
       extraStories: 0,
       missingGeneratedRows: 0,
     });
+    expect(audit.categorySummaries.some((summary) => summary.category === "anchors")).toEqual(false);
+    expect(audit.pages.some((page) => page.category === "layouts" && page.property === "anchor-name")).toEqual(true);
   });
 });

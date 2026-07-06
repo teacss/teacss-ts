@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { BoxSizingDemo, ClearDemo, DisplayDemo, FloatDemo, OverlayDemo, PositionDemo, VisibilityDemo, ZIndexDemo } from "../_shared/PositioningContextDemos";
+import { AnchorNameDemo, AnchorScopeDemo, BoxSizingDemo, ClearDemo, DisplayDemo, FloatDemo, OverlayDemo, PositionAnchorDemo, PositionAreaDemo, PositionDemo, PositionTryFallbacksDemo, PositionTryOrderDemo, PositionVisibilityDemo, VisibilityDemo, ZIndexDemo } from "../_shared/PositioningContextDemos";
 import { standardStory } from "../_vocab/standardStory";
 
 const meta = {
@@ -17,3 +17,10 @@ export const Float: Story = standardStory("layouts", "float", FloatDemo);
 export const Clear: Story = standardStory("layouts", "clear", ClearDemo);
 export const ZIndex: Story = standardStory("layouts", "z-index", ZIndexDemo);
 export const Overlay: Story = standardStory("layouts", "overlay", OverlayDemo);
+export const AnchorName: Story = standardStory("layouts", "anchor-name", AnchorNameDemo);
+export const AnchorScope: Story = standardStory("layouts", "anchor-scope", AnchorScopeDemo);
+export const PositionAnchor: Story = standardStory("layouts", "position-anchor", PositionAnchorDemo);
+export const PositionArea: Story = standardStory("layouts", "position-area", PositionAreaDemo);
+export const PositionVisibility: Story = standardStory("layouts", "position-visibility", PositionVisibilityDemo);
+export const PositionTryFallbacks: Story = standardStory("layouts", "position-try-fallbacks", PositionTryFallbacksDemo);
+export const PositionTryOrder: Story = standardStory("layouts", "position-try-order", PositionTryOrderDemo);

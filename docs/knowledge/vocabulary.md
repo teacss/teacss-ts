@@ -14,7 +14,6 @@ Group order:
 - [spacing](#spacing)
 - [sizing](#sizing)
 - [layouts](#layouts)
-- [anchors](#anchors)
 - [flexbox](#flexbox)
 - [grids](#grids)
 - [alignments](#alignments)
@@ -311,9 +310,6 @@ Group order:
 | `overlay:revert` | `overlay:revert;` |
 | `overlay:revert-layer` | `overlay:revert-layer;` |
 | … | Storybook 展示剩余 1 条生成示例 |
-
-
-## anchors
 
 ### anchor-name
 

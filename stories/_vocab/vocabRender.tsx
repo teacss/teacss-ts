@@ -395,7 +395,7 @@ function exampleSubjectProps(category: string, property: string, profile: Refere
 }
 
 function exampleSceneFor(category: string, property: string, profile: ReferenceProfile) {
-  if (category === "anchors" || property.startsWith("position-try") || property === "position-visibility" || property === "anchor-scope") return "anchor-placement";
+  if (property === "anchor-name" || property === "anchor-scope" || property === "position-anchor" || property === "position-area" || property.startsWith("position-try") || property === "position-visibility") return "anchor-placement";
   if (category === "publishing" || property.startsWith("column") || property === "margin-trim" || property === "orphans" || property === "widows") return "article-flow";
   if (category === "overflows" || property.includes("ellipsis") || property.includes("truncate") || property === "max-lines" || property === "continue") return "text-flow";
   if (category === "scrolling" && property.includes("group")) return "scroll-flow";

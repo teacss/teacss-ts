@@ -4009,9 +4009,7 @@
         "class": "overlay:unset",
         "css": "overlay:unset;"
       }
-    ]
-  },
-  "anchors": {
+    ],
     "anchor-name": [
       {
         "class": "anchor-name:none",

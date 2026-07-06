@@ -2,7 +2,6 @@ import type { Rule } from "@teacss/core";
 import type { Theme } from "../types";
 import { adjustments as adjustmentRules } from "./adjustments";
 import { alignments as alignmentRules } from "./alignments";
-import { anchors as anchorRules } from "./anchors";
 import { animations as animationRules } from "./animations";
 import { backgrounds as backgroundRules } from "./backgrounds";
 import { bases as baseRules } from "./bases";
@@ -42,7 +41,6 @@ export const bases: Rule<Theme>[] = baseRules;
 export const spacing: Rule<Theme>[] = spacingRules;
 export const sizing: Rule<Theme>[] = sizingRules;
 export const layouts: Rule<Theme>[] = layoutRules;
-export const anchors: Rule<Theme>[] = anchorRules;
 export const flexbox: Rule<Theme>[] = flexboxRules;
 export const grids: Rule<Theme>[] = gridRules;
 export const alignments: Rule<Theme>[] = alignmentRules;
@@ -81,7 +79,6 @@ export const rules: Rule<Theme>[] = [
   spacing,
   sizing,
   layouts,
-  anchors,
   flexbox,
   grids,
   alignments,
