@@ -8,7 +8,7 @@
 - **`<n>`**:间距/尺寸 scale,`p-4` → `p:4`(`4 = 1rem`,由 rule 启用 scale)。
 - **颜色**:TeaCSS 用 12 档语义编号 **`100…950`**(含半档 `150`/`850`)。号段与 Tailwind 的 `50–950` 大致对齐,常见值同号直译:`bg-red-500` → `bg-color:red-500`。但底层是另一条 ramp(不是 Tailwind 同一条曲线,且无 `50`、多 `150`/`850`),颜色值会有差异。透明度 `/n`:`bg-red-500/50` → `bg-color:red-500/50`。
 - **任意值**:`[...]` → `:[...]`(`w-[50%]` → `w:[50%]`,空格用 `_`)。
-- **负值**:`-mt-4` → `mt:-4`。
+- **负值**:`-mt-4` → `m-t:-4`。
 - **important**:`!p-4` / `p-4!` → `p:4!`。
 - **变体/状态**:`hover:` `md:` `dark:` → 后缀 `@hover` `@md` `@dark`(见末节)。
 - 别名(`p`/`bg`/`c`/`r`…)由 preset 定义;下表采用常用约定。
@@ -59,8 +59,8 @@
 
 | Tailwind | TeaCSS |
 | --- | --- |
-| `p-4` `px-4` `py-2` `pt-1` `ps-3` `pe-3` | `p:4` `p-x:4` `p-y:2` `pt:1` `p-xs:3` `p-xe:3` |
-| `m-4` `mx-auto` `-mt-2` `ms-4` | `m:4` `m-x:auto` `mt:-2` `m-xs:4` |
+| `p-4` `px-4` `py-2` `pt-1` `ps-3` `pe-3` | `p:4` `p-x:4` `p-y:2` `p-t:1` `p-xs:3` `p-xe:3` |
+| `m-4` `mx-auto` `-mt-2` `ms-4` | `m:4` `m-x:auto` `m-t:-2` `m-xs:4` |
 | `space-x-4` / `space-y-2` / `-space-x-2` | `space-x:4` / `space-y:2` / `space-x:-2`(rule 输出 `& > * + *`) |
 | `inset-4` `inset-inline-4` `inset-block-2` `start-3` `end-3` | `inset:4` `inset-x:4` `inset-y:2` `inset-xs:3` `inset-xe:3` |
 

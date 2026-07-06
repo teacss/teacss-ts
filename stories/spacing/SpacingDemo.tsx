@@ -100,10 +100,10 @@ const allSidesMarginReferenceValues = [
   ...marginVariableAndArbitraryValues,
 ] as const;
 const physicalPaddingGroups = [
-  { title: "padding-top", prefix: "pt", property: "padding-top" },
-  { title: "padding-right", prefix: "pr", property: "padding-right" },
-  { title: "padding-bottom", prefix: "pb", property: "padding-bottom" },
-  { title: "padding-left", prefix: "pl", property: "padding-left" },
+  { title: "p-t", prefix: "p-t", property: "padding-top" },
+  { title: "p-r", prefix: "p-r", property: "padding-right" },
+  { title: "p-b", prefix: "p-b", property: "padding-bottom" },
+  { title: "p-l", prefix: "p-l", property: "padding-left" },
 ] as const;
 const logicalInlinePaddingGroups = [
   { title: "p-xs", prefix: "p-xs", property: "padding-inline-start" },
@@ -114,10 +114,10 @@ const logicalBlockPaddingGroups = [
   { title: "p-ye", prefix: "p-ye", property: "padding-block-end" },
 ] as const;
 const physicalMarginGroups = [
-  { title: "margin-top", prefix: "mt", property: "margin-top" },
-  { title: "margin-right", prefix: "mr", property: "margin-right" },
-  { title: "margin-bottom", prefix: "mb", property: "margin-bottom" },
-  { title: "margin-left", prefix: "ml", property: "margin-left" },
+  { title: "m-t", prefix: "m-t", property: "margin-top" },
+  { title: "m-r", prefix: "m-r", property: "margin-right" },
+  { title: "m-b", prefix: "m-b", property: "margin-bottom" },
+  { title: "m-l", prefix: "m-l", property: "margin-left" },
 ] as const;
 const logicalInlineMarginGroups = [
   { title: "m-xs", prefix: "m-xs", property: "margin-inline-start" },
@@ -399,12 +399,12 @@ function PaddingExamplesSection() {
     ),
     spacingExample(
       "Physical edges",
-      "pt, pr, pb, and pl target top, right, bottom, and left directly when physical sides are the clearest authoring form.",
+      "p-t, p-r, p-b, and p-l target top, right, bottom, and left directly when physical sides are the clearest authoring form.",
       <>
-        <PaddingSample className="pt:6x" id="physical-top" />
-        <PaddingSample className="pr:6x" id="physical-right" />
-        <PaddingSample className="pb:6x" id="physical-bottom" />
-        <PaddingSample className="pl:6x" id="physical-left" />
+        <PaddingSample className="p-t:6x" id="physical-top" />
+        <PaddingSample className="p-r:6x" id="physical-right" />
+        <PaddingSample className="p-b:6x" id="physical-bottom" />
+        <PaddingSample className="p-l:6x" id="physical-left" />
       </>,
       "four",
     ),
@@ -539,12 +539,12 @@ function MarginExamplesSection() {
         ),
         spacingExample(
           "Physical edges",
-          "mt, mr, mb, and ml target top, right, bottom, and left directly when physical sides are the clearest authoring form.",
+          "m-t, m-r, m-b, and m-l target top, right, bottom, and left directly when physical sides are the clearest authoring form.",
           <>
-            <MarginSample className="mt:6x" id="physical-top" />
-            <MarginSample className="mr:6x" id="physical-right" />
-            <MarginSample className="mb:6x" id="physical-bottom" />
-            <MarginSample className="ml:6x" id="physical-left" />
+            <MarginSample className="m-t:6x" id="physical-top" />
+            <MarginSample className="m-r:6x" id="physical-right" />
+            <MarginSample className="m-b:6x" id="physical-bottom" />
+            <MarginSample className="m-l:6x" id="physical-left" />
           </>,
           "four",
         ),
@@ -778,7 +778,7 @@ function MarginTokenReference() {
     {
       title: tokenReferenceTitles.themeTokens,
       dataValue: "theme-tokens",
-      preview: <PaddingReferencePreview labels={["m:1x", "m-x:1x", "mt:1x", "..."]} />,
+      preview: <PaddingReferencePreview labels={["m:1x", "m-x:1x", "m-t:1x", "..."]} />,
       rows: [],
       sections: marginReferenceSectionsForValues(marginReferenceGroups, marginThemeScaleValues),
     },
@@ -792,7 +792,7 @@ function MarginTokenReference() {
     {
       title: tokenReferenceTitles.supportedForms,
       dataValue: "supported-forms",
-      preview: <PaddingReferencePreview labels={["m:0", "m:-1x", "m-x:*", "mt:*", "$value", "[...]"]} />,
+      preview: <PaddingReferencePreview labels={["m:0", "m:-1x", "m-x:*", "m-t:*", "$value", "[...]"]} />,
       rows: [],
       sections: marginReferenceSectionsForValues(marginReferenceGroups, marginSupportedFormValues),
     },
@@ -833,7 +833,7 @@ export function PaddingDemo() {
   return (
     <DemoCanvasWithReference
       title="padding"
-      intro="Padding is the space inside an element, between its content and border. Use `p:*` for all sides, `p-x:*` / `p-y:*` for logical axes, `p-xs:*` / `p-xe:*` / `p-ys:*` / `p-ye:*` for logical edges, and `pt:*` / `pr:*` / `pb:*` / `pl:*` for physical edges. CSS padding cannot be negative; use margin for outside spacing."
+      intro="Padding is the space inside an element, between its content and border. Use `p:*` for all sides, `p-x:*` / `p-y:*` for logical axes, `p-xs:*` / `p-xe:*` / `p-ys:*` / `p-ye:*` for logical edges, and `p-t:*` / `p-r:*` / `p-b:*` / `p-l:*` for physical edges. CSS padding cannot be negative; use margin for outside spacing."
       examplesNote="Each example focuses on one padding authoring form: all sides, logical axis shorthands, physical edges, logical edges, and supported value forms."
       reference={<PaddingTokenReference />}
       referenceNote={paddingReferenceNote}
@@ -847,7 +847,7 @@ export function MarginDemo() {
   return (
     <DemoCanvasWithReference
       title="margin"
-      intro="Margin creates outside space around an element. Use `m:*` for all sides, `m-x:*` / `m-y:*` for logical axes, `m-xs:*` / `m-xe:*` / `m-ys:*` / `m-ye:*` for logical edges, and `mt:*` / `mr:*` / `mb:*` / `ml:*` for physical edges. Margin also supports `auto` and negative values on the value side."
+      intro="Margin creates outside space around an element. Use `m:*` for all sides, `m-x:*` / `m-y:*` for logical axes, `m-xs:*` / `m-xe:*` / `m-ys:*` / `m-ye:*` for logical edges, and `m-t:*` / `m-r:*` / `m-b:*` / `m-l:*` for physical edges. Margin also supports `auto` and negative values on the value side."
       examplesNote="Each example focuses on one margin authoring form: all sides, logical axis shorthands, physical edges, logical edges, and supported value forms."
       reference={<MarginTokenReference />}
       referenceNote={marginReferenceNote}

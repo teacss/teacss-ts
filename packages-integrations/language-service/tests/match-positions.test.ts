@@ -49,10 +49,10 @@ describe("getMatchedPositions", () => {
   });
 
   it("does not treat JSX expression braces around string utilities as a variant group", () => {
-    const code = '<p className={cn("mt:1 text-color:slate-850", expanded && "text-color:white")} />';
-    const result = getMatchedPositions(code, ["mt:1", "text-color:slate-850", "text-color:white"]);
+    const code = '<p className={cn("m-t:1 text-color:slate-850", expanded && "text-color:white")} />';
+    const result = getMatchedPositions(code, ["m-t:1", "text-color:slate-850", "text-color:white"]);
 
-    expect(result.map(([, , text]) => text)).toEqual(["mt:1", "text-color:slate-850", "text-color:white"]);
+    expect(result.map(([, , text]) => text)).toEqual(["m-t:1", "text-color:slate-850", "text-color:white"]);
   });
 
   it("keeps highlighting real TeaCSS variant groups that expand to matched tokens", () => {

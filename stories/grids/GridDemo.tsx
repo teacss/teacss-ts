@@ -332,7 +332,7 @@ function GridColumnScalePreview() {
     <div className={rulePreviewRowClassName}>
       {gridColumnScaleClasses.map((className, index) => (
         <div key={className} className={`${frameClassName} w:[160px] p:[8px]`}>
-          <p className={`${demoSampleLabelClassName} mb:[6px] font-family:mono`}>{className}</p>
+          <p className={`${demoSampleLabelClassName} m-b:[6px] font-family:mono`}>{className}</p>
           <div className={`grid ${className} gap:1x`}>
             {Array.from({ length: index + 1 }, (_, i) => (
               <span key={i} className={`${boxClassName} min-w:0 p:[4px_0]`}>
@@ -351,7 +351,7 @@ function GridRowScalePreview() {
     <div className={rulePreviewRowClassName}>
       {gridRowScaleClasses.map((className, index) => (
         <div key={className} className={`${frameClassName} w:[132px] p:[8px]`}>
-          <p className={`${demoSampleLabelClassName} mb:[6px] font-family:mono`}>{className}</p>
+          <p className={`${demoSampleLabelClassName} m-b:[6px] font-family:mono`}>{className}</p>
           <div className={`grid ${className} grid-auto-flow:column gap:1x h:[120px]`}>
             {Array.from({ length: index + 1 }, (_, i) => (
               <span key={i} className={`${boxClassName} min-w:0 p:[0_6px] display:grid place-items:center`}>

@@ -15,7 +15,7 @@ The current v0 language and status overview lives in [`docs/proposals/v00-teacss
 
 ## Index
 
-- [v00.01 Spacing and sizing axis aliases](v00.01-spacing-sizing-axis-aliases.md) - Implemented / P1: reopens spacing and sizing so `x/y` mean logical inline/block, with spacing family shorthands written as `p-x:` / `m-x:` instead of compact `px:` / `mx:`.
+- [v00.01 Spacing and sizing axis aliases](v00.01-spacing-sizing-axis-aliases.md) - Implemented / P1: reopens spacing and sizing so `x/y` mean logical inline/block, with spacing family shorthands written as `p-x:` / `m-x:` and physical edges as `p-t:` / `m-t:` instead of compact `px:` / `mx:` / `pt:` / `mt:`.
 - [v00.02 Standard Story learning gallery](v00.02-standard-story-learning-gallery.md) - In Progress / P1: tracks the full Standard Storybook rewrite toward padding/background-color quality.
 - [v00.03 Inset spacing axis migration](v00.03-inset-spacing-axis-migration.md) - Implemented / P1: keeps inset in spacing while reopening logical inset axes as `inset-x:` / `inset-y:` and edges as `inset-xs:` / `inset-xe:` / `inset-ys:` / `inset-ye:`.
 - [v00.04 Storybook TeaCSS style system](v00.04-storybook-teacss-style-system.md) - Draft / P1: plans the migration of Storybook's own docs chrome and demo scaffolding from static inline styles to `preset-standard` TeaCSS utilities.

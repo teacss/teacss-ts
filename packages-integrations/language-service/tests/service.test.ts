@@ -106,14 +106,14 @@ it("colors @custom declarations with TeaCSS semantic token roles", async () => {
 
 it("colors only TeaCSS utilities inside TSX class helper expressions", async () => {
   const { root, service } = await createWorkspace();
-  const code = 'const node = <p className={cn("mt:1 text-color:slate-850", expanded && "text-color:white")} />;\n';
+  const code = 'const node = <p className={cn("m-t:1 text-color:slate-850", expanded && "text-color:white")} />;\n';
   const doc = makeDoc(root, code);
 
   const segments = await semanticSegments(service, doc);
   expect(segments.some((segment) => segment.text.includes("cn("))).toBe(false);
   expect(segments.some((segment) => segment.text.includes("expanded"))).toBe(false);
   expect(segments.some((segment) => segment.text.includes("&&"))).toBe(false);
-  expect(segments).toContainEqual({ text: "mt", type: "property", modifiers: ["teacss"] });
+  expect(segments).toContainEqual({ text: "m-t", type: "property", modifiers: ["teacss"] });
   expect(segments).toContainEqual({ text: "1", type: "number", modifiers: ["teacss"] });
   expect(segments).toContainEqual({ text: "text-color", type: "property", modifiers: ["teacss"] });
   expect(segments).toContainEqual({ text: "slate-850", type: "enumMember", modifiers: ["teacss"] });

@@ -40,7 +40,7 @@ const exampleListClassName = "display:grid gap:0";
 const exampleInfoClassName = "display:grid align-content:start gap:1x min-w:0";
 const exampleTitleClassName = "m:0 font-size:[12.5px] font-weight:7x";
 const exampleNoteClassName = "m:0 max-w:[58ch] font-size:[12.5px] line-height:[1.5] text-color:[color-mix(in_oklab,currentColor_55%,transparent)]";
-const tokenReferenceTitleClassName = "mt:0 m-x:0 mb:2x font-family:mono font-size:[12px] font-weight:7x text-color:[color-mix(in_oklab,currentColor_55%,transparent)]";
+const tokenReferenceTitleClassName = "m-t:0 m-x:0 m-b:2x font-family:mono font-size:[12px] font-weight:7x text-color:[color-mix(in_oklab,currentColor_55%,transparent)]";
 
 function dataAttribute(name: DataAttribute) {
   return { [name]: "" };

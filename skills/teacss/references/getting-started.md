@@ -101,6 +101,6 @@ p:4@md                      responsive condition
 ## Common First Mistakes
 
 - Do not write Tailwind dash utilities like `p-4`.
-- Do not write `-mt:2`; write `mt:-2`.
+- Do not write `-m-t:2`; write `m-t:-2`.
 - Do not assume `@theme` exists; use `@custom`.
 - Do not assume app code can define JS rules. Rules are preset/tooling work.

@@ -58,8 +58,8 @@ text-color:$ink|black
 Spacing and many size rules consume the spacing scale:
 
 ```txt
-p:4 p-x:4 p-y:2 pt:1 pb:1 p-xs:2 p-ye:2
-m:4 m-x:auto mt:-2 m-xs:4
+p:4 p-x:4 p-y:2 p-t:1 p-b:1 p-xs:2 p-ye:2
+m:4 m-x:auto m-t:-2 m-xs:4
 space-x:4 space-y:2 space-x:reverse
 inset:4 inset-x:4 inset-y:2 inset-xs:1x top:4
 w:4 w:1/2 w:full h:screen x-size:full
@@ -73,7 +73,7 @@ doubt, prefer the explicit examples documented for that utility family.
 and `m-x:` / `m-y:` write logical pair properties. Logical edges use `s` /
 `e` for start / end: `p-xs:`, `p-xe:`, `p-ys:`, `p-ye:`, `m-xs:`, `m-xe:`,
 `m-ys:`, `m-ye:`. Physical sides use only `t` / `r` / `b` / `l`, such as
-`pt:` or `ml:`.
+`p-t:` or `m-l:`.
 
 `space-x:` and `space-y:` are logical child-spacing shorthands for inline and
 block axes. Use `space-x:reverse` or `space-y:reverse` for reversed child flow.
@@ -100,7 +100,7 @@ Use these mental conversions:
 
 ```txt
 p-4                 -> p:4
--mt-2               -> mt:-2
+-mt-2               -> m-t:-2
 bg-red-500          -> bg-color:red-500
 text-slate-950      -> text-color:slate-950
 hover:bg-red-600    -> bg-color:red-600@hover

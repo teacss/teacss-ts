@@ -19,7 +19,7 @@ describe("RuleReferenceSection", () => {
           },
           {
             title: "padding-top",
-            rows: [{ className: "pt:1x", css: "padding-top:var(--spacing-1x);", guidance: "Uses the top spacing token." }],
+            rows: [{ className: "p-t:1x", css: "padding-top:var(--spacing-1x);", guidance: "Uses the top spacing token." }],
           },
         ],
       },

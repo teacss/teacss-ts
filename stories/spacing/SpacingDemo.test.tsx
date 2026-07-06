@@ -11,9 +11,12 @@ describe("PaddingDemo", () => {
     expect(html.includes('data-reference-subgroup="padding"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="p-x"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="p-xs"')).toEqual(true);
+    expect(html.includes('data-reference-subgroup="p-t"')).toEqual(true);
     expect(html.includes("p-xs:8x")).toEqual(true);
+    expect(html.includes("p-t:6x")).toEqual(true);
     expect(html.includes("padding-inline-start:8x")).toEqual(false);
     expect(html.includes("px-start:8x")).toEqual(false);
+    expect(html.includes("pt:6x")).toEqual(false);
   });
 });
 
@@ -26,10 +29,13 @@ describe("MarginDemo", () => {
     expect(html.includes('data-reference-subgroup="margin"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="m-x"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="m-xs"')).toEqual(true);
+    expect(html.includes('data-reference-subgroup="m-t"')).toEqual(true);
     expect(html.includes("m:1x")).toEqual(true);
     expect(html.includes("m-xs:6x")).toEqual(true);
+    expect(html.includes("m-t:6x")).toEqual(true);
     expect(html.includes("margin-inline-start:6x")).toEqual(false);
     expect(html.includes("mx-start:6x")).toEqual(false);
+    expect(html.includes("mt:6x")).toEqual(false);
   });
 });
 

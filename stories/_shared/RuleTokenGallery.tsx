@@ -45,11 +45,11 @@ export const rulePreviewRowClassName = "display:flex flex-wrap:wrap gap:2x align
 export const ruleFrame: CSSProperties = { outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)", background: "color-mix(in oklab, currentColor 3%, transparent)" };
 export const rulePreviewRow: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 10, alignItems: "flex-start" };
 
-const referenceSectionClassName = "display:grid gap:3x pt:[2px]";
+const referenceSectionClassName = "display:grid gap:3x p-t:[2px]";
 const referenceGroupsClassName = "display:grid gap:0";
-const referenceGroupBaseClassName = "display:grid gap:1x align-items:start min-x-size:0 m:0 p-x:0 pb:[7px] border-r-width:0 border-b-width:0 border-l-width:0";
-const referenceGroupClassName = `${referenceGroupBaseClassName} pt:0 border-t-width:0`;
-const separatedReferenceGroupClassName = `${referenceGroupBaseClassName} pt:[9px] border-t-width:1 border-t-style:dashed border-t-color:[color-mix(in_oklab,currentColor_13%,transparent)]`;
+const referenceGroupBaseClassName = "display:grid gap:1x align-items:start min-x-size:0 m:0 p-x:0 p-b:[7px] border-r-width:0 border-b-width:0 border-l-width:0";
+const referenceGroupClassName = `${referenceGroupBaseClassName} p-t:0 border-t-width:0`;
+const separatedReferenceGroupClassName = `${referenceGroupBaseClassName} p-t:[9px] border-t-width:1 border-t-style:dashed border-t-color:[color-mix(in_oklab,currentColor_13%,transparent)]`;
 const referenceGroupHeaderClassName = "display:flex flex-wrap:wrap align-items:center gap:[6px_10px] min-w:0";
 const referenceGroupTitleClassName = "m:0 font-family:mono font-size:[12px] font-weight:7x text-color:[color-mix(in_oklab,currentColor_55%,transparent)]";
 const referenceSubgroupsClassName = "display:grid gap:2x min-w:0";

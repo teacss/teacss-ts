@@ -4,7 +4,7 @@ import { conflicts } from "./conflicts";
 import { presetStandard } from "./index";
 import { cn } from "./merge";
 
-const spacingDirections = "(?:-(?:xs|xe|ys|ye|x|y)|[trbl])?";
+const spacingDirections = "(?:-(?:xs|xe|ys|ye|x|y|t|r|b|l))?";
 const directions = "(?:x|y|t|r|b|l|is|ie|bs|be)?";
 
 function overlapProbe(prefix: string): string {

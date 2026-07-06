@@ -308,147 +308,147 @@
         "css": "padding-block-end:var(--spacing-9x);"
       },
       {
-        "class": "pt:1x",
+        "class": "p-t:1x",
         "css": "padding-top:var(--spacing-1x);"
       },
       {
-        "class": "pt:2x",
+        "class": "p-t:2x",
         "css": "padding-top:var(--spacing-2x);"
       },
       {
-        "class": "pt:3x",
+        "class": "p-t:3x",
         "css": "padding-top:var(--spacing-3x);"
       },
       {
-        "class": "pt:4x",
+        "class": "p-t:4x",
         "css": "padding-top:var(--spacing-4x);"
       },
       {
-        "class": "pt:5x",
+        "class": "p-t:5x",
         "css": "padding-top:var(--spacing-5x);"
       },
       {
-        "class": "pt:6x",
+        "class": "p-t:6x",
         "css": "padding-top:var(--spacing-6x);"
       },
       {
-        "class": "pt:7x",
+        "class": "p-t:7x",
         "css": "padding-top:var(--spacing-7x);"
       },
       {
-        "class": "pt:8x",
+        "class": "p-t:8x",
         "css": "padding-top:var(--spacing-8x);"
       },
       {
-        "class": "pt:9x",
+        "class": "p-t:9x",
         "css": "padding-top:var(--spacing-9x);"
       },
       {
-        "class": "pr:1x",
+        "class": "p-r:1x",
         "css": "padding-right:var(--spacing-1x);"
       },
       {
-        "class": "pr:2x",
+        "class": "p-r:2x",
         "css": "padding-right:var(--spacing-2x);"
       },
       {
-        "class": "pr:3x",
+        "class": "p-r:3x",
         "css": "padding-right:var(--spacing-3x);"
       },
       {
-        "class": "pr:4x",
+        "class": "p-r:4x",
         "css": "padding-right:var(--spacing-4x);"
       },
       {
-        "class": "pr:5x",
+        "class": "p-r:5x",
         "css": "padding-right:var(--spacing-5x);"
       },
       {
-        "class": "pr:6x",
+        "class": "p-r:6x",
         "css": "padding-right:var(--spacing-6x);"
       },
       {
-        "class": "pr:7x",
+        "class": "p-r:7x",
         "css": "padding-right:var(--spacing-7x);"
       },
       {
-        "class": "pr:8x",
+        "class": "p-r:8x",
         "css": "padding-right:var(--spacing-8x);"
       },
       {
-        "class": "pr:9x",
+        "class": "p-r:9x",
         "css": "padding-right:var(--spacing-9x);"
       },
       {
-        "class": "pb:1x",
+        "class": "p-b:1x",
         "css": "padding-bottom:var(--spacing-1x);"
       },
       {
-        "class": "pb:2x",
+        "class": "p-b:2x",
         "css": "padding-bottom:var(--spacing-2x);"
       },
       {
-        "class": "pb:3x",
+        "class": "p-b:3x",
         "css": "padding-bottom:var(--spacing-3x);"
       },
       {
-        "class": "pb:4x",
+        "class": "p-b:4x",
         "css": "padding-bottom:var(--spacing-4x);"
       },
       {
-        "class": "pb:5x",
+        "class": "p-b:5x",
         "css": "padding-bottom:var(--spacing-5x);"
       },
       {
-        "class": "pb:6x",
+        "class": "p-b:6x",
         "css": "padding-bottom:var(--spacing-6x);"
       },
       {
-        "class": "pb:7x",
+        "class": "p-b:7x",
         "css": "padding-bottom:var(--spacing-7x);"
       },
       {
-        "class": "pb:8x",
+        "class": "p-b:8x",
         "css": "padding-bottom:var(--spacing-8x);"
       },
       {
-        "class": "pb:9x",
+        "class": "p-b:9x",
         "css": "padding-bottom:var(--spacing-9x);"
       },
       {
-        "class": "pl:1x",
+        "class": "p-l:1x",
         "css": "padding-left:var(--spacing-1x);"
       },
       {
-        "class": "pl:2x",
+        "class": "p-l:2x",
         "css": "padding-left:var(--spacing-2x);"
       },
       {
-        "class": "pl:3x",
+        "class": "p-l:3x",
         "css": "padding-left:var(--spacing-3x);"
       },
       {
-        "class": "pl:4x",
+        "class": "p-l:4x",
         "css": "padding-left:var(--spacing-4x);"
       },
       {
-        "class": "pl:5x",
+        "class": "p-l:5x",
         "css": "padding-left:var(--spacing-5x);"
       },
       {
-        "class": "pl:6x",
+        "class": "p-l:6x",
         "css": "padding-left:var(--spacing-6x);"
       },
       {
-        "class": "pl:7x",
+        "class": "p-l:7x",
         "css": "padding-left:var(--spacing-7x);"
       },
       {
-        "class": "pl:8x",
+        "class": "p-l:8x",
         "css": "padding-left:var(--spacing-8x);"
       },
       {
-        "class": "pl:9x",
+        "class": "p-l:9x",
         "css": "padding-left:var(--spacing-9x);"
       }
     ],
@@ -734,163 +734,163 @@
         "css": "margin-block-end:auto;"
       },
       {
-        "class": "mt:1x",
+        "class": "m-t:1x",
         "css": "margin-top:var(--spacing-1x);"
       },
       {
-        "class": "mt:2x",
+        "class": "m-t:2x",
         "css": "margin-top:var(--spacing-2x);"
       },
       {
-        "class": "mt:3x",
+        "class": "m-t:3x",
         "css": "margin-top:var(--spacing-3x);"
       },
       {
-        "class": "mt:4x",
+        "class": "m-t:4x",
         "css": "margin-top:var(--spacing-4x);"
       },
       {
-        "class": "mt:5x",
+        "class": "m-t:5x",
         "css": "margin-top:var(--spacing-5x);"
       },
       {
-        "class": "mt:6x",
+        "class": "m-t:6x",
         "css": "margin-top:var(--spacing-6x);"
       },
       {
-        "class": "mt:7x",
+        "class": "m-t:7x",
         "css": "margin-top:var(--spacing-7x);"
       },
       {
-        "class": "mt:8x",
+        "class": "m-t:8x",
         "css": "margin-top:var(--spacing-8x);"
       },
       {
-        "class": "mt:9x",
+        "class": "m-t:9x",
         "css": "margin-top:var(--spacing-9x);"
       },
       {
-        "class": "mt:auto",
+        "class": "m-t:auto",
         "css": "margin-top:auto;"
       },
       {
-        "class": "mr:1x",
+        "class": "m-r:1x",
         "css": "margin-right:var(--spacing-1x);"
       },
       {
-        "class": "mr:2x",
+        "class": "m-r:2x",
         "css": "margin-right:var(--spacing-2x);"
       },
       {
-        "class": "mr:3x",
+        "class": "m-r:3x",
         "css": "margin-right:var(--spacing-3x);"
       },
       {
-        "class": "mr:4x",
+        "class": "m-r:4x",
         "css": "margin-right:var(--spacing-4x);"
       },
       {
-        "class": "mr:5x",
+        "class": "m-r:5x",
         "css": "margin-right:var(--spacing-5x);"
       },
       {
-        "class": "mr:6x",
+        "class": "m-r:6x",
         "css": "margin-right:var(--spacing-6x);"
       },
       {
-        "class": "mr:7x",
+        "class": "m-r:7x",
         "css": "margin-right:var(--spacing-7x);"
       },
       {
-        "class": "mr:8x",
+        "class": "m-r:8x",
         "css": "margin-right:var(--spacing-8x);"
       },
       {
-        "class": "mr:9x",
+        "class": "m-r:9x",
         "css": "margin-right:var(--spacing-9x);"
       },
       {
-        "class": "mr:auto",
+        "class": "m-r:auto",
         "css": "margin-right:auto;"
       },
       {
-        "class": "mb:1x",
+        "class": "m-b:1x",
         "css": "margin-bottom:var(--spacing-1x);"
       },
       {
-        "class": "mb:2x",
+        "class": "m-b:2x",
         "css": "margin-bottom:var(--spacing-2x);"
       },
       {
-        "class": "mb:3x",
+        "class": "m-b:3x",
         "css": "margin-bottom:var(--spacing-3x);"
       },
       {
-        "class": "mb:4x",
+        "class": "m-b:4x",
         "css": "margin-bottom:var(--spacing-4x);"
       },
       {
-        "class": "mb:5x",
+        "class": "m-b:5x",
         "css": "margin-bottom:var(--spacing-5x);"
       },
       {
-        "class": "mb:6x",
+        "class": "m-b:6x",
         "css": "margin-bottom:var(--spacing-6x);"
       },
       {
-        "class": "mb:7x",
+        "class": "m-b:7x",
         "css": "margin-bottom:var(--spacing-7x);"
       },
       {
-        "class": "mb:8x",
+        "class": "m-b:8x",
         "css": "margin-bottom:var(--spacing-8x);"
       },
       {
-        "class": "mb:9x",
+        "class": "m-b:9x",
         "css": "margin-bottom:var(--spacing-9x);"
       },
       {
-        "class": "mb:auto",
+        "class": "m-b:auto",
         "css": "margin-bottom:auto;"
       },
       {
-        "class": "ml:1x",
+        "class": "m-l:1x",
         "css": "margin-left:var(--spacing-1x);"
       },
       {
-        "class": "ml:2x",
+        "class": "m-l:2x",
         "css": "margin-left:var(--spacing-2x);"
       },
       {
-        "class": "ml:3x",
+        "class": "m-l:3x",
         "css": "margin-left:var(--spacing-3x);"
       },
       {
-        "class": "ml:4x",
+        "class": "m-l:4x",
         "css": "margin-left:var(--spacing-4x);"
       },
       {
-        "class": "ml:5x",
+        "class": "m-l:5x",
         "css": "margin-left:var(--spacing-5x);"
       },
       {
-        "class": "ml:6x",
+        "class": "m-l:6x",
         "css": "margin-left:var(--spacing-6x);"
       },
       {
-        "class": "ml:7x",
+        "class": "m-l:7x",
         "css": "margin-left:var(--spacing-7x);"
       },
       {
-        "class": "ml:8x",
+        "class": "m-l:8x",
         "css": "margin-left:var(--spacing-8x);"
       },
       {
-        "class": "ml:9x",
+        "class": "m-l:9x",
         "css": "margin-left:var(--spacing-9x);"
       },
       {
-        "class": "ml:auto",
+        "class": "m-l:auto",
         "css": "margin-left:auto;"
       }
     ],

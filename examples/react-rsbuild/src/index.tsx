@@ -11,19 +11,19 @@ function App() {
     <main className="rsbuild-shell grid place-items:center p:6">
       <section className="rsbuild-card max-w:2c">
         <p className="text:sm font-weight:6x text-color:rs-500">React + Rsbuild</p>
-        <h1 className="mt:2 text:3xl font-weight:8x">TeaCSS through a normal CSS entry</h1>
-        <p className="mt:3 line-height:relaxed text-color:slate-850">
+        <h1 className="m-t:2 text:3xl font-weight:8x">TeaCSS through a normal CSS entry</h1>
+        <p className="m-t:3 line-height:relaxed text-color:slate-850">
           This example imports the Rsbuild integration from <code>teacss/rsbuild</code>, then lets the plugin replace <code>@teacss</code> inside <code>index.css</code>.
         </p>
 
-        <div className={cn("mt:5 radius:3x border border-color:slate-500 p:4", active && "bg-color:rs-500 text-color:white")}>
+        <div className={cn("m-t:5 radius:3x border border-color:slate-500 p:4", active && "bg-color:rs-500 text-color:white")}>
           <p className="font-weight:7x">Runtime merge demo</p>
-          <p className={cn("mt:1 text-color:slate-850", active && "text-color:white")}>
+          <p className={cn("m-t:1 text-color:slate-850", active && "text-color:white")}>
             The <code>cn</code> call keeps conditional class output predictable as state changes.
           </p>
         </div>
 
-        <button type="button" className="rsbuild-button mt:5" onClick={() => setActive((value) => !value)}>
+        <button type="button" className="rsbuild-button m-t:5" onClick={() => setActive((value) => !value)}>
           Toggle state
         </button>
       </section>

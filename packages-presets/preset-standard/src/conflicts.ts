@@ -45,10 +45,10 @@ function spacingBox(prefix: string, family: string): Overlaps {
     [`${prefix}-xe`]: [`${family}-inline-end`],
     [`${prefix}-ys`]: [`${family}-block-start`],
     [`${prefix}-ye`]: [`${family}-block-end`],
-    [`${prefix}t`]: sideAtoms(family, physicalDirectionMap.t),
-    [`${prefix}r`]: sideAtoms(family, physicalDirectionMap.r),
-    [`${prefix}b`]: sideAtoms(family, physicalDirectionMap.b),
-    [`${prefix}l`]: sideAtoms(family, physicalDirectionMap.l),
+    [`${prefix}-t`]: sideAtoms(family, physicalDirectionMap.t),
+    [`${prefix}-r`]: sideAtoms(family, physicalDirectionMap.r),
+    [`${prefix}-b`]: sideAtoms(family, physicalDirectionMap.b),
+    [`${prefix}-l`]: sideAtoms(family, physicalDirectionMap.l),
   };
 }
 

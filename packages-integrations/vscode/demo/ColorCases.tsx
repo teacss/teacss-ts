@@ -7,7 +7,7 @@ function cn(...values: ClassValue[]) {
 const expanded = true;
 const disabled = false;
 
-const helperClassName = cn("mt:1 text-color:slate-850", expanded && "text-color:white bg-color:red-500@hover", disabled && "opacity:50@disabled");
+const helperClassName = cn("m-t:1 text-color:slate-850", expanded && "text-color:white bg-color:red-500@hover", disabled && "opacity:50@disabled");
 
 export function ColorCases() {
   return (

@@ -28,8 +28,8 @@ const colorValues = [...palette, "transparent", "current", "black", "white"];
 
 // 1x…9x. DEFAULT is a theme-internal passthrough key, not a user-facing value.
 const spacingValues = Object.keys(spacing).filter((k) => k !== "DEFAULT");
-const paddingPrefixes = ["p", "p-x", "p-y", "p-xs", "p-xe", "p-ys", "p-ye", "pt", "pr", "pb", "pl"];
-const marginPrefixes = ["m", "m-x", "m-y", "m-xs", "m-xe", "m-ys", "m-ye", "mt", "mr", "mb", "ml"];
+const paddingPrefixes = ["p", "p-x", "p-y", "p-xs", "p-xe", "p-ys", "p-ye", "p-t", "p-r", "p-b", "p-l"];
+const marginPrefixes = ["m", "m-x", "m-y", "m-xs", "m-xe", "m-ys", "m-ye", "m-t", "m-r", "m-b", "m-l"];
 const gapReferenceValues = [...c.gapValues, "normal"] as const;
 const gapRuleInsetEndpointValues = ["0", "1", "1x", "2", "[10%]", "[-5px]", "$inset", ...c.gapRuleInsetValues] as const;
 const gapRuleColorValues = [...colorValues, "[red,_blue]", "[repeat(2,_red,_blue)]", "$ruleColor"] as const;

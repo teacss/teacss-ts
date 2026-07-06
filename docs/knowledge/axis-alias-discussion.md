@@ -52,7 +52,7 @@ Spacing 和 sizing 的合同见 [`v00.01-spacing-sizing-axis-aliases.md`](../spe
 - 不再保留 parallel full logical property tokens,例如 `padding-inline:`、`padding-inline-start:`、`margin-block:`、`margin-block-end:`。
 - `px-start:`、`px-end:`、`py-start:`、`py-end:`、`mx-start:`、`mx-end:`、`my-start:`、`my-end:` 移除且不保留 alias。
 - `pis:`、`pie:`、`pbs:`、`pbe:`、`mis:`、`mie:`、`mbs:`、`mbe:` 不保留兼容 alias。
-- Physical spacing side 保持 `pt:`、`pr:`、`pb:`、`pl:`、`mt:`、`mr:`、`mb:`、`ml:`,不改成 `p-top:` 或 `m-right:`。
+- Physical spacing side 使用 hyphenated family/edge token:`p-t:`、`p-r:`、`p-b:`、`p-l:`、`m-t:`、`m-r:`、`m-b:`、`m-l:`;旧的 compact `pt:`、`pr:`、`pb:`、`pl:`、`mt:`、`mr:`、`mb:`、`ml:` 不保留 alias。
 - Physical spacing pair 不再有 `x/y` shorthand;需要 left + right 或 top + bottom 时显式组合 physical sides。
 - `space-x:` / `space-y:` 改为 logical child spacing;不再保留 `space-inline:` / `space-block:` parallel alias。
 - Logical size 使用 `x-size:`、`y-size:`、`min-x-size:`、`max-x-size:`、`min-y-size:`、`max-y-size:`;不再保留 `inline-size:` / `block-size:` parallel alias。
@@ -186,7 +186,7 @@ Logical side radius 使用 v00 axis shorthand:`radius-xs:` / `radius-xe:` / `rad
 
 - 只选一套 canonical。旧写法是否保留必须显式决定;spacing、sizing、radius 已决定不保留旧写法兼容 alias。
 - 保持 token 词序尽量贴近 CSS 属性词序,例如 `border-x-start-width:` 对应 `border-inline-start-width`;radius 例外归入 `radius-*` 词汇边界。
-- 经审查的 shorthand 可以保留或新增,例如 `pt:`、`mt:`、`w:`、`h:`、`radius-t:`;但 shorthand 需要逐属性族确认。
+- 经审查的 shorthand 可以保留或新增,例如 `p-t:`、`m-t:`、`w:`、`h:`、`radius-t:`;但 shorthand 需要逐属性族确认。
 - `t` / `r` / `b` / `l` / `x` / `y` / `s` / `e` 属于已批准的常用短码;`x/y` 只能表示 logical inline / block,物理方向必须用 `t/r/b/l` 或完整物理属性名,并避免 `b` 同时承担 bottom 和 block。
 - 不让局部 `x/y` 语义污染 transform、touch-action、resize 等已有 CSS 语义。
 - 文档中必须区分"当前实现"、"已固化 spec"和"候选 canonical",避免把讨论稿误当成已发布语法。

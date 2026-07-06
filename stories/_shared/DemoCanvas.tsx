@@ -9,7 +9,7 @@ const RuleReferenceContext = createContext<{ content: ReactNode; note?: ReactNod
 const StandardExamplesContext = createContext<{ suppressInlineReferences: boolean } | null>(null);
 
 const canvasClassName = "display:grid gap:5x text-color:$color-foreground font-family:sans font-size:[14px] line-height:[1.5]";
-const headerClassName = "display:grid gap:1x pb:4x border-b border-b-color:[color-mix(in_oklab,currentColor_10%,transparent)]";
+const headerClassName = "display:grid gap:1x p-b:4x border-b border-b-color:[color-mix(in_oklab,currentColor_10%,transparent)]";
 const titleClassName = "m:0 font-family:sans font-size:[16px] font-weight:6x letter-spacing:0 text-color:$color-foreground";
 const introClassName = "m:0 max-w:[67ch] font-size:[13.5px] line-height:[1.6] text-color:[color-mix(in_oklab,currentColor_55%,transparent)]";
 const sectionClassName = "display:grid gap:4x align-items:start min-w:0";
@@ -21,8 +21,8 @@ const noteClassName = "m:0 font-size:[12.5px] line-height:[1.5] text-color:[colo
 const referenceLinkClassName = "text-color:$teacss-accent";
 const collapsibleSummaryClassName = "cursor:pointer text-color:$teacss-accent font-size:[13px] font-weight:7x outline-offset:3";
 const collapsibleTitleClassName = "font-weight:7x";
-const collapsibleNoteClassName = "mt:1x m-x:0 mb:0 max-w:[72ch] text-color:[color-mix(in_oklab,var(--color-foreground,#18181b)_55%,transparent)] font-size:[12.5px] font-weight:normal line-height:[1.45]";
-const collapsibleBodyClassName = "pt:2x";
+const collapsibleNoteClassName = "m-t:1x m-x:0 m-b:0 max-w:[72ch] text-color:[color-mix(in_oklab,var(--color-foreground,#18181b)_55%,transparent)] font-size:[12.5px] font-weight:normal line-height:[1.45]";
+const collapsibleBodyClassName = "p-t:2x";
 const collapsibleCss = `[data-collapsible-reference]:not([open]) [data-collapsible-body] {
   display: none !important;
 }`;
