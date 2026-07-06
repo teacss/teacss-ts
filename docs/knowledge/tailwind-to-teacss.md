@@ -32,7 +32,7 @@
 | `overscroll-contain` | `overscroll-behavior:contain` |
 | `static` `fixed` `absolute` `relative` `sticky` | 同名关键字 |
 | `top-0` `inset-x-4` `-bottom-2` `left-1/2` | `top:0` `left:4 right:4` `bottom:-2` `left:1/2` |
-| `visible` / `invisible` / `collapse` | 同名关键字 |
+| `visible` / `invisible` / `collapse` | `vis:visible` / `vis:hidden` / `vis:collapse` |
 | `z-10` / `z-auto` / `z-[100]` | `z-index:10` / `z-index:auto` / `z-index:100` |
 
 ## Flexbox & Grid

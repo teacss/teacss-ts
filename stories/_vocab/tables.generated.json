@@ -3732,18 +3732,6 @@
       {
         "class": "vis:unset",
         "css": "visibility:unset;"
-      },
-      {
-        "class": "visible",
-        "css": "visibility:visible;"
-      },
-      {
-        "class": "invisible",
-        "css": "visibility:hidden;"
-      },
-      {
-        "class": "collapse",
-        "css": "visibility:collapse;"
       }
     ],
     "position": [

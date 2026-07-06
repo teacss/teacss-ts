@@ -79,7 +79,7 @@ block: `inset-x:4` emits `inset-inline`, `inset-y:4` emits `inset-block`,
 Some static utilities are bare keywords:
 
 ```txt
-flex block grid hidden border-box content-box visible invisible truncate sr-only
+flex block grid hidden border-box content-box truncate sr-only
 ```
 
 Bare values should be reserved for highly predictable CSS keyword utilities.

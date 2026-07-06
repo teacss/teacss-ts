@@ -123,7 +123,6 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "display", prefixes: ["display"], values: c.displayValues },
     { property: "display", bare: true, prefixes: [], values: c.displayValues },
     { property: "visibility", prefixes: ["vis"], values: c.visibilityValues },
-    { property: "visibility", bare: true, prefixes: [], values: ["visible", "invisible", "collapse"] },
     { property: "position", prefixes: ["position"], values: c.positionValues },
     { property: "position", bare: true, prefixes: [], values: c.positionValues },
     { property: "box-sizing", prefixes: ["box-sizing"], values: c.boxSizingValues },

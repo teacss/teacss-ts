@@ -33,11 +33,6 @@ export const layouts: Rule<Theme>[] = [
   // `none` is excluded from the bare form — its prefix-less class is `hidden`.
   ...makeStaticRules(["display", false], constants.displayValues, { valueMap: { hidden: "none" }, bareExclude: ["none"] }),
   ...makeStaticRules("vis", constants.visibilityValues, { property: "visibility" }),
-  // bare visibility values: `visible` / `invisible`(→hidden) / `collapse`. `invisible`
-  // is the bare-only alias for `visibility:hidden`, because bare `hidden` is `display:none`.
-  ["visible", { visibility: "visible" }],
-  ["invisible", { visibility: "hidden" }],
-  ["collapse", { visibility: "collapse" }],
 
   // ── positioned layout ───────────────────────────────────────────────────────
   ...makeStaticRules("float", constants.floatValues, { valueMap: { start: "inline-start", end: "inline-end" } }),

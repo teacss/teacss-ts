@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { AnchorNameDemo, AnchorScopeDemo, InsetDemo, OverlayDemo, PositionAnchorDemo, PositionAreaDemo, PositionTryFallbacksDemo, PositionTryOrderDemo, PositionVisibilityDemo, ZIndexDemo } from "./PositioningContextDemos";
+import { AnchorNameDemo, AnchorScopeDemo, InsetDemo, OverlayDemo, PositionAnchorDemo, PositionAreaDemo, PositionTryFallbacksDemo, PositionTryOrderDemo, PositionVisibilityDemo, VisibilityDemo, ZIndexDemo } from "./PositioningContextDemos";
 
 describe("ZIndexDemo", () => {
   it("organizes examples across z-index authoring forms", () => {
@@ -42,6 +42,22 @@ describe("OverlayDemo", () => {
     expect(html.includes("overlay:revert")).toEqual(true);
     expect(html.includes("overlay:revert-layer")).toEqual(true);
     expect(html.includes("overlay:unset")).toEqual(true);
+  });
+});
+
+describe("VisibilityDemo", () => {
+  it("organizes examples across prefixed visibility forms only", () => {
+    const html = renderToStaticMarkup(<VisibilityDemo />);
+
+    expect(html.includes("Visibility keywords")).toEqual(true);
+    expect(html.includes("Table collapse")).toEqual(true);
+    expect(html.includes("Bare aliases")).toEqual(false);
+    expect(html.includes("vis:visible")).toEqual(true);
+    expect(html.includes("vis:hidden")).toEqual(true);
+    expect(html.includes("vis:collapse")).toEqual(true);
+    expect(html.includes('class="visible"')).toEqual(false);
+    expect(html.includes('class="invisible"')).toEqual(false);
+    expect(html.includes('class="collapse"')).toEqual(false);
   });
 });
 

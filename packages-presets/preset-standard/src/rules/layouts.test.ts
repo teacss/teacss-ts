@@ -65,17 +65,11 @@ describe("visibility", () => {
   assertRule("vis:inherit", ".vis\\:inherit{visibility:inherit;}");
   assertRule("vis:$x", "");
 
-  assertRule("visible", ".visible{visibility:visible;}");
-  assertRule("invisible", ".invisible{visibility:hidden;}");
-  assertRule("collapse", ".collapse{visibility:collapse;}");
+  assertRule("visible", "");
+  assertRule("invisible", "");
+  assertRule("collapse", "");
 
   assertMerge(["vis:visible", "vis:hidden"], "vis:hidden");
-  assertMerge(["visible", "invisible"], "invisible");
-  assertMerge(["visible", "vis:hidden"], "vis:hidden");
-  assertMerge(["vis:visible", "collapse"], "collapse");
-  assertMerge(["visible!", "invisible"], "visible!");
-  assertMerge(["visible@hover", "invisible"], "visible@hover invisible");
-  assertMerge(["visible@hover", "invisible@hover"], "invisible@hover");
 });
 
 describe("box-sizing", () => {

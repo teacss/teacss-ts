@@ -474,21 +474,6 @@ const visibilityExampleGroups: readonly StandardGeneratedExampleGroup[] = [
     ],
   },
   {
-    title: "Bare aliases",
-    note: "visible and invisible emit the same common visibility states without the vis: prefix.",
-    samples: [
-      {
-        key: "visibility-aliases",
-        node: (
-          <div style={visibilitySamples}>
-            <VisibilityInlineSample className="visible" target="visible" />
-            <VisibilityInlineSample className="invisible" target="invisible" />
-          </div>
-        ),
-      },
-    ],
-  },
-  {
     title: "Table collapse",
     note: "vis:collapse collapses table rows or columns where supported; otherwise it behaves much like hidden.",
     samples: [{ key: "visibility-collapse", node: <VisibilityCollapseSample className="vis:collapse" /> }],
@@ -809,7 +794,7 @@ export function VisibilityDemo() {
       intro="Hides an element while keeping (or collapsing) its layout space."
       property="visibility"
       label="vis:"
-      note="Visibility changes painting without removing the element from layout. Bare aliases cover the common visible, invisible, and collapse states."
+      note="Visibility changes painting without removing the element from layout. Use the explicit vis: prefix for visible, hidden, and collapse states."
       exampleGroups={visibilityExampleGroups}
     />
   );

@@ -544,9 +544,6 @@ for (const value of constants.positionValues) {
 
 keyword("border-box", "box-sizing");
 keyword("content-box", "box-sizing");
-keyword("visible", "visibility");
-keyword("invisible", "visibility");
-keyword("collapse", "visibility");
 
 keyword("flex-wrap", "flex-wrap");
 keyword("flex-nowrap", "flex-wrap");

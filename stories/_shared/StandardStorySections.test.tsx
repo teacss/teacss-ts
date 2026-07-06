@@ -91,22 +91,19 @@ describe("StandardGeneratedTokenReference", () => {
     expect(tokenListCount(html)).toEqual(1);
   });
 
-  it("splits visibility keywords into prefixed and bare alias groups", () => {
+  it("groups visibility keywords under the vis prefix", () => {
     const rows = [
       standardGeneratedReferenceRow("vis:visible", "visibility:visible;", "Paints the element normally."),
       standardGeneratedReferenceRow("vis:hidden", "visibility:hidden;", "Hides painting while preserving layout."),
       standardGeneratedReferenceRow("vis:collapse", "visibility:collapse;", "Collapses table rows where supported."),
-      standardGeneratedReferenceRow("visible", "visibility:visible;", "Bare alias for visible."),
-      standardGeneratedReferenceRow("invisible", "visibility:hidden;", "Bare alias for hidden."),
-      standardGeneratedReferenceRow("collapse", "visibility:collapse;", "Bare alias for collapse."),
     ];
 
     const html = renderToStaticMarkup(<StandardGeneratedTokenReference anchorPrefix="visibility-test" property="visibility" rows={rows} />);
 
     expect(html.includes('data-reference-group="css-keywords"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="visibility"')).toEqual(true);
-    expect(html.includes('data-reference-subgroup="visibility-aliases"')).toEqual(true);
-    expect(tokenListCount(html)).toEqual(2);
+    expect(html.includes('data-reference-subgroup="visibility-aliases"')).toEqual(false);
+    expect(tokenListCount(html)).toEqual(1);
   });
 
   it("groups z-index keywords while keeping supported forms separate", () => {
