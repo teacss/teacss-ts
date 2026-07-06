@@ -37,10 +37,17 @@ function spacingBox(prefix: string, family: string): Overlaps {
     [`${prefix}r`]: sideAtoms(family, physicalDirectionMap.r),
     [`${prefix}b`]: sideAtoms(family, physicalDirectionMap.b),
     [`${prefix}l`]: sideAtoms(family, physicalDirectionMap.l),
-    [`${prefix}x-start`]: sideAtoms(family, physicalDirectionMap.is),
-    [`${prefix}x-end`]: sideAtoms(family, physicalDirectionMap.ie),
-    [`${prefix}y-start`]: sideAtoms(family, physicalDirectionMap.bs),
-    [`${prefix}y-end`]: sideAtoms(family, physicalDirectionMap.be),
+  };
+}
+
+function logicalSpacingBox(family: "padding" | "margin"): Overlaps {
+  return {
+    [`${family}-inline`]: [`${family}-inline-start`, `${family}-inline-end`],
+    [`${family}-inline-start`]: [`${family}-inline-start`],
+    [`${family}-inline-end`]: [`${family}-inline-end`],
+    [`${family}-block`]: [`${family}-block-start`, `${family}-block-end`],
+    [`${family}-block-start`]: [`${family}-block-start`],
+    [`${family}-block-end`]: [`${family}-block-end`],
   };
 }
 
@@ -209,6 +216,8 @@ const overlaps: Overlaps = {
 
   ...spacingBox("p", "padding"),
   ...spacingBox("m", "margin"),
+  ...logicalSpacingBox("padding"),
+  ...logicalSpacingBox("margin"),
   ...box("scroll-m", "scroll-margin"),
   ...box("scroll-p", "scroll-padding"),
 

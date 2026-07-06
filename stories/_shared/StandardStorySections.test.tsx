@@ -167,17 +167,17 @@ describe("StandardGeneratedTokenReference", () => {
 
   it("labels inset references by CSS property while preserving TeaCSS prefix groups", () => {
     const rows = [
-      standardGeneratedReferenceRow("inset-y:auto", "inset-block:auto;", "Leaves the block axis auto."),
+      standardGeneratedReferenceRow("inset-block:auto", "inset-block:auto;", "Leaves the block axis auto."),
       standardGeneratedReferenceRow("top:full", "top:100%;", "Moves from the top edge by the full size."),
       standardGeneratedReferenceRow("inset:4", "inset:calc(var(--spacing) * 4);", "Offsets all edges."),
-      standardGeneratedReferenceRow("inset-x:2", "inset-inline:calc(var(--spacing) * 2);", "Offsets inline logical edges."),
+      standardGeneratedReferenceRow("inset-inline:2", "inset-inline:calc(var(--spacing) * 2);", "Offsets inline logical edges."),
       standardGeneratedReferenceRow("top:1/2", "top:50%;", "Offsets top by half."),
-      standardGeneratedReferenceRow("inset-x-start:$gap", "inset-inline-start:var(--gap);", "Reads the logical inline start edge from a variable."),
-      standardGeneratedReferenceRow("inset-y-start:[2ch]", "inset-block-start:2ch;", "Uses an exact logical block start inset."),
+      standardGeneratedReferenceRow("inset-inline-start:$gap", "inset-inline-start:var(--gap);", "Reads the logical inline start edge from a variable."),
+      standardGeneratedReferenceRow("inset-block-start:[2ch]", "inset-block-start:2ch;", "Uses an exact logical block start inset."),
       standardGeneratedReferenceRow("inset:inherit", "inset:inherit;", "Inherits all inset edges."),
       standardGeneratedReferenceRow("top:unset", "top:unset;", "Unsets top."),
-      standardGeneratedReferenceRow("inset-x-end:revert", "inset-inline-end:revert;", "Reverts the inline end edge."),
-      standardGeneratedReferenceRow("inset-y-end:unset", "inset-block-end:unset;", "Unsets the block end edge."),
+      standardGeneratedReferenceRow("inset-inline-end:revert", "inset-inline-end:revert;", "Reverts the inline end edge."),
+      standardGeneratedReferenceRow("inset-block-end:unset", "inset-block-end:unset;", "Unsets the block end edge."),
     ];
 
     const html = renderToStaticMarkup(<StandardGeneratedTokenReference anchorPrefix="inset-test" property="inset" rows={rows} />);
@@ -186,16 +186,14 @@ describe("StandardGeneratedTokenReference", () => {
     expect(html.includes('data-reference-group="supported-forms"')).toEqual(true);
     expect(html.includes('data-reference-group="global-keywords"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="inset"')).toEqual(true);
-    expect(html.includes('data-reference-subgroup="inset-x"')).toEqual(true);
-    expect(html.includes('data-reference-subgroup="inset-y"')).toEqual(true);
+    expect(html.includes('data-reference-subgroup="inset-inline"')).toEqual(true);
+    expect(html.includes('data-reference-subgroup="inset-block"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="top"')).toEqual(true);
-    expect(html.includes('data-reference-subgroup="inset-x-start"')).toEqual(true);
-    expect(html.includes('data-reference-subgroup="inset-x-end"')).toEqual(true);
-    expect(html.includes('data-reference-subgroup="inset-y-start"')).toEqual(true);
-    expect(html.includes('data-reference-subgroup="inset-y-end"')).toEqual(true);
+    expect(html.includes('data-reference-subgroup="inset-inline-start"')).toEqual(true);
+    expect(html.includes('data-reference-subgroup="inset-inline-end"')).toEqual(true);
+    expect(html.includes('data-reference-subgroup="inset-block-start"')).toEqual(true);
+    expect(html.includes('data-reference-subgroup="inset-block-end"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="start"')).toEqual(false);
-    expect(html.includes('data-reference-subgroup="inset-block"')).toEqual(false);
-    expect(html.includes('data-reference-subgroup="inset-inline"')).toEqual(false);
     expect(html.includes(">inset-inline<")).toEqual(true);
     expect(html.includes(">inset-block<")).toEqual(true);
     expect(html.includes(">inset-inline-start<")).toEqual(true);

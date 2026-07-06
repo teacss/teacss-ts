@@ -28,8 +28,8 @@ const colorValues = [...palette, "transparent", "current", "black", "white"];
 
 // 1x…9x. DEFAULT is a theme-internal passthrough key, not a user-facing value.
 const spacingValues = Object.keys(spacing).filter((k) => k !== "DEFAULT");
-const paddingPrefixes = ["p", "px", "py", "pt", "pr", "pb", "pl", "px-start", "px-end", "py-start", "py-end"];
-const marginPrefixes = paddingPrefixes.map((p) => `m${p.slice(1)}`);
+const paddingPrefixes = ["p", "px", "py", "pt", "pr", "pb", "pl", "padding-inline", "padding-block", "padding-inline-start", "padding-inline-end", "padding-block-start", "padding-block-end"];
+const marginPrefixes = ["m", "mx", "my", "mt", "mr", "mb", "ml", "margin-inline", "margin-block", "margin-inline-start", "margin-inline-end", "margin-block-start", "margin-block-end"];
 const gapReferenceValues = [...c.gapValues, "normal"] as const;
 const gapRuleInsetEndpointValues = ["0", "1", "1x", "2", "[10%]", "[-5px]", "$inset", ...c.gapRuleInsetValues] as const;
 const gapRuleColorValues = [...colorValues, "[red,_blue]", "[repeat(2,_red,_blue)]", "$ruleColor"] as const;
@@ -98,8 +98,8 @@ export const categories: Record<string, VocabGroup[]> = {
   spacing: [
     { property: "padding", prefixes: paddingPrefixes, values: spacingValues },
     { property: "margin", prefixes: marginPrefixes, values: [...spacingValues, "auto"] },
-    { property: "space", prefixes: ["space-x", "space-y"], values: spacingValues },
-    { property: "inset", prefixes: ["inset", "inset-x", "inset-y", "inset-x-start", "inset-x-end", "inset-y-start", "inset-y-end", "top", "right", "bottom", "left"], values: c.positionEdgeValues },
+    { property: "space", prefixes: ["space-x", "space-y", "space-inline", "space-block"], values: spacingValues },
+    { property: "inset", prefixes: ["inset", "inset-inline", "inset-block", "inset-inline-start", "inset-inline-end", "inset-block-start", "inset-block-end", "top", "right", "bottom", "left"], values: c.positionEdgeValues },
   ],
 
   sizing: [

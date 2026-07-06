@@ -48,17 +48,17 @@ function insetGuidance(value: string, className: string) {
   const target =
     prefix === "inset"
       ? "all four inset edges"
-      : prefix === "inset-x"
+      : prefix === "inset-inline"
         ? "logical inline start and inline end"
-        : prefix === "inset-y"
+        : prefix === "inset-block"
           ? "logical block start and block end"
-          : prefix === "inset-x-start"
+          : prefix === "inset-inline-start"
             ? "logical inline start"
-            : prefix === "inset-x-end"
+            : prefix === "inset-inline-end"
               ? "logical inline end"
-              : prefix === "inset-y-start"
+              : prefix === "inset-block-start"
                 ? "logical block start"
-                : prefix === "inset-y-end"
+                : prefix === "inset-block-end"
                   ? "logical block end"
                   : `the physical ${prefix} edge`;
 

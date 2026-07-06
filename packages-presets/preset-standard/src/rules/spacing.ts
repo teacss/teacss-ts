@@ -1,12 +1,25 @@
 import type { CSSEntries, Rule, RuleContext } from "@teacss/core";
-import { defineProperty, directionMap, directionSize, h, insetEdgeMap, notLastChildSelector, numberResolver, resolveSpacingValue, resolveThemeVariable } from "../helpers";
+import { defineProperty, h, insetEdgeMap, notLastChildSelector, numberResolver, resolveSpacingValue, resolveThemeVariable } from "../helpers";
 import type { Theme } from "../types";
 
-const directionPattern = "(?:x-start|x-end|y-start|y-end|x|y|r|l|t|b)?";
+const directionPattern = "(?:x|y|r|l|t|b)?";
+
+const spacingDirectionMap = {
+  "": [""],
+  x: ["-left", "-right"],
+  y: ["-top", "-bottom"],
+  t: ["-top"],
+  r: ["-right"],
+  b: ["-bottom"],
+  l: ["-left"],
+} as const;
+type SpacingDirection = keyof typeof spacingDirectionMap;
 
 const spaceDirectionMap = {
-  x: { directions: directionMap.inline, reverseProperty: "--T-space-x-reverse" },
-  y: { directions: directionMap.block, reverseProperty: "--T-space-y-reverse" },
+  x: { directions: ["-left", "-right"], reverseProperty: "--T-space-x-reverse" },
+  y: { directions: ["-top", "-bottom"], reverseProperty: "--T-space-y-reverse" },
+  inline: { directions: ["-inline-start", "-inline-end"], reverseProperty: "--T-space-inline-reverse" },
+  block: { directions: ["-block-start", "-block-end"], reverseProperty: "--T-space-block-reverse" },
 } as const;
 type SpaceAxis = keyof typeof spaceDirectionMap;
 
@@ -43,7 +56,27 @@ function* handlerSpace([, direction, size]: string[], { theme, symbols }: RuleCo
 function createSpacingRule(prefix: "p" | "m", property: "padding" | "margin", autocomplete: string[]): Rule<Theme> {
   // Negative is written in the value (`m:-4`), per v00 §值 4 — there is no
   // property-side `-m:4`. The value may therefore start with `-`.
-  return [new RegExp(`^${prefix}(${directionPattern}):(.+)$`), directionSize(property), { autocomplete }];
+  return [
+    new RegExp(`^${prefix}(${directionPattern}):(.+)$`),
+    (([, direction, size]: string[], { theme }: RuleContext<Theme>): CSSEntries | undefined => {
+      const v = resolveSpacingValue(size, theme);
+      if (v == null) return;
+      return spacingDirectionMap[direction as SpacingDirection].map((item) => [`${property}${item}`, v]);
+    }) as never,
+    { autocomplete },
+  ];
+}
+
+function spacingPropertyRule(token: string, property: string): Rule<Theme> {
+  return [
+    new RegExp(`^${token}:(.+)$`),
+    (([, size]: string[], { theme }: RuleContext<Theme>): CSSEntries | undefined => {
+      const v = resolveSpacingValue(size, theme);
+      if (v == null) return;
+      return [[property, v]];
+    }) as never,
+    { autocomplete: [`${token}:<multiplier>`, `${token}:<num>`, `${token}:auto`] },
+  ];
 }
 
 // Inset values mirror the spacing scale for integers/named keys, but fractions
@@ -69,10 +102,13 @@ function edgeRule(token: string, properties: string[]): Rule<Theme> {
 }
 
 export const spacing: Rule<Theme>[] = [
-  createSpacingRule("p", "padding", ["p:<multiplier>", "p(x|y|t|r|b|l|x-start|x-end|y-start|y-end):<multiplier>", "p:0", "p(x|y|t|r|b|l|x-start|x-end|y-start|y-end):0", "p:<num>", "p(x|y|t|r|b|l|x-start|x-end|y-start|y-end):<num>"]),
-  createSpacingRule("m", "margin", ["m:<multiplier>", "m(x|y|t|r|b|l|x-start|x-end|y-start|y-end):<multiplier>", "m:auto", "m(x|y|t|r|b|l|x-start|x-end|y-start|y-end):auto", "m:0", "m(x|y|t|r|b|l|x-start|x-end|y-start|y-end):0", "m:<num>", "m(x|y|t|r|b|l|x-start|x-end|y-start|y-end):<num>"]),
+  createSpacingRule("p", "padding", ["p:<multiplier>", "p(x|y|t|r|b|l):<multiplier>", "p:0", "p(x|y|t|r|b|l):0", "p:<num>", "p(x|y|t|r|b|l):<num>"]),
+  createSpacingRule("m", "margin", ["m:<multiplier>", "m(x|y|t|r|b|l):<multiplier>", "m:auto", "m(x|y|t|r|b|l):auto", "m:0", "m(x|y|t|r|b|l):0", "m:<num>", "m(x|y|t|r|b|l):<num>"]),
+
+  ...["padding-inline", "padding-block", "padding-inline-start", "padding-inline-end", "padding-block-start", "padding-block-end"].map((property) => spacingPropertyRule(property, property)),
+  ...["margin-inline", "margin-block", "margin-inline-start", "margin-inline-end", "margin-block-start", "margin-block-end"].map((property) => spacingPropertyRule(property, property)),
 
   ...Object.entries(insetEdgeMap).map(([token, props]) => edgeRule(token, props)),
 
-  [/^space-([xy]):(.+)$/, handlerSpace, { autocomplete: ["space-(x|y):$spacing", "space-(x|y):reverse"] }],
+  [/^space-(x|y|inline|block):(.+)$/, handlerSpace, { autocomplete: ["space-(x|y|inline|block):$spacing", "space-(x|y|inline|block):reverse"] }],
 ];
