@@ -4,11 +4,11 @@
 
 日期:2026-07-04
 
-范围:这是一份词汇设计知识库,记录 `x/y` 轴向别名的原则、已固化结论、已实现 spec 和仍待拆分讨论的家族。已拆入 spec 的行为以对应 spec 为准;spacing / sizing 的 source of truth 是 [`v00.01-spacing-sizing-axis-aliases.md`](../specs/v00.01-spacing-sizing-axis-aliases.md)。
+范围:这是一份词汇设计知识库,记录 `x/y` 轴向别名的原则、已固化结论、已实现 spec 和仍待拆分讨论的家族。方向短码的集中词典见 [`direction-codes.md`](direction-codes.md)。已拆入 spec 的行为以对应 spec 为准;spacing / sizing 的 source of truth 是 [`v00.01-spacing-sizing-axis-aliases.md`](../specs/v00.01-spacing-sizing-axis-aliases.md)。
 
 ## 核心结论
 
-TeaCSS v00 把 `x = inline axis`、`y = block axis` 定义成全局轴向别名规则。
+TeaCSS v00 把 `x = inline axis`、`y = block axis` 定义成全局轴向别名规则。完整方向码边界集中记录在 [`direction-codes.md`](direction-codes.md)。
 
 `x/y` 在 TeaCSS vocabulary 中不表示物理 horizontal / vertical 坐标。物理方向必须使用 `t` / `r` / `b` / `l` 或完整 `top` / `right` / `bottom` / `left` 属性名。
 
@@ -26,7 +26,7 @@ TeaCSS v00 把 `x = inline axis`、`y = block axis` 定义成全局轴向别名�
 - 它能减少心智成本,而不是只追求字符最短。
 - 同一行为仍然只选一套 canonical;旧写法是否保留 alias 必须逐项明确决定。
 
-短码采用白名单策略:`t` / `r` / `b` / `l` 可在 physical side 语境中表示 top / right / bottom / left,`x` / `y` 在批准使用轴向 shorthand 的家族中表示 inline / block,`s` / `e` 可在已经批准的 logical start / end 语境中表示 start / end。没有批准 axis shorthand 的家族继续使用全写 `inline` / `block`。尤其是 `b` 在 side shorthand 中表示 bottom,不表示 block。
+短码采用白名单策略。当前集中词典把 `t` / `r` / `b` / `l` 定义为 physical top / right / bottom / left,把 `x` / `y` 定义为 logical inline / block axis,并把 `s` / `e` / `u` / `d` 记录为候选 logical edge 方向码:inline-start / inline-end / block-start / block-end。没有批准 axis shorthand 的家族继续使用全写 `inline` / `block`。尤其是 `b` 在 side shorthand 中表示 bottom,不表示 block。
 
 ## 家族状态
 
@@ -179,7 +179,8 @@ Logical side radius 使用 v00 axis shorthand:`radius-xs:` / `radius-xe:` / `rad
 ## 仍待确认的问题
 
 - Border line 是否直接进入独立 spec,以及是否和 radius 分开实现。
-- Scroll、overflow、gradient、position 等其他家族是否也需要家族级 axis vocabulary;不能从 spacing、sizing、border 或 inset 自动外推。
+- Scroll、overflow、gradient、position 等其他家族是否也需要家族级 axis vocabulary;不能从 spacing、sizing、border、inset 或方向码词典自动外推。
+- `s` / `e` / `u` / `d` logical edge 方向码是否迁移到已经实现的 spacing、inset、radius 家族;这些家族已有合同仍按对应 spec 执行。
 - 后续进入其他家族实现阶段时,仍需要同步 rule matcher、normalization、Storybook sidebar/docs、vocabulary 文档、agent skill 文档和相关测试。
 
 ## 设计守则
@@ -187,6 +188,6 @@ Logical side radius 使用 v00 axis shorthand:`radius-xs:` / `radius-xe:` / `rad
 - 只选一套 canonical。旧写法是否保留必须显式决定;spacing、sizing、radius 已决定不保留旧写法兼容 alias。
 - 保持 token 词序尽量贴近 CSS 属性词序,例如 `border-x-start-width:` 对应 `border-inline-start-width`;radius 例外归入 `radius-*` 词汇边界。
 - 经审查的 shorthand 可以保留或新增,例如 `p-t:`、`m-t:`、`w:`、`h:`、`radius-t:`;但 shorthand 需要逐属性族确认。
-- `t` / `r` / `b` / `l` / `x` / `y` / `s` / `e` 属于已批准的常用短码;`x/y` 只能表示 logical inline / block,物理方向必须用 `t/r/b/l` 或完整物理属性名,并避免 `b` 同时承担 bottom 和 block。
+- 方向码以 [`direction-codes.md`](direction-codes.md) 为集中参考:`t` / `r` / `b` / `l` 表示 physical side,`x` / `y` 表示 logical axis,候选 `s` / `e` / `u` / `d` 表示 logical edge。物理方向必须用 `t/r/b/l` 或完整物理属性名,并避免 `b` 同时承担 bottom 和 block。
 - 不让局部 `x/y` 语义污染 transform、touch-action、resize 等已有 CSS 语义。
 - 文档中必须区分"当前实现"、"已固化 spec"和"候选 canonical",避免把讨论稿误当成已发布语法。
