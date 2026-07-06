@@ -33,7 +33,7 @@ TeaCSS 不把 `x = inline`、`y = block` 定义成全局规则。
 | spacing | `x` 表示 inline pair,`y` 表示 block pair;`x-start` 等表示 logical edge | 已固化到 spec |
 | sizing | 只在 logical size 名称里用 `x/y`;physical `w/h` 不变;移除 paired size shorthand | 已固化到 spec |
 | border line / paint / width / style / color | 可使用 `border-x`、`border-y`、`border-x-start`、`border-y-end` 等家族局部 axis/edge 词汇 | 工作方案 |
-| radius | 不再归入 `border-*`;改为 `radius-*`;旧 `rounded-*` 和 direct `border-*-radius:` 不保留兼容写法 | 已确认未来方向,待独立 spec |
+| radius | 不再归入 `border-*`;改为 `radius-*`;旧 `rounded-*` 和 direct `border-*-radius:` 不保留兼容写法 | 已拆成 draft spec |
 | inset | 参考 spacing:`x` 表示 logical inline pair,`y` 表示 logical block pair;`x-start` 等表示 logical edge | 已进入 draft spec |
 | transform | 继续表示 CSS transform 的 Cartesian/physical `x/y/z` | 不变 |
 | touch-action / resize | 继续遵循 CSS 自身的 horizontal/vertical 或属性值语义 | 不变 |
@@ -131,6 +131,8 @@ Width、style、color 采用 `border-<side>-<facet>:` 的顺序。`<side>` 可�
 
 ## 已确认方向: Radius
 
+执行合同见 [`v00.05-border-radius-family-migration.md`](../specs/v00.05-border-radius-family-migration.md)。本节保留讨论摘要和设计理由。
+
 Radius 未来改成 `radius-*` 家族。CSS 的 `border-radius`、`border-top-radius`、`border-block-start-radius`、`border-start-start-radius` 等属性,在 TeaCSS 词汇层都归到 `radius-*` 下。
 
 旧 `rounded-*` 写法和 direct `border-*-radius:` 写法不保留兼容 alias。因为 TeaCSS 仍处于 pre-1.0 阶段,实现时可以直接迁移 Storybook、vocabulary、skills、测试和示例中的公开写法。
@@ -164,7 +166,6 @@ Logical side radius 需要显式 edge,即 `radius-x-start:`、`radius-x-end:`、
 ## 仍待确认的问题
 
 - Border line 是否直接进入独立 spec,以及是否和 radius 分开实现。
-- `radius-t:` 等 side radius 如何承载 W3C side-radius shorthand:普通单值是否直接输出 side shorthand,还是继续输出 corner longhands;多值/slash syntax 必须能表达。
 - Inset draft spec 是否接受:尤其是 `inset-x:` / `inset-y:` 从 current physical pair 改为 logical pair 的语义迁移。
 - Scroll、overflow、gradient、position 等其他家族是否也需要家族级 axis vocabulary;不能从 spacing、sizing、border 或 inset 自动外推。
 - 一旦进入实现阶段,需要同步 rule matcher、normalization、Storybook sidebar/docs、vocabulary 文档、agent skill 文档和相关测试。
