@@ -25,7 +25,7 @@ stories/
 
 1. **Taxonomy first**: update `stories/_vocab/categories.ts` before touching Storybook. Its top-level keys define the canonical group ids and order; each unique `property` defines a Storybook page, and the first occurrence of that `property` defines the page order.
 
-2. **Demo components** `stories/<group>/<Group>Demo.tsx`: optional exported components for property pages with meaningful visuals. Each demo should use a `DemoCanvas` of representative `DemoSection`s for that property, applying the real `className`; inline `style` is only for incidental framing. Keep examples focused on authored teaching. The complete generated token list is supplied by `propRender`, so demos should not hand-maintain exhaustive token references.
+2. **Demo components** `stories/<group>/<Group>Demo.tsx`: optional exported components for property pages with meaningful visuals. Each demo should use a `DemoCanvas` of representative `DemoSection`s for that property, applying the real `className`. Static Storybook chrome — frames, sample grids, labels, chips, table cells, and repeated demo surfaces — should be authored with TeaCSS `className` utilities or shared class constants. Keep inline `style` only for runtime CSS variables, per-sample dynamic values, diagram geometry, or browser-feature/selector cases that are not cleanly represented as static utilities. Keep examples focused on authored teaching. The complete generated token list is supplied by `propRender`, so demos should not hand-maintain exhaustive token references.
 
 3. **Vocabulary mapping** in `stories/_vocab/categories.ts` — top-level keys must exactly match canonical group ids and order. Use one `VocabGroup` per rule/property page; reference value sets by import so enumeration follows the code (`bare: true` makes the token its own value, e.g. `flex`):
    ```ts
@@ -56,6 +56,8 @@ stories/
 ## Rules
 
 - TeaCSS colon syntax (`p:4`, `bg-color:red-500`, `flex`) — never dash-style.
+- Storybook's own static styling should use TeaCSS utilities from `@teacss/preset-standard`; do not add a docs-only preset, Tailwind syntax, CSS modules, or a styling dependency for gallery chrome.
+- Inline `style` is allowed when the value is example data: CSS custom properties, dynamic dimensions, generated swatch colors, anchor/diagram geometry, complex background images, or selector/at-rule behavior that belongs in CSS.
 - Standard property pages must keep the order title → `Core examples` → `Token reference`. `Core examples` stays open by default; `Token reference` stays collapsed by default and must include every generated `data-token` row for the page.
 - Adding or removing a rule means updating `stories/_vocab/categories.ts`, the matching story file, and then re-running `gen:vocab` (also runs inside `docs:build`). Updating syntax highlighting examples means re-running `gen:syntax`.
 - These are TeaCSS utilities — no source attribution. Canonical list: [`../knowledge/vocabulary.md`](../knowledge/vocabulary.md).
