@@ -624,6 +624,10 @@ function readableTarget(target: string) {
   return target.replace(/-/g, " ");
 }
 
+function cssPropertyFromGroup(group: RuleTokenGroup) {
+  return group.rows[0]?.css.split(":", 1)[0] ?? group.title;
+}
+
 function spacingValueGuidance(value: string, target: string, kind: "padding" | "margin" | "space") {
   const important = value.endsWith("!");
   const raw = important ? value.slice(0, -1) : value;
@@ -670,29 +674,34 @@ function guidanceRowsForSpacingGroups(groups: readonly RuleTokenGroup[], kind: "
 }
 
 function guidanceSectionsForSpacingGroups(groups: readonly RuleTokenGroup[], kind: "padding" | "margin" | "space"): RuleReferenceSubgroup[] {
-  return groups.map((group) => ({
-    title: group.title,
-    dataValue: group.title,
-    rows: group.rows.map((row) => ({
-      className: row.className,
-      css: row.css,
-      guidance: spacingValueGuidance(tokenValueFromClassName(row.className), group.title, kind),
-    })),
-  }));
+  return groups.map((group) => {
+    const property = cssPropertyFromGroup(group);
+
+    return {
+      title: property,
+      dataValue: group.title,
+      rows: group.rows.map((row) => ({
+        className: row.className,
+        css: row.css,
+        guidance: spacingValueGuidance(tokenValueFromClassName(row.className), property, kind),
+      })),
+    };
+  });
 }
 
 function spacingGlobalSections(groups: readonly RuleTokenGroup[]): RuleReferenceSubgroup[] {
   return groups.map((group) => {
     const prefix = group.rows[0]?.className.split(":")[0];
+    const property = cssPropertyFromGroup(group);
 
     return {
-      title: group.title,
+      title: property,
       dataValue: group.title,
       rows: prefix
         ? cssWideKeywords.map((keyword: CssWideKeyword) => ({
             className: `${prefix}:${keyword}`,
-            css: `${group.title}:${keyword};`,
-            guidance: cssWideKeywordGuidance(readableTarget(group.title), keyword),
+            css: `${property}:${keyword};`,
+            guidance: cssWideKeywordGuidance(readableTarget(property), keyword),
           }))
         : [],
     };

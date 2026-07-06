@@ -178,12 +178,12 @@ const groupedCssKeywordProperties = {
 const groupedPrefixReferenceProperties = {
   inset: [
     { title: "inset", dataValue: "inset", prefix: "inset:" },
-    { title: "inset-x", dataValue: "inset-x", prefix: "inset-x:" },
-    { title: "inset-y", dataValue: "inset-y", prefix: "inset-y:" },
-    { title: "inset-xs", dataValue: "inset-xs", prefix: "inset-xs:" },
-    { title: "inset-xe", dataValue: "inset-xe", prefix: "inset-xe:" },
-    { title: "inset-ys", dataValue: "inset-ys", prefix: "inset-ys:" },
-    { title: "inset-ye", dataValue: "inset-ye", prefix: "inset-ye:" },
+    { title: "inset-inline", dataValue: "inset-x", prefix: "inset-x:" },
+    { title: "inset-block", dataValue: "inset-y", prefix: "inset-y:" },
+    { title: "inset-inline-start", dataValue: "inset-xs", prefix: "inset-xs:" },
+    { title: "inset-inline-end", dataValue: "inset-xe", prefix: "inset-xe:" },
+    { title: "inset-block-start", dataValue: "inset-ys", prefix: "inset-ys:" },
+    { title: "inset-block-end", dataValue: "inset-ye", prefix: "inset-ye:" },
     { title: "top", dataValue: "top", prefix: "top:" },
     { title: "right", dataValue: "right", prefix: "right:" },
     { title: "bottom", dataValue: "bottom", prefix: "bottom:" },

@@ -12,6 +12,12 @@ describe("PaddingDemo", () => {
     expect(html.includes('data-reference-subgroup="p-x"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="p-xs"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="p-t"')).toEqual(true);
+    expect(html.includes(">padding-inline</p>")).toEqual(true);
+    expect(html.includes(">padding-inline-start</p>")).toEqual(true);
+    expect(html.includes(">padding-top</p>")).toEqual(true);
+    expect(html.includes(">p-x</p>")).toEqual(false);
+    expect(html.includes(">p-xs</p>")).toEqual(false);
+    expect(html.includes(">p-t</p>")).toEqual(false);
     expect(html.includes("p-xs:8x")).toEqual(true);
     expect(html.includes("p-t:6x")).toEqual(true);
     expect(html.includes("padding-inline-start:8x")).toEqual(false);
@@ -30,6 +36,12 @@ describe("MarginDemo", () => {
     expect(html.includes('data-reference-subgroup="m-x"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="m-xs"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="m-t"')).toEqual(true);
+    expect(html.includes(">margin-inline</p>")).toEqual(true);
+    expect(html.includes(">margin-inline-start</p>")).toEqual(true);
+    expect(html.includes(">margin-top</p>")).toEqual(true);
+    expect(html.includes(">m-x</p>")).toEqual(false);
+    expect(html.includes(">m-xs</p>")).toEqual(false);
+    expect(html.includes(">m-t</p>")).toEqual(false);
     expect(html.includes("m:1x")).toEqual(true);
     expect(html.includes("m-xs:6x")).toEqual(true);
     expect(html.includes("m-t:6x")).toEqual(true);
@@ -46,6 +58,8 @@ describe("InsetDemo", () => {
     expect(html.includes("inset-x:* writes logical inline offsets")).toEqual(true);
     expect(html.includes('data-reference-subgroup="inset-xs"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="inset-ye"')).toEqual(true);
+    expect(html.includes(">inset-inline-start</p>")).toEqual(true);
+    expect(html.includes(">inset-block-end</p>")).toEqual(true);
     expect(html.includes("inset-xs:2x")).toEqual(true);
     expect(html.includes("inset-ye:2x")).toEqual(true);
     expect(html.includes("inset-inline-start:2x")).toEqual(false);
