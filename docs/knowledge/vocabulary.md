@@ -403,9 +403,6 @@ Group order:
 | `flex-direction:row-reverse` | `flex-direction:row-reverse;` |
 | `flex-direction:column` | `flex-direction:column;` |
 | `flex-direction:column-reverse` | `flex-direction:column-reverse;` |
-| `flex-row` | `flex-direction:row;` |
-| `flex-row-reverse` | `flex-direction:row-reverse;` |
-| … | Storybook 展示剩余 2 条生成示例 |
 
 ### flex-wrap
 

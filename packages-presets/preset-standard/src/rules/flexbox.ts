@@ -24,9 +24,8 @@ export const flexbox: Rule<Theme>[] = [
   ["flex:auto", { flex: "1 1 auto" }],
   ["flex:initial", { flex: "0 1 auto" }],
   ["flex:none", { flex: "none" }],
-  // flex-direction: colon `flex-direction:row` + bare convenience `flex-row` / `flex-row-reverse` / `flex-column` / `flex-column-reverse`
+  // flex-direction: colon syntax only.
   ...makeStaticRules("flex-direction", constants.flexDirectionValues),
-  ...constants.flexDirectionValues.map((v): Rule<Theme> => [`flex-${v}`, { "flex-direction": v }]),
   // flex-wrap: colon `flex-wrap:nowrap` + bare convenience `flex-wrap` / `flex-nowrap` / `flex-wrap-reverse`
   ...makeStaticRules("flex-wrap", constants.flexWrapValues),
   ...constants.flexWrapValues.map((v): Rule<Theme> => [`flex-${v}`, { "flex-wrap": v }]),

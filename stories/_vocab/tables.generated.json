@@ -4260,22 +4260,6 @@
       {
         "class": "flex-direction:column-reverse",
         "css": "flex-direction:column-reverse;"
-      },
-      {
-        "class": "flex-row",
-        "css": "flex-direction:row;"
-      },
-      {
-        "class": "flex-row-reverse",
-        "css": "flex-direction:row-reverse;"
-      },
-      {
-        "class": "flex-column",
-        "css": "flex-direction:column;"
-      },
-      {
-        "class": "flex-column-reverse",
-        "css": "flex-direction:column-reverse;"
       }
     ],
     "flex-wrap": [

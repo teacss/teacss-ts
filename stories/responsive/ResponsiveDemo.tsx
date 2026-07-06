@@ -144,9 +144,9 @@ const responsiveExampleGroups = [
     title: "Responsive layout",
     note: "Classic component layout: stacked on small screens, side-by-side from @md by changing flex-direction.",
     samples: [
-      <ResponsiveLabeledSample key="responsive-layout" label="flex flex-column flex-row@md">
+      <ResponsiveLabeledSample key="responsive-layout" label="flex flex-direction:column flex-direction:row@md">
         <div style={responsiveSurface}>
-          <div className="flex flex-column flex-row@md" style={{ gap: 14, border: `1px solid ${hairline}`, overflow: "hidden" }}>
+          <div className="flex flex-direction:column flex-direction:row@md" style={{ gap: 14, border: `1px solid ${hairline}`, overflow: "hidden" }}>
             <div className="w:24 h:24 w:32@md h:32@md" style={{ background: accent, flexShrink: 0, display: "grid", placeItems: "center", color: "#fff", fontFamily: mono, fontSize: 12 }}>
               media
             </div>
@@ -212,10 +212,10 @@ const responsiveExampleGroups = [
     title: "Container conditions",
     note: "Use @container-* when the condition should resolve against the nearest query container instead of the viewport.",
     samples: [
-      <ResponsiveLabeledSample key="container-conditions" label="container-type:inline-size + flex-row@container-sm">
+      <ResponsiveLabeledSample key="container-conditions" label="container-type:inline-size + flex-direction:row@container-sm">
         <div style={responsiveSurface}>
           <div className="container-type:inline-size" style={{ resize: "horizontal", overflow: "auto", border: `1px dashed ${hairline}`, padding: 12, minWidth: 180, maxWidth: "100%", width: 320 }}>
-            <div className="flex flex-column flex-row@container-sm" style={{ gap: 10 }}>
+            <div className="flex flex-direction:column flex-direction:row@container-sm" style={{ gap: 10 }}>
               <div className="w:14 h:14" style={{ background: accent, flexShrink: 0 }} />
               <div style={{ fontSize: 12.5, color: muted }}>Stacks while the container is narrow; rows once it passes @container-sm.</div>
             </div>

@@ -40,7 +40,7 @@
 | Tailwind | TeaCSS |
 | --- | --- |
 | `basis-1/2` / `basis-64` | `flex-basis:1/2` / `flex-basis:64` |
-| `flex-row` `flex-col` `flex-row-reverse` | `flex-row` `flex-col` `flex-row-reverse`(关键字) |
+| `flex-row` `flex-col` `flex-row-reverse` | `flex-direction:row` `flex-direction:column` `flex-direction:row-reverse` |
 | `flex-wrap` / `flex-nowrap` | `flex-wrap` / `flex-nowrap` |
 | `flex-1` / `flex-auto` / `flex-none` / `flex-[2_2_0%]` | `flex:1` / `flex:auto` / `flex:none` / `flex:[2_2_0%]` |
 | `grow` / `grow-0` / `shrink` / `shrink-0` | `flex-grow:1` / `flex-grow:0` / `flex-shrink:1` / `flex-shrink:0` |

@@ -144,7 +144,6 @@ export const categories: Record<string, VocabGroup[]> = {
   flexbox: [
     { property: "flex", prefixes: ["flex"], values: c.flexValues },
     { property: "flex-direction", prefixes: ["flex-direction"], values: c.flexDirectionValues },
-    { property: "flex-direction", bare: true, prefixes: [], values: c.flexDirectionValues.map((v) => `flex-${v}`) },
     { property: "flex-wrap", prefixes: ["flex-wrap"], values: c.flexWrapValues },
     { property: "flex-wrap", bare: true, prefixes: [], values: c.flexWrapValues.map((v) => `flex-${v}`) },
     { property: "flex-basis", prefixes: ["flex-basis"], values: c.flexBasisValues },

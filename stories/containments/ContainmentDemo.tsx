@@ -435,7 +435,7 @@ export function ContainerTypeDemo() {
             samples: [
               <Sample key="inline-size" label="container-type:inline-size">
                 <div className={`container-type:inline-size ${frameClassName} resize:horizontal overflow:auto w:[420px] min-w:[220px] max-w:[100%]`}>
-                  <div className="flex flex-column flex-row@container-sm gap:[10px]">
+                  <div className="flex flex-direction:column flex-direction:row@container-sm gap:[10px]">
                     <span className={`${chipClassName} bg-color:teal-700 text-color:white`}>item one</span>
                     <span className={`${chipClassName} bg-color:teal-700 text-color:white`}>item two</span>
                   </div>

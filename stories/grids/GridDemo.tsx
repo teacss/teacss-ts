@@ -276,6 +276,7 @@ function GridCanvas({
   sourceHint,
   supportedFormRows,
   supportedFormValues,
+  title = property,
 }: {
   children: ReactNode;
   cssKeywordValues?: readonly string[];
@@ -288,13 +289,14 @@ function GridCanvas({
   sourceHint?: string;
   supportedFormRows?: readonly GridReferenceRow[];
   supportedFormValues?: readonly string[];
+  title?: ReactNode;
 }) {
   const rows = rowsForGrid(property);
   const examples = gridExampleGroupsFromChildren(children, property, note);
 
   return (
     <DemoCanvasWithReference
-      title={property}
+      title={title}
       intro={intro}
       examplesNote={examplesNote}
       reference={<GridTokenReference anchorPrefix={`grids-${property}`} cssKeywordValues={cssKeywordValues} globalKeywordPrefixes={globalKeywordPrefixes} rows={rows} supportedFormRows={supportedFormRows} supportedFormValues={supportedFormValues} />}
@@ -385,6 +387,7 @@ export function GridColumnsDemo() {
   return (
     <GridCanvas
       property="grid-columns"
+      title="grid-template-columns"
       intro="Defines the explicit column tracks in a grid: equal repeat counts for common layouts, or a CSS variable for a custom track list."
       note="Use grid-columns on the grid container when you know the explicit column structure before items are placed."
       cssKeywordValues={gridTemplateCssKeywordValues}
@@ -424,6 +427,7 @@ export function GridRowsDemo() {
   return (
     <GridCanvas
       property="grid-rows"
+      title="grid-template-rows"
       intro="Defines the explicit row tracks in a grid: equal repeat counts for simple stacks, or a CSS variable for a custom track list."
       note="Use grid-rows on the grid container when you know the explicit row structure before items are placed."
       cssKeywordValues={gridTemplateCssKeywordValues}
@@ -1097,6 +1101,7 @@ export function GridAreasDemo() {
   return (
     <GridCanvas
       property="grid-areas"
+      title="grid-template-areas"
       intro="Names grid cells so items can be placed by `grid-area`. Put the quoted row template in a CSS variable, then place children with TeaCSS grid-area tokens."
       note="Use grid-areas on the grid container when layout regions are easier to understand by name than by line number; it emits CSS grid-template-areas."
       cssKeywordValues={["none"]}

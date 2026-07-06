@@ -23,7 +23,7 @@ const gapGlobalValues = ["inherit", "initial", "revert", "revert-layer", "unset"
 const gapSourceHint =
   "gap:0 gap:normal gap:1x gap:2x gap:3x gap:4x gap:5x gap:6x gap:7x gap:8x gap:9x gap:2 gap:[10px] gap:$x gap:inherit gap:initial gap:revert gap:revert-layer gap:unset gap-x:0 gap-x:normal gap-x:1x gap-x:2x gap-x:3x gap-x:4x gap-x:5x gap-x:6x gap-x:7x gap-x:8x gap-x:9x gap-x:2 gap-x:[10px] gap-x:$x gap-x:inherit gap-x:initial gap-x:revert gap-x:revert-layer gap-x:unset gap-y:0 gap-y:normal gap-y:1x gap-y:2x gap-y:3x gap-y:4x gap-y:5x gap-y:6x gap-y:7x gap-y:8x gap-y:9x gap-y:2 gap-y:[10px] gap-y:$x gap-y:inherit gap-y:initial gap-y:revert gap-y:revert-layer gap-y:unset";
 const flexboxSourceHint = [
-  "flex flex-direction:row flex-direction:row-reverse flex-direction:column flex-direction:column-reverse flex-row flex-row-reverse flex-column flex-column-reverse flex-wrap:nowrap flex-wrap:wrap flex-wrap:wrap-reverse flex-nowrap flex-wrap flex-wrap-reverse flex:none flex:initial flex:auto flex:1 flex:2 flex:[2_2_0%] flex:$x flex-basis:auto flex-basis:full flex-basis:content flex-basis:min flex-basis:max flex-basis:fit flex-basis:stretch flex-basis:px flex-basis:1x flex-basis:2 flex-basis:1/2 flex-basis:1c flex-basis:2c flex-basis:3c flex-basis:4c flex-basis:5c flex-basis:6c flex-basis:7c flex-basis:8c flex-basis:9c flex-basis:[10rem] flex-basis:$x flex-basis:inherit flex-basis:initial flex-basis:revert flex-basis:revert-layer flex-basis:unset flex-grow:0 flex-grow:1 flex-grow:2 flex-grow:[--var] flex-grow:$x flex-grow:inherit flex-grow:initial flex-grow:revert flex-grow:revert-layer flex-grow:unset flex-shrink:0 flex-shrink:1 flex-shrink:none flex-shrink:[--var] flex-shrink:$x flex-shrink:inherit flex-shrink:initial flex-shrink:revert flex-shrink:revert-layer flex-shrink:unset order:first order:last order:none order:0 order:1 order:2 order:-2 order:[3] order:$x order:inherit order:initial order:revert order:revert-layer order:unset",
+  "flex flex-direction:row flex-direction:row-reverse flex-direction:column flex-direction:column-reverse flex-wrap:nowrap flex-wrap:wrap flex-wrap:wrap-reverse flex-nowrap flex-wrap flex-wrap-reverse flex:none flex:initial flex:auto flex:1 flex:2 flex:[2_2_0%] flex:$x flex-basis:auto flex-basis:full flex-basis:content flex-basis:min flex-basis:max flex-basis:fit flex-basis:stretch flex-basis:px flex-basis:1x flex-basis:2 flex-basis:1/2 flex-basis:1c flex-basis:2c flex-basis:3c flex-basis:4c flex-basis:5c flex-basis:6c flex-basis:7c flex-basis:8c flex-basis:9c flex-basis:[10rem] flex-basis:$x flex-basis:inherit flex-basis:initial flex-basis:revert flex-basis:revert-layer flex-basis:unset flex-grow:0 flex-grow:1 flex-grow:2 flex-grow:[--var] flex-grow:$x flex-grow:inherit flex-grow:initial flex-grow:revert flex-grow:revert-layer flex-grow:unset flex-shrink:0 flex-shrink:1 flex-shrink:none flex-shrink:[--var] flex-shrink:$x flex-shrink:inherit flex-shrink:initial flex-shrink:revert flex-shrink:revert-layer flex-shrink:unset order:first order:last order:none order:0 order:1 order:2 order:-2 order:[3] order:$x order:inherit order:initial order:revert order:revert-layer order:unset",
   gapSourceHint,
   "grid grid-columns:3",
 ].join(" ");
@@ -45,13 +45,11 @@ function isGlobalKeywordValue(value: string) {
   return (cssWideKeywords as readonly string[]).includes(value);
 }
 
-function flexDirectionGuidance(value: string, className: string) {
-  const prefix = className.startsWith("flex-") && !className.startsWith("flex-direction:") ? "Bare shorthand: " : "";
-  const direction = value.startsWith("flex-") ? value.slice("flex-".length) : value;
-  if (direction === "row") return `${prefix}lays items along the inline axis in normal order.`;
-  if (direction === "row-reverse") return `${prefix}lays items along the inline axis in reverse visual order.`;
-  if (direction === "column") return `${prefix}stacks items along the block axis in normal order.`;
-  return `${prefix}stacks items along the block axis in reverse visual order.`;
+function flexDirectionGuidance(value: string) {
+  if (value === "row") return "Lays items along the inline axis in normal order.";
+  if (value === "row-reverse") return "Lays items along the inline axis in reverse visual order.";
+  if (value === "column") return "Stacks items along the block axis in normal order.";
+  return "Stacks items along the block axis in reverse visual order.";
 }
 
 function flexWrapGuidance(value: string, className: string) {
@@ -97,7 +95,7 @@ function gapGuidance(value: string, className: string) {
 function flexboxGuidance(property: string, value: string, className: string) {
   const cascade = cascadeGuidance(property, value);
   if (cascade) return cascade;
-  if (property === "flex-direction") return flexDirectionGuidance(value, className);
+  if (property === "flex-direction") return flexDirectionGuidance(value);
   if (property === "flex-wrap") return flexWrapGuidance(value, className);
   if (property === "flex") {
     if (value === "none") return "Prevents the item from growing or shrinking; it keeps its content size.";
@@ -400,9 +398,9 @@ export function FlexDirectionDemo() {
     <FlexboxCanvas
       title="flex-direction"
       intro="Sets the main axis and the direction items flow along it."
-      examplesNote="Core flex-direction examples: implemented longhand values and TeaCSS bare shorthand aliases."
-      reference={<FlexboxTokenReference anchorPrefix="flexbox-flex-direction" cssKeywordValues={["row", "row-reverse", "column", "column-reverse"]} rows={rows} supportedFormValues={["flex-row", "flex-row-reverse", "flex-column", "flex-column-reverse"]} />}
-      referenceNote="CSS keywords and TeaCSS-supported bare shorthand forms for flex-direction."
+      examplesNote="Core flex-direction examples: implemented longhand values."
+      reference={<FlexboxTokenReference anchorPrefix="flexbox-flex-direction" cssKeywordValues={["row", "row-reverse", "column", "column-reverse"]} rows={rows} />}
+      referenceNote="CSS keywords for flex-direction."
     >
       <FlexboxCoreExamples
         groups={[
@@ -423,18 +421,6 @@ export function FlexDirectionDemo() {
               <div key="block-axis" className={flexboxSamplesClassName}>
                 <FlexDirectionSample label="flex-direction:column" className="flex flex-direction:column gap:2x" vertical />
                 <FlexDirectionSample label="flex-direction:column-reverse" className="flex flex-direction:column-reverse gap:2x" vertical />
-              </div>,
-            ],
-          },
-          {
-            title: "Bare shorthands",
-            note: "Bare flex-row and flex-column aliases emit the same flex-direction CSS when the shorter class is easier to scan.",
-            samples: [
-              <div key="bare" className={flexboxSamplesClassName}>
-                <FlexDirectionSample label="flex-row" className="flex flex-row gap:2x" />
-                <FlexDirectionSample label="flex-row-reverse" className="flex flex-row-reverse gap:2x" />
-                <FlexDirectionSample label="flex-column" className="flex flex-column gap:2x" vertical />
-                <FlexDirectionSample label="flex-column-reverse" className="flex flex-column-reverse gap:2x" vertical />
               </div>,
             ],
           },

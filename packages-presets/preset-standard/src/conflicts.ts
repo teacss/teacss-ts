@@ -548,7 +548,6 @@ keyword("visible", "visibility");
 keyword("invisible", "visibility");
 keyword("collapse", "visibility");
 
-for (const value of constants.flexDirectionValues) keyword(`flex-${value}`, "flex-direction");
 keyword("flex-wrap", "flex-wrap");
 keyword("flex-nowrap", "flex-wrap");
 keyword("flex-wrap-reverse", "flex-wrap");

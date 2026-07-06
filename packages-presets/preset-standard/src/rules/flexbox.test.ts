@@ -21,20 +21,14 @@ describe("flex-direction", () => {
   assertRule("flex-direction:column", ".flex-direction\\:column{flex-direction:column;}");
   assertRule("flex-direction:column-reverse", ".flex-direction\\:column-reverse{flex-direction:column-reverse;}");
 
-  assertRule("flex-row", ".flex-row{flex-direction:row;}");
-  assertRule("flex-row-reverse", ".flex-row-reverse{flex-direction:row-reverse;}");
-  assertRule("flex-column", ".flex-column{flex-direction:column;}");
-  assertRule("flex-column-reverse", ".flex-column-reverse{flex-direction:column-reverse;}");
+  assertRule("flex-row", "");
+  assertRule("flex-row-reverse", "");
+  assertRule("flex-column", "");
+  assertRule("flex-column-reverse", "");
 
   assertRule("flex:row", "");
 
   assertMerge(["flex-direction:row", "flex-direction:column"], "flex-direction:column");
-  assertMerge(["flex-row", "flex-column"], "flex-column");
-  assertMerge(["flex-row", "flex-direction:column"], "flex-direction:column");
-  assertMerge(["flex-direction:row", "flex-column"], "flex-column");
-  assertMerge(["flex-row!", "flex-column"], "flex-row!");
-  assertMerge(["flex-row@hover", "flex-column"], "flex-row@hover flex-column");
-  assertMerge(["flex-row@hover", "flex-column@hover"], "flex-column@hover");
 });
 
 describe("flex-wrap", () => {
