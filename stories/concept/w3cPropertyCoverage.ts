@@ -7221,9 +7221,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "ED",
         "syntax": [
-          "z:"
+          "z-index:"
         ],
-        "note": "Supported because `z-index` is a focused CSS property control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `z:` because that is the established project vocabulary for this area; the coverage row keeps the W3C property visible so the alias remains auditable. It has a focused declaration shape that can be documented and tested without requiring TeaCSS to invent extra semantics around it. The indexed W3C status is early; TeaCSS support here is limited to the documented rule and should not be read as a claim that the whole module is finalized."
+        "note": "Supported because `z-index` is a focused CSS property control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `z-index:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It has a focused declaration shape that can be documented and tested without requiring TeaCSS to invent extra semantics around it. The indexed W3C status is early; TeaCSS support here is limited to the documented rule and should not be read as a claim that the whole module is finalized."
       }
     ],
     "supported": 1,

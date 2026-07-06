@@ -170,7 +170,7 @@ const groupedCssKeywordProperties = {
     aliasDataValue: "z-index-aliases",
     aliasTitle: "z-index aliases",
     prefixedDataValue: "z-index",
-    prefixedPrefix: "z:",
+    prefixedPrefix: "z-index:",
     prefixedTitle: "z-index",
   },
 } as const;

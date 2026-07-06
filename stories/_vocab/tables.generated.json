@@ -3960,23 +3960,23 @@
     ],
     "z-index": [
       {
-        "class": "z:auto",
+        "class": "z-index:auto",
         "css": "z-index:auto;"
       },
       {
-        "class": "z:1",
+        "class": "z-index:1",
         "css": "z-index:1;"
       },
       {
-        "class": "z:10",
+        "class": "z-index:10",
         "css": "z-index:10;"
       },
       {
-        "class": "z:100",
+        "class": "z-index:100",
         "css": "z-index:100;"
       },
       {
-        "class": "z:-1",
+        "class": "z-index:-1",
         "css": "z-index:-1;"
       }
     ],

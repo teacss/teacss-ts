@@ -294,11 +294,11 @@ Group order:
 
 | 名称 | 结果 |
 |---|---|
-| `z:auto` | `z-index:auto;` |
-| `z:1` | `z-index:1;` |
-| `z:10` | `z-index:10;` |
-| `z:100` | `z-index:100;` |
-| `z:-1` | `z-index:-1;` |
+| `z-index:auto` | `z-index:auto;` |
+| `z-index:1` | `z-index:1;` |
+| `z-index:10` | `z-index:10;` |
+| `z-index:100` | `z-index:100;` |
+| `z-index:-1` | `z-index:-1;` |
 
 ### overlay
 

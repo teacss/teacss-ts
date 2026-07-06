@@ -28,7 +28,7 @@ context-dependent guessing.
 | variable | `$gap:1rem`, `$brand:#0f766e`, `$x:$y|1rem` |
 | spacing | `p:4`, `px:4`, `px-start:1x`, `m:auto`, `m:-4`, `inset-x:4`, `inset-x-start:1x`, `top:4`, `space-x:4` |
 | sizing | `w:4`, `w:1/2`, `h:screen`, `x-size:full`, `min-y-size:4` |
-| layouts/anchors | `display:flex`, `hidden`, `box-sizing:border`, `float:left`, `z:10`, `anchor-name:--menu` |
+| layouts/anchors | `display:flex`, `hidden`, `box-sizing:border`, `float:left`, `z-index:10`, `anchor-name:--menu` |
 | flexbox/grids/gutters | `flex-row`, `flex:1`, `gap:4`, `grid-columns:3`, `grid-area:[a]` |
 | alignments | `justify-content:center`, `align-items:center`, `place-self:end` |
 | fonts/typography/decorations/contents | `text:sm`, `font-weight:bold`, `text-color:red-800`, `underline`, `content:[attr(data-label)]` |

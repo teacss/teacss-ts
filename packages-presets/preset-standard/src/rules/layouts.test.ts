@@ -56,12 +56,20 @@ describe("position", () => {
 });
 
 describe("z-index", () => {
-  assertRule("z-index:10", "");
+  assertRule("z-index:10", ".z-index\\:10{z-index:10;}");
+  assertRule("z-index:100", ".z-index\\:100{z-index:100;}");
+  assertRule("z-index:-5", ".z-index\\:-5{z-index:-5;}");
+  assertRule("z-index:$x", ".z-index\\:\\$x{z-index:var(--x);}");
+  assertRule("z-index:[5]", ".z-index\\:\\[5\\]{z-index:5;}");
+  assertRule("z-index:inherit", ".z-index\\:inherit{z-index:inherit;}");
 
-  assertRule("z:100", ".z\\:100{z-index:100;}");
-  assertRule("z:-5", ".z\\:-5{z-index:-5;}");
-  assertRule("z:$x", ".z\\:\\$x{z-index:var(--x);}");
-  assertRule("z:inherit", ".z\\:inherit{z-index:inherit;}");
+  assertRule("z:100", "");
+  assertRule("z:[5]", "");
+
+  assertMerge(["z-index:1", "z-index:10"], "z-index:10");
+  assertMerge(["z-index:1!", "z-index:10"], "z-index:1!");
+  assertMerge(["z-index:1@hover", "z-index:10"], "z-index:1@hover z-index:10");
+  assertMerge(["z-index:1@hover", "z-index:10@hover"], "z-index:10@hover");
 });
 
 describe("anchor positioning (anchor-name / position-anchor / position-area)", () => {
@@ -119,7 +127,7 @@ describe("v00.52 anchor positioning overflow controls", () => {
 });
 
 describe("v00.02 layouts 规范名(留短/中间名)", () => {
-  assertRule("z:[5]", ".z\\:\\[5\\]{z-index:5;}");
+  assertRule("z-index:[5]", ".z-index\\:\\[5\\]{z-index:5;}");
 });
 
 describe("box-decoration-break", () => {

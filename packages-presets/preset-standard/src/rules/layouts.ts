@@ -32,13 +32,13 @@ export const layouts: Rule<Theme>[] = [
   ...makeStaticRules("float", constants.floatValues, { valueMap: { start: "inline-start", end: "inline-end" } }),
   ...makeStaticRules("clear", constants.clearValues, { valueMap: { start: "inline-start", end: "inline-end" } }),
   ...makeStaticRules("position", constants.positionValues),
-  ...makeStaticRules("z", constants.zIndexValues, { property: "z-index" }),
+  ...makeStaticRules("z-index", constants.zIndexValues),
 
   ...makeStaticRules("overlay", constants.overlayValues),
   // bare `static` / `fixed` / `absolute` / `relative` / `sticky` also set position directly.
   ...(["static", "fixed", "absolute", "relative", "sticky"] as const).map((v): Rule<Theme> => [v, { position: v }]),
   [/^display:(.+)$/, ([, v]) => ({ display: h.bracket.cssvar.global(v) }), { autocomplete: ["display:[]"] }],
 
-  [/^z:(.+)$/, ([, v]) => ({ "z-index": h.bracket.cssvar.global.number(v) }), { autocomplete: ["z:<num>"] }],
+  [/^z-index:(.+)$/, ([, v]) => ({ "z-index": h.bracket.cssvar.global.number(v) }), { autocomplete: ["z-index:<num>"] }],
   [/^overlay:(.+)$/, ([, v]) => ({ overlay: h.bracket.cssvar.global(v) }), { autocomplete: ["overlay:auto", "overlay:none"] }],
 ];

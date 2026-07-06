@@ -535,10 +535,10 @@ function PositionCornerSample({ containerClassName, childClassName }: { containe
       <PositionTokenRow tokens={[containerClassName, childClassName, "top:2x", "right:2x"]} />
       <div className={containerClassName} style={{ ...positionSurface, minHeight: 104 }}>
         <span style={{ fontSize: 11.5, color: "color-mix(in oklab, currentColor 55%, transparent)" }}>containing block</span>
-        <span className={`${childClassName} top:2x right:2x z:10`} style={box}>
+        <span className={`${childClassName} top:2x right:2x z-index:10`} style={box}>
           top-right
         </span>
-        <span className={`${childClassName} bottom:2x left:2x z:10`} style={box}>
+        <span className={`${childClassName} bottom:2x left:2x z-index:10`} style={box}>
           bottom-left
         </span>
       </div>
@@ -552,7 +552,7 @@ function PositionFixedSample({ className }: { className: string }) {
       <PositionTokenRow tokens={[className, "top:2x", "right:2x"]} />
       <div style={{ ...positionSurface, minHeight: 96, position: "relative", transform: "translateZ(0)" }}>
         <span style={{ fontSize: 11.5, color: "color-mix(in oklab, currentColor 55%, transparent)" }}>transformed viewport</span>
-        <span className={`${className} top:2x right:2x z:10`} style={box}>
+        <span className={`${className} top:2x right:2x z-index:10`} style={box}>
           fixed
         </span>
       </div>
@@ -565,7 +565,7 @@ function PositionStickySample({ className }: { className: string }) {
     <div style={positionSample}>
       <PositionTokenRow tokens={[className, "top:0"]} />
       <div style={{ ...positionSurface, height: 128, overflow: "auto", padding: 0 }}>
-        <div className={`${className} top:0 z:10`} style={box}>
+        <div className={`${className} top:0 z-index:10`} style={box}>
           sticky header
         </div>
         <div style={{ padding: 8, display: "grid", gap: 6 }}>
@@ -671,7 +671,7 @@ function ZIndexStackSample({ layers, surfaceStyle }: { layers: readonly ZIndexLa
       <div className="relative" style={{ ...zIndexSurface, ...surfaceStyle }}>
         <span style={{ position: "absolute", top: 12, left: 12, fontSize: 11.5, color: "color-mix(in oklab, currentColor 55%, transparent)" }}>same stacking context</span>
         <span aria-hidden="true" style={zIndexGuide} />
-        <span className="absolute z:auto" style={{ ...zIndexLayer, top: 54, left: 20, background: "#64748b" }}>
+        <span className="absolute z-index:auto" style={{ ...zIndexLayer, top: 54, left: 20, background: "#64748b" }}>
           baseline
         </span>
         {layers.map((layer) => (
@@ -685,29 +685,29 @@ function ZIndexStackSample({ layers, surfaceStyle }: { layers: readonly ZIndexLa
 }
 
 const zIndexExtraReferenceRows = [
-  standardGeneratedReferenceRow("z:5", "z-index:5;", "Uses any numeric stacking level through the z: dynamic form."),
-  standardGeneratedReferenceRow("z:[5]", "z-index:5;", "Uses bracket syntax for an exact z-index value."),
-  standardGeneratedReferenceRow("z:$layer", "z-index:var(--layer);", "Reads the stacking level from a CSS variable."),
-  standardGeneratedReferenceRow("z:inherit", "z-index:inherit;", "Inherits the z-index value from the parent."),
-  standardGeneratedReferenceRow("z:initial", "z-index:initial;", "Resets z-index to its initial value."),
-  standardGeneratedReferenceRow("z:revert", "z-index:revert;", "Reverts z-index to the previous cascade origin."),
-  standardGeneratedReferenceRow("z:revert-layer", "z-index:revert-layer;", "Reverts z-index within the current cascade layer."),
-  standardGeneratedReferenceRow("z:unset", "z-index:unset;", "Unsets z-index according to the normal cascade rules."),
+  standardGeneratedReferenceRow("z-index:5", "z-index:5;", "Uses any numeric stacking level through the z-index: dynamic form."),
+  standardGeneratedReferenceRow("z-index:[5]", "z-index:5;", "Uses bracket syntax for an exact z-index value."),
+  standardGeneratedReferenceRow("z-index:$layer", "z-index:var(--layer);", "Reads the stacking level from a CSS variable."),
+  standardGeneratedReferenceRow("z-index:inherit", "z-index:inherit;", "Inherits the z-index value from the parent."),
+  standardGeneratedReferenceRow("z-index:initial", "z-index:initial;", "Resets z-index to its initial value."),
+  standardGeneratedReferenceRow("z-index:revert", "z-index:revert;", "Reverts z-index to the previous cascade origin."),
+  standardGeneratedReferenceRow("z-index:revert-layer", "z-index:revert-layer;", "Reverts z-index within the current cascade layer."),
+  standardGeneratedReferenceRow("z-index:unset", "z-index:unset;", "Unsets z-index according to the normal cascade rules."),
 ];
 
 const zIndexExampleGroups: readonly StandardGeneratedExampleGroup[] = [
   {
     title: "Stacking levels",
-    note: "z:1, z:10, and z:100 assign positive stacking levels. Larger values paint above lower values in the same stacking context.",
+    note: "z-index:1, z-index:10, and z-index:100 assign positive stacking levels. Larger values paint above lower values in the same stacking context.",
     samples: [
       {
         key: "z-index-levels",
         node: (
           <ZIndexStackSample
             layers={[
-              { className: "z:1", label: "z:1", style: { top: 64, left: 88, background: "#14b8a6" } },
-              { className: "z:10", label: "z:10", style: { top: 82, left: 146, background: "#0f766e" } },
-              { className: "z:100", label: "z:100", style: { top: 100, left: 204, background: "#134e4a" } },
+              { className: "z-index:1", label: "z-index:1", style: { top: 64, left: 88, background: "#14b8a6" } },
+              { className: "z-index:10", label: "z-index:10", style: { top: 82, left: 146, background: "#0f766e" } },
+              { className: "z-index:100", label: "z-index:100", style: { top: 100, left: 204, background: "#134e4a" } },
             ]}
           />
         ),
@@ -716,15 +716,15 @@ const zIndexExampleGroups: readonly StandardGeneratedExampleGroup[] = [
   },
   {
     title: "Auto and negative",
-    note: "z:auto keeps normal stacking order. z:-1 places a positioned element behind auto and positive siblings inside the same stacking context.",
+    note: "z-index:auto keeps normal stacking order. z-index:-1 places a positioned element behind auto and positive siblings inside the same stacking context.",
     samples: [
       {
         key: "z-index-auto-negative",
         node: (
           <ZIndexStackSample
             layers={[
-              { className: "z:-1", label: "z:-1", style: { top: 76, left: 92, background: "#334155" } },
-              { className: "z:auto", label: "z:auto", style: { top: 96, left: 150, background: "#0f766e" } },
+              { className: "z-index:-1", label: "z-index:-1", style: { top: 76, left: 92, background: "#334155" } },
+              { className: "z-index:auto", label: "z-index:auto", style: { top: 96, left: 150, background: "#0f766e" } },
             ]}
           />
         ),
@@ -733,7 +733,7 @@ const zIndexExampleGroups: readonly StandardGeneratedExampleGroup[] = [
   },
   {
     title: "Authored values",
-    note: "z:<num> accepts numeric levels. Brackets preserve an exact value, and $ variables read the level from a CSS custom property.",
+    note: "z-index:<num> accepts numeric levels. Brackets preserve an exact value, and $ variables read the level from a CSS custom property.",
     samples: [
       {
         key: "z-index-authored",
@@ -741,9 +741,9 @@ const zIndexExampleGroups: readonly StandardGeneratedExampleGroup[] = [
           <ZIndexStackSample
             surfaceStyle={{ "--layer": 20 } as CSSProperties}
             layers={[
-              { className: "z:5", label: "z:5", style: { top: 70, left: 92, background: "#0ea5e9" } },
-              { className: "z:[5]", label: "z:[5]", style: { top: 88, left: 150, background: "#0284c7" } },
-              { className: "z:$layer", label: "z:$layer", style: { top: 106, left: 208, background: "#0f766e" } },
+              { className: "z-index:5", label: "z-index:5", style: { top: 70, left: 92, background: "#0ea5e9" } },
+              { className: "z-index:[5]", label: "z-index:[5]", style: { top: 88, left: 150, background: "#0284c7" } },
+              { className: "z-index:$layer", label: "z-index:$layer", style: { top: 106, left: 208, background: "#0f766e" } },
             ]}
           />
         ),
@@ -752,7 +752,7 @@ const zIndexExampleGroups: readonly StandardGeneratedExampleGroup[] = [
   },
   {
     title: "Global keywords",
-    note: "Global cascade keywords are available through z: when the stacking level should come from inheritance, reset, or cascade rollback.",
+    note: "Global cascade keywords are available through z-index: when the stacking level should come from inheritance, reset, or cascade rollback.",
     samples: [
       {
         key: "z-index-globals",
@@ -760,11 +760,11 @@ const zIndexExampleGroups: readonly StandardGeneratedExampleGroup[] = [
           <ZIndexStackSample
             surfaceStyle={{ zIndex: 12 }}
             layers={[
-              { className: "z:inherit", label: "inherit", style: { top: 58, left: 54, background: "#0f766e" } },
-              { className: "z:initial", label: "initial", style: { top: 82, left: 116, background: "#64748b" } },
-              { className: "z:revert", label: "revert", style: { top: 106, left: 172, background: "#475569" } },
-              { className: "z:revert-layer", label: "revert-layer", style: { top: 58, left: 238, background: "#334155" } },
-              { className: "z:unset", label: "unset", style: { top: 116, left: 300, background: "#134e4a" } },
+              { className: "z-index:inherit", label: "inherit", style: { top: 58, left: 54, background: "#0f766e" } },
+              { className: "z-index:initial", label: "initial", style: { top: 82, left: 116, background: "#64748b" } },
+              { className: "z-index:revert", label: "revert", style: { top: 106, left: 172, background: "#475569" } },
+              { className: "z-index:revert-layer", label: "revert-layer", style: { top: 58, left: 238, background: "#334155" } },
+              { className: "z-index:unset", label: "unset", style: { top: 116, left: 300, background: "#134e4a" } },
             ]}
           />
         ),
@@ -842,7 +842,7 @@ export function ZIndexDemo() {
       title="z-index"
       intro="Controls stacking order of positioned, overlapping boxes."
       property="z-index"
-      label="z:"
+      label="z-index:"
       note="z-index only compares boxes inside the same stacking context, so it works best with positioned or stacking-context elements."
       exampleGroups={zIndexExampleGroups}
       extraReferenceRows={zIndexExtraReferenceRows}

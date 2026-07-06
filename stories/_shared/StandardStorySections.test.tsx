@@ -107,12 +107,12 @@ describe("StandardGeneratedTokenReference", () => {
 
   it("groups z-index keywords while keeping supported forms separate", () => {
     const rows = [
-      standardGeneratedReferenceRow("z:auto", "z-index:auto;", "Uses normal stacking order."),
-      standardGeneratedReferenceRow("z:1", "z-index:1;", "Uses a positive stacking level."),
-      standardGeneratedReferenceRow("z:-1", "z-index:-1;", "Uses a negative stacking level."),
-      standardGeneratedReferenceRow("z:[5]", "z-index:5;", "Uses bracket syntax."),
-      standardGeneratedReferenceRow("z:$layer", "z-index:var(--layer);", "Uses a CSS variable."),
-      standardGeneratedReferenceRow("z:inherit", "z-index:inherit;", "Uses the inherited stacking level."),
+      standardGeneratedReferenceRow("z-index:auto", "z-index:auto;", "Uses normal stacking order."),
+      standardGeneratedReferenceRow("z-index:1", "z-index:1;", "Uses a positive stacking level."),
+      standardGeneratedReferenceRow("z-index:-1", "z-index:-1;", "Uses a negative stacking level."),
+      standardGeneratedReferenceRow("z-index:[5]", "z-index:5;", "Uses bracket syntax."),
+      standardGeneratedReferenceRow("z-index:$layer", "z-index:var(--layer);", "Uses a CSS variable."),
+      standardGeneratedReferenceRow("z-index:inherit", "z-index:inherit;", "Uses the inherited stacking level."),
     ];
 
     const html = renderToStaticMarkup(<StandardGeneratedTokenReference anchorPrefix="z-index-test" property="z-index" rows={rows} />);

@@ -130,7 +130,7 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "box-sizing", bare: true, prefixes: [], values: ["border-box", "content-box"] },
     { property: "float", prefixes: ["float"], values: c.floatValues },
     { property: "clear", prefixes: ["clear"], values: c.clearValues },
-    { property: "z-index", prefixes: ["z"], values: c.zIndexValues },
+    { property: "z-index", prefixes: ["z-index"], values: c.zIndexValues },
     { property: "overlay", prefixes: ["overlay"], values: c.overlayValues },
   ],
 

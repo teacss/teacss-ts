@@ -88,10 +88,10 @@
         ]
       },
       {
-        "text": "z:10",
+        "text": "z-index:10",
         "segments": [
           {
-            "text": "z",
+            "text": "z-index",
             "role": "property"
           },
           {
