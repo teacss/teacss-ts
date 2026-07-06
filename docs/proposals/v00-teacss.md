@@ -57,6 +57,14 @@ Stable conventions:
 - Property-side `$name:value` defines a CSS variable.
 - Multi-values, arbitrary values, and arbitrary selectors go in `[]`; inside `[]`, `_` means a space and `\_` means a literal underscore.
 
+Axis alias convention:
+
+- TeaCSS `x` / `y` axis aliases are logical axes, not physical coordinates.
+- `x` means the inline axis; `y` means the block axis.
+- Physical directions must use `t` / `r` / `b` / `l` or full physical property names such as `top`, `right`, `bottom`, and `left`.
+- Do not use `x` / `y` to mean physical horizontal / vertical direction in TeaCSS vocabulary.
+- Existing pre-1.0 vocabulary that still uses `x` / `y` physically is migration work, not a new precedent.
+
 Conditions all hang from `@`:
 
 ```txt
