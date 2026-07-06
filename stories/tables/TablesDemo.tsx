@@ -2,7 +2,7 @@ import type { CSSProperties, ReactNode } from "react";
 import { cssWideGuidanceRows } from "../_shared/cssWideKeywords";
 import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
 import { LabeledSample as TableSample } from "../_shared/DemoPrimitives";
-import { type RuleGuidanceRow, type RuleReferenceGroup, rulePreviewRow } from "../_shared/RuleTokenGallery";
+import { type RuleGuidanceRow, type RuleReferenceGroup, rulePreviewRowClassName } from "../_shared/RuleTokenGallery";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
 import { referenceRows, rowsByClassName, rowsByTokenValue } from "../_shared/tokenReferenceRows";
 
@@ -43,7 +43,7 @@ function keywordTokenReference(anchorPrefix: string, rows: readonly RuleGuidance
 }
 
 function TableCoreExamples({ groups, sourceHint }: { groups: readonly TableExampleGroup[]; sourceHint?: string }) {
-  return <CoreExampleGroups groups={groups} listAttribute="data-table-example-list" renderSamples={(group) => <div style={rulePreviewRow}>{group.samples}</div>} rowAttribute="data-table-example-row" sourceHint={sourceHint} />;
+  return <CoreExampleGroups groups={groups} listAttribute="data-table-example-list" renderSamples={(group) => <div className={rulePreviewRowClassName}>{group.samples}</div>} rowAttribute="data-table-example-row" sourceHint={sourceHint} />;
 }
 
 const borderCollapseRows = [

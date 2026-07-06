@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import tables from "../_vocab/tables.generated.json";
-import { demoSampleGrid, LabeledSample } from "./DemoPrimitives";
+import { demoSampleGridClassName, LabeledSample } from "./DemoPrimitives";
 import { type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "./generatedGuidance";
 import { StandardGeneratedDemo, type StandardGeneratedExampleGroup, standardGeneratedExampleGroups } from "./StandardGeneratedSections";
 import { BrowserGatedCssNote, BrowserGatedNote } from "./SupportNotes";
@@ -228,7 +228,7 @@ const breakBeforeExampleGroups: readonly StandardGeneratedExampleGroup[] = stand
       {
         key: "break-before-neutral",
         node: (
-          <div style={demoSampleGrid}>
+          <div className={demoSampleGridClassName}>
             <FragmentationSample className="break-before:auto">browser decides before this box</FragmentationSample>
             <FragmentationSample className="break-before:avoid">avoid a break before this box</FragmentationSample>
           </div>
@@ -242,7 +242,7 @@ const breakBeforeExampleGroups: readonly StandardGeneratedExampleGroup[] = stand
       {
         key: "break-before-forced",
         node: (
-          <div style={demoSampleGrid}>
+          <div className={demoSampleGridClassName}>
             <FragmentationSample className="break-before:always">force a break before this box</FragmentationSample>
             <FragmentationSample className="break-before:all">force all breaks before this box</FragmentationSample>
           </div>
@@ -256,7 +256,7 @@ const breakBeforeExampleGroups: readonly StandardGeneratedExampleGroup[] = stand
       {
         key: "break-before-page",
         node: (
-          <div style={demoSampleGrid}>
+          <div className={demoSampleGridClassName}>
             <FragmentationSample className="break-before:avoid-page">avoid a page break before this box</FragmentationSample>
             <FragmentationSample className="break-before:page">start a page before this box</FragmentationSample>
             <FragmentationSample className="break-before:left">start on a left page</FragmentationSample>
@@ -274,7 +274,7 @@ const breakBeforeExampleGroups: readonly StandardGeneratedExampleGroup[] = stand
       {
         key: "break-before-column",
         node: (
-          <div style={demoSampleGrid}>
+          <div className={demoSampleGridClassName}>
             <FragmentationSample className="break-before:avoid-column">try to avoid a column break before this box</FragmentationSample>
             <FragmentationSample className="break-before:column">start a new column before this box</FragmentationSample>
           </div>
@@ -288,7 +288,7 @@ const breakBeforeExampleGroups: readonly StandardGeneratedExampleGroup[] = stand
       {
         key: "break-before-region",
         node: (
-          <div style={demoSampleGrid}>
+          <div className={demoSampleGridClassName}>
             <FragmentationSample className="break-before:avoid-region">avoid a region break before this box</FragmentationSample>
             <FragmentationSample className="break-before:region">start a region before this box</FragmentationSample>
           </div>
@@ -302,7 +302,7 @@ const breakBeforeExampleGroups: readonly StandardGeneratedExampleGroup[] = stand
       {
         key: "break-before-global",
         node: (
-          <div style={demoSampleGrid}>
+          <div className={demoSampleGridClassName}>
             <FragmentationSample className="break-before:inherit">inherits the parent break behavior</FragmentationSample>
             <FragmentationSample className="break-before:initial">uses the initial break behavior</FragmentationSample>
             <FragmentationSample className="break-before:revert">reverts the break behavior</FragmentationSample>
@@ -322,7 +322,7 @@ const breakAfterExampleGroups: readonly StandardGeneratedExampleGroup[] = standa
       {
         key: "break-after-neutral",
         node: (
-          <div style={demoSampleGrid}>
+          <div className={demoSampleGridClassName}>
             <FragmentationSample className="break-after:auto">browser decides after this box</FragmentationSample>
             <FragmentationSample className="break-after:avoid">avoid a break after this box</FragmentationSample>
           </div>
@@ -336,7 +336,7 @@ const breakAfterExampleGroups: readonly StandardGeneratedExampleGroup[] = standa
       {
         key: "break-after-forced",
         node: (
-          <div style={demoSampleGrid}>
+          <div className={demoSampleGridClassName}>
             <FragmentationSample className="break-after:always">force a break after this box</FragmentationSample>
             <FragmentationSample className="break-after:all">force all breaks after this box</FragmentationSample>
           </div>
@@ -350,7 +350,7 @@ const breakAfterExampleGroups: readonly StandardGeneratedExampleGroup[] = standa
       {
         key: "break-after-page",
         node: (
-          <div style={demoSampleGrid}>
+          <div className={demoSampleGridClassName}>
             <FragmentationSample className="break-after:avoid-page">avoid a page break after this box</FragmentationSample>
             <FragmentationSample className="break-after:page">start a page after this box</FragmentationSample>
             <FragmentationSample className="break-after:left">continue after a left page break</FragmentationSample>
@@ -368,7 +368,7 @@ const breakAfterExampleGroups: readonly StandardGeneratedExampleGroup[] = standa
       {
         key: "break-after-column",
         node: (
-          <div style={demoSampleGrid}>
+          <div className={demoSampleGridClassName}>
             <FragmentationSample className="break-after:avoid-column">try to keep following content with this box</FragmentationSample>
             <FragmentationSample className="break-after:column">start a new column after this box</FragmentationSample>
           </div>
@@ -382,7 +382,7 @@ const breakAfterExampleGroups: readonly StandardGeneratedExampleGroup[] = standa
       {
         key: "break-after-region",
         node: (
-          <div style={demoSampleGrid}>
+          <div className={demoSampleGridClassName}>
             <FragmentationSample className="break-after:avoid-region">avoid a region break after this box</FragmentationSample>
             <FragmentationSample className="break-after:region">start a region after this box</FragmentationSample>
           </div>
@@ -396,7 +396,7 @@ const breakAfterExampleGroups: readonly StandardGeneratedExampleGroup[] = standa
       {
         key: "break-after-global",
         node: (
-          <div style={demoSampleGrid}>
+          <div className={demoSampleGridClassName}>
             <FragmentationSample className="break-after:inherit">inherits the parent break behavior</FragmentationSample>
             <FragmentationSample className="break-after:initial">uses the initial break behavior</FragmentationSample>
             <FragmentationSample className="break-after:revert">reverts the break behavior</FragmentationSample>
@@ -416,7 +416,7 @@ const breakInsideExampleGroups: readonly StandardGeneratedExampleGroup[] = stand
       {
         key: "break-inside-neutral",
         node: (
-          <div style={demoSampleGrid}>
+          <div className={demoSampleGridClassName}>
             <FragmentationSample className="break-inside:auto">content may split when needed</FragmentationSample>
           </div>
         ),
@@ -429,7 +429,7 @@ const breakInsideExampleGroups: readonly StandardGeneratedExampleGroup[] = stand
       {
         key: "break-inside-avoid",
         node: (
-          <div style={demoSampleGrid}>
+          <div className={demoSampleGridClassName}>
             <FragmentationSample className="break-inside:avoid">keep this box together</FragmentationSample>
           </div>
         ),
@@ -442,7 +442,7 @@ const breakInsideExampleGroups: readonly StandardGeneratedExampleGroup[] = stand
       {
         key: "break-inside-page",
         node: (
-          <div style={demoSampleGrid}>
+          <div className={demoSampleGridClassName}>
             <FragmentationSample className="break-inside:avoid-page">keep out of page splits</FragmentationSample>
           </div>
         ),
@@ -455,7 +455,7 @@ const breakInsideExampleGroups: readonly StandardGeneratedExampleGroup[] = stand
       {
         key: "break-inside-column",
         node: (
-          <div style={demoSampleGrid}>
+          <div className={demoSampleGridClassName}>
             <FragmentationSample className="break-inside:avoid-column">keep out of column splits</FragmentationSample>
           </div>
         ),
@@ -468,7 +468,7 @@ const breakInsideExampleGroups: readonly StandardGeneratedExampleGroup[] = stand
       {
         key: "break-inside-region",
         node: (
-          <div style={demoSampleGrid}>
+          <div className={demoSampleGridClassName}>
             <FragmentationSample className="break-inside:avoid-region">keep out of region splits</FragmentationSample>
           </div>
         ),
@@ -481,7 +481,7 @@ const breakInsideExampleGroups: readonly StandardGeneratedExampleGroup[] = stand
       {
         key: "break-inside-global",
         node: (
-          <div style={demoSampleGrid}>
+          <div className={demoSampleGridClassName}>
             <FragmentationSample className="break-inside:inherit">inherits the parent split behavior</FragmentationSample>
             <FragmentationSample className="break-inside:initial">uses the initial split behavior</FragmentationSample>
             <FragmentationSample className="break-inside:revert">reverts the split behavior</FragmentationSample>
@@ -537,7 +537,7 @@ export function ColumnsDemo() {
   const rows = rowsFor("columns", columnsGuidance);
   return (
     <GuidedContextDemo title="columns" intro="Flows text into multiple columns. A number chooses the column count; container-scale values act as preferred column widths." note="Use columns for article-like text, not for core app layout where grid or flexbox gives stronger control." rows={rows}>
-      <div style={demoSampleGrid}>
+      <div className={demoSampleGridClassName}>
         <ColumnSample className="columns:auto" />
         <ColumnSample className="columns:2" />
         <ColumnSample className="columns:4" />
@@ -551,7 +551,7 @@ export function ColumnSpanDemo() {
   const rows = rowsFor("column-span", columnSpanGuidance);
   return (
     <GuidedContextDemo title="column-span" intro="Lets an element inside multi-column text stay in one column or span across all columns." note="The useful value is usually all, for headings that should interrupt the full column set." rows={rows}>
-      <div style={demoSampleGrid}>
+      <div className={demoSampleGridClassName}>
         <LabeledSample label="column-span:all">
           <div className="columns:3" style={{ ...frame, columnGap: 12, width: 300 }}>
             <h3 className="column-span:all" style={{ ...box, margin: "0 0 8px" }}>
@@ -583,7 +583,7 @@ export function BreakBeforeDemo() {
       rows={rows}
       exampleGroups={breakBeforeExampleGroups}
     >
-      <div style={demoSampleGrid}>
+      <div className={demoSampleGridClassName}>
         <FragmentationSample className="break-before:column">starts a new column before this box</FragmentationSample>
         <FragmentationSample className="break-before:avoid-column">tries to avoid a column break before this box</FragmentationSample>
       </div>
@@ -595,7 +595,7 @@ export function BreakAfterDemo() {
   const rows = rowsFor("break-after", (value) => breakGuidance("break-after", value));
   return (
     <GuidedContextDemo title="break-after" intro="Controls fragmentation after an element: column breaks, page breaks, and region breaks." note="Fragmentation values are most useful for print, generated documents, and multi-column text." rows={rows} exampleGroups={breakAfterExampleGroups}>
-      <div style={demoSampleGrid}>
+      <div className={demoSampleGridClassName}>
         <FragmentationSample className="break-after:column">starts a new column after this box</FragmentationSample>
         <FragmentationSample className="break-after:avoid-column">tries to keep following content with this box</FragmentationSample>
       </div>
@@ -607,7 +607,7 @@ export function BreakInsideDemo() {
   const rows = rowsFor("break-inside", (value) => breakGuidance("break-inside", value));
   return (
     <GuidedContextDemo title="break-inside" intro="Controls whether an element may be split across fragmentation boundaries." note="Use break-inside values when cards, figures, or code blocks should not be split across columns or printed pages." rows={rows} exampleGroups={breakInsideExampleGroups}>
-      <div style={demoSampleGrid}>
+      <div className={demoSampleGridClassName}>
         <FragmentationSample className="break-inside:avoid">kept together</FragmentationSample>
         <FragmentationSample className="break-inside:avoid-column">kept out of column splits</FragmentationSample>
       </div>
@@ -624,7 +624,7 @@ export function PageDemo() {
       note="The visual effect appears when printing or rendering paged output. Pair page:invoice with an @page invoice rule for page size, margins, headers, or footers."
       rows={rows}
     >
-      <div style={demoSampleGrid}>
+      <div className={demoSampleGridClassName}>
         <PageSheetSample className="page:auto" label="default">
           <strong>auto page</strong>
           <span>Follows the surrounding paged-media context.</span>
@@ -646,7 +646,7 @@ export function OverflowDemo() {
   const rows = rowsFor("overflow", overflowGuidance);
   return (
     <GuidedContextDemo title="overflow" intro="Controls how content past the box edge is clipped, scrollable, or allowed to paint outside." note="Use the shorthand for both axes, or overflow-x / overflow-y when only one axis needs a different behavior." rows={rows}>
-      <div style={demoSampleGrid}>
+      <div className={demoSampleGridClassName}>
         <LabeledSample label="overflow:visible">
           <div className="overflow:visible" style={{ ...frame, width: 128, height: 44, whiteSpace: "nowrap" }}>
             content wider than the box
@@ -686,7 +686,7 @@ export function OverflowAnchorDemo() {
   const rows = rowsFor("overflow-anchor", overflowAnchorGuidance);
   return (
     <GuidedContextDemo title="overflow-anchor" intro="Controls scroll anchoring: whether the browser tries to keep the viewport stable when content above changes." note="This property has no visible standalone effect; it matters in long scroll containers with dynamic content." rows={rows}>
-      <div style={demoSampleGrid}>
+      <div className={demoSampleGridClassName}>
         <LabeledSample label="overflow-anchor:auto">
           <div className="overflow-anchor:auto" style={box}>
             normal anchoring
@@ -706,7 +706,7 @@ export function OverflowClipMarginDemo() {
   const rows = rowsFor("overflow-clip-margin", overflowClipMarginGuidance);
   return (
     <GuidedContextDemo title="overflow-clip-margin" intro="Extends the paintable area past the overflow clip edge." note="Only visible with overflow:clip; it gives clipped visual effects a little room before being cut off." rows={rows}>
-      <div style={demoSampleGrid}>
+      <div className={demoSampleGridClassName}>
         <LabeledSample label="overflow-clip-margin:0">
           <div className="overflow:clip overflow-clip-margin:0" style={{ ...frame, width: 132, height: 42, whiteSpace: "nowrap" }}>
             clipped paint margin
@@ -741,7 +741,7 @@ export function ObjectFitDemo() {
   const rows = rowsFor("object-fit", objectFitGuidance);
   return (
     <GuidedContextDemo title="object-fit" intro="Sizes replaced content, such as images or videos, inside a fixed box." note="Use cover for crop-to-fill thumbnails, contain when the whole image must stay visible, and fill only when distortion is acceptable." rows={rows}>
-      <div style={demoSampleGrid}>
+      <div className={demoSampleGridClassName}>
         <LabeledSample label="object-fit:contain">
           <FigureImage className="object-fit:contain" caption="contain" />
         </LabeledSample>
@@ -766,7 +766,7 @@ export function ObjectPositionDemo() {
   const rows = rowsFor("object-position", objectPositionGuidance);
   return (
     <GuidedContextDemo title="object-position" intro="Moves replaced content inside its box after object-fit has sized it." note="Most useful with object-fit:cover, where part of the image is cropped and the focal area matters." rows={rows}>
-      <div style={demoSampleGrid}>
+      <div className={demoSampleGridClassName}>
         <LabeledSample label="object-position:top">
           <FigureImage className="object-fit:cover object-position:top" caption="top" />
         </LabeledSample>
@@ -803,7 +803,7 @@ export function AspectRatioDemo() {
   const rows = rowsFor("aspect-ratio", aspectRatioGuidance);
   return (
     <GuidedContextDemo title="aspect-ratio" intro="Gives an element a preferred width-to-height ratio even before content has loaded." note="Aspect ratio is excellent for reserving media space and preventing layout shift." rows={rows}>
-      <div style={demoSampleGrid}>
+      <div className={demoSampleGridClassName}>
         <LabeledSample label="aspect-ratio:auto">
           <div className="aspect-ratio:auto" style={{ ...box, width: 96, display: "grid", placeItems: "center" }}>
             auto
@@ -828,7 +828,7 @@ export function ShapeOutsideDemo() {
   const rows = rowsFor("shape-outside", shapeOutsideGuidance);
   return (
     <GuidedContextDemo title="shape-outside" intro="Changes the shape that inline content wraps around a floated element." note="A shape only affects layout when the element is floated; otherwise it is just a declared shape value." rows={rows}>
-      <div style={demoSampleGrid}>
+      <div className={demoSampleGridClassName}>
         <ShapeWrapSample className="shape-outside:none" shapeStyle={{ width: 72, height: 72 }}>
           Without a custom shape, text wraps around the float's rectangle.
         </ShapeWrapSample>
@@ -853,7 +853,7 @@ export function ShapeInsideDemo() {
       rows={rows}
       support={<BrowserGatedCssNote property="shape-inside" value="display" effect="a guaranteed inside-shape layout" />}
     >
-      <div style={demoSampleGrid}>
+      <div className={demoSampleGridClassName}>
         <RoundDisplayShell className="shape-inside:auto">
           <span>normal content box</span>
         </RoundDisplayShell>
@@ -872,7 +872,7 @@ export function ShapeMarginDemo() {
   const rows = rowsFor("shape-margin", shapeMarginGuidance);
   return (
     <GuidedContextDemo title="shape-margin" intro="Adds space around a shape-outside contour before text wraps against it." note="Use shape-margin to keep wrapped text from crowding a custom floated shape." rows={rows}>
-      <div style={demoSampleGrid}>
+      <div className={demoSampleGridClassName}>
         <ShapeWrapSample className="shape-outside:[circle(50%)] shape-margin:8" shapeStyle={{ borderRadius: "50%", clipPath: "circle(50%)" }}>
           The text keeps the declared shape-margin away from the circle.
         </ShapeWrapSample>
@@ -900,7 +900,7 @@ export function BorderBoundaryDemo() {
       rows={rows}
       support={<BrowserGatedCssNote property="border-boundary" value="parent" effect="a guaranteed boundary-clipped border" />}
     >
-      <div style={demoSampleGrid}>
+      <div className={demoSampleGridClassName}>
         <RoundDisplayShell className="border-boundary:none">
           <span style={{ border: "3px solid #0f766e", padding: 8 }}>none</span>
         </RoundDisplayShell>
@@ -925,7 +925,7 @@ export function WrapFlowDemo() {
       rows={rows}
       support={<BrowserGatedCssNote property="wrap-flow" value="both" effect="a guaranteed exclusion flow comparison" />}
     >
-      <div style={demoSampleGrid}>
+      <div className={demoSampleGridClassName}>
         <ExclusionSample className="wrap-flow:auto">With auto, the teal box is just another positioned element and does not define an exclusion.</ExclusionSample>
         <ExclusionSample className="wrap-flow:both">With both, inline content may use available space on either side of the exclusion.</ExclusionSample>
         <ExclusionSample className="wrap-flow:clear">With clear, inline content is kept before and after the exclusion in the block direction.</ExclusionSample>
@@ -944,7 +944,7 @@ export function WrapThroughDemo() {
       rows={rows}
       support={<BrowserGatedCssNote property="wrap-through" value="none" effect="a guaranteed descendant wrapping-context difference" />}
     >
-      <div style={demoSampleGrid}>
+      <div className={demoSampleGridClassName}>
         <LabeledSample label="wrap-through:wrap">
           <div style={{ ...frame, position: "relative", width: 300, minHeight: 124, padding: 12 }}>
             <div className="wrap-flow:both" style={{ position: "absolute", insetBlockStart: 30, insetInlineStart: 114, width: 72, height: 52, background: "#14b8a6", opacity: 0.82, borderRadius: 4 }} />
@@ -976,7 +976,7 @@ export function ShapeImageThresholdDemo() {
       rows={rows}
       support={<BrowserGatedNote>Image-shape context reference: these rows keep the real TeaCSS classes inspectable, but a visible wrap-contour change requires pairing shape-image-threshold with an image-based shape-outside value.</BrowserGatedNote>}
     >
-      <div style={demoSampleGrid}>
+      <div className={demoSampleGridClassName}>
         <LabeledSample label="shape-image-threshold:0">
           <div className="shape-image-threshold:0" style={{ ...frame, display: "inline-block", width: 136 }}>
             alpha cutoff 0

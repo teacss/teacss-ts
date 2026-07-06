@@ -3,7 +3,7 @@ import { cssWideGuidanceRows, cssWideKeywords } from "../_shared/cssWideKeywords
 import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
 import { demoChip as chip, demoFrame as frame, LabeledSample as Sample } from "../_shared/DemoPrimitives";
 import { cascadeGuidance, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
-import { type RuleReferenceGroup, ruleFrame, rulePreviewRow } from "../_shared/RuleTokenGallery";
+import { type RuleReferenceGroup, ruleFrame, rulePreviewRowClassName } from "../_shared/RuleTokenGallery";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
 import { referenceRows, rowsByValue, withAdditionalRows } from "../_shared/tokenReferenceRows";
 import tables from "../_vocab/tables.generated.json";
@@ -89,7 +89,7 @@ function containmentRows(property: string) {
 }
 
 function ContainmentCoreExamples({ groups }: { groups: readonly ContainmentExampleGroup[] }) {
-  return <CoreExampleGroups groups={groups} listAttribute="data-containment-example-list" renderSamples={(group) => <div style={rulePreviewRow}>{group.samples}</div>} rowAttribute="data-containment-example-row" />;
+  return <CoreExampleGroups groups={groups} listAttribute="data-containment-example-list" renderSamples={(group) => <div className={rulePreviewRowClassName}>{group.samples}</div>} rowAttribute="data-containment-example-row" />;
 }
 
 function ContainmentTokenReference({

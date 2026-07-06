@@ -24,9 +24,9 @@ export const demoSampleGrid: CSSProperties = { ...rulePreviewRow, gap: 12 };
 export const demoWrapRow: CSSProperties = { ...rulePreviewRow, gap: 10, alignItems: "center" };
 export const demoTokenLabel: CSSProperties = { fontFamily: "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace", overflowWrap: "anywhere", wordBreak: "break-word" };
 
-export function LabeledSample({ label, children, style }: { label: ReactNode; children: ReactNode; style?: CSSProperties }) {
+export function LabeledSample({ label, children, className, style }: { label: ReactNode; children: ReactNode; className?: string; style?: CSSProperties }) {
   return (
-    <div className={demoLabeledSampleClassName} style={style}>
+    <div className={className ? `${demoLabeledSampleClassName} ${className}` : demoLabeledSampleClassName} style={style}>
       <p className={demoSampleLabelClassName}>{label}</p>
       {children}
     </div>

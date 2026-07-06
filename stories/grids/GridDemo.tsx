@@ -3,7 +3,7 @@ import { cssWideGuidanceRows } from "../_shared/cssWideKeywords";
 import { DemoCanvasWithReference, DemoSection } from "../_shared/DemoCanvas";
 import { demoCompactFrame as frame } from "../_shared/DemoPrimitives";
 import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
-import { type RuleReferenceGroup, rulePreviewRow } from "../_shared/RuleTokenGallery";
+import { type RuleReferenceGroup, rulePreviewRowClassName } from "../_shared/RuleTokenGallery";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
 import { BrowserGatedCssNote } from "../_shared/SupportNotes";
 import { isGlobalKeywordValue, referenceRows, rowsByValue, tokenValueFromClassName, withAdditionalRows } from "../_shared/tokenReferenceRows";
@@ -327,7 +327,7 @@ function Boxes({ n = 6 }: { n?: number }) {
 
 function GridColumnScalePreview() {
   return (
-    <div style={rulePreviewRow}>
+    <div className={rulePreviewRowClassName}>
       {gridColumnScaleClasses.map((className, index) => (
         <div key={className} style={{ ...frame, width: 160, padding: 8 }}>
           <p style={{ margin: "0 0 6px", fontFamily: "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace", fontSize: 12 }}>{className}</p>
@@ -346,7 +346,7 @@ function GridColumnScalePreview() {
 
 function GridRowScalePreview() {
   return (
-    <div style={rulePreviewRow}>
+    <div className={rulePreviewRowClassName}>
       {gridRowScaleClasses.map((className, index) => (
         <div key={className} style={{ ...frame, width: 132, padding: 8 }}>
           <p style={{ margin: "0 0 6px", fontFamily: "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace", fontSize: 12 }}>{className}</p>

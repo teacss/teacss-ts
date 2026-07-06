@@ -6,41 +6,26 @@ import tables from "../_vocab/tables.generated.json";
 
 const alignmentsTable = tables.alignments as GeneratedVocabTable;
 const box = { background: "#0f766e", color: "#fff", padding: "6px 10px", minWidth: 18, textAlign: "center" } as const;
-const justifyContentSamples: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 10, alignItems: "flex-start" };
-const justifyContentSample: CSSProperties = { display: "grid", gap: 6, flex: "1 1 300px", minWidth: 0 };
+const alignmentSamplesClassName = "display:flex flex-wrap:wrap gap:[10px] align-items:start";
+const alignmentSampleWideClassName = "flex:[1_1_300px] min-w:0";
+const alignmentSampleNarrowClassName = "flex:[1_1_150px] min-w:0";
 const justifyContentFrame: CSSProperties = { ...frame, minHeight: 58 };
 const justifyContentSafeFrame: CSSProperties = { ...frame, width: "min(100%, 150px)", minHeight: 58, overflow: "auto" };
-const justifyItemsSamples: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 10, alignItems: "flex-start" };
-const justifyItemsSample: CSSProperties = { display: "grid", gap: 6, flex: "1 1 300px", minWidth: 0 };
 const justifyItemsFrame: CSSProperties = { ...frame, minHeight: 58 };
 const justifyItemsSafeFrame: CSSProperties = { ...frame, width: "min(100%, 270px)", minHeight: 58, overflow: "auto" };
-const justifySelfSamples: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 10, alignItems: "flex-start" };
-const justifySelfSample: CSSProperties = { display: "grid", gap: 6, flex: "1 1 300px", minWidth: 0 };
 const justifySelfFrame: CSSProperties = { ...frame, minHeight: 58 };
 const justifySelfSafeFrame: CSSProperties = { ...frame, width: "min(100%, 260px)", minHeight: 58, overflow: "auto" };
-const alignItemsSamples: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 10, alignItems: "flex-start" };
-const alignItemsSample: CSSProperties = { display: "grid", gap: 6, flex: "1 1 150px", minWidth: 0 };
 const alignItemsFrame: CSSProperties = { ...frame, width: "min(100%, 150px)", height: 70 };
 const alignItemsSafeFrame: CSSProperties = { ...alignItemsFrame, height: 48, overflow: "auto" };
 const alignItemsBaselineLastFrame: CSSProperties = { ...alignItemsFrame, height: 84 };
-const alignSelfSamples: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 10, alignItems: "flex-start" };
-const alignSelfSample: CSSProperties = { display: "grid", gap: 6, flex: "1 1 150px", minWidth: 0 };
 const alignSelfFrame: CSSProperties = { ...frame, width: "min(100%, 150px)", height: 72 };
 const alignSelfSafeFrame: CSSProperties = { ...alignSelfFrame, height: 48, overflow: "auto" };
 const alignSelfBaselineLastFrame: CSSProperties = { ...alignSelfFrame, height: 84 };
-const alignContentSamples: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 10, alignItems: "flex-start" };
-const alignContentSample: CSSProperties = { display: "grid", gap: 6, flex: "1 1 150px", minWidth: 0 };
 const alignContentFrame: CSSProperties = { ...frame, width: "min(100%, 150px)", height: 128 };
-const placeContentSamples: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 10, alignItems: "flex-start" };
-const placeContentSample: CSSProperties = { display: "grid", gap: 6, flex: "1 1 300px", minWidth: 0 };
 const placeContentFrame: CSSProperties = { ...frame, width: "min(100%, 300px)", height: 128 };
 const placeContentSafeFrame: CSSProperties = { ...frame, width: "min(100%, 220px)", height: 92, overflow: "auto" };
-const placeItemsSamples: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 10, alignItems: "flex-start" };
-const placeItemsSample: CSSProperties = { display: "grid", gap: 6, flex: "1 1 300px", minWidth: 0 };
 const placeItemsFrame: CSSProperties = { ...frame, width: "min(100%, 300px)", height: 96 };
 const placeItemsSafeFrame: CSSProperties = { ...frame, width: "min(100%, 270px)", height: 72, overflow: "auto" };
-const placeSelfSamples: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 10, alignItems: "flex-start" };
-const placeSelfSample: CSSProperties = { display: "grid", gap: 6, flex: "1 1 300px", minWidth: 0 };
 const placeSelfFrame: CSSProperties = { ...frame, width: "min(100%, 300px)", height: 96 };
 const placeSelfSafeFrame: CSSProperties = { ...frame, width: "min(100%, 260px)", height: 72, overflow: "auto" };
 
@@ -109,7 +94,7 @@ function Boxes({ n = 3 }: { n?: number }) {
 
 function JustifyContentSample({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <LabeledSample label={<TokenLabel>{label}</TokenLabel>} style={justifyContentSample}>
+    <LabeledSample label={<TokenLabel>{label}</TokenLabel>} className={alignmentSampleWideClassName}>
       {children}
     </LabeledSample>
   );
@@ -117,7 +102,7 @@ function JustifyContentSample({ label, children }: { label: string; children: Re
 
 function JustifyItemsSample({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <LabeledSample label={<TokenLabel>{label}</TokenLabel>} style={justifyItemsSample}>
+    <LabeledSample label={<TokenLabel>{label}</TokenLabel>} className={alignmentSampleWideClassName}>
       {children}
     </LabeledSample>
   );
@@ -125,7 +110,7 @@ function JustifyItemsSample({ label, children }: { label: string; children: Reac
 
 function JustifySelfSample({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <LabeledSample label={<TokenLabel>{label}</TokenLabel>} style={justifySelfSample}>
+    <LabeledSample label={<TokenLabel>{label}</TokenLabel>} className={alignmentSampleWideClassName}>
       {children}
     </LabeledSample>
   );
@@ -133,7 +118,7 @@ function JustifySelfSample({ label, children }: { label: string; children: React
 
 function AlignItemsSample({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <LabeledSample label={<TokenLabel>{label}</TokenLabel>} style={alignItemsSample}>
+    <LabeledSample label={<TokenLabel>{label}</TokenLabel>} className={alignmentSampleNarrowClassName}>
       {children}
     </LabeledSample>
   );
@@ -141,7 +126,7 @@ function AlignItemsSample({ label, children }: { label: string; children: ReactN
 
 function AlignSelfSample({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <LabeledSample label={<TokenLabel>{label}</TokenLabel>} style={alignSelfSample}>
+    <LabeledSample label={<TokenLabel>{label}</TokenLabel>} className={alignmentSampleNarrowClassName}>
       {children}
     </LabeledSample>
   );
@@ -149,7 +134,7 @@ function AlignSelfSample({ label, children }: { label: string; children: ReactNo
 
 function AlignContentSample({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <LabeledSample label={<TokenLabel>{label}</TokenLabel>} style={alignContentSample}>
+    <LabeledSample label={<TokenLabel>{label}</TokenLabel>} className={alignmentSampleNarrowClassName}>
       {children}
     </LabeledSample>
   );
@@ -157,7 +142,7 @@ function AlignContentSample({ label, children }: { label: string; children: Reac
 
 function PlaceContentSample({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <LabeledSample label={<TokenLabel>{label}</TokenLabel>} style={placeContentSample}>
+    <LabeledSample label={<TokenLabel>{label}</TokenLabel>} className={alignmentSampleWideClassName}>
       {children}
     </LabeledSample>
   );
@@ -165,7 +150,7 @@ function PlaceContentSample({ label, children }: { label: string; children: Reac
 
 function PlaceItemsSample({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <LabeledSample label={<TokenLabel>{label}</TokenLabel>} style={placeItemsSample}>
+    <LabeledSample label={<TokenLabel>{label}</TokenLabel>} className={alignmentSampleWideClassName}>
       {children}
     </LabeledSample>
   );
@@ -173,7 +158,7 @@ function PlaceItemsSample({ label, children }: { label: string; children: ReactN
 
 function PlaceSelfSample({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <LabeledSample label={<TokenLabel>{label}</TokenLabel>} style={placeSelfSample}>
+    <LabeledSample label={<TokenLabel>{label}</TokenLabel>} className={alignmentSampleWideClassName}>
       {children}
     </LabeledSample>
   );
@@ -193,7 +178,7 @@ export function JustifyContentDemo() {
             {
               key: "packing-modes",
               node: (
-                <div style={justifyContentSamples}>
+                <div className={alignmentSamplesClassName}>
                   <JustifyContentSample label="justify-content:normal">
                     <div className="flex justify-content:normal gap:2x" style={justifyContentFrame}>
                       <Boxes />
@@ -226,7 +211,7 @@ export function JustifyContentDemo() {
             {
               key: "safe-overflow",
               node: (
-                <div style={justifyContentSamples}>
+                <div className={alignmentSamplesClassName}>
                   <JustifyContentSample label="justify-content:center-safe">
                     <div className="flex justify-content:center-safe gap:2x" style={justifyContentSafeFrame}>
                       <span style={{ ...box, minWidth: 84 }}>wide</span>
@@ -251,7 +236,7 @@ export function JustifyContentDemo() {
             {
               key: "distributed-spacing",
               node: (
-                <div style={justifyContentSamples}>
+                <div className={alignmentSamplesClassName}>
                   <JustifyContentSample label="justify-content:between">
                     <div className="flex justify-content:between gap:2x" style={justifyContentFrame}>
                       <Boxes />
@@ -279,7 +264,7 @@ export function JustifyContentDemo() {
             {
               key: "grid-track-stretching",
               node: (
-                <div style={justifyContentSamples}>
+                <div className={alignmentSamplesClassName}>
                   <JustifyContentSample label="justify-content:stretch">
                     <div className="grid grid-columns:[auto_auto_auto] justify-content:stretch gap:2x" style={justifyContentFrame}>
                       <Boxes />
@@ -297,7 +282,7 @@ export function JustifyContentDemo() {
             {
               key: "global-keywords",
               node: (
-                <div style={justifyContentSamples}>
+                <div className={alignmentSamplesClassName}>
                   <JustifyContentSample label="justify-content:inherit">
                     <div className="flex justify-content:inherit gap:2x" style={justifyContentFrame}>
                       <Boxes />
@@ -347,7 +332,7 @@ export function AlignItemsDemo() {
             {
               key: "cross-axis-placement",
               node: (
-                <div style={alignItemsSamples}>
+                <div className={alignmentSamplesClassName}>
                   <AlignItemsSample label="align-items:start">
                     <div className="flex align-items:start gap:2x" style={alignItemsFrame}>
                       <Boxes />
@@ -375,7 +360,7 @@ export function AlignItemsDemo() {
             {
               key: "safe-overflow",
               node: (
-                <div style={alignItemsSamples}>
+                <div className={alignmentSamplesClassName}>
                   <AlignItemsSample label="align-items:center-safe">
                     <div className="flex align-items:center-safe gap:2x" style={alignItemsSafeFrame}>
                       <span style={{ ...box, minHeight: 58 }}>tall</span>
@@ -400,7 +385,7 @@ export function AlignItemsDemo() {
             {
               key: "baseline-and-stretch",
               node: (
-                <div style={alignItemsSamples}>
+                <div className={alignmentSamplesClassName}>
                   <AlignItemsSample label="align-items:baseline">
                     <div className="flex align-items:baseline gap:2x" style={alignItemsFrame}>
                       <span style={{ ...box, fontSize: 22 }}>1</span>
@@ -438,7 +423,7 @@ export function AlignItemsDemo() {
             {
               key: "global-keywords",
               node: (
-                <div style={alignItemsSamples}>
+                <div className={alignmentSamplesClassName}>
                   <AlignItemsSample label="align-items:inherit">
                     <div className="flex align-items:inherit gap:2x" style={alignItemsFrame}>
                       <Boxes />
@@ -488,7 +473,7 @@ export function AlignContentDemo() {
             {
               key: "wrapped-row-packing",
               node: (
-                <div style={alignContentSamples}>
+                <div className={alignmentSamplesClassName}>
                   <AlignContentSample label="align-content:normal">
                     <div className="flex flex-wrap gap:2x align-content:normal" style={alignContentFrame}>
                       <Boxes n={6} />
@@ -521,7 +506,7 @@ export function AlignContentDemo() {
             {
               key: "distributed-rows",
               node: (
-                <div style={alignContentSamples}>
+                <div className={alignmentSamplesClassName}>
                   <AlignContentSample label="align-content:between">
                     <div className="flex flex-wrap gap:2x align-content:between" style={alignContentFrame}>
                       <Boxes n={6} />
@@ -549,7 +534,7 @@ export function AlignContentDemo() {
             {
               key: "baseline-and-stretch",
               node: (
-                <div style={alignContentSamples}>
+                <div className={alignmentSamplesClassName}>
                   <AlignContentSample label="align-content:baseline">
                     <div className="flex flex-wrap gap:2x align-content:baseline" style={alignContentFrame}>
                       <span style={{ ...box, fontSize: 22 }}>1</span>
@@ -577,7 +562,7 @@ export function AlignContentDemo() {
             {
               key: "global-keywords",
               node: (
-                <div style={alignContentSamples}>
+                <div className={alignmentSamplesClassName}>
                   <AlignContentSample label="align-content:inherit">
                     <div className="flex flex-wrap gap:2x align-content:inherit" style={alignContentFrame}>
                       <Boxes n={6} />
@@ -627,7 +612,7 @@ export function JustifyItemsDemo() {
             {
               key: "default-and-stretch",
               node: (
-                <div style={justifyItemsSamples}>
+                <div className={alignmentSamplesClassName}>
                   <JustifyItemsSample label="justify-items:normal">
                     <div className="grid grid-columns:3 gap:2x justify-items:normal" style={justifyItemsFrame}>
                       <Boxes />
@@ -650,7 +635,7 @@ export function JustifyItemsDemo() {
             {
               key: "inline-item-placement",
               node: (
-                <div style={justifyItemsSamples}>
+                <div className={alignmentSamplesClassName}>
                   <JustifyItemsSample label="justify-items:start">
                     <div className="grid grid-columns:3 gap:2x justify-items:start" style={justifyItemsFrame}>
                       <Boxes />
@@ -678,7 +663,7 @@ export function JustifyItemsDemo() {
             {
               key: "safe-overflow",
               node: (
-                <div style={justifyItemsSamples}>
+                <div className={alignmentSamplesClassName}>
                   <JustifyItemsSample label="justify-items:center-safe">
                     <div className="grid grid-columns:3 gap:2x justify-items:center-safe" style={justifyItemsSafeFrame}>
                       <span style={{ ...box, minWidth: 108 }}>wide</span>
@@ -705,7 +690,7 @@ export function JustifyItemsDemo() {
             {
               key: "global-keywords",
               node: (
-                <div style={justifyItemsSamples}>
+                <div className={alignmentSamplesClassName}>
                   <JustifyItemsSample label="justify-items:inherit">
                     <div className="grid grid-columns:3 gap:2x justify-items:inherit" style={justifyItemsFrame}>
                       <Boxes />
@@ -755,7 +740,7 @@ export function JustifySelfDemo() {
             {
               key: "auto-and-stretch",
               node: (
-                <div style={justifySelfSamples}>
+                <div className={alignmentSamplesClassName}>
                   <JustifySelfSample label="justify-self:auto">
                     <div className="grid grid-columns:3 gap:2x justify-items:center" style={justifySelfFrame}>
                       <span style={box}>1</span>
@@ -786,7 +771,7 @@ export function JustifySelfDemo() {
             {
               key: "inline-self-placement",
               node: (
-                <div style={justifySelfSamples}>
+                <div className={alignmentSamplesClassName}>
                   <JustifySelfSample label="justify-self:start">
                     <div className="grid grid-columns:3 gap:2x justify-items:center" style={justifySelfFrame}>
                       <span style={box}>1</span>
@@ -826,7 +811,7 @@ export function JustifySelfDemo() {
             {
               key: "safe-overflow",
               node: (
-                <div style={justifySelfSamples}>
+                <div className={alignmentSamplesClassName}>
                   <JustifySelfSample label="justify-self:center-safe">
                     <div className="grid grid-columns:2 gap:2x justify-items:start" style={justifySelfSafeFrame}>
                       <span style={box}>1</span>
@@ -855,7 +840,7 @@ export function JustifySelfDemo() {
             {
               key: "global-keywords",
               node: (
-                <div style={justifySelfSamples}>
+                <div className={alignmentSamplesClassName}>
                   <JustifySelfSample label="justify-self:inherit">
                     <div className="grid grid-columns:3 gap:2x justify-items:center" style={justifySelfFrame}>
                       <span style={box}>1</span>
@@ -925,7 +910,7 @@ export function AlignSelfDemo() {
             {
               key: "auto-and-stretch",
               node: (
-                <div style={alignSelfSamples}>
+                <div className={alignmentSamplesClassName}>
                   <AlignSelfSample label="align-self:auto">
                     <div className="flex align-items:end gap:2x" style={alignSelfFrame}>
                       <span style={box}>1</span>
@@ -954,7 +939,7 @@ export function AlignSelfDemo() {
             {
               key: "cross-axis-self-placement",
               node: (
-                <div style={alignSelfSamples}>
+                <div className={alignmentSamplesClassName}>
                   <AlignSelfSample label="align-self:start">
                     <div className="flex align-items:center gap:2x" style={alignSelfFrame}>
                       <span style={box}>1</span>
@@ -991,7 +976,7 @@ export function AlignSelfDemo() {
             {
               key: "safe-overflow",
               node: (
-                <div style={alignSelfSamples}>
+                <div className={alignmentSamplesClassName}>
                   <AlignSelfSample label="align-self:center-safe">
                     <div className="flex align-items:start gap:2x" style={alignSelfSafeFrame}>
                       <span style={box}>1</span>
@@ -1020,7 +1005,7 @@ export function AlignSelfDemo() {
             {
               key: "baseline-self-alignment",
               node: (
-                <div style={alignSelfSamples}>
+                <div className={alignmentSamplesClassName}>
                   <AlignSelfSample label="align-self:baseline">
                     <div className="flex align-items:center gap:2x" style={alignSelfFrame}>
                       <span style={{ ...box, fontSize: 22 }}>1</span>
@@ -1051,7 +1036,7 @@ export function AlignSelfDemo() {
             {
               key: "global-keywords",
               node: (
-                <div style={alignSelfSamples}>
+                <div className={alignmentSamplesClassName}>
                   <AlignSelfSample label="align-self:inherit">
                     <div className="flex align-items:center gap:2x" style={alignSelfFrame}>
                       <span style={box}>1</span>
@@ -1116,7 +1101,7 @@ export function PlaceContentDemo() {
             {
               key: "two-axis-packing",
               node: (
-                <div style={placeContentSamples}>
+                <div className={alignmentSamplesClassName}>
                   <PlaceContentSample label="place-content:center">
                     <div className="grid grid-columns:[auto_auto] gap:2x place-content:center" style={placeContentFrame}>
                       <Boxes n={4} />
@@ -1144,7 +1129,7 @@ export function PlaceContentDemo() {
             {
               key: "safe-overflow",
               node: (
-                <div style={placeContentSamples}>
+                <div className={alignmentSamplesClassName}>
                   <PlaceContentSample label="place-content:center-safe">
                     <div className="grid grid-columns:[auto_auto] gap:2x place-content:center-safe" style={placeContentSafeFrame}>
                       <span style={{ ...box, minWidth: 104, minHeight: 38 }}>wide</span>
@@ -1169,7 +1154,7 @@ export function PlaceContentDemo() {
             {
               key: "distributed-track-spacing",
               node: (
-                <div style={placeContentSamples}>
+                <div className={alignmentSamplesClassName}>
                   <PlaceContentSample label="place-content:between">
                     <div className="grid grid-columns:[auto_auto] gap:2x place-content:between" style={placeContentFrame}>
                       <Boxes n={4} />
@@ -1197,7 +1182,7 @@ export function PlaceContentDemo() {
             {
               key: "track-stretching",
               node: (
-                <div style={placeContentSamples}>
+                <div className={alignmentSamplesClassName}>
                   <PlaceContentSample label="place-content:stretch">
                     <div className="grid grid-columns:[auto_auto] gap:2x place-content:stretch" style={placeContentFrame}>
                       <Boxes n={4} />
@@ -1215,7 +1200,7 @@ export function PlaceContentDemo() {
             {
               key: "global-keywords",
               node: (
-                <div style={placeContentSamples}>
+                <div className={alignmentSamplesClassName}>
                   <PlaceContentSample label="place-content:inherit">
                     <div className="grid grid-columns:[auto_auto] gap:2x place-content:inherit" style={placeContentFrame}>
                       <Boxes n={4} />
@@ -1265,7 +1250,7 @@ export function PlaceItemsDemo() {
             {
               key: "two-axis-item-placement",
               node: (
-                <div style={placeItemsSamples}>
+                <div className={alignmentSamplesClassName}>
                   <PlaceItemsSample label="place-items:center">
                     <div className="grid grid-columns:3 gap:2x place-items:center" style={placeItemsFrame}>
                       <Boxes />
@@ -1293,7 +1278,7 @@ export function PlaceItemsDemo() {
             {
               key: "safe-overflow",
               node: (
-                <div style={placeItemsSamples}>
+                <div className={alignmentSamplesClassName}>
                   <PlaceItemsSample label="place-items:center-safe">
                     <div className="grid grid-columns:3 gap:2x place-items:center-safe" style={placeItemsSafeFrame}>
                       <span style={{ ...box, minWidth: 84, minHeight: 44 }}>wide</span>
@@ -1320,7 +1305,7 @@ export function PlaceItemsDemo() {
             {
               key: "baseline-and-stretch",
               node: (
-                <div style={placeItemsSamples}>
+                <div className={alignmentSamplesClassName}>
                   <PlaceItemsSample label="place-items:baseline">
                     <div className="grid grid-columns:3 gap:2x place-items:baseline" style={placeItemsFrame}>
                       <span style={{ ...box, fontSize: 22 }}>1</span>
@@ -1345,7 +1330,7 @@ export function PlaceItemsDemo() {
             {
               key: "global-keywords",
               node: (
-                <div style={placeItemsSamples}>
+                <div className={alignmentSamplesClassName}>
                   <PlaceItemsSample label="place-items:inherit">
                     <div className="grid grid-columns:3 gap:2x place-items:inherit" style={placeItemsFrame}>
                       <Boxes />
@@ -1395,7 +1380,7 @@ export function PlaceSelfDemo() {
             {
               key: "auto-and-stretch",
               node: (
-                <div style={placeSelfSamples}>
+                <div className={alignmentSamplesClassName}>
                   <PlaceSelfSample label="place-self:auto">
                     <div className="grid grid-columns:2 gap:2x place-items:center" style={placeSelfFrame}>
                       <span className="place-self:auto" style={box}>
@@ -1424,7 +1409,7 @@ export function PlaceSelfDemo() {
             {
               key: "two-axis-self-placement",
               node: (
-                <div style={placeSelfSamples}>
+                <div className={alignmentSamplesClassName}>
                   <PlaceSelfSample label="place-self:start">
                     <div className="grid grid-columns:3 gap:2x place-items:center" style={placeSelfFrame}>
                       <span style={box}>1</span>
@@ -1464,7 +1449,7 @@ export function PlaceSelfDemo() {
             {
               key: "safe-overflow",
               node: (
-                <div style={placeSelfSamples}>
+                <div className={alignmentSamplesClassName}>
                   <PlaceSelfSample label="place-self:center-safe">
                     <div className="grid grid-columns:2 gap:2x place-items:start" style={placeSelfSafeFrame}>
                       <span style={box}>1</span>
@@ -1493,7 +1478,7 @@ export function PlaceSelfDemo() {
             {
               key: "global-keywords",
               node: (
-                <div style={placeSelfSamples}>
+                <div className={alignmentSamplesClassName}>
                   <PlaceSelfSample label="place-self:inherit">
                     <div className="grid grid-columns:3 gap:2x place-items:center" style={placeSelfFrame}>
                       <span style={box}>1</span>

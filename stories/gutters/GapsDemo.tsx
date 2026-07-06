@@ -1,7 +1,7 @@
 import { cssNamedColors } from "@teacss/rule-helpers/constants";
 import type { CSSProperties, ReactNode } from "react";
 import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
-import { demoSampleGrid, demoCompactFrame as frame, LabeledSample } from "../_shared/DemoPrimitives";
+import { demoSampleGridClassName, demoCompactFrame as frame, LabeledSample } from "../_shared/DemoPrimitives";
 import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
 import type { RuleReferenceGroup } from "../_shared/RuleTokenGallery";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceNaturalColumnsCss, tokenReferenceTitles } from "../_shared/StandardStorySections";
@@ -292,7 +292,7 @@ function GutterCoreExamples({ groups }: { groups: readonly GapExampleGroup[] }) 
       groups={groups}
       listAttribute="data-gutter-example-list"
       renderSamples={(group) => (
-        <div style={demoSampleGrid}>
+        <div className={demoSampleGridClassName}>
           {group.samples.map((sample) => (
             <LabeledSample key={sample.token} label={sample.token}>
               <GapBoard token={sample.token} columnColor={sample.columnColor} rowColor={sample.rowColor} mode={sample.mode} />
