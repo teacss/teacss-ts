@@ -1,40 +1,38 @@
-export const directionMap: Record<string, string[]> = {
-  l: ["-left"],
-  r: ["-right"],
-  t: ["-top"],
-  b: ["-bottom"],
-  is: ["-inline-start"],
-  ie: ["-inline-end"],
-  "x-start": ["-inline-start"],
-  "x-end": ["-inline-end"],
+export const directionMap = {
+  "": [""],
   x: ["-inline"],
   y: ["-block"],
-  "": [""],
-  bs: ["-block-start"],
-  be: ["-block-end"],
-  "y-start": ["-block-start"],
-  "y-end": ["-block-end"],
-  block: ["-block-start", "-block-end"],
-  inline: ["-inline-start", "-inline-end"],
-};
+  s: ["-inline-start"],
+  e: ["-inline-end"],
+  u: ["-block-start"],
+  d: ["-block-end"],
+  t: ["-top"],
+  r: ["-right"],
+  b: ["-bottom"],
+  l: ["-left"],
+} as const;
+export type DirectionKey = keyof typeof directionMap;
 
-export type PhysicalSide = "top" | "right" | "bottom" | "left";
+export type DirectionConflictSide = "top" | "right" | "bottom" | "left" | "inline-start" | "inline-end" | "block-start" | "block-end";
 
-export const physicalDirectionKeys = ["", "x", "y", "t", "r", "b", "l", "is", "ie", "bs", "be"] as const;
-export type PhysicalDirectionKey = (typeof physicalDirectionKeys)[number];
+export const directionKeys = ["", "x", "y", "s", "e", "u", "d", "t", "r", "b", "l"] as const satisfies readonly DirectionKey[];
 
-export const physicalDirectionMap: Record<PhysicalDirectionKey, readonly PhysicalSide[]> = {
-  "": ["top", "right", "bottom", "left"],
-  x: ["left", "right"],
-  y: ["top", "bottom"],
+export function isDirectionKey(value: string): value is DirectionKey {
+  return value in directionMap;
+}
+
+export const directionConflictMap: Record<DirectionKey, readonly DirectionConflictSide[]> = {
+  "": ["top", "right", "bottom", "left", "inline-start", "inline-end", "block-start", "block-end"],
+  x: ["inline-start", "inline-end"],
+  y: ["block-start", "block-end"],
+  s: ["inline-start"],
+  e: ["inline-end"],
+  u: ["block-start"],
+  d: ["block-end"],
   t: ["top"],
   r: ["right"],
   b: ["bottom"],
   l: ["left"],
-  is: ["left"],
-  ie: ["right"],
-  bs: ["top"],
-  be: ["bottom"],
 };
 
 export const insetEdgeKeys = ["inset", "inset-x", "inset-y", "inset-s", "inset-e", "inset-u", "inset-d", "top", "right", "bottom", "left"] as const;

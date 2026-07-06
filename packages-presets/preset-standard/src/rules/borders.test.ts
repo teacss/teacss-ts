@@ -12,13 +12,15 @@ describe("border bare width (1px + default-style var) — full + every direction
   assertRule("border-x", ".border-x{border-inline-width:1px;border-inline-style:var(--T-border-style, solid);}");
   assertRule("border-y", ".border-y{border-block-width:1px;border-block-style:var(--T-border-style, solid);}");
 
-  assertRule("border-is", ".border-is{border-inline-start-width:1px;border-inline-start-style:var(--T-border-style, solid);}");
-  assertRule("border-ie", ".border-ie{border-inline-end-width:1px;border-inline-end-style:var(--T-border-style, solid);}");
-  assertRule("border-bs", ".border-bs{border-block-start-width:1px;border-block-start-style:var(--T-border-style, solid);}");
-  assertRule("border-be", ".border-be{border-block-end-width:1px;border-block-end-style:var(--T-border-style, solid);}");
+  assertRule("border-s", ".border-s{border-inline-start-width:1px;border-inline-start-style:var(--T-border-style, solid);}");
+  assertRule("border-e", ".border-e{border-inline-end-width:1px;border-inline-end-style:var(--T-border-style, solid);}");
+  assertRule("border-u", ".border-u{border-block-start-width:1px;border-block-start-style:var(--T-border-style, solid);}");
+  assertRule("border-d", ".border-d{border-block-end-width:1px;border-block-end-style:var(--T-border-style, solid);}");
 
-  assertRule("border-s", "");
-  assertRule("border-e", "");
+  assertRule("border-is", "");
+  assertRule("border-ie", "");
+  assertRule("border-bs", "");
+  assertRule("border-be", "");
 
   assertRule("b", "");
   assertRule("b-y:2", "");
@@ -27,8 +29,8 @@ describe("border bare width (1px + default-style var) — full + every direction
   assertMerge(["border-x-width:2", "border"], "border");
   assertMerge(["border", "border-t-width:2"], "border border-t-width:2");
   assertMerge(["border-t-width:2", "border"], "border");
-  assertMerge(["border", "border-is-width:2"], "border border-is-width:2");
-  assertMerge(["border-is-width:2", "border"], "border");
+  assertMerge(["border", "border-s-width:2"], "border border-s-width:2");
+  assertMerge(["border-s-width:2", "border"], "border");
   assertMerge(["border", "border-width:2"], "border-width:2");
   assertMerge(["border-width:2", "border"], "border");
   assertMerge(["border-t", "border-t-width:2"], "border-t-width:2");
@@ -66,17 +68,22 @@ describe("border-<dir>: directional shorthand escape — only []/$var/global res
   assertRule("border-r:[1px_dashed]", ".border-r\\:\\[1px_dashed\\]{border-right:1px dashed;}");
   assertRule("border-x:$x", ".border-x\\:\\$x{border-inline:var(--x);}");
   assertRule("border-y:inherit", ".border-y\\:inherit{border-block:inherit;}");
-  assertRule("border-is:[2px]", ".border-is\\:\\[2px\\]{border-inline-start:2px;}");
-  assertRule("border-ie:$x", ".border-ie\\:\\$x{border-inline-end:var(--x);}");
-  assertRule("border-bs:[2px]", ".border-bs\\:\\[2px\\]{border-block-start:2px;}");
+  assertRule("border-s:[2px]", ".border-s\\:\\[2px\\]{border-inline-start:2px;}");
+  assertRule("border-e:$x", ".border-e\\:\\$x{border-inline-end:var(--x);}");
+  assertRule("border-u:[2px]", ".border-u\\:\\[2px\\]{border-block-start:2px;}");
+  assertRule("border-d:inherit", ".border-d\\:inherit{border-block-end:inherit;}");
+  assertRule("border-is:[2px]", "");
+  assertRule("border-ie:$x", "");
+  assertRule("border-bs:[2px]", "");
+  assertRule("border-be:inherit", "");
   assertRule("border-t:2", "");
 
   assertMerge(["border-t:[2px_solid_red]", "border-t-width:4"], "border-t:[2px_solid_red] border-t-width:4");
   assertMerge(["border-t-width:4", "border-t:[2px_solid_red]"], "border-t:[2px_solid_red]");
   assertMerge(["border-x:$x", "border-l-color:red-800"], "border-x:$x border-l-color:red-800");
-  assertMerge(["border-l-color:red-800", "border-x:$x"], "border-x:$x");
-  assertMerge(["border-y:inherit!", "border-t-style:dashed"], "border-y:inherit!");
-  assertMerge(["border-t-style:dashed@hover", "border-y:inherit@hover"], "border-y:inherit@hover");
+  assertMerge(["border-l-color:red-800", "border-x:$x"], "border-l-color:red-800 border-x:$x");
+  assertMerge(["border-y:inherit!", "border-t-style:dashed"], "border-y:inherit! border-t-style:dashed");
+  assertMerge(["border-t-style:dashed@hover", "border-y:inherit@hover"], "border-t-style:dashed@hover border-y:inherit@hover");
 });
 
 describe("border width/style/color explicit escapes — every direction", () => {
@@ -91,29 +98,33 @@ describe("border width/style/color explicit escapes — every direction", () => 
   assertRule("border-l-width:$x", ".border-l-width\\:\\$x{border-left-width:var(--x);border-left-style:var(--T-border-style, solid);}");
   assertRule("border-x-width:[2px]", ".border-x-width\\:\\[2px\\]{border-inline-width:2px;border-inline-style:var(--T-border-style, solid);}");
   assertRule("border-y-width:[2px]", ".border-y-width\\:\\[2px\\]{border-block-width:2px;border-block-style:var(--T-border-style, solid);}");
-  assertRule("border-is-width:1x", ".border-is-width\\:1x{border-inline-start-width:var(--spacing-1x);border-inline-start-style:var(--T-border-style, solid);}");
-  assertRule("border-ie-width:inherit", ".border-ie-width\\:inherit{border-inline-end-width:inherit;border-inline-end-style:var(--T-border-style, solid);}");
-  assertRule("border-bs-width:$x", ".border-bs-width\\:\\$x{border-block-start-width:var(--x);border-block-start-style:var(--T-border-style, solid);}");
-  assertRule("border-be-width:$x", ".border-be-width\\:\\$x{border-block-end-width:var(--x);border-block-end-style:var(--T-border-style, solid);}");
-  assertRule("border-s-width:1x", "");
-  assertRule("border-e-width:inherit", "");
+  assertRule("border-s-width:1x", ".border-s-width\\:1x{border-inline-start-width:var(--spacing-1x);border-inline-start-style:var(--T-border-style, solid);}");
+  assertRule("border-e-width:inherit", ".border-e-width\\:inherit{border-inline-end-width:inherit;border-inline-end-style:var(--T-border-style, solid);}");
+  assertRule("border-u-width:$x", ".border-u-width\\:\\$x{border-block-start-width:var(--x);border-block-start-style:var(--T-border-style, solid);}");
+  assertRule("border-d-width:$x", ".border-d-width\\:\\$x{border-block-end-width:var(--x);border-block-end-style:var(--T-border-style, solid);}");
+  assertRule("border-is-width:1x", "");
+  assertRule("border-ie-width:inherit", "");
+  assertRule("border-bs-width:$x", "");
+  assertRule("border-be-width:$x", "");
   assertRule("border-t-style:dashed", ".border-t-style\\:dashed{--T-border-style:dashed;border-top-style:dashed;}");
   assertRule("border-x-style:$x", ".border-x-style\\:\\$x{--T-border-style:var(--x);border-inline-style:var(--x);}");
-  assertRule("border-bs-style:dotted", ".border-bs-style\\:dotted{--T-border-style:dotted;border-block-start-style:dotted;}");
+  assertRule("border-u-style:dotted", ".border-u-style\\:dotted{--T-border-style:dotted;border-block-start-style:dotted;}");
+  assertRule("border-bs-style:dotted", "");
   assertRule("border-t-color:blue-800", ".border-t-color\\:blue-800{border-top-color:var(--color-blue-800);}");
   assertRule("border-x-color:blue", ".border-x-color\\:blue{border-inline-color:blue;}");
-  assertRule("border-be-color:[#abc]", ".border-be-color\\:\\[\\#abc\\]{border-block-end-color:#abc;}");
+  assertRule("border-d-color:[#abc]", ".border-d-color\\:\\[\\#abc\\]{border-block-end-color:#abc;}");
+  assertRule("border-be-color:[#abc]", "");
 
   assertMerge(["border-width:1", "border-x-width:2"], "border-width:1 border-x-width:2");
   assertMerge(["border-x-width:2", "border-width:1"], "border-width:1");
   assertMerge(["border-width:1", "border-t-width:2"], "border-width:1 border-t-width:2");
   assertMerge(["border-t-width:2", "border-width:1"], "border-width:1");
-  assertMerge(["border-width:1", "border-is-width:2"], "border-width:1 border-is-width:2");
-  assertMerge(["border-is-width:2", "border-width:1"], "border-width:1");
+  assertMerge(["border-width:1", "border-s-width:2"], "border-width:1 border-s-width:2");
+  assertMerge(["border-s-width:2", "border-width:1"], "border-width:1");
   assertMerge(["border-x-width:1", "border-l-width:2"], "border-x-width:1 border-l-width:2");
-  assertMerge(["border-l-width:2", "border-x-width:1"], "border-x-width:1");
+  assertMerge(["border-l-width:2", "border-x-width:1"], "border-l-width:2 border-x-width:1");
   assertMerge(["border-y-width:1", "border-t-width:2"], "border-y-width:1 border-t-width:2");
-  assertMerge(["border-t-width:2", "border-y-width:1"], "border-y-width:1");
+  assertMerge(["border-t-width:2", "border-y-width:1"], "border-t-width:2 border-y-width:1");
   assertMerge(["border-width:1", "border-width:2"], "border-width:2");
   assertMerge(["border-width:1!", "border-t-width:2"], "border-width:1!");
   assertMerge(["border-t-width:2", "border-width:1!"], "border-width:1!");
@@ -124,8 +135,8 @@ describe("border width/style/color explicit escapes — every direction", () => 
   assertMerge(["border-x-style:dashed", "border-style:solid"], "border-style:solid");
   assertMerge(["border-style:solid", "border-t-style:dashed"], "border-style:solid border-t-style:dashed");
   assertMerge(["border-t-style:dashed", "border-style:solid"], "border-style:solid");
-  assertMerge(["border-style:solid", "border-bs-style:dashed"], "border-style:solid border-bs-style:dashed");
-  assertMerge(["border-bs-style:dashed", "border-style:solid"], "border-style:solid");
+  assertMerge(["border-style:solid", "border-u-style:dashed"], "border-style:solid border-u-style:dashed");
+  assertMerge(["border-u-style:dashed", "border-style:solid"], "border-style:solid");
   assertMerge(["border-style:solid", "border-style:dashed"], "border-style:dashed");
   assertMerge(["border-style:solid!", "border-t-style:dashed"], "border-style:solid!");
   assertMerge(["border-t-style:dashed@hover", "border-style:solid@hover"], "border-style:solid@hover");
@@ -134,8 +145,8 @@ describe("border width/style/color explicit escapes — every direction", () => 
   assertMerge(["border-x-color:blue", "border-color:red-800"], "border-color:red-800");
   assertMerge(["border-color:red-800", "border-t-color:blue-800"], "border-color:red-800 border-t-color:blue-800");
   assertMerge(["border-t-color:blue-800", "border-color:red-800"], "border-color:red-800");
-  assertMerge(["border-color:red-800", "border-bs-color:blue-800"], "border-color:red-800 border-bs-color:blue-800");
-  assertMerge(["border-bs-color:blue-800", "border-color:red-800"], "border-color:red-800");
+  assertMerge(["border-color:red-800", "border-u-color:blue-800"], "border-color:red-800 border-u-color:blue-800");
+  assertMerge(["border-u-color:blue-800", "border-color:red-800"], "border-color:red-800");
   assertMerge(["border-color:red-800", "border-color:blue-800"], "border-color:blue-800");
   assertMerge(["border-color:red-800!", "border-t-color:blue-800"], "border-color:red-800!");
   assertMerge(["border-t-color:blue-800@hover", "border-color:red-800@hover"], "border-color:red-800@hover");

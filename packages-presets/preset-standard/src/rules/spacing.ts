@@ -1,23 +1,10 @@
 import type { CSSEntries, Rule, RuleContext } from "@teacss/core";
-import { defineProperty, h, insetEdgeMap, notLastChildSelector, numberResolver, resolveSpacingValue, resolveThemeVariable } from "../helpers";
+import { defineProperty, directionMap, h, insetEdgeMap, notLastChildSelector, numberResolver, resolveSpacingValue, resolveThemeVariable } from "../helpers";
 import type { Theme } from "../types";
 
 const spacingDirectionPattern = "(?:s|e|u|d|x|y|r|l|t|b)";
 
-const spacingDirectionMap = {
-  "": [""],
-  x: ["-inline"],
-  y: ["-block"],
-  s: ["-inline-start"],
-  e: ["-inline-end"],
-  u: ["-block-start"],
-  d: ["-block-end"],
-  t: ["-top"],
-  r: ["-right"],
-  b: ["-bottom"],
-  l: ["-left"],
-} as const;
-type SpacingDirection = keyof typeof spacingDirectionMap;
+type SpacingDirection = keyof typeof directionMap;
 
 const spaceDirectionMap = {
   x: { directions: ["-inline-start", "-inline-end"], reverseProperty: "--T-space-x-reverse" },
@@ -64,7 +51,7 @@ function createSpacingRule(prefix: "p" | "m", property: "padding" | "margin", au
       const v = resolveSpacingValue(size, theme);
       if (v == null) return;
       const direction = (matchedDirection || "") as SpacingDirection;
-      return spacingDirectionMap[direction as SpacingDirection].map((item) => [`${property}${item}`, v]);
+      return directionMap[direction].map((item) => [`${property}${item}`, v]);
     }) as never,
     { autocomplete },
   ];

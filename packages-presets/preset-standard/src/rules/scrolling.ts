@@ -20,7 +20,7 @@ import type { Theme } from "../types";
  * `scrollbar-color`, reusing the shared color grammar — they stack).
  */
 
-const directionPattern = "(?:bs|be|is|ie|x|y|r|l|t|b)?";
+const directionPattern = "(?:x|y|s|e|u|d|t|r|b|l)?";
 
 function dashedIdentList(value: string): string | undefined {
   if (value.startsWith("[") && value.endsWith("]")) {
@@ -65,8 +65,8 @@ export const scrolling: Rule<Theme>[] = [
   ...makeStaticRules("scroll-initial-target", constants.scrollInitialTargetValues),
 
   // scroll-margin / scroll-padding: spacing-scale, direction-suffixed, mirroring p/m.
-  [new RegExp(`^scroll-m(${directionPattern}):(.+)$`), directionSize("scroll-margin"), { autocomplete: ["scroll-m:<multiplier>", "scroll-m(x|y|t|r|b|l|is|ie|bs|be):<multiplier>", "scroll-m:<num>"] }],
-  [new RegExp(`^scroll-p(${directionPattern}):(.+)$`), directionSize("scroll-padding"), { autocomplete: ["scroll-p:<multiplier>", "scroll-p(x|y|t|r|b|l|is|ie|bs|be):<multiplier>", "scroll-p:<num>"] }],
+  [new RegExp(`^scroll-m(${directionPattern}):(.+)$`), directionSize("scroll-margin"), { autocomplete: ["scroll-m:<multiplier>", "scroll-m(x|y|s|e|u|d|t|r|b|l):<multiplier>", "scroll-m:<num>"] }],
+  [new RegExp(`^scroll-p(${directionPattern}):(.+)$`), directionSize("scroll-padding"), { autocomplete: ["scroll-p:<multiplier>", "scroll-p(x|y|s|e|u|d|t|r|b|l):<multiplier>", "scroll-p:<num>"] }],
 
   // Dynamic arbitrary-value / css-var fallbacks (static enums above win first; globals come from the enums).
   [/^scroll-behavior:(.+)$/, ([, v]) => ({ "scroll-behavior": h.bracket.cssvar(v) }), { autocomplete: "scroll-behavior:[]" }],

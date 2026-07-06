@@ -50,15 +50,21 @@ describe("overflow-anchor / overflow-clip-margin", () => {
   assertRule("overflow-clip-margin:[10px]", ".overflow-clip-margin\\:\\[10px\\]{overflow-clip-margin:10px;}");
   assertRule("overflow-clip-mx:5", ".overflow-clip-mx\\:5{overflow-clip-margin-inline:5px;}");
   assertRule("overflow-clip-my:2", ".overflow-clip-my\\:2{overflow-clip-margin-block:2px;}");
-  assertRule("overflow-clip-mbs:content-box", ".overflow-clip-mbs\\:content-box{overflow-clip-margin-block-start:content-box;}");
-  assertRule("overflow-clip-mie:[1rem]", ".overflow-clip-mie\\:\\[1rem\\]{overflow-clip-margin-inline-end:1rem;}");
+  assertRule("overflow-clip-mu:content-box", ".overflow-clip-mu\\:content-box{overflow-clip-margin-block-start:content-box;}");
+  assertRule("overflow-clip-me:[1rem]", ".overflow-clip-me\\:\\[1rem\\]{overflow-clip-margin-inline-end:1rem;}");
+  assertRule("overflow-clip-ms:5", ".overflow-clip-ms\\:5{overflow-clip-margin-inline-start:5px;}");
+  assertRule("overflow-clip-md:inherit", ".overflow-clip-md\\:inherit{overflow-clip-margin-block-end:inherit;}");
   assertRule("overflow-clip-mt:$m", ".overflow-clip-mt\\:\\$m{overflow-clip-margin-top:var(--m);}");
   assertRule("overflow-clip-ml:inherit", ".overflow-clip-ml\\:inherit{overflow-clip-margin-left:inherit;}");
+  assertRule("overflow-clip-mbs:content-box", "");
+  assertRule("overflow-clip-mie:[1rem]", "");
+  assertRule("overflow-clip-mis:5", "");
+  assertRule("overflow-clip-mbe:inherit", "");
 
   assertMerge(["overflow-clip-margin:4", "overflow-clip-mx:8"], "overflow-clip-margin:4 overflow-clip-mx:8");
   assertMerge(["overflow-clip-mx:8", "overflow-clip-margin:4"], "overflow-clip-margin:4");
   assertMerge(["overflow-clip-mx:4", "overflow-clip-ml:8"], "overflow-clip-mx:4 overflow-clip-ml:8");
-  assertMerge(["overflow-clip-ml:8", "overflow-clip-mx:4"], "overflow-clip-mx:4");
+  assertMerge(["overflow-clip-ml:8", "overflow-clip-mx:4"], "overflow-clip-ml:8 overflow-clip-mx:4");
 });
 
 describe("text-overflow", () => {

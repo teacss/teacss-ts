@@ -100,12 +100,12 @@ function borderTarget(className: string, suffix: string) {
   if (key === "r") return "the right edge";
   if (key === "b") return "the bottom edge";
   if (key === "l") return "the left edge";
-  if (key === "x") return "the left and right edges";
-  if (key === "y") return "the top and bottom edges";
-  if (key === "is") return "the inline-start edge";
-  if (key === "ie") return "the inline-end edge";
-  if (key === "bs") return "the block-start edge";
-  if (key === "be") return "the block-end edge";
+  if (key === "x") return "the inline axis edges";
+  if (key === "y") return "the block axis edges";
+  if (key === "s") return "the inline-start edge";
+  if (key === "e") return "the inline-end edge";
+  if (key === "u") return "the block-start edge";
+  if (key === "d") return "the block-end edge";
   return "the matching edge";
 }
 
@@ -195,10 +195,10 @@ function radiusTarget(className: string) {
   if (key === "tr") return "the top-right corner";
   if (key === "bl") return "the bottom-left corner";
   if (key === "br") return "the bottom-right corner";
-  if (key === "us") return "the start-start logical corner";
-  if (key === "ue") return "the start-end logical corner";
-  if (key === "ds") return "the end-start logical corner";
-  if (key === "de") return "the end-end logical corner";
+  if (key === "ss") return "the start-start logical corner";
+  if (key === "se") return "the start-end logical corner";
+  if (key === "es") return "the end-start logical corner";
+  if (key === "ee") return "the end-end logical corner";
   return `the ${key.replaceAll("-", " ")} logical corner`;
 }
 
@@ -543,7 +543,7 @@ const borderColorSupportedFormRows: GeneratedGuidanceRow[] = withAdditionalRows(
     borderColorInputRow("border-color", "border-color", "[#abc]/30", "color-mix(in oklab, #abc 30%, transparent)", "Applies TeaCSS opacity syntax to a bracketed arbitrary color."),
     borderColorInputRow("border-t-color", "border-top-color", "blue-800", "var(--color-blue-800)", "Colors only the top border edge."),
     borderColorInputRow("border-x-color", "border-inline-color", "pink-500", "var(--color-pink-500)", "Colors the inline axis border edges."),
-    borderColorInputRow("border-bs-color", "border-block-start-color", "$value", "var(--value)", "Reads a logical block-start border color from a value-side CSS variable."),
+    borderColorInputRow("border-u-color", "border-block-start-color", "$value", "var(--value)", "Reads a logical block-start border color from a value-side CSS variable."),
   ],
 );
 const borderColorGlobalKeywordRows: GeneratedGuidanceRow[] = globalKeywordValues.map((value) => borderColorInputRow("border-color", "border-color", value, value, cascadeGuidance("border-color", value)));
@@ -728,8 +728,8 @@ export function BorderDemo() {
         </div>
       </DemoSection>
 
-      <DemoSection label="border-is border-be border-color:jade-500" note="Logical edges follow the writing mode: inline-start and block-end here.">
-        <div className="border-is border-be border-color:jade-500" style={box}>
+      <DemoSection label="border-s border-d border-color:jade-500" note="Logical edges follow the writing mode: inline-start and block-end here.">
+        <div className="border-s border-d border-color:jade-500" style={box}>
           logical
         </div>
       </DemoSection>

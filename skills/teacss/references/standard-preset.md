@@ -32,10 +32,10 @@ context-dependent guessing.
 | flexbox/grids/gutters | `flex-direction:row`, `flex:1`, `gap:4`, `column-gap:2`, `row-gap:4`, `grid-columns:3`, `grid-area:[a]` |
 | alignments | `justify-content:center`, `align-items:center`, `place-self:end` |
 | fonts/typography/decorations/contents | `text:sm`, `font-weight:bold`, `text-color:red-800`, `underline`, `content:[attr(data-label)]` |
-| backgrounds/borders | `bg-color:red-500`, `bg-image:[url(/x.png)]`, `radius:2x`, `border-color:red-500` |
+| backgrounds/borders | `bg-color:red-500`, `bg-image:[url(/x.png)]`, `radius:2x`, `border-s-width:2`, `border-color:red-500` |
 | shadows/graphics/svgs/filters/transforms | `box-shadow:md`, `will-change:transform`, `fill-color:red-500`, `blur:sm`, `scale:110` |
 | transitions/motions/animations | `transition:colors`, `duration:200`, `view-transition-name:card`, `animation:spin` |
-| scrolling/scrollbars/tables/adjustments/navigations | `overscroll:auto`, `scrollbar-width:thin`, `border-collapse`, `cursor:pointer`, `sr-only` |
+| scrolling/scrollbars/tables/adjustments/navigations | `overscroll:auto`, `scroll-ms:4`, `scroll-ps:4`, `scrollbar-width:thin`, `border-collapse`, `cursor:pointer`, `sr-only` |
 
 ## Colors
 
@@ -85,6 +85,14 @@ Inside the inset spacing family, logical tokens use the same axis contract:
 `inset-x:`, `inset-y:`, `inset-s:`, `inset-e:`, `inset-u:`, and
 `inset-d:`. Physical pairs should be written explicitly, such as
 `left:4 right:4`.
+
+The same direction contract is used by helper-backed directional families such
+as border lines, overflow clip margin, scroll margin, and scroll padding:
+`border-s-width:`, `border-e-style:`, `border-u-color:`,
+`overflow-clip-ms:`, `overflow-clip-md:`, `scroll-ms:`, `scroll-me:`,
+`scroll-ps:`, and `scroll-pd:`. Older helper-level logical abbreviations such
+as `border-is:`, `overflow-clip-mie:`, `scroll-mis:`, and `scroll-pbe:` are not
+standard preset aliases.
 
 ## Bare Keywords
 

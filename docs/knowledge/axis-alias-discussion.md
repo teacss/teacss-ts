@@ -107,37 +107,39 @@ Inset 旧实现曾经同时包含 physical pair shorthand、physical edges、bar
 | `inset-y-start:` / `inset-y-end:` | 移除,用 `inset-u:` / `inset-d:` |
 | physical pair shorthand with `x/y` | 不保留为 canonical;显式使用 physical edges |
 
-## 工作方案: Border Line
+## 已确认方向: Border Line
+
+执行合同见 [`v00.07-global-direction-map-migration.md`](../specs/v00.07-global-direction-map-migration.md)。本节保留讨论摘要和设计理由。
 
 Border 的痛点来自 logical side 名称过长,但需要把边框线和圆角拆开处理:
 
 - `border-*` 只处理 border line / paint / width / style / color 等边框线词汇。
 - radius 统一归入 `radius-*`,不再保留 `border-` 开头或 `rounded-*` 的 radius canonical。
 
-Border line 可以采用 family-local axis-edge 模型:
+Border line 采用全局 direction map:
 
-| CSS 输出意图 | 候选 canonical | 当前实现 |
-| --- | --- | --- |
-| all sides | `border` / `border:` | `border` / `border:` |
-| inline pair | `border-x` / `border-x:` | `border-x` / `border-x:` |
-| block pair | `border-y` / `border-y:` | `border-y` / `border-y:` |
-| inline-start edge | `border-x-start` / `border-x-start:` | `border-is` / `border-is:` |
-| inline-end edge | `border-x-end` / `border-x-end:` | `border-ie` / `border-ie:` |
-| block-start edge | `border-y-start` / `border-y-start:` | `border-bs` / `border-bs:` |
-| block-end edge | `border-y-end` / `border-y-end:` | `border-be` / `border-be:` |
-| physical edges | `border-t` / `border-r` / `border-b` / `border-l` | 同左 |
+| CSS 输出意图 | Canonical |
+| --- | --- |
+| all sides | `border` / `border:` |
+| inline pair | `border-x` / `border-x:` |
+| block pair | `border-y` / `border-y:` |
+| inline-start edge | `border-s` / `border-s:` |
+| inline-end edge | `border-e` / `border-e:` |
+| block-start edge | `border-u` / `border-u:` |
+| block-end edge | `border-d` / `border-d:` |
+| physical edges | `border-t` / `border-r` / `border-b` / `border-l` |
 
-Width、style、color 采用 `border-<side>-<facet>:` 的顺序。`<side>` 可以是 `x`、`y`、`x-start`、`x-end`、`y-start`、`y-end`、`t`、`r`、`b`、`l`;`<facet>` 是 `width`、`style`、`color`。
+Width、style、color 采用 `border-<side>-<facet>:` 的顺序。`<side>` 可以是 `x`、`y`、`s`、`e`、`u`、`d`、`t`、`r`、`b`、`l`;`<facet>` 是 `width`、`style`、`color`。
 
 推荐:
 
 - `border-x-width:`
 - `border-y-color:`
-- `border-x-start-style:`
-- `border-y-end-width:`
+- `border-s-style:`
+- `border-d-width:`
 - `border-t-color:`
 
-不推荐 `border-width-x-start:` / `border-color-y-end:`。虽然这种写法能把 facet 提前,但它不贴近 CSS `border-inline-start-width` 的词序,也会和已有 `border-x-width:` 模型分裂。
+不推荐 `border-width-s:` / `border-color-d:`。虽然这种写法能把 facet 提前,但它不贴近 CSS `border-inline-start-width` 的词序,也会和已有 `border-x-width:` 模型分裂。
 
 ## 已确认方向: Radius
 

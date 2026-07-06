@@ -1,6 +1,6 @@
 import type { ConflictAtoms, ConflictMeta } from "@teacss/core";
 import * as constants from "./constants";
-import { type PhysicalDirectionKey, type PhysicalSide, physicalDirectionKeys, physicalDirectionMap, physicalInsetEdgeMap, radiusConflictKeys, radiusCornersForConflict } from "./helpers/mappings";
+import { type DirectionConflictSide, type DirectionKey, directionConflictMap, directionKeys, physicalInsetEdgeMap, radiusConflictKeys, radiusCornersForConflict } from "./helpers/mappings";
 
 type Overlaps = Record<string, string[]>;
 
@@ -18,13 +18,13 @@ function aliases(atom: string, prefixes: readonly string[]): Overlaps {
   return Object.fromEntries(prefixes.map((prefix) => [prefix, [atom]]));
 }
 
-function sideAtoms(family: string, sides: readonly PhysicalSide[]): string[] {
+function sideAtoms(family: string, sides: readonly DirectionConflictSide[]): string[] {
   return sides.map((side) => `${family}-${side}`);
 }
 
 function box(prefix: string, family: string): Overlaps {
   const out: Overlaps = {};
-  for (const key of physicalDirectionKeys) out[`${prefix}${key}`] = sideAtoms(family, physicalDirectionMap[key]);
+  for (const key of directionKeys) out[`${prefix}${key}`] = sideAtoms(family, directionConflictMap[key]);
   return out;
 }
 
@@ -33,7 +33,7 @@ function logicalSpacingAtoms(family: string): string[] {
 }
 
 function spacingAtoms(family: string): string[] {
-  return unique([...sideAtoms(family, physicalDirectionMap[""]), ...logicalSpacingAtoms(family)]);
+  return unique([...sideAtoms(family, directionConflictMap[""]), ...logicalSpacingAtoms(family)]);
 }
 
 function spacingBox(prefix: string, family: string): Overlaps {
@@ -45,16 +45,16 @@ function spacingBox(prefix: string, family: string): Overlaps {
     [`${prefix}-e`]: [`${family}-inline-end`],
     [`${prefix}-u`]: [`${family}-block-start`],
     [`${prefix}-d`]: [`${family}-block-end`],
-    [`${prefix}-t`]: sideAtoms(family, physicalDirectionMap.t),
-    [`${prefix}-r`]: sideAtoms(family, physicalDirectionMap.r),
-    [`${prefix}-b`]: sideAtoms(family, physicalDirectionMap.b),
-    [`${prefix}-l`]: sideAtoms(family, physicalDirectionMap.l),
+    [`${prefix}-t`]: sideAtoms(family, directionConflictMap.t),
+    [`${prefix}-r`]: sideAtoms(family, directionConflictMap.r),
+    [`${prefix}-b`]: sideAtoms(family, directionConflictMap.b),
+    [`${prefix}-l`]: sideAtoms(family, directionConflictMap.l),
   };
 }
 
 function directional(prefixFor: (direction: string) => string, family: string): Overlaps {
   const out: Overlaps = {};
-  for (const key of physicalDirectionKeys) out[prefixFor(key)] = sideAtoms(family, physicalDirectionMap[key]);
+  for (const key of directionKeys) out[prefixFor(key)] = sideAtoms(family, directionConflictMap[key]);
   return out;
 }
 
@@ -64,15 +64,15 @@ function borderLonghand(kind: "width" | "style" | "color"): Overlaps {
 
 function borderShorthand(): Overlaps {
   const out: Overlaps = {};
-  for (const key of physicalDirectionKeys) {
-    const sides = physicalDirectionMap[key];
+  for (const key of directionKeys) {
+    const sides = directionConflictMap[key];
     out[`border${key ? `-${key}` : ""}`] = unique([...sideAtoms("border-width", sides), ...sideAtoms("border-style", sides), ...sideAtoms("border-color", sides)]);
   }
   return out;
 }
 
-function borderWidthKeywordAtoms(direction: PhysicalDirectionKey): string[] {
-  return sideAtoms("border-width", physicalDirectionMap[direction]);
+function borderWidthKeywordAtoms(direction: DirectionKey): string[] {
+  return sideAtoms("border-width", directionConflictMap[direction]);
 }
 
 function radiusAtoms(key: string): string[] {
@@ -144,7 +144,7 @@ const columnAtoms = ["column-width", "column-count"];
 const overflowAtoms = ["overflow-x", "overflow-y", "overflow-block", "overflow-inline"];
 const textWrapAtoms = ["text-wrap-mode", "text-wrap-style"];
 const whiteSpaceAtoms = ["white-space-collapse", "text-wrap-mode", "white-space-trim"];
-const screenReaderAtoms = unique(["position", "width", "height", ...spacingAtoms("padding"), ...spacingAtoms("margin"), ...overflowAtoms, "clip", ...whiteSpaceAtoms, ...sideAtoms("border-width", physicalDirectionMap[""])]);
+const screenReaderAtoms = unique(["position", "width", "height", ...spacingAtoms("padding"), ...spacingAtoms("margin"), ...overflowAtoms, "clip", ...whiteSpaceAtoms, ...sideAtoms("border-width", directionConflictMap[""])]);
 const transitionAtoms = ["transition-property", "transition-timing-function", "transition-duration"];
 const animationAtoms = ["animation-name", "animation-duration", "animation-timing-function", "animation-delay", "animation-iteration-count", "animation-direction", "animation-fill-mode", "animation-play-state"];
 const textSpacingAtoms = ["text-spacing-trim", "text-autospace"];
@@ -550,7 +550,7 @@ keyword("flex-wrap-reverse", "flex-wrap");
 keyword("border-collapse", "border-collapse");
 keyword("border-separate", "border-collapse");
 
-for (const key of physicalDirectionKeys) {
+for (const key of directionKeys) {
   keyword(`border${key ? `-${key}` : ""}`, borderWidthKeywordAtoms(key));
 }
 keyword("outline", "outline-width");

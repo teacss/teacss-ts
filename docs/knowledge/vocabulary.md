@@ -1491,7 +1491,11 @@ Group order:
 | `overflow-clip-margin:content-box` | `overflow-clip-margin:content-box;` |
 | `overflow-clip-margin:[1rem]` | `overflow-clip-margin:1rem;` |
 | `overflow-clip-margin:[content-box_2px]` | `overflow-clip-margin:content-box 2px;` |
-| … | Storybook 展示剩余 60 条生成示例 |
+| `overflow-clip-ms:0` | `overflow-clip-margin-inline-start:0px;` |
+| `overflow-clip-me:2` | `overflow-clip-margin-inline-end:2px;` |
+| `overflow-clip-mu:4` | `overflow-clip-margin-block-start:4px;` |
+| `overflow-clip-md:content-box` | `overflow-clip-margin-block-end:content-box;` |
+| … | Storybook 展示剩余 56 条生成示例 |
 
 ### text-overflow
 
@@ -1586,7 +1590,11 @@ Group order:
 | `scroll-m:4x` | `scroll-margin:var(--spacing-4x);` |
 | `scroll-m:5x` | `scroll-margin:var(--spacing-5x);` |
 | `scroll-m:6x` | `scroll-margin:var(--spacing-6x);` |
-| … | Storybook 展示剩余 93 条生成示例 |
+| `scroll-ms:1x` | `scroll-margin-inline-start:var(--spacing-1x);` |
+| `scroll-me:1x` | `scroll-margin-inline-end:var(--spacing-1x);` |
+| `scroll-mu:1x` | `scroll-margin-block-start:var(--spacing-1x);` |
+| `scroll-md:1x` | `scroll-margin-block-end:var(--spacing-1x);` |
+| … | Storybook 展示剩余 89 条生成示例 |
 
 ### scroll-padding
 
@@ -1598,7 +1606,11 @@ Group order:
 | `scroll-p:4x` | `scroll-padding:var(--spacing-4x);` |
 | `scroll-p:5x` | `scroll-padding:var(--spacing-5x);` |
 | `scroll-p:6x` | `scroll-padding:var(--spacing-6x);` |
-| … | Storybook 展示剩余 93 条生成示例 |
+| `scroll-ps:1x` | `scroll-padding-inline-start:var(--spacing-1x);` |
+| `scroll-pe:1x` | `scroll-padding-inline-end:var(--spacing-1x);` |
+| `scroll-pu:1x` | `scroll-padding-block-start:var(--spacing-1x);` |
+| `scroll-pd:1x` | `scroll-padding-block-end:var(--spacing-1x);` |
+| … | Storybook 展示剩余 89 条生成示例 |
 
 ### scroll-snap-type
 
@@ -3702,7 +3714,11 @@ Group order:
 | `border-t` | `border-top-width:1px;border-top-style:var(--T-border-style, solid);` |
 | `border-r` | `border-right-width:1px;border-right-style:var(--T-border-style, solid);` |
 | `border-b` | `border-bottom-width:1px;border-bottom-style:var(--T-border-style, solid);` |
-| … | Storybook 展示剩余 5 条生成示例 |
+| `border-l` | `border-left-width:1px;border-left-style:var(--T-border-style, solid);` |
+| `border-s` | `border-inline-start-width:1px;border-inline-start-style:var(--T-border-style, solid);` |
+| `border-e` | `border-inline-end-width:1px;border-inline-end-style:var(--T-border-style, solid);` |
+| `border-u` | `border-block-start-width:1px;border-block-start-style:var(--T-border-style, solid);` |
+| `border-d` | `border-block-end-width:1px;border-block-end-style:var(--T-border-style, solid);` |
 
 ### border-width
 
@@ -3714,7 +3730,11 @@ Group order:
 | `border-width:2` | `border-width:2px;border-style:var(--T-border-style, solid);` |
 | `border-width:3` | `border-width:3px;border-style:var(--T-border-style, solid);` |
 | `border-width:4` | `border-width:4px;border-style:var(--T-border-style, solid);` |
-| … | Storybook 展示剩余 115 条生成示例 |
+| `border-s-width:1` | `border-inline-start-width:1px;border-inline-start-style:var(--T-border-style, solid);` |
+| `border-e-width:2` | `border-inline-end-width:2px;border-inline-end-style:var(--T-border-style, solid);` |
+| `border-u-width:3` | `border-block-start-width:3px;border-block-start-style:var(--T-border-style, solid);` |
+| `border-d-width:4` | `border-block-end-width:4px;border-block-end-style:var(--T-border-style, solid);` |
+| … | Storybook 展示剩余 111 条生成示例 |
 
 ### border-style
 
@@ -3726,7 +3746,11 @@ Group order:
 | `border-style:double` | `--T-border-style:double;border-style:double;` |
 | `border-style:groove` | `--T-border-style:groove;border-style:groove;` |
 | `border-style:ridge` | `--T-border-style:ridge;border-style:ridge;` |
-| … | Storybook 展示剩余 159 条生成示例 |
+| `border-s-style:solid` | `--T-border-style:solid;border-inline-start-style:solid;` |
+| `border-e-style:dashed` | `--T-border-style:dashed;border-inline-end-style:dashed;` |
+| `border-u-style:dotted` | `--T-border-style:dotted;border-block-start-style:dotted;` |
+| `border-d-style:double` | `--T-border-style:double;border-block-end-style:double;` |
+| … | Storybook 展示剩余 155 条生成示例 |
 
 ### border-color
 
@@ -3738,7 +3762,11 @@ Group order:
 | `border-color:gray-300` | `border-color:var(--color-gray-300);` |
 | `border-color:gray-400` | `border-color:var(--color-gray-400);` |
 | `border-color:gray-500` | `border-color:var(--color-gray-500);` |
-| … | Storybook 展示剩余 4130 条生成示例 |
+| `border-s-color:gray-100` | `border-inline-start-color:var(--color-gray-100);` |
+| `border-e-color:gray-150` | `border-inline-end-color:var(--color-gray-150);` |
+| `border-u-color:gray-200` | `border-block-start-color:var(--color-gray-200);` |
+| `border-d-color:gray-300` | `border-block-end-color:var(--color-gray-300);` |
+| … | Storybook 展示剩余 4126 条生成示例 |
 
 ### border-shape
 
