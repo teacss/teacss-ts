@@ -1,6 +1,6 @@
 import type { ConflictAtoms, ConflictMeta } from "@teacss/core";
 import * as constants from "./constants";
-import { type DirectionConflictSide, type DirectionKey, directionConflictMap, directionKeys, physicalInsetEdgeMap, radiusConflictKeys, radiusCornersForConflict } from "./helpers/mappings";
+import { type DirectionConflictSide, directionConflictMap, directionKeys, physicalInsetEdgeMap, radiusConflictKeys, radiusCornersForConflict } from "./helpers/mappings";
 
 type Overlaps = Record<string, string[]>;
 
@@ -69,10 +69,6 @@ function borderShorthand(): Overlaps {
     out[`border${key ? `-${key}` : ""}`] = unique([...sideAtoms("border-width", sides), ...sideAtoms("border-style", sides), ...sideAtoms("border-color", sides)]);
   }
   return out;
-}
-
-function borderWidthKeywordAtoms(direction: DirectionKey): string[] {
-  return sideAtoms("border-width", directionConflictMap[direction]);
 }
 
 function radiusAtoms(key: string): string[] {
@@ -550,9 +546,6 @@ keyword("flex-wrap-reverse", "flex-wrap");
 keyword("border-collapse", "border-collapse");
 keyword("border-separate", "border-collapse");
 
-for (const key of directionKeys) {
-  keyword(`border${key ? `-${key}` : ""}`, borderWidthKeywordAtoms(key));
-}
 keyword("divide-x", "divide-x-width");
 keyword("divide-y", "divide-y-width");
 

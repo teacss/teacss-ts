@@ -122,7 +122,7 @@ function borderWidthGuidance(value: string, className: string) {
   if (!className.includes(":")) return `Bare shorthand: turns on a 1px solid border on ${target}.`;
   if (value === "0") return `Removes the visible border width from ${target}.`;
   const width = value === "px" ? "1px" : `${value}px`;
-  return `Sets ${target} border width to ${width} and initializes border-style to solid unless another style token overrides it.`;
+  return `Sets ${target} border width to ${width}; pair it with border or border-style so the line is visible.`;
 }
 
 function outlineWidthGuidance(value: string, className: string) {
@@ -166,7 +166,7 @@ const radiusCssProperties: Record<string, string> = {
 };
 const radiusPrefixes = Object.keys(radiusCssProperties);
 const radiusGuidanceRows = rowsForGeneratedGuidance(bordersTable, "border-radius", (value, className) => borderGuidance("border-radius", value, className));
-const borderRadiusExampleBaseClassName = "border-width:2 border-color:teal-500";
+const borderRadiusExampleBaseClassName = "border-width:2 border-style:solid border-color:teal-500";
 const borderRadiusExamplesNote = "Each example focuses on one radius authoring form: all corners, physical side shorthands, logical side shorthands, physical corners, logical corners, and supported value forms.";
 const borderRadiusReferenceNote = "Complete list of theme radius tokens, supported TeaCSS forms, directional radius prefixes, emitted corner properties, and global keywords. Open when you need the full generated surface.";
 const borderRadiusSourceHint = "radius:[10px_20px]";
@@ -582,13 +582,13 @@ function BorderColorTokenReference() {
 }
 
 const borderColorSamples = [
-  { className: "border-color:teal-500", sampleClassName: "border-width:2 border-color:teal-500", children: "teal" },
-  { className: "border-color:blue-500", sampleClassName: "border-width:2 border-color:blue-500", children: "blue" },
-  { className: "border-t-color:pink-500", sampleClassName: "border-width:2 border-color:teal-500 border-t-color:pink-500", children: "pink top" },
-  { className: "border-color:red-800/50", sampleClassName: "border-width:3 border-color:red-800/50", children: "50% alpha" },
-  { className: "border-color:$line|#0f766e", sampleClassName: "border-width:2 border-color:$line|#0f766e", children: "var fallback" },
-  { className: "border-color:red", sampleClassName: "border-width:2 border-color:red", children: "named" },
-  { className: "border-color:[#abc]", sampleClassName: "border-width:2 border-color:[#abc]", children: "arbitrary" },
+  { className: "border-color:teal-500", sampleClassName: "border-width:2 border-style:solid border-color:teal-500", children: "teal" },
+  { className: "border-color:blue-500", sampleClassName: "border-width:2 border-style:solid border-color:blue-500", children: "blue" },
+  { className: "border-t-color:pink-500", sampleClassName: "border-width:2 border-style:solid border-color:teal-500 border-t-color:pink-500", children: "pink top" },
+  { className: "border-color:red-800/50", sampleClassName: "border-width:3 border-style:solid border-color:red-800/50", children: "50% alpha" },
+  { className: "border-color:$line|#0f766e", sampleClassName: "border-width:2 border-style:solid border-color:$line|#0f766e", children: "var fallback" },
+  { className: "border-color:red", sampleClassName: "border-width:2 border-style:solid border-color:red", children: "named" },
+  { className: "border-color:[#abc]", sampleClassName: "border-width:2 border-style:solid border-color:[#abc]", children: "arbitrary" },
 ] as const;
 
 const borderColorExampleGroups: readonly CoreExampleGroup<BorderSample>[] = [
@@ -742,31 +742,31 @@ export function BorderWidthDemo() {
   return (
     <BorderCanvas
       title="border-width"
-      intro="Uniform, per-edge, and per-axis border width (paired with a color so it is visible)."
+      intro="Uniform, per-edge, and per-axis border width, paired with style and color so the line is visible."
       property="border-width"
       label="border-width:"
-      note="Width tokens also initialize border-style to solid, so a new border becomes visible without a separate style token. Physical and logical edge prefixes target one side or axis."
+      note="Width tokens only set border width. Add border or border-style when the example needs a visible line. Physical and logical edge prefixes target one side or axis."
     >
-      <DemoSection label="border-width:1 border-color:teal-500" note="A thin hairline border on all edges.">
-        <div className="border-width:1 border-color:teal-500" style={box}>
+      <DemoSection label="border-width:1 border-style:solid border-color:teal-500" note="A thin hairline border on all edges.">
+        <div className="border-width:1 border-style:solid border-color:teal-500" style={box}>
           width 1
         </div>
       </DemoSection>
 
-      <DemoSection label="border-width:4 border-color:teal-500" note="A thicker uniform border from the scale.">
-        <div className="border-width:4 border-color:teal-500" style={box}>
+      <DemoSection label="border-width:4 border-style:solid border-color:teal-500" note="A thicker uniform border from the scale.">
+        <div className="border-width:4 border-style:solid border-color:teal-500" style={box}>
           width 4
         </div>
       </DemoSection>
 
-      <DemoSection label="border-t-width:3 border-t-color:blue-500" note="A single edge — only the top is drawn.">
-        <div className="border-t-width:3 border-t-color:blue-500" style={box}>
+      <DemoSection label="border-t-width:3 border-t-style:solid border-t-color:blue-500" note="A single edge — only the top is drawn.">
+        <div className="border-t-width:3 border-t-style:solid border-t-color:blue-500" style={box}>
           top only
         </div>
       </DemoSection>
 
-      <DemoSection label="border-x-width:3 border-color:pink-500" note="An axis pair — left and right edges together.">
-        <div className="border-x-width:3 border-color:pink-500" style={box}>
+      <DemoSection label="border-x-width:3 border-x-style:solid border-color:pink-500" note="An axis pair — left and right edges together.">
+        <div className="border-x-width:3 border-x-style:solid border-color:pink-500" style={box}>
           left + right
         </div>
       </DemoSection>
@@ -815,19 +815,19 @@ export function CornerShapeDemo() {
       note="corner-shape needs a nonzero radius to be visible. Use corner-shape: for every corner, side shorthands for two corners, and corner-*-*-shape for one physical or logical corner."
     >
       <DemoSection label="radius:4x corner-shape:bevel" note="A bevel cuts the radius area with a straight diagonal line.">
-        <div className="radius:4x corner-shape:bevel border-width:4 border-color:teal-500" style={sample}>
+        <div className="radius:4x corner-shape:bevel border-width:4 border-style:solid border-color:teal-500" style={sample}>
           bevel
         </div>
       </DemoSection>
 
       <DemoSection label="radius:4x corner-top-shape:[scoop_notch]" note="Side shape shorthands can give the two corners on that side different curves.">
-        <div className="radius:4x corner-top-shape:[scoop_notch] border-width:4 border-color:teal-500" style={sample}>
+        <div className="radius:4x corner-top-shape:[scoop_notch] border-width:4 border-style:solid border-color:teal-500" style={sample}>
           scoop + notch
         </div>
       </DemoSection>
 
       <DemoSection label="radius:4x corner-top-left-shape:superellipse(2)" note="superellipse() exposes the W3C curve parameter directly.">
-        <div className="radius:4x corner-top-left-shape:superellipse(2) border-width:4 border-color:teal-500" style={sample}>
+        <div className="radius:4x corner-top-left-shape:superellipse(2) border-width:4 border-style:solid border-color:teal-500" style={sample}>
           superellipse
         </div>
       </DemoSection>
@@ -847,19 +847,19 @@ export function CornerDemo() {
     >
       <BrowserGatedCssNote property="corner" value="14px bevel" effect="a guaranteed live corner shorthand rendering" />
       <DemoSection label="corner:[14px_bevel]" note="All corners get a 14px radius and a bevel shape in one shorthand.">
-        <div className="corner:[14px_bevel] border-width:4 border-color:teal-500" style={sample}>
+        <div className="corner:[14px_bevel] border-width:4 border-style:solid border-color:teal-500" style={sample}>
           radius + bevel
         </div>
       </DemoSection>
 
       <DemoSection label="corner-top:[10px_26px_scoop_notch]" note="The top side gets two radius values and two shape values.">
-        <div className="corner-top:[10px_26px_scoop_notch] border-width:4 border-color:teal-500" style={sample}>
+        <div className="corner-top:[10px_26px_scoop_notch] border-width:4 border-style:solid border-color:teal-500" style={sample}>
           top shorthand
         </div>
       </DemoSection>
 
       <DemoSection label="corner-se:[18px_superellipse(2)]" note="Logical corner shorthands use the ss/se/es/ee corner code pair and follow writing mode instead of physical top/left names.">
-        <div className="corner-se:[18px_superellipse(2)] border-width:4 border-color:teal-500" style={sample}>
+        <div className="corner-se:[18px_superellipse(2)] border-width:4 border-style:solid border-color:teal-500" style={sample}>
           logical corner
         </div>
       </DemoSection>
@@ -872,20 +872,20 @@ export function BorderShapeDemo() {
   return (
     <BorderCanvas title="border-shape" intro="Draws the border along one or two CSS basic-shape paths." property="border-shape" label="border-shape:" note="border-shape changes the whole border path. When it is not none, CSS Borders 4 says border-radius and corner-shape are ignored for painting that border.">
       <DemoSection label="border-shape:[circle(50%)]" note="One basic shape paints the border as a stroked path.">
-        <div className="border-shape:[circle(50%)] border-width:4 border-color:teal-500" style={sample}>
+        <div className="border-shape:[circle(50%)] border-width:4 border-style:solid border-color:teal-500" style={sample}>
           circle
         </div>
       </DemoSection>
 
       <DemoSection label="border-shape:[inset(10%)]" note="Inset shapes keep the path inside the border box.">
-        <div className="border-shape:[inset(10%)] border-width:4 border-color:teal-500" style={sample}>
+        <div className="border-shape:[inset(10%)] border-width:4 border-style:solid border-color:teal-500" style={sample}>
           inset
         </div>
       </DemoSection>
 
       <DemoSection label="border-shape:[circle(50%)_padding-box,_inset(10%)_content-box]" note="Two shapes paint the area between an outer path and an inner path.">
         <BrowserGatedCssNote property="border-shape" value="circle(50%) padding-box, inset(10%) content-box" effect="a guaranteed live two-path border-shape rendering" />
-        <div className="border-shape:[circle(50%)_padding-box,_inset(10%)_content-box] border-width:4 border-color:teal-500" style={sample}>
+        <div className="border-shape:[circle(50%)_padding-box,_inset(10%)_content-box] border-width:4 border-style:solid border-color:teal-500" style={sample}>
           two paths
         </div>
       </DemoSection>

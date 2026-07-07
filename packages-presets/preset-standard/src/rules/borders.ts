@@ -1,4 +1,4 @@
-import type { CSSEntries, CSSObject, CSSValueInput, Rule, RuleContext } from "@teacss/core";
+import { type CSSObject, type CSSValueInput, LAYER_PRIMITIVES, type Rule, type RuleContext } from "@teacss/core";
 import * as constants from "../constants";
 import {
   applyColor,
@@ -19,13 +19,6 @@ import {
   resolveThemeVariable,
 } from "../helpers";
 import type { Theme } from "../types";
-
-// border default-style mechanism (mirrors outline): width-side utilities emit
-// `border-style: var(--T-border-style, solid)` so "width only" is visible; `border-style:` sets the
-// shared --T-border-style var (and the concrete style). A single per-element var — so `border-style:`
-// is the default for every width-only side (spec v00.01 §一).
-const BORDER_STYLE_VAR = "var(--T-border-style, solid)";
-const BORDER_STYLE_PROP = defineProperty("--T-border-style");
 
 const BORDER_DIRS = ["x", "y", "s", "e", "u", "d", "t", "r", "b", "l"] as const satisfies readonly Exclude<DirectionKey, "">[];
 const BORDER_STATIC_DIRS = ["", ...BORDER_DIRS] as const satisfies readonly DirectionKey[];
@@ -69,21 +62,28 @@ type RadiusCornerSuffix = keyof typeof radiusCornerPropertyMap;
 const radiusSuffixPattern = "(?:t|r|b|l|tl|tr|br|bl|s|e|u|d|ss|se|es|ee)";
 const superellipsePattern = /^superellipse\((?:-?(?:\d+(?:\.\d+)?|\.\d+)|-?infinity)\)$/;
 
-// Width side: width + the default-style var on each segment of `dir` (so width-only is visible).
-function borderWidthStyleVar(dir: DirectionKey, value: string | number): CSSEntries {
-  return directionMap[dir].flatMap((i) => [
-    [`border${i}-width`, value],
-    [`border${i}-style`, BORDER_STYLE_VAR],
-  ]);
+function borderShorthandDeclaration(dir: DirectionKey, value: string): Record<string, string> {
+  return { [`border${directionMap[dir][0]}`]: value };
 }
 
-// Style side: set the shared --T-border-style var + the concrete style on each segment of `dir`.
-function borderStyleVarSet(dir: DirectionKey, value: string): CSSEntries {
-  return [["--T-border-style", value], ...directionMap[dir].map((i) => [`border${i}-style`, value] as [string, string])];
+function borderProperty(dir: DirectionKey, property: "width" | "style"): string {
+  return `border${directionMap[dir][0]}-${property}`;
 }
 
-function borderStyleOutput(entries: CSSEntries): (CSSValueInput | string)[] {
-  return [Object.fromEntries(entries) as CSSObject, BORDER_STYLE_PROP];
+function borderPropertyDeclaration(dir: DirectionKey, property: "width" | "style", value: string | number): Record<string, string | number> {
+  return { [borderProperty(dir, property)]: value };
+}
+
+function borderWidthValue(value: string): string {
+  return value === "px" ? "1px" : `${value}px`;
+}
+
+function borderWidthStaticRules(): Rule<Theme>[] {
+  return BORDER_STATIC_DIRS.flatMap((dir) => makeStaticRules(`border${dir ? `-${dir}` : ""}-width`, constants.borderWidthValues, { property: borderProperty(dir, "width"), valueMap: borderWidthValue }) as Rule<Theme>[]);
+}
+
+function borderStyleStaticRules(): Rule<Theme>[] {
+  return BORDER_STATIC_DIRS.flatMap((dir) => makeStaticRules(`border${dir ? `-${dir}` : ""}-style`, constants.borderStyleValues, { property: borderProperty(dir, "style") }) as Rule<Theme>[]);
 }
 
 function radiusValue(value: string, theme: Theme): string | number | undefined {
@@ -222,10 +222,9 @@ function borderGradientColor([, pos, raw]: string[], { theme }: RuleContext<Them
 const borderGradientMatcher = new RegExp(`^border-(linear|radial|conic):(${gradientAnglePattern}|\\[.+?\\]|[a-z][a-z0-9-]*)(?:\\/(.+))?$`);
 
 export const borders: Rule<Theme>[] = [
-  // ── border width / style / color (1:1 prefixes + `--T-border-style` default-style mechanism; no value overload, v00.01) ──
-  // bare `border` → 1px all sides; `border-t`/`border-x` etc → directional 1px. Each emits width + the
-  // default-style var so it's visible without a separate style utility. (No `b` abbrev.)
-  ...BORDER_STATIC_DIRS.map((d) => [`border${d ? `-${d}` : ""}`, borderStyleOutput(borderWidthStyleVar(d, "1px"))] as Rule<Theme>),
+  ...BORDER_STATIC_DIRS.map((d) => [`border${d ? `-${d}` : ""}`, borderShorthandDeclaration(d, "1px solid var(--color-border, #D9D9D9)"), { layer: LAYER_PRIMITIVES }] as Rule<Theme>),
+  ...borderWidthStaticRules(),
+  ...borderStyleStaticRules(),
   // `border-repeat:` (v00.03) — short prefix aligning with bg-repeat/mask-repeat; property stays border-image-repeat.
   ...makeStaticRules("border-repeat", constants.borderImageRepeatValues, { property: "border-image-repeat" }),
 
@@ -236,24 +235,23 @@ export const borders: Rule<Theme>[] = [
   //   radial: border-radial:circle · border-radial:closest-side · border-radial-at:center
   //   conic:  border-conic:90 · border-conic-at:center      interpolation: border-linear:oklch
   ...(["linear", "radial", "conic"] as const).map((type) => [`border-${type}`, borderGradientImage(type)] as Rule<Theme>),
-  // `border-width:`/`border-t-width:` etc — spacing / px / arbitrary / $var / global; also emit the default-style var.
+  // `border-width:`/`border-t-width:` etc — spacing / px / arbitrary / $var / global.
   [
     new RegExp(`^border(?:-(${dirPattern}))?-width:(.+)$`),
     (([, d = "", s]: string[], { theme }: RuleContext<Theme>) => {
       if (!isDirectionKey(d)) return;
       const width = resolveThemeVariable(theme, "spacing", s) ?? h.bracket.cssvar.global.px(s);
-      return width == null ? undefined : borderStyleOutput(borderWidthStyleVar(d, width));
+      return width == null ? undefined : borderPropertyDeclaration(d, "width", width);
     }) as never,
     { autocomplete: ["border-width:<num>", "border-(x|y|s|e|u|d|t|r|b|l)-width:<num>"] },
   ],
-  // `border-style:`/`border-t-style:` etc — enum keyword / arbitrary / $var / global → set the shared
-  // --T-border-style var AND the concrete style. The var is the default for every width-only side.
+  // `border-style:`/`border-t-style:` etc — enum keyword / arbitrary / $var / global.
   [
     new RegExp(`^border(?:-(${dirPattern}))?-style:(.+)$`),
     (([, d = "", s]: string[]) => {
       if (!isDirectionKey(d)) return;
       const val = (constants.borderStyleValues as readonly string[]).includes(s) ? s : h.bracket.cssvar.global(s);
-      return val == null ? undefined : borderStyleOutput(borderStyleVarSet(d, val));
+      return val == null ? undefined : borderPropertyDeclaration(d, "style", val);
     }) as never,
     { autocomplete: ["border-style:(solid|dashed|dotted|double)", "border-(x|y|s|e|u|d|t|r|b|l)-style:(solid|dashed|dotted|double)"] },
   ],

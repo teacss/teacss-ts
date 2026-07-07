@@ -3708,48 +3708,48 @@ Group order:
 
 | 名称 | 结果 |
 |---|---|
-| `border` | `border-width:1px;border-style:var(--T-border-style, solid);` |
-| `border-x` | `border-inline-width:1px;border-inline-style:var(--T-border-style, solid);` |
-| `border-y` | `border-block-width:1px;border-block-style:var(--T-border-style, solid);` |
-| `border-t` | `border-top-width:1px;border-top-style:var(--T-border-style, solid);` |
-| `border-r` | `border-right-width:1px;border-right-style:var(--T-border-style, solid);` |
-| `border-b` | `border-bottom-width:1px;border-bottom-style:var(--T-border-style, solid);` |
-| `border-l` | `border-left-width:1px;border-left-style:var(--T-border-style, solid);` |
-| `border-s` | `border-inline-start-width:1px;border-inline-start-style:var(--T-border-style, solid);` |
-| `border-e` | `border-inline-end-width:1px;border-inline-end-style:var(--T-border-style, solid);` |
-| `border-u` | `border-block-start-width:1px;border-block-start-style:var(--T-border-style, solid);` |
-| `border-d` | `border-block-end-width:1px;border-block-end-style:var(--T-border-style, solid);` |
+| `border` | `border:1px solid var(--color-border, #D9D9D9);` |
+| `border-x` | `border-inline:1px solid var(--color-border, #D9D9D9);` |
+| `border-y` | `border-block:1px solid var(--color-border, #D9D9D9);` |
+| `border-t` | `border-top:1px solid var(--color-border, #D9D9D9);` |
+| `border-r` | `border-right:1px solid var(--color-border, #D9D9D9);` |
+| `border-b` | `border-bottom:1px solid var(--color-border, #D9D9D9);` |
+| `border-l` | `border-left:1px solid var(--color-border, #D9D9D9);` |
+| `border-s` | `border-inline-start:1px solid var(--color-border, #D9D9D9);` |
+| `border-e` | `border-inline-end:1px solid var(--color-border, #D9D9D9);` |
+| `border-u` | `border-block-start:1px solid var(--color-border, #D9D9D9);` |
+| `border-d` | `border-block-end:1px solid var(--color-border, #D9D9D9);` |
 
 ### border-width
 
 | 名称 | 结果 |
 |---|---|
-| `border-width:px` | `border-width:1px;border-style:var(--T-border-style, solid);` |
-| `border-width:0` | `border-width:0px;border-style:var(--T-border-style, solid);` |
-| `border-width:1` | `border-width:1px;border-style:var(--T-border-style, solid);` |
-| `border-width:2` | `border-width:2px;border-style:var(--T-border-style, solid);` |
-| `border-width:3` | `border-width:3px;border-style:var(--T-border-style, solid);` |
-| `border-width:4` | `border-width:4px;border-style:var(--T-border-style, solid);` |
-| `border-s-width:1` | `border-inline-start-width:1px;border-inline-start-style:var(--T-border-style, solid);` |
-| `border-e-width:2` | `border-inline-end-width:2px;border-inline-end-style:var(--T-border-style, solid);` |
-| `border-u-width:3` | `border-block-start-width:3px;border-block-start-style:var(--T-border-style, solid);` |
-| `border-d-width:4` | `border-block-end-width:4px;border-block-end-style:var(--T-border-style, solid);` |
+| `border-width:px` | `border-width:1px;` |
+| `border-width:0` | `border-width:0px;` |
+| `border-width:1` | `border-width:1px;` |
+| `border-width:2` | `border-width:2px;` |
+| `border-width:3` | `border-width:3px;` |
+| `border-width:4` | `border-width:4px;` |
+| `border-s-width:1` | `border-inline-start-width:1px;` |
+| `border-e-width:2` | `border-inline-end-width:2px;` |
+| `border-u-width:3` | `border-block-start-width:3px;` |
+| `border-d-width:4` | `border-block-end-width:4px;` |
 | … | Storybook 展示剩余 111 条生成示例 |
 
 ### border-style
 
 | 名称 | 结果 |
 |---|---|
-| `border-style:solid` | `--T-border-style:solid;border-style:solid;` |
-| `border-style:dashed` | `--T-border-style:dashed;border-style:dashed;` |
-| `border-style:dotted` | `--T-border-style:dotted;border-style:dotted;` |
-| `border-style:double` | `--T-border-style:double;border-style:double;` |
-| `border-style:groove` | `--T-border-style:groove;border-style:groove;` |
-| `border-style:ridge` | `--T-border-style:ridge;border-style:ridge;` |
-| `border-s-style:solid` | `--T-border-style:solid;border-inline-start-style:solid;` |
-| `border-e-style:dashed` | `--T-border-style:dashed;border-inline-end-style:dashed;` |
-| `border-u-style:dotted` | `--T-border-style:dotted;border-block-start-style:dotted;` |
-| `border-d-style:double` | `--T-border-style:double;border-block-end-style:double;` |
+| `border-style:solid` | `border-style:solid;` |
+| `border-style:dashed` | `border-style:dashed;` |
+| `border-style:dotted` | `border-style:dotted;` |
+| `border-style:double` | `border-style:double;` |
+| `border-style:groove` | `border-style:groove;` |
+| `border-style:ridge` | `border-style:ridge;` |
+| `border-s-style:solid` | `border-inline-start-style:solid;` |
+| `border-e-style:dashed` | `border-inline-end-style:dashed;` |
+| `border-u-style:dotted` | `border-block-start-style:dotted;` |
+| `border-d-style:double` | `border-block-end-style:double;` |
 | … | Storybook 展示剩余 155 条生成示例 |
 
 ### border-color
