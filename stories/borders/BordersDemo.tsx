@@ -5,7 +5,7 @@ import { demoSampleGrid, LabeledSample } from "../_shared/DemoPrimitives";
 import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
 import type { RuleReferenceGroup, RuleReferenceSubgroup } from "../_shared/RuleTokenGallery";
 import { StandardGeneratedDemo } from "../_shared/StandardGeneratedSections";
-import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
+import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceNaturalColumnsCss, tokenReferenceTitles } from "../_shared/StandardStorySections";
 import { BrowserGatedCssNote } from "../_shared/SupportNotes";
 import { globalKeywordValues, isGlobalKeywordValue, referenceRows, tokenValueFromClassName, withAdditionalRows } from "../_shared/tokenReferenceRows";
 import tables from "../_vocab/tables.generated.json";
@@ -1013,16 +1013,65 @@ function outlineColorReferenceRow(value: string, cssValue: string, guidance: Rea
   return outlineReferenceRow(`outline-color:${value}`, `outline-color:${cssValue};`, guidance);
 }
 
+type PaletteSwatchRow = GeneratedGuidanceRow & {
+  family: string;
+  step: string;
+};
+
+function parsePaletteSwatch(row: GeneratedGuidanceRow): PaletteSwatchRow | null {
+  const dash = row.value.lastIndexOf("-");
+  if (dash <= 0) return null;
+  const family = row.value.slice(0, dash);
+  const step = row.value.slice(dash + 1);
+  if (!/^\d+$/.test(step)) return null;
+  return { ...row, family, step };
+}
+
+const paletteRamp: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 3, alignItems: "center" };
+const paletteRampSwatch: CSSProperties = { width: 11, height: 11, borderRadius: 2, outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)", outlineOffset: -1 };
+
+function outlineColorValue(row: GeneratedGuidanceRow) {
+  return row.css?.match(/outline-color:([^;]+);/)?.[1]?.trim();
+}
+
+function OutlineColorRampPreview({ rows }: { rows: readonly PaletteSwatchRow[] }) {
+  return (
+    <div style={paletteRamp}>
+      {rows.map((row) => (
+        <span key={row.className} style={{ ...paletteRampSwatch, backgroundColor: outlineColorValue(row) }} data-step={row.step} />
+      ))}
+    </div>
+  );
+}
+
 const outlineColorGuidanceRows = rowsForGeneratedGuidance(bordersTable, "outline-color", (value, className) => borderGuidance("outline-color", value, className));
-const outlineColorThemeRows = outlineColorGuidanceRows.filter((row) => row.css?.includes("var(--color-"));
-const outlineColorCssKeywordRows = withAdditionalRows(
-  outlineColorGuidanceRows.filter((row) => !row.css?.includes("var(--color-")),
-  [
-    outlineColorReferenceRow("red", "red", "Passes the CSS red color keyword through as the outline color."),
-    outlineColorReferenceRow("auto", "auto", "Lets the browser choose the outline color."),
-    outlineColorReferenceRow("invert", "invert", "Uses the legacy CSS outline-color invert keyword when the browser supports it."),
-  ],
-);
+const outlineColorPaletteGroups = (() => {
+  const groups = new Map<string, PaletteSwatchRow[]>();
+  const special: GeneratedGuidanceRow[] = [];
+
+  for (const row of outlineColorGuidanceRows) {
+    const swatchRow = parsePaletteSwatch(row);
+    if (!swatchRow) {
+      special.push(row);
+      continue;
+    }
+
+    const rows = groups.get(swatchRow.family);
+    if (rows) rows.push(swatchRow);
+    else groups.set(swatchRow.family, [swatchRow]);
+  }
+
+  return {
+    palettes: Array.from(groups, ([family, rows]) => ({ family, rows })),
+    special,
+  };
+})();
+const outlineColorCssKeywordRows = withAdditionalRows(outlineColorPaletteGroups.special, [
+  outlineColorReferenceRow("red", "red", "Passes the CSS red color keyword through as the outline color."),
+  outlineColorReferenceRow("auto", "auto", "Lets the browser choose the outline color."),
+  outlineColorReferenceRow("invert", "invert", "Uses the legacy CSS outline-color invert keyword when the browser supports it."),
+  ...Array.from(cssNamedColors).map((value) => outlineColorReferenceRow(value, value, `Passes the CSS ${value} color keyword through as the outline color.`)),
+]);
 const outlineColorSupportedRows = [
   outlineColorReferenceRow("red-800/50", "color-mix(in oklab, var(--color-red-800) 50%, transparent)", "Applies TeaCSS opacity syntax to a palette outline color."),
   outlineColorReferenceRow("current/50", "color-mix(in oklab, currentColor 50%, transparent)", "Applies TeaCSS opacity syntax to currentColor."),
@@ -1032,14 +1081,37 @@ const outlineColorSupportedRows = [
   outlineColorReferenceRow("$value|black", "var(--value, black)", "Reads a CSS variable and falls back to black when the variable is unset."),
 ];
 const outlineColorGlobalRows = globalKeywordValues.map((value) => outlineColorReferenceRow(value, value, cascadeGuidance("outline-color", value)));
+const outlineColorReferenceScope = "data-outlinecolor-token-reference";
+const outlineColorReferenceCss = tokenReferenceNaturalColumnsCss(outlineColorReferenceScope, 6);
 
 function OutlineColorTokenReference() {
-  return outlineReferenceGroups("outline-color", [
-    outlineReferenceGroup(tokenReferenceTitles.themeTokens, "theme-tokens", "outline-color", outlineColorThemeRows),
-    outlineReferenceGroup(tokenReferenceTitles.cssColorKeywords, "css-color-keywords", "outline-color", outlineColorCssKeywordRows),
-    outlineReferenceGroup(tokenReferenceTitles.supportedForms, "supported-forms", "outline-color", outlineColorSupportedRows),
-    outlineReferenceGroup(tokenReferenceTitles.globalKeywords, "global-keywords", "outline-color", outlineColorGlobalRows),
-  ]);
+  const groups: RuleReferenceGroup[] = [
+    ...outlineColorPaletteGroups.palettes.map((group) => ({
+      title: group.family,
+      dataValue: group.family,
+      hideTitle: true,
+      preview: <OutlineColorRampPreview rows={group.rows} />,
+      tokenColumns: 6,
+      rows: referenceRows(group.rows),
+    })),
+    {
+      title: tokenReferenceTitles.cssColorKeywords,
+      dataValue: "css-color-keywords",
+      rows: referenceRows(outlineColorCssKeywordRows),
+    },
+    {
+      title: tokenReferenceTitles.supportedForms,
+      dataValue: "supported-forms",
+      rows: referenceRows(outlineColorSupportedRows),
+    },
+    {
+      title: tokenReferenceTitles.globalKeywords,
+      dataValue: "global-keywords",
+      rows: referenceRows(outlineColorGlobalRows),
+    },
+  ];
+
+  return <TokenReferenceGroups anchorPrefix="outline-color" css={outlineColorReferenceCss} groupDataAttribute="data-family" groups={groups} scopeAttribute={outlineColorReferenceScope} title={tokenReferenceTitles.themeTokens} />;
 }
 
 function outlineOffsetReferenceRow(value: string, cssValue: string, guidance: ReactNode) {

@@ -159,8 +159,8 @@ describe("Outline demos", () => {
     expect(styleHtml.includes(">outline-style</p>")).toEqual(true);
     expect(styleHtml.includes("outline-style:[dashed]")).toEqual(true);
 
-    expect(colorHtml.includes('data-reference-subgroup="outline-color"')).toEqual(true);
-    expect(colorHtml.includes(">outline-color</p>")).toEqual(true);
+    expect(colorHtml.includes('data-reference-subgroup="outline-color"')).toEqual(false);
+    expect(colorHtml.includes(">outline-color</p>")).toEqual(false);
     expect(colorHtml.includes("outline-color:red-800/50")).toEqual(true);
 
     expect(offsetHtml.includes('data-reference-subgroup="outline-offset"')).toEqual(true);
@@ -168,5 +168,18 @@ describe("Outline demos", () => {
     expect(offsetHtml.includes("outline-offset:[10px]")).toEqual(true);
 
     expect(`${outlineHtml}${widthHtml}${styleHtml}${colorHtml}${offsetHtml}`.includes("--T-outline-style")).toEqual(false);
+  });
+
+  it("formats outline-color token reference like background-color", () => {
+    const html = renderToStaticMarkup(<OutlineColorDemo />);
+
+    expect(html.includes('data-outlinecolor-token-reference=""')).toEqual(true);
+    expect(html.includes('data-family="gray"')).toEqual(true);
+    expect(html.includes('data-family="red"')).toEqual(true);
+    expect(html.includes('data-token-columns="6"')).toEqual(true);
+    expect(html.includes(">Theme tokens</h3>")).toEqual(true);
+    expect(html.includes(">CSS color keywords</p>")).toEqual(true);
+    expect(html.includes(">Supported forms</p>")).toEqual(true);
+    expect(html.includes(">Global keywords</p>")).toEqual(true);
   });
 });
