@@ -143,7 +143,7 @@ The Bun build integration currently does not run source transformers.
 TeaCSS output layers are ordered:
 
 ```txt
-imports(-200) properties(-150) preflights(-100) shortcuts(-10) primitives(-1) utilities(0)
+imports(-200) properties(-150) preflights(-100) shortcuts(-50) primitives(-10) utilities(0)
 ```
 
 Higher numbers output later and win in normal source order. `!important` wins

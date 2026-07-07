@@ -7,8 +7,8 @@ describe("layers (#17)", () => {
       imports: -200,
       properties: -150,
       preflights: -100,
-      shortcuts: -10,
-      primitives: -1,
+      shortcuts: -50,
+      primitives: -10,
       utilities: 0,
     });
     // ascending order => utilities emitted last (highest precedence)
@@ -26,7 +26,7 @@ describe("layers (#17)", () => {
       ],
     });
     const { css } = await gen.generate("base top", { preflights: false, minify: true });
-    // shortcuts (-10) come before utilities (0)
+    // shortcuts (-50) come before utilities (0)
     expect(css.indexOf(".base")).toBeLessThan(css.indexOf(".top"));
   });
 
@@ -78,7 +78,7 @@ describe("layers (#17)", () => {
     // each used layer is wrapped in its own native @layer block
     expect(css).toMatch(/@layer\s+shortcuts\s*\{/);
     expect(css).toMatch(/@layer\s+utilities\s*\{/);
-    // blocks appear in ascending layer order (shortcuts -10 before utilities 0),
+    // blocks appear in ascending layer order (shortcuts -50 before utilities 0),
     // which establishes the native cascade precedence (utilities wins)
     expect(css.indexOf("@layer shortcuts")).toBeLessThan(css.indexOf("@layer utilities"));
   });
