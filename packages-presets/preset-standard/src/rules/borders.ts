@@ -4,7 +4,6 @@ import { applyColor, cornerMap, type DirectionKey, directionMap, h, isDirectionK
 import type { Theme } from "../types";
 
 const BORDER_DIRS = ["x", "y", "s", "e", "u", "d", "t", "r", "b", "l"] as const satisfies readonly Exclude<DirectionKey, "">[];
-const BORDER_STATIC_DIRS = ["", ...BORDER_DIRS] as const satisfies readonly DirectionKey[];
 const DEFAULT_BORDER = "1px solid var(--color-border, #D9D9D9)";
 const dirPattern = `(?:${BORDER_DIRS.join("|")})?`;
 const reqDirPattern = `(?:${BORDER_DIRS.join("|")})`; // required direction (no all-sides empty match)
@@ -14,14 +13,6 @@ const cornerSidePattern = `(?:${cornerSideKeys.join("|")})`;
 const cornerNamePattern = `(?:${cornerNameKeys.join("|")})`;
 const radiusSuffixPattern = `(?:${radiusConflictKeys.filter((key) => key !== "").join("|")})`;
 const superellipsePattern = /^superellipse\((?:-?(?:\d+(?:\.\d+)?|\.\d+)|-?infinity)\)$/;
-
-function borderClassPrefix(dir: DirectionKey, suffix = ""): string {
-  return `border${dir ? `-${dir}` : ""}${suffix}`;
-}
-
-function borderShorthandDeclaration(dir: DirectionKey, value: string): Record<string, string> {
-  return { [`border${directionMap[dir][0]}`]: value };
-}
 
 function borderProperty(dir: DirectionKey, property: "width" | "style"): string {
   return `border${directionMap[dir][0]}-${property}`;
@@ -33,15 +24,6 @@ function borderPropertyDeclaration(dir: DirectionKey, property: "width" | "style
 
 function borderWidthValue(value: string): string {
   return value === "px" ? "1px" : `${value}px`;
-}
-
-function borderShorthandStaticRules(): Rule<Theme>[] {
-  return BORDER_STATIC_DIRS.flatMap((dir) =>
-    makeStaticRules(borderClassPrefix(dir), [""], {
-      meta: { layer: LAYER_PRIMITIVES },
-      valueMap: { "": borderShorthandDeclaration(dir, DEFAULT_BORDER) },
-    }),
-  ) as Rule<Theme>[];
 }
 
 function radiusValue(value: string, theme: Theme): string | number | undefined {
@@ -144,7 +126,17 @@ function cornerValue(value: string, theme: Theme): string | number | undefined {
 }
 
 export const borders: Rule<Theme>[] = [
-  ...borderShorthandStaticRules(),
+  ["border", { border: DEFAULT_BORDER }, { layer: LAYER_PRIMITIVES }],
+  ["border-x", { "border-inline": DEFAULT_BORDER }, { layer: LAYER_PRIMITIVES }],
+  ["border-y", { "border-block": DEFAULT_BORDER }, { layer: LAYER_PRIMITIVES }],
+  ["border-s", { "border-inline-start": DEFAULT_BORDER }, { layer: LAYER_PRIMITIVES }],
+  ["border-e", { "border-inline-end": DEFAULT_BORDER }, { layer: LAYER_PRIMITIVES }],
+  ["border-u", { "border-block-start": DEFAULT_BORDER }, { layer: LAYER_PRIMITIVES }],
+  ["border-d", { "border-block-end": DEFAULT_BORDER }, { layer: LAYER_PRIMITIVES }],
+  ["border-t", { "border-top": DEFAULT_BORDER }, { layer: LAYER_PRIMITIVES }],
+  ["border-r", { "border-right": DEFAULT_BORDER }, { layer: LAYER_PRIMITIVES }],
+  ["border-b", { "border-bottom": DEFAULT_BORDER }, { layer: LAYER_PRIMITIVES }],
+  ["border-l", { "border-left": DEFAULT_BORDER }, { layer: LAYER_PRIMITIVES }],
   ...makeStaticRules("border-width", constants.borderWidthValues, { valueMap: borderWidthValue }),
   ...makeStaticRules("border-x-width", constants.borderWidthValues, { property: borderProperty("x", "width"), valueMap: borderWidthValue }),
   ...makeStaticRules("border-y-width", constants.borderWidthValues, { property: borderProperty("y", "width"), valueMap: borderWidthValue }),
@@ -223,7 +215,7 @@ export const borders: Rule<Theme>[] = [
       const val = h.bracket.cssvar.global(s);
       return val == null ? undefined : borderPropertyDeclaration(d, "style", val);
     }) as never,
-    { autocomplete: ["border-style:(solid|dashed|dotted|double)", "border-(x|y|s|e|u|d|t|r|b|l)-style:(solid|dashed|dotted|double)"] },
+    { autocomplete: ["border-style:[]", "border-(x|y|s|e|u|d|t|r|b|l)-style:[]"] },
   ],
   [new RegExp(`^border(?:-(${dirPattern}))?-color:(.+)$`), (([, d = "", v]: string[], ctx: RuleContext<Theme>) => colorHandlerForDirs(d, v, ctx)) as never, { autocomplete: ["border-color:$colors", "border-(x|y|s|e|u|d|t|r|b|l)-color:$colors"] }],
   // `border:` / `border-<dir>:` raw shorthand escape — only `[…]` / `$var` / globals resolve (single values
@@ -255,7 +247,7 @@ export const borders: Rule<Theme>[] = [
       const v = h.bracket.cssvar.global(s);
       return v == null ? undefined : { "border-shape": v };
     },
-    { autocomplete: ["border-shape:none", "border-shape:[circle(50%)]"] },
+    { autocomplete: "border-shape:[circle(50%)]" },
   ],
   [
     /^corner-shape:(.+)$/,
@@ -263,7 +255,7 @@ export const borders: Rule<Theme>[] = [
       const v = cornerShapeValue(s);
       return v == null ? undefined : { "corner-shape": v };
     },
-    { autocomplete: "corner-shape:(round|scoop|bevel|notch|square|squircle)" },
+    { autocomplete: ["corner-shape:[]", "corner-shape:$cornerShape"] },
   ],
   [
     new RegExp(`^corner-(${cornerSidePattern})-shape:(.+)$`),
@@ -287,7 +279,7 @@ export const borders: Rule<Theme>[] = [
       const v = cornerValue(s, theme);
       return v == null ? undefined : { corner: v };
     }) as never,
-    { autocomplete: ["corner:$radius", "corner:(round|scoop|bevel|notch|square|squircle)", "corner:[]"] },
+    { autocomplete: ["corner:$radius", "corner:[]"] },
   ],
   [
     new RegExp(`^corner-(${cornerSidePattern}):(.+)$`),
