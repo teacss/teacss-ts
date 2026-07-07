@@ -51,21 +51,6 @@ function borderShorthandStaticRules(): Rule<Theme>[] {
   ) as Rule<Theme>[];
 }
 
-function borderPropertyPrefixes(property: "width" | "style"): PropertyRulePrefix[] {
-  return BORDER_STATIC_DIRS.map((dir) => ({
-    prefix: borderClassPrefix(dir, `-${property}`),
-    property: borderProperty(dir, property),
-  }));
-}
-
-function borderWidthStaticRules(): Rule<Theme>[] {
-  return staticRulesForPrefixes(borderPropertyPrefixes("width"), constants.borderWidthValues, { valueMap: borderWidthValue });
-}
-
-function borderStyleStaticRules(): Rule<Theme>[] {
-  return staticRulesForPrefixes(borderPropertyPrefixes("style"), constants.borderStyleValues);
-}
-
 function radiusValue(value: string, theme: Theme): string | number | undefined {
   if (value === "full") return "calc(infinity * 1px)";
   if (value === "none") return "0px";
@@ -189,8 +174,28 @@ function cornerValue(value: string, theme: Theme): string | number | undefined {
 
 export const borders: Rule<Theme>[] = [
   ...borderShorthandStaticRules(),
-  ...borderWidthStaticRules(),
-  ...borderStyleStaticRules(),
+  ...makeStaticRules("border-width", constants.borderWidthValues, { valueMap: borderWidthValue }),
+  ...makeStaticRules("border-x-width", constants.borderWidthValues, { property: borderProperty("x", "width"), valueMap: borderWidthValue }),
+  ...makeStaticRules("border-y-width", constants.borderWidthValues, { property: borderProperty("y", "width"), valueMap: borderWidthValue }),
+  ...makeStaticRules("border-s-width", constants.borderWidthValues, { property: borderProperty("s", "width"), valueMap: borderWidthValue }),
+  ...makeStaticRules("border-e-width", constants.borderWidthValues, { property: borderProperty("e", "width"), valueMap: borderWidthValue }),
+  ...makeStaticRules("border-u-width", constants.borderWidthValues, { property: borderProperty("u", "width"), valueMap: borderWidthValue }),
+  ...makeStaticRules("border-d-width", constants.borderWidthValues, { property: borderProperty("d", "width"), valueMap: borderWidthValue }),
+  ...makeStaticRules("border-t-width", constants.borderWidthValues, { property: borderProperty("t", "width"), valueMap: borderWidthValue }),
+  ...makeStaticRules("border-r-width", constants.borderWidthValues, { property: borderProperty("r", "width"), valueMap: borderWidthValue }),
+  ...makeStaticRules("border-b-width", constants.borderWidthValues, { property: borderProperty("b", "width"), valueMap: borderWidthValue }),
+  ...makeStaticRules("border-l-width", constants.borderWidthValues, { property: borderProperty("l", "width"), valueMap: borderWidthValue }),
+  ...makeStaticRules("border-style", constants.borderStyleValues),
+  ...makeStaticRules("border-x-style", constants.borderStyleValues, { property: borderProperty("x", "style") }),
+  ...makeStaticRules("border-y-style", constants.borderStyleValues, { property: borderProperty("y", "style") }),
+  ...makeStaticRules("border-s-style", constants.borderStyleValues, { property: borderProperty("s", "style") }),
+  ...makeStaticRules("border-e-style", constants.borderStyleValues, { property: borderProperty("e", "style") }),
+  ...makeStaticRules("border-u-style", constants.borderStyleValues, { property: borderProperty("u", "style") }),
+  ...makeStaticRules("border-d-style", constants.borderStyleValues, { property: borderProperty("d", "style") }),
+  ...makeStaticRules("border-t-style", constants.borderStyleValues, { property: borderProperty("t", "style") }),
+  ...makeStaticRules("border-r-style", constants.borderStyleValues, { property: borderProperty("r", "style") }),
+  ...makeStaticRules("border-b-style", constants.borderStyleValues, { property: borderProperty("b", "style") }),
+  ...makeStaticRules("border-l-style", constants.borderStyleValues, { property: borderProperty("l", "style") }),
   // `border-repeat:` (v00.03) — short prefix aligning with bg-repeat/mask-repeat; property stays border-image-repeat.
   ...makeStaticRules("border-repeat", constants.borderImageRepeatValues, { property: "border-image-repeat" }),
   ...makeStaticRules("border-shape", constants.borderShapeValues),
