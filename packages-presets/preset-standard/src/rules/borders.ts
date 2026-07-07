@@ -1,27 +1,43 @@
 import { type CSSObject, LAYER_PRIMITIVES, type Rule, type RuleContext } from "@teacss/core";
 import * as constants from "../constants";
-import { applyColor, cornerMap, type DirectionKey, directionMap, h, isDirectionKey, makeStaticRules, radiusConflictKeys, radiusCornersForConflict, resolveThemeVariable } from "../helpers";
+import { applyColor, cornerMap, type DirectionKey, directionKeys, directionMap, h, isDirectionKey, makeStaticRules, radiusConflictKeys, radiusCornersForConflict, resolveThemeVariable } from "../helpers";
 import type { Theme } from "../types";
 
-const BORDER_DIRS = ["x", "y", "s", "e", "u", "d", "t", "r", "b", "l"] as const satisfies readonly Exclude<DirectionKey, "">[];
-const BORDER_STATIC_DIRS = ["", ...BORDER_DIRS] as const satisfies readonly DirectionKey[];
+type BorderDirectionKey = Exclude<DirectionKey, "">;
+type BorderComponent = "width" | "style";
+
+const BORDER_DIRECTION_KEYS = directionKeys.filter((key): key is BorderDirectionKey => key !== "");
 const DEFAULT_BORDER = "1px solid var(--color-border, #D9D9D9)";
 const BORDER_SHORTHAND_META = { layer: LAYER_PRIMITIVES };
-const dirPattern = `(?:${BORDER_DIRS.join("|")})?`;
-const reqDirPattern = `(?:${BORDER_DIRS.join("|")})`; // required direction (no all-sides empty match)
-const cornerSideKeys = radiusConflictKeys.filter((key) => key.length === 1);
-const cornerNameKeys = radiusConflictKeys.filter((key) => key.length === 2);
-const cornerSidePattern = `(?:${cornerSideKeys.join("|")})`;
-const cornerNamePattern = `(?:${cornerNameKeys.join("|")})`;
-const radiusSuffixPattern = `(?:${radiusConflictKeys.filter((key) => key !== "").join("|")})`;
-const superellipsePattern = /^superellipse\((?:-?(?:\d+(?:\.\d+)?|\.\d+)|-?infinity)\)$/;
+const BORDER_DIRECTION_PATTERN = `(?:${BORDER_DIRECTION_KEYS.join("|")})`;
+const OPTIONAL_BORDER_DIRECTION_PATTERN = `${BORDER_DIRECTION_PATTERN}?`;
+const BORDER_PROPERTY_PREFIX_BY_DIRECTION = Object.fromEntries(directionKeys.map((direction) => [direction, `border${directionMap[direction][0]}`])) as Record<DirectionKey, string>;
+const CORNER_SIDE_KEYS = radiusConflictKeys.filter((key) => key.length === 1);
+const CORNER_NAME_KEYS = radiusConflictKeys.filter((key) => key.length === 2);
+const CORNER_SIDE_PATTERN = `(?:${CORNER_SIDE_KEYS.join("|")})`;
+const CORNER_NAME_PATTERN = `(?:${CORNER_NAME_KEYS.join("|")})`;
+const RADIUS_SUFFIX_PATTERN = `(?:${radiusConflictKeys.filter((key) => key !== "").join("|")})`;
+const RADIUS_PROPERTIES_BY_SUFFIX = Object.fromEntries(radiusConflictKeys.map((suffix) => [suffix, radiusCornersForConflict(suffix).map((corner) => `border-${corner}-radius`)])) as Record<string, readonly string[]>;
+const CORNER_SIDE_PROPERTY_BY_KEY = Object.fromEntries(CORNER_SIDE_KEYS.flatMap((side) => (isDirectionKey(side) ? [[side, `corner${directionMap[side][0]}`]] : []))) as Record<string, string>;
+const CORNER_NAME_PROPERTY_BY_KEY = Object.fromEntries(
+  CORNER_NAME_KEYS.flatMap((corner) => {
+    const propertySuffix = cornerMap[corner]?.[0];
+    return propertySuffix == null ? [] : [[corner, `corner${propertySuffix}`]];
+  }),
+) as Record<string, string>;
+const SUPERELLIPSE_FUNCTION_RE = /^superellipse\((?:-?(?:\d+(?:\.\d+)?|\.\d+)|-?infinity)\)$/;
 
-function borderProperty(dir: DirectionKey, property: "width" | "style"): string {
-  return `border${directionMap[dir][0]}-${property}`;
+function borderPropertyName(direction: DirectionKey, component: BorderComponent): string {
+  return `${BORDER_PROPERTY_PREFIX_BY_DIRECTION[direction]}-${component}`;
 }
 
-function borderPropertyDeclaration(dir: DirectionKey, property: "width" | "style", value: string | number): Record<string, string | number> {
-  return { [borderProperty(dir, property)]: value };
+function borderPropertyDeclaration(direction: DirectionKey, component: BorderComponent, value: string | number): CSSObject {
+  return { [borderPropertyName(direction, component)]: value };
+}
+
+function borderColorDeclaration(direction: string, value: string, { theme }: RuleContext<Theme>): Record<string, string> | undefined {
+  if (!isDirectionKey(direction)) return;
+  return applyColor(`${BORDER_PROPERTY_PREFIX_BY_DIRECTION[direction]}-color`, value, theme);
 }
 
 function borderWidthValue(value: string): string {
@@ -29,7 +45,7 @@ function borderWidthValue(value: string): string {
 }
 
 function borderShorthandStaticRules(): Rule<Theme>[] {
-  return BORDER_STATIC_DIRS.map((dir) => [`border${dir ? `-${dir}` : ""}`, { [`border${directionMap[dir][0]}`]: DEFAULT_BORDER }, BORDER_SHORTHAND_META]) as Rule<Theme>[];
+  return directionKeys.map((direction): Rule<Theme> => [`border${direction ? `-${direction}` : ""}`, { [BORDER_PROPERTY_PREFIX_BY_DIRECTION[direction]]: DEFAULT_BORDER }, BORDER_SHORTHAND_META]);
 }
 
 function radiusValue(value: string, theme: Theme): string | number | undefined {
@@ -68,7 +84,7 @@ function splitTopLevelWhitespace(value: string): string[] {
   return parts;
 }
 
-function radiusSideCornerValues(value: string): [string, string] {
+function radiusPairValuesForSide(value: string): [string, string] {
   const [horizontalRaw, verticalRaw] = splitTopLevelSlash(value);
   const horizontalParts = splitTopLevelWhitespace(horizontalRaw);
   if (horizontalParts.length === 0 || horizontalParts.length > 2) return [value, value];
@@ -85,45 +101,25 @@ function radiusSideCornerValues(value: string): [string, string] {
   return [`${firstHorizontal} ${firstVertical}`, `${secondHorizontal} ${secondVertical}`];
 }
 
-function radiusPropertiesForSuffix(suffix: string): string[] {
-  return radiusCornersForConflict(suffix).map((corner) => `border-${corner}-radius`);
-}
-
-function radiusDeclarations(suffix: string, value: string | number): CSSObject | undefined {
-  const properties = radiusPropertiesForSuffix(suffix);
+function radiusDeclarationsForSuffix(suffix: string, value: string | number): CSSObject | undefined {
+  const properties = RADIUS_PROPERTIES_BY_SUFFIX[suffix] ?? RADIUS_PROPERTIES_BY_SUFFIX[""];
   if (properties.length === 1) return { [properties[0]]: value };
   if (properties.length !== 2) return;
-  const [firstValue, secondValue] = typeof value === "string" ? radiusSideCornerValues(value) : [value, value];
+  const [firstValue, secondValue] = typeof value === "string" ? radiusPairValuesForSide(value) : [value, value];
   return {
     [properties[0]]: firstValue,
     [properties[1]]: secondValue,
   };
 }
 
-function cornerNameDeclaration(corner: string, value: string | number | undefined, suffix = ""): CSSObject | undefined {
+function cornerDeclaration(propertyByKey: Record<string, string>, key: string, value: string | number | undefined, suffix = ""): CSSObject | undefined {
   if (value == null) return;
-  const property = cornerNameProperty(corner, suffix);
-  return property == null ? undefined : { [property]: value };
-}
-
-function cornerSideDeclaration(side: string, value: string | number | undefined, suffix = ""): CSSObject | undefined {
-  if (value == null) return;
-  const property = cornerSideProperty(side, suffix);
-  return property == null ? undefined : { [property]: value };
-}
-
-function cornerNameProperty(corner: string, suffix = ""): string | undefined {
-  const propertySuffix = cornerMap[corner]?.[0];
-  return propertySuffix == null ? undefined : `corner${propertySuffix}${suffix}`;
-}
-
-function cornerSideProperty(side: string, suffix = ""): string | undefined {
-  if (!isDirectionKey(side) || side === "" || side === "x" || side === "y") return;
-  return `corner${directionMap[side][0]}${suffix}`;
+  const property = propertyByKey[key];
+  return property == null ? undefined : { [`${property}${suffix}`]: value };
 }
 
 function cornerShapeValue(value: string): string | undefined {
-  if (superellipsePattern.test(value)) return value;
+  if (SUPERELLIPSE_FUNCTION_RE.test(value)) return value;
   return h.bracket.cssvar.global(value);
 }
 
@@ -134,27 +130,27 @@ function cornerValue(value: string, theme: Theme): string | number | undefined {
 export const borders: Rule<Theme>[] = [
   ...borderShorthandStaticRules(),
   ...makeStaticRules("border-width", constants.borderWidthValues, { valueMap: borderWidthValue }),
-  ...makeStaticRules("border-x-width", constants.borderWidthValues, { property: borderProperty("x", "width"), valueMap: borderWidthValue }),
-  ...makeStaticRules("border-y-width", constants.borderWidthValues, { property: borderProperty("y", "width"), valueMap: borderWidthValue }),
-  ...makeStaticRules("border-s-width", constants.borderWidthValues, { property: borderProperty("s", "width"), valueMap: borderWidthValue }),
-  ...makeStaticRules("border-e-width", constants.borderWidthValues, { property: borderProperty("e", "width"), valueMap: borderWidthValue }),
-  ...makeStaticRules("border-u-width", constants.borderWidthValues, { property: borderProperty("u", "width"), valueMap: borderWidthValue }),
-  ...makeStaticRules("border-d-width", constants.borderWidthValues, { property: borderProperty("d", "width"), valueMap: borderWidthValue }),
-  ...makeStaticRules("border-t-width", constants.borderWidthValues, { property: borderProperty("t", "width"), valueMap: borderWidthValue }),
-  ...makeStaticRules("border-r-width", constants.borderWidthValues, { property: borderProperty("r", "width"), valueMap: borderWidthValue }),
-  ...makeStaticRules("border-b-width", constants.borderWidthValues, { property: borderProperty("b", "width"), valueMap: borderWidthValue }),
-  ...makeStaticRules("border-l-width", constants.borderWidthValues, { property: borderProperty("l", "width"), valueMap: borderWidthValue }),
+  ...makeStaticRules("border-x-width", constants.borderWidthValues, { property: borderPropertyName("x", "width"), valueMap: borderWidthValue }),
+  ...makeStaticRules("border-y-width", constants.borderWidthValues, { property: borderPropertyName("y", "width"), valueMap: borderWidthValue }),
+  ...makeStaticRules("border-s-width", constants.borderWidthValues, { property: borderPropertyName("s", "width"), valueMap: borderWidthValue }),
+  ...makeStaticRules("border-e-width", constants.borderWidthValues, { property: borderPropertyName("e", "width"), valueMap: borderWidthValue }),
+  ...makeStaticRules("border-u-width", constants.borderWidthValues, { property: borderPropertyName("u", "width"), valueMap: borderWidthValue }),
+  ...makeStaticRules("border-d-width", constants.borderWidthValues, { property: borderPropertyName("d", "width"), valueMap: borderWidthValue }),
+  ...makeStaticRules("border-t-width", constants.borderWidthValues, { property: borderPropertyName("t", "width"), valueMap: borderWidthValue }),
+  ...makeStaticRules("border-r-width", constants.borderWidthValues, { property: borderPropertyName("r", "width"), valueMap: borderWidthValue }),
+  ...makeStaticRules("border-b-width", constants.borderWidthValues, { property: borderPropertyName("b", "width"), valueMap: borderWidthValue }),
+  ...makeStaticRules("border-l-width", constants.borderWidthValues, { property: borderPropertyName("l", "width"), valueMap: borderWidthValue }),
   ...makeStaticRules("border-style", constants.borderStyleValues),
-  ...makeStaticRules("border-x-style", constants.borderStyleValues, { property: borderProperty("x", "style") }),
-  ...makeStaticRules("border-y-style", constants.borderStyleValues, { property: borderProperty("y", "style") }),
-  ...makeStaticRules("border-s-style", constants.borderStyleValues, { property: borderProperty("s", "style") }),
-  ...makeStaticRules("border-e-style", constants.borderStyleValues, { property: borderProperty("e", "style") }),
-  ...makeStaticRules("border-u-style", constants.borderStyleValues, { property: borderProperty("u", "style") }),
-  ...makeStaticRules("border-d-style", constants.borderStyleValues, { property: borderProperty("d", "style") }),
-  ...makeStaticRules("border-t-style", constants.borderStyleValues, { property: borderProperty("t", "style") }),
-  ...makeStaticRules("border-r-style", constants.borderStyleValues, { property: borderProperty("r", "style") }),
-  ...makeStaticRules("border-b-style", constants.borderStyleValues, { property: borderProperty("b", "style") }),
-  ...makeStaticRules("border-l-style", constants.borderStyleValues, { property: borderProperty("l", "style") }),
+  ...makeStaticRules("border-x-style", constants.borderStyleValues, { property: borderPropertyName("x", "style") }),
+  ...makeStaticRules("border-y-style", constants.borderStyleValues, { property: borderPropertyName("y", "style") }),
+  ...makeStaticRules("border-s-style", constants.borderStyleValues, { property: borderPropertyName("s", "style") }),
+  ...makeStaticRules("border-e-style", constants.borderStyleValues, { property: borderPropertyName("e", "style") }),
+  ...makeStaticRules("border-u-style", constants.borderStyleValues, { property: borderPropertyName("u", "style") }),
+  ...makeStaticRules("border-d-style", constants.borderStyleValues, { property: borderPropertyName("d", "style") }),
+  ...makeStaticRules("border-t-style", constants.borderStyleValues, { property: borderPropertyName("t", "style") }),
+  ...makeStaticRules("border-r-style", constants.borderStyleValues, { property: borderPropertyName("r", "style") }),
+  ...makeStaticRules("border-b-style", constants.borderStyleValues, { property: borderPropertyName("b", "style") }),
+  ...makeStaticRules("border-l-style", constants.borderStyleValues, { property: borderPropertyName("l", "style") }),
   // `border-repeat:` (v00.03) — short prefix aligning with bg-repeat/mask-repeat; property stays border-image-repeat.
   ...makeStaticRules("border-repeat", constants.borderImageRepeatValues, { property: "border-image-repeat" }),
   ...makeStaticRules("border-shape", constants.borderShapeValues),
@@ -195,41 +191,41 @@ export const borders: Rule<Theme>[] = [
 
   // `border-width:`/`border-t-width:` etc — spacing / px / arbitrary / $var / global.
   [
-    new RegExp(`^border(?:-(${dirPattern}))?-width:(.+)$`),
-    (([, d = "", s]: string[], { theme }: RuleContext<Theme>) => {
-      if (!isDirectionKey(d)) return;
-      const width = resolveThemeVariable(theme, "spacing", s) ?? h.bracket.cssvar.global.px(s);
-      return width == null ? undefined : borderPropertyDeclaration(d, "width", width);
+    new RegExp(`^border(?:-(${OPTIONAL_BORDER_DIRECTION_PATTERN}))?-width:(.+)$`),
+    (([, direction = "", value]: string[], { theme }: RuleContext<Theme>) => {
+      if (!isDirectionKey(direction)) return;
+      const width = resolveThemeVariable(theme, "spacing", value) ?? h.bracket.cssvar.global.px(value);
+      return width == null ? undefined : borderPropertyDeclaration(direction, "width", width);
     }) as never,
     { autocomplete: ["border-width:<num>", "border-(x|y|s|e|u|d|t|r|b|l)-width:<num>"] },
   ],
   // `border-style:`/`border-t-style:` etc — enum keyword / arbitrary / $var / global.
   [
-    new RegExp(`^border(?:-(${dirPattern}))?-style:(.+)$`),
-    (([, d = "", s]: string[]) => {
-      if (!isDirectionKey(d)) return;
-      const val = h.bracket.cssvar.global(s);
-      return val == null ? undefined : borderPropertyDeclaration(d, "style", val);
+    new RegExp(`^border(?:-(${OPTIONAL_BORDER_DIRECTION_PATTERN}))?-style:(.+)$`),
+    (([, direction = "", value]: string[]) => {
+      if (!isDirectionKey(direction)) return;
+      const style = h.bracket.cssvar.global(value);
+      return style == null ? undefined : borderPropertyDeclaration(direction, "style", style);
     }) as never,
     { autocomplete: ["border-style:[]", "border-(x|y|s|e|u|d|t|r|b|l)-style:[]"] },
   ],
-  [new RegExp(`^border(?:-(${dirPattern}))?-color:(.+)$`), (([, d = "", v]: string[], ctx: RuleContext<Theme>) => colorHandlerForDirs(d, v, ctx)) as never, { autocomplete: ["border-color:$colors", "border-(x|y|s|e|u|d|t|r|b|l)-color:$colors"] }],
+  [new RegExp(`^border(?:-(${OPTIONAL_BORDER_DIRECTION_PATTERN}))?-color:(.+)$`), (([, direction = "", value]: string[], ctx: RuleContext<Theme>) => borderColorDeclaration(direction, value, ctx)) as never, { autocomplete: ["border-color:$colors", "border-(x|y|s|e|u|d|t|r|b|l)-color:$colors"] }],
   // `border:` / `border-<dir>:` raw shorthand escape — only `[…]` / `$var` / globals resolve (single values
   // no longer dispatch; use `border-width:` / `border-style:` / `border-color:`).
   [
     /^border:(.+)$/,
-    ([, v]) => {
-      const out = h.bracket.cssvar.global(v);
-      return out == null ? undefined : { border: out };
+    ([, value]) => {
+      const borderValue = h.bracket.cssvar.global(value);
+      return borderValue == null ? undefined : { border: borderValue };
     },
     { autocomplete: "border:[]" },
   ],
   [
-    new RegExp(`^border-(${reqDirPattern}):(.+)$`),
-    (([, d, v]: string[]) => {
-      if (!isDirectionKey(d)) return;
-      const out = h.bracket.cssvar.global(v);
-      return out == null ? undefined : Object.fromEntries(directionMap[d].map((i) => [`border${i}`, out]));
+    new RegExp(`^border-(${BORDER_DIRECTION_PATTERN}):(.+)$`),
+    (([, direction, value]: string[]) => {
+      if (!isDirectionKey(direction)) return;
+      const borderValue = h.bracket.cssvar.global(value);
+      return borderValue == null ? undefined : { [BORDER_PROPERTY_PREFIX_BY_DIRECTION[direction]]: borderValue };
     }) as never,
     { autocomplete: "border-(x|y|s|e|u|d|t|r|b|l):[]" },
   ],
@@ -239,57 +235,57 @@ export const borders: Rule<Theme>[] = [
   // stay explicit in TeaCSS class tokens; single shape keywords and superellipse() pass directly.
   [
     /^border-shape:(.+)$/,
-    ([, s]) => {
-      const v = h.bracket.cssvar.global(s);
-      return v == null ? undefined : { "border-shape": v };
+    ([, value]) => {
+      const shape = h.bracket.cssvar.global(value);
+      return shape == null ? undefined : { "border-shape": shape };
     },
     { autocomplete: "border-shape:[circle(50%)]" },
   ],
   [
     /^corner-shape:(.+)$/,
-    ([, s]) => {
-      const v = cornerShapeValue(s);
-      return v == null ? undefined : { "corner-shape": v };
+    ([, value]) => {
+      const shape = cornerShapeValue(value);
+      return shape == null ? undefined : { "corner-shape": shape };
     },
     { autocomplete: ["corner-shape:[]", "corner-shape:$cornerShape"] },
   ],
   [
-    new RegExp(`^corner-(${cornerSidePattern})-shape:(.+)$`),
-    (([, side, s]: string[]) => {
-      const v = cornerShapeValue(s);
-      return cornerSideDeclaration(side, v, "-shape");
+    new RegExp(`^corner-(${CORNER_SIDE_PATTERN})-shape:(.+)$`),
+    (([, side, value]: string[]) => {
+      const shape = cornerShapeValue(value);
+      return cornerDeclaration(CORNER_SIDE_PROPERTY_BY_KEY, side, shape, "-shape");
     }) as never,
     { autocomplete: "corner-(t|r|b|l|s|e|u|d)-shape:$cornerShape" },
   ],
   [
-    new RegExp(`^corner-(${cornerNamePattern})-shape:(.+)$`),
-    (([, corner, s]: string[]) => {
-      const v = cornerShapeValue(s);
-      return cornerNameDeclaration(corner, v, "-shape");
+    new RegExp(`^corner-(${CORNER_NAME_PATTERN})-shape:(.+)$`),
+    (([, corner, value]: string[]) => {
+      const shape = cornerShapeValue(value);
+      return cornerDeclaration(CORNER_NAME_PROPERTY_BY_KEY, corner, shape, "-shape");
     }) as never,
     { autocomplete: "corner-(tl|tr|br|bl|ss|se|es|ee)-shape:$cornerShape" },
   ],
   [
     /^corner:(.+)$/,
-    (([, s]: string[], { theme }: RuleContext<Theme>) => {
-      const v = cornerValue(s, theme);
-      return v == null ? undefined : { corner: v };
+    (([, value]: string[], { theme }: RuleContext<Theme>) => {
+      const cornerResult = cornerValue(value, theme);
+      return cornerResult == null ? undefined : { corner: cornerResult };
     }) as never,
     { autocomplete: ["corner:$radius", "corner:[]"] },
   ],
   [
-    new RegExp(`^corner-(${cornerSidePattern}):(.+)$`),
-    (([, side, s]: string[], { theme }: RuleContext<Theme>) => {
-      const v = cornerValue(s, theme);
-      return cornerSideDeclaration(side, v);
+    new RegExp(`^corner-(${CORNER_SIDE_PATTERN}):(.+)$`),
+    (([, side, value]: string[], { theme }: RuleContext<Theme>) => {
+      const cornerResult = cornerValue(value, theme);
+      return cornerDeclaration(CORNER_SIDE_PROPERTY_BY_KEY, side, cornerResult);
     }) as never,
     { autocomplete: "corner-(t|r|b|l|s|e|u|d):[]" },
   ],
   [
-    new RegExp(`^corner-(${cornerNamePattern}):(.+)$`),
-    (([, corner, s]: string[], { theme }: RuleContext<Theme>) => {
-      const v = cornerValue(s, theme);
-      return cornerNameDeclaration(corner, v);
+    new RegExp(`^corner-(${CORNER_NAME_PATTERN}):(.+)$`),
+    (([, corner, value]: string[], { theme }: RuleContext<Theme>) => {
+      const cornerResult = cornerValue(value, theme);
+      return cornerDeclaration(CORNER_NAME_PROPERTY_BY_KEY, corner, cornerResult);
     }) as never,
     { autocomplete: "corner-(tl|tr|br|bl|ss|se|es|ee):[]" },
   ],
@@ -298,34 +294,22 @@ export const borders: Rule<Theme>[] = [
   // Side tokens emit the two browser-supported corner longhands they own;
   // corner tokens emit the corresponding single corner longhand.
   [
-    new RegExp(`^radius(?:-(${radiusSuffixPattern}))?:(.+)$`),
-    (([, suffix, s]: string[], { theme }: RuleContext<Theme>) => {
-      const v = radiusValue(s, theme);
-      if (v == null) return;
-      if (!suffix) return { "border-radius": v };
-      return radiusDeclarations(suffix, v);
+    new RegExp(`^radius(?:-(${RADIUS_SUFFIX_PATTERN}))?:(.+)$`),
+    (([, suffix, value]: string[], { theme }: RuleContext<Theme>) => {
+      const radius = radiusValue(value, theme);
+      if (radius == null) return;
+      if (!suffix) return { "border-radius": radius };
+      return radiusDeclarationsForSuffix(suffix, radius);
     }) as never,
     { autocomplete: ["radius:$radius", "radius:full", "radius:none", "radius-(t|r|b|l|tl|tr|br|bl|s|e|u|d|ss|se|es|ee):$radius"] },
   ],
 
   // ── border-image (source / slice / width / outset / repeat + shorthand) ──────
   // Mostly arbitrary-value territory: `[…]` (underscores → spaces) carries the multi-value forms.
-  [/^border-image-source:(.+)$/, ([, s]) => ({ "border-image-source": h.bracket.cssvar.none.global(s) }), { autocomplete: ["border-image-source:none", "border-image-source:[]"] }],
-  [/^border-image-slice:(.+)$/, ([, s]) => ({ "border-image-slice": h.bracket.cssvar.global.number(s) }), { autocomplete: "border-image-slice:<num>" }],
-  [/^border-image-width:(.+)$/, ([, s]) => ({ "border-image-width": h.bracket.cssvar.global.number(s) }), { autocomplete: "border-image-width:<num>" }],
-  [/^border-image-outset:(.+)$/, ([, s]) => ({ "border-image-outset": h.bracket.cssvar.global.number(s) }), { autocomplete: "border-image-outset:<num>" }],
-  [/^border-repeat:(.+)$/, ([, s]) => ({ "border-image-repeat": h.bracket.cssvar.global(s) }), { autocomplete: "border-repeat:[]" }],
-  [/^border-image:(.+)$/, ([, s]) => ({ "border-image": h.bracket.cssvar.global(s) }), { autocomplete: "border-image:[]" }],
+  [/^border-image-source:(.+)$/, ([, value]) => ({ "border-image-source": h.bracket.cssvar.none.global(value) }), { autocomplete: ["border-image-source:none", "border-image-source:[]"] }],
+  [/^border-image-slice:(.+)$/, ([, value]) => ({ "border-image-slice": h.bracket.cssvar.global.number(value) }), { autocomplete: "border-image-slice:<num>" }],
+  [/^border-image-width:(.+)$/, ([, value]) => ({ "border-image-width": h.bracket.cssvar.global.number(value) }), { autocomplete: "border-image-width:<num>" }],
+  [/^border-image-outset:(.+)$/, ([, value]) => ({ "border-image-outset": h.bracket.cssvar.global.number(value) }), { autocomplete: "border-image-outset:<num>" }],
+  [/^border-repeat:(.+)$/, ([, value]) => ({ "border-image-repeat": h.bracket.cssvar.global(value) }), { autocomplete: "border-repeat:[]" }],
+  [/^border-image:(.+)$/, ([, value]) => ({ "border-image": h.bracket.cssvar.global(value) }), { autocomplete: "border-image:[]" }],
 ];
-
-// Apply a color to one-or-more border-direction color properties.
-function colorHandlerForDirs(dir: string, value: string, ctx: RuleContext<Theme>) {
-  if (!isDirectionKey(dir)) return;
-  const dirs = directionMap[dir];
-  const out: Record<string, string> = {};
-  for (const i of dirs) {
-    const r = applyColor(`border${i}-color`, value, ctx.theme);
-    if (r) Object.assign(out, r);
-  }
-  return Object.keys(out).length ? out : undefined;
-}
