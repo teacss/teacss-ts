@@ -1,7 +1,10 @@
-import type { CSSEntries, Rule, RuleContext } from "@teacss/core";
+import { type CSSEntries, LAYER_PRIMITIVES, type Rule, type RuleContext } from "@teacss/core";
 import * as constants from "../constants";
 import { colorHandler, h, makeStaticRules, resolveThemeVariable } from "../helpers";
 import type { Theme } from "../types";
+
+const DEFAULT_GAP_RULE = "1px solid var(--color-border, #D9D9D9)";
+const GAP_RULE_SHORTHAND_META = { layer: LAYER_PRIMITIVES };
 
 function spacingScale(theme: Theme, size: string): string | number | undefined {
   return resolveThemeVariable(theme, "spacing", size) ?? h.bracket.cssvar.spacing.global.rem(size);
@@ -13,6 +16,9 @@ function spacingScale(theme: Theme, size: string): string | number | undefined {
  * intentionally stay out of presetStandard.
  */
 export const gutters: Rule<Theme>[] = [
+  ["column-rule", { "column-rule": DEFAULT_GAP_RULE }, GAP_RULE_SHORTHAND_META],
+  ["row-rule", { "row-rule": DEFAULT_GAP_RULE }, GAP_RULE_SHORTHAND_META],
+
   ...makeStaticRules("column-rule-break", constants.gapRuleBreakValues),
   ...makeStaticRules("row-rule-break", constants.gapRuleBreakValues),
   ...makeStaticRules("rule-overlap", constants.ruleOverlapValues),

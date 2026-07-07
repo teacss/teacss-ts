@@ -23,8 +23,8 @@ const breakTokens = {
 };
 
 const ruleTokens = {
-  column: ["column-rule:[2px_solid_red]", "column-rule:[thin_dashed_currentColor]", "column-rule:$rule"] as const,
-  row: ["row-rule:[thin_dashed_currentColor]", "row-rule:[repeat(2,_1px_solid_red,_3px_dotted_blue)]", "row-rule:$rule"] as const,
+  column: ["column-rule", "column-rule:[2px_solid_red]", "column-rule:$rule"] as const,
+  row: ["row-rule", "row-rule:[thin_dashed_currentColor]", "row-rule:$rule"] as const,
 };
 
 const insetTokens = {
@@ -120,6 +120,7 @@ function gutterGuidance(property: string, value: string) {
   }
 
   if (property === "column-rule" || property === "row-rule") {
+    if (value === property) return "Bare shorthand: turns on the default gap decoration rule for that direction.";
     if (value.startsWith("[")) return "Uses bracket syntax for a gap-rule shorthand list.";
     if (value.startsWith("$")) return "Reads the gap-rule shorthand list from a value-side CSS variable.";
   }
@@ -308,7 +309,7 @@ export function GapsSourceScanAnchors() {
   return (
     <span hidden>
       <span className="column-rule-break:normal column-rule-break:none column-rule-break:intersection row-rule-break:normal row-rule-break:none row-rule-break:intersection" />
-      <span className="column-rule:[2px_solid_red] column-rule:[thin_dashed_currentColor] row-rule:[thin_dashed_currentColor] row-rule:[repeat(2,_1px_solid_red,_3px_dotted_blue)]" />
+      <span className="column-rule row-rule column-rule:[2px_solid_red] column-rule:[thin_dashed_currentColor] row-rule:[thin_dashed_currentColor] row-rule:[repeat(2,_1px_solid_red,_3px_dotted_blue)]" />
       <span className="column-rule-inset:2 column-rule-inset:[2px_4px/6px_8px] row-rule-inset:2 row-rule-inset:[2px_4px/6px_8px]" />
       <span className="column-rule-visibility-items:normal column-rule-visibility-items:all column-rule-visibility-items:between row-rule-visibility-items:normal row-rule-visibility-items:around row-rule-visibility-items:between" />
       <span className="rule-overlap:row-over-column rule-overlap:column-over-row" />
@@ -365,11 +366,11 @@ function RuleDemo({ title, tokens, axis }: { title: string; tokens: readonly str
     <DemoCanvasWithReference
       title={title}
       intro="Sets the width, style, and color list for gap decorations in one direction."
-      examplesNote="Core shorthand forms: bracketed gap-rule list, CSS keyword values inside the list, and variable-backed list."
+      examplesNote="Core shorthand forms: default gap rule, bracketed gap-rule list, and variable-backed list."
       reference={<GutterTokenReference property={title} cssKeywordValues={[]} />}
       referenceNote={`Supported bracket, variable, and global keyword forms for ${title}.`}
     >
-      <GutterCoreExamples groups={[exampleGroup("Rule shorthand", "Use the shorthand when width, style, and color belong together for one axis.", tokens, color)]} />
+      <GutterCoreExamples groups={[exampleGroup("Rule shorthand", "Use the bare shorthand for the default rule, or pass a complete rule list when width, style, and color belong together for one axis.", tokens, color)]} />
     </DemoCanvasWithReference>
   );
 }

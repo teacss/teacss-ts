@@ -5638,6 +5638,10 @@
     ],
     "column-rule": [
       {
+        "class": "column-rule",
+        "css": "column-rule:1px solid var(--color-border, #D9D9D9);"
+      },
+      {
         "class": "column-rule:[2px_solid_red]",
         "css": "column-rule:2px solid red;"
       },
@@ -7455,6 +7459,10 @@
       }
     ],
     "row-rule": [
+      {
+        "class": "row-rule",
+        "css": "row-rule:1px solid var(--color-border, #D9D9D9);"
+      },
       {
         "class": "row-rule:[2px_solid_red]",
         "css": "row-rule:2px solid red;"

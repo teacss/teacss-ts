@@ -157,6 +157,7 @@ export const categories: Record<string, VocabGroup[]> = {
 
   gutters: [
     { property: "gap", prefixes: ["gap", "column-gap", "row-gap"], values: gapReferenceValues },
+    { property: "column-rule", bare: true, prefixes: [], values: ["column-rule"] },
     { property: "column-rule", prefixes: ["column-rule"], values: gapRuleValues },
     { property: "column-rule-break", prefixes: ["column-rule-break"], values: c.gapRuleBreakValues },
     { property: "column-rule-color", prefixes: ["column-rule-color"], values: gapRuleColorValues },
@@ -164,6 +165,7 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "column-rule-style", prefixes: ["column-rule-style"], values: gapRuleStyleValues },
     { property: "column-rule-visibility-items", prefixes: ["column-rule-visibility-items"], values: gapRuleVisibilityItemsValues },
     { property: "column-rule-width", prefixes: ["column-rule-width"], values: gapRuleWidthValues },
+    { property: "row-rule", bare: true, prefixes: [], values: ["row-rule"] },
     { property: "row-rule", prefixes: ["row-rule"], values: gapRuleValues },
     { property: "row-rule-break", prefixes: ["row-rule-break"], values: c.gapRuleBreakValues },
     { property: "row-rule-color", prefixes: ["row-rule-color"], values: gapRuleColorValues },

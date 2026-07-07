@@ -802,13 +802,13 @@ Group order:
 
 | 名称 | 结果 |
 |---|---|
+| `column-rule` | `column-rule:1px solid var(--color-border, #D9D9D9);` |
 | `column-rule:[2px_solid_red]` | `column-rule:2px solid red;` |
 | `column-rule:[thin_dashed_currentColor]` | `column-rule:thin dashed currentColor;` |
 | `column-rule:[repeat(2,_1px_solid_red,_3px_dotted_blue)]` | `column-rule:repeat(2, 1px solid red, 3px dotted blue);` |
 | `column-rule:$rule` | `column-rule:var(--rule);` |
 | `column-rule:inherit` | `column-rule:inherit;` |
-| `column-rule:initial` | `column-rule:initial;` |
-| … | Storybook 展示剩余 3 条生成示例 |
+| … | Storybook 展示剩余 4 条生成示例 |
 
 ### column-rule-break
 
@@ -886,13 +886,13 @@ Group order:
 
 | 名称 | 结果 |
 |---|---|
+| `row-rule` | `row-rule:1px solid var(--color-border, #D9D9D9);` |
 | `row-rule:[2px_solid_red]` | `row-rule:2px solid red;` |
 | `row-rule:[thin_dashed_currentColor]` | `row-rule:thin dashed currentColor;` |
 | `row-rule:[repeat(2,_1px_solid_red,_3px_dotted_blue)]` | `row-rule:repeat(2, 1px solid red, 3px dotted blue);` |
 | `row-rule:$rule` | `row-rule:var(--rule);` |
 | `row-rule:inherit` | `row-rule:inherit;` |
-| `row-rule:initial` | `row-rule:initial;` |
-| … | Storybook 展示剩余 3 条生成示例 |
+| … | Storybook 展示剩余 4 条生成示例 |
 
 ### row-rule-break
 
