@@ -790,34 +790,13 @@ Group order:
 | `gap:0` | `gap:0;` |
 | `gap:1x` | `gap:var(--spacing-1x);` |
 | `gap:2x` | `gap:var(--spacing-2x);` |
-| `gap:3x` | `gap:var(--spacing-3x);` |
-| `gap:4x` | `gap:var(--spacing-4x);` |
-| `gap:5x` | `gap:var(--spacing-5x);` |
-| … | Storybook 展示剩余 5 条生成示例 |
-
-### column-gap
-
-| 名称 | 结果 |
-|---|---|
 | `column-gap:0` | `column-gap:0;` |
 | `column-gap:1x` | `column-gap:var(--spacing-1x);` |
 | `column-gap:2x` | `column-gap:var(--spacing-2x);` |
-| `column-gap:3x` | `column-gap:var(--spacing-3x);` |
-| `column-gap:4x` | `column-gap:var(--spacing-4x);` |
-| `column-gap:5x` | `column-gap:var(--spacing-5x);` |
-| … | Storybook 展示剩余 5 条生成示例 |
-
-### row-gap
-
-| 名称 | 结果 |
-|---|---|
 | `row-gap:0` | `row-gap:0;` |
 | `row-gap:1x` | `row-gap:var(--spacing-1x);` |
 | `row-gap:2x` | `row-gap:var(--spacing-2x);` |
-| `row-gap:3x` | `row-gap:var(--spacing-3x);` |
-| `row-gap:4x` | `row-gap:var(--spacing-4x);` |
-| `row-gap:5x` | `row-gap:var(--spacing-5x);` |
-| … | Storybook 展示剩余 5 条生成示例 |
+| … | Storybook 展示剩余 24 条生成示例 |
 
 ### column-rule
 

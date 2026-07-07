@@ -55,17 +55,19 @@ describe("audit-standard-stories", () => {
     expect(stories[11]).toEqual({ category: "gradients", property: "border-to", demo: "BorderToDemo" });
   });
 
-  it("keeps column-gap and row-gap immediately after gap in gutters navigation", () => {
+  it("keeps column-gap and row-gap merged into the gap gutters page", () => {
     const properties = uniqueProperties(categories.gutters);
     const stories = parseStandardStories(readFileSync(new URL("../stories/gutters/gutters.stories.tsx", import.meta.url), "utf8"));
 
     expect(properties[0]).toEqual("gap");
-    expect(properties[1]).toEqual("column-gap");
-    expect(properties[2]).toEqual("row-gap");
+    expect(properties[1]).toEqual("column-rule");
+    expect(properties.includes("column-gap")).toEqual(false);
+    expect(properties.includes("row-gap")).toEqual(false);
 
     expect(stories[0]).toEqual({ category: "gutters", property: "gap", demo: "GapDemo" });
-    expect(stories[1]).toEqual({ category: "gutters", property: "column-gap", demo: "ColumnGapDemo" });
-    expect(stories[2]).toEqual({ category: "gutters", property: "row-gap", demo: "RowGapDemo" });
+    expect(stories[1]).toEqual({ category: "gutters", property: "column-rule", demo: "ColumnRuleDemo" });
+    expect(stories.some((story) => story.property === "column-gap")).toEqual(false);
+    expect(stories.some((story) => story.property === "row-gap")).toEqual(false);
   });
 
   it("audits the current standard story surface", () => {
@@ -73,9 +75,9 @@ describe("audit-standard-stories", () => {
 
     expect(audit.summary).toEqual({
       categories: 37,
-      pages: 516,
+      pages: 514,
       tokens: 22343,
-      withDemo: 516,
+      withDemo: 514,
       withoutDemo: 0,
       missingStories: 0,
       extraStories: 0,

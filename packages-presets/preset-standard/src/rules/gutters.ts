@@ -1,43 +1,10 @@
-import type { CSSEntries, CSSValueInput, Rule, RuleContext } from "@teacss/core";
+import type { CSSEntries, Rule, RuleContext } from "@teacss/core";
 import * as constants from "../constants";
-import { colorHandler, h, resolveThemeVariable } from "../helpers";
+import { colorHandler, h, makeStaticRules, resolveThemeVariable } from "../helpers";
 import type { Theme } from "../types";
-
-const breakProperties = ["column-rule-break", "row-rule-break"] as const;
-const ruleProperties = ["column-rule", "row-rule"] as const;
-const insetProperties = ["column-rule-inset", "row-rule-inset"] as const;
-const visibilityItemsProperties = ["column-rule-visibility-items", "row-rule-visibility-items"] as const;
-const colorProperties = ["column-rule-color", "row-rule-color"] as const;
-const styleProperties = ["column-rule-style", "row-rule-style"] as const;
-const widthProperties = ["column-rule-width", "row-rule-width"] as const;
-
-function enumOrEscape(values: readonly string[], value: string): string | undefined {
-  return values.includes(value) ? value : h.bracket.cssvar.global(value);
-}
 
 function spacingScale(theme: Theme, size: string): string | number | undefined {
   return resolveThemeVariable(theme, "spacing", size) ?? h.bracket.cssvar.spacing.global.rem(size);
-}
-
-function widthValue(value: string): string | undefined {
-  if ((constants.gapRuleWidthValues as readonly string[]).includes(value)) return value;
-  return h.bracket.cssvar.global.px(value);
-}
-
-function insetValue(theme: Theme, value: string): string | number | undefined {
-  if ((constants.gapRuleInsetValues as readonly string[]).includes(value)) return value;
-  return spacingScale(theme, value);
-}
-
-function singlePropertyRule(property: string, autocomplete: string, resolve: (value: string, context: RuleContext<Theme>) => CSSValueInput | string | number | undefined): Rule<Theme> {
-  return [
-    new RegExp(`^${property}:(.+)$`),
-    (([, value]: string[], context: RuleContext<Theme>) => {
-      const out = resolve(value, context);
-      return out == null ? undefined : { [property]: out };
-    }) as never,
-    { autocomplete },
-  ];
 }
 
 /**
@@ -46,6 +13,18 @@ function singlePropertyRule(property: string, autocomplete: string, resolve: (va
  * intentionally stay out of presetStandard.
  */
 export const gutters: Rule<Theme>[] = [
+  ...makeStaticRules("column-rule-break", constants.gapRuleBreakValues),
+  ...makeStaticRules("row-rule-break", constants.gapRuleBreakValues),
+  ...makeStaticRules("rule-overlap", constants.ruleOverlapValues),
+  ...makeStaticRules("column-rule-inset", constants.gapRuleInsetValues),
+  ...makeStaticRules("row-rule-inset", constants.gapRuleInsetValues),
+  ...makeStaticRules("column-rule-style", constants.borderStyleValues),
+  ...makeStaticRules("row-rule-style", constants.borderStyleValues),
+  ...makeStaticRules("column-rule-visibility-items", constants.gapRuleVisibilityItemsValues),
+  ...makeStaticRules("row-rule-visibility-items", constants.gapRuleVisibilityItemsValues),
+  ...makeStaticRules("column-rule-width", constants.gapRuleWidthValues),
+  ...makeStaticRules("row-rule-width", constants.gapRuleWidthValues),
+
   [
     /^(gap|column-gap|row-gap):(.+)$/,
     (([, prefix, size]: string[], { theme }: RuleContext<Theme>): CSSEntries | undefined => {
@@ -56,19 +35,25 @@ export const gutters: Rule<Theme>[] = [
     { autocomplete: ["gap:$spacing", "gap:<num>", "gap:normal", "(column-gap|row-gap):<num>"] },
   ],
 
-  ...breakProperties.map((property) => singlePropertyRule(property, `${property}:(normal|none|intersection)`, (value) => enumOrEscape(constants.gapRuleBreakValues, value))),
+  [/^column-rule:(.+)$/, ([, v]) => ({ "column-rule": h.bracket.cssvar.global(v) }), { autocomplete: "column-rule:[]" }],
+  [/^row-rule:(.+)$/, ([, v]) => ({ "row-rule": h.bracket.cssvar.global(v) }), { autocomplete: "row-rule:[]" }],
 
-  ...ruleProperties.map((property) => singlePropertyRule(property, `${property}:[]`, (value) => h.bracket.cssvar.global(value))),
+  [/^column-rule-break:(.+)$/, ([, v]) => ({ "column-rule-break": h.bracket.cssvar(v) }), { autocomplete: "column-rule-break:[]" }],
+  [/^row-rule-break:(.+)$/, ([, v]) => ({ "row-rule-break": h.bracket.cssvar(v) }), { autocomplete: "row-rule-break:[]" }],
+  [/^rule-overlap:(.+)$/, ([, v]) => ({ "rule-overlap": h.bracket.cssvar(v) }), { autocomplete: "rule-overlap:[]" }],
 
-  ...insetProperties.map((property) => singlePropertyRule(property, `${property}:<num>`, (value, { theme }) => insetValue(theme, value))),
+  [/^column-rule-inset:(.+)$/, (([, v]: string[], { theme }: RuleContext<Theme>) => ({ "column-rule-inset": spacingScale(theme, v) })) as never, { autocomplete: "column-rule-inset:<num>" }],
+  [/^row-rule-inset:(.+)$/, (([, v]: string[], { theme }: RuleContext<Theme>) => ({ "row-rule-inset": spacingScale(theme, v) })) as never, { autocomplete: "row-rule-inset:<num>" }],
 
-  ...visibilityItemsProperties.map((property) => singlePropertyRule(property, `${property}:(all|around|between|normal)`, (value) => enumOrEscape(constants.gapRuleVisibilityItemsValues, value))),
+  [/^column-rule-visibility-items:(.+)$/, ([, v]) => ({ "column-rule-visibility-items": h.bracket.cssvar(v) }), { autocomplete: "column-rule-visibility-items:[]" }],
+  [/^row-rule-visibility-items:(.+)$/, ([, v]) => ({ "row-rule-visibility-items": h.bracket.cssvar(v) }), { autocomplete: "row-rule-visibility-items:[]" }],
 
-  singlePropertyRule("rule-overlap", "rule-overlap:(row-over-column|column-over-row)", (value) => enumOrEscape(constants.ruleOverlapValues, value)),
+  [/^column-rule-color:(.+)$/, colorHandler("column-rule-color"), { autocomplete: "column-rule-color:$colors" }],
+  [/^row-rule-color:(.+)$/, colorHandler("row-rule-color"), { autocomplete: "row-rule-color:$colors" }],
 
-  ...colorProperties.map((property): Rule<Theme> => [new RegExp(`^${property}:(.+)$`), colorHandler(property), { autocomplete: `${property}:$colors` }]),
+  [/^column-rule-style:(.+)$/, ([, v]) => ({ "column-rule-style": h.bracket.cssvar(v) }), { autocomplete: "column-rule-style:[]" }],
+  [/^row-rule-style:(.+)$/, ([, v]) => ({ "row-rule-style": h.bracket.cssvar(v) }), { autocomplete: "row-rule-style:[]" }],
 
-  ...styleProperties.map((property) => singlePropertyRule(property, `${property}:(solid|dashed|dotted|double)`, (value) => enumOrEscape(constants.borderStyleValues, value))),
-
-  ...widthProperties.map((property) => singlePropertyRule(property, `${property}:<num>`, (value) => widthValue(value))),
+  [/^column-rule-width:(.+)$/, ([, v]) => ({ "column-rule-width": h.bracket.cssvar.px(v) }), { autocomplete: "column-rule-width:<num>" }],
+  [/^row-rule-width:(.+)$/, ([, v]) => ({ "row-rule-width": h.bracket.cssvar.px(v) }), { autocomplete: "row-rule-width:<num>" }],
 ];

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { standardStory } from "../_vocab/standardStory";
-import { ColumnGapDemo, GapDemo, RowGapDemo } from "../flexbox/FlexboxDemo";
+import { GapDemo } from "../flexbox/FlexboxDemo";
 import {
   ColumnRuleBreakDemo,
   ColumnRuleColorDemo,
@@ -27,8 +27,6 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Gap: Story = standardStory("gutters", "gap", GapDemo);
-export const ColumnGap: Story = standardStory("gutters", "column-gap", ColumnGapDemo);
-export const RowGap: Story = standardStory("gutters", "row-gap", RowGapDemo);
 export const ColumnRule: Story = standardStory("gutters", "column-rule", ColumnRuleDemo);
 export const ColumnRuleBreak: Story = standardStory("gutters", "column-rule-break", ColumnRuleBreakDemo);
 export const ColumnRuleColor: Story = standardStory("gutters", "column-rule-color", ColumnRuleColorDemo);

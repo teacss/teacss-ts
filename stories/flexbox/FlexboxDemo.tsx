@@ -3,7 +3,7 @@ import { cssWideGuidanceRows, cssWideKeywords } from "../_shared/cssWideKeywords
 import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
 import { demoSampleLabelClassName, demoCompactFrame as frame, demoCompactFrameClassName as frameClassName, TokenLabel } from "../_shared/DemoPrimitives";
 import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
-import type { RuleReferenceGroup } from "../_shared/RuleTokenGallery";
+import type { RuleReferenceGroup, RuleReferenceSubgroup } from "../_shared/RuleTokenGallery";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
 import { referenceRows, rowsByValue, tokenValueFromClassName, withAdditionalRows } from "../_shared/tokenReferenceRows";
 import tables from "../_vocab/tables.generated.json";
@@ -24,6 +24,7 @@ const gapSourceHint = "gap:0 gap:normal gap:1x gap:2x gap:3x gap:4x gap:5x gap:6
 const columnGapSourceHint =
   "column-gap:0 column-gap:normal column-gap:1x column-gap:2x column-gap:3x column-gap:4x column-gap:5x column-gap:6x column-gap:7x column-gap:8x column-gap:9x column-gap:2 column-gap:[10px] column-gap:$x column-gap:inherit column-gap:initial column-gap:revert column-gap:revert-layer column-gap:unset";
 const rowGapSourceHint = "row-gap:0 row-gap:normal row-gap:1x row-gap:2x row-gap:3x row-gap:4x row-gap:5x row-gap:6x row-gap:7x row-gap:8x row-gap:9x row-gap:2 row-gap:[10px] row-gap:$x row-gap:inherit row-gap:initial row-gap:revert row-gap:revert-layer row-gap:unset";
+const allGapSourceHint = [gapSourceHint, columnGapSourceHint, rowGapSourceHint].join(" ");
 const flexboxSourceHint = [
   "flex flex-direction:row flex-direction:row-reverse flex-direction:column flex-direction:column-reverse flex-wrap:nowrap flex-wrap:wrap flex-wrap:wrap-reverse flex-nowrap flex-wrap flex-wrap-reverse flex:none flex:initial flex:auto flex:1 flex:2 flex:[2_2_0%] flex:$x flex-basis:auto flex-basis:full flex-basis:content flex-basis:min flex-basis:max flex-basis:fit flex-basis:stretch flex-basis:px flex-basis:1x flex-basis:2 flex-basis:1/2 flex-basis:1c flex-basis:2c flex-basis:3c flex-basis:4c flex-basis:5c flex-basis:6c flex-basis:7c flex-basis:8c flex-basis:9c flex-basis:[10rem] flex-basis:$x flex-basis:inherit flex-basis:initial flex-basis:revert flex-basis:revert-layer flex-basis:unset flex-grow:0 flex-grow:1 flex-grow:2 flex-grow:[--var] flex-grow:$x flex-grow:inherit flex-grow:initial flex-grow:revert flex-grow:revert-layer flex-grow:unset flex-shrink:0 flex-shrink:1 flex-shrink:none flex-shrink:[--var] flex-shrink:$x flex-shrink:inherit flex-shrink:initial flex-shrink:revert flex-shrink:revert-layer flex-shrink:unset order:first order:last order:none order:0 order:1 order:2 order:-2 order:[3] order:$x order:inherit order:initial order:revert order:revert-layer order:unset",
   gapSourceHint,
@@ -35,7 +36,8 @@ const flexboxSourceHint = [
 type FlexboxExampleGroup = CoreExampleGroup<ReactNode>;
 type FlexboxRow = GeneratedGuidanceRow;
 type FlexboxTableName = "flexbox" | "gutters";
-type GapProperty = "gap" | "column-gap" | "row-gap";
+const gapProperties = ["gap", "column-gap", "row-gap"] as const;
+type GapProperty = (typeof gapProperties)[number];
 type FlexboxReferenceRow = {
   className: string;
   css: string;
@@ -236,8 +238,63 @@ function gapSupportedFormRows(property: GapProperty) {
   return [numeric, arbitrary, variable];
 }
 
-function GapTokenReference({ property, rows }: { property: GapProperty; rows: readonly FlexboxRow[] }) {
-  return <FlexboxTokenReference anchorPrefix={`gutters-${property}`} cssKeywordValues={["normal"]} globalKeywordPrefixes={[{ prefix: property, property }]} rows={rows} supportedFormRows={gapSupportedFormRows(property)} themeTokenValues={gapThemeValues} />;
+function gapRowsForProperty(rows: readonly FlexboxRow[], property: GapProperty) {
+  return rows.filter((row) => row.className.startsWith(`${property}:`));
+}
+
+function gapReferenceSections(rows: readonly FlexboxRow[], values: readonly string[]): RuleReferenceSubgroup[] {
+  return gapProperties.map((property) => ({
+    title: property,
+    dataValue: property,
+    rows: referenceRows(rowsByValue(gapRowsForProperty(rows, property), values)),
+  }));
+}
+
+function gapSupportedFormSections(): RuleReferenceSubgroup[] {
+  return gapProperties.map((property) => ({
+    title: property,
+    dataValue: property,
+    rows: referenceRows(gapSupportedFormRows(property)),
+  }));
+}
+
+function gapGlobalKeywordSections(): RuleReferenceSubgroup[] {
+  return gapProperties.map((property) => ({
+    title: property,
+    dataValue: property,
+    rows: referenceRows(globalRows(property, property)),
+  }));
+}
+
+function GapTokenReference({ rows }: { rows: readonly FlexboxRow[] }) {
+  const groups: RuleReferenceGroup[] = [
+    {
+      title: tokenReferenceTitles.themeTokens,
+      dataValue: "theme-tokens",
+      rows: [],
+      sections: gapReferenceSections(rows, gapThemeValues),
+    },
+    {
+      title: tokenReferenceTitles.cssKeywords,
+      dataValue: "css-keywords",
+      rows: [],
+      sections: gapReferenceSections(rows, ["normal"]),
+    },
+    {
+      title: tokenReferenceTitles.supportedForms,
+      dataValue: "supported-forms",
+      rows: [],
+      sections: gapSupportedFormSections(),
+    },
+    {
+      title: tokenReferenceTitles.globalKeywords,
+      dataValue: "global-keywords",
+      rows: [],
+      sections: gapGlobalKeywordSections(),
+    },
+  ];
+
+  return <TokenReferenceGroups anchorPrefix="gutters-gap" groupDataAttribute="data-family" groups={groups} />;
 }
 
 function FlexboxCanvas({ children, examplesNote, intro, reference, referenceNote, title }: { children: ReactNode; examplesNote: ReactNode; intro: ReactNode; reference: ReactNode; referenceNote: ReactNode; title: string }) {
@@ -895,20 +952,14 @@ const gapDemoCopy = {
   gap: {
     coreTitle: "Uniform gap",
     coreNote: "gap:* writes both row and column gaps on flex or grid containers.",
-    intro: "Sets uniform row and column spacing between flex or grid items.",
-    sourceHint: gapSourceHint,
   },
   "column-gap": {
     coreTitle: "Column gap",
     coreNote: "column-gap:* writes the column gap, so columns get horizontal breathing room while row spacing stays separate.",
-    intro: "Sets the column spacing between flex or grid items.",
-    sourceHint: columnGapSourceHint,
   },
   "row-gap": {
     coreTitle: "Row gap",
     coreNote: "row-gap:* writes the row gap, so wrapped rows or grid rows can use their own rhythm.",
-    intro: "Sets the row spacing between flex or grid items.",
-    sourceHint: rowGapSourceHint,
   },
 } as const;
 
@@ -918,68 +969,47 @@ function gapPreviewClassName(property: GapProperty, value: string) {
   return `grid grid-columns:3 row-gap:${value}`;
 }
 
-function GapPropertyDemo({ property }: { property: GapProperty }) {
-  const rows = rowsForFlexbox("gutters", property);
-  const copy = gapDemoCopy[property];
+function GapPreviewCards({ property, values }: { property: GapProperty; values: readonly string[] }) {
   const mode = property === "gap" ? undefined : "grid";
   return (
+    <div className={gapCardGridClassName}>
+      {values.map((value) => (
+        <GapPreviewCard key={`${property}:${value}`} label={`${property}:${value}`} className={gapPreviewClassName(property, value)} mode={mode} style={value === "$x" ? ({ "--x": "18px" } as CSSProperties) : undefined} />
+      ))}
+    </div>
+  );
+}
+
+export function GapDemo() {
+  const rows = rowsForFlexbox("gutters", "gap");
+  return (
     <FlexboxCanvas
-      title={property}
-      intro={copy.intro}
-      examplesNote={`Core ${property} examples: theme spacing tokens, supported value forms, and cascade keywords.`}
-      reference={<GapTokenReference property={property} rows={rows} />}
-      referenceNote={`Theme spacing tokens, CSS normal, TeaCSS-supported forms, and global keywords for ${property}.`}
+      title="gap"
+      intro="Sets uniform, column, or row spacing between flex or grid items."
+      examplesNote="Core gap examples: uniform gap, column gap, row gap, supported value forms, and cascade keywords."
+      reference={<GapTokenReference rows={rows} />}
+      referenceNote="Theme spacing tokens, CSS normal, TeaCSS-supported forms, and global keywords for gap, column-gap, and row-gap."
     >
       <FlexboxCoreExamples
-        sourceHint={copy.sourceHint}
+        sourceHint={allGapSourceHint}
         groups={[
-          {
-            title: copy.coreTitle,
-            note: copy.coreNote,
-            samples: [
-              <div key={property} className={gapCardGridClassName}>
-                {gapValues.map((value) => (
-                  <GapPreviewCard key={value} label={`${property}:${value}`} className={gapPreviewClassName(property, value)} mode={mode} />
-                ))}
-              </div>,
-            ],
-          },
+          ...gapProperties.map((property) => ({
+            title: gapDemoCopy[property].coreTitle,
+            note: gapDemoCopy[property].coreNote,
+            samples: [<GapPreviewCards key={property} property={property} values={gapValues} />],
+          })),
           {
             title: "Supported value forms",
-            note: `Numeric scale values, bracket syntax, and value-side variables cover authored ${property} values.`,
-            samples: [
-              <div key="supported" className={gapCardGridClassName}>
-                <GapPreviewCard label={`${property}:2`} className={gapPreviewClassName(property, "2")} mode={mode} />
-                <GapPreviewCard label={`${property}:[10px]`} className={gapPreviewClassName(property, "[10px]")} mode={mode} />
-                <GapPreviewCard label={`${property}:$x`} className={gapPreviewClassName(property, "$x")} mode={mode} style={{ "--x": "18px" } as CSSProperties} />
-              </div>,
-            ],
+            note: "Numeric scale values, bracket syntax, and value-side variables cover authored gap values for the shorthand and directional longhands.",
+            samples: [<GapPreviewCards key="supported" property="gap" values={["2", "[10px]", "$x"]} />, <GapPreviewCards key="supported-column" property="column-gap" values={["2", "[10px]", "$x"]} />, <GapPreviewCards key="supported-row" property="row-gap" values={["2", "[10px]", "$x"]} />],
           },
           {
             title: "Global keywords",
-            note: `Cascade keywords let ${property} inherit, reset, or roll back through the cascade.`,
-            samples: [
-              <div key="globals" className={gapCardGridClassName}>
-                {gapGlobalValues.map((value) => (
-                  <GapPreviewCard key={`${property}:${value}`} label={`${property}:${value}`} className={gapPreviewClassName(property, value)} mode={mode} />
-                ))}
-              </div>,
-            ],
+            note: "Cascade keywords let gap utilities inherit, reset, or roll back through the cascade.",
+            samples: gapProperties.map((property) => <GapPreviewCards key={`globals-${property}`} property={property} values={gapGlobalValues} />),
           },
         ]}
       />
     </FlexboxCanvas>
   );
-}
-
-export function GapDemo() {
-  return <GapPropertyDemo property="gap" />;
-}
-
-export function ColumnGapDemo() {
-  return <GapPropertyDemo property="column-gap" />;
-}
-
-export function RowGapDemo() {
-  return <GapPropertyDemo property="row-gap" />;
 }

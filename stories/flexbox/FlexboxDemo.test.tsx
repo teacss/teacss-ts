@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { ColumnGapDemo, FlexBasisDemo, FlexDirectionDemo, FlexGrowDemo, FlexShrinkDemo, FlexWrapDemo, GapDemo, OrderDemo, RowGapDemo } from "./FlexboxDemo";
+import { FlexBasisDemo, FlexDirectionDemo, FlexGrowDemo, FlexShrinkDemo, FlexWrapDemo, GapDemo, OrderDemo } from "./FlexboxDemo";
 
 describe("FlexDirectionDemo", () => {
   it("organizes examples across implemented flex-direction forms", () => {
@@ -138,12 +138,12 @@ describe("FlexWrapDemo", () => {
 });
 
 describe("GapDemo", () => {
-  it("organizes examples around the gap shorthand only", () => {
+  it("organizes examples around gap, column-gap, and row-gap", () => {
     const html = renderToStaticMarkup(<GapDemo />);
 
     expect(html.includes("Uniform gap")).toEqual(true);
-    expect(html.includes("Column gap")).toEqual(false);
-    expect(html.includes("Row gap")).toEqual(false);
+    expect(html.includes("Column gap")).toEqual(true);
+    expect(html.includes("Row gap")).toEqual(true);
     expect(html.includes("Supported value forms")).toEqual(true);
     expect(html.includes("Global keywords")).toEqual(true);
     expect(html.includes("gap:0")).toEqual(true);
@@ -158,21 +158,6 @@ describe("GapDemo", () => {
     expect(html.includes("gap:revert")).toEqual(true);
     expect(html.includes("gap:revert-layer")).toEqual(true);
     expect(html.includes("gap:unset")).toEqual(true);
-    expect(html.includes("column-gap:")).toEqual(false);
-    expect(html.includes("row-gap:")).toEqual(false);
-    expect(html.includes("data-reference-subgroup")).toEqual(false);
-    expect(html.includes("gap-x:")).toEqual(false);
-    expect(html.includes("gap-y:")).toEqual(false);
-  });
-});
-
-describe("ColumnGapDemo", () => {
-  it("organizes examples around column-gap only", () => {
-    const html = renderToStaticMarkup(<ColumnGapDemo />);
-
-    expect(html.includes("Column gap")).toEqual(true);
-    expect(html.includes("Uniform gap")).toEqual(false);
-    expect(html.includes("Row gap")).toEqual(false);
     expect(html.includes("column-gap:0")).toEqual(true);
     expect(html.includes("column-gap:normal")).toEqual(true);
     expect(html.includes("column-gap:1x")).toEqual(true);
@@ -181,19 +166,10 @@ describe("ColumnGapDemo", () => {
     expect(html.includes("column-gap:[10px]")).toEqual(true);
     expect(html.includes("column-gap:$x")).toEqual(true);
     expect(html.includes("column-gap:inherit")).toEqual(true);
+    expect(html.includes("column-gap:initial")).toEqual(true);
+    expect(html.includes("column-gap:revert")).toEqual(true);
+    expect(html.includes("column-gap:revert-layer")).toEqual(true);
     expect(html.includes("column-gap:unset")).toEqual(true);
-    expect(html.includes("row-gap:")).toEqual(false);
-    expect(html.includes("gap-x:")).toEqual(false);
-  });
-});
-
-describe("RowGapDemo", () => {
-  it("organizes examples around row-gap only", () => {
-    const html = renderToStaticMarkup(<RowGapDemo />);
-
-    expect(html.includes("Row gap")).toEqual(true);
-    expect(html.includes("Uniform gap")).toEqual(false);
-    expect(html.includes("Column gap")).toEqual(false);
     expect(html.includes("row-gap:0")).toEqual(true);
     expect(html.includes("row-gap:normal")).toEqual(true);
     expect(html.includes("row-gap:1x")).toEqual(true);
@@ -202,8 +178,12 @@ describe("RowGapDemo", () => {
     expect(html.includes("row-gap:[10px]")).toEqual(true);
     expect(html.includes("row-gap:$x")).toEqual(true);
     expect(html.includes("row-gap:inherit")).toEqual(true);
+    expect(html.includes("row-gap:initial")).toEqual(true);
+    expect(html.includes("row-gap:revert")).toEqual(true);
+    expect(html.includes("row-gap:revert-layer")).toEqual(true);
     expect(html.includes("row-gap:unset")).toEqual(true);
-    expect(html.includes("column-gap:")).toEqual(false);
+    expect(html.includes("data-reference-subgroup")).toEqual(true);
+    expect(html.includes("gap-x:")).toEqual(false);
     expect(html.includes("gap-y:")).toEqual(false);
   });
 });
