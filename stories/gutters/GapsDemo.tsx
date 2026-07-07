@@ -16,6 +16,36 @@ const boardGuideStyle: CSSProperties = {
   backgroundImage:
     "linear-gradient(to right, transparent 0 42px, var(--preview-column-rule) 42px 54px, transparent 54px 96px, var(--preview-column-rule) 96px 108px, transparent 108px), linear-gradient(to bottom, transparent 0 32px, var(--preview-row-rule) 32px 44px, transparent 44px 76px, var(--preview-row-rule) 76px 88px, transparent 88px)",
 };
+const continuousBreakOverlayStyle: CSSProperties = {
+  position: "absolute",
+  inset: 0,
+  pointerEvents: "none",
+  backgroundImage:
+    "linear-gradient(to right, transparent 0 47px, var(--preview-continuous-rule) 47px 49px, transparent 49px 101px, var(--preview-continuous-rule) 101px 103px, transparent 103px), linear-gradient(to bottom, transparent 0 37px, var(--preview-continuous-rule) 37px 39px, transparent 39px 81px, var(--preview-continuous-rule) 81px 83px, transparent 83px)",
+};
+const junctionBreakOverlayStyle: CSSProperties = {
+  position: "absolute",
+  inset: 0,
+  pointerEvents: "none",
+  backgroundImage:
+    "radial-gradient(circle at 48px 38px, var(--preview-junction-rule) 0 5px, transparent 5.5px), radial-gradient(circle at 102px 38px, var(--preview-junction-rule) 0 5px, transparent 5.5px), radial-gradient(circle at 48px 82px, var(--preview-junction-rule) 0 5px, transparent 5.5px), radial-gradient(circle at 102px 82px, var(--preview-junction-rule) 0 5px, transparent 5.5px)",
+};
+
+type BoardCell = {
+  key: string;
+  label: ReactNode;
+  style?: CSSProperties;
+};
+
+const defaultBoardCells: BoardCell[] = Array.from({ length: 9 }, (_, index) => ({ key: `cell-${index}`, label: index + 1 }));
+const breakBoardCells = [
+  { key: "span-inline-start", label: "1-2", style: { gridColumn: "1 / span 2", gridRow: "1" } },
+  { key: "inline-end", label: "3", style: { gridColumn: "3", gridRow: "1" } },
+  { key: "span-block-start", label: "4/7", style: { gridColumn: "1", gridRow: "2 / span 2" } },
+  { key: "center", label: "5", style: { gridColumn: "2", gridRow: "2" } },
+  { key: "block-middle-end", label: "6", style: { gridColumn: "3", gridRow: "2" } },
+  { key: "span-inline-end", label: "8-9", style: { gridColumn: "2 / span 2", gridRow: "3" } },
+] satisfies BoardCell[];
 
 const breakTokens = {
   rule: ["rule-break:normal", "rule-break:none", "rule-break:intersection"] as const,
@@ -60,10 +90,14 @@ const activeRuleGuide = "rgba(15, 118, 110, 0.62)";
 const inactiveRuleGuide = "transparent";
 const redRuleGuide = "rgba(220, 38, 38, 0.72)";
 const currentRuleGuide = "color-mix(in oklab, currentColor 72%, transparent)";
+const normalBreakGuide = "rgba(15, 118, 110, 0.42)";
+const continuousBreakGuide = "rgba(15, 118, 110, 0.82)";
 
 type GapExampleSample = {
   token: string;
   columnColor?: string;
+  junctionColor?: string;
+  layout?: "break";
   rowColor?: string;
   mode?: string;
 };
@@ -301,7 +335,7 @@ function GutterCoreExamples({ groups }: { groups: readonly GapExampleGroup[] }) 
         <div className={demoSampleGridClassName}>
           {group.samples.map((sample) => (
             <LabeledSample key={sample.token} label={sample.token}>
-              <GapBoard token={sample.token} columnColor={sample.columnColor} rowColor={sample.rowColor} mode={sample.mode} />
+              <GapBoard token={sample.token} columnColor={sample.columnColor} rowColor={sample.rowColor} junctionColor={sample.junctionColor} layout={sample.layout} mode={sample.mode} />
             </LabeledSample>
           ))}
         </div>
@@ -334,11 +368,18 @@ export function GapsSourceScanAnchors() {
   );
 }
 
-function GapBoard({ token, columnColor = "#0f766e66", rowColor = "#0f766e66", mode, children }: { token: string; columnColor?: string; rowColor?: string; mode?: string; children?: ReactNode }) {
+function breakOverlayStyle(mode: string | undefined) {
+  if (mode === "none") return { ...continuousBreakOverlayStyle, "--preview-continuous-rule": continuousBreakGuide } as CSSProperties;
+  if (mode === "intersection") return junctionBreakOverlayStyle;
+}
+
+function GapBoard({ token, columnColor = "#0f766e66", rowColor = "#0f766e66", junctionColor = "transparent", layout, mode, children }: { token: string; columnColor?: string; rowColor?: string; junctionColor?: string; layout?: "break"; mode?: string; children?: ReactNode }) {
   const style = {
     ...boardGuideStyle,
+    position: "relative",
     "--preview-column-rule": columnColor,
     "--preview-row-rule": rowColor,
+    "--preview-junction-rule": junctionColor,
     "--rule": "2px solid currentColor",
     "--inset": "8px",
     "--visibility": "between",
@@ -347,14 +388,17 @@ function GapBoard({ token, columnColor = "#0f766e66", rowColor = "#0f766e66", mo
     "--ruleWidth": "3px",
   } as CSSProperties;
   const classes = token;
+  const cells = layout === "break" ? breakBoardCells : defaultBoardCells;
+  const overlayStyle = layout === "break" ? breakOverlayStyle(mode) : undefined;
 
   return (
-    <div data-example-mode={mode} className={`${classes} ${boardClassName}`} style={style} role="img" aria-label={token}>
-      {Array.from({ length: 9 }, (_, index) => (
-        <span key={index} className={cellClassName}>
-          {children ?? index + 1}
+    <div data-example-layout={layout} data-example-mode={mode} className={`${classes} ${boardClassName}`} style={style} role="img" aria-label={token}>
+      {cells.map((cell) => (
+        <span key={cell.key} className={cellClassName} style={cell.style}>
+          {children ?? cell.label}
         </span>
       ))}
+      {overlayStyle ? <span aria-hidden style={overlayStyle} /> : null}
     </div>
   );
 }
@@ -370,16 +414,41 @@ function ruleFamilyGroups(tokens: Record<RuleAxis, readonly string[]>, labels: R
 }
 
 function BreakDemo() {
-  const labels = { rule: "rule-break", column: "column-rule-break", row: "row-rule-break" };
+  const groups: GapExampleGroup[] = [
+    {
+      title: "Default break behavior",
+      note: "rule-break:normal leaves break placement to the formatter, so the preview keeps the standard gap decoration weight.",
+      samples: [{ token: breakTokens.rule[0], columnColor: normalBreakGuide, rowColor: normalBreakGuide, layout: "break", mode: "normal" }],
+    },
+    {
+      title: "Continuous segments",
+      note: "rule-break:none keeps decoration segments visually continuous when spanning content crosses gaps.",
+      samples: [{ token: breakTokens.rule[1], columnColor: continuousBreakGuide, rowColor: continuousBreakGuide, layout: "break", mode: "none" }],
+    },
+    {
+      title: "Intersection breaks",
+      note: "rule-break:intersection emphasizes row and column junctions where the decoration is allowed to split.",
+      samples: [{ token: breakTokens.rule[2], columnColor: redRuleGuide, rowColor: redRuleGuide, junctionColor: redRuleGuide, layout: "break", mode: "intersection" }],
+    },
+    {
+      title: "Axis-specific breaks",
+      note: "column-rule-break and row-rule-break scope the same break choice to one decorated axis.",
+      samples: [
+        { token: breakTokens.column[2], columnColor: redRuleGuide, rowColor: inactiveRuleGuide, junctionColor: redRuleGuide, layout: "break", mode: "intersection" },
+        { token: breakTokens.row[2], columnColor: inactiveRuleGuide, rowColor: redRuleGuide, junctionColor: redRuleGuide, layout: "break", mode: "intersection" },
+      ],
+    },
+  ];
+
   return (
     <DemoCanvasWithReference
       title="rule-break"
       intro="Controls where visible gap decoration segments stop when items span across gaps."
-      examplesNote="Core break keywords: normal browser behavior, continuous decoration, and explicit intersection breaks."
+      examplesNote="Core break forms: default behavior, continuous segments, intersection breaks, and axis-specific overrides."
       reference={<GutterTokenReference property="rule-break" cssKeywordValues={["normal", "none", "intersection"]} />}
       referenceNote="CSS keywords and global keywords for rule-break, column-rule-break, and row-rule-break."
     >
-      <GutterCoreExamples groups={ruleFamilyGroups(breakTokens, labels, "Choose whether gap decoration segments break normally, stay continuous, or split at intersections.")} />
+      <GutterCoreExamples groups={groups} />
     </DemoCanvasWithReference>
   );
 }
