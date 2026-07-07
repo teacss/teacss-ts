@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { BorderRadiusDemo, OutlineColorDemo, OutlineDemo, OutlineOffsetDemo, OutlineStyleDemo, OutlineWidthDemo } from "./BordersDemo";
+import { BorderColorDemo, BorderDemo, BorderRadiusDemo, BorderStyleDemo, BorderWidthDemo, OutlineColorDemo, OutlineDemo, OutlineOffsetDemo, OutlineStyleDemo, OutlineWidthDemo } from "./BordersDemo";
 
 function countOccurrences(source: string, needle: string) {
   return source.split(needle).length - 1;
@@ -42,6 +42,70 @@ describe("BorderRadiusDemo", () => {
     expect(html.includes(">radius-t</p>")).toEqual(false);
     expect(html.includes(">radius-s</p>")).toEqual(false);
     expect(html.includes(">radius-ss</p>")).toEqual(false);
+  });
+});
+
+describe("Border demos", () => {
+  it("organizes border core examples like outlines with concrete groups", () => {
+    const html = renderToStaticMarkup(<BorderDemo />);
+
+    expect(countOccurrences(html, 'data-border-example-row=""')).toEqual(5);
+    expect(html.includes(">Default border</h4>")).toEqual(true);
+    expect(html.includes(">Logical axes</h4>")).toEqual(true);
+    expect(html.includes(">Physical sides</h4>")).toEqual(true);
+    expect(html.includes(">Logical sides</h4>")).toEqual(true);
+    expect(html.includes(">Supported value forms</h4>")).toEqual(true);
+    expect(html.includes("border border-color:current")).toEqual(true);
+    expect(html.includes("border-x border-color:teal-500")).toEqual(true);
+    expect(html.includes("border-s border-color:jade-500")).toEqual(true);
+    expect(html.includes("border:[2px_solid_#0f766e]")).toEqual(true);
+  });
+
+  it("keeps border longhand examples visible with explicit border composition", () => {
+    const widthHtml = renderToStaticMarkup(<BorderWidthDemo />);
+    const styleHtml = renderToStaticMarkup(<BorderStyleDemo />);
+    const colorHtml = renderToStaticMarkup(<BorderColorDemo />);
+
+    expect(widthHtml.includes("border border-width:1")).toEqual(true);
+    expect(widthHtml.includes("border border-width:$lineWidth|3px")).toEqual(true);
+    expect(styleHtml.includes("border border-style:dashed border-color:pink-500")).toEqual(true);
+    expect(styleHtml.includes("border border-style:$lineStyle|dotted border-color:pink-500")).toEqual(true);
+    expect(colorHtml.includes("border border-color:$line|#0f766e")).toEqual(true);
+  });
+
+  it("labels border token reference subgroups by CSS property", () => {
+    const borderHtml = renderToStaticMarkup(<BorderDemo />);
+    const widthHtml = renderToStaticMarkup(<BorderWidthDemo />);
+    const styleHtml = renderToStaticMarkup(<BorderStyleDemo />);
+    const colorHtml = renderToStaticMarkup(<BorderColorDemo />);
+
+    expect(borderHtml.includes('data-reference-subgroup="border"')).toEqual(true);
+    expect(borderHtml.includes('data-reference-subgroup="border-inline"')).toEqual(true);
+    expect(borderHtml.includes('data-reference-subgroup="border-block-start"')).toEqual(true);
+    expect(borderHtml.includes(">border</p>")).toEqual(true);
+    expect(borderHtml.includes(">border-x</p>")).toEqual(false);
+    expect(borderHtml.includes("--color-border")).toEqual(true);
+    expect(borderHtml.includes("#D9D9D9")).toEqual(true);
+
+    expect(widthHtml.includes('data-reference-subgroup="border-width"')).toEqual(true);
+    expect(widthHtml.includes('data-reference-subgroup="border-inline-width"')).toEqual(true);
+    expect(widthHtml.includes('data-reference-subgroup="border-top-width"')).toEqual(true);
+    expect(widthHtml.includes(">border-width</p>")).toEqual(true);
+    expect(widthHtml.includes("border-width:[3px]")).toEqual(true);
+
+    expect(styleHtml.includes('data-reference-subgroup="border-style"')).toEqual(true);
+    expect(styleHtml.includes('data-reference-subgroup="border-inline-style"')).toEqual(true);
+    expect(styleHtml.includes('data-reference-subgroup="border-top-style"')).toEqual(true);
+    expect(styleHtml.includes(">border-style</p>")).toEqual(true);
+    expect(styleHtml.includes("border-style:[dashed]")).toEqual(true);
+
+    expect(colorHtml.includes('data-reference-subgroup="border-color"')).toEqual(true);
+    expect(colorHtml.includes('data-reference-subgroup="border-inline-color"')).toEqual(true);
+    expect(colorHtml.includes('data-reference-subgroup="border-top-color"')).toEqual(true);
+    expect(colorHtml.includes(">border-color</p>")).toEqual(true);
+    expect(colorHtml.includes("border-color:red-800/50")).toEqual(true);
+
+    expect(`${borderHtml}${widthHtml}${styleHtml}${colorHtml}`.includes("--T-border-style")).toEqual(false);
   });
 });
 
