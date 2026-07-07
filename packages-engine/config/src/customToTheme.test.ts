@@ -37,8 +37,8 @@ describe("customToTheme — modes", () => {
     expect(customToTheme(blocks, KEYS).theme).toEqual({ modes: { dark: { colors: { slate: { "500": "#94a3b8" } } } } });
   });
   test("@custom dark semantic color -> theme.modes.dark.semanticColors[role]", () => {
-    const blocks: EntryCustomBlock[] = [{ mode: "dark", declarations: [{ property: "--color-panel", value: "#111" }] }];
-    expect(customToTheme(blocks, KEYS).theme).toEqual({ modes: { dark: { semanticColors: { panel: "#111" } } } });
+    const blocks: EntryCustomBlock[] = [{ mode: "dark", declarations: [{ property: "--color-foreground", value: "#111" }] }];
+    expect(customToTheme(blocks, KEYS).theme).toEqual({ modes: { dark: { semanticColors: { foreground: "#111" } } } });
   });
   test("base + dark merge into one patch", () => {
     const blocks: EntryCustomBlock[] = [

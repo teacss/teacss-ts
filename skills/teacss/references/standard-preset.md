@@ -43,7 +43,7 @@ context-dependent guessing.
   `100`, `150`, `200`, `300`, `400`, `500`, `600`, `700`, `800`, `850`,
   `900`, `950`.
 - `theme.semanticColors` defines role variables such as `--color-background`,
-  `--color-foreground`, `--color-panel`, and `--color-border`.
+  `--color-foreground`, and `--color-border`.
 - `@custom --color-brand-500` registers a palette value; `@custom
   --color-border` registers a semantic color role. Avoid semantic roles ending
   in numeric palette steps.

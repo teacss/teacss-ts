@@ -18,7 +18,7 @@ export interface ThemeAnimation {
 export interface Theme {
   /** Named color palette; each color is a 12-step scale `100...950` (#13, v00.32). */
   colors?: ColorPalette;
-  /** Semantic color roles such as `background`, `foreground`, `panel`, and `border`. */
+  /** Semantic color roles such as `background`, `foreground`, and `border`. */
   semanticColors?: SemanticColors;
   breakpoint?: Record<string, string>;
   container?: Record<string, string>;
