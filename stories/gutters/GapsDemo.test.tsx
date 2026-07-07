@@ -53,8 +53,15 @@ describe("RuleBreakDemo", () => {
     expect(html.includes('data-example-mode="none"')).toEqual(true);
     expect(html.includes('data-example-mode="intersection"')).toEqual(true);
     expect(countOccurrences(html, 'data-example-layout="break"')).toEqual(5);
+    expect(html.includes('data-break-axis="rule"')).toEqual(true);
+    expect(html.includes('data-break-axis="column"')).toEqual(true);
+    expect(html.includes('data-break-axis="row"')).toEqual(true);
+    expect(html.includes('data-break-mode="normal"')).toEqual(true);
+    expect(html.includes('data-break-mode="none"')).toEqual(true);
+    expect(html.includes('data-break-mode="intersection"')).toEqual(true);
+    expect(html.includes('data-break-width="2"')).toEqual(true);
     expect(html.includes(">1-2</span>")).toEqual(true);
-    expect(html.includes("--preview-continuous-rule:rgba(15, 118, 110, 0.82)")).toEqual(true);
+    expect(html.includes("--preview-break-rule:rgba(15, 118, 110, 0.82)")).toEqual(true);
     expect(html.includes("--preview-junction-rule:rgba(220, 38, 38, 0.72)")).toEqual(true);
     expect(html.includes("--preview-column-rule:transparent")).toEqual(true);
     expect(html.includes("--preview-row-rule:transparent")).toEqual(true);
@@ -79,10 +86,15 @@ describe("RuleColorDemo", () => {
     expect(html.includes("rule-color:$ruleColor")).toEqual(true);
     expect(html.includes("column-rule-color:$ruleColor")).toEqual(true);
     expect(html.includes("row-rule-color:$ruleColor")).toEqual(true);
+    expect(countOccurrences(html, 'data-example-layout="color"')).toEqual(9);
     expect(html.includes('data-example-mode="color-list"')).toEqual(true);
-    expect(html.includes("--preview-column-rule:rgba(220, 38, 38, 0.72)")).toEqual(true);
-    expect(html.includes("--preview-row-rule:rgba(37, 99, 235, 0.72)")).toEqual(true);
-    expect(html.includes("--preview-column-rule-alt:rgba(37, 99, 235, 0.72)")).toEqual(true);
+    expect(html.includes('data-color-axis="rule"')).toEqual(true);
+    expect(html.includes('data-color-axis="column"')).toEqual(true);
+    expect(html.includes('data-color-axis="row"')).toEqual(true);
+    expect(html.includes('data-color-width="2"')).toEqual(true);
+    expect(html.includes("--preview-color-primary:rgba(220, 38, 38, 0.72)")).toEqual(true);
+    expect(html.includes("--preview-color-secondary:rgba(37, 99, 235, 0.72)")).toEqual(true);
+    expect(html.includes("--preview-column-rule:transparent")).toEqual(true);
     expect(html.includes("--preview-row-rule:transparent")).toEqual(true);
   });
 });
@@ -108,6 +120,7 @@ describe("RuleInsetDemo", () => {
     expect(html.includes('data-example-mode="spacing-inset"')).toEqual(true);
     expect(html.includes('data-example-mode="junction-inset"')).toEqual(true);
     expect(html.includes('data-example-mode="variable-inset"')).toEqual(true);
+    expect(html.includes('data-inset-width="2"')).toEqual(true);
     expect(html.includes("--preview-cap-inset:8px")).toEqual(true);
     expect(html.includes("--preview-junction-inset:14px")).toEqual(true);
     expect(html.includes("--preview-column-rule:transparent")).toEqual(true);
@@ -148,6 +161,7 @@ describe("RuleVisibilityItemsDemo", () => {
     expect(html.includes('data-visibility-segment="start"')).toEqual(true);
     expect(html.includes('data-visibility-segment="center"')).toEqual(true);
     expect(html.includes('data-visibility-segment="end"')).toEqual(true);
+    expect(html.includes('data-visibility-width="2"')).toEqual(true);
     expect(html.includes("--preview-visibility-rule:rgba(15, 118, 110, 0.72)")).toEqual(true);
     expect(html.includes("--preview-column-rule:transparent")).toEqual(true);
     expect(html.includes("--preview-row-rule:transparent")).toEqual(true);
@@ -170,6 +184,7 @@ describe("RuleOverlapDemo", () => {
     expect(html.includes('data-overlap-top-axis="column"')).toEqual(true);
     expect(countOccurrences(html, 'data-overlap-line="row"')).toEqual(4);
     expect(countOccurrences(html, 'data-overlap-line="column"')).toEqual(4);
+    expect(html.includes('data-overlap-width="2"')).toEqual(true);
     expect(html.includes("--preview-overlap-row-rule:rgba(220, 38, 38, 0.72)")).toEqual(true);
     expect(html.includes("--preview-overlap-column-rule:rgba(37, 99, 235, 0.72)")).toEqual(true);
     expect(html.includes("--preview-column-rule:transparent")).toEqual(true);
@@ -207,6 +222,7 @@ describe("RuleStyleDemo", () => {
     expect(html.includes('data-style-kind="solid"')).toEqual(true);
     expect(html.includes('data-style-kind="dashed"')).toEqual(true);
     expect(html.includes('data-style-kind="dotted"')).toEqual(true);
+    expect(html.includes('data-style-width="2"')).toEqual(true);
     expect(html.includes("--preview-style-rule:rgba(15, 118, 110, 0.72)")).toEqual(true);
     expect(html.includes("--preview-column-rule:transparent")).toEqual(true);
     expect(html.includes("--preview-row-rule:transparent")).toEqual(true);

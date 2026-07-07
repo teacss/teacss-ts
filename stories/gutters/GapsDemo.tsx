@@ -16,26 +16,36 @@ const boardGuideStyle: CSSProperties = {
   backgroundImage:
     "linear-gradient(to right, transparent 0 42px, var(--preview-column-rule) 42px 54px, transparent 54px 96px, var(--preview-column-rule-alt) 96px 108px, transparent 108px), linear-gradient(to bottom, transparent 0 32px, var(--preview-row-rule) 32px 44px, transparent 44px 76px, var(--preview-row-rule-alt) 76px 88px, transparent 88px)",
 };
-const continuousBreakOverlayStyle: CSSProperties = {
-  position: "absolute",
-  inset: 0,
-  pointerEvents: "none",
-  backgroundImage:
-    "linear-gradient(to right, transparent 0 47px, var(--preview-continuous-rule) 47px 49px, transparent 49px 101px, var(--preview-continuous-rule) 101px 103px, transparent 103px), linear-gradient(to bottom, transparent 0 37px, var(--preview-continuous-rule) 37px 39px, transparent 39px 81px, var(--preview-continuous-rule) 81px 83px, transparent 83px)",
-};
-const junctionBreakOverlayStyle: CSSProperties = {
-  position: "absolute",
-  inset: 0,
-  pointerEvents: "none",
-  backgroundImage:
-    "radial-gradient(circle at 48px 38px, var(--preview-junction-rule) 0 5px, transparent 5.5px), radial-gradient(circle at 102px 38px, var(--preview-junction-rule) 0 5px, transparent 5.5px), radial-gradient(circle at 48px 82px, var(--preview-junction-rule) 0 5px, transparent 5.5px), radial-gradient(circle at 102px 82px, var(--preview-junction-rule) 0 5px, transparent 5.5px)",
-};
 const boardPaddingPx = 8;
 const boardContentWidthPx = 150;
 const boardContentHeightPx = 120;
 const boardRuleThicknessPx = 12;
+const defaultRuleLineWidthPx = 2;
+const defaultRuleLineOffsetPx = boardRuleThicknessPx / 2 - defaultRuleLineWidthPx / 2;
 const boardColumnRuleX = [42, 96] as const;
 const boardRowRuleY = [32, 76] as const;
+const breakOverlayStyle: CSSProperties = {
+  position: "absolute",
+  inset: `${boardPaddingPx}px`,
+  pointerEvents: "none",
+};
+const breakLineStyle: CSSProperties = {
+  position: "absolute",
+  borderRadius: "999px",
+};
+const breakJunctionStyle: CSSProperties = {
+  position: "absolute",
+  borderRadius: "999px",
+  backgroundColor: "var(--preview-junction-rule)",
+};
+const colorOverlayStyle: CSSProperties = {
+  position: "absolute",
+  inset: `${boardPaddingPx}px`,
+  pointerEvents: "none",
+};
+const colorLineStyle: CSSProperties = {
+  position: "absolute",
+};
 const insetOverlayStyle: CSSProperties = {
   position: "absolute",
   inset: `${boardPaddingPx}px`,
@@ -69,8 +79,8 @@ const styleOverlayStyle: CSSProperties = {
 const styleLineStyle: CSSProperties = {
   position: "absolute",
 };
-const styleLineWidthPx = 4;
-const styleLineOffsetPx = boardRuleThicknessPx / 2 - styleLineWidthPx / 2;
+const styleLineWidthPx = defaultRuleLineWidthPx;
+const styleLineOffsetPx = defaultRuleLineOffsetPx;
 const widthOverlayStyle: CSSProperties = {
   position: "absolute",
   inset: `${boardPaddingPx}px`,
@@ -173,6 +183,23 @@ type RulePreview = {
   width?: number;
 };
 
+type BreakMode = "intersection" | "none" | "normal";
+
+type BreakPreview = {
+  axis: RuleAxis;
+  color?: string;
+  junctionColor?: string;
+  mode: BreakMode;
+  width?: number;
+};
+
+type ColorPreview = {
+  axis: RuleAxis;
+  primaryColor: string;
+  secondaryColor?: string;
+  width?: number;
+};
+
 type InsetPreview = {
   axis: RuleAxis;
   capInset: number;
@@ -210,10 +237,12 @@ type VisibilityItemsPreview = {
   mode: VisibilityItemsMode;
 };
 
-type GapExampleLayout = "break" | "inset" | "overlap" | "rule" | "style" | "visibility" | "width";
+type GapExampleLayout = "break" | "color" | "inset" | "overlap" | "rule" | "style" | "visibility" | "width";
 
 type GapExampleSample = {
   token: string;
+  breakPreview?: BreakPreview;
+  colorPreview?: ColorPreview;
   columnColor?: string;
   columnColorAlt?: string;
   insetPreview?: InsetPreview;
@@ -463,6 +492,8 @@ function GutterCoreExamples({ groups }: { groups: readonly GapExampleGroup[] }) 
             <LabeledSample key={sample.token} label={sample.token}>
               <GapBoard
                 token={sample.token}
+                breakPreview={sample.breakPreview}
+                colorPreview={sample.colorPreview}
                 columnColor={sample.columnColor}
                 columnColorAlt={sample.columnColorAlt}
                 rowColor={sample.rowColor}
@@ -501,11 +532,6 @@ export function GapsSourceScanAnchors() {
   );
 }
 
-function breakOverlayStyle(mode: string | undefined) {
-  if (mode === "none") return { ...continuousBreakOverlayStyle, "--preview-continuous-rule": continuousBreakGuide } as CSSProperties;
-  if (mode === "intersection") return junctionBreakOverlayStyle;
-}
-
 function ruleGuide(axis: RuleAxis, width = 2, lineStyle: RuleLineStyle = "solid", color = activeRuleGuide): Omit<GapExampleSample, "mode" | "token"> {
   return {
     columnColor: inactiveRuleGuide,
@@ -540,6 +566,83 @@ function RuleShorthandOverlay({ preview }: { preview: RulePreview }) {
   );
 }
 
+function breakGuide(axis: RuleAxis, mode: BreakMode, color = mode === "normal" ? normalBreakGuide : activeRuleGuide, junctionColor = mode === "intersection" ? redRuleGuide : inactiveRuleGuide): Omit<GapExampleSample, "mode" | "token"> {
+  return {
+    breakPreview: { axis, color, junctionColor, mode, width: defaultRuleLineWidthPx },
+    columnColor: inactiveRuleGuide,
+    columnColorAlt: inactiveRuleGuide,
+    junctionColor,
+    layout: "break",
+    rowColor: inactiveRuleGuide,
+    rowColorAlt: inactiveRuleGuide,
+  };
+}
+
+function RuleBreakOverlay({ preview }: { preview: BreakPreview }) {
+  const lineWidth = preview.width ?? defaultRuleLineWidthPx;
+  const lineOffset = boardRuleThicknessPx / 2 - lineWidth / 2;
+  const showColumn = preview.axis !== "row";
+  const showRow = preview.axis !== "column";
+  const continuous = preview.mode === "none";
+  const junctionSize = 6;
+  const junctionOffset = boardRuleThicknessPx / 2 - junctionSize / 2;
+
+  return (
+    <span aria-hidden data-break-axis={preview.axis} data-break-mode={preview.mode} data-break-width={lineWidth} style={breakOverlayStyle}>
+      {showColumn
+        ? boardColumnRuleX.flatMap((left) => {
+            if (continuous) {
+              return <span key={`column-${left}`} data-break-line="column" style={{ ...breakLineStyle, left: left + lineOffset, top: 0, width: lineWidth, height: boardContentHeightPx, backgroundColor: "var(--preview-break-rule)" }} />;
+            }
+            return visibilityColumnSegments.map((segment) => (
+              <span key={`column-${left}-${segment.key}`} data-break-line="column" data-break-segment={segment.key} style={{ ...breakLineStyle, left: left + lineOffset, top: segment.top, width: lineWidth, height: segment.height, backgroundColor: "var(--preview-break-rule)" }} />
+            ));
+          })
+        : null}
+      {showRow
+        ? boardRowRuleY.flatMap((top) => {
+            if (continuous) {
+              return <span key={`row-${top}`} data-break-line="row" style={{ ...breakLineStyle, left: 0, top: top + lineOffset, width: boardContentWidthPx, height: lineWidth, backgroundColor: "var(--preview-break-rule)" }} />;
+            }
+            return visibilityRowSegments.map((segment) => <span key={`row-${top}-${segment.key}`} data-break-line="row" data-break-segment={segment.key} style={{ ...breakLineStyle, left: segment.left, top: top + lineOffset, width: segment.width, height: lineWidth, backgroundColor: "var(--preview-break-rule)" }} />);
+          })
+        : null}
+      {preview.mode === "intersection" && showColumn && showRow
+        ? boardColumnRuleX.flatMap((left) => boardRowRuleY.map((top) => <span key={`junction-${left}-${top}`} data-break-junction="" style={{ ...breakJunctionStyle, left: left + junctionOffset, top: top + junctionOffset, width: junctionSize, height: junctionSize }} />))
+        : null}
+    </span>
+  );
+}
+
+function colorGuide(axis: RuleAxis, primaryColor: string, secondaryColor = primaryColor): Omit<GapExampleSample, "mode" | "token"> {
+  return {
+    colorPreview: { axis, primaryColor, secondaryColor, width: defaultRuleLineWidthPx },
+    columnColor: inactiveRuleGuide,
+    columnColorAlt: inactiveRuleGuide,
+    layout: "color",
+    rowColor: inactiveRuleGuide,
+    rowColorAlt: inactiveRuleGuide,
+  };
+}
+
+function colorVarForLine(index: number) {
+  return index === 0 ? "var(--preview-color-primary)" : "var(--preview-color-secondary)";
+}
+
+function RuleColorOverlay({ preview }: { preview: ColorPreview }) {
+  const lineWidth = preview.width ?? defaultRuleLineWidthPx;
+  const lineOffset = boardRuleThicknessPx / 2 - lineWidth / 2;
+  const showColumn = preview.axis !== "row";
+  const showRow = preview.axis !== "column";
+
+  return (
+    <span aria-hidden data-color-axis={preview.axis} data-color-width={lineWidth} style={colorOverlayStyle}>
+      {showColumn ? boardColumnRuleX.map((left, index) => <span key={`column-${left}`} data-color-line="column" style={{ ...colorLineStyle, left: left + lineOffset, top: 0, height: boardContentHeightPx, borderLeftColor: colorVarForLine(index), borderLeftStyle: "solid", borderLeftWidth: lineWidth }} />) : null}
+      {showRow ? boardRowRuleY.map((top, index) => <span key={`row-${top}`} data-color-line="row" style={{ ...colorLineStyle, left: 0, top: top + lineOffset, width: boardContentWidthPx, borderTopColor: colorVarForLine(index), borderTopStyle: "solid", borderTopWidth: lineWidth }} />) : null}
+    </span>
+  );
+}
+
 function insetGuide(axis: RuleAxis, capInset: number, junctionInset = 0, color = activeRuleGuide): Omit<GapExampleSample, "mode" | "token"> {
   return {
     columnColor: inactiveRuleGuide,
@@ -555,15 +658,17 @@ function InsetRuleOverlay({ preview }: { preview: InsetPreview }) {
   const color = preview.color ?? activeRuleGuide;
   const showColumn = preview.axis !== "row";
   const showRow = preview.axis !== "column";
+  const lineWidth = defaultRuleLineWidthPx;
+  const lineOffset = defaultRuleLineOffsetPx;
   const junctionInset = preview.junctionInset ?? 0;
   const columnHeight = Math.max(0, boardContentHeightPx - preview.capInset * 2);
   const rowWidth = Math.max(0, boardContentWidthPx - preview.capInset * 2);
   const junctionOffset = boardRuleThicknessPx / 2 - junctionInset / 2;
 
   return (
-    <span aria-hidden data-inset-overlay="" style={insetOverlayStyle}>
-      {showColumn ? boardColumnRuleX.map((left) => <span key={`column-${left}`} data-inset-line="column" style={{ ...insetLineStyle, left, top: preview.capInset, width: boardRuleThicknessPx, height: columnHeight, backgroundColor: color }} />) : null}
-      {showRow ? boardRowRuleY.map((top) => <span key={`row-${top}`} data-inset-line="row" style={{ ...insetLineStyle, left: preview.capInset, top, width: rowWidth, height: boardRuleThicknessPx, backgroundColor: color }} />) : null}
+    <span aria-hidden data-inset-overlay="" data-inset-width={lineWidth} style={insetOverlayStyle}>
+      {showColumn ? boardColumnRuleX.map((left) => <span key={`column-${left}`} data-inset-line="column" style={{ ...insetLineStyle, left: left + lineOffset, top: preview.capInset, width: lineWidth, height: columnHeight, backgroundColor: color }} />) : null}
+      {showRow ? boardRowRuleY.map((top) => <span key={`row-${top}`} data-inset-line="row" style={{ ...insetLineStyle, left: preview.capInset, top: top + lineOffset, width: rowWidth, height: lineWidth, backgroundColor: color }} />) : null}
       {junctionInset > 0 && showColumn && showRow
         ? boardColumnRuleX.flatMap((left) => boardRowRuleY.map((top) => <span key={`junction-${left}-${top}`} data-inset-junction="" style={{ ...insetJunctionStyle, left: left + junctionOffset, top: top + junctionOffset, width: junctionInset, height: junctionInset, borderColor: color }} />))
         : null}
@@ -586,14 +691,16 @@ function overlapGuide(topAxis: OverlapAxis): Omit<GapExampleSample, "token"> {
 function OverlapRuleOverlay({ preview }: { preview: OverlapPreview }) {
   const columnZIndex = preview.topAxis === "column" ? 2 : 1;
   const rowZIndex = preview.topAxis === "row" ? 2 : 1;
+  const lineWidth = defaultRuleLineWidthPx;
+  const lineOffset = defaultRuleLineOffsetPx;
 
   return (
-    <span aria-hidden data-overlap-top-axis={preview.topAxis} style={overlapOverlayStyle}>
+    <span aria-hidden data-overlap-top-axis={preview.topAxis} data-overlap-width={lineWidth} style={overlapOverlayStyle}>
       {boardColumnRuleX.map((left) => (
-        <span key={`column-${left}`} data-overlap-line="column" style={{ ...overlapLineStyle, left, top: 0, zIndex: columnZIndex, width: boardRuleThicknessPx, height: boardContentHeightPx, backgroundColor: "var(--preview-overlap-column-rule)" }} />
+        <span key={`column-${left}`} data-overlap-line="column" style={{ ...overlapLineStyle, left: left + lineOffset, top: 0, zIndex: columnZIndex, width: lineWidth, height: boardContentHeightPx, backgroundColor: "var(--preview-overlap-column-rule)" }} />
       ))}
       {boardRowRuleY.map((top) => (
-        <span key={`row-${top}`} data-overlap-line="row" style={{ ...overlapLineStyle, left: 0, top, zIndex: rowZIndex, width: boardContentWidthPx, height: boardRuleThicknessPx, backgroundColor: "var(--preview-overlap-row-rule)" }} />
+        <span key={`row-${top}`} data-overlap-line="row" style={{ ...overlapLineStyle, left: 0, top: top + lineOffset, zIndex: rowZIndex, width: boardContentWidthPx, height: lineWidth, backgroundColor: "var(--preview-overlap-row-rule)" }} />
       ))}
     </span>
   );
@@ -619,7 +726,7 @@ function RuleStyleOverlay({ preview }: { preview: StylePreview }) {
   const showRow = preview.axis !== "column";
 
   return (
-    <span aria-hidden data-style-axis={preview.axis} style={styleOverlayStyle}>
+    <span aria-hidden data-style-axis={preview.axis} data-style-width={styleLineWidthPx} style={styleOverlayStyle}>
       {showColumn
         ? boardColumnRuleX.map((left, index) => {
             const lineStyle = styleForLine(preview, index);
@@ -693,21 +800,25 @@ function visibilitySegmentIsActive(mode: VisibilityItemsMode, segment: "center" 
 function RuleVisibilityItemsOverlay({ preview }: { preview: VisibilityItemsPreview }) {
   const showColumn = preview.axis !== "row";
   const showRow = preview.axis !== "column";
+  const lineWidth = defaultRuleLineWidthPx;
+  const lineOffset = defaultRuleLineOffsetPx;
 
   return (
-    <span aria-hidden data-visibility-axis={preview.axis} data-visibility-mode={preview.mode} style={visibilityOverlayStyle}>
+    <span aria-hidden data-visibility-axis={preview.axis} data-visibility-mode={preview.mode} data-visibility-width={lineWidth} style={visibilityOverlayStyle}>
       {showColumn
         ? boardColumnRuleX.flatMap((left) =>
             visibilityColumnSegments
               .filter((segment) => visibilitySegmentIsActive(preview.mode, segment.key))
-              .map((segment) => <span key={`column-${left}-${segment.key}`} data-visibility-line="column" data-visibility-segment={segment.key} style={{ ...visibilitySegmentStyle, left, top: segment.top, width: boardRuleThicknessPx, height: segment.height, backgroundColor: "var(--preview-visibility-rule)" }} />),
+              .map((segment) => (
+                <span key={`column-${left}-${segment.key}`} data-visibility-line="column" data-visibility-segment={segment.key} style={{ ...visibilitySegmentStyle, left: left + lineOffset, top: segment.top, width: lineWidth, height: segment.height, backgroundColor: "var(--preview-visibility-rule)" }} />
+              )),
           )
         : null}
       {showRow
         ? boardRowRuleY.flatMap((top) =>
             visibilityRowSegments
               .filter((segment) => visibilitySegmentIsActive(preview.mode, segment.key))
-              .map((segment) => <span key={`row-${top}-${segment.key}`} data-visibility-line="row" data-visibility-segment={segment.key} style={{ ...visibilitySegmentStyle, left: segment.left, top, width: segment.width, height: boardRuleThicknessPx, backgroundColor: "var(--preview-visibility-rule)" }} />),
+              .map((segment) => <span key={`row-${top}-${segment.key}`} data-visibility-line="row" data-visibility-segment={segment.key} style={{ ...visibilitySegmentStyle, left: segment.left, top: top + lineOffset, width: segment.width, height: lineWidth, backgroundColor: "var(--preview-visibility-rule)" }} />),
           )
         : null}
     </span>
@@ -716,6 +827,8 @@ function RuleVisibilityItemsOverlay({ preview }: { preview: VisibilityItemsPrevi
 
 function GapBoard({
   token,
+  breakPreview,
+  colorPreview,
   columnColor = "#0f766e66",
   columnColorAlt,
   rowColor = "#0f766e66",
@@ -732,6 +845,8 @@ function GapBoard({
   children,
 }: {
   token: string;
+  breakPreview?: BreakPreview;
+  colorPreview?: ColorPreview;
   columnColor?: string;
   columnColorAlt?: string;
   rowColor?: string;
@@ -755,6 +870,18 @@ function GapBoard({
     "--preview-row-rule": rowColor,
     "--preview-row-rule-alt": rowColorAlt ?? rowColor,
     "--preview-junction-rule": junctionColor,
+    ...(breakPreview
+      ? {
+          "--preview-break-rule": breakPreview.color ?? activeRuleGuide,
+          "--preview-junction-rule": breakPreview.junctionColor ?? junctionColor,
+        }
+      : {}),
+    ...(colorPreview
+      ? {
+          "--preview-color-primary": colorPreview.primaryColor,
+          "--preview-color-secondary": colorPreview.secondaryColor ?? colorPreview.primaryColor,
+        }
+      : {}),
     ...(insetPreview
       ? {
           "--preview-cap-inset": `${insetPreview.capInset}px`,
@@ -798,7 +925,6 @@ function GapBoard({
   } as CSSProperties;
   const classes = token;
   const cells = layout === "break" ? breakBoardCells : defaultBoardCells;
-  const overlayStyle = layout === "break" ? breakOverlayStyle(mode) : undefined;
 
   return (
     <div data-example-layout={layout} data-example-mode={mode} className={`${classes} ${boardClassName}`} style={style} role="img" aria-label={token}>
@@ -807,7 +933,8 @@ function GapBoard({
           {children ?? cell.label}
         </span>
       ))}
-      {overlayStyle ? <span aria-hidden style={overlayStyle} /> : null}
+      {layout === "break" && breakPreview ? <RuleBreakOverlay preview={breakPreview} /> : null}
+      {layout === "color" && colorPreview ? <RuleColorOverlay preview={colorPreview} /> : null}
       {layout === "inset" && insetPreview ? <InsetRuleOverlay preview={insetPreview} /> : null}
       {layout === "overlap" && overlapPreview ? <OverlapRuleOverlay preview={overlapPreview} /> : null}
       {layout === "rule" && rulePreview ? <RuleShorthandOverlay preview={rulePreview} /> : null}
@@ -819,15 +946,11 @@ function GapBoard({
 }
 
 function colorListGuide(axis: RuleAxis) {
-  if (axis === "column") return { columnColor: redRuleGuide, columnColorAlt: blueRuleGuide, rowColor: inactiveRuleGuide, rowColorAlt: inactiveRuleGuide };
-  if (axis === "row") return { columnColor: inactiveRuleGuide, columnColorAlt: inactiveRuleGuide, rowColor: redRuleGuide, rowColorAlt: blueRuleGuide };
-  return { columnColor: redRuleGuide, columnColorAlt: blueRuleGuide, rowColor: redRuleGuide, rowColorAlt: blueRuleGuide };
+  return colorGuide(axis, redRuleGuide, blueRuleGuide);
 }
 
 function variableColorGuide(axis: RuleAxis) {
-  if (axis === "column") return { columnColor: variableRuleGuide, columnColorAlt: blueRuleGuide, rowColor: inactiveRuleGuide, rowColorAlt: inactiveRuleGuide };
-  if (axis === "row") return { columnColor: inactiveRuleGuide, columnColorAlt: inactiveRuleGuide, rowColor: variableRuleGuide, rowColorAlt: blueRuleGuide };
-  return { columnColor: variableRuleGuide, columnColorAlt: blueRuleGuide, rowColor: variableRuleGuide, rowColorAlt: blueRuleGuide };
+  return colorGuide(axis, variableRuleGuide, blueRuleGuide);
 }
 
 function BreakDemo() {
@@ -835,24 +958,24 @@ function BreakDemo() {
     {
       title: "Default break behavior",
       note: "rule-break:normal leaves break placement to the formatter, so the preview keeps the standard gap decoration weight.",
-      samples: [{ token: breakTokens.rule[0], columnColor: normalBreakGuide, rowColor: normalBreakGuide, layout: "break", mode: "normal" }],
+      samples: [{ token: breakTokens.rule[0], ...breakGuide("rule", "normal", normalBreakGuide), mode: "normal" }],
     },
     {
       title: "Continuous segments",
       note: "rule-break:none keeps decoration segments visually continuous when spanning content crosses gaps.",
-      samples: [{ token: breakTokens.rule[1], columnColor: continuousBreakGuide, rowColor: continuousBreakGuide, layout: "break", mode: "none" }],
+      samples: [{ token: breakTokens.rule[1], ...breakGuide("rule", "none", continuousBreakGuide), mode: "none" }],
     },
     {
       title: "Intersection breaks",
       note: "rule-break:intersection emphasizes row and column junctions where the decoration is allowed to split.",
-      samples: [{ token: breakTokens.rule[2], columnColor: redRuleGuide, rowColor: redRuleGuide, junctionColor: redRuleGuide, layout: "break", mode: "intersection" }],
+      samples: [{ token: breakTokens.rule[2], ...breakGuide("rule", "intersection", redRuleGuide, redRuleGuide), mode: "intersection" }],
     },
     {
       title: "Axis-specific breaks",
       note: "column-rule-break and row-rule-break scope the same break choice to one decorated axis.",
       samples: [
-        { token: breakTokens.column[2], columnColor: redRuleGuide, rowColor: inactiveRuleGuide, junctionColor: redRuleGuide, layout: "break", mode: "intersection" },
-        { token: breakTokens.row[2], columnColor: inactiveRuleGuide, rowColor: redRuleGuide, junctionColor: redRuleGuide, layout: "break", mode: "intersection" },
+        { token: breakTokens.column[2], ...breakGuide("column", "intersection", redRuleGuide, redRuleGuide), mode: "intersection" },
+        { token: breakTokens.row[2], ...breakGuide("row", "intersection", redRuleGuide, redRuleGuide), mode: "intersection" },
       ],
     },
   ];
@@ -1046,8 +1169,8 @@ function RuleColorDemoBase() {
       title: "Theme palette",
       note: "Palette colors resolve through TeaCSS color variables. The preview paints the targeted gap rules with the chosen color.",
       samples: [
-        { token: "rule-color:red-800", columnColor: redRuleGuide, rowColor: redRuleGuide, mode: "theme-color" },
-        { token: "rule-color:blue-800", columnColor: blueRuleGuide, rowColor: blueRuleGuide, mode: "theme-color" },
+        { token: "rule-color:red-800", ...colorGuide("rule", redRuleGuide), mode: "theme-color" },
+        { token: "rule-color:blue-800", ...colorGuide("rule", blueRuleGuide), mode: "theme-color" },
       ],
     },
     {
@@ -1062,8 +1185,8 @@ function RuleColorDemoBase() {
       title: "Axis-specific colors",
       note: "column-rule-color targets column gaps; row-rule-color targets row gaps. The untouched axis stays transparent in the preview.",
       samples: [
-        { token: "column-rule-color:red-800", columnColor: redRuleGuide, rowColor: inactiveRuleGuide, mode: "axis-color" },
-        { token: "row-rule-color:blue-800", columnColor: inactiveRuleGuide, rowColor: blueRuleGuide, mode: "axis-color" },
+        { token: "column-rule-color:red-800", ...colorGuide("column", redRuleGuide), mode: "axis-color" },
+        { token: "row-rule-color:blue-800", ...colorGuide("row", blueRuleGuide), mode: "axis-color" },
       ],
     },
     {
