@@ -61,6 +61,16 @@ const overlapLineStyle: CSSProperties = {
   position: "absolute",
   borderRadius: "2px",
 };
+const styleOverlayStyle: CSSProperties = {
+  position: "absolute",
+  inset: `${boardPaddingPx}px`,
+  pointerEvents: "none",
+};
+const styleLineStyle: CSSProperties = {
+  position: "absolute",
+};
+const styleLineWidthPx = 4;
+const styleLineOffsetPx = boardRuleThicknessPx / 2 - styleLineWidthPx / 2;
 
 type BoardCell = {
   key: string;
@@ -97,8 +107,8 @@ const visibilityItemsTokens = {
 };
 
 const styleTokens = {
-  rule: ["rule-style:solid", "rule-style:[solid,_dashed]", "rule-style:$ruleStyle"] as const,
-  column: ["column-rule-style:solid", "column-rule-style:[solid,_dashed]", "column-rule-style:$ruleStyle"] as const,
+  rule: ["rule-style:solid", "rule-style:dashed", "rule-style:dotted", "rule-style:[solid,_dashed]", "rule-style:$ruleStyle"] as const,
+  column: ["column-rule-style:dashed", "column-rule-style:[solid,_dashed]", "column-rule-style:$ruleStyle"] as const,
   row: ["row-rule-style:dotted", "row-rule-style:[repeat(auto,_solid,_dashed)]", "row-rule-style:$ruleStyle"] as const,
 };
 
@@ -113,6 +123,7 @@ const gutterReferenceScope = "data-gutter-color-token-reference";
 const gutterColorReferenceCss = tokenReferenceNaturalColumnsCss(gutterReferenceScope, 6);
 const activeRuleGuide = "rgba(15, 118, 110, 0.62)";
 const inactiveRuleGuide = "transparent";
+const styleRuleGuide = "rgba(15, 118, 110, 0.72)";
 const redRuleGuide = "rgba(220, 38, 38, 0.72)";
 const blueRuleGuide = "rgba(37, 99, 235, 0.72)";
 const variableRuleGuide = "rgba(8, 145, 178, 0.72)";
@@ -137,17 +148,27 @@ type OverlapPreview = {
   topAxis: OverlapAxis;
 };
 
+type RuleLineStyle = "dashed" | "dotted" | "double" | "solid";
+
+type StylePreview = {
+  axis: RuleAxis;
+  color?: string;
+  primaryStyle: RuleLineStyle;
+  secondaryStyle?: RuleLineStyle;
+};
+
 type GapExampleSample = {
   token: string;
   columnColor?: string;
   columnColorAlt?: string;
   insetPreview?: InsetPreview;
   junctionColor?: string;
-  layout?: "break" | "inset" | "overlap";
+  layout?: "break" | "inset" | "overlap" | "style";
   overlapPreview?: OverlapPreview;
   rowColor?: string;
   rowColorAlt?: string;
   mode?: string;
+  stylePreview?: StylePreview;
 };
 
 type GapExampleGroup = CoreExampleGroup<GapExampleSample>;
@@ -393,6 +414,7 @@ function GutterCoreExamples({ groups }: { groups: readonly GapExampleGroup[] }) 
                 layout={sample.layout}
                 mode={sample.mode}
                 overlapPreview={sample.overlapPreview}
+                stylePreview={sample.stylePreview}
               />
             </LabeledSample>
           ))}
@@ -420,7 +442,7 @@ export function GapsSourceScanAnchors() {
       <span className="rule-visibility-items:normal rule-visibility-items:all rule-visibility-items:between column-rule-visibility-items:normal column-rule-visibility-items:all column-rule-visibility-items:between row-rule-visibility-items:normal row-rule-visibility-items:around row-rule-visibility-items:between" />
       <span className="rule-overlap:row-over-column rule-overlap:column-over-row" />
       <span className="rule-color:red-800 rule-color:[red,_blue] column-rule-color:red-800 column-rule-color:[red,_blue] row-rule-color:blue-800 row-rule-color:[repeat(2,_red,_blue)]" />
-      <span className="rule-style:solid rule-style:[solid,_dashed] column-rule-style:solid column-rule-style:[solid,_dashed] row-rule-style:dotted row-rule-style:[repeat(auto,_solid,_dashed)]" />
+      <span className="rule-style:solid rule-style:dashed rule-style:dotted rule-style:[solid,_dashed] column-rule-style:dashed column-rule-style:[solid,_dashed] row-rule-style:dotted row-rule-style:[repeat(auto,_solid,_dashed)]" />
       <span className="rule-width:thin rule-width:2 rule-width:[1px,_2px] column-rule-width:thin column-rule-width:2 column-rule-width:[1px,_2px] row-rule-width:thick row-rule-width:2 row-rule-width:[repeat(2,_1px,_3px)]" />
     </span>
   );
@@ -490,6 +512,43 @@ function OverlapRuleOverlay({ preview }: { preview: OverlapPreview }) {
   );
 }
 
+function styleGuide(axis: RuleAxis, primaryStyle: RuleLineStyle, secondaryStyle = primaryStyle, color = styleRuleGuide): Omit<GapExampleSample, "mode" | "token"> {
+  return {
+    columnColor: inactiveRuleGuide,
+    columnColorAlt: inactiveRuleGuide,
+    layout: "style",
+    rowColor: inactiveRuleGuide,
+    rowColorAlt: inactiveRuleGuide,
+    stylePreview: { axis, color, primaryStyle, secondaryStyle },
+  };
+}
+
+function styleForLine(preview: StylePreview, index: number) {
+  return index === 0 ? preview.primaryStyle : (preview.secondaryStyle ?? preview.primaryStyle);
+}
+
+function RuleStyleOverlay({ preview }: { preview: StylePreview }) {
+  const showColumn = preview.axis !== "row";
+  const showRow = preview.axis !== "column";
+
+  return (
+    <span aria-hidden data-style-axis={preview.axis} style={styleOverlayStyle}>
+      {showColumn
+        ? boardColumnRuleX.map((left, index) => {
+            const lineStyle = styleForLine(preview, index);
+            return <span key={`column-${left}`} data-style-kind={lineStyle} data-style-line="column" style={{ ...styleLineStyle, left: left + styleLineOffsetPx, top: 0, height: boardContentHeightPx, borderLeftColor: "var(--preview-style-rule)", borderLeftStyle: lineStyle, borderLeftWidth: styleLineWidthPx }} />;
+          })
+        : null}
+      {showRow
+        ? boardRowRuleY.map((top, index) => {
+            const lineStyle = styleForLine(preview, index);
+            return <span key={`row-${top}`} data-style-kind={lineStyle} data-style-line="row" style={{ ...styleLineStyle, left: 0, top: top + styleLineOffsetPx, width: boardContentWidthPx, borderTopColor: "var(--preview-style-rule)", borderTopStyle: lineStyle, borderTopWidth: styleLineWidthPx }} />;
+          })
+        : null}
+    </span>
+  );
+}
+
 function GapBoard({
   token,
   columnColor = "#0f766e66",
@@ -501,6 +560,7 @@ function GapBoard({
   layout,
   mode,
   overlapPreview,
+  stylePreview,
   children,
 }: {
   token: string;
@@ -510,9 +570,10 @@ function GapBoard({
   rowColorAlt?: string;
   insetPreview?: InsetPreview;
   junctionColor?: string;
-  layout?: "break" | "inset" | "overlap";
+  layout?: "break" | "inset" | "overlap" | "style";
   mode?: string;
   overlapPreview?: OverlapPreview;
+  stylePreview?: StylePreview;
   children?: ReactNode;
 }) {
   const style = {
@@ -533,6 +594,13 @@ function GapBoard({
       ? {
           "--preview-overlap-column-rule": overlapPreview.columnColor,
           "--preview-overlap-row-rule": overlapPreview.rowColor,
+        }
+      : {}),
+    ...(stylePreview
+      ? {
+          "--preview-style-primary": stylePreview.primaryStyle,
+          "--preview-style-rule": stylePreview.color ?? styleRuleGuide,
+          "--preview-style-secondary": stylePreview.secondaryStyle ?? stylePreview.primaryStyle,
         }
       : {}),
     "--rule": "2px solid currentColor",
@@ -556,6 +624,7 @@ function GapBoard({
       {overlayStyle ? <span aria-hidden style={overlayStyle} /> : null}
       {layout === "inset" && insetPreview ? <InsetRuleOverlay preview={insetPreview} /> : null}
       {layout === "overlap" && overlapPreview ? <OverlapRuleOverlay preview={overlapPreview} /> : null}
+      {layout === "style" && stylePreview ? <RuleStyleOverlay preview={stylePreview} /> : null}
     </div>
   );
 }
@@ -809,6 +878,57 @@ function RuleColorDemoBase() {
   );
 }
 
+function RuleStyleDemoBase() {
+  const groups: GapExampleGroup[] = [
+    {
+      title: "CSS style keywords",
+      note: "Single CSS style keywords apply to every decorated row and column gap.",
+      samples: [
+        { token: styleTokens.rule[0], ...styleGuide("rule", "solid"), mode: "style-keyword" },
+        { token: styleTokens.rule[1], ...styleGuide("rule", "dashed"), mode: "style-keyword" },
+        { token: styleTokens.rule[2], ...styleGuide("rule", "dotted"), mode: "style-keyword" },
+      ],
+    },
+    {
+      title: "Style lists",
+      note: "Bracket values keep ordered style lists explicit; the preview alternates the two gap lines.",
+      samples: [
+        { token: styleTokens.rule[3], ...styleGuide("rule", "solid", "dashed"), mode: "style-list" },
+        { token: styleTokens.row[1], ...styleGuide("row", "solid", "dashed"), mode: "style-list" },
+      ],
+    },
+    {
+      title: "Axis-specific styles",
+      note: "column-rule-style targets column gaps; row-rule-style targets row gaps. The untouched axis stays transparent.",
+      samples: [
+        { token: styleTokens.column[0], ...styleGuide("column", "dashed"), mode: "axis-style" },
+        { token: styleTokens.row[0], ...styleGuide("row", "dotted"), mode: "axis-style" },
+      ],
+    },
+    {
+      title: "Variable-backed styles",
+      note: "Value-side variables can hold the style list for all axes or one axis.",
+      samples: [
+        { token: styleTokens.rule[4], ...styleGuide("rule", "dashed"), mode: "variable-style" },
+        { token: styleTokens.column[2], ...styleGuide("column", "dashed"), mode: "variable-style" },
+        { token: styleTokens.row[2], ...styleGuide("row", "dashed"), mode: "variable-style" },
+      ],
+    },
+  ];
+
+  return (
+    <DemoCanvasWithReference
+      title="rule-style"
+      intro="Sets the border-style-like line style list used by gap decorations across both axes or one axis."
+      examplesNote="Core style forms: CSS style keywords, ordered style lists, axis-specific styles, and variable-backed styles."
+      reference={<GutterTokenReference property="rule-style" cssKeywordValues={["solid", "dashed", "dotted", "double", "groove", "ridge", "inset", "outset", "hidden", "none"]} />}
+      referenceNote="CSS keywords, supported forms, and global keywords for rule-style, column-rule-style, and row-rule-style."
+    >
+      <GutterCoreExamples groups={groups} />
+    </DemoCanvasWithReference>
+  );
+}
+
 function PaintDemo({ kind }: { kind: "style" | "width" }) {
   const title = kind === "style" ? "rule-style" : "rule-width";
   const tokens = kind === "style" ? styleTokens : widthTokens;
@@ -849,7 +969,7 @@ export function RuleColorDemo() {
 }
 
 export function RuleStyleDemo() {
-  return <PaintDemo kind="style" />;
+  return <RuleStyleDemoBase />;
 }
 
 export function RuleWidthDemo() {

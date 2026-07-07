@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { RuleBreakDemo, RuleColorDemo, RuleDemo, RuleInsetDemo, RuleOverlapDemo } from "./GapsDemo";
+import { RuleBreakDemo, RuleColorDemo, RuleDemo, RuleInsetDemo, RuleOverlapDemo, RuleStyleDemo } from "./GapsDemo";
 
 function countOccurrences(source: string, needle: string) {
   return source.split(needle).length - 1;
@@ -124,6 +124,42 @@ describe("RuleOverlapDemo", () => {
     expect(countOccurrences(html, 'data-overlap-line="column"')).toEqual(4);
     expect(html.includes("--preview-overlap-row-rule:rgba(220, 38, 38, 0.72)")).toEqual(true);
     expect(html.includes("--preview-overlap-column-rule:rgba(37, 99, 235, 0.72)")).toEqual(true);
+    expect(html.includes("--preview-column-rule:transparent")).toEqual(true);
+    expect(html.includes("--preview-row-rule:transparent")).toEqual(true);
+  });
+});
+
+describe("RuleStyleDemo", () => {
+  it("organizes rule-style core examples like spacing with visible line-style effects", () => {
+    const html = renderToStaticMarkup(<RuleStyleDemo />);
+
+    expect(countOccurrences(html, 'data-gutter-example-row=""')).toEqual(4);
+    expect(html.includes(">CSS style keywords</h4>")).toEqual(true);
+    expect(html.includes(">Style lists</h4>")).toEqual(true);
+    expect(html.includes(">Axis-specific styles</h4>")).toEqual(true);
+    expect(html.includes(">Variable-backed styles</h4>")).toEqual(true);
+    expect(html.includes("rule-style:solid")).toEqual(true);
+    expect(html.includes("rule-style:dashed")).toEqual(true);
+    expect(html.includes("rule-style:dotted")).toEqual(true);
+    expect(html.includes("rule-style:[solid,_dashed]")).toEqual(true);
+    expect(html.includes("row-rule-style:[repeat(auto,_solid,_dashed)]")).toEqual(true);
+    expect(html.includes("column-rule-style:dashed")).toEqual(true);
+    expect(html.includes("row-rule-style:dotted")).toEqual(true);
+    expect(html.includes("rule-style:$ruleStyle")).toEqual(true);
+    expect(html.includes("column-rule-style:$ruleStyle")).toEqual(true);
+    expect(html.includes("row-rule-style:$ruleStyle")).toEqual(true);
+    expect(countOccurrences(html, 'data-example-layout="style"')).toEqual(10);
+    expect(html.includes('data-example-mode="style-keyword"')).toEqual(true);
+    expect(html.includes('data-example-mode="style-list"')).toEqual(true);
+    expect(html.includes('data-example-mode="axis-style"')).toEqual(true);
+    expect(html.includes('data-example-mode="variable-style"')).toEqual(true);
+    expect(html.includes('data-style-axis="rule"')).toEqual(true);
+    expect(html.includes('data-style-axis="column"')).toEqual(true);
+    expect(html.includes('data-style-axis="row"')).toEqual(true);
+    expect(html.includes('data-style-kind="solid"')).toEqual(true);
+    expect(html.includes('data-style-kind="dashed"')).toEqual(true);
+    expect(html.includes('data-style-kind="dotted"')).toEqual(true);
+    expect(html.includes("--preview-style-rule:rgba(15, 118, 110, 0.72)")).toEqual(true);
     expect(html.includes("--preview-column-rule:transparent")).toEqual(true);
     expect(html.includes("--preview-row-rule:transparent")).toEqual(true);
   });
