@@ -35,7 +35,7 @@ describe("modes (#16)", () => {
   });
 
   test("a non-dark/light mode uses .<mode> (only dark/light selectors are configurable)", async () => {
-    const css = await preflightCss({ modes: { spring: { paletteColors: { slate: { "500": "#0f0" } } } } });
+    const css = await preflightCss({ modes: { spring: { colors: { slate: { "500": "#0f0" } } } } });
     expect(css).toContain(":where(.spring){--color-slate-500:#0f0");
   });
 

@@ -1,5 +1,5 @@
 import { type CSSProperties, type ReactNode, useState } from "react";
-import { paletteColors } from "../../packages-presets/preset-standard/src/themes/colors";
+import { colors } from "../../packages-presets/preset-standard/src/themes/colors";
 import { modes } from "../../packages-presets/preset-standard/src/themes/modes";
 
 // A Radix-style color reference (radix-ui.com/colors): every named family as a
@@ -46,8 +46,8 @@ const toneFor = (dark: boolean): Tone => ({
 });
 
 const rampOf = (family: string, dark: boolean): Ramp => {
-  const light = (paletteColors as Record<string, Ramp>)[family] ?? {};
-  return dark ? ((modes.dark.paletteColors as Record<string, Ramp>)[family] ?? light) : light;
+  const light = (colors as Record<string, Ramp>)[family] ?? {};
+  return dark ? ((modes.dark.colors as Record<string, Ramp>)[family] ?? light) : light;
 };
 
 function textColorForStep(step: string) {

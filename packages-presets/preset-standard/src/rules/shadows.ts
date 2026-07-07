@@ -65,10 +65,10 @@ function ring(): Rule<Theme>[] {
     [/^ring-width:(.+)$/, width(outer, (d) => h.bracket.cssvar.px(d)), { autocomplete: ["ring-width:<num>"] }],
     ["inset-ring", inset("1px") as never],
     [/^inset-ring-width:(.+)$/, width(inset, (d) => h.bracket.cssvar.px(d)), { autocomplete: ["inset-ring-width:<num>"] }],
-    [/^ring-color:(.+)$/, colorHandler("--T-ring-color"), { autocomplete: "ring-color:$paletteColors" }],
-    [/^inset-ring-color:(.+)$/, colorHandler("--T-inset-ring-color"), { autocomplete: "inset-ring-color:$paletteColors" }],
+    [/^ring-color:(.+)$/, colorHandler("--T-ring-color"), { autocomplete: "ring-color:$colors" }],
+    [/^inset-ring-color:(.+)$/, colorHandler("--T-inset-ring-color"), { autocomplete: "inset-ring-color:$colors" }],
     [/^ring-offset:(.+)$/, (([, d]: string[]) => ({ "--T-ring-offset-width": h.bracket.cssvar.px(d) })) as never, { autocomplete: "ring-offset:<num>" }],
-    [/^ring-offset-color:(.+)$/, colorHandler("--T-ring-offset-color"), { autocomplete: "ring-offset-color:$paletteColors" }],
+    [/^ring-offset-color:(.+)$/, colorHandler("--T-ring-offset-color"), { autocomplete: "ring-offset-color:$colors" }],
   ];
 }
 
@@ -108,10 +108,10 @@ export const shadows: Rule<Theme>[] = [
   // Value prefixes only (no `shadow:` abbrev, v00.01): `box-shadow:` / `inset-shadow:` take the shadow
   // value; color goes through the explicit `shadow-color:` / `inset-shadow-color:` prefixes.
   [/^box-shadow:(.+)$/, shadowRule("shadow", "box-shadow", "--T-shadow", "--T-shadow-color"), { autocomplete: ["box-shadow:$shadow", "box-shadow:[]"] }],
-  [/^shadow-color:(.+)$/, colorHandler("--T-shadow-color"), { autocomplete: "shadow-color:$paletteColors" }],
+  [/^shadow-color:(.+)$/, colorHandler("--T-shadow-color"), { autocomplete: "shadow-color:$colors" }],
   // CSS Borders 4 drop-shadow longhands. These emit real CSS properties; `shadow-color:`
   // remains the TeaCSS custom-property color for the composed theme shadow layer above.
-  [/^box-shadow-color:(.+)$/, colorHandler("box-shadow-color"), { autocomplete: "box-shadow-color:$paletteColors" }],
+  [/^box-shadow-color:(.+)$/, colorHandler("box-shadow-color"), { autocomplete: "box-shadow-color:$colors" }],
   [
     /^box-shadow-offset:(.+)$/,
     ([, d]) => {
@@ -145,11 +145,11 @@ export const shadows: Rule<Theme>[] = [
     { autocomplete: ["box-shadow-position:(outset|inset)", "box-shadow-position:[]"] },
   ],
   [/^inset-shadow:(.+)$/, shadowRule("insetShadow", "box-shadow", "--T-inset-shadow", "--T-inset-shadow-color"), { autocomplete: ["inset-shadow:$inset-shadow", "inset-shadow:[]"] }],
-  [/^inset-shadow-color:(.+)$/, colorHandler("--T-inset-shadow-color"), { autocomplete: "inset-shadow-color:$paletteColors" }],
+  [/^inset-shadow-color:(.+)$/, colorHandler("--T-inset-shadow-color"), { autocomplete: "inset-shadow-color:$colors" }],
 
   // ── text-shadow (own property, not composed; own --T-text-shadow-color) ────
   [/^text-shadow:(.+)$/, shadowRule("textShadow", "text-shadow", null, "--T-text-shadow-color"), { autocomplete: ["text-shadow:$text-shadow", "text-shadow:[]"] }],
-  [/^text-shadow-color:(.+)$/, colorHandler("--T-text-shadow-color"), { autocomplete: "text-shadow-color:$paletteColors" }],
+  [/^text-shadow-color:(.+)$/, colorHandler("--T-text-shadow-color"), { autocomplete: "text-shadow-color:$colors" }],
 
   // ── ring / inset-ring / ring-offset (box-shadow composition) ───────────────
   // The ring sits outside an optional offset gap; box-shadow composes the offset

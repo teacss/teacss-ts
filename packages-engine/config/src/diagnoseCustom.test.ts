@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { diagnoseCustom } from "./diagnoseCustom";
 
-const KEYS = ["paletteColors", "semanticColors", "spacing", "radius", "fontFamily"];
+const KEYS = ["colors", "semanticColors", "spacing", "radius", "fontFamily"];
 
 describe("diagnoseCustom", () => {
   test("valid vars → no diagnostics", () => {

@@ -101,7 +101,7 @@ when you need local distribution in markup.
 - `@preset` chooses JS preset packages and must be explicit.
 - `@source` declares content scanning globs.
 - `@custom` registers theme variables and mode overrides. `--color-name-step`
-  goes to `theme.paletteColors`; `--color-role` goes to
+  goes to `theme.colors`; `--color-role` goes to
   `theme.semanticColors`.
 - `@teacss` is the generated-CSS placeholder.
 - There is no `@theme` directive.

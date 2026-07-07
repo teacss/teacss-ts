@@ -54,7 +54,7 @@ export const RESET_KEY = "$reset";
  * A patch object whose own `$reset` is truthy is treated as a *replacement*: the
  * original value at that position is discarded and the patch (minus the `$reset`
  * marker) is used as-is. This applies recursively, so a single theme category can
- * opt out of deep-merging (`theme.paletteColors = { $reset: true, ... }`).
+ * opt out of deep-merging (`theme.colors = { $reset: true, ... }`).
  */
 export function mergeDeep<T>(original: T, patch: DeepPartial<T>, mergeArray = false): T {
   const o = original as any;

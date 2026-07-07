@@ -173,8 +173,8 @@ it("applies a color argument to icon()", async () => {
 });
 
 it("resolves the theme() function from the config theme", async () => {
-  const generator = await createGenerator({ theme: { paletteColors: { brand: "#abcdef" } } });
-  const code = new MagicString(".x{ color: theme('paletteColors.brand'); }");
+  const generator = await createGenerator({ theme: { colors: { brand: "#abcdef" } } });
+  const code = new MagicString(".x{ color: theme('colors.brand'); }");
 
   await transformDirectives(code, generator as any, {}, "test.css");
   const out = code.toString();

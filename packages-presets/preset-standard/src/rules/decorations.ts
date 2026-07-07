@@ -73,11 +73,11 @@ export const decorations: Rule<Theme>[] = [
   [/^text-spacing:(.+)$/, ([, s]) => ({ "text-spacing": h.bracket.cssvar.global(s) }), { autocomplete: ["text-spacing:(none|auto)", "text-spacing:[]"] }],
   [/^text-orientation:(.+)$/, ([, s]) => ({ "text-orientation": h.bracket.cssvar.global(s) }), { autocomplete: "text-orientation:[]" }],
   // color: `text-color:` only (no `text:` overload — v00.01); set alignment via `text-align:`, transform via `text-transform:`, etc.
-  [/^text-color:(.+)$/, textColor, { autocomplete: "text-color:$paletteColors" }],
+  [/^text-color:(.+)$/, textColor, { autocomplete: "text-color:$colors" }],
   [/^text-indent:(.+)$/, ([, s]) => ({ "text-indent": h.bracket.cssvar.global.fraction.rem(s) }), { autocomplete: "text-indent:<num>" }],
   [/^decoration-line:(.+)$/, ([, s]) => ({ "text-decoration-line": h.bracket.cssvar.global(s) }), { autocomplete: "decoration-line:[]" }],
   [/^decoration-style:(.+)$/, ([, s]) => ({ "text-decoration-style": h.bracket.cssvar.global(s) }), { autocomplete: "decoration-style:[]" }],
-  [/^decoration-color:(.+)$/, decorationColor, { autocomplete: "decoration-color:$paletteColors" }],
+  [/^decoration-color:(.+)$/, decorationColor, { autocomplete: "decoration-color:$colors" }],
   [/^decoration-thickness:(.+)$/, ([, b]) => ({ "text-decoration-thickness": b === "auto" || b === "from-font" ? b : h.bracket.cssvar.global.px(b) }), { autocomplete: ["decoration-thickness:<num>", "decoration-thickness:(auto|from-font)"] }],
   // text-underline-offset: `text-underline-offset:` (full) + `underline-offset:` (abbrev); auto | <length>(bare→px) | <percentage> | [...] | $var | globals.
   [/^underline-offset:(.+)$/, ([, s]) => ({ "text-underline-offset": h.auto.bracket.cssvar.global.px(s) }), { autocomplete: "underline-offset:<num>" }],
@@ -94,11 +94,11 @@ export const decorations: Rule<Theme>[] = [
   // ── text-stroke (non-standard `-webkit-text-stroke-*`) ───────────────────────
   // longhands: `text-stroke-width:` (bare→px) and `text-stroke-color:` (color grammar).
   [/^text-stroke-width:(.+)$/, ([, s]) => ({ "-webkit-text-stroke-width": h.bracket.cssvar.global.px(s) }), { autocomplete: "text-stroke-width:<num>" }],
-  [/^text-stroke-color:(.+)$/, colorHandler("-webkit-text-stroke-color"), { autocomplete: "text-stroke-color:$paletteColors" }],
+  [/^text-stroke-color:(.+)$/, colorHandler("-webkit-text-stroke-color"), { autocomplete: "text-stroke-color:$colors" }],
   // shorthand: `text-stroke:` → `-webkit-text-stroke` (bare number → px width; `[2px_red]` for width+color; `$var`/globals).
   [/^text-stroke:(.+)$/, ([, s]) => ({ "-webkit-text-stroke": h.bracket.cssvar.global.px(s) }), { autocomplete: "text-stroke:<num>" }],
   [/^emphasis-style:(.+)$/, ([, s]) => ({ "text-emphasis-style": h.bracket.cssvar.global(s) }), { autocomplete: "emphasis-style:[]" }],
-  [/^emphasis-color:(.+)$/, colorHandler("text-emphasis-color"), { autocomplete: "emphasis-color:$paletteColors" }],
+  [/^emphasis-color:(.+)$/, colorHandler("text-emphasis-color"), { autocomplete: "emphasis-color:$colors" }],
   [/^emphasis-position:(.+)$/, ([, s]) => ({ "text-emphasis-position": h.bracket.cssvar.global(s) }), { autocomplete: "emphasis-position:[]" }],
   [/^text-emphasis-skip:(.+)$/, ([, s]) => ({ "text-emphasis-skip": h.bracket.cssvar.global(s) }), { autocomplete: ["text-emphasis-skip:(spaces|punctuation|symbols|narrow)", "text-emphasis-skip:[]"] }],
   // shorthand: `none` + `[filled_red]`-style combos + `$var`/globals.

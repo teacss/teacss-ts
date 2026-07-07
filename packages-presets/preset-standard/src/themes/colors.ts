@@ -15,10 +15,10 @@ import type { Theme } from "../types";
  *
  * `150` and `850` are the two half-steps (Radix 2 and 10). Source: Radix UI
  * palette in OKLCH, as published on supacolors.studio (community system "Radix
- * UI", light style). Users override or extend via `theme.paletteColors`
+ * UI", light style). Users override or extend via `theme.colors`
  * (deep-merged, #15) and may reset a color with `$reset`.
  */
-export const paletteColors = {
+export const colors = {
   gray: {
     "100": "oklch(99.1% 0 0)",
     "150": "oklch(98.1% 0 0)",
@@ -453,7 +453,7 @@ export const paletteColors = {
     "900": "oklch(59.2% 0.186 46.954)",
     "950": "oklch(35% 0.069 40.823)",
   },
-} satisfies Theme["paletteColors"];
+} satisfies Theme["colors"];
 
 export const semanticColors = {
   background: "var(--color-gray-100)",

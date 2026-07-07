@@ -2,16 +2,16 @@ import { describe, expect, test } from "bun:test";
 import { customToTheme } from "./customToTheme";
 import type { EntryCustomBlock } from "./parseEntry";
 
-const KEYS = ["paletteColors", "semanticColors", "spacing", "radius", "fontFamily", "shadow", "insetShadow"];
+const KEYS = ["colors", "semanticColors", "spacing", "radius", "fontFamily", "shadow", "insetShadow"];
 
 function base(declarations: EntryCustomBlock["declarations"]): EntryCustomBlock[] {
   return [{ mode: undefined, declarations }];
 }
 
 describe("customToTheme — base namespaces", () => {
-  test("color -> nested paletteColors[name][step]", () => {
+  test("color -> nested colors[name][step]", () => {
     const { theme, unknown } = customToTheme(base([{ property: "--color-brand-500", value: "#0f766e" }]), KEYS);
-    expect(theme).toEqual({ paletteColors: { brand: { "500": "#0f766e" } } });
+    expect(theme).toEqual({ colors: { brand: { "500": "#0f766e" } } });
     expect(unknown).toEqual([]);
   });
   test("bare prefix → DEFAULT (--spacing)", () => {
@@ -32,9 +32,9 @@ describe("customToTheme — base namespaces", () => {
 });
 
 describe("customToTheme — modes", () => {
-  test("@custom dark -> theme.modes.dark.paletteColors[name][step]", () => {
+  test("@custom dark -> theme.modes.dark.colors[name][step]", () => {
     const blocks: EntryCustomBlock[] = [{ mode: "dark", declarations: [{ property: "--color-slate-500", value: "#94a3b8" }] }];
-    expect(customToTheme(blocks, KEYS).theme).toEqual({ modes: { dark: { paletteColors: { slate: { "500": "#94a3b8" } } } } });
+    expect(customToTheme(blocks, KEYS).theme).toEqual({ modes: { dark: { colors: { slate: { "500": "#94a3b8" } } } } });
   });
   test("@custom dark semantic color -> theme.modes.dark.semanticColors[role]", () => {
     const blocks: EntryCustomBlock[] = [{ mode: "dark", declarations: [{ property: "--color-panel", value: "#111" }] }];
@@ -46,8 +46,8 @@ describe("customToTheme — modes", () => {
       { mode: "dark", declarations: [{ property: "--color-slate-500", value: "#94a3b8" }] },
     ];
     expect(customToTheme(blocks, KEYS).theme).toEqual({
-      paletteColors: { slate: { "500": "#64748b" } },
-      modes: { dark: { paletteColors: { slate: { "500": "#94a3b8" } } } },
+      colors: { slate: { "500": "#64748b" } },
+      modes: { dark: { colors: { slate: { "500": "#94a3b8" } } } },
     });
   });
 });
@@ -71,7 +71,7 @@ describe("customToTheme — unknown / illegal (decision 11)", () => {
       ]),
       KEYS,
     );
-    expect(theme).toEqual({ paletteColors: { brand: { "500": "#0f766e" } } });
+    expect(theme).toEqual({ colors: { brand: { "500": "#0f766e" } } });
     expect(unknown).toEqual(["--nope-1"]);
   });
 });

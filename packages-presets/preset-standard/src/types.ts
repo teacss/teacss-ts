@@ -2,7 +2,7 @@ import type { Arrayable, DynamicShortcut, PresetOptions, Rule, StaticShortcut } 
 import type { CompileClassOptions } from "./transformers/compile-class";
 
 /** A named color palette: each color name -> a step scale (`100...950`, see `themes/colors.ts`). */
-export type PaletteColors = Record<string, Record<string, string>>;
+export type ColorPalette = Record<string, Record<string, string>>;
 /** Semantic color roles emitted as `--color-<role>` variables. */
 export type SemanticColors = Record<string, string | number>;
 
@@ -17,7 +17,7 @@ export interface ThemeAnimation {
 
 export interface Theme {
   /** Named color palette; each color is a 12-step scale `100...950` (#13, v00.32). */
-  paletteColors?: PaletteColors;
+  colors?: ColorPalette;
   /** Semantic color roles such as `background`, `foreground`, `panel`, and `border`. */
   semanticColors?: SemanticColors;
   breakpoint?: Record<string, string>;
@@ -42,14 +42,14 @@ export interface Theme {
   /** Animation/transition timing scale (#15). Durations/delays use the time handler, no theme scale. */
   timing?: Record<string, string>;
   /**
-   * Non-default mode color overrides (#16). `theme.paletteColors` and
+   * Non-default mode color overrides (#16). `theme.colors` and
    * `theme.semanticColors` are the default mode; each entry here (e.g. `dark`)
    * overrides color variables under the mode's class ancestor (`.<mode>`, or the
    * configured `dark`/`light` selector). Only declare values that differ. OS
    * preference uses `@os-dark` / `@os-light`.
    */
-  modes?: Record<string, { paletteColors?: PaletteColors; semanticColors?: SemanticColors }>;
-  /** The mode whose palette is `theme.paletteColors` (need not appear in `modes`). @default "light" */
+  modes?: Record<string, { colors?: ColorPalette; semanticColors?: SemanticColors }>;
+  /** The mode whose palette is `theme.colors` (need not appear in `modes`). @default "light" */
   defaultMode?: string;
   /** Root selector(s) used when emitting preflight CSS custom properties */
   preflightRoot?: Arrayable<string>;

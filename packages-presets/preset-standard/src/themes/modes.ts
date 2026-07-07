@@ -1,7 +1,7 @@
 import type { Theme } from "../types";
 
 /**
- * Non-default mode color overrides (#16). `theme.paletteColors` is the default
+ * Non-default mode color overrides (#16). `theme.colors` is the default
  * (light) mode; `dark` provides the full dark ramp for every palette. Users
  * extend or replace via `theme.modes` (deep-merged, #15).
  *
@@ -11,7 +11,7 @@ import type { Theme } from "../types";
  */
 export const modes = {
   dark: {
-    paletteColors: {
+    colors: {
       gray: {
         "100": "oklch(0.178 0 0)",
         "150": "oklch(0.213 0 0)",

@@ -43,8 +43,8 @@ export const svgs: Rule<Theme>[] = [
 
   // stroke-color — paint only (maps to `stroke`; v00.02 renamed `stroke:`→`stroke-color:`, pairs with stroke-opacity/stroke-width). Width → stroke-width:.
   ["stroke-color:none", { stroke: "none" }],
-  [/^fill-color:(.+)$/, colorHandler("fill"), { autocomplete: "fill-color:$paletteColors" }],
-  [/^stroke-color:(.+)$/, strokePaint, { autocomplete: "stroke-color:$paletteColors" }],
+  [/^fill-color:(.+)$/, colorHandler("fill"), { autocomplete: "fill-color:$colors" }],
+  [/^stroke-color:(.+)$/, strokePaint, { autocomplete: "stroke-color:$colors" }],
   [/^stroke-width:(.+)$/, ([, b]) => ({ "stroke-width": h.bracket.cssvar.global.fraction.number(b) }), { autocomplete: "stroke-width:<num>" }],
   // stroke-dasharray / stroke-dashoffset — standard names; number/list/none, arbitrary/$var/global.
   [/^stroke-dasharray:(.+)$/, ([, s]) => ({ "stroke-dasharray": h.bracket.cssvar.global.none.number(s) }), { autocomplete: ["stroke-dasharray:<num>", "stroke-dasharray:none"] }],

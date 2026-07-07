@@ -2,13 +2,13 @@ import { describe, expect, it } from "bun:test";
 import { calcMaxWidthBySize, hasIconFn, hasThemeFn, transformThemeFn, transformThemeString } from "@teacss/rule-helpers";
 
 const theme = {
-  paletteColors: { red: { DEFAULT: "#f00", "06": "#e00" } },
+  colors: { red: { DEFAULT: "#f00", "06": "#e00" } },
   spacing: { 4: "1rem" },
 };
 
 describe("hasThemeFn / hasIconFn", () => {
   it("detects theme() calls", () => {
-    expect(hasThemeFn("color: theme(paletteColors.red)")).toBe(true);
+    expect(hasThemeFn("color: theme(colors.red)")).toBe(true);
     expect(hasThemeFn("theme(")).toBe(false); // no closing paren
     expect(hasThemeFn("color: red")).toBe(false);
   });
@@ -23,20 +23,20 @@ describe("hasThemeFn / hasIconFn", () => {
 describe("transformThemeString", () => {
   it("resolves a dotted theme path", () => {
     expect(transformThemeString("spacing.4", theme)).toBe("1rem");
-    expect(transformThemeString("paletteColors.red.06", theme)).toBe("#e00");
+    expect(transformThemeString("colors.red.06", theme)).toBe("#e00");
   });
 
   it("falls back to DEFAULT when the value is an object", () => {
-    expect(transformThemeString("paletteColors.red", theme)).toBe("#f00");
+    expect(transformThemeString("colors.red", theme)).toBe("#f00");
   });
 
   it("applies an /alpha suffix to a color value", () => {
-    expect(transformThemeString("paletteColors.red/50", theme)).toBe("rgb(255 0 0 / 50)");
+    expect(transformThemeString("colors.red/50", theme)).toBe("rgb(255 0 0 / 50)");
   });
 
   it("throws on a missing key by default, returns undefined when told not to", () => {
-    expect(() => transformThemeString("paletteColors.blue", theme)).toThrow();
-    expect(transformThemeString("paletteColors.blue", theme, false)).toBeUndefined();
+    expect(() => transformThemeString("colors.blue", theme)).toThrow();
+    expect(transformThemeString("colors.blue", theme, false)).toBeUndefined();
   });
 });
 
@@ -46,12 +46,12 @@ describe("transformThemeFn", () => {
   });
 
   it("replaces a single and multiple theme() calls", () => {
-    expect(transformThemeFn("color: theme(paletteColors.red)", theme)).toBe("color: #f00");
-    expect(transformThemeFn("a: theme(paletteColors.red); b: theme(spacing.4)", theme)).toBe("a: #f00; b: 1rem");
+    expect(transformThemeFn("color: theme(colors.red)", theme)).toBe("color: #f00");
+    expect(transformThemeFn("a: theme(colors.red); b: theme(spacing.4)", theme)).toBe("a: #f00; b: 1rem");
   });
 
   it("supports quoted arguments", () => {
-    expect(transformThemeFn("color: theme('paletteColors.red')", theme)).toBe("color: #f00");
+    expect(transformThemeFn("color: theme('colors.red')", theme)).toBe("color: #f00");
   });
 
   it("throws on an empty argument", () => {
@@ -59,8 +59,8 @@ describe("transformThemeFn", () => {
   });
 
   it("throws on a missing key by default, keeps original when told not to", () => {
-    expect(() => transformThemeFn("color: theme(paletteColors.blue)", theme)).toThrow();
-    expect(transformThemeFn("color: theme(paletteColors.blue)", theme, false)).toBe("color: theme(paletteColors.blue)");
+    expect(() => transformThemeFn("color: theme(colors.blue)", theme)).toThrow();
+    expect(transformThemeFn("color: theme(colors.blue)", theme, false)).toBe("color: theme(colors.blue)");
   });
 });
 

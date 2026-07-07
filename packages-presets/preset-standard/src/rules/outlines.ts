@@ -11,6 +11,6 @@ export const outlines: Rule<Theme>[] = [
   [/^outline-width:(.+)$/, ([, v]) => ({ "outline-width": h.bracket.cssvar.px(v) }), { autocomplete: "outline-width:<num>" }],
   [/^outline-style:(.+)$/, ([, v]) => ({ "outline-style": h.bracket.cssvar(v) }), { autocomplete: "outline-style:[]" }],
   [/^outline-offset:(.+)$/, ([, v]) => ({ "outline-offset": h.bracket.cssvar.global.px(v) }), { autocomplete: "outline-offset:<num>" }],
-  [/^outline-color:(.+)$/, colorHandler("outline-color"), { autocomplete: "outline-color:$paletteColors" }],
+  [/^outline-color:(.+)$/, colorHandler("outline-color"), { autocomplete: "outline-color:$colors" }],
   [/^outline:(.+)$/, ([, v]) => ({ outline: h.bracket.cssvar.global(v) }), { autocomplete: "outline:[]" }],
 ];

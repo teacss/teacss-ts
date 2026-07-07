@@ -23,7 +23,7 @@ function kebab(s: string): string {
 export interface Namespace {
   /** Var-name prefix, e.g. `color`, `font-family`, `spacing`. */
   prefix: string;
-  /** Theme object key, e.g. `paletteColors`, `fontFamily`, `spacing`. */
+  /** Theme object key, e.g. `colors`, `fontFamily`, `spacing`. */
   key: string;
   /** Colors are 2-level (`name` + `step`); every other scale is 1-level. */
   twoLevel: boolean;
@@ -36,8 +36,8 @@ export function buildNamespaces(themeKeys: string[]): Namespace[] {
   return themeKeys
     .map((key) => ({
       key,
-      prefix: key === "paletteColors" || key === "semanticColors" ? "color" : kebab(key),
-      twoLevel: key === "paletteColors",
+      prefix: key === "colors" || key === "semanticColors" ? "color" : kebab(key),
+      twoLevel: key === "colors",
       semanticColor: key === "semanticColors",
     }))
     .sort((a, b) => b.prefix.length - a.prefix.length);
@@ -52,7 +52,7 @@ export type CustomClassification = { ok: true; nsKey: string; twoLevel: boolean;
  */
 export function classifyCustomVar(name: string, namespaces: Namespace[]): CustomClassification {
   const matches = namespaces.filter((n) => name === n.prefix || name.startsWith(`${n.prefix}-`));
-  const paletteColor = matches.find((n) => n.key === "paletteColors");
+  const paletteColor = matches.find((n) => n.key === "colors");
   const semanticColor = matches.find((n) => n.semanticColor);
 
   if (paletteColor && semanticColor) {
@@ -83,7 +83,7 @@ export function classifyCustomVar(name: string, namespaces: Namespace[]): Custom
 /**
  * Turn parsed `@custom {}` / `@custom <mode> {}` blocks into a theme patch.
  * `themeKeys` are the scale-namespace keys of the resolved preset theme (e.g.
- * `paletteColors`, `spacing`, `radius`, `fontFamily`, ...) — they drive the closed
+ * `colors`, `spacing`, `radius`, `fontFamily`, ...) — they drive the closed
  * var-prefix → namespace mapping. Pure: no generator, no I/O.
  */
 export function customToTheme(blocks: EntryCustomBlock[], themeKeys: string[]): CustomToThemeResult {

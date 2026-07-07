@@ -1,6 +1,6 @@
 import { animation } from "./animation";
 import { breakpoint } from "./breakpoint";
-import { paletteColors, semanticColors } from "./colors";
+import { colors, semanticColors } from "./colors";
 import { container } from "./container";
 import { blur, dropShadow } from "./filter";
 import { modes } from "./modes";
@@ -11,7 +11,7 @@ import { timing } from "./transition";
 import { fontFamily, fontSize, fontWeight, letterSpacing, lineHeight, wordSpacing } from "./typography";
 
 export const theme = {
-  paletteColors,
+  colors,
   semanticColors,
   modes,
   defaultMode: "light" as const,

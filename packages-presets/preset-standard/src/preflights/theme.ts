@@ -5,7 +5,7 @@ import { camelToKebab } from "../helpers/camelToKebab";
 import type { ModeSelectors, PresetStandardOptions, Theme } from "../types";
 
 /** Flatten a color palette to `--color-<name>-<step>` entries. */
-function paletteToEntries(colors: NonNullable<Theme["paletteColors"]>): Record<string, string> {
+function paletteToEntries(colors: NonNullable<Theme["colors"]>): Record<string, string> {
   const out: Record<string, string> = {};
   for (const [name, scale] of Object.entries(colors)) {
     if (!scale) continue;
@@ -68,7 +68,7 @@ function createPreflightBase(theme: Theme): NonNullable<Theme["preflightBase"]> 
   }
 
   // Named color palette -> `--color-<name>-<NN>` (#13), i.e. the default mode (#16).
-  if (theme.paletteColors) Object.assign(base, paletteToEntries(theme.paletteColors));
+  if (theme.colors) Object.assign(base, paletteToEntries(theme.colors));
 
   // Semantic color roles -> `--color-<role>`.
   if (theme.semanticColors) Object.assign(base, semanticColorsToEntries(theme.semanticColors));
@@ -77,7 +77,7 @@ function createPreflightBase(theme: Theme): NonNullable<Theme["preflightBase"]> 
 }
 
 /**
- * Mode override CSS (#16). `theme.paletteColors` and `theme.semanticColors` are
+ * Mode override CSS (#16). `theme.colors` and `theme.semanticColors` are
  * the default mode (emitted into the base `:root`); each entry in `theme.modes`
  * overrides color variables under the mode's class ancestor (`dark`/`light` use
  * the configured selectors). The default mode itself is skipped (it is already
@@ -91,7 +91,7 @@ function createModeCSS(theme: Theme, selectors?: ModeSelectors): string {
   for (const [mode, def] of Object.entries(theme.modes)) {
     if (mode === defaultMode || !def) continue;
     const entries = {
-      ...(def.paletteColors ? paletteToEntries(def.paletteColors) : {}),
+      ...(def.colors ? paletteToEntries(def.colors) : {}),
       ...(def.semanticColors ? semanticColorsToEntries(def.semanticColors) : {}),
     };
     const body = entriesToCss(Object.entries(entries));

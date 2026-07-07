@@ -156,9 +156,9 @@ export const masking: Rule<Theme>[] = [
   ...makeStaticRules("mask-border-repeat", constants.maskBorderRepeatValues),
   // mask-border-mode: `luminance | alpha`. Enum; `[…]`/`$var`/globals via fallback.
   ...makeStaticRules("mask-border-mode", constants.maskBorderModeValues),
-  [/^mask-(linear|radial|conic|x|y|t|b|l|r)-(from|to):(.+)$/, ((m: string[], ctx: RuleContext<Theme>) => handleMaskImage([m[0], m[1], m[2], m[3]], ctx)) as never, { autocomplete: ["mask-(linear|radial|conic|x|y|t|b|l|r)-(from|to):$paletteColors", "mask-(linear|radial|conic|x|y|t|b|l|r)-(from|to):<percent>"] }],
+  [/^mask-(linear|radial|conic|x|y|t|b|l|r)-(from|to):(.+)$/, ((m: string[], ctx: RuleContext<Theme>) => handleMaskImage([m[0], m[1], m[2], m[3]], ctx)) as never, { autocomplete: ["mask-(linear|radial|conic|x|y|t|b|l|r)-(from|to):$colors", "mask-(linear|radial|conic|x|y|t|b|l|r)-(from|to):<percent>"] }],
   // `via` (middle color stop): linear/radial/conic only (edge masks stay from/to).
-  [/^mask-(linear|radial|conic)-via:(.+)$/, ((m: string[], ctx: RuleContext<Theme>) => handleMaskImage([m[0], m[1], "via", m[2]], ctx)) as never, { autocomplete: ["mask-(linear|radial|conic)-via:$paletteColors", "mask-(linear|radial|conic)-via:<percent>"] }],
+  [/^mask-(linear|radial|conic)-via:(.+)$/, ((m: string[], ctx: RuleContext<Theme>) => handleMaskImage([m[0], m[1], "via", m[2]], ctx)) as never, { autocomplete: ["mask-(linear|radial|conic)-via:$colors", "mask-(linear|radial|conic)-via:<percent>"] }],
   [
     /^mask-radial-at:(.+)$/,
     ([, s]) => {

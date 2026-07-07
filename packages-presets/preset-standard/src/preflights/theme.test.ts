@@ -84,11 +84,11 @@ describe("preflightTheme", () => {
     expect(css).toBe(":where(:root){--spacing-sm:8px;--color-brand:red;}");
   });
 
-  it("emits paletteColors and semanticColors into color variables", async () => {
+  it("emits colors and semanticColors into color variables", async () => {
     const css = await getPreflightCSS(
       { preflight: true },
       {
-        paletteColors: { brand: { "500": "#0f766e" } },
+        colors: { brand: { "500": "#0f766e" } },
         semanticColors: {
           background: "var(--color-brand-100, #fff)",
           border: "var(--color-brand-500)",

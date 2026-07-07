@@ -120,8 +120,8 @@ describe("autocomplete-parse", () => {
   });
 
   it("theme", () => {
-    const parsed = parseAutocomplete("text-$paletteColors|fontSize", {
-      paletteColors: {
+    const parsed = parseAutocomplete("text-$colors|fontSize", {
+      colors: {
         red: {
           100: "red",
           200: "darkred",

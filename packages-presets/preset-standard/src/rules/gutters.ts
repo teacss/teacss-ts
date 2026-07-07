@@ -63,7 +63,7 @@ export const gutters: Rule<Theme>[] = [
 
   singlePropertyRule("rule-overlap", "rule-overlap:(row-over-column|column-over-row)", (value) => enumOrEscape(constants.ruleOverlapValues, value)),
 
-  ...colorProperties.map((property): Rule<Theme> => [new RegExp(`^${property}:(.+)$`), colorHandler(property), { autocomplete: `${property}:$paletteColors` }]),
+  ...colorProperties.map((property): Rule<Theme> => [new RegExp(`^${property}:(.+)$`), colorHandler(property), { autocomplete: `${property}:$colors` }]),
 
   ...styleProperties.map((property) => singlePropertyRule(property, `${property}:(solid|dashed|dotted|double)`, (value) => enumOrEscape(constants.borderStyleValues, value))),
 

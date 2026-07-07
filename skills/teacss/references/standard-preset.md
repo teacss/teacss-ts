@@ -39,7 +39,7 @@ context-dependent guessing.
 
 ## Colors
 
-- `theme.paletteColors` defines palette colors as `name-step`, with steps
+- `theme.colors` defines palette colors as `name-step`, with steps
   `100`, `150`, `200`, `300`, `400`, `500`, `600`, `700`, `800`, `850`,
   `900`, `950`.
 - `theme.semanticColors` defines role variables such as `--color-background`,
