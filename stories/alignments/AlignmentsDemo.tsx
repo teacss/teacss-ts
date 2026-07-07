@@ -47,14 +47,14 @@ function alignmentGuidance(property: string, value: string) {
   if (value === "start") return `Packs ${target} toward the start edge of the relevant axis.`;
   if (value === "end") return `Packs ${target} toward the end edge of the relevant axis.`;
   if (value === "center") return `Centers ${target} on the relevant axis.`;
-  if (value === "center-safe") return `Centers ${target} only when that can stay visible; safe alignment falls back before clipping overflow.`;
-  if (value === "end-safe") return `Tries end alignment for ${target}, then falls back if the item would disappear outside the container.`;
+  if (value === "safe-center") return `Centers ${target} only when that can stay visible; safe alignment falls back before clipping overflow.`;
+  if (value === "safe-end") return `Tries end alignment for ${target}, then falls back if the item would disappear outside the container.`;
   if (value === "between") return `Distributes ${target} with equal space between them and no extra space at the outer edges.`;
   if (value === "around") return `Distributes ${target} with equal space around each one, leaving half-size space at the outer edges.`;
   if (value === "evenly") return `Distributes ${target} with equal space between every item and at both outer edges.`;
   if (value === "stretch") return `Stretches auto-sized ${target} to fill the available space on the alignment axis.`;
   if (value === "baseline") return `Aligns ${target} by their first text baseline, useful when text sizes differ.`;
-  if (value === "baseline-last") return `Aligns ${target} by their last text baseline, useful for multi-line labels.`;
+  if (value === "last") return `Aligns ${target} by their last text baseline, useful for multi-line labels.`;
   return `Sets ${property} to ${value}.`;
 }
 
@@ -213,14 +213,14 @@ export function JustifyContentDemo() {
               key: "safe-overflow",
               node: (
                 <div className={alignmentSamplesClassName}>
-                  <JustifyContentSample label="justify-content:center-safe">
-                    <div className={`flex justify-content:center-safe gap:2x ${justifyContentSafeFrameClassName}`}>
+                  <JustifyContentSample label="justify-content:safe-center">
+                    <div className={`flex justify-content:safe-center gap:2x ${justifyContentSafeFrameClassName}`}>
                       <span style={{ ...box, minWidth: 84 }}>wide</span>
                       <span style={{ ...box, minWidth: 84 }}>wide</span>
                     </div>
                   </JustifyContentSample>
-                  <JustifyContentSample label="justify-content:end-safe">
-                    <div className={`flex justify-content:end-safe gap:2x ${justifyContentSafeFrameClassName}`}>
+                  <JustifyContentSample label="justify-content:safe-end">
+                    <div className={`flex justify-content:safe-end gap:2x ${justifyContentSafeFrameClassName}`}>
                       <span style={{ ...box, minWidth: 84 }}>wide</span>
                       <span style={{ ...box, minWidth: 84 }}>wide</span>
                     </div>
@@ -362,14 +362,14 @@ export function AlignItemsDemo() {
               key: "safe-overflow",
               node: (
                 <div className={alignmentSamplesClassName}>
-                  <AlignItemsSample label="align-items:center-safe">
-                    <div className={`flex align-items:center-safe gap:2x ${alignItemsSafeFrameClassName}`}>
+                  <AlignItemsSample label="align-items:safe-center">
+                    <div className={`flex align-items:safe-center gap:2x ${alignItemsSafeFrameClassName}`}>
                       <span style={{ ...box, minHeight: 58 }}>tall</span>
                       <span className={boxClassName}>2</span>
                     </div>
                   </AlignItemsSample>
-                  <AlignItemsSample label="align-items:end-safe">
-                    <div className={`flex align-items:end-safe gap:2x ${alignItemsSafeFrameClassName}`}>
+                  <AlignItemsSample label="align-items:safe-end">
+                    <div className={`flex align-items:safe-end gap:2x ${alignItemsSafeFrameClassName}`}>
                       <span style={{ ...box, minHeight: 58 }}>tall</span>
                       <span className={boxClassName}>2</span>
                     </div>
@@ -394,8 +394,8 @@ export function AlignItemsDemo() {
                       <span style={{ ...box, fontSize: 13, paddingTop: 14 }}>3</span>
                     </div>
                   </AlignItemsSample>
-                  <AlignItemsSample label="align-items:baseline-last">
-                    <div className={`flex align-items:baseline-last gap:2x ${alignItemsBaselineLastFrameClassName}`}>
+                  <AlignItemsSample label="align-items:last">
+                    <div className={`flex align-items:last gap:2x ${alignItemsBaselineLastFrameClassName}`}>
                       <span style={{ ...box, lineHeight: 1.1 }}>
                         first
                         <br />
@@ -665,15 +665,15 @@ export function JustifyItemsDemo() {
               key: "safe-overflow",
               node: (
                 <div className={alignmentSamplesClassName}>
-                  <JustifyItemsSample label="justify-items:center-safe">
-                    <div className={`grid grid-columns:3 gap:2x justify-items:center-safe ${justifyItemsSafeFrameClassName}`}>
+                  <JustifyItemsSample label="justify-items:safe-center">
+                    <div className={`grid grid-columns:3 gap:2x justify-items:safe-center ${justifyItemsSafeFrameClassName}`}>
                       <span style={{ ...box, minWidth: 108 }}>wide</span>
                       <span style={{ ...box, minWidth: 108 }}>wide</span>
                       <span style={{ ...box, minWidth: 108 }}>wide</span>
                     </div>
                   </JustifyItemsSample>
-                  <JustifyItemsSample label="justify-items:end-safe">
-                    <div className={`grid grid-columns:3 gap:2x justify-items:end-safe ${justifyItemsSafeFrameClassName}`}>
+                  <JustifyItemsSample label="justify-items:safe-end">
+                    <div className={`grid grid-columns:3 gap:2x justify-items:safe-end ${justifyItemsSafeFrameClassName}`}>
                       <span style={{ ...box, minWidth: 108 }}>wide</span>
                       <span style={{ ...box, minWidth: 108 }}>wide</span>
                       <span style={{ ...box, minWidth: 108 }}>wide</span>
@@ -805,18 +805,18 @@ export function JustifySelfDemo() {
               key: "safe-overflow",
               node: (
                 <div className={alignmentSamplesClassName}>
-                  <JustifySelfSample label="justify-self:center-safe">
+                  <JustifySelfSample label="justify-self:safe-center">
                     <div className={`grid grid-columns:2 gap:2x justify-items:start ${justifySelfSafeFrameClassName}`}>
                       <span className={boxClassName}>1</span>
-                      <span className="justify-self:center-safe" style={{ ...box, minWidth: 112 }}>
+                      <span className="justify-self:safe-center" style={{ ...box, minWidth: 112 }}>
                         center safe
                       </span>
                     </div>
                   </JustifySelfSample>
-                  <JustifySelfSample label="justify-self:end-safe">
+                  <JustifySelfSample label="justify-self:safe-end">
                     <div className={`grid grid-columns:2 gap:2x justify-items:start ${justifySelfSafeFrameClassName}`}>
                       <span className={boxClassName}>1</span>
-                      <span className="justify-self:end-safe" style={{ ...box, minWidth: 112 }}>
+                      <span className="justify-self:safe-end" style={{ ...box, minWidth: 112 }}>
                         end safe
                       </span>
                     </div>
@@ -952,18 +952,18 @@ export function AlignSelfDemo() {
               key: "safe-overflow",
               node: (
                 <div className={alignmentSamplesClassName}>
-                  <AlignSelfSample label="align-self:center-safe">
+                  <AlignSelfSample label="align-self:safe-center">
                     <div className={`flex align-items:start gap:2x ${alignSelfSafeFrameClassName}`}>
                       <span className={boxClassName}>1</span>
-                      <span className="align-self:center-safe" style={{ ...box, minHeight: 58 }}>
+                      <span className="align-self:safe-center" style={{ ...box, minHeight: 58 }}>
                         center safe
                       </span>
                     </div>
                   </AlignSelfSample>
-                  <AlignSelfSample label="align-self:end-safe">
+                  <AlignSelfSample label="align-self:safe-end">
                     <div className={`flex align-items:start gap:2x ${alignSelfSafeFrameClassName}`}>
                       <span className={boxClassName}>1</span>
-                      <span className="align-self:end-safe" style={{ ...box, minHeight: 58 }}>
+                      <span className="align-self:safe-end" style={{ ...box, minHeight: 58 }}>
                         end safe
                       </span>
                     </div>
@@ -975,7 +975,7 @@ export function AlignSelfDemo() {
         },
         {
           title: "Baseline self alignment",
-          note: "baseline and baseline-last align one selected item to sibling text baselines.",
+          note: "baseline and last align one selected item to sibling text baselines.",
           samples: [
             {
               key: "baseline-self-alignment",
@@ -987,10 +987,10 @@ export function AlignSelfDemo() {
                       <span className={`align-self:baseline ${boxClassName}`}>baseline</span>
                     </div>
                   </AlignSelfSample>
-                  <AlignSelfSample label="align-self:baseline-last">
+                  <AlignSelfSample label="align-self:last">
                     <div className={`flex align-items:center gap:2x ${alignSelfBaselineLastFrameClassName}`}>
                       <span style={{ ...box, fontSize: 22 }}>1</span>
-                      <span className="align-self:baseline-last" style={{ ...box, lineHeight: 1.1 }}>
+                      <span className="align-self:last" style={{ ...box, lineHeight: 1.1 }}>
                         first
                         <br />
                         last
@@ -1093,14 +1093,14 @@ export function PlaceContentDemo() {
               key: "safe-overflow",
               node: (
                 <div className={alignmentSamplesClassName}>
-                  <PlaceContentSample label="place-content:center-safe">
-                    <div className={`grid grid-columns:[auto_auto] gap:2x place-content:center-safe ${placeContentSafeFrameClassName}`}>
+                  <PlaceContentSample label="place-content:safe-center">
+                    <div className={`grid grid-columns:[auto_auto] gap:2x place-content:safe-center ${placeContentSafeFrameClassName}`}>
                       <span style={{ ...box, minWidth: 104, minHeight: 38 }}>wide</span>
                       <span style={{ ...box, minWidth: 104, minHeight: 38 }}>wide</span>
                     </div>
                   </PlaceContentSample>
-                  <PlaceContentSample label="place-content:end-safe">
-                    <div className={`grid grid-columns:[auto_auto] gap:2x place-content:end-safe ${placeContentSafeFrameClassName}`}>
+                  <PlaceContentSample label="place-content:safe-end">
+                    <div className={`grid grid-columns:[auto_auto] gap:2x place-content:safe-end ${placeContentSafeFrameClassName}`}>
                       <span style={{ ...box, minWidth: 104, minHeight: 38 }}>wide</span>
                       <span style={{ ...box, minWidth: 104, minHeight: 38 }}>wide</span>
                     </div>
@@ -1242,15 +1242,15 @@ export function PlaceItemsDemo() {
               key: "safe-overflow",
               node: (
                 <div className={alignmentSamplesClassName}>
-                  <PlaceItemsSample label="place-items:center-safe">
-                    <div className={`grid grid-columns:3 gap:2x place-items:center-safe ${placeItemsSafeFrameClassName}`}>
+                  <PlaceItemsSample label="place-items:safe-center">
+                    <div className={`grid grid-columns:3 gap:2x place-items:safe-center ${placeItemsSafeFrameClassName}`}>
                       <span style={{ ...box, minWidth: 84, minHeight: 44 }}>wide</span>
                       <span style={{ ...box, minWidth: 84, minHeight: 44 }}>wide</span>
                       <span style={{ ...box, minWidth: 84, minHeight: 44 }}>wide</span>
                     </div>
                   </PlaceItemsSample>
-                  <PlaceItemsSample label="place-items:end-safe">
-                    <div className={`grid grid-columns:3 gap:2x place-items:end-safe ${placeItemsSafeFrameClassName}`}>
+                  <PlaceItemsSample label="place-items:safe-end">
+                    <div className={`grid grid-columns:3 gap:2x place-items:safe-end ${placeItemsSafeFrameClassName}`}>
                       <span style={{ ...box, minWidth: 84, minHeight: 44 }}>wide</span>
                       <span style={{ ...box, minWidth: 84, minHeight: 44 }}>wide</span>
                       <span style={{ ...box, minWidth: 84, minHeight: 44 }}>wide</span>
@@ -1405,18 +1405,18 @@ export function PlaceSelfDemo() {
               key: "safe-overflow",
               node: (
                 <div className={alignmentSamplesClassName}>
-                  <PlaceSelfSample label="place-self:center-safe">
+                  <PlaceSelfSample label="place-self:safe-center">
                     <div className={`grid grid-columns:2 gap:2x place-items:start ${placeSelfSafeFrameClassName}`}>
                       <span className={boxClassName}>1</span>
-                      <span className="place-self:center-safe" style={{ ...box, minWidth: 96, minHeight: 44 }}>
+                      <span className="place-self:safe-center" style={{ ...box, minWidth: 96, minHeight: 44 }}>
                         center safe
                       </span>
                     </div>
                   </PlaceSelfSample>
-                  <PlaceSelfSample label="place-self:end-safe">
+                  <PlaceSelfSample label="place-self:safe-end">
                     <div className={`grid grid-columns:2 gap:2x place-items:start ${placeSelfSafeFrameClassName}`}>
                       <span className={boxClassName}>1</span>
-                      <span className="place-self:end-safe" style={{ ...box, minWidth: 96, minHeight: 44 }}>
+                      <span className="place-self:safe-end" style={{ ...box, minWidth: 96, minHeight: 44 }}>
                         end safe
                       </span>
                     </div>

@@ -676,10 +676,10 @@ Group order:
 | 名称 | 结果 |
 |---|---|
 | `justify-content:center` | `justify-content:center;` |
-| `justify-content:center-safe` | `justify-content:safe center;` |
+| `justify-content:safe-center` | `justify-content:safe center;` |
 | `justify-content:start` | `justify-content:flex-start;` |
 | `justify-content:end` | `justify-content:flex-end;` |
-| `justify-content:end-safe` | `justify-content:safe flex-end;` |
+| `justify-content:safe-end` | `justify-content:safe flex-end;` |
 | `justify-content:normal` | `justify-content:normal;` |
 | … | Storybook 展示剩余 9 条生成示例 |
 
@@ -688,10 +688,10 @@ Group order:
 | 名称 | 结果 |
 |---|---|
 | `justify-items:center` | `justify-items:center;` |
-| `justify-items:center-safe` | `justify-items:safe center;` |
+| `justify-items:safe-center` | `justify-items:safe center;` |
 | `justify-items:start` | `justify-items:start;` |
 | `justify-items:end` | `justify-items:end;` |
-| `justify-items:end-safe` | `justify-items:safe end;` |
+| `justify-items:safe-end` | `justify-items:safe end;` |
 | `justify-items:normal` | `justify-items:normal;` |
 | … | Storybook 展示剩余 6 条生成示例 |
 
@@ -701,10 +701,10 @@ Group order:
 |---|---|
 | `justify-self:auto` | `justify-self:auto;` |
 | `justify-self:center` | `justify-self:center;` |
-| `justify-self:center-safe` | `justify-self:safe center;` |
+| `justify-self:safe-center` | `justify-self:safe center;` |
 | `justify-self:start` | `justify-self:start;` |
 | `justify-self:end` | `justify-self:end;` |
-| `justify-self:end-safe` | `justify-self:safe end;` |
+| `justify-self:safe-end` | `justify-self:safe end;` |
 | … | Storybook 展示剩余 6 条生成示例 |
 
 ### align-content
@@ -724,10 +724,10 @@ Group order:
 | 名称 | 结果 |
 |---|---|
 | `align-items:center` | `align-items:center;` |
-| `align-items:center-safe` | `align-items:safe center;` |
+| `align-items:safe-center` | `align-items:safe center;` |
 | `align-items:start` | `align-items:flex-start;` |
 | `align-items:end` | `align-items:flex-end;` |
-| `align-items:end-safe` | `align-items:safe flex-end;` |
+| `align-items:safe-end` | `align-items:safe flex-end;` |
 | `align-items:baseline` | `align-items:baseline;` |
 | … | Storybook 展示剩余 7 条生成示例 |
 
@@ -737,10 +737,10 @@ Group order:
 |---|---|
 | `align-self:auto` | `align-self:auto;` |
 | `align-self:center` | `align-self:center;` |
-| `align-self:center-safe` | `align-self:safe center;` |
+| `align-self:safe-center` | `align-self:safe center;` |
 | `align-self:start` | `align-self:flex-start;` |
 | `align-self:end` | `align-self:flex-end;` |
-| `align-self:end-safe` | `align-self:safe flex-end;` |
+| `align-self:safe-end` | `align-self:safe flex-end;` |
 | … | Storybook 展示剩余 8 条生成示例 |
 
 ### place-content
@@ -748,10 +748,10 @@ Group order:
 | 名称 | 结果 |
 |---|---|
 | `place-content:center` | `place-content:center;` |
-| `place-content:center-safe` | `place-content:safe center;` |
+| `place-content:safe-center` | `place-content:safe center;` |
 | `place-content:start` | `place-content:start;` |
 | `place-content:end` | `place-content:end;` |
-| `place-content:end-safe` | `place-content:safe end;` |
+| `place-content:safe-end` | `place-content:safe end;` |
 | `place-content:between` | `place-content:space-between;` |
 | … | Storybook 展示剩余 8 条生成示例 |
 
@@ -760,10 +760,10 @@ Group order:
 | 名称 | 结果 |
 |---|---|
 | `place-items:center` | `place-items:center;` |
-| `place-items:center-safe` | `place-items:safe center;` |
+| `place-items:safe-center` | `place-items:safe center;` |
 | `place-items:start` | `place-items:start;` |
 | `place-items:end` | `place-items:end;` |
-| `place-items:end-safe` | `place-items:safe end;` |
+| `place-items:safe-end` | `place-items:safe end;` |
 | `place-items:baseline` | `place-items:baseline;` |
 | … | Storybook 展示剩余 6 条生成示例 |
 
@@ -773,10 +773,10 @@ Group order:
 |---|---|
 | `place-self:auto` | `place-self:auto;` |
 | `place-self:center` | `place-self:center;` |
-| `place-self:center-safe` | `place-self:safe center;` |
+| `place-self:safe-center` | `place-self:safe center;` |
 | `place-self:start` | `place-self:start;` |
 | `place-self:end` | `place-self:end;` |
-| `place-self:end-safe` | `place-self:safe end;` |
+| `place-self:safe-end` | `place-self:safe end;` |
 | … | Storybook 展示剩余 6 条生成示例 |
 
 

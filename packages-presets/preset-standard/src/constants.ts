@@ -80,15 +80,15 @@ export const itemDirectionValues = ["auto", "row", "column", "row-reverse", "col
 export const itemWrapValues = ["auto", "nowrap", "wrap", "normal", "reverse", "wrap-reverse", ...globalKeywords] as const;
 export const itemPackValues = ["normal", "dense", "balance", "dense-balance", ...globalKeywords] as const;
 export const flowToleranceValues = ["normal", "infinite", ...globalKeywords] as const;
-export const justifyContentValues = ["center", "center-safe", "start", "end", "end-safe", "normal", "between", "around", "evenly", "stretch", ...globalKeywords] as const;
-export const justifyItemsValues = ["center", "center-safe", "start", "end", "end-safe", "normal", "stretch", ...globalKeywords] as const;
-export const justifySelfValues = ["auto", "center", "center-safe", "start", "end", "end-safe", "stretch", ...globalKeywords] as const;
+export const justifyContentValues = ["center", "safe-center", "start", "end", "safe-end", "normal", "between", "around", "evenly", "stretch", ...globalKeywords] as const;
+export const justifyItemsValues = ["center", "safe-center", "start", "end", "safe-end", "normal", "stretch", ...globalKeywords] as const;
+export const justifySelfValues = ["auto", "center", "safe-center", "start", "end", "safe-end", "stretch", ...globalKeywords] as const;
 export const alignContentValues = ["center", "start", "end", "normal", "between", "around", "evenly", "baseline", "stretch", ...globalKeywords] as const;
-export const alignItemsValues = ["center", "center-safe", "start", "end", "end-safe", "baseline", "baseline-last", "stretch", ...globalKeywords] as const;
-export const alignSelfValues = ["auto", "center", "center-safe", "start", "end", "end-safe", "baseline", "baseline-last", "stretch", ...globalKeywords] as const;
-export const placeContentValues = ["center", "center-safe", "start", "end", "end-safe", "between", "around", "evenly", "stretch", ...globalKeywords] as const;
-export const placeItemsValues = ["center", "center-safe", "start", "end", "end-safe", "baseline", "stretch", ...globalKeywords] as const;
-export const placeSelfValues = ["auto", "center", "center-safe", "start", "end", "end-safe", "stretch", ...globalKeywords] as const;
+export const alignItemsValues = ["center", "safe-center", "start", "end", "safe-end", "baseline", "last", "stretch", ...globalKeywords] as const;
+export const alignSelfValues = ["auto", "center", "safe-center", "start", "end", "safe-end", "baseline", "last", "stretch", ...globalKeywords] as const;
+export const placeContentValues = ["center", "safe-center", "start", "end", "safe-end", "between", "around", "evenly", "stretch", ...globalKeywords] as const;
+export const placeItemsValues = ["center", "safe-center", "start", "end", "safe-end", "baseline", "stretch", ...globalKeywords] as const;
+export const placeSelfValues = ["auto", "center", "safe-center", "start", "end", "safe-end", "stretch", ...globalKeywords] as const;
 
 // spacing & sizing
 export const paddingValues = ["0", "1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x"] as const;

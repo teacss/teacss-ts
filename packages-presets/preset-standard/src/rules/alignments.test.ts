@@ -5,10 +5,12 @@ describe("justify-content (justify-content)", () => {
   assertRule("justify-c:center", "");
 
   assertRule("justify-content:center", ".justify-content\\:center{justify-content:center;}");
-  assertRule("justify-content:center-safe", ".justify-content\\:center-safe{justify-content:safe center;}");
+  assertRule("justify-content:safe-center", ".justify-content\\:safe-center{justify-content:safe center;}");
+  assertRule("justify-content:center-safe", "");
   assertRule("justify-content:start", ".justify-content\\:start{justify-content:flex-start;}");
   assertRule("justify-content:end", ".justify-content\\:end{justify-content:flex-end;}");
-  assertRule("justify-content:end-safe", ".justify-content\\:end-safe{justify-content:safe flex-end;}");
+  assertRule("justify-content:safe-end", ".justify-content\\:safe-end{justify-content:safe flex-end;}");
+  assertRule("justify-content:end-safe", "");
   assertRule("justify-content:normal", ".justify-content\\:normal{justify-content:normal;}");
   assertRule("justify-content:between", ".justify-content\\:between{justify-content:space-between;}");
   assertRule("justify-content:around", ".justify-content\\:around{justify-content:space-around;}");
@@ -31,10 +33,12 @@ describe("justify-items (justify-items)", () => {
   assertRule("justify-i:center", "");
 
   assertRule("justify-items:center", ".justify-items\\:center{justify-items:center;}");
-  assertRule("justify-items:center-safe", ".justify-items\\:center-safe{justify-items:safe center;}");
+  assertRule("justify-items:safe-center", ".justify-items\\:safe-center{justify-items:safe center;}");
+  assertRule("justify-items:center-safe", "");
   assertRule("justify-items:start", ".justify-items\\:start{justify-items:start;}");
   assertRule("justify-items:end", ".justify-items\\:end{justify-items:end;}");
-  assertRule("justify-items:end-safe", ".justify-items\\:end-safe{justify-items:safe end;}");
+  assertRule("justify-items:safe-end", ".justify-items\\:safe-end{justify-items:safe end;}");
+  assertRule("justify-items:end-safe", "");
   assertRule("justify-items:normal", ".justify-items\\:normal{justify-items:normal;}");
   assertRule("justify-items:stretch", ".justify-items\\:stretch{justify-items:stretch;}");
   assertRule("justify-items:inherit", ".justify-items\\:inherit{justify-items:inherit;}");
@@ -54,10 +58,12 @@ describe("justify-self (justify-self)", () => {
 
   assertRule("justify-self:auto", ".justify-self\\:auto{justify-self:auto;}");
   assertRule("justify-self:center", ".justify-self\\:center{justify-self:center;}");
-  assertRule("justify-self:center-safe", ".justify-self\\:center-safe{justify-self:safe center;}");
+  assertRule("justify-self:safe-center", ".justify-self\\:safe-center{justify-self:safe center;}");
+  assertRule("justify-self:center-safe", "");
   assertRule("justify-self:start", ".justify-self\\:start{justify-self:start;}");
   assertRule("justify-self:end", ".justify-self\\:end{justify-self:end;}");
-  assertRule("justify-self:end-safe", ".justify-self\\:end-safe{justify-self:safe end;}");
+  assertRule("justify-self:safe-end", ".justify-self\\:safe-end{justify-self:safe end;}");
+  assertRule("justify-self:end-safe", "");
   assertRule("justify-self:stretch", ".justify-self\\:stretch{justify-self:stretch;}");
   assertRule("justify-self:inherit", ".justify-self\\:inherit{justify-self:inherit;}");
   assertRule("justify-self:initial", ".justify-self\\:initial{justify-self:initial;}");
@@ -99,12 +105,15 @@ describe("align-items (align-items)", () => {
   assertRule("align-i:center", "");
 
   assertRule("align-items:center", ".align-items\\:center{align-items:center;}");
-  assertRule("align-items:center-safe", ".align-items\\:center-safe{align-items:safe center;}");
+  assertRule("align-items:safe-center", ".align-items\\:safe-center{align-items:safe center;}");
+  assertRule("align-items:center-safe", "");
   assertRule("align-items:start", ".align-items\\:start{align-items:flex-start;}");
   assertRule("align-items:end", ".align-items\\:end{align-items:flex-end;}");
-  assertRule("align-items:end-safe", ".align-items\\:end-safe{align-items:safe flex-end;}");
+  assertRule("align-items:safe-end", ".align-items\\:safe-end{align-items:safe flex-end;}");
+  assertRule("align-items:end-safe", "");
   assertRule("align-items:baseline", ".align-items\\:baseline{align-items:baseline;}");
-  assertRule("align-items:baseline-last", ".align-items\\:baseline-last{align-items:last baseline;}");
+  assertRule("align-items:last", ".align-items\\:last{align-items:last baseline;}");
+  assertRule("align-items:baseline-last", "");
   assertRule("align-items:stretch", ".align-items\\:stretch{align-items:stretch;}");
   assertRule("align-items:inherit", ".align-items\\:inherit{align-items:inherit;}");
   assertRule("align-items:initial", ".align-items\\:initial{align-items:initial;}");
@@ -125,12 +134,15 @@ describe("align-self (align-self)", () => {
 
   assertRule("align-self:auto", ".align-self\\:auto{align-self:auto;}");
   assertRule("align-self:center", ".align-self\\:center{align-self:center;}");
-  assertRule("align-self:center-safe", ".align-self\\:center-safe{align-self:safe center;}");
+  assertRule("align-self:safe-center", ".align-self\\:safe-center{align-self:safe center;}");
+  assertRule("align-self:center-safe", "");
   assertRule("align-self:start", ".align-self\\:start{align-self:flex-start;}");
   assertRule("align-self:end", ".align-self\\:end{align-self:flex-end;}");
-  assertRule("align-self:end-safe", ".align-self\\:end-safe{align-self:safe flex-end;}");
+  assertRule("align-self:safe-end", ".align-self\\:safe-end{align-self:safe flex-end;}");
+  assertRule("align-self:end-safe", "");
   assertRule("align-self:baseline", ".align-self\\:baseline{align-self:baseline;}");
-  assertRule("align-self:baseline-last", ".align-self\\:baseline-last{align-self:last baseline;}");
+  assertRule("align-self:last", ".align-self\\:last{align-self:last baseline;}");
+  assertRule("align-self:baseline-last", "");
   assertRule("align-self:stretch", ".align-self\\:stretch{align-self:stretch;}");
   assertRule("align-self:inherit", ".align-self\\:inherit{align-self:inherit;}");
   assertRule("align-self:initial", ".align-self\\:initial{align-self:initial;}");
@@ -150,10 +162,12 @@ describe("place-content (place-content)", () => {
   assertRule("place-c:center", "");
 
   assertRule("place-content:center", ".place-content\\:center{place-content:center;}");
-  assertRule("place-content:center-safe", ".place-content\\:center-safe{place-content:safe center;}");
+  assertRule("place-content:safe-center", ".place-content\\:safe-center{place-content:safe center;}");
+  assertRule("place-content:center-safe", "");
   assertRule("place-content:start", ".place-content\\:start{place-content:start;}");
   assertRule("place-content:end", ".place-content\\:end{place-content:end;}");
-  assertRule("place-content:end-safe", ".place-content\\:end-safe{place-content:safe end;}");
+  assertRule("place-content:safe-end", ".place-content\\:safe-end{place-content:safe end;}");
+  assertRule("place-content:end-safe", "");
   assertRule("place-content:between", ".place-content\\:between{place-content:space-between;}");
   assertRule("place-content:around", ".place-content\\:around{place-content:space-around;}");
   assertRule("place-content:evenly", ".place-content\\:evenly{place-content:space-evenly;}");
@@ -179,10 +193,12 @@ describe("place-content (place-content)", () => {
 describe("place-items (place-items)", () => {
   assertRule("place-i:center", "");
   assertRule("place-items:center", ".place-items\\:center{place-items:center;}");
-  assertRule("place-items:center-safe", ".place-items\\:center-safe{place-items:safe center;}");
+  assertRule("place-items:safe-center", ".place-items\\:safe-center{place-items:safe center;}");
+  assertRule("place-items:center-safe", "");
   assertRule("place-items:start", ".place-items\\:start{place-items:start;}");
   assertRule("place-items:end", ".place-items\\:end{place-items:end;}");
-  assertRule("place-items:end-safe", ".place-items\\:end-safe{place-items:safe end;}");
+  assertRule("place-items:safe-end", ".place-items\\:safe-end{place-items:safe end;}");
+  assertRule("place-items:end-safe", "");
   assertRule("place-items:baseline", ".place-items\\:baseline{place-items:baseline;}");
   assertRule("place-items:stretch", ".place-items\\:stretch{place-items:stretch;}");
   assertRule("place-items:inherit", ".place-items\\:inherit{place-items:inherit;}");
@@ -206,10 +222,12 @@ describe("place-self (place-self)", () => {
   assertRule("place-s:center", "");
   assertRule("place-self:auto", ".place-self\\:auto{place-self:auto;}");
   assertRule("place-self:center", ".place-self\\:center{place-self:center;}");
-  assertRule("place-self:center-safe", ".place-self\\:center-safe{place-self:safe center;}");
+  assertRule("place-self:safe-center", ".place-self\\:safe-center{place-self:safe center;}");
+  assertRule("place-self:center-safe", "");
   assertRule("place-self:start", ".place-self\\:start{place-self:start;}");
   assertRule("place-self:end", ".place-self\\:end{place-self:end;}");
-  assertRule("place-self:end-safe", ".place-self\\:end-safe{place-self:safe end;}");
+  assertRule("place-self:safe-end", ".place-self\\:safe-end{place-self:safe end;}");
+  assertRule("place-self:end-safe", "");
   assertRule("place-self:stretch", ".place-self\\:stretch{place-self:stretch;}");
   assertRule("place-self:inherit", ".place-self\\:inherit{place-self:inherit;}");
   assertRule("place-self:initial", ".place-self\\:initial{place-self:initial;}");

@@ -141,14 +141,14 @@ export const flexboxPlaceMap: Record<string, string> = {
   auto: "auto",
   start: "start",
   end: "end",
-  "end-safe": "safe end",
+  "safe-end": "safe end",
   center: "center",
-  "center-safe": "safe center",
+  "safe-center": "safe center",
   between: "space-between",
   around: "space-around",
   evenly: "space-evenly",
   baseline: "baseline",
-  "baseline-last": "last baseline",
+  last: "last baseline",
   stretch: "stretch",
   normal: "normal",
 };
@@ -157,7 +157,7 @@ export const flexboxAlignMap: Record<string, string> = {
   ...flexboxPlaceMap,
   start: "flex-start",
   end: "flex-end",
-  "end-safe": "safe flex-end",
+  "safe-end": "safe flex-end",
 };
 
 export const gridDirectionMap: Record<string, string> = {

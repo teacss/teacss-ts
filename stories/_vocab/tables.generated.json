@@ -5016,7 +5016,7 @@
         "css": "justify-content:center;"
       },
       {
-        "class": "justify-content:center-safe",
+        "class": "justify-content:safe-center",
         "css": "justify-content:safe center;"
       },
       {
@@ -5028,7 +5028,7 @@
         "css": "justify-content:flex-end;"
       },
       {
-        "class": "justify-content:end-safe",
+        "class": "justify-content:safe-end",
         "css": "justify-content:safe flex-end;"
       },
       {
@@ -5078,7 +5078,7 @@
         "css": "justify-items:center;"
       },
       {
-        "class": "justify-items:center-safe",
+        "class": "justify-items:safe-center",
         "css": "justify-items:safe center;"
       },
       {
@@ -5090,7 +5090,7 @@
         "css": "justify-items:end;"
       },
       {
-        "class": "justify-items:end-safe",
+        "class": "justify-items:safe-end",
         "css": "justify-items:safe end;"
       },
       {
@@ -5132,7 +5132,7 @@
         "css": "justify-self:center;"
       },
       {
-        "class": "justify-self:center-safe",
+        "class": "justify-self:safe-center",
         "css": "justify-self:safe center;"
       },
       {
@@ -5144,7 +5144,7 @@
         "css": "justify-self:end;"
       },
       {
-        "class": "justify-self:end-safe",
+        "class": "justify-self:safe-end",
         "css": "justify-self:safe end;"
       },
       {
@@ -5236,7 +5236,7 @@
         "css": "align-items:center;"
       },
       {
-        "class": "align-items:center-safe",
+        "class": "align-items:safe-center",
         "css": "align-items:safe center;"
       },
       {
@@ -5248,7 +5248,7 @@
         "css": "align-items:flex-end;"
       },
       {
-        "class": "align-items:end-safe",
+        "class": "align-items:safe-end",
         "css": "align-items:safe flex-end;"
       },
       {
@@ -5256,7 +5256,7 @@
         "css": "align-items:baseline;"
       },
       {
-        "class": "align-items:baseline-last",
+        "class": "align-items:last",
         "css": "align-items:last baseline;"
       },
       {
@@ -5294,7 +5294,7 @@
         "css": "align-self:center;"
       },
       {
-        "class": "align-self:center-safe",
+        "class": "align-self:safe-center",
         "css": "align-self:safe center;"
       },
       {
@@ -5306,7 +5306,7 @@
         "css": "align-self:flex-end;"
       },
       {
-        "class": "align-self:end-safe",
+        "class": "align-self:safe-end",
         "css": "align-self:safe flex-end;"
       },
       {
@@ -5314,7 +5314,7 @@
         "css": "align-self:baseline;"
       },
       {
-        "class": "align-self:baseline-last",
+        "class": "align-self:last",
         "css": "align-self:last baseline;"
       },
       {
@@ -5348,7 +5348,7 @@
         "css": "place-content:center;"
       },
       {
-        "class": "place-content:center-safe",
+        "class": "place-content:safe-center",
         "css": "place-content:safe center;"
       },
       {
@@ -5360,7 +5360,7 @@
         "css": "place-content:end;"
       },
       {
-        "class": "place-content:end-safe",
+        "class": "place-content:safe-end",
         "css": "place-content:safe end;"
       },
       {
@@ -5406,7 +5406,7 @@
         "css": "place-items:center;"
       },
       {
-        "class": "place-items:center-safe",
+        "class": "place-items:safe-center",
         "css": "place-items:safe center;"
       },
       {
@@ -5418,7 +5418,7 @@
         "css": "place-items:end;"
       },
       {
-        "class": "place-items:end-safe",
+        "class": "place-items:safe-end",
         "css": "place-items:safe end;"
       },
       {
@@ -5460,7 +5460,7 @@
         "css": "place-self:center;"
       },
       {
-        "class": "place-self:center-safe",
+        "class": "place-self:safe-center",
         "css": "place-self:safe center;"
       },
       {
@@ -5472,7 +5472,7 @@
         "css": "place-self:end;"
       },
       {
-        "class": "place-self:end-safe",
+        "class": "place-self:safe-end",
         "css": "place-self:safe end;"
       },
       {
