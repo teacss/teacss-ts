@@ -1,11 +1,11 @@
 import type { Rule } from "@teacss/core";
 import * as constants from "../constants";
 import { colorHandler, h, makeShorthandRules, makeStaticRules } from "../helpers";
-import { DEFAULT_BORDER_RULE } from "../primitives";
+import * as primitives from "../primitives";
 import type { Theme } from "../types";
 
 export const outlines: Rule<Theme>[] = [
-  ...makeShorthandRules("outline", DEFAULT_BORDER_RULE),
+  ...makeShorthandRules("outline", primitives.borderValue),
   ...makeStaticRules("outline-width", constants.outlineWidthValues),
   ...makeStaticRules("outline-style", constants.outlineStyleValues),
 

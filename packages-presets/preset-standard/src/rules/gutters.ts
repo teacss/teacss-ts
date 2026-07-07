@@ -1,7 +1,7 @@
 import { type Rule, type RuleContext } from "@teacss/core";
 import * as constants from "../constants";
 import { colorHandler, h, makeShorthandRules, makeStaticRules, resolveThemeVariable } from "../helpers";
-import { DEFAULT_BORDER_RULE } from "../primitives";
+import * as primitives from "../primitives";
 import type { Theme } from "../types";
 
 function spacingScale(theme: Theme, size: string): string | number | undefined {
@@ -14,9 +14,9 @@ function spacingScale(theme: Theme, size: string): string | number | undefined {
  * Inset endpoint controls stay out of presetStandard until the draft settles.
  */
 export const gutters: Rule<Theme>[] = [
-  ...makeShorthandRules("rule", DEFAULT_BORDER_RULE),
-  ...makeShorthandRules("rule-x", DEFAULT_BORDER_RULE, { property: "column-rule" }),
-  ...makeShorthandRules("rule-y", DEFAULT_BORDER_RULE, { property: "row-rule" }),
+  ...makeShorthandRules("rule", primitives.borderValue),
+  ...makeShorthandRules("rule-x", primitives.borderValue, { property: "column-rule" }),
+  ...makeShorthandRules("rule-y", primitives.borderValue, { property: "row-rule" }),
 
   ...makeStaticRules("rule-break", constants.gapRuleBreakValues),
   ...makeStaticRules("rule-x-break", constants.gapRuleBreakValues, { property: "column-rule-break" }),

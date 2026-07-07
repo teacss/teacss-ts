@@ -1,7 +1,7 @@
 import { type CSSObject, type Rule, type RuleContext } from "@teacss/core";
 import * as constants from "../constants";
 import { applyColor, cornerMap, type DirectionKey, directionKeys, directionMap, h, isDirectionKey, makeShorthandRules, makeStaticRules, radiusConflictKeys, radiusCornersForConflict, resolveThemeVariable } from "../helpers";
-import { DEFAULT_BORDER_RULE } from "../primitives";
+import * as primitives from "../primitives";
 import type { Theme } from "../types";
 
 type BorderDirectionKey = Exclude<DirectionKey, "">;
@@ -52,7 +52,7 @@ function borderWidthValue(value: string): string {
 }
 
 function borderShorthandStaticRules(): Rule<Theme>[] {
-  return directionKeys.flatMap((direction) => makeShorthandRules(`border${direction ? `-${direction}` : ""}`, DEFAULT_BORDER_RULE, { property: BORDER_PROPERTY_PREFIX_BY_DIRECTION[direction] }));
+  return directionKeys.flatMap((direction) => makeShorthandRules(`border${direction ? `-${direction}` : ""}`, primitives.borderValue, { property: BORDER_PROPERTY_PREFIX_BY_DIRECTION[direction] }));
 }
 
 function radiusValue(value: string, theme: Theme): string | number | undefined {
