@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { BorderRadiusDemo } from "./BordersDemo";
+import { BorderRadiusDemo, OutlineColorDemo, OutlineDemo, OutlineOffsetDemo, OutlineStyleDemo, OutlineWidthDemo } from "./BordersDemo";
 
 function countOccurrences(source: string, needle: string) {
   return source.split(needle).length - 1;
@@ -42,5 +42,46 @@ describe("BorderRadiusDemo", () => {
     expect(html.includes(">radius-t</p>")).toEqual(false);
     expect(html.includes(">radius-s</p>")).toEqual(false);
     expect(html.includes(">radius-ss</p>")).toEqual(false);
+  });
+});
+
+describe("Outline demos", () => {
+  it("organizes outline core examples like spacing with concrete groups", () => {
+    const html = renderToStaticMarkup(<OutlineDemo />);
+
+    expect(countOccurrences(html, 'data-outline-example-row=""')).toEqual(3);
+    expect(html.includes(">Bare outline</h4>")).toEqual(true);
+    expect(html.includes(">Composed outline</h4>")).toEqual(true);
+    expect(html.includes(">Supported value forms</h4>")).toEqual(true);
+    expect(html.includes("outline outline-color:teal-500")).toEqual(true);
+    expect(html.includes("outline:[2px_solid_#0f766e]")).toEqual(true);
+  });
+
+  it("labels outline token reference subgroups by CSS property", () => {
+    const outlineHtml = renderToStaticMarkup(<OutlineDemo />);
+    const widthHtml = renderToStaticMarkup(<OutlineWidthDemo />);
+    const styleHtml = renderToStaticMarkup(<OutlineStyleDemo />);
+    const colorHtml = renderToStaticMarkup(<OutlineColorDemo />);
+    const offsetHtml = renderToStaticMarkup(<OutlineOffsetDemo />);
+
+    expect(outlineHtml.includes('data-reference-subgroup="outline"')).toEqual(true);
+    expect(outlineHtml.includes(">outline</p>")).toEqual(true);
+    expect(outlineHtml.includes(">outline:</p>")).toEqual(false);
+
+    expect(widthHtml.includes('data-reference-subgroup="outline-width"')).toEqual(true);
+    expect(widthHtml.includes(">outline-width</p>")).toEqual(true);
+    expect(widthHtml.includes("outline-width:[3px]")).toEqual(true);
+
+    expect(styleHtml.includes('data-reference-subgroup="outline-style"')).toEqual(true);
+    expect(styleHtml.includes(">outline-style</p>")).toEqual(true);
+    expect(styleHtml.includes("outline-style:[dashed]")).toEqual(true);
+
+    expect(colorHtml.includes('data-reference-subgroup="outline-color"')).toEqual(true);
+    expect(colorHtml.includes(">outline-color</p>")).toEqual(true);
+    expect(colorHtml.includes("outline-color:red-800/50")).toEqual(true);
+
+    expect(offsetHtml.includes('data-reference-subgroup="outline-offset"')).toEqual(true);
+    expect(offsetHtml.includes(">outline-offset</p>")).toEqual(true);
+    expect(offsetHtml.includes("outline-offset:[10px]")).toEqual(true);
   });
 });
