@@ -71,6 +71,25 @@ const styleLineStyle: CSSProperties = {
 };
 const styleLineWidthPx = 4;
 const styleLineOffsetPx = boardRuleThicknessPx / 2 - styleLineWidthPx / 2;
+const visibilityOverlayStyle: CSSProperties = {
+  position: "absolute",
+  inset: `${boardPaddingPx}px`,
+  pointerEvents: "none",
+};
+const visibilitySegmentStyle: CSSProperties = {
+  position: "absolute",
+  borderRadius: "2px",
+};
+const visibilityColumnSegments = [
+  { key: "start", top: 0, height: 32 },
+  { key: "center", top: 44, height: 32 },
+  { key: "end", top: 88, height: 32 },
+] as const;
+const visibilityRowSegments = [
+  { key: "start", left: 0, width: 42 },
+  { key: "center", left: 54, width: 42 },
+  { key: "end", left: 108, width: 42 },
+] as const;
 
 type BoardCell = {
   key: string;
@@ -101,9 +120,9 @@ const insetTokens = {
 };
 
 const visibilityItemsTokens = {
-  rule: ["rule-visibility-items:normal", "rule-visibility-items:all", "rule-visibility-items:between"] as const,
-  column: ["column-rule-visibility-items:normal", "column-rule-visibility-items:all", "column-rule-visibility-items:between"] as const,
-  row: ["row-rule-visibility-items:normal", "row-rule-visibility-items:around", "row-rule-visibility-items:between"] as const,
+  rule: ["rule-visibility-items:normal", "rule-visibility-items:all", "rule-visibility-items:around", "rule-visibility-items:between", "rule-visibility-items:$visibility"] as const,
+  column: ["column-rule-visibility-items:normal", "column-rule-visibility-items:all", "column-rule-visibility-items:around", "column-rule-visibility-items:between", "column-rule-visibility-items:$visibility"] as const,
+  row: ["row-rule-visibility-items:normal", "row-rule-visibility-items:all", "row-rule-visibility-items:around", "row-rule-visibility-items:between", "row-rule-visibility-items:$visibility"] as const,
 };
 
 const styleTokens = {
@@ -124,6 +143,8 @@ const gutterColorReferenceCss = tokenReferenceNaturalColumnsCss(gutterReferenceS
 const activeRuleGuide = "rgba(15, 118, 110, 0.62)";
 const inactiveRuleGuide = "transparent";
 const styleRuleGuide = "rgba(15, 118, 110, 0.72)";
+const visibilityRuleGuide = "rgba(15, 118, 110, 0.72)";
+const normalVisibilityGuide = "rgba(15, 118, 110, 0.42)";
 const redRuleGuide = "rgba(220, 38, 38, 0.72)";
 const blueRuleGuide = "rgba(37, 99, 235, 0.72)";
 const variableRuleGuide = "rgba(8, 145, 178, 0.72)";
@@ -157,18 +178,27 @@ type StylePreview = {
   secondaryStyle?: RuleLineStyle;
 };
 
+type VisibilityItemsMode = "all" | "around" | "between" | "normal";
+
+type VisibilityItemsPreview = {
+  axis: RuleAxis;
+  color?: string;
+  mode: VisibilityItemsMode;
+};
+
 type GapExampleSample = {
   token: string;
   columnColor?: string;
   columnColorAlt?: string;
   insetPreview?: InsetPreview;
   junctionColor?: string;
-  layout?: "break" | "inset" | "overlap" | "style";
+  layout?: "break" | "inset" | "overlap" | "style" | "visibility";
   overlapPreview?: OverlapPreview;
   rowColor?: string;
   rowColorAlt?: string;
   mode?: string;
   stylePreview?: StylePreview;
+  visibilityPreview?: VisibilityItemsPreview;
 };
 
 type GapExampleGroup = CoreExampleGroup<GapExampleSample>;
@@ -415,6 +445,7 @@ function GutterCoreExamples({ groups }: { groups: readonly GapExampleGroup[] }) 
                 mode={sample.mode}
                 overlapPreview={sample.overlapPreview}
                 stylePreview={sample.stylePreview}
+                visibilityPreview={sample.visibilityPreview}
               />
             </LabeledSample>
           ))}
@@ -439,7 +470,7 @@ export function GapsSourceScanAnchors() {
       <span className="rule-break:normal rule-break:none rule-break:intersection column-rule-break:normal column-rule-break:none column-rule-break:intersection row-rule-break:normal row-rule-break:none row-rule-break:intersection" />
       <span className="rule column-rule row-rule rule:[2px_solid_red] column-rule:[2px_solid_red] column-rule:[thin_dashed_currentColor] row-rule:[thin_dashed_currentColor] row-rule:[repeat(2,_1px_solid_red,_3px_dotted_blue)]" />
       <span className="rule-inset:2 rule-inset:1x rule-inset:[2px_4px/6px_8px] column-rule-inset:2 column-rule-inset:[2px_4px/6px_8px] row-rule-inset:2 row-rule-inset:[2px_4px/6px_8px]" />
-      <span className="rule-visibility-items:normal rule-visibility-items:all rule-visibility-items:between column-rule-visibility-items:normal column-rule-visibility-items:all column-rule-visibility-items:between row-rule-visibility-items:normal row-rule-visibility-items:around row-rule-visibility-items:between" />
+      <span className="rule-visibility-items:normal rule-visibility-items:all rule-visibility-items:around rule-visibility-items:between rule-visibility-items:$visibility column-rule-visibility-items:normal column-rule-visibility-items:all column-rule-visibility-items:around column-rule-visibility-items:between column-rule-visibility-items:$visibility row-rule-visibility-items:normal row-rule-visibility-items:all row-rule-visibility-items:around row-rule-visibility-items:between row-rule-visibility-items:$visibility" />
       <span className="rule-overlap:row-over-column rule-overlap:column-over-row" />
       <span className="rule-color:red-800 rule-color:[red,_blue] column-rule-color:red-800 column-rule-color:[red,_blue] row-rule-color:blue-800 row-rule-color:[repeat(2,_red,_blue)]" />
       <span className="rule-style:solid rule-style:dashed rule-style:dotted rule-style:[solid,_dashed] column-rule-style:dashed column-rule-style:[solid,_dashed] row-rule-style:dotted row-rule-style:[repeat(auto,_solid,_dashed)]" />
@@ -549,6 +580,47 @@ function RuleStyleOverlay({ preview }: { preview: StylePreview }) {
   );
 }
 
+function visibilityGuide(axis: RuleAxis, mode: VisibilityItemsMode, color = mode === "normal" ? normalVisibilityGuide : visibilityRuleGuide): Omit<GapExampleSample, "mode" | "token"> {
+  return {
+    columnColor: inactiveRuleGuide,
+    columnColorAlt: inactiveRuleGuide,
+    layout: "visibility",
+    rowColor: inactiveRuleGuide,
+    rowColorAlt: inactiveRuleGuide,
+    visibilityPreview: { axis, color, mode },
+  };
+}
+
+function visibilitySegmentIsActive(mode: VisibilityItemsMode, segment: "center" | "end" | "start") {
+  if (mode === "between") return segment === "center";
+  if (mode === "around") return segment !== "center";
+  return true;
+}
+
+function RuleVisibilityItemsOverlay({ preview }: { preview: VisibilityItemsPreview }) {
+  const showColumn = preview.axis !== "row";
+  const showRow = preview.axis !== "column";
+
+  return (
+    <span aria-hidden data-visibility-axis={preview.axis} data-visibility-mode={preview.mode} style={visibilityOverlayStyle}>
+      {showColumn
+        ? boardColumnRuleX.flatMap((left) =>
+            visibilityColumnSegments
+              .filter((segment) => visibilitySegmentIsActive(preview.mode, segment.key))
+              .map((segment) => <span key={`column-${left}-${segment.key}`} data-visibility-line="column" data-visibility-segment={segment.key} style={{ ...visibilitySegmentStyle, left, top: segment.top, width: boardRuleThicknessPx, height: segment.height, backgroundColor: "var(--preview-visibility-rule)" }} />),
+          )
+        : null}
+      {showRow
+        ? boardRowRuleY.flatMap((top) =>
+            visibilityRowSegments
+              .filter((segment) => visibilitySegmentIsActive(preview.mode, segment.key))
+              .map((segment) => <span key={`row-${top}-${segment.key}`} data-visibility-line="row" data-visibility-segment={segment.key} style={{ ...visibilitySegmentStyle, left: segment.left, top, width: segment.width, height: boardRuleThicknessPx, backgroundColor: "var(--preview-visibility-rule)" }} />),
+          )
+        : null}
+    </span>
+  );
+}
+
 function GapBoard({
   token,
   columnColor = "#0f766e66",
@@ -561,6 +633,7 @@ function GapBoard({
   mode,
   overlapPreview,
   stylePreview,
+  visibilityPreview,
   children,
 }: {
   token: string;
@@ -570,10 +643,11 @@ function GapBoard({
   rowColorAlt?: string;
   insetPreview?: InsetPreview;
   junctionColor?: string;
-  layout?: "break" | "inset" | "overlap" | "style";
+  layout?: "break" | "inset" | "overlap" | "style" | "visibility";
   mode?: string;
   overlapPreview?: OverlapPreview;
   stylePreview?: StylePreview;
+  visibilityPreview?: VisibilityItemsPreview;
   children?: ReactNode;
 }) {
   const style = {
@@ -603,6 +677,11 @@ function GapBoard({
           "--preview-style-secondary": stylePreview.secondaryStyle ?? stylePreview.primaryStyle,
         }
       : {}),
+    ...(visibilityPreview
+      ? {
+          "--preview-visibility-rule": visibilityPreview.color ?? visibilityRuleGuide,
+        }
+      : {}),
     "--rule": "2px solid currentColor",
     "--inset": "8px",
     "--visibility": "between",
@@ -625,6 +704,7 @@ function GapBoard({
       {layout === "inset" && insetPreview ? <InsetRuleOverlay preview={insetPreview} /> : null}
       {layout === "overlap" && overlapPreview ? <OverlapRuleOverlay preview={overlapPreview} /> : null}
       {layout === "style" && stylePreview ? <RuleStyleOverlay preview={stylePreview} /> : null}
+      {layout === "visibility" && visibilityPreview ? <RuleVisibilityItemsOverlay preview={visibilityPreview} /> : null}
     </div>
   );
 }
@@ -787,16 +867,49 @@ function InsetDemo() {
 }
 
 function VisibilityItemsDemo() {
-  const labels = { rule: "rule-visibility-items", column: "column-rule-visibility-items", row: "row-rule-visibility-items" };
+  const groups: GapExampleGroup[] = [
+    {
+      title: "Default visibility",
+      note: "normal leaves visible item boundary decisions to the formatter; the preview uses a muted rule to mark the default state.",
+      samples: [{ token: visibilityItemsTokens.rule[0], ...visibilityGuide("rule", "normal"), mode: "visibility-default" }],
+    },
+    {
+      title: "Boundary visibility",
+      note: "all keeps every item boundary decorated, around keeps outer group boundaries, and between keeps only boundaries between groups.",
+      samples: [
+        { token: visibilityItemsTokens.rule[1], ...visibilityGuide("rule", "all"), mode: "visibility-keyword" },
+        { token: visibilityItemsTokens.rule[2], ...visibilityGuide("rule", "around"), mode: "visibility-keyword" },
+        { token: visibilityItemsTokens.rule[3], ...visibilityGuide("rule", "between"), mode: "visibility-keyword" },
+      ],
+    },
+    {
+      title: "Axis-specific visibility",
+      note: "column-rule-visibility-items scopes visible boundary choices to column gaps; row-rule-visibility-items scopes them to row gaps.",
+      samples: [
+        { token: visibilityItemsTokens.column[2], ...visibilityGuide("column", "around"), mode: "axis-visibility" },
+        { token: visibilityItemsTokens.row[3], ...visibilityGuide("row", "between"), mode: "axis-visibility" },
+      ],
+    },
+    {
+      title: "Variable-backed visibility",
+      note: "Value-side variables can hold the visibility item mode for both axes or one axis.",
+      samples: [
+        { token: visibilityItemsTokens.rule[4], ...visibilityGuide("rule", "between", variableRuleGuide), mode: "variable-visibility" },
+        { token: visibilityItemsTokens.column[4], ...visibilityGuide("column", "between", variableRuleGuide), mode: "variable-visibility" },
+        { token: visibilityItemsTokens.row[4], ...visibilityGuide("row", "between", variableRuleGuide), mode: "variable-visibility" },
+      ],
+    },
+  ];
+
   return (
     <DemoCanvasWithReference
       title="rule-visibility-items"
       intro="Controls which visible item boundaries receive gap decorations across both axes or one axis."
-      examplesNote="Core visibility item keywords: browser default, every boundary, around groups, and between groups."
+      examplesNote="Core visibility item forms: default behavior, boundary visibility keywords, axis-specific visibility, and variable-backed values."
       reference={<GutterTokenReference property="rule-visibility-items" cssKeywordValues={["all", "around", "between", "normal"]} />}
       referenceNote="CSS keywords, variables, and global keywords for rule-visibility-items, column-rule-visibility-items, and row-rule-visibility-items."
     >
-      <GutterCoreExamples groups={ruleFamilyGroups(visibilityItemsTokens, labels, "Choose where decorations remain visible as items appear, disappear, or span gaps.")} />
+      <GutterCoreExamples groups={groups} />
     </DemoCanvasWithReference>
   );
 }

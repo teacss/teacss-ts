@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { RuleBreakDemo, RuleColorDemo, RuleDemo, RuleInsetDemo, RuleOverlapDemo, RuleStyleDemo } from "./GapsDemo";
+import { RuleBreakDemo, RuleColorDemo, RuleDemo, RuleInsetDemo, RuleOverlapDemo, RuleStyleDemo, RuleVisibilityItemsDemo } from "./GapsDemo";
 
 function countOccurrences(source: string, needle: string) {
   return source.split(needle).length - 1;
@@ -101,6 +101,45 @@ describe("RuleInsetDemo", () => {
     expect(html.includes('data-example-mode="variable-inset"')).toEqual(true);
     expect(html.includes("--preview-cap-inset:8px")).toEqual(true);
     expect(html.includes("--preview-junction-inset:14px")).toEqual(true);
+    expect(html.includes("--preview-column-rule:transparent")).toEqual(true);
+    expect(html.includes("--preview-row-rule:transparent")).toEqual(true);
+  });
+});
+
+describe("RuleVisibilityItemsDemo", () => {
+  it("organizes rule-visibility-items core examples like spacing with visible segment effects", () => {
+    const html = renderToStaticMarkup(<RuleVisibilityItemsDemo />);
+
+    expect(countOccurrences(html, 'data-gutter-example-row=""')).toEqual(4);
+    expect(html.includes(">Default visibility</h4>")).toEqual(true);
+    expect(html.includes(">Boundary visibility</h4>")).toEqual(true);
+    expect(html.includes(">Axis-specific visibility</h4>")).toEqual(true);
+    expect(html.includes(">Variable-backed visibility</h4>")).toEqual(true);
+    expect(html.includes("rule-visibility-items:normal")).toEqual(true);
+    expect(html.includes("rule-visibility-items:all")).toEqual(true);
+    expect(html.includes("rule-visibility-items:around")).toEqual(true);
+    expect(html.includes("rule-visibility-items:between")).toEqual(true);
+    expect(html.includes("column-rule-visibility-items:around")).toEqual(true);
+    expect(html.includes("row-rule-visibility-items:between")).toEqual(true);
+    expect(html.includes("rule-visibility-items:$visibility")).toEqual(true);
+    expect(html.includes("column-rule-visibility-items:$visibility")).toEqual(true);
+    expect(html.includes("row-rule-visibility-items:$visibility")).toEqual(true);
+    expect(countOccurrences(html, 'data-example-layout="visibility"')).toEqual(9);
+    expect(html.includes('data-example-mode="visibility-default"')).toEqual(true);
+    expect(html.includes('data-example-mode="visibility-keyword"')).toEqual(true);
+    expect(html.includes('data-example-mode="axis-visibility"')).toEqual(true);
+    expect(html.includes('data-example-mode="variable-visibility"')).toEqual(true);
+    expect(html.includes('data-visibility-axis="rule"')).toEqual(true);
+    expect(html.includes('data-visibility-axis="column"')).toEqual(true);
+    expect(html.includes('data-visibility-axis="row"')).toEqual(true);
+    expect(html.includes('data-visibility-mode="normal"')).toEqual(true);
+    expect(html.includes('data-visibility-mode="all"')).toEqual(true);
+    expect(html.includes('data-visibility-mode="around"')).toEqual(true);
+    expect(html.includes('data-visibility-mode="between"')).toEqual(true);
+    expect(html.includes('data-visibility-segment="start"')).toEqual(true);
+    expect(html.includes('data-visibility-segment="center"')).toEqual(true);
+    expect(html.includes('data-visibility-segment="end"')).toEqual(true);
+    expect(html.includes("--preview-visibility-rule:rgba(15, 118, 110, 0.72)")).toEqual(true);
     expect(html.includes("--preview-column-rule:transparent")).toEqual(true);
     expect(html.includes("--preview-row-rule:transparent")).toEqual(true);
   });
