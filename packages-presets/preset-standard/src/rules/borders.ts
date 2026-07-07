@@ -2,6 +2,7 @@ import { type CSSObject, type CSSValueInput, LAYER_PRIMITIVES, type Rule, type R
 import * as constants from "../constants";
 import {
   applyColor,
+  cornerMap,
   type DirectionKey,
   defineProperty,
   directionMap,
@@ -12,6 +13,8 @@ import {
   isDirectionKey,
   isGradientAngle,
   makeStaticRules,
+  radiusConflictKeys,
+  radiusCornersForConflict,
   resolveGradientAngle,
   resolveGradientDirective,
   resolveGradientInterpolation,
@@ -24,53 +27,11 @@ const BORDER_DIRS = ["x", "y", "s", "e", "u", "d", "t", "r", "b", "l"] as const 
 const BORDER_STATIC_DIRS = ["", ...BORDER_DIRS] as const satisfies readonly DirectionKey[];
 const dirPattern = `(?:${BORDER_DIRS.join("|")})?`;
 const reqDirPattern = `(?:${BORDER_DIRS.join("|")})`; // required direction (no all-sides empty match)
-const cornerSidePropertyMap = {
-  t: "top",
-  r: "right",
-  b: "bottom",
-  l: "left",
-  u: "block-start",
-  d: "block-end",
-  s: "inline-start",
-  e: "inline-end",
-} as const;
-type CornerSide = keyof typeof cornerSidePropertyMap;
-const cornerSidePattern = `(?:${Object.keys(cornerSidePropertyMap).join("|")})`;
-const cornerNamePropertyMap = {
-  tl: "top-left",
-  tr: "top-right",
-  br: "bottom-right",
-  bl: "bottom-left",
-  ss: "start-start",
-  se: "start-end",
-  es: "end-start",
-  ee: "end-end",
-} as const;
-type CornerName = keyof typeof cornerNamePropertyMap;
-const cornerNamePattern = `(?:${Object.keys(cornerNamePropertyMap).join("|")})`;
-const radiusSideCornerPropertyMap = {
-  t: ["border-top-left-radius", "border-top-right-radius"],
-  r: ["border-top-right-radius", "border-bottom-right-radius"],
-  b: ["border-bottom-right-radius", "border-bottom-left-radius"],
-  l: ["border-top-left-radius", "border-bottom-left-radius"],
-  s: ["border-start-start-radius", "border-end-start-radius"],
-  e: ["border-start-end-radius", "border-end-end-radius"],
-  u: ["border-start-start-radius", "border-start-end-radius"],
-  d: ["border-end-start-radius", "border-end-end-radius"],
-} as const;
-type RadiusSideSuffix = keyof typeof radiusSideCornerPropertyMap;
-const radiusCornerPropertyMap = {
-  tl: "border-top-left-radius",
-  tr: "border-top-right-radius",
-  br: "border-bottom-right-radius",
-  bl: "border-bottom-left-radius",
-  ss: "border-start-start-radius",
-  se: "border-start-end-radius",
-  es: "border-end-start-radius",
-  ee: "border-end-end-radius",
-} as const;
-type RadiusCornerSuffix = keyof typeof radiusCornerPropertyMap;
-const radiusSuffixPattern = "(?:t|r|b|l|tl|tr|br|bl|s|e|u|d|ss|se|es|ee)";
+const cornerSideKeys = radiusConflictKeys.filter((key) => key.length === 1);
+const cornerNameKeys = radiusConflictKeys.filter((key) => key.length === 2);
+const cornerSidePattern = `(?:${cornerSideKeys.join("|")})`;
+const cornerNamePattern = `(?:${cornerNameKeys.join("|")})`;
+const radiusSuffixPattern = `(?:${radiusConflictKeys.filter((key) => key !== "").join("|")})`;
 const superellipsePattern = /^superellipse\((?:-?(?:\d+(?:\.\d+)?|\.\d+)|-?infinity)\)$/;
 
 function borderShorthandDeclaration(dir: DirectionKey, value: string): Record<string, string> {
@@ -150,8 +111,14 @@ function radiusSideCornerValues(value: string): [string, string] {
   return [`${firstHorizontal} ${firstVertical}`, `${secondHorizontal} ${secondVertical}`];
 }
 
-function radiusSideDeclarations(suffix: RadiusSideSuffix, value: string | number): Record<string, string | number> {
-  const properties = radiusSideCornerPropertyMap[suffix];
+function radiusPropertiesForSuffix(suffix: string): string[] {
+  return radiusCornersForConflict(suffix).map((corner) => `border-${corner}-radius`);
+}
+
+function radiusDeclarations(suffix: string, value: string | number): CSSObject | undefined {
+  const properties = radiusPropertiesForSuffix(suffix);
+  if (properties.length === 1) return { [properties[0]]: value };
+  if (properties.length !== 2) return;
   const [firstValue, secondValue] = typeof value === "string" ? radiusSideCornerValues(value) : [value, value];
   return {
     [properties[0]]: firstValue,
@@ -161,14 +128,14 @@ function radiusSideDeclarations(suffix: RadiusSideSuffix, value: string | number
 
 function cornerNameDeclaration(corner: string, value: string | number | undefined, suffix = ""): CSSObject | undefined {
   if (value == null) return;
-  const propertyCorner = cornerNamePropertyMap[corner as CornerName];
-  return propertyCorner == null ? undefined : { [`corner-${propertyCorner}${suffix}`]: value };
+  const propertySuffix = cornerMap[corner]?.[0];
+  return propertySuffix == null ? undefined : { [`corner${propertySuffix}${suffix}`]: value };
 }
 
 function cornerSideDeclaration(side: string, value: string | number | undefined, suffix = ""): CSSObject | undefined {
   if (value == null) return;
-  const propertySide = cornerSidePropertyMap[side as CornerSide];
-  return propertySide == null ? undefined : { [`corner-${propertySide}${suffix}`]: value };
+  if (!isDirectionKey(side) || side === "" || side === "x" || side === "y") return;
+  return { [`corner${directionMap[side][0]}${suffix}`]: value };
 }
 
 function cornerShapeValue(value: string): string | undefined {
@@ -362,10 +329,7 @@ export const borders: Rule<Theme>[] = [
       const v = radiusValue(s, theme);
       if (v == null) return;
       if (!suffix) return { "border-radius": v };
-      const side = radiusSideCornerPropertyMap[suffix as RadiusSideSuffix];
-      if (side) return radiusSideDeclarations(suffix as RadiusSideSuffix, v);
-      const property = radiusCornerPropertyMap[suffix as RadiusCornerSuffix];
-      return property == null ? undefined : { [property]: v };
+      return radiusDeclarations(suffix, v);
     }) as never,
     { autocomplete: ["radius:$radius", "radius:full", "radius:none", "radius-(t|r|b|l|tl|tr|br|bl|s|e|u|d|ss|se|es|ee):$radius"] },
   ],
