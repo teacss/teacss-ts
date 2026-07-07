@@ -32,6 +32,7 @@ context-dependent guessing.
 | flexbox/grids/gutters | `flex-direction:row`, `flex:1`, `gap:4`, `column-gap:2`, `row-gap:4`, `grid-columns:3`, `grid-area:[a]` |
 | alignments | `justify-content:center`, `align-items:center`, `place-self:end` |
 | fonts/typography/decorations/contents | `text:sm`, `font-weight:bold`, `text-color:red-800`, `underline`, `content:[attr(data-label)]` |
+| gradients | `bg-linear-to:right`, `bg-from:teal-500`, `bg-to:pink-500`, `border-linear:45`, `border-from:cyan-500`, `border-to:pink-500` |
 | backgrounds/borders | `bg-color:red-500`, `bg-image:[url(/x.png)]`, `radius:2x`, `radius-ss:2x`, `corner-t:[12px_bevel]`, `corner-se:[12px_bevel]`, `border-s-width:2`, `border-color:red-500` |
 | shadows/graphics/svgs/filters/transforms | `box-shadow:md`, `will-change:transform`, `fill-color:red-500`, `blur:sm`, `scale:110` |
 | transitions/motions/animations | `transition:colors`, `duration:200`, `view-transition-name:card`, `animation:spin` |

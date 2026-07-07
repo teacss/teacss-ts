@@ -58,6 +58,7 @@ const preview: Preview = {
             "decorations",
             "contents",
             "speech",
+            "gradients",
             "backgrounds",
             "borders",
             "outlines",

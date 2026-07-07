@@ -9,7 +9,7 @@ import { globalKeywordValues, referenceRows, withAdditionalRows } from "../_shar
 import tables from "../_vocab/tables.generated.json";
 
 const swatch = { width: 280, height: 72, display: "grid", placeItems: "center", color: "#fff", fontFamily: "ui-monospace, monospace" } as const;
-const backgroundsTable = tables.backgrounds as GeneratedVocabTable;
+const gradientsTable = tables.gradients as GeneratedVocabTable;
 const hairline = "color-mix(in oklab, currentColor 13%, transparent)";
 const bgGradientFirst = "var(--T-bg-gradient-position,) var(--T-bg-gradient-shape,) var(--T-bg-gradient-size,) var(--T-bg-gradient-at,) var(--T-bg-gradient-interp, in oklab)";
 const bgGradientStops = `var(--T-bg-gradient-via-stops, ${bgGradientFirst}, var(--T-bg-gradient-from) var(--T-bg-gradient-from-position), var(--T-bg-gradient-to) var(--T-bg-gradient-to-position))`;
@@ -231,7 +231,7 @@ function gradientStopTokenReference(property: "bg-from" | "bg-via" | "bg-to", gu
   return <TokenReferenceGroups anchorPrefix={property} css={tokenReferenceNaturalColumnsCss(scopeAttribute, 6)} groupDataAttribute="data-family" groups={groups} scopeAttribute={scopeAttribute} title={tokenReferenceTitles.themeTokens} />;
 }
 
-const bgLinearGuidanceRows = rowsForGeneratedGuidance(backgroundsTable, "bg-linear", (value, className) => gradientGuidance("bg-linear", value, className));
+const bgLinearGuidanceRows = rowsForGeneratedGuidance(gradientsTable, "bg-linear", (value, className) => gradientGuidance("bg-linear", value, className));
 const bgLinearSupportedFormRows: GeneratedGuidanceRow[] = withAdditionalRows(bgLinearGuidanceRows, [
   gradientReferenceRow("bg-linear:0", "--T-bg-gradient-position:0deg;background-image:linear-gradient(var(--T-bg-gradient-stops));", "Uses a numeric angle; unitless numbers resolve to degrees."),
   gradientReferenceRow("bg-linear:-45", "--T-bg-gradient-position:-45deg;background-image:linear-gradient(var(--T-bg-gradient-stops));", "Accepts negative angles for the gradient axis."),
@@ -322,7 +322,7 @@ function BgLinearExamplesSection() {
   return <CoreExampleGroups groups={bgLinearExampleGroups} listAttribute="data-bglinear-example-list" renderSamples={(group) => <GradientSamples samples={group.samples} />} rowAttribute="data-bglinear-example-row" />;
 }
 
-const bgRadialGuidanceRows = rowsForGeneratedGuidance(backgroundsTable, "bg-radial", (value, className) => gradientGuidance("bg-radial", value, className));
+const bgRadialGuidanceRows = rowsForGeneratedGuidance(gradientsTable, "bg-radial", (value, className) => gradientGuidance("bg-radial", value, className));
 const bgRadialCssKeywordValues = new Set(["circle", "ellipse", "closest-side", "closest-corner", "farthest-side", "farthest-corner", "center", "top", "bottom", "left", "right"]);
 const bgRadialCssKeywordRows = bgRadialGuidanceRows.filter((row) => bgRadialCssKeywordValues.has(row.value));
 const bgRadialSupportedFormRows: GeneratedGuidanceRow[] = withAdditionalRows(
@@ -416,7 +416,7 @@ function BgRadialExamplesSection() {
   return <CoreExampleGroups groups={bgRadialExampleGroups} listAttribute="data-bgradial-example-list" renderSamples={(group) => <GradientSamples samples={group.samples} />} rowAttribute="data-bgradial-example-row" />;
 }
 
-const bgConicGuidanceRows = rowsForGeneratedGuidance(backgroundsTable, "bg-conic", (value, className) => gradientGuidance("bg-conic", value, className));
+const bgConicGuidanceRows = rowsForGeneratedGuidance(gradientsTable, "bg-conic", (value, className) => gradientGuidance("bg-conic", value, className));
 const bgConicCssKeywordValues = new Set(["top", "bottom", "left", "right", "center", "top-left", "top-right", "bottom-left", "bottom-right"]);
 const bgConicCssKeywordRows = bgConicGuidanceRows.filter((row) => row.className.startsWith("bg-conic-at:") && bgConicCssKeywordValues.has(row.value));
 const bgConicSupportedFormRows: GeneratedGuidanceRow[] = withAdditionalRows(
@@ -505,9 +505,9 @@ function BgConicExamplesSection() {
   return <CoreExampleGroups groups={bgConicExampleGroups} listAttribute="data-bgconic-example-list" renderSamples={(group) => <GradientSamples samples={group.samples} />} rowAttribute="data-bgconic-example-row" />;
 }
 
-const bgFromGuidanceRows = rowsForGeneratedGuidance(backgroundsTable, "bg-from", (value, className) => gradientGuidance("bg-from", value, className));
-const bgViaGuidanceRows = rowsForGeneratedGuidance(backgroundsTable, "bg-via", (value, className) => gradientGuidance("bg-via", value, className));
-const bgToGuidanceRows = rowsForGeneratedGuidance(backgroundsTable, "bg-to", (value, className) => gradientGuidance("bg-to", value, className));
+const bgFromGuidanceRows = rowsForGeneratedGuidance(gradientsTable, "bg-from", (value, className) => gradientGuidance("bg-from", value, className));
+const bgViaGuidanceRows = rowsForGeneratedGuidance(gradientsTable, "bg-via", (value, className) => gradientGuidance("bg-via", value, className));
+const bgToGuidanceRows = rowsForGeneratedGuidance(gradientsTable, "bg-to", (value, className) => gradientGuidance("bg-to", value, className));
 
 function BgFromTokenReference() {
   return gradientStopTokenReference("bg-from", bgFromGuidanceRows);

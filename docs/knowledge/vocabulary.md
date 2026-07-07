@@ -30,6 +30,7 @@ Group order:
 - [decorations](#decorations)
 - [contents](#contents)
 - [speech](#speech)
+- [gradients](#gradients)
 - [backgrounds](#backgrounds)
 - [borders](#borders)
 - [outlines](#outlines)
@@ -3450,6 +3451,154 @@ Group order:
 | … | Storybook 展示剩余 2 条生成示例 |
 
 
+## gradients
+
+### bg-linear
+
+| 名称 | 结果 |
+|---|---|
+| `bg-linear` | `background-image:linear-gradient(var(--T-bg-gradient-stops));` |
+| `bg-linear:45` | `--T-bg-gradient-position:45deg;background-image:linear-gradient(var(--T-bg-gradient-stops));` |
+| `bg-linear:90` | `--T-bg-gradient-position:90deg;background-image:linear-gradient(var(--T-bg-gradient-stops));` |
+| `bg-linear:135` | `--T-bg-gradient-position:135deg;background-image:linear-gradient(var(--T-bg-gradient-stops));` |
+| `bg-linear:180` | `--T-bg-gradient-position:180deg;background-image:linear-gradient(var(--T-bg-gradient-stops));` |
+| `bg-linear:[0.5turn]` | `--T-bg-gradient-position:0.5turn;background-image:linear-gradient(var(--T-bg-gradient-stops));` |
+| … | Storybook 展示剩余 8 条生成示例 |
+
+### bg-radial
+
+| 名称 | 结果 |
+|---|---|
+| `bg-radial` | `background-image:radial-gradient(var(--T-bg-gradient-stops));` |
+| `bg-radial:circle` | `--T-bg-gradient-shape:circle;background-image:radial-gradient(var(--T-bg-gradient-stops));` |
+| `bg-radial:ellipse` | `--T-bg-gradient-shape:ellipse;background-image:radial-gradient(var(--T-bg-gradient-stops));` |
+| `bg-radial:closest-side` | `--T-bg-gradient-size:closest-side;background-image:radial-gradient(var(--T-bg-gradient-stops));` |
+| `bg-radial:closest-corner` | `--T-bg-gradient-size:closest-corner;background-image:radial-gradient(var(--T-bg-gradient-stops));` |
+| `bg-radial:farthest-side` | `--T-bg-gradient-size:farthest-side;background-image:radial-gradient(var(--T-bg-gradient-stops));` |
+| … | Storybook 展示剩余 10 条生成示例 |
+
+### bg-conic
+
+| 名称 | 结果 |
+|---|---|
+| `bg-conic` | `background-image:conic-gradient(var(--T-bg-gradient-stops));` |
+| `bg-conic:45` | `--T-bg-gradient-position:from 45deg;background-image:conic-gradient(var(--T-bg-gradient-stops));` |
+| `bg-conic:90` | `--T-bg-gradient-position:from 90deg;background-image:conic-gradient(var(--T-bg-gradient-stops));` |
+| `bg-conic:135` | `--T-bg-gradient-position:from 135deg;background-image:conic-gradient(var(--T-bg-gradient-stops));` |
+| `bg-conic:180` | `--T-bg-gradient-position:from 180deg;background-image:conic-gradient(var(--T-bg-gradient-stops));` |
+| `bg-conic:[0.5turn]` | `--T-bg-gradient-position:0.5turn;background-image:conic-gradient(var(--T-bg-gradient-stops));` |
+| … | Storybook 展示剩余 9 条生成示例 |
+
+### bg-from
+
+| 名称 | 结果 |
+|---|---|
+| `bg-from:gray-100` | `--T-bg-gradient-from:var(--color-gray-100);--T-bg-gradient-stops:var(--T-bg-gradient-via-stops, var(--T-bg-gradient-position,) var(--T-bg-gradient-shape,) var(--T-bg-gradient-size,) var(--T-bg-gradient-at,) var(--T-bg-gradient-interp, in oklab), var(--T-bg-gradient-from) var(--T-bg-gradient-from-position), var(--T-bg-gradient-to) var(--T-bg-gradient-to-position));` |
+| `bg-from:gray-150` | `--T-bg-gradient-from:var(--color-gray-150);--T-bg-gradient-stops:var(--T-bg-gradient-via-stops, var(--T-bg-gradient-position,) var(--T-bg-gradient-shape,) var(--T-bg-gradient-size,) var(--T-bg-gradient-at,) var(--T-bg-gradient-interp, in oklab), var(--T-bg-gradient-from) var(--T-bg-gradient-from-position), var(--T-bg-gradient-to) var(--T-bg-gradient-to-position));` |
+| `bg-from:gray-200` | `--T-bg-gradient-from:var(--color-gray-200);--T-bg-gradient-stops:var(--T-bg-gradient-via-stops, var(--T-bg-gradient-position,) var(--T-bg-gradient-shape,) var(--T-bg-gradient-size,) var(--T-bg-gradient-at,) var(--T-bg-gradient-interp, in oklab), var(--T-bg-gradient-from) var(--T-bg-gradient-from-position), var(--T-bg-gradient-to) var(--T-bg-gradient-to-position));` |
+| `bg-from:gray-300` | `--T-bg-gradient-from:var(--color-gray-300);--T-bg-gradient-stops:var(--T-bg-gradient-via-stops, var(--T-bg-gradient-position,) var(--T-bg-gradient-shape,) var(--T-bg-gradient-size,) var(--T-bg-gradient-at,) var(--T-bg-gradient-interp, in oklab), var(--T-bg-gradient-from) var(--T-bg-gradient-from-position), var(--T-bg-gradient-to) var(--T-bg-gradient-to-position));` |
+| `bg-from:gray-400` | `--T-bg-gradient-from:var(--color-gray-400);--T-bg-gradient-stops:var(--T-bg-gradient-via-stops, var(--T-bg-gradient-position,) var(--T-bg-gradient-shape,) var(--T-bg-gradient-size,) var(--T-bg-gradient-at,) var(--T-bg-gradient-interp, in oklab), var(--T-bg-gradient-from) var(--T-bg-gradient-from-position), var(--T-bg-gradient-to) var(--T-bg-gradient-to-position));` |
+| `bg-from:gray-500` | `--T-bg-gradient-from:var(--color-gray-500);--T-bg-gradient-stops:var(--T-bg-gradient-via-stops, var(--T-bg-gradient-position,) var(--T-bg-gradient-shape,) var(--T-bg-gradient-size,) var(--T-bg-gradient-at,) var(--T-bg-gradient-interp, in oklab), var(--T-bg-gradient-from) var(--T-bg-gradient-from-position), var(--T-bg-gradient-to) var(--T-bg-gradient-to-position));` |
+| … | Storybook 展示剩余 373 条生成示例 |
+
+### bg-via
+
+| 名称 | 结果 |
+|---|---|
+| `bg-via:gray-100` | `--T-bg-gradient-via:var(--color-gray-100);--T-bg-gradient-via-stops:var(--T-bg-gradient-position,) var(--T-bg-gradient-shape,) var(--T-bg-gradient-size,) var(--T-bg-gradient-at,) var(--T-bg-gradient-interp, in oklab), var(--T-bg-gradient-from) var(--T-bg-gradient-from-position), var(--T-bg-gradient-via) var(--T-bg-gradient-via-position), var(--T-bg-gradient-to) var(--T-bg-gradient-to-position);--T-bg-gradient-stops:var(--T-bg-gradient-via-stops);` |
+| `bg-via:gray-150` | `--T-bg-gradient-via:var(--color-gray-150);--T-bg-gradient-via-stops:var(--T-bg-gradient-position,) var(--T-bg-gradient-shape,) var(--T-bg-gradient-size,) var(--T-bg-gradient-at,) var(--T-bg-gradient-interp, in oklab), var(--T-bg-gradient-from) var(--T-bg-gradient-from-position), var(--T-bg-gradient-via) var(--T-bg-gradient-via-position), var(--T-bg-gradient-to) var(--T-bg-gradient-to-position);--T-bg-gradient-stops:var(--T-bg-gradient-via-stops);` |
+| `bg-via:gray-200` | `--T-bg-gradient-via:var(--color-gray-200);--T-bg-gradient-via-stops:var(--T-bg-gradient-position,) var(--T-bg-gradient-shape,) var(--T-bg-gradient-size,) var(--T-bg-gradient-at,) var(--T-bg-gradient-interp, in oklab), var(--T-bg-gradient-from) var(--T-bg-gradient-from-position), var(--T-bg-gradient-via) var(--T-bg-gradient-via-position), var(--T-bg-gradient-to) var(--T-bg-gradient-to-position);--T-bg-gradient-stops:var(--T-bg-gradient-via-stops);` |
+| `bg-via:gray-300` | `--T-bg-gradient-via:var(--color-gray-300);--T-bg-gradient-via-stops:var(--T-bg-gradient-position,) var(--T-bg-gradient-shape,) var(--T-bg-gradient-size,) var(--T-bg-gradient-at,) var(--T-bg-gradient-interp, in oklab), var(--T-bg-gradient-from) var(--T-bg-gradient-from-position), var(--T-bg-gradient-via) var(--T-bg-gradient-via-position), var(--T-bg-gradient-to) var(--T-bg-gradient-to-position);--T-bg-gradient-stops:var(--T-bg-gradient-via-stops);` |
+| `bg-via:gray-400` | `--T-bg-gradient-via:var(--color-gray-400);--T-bg-gradient-via-stops:var(--T-bg-gradient-position,) var(--T-bg-gradient-shape,) var(--T-bg-gradient-size,) var(--T-bg-gradient-at,) var(--T-bg-gradient-interp, in oklab), var(--T-bg-gradient-from) var(--T-bg-gradient-from-position), var(--T-bg-gradient-via) var(--T-bg-gradient-via-position), var(--T-bg-gradient-to) var(--T-bg-gradient-to-position);--T-bg-gradient-stops:var(--T-bg-gradient-via-stops);` |
+| `bg-via:gray-500` | `--T-bg-gradient-via:var(--color-gray-500);--T-bg-gradient-via-stops:var(--T-bg-gradient-position,) var(--T-bg-gradient-shape,) var(--T-bg-gradient-size,) var(--T-bg-gradient-at,) var(--T-bg-gradient-interp, in oklab), var(--T-bg-gradient-from) var(--T-bg-gradient-from-position), var(--T-bg-gradient-via) var(--T-bg-gradient-via-position), var(--T-bg-gradient-to) var(--T-bg-gradient-to-position);--T-bg-gradient-stops:var(--T-bg-gradient-via-stops);` |
+| … | Storybook 展示剩余 373 条生成示例 |
+
+### bg-to
+
+| 名称 | 结果 |
+|---|---|
+| `bg-to:gray-100` | `--T-bg-gradient-to:var(--color-gray-100);--T-bg-gradient-stops:var(--T-bg-gradient-via-stops, var(--T-bg-gradient-position,) var(--T-bg-gradient-shape,) var(--T-bg-gradient-size,) var(--T-bg-gradient-at,) var(--T-bg-gradient-interp, in oklab), var(--T-bg-gradient-from) var(--T-bg-gradient-from-position), var(--T-bg-gradient-to) var(--T-bg-gradient-to-position));` |
+| `bg-to:gray-150` | `--T-bg-gradient-to:var(--color-gray-150);--T-bg-gradient-stops:var(--T-bg-gradient-via-stops, var(--T-bg-gradient-position,) var(--T-bg-gradient-shape,) var(--T-bg-gradient-size,) var(--T-bg-gradient-at,) var(--T-bg-gradient-interp, in oklab), var(--T-bg-gradient-from) var(--T-bg-gradient-from-position), var(--T-bg-gradient-to) var(--T-bg-gradient-to-position));` |
+| `bg-to:gray-200` | `--T-bg-gradient-to:var(--color-gray-200);--T-bg-gradient-stops:var(--T-bg-gradient-via-stops, var(--T-bg-gradient-position,) var(--T-bg-gradient-shape,) var(--T-bg-gradient-size,) var(--T-bg-gradient-at,) var(--T-bg-gradient-interp, in oklab), var(--T-bg-gradient-from) var(--T-bg-gradient-from-position), var(--T-bg-gradient-to) var(--T-bg-gradient-to-position));` |
+| `bg-to:gray-300` | `--T-bg-gradient-to:var(--color-gray-300);--T-bg-gradient-stops:var(--T-bg-gradient-via-stops, var(--T-bg-gradient-position,) var(--T-bg-gradient-shape,) var(--T-bg-gradient-size,) var(--T-bg-gradient-at,) var(--T-bg-gradient-interp, in oklab), var(--T-bg-gradient-from) var(--T-bg-gradient-from-position), var(--T-bg-gradient-to) var(--T-bg-gradient-to-position));` |
+| `bg-to:gray-400` | `--T-bg-gradient-to:var(--color-gray-400);--T-bg-gradient-stops:var(--T-bg-gradient-via-stops, var(--T-bg-gradient-position,) var(--T-bg-gradient-shape,) var(--T-bg-gradient-size,) var(--T-bg-gradient-at,) var(--T-bg-gradient-interp, in oklab), var(--T-bg-gradient-from) var(--T-bg-gradient-from-position), var(--T-bg-gradient-to) var(--T-bg-gradient-to-position));` |
+| `bg-to:gray-500` | `--T-bg-gradient-to:var(--color-gray-500);--T-bg-gradient-stops:var(--T-bg-gradient-via-stops, var(--T-bg-gradient-position,) var(--T-bg-gradient-shape,) var(--T-bg-gradient-size,) var(--T-bg-gradient-at,) var(--T-bg-gradient-interp, in oklab), var(--T-bg-gradient-from) var(--T-bg-gradient-from-position), var(--T-bg-gradient-to) var(--T-bg-gradient-to-position));` |
+| … | Storybook 展示剩余 373 条生成示例 |
+
+
+### border-linear
+
+| 名称 | 结果 |
+|---|---|
+| `border-linear` | `border-image-source:linear-gradient(var(--T-border-gradient-stops));border-image-slice:1;` |
+| `border-linear:45` | `--T-border-gradient-position:45deg;border-image-source:linear-gradient(var(--T-border-gradient-stops));border-image-slice:1;` |
+| `border-linear:90` | `--T-border-gradient-position:90deg;border-image-source:linear-gradient(var(--T-border-gradient-stops));border-image-slice:1;` |
+| `border-linear:135` | `--T-border-gradient-position:135deg;border-image-source:linear-gradient(var(--T-border-gradient-stops));border-image-slice:1;` |
+| `border-linear:180` | `--T-border-gradient-position:180deg;border-image-source:linear-gradient(var(--T-border-gradient-stops));border-image-slice:1;` |
+| `border-linear:[0.5turn]` | `--T-border-gradient-position:0.5turn;border-image-source:linear-gradient(var(--T-border-gradient-stops));border-image-slice:1;` |
+| … | Storybook 展示剩余 8 条生成示例 |
+
+### border-radial
+
+| 名称 | 结果 |
+|---|---|
+| `border-radial` | `border-image-source:radial-gradient(var(--T-border-gradient-stops));border-image-slice:1;` |
+| `border-radial:circle` | `--T-border-gradient-shape:circle;border-image-source:radial-gradient(var(--T-border-gradient-stops));border-image-slice:1;` |
+| `border-radial:ellipse` | `--T-border-gradient-shape:ellipse;border-image-source:radial-gradient(var(--T-border-gradient-stops));border-image-slice:1;` |
+| `border-radial:closest-side` | `--T-border-gradient-size:closest-side;border-image-source:radial-gradient(var(--T-border-gradient-stops));border-image-slice:1;` |
+| `border-radial:closest-corner` | `--T-border-gradient-size:closest-corner;border-image-source:radial-gradient(var(--T-border-gradient-stops));border-image-slice:1;` |
+| `border-radial:farthest-side` | `--T-border-gradient-size:farthest-side;border-image-source:radial-gradient(var(--T-border-gradient-stops));border-image-slice:1;` |
+| … | Storybook 展示剩余 10 条生成示例 |
+
+### border-conic
+
+| 名称 | 结果 |
+|---|---|
+| `border-conic` | `border-image-source:conic-gradient(var(--T-border-gradient-stops));border-image-slice:1;` |
+| `border-conic:45` | `--T-border-gradient-position:from 45deg;border-image-source:conic-gradient(var(--T-border-gradient-stops));border-image-slice:1;` |
+| `border-conic:90` | `--T-border-gradient-position:from 90deg;border-image-source:conic-gradient(var(--T-border-gradient-stops));border-image-slice:1;` |
+| `border-conic:135` | `--T-border-gradient-position:from 135deg;border-image-source:conic-gradient(var(--T-border-gradient-stops));border-image-slice:1;` |
+| `border-conic:180` | `--T-border-gradient-position:from 180deg;border-image-source:conic-gradient(var(--T-border-gradient-stops));border-image-slice:1;` |
+| `border-conic:[0.5turn]` | `--T-border-gradient-position:0.5turn;border-image-source:conic-gradient(var(--T-border-gradient-stops));border-image-slice:1;` |
+| … | Storybook 展示剩余 9 条生成示例 |
+
+### border-from
+
+| 名称 | 结果 |
+|---|---|
+| `border-from:gray-100` | `--T-border-gradient-from:var(--color-gray-100);--T-border-gradient-stops:var(--T-border-gradient-via-stops, var(--T-border-gradient-position,) var(--T-border-gradient-shape,) var(--T-border-gradient-size,) var(--T-border-gradient-at,) var(--T-border-gradient-interp, in oklab), var(--T-border-gradient-from) var(--T-border-gradient-from-position), var(--T-border-gradient-to) var(--T-border-gradient-to-position));` |
+| `border-from:gray-150` | `--T-border-gradient-from:var(--color-gray-150);--T-border-gradient-stops:var(--T-border-gradient-via-stops, var(--T-border-gradient-position,) var(--T-border-gradient-shape,) var(--T-border-gradient-size,) var(--T-border-gradient-at,) var(--T-border-gradient-interp, in oklab), var(--T-border-gradient-from) var(--T-border-gradient-from-position), var(--T-border-gradient-to) var(--T-border-gradient-to-position));` |
+| `border-from:gray-200` | `--T-border-gradient-from:var(--color-gray-200);--T-border-gradient-stops:var(--T-border-gradient-via-stops, var(--T-border-gradient-position,) var(--T-border-gradient-shape,) var(--T-border-gradient-size,) var(--T-border-gradient-at,) var(--T-border-gradient-interp, in oklab), var(--T-border-gradient-from) var(--T-border-gradient-from-position), var(--T-border-gradient-to) var(--T-border-gradient-to-position));` |
+| `border-from:gray-300` | `--T-border-gradient-from:var(--color-gray-300);--T-border-gradient-stops:var(--T-border-gradient-via-stops, var(--T-border-gradient-position,) var(--T-border-gradient-shape,) var(--T-border-gradient-size,) var(--T-border-gradient-at,) var(--T-border-gradient-interp, in oklab), var(--T-border-gradient-from) var(--T-border-gradient-from-position), var(--T-border-gradient-to) var(--T-border-gradient-to-position));` |
+| `border-from:gray-400` | `--T-border-gradient-from:var(--color-gray-400);--T-border-gradient-stops:var(--T-border-gradient-via-stops, var(--T-border-gradient-position,) var(--T-border-gradient-shape,) var(--T-border-gradient-size,) var(--T-border-gradient-at,) var(--T-border-gradient-interp, in oklab), var(--T-border-gradient-from) var(--T-border-gradient-from-position), var(--T-border-gradient-to) var(--T-border-gradient-to-position));` |
+| `border-from:gray-500` | `--T-border-gradient-from:var(--color-gray-500);--T-border-gradient-stops:var(--T-border-gradient-via-stops, var(--T-border-gradient-position,) var(--T-border-gradient-shape,) var(--T-border-gradient-size,) var(--T-border-gradient-at,) var(--T-border-gradient-interp, in oklab), var(--T-border-gradient-from) var(--T-border-gradient-from-position), var(--T-border-gradient-to) var(--T-border-gradient-to-position));` |
+| … | Storybook 展示剩余 373 条生成示例 |
+
+### border-via
+
+| 名称 | 结果 |
+|---|---|
+| `border-via:gray-100` | `--T-border-gradient-via:var(--color-gray-100);--T-border-gradient-via-stops:var(--T-border-gradient-position,) var(--T-border-gradient-shape,) var(--T-border-gradient-size,) var(--T-border-gradient-at,) var(--T-border-gradient-interp, in oklab), var(--T-border-gradient-from) var(--T-border-gradient-from-position), var(--T-border-gradient-via) var(--T-border-gradient-via-position), var(--T-border-gradient-to) var(--T-border-gradient-to-position);--T-border-gradient-stops:var(--T-border-gradient-via-stops);` |
+| `border-via:gray-150` | `--T-border-gradient-via:var(--color-gray-150);--T-border-gradient-via-stops:var(--T-border-gradient-position,) var(--T-border-gradient-shape,) var(--T-border-gradient-size,) var(--T-border-gradient-at,) var(--T-border-gradient-interp, in oklab), var(--T-border-gradient-from) var(--T-border-gradient-from-position), var(--T-border-gradient-via) var(--T-border-gradient-via-position), var(--T-border-gradient-to) var(--T-border-gradient-to-position);--T-border-gradient-stops:var(--T-border-gradient-via-stops);` |
+| `border-via:gray-200` | `--T-border-gradient-via:var(--color-gray-200);--T-border-gradient-via-stops:var(--T-border-gradient-position,) var(--T-border-gradient-shape,) var(--T-border-gradient-size,) var(--T-border-gradient-at,) var(--T-border-gradient-interp, in oklab), var(--T-border-gradient-from) var(--T-border-gradient-from-position), var(--T-border-gradient-via) var(--T-border-gradient-via-position), var(--T-border-gradient-to) var(--T-border-gradient-to-position);--T-border-gradient-stops:var(--T-border-gradient-via-stops);` |
+| `border-via:gray-300` | `--T-border-gradient-via:var(--color-gray-300);--T-border-gradient-via-stops:var(--T-border-gradient-position,) var(--T-border-gradient-shape,) var(--T-border-gradient-size,) var(--T-border-gradient-at,) var(--T-border-gradient-interp, in oklab), var(--T-border-gradient-from) var(--T-border-gradient-from-position), var(--T-border-gradient-via) var(--T-border-gradient-via-position), var(--T-border-gradient-to) var(--T-border-gradient-to-position);--T-border-gradient-stops:var(--T-border-gradient-via-stops);` |
+| `border-via:gray-400` | `--T-border-gradient-via:var(--color-gray-400);--T-border-gradient-via-stops:var(--T-border-gradient-position,) var(--T-border-gradient-shape,) var(--T-border-gradient-size,) var(--T-border-gradient-at,) var(--T-border-gradient-interp, in oklab), var(--T-border-gradient-from) var(--T-border-gradient-from-position), var(--T-border-gradient-via) var(--T-border-gradient-via-position), var(--T-border-gradient-to) var(--T-border-gradient-to-position);--T-border-gradient-stops:var(--T-border-gradient-via-stops);` |
+| `border-via:gray-500` | `--T-border-gradient-via:var(--color-gray-500);--T-border-gradient-via-stops:var(--T-border-gradient-position,) var(--T-border-gradient-shape,) var(--T-border-gradient-size,) var(--T-border-gradient-at,) var(--T-border-gradient-interp, in oklab), var(--T-border-gradient-from) var(--T-border-gradient-from-position), var(--T-border-gradient-via) var(--T-border-gradient-via-position), var(--T-border-gradient-to) var(--T-border-gradient-to-position);--T-border-gradient-stops:var(--T-border-gradient-via-stops);` |
+| … | Storybook 展示剩余 373 条生成示例 |
+
+### border-to
+
+| 名称 | 结果 |
+|---|---|
+| `border-to:gray-100` | `--T-border-gradient-to:var(--color-gray-100);--T-border-gradient-stops:var(--T-border-gradient-via-stops, var(--T-border-gradient-position,) var(--T-border-gradient-shape,) var(--T-border-gradient-size,) var(--T-border-gradient-at,) var(--T-border-gradient-interp, in oklab), var(--T-border-gradient-from) var(--T-border-gradient-from-position), var(--T-border-gradient-to) var(--T-border-gradient-to-position));` |
+| `border-to:gray-150` | `--T-border-gradient-to:var(--color-gray-150);--T-border-gradient-stops:var(--T-border-gradient-via-stops, var(--T-border-gradient-position,) var(--T-border-gradient-shape,) var(--T-border-gradient-size,) var(--T-border-gradient-at,) var(--T-border-gradient-interp, in oklab), var(--T-border-gradient-from) var(--T-border-gradient-from-position), var(--T-border-gradient-to) var(--T-border-gradient-to-position));` |
+| `border-to:gray-200` | `--T-border-gradient-to:var(--color-gray-200);--T-border-gradient-stops:var(--T-border-gradient-via-stops, var(--T-border-gradient-position,) var(--T-border-gradient-shape,) var(--T-border-gradient-size,) var(--T-border-gradient-at,) var(--T-border-gradient-interp, in oklab), var(--T-border-gradient-from) var(--T-border-gradient-from-position), var(--T-border-gradient-to) var(--T-border-gradient-to-position));` |
+| `border-to:gray-300` | `--T-border-gradient-to:var(--color-gray-300);--T-border-gradient-stops:var(--T-border-gradient-via-stops, var(--T-border-gradient-position,) var(--T-border-gradient-shape,) var(--T-border-gradient-size,) var(--T-border-gradient-at,) var(--T-border-gradient-interp, in oklab), var(--T-border-gradient-from) var(--T-border-gradient-from-position), var(--T-border-gradient-to) var(--T-border-gradient-to-position));` |
+| `border-to:gray-400` | `--T-border-gradient-to:var(--color-gray-400);--T-border-gradient-stops:var(--T-border-gradient-via-stops, var(--T-border-gradient-position,) var(--T-border-gradient-shape,) var(--T-border-gradient-size,) var(--T-border-gradient-at,) var(--T-border-gradient-interp, in oklab), var(--T-border-gradient-from) var(--T-border-gradient-from-position), var(--T-border-gradient-to) var(--T-border-gradient-to-position));` |
+| `border-to:gray-500` | `--T-border-gradient-to:var(--color-gray-500);--T-border-gradient-stops:var(--T-border-gradient-via-stops, var(--T-border-gradient-position,) var(--T-border-gradient-shape,) var(--T-border-gradient-size,) var(--T-border-gradient-at,) var(--T-border-gradient-interp, in oklab), var(--T-border-gradient-from) var(--T-border-gradient-from-position), var(--T-border-gradient-to) var(--T-border-gradient-to-position));` |
+| … | Storybook 展示剩余 373 条生成示例 |
+
+
 ## backgrounds
 
 ### background-color
@@ -3558,151 +3707,8 @@ Group order:
 | `bg-clip:padding` | `background-clip:padding-box;` |
 | … | Storybook 展示剩余 1 条生成示例 |
 
-### bg-linear
-
-| 名称 | 结果 |
-|---|---|
-| `bg-linear` | `background-image:linear-gradient(var(--T-bg-gradient-stops));` |
-| `bg-linear:45` | `--T-bg-gradient-position:45deg;background-image:linear-gradient(var(--T-bg-gradient-stops));` |
-| `bg-linear:90` | `--T-bg-gradient-position:90deg;background-image:linear-gradient(var(--T-bg-gradient-stops));` |
-| `bg-linear:135` | `--T-bg-gradient-position:135deg;background-image:linear-gradient(var(--T-bg-gradient-stops));` |
-| `bg-linear:180` | `--T-bg-gradient-position:180deg;background-image:linear-gradient(var(--T-bg-gradient-stops));` |
-| `bg-linear:[0.5turn]` | `--T-bg-gradient-position:0.5turn;background-image:linear-gradient(var(--T-bg-gradient-stops));` |
-| … | Storybook 展示剩余 8 条生成示例 |
-
-### bg-radial
-
-| 名称 | 结果 |
-|---|---|
-| `bg-radial` | `background-image:radial-gradient(var(--T-bg-gradient-stops));` |
-| `bg-radial:circle` | `--T-bg-gradient-shape:circle;background-image:radial-gradient(var(--T-bg-gradient-stops));` |
-| `bg-radial:ellipse` | `--T-bg-gradient-shape:ellipse;background-image:radial-gradient(var(--T-bg-gradient-stops));` |
-| `bg-radial:closest-side` | `--T-bg-gradient-size:closest-side;background-image:radial-gradient(var(--T-bg-gradient-stops));` |
-| `bg-radial:closest-corner` | `--T-bg-gradient-size:closest-corner;background-image:radial-gradient(var(--T-bg-gradient-stops));` |
-| `bg-radial:farthest-side` | `--T-bg-gradient-size:farthest-side;background-image:radial-gradient(var(--T-bg-gradient-stops));` |
-| … | Storybook 展示剩余 10 条生成示例 |
-
-### bg-conic
-
-| 名称 | 结果 |
-|---|---|
-| `bg-conic` | `background-image:conic-gradient(var(--T-bg-gradient-stops));` |
-| `bg-conic:45` | `--T-bg-gradient-position:from 45deg;background-image:conic-gradient(var(--T-bg-gradient-stops));` |
-| `bg-conic:90` | `--T-bg-gradient-position:from 90deg;background-image:conic-gradient(var(--T-bg-gradient-stops));` |
-| `bg-conic:135` | `--T-bg-gradient-position:from 135deg;background-image:conic-gradient(var(--T-bg-gradient-stops));` |
-| `bg-conic:180` | `--T-bg-gradient-position:from 180deg;background-image:conic-gradient(var(--T-bg-gradient-stops));` |
-| `bg-conic:[0.5turn]` | `--T-bg-gradient-position:0.5turn;background-image:conic-gradient(var(--T-bg-gradient-stops));` |
-| … | Storybook 展示剩余 9 条生成示例 |
-
-### bg-from
-
-| 名称 | 结果 |
-|---|---|
-| `bg-from:gray-100` | `--T-bg-gradient-from:var(--color-gray-100);--T-bg-gradient-stops:var(--T-bg-gradient-via-stops, var(--T-bg-gradient-position,) var(--T-bg-gradient-shape,) var(--T-bg-gradient-size,) var(--T-bg-gradient-at,) var(--T-bg-gradient-interp, in oklab), var(--T-bg-gradient-from) var(--T-bg-gradient-from-position), var(--T-bg-gradient-to) var(--T-bg-gradient-to-position));` |
-| `bg-from:gray-150` | `--T-bg-gradient-from:var(--color-gray-150);--T-bg-gradient-stops:var(--T-bg-gradient-via-stops, var(--T-bg-gradient-position,) var(--T-bg-gradient-shape,) var(--T-bg-gradient-size,) var(--T-bg-gradient-at,) var(--T-bg-gradient-interp, in oklab), var(--T-bg-gradient-from) var(--T-bg-gradient-from-position), var(--T-bg-gradient-to) var(--T-bg-gradient-to-position));` |
-| `bg-from:gray-200` | `--T-bg-gradient-from:var(--color-gray-200);--T-bg-gradient-stops:var(--T-bg-gradient-via-stops, var(--T-bg-gradient-position,) var(--T-bg-gradient-shape,) var(--T-bg-gradient-size,) var(--T-bg-gradient-at,) var(--T-bg-gradient-interp, in oklab), var(--T-bg-gradient-from) var(--T-bg-gradient-from-position), var(--T-bg-gradient-to) var(--T-bg-gradient-to-position));` |
-| `bg-from:gray-300` | `--T-bg-gradient-from:var(--color-gray-300);--T-bg-gradient-stops:var(--T-bg-gradient-via-stops, var(--T-bg-gradient-position,) var(--T-bg-gradient-shape,) var(--T-bg-gradient-size,) var(--T-bg-gradient-at,) var(--T-bg-gradient-interp, in oklab), var(--T-bg-gradient-from) var(--T-bg-gradient-from-position), var(--T-bg-gradient-to) var(--T-bg-gradient-to-position));` |
-| `bg-from:gray-400` | `--T-bg-gradient-from:var(--color-gray-400);--T-bg-gradient-stops:var(--T-bg-gradient-via-stops, var(--T-bg-gradient-position,) var(--T-bg-gradient-shape,) var(--T-bg-gradient-size,) var(--T-bg-gradient-at,) var(--T-bg-gradient-interp, in oklab), var(--T-bg-gradient-from) var(--T-bg-gradient-from-position), var(--T-bg-gradient-to) var(--T-bg-gradient-to-position));` |
-| `bg-from:gray-500` | `--T-bg-gradient-from:var(--color-gray-500);--T-bg-gradient-stops:var(--T-bg-gradient-via-stops, var(--T-bg-gradient-position,) var(--T-bg-gradient-shape,) var(--T-bg-gradient-size,) var(--T-bg-gradient-at,) var(--T-bg-gradient-interp, in oklab), var(--T-bg-gradient-from) var(--T-bg-gradient-from-position), var(--T-bg-gradient-to) var(--T-bg-gradient-to-position));` |
-| … | Storybook 展示剩余 373 条生成示例 |
-
-### bg-via
-
-| 名称 | 结果 |
-|---|---|
-| `bg-via:gray-100` | `--T-bg-gradient-via:var(--color-gray-100);--T-bg-gradient-via-stops:var(--T-bg-gradient-position,) var(--T-bg-gradient-shape,) var(--T-bg-gradient-size,) var(--T-bg-gradient-at,) var(--T-bg-gradient-interp, in oklab), var(--T-bg-gradient-from) var(--T-bg-gradient-from-position), var(--T-bg-gradient-via) var(--T-bg-gradient-via-position), var(--T-bg-gradient-to) var(--T-bg-gradient-to-position);--T-bg-gradient-stops:var(--T-bg-gradient-via-stops);` |
-| `bg-via:gray-150` | `--T-bg-gradient-via:var(--color-gray-150);--T-bg-gradient-via-stops:var(--T-bg-gradient-position,) var(--T-bg-gradient-shape,) var(--T-bg-gradient-size,) var(--T-bg-gradient-at,) var(--T-bg-gradient-interp, in oklab), var(--T-bg-gradient-from) var(--T-bg-gradient-from-position), var(--T-bg-gradient-via) var(--T-bg-gradient-via-position), var(--T-bg-gradient-to) var(--T-bg-gradient-to-position);--T-bg-gradient-stops:var(--T-bg-gradient-via-stops);` |
-| `bg-via:gray-200` | `--T-bg-gradient-via:var(--color-gray-200);--T-bg-gradient-via-stops:var(--T-bg-gradient-position,) var(--T-bg-gradient-shape,) var(--T-bg-gradient-size,) var(--T-bg-gradient-at,) var(--T-bg-gradient-interp, in oklab), var(--T-bg-gradient-from) var(--T-bg-gradient-from-position), var(--T-bg-gradient-via) var(--T-bg-gradient-via-position), var(--T-bg-gradient-to) var(--T-bg-gradient-to-position);--T-bg-gradient-stops:var(--T-bg-gradient-via-stops);` |
-| `bg-via:gray-300` | `--T-bg-gradient-via:var(--color-gray-300);--T-bg-gradient-via-stops:var(--T-bg-gradient-position,) var(--T-bg-gradient-shape,) var(--T-bg-gradient-size,) var(--T-bg-gradient-at,) var(--T-bg-gradient-interp, in oklab), var(--T-bg-gradient-from) var(--T-bg-gradient-from-position), var(--T-bg-gradient-via) var(--T-bg-gradient-via-position), var(--T-bg-gradient-to) var(--T-bg-gradient-to-position);--T-bg-gradient-stops:var(--T-bg-gradient-via-stops);` |
-| `bg-via:gray-400` | `--T-bg-gradient-via:var(--color-gray-400);--T-bg-gradient-via-stops:var(--T-bg-gradient-position,) var(--T-bg-gradient-shape,) var(--T-bg-gradient-size,) var(--T-bg-gradient-at,) var(--T-bg-gradient-interp, in oklab), var(--T-bg-gradient-from) var(--T-bg-gradient-from-position), var(--T-bg-gradient-via) var(--T-bg-gradient-via-position), var(--T-bg-gradient-to) var(--T-bg-gradient-to-position);--T-bg-gradient-stops:var(--T-bg-gradient-via-stops);` |
-| `bg-via:gray-500` | `--T-bg-gradient-via:var(--color-gray-500);--T-bg-gradient-via-stops:var(--T-bg-gradient-position,) var(--T-bg-gradient-shape,) var(--T-bg-gradient-size,) var(--T-bg-gradient-at,) var(--T-bg-gradient-interp, in oklab), var(--T-bg-gradient-from) var(--T-bg-gradient-from-position), var(--T-bg-gradient-via) var(--T-bg-gradient-via-position), var(--T-bg-gradient-to) var(--T-bg-gradient-to-position);--T-bg-gradient-stops:var(--T-bg-gradient-via-stops);` |
-| … | Storybook 展示剩余 373 条生成示例 |
-
-### bg-to
-
-| 名称 | 结果 |
-|---|---|
-| `bg-to:gray-100` | `--T-bg-gradient-to:var(--color-gray-100);--T-bg-gradient-stops:var(--T-bg-gradient-via-stops, var(--T-bg-gradient-position,) var(--T-bg-gradient-shape,) var(--T-bg-gradient-size,) var(--T-bg-gradient-at,) var(--T-bg-gradient-interp, in oklab), var(--T-bg-gradient-from) var(--T-bg-gradient-from-position), var(--T-bg-gradient-to) var(--T-bg-gradient-to-position));` |
-| `bg-to:gray-150` | `--T-bg-gradient-to:var(--color-gray-150);--T-bg-gradient-stops:var(--T-bg-gradient-via-stops, var(--T-bg-gradient-position,) var(--T-bg-gradient-shape,) var(--T-bg-gradient-size,) var(--T-bg-gradient-at,) var(--T-bg-gradient-interp, in oklab), var(--T-bg-gradient-from) var(--T-bg-gradient-from-position), var(--T-bg-gradient-to) var(--T-bg-gradient-to-position));` |
-| `bg-to:gray-200` | `--T-bg-gradient-to:var(--color-gray-200);--T-bg-gradient-stops:var(--T-bg-gradient-via-stops, var(--T-bg-gradient-position,) var(--T-bg-gradient-shape,) var(--T-bg-gradient-size,) var(--T-bg-gradient-at,) var(--T-bg-gradient-interp, in oklab), var(--T-bg-gradient-from) var(--T-bg-gradient-from-position), var(--T-bg-gradient-to) var(--T-bg-gradient-to-position));` |
-| `bg-to:gray-300` | `--T-bg-gradient-to:var(--color-gray-300);--T-bg-gradient-stops:var(--T-bg-gradient-via-stops, var(--T-bg-gradient-position,) var(--T-bg-gradient-shape,) var(--T-bg-gradient-size,) var(--T-bg-gradient-at,) var(--T-bg-gradient-interp, in oklab), var(--T-bg-gradient-from) var(--T-bg-gradient-from-position), var(--T-bg-gradient-to) var(--T-bg-gradient-to-position));` |
-| `bg-to:gray-400` | `--T-bg-gradient-to:var(--color-gray-400);--T-bg-gradient-stops:var(--T-bg-gradient-via-stops, var(--T-bg-gradient-position,) var(--T-bg-gradient-shape,) var(--T-bg-gradient-size,) var(--T-bg-gradient-at,) var(--T-bg-gradient-interp, in oklab), var(--T-bg-gradient-from) var(--T-bg-gradient-from-position), var(--T-bg-gradient-to) var(--T-bg-gradient-to-position));` |
-| `bg-to:gray-500` | `--T-bg-gradient-to:var(--color-gray-500);--T-bg-gradient-stops:var(--T-bg-gradient-via-stops, var(--T-bg-gradient-position,) var(--T-bg-gradient-shape,) var(--T-bg-gradient-size,) var(--T-bg-gradient-at,) var(--T-bg-gradient-interp, in oklab), var(--T-bg-gradient-from) var(--T-bg-gradient-from-position), var(--T-bg-gradient-to) var(--T-bg-gradient-to-position));` |
-| … | Storybook 展示剩余 373 条生成示例 |
 
 ## borders
-
-### border-linear
-
-| 名称 | 结果 |
-|---|---|
-| `border-linear` | `border-image-source:linear-gradient(var(--T-border-gradient-stops));border-image-slice:1;` |
-| `border-linear:45` | `--T-border-gradient-position:45deg;border-image-source:linear-gradient(var(--T-border-gradient-stops));border-image-slice:1;` |
-| `border-linear:90` | `--T-border-gradient-position:90deg;border-image-source:linear-gradient(var(--T-border-gradient-stops));border-image-slice:1;` |
-| `border-linear:135` | `--T-border-gradient-position:135deg;border-image-source:linear-gradient(var(--T-border-gradient-stops));border-image-slice:1;` |
-| `border-linear:180` | `--T-border-gradient-position:180deg;border-image-source:linear-gradient(var(--T-border-gradient-stops));border-image-slice:1;` |
-| `border-linear:[0.5turn]` | `--T-border-gradient-position:0.5turn;border-image-source:linear-gradient(var(--T-border-gradient-stops));border-image-slice:1;` |
-| … | Storybook 展示剩余 8 条生成示例 |
-
-### border-radial
-
-| 名称 | 结果 |
-|---|---|
-| `border-radial` | `border-image-source:radial-gradient(var(--T-border-gradient-stops));border-image-slice:1;` |
-| `border-radial:circle` | `--T-border-gradient-shape:circle;border-image-source:radial-gradient(var(--T-border-gradient-stops));border-image-slice:1;` |
-| `border-radial:ellipse` | `--T-border-gradient-shape:ellipse;border-image-source:radial-gradient(var(--T-border-gradient-stops));border-image-slice:1;` |
-| `border-radial:closest-side` | `--T-border-gradient-size:closest-side;border-image-source:radial-gradient(var(--T-border-gradient-stops));border-image-slice:1;` |
-| `border-radial:closest-corner` | `--T-border-gradient-size:closest-corner;border-image-source:radial-gradient(var(--T-border-gradient-stops));border-image-slice:1;` |
-| `border-radial:farthest-side` | `--T-border-gradient-size:farthest-side;border-image-source:radial-gradient(var(--T-border-gradient-stops));border-image-slice:1;` |
-| … | Storybook 展示剩余 10 条生成示例 |
-
-### border-conic
-
-| 名称 | 结果 |
-|---|---|
-| `border-conic` | `border-image-source:conic-gradient(var(--T-border-gradient-stops));border-image-slice:1;` |
-| `border-conic:45` | `--T-border-gradient-position:from 45deg;border-image-source:conic-gradient(var(--T-border-gradient-stops));border-image-slice:1;` |
-| `border-conic:90` | `--T-border-gradient-position:from 90deg;border-image-source:conic-gradient(var(--T-border-gradient-stops));border-image-slice:1;` |
-| `border-conic:135` | `--T-border-gradient-position:from 135deg;border-image-source:conic-gradient(var(--T-border-gradient-stops));border-image-slice:1;` |
-| `border-conic:180` | `--T-border-gradient-position:from 180deg;border-image-source:conic-gradient(var(--T-border-gradient-stops));border-image-slice:1;` |
-| `border-conic:[0.5turn]` | `--T-border-gradient-position:0.5turn;border-image-source:conic-gradient(var(--T-border-gradient-stops));border-image-slice:1;` |
-| … | Storybook 展示剩余 9 条生成示例 |
-
-### border-from
-
-| 名称 | 结果 |
-|---|---|
-| `border-from:gray-100` | `--T-border-gradient-from:var(--color-gray-100);--T-border-gradient-stops:var(--T-border-gradient-via-stops, var(--T-border-gradient-position,) var(--T-border-gradient-shape,) var(--T-border-gradient-size,) var(--T-border-gradient-at,) var(--T-border-gradient-interp, in oklab), var(--T-border-gradient-from) var(--T-border-gradient-from-position), var(--T-border-gradient-to) var(--T-border-gradient-to-position));` |
-| `border-from:gray-150` | `--T-border-gradient-from:var(--color-gray-150);--T-border-gradient-stops:var(--T-border-gradient-via-stops, var(--T-border-gradient-position,) var(--T-border-gradient-shape,) var(--T-border-gradient-size,) var(--T-border-gradient-at,) var(--T-border-gradient-interp, in oklab), var(--T-border-gradient-from) var(--T-border-gradient-from-position), var(--T-border-gradient-to) var(--T-border-gradient-to-position));` |
-| `border-from:gray-200` | `--T-border-gradient-from:var(--color-gray-200);--T-border-gradient-stops:var(--T-border-gradient-via-stops, var(--T-border-gradient-position,) var(--T-border-gradient-shape,) var(--T-border-gradient-size,) var(--T-border-gradient-at,) var(--T-border-gradient-interp, in oklab), var(--T-border-gradient-from) var(--T-border-gradient-from-position), var(--T-border-gradient-to) var(--T-border-gradient-to-position));` |
-| `border-from:gray-300` | `--T-border-gradient-from:var(--color-gray-300);--T-border-gradient-stops:var(--T-border-gradient-via-stops, var(--T-border-gradient-position,) var(--T-border-gradient-shape,) var(--T-border-gradient-size,) var(--T-border-gradient-at,) var(--T-border-gradient-interp, in oklab), var(--T-border-gradient-from) var(--T-border-gradient-from-position), var(--T-border-gradient-to) var(--T-border-gradient-to-position));` |
-| `border-from:gray-400` | `--T-border-gradient-from:var(--color-gray-400);--T-border-gradient-stops:var(--T-border-gradient-via-stops, var(--T-border-gradient-position,) var(--T-border-gradient-shape,) var(--T-border-gradient-size,) var(--T-border-gradient-at,) var(--T-border-gradient-interp, in oklab), var(--T-border-gradient-from) var(--T-border-gradient-from-position), var(--T-border-gradient-to) var(--T-border-gradient-to-position));` |
-| `border-from:gray-500` | `--T-border-gradient-from:var(--color-gray-500);--T-border-gradient-stops:var(--T-border-gradient-via-stops, var(--T-border-gradient-position,) var(--T-border-gradient-shape,) var(--T-border-gradient-size,) var(--T-border-gradient-at,) var(--T-border-gradient-interp, in oklab), var(--T-border-gradient-from) var(--T-border-gradient-from-position), var(--T-border-gradient-to) var(--T-border-gradient-to-position));` |
-| … | Storybook 展示剩余 373 条生成示例 |
-
-### border-via
-
-| 名称 | 结果 |
-|---|---|
-| `border-via:gray-100` | `--T-border-gradient-via:var(--color-gray-100);--T-border-gradient-via-stops:var(--T-border-gradient-position,) var(--T-border-gradient-shape,) var(--T-border-gradient-size,) var(--T-border-gradient-at,) var(--T-border-gradient-interp, in oklab), var(--T-border-gradient-from) var(--T-border-gradient-from-position), var(--T-border-gradient-via) var(--T-border-gradient-via-position), var(--T-border-gradient-to) var(--T-border-gradient-to-position);--T-border-gradient-stops:var(--T-border-gradient-via-stops);` |
-| `border-via:gray-150` | `--T-border-gradient-via:var(--color-gray-150);--T-border-gradient-via-stops:var(--T-border-gradient-position,) var(--T-border-gradient-shape,) var(--T-border-gradient-size,) var(--T-border-gradient-at,) var(--T-border-gradient-interp, in oklab), var(--T-border-gradient-from) var(--T-border-gradient-from-position), var(--T-border-gradient-via) var(--T-border-gradient-via-position), var(--T-border-gradient-to) var(--T-border-gradient-to-position);--T-border-gradient-stops:var(--T-border-gradient-via-stops);` |
-| `border-via:gray-200` | `--T-border-gradient-via:var(--color-gray-200);--T-border-gradient-via-stops:var(--T-border-gradient-position,) var(--T-border-gradient-shape,) var(--T-border-gradient-size,) var(--T-border-gradient-at,) var(--T-border-gradient-interp, in oklab), var(--T-border-gradient-from) var(--T-border-gradient-from-position), var(--T-border-gradient-via) var(--T-border-gradient-via-position), var(--T-border-gradient-to) var(--T-border-gradient-to-position);--T-border-gradient-stops:var(--T-border-gradient-via-stops);` |
-| `border-via:gray-300` | `--T-border-gradient-via:var(--color-gray-300);--T-border-gradient-via-stops:var(--T-border-gradient-position,) var(--T-border-gradient-shape,) var(--T-border-gradient-size,) var(--T-border-gradient-at,) var(--T-border-gradient-interp, in oklab), var(--T-border-gradient-from) var(--T-border-gradient-from-position), var(--T-border-gradient-via) var(--T-border-gradient-via-position), var(--T-border-gradient-to) var(--T-border-gradient-to-position);--T-border-gradient-stops:var(--T-border-gradient-via-stops);` |
-| `border-via:gray-400` | `--T-border-gradient-via:var(--color-gray-400);--T-border-gradient-via-stops:var(--T-border-gradient-position,) var(--T-border-gradient-shape,) var(--T-border-gradient-size,) var(--T-border-gradient-at,) var(--T-border-gradient-interp, in oklab), var(--T-border-gradient-from) var(--T-border-gradient-from-position), var(--T-border-gradient-via) var(--T-border-gradient-via-position), var(--T-border-gradient-to) var(--T-border-gradient-to-position);--T-border-gradient-stops:var(--T-border-gradient-via-stops);` |
-| `border-via:gray-500` | `--T-border-gradient-via:var(--color-gray-500);--T-border-gradient-via-stops:var(--T-border-gradient-position,) var(--T-border-gradient-shape,) var(--T-border-gradient-size,) var(--T-border-gradient-at,) var(--T-border-gradient-interp, in oklab), var(--T-border-gradient-from) var(--T-border-gradient-from-position), var(--T-border-gradient-via) var(--T-border-gradient-via-position), var(--T-border-gradient-to) var(--T-border-gradient-to-position);--T-border-gradient-stops:var(--T-border-gradient-via-stops);` |
-| … | Storybook 展示剩余 373 条生成示例 |
-
-### border-to
-
-| 名称 | 结果 |
-|---|---|
-| `border-to:gray-100` | `--T-border-gradient-to:var(--color-gray-100);--T-border-gradient-stops:var(--T-border-gradient-via-stops, var(--T-border-gradient-position,) var(--T-border-gradient-shape,) var(--T-border-gradient-size,) var(--T-border-gradient-at,) var(--T-border-gradient-interp, in oklab), var(--T-border-gradient-from) var(--T-border-gradient-from-position), var(--T-border-gradient-to) var(--T-border-gradient-to-position));` |
-| `border-to:gray-150` | `--T-border-gradient-to:var(--color-gray-150);--T-border-gradient-stops:var(--T-border-gradient-via-stops, var(--T-border-gradient-position,) var(--T-border-gradient-shape,) var(--T-border-gradient-size,) var(--T-border-gradient-at,) var(--T-border-gradient-interp, in oklab), var(--T-border-gradient-from) var(--T-border-gradient-from-position), var(--T-border-gradient-to) var(--T-border-gradient-to-position));` |
-| `border-to:gray-200` | `--T-border-gradient-to:var(--color-gray-200);--T-border-gradient-stops:var(--T-border-gradient-via-stops, var(--T-border-gradient-position,) var(--T-border-gradient-shape,) var(--T-border-gradient-size,) var(--T-border-gradient-at,) var(--T-border-gradient-interp, in oklab), var(--T-border-gradient-from) var(--T-border-gradient-from-position), var(--T-border-gradient-to) var(--T-border-gradient-to-position));` |
-| `border-to:gray-300` | `--T-border-gradient-to:var(--color-gray-300);--T-border-gradient-stops:var(--T-border-gradient-via-stops, var(--T-border-gradient-position,) var(--T-border-gradient-shape,) var(--T-border-gradient-size,) var(--T-border-gradient-at,) var(--T-border-gradient-interp, in oklab), var(--T-border-gradient-from) var(--T-border-gradient-from-position), var(--T-border-gradient-to) var(--T-border-gradient-to-position));` |
-| `border-to:gray-400` | `--T-border-gradient-to:var(--color-gray-400);--T-border-gradient-stops:var(--T-border-gradient-via-stops, var(--T-border-gradient-position,) var(--T-border-gradient-shape,) var(--T-border-gradient-size,) var(--T-border-gradient-at,) var(--T-border-gradient-interp, in oklab), var(--T-border-gradient-from) var(--T-border-gradient-from-position), var(--T-border-gradient-to) var(--T-border-gradient-to-position));` |
-| `border-to:gray-500` | `--T-border-gradient-to:var(--color-gray-500);--T-border-gradient-stops:var(--T-border-gradient-via-stops, var(--T-border-gradient-position,) var(--T-border-gradient-shape,) var(--T-border-gradient-size,) var(--T-border-gradient-at,) var(--T-border-gradient-interp, in oklab), var(--T-border-gradient-from) var(--T-border-gradient-from-position), var(--T-border-gradient-to) var(--T-border-gradient-to-position));` |
-| … | Storybook 展示剩余 373 条生成示例 |
 
 ### border
 
@@ -3880,7 +3886,6 @@ Group order:
 | `corner-tl-shape:[superellipse(2)]` | `corner-top-left-shape:superellipse(2);` |
 | `corner-ss-shape:$cornerShape` | `corner-start-start-shape:var(--cornerShape);` |
 | … | Storybook 展示剩余 230 条生成示例 |
-
 
 ## outlines
 

@@ -13,7 +13,7 @@ import tables from "../_vocab/tables.generated.json";
 // transparent; the gradient paints the 4px border. (border-image ignores
 // border-radius, so these stay square.) Stops are `border-from:` / `-via:` / `-to:`.
 const box = { width: 200, height: 56, display: "grid", placeItems: "center", fontFamily: "ui-monospace, monospace", fontSize: 12, color: "color-mix(in oklab, currentColor 60%, transparent)" } as const;
-const bordersTable = tables.borders as GeneratedVocabTable;
+const gradientsTable = tables.gradients as GeneratedVocabTable;
 const hairline = "color-mix(in oklab, currentColor 13%, transparent)";
 const borderGradientFirst = "var(--T-border-gradient-position,) var(--T-border-gradient-shape,) var(--T-border-gradient-size,) var(--T-border-gradient-at,) var(--T-border-gradient-interp, in oklab)";
 const borderGradientStops = `var(--T-border-gradient-via-stops, ${borderGradientFirst}, var(--T-border-gradient-from) var(--T-border-gradient-from-position), var(--T-border-gradient-to) var(--T-border-gradient-to-position))`;
@@ -223,14 +223,14 @@ function borderGradientStopTokenReference(property: "border-from" | "border-to",
 function GradientBorderCanvas({ property, intro, children }: { property: string; intro: string; children: ReactNode }) {
   return (
     <StandardGeneratedDemo
-      anchorPrefix={`borders-${property}`}
+      anchorPrefix={`gradients-${property}`}
       guidance={(value, className) => borderGradientGuidance(property, value, className)}
       intro={intro}
       label={`${property}:`}
       note="Hover any gradient-border token for usage and emitted border-image CSS."
       property={property}
       splitDemoSections
-      table={bordersTable}
+      table={gradientsTable}
       title={property}
     >
       {children}
@@ -238,7 +238,7 @@ function GradientBorderCanvas({ property, intro, children }: { property: string;
   );
 }
 
-const borderRadialGuidanceRows = rowsForGeneratedGuidance(bordersTable, "border-radial", (value, className) => borderGradientGuidance("border-radial", value, className));
+const borderRadialGuidanceRows = rowsForGeneratedGuidance(gradientsTable, "border-radial", (value, className) => borderGradientGuidance("border-radial", value, className));
 const borderRadialCssKeywordValues = new Set(["circle", "ellipse", "closest-side", "closest-corner", "farthest-side", "farthest-corner", "center", "top", "bottom", "left", "right"]);
 const borderRadialCssKeywordRows = borderRadialGuidanceRows.filter((row) => borderRadialCssKeywordValues.has(row.value));
 const borderRadialSupportedFormRows: GeneratedGuidanceRow[] = withAdditionalRows(
@@ -331,7 +331,7 @@ function BorderRadialExamplesSection() {
   return <CoreExampleGroups groups={borderRadialExampleGroups} listAttribute="data-borderradial-example-list" renderSamples={(group) => <BorderGradientSamples samples={group.samples} />} rowAttribute="data-borderradial-example-row" />;
 }
 
-const borderConicGuidanceRows = rowsForGeneratedGuidance(bordersTable, "border-conic", (value, className) => borderGradientGuidance("border-conic", value, className));
+const borderConicGuidanceRows = rowsForGeneratedGuidance(gradientsTable, "border-conic", (value, className) => borderGradientGuidance("border-conic", value, className));
 const borderConicCssKeywordValues = new Set(["top", "bottom", "left", "right", "center", "top-left", "top-right", "bottom-left", "bottom-right"]);
 const borderConicCssKeywordRows = borderConicGuidanceRows.filter((row) => row.className.startsWith("border-conic-at:") && borderConicCssKeywordValues.has(row.value));
 const borderConicSupportedFormRows: GeneratedGuidanceRow[] = withAdditionalRows(
@@ -424,8 +424,8 @@ function BorderConicExamplesSection() {
   return <CoreExampleGroups groups={borderConicExampleGroups} listAttribute="data-borderconic-example-list" renderSamples={(group) => <BorderGradientSamples samples={group.samples} />} rowAttribute="data-borderconic-example-row" />;
 }
 
-const borderFromGuidanceRows = rowsForGeneratedGuidance(bordersTable, "border-from", (value, className) => borderGradientGuidance("border-from", value, className));
-const borderToGuidanceRows = rowsForGeneratedGuidance(bordersTable, "border-to", (value, className) => borderGradientGuidance("border-to", value, className));
+const borderFromGuidanceRows = rowsForGeneratedGuidance(gradientsTable, "border-from", (value, className) => borderGradientGuidance("border-from", value, className));
+const borderToGuidanceRows = rowsForGeneratedGuidance(gradientsTable, "border-to", (value, className) => borderGradientGuidance("border-to", value, className));
 
 function BorderFromTokenReference() {
   return borderGradientStopTokenReference("border-from", borderFromGuidanceRows);

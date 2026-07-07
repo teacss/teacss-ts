@@ -14,6 +14,7 @@ import { dividers as dividerRules } from "./dividers";
 import { filters as filterRules } from "./filters";
 import { flexbox as flexboxRules } from "./flexbox";
 import { fonts as fontRules } from "./fonts";
+import { gradients as gradientRules } from "./gradients";
 import { graphics as graphicRules } from "./graphics";
 import { grids as gridRules } from "./grids";
 import { gutters as gutterRules } from "./gutters";
@@ -57,6 +58,7 @@ export const typography: Rule<Theme>[] = typographyRules;
 export const decorations: Rule<Theme>[] = decorationRules;
 export const contents: Rule<Theme>[] = contentRules;
 export const speech: Rule<Theme>[] = speechRules;
+export const gradients: Rule<Theme>[] = gradientRules;
 export const backgrounds: Rule<Theme>[] = backgroundRules;
 export const borders: Rule<Theme>[] = borderRules;
 export const outlines: Rule<Theme>[] = outlineRules;
@@ -95,6 +97,7 @@ export const rules: Rule<Theme>[] = [
   decorations,
   contents,
   speech,
+  gradients,
   backgrounds,
   borders,
   outlines,
