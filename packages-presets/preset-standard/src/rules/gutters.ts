@@ -1,6 +1,6 @@
-import { LAYER_PRIMITIVES, type Rule, type RuleContext } from "@teacss/core";
+import { type Rule, type RuleContext } from "@teacss/core";
 import * as constants from "../constants";
-import { colorHandler, h, makeStaticRules, resolveThemeVariable } from "../helpers";
+import { colorHandler, h, makeShorthandRules, makeStaticRules, resolveThemeVariable } from "../helpers";
 import type { Theme } from "../types";
 
 const DEFAULT_GAP_RULE = "1px solid var(--color-border, #D9D9D9)";
@@ -15,9 +15,9 @@ function spacingScale(theme: Theme, size: string): string | number | undefined {
  * Inset endpoint controls stay out of presetStandard until the draft settles.
  */
 export const gutters: Rule<Theme>[] = [
-  ["rule", { rule: DEFAULT_GAP_RULE }, { layer: LAYER_PRIMITIVES }],
-  ["rule-x", { "column-rule": DEFAULT_GAP_RULE }, { layer: LAYER_PRIMITIVES }],
-  ["rule-y", { "row-rule": DEFAULT_GAP_RULE }, { layer: LAYER_PRIMITIVES }],
+  ...makeShorthandRules("rule", DEFAULT_GAP_RULE),
+  ...makeShorthandRules("rule-x", DEFAULT_GAP_RULE, { property: "column-rule" }),
+  ...makeShorthandRules("rule-y", DEFAULT_GAP_RULE, { property: "row-rule" }),
 
   ...makeStaticRules("rule-break", constants.gapRuleBreakValues),
   ...makeStaticRules("rule-x-break", constants.gapRuleBreakValues, { property: "column-rule-break" }),
@@ -35,10 +35,10 @@ export const gutters: Rule<Theme>[] = [
   ...makeStaticRules("rule-width", constants.gapRuleWidthValues),
   ...makeStaticRules("rule-x-width", constants.gapRuleWidthValues, { property: "column-rule-width" }),
   ...makeStaticRules("rule-y-width", constants.gapRuleWidthValues, { property: "row-rule-width" }),
-
   ...makeStaticRules("gap", ["normal"]),
   ...makeStaticRules("gap-x", ["normal"], { property: "column-gap" }),
   ...makeStaticRules("gap-y", ["normal"], { property: "row-gap" }),
+
   [/^gap:(.+)$/, (([, v]: string[], { theme }: RuleContext<Theme>) => ({ gap: spacingScale(theme, v) })) as never, { autocomplete: ["gap:$spacing", "gap:<num>"] }],
   [/^gap-x:(.+)$/, (([, v]: string[], { theme }: RuleContext<Theme>) => ({ "column-gap": spacingScale(theme, v) })) as never, { autocomplete: "gap-x:<num>" }],
   [/^gap-y:(.+)$/, (([, v]: string[], { theme }: RuleContext<Theme>) => ({ "row-gap": spacingScale(theme, v) })) as never, { autocomplete: "gap-y:<num>" }],

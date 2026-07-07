@@ -1,5 +1,6 @@
 import { describe, expect, it } from "bun:test";
-import { hyphenToSpace, makeStaticRules, propsToValueMap } from "@teacss/rule-helpers";
+import { LAYER_PRIMITIVES } from "@teacss/core";
+import { hyphenToSpace, makeShorthandRules, makeStaticRules, propsToValueMap } from "@teacss/rule-helpers";
 
 describe("propsToValueMap", () => {
   it("builds a record by default with identity transform", () => {
@@ -21,6 +22,25 @@ describe("propsToValueMap", () => {
 describe("hyphenToSpace", () => {
   it("replaces hyphens with spaces", () => {
     expect(hyphenToSpace(["space-between", "center"])).toEqual({ "space-between": "space between", center: "center" });
+  });
+});
+
+describe("makeShorthandRules", () => {
+  it("builds bare shorthand rules in the primitives layer", () => {
+    expect(makeShorthandRules("outline", "1px solid currentColor")).toEqual([["outline", { outline: "1px solid currentColor" }, { layer: LAYER_PRIMITIVES }]]);
+  });
+
+  it("uses a property override", () => {
+    expect(makeShorthandRules("rule-x", "1px solid currentColor", { property: "column-rule" })).toEqual([["rule-x", { "column-rule": "1px solid currentColor" }, { layer: LAYER_PRIMITIVES }]]);
+  });
+
+  it("merges extra metadata while keeping the primitives layer", () => {
+    expect(makeShorthandRules("rule", "1px solid currentColor", { autocomplete: "rule" })).toEqual([["rule", { rule: "1px solid currentColor" }, { autocomplete: "rule", layer: LAYER_PRIMITIVES }]]);
+  });
+
+  it("creates separate metadata objects for each rule", () => {
+    const rules = makeShorthandRules(["rule", "rule-default"], "1px solid currentColor");
+    expect(rules[0][2]).not.toBe(rules[1][2]);
   });
 });
 

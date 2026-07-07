@@ -1,10 +1,10 @@
-import { LAYER_PRIMITIVES, type Rule } from "@teacss/core";
+import type { Rule } from "@teacss/core";
 import * as constants from "../constants";
-import { colorHandler, h, makeStaticRules } from "../helpers";
+import { colorHandler, h, makeShorthandRules, makeStaticRules } from "../helpers";
 import type { Theme } from "../types";
 
 export const outlines: Rule<Theme>[] = [
-  ["outline", { outline: "1px solid var(--color-border, #D9D9D9)" }, { layer: LAYER_PRIMITIVES }],
+  ...makeShorthandRules("outline", "1px solid var(--color-border, #D9D9D9)"),
   ...makeStaticRules("outline-width", constants.outlineWidthValues),
   ...makeStaticRules("outline-style", constants.outlineStyleValues),
 

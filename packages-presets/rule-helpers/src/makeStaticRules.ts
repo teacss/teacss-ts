@@ -1,4 +1,4 @@
-import type { RuleMeta, StaticRule } from "@teacss/core";
+import { LAYER_PRIMITIVES, type RuleMeta, type StaticRule } from "@teacss/core";
 import { globalKeywords } from "./constants";
 
 /** Global keywords are never emitted as bare classes — their prefix-less form is meaningless for any property. */
@@ -12,6 +12,8 @@ export type StaticRuleValueMapEntry = StaticRuleValue | StaticRuleBody;
 export type StaticRuleValueMapStore = Readonly<Record<string, StaticRuleValueMapEntry>> | ReadonlyMap<string, StaticRuleValueMapEntry>;
 export type StaticRuleValueMapResolver = (value: string) => StaticRuleValueMapEntry | undefined;
 export type StaticRuleValueMap = StaticRuleValueMapStore | StaticRuleValueMapResolver;
+export type ShorthandRuleNames = string | readonly string[];
+export type ShorthandRuleValue = string | number | undefined;
 
 export interface StaticRuleOptions {
   property?: StaticRuleProperty;
@@ -25,6 +27,23 @@ export interface StaticRuleOptions {
 export type StaticRulePrefix = string | false;
 /** One prefix, or several. The first string prefix is primary and supplies the default CSS property. */
 export type StaticRuleNames = StaticRulePrefix | readonly StaticRulePrefix[];
+
+export interface ShorthandRuleOptions extends Omit<RuleMeta, "layer"> {
+  /** CSS property to emit. Defaults to the first shorthand name. */
+  property?: StaticRuleProperty;
+}
+
+/** Build bare shorthand rules that belong in the primitives layer by default. */
+export function makeShorthandRules(names: ShorthandRuleNames, value: ShorthandRuleValue, options: ShorthandRuleOptions = {}): StaticRule[] {
+  const ruleNames = normalizeNames(typeof names === "string" ? [names] : names);
+  if (ruleNames.length === 0) return [];
+
+  const { property: propertyOption, ...meta } = options;
+  const property = (propertyOption ?? ruleNames[0] ?? "").trim();
+  if (!property) throw new Error("makeShorthandRules requires a non-empty property");
+
+  return ruleNames.map((name): StaticRule => [name, { [property]: value }, { ...meta, layer: LAYER_PRIMITIVES }]);
+}
 
 export function propsToValueMap(arr: readonly StaticRuleValue[], transform?: (key: string) => StaticRuleValueMapEntry, options: { as?: "record" | "map"; dedupe?: boolean; ignores?: readonly StaticRuleValue[] } = {}): StaticRuleValueMapStore {
   const { as = "record", dedupe = true, ignores = [] } = options;

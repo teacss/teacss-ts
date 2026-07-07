@@ -13,13 +13,17 @@ import {
   createValueHandler,
   cssLengthUnits,
   getBracket,
+  makeShorthandRules,
+  makeStaticRules,
   parseCssColor,
   transformThemeFn,
 } from "@teacss/rule-helpers";
 ```
 
 Use these helpers when a preset needs behavior compatible with TeaCSS's standard
-value and condition model.
+value and condition model. Use `makeShorthandRules` for bare shorthand rules
+that should emit in TeaCSS's primitives layer by default, e.g.
+`makeShorthandRules("rule-x", DEFAULT_RULE, { property: "column-rule" })`.
 
 ## Status
 
