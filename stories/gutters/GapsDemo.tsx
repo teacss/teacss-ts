@@ -10,7 +10,7 @@ import tables from "../_vocab/tables.generated.json";
 
 const guttersTable = tables.gutters as GeneratedVocabTable;
 
-const cellClassName = "display:grid place-items:center min-w:[42px] min-h:[32px] bg-color:[color-mix(in_oklab,Canvas_82%,currentColor_18%)] border:[1px_solid_color-mix(in_oklab,currentColor_13%,transparent)] font-size:[11px] font-family:mono";
+const cellClassName = "display:grid place-items:center box-sizing:border-box min-w:[42px] min-h:[32px] bg-color:[color-mix(in_oklab,Canvas_82%,currentColor_18%)] border:[1px_solid_color-mix(in_oklab,currentColor_13%,transparent)] font-size:[11px] font-family:mono";
 const boardClassName = `${frameClassName} display:grid grid-columns:[repeat(3,42px)] grid-rows:[repeat(3,32px)] gap:3x w:max`;
 const boardGuideStyle: CSSProperties = {
   backgroundImage:

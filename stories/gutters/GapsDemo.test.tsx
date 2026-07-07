@@ -32,6 +32,7 @@ describe("RuleDemo", () => {
     expect(html.includes("--preview-rule:rgba(15, 118, 110, 0.62)")).toEqual(true);
     expect(html.includes("--preview-column-rule:transparent")).toEqual(true);
     expect(html.includes("--preview-row-rule:transparent")).toEqual(true);
+    expect(html.includes("box-sizing:border-box")).toEqual(true);
   });
 });
 
