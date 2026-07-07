@@ -5546,7 +5546,9 @@
       {
         "class": "gap:normal",
         "css": "gap:normal;"
-      },
+      }
+    ],
+    "column-gap": [
       {
         "class": "column-gap:0",
         "css": "column-gap:0;"
@@ -5590,7 +5592,9 @@
       {
         "class": "column-gap:normal",
         "css": "column-gap:normal;"
-      },
+      }
+    ],
+    "row-gap": [
       {
         "class": "row-gap:0",
         "css": "row-gap:0;"

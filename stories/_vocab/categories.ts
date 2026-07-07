@@ -154,7 +154,9 @@ export const categories: Record<string, VocabGroup[]> = {
   ],
 
   gutters: [
-    { property: "gap", prefixes: ["gap", "column-gap", "row-gap"], values: gapReferenceValues },
+    { property: "gap", prefixes: ["gap"], values: gapReferenceValues },
+    { property: "column-gap", prefixes: ["column-gap"], values: gapReferenceValues },
+    { property: "row-gap", prefixes: ["row-gap"], values: gapReferenceValues },
     { property: "column-rule-break", prefixes: ["column-rule-break"], values: c.gapRuleBreakValues },
     { property: "column-rule-color", prefixes: ["column-rule-color"], values: gapRuleColorValues },
     { property: "column-rule-style", prefixes: ["column-rule-style"], values: gapRuleStyleValues },
