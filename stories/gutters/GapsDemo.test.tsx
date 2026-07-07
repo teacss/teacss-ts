@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { RuleBreakDemo, RuleColorDemo, RuleDemo } from "./GapsDemo";
+import { RuleBreakDemo, RuleColorDemo, RuleDemo, RuleInsetDemo } from "./GapsDemo";
 
 function countOccurrences(source: string, needle: string) {
   return source.split(needle).length - 1;
@@ -74,6 +74,34 @@ describe("RuleColorDemo", () => {
     expect(html.includes("--preview-column-rule:rgba(220, 38, 38, 0.72)")).toEqual(true);
     expect(html.includes("--preview-row-rule:rgba(37, 99, 235, 0.72)")).toEqual(true);
     expect(html.includes("--preview-column-rule-alt:rgba(37, 99, 235, 0.72)")).toEqual(true);
+    expect(html.includes("--preview-row-rule:transparent")).toEqual(true);
+  });
+});
+
+describe("RuleInsetDemo", () => {
+  it("organizes rule-inset core examples like spacing with visible inset effects", () => {
+    const html = renderToStaticMarkup(<RuleInsetDemo />);
+
+    expect(countOccurrences(html, 'data-gutter-example-row=""')).toEqual(4);
+    expect(html.includes(">Spacing scale</h4>")).toEqual(true);
+    expect(html.includes(">Cap and junction lists</h4>")).toEqual(true);
+    expect(html.includes(">Axis-specific insets</h4>")).toEqual(true);
+    expect(html.includes(">Variable-backed insets</h4>")).toEqual(true);
+    expect(html.includes("rule-inset:2")).toEqual(true);
+    expect(html.includes("rule-inset:1x")).toEqual(true);
+    expect(html.includes("rule-inset:[2px_4px/6px_8px]")).toEqual(true);
+    expect(html.includes("column-rule-inset:[2px_4px/6px_8px]")).toEqual(true);
+    expect(html.includes("row-rule-inset:[2px_4px/6px_8px]")).toEqual(true);
+    expect(html.includes("rule-inset:$inset")).toEqual(true);
+    expect(html.includes("column-rule-inset:$inset")).toEqual(true);
+    expect(html.includes("row-rule-inset:$inset")).toEqual(true);
+    expect(countOccurrences(html, 'data-example-layout="inset"')).toEqual(8);
+    expect(html.includes('data-example-mode="spacing-inset"')).toEqual(true);
+    expect(html.includes('data-example-mode="junction-inset"')).toEqual(true);
+    expect(html.includes('data-example-mode="variable-inset"')).toEqual(true);
+    expect(html.includes("--preview-cap-inset:8px")).toEqual(true);
+    expect(html.includes("--preview-junction-inset:14px")).toEqual(true);
+    expect(html.includes("--preview-column-rule:transparent")).toEqual(true);
     expect(html.includes("--preview-row-rule:transparent")).toEqual(true);
   });
 });

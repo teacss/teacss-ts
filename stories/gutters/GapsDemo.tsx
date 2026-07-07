@@ -30,6 +30,28 @@ const junctionBreakOverlayStyle: CSSProperties = {
   backgroundImage:
     "radial-gradient(circle at 48px 38px, var(--preview-junction-rule) 0 5px, transparent 5.5px), radial-gradient(circle at 102px 38px, var(--preview-junction-rule) 0 5px, transparent 5.5px), radial-gradient(circle at 48px 82px, var(--preview-junction-rule) 0 5px, transparent 5.5px), radial-gradient(circle at 102px 82px, var(--preview-junction-rule) 0 5px, transparent 5.5px)",
 };
+const boardPaddingPx = 8;
+const boardContentWidthPx = 150;
+const boardContentHeightPx = 120;
+const boardRuleThicknessPx = 12;
+const boardColumnRuleX = [42, 96] as const;
+const boardRowRuleY = [32, 76] as const;
+const insetOverlayStyle: CSSProperties = {
+  position: "absolute",
+  inset: `${boardPaddingPx}px`,
+  pointerEvents: "none",
+};
+const insetLineStyle: CSSProperties = {
+  position: "absolute",
+  borderRadius: "999px",
+};
+const insetJunctionStyle: CSSProperties = {
+  position: "absolute",
+  borderStyle: "solid",
+  borderWidth: "2px",
+  borderRadius: "3px",
+  backgroundColor: "color-mix(in oklab, Canvas 72%, transparent)",
+};
 
 type BoardCell = {
   key: string;
@@ -54,9 +76,9 @@ const breakTokens = {
 };
 
 const insetTokens = {
-  rule: ["rule-inset:2", "rule-inset:[2px_4px/6px_8px]", "rule-inset:$inset"] as const,
-  column: ["column-rule-inset:2", "column-rule-inset:[2px_4px/6px_8px]", "column-rule-inset:$inset"] as const,
-  row: ["row-rule-inset:2", "row-rule-inset:[2px_4px/6px_8px]", "row-rule-inset:$inset"] as const,
+  rule: ["rule-inset:2", "rule-inset:1x", "rule-inset:[2px_4px/6px_8px]", "rule-inset:$inset"] as const,
+  column: ["column-rule-inset:[2px_4px/6px_8px]", "column-rule-inset:$inset"] as const,
+  row: ["row-rule-inset:[2px_4px/6px_8px]", "row-rule-inset:$inset"] as const,
 };
 
 const visibilityItemsTokens = {
@@ -89,19 +111,28 @@ const currentRuleGuide = "color-mix(in oklab, currentColor 72%, transparent)";
 const normalBreakGuide = "rgba(15, 118, 110, 0.42)";
 const continuousBreakGuide = "rgba(15, 118, 110, 0.82)";
 
+type RuleAxis = "rule" | "column" | "row";
+
+type InsetPreview = {
+  axis: RuleAxis;
+  capInset: number;
+  color?: string;
+  junctionInset?: number;
+};
+
 type GapExampleSample = {
   token: string;
   columnColor?: string;
   columnColorAlt?: string;
+  insetPreview?: InsetPreview;
   junctionColor?: string;
-  layout?: "break";
+  layout?: "break" | "inset";
   rowColor?: string;
   rowColorAlt?: string;
   mode?: string;
 };
 
 type GapExampleGroup = CoreExampleGroup<GapExampleSample>;
-type RuleAxis = "rule" | "column" | "row";
 type PaletteSwatchRow = GeneratedGuidanceRow & {
   family: string;
   step: string;
@@ -333,7 +364,7 @@ function GutterCoreExamples({ groups }: { groups: readonly GapExampleGroup[] }) 
         <div className={demoSampleGridClassName}>
           {group.samples.map((sample) => (
             <LabeledSample key={sample.token} label={sample.token}>
-              <GapBoard token={sample.token} columnColor={sample.columnColor} columnColorAlt={sample.columnColorAlt} rowColor={sample.rowColor} rowColorAlt={sample.rowColorAlt} junctionColor={sample.junctionColor} layout={sample.layout} mode={sample.mode} />
+              <GapBoard token={sample.token} columnColor={sample.columnColor} columnColorAlt={sample.columnColorAlt} rowColor={sample.rowColor} rowColorAlt={sample.rowColorAlt} insetPreview={sample.insetPreview} junctionColor={sample.junctionColor} layout={sample.layout} mode={sample.mode} />
             </LabeledSample>
           ))}
         </div>
@@ -356,7 +387,7 @@ export function GapsSourceScanAnchors() {
     <span hidden>
       <span className="rule-break:normal rule-break:none rule-break:intersection column-rule-break:normal column-rule-break:none column-rule-break:intersection row-rule-break:normal row-rule-break:none row-rule-break:intersection" />
       <span className="rule column-rule row-rule rule:[2px_solid_red] column-rule:[2px_solid_red] column-rule:[thin_dashed_currentColor] row-rule:[thin_dashed_currentColor] row-rule:[repeat(2,_1px_solid_red,_3px_dotted_blue)]" />
-      <span className="rule-inset:2 rule-inset:[2px_4px/6px_8px] column-rule-inset:2 column-rule-inset:[2px_4px/6px_8px] row-rule-inset:2 row-rule-inset:[2px_4px/6px_8px]" />
+      <span className="rule-inset:2 rule-inset:1x rule-inset:[2px_4px/6px_8px] column-rule-inset:2 column-rule-inset:[2px_4px/6px_8px] row-rule-inset:2 row-rule-inset:[2px_4px/6px_8px]" />
       <span className="rule-visibility-items:normal rule-visibility-items:all rule-visibility-items:between column-rule-visibility-items:normal column-rule-visibility-items:all column-rule-visibility-items:between row-rule-visibility-items:normal row-rule-visibility-items:around row-rule-visibility-items:between" />
       <span className="rule-overlap:row-over-column rule-overlap:column-over-row" />
       <span className="rule-color:red-800 rule-color:[red,_blue] column-rule-color:red-800 column-rule-color:[red,_blue] row-rule-color:blue-800 row-rule-color:[repeat(2,_red,_blue)]" />
@@ -371,12 +402,44 @@ function breakOverlayStyle(mode: string | undefined) {
   if (mode === "intersection") return junctionBreakOverlayStyle;
 }
 
+function insetGuide(axis: RuleAxis, capInset: number, junctionInset = 0, color = activeRuleGuide): Omit<GapExampleSample, "mode" | "token"> {
+  return {
+    columnColor: inactiveRuleGuide,
+    columnColorAlt: inactiveRuleGuide,
+    insetPreview: { axis, capInset, color, junctionInset },
+    layout: "inset",
+    rowColor: inactiveRuleGuide,
+    rowColorAlt: inactiveRuleGuide,
+  };
+}
+
+function InsetRuleOverlay({ preview }: { preview: InsetPreview }) {
+  const color = preview.color ?? activeRuleGuide;
+  const showColumn = preview.axis !== "row";
+  const showRow = preview.axis !== "column";
+  const junctionInset = preview.junctionInset ?? 0;
+  const columnHeight = Math.max(0, boardContentHeightPx - preview.capInset * 2);
+  const rowWidth = Math.max(0, boardContentWidthPx - preview.capInset * 2);
+  const junctionOffset = boardRuleThicknessPx / 2 - junctionInset / 2;
+
+  return (
+    <span aria-hidden data-inset-overlay="" style={insetOverlayStyle}>
+      {showColumn ? boardColumnRuleX.map((left) => <span key={`column-${left}`} data-inset-line="column" style={{ ...insetLineStyle, left, top: preview.capInset, width: boardRuleThicknessPx, height: columnHeight, backgroundColor: color }} />) : null}
+      {showRow ? boardRowRuleY.map((top) => <span key={`row-${top}`} data-inset-line="row" style={{ ...insetLineStyle, left: preview.capInset, top, width: rowWidth, height: boardRuleThicknessPx, backgroundColor: color }} />) : null}
+      {junctionInset > 0 && showColumn && showRow
+        ? boardColumnRuleX.flatMap((left) => boardRowRuleY.map((top) => <span key={`junction-${left}-${top}`} data-inset-junction="" style={{ ...insetJunctionStyle, left: left + junctionOffset, top: top + junctionOffset, width: junctionInset, height: junctionInset, borderColor: color }} />))
+        : null}
+    </span>
+  );
+}
+
 function GapBoard({
   token,
   columnColor = "#0f766e66",
   columnColorAlt,
   rowColor = "#0f766e66",
   rowColorAlt,
+  insetPreview,
   junctionColor = "transparent",
   layout,
   mode,
@@ -387,8 +450,9 @@ function GapBoard({
   columnColorAlt?: string;
   rowColor?: string;
   rowColorAlt?: string;
+  insetPreview?: InsetPreview;
   junctionColor?: string;
-  layout?: "break";
+  layout?: "break" | "inset";
   mode?: string;
   children?: ReactNode;
 }) {
@@ -400,6 +464,12 @@ function GapBoard({
     "--preview-row-rule": rowColor,
     "--preview-row-rule-alt": rowColorAlt ?? rowColor,
     "--preview-junction-rule": junctionColor,
+    ...(insetPreview
+      ? {
+          "--preview-cap-inset": `${insetPreview.capInset}px`,
+          "--preview-junction-inset": `${insetPreview.junctionInset ?? 0}px`,
+        }
+      : {}),
     "--rule": "2px solid currentColor",
     "--inset": "8px",
     "--visibility": "between",
@@ -419,6 +489,7 @@ function GapBoard({
         </span>
       ))}
       {overlayStyle ? <span aria-hidden style={overlayStyle} /> : null}
+      {layout === "inset" && insetPreview ? <InsetRuleOverlay preview={insetPreview} /> : null}
     </div>
   );
 }
@@ -534,16 +605,48 @@ function RuleDemoBase() {
 }
 
 function InsetDemo() {
-  const labels = { rule: "rule-inset", column: "column-rule-inset", row: "row-rule-inset" };
+  const groups: GapExampleGroup[] = [
+    {
+      title: "Spacing scale",
+      note: "Numeric and theme spacing tokens shorten both cap ends of the gap decoration.",
+      samples: [
+        { token: insetTokens.rule[0], ...insetGuide("rule", 8), mode: "spacing-inset" },
+        { token: insetTokens.rule[1], ...insetGuide("rule", 14), mode: "spacing-inset" },
+      ],
+    },
+    {
+      title: "Cap and junction lists",
+      note: "Bracket values keep cap and junction inset lists explicit when the draft grammar needs multiple parts.",
+      samples: [{ token: insetTokens.rule[2], ...insetGuide("rule", 8, 14), mode: "junction-inset" }],
+    },
+    {
+      title: "Axis-specific insets",
+      note: "column-rule-inset and row-rule-inset scope the same inset list to one decorated axis.",
+      samples: [
+        { token: insetTokens.column[0], ...insetGuide("column", 8, 14), mode: "junction-inset" },
+        { token: insetTokens.row[0], ...insetGuide("row", 8, 14), mode: "junction-inset" },
+      ],
+    },
+    {
+      title: "Variable-backed insets",
+      note: "Value-side variables can hold inset lengths for both axes or a single axis.",
+      samples: [
+        { token: insetTokens.rule[3], ...insetGuide("rule", 12, 10, variableRuleGuide), mode: "variable-inset" },
+        { token: insetTokens.column[1], ...insetGuide("column", 12, 10, variableRuleGuide), mode: "variable-inset" },
+        { token: insetTokens.row[1], ...insetGuide("row", 12, 10, variableRuleGuide), mode: "variable-inset" },
+      ],
+    },
+  ];
+
   return (
     <DemoCanvasWithReference
       title="rule-inset"
       intro="Sets cap and optional junction insets for gap decorations across both axes or one axis."
-      examplesNote="Core inset forms: spacing scale, bracketed cap/junction list, and variable-backed value."
+      examplesNote="Core inset forms: spacing scale, cap/junction lists, axis-specific insets, and variable-backed values."
       reference={<GutterTokenReference property="rule-inset" cssKeywordValues={["overlap-join"]} themeTokenValues={["1x"]} />}
       referenceNote="Theme tokens, CSS keywords, supported forms, and global keywords for rule-inset, column-rule-inset, and row-rule-inset."
     >
-      <GutterCoreExamples groups={ruleFamilyGroups(insetTokens, labels, "Use numeric spacing for simple offsets; bracket syntax keeps multi-part draft grammar explicit.")} />
+      <GutterCoreExamples groups={groups} />
     </DemoCanvasWithReference>
   );
 }
