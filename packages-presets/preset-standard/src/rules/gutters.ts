@@ -1,15 +1,9 @@
-import { type CSSEntries, LAYER_PRIMITIVES, type Rule, type RuleContext } from "@teacss/core";
+import { LAYER_PRIMITIVES, type Rule, type RuleContext } from "@teacss/core";
 import * as constants from "../constants";
 import { colorHandler, h, makeStaticRules, resolveThemeVariable } from "../helpers";
 import type { Theme } from "../types";
 
 const DEFAULT_GAP_RULE = "1px solid var(--color-border, #D9D9D9)";
-const GAP_RULE_SHORTHAND_META = { layer: LAYER_PRIMITIVES };
-const gapProperties = {
-  gap: "gap",
-  "gap-x": "column-gap",
-  "gap-y": "row-gap",
-} as const;
 
 function spacingScale(theme: Theme, size: string): string | number | undefined {
   return resolveThemeVariable(theme, "spacing", size) ?? h.bracket.cssvar.spacing.global.rem(size);
@@ -21,9 +15,9 @@ function spacingScale(theme: Theme, size: string): string | number | undefined {
  * Inset endpoint controls stay out of presetStandard until the draft settles.
  */
 export const gutters: Rule<Theme>[] = [
-  ["rule", { rule: DEFAULT_GAP_RULE }, GAP_RULE_SHORTHAND_META],
-  ["rule-x", { "column-rule": DEFAULT_GAP_RULE }, GAP_RULE_SHORTHAND_META],
-  ["rule-y", { "row-rule": DEFAULT_GAP_RULE }, GAP_RULE_SHORTHAND_META],
+  ["rule", { rule: DEFAULT_GAP_RULE }, { layer: LAYER_PRIMITIVES }],
+  ["rule-x", { "column-rule": DEFAULT_GAP_RULE }, { layer: LAYER_PRIMITIVES }],
+  ["rule-y", { "row-rule": DEFAULT_GAP_RULE }, { layer: LAYER_PRIMITIVES }],
 
   ...makeStaticRules("rule-break", constants.gapRuleBreakValues),
   ...makeStaticRules("rule-x-break", constants.gapRuleBreakValues, { property: "column-rule-break" }),
@@ -42,15 +36,12 @@ export const gutters: Rule<Theme>[] = [
   ...makeStaticRules("rule-x-width", constants.gapRuleWidthValues, { property: "column-rule-width" }),
   ...makeStaticRules("rule-y-width", constants.gapRuleWidthValues, { property: "row-rule-width" }),
 
-  [
-    /^(gap|gap-x|gap-y):(.+)$/,
-    (([, prefix, size]: string[], { theme }: RuleContext<Theme>): CSSEntries | undefined => {
-      const v = size === "normal" ? "normal" : spacingScale(theme, size);
-      if (v == null) return;
-      return [[gapProperties[prefix as keyof typeof gapProperties], v]];
-    }) as never,
-    { autocomplete: ["gap:$spacing", "gap:<num>", "gap:normal", "(gap-x|gap-y):<num>"] },
-  ],
+  ...makeStaticRules("gap", ["normal"]),
+  ...makeStaticRules("gap-x", ["normal"], { property: "column-gap" }),
+  ...makeStaticRules("gap-y", ["normal"], { property: "row-gap" }),
+  [/^gap:(.+)$/, (([, v]: string[], { theme }: RuleContext<Theme>) => ({ gap: spacingScale(theme, v) })) as never, { autocomplete: ["gap:$spacing", "gap:<num>"] }],
+  [/^gap-x:(.+)$/, (([, v]: string[], { theme }: RuleContext<Theme>) => ({ "column-gap": spacingScale(theme, v) })) as never, { autocomplete: "gap-x:<num>" }],
+  [/^gap-y:(.+)$/, (([, v]: string[], { theme }: RuleContext<Theme>) => ({ "row-gap": spacingScale(theme, v) })) as never, { autocomplete: "gap-y:<num>" }],
 
   [/^rule:(.+)$/, ([, v]) => ({ rule: h.bracket.cssvar.global(v) }), { autocomplete: "rule:[]" }],
   [/^rule-x:(.+)$/, ([, v]) => ({ "column-rule": h.bracket.cssvar.global(v) }), { autocomplete: "rule-x:[]" }],
