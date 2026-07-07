@@ -361,6 +361,18 @@ Group order:
 | `position-vis:initial` | `position-visibility:initial;` |
 | … | Storybook 展示剩余 4 条生成示例 |
 
+### position-try
+
+| 名称 | 结果 |
+|---|---|
+| `position-try:none` | `position-try:none;` |
+| `position-try:flip-block` | `position-try:flip-block;` |
+| `position-try:flip-inline` | `position-try:flip-inline;` |
+| `position-try:top` | `position-try:top;` |
+| `position-try:--fallback` | `position-try:--fallback;` |
+| `position-try:[most-height_flip-block]` | `position-try:most-height flip-block;` |
+| … | Storybook 展示剩余 12 条生成示例 |
+
 ### position-try-fallbacks
 
 | 名称 | 结果 |

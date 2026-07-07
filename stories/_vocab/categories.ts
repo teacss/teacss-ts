@@ -104,6 +104,7 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "position-anchor", prefixes: ["position-anchor"], values: ["auto", "--anchor", "--tooltip"] },
     { property: "position-area", prefixes: ["position-area"], values: ["top", "bottom", "left", "right", "center", "start", "end", "span-all", "block-start", "inline-end", "none", "[top_left]", "[bottom_right]"] },
     { property: "position-visibility", prefixes: ["position-vis"], values: [...c.positionVisibilityValues, "[anchors-valid_no-overflow]"] },
+    { property: "position-try", prefixes: ["position-try"], values: ["none", "flip-block", "flip-inline", "top", "--fallback", "[most-height_flip-block]", "[most-width_flip-inline,_--fallback]", "$try", ...c.positionTryOrderValues] },
     { property: "position-try-fallbacks", prefixes: ["position-try-fallbacks"], values: ["none", "flip-block", "flip-inline", "flip-start", "top", "inline-end", "--fallback", "[flip-inline_flip-block,_--fallback]"] },
     { property: "position-try-order", prefixes: ["position-try-order"], values: c.positionTryOrderValues },
   ],

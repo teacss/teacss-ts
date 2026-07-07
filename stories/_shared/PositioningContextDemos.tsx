@@ -2050,6 +2050,115 @@ export function PositionTryFallbacksDemo() {
   );
 }
 
+const positionTryGlobalTokens = ["position-try:inherit", "position-try:initial", "position-try:revert", "position-try:revert-layer", "position-try:unset"] as const;
+
+function PositionTryGlobalKeywordsSample() {
+  return (
+    <div style={anchorSample}>
+      <AnchorTokenRow tokens={positionTryGlobalTokens} />
+      <div style={{ ...anchorScopeSurface, minHeight: 108, display: "flex", flexWrap: "wrap", gap: 8, alignContent: "center", alignItems: "center" }}>
+        <span className="position-try:inherit" style={anchorScopeTarget}>
+          inherit
+        </span>
+        <span className="position-try:initial" style={anchorScopeTarget}>
+          initial
+        </span>
+        <span className="position-try:revert" style={anchorScopeTarget}>
+          revert
+        </span>
+        <span className="position-try:revert-layer" style={anchorScopeTarget}>
+          revert-layer
+        </span>
+        <span className="position-try:unset" style={anchorScopeTarget}>
+          unset
+        </span>
+      </div>
+    </div>
+  );
+}
+
+const positionTryExtraReferenceRows = [
+  standardGeneratedReferenceRow("position-try:[most-height_flip-block]", "position-try:most-height flip-block;", "Sets the try order and fallback list together in the shorthand."),
+  standardGeneratedReferenceRow("position-try:--fallback", "position-try:--fallback;", "References a named @position-try option."),
+  standardGeneratedReferenceRow("position-try:$try", "position-try:var(--try);", "Reads the complete position-try shorthand value from a CSS variable."),
+  standardGeneratedReferenceRow("position-try:inherit", "position-try:inherit;", "Inherits both position-try subproperties."),
+  standardGeneratedReferenceRow("position-try:initial", "position-try:initial;", "Resets both position-try subproperties to their initial values."),
+  standardGeneratedReferenceRow("position-try:revert", "position-try:revert;", "Reverts both position-try subproperties through the cascade."),
+  standardGeneratedReferenceRow("position-try:revert-layer", "position-try:revert-layer;", "Reverts both position-try subproperties through the current cascade layer."),
+  standardGeneratedReferenceRow("position-try:unset", "position-try:unset;", "Unsets both position-try subproperties through inheritance rules."),
+];
+
+const positionTryExampleGroups: readonly StandardGeneratedExampleGroup[] = [
+  {
+    title: "Fallback shorthand",
+    note: "position-try:* sets the fallback list and leaves position-try-order at its initial normal order when no order value is supplied.",
+    samples: [
+      {
+        key: "position-try-fallbacks",
+        node: (
+          <div style={anchorSamples}>
+            <PositionTryFallbackSample className="position-try:none" scene={<PositionTryFallbackScene className="position-try:none" result="preferred overflows" detail="no fallback" steps={["preferred"]} placement="clipped" />} />
+            <PositionTryFallbackSample className="position-try:flip-block" scene={<PositionTryFallbackScene className="position-try:flip-block" result="flipped block" detail="below anchor" steps={["preferred", "flip-block"]} placement="block" />} />
+            <PositionTryFallbackSample className="position-try:top" scene={<PositionTryFallbackScene className="position-try:top" result="top area" detail="above anchor" steps={["preferred", "top"]} placement="top" />} />
+          </div>
+        ),
+      },
+    ],
+  },
+  {
+    title: "Order and fallback together",
+    note: "Bracket syntax keeps the order keyword and fallback list together when the shorthand needs both pieces.",
+    samples: [
+      {
+        key: "position-try-order-fallbacks",
+        node: (
+          <div style={anchorSamples}>
+            <PositionTryFallbackSample className="position-try:[most-height_flip-block]" scene={<PositionTryFallbackScene className="position-try:[most-height_flip-block]" result="most height" detail="flip block" steps={["most-height", "flip-block"]} placement="block" />} />
+            <PositionTryFallbackSample
+              className="position-try:[most-width_flip-inline,_--fallback]"
+              scene={<PositionTryFallbackScene className="position-try:[most-width_flip-inline,_--fallback]" result="wide then named" detail="fallback list" steps={["most-width", "flip-inline", "--fallback"]} placement="ordered" />}
+            />
+          </div>
+        ),
+      },
+    ],
+  },
+  {
+    title: "Named and variable values",
+    note: "Dashed identifiers reference named @position-try rules; CSS variables can hold a complete shorthand value.",
+    samples: [
+      {
+        key: "position-try-authored",
+        node: (
+          <div style={anchorSamples}>
+            <PositionTryFallbackSample className="position-try:--fallback" scene={<PositionTryFallbackScene className="position-try:--fallback" result="named try option" detail="--fallback" steps={["preferred", "--fallback"]} placement="named" />} />
+            <PositionTryFallbackSample className="position-try:$try" surfaceStyle={{ "--try": "flip-block" } as CSSProperties} scene={<PositionTryFallbackScene className="position-try:$try" result="variable shorthand" detail="var(--try)" steps={["preferred", "var(--try)"]} placement="block" />} />
+          </div>
+        ),
+      },
+    ],
+  },
+  {
+    title: "Global keywords",
+    note: "Global cascade keywords are available when the shorthand should inherit, reset, or roll back through the cascade.",
+    samples: [{ key: "position-try-globals", node: <PositionTryGlobalKeywordsSample /> }],
+  },
+];
+
+export function PositionTryDemo() {
+  return (
+    <PositioningCanvas
+      title="position-try"
+      intro="Sets anchor-position fallback order and fallback candidates with one shorthand."
+      property="position-try"
+      label="position-try:"
+      note="The shorthand is useful when the try order and fallback list belong together as one anchor-positioning decision."
+      exampleGroups={positionTryExampleGroups}
+      extraReferenceRows={positionTryExtraReferenceRows}
+    />
+  );
+}
+
 function PositionTryOrderCandidate({ active, className, title, detail, style }: { active: boolean; className: string; title: string; detail: string; style: Record<string, string | number> }) {
   return (
     <div

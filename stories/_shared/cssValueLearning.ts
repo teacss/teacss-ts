@@ -592,6 +592,7 @@ function semanticExplanationFor(decl: CssLearningDeclaration): string | null {
   if (decl.property === "anchor-name") return `Names an anchor positioning target as ${decl.value}.`;
   if (decl.property === "anchor-scope") return `Limits anchor-name visibility with ${decl.value}.`;
   if (decl.property === "position-anchor") return `Positions against the ${decl.value} anchor target.`;
+  if (decl.property === "position-try") return `Sets anchor-position fallback order and candidates with ${decl.value}.`;
   if (decl.property === "position-try-fallbacks") return `Lists anchor-position fallbacks as ${decl.value}.`;
   if (decl.property === "position-try-order") return `Ranks anchor-position fallbacks using ${decl.value}.`;
   if (decl.property === "position-visibility") return `Controls anchor-position visibility with ${decl.value}.`;

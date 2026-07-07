@@ -237,6 +237,7 @@ function overlapProbe(prefix: string): string {
     "animation-range-start": "animation-range-start:normal",
     "animation-range-end": "animation-range-end:normal",
     "anchor-scope": "anchor-scope:none",
+    "position-try": "position-try:flip-block",
     "position-try-fallbacks": "position-try-fallbacks:none",
     "position-try-order": "position-try-order:normal",
     "position-vis": "position-vis:always",

@@ -326,10 +326,12 @@ export const w3cPropertyCoverageGroups = [
       {
         "property": "position-try",
         "url": "https://www.w3.org/TR/css-anchor-position-1/#propdef-position-try",
-        "teacss": "unsupported",
+        "teacss": "supported",
         "w3cStatus": "WD",
-        "syntax": [],
-        "note": "Not provided because `position-try` is a shorthand in `css-anchor-position-1` whose expansion would hide multiple independent choices behind one class. TeaCSS favors atomic declarations that keep cascade order and generated CSS predictable, especially for model-authored code. Use `position-try-fallbacks:` and `position-try-order:` when the individual pieces are needed."
+        "syntax": [
+          "position-try:"
+        ],
+        "note": "Supported because `position-try` is the CSS Anchor Positioning shorthand for `position-try-order` and `position-try-fallbacks`, and TeaCSS keeps the W3C property spelling as `position-try:`. Use it when the order and fallback list are one placement decision; keep `position-try-fallbacks:` and `position-try-order:` when those independent longhands need separate cascade control. The indexed W3C status is WD; TeaCSS includes it because the emitted shorthand remains predictable and Storybook documents the supported forms directly."
       },
       {
         "property": "position-try-fallbacks",

@@ -4140,6 +4140,80 @@
         "css": "position-visibility:anchors-valid no-overflow;"
       }
     ],
+    "position-try": [
+      {
+        "class": "position-try:none",
+        "css": "position-try:none;"
+      },
+      {
+        "class": "position-try:flip-block",
+        "css": "position-try:flip-block;"
+      },
+      {
+        "class": "position-try:flip-inline",
+        "css": "position-try:flip-inline;"
+      },
+      {
+        "class": "position-try:top",
+        "css": "position-try:top;"
+      },
+      {
+        "class": "position-try:--fallback",
+        "css": "position-try:--fallback;"
+      },
+      {
+        "class": "position-try:[most-height_flip-block]",
+        "css": "position-try:most-height flip-block;"
+      },
+      {
+        "class": "position-try:[most-width_flip-inline,_--fallback]",
+        "css": "position-try:most-width flip-inline, --fallback;"
+      },
+      {
+        "class": "position-try:$try",
+        "css": "position-try:var(--try);"
+      },
+      {
+        "class": "position-try:normal",
+        "css": "position-try:normal;"
+      },
+      {
+        "class": "position-try:most-width",
+        "css": "position-try:most-width;"
+      },
+      {
+        "class": "position-try:most-height",
+        "css": "position-try:most-height;"
+      },
+      {
+        "class": "position-try:most-block-size",
+        "css": "position-try:most-block-size;"
+      },
+      {
+        "class": "position-try:most-inline-size",
+        "css": "position-try:most-inline-size;"
+      },
+      {
+        "class": "position-try:inherit",
+        "css": "position-try:inherit;"
+      },
+      {
+        "class": "position-try:initial",
+        "css": "position-try:initial;"
+      },
+      {
+        "class": "position-try:revert",
+        "css": "position-try:revert;"
+      },
+      {
+        "class": "position-try:revert-layer",
+        "css": "position-try:revert-layer;"
+      },
+      {
+        "class": "position-try:unset",
+        "css": "position-try:unset;"
+      }
+    ],
     "position-try-fallbacks": [
       {
         "class": "position-try-fallbacks:none",

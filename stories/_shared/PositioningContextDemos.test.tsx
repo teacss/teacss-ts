@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { AnchorNameDemo, AnchorScopeDemo, OverlayDemo, PositionAnchorDemo, PositionAreaDemo, PositionTryFallbacksDemo, PositionTryOrderDemo, PositionVisibilityDemo, VisibilityDemo, ZIndexDemo } from "./PositioningContextDemos";
+import { AnchorNameDemo, AnchorScopeDemo, OverlayDemo, PositionAnchorDemo, PositionAreaDemo, PositionTryDemo, PositionTryFallbacksDemo, PositionTryOrderDemo, PositionVisibilityDemo, VisibilityDemo, ZIndexDemo } from "./PositioningContextDemos";
 
 describe("ZIndexDemo", () => {
   it("organizes examples across z-index authoring forms", () => {
@@ -233,6 +233,29 @@ describe("PositionTryFallbacksDemo", () => {
     expect(html.includes("position-try-fallbacks:revert")).toEqual(true);
     expect(html.includes("position-try-fallbacks:revert-layer")).toEqual(true);
     expect(html.includes("position-try-fallbacks:unset")).toEqual(true);
+  });
+});
+
+describe("PositionTryDemo", () => {
+  it("organizes examples across position-try shorthand forms", () => {
+    const html = renderToStaticMarkup(<PositionTryDemo />);
+
+    expect(html.includes("Fallback shorthand")).toEqual(true);
+    expect(html.includes("Order and fallback together")).toEqual(true);
+    expect(html.includes("Named and variable values")).toEqual(true);
+    expect(html.includes("Global keywords")).toEqual(true);
+    expect(html.includes("position-try:none")).toEqual(true);
+    expect(html.includes("position-try:flip-block")).toEqual(true);
+    expect(html.includes("position-try:top")).toEqual(true);
+    expect(html.includes("position-try:[most-height_flip-block]")).toEqual(true);
+    expect(html.includes("position-try:[most-width_flip-inline,_--fallback]")).toEqual(true);
+    expect(html.includes("position-try:--fallback")).toEqual(true);
+    expect(html.includes("position-try:$try")).toEqual(true);
+    expect(html.includes("position-try:inherit")).toEqual(true);
+    expect(html.includes("position-try:initial")).toEqual(true);
+    expect(html.includes("position-try:revert")).toEqual(true);
+    expect(html.includes("position-try:revert-layer")).toEqual(true);
+    expect(html.includes("position-try:unset")).toEqual(true);
   });
 });
 

@@ -143,6 +143,7 @@ const whiteSpaceAtoms = ["white-space-collapse", "text-wrap-mode", "white-space-
 const screenReaderAtoms = unique(["position", "width", "height", ...spacingAtoms("padding"), ...spacingAtoms("margin"), ...overflowAtoms, "clip", ...whiteSpaceAtoms, ...sideAtoms("border-width", directionConflictMap[""])]);
 const transitionAtoms = ["transition-property", "transition-timing-function", "transition-duration"];
 const animationAtoms = ["animation-name", "animation-duration", "animation-timing-function", "animation-delay", "animation-iteration-count", "animation-direction", "animation-fill-mode", "animation-play-state"];
+const positionTryAtoms = ["position-try-order", "position-try-fallbacks"];
 const textSpacingAtoms = ["text-spacing-trim", "text-autospace"];
 const textDecorationSkipAtoms = ["text-decoration-skip-self", "text-decoration-skip-box", "text-decoration-skip-spaces", "text-decoration-skip-inset", "text-decoration-skip-ink"];
 const verticalAlignAtoms = ["baseline-source", "alignment-baseline", "baseline-shift"];
@@ -472,6 +473,7 @@ const overlaps: Overlaps = {
   "animation-range-end": ["animation-range-end"],
 
   "anchor-scope": ["anchor-scope"],
+  "position-try": positionTryAtoms,
   "position-try-fallbacks": ["position-try-fallbacks"],
   "position-try-order": ["position-try-order"],
   "position-vis": ["position-visibility"],

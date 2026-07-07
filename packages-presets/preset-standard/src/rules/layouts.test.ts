@@ -210,6 +210,24 @@ describe("position-try-fallbacks", () => {
   assertRule("position-try-fallbacks:foo", "");
 });
 
+describe("position-try", () => {
+  assertRule("position-try:none", ".position-try\\:none{position-try:none;}");
+  assertRule("position-try:flip-block", ".position-try\\:flip-block{position-try:flip-block;}");
+  assertRule("position-try:top", ".position-try\\:top{position-try:top;}");
+  assertRule("position-try:most-height", ".position-try\\:most-height{position-try:most-height;}");
+  assertRule("position-try:--menu", ".position-try\\:--menu{position-try:--menu;}");
+  assertRule("position-try:[most-width_flip-inline,_--shift]", ".position-try\\:\\[most-width_flip-inline\\,_--shift\\]{position-try:most-width flip-inline, --shift;}");
+  assertRule("position-try:$try", ".position-try\\:\\$try{position-try:var(--try);}");
+  assertRule("position-try:inherit", ".position-try\\:inherit{position-try:inherit;}");
+  assertRule("position-try:foo", "");
+
+  assertMerge(["position-try:flip-block", "position-try:flip-inline"], "position-try:flip-inline");
+  assertMerge(["position-try:flip-block", "position-try-fallbacks:none"], "position-try:flip-block position-try-fallbacks:none");
+  assertMerge(["position-try-fallbacks:none", "position-try:flip-block"], "position-try:flip-block");
+  assertMerge(["position-try-order:most-height", "position-try:flip-block"], "position-try:flip-block");
+  assertMerge(["position-try:flip-block!", "position-try-order:most-height"], "position-try:flip-block!");
+});
+
 describe("position-try-order", () => {
   assertRule("position-try-order:normal", ".position-try-order\\:normal{position-try-order:normal;}");
   assertRule("position-try-order:most-inline-size", ".position-try-order\\:most-inline-size{position-try-order:most-inline-size;}");
