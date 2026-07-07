@@ -14,42 +14,30 @@ function bracketDashedIdentList(value: string): string | undefined {
   return body.replace(/(^|[^\\])_/g, "$1 ").replace(/\\_/g, "_");
 }
 
-/**
- * Display + positioned-layout utilities (merged group):
- *   - display: `display`, `box-sizing`, `box-decoration-break`, `visibility`.
- *   - positioned layout: `position` (+ bare `static`/`relative`/…), `z-index`,
- *     `float`, `clear`, and CSS anchor positioning (`anchor-name`,
- *     `position-anchor`, `position-area`). Positioned inset offset tokens live
- *     in the spacing family.
- */
-
 export const layouts: Rule<Theme>[] = [
-  // ── display (CSS Display module): display, box-sizing, visibility ──
-  ...makeStaticRules("box-sizing", constants.boxSizingValues, { valueMap: { border: "border-box", content: "content-box" } }),
-  // bare `border-box` / `content-box` also set box-sizing directly.
+  ["static", { position: "static" }],
+  ["fixed", { position: "fixed" }],
+  ["absolute", { position: "absolute" }],
+  ["relative", { position: "relative" }],
+  ["sticky", { position: "sticky" }],
   ["border-box", { "box-sizing": "border-box" }],
   ["content-box", { "box-sizing": "content-box" }],
-  // `false` adds the bare single-value mode: `flex` / `block` / `grid` / `hidden`(→none) / … set display directly.
-  // `none` is excluded from the bare form — its prefix-less class is `hidden`.
+
+  ...makeStaticRules("box-sizing", constants.boxSizingValues, { valueMap: { border: "border-box", content: "content-box" } }),
   ...makeStaticRules(["display", false], constants.displayValues, { valueMap: { hidden: "none" }, bareExclude: ["none"] }),
   ...makeStaticRules("vis", constants.visibilityValues, { property: "visibility" }),
-
-  // ── positioned layout ───────────────────────────────────────────────────────
   ...makeStaticRules("float", constants.floatValues, { valueMap: { start: "inline-start", end: "inline-end" } }),
   ...makeStaticRules("clear", constants.clearValues, { valueMap: { start: "inline-start", end: "inline-end" } }),
   ...makeStaticRules("position", constants.positionValues),
   ...makeStaticRules("z-index", constants.zIndexValues),
-
   ...makeStaticRules("overlay", constants.overlayValues),
   ...makeStaticRules("anchor-scope", constants.anchorScopeValues),
   ...makeStaticRules("position-area", constants.positionAreaValues),
   ...makeStaticRules("position-try-fallbacks", constants.positionTryFallbackValues),
   ...makeStaticRules("position-try-order", constants.positionTryOrderValues),
   ...makeStaticRules("position-vis", constants.positionVisibilityValues, { property: "position-visibility" }),
-  // bare `static` / `fixed` / `absolute` / `relative` / `sticky` also set position directly.
-  ...(["static", "fixed", "absolute", "relative", "sticky"] as const).map((v): Rule<Theme> => [v, { position: v }]),
-  [/^display:(.+)$/, ([, v]) => ({ display: h.bracket.cssvar.global(v) }), { autocomplete: ["display:[]"] }],
 
+  [/^display:(.+)$/, ([, v]) => ({ display: h.bracket.cssvar.global(v) }), { autocomplete: ["display:[]"] }],
   [/^z-index:(.+)$/, ([, v]) => ({ "z-index": h.bracket.cssvar.global.number(v) }), { autocomplete: ["z-index:<num>"] }],
   [/^overlay:(.+)$/, ([, v]) => ({ overlay: h.bracket.cssvar.global(v) }), { autocomplete: ["overlay:auto", "overlay:none"] }],
   [/^anchor-name:(.+)$/, ([, v]) => ({ "anchor-name": h.bracket.cssvar.none.global(v) ?? v }), { autocomplete: ["anchor-name:none", "anchor-name:[]"] }],
