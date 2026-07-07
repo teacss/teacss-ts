@@ -99,10 +99,10 @@ const cornerSideKeys: Record<string, string> = {
   right: "r",
   bottom: "b",
   left: "l",
-  "block-start": "bs",
-  "block-end": "be",
-  "inline-start": "is",
-  "inline-end": "ie",
+  "block-start": "u",
+  "block-end": "d",
+  "inline-start": "s",
+  "inline-end": "e",
 };
 
 const cornerNameKeys: Record<string, string> = {

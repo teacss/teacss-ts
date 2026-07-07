@@ -1,7 +1,7 @@
 import { describe, expect, it } from "bun:test";
 import { createGenerator } from "@teacss/core";
 import { conflicts } from "./conflicts";
-import { directionMap } from "./helpers/mappings";
+import { cornerMap, directionMap, radiusCornersForConflict } from "./helpers/mappings";
 import { presetStandard } from "./index";
 import { cn } from "./merge";
 
@@ -336,6 +336,19 @@ describe("standard conflict table", () => {
     expect(looseDirectionMap["x-end"]).toBeUndefined();
     expect(looseDirectionMap["y-start"]).toBeUndefined();
     expect(looseDirectionMap["y-end"]).toBeUndefined();
+    const looseCornerMap = cornerMap as Record<string, unknown>;
+    expect(looseCornerMap.bs).toBeUndefined();
+    expect(looseCornerMap.be).toBeUndefined();
+    expect(looseCornerMap.is).toBeUndefined();
+    expect(looseCornerMap.ie).toBeUndefined();
+    expect(radiusCornersForConflict("u")).toEqual(["start-start", "start-end"]);
+    expect(radiusCornersForConflict("d")).toEqual(["end-start", "end-end"]);
+    expect(radiusCornersForConflict("s")).toEqual(["start-start", "end-start"]);
+    expect(radiusCornersForConflict("e")).toEqual(["start-end", "end-end"]);
+    expect(radiusCornersForConflict("bs")).toEqual(["top-left", "top-right", "bottom-right", "bottom-left", "start-start", "start-end", "end-start", "end-end"]);
+    expect(radiusCornersForConflict("be")).toEqual(["top-left", "top-right", "bottom-right", "bottom-left", "start-start", "start-end", "end-start", "end-end"]);
+    expect(radiusCornersForConflict("is")).toEqual(["top-left", "top-right", "bottom-right", "bottom-left", "start-start", "start-end", "end-start", "end-end"]);
+    expect(radiusCornersForConflict("ie")).toEqual(["top-left", "top-right", "bottom-right", "bottom-left", "start-start", "start-end", "end-start", "end-end"]);
     expect(looseDirectionMap.inline).toBeUndefined();
     expect(looseDirectionMap.block).toBeUndefined();
     expect(conflicts.keywords.flex).toBe("display");
