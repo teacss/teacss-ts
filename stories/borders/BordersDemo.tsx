@@ -370,13 +370,36 @@ const cornerExampleBaseClassName = "border-width:4 border-style:solid border-col
 const cornerExampleSampleStyle = { ...box, minWidth: 140, textAlign: "center" } as const;
 const cornerExamplesNote = "Each example focuses on one corner authoring form: all corners, physical side shorthands, logical side shorthands, physical corners, logical corners, and supported value forms.";
 const cornerSourceHint =
-  "corner:none corner:2x corner:[14px_bevel] corner:[14px_scoop] corner:[14px_notch] corner-t:[10px_26px_scoop_notch] corner-r:[14px_bevel] corner-b:[14px_scoop] corner-l:[14px_notch] corner-s:[14px_bevel] corner-e:[14px_scoop] corner-u:[14px_notch] corner-d:2x corner-tl:[18px_superellipse(2)] corner-tr:[14px_scoop] corner-br:[14px_notch] corner-bl:[14px_bevel] corner-ss:[14px_bevel] corner-se:[18px_superellipse(2)] corner-es:[14px_scoop] corner-ee:[14px_notch] corner:$corner";
+  "corner:none corner:2x corner:[14px_bevel] corner:[14px_scoop] corner:[14px_notch] corner-t:[10px_26px_scoop_notch] corner-r:[14px_bevel] corner-b:[14px_scoop] corner-l:[14px_notch] corner-s:[14px_bevel] corner-e:[14px_scoop] corner-u:[14px_notch] corner-d:2x corner-tl:[18px_superellipse(2)] corner-tr:[14px_scoop] corner-br:[14px_notch] corner-bl:[14px_bevel] corner-ss:[14px_bevel] corner-se:[18px_superellipse(2)] corner-es:[14px_scoop] corner-ee:[14px_notch] corner:$corner radius:[14px] radius-t:[10px_26px] radius-r:[14px] radius-b:[14px] radius-l:[14px] radius-s:[14px] radius-e:[14px] radius-u:[14px] radius-d:2x radius-tl:[18px] radius-tr:[14px] radius-br:[14px] radius-bl:[14px] radius-ss:[14px] radius-se:[18px] radius-es:[14px] radius-ee:[14px]";
+const cornerShapeValueTokens = new Set(["round", "scoop", "bevel", "notch", "square", "squircle"]);
 
-function cornerSample(className: string, children?: ReactNode, style?: CSSProperties): BorderSample {
+function cornerRadiusFallbackValue(value: string) {
+  if (value === "none" || value.startsWith("$") || !value.startsWith("[")) return value;
+
+  const radiusParts: string[] = [];
+  for (const part of value.slice(1, -1).split("_")) {
+    if (cornerShapeValueTokens.has(part) || part.startsWith("superellipse(")) break;
+    radiusParts.push(part);
+  }
+
+  return radiusParts.length ? `[${radiusParts.join("_")}]` : "";
+}
+
+function cornerRadiusFallbackClassName(className: string) {
+  const colonIndex = className.indexOf(":");
+  if (colonIndex === -1) return "";
+
+  const prefix = className.slice(0, colonIndex);
+  const radiusPrefix = prefix === "corner" ? "radius" : prefix.replace(/^corner-/, "radius-");
+  const radiusValue = cornerRadiusFallbackValue(className.slice(colonIndex + 1));
+  return radiusValue ? `${radiusPrefix}:${radiusValue}` : "";
+}
+
+function cornerSample(className: string, children?: ReactNode, style?: CSSProperties, fallbackClassName = cornerRadiusFallbackClassName(className)): BorderSample {
   return {
     children: children ?? tokenValueFromClassName(className),
     className,
-    sampleClassName: `${cornerExampleBaseClassName} ${className}`,
+    sampleClassName: [cornerExampleBaseClassName, fallbackClassName, className].filter(Boolean).join(" "),
     style,
   };
 }
@@ -414,7 +437,7 @@ const cornerExampleGroups: readonly CoreExampleGroup<BorderSample>[] = [
   {
     title: "Supported value forms",
     note: "corner accepts none, radius scale tokens, bracketed radius-plus-shape values, CSS variables, and global cascade keywords.",
-    samples: [cornerSample("corner:none", "none"), cornerSample("corner:2x", "scale"), cornerSample("corner:[14px_bevel]", "bracket"), cornerSample("corner:$corner", "variable", { "--corner": "14px bevel" } as CSSProperties)],
+    samples: [cornerSample("corner:none", "none"), cornerSample("corner:2x", "scale"), cornerSample("corner:[14px_bevel]", "bracket"), cornerSample("corner:$corner", "variable", { "--corner": "14px bevel", "--cornerRadius": "14px" } as CSSProperties, "radius:$cornerRadius")],
   },
 ];
 

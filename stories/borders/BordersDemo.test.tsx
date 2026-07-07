@@ -123,6 +123,11 @@ describe("Corner demos", () => {
     expect(html.includes("corner-s:[14px_bevel]")).toEqual(true);
     expect(html.includes("corner-ss:[14px_bevel]")).toEqual(true);
     expect(html.includes("corner:[14px_bevel]")).toEqual(true);
+    expect(html.includes("radius:2x corner:2x")).toEqual(true);
+    expect(html.includes("radius:[14px] corner:[14px_bevel]")).toEqual(true);
+    expect(html.includes("radius-t:[10px_26px] corner-t:[10px_26px_scoop_notch]")).toEqual(true);
+    expect(html.includes("radius-ss:[14px] corner-ss:[14px_bevel]")).toEqual(true);
+    expect(html.includes("radius:$cornerRadius corner:$corner")).toEqual(true);
   });
 
   it("organizes corner-shape core examples like spacing with concrete groups", () => {
