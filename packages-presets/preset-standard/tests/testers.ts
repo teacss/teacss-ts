@@ -36,9 +36,9 @@ export function assertShortcut(input: string, expected: string) {
   });
 }
 
-export function assertDynamic(input: string, expected: string) {
+export function assertPrimitives(input: string, expected: string) {
   it(`${input}`, async () => {
-    await tester.assertDynamic(input, expected);
+    await tester.assertPrimitives(input, expected);
   });
 }
 

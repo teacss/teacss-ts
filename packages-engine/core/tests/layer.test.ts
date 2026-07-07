@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { createGenerator, DEFAULT_LAYERS, LAYER_DYNAMIC, LAYER_SHORTCUTS, LAYER_UTILITIES } from "../src";
+import { createGenerator, DEFAULT_LAYERS, LAYER_PRIMITIVES, LAYER_SHORTCUTS, LAYER_UTILITIES } from "../src";
 
 describe("layers (#17)", () => {
   it("DEFAULT_LAYERS matches the proposal order", () => {
@@ -8,7 +8,7 @@ describe("layers (#17)", () => {
       properties: -150,
       preflights: -100,
       shortcuts: -10,
-      dynamic: -1,
+      primitives: -1,
       utilities: 0,
     });
     // ascending order => utilities emitted last (highest precedence)
@@ -33,12 +33,12 @@ describe("layers (#17)", () => {
   it("a utilities-layer utility is emitted after a lower layer (can override it)", async () => {
     const gen = await createGenerator({
       rules: [
-        ["dyn", { color: "red" }, { layer: LAYER_DYNAMIC }],
+        ["prim", { color: "red" }, { layer: LAYER_PRIMITIVES }],
         ["util", { color: "blue" }],
       ],
     });
-    const { css } = await gen.generate("dyn util", { preflights: false, minify: true });
-    expect(css.indexOf(".dyn")).toBeLessThan(css.indexOf(".util"));
+    const { css } = await gen.generate("prim util", { preflights: false, minify: true });
+    expect(css.indexOf(".prim")).toBeLessThan(css.indexOf(".util"));
   });
 
   it("within a layer, the later-defined rule wins (source order)", async () => {

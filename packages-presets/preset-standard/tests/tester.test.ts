@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { definePreset, LAYER_DYNAMIC, LAYER_IMPORTS, LAYER_PROPERTIES } from "@teacss/core";
+import { definePreset, LAYER_IMPORTS, LAYER_PRIMITIVES, LAYER_PROPERTIES } from "@teacss/core";
 import { assertCssEquals, createTester, normalizeCss } from "./tester";
 
 describe("rule tester", () => {
@@ -113,7 +113,7 @@ describe("rule tester", () => {
         rules: [
           ["imported", { color: "red" }, { layer: LAYER_IMPORTS }],
           ["property", { color: "blue" }, { layer: LAYER_PROPERTIES }],
-          ["dynamic-layer", { color: "green" }, { layer: LAYER_DYNAMIC }],
+          ["primitives-layer", { color: "green" }, { layer: LAYER_PRIMITIVES }],
           ["utilities-layer", { color: "black" }],
           ["text:red", { color: "red" }],
         ],
@@ -135,14 +135,14 @@ describe("rule tester", () => {
     expect(await tester.properties("property")).toBe(".property{color:blue;}");
     expect(await tester.preflights("", { preflights: true })).toBe(".preflight{color:red;}");
     expect(await tester.shortcuts("btn")).toBe(".btn{color:red;}");
-    expect(await tester.dynamic("dynamic-layer")).toBe(".dynamic-layer{color:green;}");
+    expect(await tester.primitives("primitives-layer")).toBe(".primitives-layer{color:green;}");
     expect(await tester.utilities("utilities-layer")).toBe(".utilities-layer{color:black;}");
 
     await tester.assertImports("imported", ".imported{color:red;}");
     await tester.assertProperties("property", ".property{color:blue;}");
     await tester.assertPreflights("", ".preflight{color:red;}", { generate: { preflights: true } });
     await tester.assertShortcuts("btn", ".btn{color:red;}");
-    await tester.assertDynamic("dynamic-layer", ".dynamic-layer{color:green;}");
+    await tester.assertPrimitives("primitives-layer", ".primitives-layer{color:green;}");
     await tester.assertUtilities("utilities-layer", ".utilities-layer{color:black;}");
   });
 

@@ -54,7 +54,7 @@ TeaCSS 是一套围绕统一 `@` 条件轴的冒号语法原子 CSS 工具。最
 TeaCSS 按有序的层(layer)输出 CSS:
 
 ```txt
-imports(-200) properties(-150) preflights(-100) shortcuts(-10) dynamic(-1) utilities(0)
+imports(-200) properties(-150) preflights(-100) shortcuts(-10) primitives(-1) utilities(0)
 ```
 
 数字越大,在正常源序里越靠后输出;`utilities` 层在最后,优先级最高。
