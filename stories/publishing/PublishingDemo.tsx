@@ -2,7 +2,7 @@ import type { CSSProperties, ReactNode } from "react";
 import { DemoSection } from "../_shared/DemoCanvas";
 import { LabeledSample } from "../_shared/DemoPrimitives";
 import { cascadeGuidance, type GeneratedVocabTable } from "../_shared/generatedGuidance";
-import { StandardGeneratedDemo, type StandardGeneratedExampleGroup, standardGeneratedExampleGroups, standardGeneratedReferenceRow } from "../_shared/StandardGeneratedSections";
+import { StandardGeneratedDemo, type StandardGeneratedExampleGroup, type StandardGeneratedExampleGroupInput, standardGeneratedReferenceRow } from "../_shared/StandardGeneratedSections";
 import { BrowserGatedCssNote } from "../_shared/SupportNotes";
 import tables from "../_vocab/tables.generated.json";
 
@@ -64,18 +64,103 @@ type PublishingCanvasProps = {
   title: string;
 };
 
+const publishingExampleGroupTitles: Record<string, readonly ReactNode[]> = {
+  "box-decoration-break": ["Fragment painting", "Cascade keywords"],
+  "column-count": ["Automatic column count", "Column count scale", "Dynamic column count", "Cascade keywords"],
+  "column-fill": ["Column fill keywords", "Dynamic column fill", "Cascade keywords"],
+  "column-span": ["Column span keywords", "Dynamic column span", "Cascade keywords"],
+  "column-width": ["Automatic column width", "Generated column widths", "Dynamic column width", "Cascade keywords"],
+  "margin-trim": ["No margin trimming", "Axis trims", "Edge trims", "Dynamic trim set", "Cascade keywords"],
+};
+
+function publishingExampleGroups(property: string, groups: readonly StandardGeneratedExampleGroupInput[]): readonly StandardGeneratedExampleGroup[] {
+  const titles = publishingExampleGroupTitles[property];
+  return groups.map((group, index) => ({ ...group, title: titles?.[index] ?? property }));
+}
+
+function titleCase(value: string) {
+  return value
+    .replace(/[_-]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .replace(/\b\w/g, (letter) => letter.toUpperCase());
+}
+
+function firstClassToken(label: string) {
+  return label.trim().split(/\s+/)[0] ?? "";
+}
+
+function firstTokenValue(label: string) {
+  const token = firstClassToken(label);
+  const colonIndex = token.indexOf(":");
+  return colonIndex === -1 ? token : token.slice(colonIndex + 1);
+}
+
+function publishingSectionTitle(property: string, label: string): ReactNode {
+  const value = firstTokenValue(label);
+
+  if (property === "page") {
+    if (value === "auto") return "Default page context";
+    if (value.startsWith("$")) return "Variable page name";
+    if (value.startsWith("[")) return "Arbitrary page name";
+    return `${titleCase(value)} page`;
+  }
+
+  if (property === "orphans") return `Keep ${value} line${value === "1" ? "" : "s"} before break`;
+  if (property === "widows") return `Keep ${value} line${value === "1" ? "" : "s"} after break`;
+
+  if (property === "running") {
+    if (value === "none") return "Normal content flow";
+    if (value.startsWith("$")) return "Variable running source";
+    if (value.startsWith("--")) return "Custom running source";
+    return `${titleCase(value)} running source`;
+  }
+
+  if (property === "bookmark-level") {
+    if (value === "none") return "No bookmark entry";
+    if (value.startsWith("$")) return "Variable bookmark level";
+    return `Level ${value} bookmark`;
+  }
+
+  if (property === "bookmark-label") {
+    if (value.startsWith("$")) return "Variable bookmark label";
+    if (value.includes("content")) return "Text-content bookmark label";
+    if (value.includes("attr")) return "Attribute bookmark label";
+    return "Custom bookmark label";
+  }
+
+  if (property === "bookmark-state") {
+    if (value.startsWith("$")) return "Variable bookmark state";
+    return `${titleCase(value)} bookmark state`;
+  }
+
+  if (property === "footnote-display") return `${titleCase(value)} footnotes`;
+
+  if (property === "footnote-policy") {
+    if (value === "auto") return "Automatic footnote policy";
+    return `${titleCase(value)} footnote keep`;
+  }
+
+  if (value.startsWith("$")) return "Variable value";
+  if (value.startsWith("[")) return "Arbitrary value";
+  return titleCase(value);
+}
+
 function PublishingCanvas({ title, intro, property = title, label = `${property}:`, note = `Representative authored examples for ${property}.`, examplesNote, exampleGroups, extraReferenceRows, referenceNote, children }: PublishingCanvasProps) {
   return (
     <StandardGeneratedDemo
       anchorPrefix={`publishing-${property}`}
       examplesNote={examplesNote}
       exampleGroups={exampleGroups}
+      exampleTitleForSection={(sectionLabel) => publishingSectionTitle(property, sectionLabel)}
       extraReferenceRows={extraReferenceRows}
       guidance={(value) => publishingGuidance(property, value)}
+      groupReferenceRowsByCssProperty
       intro={intro}
       label={label}
       note={note}
       property={property}
+      referenceGroupDataAttribute="data-family"
       referenceNote={referenceNote}
       splitDemoSections
       table={publishingTable}
@@ -232,7 +317,7 @@ export function ColumnCountDemo() {
       intro="Sets the preferred number of columns for multi-column content."
       examplesNote="Core column-count examples: automatic layout, generated count tokens, dynamic forms, and cascade keywords."
       extraReferenceRows={columnCountExtraReferenceRows}
-      exampleGroups={standardGeneratedExampleGroups("column-count", [
+      exampleGroups={publishingExampleGroups("column-count", [
         {
           note: "column-count:auto lets column-width and available inline size choose the number of columns.",
           samples: [
@@ -321,7 +406,7 @@ export function ColumnWidthDemo() {
       intro="Sets the preferred width of columns in a multi-column container."
       examplesNote="Core column-width examples: automatic layout, generated width values, dynamic forms, and cascade keywords."
       extraReferenceRows={columnWidthExtraReferenceRows}
-      exampleGroups={standardGeneratedExampleGroups("column-width", [
+      exampleGroups={publishingExampleGroups("column-width", [
         {
           note: "column-width:auto leaves the preferred column measure to the browser, often paired with a column count.",
           samples: [
@@ -406,7 +491,7 @@ export function ColumnFillDemo() {
       intro="Chooses whether multi-column content is balanced across columns or filled sequentially."
       examplesNote="Core column-fill examples: fill keywords, dynamic forms, and cascade keywords."
       extraReferenceRows={columnFillExtraReferenceRows}
-      exampleGroups={standardGeneratedExampleGroups("column-fill", [
+      exampleGroups={publishingExampleGroups("column-fill", [
         {
           note: "The generated keywords cover sequential filling, balanced columns, and balancing across fragments.",
           samples: [
@@ -478,7 +563,7 @@ export function ColumnSpanPublishingDemo() {
       intro="Controls whether an element stays in one column or spans across all columns in a multi-column layout."
       examplesNote="Core column-span examples: span keywords, dynamic forms, and cascade keywords."
       extraReferenceRows={columnSpanExtraReferenceRows}
-      exampleGroups={standardGeneratedExampleGroups("column-span", [
+      exampleGroups={publishingExampleGroups("column-span", [
         {
           note: "The generated keywords cover staying in the current column flow or spanning the full column set.",
           samples: [
@@ -546,7 +631,7 @@ export function MarginTrimDemo() {
       intro="Lets a container trim child margins at its own block or inline edges."
       examplesNote="Core margin-trim examples: disabled trimming, axis trims, edge trims, dynamic forms, and cascade keywords."
       extraReferenceRows={marginTrimExtraReferenceRows}
-      exampleGroups={standardGeneratedExampleGroups("margin-trim", [
+      exampleGroups={publishingExampleGroups("margin-trim", [
         {
           note: "none leaves child margins untouched, which is useful when the container should preserve normal spacing.",
           samples: [
@@ -690,7 +775,7 @@ export function BoxDecorationBreakPublishingDemo() {
       title="box-decoration-break"
       intro="Controls how borders/backgrounds render when an inline box wraps lines."
       examplesNote="Core box-decoration-break examples: fragment painting keywords and cascade keywords."
-      exampleGroups={standardGeneratedExampleGroups("box-decoration-break", [
+      exampleGroups={publishingExampleGroups("box-decoration-break", [
         {
           note: "slice paints one continuous decoration across wrapped fragments; clone paints each fragment independently.",
           samples: [

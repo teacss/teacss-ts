@@ -1,13 +1,34 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { BreakAfterDemo, BreakBeforeDemo, BreakInsideDemo } from "./LayoutContextDemos";
-import { exampleHeadingCount } from "./testHtmlAssertions";
+import { BreakAfterDemo, BreakBeforeDemo, BreakInsideDemo, ColumnsDemo } from "./LayoutContextDemos";
+
+describe("ColumnsDemo", () => {
+  it("uses a semantic core example group and spacing-style token families", () => {
+    const html = renderToStaticMarkup(<ColumnsDemo />);
+
+    expect(html.includes(">Column count and width scale</h4>")).toEqual(true);
+    expect(html.includes(">columns</h4>")).toEqual(false);
+    expect(html.includes("columns:auto")).toEqual(true);
+    expect(html.includes("columns:2")).toEqual(true);
+    expect(html.includes("columns:4")).toEqual(true);
+    expect(html.includes("columns:4c")).toEqual(true);
+    expect(html.includes('data-family="css-keywords"')).toEqual(true);
+    expect(html.includes('data-family="supported-forms"')).toEqual(true);
+    expect(html.includes('data-reference-subgroup="columns"')).toEqual(true);
+  });
+});
 
 describe("BreakBeforeDemo", () => {
   it("organizes examples across neutral, forced, page, column, region, and global break values", () => {
     const html = renderToStaticMarkup(<BreakBeforeDemo />);
 
-    expect(exampleHeadingCount(html, "break-before")).toEqual(6);
+    expect(html.includes(">Automatic before behavior</h4>")).toEqual(true);
+    expect(html.includes(">Forced before breaks</h4>")).toEqual(true);
+    expect(html.includes(">Paged before breaks</h4>")).toEqual(true);
+    expect(html.includes(">Column before breaks</h4>")).toEqual(true);
+    expect(html.includes(">Region before breaks</h4>")).toEqual(true);
+    expect(html.includes(">Cascade keywords</h4>")).toEqual(true);
+    expect(html.includes(">break-before</h4>")).toEqual(false);
     expect(html.includes("break-before:auto")).toEqual(true);
     expect(html.includes("break-before:avoid")).toEqual(true);
     expect(html.includes("break-before:always")).toEqual(true);
@@ -27,6 +48,9 @@ describe("BreakBeforeDemo", () => {
     expect(html.includes("break-before:revert")).toEqual(true);
     expect(html.includes("break-before:revert-layer")).toEqual(true);
     expect(html.includes("break-before:unset")).toEqual(true);
+    expect(html.includes('data-family="css-keywords"')).toEqual(true);
+    expect(html.includes('data-family="global-keywords"')).toEqual(true);
+    expect(html.includes('data-reference-subgroup="break-before"')).toEqual(true);
   });
 });
 
@@ -34,7 +58,13 @@ describe("BreakAfterDemo", () => {
   it("organizes examples across neutral, forced, page, column, region, and global break values", () => {
     const html = renderToStaticMarkup(<BreakAfterDemo />);
 
-    expect(exampleHeadingCount(html, "break-after")).toEqual(6);
+    expect(html.includes(">Automatic after behavior</h4>")).toEqual(true);
+    expect(html.includes(">Forced after breaks</h4>")).toEqual(true);
+    expect(html.includes(">Paged after breaks</h4>")).toEqual(true);
+    expect(html.includes(">Column after breaks</h4>")).toEqual(true);
+    expect(html.includes(">Region after breaks</h4>")).toEqual(true);
+    expect(html.includes(">Cascade keywords</h4>")).toEqual(true);
+    expect(html.includes(">break-after</h4>")).toEqual(false);
     expect(html.includes("break-after:auto")).toEqual(true);
     expect(html.includes("break-after:avoid")).toEqual(true);
     expect(html.includes("break-after:always")).toEqual(true);
@@ -54,6 +84,9 @@ describe("BreakAfterDemo", () => {
     expect(html.includes("break-after:revert")).toEqual(true);
     expect(html.includes("break-after:revert-layer")).toEqual(true);
     expect(html.includes("break-after:unset")).toEqual(true);
+    expect(html.includes('data-family="css-keywords"')).toEqual(true);
+    expect(html.includes('data-family="global-keywords"')).toEqual(true);
+    expect(html.includes('data-reference-subgroup="break-after"')).toEqual(true);
   });
 });
 
@@ -61,7 +94,13 @@ describe("BreakInsideDemo", () => {
   it("organizes examples across neutral, avoid, page, column, region, and global break values", () => {
     const html = renderToStaticMarkup(<BreakInsideDemo />);
 
-    expect(exampleHeadingCount(html, "break-inside")).toEqual(6);
+    expect(html.includes(">Automatic split behavior</h4>")).toEqual(true);
+    expect(html.includes(">Avoid splitting</h4>")).toEqual(true);
+    expect(html.includes(">Avoid page splits</h4>")).toEqual(true);
+    expect(html.includes(">Avoid column splits</h4>")).toEqual(true);
+    expect(html.includes(">Avoid region splits</h4>")).toEqual(true);
+    expect(html.includes(">Cascade keywords</h4>")).toEqual(true);
+    expect(html.includes(">break-inside</h4>")).toEqual(false);
     expect(html.includes("break-inside:auto")).toEqual(true);
     expect(html.includes("break-inside:avoid")).toEqual(true);
     expect(html.includes("break-inside:avoid-page")).toEqual(true);
@@ -72,5 +111,8 @@ describe("BreakInsideDemo", () => {
     expect(html.includes("break-inside:revert")).toEqual(true);
     expect(html.includes("break-inside:revert-layer")).toEqual(true);
     expect(html.includes("break-inside:unset")).toEqual(true);
+    expect(html.includes('data-family="css-keywords"')).toEqual(true);
+    expect(html.includes('data-family="global-keywords"')).toEqual(true);
+    expect(html.includes('data-reference-subgroup="break-inside"')).toEqual(true);
   });
 });

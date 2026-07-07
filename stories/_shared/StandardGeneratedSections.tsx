@@ -25,6 +25,8 @@ type StandardGeneratedTokenReferenceProps = {
   anchorPrefix: string;
   cssKeywordTitle?: string;
   extraRows?: readonly GeneratedGuidanceRow[];
+  groupDataAttribute?: DataAttribute;
+  groupRowsByCssProperty?: boolean;
   isSupportedForm?: (row: GeneratedGuidanceRow) => boolean;
   property?: string;
   rows: readonly GeneratedGuidanceRow[];
@@ -36,14 +38,17 @@ type StandardGeneratedDemoProps = {
   cssKeywordTitle?: string;
   examplesNote?: ReactNode;
   exampleGroups?: readonly StandardGeneratedExampleGroup[];
+  exampleTitleForSection?: (label: string, index: number) => ReactNode;
   extraReferenceRows?: readonly GeneratedGuidanceRow[];
   guidance: (value: string, className: string) => ReactNode;
+  groupReferenceRowsByCssProperty?: boolean;
   intro: ReactNode;
   isSupportedForm?: (row: GeneratedGuidanceRow) => boolean;
   label?: ReactNode;
   listAttribute?: DataAttribute;
   note?: ReactNode;
   property: string;
+  referenceGroupDataAttribute?: DataAttribute;
   referenceNote?: ReactNode;
   rowAttribute?: DataAttribute;
   splitDemoSections?: boolean;
@@ -85,16 +90,17 @@ function isDemoSection(child: ReactNode): child is ReactElement<DemoSectionProps
   return isValidElement<DemoSectionProps>(child) && child.type === DemoSection;
 }
 
-function exampleGroupsFromDemoSections(children: ReactNode, title: ReactNode, note: ReactNode): readonly StandardGeneratedExampleGroup[] {
+function exampleGroupsFromDemoSections(children: ReactNode, title: ReactNode, note: ReactNode, titleForSection?: (label: string, index: number) => ReactNode): readonly StandardGeneratedExampleGroup[] {
   const groups: StandardGeneratedExampleGroup[] = [];
   const leading: ReactNode[] = [];
 
   for (const child of Children.toArray(children)) {
     if (isDemoSection(child)) {
+      const index = groups.length;
       groups.push({
-        title,
+        title: titleForSection?.(child.props.label, index) ?? title,
         note: child.props.note,
-        samples: [{ key: `section-${groups.length}`, node: child.props.children }],
+        samples: [{ key: `section-${index}`, node: child.props.children }],
       });
       continue;
     }
@@ -227,7 +233,42 @@ function groupedPrefixReferenceSections(property: string, rows: readonly Generat
   return sections.length ? sections : null;
 }
 
-export function StandardGeneratedTokenReference({ anchorPrefix, cssKeywordTitle = tokenReferenceTitles.cssKeywords, extraRows, isSupportedForm = defaultIsSupportedForm, property = "", rows }: StandardGeneratedTokenReferenceProps) {
+function cssPropertyFromReferenceRow(row: GeneratedGuidanceRow) {
+  const declaration = row.css?.split(";", 1)[0] ?? "";
+  const colonIndex = declaration.indexOf(":");
+  return colonIndex === -1 ? row.className.split(":", 1)[0] : declaration.slice(0, colonIndex);
+}
+
+function classNamePrefix(row: GeneratedGuidanceRow) {
+  const colonIndex = row.className.indexOf(":");
+  return colonIndex === -1 ? row.className : row.className.slice(0, colonIndex);
+}
+
+function cssPropertyReferenceSections(rows: readonly GeneratedGuidanceRow[]): RuleReferenceSubgroup[] {
+  const groups: Array<{ title: string; dataValue: string; rows: GeneratedGuidanceRow[] }> = [];
+  const indexes = new Map<string, number>();
+
+  for (const row of rows) {
+    const dataValue = classNamePrefix(row);
+    const title = cssPropertyFromReferenceRow(row);
+    const key = `${dataValue}\0${title}`;
+    let index = indexes.get(key);
+    if (index == null) {
+      index = groups.length;
+      indexes.set(key, index);
+      groups.push({ title, dataValue, rows: [] });
+    }
+    groups[index].rows.push(row);
+  }
+
+  return groups.map((group) => ({
+    title: group.title,
+    dataValue: group.dataValue,
+    rows: referenceRows(group.rows),
+  }));
+}
+
+export function StandardGeneratedTokenReference({ anchorPrefix, cssKeywordTitle = tokenReferenceTitles.cssKeywords, extraRows, groupDataAttribute, groupRowsByCssProperty = false, isSupportedForm = defaultIsSupportedForm, property = "", rows }: StandardGeneratedTokenReferenceProps) {
   const allRows = withAdditionalRows(rows, extraRows);
   const cssKeywordRows = allRows.filter((row) => !isSupportedForm(row) && !isGlobalKeywordValue(row.value));
   const supportedRows = allRows.filter((row) => isSupportedForm(row));
@@ -235,7 +276,7 @@ export function StandardGeneratedTokenReference({ anchorPrefix, cssKeywordTitle 
   const groups: RuleReferenceGroup[] = [];
 
   if (cssKeywordRows.length) {
-    const cssKeywordSections = groupedPrefixReferenceSections(property, cssKeywordRows) ?? groupedCssKeywordSections(property, cssKeywordRows);
+    const cssKeywordSections = groupRowsByCssProperty ? cssPropertyReferenceSections(cssKeywordRows) : (groupedPrefixReferenceSections(property, cssKeywordRows) ?? groupedCssKeywordSections(property, cssKeywordRows));
     if (cssKeywordSections) {
       groups.push({
         title: cssKeywordTitle,
@@ -253,7 +294,7 @@ export function StandardGeneratedTokenReference({ anchorPrefix, cssKeywordTitle 
   }
 
   if (supportedRows.length) {
-    const supportedSections = groupedPrefixReferenceSections(property, supportedRows);
+    const supportedSections = groupRowsByCssProperty ? cssPropertyReferenceSections(supportedRows) : groupedPrefixReferenceSections(property, supportedRows);
     groups.push({
       title: tokenReferenceTitles.supportedForms,
       dataValue: "supported-forms",
@@ -263,7 +304,7 @@ export function StandardGeneratedTokenReference({ anchorPrefix, cssKeywordTitle 
   }
 
   if (globalRows.length) {
-    const globalSections = groupedPrefixReferenceSections(property, globalRows);
+    const globalSections = groupRowsByCssProperty ? cssPropertyReferenceSections(globalRows) : groupedPrefixReferenceSections(property, globalRows);
     groups.push({
       title: tokenReferenceTitles.globalKeywords,
       dataValue: "global-keywords",
@@ -272,7 +313,7 @@ export function StandardGeneratedTokenReference({ anchorPrefix, cssKeywordTitle 
     });
   }
 
-  return <TokenReferenceGroups anchorPrefix={anchorPrefix} groups={groups} />;
+  return <TokenReferenceGroups anchorPrefix={anchorPrefix} groupDataAttribute={groupDataAttribute} groups={groups} />;
 }
 
 export function StandardGeneratedDemo({
@@ -281,14 +322,17 @@ export function StandardGeneratedDemo({
   cssKeywordTitle,
   examplesNote = "Representative authored examples for the main TeaCSS forms on this page. Each sample applies the real class being taught.",
   exampleGroups,
+  exampleTitleForSection,
   extraReferenceRows,
   guidance,
+  groupReferenceRowsByCssProperty,
   intro,
   isSupportedForm,
   label,
   listAttribute,
   note,
   property,
+  referenceGroupDataAttribute,
   referenceNote,
   rowAttribute,
   splitDemoSections,
@@ -300,7 +344,7 @@ export function StandardGeneratedDemo({
   const groups: readonly StandardGeneratedExampleGroup[] =
     exampleGroups ??
     (splitDemoSections
-      ? exampleGroupsFromDemoSections(children, property, note)
+      ? exampleGroupsFromDemoSections(children, property, note, exampleTitleForSection)
       : [
           {
             title: label ?? `${property}:`,
@@ -314,7 +358,9 @@ export function StandardGeneratedDemo({
       title={title}
       intro={intro}
       examplesNote={examplesNote}
-      reference={<StandardGeneratedTokenReference anchorPrefix={anchorPrefix ?? property} cssKeywordTitle={cssKeywordTitle} extraRows={extraReferenceRows} isSupportedForm={isSupportedForm} property={property} rows={rows} />}
+      reference={
+        <StandardGeneratedTokenReference anchorPrefix={anchorPrefix ?? property} cssKeywordTitle={cssKeywordTitle} extraRows={extraReferenceRows} groupDataAttribute={referenceGroupDataAttribute} groupRowsByCssProperty={groupReferenceRowsByCssProperty} isSupportedForm={isSupportedForm} property={property} rows={rows} />
+      }
       referenceNote={referenceNote ?? `CSS keywords, TeaCSS-supported forms, and global keywords for ${property}.`}
     >
       <CoreExampleGroups

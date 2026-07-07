@@ -1,13 +1,16 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { exampleHeadingCount } from "../_shared/testHtmlAssertions";
-import { BoxDecorationBreakPublishingDemo, ColumnCountDemo, ColumnFillDemo, ColumnSpanPublishingDemo, ColumnWidthDemo, MarginTrimDemo } from "./PublishingDemo";
+import { BookmarkStatePublishingDemo, BoxDecorationBreakPublishingDemo, ColumnCountDemo, ColumnFillDemo, ColumnSpanPublishingDemo, ColumnWidthDemo, MarginTrimDemo } from "./PublishingDemo";
 
 describe("ColumnCountDemo", () => {
   it("organizes examples across automatic counts, generated counts, dynamic forms, and globals", () => {
     const html = renderToStaticMarkup(<ColumnCountDemo />);
 
-    expect(exampleHeadingCount(html, "column-count")).toEqual(4);
+    expect(html.includes(">Automatic column count</h4>")).toEqual(true);
+    expect(html.includes(">Column count scale</h4>")).toEqual(true);
+    expect(html.includes(">Dynamic column count</h4>")).toEqual(true);
+    expect(html.includes(">Cascade keywords</h4>")).toEqual(true);
+    expect(html.includes(">column-count</h4>")).toEqual(false);
     expect(html.includes("column-count:auto")).toEqual(true);
     expect(html.includes("column-count:1")).toEqual(true);
     expect(html.includes("column-count:2")).toEqual(true);
@@ -21,6 +24,8 @@ describe("ColumnCountDemo", () => {
     expect(html.includes("column-count:revert")).toEqual(true);
     expect(html.includes("column-count:revert-layer")).toEqual(true);
     expect(html.includes("column-count:unset")).toEqual(true);
+    expect(html.includes('data-family="css-keywords"')).toEqual(true);
+    expect(html.includes('data-reference-subgroup="column-count"')).toEqual(true);
   });
 });
 
@@ -28,7 +33,10 @@ describe("ColumnWidthDemo", () => {
   it("organizes examples across automatic width, generated widths, dynamic forms, and globals", () => {
     const html = renderToStaticMarkup(<ColumnWidthDemo />);
 
-    expect(exampleHeadingCount(html, "column-width")).toEqual(4);
+    expect(html.includes(">Automatic column width</h4>")).toEqual(true);
+    expect(html.includes(">Generated column widths</h4>")).toEqual(true);
+    expect(html.includes(">Dynamic column width</h4>")).toEqual(true);
+    expect(html.includes(">column-width</h4>")).toEqual(false);
     expect(html.includes("column-width:auto")).toEqual(true);
     expect(html.includes("column-width:12")).toEqual(true);
     expect(html.includes("column-width:1c")).toEqual(true);
@@ -39,6 +47,8 @@ describe("ColumnWidthDemo", () => {
     expect(html.includes("column-width:revert")).toEqual(true);
     expect(html.includes("column-width:revert-layer")).toEqual(true);
     expect(html.includes("column-width:unset")).toEqual(true);
+    expect(html.includes('data-family="supported-forms"')).toEqual(true);
+    expect(html.includes('data-reference-subgroup="column-width"')).toEqual(true);
   });
 });
 
@@ -46,7 +56,10 @@ describe("ColumnFillDemo", () => {
   it("organizes examples across fill keywords, dynamic forms, and globals", () => {
     const html = renderToStaticMarkup(<ColumnFillDemo />);
 
-    expect(exampleHeadingCount(html, "column-fill")).toEqual(3);
+    expect(html.includes(">Column fill keywords</h4>")).toEqual(true);
+    expect(html.includes(">Dynamic column fill</h4>")).toEqual(true);
+    expect(html.includes(">Cascade keywords</h4>")).toEqual(true);
+    expect(html.includes(">column-fill</h4>")).toEqual(false);
     expect(html.includes("column-fill:auto")).toEqual(true);
     expect(html.includes("column-fill:balance")).toEqual(true);
     expect(html.includes("column-fill:balance-all")).toEqual(true);
@@ -57,6 +70,7 @@ describe("ColumnFillDemo", () => {
     expect(html.includes("column-fill:revert")).toEqual(true);
     expect(html.includes("column-fill:revert-layer")).toEqual(true);
     expect(html.includes("column-fill:unset")).toEqual(true);
+    expect(html.includes('data-reference-subgroup="column-fill"')).toEqual(true);
   });
 });
 
@@ -64,7 +78,10 @@ describe("ColumnSpanPublishingDemo", () => {
   it("organizes examples across span keywords, dynamic forms, and globals", () => {
     const html = renderToStaticMarkup(<ColumnSpanPublishingDemo />);
 
-    expect(exampleHeadingCount(html, "column-span")).toEqual(3);
+    expect(html.includes(">Column span keywords</h4>")).toEqual(true);
+    expect(html.includes(">Dynamic column span</h4>")).toEqual(true);
+    expect(html.includes(">Cascade keywords</h4>")).toEqual(true);
+    expect(html.includes(">column-span</h4>")).toEqual(false);
     expect(html.includes("column-span:none")).toEqual(true);
     expect(html.includes("column-span:all")).toEqual(true);
     expect(html.includes("column-span:[all]")).toEqual(true);
@@ -74,6 +91,7 @@ describe("ColumnSpanPublishingDemo", () => {
     expect(html.includes("column-span:revert")).toEqual(true);
     expect(html.includes("column-span:revert-layer")).toEqual(true);
     expect(html.includes("column-span:unset")).toEqual(true);
+    expect(html.includes('data-reference-subgroup="column-span"')).toEqual(true);
   });
 });
 
@@ -81,7 +99,9 @@ describe("BoxDecorationBreakPublishingDemo", () => {
   it("organizes examples across fragment keywords and globals", () => {
     const html = renderToStaticMarkup(<BoxDecorationBreakPublishingDemo />);
 
-    expect(exampleHeadingCount(html, "box-decoration-break")).toEqual(2);
+    expect(html.includes(">Fragment painting</h4>")).toEqual(true);
+    expect(html.includes(">Cascade keywords</h4>")).toEqual(true);
+    expect(html.includes(">box-decoration-break</h4>")).toEqual(false);
     expect(html.includes("box-decoration:slice")).toEqual(true);
     expect(html.includes("box-decoration:clone")).toEqual(true);
     expect(html.includes("box-decoration:inherit")).toEqual(true);
@@ -89,6 +109,10 @@ describe("BoxDecorationBreakPublishingDemo", () => {
     expect(html.includes("box-decoration:revert")).toEqual(true);
     expect(html.includes("box-decoration:revert-layer")).toEqual(true);
     expect(html.includes("box-decoration:unset")).toEqual(true);
+    expect(html.includes('data-family="css-keywords"')).toEqual(true);
+    expect(html.includes('data-reference-subgroup="box-decoration"')).toEqual(true);
+    expect(html.includes(">box-decoration-break</p>")).toEqual(true);
+    expect(html.includes(">box-decoration</p>")).toEqual(false);
   });
 });
 
@@ -96,7 +120,12 @@ describe("MarginTrimDemo", () => {
   it("organizes examples across disabled trimming, axes, edges, dynamic forms, and globals", () => {
     const html = renderToStaticMarkup(<MarginTrimDemo />);
 
-    expect(exampleHeadingCount(html, "margin-trim")).toEqual(5);
+    expect(html.includes(">No margin trimming</h4>")).toEqual(true);
+    expect(html.includes(">Axis trims</h4>")).toEqual(true);
+    expect(html.includes(">Edge trims</h4>")).toEqual(true);
+    expect(html.includes(">Dynamic trim set</h4>")).toEqual(true);
+    expect(html.includes(">Cascade keywords</h4>")).toEqual(true);
+    expect(html.includes(">margin-trim</h4>")).toEqual(false);
     expect(html.includes("margin-trim:none")).toEqual(true);
     expect(html.includes("margin-trim:block")).toEqual(true);
     expect(html.includes("margin-trim:inline")).toEqual(true);
@@ -111,5 +140,23 @@ describe("MarginTrimDemo", () => {
     expect(html.includes("margin-trim:revert")).toEqual(true);
     expect(html.includes("margin-trim:revert-layer")).toEqual(true);
     expect(html.includes("margin-trim:unset")).toEqual(true);
+    expect(html.includes('data-reference-subgroup="margin-trim"')).toEqual(true);
+  });
+});
+
+describe("BookmarkStatePublishingDemo", () => {
+  it("uses semantic section titles and spacing-style token families", () => {
+    const html = renderToStaticMarkup(<BookmarkStatePublishingDemo />);
+
+    expect(html.includes(">Open bookmark state</h4>")).toEqual(true);
+    expect(html.includes(">Closed bookmark state</h4>")).toEqual(true);
+    expect(html.includes(">Variable bookmark state</h4>")).toEqual(true);
+    expect(html.includes(">bookmark-state</h4>")).toEqual(false);
+    expect(html.includes("bookmark-state:open")).toEqual(true);
+    expect(html.includes("bookmark-state:closed")).toEqual(true);
+    expect(html.includes("bookmark-state:$state")).toEqual(true);
+    expect(html.includes('data-family="css-keywords"')).toEqual(true);
+    expect(html.includes('data-family="supported-forms"')).toEqual(true);
+    expect(html.includes('data-reference-subgroup="bookmark-state"')).toEqual(true);
   });
 });
