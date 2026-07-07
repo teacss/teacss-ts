@@ -50,7 +50,7 @@
 | `grid-rows-4` / `row-span-2` | `grid-rows:4` / `row-span:2` |
 | `grid-flow-row-dense` | `grid-flow:row-dense` |
 | `auto-cols-fr` / `auto-rows-min` | `grid-auto-columns:fr` / `grid-auto-rows:min` |
-| `gap-4` / `gap-x-2` / `gap-y-6` | `gap:4` / `column-gap:2` / `row-gap:6` |
+| `gap-4` / `gap-x-2` / `gap-y-6` | `gap:4` / `gap-x:2` / `gap-y:6` |
 | `justify-center` `justify-between` `justify-items-start` `justify-self-end` | `justify-content:center` `justify-content:between` `justify-items:start` `justify-self:end` |
 | `items-center` `content-center` `self-start` | `align-items:center` `align-content:center` `align-self:start` |
 | `place-content-center` `place-items-center` `place-self-center` | `place-content:center` `place-items:center` `place-self:center` |

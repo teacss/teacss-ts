@@ -181,7 +181,20 @@ const ruleInsetAtoms = ["column-rule-inset", "row-rule-inset"];
 const ruleStyleAtoms = ["column-rule-style", "row-rule-style"];
 const ruleVisibilityItemsAtoms = ["column-rule-visibility-items", "row-rule-visibility-items"];
 const ruleWidthAtoms = ["column-rule-width", "row-rule-width"];
-const gapDecorationLonghandAtoms = ["column-rule-break", "row-rule-break", "rule-overlap", "column-rule-color", "row-rule-color", "column-rule-style", "row-rule-style", "column-rule-width", "row-rule-width", "column-rule-inset", "row-rule-inset", "column-rule-visibility-items", "row-rule-visibility-items"] as const;
+const ruleAxisLonghandOverlaps: Overlaps = {
+  "rule-x-break": ["column-rule-break"],
+  "rule-y-break": ["row-rule-break"],
+  "rule-x-color": ["column-rule-color"],
+  "rule-y-color": ["row-rule-color"],
+  "rule-x-inset": ["column-rule-inset"],
+  "rule-y-inset": ["row-rule-inset"],
+  "rule-x-style": ["column-rule-style"],
+  "rule-y-style": ["row-rule-style"],
+  "rule-x-visibility-items": ["column-rule-visibility-items"],
+  "rule-y-visibility-items": ["row-rule-visibility-items"],
+  "rule-x-width": ["column-rule-width"],
+  "rule-y-width": ["row-rule-width"],
+};
 
 const overlaps: Overlaps = {
   ...one("display"),
@@ -206,18 +219,19 @@ const overlaps: Overlaps = {
   ...physicalInsetEdgeMap,
 
   gap: ["column-gap", "row-gap"],
-  "column-gap": ["column-gap"],
-  "row-gap": ["row-gap"],
+  "gap-x": ["column-gap"],
+  "gap-y": ["row-gap"],
   rule: ruleAtoms,
-  "column-rule": columnRuleAtoms,
-  "row-rule": rowRuleAtoms,
+  "rule-x": columnRuleAtoms,
+  "rule-y": rowRuleAtoms,
   "rule-break": ruleBreakAtoms,
   "rule-color": ruleColorAtoms,
   "rule-inset": ruleInsetAtoms,
   "rule-style": ruleStyleAtoms,
   "rule-visibility-items": ruleVisibilityItemsAtoms,
   "rule-width": ruleWidthAtoms,
-  ...Object.fromEntries(gapDecorationLonghandAtoms.map((property) => [property, [property]])),
+  "rule-overlap": ["rule-overlap"],
+  ...ruleAxisLonghandOverlaps,
   "place-content": ["align-content", "justify-content"],
   "align-content": ["align-content"],
   "justify-content": ["justify-content"],

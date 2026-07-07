@@ -156,16 +156,16 @@ export const categories: Record<string, VocabGroup[]> = {
   ],
 
   gutters: [
-    { property: "gap", prefixes: ["gap", "column-gap", "row-gap"], values: gapReferenceValues },
-    { property: "rule", bare: true, prefixes: [], values: ["rule", "column-rule", "row-rule"] },
-    { property: "rule", prefixes: ["rule", "column-rule", "row-rule"], values: gapRuleValues },
-    { property: "rule-break", prefixes: ["rule-break", "column-rule-break", "row-rule-break"], values: c.gapRuleBreakValues },
-    { property: "rule-color", prefixes: ["rule-color", "column-rule-color", "row-rule-color"], values: gapRuleColorValues },
-    { property: "rule-inset", prefixes: ["rule-inset", "column-rule-inset", "row-rule-inset"], values: gapRuleInsetValues },
+    { property: "gap", prefixes: ["gap", "gap-x", "gap-y"], values: gapReferenceValues },
+    { property: "rule", bare: true, prefixes: [], values: ["rule", "rule-x", "rule-y"] },
+    { property: "rule", prefixes: ["rule", "rule-x", "rule-y"], values: gapRuleValues },
+    { property: "rule-break", prefixes: ["rule-break", "rule-x-break", "rule-y-break"], values: c.gapRuleBreakValues },
+    { property: "rule-color", prefixes: ["rule-color", "rule-x-color", "rule-y-color"], values: gapRuleColorValues },
+    { property: "rule-inset", prefixes: ["rule-inset", "rule-x-inset", "rule-y-inset"], values: gapRuleInsetValues },
     { property: "rule-overlap", prefixes: ["rule-overlap"], values: c.ruleOverlapValues },
-    { property: "rule-style", prefixes: ["rule-style", "column-rule-style", "row-rule-style"], values: gapRuleStyleValues },
-    { property: "rule-visibility-items", prefixes: ["rule-visibility-items", "column-rule-visibility-items", "row-rule-visibility-items"], values: gapRuleVisibilityItemsValues },
-    { property: "rule-width", prefixes: ["rule-width", "column-rule-width", "row-rule-width"], values: gapRuleWidthValues },
+    { property: "rule-style", prefixes: ["rule-style", "rule-x-style", "rule-y-style"], values: gapRuleStyleValues },
+    { property: "rule-visibility-items", prefixes: ["rule-visibility-items", "rule-x-visibility-items", "rule-y-visibility-items"], values: gapRuleVisibilityItemsValues },
+    { property: "rule-width", prefixes: ["rule-width", "rule-x-width", "rule-y-width"], values: gapRuleWidthValues },
   ],
 
   containments: [

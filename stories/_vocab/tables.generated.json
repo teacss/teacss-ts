@@ -5548,91 +5548,91 @@
         "css": "gap:normal;"
       },
       {
-        "class": "column-gap:0",
+        "class": "gap-x:0",
         "css": "column-gap:0;"
       },
       {
-        "class": "column-gap:1x",
+        "class": "gap-x:1x",
         "css": "column-gap:var(--spacing-1x);"
       },
       {
-        "class": "column-gap:2x",
+        "class": "gap-x:2x",
         "css": "column-gap:var(--spacing-2x);"
       },
       {
-        "class": "column-gap:3x",
+        "class": "gap-x:3x",
         "css": "column-gap:var(--spacing-3x);"
       },
       {
-        "class": "column-gap:4x",
+        "class": "gap-x:4x",
         "css": "column-gap:var(--spacing-4x);"
       },
       {
-        "class": "column-gap:5x",
+        "class": "gap-x:5x",
         "css": "column-gap:var(--spacing-5x);"
       },
       {
-        "class": "column-gap:6x",
+        "class": "gap-x:6x",
         "css": "column-gap:var(--spacing-6x);"
       },
       {
-        "class": "column-gap:7x",
+        "class": "gap-x:7x",
         "css": "column-gap:var(--spacing-7x);"
       },
       {
-        "class": "column-gap:8x",
+        "class": "gap-x:8x",
         "css": "column-gap:var(--spacing-8x);"
       },
       {
-        "class": "column-gap:9x",
+        "class": "gap-x:9x",
         "css": "column-gap:var(--spacing-9x);"
       },
       {
-        "class": "column-gap:normal",
+        "class": "gap-x:normal",
         "css": "column-gap:normal;"
       },
       {
-        "class": "row-gap:0",
+        "class": "gap-y:0",
         "css": "row-gap:0;"
       },
       {
-        "class": "row-gap:1x",
+        "class": "gap-y:1x",
         "css": "row-gap:var(--spacing-1x);"
       },
       {
-        "class": "row-gap:2x",
+        "class": "gap-y:2x",
         "css": "row-gap:var(--spacing-2x);"
       },
       {
-        "class": "row-gap:3x",
+        "class": "gap-y:3x",
         "css": "row-gap:var(--spacing-3x);"
       },
       {
-        "class": "row-gap:4x",
+        "class": "gap-y:4x",
         "css": "row-gap:var(--spacing-4x);"
       },
       {
-        "class": "row-gap:5x",
+        "class": "gap-y:5x",
         "css": "row-gap:var(--spacing-5x);"
       },
       {
-        "class": "row-gap:6x",
+        "class": "gap-y:6x",
         "css": "row-gap:var(--spacing-6x);"
       },
       {
-        "class": "row-gap:7x",
+        "class": "gap-y:7x",
         "css": "row-gap:var(--spacing-7x);"
       },
       {
-        "class": "row-gap:8x",
+        "class": "gap-y:8x",
         "css": "row-gap:var(--spacing-8x);"
       },
       {
-        "class": "row-gap:9x",
+        "class": "gap-y:9x",
         "css": "row-gap:var(--spacing-9x);"
       },
       {
-        "class": "row-gap:normal",
+        "class": "gap-y:normal",
         "css": "row-gap:normal;"
       }
     ],
@@ -5642,11 +5642,11 @@
         "css": "rule:1px solid var(--color-border, #D9D9D9);"
       },
       {
-        "class": "column-rule",
+        "class": "rule-x",
         "css": "column-rule:1px solid var(--color-border, #D9D9D9);"
       },
       {
-        "class": "row-rule",
+        "class": "rule-y",
         "css": "row-rule:1px solid var(--color-border, #D9D9D9);"
       },
       {
@@ -5686,75 +5686,75 @@
         "css": "rule:unset;"
       },
       {
-        "class": "column-rule:[2px_solid_red]",
+        "class": "rule-x:[2px_solid_red]",
         "css": "column-rule:2px solid red;"
       },
       {
-        "class": "column-rule:[thin_dashed_currentColor]",
+        "class": "rule-x:[thin_dashed_currentColor]",
         "css": "column-rule:thin dashed currentColor;"
       },
       {
-        "class": "column-rule:[repeat(2,_1px_solid_red,_3px_dotted_blue)]",
+        "class": "rule-x:[repeat(2,_1px_solid_red,_3px_dotted_blue)]",
         "css": "column-rule:repeat(2, 1px solid red, 3px dotted blue);"
       },
       {
-        "class": "column-rule:$rule",
+        "class": "rule-x:$rule",
         "css": "column-rule:var(--rule);"
       },
       {
-        "class": "column-rule:inherit",
+        "class": "rule-x:inherit",
         "css": "column-rule:inherit;"
       },
       {
-        "class": "column-rule:initial",
+        "class": "rule-x:initial",
         "css": "column-rule:initial;"
       },
       {
-        "class": "column-rule:revert",
+        "class": "rule-x:revert",
         "css": "column-rule:revert;"
       },
       {
-        "class": "column-rule:revert-layer",
+        "class": "rule-x:revert-layer",
         "css": "column-rule:revert-layer;"
       },
       {
-        "class": "column-rule:unset",
+        "class": "rule-x:unset",
         "css": "column-rule:unset;"
       },
       {
-        "class": "row-rule:[2px_solid_red]",
+        "class": "rule-y:[2px_solid_red]",
         "css": "row-rule:2px solid red;"
       },
       {
-        "class": "row-rule:[thin_dashed_currentColor]",
+        "class": "rule-y:[thin_dashed_currentColor]",
         "css": "row-rule:thin dashed currentColor;"
       },
       {
-        "class": "row-rule:[repeat(2,_1px_solid_red,_3px_dotted_blue)]",
+        "class": "rule-y:[repeat(2,_1px_solid_red,_3px_dotted_blue)]",
         "css": "row-rule:repeat(2, 1px solid red, 3px dotted blue);"
       },
       {
-        "class": "row-rule:$rule",
+        "class": "rule-y:$rule",
         "css": "row-rule:var(--rule);"
       },
       {
-        "class": "row-rule:inherit",
+        "class": "rule-y:inherit",
         "css": "row-rule:inherit;"
       },
       {
-        "class": "row-rule:initial",
+        "class": "rule-y:initial",
         "css": "row-rule:initial;"
       },
       {
-        "class": "row-rule:revert",
+        "class": "rule-y:revert",
         "css": "row-rule:revert;"
       },
       {
-        "class": "row-rule:revert-layer",
+        "class": "rule-y:revert-layer",
         "css": "row-rule:revert-layer;"
       },
       {
-        "class": "row-rule:unset",
+        "class": "rule-y:unset",
         "css": "row-rule:unset;"
       }
     ],
@@ -5792,67 +5792,67 @@
         "css": "rule-break:unset;"
       },
       {
-        "class": "column-rule-break:normal",
+        "class": "rule-x-break:normal",
         "css": "column-rule-break:normal;"
       },
       {
-        "class": "column-rule-break:none",
+        "class": "rule-x-break:none",
         "css": "column-rule-break:none;"
       },
       {
-        "class": "column-rule-break:intersection",
+        "class": "rule-x-break:intersection",
         "css": "column-rule-break:intersection;"
       },
       {
-        "class": "column-rule-break:inherit",
+        "class": "rule-x-break:inherit",
         "css": "column-rule-break:inherit;"
       },
       {
-        "class": "column-rule-break:initial",
+        "class": "rule-x-break:initial",
         "css": "column-rule-break:initial;"
       },
       {
-        "class": "column-rule-break:revert",
+        "class": "rule-x-break:revert",
         "css": "column-rule-break:revert;"
       },
       {
-        "class": "column-rule-break:revert-layer",
+        "class": "rule-x-break:revert-layer",
         "css": "column-rule-break:revert-layer;"
       },
       {
-        "class": "column-rule-break:unset",
+        "class": "rule-x-break:unset",
         "css": "column-rule-break:unset;"
       },
       {
-        "class": "row-rule-break:normal",
+        "class": "rule-y-break:normal",
         "css": "row-rule-break:normal;"
       },
       {
-        "class": "row-rule-break:none",
+        "class": "rule-y-break:none",
         "css": "row-rule-break:none;"
       },
       {
-        "class": "row-rule-break:intersection",
+        "class": "rule-y-break:intersection",
         "css": "row-rule-break:intersection;"
       },
       {
-        "class": "row-rule-break:inherit",
+        "class": "rule-y-break:inherit",
         "css": "row-rule-break:inherit;"
       },
       {
-        "class": "row-rule-break:initial",
+        "class": "rule-y-break:initial",
         "css": "row-rule-break:initial;"
       },
       {
-        "class": "row-rule-break:revert",
+        "class": "rule-y-break:revert",
         "css": "row-rule-break:revert;"
       },
       {
-        "class": "row-rule-break:revert-layer",
+        "class": "rule-y-break:revert-layer",
         "css": "row-rule-break:revert-layer;"
       },
       {
-        "class": "row-rule-break:unset",
+        "class": "rule-y-break:unset",
         "css": "row-rule-break:unset;"
       }
     ],
@@ -7374,3035 +7374,3035 @@
         "css": "rule-color:var(--ruleColor);"
       },
       {
-        "class": "column-rule-color:gray-100",
+        "class": "rule-x-color:gray-100",
         "css": "column-rule-color:var(--color-gray-100);"
       },
       {
-        "class": "column-rule-color:gray-150",
+        "class": "rule-x-color:gray-150",
         "css": "column-rule-color:var(--color-gray-150);"
       },
       {
-        "class": "column-rule-color:gray-200",
+        "class": "rule-x-color:gray-200",
         "css": "column-rule-color:var(--color-gray-200);"
       },
       {
-        "class": "column-rule-color:gray-300",
+        "class": "rule-x-color:gray-300",
         "css": "column-rule-color:var(--color-gray-300);"
       },
       {
-        "class": "column-rule-color:gray-400",
+        "class": "rule-x-color:gray-400",
         "css": "column-rule-color:var(--color-gray-400);"
       },
       {
-        "class": "column-rule-color:gray-500",
+        "class": "rule-x-color:gray-500",
         "css": "column-rule-color:var(--color-gray-500);"
       },
       {
-        "class": "column-rule-color:gray-600",
+        "class": "rule-x-color:gray-600",
         "css": "column-rule-color:var(--color-gray-600);"
       },
       {
-        "class": "column-rule-color:gray-700",
+        "class": "rule-x-color:gray-700",
         "css": "column-rule-color:var(--color-gray-700);"
       },
       {
-        "class": "column-rule-color:gray-800",
+        "class": "rule-x-color:gray-800",
         "css": "column-rule-color:var(--color-gray-800);"
       },
       {
-        "class": "column-rule-color:gray-850",
+        "class": "rule-x-color:gray-850",
         "css": "column-rule-color:var(--color-gray-850);"
       },
       {
-        "class": "column-rule-color:gray-900",
+        "class": "rule-x-color:gray-900",
         "css": "column-rule-color:var(--color-gray-900);"
       },
       {
-        "class": "column-rule-color:gray-950",
+        "class": "rule-x-color:gray-950",
         "css": "column-rule-color:var(--color-gray-950);"
       },
       {
-        "class": "column-rule-color:mauve-100",
+        "class": "rule-x-color:mauve-100",
         "css": "column-rule-color:var(--color-mauve-100);"
       },
       {
-        "class": "column-rule-color:mauve-150",
+        "class": "rule-x-color:mauve-150",
         "css": "column-rule-color:var(--color-mauve-150);"
       },
       {
-        "class": "column-rule-color:mauve-200",
+        "class": "rule-x-color:mauve-200",
         "css": "column-rule-color:var(--color-mauve-200);"
       },
       {
-        "class": "column-rule-color:mauve-300",
+        "class": "rule-x-color:mauve-300",
         "css": "column-rule-color:var(--color-mauve-300);"
       },
       {
-        "class": "column-rule-color:mauve-400",
+        "class": "rule-x-color:mauve-400",
         "css": "column-rule-color:var(--color-mauve-400);"
       },
       {
-        "class": "column-rule-color:mauve-500",
+        "class": "rule-x-color:mauve-500",
         "css": "column-rule-color:var(--color-mauve-500);"
       },
       {
-        "class": "column-rule-color:mauve-600",
+        "class": "rule-x-color:mauve-600",
         "css": "column-rule-color:var(--color-mauve-600);"
       },
       {
-        "class": "column-rule-color:mauve-700",
+        "class": "rule-x-color:mauve-700",
         "css": "column-rule-color:var(--color-mauve-700);"
       },
       {
-        "class": "column-rule-color:mauve-800",
+        "class": "rule-x-color:mauve-800",
         "css": "column-rule-color:var(--color-mauve-800);"
       },
       {
-        "class": "column-rule-color:mauve-850",
+        "class": "rule-x-color:mauve-850",
         "css": "column-rule-color:var(--color-mauve-850);"
       },
       {
-        "class": "column-rule-color:mauve-900",
+        "class": "rule-x-color:mauve-900",
         "css": "column-rule-color:var(--color-mauve-900);"
       },
       {
-        "class": "column-rule-color:mauve-950",
+        "class": "rule-x-color:mauve-950",
         "css": "column-rule-color:var(--color-mauve-950);"
       },
       {
-        "class": "column-rule-color:slate-100",
+        "class": "rule-x-color:slate-100",
         "css": "column-rule-color:var(--color-slate-100);"
       },
       {
-        "class": "column-rule-color:slate-150",
+        "class": "rule-x-color:slate-150",
         "css": "column-rule-color:var(--color-slate-150);"
       },
       {
-        "class": "column-rule-color:slate-200",
+        "class": "rule-x-color:slate-200",
         "css": "column-rule-color:var(--color-slate-200);"
       },
       {
-        "class": "column-rule-color:slate-300",
+        "class": "rule-x-color:slate-300",
         "css": "column-rule-color:var(--color-slate-300);"
       },
       {
-        "class": "column-rule-color:slate-400",
+        "class": "rule-x-color:slate-400",
         "css": "column-rule-color:var(--color-slate-400);"
       },
       {
-        "class": "column-rule-color:slate-500",
+        "class": "rule-x-color:slate-500",
         "css": "column-rule-color:var(--color-slate-500);"
       },
       {
-        "class": "column-rule-color:slate-600",
+        "class": "rule-x-color:slate-600",
         "css": "column-rule-color:var(--color-slate-600);"
       },
       {
-        "class": "column-rule-color:slate-700",
+        "class": "rule-x-color:slate-700",
         "css": "column-rule-color:var(--color-slate-700);"
       },
       {
-        "class": "column-rule-color:slate-800",
+        "class": "rule-x-color:slate-800",
         "css": "column-rule-color:var(--color-slate-800);"
       },
       {
-        "class": "column-rule-color:slate-850",
+        "class": "rule-x-color:slate-850",
         "css": "column-rule-color:var(--color-slate-850);"
       },
       {
-        "class": "column-rule-color:slate-900",
+        "class": "rule-x-color:slate-900",
         "css": "column-rule-color:var(--color-slate-900);"
       },
       {
-        "class": "column-rule-color:slate-950",
+        "class": "rule-x-color:slate-950",
         "css": "column-rule-color:var(--color-slate-950);"
       },
       {
-        "class": "column-rule-color:sage-100",
+        "class": "rule-x-color:sage-100",
         "css": "column-rule-color:var(--color-sage-100);"
       },
       {
-        "class": "column-rule-color:sage-150",
+        "class": "rule-x-color:sage-150",
         "css": "column-rule-color:var(--color-sage-150);"
       },
       {
-        "class": "column-rule-color:sage-200",
+        "class": "rule-x-color:sage-200",
         "css": "column-rule-color:var(--color-sage-200);"
       },
       {
-        "class": "column-rule-color:sage-300",
+        "class": "rule-x-color:sage-300",
         "css": "column-rule-color:var(--color-sage-300);"
       },
       {
-        "class": "column-rule-color:sage-400",
+        "class": "rule-x-color:sage-400",
         "css": "column-rule-color:var(--color-sage-400);"
       },
       {
-        "class": "column-rule-color:sage-500",
+        "class": "rule-x-color:sage-500",
         "css": "column-rule-color:var(--color-sage-500);"
       },
       {
-        "class": "column-rule-color:sage-600",
+        "class": "rule-x-color:sage-600",
         "css": "column-rule-color:var(--color-sage-600);"
       },
       {
-        "class": "column-rule-color:sage-700",
+        "class": "rule-x-color:sage-700",
         "css": "column-rule-color:var(--color-sage-700);"
       },
       {
-        "class": "column-rule-color:sage-800",
+        "class": "rule-x-color:sage-800",
         "css": "column-rule-color:var(--color-sage-800);"
       },
       {
-        "class": "column-rule-color:sage-850",
+        "class": "rule-x-color:sage-850",
         "css": "column-rule-color:var(--color-sage-850);"
       },
       {
-        "class": "column-rule-color:sage-900",
+        "class": "rule-x-color:sage-900",
         "css": "column-rule-color:var(--color-sage-900);"
       },
       {
-        "class": "column-rule-color:sage-950",
+        "class": "rule-x-color:sage-950",
         "css": "column-rule-color:var(--color-sage-950);"
       },
       {
-        "class": "column-rule-color:olive-100",
+        "class": "rule-x-color:olive-100",
         "css": "column-rule-color:var(--color-olive-100);"
       },
       {
-        "class": "column-rule-color:olive-150",
+        "class": "rule-x-color:olive-150",
         "css": "column-rule-color:var(--color-olive-150);"
       },
       {
-        "class": "column-rule-color:olive-200",
+        "class": "rule-x-color:olive-200",
         "css": "column-rule-color:var(--color-olive-200);"
       },
       {
-        "class": "column-rule-color:olive-300",
+        "class": "rule-x-color:olive-300",
         "css": "column-rule-color:var(--color-olive-300);"
       },
       {
-        "class": "column-rule-color:olive-400",
+        "class": "rule-x-color:olive-400",
         "css": "column-rule-color:var(--color-olive-400);"
       },
       {
-        "class": "column-rule-color:olive-500",
+        "class": "rule-x-color:olive-500",
         "css": "column-rule-color:var(--color-olive-500);"
       },
       {
-        "class": "column-rule-color:olive-600",
+        "class": "rule-x-color:olive-600",
         "css": "column-rule-color:var(--color-olive-600);"
       },
       {
-        "class": "column-rule-color:olive-700",
+        "class": "rule-x-color:olive-700",
         "css": "column-rule-color:var(--color-olive-700);"
       },
       {
-        "class": "column-rule-color:olive-800",
+        "class": "rule-x-color:olive-800",
         "css": "column-rule-color:var(--color-olive-800);"
       },
       {
-        "class": "column-rule-color:olive-850",
+        "class": "rule-x-color:olive-850",
         "css": "column-rule-color:var(--color-olive-850);"
       },
       {
-        "class": "column-rule-color:olive-900",
+        "class": "rule-x-color:olive-900",
         "css": "column-rule-color:var(--color-olive-900);"
       },
       {
-        "class": "column-rule-color:olive-950",
+        "class": "rule-x-color:olive-950",
         "css": "column-rule-color:var(--color-olive-950);"
       },
       {
-        "class": "column-rule-color:sand-100",
+        "class": "rule-x-color:sand-100",
         "css": "column-rule-color:var(--color-sand-100);"
       },
       {
-        "class": "column-rule-color:sand-150",
+        "class": "rule-x-color:sand-150",
         "css": "column-rule-color:var(--color-sand-150);"
       },
       {
-        "class": "column-rule-color:sand-200",
+        "class": "rule-x-color:sand-200",
         "css": "column-rule-color:var(--color-sand-200);"
       },
       {
-        "class": "column-rule-color:sand-300",
+        "class": "rule-x-color:sand-300",
         "css": "column-rule-color:var(--color-sand-300);"
       },
       {
-        "class": "column-rule-color:sand-400",
+        "class": "rule-x-color:sand-400",
         "css": "column-rule-color:var(--color-sand-400);"
       },
       {
-        "class": "column-rule-color:sand-500",
+        "class": "rule-x-color:sand-500",
         "css": "column-rule-color:var(--color-sand-500);"
       },
       {
-        "class": "column-rule-color:sand-600",
+        "class": "rule-x-color:sand-600",
         "css": "column-rule-color:var(--color-sand-600);"
       },
       {
-        "class": "column-rule-color:sand-700",
+        "class": "rule-x-color:sand-700",
         "css": "column-rule-color:var(--color-sand-700);"
       },
       {
-        "class": "column-rule-color:sand-800",
+        "class": "rule-x-color:sand-800",
         "css": "column-rule-color:var(--color-sand-800);"
       },
       {
-        "class": "column-rule-color:sand-850",
+        "class": "rule-x-color:sand-850",
         "css": "column-rule-color:var(--color-sand-850);"
       },
       {
-        "class": "column-rule-color:sand-900",
+        "class": "rule-x-color:sand-900",
         "css": "column-rule-color:var(--color-sand-900);"
       },
       {
-        "class": "column-rule-color:sand-950",
+        "class": "rule-x-color:sand-950",
         "css": "column-rule-color:var(--color-sand-950);"
       },
       {
-        "class": "column-rule-color:tomato-100",
+        "class": "rule-x-color:tomato-100",
         "css": "column-rule-color:var(--color-tomato-100);"
       },
       {
-        "class": "column-rule-color:tomato-150",
+        "class": "rule-x-color:tomato-150",
         "css": "column-rule-color:var(--color-tomato-150);"
       },
       {
-        "class": "column-rule-color:tomato-200",
+        "class": "rule-x-color:tomato-200",
         "css": "column-rule-color:var(--color-tomato-200);"
       },
       {
-        "class": "column-rule-color:tomato-300",
+        "class": "rule-x-color:tomato-300",
         "css": "column-rule-color:var(--color-tomato-300);"
       },
       {
-        "class": "column-rule-color:tomato-400",
+        "class": "rule-x-color:tomato-400",
         "css": "column-rule-color:var(--color-tomato-400);"
       },
       {
-        "class": "column-rule-color:tomato-500",
+        "class": "rule-x-color:tomato-500",
         "css": "column-rule-color:var(--color-tomato-500);"
       },
       {
-        "class": "column-rule-color:tomato-600",
+        "class": "rule-x-color:tomato-600",
         "css": "column-rule-color:var(--color-tomato-600);"
       },
       {
-        "class": "column-rule-color:tomato-700",
+        "class": "rule-x-color:tomato-700",
         "css": "column-rule-color:var(--color-tomato-700);"
       },
       {
-        "class": "column-rule-color:tomato-800",
+        "class": "rule-x-color:tomato-800",
         "css": "column-rule-color:var(--color-tomato-800);"
       },
       {
-        "class": "column-rule-color:tomato-850",
+        "class": "rule-x-color:tomato-850",
         "css": "column-rule-color:var(--color-tomato-850);"
       },
       {
-        "class": "column-rule-color:tomato-900",
+        "class": "rule-x-color:tomato-900",
         "css": "column-rule-color:var(--color-tomato-900);"
       },
       {
-        "class": "column-rule-color:tomato-950",
+        "class": "rule-x-color:tomato-950",
         "css": "column-rule-color:var(--color-tomato-950);"
       },
       {
-        "class": "column-rule-color:red-100",
+        "class": "rule-x-color:red-100",
         "css": "column-rule-color:var(--color-red-100);"
       },
       {
-        "class": "column-rule-color:red-150",
+        "class": "rule-x-color:red-150",
         "css": "column-rule-color:var(--color-red-150);"
       },
       {
-        "class": "column-rule-color:red-200",
+        "class": "rule-x-color:red-200",
         "css": "column-rule-color:var(--color-red-200);"
       },
       {
-        "class": "column-rule-color:red-300",
+        "class": "rule-x-color:red-300",
         "css": "column-rule-color:var(--color-red-300);"
       },
       {
-        "class": "column-rule-color:red-400",
+        "class": "rule-x-color:red-400",
         "css": "column-rule-color:var(--color-red-400);"
       },
       {
-        "class": "column-rule-color:red-500",
+        "class": "rule-x-color:red-500",
         "css": "column-rule-color:var(--color-red-500);"
       },
       {
-        "class": "column-rule-color:red-600",
+        "class": "rule-x-color:red-600",
         "css": "column-rule-color:var(--color-red-600);"
       },
       {
-        "class": "column-rule-color:red-700",
+        "class": "rule-x-color:red-700",
         "css": "column-rule-color:var(--color-red-700);"
       },
       {
-        "class": "column-rule-color:red-800",
+        "class": "rule-x-color:red-800",
         "css": "column-rule-color:var(--color-red-800);"
       },
       {
-        "class": "column-rule-color:red-850",
+        "class": "rule-x-color:red-850",
         "css": "column-rule-color:var(--color-red-850);"
       },
       {
-        "class": "column-rule-color:red-900",
+        "class": "rule-x-color:red-900",
         "css": "column-rule-color:var(--color-red-900);"
       },
       {
-        "class": "column-rule-color:red-950",
+        "class": "rule-x-color:red-950",
         "css": "column-rule-color:var(--color-red-950);"
       },
       {
-        "class": "column-rule-color:ruby-100",
+        "class": "rule-x-color:ruby-100",
         "css": "column-rule-color:var(--color-ruby-100);"
       },
       {
-        "class": "column-rule-color:ruby-150",
+        "class": "rule-x-color:ruby-150",
         "css": "column-rule-color:var(--color-ruby-150);"
       },
       {
-        "class": "column-rule-color:ruby-200",
+        "class": "rule-x-color:ruby-200",
         "css": "column-rule-color:var(--color-ruby-200);"
       },
       {
-        "class": "column-rule-color:ruby-300",
+        "class": "rule-x-color:ruby-300",
         "css": "column-rule-color:var(--color-ruby-300);"
       },
       {
-        "class": "column-rule-color:ruby-400",
+        "class": "rule-x-color:ruby-400",
         "css": "column-rule-color:var(--color-ruby-400);"
       },
       {
-        "class": "column-rule-color:ruby-500",
+        "class": "rule-x-color:ruby-500",
         "css": "column-rule-color:var(--color-ruby-500);"
       },
       {
-        "class": "column-rule-color:ruby-600",
+        "class": "rule-x-color:ruby-600",
         "css": "column-rule-color:var(--color-ruby-600);"
       },
       {
-        "class": "column-rule-color:ruby-700",
+        "class": "rule-x-color:ruby-700",
         "css": "column-rule-color:var(--color-ruby-700);"
       },
       {
-        "class": "column-rule-color:ruby-800",
+        "class": "rule-x-color:ruby-800",
         "css": "column-rule-color:var(--color-ruby-800);"
       },
       {
-        "class": "column-rule-color:ruby-850",
+        "class": "rule-x-color:ruby-850",
         "css": "column-rule-color:var(--color-ruby-850);"
       },
       {
-        "class": "column-rule-color:ruby-900",
+        "class": "rule-x-color:ruby-900",
         "css": "column-rule-color:var(--color-ruby-900);"
       },
       {
-        "class": "column-rule-color:ruby-950",
+        "class": "rule-x-color:ruby-950",
         "css": "column-rule-color:var(--color-ruby-950);"
       },
       {
-        "class": "column-rule-color:crimson-100",
+        "class": "rule-x-color:crimson-100",
         "css": "column-rule-color:var(--color-crimson-100);"
       },
       {
-        "class": "column-rule-color:crimson-150",
+        "class": "rule-x-color:crimson-150",
         "css": "column-rule-color:var(--color-crimson-150);"
       },
       {
-        "class": "column-rule-color:crimson-200",
+        "class": "rule-x-color:crimson-200",
         "css": "column-rule-color:var(--color-crimson-200);"
       },
       {
-        "class": "column-rule-color:crimson-300",
+        "class": "rule-x-color:crimson-300",
         "css": "column-rule-color:var(--color-crimson-300);"
       },
       {
-        "class": "column-rule-color:crimson-400",
+        "class": "rule-x-color:crimson-400",
         "css": "column-rule-color:var(--color-crimson-400);"
       },
       {
-        "class": "column-rule-color:crimson-500",
+        "class": "rule-x-color:crimson-500",
         "css": "column-rule-color:var(--color-crimson-500);"
       },
       {
-        "class": "column-rule-color:crimson-600",
+        "class": "rule-x-color:crimson-600",
         "css": "column-rule-color:var(--color-crimson-600);"
       },
       {
-        "class": "column-rule-color:crimson-700",
+        "class": "rule-x-color:crimson-700",
         "css": "column-rule-color:var(--color-crimson-700);"
       },
       {
-        "class": "column-rule-color:crimson-800",
+        "class": "rule-x-color:crimson-800",
         "css": "column-rule-color:var(--color-crimson-800);"
       },
       {
-        "class": "column-rule-color:crimson-850",
+        "class": "rule-x-color:crimson-850",
         "css": "column-rule-color:var(--color-crimson-850);"
       },
       {
-        "class": "column-rule-color:crimson-900",
+        "class": "rule-x-color:crimson-900",
         "css": "column-rule-color:var(--color-crimson-900);"
       },
       {
-        "class": "column-rule-color:crimson-950",
+        "class": "rule-x-color:crimson-950",
         "css": "column-rule-color:var(--color-crimson-950);"
       },
       {
-        "class": "column-rule-color:pink-100",
+        "class": "rule-x-color:pink-100",
         "css": "column-rule-color:var(--color-pink-100);"
       },
       {
-        "class": "column-rule-color:pink-150",
+        "class": "rule-x-color:pink-150",
         "css": "column-rule-color:var(--color-pink-150);"
       },
       {
-        "class": "column-rule-color:pink-200",
+        "class": "rule-x-color:pink-200",
         "css": "column-rule-color:var(--color-pink-200);"
       },
       {
-        "class": "column-rule-color:pink-300",
+        "class": "rule-x-color:pink-300",
         "css": "column-rule-color:var(--color-pink-300);"
       },
       {
-        "class": "column-rule-color:pink-400",
+        "class": "rule-x-color:pink-400",
         "css": "column-rule-color:var(--color-pink-400);"
       },
       {
-        "class": "column-rule-color:pink-500",
+        "class": "rule-x-color:pink-500",
         "css": "column-rule-color:var(--color-pink-500);"
       },
       {
-        "class": "column-rule-color:pink-600",
+        "class": "rule-x-color:pink-600",
         "css": "column-rule-color:var(--color-pink-600);"
       },
       {
-        "class": "column-rule-color:pink-700",
+        "class": "rule-x-color:pink-700",
         "css": "column-rule-color:var(--color-pink-700);"
       },
       {
-        "class": "column-rule-color:pink-800",
+        "class": "rule-x-color:pink-800",
         "css": "column-rule-color:var(--color-pink-800);"
       },
       {
-        "class": "column-rule-color:pink-850",
+        "class": "rule-x-color:pink-850",
         "css": "column-rule-color:var(--color-pink-850);"
       },
       {
-        "class": "column-rule-color:pink-900",
+        "class": "rule-x-color:pink-900",
         "css": "column-rule-color:var(--color-pink-900);"
       },
       {
-        "class": "column-rule-color:pink-950",
+        "class": "rule-x-color:pink-950",
         "css": "column-rule-color:var(--color-pink-950);"
       },
       {
-        "class": "column-rule-color:plum-100",
+        "class": "rule-x-color:plum-100",
         "css": "column-rule-color:var(--color-plum-100);"
       },
       {
-        "class": "column-rule-color:plum-150",
+        "class": "rule-x-color:plum-150",
         "css": "column-rule-color:var(--color-plum-150);"
       },
       {
-        "class": "column-rule-color:plum-200",
+        "class": "rule-x-color:plum-200",
         "css": "column-rule-color:var(--color-plum-200);"
       },
       {
-        "class": "column-rule-color:plum-300",
+        "class": "rule-x-color:plum-300",
         "css": "column-rule-color:var(--color-plum-300);"
       },
       {
-        "class": "column-rule-color:plum-400",
+        "class": "rule-x-color:plum-400",
         "css": "column-rule-color:var(--color-plum-400);"
       },
       {
-        "class": "column-rule-color:plum-500",
+        "class": "rule-x-color:plum-500",
         "css": "column-rule-color:var(--color-plum-500);"
       },
       {
-        "class": "column-rule-color:plum-600",
+        "class": "rule-x-color:plum-600",
         "css": "column-rule-color:var(--color-plum-600);"
       },
       {
-        "class": "column-rule-color:plum-700",
+        "class": "rule-x-color:plum-700",
         "css": "column-rule-color:var(--color-plum-700);"
       },
       {
-        "class": "column-rule-color:plum-800",
+        "class": "rule-x-color:plum-800",
         "css": "column-rule-color:var(--color-plum-800);"
       },
       {
-        "class": "column-rule-color:plum-850",
+        "class": "rule-x-color:plum-850",
         "css": "column-rule-color:var(--color-plum-850);"
       },
       {
-        "class": "column-rule-color:plum-900",
+        "class": "rule-x-color:plum-900",
         "css": "column-rule-color:var(--color-plum-900);"
       },
       {
-        "class": "column-rule-color:plum-950",
+        "class": "rule-x-color:plum-950",
         "css": "column-rule-color:var(--color-plum-950);"
       },
       {
-        "class": "column-rule-color:purple-100",
+        "class": "rule-x-color:purple-100",
         "css": "column-rule-color:var(--color-purple-100);"
       },
       {
-        "class": "column-rule-color:purple-150",
+        "class": "rule-x-color:purple-150",
         "css": "column-rule-color:var(--color-purple-150);"
       },
       {
-        "class": "column-rule-color:purple-200",
+        "class": "rule-x-color:purple-200",
         "css": "column-rule-color:var(--color-purple-200);"
       },
       {
-        "class": "column-rule-color:purple-300",
+        "class": "rule-x-color:purple-300",
         "css": "column-rule-color:var(--color-purple-300);"
       },
       {
-        "class": "column-rule-color:purple-400",
+        "class": "rule-x-color:purple-400",
         "css": "column-rule-color:var(--color-purple-400);"
       },
       {
-        "class": "column-rule-color:purple-500",
+        "class": "rule-x-color:purple-500",
         "css": "column-rule-color:var(--color-purple-500);"
       },
       {
-        "class": "column-rule-color:purple-600",
+        "class": "rule-x-color:purple-600",
         "css": "column-rule-color:var(--color-purple-600);"
       },
       {
-        "class": "column-rule-color:purple-700",
+        "class": "rule-x-color:purple-700",
         "css": "column-rule-color:var(--color-purple-700);"
       },
       {
-        "class": "column-rule-color:purple-800",
+        "class": "rule-x-color:purple-800",
         "css": "column-rule-color:var(--color-purple-800);"
       },
       {
-        "class": "column-rule-color:purple-850",
+        "class": "rule-x-color:purple-850",
         "css": "column-rule-color:var(--color-purple-850);"
       },
       {
-        "class": "column-rule-color:purple-900",
+        "class": "rule-x-color:purple-900",
         "css": "column-rule-color:var(--color-purple-900);"
       },
       {
-        "class": "column-rule-color:purple-950",
+        "class": "rule-x-color:purple-950",
         "css": "column-rule-color:var(--color-purple-950);"
       },
       {
-        "class": "column-rule-color:violet-100",
+        "class": "rule-x-color:violet-100",
         "css": "column-rule-color:var(--color-violet-100);"
       },
       {
-        "class": "column-rule-color:violet-150",
+        "class": "rule-x-color:violet-150",
         "css": "column-rule-color:var(--color-violet-150);"
       },
       {
-        "class": "column-rule-color:violet-200",
+        "class": "rule-x-color:violet-200",
         "css": "column-rule-color:var(--color-violet-200);"
       },
       {
-        "class": "column-rule-color:violet-300",
+        "class": "rule-x-color:violet-300",
         "css": "column-rule-color:var(--color-violet-300);"
       },
       {
-        "class": "column-rule-color:violet-400",
+        "class": "rule-x-color:violet-400",
         "css": "column-rule-color:var(--color-violet-400);"
       },
       {
-        "class": "column-rule-color:violet-500",
+        "class": "rule-x-color:violet-500",
         "css": "column-rule-color:var(--color-violet-500);"
       },
       {
-        "class": "column-rule-color:violet-600",
+        "class": "rule-x-color:violet-600",
         "css": "column-rule-color:var(--color-violet-600);"
       },
       {
-        "class": "column-rule-color:violet-700",
+        "class": "rule-x-color:violet-700",
         "css": "column-rule-color:var(--color-violet-700);"
       },
       {
-        "class": "column-rule-color:violet-800",
+        "class": "rule-x-color:violet-800",
         "css": "column-rule-color:var(--color-violet-800);"
       },
       {
-        "class": "column-rule-color:violet-850",
+        "class": "rule-x-color:violet-850",
         "css": "column-rule-color:var(--color-violet-850);"
       },
       {
-        "class": "column-rule-color:violet-900",
+        "class": "rule-x-color:violet-900",
         "css": "column-rule-color:var(--color-violet-900);"
       },
       {
-        "class": "column-rule-color:violet-950",
+        "class": "rule-x-color:violet-950",
         "css": "column-rule-color:var(--color-violet-950);"
       },
       {
-        "class": "column-rule-color:iris-100",
+        "class": "rule-x-color:iris-100",
         "css": "column-rule-color:var(--color-iris-100);"
       },
       {
-        "class": "column-rule-color:iris-150",
+        "class": "rule-x-color:iris-150",
         "css": "column-rule-color:var(--color-iris-150);"
       },
       {
-        "class": "column-rule-color:iris-200",
+        "class": "rule-x-color:iris-200",
         "css": "column-rule-color:var(--color-iris-200);"
       },
       {
-        "class": "column-rule-color:iris-300",
+        "class": "rule-x-color:iris-300",
         "css": "column-rule-color:var(--color-iris-300);"
       },
       {
-        "class": "column-rule-color:iris-400",
+        "class": "rule-x-color:iris-400",
         "css": "column-rule-color:var(--color-iris-400);"
       },
       {
-        "class": "column-rule-color:iris-500",
+        "class": "rule-x-color:iris-500",
         "css": "column-rule-color:var(--color-iris-500);"
       },
       {
-        "class": "column-rule-color:iris-600",
+        "class": "rule-x-color:iris-600",
         "css": "column-rule-color:var(--color-iris-600);"
       },
       {
-        "class": "column-rule-color:iris-700",
+        "class": "rule-x-color:iris-700",
         "css": "column-rule-color:var(--color-iris-700);"
       },
       {
-        "class": "column-rule-color:iris-800",
+        "class": "rule-x-color:iris-800",
         "css": "column-rule-color:var(--color-iris-800);"
       },
       {
-        "class": "column-rule-color:iris-850",
+        "class": "rule-x-color:iris-850",
         "css": "column-rule-color:var(--color-iris-850);"
       },
       {
-        "class": "column-rule-color:iris-900",
+        "class": "rule-x-color:iris-900",
         "css": "column-rule-color:var(--color-iris-900);"
       },
       {
-        "class": "column-rule-color:iris-950",
+        "class": "rule-x-color:iris-950",
         "css": "column-rule-color:var(--color-iris-950);"
       },
       {
-        "class": "column-rule-color:indigo-100",
+        "class": "rule-x-color:indigo-100",
         "css": "column-rule-color:var(--color-indigo-100);"
       },
       {
-        "class": "column-rule-color:indigo-150",
+        "class": "rule-x-color:indigo-150",
         "css": "column-rule-color:var(--color-indigo-150);"
       },
       {
-        "class": "column-rule-color:indigo-200",
+        "class": "rule-x-color:indigo-200",
         "css": "column-rule-color:var(--color-indigo-200);"
       },
       {
-        "class": "column-rule-color:indigo-300",
+        "class": "rule-x-color:indigo-300",
         "css": "column-rule-color:var(--color-indigo-300);"
       },
       {
-        "class": "column-rule-color:indigo-400",
+        "class": "rule-x-color:indigo-400",
         "css": "column-rule-color:var(--color-indigo-400);"
       },
       {
-        "class": "column-rule-color:indigo-500",
+        "class": "rule-x-color:indigo-500",
         "css": "column-rule-color:var(--color-indigo-500);"
       },
       {
-        "class": "column-rule-color:indigo-600",
+        "class": "rule-x-color:indigo-600",
         "css": "column-rule-color:var(--color-indigo-600);"
       },
       {
-        "class": "column-rule-color:indigo-700",
+        "class": "rule-x-color:indigo-700",
         "css": "column-rule-color:var(--color-indigo-700);"
       },
       {
-        "class": "column-rule-color:indigo-800",
+        "class": "rule-x-color:indigo-800",
         "css": "column-rule-color:var(--color-indigo-800);"
       },
       {
-        "class": "column-rule-color:indigo-850",
+        "class": "rule-x-color:indigo-850",
         "css": "column-rule-color:var(--color-indigo-850);"
       },
       {
-        "class": "column-rule-color:indigo-900",
+        "class": "rule-x-color:indigo-900",
         "css": "column-rule-color:var(--color-indigo-900);"
       },
       {
-        "class": "column-rule-color:indigo-950",
+        "class": "rule-x-color:indigo-950",
         "css": "column-rule-color:var(--color-indigo-950);"
       },
       {
-        "class": "column-rule-color:blue-100",
+        "class": "rule-x-color:blue-100",
         "css": "column-rule-color:var(--color-blue-100);"
       },
       {
-        "class": "column-rule-color:blue-150",
+        "class": "rule-x-color:blue-150",
         "css": "column-rule-color:var(--color-blue-150);"
       },
       {
-        "class": "column-rule-color:blue-200",
+        "class": "rule-x-color:blue-200",
         "css": "column-rule-color:var(--color-blue-200);"
       },
       {
-        "class": "column-rule-color:blue-300",
+        "class": "rule-x-color:blue-300",
         "css": "column-rule-color:var(--color-blue-300);"
       },
       {
-        "class": "column-rule-color:blue-400",
+        "class": "rule-x-color:blue-400",
         "css": "column-rule-color:var(--color-blue-400);"
       },
       {
-        "class": "column-rule-color:blue-500",
+        "class": "rule-x-color:blue-500",
         "css": "column-rule-color:var(--color-blue-500);"
       },
       {
-        "class": "column-rule-color:blue-600",
+        "class": "rule-x-color:blue-600",
         "css": "column-rule-color:var(--color-blue-600);"
       },
       {
-        "class": "column-rule-color:blue-700",
+        "class": "rule-x-color:blue-700",
         "css": "column-rule-color:var(--color-blue-700);"
       },
       {
-        "class": "column-rule-color:blue-800",
+        "class": "rule-x-color:blue-800",
         "css": "column-rule-color:var(--color-blue-800);"
       },
       {
-        "class": "column-rule-color:blue-850",
+        "class": "rule-x-color:blue-850",
         "css": "column-rule-color:var(--color-blue-850);"
       },
       {
-        "class": "column-rule-color:blue-900",
+        "class": "rule-x-color:blue-900",
         "css": "column-rule-color:var(--color-blue-900);"
       },
       {
-        "class": "column-rule-color:blue-950",
+        "class": "rule-x-color:blue-950",
         "css": "column-rule-color:var(--color-blue-950);"
       },
       {
-        "class": "column-rule-color:cyan-100",
+        "class": "rule-x-color:cyan-100",
         "css": "column-rule-color:var(--color-cyan-100);"
       },
       {
-        "class": "column-rule-color:cyan-150",
+        "class": "rule-x-color:cyan-150",
         "css": "column-rule-color:var(--color-cyan-150);"
       },
       {
-        "class": "column-rule-color:cyan-200",
+        "class": "rule-x-color:cyan-200",
         "css": "column-rule-color:var(--color-cyan-200);"
       },
       {
-        "class": "column-rule-color:cyan-300",
+        "class": "rule-x-color:cyan-300",
         "css": "column-rule-color:var(--color-cyan-300);"
       },
       {
-        "class": "column-rule-color:cyan-400",
+        "class": "rule-x-color:cyan-400",
         "css": "column-rule-color:var(--color-cyan-400);"
       },
       {
-        "class": "column-rule-color:cyan-500",
+        "class": "rule-x-color:cyan-500",
         "css": "column-rule-color:var(--color-cyan-500);"
       },
       {
-        "class": "column-rule-color:cyan-600",
+        "class": "rule-x-color:cyan-600",
         "css": "column-rule-color:var(--color-cyan-600);"
       },
       {
-        "class": "column-rule-color:cyan-700",
+        "class": "rule-x-color:cyan-700",
         "css": "column-rule-color:var(--color-cyan-700);"
       },
       {
-        "class": "column-rule-color:cyan-800",
+        "class": "rule-x-color:cyan-800",
         "css": "column-rule-color:var(--color-cyan-800);"
       },
       {
-        "class": "column-rule-color:cyan-850",
+        "class": "rule-x-color:cyan-850",
         "css": "column-rule-color:var(--color-cyan-850);"
       },
       {
-        "class": "column-rule-color:cyan-900",
+        "class": "rule-x-color:cyan-900",
         "css": "column-rule-color:var(--color-cyan-900);"
       },
       {
-        "class": "column-rule-color:cyan-950",
+        "class": "rule-x-color:cyan-950",
         "css": "column-rule-color:var(--color-cyan-950);"
       },
       {
-        "class": "column-rule-color:teal-100",
+        "class": "rule-x-color:teal-100",
         "css": "column-rule-color:var(--color-teal-100);"
       },
       {
-        "class": "column-rule-color:teal-150",
+        "class": "rule-x-color:teal-150",
         "css": "column-rule-color:var(--color-teal-150);"
       },
       {
-        "class": "column-rule-color:teal-200",
+        "class": "rule-x-color:teal-200",
         "css": "column-rule-color:var(--color-teal-200);"
       },
       {
-        "class": "column-rule-color:teal-300",
+        "class": "rule-x-color:teal-300",
         "css": "column-rule-color:var(--color-teal-300);"
       },
       {
-        "class": "column-rule-color:teal-400",
+        "class": "rule-x-color:teal-400",
         "css": "column-rule-color:var(--color-teal-400);"
       },
       {
-        "class": "column-rule-color:teal-500",
+        "class": "rule-x-color:teal-500",
         "css": "column-rule-color:var(--color-teal-500);"
       },
       {
-        "class": "column-rule-color:teal-600",
+        "class": "rule-x-color:teal-600",
         "css": "column-rule-color:var(--color-teal-600);"
       },
       {
-        "class": "column-rule-color:teal-700",
+        "class": "rule-x-color:teal-700",
         "css": "column-rule-color:var(--color-teal-700);"
       },
       {
-        "class": "column-rule-color:teal-800",
+        "class": "rule-x-color:teal-800",
         "css": "column-rule-color:var(--color-teal-800);"
       },
       {
-        "class": "column-rule-color:teal-850",
+        "class": "rule-x-color:teal-850",
         "css": "column-rule-color:var(--color-teal-850);"
       },
       {
-        "class": "column-rule-color:teal-900",
+        "class": "rule-x-color:teal-900",
         "css": "column-rule-color:var(--color-teal-900);"
       },
       {
-        "class": "column-rule-color:teal-950",
+        "class": "rule-x-color:teal-950",
         "css": "column-rule-color:var(--color-teal-950);"
       },
       {
-        "class": "column-rule-color:jade-100",
+        "class": "rule-x-color:jade-100",
         "css": "column-rule-color:var(--color-jade-100);"
       },
       {
-        "class": "column-rule-color:jade-150",
+        "class": "rule-x-color:jade-150",
         "css": "column-rule-color:var(--color-jade-150);"
       },
       {
-        "class": "column-rule-color:jade-200",
+        "class": "rule-x-color:jade-200",
         "css": "column-rule-color:var(--color-jade-200);"
       },
       {
-        "class": "column-rule-color:jade-300",
+        "class": "rule-x-color:jade-300",
         "css": "column-rule-color:var(--color-jade-300);"
       },
       {
-        "class": "column-rule-color:jade-400",
+        "class": "rule-x-color:jade-400",
         "css": "column-rule-color:var(--color-jade-400);"
       },
       {
-        "class": "column-rule-color:jade-500",
+        "class": "rule-x-color:jade-500",
         "css": "column-rule-color:var(--color-jade-500);"
       },
       {
-        "class": "column-rule-color:jade-600",
+        "class": "rule-x-color:jade-600",
         "css": "column-rule-color:var(--color-jade-600);"
       },
       {
-        "class": "column-rule-color:jade-700",
+        "class": "rule-x-color:jade-700",
         "css": "column-rule-color:var(--color-jade-700);"
       },
       {
-        "class": "column-rule-color:jade-800",
+        "class": "rule-x-color:jade-800",
         "css": "column-rule-color:var(--color-jade-800);"
       },
       {
-        "class": "column-rule-color:jade-850",
+        "class": "rule-x-color:jade-850",
         "css": "column-rule-color:var(--color-jade-850);"
       },
       {
-        "class": "column-rule-color:jade-900",
+        "class": "rule-x-color:jade-900",
         "css": "column-rule-color:var(--color-jade-900);"
       },
       {
-        "class": "column-rule-color:jade-950",
+        "class": "rule-x-color:jade-950",
         "css": "column-rule-color:var(--color-jade-950);"
       },
       {
-        "class": "column-rule-color:green-100",
+        "class": "rule-x-color:green-100",
         "css": "column-rule-color:var(--color-green-100);"
       },
       {
-        "class": "column-rule-color:green-150",
+        "class": "rule-x-color:green-150",
         "css": "column-rule-color:var(--color-green-150);"
       },
       {
-        "class": "column-rule-color:green-200",
+        "class": "rule-x-color:green-200",
         "css": "column-rule-color:var(--color-green-200);"
       },
       {
-        "class": "column-rule-color:green-300",
+        "class": "rule-x-color:green-300",
         "css": "column-rule-color:var(--color-green-300);"
       },
       {
-        "class": "column-rule-color:green-400",
+        "class": "rule-x-color:green-400",
         "css": "column-rule-color:var(--color-green-400);"
       },
       {
-        "class": "column-rule-color:green-500",
+        "class": "rule-x-color:green-500",
         "css": "column-rule-color:var(--color-green-500);"
       },
       {
-        "class": "column-rule-color:green-600",
+        "class": "rule-x-color:green-600",
         "css": "column-rule-color:var(--color-green-600);"
       },
       {
-        "class": "column-rule-color:green-700",
+        "class": "rule-x-color:green-700",
         "css": "column-rule-color:var(--color-green-700);"
       },
       {
-        "class": "column-rule-color:green-800",
+        "class": "rule-x-color:green-800",
         "css": "column-rule-color:var(--color-green-800);"
       },
       {
-        "class": "column-rule-color:green-850",
+        "class": "rule-x-color:green-850",
         "css": "column-rule-color:var(--color-green-850);"
       },
       {
-        "class": "column-rule-color:green-900",
+        "class": "rule-x-color:green-900",
         "css": "column-rule-color:var(--color-green-900);"
       },
       {
-        "class": "column-rule-color:green-950",
+        "class": "rule-x-color:green-950",
         "css": "column-rule-color:var(--color-green-950);"
       },
       {
-        "class": "column-rule-color:grass-100",
+        "class": "rule-x-color:grass-100",
         "css": "column-rule-color:var(--color-grass-100);"
       },
       {
-        "class": "column-rule-color:grass-150",
+        "class": "rule-x-color:grass-150",
         "css": "column-rule-color:var(--color-grass-150);"
       },
       {
-        "class": "column-rule-color:grass-200",
+        "class": "rule-x-color:grass-200",
         "css": "column-rule-color:var(--color-grass-200);"
       },
       {
-        "class": "column-rule-color:grass-300",
+        "class": "rule-x-color:grass-300",
         "css": "column-rule-color:var(--color-grass-300);"
       },
       {
-        "class": "column-rule-color:grass-400",
+        "class": "rule-x-color:grass-400",
         "css": "column-rule-color:var(--color-grass-400);"
       },
       {
-        "class": "column-rule-color:grass-500",
+        "class": "rule-x-color:grass-500",
         "css": "column-rule-color:var(--color-grass-500);"
       },
       {
-        "class": "column-rule-color:grass-600",
+        "class": "rule-x-color:grass-600",
         "css": "column-rule-color:var(--color-grass-600);"
       },
       {
-        "class": "column-rule-color:grass-700",
+        "class": "rule-x-color:grass-700",
         "css": "column-rule-color:var(--color-grass-700);"
       },
       {
-        "class": "column-rule-color:grass-800",
+        "class": "rule-x-color:grass-800",
         "css": "column-rule-color:var(--color-grass-800);"
       },
       {
-        "class": "column-rule-color:grass-850",
+        "class": "rule-x-color:grass-850",
         "css": "column-rule-color:var(--color-grass-850);"
       },
       {
-        "class": "column-rule-color:grass-900",
+        "class": "rule-x-color:grass-900",
         "css": "column-rule-color:var(--color-grass-900);"
       },
       {
-        "class": "column-rule-color:grass-950",
+        "class": "rule-x-color:grass-950",
         "css": "column-rule-color:var(--color-grass-950);"
       },
       {
-        "class": "column-rule-color:brown-100",
+        "class": "rule-x-color:brown-100",
         "css": "column-rule-color:var(--color-brown-100);"
       },
       {
-        "class": "column-rule-color:brown-150",
+        "class": "rule-x-color:brown-150",
         "css": "column-rule-color:var(--color-brown-150);"
       },
       {
-        "class": "column-rule-color:brown-200",
+        "class": "rule-x-color:brown-200",
         "css": "column-rule-color:var(--color-brown-200);"
       },
       {
-        "class": "column-rule-color:brown-300",
+        "class": "rule-x-color:brown-300",
         "css": "column-rule-color:var(--color-brown-300);"
       },
       {
-        "class": "column-rule-color:brown-400",
+        "class": "rule-x-color:brown-400",
         "css": "column-rule-color:var(--color-brown-400);"
       },
       {
-        "class": "column-rule-color:brown-500",
+        "class": "rule-x-color:brown-500",
         "css": "column-rule-color:var(--color-brown-500);"
       },
       {
-        "class": "column-rule-color:brown-600",
+        "class": "rule-x-color:brown-600",
         "css": "column-rule-color:var(--color-brown-600);"
       },
       {
-        "class": "column-rule-color:brown-700",
+        "class": "rule-x-color:brown-700",
         "css": "column-rule-color:var(--color-brown-700);"
       },
       {
-        "class": "column-rule-color:brown-800",
+        "class": "rule-x-color:brown-800",
         "css": "column-rule-color:var(--color-brown-800);"
       },
       {
-        "class": "column-rule-color:brown-850",
+        "class": "rule-x-color:brown-850",
         "css": "column-rule-color:var(--color-brown-850);"
       },
       {
-        "class": "column-rule-color:brown-900",
+        "class": "rule-x-color:brown-900",
         "css": "column-rule-color:var(--color-brown-900);"
       },
       {
-        "class": "column-rule-color:brown-950",
+        "class": "rule-x-color:brown-950",
         "css": "column-rule-color:var(--color-brown-950);"
       },
       {
-        "class": "column-rule-color:bronze-100",
+        "class": "rule-x-color:bronze-100",
         "css": "column-rule-color:var(--color-bronze-100);"
       },
       {
-        "class": "column-rule-color:bronze-150",
+        "class": "rule-x-color:bronze-150",
         "css": "column-rule-color:var(--color-bronze-150);"
       },
       {
-        "class": "column-rule-color:bronze-200",
+        "class": "rule-x-color:bronze-200",
         "css": "column-rule-color:var(--color-bronze-200);"
       },
       {
-        "class": "column-rule-color:bronze-300",
+        "class": "rule-x-color:bronze-300",
         "css": "column-rule-color:var(--color-bronze-300);"
       },
       {
-        "class": "column-rule-color:bronze-400",
+        "class": "rule-x-color:bronze-400",
         "css": "column-rule-color:var(--color-bronze-400);"
       },
       {
-        "class": "column-rule-color:bronze-500",
+        "class": "rule-x-color:bronze-500",
         "css": "column-rule-color:var(--color-bronze-500);"
       },
       {
-        "class": "column-rule-color:bronze-600",
+        "class": "rule-x-color:bronze-600",
         "css": "column-rule-color:var(--color-bronze-600);"
       },
       {
-        "class": "column-rule-color:bronze-700",
+        "class": "rule-x-color:bronze-700",
         "css": "column-rule-color:var(--color-bronze-700);"
       },
       {
-        "class": "column-rule-color:bronze-800",
+        "class": "rule-x-color:bronze-800",
         "css": "column-rule-color:var(--color-bronze-800);"
       },
       {
-        "class": "column-rule-color:bronze-850",
+        "class": "rule-x-color:bronze-850",
         "css": "column-rule-color:var(--color-bronze-850);"
       },
       {
-        "class": "column-rule-color:bronze-900",
+        "class": "rule-x-color:bronze-900",
         "css": "column-rule-color:var(--color-bronze-900);"
       },
       {
-        "class": "column-rule-color:bronze-950",
+        "class": "rule-x-color:bronze-950",
         "css": "column-rule-color:var(--color-bronze-950);"
       },
       {
-        "class": "column-rule-color:gold-100",
+        "class": "rule-x-color:gold-100",
         "css": "column-rule-color:var(--color-gold-100);"
       },
       {
-        "class": "column-rule-color:gold-150",
+        "class": "rule-x-color:gold-150",
         "css": "column-rule-color:var(--color-gold-150);"
       },
       {
-        "class": "column-rule-color:gold-200",
+        "class": "rule-x-color:gold-200",
         "css": "column-rule-color:var(--color-gold-200);"
       },
       {
-        "class": "column-rule-color:gold-300",
+        "class": "rule-x-color:gold-300",
         "css": "column-rule-color:var(--color-gold-300);"
       },
       {
-        "class": "column-rule-color:gold-400",
+        "class": "rule-x-color:gold-400",
         "css": "column-rule-color:var(--color-gold-400);"
       },
       {
-        "class": "column-rule-color:gold-500",
+        "class": "rule-x-color:gold-500",
         "css": "column-rule-color:var(--color-gold-500);"
       },
       {
-        "class": "column-rule-color:gold-600",
+        "class": "rule-x-color:gold-600",
         "css": "column-rule-color:var(--color-gold-600);"
       },
       {
-        "class": "column-rule-color:gold-700",
+        "class": "rule-x-color:gold-700",
         "css": "column-rule-color:var(--color-gold-700);"
       },
       {
-        "class": "column-rule-color:gold-800",
+        "class": "rule-x-color:gold-800",
         "css": "column-rule-color:var(--color-gold-800);"
       },
       {
-        "class": "column-rule-color:gold-850",
+        "class": "rule-x-color:gold-850",
         "css": "column-rule-color:var(--color-gold-850);"
       },
       {
-        "class": "column-rule-color:gold-900",
+        "class": "rule-x-color:gold-900",
         "css": "column-rule-color:var(--color-gold-900);"
       },
       {
-        "class": "column-rule-color:gold-950",
+        "class": "rule-x-color:gold-950",
         "css": "column-rule-color:var(--color-gold-950);"
       },
       {
-        "class": "column-rule-color:sky-100",
+        "class": "rule-x-color:sky-100",
         "css": "column-rule-color:var(--color-sky-100);"
       },
       {
-        "class": "column-rule-color:sky-150",
+        "class": "rule-x-color:sky-150",
         "css": "column-rule-color:var(--color-sky-150);"
       },
       {
-        "class": "column-rule-color:sky-200",
+        "class": "rule-x-color:sky-200",
         "css": "column-rule-color:var(--color-sky-200);"
       },
       {
-        "class": "column-rule-color:sky-300",
+        "class": "rule-x-color:sky-300",
         "css": "column-rule-color:var(--color-sky-300);"
       },
       {
-        "class": "column-rule-color:sky-400",
+        "class": "rule-x-color:sky-400",
         "css": "column-rule-color:var(--color-sky-400);"
       },
       {
-        "class": "column-rule-color:sky-500",
+        "class": "rule-x-color:sky-500",
         "css": "column-rule-color:var(--color-sky-500);"
       },
       {
-        "class": "column-rule-color:sky-600",
+        "class": "rule-x-color:sky-600",
         "css": "column-rule-color:var(--color-sky-600);"
       },
       {
-        "class": "column-rule-color:sky-700",
+        "class": "rule-x-color:sky-700",
         "css": "column-rule-color:var(--color-sky-700);"
       },
       {
-        "class": "column-rule-color:sky-800",
+        "class": "rule-x-color:sky-800",
         "css": "column-rule-color:var(--color-sky-800);"
       },
       {
-        "class": "column-rule-color:sky-850",
+        "class": "rule-x-color:sky-850",
         "css": "column-rule-color:var(--color-sky-850);"
       },
       {
-        "class": "column-rule-color:sky-900",
+        "class": "rule-x-color:sky-900",
         "css": "column-rule-color:var(--color-sky-900);"
       },
       {
-        "class": "column-rule-color:sky-950",
+        "class": "rule-x-color:sky-950",
         "css": "column-rule-color:var(--color-sky-950);"
       },
       {
-        "class": "column-rule-color:mint-100",
+        "class": "rule-x-color:mint-100",
         "css": "column-rule-color:var(--color-mint-100);"
       },
       {
-        "class": "column-rule-color:mint-150",
+        "class": "rule-x-color:mint-150",
         "css": "column-rule-color:var(--color-mint-150);"
       },
       {
-        "class": "column-rule-color:mint-200",
+        "class": "rule-x-color:mint-200",
         "css": "column-rule-color:var(--color-mint-200);"
       },
       {
-        "class": "column-rule-color:mint-300",
+        "class": "rule-x-color:mint-300",
         "css": "column-rule-color:var(--color-mint-300);"
       },
       {
-        "class": "column-rule-color:mint-400",
+        "class": "rule-x-color:mint-400",
         "css": "column-rule-color:var(--color-mint-400);"
       },
       {
-        "class": "column-rule-color:mint-500",
+        "class": "rule-x-color:mint-500",
         "css": "column-rule-color:var(--color-mint-500);"
       },
       {
-        "class": "column-rule-color:mint-600",
+        "class": "rule-x-color:mint-600",
         "css": "column-rule-color:var(--color-mint-600);"
       },
       {
-        "class": "column-rule-color:mint-700",
+        "class": "rule-x-color:mint-700",
         "css": "column-rule-color:var(--color-mint-700);"
       },
       {
-        "class": "column-rule-color:mint-800",
+        "class": "rule-x-color:mint-800",
         "css": "column-rule-color:var(--color-mint-800);"
       },
       {
-        "class": "column-rule-color:mint-850",
+        "class": "rule-x-color:mint-850",
         "css": "column-rule-color:var(--color-mint-850);"
       },
       {
-        "class": "column-rule-color:mint-900",
+        "class": "rule-x-color:mint-900",
         "css": "column-rule-color:var(--color-mint-900);"
       },
       {
-        "class": "column-rule-color:mint-950",
+        "class": "rule-x-color:mint-950",
         "css": "column-rule-color:var(--color-mint-950);"
       },
       {
-        "class": "column-rule-color:lime-100",
+        "class": "rule-x-color:lime-100",
         "css": "column-rule-color:var(--color-lime-100);"
       },
       {
-        "class": "column-rule-color:lime-150",
+        "class": "rule-x-color:lime-150",
         "css": "column-rule-color:var(--color-lime-150);"
       },
       {
-        "class": "column-rule-color:lime-200",
+        "class": "rule-x-color:lime-200",
         "css": "column-rule-color:var(--color-lime-200);"
       },
       {
-        "class": "column-rule-color:lime-300",
+        "class": "rule-x-color:lime-300",
         "css": "column-rule-color:var(--color-lime-300);"
       },
       {
-        "class": "column-rule-color:lime-400",
+        "class": "rule-x-color:lime-400",
         "css": "column-rule-color:var(--color-lime-400);"
       },
       {
-        "class": "column-rule-color:lime-500",
+        "class": "rule-x-color:lime-500",
         "css": "column-rule-color:var(--color-lime-500);"
       },
       {
-        "class": "column-rule-color:lime-600",
+        "class": "rule-x-color:lime-600",
         "css": "column-rule-color:var(--color-lime-600);"
       },
       {
-        "class": "column-rule-color:lime-700",
+        "class": "rule-x-color:lime-700",
         "css": "column-rule-color:var(--color-lime-700);"
       },
       {
-        "class": "column-rule-color:lime-800",
+        "class": "rule-x-color:lime-800",
         "css": "column-rule-color:var(--color-lime-800);"
       },
       {
-        "class": "column-rule-color:lime-850",
+        "class": "rule-x-color:lime-850",
         "css": "column-rule-color:var(--color-lime-850);"
       },
       {
-        "class": "column-rule-color:lime-900",
+        "class": "rule-x-color:lime-900",
         "css": "column-rule-color:var(--color-lime-900);"
       },
       {
-        "class": "column-rule-color:lime-950",
+        "class": "rule-x-color:lime-950",
         "css": "column-rule-color:var(--color-lime-950);"
       },
       {
-        "class": "column-rule-color:yellow-100",
+        "class": "rule-x-color:yellow-100",
         "css": "column-rule-color:var(--color-yellow-100);"
       },
       {
-        "class": "column-rule-color:yellow-150",
+        "class": "rule-x-color:yellow-150",
         "css": "column-rule-color:var(--color-yellow-150);"
       },
       {
-        "class": "column-rule-color:yellow-200",
+        "class": "rule-x-color:yellow-200",
         "css": "column-rule-color:var(--color-yellow-200);"
       },
       {
-        "class": "column-rule-color:yellow-300",
+        "class": "rule-x-color:yellow-300",
         "css": "column-rule-color:var(--color-yellow-300);"
       },
       {
-        "class": "column-rule-color:yellow-400",
+        "class": "rule-x-color:yellow-400",
         "css": "column-rule-color:var(--color-yellow-400);"
       },
       {
-        "class": "column-rule-color:yellow-500",
+        "class": "rule-x-color:yellow-500",
         "css": "column-rule-color:var(--color-yellow-500);"
       },
       {
-        "class": "column-rule-color:yellow-600",
+        "class": "rule-x-color:yellow-600",
         "css": "column-rule-color:var(--color-yellow-600);"
       },
       {
-        "class": "column-rule-color:yellow-700",
+        "class": "rule-x-color:yellow-700",
         "css": "column-rule-color:var(--color-yellow-700);"
       },
       {
-        "class": "column-rule-color:yellow-800",
+        "class": "rule-x-color:yellow-800",
         "css": "column-rule-color:var(--color-yellow-800);"
       },
       {
-        "class": "column-rule-color:yellow-850",
+        "class": "rule-x-color:yellow-850",
         "css": "column-rule-color:var(--color-yellow-850);"
       },
       {
-        "class": "column-rule-color:yellow-900",
+        "class": "rule-x-color:yellow-900",
         "css": "column-rule-color:var(--color-yellow-900);"
       },
       {
-        "class": "column-rule-color:yellow-950",
+        "class": "rule-x-color:yellow-950",
         "css": "column-rule-color:var(--color-yellow-950);"
       },
       {
-        "class": "column-rule-color:amber-100",
+        "class": "rule-x-color:amber-100",
         "css": "column-rule-color:var(--color-amber-100);"
       },
       {
-        "class": "column-rule-color:amber-150",
+        "class": "rule-x-color:amber-150",
         "css": "column-rule-color:var(--color-amber-150);"
       },
       {
-        "class": "column-rule-color:amber-200",
+        "class": "rule-x-color:amber-200",
         "css": "column-rule-color:var(--color-amber-200);"
       },
       {
-        "class": "column-rule-color:amber-300",
+        "class": "rule-x-color:amber-300",
         "css": "column-rule-color:var(--color-amber-300);"
       },
       {
-        "class": "column-rule-color:amber-400",
+        "class": "rule-x-color:amber-400",
         "css": "column-rule-color:var(--color-amber-400);"
       },
       {
-        "class": "column-rule-color:amber-500",
+        "class": "rule-x-color:amber-500",
         "css": "column-rule-color:var(--color-amber-500);"
       },
       {
-        "class": "column-rule-color:amber-600",
+        "class": "rule-x-color:amber-600",
         "css": "column-rule-color:var(--color-amber-600);"
       },
       {
-        "class": "column-rule-color:amber-700",
+        "class": "rule-x-color:amber-700",
         "css": "column-rule-color:var(--color-amber-700);"
       },
       {
-        "class": "column-rule-color:amber-800",
+        "class": "rule-x-color:amber-800",
         "css": "column-rule-color:var(--color-amber-800);"
       },
       {
-        "class": "column-rule-color:amber-850",
+        "class": "rule-x-color:amber-850",
         "css": "column-rule-color:var(--color-amber-850);"
       },
       {
-        "class": "column-rule-color:amber-900",
+        "class": "rule-x-color:amber-900",
         "css": "column-rule-color:var(--color-amber-900);"
       },
       {
-        "class": "column-rule-color:amber-950",
+        "class": "rule-x-color:amber-950",
         "css": "column-rule-color:var(--color-amber-950);"
       },
       {
-        "class": "column-rule-color:orange-100",
+        "class": "rule-x-color:orange-100",
         "css": "column-rule-color:var(--color-orange-100);"
       },
       {
-        "class": "column-rule-color:orange-150",
+        "class": "rule-x-color:orange-150",
         "css": "column-rule-color:var(--color-orange-150);"
       },
       {
-        "class": "column-rule-color:orange-200",
+        "class": "rule-x-color:orange-200",
         "css": "column-rule-color:var(--color-orange-200);"
       },
       {
-        "class": "column-rule-color:orange-300",
+        "class": "rule-x-color:orange-300",
         "css": "column-rule-color:var(--color-orange-300);"
       },
       {
-        "class": "column-rule-color:orange-400",
+        "class": "rule-x-color:orange-400",
         "css": "column-rule-color:var(--color-orange-400);"
       },
       {
-        "class": "column-rule-color:orange-500",
+        "class": "rule-x-color:orange-500",
         "css": "column-rule-color:var(--color-orange-500);"
       },
       {
-        "class": "column-rule-color:orange-600",
+        "class": "rule-x-color:orange-600",
         "css": "column-rule-color:var(--color-orange-600);"
       },
       {
-        "class": "column-rule-color:orange-700",
+        "class": "rule-x-color:orange-700",
         "css": "column-rule-color:var(--color-orange-700);"
       },
       {
-        "class": "column-rule-color:orange-800",
+        "class": "rule-x-color:orange-800",
         "css": "column-rule-color:var(--color-orange-800);"
       },
       {
-        "class": "column-rule-color:orange-850",
+        "class": "rule-x-color:orange-850",
         "css": "column-rule-color:var(--color-orange-850);"
       },
       {
-        "class": "column-rule-color:orange-900",
+        "class": "rule-x-color:orange-900",
         "css": "column-rule-color:var(--color-orange-900);"
       },
       {
-        "class": "column-rule-color:orange-950",
+        "class": "rule-x-color:orange-950",
         "css": "column-rule-color:var(--color-orange-950);"
       },
       {
-        "class": "column-rule-color:transparent",
+        "class": "rule-x-color:transparent",
         "css": "column-rule-color:transparent;"
       },
       {
-        "class": "column-rule-color:current",
+        "class": "rule-x-color:current",
         "css": "column-rule-color:currentColor;"
       },
       {
-        "class": "column-rule-color:black",
+        "class": "rule-x-color:black",
         "css": "column-rule-color:black;"
       },
       {
-        "class": "column-rule-color:white",
+        "class": "rule-x-color:white",
         "css": "column-rule-color:white;"
       },
       {
-        "class": "column-rule-color:[red,_blue]",
+        "class": "rule-x-color:[red,_blue]",
         "css": "column-rule-color:red, blue;"
       },
       {
-        "class": "column-rule-color:[repeat(2,_red,_blue)]",
+        "class": "rule-x-color:[repeat(2,_red,_blue)]",
         "css": "column-rule-color:repeat(2, red, blue);"
       },
       {
-        "class": "column-rule-color:$ruleColor",
+        "class": "rule-x-color:$ruleColor",
         "css": "column-rule-color:var(--ruleColor);"
       },
       {
-        "class": "row-rule-color:gray-100",
+        "class": "rule-y-color:gray-100",
         "css": "row-rule-color:var(--color-gray-100);"
       },
       {
-        "class": "row-rule-color:gray-150",
+        "class": "rule-y-color:gray-150",
         "css": "row-rule-color:var(--color-gray-150);"
       },
       {
-        "class": "row-rule-color:gray-200",
+        "class": "rule-y-color:gray-200",
         "css": "row-rule-color:var(--color-gray-200);"
       },
       {
-        "class": "row-rule-color:gray-300",
+        "class": "rule-y-color:gray-300",
         "css": "row-rule-color:var(--color-gray-300);"
       },
       {
-        "class": "row-rule-color:gray-400",
+        "class": "rule-y-color:gray-400",
         "css": "row-rule-color:var(--color-gray-400);"
       },
       {
-        "class": "row-rule-color:gray-500",
+        "class": "rule-y-color:gray-500",
         "css": "row-rule-color:var(--color-gray-500);"
       },
       {
-        "class": "row-rule-color:gray-600",
+        "class": "rule-y-color:gray-600",
         "css": "row-rule-color:var(--color-gray-600);"
       },
       {
-        "class": "row-rule-color:gray-700",
+        "class": "rule-y-color:gray-700",
         "css": "row-rule-color:var(--color-gray-700);"
       },
       {
-        "class": "row-rule-color:gray-800",
+        "class": "rule-y-color:gray-800",
         "css": "row-rule-color:var(--color-gray-800);"
       },
       {
-        "class": "row-rule-color:gray-850",
+        "class": "rule-y-color:gray-850",
         "css": "row-rule-color:var(--color-gray-850);"
       },
       {
-        "class": "row-rule-color:gray-900",
+        "class": "rule-y-color:gray-900",
         "css": "row-rule-color:var(--color-gray-900);"
       },
       {
-        "class": "row-rule-color:gray-950",
+        "class": "rule-y-color:gray-950",
         "css": "row-rule-color:var(--color-gray-950);"
       },
       {
-        "class": "row-rule-color:mauve-100",
+        "class": "rule-y-color:mauve-100",
         "css": "row-rule-color:var(--color-mauve-100);"
       },
       {
-        "class": "row-rule-color:mauve-150",
+        "class": "rule-y-color:mauve-150",
         "css": "row-rule-color:var(--color-mauve-150);"
       },
       {
-        "class": "row-rule-color:mauve-200",
+        "class": "rule-y-color:mauve-200",
         "css": "row-rule-color:var(--color-mauve-200);"
       },
       {
-        "class": "row-rule-color:mauve-300",
+        "class": "rule-y-color:mauve-300",
         "css": "row-rule-color:var(--color-mauve-300);"
       },
       {
-        "class": "row-rule-color:mauve-400",
+        "class": "rule-y-color:mauve-400",
         "css": "row-rule-color:var(--color-mauve-400);"
       },
       {
-        "class": "row-rule-color:mauve-500",
+        "class": "rule-y-color:mauve-500",
         "css": "row-rule-color:var(--color-mauve-500);"
       },
       {
-        "class": "row-rule-color:mauve-600",
+        "class": "rule-y-color:mauve-600",
         "css": "row-rule-color:var(--color-mauve-600);"
       },
       {
-        "class": "row-rule-color:mauve-700",
+        "class": "rule-y-color:mauve-700",
         "css": "row-rule-color:var(--color-mauve-700);"
       },
       {
-        "class": "row-rule-color:mauve-800",
+        "class": "rule-y-color:mauve-800",
         "css": "row-rule-color:var(--color-mauve-800);"
       },
       {
-        "class": "row-rule-color:mauve-850",
+        "class": "rule-y-color:mauve-850",
         "css": "row-rule-color:var(--color-mauve-850);"
       },
       {
-        "class": "row-rule-color:mauve-900",
+        "class": "rule-y-color:mauve-900",
         "css": "row-rule-color:var(--color-mauve-900);"
       },
       {
-        "class": "row-rule-color:mauve-950",
+        "class": "rule-y-color:mauve-950",
         "css": "row-rule-color:var(--color-mauve-950);"
       },
       {
-        "class": "row-rule-color:slate-100",
+        "class": "rule-y-color:slate-100",
         "css": "row-rule-color:var(--color-slate-100);"
       },
       {
-        "class": "row-rule-color:slate-150",
+        "class": "rule-y-color:slate-150",
         "css": "row-rule-color:var(--color-slate-150);"
       },
       {
-        "class": "row-rule-color:slate-200",
+        "class": "rule-y-color:slate-200",
         "css": "row-rule-color:var(--color-slate-200);"
       },
       {
-        "class": "row-rule-color:slate-300",
+        "class": "rule-y-color:slate-300",
         "css": "row-rule-color:var(--color-slate-300);"
       },
       {
-        "class": "row-rule-color:slate-400",
+        "class": "rule-y-color:slate-400",
         "css": "row-rule-color:var(--color-slate-400);"
       },
       {
-        "class": "row-rule-color:slate-500",
+        "class": "rule-y-color:slate-500",
         "css": "row-rule-color:var(--color-slate-500);"
       },
       {
-        "class": "row-rule-color:slate-600",
+        "class": "rule-y-color:slate-600",
         "css": "row-rule-color:var(--color-slate-600);"
       },
       {
-        "class": "row-rule-color:slate-700",
+        "class": "rule-y-color:slate-700",
         "css": "row-rule-color:var(--color-slate-700);"
       },
       {
-        "class": "row-rule-color:slate-800",
+        "class": "rule-y-color:slate-800",
         "css": "row-rule-color:var(--color-slate-800);"
       },
       {
-        "class": "row-rule-color:slate-850",
+        "class": "rule-y-color:slate-850",
         "css": "row-rule-color:var(--color-slate-850);"
       },
       {
-        "class": "row-rule-color:slate-900",
+        "class": "rule-y-color:slate-900",
         "css": "row-rule-color:var(--color-slate-900);"
       },
       {
-        "class": "row-rule-color:slate-950",
+        "class": "rule-y-color:slate-950",
         "css": "row-rule-color:var(--color-slate-950);"
       },
       {
-        "class": "row-rule-color:sage-100",
+        "class": "rule-y-color:sage-100",
         "css": "row-rule-color:var(--color-sage-100);"
       },
       {
-        "class": "row-rule-color:sage-150",
+        "class": "rule-y-color:sage-150",
         "css": "row-rule-color:var(--color-sage-150);"
       },
       {
-        "class": "row-rule-color:sage-200",
+        "class": "rule-y-color:sage-200",
         "css": "row-rule-color:var(--color-sage-200);"
       },
       {
-        "class": "row-rule-color:sage-300",
+        "class": "rule-y-color:sage-300",
         "css": "row-rule-color:var(--color-sage-300);"
       },
       {
-        "class": "row-rule-color:sage-400",
+        "class": "rule-y-color:sage-400",
         "css": "row-rule-color:var(--color-sage-400);"
       },
       {
-        "class": "row-rule-color:sage-500",
+        "class": "rule-y-color:sage-500",
         "css": "row-rule-color:var(--color-sage-500);"
       },
       {
-        "class": "row-rule-color:sage-600",
+        "class": "rule-y-color:sage-600",
         "css": "row-rule-color:var(--color-sage-600);"
       },
       {
-        "class": "row-rule-color:sage-700",
+        "class": "rule-y-color:sage-700",
         "css": "row-rule-color:var(--color-sage-700);"
       },
       {
-        "class": "row-rule-color:sage-800",
+        "class": "rule-y-color:sage-800",
         "css": "row-rule-color:var(--color-sage-800);"
       },
       {
-        "class": "row-rule-color:sage-850",
+        "class": "rule-y-color:sage-850",
         "css": "row-rule-color:var(--color-sage-850);"
       },
       {
-        "class": "row-rule-color:sage-900",
+        "class": "rule-y-color:sage-900",
         "css": "row-rule-color:var(--color-sage-900);"
       },
       {
-        "class": "row-rule-color:sage-950",
+        "class": "rule-y-color:sage-950",
         "css": "row-rule-color:var(--color-sage-950);"
       },
       {
-        "class": "row-rule-color:olive-100",
+        "class": "rule-y-color:olive-100",
         "css": "row-rule-color:var(--color-olive-100);"
       },
       {
-        "class": "row-rule-color:olive-150",
+        "class": "rule-y-color:olive-150",
         "css": "row-rule-color:var(--color-olive-150);"
       },
       {
-        "class": "row-rule-color:olive-200",
+        "class": "rule-y-color:olive-200",
         "css": "row-rule-color:var(--color-olive-200);"
       },
       {
-        "class": "row-rule-color:olive-300",
+        "class": "rule-y-color:olive-300",
         "css": "row-rule-color:var(--color-olive-300);"
       },
       {
-        "class": "row-rule-color:olive-400",
+        "class": "rule-y-color:olive-400",
         "css": "row-rule-color:var(--color-olive-400);"
       },
       {
-        "class": "row-rule-color:olive-500",
+        "class": "rule-y-color:olive-500",
         "css": "row-rule-color:var(--color-olive-500);"
       },
       {
-        "class": "row-rule-color:olive-600",
+        "class": "rule-y-color:olive-600",
         "css": "row-rule-color:var(--color-olive-600);"
       },
       {
-        "class": "row-rule-color:olive-700",
+        "class": "rule-y-color:olive-700",
         "css": "row-rule-color:var(--color-olive-700);"
       },
       {
-        "class": "row-rule-color:olive-800",
+        "class": "rule-y-color:olive-800",
         "css": "row-rule-color:var(--color-olive-800);"
       },
       {
-        "class": "row-rule-color:olive-850",
+        "class": "rule-y-color:olive-850",
         "css": "row-rule-color:var(--color-olive-850);"
       },
       {
-        "class": "row-rule-color:olive-900",
+        "class": "rule-y-color:olive-900",
         "css": "row-rule-color:var(--color-olive-900);"
       },
       {
-        "class": "row-rule-color:olive-950",
+        "class": "rule-y-color:olive-950",
         "css": "row-rule-color:var(--color-olive-950);"
       },
       {
-        "class": "row-rule-color:sand-100",
+        "class": "rule-y-color:sand-100",
         "css": "row-rule-color:var(--color-sand-100);"
       },
       {
-        "class": "row-rule-color:sand-150",
+        "class": "rule-y-color:sand-150",
         "css": "row-rule-color:var(--color-sand-150);"
       },
       {
-        "class": "row-rule-color:sand-200",
+        "class": "rule-y-color:sand-200",
         "css": "row-rule-color:var(--color-sand-200);"
       },
       {
-        "class": "row-rule-color:sand-300",
+        "class": "rule-y-color:sand-300",
         "css": "row-rule-color:var(--color-sand-300);"
       },
       {
-        "class": "row-rule-color:sand-400",
+        "class": "rule-y-color:sand-400",
         "css": "row-rule-color:var(--color-sand-400);"
       },
       {
-        "class": "row-rule-color:sand-500",
+        "class": "rule-y-color:sand-500",
         "css": "row-rule-color:var(--color-sand-500);"
       },
       {
-        "class": "row-rule-color:sand-600",
+        "class": "rule-y-color:sand-600",
         "css": "row-rule-color:var(--color-sand-600);"
       },
       {
-        "class": "row-rule-color:sand-700",
+        "class": "rule-y-color:sand-700",
         "css": "row-rule-color:var(--color-sand-700);"
       },
       {
-        "class": "row-rule-color:sand-800",
+        "class": "rule-y-color:sand-800",
         "css": "row-rule-color:var(--color-sand-800);"
       },
       {
-        "class": "row-rule-color:sand-850",
+        "class": "rule-y-color:sand-850",
         "css": "row-rule-color:var(--color-sand-850);"
       },
       {
-        "class": "row-rule-color:sand-900",
+        "class": "rule-y-color:sand-900",
         "css": "row-rule-color:var(--color-sand-900);"
       },
       {
-        "class": "row-rule-color:sand-950",
+        "class": "rule-y-color:sand-950",
         "css": "row-rule-color:var(--color-sand-950);"
       },
       {
-        "class": "row-rule-color:tomato-100",
+        "class": "rule-y-color:tomato-100",
         "css": "row-rule-color:var(--color-tomato-100);"
       },
       {
-        "class": "row-rule-color:tomato-150",
+        "class": "rule-y-color:tomato-150",
         "css": "row-rule-color:var(--color-tomato-150);"
       },
       {
-        "class": "row-rule-color:tomato-200",
+        "class": "rule-y-color:tomato-200",
         "css": "row-rule-color:var(--color-tomato-200);"
       },
       {
-        "class": "row-rule-color:tomato-300",
+        "class": "rule-y-color:tomato-300",
         "css": "row-rule-color:var(--color-tomato-300);"
       },
       {
-        "class": "row-rule-color:tomato-400",
+        "class": "rule-y-color:tomato-400",
         "css": "row-rule-color:var(--color-tomato-400);"
       },
       {
-        "class": "row-rule-color:tomato-500",
+        "class": "rule-y-color:tomato-500",
         "css": "row-rule-color:var(--color-tomato-500);"
       },
       {
-        "class": "row-rule-color:tomato-600",
+        "class": "rule-y-color:tomato-600",
         "css": "row-rule-color:var(--color-tomato-600);"
       },
       {
-        "class": "row-rule-color:tomato-700",
+        "class": "rule-y-color:tomato-700",
         "css": "row-rule-color:var(--color-tomato-700);"
       },
       {
-        "class": "row-rule-color:tomato-800",
+        "class": "rule-y-color:tomato-800",
         "css": "row-rule-color:var(--color-tomato-800);"
       },
       {
-        "class": "row-rule-color:tomato-850",
+        "class": "rule-y-color:tomato-850",
         "css": "row-rule-color:var(--color-tomato-850);"
       },
       {
-        "class": "row-rule-color:tomato-900",
+        "class": "rule-y-color:tomato-900",
         "css": "row-rule-color:var(--color-tomato-900);"
       },
       {
-        "class": "row-rule-color:tomato-950",
+        "class": "rule-y-color:tomato-950",
         "css": "row-rule-color:var(--color-tomato-950);"
       },
       {
-        "class": "row-rule-color:red-100",
+        "class": "rule-y-color:red-100",
         "css": "row-rule-color:var(--color-red-100);"
       },
       {
-        "class": "row-rule-color:red-150",
+        "class": "rule-y-color:red-150",
         "css": "row-rule-color:var(--color-red-150);"
       },
       {
-        "class": "row-rule-color:red-200",
+        "class": "rule-y-color:red-200",
         "css": "row-rule-color:var(--color-red-200);"
       },
       {
-        "class": "row-rule-color:red-300",
+        "class": "rule-y-color:red-300",
         "css": "row-rule-color:var(--color-red-300);"
       },
       {
-        "class": "row-rule-color:red-400",
+        "class": "rule-y-color:red-400",
         "css": "row-rule-color:var(--color-red-400);"
       },
       {
-        "class": "row-rule-color:red-500",
+        "class": "rule-y-color:red-500",
         "css": "row-rule-color:var(--color-red-500);"
       },
       {
-        "class": "row-rule-color:red-600",
+        "class": "rule-y-color:red-600",
         "css": "row-rule-color:var(--color-red-600);"
       },
       {
-        "class": "row-rule-color:red-700",
+        "class": "rule-y-color:red-700",
         "css": "row-rule-color:var(--color-red-700);"
       },
       {
-        "class": "row-rule-color:red-800",
+        "class": "rule-y-color:red-800",
         "css": "row-rule-color:var(--color-red-800);"
       },
       {
-        "class": "row-rule-color:red-850",
+        "class": "rule-y-color:red-850",
         "css": "row-rule-color:var(--color-red-850);"
       },
       {
-        "class": "row-rule-color:red-900",
+        "class": "rule-y-color:red-900",
         "css": "row-rule-color:var(--color-red-900);"
       },
       {
-        "class": "row-rule-color:red-950",
+        "class": "rule-y-color:red-950",
         "css": "row-rule-color:var(--color-red-950);"
       },
       {
-        "class": "row-rule-color:ruby-100",
+        "class": "rule-y-color:ruby-100",
         "css": "row-rule-color:var(--color-ruby-100);"
       },
       {
-        "class": "row-rule-color:ruby-150",
+        "class": "rule-y-color:ruby-150",
         "css": "row-rule-color:var(--color-ruby-150);"
       },
       {
-        "class": "row-rule-color:ruby-200",
+        "class": "rule-y-color:ruby-200",
         "css": "row-rule-color:var(--color-ruby-200);"
       },
       {
-        "class": "row-rule-color:ruby-300",
+        "class": "rule-y-color:ruby-300",
         "css": "row-rule-color:var(--color-ruby-300);"
       },
       {
-        "class": "row-rule-color:ruby-400",
+        "class": "rule-y-color:ruby-400",
         "css": "row-rule-color:var(--color-ruby-400);"
       },
       {
-        "class": "row-rule-color:ruby-500",
+        "class": "rule-y-color:ruby-500",
         "css": "row-rule-color:var(--color-ruby-500);"
       },
       {
-        "class": "row-rule-color:ruby-600",
+        "class": "rule-y-color:ruby-600",
         "css": "row-rule-color:var(--color-ruby-600);"
       },
       {
-        "class": "row-rule-color:ruby-700",
+        "class": "rule-y-color:ruby-700",
         "css": "row-rule-color:var(--color-ruby-700);"
       },
       {
-        "class": "row-rule-color:ruby-800",
+        "class": "rule-y-color:ruby-800",
         "css": "row-rule-color:var(--color-ruby-800);"
       },
       {
-        "class": "row-rule-color:ruby-850",
+        "class": "rule-y-color:ruby-850",
         "css": "row-rule-color:var(--color-ruby-850);"
       },
       {
-        "class": "row-rule-color:ruby-900",
+        "class": "rule-y-color:ruby-900",
         "css": "row-rule-color:var(--color-ruby-900);"
       },
       {
-        "class": "row-rule-color:ruby-950",
+        "class": "rule-y-color:ruby-950",
         "css": "row-rule-color:var(--color-ruby-950);"
       },
       {
-        "class": "row-rule-color:crimson-100",
+        "class": "rule-y-color:crimson-100",
         "css": "row-rule-color:var(--color-crimson-100);"
       },
       {
-        "class": "row-rule-color:crimson-150",
+        "class": "rule-y-color:crimson-150",
         "css": "row-rule-color:var(--color-crimson-150);"
       },
       {
-        "class": "row-rule-color:crimson-200",
+        "class": "rule-y-color:crimson-200",
         "css": "row-rule-color:var(--color-crimson-200);"
       },
       {
-        "class": "row-rule-color:crimson-300",
+        "class": "rule-y-color:crimson-300",
         "css": "row-rule-color:var(--color-crimson-300);"
       },
       {
-        "class": "row-rule-color:crimson-400",
+        "class": "rule-y-color:crimson-400",
         "css": "row-rule-color:var(--color-crimson-400);"
       },
       {
-        "class": "row-rule-color:crimson-500",
+        "class": "rule-y-color:crimson-500",
         "css": "row-rule-color:var(--color-crimson-500);"
       },
       {
-        "class": "row-rule-color:crimson-600",
+        "class": "rule-y-color:crimson-600",
         "css": "row-rule-color:var(--color-crimson-600);"
       },
       {
-        "class": "row-rule-color:crimson-700",
+        "class": "rule-y-color:crimson-700",
         "css": "row-rule-color:var(--color-crimson-700);"
       },
       {
-        "class": "row-rule-color:crimson-800",
+        "class": "rule-y-color:crimson-800",
         "css": "row-rule-color:var(--color-crimson-800);"
       },
       {
-        "class": "row-rule-color:crimson-850",
+        "class": "rule-y-color:crimson-850",
         "css": "row-rule-color:var(--color-crimson-850);"
       },
       {
-        "class": "row-rule-color:crimson-900",
+        "class": "rule-y-color:crimson-900",
         "css": "row-rule-color:var(--color-crimson-900);"
       },
       {
-        "class": "row-rule-color:crimson-950",
+        "class": "rule-y-color:crimson-950",
         "css": "row-rule-color:var(--color-crimson-950);"
       },
       {
-        "class": "row-rule-color:pink-100",
+        "class": "rule-y-color:pink-100",
         "css": "row-rule-color:var(--color-pink-100);"
       },
       {
-        "class": "row-rule-color:pink-150",
+        "class": "rule-y-color:pink-150",
         "css": "row-rule-color:var(--color-pink-150);"
       },
       {
-        "class": "row-rule-color:pink-200",
+        "class": "rule-y-color:pink-200",
         "css": "row-rule-color:var(--color-pink-200);"
       },
       {
-        "class": "row-rule-color:pink-300",
+        "class": "rule-y-color:pink-300",
         "css": "row-rule-color:var(--color-pink-300);"
       },
       {
-        "class": "row-rule-color:pink-400",
+        "class": "rule-y-color:pink-400",
         "css": "row-rule-color:var(--color-pink-400);"
       },
       {
-        "class": "row-rule-color:pink-500",
+        "class": "rule-y-color:pink-500",
         "css": "row-rule-color:var(--color-pink-500);"
       },
       {
-        "class": "row-rule-color:pink-600",
+        "class": "rule-y-color:pink-600",
         "css": "row-rule-color:var(--color-pink-600);"
       },
       {
-        "class": "row-rule-color:pink-700",
+        "class": "rule-y-color:pink-700",
         "css": "row-rule-color:var(--color-pink-700);"
       },
       {
-        "class": "row-rule-color:pink-800",
+        "class": "rule-y-color:pink-800",
         "css": "row-rule-color:var(--color-pink-800);"
       },
       {
-        "class": "row-rule-color:pink-850",
+        "class": "rule-y-color:pink-850",
         "css": "row-rule-color:var(--color-pink-850);"
       },
       {
-        "class": "row-rule-color:pink-900",
+        "class": "rule-y-color:pink-900",
         "css": "row-rule-color:var(--color-pink-900);"
       },
       {
-        "class": "row-rule-color:pink-950",
+        "class": "rule-y-color:pink-950",
         "css": "row-rule-color:var(--color-pink-950);"
       },
       {
-        "class": "row-rule-color:plum-100",
+        "class": "rule-y-color:plum-100",
         "css": "row-rule-color:var(--color-plum-100);"
       },
       {
-        "class": "row-rule-color:plum-150",
+        "class": "rule-y-color:plum-150",
         "css": "row-rule-color:var(--color-plum-150);"
       },
       {
-        "class": "row-rule-color:plum-200",
+        "class": "rule-y-color:plum-200",
         "css": "row-rule-color:var(--color-plum-200);"
       },
       {
-        "class": "row-rule-color:plum-300",
+        "class": "rule-y-color:plum-300",
         "css": "row-rule-color:var(--color-plum-300);"
       },
       {
-        "class": "row-rule-color:plum-400",
+        "class": "rule-y-color:plum-400",
         "css": "row-rule-color:var(--color-plum-400);"
       },
       {
-        "class": "row-rule-color:plum-500",
+        "class": "rule-y-color:plum-500",
         "css": "row-rule-color:var(--color-plum-500);"
       },
       {
-        "class": "row-rule-color:plum-600",
+        "class": "rule-y-color:plum-600",
         "css": "row-rule-color:var(--color-plum-600);"
       },
       {
-        "class": "row-rule-color:plum-700",
+        "class": "rule-y-color:plum-700",
         "css": "row-rule-color:var(--color-plum-700);"
       },
       {
-        "class": "row-rule-color:plum-800",
+        "class": "rule-y-color:plum-800",
         "css": "row-rule-color:var(--color-plum-800);"
       },
       {
-        "class": "row-rule-color:plum-850",
+        "class": "rule-y-color:plum-850",
         "css": "row-rule-color:var(--color-plum-850);"
       },
       {
-        "class": "row-rule-color:plum-900",
+        "class": "rule-y-color:plum-900",
         "css": "row-rule-color:var(--color-plum-900);"
       },
       {
-        "class": "row-rule-color:plum-950",
+        "class": "rule-y-color:plum-950",
         "css": "row-rule-color:var(--color-plum-950);"
       },
       {
-        "class": "row-rule-color:purple-100",
+        "class": "rule-y-color:purple-100",
         "css": "row-rule-color:var(--color-purple-100);"
       },
       {
-        "class": "row-rule-color:purple-150",
+        "class": "rule-y-color:purple-150",
         "css": "row-rule-color:var(--color-purple-150);"
       },
       {
-        "class": "row-rule-color:purple-200",
+        "class": "rule-y-color:purple-200",
         "css": "row-rule-color:var(--color-purple-200);"
       },
       {
-        "class": "row-rule-color:purple-300",
+        "class": "rule-y-color:purple-300",
         "css": "row-rule-color:var(--color-purple-300);"
       },
       {
-        "class": "row-rule-color:purple-400",
+        "class": "rule-y-color:purple-400",
         "css": "row-rule-color:var(--color-purple-400);"
       },
       {
-        "class": "row-rule-color:purple-500",
+        "class": "rule-y-color:purple-500",
         "css": "row-rule-color:var(--color-purple-500);"
       },
       {
-        "class": "row-rule-color:purple-600",
+        "class": "rule-y-color:purple-600",
         "css": "row-rule-color:var(--color-purple-600);"
       },
       {
-        "class": "row-rule-color:purple-700",
+        "class": "rule-y-color:purple-700",
         "css": "row-rule-color:var(--color-purple-700);"
       },
       {
-        "class": "row-rule-color:purple-800",
+        "class": "rule-y-color:purple-800",
         "css": "row-rule-color:var(--color-purple-800);"
       },
       {
-        "class": "row-rule-color:purple-850",
+        "class": "rule-y-color:purple-850",
         "css": "row-rule-color:var(--color-purple-850);"
       },
       {
-        "class": "row-rule-color:purple-900",
+        "class": "rule-y-color:purple-900",
         "css": "row-rule-color:var(--color-purple-900);"
       },
       {
-        "class": "row-rule-color:purple-950",
+        "class": "rule-y-color:purple-950",
         "css": "row-rule-color:var(--color-purple-950);"
       },
       {
-        "class": "row-rule-color:violet-100",
+        "class": "rule-y-color:violet-100",
         "css": "row-rule-color:var(--color-violet-100);"
       },
       {
-        "class": "row-rule-color:violet-150",
+        "class": "rule-y-color:violet-150",
         "css": "row-rule-color:var(--color-violet-150);"
       },
       {
-        "class": "row-rule-color:violet-200",
+        "class": "rule-y-color:violet-200",
         "css": "row-rule-color:var(--color-violet-200);"
       },
       {
-        "class": "row-rule-color:violet-300",
+        "class": "rule-y-color:violet-300",
         "css": "row-rule-color:var(--color-violet-300);"
       },
       {
-        "class": "row-rule-color:violet-400",
+        "class": "rule-y-color:violet-400",
         "css": "row-rule-color:var(--color-violet-400);"
       },
       {
-        "class": "row-rule-color:violet-500",
+        "class": "rule-y-color:violet-500",
         "css": "row-rule-color:var(--color-violet-500);"
       },
       {
-        "class": "row-rule-color:violet-600",
+        "class": "rule-y-color:violet-600",
         "css": "row-rule-color:var(--color-violet-600);"
       },
       {
-        "class": "row-rule-color:violet-700",
+        "class": "rule-y-color:violet-700",
         "css": "row-rule-color:var(--color-violet-700);"
       },
       {
-        "class": "row-rule-color:violet-800",
+        "class": "rule-y-color:violet-800",
         "css": "row-rule-color:var(--color-violet-800);"
       },
       {
-        "class": "row-rule-color:violet-850",
+        "class": "rule-y-color:violet-850",
         "css": "row-rule-color:var(--color-violet-850);"
       },
       {
-        "class": "row-rule-color:violet-900",
+        "class": "rule-y-color:violet-900",
         "css": "row-rule-color:var(--color-violet-900);"
       },
       {
-        "class": "row-rule-color:violet-950",
+        "class": "rule-y-color:violet-950",
         "css": "row-rule-color:var(--color-violet-950);"
       },
       {
-        "class": "row-rule-color:iris-100",
+        "class": "rule-y-color:iris-100",
         "css": "row-rule-color:var(--color-iris-100);"
       },
       {
-        "class": "row-rule-color:iris-150",
+        "class": "rule-y-color:iris-150",
         "css": "row-rule-color:var(--color-iris-150);"
       },
       {
-        "class": "row-rule-color:iris-200",
+        "class": "rule-y-color:iris-200",
         "css": "row-rule-color:var(--color-iris-200);"
       },
       {
-        "class": "row-rule-color:iris-300",
+        "class": "rule-y-color:iris-300",
         "css": "row-rule-color:var(--color-iris-300);"
       },
       {
-        "class": "row-rule-color:iris-400",
+        "class": "rule-y-color:iris-400",
         "css": "row-rule-color:var(--color-iris-400);"
       },
       {
-        "class": "row-rule-color:iris-500",
+        "class": "rule-y-color:iris-500",
         "css": "row-rule-color:var(--color-iris-500);"
       },
       {
-        "class": "row-rule-color:iris-600",
+        "class": "rule-y-color:iris-600",
         "css": "row-rule-color:var(--color-iris-600);"
       },
       {
-        "class": "row-rule-color:iris-700",
+        "class": "rule-y-color:iris-700",
         "css": "row-rule-color:var(--color-iris-700);"
       },
       {
-        "class": "row-rule-color:iris-800",
+        "class": "rule-y-color:iris-800",
         "css": "row-rule-color:var(--color-iris-800);"
       },
       {
-        "class": "row-rule-color:iris-850",
+        "class": "rule-y-color:iris-850",
         "css": "row-rule-color:var(--color-iris-850);"
       },
       {
-        "class": "row-rule-color:iris-900",
+        "class": "rule-y-color:iris-900",
         "css": "row-rule-color:var(--color-iris-900);"
       },
       {
-        "class": "row-rule-color:iris-950",
+        "class": "rule-y-color:iris-950",
         "css": "row-rule-color:var(--color-iris-950);"
       },
       {
-        "class": "row-rule-color:indigo-100",
+        "class": "rule-y-color:indigo-100",
         "css": "row-rule-color:var(--color-indigo-100);"
       },
       {
-        "class": "row-rule-color:indigo-150",
+        "class": "rule-y-color:indigo-150",
         "css": "row-rule-color:var(--color-indigo-150);"
       },
       {
-        "class": "row-rule-color:indigo-200",
+        "class": "rule-y-color:indigo-200",
         "css": "row-rule-color:var(--color-indigo-200);"
       },
       {
-        "class": "row-rule-color:indigo-300",
+        "class": "rule-y-color:indigo-300",
         "css": "row-rule-color:var(--color-indigo-300);"
       },
       {
-        "class": "row-rule-color:indigo-400",
+        "class": "rule-y-color:indigo-400",
         "css": "row-rule-color:var(--color-indigo-400);"
       },
       {
-        "class": "row-rule-color:indigo-500",
+        "class": "rule-y-color:indigo-500",
         "css": "row-rule-color:var(--color-indigo-500);"
       },
       {
-        "class": "row-rule-color:indigo-600",
+        "class": "rule-y-color:indigo-600",
         "css": "row-rule-color:var(--color-indigo-600);"
       },
       {
-        "class": "row-rule-color:indigo-700",
+        "class": "rule-y-color:indigo-700",
         "css": "row-rule-color:var(--color-indigo-700);"
       },
       {
-        "class": "row-rule-color:indigo-800",
+        "class": "rule-y-color:indigo-800",
         "css": "row-rule-color:var(--color-indigo-800);"
       },
       {
-        "class": "row-rule-color:indigo-850",
+        "class": "rule-y-color:indigo-850",
         "css": "row-rule-color:var(--color-indigo-850);"
       },
       {
-        "class": "row-rule-color:indigo-900",
+        "class": "rule-y-color:indigo-900",
         "css": "row-rule-color:var(--color-indigo-900);"
       },
       {
-        "class": "row-rule-color:indigo-950",
+        "class": "rule-y-color:indigo-950",
         "css": "row-rule-color:var(--color-indigo-950);"
       },
       {
-        "class": "row-rule-color:blue-100",
+        "class": "rule-y-color:blue-100",
         "css": "row-rule-color:var(--color-blue-100);"
       },
       {
-        "class": "row-rule-color:blue-150",
+        "class": "rule-y-color:blue-150",
         "css": "row-rule-color:var(--color-blue-150);"
       },
       {
-        "class": "row-rule-color:blue-200",
+        "class": "rule-y-color:blue-200",
         "css": "row-rule-color:var(--color-blue-200);"
       },
       {
-        "class": "row-rule-color:blue-300",
+        "class": "rule-y-color:blue-300",
         "css": "row-rule-color:var(--color-blue-300);"
       },
       {
-        "class": "row-rule-color:blue-400",
+        "class": "rule-y-color:blue-400",
         "css": "row-rule-color:var(--color-blue-400);"
       },
       {
-        "class": "row-rule-color:blue-500",
+        "class": "rule-y-color:blue-500",
         "css": "row-rule-color:var(--color-blue-500);"
       },
       {
-        "class": "row-rule-color:blue-600",
+        "class": "rule-y-color:blue-600",
         "css": "row-rule-color:var(--color-blue-600);"
       },
       {
-        "class": "row-rule-color:blue-700",
+        "class": "rule-y-color:blue-700",
         "css": "row-rule-color:var(--color-blue-700);"
       },
       {
-        "class": "row-rule-color:blue-800",
+        "class": "rule-y-color:blue-800",
         "css": "row-rule-color:var(--color-blue-800);"
       },
       {
-        "class": "row-rule-color:blue-850",
+        "class": "rule-y-color:blue-850",
         "css": "row-rule-color:var(--color-blue-850);"
       },
       {
-        "class": "row-rule-color:blue-900",
+        "class": "rule-y-color:blue-900",
         "css": "row-rule-color:var(--color-blue-900);"
       },
       {
-        "class": "row-rule-color:blue-950",
+        "class": "rule-y-color:blue-950",
         "css": "row-rule-color:var(--color-blue-950);"
       },
       {
-        "class": "row-rule-color:cyan-100",
+        "class": "rule-y-color:cyan-100",
         "css": "row-rule-color:var(--color-cyan-100);"
       },
       {
-        "class": "row-rule-color:cyan-150",
+        "class": "rule-y-color:cyan-150",
         "css": "row-rule-color:var(--color-cyan-150);"
       },
       {
-        "class": "row-rule-color:cyan-200",
+        "class": "rule-y-color:cyan-200",
         "css": "row-rule-color:var(--color-cyan-200);"
       },
       {
-        "class": "row-rule-color:cyan-300",
+        "class": "rule-y-color:cyan-300",
         "css": "row-rule-color:var(--color-cyan-300);"
       },
       {
-        "class": "row-rule-color:cyan-400",
+        "class": "rule-y-color:cyan-400",
         "css": "row-rule-color:var(--color-cyan-400);"
       },
       {
-        "class": "row-rule-color:cyan-500",
+        "class": "rule-y-color:cyan-500",
         "css": "row-rule-color:var(--color-cyan-500);"
       },
       {
-        "class": "row-rule-color:cyan-600",
+        "class": "rule-y-color:cyan-600",
         "css": "row-rule-color:var(--color-cyan-600);"
       },
       {
-        "class": "row-rule-color:cyan-700",
+        "class": "rule-y-color:cyan-700",
         "css": "row-rule-color:var(--color-cyan-700);"
       },
       {
-        "class": "row-rule-color:cyan-800",
+        "class": "rule-y-color:cyan-800",
         "css": "row-rule-color:var(--color-cyan-800);"
       },
       {
-        "class": "row-rule-color:cyan-850",
+        "class": "rule-y-color:cyan-850",
         "css": "row-rule-color:var(--color-cyan-850);"
       },
       {
-        "class": "row-rule-color:cyan-900",
+        "class": "rule-y-color:cyan-900",
         "css": "row-rule-color:var(--color-cyan-900);"
       },
       {
-        "class": "row-rule-color:cyan-950",
+        "class": "rule-y-color:cyan-950",
         "css": "row-rule-color:var(--color-cyan-950);"
       },
       {
-        "class": "row-rule-color:teal-100",
+        "class": "rule-y-color:teal-100",
         "css": "row-rule-color:var(--color-teal-100);"
       },
       {
-        "class": "row-rule-color:teal-150",
+        "class": "rule-y-color:teal-150",
         "css": "row-rule-color:var(--color-teal-150);"
       },
       {
-        "class": "row-rule-color:teal-200",
+        "class": "rule-y-color:teal-200",
         "css": "row-rule-color:var(--color-teal-200);"
       },
       {
-        "class": "row-rule-color:teal-300",
+        "class": "rule-y-color:teal-300",
         "css": "row-rule-color:var(--color-teal-300);"
       },
       {
-        "class": "row-rule-color:teal-400",
+        "class": "rule-y-color:teal-400",
         "css": "row-rule-color:var(--color-teal-400);"
       },
       {
-        "class": "row-rule-color:teal-500",
+        "class": "rule-y-color:teal-500",
         "css": "row-rule-color:var(--color-teal-500);"
       },
       {
-        "class": "row-rule-color:teal-600",
+        "class": "rule-y-color:teal-600",
         "css": "row-rule-color:var(--color-teal-600);"
       },
       {
-        "class": "row-rule-color:teal-700",
+        "class": "rule-y-color:teal-700",
         "css": "row-rule-color:var(--color-teal-700);"
       },
       {
-        "class": "row-rule-color:teal-800",
+        "class": "rule-y-color:teal-800",
         "css": "row-rule-color:var(--color-teal-800);"
       },
       {
-        "class": "row-rule-color:teal-850",
+        "class": "rule-y-color:teal-850",
         "css": "row-rule-color:var(--color-teal-850);"
       },
       {
-        "class": "row-rule-color:teal-900",
+        "class": "rule-y-color:teal-900",
         "css": "row-rule-color:var(--color-teal-900);"
       },
       {
-        "class": "row-rule-color:teal-950",
+        "class": "rule-y-color:teal-950",
         "css": "row-rule-color:var(--color-teal-950);"
       },
       {
-        "class": "row-rule-color:jade-100",
+        "class": "rule-y-color:jade-100",
         "css": "row-rule-color:var(--color-jade-100);"
       },
       {
-        "class": "row-rule-color:jade-150",
+        "class": "rule-y-color:jade-150",
         "css": "row-rule-color:var(--color-jade-150);"
       },
       {
-        "class": "row-rule-color:jade-200",
+        "class": "rule-y-color:jade-200",
         "css": "row-rule-color:var(--color-jade-200);"
       },
       {
-        "class": "row-rule-color:jade-300",
+        "class": "rule-y-color:jade-300",
         "css": "row-rule-color:var(--color-jade-300);"
       },
       {
-        "class": "row-rule-color:jade-400",
+        "class": "rule-y-color:jade-400",
         "css": "row-rule-color:var(--color-jade-400);"
       },
       {
-        "class": "row-rule-color:jade-500",
+        "class": "rule-y-color:jade-500",
         "css": "row-rule-color:var(--color-jade-500);"
       },
       {
-        "class": "row-rule-color:jade-600",
+        "class": "rule-y-color:jade-600",
         "css": "row-rule-color:var(--color-jade-600);"
       },
       {
-        "class": "row-rule-color:jade-700",
+        "class": "rule-y-color:jade-700",
         "css": "row-rule-color:var(--color-jade-700);"
       },
       {
-        "class": "row-rule-color:jade-800",
+        "class": "rule-y-color:jade-800",
         "css": "row-rule-color:var(--color-jade-800);"
       },
       {
-        "class": "row-rule-color:jade-850",
+        "class": "rule-y-color:jade-850",
         "css": "row-rule-color:var(--color-jade-850);"
       },
       {
-        "class": "row-rule-color:jade-900",
+        "class": "rule-y-color:jade-900",
         "css": "row-rule-color:var(--color-jade-900);"
       },
       {
-        "class": "row-rule-color:jade-950",
+        "class": "rule-y-color:jade-950",
         "css": "row-rule-color:var(--color-jade-950);"
       },
       {
-        "class": "row-rule-color:green-100",
+        "class": "rule-y-color:green-100",
         "css": "row-rule-color:var(--color-green-100);"
       },
       {
-        "class": "row-rule-color:green-150",
+        "class": "rule-y-color:green-150",
         "css": "row-rule-color:var(--color-green-150);"
       },
       {
-        "class": "row-rule-color:green-200",
+        "class": "rule-y-color:green-200",
         "css": "row-rule-color:var(--color-green-200);"
       },
       {
-        "class": "row-rule-color:green-300",
+        "class": "rule-y-color:green-300",
         "css": "row-rule-color:var(--color-green-300);"
       },
       {
-        "class": "row-rule-color:green-400",
+        "class": "rule-y-color:green-400",
         "css": "row-rule-color:var(--color-green-400);"
       },
       {
-        "class": "row-rule-color:green-500",
+        "class": "rule-y-color:green-500",
         "css": "row-rule-color:var(--color-green-500);"
       },
       {
-        "class": "row-rule-color:green-600",
+        "class": "rule-y-color:green-600",
         "css": "row-rule-color:var(--color-green-600);"
       },
       {
-        "class": "row-rule-color:green-700",
+        "class": "rule-y-color:green-700",
         "css": "row-rule-color:var(--color-green-700);"
       },
       {
-        "class": "row-rule-color:green-800",
+        "class": "rule-y-color:green-800",
         "css": "row-rule-color:var(--color-green-800);"
       },
       {
-        "class": "row-rule-color:green-850",
+        "class": "rule-y-color:green-850",
         "css": "row-rule-color:var(--color-green-850);"
       },
       {
-        "class": "row-rule-color:green-900",
+        "class": "rule-y-color:green-900",
         "css": "row-rule-color:var(--color-green-900);"
       },
       {
-        "class": "row-rule-color:green-950",
+        "class": "rule-y-color:green-950",
         "css": "row-rule-color:var(--color-green-950);"
       },
       {
-        "class": "row-rule-color:grass-100",
+        "class": "rule-y-color:grass-100",
         "css": "row-rule-color:var(--color-grass-100);"
       },
       {
-        "class": "row-rule-color:grass-150",
+        "class": "rule-y-color:grass-150",
         "css": "row-rule-color:var(--color-grass-150);"
       },
       {
-        "class": "row-rule-color:grass-200",
+        "class": "rule-y-color:grass-200",
         "css": "row-rule-color:var(--color-grass-200);"
       },
       {
-        "class": "row-rule-color:grass-300",
+        "class": "rule-y-color:grass-300",
         "css": "row-rule-color:var(--color-grass-300);"
       },
       {
-        "class": "row-rule-color:grass-400",
+        "class": "rule-y-color:grass-400",
         "css": "row-rule-color:var(--color-grass-400);"
       },
       {
-        "class": "row-rule-color:grass-500",
+        "class": "rule-y-color:grass-500",
         "css": "row-rule-color:var(--color-grass-500);"
       },
       {
-        "class": "row-rule-color:grass-600",
+        "class": "rule-y-color:grass-600",
         "css": "row-rule-color:var(--color-grass-600);"
       },
       {
-        "class": "row-rule-color:grass-700",
+        "class": "rule-y-color:grass-700",
         "css": "row-rule-color:var(--color-grass-700);"
       },
       {
-        "class": "row-rule-color:grass-800",
+        "class": "rule-y-color:grass-800",
         "css": "row-rule-color:var(--color-grass-800);"
       },
       {
-        "class": "row-rule-color:grass-850",
+        "class": "rule-y-color:grass-850",
         "css": "row-rule-color:var(--color-grass-850);"
       },
       {
-        "class": "row-rule-color:grass-900",
+        "class": "rule-y-color:grass-900",
         "css": "row-rule-color:var(--color-grass-900);"
       },
       {
-        "class": "row-rule-color:grass-950",
+        "class": "rule-y-color:grass-950",
         "css": "row-rule-color:var(--color-grass-950);"
       },
       {
-        "class": "row-rule-color:brown-100",
+        "class": "rule-y-color:brown-100",
         "css": "row-rule-color:var(--color-brown-100);"
       },
       {
-        "class": "row-rule-color:brown-150",
+        "class": "rule-y-color:brown-150",
         "css": "row-rule-color:var(--color-brown-150);"
       },
       {
-        "class": "row-rule-color:brown-200",
+        "class": "rule-y-color:brown-200",
         "css": "row-rule-color:var(--color-brown-200);"
       },
       {
-        "class": "row-rule-color:brown-300",
+        "class": "rule-y-color:brown-300",
         "css": "row-rule-color:var(--color-brown-300);"
       },
       {
-        "class": "row-rule-color:brown-400",
+        "class": "rule-y-color:brown-400",
         "css": "row-rule-color:var(--color-brown-400);"
       },
       {
-        "class": "row-rule-color:brown-500",
+        "class": "rule-y-color:brown-500",
         "css": "row-rule-color:var(--color-brown-500);"
       },
       {
-        "class": "row-rule-color:brown-600",
+        "class": "rule-y-color:brown-600",
         "css": "row-rule-color:var(--color-brown-600);"
       },
       {
-        "class": "row-rule-color:brown-700",
+        "class": "rule-y-color:brown-700",
         "css": "row-rule-color:var(--color-brown-700);"
       },
       {
-        "class": "row-rule-color:brown-800",
+        "class": "rule-y-color:brown-800",
         "css": "row-rule-color:var(--color-brown-800);"
       },
       {
-        "class": "row-rule-color:brown-850",
+        "class": "rule-y-color:brown-850",
         "css": "row-rule-color:var(--color-brown-850);"
       },
       {
-        "class": "row-rule-color:brown-900",
+        "class": "rule-y-color:brown-900",
         "css": "row-rule-color:var(--color-brown-900);"
       },
       {
-        "class": "row-rule-color:brown-950",
+        "class": "rule-y-color:brown-950",
         "css": "row-rule-color:var(--color-brown-950);"
       },
       {
-        "class": "row-rule-color:bronze-100",
+        "class": "rule-y-color:bronze-100",
         "css": "row-rule-color:var(--color-bronze-100);"
       },
       {
-        "class": "row-rule-color:bronze-150",
+        "class": "rule-y-color:bronze-150",
         "css": "row-rule-color:var(--color-bronze-150);"
       },
       {
-        "class": "row-rule-color:bronze-200",
+        "class": "rule-y-color:bronze-200",
         "css": "row-rule-color:var(--color-bronze-200);"
       },
       {
-        "class": "row-rule-color:bronze-300",
+        "class": "rule-y-color:bronze-300",
         "css": "row-rule-color:var(--color-bronze-300);"
       },
       {
-        "class": "row-rule-color:bronze-400",
+        "class": "rule-y-color:bronze-400",
         "css": "row-rule-color:var(--color-bronze-400);"
       },
       {
-        "class": "row-rule-color:bronze-500",
+        "class": "rule-y-color:bronze-500",
         "css": "row-rule-color:var(--color-bronze-500);"
       },
       {
-        "class": "row-rule-color:bronze-600",
+        "class": "rule-y-color:bronze-600",
         "css": "row-rule-color:var(--color-bronze-600);"
       },
       {
-        "class": "row-rule-color:bronze-700",
+        "class": "rule-y-color:bronze-700",
         "css": "row-rule-color:var(--color-bronze-700);"
       },
       {
-        "class": "row-rule-color:bronze-800",
+        "class": "rule-y-color:bronze-800",
         "css": "row-rule-color:var(--color-bronze-800);"
       },
       {
-        "class": "row-rule-color:bronze-850",
+        "class": "rule-y-color:bronze-850",
         "css": "row-rule-color:var(--color-bronze-850);"
       },
       {
-        "class": "row-rule-color:bronze-900",
+        "class": "rule-y-color:bronze-900",
         "css": "row-rule-color:var(--color-bronze-900);"
       },
       {
-        "class": "row-rule-color:bronze-950",
+        "class": "rule-y-color:bronze-950",
         "css": "row-rule-color:var(--color-bronze-950);"
       },
       {
-        "class": "row-rule-color:gold-100",
+        "class": "rule-y-color:gold-100",
         "css": "row-rule-color:var(--color-gold-100);"
       },
       {
-        "class": "row-rule-color:gold-150",
+        "class": "rule-y-color:gold-150",
         "css": "row-rule-color:var(--color-gold-150);"
       },
       {
-        "class": "row-rule-color:gold-200",
+        "class": "rule-y-color:gold-200",
         "css": "row-rule-color:var(--color-gold-200);"
       },
       {
-        "class": "row-rule-color:gold-300",
+        "class": "rule-y-color:gold-300",
         "css": "row-rule-color:var(--color-gold-300);"
       },
       {
-        "class": "row-rule-color:gold-400",
+        "class": "rule-y-color:gold-400",
         "css": "row-rule-color:var(--color-gold-400);"
       },
       {
-        "class": "row-rule-color:gold-500",
+        "class": "rule-y-color:gold-500",
         "css": "row-rule-color:var(--color-gold-500);"
       },
       {
-        "class": "row-rule-color:gold-600",
+        "class": "rule-y-color:gold-600",
         "css": "row-rule-color:var(--color-gold-600);"
       },
       {
-        "class": "row-rule-color:gold-700",
+        "class": "rule-y-color:gold-700",
         "css": "row-rule-color:var(--color-gold-700);"
       },
       {
-        "class": "row-rule-color:gold-800",
+        "class": "rule-y-color:gold-800",
         "css": "row-rule-color:var(--color-gold-800);"
       },
       {
-        "class": "row-rule-color:gold-850",
+        "class": "rule-y-color:gold-850",
         "css": "row-rule-color:var(--color-gold-850);"
       },
       {
-        "class": "row-rule-color:gold-900",
+        "class": "rule-y-color:gold-900",
         "css": "row-rule-color:var(--color-gold-900);"
       },
       {
-        "class": "row-rule-color:gold-950",
+        "class": "rule-y-color:gold-950",
         "css": "row-rule-color:var(--color-gold-950);"
       },
       {
-        "class": "row-rule-color:sky-100",
+        "class": "rule-y-color:sky-100",
         "css": "row-rule-color:var(--color-sky-100);"
       },
       {
-        "class": "row-rule-color:sky-150",
+        "class": "rule-y-color:sky-150",
         "css": "row-rule-color:var(--color-sky-150);"
       },
       {
-        "class": "row-rule-color:sky-200",
+        "class": "rule-y-color:sky-200",
         "css": "row-rule-color:var(--color-sky-200);"
       },
       {
-        "class": "row-rule-color:sky-300",
+        "class": "rule-y-color:sky-300",
         "css": "row-rule-color:var(--color-sky-300);"
       },
       {
-        "class": "row-rule-color:sky-400",
+        "class": "rule-y-color:sky-400",
         "css": "row-rule-color:var(--color-sky-400);"
       },
       {
-        "class": "row-rule-color:sky-500",
+        "class": "rule-y-color:sky-500",
         "css": "row-rule-color:var(--color-sky-500);"
       },
       {
-        "class": "row-rule-color:sky-600",
+        "class": "rule-y-color:sky-600",
         "css": "row-rule-color:var(--color-sky-600);"
       },
       {
-        "class": "row-rule-color:sky-700",
+        "class": "rule-y-color:sky-700",
         "css": "row-rule-color:var(--color-sky-700);"
       },
       {
-        "class": "row-rule-color:sky-800",
+        "class": "rule-y-color:sky-800",
         "css": "row-rule-color:var(--color-sky-800);"
       },
       {
-        "class": "row-rule-color:sky-850",
+        "class": "rule-y-color:sky-850",
         "css": "row-rule-color:var(--color-sky-850);"
       },
       {
-        "class": "row-rule-color:sky-900",
+        "class": "rule-y-color:sky-900",
         "css": "row-rule-color:var(--color-sky-900);"
       },
       {
-        "class": "row-rule-color:sky-950",
+        "class": "rule-y-color:sky-950",
         "css": "row-rule-color:var(--color-sky-950);"
       },
       {
-        "class": "row-rule-color:mint-100",
+        "class": "rule-y-color:mint-100",
         "css": "row-rule-color:var(--color-mint-100);"
       },
       {
-        "class": "row-rule-color:mint-150",
+        "class": "rule-y-color:mint-150",
         "css": "row-rule-color:var(--color-mint-150);"
       },
       {
-        "class": "row-rule-color:mint-200",
+        "class": "rule-y-color:mint-200",
         "css": "row-rule-color:var(--color-mint-200);"
       },
       {
-        "class": "row-rule-color:mint-300",
+        "class": "rule-y-color:mint-300",
         "css": "row-rule-color:var(--color-mint-300);"
       },
       {
-        "class": "row-rule-color:mint-400",
+        "class": "rule-y-color:mint-400",
         "css": "row-rule-color:var(--color-mint-400);"
       },
       {
-        "class": "row-rule-color:mint-500",
+        "class": "rule-y-color:mint-500",
         "css": "row-rule-color:var(--color-mint-500);"
       },
       {
-        "class": "row-rule-color:mint-600",
+        "class": "rule-y-color:mint-600",
         "css": "row-rule-color:var(--color-mint-600);"
       },
       {
-        "class": "row-rule-color:mint-700",
+        "class": "rule-y-color:mint-700",
         "css": "row-rule-color:var(--color-mint-700);"
       },
       {
-        "class": "row-rule-color:mint-800",
+        "class": "rule-y-color:mint-800",
         "css": "row-rule-color:var(--color-mint-800);"
       },
       {
-        "class": "row-rule-color:mint-850",
+        "class": "rule-y-color:mint-850",
         "css": "row-rule-color:var(--color-mint-850);"
       },
       {
-        "class": "row-rule-color:mint-900",
+        "class": "rule-y-color:mint-900",
         "css": "row-rule-color:var(--color-mint-900);"
       },
       {
-        "class": "row-rule-color:mint-950",
+        "class": "rule-y-color:mint-950",
         "css": "row-rule-color:var(--color-mint-950);"
       },
       {
-        "class": "row-rule-color:lime-100",
+        "class": "rule-y-color:lime-100",
         "css": "row-rule-color:var(--color-lime-100);"
       },
       {
-        "class": "row-rule-color:lime-150",
+        "class": "rule-y-color:lime-150",
         "css": "row-rule-color:var(--color-lime-150);"
       },
       {
-        "class": "row-rule-color:lime-200",
+        "class": "rule-y-color:lime-200",
         "css": "row-rule-color:var(--color-lime-200);"
       },
       {
-        "class": "row-rule-color:lime-300",
+        "class": "rule-y-color:lime-300",
         "css": "row-rule-color:var(--color-lime-300);"
       },
       {
-        "class": "row-rule-color:lime-400",
+        "class": "rule-y-color:lime-400",
         "css": "row-rule-color:var(--color-lime-400);"
       },
       {
-        "class": "row-rule-color:lime-500",
+        "class": "rule-y-color:lime-500",
         "css": "row-rule-color:var(--color-lime-500);"
       },
       {
-        "class": "row-rule-color:lime-600",
+        "class": "rule-y-color:lime-600",
         "css": "row-rule-color:var(--color-lime-600);"
       },
       {
-        "class": "row-rule-color:lime-700",
+        "class": "rule-y-color:lime-700",
         "css": "row-rule-color:var(--color-lime-700);"
       },
       {
-        "class": "row-rule-color:lime-800",
+        "class": "rule-y-color:lime-800",
         "css": "row-rule-color:var(--color-lime-800);"
       },
       {
-        "class": "row-rule-color:lime-850",
+        "class": "rule-y-color:lime-850",
         "css": "row-rule-color:var(--color-lime-850);"
       },
       {
-        "class": "row-rule-color:lime-900",
+        "class": "rule-y-color:lime-900",
         "css": "row-rule-color:var(--color-lime-900);"
       },
       {
-        "class": "row-rule-color:lime-950",
+        "class": "rule-y-color:lime-950",
         "css": "row-rule-color:var(--color-lime-950);"
       },
       {
-        "class": "row-rule-color:yellow-100",
+        "class": "rule-y-color:yellow-100",
         "css": "row-rule-color:var(--color-yellow-100);"
       },
       {
-        "class": "row-rule-color:yellow-150",
+        "class": "rule-y-color:yellow-150",
         "css": "row-rule-color:var(--color-yellow-150);"
       },
       {
-        "class": "row-rule-color:yellow-200",
+        "class": "rule-y-color:yellow-200",
         "css": "row-rule-color:var(--color-yellow-200);"
       },
       {
-        "class": "row-rule-color:yellow-300",
+        "class": "rule-y-color:yellow-300",
         "css": "row-rule-color:var(--color-yellow-300);"
       },
       {
-        "class": "row-rule-color:yellow-400",
+        "class": "rule-y-color:yellow-400",
         "css": "row-rule-color:var(--color-yellow-400);"
       },
       {
-        "class": "row-rule-color:yellow-500",
+        "class": "rule-y-color:yellow-500",
         "css": "row-rule-color:var(--color-yellow-500);"
       },
       {
-        "class": "row-rule-color:yellow-600",
+        "class": "rule-y-color:yellow-600",
         "css": "row-rule-color:var(--color-yellow-600);"
       },
       {
-        "class": "row-rule-color:yellow-700",
+        "class": "rule-y-color:yellow-700",
         "css": "row-rule-color:var(--color-yellow-700);"
       },
       {
-        "class": "row-rule-color:yellow-800",
+        "class": "rule-y-color:yellow-800",
         "css": "row-rule-color:var(--color-yellow-800);"
       },
       {
-        "class": "row-rule-color:yellow-850",
+        "class": "rule-y-color:yellow-850",
         "css": "row-rule-color:var(--color-yellow-850);"
       },
       {
-        "class": "row-rule-color:yellow-900",
+        "class": "rule-y-color:yellow-900",
         "css": "row-rule-color:var(--color-yellow-900);"
       },
       {
-        "class": "row-rule-color:yellow-950",
+        "class": "rule-y-color:yellow-950",
         "css": "row-rule-color:var(--color-yellow-950);"
       },
       {
-        "class": "row-rule-color:amber-100",
+        "class": "rule-y-color:amber-100",
         "css": "row-rule-color:var(--color-amber-100);"
       },
       {
-        "class": "row-rule-color:amber-150",
+        "class": "rule-y-color:amber-150",
         "css": "row-rule-color:var(--color-amber-150);"
       },
       {
-        "class": "row-rule-color:amber-200",
+        "class": "rule-y-color:amber-200",
         "css": "row-rule-color:var(--color-amber-200);"
       },
       {
-        "class": "row-rule-color:amber-300",
+        "class": "rule-y-color:amber-300",
         "css": "row-rule-color:var(--color-amber-300);"
       },
       {
-        "class": "row-rule-color:amber-400",
+        "class": "rule-y-color:amber-400",
         "css": "row-rule-color:var(--color-amber-400);"
       },
       {
-        "class": "row-rule-color:amber-500",
+        "class": "rule-y-color:amber-500",
         "css": "row-rule-color:var(--color-amber-500);"
       },
       {
-        "class": "row-rule-color:amber-600",
+        "class": "rule-y-color:amber-600",
         "css": "row-rule-color:var(--color-amber-600);"
       },
       {
-        "class": "row-rule-color:amber-700",
+        "class": "rule-y-color:amber-700",
         "css": "row-rule-color:var(--color-amber-700);"
       },
       {
-        "class": "row-rule-color:amber-800",
+        "class": "rule-y-color:amber-800",
         "css": "row-rule-color:var(--color-amber-800);"
       },
       {
-        "class": "row-rule-color:amber-850",
+        "class": "rule-y-color:amber-850",
         "css": "row-rule-color:var(--color-amber-850);"
       },
       {
-        "class": "row-rule-color:amber-900",
+        "class": "rule-y-color:amber-900",
         "css": "row-rule-color:var(--color-amber-900);"
       },
       {
-        "class": "row-rule-color:amber-950",
+        "class": "rule-y-color:amber-950",
         "css": "row-rule-color:var(--color-amber-950);"
       },
       {
-        "class": "row-rule-color:orange-100",
+        "class": "rule-y-color:orange-100",
         "css": "row-rule-color:var(--color-orange-100);"
       },
       {
-        "class": "row-rule-color:orange-150",
+        "class": "rule-y-color:orange-150",
         "css": "row-rule-color:var(--color-orange-150);"
       },
       {
-        "class": "row-rule-color:orange-200",
+        "class": "rule-y-color:orange-200",
         "css": "row-rule-color:var(--color-orange-200);"
       },
       {
-        "class": "row-rule-color:orange-300",
+        "class": "rule-y-color:orange-300",
         "css": "row-rule-color:var(--color-orange-300);"
       },
       {
-        "class": "row-rule-color:orange-400",
+        "class": "rule-y-color:orange-400",
         "css": "row-rule-color:var(--color-orange-400);"
       },
       {
-        "class": "row-rule-color:orange-500",
+        "class": "rule-y-color:orange-500",
         "css": "row-rule-color:var(--color-orange-500);"
       },
       {
-        "class": "row-rule-color:orange-600",
+        "class": "rule-y-color:orange-600",
         "css": "row-rule-color:var(--color-orange-600);"
       },
       {
-        "class": "row-rule-color:orange-700",
+        "class": "rule-y-color:orange-700",
         "css": "row-rule-color:var(--color-orange-700);"
       },
       {
-        "class": "row-rule-color:orange-800",
+        "class": "rule-y-color:orange-800",
         "css": "row-rule-color:var(--color-orange-800);"
       },
       {
-        "class": "row-rule-color:orange-850",
+        "class": "rule-y-color:orange-850",
         "css": "row-rule-color:var(--color-orange-850);"
       },
       {
-        "class": "row-rule-color:orange-900",
+        "class": "rule-y-color:orange-900",
         "css": "row-rule-color:var(--color-orange-900);"
       },
       {
-        "class": "row-rule-color:orange-950",
+        "class": "rule-y-color:orange-950",
         "css": "row-rule-color:var(--color-orange-950);"
       },
       {
-        "class": "row-rule-color:transparent",
+        "class": "rule-y-color:transparent",
         "css": "row-rule-color:transparent;"
       },
       {
-        "class": "row-rule-color:current",
+        "class": "rule-y-color:current",
         "css": "row-rule-color:currentColor;"
       },
       {
-        "class": "row-rule-color:black",
+        "class": "rule-y-color:black",
         "css": "row-rule-color:black;"
       },
       {
-        "class": "row-rule-color:white",
+        "class": "rule-y-color:white",
         "css": "row-rule-color:white;"
       },
       {
-        "class": "row-rule-color:[red,_blue]",
+        "class": "rule-y-color:[red,_blue]",
         "css": "row-rule-color:red, blue;"
       },
       {
-        "class": "row-rule-color:[repeat(2,_red,_blue)]",
+        "class": "rule-y-color:[repeat(2,_red,_blue)]",
         "css": "row-rule-color:repeat(2, red, blue);"
       },
       {
-        "class": "row-rule-color:$ruleColor",
+        "class": "rule-y-color:$ruleColor",
         "css": "row-rule-color:var(--ruleColor);"
       }
     ],
@@ -10464,115 +10464,115 @@
         "css": "rule-inset:unset;"
       },
       {
-        "class": "column-rule-inset:0",
+        "class": "rule-x-inset:0",
         "css": "column-rule-inset:0;"
       },
       {
-        "class": "column-rule-inset:1",
+        "class": "rule-x-inset:1",
         "css": "column-rule-inset:calc(var(--spacing) * 1);"
       },
       {
-        "class": "column-rule-inset:1x",
+        "class": "rule-x-inset:1x",
         "css": "column-rule-inset:var(--spacing-1x);"
       },
       {
-        "class": "column-rule-inset:2",
+        "class": "rule-x-inset:2",
         "css": "column-rule-inset:calc(var(--spacing) * 2);"
       },
       {
-        "class": "column-rule-inset:[10%]",
+        "class": "rule-x-inset:[10%]",
         "css": "column-rule-inset:10%;"
       },
       {
-        "class": "column-rule-inset:[-5px]",
+        "class": "rule-x-inset:[-5px]",
         "css": "column-rule-inset:-5px;"
       },
       {
-        "class": "column-rule-inset:[2px_4px/6px_8px]",
+        "class": "rule-x-inset:[2px_4px/6px_8px]",
         "css": "column-rule-inset:2px 4px/6px 8px;"
       },
       {
-        "class": "column-rule-inset:$inset",
+        "class": "rule-x-inset:$inset",
         "css": "column-rule-inset:var(--inset);"
       },
       {
-        "class": "column-rule-inset:overlap-join",
+        "class": "rule-x-inset:overlap-join",
         "css": "column-rule-inset:overlap-join;"
       },
       {
-        "class": "column-rule-inset:inherit",
+        "class": "rule-x-inset:inherit",
         "css": "column-rule-inset:inherit;"
       },
       {
-        "class": "column-rule-inset:initial",
+        "class": "rule-x-inset:initial",
         "css": "column-rule-inset:initial;"
       },
       {
-        "class": "column-rule-inset:revert",
+        "class": "rule-x-inset:revert",
         "css": "column-rule-inset:revert;"
       },
       {
-        "class": "column-rule-inset:revert-layer",
+        "class": "rule-x-inset:revert-layer",
         "css": "column-rule-inset:revert-layer;"
       },
       {
-        "class": "column-rule-inset:unset",
+        "class": "rule-x-inset:unset",
         "css": "column-rule-inset:unset;"
       },
       {
-        "class": "row-rule-inset:0",
+        "class": "rule-y-inset:0",
         "css": "row-rule-inset:0;"
       },
       {
-        "class": "row-rule-inset:1",
+        "class": "rule-y-inset:1",
         "css": "row-rule-inset:calc(var(--spacing) * 1);"
       },
       {
-        "class": "row-rule-inset:1x",
+        "class": "rule-y-inset:1x",
         "css": "row-rule-inset:var(--spacing-1x);"
       },
       {
-        "class": "row-rule-inset:2",
+        "class": "rule-y-inset:2",
         "css": "row-rule-inset:calc(var(--spacing) * 2);"
       },
       {
-        "class": "row-rule-inset:[10%]",
+        "class": "rule-y-inset:[10%]",
         "css": "row-rule-inset:10%;"
       },
       {
-        "class": "row-rule-inset:[-5px]",
+        "class": "rule-y-inset:[-5px]",
         "css": "row-rule-inset:-5px;"
       },
       {
-        "class": "row-rule-inset:[2px_4px/6px_8px]",
+        "class": "rule-y-inset:[2px_4px/6px_8px]",
         "css": "row-rule-inset:2px 4px/6px 8px;"
       },
       {
-        "class": "row-rule-inset:$inset",
+        "class": "rule-y-inset:$inset",
         "css": "row-rule-inset:var(--inset);"
       },
       {
-        "class": "row-rule-inset:overlap-join",
+        "class": "rule-y-inset:overlap-join",
         "css": "row-rule-inset:overlap-join;"
       },
       {
-        "class": "row-rule-inset:inherit",
+        "class": "rule-y-inset:inherit",
         "css": "row-rule-inset:inherit;"
       },
       {
-        "class": "row-rule-inset:initial",
+        "class": "rule-y-inset:initial",
         "css": "row-rule-inset:initial;"
       },
       {
-        "class": "row-rule-inset:revert",
+        "class": "rule-y-inset:revert",
         "css": "row-rule-inset:revert;"
       },
       {
-        "class": "row-rule-inset:revert-layer",
+        "class": "rule-y-inset:revert-layer",
         "css": "row-rule-inset:revert-layer;"
       },
       {
-        "class": "row-rule-inset:unset",
+        "class": "rule-y-inset:unset",
         "css": "row-rule-inset:unset;"
       }
     ],
@@ -10680,147 +10680,147 @@
         "css": "rule-style:var(--ruleStyle);"
       },
       {
-        "class": "column-rule-style:solid",
+        "class": "rule-x-style:solid",
         "css": "column-rule-style:solid;"
       },
       {
-        "class": "column-rule-style:dashed",
+        "class": "rule-x-style:dashed",
         "css": "column-rule-style:dashed;"
       },
       {
-        "class": "column-rule-style:dotted",
+        "class": "rule-x-style:dotted",
         "css": "column-rule-style:dotted;"
       },
       {
-        "class": "column-rule-style:double",
+        "class": "rule-x-style:double",
         "css": "column-rule-style:double;"
       },
       {
-        "class": "column-rule-style:groove",
+        "class": "rule-x-style:groove",
         "css": "column-rule-style:groove;"
       },
       {
-        "class": "column-rule-style:ridge",
+        "class": "rule-x-style:ridge",
         "css": "column-rule-style:ridge;"
       },
       {
-        "class": "column-rule-style:inset",
+        "class": "rule-x-style:inset",
         "css": "column-rule-style:inset;"
       },
       {
-        "class": "column-rule-style:outset",
+        "class": "rule-x-style:outset",
         "css": "column-rule-style:outset;"
       },
       {
-        "class": "column-rule-style:hidden",
+        "class": "rule-x-style:hidden",
         "css": "column-rule-style:hidden;"
       },
       {
-        "class": "column-rule-style:none",
+        "class": "rule-x-style:none",
         "css": "column-rule-style:none;"
       },
       {
-        "class": "column-rule-style:inherit",
+        "class": "rule-x-style:inherit",
         "css": "column-rule-style:inherit;"
       },
       {
-        "class": "column-rule-style:initial",
+        "class": "rule-x-style:initial",
         "css": "column-rule-style:initial;"
       },
       {
-        "class": "column-rule-style:revert",
+        "class": "rule-x-style:revert",
         "css": "column-rule-style:revert;"
       },
       {
-        "class": "column-rule-style:revert-layer",
+        "class": "rule-x-style:revert-layer",
         "css": "column-rule-style:revert-layer;"
       },
       {
-        "class": "column-rule-style:unset",
+        "class": "rule-x-style:unset",
         "css": "column-rule-style:unset;"
       },
       {
-        "class": "column-rule-style:[solid,_dashed]",
+        "class": "rule-x-style:[solid,_dashed]",
         "css": "column-rule-style:solid, dashed;"
       },
       {
-        "class": "column-rule-style:[repeat(auto,_solid,_dashed)]",
+        "class": "rule-x-style:[repeat(auto,_solid,_dashed)]",
         "css": "column-rule-style:repeat(auto, solid, dashed);"
       },
       {
-        "class": "column-rule-style:$ruleStyle",
+        "class": "rule-x-style:$ruleStyle",
         "css": "column-rule-style:var(--ruleStyle);"
       },
       {
-        "class": "row-rule-style:solid",
+        "class": "rule-y-style:solid",
         "css": "row-rule-style:solid;"
       },
       {
-        "class": "row-rule-style:dashed",
+        "class": "rule-y-style:dashed",
         "css": "row-rule-style:dashed;"
       },
       {
-        "class": "row-rule-style:dotted",
+        "class": "rule-y-style:dotted",
         "css": "row-rule-style:dotted;"
       },
       {
-        "class": "row-rule-style:double",
+        "class": "rule-y-style:double",
         "css": "row-rule-style:double;"
       },
       {
-        "class": "row-rule-style:groove",
+        "class": "rule-y-style:groove",
         "css": "row-rule-style:groove;"
       },
       {
-        "class": "row-rule-style:ridge",
+        "class": "rule-y-style:ridge",
         "css": "row-rule-style:ridge;"
       },
       {
-        "class": "row-rule-style:inset",
+        "class": "rule-y-style:inset",
         "css": "row-rule-style:inset;"
       },
       {
-        "class": "row-rule-style:outset",
+        "class": "rule-y-style:outset",
         "css": "row-rule-style:outset;"
       },
       {
-        "class": "row-rule-style:hidden",
+        "class": "rule-y-style:hidden",
         "css": "row-rule-style:hidden;"
       },
       {
-        "class": "row-rule-style:none",
+        "class": "rule-y-style:none",
         "css": "row-rule-style:none;"
       },
       {
-        "class": "row-rule-style:inherit",
+        "class": "rule-y-style:inherit",
         "css": "row-rule-style:inherit;"
       },
       {
-        "class": "row-rule-style:initial",
+        "class": "rule-y-style:initial",
         "css": "row-rule-style:initial;"
       },
       {
-        "class": "row-rule-style:revert",
+        "class": "rule-y-style:revert",
         "css": "row-rule-style:revert;"
       },
       {
-        "class": "row-rule-style:revert-layer",
+        "class": "rule-y-style:revert-layer",
         "css": "row-rule-style:revert-layer;"
       },
       {
-        "class": "row-rule-style:unset",
+        "class": "rule-y-style:unset",
         "css": "row-rule-style:unset;"
       },
       {
-        "class": "row-rule-style:[solid,_dashed]",
+        "class": "rule-y-style:[solid,_dashed]",
         "css": "row-rule-style:solid, dashed;"
       },
       {
-        "class": "row-rule-style:[repeat(auto,_solid,_dashed)]",
+        "class": "rule-y-style:[repeat(auto,_solid,_dashed)]",
         "css": "row-rule-style:repeat(auto, solid, dashed);"
       },
       {
-        "class": "row-rule-style:$ruleStyle",
+        "class": "rule-y-style:$ruleStyle",
         "css": "row-rule-style:var(--ruleStyle);"
       }
     ],
@@ -10866,83 +10866,83 @@
         "css": "rule-visibility-items:var(--visibility);"
       },
       {
-        "class": "column-rule-visibility-items:all",
+        "class": "rule-x-visibility-items:all",
         "css": "column-rule-visibility-items:all;"
       },
       {
-        "class": "column-rule-visibility-items:around",
+        "class": "rule-x-visibility-items:around",
         "css": "column-rule-visibility-items:around;"
       },
       {
-        "class": "column-rule-visibility-items:between",
+        "class": "rule-x-visibility-items:between",
         "css": "column-rule-visibility-items:between;"
       },
       {
-        "class": "column-rule-visibility-items:normal",
+        "class": "rule-x-visibility-items:normal",
         "css": "column-rule-visibility-items:normal;"
       },
       {
-        "class": "column-rule-visibility-items:inherit",
+        "class": "rule-x-visibility-items:inherit",
         "css": "column-rule-visibility-items:inherit;"
       },
       {
-        "class": "column-rule-visibility-items:initial",
+        "class": "rule-x-visibility-items:initial",
         "css": "column-rule-visibility-items:initial;"
       },
       {
-        "class": "column-rule-visibility-items:revert",
+        "class": "rule-x-visibility-items:revert",
         "css": "column-rule-visibility-items:revert;"
       },
       {
-        "class": "column-rule-visibility-items:revert-layer",
+        "class": "rule-x-visibility-items:revert-layer",
         "css": "column-rule-visibility-items:revert-layer;"
       },
       {
-        "class": "column-rule-visibility-items:unset",
+        "class": "rule-x-visibility-items:unset",
         "css": "column-rule-visibility-items:unset;"
       },
       {
-        "class": "column-rule-visibility-items:$visibility",
+        "class": "rule-x-visibility-items:$visibility",
         "css": "column-rule-visibility-items:var(--visibility);"
       },
       {
-        "class": "row-rule-visibility-items:all",
+        "class": "rule-y-visibility-items:all",
         "css": "row-rule-visibility-items:all;"
       },
       {
-        "class": "row-rule-visibility-items:around",
+        "class": "rule-y-visibility-items:around",
         "css": "row-rule-visibility-items:around;"
       },
       {
-        "class": "row-rule-visibility-items:between",
+        "class": "rule-y-visibility-items:between",
         "css": "row-rule-visibility-items:between;"
       },
       {
-        "class": "row-rule-visibility-items:normal",
+        "class": "rule-y-visibility-items:normal",
         "css": "row-rule-visibility-items:normal;"
       },
       {
-        "class": "row-rule-visibility-items:inherit",
+        "class": "rule-y-visibility-items:inherit",
         "css": "row-rule-visibility-items:inherit;"
       },
       {
-        "class": "row-rule-visibility-items:initial",
+        "class": "rule-y-visibility-items:initial",
         "css": "row-rule-visibility-items:initial;"
       },
       {
-        "class": "row-rule-visibility-items:revert",
+        "class": "rule-y-visibility-items:revert",
         "css": "row-rule-visibility-items:revert;"
       },
       {
-        "class": "row-rule-visibility-items:revert-layer",
+        "class": "rule-y-visibility-items:revert-layer",
         "css": "row-rule-visibility-items:revert-layer;"
       },
       {
-        "class": "row-rule-visibility-items:unset",
+        "class": "rule-y-visibility-items:unset",
         "css": "row-rule-visibility-items:unset;"
       },
       {
-        "class": "row-rule-visibility-items:$visibility",
+        "class": "rule-y-visibility-items:$visibility",
         "css": "row-rule-visibility-items:var(--visibility);"
       }
     ],
@@ -11000,107 +11000,107 @@
         "css": "rule-width:var(--ruleWidth);"
       },
       {
-        "class": "column-rule-width:thin",
+        "class": "rule-x-width:thin",
         "css": "column-rule-width:thin;"
       },
       {
-        "class": "column-rule-width:medium",
+        "class": "rule-x-width:medium",
         "css": "column-rule-width:medium;"
       },
       {
-        "class": "column-rule-width:thick",
+        "class": "rule-x-width:thick",
         "css": "column-rule-width:thick;"
       },
       {
-        "class": "column-rule-width:inherit",
+        "class": "rule-x-width:inherit",
         "css": "column-rule-width:inherit;"
       },
       {
-        "class": "column-rule-width:initial",
+        "class": "rule-x-width:initial",
         "css": "column-rule-width:initial;"
       },
       {
-        "class": "column-rule-width:revert",
+        "class": "rule-x-width:revert",
         "css": "column-rule-width:revert;"
       },
       {
-        "class": "column-rule-width:revert-layer",
+        "class": "rule-x-width:revert-layer",
         "css": "column-rule-width:revert-layer;"
       },
       {
-        "class": "column-rule-width:unset",
+        "class": "rule-x-width:unset",
         "css": "column-rule-width:unset;"
       },
       {
-        "class": "column-rule-width:1",
+        "class": "rule-x-width:1",
         "css": "column-rule-width:1px;"
       },
       {
-        "class": "column-rule-width:2",
+        "class": "rule-x-width:2",
         "css": "column-rule-width:2px;"
       },
       {
-        "class": "column-rule-width:[1px,_2px]",
+        "class": "rule-x-width:[1px,_2px]",
         "css": "column-rule-width:1px, 2px;"
       },
       {
-        "class": "column-rule-width:[repeat(2,_1px,_3px)]",
+        "class": "rule-x-width:[repeat(2,_1px,_3px)]",
         "css": "column-rule-width:repeat(2, 1px, 3px);"
       },
       {
-        "class": "column-rule-width:$ruleWidth",
+        "class": "rule-x-width:$ruleWidth",
         "css": "column-rule-width:var(--ruleWidth);"
       },
       {
-        "class": "row-rule-width:thin",
+        "class": "rule-y-width:thin",
         "css": "row-rule-width:thin;"
       },
       {
-        "class": "row-rule-width:medium",
+        "class": "rule-y-width:medium",
         "css": "row-rule-width:medium;"
       },
       {
-        "class": "row-rule-width:thick",
+        "class": "rule-y-width:thick",
         "css": "row-rule-width:thick;"
       },
       {
-        "class": "row-rule-width:inherit",
+        "class": "rule-y-width:inherit",
         "css": "row-rule-width:inherit;"
       },
       {
-        "class": "row-rule-width:initial",
+        "class": "rule-y-width:initial",
         "css": "row-rule-width:initial;"
       },
       {
-        "class": "row-rule-width:revert",
+        "class": "rule-y-width:revert",
         "css": "row-rule-width:revert;"
       },
       {
-        "class": "row-rule-width:revert-layer",
+        "class": "rule-y-width:revert-layer",
         "css": "row-rule-width:revert-layer;"
       },
       {
-        "class": "row-rule-width:unset",
+        "class": "rule-y-width:unset",
         "css": "row-rule-width:unset;"
       },
       {
-        "class": "row-rule-width:1",
+        "class": "rule-y-width:1",
         "css": "row-rule-width:1px;"
       },
       {
-        "class": "row-rule-width:2",
+        "class": "rule-y-width:2",
         "css": "row-rule-width:2px;"
       },
       {
-        "class": "row-rule-width:[1px,_2px]",
+        "class": "rule-y-width:[1px,_2px]",
         "css": "row-rule-width:1px, 2px;"
       },
       {
-        "class": "row-rule-width:[repeat(2,_1px,_3px)]",
+        "class": "rule-y-width:[repeat(2,_1px,_3px)]",
         "css": "row-rule-width:repeat(2, 1px, 3px);"
       },
       {
-        "class": "row-rule-width:$ruleWidth",
+        "class": "rule-y-width:$ruleWidth",
         "css": "row-rule-width:var(--ruleWidth);"
       }
     ]

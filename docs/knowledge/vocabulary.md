@@ -790,12 +790,12 @@ Group order:
 | `gap:0` | `gap:0;` |
 | `gap:1x` | `gap:var(--spacing-1x);` |
 | `gap:2x` | `gap:var(--spacing-2x);` |
-| `column-gap:0` | `column-gap:0;` |
-| `column-gap:1x` | `column-gap:var(--spacing-1x);` |
-| `column-gap:2x` | `column-gap:var(--spacing-2x);` |
-| `row-gap:0` | `row-gap:0;` |
-| `row-gap:1x` | `row-gap:var(--spacing-1x);` |
-| `row-gap:2x` | `row-gap:var(--spacing-2x);` |
+| `gap-x:0` | `column-gap:0;` |
+| `gap-x:1x` | `column-gap:var(--spacing-1x);` |
+| `gap-x:2x` | `column-gap:var(--spacing-2x);` |
+| `gap-y:0` | `row-gap:0;` |
+| `gap-y:1x` | `row-gap:var(--spacing-1x);` |
+| `gap-y:2x` | `row-gap:var(--spacing-2x);` |
 | … | Storybook 展示剩余 24 条生成示例 |
 
 ### rule
@@ -803,8 +803,8 @@ Group order:
 | 名称 | 结果 |
 |---|---|
 | `rule` | `rule:1px solid var(--color-border, #D9D9D9);` |
-| `column-rule` | `column-rule:1px solid var(--color-border, #D9D9D9);` |
-| `row-rule` | `row-rule:1px solid var(--color-border, #D9D9D9);` |
+| `rule-x` | `column-rule:1px solid var(--color-border, #D9D9D9);` |
+| `rule-y` | `row-rule:1px solid var(--color-border, #D9D9D9);` |
 | `rule:[2px_solid_red]` | `rule:2px solid red;` |
 | `rule:[thin_dashed_currentColor]` | `rule:thin dashed currentColor;` |
 | `rule:[repeat(2,_1px_solid_red,_3px_dotted_blue)]` | `rule:repeat(2, 1px solid red, 3px dotted blue);` |
@@ -828,10 +828,10 @@ Group order:
 | `rule-break:revert` | `rule-break:revert;` |
 | `rule-break:revert-layer` | `rule-break:revert-layer;` |
 | `rule-break:unset` | `rule-break:unset;` |
-| `column-rule-break:normal` | `column-rule-break:normal;` |
-| `column-rule-break:none` | `column-rule-break:none;` |
-| `column-rule-break:intersection` | `column-rule-break:intersection;` |
-| `column-rule-break:inherit` | `column-rule-break:inherit;` |
+| `rule-x-break:normal` | `column-rule-break:normal;` |
+| `rule-x-break:none` | `column-rule-break:none;` |
+| `rule-x-break:intersection` | `column-rule-break:intersection;` |
+| `rule-x-break:inherit` | `column-rule-break:inherit;` |
 | … | Storybook 展示剩余 12 条生成示例 |
 
 ### rule-color
@@ -908,8 +908,8 @@ Group order:
 | `rule-visibility-items:revert-layer` | `rule-visibility-items:revert-layer;` |
 | `rule-visibility-items:unset` | `rule-visibility-items:unset;` |
 | `rule-visibility-items:$visibility` | `rule-visibility-items:var(--visibility);` |
-| `column-rule-visibility-items:all` | `column-rule-visibility-items:all;` |
-| `column-rule-visibility-items:around` | `column-rule-visibility-items:around;` |
+| `rule-x-visibility-items:all` | `column-rule-visibility-items:all;` |
+| `rule-x-visibility-items:around` | `column-rule-visibility-items:around;` |
 | … | Storybook 展示剩余 18 条生成示例 |
 
 ### rule-width

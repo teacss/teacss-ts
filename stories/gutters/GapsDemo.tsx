@@ -128,32 +128,32 @@ const breakBoardCells = [
 
 const breakTokens = {
   rule: ["rule-break:normal", "rule-break:none", "rule-break:intersection"] as const,
-  column: ["column-rule-break:normal", "column-rule-break:none", "column-rule-break:intersection"] as const,
-  row: ["row-rule-break:normal", "row-rule-break:none", "row-rule-break:intersection"] as const,
+  column: ["rule-x-break:normal", "rule-x-break:none", "rule-x-break:intersection"] as const,
+  row: ["rule-y-break:normal", "rule-y-break:none", "rule-y-break:intersection"] as const,
 };
 
 const insetTokens = {
   rule: ["rule-inset:2", "rule-inset:1x", "rule-inset:[2px_4px/6px_8px]", "rule-inset:$inset"] as const,
-  column: ["column-rule-inset:[2px_4px/6px_8px]", "column-rule-inset:$inset"] as const,
-  row: ["row-rule-inset:[2px_4px/6px_8px]", "row-rule-inset:$inset"] as const,
+  column: ["rule-x-inset:[2px_4px/6px_8px]", "rule-x-inset:$inset"] as const,
+  row: ["rule-y-inset:[2px_4px/6px_8px]", "rule-y-inset:$inset"] as const,
 };
 
 const visibilityItemsTokens = {
   rule: ["rule-visibility-items:normal", "rule-visibility-items:all", "rule-visibility-items:around", "rule-visibility-items:between", "rule-visibility-items:$visibility"] as const,
-  column: ["column-rule-visibility-items:normal", "column-rule-visibility-items:all", "column-rule-visibility-items:around", "column-rule-visibility-items:between", "column-rule-visibility-items:$visibility"] as const,
-  row: ["row-rule-visibility-items:normal", "row-rule-visibility-items:all", "row-rule-visibility-items:around", "row-rule-visibility-items:between", "row-rule-visibility-items:$visibility"] as const,
+  column: ["rule-x-visibility-items:normal", "rule-x-visibility-items:all", "rule-x-visibility-items:around", "rule-x-visibility-items:between", "rule-x-visibility-items:$visibility"] as const,
+  row: ["rule-y-visibility-items:normal", "rule-y-visibility-items:all", "rule-y-visibility-items:around", "rule-y-visibility-items:between", "rule-y-visibility-items:$visibility"] as const,
 };
 
 const styleTokens = {
   rule: ["rule-style:solid", "rule-style:dashed", "rule-style:dotted", "rule-style:[solid,_dashed]", "rule-style:$ruleStyle"] as const,
-  column: ["column-rule-style:dashed", "column-rule-style:[solid,_dashed]", "column-rule-style:$ruleStyle"] as const,
-  row: ["row-rule-style:dotted", "row-rule-style:[repeat(auto,_solid,_dashed)]", "row-rule-style:$ruleStyle"] as const,
+  column: ["rule-x-style:dashed", "rule-x-style:[solid,_dashed]", "rule-x-style:$ruleStyle"] as const,
+  row: ["rule-y-style:dotted", "rule-y-style:[repeat(auto,_solid,_dashed)]", "rule-y-style:$ruleStyle"] as const,
 };
 
 const widthTokens = {
   rule: ["rule-width:thin", "rule-width:medium", "rule-width:thick", "rule-width:2", "rule-width:[1px,_2px]", "rule-width:$ruleWidth"] as const,
-  column: ["column-rule-width:2", "column-rule-width:[1px,_2px]", "column-rule-width:$ruleWidth"] as const,
-  row: ["row-rule-width:thick", "row-rule-width:[repeat(2,_1px,_3px)]", "row-rule-width:$ruleWidth"] as const,
+  column: ["rule-x-width:2", "rule-x-width:[1px,_2px]", "rule-x-width:$ruleWidth"] as const,
+  row: ["rule-y-width:thick", "rule-y-width:[repeat(2,_1px,_3px)]", "rule-y-width:$ruleWidth"] as const,
 };
 
 const overlapTokens = ["rule-overlap:row-over-column", "rule-overlap:column-over-row"] as const;
@@ -326,7 +326,7 @@ function gutterGuidance(property: string, value: string) {
     if (value === "intersection") return "Breaks decoration segments at row and column intersections.";
   }
 
-  if (property === "rule" || property === "column-rule" || property === "row-rule") {
+  if (property === "rule" || property === "rule-x" || property === "rule-y") {
     if (value === property) return "Bare shorthand: turns on the default gap decoration rule for that direction.";
     if (value.startsWith("[")) return "Uses bracket syntax for a gap-rule shorthand list.";
     if (value.startsWith("$")) return "Reads the gap-rule shorthand list from a value-side CSS variable.";
@@ -522,14 +522,14 @@ function GutterCoreExamples({ groups }: { groups: readonly GapExampleGroup[] }) 
 export function GapsSourceScanAnchors() {
   return (
     <span hidden>
-      <span className="rule-break:normal rule-break:none rule-break:intersection column-rule-break:normal column-rule-break:none column-rule-break:intersection row-rule-break:normal row-rule-break:none row-rule-break:intersection" />
-      <span className="rule column-rule row-rule rule:[2px_solid_red] column-rule:[2px_solid_red] column-rule:[thin_dashed_currentColor] row-rule:[thin_dashed_currentColor] row-rule:[repeat(2,_1px_solid_red,_3px_dotted_blue)]" />
-      <span className="rule-inset:2 rule-inset:1x rule-inset:[2px_4px/6px_8px] column-rule-inset:2 column-rule-inset:[2px_4px/6px_8px] row-rule-inset:2 row-rule-inset:[2px_4px/6px_8px]" />
-      <span className="rule-visibility-items:normal rule-visibility-items:all rule-visibility-items:around rule-visibility-items:between rule-visibility-items:$visibility column-rule-visibility-items:normal column-rule-visibility-items:all column-rule-visibility-items:around column-rule-visibility-items:between column-rule-visibility-items:$visibility row-rule-visibility-items:normal row-rule-visibility-items:all row-rule-visibility-items:around row-rule-visibility-items:between row-rule-visibility-items:$visibility" />
+      <span className="rule-break:normal rule-break:none rule-break:intersection rule-x-break:normal rule-x-break:none rule-x-break:intersection rule-y-break:normal rule-y-break:none rule-y-break:intersection" />
+      <span className="rule rule-x rule-y rule:[2px_solid_red] rule-x:[2px_solid_red] rule-x:[thin_dashed_currentColor] rule-y:[thin_dashed_currentColor] rule-y:[repeat(2,_1px_solid_red,_3px_dotted_blue)]" />
+      <span className="rule-inset:2 rule-inset:1x rule-inset:[2px_4px/6px_8px] rule-x-inset:2 rule-x-inset:[2px_4px/6px_8px] rule-y-inset:2 rule-y-inset:[2px_4px/6px_8px]" />
+      <span className="rule-visibility-items:normal rule-visibility-items:all rule-visibility-items:around rule-visibility-items:between rule-visibility-items:$visibility rule-x-visibility-items:normal rule-x-visibility-items:all rule-x-visibility-items:around rule-x-visibility-items:between rule-x-visibility-items:$visibility rule-y-visibility-items:normal rule-y-visibility-items:all rule-y-visibility-items:around rule-y-visibility-items:between rule-y-visibility-items:$visibility" />
       <span className="rule-overlap:row-over-column rule-overlap:column-over-row" />
-      <span className="rule-color:red-800 rule-color:[red,_blue] column-rule-color:red-800 column-rule-color:[red,_blue] row-rule-color:blue-800 row-rule-color:[repeat(2,_red,_blue)]" />
-      <span className="rule-style:solid rule-style:dashed rule-style:dotted rule-style:[solid,_dashed] column-rule-style:dashed column-rule-style:[solid,_dashed] row-rule-style:dotted row-rule-style:[repeat(auto,_solid,_dashed)]" />
-      <span className="rule-width:thin rule-width:medium rule-width:thick rule-width:2 rule-width:[1px,_2px] rule-width:$ruleWidth column-rule-width:2 column-rule-width:[1px,_2px] column-rule-width:$ruleWidth row-rule-width:thick row-rule-width:[repeat(2,_1px,_3px)] row-rule-width:$ruleWidth" />
+      <span className="rule-color:red-800 rule-color:[red,_blue] rule-x-color:red-800 rule-x-color:[red,_blue] rule-y-color:blue-800 rule-y-color:[repeat(2,_red,_blue)]" />
+      <span className="rule-style:solid rule-style:dashed rule-style:dotted rule-style:[solid,_dashed] rule-x-style:dashed rule-x-style:[solid,_dashed] rule-y-style:dotted rule-y-style:[repeat(auto,_solid,_dashed)]" />
+      <span className="rule-width:thin rule-width:medium rule-width:thick rule-width:2 rule-width:[1px,_2px] rule-width:$ruleWidth rule-x-width:2 rule-x-width:[1px,_2px] rule-x-width:$ruleWidth rule-y-width:thick rule-y-width:[repeat(2,_1px,_3px)] rule-y-width:$ruleWidth" />
     </span>
   );
 }
@@ -974,7 +974,7 @@ function BreakDemo() {
     },
     {
       title: "Axis-specific breaks",
-      note: "column-rule-break and row-rule-break scope the same break choice to one decorated axis.",
+      note: "rule-x-break and rule-y-break scope the same break choice to one decorated axis.",
       samples: [
         { token: breakTokens.column[2], ...breakGuide("column", "intersection", redRuleGuide, redRuleGuide), mode: "intersection" },
         { token: breakTokens.row[2], ...breakGuide("row", "intersection", redRuleGuide, redRuleGuide), mode: "intersection" },
@@ -988,7 +988,7 @@ function BreakDemo() {
       intro="Controls where visible gap decoration segments stop when items span across gaps."
       examplesNote="Core break forms: default behavior, continuous segments, intersection breaks, and axis-specific overrides."
       reference={<GutterTokenReference property="rule-break" cssKeywordValues={["normal", "none", "intersection"]} />}
-      referenceNote="CSS keywords and global keywords for rule-break, column-rule-break, and row-rule-break."
+      referenceNote="CSS keywords and global keywords for rule-break, rule-x-break, and rule-y-break."
     >
       <GutterCoreExamples groups={groups} />
     </DemoCanvasWithReference>
@@ -1004,10 +1004,10 @@ function RuleDemoBase() {
     },
     {
       title: "Axis shorthands",
-      note: "column-rule targets column gaps; row-rule targets row gaps. The preview hides the untouched axis so the direction is clear.",
+      note: "rule-x targets column gaps; rule-y targets row gaps. The preview hides the untouched axis so the direction is clear.",
       samples: [
-        { token: "column-rule", ...ruleGuide("column"), mode: "axis-rule" },
-        { token: "row-rule", ...ruleGuide("row"), mode: "axis-rule" },
+        { token: "rule-x", ...ruleGuide("column"), mode: "axis-rule" },
+        { token: "rule-y", ...ruleGuide("row"), mode: "axis-rule" },
       ],
     },
     {
@@ -1015,8 +1015,8 @@ function RuleDemoBase() {
       note: "Bracket values keep width, style, and color together when a full gap-rule list is clearer than separate longhands.",
       samples: [
         { token: "rule:[2px_solid_red]", ...ruleGuide("rule", 2, "solid", redRuleGuide), mode: "rule-list" },
-        { token: "column-rule:[2px_solid_red]", ...ruleGuide("column", 2, "solid", redRuleGuide), mode: "rule-list" },
-        { token: "row-rule:[thin_dashed_currentColor]", ...ruleGuide("row", 1, "dashed", currentRuleGuide), mode: "rule-list" },
+        { token: "rule-x:[2px_solid_red]", ...ruleGuide("column", 2, "solid", redRuleGuide), mode: "rule-list" },
+        { token: "rule-y:[thin_dashed_currentColor]", ...ruleGuide("row", 1, "dashed", currentRuleGuide), mode: "rule-list" },
       ],
     },
     {
@@ -1024,8 +1024,8 @@ function RuleDemoBase() {
       note: "Value-side variables can hold complete gap-rule lists for all axes or a single axis.",
       samples: [
         { token: "rule:$rule", ...ruleGuide("rule", 2, "solid", currentRuleGuide), mode: "variable-rule" },
-        { token: "column-rule:$rule", ...ruleGuide("column", 2, "solid", currentRuleGuide), mode: "variable-rule" },
-        { token: "row-rule:$rule", ...ruleGuide("row", 2, "solid", currentRuleGuide), mode: "variable-rule" },
+        { token: "rule-x:$rule", ...ruleGuide("column", 2, "solid", currentRuleGuide), mode: "variable-rule" },
+        { token: "rule-y:$rule", ...ruleGuide("row", 2, "solid", currentRuleGuide), mode: "variable-rule" },
       ],
     },
   ];
@@ -1036,7 +1036,7 @@ function RuleDemoBase() {
       intro="Sets the width, style, and color list for gap decorations across both axes or one axis."
       examplesNote="Core shorthand forms: default gap rule, bracketed gap-rule list, and variable-backed list."
       reference={<GutterTokenReference property="rule" cssKeywordValues={[]} />}
-      referenceNote="Supported bracket, variable, and global keyword forms for rule, column-rule, and row-rule."
+      referenceNote="Supported bracket, variable, and global keyword forms for rule, rule-x, and rule-y."
     >
       <GutterCoreExamples groups={groups} />
     </DemoCanvasWithReference>
@@ -1060,7 +1060,7 @@ function InsetDemo() {
     },
     {
       title: "Axis-specific insets",
-      note: "column-rule-inset and row-rule-inset scope the same inset list to one decorated axis.",
+      note: "rule-x-inset and rule-y-inset scope the same inset list to one decorated axis.",
       samples: [
         { token: insetTokens.column[0], ...insetGuide("column", 8, 14), mode: "junction-inset" },
         { token: insetTokens.row[0], ...insetGuide("row", 8, 14), mode: "junction-inset" },
@@ -1083,7 +1083,7 @@ function InsetDemo() {
       intro="Sets cap and optional junction insets for gap decorations across both axes or one axis."
       examplesNote="Core inset forms: spacing scale, cap/junction lists, axis-specific insets, and variable-backed values."
       reference={<GutterTokenReference property="rule-inset" cssKeywordValues={["overlap-join"]} themeTokenValues={["1x"]} />}
-      referenceNote="Theme tokens, CSS keywords, supported forms, and global keywords for rule-inset, column-rule-inset, and row-rule-inset."
+      referenceNote="Theme tokens, CSS keywords, supported forms, and global keywords for rule-inset, rule-x-inset, and rule-y-inset."
     >
       <GutterCoreExamples groups={groups} />
     </DemoCanvasWithReference>
@@ -1108,7 +1108,7 @@ function VisibilityItemsDemo() {
     },
     {
       title: "Axis-specific visibility",
-      note: "column-rule-visibility-items scopes visible boundary choices to column gaps; row-rule-visibility-items scopes them to row gaps.",
+      note: "rule-x-visibility-items scopes visible boundary choices to column gaps; rule-y-visibility-items scopes them to row gaps.",
       samples: [
         { token: visibilityItemsTokens.column[2], ...visibilityGuide("column", "around"), mode: "axis-visibility" },
         { token: visibilityItemsTokens.row[3], ...visibilityGuide("row", "between"), mode: "axis-visibility" },
@@ -1131,7 +1131,7 @@ function VisibilityItemsDemo() {
       intro="Controls which visible item boundaries receive gap decorations across both axes or one axis."
       examplesNote="Core visibility item forms: default behavior, boundary visibility keywords, axis-specific visibility, and variable-backed values."
       reference={<GutterTokenReference property="rule-visibility-items" cssKeywordValues={["all", "around", "between", "normal"]} />}
-      referenceNote="CSS keywords, variables, and global keywords for rule-visibility-items, column-rule-visibility-items, and row-rule-visibility-items."
+      referenceNote="CSS keywords, variables, and global keywords for rule-visibility-items, rule-x-visibility-items, and rule-y-visibility-items."
     >
       <GutterCoreExamples groups={groups} />
     </DemoCanvasWithReference>
@@ -1180,15 +1180,15 @@ function RuleColorDemoBase() {
       note: "Bracket values keep comma-separated color lists explicit; the preview alternates the two gap lines so the list effect is visible.",
       samples: [
         { token: "rule-color:[red,_blue]", ...colorListGuide("rule"), mode: "color-list" },
-        { token: "row-rule-color:[repeat(2,_red,_blue)]", ...colorListGuide("row"), mode: "color-list" },
+        { token: "rule-y-color:[repeat(2,_red,_blue)]", ...colorListGuide("row"), mode: "color-list" },
       ],
     },
     {
       title: "Axis-specific colors",
-      note: "column-rule-color targets column gaps; row-rule-color targets row gaps. The untouched axis stays transparent in the preview.",
+      note: "rule-x-color targets column gaps; rule-y-color targets row gaps. The untouched axis stays transparent in the preview.",
       samples: [
-        { token: "column-rule-color:red-800", ...colorGuide("column", redRuleGuide), mode: "axis-color" },
-        { token: "row-rule-color:blue-800", ...colorGuide("row", blueRuleGuide), mode: "axis-color" },
+        { token: "rule-x-color:red-800", ...colorGuide("column", redRuleGuide), mode: "axis-color" },
+        { token: "rule-y-color:blue-800", ...colorGuide("row", blueRuleGuide), mode: "axis-color" },
       ],
     },
     {
@@ -1196,8 +1196,8 @@ function RuleColorDemoBase() {
       note: "Value-side variables can hold a color list for both axes or one axis without repeating the declaration shape.",
       samples: [
         { token: "rule-color:$ruleColor", ...variableColorGuide("rule"), mode: "variable-color" },
-        { token: "column-rule-color:$ruleColor", ...variableColorGuide("column"), mode: "variable-color" },
-        { token: "row-rule-color:$ruleColor", ...variableColorGuide("row"), mode: "variable-color" },
+        { token: "rule-x-color:$ruleColor", ...variableColorGuide("column"), mode: "variable-color" },
+        { token: "rule-y-color:$ruleColor", ...variableColorGuide("row"), mode: "variable-color" },
       ],
     },
   ];
@@ -1208,7 +1208,7 @@ function RuleColorDemoBase() {
       intro="Sets the color list used by gap decorations across both axes or one axis."
       examplesNote="Core color forms: theme palette colors, bracketed color lists, axis-specific colors, and variable-backed lists."
       reference={<GutterColorTokenReference property="rule-color" />}
-      referenceNote="Theme color tokens, CSS color keywords, and supported forms for rule-color, column-rule-color, and row-rule-color."
+      referenceNote="Theme color tokens, CSS color keywords, and supported forms for rule-color, rule-x-color, and rule-y-color."
     >
       <GutterCoreExamples groups={groups} />
     </DemoCanvasWithReference>
@@ -1236,7 +1236,7 @@ function RuleStyleDemoBase() {
     },
     {
       title: "Axis-specific styles",
-      note: "column-rule-style targets column gaps; row-rule-style targets row gaps. The untouched axis stays transparent.",
+      note: "rule-x-style targets column gaps; rule-y-style targets row gaps. The untouched axis stays transparent.",
       samples: [
         { token: styleTokens.column[0], ...styleGuide("column", "dashed"), mode: "axis-style" },
         { token: styleTokens.row[0], ...styleGuide("row", "dotted"), mode: "axis-style" },
@@ -1259,7 +1259,7 @@ function RuleStyleDemoBase() {
       intro="Sets the border-style-like line style list used by gap decorations across both axes or one axis."
       examplesNote="Core style forms: CSS style keywords, ordered style lists, axis-specific styles, and variable-backed styles."
       reference={<GutterTokenReference property="rule-style" cssKeywordValues={["solid", "dashed", "dotted", "double", "groove", "ridge", "inset", "outset", "hidden", "none"]} />}
-      referenceNote="CSS keywords, supported forms, and global keywords for rule-style, column-rule-style, and row-rule-style."
+      referenceNote="CSS keywords, supported forms, and global keywords for rule-style, rule-x-style, and rule-y-style."
     >
       <GutterCoreExamples groups={groups} />
     </DemoCanvasWithReference>
@@ -1292,7 +1292,7 @@ function RuleWidthDemoBase() {
     },
     {
       title: "Axis-specific widths",
-      note: "column-rule-width targets column gaps; row-rule-width targets row gaps. The untouched axis stays transparent.",
+      note: "rule-x-width targets column gaps; rule-y-width targets row gaps. The untouched axis stays transparent.",
       samples: [
         { token: widthTokens.column[0], ...widthGuide("column", 2), mode: "axis-width" },
         { token: widthTokens.row[0], ...widthGuide("row", 5), mode: "axis-width" },
@@ -1315,7 +1315,7 @@ function RuleWidthDemoBase() {
       intro="Sets the line width list used by gap decorations across both axes or one axis."
       examplesNote="Core width forms: CSS width keywords, pixel numbers, ordered width lists, axis-specific widths, and variable-backed widths."
       reference={<GutterTokenReference property="rule-width" cssKeywordValues={["thin", "medium", "thick"]} />}
-      referenceNote="CSS keywords, supported forms, and global keywords for rule-width, column-rule-width, and row-rule-width."
+      referenceNote="CSS keywords, supported forms, and global keywords for rule-width, rule-x-width, and rule-y-width."
     >
       <GutterCoreExamples groups={groups} />
     </DemoCanvasWithReference>
