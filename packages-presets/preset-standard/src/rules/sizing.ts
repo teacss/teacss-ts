@@ -3,21 +3,7 @@ import * as constants from "../constants";
 import { h, makeStaticRules, resolveThemeVariable } from "../helpers";
 import type { Theme } from "../types";
 
-/**
- * Sizing utilities: `w:` `h:` plus the
- * `min-w:` / `max-w:` / `min-h:` / `max-h:` clamps plus logical
- * `x-size:` / `y-size:` properties.
- *
- * Value resolution:
- * 1. container key `1c`–`9c` → `var(--container-Nc)`
- * 2. spacing named key `1x`–`9x` → `var(--spacing-Nx)`
- * 3. keywords: `fit`/`max`/`min` → `*-content`, `screen` → `100vw`/`100vh`, `stretch`
- * 4. number → `calc(var(--spacing) * N)`
- * 5. fallback chain: arbitrary `[…]`, `$x`, global, `auto`, `none`, fraction,
- *    `full`/px/viewport units (dvw/svh/…) via the value handler.
- */
 function resolveSize(theme: Theme, axis: "w" | "h", value: string, allowNone = false): string | number | undefined {
-  // container / spacing theme vars
   const themeVar = resolveThemeVariable(theme, "container", value) ?? resolveThemeVariable(theme, "spacing", value);
   if (themeVar != null) return themeVar;
 
@@ -32,21 +18,16 @@ function resolveSize(theme: Theme, axis: "w" | "h", value: string, allowNone = f
       return "stretch";
   }
 
-  // bare number → spacing scale
   const n = h.number(value);
   if (n != null) return `calc(var(--spacing) * ${n})`;
 
-  // `none` is only valid on max-* (removes the upper limit); for width/min-*/height
-  // `none` is invalid CSS, so emit nothing.
   if (value === "none") return allowNone ? "none" : undefined;
 
-  // arbitrary / css-var / global / auto / fraction / full / px / viewport units
   return h.bracket.cssvar.global.auto.fraction.rem(value);
 }
 
 const SIZE_PROP = { w: "width", h: "height" } as const;
 
-/** Build `min-`/`max-` prefixed property for an axis (e.g. min + h → min-height). */
 function sizeProp(minmax: string, axis: "w" | "h"): string {
   return `${minmax}${SIZE_PROP[axis]}`;
 }
@@ -57,7 +38,6 @@ export const sizing: Rule<Theme>[] = [
   [/^min-intrinsic-sizing:(.+)$/, ([, v]) => ({ "min-intrinsic-sizing": h.bracket.cssvar.global(v) }), { autocomplete: ["min-intrinsic-sizing:legacy", "min-intrinsic-sizing:zero-if-scroll", "min-intrinsic-sizing:[]"] }],
   [/^interpolate-size:(.+)$/, ([, v]) => ({ "interpolate-size": h.bracket.cssvar.global(v) }), { autocomplete: ["interpolate-size:numeric-only", "interpolate-size:allow-keywords"] }],
 
-  // w: / h: / min-w: / max-w: / min-h: / max-h:
   [
     /^(?:(min|max)-)?([wh]):(.+)$/,
     (([, mm, axis, s]: string[], { theme }: RuleContext<Theme>): CSSEntries | undefined => {
@@ -70,11 +50,9 @@ export const sizing: Rule<Theme>[] = [
     },
   ],
 
-  // logical sizes: x-size / y-size (+ min/max)
   [
     /^(?:(min|max)-)?([xy])-size:(.+)$/,
     (([, mm, axis, s]: string[], { theme }: RuleContext<Theme>): CSSEntries | undefined => {
-      // resolve via the inline (w) or block (h) screen axis
       const v = resolveSize(theme, axis === "x" ? "w" : "h", s, mm === "max");
       if (v == null) return;
       return [[`${mm ? `${mm}-` : ""}${axis === "x" ? "inline" : "block"}-size`, v]];
