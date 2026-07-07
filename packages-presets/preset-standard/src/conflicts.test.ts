@@ -550,6 +550,8 @@ describe("standard conflict table", () => {
     expect(conflicts.overlaps["box-shadow-blur"]).toEqual(["box-shadow-blur"]);
     expect(conflicts.overlaps["box-shadow-spread"]).toEqual(["box-shadow-spread"]);
     expect(conflicts.overlaps["box-shadow-position"]).toEqual(["box-shadow-position"]);
+    expect(conflicts.keywords.outline).toBeUndefined();
+    expect(conflicts.overlaps.outline).toEqual(["outline-width", "outline-style", "outline-color"]);
     expect(conflicts.overlaps.radius).toEqual(["border-top-left-radius", "border-top-right-radius", "border-bottom-right-radius", "border-bottom-left-radius", "border-start-start-radius", "border-start-end-radius", "border-end-start-radius", "border-end-end-radius"]);
     expect(conflicts.overlaps["radius-t"]).toEqual(["border-top-left-radius", "border-top-right-radius"]);
     expect(conflicts.overlaps["radius-r"]).toEqual(["border-top-right-radius", "border-bottom-right-radius"]);

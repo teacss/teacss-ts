@@ -67,6 +67,8 @@ describe("Outline demos", () => {
     expect(outlineHtml.includes('data-reference-subgroup="outline"')).toEqual(true);
     expect(outlineHtml.includes(">outline</p>")).toEqual(true);
     expect(outlineHtml.includes(">outline:</p>")).toEqual(false);
+    expect(outlineHtml.includes("--color-border")).toEqual(true);
+    expect(outlineHtml.includes("#D9D9D9")).toEqual(true);
 
     expect(widthHtml.includes('data-reference-subgroup="outline-width"')).toEqual(true);
     expect(widthHtml.includes(">outline-width</p>")).toEqual(true);
@@ -83,5 +85,7 @@ describe("Outline demos", () => {
     expect(offsetHtml.includes('data-reference-subgroup="outline-offset"')).toEqual(true);
     expect(offsetHtml.includes(">outline-offset</p>")).toEqual(true);
     expect(offsetHtml.includes("outline-offset:[10px]")).toEqual(true);
+
+    expect(`${outlineHtml}${widthHtml}${styleHtml}${colorHtml}${offsetHtml}`.includes("--T-outline-style")).toEqual(false);
   });
 });

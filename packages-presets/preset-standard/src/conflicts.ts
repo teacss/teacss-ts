@@ -553,7 +553,6 @@ keyword("border-separate", "border-collapse");
 for (const key of directionKeys) {
   keyword(`border${key ? `-${key}` : ""}`, borderWidthKeywordAtoms(key));
 }
-keyword("outline", "outline-width");
 keyword("divide-x", "divide-x-width");
 keyword("divide-y", "divide-y-width");
 

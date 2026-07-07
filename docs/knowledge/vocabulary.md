@@ -3886,30 +3886,30 @@ Group order:
 
 | 名称 | 结果 |
 |---|---|
-| `outline` | `outline-width:1px;outline-style:var(--T-outline-style, solid);` |
+| `outline` | `outline:1px solid var(--color-border, #D9D9D9);` |
 
 ### outline-width
 
 | 名称 | 结果 |
 |---|---|
-| `outline-width:px` | `outline-width:1px;outline-style:var(--T-outline-style, solid);` |
-| `outline-width:0` | `outline-width:0px;outline-style:var(--T-outline-style, solid);` |
-| `outline-width:1` | `outline-width:1px;outline-style:var(--T-outline-style, solid);` |
-| `outline-width:2` | `outline-width:2px;outline-style:var(--T-outline-style, solid);` |
-| `outline-width:3` | `outline-width:3px;outline-style:var(--T-outline-style, solid);` |
-| `outline-width:4` | `outline-width:4px;outline-style:var(--T-outline-style, solid);` |
+| `outline-width:px` | `outline-width:1px;` |
+| `outline-width:0` | `outline-width:0px;` |
+| `outline-width:1` | `outline-width:1px;` |
+| `outline-width:2` | `outline-width:2px;` |
+| `outline-width:3` | `outline-width:3px;` |
+| `outline-width:4` | `outline-width:4px;` |
 | … | Storybook 展示剩余 5 条生成示例 |
 
 ### outline-style
 
 | 名称 | 结果 |
 |---|---|
-| `outline-style:auto` | `--T-outline-style:auto;outline-style:auto;` |
-| `outline-style:none` | `--T-outline-style:none;outline-style:none;` |
-| `outline-style:dotted` | `--T-outline-style:dotted;outline-style:dotted;` |
-| `outline-style:dashed` | `--T-outline-style:dashed;outline-style:dashed;` |
-| `outline-style:solid` | `--T-outline-style:solid;outline-style:solid;` |
-| `outline-style:double` | `--T-outline-style:double;outline-style:double;` |
+| `outline-style:auto` | `outline-style:auto;` |
+| `outline-style:none` | `outline-style:none;` |
+| `outline-style:dotted` | `outline-style:dotted;` |
+| `outline-style:dashed` | `outline-style:dashed;` |
+| `outline-style:solid` | `outline-style:solid;` |
+| `outline-style:double` | `outline-style:double;` |
 | … | Storybook 展示剩余 9 条生成示例 |
 
 ### outline-color

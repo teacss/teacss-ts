@@ -128,7 +128,7 @@ function outlineWidthGuidance(value: string, className: string) {
   if (!className.includes(":")) return "Bare shorthand: turns on a 1px solid outline around the element.";
   if (value === "0") return "Removes the visible outline width.";
   const width = value === "px" ? "1px" : `${value}px`;
-  return `Sets the outline width to ${width}; outlines draw outside the box and do not change layout size.`;
+  return `Sets the outline width to ${width}; pair it with outline or outline-style so the outline is visible.`;
 }
 
 function outlineOffsetGuidance(value: string) {
@@ -921,7 +921,6 @@ function outlineReferenceGroups(property: string, groups: readonly (RuleReferenc
   return <TokenReferenceGroups groups={groups.filter((group): group is RuleReferenceGroup => group != null)} anchorPrefix={property} groupDataAttribute="data-family" />;
 }
 
-const outlineDefaultStyleCss = "outline-style:var(--T-outline-style, solid);";
 const outlineGuidanceRows = rowsForGeneratedGuidance(bordersTable, "outline", (value, className) => borderGuidance("outline", value, className));
 const outlineSupportedRows = withAdditionalRows(outlineGuidanceRows, [
   outlineReferenceRow("outline:[2px_solid_#0f766e]", "outline:2px solid #0f766e;", "Uses bracket syntax for a complete outline shorthand value."),
@@ -934,11 +933,11 @@ function OutlineTokenReference() {
 }
 
 function outlineWidthReferenceRow(value: string, cssValue: string, guidance: ReactNode) {
-  return outlineReferenceRow(`outline-width:${value}`, `outline-width:${cssValue};${outlineDefaultStyleCss}`, guidance);
+  return outlineReferenceRow(`outline-width:${value}`, `outline-width:${cssValue};`, guidance);
 }
 
 const outlineWidthGuidanceRows = rowsForGeneratedGuidance(bordersTable, "outline-width", (value, className) => borderGuidance("outline-width", value, className));
-const outlineWidthCssKeywordRows = ["thin", "medium", "thick"].map((value) => outlineWidthReferenceRow(value, value, `Passes the CSS ${value} outline-width keyword through and initializes outline-style to solid.`));
+const outlineWidthCssKeywordRows = ["thin", "medium", "thick"].map((value) => outlineWidthReferenceRow(value, value, `Passes the CSS ${value} outline-width keyword through.`));
 const outlineWidthSupportedRows = withAdditionalRows(outlineWidthGuidanceRows, [outlineWidthReferenceRow("[3px]", "3px", "Uses bracket syntax for an exact outline width."), outlineWidthReferenceRow("$value", "var(--value)", "Reads outline-width from a value-side CSS variable.")]);
 const outlineWidthGlobalRows = globalKeywordValues.map((value) => outlineWidthReferenceRow(value, value, cascadeGuidance("outline-width", value)));
 
@@ -951,12 +950,12 @@ function OutlineWidthTokenReference() {
 }
 
 function outlineStyleReferenceRow(value: string, cssValue: string, guidance: ReactNode) {
-  return outlineReferenceRow(`outline-style:${value}`, `--T-outline-style:${cssValue};outline-style:${cssValue};`, guidance);
+  return outlineReferenceRow(`outline-style:${value}`, `outline-style:${cssValue};`, guidance);
 }
 
 const outlineStyleGuidanceRows = rowsForGeneratedGuidance(bordersTable, "outline-style", (value, className) => borderGuidance("outline-style", value, className));
 const outlineStyleCssKeywordRows = outlineStyleGuidanceRows.filter((row) => !isGlobalKeywordValue(row.value));
-const outlineStyleSupportedRows = [outlineStyleReferenceRow("[dashed]", "dashed", "Uses bracket syntax for an exact outline-style value."), outlineStyleReferenceRow("$value", "var(--value)", "Reads outline-style from a value-side CSS variable and stores it in the shared outline style variable.")];
+const outlineStyleSupportedRows = [outlineStyleReferenceRow("[dashed]", "dashed", "Uses bracket syntax for an exact outline-style value."), outlineStyleReferenceRow("$value", "var(--value)", "Reads outline-style from a value-side CSS variable.")];
 const outlineStyleGlobalRows = outlineStyleGuidanceRows.filter((row) => isGlobalKeywordValue(row.value));
 
 function OutlineStyleTokenReference() {
@@ -1048,25 +1047,25 @@ function OutlineExamplesSection() {
 const outlineWidthExampleGroups: readonly CoreExampleGroup<BorderSample>[] = [
   {
     title: "Scale widths",
-    note: "Numeric widths map to pixel values and initialize outline-style so the outline is visible immediately.",
-    samples: [outlineSample("outline-width:1 outline-color:pink-500", "1px"), outlineSample("outline-width:4 outline-color:pink-500", "4px")],
+    note: "Numeric widths map to pixel values; combine them with bare outline to keep the default style and color.",
+    samples: [outlineSample("outline outline-width:1", "1px"), outlineSample("outline outline-width:4", "4px")],
   },
   {
     title: "CSS keywords",
     note: "thin, medium, and thick pass through as CSS outline-width keywords.",
-    samples: [outlineSample("outline-width:thin outline-color:pink-500", "thin"), outlineSample("outline-width:thick outline-color:pink-500", "thick")],
+    samples: [outlineSample("outline outline-width:thin", "thin"), outlineSample("outline outline-width:thick", "thick")],
   },
   {
     title: "Supported value forms",
     note: "Use bracket syntax, CSS variables, and global keywords when the width is not part of the numeric scale.",
-    samples: [outlineSample("outline-width:[3px] outline-color:pink-500", "3px"), outlineSample("outline-width:inherit outline-color:pink-500", "inherit")],
+    samples: [outlineSample("outline outline-width:[3px]", "3px"), outlineSample("outline outline-width:inherit", "inherit")],
   },
 ];
 const outlineWidthExamplesNote = "Each example focuses on one outline-width authoring form: numeric scale, CSS keywords, and supported value forms.";
 const outlineWidthReferenceNote = "CSS width keywords, numeric width forms, TeaCSS-supported forms, and global keywords for outline-width.";
 
 function OutlineWidthExamplesSection() {
-  return <CoreExampleGroups groups={outlineWidthExampleGroups} listAttribute="data-outlinewidth-example-list" renderSamples={(group) => <BorderSamples samples={group.samples} />} rowAttribute="data-outlinewidth-example-row" sourceHint="outline-width:[3px]" />;
+  return <CoreExampleGroups groups={outlineWidthExampleGroups} listAttribute="data-outlinewidth-example-list" renderSamples={(group) => <BorderSamples samples={group.samples} />} rowAttribute="data-outlinewidth-example-row" sourceHint="outline-width:thin outline-width:thick outline-width:[3px]" />;
 }
 
 const outlineStyleExampleGroups: readonly CoreExampleGroup<BorderSample>[] = [
@@ -1097,17 +1096,17 @@ const outlineColorExampleGroups: readonly CoreExampleGroup<BorderSample>[] = [
   {
     title: "Theme palette",
     note: "Use palette tokens for stable outline colors that follow TeaCSS theme variables.",
-    samples: [outlineSample("outline-color:pink-500 outline-width:2", "pink"), outlineSample("outline-color:teal-500 outline-width:2", "teal")],
+    samples: [outlineSample("outline outline-color:pink-500", "pink"), outlineSample("outline outline-color:teal-500", "teal")],
   },
   {
     title: "Opacity and currentColor",
     note: "Add /NN for alpha, or use current when the outline should follow the element text color.",
-    samples: [outlineSample("outline-color:red-800/50 outline-width:3", "50% alpha"), outlineSample("outline-color:current outline-width:2", "current")],
+    samples: [outlineSample("outline outline-color:red-800/50 outline-width:3", "50% alpha"), outlineSample("outline outline-color:current", "current")],
   },
   {
     title: "Supported value forms",
     note: "Raw CSS color keywords, bracketed arbitrary colors, and value-side variables cover non-palette outline colors.",
-    samples: [outlineSample("outline-color:red outline-width:2", "named"), outlineSample("outline-color:[#abc] outline-width:2", "arbitrary"), outlineSample("outline-color:$ring|#0f766e outline-width:2", "fallback")],
+    samples: [outlineSample("outline outline-color:red", "named"), outlineSample("outline outline-color:[#abc]", "arbitrary"), outlineSample("outline outline-color:$ring|#0f766e", "fallback")],
   },
 ];
 const outlineColorExamplesNote = "Each example focuses on one outline-color authoring form: theme palette, opacity/currentColor, CSS keywords, arbitrary colors, and variables.";
@@ -1121,12 +1120,12 @@ const outlineOffsetExampleGroups: readonly CoreExampleGroup<BorderSample>[] = [
   {
     title: "Scale offsets",
     note: "Numeric offsets move the outline away from the border edge without changing the element layout box.",
-    samples: [outlineSample("outline-offset:0 outline-width:2 outline-color:pink-500", "0"), outlineSample("outline-offset:2 outline-width:2 outline-color:pink-500", "2px"), outlineSample("outline-offset:4 outline-width:2 outline-color:pink-500", "4px")],
+    samples: [outlineSample("outline outline-offset:0", "0"), outlineSample("outline outline-offset:2", "2px"), outlineSample("outline outline-offset:4", "4px")],
   },
   {
     title: "Supported value forms",
     note: "Use bracket syntax, CSS variables, and global keywords when the offset is not part of the numeric scale.",
-    samples: [outlineSample("outline-offset:[10px] outline-width:2 outline-color:pink-500", "10px"), outlineSample("outline-offset:inherit outline-width:2 outline-color:pink-500", "inherit")],
+    samples: [outlineSample("outline outline-offset:[10px]", "10px"), outlineSample("outline outline-offset:inherit", "inherit")],
   },
 ];
 const outlineOffsetExamplesNote = "Each example focuses on one outline-offset authoring form: numeric scale and supported value forms.";

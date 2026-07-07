@@ -237,8 +237,7 @@ export const backgroundSizeValues = ["auto", "cover", "contain", "full"] as cons
 export const borderStyleValues = ["solid", "dashed", "dotted", "double", "groove", "ridge", "inset", "outset", "hidden", "none", ...globalKeywords] as const;
 // outline-style (W3C): `auto` + the line styles — no `hidden` (invalid for outline).
 export const outlineStyleValues = ["auto", "none", "dotted", "dashed", "solid", "double", "groove", "ridge", "inset", "outset", ...globalKeywords] as const;
-// outline-width keyword widths (W3C `thin | medium | thick | <length>`).
-export const outlineWidthKeywords = ["thin", "medium", "thick"] as const;
+export const outlineWidthValues = ["thin", "medium", "thick", ...globalKeywords] as const;
 export const borderColorValues = ["transparent", "current", "black", "white"] as const;
 export const borderCollapseValues = ["collapse", "separate", ...globalKeywords] as const;
 export const borderRadiusValues = ["none", "full", "1x", "2x", "3x", "4x", "5x", "6x"] as const;
