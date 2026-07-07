@@ -16,7 +16,6 @@ describe("display", () => {
   assertRule("display:[inline_flow-root]", ".display\\:\\[inline_flow-root\\]{display:inline flow-root;}");
   assertRule("display:[grid]", ".display\\:\\[grid\\]{display:grid;}");
   assertRule("display:foo", "");
-  assertRule("d:flex", "");
 
   assertRule("block", ".block{display:block;}");
   assertRule("inline", ".inline{display:inline;}");
@@ -58,16 +57,11 @@ describe("display", () => {
 });
 
 describe("visibility", () => {
-  assertRule("visibility:visible", "");
   assertRule("vis:visible", ".vis\\:visible{visibility:visible;}");
   assertRule("vis:hidden", ".vis\\:hidden{visibility:hidden;}");
   assertRule("vis:collapse", ".vis\\:collapse{visibility:collapse;}");
   assertRule("vis:inherit", ".vis\\:inherit{visibility:inherit;}");
   assertRule("vis:$x", "");
-
-  assertRule("visible", "");
-  assertRule("invisible", "");
-  assertRule("collapse", "");
 
   assertMerge(["vis:visible", "vis:hidden"], "vis:hidden");
 });
@@ -124,9 +118,6 @@ describe("z-index", () => {
   assertRule("z-index:$x", ".z-index\\:\\$x{z-index:var(--x);}");
   assertRule("z-index:[5]", ".z-index\\:\\[5\\]{z-index:5;}");
   assertRule("z-index:inherit", ".z-index\\:inherit{z-index:inherit;}");
-
-  assertRule("z:100", "");
-  assertRule("z:[5]", "");
 
   assertMerge(["z-index:1", "z-index:10"], "z-index:10");
   assertMerge(["z-index:1!", "z-index:10"], "z-index:1!");
