@@ -49,12 +49,29 @@ describe("Outline demos", () => {
   it("organizes outline core examples like spacing with concrete groups", () => {
     const html = renderToStaticMarkup(<OutlineDemo />);
 
-    expect(countOccurrences(html, 'data-outline-example-row=""')).toEqual(3);
-    expect(html.includes(">Bare outline</h4>")).toEqual(true);
-    expect(html.includes(">Composed outline</h4>")).toEqual(true);
+    expect(countOccurrences(html, 'data-outline-example-row=""')).toEqual(4);
+    expect(html.includes(">Default outline</h4>")).toEqual(true);
+    expect(html.includes(">Longhand composition</h4>")).toEqual(true);
+    expect(html.includes(">Offset outside the border</h4>")).toEqual(true);
     expect(html.includes(">Supported value forms</h4>")).toEqual(true);
-    expect(html.includes("outline outline-color:teal-500")).toEqual(true);
+    expect(html.includes("outline outline-width:3 outline-color:teal-500")).toEqual(true);
+    expect(html.includes("outline outline-style:dashed outline-color:pink-500")).toEqual(true);
+    expect(html.includes("outline outline-offset:4")).toEqual(true);
     expect(html.includes("outline:[2px_solid_#0f766e]")).toEqual(true);
+  });
+
+  it("keeps outline longhand examples visible with explicit outline composition", () => {
+    const widthHtml = renderToStaticMarkup(<OutlineWidthDemo />);
+    const styleHtml = renderToStaticMarkup(<OutlineStyleDemo />);
+    const colorHtml = renderToStaticMarkup(<OutlineColorDemo />);
+    const offsetHtml = renderToStaticMarkup(<OutlineOffsetDemo />);
+
+    expect(widthHtml.includes("outline outline-width:1")).toEqual(true);
+    expect(widthHtml.includes("outline outline-width:$outlineWidth|3px")).toEqual(true);
+    expect(styleHtml.includes("outline outline-style:dashed outline-color:pink-500")).toEqual(true);
+    expect(styleHtml.includes("outline outline-style:$lineStyle|dotted outline-color:pink-500")).toEqual(true);
+    expect(colorHtml.includes("outline outline-color:$ring|#0f766e")).toEqual(true);
+    expect(offsetHtml.includes("outline outline-offset:$offset|6px")).toEqual(true);
   });
 
   it("labels outline token reference subgroups by CSS property", () => {

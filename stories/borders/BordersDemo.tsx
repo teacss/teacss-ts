@@ -11,6 +11,7 @@ import { globalKeywordValues, isGlobalKeywordValue, referenceRows, tokenValueFro
 import tables from "../_vocab/tables.generated.json";
 
 const box = { padding: "10px 14px", background: "color-mix(in oklab, currentColor 3%, transparent)", display: "inline-block" } as const;
+const outlineBox = { minWidth: 96, textAlign: "center", border: "1px solid color-mix(in oklab, currentColor 18%, transparent)", borderRadius: 6, boxSizing: "border-box", margin: 10 } as const;
 const surface = { background: "color-mix(in oklab, currentColor 3%, transparent)" } as const;
 const bordersTable = { ...tables.borders, ...tables.outlines, ...tables.dividers } as GeneratedVocabTable;
 
@@ -41,16 +42,16 @@ const borderStyleSamples = [
   { className: "border-width:4 border-color:teal-500 border-style:none", value: "none" },
 ] as const;
 const outlineStyleSamples = [
-  { className: "outline-style:auto outline-color:pink-500 outline-width:2", value: "auto" },
-  { className: "outline-style:solid outline-color:pink-500 outline-width:2", value: "solid" },
-  { className: "outline-style:dashed outline-color:pink-500 outline-width:2", value: "dashed" },
-  { className: "outline-style:dotted outline-color:pink-500 outline-width:2", value: "dotted" },
-  { className: "outline-style:double outline-color:pink-500 outline-width:4", value: "double" },
-  { className: "outline-style:groove outline-color:pink-500 outline-width:4", value: "groove" },
-  { className: "outline-style:ridge outline-color:pink-500 outline-width:4", value: "ridge" },
-  { className: "outline-style:inset outline-color:pink-500 outline-width:4", value: "inset" },
-  { className: "outline-style:outset outline-color:pink-500 outline-width:4", value: "outset" },
-  { className: "outline-style:none outline-color:pink-500 outline-width:2", value: "none" },
+  { className: "outline outline-style:auto outline-color:pink-500 outline-width:2", value: "auto" },
+  { className: "outline outline-style:solid outline-color:pink-500 outline-width:2", value: "solid" },
+  { className: "outline outline-style:dashed outline-color:pink-500 outline-width:2", value: "dashed" },
+  { className: "outline outline-style:dotted outline-color:pink-500 outline-width:2", value: "dotted" },
+  { className: "outline outline-style:double outline-color:pink-500 outline-width:4", value: "double" },
+  { className: "outline outline-style:groove outline-color:pink-500 outline-width:4", value: "groove" },
+  { className: "outline outline-style:ridge outline-color:pink-500 outline-width:4", value: "ridge" },
+  { className: "outline outline-style:inset outline-color:pink-500 outline-width:4", value: "inset" },
+  { className: "outline outline-style:outset outline-color:pink-500 outline-width:4", value: "outset" },
+  { className: "outline outline-style:none outline-color:pink-500 outline-width:2", value: "none" },
 ] as const;
 
 type BorderSample = {
@@ -1016,20 +1017,25 @@ function outlineSample(className: string, children?: ReactNode, style?: CSSPrope
     children: children ?? tokenValueFromClassName(className),
     className,
     sampleClassName: className,
-    style: { margin: 8, ...style },
+    style: { ...outlineBox, ...style },
   };
 }
 
 const outlineExampleGroups: readonly CoreExampleGroup<BorderSample>[] = [
   {
-    title: "Bare outline",
-    note: "The bare outline form turns on a 1px solid outline outside the element without changing its layout size.",
-    samples: [outlineSample("outline", "outline")],
+    title: "Default outline",
+    note: "The bare outline form turns on the project default: 1px solid var(--color-border), painted outside the border box.",
+    samples: [outlineSample("outline", "default"), outlineSample("outline outline-color:current", "current")],
   },
   {
-    title: "Composed outline",
-    note: "Pair outline with outline-color and outline-offset when the ring needs stronger contrast or breathing room.",
-    samples: [outlineSample("outline outline-color:teal-500", "color"), outlineSample("outline outline-offset:2", "offset")],
+    title: "Longhand composition",
+    note: "Start with bare outline, then layer width, style, and color longhands when only one part needs to change.",
+    samples: [outlineSample("outline outline-width:3 outline-color:teal-500", "width + color"), outlineSample("outline outline-style:dashed outline-color:pink-500", "style + color")],
+  },
+  {
+    title: "Offset outside the border",
+    note: "outline-offset moves the painted ring away from the border edge without changing the element's layout size.",
+    samples: [outlineSample("outline outline-offset:0", "tight"), outlineSample("outline outline-offset:4", "4px gap")],
   },
   {
     title: "Supported value forms",
@@ -1037,11 +1043,11 @@ const outlineExampleGroups: readonly CoreExampleGroup<BorderSample>[] = [
     samples: [outlineSample("outline:[2px_solid_#0f766e]", "shorthand"), outlineSample("outline:$focusOutline|2px_solid_#0f766e", "fallback")],
   },
 ];
-const outlineExamplesNote = "Each example focuses on one outline authoring form: bare outline, composition with color and offset, and complete shorthand values.";
+const outlineExamplesNote = "Each example focuses on one outline authoring form: default outline, longhand composition, offset spacing, and complete shorthand values.";
 const outlineReferenceNote = "Bare outline, complete outline shorthand forms, and global keywords. Open when you need the full generated surface.";
 
 function OutlineExamplesSection() {
-  return <CoreExampleGroups groups={outlineExampleGroups} listAttribute="data-outline-example-list" renderSamples={(group) => <BorderSamples samples={group.samples} />} rowAttribute="data-outline-example-row" sourceHint="outline:[2px_solid_red] outline-color:teal-500" />;
+  return <CoreExampleGroups groups={outlineExampleGroups} listAttribute="data-outline-example-list" renderSamples={(group) => <BorderSamples samples={group.samples} />} rowAttribute="data-outline-example-row" sourceHint="outline:[2px_solid_red] outline-color:teal-500 outline-offset:4" />;
 }
 
 const outlineWidthExampleGroups: readonly CoreExampleGroup<BorderSample>[] = [
@@ -1057,8 +1063,8 @@ const outlineWidthExampleGroups: readonly CoreExampleGroup<BorderSample>[] = [
   },
   {
     title: "Supported value forms",
-    note: "Use bracket syntax, CSS variables, and global keywords when the width is not part of the numeric scale.",
-    samples: [outlineSample("outline outline-width:[3px]", "3px"), outlineSample("outline outline-width:inherit", "inherit")],
+    note: "Use bracket syntax or CSS variables with fallbacks when the width is not part of the numeric scale.",
+    samples: [outlineSample("outline outline-width:[3px]", "3px"), outlineSample("outline outline-width:$outlineWidth|3px", "variable")],
   },
 ];
 const outlineWidthExamplesNote = "Each example focuses on one outline-width authoring form: numeric scale, CSS keywords, and supported value forms.";
@@ -1082,7 +1088,7 @@ const outlineStyleExampleGroups: readonly CoreExampleGroup<BorderSample>[] = [
   {
     title: "Supported value forms",
     note: "Use bracket syntax or a CSS variable when the outline style value is authored outside the static keyword set.",
-    samples: [outlineSample("outline-style:[dashed] outline-color:pink-500 outline-width:2", "bracket"), outlineSample("outline-style:$lineStyle|dotted outline-color:pink-500 outline-width:2", "fallback")],
+    samples: [outlineSample("outline outline-style:[dashed] outline-color:pink-500 outline-width:2", "bracket"), outlineSample("outline outline-style:$lineStyle|dotted outline-color:pink-500 outline-width:2", "fallback")],
   },
 ];
 const outlineStyleExamplesNote = "Each example focuses on one outline-style authoring form: line keywords, dimensional keywords, and supported value forms.";
@@ -1124,8 +1130,8 @@ const outlineOffsetExampleGroups: readonly CoreExampleGroup<BorderSample>[] = [
   },
   {
     title: "Supported value forms",
-    note: "Use bracket syntax, CSS variables, and global keywords when the offset is not part of the numeric scale.",
-    samples: [outlineSample("outline outline-offset:[10px]", "10px"), outlineSample("outline outline-offset:inherit", "inherit")],
+    note: "Use bracket syntax or CSS variables with fallbacks when the offset is not part of the numeric scale.",
+    samples: [outlineSample("outline outline-offset:[10px]", "10px"), outlineSample("outline outline-offset:$offset|6px", "variable")],
   },
 ];
 const outlineOffsetExamplesNote = "Each example focuses on one outline-offset authoring form: numeric scale and supported value forms.";
