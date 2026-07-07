@@ -57,7 +57,8 @@ describe("audit-standard-stories", () => {
 
   it("keeps column-gap and row-gap merged into the gap gutters page", () => {
     const properties = uniqueProperties(categories.gutters);
-    const stories = parseStandardStories(readFileSync(new URL("../stories/gutters/gutters.stories.tsx", import.meta.url), "utf8"));
+    const storySource = readFileSync(new URL("../stories/gutters/gutters.stories.tsx", import.meta.url), "utf8");
+    const stories = parseStandardStories(storySource);
 
     expect(properties[0]).toEqual("gap");
     expect(properties[1]).toEqual("rule");
@@ -72,6 +73,10 @@ describe("audit-standard-stories", () => {
     expect(stories.some((story) => story.property === "row-gap")).toEqual(false);
     expect(stories.some((story) => story.property === "column-rule")).toEqual(false);
     expect(stories.some((story) => story.property === "row-rule")).toEqual(false);
+    expect(storySource).toContain("export const ColumnGap");
+    expect(storySource).toContain("export const RowGap");
+    expect(storySource).not.toContain('standardStory("gutters", "column-gap"');
+    expect(storySource).not.toContain('standardStory("gutters", "row-gap"');
   });
 
   it("audits the current standard story surface", () => {
