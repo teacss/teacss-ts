@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { RuleBreakDemo, RuleColorDemo, RuleDemo, RuleInsetDemo, RuleOverlapDemo, RuleStyleDemo, RuleVisibilityItemsDemo } from "./GapsDemo";
+import { RuleBreakDemo, RuleColorDemo, RuleDemo, RuleInsetDemo, RuleOverlapDemo, RuleStyleDemo, RuleVisibilityItemsDemo, RuleWidthDemo } from "./GapsDemo";
 
 function countOccurrences(source: string, needle: string) {
   return source.split(needle).length - 1;
@@ -199,6 +199,45 @@ describe("RuleStyleDemo", () => {
     expect(html.includes('data-style-kind="dashed"')).toEqual(true);
     expect(html.includes('data-style-kind="dotted"')).toEqual(true);
     expect(html.includes("--preview-style-rule:rgba(15, 118, 110, 0.72)")).toEqual(true);
+    expect(html.includes("--preview-column-rule:transparent")).toEqual(true);
+    expect(html.includes("--preview-row-rule:transparent")).toEqual(true);
+  });
+});
+
+describe("RuleWidthDemo", () => {
+  it("organizes rule-width core examples like spacing with visible line-width effects", () => {
+    const html = renderToStaticMarkup(<RuleWidthDemo />);
+
+    expect(countOccurrences(html, 'data-gutter-example-row=""')).toEqual(5);
+    expect(html.includes(">CSS width keywords</h4>")).toEqual(true);
+    expect(html.includes(">Pixel numbers</h4>")).toEqual(true);
+    expect(html.includes(">Width lists</h4>")).toEqual(true);
+    expect(html.includes(">Axis-specific widths</h4>")).toEqual(true);
+    expect(html.includes(">Variable-backed widths</h4>")).toEqual(true);
+    expect(html.includes("rule-width:thin")).toEqual(true);
+    expect(html.includes("rule-width:medium")).toEqual(true);
+    expect(html.includes("rule-width:thick")).toEqual(true);
+    expect(html.includes("rule-width:2")).toEqual(true);
+    expect(html.includes("rule-width:[1px,_2px]")).toEqual(true);
+    expect(html.includes("row-rule-width:[repeat(2,_1px,_3px)]")).toEqual(true);
+    expect(html.includes("column-rule-width:2")).toEqual(true);
+    expect(html.includes("row-rule-width:thick")).toEqual(true);
+    expect(html.includes("rule-width:$ruleWidth")).toEqual(true);
+    expect(html.includes("column-rule-width:$ruleWidth")).toEqual(true);
+    expect(html.includes("row-rule-width:$ruleWidth")).toEqual(true);
+    expect(countOccurrences(html, 'data-example-layout="width"')).toEqual(11);
+    expect(html.includes('data-example-mode="width-keyword"')).toEqual(true);
+    expect(html.includes('data-example-mode="numeric-width"')).toEqual(true);
+    expect(html.includes('data-example-mode="width-list"')).toEqual(true);
+    expect(html.includes('data-example-mode="axis-width"')).toEqual(true);
+    expect(html.includes('data-example-mode="variable-width"')).toEqual(true);
+    expect(html.includes('data-width-axis="rule"')).toEqual(true);
+    expect(html.includes('data-width-axis="column"')).toEqual(true);
+    expect(html.includes('data-width-axis="row"')).toEqual(true);
+    expect(html.includes('data-width-value="1"')).toEqual(true);
+    expect(html.includes('data-width-value="2"')).toEqual(true);
+    expect(html.includes('data-width-value="3"')).toEqual(true);
+    expect(html.includes("--preview-width-rule:rgba(15, 118, 110, 0.72)")).toEqual(true);
     expect(html.includes("--preview-column-rule:transparent")).toEqual(true);
     expect(html.includes("--preview-row-rule:transparent")).toEqual(true);
   });

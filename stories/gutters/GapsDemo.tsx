@@ -71,6 +71,15 @@ const styleLineStyle: CSSProperties = {
 };
 const styleLineWidthPx = 4;
 const styleLineOffsetPx = boardRuleThicknessPx / 2 - styleLineWidthPx / 2;
+const widthOverlayStyle: CSSProperties = {
+  position: "absolute",
+  inset: `${boardPaddingPx}px`,
+  pointerEvents: "none",
+};
+const widthLineStyle: CSSProperties = {
+  position: "absolute",
+  borderRadius: "999px",
+};
 const visibilityOverlayStyle: CSSProperties = {
   position: "absolute",
   inset: `${boardPaddingPx}px`,
@@ -132,9 +141,9 @@ const styleTokens = {
 };
 
 const widthTokens = {
-  rule: ["rule-width:thin", "rule-width:2", "rule-width:[1px,_2px]"] as const,
-  column: ["column-rule-width:thin", "column-rule-width:2", "column-rule-width:[1px,_2px]"] as const,
-  row: ["row-rule-width:thick", "row-rule-width:2", "row-rule-width:[repeat(2,_1px,_3px)]"] as const,
+  rule: ["rule-width:thin", "rule-width:medium", "rule-width:thick", "rule-width:2", "rule-width:[1px,_2px]", "rule-width:$ruleWidth"] as const,
+  column: ["column-rule-width:2", "column-rule-width:[1px,_2px]", "column-rule-width:$ruleWidth"] as const,
+  row: ["row-rule-width:thick", "row-rule-width:[repeat(2,_1px,_3px)]", "row-rule-width:$ruleWidth"] as const,
 };
 
 const overlapTokens = ["rule-overlap:row-over-column", "rule-overlap:column-over-row"] as const;
@@ -143,6 +152,7 @@ const gutterColorReferenceCss = tokenReferenceNaturalColumnsCss(gutterReferenceS
 const activeRuleGuide = "rgba(15, 118, 110, 0.62)";
 const inactiveRuleGuide = "transparent";
 const styleRuleGuide = "rgba(15, 118, 110, 0.72)";
+const widthRuleGuide = "rgba(15, 118, 110, 0.72)";
 const visibilityRuleGuide = "rgba(15, 118, 110, 0.72)";
 const normalVisibilityGuide = "rgba(15, 118, 110, 0.42)";
 const redRuleGuide = "rgba(220, 38, 38, 0.72)";
@@ -178,6 +188,13 @@ type StylePreview = {
   secondaryStyle?: RuleLineStyle;
 };
 
+type WidthPreview = {
+  axis: RuleAxis;
+  color?: string;
+  primaryWidth: number;
+  secondaryWidth?: number;
+};
+
 type VisibilityItemsMode = "all" | "around" | "between" | "normal";
 
 type VisibilityItemsPreview = {
@@ -192,13 +209,14 @@ type GapExampleSample = {
   columnColorAlt?: string;
   insetPreview?: InsetPreview;
   junctionColor?: string;
-  layout?: "break" | "inset" | "overlap" | "style" | "visibility";
+  layout?: "break" | "inset" | "overlap" | "style" | "visibility" | "width";
   overlapPreview?: OverlapPreview;
   rowColor?: string;
   rowColorAlt?: string;
   mode?: string;
   stylePreview?: StylePreview;
   visibilityPreview?: VisibilityItemsPreview;
+  widthPreview?: WidthPreview;
 };
 
 type GapExampleGroup = CoreExampleGroup<GapExampleSample>;
@@ -446,6 +464,7 @@ function GutterCoreExamples({ groups }: { groups: readonly GapExampleGroup[] }) 
                 overlapPreview={sample.overlapPreview}
                 stylePreview={sample.stylePreview}
                 visibilityPreview={sample.visibilityPreview}
+                widthPreview={sample.widthPreview}
               />
             </LabeledSample>
           ))}
@@ -454,14 +473,6 @@ function GutterCoreExamples({ groups }: { groups: readonly GapExampleGroup[] }) 
       rowAttribute="data-gutter-example-row"
     />
   );
-}
-
-function exampleGroup(title: ReactNode, note: ReactNode, tokens: readonly string[], options: Omit<GapExampleSample, "token"> = {}): GapExampleGroup {
-  return {
-    title,
-    note,
-    samples: tokens.map((token) => ({ ...options, token })),
-  };
 }
 
 export function GapsSourceScanAnchors() {
@@ -474,7 +485,7 @@ export function GapsSourceScanAnchors() {
       <span className="rule-overlap:row-over-column rule-overlap:column-over-row" />
       <span className="rule-color:red-800 rule-color:[red,_blue] column-rule-color:red-800 column-rule-color:[red,_blue] row-rule-color:blue-800 row-rule-color:[repeat(2,_red,_blue)]" />
       <span className="rule-style:solid rule-style:dashed rule-style:dotted rule-style:[solid,_dashed] column-rule-style:dashed column-rule-style:[solid,_dashed] row-rule-style:dotted row-rule-style:[repeat(auto,_solid,_dashed)]" />
-      <span className="rule-width:thin rule-width:2 rule-width:[1px,_2px] column-rule-width:thin column-rule-width:2 column-rule-width:[1px,_2px] row-rule-width:thick row-rule-width:2 row-rule-width:[repeat(2,_1px,_3px)]" />
+      <span className="rule-width:thin rule-width:medium rule-width:thick rule-width:2 rule-width:[1px,_2px] rule-width:$ruleWidth column-rule-width:2 column-rule-width:[1px,_2px] column-rule-width:$ruleWidth row-rule-width:thick row-rule-width:[repeat(2,_1px,_3px)] row-rule-width:$ruleWidth" />
     </span>
   );
 }
@@ -580,6 +591,43 @@ function RuleStyleOverlay({ preview }: { preview: StylePreview }) {
   );
 }
 
+function widthGuide(axis: RuleAxis, primaryWidth: number, secondaryWidth = primaryWidth, color = widthRuleGuide): Omit<GapExampleSample, "mode" | "token"> {
+  return {
+    columnColor: inactiveRuleGuide,
+    columnColorAlt: inactiveRuleGuide,
+    layout: "width",
+    rowColor: inactiveRuleGuide,
+    rowColorAlt: inactiveRuleGuide,
+    widthPreview: { axis, color, primaryWidth, secondaryWidth },
+  };
+}
+
+function widthForLine(preview: WidthPreview, index: number) {
+  return index === 0 ? preview.primaryWidth : (preview.secondaryWidth ?? preview.primaryWidth);
+}
+
+function RuleWidthOverlay({ preview }: { preview: WidthPreview }) {
+  const showColumn = preview.axis !== "row";
+  const showRow = preview.axis !== "column";
+
+  return (
+    <span aria-hidden data-width-axis={preview.axis} style={widthOverlayStyle}>
+      {showColumn
+        ? boardColumnRuleX.map((left, index) => {
+            const lineWidth = widthForLine(preview, index);
+            return <span key={`column-${left}`} data-width-line="column" data-width-value={lineWidth} style={{ ...widthLineStyle, left: left + boardRuleThicknessPx / 2 - lineWidth / 2, top: 0, width: lineWidth, height: boardContentHeightPx, backgroundColor: "var(--preview-width-rule)" }} />;
+          })
+        : null}
+      {showRow
+        ? boardRowRuleY.map((top, index) => {
+            const lineWidth = widthForLine(preview, index);
+            return <span key={`row-${top}`} data-width-line="row" data-width-value={lineWidth} style={{ ...widthLineStyle, left: 0, top: top + boardRuleThicknessPx / 2 - lineWidth / 2, width: boardContentWidthPx, height: lineWidth, backgroundColor: "var(--preview-width-rule)" }} />;
+          })
+        : null}
+    </span>
+  );
+}
+
 function visibilityGuide(axis: RuleAxis, mode: VisibilityItemsMode, color = mode === "normal" ? normalVisibilityGuide : visibilityRuleGuide): Omit<GapExampleSample, "mode" | "token"> {
   return {
     columnColor: inactiveRuleGuide,
@@ -634,6 +682,7 @@ function GapBoard({
   overlapPreview,
   stylePreview,
   visibilityPreview,
+  widthPreview,
   children,
 }: {
   token: string;
@@ -643,11 +692,12 @@ function GapBoard({
   rowColorAlt?: string;
   insetPreview?: InsetPreview;
   junctionColor?: string;
-  layout?: "break" | "inset" | "overlap" | "style" | "visibility";
+  layout?: "break" | "inset" | "overlap" | "style" | "visibility" | "width";
   mode?: string;
   overlapPreview?: OverlapPreview;
   stylePreview?: StylePreview;
   visibilityPreview?: VisibilityItemsPreview;
+  widthPreview?: WidthPreview;
   children?: ReactNode;
 }) {
   const style = {
@@ -682,6 +732,11 @@ function GapBoard({
           "--preview-visibility-rule": visibilityPreview.color ?? visibilityRuleGuide,
         }
       : {}),
+    ...(widthPreview
+      ? {
+          "--preview-width-rule": widthPreview.color ?? widthRuleGuide,
+        }
+      : {}),
     "--rule": "2px solid currentColor",
     "--inset": "8px",
     "--visibility": "between",
@@ -705,6 +760,7 @@ function GapBoard({
       {layout === "overlap" && overlapPreview ? <OverlapRuleOverlay preview={overlapPreview} /> : null}
       {layout === "style" && stylePreview ? <RuleStyleOverlay preview={stylePreview} /> : null}
       {layout === "visibility" && visibilityPreview ? <RuleVisibilityItemsOverlay preview={visibilityPreview} /> : null}
+      {layout === "width" && widthPreview ? <RuleWidthOverlay preview={widthPreview} /> : null}
     </div>
   );
 }
@@ -725,10 +781,6 @@ function axisColor(axis: RuleAxis) {
   if (axis === "column") return { columnColor: activeRuleGuide, rowColor: inactiveRuleGuide };
   if (axis === "row") return { columnColor: inactiveRuleGuide, rowColor: activeRuleGuide };
   return { columnColor: activeRuleGuide, rowColor: activeRuleGuide };
-}
-
-function ruleFamilyGroups(tokens: Record<RuleAxis, readonly string[]>, labels: Record<RuleAxis, string>, note: string): GapExampleGroup[] {
-  return [exampleGroup(labels.rule, note, tokens.rule, axisColor("rule")), exampleGroup(labels.column, note, tokens.column, axisColor("column")), exampleGroup(labels.row, note, tokens.row, axisColor("row"))];
 }
 
 function BreakDemo() {
@@ -1042,17 +1094,58 @@ function RuleStyleDemoBase() {
   );
 }
 
-function PaintDemo({ kind }: { kind: "style" | "width" }) {
-  const title = kind === "style" ? "rule-style" : "rule-width";
-  const tokens = kind === "style" ? styleTokens : widthTokens;
-  const labels = { rule: title, column: `column-${title}`, row: `row-${title}` };
-  const intro = kind === "style" ? "Sets the border-style-like line style list used by gap decorations across both axes or one axis." : "Sets the line width list used by gap decorations across both axes or one axis.";
-  const reference = kind === "style" ? <GutterTokenReference property="rule-style" cssKeywordValues={["solid", "dashed", "dotted", "double", "groove", "ridge", "inset", "outset", "hidden", "none"]} /> : <GutterTokenReference property="rule-width" cssKeywordValues={["thin", "medium", "thick"]} />;
-  const examplesNote = kind === "style" ? "Core style forms: CSS style keyword, arbitrary style list, and variable-backed list." : "Core width forms: CSS width keyword, pixel number, and arbitrary width list.";
-  const referenceNote = `CSS keywords, supported forms, and global keywords for ${title}, column-${title}, and row-${title}.`;
+function RuleWidthDemoBase() {
+  const groups: GapExampleGroup[] = [
+    {
+      title: "CSS width keywords",
+      note: "Single CSS width keywords apply to every decorated row and column gap.",
+      samples: [
+        { token: widthTokens.rule[0], ...widthGuide("rule", 1), mode: "width-keyword" },
+        { token: widthTokens.rule[1], ...widthGuide("rule", 3), mode: "width-keyword" },
+        { token: widthTokens.rule[2], ...widthGuide("rule", 5), mode: "width-keyword" },
+      ],
+    },
+    {
+      title: "Pixel numbers",
+      note: "Numeric TeaCSS values emit pixel widths for compact rule-width declarations.",
+      samples: [{ token: widthTokens.rule[3], ...widthGuide("rule", 2), mode: "numeric-width" }],
+    },
+    {
+      title: "Width lists",
+      note: "Bracket values keep ordered width lists explicit; the preview alternates the two gap lines.",
+      samples: [
+        { token: widthTokens.rule[4], ...widthGuide("rule", 1, 2), mode: "width-list" },
+        { token: widthTokens.row[1], ...widthGuide("row", 1, 3), mode: "width-list" },
+      ],
+    },
+    {
+      title: "Axis-specific widths",
+      note: "column-rule-width targets column gaps; row-rule-width targets row gaps. The untouched axis stays transparent.",
+      samples: [
+        { token: widthTokens.column[0], ...widthGuide("column", 2), mode: "axis-width" },
+        { token: widthTokens.row[0], ...widthGuide("row", 5), mode: "axis-width" },
+      ],
+    },
+    {
+      title: "Variable-backed widths",
+      note: "Value-side variables can hold the width list for both axes or one axis.",
+      samples: [
+        { token: widthTokens.rule[5], ...widthGuide("rule", 3, 3, variableRuleGuide), mode: "variable-width" },
+        { token: widthTokens.column[2], ...widthGuide("column", 3, 3, variableRuleGuide), mode: "variable-width" },
+        { token: widthTokens.row[2], ...widthGuide("row", 3, 3, variableRuleGuide), mode: "variable-width" },
+      ],
+    },
+  ];
+
   return (
-    <DemoCanvasWithReference title={title} intro={intro} examplesNote={examplesNote} reference={reference} referenceNote={referenceNote}>
-      <GutterCoreExamples groups={ruleFamilyGroups(tokens, labels, "Single values apply to every targeted decoration; bracketed values and variables keep draft list grammar explicit.")} />
+    <DemoCanvasWithReference
+      title="rule-width"
+      intro="Sets the line width list used by gap decorations across both axes or one axis."
+      examplesNote="Core width forms: CSS width keywords, pixel numbers, ordered width lists, axis-specific widths, and variable-backed widths."
+      reference={<GutterTokenReference property="rule-width" cssKeywordValues={["thin", "medium", "thick"]} />}
+      referenceNote="CSS keywords, supported forms, and global keywords for rule-width, column-rule-width, and row-rule-width."
+    >
+      <GutterCoreExamples groups={groups} />
     </DemoCanvasWithReference>
   );
 }
@@ -1086,5 +1179,5 @@ export function RuleStyleDemo() {
 }
 
 export function RuleWidthDemo() {
-  return <PaintDemo kind="width" />;
+  return <RuleWidthDemoBase />;
 }
