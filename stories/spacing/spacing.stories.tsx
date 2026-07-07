@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { InsetDemo } from "../_shared/PositioningContextDemos";
 import { standardStory } from "../_vocab/standardStory";
-import { MarginDemo, PaddingDemo, SpaceDemo } from "./SpacingDemo";
+import { InsetDemo, MarginDemo, PaddingDemo, SpaceDemo } from "./SpacingDemo";
 
 const meta = {
   title: "standard/spacing",

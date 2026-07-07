@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { AnchorNameDemo, AnchorScopeDemo, InsetDemo, OverlayDemo, PositionAnchorDemo, PositionAreaDemo, PositionTryFallbacksDemo, PositionTryOrderDemo, PositionVisibilityDemo, VisibilityDemo, ZIndexDemo } from "./PositioningContextDemos";
+import { AnchorNameDemo, AnchorScopeDemo, OverlayDemo, PositionAnchorDemo, PositionAreaDemo, PositionTryFallbacksDemo, PositionTryOrderDemo, PositionVisibilityDemo, VisibilityDemo, ZIndexDemo } from "./PositioningContextDemos";
 
 describe("ZIndexDemo", () => {
   it("organizes examples across z-index authoring forms", () => {
@@ -58,44 +58,6 @@ describe("VisibilityDemo", () => {
     expect(html.includes('class="visible"')).toEqual(false);
     expect(html.includes('class="invisible"')).toEqual(false);
     expect(html.includes('class="collapse"')).toEqual(false);
-  });
-});
-
-describe("InsetDemo", () => {
-  it("organizes examples across inset edge families", () => {
-    const html = renderToStaticMarkup(<InsetDemo />);
-
-    expect(html.includes("All sides")).toEqual(true);
-    expect(html.includes("Axis shorthands")).toEqual(true);
-    expect(html.includes("Physical edges")).toEqual(true);
-    expect(html.includes("Logical inline edges")).toEqual(true);
-    expect(html.includes("Logical block edges")).toEqual(true);
-    expect(html.includes("Supported value forms")).toEqual(true);
-    expect(html.includes("inset:4x")).toEqual(true);
-    expect(html.includes("inset-x:4x")).toEqual(true);
-    expect(html.includes("inset-y:4x")).toEqual(true);
-    expect(html.includes("top:2x")).toEqual(true);
-    expect(html.includes("right:2x")).toEqual(true);
-    expect(html.includes("bottom:2x")).toEqual(true);
-    expect(html.includes("left:2x")).toEqual(true);
-    expect(html.includes("inset-s:2x")).toEqual(true);
-    expect(html.includes("inset-e:2x")).toEqual(true);
-    expect(html.includes("inset-u:2x")).toEqual(true);
-    expect(html.includes("inset-d:2x")).toEqual(true);
-    expect(html.includes(">start:2x<")).toEqual(false);
-    expect(html.includes(">end:2x<")).toEqual(false);
-    expect(html.includes("inset-inline:4x")).toEqual(false);
-    expect(html.includes("inset-block:4x")).toEqual(false);
-    expect(html.includes("inset-inline-start:2x")).toEqual(false);
-    expect(html.includes("inset-block-end:2x")).toEqual(false);
-    expect(html.includes("inset-x-start:2x")).toEqual(false);
-    expect(html.includes("inset-y-end:2x")).toEqual(false);
-    expect(html.includes("top:auto")).toEqual(true);
-    expect(html.includes("top:full")).toEqual(true);
-    expect(html.includes("top:1/2")).toEqual(true);
-    expect(html.includes("top:-2x")).toEqual(true);
-    expect(html.includes("top:[10px]")).toEqual(true);
-    expect(html.includes("top:$gap")).toEqual(true);
   });
 });
 

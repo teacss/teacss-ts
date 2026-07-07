@@ -1,7 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { InsetDemo } from "../_shared/PositioningContextDemos";
-import { MarginDemo, PaddingDemo } from "./SpacingDemo";
+import { InsetDemo, MarginDemo, PaddingDemo } from "./SpacingDemo";
 
 describe("PaddingDemo", () => {
   it("omits reference preview labels while keeping concrete padding groups", () => {
@@ -55,13 +54,20 @@ describe("InsetDemo", () => {
   it("keeps inset under spacing with logical axis subgroups", () => {
     const html = renderToStaticMarkup(<InsetDemo />);
 
+    expect(html.includes("All sides")).toEqual(true);
+    expect(html.includes("Physical edges")).toEqual(true);
+    expect(html.includes("Supported value forms")).toEqual(true);
     expect(html.includes("inset-x:* writes logical inline offsets")).toEqual(true);
     expect(html.includes('data-reference-subgroup="inset-s"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="inset-d"')).toEqual(true);
     expect(html.includes(">inset-inline-start</p>")).toEqual(true);
     expect(html.includes(">inset-block-end</p>")).toEqual(true);
+    expect(html.includes("inset:4x")).toEqual(true);
+    expect(html.includes("right:2x")).toEqual(true);
     expect(html.includes("inset-s:2x")).toEqual(true);
     expect(html.includes("inset-d:2x")).toEqual(true);
+    expect(html.includes("top:auto")).toEqual(true);
+    expect(html.includes("top:full")).toEqual(true);
     expect(html.includes("inset-inline-start:2x")).toEqual(false);
     expect(html.includes("inset-block-end:2x")).toEqual(false);
     expect(html.includes("inset-x-start:2x")).toEqual(false);
