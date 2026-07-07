@@ -31,8 +31,16 @@ function borderPropertyName(direction: DirectionKey, component: BorderComponent)
   return `${BORDER_PROPERTY_PREFIX_BY_DIRECTION[direction]}-${component}`;
 }
 
+function propertyDeclaration(property: string, value: string | number | undefined): CSSObject {
+  return { [property]: value };
+}
+
+function globalValueDeclaration(property: string, value: string): CSSObject {
+  return propertyDeclaration(property, h.bracket.cssvar.global(value));
+}
+
 function borderPropertyDeclaration(direction: DirectionKey, component: BorderComponent, value: string | number): CSSObject {
-  return { [borderPropertyName(direction, component)]: value };
+  return propertyDeclaration(borderPropertyName(direction, component), value);
 }
 
 function borderColorDeclaration(direction: string, value: string, { theme }: RuleContext<Theme>): Record<string, string> | undefined {
@@ -202,53 +210,20 @@ export const borders: Rule<Theme>[] = [
   // `border-style:`/`border-t-style:` etc — enum keyword / arbitrary / $var / global.
   [
     new RegExp(`^border(?:-(${OPTIONAL_BORDER_DIRECTION_PATTERN}))?-style:(.+)$`),
-    (([, direction = "", value]: string[]) => {
-      if (!isDirectionKey(direction)) return;
-      const style = h.bracket.cssvar.global(value);
-      return style == null ? undefined : borderPropertyDeclaration(direction, "style", style);
-    }) as never,
+    (([, direction = "", value]: string[]) => (isDirectionKey(direction) ? globalValueDeclaration(borderPropertyName(direction, "style"), value) : undefined)) as never,
     { autocomplete: ["border-style:[]", "border-(x|y|s|e|u|d|t|r|b|l)-style:[]"] },
   ],
   [new RegExp(`^border(?:-(${OPTIONAL_BORDER_DIRECTION_PATTERN}))?-color:(.+)$`), (([, direction = "", value]: string[], ctx: RuleContext<Theme>) => borderColorDeclaration(direction, value, ctx)) as never, { autocomplete: ["border-color:$colors", "border-(x|y|s|e|u|d|t|r|b|l)-color:$colors"] }],
   // `border:` / `border-<dir>:` raw shorthand escape — only `[…]` / `$var` / globals resolve (single values
   // no longer dispatch; use `border-width:` / `border-style:` / `border-color:`).
-  [
-    /^border:(.+)$/,
-    ([, value]) => {
-      const borderValue = h.bracket.cssvar.global(value);
-      return borderValue == null ? undefined : { border: borderValue };
-    },
-    { autocomplete: "border:[]" },
-  ],
-  [
-    new RegExp(`^border-(${BORDER_DIRECTION_PATTERN}):(.+)$`),
-    (([, direction, value]: string[]) => {
-      if (!isDirectionKey(direction)) return;
-      const borderValue = h.bracket.cssvar.global(value);
-      return borderValue == null ? undefined : { [BORDER_PROPERTY_PREFIX_BY_DIRECTION[direction]]: borderValue };
-    }) as never,
-    { autocomplete: "border-(x|y|s|e|u|d|t|r|b|l):[]" },
-  ],
+  [/^border:(.+)$/, ([, value]) => globalValueDeclaration("border", value), { autocomplete: "border:[]" }],
+  [new RegExp(`^border-(${BORDER_DIRECTION_PATTERN}):(.+)$`), (([, direction, value]: string[]) => (isDirectionKey(direction) ? globalValueDeclaration(BORDER_PROPERTY_PREFIX_BY_DIRECTION[direction], value) : undefined)) as never, { autocomplete: "border-(x|y|s|e|u|d|t|r|b|l):[]" }],
 
   // ── CSS Borders 4 corner-shape / corner / border-shape ─────────────────────
   // Direct W3C property prefixes. Multi-value shorthand syntax uses `[...]` so spaces
   // stay explicit in TeaCSS class tokens; single shape keywords and superellipse() pass directly.
-  [
-    /^border-shape:(.+)$/,
-    ([, value]) => {
-      const shape = h.bracket.cssvar.global(value);
-      return shape == null ? undefined : { "border-shape": shape };
-    },
-    { autocomplete: "border-shape:[circle(50%)]" },
-  ],
-  [
-    /^corner-shape:(.+)$/,
-    ([, value]) => {
-      const shape = cornerShapeValue(value);
-      return shape == null ? undefined : { "corner-shape": shape };
-    },
-    { autocomplete: ["corner-shape:[]", "corner-shape:$cornerShape"] },
-  ],
+  [/^border-shape:(.+)$/, ([, value]) => globalValueDeclaration("border-shape", value), { autocomplete: "border-shape:[circle(50%)]" }],
+  [/^corner-shape:(.+)$/, ([, value]) => propertyDeclaration("corner-shape", cornerShapeValue(value)), { autocomplete: ["corner-shape:[]", "corner-shape:$cornerShape"] }],
   [
     new RegExp(`^corner-(${CORNER_SIDE_PATTERN})-shape:(.+)$`),
     (([, side, value]: string[]) => {
