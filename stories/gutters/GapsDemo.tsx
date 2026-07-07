@@ -3,7 +3,7 @@ import type { CSSProperties, ReactNode } from "react";
 import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
 import { demoSampleGridClassName, demoCompactFrameClassName as frameClassName, LabeledSample } from "../_shared/DemoPrimitives";
 import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
-import type { RuleReferenceGroup } from "../_shared/RuleTokenGallery";
+import type { RuleReferenceGroup, RuleReferenceSubgroup } from "../_shared/RuleTokenGallery";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceNaturalColumnsCss, tokenReferenceTitles } from "../_shared/StandardStorySections";
 import { isGlobalKeywordValue, referenceRows, rowsByValue } from "../_shared/tokenReferenceRows";
 import tables from "../_vocab/tables.generated.json";
@@ -18,36 +18,43 @@ const boardGuideStyle: CSSProperties = {
 };
 
 const breakTokens = {
+  rule: ["rule-break:normal", "rule-break:none", "rule-break:intersection"] as const,
   column: ["column-rule-break:normal", "column-rule-break:none", "column-rule-break:intersection"] as const,
   row: ["row-rule-break:normal", "row-rule-break:none", "row-rule-break:intersection"] as const,
 };
 
 const ruleTokens = {
+  rule: ["rule", "rule:[2px_solid_red]", "rule:$rule"] as const,
   column: ["column-rule", "column-rule:[2px_solid_red]", "column-rule:$rule"] as const,
   row: ["row-rule", "row-rule:[thin_dashed_currentColor]", "row-rule:$rule"] as const,
 };
 
 const insetTokens = {
+  rule: ["rule-inset:2", "rule-inset:[2px_4px/6px_8px]", "rule-inset:$inset"] as const,
   column: ["column-rule-inset:2", "column-rule-inset:[2px_4px/6px_8px]", "column-rule-inset:$inset"] as const,
   row: ["row-rule-inset:2", "row-rule-inset:[2px_4px/6px_8px]", "row-rule-inset:$inset"] as const,
 };
 
 const visibilityItemsTokens = {
+  rule: ["rule-visibility-items:normal", "rule-visibility-items:all", "rule-visibility-items:between"] as const,
   column: ["column-rule-visibility-items:normal", "column-rule-visibility-items:all", "column-rule-visibility-items:between"] as const,
   row: ["row-rule-visibility-items:normal", "row-rule-visibility-items:around", "row-rule-visibility-items:between"] as const,
 };
 
 const colorTokens = {
+  rule: ["rule-color:red-800", "rule-color:[red,_blue]", "rule-color:$ruleColor"] as const,
   column: ["column-rule-color:red-800", "column-rule-color:[red,_blue]", "column-rule-color:$ruleColor"] as const,
   row: ["row-rule-color:blue-800", "row-rule-color:[repeat(2,_red,_blue)]", "row-rule-color:$ruleColor"] as const,
 };
 
 const styleTokens = {
+  rule: ["rule-style:solid", "rule-style:[solid,_dashed]", "rule-style:$ruleStyle"] as const,
   column: ["column-rule-style:solid", "column-rule-style:[solid,_dashed]", "column-rule-style:$ruleStyle"] as const,
   row: ["row-rule-style:dotted", "row-rule-style:[repeat(auto,_solid,_dashed)]", "row-rule-style:$ruleStyle"] as const,
 };
 
 const widthTokens = {
+  rule: ["rule-width:thin", "rule-width:2", "rule-width:[1px,_2px]"] as const,
   column: ["column-rule-width:thin", "column-rule-width:2", "column-rule-width:[1px,_2px]"] as const,
   row: ["row-rule-width:thick", "row-rule-width:2", "row-rule-width:[repeat(2,_1px,_3px)]"] as const,
 };
@@ -64,6 +71,7 @@ type GapExampleSample = {
 };
 
 type GapExampleGroup = CoreExampleGroup<GapExampleSample>;
+type RuleAxis = "rule" | "column" | "row";
 type PaletteSwatchRow = GeneratedGuidanceRow & {
   family: string;
   step: string;
@@ -78,18 +86,23 @@ function parsePaletteSwatch(row: GeneratedGuidanceRow): PaletteSwatchRow | null 
   return { ...row, family, step };
 }
 
-function colorCssValue(row: GeneratedGuidanceRow, property: string) {
-  return row.css?.match(new RegExp(`${property}:([^;]+);`))?.[1]?.trim();
+function cssPropertyFromRow(row: GeneratedGuidanceRow) {
+  return row.css?.match(/^([^:;]+):/)?.[1];
+}
+
+function colorCssValue(row: GeneratedGuidanceRow) {
+  const property = cssPropertyFromRow(row);
+  return property ? row.css?.match(new RegExp(`${property}:([^;]+);`))?.[1]?.trim() : undefined;
 }
 
 const paletteRampClassName = "display:flex flex-wrap:wrap gap:[3px] align-items:center";
 const paletteRampSwatchClassName = "w:[11px] h:[11px] radius:[2px] outline:[1px_solid_color-mix(in_oklab,currentColor_13%,transparent)] outline-offset:[-1px]";
 
-function ColorRampPreview({ property, rows }: { property: string; rows: readonly PaletteSwatchRow[] }) {
+function ColorRampPreview({ rows }: { rows: readonly PaletteSwatchRow[] }) {
   return (
     <div className={paletteRampClassName}>
       {rows.map((row) => (
-        <span key={row.className} className={paletteRampSwatchClassName} style={{ backgroundColor: colorCssValue(row, property) }} data-step={row.step} />
+        <span key={row.className} className={paletteRampSwatchClassName} style={{ backgroundColor: colorCssValue(row) }} data-step={row.step} />
       ))}
     </div>
   );
@@ -109,6 +122,11 @@ function colorReferenceRow(property: string, value: string, cssValue: string, gu
   return gutterReferenceRow(`${property}:${value}`, `${property}:${cssValue};`, guidance);
 }
 
+function propertyFromToken(className: string) {
+  const colonIndex = className.indexOf(":");
+  return colonIndex === -1 ? className : className.slice(0, colonIndex);
+}
+
 function gutterGuidance(property: string, value: string) {
   const cascade = cascadeGuidance(property, value);
   if (cascade) return cascade;
@@ -119,7 +137,7 @@ function gutterGuidance(property: string, value: string) {
     if (value === "intersection") return "Breaks decoration segments at row and column intersections.";
   }
 
-  if (property === "column-rule" || property === "row-rule") {
+  if (property === "rule" || property === "column-rule" || property === "row-rule") {
     if (value === property) return "Bare shorthand: turns on the default gap decoration rule for that direction.";
     if (value.startsWith("[")) return "Uses bracket syntax for a gap-rule shorthand list.";
     if (value.startsWith("$")) return "Reads the gap-rule shorthand list from a value-side CSS variable.";
@@ -173,7 +191,32 @@ function gutterGuidance(property: string, value: string) {
 }
 
 function rowsForGutter(property: string) {
-  return rowsForGeneratedGuidance(guttersTable, property, (value) => gutterGuidance(property, value));
+  return rowsForGeneratedGuidance(guttersTable, property, (value, className) => gutterGuidance(propertyFromToken(className), value));
+}
+
+function cssPropertyReferenceSections(rows: readonly GeneratedGuidanceRow[]): RuleReferenceSubgroup[] {
+  const grouped = new Map<string, GeneratedGuidanceRow[]>();
+
+  for (const row of rows) {
+    const property = cssPropertyFromRow(row);
+    if (!property) continue;
+    const propertyRows = grouped.get(property);
+    if (propertyRows) propertyRows.push(row);
+    else grouped.set(property, [row]);
+  }
+
+  return Array.from(grouped, ([property, propertyRows]) => ({
+    title: property,
+    dataValue: property,
+    rows: referenceRows(propertyRows),
+  }));
+}
+
+function gutterReferenceGroup(title: string, dataValue: string, rows: readonly GeneratedGuidanceRow[], tokenColumns?: number): RuleReferenceGroup | null {
+  if (!rows.length) return null;
+  const sections = cssPropertyReferenceSections(rows);
+  if (sections.length <= 1) return { title, dataValue, rows: referenceRows(rows), tokenColumns };
+  return { title, dataValue, rows: [], sections, tokenColumns };
 }
 
 function colorPaletteGroups(property: string) {
@@ -208,25 +251,30 @@ function GutterColorTokenReference({ property }: { property: string }) {
   ];
   const supportedFormRows = paletteGroups.special.filter((row) => row.value.startsWith("[") || row.value.startsWith("$"));
   const groups: RuleReferenceGroup[] = [
-    ...paletteGroups.palettes.map((group) => ({
-      title: group.family,
-      dataValue: group.family,
-      hideTitle: true,
-      preview: <ColorRampPreview property={property} rows={group.rows} />,
-      rows: referenceRows(group.rows),
-      tokenColumns: 6,
-    })),
-    {
-      title: tokenReferenceTitles.cssColorKeywords,
-      dataValue: "css-color-keywords",
-      rows: referenceRows(cssKeywordRows),
-    },
-    {
-      title: tokenReferenceTitles.supportedForms,
-      dataValue: "supported-forms",
-      rows: referenceRows(supportedFormRows),
-    },
-  ];
+    ...paletteGroups.palettes.map((group) => {
+      const sections = cssPropertyReferenceSections(group.rows);
+      return sections.length <= 1
+        ? {
+            title: group.family,
+            dataValue: group.family,
+            hideTitle: true,
+            preview: <ColorRampPreview rows={group.rows} />,
+            rows: referenceRows(group.rows),
+            tokenColumns: 6,
+          }
+        : {
+            title: group.family,
+            dataValue: group.family,
+            hideTitle: true,
+            preview: <ColorRampPreview rows={group.rows} />,
+            rows: [],
+            sections,
+            tokenColumns: 6,
+          };
+    }),
+    gutterReferenceGroup(tokenReferenceTitles.cssColorKeywords, "css-color-keywords", cssKeywordRows),
+    gutterReferenceGroup(tokenReferenceTitles.supportedForms, "supported-forms", supportedFormRows),
+  ].filter((group): group is RuleReferenceGroup => group != null);
 
   return <TokenReferenceGroups anchorPrefix={property} css={gutterColorReferenceCss} groupDataAttribute="data-family" groups={groups} scopeAttribute={gutterReferenceScope} title={tokenReferenceTitles.themeTokens} />;
 }
@@ -236,44 +284,12 @@ function GutterTokenReference({ cssKeywordValues, property, themeTokenValues = [
   const usedValues = new Set([...cssKeywordValues, ...themeTokenValues]);
   const globalKeywordRows = rows.filter((row) => isGlobalKeywordValue(row.value));
   const supportedFormRows = rows.filter((row) => !usedValues.has(row.value) && !isGlobalKeywordValue(row.value));
-  const groups: RuleReferenceGroup[] = [
-    ...(themeTokenValues.length
-      ? [
-          {
-            title: tokenReferenceTitles.themeTokens,
-            dataValue: "theme-tokens",
-            rows: referenceRows(rowsByValue(rows, themeTokenValues)),
-          },
-        ]
-      : []),
-    ...(cssKeywordValues.length
-      ? [
-          {
-            title: tokenReferenceTitles.cssKeywords,
-            dataValue: "css-keywords",
-            rows: referenceRows(rowsByValue(rows, cssKeywordValues)),
-          },
-        ]
-      : []),
-    ...(supportedFormRows.length
-      ? [
-          {
-            title: tokenReferenceTitles.supportedForms,
-            dataValue: "supported-forms",
-            rows: referenceRows(supportedFormRows),
-          },
-        ]
-      : []),
-    ...(globalKeywordRows.length
-      ? [
-          {
-            title: tokenReferenceTitles.globalKeywords,
-            dataValue: "global-keywords",
-            rows: referenceRows(globalKeywordRows),
-          },
-        ]
-      : []),
-  ];
+  const groups = [
+    themeTokenValues.length ? gutterReferenceGroup(tokenReferenceTitles.themeTokens, "theme-tokens", rowsByValue(rows, themeTokenValues)) : null,
+    cssKeywordValues.length ? gutterReferenceGroup(tokenReferenceTitles.cssKeywords, "css-keywords", rowsByValue(rows, cssKeywordValues)) : null,
+    gutterReferenceGroup(tokenReferenceTitles.supportedForms, "supported-forms", supportedFormRows),
+    gutterReferenceGroup(tokenReferenceTitles.globalKeywords, "global-keywords", globalKeywordRows),
+  ].filter((group): group is RuleReferenceGroup => group != null);
 
   return <TokenReferenceGroups anchorPrefix={property} groups={groups} />;
 }
@@ -308,14 +324,14 @@ function exampleGroup(title: ReactNode, note: ReactNode, tokens: readonly string
 export function GapsSourceScanAnchors() {
   return (
     <span hidden>
-      <span className="column-rule-break:normal column-rule-break:none column-rule-break:intersection row-rule-break:normal row-rule-break:none row-rule-break:intersection" />
-      <span className="column-rule row-rule column-rule:[2px_solid_red] column-rule:[thin_dashed_currentColor] row-rule:[thin_dashed_currentColor] row-rule:[repeat(2,_1px_solid_red,_3px_dotted_blue)]" />
-      <span className="column-rule-inset:2 column-rule-inset:[2px_4px/6px_8px] row-rule-inset:2 row-rule-inset:[2px_4px/6px_8px]" />
-      <span className="column-rule-visibility-items:normal column-rule-visibility-items:all column-rule-visibility-items:between row-rule-visibility-items:normal row-rule-visibility-items:around row-rule-visibility-items:between" />
+      <span className="rule-break:normal rule-break:none rule-break:intersection column-rule-break:normal column-rule-break:none column-rule-break:intersection row-rule-break:normal row-rule-break:none row-rule-break:intersection" />
+      <span className="rule column-rule row-rule rule:[2px_solid_red] column-rule:[2px_solid_red] column-rule:[thin_dashed_currentColor] row-rule:[thin_dashed_currentColor] row-rule:[repeat(2,_1px_solid_red,_3px_dotted_blue)]" />
+      <span className="rule-inset:2 rule-inset:[2px_4px/6px_8px] column-rule-inset:2 column-rule-inset:[2px_4px/6px_8px] row-rule-inset:2 row-rule-inset:[2px_4px/6px_8px]" />
+      <span className="rule-visibility-items:normal rule-visibility-items:all rule-visibility-items:between column-rule-visibility-items:normal column-rule-visibility-items:all column-rule-visibility-items:between row-rule-visibility-items:normal row-rule-visibility-items:around row-rule-visibility-items:between" />
       <span className="rule-overlap:row-over-column rule-overlap:column-over-row" />
-      <span className="column-rule-color:red-800 column-rule-color:[red,_blue] row-rule-color:blue-800 row-rule-color:[repeat(2,_red,_blue)]" />
-      <span className="column-rule-style:solid column-rule-style:[solid,_dashed] row-rule-style:dotted row-rule-style:[repeat(auto,_solid,_dashed)]" />
-      <span className="column-rule-width:thin column-rule-width:2 column-rule-width:[1px,_2px] row-rule-width:thick row-rule-width:2 row-rule-width:[repeat(2,_1px,_3px)]" />
+      <span className="rule-color:red-800 rule-color:[red,_blue] column-rule-color:red-800 column-rule-color:[red,_blue] row-rule-color:blue-800 row-rule-color:[repeat(2,_red,_blue)]" />
+      <span className="rule-style:solid rule-style:[solid,_dashed] column-rule-style:solid column-rule-style:[solid,_dashed] row-rule-style:dotted row-rule-style:[repeat(auto,_solid,_dashed)]" />
+      <span className="rule-width:thin rule-width:2 rule-width:[1px,_2px] column-rule-width:thin column-rule-width:2 column-rule-width:[1px,_2px] row-rule-width:thick row-rule-width:2 row-rule-width:[repeat(2,_1px,_3px)]" />
     </span>
   );
 }
@@ -345,62 +361,72 @@ function GapBoard({ token, columnColor = "#0f766e66", rowColor = "#0f766e66", mo
   );
 }
 
-function BreakDemo({ title, tokens, axis }: { title: string; tokens: readonly string[]; axis: "column" | "row" }) {
-  const color = axis === "column" ? { columnColor: "#0f766e99" } : { rowColor: "#0f766e99" };
+function axisColor(axis: RuleAxis) {
+  if (axis === "column") return { columnColor: "#0f766e99" };
+  if (axis === "row") return { rowColor: "#0f766e99" };
+  return { columnColor: "#0f766e99", rowColor: "#0f766e99" };
+}
+
+function ruleFamilyGroups(tokens: Record<RuleAxis, readonly string[]>, labels: Record<RuleAxis, string>, note: string): GapExampleGroup[] {
+  return [exampleGroup(labels.rule, note, tokens.rule, axisColor("rule")), exampleGroup(labels.column, note, tokens.column, axisColor("column")), exampleGroup(labels.row, note, tokens.row, axisColor("row"))];
+}
+
+function BreakDemo() {
+  const labels = { rule: "rule-break", column: "column-rule-break", row: "row-rule-break" };
   return (
     <DemoCanvasWithReference
-      title={title}
+      title="rule-break"
       intro="Controls where visible gap decoration segments stop when items span across gaps."
       examplesNote="Core break keywords: normal browser behavior, continuous decoration, and explicit intersection breaks."
-      reference={<GutterTokenReference property={title} cssKeywordValues={["normal", "none", "intersection"]} />}
-      referenceNote={`CSS keywords and global keywords for ${title}.`}
+      reference={<GutterTokenReference property="rule-break" cssKeywordValues={["normal", "none", "intersection"]} />}
+      referenceNote="CSS keywords and global keywords for rule-break, column-rule-break, and row-rule-break."
     >
-      <GutterCoreExamples groups={[exampleGroup("CSS keywords", "Choose whether gap decoration segments break normally, stay continuous, or split at intersections.", tokens, color)]} />
+      <GutterCoreExamples groups={ruleFamilyGroups(breakTokens, labels, "Choose whether gap decoration segments break normally, stay continuous, or split at intersections.")} />
     </DemoCanvasWithReference>
   );
 }
 
-function RuleDemo({ title, tokens, axis }: { title: string; tokens: readonly string[]; axis: "column" | "row" }) {
-  const color = axis === "column" ? { columnColor: "#0f766e99" } : { rowColor: "#0f766e99" };
+function RuleDemoBase() {
+  const labels = { rule: "rule", column: "column-rule", row: "row-rule" };
   return (
     <DemoCanvasWithReference
-      title={title}
-      intro="Sets the width, style, and color list for gap decorations in one direction."
+      title="rule"
+      intro="Sets the width, style, and color list for gap decorations across both axes or one axis."
       examplesNote="Core shorthand forms: default gap rule, bracketed gap-rule list, and variable-backed list."
-      reference={<GutterTokenReference property={title} cssKeywordValues={[]} />}
-      referenceNote={`Supported bracket, variable, and global keyword forms for ${title}.`}
+      reference={<GutterTokenReference property="rule" cssKeywordValues={[]} />}
+      referenceNote="Supported bracket, variable, and global keyword forms for rule, column-rule, and row-rule."
     >
-      <GutterCoreExamples groups={[exampleGroup("Rule shorthand", "Use the bare shorthand for the default rule, or pass a complete rule list when width, style, and color belong together for one axis.", tokens, color)]} />
+      <GutterCoreExamples groups={ruleFamilyGroups(ruleTokens, labels, "Use the bare shorthand for the default rule, or pass a complete rule list when width, style, and color belong together.")} />
     </DemoCanvasWithReference>
   );
 }
 
-function InsetDemo({ title, tokens, axis }: { title: string; tokens: readonly string[]; axis: "column" | "row" }) {
-  const color = axis === "column" ? { columnColor: "#0f766e99" } : { rowColor: "#0f766e99" };
+function InsetDemo() {
+  const labels = { rule: "rule-inset", column: "column-rule-inset", row: "row-rule-inset" };
   return (
     <DemoCanvasWithReference
-      title={title}
-      intro="Sets cap and optional junction insets for gap decorations in one direction."
+      title="rule-inset"
+      intro="Sets cap and optional junction insets for gap decorations across both axes or one axis."
       examplesNote="Core inset forms: spacing scale, bracketed cap/junction list, and variable-backed value."
-      reference={<GutterTokenReference property={title} cssKeywordValues={["overlap-join"]} themeTokenValues={["1x"]} />}
-      referenceNote={`Theme tokens, CSS keywords, supported forms, and global keywords for ${title}.`}
+      reference={<GutterTokenReference property="rule-inset" cssKeywordValues={["overlap-join"]} themeTokenValues={["1x"]} />}
+      referenceNote="Theme tokens, CSS keywords, supported forms, and global keywords for rule-inset, column-rule-inset, and row-rule-inset."
     >
-      <GutterCoreExamples groups={[exampleGroup("Insets", "Use numeric spacing for simple offsets; bracket syntax keeps multi-part draft grammar explicit.", tokens, color)]} />
+      <GutterCoreExamples groups={ruleFamilyGroups(insetTokens, labels, "Use numeric spacing for simple offsets; bracket syntax keeps multi-part draft grammar explicit.")} />
     </DemoCanvasWithReference>
   );
 }
 
-function VisibilityItemsDemo({ title, tokens, axis }: { title: string; tokens: readonly string[]; axis: "column" | "row" }) {
-  const color = axis === "column" ? { columnColor: "#0f766e99" } : { rowColor: "#0f766e99" };
+function VisibilityItemsDemo() {
+  const labels = { rule: "rule-visibility-items", column: "column-rule-visibility-items", row: "row-rule-visibility-items" };
   return (
     <DemoCanvasWithReference
-      title={title}
-      intro="Controls which visible item boundaries receive gap decorations in one direction."
+      title="rule-visibility-items"
+      intro="Controls which visible item boundaries receive gap decorations across both axes or one axis."
       examplesNote="Core visibility item keywords: browser default, every boundary, around groups, and between groups."
-      reference={<GutterTokenReference property={title} cssKeywordValues={["all", "around", "between", "normal"]} />}
-      referenceNote={`CSS keywords, variables, and global keywords for ${title}.`}
+      reference={<GutterTokenReference property="rule-visibility-items" cssKeywordValues={["all", "around", "between", "normal"]} />}
+      referenceNote="CSS keywords, variables, and global keywords for rule-visibility-items, column-rule-visibility-items, and row-rule-visibility-items."
     >
-      <GutterCoreExamples groups={[exampleGroup("Item visibility", "Choose where decorations remain visible as items appear, disappear, or span gaps.", tokens, color)]} />
+      <GutterCoreExamples groups={ruleFamilyGroups(visibilityItemsTokens, labels, "Choose where decorations remain visible as items appear, disappear, or span gaps.")} />
     </DemoCanvasWithReference>
   );
 }
@@ -419,82 +445,56 @@ function RuleOverlapDemoBase() {
   );
 }
 
-function PaintDemo({ title, tokens, axis, kind }: { title: string; tokens: readonly string[]; axis: "column" | "row"; kind: "color" | "style" | "width" }) {
-  const color = axis === "column" ? { columnColor: "#0f766e99" } : { rowColor: "#0f766e99" };
-  const intro = kind === "color" ? "Sets the color list used by gap decorations in one direction." : kind === "style" ? "Sets the border-style-like line style list used by gap decorations in one direction." : "Sets the line width list used by gap decorations in one direction.";
+function PaintDemo({ kind }: { kind: "color" | "style" | "width" }) {
+  const title = kind === "color" ? "rule-color" : kind === "style" ? "rule-style" : "rule-width";
+  const tokens = kind === "color" ? colorTokens : kind === "style" ? styleTokens : widthTokens;
+  const labels = { rule: title, column: `column-${title}`, row: `row-${title}` };
+  const intro = kind === "color" ? "Sets the color list used by gap decorations across both axes or one axis." : kind === "style" ? "Sets the border-style-like line style list used by gap decorations across both axes or one axis." : "Sets the line width list used by gap decorations across both axes or one axis.";
   const reference =
     kind === "color" ? (
-      <GutterColorTokenReference property={title} />
+      <GutterColorTokenReference property="rule-color" />
     ) : kind === "style" ? (
-      <GutterTokenReference property={title} cssKeywordValues={["solid", "dashed", "dotted", "double", "groove", "ridge", "inset", "outset", "hidden", "none"]} />
+      <GutterTokenReference property="rule-style" cssKeywordValues={["solid", "dashed", "dotted", "double", "groove", "ridge", "inset", "outset", "hidden", "none"]} />
     ) : (
-      <GutterTokenReference property={title} cssKeywordValues={["thin", "medium", "thick"]} />
+      <GutterTokenReference property="rule-width" cssKeywordValues={["thin", "medium", "thick"]} />
     );
   const examplesNote = kind === "color" ? "Core color forms: theme color, arbitrary color list, and variable-backed list." : kind === "style" ? "Core style forms: CSS style keyword, arbitrary style list, and variable-backed list." : "Core width forms: CSS width keyword, pixel number, and arbitrary width list.";
-  const referenceNote = kind === "color" ? `Theme color tokens, CSS color keywords, and supported forms for ${title}.` : kind === "style" ? `CSS keywords, supported forms, and global keywords for ${title}.` : `CSS keywords, supported forms, and global keywords for ${title}.`;
+  const referenceNote = kind === "color" ? `Theme color tokens, CSS color keywords, and supported forms for ${title}, column-${title}, and row-${title}.` : `CSS keywords, supported forms, and global keywords for ${title}, column-${title}, and row-${title}.`;
   return (
     <DemoCanvasWithReference title={title} intro={intro} examplesNote={examplesNote} reference={reference} referenceNote={referenceNote}>
-      <GutterCoreExamples groups={[exampleGroup(kind === "color" ? "Color values" : kind === "style" ? "Line styles" : "Line widths", "Single values apply to every decoration in that direction; bracketed values and variables keep draft list grammar explicit.", tokens, color)]} />
+      <GutterCoreExamples groups={ruleFamilyGroups(tokens, labels, "Single values apply to every targeted decoration; bracketed values and variables keep draft list grammar explicit.")} />
     </DemoCanvasWithReference>
   );
 }
 
-export function ColumnRuleBreakDemo() {
-  return <BreakDemo title="column-rule-break" tokens={breakTokens.column} axis="column" />;
+export function RuleBreakDemo() {
+  return <BreakDemo />;
 }
 
-export function RowRuleBreakDemo() {
-  return <BreakDemo title="row-rule-break" tokens={breakTokens.row} axis="row" />;
+export function RuleDemo() {
+  return <RuleDemoBase />;
 }
 
-export function ColumnRuleDemo() {
-  return <RuleDemo title="column-rule" tokens={ruleTokens.column} axis="column" />;
+export function RuleInsetDemo() {
+  return <InsetDemo />;
 }
 
-export function RowRuleDemo() {
-  return <RuleDemo title="row-rule" tokens={ruleTokens.row} axis="row" />;
-}
-
-export function ColumnRuleInsetDemo() {
-  return <InsetDemo title="column-rule-inset" tokens={insetTokens.column} axis="column" />;
-}
-
-export function RowRuleInsetDemo() {
-  return <InsetDemo title="row-rule-inset" tokens={insetTokens.row} axis="row" />;
-}
-
-export function ColumnRuleVisibilityItemsDemo() {
-  return <VisibilityItemsDemo title="column-rule-visibility-items" tokens={visibilityItemsTokens.column} axis="column" />;
-}
-
-export function RowRuleVisibilityItemsDemo() {
-  return <VisibilityItemsDemo title="row-rule-visibility-items" tokens={visibilityItemsTokens.row} axis="row" />;
+export function RuleVisibilityItemsDemo() {
+  return <VisibilityItemsDemo />;
 }
 
 export function RuleOverlapDemo() {
   return <RuleOverlapDemoBase />;
 }
 
-export function ColumnRuleColorDemo() {
-  return <PaintDemo title="column-rule-color" tokens={colorTokens.column} axis="column" kind="color" />;
+export function RuleColorDemo() {
+  return <PaintDemo kind="color" />;
 }
 
-export function RowRuleColorDemo() {
-  return <PaintDemo title="row-rule-color" tokens={colorTokens.row} axis="row" kind="color" />;
+export function RuleStyleDemo() {
+  return <PaintDemo kind="style" />;
 }
 
-export function ColumnRuleStyleDemo() {
-  return <PaintDemo title="column-rule-style" tokens={styleTokens.column} axis="column" kind="style" />;
-}
-
-export function RowRuleStyleDemo() {
-  return <PaintDemo title="row-rule-style" tokens={styleTokens.row} axis="row" kind="style" />;
-}
-
-export function ColumnRuleWidthDemo() {
-  return <PaintDemo title="column-rule-width" tokens={widthTokens.column} axis="column" kind="width" />;
-}
-
-export function RowRuleWidthDemo() {
-  return <PaintDemo title="row-rule-width" tokens={widthTokens.row} axis="row" kind="width" />;
+export function RuleWidthDemo() {
+  return <PaintDemo kind="width" />;
 }

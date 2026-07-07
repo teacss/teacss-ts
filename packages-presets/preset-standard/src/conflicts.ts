@@ -174,6 +174,13 @@ const restAtoms = ["rest-before", "rest-after"];
 const cueAtoms = ["cue-before", "cue-after"];
 const columnRuleAtoms = ["column-rule-width", "column-rule-style", "column-rule-color"];
 const rowRuleAtoms = ["row-rule-width", "row-rule-style", "row-rule-color"];
+const ruleAtoms = [...columnRuleAtoms, ...rowRuleAtoms];
+const ruleBreakAtoms = ["column-rule-break", "row-rule-break"];
+const ruleColorAtoms = ["column-rule-color", "row-rule-color"];
+const ruleInsetAtoms = ["column-rule-inset", "row-rule-inset"];
+const ruleStyleAtoms = ["column-rule-style", "row-rule-style"];
+const ruleVisibilityItemsAtoms = ["column-rule-visibility-items", "row-rule-visibility-items"];
+const ruleWidthAtoms = ["column-rule-width", "row-rule-width"];
 const gapDecorationLonghandAtoms = ["column-rule-break", "row-rule-break", "rule-overlap", "column-rule-color", "row-rule-color", "column-rule-style", "row-rule-style", "column-rule-width", "row-rule-width", "column-rule-inset", "row-rule-inset", "column-rule-visibility-items", "row-rule-visibility-items"] as const;
 
 const overlaps: Overlaps = {
@@ -201,8 +208,15 @@ const overlaps: Overlaps = {
   gap: ["column-gap", "row-gap"],
   "column-gap": ["column-gap"],
   "row-gap": ["row-gap"],
+  rule: ruleAtoms,
   "column-rule": columnRuleAtoms,
   "row-rule": rowRuleAtoms,
+  "rule-break": ruleBreakAtoms,
+  "rule-color": ruleColorAtoms,
+  "rule-inset": ruleInsetAtoms,
+  "rule-style": ruleStyleAtoms,
+  "rule-visibility-items": ruleVisibilityItemsAtoms,
+  "rule-width": ruleWidthAtoms,
   ...Object.fromEntries(gapDecorationLonghandAtoms.map((property) => [property, [property]])),
   "place-content": ["align-content", "justify-content"],
   "align-content": ["align-content"],

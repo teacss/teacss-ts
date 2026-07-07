@@ -60,14 +60,18 @@ describe("audit-standard-stories", () => {
     const stories = parseStandardStories(readFileSync(new URL("../stories/gutters/gutters.stories.tsx", import.meta.url), "utf8"));
 
     expect(properties[0]).toEqual("gap");
-    expect(properties[1]).toEqual("column-rule");
+    expect(properties[1]).toEqual("rule");
     expect(properties.includes("column-gap")).toEqual(false);
     expect(properties.includes("row-gap")).toEqual(false);
+    expect(properties.includes("column-rule")).toEqual(false);
+    expect(properties.includes("row-rule")).toEqual(false);
 
     expect(stories[0]).toEqual({ category: "gutters", property: "gap", demo: "GapDemo" });
-    expect(stories[1]).toEqual({ category: "gutters", property: "column-rule", demo: "ColumnRuleDemo" });
+    expect(stories[1]).toEqual({ category: "gutters", property: "rule", demo: "RuleDemo" });
     expect(stories.some((story) => story.property === "column-gap")).toEqual(false);
     expect(stories.some((story) => story.property === "row-gap")).toEqual(false);
+    expect(stories.some((story) => story.property === "column-rule")).toEqual(false);
+    expect(stories.some((story) => story.property === "row-rule")).toEqual(false);
   });
 
   it("audits the current standard story surface", () => {
@@ -75,9 +79,9 @@ describe("audit-standard-stories", () => {
 
     expect(audit.summary).toEqual({
       categories: 37,
-      pages: 514,
-      tokens: 22345,
-      withDemo: 514,
+      pages: 507,
+      tokens: 22797,
+      withDemo: 507,
       withoutDemo: 0,
       missingStories: 0,
       extraStories: 0,

@@ -798,173 +798,71 @@ Group order:
 | `row-gap:2x` | `row-gap:var(--spacing-2x);` |
 | … | Storybook 展示剩余 24 条生成示例 |
 
-### column-rule
+### rule
 
 | 名称 | 结果 |
 |---|---|
+| `rule` | `rule:1px solid var(--color-border, #D9D9D9);` |
 | `column-rule` | `column-rule:1px solid var(--color-border, #D9D9D9);` |
-| `column-rule:[2px_solid_red]` | `column-rule:2px solid red;` |
-| `column-rule:[thin_dashed_currentColor]` | `column-rule:thin dashed currentColor;` |
-| `column-rule:[repeat(2,_1px_solid_red,_3px_dotted_blue)]` | `column-rule:repeat(2, 1px solid red, 3px dotted blue);` |
-| `column-rule:$rule` | `column-rule:var(--rule);` |
-| `column-rule:inherit` | `column-rule:inherit;` |
-| … | Storybook 展示剩余 4 条生成示例 |
+| `row-rule` | `row-rule:1px solid var(--color-border, #D9D9D9);` |
+| `rule:[2px_solid_red]` | `rule:2px solid red;` |
+| `rule:[thin_dashed_currentColor]` | `rule:thin dashed currentColor;` |
+| `rule:[repeat(2,_1px_solid_red,_3px_dotted_blue)]` | `rule:repeat(2, 1px solid red, 3px dotted blue);` |
+| `rule:$rule` | `rule:var(--rule);` |
+| `rule:inherit` | `rule:inherit;` |
+| `rule:initial` | `rule:initial;` |
+| `rule:revert` | `rule:revert;` |
+| `rule:revert-layer` | `rule:revert-layer;` |
+| `rule:unset` | `rule:unset;` |
+| … | Storybook 展示剩余 18 条生成示例 |
 
-### column-rule-break
+### rule-break
 
 | 名称 | 结果 |
 |---|---|
+| `rule-break:normal` | `rule-break:normal;` |
+| `rule-break:none` | `rule-break:none;` |
+| `rule-break:intersection` | `rule-break:intersection;` |
+| `rule-break:inherit` | `rule-break:inherit;` |
+| `rule-break:initial` | `rule-break:initial;` |
+| `rule-break:revert` | `rule-break:revert;` |
+| `rule-break:revert-layer` | `rule-break:revert-layer;` |
+| `rule-break:unset` | `rule-break:unset;` |
 | `column-rule-break:normal` | `column-rule-break:normal;` |
 | `column-rule-break:none` | `column-rule-break:none;` |
 | `column-rule-break:intersection` | `column-rule-break:intersection;` |
 | `column-rule-break:inherit` | `column-rule-break:inherit;` |
-| `column-rule-break:initial` | `column-rule-break:initial;` |
-| `column-rule-break:revert` | `column-rule-break:revert;` |
-| … | Storybook 展示剩余 2 条生成示例 |
-
-### column-rule-color
-
-| 名称 | 结果 |
-|---|---|
-| `column-rule-color:gray-100` | `column-rule-color:var(--color-gray-100);` |
-| `column-rule-color:gray-150` | `column-rule-color:var(--color-gray-150);` |
-| `column-rule-color:gray-200` | `column-rule-color:var(--color-gray-200);` |
-| `column-rule-color:gray-300` | `column-rule-color:var(--color-gray-300);` |
-| `column-rule-color:gray-400` | `column-rule-color:var(--color-gray-400);` |
-| `column-rule-color:gray-500` | `column-rule-color:var(--color-gray-500);` |
-| … | Storybook 展示剩余 373 条生成示例 |
-
-### column-rule-inset
-
-| 名称 | 结果 |
-|---|---|
-| `column-rule-inset:0` | `column-rule-inset:0;` |
-| `column-rule-inset:1` | `column-rule-inset:calc(var(--spacing) * 1);` |
-| `column-rule-inset:1x` | `column-rule-inset:var(--spacing-1x);` |
-| `column-rule-inset:2` | `column-rule-inset:calc(var(--spacing) * 2);` |
-| `column-rule-inset:[10%]` | `column-rule-inset:10%;` |
-| `column-rule-inset:[-5px]` | `column-rule-inset:-5px;` |
-| … | Storybook 展示剩余 8 条生成示例 |
-
-### column-rule-style
-
-| 名称 | 结果 |
-|---|---|
-| `column-rule-style:solid` | `column-rule-style:solid;` |
-| `column-rule-style:dashed` | `column-rule-style:dashed;` |
-| `column-rule-style:dotted` | `column-rule-style:dotted;` |
-| `column-rule-style:double` | `column-rule-style:double;` |
-| `column-rule-style:groove` | `column-rule-style:groove;` |
-| `column-rule-style:ridge` | `column-rule-style:ridge;` |
 | … | Storybook 展示剩余 12 条生成示例 |
 
-### column-rule-visibility-items
+### rule-color
 
 | 名称 | 结果 |
 |---|---|
-| `column-rule-visibility-items:all` | `column-rule-visibility-items:all;` |
-| `column-rule-visibility-items:around` | `column-rule-visibility-items:around;` |
-| `column-rule-visibility-items:between` | `column-rule-visibility-items:between;` |
-| `column-rule-visibility-items:normal` | `column-rule-visibility-items:normal;` |
-| `column-rule-visibility-items:inherit` | `column-rule-visibility-items:inherit;` |
-| `column-rule-visibility-items:initial` | `column-rule-visibility-items:initial;` |
-| … | Storybook 展示剩余 4 条生成示例 |
+| `rule-color:gray-100` | `rule-color:var(--color-gray-100);` |
+| `rule-color:gray-150` | `rule-color:var(--color-gray-150);` |
+| `rule-color:gray-200` | `rule-color:var(--color-gray-200);` |
+| `rule-color:gray-300` | `rule-color:var(--color-gray-300);` |
+| `rule-color:gray-400` | `rule-color:var(--color-gray-400);` |
+| `rule-color:gray-500` | `rule-color:var(--color-gray-500);` |
+| … | Storybook 展示剩余 1131 条生成示例 |
 
-### column-rule-width
-
-| 名称 | 结果 |
-|---|---|
-| `column-rule-width:thin` | `column-rule-width:thin;` |
-| `column-rule-width:medium` | `column-rule-width:medium;` |
-| `column-rule-width:thick` | `column-rule-width:thick;` |
-| `column-rule-width:inherit` | `column-rule-width:inherit;` |
-| `column-rule-width:initial` | `column-rule-width:initial;` |
-| `column-rule-width:revert` | `column-rule-width:revert;` |
-| … | Storybook 展示剩余 7 条生成示例 |
-
-### row-rule
+### rule-inset
 
 | 名称 | 结果 |
 |---|---|
-| `row-rule` | `row-rule:1px solid var(--color-border, #D9D9D9);` |
-| `row-rule:[2px_solid_red]` | `row-rule:2px solid red;` |
-| `row-rule:[thin_dashed_currentColor]` | `row-rule:thin dashed currentColor;` |
-| `row-rule:[repeat(2,_1px_solid_red,_3px_dotted_blue)]` | `row-rule:repeat(2, 1px solid red, 3px dotted blue);` |
-| `row-rule:$rule` | `row-rule:var(--rule);` |
-| `row-rule:inherit` | `row-rule:inherit;` |
-| … | Storybook 展示剩余 4 条生成示例 |
-
-### row-rule-break
-
-| 名称 | 结果 |
-|---|---|
-| `row-rule-break:normal` | `row-rule-break:normal;` |
-| `row-rule-break:none` | `row-rule-break:none;` |
-| `row-rule-break:intersection` | `row-rule-break:intersection;` |
-| `row-rule-break:inherit` | `row-rule-break:inherit;` |
-| `row-rule-break:initial` | `row-rule-break:initial;` |
-| `row-rule-break:revert` | `row-rule-break:revert;` |
-| … | Storybook 展示剩余 2 条生成示例 |
-
-### row-rule-color
-
-| 名称 | 结果 |
-|---|---|
-| `row-rule-color:gray-100` | `row-rule-color:var(--color-gray-100);` |
-| `row-rule-color:gray-150` | `row-rule-color:var(--color-gray-150);` |
-| `row-rule-color:gray-200` | `row-rule-color:var(--color-gray-200);` |
-| `row-rule-color:gray-300` | `row-rule-color:var(--color-gray-300);` |
-| `row-rule-color:gray-400` | `row-rule-color:var(--color-gray-400);` |
-| `row-rule-color:gray-500` | `row-rule-color:var(--color-gray-500);` |
-| … | Storybook 展示剩余 373 条生成示例 |
-
-### row-rule-inset
-
-| 名称 | 结果 |
-|---|---|
-| `row-rule-inset:0` | `row-rule-inset:0;` |
-| `row-rule-inset:1` | `row-rule-inset:calc(var(--spacing) * 1);` |
-| `row-rule-inset:1x` | `row-rule-inset:var(--spacing-1x);` |
-| `row-rule-inset:2` | `row-rule-inset:calc(var(--spacing) * 2);` |
-| `row-rule-inset:[10%]` | `row-rule-inset:10%;` |
-| `row-rule-inset:[-5px]` | `row-rule-inset:-5px;` |
-| … | Storybook 展示剩余 8 条生成示例 |
-
-### row-rule-style
-
-| 名称 | 结果 |
-|---|---|
-| `row-rule-style:solid` | `row-rule-style:solid;` |
-| `row-rule-style:dashed` | `row-rule-style:dashed;` |
-| `row-rule-style:dotted` | `row-rule-style:dotted;` |
-| `row-rule-style:double` | `row-rule-style:double;` |
-| `row-rule-style:groove` | `row-rule-style:groove;` |
-| `row-rule-style:ridge` | `row-rule-style:ridge;` |
-| … | Storybook 展示剩余 12 条生成示例 |
-
-### row-rule-visibility-items
-
-| 名称 | 结果 |
-|---|---|
-| `row-rule-visibility-items:all` | `row-rule-visibility-items:all;` |
-| `row-rule-visibility-items:around` | `row-rule-visibility-items:around;` |
-| `row-rule-visibility-items:between` | `row-rule-visibility-items:between;` |
-| `row-rule-visibility-items:normal` | `row-rule-visibility-items:normal;` |
-| `row-rule-visibility-items:inherit` | `row-rule-visibility-items:inherit;` |
-| `row-rule-visibility-items:initial` | `row-rule-visibility-items:initial;` |
-| … | Storybook 展示剩余 4 条生成示例 |
-
-### row-rule-width
-
-| 名称 | 结果 |
-|---|---|
-| `row-rule-width:thin` | `row-rule-width:thin;` |
-| `row-rule-width:medium` | `row-rule-width:medium;` |
-| `row-rule-width:thick` | `row-rule-width:thick;` |
-| `row-rule-width:inherit` | `row-rule-width:inherit;` |
-| `row-rule-width:initial` | `row-rule-width:initial;` |
-| `row-rule-width:revert` | `row-rule-width:revert;` |
-| … | Storybook 展示剩余 7 条生成示例 |
+| `rule-inset:0` | `rule-inset:0;` |
+| `rule-inset:1` | `rule-inset:calc(var(--spacing) * 1);` |
+| `rule-inset:1x` | `rule-inset:var(--spacing-1x);` |
+| `rule-inset:2` | `rule-inset:calc(var(--spacing) * 2);` |
+| `rule-inset:[10%]` | `rule-inset:10%;` |
+| `rule-inset:[-5px]` | `rule-inset:-5px;` |
+| `rule-inset:[2px_4px/6px_8px]` | `rule-inset:2px 4px/6px 8px;` |
+| `rule-inset:$inset` | `rule-inset:var(--inset);` |
+| `rule-inset:overlap-join` | `rule-inset:overlap-join;` |
+| `rule-inset:inherit` | `rule-inset:inherit;` |
+| `rule-inset:initial` | `rule-inset:initial;` |
+| `rule-inset:revert` | `rule-inset:revert;` |
+| … | Storybook 展示剩余 30 条生成示例 |
 
 ### rule-overlap
 
@@ -976,7 +874,61 @@ Group order:
 | `rule-overlap:initial` | `rule-overlap:initial;` |
 | `rule-overlap:revert` | `rule-overlap:revert;` |
 | `rule-overlap:revert-layer` | `rule-overlap:revert-layer;` |
-| … | Storybook 展示剩余 1 条生成示例 |
+| `rule-overlap:unset` | `rule-overlap:unset;` |
+
+### rule-style
+
+| 名称 | 结果 |
+|---|---|
+| `rule-style:solid` | `rule-style:solid;` |
+| `rule-style:dashed` | `rule-style:dashed;` |
+| `rule-style:dotted` | `rule-style:dotted;` |
+| `rule-style:double` | `rule-style:double;` |
+| `rule-style:groove` | `rule-style:groove;` |
+| `rule-style:ridge` | `rule-style:ridge;` |
+| `rule-style:inset` | `rule-style:inset;` |
+| `rule-style:outset` | `rule-style:outset;` |
+| `rule-style:hidden` | `rule-style:hidden;` |
+| `rule-style:none` | `rule-style:none;` |
+| `rule-style:inherit` | `rule-style:inherit;` |
+| `rule-style:initial` | `rule-style:initial;` |
+| … | Storybook 展示剩余 42 条生成示例 |
+
+### rule-visibility-items
+
+| 名称 | 结果 |
+|---|---|
+| `rule-visibility-items:all` | `rule-visibility-items:all;` |
+| `rule-visibility-items:around` | `rule-visibility-items:around;` |
+| `rule-visibility-items:between` | `rule-visibility-items:between;` |
+| `rule-visibility-items:normal` | `rule-visibility-items:normal;` |
+| `rule-visibility-items:inherit` | `rule-visibility-items:inherit;` |
+| `rule-visibility-items:initial` | `rule-visibility-items:initial;` |
+| `rule-visibility-items:revert` | `rule-visibility-items:revert;` |
+| `rule-visibility-items:revert-layer` | `rule-visibility-items:revert-layer;` |
+| `rule-visibility-items:unset` | `rule-visibility-items:unset;` |
+| `rule-visibility-items:$visibility` | `rule-visibility-items:var(--visibility);` |
+| `column-rule-visibility-items:all` | `column-rule-visibility-items:all;` |
+| `column-rule-visibility-items:around` | `column-rule-visibility-items:around;` |
+| … | Storybook 展示剩余 18 条生成示例 |
+
+### rule-width
+
+| 名称 | 结果 |
+|---|---|
+| `rule-width:thin` | `rule-width:thin;` |
+| `rule-width:medium` | `rule-width:medium;` |
+| `rule-width:thick` | `rule-width:thick;` |
+| `rule-width:inherit` | `rule-width:inherit;` |
+| `rule-width:initial` | `rule-width:initial;` |
+| `rule-width:revert` | `rule-width:revert;` |
+| `rule-width:revert-layer` | `rule-width:revert-layer;` |
+| `rule-width:unset` | `rule-width:unset;` |
+| `rule-width:1` | `rule-width:1px;` |
+| `rule-width:2` | `rule-width:2px;` |
+| `rule-width:[1px,_2px]` | `rule-width:1px, 2px;` |
+| `rule-width:[repeat(2,_1px,_3px)]` | `rule-width:repeat(2, 1px, 3px);` |
+| … | Storybook 展示剩余 27 条生成示例 |
 
 
 ## containments
