@@ -60014,371 +60014,371 @@
         "css": "corner-bottom-left:unset;"
       },
       {
-        "class": "corner-start-start:none",
+        "class": "corner-ss:none",
         "css": "corner-start-start:0px;"
       },
       {
-        "class": "corner-start-start:full",
+        "class": "corner-ss:full",
         "css": "corner-start-start:calc(infinity * 1px);"
       },
       {
-        "class": "corner-start-start:1x",
+        "class": "corner-ss:1x",
         "css": "corner-start-start:var(--radius-1x);"
       },
       {
-        "class": "corner-start-start:2x",
+        "class": "corner-ss:2x",
         "css": "corner-start-start:var(--radius-2x);"
       },
       {
-        "class": "corner-start-start:3x",
+        "class": "corner-ss:3x",
         "css": "corner-start-start:var(--radius-3x);"
       },
       {
-        "class": "corner-start-start:4x",
+        "class": "corner-ss:4x",
         "css": "corner-start-start:var(--radius-4x);"
       },
       {
-        "class": "corner-start-start:5x",
+        "class": "corner-ss:5x",
         "css": "corner-start-start:var(--radius-5x);"
       },
       {
-        "class": "corner-start-start:6x",
+        "class": "corner-ss:6x",
         "css": "corner-start-start:var(--radius-6x);"
       },
       {
-        "class": "corner-start-start:round",
+        "class": "corner-ss:round",
         "css": "corner-start-start:round;"
       },
       {
-        "class": "corner-start-start:scoop",
+        "class": "corner-ss:scoop",
         "css": "corner-start-start:scoop;"
       },
       {
-        "class": "corner-start-start:bevel",
+        "class": "corner-ss:bevel",
         "css": "corner-start-start:bevel;"
       },
       {
-        "class": "corner-start-start:notch",
+        "class": "corner-ss:notch",
         "css": "corner-start-start:notch;"
       },
       {
-        "class": "corner-start-start:square",
+        "class": "corner-ss:square",
         "css": "corner-start-start:square;"
       },
       {
-        "class": "corner-start-start:squircle",
+        "class": "corner-ss:squircle",
         "css": "corner-start-start:squircle;"
       },
       {
-        "class": "corner-start-start:[10px_bevel]",
+        "class": "corner-ss:[10px_bevel]",
         "css": "corner-start-start:10px bevel;"
       },
       {
-        "class": "corner-start-start:[10px_20px_scoop_notch]",
+        "class": "corner-ss:[10px_20px_scoop_notch]",
         "css": "corner-start-start:10px 20px scoop notch;"
       },
       {
-        "class": "corner-start-start:[12px_superellipse(2)]",
+        "class": "corner-ss:[12px_superellipse(2)]",
         "css": "corner-start-start:12px superellipse(2);"
       },
       {
-        "class": "corner-start-start:$corner",
+        "class": "corner-ss:$corner",
         "css": "corner-start-start:var(--corner);"
       },
       {
-        "class": "corner-start-start:inherit",
+        "class": "corner-ss:inherit",
         "css": "corner-start-start:inherit;"
       },
       {
-        "class": "corner-start-start:initial",
+        "class": "corner-ss:initial",
         "css": "corner-start-start:initial;"
       },
       {
-        "class": "corner-start-start:revert",
+        "class": "corner-ss:revert",
         "css": "corner-start-start:revert;"
       },
       {
-        "class": "corner-start-start:revert-layer",
+        "class": "corner-ss:revert-layer",
         "css": "corner-start-start:revert-layer;"
       },
       {
-        "class": "corner-start-start:unset",
+        "class": "corner-ss:unset",
         "css": "corner-start-start:unset;"
       },
       {
-        "class": "corner-start-end:none",
+        "class": "corner-se:none",
         "css": "corner-start-end:0px;"
       },
       {
-        "class": "corner-start-end:full",
+        "class": "corner-se:full",
         "css": "corner-start-end:calc(infinity * 1px);"
       },
       {
-        "class": "corner-start-end:1x",
+        "class": "corner-se:1x",
         "css": "corner-start-end:var(--radius-1x);"
       },
       {
-        "class": "corner-start-end:2x",
+        "class": "corner-se:2x",
         "css": "corner-start-end:var(--radius-2x);"
       },
       {
-        "class": "corner-start-end:3x",
+        "class": "corner-se:3x",
         "css": "corner-start-end:var(--radius-3x);"
       },
       {
-        "class": "corner-start-end:4x",
+        "class": "corner-se:4x",
         "css": "corner-start-end:var(--radius-4x);"
       },
       {
-        "class": "corner-start-end:5x",
+        "class": "corner-se:5x",
         "css": "corner-start-end:var(--radius-5x);"
       },
       {
-        "class": "corner-start-end:6x",
+        "class": "corner-se:6x",
         "css": "corner-start-end:var(--radius-6x);"
       },
       {
-        "class": "corner-start-end:round",
+        "class": "corner-se:round",
         "css": "corner-start-end:round;"
       },
       {
-        "class": "corner-start-end:scoop",
+        "class": "corner-se:scoop",
         "css": "corner-start-end:scoop;"
       },
       {
-        "class": "corner-start-end:bevel",
+        "class": "corner-se:bevel",
         "css": "corner-start-end:bevel;"
       },
       {
-        "class": "corner-start-end:notch",
+        "class": "corner-se:notch",
         "css": "corner-start-end:notch;"
       },
       {
-        "class": "corner-start-end:square",
+        "class": "corner-se:square",
         "css": "corner-start-end:square;"
       },
       {
-        "class": "corner-start-end:squircle",
+        "class": "corner-se:squircle",
         "css": "corner-start-end:squircle;"
       },
       {
-        "class": "corner-start-end:[10px_bevel]",
+        "class": "corner-se:[10px_bevel]",
         "css": "corner-start-end:10px bevel;"
       },
       {
-        "class": "corner-start-end:[10px_20px_scoop_notch]",
+        "class": "corner-se:[10px_20px_scoop_notch]",
         "css": "corner-start-end:10px 20px scoop notch;"
       },
       {
-        "class": "corner-start-end:[12px_superellipse(2)]",
+        "class": "corner-se:[12px_superellipse(2)]",
         "css": "corner-start-end:12px superellipse(2);"
       },
       {
-        "class": "corner-start-end:$corner",
+        "class": "corner-se:$corner",
         "css": "corner-start-end:var(--corner);"
       },
       {
-        "class": "corner-start-end:inherit",
+        "class": "corner-se:inherit",
         "css": "corner-start-end:inherit;"
       },
       {
-        "class": "corner-start-end:initial",
+        "class": "corner-se:initial",
         "css": "corner-start-end:initial;"
       },
       {
-        "class": "corner-start-end:revert",
+        "class": "corner-se:revert",
         "css": "corner-start-end:revert;"
       },
       {
-        "class": "corner-start-end:revert-layer",
+        "class": "corner-se:revert-layer",
         "css": "corner-start-end:revert-layer;"
       },
       {
-        "class": "corner-start-end:unset",
+        "class": "corner-se:unset",
         "css": "corner-start-end:unset;"
       },
       {
-        "class": "corner-end-start:none",
+        "class": "corner-es:none",
         "css": "corner-end-start:0px;"
       },
       {
-        "class": "corner-end-start:full",
+        "class": "corner-es:full",
         "css": "corner-end-start:calc(infinity * 1px);"
       },
       {
-        "class": "corner-end-start:1x",
+        "class": "corner-es:1x",
         "css": "corner-end-start:var(--radius-1x);"
       },
       {
-        "class": "corner-end-start:2x",
+        "class": "corner-es:2x",
         "css": "corner-end-start:var(--radius-2x);"
       },
       {
-        "class": "corner-end-start:3x",
+        "class": "corner-es:3x",
         "css": "corner-end-start:var(--radius-3x);"
       },
       {
-        "class": "corner-end-start:4x",
+        "class": "corner-es:4x",
         "css": "corner-end-start:var(--radius-4x);"
       },
       {
-        "class": "corner-end-start:5x",
+        "class": "corner-es:5x",
         "css": "corner-end-start:var(--radius-5x);"
       },
       {
-        "class": "corner-end-start:6x",
+        "class": "corner-es:6x",
         "css": "corner-end-start:var(--radius-6x);"
       },
       {
-        "class": "corner-end-start:round",
+        "class": "corner-es:round",
         "css": "corner-end-start:round;"
       },
       {
-        "class": "corner-end-start:scoop",
+        "class": "corner-es:scoop",
         "css": "corner-end-start:scoop;"
       },
       {
-        "class": "corner-end-start:bevel",
+        "class": "corner-es:bevel",
         "css": "corner-end-start:bevel;"
       },
       {
-        "class": "corner-end-start:notch",
+        "class": "corner-es:notch",
         "css": "corner-end-start:notch;"
       },
       {
-        "class": "corner-end-start:square",
+        "class": "corner-es:square",
         "css": "corner-end-start:square;"
       },
       {
-        "class": "corner-end-start:squircle",
+        "class": "corner-es:squircle",
         "css": "corner-end-start:squircle;"
       },
       {
-        "class": "corner-end-start:[10px_bevel]",
+        "class": "corner-es:[10px_bevel]",
         "css": "corner-end-start:10px bevel;"
       },
       {
-        "class": "corner-end-start:[10px_20px_scoop_notch]",
+        "class": "corner-es:[10px_20px_scoop_notch]",
         "css": "corner-end-start:10px 20px scoop notch;"
       },
       {
-        "class": "corner-end-start:[12px_superellipse(2)]",
+        "class": "corner-es:[12px_superellipse(2)]",
         "css": "corner-end-start:12px superellipse(2);"
       },
       {
-        "class": "corner-end-start:$corner",
+        "class": "corner-es:$corner",
         "css": "corner-end-start:var(--corner);"
       },
       {
-        "class": "corner-end-start:inherit",
+        "class": "corner-es:inherit",
         "css": "corner-end-start:inherit;"
       },
       {
-        "class": "corner-end-start:initial",
+        "class": "corner-es:initial",
         "css": "corner-end-start:initial;"
       },
       {
-        "class": "corner-end-start:revert",
+        "class": "corner-es:revert",
         "css": "corner-end-start:revert;"
       },
       {
-        "class": "corner-end-start:revert-layer",
+        "class": "corner-es:revert-layer",
         "css": "corner-end-start:revert-layer;"
       },
       {
-        "class": "corner-end-start:unset",
+        "class": "corner-es:unset",
         "css": "corner-end-start:unset;"
       },
       {
-        "class": "corner-end-end:none",
+        "class": "corner-ee:none",
         "css": "corner-end-end:0px;"
       },
       {
-        "class": "corner-end-end:full",
+        "class": "corner-ee:full",
         "css": "corner-end-end:calc(infinity * 1px);"
       },
       {
-        "class": "corner-end-end:1x",
+        "class": "corner-ee:1x",
         "css": "corner-end-end:var(--radius-1x);"
       },
       {
-        "class": "corner-end-end:2x",
+        "class": "corner-ee:2x",
         "css": "corner-end-end:var(--radius-2x);"
       },
       {
-        "class": "corner-end-end:3x",
+        "class": "corner-ee:3x",
         "css": "corner-end-end:var(--radius-3x);"
       },
       {
-        "class": "corner-end-end:4x",
+        "class": "corner-ee:4x",
         "css": "corner-end-end:var(--radius-4x);"
       },
       {
-        "class": "corner-end-end:5x",
+        "class": "corner-ee:5x",
         "css": "corner-end-end:var(--radius-5x);"
       },
       {
-        "class": "corner-end-end:6x",
+        "class": "corner-ee:6x",
         "css": "corner-end-end:var(--radius-6x);"
       },
       {
-        "class": "corner-end-end:round",
+        "class": "corner-ee:round",
         "css": "corner-end-end:round;"
       },
       {
-        "class": "corner-end-end:scoop",
+        "class": "corner-ee:scoop",
         "css": "corner-end-end:scoop;"
       },
       {
-        "class": "corner-end-end:bevel",
+        "class": "corner-ee:bevel",
         "css": "corner-end-end:bevel;"
       },
       {
-        "class": "corner-end-end:notch",
+        "class": "corner-ee:notch",
         "css": "corner-end-end:notch;"
       },
       {
-        "class": "corner-end-end:square",
+        "class": "corner-ee:square",
         "css": "corner-end-end:square;"
       },
       {
-        "class": "corner-end-end:squircle",
+        "class": "corner-ee:squircle",
         "css": "corner-end-end:squircle;"
       },
       {
-        "class": "corner-end-end:[10px_bevel]",
+        "class": "corner-ee:[10px_bevel]",
         "css": "corner-end-end:10px bevel;"
       },
       {
-        "class": "corner-end-end:[10px_20px_scoop_notch]",
+        "class": "corner-ee:[10px_20px_scoop_notch]",
         "css": "corner-end-end:10px 20px scoop notch;"
       },
       {
-        "class": "corner-end-end:[12px_superellipse(2)]",
+        "class": "corner-ee:[12px_superellipse(2)]",
         "css": "corner-end-end:12px superellipse(2);"
       },
       {
-        "class": "corner-end-end:$corner",
+        "class": "corner-ee:$corner",
         "css": "corner-end-end:var(--corner);"
       },
       {
-        "class": "corner-end-end:inherit",
+        "class": "corner-ee:inherit",
         "css": "corner-end-end:inherit;"
       },
       {
-        "class": "corner-end-end:initial",
+        "class": "corner-ee:initial",
         "css": "corner-end-end:initial;"
       },
       {
-        "class": "corner-end-end:revert",
+        "class": "corner-ee:revert",
         "css": "corner-end-end:revert;"
       },
       {
-        "class": "corner-end-end:revert-layer",
+        "class": "corner-ee:revert-layer",
         "css": "corner-end-end:revert-layer;"
       },
       {
-        "class": "corner-end-end:unset",
+        "class": "corner-ee:unset",
         "css": "corner-end-end:unset;"
       }
     ],
@@ -61112,227 +61112,227 @@
         "css": "corner-bottom-left-shape:unset;"
       },
       {
-        "class": "corner-start-start-shape:round",
+        "class": "corner-ss-shape:round",
         "css": "corner-start-start-shape:round;"
       },
       {
-        "class": "corner-start-start-shape:scoop",
+        "class": "corner-ss-shape:scoop",
         "css": "corner-start-start-shape:scoop;"
       },
       {
-        "class": "corner-start-start-shape:bevel",
+        "class": "corner-ss-shape:bevel",
         "css": "corner-start-start-shape:bevel;"
       },
       {
-        "class": "corner-start-start-shape:notch",
+        "class": "corner-ss-shape:notch",
         "css": "corner-start-start-shape:notch;"
       },
       {
-        "class": "corner-start-start-shape:square",
+        "class": "corner-ss-shape:square",
         "css": "corner-start-start-shape:square;"
       },
       {
-        "class": "corner-start-start-shape:squircle",
+        "class": "corner-ss-shape:squircle",
         "css": "corner-start-start-shape:squircle;"
       },
       {
-        "class": "corner-start-start-shape:[round_scoop]",
+        "class": "corner-ss-shape:[round_scoop]",
         "css": "corner-start-start-shape:round scoop;"
       },
       {
-        "class": "corner-start-start-shape:[superellipse(2)]",
+        "class": "corner-ss-shape:[superellipse(2)]",
         "css": "corner-start-start-shape:superellipse(2);"
       },
       {
-        "class": "corner-start-start-shape:$cornerShape",
+        "class": "corner-ss-shape:$cornerShape",
         "css": "corner-start-start-shape:var(--cornerShape);"
       },
       {
-        "class": "corner-start-start-shape:inherit",
+        "class": "corner-ss-shape:inherit",
         "css": "corner-start-start-shape:inherit;"
       },
       {
-        "class": "corner-start-start-shape:initial",
+        "class": "corner-ss-shape:initial",
         "css": "corner-start-start-shape:initial;"
       },
       {
-        "class": "corner-start-start-shape:revert",
+        "class": "corner-ss-shape:revert",
         "css": "corner-start-start-shape:revert;"
       },
       {
-        "class": "corner-start-start-shape:revert-layer",
+        "class": "corner-ss-shape:revert-layer",
         "css": "corner-start-start-shape:revert-layer;"
       },
       {
-        "class": "corner-start-start-shape:unset",
+        "class": "corner-ss-shape:unset",
         "css": "corner-start-start-shape:unset;"
       },
       {
-        "class": "corner-start-end-shape:round",
+        "class": "corner-se-shape:round",
         "css": "corner-start-end-shape:round;"
       },
       {
-        "class": "corner-start-end-shape:scoop",
+        "class": "corner-se-shape:scoop",
         "css": "corner-start-end-shape:scoop;"
       },
       {
-        "class": "corner-start-end-shape:bevel",
+        "class": "corner-se-shape:bevel",
         "css": "corner-start-end-shape:bevel;"
       },
       {
-        "class": "corner-start-end-shape:notch",
+        "class": "corner-se-shape:notch",
         "css": "corner-start-end-shape:notch;"
       },
       {
-        "class": "corner-start-end-shape:square",
+        "class": "corner-se-shape:square",
         "css": "corner-start-end-shape:square;"
       },
       {
-        "class": "corner-start-end-shape:squircle",
+        "class": "corner-se-shape:squircle",
         "css": "corner-start-end-shape:squircle;"
       },
       {
-        "class": "corner-start-end-shape:[round_scoop]",
+        "class": "corner-se-shape:[round_scoop]",
         "css": "corner-start-end-shape:round scoop;"
       },
       {
-        "class": "corner-start-end-shape:[superellipse(2)]",
+        "class": "corner-se-shape:[superellipse(2)]",
         "css": "corner-start-end-shape:superellipse(2);"
       },
       {
-        "class": "corner-start-end-shape:$cornerShape",
+        "class": "corner-se-shape:$cornerShape",
         "css": "corner-start-end-shape:var(--cornerShape);"
       },
       {
-        "class": "corner-start-end-shape:inherit",
+        "class": "corner-se-shape:inherit",
         "css": "corner-start-end-shape:inherit;"
       },
       {
-        "class": "corner-start-end-shape:initial",
+        "class": "corner-se-shape:initial",
         "css": "corner-start-end-shape:initial;"
       },
       {
-        "class": "corner-start-end-shape:revert",
+        "class": "corner-se-shape:revert",
         "css": "corner-start-end-shape:revert;"
       },
       {
-        "class": "corner-start-end-shape:revert-layer",
+        "class": "corner-se-shape:revert-layer",
         "css": "corner-start-end-shape:revert-layer;"
       },
       {
-        "class": "corner-start-end-shape:unset",
+        "class": "corner-se-shape:unset",
         "css": "corner-start-end-shape:unset;"
       },
       {
-        "class": "corner-end-start-shape:round",
+        "class": "corner-es-shape:round",
         "css": "corner-end-start-shape:round;"
       },
       {
-        "class": "corner-end-start-shape:scoop",
+        "class": "corner-es-shape:scoop",
         "css": "corner-end-start-shape:scoop;"
       },
       {
-        "class": "corner-end-start-shape:bevel",
+        "class": "corner-es-shape:bevel",
         "css": "corner-end-start-shape:bevel;"
       },
       {
-        "class": "corner-end-start-shape:notch",
+        "class": "corner-es-shape:notch",
         "css": "corner-end-start-shape:notch;"
       },
       {
-        "class": "corner-end-start-shape:square",
+        "class": "corner-es-shape:square",
         "css": "corner-end-start-shape:square;"
       },
       {
-        "class": "corner-end-start-shape:squircle",
+        "class": "corner-es-shape:squircle",
         "css": "corner-end-start-shape:squircle;"
       },
       {
-        "class": "corner-end-start-shape:[round_scoop]",
+        "class": "corner-es-shape:[round_scoop]",
         "css": "corner-end-start-shape:round scoop;"
       },
       {
-        "class": "corner-end-start-shape:[superellipse(2)]",
+        "class": "corner-es-shape:[superellipse(2)]",
         "css": "corner-end-start-shape:superellipse(2);"
       },
       {
-        "class": "corner-end-start-shape:$cornerShape",
+        "class": "corner-es-shape:$cornerShape",
         "css": "corner-end-start-shape:var(--cornerShape);"
       },
       {
-        "class": "corner-end-start-shape:inherit",
+        "class": "corner-es-shape:inherit",
         "css": "corner-end-start-shape:inherit;"
       },
       {
-        "class": "corner-end-start-shape:initial",
+        "class": "corner-es-shape:initial",
         "css": "corner-end-start-shape:initial;"
       },
       {
-        "class": "corner-end-start-shape:revert",
+        "class": "corner-es-shape:revert",
         "css": "corner-end-start-shape:revert;"
       },
       {
-        "class": "corner-end-start-shape:revert-layer",
+        "class": "corner-es-shape:revert-layer",
         "css": "corner-end-start-shape:revert-layer;"
       },
       {
-        "class": "corner-end-start-shape:unset",
+        "class": "corner-es-shape:unset",
         "css": "corner-end-start-shape:unset;"
       },
       {
-        "class": "corner-end-end-shape:round",
+        "class": "corner-ee-shape:round",
         "css": "corner-end-end-shape:round;"
       },
       {
-        "class": "corner-end-end-shape:scoop",
+        "class": "corner-ee-shape:scoop",
         "css": "corner-end-end-shape:scoop;"
       },
       {
-        "class": "corner-end-end-shape:bevel",
+        "class": "corner-ee-shape:bevel",
         "css": "corner-end-end-shape:bevel;"
       },
       {
-        "class": "corner-end-end-shape:notch",
+        "class": "corner-ee-shape:notch",
         "css": "corner-end-end-shape:notch;"
       },
       {
-        "class": "corner-end-end-shape:square",
+        "class": "corner-ee-shape:square",
         "css": "corner-end-end-shape:square;"
       },
       {
-        "class": "corner-end-end-shape:squircle",
+        "class": "corner-ee-shape:squircle",
         "css": "corner-end-end-shape:squircle;"
       },
       {
-        "class": "corner-end-end-shape:[round_scoop]",
+        "class": "corner-ee-shape:[round_scoop]",
         "css": "corner-end-end-shape:round scoop;"
       },
       {
-        "class": "corner-end-end-shape:[superellipse(2)]",
+        "class": "corner-ee-shape:[superellipse(2)]",
         "css": "corner-end-end-shape:superellipse(2);"
       },
       {
-        "class": "corner-end-end-shape:$cornerShape",
+        "class": "corner-ee-shape:$cornerShape",
         "css": "corner-end-end-shape:var(--cornerShape);"
       },
       {
-        "class": "corner-end-end-shape:inherit",
+        "class": "corner-ee-shape:inherit",
         "css": "corner-end-end-shape:inherit;"
       },
       {
-        "class": "corner-end-end-shape:initial",
+        "class": "corner-ee-shape:initial",
         "css": "corner-end-end-shape:initial;"
       },
       {
-        "class": "corner-end-end-shape:revert",
+        "class": "corner-ee-shape:revert",
         "css": "corner-end-end-shape:revert;"
       },
       {
-        "class": "corner-end-end-shape:revert-layer",
+        "class": "corner-ee-shape:revert-layer",
         "css": "corner-end-end-shape:revert-layer;"
       },
       {
-        "class": "corner-end-end-shape:unset",
+        "class": "corner-ee-shape:unset",
         "css": "corner-end-end-shape:unset;"
       }
     ]

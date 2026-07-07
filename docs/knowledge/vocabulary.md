@@ -3862,9 +3862,9 @@ Group order:
 | `corner:none` | `corner:0px;` |
 | `corner:full` | `corner:calc(infinity * 1px);` |
 | `corner:1x` | `corner:var(--radius-1x);` |
-| `corner:2x` | `corner:var(--radius-2x);` |
-| `corner:3x` | `corner:var(--radius-3x);` |
-| `corner:4x` | `corner:var(--radius-4x);` |
+| `corner-top:[10px_20px_scoop_notch]` | `corner-top:10px 20px scoop notch;` |
+| `corner-se:[12px_superellipse(2)]` | `corner-start-end:12px superellipse(2);` |
+| `corner-ee:inherit` | `corner-end-end:inherit;` |
 | … | Storybook 展示剩余 385 条生成示例 |
 
 ### corner-shape
@@ -3875,8 +3875,8 @@ Group order:
 | `corner-shape:scoop` | `corner-shape:scoop;` |
 | `corner-shape:bevel` | `corner-shape:bevel;` |
 | `corner-shape:notch` | `corner-shape:notch;` |
-| `corner-shape:square` | `corner-shape:square;` |
-| `corner-shape:squircle` | `corner-shape:squircle;` |
+| `corner-ss-shape:$cornerShape` | `corner-start-start-shape:var(--cornerShape);` |
+| `corner-ee-shape:inherit` | `corner-end-end-shape:inherit;` |
 | … | Storybook 展示剩余 232 条生成示例 |
 
 

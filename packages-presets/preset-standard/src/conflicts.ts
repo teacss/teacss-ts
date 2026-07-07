@@ -110,10 +110,10 @@ const cornerNameKeys: Record<string, string> = {
   "top-right": "tr",
   "bottom-right": "br",
   "bottom-left": "bl",
-  "start-start": "bs-is",
-  "start-end": "bs-ie",
-  "end-start": "be-is",
-  "end-end": "be-ie",
+  ss: "ss",
+  se: "se",
+  es: "es",
+  ee: "ee",
 };
 
 function cornerShapeOverlaps(): Overlaps {

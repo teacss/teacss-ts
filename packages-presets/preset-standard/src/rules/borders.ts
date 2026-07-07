@@ -41,7 +41,17 @@ const BORDER_STATIC_DIRS = ["", ...BORDER_DIRS] as const satisfies readonly Dire
 const dirPattern = `(?:${BORDER_DIRS.join("|")})?`;
 const reqDirPattern = `(?:${BORDER_DIRS.join("|")})`; // required direction (no all-sides empty match)
 const cornerSidePattern = "(?:top|right|bottom|left|block-start|block-end|inline-start|inline-end)";
-const cornerNamePattern = "(?:top-left|top-right|bottom-right|bottom-left|start-start|start-end|end-start|end-end)";
+const cornerNamePattern = "(?:top-left|top-right|bottom-right|bottom-left|ss|se|es|ee)";
+const cornerNamePropertyMap = {
+  "top-left": "top-left",
+  "top-right": "top-right",
+  "bottom-right": "bottom-right",
+  "bottom-left": "bottom-left",
+  ss: "start-start",
+  se: "start-end",
+  es: "end-start",
+  ee: "end-end",
+} as const;
 const radiusSideCornerPropertyMap = {
   t: ["border-top-left-radius", "border-top-right-radius"],
   r: ["border-top-right-radius", "border-bottom-right-radius"],
@@ -287,9 +297,10 @@ export const borders: Rule<Theme>[] = [
     new RegExp(`^corner-(${cornerNamePattern})-shape:(.+)$`),
     (([, corner, s]: string[]) => {
       const v = cornerShapeValue(s);
-      return v == null ? undefined : { [`corner-${corner}-shape`]: v };
+      const propertyCorner = cornerNamePropertyMap[corner as keyof typeof cornerNamePropertyMap];
+      return v == null || propertyCorner == null ? undefined : { [`corner-${propertyCorner}-shape`]: v };
     }) as never,
-    { autocomplete: "corner-(top-left|top-right|bottom-left|bottom-right|start-start|start-end|end-start|end-end)-shape:$cornerShape" },
+    { autocomplete: "corner-(top-left|top-right|bottom-left|bottom-right|ss|se|es|ee)-shape:$cornerShape" },
   ],
   [
     /^corner:(.+)$/,
@@ -311,9 +322,10 @@ export const borders: Rule<Theme>[] = [
     new RegExp(`^corner-(${cornerNamePattern}):(.+)$`),
     (([, corner, s]: string[], { theme }: RuleContext<Theme>) => {
       const v = cornerValue(s, theme);
-      return v == null ? undefined : { [`corner-${corner}`]: v };
+      const propertyCorner = cornerNamePropertyMap[corner as keyof typeof cornerNamePropertyMap];
+      return v == null || propertyCorner == null ? undefined : { [`corner-${propertyCorner}`]: v };
     }) as never,
-    { autocomplete: "corner-(top-left|top-right|bottom-left|bottom-right|start-start|start-end|end-start|end-end):[]" },
+    { autocomplete: "corner-(top-left|top-right|bottom-left|bottom-right|ss|se|es|ee):[]" },
   ],
 
   // ── radius — no bare `radius`, no legacy `rounded-*` aliases ───────────────

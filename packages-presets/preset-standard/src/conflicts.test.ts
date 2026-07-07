@@ -556,7 +556,8 @@ describe("standard conflict table", () => {
     expect(conflicts.overlaps["rounded-t"]).toBeUndefined();
     expect(conflicts.overlaps["border-top-radius"]).toBeUndefined();
     expect(conflicts.overlaps["corner-top-left-shape"]).toEqual(["corner-top-left-shape"]);
-    expect(conflicts.overlaps["corner-start-start-shape"]).toEqual(["corner-start-start-shape"]);
+    expect(conflicts.overlaps["corner-ss-shape"]).toEqual(["corner-start-start-shape"]);
+    expect(conflicts.overlaps["corner-start-start-shape"]).toBeUndefined();
     expect(conflicts.overlaps["corner-top-shape"]).toEqual(["corner-top-left-shape", "corner-top-right-shape"]);
     expect(conflicts.overlaps["corner-right-shape"]).toEqual(["corner-top-right-shape", "corner-bottom-right-shape"]);
     expect(conflicts.overlaps["corner-bottom-shape"]).toEqual(["corner-bottom-right-shape", "corner-bottom-left-shape"]);
@@ -565,7 +566,8 @@ describe("standard conflict table", () => {
     expect(conflicts.overlaps["corner-inline-end-shape"]).toEqual(["corner-start-end-shape", "corner-end-end-shape"]);
     expect(conflicts.overlaps["corner-shape"]).toEqual(["corner-top-left-shape", "corner-top-right-shape", "corner-bottom-right-shape", "corner-bottom-left-shape"]);
     expect(conflicts.overlaps["corner-top-left"]).toEqual(["border-top-left-radius", "corner-top-left-shape"]);
-    expect(conflicts.overlaps["corner-start-start"]).toEqual(["border-start-start-radius", "corner-start-start-shape"]);
+    expect(conflicts.overlaps["corner-ss"]).toEqual(["border-start-start-radius", "corner-start-start-shape"]);
+    expect(conflicts.overlaps["corner-start-start"]).toBeUndefined();
     expect(conflicts.overlaps["corner-top"]).toEqual(["border-top-left-radius", "border-top-right-radius", "corner-top-left-shape", "corner-top-right-shape"]);
     expect(conflicts.overlaps["corner-block-start"]).toEqual(["border-start-start-radius", "border-start-end-radius", "corner-start-start-shape", "corner-start-end-shape"]);
     expect(conflicts.overlaps.corner).toEqual(["border-top-left-radius", "border-top-right-radius", "border-bottom-right-radius", "border-bottom-left-radius", "corner-top-left-shape", "corner-top-right-shape", "corner-bottom-right-shape", "corner-bottom-left-shape"]);

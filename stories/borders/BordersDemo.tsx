@@ -857,8 +857,8 @@ export function CornerDemo() {
         </div>
       </DemoSection>
 
-      <DemoSection label="corner-start-end:[18px_superellipse(2)]" note="Logical corner shorthands follow writing mode instead of physical top/left names.">
-        <div className="corner-start-end:[18px_superellipse(2)] border-width:4 border-color:teal-500" style={sample}>
+      <DemoSection label="corner-se:[18px_superellipse(2)]" note="Logical corner shorthands use the ss/se/es/ee corner code pair and follow writing mode instead of physical top/left names.">
+        <div className="corner-se:[18px_superellipse(2)] border-width:4 border-color:teal-500" style={sample}>
           logical corner
         </div>
       </DemoSection>

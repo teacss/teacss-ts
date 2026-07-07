@@ -99,10 +99,10 @@ export const cornerMap: Record<string, string[]> = {
   be: ["-end-start", "-end-end"],
   is: ["-end-start", "-start-start"],
   ie: ["-start-end", "-end-end"],
-  "bs-is": ["-start-start"],
-  "bs-ie": ["-start-end"],
-  "be-is": ["-end-start"],
-  "be-ie": ["-end-end"],
+  ss: ["-start-start"],
+  se: ["-start-end"],
+  es: ["-end-start"],
+  ee: ["-end-end"],
 };
 
 export const radiusConflictKeys = ["", "t", "r", "b", "l", "tl", "tr", "br", "bl", "s", "e", "u", "d", "ss", "se", "es", "ee"] as const;
@@ -126,10 +126,6 @@ const radiusConflictMap: Record<string, string[]> = {
   be: ["end-start", "end-end"],
   is: ["start-start", "end-start"],
   ie: ["start-end", "end-end"],
-  "bs-is": ["start-start"],
-  "bs-ie": ["start-end"],
-  "be-is": ["end-start"],
-  "be-ie": ["end-end"],
   ss: ["start-start"],
   se: ["start-end"],
   es: ["end-start"],

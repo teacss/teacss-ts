@@ -263,8 +263,12 @@ describe("CSS Borders 4 corner shape, corner, and border-shape", () => {
   assertRule("corner-inline-end-shape:[squircle_square]", ".corner-inline-end-shape\\:\\[squircle_square\\]{corner-inline-end-shape:squircle square;}");
   assertRule("corner-top-left-shape:superellipse(2)", ".corner-top-left-shape\\:superellipse\\(2\\){corner-top-left-shape:superellipse(2);}");
   assertRule("corner-bottom-right-shape:[superellipse(-1)]", ".corner-bottom-right-shape\\:\\[superellipse\\(-1\\)\\]{corner-bottom-right-shape:superellipse(-1);}");
-  assertRule("corner-start-start-shape:$cornerShape", ".corner-start-start-shape\\:\\$cornerShape{corner-start-start-shape:var(--cornerShape);}");
-  assertRule("corner-end-end-shape:inherit", ".corner-end-end-shape\\:inherit{corner-end-end-shape:inherit;}");
+  assertRule("corner-ss-shape:$cornerShape", ".corner-ss-shape\\:\\$cornerShape{corner-start-start-shape:var(--cornerShape);}");
+  assertRule("corner-se-shape:scoop", ".corner-se-shape\\:scoop{corner-start-end-shape:scoop;}");
+  assertRule("corner-es-shape:bevel", ".corner-es-shape\\:bevel{corner-end-start-shape:bevel;}");
+  assertRule("corner-ee-shape:inherit", ".corner-ee-shape\\:inherit{corner-end-end-shape:inherit;}");
+  assertRule("corner-start-start-shape:$cornerShape", "");
+  assertRule("corner-end-end-shape:inherit", "");
   assertRule("corner-top-left-shape:none", "");
 
   assertRule("corner:2x", ".corner\\:2x{corner:var(--radius-2x);}");
@@ -273,7 +277,11 @@ describe("CSS Borders 4 corner shape, corner, and border-shape", () => {
   assertRule("corner:inherit", ".corner\\:inherit{corner:inherit;}");
   assertRule("corner-top:[10px_20px_scoop_notch]", ".corner-top\\:\\[10px_20px_scoop_notch\\]{corner-top:10px 20px scoop notch;}");
   assertRule("corner-inline-start:2x", ".corner-inline-start\\:2x{corner-inline-start:var(--radius-2x);}");
-  assertRule("corner-start-end:[12px_superellipse(2)]", ".corner-start-end\\:\\[12px_superellipse\\(2\\)\\]{corner-start-end:12px superellipse(2);}");
+  assertRule("corner-ss:2x", ".corner-ss\\:2x{corner-start-start:var(--radius-2x);}");
+  assertRule("corner-se:[12px_superellipse(2)]", ".corner-se\\:\\[12px_superellipse\\(2\\)\\]{corner-start-end:12px superellipse(2);}");
+  assertRule("corner-es:bevel", ".corner-es\\:bevel{corner-end-start:bevel;}");
+  assertRule("corner-ee:inherit", ".corner-ee\\:inherit{corner-end-end:inherit;}");
+  assertRule("corner-start-end:[12px_superellipse(2)]", "");
   assertRule("corner-bottom-left:$corner", ".corner-bottom-left\\:\\$corner{corner-bottom-left:var(--corner);}");
   assertRule("corner-top-left:none", ".corner-top-left\\:none{corner-top-left:0px;}");
 
@@ -292,6 +300,8 @@ describe("CSS Borders 4 corner shape, corner, and border-shape", () => {
   assertMerge(["corner-top-left-shape:bevel", "corner-top-left:2x"], "corner-top-left:2x");
   assertMerge(["corner-top-left:bevel", "radius-tl:2x"], "corner-top-left:bevel radius-tl:2x");
   assertMerge(["radius-tl:2x", "corner-top-left:bevel"], "corner-top-left:bevel");
+  assertMerge(["corner-ss:bevel", "radius-ss:2x"], "corner-ss:bevel radius-ss:2x");
+  assertMerge(["radius-ss:2x", "corner-ss:bevel"], "corner-ss:bevel");
   assertMerge(["corner-top-left:2x", "corner-shape:bevel"], "corner-top-left:2x corner-shape:bevel");
   assertMerge(["corner-shape:bevel", "corner-top-left:2x"], "corner-shape:bevel corner-top-left:2x");
   assertMerge(["border-shape:none", "border-shape:[circle(50%)]"], "border-shape:[circle(50%)]");
