@@ -41,13 +41,17 @@ describe("WidthDemo", () => {
 });
 
 describe("HeightDemo", () => {
-  it("organizes examples by concrete height property", () => {
+  it("organizes examples by height use case with clear token samples", () => {
     const html = renderToStaticMarkup(<HeightDemo />);
 
-    expect(countOccurrences(html, 'data-sizing-example-row=""')).toEqual(3);
-    expect(html.includes(">height</h4>")).toEqual(true);
-    expect(html.includes(">min-height</h4>")).toEqual(true);
-    expect(html.includes(">max-height</h4>")).toEqual(true);
+    expect(countOccurrences(html, 'data-sizing-example-row=""')).toEqual(4);
+    expect(html.includes(">Preferred height</h4>")).toEqual(true);
+    expect(html.includes(">Minimum height</h4>")).toEqual(true);
+    expect(html.includes(">Maximum height</h4>")).toEqual(true);
+    expect(html.includes(">Supported value forms</h4>")).toEqual(true);
+    expect(html.includes('data-sizing-example-sample-layout="cards"')).toEqual(true);
+    expect(html.includes("h:[72px]")).toEqual(true);
+    expect(html.includes("h:$value")).toEqual(true);
   });
 
   it("groups token references by concrete height property", () => {
@@ -60,13 +64,17 @@ describe("HeightDemo", () => {
 });
 
 describe("InlineSizeDemo", () => {
-  it("organizes examples by concrete inline-size property", () => {
+  it("organizes examples by inline-size use case with clear token samples", () => {
     const html = renderToStaticMarkup(<InlineSizeDemo />);
 
-    expect(countOccurrences(html, 'data-sizing-example-row=""')).toEqual(3);
-    expect(html.includes(">inline-size</h4>")).toEqual(true);
-    expect(html.includes(">min-inline-size</h4>")).toEqual(true);
-    expect(html.includes(">max-inline-size</h4>")).toEqual(true);
+    expect(countOccurrences(html, 'data-sizing-example-row=""')).toEqual(4);
+    expect(html.includes(">Preferred inline size</h4>")).toEqual(true);
+    expect(html.includes(">Minimum inline size</h4>")).toEqual(true);
+    expect(html.includes(">Maximum inline size</h4>")).toEqual(true);
+    expect(html.includes(">Supported value forms</h4>")).toEqual(true);
+    expect(html.includes('data-sizing-example-sample-layout="cards"')).toEqual(true);
+    expect(html.includes("x-size:[120px]")).toEqual(true);
+    expect(html.includes("x-size:$value")).toEqual(true);
   });
 
   it("groups token references by concrete inline-size property", () => {
@@ -91,13 +99,17 @@ describe("InlineSizeDemo", () => {
 });
 
 describe("BlockSizeDemo", () => {
-  it("organizes examples by concrete block-size property", () => {
+  it("organizes examples by block-size use case with clear token samples", () => {
     const html = renderToStaticMarkup(<BlockSizeDemo />);
 
-    expect(countOccurrences(html, 'data-sizing-example-row=""')).toEqual(3);
-    expect(html.includes(">block-size</h4>")).toEqual(true);
-    expect(html.includes(">min-block-size</h4>")).toEqual(true);
-    expect(html.includes(">max-block-size</h4>")).toEqual(true);
+    expect(countOccurrences(html, 'data-sizing-example-row=""')).toEqual(4);
+    expect(html.includes(">Preferred block size</h4>")).toEqual(true);
+    expect(html.includes(">Minimum block size</h4>")).toEqual(true);
+    expect(html.includes(">Maximum block size</h4>")).toEqual(true);
+    expect(html.includes(">Supported value forms</h4>")).toEqual(true);
+    expect(html.includes('data-sizing-example-sample-layout="cards"')).toEqual(true);
+    expect(html.includes("y-size:[72px]")).toEqual(true);
+    expect(html.includes("y-size:$value")).toEqual(true);
   });
 
   it("groups token references by concrete block-size property", () => {

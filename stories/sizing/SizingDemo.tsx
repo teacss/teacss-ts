@@ -1,19 +1,16 @@
 import { type CSSProperties, Fragment, type ReactNode } from "react";
 import { type CssWideKeyword, cssWideKeywordGuidance, cssWideKeywords } from "../_shared/cssWideKeywords";
 import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
-import { type RuleReferenceGroup, type RuleReferenceSubgroup, type RuleTokenGroup, type RuleTokenRow, ruleFrame, ruleMono, rulePreviewRow } from "../_shared/RuleTokenGallery";
+import { type RuleReferenceGroup, type RuleReferenceSubgroup, type RuleTokenGroup, type RuleTokenRow, ruleFrame, ruleMono } from "../_shared/RuleTokenGallery";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
 import { rowsByTokenValue, tokenGroupsByTokenValue, tokenValueFromClassName } from "../_shared/tokenReferenceRows";
 
-const track: CSSProperties = { ...ruleFrame, padding: 8, overflow: "hidden" };
-const previewGrid: CSSProperties = { display: "grid", gap: 8 };
-const previewColumns: CSSProperties = { ...rulePreviewRow, alignItems: "flex-start" };
 const previewLabel: CSSProperties = { fontFamily: ruleMono, fontSize: 12.5, color: "#0f766e", whiteSpace: "nowrap" };
 const sampleRow: CSSProperties = { display: "grid", gap: 10, alignItems: "center" };
 const sampleColumn: CSSProperties = { display: "grid", gap: 6, justifyItems: "center" };
 const horizontalRail: CSSProperties = { ...ruleFrame, minHeight: 38, padding: 6, display: "flex", alignItems: "center", overflow: "hidden", background: "color-mix(in oklab, currentColor 3%, transparent)" };
 const horizontalBar: CSSProperties = { display: "inline-grid", alignItems: "center", blockSize: 24, paddingInline: 4, background: "#0f766e", color: "#fff", fontFamily: ruleMono, fontSize: 10, lineHeight: 1, whiteSpace: "nowrap", boxSizing: "border-box", overflow: "hidden" };
-const verticalRail: CSSProperties = { ...ruleFrame, inlineSize: 74, blockSize: 136, padding: 6, display: "flex", alignItems: "flex-end", justifyContent: "center", background: "color-mix(in oklab, currentColor 3%, transparent)" };
+const verticalRail: CSSProperties = { ...ruleFrame, inlineSize: 74, blockSize: 136, padding: 6, display: "flex", alignItems: "flex-end", justifyContent: "center", overflow: "hidden", background: "color-mix(in oklab, currentColor 3%, transparent)" };
 const verticalBar: CSSProperties = { display: "block", inlineSize: 42, background: "#0f766e", boxSizing: "border-box", overflow: "hidden" };
 const clippedFill: CSSProperties = { backgroundImage: "repeating-linear-gradient(180deg, #0f766e 0 10px, #0d9488 10px 20px)" };
 const sizingReferencePreview: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 3 };
@@ -544,83 +541,121 @@ function WidthValueFormsPreview() {
 
 function HeightPreview() {
   return (
-    <div style={previewColumns}>
+    <>
       <VerticalSizeSample className="h:4x" />
       <VerticalSizeSample className="h:6x" />
       <VerticalSizeSample className="h:9x" />
-    </div>
+      <VerticalSizeSample className="h:1/2" />
+    </>
   );
 }
 
 function MinHeightPreview() {
   return (
-    <div style={{ ...track, ...previewColumns }}>
+    <>
       <VerticalSizeSample className="min-h:6x" baseStyle={{ height: 12 }} />
       <VerticalSizeSample className="min-h:9x" baseStyle={{ height: 12 }} />
-    </div>
+    </>
   );
 }
 
 function MaxHeightPreview() {
   return (
-    <div style={previewColumns}>
+    <>
       <VerticalSizeSample className="max-h:4x overflow:hidden" baseStyle={{ height: 112, ...clippedFill }} />
       <VerticalSizeSample className="max-h:8x overflow:hidden" baseStyle={{ height: 112, ...clippedFill }} />
-    </div>
+    </>
+  );
+}
+
+function HeightValueFormsPreview() {
+  return (
+    <>
+      <VerticalSizeSample className="h:screen" />
+      <VerticalSizeSample className="h:dvh" />
+      <VerticalSizeSample className="h:[72px]" />
+      <VerticalSizeSample className="h:$value" baseStyle={{ "--value": "5rem" } as CSSProperties} />
+    </>
   );
 }
 
 function InlineSizePreview() {
   return (
-    <div style={{ ...track, ...previewGrid }}>
+    <>
       <HorizontalSizeSample className="x-size:1c" />
+      <HorizontalSizeSample className="x-size:9x" />
+      <HorizontalSizeSample className="x-size:1/2" />
       <HorizontalSizeSample className="x-size:2c" />
-    </div>
+    </>
   );
 }
 
 function BlockSizePreview() {
   return (
-    <div style={{ ...track, ...previewColumns }}>
+    <>
       <VerticalSizeSample className="y-size:4x" />
+      <VerticalSizeSample className="y-size:6x" />
       <VerticalSizeSample className="y-size:8x" />
-    </div>
+      <VerticalSizeSample className="y-size:1/2" />
+    </>
   );
 }
 
 function MinInlineSizePreview() {
   return (
-    <div style={{ ...track, ...previewGrid }}>
+    <>
       <HorizontalSizeSample className="min-x-size:6x" baseStyle={{ inlineSize: 12 }} />
       <HorizontalSizeSample className="min-x-size:9x" baseStyle={{ inlineSize: 12 }} />
-    </div>
+    </>
   );
 }
 
 function MaxInlineSizePreview() {
   return (
-    <div style={{ ...track, ...previewGrid }}>
+    <>
       <HorizontalSizeSample className="max-x-size:1c" baseStyle={{ inlineSize: "100%" }} />
       <HorizontalSizeSample className="max-x-size:2c" baseStyle={{ inlineSize: "100%" }} />
-    </div>
+    </>
+  );
+}
+
+function InlineSizeValueFormsPreview() {
+  return (
+    <>
+      <HorizontalSizeSample className="x-size:auto" label="auto" />
+      <HorizontalSizeSample className="x-size:fit" label="fit-content" />
+      <HorizontalSizeSample className="x-size:[120px]" label="120px" />
+      <HorizontalSizeSample className="x-size:$value" baseStyle={{ "--value": "9rem" } as CSSProperties} label="var(--value)" />
+    </>
   );
 }
 
 function MinBlockSizePreview() {
   return (
-    <div style={{ ...track, ...previewColumns }}>
+    <>
       <VerticalSizeSample className="min-y-size:6x" baseStyle={{ blockSize: 12 }} />
       <VerticalSizeSample className="min-y-size:9x" baseStyle={{ blockSize: 12 }} />
-    </div>
+    </>
   );
 }
 
 function MaxBlockSizePreview() {
   return (
-    <div style={previewColumns}>
+    <>
       <VerticalSizeSample className="max-y-size:4x overflow:hidden" baseStyle={{ blockSize: 112, ...clippedFill }} />
       <VerticalSizeSample className="max-y-size:8x overflow:hidden" baseStyle={{ blockSize: 112, ...clippedFill }} />
-    </div>
+    </>
+  );
+}
+
+function BlockSizeValueFormsPreview() {
+  return (
+    <>
+      <VerticalSizeSample className="y-size:screen" />
+      <VerticalSizeSample className="y-size:dvh" />
+      <VerticalSizeSample className="y-size:[72px]" />
+      <VerticalSizeSample className="y-size:$value" baseStyle={{ "--value": "5rem" } as CSSProperties} />
+    </>
   );
 }
 
@@ -652,9 +687,10 @@ export function HeightDemo() {
       intro="Height groups the physical block-size controls for horizontal writing modes: direct height, lower bound, and upper bound."
       groups={heightGroups}
       exampleGroups={[
-        sizingExample("height", "h:* sets the CSS height property: the element's preferred physical block size before min-height and max-height constraints are applied.", <HeightPreview />),
-        sizingExample("min-height", "min-h:* sets the CSS min-height property for stable panels, empty states, and layouts that need a minimum physical block size.", <MinHeightPreview />),
-        sizingExample("max-height", "max-h:* sets the CSS max-height property for bounded scroll regions, clipped previews, and content that should stop growing vertically.", <MaxHeightPreview />),
+        sizingExample("Preferred height", "h:* sets the element's preferred physical block size. Use spacing tokens, fractions, or viewport forms when the box needs a clear vertical target.", <HeightPreview />, "cards"),
+        sizingExample("Minimum height", "min-h:* gives panels, empty states, and flexible regions a stable physical block-size floor while still allowing them to grow.", <MinHeightPreview />, "cards"),
+        sizingExample("Maximum height", "max-h:* caps vertical growth for scroll regions, clipped previews, and content that should stop expanding after a limit.", <MaxHeightPreview />, "cards"),
+        sizingExample("Supported value forms", "Height accepts viewport aliases, dynamic viewport units, exact bracket values, and CSS variables in addition to theme scales.", <HeightValueFormsPreview />, "cards"),
       ]}
     />
   );
@@ -667,9 +703,10 @@ export function InlineSizeDemo() {
       intro="Inline-size groups the logical inline-size controls, following the element's writing mode."
       groups={inlineSizeGroups}
       exampleGroups={[
-        sizingExample("inline-size", "x-size:* sets the CSS inline-size property: the element's preferred logical inline size, following writing mode instead of physical left-to-right assumptions.", <InlineSizePreview />),
-        sizingExample("min-inline-size", "min-x-size:* sets the CSS min-inline-size property. It keeps enough logical inline space for readable content while still allowing growth.", <MinInlineSizePreview />),
-        sizingExample("max-inline-size", "max-x-size:* sets the CSS max-inline-size property. It caps logical inline growth without hard-coding a physical width.", <MaxInlineSizePreview />),
+        sizingExample("Preferred inline size", "x-size:* sets the element's preferred logical inline size, so the same class follows writing mode instead of hard-coding a physical width.", <InlineSizePreview />, "cards"),
+        sizingExample("Minimum inline size", "min-x-size:* keeps enough logical inline space for readable content while still allowing the element to grow.", <MinInlineSizePreview />, "cards"),
+        sizingExample("Maximum inline size", "max-x-size:* caps logical inline growth for text, cards, and media without assuming horizontal writing.", <MaxInlineSizePreview />, "cards"),
+        sizingExample("Supported value forms", "Inline-size accepts browser keywords, intrinsic sizing aliases, exact bracket values, and CSS variables in addition to theme scales.", <InlineSizeValueFormsPreview />, "cards"),
       ]}
     />
   );
@@ -682,9 +719,10 @@ export function BlockSizeDemo() {
       intro="Block-size groups the logical block-size controls, following the element's writing mode."
       groups={blockSizeGroups}
       exampleGroups={[
-        sizingExample("block-size", "y-size:* sets the CSS block-size property: the element's preferred logical block size, so vertical and horizontal writing modes stay predictable.", <BlockSizePreview />),
-        sizingExample("min-block-size", "min-y-size:* sets the CSS min-block-size property for a logical block floor when a component needs stable depth.", <MinBlockSizePreview />),
-        sizingExample("max-block-size", "max-y-size:* sets the CSS max-block-size property for a logical block ceiling when overflow or clipping should begin after a limit.", <MaxBlockSizePreview />),
+        sizingExample("Preferred block size", "y-size:* sets the element's preferred logical block size, keeping vertical and horizontal writing modes predictable.", <BlockSizePreview />, "cards"),
+        sizingExample("Minimum block size", "min-y-size:* gives components a logical block-size floor when they need stable depth but can still expand.", <MinBlockSizePreview />, "cards"),
+        sizingExample("Maximum block size", "max-y-size:* caps logical block growth when overflow, clipping, or scroll behavior should begin after a limit.", <MaxBlockSizePreview />, "cards"),
+        sizingExample("Supported value forms", "Block-size accepts viewport aliases, dynamic viewport units, exact bracket values, and CSS variables in addition to theme scales.", <BlockSizeValueFormsPreview />, "cards"),
       ]}
     />
   );
