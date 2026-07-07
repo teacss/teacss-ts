@@ -4,7 +4,9 @@ import { applyColor, cornerMap, type DirectionKey, directionMap, h, isDirectionK
 import type { Theme } from "../types";
 
 const BORDER_DIRS = ["x", "y", "s", "e", "u", "d", "t", "r", "b", "l"] as const satisfies readonly Exclude<DirectionKey, "">[];
+const BORDER_STATIC_DIRS = ["", ...BORDER_DIRS] as const satisfies readonly DirectionKey[];
 const DEFAULT_BORDER = "1px solid var(--color-border, #D9D9D9)";
+const BORDER_SHORTHAND_META = { layer: LAYER_PRIMITIVES };
 const dirPattern = `(?:${BORDER_DIRS.join("|")})?`;
 const reqDirPattern = `(?:${BORDER_DIRS.join("|")})`; // required direction (no all-sides empty match)
 const cornerSideKeys = radiusConflictKeys.filter((key) => key.length === 1);
@@ -24,6 +26,10 @@ function borderPropertyDeclaration(dir: DirectionKey, property: "width" | "style
 
 function borderWidthValue(value: string): string {
   return value === "px" ? "1px" : `${value}px`;
+}
+
+function borderShorthandStaticRules(): Rule<Theme>[] {
+  return BORDER_STATIC_DIRS.map((dir) => [`border${dir ? `-${dir}` : ""}`, { [`border${directionMap[dir][0]}`]: DEFAULT_BORDER }, BORDER_SHORTHAND_META]) as Rule<Theme>[];
 }
 
 function radiusValue(value: string, theme: Theme): string | number | undefined {
@@ -126,17 +132,7 @@ function cornerValue(value: string, theme: Theme): string | number | undefined {
 }
 
 export const borders: Rule<Theme>[] = [
-  ["border", { border: DEFAULT_BORDER }, { layer: LAYER_PRIMITIVES }],
-  ["border-x", { "border-inline": DEFAULT_BORDER }, { layer: LAYER_PRIMITIVES }],
-  ["border-y", { "border-block": DEFAULT_BORDER }, { layer: LAYER_PRIMITIVES }],
-  ["border-s", { "border-inline-start": DEFAULT_BORDER }, { layer: LAYER_PRIMITIVES }],
-  ["border-e", { "border-inline-end": DEFAULT_BORDER }, { layer: LAYER_PRIMITIVES }],
-  ["border-u", { "border-block-start": DEFAULT_BORDER }, { layer: LAYER_PRIMITIVES }],
-  ["border-d", { "border-block-end": DEFAULT_BORDER }, { layer: LAYER_PRIMITIVES }],
-  ["border-t", { "border-top": DEFAULT_BORDER }, { layer: LAYER_PRIMITIVES }],
-  ["border-r", { "border-right": DEFAULT_BORDER }, { layer: LAYER_PRIMITIVES }],
-  ["border-b", { "border-bottom": DEFAULT_BORDER }, { layer: LAYER_PRIMITIVES }],
-  ["border-l", { "border-left": DEFAULT_BORDER }, { layer: LAYER_PRIMITIVES }],
+  ...borderShorthandStaticRules(),
   ...makeStaticRules("border-width", constants.borderWidthValues, { valueMap: borderWidthValue }),
   ...makeStaticRules("border-x-width", constants.borderWidthValues, { property: borderProperty("x", "width"), valueMap: borderWidthValue }),
   ...makeStaticRules("border-y-width", constants.borderWidthValues, { property: borderProperty("y", "width"), valueMap: borderWidthValue }),
