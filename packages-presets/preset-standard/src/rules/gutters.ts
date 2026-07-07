@@ -4,19 +4,12 @@ import { colorHandler, h, resolveThemeVariable } from "../helpers";
 import type { Theme } from "../types";
 
 const breakProperties = ["column-rule-break", "row-rule-break"] as const;
-const insetEndpointProperties = ["column-rule-inset-cap-start", "column-rule-inset-cap-end", "column-rule-inset-junction-start", "column-rule-inset-junction-end", "row-rule-inset-cap-start", "row-rule-inset-cap-end", "row-rule-inset-junction-start", "row-rule-inset-junction-end"] as const;
-const visibilityItemsProperties = ["column-rule-visibility-items", "row-rule-visibility-items"] as const;
 const colorProperties = ["column-rule-color", "row-rule-color"] as const;
 const styleProperties = ["column-rule-style", "row-rule-style"] as const;
 const widthProperties = ["column-rule-width", "row-rule-width"] as const;
 
 function enumOrEscape(values: readonly string[], value: string): string | undefined {
   return values.includes(value) ? value : h.bracket.cssvar.global(value);
-}
-
-function insetValue(value: string, theme: Theme): string | number | undefined {
-  if ((constants.gapRuleInsetValues as readonly string[]).includes(value)) return value;
-  return resolveThemeVariable(theme, "spacing", value) ?? h.bracket.cssvar.spacing.global.rem(value);
 }
 
 function spacingScale(theme: Theme, size: string): string | number | undefined {
@@ -41,8 +34,8 @@ function singlePropertyRule(property: string, autocomplete: string, resolve: (va
 
 /**
  * CSS Gaps Level 1 gap and gap decoration utilities. W3C aggregate forms such
- * as `rule-color` and `column-rule-inset` are shorthands and intentionally stay
- * out of presetStandard.
+ * as `rule-color`, inset endpoint controls, and visibility item controls
+ * intentionally stay out of presetStandard.
  */
 export const gutters: Rule<Theme>[] = [
   [
@@ -56,10 +49,6 @@ export const gutters: Rule<Theme>[] = [
   ],
 
   ...breakProperties.map((property) => singlePropertyRule(property, `${property}:(normal|none|intersection)`, (value) => enumOrEscape(constants.gapRuleBreakValues, value))),
-
-  ...insetEndpointProperties.map((property) => singlePropertyRule(property, `${property}:<num>`, (value, { theme }) => insetValue(value, theme))),
-
-  ...visibilityItemsProperties.map((property) => singlePropertyRule(property, `${property}:(all|around|between|normal)`, (value) => enumOrEscape(constants.gapRuleVisibilityItemsValues, value))),
 
   singlePropertyRule("rule-overlap", "rule-overlap:(row-over-column|column-over-row)", (value) => enumOrEscape(constants.ruleOverlapValues, value)),
 

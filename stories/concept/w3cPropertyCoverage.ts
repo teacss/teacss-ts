@@ -26,9 +26,9 @@ export const w3cPropertyCoverageSnapshotAt = "2026-07-02";
 
 export const w3cPropertyCoverageSummary = {
   "total": 724,
-  "supported": 599,
+  "supported": 589,
   "planned": 0,
-  "unsupported": 125,
+  "unsupported": 135,
   "pending": 0,
   "groups": 84
 } as const;
@@ -2834,22 +2834,18 @@ export const w3cPropertyCoverageGroups = [
       {
         "property": "column-rule-inset-cap-end",
         "url": "https://www.w3.org/TR/css-gaps-1/#propdef-column-rule-inset-cap-end",
-        "teacss": "supported",
+        "teacss": "unsupported",
         "w3cStatus": "WD",
-        "syntax": [
-          "column-rule-inset-cap-end:"
-        ],
-        "note": "Supported because `column-rule-inset-cap-end` is a focused document and publishing control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `column-rule-inset-cap-end:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It is useful for long-form, paged, or fragmented content where authors need each control to stay explicit because output depends heavily on the formatter. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "syntax": [],
+        "note": "Not provided because `column-rule-inset-cap-end` is part of the CSS Gap Decorations draft, where rule painting, insets, visibility, and junction behavior are still too unsettled for presetStandard. TeaCSS keeps gap decoration support limited to the focused longhands that can be documented and tested without relying on unclear browser geometry. Because the spec is still a Working Draft, TeaCSS waits until the behavior has enough implementation evidence and a clear example surface."
       },
       {
         "property": "column-rule-inset-cap-start",
         "url": "https://www.w3.org/TR/css-gaps-1/#propdef-column-rule-inset-cap-start",
-        "teacss": "supported",
+        "teacss": "unsupported",
         "w3cStatus": "WD",
-        "syntax": [
-          "column-rule-inset-cap-start:"
-        ],
-        "note": "Supported because `column-rule-inset-cap-start` is a focused document and publishing control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `column-rule-inset-cap-start:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It is useful for long-form, paged, or fragmented content where authors need each control to stay explicit because output depends heavily on the formatter. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "syntax": [],
+        "note": "Not provided because `column-rule-inset-cap-start` is part of the CSS Gap Decorations draft, where rule painting, insets, visibility, and junction behavior are still too unsettled for presetStandard. TeaCSS keeps gap decoration support limited to the focused longhands that can be documented and tested without relying on unclear browser geometry. Because the spec is still a Working Draft, TeaCSS waits until the behavior has enough implementation evidence and a clear example surface."
       },
       {
         "property": "column-rule-inset-end",
@@ -2870,22 +2866,18 @@ export const w3cPropertyCoverageGroups = [
       {
         "property": "column-rule-inset-junction-end",
         "url": "https://www.w3.org/TR/css-gaps-1/#propdef-column-rule-inset-junction-end",
-        "teacss": "supported",
+        "teacss": "unsupported",
         "w3cStatus": "WD",
-        "syntax": [
-          "column-rule-inset-junction-end:"
-        ],
-        "note": "Supported because `column-rule-inset-junction-end` is a focused document and publishing control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `column-rule-inset-junction-end:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It is useful for long-form, paged, or fragmented content where authors need each control to stay explicit because output depends heavily on the formatter. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "syntax": [],
+        "note": "Not provided because `column-rule-inset-junction-end` is part of the CSS Gap Decorations draft, where rule painting, insets, visibility, and junction behavior are still too unsettled for presetStandard. TeaCSS keeps gap decoration support limited to the focused longhands that can be documented and tested without relying on unclear browser geometry. Because the spec is still a Working Draft, TeaCSS waits until the behavior has enough implementation evidence and a clear example surface."
       },
       {
         "property": "column-rule-inset-junction-start",
         "url": "https://www.w3.org/TR/css-gaps-1/#propdef-column-rule-inset-junction-start",
-        "teacss": "supported",
+        "teacss": "unsupported",
         "w3cStatus": "WD",
-        "syntax": [
-          "column-rule-inset-junction-start:"
-        ],
-        "note": "Supported because `column-rule-inset-junction-start` is a focused document and publishing control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `column-rule-inset-junction-start:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It is useful for long-form, paged, or fragmented content where authors need each control to stay explicit because output depends heavily on the formatter. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "syntax": [],
+        "note": "Not provided because `column-rule-inset-junction-start` is part of the CSS Gap Decorations draft, where rule painting, insets, visibility, and junction behavior are still too unsettled for presetStandard. TeaCSS keeps gap decoration support limited to the focused longhands that can be documented and tested without relying on unclear browser geometry. Because the spec is still a Working Draft, TeaCSS waits until the behavior has enough implementation evidence and a clear example surface."
       },
       {
         "property": "column-rule-inset-start",
@@ -2908,12 +2900,10 @@ export const w3cPropertyCoverageGroups = [
       {
         "property": "column-rule-visibility-items",
         "url": "https://www.w3.org/TR/css-gaps-1/#propdef-column-rule-visibility-items",
-        "teacss": "supported",
+        "teacss": "unsupported",
         "w3cStatus": "WD",
-        "syntax": [
-          "column-rule-visibility-items:"
-        ],
-        "note": "Supported because `column-rule-visibility-items` is a focused document and publishing control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `column-rule-visibility-items:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It is useful for long-form, paged, or fragmented content where authors need each control to stay explicit because output depends heavily on the formatter. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "syntax": [],
+        "note": "Not provided because `column-rule-visibility-items` is part of the CSS Gap Decorations draft, where rule painting, insets, visibility, and junction behavior are still too unsettled for presetStandard. TeaCSS keeps gap decoration support limited to the focused longhands that can be documented and tested without relying on unclear browser geometry. Because the spec is still a Working Draft, TeaCSS waits until the behavior has enough implementation evidence and a clear example surface."
       },
       {
         "property": "column-rule-width",
@@ -2992,22 +2982,18 @@ export const w3cPropertyCoverageGroups = [
       {
         "property": "row-rule-inset-cap-end",
         "url": "https://www.w3.org/TR/css-gaps-1/#propdef-row-rule-inset-cap-end",
-        "teacss": "supported",
+        "teacss": "unsupported",
         "w3cStatus": "WD",
-        "syntax": [
-          "row-rule-inset-cap-end:"
-        ],
-        "note": "Supported because `row-rule-inset-cap-end` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `row-rule-inset-cap-end:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It changes box geometry or placement in a way authors routinely combine with other utilities, so a direct TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "syntax": [],
+        "note": "Not provided because `row-rule-inset-cap-end` is part of the CSS Gap Decorations draft, where rule painting, insets, visibility, and junction behavior are still too unsettled for presetStandard. TeaCSS keeps gap decoration support limited to the focused longhands that can be documented and tested without relying on unclear browser geometry. Because the spec is still a Working Draft, TeaCSS waits until the behavior has enough implementation evidence and a clear example surface."
       },
       {
         "property": "row-rule-inset-cap-start",
         "url": "https://www.w3.org/TR/css-gaps-1/#propdef-row-rule-inset-cap-start",
-        "teacss": "supported",
+        "teacss": "unsupported",
         "w3cStatus": "WD",
-        "syntax": [
-          "row-rule-inset-cap-start:"
-        ],
-        "note": "Supported because `row-rule-inset-cap-start` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `row-rule-inset-cap-start:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It changes box geometry or placement in a way authors routinely combine with other utilities, so a direct TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "syntax": [],
+        "note": "Not provided because `row-rule-inset-cap-start` is part of the CSS Gap Decorations draft, where rule painting, insets, visibility, and junction behavior are still too unsettled for presetStandard. TeaCSS keeps gap decoration support limited to the focused longhands that can be documented and tested without relying on unclear browser geometry. Because the spec is still a Working Draft, TeaCSS waits until the behavior has enough implementation evidence and a clear example surface."
       },
       {
         "property": "row-rule-inset-end",
@@ -3028,22 +3014,18 @@ export const w3cPropertyCoverageGroups = [
       {
         "property": "row-rule-inset-junction-end",
         "url": "https://www.w3.org/TR/css-gaps-1/#propdef-row-rule-inset-junction-end",
-        "teacss": "supported",
+        "teacss": "unsupported",
         "w3cStatus": "WD",
-        "syntax": [
-          "row-rule-inset-junction-end:"
-        ],
-        "note": "Supported because `row-rule-inset-junction-end` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `row-rule-inset-junction-end:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It changes box geometry or placement in a way authors routinely combine with other utilities, so a direct TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "syntax": [],
+        "note": "Not provided because `row-rule-inset-junction-end` is part of the CSS Gap Decorations draft, where rule painting, insets, visibility, and junction behavior are still too unsettled for presetStandard. TeaCSS keeps gap decoration support limited to the focused longhands that can be documented and tested without relying on unclear browser geometry. Because the spec is still a Working Draft, TeaCSS waits until the behavior has enough implementation evidence and a clear example surface."
       },
       {
         "property": "row-rule-inset-junction-start",
         "url": "https://www.w3.org/TR/css-gaps-1/#propdef-row-rule-inset-junction-start",
-        "teacss": "supported",
+        "teacss": "unsupported",
         "w3cStatus": "WD",
-        "syntax": [
-          "row-rule-inset-junction-start:"
-        ],
-        "note": "Supported because `row-rule-inset-junction-start` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `row-rule-inset-junction-start:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It changes box geometry or placement in a way authors routinely combine with other utilities, so a direct TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "syntax": [],
+        "note": "Not provided because `row-rule-inset-junction-start` is part of the CSS Gap Decorations draft, where rule painting, insets, visibility, and junction behavior are still too unsettled for presetStandard. TeaCSS keeps gap decoration support limited to the focused longhands that can be documented and tested without relying on unclear browser geometry. Because the spec is still a Working Draft, TeaCSS waits until the behavior has enough implementation evidence and a clear example surface."
       },
       {
         "property": "row-rule-inset-start",
@@ -3066,12 +3048,10 @@ export const w3cPropertyCoverageGroups = [
       {
         "property": "row-rule-visibility-items",
         "url": "https://www.w3.org/TR/css-gaps-1/#propdef-row-rule-visibility-items",
-        "teacss": "supported",
+        "teacss": "unsupported",
         "w3cStatus": "WD",
-        "syntax": [
-          "row-rule-visibility-items:"
-        ],
-        "note": "Supported because `row-rule-visibility-items` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `row-rule-visibility-items:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It changes box geometry or placement in a way authors routinely combine with other utilities, so a direct TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "syntax": [],
+        "note": "Not provided because `row-rule-visibility-items` is part of the CSS Gap Decorations draft, where rule painting, insets, visibility, and junction behavior are still too unsettled for presetStandard. TeaCSS keeps gap decoration support limited to the focused longhands that can be documented and tested without relying on unclear browser geometry. Because the spec is still a Working Draft, TeaCSS waits until the behavior has enough implementation evidence and a clear example surface."
       },
       {
         "property": "row-rule-width",
@@ -3182,9 +3162,9 @@ export const w3cPropertyCoverageGroups = [
         "note": "Not provided because `rule-width` is part of the CSS Gap Decorations draft, where rule painting, insets, and junction behavior are still too unsettled for presetStandard. TeaCSS already supports the gap values and the most focused decoration longhands that can be shown clearly; this entry would add vocabulary before authors can verify consistent rendering. Because the spec is still a Working Draft, TeaCSS waits until the behavior has enough implementation evidence and a clear example surface."
       }
     ],
-    "supported": 22,
+    "supported": 12,
     "planned": 0,
-    "unsupported": 23,
+    "unsupported": 33,
     "pending": 0,
     "total": 45
   },

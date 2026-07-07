@@ -577,17 +577,6 @@ function semanticExplanationFor(decl: CssLearningDeclaration): string | null {
     if (decl.value === "intersection") return `Breaks ${humanizeProperty(decl.property)} decorations at each visible gap segment intersection.`;
     return `Controls ${humanizeProperty(decl.property)} break behavior with ${decl.value}.`;
   }
-  if (/^(?:column|row)-rule-inset-(?:cap|junction)-(?:start|end)$/.test(decl.property)) {
-    if (decl.value === "overlap-join") return `Lets ${humanizeProperty(decl.property)} overlap joining gap decoration segments.`;
-    return `Insets ${humanizeProperty(decl.property)} by ${decl.value}.`;
-  }
-  if (decl.property === "column-rule-visibility-items" || decl.property === "row-rule-visibility-items") {
-    if (decl.value === "all") return `Shows ${humanizeProperty(decl.property)} decorations around all relevant items.`;
-    if (decl.value === "around") return `Shows ${humanizeProperty(decl.property)} decorations around item edges.`;
-    if (decl.value === "between") return `Shows ${humanizeProperty(decl.property)} decorations only between neighboring items.`;
-    if (decl.value === "normal") return `Uses the default item visibility behavior for ${humanizeProperty(decl.property)}.`;
-    return `Controls item-based gap decoration visibility with ${decl.value}.`;
-  }
   if (decl.property === "rule-overlap") {
     if (decl.value === "row-over-column") return "Paints row-direction gap decorations above column-direction decorations at intersections.";
     if (decl.value === "column-over-row") return "Paints column-direction gap decorations above row-direction decorations at intersections.";

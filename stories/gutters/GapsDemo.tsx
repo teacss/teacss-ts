@@ -5,7 +5,6 @@ import { demoSampleGridClassName, demoCompactFrameClassName as frameClassName, L
 import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
 import type { RuleReferenceGroup } from "../_shared/RuleTokenGallery";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceNaturalColumnsCss, tokenReferenceTitles } from "../_shared/StandardStorySections";
-import { BrowserGatedNote } from "../_shared/SupportNotes";
 import { isGlobalKeywordValue, referenceRows, rowsByValue } from "../_shared/tokenReferenceRows";
 import tables from "../_vocab/tables.generated.json";
 
@@ -21,22 +20,6 @@ const boardGuideStyle: CSSProperties = {
 const breakTokens = {
   column: ["column-rule-break:normal", "column-rule-break:none", "column-rule-break:intersection"] as const,
   row: ["row-rule-break:normal", "row-rule-break:none", "row-rule-break:intersection"] as const,
-};
-
-const insetTokens = {
-  "column-rule-inset-cap-start": ["column-rule-inset-cap-start:2", "column-rule-inset-cap-start:overlap-join"] as const,
-  "column-rule-inset-cap-end": ["column-rule-inset-cap-end:1x", "column-rule-inset-cap-end:[10%]"] as const,
-  "column-rule-inset-junction-start": ["column-rule-inset-junction-start:[10%]", "column-rule-inset-junction-start:$inset"] as const,
-  "column-rule-inset-junction-end": ["column-rule-inset-junction-end:$inset", "column-rule-inset-junction-end:overlap-join"] as const,
-  "row-rule-inset-cap-start": ["row-rule-inset-cap-start:2", "row-rule-inset-cap-start:overlap-join"] as const,
-  "row-rule-inset-cap-end": ["row-rule-inset-cap-end:1x", "row-rule-inset-cap-end:[10%]"] as const,
-  "row-rule-inset-junction-start": ["row-rule-inset-junction-start:[-5px]", "row-rule-inset-junction-start:$inset"] as const,
-  "row-rule-inset-junction-end": ["row-rule-inset-junction-end:$inset", "row-rule-inset-junction-end:overlap-join"] as const,
-};
-
-const visibilityTokens = {
-  column: ["column-rule-visibility-items:all", "column-rule-visibility-items:around", "column-rule-visibility-items:between"] as const,
-  row: ["row-rule-visibility-items:all", "row-rule-visibility-items:around", "row-rule-visibility-items:between"] as const,
 };
 
 const colorTokens = {
@@ -121,25 +104,9 @@ function gutterGuidance(property: string, value: string) {
     if (value === "intersection") return "Breaks decoration segments at row and column intersections.";
   }
 
-  if (property.endsWith("-rule-visibility-items")) {
-    if (value === "all") return "Draws every item-related gap decoration segment.";
-    if (value === "around") return "Focuses gap decoration around item edges.";
-    if (value === "between") return "Keeps only the segments between neighboring items.";
-    if (value === "normal") return "Lets the browser choose the default item visibility behavior.";
-  }
-
   if (property === "rule-overlap") {
     if (value === "row-over-column") return "Paints row-direction gap decorations above column-direction decorations.";
     if (value === "column-over-row") return "Paints column-direction gap decorations above row-direction decorations.";
-  }
-
-  if (property.endsWith("-rule-inset-cap-start") || property.endsWith("-rule-inset-cap-end") || property.endsWith("-rule-inset-junction-start") || property.endsWith("-rule-inset-junction-end")) {
-    if (value === "0") return "Keeps this endpoint flush with its default cap or junction.";
-    if (value === "1x") return "Uses the 1x spacing token for this gap decoration endpoint.";
-    if (value === "1" || value === "2") return `Moves this endpoint by ${value} spacing unit${value === "1" ? "" : "s"}.`;
-    if (value === "overlap-join") return "Lets neighboring decoration segments overlap and join at this endpoint.";
-    if (value.startsWith("[")) return "Uses bracket syntax for an exact gap decoration endpoint length.";
-    if (value.startsWith("$")) return "Reads the endpoint length from a value-side CSS variable.";
   }
 
   if (property.endsWith("-rule-color")) {
@@ -297,11 +264,6 @@ export function GapsSourceScanAnchors() {
   return (
     <span hidden>
       <span className="column-rule-break:normal column-rule-break:none column-rule-break:intersection row-rule-break:normal row-rule-break:none row-rule-break:intersection" />
-      <span className="column-rule-inset-cap-start:2 column-rule-inset-cap-start:overlap-join column-rule-inset-cap-end:1x column-rule-inset-cap-end:[10%]" />
-      <span className="column-rule-inset-junction-start:[10%] column-rule-inset-junction-end:$inset column-rule-inset-junction-end:overlap-join" />
-      <span className="row-rule-inset-cap-start:2 row-rule-inset-cap-start:overlap-join row-rule-inset-cap-end:1x row-rule-inset-cap-end:[10%]" />
-      <span className="row-rule-inset-junction-start:[-5px] row-rule-inset-junction-end:$inset row-rule-inset-junction-end:overlap-join" />
-      <span className="column-rule-visibility-items:all column-rule-visibility-items:around column-rule-visibility-items:between row-rule-visibility-items:all row-rule-visibility-items:around row-rule-visibility-items:between" />
       <span className="rule-overlap:row-over-column rule-overlap:column-over-row" />
       <span className="column-rule-color:red-800 column-rule-color:[red,_blue] row-rule-color:blue-800 row-rule-color:[repeat(2,_red,_blue)]" />
       <span className="column-rule-style:solid column-rule-style:[solid,_dashed] row-rule-style:dotted row-rule-style:[repeat(auto,_solid,_dashed)]" />
@@ -315,7 +277,6 @@ function GapBoard({ token, columnColor = "#0f766e66", rowColor = "#0f766e66", mo
     ...boardGuideStyle,
     "--preview-column-rule": columnColor,
     "--preview-row-rule": rowColor,
-    "--inset": "8px",
     "--ruleColor": "red, blue",
     "--ruleStyle": "dashed",
     "--ruleWidth": "3px",
@@ -333,10 +294,6 @@ function GapBoard({ token, columnColor = "#0f766e66", rowColor = "#0f766e66", mo
   );
 }
 
-function GapDecorationComputedNote() {
-  return <BrowserGatedNote>Computed-reference preview: the board uses static background guide lines while the real TeaCSS class remains inspectable, so treat this as emitted CSS and computed-value proof rather than browser-painted gap-decoration geometry.</BrowserGatedNote>;
-}
-
 function BreakDemo({ title, tokens, axis }: { title: string; tokens: readonly string[]; axis: "column" | "row" }) {
   const color = axis === "column" ? { columnColor: "#0f766e99" } : { rowColor: "#0f766e99" };
   return (
@@ -348,37 +305,6 @@ function BreakDemo({ title, tokens, axis }: { title: string; tokens: readonly st
       referenceNote={`CSS keywords and global keywords for ${title}.`}
     >
       <GutterCoreExamples groups={[exampleGroup("CSS keywords", "Choose whether gap decoration segments break normally, stay continuous, or split at intersections.", tokens, color)]} />
-    </DemoCanvasWithReference>
-  );
-}
-
-function InsetDemo({ title, tokens }: { title: keyof typeof insetTokens; tokens: readonly string[] }) {
-  return (
-    <DemoCanvasWithReference
-      title={title}
-      intro="Adjusts one endpoint family for gap decoration segments, so caps and junctions can be shortened, extended, or joined."
-      examplesNote="Core inset forms: spacing values and draft keywords for cap or junction endpoints."
-      reference={<GutterTokenReference property={title} cssKeywordValues={["overlap-join"]} themeTokenValues={["1x"]} />}
-      referenceNote={`Theme spacing tokens, CSS keywords, supported forms, and global keywords for ${title}.`}
-    >
-      <GutterCoreExamples groups={[exampleGroup("Supported forms", "Length values move that endpoint inward or outward; overlap-join keeps draft CSS grammar visible.", tokens, { mode: "computed-reference" })]} />
-      <GapDecorationComputedNote />
-    </DemoCanvasWithReference>
-  );
-}
-
-function VisibilityDemo({ title, tokens, axis }: { title: string; tokens: readonly string[]; axis: "column" | "row" }) {
-  const color = axis === "column" ? { columnColor: "#0f766e99" } : { rowColor: "#0f766e99" };
-  return (
-    <DemoCanvasWithReference
-      title={title}
-      intro="Chooses which gap decoration segments are drawn around items versus only between neighboring items."
-      examplesNote="Core visibility keywords: draw all item segments, around-item segments, or only between-neighbor segments."
-      reference={<GutterTokenReference property={title} cssKeywordValues={["all", "around", "between", "normal"]} />}
-      referenceNote={`CSS keywords and global keywords for ${title}.`}
-    >
-      <GutterCoreExamples groups={[exampleGroup("CSS keywords", "Select which item-related gap decoration segments remain visible.", tokens, { ...color, mode: "computed-reference" })]} />
-      <GapDecorationComputedNote />
     </DemoCanvasWithReference>
   );
 }
@@ -423,46 +349,6 @@ export function ColumnRuleBreakDemo() {
 
 export function RowRuleBreakDemo() {
   return <BreakDemo title="row-rule-break" tokens={breakTokens.row} axis="row" />;
-}
-
-export function ColumnRuleInsetCapStartDemo() {
-  return <InsetDemo title="column-rule-inset-cap-start" tokens={insetTokens["column-rule-inset-cap-start"]} />;
-}
-
-export function ColumnRuleInsetCapEndDemo() {
-  return <InsetDemo title="column-rule-inset-cap-end" tokens={insetTokens["column-rule-inset-cap-end"]} />;
-}
-
-export function ColumnRuleInsetJunctionStartDemo() {
-  return <InsetDemo title="column-rule-inset-junction-start" tokens={insetTokens["column-rule-inset-junction-start"]} />;
-}
-
-export function ColumnRuleInsetJunctionEndDemo() {
-  return <InsetDemo title="column-rule-inset-junction-end" tokens={insetTokens["column-rule-inset-junction-end"]} />;
-}
-
-export function RowRuleInsetCapStartDemo() {
-  return <InsetDemo title="row-rule-inset-cap-start" tokens={insetTokens["row-rule-inset-cap-start"]} />;
-}
-
-export function RowRuleInsetCapEndDemo() {
-  return <InsetDemo title="row-rule-inset-cap-end" tokens={insetTokens["row-rule-inset-cap-end"]} />;
-}
-
-export function RowRuleInsetJunctionStartDemo() {
-  return <InsetDemo title="row-rule-inset-junction-start" tokens={insetTokens["row-rule-inset-junction-start"]} />;
-}
-
-export function RowRuleInsetJunctionEndDemo() {
-  return <InsetDemo title="row-rule-inset-junction-end" tokens={insetTokens["row-rule-inset-junction-end"]} />;
-}
-
-export function ColumnRuleVisibilityItemsDemo() {
-  return <VisibilityDemo title="column-rule-visibility-items" tokens={visibilityTokens.column} axis="column" />;
-}
-
-export function RowRuleVisibilityItemsDemo() {
-  return <VisibilityDemo title="row-rule-visibility-items" tokens={visibilityTokens.row} axis="row" />;
 }
 
 export function RuleOverlapDemo() {

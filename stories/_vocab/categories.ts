@@ -31,7 +31,6 @@ const spacingValues = Object.keys(spacing).filter((k) => k !== "DEFAULT");
 const paddingPrefixes = ["p", "p-x", "p-y", "p-s", "p-e", "p-u", "p-d", "p-t", "p-r", "p-b", "p-l"];
 const marginPrefixes = ["m", "m-x", "m-y", "m-s", "m-e", "m-u", "m-d", "m-t", "m-r", "m-b", "m-l"];
 const gapReferenceValues = [...c.gapValues, "normal"] as const;
-const gapRuleInsetEndpointValues = ["0", "1", "1x", "2", "[10%]", "[-5px]", "$inset", ...c.gapRuleInsetValues] as const;
 const gapRuleColorValues = [...colorValues, "[red,_blue]", "[repeat(2,_red,_blue)]", "$ruleColor"] as const;
 const gapRuleStyleValues = [...c.borderStyleValues, "[solid,_dashed]", "[repeat(auto,_solid,_dashed)]", "$ruleStyle"] as const;
 const gapRuleWidthValues = [...c.gapRuleWidthValues, "1", "2", "[1px,_2px]", "[repeat(2,_1px,_3px)]", "$ruleWidth"] as const;
@@ -161,20 +160,10 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "column-rule-color", prefixes: ["column-rule-color"], values: gapRuleColorValues },
     { property: "column-rule-style", prefixes: ["column-rule-style"], values: gapRuleStyleValues },
     { property: "column-rule-width", prefixes: ["column-rule-width"], values: gapRuleWidthValues },
-    { property: "column-rule-inset-cap-start", prefixes: ["column-rule-inset-cap-start"], values: gapRuleInsetEndpointValues },
-    { property: "column-rule-inset-cap-end", prefixes: ["column-rule-inset-cap-end"], values: gapRuleInsetEndpointValues },
-    { property: "column-rule-inset-junction-start", prefixes: ["column-rule-inset-junction-start"], values: gapRuleInsetEndpointValues },
-    { property: "column-rule-inset-junction-end", prefixes: ["column-rule-inset-junction-end"], values: gapRuleInsetEndpointValues },
-    { property: "column-rule-visibility-items", prefixes: ["column-rule-visibility-items"], values: c.gapRuleVisibilityItemsValues },
     { property: "row-rule-break", prefixes: ["row-rule-break"], values: c.gapRuleBreakValues },
     { property: "row-rule-color", prefixes: ["row-rule-color"], values: gapRuleColorValues },
     { property: "row-rule-style", prefixes: ["row-rule-style"], values: gapRuleStyleValues },
     { property: "row-rule-width", prefixes: ["row-rule-width"], values: gapRuleWidthValues },
-    { property: "row-rule-inset-cap-start", prefixes: ["row-rule-inset-cap-start"], values: gapRuleInsetEndpointValues },
-    { property: "row-rule-inset-cap-end", prefixes: ["row-rule-inset-cap-end"], values: gapRuleInsetEndpointValues },
-    { property: "row-rule-inset-junction-start", prefixes: ["row-rule-inset-junction-start"], values: gapRuleInsetEndpointValues },
-    { property: "row-rule-inset-junction-end", prefixes: ["row-rule-inset-junction-end"], values: gapRuleInsetEndpointValues },
-    { property: "row-rule-visibility-items", prefixes: ["row-rule-visibility-items"], values: c.gapRuleVisibilityItemsValues },
     { property: "rule-overlap", prefixes: ["rule-overlap"], values: c.ruleOverlapValues },
   ],
 
