@@ -70,7 +70,26 @@ describe("Border demos", () => {
     expect(widthHtml.includes("border border-width:$lineWidth|3px")).toEqual(true);
     expect(styleHtml.includes("border border-style:dashed border-color:pink-500")).toEqual(true);
     expect(styleHtml.includes("border border-style:$lineStyle|dotted border-color:pink-500")).toEqual(true);
-    expect(colorHtml.includes("border border-color:$line|#0f766e")).toEqual(true);
+    expect(colorHtml.includes("border border-width:4 border-style:solid border-color:$line|#0f766e")).toEqual(true);
+  });
+
+  it("organizes border-color core examples like background-color with directional border forms", () => {
+    const html = renderToStaticMarkup(<BorderColorDemo />);
+
+    expect(countOccurrences(html, 'data-bordercolor-example-row=""')).toEqual(7);
+    expect(html.includes(">Theme palette</h4>")).toEqual(true);
+    expect(html.includes(">Directional prefixes</h4>")).toEqual(true);
+    expect(html.includes(">Opacity suffix</h4>")).toEqual(true);
+    expect(html.includes(">CSS variable fallback</h4>")).toEqual(true);
+    expect(html.includes(">CSS color keywords and functions</h4>")).toEqual(true);
+    expect(html.includes(">Arbitrary color</h4>")).toEqual(true);
+    expect(html.includes(">Special color behavior</h4>")).toEqual(true);
+    expect(html.includes("border-color:blue-500/50")).toEqual(true);
+    expect(html.includes("border-color:[#abc]/30")).toEqual(true);
+    expect(html.includes("border-color:[lab(50%_40_59.5)]")).toEqual(true);
+    expect(html.includes("border-t-color:pink-500")).toEqual(true);
+    expect(html.includes("border-x-color:teal-500")).toEqual(true);
+    expect(html.includes("border-s-color:jade-500")).toEqual(true);
   });
 
   it("labels border token reference subgroups by CSS property", () => {
@@ -99,13 +118,28 @@ describe("Border demos", () => {
     expect(styleHtml.includes(">border-style</p>")).toEqual(true);
     expect(styleHtml.includes("border-style:[dashed]")).toEqual(true);
 
-    expect(colorHtml.includes('data-reference-subgroup="border-color"')).toEqual(true);
-    expect(colorHtml.includes('data-reference-subgroup="border-inline-color"')).toEqual(true);
-    expect(colorHtml.includes('data-reference-subgroup="border-top-color"')).toEqual(true);
-    expect(colorHtml.includes(">border-color</p>")).toEqual(true);
+    expect(colorHtml.includes('data-reference-subgroup="border-color"')).toEqual(false);
+    expect(colorHtml.includes(">border-color</p>")).toEqual(false);
     expect(colorHtml.includes("border-color:red-800/50")).toEqual(true);
 
     expect(`${borderHtml}${widthHtml}${styleHtml}${colorHtml}`.includes("--T-border-style")).toEqual(false);
+  });
+
+  it("formats border-color token reference like background-color while keeping directional forms", () => {
+    const html = renderToStaticMarkup(<BorderColorDemo />);
+
+    expect(html.includes('data-bordercolor-token-reference=""')).toEqual(true);
+    expect(html.includes('data-family="gray"')).toEqual(true);
+    expect(html.includes('data-family="red"')).toEqual(true);
+    expect(html.includes('data-token-columns="6"')).toEqual(true);
+    expect(html.includes(">Theme tokens</h3>")).toEqual(true);
+    expect(html.includes(">CSS color keywords</p>")).toEqual(true);
+    expect(html.includes(">Supported forms</p>")).toEqual(true);
+    expect(html.includes(">Global keywords</p>")).toEqual(true);
+    expect(html.includes("border-color:$value|rgb(0,0,0)")).toEqual(true);
+    expect(html.includes("border-t-color:blue-800")).toEqual(true);
+    expect(html.includes("border-x-color:pink-500")).toEqual(true);
+    expect(html.includes("border-s-color:jade-500")).toEqual(true);
   });
 });
 

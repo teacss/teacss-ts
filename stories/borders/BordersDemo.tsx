@@ -629,6 +629,59 @@ function borderColorInputRow(prefix: string, property: string, value: string, cs
   };
 }
 
+type PaletteSwatchRow = GeneratedGuidanceRow & {
+  family: string;
+  step: string;
+};
+
+function parsePaletteSwatch(row: GeneratedGuidanceRow): PaletteSwatchRow | null {
+  const dash = row.value.lastIndexOf("-");
+  if (dash <= 0) return null;
+  const family = row.value.slice(0, dash);
+  const step = row.value.slice(dash + 1);
+  if (!/^\d+$/.test(step)) return null;
+  return { ...row, family, step };
+}
+
+function colorPaletteGroups(rows: readonly GeneratedGuidanceRow[]) {
+  const groups = new Map<string, PaletteSwatchRow[]>();
+  const special: GeneratedGuidanceRow[] = [];
+
+  for (const row of rows) {
+    const swatchRow = parsePaletteSwatch(row);
+    if (!swatchRow) {
+      special.push(row);
+      continue;
+    }
+
+    const familyRows = groups.get(swatchRow.family);
+    if (familyRows) familyRows.push(swatchRow);
+    else groups.set(swatchRow.family, [swatchRow]);
+  }
+
+  return {
+    palettes: Array.from(groups, ([family, rows]) => ({ family, rows })),
+    special,
+  };
+}
+
+const paletteRamp: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 3, alignItems: "center" };
+const paletteRampSwatch: CSSProperties = { width: 11, height: 11, borderRadius: 2, outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)", outlineOffset: -1 };
+
+function colorValueFromDeclaration(row: GeneratedGuidanceRow) {
+  return row.css?.match(/^[^:]+:([^;]+);/)?.[1]?.trim();
+}
+
+function ColorRampPreview({ rows }: { rows: readonly PaletteSwatchRow[] }) {
+  return (
+    <div style={paletteRamp}>
+      {rows.map((row) => (
+        <span key={row.className} style={{ ...paletteRampSwatch, backgroundColor: colorValueFromDeclaration(row) }} data-step={row.step} />
+      ))}
+    </div>
+  );
+}
+
 function cssPropertyFromRow(row: GeneratedGuidanceRow) {
   return row.css?.match(/^([^:;]+):/)?.[1];
 }
@@ -726,84 +779,136 @@ function BorderStyleTokenReference() {
 }
 
 const borderColorGuidanceRows = rowsForGeneratedGuidance(bordersTable, "border-color", (value, className) => borderGuidance("border-color", value, className));
-const borderColorThemeRows = borderColorGuidanceRows.filter((row) => row.css?.includes("var(--color-"));
-const borderColorCssKeywordRows: GeneratedGuidanceRow[] = withAdditionalRows(
-  borderColorGuidanceRows.filter((row) => !row.css?.includes("var(--color-") && !isGlobalKeywordValue(row.value)),
-  Array.from(cssNamedColors).map((value) => borderColorInputRow("border-color", "border-color", value, value, `Passes the CSS ${value} color keyword through as the border color.`)),
-);
+const borderColorBaseRows = borderColorGuidanceRows.filter((row) => row.className.startsWith("border-color:"));
+const borderColorPaletteGroups = colorPaletteGroups(borderColorBaseRows);
+const borderColorCssKeywordRows: GeneratedGuidanceRow[] = [
+  ...borderColorPaletteGroups.special,
+  ...Array.from(cssNamedColors)
+    .filter((value) => !borderColorPaletteGroups.special.some((row) => row.value === value))
+    .map((value) => borderColorInputRow("border-color", "border-color", value, value, `Passes the CSS ${value} color keyword through as the border color.`)),
+];
 
-const borderColorSupportedFormRows: GeneratedGuidanceRow[] = withAdditionalRows(
-  [],
-  [
-    borderColorInputRow("border-color", "border-color", "#fff", "#fff", "Passes a raw hex color through unchanged."),
-    borderColorInputRow("border-color", "border-color", "rgb(0,0,0)", "rgb(0,0,0)", "Passes a raw CSS color function through unchanged."),
-    borderColorInputRow("border-color", "border-color", "[lab(50%_40_59.5)]", "lab(50% 40 59.5)", "Uses a bracketed arbitrary color; underscores become spaces inside the CSS value."),
-    borderColorInputRow("border-color", "border-color", "$value", "var(--value)", "Reads a value-side CSS variable for the border color."),
-    borderColorInputRow("border-color", "border-color", "$value|white", "var(--value, white)", "Reads a CSS variable and falls back to white when the variable is unset."),
-    borderColorInputRow("border-color", "border-color", "red-800/50", "color-mix(in oklab, var(--color-red-800) 50%, transparent)", "Applies TeaCSS opacity syntax to a palette color."),
-    borderColorInputRow("border-color", "border-color", "current/50", "color-mix(in oklab, currentColor 50%, transparent)", "Applies TeaCSS opacity syntax to currentColor."),
-    borderColorInputRow("border-color", "border-color", "$value/50", "color-mix(in oklab, var(--value) 50%, transparent)", "Applies TeaCSS opacity syntax to a CSS variable color."),
-    borderColorInputRow("border-color", "border-color", "[#abc]/30", "color-mix(in oklab, #abc 30%, transparent)", "Applies TeaCSS opacity syntax to a bracketed arbitrary color."),
-    borderColorInputRow("border-t-color", "border-top-color", "blue-800", "var(--color-blue-800)", "Colors only the top border edge."),
-    borderColorInputRow("border-x-color", "border-inline-color", "pink-500", "var(--color-pink-500)", "Colors the inline axis border edges."),
-    borderColorInputRow("border-u-color", "border-block-start-color", "$value", "var(--value)", "Reads a logical block-start border color from a value-side CSS variable."),
-  ],
-);
+const borderColorSupportedFormRows: GeneratedGuidanceRow[] = [
+  borderColorInputRow("border-color", "border-color", "#fff", "#fff", "Passes a raw hex color through unchanged."),
+  borderColorInputRow("border-color", "border-color", "rgb(0,0,0)", "rgb(0,0,0)", "Passes a raw CSS color function through unchanged."),
+  borderColorInputRow("border-color", "border-color", "[lab(50%_40_59.5)]", "lab(50% 40 59.5)", "Uses a bracketed arbitrary color; underscores become spaces inside the CSS value."),
+  borderColorInputRow("border-color", "border-color", "$value", "var(--value)", "Reads a value-side CSS variable for the border color."),
+  borderColorInputRow("border-color", "border-color", "$value|white", "var(--value, white)", "Reads a CSS variable and falls back to white when the variable is unset."),
+  borderColorInputRow("border-color", "border-color", "$value|rgb(0,0,0)", "var(--value, rgb(0,0,0))", "Reads a CSS variable with a fallback that can be a complete CSS color function."),
+  borderColorInputRow("border-color", "border-color", "red-800/50", "color-mix(in oklab, var(--color-red-800) 50%, transparent)", "Applies TeaCSS opacity syntax to a palette color."),
+  borderColorInputRow("border-color", "border-color", "current/50", "color-mix(in oklab, currentColor 50%, transparent)", "Applies TeaCSS opacity syntax to currentColor."),
+  borderColorInputRow("border-color", "border-color", "$value/50", "color-mix(in oklab, var(--value) 50%, transparent)", "Applies TeaCSS opacity syntax to a CSS variable color."),
+  borderColorInputRow("border-color", "border-color", "[#abc]/30", "color-mix(in oklab, #abc 30%, transparent)", "Applies TeaCSS opacity syntax to a bracketed arbitrary color."),
+  borderColorInputRow("border-t-color", "border-top-color", "blue-800", "var(--color-blue-800)", "Colors only the top border edge."),
+  borderColorInputRow("border-x-color", "border-inline-color", "pink-500", "var(--color-pink-500)", "Colors the inline axis border edges."),
+  borderColorInputRow("border-s-color", "border-inline-start-color", "jade-500", "var(--color-jade-500)", "Colors only the inline-start logical border edge."),
+  borderColorInputRow("border-u-color", "border-block-start-color", "$value", "var(--value)", "Reads a logical block-start border color from a value-side CSS variable."),
+];
 const borderColorGlobalKeywordRows: GeneratedGuidanceRow[] = globalKeywordValues.map((value) => borderColorInputRow("border-color", "border-color", value, value, cascadeGuidance("border-color", value)));
+const borderColorReferenceScope = "data-bordercolor-token-reference";
+const borderColorReferenceCss = tokenReferenceNaturalColumnsCss(borderColorReferenceScope, 6);
 
 function BorderColorTokenReference() {
-  return cssPropertyReferenceGroups("border-color", [
-    cssPropertyReferenceGroup(tokenReferenceTitles.themeTokens, "theme-tokens", borderColorThemeRows),
-    cssPropertyReferenceGroup(tokenReferenceTitles.cssColorKeywords, "css-color-keywords", borderColorCssKeywordRows),
-    cssPropertyReferenceGroup(tokenReferenceTitles.supportedForms, "supported-forms", borderColorSupportedFormRows),
-    cssPropertyReferenceGroup(tokenReferenceTitles.globalKeywords, "global-keywords", borderColorGlobalKeywordRows),
-  ]);
+  const groups: RuleReferenceGroup[] = [
+    ...borderColorPaletteGroups.palettes.map((group) => ({
+      title: group.family,
+      dataValue: group.family,
+      hideTitle: true,
+      preview: <ColorRampPreview rows={group.rows} />,
+      tokenColumns: 6,
+      rows: referenceRows(group.rows),
+    })),
+    {
+      title: tokenReferenceTitles.cssColorKeywords,
+      dataValue: "css-color-keywords",
+      rows: referenceRows(borderColorCssKeywordRows),
+    },
+    {
+      title: tokenReferenceTitles.supportedForms,
+      dataValue: "supported-forms",
+      rows: referenceRows(borderColorSupportedFormRows),
+    },
+    {
+      title: tokenReferenceTitles.globalKeywords,
+      dataValue: "global-keywords",
+      rows: referenceRows(borderColorGlobalKeywordRows),
+    },
+  ];
+
+  return <TokenReferenceGroups anchorPrefix="border-color" css={borderColorReferenceCss} groupDataAttribute="data-family" groups={groups} scopeAttribute={borderColorReferenceScope} title={tokenReferenceTitles.themeTokens} />;
 }
 
-const borderColorSamples = [
-  { className: "border border-color:teal-500", children: "teal" },
-  { className: "border border-color:blue-500", children: "blue" },
-  { className: "border border-t-color:pink-500", children: "pink top" },
-  { className: "border border-color:red-800/50", children: "50% alpha" },
-  { className: "border border-color:current", children: "current" },
-  { className: "border border-color:$line|#0f766e", children: "var fallback" },
-  { className: "border border-color:red", children: "named" },
-  { className: "border border-color:[#abc]", children: "arbitrary" },
-] as const;
+const borderColorExampleBaseClassName = "border border-width:4 border-style:solid";
+const borderColorSourceHint = "border-color:black border-color:white border-t-color:pink-500 border-x-color:teal-500";
+
+function borderColorSample(className: string, children?: ReactNode, style?: CSSProperties): BorderSample {
+  return {
+    children: children ?? tokenValueFromClassName(className),
+    className,
+    sampleClassName: `${borderColorExampleBaseClassName} ${className}`,
+    style,
+  };
+}
+
+const borderColorSamples = {
+  arbitrary: borderColorSample("border-color:[lab(50%_40_59.5)]", "arbitrary", { color: "#fff" }),
+  current: borderColorSample("border-color:current", "currentColor", { color: "#0f766e" }),
+  functionColor: borderColorSample("border-color:rgb(0,0,0)", "color fn"),
+  inlineAxis: borderColorSample("border-x-color:teal-500", "inline"),
+  inlineStart: borderColorSample("border-s-color:jade-500", "inline start"),
+  named: borderColorSample("border-color:red", "named color"),
+  opacityArbitrary: borderColorSample("border-color:[#abc]/30", "30% alpha"),
+  opacityPalette: borderColorSample("border-color:blue-500/50", "50% alpha"),
+  paletteBlue: borderColorSample("border-color:blue-500", "palette"),
+  paletteTeal: borderColorSample("border-color:teal-500", "palette"),
+  topEdge: borderColorSample("border-t-color:pink-500", "top"),
+  transparent: borderColorSample("border-color:transparent", "transparent"),
+  variable: borderColorSample("border-color:$line|#0f766e", "var fallback"),
+} as const;
 
 const borderColorExampleGroups: readonly CoreExampleGroup<BorderSample>[] = [
   {
-    title: "border-color",
-    note: "Use palette tokens for stable border colors that follow TeaCSS theme variables.",
-    samples: borderColorSamples.slice(0, 2),
+    title: "Theme palette",
+    note: "Use palette tokens for stable border colors that follow TeaCSS theme variables. The value resolves to a --color-* custom property, so the visual system stays centralized.",
+    samples: [borderColorSamples.paletteBlue, borderColorSamples.paletteTeal],
   },
   {
-    title: "border-color",
+    title: "Directional prefixes",
     note: "Physical and logical edge prefixes override one side or axis while the base border keeps the other edges readable.",
-    samples: borderColorSamples.slice(2, 3),
+    samples: [borderColorSamples.topEdge, borderColorSamples.inlineAxis, borderColorSamples.inlineStart],
   },
   {
-    title: "border-color",
-    note: "Add /NN when the same color needs alpha, or use current when the border should follow the element text color.",
-    samples: borderColorSamples.slice(3, 5),
+    title: "Opacity suffix",
+    note: "Add /NN when the same color needs alpha. TeaCSS emits a color-mix() form, which keeps the source color token readable.",
+    samples: [borderColorSamples.opacityPalette, borderColorSamples.opacityArbitrary],
   },
   {
-    title: "border-color",
+    title: "CSS variable fallback",
     note: "Use $name|fallback when the border color is supplied at runtime but still needs a predictable fallback color.",
-    samples: borderColorSamples.slice(5, 6),
+    samples: [borderColorSamples.variable],
   },
   {
-    title: "border-color",
-    note: "Raw CSS color keywords and bracketed arbitrary colors work when the value is not part of the TeaCSS theme palette.",
-    samples: borderColorSamples.slice(6),
+    title: "CSS color keywords and functions",
+    note: "Raw CSS color keywords and color functions can be passed through directly when the value is not part of the TeaCSS theme palette.",
+    samples: [borderColorSamples.named, borderColorSamples.functionColor],
+  },
+  {
+    title: "Arbitrary color",
+    note: "Use bracket syntax for a complete CSS value that needs spaces or newer color syntax. Underscores inside brackets become spaces.",
+    samples: [borderColorSamples.arbitrary],
+  },
+  {
+    title: "Special color behavior",
+    note: "transparent removes the line color while preserving border geometry. current follows currentColor, which is useful when border and foreground state should move together.",
+    samples: [borderColorSamples.transparent, borderColorSamples.current],
   },
 ];
 
-const borderColorExamplesNote = "Each row focuses on one border-color authoring form: theme palette, directional edges, opacity, CSS variables, CSS keywords, and arbitrary colors.";
-const borderColorReferenceNote = "Theme palette tokens, CSS color keywords, TeaCSS-supported input forms, directional forms, and global keywords for border-color.";
+const borderColorExamplesNote = "Each example focuses on one authoring form: theme palette colors, directional prefixes, opacity, CSS variables, raw CSS colors, arbitrary values, and special color behavior.";
+const borderColorReferenceNote = "Complete list of theme palette tokens, CSS color keywords, TeaCSS-supported input forms, directional forms, and global keywords. Open when you need the full generated surface.";
 
 function BorderColorExamplesSection() {
-  return <CoreExampleGroups groups={borderColorExampleGroups} listAttribute="data-bordercolor-example-list" renderSamples={(group) => <BorderSamples samples={group.samples} />} rowAttribute="data-bordercolor-example-row" />;
+  return <CoreExampleGroups groups={borderColorExampleGroups} listAttribute="data-bordercolor-example-list" renderSamples={(group) => <BorderSamples samples={group.samples} />} rowAttribute="data-bordercolor-example-row" sourceHint={borderColorSourceHint} />;
 }
 
 const borderRepeatGuidanceRows = rowsForGeneratedGuidance(bordersTable, "border-repeat", (value) => borderRepeatGuidance(value));
@@ -985,7 +1090,13 @@ export function BorderWidthDemo() {
 
 export function BorderColorDemo() {
   return (
-    <DemoCanvasWithReference title="border-color" intro="Sets the border line color from the palette or CSS color grammar. Pair it with a width so the color is visible." examplesNote={borderColorExamplesNote} reference={<BorderColorTokenReference />} referenceNote={borderColorReferenceNote}>
+    <DemoCanvasWithReference
+      title="border-color"
+      intro="Line color from the palette, plus directional prefixes, alpha, CSS variable fallback, transparent, and currentColor forms. The sections below show common examples, input form examples, and the grouped token reference."
+      examplesNote={borderColorExamplesNote}
+      reference={<BorderColorTokenReference />}
+      referenceNote={borderColorReferenceNote}
+    >
       <BorderColorExamplesSection />
     </DemoCanvasWithReference>
   );
@@ -1127,59 +1238,8 @@ function outlineColorReferenceRow(value: string, cssValue: string, guidance: Rea
   return outlineReferenceRow(`outline-color:${value}`, `outline-color:${cssValue};`, guidance);
 }
 
-type PaletteSwatchRow = GeneratedGuidanceRow & {
-  family: string;
-  step: string;
-};
-
-function parsePaletteSwatch(row: GeneratedGuidanceRow): PaletteSwatchRow | null {
-  const dash = row.value.lastIndexOf("-");
-  if (dash <= 0) return null;
-  const family = row.value.slice(0, dash);
-  const step = row.value.slice(dash + 1);
-  if (!/^\d+$/.test(step)) return null;
-  return { ...row, family, step };
-}
-
-const paletteRamp: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 3, alignItems: "center" };
-const paletteRampSwatch: CSSProperties = { width: 11, height: 11, borderRadius: 2, outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)", outlineOffset: -1 };
-
-function outlineColorValue(row: GeneratedGuidanceRow) {
-  return row.css?.match(/outline-color:([^;]+);/)?.[1]?.trim();
-}
-
-function OutlineColorRampPreview({ rows }: { rows: readonly PaletteSwatchRow[] }) {
-  return (
-    <div style={paletteRamp}>
-      {rows.map((row) => (
-        <span key={row.className} style={{ ...paletteRampSwatch, backgroundColor: outlineColorValue(row) }} data-step={row.step} />
-      ))}
-    </div>
-  );
-}
-
 const outlineColorGuidanceRows = rowsForGeneratedGuidance(bordersTable, "outline-color", (value, className) => borderGuidance("outline-color", value, className));
-const outlineColorPaletteGroups = (() => {
-  const groups = new Map<string, PaletteSwatchRow[]>();
-  const special: GeneratedGuidanceRow[] = [];
-
-  for (const row of outlineColorGuidanceRows) {
-    const swatchRow = parsePaletteSwatch(row);
-    if (!swatchRow) {
-      special.push(row);
-      continue;
-    }
-
-    const rows = groups.get(swatchRow.family);
-    if (rows) rows.push(swatchRow);
-    else groups.set(swatchRow.family, [swatchRow]);
-  }
-
-  return {
-    palettes: Array.from(groups, ([family, rows]) => ({ family, rows })),
-    special,
-  };
-})();
+const outlineColorPaletteGroups = colorPaletteGroups(outlineColorGuidanceRows);
 const outlineColorCssKeywordRows = withAdditionalRows(outlineColorPaletteGroups.special, [
   outlineColorReferenceRow("red", "red", "Passes the CSS red color keyword through as the outline color."),
   outlineColorReferenceRow("auto", "auto", "Lets the browser choose the outline color."),
@@ -1204,7 +1264,7 @@ function OutlineColorTokenReference() {
       title: group.family,
       dataValue: group.family,
       hideTitle: true,
-      preview: <OutlineColorRampPreview rows={group.rows} />,
+      preview: <ColorRampPreview rows={group.rows} />,
       tokenColumns: 6,
       rows: referenceRows(group.rows),
     })),
