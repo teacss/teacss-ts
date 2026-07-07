@@ -21,6 +21,15 @@ describe("RuleDemo", () => {
     expect(html.includes("rule:$rule")).toEqual(true);
     expect(html.includes("column-rule:$rule")).toEqual(true);
     expect(html.includes("row-rule:$rule")).toEqual(true);
+    expect(countOccurrences(html, 'data-example-layout="rule"')).toEqual(9);
+    expect(html.includes('data-example-mode="default-rule"')).toEqual(true);
+    expect(html.includes('data-rule-axis="rule"')).toEqual(true);
+    expect(html.includes('data-rule-axis="column"')).toEqual(true);
+    expect(html.includes('data-rule-axis="row"')).toEqual(true);
+    expect(html.includes('data-rule-width="2"')).toEqual(true);
+    expect(html.includes('data-rule-style="solid"')).toEqual(true);
+    expect(html.includes('data-rule-style="dashed"')).toEqual(true);
+    expect(html.includes("--preview-rule:rgba(15, 118, 110, 0.62)")).toEqual(true);
     expect(html.includes("--preview-column-rule:transparent")).toEqual(true);
     expect(html.includes("--preview-row-rule:transparent")).toEqual(true);
   });

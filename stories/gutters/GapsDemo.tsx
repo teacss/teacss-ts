@@ -164,6 +164,15 @@ const continuousBreakGuide = "rgba(15, 118, 110, 0.82)";
 
 type RuleAxis = "rule" | "column" | "row";
 
+type RuleLineStyle = "dashed" | "dotted" | "double" | "solid";
+
+type RulePreview = {
+  axis: RuleAxis;
+  color?: string;
+  lineStyle?: RuleLineStyle;
+  width?: number;
+};
+
 type InsetPreview = {
   axis: RuleAxis;
   capInset: number;
@@ -178,8 +187,6 @@ type OverlapPreview = {
   rowColor: string;
   topAxis: OverlapAxis;
 };
-
-type RuleLineStyle = "dashed" | "dotted" | "double" | "solid";
 
 type StylePreview = {
   axis: RuleAxis;
@@ -203,17 +210,20 @@ type VisibilityItemsPreview = {
   mode: VisibilityItemsMode;
 };
 
+type GapExampleLayout = "break" | "inset" | "overlap" | "rule" | "style" | "visibility" | "width";
+
 type GapExampleSample = {
   token: string;
   columnColor?: string;
   columnColorAlt?: string;
   insetPreview?: InsetPreview;
   junctionColor?: string;
-  layout?: "break" | "inset" | "overlap" | "style" | "visibility" | "width";
+  layout?: GapExampleLayout;
   overlapPreview?: OverlapPreview;
   rowColor?: string;
   rowColorAlt?: string;
   mode?: string;
+  rulePreview?: RulePreview;
   stylePreview?: StylePreview;
   visibilityPreview?: VisibilityItemsPreview;
   widthPreview?: WidthPreview;
@@ -462,6 +472,7 @@ function GutterCoreExamples({ groups }: { groups: readonly GapExampleGroup[] }) 
                 layout={sample.layout}
                 mode={sample.mode}
                 overlapPreview={sample.overlapPreview}
+                rulePreview={sample.rulePreview}
                 stylePreview={sample.stylePreview}
                 visibilityPreview={sample.visibilityPreview}
                 widthPreview={sample.widthPreview}
@@ -493,6 +504,40 @@ export function GapsSourceScanAnchors() {
 function breakOverlayStyle(mode: string | undefined) {
   if (mode === "none") return { ...continuousBreakOverlayStyle, "--preview-continuous-rule": continuousBreakGuide } as CSSProperties;
   if (mode === "intersection") return junctionBreakOverlayStyle;
+}
+
+function ruleGuide(axis: RuleAxis, width = 2, lineStyle: RuleLineStyle = "solid", color = activeRuleGuide): Omit<GapExampleSample, "mode" | "token"> {
+  return {
+    columnColor: inactiveRuleGuide,
+    columnColorAlt: inactiveRuleGuide,
+    layout: "rule",
+    rowColor: inactiveRuleGuide,
+    rowColorAlt: inactiveRuleGuide,
+    rulePreview: { axis, color, lineStyle, width },
+  };
+}
+
+function RuleShorthandOverlay({ preview }: { preview: RulePreview }) {
+  const lineStyle = preview.lineStyle ?? "solid";
+  const lineWidth = preview.width ?? 2;
+  const lineOffset = boardRuleThicknessPx / 2 - lineWidth / 2;
+  const showColumn = preview.axis !== "row";
+  const showRow = preview.axis !== "column";
+
+  return (
+    <span aria-hidden data-rule-axis={preview.axis} style={styleOverlayStyle}>
+      {showColumn
+        ? boardColumnRuleX.map((left) => (
+            <span key={`column-${left}`} data-rule-line="column" data-rule-style={lineStyle} data-rule-width={lineWidth} style={{ ...styleLineStyle, left: left + lineOffset, top: 0, height: boardContentHeightPx, borderLeftColor: "var(--preview-rule)", borderLeftStyle: lineStyle, borderLeftWidth: lineWidth }} />
+          ))
+        : null}
+      {showRow
+        ? boardRowRuleY.map((top) => (
+            <span key={`row-${top}`} data-rule-line="row" data-rule-style={lineStyle} data-rule-width={lineWidth} style={{ ...styleLineStyle, left: 0, top: top + lineOffset, width: boardContentWidthPx, borderTopColor: "var(--preview-rule)", borderTopStyle: lineStyle, borderTopWidth: lineWidth }} />
+          ))
+        : null}
+    </span>
+  );
 }
 
 function insetGuide(axis: RuleAxis, capInset: number, junctionInset = 0, color = activeRuleGuide): Omit<GapExampleSample, "mode" | "token"> {
@@ -680,6 +725,7 @@ function GapBoard({
   layout,
   mode,
   overlapPreview,
+  rulePreview,
   stylePreview,
   visibilityPreview,
   widthPreview,
@@ -692,9 +738,10 @@ function GapBoard({
   rowColorAlt?: string;
   insetPreview?: InsetPreview;
   junctionColor?: string;
-  layout?: "break" | "inset" | "overlap" | "style" | "visibility" | "width";
+  layout?: GapExampleLayout;
   mode?: string;
   overlapPreview?: OverlapPreview;
+  rulePreview?: RulePreview;
   stylePreview?: StylePreview;
   visibilityPreview?: VisibilityItemsPreview;
   widthPreview?: WidthPreview;
@@ -718,6 +765,11 @@ function GapBoard({
       ? {
           "--preview-overlap-column-rule": overlapPreview.columnColor,
           "--preview-overlap-row-rule": overlapPreview.rowColor,
+        }
+      : {}),
+    ...(rulePreview
+      ? {
+          "--preview-rule": rulePreview.color ?? activeRuleGuide,
         }
       : {}),
     ...(stylePreview
@@ -758,6 +810,7 @@ function GapBoard({
       {overlayStyle ? <span aria-hidden style={overlayStyle} /> : null}
       {layout === "inset" && insetPreview ? <InsetRuleOverlay preview={insetPreview} /> : null}
       {layout === "overlap" && overlapPreview ? <OverlapRuleOverlay preview={overlapPreview} /> : null}
+      {layout === "rule" && rulePreview ? <RuleShorthandOverlay preview={rulePreview} /> : null}
       {layout === "style" && stylePreview ? <RuleStyleOverlay preview={stylePreview} /> : null}
       {layout === "visibility" && visibilityPreview ? <RuleVisibilityItemsOverlay preview={visibilityPreview} /> : null}
       {layout === "width" && widthPreview ? <RuleWidthOverlay preview={widthPreview} /> : null}
@@ -775,12 +828,6 @@ function variableColorGuide(axis: RuleAxis) {
   if (axis === "column") return { columnColor: variableRuleGuide, columnColorAlt: blueRuleGuide, rowColor: inactiveRuleGuide, rowColorAlt: inactiveRuleGuide };
   if (axis === "row") return { columnColor: inactiveRuleGuide, columnColorAlt: inactiveRuleGuide, rowColor: variableRuleGuide, rowColorAlt: blueRuleGuide };
   return { columnColor: variableRuleGuide, columnColorAlt: blueRuleGuide, rowColor: variableRuleGuide, rowColorAlt: blueRuleGuide };
-}
-
-function axisColor(axis: RuleAxis) {
-  if (axis === "column") return { columnColor: activeRuleGuide, rowColor: inactiveRuleGuide };
-  if (axis === "row") return { columnColor: inactiveRuleGuide, rowColor: activeRuleGuide };
-  return { columnColor: activeRuleGuide, rowColor: activeRuleGuide };
 }
 
 function BreakDemo() {
@@ -828,32 +875,32 @@ function RuleDemoBase() {
     {
       title: "Default rule",
       note: "Bare rule turns on the default gap decoration rule across column and row gaps.",
-      samples: [{ token: "rule", ...axisColor("rule") }],
+      samples: [{ token: "rule", ...ruleGuide("rule"), mode: "default-rule" }],
     },
     {
       title: "Axis shorthands",
       note: "column-rule targets column gaps; row-rule targets row gaps. The preview hides the untouched axis so the direction is clear.",
       samples: [
-        { token: "column-rule", ...axisColor("column") },
-        { token: "row-rule", ...axisColor("row") },
+        { token: "column-rule", ...ruleGuide("column"), mode: "axis-rule" },
+        { token: "row-rule", ...ruleGuide("row"), mode: "axis-rule" },
       ],
     },
     {
       title: "Complete rule lists",
       note: "Bracket values keep width, style, and color together when a full gap-rule list is clearer than separate longhands.",
       samples: [
-        { token: "rule:[2px_solid_red]", columnColor: redRuleGuide, rowColor: redRuleGuide },
-        { token: "column-rule:[2px_solid_red]", columnColor: redRuleGuide, rowColor: inactiveRuleGuide },
-        { token: "row-rule:[thin_dashed_currentColor]", columnColor: inactiveRuleGuide, rowColor: currentRuleGuide },
+        { token: "rule:[2px_solid_red]", ...ruleGuide("rule", 2, "solid", redRuleGuide), mode: "rule-list" },
+        { token: "column-rule:[2px_solid_red]", ...ruleGuide("column", 2, "solid", redRuleGuide), mode: "rule-list" },
+        { token: "row-rule:[thin_dashed_currentColor]", ...ruleGuide("row", 1, "dashed", currentRuleGuide), mode: "rule-list" },
       ],
     },
     {
       title: "Variable-backed lists",
       note: "Value-side variables can hold complete gap-rule lists for all axes or a single axis.",
       samples: [
-        { token: "rule:$rule", columnColor: currentRuleGuide, rowColor: currentRuleGuide },
-        { token: "column-rule:$rule", columnColor: currentRuleGuide, rowColor: inactiveRuleGuide },
-        { token: "row-rule:$rule", columnColor: inactiveRuleGuide, rowColor: currentRuleGuide },
+        { token: "rule:$rule", ...ruleGuide("rule", 2, "solid", currentRuleGuide), mode: "variable-rule" },
+        { token: "column-rule:$rule", ...ruleGuide("column", 2, "solid", currentRuleGuide), mode: "variable-rule" },
+        { token: "row-rule:$rule", ...ruleGuide("row", 2, "solid", currentRuleGuide), mode: "variable-rule" },
       ],
     },
   ];
