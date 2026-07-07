@@ -1,4 +1,4 @@
-import { type ClassValue, createGenerator, type GenerateOptions, type GenerateResult, LAYER_DEFAULT, LAYER_DYNAMIC, LAYER_IMPORTS, LAYER_PREFLIGHTS, LAYER_PROPERTIES, LAYER_SHORTCUTS, type PresetOrFactoryAwaitable, type TeacssGenerator, type UserConfig, type UserConfigDefaults } from "@teacss/core";
+import { type ClassValue, createGenerator, type GenerateOptions, type GenerateResult, LAYER_DYNAMIC, LAYER_IMPORTS, LAYER_PREFLIGHTS, LAYER_PROPERTIES, LAYER_SHORTCUTS, LAYER_UTILITIES, type PresetOrFactoryAwaitable, type TeacssGenerator, type UserConfig, type UserConfigDefaults } from "@teacss/core";
 
 export type RuleTesterInput = string | string[] | Set<string>;
 export type RuleTesterMergeInput = ClassValue | ClassValue[];
@@ -37,7 +37,7 @@ export interface RuleTester<Theme extends object = object> {
   preflights: RuleTesterLayerGetter;
   shortcuts: RuleTesterLayerGetter;
   dynamic: RuleTesterLayerGetter;
-  default: RuleTesterLayerGetter;
+  utilities: RuleTesterLayerGetter;
   rule: (input: RuleTesterInput, options?: RuleTesterGenerateOptions) => Promise<string | undefined>;
   shortcut: (input: RuleTesterInput, options?: RuleTesterGenerateOptions) => Promise<string | undefined>;
   matched: (input: RuleTesterInput, options?: RuleTesterGenerateOptions) => Promise<Set<string>>;
@@ -49,7 +49,7 @@ export interface RuleTester<Theme extends object = object> {
   assertPreflights: RuleTesterLayerAssert;
   assertShortcuts: RuleTesterLayerAssert;
   assertDynamic: RuleTesterLayerAssert;
-  assertDefault: RuleTesterLayerAssert;
+  assertUtilities: RuleTesterLayerAssert;
   assertRule: (input: RuleTesterInput, expected: string, options?: RuleTesterAssertOptions) => Promise<GenerateResult<Set<string>>>;
   assertShortcut: (input: RuleTesterInput, expected: string, options?: RuleTesterAssertOptions) => Promise<GenerateResult<Set<string>>>;
   assertMatched: (input: RuleTesterInput, expected: string[], options?: RuleTesterGenerateOptions) => Promise<GenerateResult<Set<string>>>;
@@ -129,8 +129,8 @@ export async function createTester<Theme extends object = object>(input: CreateT
       return tester.layer(input, LAYER_DYNAMIC, generate);
     },
 
-    async default(input, generate) {
-      return tester.layer(input, LAYER_DEFAULT, generate);
+    async utilities(input, generate) {
+      return tester.layer(input, LAYER_UTILITIES, generate);
     },
 
     async rule(input, generate) {
@@ -181,8 +181,8 @@ export async function createTester<Theme extends object = object>(input: CreateT
       return tester.assertLayer(input, LAYER_DYNAMIC, expected, assertOptions);
     },
 
-    async assertDefault(input, expected, assertOptions = {}) {
-      return tester.assertLayer(input, LAYER_DEFAULT, expected, assertOptions);
+    async assertUtilities(input, expected, assertOptions = {}) {
+      return tester.assertLayer(input, LAYER_UTILITIES, expected, assertOptions);
     },
 
     async assertRule(input, expected, assertOptions = {}) {

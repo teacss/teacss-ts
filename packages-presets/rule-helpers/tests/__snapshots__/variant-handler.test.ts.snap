@@ -1,7 +1,7 @@
 // Bun Snapshot v1, https://bun.sh/docs/test/snapshots
 
 exports[`variants variant context is propagated 1`] = `
-"/* layer: default */
+"/* layer: utilities */
 .foo{name:bar;}
 /* layer: variant */
 @supports{
@@ -10,7 +10,7 @@ exports[`variants variant context is propagated 1`] = `
 `;
 
 exports[`variants selector section is merged in order 1`] = `
-"/* layer: default */
+"/* layer: utilities */
 .prefix .pre\\:back\\:foo::pseudo,
 .prefix .replaced,
 .prefix .replaced::pseudo,
@@ -18,14 +18,14 @@ exports[`variants selector section is merged in order 1`] = `
 `;
 
 exports[`variants variant can stack 1`] = `
-"/* layer: default */
+"/* layer: utilities */
 .append-one\\:append-two\\:append-three\\:foo > :append-three > :append-two > :append-one,
 .append-one\\:prepend-three\\:prepend-two\\:foo > :append-one + :prepend-three + :prepend-two,
 .prepend-one\\:prepend-two\\:prepend-three\\:foo + :prepend-one + :prepend-two + :prepend-three{name:bar;}"
 `;
 
 exports[`variants noMerge on variant 1`] = `
-"/* layer: default */
+"/* layer: utilities */
 .foo,
 .var-a\\:foo::a,
 .var-b\\:foo::b{name:bar;}
@@ -40,12 +40,12 @@ exports[`variants noMerge variant with shortcut 1`] = `
 `;
 
 exports[`variants selector match can be ordered 1`] = `
-"/* layer: default */
+"/* layer: utilities */
 .override{name:bar;}"
 `;
 
 exports[`variants multiple handlers for single variant 1`] = `
-"/* layer: default */
+"/* layer: utilities */
 .prefix1 .pre\\:foo,
 .prefix2 .pre\\:foo{name:bar;}"
 `;

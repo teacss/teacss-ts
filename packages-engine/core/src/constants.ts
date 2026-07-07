@@ -1,9 +1,9 @@
-export const LAYER_DEFAULT = "default";
 export const LAYER_DYNAMIC = "dynamic";
 export const LAYER_IMPORTS = "imports";
 export const LAYER_PROPERTIES = "properties";
 export const LAYER_PREFLIGHTS = "preflights";
 export const LAYER_SHORTCUTS = "shortcuts";
+export const LAYER_UTILITIES = "utilities";
 
 export const DEFAULT_LAYERS = {
   [LAYER_IMPORTS]: -200,
@@ -11,5 +11,5 @@ export const DEFAULT_LAYERS = {
   [LAYER_PREFLIGHTS]: -100,
   [LAYER_SHORTCUTS]: -10,
   [LAYER_DYNAMIC]: -1,
-  [LAYER_DEFAULT]: 0,
+  [LAYER_UTILITIES]: 0,
 };

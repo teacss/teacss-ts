@@ -1,7 +1,7 @@
 // Bun Snapshot v1, https://bun.sh/docs/test/snapshots
 
 exports[`rule-raw basic 1`] = `
-"/* layer: default */
+"/* layer: utilities */
 .before{content:before;}
 /* return a string to take full control of the generated CSS */
 /* this also means you have to take care of all the things yourself */

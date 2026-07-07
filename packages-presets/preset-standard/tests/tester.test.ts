@@ -114,7 +114,7 @@ describe("rule tester", () => {
           ["imported", { color: "red" }, { layer: LAYER_IMPORTS }],
           ["property", { color: "blue" }, { layer: LAYER_PROPERTIES }],
           ["dynamic-layer", { color: "green" }, { layer: LAYER_DYNAMIC }],
-          ["default-layer", { color: "black" }],
+          ["utilities-layer", { color: "black" }],
           ["text:red", { color: "red" }],
         ],
         shortcuts: {
@@ -136,14 +136,14 @@ describe("rule tester", () => {
     expect(await tester.preflights("", { preflights: true })).toBe(".preflight{color:red;}");
     expect(await tester.shortcuts("btn")).toBe(".btn{color:red;}");
     expect(await tester.dynamic("dynamic-layer")).toBe(".dynamic-layer{color:green;}");
-    expect(await tester.default("default-layer")).toBe(".default-layer{color:black;}");
+    expect(await tester.utilities("utilities-layer")).toBe(".utilities-layer{color:black;}");
 
     await tester.assertImports("imported", ".imported{color:red;}");
     await tester.assertProperties("property", ".property{color:blue;}");
     await tester.assertPreflights("", ".preflight{color:red;}", { generate: { preflights: true } });
     await tester.assertShortcuts("btn", ".btn{color:red;}");
     await tester.assertDynamic("dynamic-layer", ".dynamic-layer{color:green;}");
-    await tester.assertDefault("default-layer", ".default-layer{color:black;}");
+    await tester.assertUtilities("utilities-layer", ".utilities-layer{color:black;}");
   });
 
   it("reports css assertion failures", () => {

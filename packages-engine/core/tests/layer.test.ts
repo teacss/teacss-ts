@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { createGenerator, DEFAULT_LAYERS, LAYER_DEFAULT, LAYER_DYNAMIC, LAYER_SHORTCUTS } from "../src";
+import { createGenerator, DEFAULT_LAYERS, LAYER_DYNAMIC, LAYER_SHORTCUTS, LAYER_UTILITIES } from "../src";
 
 describe("layers (#17)", () => {
   it("DEFAULT_LAYERS matches the proposal order", () => {
@@ -9,13 +9,13 @@ describe("layers (#17)", () => {
       preflights: -100,
       shortcuts: -10,
       dynamic: -1,
-      default: 0,
+      utilities: 0,
     });
-    // ascending order => default emitted last (highest precedence)
+    // ascending order => utilities emitted last (highest precedence)
     const ordered = Object.entries(DEFAULT_LAYERS)
       .sort((a, b) => a[1] - b[1])
       .map(([k]) => k);
-    expect(ordered[ordered.length - 1]).toBe(LAYER_DEFAULT);
+    expect(ordered[ordered.length - 1]).toBe(LAYER_UTILITIES);
   });
 
   it("emits layers in ascending order; a later layer wins by source position", async () => {
@@ -26,11 +26,11 @@ describe("layers (#17)", () => {
       ],
     });
     const { css } = await gen.generate("base top", { preflights: false, minify: true });
-    // shortcuts (-10) come before default (0)
+    // shortcuts (-10) come before utilities (0)
     expect(css.indexOf(".base")).toBeLessThan(css.indexOf(".top"));
   });
 
-  it("a default-layer utility is emitted after a lower layer (can override it)", async () => {
+  it("a utilities-layer utility is emitted after a lower layer (can override it)", async () => {
     const gen = await createGenerator({
       rules: [
         ["dyn", { color: "red" }, { layer: LAYER_DYNAMIC }],
@@ -63,7 +63,7 @@ describe("layers (#17)", () => {
     const res = await gen.generate("sc df", { preflights: false, minify: true });
     expect(res.getLayer(LAYER_SHORTCUTS)).toContain(".sc");
     expect(res.getLayer(LAYER_SHORTCUTS)).not.toContain(".df");
-    expect(res.getLayer(LAYER_DEFAULT)).toContain(".df");
+    expect(res.getLayer(LAYER_UTILITIES)).toContain(".df");
   });
 
   it("outputToCssLayers wraps each layer in a native @layer block, in cascade order", async () => {
@@ -77,10 +77,10 @@ describe("layers (#17)", () => {
     const { css } = await gen.generate("sc df", { preflights: false, minify: true });
     // each used layer is wrapped in its own native @layer block
     expect(css).toMatch(/@layer\s+shortcuts\s*\{/);
-    expect(css).toMatch(/@layer\s+default\s*\{/);
-    // blocks appear in ascending layer order (shortcuts -10 before default 0),
-    // which establishes the native cascade precedence (default wins)
-    expect(css.indexOf("@layer shortcuts")).toBeLessThan(css.indexOf("@layer default"));
+    expect(css).toMatch(/@layer\s+utilities\s*\{/);
+    // blocks appear in ascending layer order (shortcuts -10 before utilities 0),
+    // which establishes the native cascade precedence (utilities wins)
+    expect(css.indexOf("@layer shortcuts")).toBeLessThan(css.indexOf("@layer utilities"));
   });
 
   it("without outputToCssLayers, no native @layer blocks are emitted", async () => {
@@ -98,7 +98,7 @@ describe("layers (#17)", () => {
 
   it("custom layers map overrides default ordering", async () => {
     const gen = await createGenerator({
-      layers: { late: 50, early: -50, [LAYER_DEFAULT]: 0 },
+      layers: { late: 50, early: -50, [LAYER_UTILITIES]: 0 },
       rules: [
         ["e", { color: "red" }, { layer: "early" }],
         ["l", { color: "blue" }, { layer: "late" }],

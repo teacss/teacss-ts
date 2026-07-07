@@ -82,7 +82,7 @@ it("async function presets with async nested presets", async () => {
   });
   const { css } = await uno.generate("foo bar baz", { preflights: false });
   expect(css).toMatchInlineSnapshot(`
-    "/* layer: default */
+    "/* layer: utilities */
     .foo{name:bar2;}
     .bar{name:bar3;}
     .baz{name:bar4;}"

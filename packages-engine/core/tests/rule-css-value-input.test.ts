@@ -7,7 +7,7 @@ it("rule-css-value-input", async () => {
   });
   const { css } = await uno.generate("static-rule");
   expect(css).toMatchInlineSnapshot(`
-    "/* layer: default */
+    "/* layer: utilities */
     .static-rule{background-color:blue;}
     .static-rule{color:red;}
     css raw string"

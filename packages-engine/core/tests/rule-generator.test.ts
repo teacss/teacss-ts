@@ -18,7 +18,7 @@ it("rule-generator", async () => {
     ],
   });
   expect((await uno.generate("rule")).css).toMatchInlineSnapshot(`
-      "/* layer: default */
+      "/* layer: utilities */
       .rule{color:red;}
       .rule{font-size:12px;}"
     `);
@@ -45,7 +45,7 @@ it("rule-generator async", async () => {
     ],
   });
   expect((await uno.generate("rule")).css).toMatchInlineSnapshot(`
-      "/* layer: default */
+      "/* layer: utilities */
       .rule{color:red;}
       .rule{font-size:12px;}
       .rule{font-weight:bold;}"
@@ -80,7 +80,7 @@ it("rule-generator bail out", async () => {
     ],
   });
   expect((await uno.generate("rule-bail rule-red")).css).toMatchInlineSnapshot(`
-      "/* layer: default */
+      "/* layer: utilities */
       .rule-bail{content:"fallback";}
       .rule-red{color:red;}
       .rule-red{font-size:12px;}"

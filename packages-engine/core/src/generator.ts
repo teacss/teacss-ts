@@ -1,6 +1,6 @@
 import { version } from "../package.json";
 import { resolveConfig } from "./config";
-import { LAYER_DEFAULT, LAYER_PREFLIGHTS } from "./constants";
+import { LAYER_PREFLIGHTS, LAYER_UTILITIES } from "./constants";
 import { buildDynamicIndex, type DynamicRuleIndex } from "./dynamic-index";
 import type { Merger } from "./merge";
 import { createMerger } from "./merge";
@@ -283,7 +283,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
 
     const nl = minify ? "" : "\n";
 
-    const layerSet = new Set<string>([LAYER_DEFAULT]);
+    const layerSet = new Set<string>([LAYER_UTILITIES]);
     const matched = extendedInfo ? new Map<string, ExtendedTokenInfo<Theme>>() : new Set<string>();
 
     const sheet = new Map<string, StringifiedUtil<Theme>[]>();
@@ -352,7 +352,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
       return alias === null ? null : (alias ?? layer);
     };
 
-    const getLayer = (layer: string = LAYER_DEFAULT) => {
+    const getLayer = (layer: string = LAYER_UTILITIES) => {
       if (layerCache[layer]) return layerCache[layer];
 
       let css = Array.from(sheet)
@@ -360,7 +360,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
         .map(([parent, items]) => {
           const size = items.length;
           const sorted: PreparedRule[] = items
-            .filter((i) => (i[4]?.layer || LAYER_DEFAULT) === layer)
+            .filter((i) => (i[4]?.layer || LAYER_UTILITIES) === layer)
             .sort((a, b) => {
               return (
                 a[0] - b[0] || // rule index

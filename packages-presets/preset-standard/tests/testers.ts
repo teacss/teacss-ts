@@ -42,9 +42,9 @@ export function assertDynamic(input: string, expected: string) {
   });
 }
 
-export function assertDefault(input: string, expected: string) {
+export function assertUtilities(input: string, expected: string) {
   it(`${input}`, async () => {
-    await tester.assertDefault(input, expected);
+    await tester.assertUtilities(input, expected);
   });
 }
 

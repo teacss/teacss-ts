@@ -24,7 +24,7 @@ it("basic variants", async () => {
 
   const { css } = await uno.generate("v-text-red", { preflights: false });
   expect(css).toMatchInlineSnapshot(`
-    "/* layer: default */
+    "/* layer: utilities */
     .v-text-red{color:red;}"
   `);
 });
@@ -57,7 +57,7 @@ it("variants with multiple returns", async () => {
 
   const { css } = await uno.generate("v-text-red", { preflights: false });
   expect(css).toMatchInlineSnapshot(`
-    "/* layer: default */
+    "/* layer: utilities */
     .v-text-red{color:red;}
     .v-text-red{color:green;}"
   `);
@@ -103,7 +103,7 @@ it("variants with multiple returns with selector modifier", async () => {
 
   const { css } = await uno.generate("hover:v-text-red", { preflights: false });
   expect(css).toMatchInlineSnapshot(`
-    "/* layer: default */
+    "/* layer: utilities */
     .hover\\:v-text-red:hover{color:red;}
     .hover\\:v-text-red:foo:hover{color:green;}"
   `);
@@ -154,7 +154,7 @@ it("variants with multiple returns with partial match", async () => {
 
   const { css } = await uno.generate("v-text-red", { preflights: false });
   expect(css).toMatchInlineSnapshot(`
-    "/* layer: default */
+    "/* layer: utilities */
     .v-text-red:hover{color:red;}
     .v-text-red:hover:foo{color:green;}"
   `);

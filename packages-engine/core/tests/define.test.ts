@@ -71,7 +71,7 @@ describe("definePreset", () => {
 
     const { css } = await uno.generate("text-fn1 text-fn2 text-static text-option");
     expect(css).toMatchInlineSnapshot(`
-        "/* layer: default */
+        "/* layer: utilities */
         .text-fn1{color:red;}
         .text-fn2{color:green;}
         .text-static{color:blue;}

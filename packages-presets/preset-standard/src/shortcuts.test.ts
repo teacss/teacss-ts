@@ -64,13 +64,13 @@ describe("shortcuts (#18)", () => {
     expect(css).toContain("color:red");
   });
 
-  it("shortcuts land in the shortcuts layer, not default", async () => {
+  it("shortcuts land in the shortcuts layer, not utilities", async () => {
     const g = await gen({
       rules: [["text:red", { color: "red" }]],
       shortcuts: { btn: "text:red" },
     });
     const res = await g.generate("btn", { preflights: false, minify: true });
     expect(res.getLayer("shortcuts")).toContain(".btn");
-    expect(res.getLayer("default")).not.toContain(".btn");
+    expect(res.getLayer("utilities")).not.toContain(".btn");
   });
 });

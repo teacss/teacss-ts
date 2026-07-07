@@ -638,7 +638,7 @@ export interface OutputCssLayersOptions {
   /**
    * Force output all css layers, even if they are not used.
    *
-   * @example `@layer theme, preflights, [unused-layer], default;`
+   * @example `@layer theme, preflights, [unused-layer], utilities;`
    */
   allLayers?: boolean;
 }

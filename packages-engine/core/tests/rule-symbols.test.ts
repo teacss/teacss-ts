@@ -92,7 +92,7 @@ it("variants", async () => {
   });
 
   expect((await uno1.generate("color-red")).css).toMatchInlineSnapshot(`
-      "/* layer: default */
+      "/* layer: utilities */
       .color-red{color:red;}
       @supports (display: grid){
       .color-red:hover{color:red;}
@@ -131,7 +131,7 @@ it("parent", async () => {
     ],
   });
   expect((await uno1.generate("color-red")).css).toMatchInlineSnapshot(`
-      "/* layer: default */
+      "/* layer: utilities */
       .color-red{color:red;}
       @supports (display: flex){
       .color-red{color:red;}
@@ -160,7 +160,7 @@ it("selector", async () => {
     ],
   });
   expect((await uno1.generate("color-red")).css).toMatchInlineSnapshot(`
-      "/* layer: default */
+      "/* layer: utilities */
       .color-red{color:red;}
       .color-red:hover{color:lighten(red, 10%);}"
     `);
@@ -227,7 +227,7 @@ it("sort", async () => {
     ],
   });
   expect((await uno1.generate("color-red")).css).toMatchInlineSnapshot(`
-      "/* layer: default */
+      "/* layer: utilities */
       .b{color:red;}
       .a{color:green;}"
     `);
@@ -251,7 +251,7 @@ it("hoist static rule", async () => {
   });
   const { css } = await uno.generate("foo", { preflights: false });
   expect(css).toMatchInlineSnapshot(`
-    "/* layer: default */
+    "/* layer: utilities */
     .foo{color:red;}
     @media (min-width: 640px){
     .foo:hover{color:blue;}
@@ -294,7 +294,7 @@ it("custom css body with apply variants", async () => {
   });
 
   expect((await uno.generate("hover:foo")).css).toMatchInlineSnapshot(`
-    "/* layer: default */
+    "/* layer: utilities */
     .hover\\:foo:hover{
         color: blue;
         .bar {
