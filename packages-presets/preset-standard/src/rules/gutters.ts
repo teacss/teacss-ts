@@ -1,9 +1,8 @@
 import { type Rule, type RuleContext } from "@teacss/core";
 import * as constants from "../constants";
 import { colorHandler, h, makeShorthandRules, makeStaticRules, resolveThemeVariable } from "../helpers";
+import { DEFAULT_BORDER_RULE } from "../primitives";
 import type { Theme } from "../types";
-
-const DEFAULT_GAP_RULE = "1px solid var(--color-border, #D9D9D9)";
 
 function spacingScale(theme: Theme, size: string): string | number | undefined {
   return resolveThemeVariable(theme, "spacing", size) ?? h.bracket.cssvar.spacing.global.rem(size);
@@ -15,9 +14,9 @@ function spacingScale(theme: Theme, size: string): string | number | undefined {
  * Inset endpoint controls stay out of presetStandard until the draft settles.
  */
 export const gutters: Rule<Theme>[] = [
-  ...makeShorthandRules("rule", DEFAULT_GAP_RULE),
-  ...makeShorthandRules("rule-x", DEFAULT_GAP_RULE, { property: "column-rule" }),
-  ...makeShorthandRules("rule-y", DEFAULT_GAP_RULE, { property: "row-rule" }),
+  ...makeShorthandRules("rule", DEFAULT_BORDER_RULE),
+  ...makeShorthandRules("rule-x", DEFAULT_BORDER_RULE, { property: "column-rule" }),
+  ...makeShorthandRules("rule-y", DEFAULT_BORDER_RULE, { property: "row-rule" }),
 
   ...makeStaticRules("rule-break", constants.gapRuleBreakValues),
   ...makeStaticRules("rule-x-break", constants.gapRuleBreakValues, { property: "column-rule-break" }),

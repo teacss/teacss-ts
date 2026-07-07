@@ -1,13 +1,13 @@
 import { type CSSObject, type Rule, type RuleContext } from "@teacss/core";
 import * as constants from "../constants";
 import { applyColor, cornerMap, type DirectionKey, directionKeys, directionMap, h, isDirectionKey, makeShorthandRules, makeStaticRules, radiusConflictKeys, radiusCornersForConflict, resolveThemeVariable } from "../helpers";
+import { DEFAULT_BORDER_RULE } from "../primitives";
 import type { Theme } from "../types";
 
 type BorderDirectionKey = Exclude<DirectionKey, "">;
 type BorderComponent = "width" | "style";
 
 const BORDER_DIRECTION_KEYS = directionKeys.filter((key): key is BorderDirectionKey => key !== "");
-const DEFAULT_BORDER = "1px solid var(--color-border, #D9D9D9)";
 const BORDER_DIRECTION_PATTERN = `(?:${BORDER_DIRECTION_KEYS.join("|")})`;
 const OPTIONAL_BORDER_DIRECTION_PATTERN = `${BORDER_DIRECTION_PATTERN}?`;
 const BORDER_PROPERTY_PREFIX_BY_DIRECTION = Object.fromEntries(directionKeys.map((direction) => [direction, `border${directionMap[direction][0]}`])) as Record<DirectionKey, string>;
@@ -52,7 +52,7 @@ function borderWidthValue(value: string): string {
 }
 
 function borderShorthandStaticRules(): Rule<Theme>[] {
-  return directionKeys.flatMap((direction) => makeShorthandRules(`border${direction ? `-${direction}` : ""}`, DEFAULT_BORDER, { property: BORDER_PROPERTY_PREFIX_BY_DIRECTION[direction] }));
+  return directionKeys.flatMap((direction) => makeShorthandRules(`border${direction ? `-${direction}` : ""}`, DEFAULT_BORDER_RULE, { property: BORDER_PROPERTY_PREFIX_BY_DIRECTION[direction] }));
 }
 
 function radiusValue(value: string, theme: Theme): string | number | undefined {
