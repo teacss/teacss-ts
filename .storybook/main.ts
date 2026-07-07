@@ -28,6 +28,36 @@ const standardStoryIndexer: Indexer = {
 // Storybook's static indexer cannot see the name returned by standardStory().
 const experimentalIndexers: StorybookConfig["experimental_indexers"] = async (indexers = []) => [standardStoryIndexer, ...indexers.filter((indexer) => indexer !== standardStoryIndexer)];
 
+const legacyStoryRedirectScript = `
+  <script>
+    (() => {
+      const legacyStoryIds = new Map([
+        ["standard-gutters--column-gap", "standard-gutters--gap"],
+        ["standard-gutters--row-gap", "standard-gutters--gap"]
+      ]);
+      const storyPathPrefix = "/story/";
+      const url = new URL(window.location.href);
+      const id = url.searchParams.get("id");
+      const path = url.searchParams.get("path");
+      const nextId = id == null ? null : legacyStoryIds.get(id);
+      const nextPathId = path == null || !path.startsWith(storyPathPrefix) ? null : legacyStoryIds.get(path.slice(storyPathPrefix.length));
+      let changed = false;
+
+      if (nextId != null) {
+        url.searchParams.set("id", nextId);
+        changed = true;
+      }
+
+      if (nextPathId != null) {
+        url.searchParams.set("path", "/story/" + nextPathId);
+        changed = true;
+      }
+
+      if (changed) window.location.replace(url.toString());
+    })();
+  </script>
+`;
+
 const config: StorybookConfig = {
   stories: ["../stories/**/*.stories.@(js|jsx|mjs|ts|tsx)"],
 
@@ -50,6 +80,10 @@ const config: StorybookConfig = {
     name: "storybook-react-rsbuild",
     options: {},
   },
+
+  managerHead: (head) => `${head}${legacyStoryRedirectScript}`,
+
+  previewHead: (head) => `${head}${legacyStoryRedirectScript}`,
 
   previewBody: (body) => `
     <style>

@@ -9,3 +9,15 @@ describe("Storybook manager config", () => {
     expect(/navSize:\s*220\b/.test(source)).toEqual(true);
   });
 });
+
+describe("Storybook preview config", () => {
+  it("redirects old gutter gap iframe ids without indexing legacy stories", () => {
+    const source = readFileSync(".storybook/main.ts", "utf8");
+
+    expect(source).toContain("standard-gutters--column-gap");
+    expect(source).toContain("standard-gutters--row-gap");
+    expect(source).toContain("standard-gutters--gap");
+    expect(source).toContain('searchParams.get("id")');
+    expect(source).toContain("window.location.replace");
+  });
+});

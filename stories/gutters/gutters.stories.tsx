@@ -1,6 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { standardStory } from "../_vocab/standardStory";
-import { propRender } from "../_vocab/vocabRender";
 import { GapDemo } from "../flexbox/FlexboxDemo";
 import { RuleBreakDemo, RuleColorDemo, RuleDemo, RuleInsetDemo, RuleOverlapDemo, RuleStyleDemo, RuleVisibilityItemsDemo, RuleWidthDemo } from "./GapsDemo";
 
@@ -12,21 +11,6 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Gap: Story = standardStory("gutters", "gap", GapDemo);
-
-const legacyGapStory = (name: "column-gap" | "row-gap"): Story => ({
-  name,
-  render: propRender("gutters", "gap", GapDemo),
-  parameters: {
-    docs: {
-      disable: true,
-    },
-  },
-});
-
-// Keep old direct Storybook URLs loadable after column-gap and row-gap merged into gap.
-export const ColumnGap: Story = legacyGapStory("column-gap");
-export const RowGap: Story = legacyGapStory("row-gap");
-
 export const Rule: Story = standardStory("gutters", "rule", RuleDemo);
 export const RuleBreak: Story = standardStory("gutters", "rule-break", RuleBreakDemo);
 export const RuleColor: Story = standardStory("gutters", "rule-color", RuleColorDemo);

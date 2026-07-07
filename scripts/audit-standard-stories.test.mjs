@@ -73,8 +73,8 @@ describe("audit-standard-stories", () => {
     expect(stories.some((story) => story.property === "row-gap")).toEqual(false);
     expect(stories.some((story) => story.property === "column-rule")).toEqual(false);
     expect(stories.some((story) => story.property === "row-rule")).toEqual(false);
-    expect(storySource).toContain("export const ColumnGap");
-    expect(storySource).toContain("export const RowGap");
+    expect(storySource).not.toContain("export const ColumnGap");
+    expect(storySource).not.toContain("export const RowGap");
     expect(storySource).not.toContain('standardStory("gutters", "column-gap"');
     expect(storySource).not.toContain('standardStory("gutters", "row-gap"');
   });
