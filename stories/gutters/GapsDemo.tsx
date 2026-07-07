@@ -23,12 +23,6 @@ const breakTokens = {
   row: ["row-rule-break:normal", "row-rule-break:none", "row-rule-break:intersection"] as const,
 };
 
-const ruleTokens = {
-  rule: ["rule", "rule:[2px_solid_red]", "rule:$rule"] as const,
-  column: ["column-rule", "column-rule:[2px_solid_red]", "column-rule:$rule"] as const,
-  row: ["row-rule", "row-rule:[thin_dashed_currentColor]", "row-rule:$rule"] as const,
-};
-
 const insetTokens = {
   rule: ["rule-inset:2", "rule-inset:[2px_4px/6px_8px]", "rule-inset:$inset"] as const,
   column: ["column-rule-inset:2", "column-rule-inset:[2px_4px/6px_8px]", "column-rule-inset:$inset"] as const,
@@ -62,6 +56,10 @@ const widthTokens = {
 const overlapTokens = ["rule-overlap:row-over-column", "rule-overlap:column-over-row"] as const;
 const gutterReferenceScope = "data-gutter-color-token-reference";
 const gutterColorReferenceCss = tokenReferenceNaturalColumnsCss(gutterReferenceScope, 6);
+const activeRuleGuide = "rgba(15, 118, 110, 0.62)";
+const inactiveRuleGuide = "transparent";
+const redRuleGuide = "rgba(220, 38, 38, 0.72)";
+const currentRuleGuide = "color-mix(in oklab, currentColor 72%, transparent)";
 
 type GapExampleSample = {
   token: string;
@@ -362,9 +360,9 @@ function GapBoard({ token, columnColor = "#0f766e66", rowColor = "#0f766e66", mo
 }
 
 function axisColor(axis: RuleAxis) {
-  if (axis === "column") return { columnColor: "#0f766e99" };
-  if (axis === "row") return { rowColor: "#0f766e99" };
-  return { columnColor: "#0f766e99", rowColor: "#0f766e99" };
+  if (axis === "column") return { columnColor: activeRuleGuide, rowColor: inactiveRuleGuide };
+  if (axis === "row") return { columnColor: inactiveRuleGuide, rowColor: activeRuleGuide };
+  return { columnColor: activeRuleGuide, rowColor: activeRuleGuide };
 }
 
 function ruleFamilyGroups(tokens: Record<RuleAxis, readonly string[]>, labels: Record<RuleAxis, string>, note: string): GapExampleGroup[] {
@@ -387,7 +385,40 @@ function BreakDemo() {
 }
 
 function RuleDemoBase() {
-  const labels = { rule: "rule", column: "column-rule", row: "row-rule" };
+  const groups: GapExampleGroup[] = [
+    {
+      title: "Default rule",
+      note: "Bare rule turns on the default gap decoration rule across column and row gaps.",
+      samples: [{ token: "rule", ...axisColor("rule") }],
+    },
+    {
+      title: "Axis shorthands",
+      note: "column-rule targets column gaps; row-rule targets row gaps. The preview hides the untouched axis so the direction is clear.",
+      samples: [
+        { token: "column-rule", ...axisColor("column") },
+        { token: "row-rule", ...axisColor("row") },
+      ],
+    },
+    {
+      title: "Complete rule lists",
+      note: "Bracket values keep width, style, and color together when a full gap-rule list is clearer than separate longhands.",
+      samples: [
+        { token: "rule:[2px_solid_red]", columnColor: redRuleGuide, rowColor: redRuleGuide },
+        { token: "column-rule:[2px_solid_red]", columnColor: redRuleGuide, rowColor: inactiveRuleGuide },
+        { token: "row-rule:[thin_dashed_currentColor]", columnColor: inactiveRuleGuide, rowColor: currentRuleGuide },
+      ],
+    },
+    {
+      title: "Variable-backed lists",
+      note: "Value-side variables can hold complete gap-rule lists for all axes or a single axis.",
+      samples: [
+        { token: "rule:$rule", columnColor: currentRuleGuide, rowColor: currentRuleGuide },
+        { token: "column-rule:$rule", columnColor: currentRuleGuide, rowColor: inactiveRuleGuide },
+        { token: "row-rule:$rule", columnColor: inactiveRuleGuide, rowColor: currentRuleGuide },
+      ],
+    },
+  ];
+
   return (
     <DemoCanvasWithReference
       title="rule"
@@ -396,7 +427,7 @@ function RuleDemoBase() {
       reference={<GutterTokenReference property="rule" cssKeywordValues={[]} />}
       referenceNote="Supported bracket, variable, and global keyword forms for rule, column-rule, and row-rule."
     >
-      <GutterCoreExamples groups={ruleFamilyGroups(ruleTokens, labels, "Use the bare shorthand for the default rule, or pass a complete rule list when width, style, and color belong together.")} />
+      <GutterCoreExamples groups={groups} />
     </DemoCanvasWithReference>
   );
 }
