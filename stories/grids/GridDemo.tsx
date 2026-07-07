@@ -3,7 +3,7 @@ import { cssWideGuidanceRows } from "../_shared/cssWideKeywords";
 import { DemoCanvasWithReference, DemoSection } from "../_shared/DemoCanvas";
 import { demoSampleLabelClassName, demoCompactFrameClassName as frameClassName } from "../_shared/DemoPrimitives";
 import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
-import { type RuleReferenceGroup, rulePreviewRowClassName } from "../_shared/RuleTokenGallery";
+import { type RuleReferenceGroup, type RuleReferenceSubgroup, rulePreviewRowClassName } from "../_shared/RuleTokenGallery";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
 import { BrowserGatedCssNote } from "../_shared/SupportNotes";
 import { isGlobalKeywordValue, referenceRows, rowsByValue, tokenValueFromClassName, withAdditionalRows } from "../_shared/tokenReferenceRows";
@@ -160,14 +160,94 @@ function isGridDemoSection(child: ReactNode): child is React.ReactElement<GridDe
   return isValidElement<GridDemoSectionProps>(child) && child.type === DemoSection;
 }
 
+function titleCase(value: string) {
+  return value
+    .replace(/[_-]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .replace(/\b\w/g, (letter) => letter.toUpperCase());
+}
+
+function firstClassToken(label: string) {
+  return label.trim().split(/\s+/)[0] ?? "";
+}
+
+function firstTokenValue(label: string) {
+  return tokenValueFromClassName(firstClassToken(label));
+}
+
+function gridExampleTitle(label: string, property: string): ReactNode {
+  const value = firstTokenValue(label);
+
+  if (property === "grid-columns") {
+    if (label.includes("through")) return "Column count scale";
+    if (value.startsWith("$")) return "Custom column tracks";
+    return `${value} column${value === "1" ? "" : "s"}`;
+  }
+
+  if (property === "grid-rows") {
+    if (label.includes("through")) return "Row count scale";
+    if (value.startsWith("$")) return "Custom row tracks";
+    return `${value} row${value === "1" ? "" : "s"}`;
+  }
+
+  if (property === "grid-auto-flow") {
+    if (value === "row") return "Row flow";
+    if (value === "column") return "Column flow";
+    if (value === "dense") return "Dense packing";
+    return `${titleCase(value)} packing`;
+  }
+
+  if (property === "grid-auto-columns" || property === "grid-auto-rows") {
+    const axis = property === "grid-auto-columns" ? "column" : "row";
+    if (value.startsWith("$")) return `Variable implicit ${axis}`;
+    if (value.startsWith("[")) return `Arbitrary implicit ${axis}`;
+    if (value === "fr") return `Flexible implicit ${axis}`;
+    return `${titleCase(value)} implicit ${axis}`;
+  }
+
+  if (property === "grid-area") {
+    if (label.includes("inside")) return "Named area placement";
+    if (value === "auto") return "Auto placement";
+    return "Line-area placement";
+  }
+
+  if (property === "grid-column" || property === "grid-row") {
+    if (value.includes("span")) return "Span from auto placement";
+    return "Line range placement";
+  }
+
+  if (property === "grid-column-span" || property === "grid-row-span") {
+    const axis = property === "grid-column-span" ? "column" : "row";
+    if (value === "full") return `Full ${axis} span`;
+    return `Span ${value} ${axis}${value === "1" ? "" : "s"}`;
+  }
+
+  if (property === "grid-column-start" || property === "grid-column-end" || property === "grid-row-start" || property === "grid-row-end") {
+    const axis = property.includes("column") ? "Column" : "Row";
+    const edge = property.endsWith("start") ? "start" : "end";
+    return `${axis} ${edge} line ${value}`;
+  }
+
+  if (property === "grid-areas") {
+    if (value === "none") return "Clear named template";
+    return "Named area template";
+  }
+
+  if (value.startsWith("$")) return "CSS variable value";
+  if (value.startsWith("[")) return "Arbitrary value";
+  return titleCase(value);
+}
+
 function gridExampleGroupsFromChildren(children: ReactNode, fallbackTitle: ReactNode, fallbackNote: ReactNode) {
+  const property = typeof fallbackTitle === "string" ? fallbackTitle : "";
   const groups: GridExampleGroup[] = [];
   const leading: ReactNode[] = [];
 
   for (const child of Children.toArray(children)) {
     if (isGridDemoSection(child)) {
       groups.push({
-        title: fallbackTitle,
+        title: gridExampleTitle(child.props.label, property),
         note: child.props.note,
         samples: [child.props.children],
       });
@@ -237,11 +317,41 @@ function GridTokenReference({
   );
   const groups: RuleReferenceGroup[] = [];
 
+  function cssPropertyFromRow(row: GridReferenceRow) {
+    const declaration = row.css?.split(";", 1)[0] ?? "";
+    const colonIndex = declaration.indexOf(":");
+    return colonIndex === -1 ? row.className.split(":", 1)[0] : declaration.slice(0, colonIndex);
+  }
+
+  function sectionsForRows(sectionRows: readonly GridReferenceRow[]): RuleReferenceSubgroup[] {
+    const sections: RuleReferenceSubgroup[] = [];
+    const indexes = new Map<string, number>();
+
+    for (const row of sectionRows) {
+      const prefix = row.className.split(":", 1)[0];
+      const title = cssPropertyFromRow(row);
+      const key = `${prefix}\0${title}`;
+      let index = indexes.get(key);
+      if (index == null) {
+        index = sections.length;
+        indexes.set(key, index);
+        sections.push({ title, dataValue: prefix, rows: [] });
+      }
+      sections[index] = {
+        ...sections[index],
+        rows: [...sections[index].rows, ...referenceRows([row])],
+      };
+    }
+
+    return sections;
+  }
+
   if (cssKeywordRows.length) {
     groups.push({
       title: tokenReferenceTitles.cssKeywords,
       dataValue: "css-keywords",
-      rows: referenceRows(cssKeywordRows),
+      rows: [],
+      sections: sectionsForRows(cssKeywordRows),
     });
   }
 
@@ -249,7 +359,8 @@ function GridTokenReference({
     groups.push({
       title: tokenReferenceTitles.supportedForms,
       dataValue: "supported-forms",
-      rows: referenceRows(supportedRows),
+      rows: [],
+      sections: sectionsForRows(supportedRows),
     });
   }
 
@@ -257,11 +368,12 @@ function GridTokenReference({
     groups.push({
       title: tokenReferenceTitles.globalKeywords,
       dataValue: "global-keywords",
-      rows: referenceRows(globalKeywordRows),
+      rows: [],
+      sections: sectionsForRows(globalKeywordRows),
     });
   }
 
-  return <TokenReferenceGroups anchorPrefix={anchorPrefix} groups={groups} />;
+  return <TokenReferenceGroups anchorPrefix={anchorPrefix} groupDataAttribute="data-family" groups={groups} />;
 }
 
 function GridCanvas({
