@@ -366,6 +366,69 @@ function CornerShapeTokenReference() {
   return <StandardGeneratedTokenReference anchorPrefix="borders-corner-shape" property="corner-shape" rows={cornerShapeGuidanceRows} />;
 }
 
+const cornerExampleBaseClassName = "border-width:4 border-style:solid border-color:teal-500";
+const cornerExampleSampleStyle = { ...box, minWidth: 140, textAlign: "center" } as const;
+const cornerExamplesNote = "Each example focuses on one corner authoring form: all corners, physical side shorthands, logical side shorthands, physical corners, logical corners, and supported value forms.";
+const cornerSourceHint =
+  "corner:none corner:2x corner:[14px_bevel] corner:[14px_scoop] corner:[14px_notch] corner-t:[10px_26px_scoop_notch] corner-r:[14px_bevel] corner-b:[14px_scoop] corner-l:[14px_notch] corner-s:[14px_bevel] corner-e:[14px_scoop] corner-u:[14px_notch] corner-d:2x corner-tl:[18px_superellipse(2)] corner-tr:[14px_scoop] corner-br:[14px_notch] corner-bl:[14px_bevel] corner-ss:[14px_bevel] corner-se:[18px_superellipse(2)] corner-es:[14px_scoop] corner-ee:[14px_notch] corner:$corner";
+
+function cornerSample(className: string, children?: ReactNode, style?: CSSProperties): BorderSample {
+  return {
+    children: children ?? tokenValueFromClassName(className),
+    className,
+    sampleClassName: `${cornerExampleBaseClassName} ${className}`,
+    style,
+  };
+}
+
+function CornerSamples({ samples }: { samples: readonly BorderSample[] }) {
+  return <BorderSamples samples={samples} sampleStyle={cornerExampleSampleStyle} />;
+}
+
+const cornerExampleGroups: readonly CoreExampleGroup<BorderSample>[] = [
+  {
+    title: "All corners",
+    note: "corner:* writes the W3C corner shorthand for every corner. Use a radius value alone for round corners, or pair radius and shape in bracket syntax.",
+    samples: [cornerSample("corner:2x", "radius scale"), cornerSample("corner:[14px_bevel]", "bevel"), cornerSample("corner:[14px_scoop]", "scoop"), cornerSample("corner:[14px_notch]", "notch")],
+  },
+  {
+    title: "Physical side shorthands",
+    note: "corner-t:, corner-r:, corner-b:, and corner-l: target the two corners on a physical side.",
+    samples: [cornerSample("corner-t:[10px_26px_scoop_notch]", "top pair"), cornerSample("corner-r:[14px_bevel]", "right pair"), cornerSample("corner-b:[14px_scoop]", "bottom pair"), cornerSample("corner-l:[14px_notch]", "left pair")],
+  },
+  {
+    title: "Logical side shorthands",
+    note: "corner-s:, corner-e:, corner-u:, and corner-d: target inline-start, inline-end, block-start, and block-end corner pairs.",
+    samples: [cornerSample("corner-s:[14px_bevel]", "inline start"), cornerSample("corner-e:[14px_scoop]", "inline end"), cornerSample("corner-u:[14px_notch]", "block start"), cornerSample("corner-d:2x", "block end")],
+  },
+  {
+    title: "Physical corners",
+    note: "Physical corner tokens target one concrete corner using tl, tr, br, and bl.",
+    samples: [cornerSample("corner-tl:[18px_superellipse(2)]", "top left"), cornerSample("corner-tr:[14px_scoop]", "top right"), cornerSample("corner-br:[14px_notch]", "bottom right"), cornerSample("corner-bl:[14px_bevel]", "bottom left")],
+  },
+  {
+    title: "Logical corners",
+    note: "Logical single-corner tokens use ss, se, es, and ee for start-start, start-end, end-start, and end-end.",
+    samples: [cornerSample("corner-ss:[14px_bevel]", "start start"), cornerSample("corner-se:[18px_superellipse(2)]", "start end"), cornerSample("corner-es:[14px_scoop]", "end start"), cornerSample("corner-ee:[14px_notch]", "end end")],
+  },
+  {
+    title: "Supported value forms",
+    note: "corner accepts none, radius scale tokens, bracketed radius-plus-shape values, CSS variables, and global cascade keywords.",
+    samples: [cornerSample("corner:none", "none"), cornerSample("corner:2x", "scale"), cornerSample("corner:[14px_bevel]", "bracket"), cornerSample("corner:$corner", "variable", { "--corner": "14px bevel" } as CSSProperties)],
+  },
+];
+
+function CornerExamplesSection() {
+  return <CoreExampleGroups groups={cornerExampleGroups} listAttribute="data-corner-example-list" renderSamples={(group) => <CornerSamples samples={group.samples} />} rowAttribute="data-corner-example-row" sourceHint={cornerSourceHint} />;
+}
+
+const cornerGuidanceRows = rowsForGeneratedGuidance(bordersTable, "corner", (value, className) => borderGuidance("corner", value, className));
+const cornerReferenceNote = "Radius values, corner shape keywords, TeaCSS-supported forms, directional corner prefixes, and global keywords. Open when you need the full generated surface.";
+
+function CornerTokenReference() {
+  return <StandardGeneratedTokenReference anchorPrefix="borders-corner" property="corner" rows={cornerGuidanceRows} />;
+}
+
 function borderRadiusGuidance(value: string, className: string) {
   const target = radiusTarget(className);
   const sideShorthand = isRadiusSideShorthand(className);
@@ -930,28 +993,10 @@ export function CornerShapeDemo() {
 }
 
 export function CornerDemo() {
-  const sample = { ...box, minWidth: 140, textAlign: "center" } as const;
   return (
-    <BorderCanvas title="corner" intro="Sets radius and corner shape together using the W3C corner shorthands." property="corner" label="corner:" note="corner:* combines the radius value and the corner-shape value. Use radius-style side and corner shorthands when targeting a subset of corners.">
-      <BrowserGatedCssNote property="corner" value="14px bevel" effect="a guaranteed live corner shorthand rendering" />
-      <DemoSection label="corner:[14px_bevel]" note="All corners get a 14px radius and a bevel shape in one shorthand.">
-        <div className="corner:[14px_bevel] border-width:4 border-style:solid border-color:teal-500" style={sample}>
-          radius + bevel
-        </div>
-      </DemoSection>
-
-      <DemoSection label="corner-t:[10px_26px_scoop_notch]" note="The top side gets two radius values and two shape values.">
-        <div className="corner-t:[10px_26px_scoop_notch] border-width:4 border-style:solid border-color:teal-500" style={sample}>
-          top shorthand
-        </div>
-      </DemoSection>
-
-      <DemoSection label="corner-se:[18px_superellipse(2)]" note="Logical corner shorthands use the ss/se/es/ee corner code pair and follow writing mode instead of physical top/left names.">
-        <div className="corner-se:[18px_superellipse(2)] border-width:4 border-style:solid border-color:teal-500" style={sample}>
-          logical corner
-        </div>
-      </DemoSection>
-    </BorderCanvas>
+    <DemoCanvasWithReference title="corner" intro="Sets radius and corner shape together using the W3C corner shorthands." examplesNote={cornerExamplesNote} reference={<CornerTokenReference />} referenceNote={cornerReferenceNote}>
+      <CornerExamplesSection />
+    </DemoCanvasWithReference>
   );
 }
 

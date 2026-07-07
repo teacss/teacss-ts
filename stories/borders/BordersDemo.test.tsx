@@ -110,6 +110,21 @@ describe("Border demos", () => {
 });
 
 describe("Corner demos", () => {
+  it("organizes corner core examples like spacing with concrete groups", () => {
+    const html = renderToStaticMarkup(<CornerDemo />);
+
+    expect(countOccurrences(html, 'data-corner-example-row=""')).toEqual(6);
+    expect(html.includes(">All corners</h4>")).toEqual(true);
+    expect(html.includes(">Physical side shorthands</h4>")).toEqual(true);
+    expect(html.includes(">Logical side shorthands</h4>")).toEqual(true);
+    expect(html.includes(">Physical corners</h4>")).toEqual(true);
+    expect(html.includes(">Logical corners</h4>")).toEqual(true);
+    expect(html.includes(">Supported value forms</h4>")).toEqual(true);
+    expect(html.includes("corner-s:[14px_bevel]")).toEqual(true);
+    expect(html.includes("corner-ss:[14px_bevel]")).toEqual(true);
+    expect(html.includes("corner:[14px_bevel]")).toEqual(true);
+  });
+
   it("organizes corner-shape core examples like spacing with concrete groups", () => {
     const html = renderToStaticMarkup(<CornerShapeDemo />);
 
