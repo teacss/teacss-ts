@@ -1,4 +1,4 @@
-import type { Rule } from "@teacss/core";
+import type { CSSObject, CSSValueInput, Rule } from "@teacss/core";
 import * as constants from "../constants";
 import { colorHandler, defineProperty, h } from "../helpers";
 import type { Theme } from "../types";
@@ -6,13 +6,21 @@ import type { Theme } from "../types";
 const OUTLINE_STYLE_VAR = "var(--T-outline-style, solid)";
 const OUTLINE_STYLE_PROP = defineProperty("--T-outline-style");
 
+function outlineOutput(css: CSSObject): (CSSValueInput | string)[] {
+  return [css, OUTLINE_STYLE_PROP];
+}
+
+function outlineWidthOutput(width: string | number): (CSSValueInput | string)[] {
+  return outlineOutput({ "outline-width": width, "outline-style": OUTLINE_STYLE_VAR });
+}
+
 export const outlines: Rule<Theme>[] = [
-  ["outline", [{ "outline-width": "1px", "outline-style": OUTLINE_STYLE_VAR }, OUTLINE_STYLE_PROP] as never],
+  ["outline", outlineWidthOutput("1px")],
   [
     /^outline-width:(.+)$/,
     (([, d]: string[]) => {
       const w = (constants.outlineWidthKeywords as readonly string[]).includes(d) ? d : h.bracket.cssvar.global.px(d);
-      return w == null ? undefined : [{ "outline-width": w, "outline-style": OUTLINE_STYLE_VAR }, OUTLINE_STYLE_PROP];
+      return w == null ? undefined : outlineWidthOutput(w);
     }) as never,
     { autocomplete: ["outline-width:<num>", "outline-width:(thin|medium|thick)"] },
   ],
@@ -20,7 +28,7 @@ export const outlines: Rule<Theme>[] = [
     /^outline-style:(.+)$/,
     (([, s]: string[]) => {
       const v = (constants.outlineStyleValues as readonly string[]).includes(s) ? s : h.bracket.cssvar(s);
-      return v == null ? undefined : [{ "--T-outline-style": v, "outline-style": v }, OUTLINE_STYLE_PROP];
+      return v == null ? undefined : outlineOutput({ "--T-outline-style": v, "outline-style": v });
     }) as never,
     { autocomplete: "outline-style:[]" },
   ],
