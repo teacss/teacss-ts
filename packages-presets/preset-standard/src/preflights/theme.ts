@@ -5,7 +5,7 @@ import { camelToKebab } from "../helpers/camelToKebab";
 import type { ModeSelectors, PresetStandardOptions, Theme } from "../types";
 
 /** Flatten a color palette to `--color-<name>-<step>` entries. */
-function paletteToEntries(colors: NonNullable<Theme["colors"]>): Record<string, string> {
+function paletteToEntries(colors: NonNullable<Theme["paletteColors"]>): Record<string, string> {
   const out: Record<string, string> = {};
   for (const [name, scale] of Object.entries(colors)) {
     if (!scale) continue;
@@ -13,6 +13,16 @@ function paletteToEntries(colors: NonNullable<Theme["colors"]>): Record<string, 
       if (value == null) continue;
       out[`--color-${name}-${step}`] = value;
     }
+  }
+  return out;
+}
+
+/** Flatten semantic color roles to `--color-<role>` entries. */
+function semanticColorsToEntries(colors: NonNullable<Theme["semanticColors"]>): Record<string, string | number> {
+  const out: Record<string, string | number> = {};
+  for (const [role, value] of Object.entries(colors)) {
+    if (value == null) continue;
+    out[`--color-${role}`] = value;
   }
   return out;
 }
@@ -57,18 +67,21 @@ function createPreflightBase(theme: Theme): NonNullable<Theme["preflightBase"]> 
     }
   }
 
-  // Named color palette → `--color-<name>-<NN>` (#13), i.e. the default mode (#16).
-  if (theme.colors) Object.assign(base, paletteToEntries(theme.colors));
+  // Named color palette -> `--color-<name>-<NN>` (#13), i.e. the default mode (#16).
+  if (theme.paletteColors) Object.assign(base, paletteToEntries(theme.paletteColors));
+
+  // Semantic color roles -> `--color-<role>`.
+  if (theme.semanticColors) Object.assign(base, semanticColorsToEntries(theme.semanticColors));
 
   return base;
 }
 
 /**
- * Mode override CSS (#16). `theme.colors` is the default mode (emitted into the
- * base `:root`); each entry in `theme.modes` overrides palette variables under the
- * mode's class ancestor (`dark`/`light` use the configured selectors). The default
- * mode itself is skipped (it is already the base). OS preference uses `@os-dark` /
- * `@os-light` on utilities, not here.
+ * Mode override CSS (#16). `theme.paletteColors` and `theme.semanticColors` are
+ * the default mode (emitted into the base `:root`); each entry in `theme.modes`
+ * overrides color variables under the mode's class ancestor (`dark`/`light` use
+ * the configured selectors). The default mode itself is skipped (it is already
+ * the base). OS preference uses `@os-dark` / `@os-light` on utilities, not here.
  */
 function createModeCSS(theme: Theme, selectors?: ModeSelectors): string {
   if (!theme.modes) return "";
@@ -76,8 +89,12 @@ function createModeCSS(theme: Theme, selectors?: ModeSelectors): string {
 
   const blocks: string[] = [];
   for (const [mode, def] of Object.entries(theme.modes)) {
-    if (mode === defaultMode || !def?.colors) continue;
-    const body = entriesToCss(Object.entries(paletteToEntries(def.colors)));
+    if (mode === defaultMode || !def) continue;
+    const entries = {
+      ...(def.paletteColors ? paletteToEntries(def.paletteColors) : {}),
+      ...(def.semanticColors ? semanticColorsToEntries(def.semanticColors) : {}),
+    };
+    const body = entriesToCss(Object.entries(entries));
     if (!body) continue;
     blocks.push(`:where(${modeSelector(mode, selectors)}){${body}}`);
   }

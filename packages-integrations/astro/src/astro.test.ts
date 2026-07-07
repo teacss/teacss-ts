@@ -72,7 +72,7 @@ it("loads the CSS entry by default when no inline TeaCSS config is passed", asyn
   await main.configResolved({ command: "serve", root: dir, plugins } as any);
 
   const config = await api.getContext().getConfig();
-  expect(config.theme?.colors?.brand?.["500"]).toBe("#abcabc");
+  expect(config.theme?.paletteColors?.brand?.["500"]).toBe("#abcabc");
 });
 
 it("injects nothing when injectEntry is false", () => {

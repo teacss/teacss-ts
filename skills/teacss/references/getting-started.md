@@ -71,16 +71,20 @@ first, then `./index.css`, then `./src/index.css`.
 @source "./src/**/*.{ts,tsx,html}";
 @custom {
   --color-brand-500: #0f766e;
+  --color-border: var(--color-brand-500);
   --spacing: 0.25rem;
 }
 @custom dark {
   --color-brand-500: #2dd4bf;
+  --color-border: var(--color-brand-500);
 }
 @teacss;
 ```
 
 After registration, `bg-color:brand-500` resolves to
-`var(--color-brand-500)`.
+`var(--color-brand-500)`. The `--color-brand-500` token extends
+`theme.paletteColors`; the `--color-border` role extends
+`theme.semanticColors`.
 
 ## First Utilities To Teach
 

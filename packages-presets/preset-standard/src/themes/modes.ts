@@ -1,9 +1,9 @@
 import type { Theme } from "../types";
 
 /**
- * Non-default mode color overrides (#16). `theme.colors` is the default (light)
- * mode; `dark` provides the full dark ramp for every palette. Users extend or
- * replace via `theme.modes` (deep-merged, #15).
+ * Non-default mode color overrides (#16). `theme.paletteColors` is the default
+ * (light) mode; `dark` provides the full dark ramp for every palette. Users
+ * extend or replace via `theme.modes` (deep-merged, #15).
  *
  * Source: Radix UI dark style in OKLCH, as computed and published on
  * supacolors.studio (community system "Radix UI", dark style), aligned
@@ -11,7 +11,7 @@ import type { Theme } from "../types";
  */
 export const modes = {
   dark: {
-    colors: {
+    paletteColors: {
       gray: {
         "100": "oklch(0.178 0 0)",
         "150": "oklch(0.213 0 0)",

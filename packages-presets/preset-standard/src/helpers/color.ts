@@ -70,7 +70,7 @@ export function resolveColor(color: string, theme: Theme): string | undefined {
   const dash = color.lastIndexOf("-");
   if (dash > 0) {
     const name = color.slice(0, dash);
-    const family = theme.colors?.[name];
+    const family = theme.paletteColors?.[name];
     if (family != null && typeof family === "object") {
       const step = color.slice(dash + 1);
       return (family as Record<string, unknown>)[step] != null ? `var(--color-${name}-${step})` : undefined;

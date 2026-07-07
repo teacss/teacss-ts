@@ -10,7 +10,7 @@ This package expands authoring helpers such as `@apply`, `@screen`,
 ```css
 .button {
   @apply p-x:4 p-y:2 radius:2;
-  color: theme("colors.red.500");
+  color: theme("paletteColors.red.500");
 }
 
 @screen md {

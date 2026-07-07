@@ -28,9 +28,9 @@ const scrollbarHalf =
 export const scrollbars: Rule<Theme>[] = [
   ...makeStaticRules("scrollbar-width", ["auto", "thin", "none", ...globalKeywords]),
   ...makeStaticRules("scrollbar-gutter", ["auto", "stable", "both-edges", ...globalKeywords], { valueMap: { "both-edges": "stable both-edges" } }),
-  [/^scrollbar-color:(.+)$/, scrollbarColor, { autocomplete: "scrollbar-color:$colors" }],
-  [/^scrollbar-thumb:(.+)$/, scrollbarHalf("thumb"), { autocomplete: "scrollbar-thumb:$colors" }],
-  [/^scrollbar-track:(.+)$/, scrollbarHalf("track"), { autocomplete: "scrollbar-track:$colors" }],
+  [/^scrollbar-color:(.+)$/, scrollbarColor, { autocomplete: "scrollbar-color:$paletteColors" }],
+  [/^scrollbar-thumb:(.+)$/, scrollbarHalf("thumb"), { autocomplete: "scrollbar-thumb:$paletteColors" }],
+  [/^scrollbar-track:(.+)$/, scrollbarHalf("track"), { autocomplete: "scrollbar-track:$paletteColors" }],
   [/^scrollbar-width:(.+)$/, ([, v]) => ({ "scrollbar-width": h.bracket.cssvar(v) }), { autocomplete: "scrollbar-width:[]" }],
   [/^scrollbar-gutter:(.+)$/, ([, v]) => ({ "scrollbar-gutter": h.bracket.cssvar(v) }), { autocomplete: "scrollbar-gutter:[]" }],
 ];

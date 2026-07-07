@@ -85,7 +85,7 @@ export const backgrounds: Rule<Theme>[] = [
   ...(["linear", "radial", "conic"] as const).map((type) => [`bg-${type}`, { "background-image": `${type}-gradient(var(--T-bg-gradient-stops))` }] as Rule<Theme>),
   // ── non-gradient longhands ───────────────────────────────────────────────────
   // background-color — `bg-color:` only (no bare `bg:` / `background:` shorthand).
-  [/^bg-color:([^-].*)$/, bgColor, { autocomplete: "bg-color:$colors" }],
+  [/^bg-color:([^-].*)$/, bgColor, { autocomplete: "bg-color:$paletteColors" }],
 
   // Arbitrary-value / css-var fallbacks.
   // background-position: `bg-position:`. Keywords/combos static; <length-percentage> (`rem`)/`[…]`/`$var`/global via fallback.
@@ -172,7 +172,7 @@ export const backgrounds: Rule<Theme>[] = [
     { autocomplete: ["bg-(linear|radial|conic)", "bg-(linear|radial|conic):<num>", "bg-radial:(circle|ellipse|closest-side|farthest-corner)"] },
   ],
   // color stops: bg-from-/via-/to-<color>
-  [/^bg-(from|via|to):(.+)$/, gradientColor as never, { autocomplete: ["bg-(from|via|to):$colors"] }],
+  [/^bg-(from|via|to):(.+)$/, gradientColor as never, { autocomplete: ["bg-(from|via|to):$paletteColors"] }],
   // explicit stop position: bg-from-50%
   [/^bg-(from|via|to)-position:(.+)$/, (([, pos, v]: string[]) => ({ [`--T-bg-gradient-${pos}-position`]: h.bracket.cssvar.percent(v) })) as never, { autocomplete: ["bg-(from|via|to)-position:<percent>"] }],
 ];

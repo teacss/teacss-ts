@@ -3,8 +3,8 @@ import type { EntryCustomBlock } from "./parseEntry";
 export interface CustomToThemeResult {
   /**
    * Theme patch to deep-merge over the preset theme (pass as `createGenerator`'s
-   * `theme`). Base blocks land at `theme.<ns>…`; mode blocks at
-   * `theme.modes.<mode>.<ns>…`. The theme preflight emits the `:root` / `.<mode>`
+   * `theme`). Base blocks land at `theme.<ns>...`; mode blocks at
+   * `theme.modes.<mode>.<ns>...`. The theme preflight emits the `:root` / `.<mode>`
    * CSS from this, so no separate emission is needed.
    */
   theme: Record<string, any>;
@@ -23,15 +23,24 @@ function kebab(s: string): string {
 export interface Namespace {
   /** Var-name prefix, e.g. `color`, `font-family`, `spacing`. */
   prefix: string;
-  /** Theme object key, e.g. `colors`, `fontFamily`, `spacing`. */
+  /** Theme object key, e.g. `paletteColors`, `fontFamily`, `spacing`. */
   key: string;
   /** Colors are 2-level (`name` + `step`); every other scale is 1-level. */
   twoLevel: boolean;
+  /** Semantic color roles share the `--color-*` var namespace with palette colors. */
+  semanticColor?: boolean;
 }
 
 /** Build the var-prefix → theme-key table, longest prefix first (so `inset-shadow` beats `shadow`). */
 export function buildNamespaces(themeKeys: string[]): Namespace[] {
-  return themeKeys.map((key) => ({ key, prefix: key === "colors" ? "color" : kebab(key), twoLevel: key === "colors" })).sort((a, b) => b.prefix.length - a.prefix.length);
+  return themeKeys
+    .map((key) => ({
+      key,
+      prefix: key === "paletteColors" || key === "semanticColors" ? "color" : kebab(key),
+      twoLevel: key === "paletteColors",
+      semanticColor: key === "semanticColors",
+    }))
+    .sort((a, b) => b.prefix.length - a.prefix.length);
 }
 
 export type CustomClassification = { ok: true; nsKey: string; twoLevel: boolean; rest: string; colorName?: string; step?: string } | { ok: false; reason: "unknown-prefix" | "illegal-color-step" };
@@ -42,7 +51,22 @@ export type CustomClassification = { ok: true; nsKey: string; twoLevel: boolean;
  * theme-patch builder and the LSP/build diagnostics so they never drift.
  */
 export function classifyCustomVar(name: string, namespaces: Namespace[]): CustomClassification {
-  const ns = namespaces.find((n) => name === n.prefix || name.startsWith(`${n.prefix}-`));
+  const matches = namespaces.filter((n) => name === n.prefix || name.startsWith(`${n.prefix}-`));
+  const paletteColor = matches.find((n) => n.key === "paletteColors");
+  const semanticColor = matches.find((n) => n.semanticColor);
+
+  if (paletteColor && semanticColor) {
+    const rest = name === "color" ? "" : name.slice("color".length + 1);
+    const dash = rest.lastIndexOf("-");
+    const colorName = dash > 0 ? rest.slice(0, dash) : "";
+    const step = dash > 0 ? rest.slice(dash + 1) : "";
+    if (colorName && COLOR_STEPS.has(step)) return { ok: true, nsKey: paletteColor.key, twoLevel: true, rest, colorName, step };
+    if (colorName && /^\d+$/.test(step)) return { ok: false, reason: "illegal-color-step" };
+    if (rest) return { ok: true, nsKey: semanticColor.key, twoLevel: false, rest };
+    return { ok: false, reason: "unknown-prefix" };
+  }
+
+  const ns = matches[0];
   if (!ns) return { ok: false, reason: "unknown-prefix" };
 
   const rest = name === ns.prefix ? "" : name.slice(ns.prefix.length + 1);
@@ -59,7 +83,7 @@ export function classifyCustomVar(name: string, namespaces: Namespace[]): Custom
 /**
  * Turn parsed `@custom {}` / `@custom <mode> {}` blocks into a theme patch.
  * `themeKeys` are the scale-namespace keys of the resolved preset theme (e.g.
- * `colors`, `spacing`, `radius`, `fontFamily`, …) — they drive the closed
+ * `paletteColors`, `spacing`, `radius`, `fontFamily`, ...) — they drive the closed
  * var-prefix → namespace mapping. Pure: no generator, no I/O.
  */
 export function customToTheme(blocks: EntryCustomBlock[], themeKeys: string[]): CustomToThemeResult {

@@ -32,6 +32,11 @@ interaction utilities.
 Values support theme references, arbitrary values, CSS-wide keywords, the
 trailing `!` important marker, and stacked `@` conditions.
 
+Color theme data is split into `paletteColors` for stepped palette tokens such
+as `--color-red-500` and `semanticColors` for role tokens such as
+`--color-background`, `--color-foreground`, `--color-panel`, and
+`--color-border`. Mode overrides can define either namespace.
+
 ## Status
 
 Pre-1.0. Keep tests and docs aligned when adding or changing utilities.

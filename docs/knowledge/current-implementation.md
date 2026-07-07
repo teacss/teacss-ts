@@ -53,15 +53,18 @@
 
 标准 preset 通过 CSS custom properties 暴露 theme token:
 
-- 颜色 token 形如 `--color-red-500`。
+- 阶梯色板来自 `theme.paletteColors`,颜色 token 形如 `--color-red-500`。
+- 语义颜色来自 `theme.semanticColors`,角色 token 形如 `--color-background`、`--color-foreground`、`--color-panel`、`--color-border`。
 - 间距基数是 `--spacing`。
 - JS theme 的 camelCase key 在 CSS var 中转为 kebab-case,如 `fontFamily` → `--font-family-*`。
-- `@custom dark { ... }` 和 `@custom light { ... }` 生成模式覆盖,默认由 `.dark` / `.light` 触发。
+- `@custom --color-name-step` 注册到 `paletteColors`,`@custom --color-role` 注册到 `semanticColors`;形如 `--color-brand-250` 的非标准数字色阶会诊断但仍照发 CSS var。
+- `@custom dark { ... }` 和 `@custom light { ... }` 生成模式覆盖,默认由 `.dark` / `.light` 触发。模式可以覆盖 `paletteColors` 和 `semanticColors`。
 
 值侧约定:
 
 - scale 是否启用由具体 rule 决定。
 - 颜色 palette 使用 `100…950` 色阶。
+- 默认语义颜色包含 `background`、`foreground`、`panel`、`border`。
 - 颜色后 `/NN` 表示透明度。
 - `$name` 是 value-side CSS var 引用,`$name|fallback` 是 CSS var fallback。
 - `$name:value` 是 property-side CSS var 定义。

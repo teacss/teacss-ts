@@ -39,8 +39,14 @@ context-dependent guessing.
 
 ## Colors
 
-- Palette colors use `name-step`, with steps `100`, `150`, `200`, `300`,
-  `400`, `500`, `600`, `700`, `800`, `850`, `900`, `950`.
+- `theme.paletteColors` defines palette colors as `name-step`, with steps
+  `100`, `150`, `200`, `300`, `400`, `500`, `600`, `700`, `800`, `850`,
+  `900`, `950`.
+- `theme.semanticColors` defines role variables such as `--color-background`,
+  `--color-foreground`, `--color-panel`, and `--color-border`.
+- `@custom --color-brand-500` registers a palette value; `@custom
+  --color-border` registers a semantic color role. Avoid semantic roles ending
+  in numeric palette steps.
 - Raw CSS colors pass through when accepted by the rule:
   `text-color:red`, `text-color:transparent`, `text-color:#fff`.
 - `current` maps to `currentColor`.

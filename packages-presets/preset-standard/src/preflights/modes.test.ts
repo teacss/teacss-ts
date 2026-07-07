@@ -35,8 +35,28 @@ describe("modes (#16)", () => {
   });
 
   test("a non-dark/light mode uses .<mode> (only dark/light selectors are configurable)", async () => {
-    const css = await preflightCss({ modes: { spring: { colors: { slate: { "500": "#0f0" } } } } });
+    const css = await preflightCss({ modes: { spring: { paletteColors: { slate: { "500": "#0f0" } } } } });
     expect(css).toContain(":where(.spring){--color-slate-500:#0f0");
+  });
+
+  test("mode semanticColors are emitted as --color-<role> overrides", async () => {
+    const css = await preflightCss({
+      semanticColors: {
+        background: "var(--color-gray-100)",
+        border: "var(--color-gray-500)",
+      },
+      modes: {
+        dark: {
+          semanticColors: {
+            background: "var(--color-gray-950)",
+            border: "var(--color-gray-700)",
+          },
+        },
+      },
+    });
+    const darkBlock = css.match(/:where\(\.dark\)\{([^}]*)\}/)?.[1] ?? "";
+    expect(darkBlock).toContain("--color-background:var(--color-gray-950)");
+    expect(darkBlock).toContain("--color-border:var(--color-gray-700)");
   });
 
   test("default mode is not duplicated as a mode override", async () => {

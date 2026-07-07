@@ -21,7 +21,7 @@ describe("resolveEntryConfig", () => {
 
     expect(config.presets?.length).toBe(1);
     expect(config.content?.filesystem).toEqual(["./src/**/*.{ts,tsx}", "!./src/**/*.stories.tsx"]);
-    expect((config.theme as any).colors.brand["500"]).toBe("#0f766e"); // @custom registered
+    expect((config.theme as any).paletteColors.brand["500"]).toBe("#0f766e"); // @custom registered
     expect(config.shortcuts).toBeUndefined();
     expect(unknown).toEqual(["--totally-random"]); // unregistered var surfaced
     expect(hasTeacss).toBe(true);

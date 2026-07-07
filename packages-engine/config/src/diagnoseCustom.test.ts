@@ -1,11 +1,11 @@
 import { describe, expect, test } from "bun:test";
 import { diagnoseCustom } from "./diagnoseCustom";
 
-const KEYS = ["colors", "spacing", "radius", "fontFamily"];
+const KEYS = ["paletteColors", "semanticColors", "spacing", "radius", "fontFamily"];
 
 describe("diagnoseCustom", () => {
   test("valid vars → no diagnostics", () => {
-    expect(diagnoseCustom(`@custom { --color-brand-500: #fff; --spacing: 0.25rem; --radius-1x: 4px; }`, KEYS)).toEqual([]);
+    expect(diagnoseCustom(`@custom { --color-brand-500: #fff; --color-background: #fff; --spacing: 0.25rem; --radius-1x: 4px; }`, KEYS)).toEqual([]);
   });
 
   test("unknown prefix → diagnostic at the property range", () => {

@@ -8,7 +8,7 @@
 
 import * as c from "../../packages-presets/preset-standard/src/constants";
 import { animation } from "../../packages-presets/preset-standard/src/themes/animation";
-import { colors } from "../../packages-presets/preset-standard/src/themes/colors";
+import { paletteColors } from "../../packages-presets/preset-standard/src/themes/colors";
 import { spacing } from "../../packages-presets/preset-standard/src/themes/spacing";
 
 export type VocabGroup = {
@@ -23,7 +23,7 @@ export type VocabGroup = {
 };
 
 // Full palette: every family × every step (`red-500`, `blue-800`, …).
-const palette = Object.entries(colors).flatMap(([family, steps]) => Object.keys(steps).map((step) => `${family}-${step}`));
+const palette = Object.entries(paletteColors).flatMap(([family, steps]) => Object.keys(steps).map((step) => `${family}-${step}`));
 const colorValues = [...palette, "transparent", "current", "black", "white"];
 
 // 1x…9x. DEFAULT is a theme-internal passthrough key, not a user-facing value.

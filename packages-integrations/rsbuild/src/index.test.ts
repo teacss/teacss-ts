@@ -47,7 +47,7 @@ describe("@teacss/rsbuild transformCss (@apply in .css)", () => {
   it("rewrites @screen and resolves theme() in the same pass", async () => {
     const screen = await transformCss(".a{ @screen md { color: red; } }", CONFIG);
     expect(screen).toContain("@media (min-width: 1024px)");
-    const theme = await transformCss(".x{ color: theme('colors.red.500'); }", CONFIG);
+    const theme = await transformCss(".x{ color: theme('paletteColors.red.500'); }", CONFIG);
     expect(theme).not.toContain("theme(");
   });
 

@@ -71,9 +71,9 @@ it("rewrites @screen from the standard singular theme.breakpoint map", async () 
 it("resolves theme() fallback arguments in declaration values", async () => {
   const result = await postcss([
     pluginTeacss({
-      configOrPath: { theme: { colors: { brand: "#abcdef" } }, content: { filesystem: [] } } as any,
+      configOrPath: { theme: { paletteColors: { brand: "#abcdef" } }, content: { filesystem: [] } } as any,
     }),
-  ]).process('.x{ color: theme("colors.missing", red); border-color: theme("colors.brand"); }', { from: "input.css" });
+  ]).process('.x{ color: theme("paletteColors.missing", red); border-color: theme("paletteColors.brand"); }', { from: "input.css" });
 
   expect(result.css).toContain("color: red");
   expect(result.css).toContain("border-color: #abcdef");
@@ -83,10 +83,10 @@ it("resolves theme() fallback arguments in declaration values", async () => {
 it("keeps theme() as a function when at-rule directive names are customized", async () => {
   const result = await postcss([
     pluginTeacss({
-      configOrPath: { theme: { colors: { brand: "#abcdef" } }, content: { filesystem: [] } } as any,
+      configOrPath: { theme: { paletteColors: { brand: "#abcdef" } }, content: { filesystem: [] } } as any,
       directiveMap: { apply: "use", screen: "media", teacss: "utilities" },
     }),
-  ]).process('.x{ color: theme("colors.brand"); }', { from: "input.css" });
+  ]).process('.x{ color: theme("paletteColors.brand"); }', { from: "input.css" });
 
   expect(result.css).toContain("color: #abcdef");
   expect(result.css).not.toContain("theme(");
@@ -112,11 +112,11 @@ it("drops cached target state when a file no longer contains TeaCSS syntax", asy
   const processor = postcss([
     pluginTeacss({
       cwd: dir,
-      configOrPath: { theme: { colors: { brand: "#abcdef" } }, content: { filesystem: [] } } as any,
+      configOrPath: { theme: { paletteColors: { brand: "#abcdef" } }, content: { filesystem: [] } } as any,
     }),
   ]);
 
-  const first = await processor.process(".x{ color: theme('colors.brand'); }", { from: file });
+  const first = await processor.process(".x{ color: theme('paletteColors.brand'); }", { from: file });
   expect(first.css).toContain("#abcdef");
   expect(first.messages.some((message) => message.type === "dependency")).toBe(true);
 

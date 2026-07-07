@@ -69,7 +69,7 @@ function getClassifier(generator: TeacssGenerator): SegmentClassifier {
   if (cached) return cached;
 
   const theme = (generator.config?.theme ?? {}) as Record<string, any>;
-  const colorFamilies = new Set(Object.keys(theme.colors ?? {}));
+  const colorFamilies = new Set(Object.keys(theme.paletteColors ?? {}));
   const breakpoints = new Set(Object.keys(theme.breakpoint ?? theme.breakpoints ?? {}));
 
   const classifier: SegmentClassifier = {

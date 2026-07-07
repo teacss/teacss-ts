@@ -2,7 +2,7 @@ import type { Theme } from "../types";
 
 /**
  * Named color palette (v00 §值 2, renumbered in v00.32): named colors, each a
- * 12-step scale whose step names encode their semantic role (Radix 1–12 mapped
+ * 12-step scale whose step names encode their visual role (Radix 1–12 mapped
  * to `100…950`). Compiled to namespaced CSS variables `--color-<name>-<step>` by
  * the theme preflight (#15), referenced via `bg-color:red-500` (#13). The default
  * (light) ramp; `dark` overrides live in `modes.ts` (#16).
@@ -15,10 +15,10 @@ import type { Theme } from "../types";
  *
  * `150` and `850` are the two half-steps (Radix 2 and 10). Source: Radix UI
  * palette in OKLCH, as published on supacolors.studio (community system "Radix
- * UI", light style). Users override or extend via `theme.colors` (deep-merged,
- * #15) and may reset a color with `$reset`.
+ * UI", light style). Users override or extend via `theme.paletteColors`
+ * (deep-merged, #15) and may reset a color with `$reset`.
  */
-export const colors = {
+export const paletteColors = {
   gray: {
     "100": "oklch(99.1% 0 0)",
     "150": "oklch(98.1% 0 0)",
@@ -453,4 +453,11 @@ export const colors = {
     "900": "oklch(59.2% 0.186 46.954)",
     "950": "oklch(35% 0.069 40.823)",
   },
-} satisfies Theme["colors"];
+} satisfies Theme["paletteColors"];
+
+export const semanticColors = {
+  background: "var(--color-gray-100)",
+  foreground: "var(--color-gray-950)",
+  panel: "var(--color-gray-150)",
+  border: "var(--color-gray-500)",
+} satisfies Theme["semanticColors"];

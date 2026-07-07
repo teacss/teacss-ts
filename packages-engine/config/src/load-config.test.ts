@@ -29,7 +29,7 @@ it("resolves config from the index.css entry and merges defaults", async () => {
 
   expect(result.sources.length).toBe(1);
   expect(result.sources[0]).toContain("index.css");
-  expect(config.theme?.colors?.brand?.["500"]).toBe("#abcabc"); // @custom registered
+  expect(config.theme?.paletteColors?.brand?.["500"]).toBe("#abcabc"); // @custom registered
   expect(config.details).toBe(true); // defaults survive the merge
 });
 
@@ -81,7 +81,7 @@ it("resolves a relative config path from the provided cwd", async () => {
   const result = await loadConfig(dir, "custom.css");
 
   expect(result.sources).toEqual([join(dir, "custom.css")]);
-  expect((result.config as any).theme?.colors?.brand?.["500"]).toBe("#abcdef");
+  expect((result.config as any).theme?.paletteColors?.brand?.["500"]).toBe("#abcdef");
 });
 
 it("does not discover CSS files outside the entry conventions", () => {
@@ -99,11 +99,11 @@ it("recovery loader returns the last good config when resolution throws", async 
 
   const load = createRecoveryConfigLoader();
   const good = await load(dir, dir);
-  expect((good.config as any).theme?.colors?.brand?.["500"]).toBe("#abcabc");
+  expect((good.config as any).theme?.paletteColors?.brand?.["500"]).toBe("#abcabc");
 
   // A @preset pointing at a missing module makes resolution throw; the recovery
   // loader falls back to the last successfully loaded config.
   writeFileSync(join(dir, "index.css"), '@preset "./missing-preset.ts";\n@teacss;\n');
   const recovered = await load(dir, dir);
-  expect((recovered.config as any).theme?.colors?.brand?.["500"]).toBe("#abcabc");
+  expect((recovered.config as any).theme?.paletteColors?.brand?.["500"]).toBe("#abcabc");
 });

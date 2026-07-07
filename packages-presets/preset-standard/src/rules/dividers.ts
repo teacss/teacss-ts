@@ -16,7 +16,7 @@ function divideColor(value: string, ctx: RuleContext<Theme>) {
 }
 
 export const dividers: Rule<Theme>[] = [
-  [/^divide-color:(.+)$/, (([, v]: string[], ctx: RuleContext<Theme>) => divideColor(v, ctx)) as never, { autocomplete: "divide-color:$colors" }],
+  [/^divide-color:(.+)$/, (([, v]: string[], ctx: RuleContext<Theme>) => divideColor(v, ctx)) as never, { autocomplete: "divide-color:$paletteColors" }],
   [
     /^divide-style:(.+)$/,
     (([, s]: string[], { symbols }: RuleContext<Theme>): Record<string, string> | undefined => {
