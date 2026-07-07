@@ -1,6 +1,6 @@
 import { type CSSObject, LAYER_PRIMITIVES, type Rule, type RuleContext } from "@teacss/core";
 import * as constants from "../constants";
-import { applyColor, cornerMap, type DirectionKey, directionMap, h, isDirectionKey, makeStaticRules, radiusConflictKeys, radiusCornersForConflict, resolveThemeVariable, type StaticRuleOptions, type StaticRuleValue } from "../helpers";
+import { applyColor, cornerMap, type DirectionKey, directionMap, h, isDirectionKey, makeStaticRules, radiusConflictKeys, radiusCornersForConflict, resolveThemeVariable } from "../helpers";
 import type { Theme } from "../types";
 
 const BORDER_DIRS = ["x", "y", "s", "e", "u", "d", "t", "r", "b", "l"] as const satisfies readonly Exclude<DirectionKey, "">[];
@@ -14,13 +14,6 @@ const cornerSidePattern = `(?:${cornerSideKeys.join("|")})`;
 const cornerNamePattern = `(?:${cornerNameKeys.join("|")})`;
 const radiusSuffixPattern = `(?:${radiusConflictKeys.filter((key) => key !== "").join("|")})`;
 const superellipsePattern = /^superellipse\((?:-?(?:\d+(?:\.\d+)?|\.\d+)|-?infinity)\)$/;
-
-type PropertyRulePrefix = { prefix: string; property: string };
-type StaticRulePrefixOptions = Omit<StaticRuleOptions, "property">;
-
-function staticRulesForPrefixes(prefixes: readonly PropertyRulePrefix[], values: readonly StaticRuleValue[], options: StaticRulePrefixOptions = {}): Rule<Theme>[] {
-  return prefixes.flatMap(({ prefix, property }) => makeStaticRules(prefix, values, { ...options, property })) as Rule<Theme>[];
-}
 
 function borderClassPrefix(dir: DirectionKey, suffix = ""): string {
   return `border${dir ? `-${dir}` : ""}${suffix}`;
@@ -141,28 +134,6 @@ function cornerSideProperty(side: string, suffix = ""): string | undefined {
   return `corner${directionMap[side][0]}${suffix}`;
 }
 
-function cornerPropertyPrefixes(suffix = ""): PropertyRulePrefix[] {
-  return [
-    { prefix: `corner${suffix}`, property: `corner${suffix}` },
-    ...cornerSideKeys.flatMap((side) => {
-      const property = cornerSideProperty(side, suffix);
-      return property == null ? [] : [{ prefix: `corner-${side}${suffix}`, property }];
-    }),
-    ...cornerNameKeys.flatMap((corner) => {
-      const property = cornerNameProperty(corner, suffix);
-      return property == null ? [] : [{ prefix: `corner-${corner}${suffix}`, property }];
-    }),
-  ];
-}
-
-function cornerShapeStaticRules(): Rule<Theme>[] {
-  return staticRulesForPrefixes(cornerPropertyPrefixes("-shape"), constants.cornerShapeValues);
-}
-
-function cornerStaticRules(): Rule<Theme>[] {
-  return staticRulesForPrefixes(cornerPropertyPrefixes(), constants.cornerShapeValues);
-}
-
 function cornerShapeValue(value: string): string | undefined {
   if (superellipsePattern.test(value)) return value;
   return h.bracket.cssvar.global(value);
@@ -199,8 +170,40 @@ export const borders: Rule<Theme>[] = [
   // `border-repeat:` (v00.03) — short prefix aligning with bg-repeat/mask-repeat; property stays border-image-repeat.
   ...makeStaticRules("border-repeat", constants.borderImageRepeatValues, { property: "border-image-repeat" }),
   ...makeStaticRules("border-shape", constants.borderShapeValues),
-  ...cornerShapeStaticRules(),
-  ...cornerStaticRules(),
+  ...makeStaticRules("corner-shape", constants.cornerShapeValues),
+  ...makeStaticRules("corner-t-shape", constants.cornerShapeValues, { property: "corner-top-shape" }),
+  ...makeStaticRules("corner-r-shape", constants.cornerShapeValues, { property: "corner-right-shape" }),
+  ...makeStaticRules("corner-b-shape", constants.cornerShapeValues, { property: "corner-bottom-shape" }),
+  ...makeStaticRules("corner-l-shape", constants.cornerShapeValues, { property: "corner-left-shape" }),
+  ...makeStaticRules("corner-s-shape", constants.cornerShapeValues, { property: "corner-inline-start-shape" }),
+  ...makeStaticRules("corner-e-shape", constants.cornerShapeValues, { property: "corner-inline-end-shape" }),
+  ...makeStaticRules("corner-u-shape", constants.cornerShapeValues, { property: "corner-block-start-shape" }),
+  ...makeStaticRules("corner-d-shape", constants.cornerShapeValues, { property: "corner-block-end-shape" }),
+  ...makeStaticRules("corner-tl-shape", constants.cornerShapeValues, { property: "corner-top-left-shape" }),
+  ...makeStaticRules("corner-tr-shape", constants.cornerShapeValues, { property: "corner-top-right-shape" }),
+  ...makeStaticRules("corner-br-shape", constants.cornerShapeValues, { property: "corner-bottom-right-shape" }),
+  ...makeStaticRules("corner-bl-shape", constants.cornerShapeValues, { property: "corner-bottom-left-shape" }),
+  ...makeStaticRules("corner-ss-shape", constants.cornerShapeValues, { property: "corner-start-start-shape" }),
+  ...makeStaticRules("corner-se-shape", constants.cornerShapeValues, { property: "corner-start-end-shape" }),
+  ...makeStaticRules("corner-es-shape", constants.cornerShapeValues, { property: "corner-end-start-shape" }),
+  ...makeStaticRules("corner-ee-shape", constants.cornerShapeValues, { property: "corner-end-end-shape" }),
+  ...makeStaticRules("corner", constants.cornerShapeValues),
+  ...makeStaticRules("corner-t", constants.cornerShapeValues, { property: "corner-top" }),
+  ...makeStaticRules("corner-r", constants.cornerShapeValues, { property: "corner-right" }),
+  ...makeStaticRules("corner-b", constants.cornerShapeValues, { property: "corner-bottom" }),
+  ...makeStaticRules("corner-l", constants.cornerShapeValues, { property: "corner-left" }),
+  ...makeStaticRules("corner-s", constants.cornerShapeValues, { property: "corner-inline-start" }),
+  ...makeStaticRules("corner-e", constants.cornerShapeValues, { property: "corner-inline-end" }),
+  ...makeStaticRules("corner-u", constants.cornerShapeValues, { property: "corner-block-start" }),
+  ...makeStaticRules("corner-d", constants.cornerShapeValues, { property: "corner-block-end" }),
+  ...makeStaticRules("corner-tl", constants.cornerShapeValues, { property: "corner-top-left" }),
+  ...makeStaticRules("corner-tr", constants.cornerShapeValues, { property: "corner-top-right" }),
+  ...makeStaticRules("corner-br", constants.cornerShapeValues, { property: "corner-bottom-right" }),
+  ...makeStaticRules("corner-bl", constants.cornerShapeValues, { property: "corner-bottom-left" }),
+  ...makeStaticRules("corner-ss", constants.cornerShapeValues, { property: "corner-start-start" }),
+  ...makeStaticRules("corner-se", constants.cornerShapeValues, { property: "corner-start-end" }),
+  ...makeStaticRules("corner-es", constants.cornerShapeValues, { property: "corner-end-start" }),
+  ...makeStaticRules("corner-ee", constants.cornerShapeValues, { property: "corner-end-end" }),
 
   // `border-width:`/`border-t-width:` etc — spacing / px / arbitrary / $var / global.
   [
