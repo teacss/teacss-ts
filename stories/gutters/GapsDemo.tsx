@@ -52,6 +52,15 @@ const insetJunctionStyle: CSSProperties = {
   borderRadius: "3px",
   backgroundColor: "color-mix(in oklab, Canvas 72%, transparent)",
 };
+const overlapOverlayStyle: CSSProperties = {
+  position: "absolute",
+  inset: `${boardPaddingPx}px`,
+  pointerEvents: "none",
+};
+const overlapLineStyle: CSSProperties = {
+  position: "absolute",
+  borderRadius: "2px",
+};
 
 type BoardCell = {
   key: string;
@@ -120,13 +129,22 @@ type InsetPreview = {
   junctionInset?: number;
 };
 
+type OverlapAxis = "column" | "row";
+
+type OverlapPreview = {
+  columnColor: string;
+  rowColor: string;
+  topAxis: OverlapAxis;
+};
+
 type GapExampleSample = {
   token: string;
   columnColor?: string;
   columnColorAlt?: string;
   insetPreview?: InsetPreview;
   junctionColor?: string;
-  layout?: "break" | "inset";
+  layout?: "break" | "inset" | "overlap";
+  overlapPreview?: OverlapPreview;
   rowColor?: string;
   rowColorAlt?: string;
   mode?: string;
@@ -364,7 +382,18 @@ function GutterCoreExamples({ groups }: { groups: readonly GapExampleGroup[] }) 
         <div className={demoSampleGridClassName}>
           {group.samples.map((sample) => (
             <LabeledSample key={sample.token} label={sample.token}>
-              <GapBoard token={sample.token} columnColor={sample.columnColor} columnColorAlt={sample.columnColorAlt} rowColor={sample.rowColor} rowColorAlt={sample.rowColorAlt} insetPreview={sample.insetPreview} junctionColor={sample.junctionColor} layout={sample.layout} mode={sample.mode} />
+              <GapBoard
+                token={sample.token}
+                columnColor={sample.columnColor}
+                columnColorAlt={sample.columnColorAlt}
+                rowColor={sample.rowColor}
+                rowColorAlt={sample.rowColorAlt}
+                insetPreview={sample.insetPreview}
+                junctionColor={sample.junctionColor}
+                layout={sample.layout}
+                mode={sample.mode}
+                overlapPreview={sample.overlapPreview}
+              />
             </LabeledSample>
           ))}
         </div>
@@ -433,6 +462,34 @@ function InsetRuleOverlay({ preview }: { preview: InsetPreview }) {
   );
 }
 
+function overlapGuide(topAxis: OverlapAxis): Omit<GapExampleSample, "token"> {
+  return {
+    columnColor: inactiveRuleGuide,
+    columnColorAlt: inactiveRuleGuide,
+    layout: "overlap",
+    mode: topAxis === "row" ? "row-over-column" : "column-over-row",
+    overlapPreview: { columnColor: blueRuleGuide, rowColor: redRuleGuide, topAxis },
+    rowColor: inactiveRuleGuide,
+    rowColorAlt: inactiveRuleGuide,
+  };
+}
+
+function OverlapRuleOverlay({ preview }: { preview: OverlapPreview }) {
+  const columnZIndex = preview.topAxis === "column" ? 2 : 1;
+  const rowZIndex = preview.topAxis === "row" ? 2 : 1;
+
+  return (
+    <span aria-hidden data-overlap-top-axis={preview.topAxis} style={overlapOverlayStyle}>
+      {boardColumnRuleX.map((left) => (
+        <span key={`column-${left}`} data-overlap-line="column" style={{ ...overlapLineStyle, left, top: 0, zIndex: columnZIndex, width: boardRuleThicknessPx, height: boardContentHeightPx, backgroundColor: "var(--preview-overlap-column-rule)" }} />
+      ))}
+      {boardRowRuleY.map((top) => (
+        <span key={`row-${top}`} data-overlap-line="row" style={{ ...overlapLineStyle, left: 0, top, zIndex: rowZIndex, width: boardContentWidthPx, height: boardRuleThicknessPx, backgroundColor: "var(--preview-overlap-row-rule)" }} />
+      ))}
+    </span>
+  );
+}
+
 function GapBoard({
   token,
   columnColor = "#0f766e66",
@@ -443,6 +500,7 @@ function GapBoard({
   junctionColor = "transparent",
   layout,
   mode,
+  overlapPreview,
   children,
 }: {
   token: string;
@@ -452,8 +510,9 @@ function GapBoard({
   rowColorAlt?: string;
   insetPreview?: InsetPreview;
   junctionColor?: string;
-  layout?: "break" | "inset";
+  layout?: "break" | "inset" | "overlap";
   mode?: string;
+  overlapPreview?: OverlapPreview;
   children?: ReactNode;
 }) {
   const style = {
@@ -468,6 +527,12 @@ function GapBoard({
       ? {
           "--preview-cap-inset": `${insetPreview.capInset}px`,
           "--preview-junction-inset": `${insetPreview.junctionInset ?? 0}px`,
+        }
+      : {}),
+    ...(overlapPreview
+      ? {
+          "--preview-overlap-column-rule": overlapPreview.columnColor,
+          "--preview-overlap-row-rule": overlapPreview.rowColor,
         }
       : {}),
     "--rule": "2px solid currentColor",
@@ -490,6 +555,7 @@ function GapBoard({
       ))}
       {overlayStyle ? <span aria-hidden style={overlayStyle} /> : null}
       {layout === "inset" && insetPreview ? <InsetRuleOverlay preview={insetPreview} /> : null}
+      {layout === "overlap" && overlapPreview ? <OverlapRuleOverlay preview={overlapPreview} /> : null}
     </div>
   );
 }
@@ -667,15 +733,28 @@ function VisibilityItemsDemo() {
 }
 
 function RuleOverlapDemoBase() {
+  const groups: GapExampleGroup[] = [
+    {
+      title: "Row over column",
+      note: "row-over-column paints row-direction decorations above column-direction decorations at intersections.",
+      samples: [{ token: overlapTokens[0], ...overlapGuide("row") }],
+    },
+    {
+      title: "Column over row",
+      note: "column-over-row paints column-direction decorations above row-direction decorations at intersections.",
+      samples: [{ token: overlapTokens[1], ...overlapGuide("column") }],
+    },
+  ];
+
   return (
     <DemoCanvasWithReference
       title="rule-overlap"
       intro="Controls paint order where row-direction and column-direction gap decorations cross."
-      examplesNote="Core overlap keywords: choose which axis paints on top at row/column intersections."
+      examplesNote="Core overlap keywords: compare row-over-column and column-over-row paint order at the same intersections."
       reference={<GutterTokenReference property="rule-overlap" cssKeywordValues={["row-over-column", "column-over-row"]} />}
       referenceNote="CSS keywords and global keywords for rule-overlap."
     >
-      <GutterCoreExamples groups={[exampleGroup("CSS keywords", "Choose whether row-direction or column-direction decorations paint above the other at intersections.", overlapTokens, { columnColor: "#0f766e88", rowColor: "#0f766e88" })]} />
+      <GutterCoreExamples groups={groups} />
     </DemoCanvasWithReference>
   );
 }

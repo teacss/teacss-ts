@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { RuleBreakDemo, RuleColorDemo, RuleDemo, RuleInsetDemo } from "./GapsDemo";
+import { RuleBreakDemo, RuleColorDemo, RuleDemo, RuleInsetDemo, RuleOverlapDemo } from "./GapsDemo";
 
 function countOccurrences(source: string, needle: string) {
   return source.split(needle).length - 1;
@@ -101,6 +101,29 @@ describe("RuleInsetDemo", () => {
     expect(html.includes('data-example-mode="variable-inset"')).toEqual(true);
     expect(html.includes("--preview-cap-inset:8px")).toEqual(true);
     expect(html.includes("--preview-junction-inset:14px")).toEqual(true);
+    expect(html.includes("--preview-column-rule:transparent")).toEqual(true);
+    expect(html.includes("--preview-row-rule:transparent")).toEqual(true);
+  });
+});
+
+describe("RuleOverlapDemo", () => {
+  it("organizes rule-overlap core examples like spacing with visible paint-order effects", () => {
+    const html = renderToStaticMarkup(<RuleOverlapDemo />);
+
+    expect(countOccurrences(html, 'data-gutter-example-row=""')).toEqual(2);
+    expect(html.includes(">Row over column</h4>")).toEqual(true);
+    expect(html.includes(">Column over row</h4>")).toEqual(true);
+    expect(html.includes("rule-overlap:row-over-column")).toEqual(true);
+    expect(html.includes("rule-overlap:column-over-row")).toEqual(true);
+    expect(countOccurrences(html, 'data-example-layout="overlap"')).toEqual(2);
+    expect(html.includes('data-example-mode="row-over-column"')).toEqual(true);
+    expect(html.includes('data-example-mode="column-over-row"')).toEqual(true);
+    expect(html.includes('data-overlap-top-axis="row"')).toEqual(true);
+    expect(html.includes('data-overlap-top-axis="column"')).toEqual(true);
+    expect(countOccurrences(html, 'data-overlap-line="row"')).toEqual(4);
+    expect(countOccurrences(html, 'data-overlap-line="column"')).toEqual(4);
+    expect(html.includes("--preview-overlap-row-rule:rgba(220, 38, 38, 0.72)")).toEqual(true);
+    expect(html.includes("--preview-overlap-column-rule:rgba(37, 99, 235, 0.72)")).toEqual(true);
     expect(html.includes("--preview-column-rule:transparent")).toEqual(true);
     expect(html.includes("--preview-row-rule:transparent")).toEqual(true);
   });
