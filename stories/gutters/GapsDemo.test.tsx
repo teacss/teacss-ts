@@ -9,6 +9,7 @@ function countOccurrences(source: string, needle: string) {
 describe("RuleDemo", () => {
   it("organizes rule core examples like spacing with visible axis effects", () => {
     const html = renderToStaticMarkup(<RuleDemo />);
+    const defaultRuleHtml = html.slice(html.indexOf('aria-label="rule"'), html.indexOf('aria-label="column-rule"'));
 
     expect(countOccurrences(html, 'data-gutter-example-row=""')).toEqual(4);
     expect(html.includes(">Default rule</h4>")).toEqual(true);
@@ -29,10 +30,12 @@ describe("RuleDemo", () => {
     expect(html.includes('data-rule-width="2"')).toEqual(true);
     expect(html.includes('data-rule-style="solid"')).toEqual(true);
     expect(html.includes('data-rule-style="dashed"')).toEqual(true);
-    expect(html.includes("--preview-rule:rgba(15, 118, 110, 0.62)")).toEqual(true);
+    expect(html.includes("--preview-rule:var(--color-border, #D9D9D9)")).toEqual(true);
     expect(html.includes("--preview-column-rule:transparent")).toEqual(true);
     expect(html.includes("--preview-row-rule:transparent")).toEqual(true);
     expect(html.includes("box-sizing:border-box")).toEqual(true);
+    expect(defaultRuleHtml.includes("--preview-rule:var(--color-border, #D9D9D9)")).toEqual(true);
+    expect(defaultRuleHtml.includes('data-rule-width="1"')).toEqual(true);
   });
 });
 

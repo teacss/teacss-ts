@@ -165,6 +165,8 @@ const styleRuleGuide = "rgba(15, 118, 110, 0.72)";
 const widthRuleGuide = "rgba(15, 118, 110, 0.72)";
 const visibilityRuleGuide = "rgba(15, 118, 110, 0.72)";
 const normalVisibilityGuide = "rgba(15, 118, 110, 0.42)";
+const defaultGapRuleGuide = "var(--color-border, #D9D9D9)";
+const defaultGapRuleLineWidthPx = 1;
 const redRuleGuide = "rgba(220, 38, 38, 0.72)";
 const blueRuleGuide = "rgba(37, 99, 235, 0.72)";
 const variableRuleGuide = "rgba(8, 145, 178, 0.72)";
@@ -532,7 +534,7 @@ export function GapsSourceScanAnchors() {
   );
 }
 
-function ruleGuide(axis: RuleAxis, width = 2, lineStyle: RuleLineStyle = "solid", color = activeRuleGuide): Omit<GapExampleSample, "mode" | "token"> {
+function ruleGuide(axis: RuleAxis, width = defaultGapRuleLineWidthPx, lineStyle: RuleLineStyle = "solid", color = defaultGapRuleGuide): Omit<GapExampleSample, "mode" | "token"> {
   return {
     columnColor: inactiveRuleGuide,
     columnColorAlt: inactiveRuleGuide,
@@ -545,7 +547,7 @@ function ruleGuide(axis: RuleAxis, width = 2, lineStyle: RuleLineStyle = "solid"
 
 function RuleShorthandOverlay({ preview }: { preview: RulePreview }) {
   const lineStyle = preview.lineStyle ?? "solid";
-  const lineWidth = preview.width ?? 2;
+  const lineWidth = preview.width ?? defaultGapRuleLineWidthPx;
   const lineOffset = boardRuleThicknessPx / 2 - lineWidth / 2;
   const showColumn = preview.axis !== "row";
   const showRow = preview.axis !== "column";
