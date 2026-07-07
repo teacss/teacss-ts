@@ -5640,6 +5640,44 @@
         "css": "row-gap:normal;"
       }
     ],
+    "column-rule": [
+      {
+        "class": "column-rule:[2px_solid_red]",
+        "css": "column-rule:2px solid red;"
+      },
+      {
+        "class": "column-rule:[thin_dashed_currentColor]",
+        "css": "column-rule:thin dashed currentColor;"
+      },
+      {
+        "class": "column-rule:[repeat(2,_1px_solid_red,_3px_dotted_blue)]",
+        "css": "column-rule:repeat(2, 1px solid red, 3px dotted blue);"
+      },
+      {
+        "class": "column-rule:$rule",
+        "css": "column-rule:var(--rule);"
+      },
+      {
+        "class": "column-rule:inherit",
+        "css": "column-rule:inherit;"
+      },
+      {
+        "class": "column-rule:initial",
+        "css": "column-rule:initial;"
+      },
+      {
+        "class": "column-rule:revert",
+        "css": "column-rule:revert;"
+      },
+      {
+        "class": "column-rule:revert-layer",
+        "css": "column-rule:revert-layer;"
+      },
+      {
+        "class": "column-rule:unset",
+        "css": "column-rule:unset;"
+      }
+    ],
     "column-rule-break": [
       {
         "class": "column-rule-break:normal",
@@ -7192,6 +7230,64 @@
         "css": "column-rule-color:var(--ruleColor);"
       }
     ],
+    "column-rule-inset": [
+      {
+        "class": "column-rule-inset:0",
+        "css": "column-rule-inset:0;"
+      },
+      {
+        "class": "column-rule-inset:1",
+        "css": "column-rule-inset:calc(var(--spacing) * 1);"
+      },
+      {
+        "class": "column-rule-inset:1x",
+        "css": "column-rule-inset:var(--spacing-1x);"
+      },
+      {
+        "class": "column-rule-inset:2",
+        "css": "column-rule-inset:calc(var(--spacing) * 2);"
+      },
+      {
+        "class": "column-rule-inset:[10%]",
+        "css": "column-rule-inset:10%;"
+      },
+      {
+        "class": "column-rule-inset:[-5px]",
+        "css": "column-rule-inset:-5px;"
+      },
+      {
+        "class": "column-rule-inset:[2px_4px/6px_8px]",
+        "css": "column-rule-inset:2px 4px/6px 8px;"
+      },
+      {
+        "class": "column-rule-inset:$inset",
+        "css": "column-rule-inset:var(--inset);"
+      },
+      {
+        "class": "column-rule-inset:overlap-join",
+        "css": "column-rule-inset:overlap-join;"
+      },
+      {
+        "class": "column-rule-inset:inherit",
+        "css": "column-rule-inset:inherit;"
+      },
+      {
+        "class": "column-rule-inset:initial",
+        "css": "column-rule-inset:initial;"
+      },
+      {
+        "class": "column-rule-inset:revert",
+        "css": "column-rule-inset:revert;"
+      },
+      {
+        "class": "column-rule-inset:revert-layer",
+        "css": "column-rule-inset:revert-layer;"
+      },
+      {
+        "class": "column-rule-inset:unset",
+        "css": "column-rule-inset:unset;"
+      }
+    ],
     "column-rule-style": [
       {
         "class": "column-rule-style:solid",
@@ -7266,6 +7362,48 @@
         "css": "column-rule-style:var(--ruleStyle);"
       }
     ],
+    "column-rule-visibility-items": [
+      {
+        "class": "column-rule-visibility-items:all",
+        "css": "column-rule-visibility-items:all;"
+      },
+      {
+        "class": "column-rule-visibility-items:around",
+        "css": "column-rule-visibility-items:around;"
+      },
+      {
+        "class": "column-rule-visibility-items:between",
+        "css": "column-rule-visibility-items:between;"
+      },
+      {
+        "class": "column-rule-visibility-items:normal",
+        "css": "column-rule-visibility-items:normal;"
+      },
+      {
+        "class": "column-rule-visibility-items:inherit",
+        "css": "column-rule-visibility-items:inherit;"
+      },
+      {
+        "class": "column-rule-visibility-items:initial",
+        "css": "column-rule-visibility-items:initial;"
+      },
+      {
+        "class": "column-rule-visibility-items:revert",
+        "css": "column-rule-visibility-items:revert;"
+      },
+      {
+        "class": "column-rule-visibility-items:revert-layer",
+        "css": "column-rule-visibility-items:revert-layer;"
+      },
+      {
+        "class": "column-rule-visibility-items:unset",
+        "css": "column-rule-visibility-items:unset;"
+      },
+      {
+        "class": "column-rule-visibility-items:$visibility",
+        "css": "column-rule-visibility-items:var(--visibility);"
+      }
+    ],
     "column-rule-width": [
       {
         "class": "column-rule-width:thin",
@@ -7318,6 +7456,44 @@
       {
         "class": "column-rule-width:$ruleWidth",
         "css": "column-rule-width:var(--ruleWidth);"
+      }
+    ],
+    "row-rule": [
+      {
+        "class": "row-rule:[2px_solid_red]",
+        "css": "row-rule:2px solid red;"
+      },
+      {
+        "class": "row-rule:[thin_dashed_currentColor]",
+        "css": "row-rule:thin dashed currentColor;"
+      },
+      {
+        "class": "row-rule:[repeat(2,_1px_solid_red,_3px_dotted_blue)]",
+        "css": "row-rule:repeat(2, 1px solid red, 3px dotted blue);"
+      },
+      {
+        "class": "row-rule:$rule",
+        "css": "row-rule:var(--rule);"
+      },
+      {
+        "class": "row-rule:inherit",
+        "css": "row-rule:inherit;"
+      },
+      {
+        "class": "row-rule:initial",
+        "css": "row-rule:initial;"
+      },
+      {
+        "class": "row-rule:revert",
+        "css": "row-rule:revert;"
+      },
+      {
+        "class": "row-rule:revert-layer",
+        "css": "row-rule:revert-layer;"
+      },
+      {
+        "class": "row-rule:unset",
+        "css": "row-rule:unset;"
       }
     ],
     "row-rule-break": [
@@ -8872,6 +9048,64 @@
         "css": "row-rule-color:var(--ruleColor);"
       }
     ],
+    "row-rule-inset": [
+      {
+        "class": "row-rule-inset:0",
+        "css": "row-rule-inset:0;"
+      },
+      {
+        "class": "row-rule-inset:1",
+        "css": "row-rule-inset:calc(var(--spacing) * 1);"
+      },
+      {
+        "class": "row-rule-inset:1x",
+        "css": "row-rule-inset:var(--spacing-1x);"
+      },
+      {
+        "class": "row-rule-inset:2",
+        "css": "row-rule-inset:calc(var(--spacing) * 2);"
+      },
+      {
+        "class": "row-rule-inset:[10%]",
+        "css": "row-rule-inset:10%;"
+      },
+      {
+        "class": "row-rule-inset:[-5px]",
+        "css": "row-rule-inset:-5px;"
+      },
+      {
+        "class": "row-rule-inset:[2px_4px/6px_8px]",
+        "css": "row-rule-inset:2px 4px/6px 8px;"
+      },
+      {
+        "class": "row-rule-inset:$inset",
+        "css": "row-rule-inset:var(--inset);"
+      },
+      {
+        "class": "row-rule-inset:overlap-join",
+        "css": "row-rule-inset:overlap-join;"
+      },
+      {
+        "class": "row-rule-inset:inherit",
+        "css": "row-rule-inset:inherit;"
+      },
+      {
+        "class": "row-rule-inset:initial",
+        "css": "row-rule-inset:initial;"
+      },
+      {
+        "class": "row-rule-inset:revert",
+        "css": "row-rule-inset:revert;"
+      },
+      {
+        "class": "row-rule-inset:revert-layer",
+        "css": "row-rule-inset:revert-layer;"
+      },
+      {
+        "class": "row-rule-inset:unset",
+        "css": "row-rule-inset:unset;"
+      }
+    ],
     "row-rule-style": [
       {
         "class": "row-rule-style:solid",
@@ -8944,6 +9178,48 @@
       {
         "class": "row-rule-style:$ruleStyle",
         "css": "row-rule-style:var(--ruleStyle);"
+      }
+    ],
+    "row-rule-visibility-items": [
+      {
+        "class": "row-rule-visibility-items:all",
+        "css": "row-rule-visibility-items:all;"
+      },
+      {
+        "class": "row-rule-visibility-items:around",
+        "css": "row-rule-visibility-items:around;"
+      },
+      {
+        "class": "row-rule-visibility-items:between",
+        "css": "row-rule-visibility-items:between;"
+      },
+      {
+        "class": "row-rule-visibility-items:normal",
+        "css": "row-rule-visibility-items:normal;"
+      },
+      {
+        "class": "row-rule-visibility-items:inherit",
+        "css": "row-rule-visibility-items:inherit;"
+      },
+      {
+        "class": "row-rule-visibility-items:initial",
+        "css": "row-rule-visibility-items:initial;"
+      },
+      {
+        "class": "row-rule-visibility-items:revert",
+        "css": "row-rule-visibility-items:revert;"
+      },
+      {
+        "class": "row-rule-visibility-items:revert-layer",
+        "css": "row-rule-visibility-items:revert-layer;"
+      },
+      {
+        "class": "row-rule-visibility-items:unset",
+        "css": "row-rule-visibility-items:unset;"
+      },
+      {
+        "class": "row-rule-visibility-items:$visibility",
+        "css": "row-rule-visibility-items:var(--visibility);"
       }
     ],
     "row-rule-width": [

@@ -80,6 +80,65 @@ describe("CSS Gaps decoration break controls", () => {
   assertMerge(["row-rule-break:normal", "row-rule-break:intersection"], "row-rule-break:intersection");
 });
 
+describe("CSS Gaps decoration rule shorthands", () => {
+  assertRule("column-rule:[2px_solid_red]", ".column-rule\\:\\[2px_solid_red\\]{column-rule:2px solid red;}");
+  assertRule("column-rule:$rule", ".column-rule\\:\\$rule{column-rule:var(--rule);}");
+  assertRule("column-rule:inherit", ".column-rule\\:inherit{column-rule:inherit;}");
+  assertRule("column-rule:2", "");
+
+  assertRule("row-rule:[thin_dashed_currentColor]", ".row-rule\\:\\[thin_dashed_currentColor\\]{row-rule:thin dashed currentColor;}");
+  assertRule("row-rule:$rule", ".row-rule\\:\\$rule{row-rule:var(--rule);}");
+  assertRule("row-rule:unset", ".row-rule\\:unset{row-rule:unset;}");
+  assertRule("row-rule:2", "");
+
+  assertRule("rule:[2px_solid_red]", "");
+
+  assertMerge(["column-rule:[1px_solid_red]", "column-rule:[2px_dashed_blue]"], "column-rule:[2px_dashed_blue]");
+  assertMerge(["column-rule:[1px_solid_red]", "column-rule-color:blue-800"], "column-rule:[1px_solid_red] column-rule-color:blue-800");
+  assertMerge(["column-rule-color:blue-800", "column-rule:[1px_solid_red]"], "column-rule:[1px_solid_red]");
+  assertMerge(["row-rule:[1px_solid_red]", "row-rule-width:thick"], "row-rule:[1px_solid_red] row-rule-width:thick");
+  assertMerge(["row-rule-width:thick", "row-rule:[1px_solid_red]"], "row-rule:[1px_solid_red]");
+});
+
+describe("CSS Gaps decoration inset shorthands", () => {
+  assertRule("column-rule-inset:2", ".column-rule-inset\\:2{column-rule-inset:calc(var(--spacing) * 2);}");
+  assertRule("column-rule-inset:1x", ".column-rule-inset\\:1x{column-rule-inset:var(--spacing-1x);}");
+  assertRule("column-rule-inset:[10%]", ".column-rule-inset\\:\\[10\\%\\]{column-rule-inset:10%;}");
+  assertRule("column-rule-inset:[2px_4px/6px_8px]", ".column-rule-inset\\:\\[2px_4px\\/6px_8px\\]{column-rule-inset:2px 4px/6px 8px;}");
+  assertRule("column-rule-inset:overlap-join", ".column-rule-inset\\:overlap-join{column-rule-inset:overlap-join;}");
+  assertRule("column-rule-inset:$inset", ".column-rule-inset\\:\\$inset{column-rule-inset:var(--inset);}");
+  assertRule("column-rule-inset:unset", ".column-rule-inset\\:unset{column-rule-inset:unset;}");
+
+  assertRule("row-rule-inset:2", ".row-rule-inset\\:2{row-rule-inset:calc(var(--spacing) * 2);}");
+  assertRule("row-rule-inset:[-5px]", ".row-rule-inset\\:\\[-5px\\]{row-rule-inset:-5px;}");
+  assertRule("row-rule-inset:[2px_4px/6px_8px]", ".row-rule-inset\\:\\[2px_4px\\/6px_8px\\]{row-rule-inset:2px 4px/6px 8px;}");
+  assertRule("row-rule-inset:overlap-join", ".row-rule-inset\\:overlap-join{row-rule-inset:overlap-join;}");
+  assertRule("row-rule-inset:$inset", ".row-rule-inset\\:\\$inset{row-rule-inset:var(--inset);}");
+
+  assertRule("rule-inset:2", "");
+
+  assertMerge(["column-rule-inset:1", "column-rule-inset:2"], "column-rule-inset:2");
+  assertMerge(["row-rule-inset:1", "row-rule-inset:2"], "row-rule-inset:2");
+});
+
+describe("CSS Gaps decoration visibility items", () => {
+  assertRule("column-rule-visibility-items:normal", ".column-rule-visibility-items\\:normal{column-rule-visibility-items:normal;}");
+  assertRule("column-rule-visibility-items:all", ".column-rule-visibility-items\\:all{column-rule-visibility-items:all;}");
+  assertRule("column-rule-visibility-items:around", ".column-rule-visibility-items\\:around{column-rule-visibility-items:around;}");
+  assertRule("column-rule-visibility-items:between", ".column-rule-visibility-items\\:between{column-rule-visibility-items:between;}");
+  assertRule("column-rule-visibility-items:$visibility", ".column-rule-visibility-items\\:\\$visibility{column-rule-visibility-items:var(--visibility);}");
+  assertRule("column-rule-visibility-items:inherit", ".column-rule-visibility-items\\:inherit{column-rule-visibility-items:inherit;}");
+  assertRule("column-rule-visibility-items:visible", "");
+
+  assertRule("row-rule-visibility-items:between", ".row-rule-visibility-items\\:between{row-rule-visibility-items:between;}");
+  assertRule("row-rule-visibility-items:$visibility", ".row-rule-visibility-items\\:\\$visibility{row-rule-visibility-items:var(--visibility);}");
+
+  assertRule("rule-visibility-items:between", "");
+
+  assertMerge(["column-rule-visibility-items:all", "column-rule-visibility-items:between"], "column-rule-visibility-items:between");
+  assertMerge(["row-rule-visibility-items:all", "row-rule-visibility-items:between"], "row-rule-visibility-items:between");
+});
+
 describe("unsupported CSS Gaps decoration inset endpoints", () => {
   assertRule("column-rule-inset-cap-start:2", "");
   assertRule("column-rule-inset-cap-end:1x", "");
@@ -89,28 +148,12 @@ describe("unsupported CSS Gaps decoration inset endpoints", () => {
   assertRule("row-rule-inset-cap-end:1x", "");
   assertRule("row-rule-inset-junction-start:[-5px]", "");
   assertRule("row-rule-inset-junction-end:$inset", "");
-  assertRule("column-rule-inset:2", "");
   assertRule("column-rule-inset-cap:2", "");
   assertRule("column-rule-inset-start:2", "");
-  assertRule("row-rule-inset:2", "");
   assertRule("row-rule-inset-junction:2", "");
   assertRule("row-rule-inset-end:2", "");
-  assertRule("rule-inset:2", "");
   assertRule("rule-inset-cap:2", "");
   assertRule("rule-inset-start:2", "");
-});
-
-describe("unsupported CSS Gaps decoration visibility items", () => {
-  assertRule("column-rule-visibility-items:normal", "");
-  assertRule("column-rule-visibility-items:all", "");
-  assertRule("column-rule-visibility-items:around", "");
-  assertRule("column-rule-visibility-items:between", "");
-  assertRule("column-rule-visibility-items:$visibility", "");
-  assertRule("column-rule-visibility-items:inherit", "");
-  assertRule("column-rule-visibility-items:visible", "");
-  assertRule("row-rule-visibility-items:between", "");
-  assertRule("row-rule-visibility-items:$visibility", "");
-  assertRule("rule-visibility-items:between", "");
 });
 
 describe("CSS Gaps decoration overlap", () => {

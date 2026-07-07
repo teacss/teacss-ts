@@ -582,8 +582,11 @@ function semanticExplanationFor(decl: CssLearningDeclaration): string | null {
     if (decl.value === "column-over-row") return "Paints column-direction gap decorations above row-direction decorations at intersections.";
     return `Controls gap decoration paint order with ${decl.value}.`;
   }
+  if (decl.property === "column-rule" || decl.property === "row-rule") return `Sets ${humanizeProperty(decl.property)} decorations with the ${decl.value} rule list.`;
   if (decl.property === "column-rule-color" || decl.property === "row-rule-color") return `Colors ${humanizeProperty(decl.property)} decorations with ${decl.value}.`;
+  if (decl.property === "column-rule-inset" || decl.property === "row-rule-inset") return `Insets ${humanizeProperty(decl.property)} decorations with ${decl.value}.`;
   if (decl.property === "column-rule-style" || decl.property === "row-rule-style") return `Draws ${humanizeProperty(decl.property)} decorations with the ${decl.value} style.`;
+  if (decl.property === "column-rule-visibility-items" || decl.property === "row-rule-visibility-items") return `Controls ${humanizeProperty(decl.property)} item visibility with ${decl.value}.`;
   if (decl.property === "column-rule-width" || decl.property === "row-rule-width") return `Draws ${humanizeProperty(decl.property)} decorations with ${decl.value} width.`;
   if (decl.property === "position-area") return `Places an anchor-positioned element in the ${decl.value} position area.`;
   if (decl.property === "anchor-name") return `Names an anchor positioning target as ${decl.value}.`;

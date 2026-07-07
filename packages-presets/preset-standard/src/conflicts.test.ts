@@ -25,6 +25,8 @@ function overlapProbe(prefix: string): string {
     "flex-wrap": "flex-wrap:wrap",
     "border-collapse": "border-collapse:collapse",
     "grid-columns": "grid-columns:3",
+    "column-rule": "column-rule:[1px_solid_red]",
+    "row-rule": "row-rule:[1px_solid_red]",
     "column-rule-break": "column-rule-break:normal",
     "row-rule-break": "row-rule-break:normal",
     "rule-overlap": "rule-overlap:row-over-column",
@@ -34,6 +36,10 @@ function overlapProbe(prefix: string): string {
     "row-rule-style": "row-rule-style:solid",
     "column-rule-width": "column-rule-width:1",
     "row-rule-width": "row-rule-width:1",
+    "column-rule-inset": "column-rule-inset:1",
+    "row-rule-inset": "row-rule-inset:1",
+    "column-rule-visibility-items": "column-rule-visibility-items:between",
+    "row-rule-visibility-items": "row-rule-visibility-items:between",
     "grid-template-columns": "grid-template-columns:3",
     "grid-rows": "grid-rows:2",
     "grid-template-rows": "grid-template-rows:2",
@@ -477,6 +483,14 @@ describe("standard conflict table", () => {
     expect(conflicts.overlaps["row-gap"]).toEqual(["row-gap"]);
     expect(conflicts.overlaps["gap-x"]).toBeUndefined();
     expect(conflicts.overlaps["gap-y"]).toBeUndefined();
+    expect(conflicts.overlaps["column-rule"]).toEqual(["column-rule-width", "column-rule-style", "column-rule-color"]);
+    expect(conflicts.overlaps["row-rule"]).toEqual(["row-rule-width", "row-rule-style", "row-rule-color"]);
+    expect(conflicts.overlaps["column-rule-inset"]).toEqual(["column-rule-inset"]);
+    expect(conflicts.overlaps["row-rule-inset"]).toEqual(["row-rule-inset"]);
+    expect(conflicts.overlaps["column-rule-visibility-items"]).toEqual(["column-rule-visibility-items"]);
+    expect(conflicts.overlaps["row-rule-visibility-items"]).toEqual(["row-rule-visibility-items"]);
+    expect(conflicts.overlaps["rule-inset"]).toBeUndefined();
+    expect(conflicts.overlaps["rule-visibility-items"]).toBeUndefined();
     expect(conflicts.overlaps.start).toBeUndefined();
     expect(conflicts.overlaps.end).toBeUndefined();
     expect(conflicts.overlaps["scroll-ms"]).toEqual(["scroll-margin-inline-start"]);

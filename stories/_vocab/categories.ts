@@ -31,8 +31,11 @@ const spacingValues = Object.keys(spacing).filter((k) => k !== "DEFAULT");
 const paddingPrefixes = ["p", "p-x", "p-y", "p-s", "p-e", "p-u", "p-d", "p-t", "p-r", "p-b", "p-l"];
 const marginPrefixes = ["m", "m-x", "m-y", "m-s", "m-e", "m-u", "m-d", "m-t", "m-r", "m-b", "m-l"];
 const gapReferenceValues = [...c.gapValues, "normal"] as const;
+const gapRuleValues = ["[2px_solid_red]", "[thin_dashed_currentColor]", "[repeat(2,_1px_solid_red,_3px_dotted_blue)]", "$rule", ...c.globalKeywords] as const;
 const gapRuleColorValues = [...colorValues, "[red,_blue]", "[repeat(2,_red,_blue)]", "$ruleColor"] as const;
+const gapRuleInsetValues = ["0", "1", "1x", "2", "[10%]", "[-5px]", "[2px_4px/6px_8px]", "$inset", ...c.gapRuleInsetValues] as const;
 const gapRuleStyleValues = [...c.borderStyleValues, "[solid,_dashed]", "[repeat(auto,_solid,_dashed)]", "$ruleStyle"] as const;
+const gapRuleVisibilityItemsValues = [...c.gapRuleVisibilityItemsValues, "$visibility"] as const;
 const gapRuleWidthValues = [...c.gapRuleWidthValues, "1", "2", "[1px,_2px]", "[repeat(2,_1px,_3px)]", "$ruleWidth"] as const;
 const boxShadowColorValues = [...colorValues, "[red,_blue]", "$shadowColors"] as const;
 const boxShadowOffsetValues = ["none", "0", "1", "2", "-1", "[2px_4px]", "[2px_4px,_0_1px]", "$shadowOffset", ...c.globalKeywords] as const;
@@ -156,13 +159,19 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "gap", prefixes: ["gap"], values: gapReferenceValues },
     { property: "column-gap", prefixes: ["column-gap"], values: gapReferenceValues },
     { property: "row-gap", prefixes: ["row-gap"], values: gapReferenceValues },
+    { property: "column-rule", prefixes: ["column-rule"], values: gapRuleValues },
     { property: "column-rule-break", prefixes: ["column-rule-break"], values: c.gapRuleBreakValues },
     { property: "column-rule-color", prefixes: ["column-rule-color"], values: gapRuleColorValues },
+    { property: "column-rule-inset", prefixes: ["column-rule-inset"], values: gapRuleInsetValues },
     { property: "column-rule-style", prefixes: ["column-rule-style"], values: gapRuleStyleValues },
+    { property: "column-rule-visibility-items", prefixes: ["column-rule-visibility-items"], values: gapRuleVisibilityItemsValues },
     { property: "column-rule-width", prefixes: ["column-rule-width"], values: gapRuleWidthValues },
+    { property: "row-rule", prefixes: ["row-rule"], values: gapRuleValues },
     { property: "row-rule-break", prefixes: ["row-rule-break"], values: c.gapRuleBreakValues },
     { property: "row-rule-color", prefixes: ["row-rule-color"], values: gapRuleColorValues },
+    { property: "row-rule-inset", prefixes: ["row-rule-inset"], values: gapRuleInsetValues },
     { property: "row-rule-style", prefixes: ["row-rule-style"], values: gapRuleStyleValues },
+    { property: "row-rule-visibility-items", prefixes: ["row-rule-visibility-items"], values: gapRuleVisibilityItemsValues },
     { property: "row-rule-width", prefixes: ["row-rule-width"], values: gapRuleWidthValues },
     { property: "rule-overlap", prefixes: ["rule-overlap"], values: c.ruleOverlapValues },
   ],

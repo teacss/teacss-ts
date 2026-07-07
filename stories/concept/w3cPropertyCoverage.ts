@@ -26,9 +26,9 @@ export const w3cPropertyCoverageSnapshotAt = "2026-07-02";
 
 export const w3cPropertyCoverageSummary = {
   "total": 724,
-  "supported": 589,
+  "supported": 595,
   "planned": 0,
-  "unsupported": 135,
+  "unsupported": 129,
   "pending": 0,
   "groups": 84
 } as const;
@@ -2790,10 +2790,12 @@ export const w3cPropertyCoverageGroups = [
       {
         "property": "column-rule",
         "url": "https://www.w3.org/TR/css-gaps-1/#propdef-column-rule",
-        "teacss": "unsupported",
+        "teacss": "supported",
         "w3cStatus": "WD",
-        "syntax": [],
-        "note": "Not provided because `column-rule` is part of the CSS Gap Decorations draft, where rule painting, insets, and junction behavior are still too unsettled for presetStandard. TeaCSS already supports the gap values and the most focused decoration longhands that can be shown clearly; this entry would add vocabulary before authors can verify consistent rendering. Because the spec is still a Working Draft, TeaCSS waits until the behavior has enough implementation evidence and a clear example surface."
+        "syntax": [
+          "column-rule:"
+        ],
+        "note": "Supported because `column-rule` is an axis-specific CSS Gap Decorations shorthand with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `column-rule:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It sets width, style, and color together for column-direction gap decorations while still allowing the focused longhands to override later. The indexed W3C status is WD; TeaCSS includes it because the emitted declaration is direct, tested, and documented in Storybook."
       },
       {
         "property": "column-rule-break",
@@ -2818,10 +2820,12 @@ export const w3cPropertyCoverageGroups = [
       {
         "property": "column-rule-inset",
         "url": "https://www.w3.org/TR/css-gaps-1/#propdef-column-rule-inset",
-        "teacss": "unsupported",
+        "teacss": "supported",
         "w3cStatus": "WD",
-        "syntax": [],
-        "note": "Not provided because `column-rule-inset` is part of the CSS Gap Decorations draft, where rule painting, insets, and junction behavior are still too unsettled for presetStandard. TeaCSS already supports the gap values and the most focused decoration longhands that can be shown clearly; this entry would add vocabulary before authors can verify consistent rendering. Because the spec is still a Working Draft, TeaCSS waits until the behavior has enough implementation evidence and a clear example surface."
+        "syntax": [
+          "column-rule-inset:"
+        ],
+        "note": "Supported because `column-rule-inset` is the axis-specific inset shorthand requested by the CSS Gap Decorations draft and now has an implemented TeaCSS rule. TeaCSS keeps endpoint-level inset controls out, but this aggregate declaration has a clear authoring surface: spacing tokens, bracketed draft grammar, variables, and global keywords. The indexed W3C status is WD; TeaCSS includes it because the emitted declaration is direct, tested, and documented in Storybook without adding unsupported endpoint aliases."
       },
       {
         "property": "column-rule-inset-cap",
@@ -2900,10 +2904,12 @@ export const w3cPropertyCoverageGroups = [
       {
         "property": "column-rule-visibility-items",
         "url": "https://www.w3.org/TR/css-gaps-1/#propdef-column-rule-visibility-items",
-        "teacss": "unsupported",
+        "teacss": "supported",
         "w3cStatus": "WD",
-        "syntax": [],
-        "note": "Not provided because `column-rule-visibility-items` is part of the CSS Gap Decorations draft, where rule painting, insets, visibility, and junction behavior are still too unsettled for presetStandard. TeaCSS keeps gap decoration support limited to the focused longhands that can be documented and tested without relying on unclear browser geometry. Because the spec is still a Working Draft, TeaCSS waits until the behavior has enough implementation evidence and a clear example surface."
+        "syntax": [
+          "column-rule-visibility-items:"
+        ],
+        "note": "Supported because `column-rule-visibility-items` is an axis-specific CSS Gap Decorations control with a small value set and an implemented TeaCSS rule. TeaCSS keeps the W3C spelling as `column-rule-visibility-items:` and avoids the broader `rule-visibility-items:` aggregate so authors choose the decorated axis explicitly. The indexed W3C status is WD; TeaCSS includes it because the emitted declaration is direct, tested, and documented in Storybook."
       },
       {
         "property": "column-rule-width",
@@ -2938,10 +2944,12 @@ export const w3cPropertyCoverageGroups = [
       {
         "property": "row-rule",
         "url": "https://www.w3.org/TR/css-gaps-1/#propdef-row-rule",
-        "teacss": "unsupported",
+        "teacss": "supported",
         "w3cStatus": "WD",
-        "syntax": [],
-        "note": "Not provided because `row-rule` is part of the CSS Gap Decorations draft, where rule painting, insets, and junction behavior are still too unsettled for presetStandard. TeaCSS already supports the gap values and the most focused decoration longhands that can be shown clearly; this entry would add vocabulary before authors can verify consistent rendering. Because the spec is still a Working Draft, TeaCSS waits until the behavior has enough implementation evidence and a clear example surface."
+        "syntax": [
+          "row-rule:"
+        ],
+        "note": "Supported because `row-rule` is an axis-specific CSS Gap Decorations shorthand with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `row-rule:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It sets width, style, and color together for row-direction gap decorations while still allowing the focused longhands to override later. The indexed W3C status is WD; TeaCSS includes it because the emitted declaration is direct, tested, and documented in Storybook."
       },
       {
         "property": "row-rule-break",
@@ -2966,10 +2974,12 @@ export const w3cPropertyCoverageGroups = [
       {
         "property": "row-rule-inset",
         "url": "https://www.w3.org/TR/css-gaps-1/#propdef-row-rule-inset",
-        "teacss": "unsupported",
+        "teacss": "supported",
         "w3cStatus": "WD",
-        "syntax": [],
-        "note": "Not provided because `row-rule-inset` is part of the CSS Gap Decorations draft, where rule painting, insets, and junction behavior are still too unsettled for presetStandard. TeaCSS already supports the gap values and the most focused decoration longhands that can be shown clearly; this entry would add vocabulary before authors can verify consistent rendering. Because the spec is still a Working Draft, TeaCSS waits until the behavior has enough implementation evidence and a clear example surface."
+        "syntax": [
+          "row-rule-inset:"
+        ],
+        "note": "Supported because `row-rule-inset` is the axis-specific inset shorthand requested by the CSS Gap Decorations draft and now has an implemented TeaCSS rule. TeaCSS keeps endpoint-level inset controls out, but this aggregate declaration has a clear authoring surface: spacing tokens, bracketed draft grammar, variables, and global keywords. The indexed W3C status is WD; TeaCSS includes it because the emitted declaration is direct, tested, and documented in Storybook without adding unsupported endpoint aliases."
       },
       {
         "property": "row-rule-inset-cap",
@@ -3048,10 +3058,12 @@ export const w3cPropertyCoverageGroups = [
       {
         "property": "row-rule-visibility-items",
         "url": "https://www.w3.org/TR/css-gaps-1/#propdef-row-rule-visibility-items",
-        "teacss": "unsupported",
+        "teacss": "supported",
         "w3cStatus": "WD",
-        "syntax": [],
-        "note": "Not provided because `row-rule-visibility-items` is part of the CSS Gap Decorations draft, where rule painting, insets, visibility, and junction behavior are still too unsettled for presetStandard. TeaCSS keeps gap decoration support limited to the focused longhands that can be documented and tested without relying on unclear browser geometry. Because the spec is still a Working Draft, TeaCSS waits until the behavior has enough implementation evidence and a clear example surface."
+        "syntax": [
+          "row-rule-visibility-items:"
+        ],
+        "note": "Supported because `row-rule-visibility-items` is an axis-specific CSS Gap Decorations control with a small value set and an implemented TeaCSS rule. TeaCSS keeps the W3C spelling as `row-rule-visibility-items:` and avoids the broader `rule-visibility-items:` aggregate so authors choose the decorated axis explicitly. The indexed W3C status is WD; TeaCSS includes it because the emitted declaration is direct, tested, and documented in Storybook."
       },
       {
         "property": "row-rule-width",
@@ -3162,9 +3174,9 @@ export const w3cPropertyCoverageGroups = [
         "note": "Not provided because `rule-width` is part of the CSS Gap Decorations draft, where rule painting, insets, and junction behavior are still too unsettled for presetStandard. TeaCSS already supports the gap values and the most focused decoration longhands that can be shown clearly; this entry would add vocabulary before authors can verify consistent rendering. Because the spec is still a Working Draft, TeaCSS waits until the behavior has enough implementation evidence and a clear example surface."
       }
     ],
-    "supported": 12,
+    "supported": 18,
     "planned": 0,
-    "unsupported": 33,
+    "unsupported": 27,
     "pending": 0,
     "total": 45
   },

@@ -172,7 +172,9 @@ const backdropComponentAtoms = {
 const pauseAtoms = ["pause-before", "pause-after"];
 const restAtoms = ["rest-before", "rest-after"];
 const cueAtoms = ["cue-before", "cue-after"];
-const gapDecorationLonghandAtoms = ["column-rule-break", "row-rule-break", "rule-overlap", "column-rule-color", "row-rule-color", "column-rule-style", "row-rule-style", "column-rule-width", "row-rule-width"] as const;
+const columnRuleAtoms = ["column-rule-width", "column-rule-style", "column-rule-color"];
+const rowRuleAtoms = ["row-rule-width", "row-rule-style", "row-rule-color"];
+const gapDecorationLonghandAtoms = ["column-rule-break", "row-rule-break", "rule-overlap", "column-rule-color", "row-rule-color", "column-rule-style", "row-rule-style", "column-rule-width", "row-rule-width", "column-rule-inset", "row-rule-inset", "column-rule-visibility-items", "row-rule-visibility-items"] as const;
 
 const overlaps: Overlaps = {
   ...one("display"),
@@ -199,6 +201,8 @@ const overlaps: Overlaps = {
   gap: ["column-gap", "row-gap"],
   "column-gap": ["column-gap"],
   "row-gap": ["row-gap"],
+  "column-rule": columnRuleAtoms,
+  "row-rule": rowRuleAtoms,
   ...Object.fromEntries(gapDecorationLonghandAtoms.map((property) => [property, [property]])),
   "place-content": ["align-content", "justify-content"],
   "align-content": ["align-content"],
