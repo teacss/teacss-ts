@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { RuleBreakDemo, RuleDemo } from "./GapsDemo";
+import { RuleBreakDemo, RuleColorDemo, RuleDemo } from "./GapsDemo";
 
 function countOccurrences(source: string, needle: string) {
   return source.split(needle).length - 1;
@@ -48,6 +48,32 @@ describe("RuleBreakDemo", () => {
     expect(html.includes("--preview-continuous-rule:rgba(15, 118, 110, 0.82)")).toEqual(true);
     expect(html.includes("--preview-junction-rule:rgba(220, 38, 38, 0.72)")).toEqual(true);
     expect(html.includes("--preview-column-rule:transparent")).toEqual(true);
+    expect(html.includes("--preview-row-rule:transparent")).toEqual(true);
+  });
+});
+
+describe("RuleColorDemo", () => {
+  it("organizes rule-color core examples like spacing with visible color effects", () => {
+    const html = renderToStaticMarkup(<RuleColorDemo />);
+
+    expect(countOccurrences(html, 'data-gutter-example-row=""')).toEqual(4);
+    expect(html.includes(">Theme palette</h4>")).toEqual(true);
+    expect(html.includes(">Color lists</h4>")).toEqual(true);
+    expect(html.includes(">Axis-specific colors</h4>")).toEqual(true);
+    expect(html.includes(">Variable-backed colors</h4>")).toEqual(true);
+    expect(html.includes("rule-color:red-800")).toEqual(true);
+    expect(html.includes("rule-color:blue-800")).toEqual(true);
+    expect(html.includes("rule-color:[red,_blue]")).toEqual(true);
+    expect(html.includes("row-rule-color:[repeat(2,_red,_blue)]")).toEqual(true);
+    expect(html.includes("column-rule-color:red-800")).toEqual(true);
+    expect(html.includes("row-rule-color:blue-800")).toEqual(true);
+    expect(html.includes("rule-color:$ruleColor")).toEqual(true);
+    expect(html.includes("column-rule-color:$ruleColor")).toEqual(true);
+    expect(html.includes("row-rule-color:$ruleColor")).toEqual(true);
+    expect(html.includes('data-example-mode="color-list"')).toEqual(true);
+    expect(html.includes("--preview-column-rule:rgba(220, 38, 38, 0.72)")).toEqual(true);
+    expect(html.includes("--preview-row-rule:rgba(37, 99, 235, 0.72)")).toEqual(true);
+    expect(html.includes("--preview-column-rule-alt:rgba(37, 99, 235, 0.72)")).toEqual(true);
     expect(html.includes("--preview-row-rule:transparent")).toEqual(true);
   });
 });
