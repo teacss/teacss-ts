@@ -18,13 +18,17 @@ function expectNoDeprecatedLogicalSizingAliases(html: string) {
 }
 
 describe("WidthDemo", () => {
-  it("organizes examples by concrete width property", () => {
+  it("organizes examples by width use case with clear token samples", () => {
     const html = renderToStaticMarkup(<WidthDemo />);
 
-    expect(countOccurrences(html, 'data-sizing-example-row=""')).toEqual(3);
-    expect(html.includes(">width</h4>")).toEqual(true);
-    expect(html.includes(">min-width</h4>")).toEqual(true);
-    expect(html.includes(">max-width</h4>")).toEqual(true);
+    expect(countOccurrences(html, 'data-sizing-example-row=""')).toEqual(4);
+    expect(html.includes(">Preferred width</h4>")).toEqual(true);
+    expect(html.includes(">Minimum width</h4>")).toEqual(true);
+    expect(html.includes(">Maximum width</h4>")).toEqual(true);
+    expect(html.includes(">Supported value forms</h4>")).toEqual(true);
+    expect(html.includes('data-sizing-example-sample-layout="cards"')).toEqual(true);
+    expect(html.includes("w:[120px]")).toEqual(true);
+    expect(html.includes("w:$value")).toEqual(true);
   });
 
   it("groups token references by concrete width property", () => {

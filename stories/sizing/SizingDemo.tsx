@@ -11,7 +11,7 @@ const previewColumns: CSSProperties = { ...rulePreviewRow, alignItems: "flex-sta
 const previewLabel: CSSProperties = { fontFamily: ruleMono, fontSize: 12.5, color: "#0f766e", whiteSpace: "nowrap" };
 const sampleRow: CSSProperties = { display: "grid", gap: 10, alignItems: "center" };
 const sampleColumn: CSSProperties = { display: "grid", gap: 6, justifyItems: "center" };
-const horizontalRail: CSSProperties = { ...ruleFrame, minHeight: 38, padding: 6, display: "flex", alignItems: "center", background: "color-mix(in oklab, currentColor 3%, transparent)" };
+const horizontalRail: CSSProperties = { ...ruleFrame, minHeight: 38, padding: 6, display: "flex", alignItems: "center", overflow: "hidden", background: "color-mix(in oklab, currentColor 3%, transparent)" };
 const horizontalBar: CSSProperties = { display: "inline-grid", alignItems: "center", blockSize: 24, paddingInline: 4, background: "#0f766e", color: "#fff", fontFamily: ruleMono, fontSize: 10, lineHeight: 1, whiteSpace: "nowrap", boxSizing: "border-box", overflow: "hidden" };
 const verticalRail: CSSProperties = { ...ruleFrame, inlineSize: 74, blockSize: 136, padding: 6, display: "flex", alignItems: "flex-end", justifyContent: "center", background: "color-mix(in oklab, currentColor 3%, transparent)" };
 const verticalBar: CSSProperties = { display: "block", inlineSize: 42, background: "#0f766e", boxSizing: "border-box", overflow: "hidden" };
@@ -21,6 +21,12 @@ const sizingReferencePreviewChip: CSSProperties = { fontFamily: ruleMono, fontSi
 const sizingExamplesCss = `
 [data-sizing-example-samples] {
   min-width: 0;
+}
+
+[data-sizing-example-samples][data-sizing-example-sample-layout="cards"] {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 8px;
 }
 `;
 
@@ -245,12 +251,19 @@ function PreviewLabel({ children }: { children: string }) {
   return <code style={previewLabel}>{children}</code>;
 }
 
-function HorizontalSizeSample({ className, baseStyle }: { className: string; baseStyle?: CSSProperties }) {
+type HorizontalSizeSampleProps = {
+  baseStyle?: CSSProperties;
+  className: string;
+  label?: ReactNode;
+};
+
+function HorizontalSizeSample({ className, baseStyle, label = className }: HorizontalSizeSampleProps) {
   return (
     <div style={sampleRow}>
+      <PreviewLabel>{className}</PreviewLabel>
       <div style={horizontalRail}>
         <span className={className} style={{ ...horizontalBar, ...baseStyle }}>
-          {className}
+          {label}
         </span>
       </div>
     </div>
@@ -268,10 +281,12 @@ function VerticalSizeSample({ className, baseStyle }: { className: string; baseS
   );
 }
 
-type SizingExampleGroup = CoreExampleGroup<ReactNode>;
+type SizingExampleGroup = CoreExampleGroup<ReactNode> & {
+  sampleLayout?: "cards";
+};
 
-function sizingExample(title: ReactNode, note: ReactNode, sample: ReactNode): SizingExampleGroup {
-  return { title, note, samples: [sample] };
+function sizingExample(title: ReactNode, note: ReactNode, sample: ReactNode, sampleLayout?: "cards"): SizingExampleGroup {
+  return { title, note, sampleLayout, samples: [sample] };
 }
 
 function SizingExamplesSection({ groups }: { groups: readonly SizingExampleGroup[] }) {
@@ -281,7 +296,7 @@ function SizingExamplesSection({ groups }: { groups: readonly SizingExampleGroup
         groups={groups}
         listAttribute="data-sizing-example-list"
         renderSamples={(group) => (
-          <div data-sizing-example-samples="">
+          <div data-sizing-example-samples="" {...(group.sampleLayout ? { "data-sizing-example-sample-layout": group.sampleLayout } : {})}>
             {group.samples.map((sample, index) => (
               <Fragment key={index}>{sample}</Fragment>
             ))}
@@ -489,30 +504,41 @@ function InterpolateSizeSamples() {
 
 function WidthPreview() {
   return (
-    <div style={{ ...track, ...previewGrid }}>
+    <>
       <HorizontalSizeSample className="w:1c" />
       <HorizontalSizeSample className="w:9x" />
       <HorizontalSizeSample className="w:1/2" />
       <HorizontalSizeSample className="w:full" />
-    </div>
+    </>
   );
 }
 
 function MinWidthPreview() {
   return (
-    <div style={{ ...track, ...previewGrid }}>
+    <>
       <HorizontalSizeSample className="min-w:6x" baseStyle={{ width: 12 }} />
       <HorizontalSizeSample className="min-w:9x" baseStyle={{ width: 12 }} />
-    </div>
+    </>
   );
 }
 
 function MaxWidthPreview() {
   return (
-    <div style={{ ...track, ...previewGrid }}>
+    <>
       <HorizontalSizeSample className="max-w:1c" baseStyle={{ width: "100%" }} />
       <HorizontalSizeSample className="max-w:2c" baseStyle={{ width: "100%" }} />
-    </div>
+    </>
+  );
+}
+
+function WidthValueFormsPreview() {
+  return (
+    <>
+      <HorizontalSizeSample className="w:auto" label="auto" />
+      <HorizontalSizeSample className="w:fit" label="fit-content" />
+      <HorizontalSizeSample className="w:[120px]" label="120px" />
+      <HorizontalSizeSample className="w:$value" baseStyle={{ "--value": "9rem" } as CSSProperties} label="var(--value)" />
+    </>
   );
 }
 
@@ -610,9 +636,10 @@ export function WidthDemo() {
       intro="Width groups the physical inline-size controls for horizontal writing modes: direct width, lower bound, and upper bound."
       groups={widthGroups}
       exampleGroups={[
-        sizingExample("width", "w:* sets the CSS width property: the element's preferred physical inline size before min-width and max-width constraints are applied.", <WidthPreview />),
-        sizingExample("min-width", "min-w:* sets the CSS min-width property. It protects content from becoming too narrow while still allowing the element to grow wider.", <MinWidthPreview />),
-        sizingExample("max-width", "max-w:* sets the CSS max-width property. It caps growth for readable text lines, cards, and media that should not stretch across the whole container.", <MaxWidthPreview />),
+        sizingExample("Preferred width", "w:* sets the element's preferred physical inline size. Use container tokens, spacing tokens, fractions, or full width when the box should choose its own target width.", <WidthPreview />, "cards"),
+        sizingExample("Minimum width", "min-w:* protects content from collapsing below a readable floor while still allowing the element to grow wider.", <MinWidthPreview />, "cards"),
+        sizingExample("Maximum width", "max-w:* caps growth for readable text lines, cards, and media that should not stretch across the whole container.", <MaxWidthPreview />, "cards"),
+        sizingExample("Supported value forms", "Width accepts browser keywords, intrinsic sizing aliases, exact bracket values, and CSS variables in addition to theme scales.", <WidthValueFormsPreview />, "cards"),
       ]}
     />
   );
