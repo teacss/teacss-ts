@@ -44,9 +44,9 @@ function overlapProbe(prefix: string): string {
     "rule-inset": "rule-inset:1",
     "rule-x-inset": "rule-x-inset:1",
     "rule-y-inset": "rule-y-inset:1",
-    "rule-visibility-items": "rule-visibility-items:between",
-    "rule-x-visibility-items": "rule-x-visibility-items:between",
-    "rule-y-visibility-items": "rule-y-visibility-items:between",
+    "rule-vis": "rule-vis:between",
+    "rule-x-vis": "rule-x-vis:between",
+    "rule-y-vis": "rule-y-vis:between",
     "grid-template-columns": "grid-template-columns:3",
     "grid-rows": "grid-rows:2",
     "grid-template-rows": "grid-template-rows:2",
@@ -512,9 +512,12 @@ describe("standard conflict table", () => {
     expect(conflicts.overlaps["rule-y-inset"]).toEqual(["row-rule-inset"]);
     expect(conflicts.overlaps["column-rule-inset"]).toBeUndefined();
     expect(conflicts.overlaps["row-rule-inset"]).toBeUndefined();
-    expect(conflicts.overlaps["rule-visibility-items"]).toEqual(["column-rule-visibility-items", "row-rule-visibility-items"]);
-    expect(conflicts.overlaps["rule-x-visibility-items"]).toEqual(["column-rule-visibility-items"]);
-    expect(conflicts.overlaps["rule-y-visibility-items"]).toEqual(["row-rule-visibility-items"]);
+    expect(conflicts.overlaps["rule-vis"]).toEqual(["column-rule-visibility-items", "row-rule-visibility-items"]);
+    expect(conflicts.overlaps["rule-x-vis"]).toEqual(["column-rule-visibility-items"]);
+    expect(conflicts.overlaps["rule-y-vis"]).toEqual(["row-rule-visibility-items"]);
+    expect(conflicts.overlaps["rule-visibility-items"]).toBeUndefined();
+    expect(conflicts.overlaps["rule-x-visibility-items"]).toBeUndefined();
+    expect(conflicts.overlaps["rule-y-visibility-items"]).toBeUndefined();
     expect(conflicts.overlaps["column-rule-visibility-items"]).toBeUndefined();
     expect(conflicts.overlaps["row-rule-visibility-items"]).toBeUndefined();
     expect(conflicts.overlaps.start).toBeUndefined();

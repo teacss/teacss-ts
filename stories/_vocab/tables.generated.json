@@ -10824,125 +10824,125 @@
         "css": "row-rule-style:var(--ruleStyle);"
       }
     ],
-    "rule-visibility-items": [
+    "rule-vis": [
       {
-        "class": "rule-visibility-items:all",
+        "class": "rule-vis:all",
         "css": "rule-visibility-items:all;"
       },
       {
-        "class": "rule-visibility-items:around",
+        "class": "rule-vis:around",
         "css": "rule-visibility-items:around;"
       },
       {
-        "class": "rule-visibility-items:between",
+        "class": "rule-vis:between",
         "css": "rule-visibility-items:between;"
       },
       {
-        "class": "rule-visibility-items:normal",
+        "class": "rule-vis:normal",
         "css": "rule-visibility-items:normal;"
       },
       {
-        "class": "rule-visibility-items:inherit",
+        "class": "rule-vis:inherit",
         "css": "rule-visibility-items:inherit;"
       },
       {
-        "class": "rule-visibility-items:initial",
+        "class": "rule-vis:initial",
         "css": "rule-visibility-items:initial;"
       },
       {
-        "class": "rule-visibility-items:revert",
+        "class": "rule-vis:revert",
         "css": "rule-visibility-items:revert;"
       },
       {
-        "class": "rule-visibility-items:revert-layer",
+        "class": "rule-vis:revert-layer",
         "css": "rule-visibility-items:revert-layer;"
       },
       {
-        "class": "rule-visibility-items:unset",
+        "class": "rule-vis:unset",
         "css": "rule-visibility-items:unset;"
       },
       {
-        "class": "rule-visibility-items:$visibility",
+        "class": "rule-vis:$visibility",
         "css": "rule-visibility-items:var(--visibility);"
       },
       {
-        "class": "rule-x-visibility-items:all",
+        "class": "rule-x-vis:all",
         "css": "column-rule-visibility-items:all;"
       },
       {
-        "class": "rule-x-visibility-items:around",
+        "class": "rule-x-vis:around",
         "css": "column-rule-visibility-items:around;"
       },
       {
-        "class": "rule-x-visibility-items:between",
+        "class": "rule-x-vis:between",
         "css": "column-rule-visibility-items:between;"
       },
       {
-        "class": "rule-x-visibility-items:normal",
+        "class": "rule-x-vis:normal",
         "css": "column-rule-visibility-items:normal;"
       },
       {
-        "class": "rule-x-visibility-items:inherit",
+        "class": "rule-x-vis:inherit",
         "css": "column-rule-visibility-items:inherit;"
       },
       {
-        "class": "rule-x-visibility-items:initial",
+        "class": "rule-x-vis:initial",
         "css": "column-rule-visibility-items:initial;"
       },
       {
-        "class": "rule-x-visibility-items:revert",
+        "class": "rule-x-vis:revert",
         "css": "column-rule-visibility-items:revert;"
       },
       {
-        "class": "rule-x-visibility-items:revert-layer",
+        "class": "rule-x-vis:revert-layer",
         "css": "column-rule-visibility-items:revert-layer;"
       },
       {
-        "class": "rule-x-visibility-items:unset",
+        "class": "rule-x-vis:unset",
         "css": "column-rule-visibility-items:unset;"
       },
       {
-        "class": "rule-x-visibility-items:$visibility",
+        "class": "rule-x-vis:$visibility",
         "css": "column-rule-visibility-items:var(--visibility);"
       },
       {
-        "class": "rule-y-visibility-items:all",
+        "class": "rule-y-vis:all",
         "css": "row-rule-visibility-items:all;"
       },
       {
-        "class": "rule-y-visibility-items:around",
+        "class": "rule-y-vis:around",
         "css": "row-rule-visibility-items:around;"
       },
       {
-        "class": "rule-y-visibility-items:between",
+        "class": "rule-y-vis:between",
         "css": "row-rule-visibility-items:between;"
       },
       {
-        "class": "rule-y-visibility-items:normal",
+        "class": "rule-y-vis:normal",
         "css": "row-rule-visibility-items:normal;"
       },
       {
-        "class": "rule-y-visibility-items:inherit",
+        "class": "rule-y-vis:inherit",
         "css": "row-rule-visibility-items:inherit;"
       },
       {
-        "class": "rule-y-visibility-items:initial",
+        "class": "rule-y-vis:initial",
         "css": "row-rule-visibility-items:initial;"
       },
       {
-        "class": "rule-y-visibility-items:revert",
+        "class": "rule-y-vis:revert",
         "css": "row-rule-visibility-items:revert;"
       },
       {
-        "class": "rule-y-visibility-items:revert-layer",
+        "class": "rule-y-vis:revert-layer",
         "css": "row-rule-visibility-items:revert-layer;"
       },
       {
-        "class": "rule-y-visibility-items:unset",
+        "class": "rule-y-vis:unset",
         "css": "row-rule-visibility-items:unset;"
       },
       {
-        "class": "rule-y-visibility-items:$visibility",
+        "class": "rule-y-vis:$visibility",
         "css": "row-rule-visibility-items:var(--visibility);"
       }
     ],

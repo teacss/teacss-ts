@@ -894,22 +894,22 @@ Group order:
 | `rule-style:initial` | `rule-style:initial;` |
 | … | Storybook 展示剩余 42 条生成示例 |
 
-### rule-visibility-items
+### rule-vis
 
 | 名称 | 结果 |
 |---|---|
-| `rule-visibility-items:all` | `rule-visibility-items:all;` |
-| `rule-visibility-items:around` | `rule-visibility-items:around;` |
-| `rule-visibility-items:between` | `rule-visibility-items:between;` |
-| `rule-visibility-items:normal` | `rule-visibility-items:normal;` |
-| `rule-visibility-items:inherit` | `rule-visibility-items:inherit;` |
-| `rule-visibility-items:initial` | `rule-visibility-items:initial;` |
-| `rule-visibility-items:revert` | `rule-visibility-items:revert;` |
-| `rule-visibility-items:revert-layer` | `rule-visibility-items:revert-layer;` |
-| `rule-visibility-items:unset` | `rule-visibility-items:unset;` |
-| `rule-visibility-items:$visibility` | `rule-visibility-items:var(--visibility);` |
-| `rule-x-visibility-items:all` | `column-rule-visibility-items:all;` |
-| `rule-x-visibility-items:around` | `column-rule-visibility-items:around;` |
+| `rule-vis:all` | `rule-visibility-items:all;` |
+| `rule-vis:around` | `rule-visibility-items:around;` |
+| `rule-vis:between` | `rule-visibility-items:between;` |
+| `rule-vis:normal` | `rule-visibility-items:normal;` |
+| `rule-vis:inherit` | `rule-visibility-items:inherit;` |
+| `rule-vis:initial` | `rule-visibility-items:initial;` |
+| `rule-vis:revert` | `rule-visibility-items:revert;` |
+| `rule-vis:revert-layer` | `rule-visibility-items:revert-layer;` |
+| `rule-vis:unset` | `rule-visibility-items:unset;` |
+| `rule-vis:$visibility` | `rule-visibility-items:var(--visibility);` |
+| `rule-x-vis:all` | `column-rule-visibility-items:all;` |
+| `rule-x-vis:around` | `column-rule-visibility-items:around;` |
 | … | Storybook 展示剩余 18 条生成示例 |
 
 ### rule-width

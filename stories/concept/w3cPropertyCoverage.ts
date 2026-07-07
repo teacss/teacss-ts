@@ -2908,9 +2908,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "rule-x-visibility-items:"
+          "rule-x-vis:"
         ],
-        "note": "Supported because `column-rule-visibility-items` is an axis-specific CSS Gap Decorations control with a small value set and an implemented TeaCSS rule. TeaCSS exposes it as `rule-x-visibility-items:` so authors choose the decorated axis explicitly while the coverage row remains tied to the W3C property. The indexed W3C status is WD; TeaCSS includes it because the emitted declaration is direct, tested, and documented in Storybook."
+        "note": "Supported because `column-rule-visibility-items` is an axis-specific CSS Gap Decorations control with a small value set and an implemented TeaCSS rule. TeaCSS exposes it as `rule-x-vis:` so authors choose the decorated axis explicitly while the coverage row remains tied to the W3C property. The indexed W3C status is WD; TeaCSS includes it because the emitted declaration is direct, tested, and documented in Storybook."
       },
       {
         "property": "column-rule-width",
@@ -3063,9 +3063,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "rule-y-visibility-items:"
+          "rule-y-vis:"
         ],
-        "note": "Supported because `row-rule-visibility-items` is an axis-specific CSS Gap Decorations control with a small value set and an implemented TeaCSS rule. TeaCSS exposes it as `rule-y-visibility-items:` so authors choose the decorated axis explicitly while the coverage row remains tied to the W3C property. The indexed W3C status is WD; TeaCSS includes it because the emitted declaration is direct, tested, and documented in Storybook."
+        "note": "Supported because `row-rule-visibility-items` is an axis-specific CSS Gap Decorations control with a small value set and an implemented TeaCSS rule. TeaCSS exposes it as `rule-y-vis:` so authors choose the decorated axis explicitly while the coverage row remains tied to the W3C property. The indexed W3C status is WD; TeaCSS includes it because the emitted declaration is direct, tested, and documented in Storybook."
       },
       {
         "property": "row-rule-width",
@@ -3176,9 +3176,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "rule-visibility-items:"
+          "rule-vis:"
         ],
-        "note": "Supported because `rule-visibility-items` is an aggregate CSS Gap Decorations control with a small value set and an implemented TeaCSS rule. TeaCSS also provides `rule-x-visibility-items:` and `rule-y-visibility-items:` for axis-specific visibility control. The indexed W3C status is WD; TeaCSS includes it because the emitted declaration is direct, tested, and documented in Storybook."
+        "note": "Supported because `rule-visibility-items` is an aggregate CSS Gap Decorations control with a small value set and an implemented TeaCSS rule. TeaCSS exposes it as `rule-vis:` and also provides `rule-x-vis:` and `rule-y-vis:` for axis-specific visibility control. The indexed W3C status is WD; TeaCSS includes it because the emitted declaration is direct, tested, and documented in Storybook."
       },
       {
         "property": "rule-width",

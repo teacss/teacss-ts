@@ -162,33 +162,36 @@ describe("CSS Gaps decoration inset shorthands", () => {
 });
 
 describe("CSS Gaps decoration visibility items", () => {
-  assertRule("rule-visibility-items:normal", ".rule-visibility-items\\:normal{rule-visibility-items:normal;}");
-  assertRule("rule-visibility-items:all", ".rule-visibility-items\\:all{rule-visibility-items:all;}");
-  assertRule("rule-visibility-items:around", ".rule-visibility-items\\:around{rule-visibility-items:around;}");
-  assertRule("rule-visibility-items:between", ".rule-visibility-items\\:between{rule-visibility-items:between;}");
-  assertRule("rule-visibility-items:$visibility", ".rule-visibility-items\\:\\$visibility{rule-visibility-items:var(--visibility);}");
-  assertRule("rule-visibility-items:inherit", ".rule-visibility-items\\:inherit{rule-visibility-items:inherit;}");
-  assertRule("rule-visibility-items:visible", "");
+  assertRule("rule-vis:normal", ".rule-vis\\:normal{rule-visibility-items:normal;}");
+  assertRule("rule-vis:all", ".rule-vis\\:all{rule-visibility-items:all;}");
+  assertRule("rule-vis:around", ".rule-vis\\:around{rule-visibility-items:around;}");
+  assertRule("rule-vis:between", ".rule-vis\\:between{rule-visibility-items:between;}");
+  assertRule("rule-vis:$visibility", ".rule-vis\\:\\$visibility{rule-visibility-items:var(--visibility);}");
+  assertRule("rule-vis:inherit", ".rule-vis\\:inherit{rule-visibility-items:inherit;}");
+  assertRule("rule-vis:visible", "");
+  assertRule("rule-visibility-items:normal", "");
 
-  assertRule("rule-x-visibility-items:normal", ".rule-x-visibility-items\\:normal{column-rule-visibility-items:normal;}");
-  assertRule("rule-x-visibility-items:all", ".rule-x-visibility-items\\:all{column-rule-visibility-items:all;}");
-  assertRule("rule-x-visibility-items:around", ".rule-x-visibility-items\\:around{column-rule-visibility-items:around;}");
-  assertRule("rule-x-visibility-items:between", ".rule-x-visibility-items\\:between{column-rule-visibility-items:between;}");
-  assertRule("rule-x-visibility-items:$visibility", ".rule-x-visibility-items\\:\\$visibility{column-rule-visibility-items:var(--visibility);}");
-  assertRule("rule-x-visibility-items:inherit", ".rule-x-visibility-items\\:inherit{column-rule-visibility-items:inherit;}");
-  assertRule("rule-x-visibility-items:visible", "");
+  assertRule("rule-x-vis:normal", ".rule-x-vis\\:normal{column-rule-visibility-items:normal;}");
+  assertRule("rule-x-vis:all", ".rule-x-vis\\:all{column-rule-visibility-items:all;}");
+  assertRule("rule-x-vis:around", ".rule-x-vis\\:around{column-rule-visibility-items:around;}");
+  assertRule("rule-x-vis:between", ".rule-x-vis\\:between{column-rule-visibility-items:between;}");
+  assertRule("rule-x-vis:$visibility", ".rule-x-vis\\:\\$visibility{column-rule-visibility-items:var(--visibility);}");
+  assertRule("rule-x-vis:inherit", ".rule-x-vis\\:inherit{column-rule-visibility-items:inherit;}");
+  assertRule("rule-x-vis:visible", "");
+  assertRule("rule-x-visibility-items:normal", "");
   assertRule("column-rule-visibility-items:normal", "");
 
-  assertRule("rule-y-visibility-items:between", ".rule-y-visibility-items\\:between{row-rule-visibility-items:between;}");
-  assertRule("rule-y-visibility-items:$visibility", ".rule-y-visibility-items\\:\\$visibility{row-rule-visibility-items:var(--visibility);}");
+  assertRule("rule-y-vis:between", ".rule-y-vis\\:between{row-rule-visibility-items:between;}");
+  assertRule("rule-y-vis:$visibility", ".rule-y-vis\\:\\$visibility{row-rule-visibility-items:var(--visibility);}");
+  assertRule("rule-y-visibility-items:between", "");
   assertRule("row-rule-visibility-items:between", "");
 
-  assertMerge(["rule-visibility-items:all", "rule-x-visibility-items:between"], "rule-visibility-items:all rule-x-visibility-items:between");
-  assertMerge(["rule-x-visibility-items:between", "rule-visibility-items:all"], "rule-visibility-items:all");
-  assertMerge(["rule-visibility-items:all", "rule-y-visibility-items:between"], "rule-visibility-items:all rule-y-visibility-items:between");
-  assertMerge(["rule-y-visibility-items:between", "rule-visibility-items:all"], "rule-visibility-items:all");
-  assertMerge(["rule-x-visibility-items:all", "rule-x-visibility-items:between"], "rule-x-visibility-items:between");
-  assertMerge(["rule-y-visibility-items:all", "rule-y-visibility-items:between"], "rule-y-visibility-items:between");
+  assertMerge(["rule-vis:all", "rule-x-vis:between"], "rule-vis:all rule-x-vis:between");
+  assertMerge(["rule-x-vis:between", "rule-vis:all"], "rule-vis:all");
+  assertMerge(["rule-vis:all", "rule-y-vis:between"], "rule-vis:all rule-y-vis:between");
+  assertMerge(["rule-y-vis:between", "rule-vis:all"], "rule-vis:all");
+  assertMerge(["rule-x-vis:all", "rule-x-vis:between"], "rule-x-vis:between");
+  assertMerge(["rule-y-vis:all", "rule-y-vis:between"], "rule-y-vis:between");
 });
 
 describe("unsupported CSS Gaps decoration inset endpoints", () => {

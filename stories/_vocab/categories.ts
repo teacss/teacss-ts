@@ -164,7 +164,7 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "rule-inset", prefixes: ["rule-inset", "rule-x-inset", "rule-y-inset"], values: gapRuleInsetValues },
     { property: "rule-overlap", prefixes: ["rule-overlap"], values: c.ruleOverlapValues },
     { property: "rule-style", prefixes: ["rule-style", "rule-x-style", "rule-y-style"], values: gapRuleStyleValues },
-    { property: "rule-visibility-items", prefixes: ["rule-visibility-items", "rule-x-visibility-items", "rule-y-visibility-items"], values: gapRuleVisibilityItemsValues },
+    { property: "rule-vis", prefixes: ["rule-vis", "rule-x-vis", "rule-y-vis"], values: gapRuleVisibilityItemsValues },
     { property: "rule-width", prefixes: ["rule-width", "rule-x-width", "rule-y-width"], values: gapRuleWidthValues },
   ],
 

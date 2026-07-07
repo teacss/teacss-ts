@@ -11,12 +11,14 @@ describe("Storybook manager config", () => {
 });
 
 describe("Storybook preview config", () => {
-  it("redirects old gutter gap iframe ids without indexing legacy stories", () => {
+  it("redirects old gutter story ids without indexing legacy stories", () => {
     const source = readFileSync(".storybook/main.ts", "utf8");
 
     expect(source).toContain("standard-gutters--column-gap");
     expect(source).toContain("standard-gutters--row-gap");
     expect(source).toContain("standard-gutters--gap");
+    expect(source).toContain("standard-gutters--rule-visibility-items");
+    expect(source).toContain("standard-gutters--rule-vis");
     expect(source).toContain('searchParams.get("id")');
     expect(source).toContain("window.location.replace");
   });

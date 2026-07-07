@@ -133,7 +133,7 @@ describe("RuleInsetDemo", () => {
 });
 
 describe("RuleVisibilityItemsDemo", () => {
-  it("organizes rule-visibility-items core examples like spacing with visible segment effects", () => {
+  it("organizes rule-vis core examples like spacing with visible segment effects", () => {
     const html = renderToStaticMarkup(<RuleVisibilityItemsDemo />);
 
     expect(countOccurrences(html, 'data-gutter-example-row=""')).toEqual(4);
@@ -141,15 +141,15 @@ describe("RuleVisibilityItemsDemo", () => {
     expect(html.includes(">Boundary visibility</h4>")).toEqual(true);
     expect(html.includes(">Axis-specific visibility</h4>")).toEqual(true);
     expect(html.includes(">Variable-backed visibility</h4>")).toEqual(true);
-    expect(html.includes("rule-visibility-items:normal")).toEqual(true);
-    expect(html.includes("rule-visibility-items:all")).toEqual(true);
-    expect(html.includes("rule-visibility-items:around")).toEqual(true);
-    expect(html.includes("rule-visibility-items:between")).toEqual(true);
-    expect(html.includes("rule-x-visibility-items:around")).toEqual(true);
-    expect(html.includes("rule-y-visibility-items:between")).toEqual(true);
-    expect(html.includes("rule-visibility-items:$visibility")).toEqual(true);
-    expect(html.includes("rule-x-visibility-items:$visibility")).toEqual(true);
-    expect(html.includes("rule-y-visibility-items:$visibility")).toEqual(true);
+    expect(html.includes("rule-vis:normal")).toEqual(true);
+    expect(html.includes("rule-vis:all")).toEqual(true);
+    expect(html.includes("rule-vis:around")).toEqual(true);
+    expect(html.includes("rule-vis:between")).toEqual(true);
+    expect(html.includes("rule-x-vis:around")).toEqual(true);
+    expect(html.includes("rule-y-vis:between")).toEqual(true);
+    expect(html.includes("rule-vis:$visibility")).toEqual(true);
+    expect(html.includes("rule-x-vis:$visibility")).toEqual(true);
+    expect(html.includes("rule-y-vis:$visibility")).toEqual(true);
     expect(countOccurrences(html, 'data-example-layout="visibility"')).toEqual(9);
     expect(html.includes('data-example-mode="visibility-default"')).toEqual(true);
     expect(html.includes('data-example-mode="visibility-keyword"')).toEqual(true);

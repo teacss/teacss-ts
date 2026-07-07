@@ -17,5 +17,5 @@ export const RuleColor: Story = standardStory("gutters", "rule-color", RuleColor
 export const RuleInset: Story = standardStory("gutters", "rule-inset", RuleInsetDemo);
 export const RuleOverlap: Story = standardStory("gutters", "rule-overlap", RuleOverlapDemo);
 export const RuleStyle: Story = standardStory("gutters", "rule-style", RuleStyleDemo);
-export const RuleVisibilityItems: Story = standardStory("gutters", "rule-visibility-items", RuleVisibilityItemsDemo);
+export const RuleVis: Story = standardStory("gutters", "rule-vis", RuleVisibilityItemsDemo);
 export const RuleWidth: Story = standardStory("gutters", "rule-width", RuleWidthDemo);

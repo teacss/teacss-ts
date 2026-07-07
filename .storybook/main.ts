@@ -33,7 +33,8 @@ const legacyStoryRedirectScript = `
     (() => {
       const legacyStoryIds = new Map([
         ["standard-gutters--column-gap", "standard-gutters--gap"],
-        ["standard-gutters--row-gap", "standard-gutters--gap"]
+        ["standard-gutters--row-gap", "standard-gutters--gap"],
+        ["standard-gutters--rule-visibility-items", "standard-gutters--rule-vis"]
       ]);
       const storyPathPrefix = "/story/";
       const url = new URL(window.location.href);

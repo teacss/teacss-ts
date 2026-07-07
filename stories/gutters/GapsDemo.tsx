@@ -139,9 +139,9 @@ const insetTokens = {
 };
 
 const visibilityItemsTokens = {
-  rule: ["rule-visibility-items:normal", "rule-visibility-items:all", "rule-visibility-items:around", "rule-visibility-items:between", "rule-visibility-items:$visibility"] as const,
-  column: ["rule-x-visibility-items:normal", "rule-x-visibility-items:all", "rule-x-visibility-items:around", "rule-x-visibility-items:between", "rule-x-visibility-items:$visibility"] as const,
-  row: ["rule-y-visibility-items:normal", "rule-y-visibility-items:all", "rule-y-visibility-items:around", "rule-y-visibility-items:between", "rule-y-visibility-items:$visibility"] as const,
+  rule: ["rule-vis:normal", "rule-vis:all", "rule-vis:around", "rule-vis:between", "rule-vis:$visibility"] as const,
+  column: ["rule-x-vis:normal", "rule-x-vis:all", "rule-x-vis:around", "rule-x-vis:between", "rule-x-vis:$visibility"] as const,
+  row: ["rule-y-vis:normal", "rule-y-vis:all", "rule-y-vis:around", "rule-y-vis:between", "rule-y-vis:$visibility"] as const,
 };
 
 const styleTokens = {
@@ -340,7 +340,7 @@ function gutterGuidance(property: string, value: string) {
     if (value.startsWith("$")) return "Reads the inset value from a value-side CSS variable.";
   }
 
-  if (property.endsWith("-rule-visibility-items")) {
+  if (property.endsWith("-vis")) {
     if (value === "normal") return "Uses the default item visibility behavior for gap decorations.";
     if (value === "all") return "Keeps gap decorations visible for every item boundary.";
     if (value === "around") return "Shows gap decorations around visible item groups.";
@@ -525,7 +525,7 @@ export function GapsSourceScanAnchors() {
       <span className="rule-break:normal rule-break:none rule-break:intersection rule-x-break:normal rule-x-break:none rule-x-break:intersection rule-y-break:normal rule-y-break:none rule-y-break:intersection" />
       <span className="rule rule-x rule-y rule:[2px_solid_red] rule-x:[2px_solid_red] rule-x:[thin_dashed_currentColor] rule-y:[thin_dashed_currentColor] rule-y:[repeat(2,_1px_solid_red,_3px_dotted_blue)]" />
       <span className="rule-inset:2 rule-inset:1x rule-inset:[2px_4px/6px_8px] rule-x-inset:2 rule-x-inset:[2px_4px/6px_8px] rule-y-inset:2 rule-y-inset:[2px_4px/6px_8px]" />
-      <span className="rule-visibility-items:normal rule-visibility-items:all rule-visibility-items:around rule-visibility-items:between rule-visibility-items:$visibility rule-x-visibility-items:normal rule-x-visibility-items:all rule-x-visibility-items:around rule-x-visibility-items:between rule-x-visibility-items:$visibility rule-y-visibility-items:normal rule-y-visibility-items:all rule-y-visibility-items:around rule-y-visibility-items:between rule-y-visibility-items:$visibility" />
+      <span className="rule-vis:normal rule-vis:all rule-vis:around rule-vis:between rule-vis:$visibility rule-x-vis:normal rule-x-vis:all rule-x-vis:around rule-x-vis:between rule-x-vis:$visibility rule-y-vis:normal rule-y-vis:all rule-y-vis:around rule-y-vis:between rule-y-vis:$visibility" />
       <span className="rule-overlap:row-over-column rule-overlap:column-over-row" />
       <span className="rule-color:red-800 rule-color:[red,_blue] rule-x-color:red-800 rule-x-color:[red,_blue] rule-y-color:blue-800 rule-y-color:[repeat(2,_red,_blue)]" />
       <span className="rule-style:solid rule-style:dashed rule-style:dotted rule-style:[solid,_dashed] rule-x-style:dashed rule-x-style:[solid,_dashed] rule-y-style:dotted rule-y-style:[repeat(auto,_solid,_dashed)]" />
@@ -1108,7 +1108,7 @@ function VisibilityItemsDemo() {
     },
     {
       title: "Axis-specific visibility",
-      note: "rule-x-visibility-items scopes visible boundary choices to column gaps; rule-y-visibility-items scopes them to row gaps.",
+      note: "rule-x-vis scopes visible boundary choices to column gaps; rule-y-vis scopes them to row gaps.",
       samples: [
         { token: visibilityItemsTokens.column[2], ...visibilityGuide("column", "around"), mode: "axis-visibility" },
         { token: visibilityItemsTokens.row[3], ...visibilityGuide("row", "between"), mode: "axis-visibility" },
@@ -1127,11 +1127,11 @@ function VisibilityItemsDemo() {
 
   return (
     <DemoCanvasWithReference
-      title="rule-visibility-items"
+      title="rule-vis"
       intro="Controls which visible item boundaries receive gap decorations across both axes or one axis."
       examplesNote="Core visibility item forms: default behavior, boundary visibility keywords, axis-specific visibility, and variable-backed values."
-      reference={<GutterTokenReference property="rule-visibility-items" cssKeywordValues={["all", "around", "between", "normal"]} />}
-      referenceNote="CSS keywords, variables, and global keywords for rule-visibility-items, rule-x-visibility-items, and rule-y-visibility-items."
+      reference={<GutterTokenReference property="rule-vis" cssKeywordValues={["all", "around", "between", "normal"]} />}
+      referenceNote="CSS keywords, variables, and global keywords for rule-vis, rule-x-vis, and rule-y-vis."
     >
       <GutterCoreExamples groups={groups} />
     </DemoCanvasWithReference>
