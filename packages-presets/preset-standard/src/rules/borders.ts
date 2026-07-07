@@ -1,4 +1,4 @@
-import type { CSSEntries, CSSValueInput, Rule, RuleContext } from "@teacss/core";
+import type { CSSEntries, CSSObject, CSSValueInput, Rule, RuleContext } from "@teacss/core";
 import * as constants from "../constants";
 import {
   applyColor,
@@ -27,15 +27,6 @@ import type { Theme } from "../types";
 const BORDER_STYLE_VAR = "var(--T-border-style, solid)";
 const BORDER_STYLE_PROP = defineProperty("--T-border-style");
 
-/**
- * Border utilities: border width/color/style, radius, outline-*, and
- * divide-*. TeaCSS colon syntax.
- *
- * Colors reuse the shared colorHandler; widths walk the spacing scale; radius
- * consumes theme.radius. No per-direction opacity CSS-var machinery (use the
- * color `/NN` form instead).
- */
-
 const BORDER_DIRS = ["x", "y", "s", "e", "u", "d", "t", "r", "b", "l"] as const satisfies readonly Exclude<DirectionKey, "">[];
 const BORDER_STATIC_DIRS = ["", ...BORDER_DIRS] as const satisfies readonly DirectionKey[];
 const dirPattern = `(?:${BORDER_DIRS.join("|")})?`;
@@ -52,6 +43,7 @@ const cornerNamePropertyMap = {
   es: "end-start",
   ee: "end-end",
 } as const;
+type CornerName = keyof typeof cornerNamePropertyMap;
 const radiusSideCornerPropertyMap = {
   t: ["border-top-left-radius", "border-top-right-radius"],
   r: ["border-top-right-radius", "border-bottom-right-radius"],
@@ -62,6 +54,7 @@ const radiusSideCornerPropertyMap = {
   u: ["border-start-start-radius", "border-start-end-radius"],
   d: ["border-end-start-radius", "border-end-end-radius"],
 } as const;
+type RadiusSideSuffix = keyof typeof radiusSideCornerPropertyMap;
 const radiusCornerPropertyMap = {
   tl: "border-top-left-radius",
   tr: "border-top-right-radius",
@@ -72,6 +65,7 @@ const radiusCornerPropertyMap = {
   es: "border-end-start-radius",
   ee: "border-end-end-radius",
 } as const;
+type RadiusCornerSuffix = keyof typeof radiusCornerPropertyMap;
 const radiusSuffixPattern = "(?:t|r|b|l|tl|tr|br|bl|s|e|u|d|ss|se|es|ee)";
 const superellipsePattern = /^superellipse\((?:-?(?:\d+(?:\.\d+)?|\.\d+)|-?infinity)\)$/;
 
@@ -86,6 +80,10 @@ function borderWidthStyleVar(dir: DirectionKey, value: string | number): CSSEntr
 // Style side: set the shared --T-border-style var + the concrete style on each segment of `dir`.
 function borderStyleVarSet(dir: DirectionKey, value: string): CSSEntries {
   return [["--T-border-style", value], ...directionMap[dir].map((i) => [`border${i}-style`, value] as [string, string])];
+}
+
+function borderStyleOutput(entries: CSSEntries): (CSSValueInput | string)[] {
+  return [Object.fromEntries(entries) as CSSObject, BORDER_STYLE_PROP];
 }
 
 function radiusValue(value: string, theme: Theme): string | number | undefined {
@@ -141,13 +139,19 @@ function radiusSideCornerValues(value: string): [string, string] {
   return [`${firstHorizontal} ${firstVertical}`, `${secondHorizontal} ${secondVertical}`];
 }
 
-function radiusSideDeclarations(suffix: keyof typeof radiusSideCornerPropertyMap, value: string | number): Record<string, string | number> {
+function radiusSideDeclarations(suffix: RadiusSideSuffix, value: string | number): Record<string, string | number> {
   const properties = radiusSideCornerPropertyMap[suffix];
   const [firstValue, secondValue] = typeof value === "string" ? radiusSideCornerValues(value) : [value, value];
   return {
     [properties[0]]: firstValue,
     [properties[1]]: secondValue,
   };
+}
+
+function cornerNameDeclaration(corner: string, value: string | number | undefined, suffix = ""): CSSObject | undefined {
+  if (value == null) return;
+  const propertyCorner = cornerNamePropertyMap[corner as CornerName];
+  return propertyCorner == null ? undefined : { [`corner-${propertyCorner}${suffix}`]: value };
 }
 
 function cornerShapeValue(value: string): string | undefined {
@@ -193,6 +197,14 @@ const borderGradientImage = (type: string): Record<string, string> => ({ "border
 const isAnglePosition = (pos: string): boolean => isGradientAngle(pos);
 const isRadialPosition = (pos: string): boolean => pos[0] === "[" || gradientRadialShapeSizes.has(pos);
 
+function addBorderGradientInterpolation(css: CSSObject, modifier: string | undefined): boolean {
+  if (modifier == null) return true;
+  const interpolation = resolveGradientInterpolation(modifier);
+  if (interpolation == null) return false;
+  css["--T-border-gradient-interp"] = interpolation;
+  return true;
+}
+
 function borderGradientColor([, pos, raw]: string[], { theme }: RuleContext<Theme>): (CSSValueInput | string)[] | undefined {
   const asPos = h.bracket.cssvar.percent(raw);
   if (asPos != null && raw.endsWith("%")) return [{ [`--T-border-gradient-${pos}-position`]: asPos }, ...borderGradientProps];
@@ -213,7 +225,7 @@ export const borders: Rule<Theme>[] = [
   // ── border width / style / color (1:1 prefixes + `--T-border-style` default-style mechanism; no value overload, v00.01) ──
   // bare `border` → 1px all sides; `border-t`/`border-x` etc → directional 1px. Each emits width + the
   // default-style var so it's visible without a separate style utility. (No `b` abbrev.)
-  ...BORDER_STATIC_DIRS.map((d) => [`border${d ? `-${d}` : ""}`, [Object.fromEntries(borderWidthStyleVar(d, "1px")), BORDER_STYLE_PROP] as never] as Rule<Theme>),
+  ...BORDER_STATIC_DIRS.map((d) => [`border${d ? `-${d}` : ""}`, borderStyleOutput(borderWidthStyleVar(d, "1px"))] as Rule<Theme>),
   // `border-repeat:` (v00.03) — short prefix aligning with bg-repeat/mask-repeat; property stays border-image-repeat.
   ...makeStaticRules("border-repeat", constants.borderImageRepeatValues, { property: "border-image-repeat" }),
 
@@ -230,7 +242,7 @@ export const borders: Rule<Theme>[] = [
     (([, d = "", s]: string[], { theme }: RuleContext<Theme>) => {
       if (!isDirectionKey(d)) return;
       const width = resolveThemeVariable(theme, "spacing", s) ?? h.bracket.cssvar.global.px(s);
-      return width == null ? undefined : [Object.fromEntries(borderWidthStyleVar(d, width)), BORDER_STYLE_PROP];
+      return width == null ? undefined : borderStyleOutput(borderWidthStyleVar(d, width));
     }) as never,
     { autocomplete: ["border-width:<num>", "border-(x|y|s|e|u|d|t|r|b|l)-width:<num>"] },
   ],
@@ -241,7 +253,7 @@ export const borders: Rule<Theme>[] = [
     (([, d = "", s]: string[]) => {
       if (!isDirectionKey(d)) return;
       const val = (constants.borderStyleValues as readonly string[]).includes(s) ? s : h.bracket.cssvar.global(s);
-      return val == null ? undefined : [Object.fromEntries(borderStyleVarSet(d, val)), BORDER_STYLE_PROP];
+      return val == null ? undefined : borderStyleOutput(borderStyleVarSet(d, val));
     }) as never,
     { autocomplete: ["border-style:(solid|dashed|dotted|double)", "border-(x|y|s|e|u|d|t|r|b|l)-style:(solid|dashed|dotted|double)"] },
   ],
@@ -297,8 +309,7 @@ export const borders: Rule<Theme>[] = [
     new RegExp(`^corner-(${cornerNamePattern})-shape:(.+)$`),
     (([, corner, s]: string[]) => {
       const v = cornerShapeValue(s);
-      const propertyCorner = cornerNamePropertyMap[corner as keyof typeof cornerNamePropertyMap];
-      return v == null || propertyCorner == null ? undefined : { [`corner-${propertyCorner}-shape`]: v };
+      return cornerNameDeclaration(corner, v, "-shape");
     }) as never,
     { autocomplete: "corner-(top-left|top-right|bottom-left|bottom-right|ss|se|es|ee)-shape:$cornerShape" },
   ],
@@ -322,8 +333,7 @@ export const borders: Rule<Theme>[] = [
     new RegExp(`^corner-(${cornerNamePattern}):(.+)$`),
     (([, corner, s]: string[], { theme }: RuleContext<Theme>) => {
       const v = cornerValue(s, theme);
-      const propertyCorner = cornerNamePropertyMap[corner as keyof typeof cornerNamePropertyMap];
-      return v == null || propertyCorner == null ? undefined : { [`corner-${propertyCorner}`]: v };
+      return cornerNameDeclaration(corner, v);
     }) as never,
     { autocomplete: "corner-(top-left|top-right|bottom-left|bottom-right|ss|se|es|ee):[]" },
   ],
@@ -337,9 +347,9 @@ export const borders: Rule<Theme>[] = [
       const v = radiusValue(s, theme);
       if (v == null) return;
       if (!suffix) return { "border-radius": v };
-      const side = radiusSideCornerPropertyMap[suffix as keyof typeof radiusSideCornerPropertyMap];
-      if (side) return radiusSideDeclarations(suffix as keyof typeof radiusSideCornerPropertyMap, v);
-      const property = radiusCornerPropertyMap[suffix as keyof typeof radiusCornerPropertyMap];
+      const side = radiusSideCornerPropertyMap[suffix as RadiusSideSuffix];
+      if (side) return radiusSideDeclarations(suffix as RadiusSideSuffix, v);
+      const property = radiusCornerPropertyMap[suffix as RadiusCornerSuffix];
       return property == null ? undefined : { [property]: v };
     }) as never,
     { autocomplete: ["radius:$radius", "radius:full", "radius:none", "radius-(t|r|b|l|tl|tr|br|bl|s|e|u|d|ss|se|es|ee):$radius"] },
@@ -359,11 +369,7 @@ export const borders: Rule<Theme>[] = [
       const position = resolveGradientDirective("to", side);
       if (position == null) return;
       const css: Record<string, string> = { "--T-border-gradient-position": position, ...borderGradientImage("linear") };
-      if (mod != null) {
-        const interp = resolveGradientInterpolation(mod);
-        if (interp == null) return;
-        css["--T-border-gradient-interp"] = interp;
-      }
+      if (!addBorderGradientInterpolation(css, mod)) return;
       return css;
     }) as never,
     { autocomplete: ["border-linear-to:(top|bottom|left|right|top-left|top-right|bottom-left|bottom-right)"] },
@@ -374,11 +380,7 @@ export const borders: Rule<Theme>[] = [
       const at = resolveGradientDirective("at", pos);
       if (at == null) return;
       const css: Record<string, string> = { "--T-border-gradient-at": at, ...borderGradientImage(type) };
-      if (mod != null) {
-        const interp = resolveGradientInterpolation(mod);
-        if (interp == null) return;
-        css["--T-border-gradient-interp"] = interp;
-      }
+      if (!addBorderGradientInterpolation(css, mod)) return;
       return css;
     }) as never,
     { autocomplete: ["border-(radial|conic)-at:(center|top|bottom|left|right|top-left|top-right|bottom-left|bottom-right)"] },
@@ -403,11 +405,7 @@ export const borders: Rule<Theme>[] = [
           css["--T-border-gradient-position"] = angle;
         }
       }
-      if (mod != null) {
-        const interp = resolveGradientInterpolation(mod);
-        if (interp == null) return;
-        css["--T-border-gradient-interp"] = interp;
-      }
+      if (!addBorderGradientInterpolation(css, mod)) return;
       Object.assign(css, borderGradientImage(type));
       return css;
     }) as never,
