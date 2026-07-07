@@ -341,6 +341,10 @@ describe("standard conflict table", () => {
     expect(looseCornerMap.be).toBeUndefined();
     expect(looseCornerMap.is).toBeUndefined();
     expect(looseCornerMap.ie).toBeUndefined();
+    expect(looseCornerMap.lt).toBeUndefined();
+    expect(looseCornerMap.rt).toBeUndefined();
+    expect(looseCornerMap.lb).toBeUndefined();
+    expect(looseCornerMap.rb).toBeUndefined();
     expect(radiusCornersForConflict("u")).toEqual(["start-start", "start-end"]);
     expect(radiusCornersForConflict("d")).toEqual(["end-start", "end-end"]);
     expect(radiusCornersForConflict("s")).toEqual(["start-start", "end-start"]);
