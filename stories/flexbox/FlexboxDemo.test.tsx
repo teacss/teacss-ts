@@ -183,5 +183,10 @@ describe("GapDemo", () => {
     expect(html.includes("gap-y:revert-layer")).toEqual(true);
     expect(html.includes("gap-y:unset")).toEqual(true);
     expect(html.includes("data-reference-subgroup")).toEqual(true);
+    expect(html.includes('data-reference-subgroup="gap"')).toEqual(true);
+    expect(html.includes('data-reference-subgroup="column-gap"')).toEqual(true);
+    expect(html.includes('data-reference-subgroup="row-gap"')).toEqual(true);
+    expect(html.includes('data-reference-subgroup="gap-x"')).toEqual(false);
+    expect(html.includes('data-reference-subgroup="gap-y"')).toEqual(false);
   });
 });

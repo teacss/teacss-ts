@@ -254,27 +254,36 @@ function gapRowsForProperty(rows: readonly FlexboxRow[], property: GapProperty) 
 }
 
 function gapReferenceSections(rows: readonly FlexboxRow[], values: readonly string[]): RuleReferenceSubgroup[] {
-  return gapProperties.map((property) => ({
-    title: property,
-    dataValue: property,
-    rows: referenceRows(rowsByValue(gapRowsForProperty(rows, property), values)),
-  }));
+  return gapProperties.map((property) => {
+    const cssProperty = gapCssProperty(property);
+    return {
+      title: cssProperty,
+      dataValue: cssProperty,
+      rows: referenceRows(rowsByValue(gapRowsForProperty(rows, property), values)),
+    };
+  });
 }
 
 function gapSupportedFormSections(): RuleReferenceSubgroup[] {
-  return gapProperties.map((property) => ({
-    title: property,
-    dataValue: property,
-    rows: referenceRows(gapSupportedFormRows(property)),
-  }));
+  return gapProperties.map((property) => {
+    const cssProperty = gapCssProperty(property);
+    return {
+      title: cssProperty,
+      dataValue: cssProperty,
+      rows: referenceRows(gapSupportedFormRows(property)),
+    };
+  });
 }
 
 function gapGlobalKeywordSections(): RuleReferenceSubgroup[] {
-  return gapProperties.map((property) => ({
-    title: property,
-    dataValue: property,
-    rows: referenceRows(globalRows(property, gapCssProperty(property))),
-  }));
+  return gapProperties.map((property) => {
+    const cssProperty = gapCssProperty(property);
+    return {
+      title: cssProperty,
+      dataValue: cssProperty,
+      rows: referenceRows(globalRows(property, cssProperty)),
+    };
+  });
 }
 
 function GapTokenReference({ rows }: { rows: readonly FlexboxRow[] }) {
