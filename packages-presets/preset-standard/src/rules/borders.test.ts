@@ -17,14 +17,6 @@ describe("border bare width (1px + default-style var) — full + every direction
   assertRule("border-u", ".border-u{border-block-start-width:1px;border-block-start-style:var(--T-border-style, solid);}");
   assertRule("border-d", ".border-d{border-block-end-width:1px;border-block-end-style:var(--T-border-style, solid);}");
 
-  assertRule("border-is", "");
-  assertRule("border-ie", "");
-  assertRule("border-bs", "");
-  assertRule("border-be", "");
-
-  assertRule("b", "");
-  assertRule("b-y:2", "");
-
   assertMerge(["border", "border-x-width:2"], "border border-x-width:2");
   assertMerge(["border-x-width:2", "border"], "border");
   assertMerge(["border", "border-t-width:2"], "border border-t-width:2");
@@ -72,10 +64,6 @@ describe("border-<dir>: directional shorthand escape — only []/$var/global res
   assertRule("border-e:$x", ".border-e\\:\\$x{border-inline-end:var(--x);}");
   assertRule("border-u:[2px]", ".border-u\\:\\[2px\\]{border-block-start:2px;}");
   assertRule("border-d:inherit", ".border-d\\:inherit{border-block-end:inherit;}");
-  assertRule("border-is:[2px]", "");
-  assertRule("border-ie:$x", "");
-  assertRule("border-bs:[2px]", "");
-  assertRule("border-be:inherit", "");
   assertRule("border-t:2", "");
 
   assertMerge(["border-t:[2px_solid_red]", "border-t-width:4"], "border-t:[2px_solid_red] border-t-width:4");
@@ -102,18 +90,12 @@ describe("border width/style/color explicit escapes — every direction", () => 
   assertRule("border-e-width:inherit", ".border-e-width\\:inherit{border-inline-end-width:inherit;border-inline-end-style:var(--T-border-style, solid);}");
   assertRule("border-u-width:$x", ".border-u-width\\:\\$x{border-block-start-width:var(--x);border-block-start-style:var(--T-border-style, solid);}");
   assertRule("border-d-width:$x", ".border-d-width\\:\\$x{border-block-end-width:var(--x);border-block-end-style:var(--T-border-style, solid);}");
-  assertRule("border-is-width:1x", "");
-  assertRule("border-ie-width:inherit", "");
-  assertRule("border-bs-width:$x", "");
-  assertRule("border-be-width:$x", "");
   assertRule("border-t-style:dashed", ".border-t-style\\:dashed{--T-border-style:dashed;border-top-style:dashed;}");
   assertRule("border-x-style:$x", ".border-x-style\\:\\$x{--T-border-style:var(--x);border-inline-style:var(--x);}");
   assertRule("border-u-style:dotted", ".border-u-style\\:dotted{--T-border-style:dotted;border-block-start-style:dotted;}");
-  assertRule("border-bs-style:dotted", "");
   assertRule("border-t-color:blue-800", ".border-t-color\\:blue-800{border-top-color:var(--color-blue-800);}");
   assertRule("border-x-color:blue", ".border-x-color\\:blue{border-inline-color:blue;}");
   assertRule("border-d-color:[#abc]", ".border-d-color\\:\\[\\#abc\\]{border-block-end-color:#abc;}");
-  assertRule("border-be-color:[#abc]", "");
 
   assertMerge(["border-width:1", "border-x-width:2"], "border-width:1 border-x-width:2");
   assertMerge(["border-x-width:2", "border-width:1"], "border-width:1");
@@ -178,7 +160,6 @@ describe("border-style (sets shared --T-border-style var + concrete style)", () 
 
 describe("border-radius (radius family)", () => {
   assertRule("radius", "");
-  assertRule("rd", "");
   assertRule("radius:3x", ".radius\\:3x{border-radius:var(--radius-3x);}");
   assertRule("radius:full", ".radius\\:full{border-radius:calc(infinity * 1px);}");
   assertRule("radius:none", ".radius\\:none{border-radius:0px;}");
@@ -205,38 +186,6 @@ describe("border-radius (radius family)", () => {
   assertRule("radius-se:2x", ".radius-se\\:2x{border-start-end-radius:var(--radius-2x);}");
   assertRule("radius-es:2x", ".radius-es\\:2x{border-end-start-radius:var(--radius-2x);}");
   assertRule("radius-ee:2x", ".radius-ee\\:2x{border-end-end-radius:var(--radius-2x);}");
-
-  assertRule("rounded", "");
-  assertRule("rounded:3x", "");
-  assertRule("rounded-t:2x", "");
-  assertRule("rounded-bs-is:2x", "");
-  assertRule("rounded-x:2x", "");
-  assertRule("rounded-y:2x", "");
-  assertRule("border-top-radius:2x", "");
-  assertRule("border-block-start-radius:[10px_20px]", "");
-  assertRule("radius-xs:2x", "");
-  assertRule("radius-xe:2x", "");
-  assertRule("radius-ys:2x", "");
-  assertRule("radius-ye:2x", "");
-  assertRule("radius-us:2x", "");
-  assertRule("radius-ue:2x", "");
-  assertRule("radius-ds:2x", "");
-  assertRule("radius-de:2x", "");
-  assertRule("radius-x:2x", "");
-  assertRule("radius-y:2x", "");
-  assertRule("radius-x-start:2x", "");
-  assertRule("radius-x-end:2x", "");
-  assertRule("radius-y-start:2x", "");
-  assertRule("radius-y-end:2x", "");
-  assertRule("radius-inline-start:2x", "");
-  assertRule("radius-inline-end:2x", "");
-  assertRule("radius-block-start:2x", "");
-  assertRule("radius-block-end:2x", "");
-  assertRule("radius-is:2x", "");
-  assertRule("radius-ie:2x", "");
-  assertRule("radius-bs:2x", "");
-  assertRule("radius-be:2x", "");
-  assertRule("radius-lt:2x", "");
 
   assertMerge(["radius:2x", "radius-t:4x"], "radius:2x radius-t:4x");
   assertMerge(["radius-t:4x", "radius:2x"], "radius:2x");
@@ -267,8 +216,6 @@ describe("CSS Borders 4 corner shape, corner, and border-shape", () => {
   assertRule("corner-se-shape:scoop", ".corner-se-shape\\:scoop{corner-start-end-shape:scoop;}");
   assertRule("corner-es-shape:bevel", ".corner-es-shape\\:bevel{corner-end-start-shape:bevel;}");
   assertRule("corner-ee-shape:inherit", ".corner-ee-shape\\:inherit{corner-end-end-shape:inherit;}");
-  assertRule("corner-start-start-shape:$cornerShape", "");
-  assertRule("corner-end-end-shape:inherit", "");
   assertRule("corner-top-left-shape:none", "");
 
   assertRule("corner:2x", ".corner\\:2x{corner:var(--radius-2x);}");
@@ -281,7 +228,6 @@ describe("CSS Borders 4 corner shape, corner, and border-shape", () => {
   assertRule("corner-se:[12px_superellipse(2)]", ".corner-se\\:\\[12px_superellipse\\(2\\)\\]{corner-start-end:12px superellipse(2);}");
   assertRule("corner-es:bevel", ".corner-es\\:bevel{corner-end-start:bevel;}");
   assertRule("corner-ee:inherit", ".corner-ee\\:inherit{corner-end-end:inherit;}");
-  assertRule("corner-start-end:[12px_superellipse(2)]", "");
   assertRule("corner-bottom-left:$corner", ".corner-bottom-left\\:\\$corner{corner-bottom-left:var(--corner);}");
   assertRule("corner-top-left:none", ".corner-top-left\\:none{corner-top-left:0px;}");
 

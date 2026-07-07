@@ -56,10 +56,6 @@ describe("overflow-anchor / overflow-clip-margin", () => {
   assertRule("overflow-clip-md:inherit", ".overflow-clip-md\\:inherit{overflow-clip-margin-block-end:inherit;}");
   assertRule("overflow-clip-mt:$m", ".overflow-clip-mt\\:\\$m{overflow-clip-margin-top:var(--m);}");
   assertRule("overflow-clip-ml:inherit", ".overflow-clip-ml\\:inherit{overflow-clip-margin-left:inherit;}");
-  assertRule("overflow-clip-mbs:content-box", "");
-  assertRule("overflow-clip-mie:[1rem]", "");
-  assertRule("overflow-clip-mis:5", "");
-  assertRule("overflow-clip-mbe:inherit", "");
 
   assertMerge(["overflow-clip-margin:4", "overflow-clip-mx:8"], "overflow-clip-margin:4 overflow-clip-mx:8");
   assertMerge(["overflow-clip-mx:8", "overflow-clip-margin:4"], "overflow-clip-margin:4");

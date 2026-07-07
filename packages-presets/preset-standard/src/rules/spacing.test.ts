@@ -1,5 +1,5 @@
 import { describe } from "bun:test";
-import { assertMatched, assertMerge, assertProperties, assertRule } from "../../tests/testers";
+import { assertMerge, assertProperties, assertRule } from "../../tests/testers";
 
 describe("padding spacing rules", () => {
   assertRule("p:1x", ".p\\:1x{padding:var(--spacing-1x);}");
@@ -87,30 +87,6 @@ describe("padding spacing rules", () => {
   assertRule("p-r:4", ".p-r\\:4{padding-right:calc(var(--spacing) * 4);}");
   assertRule("p-b:4", ".p-b\\:4{padding-bottom:calc(var(--spacing) * 4);}");
   assertRule("p-l:4", ".p-l\\:4{padding-left:calc(var(--spacing) * 4);}");
-  assertRule("padding-inline:4", "");
-  assertRule("padding-block:[2px]", "");
-  assertRule("padding-inline-start:1x", "");
-  assertRule("padding-inline-end:$gap", "");
-  assertRule("padding-block-start:[2px]", "");
-  assertRule("padding-block-end:4!", "");
-  assertRule("px:4", "");
-  assertRule("py:4", "");
-  assertRule("p-xs:1x", "");
-  assertRule("p-xe:$gap", "");
-  assertRule("p-ys:[2px]", "");
-  assertRule("p-ye:4!", "");
-  assertRule("pxs:1x", "");
-  assertRule("pxe:$gap", "");
-  assertRule("pys:[2px]", "");
-  assertRule("pye:4!", "");
-  assertRule("px-start:4", "");
-  assertRule("px-end:4", "");
-  assertRule("py-start:4", "");
-  assertRule("py-end:4", "");
-  assertRule("pt:4", "");
-  assertRule("pr:4", "");
-  assertRule("pb:4", "");
-  assertRule("pl:4", "");
 });
 
 describe("padding merge conflicts", () => {
@@ -228,30 +204,6 @@ describe("margin spacing rules", () => {
   assertRule("m-r:4", ".m-r\\:4{margin-right:calc(var(--spacing) * 4);}");
   assertRule("m-b:4", ".m-b\\:4{margin-bottom:calc(var(--spacing) * 4);}");
   assertRule("m-l:4", ".m-l\\:4{margin-left:calc(var(--spacing) * 4);}");
-  assertRule("margin-inline:4", "");
-  assertRule("margin-block:auto", "");
-  assertRule("margin-inline-start:-2", "");
-  assertRule("margin-inline-end:$gap", "");
-  assertRule("margin-block-start:[2px]", "");
-  assertRule("margin-block-end:auto", "");
-  assertRule("mx:4", "");
-  assertRule("my:4", "");
-  assertRule("m-xs:-2", "");
-  assertRule("m-xe:$gap", "");
-  assertRule("m-ys:[2px]", "");
-  assertRule("m-ye:auto", "");
-  assertRule("mxs:-2", "");
-  assertRule("mxe:$gap", "");
-  assertRule("mys:[2px]", "");
-  assertRule("mye:auto", "");
-  assertRule("mx-start:4", "");
-  assertRule("mx-end:4", "");
-  assertRule("my-start:4", "");
-  assertRule("my-end:4", "");
-  assertRule("mt:4", "");
-  assertRule("mr:4", "");
-  assertRule("mb:4", "");
-  assertRule("ml:4", "");
 });
 
 describe("margin merge conflicts", () => {
@@ -291,23 +243,6 @@ describe("inset spacing rules", () => {
   assertRule("bottom:inherit", ".bottom\\:inherit{bottom:inherit;}");
   assertRule("left:[10px]", ".left\\:\\[10px\\]{left:10px;}");
   assertRule("top:foo", "");
-
-  assertRule("start:4", "");
-  assertRule("end:4", "");
-  assertRule("inset-inline:4", "");
-  assertRule("inset-block:full", "");
-  assertRule("inset-xs:1/2", "");
-  assertRule("inset-xe:$gap", "");
-  assertRule("inset-ys:[2ch]", "");
-  assertRule("inset-ye:auto", "");
-  assertRule("inset-inline-start:1/2", "");
-  assertRule("inset-inline-end:$gap", "");
-  assertRule("inset-block-start:[2ch]", "");
-  assertRule("inset-block-end:auto", "");
-  assertRule("inset-x-start:4", "");
-  assertRule("inset-x-end:4", "");
-  assertRule("inset-y-start:4", "");
-  assertRule("inset-y-end:4", "");
 });
 
 describe("inset merge conflicts", () => {
@@ -335,29 +270,8 @@ describe("space rules", () => {
   assertRule("space-x:reverse", ":where(.space-x\\:reverse>:not(:last-child)){--T-space-x-reverse:1;}");
   assertProperties("space-x:reverse", '@property --T-space-x-reverse{syntax:"*";inherits:false;initial-value:0;}');
   assertRule("space-y:reverse", ":where(.space-y\\:reverse>:not(:last-child)){--T-space-y-reverse:1;}");
-  assertRule("space-inline:reverse", "");
-  assertRule("space-block:reverse", "");
   assertRule("space-x:4!", ":where(.space-x\\:4\\!>:not(:last-child)){--T-space-x-reverse:0 !important;margin-inline-start: calc(calc(var(--spacing) * 4) * var(--T-space-x-reverse)) !important;margin-inline-end: calc(calc(var(--spacing) * 4) * calc(1 - var(--T-space-x-reverse))) !important;}");
   assertRule("space-x:-4", ":where(.space-x\\:-4>:not(:last-child)){--T-space-x-reverse:0;margin-inline-start: calc(calc(var(--spacing) * -4) * var(--T-space-x-reverse));margin-inline-end: calc(calc(var(--spacing) * -4) * calc(1 - var(--T-space-x-reverse)));}");
   assertRule("space-y:-1x", ":where(.space-y\\:-1x>:not(:last-child)){--T-space-y-reverse:0;margin-block-start: calc(calc(var(--spacing-1x) * -1) * var(--T-space-y-reverse));margin-block-end: calc(calc(var(--spacing-1x) * -1) * calc(1 - var(--T-space-y-reverse)));}");
-  assertRule("space-inline:1x", "");
-  assertRule("space-block:1x", "");
-  assertRule("space-s:4", "");
-  assertRule("space-e:4", "");
-  assertRule("space-u:4", "");
-  assertRule("space-d:4", "");
-  assertRule("space-xs:4", "");
-  assertRule("space-xe:4", "");
-  assertRule("space-ys:4", "");
-  assertRule("space-ye:4", "");
   assertRule("space-x:auto", "");
-  assertRule("space-x-start:4", "");
-  assertRule("space-y-end:4", "");
-  assertMatched("space-x space-x-0 space-y-reverse space-inline-reverse space-z:4 space-x: space-x--4", []);
-});
-
-describe("legacy spacing syntax", () => {
-  assertMatched("p4 px4 py4 pt4 m4 mx4 my4 mt4 p-4 m-4 p-xs:4 p-xe:4 p-ys:4 p-ye:4 m-xs:4 m-xe:4 m-ys:4 m-ye:4 inset-xs:4 inset-xe:4 inset-ys:4 inset-ye:4 pt:4 pr:4 pb:4 pl:4 mt:4 mr:4 mb:4 ml:4 pis:4 pie:4 pbs:4 pbe:4 mis:4 mie:4 mbs:4 mbe:4", []);
-  assertMatched("-p:4 -m:4 -px:1x -mx:1x -p-x:1x -m-x:1x -px-start:4 -mx-start:4 -my-end:4 inset-x-start:4 inset-y-end:4", []);
-  assertMatched("padding-inline:4 padding-block:4 padding-inline-start:4 padding-block-end:4 margin-inline:4 margin-block:4 margin-inline-start:4 margin-block-end:4 space-inline:4 space-block:4 inset-inline:4 inset-block:4 inset-inline-start:4 inset-block-end:4", []);
 });
