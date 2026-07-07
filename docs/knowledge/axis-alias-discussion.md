@@ -36,6 +36,7 @@ TeaCSS v00 把 `x = inline axis`、`y = block axis` 定义成全局轴向别名�
 | sizing | 使用 `x-size:` / `y-size:` / `min-x-size:` / `max-y-size:` 等 logical size alias;physical `w/h` 不变;移除 paired size shorthand | v00.01 已实现 |
 | border line / paint / width / style / color | 可使用 `border-x`、`border-y`、`border-x-start`、`border-y-end` 等家族局部 axis/edge 词汇 | 工作方案 |
 | radius | 不再归入 `border-*`;改为 `radius-*`;logical side 使用 `s` / `e` / `u` / `d`;logical corner 使用 CSS logical corner start/end pair `ss` / `se` / `es` / `ee`;不提供 `x/y` pair;旧 `rounded-*`、direct `border-*-radius:`、`xs/xe/ys/ye` 和 `us/ue/ds/de` 旧 radius 形态不保留兼容写法 | 已实现 v00.05 |
+| CSS Borders 4 corner / corner-shape | 不使用 `x/y`;side 使用 `t` / `r` / `b` / `l` 和 `s` / `e` / `u` / `d`;physical corner 使用 `tl` / `tr` / `br` / `bl`;logical corner 使用 `ss` / `se` / `es` / `ee`;完整方向属性名不作为 alias | 已实现 |
 | inset | `inset-x:` / `inset-y:` 表示 logical inline/block,`inset-s:` / `inset-e:` / `inset-u:` / `inset-d:` 表示 logical edges;physical edges 保持 `top:` / `right:` / `bottom:` / `left:` | v00.03 已实现 |
 | transform | 继续表示 CSS transform 的 Cartesian/physical `x/y/z` | 不变 |
 | touch-action / resize | 继续遵循 CSS 自身的 horizontal/vertical 或属性值语义 | 不变 |

@@ -61,7 +61,7 @@ p-d:4
 | `p-u:` | `padding-block-start` |
 | `p-d:` | `padding-block-end` |
 
-Spacing、inset、radius side、border line、overflow clip margin、scroll margin 和 scroll padding 已按这个逻辑边短码合同实现。旧的 `xs` / `xe` / `ys` / `ye` edge 形态以及 helper-level `is` / `ie` / `bs` / `be` logical side 形态不保留兼容 alias。Radius logical corner 与 CSS Borders 4 `corner` / `corner-shape` logical corner 使用 CSS logical corner 的 start/end pair 形态 `ss` / `se` / `es` / `ee`;旧的 `us` / `ue` / `ds` / `de` 和 `bs-is` / `bs-ie` / `be-is` / `be-ie` 组合形态不保留兼容 alias。
+Spacing、inset、radius side、CSS Borders 4 corner side、border line、overflow clip margin、scroll margin 和 scroll padding 已按这个逻辑边短码合同实现。旧的 `xs` / `xe` / `ys` / `ye` edge 形态以及 helper-level `is` / `ie` / `bs` / `be` logical side 形态不保留兼容 alias。Radius logical corner 与 CSS Borders 4 `corner` / `corner-shape` logical corner 使用 CSS logical corner 的 start/end pair 形态 `ss` / `se` / `es` / `ee`;旧的 `us` / `ue` / `ds` / `de` 和 `bs-is` / `bs-ie` / `be-is` / `be-ie` 组合形态不保留兼容 alias。
 
 ## Corner 组合
 
@@ -82,11 +82,15 @@ radius-e:4x   /* inline-end corner pair */
 radius-u:4x   /* block-start corner pair */
 radius-d:4x   /* block-end corner pair */
 radius-ss:4x  /* start-start logical corner */
+corner-t:4x   /* corner-top */
+corner-s:4x   /* corner-inline-start */
+corner-tl:4x  /* corner-top-left */
 corner-ss:4x  /* corner-start-start */
+corner-t-shape:scoop  /* corner-top-shape */
 corner-se-shape:scoop  /* corner-start-end-shape */
 ```
 
-具体 token 是否成为 canonical,仍要由对应家族 spec 决定。当前已批准的逻辑 corner 组合是 `radius-ss:`、`radius-se:`、`radius-es:`、`radius-ee:`、`corner-ss:`、`corner-se:`、`corner-es:`、`corner-ee:` 以及对应的 `corner-*-shape:`。
+具体 token 是否成为 canonical,仍要由对应家族 spec 决定。当前已批准的 corner 组合是 `radius-ss:`、`radius-se:`、`radius-es:`、`radius-ee:`、`corner-t:` / `corner-r:` / `corner-b:` / `corner-l:`、`corner-s:` / `corner-e:` / `corner-u:` / `corner-d:`、`corner-tl:` / `corner-tr:` / `corner-br:` / `corner-bl:`、`corner-ss:` / `corner-se:` / `corner-es:` / `corner-ee:` 以及对应的 `corner-*-shape:`。
 
 ## 与现有实现的关系
 
@@ -95,7 +99,7 @@ corner-se-shape:scoop  /* corner-start-end-shape */
 - Spacing / sizing 已通过人工检查并锁定。修改 `p-s:` / `p-e:` / `p-u:` / `p-d:`、`m-s:` / `m-e:` / `m-u:` / `m-d:` 或 `x-size:` / `y-size:` 前,必须先获得明确批准。
 - Inset 当前使用 `inset-x:` / `inset-y:` 和 `inset-s:` / `inset-e:` / `inset-u:` / `inset-d:`。
 - Radius 当前使用 `radius-t:` / `radius-r:` / `radius-b:` / `radius-l:`、`radius-s:` / `radius-e:` / `radius-u:` / `radius-d:` 和 `radius-ss:` / `radius-se:` / `radius-es:` / `radius-ee:`。
-- CSS Borders 4 `corner` / `corner-shape` 当前使用 `corner-ss:` / `corner-se:` / `corner-es:` / `corner-ee:` 和 `corner-ss-shape:` / `corner-se-shape:` / `corner-es-shape:` / `corner-ee-shape:` 表达 logical single-corner longhand。
+- CSS Borders 4 `corner` / `corner-shape` 当前使用 radius-style 短写:`corner-t:` / `corner-r:` / `corner-b:` / `corner-l:` 表达 physical side,`corner-s:` / `corner-e:` / `corner-u:` / `corner-d:` 表达 logical side,`corner-tl:` / `corner-tr:` / `corner-br:` / `corner-bl:` 表达 physical single-corner,`corner-ss:` / `corner-se:` / `corner-es:` / `corner-ee:` 表达 logical single-corner;`corner-*-shape:` 使用同一套后缀。完整方向属性名如 `corner-top:`、`corner-inline-start:`、`corner-top-left:` 不保留 alias。
 - Border line、overflow clip margin、scroll margin 和 scroll padding 当前使用同一套全局 direction map:`x` / `y` 表示 logical axis,`s` / `e` / `u` / `d` 表示 logical edge,`t` / `r` / `b` / `l` 表示 physical side。
 
 这份词典的作用是给后续迁移和新家族提供一个集中参考:先区分 physical side、logical axis 和 logical edge,再由每个属性族决定是否采用以及是否迁移旧写法。Spacing、inset 和 radius side 的旧 `xs` / `xe` / `ys` / `ye`、旧 helper-level `is` / `ie` / `bs` / `be` logical side 写法,以及旧 radius corner `us` / `ue` / `ds` / `de` 已由对应 spec 明确移除;其他历史实现不会因为这份词典自动失效。

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { BorderColorDemo, BorderDemo, BorderRadiusDemo, BorderStyleDemo, BorderWidthDemo, OutlineColorDemo, OutlineDemo, OutlineOffsetDemo, OutlineStyleDemo, OutlineWidthDemo } from "./BordersDemo";
+import { BorderColorDemo, BorderDemo, BorderRadiusDemo, BorderStyleDemo, BorderWidthDemo, CornerDemo, CornerShapeDemo, OutlineColorDemo, OutlineDemo, OutlineOffsetDemo, OutlineStyleDemo, OutlineWidthDemo } from "./BordersDemo";
 
 function countOccurrences(source: string, needle: string) {
   return source.split(needle).length - 1;
@@ -106,6 +106,20 @@ describe("Border demos", () => {
     expect(colorHtml.includes("border-color:red-800/50")).toEqual(true);
 
     expect(`${borderHtml}${widthHtml}${styleHtml}${colorHtml}`.includes("--T-border-style")).toEqual(false);
+  });
+});
+
+describe("Corner demos", () => {
+  it("uses radius-style corner aliases in authored examples", () => {
+    const cornerHtml = renderToStaticMarkup(<CornerDemo />);
+    const shapeHtml = renderToStaticMarkup(<CornerShapeDemo />);
+
+    expect(cornerHtml.includes("corner-t:[10px_26px_scoop_notch]")).toEqual(true);
+    expect(cornerHtml.includes("corner-top:[10px_26px_scoop_notch]")).toEqual(false);
+    expect(shapeHtml.includes("corner-t-shape:[scoop_notch]")).toEqual(true);
+    expect(shapeHtml.includes("corner-top-shape:[scoop_notch]")).toEqual(false);
+    expect(shapeHtml.includes("corner-tl-shape:superellipse(2)")).toEqual(true);
+    expect(shapeHtml.includes("corner-top-left-shape:superellipse(2)")).toEqual(false);
   });
 });
 

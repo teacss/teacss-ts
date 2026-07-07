@@ -3860,11 +3860,11 @@ Group order:
 | 名称 | 结果 |
 |---|---|
 | `corner:none` | `corner:0px;` |
-| `corner:full` | `corner:calc(infinity * 1px);` |
 | `corner:1x` | `corner:var(--radius-1x);` |
-| `corner-top:[10px_20px_scoop_notch]` | `corner-top:10px 20px scoop notch;` |
+| `corner-t:[10px_20px_scoop_notch]` | `corner-top:10px 20px scoop notch;` |
+| `corner-s:2x` | `corner-inline-start:var(--radius-2x);` |
+| `corner-tl:$corner` | `corner-top-left:var(--corner);` |
 | `corner-se:[12px_superellipse(2)]` | `corner-start-end:12px superellipse(2);` |
-| `corner-ee:inherit` | `corner-end-end:inherit;` |
 | … | Storybook 展示剩余 385 条生成示例 |
 
 ### corner-shape
@@ -3875,9 +3875,11 @@ Group order:
 | `corner-shape:scoop` | `corner-shape:scoop;` |
 | `corner-shape:bevel` | `corner-shape:bevel;` |
 | `corner-shape:notch` | `corner-shape:notch;` |
+| `corner-t-shape:[round_scoop]` | `corner-top-shape:round scoop;` |
+| `corner-u-shape:notch` | `corner-block-start-shape:notch;` |
+| `corner-tl-shape:[superellipse(2)]` | `corner-top-left-shape:superellipse(2);` |
 | `corner-ss-shape:$cornerShape` | `corner-start-start-shape:var(--cornerShape);` |
-| `corner-ee-shape:inherit` | `corner-end-end-shape:inherit;` |
-| … | Storybook 展示剩余 232 条生成示例 |
+| … | Storybook 展示剩余 230 条生成示例 |
 
 
 ## outlines

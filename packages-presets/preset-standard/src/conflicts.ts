@@ -91,21 +91,21 @@ function radiusOverlaps(): Overlaps {
 }
 
 const cornerSideKeys: Record<string, string> = {
-  top: "t",
-  right: "r",
-  bottom: "b",
-  left: "l",
-  "block-start": "u",
-  "block-end": "d",
-  "inline-start": "s",
-  "inline-end": "e",
+  t: "t",
+  r: "r",
+  b: "b",
+  l: "l",
+  u: "u",
+  d: "d",
+  s: "s",
+  e: "e",
 };
 
 const cornerNameKeys: Record<string, string> = {
-  "top-left": "tl",
-  "top-right": "tr",
-  "bottom-right": "br",
-  "bottom-left": "bl",
+  tl: "tl",
+  tr: "tr",
+  br: "br",
+  bl: "bl",
   ss: "ss",
   se: "se",
   es: "es",

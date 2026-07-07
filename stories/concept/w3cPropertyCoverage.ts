@@ -1511,9 +1511,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "corner-block-end:"
+          "corner-d:"
         ],
-        "note": "Supported because `corner-block-end` is a focused paint and visual-rendering control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `corner-block-end:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `corner-block-end` is a focused paint and visual-rendering control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it through `corner-d:` while emitting `corner-block-end`, so the coverage row keeps the W3C property visible without offering the full property name as an alias. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "corner-block-end-shape",
@@ -1521,9 +1521,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "corner-block-end-shape:"
+          "corner-d-shape:"
         ],
-        "note": "Supported because `corner-block-end-shape` is a focused wrapping and exclusion-geometry control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `corner-block-end-shape:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It changes how content flows around a shape or boundary, which is visual but still layout-sensitive; a direct token makes that unusual behavior easier to inspect. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `corner-block-end-shape` is a focused wrapping and exclusion-geometry control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it through `corner-d-shape:` while emitting `corner-block-end-shape`, so the coverage row keeps the W3C property visible without offering the full property name as an alias. It changes how content flows around a shape or boundary, which is visual but still layout-sensitive; a direct token makes that unusual behavior easier to inspect. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "corner-block-start",
@@ -1531,9 +1531,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "corner-block-start:"
+          "corner-u:"
         ],
-        "note": "Supported because `corner-block-start` is a focused paint and visual-rendering control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `corner-block-start:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `corner-block-start` is a focused paint and visual-rendering control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it through `corner-u:` while emitting `corner-block-start`, so the coverage row keeps the W3C property visible without offering the full property name as an alias. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "corner-block-start-shape",
@@ -1541,9 +1541,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "corner-block-start-shape:"
+          "corner-u-shape:"
         ],
-        "note": "Supported because `corner-block-start-shape` is a focused wrapping and exclusion-geometry control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `corner-block-start-shape:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It changes how content flows around a shape or boundary, which is visual but still layout-sensitive; a direct token makes that unusual behavior easier to inspect. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `corner-block-start-shape` is a focused wrapping and exclusion-geometry control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it through `corner-u-shape:` while emitting `corner-block-start-shape`, so the coverage row keeps the W3C property visible without offering the full property name as an alias. It changes how content flows around a shape or boundary, which is visual but still layout-sensitive; a direct token makes that unusual behavior easier to inspect. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "corner-bottom",
@@ -1551,9 +1551,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "corner-bottom:"
+          "corner-b:"
         ],
-        "note": "Supported because `corner-bottom` is a focused paint and visual-rendering control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `corner-bottom:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `corner-bottom` is a focused paint and visual-rendering control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it through `corner-b:` while emitting `corner-bottom`, so the coverage row keeps the W3C property visible without offering the full property name as an alias. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "corner-bottom-left",
@@ -1561,9 +1561,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "corner-bottom-left:"
+          "corner-bl:"
         ],
-        "note": "Supported because `corner-bottom-left` is a focused paint and visual-rendering control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `corner-bottom-left:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `corner-bottom-left` is a focused paint and visual-rendering control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it through `corner-bl:` while emitting `corner-bottom-left`, so the coverage row keeps the W3C property visible without offering the full property name as an alias. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "corner-bottom-left-shape",
@@ -1571,9 +1571,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "corner-bottom-left-shape:"
+          "corner-bl-shape:"
         ],
-        "note": "Supported because `corner-bottom-left-shape` is a focused wrapping and exclusion-geometry control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `corner-bottom-left-shape:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It changes how content flows around a shape or boundary, which is visual but still layout-sensitive; a direct token makes that unusual behavior easier to inspect. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `corner-bottom-left-shape` is a focused wrapping and exclusion-geometry control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it through `corner-bl-shape:` while emitting `corner-bottom-left-shape`, so the coverage row keeps the W3C property visible without offering the full property name as an alias. It changes how content flows around a shape or boundary, which is visual but still layout-sensitive; a direct token makes that unusual behavior easier to inspect. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "corner-bottom-right",
@@ -1581,9 +1581,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "corner-bottom-right:"
+          "corner-br:"
         ],
-        "note": "Supported because `corner-bottom-right` is a focused paint and visual-rendering control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `corner-bottom-right:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `corner-bottom-right` is a focused paint and visual-rendering control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it through `corner-br:` while emitting `corner-bottom-right`, so the coverage row keeps the W3C property visible without offering the full property name as an alias. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "corner-bottom-right-shape",
@@ -1591,9 +1591,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "corner-bottom-right-shape:"
+          "corner-br-shape:"
         ],
-        "note": "Supported because `corner-bottom-right-shape` is a focused wrapping and exclusion-geometry control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `corner-bottom-right-shape:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It changes how content flows around a shape or boundary, which is visual but still layout-sensitive; a direct token makes that unusual behavior easier to inspect. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `corner-bottom-right-shape` is a focused wrapping and exclusion-geometry control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it through `corner-br-shape:` while emitting `corner-bottom-right-shape`, so the coverage row keeps the W3C property visible without offering the full property name as an alias. It changes how content flows around a shape or boundary, which is visual but still layout-sensitive; a direct token makes that unusual behavior easier to inspect. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "corner-bottom-shape",
@@ -1601,9 +1601,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "corner-bottom-shape:"
+          "corner-b-shape:"
         ],
-        "note": "Supported because `corner-bottom-shape` is a focused wrapping and exclusion-geometry control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `corner-bottom-shape:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It changes how content flows around a shape or boundary, which is visual but still layout-sensitive; a direct token makes that unusual behavior easier to inspect. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `corner-bottom-shape` is a focused wrapping and exclusion-geometry control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it through `corner-b-shape:` while emitting `corner-bottom-shape`, so the coverage row keeps the W3C property visible without offering the full property name as an alias. It changes how content flows around a shape or boundary, which is visual but still layout-sensitive; a direct token makes that unusual behavior easier to inspect. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "corner-end-end",
@@ -1651,9 +1651,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "corner-inline-end:"
+          "corner-e:"
         ],
-        "note": "Supported because `corner-inline-end` is a focused paint and visual-rendering control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `corner-inline-end:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `corner-inline-end` is a focused paint and visual-rendering control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it through `corner-e:` while emitting `corner-inline-end`, so the coverage row keeps the W3C property visible without offering the full property name as an alias. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "corner-inline-end-shape",
@@ -1661,9 +1661,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "corner-inline-end-shape:"
+          "corner-e-shape:"
         ],
-        "note": "Supported because `corner-inline-end-shape` is a focused wrapping and exclusion-geometry control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `corner-inline-end-shape:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It changes how content flows around a shape or boundary, which is visual but still layout-sensitive; a direct token makes that unusual behavior easier to inspect. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `corner-inline-end-shape` is a focused wrapping and exclusion-geometry control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it through `corner-e-shape:` while emitting `corner-inline-end-shape`, so the coverage row keeps the W3C property visible without offering the full property name as an alias. It changes how content flows around a shape or boundary, which is visual but still layout-sensitive; a direct token makes that unusual behavior easier to inspect. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "corner-inline-start",
@@ -1671,9 +1671,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "corner-inline-start:"
+          "corner-s:"
         ],
-        "note": "Supported because `corner-inline-start` is a focused paint and visual-rendering control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `corner-inline-start:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `corner-inline-start` is a focused paint and visual-rendering control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it through `corner-s:` while emitting `corner-inline-start`, so the coverage row keeps the W3C property visible without offering the full property name as an alias. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "corner-inline-start-shape",
@@ -1681,9 +1681,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "corner-inline-start-shape:"
+          "corner-s-shape:"
         ],
-        "note": "Supported because `corner-inline-start-shape` is a focused wrapping and exclusion-geometry control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `corner-inline-start-shape:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It changes how content flows around a shape or boundary, which is visual but still layout-sensitive; a direct token makes that unusual behavior easier to inspect. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `corner-inline-start-shape` is a focused wrapping and exclusion-geometry control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it through `corner-s-shape:` while emitting `corner-inline-start-shape`, so the coverage row keeps the W3C property visible without offering the full property name as an alias. It changes how content flows around a shape or boundary, which is visual but still layout-sensitive; a direct token makes that unusual behavior easier to inspect. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "corner-left",
@@ -1691,9 +1691,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "corner-left:"
+          "corner-l:"
         ],
-        "note": "Supported because `corner-left` is a focused paint and visual-rendering control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `corner-left:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `corner-left` is a focused paint and visual-rendering control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it through `corner-l:` while emitting `corner-left`, so the coverage row keeps the W3C property visible without offering the full property name as an alias. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "corner-left-shape",
@@ -1701,9 +1701,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "corner-left-shape:"
+          "corner-l-shape:"
         ],
-        "note": "Supported because `corner-left-shape` is a focused wrapping and exclusion-geometry control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `corner-left-shape:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It changes how content flows around a shape or boundary, which is visual but still layout-sensitive; a direct token makes that unusual behavior easier to inspect. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `corner-left-shape` is a focused wrapping and exclusion-geometry control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it through `corner-l-shape:` while emitting `corner-left-shape`, so the coverage row keeps the W3C property visible without offering the full property name as an alias. It changes how content flows around a shape or boundary, which is visual but still layout-sensitive; a direct token makes that unusual behavior easier to inspect. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "corner-right",
@@ -1711,9 +1711,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "corner-right:"
+          "corner-r:"
         ],
-        "note": "Supported because `corner-right` is a focused paint and visual-rendering control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `corner-right:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `corner-right` is a focused paint and visual-rendering control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it through `corner-r:` while emitting `corner-right`, so the coverage row keeps the W3C property visible without offering the full property name as an alias. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "corner-right-shape",
@@ -1721,9 +1721,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "corner-right-shape:"
+          "corner-r-shape:"
         ],
-        "note": "Supported because `corner-right-shape` is a focused wrapping and exclusion-geometry control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `corner-right-shape:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It changes how content flows around a shape or boundary, which is visual but still layout-sensitive; a direct token makes that unusual behavior easier to inspect. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `corner-right-shape` is a focused wrapping and exclusion-geometry control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it through `corner-r-shape:` while emitting `corner-right-shape`, so the coverage row keeps the W3C property visible without offering the full property name as an alias. It changes how content flows around a shape or boundary, which is visual but still layout-sensitive; a direct token makes that unusual behavior easier to inspect. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "corner-shape",
@@ -1781,9 +1781,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "corner-top:"
+          "corner-t:"
         ],
-        "note": "Supported because `corner-top` is a focused paint and visual-rendering control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `corner-top:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `corner-top` is a focused paint and visual-rendering control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it through `corner-t:` while emitting `corner-top`, so the coverage row keeps the W3C property visible without offering the full property name as an alias. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "corner-top-left",
@@ -1791,9 +1791,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "corner-top-left:"
+          "corner-tl:"
         ],
-        "note": "Supported because `corner-top-left` is a focused paint and visual-rendering control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `corner-top-left:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `corner-top-left` is a focused paint and visual-rendering control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it through `corner-tl:` while emitting `corner-top-left`, so the coverage row keeps the W3C property visible without offering the full property name as an alias. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "corner-top-left-shape",
@@ -1801,9 +1801,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "corner-top-left-shape:"
+          "corner-tl-shape:"
         ],
-        "note": "Supported because `corner-top-left-shape` is a focused wrapping and exclusion-geometry control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `corner-top-left-shape:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It changes how content flows around a shape or boundary, which is visual but still layout-sensitive; a direct token makes that unusual behavior easier to inspect. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `corner-top-left-shape` is a focused wrapping and exclusion-geometry control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it through `corner-tl-shape:` while emitting `corner-top-left-shape`, so the coverage row keeps the W3C property visible without offering the full property name as an alias. It changes how content flows around a shape or boundary, which is visual but still layout-sensitive; a direct token makes that unusual behavior easier to inspect. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "corner-top-right",
@@ -1811,9 +1811,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "corner-top-right:"
+          "corner-tr:"
         ],
-        "note": "Supported because `corner-top-right` is a focused paint and visual-rendering control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `corner-top-right:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `corner-top-right` is a focused paint and visual-rendering control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it through `corner-tr:` while emitting `corner-top-right`, so the coverage row keeps the W3C property visible without offering the full property name as an alias. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "corner-top-right-shape",
@@ -1821,9 +1821,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "corner-top-right-shape:"
+          "corner-tr-shape:"
         ],
-        "note": "Supported because `corner-top-right-shape` is a focused wrapping and exclusion-geometry control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `corner-top-right-shape:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It changes how content flows around a shape or boundary, which is visual but still layout-sensitive; a direct token makes that unusual behavior easier to inspect. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `corner-top-right-shape` is a focused wrapping and exclusion-geometry control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it through `corner-tr-shape:` while emitting `corner-top-right-shape`, so the coverage row keeps the W3C property visible without offering the full property name as an alias. It changes how content flows around a shape or boundary, which is visual but still layout-sensitive; a direct token makes that unusual behavior easier to inspect. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "corner-top-shape",
@@ -1831,9 +1831,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "corner-top-shape:"
+          "corner-t-shape:"
         ],
-        "note": "Supported because `corner-top-shape` is a focused wrapping and exclusion-geometry control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `corner-top-shape:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It changes how content flows around a shape or boundary, which is visual but still layout-sensitive; a direct token makes that unusual behavior easier to inspect. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `corner-top-shape` is a focused wrapping and exclusion-geometry control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it through `corner-t-shape:` while emitting `corner-top-shape`, so the coverage row keeps the W3C property visible without offering the full property name as an alias. It changes how content flows around a shape or boundary, which is visual but still layout-sensitive; a direct token makes that unusual behavior easier to inspect. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       }
     ],
     "supported": 100,

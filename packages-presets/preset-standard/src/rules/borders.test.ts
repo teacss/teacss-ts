@@ -207,30 +207,37 @@ describe("border-radius (radius family)", () => {
 describe("CSS Borders 4 corner shape, corner, and border-shape", () => {
   assertRule("corner-shape:bevel", ".corner-shape\\:bevel{corner-shape:bevel;}");
   assertRule("corner-shape:[round_scoop_bevel_notch]", ".corner-shape\\:\\[round_scoop_bevel_notch\\]{corner-shape:round scoop bevel notch;}");
-  assertRule("corner-top-shape:scoop", ".corner-top-shape\\:scoop{corner-top-shape:scoop;}");
-  assertRule("corner-right-shape:[round_bevel]", ".corner-right-shape\\:\\[round_bevel\\]{corner-right-shape:round bevel;}");
-  assertRule("corner-block-start-shape:notch", ".corner-block-start-shape\\:notch{corner-block-start-shape:notch;}");
-  assertRule("corner-inline-end-shape:[squircle_square]", ".corner-inline-end-shape\\:\\[squircle_square\\]{corner-inline-end-shape:squircle square;}");
-  assertRule("corner-top-left-shape:superellipse(2)", ".corner-top-left-shape\\:superellipse\\(2\\){corner-top-left-shape:superellipse(2);}");
-  assertRule("corner-bottom-right-shape:[superellipse(-1)]", ".corner-bottom-right-shape\\:\\[superellipse\\(-1\\)\\]{corner-bottom-right-shape:superellipse(-1);}");
+  assertRule("corner-t-shape:scoop", ".corner-t-shape\\:scoop{corner-top-shape:scoop;}");
+  assertRule("corner-r-shape:[round_bevel]", ".corner-r-shape\\:\\[round_bevel\\]{corner-right-shape:round bevel;}");
+  assertRule("corner-u-shape:notch", ".corner-u-shape\\:notch{corner-block-start-shape:notch;}");
+  assertRule("corner-e-shape:[squircle_square]", ".corner-e-shape\\:\\[squircle_square\\]{corner-inline-end-shape:squircle square;}");
+  assertRule("corner-tl-shape:superellipse(2)", ".corner-tl-shape\\:superellipse\\(2\\){corner-top-left-shape:superellipse(2);}");
+  assertRule("corner-br-shape:[superellipse(-1)]", ".corner-br-shape\\:\\[superellipse\\(-1\\)\\]{corner-bottom-right-shape:superellipse(-1);}");
   assertRule("corner-ss-shape:$cornerShape", ".corner-ss-shape\\:\\$cornerShape{corner-start-start-shape:var(--cornerShape);}");
   assertRule("corner-se-shape:scoop", ".corner-se-shape\\:scoop{corner-start-end-shape:scoop;}");
   assertRule("corner-es-shape:bevel", ".corner-es-shape\\:bevel{corner-end-start-shape:bevel;}");
   assertRule("corner-ee-shape:inherit", ".corner-ee-shape\\:inherit{corner-end-end-shape:inherit;}");
+  assertRule("corner-top-shape:scoop", "");
+  assertRule("corner-block-start-shape:notch", "");
   assertRule("corner-top-left-shape:none", "");
+  assertRule("corner-top-left-shape:superellipse(2)", "");
 
   assertRule("corner:2x", ".corner\\:2x{corner:var(--radius-2x);}");
   assertRule("corner:bevel", ".corner\\:bevel{corner:bevel;}");
   assertRule("corner:[10px_bevel]", ".corner\\:\\[10px_bevel\\]{corner:10px bevel;}");
   assertRule("corner:inherit", ".corner\\:inherit{corner:inherit;}");
-  assertRule("corner-top:[10px_20px_scoop_notch]", ".corner-top\\:\\[10px_20px_scoop_notch\\]{corner-top:10px 20px scoop notch;}");
-  assertRule("corner-inline-start:2x", ".corner-inline-start\\:2x{corner-inline-start:var(--radius-2x);}");
+  assertRule("corner-t:[10px_20px_scoop_notch]", ".corner-t\\:\\[10px_20px_scoop_notch\\]{corner-top:10px 20px scoop notch;}");
+  assertRule("corner-s:2x", ".corner-s\\:2x{corner-inline-start:var(--radius-2x);}");
   assertRule("corner-ss:2x", ".corner-ss\\:2x{corner-start-start:var(--radius-2x);}");
   assertRule("corner-se:[12px_superellipse(2)]", ".corner-se\\:\\[12px_superellipse\\(2\\)\\]{corner-start-end:12px superellipse(2);}");
   assertRule("corner-es:bevel", ".corner-es\\:bevel{corner-end-start:bevel;}");
   assertRule("corner-ee:inherit", ".corner-ee\\:inherit{corner-end-end:inherit;}");
-  assertRule("corner-bottom-left:$corner", ".corner-bottom-left\\:\\$corner{corner-bottom-left:var(--corner);}");
-  assertRule("corner-top-left:none", ".corner-top-left\\:none{corner-top-left:0px;}");
+  assertRule("corner-bl:$corner", ".corner-bl\\:\\$corner{corner-bottom-left:var(--corner);}");
+  assertRule("corner-tl:none", ".corner-tl\\:none{corner-top-left:0px;}");
+  assertRule("corner-top:[10px_20px_scoop_notch]", "");
+  assertRule("corner-inline-start:2x", "");
+  assertRule("corner-bottom-left:$corner", "");
+  assertRule("corner-top-left:none", "");
 
   assertRule("border-shape:none", ".border-shape\\:none{border-shape:none;}");
   assertRule("border-shape:[circle(50%)]", ".border-shape\\:\\[circle\\(50\\%\\)\\]{border-shape:circle(50%);}");
@@ -239,18 +246,18 @@ describe("CSS Borders 4 corner shape, corner, and border-shape", () => {
   assertRule("border-shape:inherit", ".border-shape\\:inherit{border-shape:inherit;}");
   assertRule("border-shape:circle(50%)", "");
 
-  assertMerge(["corner-top-shape:bevel", "corner-top-left-shape:scoop"], "corner-top-shape:bevel corner-top-left-shape:scoop");
-  assertMerge(["corner-top-left-shape:scoop", "corner-top-shape:bevel"], "corner-top-shape:bevel");
-  assertMerge(["corner-top:2x", "corner-top-left-shape:scoop"], "corner-top:2x corner-top-left-shape:scoop");
-  assertMerge(["corner-top-left-shape:scoop", "corner-top:2x"], "corner-top:2x");
-  assertMerge(["corner-top-left:2x", "corner-top-left-shape:bevel"], "corner-top-left:2x corner-top-left-shape:bevel");
-  assertMerge(["corner-top-left-shape:bevel", "corner-top-left:2x"], "corner-top-left:2x");
-  assertMerge(["corner-top-left:bevel", "radius-tl:2x"], "corner-top-left:bevel radius-tl:2x");
-  assertMerge(["radius-tl:2x", "corner-top-left:bevel"], "corner-top-left:bevel");
+  assertMerge(["corner-t-shape:bevel", "corner-tl-shape:scoop"], "corner-t-shape:bevel corner-tl-shape:scoop");
+  assertMerge(["corner-tl-shape:scoop", "corner-t-shape:bevel"], "corner-t-shape:bevel");
+  assertMerge(["corner-t:2x", "corner-tl-shape:scoop"], "corner-t:2x corner-tl-shape:scoop");
+  assertMerge(["corner-tl-shape:scoop", "corner-t:2x"], "corner-t:2x");
+  assertMerge(["corner-tl:2x", "corner-tl-shape:bevel"], "corner-tl:2x corner-tl-shape:bevel");
+  assertMerge(["corner-tl-shape:bevel", "corner-tl:2x"], "corner-tl:2x");
+  assertMerge(["corner-tl:bevel", "radius-tl:2x"], "corner-tl:bevel radius-tl:2x");
+  assertMerge(["radius-tl:2x", "corner-tl:bevel"], "corner-tl:bevel");
   assertMerge(["corner-ss:bevel", "radius-ss:2x"], "corner-ss:bevel radius-ss:2x");
   assertMerge(["radius-ss:2x", "corner-ss:bevel"], "corner-ss:bevel");
-  assertMerge(["corner-top-left:2x", "corner-shape:bevel"], "corner-top-left:2x corner-shape:bevel");
-  assertMerge(["corner-shape:bevel", "corner-top-left:2x"], "corner-shape:bevel corner-top-left:2x");
+  assertMerge(["corner-tl:2x", "corner-shape:bevel"], "corner-tl:2x corner-shape:bevel");
+  assertMerge(["corner-shape:bevel", "corner-tl:2x"], "corner-shape:bevel corner-tl:2x");
   assertMerge(["border-shape:none", "border-shape:[circle(50%)]"], "border-shape:[circle(50%)]");
 });
 

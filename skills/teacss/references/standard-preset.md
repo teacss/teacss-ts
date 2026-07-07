@@ -32,7 +32,7 @@ context-dependent guessing.
 | flexbox/grids/gutters | `flex-direction:row`, `flex:1`, `gap:4`, `column-gap:2`, `row-gap:4`, `grid-columns:3`, `grid-area:[a]` |
 | alignments | `justify-content:center`, `align-items:center`, `place-self:end` |
 | fonts/typography/decorations/contents | `text:sm`, `font-weight:bold`, `text-color:red-800`, `underline`, `content:[attr(data-label)]` |
-| backgrounds/borders | `bg-color:red-500`, `bg-image:[url(/x.png)]`, `radius:2x`, `radius-ss:2x`, `corner-se:[12px_bevel]`, `border-s-width:2`, `border-color:red-500` |
+| backgrounds/borders | `bg-color:red-500`, `bg-image:[url(/x.png)]`, `radius:2x`, `radius-ss:2x`, `corner-t:[12px_bevel]`, `corner-se:[12px_bevel]`, `border-s-width:2`, `border-color:red-500` |
 | shadows/graphics/svgs/filters/transforms | `box-shadow:md`, `will-change:transform`, `fill-color:red-500`, `blur:sm`, `scale:110` |
 | transitions/motions/animations | `transition:colors`, `duration:200`, `view-transition-name:card`, `animation:spin` |
 | scrolling/scrollbars/tables/adjustments/navigations | `overscroll:auto`, `scroll-ms:4`, `scroll-ps:4`, `scrollbar-width:thin`, `border-collapse`, `cursor:pointer`, `sr-only` |
@@ -100,11 +100,16 @@ as border lines, overflow clip margin, scroll margin, and scroll padding:
 as `border-is:`, `overflow-clip-mie:`, `scroll-mis:`, and `scroll-pbe:` are not
 standard preset aliases.
 
-Logical single-corner tokens use CSS logical corner pair codes: `ss`, `se`,
-`es`, and `ee`. Use `radius-ss:` for `border-start-start-radius`,
-`corner-se:` for `corner-start-end`, and `corner-ee-shape:` for
-`corner-end-end-shape`; do not use `bs-is`, `bs-ie`, `be-is`, or `be-ie`
-combinations as public TeaCSS token suffixes.
+CSS Borders 4 `corner` and `corner-shape` use the same direction contract as
+radius. Use `corner-t:` / `corner-t-shape:` for `corner-top` /
+`corner-top-shape`, `corner-s:` for `corner-inline-start`, and `corner-tl:` for
+`corner-top-left`. Logical single-corner tokens use CSS logical corner pair
+codes: `ss`, `se`, `es`, and `ee`. Use `radius-ss:` for
+`border-start-start-radius`, `corner-se:` for `corner-start-end`, and
+`corner-ee-shape:` for `corner-end-end-shape`; do not use `bs-is`, `bs-ie`,
+`be-is`, or `be-ie` combinations as public TeaCSS token suffixes. Full
+directional property names such as `corner-top:`, `corner-inline-start:`, and
+`corner-top-left:` are not TeaCSS aliases once the short form exists.
 
 ## Bare Keywords
 

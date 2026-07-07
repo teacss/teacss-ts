@@ -42,26 +42,10 @@ const boxShadowSpreadValues = ["0", "1", "2", "-1", "[2px,_-1px]", "$shadowSprea
 const boxShadowPositionValues = [...c.boxShadowPositionValues, "[outset,_inset]", "$shadowPosition"] as const;
 const borderRadiusPrefixes = ["radius", "radius-t", "radius-r", "radius-b", "radius-l", "radius-tl", "radius-tr", "radius-br", "radius-bl", "radius-s", "radius-e", "radius-u", "radius-d", "radius-ss", "radius-se", "radius-es", "radius-ee"];
 const borderRadiusValues = [...c.borderRadiusValues, "[10px_20px]", "[10px_20px/30px_40px]", "$edgeRadius", "inherit"] as const;
-const cornerShapePrefixes = [
-  "corner-shape",
-  "corner-top-shape",
-  "corner-right-shape",
-  "corner-bottom-shape",
-  "corner-left-shape",
-  "corner-block-start-shape",
-  "corner-block-end-shape",
-  "corner-inline-start-shape",
-  "corner-inline-end-shape",
-  "corner-top-left-shape",
-  "corner-top-right-shape",
-  "corner-bottom-right-shape",
-  "corner-bottom-left-shape",
-  "corner-ss-shape",
-  "corner-se-shape",
-  "corner-es-shape",
-  "corner-ee-shape",
-];
-const cornerPrefixes = ["corner", "corner-top", "corner-right", "corner-bottom", "corner-left", "corner-block-start", "corner-block-end", "corner-inline-start", "corner-inline-end", "corner-top-left", "corner-top-right", "corner-bottom-right", "corner-bottom-left", "corner-ss", "corner-se", "corner-es", "corner-ee"];
+const cornerSidePrefixes = ["corner-t", "corner-r", "corner-b", "corner-l", "corner-s", "corner-e", "corner-u", "corner-d"];
+const cornerNamePrefixes = ["corner-tl", "corner-tr", "corner-br", "corner-bl", "corner-ss", "corner-se", "corner-es", "corner-ee"];
+const cornerPrefixes = ["corner", ...cornerSidePrefixes, ...cornerNamePrefixes];
+const cornerShapePrefixes = ["corner-shape", ...cornerSidePrefixes.map((prefix) => `${prefix}-shape`), ...cornerNamePrefixes.map((prefix) => `${prefix}-shape`)];
 const cornerShapeCoreValues = ["round", "scoop", "bevel", "notch", "square", "squircle"] as const;
 const cornerShapeValues = [...cornerShapeCoreValues, "[round_scoop]", "[superellipse(2)]", "$cornerShape", ...c.globalKeywords] as const;
 const cornerValues = [...c.borderRadiusValues, ...cornerShapeCoreValues, "[10px_bevel]", "[10px_20px_scoop_notch]", "[12px_superellipse(2)]", "$corner", ...c.globalKeywords] as const;

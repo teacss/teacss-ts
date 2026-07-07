@@ -319,14 +319,22 @@ function cornerTarget(className: string) {
   const token = className.slice(0, className.indexOf(":"));
   const key = token.replace(/^corner-?/, "").replace(/-shape$/, "");
   if (key === "") return "all corners";
-  if (key === "top") return "the top corners";
-  if (key === "right") return "the right corners";
-  if (key === "bottom") return "the bottom corners";
-  if (key === "left") return "the left corners";
-  if (key === "block-start") return "the block-start corners";
-  if (key === "block-end") return "the block-end corners";
-  if (key === "inline-start") return "the inline-start corners";
-  if (key === "inline-end") return "the inline-end corners";
+  if (key === "top" || key === "t") return "the top corners";
+  if (key === "right" || key === "r") return "the right corners";
+  if (key === "bottom" || key === "b") return "the bottom corners";
+  if (key === "left" || key === "l") return "the left corners";
+  if (key === "block-start" || key === "u") return "the block-start corners";
+  if (key === "block-end" || key === "d") return "the block-end corners";
+  if (key === "inline-start" || key === "s") return "the inline-start corners";
+  if (key === "inline-end" || key === "e") return "the inline-end corners";
+  if (key === "top-left" || key === "tl") return "the top-left corner";
+  if (key === "top-right" || key === "tr") return "the top-right corner";
+  if (key === "bottom-right" || key === "br") return "the bottom-right corner";
+  if (key === "bottom-left" || key === "bl") return "the bottom-left corner";
+  if (key === "ss") return "the start-start logical corner";
+  if (key === "se") return "the start-end logical corner";
+  if (key === "es") return "the end-start logical corner";
+  if (key === "ee") return "the end-end logical corner";
   return `the ${key.replaceAll("-", " ")} corner`;
 }
 
@@ -854,7 +862,7 @@ export function CornerShapeDemo() {
       intro="Changes the curve inside corners that already have border-radius."
       property="corner-shape"
       label="corner-shape:"
-      note="corner-shape needs a nonzero radius to be visible. Use corner-shape: for every corner, side shorthands for two corners, and corner-*-*-shape for one physical or logical corner."
+      note="corner-shape needs a nonzero radius to be visible. Use corner-shape: for every corner, radius-style side shorthands for two corners, and corner codes for one physical or logical corner."
     >
       <DemoSection label="radius:4x corner-shape:bevel" note="A bevel cuts the radius area with a straight diagonal line.">
         <div className="radius:4x corner-shape:bevel border-width:4 border-style:solid border-color:teal-500" style={sample}>
@@ -862,14 +870,14 @@ export function CornerShapeDemo() {
         </div>
       </DemoSection>
 
-      <DemoSection label="radius:4x corner-top-shape:[scoop_notch]" note="Side shape shorthands can give the two corners on that side different curves.">
-        <div className="radius:4x corner-top-shape:[scoop_notch] border-width:4 border-style:solid border-color:teal-500" style={sample}>
+      <DemoSection label="radius:4x corner-t-shape:[scoop_notch]" note="Side shape shorthands can give the two corners on that side different curves.">
+        <div className="radius:4x corner-t-shape:[scoop_notch] border-width:4 border-style:solid border-color:teal-500" style={sample}>
           scoop + notch
         </div>
       </DemoSection>
 
-      <DemoSection label="radius:4x corner-top-left-shape:superellipse(2)" note="superellipse() exposes the W3C curve parameter directly.">
-        <div className="radius:4x corner-top-left-shape:superellipse(2) border-width:4 border-style:solid border-color:teal-500" style={sample}>
+      <DemoSection label="radius:4x corner-tl-shape:superellipse(2)" note="superellipse() exposes the W3C curve parameter directly.">
+        <div className="radius:4x corner-tl-shape:superellipse(2) border-width:4 border-style:solid border-color:teal-500" style={sample}>
           superellipse
         </div>
       </DemoSection>
@@ -880,13 +888,7 @@ export function CornerShapeDemo() {
 export function CornerDemo() {
   const sample = { ...box, minWidth: 140, textAlign: "center" } as const;
   return (
-    <BorderCanvas
-      title="corner"
-      intro="Sets radius and corner shape together using the W3C corner shorthands."
-      property="corner"
-      label="corner:"
-      note="corner:* combines the radius value and the corner-shape value. Use bracket values when the real CSS shorthand needs spaces, such as a radius plus bevel or separate values for two corners."
-    >
+    <BorderCanvas title="corner" intro="Sets radius and corner shape together using the W3C corner shorthands." property="corner" label="corner:" note="corner:* combines the radius value and the corner-shape value. Use radius-style side and corner shorthands when targeting a subset of corners.">
       <BrowserGatedCssNote property="corner" value="14px bevel" effect="a guaranteed live corner shorthand rendering" />
       <DemoSection label="corner:[14px_bevel]" note="All corners get a 14px radius and a bevel shape in one shorthand.">
         <div className="corner:[14px_bevel] border-width:4 border-style:solid border-color:teal-500" style={sample}>
@@ -894,8 +896,8 @@ export function CornerDemo() {
         </div>
       </DemoSection>
 
-      <DemoSection label="corner-top:[10px_26px_scoop_notch]" note="The top side gets two radius values and two shape values.">
-        <div className="corner-top:[10px_26px_scoop_notch] border-width:4 border-style:solid border-color:teal-500" style={sample}>
+      <DemoSection label="corner-t:[10px_26px_scoop_notch]" note="The top side gets two radius values and two shape values.">
+        <div className="corner-t:[10px_26px_scoop_notch] border-width:4 border-style:solid border-color:teal-500" style={sample}>
           top shorthand
         </div>
       </DemoSection>

@@ -24,19 +24,30 @@ const BORDER_DIRS = ["x", "y", "s", "e", "u", "d", "t", "r", "b", "l"] as const 
 const BORDER_STATIC_DIRS = ["", ...BORDER_DIRS] as const satisfies readonly DirectionKey[];
 const dirPattern = `(?:${BORDER_DIRS.join("|")})?`;
 const reqDirPattern = `(?:${BORDER_DIRS.join("|")})`; // required direction (no all-sides empty match)
-const cornerSidePattern = "(?:top|right|bottom|left|block-start|block-end|inline-start|inline-end)";
-const cornerNamePattern = "(?:top-left|top-right|bottom-right|bottom-left|ss|se|es|ee)";
+const cornerSidePropertyMap = {
+  t: "top",
+  r: "right",
+  b: "bottom",
+  l: "left",
+  u: "block-start",
+  d: "block-end",
+  s: "inline-start",
+  e: "inline-end",
+} as const;
+type CornerSide = keyof typeof cornerSidePropertyMap;
+const cornerSidePattern = `(?:${Object.keys(cornerSidePropertyMap).join("|")})`;
 const cornerNamePropertyMap = {
-  "top-left": "top-left",
-  "top-right": "top-right",
-  "bottom-right": "bottom-right",
-  "bottom-left": "bottom-left",
+  tl: "top-left",
+  tr: "top-right",
+  br: "bottom-right",
+  bl: "bottom-left",
   ss: "start-start",
   se: "start-end",
   es: "end-start",
   ee: "end-end",
 } as const;
 type CornerName = keyof typeof cornerNamePropertyMap;
+const cornerNamePattern = `(?:${Object.keys(cornerNamePropertyMap).join("|")})`;
 const radiusSideCornerPropertyMap = {
   t: ["border-top-left-radius", "border-top-right-radius"],
   r: ["border-top-right-radius", "border-bottom-right-radius"],
@@ -152,6 +163,12 @@ function cornerNameDeclaration(corner: string, value: string | number | undefine
   if (value == null) return;
   const propertyCorner = cornerNamePropertyMap[corner as CornerName];
   return propertyCorner == null ? undefined : { [`corner-${propertyCorner}${suffix}`]: value };
+}
+
+function cornerSideDeclaration(side: string, value: string | number | undefined, suffix = ""): CSSObject | undefined {
+  if (value == null) return;
+  const propertySide = cornerSidePropertyMap[side as CornerSide];
+  return propertySide == null ? undefined : { [`corner-${propertySide}${suffix}`]: value };
 }
 
 function cornerShapeValue(value: string): string | undefined {
@@ -299,9 +316,9 @@ export const borders: Rule<Theme>[] = [
     new RegExp(`^corner-(${cornerSidePattern})-shape:(.+)$`),
     (([, side, s]: string[]) => {
       const v = cornerShapeValue(s);
-      return v == null ? undefined : { [`corner-${side}-shape`]: v };
+      return cornerSideDeclaration(side, v, "-shape");
     }) as never,
-    { autocomplete: "corner-(top|right|bottom|left|block-start|block-end|inline-start|inline-end)-shape:$cornerShape" },
+    { autocomplete: "corner-(t|r|b|l|s|e|u|d)-shape:$cornerShape" },
   ],
   [
     new RegExp(`^corner-(${cornerNamePattern})-shape:(.+)$`),
@@ -309,7 +326,7 @@ export const borders: Rule<Theme>[] = [
       const v = cornerShapeValue(s);
       return cornerNameDeclaration(corner, v, "-shape");
     }) as never,
-    { autocomplete: "corner-(top-left|top-right|bottom-left|bottom-right|ss|se|es|ee)-shape:$cornerShape" },
+    { autocomplete: "corner-(tl|tr|br|bl|ss|se|es|ee)-shape:$cornerShape" },
   ],
   [
     /^corner:(.+)$/,
@@ -323,9 +340,9 @@ export const borders: Rule<Theme>[] = [
     new RegExp(`^corner-(${cornerSidePattern}):(.+)$`),
     (([, side, s]: string[], { theme }: RuleContext<Theme>) => {
       const v = cornerValue(s, theme);
-      return v == null ? undefined : { [`corner-${side}`]: v };
+      return cornerSideDeclaration(side, v);
     }) as never,
-    { autocomplete: "corner-(top|right|bottom|left|block-start|block-end|inline-start|inline-end):[]" },
+    { autocomplete: "corner-(t|r|b|l|s|e|u|d):[]" },
   ],
   [
     new RegExp(`^corner-(${cornerNamePattern}):(.+)$`),
@@ -333,7 +350,7 @@ export const borders: Rule<Theme>[] = [
       const v = cornerValue(s, theme);
       return cornerNameDeclaration(corner, v);
     }) as never,
-    { autocomplete: "corner-(top-left|top-right|bottom-left|bottom-right|ss|se|es|ee):[]" },
+    { autocomplete: "corner-(tl|tr|br|bl|ss|se|es|ee):[]" },
   ],
 
   // ── radius — no bare `radius`, no legacy `rounded-*` aliases ───────────────
