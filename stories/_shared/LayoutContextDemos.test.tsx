@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { BreakAfterDemo, BreakBeforeDemo, BreakInsideDemo, ColumnsDemo } from "./LayoutContextDemos";
+import { BorderBoundaryDemo, BreakAfterDemo, BreakBeforeDemo, BreakInsideDemo, ColumnsDemo, ShapeImageThresholdDemo, ShapeInsideDemo, ShapeMarginDemo, ShapeOutsideDemo, WrapFlowDemo, WrapThroughDemo } from "./LayoutContextDemos";
 
 describe("ColumnsDemo", () => {
   it("organizes examples across automatic counts, fixed counts, width hints, and dynamic forms", () => {
@@ -126,5 +126,96 @@ describe("BreakInsideDemo", () => {
     expect(html.includes('data-family="css-keywords"')).toEqual(true);
     expect(html.includes('data-family="global-keywords"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="break-inside"')).toEqual(true);
+  });
+});
+
+describe("ShapeOutsideDemo", () => {
+  it("shows float contours with inspectable TeaCSS shape-outside classes", () => {
+    const html = renderToStaticMarkup(<ShapeOutsideDemo />);
+
+    expect(html.includes("shape-outside:none")).toEqual(true);
+    expect(html.includes("shape-outside:border-box")).toEqual(true);
+    expect(html.includes("shape-outside:[circle(50%)]")).toEqual(true);
+    expect(html.includes('data-shape-wrap-sample="shape-outside:[circle(50%)]"')).toEqual(true);
+    expect(html.includes("float contour")).toEqual(true);
+    expect(html.includes("wrap text")).toEqual(true);
+  });
+});
+
+describe("ShapeInsideDemo", () => {
+  it("shows inside-shape intent with inspectable TeaCSS shape-inside classes", () => {
+    const html = renderToStaticMarkup(<ShapeInsideDemo />);
+
+    expect(html.includes("shape-inside:auto")).toEqual(true);
+    expect(html.includes("shape-inside:display")).toEqual(true);
+    expect(html.includes("shape-inside:[circle(50%)]")).toEqual(true);
+    expect(html.includes('data-round-display-sample="shape-inside:display"')).toEqual(true);
+    expect(html.includes("round display edge")).toEqual(true);
+    expect(html.includes("inside shape guide")).toEqual(true);
+  });
+});
+
+describe("ShapeMarginDemo", () => {
+  it("shows how margin grows the space around a shape contour", () => {
+    const html = renderToStaticMarkup(<ShapeMarginDemo />);
+
+    expect(html.includes("shape-margin:8")).toEqual(true);
+    expect(html.includes("shape-margin:1rem")).toEqual(true);
+    expect(html.includes("shape-margin:10%")).toEqual(true);
+    expect(html.includes("shape-margin:[2px]")).toEqual(true);
+    expect(html.includes('data-shape-wrap-sample="shape-outside:[circle(50%)] shape-margin:8"')).toEqual(true);
+    expect(html.includes("margin ring")).toEqual(true);
+  });
+});
+
+describe("BorderBoundaryDemo", () => {
+  it("shows boundary modes as parent and display constraints", () => {
+    const html = renderToStaticMarkup(<BorderBoundaryDemo />);
+
+    expect(html.includes("border-boundary:none")).toEqual(true);
+    expect(html.includes("border-boundary:parent")).toEqual(true);
+    expect(html.includes("border-boundary:display")).toEqual(true);
+    expect(html.includes('data-boundary-sample="border-boundary:display"')).toEqual(true);
+    expect(html.includes("parent boundary")).toEqual(true);
+    expect(html.includes("display boundary")).toEqual(true);
+  });
+});
+
+describe("WrapFlowDemo", () => {
+  it("shows exclusions with inspectable wrap-flow classes", () => {
+    const html = renderToStaticMarkup(<WrapFlowDemo />);
+
+    expect(html.includes("wrap-flow:auto")).toEqual(true);
+    expect(html.includes("wrap-flow:both")).toEqual(true);
+    expect(html.includes("wrap-flow:clear")).toEqual(true);
+    expect(html.includes('data-exclusion-sample="wrap-flow:both"')).toEqual(true);
+    expect(html.includes("exclusion area")).toEqual(true);
+    expect(html.includes("available inline space")).toEqual(true);
+  });
+});
+
+describe("WrapThroughDemo", () => {
+  it("shows whether descendants keep or reset the wrapping context", () => {
+    const html = renderToStaticMarkup(<WrapThroughDemo />);
+
+    expect(html.includes("wrap-through:wrap")).toEqual(true);
+    expect(html.includes("wrap-through:none")).toEqual(true);
+    expect(html.includes('data-wrap-through-sample="wrap-through:none"')).toEqual(true);
+    expect(html.includes("parent exclusion")).toEqual(true);
+    expect(html.includes("fresh context")).toEqual(true);
+  });
+});
+
+describe("ShapeImageThresholdDemo", () => {
+  it("shows alpha cutoff samples for image-based shape extraction", () => {
+    const html = renderToStaticMarkup(<ShapeImageThresholdDemo />);
+
+    expect(html.includes("shape-image-threshold:0")).toEqual(true);
+    expect(html.includes("shape-image-threshold:0.5")).toEqual(true);
+    expect(html.includes("shape-image-threshold:1")).toEqual(true);
+    expect(html.includes("shape-image-threshold:50%")).toEqual(true);
+    expect(html.includes('data-alpha-threshold-sample="shape-image-threshold:0.5"')).toEqual(true);
+    expect(html.includes("solid pixels")).toEqual(true);
+    expect(html.includes("transparent pixels")).toEqual(true);
   });
 });

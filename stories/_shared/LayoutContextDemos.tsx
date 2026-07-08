@@ -217,24 +217,54 @@ function GuidedContextDemo({
 }
 
 function RoundDisplayShell({ className, children }: { className: string; children: ReactNode }) {
+  const isBoundarySample = className.startsWith("border-boundary");
+  const guideLabel = isBoundarySample ? (className.endsWith(":parent") ? "parent boundary" : className.endsWith(":display") ? "display boundary" : "unconstrained border") : className.endsWith(":display") ? "round display edge" : className.includes("[circle") ? "inside shape guide" : "normal content area";
   return (
     <LabeledSample label={className}>
       <div
         className={className}
+        data-boundary-sample={isBoundarySample ? className : undefined}
+        data-round-display-sample={isBoundarySample ? undefined : className}
         style={{
           ...frame,
-          width: 184,
-          height: 184,
-          borderRadius: "50%",
-          border: "2px solid color-mix(in oklab, #14b8a6 70%, currentColor)",
+          width: 232,
+          minHeight: 204,
           display: "grid",
-          placeItems: "center",
-          overflow: "hidden",
-          padding: 22,
-          textAlign: "center",
+          gap: 10,
+          justifyItems: "center",
+          padding: 14,
         }}
       >
-        {children}
+        <div
+          style={{
+            position: "relative",
+            width: 156,
+            height: 156,
+            borderRadius: "50%",
+            border: "2px solid color-mix(in oklab, #14b8a6 70%, currentColor)",
+            display: "grid",
+            placeItems: "center",
+            overflow: "hidden",
+            padding: 18,
+            textAlign: "center",
+          }}
+        >
+          <div
+            style={{
+              position: "absolute",
+              inset: isBoundarySample && className.endsWith(":parent") ? 12 : 22,
+              border: isBoundarySample ? "2px dashed color-mix(in oklab, #f59e0b 80%, currentColor)" : "1px dashed color-mix(in oklab, #0f766e 80%, currentColor)",
+              borderRadius: className.includes("[circle") || className.endsWith(":display") ? "50%" : 6,
+            }}
+          />
+          <div style={{ display: "grid", gap: 5, justifyItems: "stretch", width: "100%", zIndex: 1 }}>
+            <span style={{ fontWeight: 700 }}>{children}</span>
+            <span style={{ height: 7, background: "color-mix(in oklab, currentColor 12%, transparent)" }} />
+            <span style={{ height: 7, width: "82%", justifySelf: "center", background: "color-mix(in oklab, currentColor 12%, transparent)" }} />
+            <span style={{ height: 7, width: "62%", justifySelf: "center", background: "color-mix(in oklab, currentColor 12%, transparent)" }} />
+          </div>
+        </div>
+        <span style={{ color: "#0f766e", fontSize: 12, fontWeight: 700 }}>{guideLabel}</span>
       </div>
     </LabeledSample>
   );
@@ -623,22 +653,107 @@ function PageSheetSample({ className, label, children }: { className: string; la
 }
 
 function ShapeWrapSample({ className, shapeStyle, children }: { className: string; shapeStyle: CSSProperties; children: ReactNode }) {
+  const hasMargin = className.includes("shape-margin");
+  const contourLabel = className.includes("[circle") ? "circle float contour" : className.includes("border-box") ? "border-box float contour" : "rectangular float contour";
   return (
     <LabeledSample label={className}>
-      <div style={{ ...frame, maxWidth: 340 }}>
-        <div className={className} style={{ float: "left", width: 88, height: 88, background: "#0f766e", marginRight: 12, ...shapeStyle }} />
-        <p style={{ margin: 0 }}>{children}</p>
+      <div data-shape-wrap-sample={className} style={{ ...frame, maxWidth: 372, minHeight: 160, lineHeight: 1.45 }}>
+        <div style={{ marginBottom: 8, color: "#0f766e", fontSize: 12, fontWeight: 700 }}>
+          float contour <span style={{ color: "#64748b", fontWeight: 400 }}>sets where wrap text bends</span>
+        </div>
+        <div
+          className={className}
+          style={{
+            float: "left",
+            width: 92,
+            height: 92,
+            background: "#0f766e",
+            border: "2px solid color-mix(in oklab, #0f766e 85%, currentColor)",
+            boxShadow: hasMargin ? "0 0 0 14px color-mix(in oklab, #14b8a6 22%, transparent)" : "none",
+            color: "#fff",
+            display: "grid",
+            fontSize: 11,
+            fontWeight: 700,
+            lineHeight: 1.15,
+            marginBlockEnd: 10,
+            marginInlineEnd: hasMargin ? 28 : 16,
+            padding: 8,
+            placeItems: "center",
+            textAlign: "center",
+            ...shapeStyle,
+          }}
+        >
+          {className.includes("[circle") ? "circle" : "float"}
+        </div>
+        <p style={{ margin: 0 }}>
+          <strong>{contourLabel}</strong>
+          <br />
+          {hasMargin ? <span style={{ color: "#0f766e", fontWeight: 700 }}>margin ring </span> : null}
+          {children}
+        </p>
+        <div style={{ clear: "both" }} />
       </div>
     </LabeledSample>
   );
 }
 
 function ExclusionSample({ className, children }: { className: string; children: ReactNode }) {
+  const isClear = className.endsWith(":clear");
   return (
     <LabeledSample label={className}>
-      <div style={{ ...frame, position: "relative", width: 300, minHeight: 136, padding: 12, overflow: "hidden" }}>
-        <div className={className} style={{ position: "absolute", insetBlockStart: 36, insetInlineStart: 112, width: 72, height: 56, background: "#14b8a6", opacity: 0.82, borderRadius: 4 }} />
-        <p style={{ margin: 0, maxWidth: 280, lineHeight: 1.45 }}>{children}</p>
+      <div data-exclusion-sample={className} style={{ ...frame, position: "relative", width: 340, minHeight: 172, padding: 14, overflow: "hidden" }}>
+        <div style={{ color: "#0f766e", fontSize: 12, fontWeight: 700, marginBottom: 8 }}>available inline space</div>
+        <div className={className} style={{ position: "absolute", insetBlockStart: isClear ? 72 : 58, insetInlineStart: 134, width: 78, height: 58, background: "#14b8a6", borderRadius: 4, color: "#fff", display: "grid", fontSize: 11, fontWeight: 700, lineHeight: 1.15, placeItems: "center", textAlign: "center" }}>
+          exclusion area
+        </div>
+        <div style={{ display: "grid", gap: 7, maxWidth: 308 }}>
+          <span style={{ height: 9, width: "42%", background: "color-mix(in oklab, currentColor 13%, transparent)" }} />
+          <span style={{ height: 9, width: className.endsWith(":auto") ? "86%" : isClear ? "62%" : "36%", background: "color-mix(in oklab, currentColor 13%, transparent)" }} />
+          <span style={{ height: 9, width: className.endsWith(":auto") ? "76%" : isClear ? "48%" : "92%", justifySelf: className.endsWith(":both") ? "end" : "start", background: "color-mix(in oklab, currentColor 13%, transparent)" }} />
+          <span style={{ height: 9, width: isClear ? "94%" : "58%", marginTop: isClear ? 60 : 14, background: "color-mix(in oklab, currentColor 13%, transparent)" }} />
+        </div>
+        <p style={{ margin: "10px 0 0", maxWidth: 300, lineHeight: 1.45 }}>{children}</p>
+      </div>
+    </LabeledSample>
+  );
+}
+
+function WrapThroughSample({ className, children }: { className: string; children: ReactNode }) {
+  const startsFreshContext = className.endsWith(":none");
+  return (
+    <LabeledSample label={className}>
+      <div data-wrap-through-sample={className} style={{ ...frame, position: "relative", width: 340, minHeight: 164, padding: 14 }}>
+        <div className="wrap-flow:both" style={{ position: "absolute", insetBlockStart: 50, insetInlineStart: 128, width: 82, height: 58, background: "#14b8a6", borderRadius: 4, color: "#fff", display: "grid", fontSize: 11, fontWeight: 700, lineHeight: 1.15, placeItems: "center", textAlign: "center" }}>
+          parent exclusion
+        </div>
+        <div className={className} style={{ position: "relative", zIndex: 1, display: "grid", gap: 8 }}>
+          <strong style={{ color: startsFreshContext ? "#b45309" : "#0f766e", fontSize: 12 }}>{startsFreshContext ? "fresh context" : "parent context"}</strong>
+          <span style={{ height: 9, width: startsFreshContext ? "88%" : "40%", background: "color-mix(in oklab, currentColor 13%, transparent)" }} />
+          <span style={{ height: 9, width: startsFreshContext ? "76%" : "34%", background: "color-mix(in oklab, currentColor 13%, transparent)" }} />
+          <span style={{ height: 9, width: startsFreshContext ? "82%" : "42%", marginTop: startsFreshContext ? 34 : 0, background: "color-mix(in oklab, currentColor 13%, transparent)" }} />
+          <p style={{ margin: "8px 0 0", lineHeight: 1.45 }}>{children}</p>
+        </div>
+      </div>
+    </LabeledSample>
+  );
+}
+
+function ShapeImageThresholdSample({ className, activePixels }: { className: string; activePixels: number }) {
+  return (
+    <LabeledSample label={className}>
+      <div className={className} data-alpha-threshold-sample={className} style={{ ...frame, display: "grid", gap: 10, width: 248 }}>
+        <div style={{ display: "flex", justifyContent: "space-between", color: "#64748b", fontSize: 11 }}>
+          <span>transparent pixels</span>
+          <span>solid pixels</span>
+        </div>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(5, 1fr)", gap: 6 }}>
+          <span style={{ height: 38, background: "rgb(20 184 166 / 0.12)", border: activePixels >= 5 ? "2px solid #0f766e" : "1px solid color-mix(in oklab, currentColor 12%, transparent)" }} />
+          <span style={{ height: 38, background: "rgb(20 184 166 / 0.28)", border: activePixels >= 4 ? "2px solid #0f766e" : "1px solid color-mix(in oklab, currentColor 12%, transparent)" }} />
+          <span style={{ height: 38, background: "rgb(20 184 166 / 0.5)", border: activePixels >= 3 ? "2px solid #0f766e" : "1px solid color-mix(in oklab, currentColor 12%, transparent)" }} />
+          <span style={{ height: 38, background: "rgb(20 184 166 / 0.74)", border: activePixels >= 2 ? "2px solid #0f766e" : "1px solid color-mix(in oklab, currentColor 12%, transparent)" }} />
+          <span style={{ height: 38, background: "rgb(20 184 166 / 1)", border: activePixels >= 1 ? "2px solid #0f766e" : "1px solid color-mix(in oklab, currentColor 12%, transparent)" }} />
+        </div>
+        <span style={{ color: "#0f766e", fontSize: 12, fontWeight: 700 }}>outlined pixels join the image shape</span>
       </div>
     </LabeledSample>
   );
@@ -1113,22 +1228,8 @@ export function WrapThroughDemo() {
       support={<BrowserGatedCssNote property="wrap-through" value="none" effect="a guaranteed descendant wrapping-context difference" />}
     >
       <div className={demoSampleGridClassName}>
-        <LabeledSample label="wrap-through:wrap">
-          <div style={{ ...frame, position: "relative", width: 300, minHeight: 124, padding: 12 }}>
-            <div className="wrap-flow:both" style={{ position: "absolute", insetBlockStart: 30, insetInlineStart: 114, width: 72, height: 52, background: "#14b8a6", opacity: 0.82, borderRadius: 4 }} />
-            <p className="wrap-through:wrap" style={{ margin: 0, lineHeight: 1.45 }}>
-              Descendant text keeps the parent wrapping context.
-            </p>
-          </div>
-        </LabeledSample>
-        <LabeledSample label="wrap-through:none">
-          <div style={{ ...frame, position: "relative", width: 300, minHeight: 124, padding: 12 }}>
-            <div className="wrap-flow:both" style={{ position: "absolute", insetBlockStart: 30, insetInlineStart: 114, width: 72, height: 52, background: "#14b8a6", opacity: 0.82, borderRadius: 4 }} />
-            <p className="wrap-through:none" style={{ margin: 0, lineHeight: 1.45 }}>
-              Descendant text ignores outside exclusions.
-            </p>
-          </div>
-        </LabeledSample>
+        <WrapThroughSample className="wrap-through:wrap">Descendant text keeps the parent exclusion active.</WrapThroughSample>
+        <WrapThroughSample className="wrap-through:none">Descendant text starts a fresh context and ignores outside exclusions.</WrapThroughSample>
       </div>
     </GuidedContextDemo>
   );
@@ -1145,26 +1246,10 @@ export function ShapeImageThresholdDemo() {
       support={<BrowserGatedNote>Image-shape context reference: these rows keep the real TeaCSS classes inspectable, but a visible wrap-contour change requires pairing shape-image-threshold with an image-based shape-outside value.</BrowserGatedNote>}
     >
       <div className={demoSampleGridClassName}>
-        <LabeledSample label="shape-image-threshold:0">
-          <div className="shape-image-threshold:0" style={{ ...frame, display: "inline-block", width: 136 }}>
-            alpha cutoff 0
-          </div>
-        </LabeledSample>
-        <LabeledSample label="shape-image-threshold:0.5">
-          <div className="shape-image-threshold:0.5" style={{ ...frame, display: "inline-block", width: 136 }}>
-            alpha cutoff 0.5
-          </div>
-        </LabeledSample>
-        <LabeledSample label="shape-image-threshold:1">
-          <div className="shape-image-threshold:1" style={{ ...frame, display: "inline-block", width: 136 }}>
-            alpha cutoff 1
-          </div>
-        </LabeledSample>
-        <LabeledSample label="shape-image-threshold:50%">
-          <div className="shape-image-threshold:50%" style={{ ...frame, display: "inline-block", width: 136 }}>
-            alpha cutoff 50%
-          </div>
-        </LabeledSample>
+        <ShapeImageThresholdSample className="shape-image-threshold:0" activePixels={5} />
+        <ShapeImageThresholdSample className="shape-image-threshold:0.5" activePixels={3} />
+        <ShapeImageThresholdSample className="shape-image-threshold:1" activePixels={1} />
+        <ShapeImageThresholdSample className="shape-image-threshold:50%" activePixels={3} />
       </div>
     </GuidedContextDemo>
   );
