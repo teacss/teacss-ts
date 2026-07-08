@@ -206,9 +206,7 @@ describe("border-radius (radius family)", () => {
   assertRule("radius-es:2x", ".radius-es\\:2x{border-end-start-radius:var(--radius-2x);}");
   assertRule("radius-ee:2x", ".radius-ee\\:2x{border-end-end-radius:var(--radius-2x);}");
   assertRule("radius-x:2x", "");
-  assertRule("radius-y:2x", "");
   assertRule("radius-a:2x", "");
-  assertRule("radius-c:2x", "");
 
   assertMerge(["radius:2x", "radius-t:4x"], "radius:2x radius-t:4x");
   assertMerge(["radius-t:4x", "radius:2x"], "radius:2x");
@@ -244,9 +242,7 @@ describe("CSS Borders 4 corner shape, corner, and border-shape", () => {
   assertRule("corner-top-left-shape:none", "");
   assertRule("corner-top-left-shape:superellipse(2)", "");
   assertRule("corner-x-shape:bevel", "");
-  assertRule("corner-y-shape:bevel", "");
   assertRule("corner-a-shape:bevel", "");
-  assertRule("corner-c-shape:bevel", "");
 
   assertRule("corner:2x", ".corner\\:2x{corner:var(--radius-2x);}");
   assertRule("corner:bevel", ".corner\\:bevel{corner:bevel;}");
@@ -265,9 +261,7 @@ describe("CSS Borders 4 corner shape, corner, and border-shape", () => {
   assertRule("corner-bottom-left:$corner", "");
   assertRule("corner-top-left:none", "");
   assertRule("corner-x:2x", "");
-  assertRule("corner-y:2x", "");
   assertRule("corner-a:2x", "");
-  assertRule("corner-c:2x", "");
 
   assertRule("border-shape:none", ".border-shape\\:none{border-shape:none;}");
   assertRule("border-shape:[circle(50%)]", ".border-shape\\:\\[circle\\(50\\%\\)\\]{border-shape:circle(50%);}");

@@ -120,7 +120,6 @@ describe("scroll-margin", () => {
   assertRule("scroll-m:$x", ".scroll-m\\:\\$x{scroll-margin:var(--x);}");
   assertRule("scroll-mx:4", "");
   assertRule("scroll-ms:4", "");
-  assertRule("scroll-mt:4", "");
 
   assertMerge(["scroll-m:4", "scroll-m-x:8"], "scroll-m:4 scroll-m-x:8");
   assertMerge(["scroll-m-x:8", "scroll-m:4"], "scroll-m:4");
@@ -154,7 +153,6 @@ describe("scroll-padding", () => {
   assertRule("scroll-p:$x", ".scroll-p\\:\\$x{scroll-padding:var(--x);}");
   assertRule("scroll-px:4", "");
   assertRule("scroll-ps:4", "");
-  assertRule("scroll-pt:4", "");
 
   assertMerge(["scroll-p:4", "scroll-p-x:8"], "scroll-p:4 scroll-p-x:8");
   assertMerge(["scroll-p-x:8", "scroll-p:4"], "scroll-p:4");

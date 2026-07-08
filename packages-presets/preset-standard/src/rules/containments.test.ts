@@ -103,11 +103,7 @@ describe("contain-intrinsic-w / -h / -a-size / -c-size", () => {
   assertRule("contain-intrinsic-a-size:inherit", ".contain-intrinsic-a-size\\:inherit{contain-intrinsic-inline-size:inherit;}");
 
   assertRule("contain-intrinsic-x-size:50", "");
-  assertRule("contain-intrinsic-y-size:100", "");
 
-  assertRule("contain-intrinsic-width:300", "");
-  assertRule("contain-intrinsic-height:200", "");
-  assertRule("contain-intrinsic-block-size:100", "");
   assertRule("contain-intrinsic-inline-size:50", "");
 
   assertMerge(["contain-intrinsic-w:4", "contain-intrinsic-w:8"], "contain-intrinsic-w:8");

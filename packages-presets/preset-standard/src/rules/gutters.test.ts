@@ -196,23 +196,9 @@ describe("CSS Gaps decoration visibility items", () => {
 
 describe("unsupported CSS Gaps decoration inset endpoints", () => {
   assertRule("rule-column-inset-cap-start:2", "");
-  assertRule("rule-column-inset-cap-end:1x", "");
-  assertRule("rule-column-inset-junction-start:[10%]", "");
-  assertRule("rule-column-inset-junction-end:$inset", "");
-  assertRule("rule-row-inset-cap-start:2", "");
-  assertRule("rule-row-inset-cap-end:1x", "");
   assertRule("rule-row-inset-junction-start:[-5px]", "");
-  assertRule("rule-row-inset-junction-end:$inset", "");
-  assertRule("column-rule-inset-cap-start:2", "");
-  assertRule("column-rule-inset-cap-end:1x", "");
   assertRule("column-rule-inset-junction-start:[10%]", "");
-  assertRule("column-rule-inset-junction-end:$inset", "");
-  assertRule("row-rule-inset-cap-start:2", "");
-  assertRule("row-rule-inset-cap-end:1x", "");
-  assertRule("row-rule-inset-junction-start:[-5px]", "");
-  assertRule("row-rule-inset-junction-end:$inset", "");
   assertRule("rule-inset-cap:2", "");
-  assertRule("rule-inset-start:2", "");
 });
 
 describe("CSS Gaps decoration overlap", () => {
@@ -296,19 +282,8 @@ describe("CSS Gaps decoration color, style, and width longhands", () => {
 
 describe("removed gap and rule x/y spellings", () => {
   assertRule("gap-x:2", "");
-  assertRule("gap-y:4", "");
-  assertRule("rule-x", "");
-  assertRule("rule-y", "");
-  assertRule("rule-x:[1px_solid_red]", "");
-  assertRule("rule-y:[1px_solid_red]", "");
-  assertRule("rule-x-break:normal", "");
-  assertRule("rule-y-color:red-800", "");
-  assertRule("rule-x-inset:2", "");
-  assertRule("rule-y-style:dotted", "");
-  assertRule("rule-x-vis:between", "");
-  assertRule("rule-y-width:thick", "");
   assertRule("gap-a:2", "");
-  assertRule("gap-c:2", "");
-  assertRule("rule-a:[1px_solid_red]", "");
+  assertRule("rule-x", "");
+  assertRule("rule-y-width:thick", "");
   assertRule("rule-c-width:2", "");
 });

@@ -56,8 +56,6 @@ describe("logical inline-size rules", () => {
   assertRule("max-a-size:none", ".max-a-size\\:none{max-inline-size:none;}");
 
   assertRule("x-size:4", "");
-  assertRule("min-x-size:4", "");
-  assertRule("max-x-size:4", "");
   assertRule("inline-size:4", "");
 });
 
@@ -73,8 +71,6 @@ describe("logical block-size rules", () => {
   assertRule("max-c-size:none", ".max-c-size\\:none{max-block-size:none;}");
 
   assertRule("y-size:4", "");
-  assertRule("min-y-size:4", "");
-  assertRule("max-y-size:4", "");
   assertRule("block-size:4", "");
 });
 

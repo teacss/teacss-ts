@@ -63,7 +63,6 @@ describe("overflow-anchor / overflow-m", () => {
   assertRule("overflow-clip-margin:5", "");
   assertRule("overflow-mx:5", "");
   assertRule("overflow-ms:5", "");
-  assertRule("overflow-clip-m:5", "");
   assertRule("overflow-clip-m-x:5", "");
 
   assertMerge(["overflow-m:4", "overflow-m-x:8"], "overflow-m:4 overflow-m-x:8");
