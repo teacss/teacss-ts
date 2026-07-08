@@ -6,9 +6,9 @@
 
 范围:这份文档记录 TeaCSS gradients 体系重构的讨论稿。它不是 spec,不要求立即改代码、测试、Storybook、skills 或 generated vocabulary。等方向最终定稿后,再从这里拆分成 `docs/specs/` 中可验证、可实现的行为合同。
 
-## 目标
+## 1. 目标
 
-Gradients 当前已经覆盖 background、border 和 mask 等多个使用场景,但规则、CSS 变量、Storybook 页面和 token reference 分散在不同 family 里。重构讨论的目标是先统一 mental model,再决定是否调整 public token。
+Gradients 当前覆盖 background、border 和 mask 等多个使用场景,但规则、CSS 变量、Storybook 页面和 token reference 分散在不同 family 里。重构讨论的目标是先统一 mental model,再决定是否调整 public token。
 
 讨论时优先级保持 TeaCSS 的核心原则:
 
@@ -16,8 +16,9 @@ Gradients 当前已经覆盖 background、border 和 mask 等多个使用场景,
 - 只保留一种 canonical 写法;不为了兼容保留多套 alias。
 - CSS value side 默认保持 CSS 原生 grammar;TeaCSS 只在 family 自己定义的 property-side 段使用自己的命名规则。
 - Storybook 的页面、侧边栏、Token reference 分组标题和 core examples 必须能直接解释 emitted CSS。
+- 目前只讨论方向,不讨论兼容策略;定稿实现后需要删掉多余测试案例或文件。
 
-## 当前实现面
+## 2. 当前实现面
 
 当前 gradients 规则主要在:
 
@@ -77,7 +78,7 @@ border-via-position:<length-percentage>
 border-to-position:<length-percentage>
 ```
 
-Mask gradients are related but not identical. They have their own alpha-oriented stop behavior, layer composition, and physical edge mask family:
+Mask gradients 相关但不完全相同。它们有 alpha-oriented stop behavior、layer composition,以及 physical edge mask family:
 
 ```txt
 mask-linear
@@ -106,19 +107,28 @@ mask-l-from:
 mask-l-to:
 ```
 
-## 已有约束
+## 3. 已有约束
 
 来自 axis alias 讨论稿的约束需要延续到 gradient 重构:
 
-- `bg-linear-to:right`、`border-linear-to:bottom-right`、`bg-radial-at:top-left`、`mask-radial-at:top` 这类 `to:` / `at:` 值保持 CSS value side,不改成 `:r`、`:br`、`:t` 等方向码。
+- `to:` / `at:` 值保持 CSS value side,不改成 TeaCSS 方向码。例如 `g-to:right`、`g-at:top-right`、`g-at:50%_75%` 都使用 CSS 原生方向词。
 - `mask-x/y/t/r/b/l-from/to` 只保留 physical edge / axis,不加 logical edge / axis。
 - 如果新增或重命名 property-side axis family,才使用 TeaCSS 方向码;不要机械替换 CSS value 或 CSS property term。
 
-## 当前讨论方向:声明式 Gradient Grammar
+## 4. 当前提案快照
 
-Gradient 重构倾向改为 TeaCSS 声明式语法:先用真实 property family 定义 gradient image type,再用 `g-*` 组件 token 定义 geometry、position、shape、size、interpolation 和 stops。
+### 4.1 Mental Model
 
-Type token:
+Gradient 重构倾向改为 TeaCSS 声明式语法:
+
+1. 用真实 property family 定义 gradient image type。
+2. 用共享 `g-*` component token 定义 geometry、position、shape、size、interpolation 和 stops。
+3. 默认 `g-*` 是全局 component,同时服务所有 active gradient surfaces。
+4. 用户可以通过 surface-scoped token 覆盖某个 surface 的 component。
+
+### 4.2 Surface Type Tokens
+
+Background type token:
 
 ```txt
 bg-image:linear
@@ -127,7 +137,13 @@ bg-image:conic
 bg-image:repeating-linear
 bg-image:repeating-radial
 bg-image:repeating-conic
+```
 
+`bg-image:*` 输出 `background-image:*-gradient(...)` 或 `repeating-*-gradient(...)`。
+
+Border type token:
+
+```txt
 border-image:linear
 border-image:radial
 border-image:conic
@@ -136,9 +152,22 @@ border-image:repeating-radial
 border-image:repeating-conic
 ```
 
-`bg-image:*` 输出 `background-image:*-gradient(...)` 或 `repeating-*-gradient(...)`。`border-image:*` 输出 `border-image-source:*-gradient(...)` 或 `repeating-*-gradient(...)`,并继续讨论是否保留当前 `border-image-slice:1` 的默认行为。
+`border-image:*` 输出 `border-image-source:*-gradient(...)` 或 `repeating-*-gradient(...)`。是否继续默认输出 `border-image-slice:1` 仍待确认。
 
-Geometry / position / interpolation token:
+Mask type token 仍待确认。如果 mask gradients 也进入同一声明式模型,候选形式是:
+
+```txt
+mask-image:linear
+mask-image:radial
+mask-image:conic
+mask-image:repeating-linear
+mask-image:repeating-radial
+mask-image:repeating-conic
+```
+
+### 4.3 Shared `g-*` Components
+
+Direction / position:
 
 ```txt
 g-angle:* = gradient angle / conic start angle
@@ -147,28 +176,39 @@ g-at:center = radial / conic center position
 g-at:right = radial / conic center position
 g-at:top-right = radial / conic center position
 g-at:50%_75% = radial / conic center position
-g-shape:circle = radial circle shape
-g-shape:ellipse = radial ellipse shape
-g-size:closest-side = radial closest-side size
-g-size:closest-corner = radial closest-corner size
-g-size:farthest-side = radial farthest-side size
-g-size:farthest-corner = radial farthest-corner size
-g-space:oklab = oklab interpolation space
-g-space:oklch = oklch interpolation space
-g-space:srgb = srgb interpolation space
-g-space:hsl = hsl interpolation space
-g-space:lch = lch interpolation space
-g-hue:shorter = shorter hue interpolation
-g-hue:longer = longer hue interpolation
-g-hue:increasing = increasing hue interpolation
-g-hue:decreasing = decreasing hue interpolation
 ```
 
 `g-at:*` 支持 CSS position value side 的完整值,例如 `center`、`right`、`top-right`、`50%_75%`。这些值保持 CSS 原生方向词,不替换成 TeaCSS 方向码。带空格的位置值继续使用 TeaCSS value escaping,例如 `50%_75%` 表示 `50% 75%`。
 
 `g-angle:*` 和 `g-to:*` 都可以定义 linear gradient direction;如果它们在同一个 scope 中同时出现,最后出现的 token 赢。`g-angle:*` 在 conic gradient 中继续表示 start angle,而 `g-to:*` 只服务 linear gradient direction。
 
-Stop token:
+Radial shape / size:
+
+```txt
+g-shape:circle = radial circle shape
+g-shape:ellipse = radial ellipse shape
+g-size:closest-side = radial closest-side size
+g-size:closest-corner = radial closest-corner size
+g-size:farthest-side = radial farthest-side size
+g-size:farthest-corner = radial farthest-corner size
+```
+
+Interpolation:
+
+```txt
+g-space:oklab = oklab interpolation space
+g-space:oklch = oklch interpolation space
+g-space:srgb = srgb interpolation space
+g-space:hsl = hsl interpolation space
+g-space:lch = lch interpolation space
+
+g-hue:shorter = shorter hue interpolation
+g-hue:longer = longer hue interpolation
+g-hue:increasing = increasing hue interpolation
+g-hue:decreasing = decreasing hue interpolation
+```
+
+Stops:
 
 ```txt
 g0-color:* = gradient stop color at index 0
@@ -186,9 +226,17 @@ g-stops:* = compact gradient stop list
 
 Stop 数量不固定。用户可以定义任意数量的 indexed stops,gradient assembly 按 numeric index 排序。默认 stop position 根据排序后的 stop 列表生成:第一个 stop 默认 `0%`,最后一个 stop 默认 `100%`,中间 stop 在两者之间平均分布。用户提供的 `gN-at:*` 会覆盖该 index stop 的默认位置。
 
-`g-stops:*` 提供简单 stop-list 写法。值侧用逗号分隔 stop items,每个 item 内继续使用 TeaCSS value escaping 表达 CSS 空格。例如 `g-stops:red-500_0deg_90deg,yellow-400_90deg_180deg,green-500_180deg_360deg` 表示三个 gradient stops,每个 stop 都包含颜色和两个位置。
+`g-stops:*` 提供简单 stop-list 写法。值侧用逗号分隔 stop items,每个 item 内继续使用 TeaCSS value escaping 表达 CSS 空格。例如:
 
-Scope / priority token:
+```txt
+g-stops:red-500_0deg_90deg,yellow-400_90deg_180deg,green-500_180deg_360deg
+```
+
+这表示三个 gradient stops,每个 stop 都包含颜色和两个位置。
+
+### 4.4 Scope And Priority
+
+Scope token:
 
 ```txt
 g-* = global gradient component, shared by every active gradient surface
@@ -201,146 +249,194 @@ Global `g-*` tokens serve all gradients at the same time. When multiple gradient
 
 Surface-scoped tokens have higher priority than global `g-*` only for their own surface. For example, `g0-color/border:*` overrides `g0-color:*` when assembling the border gradient, while the background and mask gradients continue using `g0-color:*` unless they define their own scoped override.
 
-示例目标写法:
+Within the same target component and same scope, last token wins. This is already explicitly chosen for `g-angle:*` vs `g-to:*` when both define linear gradient direction.
+
+## 5. Example Targets
+
+Basic linear background:
 
 ```txt
 bg-image:linear g-to:right g0-color:teal-500 g1-color:pink-500
+```
+
+Linear background with interpolation:
+
+```txt
 bg-image:linear g-angle:45 g-space:oklch g-hue:shorter g0-color:cyan-500 g1-color:pink-500
+```
+
+Radial background:
+
+```txt
 bg-image:radial g-shape:circle g-size:closest-side g-at:center g0-color:white g1-color:transparent
 bg-image:radial g-shape:circle g-at:top-right g0-color:white g1-color:transparent
-bg-image:conic g-angle:90 g-at:50%_75% g-space:hsl g-hue:longer g0-color:cyan-500 g1-color:pink-500
+```
 
+Conic background:
+
+```txt
+bg-image:conic g-angle:90 g-at:50%_75% g-space:hsl g-hue:longer g0-color:cyan-500 g1-color:pink-500
+```
+
+Border gradient:
+
+```txt
 border-image:linear g-to:right g0-color:teal-500 g1-color:pink-500
-bg-image:linear border-image:linear g-to:right g0-color:teal-500 g1-color:pink-500 g0-color/border:amber-400 g1-color/border:ruby-500
 border-image:repeating-conic g-angle:45 g-at:center g-space:oklch g0-color:cyan-500 g1-color:pink-500
+```
+
+Shared global gradient components with border overrides:
+
+```txt
+bg-image:linear border-image:linear g-to:right g0-color:teal-500 g1-color:pink-500 g0-color/border:amber-400 g1-color/border:ruby-500
+```
+
+Indexed stops:
+
+```txt
 bg-image:linear g0-color:teal-500 g0-at:10% g1-color:cyan-500 g1-at:50% g2-color:pink-500 g2-at:90%
 bg-image:linear g0-color:teal-500 g1-color:cyan-500 g2-color:sky-500 g3-color:violet-500 g4-color:pink-500
+```
+
+Compact stops:
+
+```txt
 bg-image:conic g-stops:red-500_0deg_90deg,yellow-400_90deg_180deg,green-500_180deg_360deg
 ```
 
-Open detail:scope suffix 的最终 parse 位置需要在 spec 中固定。当前讨论用 `g0-color/border:*`、`g-to/background:*`、`g-space/mask:*` 表达 surface override,但实现 spec 需要确认 slash scope 是否适用于全部 `g-*` component token。
+## 6. Implementation Notes For Later Specs
 
-Open detail:`g-stops:*` 与 indexed `gN-color:*` / `gN-at:*` 在同一 scope 中混用时,后续 spec 需要确认是最后出现的 stop model 赢,还是禁止混用。
+这些不是当前要实现的任务,只是后续切 specs 时需要覆盖的面:
 
-## 需要讨论的问题
-
-### 1. Family 边界
-
-需要确认 gradients 重构覆盖哪些 surface:
-
-- 只覆盖 background / border gradients。
-- 覆盖 background / border / mask gradients。
-- 是否需要把 raw image functions 如 `bg-image:[linear-gradient(...)]`、`mask-image:[radial-gradient(...)]` 纳入讨论。
-
-### 2. Canonical Token Model
-
-当前讨论倾向是不继续使用 type-in-prefix:
-
-```txt
-bg-linear
-border-linear
-mask-linear
-```
-
-而是使用 property family + shared `g-*` 子模型:
-
-```txt
-bg-image:<gradient-type>
-border-image:<gradient-type>
-g-angle:
-g-to:
-g-at:
-g-shape:
-g-size:
-g-space:
-g-hue:
-gN-color:
-gN-at:
-g-stops:
-g-*/background:
-g-*/border:
-g-*/mask:
-```
-
-默认 `g-*` 是全局子模型。`g-*/background`、`g-*/border`、`g-*/mask` 是 surface-scoped override,只覆盖对应 surface 的 gradient assembly。仍待确认:mask gradients 的 type token 是否也切到声明式 property family,以及 alpha / layer composition 是否需要额外 mask-only token。
-
-### 3. Geometry 与 Stop 是否拆分更清楚
-
-当前 `bg-linear:45`、`bg-linear:oklch` 和 `bg-linear:45/oklch` 把 angle / interpolation 放在同一 family value 中。新方向倾向拆成独立声明:
-
-- `g-angle:*` 定义 angle / conic start angle。
-- `g-to:*` 定义 linear direction。
-- `g-at:*` 定义 radial / conic center position。
-- `g-shape:*` 定义 radial shape,当前讨论值为 `circle`、`ellipse`。
-- `g-size:*` 定义 radial size,当前讨论值为 `closest-side`、`closest-corner`、`farthest-side`、`farthest-corner`。
-- `g-space:*` 定义 interpolation color space,当前讨论值为 `oklab`、`oklch`、`srgb`、`hsl`、`lch`。
-- `g-hue:*` 定义 hue interpolation method,当前讨论值为 `shorter`、`longer`、`increasing`、`decreasing`。
-- `g-angle:*` 与 `g-to:*` 在同一 scope 内同时出现时最后一个赢。
-- `gN-color:*` 定义任意 numeric index 的 stop color;assembly 按 index 数字排序。
-- `gN-at:*` 定义对应 stop position;未显式定义时按 sorted stop list 自动分配 `0%`、`100%` 和中间平均位置。
-- `g-stops:*` 定义 compact stop list,用于一次写出多个 color stops。
-
-仍需讨论:
-
-- 旧 interpolation modifier `/oklch`、`/longer` 等是否删除,统一改为 `g-space:*` + `g-hue:*`。
-- 是否彻底删除 `from/via/to` stop model,统一改为 indexed stop model。
-- 是否禁止没有对应 `gN-color:*` 的孤立 `gN-at:*`,还是让它被忽略。
-
-### 4. CSS 变量模型
-
-当前 background 和 border gradients 各维护一套 `--T-*-gradient-*` 变量。需要讨论:
-
-- 是否改为 global gradient component + surface override 的变量或 resolver 模型。
-- 未设置 scoped token 的 surface 应回落到 global `g-*`;已设置 scoped token 的 surface 只覆盖对应 component。
-- 是否抽出 shared gradient assembly helper,减少规则重复但不改变 public output。
-- 是否需要让 background、border、mask 的 stop assembly 行为更一致。
-
-### 5. Border Gradient 特殊性
-
-Border gradients 当前基于 `border-image-source` + `border-image-slice:1`。需要讨论:
-
-- 这个行为是否仍然是 border gradient 的 canonical output。
-- Storybook 是否需要更明确说明 `border-image` 与 `border-radius` 的关系。
-- 是否要保留 border gradient 与普通 border color / border image source 的 merge 边界。
-
-### 6. Mask Gradient 特殊性
-
-Mask gradients 的 color stop 语义偏 alpha / visibility,并且 edge mask 只使用 physical directions。需要讨论:
-
-- mask gradient 是否和 background / border 共享 stop grammar。
-- mask edge gradient 是否作为独立 family 保持在 mask 章节,不并入通用 gradient model。
-- mask 的 multi-layer composition 是否需要单独 spec。
-
-### 7. Storybook 与 Token Reference
-
-如果重构 public token 或输出,实现后需要确保:
-
-- Token reference 分组标题对应 emitted CSS property 名。
-- 侧边栏、story 名称和文件名使用对应属性或明确 family 名。
-- Core examples 展示 canonical token,不展示已删除 alias。
-- Background、border、mask gradient 页面之间的解释一致,但不掩盖各自 CSS 行为差异。
-
-### 8. Tests 与 Cleanup
-
-后续 spec 需要明确:
-
-- 正向 exact CSS 输出测试。
-- removed spelling 的负向测试。
-- merge conflict / overlap 测试。
-- generated vocabulary 检查。
-- Storybook demo class 检查。
+- Public vocabulary 需要明确新增 token、删除 token、保留 token。
+- CSS generation 需要决定 global component + surface override 是通过 CSS variables 实现,还是通过 resolver assembly 生成最终 property。
+- Storybook 的页面、侧边栏、文件名和 Token reference 分组标题要对应 emitted CSS property 或明确 family 名。
+- Core examples 只展示 canonical token,不展示已删除 alias。
+- Background、border、mask gradient 页面之间的解释要一致,但不能掩盖各自 CSS 行为差异。
+- Tests 需要覆盖 exact CSS output、removed spelling negative cases、merge conflict / overlap、generated vocabulary、Storybook demo class checks。
 - 实现完成后删除多余测试案例或文件,尤其是旧 alias、重复矩阵和不再服务目标行为的迁移脚手架。
+- 完成 public behavior 更新后,再根据最新规则优化 `conflicts.ts` / merge plugin;预计可以简化。
 
-## 后续切 Spec 建议
+## 7. Open Questions
+
+### 7.1 Surface Coverage
+
+1. Mask gradients 是否完全切到 `mask-image:linear/radial/conic/repeating-*`?
+   - 如果是,`g-*/mask` 就是完整 surface override。
+   - 如果不是,`g-*/mask` 只作为 future reservation 或 mask-only bridge。
+
+2. `mask-x/y/t/r/b/l-from/to` edge mask 是否完全保持旧 family,不参与通用 `g-*` model?
+
+3. Raw arbitrary image functions 是否只交给 property arbitrary value?
+   - 例如 `bg-image:[linear-gradient(...)]`、`mask-image:[radial-gradient(...)]` 是否继续作为普通 arbitrary property value,不进入 gradient component assembly?
+
+### 7.2 Scope Syntax And Priority
+
+4. Scope suffix 是否最终固定为 `g-component/surface:*`?
+   - 示例:`g0-color/border:*`、`g-to/background:*`、`g-space/mask:*`。
+   - 需要确认是否所有 `g-*` component 都支持 `/background`、`/border`、`/mask`。
+
+5. Scope 名称是否只使用完整词 `background` / `border` / `mask`,不提供 `bg` 等缩写?
+
+6. Scoped override 是否按 component fallback?
+   - 例:`g0-color:* g1-color:* g0-color/border:*` 是否表示 border 只覆盖 stop 0,color stop 1 仍回落到 global?
+
+7. 同一 scope 同一 component 多次出现时是否统一 last token wins?
+   - 目前 `g-angle:*` 和 `g-to:*` 已按最后出现的 token 赢。
+   - 建议 spec 统一到所有 `g-*` components。
+
+### 7.3 Stop Model
+
+8. `g-stops:*` 与 indexed `gN-color:*` / `gN-at:*` 在同一 scope 中混用时怎么处理?
+   - 方案 A:最后出现的 stop model 赢。
+   - 方案 B:禁止混用,避免 mental model 复杂。
+
+9. `g-stops/surface:*` 是否需要支持?
+   - 例如 `g-stops/border:red-500_0%,blue-500_100%`。
+
+10. Partial explicit stop positions 如何影响其他默认位置?
+    - 当前记录是:未设置位置的 stop 按 sorted stop list 平均分布。
+    - 需要确认如果中间某些 stop 显式设置位置,其他未设置 stop 是否仍按全列表平均位置,还是按显式 anchor 分段平均。
+
+11. 是否允许孤立 `gN-at:*`?
+    - 方案 A:没有对应 `gN-color:*` 时忽略。
+    - 方案 B:不匹配,不生成。
+    - 方案 C:允许,但只有搭配 global/scoped color fallback 才生效。
+
+12. `g-stops:*` item 是否允许一个颜色后跟一个或两个位置?
+    - 例如 `red-500_20%` 和 `red-500_0deg_90deg` 都允许吗?
+
+13. `g-stops:*` 如何处理复杂颜色或函数值中的逗号?
+    - 建议复杂颜色继续使用 bracket arbitrary value,避免逗号解析冲突。
+
+### 7.4 Value Grammar
+
+14. `g-angle:*` 的 number 是否默认 `deg`?
+    - 例:`g-angle:45` 是否等于 `45deg`。
+    - 是否同时允许 `45deg`、`0.25turn`、`1rad`、`100grad`?
+
+15. `g-to:*` 是否支持全部 CSS linear-gradient side-or-corner values?
+    - 例:`right`、`bottom`、`bottom-right`。
+    - 不提供 `r`、`br` 这类 TeaCSS direction code。
+
+16. `g-at:*` 的 unbracketed forms 到什么程度?
+    - 已确认方向:`center`、`right`、`top-right`、`50%_75%`。
+    - 需要确认 `left_2rem_top_25%` 这类复杂 CSS position 是否也允许 unbracketed,还是必须 bracket。
+
+17. `g-space:*` 是否只收首批五个值?
+    - 当前候选:`oklab`、`oklch`、`srgb`、`hsl`、`lch`。
+    - CSS 还存在 `srgb-linear`、`lab`、`display-p3`、`xyz` 等,需要确认是否排除。
+
+18. `g-hue:*` 与 non-polar color space 同时出现时如何处理?
+    - 例如 `g-space:srgb g-hue:longer`。
+    - 方案 A:不匹配 / 不生成。
+    - 方案 B:仍输出,交给浏览器。
+    - 方案 C:只在 `hsl`、`lch`、`oklch` 中生效。
+
+19. `g-shape:*` / `g-size:*` 出现在 non-radial gradient 中如何处理?
+    - 例如 linear gradient 中写了 `g-shape:circle`。
+    - 需要决定忽略、保留变量但不使用、或让后出现的 type assembly 选择可用 component。
+
+### 7.5 Existing Token Removal
+
+20. 是否完全删除旧 `bg-linear` / `border-linear` / `mask-linear` type-in-prefix family?
+
+21. 是否完全删除旧 `from/via/to` stop model?
+    - 例如 `bg-from:*`、`bg-via:*`、`bg-to:*`、`border-from:*`。
+
+22. 旧 interpolation modifier 是否完全删除?
+    - 例如 `bg-linear:oklch`、`bg-linear:45/oklch`、`bg-conic:hsl-longer`。
+    - 新方向倾向统一为 `g-space:*` + `g-hue:*`。
+
+### 7.6 Border And Merge Behavior
+
+23. `border-image:*` 是否继续自动输出 `border-image-slice:1`?
+
+24. Border gradient 与普通 `border-image-source:*`、`border-color:*`、`border:*` 的 conflict group 如何划分?
+
+25. `border-image` 与 `border-radius` 的 caveat 是否只在 Storybook 中说明,还是需要额外 token / helper?
+
+### 7.7 Activation And Multi-Layer
+
+26. 单独写 `g-*` 而没有 active surface type token 时是否输出任何 CSS?
+    - 建议:不输出 gradient image,避免 orphan variables 成为 public behavior。
+
+27. 同一 surface 是否支持多个 gradient layers?
+    - 当前讨论更像 single gradient assembly。
+    - 如果未来支持多层,需要新的 layer index 或 list grammar,不建议混入第一版。
+
+28. `bg-image:*` 与普通 non-gradient image value 混用时如何 merge?
+
+## 8. 后续切 Spec 建议
 
 定稿后可以拆成以下 specs:
 
 1. Gradient vocabulary model
    - 明确保留 / 删除 / 新增的 public tokens。
-   - 明确 angle、position、shape、size、interpolation、stop color、stop position 的 token grammar。
+   - 明确 angle、position、shape、size、interpolation、stop color、stop position 和 compact stops 的 token grammar。
 
 2. Background gradients
-   - 覆盖 `background-image` 输出、CSS variables、merge、Storybook 和 token reference。
+   - 覆盖 `background-image` 输出、CSS variables 或 resolver assembly、merge、Storybook 和 token reference。
 
 3. Border gradients
    - 覆盖 `border-image-source`、`border-image-slice`、border conflict、radius caveat、Storybook 和 token reference。
