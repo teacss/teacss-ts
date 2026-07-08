@@ -300,7 +300,6 @@ function overlapProbe(prefix: string): string {
     "voice-volume": "voice-volume:medium",
     "min-intrinsic-sizing": "min-intrinsic-sizing:legacy",
     "interpolate-size": "interpolate-size:numeric-only",
-    "contain-intrinsic-size": "contain-intrinsic-size:1",
     "contain-intrinsic-w": "contain-intrinsic-w:1",
     "contain-intrinsic-h": "contain-intrinsic-h:1",
     "contain-intrinsic-x-size": "contain-intrinsic-x-size:1",

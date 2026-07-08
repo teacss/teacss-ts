@@ -531,7 +531,6 @@ const overlaps: Overlaps = {
   "voice-stress": ["voice-stress"],
   "voice-volume": ["voice-volume"],
 
-  "contain-intrinsic-size": ["contain-intrinsic-width", "contain-intrinsic-height"],
   "contain-intrinsic-w": ["contain-intrinsic-width"],
   "contain-intrinsic-h": ["contain-intrinsic-height"],
   "contain-intrinsic-x-size": ["contain-intrinsic-width"],

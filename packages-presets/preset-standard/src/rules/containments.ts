@@ -1,15 +1,18 @@
-import type { Rule } from "@teacss/core";
+import type { CSSEntries, Rule, RuleContext } from "@teacss/core";
 import * as constants from "../constants";
-import { h, makeStaticRules } from "../helpers";
+import { h, makeStaticRules, resolveThemeVariable } from "../helpers";
 import type { Theme } from "../types";
 
 const containIntrinsicProperties = {
-  size: "contain-intrinsic-size",
   w: "contain-intrinsic-width",
   h: "contain-intrinsic-height",
   "y-size": "contain-intrinsic-block-size",
   "x-size": "contain-intrinsic-inline-size",
 } as const;
+
+function resolveContainIntrinsicValue(theme: Theme | undefined, value: string): string | number | undefined {
+  return resolveThemeVariable(theme, "container", value) ?? resolveThemeVariable(theme, "spacing", value) ?? h.bracket.cssvar.none.global.px(value);
+}
 
 /**
  * Containment utilities (CSS Containment module): `contain`, `content-visibility`,
@@ -32,12 +35,16 @@ export const containments: Rule<Theme>[] = [
   [/^content-vis:(.+)$/, ([, s]) => ({ "content-visibility": h.bracket.cssvar.global(s) }), { autocomplete: "content-vis:[]" }],
   [/^min-intrinsic-sizing:(.+)$/, ([, v]) => ({ "min-intrinsic-sizing": h.bracket.cssvar.global(v) }), { autocomplete: ["min-intrinsic-sizing:legacy", "min-intrinsic-sizing:zero-if-scroll", "min-intrinsic-sizing:[]"] }],
   [/^interpolate-size:(.+)$/, ([, v]) => ({ "interpolate-size": h.bracket.cssvar.global(v) }), { autocomplete: ["interpolate-size:numeric-only", "interpolate-size:allow-keywords"] }],
-  // contain-intrinsic-size / -w / -h / -y-size / -x-size: W3C `auto? [ none | <length> ]`.
+  // contain-intrinsic-w / -h / -y-size / -x-size: W3C `auto? [ none | <length> ]`.
   // `none`→none, bare number→px (`300`→`300px`), `[auto_300px]`→`auto 300px`; `$var`/globals. One combined regex over the suffix.
   [
-    /^contain-intrinsic-(size|w|h|y-size|x-size):(.+)$/,
-    ([, k, s]) => ({ [containIntrinsicProperties[k as keyof typeof containIntrinsicProperties]]: h.bracket.cssvar.none.global.px(s) }),
-    { autocomplete: ["contain-intrinsic-(size|w|h|y-size|x-size):none", "contain-intrinsic-(size|w|h|y-size|x-size):<num>", "contain-intrinsic-(size|w|h|y-size|x-size):[auto_300px]"] },
+    /^contain-intrinsic-(w|h|y-size|x-size):(.+)$/,
+    (([, k, v]: string[], { theme }: RuleContext<Theme>): CSSEntries | undefined => {
+      const value = resolveContainIntrinsicValue(theme, v);
+      if (value == null) return;
+      return [[containIntrinsicProperties[k as keyof typeof containIntrinsicProperties], value]];
+    }) as never,
+    { autocomplete: ["contain-intrinsic-(w|h|y-size|x-size):none", "contain-intrinsic-(w|h|y-size|x-size):$container", "contain-intrinsic-(w|h|y-size|x-size):$spacing", "contain-intrinsic-(w|h|y-size|x-size):<num>", "contain-intrinsic-(w|h|y-size|x-size):[auto_300px]"] },
   ],
   [/^container-type:(.+)$/, ([, v]) => ({ "container-type": h.bracket.cssvar.global(v) }), { autocomplete: "container-type:[]" }],
   [/^container-name:(.+)$/, ([, v]) => ({ "container-name": h.bracket.cssvar.none.global(v) ?? v }), { autocomplete: ["container-name:none", "container-name:[]"] }],

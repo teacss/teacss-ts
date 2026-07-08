@@ -26,9 +26,9 @@ export const w3cPropertyCoverageSnapshotAt = "2026-07-02";
 
 export const w3cPropertyCoverageSummary = {
   "total": 724,
-  "supported": 595,
+  "supported": 594,
   "planned": 0,
-  "unsupported": 129,
+  "unsupported": 130,
   "pending": 0,
   "groups": 84
 } as const;
@@ -5593,12 +5593,10 @@ export const w3cPropertyCoverageGroups = [
       {
         "property": "contain-intrinsic-size",
         "url": "https://www.w3.org/TR/css-sizing-4/#propdef-contain-intrinsic-size",
-        "teacss": "supported",
+        "teacss": "unsupported",
         "w3cStatus": "WD",
-        "syntax": [
-          "contain-intrinsic-size:"
-        ],
-        "note": "Supported because `contain-intrinsic-size` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `contain-intrinsic-size:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It changes box geometry or placement in a way authors routinely combine with other utilities, so a direct TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "syntax": [],
+        "note": "Not provided because TeaCSS keeps contain-intrinsic placeholders explicit by axis: use `contain-intrinsic-w:` and `contain-intrinsic-h:` for physical axes, or `contain-intrinsic-x-size:` and `contain-intrinsic-y-size:` for logical axes. Avoiding the aggregate shorthand preserves predictable override behavior between width and height placeholders."
       },
       {
         "property": "contain-intrinsic-width",
@@ -5629,9 +5627,9 @@ export const w3cPropertyCoverageGroups = [
         "note": "Supported because `min-intrinsic-sizing` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `min-intrinsic-sizing:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It changes box geometry or placement in a way authors routinely combine with other utilities, so a direct TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       }
     ],
-    "supported": 7,
+    "supported": 6,
     "planned": 0,
-    "unsupported": 1,
+    "unsupported": 2,
     "pending": 0,
     "total": 8
   },

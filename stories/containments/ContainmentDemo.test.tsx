@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { ContainDemo, ContainerNameDemo, ContainerTypeDemo, ContainIntrinsicBlockSizeDemo, ContainIntrinsicHeightDemo, ContainIntrinsicInlineSizeDemo, ContainIntrinsicSizeDemo, ContainIntrinsicWidthDemo, ContentVisibilityDemo, InterpolateSizeDemo, MinIntrinsicSizingDemo } from "./ContainmentDemo";
+import { ContainDemo, ContainerNameDemo, ContainerTypeDemo, ContainIntrinsicBlockSizeDemo, ContainIntrinsicHeightDemo, ContainIntrinsicInlineSizeDemo, ContainIntrinsicWidthDemo, ContentVisibilityDemo, InterpolateSizeDemo, MinIntrinsicSizingDemo } from "./ContainmentDemo";
 
 describe("ContainerTypeDemo", () => {
   it("organizes examples across query container modes, dynamic forms, and globals", () => {
@@ -46,40 +46,20 @@ describe("ContainerNameDemo", () => {
   });
 });
 
-describe("ContainIntrinsicSizeDemo", () => {
-  it("organizes examples across placeholders, value forms, and globals", () => {
-    const html = renderToStaticMarkup(<ContainIntrinsicSizeDemo />);
-
-    expect(html.includes("No placeholder")).toEqual(true);
-    expect(html.includes("Exact CSS length")).toEqual(true);
-    expect(html.includes("TeaCSS px shorthand")).toEqual(true);
-    expect(html.includes("Auto fallback")).toEqual(true);
-    expect(html.includes("Supported value forms")).toEqual(true);
-    expect(html.includes("Global keywords")).toEqual(true);
-    expect(html.includes("contain-intrinsic-size:none")).toEqual(true);
-    expect(html.includes("contain-intrinsic-size:300px")).toEqual(true);
-    expect(html.includes("contain-intrinsic-size:300")).toEqual(true);
-    expect(html.includes("contain-intrinsic-size:[auto_300px]")).toEqual(true);
-    expect(html.includes("contain-intrinsic-size:$x")).toEqual(true);
-    expect(html.includes("contain-intrinsic-size:inherit")).toEqual(true);
-    expect(html.includes("contain-intrinsic-size:initial")).toEqual(true);
-    expect(html.includes("contain-intrinsic-size:revert")).toEqual(true);
-    expect(html.includes("contain-intrinsic-size:revert-layer")).toEqual(true);
-    expect(html.includes("contain-intrinsic-size:unset")).toEqual(true);
-  });
-});
-
 describe("ContainIntrinsicWidthDemo", () => {
   it("organizes examples across width placeholders, value forms, and globals", () => {
     const html = renderToStaticMarkup(<ContainIntrinsicWidthDemo />);
 
     expect(html.includes("No placeholder")).toEqual(true);
+    expect(html.includes("Theme tokens")).toEqual(true);
     expect(html.includes("Exact CSS length")).toEqual(true);
     expect(html.includes("TeaCSS px shorthand")).toEqual(true);
     expect(html.includes("Auto fallback")).toEqual(true);
     expect(html.includes("Supported value forms")).toEqual(true);
     expect(html.includes("Global keywords")).toEqual(true);
     expect(html.includes("contain-intrinsic-w:none")).toEqual(true);
+    expect(html.includes("contain-intrinsic-w:1c")).toEqual(true);
+    expect(html.includes("contain-intrinsic-w:4x")).toEqual(true);
     expect(html.includes("contain-intrinsic-w:300px")).toEqual(true);
     expect(html.includes("contain-intrinsic-w:300")).toEqual(true);
     expect(html.includes("contain-intrinsic-w:[auto_300px]")).toEqual(true);
@@ -97,12 +77,15 @@ describe("ContainIntrinsicHeightDemo", () => {
     const html = renderToStaticMarkup(<ContainIntrinsicHeightDemo />);
 
     expect(html.includes("No placeholder")).toEqual(true);
+    expect(html.includes("Theme tokens")).toEqual(true);
     expect(html.includes("Exact CSS length")).toEqual(true);
     expect(html.includes("TeaCSS px shorthand")).toEqual(true);
     expect(html.includes("Auto fallback")).toEqual(true);
     expect(html.includes("Supported value forms")).toEqual(true);
     expect(html.includes("Global keywords")).toEqual(true);
     expect(html.includes("contain-intrinsic-h:none")).toEqual(true);
+    expect(html.includes("contain-intrinsic-h:1c")).toEqual(true);
+    expect(html.includes("contain-intrinsic-h:4x")).toEqual(true);
     expect(html.includes("contain-intrinsic-h:200px")).toEqual(true);
     expect(html.includes("contain-intrinsic-h:200")).toEqual(true);
     expect(html.includes("contain-intrinsic-h:[auto_200px]")).toEqual(true);
@@ -120,12 +103,15 @@ describe("ContainIntrinsicBlockSizeDemo", () => {
     const html = renderToStaticMarkup(<ContainIntrinsicBlockSizeDemo />);
 
     expect(html.includes("No placeholder")).toEqual(true);
+    expect(html.includes("Theme tokens")).toEqual(true);
     expect(html.includes("Exact CSS length")).toEqual(true);
     expect(html.includes("TeaCSS px shorthand")).toEqual(true);
     expect(html.includes("Auto fallback")).toEqual(true);
     expect(html.includes("Supported value forms")).toEqual(true);
     expect(html.includes("Global keywords")).toEqual(true);
     expect(html.includes("contain-intrinsic-y-size:none")).toEqual(true);
+    expect(html.includes("contain-intrinsic-y-size:2c")).toEqual(true);
+    expect(html.includes("contain-intrinsic-y-size:3x")).toEqual(true);
     expect(html.includes("contain-intrinsic-y-size:100px")).toEqual(true);
     expect(html.includes("contain-intrinsic-y-size:100")).toEqual(true);
     expect(html.includes("contain-intrinsic-y-size:[auto_100px]")).toEqual(true);
@@ -143,12 +129,15 @@ describe("ContainIntrinsicInlineSizeDemo", () => {
     const html = renderToStaticMarkup(<ContainIntrinsicInlineSizeDemo />);
 
     expect(html.includes("No placeholder")).toEqual(true);
+    expect(html.includes("Theme tokens")).toEqual(true);
     expect(html.includes("Exact CSS length")).toEqual(true);
     expect(html.includes("TeaCSS px shorthand")).toEqual(true);
     expect(html.includes("Auto fallback")).toEqual(true);
     expect(html.includes("Supported value forms")).toEqual(true);
     expect(html.includes("Global keywords")).toEqual(true);
     expect(html.includes("contain-intrinsic-x-size:none")).toEqual(true);
+    expect(html.includes("contain-intrinsic-x-size:2c")).toEqual(true);
+    expect(html.includes("contain-intrinsic-x-size:3x")).toEqual(true);
     expect(html.includes("contain-intrinsic-x-size:50px")).toEqual(true);
     expect(html.includes("contain-intrinsic-x-size:50")).toEqual(true);
     expect(html.includes("contain-intrinsic-x-size:[auto_50px]")).toEqual(true);
@@ -223,6 +212,9 @@ describe("ContainDemo", () => {
     expect(html.includes("contain:strict")).toEqual(true);
     expect(html.includes("contain:content")).toEqual(true);
     expect(html.includes("contain:size")).toEqual(true);
+    expect(html.includes("contain-intrinsic-x-size:[140px]")).toEqual(true);
+    expect(html.includes("contain-intrinsic-y-size:[56px]")).toEqual(true);
+    expect(html.includes("contain-intrinsic-size:[140px_56px]")).toEqual(false);
     expect(html.includes("contain:inline-size")).toEqual(true);
     expect(html.includes("contain:layout")).toEqual(true);
     expect(html.includes("contain:style")).toEqual(true);

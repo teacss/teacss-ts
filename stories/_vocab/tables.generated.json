@@ -11232,28 +11232,18 @@
         "css": "container-name:card;"
       }
     ],
-    "contain-intrinsic-size": [
-      {
-        "class": "contain-intrinsic-size:none",
-        "css": "contain-intrinsic-size:none;"
-      },
-      {
-        "class": "contain-intrinsic-size:300px",
-        "css": "contain-intrinsic-size:300px;"
-      },
-      {
-        "class": "contain-intrinsic-size:300",
-        "css": "contain-intrinsic-size:300px;"
-      },
-      {
-        "class": "contain-intrinsic-size:[auto_300px]",
-        "css": "contain-intrinsic-size:auto 300px;"
-      }
-    ],
     "contain-intrinsic-w": [
       {
         "class": "contain-intrinsic-w:none",
         "css": "contain-intrinsic-width:none;"
+      },
+      {
+        "class": "contain-intrinsic-w:1c",
+        "css": "contain-intrinsic-width:var(--container-1c);"
+      },
+      {
+        "class": "contain-intrinsic-w:4x",
+        "css": "contain-intrinsic-width:var(--spacing-4x);"
       },
       {
         "class": "contain-intrinsic-w:300px",
@@ -11274,6 +11264,14 @@
         "css": "contain-intrinsic-height:none;"
       },
       {
+        "class": "contain-intrinsic-h:1c",
+        "css": "contain-intrinsic-height:var(--container-1c);"
+      },
+      {
+        "class": "contain-intrinsic-h:4x",
+        "css": "contain-intrinsic-height:var(--spacing-4x);"
+      },
+      {
         "class": "contain-intrinsic-h:200px",
         "css": "contain-intrinsic-height:200px;"
       },
@@ -11292,6 +11290,14 @@
         "css": "contain-intrinsic-block-size:none;"
       },
       {
+        "class": "contain-intrinsic-y-size:2c",
+        "css": "contain-intrinsic-block-size:var(--container-2c);"
+      },
+      {
+        "class": "contain-intrinsic-y-size:3x",
+        "css": "contain-intrinsic-block-size:var(--spacing-3x);"
+      },
+      {
         "class": "contain-intrinsic-y-size:100px",
         "css": "contain-intrinsic-block-size:100px;"
       },
@@ -11308,6 +11314,14 @@
       {
         "class": "contain-intrinsic-x-size:none",
         "css": "contain-intrinsic-inline-size:none;"
+      },
+      {
+        "class": "contain-intrinsic-x-size:2c",
+        "css": "contain-intrinsic-inline-size:var(--container-2c);"
+      },
+      {
+        "class": "contain-intrinsic-x-size:3x",
+        "css": "contain-intrinsic-inline-size:var(--spacing-3x);"
       },
       {
         "class": "contain-intrinsic-x-size:50px",
