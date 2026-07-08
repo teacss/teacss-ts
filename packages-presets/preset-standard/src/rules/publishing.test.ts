@@ -117,8 +117,8 @@ describe("break-inside (CSS Fragmentation L4 full value set)", () => {
 });
 
 describe("box-decoration-break", () => {
-  assertRule("box-decoration:slice", ".box-decoration\\:slice{box-decoration-break:slice;}");
-  assertRule("box-decoration-break:slice", "");
+  assertRule("box-decoration-break:slice", ".box-decoration-break\\:slice{box-decoration-break:slice;}");
+  assertRule("box-decoration:slice", "");
   assertRule("box:slice", "");
 });
 

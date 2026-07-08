@@ -868,11 +868,11 @@ export function BoxDecorationBreakPublishingDemo() {
           samples: [
             {
               key: "slice",
-              node: <BoxDecorationInlineSample className="box-decoration:slice">this highlighted phrase wraps onto two lines</BoxDecorationInlineSample>,
+              node: <BoxDecorationInlineSample className="box-decoration-break:slice">this highlighted phrase wraps onto two lines</BoxDecorationInlineSample>,
             },
             {
               key: "clone",
-              node: <BoxDecorationInlineSample className="box-decoration:clone">this highlighted phrase wraps onto two lines</BoxDecorationInlineSample>,
+              node: <BoxDecorationInlineSample className="box-decoration-break:clone">this highlighted phrase wraps onto two lines</BoxDecorationInlineSample>,
             },
           ],
         },
@@ -881,33 +881,33 @@ export function BoxDecorationBreakPublishingDemo() {
           samples: [
             {
               key: "inherit",
-              node: <BoxDecorationInlineSample className="box-decoration:inherit">inherits decoration break behavior</BoxDecorationInlineSample>,
+              node: <BoxDecorationInlineSample className="box-decoration-break:inherit">inherits decoration break behavior</BoxDecorationInlineSample>,
             },
             {
               key: "initial",
-              node: <BoxDecorationInlineSample className="box-decoration:initial">uses the initial decoration break behavior</BoxDecorationInlineSample>,
+              node: <BoxDecorationInlineSample className="box-decoration-break:initial">uses the initial decoration break behavior</BoxDecorationInlineSample>,
             },
             {
               key: "revert",
-              node: <BoxDecorationInlineSample className="box-decoration:revert">reverts decoration break behavior</BoxDecorationInlineSample>,
+              node: <BoxDecorationInlineSample className="box-decoration-break:revert">reverts decoration break behavior</BoxDecorationInlineSample>,
             },
             {
               key: "revert-layer",
-              node: <BoxDecorationInlineSample className="box-decoration:revert-layer">reverts the current cascade layer</BoxDecorationInlineSample>,
+              node: <BoxDecorationInlineSample className="box-decoration-break:revert-layer">reverts the current cascade layer</BoxDecorationInlineSample>,
             },
             {
               key: "unset",
-              node: <BoxDecorationInlineSample className="box-decoration:unset">unsets decoration break behavior</BoxDecorationInlineSample>,
+              node: <BoxDecorationInlineSample className="box-decoration-break:unset">unsets decoration break behavior</BoxDecorationInlineSample>,
             },
           ],
         },
       ])}
     >
-      <DemoSection label="box-decoration:slice" note="The border and background are sliced across wrapped line fragments.">
-        <BoxDecorationInlineSample className="box-decoration:slice">this highlighted phrase wraps onto two lines</BoxDecorationInlineSample>
+      <DemoSection label="box-decoration-break:slice" note="The border and background are sliced across wrapped line fragments.">
+        <BoxDecorationInlineSample className="box-decoration-break:slice">this highlighted phrase wraps onto two lines</BoxDecorationInlineSample>
       </DemoSection>
-      <DemoSection label="box-decoration:clone" note="Each wrapped line fragment gets its own full border/background.">
-        <BoxDecorationInlineSample className="box-decoration:clone">this highlighted phrase wraps onto two lines</BoxDecorationInlineSample>
+      <DemoSection label="box-decoration-break:clone" note="Each wrapped line fragment gets its own full border/background.">
+        <BoxDecorationInlineSample className="box-decoration-break:clone">this highlighted phrase wraps onto two lines</BoxDecorationInlineSample>
       </DemoSection>
     </PublishingCanvas>
   );

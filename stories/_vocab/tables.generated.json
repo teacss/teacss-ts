@@ -12044,31 +12044,31 @@
     ],
     "box-decoration-break": [
       {
-        "class": "box-decoration:slice",
+        "class": "box-decoration-break:slice",
         "css": "box-decoration-break:slice;"
       },
       {
-        "class": "box-decoration:clone",
+        "class": "box-decoration-break:clone",
         "css": "box-decoration-break:clone;"
       },
       {
-        "class": "box-decoration:inherit",
+        "class": "box-decoration-break:inherit",
         "css": "box-decoration-break:inherit;"
       },
       {
-        "class": "box-decoration:initial",
+        "class": "box-decoration-break:initial",
         "css": "box-decoration-break:initial;"
       },
       {
-        "class": "box-decoration:revert",
+        "class": "box-decoration-break:revert",
         "css": "box-decoration-break:revert;"
       },
       {
-        "class": "box-decoration:revert-layer",
+        "class": "box-decoration-break:revert-layer",
         "css": "box-decoration-break:revert-layer;"
       },
       {
-        "class": "box-decoration:unset",
+        "class": "box-decoration-break:unset",
         "css": "box-decoration-break:unset;"
       }
     ],

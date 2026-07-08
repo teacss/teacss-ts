@@ -1973,9 +1973,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "FPWD",
         "syntax": [
-          "box-decoration:"
+          "box-decoration-break:"
         ],
-        "note": "Supported because `box-decoration-break` is a focused document and publishing control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `box-decoration:` because that is the established project vocabulary for this area; the coverage row keeps the W3C property visible so the alias remains auditable. It is useful for long-form, paged, or fragmented content where authors need each control to stay explicit because output depends heavily on the formatter. The indexed W3C status is early; TeaCSS support here is limited to the documented rule and should not be read as a claim that the whole module is finalized."
+        "note": "Supported because `box-decoration-break` is a focused document and publishing control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `box-decoration-break:` so the utility prefix matches the emitted W3C property exactly. It is useful for long-form, paged, or fragmented content where authors need each control to stay explicit because output depends heavily on the formatter. The indexed W3C status is early; TeaCSS support here is limited to the documented rule and should not be read as a claim that the whole module is finalized."
       },
       {
         "property": "break-after",

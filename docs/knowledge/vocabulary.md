@@ -1193,12 +1193,12 @@ Group order:
 
 | 名称 | 结果 |
 |---|---|
-| `box-decoration:slice` | `box-decoration-break:slice;` |
-| `box-decoration:clone` | `box-decoration-break:clone;` |
-| `box-decoration:inherit` | `box-decoration-break:inherit;` |
-| `box-decoration:initial` | `box-decoration-break:initial;` |
-| `box-decoration:revert` | `box-decoration-break:revert;` |
-| `box-decoration:revert-layer` | `box-decoration-break:revert-layer;` |
+| `box-decoration-break:slice` | `box-decoration-break:slice;` |
+| `box-decoration-break:clone` | `box-decoration-break:clone;` |
+| `box-decoration-break:inherit` | `box-decoration-break:inherit;` |
+| `box-decoration-break:initial` | `box-decoration-break:initial;` |
+| `box-decoration-break:revert` | `box-decoration-break:revert;` |
+| `box-decoration-break:revert-layer` | `box-decoration-break:revert-layer;` |
 | … | Storybook 展示剩余 1 条生成示例 |
 
 ### m-trim

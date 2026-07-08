@@ -55,7 +55,7 @@ export const publishing: Rule<Theme>[] = [
   ...makeStaticRules("break-before", constants.breakBeforeValues),
   ...makeStaticRules("break-after", constants.breakAfterValues),
   ...makeStaticRules("break-inside", constants.breakInsideValues),
-  ...makeStaticRules("box-decoration", constants.boxDecorationValues, { property: "box-decoration-break" }),
+  ...makeStaticRules("box-decoration-break", constants.boxDecorationValues),
   ...makeStaticRules("page", constants.pageValues),
   ...makeStaticRules("m-trim", constants.marginTrimValues, { property: "margin-trim" }),
   ...makeStaticRules("bookmark-level", constants.bookmarkLevelValues),
