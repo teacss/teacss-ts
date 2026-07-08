@@ -35,36 +35,19 @@ export const directionConflictMap: Record<DirectionKey, readonly DirectionConfli
   l: ["left"],
 };
 
-export const insetEdgeKeys = ["i", "i-x", "i-y", "i-s", "i-e", "i-u", "i-d", "i-t", "i-r", "i-b", "i-l"] as const;
-export type InsetEdgeKey = (typeof insetEdgeKeys)[number];
-
-export const insetEdgeMap: Record<InsetEdgeKey, string[]> = {
-  i: ["inset"],
-  "i-x": ["inset-inline"],
-  "i-y": ["inset-block"],
-  "i-s": ["inset-inline-start"],
-  "i-e": ["inset-inline-end"],
-  "i-u": ["inset-block-start"],
-  "i-d": ["inset-block-end"],
-  "i-t": ["top"],
-  "i-r": ["right"],
-  "i-b": ["bottom"],
-  "i-l": ["left"],
+export const insetEdgeMap: Record<DirectionKey, string[]> = {
+  "": ["inset"],
+  x: ["inset-inline"],
+  y: ["inset-block"],
+  s: ["inset-inline-start"],
+  e: ["inset-inline-end"],
+  u: ["inset-block-start"],
+  d: ["inset-block-end"],
+  t: ["top"],
+  r: ["right"],
+  b: ["bottom"],
+  l: ["left"],
 };
-
-export const insetDirectionMap = {
-  "": "i",
-  s: "i-s",
-  e: "i-e",
-  u: "i-u",
-  d: "i-d",
-  x: "i-x",
-  y: "i-y",
-  t: "i-t",
-  r: "i-r",
-  b: "i-b",
-  l: "i-l",
-} as const satisfies Record<DirectionKey, InsetEdgeKey>;
 
 export const linearMap: Record<string, string[]> = {
   top: ["top"],

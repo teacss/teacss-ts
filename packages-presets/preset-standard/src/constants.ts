@@ -45,7 +45,6 @@ export const overflowValues = ["auto", "hidden", "clip", "visible", "scroll", "o
 export const overflowWrapValues = ["normal", "break-word", "anywhere", "break"] as const;
 export const overscrollBehaviorValues = ["auto", "contain", "none", ...globalKeywords] as const;
 export const positionValues = ["static", "fixed", "absolute", "relative", "sticky", ...globalKeywords] as const;
-export const positionEdgeValues = ["auto", "full", "0", "1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x", "-1x", "-2x", "-3x", "-4x", "-5x", "-6x", "-7x", "-8x", "-9x"] as const;
 export const readingFlowValues = ["normal", "source-order", "flex-visual", "flex-flow", "grid-rows", "grid-columns", "grid-order", ...globalKeywords] as const;
 export const visibilityValues = ["visible", "hidden", "collapse", ...globalKeywords] as const;
 // W3C `visible | auto | hidden`. Globals handled by the dynamic fallback.
@@ -93,6 +92,7 @@ export const placeSelfValues = ["auto", "center", "safe-center", "start", "end",
 // spacing & sizing
 export const paddingValues = ["0", "1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x"] as const;
 export const marginValues = ["auto", "0", "1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x", "-1x", "-2x", "-3x", "-4x", "-5x", "-6x", "-7x", "-8x", "-9x"] as const;
+export const insetValues = marginValues;
 export const sizingValues = ["auto", "full", ...containerKeywords, ...multiplerKeywords, "screen", "dvw", "dvh", "lvw", "lvh", "svw", "svh", "min", "max", "fit", "stretch"] as const;
 
 // typography

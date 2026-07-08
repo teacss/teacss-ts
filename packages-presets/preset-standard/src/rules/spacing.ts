@@ -1,5 +1,5 @@
 import type { CSSEntries, Rule, RuleContext } from "@teacss/core";
-import { defineProperty, directionMap, h, insetDirectionMap, insetEdgeMap, notLastChildSelector, numberResolver, resolveSpacingValue, resolveThemeVariable } from "../helpers";
+import { defineProperty, directionMap, h, insetEdgeMap, notLastChildSelector, numberResolver, resolveSpacingValue, resolveThemeVariable } from "../helpers";
 import type { Theme } from "../types";
 
 type SpacingDirection = keyof typeof directionMap;
@@ -51,8 +51,7 @@ function createSpacingRule(matcher: RegExp, property: SpacingProperty, autocompl
       if (v == null) return;
       const direction = (matchedDirection || "") as SpacingDirection;
       if (property === "inset") {
-        const edgeToken = insetDirectionMap[direction];
-        return insetEdgeMap[edgeToken].map((p) => [p, v]);
+        return insetEdgeMap[direction].map((p) => [p, v]);
       }
       return directionMap[direction].map((item) => [`${property}${item}`, v]);
     }) as never,
