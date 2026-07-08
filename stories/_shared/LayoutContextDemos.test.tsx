@@ -162,6 +162,8 @@ describe("ShapeOutsideDemo", () => {
     expect(html.includes("shape-outside:border-box")).toEqual(true);
     expect(html.includes("shape-outside:[circle(50%)]")).toEqual(true);
     expect(html.includes('data-shape-wrap-sample="shape-outside:[circle(50%)]"')).toEqual(true);
+    expect(html.includes('data-shape-target="shape-outside:[circle(50%)]"')).toEqual(true);
+    expect(html.includes('data-shape-kind="circle"')).toEqual(true);
     expect(html.includes("float contour")).toEqual(true);
     expect(html.includes("wrap text")).toEqual(true);
   });
@@ -175,6 +177,7 @@ describe("ShapeInsideDemo", () => {
     expect(html.includes("shape-inside:display")).toEqual(true);
     expect(html.includes("shape-inside:[circle(50%)]")).toEqual(true);
     expect(html.includes('data-round-display-sample="shape-inside:display"')).toEqual(true);
+    expect(html.includes('data-inside-shape-target="shape-inside:[circle(50%)]"')).toEqual(true);
     expect(html.includes("round display edge")).toEqual(true);
     expect(html.includes("inside shape guide")).toEqual(true);
   });
@@ -189,6 +192,8 @@ describe("ShapeMarginDemo", () => {
     expect(html.includes("shape-margin:10%")).toEqual(true);
     expect(html.includes("shape-margin:[2px]")).toEqual(true);
     expect(html.includes('data-shape-wrap-sample="shape-outside:[circle(50%)] shape-margin:8"')).toEqual(true);
+    expect(html.includes('data-shape-target="shape-outside:[circle(50%)] shape-margin:8"')).toEqual(true);
+    expect(html.includes('data-shape-margin="true"')).toEqual(true);
     expect(html.includes("margin ring")).toEqual(true);
   });
 });
@@ -201,6 +206,7 @@ describe("BorderBoundaryDemo", () => {
     expect(html.includes("border-boundary:parent")).toEqual(true);
     expect(html.includes("border-boundary:display")).toEqual(true);
     expect(html.includes('data-boundary-sample="border-boundary:display"')).toEqual(true);
+    expect(html.includes('data-boundary-target="border-boundary:display"')).toEqual(true);
     expect(html.includes("parent boundary")).toEqual(true);
     expect(html.includes("display boundary")).toEqual(true);
   });
@@ -214,6 +220,7 @@ describe("WrapFlowDemo", () => {
     expect(html.includes("wrap-flow:both")).toEqual(true);
     expect(html.includes("wrap-flow:clear")).toEqual(true);
     expect(html.includes('data-exclusion-sample="wrap-flow:both"')).toEqual(true);
+    expect(html.includes('data-wrap-flow-target="wrap-flow:both"')).toEqual(true);
     expect(html.includes("exclusion area")).toEqual(true);
     expect(html.includes("available inline space")).toEqual(true);
   });
@@ -226,6 +233,7 @@ describe("WrapThroughDemo", () => {
     expect(html.includes("wrap-through:wrap")).toEqual(true);
     expect(html.includes("wrap-through:none")).toEqual(true);
     expect(html.includes('data-wrap-through-sample="wrap-through:none"')).toEqual(true);
+    expect(html.includes('data-wrap-through-target="wrap-through:none"')).toEqual(true);
     expect(html.includes("parent exclusion")).toEqual(true);
     expect(html.includes("fresh context")).toEqual(true);
   });
@@ -240,6 +248,9 @@ describe("ShapeImageThresholdDemo", () => {
     expect(html.includes("shape-image-threshold:1")).toEqual(true);
     expect(html.includes("shape-image-threshold:50%")).toEqual(true);
     expect(html.includes('data-alpha-threshold-sample="shape-image-threshold:0.5"')).toEqual(true);
+    expect(html.includes('data-alpha-shape-float="shape-image-threshold:0.5"')).toEqual(true);
+    expect(html.includes("shape-outside image context")).toEqual(true);
+    expect(html.includes("image alpha mask")).toEqual(true);
     expect(html.includes("solid pixels")).toEqual(true);
     expect(html.includes("transparent pixels")).toEqual(true);
   });

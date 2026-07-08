@@ -10,6 +10,7 @@ type ContextRow = GeneratedGuidanceRow;
 const contextTable = { ...tables.bases, ...tables.publishing, ...tables.wrapping, ...tables.graphics, ...tables.overflows } as GeneratedVocabTable;
 const box = { background: "#0f766e", color: "#fff", padding: "6px 10px" } as const;
 const frame = { outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)", background: "color-mix(in oklab, currentColor 3%, transparent)", padding: 8 } as const;
+const alphaShapeMaskUrl = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' fill='black' fill-opacity='.12'/%3E%3Ccircle cx='56' cy='62' r='48' fill='black' fill-opacity='.52'/%3E%3Ccircle cx='76' cy='58' r='31' fill='black'/%3E%3C/svg%3E";
 const photo = "https://images.unsplash.com/photo-1518791841217-8f162f1e1131?w=320&q=70";
 const thumb: CSSProperties = { width: 108, height: 72, display: "block", background: "color-mix(in oklab, currentColor 6%, transparent)" };
 const sampleText = "one two three four five six seven eight nine ten eleven twelve thirteen fourteen";
@@ -224,6 +225,8 @@ function RoundDisplayShell({ className, children }: { className: string; childre
       <div
         className={className}
         data-boundary-sample={isBoundarySample ? className : undefined}
+        data-boundary-target={isBoundarySample ? className : undefined}
+        data-inside-shape-target={isBoundarySample ? undefined : className}
         data-round-display-sample={isBoundarySample ? undefined : className}
         style={{
           ...frame,
@@ -700,7 +703,8 @@ function PageSheetSample({ className, label, children }: { className: string; la
 
 function ShapeWrapSample({ className, shapeStyle, children }: { className: string; shapeStyle: CSSProperties; children: ReactNode }) {
   const hasMargin = className.includes("shape-margin");
-  const contourLabel = className.includes("[circle") ? "circle float contour" : className.includes("border-box") ? "border-box float contour" : "rectangular float contour";
+  const shapeKind = className.includes("[circle") ? "circle" : className.includes("border-box") ? "border-box" : "rectangle";
+  const contourLabel = shapeKind === "circle" ? "circle float contour" : shapeKind === "border-box" ? "border-box float contour" : "rectangular float contour";
   return (
     <LabeledSample label={className}>
       <div data-shape-wrap-sample={className} style={{ ...frame, maxWidth: 372, minHeight: 160, lineHeight: 1.45 }}>
@@ -709,6 +713,9 @@ function ShapeWrapSample({ className, shapeStyle, children }: { className: strin
         </div>
         <div
           className={className}
+          data-shape-kind={shapeKind}
+          data-shape-margin={hasMargin ? "true" : undefined}
+          data-shape-target={className}
           style={{
             float: "left",
             width: 92,
@@ -729,7 +736,7 @@ function ShapeWrapSample({ className, shapeStyle, children }: { className: strin
             ...shapeStyle,
           }}
         >
-          {className.includes("[circle") ? "circle" : "float"}
+          {shapeKind === "circle" ? "circle" : "float"}
         </div>
         <p style={{ margin: 0 }}>
           <strong>{contourLabel}</strong>
@@ -749,7 +756,11 @@ function ExclusionSample({ className, children }: { className: string; children:
     <LabeledSample label={className}>
       <div data-exclusion-sample={className} style={{ ...frame, position: "relative", width: 340, minHeight: 172, padding: 14, overflow: "hidden" }}>
         <div style={{ color: "#0f766e", fontSize: 12, fontWeight: 700, marginBottom: 8 }}>available inline space</div>
-        <div className={className} style={{ position: "absolute", insetBlockStart: isClear ? 72 : 58, insetInlineStart: 134, width: 78, height: 58, background: "#14b8a6", borderRadius: 4, color: "#fff", display: "grid", fontSize: 11, fontWeight: 700, lineHeight: 1.15, placeItems: "center", textAlign: "center" }}>
+        <div
+          className={className}
+          data-wrap-flow-target={className}
+          style={{ position: "absolute", insetBlockStart: isClear ? 72 : 58, insetInlineStart: 134, width: 78, height: 58, background: "#14b8a6", borderRadius: 4, color: "#fff", display: "grid", fontSize: 11, fontWeight: 700, lineHeight: 1.15, placeItems: "center", textAlign: "center" }}
+        >
           exclusion area
         </div>
         <div style={{ display: "grid", gap: 7, maxWidth: 308 }}>
@@ -772,7 +783,7 @@ function WrapThroughSample({ className, children }: { className: string; childre
         <div className="wrap-flow:both" style={{ position: "absolute", insetBlockStart: 50, insetInlineStart: 128, width: 82, height: 58, background: "#14b8a6", borderRadius: 4, color: "#fff", display: "grid", fontSize: 11, fontWeight: 700, lineHeight: 1.15, placeItems: "center", textAlign: "center" }}>
           parent exclusion
         </div>
-        <div className={className} style={{ position: "relative", zIndex: 1, display: "grid", gap: 8 }}>
+        <div className={className} data-wrap-through-target={className} style={{ position: "relative", zIndex: 1, display: "grid", gap: 8 }}>
           <strong style={{ color: startsFreshContext ? "#b45309" : "#0f766e", fontSize: 12 }}>{startsFreshContext ? "fresh context" : "parent context"}</strong>
           <span style={{ height: 9, width: startsFreshContext ? "88%" : "40%", background: "color-mix(in oklab, currentColor 13%, transparent)" }} />
           <span style={{ height: 9, width: startsFreshContext ? "76%" : "34%", background: "color-mix(in oklab, currentColor 13%, transparent)" }} />
@@ -787,7 +798,32 @@ function WrapThroughSample({ className, children }: { className: string; childre
 function ShapeImageThresholdSample({ className, activePixels }: { className: string; activePixels: number }) {
   return (
     <LabeledSample label={className}>
-      <div className={className} data-alpha-threshold-sample={className} style={{ ...frame, display: "grid", gap: 10, width: 248 }}>
+      <div data-alpha-threshold-sample={className} style={{ ...frame, lineHeight: 1.45, maxWidth: 388, minHeight: 190 }}>
+        <div style={{ marginBottom: 8, color: "#0f766e", fontSize: 12, fontWeight: 700 }}>
+          shape-outside image context <span style={{ color: "#64748b", fontWeight: 400 }}>threshold decides which alpha pixels form the contour</span>
+        </div>
+        <div
+          className={className}
+          data-alpha-shape-float={className}
+          style={{
+            backgroundColor: "#14b8a6",
+            backgroundImage: `url("${alphaShapeMaskUrl}")`,
+            backgroundSize: "cover",
+            border: "1px solid color-mix(in oklab, #0f766e 60%, currentColor)",
+            float: "left",
+            height: 96,
+            marginBlockEnd: 10,
+            marginInlineEnd: 18,
+            shapeOutside: `url("${alphaShapeMaskUrl}")`,
+            width: 96,
+          }}
+        />
+        <p style={{ margin: 0 }}>
+          <strong>image alpha mask</strong>
+          <br />
+          Transparent pixels fall away; solid pixels push the wrap contour. Higher thresholds keep only stronger alpha areas.
+        </p>
+        <div style={{ clear: "both", height: 8 }} />
         <div style={{ display: "flex", justifyContent: "space-between", color: "#64748b", fontSize: 11 }}>
           <span>transparent pixels</span>
           <span>solid pixels</span>
