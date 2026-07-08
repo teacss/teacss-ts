@@ -34,12 +34,12 @@ export const overflows: Rule<Theme>[] = [
   [/^overflow-inline:(.+)$/, ([, v]) => ({ "overflow-inline": h.bracket.cssvar(v) }), { autocomplete: "overflow-inline:[]" }],
   [/^overflow-anchor:(.+)$/, ([, v]) => ({ "overflow-anchor": h.bracket.cssvar.global(v) }), { autocomplete: "overflow-anchor:[]" }],
   [
-    /^overflow-clip-m(?:-(x|y|s|e|u|d|t|r|b|l))?:(.+)$/,
+    /^overflow-m(?:-(x|y|s|e|u|d|t|r|b|l))?:(.+)$/,
     ([, direction = "", v]) => {
       if (!isDirectionKey(direction)) return;
       return Object.fromEntries(directionMap[direction].map((suffix) => [`overflow-clip-margin${suffix}`, resolveOverflowClipMargin(v)]));
     },
-    { autocomplete: ["overflow-clip-m:<num>", "overflow-clip-m-(x|y|s|e|u|d|t|r|b|l):<num>"] },
+    { autocomplete: ["overflow-m:<num>", "overflow-m-(x|y|s|e|u|d|t|r|b|l):<num>"] },
   ],
   [/^text-overflow:(.+)$/, ([, s]) => ({ "text-overflow": h.bracket.cssvar.global(s) }), { autocomplete: "text-overflow:[]" }],
   [/^line-clamp:none$/, () => ({ "-webkit-line-clamp": "unset", overflow: "visible", display: "block", "-webkit-box-orient": "horizontal" })],

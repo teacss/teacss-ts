@@ -1133,7 +1133,7 @@ export function OverflowAnchorDemo() {
 }
 
 function overflowClipMarginGuideStyles(className: string): CSSProperties[] {
-  const direction = /^overflow-clip-m(?:-(x|y|s|e|u|d|t|r|b|l))?:/.exec(className)?.[1] ?? "";
+  const direction = /^overflow-m(?:-(x|y|s|e|u|d|t|r|b|l))?:/.exec(className)?.[1] ?? "";
   const base: CSSProperties = { position: "absolute", background: "#f59e0b", borderRadius: 2, opacity: 0.85, pointerEvents: "none" };
   const inlineStart = { ...base, insetBlock: 6, insetInlineStart: 5, width: 4 };
   const inlineEnd = { ...base, insetBlock: 6, insetInlineEnd: 5, width: 4 };
@@ -1199,39 +1199,39 @@ export function OverflowClipMarginDemo() {
       exampleTitleForSection={(label) => label}
       referenceGroupDataAttribute="data-family"
     >
-      <DemoSection label="Shorthand values" note="Use overflow-clip-m when the same overflow clip margin applies to every side. It pairs with overflow:clip.">
+      <DemoSection label="Shorthand values" note="Use overflow-m when the same overflow clip margin applies to every side. It pairs with overflow:clip.">
         <div className={demoSampleGridClassName}>
-          <OverflowClipMarginSample className="overflow-clip-m:0" />
-          <OverflowClipMarginSample className="overflow-clip-m:4" />
-          <OverflowClipMarginSample className="overflow-clip-m:[1rem]" />
+          <OverflowClipMarginSample className="overflow-m:0" />
+          <OverflowClipMarginSample className="overflow-m:4" />
+          <OverflowClipMarginSample className="overflow-m:[1rem]" />
         </div>
       </DemoSection>
-      <DemoSection label="Logical axes" note="Logical axis prefixes match spacing: overflow-clip-m-x writes the inline axis, and overflow-clip-m-y writes the block axis.">
+      <DemoSection label="Logical axes" note="Logical axis prefixes match spacing: overflow-m-x writes the inline axis, and overflow-m-y writes the block axis.">
         <div className={demoSampleGridClassName}>
-          <OverflowClipMarginSample className="overflow-clip-m-x:4">inline axis</OverflowClipMarginSample>
-          <OverflowClipMarginSample className="overflow-clip-m-y:4">block axis</OverflowClipMarginSample>
+          <OverflowClipMarginSample className="overflow-m-x:4">inline axis</OverflowClipMarginSample>
+          <OverflowClipMarginSample className="overflow-m-y:4">block axis</OverflowClipMarginSample>
         </div>
       </DemoSection>
       <DemoSection label="Logical edges" note="Logical edge prefixes match spacing: s/e are inline-start/end, and u/d are block-start/end.">
         <div className={demoSampleGridClassName}>
-          <OverflowClipMarginSample className="overflow-clip-m-s:4">inline start</OverflowClipMarginSample>
-          <OverflowClipMarginSample className="overflow-clip-m-e:4">inline end</OverflowClipMarginSample>
-          <OverflowClipMarginSample className="overflow-clip-m-u:4">block start</OverflowClipMarginSample>
-          <OverflowClipMarginSample className="overflow-clip-m-d:4">block end</OverflowClipMarginSample>
+          <OverflowClipMarginSample className="overflow-m-s:4">inline start</OverflowClipMarginSample>
+          <OverflowClipMarginSample className="overflow-m-e:4">inline end</OverflowClipMarginSample>
+          <OverflowClipMarginSample className="overflow-m-u:4">block start</OverflowClipMarginSample>
+          <OverflowClipMarginSample className="overflow-m-d:4">block end</OverflowClipMarginSample>
         </div>
       </DemoSection>
       <DemoSection label="Physical edges" note="Physical side prefixes stay explicit for top, right, bottom, and left.">
         <div className={demoSampleGridClassName}>
-          <OverflowClipMarginSample className="overflow-clip-m-t:4">top</OverflowClipMarginSample>
-          <OverflowClipMarginSample className="overflow-clip-m-r:4">right</OverflowClipMarginSample>
-          <OverflowClipMarginSample className="overflow-clip-m-b:4">bottom</OverflowClipMarginSample>
-          <OverflowClipMarginSample className="overflow-clip-m-l:4">left</OverflowClipMarginSample>
+          <OverflowClipMarginSample className="overflow-m-t:4">top</OverflowClipMarginSample>
+          <OverflowClipMarginSample className="overflow-m-r:4">right</OverflowClipMarginSample>
+          <OverflowClipMarginSample className="overflow-m-b:4">bottom</OverflowClipMarginSample>
+          <OverflowClipMarginSample className="overflow-m-l:4">left</OverflowClipMarginSample>
         </div>
       </DemoSection>
       <DemoSection label="Complete values" note="Bracket values keep complete CSS clip-margin grammar available when a visual box and length belong together.">
         <div className={demoSampleGridClassName}>
-          <OverflowClipMarginSample className="overflow-clip-m:[content-box_2px]">content box</OverflowClipMarginSample>
-          <OverflowClipMarginSample className="overflow-clip-m:content-box">box keyword</OverflowClipMarginSample>
+          <OverflowClipMarginSample className="overflow-m:[content-box_2px]">content box</OverflowClipMarginSample>
+          <OverflowClipMarginSample className="overflow-m:content-box">box keyword</OverflowClipMarginSample>
         </div>
       </DemoSection>
     </GuidedContextDemo>

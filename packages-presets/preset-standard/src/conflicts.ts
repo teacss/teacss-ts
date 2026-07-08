@@ -296,7 +296,7 @@ const overlaps: Overlaps = {
   "overflow-y": ["overflow-y"],
   "overflow-block": ["overflow-block"],
   "overflow-inline": ["overflow-inline"],
-  ...directional((d) => (d ? `overflow-clip-m-${d}` : "overflow-clip-m"), "overflow-clip-margin"),
+  ...directional((d) => (d ? `overflow-m-${d}` : "overflow-m"), "overflow-clip-margin"),
   "block-ellipsis": ["block-ellipsis"],
   continue: ["continue"],
   "max-lines": ["max-lines"],

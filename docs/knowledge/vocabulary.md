@@ -1405,16 +1405,16 @@ Group order:
 
 | 名称 | 结果 |
 |---|---|
-| `overflow-clip-m:0` | `overflow-clip-margin:0px;` |
-| `overflow-clip-m:2` | `overflow-clip-margin:2px;` |
-| `overflow-clip-m:4` | `overflow-clip-margin:4px;` |
-| `overflow-clip-m:content-box` | `overflow-clip-margin:content-box;` |
-| `overflow-clip-m:[1rem]` | `overflow-clip-margin:1rem;` |
-| `overflow-clip-m:[content-box_2px]` | `overflow-clip-margin:content-box 2px;` |
-| `overflow-clip-m-s:0` | `overflow-clip-margin-inline-start:0px;` |
-| `overflow-clip-m-e:2` | `overflow-clip-margin-inline-end:2px;` |
-| `overflow-clip-m-u:4` | `overflow-clip-margin-block-start:4px;` |
-| `overflow-clip-m-d:content-box` | `overflow-clip-margin-block-end:content-box;` |
+| `overflow-m:0` | `overflow-clip-margin:0px;` |
+| `overflow-m:2` | `overflow-clip-margin:2px;` |
+| `overflow-m:4` | `overflow-clip-margin:4px;` |
+| `overflow-m:content-box` | `overflow-clip-margin:content-box;` |
+| `overflow-m:[1rem]` | `overflow-clip-margin:1rem;` |
+| `overflow-m:[content-box_2px]` | `overflow-clip-margin:content-box 2px;` |
+| `overflow-m-s:0` | `overflow-clip-margin-inline-start:0px;` |
+| `overflow-m-e:2` | `overflow-clip-margin-inline-end:2px;` |
+| `overflow-m-u:4` | `overflow-clip-margin-block-start:4px;` |
+| `overflow-m-d:content-box` | `overflow-clip-margin-block-end:content-box;` |
 | … | Storybook 展示剩余 56 条生成示例 |
 
 ### text-overflow

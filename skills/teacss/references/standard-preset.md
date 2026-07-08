@@ -98,9 +98,9 @@ explicitly, such as `i-l:4 i-r:4`.
 The same direction contract is used by helper-backed directional families such
 as border lines, overflow clip margin, scroll margin, and scroll padding:
 `border-s-width:`, `border-e-style:`, `border-u-color:`,
-`overflow-clip-m-s:`, `overflow-clip-m-d:`, `scroll-ms:`, `scroll-me:`,
+`overflow-m-s:`, `overflow-m-d:`, `scroll-ms:`, `scroll-me:`,
 `scroll-ps:`, and `scroll-pd:`. Older helper-level logical abbreviations such
-as `border-is:`, `overflow-clip-mie:`, `overflow-clip-ms:`, `scroll-mis:`, and `scroll-pbe:` are not
+as `border-is:`, `overflow-mie:`, `overflow-ms:`, `scroll-mis:`, and `scroll-pbe:` are not
 standard preset aliases.
 
 CSS Borders 4 `corner` and `corner-shape` use the same direction contract as

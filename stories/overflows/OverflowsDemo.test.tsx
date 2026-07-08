@@ -37,8 +37,8 @@ describe("overflows demos", () => {
     expect(html.includes(">Logical axes</h4>")).toEqual(true);
     expect(html.includes(">Logical edges</h4>")).toEqual(true);
     expect(html.includes(">Physical edges</h4>")).toEqual(true);
-    expect(html.includes('data-overflow-clip-margin-sample="overflow-clip-m:4"')).toEqual(true);
-    expect(html.includes('data-reference-subgroup="overflow-clip-m-x"')).toEqual(true);
+    expect(html.includes('data-overflow-clip-margin-sample="overflow-m:4"')).toEqual(true);
+    expect(html.includes('data-reference-subgroup="overflow-m-x"')).toEqual(true);
     expect(html.includes("overflow-clip-margin-inline")).toEqual(true);
   });
 

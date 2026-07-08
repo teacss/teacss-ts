@@ -226,7 +226,7 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "overflow-anchor", prefixes: ["overflow-anchor"], values: ["auto", "none"] },
     {
       property: "overflow-clip-margin",
-      prefixes: ["overflow-clip-m", "overflow-clip-m-x", "overflow-clip-m-y", "overflow-clip-m-t", "overflow-clip-m-r", "overflow-clip-m-b", "overflow-clip-m-l", "overflow-clip-m-s", "overflow-clip-m-e", "overflow-clip-m-u", "overflow-clip-m-d"],
+      prefixes: ["overflow-m", "overflow-m-x", "overflow-m-y", "overflow-m-t", "overflow-m-r", "overflow-m-b", "overflow-m-l", "overflow-m-s", "overflow-m-e", "overflow-m-u", "overflow-m-d"],
       values: ["0", "2", "4", "content-box", "[1rem]", "[content-box_2px]"],
     },
     { property: "text-overflow", prefixes: ["text-overflow"], values: c.textOverflowValues },
