@@ -50,6 +50,7 @@ describe("ContainIntrinsicWidthDemo", () => {
   it("organizes examples across width placeholders, value forms, and globals", () => {
     const html = renderToStaticMarkup(<ContainIntrinsicWidthDemo />);
 
+    expect(html.includes(">contain-intrinsic-width</h2>")).toEqual(true);
     expect(html.includes("No placeholder")).toEqual(true);
     expect(html.includes("Theme tokens")).toEqual(true);
     expect(html.includes("Exact CSS length")).toEqual(true);
@@ -76,6 +77,7 @@ describe("ContainIntrinsicHeightDemo", () => {
   it("organizes examples across height placeholders, value forms, and globals", () => {
     const html = renderToStaticMarkup(<ContainIntrinsicHeightDemo />);
 
+    expect(html.includes(">contain-intrinsic-height</h2>")).toEqual(true);
     expect(html.includes("No placeholder")).toEqual(true);
     expect(html.includes("Theme tokens")).toEqual(true);
     expect(html.includes("Exact CSS length")).toEqual(true);
@@ -102,6 +104,7 @@ describe("ContainIntrinsicBlockSizeDemo", () => {
   it("organizes examples across block-size placeholders, value forms, and globals", () => {
     const html = renderToStaticMarkup(<ContainIntrinsicBlockSizeDemo />);
 
+    expect(html.includes(">contain-intrinsic-block-size</h2>")).toEqual(true);
     expect(html.includes("No placeholder")).toEqual(true);
     expect(html.includes("Theme tokens")).toEqual(true);
     expect(html.includes("Exact CSS length")).toEqual(true);
@@ -128,6 +131,7 @@ describe("ContainIntrinsicInlineSizeDemo", () => {
   it("organizes examples across inline-size placeholders, value forms, and globals", () => {
     const html = renderToStaticMarkup(<ContainIntrinsicInlineSizeDemo />);
 
+    expect(html.includes(">contain-intrinsic-inline-size</h2>")).toEqual(true);
     expect(html.includes("No placeholder")).toEqual(true);
     expect(html.includes("Theme tokens")).toEqual(true);
     expect(html.includes("Exact CSS length")).toEqual(true);

@@ -11232,7 +11232,7 @@
         "css": "container-name:card;"
       }
     ],
-    "contain-intrinsic-w": [
+    "contain-intrinsic-width": [
       {
         "class": "contain-intrinsic-w:none",
         "css": "contain-intrinsic-width:none;"
@@ -11258,7 +11258,7 @@
         "css": "contain-intrinsic-width:auto 300px;"
       }
     ],
-    "contain-intrinsic-h": [
+    "contain-intrinsic-height": [
       {
         "class": "contain-intrinsic-h:none",
         "css": "contain-intrinsic-height:none;"
@@ -11284,7 +11284,7 @@
         "css": "contain-intrinsic-height:auto 200px;"
       }
     ],
-    "contain-intrinsic-y-size": [
+    "contain-intrinsic-block-size": [
       {
         "class": "contain-intrinsic-y-size:none",
         "css": "contain-intrinsic-block-size:none;"
@@ -11310,7 +11310,7 @@
         "css": "contain-intrinsic-block-size:auto 100px;"
       }
     ],
-    "contain-intrinsic-x-size": [
+    "contain-intrinsic-inline-size": [
       {
         "class": "contain-intrinsic-x-size:none",
         "css": "contain-intrinsic-inline-size:none;"

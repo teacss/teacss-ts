@@ -951,11 +951,11 @@ export function ContainDemo() {
 export function ContainIntrinsicWidthDemo() {
   return (
     <DemoCanvasWithReference
-      title="contain-intrinsic-w"
-      intro="The width axis of contain-intrinsic-size: placeholder width for skipped content."
-      examplesNote="Core contain-intrinsic-w examples: no placeholder, theme tokens, explicit widths, px shorthand, auto fallback forms, dynamic values, and cascade keywords."
-      reference={<ContainmentTokenReference property="contain-intrinsic-w" cssKeywordValues={["none"]} supportedFormValues={["1c", "4x", "300px", "300", "[auto_300px]", "$x"]} supportedFormRows={containIntrinsicWidthSupportedFormRows} globalKeywordRows={containIntrinsicWidthGlobalRows} />}
-      referenceNote="CSS keywords, TeaCSS-supported forms, and global keywords for contain-intrinsic-w."
+      title="contain-intrinsic-width"
+      intro="The physical width axis placeholder for skipped content."
+      examplesNote="Core contain-intrinsic-width examples: no placeholder, theme tokens, explicit widths, px shorthand, auto fallback forms, dynamic values, and cascade keywords."
+      reference={<ContainmentTokenReference property="contain-intrinsic-width" cssKeywordValues={["none"]} supportedFormValues={["1c", "4x", "300px", "300", "[auto_300px]", "$x"]} supportedFormRows={containIntrinsicWidthSupportedFormRows} globalKeywordRows={containIntrinsicWidthGlobalRows} />}
+      referenceNote="CSS keywords, TeaCSS-supported forms, and global keywords for contain-intrinsic-width."
     >
       <ContainmentCoreExamples
         groups={[
@@ -1046,11 +1046,11 @@ export function ContainIntrinsicWidthDemo() {
 export function ContainIntrinsicHeightDemo() {
   return (
     <DemoCanvasWithReference
-      title="contain-intrinsic-h"
-      intro="The height axis of contain-intrinsic-size: placeholder height for skipped content."
-      examplesNote="Core contain-intrinsic-h examples: no placeholder, theme tokens, explicit heights, px shorthand, auto fallback forms, dynamic values, and cascade keywords."
-      reference={<ContainmentTokenReference property="contain-intrinsic-h" cssKeywordValues={["none"]} supportedFormValues={["1c", "4x", "200px", "200", "[auto_200px]", "$x"]} supportedFormRows={containIntrinsicHeightSupportedFormRows} globalKeywordRows={containIntrinsicHeightGlobalRows} />}
-      referenceNote="CSS keywords, TeaCSS-supported forms, and global keywords for contain-intrinsic-h."
+      title="contain-intrinsic-height"
+      intro="The physical height axis placeholder for skipped content."
+      examplesNote="Core contain-intrinsic-height examples: no placeholder, theme tokens, explicit heights, px shorthand, auto fallback forms, dynamic values, and cascade keywords."
+      reference={<ContainmentTokenReference property="contain-intrinsic-height" cssKeywordValues={["none"]} supportedFormValues={["1c", "4x", "200px", "200", "[auto_200px]", "$x"]} supportedFormRows={containIntrinsicHeightSupportedFormRows} globalKeywordRows={containIntrinsicHeightGlobalRows} />}
+      referenceNote="CSS keywords, TeaCSS-supported forms, and global keywords for contain-intrinsic-height."
     >
       <ContainmentCoreExamples
         groups={[
@@ -1141,11 +1141,11 @@ export function ContainIntrinsicHeightDemo() {
 export function ContainIntrinsicBlockSizeDemo() {
   return (
     <DemoCanvasWithReference
-      title="contain-intrinsic-y-size"
+      title="contain-intrinsic-block-size"
       intro="Logical block-axis placeholder size for skipped content. In horizontal writing modes, this is height."
-      examplesNote="Core contain-intrinsic-y-size examples: no placeholder, theme tokens, explicit block sizes, px shorthand, auto fallback forms, dynamic values, and cascade keywords."
-      reference={<ContainmentTokenReference property="contain-intrinsic-y-size" cssKeywordValues={["none"]} supportedFormValues={["2c", "3x", "100px", "100", "[auto_100px]", "$x"]} supportedFormRows={containIntrinsicBlockSizeSupportedFormRows} globalKeywordRows={containIntrinsicBlockSizeGlobalRows} />}
-      referenceNote="CSS keywords, TeaCSS-supported forms, and global keywords for contain-intrinsic-y-size."
+      examplesNote="Core contain-intrinsic-block-size examples: no placeholder, theme tokens, explicit block sizes, px shorthand, auto fallback forms, dynamic values, and cascade keywords."
+      reference={<ContainmentTokenReference property="contain-intrinsic-block-size" cssKeywordValues={["none"]} supportedFormValues={["2c", "3x", "100px", "100", "[auto_100px]", "$x"]} supportedFormRows={containIntrinsicBlockSizeSupportedFormRows} globalKeywordRows={containIntrinsicBlockSizeGlobalRows} />}
+      referenceNote="CSS keywords, TeaCSS-supported forms, and global keywords for contain-intrinsic-block-size."
     >
       <ContainmentCoreExamples
         groups={[
@@ -1236,11 +1236,11 @@ export function ContainIntrinsicBlockSizeDemo() {
 export function ContainIntrinsicInlineSizeDemo() {
   return (
     <DemoCanvasWithReference
-      title="contain-intrinsic-x-size"
+      title="contain-intrinsic-inline-size"
       intro="Logical inline-axis placeholder size for skipped content. In horizontal writing modes, this is width."
-      examplesNote="Core contain-intrinsic-x-size examples: no placeholder, theme tokens, explicit inline sizes, px shorthand, auto fallback forms, dynamic values, and cascade keywords."
-      reference={<ContainmentTokenReference property="contain-intrinsic-x-size" cssKeywordValues={["none"]} supportedFormValues={["2c", "3x", "50px", "50", "[auto_50px]", "$x"]} supportedFormRows={containIntrinsicInlineSizeSupportedFormRows} globalKeywordRows={containIntrinsicInlineSizeGlobalRows} />}
-      referenceNote="CSS keywords, TeaCSS-supported forms, and global keywords for contain-intrinsic-x-size."
+      examplesNote="Core contain-intrinsic-inline-size examples: no placeholder, theme tokens, explicit inline sizes, px shorthand, auto fallback forms, dynamic values, and cascade keywords."
+      reference={<ContainmentTokenReference property="contain-intrinsic-inline-size" cssKeywordValues={["none"]} supportedFormValues={["2c", "3x", "50px", "50", "[auto_50px]", "$x"]} supportedFormRows={containIntrinsicInlineSizeSupportedFormRows} globalKeywordRows={containIntrinsicInlineSizeGlobalRows} />}
+      referenceNote="CSS keywords, TeaCSS-supported forms, and global keywords for contain-intrinsic-inline-size."
     >
       <ContainmentCoreExamples
         groups={[

@@ -79,6 +79,22 @@ describe("audit-standard-stories", () => {
     expect(storySource).not.toContain('standardStory("gutters", "row-gap"');
   });
 
+  it("keeps contain intrinsic pages named by emitted CSS properties", () => {
+    const properties = uniqueProperties(categories.containments);
+    const storySource = readFileSync(new URL("../stories/containments/containments.stories.tsx", import.meta.url), "utf8");
+    const stories = parseStandardStories(storySource);
+
+    expect(properties[4]).toEqual("contain-intrinsic-width");
+    expect(properties[5]).toEqual("contain-intrinsic-height");
+    expect(properties[6]).toEqual("contain-intrinsic-block-size");
+    expect(properties[7]).toEqual("contain-intrinsic-inline-size");
+
+    expect(stories[4]).toEqual({ category: "containments", property: "contain-intrinsic-width", demo: "ContainIntrinsicWidthDemo" });
+    expect(stories[5]).toEqual({ category: "containments", property: "contain-intrinsic-height", demo: "ContainIntrinsicHeightDemo" });
+    expect(stories[6]).toEqual({ category: "containments", property: "contain-intrinsic-block-size", demo: "ContainIntrinsicBlockSizeDemo" });
+    expect(stories[7]).toEqual({ category: "containments", property: "contain-intrinsic-inline-size", demo: "ContainIntrinsicInlineSizeDemo" });
+  });
+
   it("audits the current standard story surface", () => {
     const audit = createStandardStoryAudit();
 

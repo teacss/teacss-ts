@@ -962,7 +962,7 @@ Group order:
 | `container-name:main` | `container-name:main;` |
 | `container-name:card` | `container-name:card;` |
 
-### contain-intrinsic-w
+### contain-intrinsic-width
 
 | 名称 | 结果 |
 |---|---|
@@ -973,7 +973,7 @@ Group order:
 | `contain-intrinsic-w:300` | `contain-intrinsic-width:300px;` |
 | `contain-intrinsic-w:[auto_300px]` | `contain-intrinsic-width:auto 300px;` |
 
-### contain-intrinsic-h
+### contain-intrinsic-height
 
 | 名称 | 结果 |
 |---|---|
@@ -984,7 +984,7 @@ Group order:
 | `contain-intrinsic-h:200` | `contain-intrinsic-height:200px;` |
 | `contain-intrinsic-h:[auto_200px]` | `contain-intrinsic-height:auto 200px;` |
 
-### contain-intrinsic-y-size
+### contain-intrinsic-block-size
 
 | 名称 | 结果 |
 |---|---|
@@ -995,7 +995,7 @@ Group order:
 | `contain-intrinsic-y-size:100` | `contain-intrinsic-block-size:100px;` |
 | `contain-intrinsic-y-size:[auto_100px]` | `contain-intrinsic-block-size:auto 100px;` |
 
-### contain-intrinsic-x-size
+### contain-intrinsic-inline-size
 
 | 名称 | 结果 |
 |---|---|
