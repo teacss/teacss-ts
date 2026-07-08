@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { ScrollbarColorDemo, ScrollMarginDemo, ScrollMarkerGroupDemo, ScrollPaddingDemo, ScrollSnapAlignDemo, ScrollSnapStopDemo, ScrollSnapTypeDemo, ScrollTargetGroupDemo } from "./ScrollingDemo";
+import { OverscrollBehaviorDemo, ScrollbarColorDemo, ScrollMarginDemo, ScrollMarkerGroupDemo, ScrollPaddingDemo, ScrollSnapAlignDemo, ScrollSnapStopDemo, ScrollSnapTypeDemo, ScrollTargetGroupDemo } from "./ScrollingDemo";
 
 function hasStandaloneToken(html: string, token: string) {
   const escaped = token.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -86,6 +86,29 @@ describe("ScrollPaddingDemo", () => {
     expect(html.includes('data-reference-subgroup="scroll-p-a"')).toEqual(true);
     expect(html.includes(">scroll-padding-left + scroll-padding-right</p>")).toEqual(true);
     expect(html.includes(">scroll-padding-inline</p>")).toEqual(true);
+  });
+});
+
+describe("OverscrollBehaviorDemo", () => {
+  it("organizes token references by overscroll CSS property and axis prefix", () => {
+    const html = renderToStaticMarkup(<OverscrollBehaviorDemo />);
+
+    expect(html.includes("overscroll:contain")).toEqual(true);
+    expect(html.includes("overscroll-x:contain")).toEqual(true);
+    expect(html.includes("overscroll-y:none")).toEqual(true);
+    expect(html.includes("overscroll-a:contain")).toEqual(true);
+    expect(html.includes("overscroll-c:none")).toEqual(true);
+    expect(html.includes("overscroll-behavior:contain")).toEqual(false);
+    expect(html.includes('data-reference-subgroup="overscroll"')).toEqual(true);
+    expect(html.includes('data-reference-subgroup="overscroll-x"')).toEqual(true);
+    expect(html.includes('data-reference-subgroup="overscroll-y"')).toEqual(true);
+    expect(html.includes('data-reference-subgroup="overscroll-a"')).toEqual(true);
+    expect(html.includes('data-reference-subgroup="overscroll-c"')).toEqual(true);
+    expect(html.includes(">overscroll-behavior</p>")).toEqual(true);
+    expect(html.includes(">overscroll-behavior-x</p>")).toEqual(true);
+    expect(html.includes(">overscroll-behavior-y</p>")).toEqual(true);
+    expect(html.includes(">overscroll-behavior-inline</p>")).toEqual(true);
+    expect(html.includes(">overscroll-behavior-block</p>")).toEqual(true);
   });
 });
 
