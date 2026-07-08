@@ -51,23 +51,23 @@ describe("MarginDemo", () => {
 });
 
 describe("InsetDemo", () => {
-  it("keeps inset under spacing with logical axis subgroups", () => {
+  it("keeps inset under spacing with i-prefixed logical axis subgroups", () => {
     const html = renderToStaticMarkup(<InsetDemo />);
 
     expect(html.includes("All sides")).toEqual(true);
     expect(html.includes("Physical edges")).toEqual(true);
     expect(html.includes("Supported value forms")).toEqual(true);
-    expect(html.includes("inset-x:* writes logical inline offsets")).toEqual(true);
-    expect(html.includes('data-reference-subgroup="inset-s"')).toEqual(true);
-    expect(html.includes('data-reference-subgroup="inset-d"')).toEqual(true);
+    expect(html.includes("i-x:* writes logical inline offsets")).toEqual(true);
+    expect(html.includes('data-reference-subgroup="i-s"')).toEqual(true);
+    expect(html.includes('data-reference-subgroup="i-d"')).toEqual(true);
     expect(html.includes(">inset-inline-start</p>")).toEqual(true);
     expect(html.includes(">inset-block-end</p>")).toEqual(true);
-    expect(html.includes("inset:4x")).toEqual(true);
-    expect(html.includes("inset-r:2x")).toEqual(true);
-    expect(html.includes("inset-s:2x")).toEqual(true);
-    expect(html.includes("inset-d:2x")).toEqual(true);
-    expect(html.includes("inset-t:auto")).toEqual(true);
-    expect(html.includes("inset-t:full")).toEqual(true);
+    expect(html.includes("i:4x")).toEqual(true);
+    expect(html.includes("i-r:2x")).toEqual(true);
+    expect(html.includes("i-s:2x")).toEqual(true);
+    expect(html.includes("i-d:2x")).toEqual(true);
+    expect(html.includes("i-t:auto")).toEqual(true);
+    expect(html.includes("i-t:full")).toEqual(true);
     expect(html.includes("top:auto")).toEqual(false);
     expect(html.includes("right:2x")).toEqual(false);
     expect(html.includes("inset-inline-start:2x")).toEqual(false);

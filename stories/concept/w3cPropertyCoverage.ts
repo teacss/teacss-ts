@@ -3866,9 +3866,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "inset:"
+          "i:"
         ],
-        "note": "Supported because `inset` is a common CSS shorthand that authors use as one coherent layout and positioning control, not as an accidental bundle of unrelated declarations. TeaCSS exposes it as `inset:` only where that authoring intent is clearer than forcing several separate classes; related longhands remain available when order or override control matters. It changes box geometry or placement in a way authors routinely combine with other utilities, so a direct TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `inset` is a common CSS shorthand that authors use as one coherent layout and positioning control, not as an accidental bundle of unrelated declarations. TeaCSS exposes it through the `i:` prefix, matching the compact spacing-family convention used by `p:` for padding. It changes box geometry or placement in a way authors routinely combine with other utilities, so a direct TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "inset-block",
@@ -3876,9 +3876,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "inset-y:"
+          "i-y:"
         ],
-        "note": "Supported because `inset-block` is a common CSS shorthand that authors use as one coherent layout and positioning control, not as an accidental bundle of unrelated declarations. TeaCSS exposes it through `inset-y:` inside the spacing-owned inset family so public syntax follows the logical axis contract while emitting the CSS inset-block property. It changes box geometry or placement in a way authors routinely combine with spacing utilities, so the TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `inset-block` is a common CSS shorthand that authors use as one coherent layout and positioning control, not as an accidental bundle of unrelated declarations. TeaCSS exposes it through `i-y:` inside the spacing-owned inset family so public syntax follows the logical axis contract while emitting the CSS inset-block property. It changes box geometry or placement in a way authors routinely combine with spacing utilities, so the TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "inset-block-end",
@@ -3886,9 +3886,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "inset-d:"
+          "i-d:"
         ],
-        "note": "Supported because `inset-block-end` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it through `inset-d:` inside the spacing-owned inset family, using d for block-end while emitting inset-block-end. It changes box geometry or placement in a way authors routinely combine with spacing utilities, so the TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `inset-block-end` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it through `i-d:` inside the spacing-owned inset family, using d for block-end while emitting inset-block-end. It changes box geometry or placement in a way authors routinely combine with spacing utilities, so the TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "inset-block-start",
@@ -3896,9 +3896,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "inset-u:"
+          "i-u:"
         ],
-        "note": "Supported because `inset-block-start` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it through `inset-u:` inside the spacing-owned inset family, using u for block-start while emitting inset-block-start. It changes box geometry or placement in a way authors routinely combine with spacing utilities, so the TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `inset-block-start` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it through `i-u:` inside the spacing-owned inset family, using u for block-start while emitting inset-block-start. It changes box geometry or placement in a way authors routinely combine with spacing utilities, so the TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "inset-inline",
@@ -3906,9 +3906,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "inset-x:"
+          "i-x:"
         ],
-        "note": "Supported because `inset-inline` is a common CSS shorthand that authors use as one coherent layout and positioning control, not as an accidental bundle of unrelated declarations. TeaCSS exposes it through `inset-x:` inside the spacing-owned inset family so public syntax follows the logical axis contract while emitting the CSS inset-inline property. It changes box geometry or placement in a way authors routinely combine with spacing utilities, so the TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `inset-inline` is a common CSS shorthand that authors use as one coherent layout and positioning control, not as an accidental bundle of unrelated declarations. TeaCSS exposes it through `i-x:` inside the spacing-owned inset family so public syntax follows the logical axis contract while emitting the CSS inset-inline property. It changes box geometry or placement in a way authors routinely combine with spacing utilities, so the TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "inset-inline-end",
@@ -3916,9 +3916,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "inset-e:"
+          "i-e:"
         ],
-        "note": "Supported because `inset-inline-end` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it through `inset-e:` inside the spacing-owned inset family, using e for inline-end while emitting inset-inline-end. It changes box geometry or placement in a way authors routinely combine with spacing utilities, so the TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `inset-inline-end` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it through `i-e:` inside the spacing-owned inset family, using e for inline-end while emitting inset-inline-end. It changes box geometry or placement in a way authors routinely combine with spacing utilities, so the TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "inset-inline-start",
@@ -3926,9 +3926,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "inset-s:"
+          "i-s:"
         ],
-        "note": "Supported because `inset-inline-start` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it through `inset-s:` inside the spacing-owned inset family, using s for inline-start while emitting inset-inline-start. It changes box geometry or placement in a way authors routinely combine with spacing utilities, so the TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `inset-inline-start` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it through `i-s:` inside the spacing-owned inset family, using s for inline-start while emitting inset-inline-start. It changes box geometry or placement in a way authors routinely combine with spacing utilities, so the TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "margin-block",
@@ -4842,9 +4842,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "inset-b:"
+          "i-b:"
         ],
-        "note": "Supported through the spacing-owned physical inset token `inset-b:`. TeaCSS does not keep the direct `bottom:` property token because positioned physical edges must share the `inset-*` family grammar; the emitted declaration remains `bottom`. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported through the spacing-owned physical inset token `i-b:`. TeaCSS does not keep the direct `bottom:` property token because positioned physical edges must share the `i-*` family grammar; the emitted declaration remains `bottom`. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "left",
@@ -4852,9 +4852,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "inset-l:"
+          "i-l:"
         ],
-        "note": "Supported through the spacing-owned physical inset token `inset-l:`. TeaCSS does not keep the direct `left:` property token because positioned physical edges must share the `inset-*` family grammar; the emitted declaration remains `left`. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported through the spacing-owned physical inset token `i-l:`. TeaCSS does not keep the direct `left:` property token because positioned physical edges must share the `i-*` family grammar; the emitted declaration remains `left`. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "position",
@@ -4872,9 +4872,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "inset-r:"
+          "i-r:"
         ],
-        "note": "Supported through the spacing-owned physical inset token `inset-r:`. TeaCSS does not keep the direct `right:` property token because positioned physical edges must share the `inset-*` family grammar; the emitted declaration remains `right`. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported through the spacing-owned physical inset token `i-r:`. TeaCSS does not keep the direct `right:` property token because positioned physical edges must share the `i-*` family grammar; the emitted declaration remains `right`. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "top",
@@ -4882,9 +4882,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "inset-t:"
+          "i-t:"
         ],
-        "note": "Supported through the spacing-owned physical inset token `inset-t:`. TeaCSS does not keep the direct `top:` property token because positioned physical edges must share the `inset-*` family grammar; the emitted declaration remains `top`. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported through the spacing-owned physical inset token `i-t:`. TeaCSS does not keep the direct `top:` property token because positioned physical edges must share the `i-*` family grammar; the emitted declaration remains `top`. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       }
     ],
     "supported": 5,

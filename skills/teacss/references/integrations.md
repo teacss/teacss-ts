@@ -137,7 +137,7 @@ Use `@teacss/preset-icons` for pure CSS Iconify utilities:
 ```
 
 ```html
-<span class="i:carbon-sun"></span>
+<span class="i-carbon-sun"></span>
 ```
 
 Install the Iconify JSON package for the collections you use, for example

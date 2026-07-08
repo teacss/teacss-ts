@@ -183,17 +183,17 @@ const groupedCssKeywordProperties = {
 
 const groupedPrefixReferenceProperties = {
   inset: [
-    { title: "inset", dataValue: "inset", prefix: "inset:" },
-    { title: "inset-inline", dataValue: "inset-x", prefix: "inset-x:" },
-    { title: "inset-block", dataValue: "inset-y", prefix: "inset-y:" },
-    { title: "inset-inline-start", dataValue: "inset-s", prefix: "inset-s:" },
-    { title: "inset-inline-end", dataValue: "inset-e", prefix: "inset-e:" },
-    { title: "inset-block-start", dataValue: "inset-u", prefix: "inset-u:" },
-    { title: "inset-block-end", dataValue: "inset-d", prefix: "inset-d:" },
-    { title: "top", dataValue: "inset-t", prefix: "inset-t:" },
-    { title: "right", dataValue: "inset-r", prefix: "inset-r:" },
-    { title: "bottom", dataValue: "inset-b", prefix: "inset-b:" },
-    { title: "left", dataValue: "inset-l", prefix: "inset-l:" },
+    { title: "inset", dataValue: "i", prefix: "i:" },
+    { title: "inset-inline", dataValue: "i-x", prefix: "i-x:" },
+    { title: "inset-block", dataValue: "i-y", prefix: "i-y:" },
+    { title: "inset-inline-start", dataValue: "i-s", prefix: "i-s:" },
+    { title: "inset-inline-end", dataValue: "i-e", prefix: "i-e:" },
+    { title: "inset-block-start", dataValue: "i-u", prefix: "i-u:" },
+    { title: "inset-block-end", dataValue: "i-d", prefix: "i-d:" },
+    { title: "top", dataValue: "i-t", prefix: "i-t:" },
+    { title: "right", dataValue: "i-r", prefix: "i-r:" },
+    { title: "bottom", dataValue: "i-b", prefix: "i-b:" },
+    { title: "left", dataValue: "i-l", prefix: "i-l:" },
   ],
 } as const;
 

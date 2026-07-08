@@ -97,7 +97,7 @@ corner-se-shape:scoop  /* corner-start-end-shape */
 已实现并 review-locked 的合同不能被这份词典直接覆盖:
 
 - Spacing / sizing 已通过人工检查并锁定。修改 `p-s:` / `p-e:` / `p-u:` / `p-d:`、`m-s:` / `m-e:` / `m-u:` / `m-d:` 或 `x-size:` / `y-size:` 前,必须先获得明确批准。
-- Inset 当前使用 `inset-x:` / `inset-y:`、`inset-s:` / `inset-e:` / `inset-u:` / `inset-d:` 和 `inset-t:` / `inset-r:` / `inset-b:` / `inset-l:`;直接 `top:` / `right:` / `bottom:` / `left:` 不作为 TeaCSS token 保留。
+- Inset 当前使用 compact `i` prefix:`i-x:` / `i-y:`、`i-s:` / `i-e:` / `i-u:` / `i-d:` 和 `i-t:` / `i-r:` / `i-b:` / `i-l:`;直接 `top:` / `right:` / `bottom:` / `left:` 不作为 TeaCSS token 保留。
 - Radius 当前使用 `radius-t:` / `radius-r:` / `radius-b:` / `radius-l:`、`radius-s:` / `radius-e:` / `radius-u:` / `radius-d:` 和 `radius-ss:` / `radius-se:` / `radius-es:` / `radius-ee:`。
 - CSS Borders 4 `corner` / `corner-shape` 当前使用 radius-style 短写:`corner-t:` / `corner-r:` / `corner-b:` / `corner-l:` 表达 physical side,`corner-s:` / `corner-e:` / `corner-u:` / `corner-d:` 表达 logical side,`corner-tl:` / `corner-tr:` / `corner-br:` / `corner-bl:` 表达 physical single-corner,`corner-ss:` / `corner-se:` / `corner-es:` / `corner-ee:` 表达 logical single-corner;`corner-*-shape:` 使用同一套后缀。完整方向属性名如 `corner-top:`、`corner-inline-start:`、`corner-top-left:` 不保留 alias。
 - Border line、overflow clip margin、scroll margin 和 scroll padding 当前使用同一套全局 direction map:`x` / `y` 表示 logical axis,`s` / `e` / `u` / `d` 表示 logical edge,`t` / `r` / `b` / `l` 表示 physical side。

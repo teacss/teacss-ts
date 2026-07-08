@@ -58,7 +58,7 @@ function createSpacingRule(matcher: RegExp, property: "padding" | "margin", auto
 }
 
 // Inset values mirror the spacing scale for integers/named keys, but fractions
-// and `full` resolve to containing-block percentages (`inset-t:1/2` -> 50%).
+// and `full` resolve to containing-block percentages (`i-t:1/2` -> 50%).
 function resolveInsetValue(size: string, theme: Theme): string | number | undefined {
   if (size === "full" || /^-?\d+\/\d+$/.test(size)) {
     const pct = h.fraction(size);
@@ -68,7 +68,7 @@ function resolveInsetValue(size: string, theme: Theme): string | number | undefi
 }
 
 function edgeAutocomplete(token?: InsetEdgeToken): string[] {
-  const tokens = token == null ? ["inset", "inset-(s|e|u|d|x|y|t|r|b|l)"] : [token];
+  const tokens = token == null ? ["i", "i-(s|e|u|d|x|y|t|r|b|l)"] : [token];
   return tokens.flatMap((item) => [`${item}:<multiplier>`, `${item}:<num>`, `${item}:auto`, `${item}:full`]);
 }
 
@@ -90,7 +90,7 @@ export const spacing: Rule<Theme>[] = [
   createSpacingRule(/^p(?:-(s|e|u|d|x|y|r|l|t|b))?:(.+)$/, "padding", ["p:<multiplier>", "p-(x|y|s|e|u|d|t|r|b|l):<multiplier>", "p:0", "p-(x|y|s|e|u|d|t|r|b|l):0", "p:<num>", "p-(x|y|s|e|u|d|t|r|b|l):<num>"]),
   createSpacingRule(/^m(?:-(s|e|u|d|x|y|r|l|t|b))?:(.+)$/, "margin", ["m:<multiplier>", "m-(x|y|s|e|u|d|t|r|b|l):<multiplier>", "m:auto", "m-(x|y|s|e|u|d|t|r|b|l):auto", "m:0", "m-(x|y|s|e|u|d|t|r|b|l):0", "m:<num>", "m-(x|y|s|e|u|d|t|r|b|l):<num>"]),
 
-  createInsetEdgeRule(/^inset(?:-(s|e|u|d|x|y|t|r|b|l))?:(.+)$/),
+  createInsetEdgeRule(/^i(?:-(s|e|u|d|x|y|t|r|b|l))?:(.+)$/),
 
   [/^space-(x|y):(.+)$/, handlerSpace, { autocomplete: ["space-(x|y):$spacing", "space-(x|y):reverse"] }],
 ];

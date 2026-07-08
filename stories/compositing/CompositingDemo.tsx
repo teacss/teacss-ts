@@ -196,12 +196,12 @@ export function IsolationDemo() {
             note: "It has no standalone visual effect; it matters when descendants blend, overlap, or stack.",
             samples: [
               <div key="auto" data-compositing-subject="isolation:auto" className="isolation:auto relative" style={{ ...frame, height: 48, position: "relative" }}>
-                <span className="absolute inset-t:2x inset-l:2x" style={{ ...chip, position: "absolute", top: 8, left: 8 }}>
+                <span className="absolute i-t:2x i-l:2x" style={{ ...chip, position: "absolute", top: 8, left: 8 }}>
                   auto
                 </span>
               </div>,
               <div key="isolate" data-compositing-subject="isolation:isolate" className="isolation:isolate relative" style={{ ...frame, height: 48, position: "relative" }}>
-                <span className="absolute inset-t:2x inset-l:2x" style={{ ...chip, position: "absolute", top: 8, left: 8 }}>
+                <span className="absolute i-t:2x i-l:2x" style={{ ...chip, position: "absolute", top: 8, left: 8 }}>
                   isolated
                 </span>
               </div>,

@@ -149,17 +149,17 @@ const textDecorationSkipAtoms = ["text-decoration-skip-self", "text-decoration-s
 const verticalAlignAtoms = ["baseline-source", "alignment-baseline", "baseline-shift"];
 
 const insetOverlaps: Overlaps = {
-  inset: ["inset-inline-start", "inset-inline-end", "inset-block-start", "inset-block-end", "top", "right", "bottom", "left"],
-  "inset-x": ["inset-inline-start", "inset-inline-end"],
-  "inset-y": ["inset-block-start", "inset-block-end"],
-  "inset-s": ["inset-inline-start"],
-  "inset-e": ["inset-inline-end"],
-  "inset-u": ["inset-block-start"],
-  "inset-d": ["inset-block-end"],
-  "inset-t": ["top"],
-  "inset-r": ["right"],
-  "inset-b": ["bottom"],
-  "inset-l": ["left"],
+  i: ["inset-inline-start", "inset-inline-end", "inset-block-start", "inset-block-end", "top", "right", "bottom", "left"],
+  "i-x": ["inset-inline-start", "inset-inline-end"],
+  "i-y": ["inset-block-start", "inset-block-end"],
+  "i-s": ["inset-inline-start"],
+  "i-e": ["inset-inline-end"],
+  "i-u": ["inset-block-start"],
+  "i-d": ["inset-block-end"],
+  "i-t": ["top"],
+  "i-r": ["right"],
+  "i-b": ["bottom"],
+  "i-l": ["left"],
 };
 
 const filterComponentAtoms = {

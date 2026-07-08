@@ -502,10 +502,10 @@ function PositionTokenRow({ tokens }: { tokens: readonly string[] }) {
 function PositionFlowSample({ className, label }: { className: string; label: string }) {
   return (
     <div style={positionSample}>
-      <PositionTokenRow tokens={[className, "inset-t:1x", "inset-l:2x"]} />
+      <PositionTokenRow tokens={[className, "i-t:1x", "i-l:2x"]} />
       <div style={{ ...positionSurface, minHeight: 86, display: "flex", gap: 8, alignItems: "center" }}>
         <span style={{ ...box, opacity: 0.52 }}>before</span>
-        <span className={`${className} inset-t:1x inset-l:2x`} style={box}>
+        <span className={`${className} i-t:1x i-l:2x`} style={box}>
           {label}
         </span>
         <span style={{ ...box, opacity: 0.52 }}>after</span>
@@ -517,13 +517,13 @@ function PositionFlowSample({ className, label }: { className: string; label: st
 function PositionCornerSample({ containerClassName, childClassName }: { containerClassName: string; childClassName: string }) {
   return (
     <div style={positionSample}>
-      <PositionTokenRow tokens={[containerClassName, childClassName, "inset-t:2x", "inset-r:2x"]} />
+      <PositionTokenRow tokens={[containerClassName, childClassName, "i-t:2x", "i-r:2x"]} />
       <div className={containerClassName} style={{ ...positionSurface, minHeight: 104 }}>
         <span style={{ fontSize: 11.5, color: "color-mix(in oklab, currentColor 55%, transparent)" }}>containing block</span>
-        <span className={`${childClassName} inset-t:2x inset-r:2x z-index:10`} style={box}>
+        <span className={`${childClassName} i-t:2x i-r:2x z-index:10`} style={box}>
           top-right
         </span>
-        <span className={`${childClassName} inset-b:2x inset-l:2x z-index:10`} style={box}>
+        <span className={`${childClassName} i-b:2x i-l:2x z-index:10`} style={box}>
           bottom-left
         </span>
       </div>
@@ -534,10 +534,10 @@ function PositionCornerSample({ containerClassName, childClassName }: { containe
 function PositionFixedSample({ className }: { className: string }) {
   return (
     <div style={positionSample}>
-      <PositionTokenRow tokens={[className, "inset-t:2x", "inset-r:2x"]} />
+      <PositionTokenRow tokens={[className, "i-t:2x", "i-r:2x"]} />
       <div style={{ ...positionSurface, minHeight: 96, position: "relative", transform: "translateZ(0)" }}>
         <span style={{ fontSize: 11.5, color: "color-mix(in oklab, currentColor 55%, transparent)" }}>transformed viewport</span>
-        <span className={`${className} inset-t:2x inset-r:2x z-index:10`} style={box}>
+        <span className={`${className} i-t:2x i-r:2x z-index:10`} style={box}>
           fixed
         </span>
       </div>
@@ -548,9 +548,9 @@ function PositionFixedSample({ className }: { className: string }) {
 function PositionStickySample({ className }: { className: string }) {
   return (
     <div style={positionSample}>
-      <PositionTokenRow tokens={[className, "inset-t:0"]} />
+      <PositionTokenRow tokens={[className, "i-t:0"]} />
       <div style={{ ...positionSurface, height: 128, overflow: "auto", padding: 0 }}>
-        <div className={`${className} inset-t:0 z-index:10`} style={box}>
+        <div className={`${className} i-t:0 z-index:10`} style={box}>
           sticky header
         </div>
         <div style={{ padding: 8, display: "grid", gap: 6 }}>

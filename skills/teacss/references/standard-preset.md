@@ -26,7 +26,7 @@ context-dependent guessing.
 | Family | Examples |
 | --- | --- |
 | variable | `$gap:1rem`, `$brand:#0f766e`, `$x:$y|1rem` |
-| spacing | `p:4`, `p-x:4`, `p-s:1x`, `m:auto`, `m:-4`, `m-s:1x`, `space-x:4`, `inset-x:4`, `inset-s:1x`, `inset-t:4` |
+| spacing | `p:4`, `p-x:4`, `p-s:1x`, `m:auto`, `m:-4`, `m-s:1x`, `space-x:4`, `i-x:4`, `i-s:1x`, `i-t:4` |
 | sizing | `w:4`, `w:1/2`, `h:screen`, `x-size:full`, `min-y-size:4` |
 | layouts | `display:flex`, `hidden`, `box-sizing:border`, `float:left`, `z-index:10`, `anchor-name:--menu`, `position-try:flip-block` |
 | flexbox/grids/gutters | `flex-direction:row`, `flex:1`, `gap:4`, `gap-x:2`, `gap-y:4`, `grid-columns:3`, `grid-area:[a]` |
@@ -68,7 +68,7 @@ Spacing and many size rules consume the spacing scale:
 p:4 p-x:4 p-y:2 p-t:1 p-b:1 p-s:2 p-d:2
 m:4 m-x:auto m-t:-2 m-s:4
 space-x:4 space-y:2 space-x:reverse
-inset:4 inset-x:4 inset-y:2 inset-s:1x inset-t:4
+i:4 i-x:4 i-y:2 i-s:1x i-t:4
 w:4 w:1/2 w:full h:screen x-size:full
 ```
 
@@ -88,12 +88,12 @@ standard preset.
 `space-x:` and `space-y:` are logical child-spacing shorthands for inline and
 block axes. Use `space-x:reverse` or `space-y:reverse` for reversed child flow.
 
-Inside the inset spacing family, logical tokens use the same axis contract:
-`inset-x:`, `inset-y:`, `inset-s:`, `inset-e:`, `inset-u:`, and
-`inset-d:`. Physical positioned edges use `inset-t:`, `inset-r:`,
-`inset-b:`, and `inset-l:`. Direct CSS property tokens `top:`, `right:`,
+Inside the inset spacing family, logical tokens use compact `i` syntax with the same axis contract:
+`i-x:`, `i-y:`, `i-s:`, `i-e:`, `i-u:`, and
+`i-d:`. Physical positioned edges use `i-t:`, `i-r:`,
+`i-b:`, and `i-l:`. Direct CSS property tokens `top:`, `right:`,
 `bottom:`, and `left:` are not supported. Physical pairs should be written
-explicitly, such as `inset-l:4 inset-r:4`.
+explicitly, such as `i-l:4 i-r:4`.
 
 The same direction contract is used by helper-backed directional families such
 as border lines, overflow clip margin, scroll margin, and scroll padding:
