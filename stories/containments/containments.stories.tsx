@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { standardStory } from "../_vocab/standardStory";
-import { ContainDemo, ContainerNameDemo, ContainerTypeDemo, ContainIntrinsicBlockSizeDemo, ContainIntrinsicHeightDemo, ContainIntrinsicInlineSizeDemo, ContainIntrinsicSizeDemo, ContainIntrinsicWidthDemo, ContentVisibilityDemo } from "./ContainmentDemo";
+import { ContainDemo, ContainerNameDemo, ContainerTypeDemo, ContainIntrinsicBlockSizeDemo, ContainIntrinsicHeightDemo, ContainIntrinsicInlineSizeDemo, ContainIntrinsicSizeDemo, ContainIntrinsicWidthDemo, ContentVisibilityDemo, MinIntrinsicSizingDemo } from "./ContainmentDemo";
 
 const meta = {
   title: "standard/containments",
@@ -18,3 +18,4 @@ export const ContainIntrinsicWidth: Story = standardStory("containments", "conta
 export const ContainIntrinsicHeight: Story = standardStory("containments", "contain-intrinsic-height", ContainIntrinsicHeightDemo);
 export const ContainIntrinsicBlockSize: Story = standardStory("containments", "contain-intrinsic-block-size", ContainIntrinsicBlockSizeDemo);
 export const ContainIntrinsicInlineSize: Story = standardStory("containments", "contain-intrinsic-inline-size", ContainIntrinsicInlineSizeDemo);
+export const MinIntrinsicSizing: Story = standardStory("containments", "min-intrinsic-sizing", MinIntrinsicSizingDemo);

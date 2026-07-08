@@ -3408,44 +3408,6 @@
         "css": "max-block-size:none;"
       }
     ],
-    "min-intrinsic-sizing": [
-      {
-        "class": "min-intrinsic-sizing:legacy",
-        "css": "min-intrinsic-sizing:legacy;"
-      },
-      {
-        "class": "min-intrinsic-sizing:zero-if-scroll",
-        "css": "min-intrinsic-sizing:zero-if-scroll;"
-      },
-      {
-        "class": "min-intrinsic-sizing:zero-if-extrinsic",
-        "css": "min-intrinsic-sizing:zero-if-extrinsic;"
-      },
-      {
-        "class": "min-intrinsic-sizing:inherit",
-        "css": "min-intrinsic-sizing:inherit;"
-      },
-      {
-        "class": "min-intrinsic-sizing:initial",
-        "css": "min-intrinsic-sizing:initial;"
-      },
-      {
-        "class": "min-intrinsic-sizing:revert",
-        "css": "min-intrinsic-sizing:revert;"
-      },
-      {
-        "class": "min-intrinsic-sizing:revert-layer",
-        "css": "min-intrinsic-sizing:revert-layer;"
-      },
-      {
-        "class": "min-intrinsic-sizing:unset",
-        "css": "min-intrinsic-sizing:unset;"
-      },
-      {
-        "class": "min-intrinsic-sizing:[zero-if-scroll_zero-if-extrinsic]",
-        "css": "min-intrinsic-sizing:zero-if-scroll zero-if-extrinsic;"
-      }
-    ],
     "interpolate-size": [
       {
         "class": "interpolate-size:numeric-only",
@@ -11388,6 +11350,44 @@
       {
         "class": "contain-intrinsic-inline-size:[auto_50px]",
         "css": "contain-intrinsic-inline-size:auto 50px;"
+      }
+    ],
+    "min-intrinsic-sizing": [
+      {
+        "class": "min-intrinsic-sizing:legacy",
+        "css": "min-intrinsic-sizing:legacy;"
+      },
+      {
+        "class": "min-intrinsic-sizing:zero-if-scroll",
+        "css": "min-intrinsic-sizing:zero-if-scroll;"
+      },
+      {
+        "class": "min-intrinsic-sizing:zero-if-extrinsic",
+        "css": "min-intrinsic-sizing:zero-if-extrinsic;"
+      },
+      {
+        "class": "min-intrinsic-sizing:inherit",
+        "css": "min-intrinsic-sizing:inherit;"
+      },
+      {
+        "class": "min-intrinsic-sizing:initial",
+        "css": "min-intrinsic-sizing:initial;"
+      },
+      {
+        "class": "min-intrinsic-sizing:revert",
+        "css": "min-intrinsic-sizing:revert;"
+      },
+      {
+        "class": "min-intrinsic-sizing:revert-layer",
+        "css": "min-intrinsic-sizing:revert-layer;"
+      },
+      {
+        "class": "min-intrinsic-sizing:unset",
+        "css": "min-intrinsic-sizing:unset;"
+      },
+      {
+        "class": "min-intrinsic-sizing:[zero-if-scroll_zero-if-extrinsic]",
+        "css": "min-intrinsic-sizing:zero-if-scroll zero-if-extrinsic;"
       }
     ]
   },

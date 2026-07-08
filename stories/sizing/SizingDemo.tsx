@@ -39,18 +39,6 @@ const sizeViewportValues = ["screen", "dvw", "dvh", "lvw", "lvh", "svw", "svh"] 
 const sizeVariableAndArbitraryValues = ["$value", "[2px]", "$x|2px"] as const;
 const sizeSupportedFormValues = [...sizeNumericLengthValues, ...sizeAliasValues, ...sizeViewportValues, ...sizeVariableAndArbitraryValues] as const;
 const sizeOtherValues = [...sizeNumericLengthValues, ...sizeBaseCssKeywordValues, ...sizeAliasValues, ...sizeViewportValues, ...sizeVariableAndArbitraryValues] as const;
-const minIntrinsicSizingRows: RuleTokenRow[] = [
-  { className: "min-intrinsic-sizing:legacy", css: "min-intrinsic-sizing:legacy;" },
-  { className: "min-intrinsic-sizing:zero-if-scroll", css: "min-intrinsic-sizing:zero-if-scroll;" },
-  { className: "min-intrinsic-sizing:zero-if-extrinsic", css: "min-intrinsic-sizing:zero-if-extrinsic;" },
-  { className: "min-intrinsic-sizing:$value", css: "min-intrinsic-sizing:var(--value);" },
-  { className: "min-intrinsic-sizing:inherit", css: "min-intrinsic-sizing:inherit;" },
-  { className: "min-intrinsic-sizing:initial", css: "min-intrinsic-sizing:initial;" },
-  { className: "min-intrinsic-sizing:revert", css: "min-intrinsic-sizing:revert;" },
-  { className: "min-intrinsic-sizing:revert-layer", css: "min-intrinsic-sizing:revert-layer;" },
-  { className: "min-intrinsic-sizing:unset", css: "min-intrinsic-sizing:unset;" },
-  { className: "min-intrinsic-sizing:[zero-if-scroll_zero-if-extrinsic]", css: "min-intrinsic-sizing:zero-if-scroll zero-if-extrinsic;" },
-];
 const interpolateSizeRows: RuleTokenRow[] = [
   { className: "interpolate-size:numeric-only", css: "interpolate-size:numeric-only;" },
   { className: "interpolate-size:allow-keywords", css: "interpolate-size:allow-keywords;" },
@@ -62,8 +50,6 @@ const interpolateSizeRows: RuleTokenRow[] = [
   { className: "interpolate-size:revert-layer", css: "interpolate-size:revert-layer;" },
   { className: "interpolate-size:unset", css: "interpolate-size:unset;" },
 ];
-const minIntrinsicSizingKeywordValues = ["legacy", "zero-if-scroll", "zero-if-extrinsic"] as const;
-const minIntrinsicSizingSupportedFormValues = ["$value", "[zero-if-scroll_zero-if-extrinsic]"] as const;
 const interpolateSizeKeywordValues = ["numeric-only", "allow-keywords"] as const;
 const interpolateSizeSupportedFormValues = ["$value", "[allow-keywords]"] as const;
 
@@ -205,9 +191,6 @@ function keywordSizingGuidance(property: string, value: string) {
   if (value.startsWith("[") && value.endsWith("]")) return `Uses an arbitrary ${property} value; underscores inside brackets become spaces.`;
   if (property === "interpolate-size" && value === "numeric-only") return "Keeps interpolation numeric-only, so intrinsic size keywords do not animate.";
   if (property === "interpolate-size" && value === "allow-keywords") return "Allows supported intrinsic size keywords to participate in interpolation.";
-  if (property === "min-intrinsic-sizing" && value === "legacy") return "Uses the legacy minimum intrinsic sizing behavior.";
-  if (property === "min-intrinsic-sizing" && value === "zero-if-scroll") return "Lets scroll-container conditions reduce minimum intrinsic sizing to zero.";
-  if (property === "min-intrinsic-sizing" && value === "zero-if-extrinsic") return "Lets extrinsic sizing conditions reduce minimum intrinsic sizing to zero.";
   return `Sets ${property} to ${value}.`;
 }
 
@@ -324,70 +307,6 @@ function SizingPage({ title, intro, groups, exampleGroups }: { title: string; in
   );
 }
 
-const minIntrinsicSizingExampleCss = `
-[data-min-intrinsic-sizing-example] {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 10px;
-}
-
-[data-min-intrinsic-sizing-support] {
-  grid-column: 1 / -1;
-  padding: 7px 9px;
-  border: 1px solid color-mix(in oklab, currentColor 12%, transparent);
-  font-size: 12.5px;
-  line-height: 1.4;
-}
-
-[data-min-intrinsic-sizing-support="supported"] {
-  display: none;
-}
-
-@supports (min-intrinsic-sizing: zero-if-scroll) {
-  [data-min-intrinsic-sizing-support="unsupported"] {
-    display: none;
-  }
-
-  [data-min-intrinsic-sizing-support="supported"] {
-    display: block;
-  }
-}
-
-[data-min-intrinsic-sizing-case] {
-  display: grid;
-  gap: 7px;
-  min-width: 0;
-  overflow: hidden;
-  padding: 12px;
-  border: 1px solid color-mix(in oklab, currentColor 12%, transparent);
-  background: color-mix(in oklab, currentColor 3%, transparent);
-}
-
-[data-min-intrinsic-sizing-shell] {
-  inline-size: min-content;
-  max-inline-size: 100%;
-  padding: 6px;
-  border: 1px dashed color-mix(in oklab, currentColor 18%, transparent);
-  background: color-mix(in oklab, currentColor 4%, transparent);
-}
-
-[data-min-intrinsic-sizing-scroll-case],
-[data-min-intrinsic-sizing-extrinsic-case] {
-  overflow: auto;
-  padding: 7px 9px;
-  background: #0f766e;
-  color: #fff;
-  font-family: ${ruleMono};
-  font-size: 12px;
-  line-height: 1.3;
-  white-space: nowrap;
-}
-
-[data-min-intrinsic-sizing-extrinsic-case] {
-  inline-size: 132px;
-  max-inline-size: 132px;
-}
-`;
 const interpolateSizeExampleCss = `
 [data-interpolate-size-example] {
   display: grid;
@@ -438,36 +357,6 @@ const interpolateSizeExampleCss = `
   line-height: 1.45;
 }
 `;
-
-function MinIntrinsicSizingCase({ className, title, variant }: { className: string; title: string; variant: "scroll" | "extrinsic" }) {
-  const dataAttribute = variant === "scroll" ? "data-min-intrinsic-sizing-scroll-case" : "data-min-intrinsic-sizing-extrinsic-case";
-
-  return (
-    <div data-min-intrinsic-sizing-case="">
-      <PreviewLabel>{title}</PreviewLabel>
-      <div data-min-intrinsic-sizing-shell="">
-        <div {...{ [dataAttribute]: "" }} className={className}>
-          extraordinarily-long-unbreakable-content
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function MinIntrinsicSizingSamples() {
-  return (
-    <>
-      <style>{minIntrinsicSizingExampleCss}</style>
-      <div data-min-intrinsic-sizing-example="">
-        <div data-min-intrinsic-sizing-support="unsupported">This browser does not support min-intrinsic-sizing yet, so the demo shows the supported TeaCSS classes and the fallback layout.</div>
-        <div data-min-intrinsic-sizing-support="supported">The parent uses inline-size: min-content. zero-if-scroll lets the scroll container stop expanding that min-content contribution.</div>
-        <MinIntrinsicSizingCase className="min-intrinsic-sizing:legacy" title="legacy scroll container" variant="scroll" />
-        <MinIntrinsicSizingCase className="min-intrinsic-sizing:zero-if-scroll" title="zero-if-scroll" variant="scroll" />
-        <MinIntrinsicSizingCase className="min-intrinsic-sizing:zero-if-extrinsic" title="zero-if-extrinsic" variant="extrinsic" />
-      </div>
-    </>
-  );
-}
 
 function InterpolateSizeCase({ className, id, title }: { className: string; id: string; title: string }) {
   return (
@@ -725,24 +614,6 @@ export function BlockSizeDemo() {
         sizingExample("Supported value forms", "Block-size accepts viewport aliases, dynamic viewport units, exact bracket values, and CSS variables in addition to theme scales.", <BlockSizeValueFormsPreview />, "cards"),
       ]}
     />
-  );
-}
-
-export function MinIntrinsicSizingDemo() {
-  const title = "min-intrinsic-sizing";
-  const contributionNote = "The sample puts a scroll container inside a parent sized with inline-size: min-content. When supported, zero-if-scroll prevents the long scrollable content from inflating that parent contribution.";
-  const groups = [sizingExample("min-content contribution", contributionNote, <MinIntrinsicSizingSamples />)];
-
-  return (
-    <DemoCanvasWithReference
-      title={title}
-      intro="Min-intrinsic-sizing controls how scroll containers and extrinsic sizing affect minimum intrinsic size."
-      examplesNote="The example uses a min-content parent so scroll-container minimum intrinsic contributions can become visible where the browser supports the property."
-      reference={<TokenReferenceGroups groups={keywordSizingReferenceGroups(title, minIntrinsicSizingRows, minIntrinsicSizingKeywordValues, minIntrinsicSizingSupportedFormValues)} anchorPrefix={title} groupDataAttribute="data-family" />}
-      referenceNote={keywordSizingReferenceNote}
-    >
-      <SizingExamplesSection groups={groups} />
-    </DemoCanvasWithReference>
   );
 }
 

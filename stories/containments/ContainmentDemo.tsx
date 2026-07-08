@@ -3,7 +3,7 @@ import { cssWideGuidanceRows, cssWideKeywords } from "../_shared/cssWideKeywords
 import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
 import { demoChipClassName as chipClassName, demoFrameClassName as frameClassName, LabeledSample as Sample } from "../_shared/DemoPrimitives";
 import { cascadeGuidance, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
-import { type RuleReferenceGroup, ruleFrameClassName, rulePreviewRowClassName } from "../_shared/RuleTokenGallery";
+import { type RuleReferenceGroup, ruleFrameClassName, ruleMono, rulePreviewRowClassName } from "../_shared/RuleTokenGallery";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
 import { referenceRows, rowsByValue, withAdditionalRows } from "../_shared/tokenReferenceRows";
 import tables from "../_vocab/tables.generated.json";
@@ -25,6 +25,7 @@ const containerTypeSampleClassName = "flex:[1_1_190px] min-w:0";
 const containerTypeCardClassName = `${frameClassName} min-h:[62px] min-w:[168px]`;
 const containerNameSampleClassName = "flex:[1_1_390px] min-w:0";
 const containerNameCardClassName = `${frameClassName} box-sizing:border-box min-h:[62px] min-w:[168px] w:full`;
+const minIntrinsicSizingLabelStyle: CSSProperties = { fontFamily: ruleMono, fontSize: 12.5, color: "#0f766e", whiteSpace: "nowrap" };
 type ContainmentExampleGroup = CoreExampleGroup<ReactNode>;
 type ContainmentReferenceRow = {
   className: string;
@@ -245,6 +246,80 @@ const containIntrinsicInlineSizeGlobalRows: ContainmentReferenceRow[] = cssWideG
   value: row.className.slice(row.className.indexOf(":") + 1),
 }));
 
+const minIntrinsicSizingSupportedFormRows: ContainmentReferenceRow[] = [
+  {
+    className: "min-intrinsic-sizing:$value",
+    css: "min-intrinsic-sizing:var(--value);",
+    guidance: "Reads the minimum intrinsic sizing mode from a value-side CSS variable.",
+    value: "$value",
+  },
+];
+
+const minIntrinsicSizingExampleCss = `
+[data-min-intrinsic-sizing-example] {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+}
+
+[data-min-intrinsic-sizing-support] {
+  grid-column: 1 / -1;
+  padding: 7px 9px;
+  border: 1px solid color-mix(in oklab, currentColor 12%, transparent);
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+
+[data-min-intrinsic-sizing-support="supported"] {
+  display: none;
+}
+
+@supports (min-intrinsic-sizing: zero-if-scroll) {
+  [data-min-intrinsic-sizing-support="unsupported"] {
+    display: none;
+  }
+
+  [data-min-intrinsic-sizing-support="supported"] {
+    display: block;
+  }
+}
+
+[data-min-intrinsic-sizing-case] {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+  overflow: hidden;
+  padding: 12px;
+  border: 1px solid color-mix(in oklab, currentColor 12%, transparent);
+  background: color-mix(in oklab, currentColor 3%, transparent);
+}
+
+[data-min-intrinsic-sizing-shell] {
+  inline-size: min-content;
+  max-inline-size: 100%;
+  padding: 6px;
+  border: 1px dashed color-mix(in oklab, currentColor 18%, transparent);
+  background: color-mix(in oklab, currentColor 4%, transparent);
+}
+
+[data-min-intrinsic-sizing-scroll-case],
+[data-min-intrinsic-sizing-extrinsic-case] {
+  overflow: auto;
+  padding: 7px 9px;
+  background: #0f766e;
+  color: #fff;
+  font-family: ${ruleMono};
+  font-size: 12px;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+[data-min-intrinsic-sizing-extrinsic-case] {
+  inline-size: 132px;
+  max-inline-size: 132px;
+}
+`;
+
 function ContainBox({ children, className, label, style }: { children: ReactNode; className: string; label: ReactNode; style?: CSSProperties }) {
   return (
     <Sample label={label} className={containSampleClassName}>
@@ -312,6 +387,40 @@ function ContainIntrinsicInlineSizeBox({ children, className, label, skipped = t
         </div>
       </div>
     </Sample>
+  );
+}
+
+function MinIntrinsicSizingLabel({ children }: { children: string }) {
+  return <code style={minIntrinsicSizingLabelStyle}>{children}</code>;
+}
+
+function MinIntrinsicSizingCase({ className, title, variant }: { className: string; title: string; variant: "scroll" | "extrinsic" }) {
+  const dataAttribute = variant === "scroll" ? "data-min-intrinsic-sizing-scroll-case" : "data-min-intrinsic-sizing-extrinsic-case";
+
+  return (
+    <div data-min-intrinsic-sizing-case="">
+      <MinIntrinsicSizingLabel>{title}</MinIntrinsicSizingLabel>
+      <div data-min-intrinsic-sizing-shell="">
+        <div {...{ [dataAttribute]: "" }} className={className}>
+          extraordinarily-long-unbreakable-content
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function MinIntrinsicSizingSamples() {
+  return (
+    <>
+      <style>{minIntrinsicSizingExampleCss}</style>
+      <div data-min-intrinsic-sizing-example="">
+        <div data-min-intrinsic-sizing-support="unsupported">This browser does not support min-intrinsic-sizing yet, so the demo shows the supported TeaCSS classes and the fallback layout.</div>
+        <div data-min-intrinsic-sizing-support="supported">The parent uses inline-size: min-content. zero-if-scroll lets the scroll container stop expanding that min-content contribution.</div>
+        <MinIntrinsicSizingCase className="min-intrinsic-sizing:legacy" title="legacy scroll container" variant="scroll" />
+        <MinIntrinsicSizingCase className="min-intrinsic-sizing:zero-if-scroll" title="zero-if-scroll" variant="scroll" />
+        <MinIntrinsicSizingCase className="min-intrinsic-sizing:zero-if-extrinsic" title="zero-if-extrinsic" variant="extrinsic" />
+      </div>
+    </>
   );
 }
 
@@ -401,11 +510,23 @@ function intrinsicSizeGuidance(property: string, value: string) {
   return "Uses auto plus a fallback length so the browser may reuse the last rendered size, then fall back when no remembered size exists.";
 }
 
+function minIntrinsicSizingGuidance(value: string) {
+  const cascade = cascadeGuidance("min-intrinsic-sizing", value);
+  if (cascade) return cascade;
+  if (value === "legacy") return "Uses the legacy minimum intrinsic sizing behavior.";
+  if (value === "zero-if-scroll") return "Lets scroll-container conditions reduce minimum intrinsic sizing to zero.";
+  if (value === "zero-if-extrinsic") return "Lets extrinsic sizing conditions reduce minimum intrinsic sizing to zero.";
+  if (value.startsWith("[")) return "Combines minimum intrinsic sizing conditions with bracket syntax.";
+  if (value.startsWith("$")) return "Reads the minimum intrinsic sizing mode from a value-side CSS variable.";
+  return `Sets min-intrinsic-sizing to ${value}.`;
+}
+
 function containmentGuidance(property: string, value: string) {
   if (property === "contain") return containGuidance(value);
   if (property === "content-visibility") return contentVisibilityGuidance(value);
   if (property === "container-type") return containerTypeGuidance(value);
   if (property === "container-name") return containerNameGuidance(value);
+  if (property === "min-intrinsic-sizing") return minIntrinsicSizingGuidance(value);
   return intrinsicSizeGuidance(property, value);
 }
 
@@ -1154,6 +1275,28 @@ export function ContainIntrinsicInlineSizeDemo() {
                 unset
               </ContainIntrinsicInlineSizeBox>,
             ],
+          },
+        ]}
+      />
+    </DemoCanvasWithReference>
+  );
+}
+
+export function MinIntrinsicSizingDemo() {
+  return (
+    <DemoCanvasWithReference
+      title="min-intrinsic-sizing"
+      intro="Controls how scroll containers and extrinsic sizing affect an element's minimum intrinsic size."
+      examplesNote="The example uses a min-content parent so scroll-container minimum intrinsic contributions can become visible where the browser supports the property."
+      reference={<ContainmentTokenReference property="min-intrinsic-sizing" cssKeywordValues={["legacy", "zero-if-scroll", "zero-if-extrinsic"]} supportedFormValues={["[zero-if-scroll_zero-if-extrinsic]", "$value"]} supportedFormRows={minIntrinsicSizingSupportedFormRows} />}
+      referenceNote="CSS keywords, TeaCSS-supported forms, and global keywords for min-intrinsic-sizing."
+    >
+      <ContainmentCoreExamples
+        groups={[
+          {
+            title: "Min-content contribution",
+            note: "The sample puts a scroll container inside a parent sized with inline-size:min-content. When supported, zero-if-scroll prevents the long scrollable content from inflating that parent contribution.",
+            samples: [<MinIntrinsicSizingSamples key="min-content-contribution" />],
           },
         ]}
       />

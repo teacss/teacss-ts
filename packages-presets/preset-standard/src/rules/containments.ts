@@ -18,8 +18,10 @@ export const containments: Rule<Theme>[] = [
   // container-query DEFINITION. container-type: `normal | size | inline-size`;
   // container-name: `none | <custom-ident>+` (raw ident passthrough).
   ...makeStaticRules("container-type", constants.containerTypeValues),
+  ...makeStaticRules("min-intrinsic-sizing", constants.minIntrinsicSizingValues),
   [/^contain:(.+)$/, ([, v]) => ({ contain: h.bracket.cssvar(v) }), { autocomplete: "contain:[]" }],
   [/^content-vis:(.+)$/, ([, s]) => ({ "content-visibility": h.bracket.cssvar.global(s) }), { autocomplete: "content-vis:[]" }],
+  [/^min-intrinsic-sizing:(.+)$/, ([, v]) => ({ "min-intrinsic-sizing": h.bracket.cssvar.global(v) }), { autocomplete: ["min-intrinsic-sizing:legacy", "min-intrinsic-sizing:zero-if-scroll", "min-intrinsic-sizing:[]"] }],
   // contain-intrinsic-size / -width / -height / -block-size / -inline-size: W3C `auto? [ none | <length> ]`.
   // `none`→none, bare number→px (`300`→`300px`), `[auto_300px]`→`auto 300px`; `$var`/globals. One combined regex over the suffix.
   [

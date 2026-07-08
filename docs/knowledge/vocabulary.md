@@ -192,18 +192,6 @@ Group order:
 | `max-y-size:none` | `max-block-size:none;` |
 | … | Storybook 展示剩余 85 条生成示例 |
 
-### min-intrinsic-sizing
-
-| 名称 | 结果 |
-|---|---|
-| `min-intrinsic-sizing:legacy` | `min-intrinsic-sizing:legacy;` |
-| `min-intrinsic-sizing:zero-if-scroll` | `min-intrinsic-sizing:zero-if-scroll;` |
-| `min-intrinsic-sizing:zero-if-extrinsic` | `min-intrinsic-sizing:zero-if-extrinsic;` |
-| `min-intrinsic-sizing:inherit` | `min-intrinsic-sizing:inherit;` |
-| `min-intrinsic-sizing:initial` | `min-intrinsic-sizing:initial;` |
-| `min-intrinsic-sizing:revert` | `min-intrinsic-sizing:revert;` |
-| … | Storybook 展示剩余 3 条生成示例 |
-
 ### interpolate-size
 
 | 名称 | 结果 |
@@ -1030,6 +1018,18 @@ Group order:
 | `contain-intrinsic-inline-size:50px` | `contain-intrinsic-inline-size:50px;` |
 | `contain-intrinsic-inline-size:50` | `contain-intrinsic-inline-size:50px;` |
 | `contain-intrinsic-inline-size:[auto_50px]` | `contain-intrinsic-inline-size:auto 50px;` |
+
+### min-intrinsic-sizing
+
+| 名称 | 结果 |
+|---|---|
+| `min-intrinsic-sizing:legacy` | `min-intrinsic-sizing:legacy;` |
+| `min-intrinsic-sizing:zero-if-scroll` | `min-intrinsic-sizing:zero-if-scroll;` |
+| `min-intrinsic-sizing:zero-if-extrinsic` | `min-intrinsic-sizing:zero-if-extrinsic;` |
+| `min-intrinsic-sizing:inherit` | `min-intrinsic-sizing:inherit;` |
+| `min-intrinsic-sizing:initial` | `min-intrinsic-sizing:initial;` |
+| `min-intrinsic-sizing:revert` | `min-intrinsic-sizing:revert;` |
+| … | Storybook 展示剩余 3 条生成示例 |
 
 
 ## tables

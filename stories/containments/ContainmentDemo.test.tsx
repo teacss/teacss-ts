@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { ContainDemo, ContainerNameDemo, ContainerTypeDemo, ContainIntrinsicBlockSizeDemo, ContainIntrinsicHeightDemo, ContainIntrinsicInlineSizeDemo, ContainIntrinsicSizeDemo, ContainIntrinsicWidthDemo, ContentVisibilityDemo } from "./ContainmentDemo";
+import { ContainDemo, ContainerNameDemo, ContainerTypeDemo, ContainIntrinsicBlockSizeDemo, ContainIntrinsicHeightDemo, ContainIntrinsicInlineSizeDemo, ContainIntrinsicSizeDemo, ContainIntrinsicWidthDemo, ContentVisibilityDemo, MinIntrinsicSizingDemo } from "./ContainmentDemo";
 
 describe("ContainerTypeDemo", () => {
   it("organizes examples across query container modes, dynamic forms, and globals", () => {
@@ -158,6 +158,20 @@ describe("ContainIntrinsicInlineSizeDemo", () => {
     expect(html.includes("contain-intrinsic-inline-size:revert")).toEqual(true);
     expect(html.includes("contain-intrinsic-inline-size:revert-layer")).toEqual(true);
     expect(html.includes("contain-intrinsic-inline-size:unset")).toEqual(true);
+  });
+});
+
+describe("MinIntrinsicSizingDemo", () => {
+  it("organizes min-intrinsic-sizing examples inside containments", () => {
+    const html = renderToStaticMarkup(<MinIntrinsicSizingDemo />);
+
+    expect(html.includes('data-min-intrinsic-sizing-example=""')).toEqual(true);
+    expect(html.includes('data-min-intrinsic-sizing-scroll-case=""')).toEqual(true);
+    expect(html.includes('data-min-intrinsic-sizing-support="unsupported"')).toEqual(true);
+    expect(html.includes('class="min-intrinsic-sizing:zero-if-scroll"')).toEqual(true);
+    expect(html.includes("min-intrinsic-sizing:legacy")).toEqual(true);
+    expect(html.includes("min-intrinsic-sizing:zero-if-extrinsic")).toEqual(true);
+    expect(html.includes("@supports (min-intrinsic-sizing: zero-if-scroll)")).toEqual(true);
   });
 });
 
