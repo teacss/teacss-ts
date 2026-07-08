@@ -301,6 +301,23 @@ function ScrollMarginSample({ className, vertical = false }: { className: string
   );
 }
 
+function ScrollMarkerGroupSample({ className, items = ["one", "two", "three"] }: { className: string; items?: readonly string[] }) {
+  return (
+    <div style={scrollSample}>
+      <p style={scrollSampleLabel}>
+        <TokenLabel>{className}</TokenLabel>
+      </p>
+      <section className={className} style={scroller} aria-label={className}>
+        {items.map((item) => (
+          <div key={item} style={card}>
+            {item}
+          </div>
+        ))}
+      </section>
+    </div>
+  );
+}
+
 export function ScrollPaddingDemo() {
   return (
     <ScrollingCanvas
@@ -555,45 +572,29 @@ export function ScrollMarkerGroupDemo() {
       property="scroll-marker-group"
       label="scroll-marker-group:"
       note="Use these on the scroll container when a component wants generated marker controls such as before, after, links, or tabs."
+      groupReferenceRowsByCssProperty
+      splitDemoSections
     >
-      <DemoSection label="scroll-marker-group:none" note="Leaves the scroller without a generated marker group.">
-        <section className="scroll-marker-group:none" style={scroller} aria-label="scroll-marker-group none">
-          {["one", "two", "three"].map((item) => (
-            <div key={item} style={card}>
-              {item}
-            </div>
-          ))}
-        </section>
+      <DemoSection label="Disabled marker group" note="Use none when the scroll container should not request generated marker controls.">
+        <div style={rulePreviewRow}>
+          <ScrollMarkerGroupSample className="scroll-marker-group:none" />
+        </div>
       </DemoSection>
 
-      <DemoSection label="scroll-marker-group:before" note="Requests the marker group before the scroll container.">
-        <section className="scroll-marker-group:before" style={scroller} aria-label="scroll-marker-group before">
-          {["intro", "setup", "done"].map((item) => (
-            <div key={item} style={card}>
-              {item}
-            </div>
-          ))}
-        </section>
+      <DemoSection label="Generated marker groups" note="before and after choose placement; links and tabs request a marker presentation style where supported.">
+        <div style={rulePreviewRow}>
+          <ScrollMarkerGroupSample className="scroll-marker-group:before" items={["intro", "setup", "done"]} />
+          <ScrollMarkerGroupSample className="scroll-marker-group:after" items={["start", "middle", "end"]} />
+          <ScrollMarkerGroupSample className="scroll-marker-group:links" items={["docs", "api", "demo"]} />
+          <ScrollMarkerGroupSample className="scroll-marker-group:tabs" items={["plan", "build", "ship"]} />
+        </div>
       </DemoSection>
 
-      <DemoSection label="scroll-marker-group:after" note="Requests the marker group after the scroll container.">
-        <section className="scroll-marker-group:after" style={scroller} aria-label="scroll-marker-group after">
-          {["start", "middle", "end"].map((item) => (
-            <div key={item} style={card}>
-              {item}
-            </div>
-          ))}
-        </section>
-      </DemoSection>
-
-      <DemoSection label="scroll-marker-group:[before_tabs]" note="Bracket syntax keeps a combined marker-group value as one token.">
-        <section className="scroll-marker-group:[before_tabs]" style={scroller} aria-label="scroll-marker-group before tabs">
-          {["plan", "build", "ship"].map((item) => (
-            <div key={item} style={card}>
-              {item}
-            </div>
-          ))}
-        </section>
+      <DemoSection label="Supported value forms" note="Bracket syntax keeps combined keywords in one token, and CSS variables pass through for component-level configuration.">
+        <div style={rulePreviewRow}>
+          <ScrollMarkerGroupSample className="scroll-marker-group:[before_tabs]" items={["plan", "build", "ship"]} />
+          <ScrollMarkerGroupSample className="scroll-marker-group:$group" items={["var", "driven", "group"]} />
+        </div>
       </DemoSection>
       <BrowserGatedNote>Browser-gated reference: generated scroll marker rendering depends on draft CSS support, so the examples focus on emitted classes and placement intent.</BrowserGatedNote>
     </ScrollingCanvas>

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { ScrollMarginDemo, ScrollPaddingDemo, ScrollSnapAlignDemo, ScrollSnapStopDemo, ScrollSnapTypeDemo } from "./ScrollingDemo";
+import { ScrollMarginDemo, ScrollMarkerGroupDemo, ScrollPaddingDemo, ScrollSnapAlignDemo, ScrollSnapStopDemo, ScrollSnapTypeDemo } from "./ScrollingDemo";
 
 function hasStandaloneToken(html: string, token: string) {
   const escaped = token.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -77,5 +77,24 @@ describe("scroll snap demos", () => {
     expect(hasStandaloneToken(stopHtml, "snap-stop:always")).toEqual(false);
     expect(stopHtml.includes('data-reference-subgroup="scroll-snap-stop"')).toEqual(true);
     expect(stopHtml.includes(">scroll-snap-stop</p>")).toEqual(true);
+  });
+});
+
+describe("ScrollMarkerGroupDemo", () => {
+  it("organizes examples and token references like padding with semantic groups", () => {
+    const html = renderToStaticMarkup(<ScrollMarkerGroupDemo />);
+
+    expect(html.includes(">Disabled marker group</h4>")).toEqual(true);
+    expect(html.includes(">Generated marker groups</h4>")).toEqual(true);
+    expect(html.includes(">Supported value forms</h4>")).toEqual(true);
+    expect(html.includes("scroll-marker-group:none")).toEqual(true);
+    expect(html.includes("scroll-marker-group:before")).toEqual(true);
+    expect(html.includes("scroll-marker-group:after")).toEqual(true);
+    expect(html.includes("scroll-marker-group:links")).toEqual(true);
+    expect(html.includes("scroll-marker-group:tabs")).toEqual(true);
+    expect(html.includes("scroll-marker-group:[before_tabs]")).toEqual(true);
+    expect(html.includes("scroll-marker-group:$group")).toEqual(true);
+    expect(html.includes('data-reference-subgroup="scroll-marker-group"')).toEqual(true);
+    expect(html.includes(">scroll-marker-group</p>")).toEqual(true);
   });
 });
