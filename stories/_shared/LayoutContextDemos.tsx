@@ -13,6 +13,23 @@ const frame = { outline: "1px solid color-mix(in oklab, currentColor 13%, transp
 const photo = "https://images.unsplash.com/photo-1518791841217-8f162f1e1131?w=320&q=70";
 const thumb: CSSProperties = { width: 108, height: 72, display: "block", background: "color-mix(in oklab, currentColor 6%, transparent)" };
 const sampleText = "one two three four five six seven eight nine ten eleven twelve thirteen fourteen";
+const columnCardStyle: CSSProperties = {
+  breakInside: "avoid",
+  margin: "0 0 10px",
+  padding: "7px 8px",
+  border: "1px solid color-mix(in oklab, currentColor 12%, transparent)",
+  borderRadius: 4,
+  background: "color-mix(in oklab, currentColor 5%, transparent)",
+};
+const columnKickerStyle: CSSProperties = {
+  display: "block",
+  marginBottom: 2,
+  color: "#0f766e",
+  fontSize: 11,
+  fontWeight: 700,
+  letterSpacing: 0,
+  textTransform: "uppercase",
+};
 
 function rowsFor(property: string, guidance: (value: string, className: string) => ReactNode): ContextRow[] {
   return rowsForGeneratedGuidance(contextTable, property, guidance);
@@ -232,25 +249,66 @@ function FigureImage({ className, caption }: { className: string; caption: strin
   );
 }
 
-function ColumnSample({ className, children = sampleText }: { className: string; children?: ReactNode }) {
+function ColumnArticle() {
+  return (
+    <>
+      <p style={columnCardStyle}>
+        <strong style={columnKickerStyle}>Lead</strong>
+        Opening copy sets the topic and gives the formatter enough text to wrap.
+      </p>
+      <p style={columnCardStyle}>
+        <strong style={columnKickerStyle}>Detail</strong>
+        The next block continues in the following column when the class creates one.
+      </p>
+      <p style={columnCardStyle}>
+        <strong style={columnKickerStyle}>Quote</strong>
+        Short fragments make the column breaks easy to scan in a compact preview.
+      </p>
+      <p style={columnCardStyle}>
+        <strong style={columnKickerStyle}>Note</strong>
+        Width tokens behave as preferred column measures instead of fixed counts.
+      </p>
+    </>
+  );
+}
+
+function ColumnSample({ className, children, width = 420, style }: { className: string; children?: ReactNode; width?: number; style?: CSSProperties }) {
   return (
     <LabeledSample label={className}>
-      <div className={className} style={{ ...frame, columnGap: 12, width: 260 }}>
-        {children}
+      <div
+        className={className}
+        data-columns-sample={className}
+        style={{
+          ...frame,
+          columnGap: 18,
+          columnRule: "1px solid color-mix(in oklab, currentColor 16%, transparent)",
+          lineHeight: 1.45,
+          maxWidth: "100%",
+          width,
+          ...style,
+        }}
+      >
+        {children ?? <ColumnArticle />}
       </div>
     </LabeledSample>
   );
 }
 
 function FragmentationSample({ className, children }: { className: string; children: ReactNode }) {
+  const breakMode = className.startsWith("break-before") ? "before" : className.startsWith("break-after") ? "after" : "inside";
   return (
     <LabeledSample label={className}>
-      <div className="columns:2" style={{ ...frame, columnGap: 12, width: 260 }}>
-        alpha beta gamma{" "}
-        <span className={className} style={box}>
-          {children}
-        </span>{" "}
-        delta epsilon zeta eta theta
+      <div data-fragmentation-sample={className} data-break-mode={breakMode} style={{ ...frame, width: 318, display: "grid", gridTemplateColumns: "1fr auto 1fr", gap: 8, alignItems: "stretch" }}>
+        <div style={{ display: "grid", gap: 5, alignContent: "start", border: "1px solid color-mix(in oklab, currentColor 12%, transparent)", padding: 8 }}>
+          <strong style={{ fontSize: 12 }}>before</strong>
+          <span style={{ height: 7, background: "color-mix(in oklab, currentColor 14%, transparent)" }} />
+          <span style={{ height: 7, width: "78%", background: "color-mix(in oklab, currentColor 14%, transparent)" }} />
+        </div>
+        <div style={{ display: "grid", placeItems: "center", borderInline: "1px dashed #94a3b8", padding: "0 4px", color: "#64748b", fontSize: 11, writingMode: "vertical-rl" }}>{breakMode} break</div>
+        <div className={className} style={{ ...box, display: "grid", gap: 5, alignContent: "start", minHeight: 88 }}>
+          <strong style={{ fontSize: 12 }}>target</strong>
+          <span>{children}</span>
+        </div>
       </div>
     </LabeledSample>
   );
@@ -596,17 +654,46 @@ export function ColumnsDemo() {
       rows={rows}
       exampleGroups={[
         {
-          title: "Column count and width scale",
-          note: "auto lets the browser decide, numeric values request a count, and container-scale values act as preferred column widths.",
+          title: "Automatic and fixed counts",
+          note: "auto keeps one normal reading flow here; numeric values request a fixed number of columns in the same preview width.",
           samples: [
             {
-              key: "columns-core",
+              key: "columns-counts",
               node: (
                 <div className={demoSampleGridClassName}>
-                  <ColumnSample className="columns:auto" />
-                  <ColumnSample className="columns:2" />
-                  <ColumnSample className="columns:4" />
-                  <ColumnSample className="columns:4c" />
+                  <ColumnSample className="columns:auto" width={360} />
+                  <ColumnSample className="columns:2" width={360} />
+                  <ColumnSample className="columns:4" width={360} />
+                </div>
+              ),
+            },
+          ],
+        },
+        {
+          title: "Preferred column widths",
+          note: "Container tokens write a preferred column width. The browser decides how many columns fit in the available inline size.",
+          samples: [
+            {
+              key: "columns-widths",
+              node: (
+                <div className={demoSampleGridClassName}>
+                  <ColumnSample className="columns:1c" width={540} />
+                  <ColumnSample className="columns:3c" width={540} />
+                </div>
+              ),
+            },
+          ],
+        },
+        {
+          title: "Complete and variable forms",
+          note: "Bracket values can pass a full width/count list; value-side variables keep the runtime measure configurable.",
+          samples: [
+            {
+              key: "columns-dynamic",
+              node: (
+                <div className={demoSampleGridClassName}>
+                  <ColumnSample className="columns:[14rem_2]" width={520} />
+                  <ColumnSample className="columns:$measure" width={520} style={{ "--measure": "12rem 3" } as CSSProperties} />
                 </div>
               ),
             },

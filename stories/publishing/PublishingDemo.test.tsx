@@ -1,6 +1,22 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { BookmarkStatePublishingDemo, BoxDecorationBreakPublishingDemo, ColumnCountDemo, ColumnFillDemo, ColumnSpanPublishingDemo, ColumnWidthDemo, MarginTrimDemo } from "./PublishingDemo";
+import {
+  BookmarkLabelPublishingDemo,
+  BookmarkLevelPublishingDemo,
+  BookmarkStatePublishingDemo,
+  BoxDecorationBreakPublishingDemo,
+  ColumnCountDemo,
+  ColumnFillDemo,
+  ColumnSpanPublishingDemo,
+  ColumnWidthDemo,
+  FootnoteDisplayPublishingDemo,
+  FootnotePolicyPublishingDemo,
+  MarginTrimDemo,
+  OrphansDemo,
+  PagePublishingDemo,
+  RunningPublishingDemo,
+  WidowsDemo,
+} from "./PublishingDemo";
 
 describe("ColumnCountDemo", () => {
   it("organizes examples across automatic counts, generated counts, dynamic forms, and globals", () => {
@@ -150,6 +166,82 @@ describe("MarginTrimDemo", () => {
   });
 });
 
+describe("PagePublishingDemo", () => {
+  it("uses sheet previews for page assignment examples", () => {
+    const html = renderToStaticMarkup(<PagePublishingDemo />);
+
+    expect(html.includes("page:auto")).toEqual(true);
+    expect(html.includes("page:invoice")).toEqual(true);
+    expect(html.includes("page:appendix")).toEqual(true);
+    expect(html.includes('data-page-sheet="page:invoice"')).toEqual(true);
+    expect(html.includes("page furniture")).toEqual(true);
+    expect(html.includes('data-reference-subgroup="page"')).toEqual(true);
+  });
+});
+
+describe("OrphansDemo", () => {
+  it("uses line-keep diagrams for before-break requirements", () => {
+    const html = renderToStaticMarkup(<OrphansDemo />);
+
+    expect(html.includes("orphans:2")).toEqual(true);
+    expect(html.includes("orphans:3")).toEqual(true);
+    expect(html.includes('data-line-keep-card="orphans:2"')).toEqual(true);
+    expect(html.includes('data-line-keep-side="before"')).toEqual(true);
+    expect(html.includes("fragment break")).toEqual(true);
+  });
+});
+
+describe("WidowsDemo", () => {
+  it("uses line-keep diagrams for after-break requirements", () => {
+    const html = renderToStaticMarkup(<WidowsDemo />);
+
+    expect(html.includes("widows:2")).toEqual(true);
+    expect(html.includes("widows:3")).toEqual(true);
+    expect(html.includes('data-line-keep-card="widows:2"')).toEqual(true);
+    expect(html.includes('data-line-keep-side="after"')).toEqual(true);
+    expect(html.includes("fragment break")).toEqual(true);
+  });
+});
+
+describe("RunningPublishingDemo", () => {
+  it("uses paged-output diagrams for running header sources", () => {
+    const html = renderToStaticMarkup(<RunningPublishingDemo />);
+
+    expect(html.includes("running:none")).toEqual(true);
+    expect(html.includes("running:chapter")).toEqual(true);
+    expect(html.includes("running:--folio")).toEqual(true);
+    expect(html.includes('data-publishing-card="running:chapter"')).toEqual(true);
+    expect(html.includes("page furniture")).toEqual(true);
+    expect(html.includes('data-reference-subgroup="running"')).toEqual(true);
+  });
+});
+
+describe("BookmarkLevelPublishingDemo", () => {
+  it("uses outline diagrams for bookmark levels", () => {
+    const html = renderToStaticMarkup(<BookmarkLevelPublishingDemo />);
+
+    expect(html.includes("bookmark-level:none")).toEqual(true);
+    expect(html.includes("bookmark-level:1")).toEqual(true);
+    expect(html.includes("bookmark-level:2")).toEqual(true);
+    expect(html.includes('data-bookmark-card="bookmark-level:2"')).toEqual(true);
+    expect(html.includes('data-outline-level="2"')).toEqual(true);
+    expect(html.includes('data-reference-subgroup="bookmark-level"')).toEqual(true);
+  });
+});
+
+describe("BookmarkLabelPublishingDemo", () => {
+  it("uses outline diagrams for bookmark labels", () => {
+    const html = renderToStaticMarkup(<BookmarkLabelPublishingDemo />);
+
+    expect(html.includes("bookmark-label:[content(text)]")).toEqual(true);
+    expect(html.includes("bookmark-label:[attr(title)]")).toEqual(true);
+    expect(html.includes("bookmark-label:$label")).toEqual(true);
+    expect(html.includes('data-bookmark-card="bookmark-label:[content(text)]"')).toEqual(true);
+    expect(html.includes("generated label")).toEqual(true);
+    expect(html.includes('data-reference-subgroup="bookmark-label"')).toEqual(true);
+  });
+});
+
 describe("BookmarkStatePublishingDemo", () => {
   it("uses semantic section titles and spacing-style token families", () => {
     const html = renderToStaticMarkup(<BookmarkStatePublishingDemo />);
@@ -164,5 +256,31 @@ describe("BookmarkStatePublishingDemo", () => {
     expect(html.includes('data-family="css-keywords"')).toEqual(true);
     expect(html.includes('data-family="supported-forms"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="bookmark-state"')).toEqual(true);
+  });
+});
+
+describe("FootnoteDisplayPublishingDemo", () => {
+  it("uses footnote-area diagrams for display modes", () => {
+    const html = renderToStaticMarkup(<FootnoteDisplayPublishingDemo />);
+
+    expect(html.includes("footnote-display:block")).toEqual(true);
+    expect(html.includes("footnote-display:inline")).toEqual(true);
+    expect(html.includes("footnote-display:compact")).toEqual(true);
+    expect(html.includes('data-footnote-card="footnote-display:block"')).toEqual(true);
+    expect(html.includes('data-footnote-area="display"')).toEqual(true);
+    expect(html.includes('data-reference-subgroup="footnote-display"')).toEqual(true);
+  });
+});
+
+describe("FootnotePolicyPublishingDemo", () => {
+  it("uses footnote-area diagrams for keep policies", () => {
+    const html = renderToStaticMarkup(<FootnotePolicyPublishingDemo />);
+
+    expect(html.includes("footnote-policy:auto")).toEqual(true);
+    expect(html.includes("footnote-policy:line")).toEqual(true);
+    expect(html.includes("footnote-policy:block")).toEqual(true);
+    expect(html.includes('data-footnote-card="footnote-policy:line"')).toEqual(true);
+    expect(html.includes('data-footnote-area="policy"')).toEqual(true);
+    expect(html.includes('data-reference-subgroup="footnote-policy"')).toEqual(true);
   });
 });

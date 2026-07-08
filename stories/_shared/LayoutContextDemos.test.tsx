@@ -3,15 +3,21 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { BreakAfterDemo, BreakBeforeDemo, BreakInsideDemo, ColumnsDemo } from "./LayoutContextDemos";
 
 describe("ColumnsDemo", () => {
-  it("uses a semantic core example group and spacing-style token families", () => {
+  it("organizes examples across automatic counts, fixed counts, width hints, and dynamic forms", () => {
     const html = renderToStaticMarkup(<ColumnsDemo />);
 
-    expect(html.includes(">Column count and width scale</h4>")).toEqual(true);
+    expect(html.includes(">Automatic and fixed counts</h4>")).toEqual(true);
+    expect(html.includes(">Preferred column widths</h4>")).toEqual(true);
+    expect(html.includes(">Complete and variable forms</h4>")).toEqual(true);
     expect(html.includes(">columns</h4>")).toEqual(false);
     expect(html.includes("columns:auto")).toEqual(true);
     expect(html.includes("columns:2")).toEqual(true);
     expect(html.includes("columns:4")).toEqual(true);
-    expect(html.includes("columns:4c")).toEqual(true);
+    expect(html.includes("columns:1c")).toEqual(true);
+    expect(html.includes("columns:3c")).toEqual(true);
+    expect(html.includes("columns:[14rem_2]")).toEqual(true);
+    expect(html.includes("columns:$measure")).toEqual(true);
+    expect(html.includes('data-columns-sample="columns:2"')).toEqual(true);
     expect(html.includes('data-family="css-keywords"')).toEqual(true);
     expect(html.includes('data-family="supported-forms"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="columns"')).toEqual(true);
@@ -48,6 +54,8 @@ describe("BreakBeforeDemo", () => {
     expect(html.includes("break-before:revert")).toEqual(true);
     expect(html.includes("break-before:revert-layer")).toEqual(true);
     expect(html.includes("break-before:unset")).toEqual(true);
+    expect(html.includes('data-fragmentation-sample="break-before:column"')).toEqual(true);
+    expect(html.includes('data-break-mode="before"')).toEqual(true);
     expect(html.includes('data-family="css-keywords"')).toEqual(true);
     expect(html.includes('data-family="global-keywords"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="break-before"')).toEqual(true);
@@ -84,6 +92,8 @@ describe("BreakAfterDemo", () => {
     expect(html.includes("break-after:revert")).toEqual(true);
     expect(html.includes("break-after:revert-layer")).toEqual(true);
     expect(html.includes("break-after:unset")).toEqual(true);
+    expect(html.includes('data-fragmentation-sample="break-after:column"')).toEqual(true);
+    expect(html.includes('data-break-mode="after"')).toEqual(true);
     expect(html.includes('data-family="css-keywords"')).toEqual(true);
     expect(html.includes('data-family="global-keywords"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="break-after"')).toEqual(true);
@@ -111,6 +121,8 @@ describe("BreakInsideDemo", () => {
     expect(html.includes("break-inside:revert")).toEqual(true);
     expect(html.includes("break-inside:revert-layer")).toEqual(true);
     expect(html.includes("break-inside:unset")).toEqual(true);
+    expect(html.includes('data-fragmentation-sample="break-inside:avoid-column"')).toEqual(true);
+    expect(html.includes('data-break-mode="inside"')).toEqual(true);
     expect(html.includes('data-family="css-keywords"')).toEqual(true);
     expect(html.includes('data-family="global-keywords"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="break-inside"')).toEqual(true);

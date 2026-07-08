@@ -10,6 +10,23 @@ const frame = { outline: "1px solid color-mix(in oklab, currentColor 13%, transp
 const box = { background: "#0f766e", color: "#fff", padding: "6px 10px" } as const;
 const articleText = "TeaCSS documents long-form layouts with stable, explicit utilities so generated articles, manuals, and paged output stay predictable across templates.";
 const publishingTable = tables.publishing as GeneratedVocabTable;
+const articleCardStyle: CSSProperties = {
+  breakInside: "avoid",
+  margin: "0 0 8px",
+  padding: "6px 7px",
+  border: "1px solid color-mix(in oklab, currentColor 12%, transparent)",
+  borderRadius: 4,
+  background: "color-mix(in oklab, currentColor 5%, transparent)",
+};
+const articleKickerStyle: CSSProperties = {
+  display: "block",
+  marginBottom: 2,
+  color: "#0f766e",
+  fontSize: 11,
+  fontWeight: 700,
+  letterSpacing: 0,
+  textTransform: "uppercase",
+};
 
 function publishingGuidance(property: string, value: string) {
   const cascade = cascadeGuidance(property, value);
@@ -201,8 +218,27 @@ const marginTrimExtraReferenceRows = [standardGeneratedReferenceRow("m-trim:$tri
 function MultiColumnBlock({ className, children, style }: { className: string; children?: ReactNode; style?: CSSProperties }) {
   return (
     <LabeledSample label={className}>
-      <div className={className} style={{ ...frame, width: 320, columnGap: 14, lineHeight: 1.45, ...style }}>
-        {children ?? articleText}
+      <div className={className} data-multicol-card={className} style={{ ...frame, width: 340, columnGap: 16, columnRule: "1px solid color-mix(in oklab, currentColor 16%, transparent)", lineHeight: 1.42, ...style }}>
+        {children ?? (
+          <>
+            <p style={articleCardStyle}>
+              <strong style={articleKickerStyle}>Lead</strong>
+              Main article copy starts here.
+            </p>
+            <p style={articleCardStyle}>
+              <strong style={articleKickerStyle}>Body</strong>
+              Supporting paragraphs flow into the next column.
+            </p>
+            <p style={articleCardStyle}>
+              <strong style={articleKickerStyle}>Aside</strong>
+              Short blocks make the column count visible.
+            </p>
+            <p style={articleCardStyle}>
+              <strong style={articleKickerStyle}>End</strong>
+              The final block shows where the flow lands.
+            </p>
+          </>
+        )}
       </div>
     </LabeledSample>
   );
@@ -247,13 +283,17 @@ function BoxDecorationInlineSample({ className, children }: { className: string;
 function PageSheet({ className, label, children, style }: { className: string; label: string; children: ReactNode; style?: CSSProperties }) {
   return (
     <LabeledSample label={className}>
-      <section className={className} style={{ ...frame, width: 174, minHeight: 196, padding: 12, background: "#fff", color: "#111827", boxShadow: "0 0 0 1px rgb(17 24 39 / 0.12), 0 12px 30px rgb(15 23 42 / 0.12)", ...style }}>
+      <section data-page-sheet={className} className={className} style={{ ...frame, width: 188, minHeight: 214, padding: 12, background: "#fff", color: "#111827", boxShadow: "0 0 0 1px rgb(17 24 39 / 0.12), 0 12px 30px rgb(15 23 42 / 0.12)", ...style }}>
         <div style={{ display: "flex", justifyContent: "space-between", borderBottom: "1px solid #d1d5db", paddingBottom: 6, marginBottom: 10, fontSize: 11, textTransform: "uppercase" }}>
           <span>{label}</span>
           <span>@page</span>
         </div>
         <div style={{ display: "grid", gap: 8, fontSize: 12, lineHeight: 1.35 }}>
           {children}
+          <div style={{ display: "flex", justifyContent: "space-between", border: "1px solid #bae6fd", background: "#f0f9ff", color: "#075985", padding: "5px 6px", fontSize: 11 }}>
+            <span>header</span>
+            <span>page furniture</span>
+          </div>
           <div style={{ height: 54, border: "1px dashed #9ca3af", background: "repeating-linear-gradient(0deg, #f3f4f6 0 5px, #fff 5px 10px)" }} />
         </div>
       </section>
@@ -358,10 +398,11 @@ function TrimCard({ className, label, trimmedEdges = [], style }: { className: s
 }
 
 function LineKeepBlock({ className, title, detail, beforeLines, afterLines }: { className: string; title: string; detail: string; beforeLines: number; afterLines: number }) {
+  const keepSide = className.startsWith("orphans") ? "before" : "after";
   return (
     <LabeledSample label={className}>
-      <section style={{ ...frame, width: 300, display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, alignItems: "stretch" }}>
-        <div style={{ border: "1px solid color-mix(in oklab, currentColor 12%, transparent)", padding: 8, minHeight: 120 }}>
+      <section data-line-keep-card={className} data-line-keep-side={keepSide} style={{ ...frame, width: 360, display: "grid", gridTemplateColumns: "1fr auto 1fr", gap: 8, alignItems: "stretch" }}>
+        <div data-line-panel="before" style={{ border: keepSide === "before" ? "2px solid #14b8a6" : "1px solid color-mix(in oklab, currentColor 12%, transparent)", padding: 8, minHeight: 120 }}>
           <strong style={{ fontSize: 12 }}>{title}</strong>
           <div style={{ display: "grid", gap: 4, marginTop: 8 }}>
             {Array.from({ length: beforeLines }, (_, index) => (
@@ -369,7 +410,10 @@ function LineKeepBlock({ className, title, detail, beforeLines, afterLines }: { 
             ))}
           </div>
         </div>
-        <div style={{ border: "1px dashed color-mix(in oklab, currentColor 18%, transparent)", padding: 8, minHeight: 120 }}>
+        <div data-fragment-break="" style={{ display: "grid", placeItems: "center", borderInline: "1px dashed #94a3b8", padding: "0 4px", color: "#64748b", fontSize: 11, writingMode: "vertical-rl" }}>
+          fragment break
+        </div>
+        <div data-line-panel="after" style={{ border: keepSide === "after" ? "2px solid #14b8a6" : "1px dashed color-mix(in oklab, currentColor 18%, transparent)", padding: 8, minHeight: 120 }}>
           <p className={className} style={{ margin: 0, fontSize: 12, lineHeight: 1.4 }}>
             {detail}
           </p>
@@ -387,9 +431,52 @@ function LineKeepBlock({ className, title, detail, beforeLines, afterLines }: { 
 function PagedMediaCard({ className, title, detail, style }: { className: string; title: string; detail: ReactNode; style?: CSSProperties }) {
   return (
     <LabeledSample label={className}>
-      <section data-example-mode="paged-output-diagram" className={className} style={{ ...frame, margin: 0, minWidth: 184, maxWidth: 260, minHeight: 94, display: "grid", gap: 4, alignContent: "start", ...style }}>
+      <section data-publishing-card={className} data-example-mode="paged-output-diagram" className={className} style={{ ...frame, margin: 0, width: 224, minHeight: 132, display: "grid", gap: 8, alignContent: "start", background: "#fff", color: "#111827", ...style }}>
+        <div style={{ display: "flex", justifyContent: "space-between", borderBottom: "1px solid #d1d5db", paddingBottom: 5, color: "#475569", fontSize: 11 }}>
+          <span>content source</span>
+          <span>page furniture</span>
+        </div>
         <strong>{title}</strong>
-        <span>{detail}</span>
+        <span style={{ fontSize: 12, lineHeight: 1.35 }}>{detail}</span>
+        <div style={{ display: "grid", gap: 4 }}>
+          <span style={{ height: 6, background: "#ccfbf1" }} />
+          <span style={{ height: 6, width: "78%", background: "#ccfbf1" }} />
+          <span style={{ height: 6, width: "58%", background: "#ccfbf1" }} />
+        </div>
+      </section>
+    </LabeledSample>
+  );
+}
+
+function BookmarkCard({ className, title, detail, level = 1, style }: { className: string; title: string; detail: ReactNode; level?: number; style?: CSSProperties }) {
+  const indent = level > 0 ? (level - 1) * 16 : 0;
+  return (
+    <LabeledSample label={className}>
+      <section data-bookmark-card={className} data-outline-level={String(level)} className={className} style={{ ...frame, width: 250, display: "grid", gap: 8, background: "#fff", color: "#111827", ...style }}>
+        <div style={{ display: "flex", justifyContent: "space-between", color: "#475569", fontSize: 11 }}>
+          <span>PDF outline</span>
+          <span>generated label</span>
+        </div>
+        <div style={{ display: "grid", gap: 6, border: "1px solid #dbeafe", background: "#eff6ff", padding: 8 }}>
+          <span style={{ marginLeft: indent, padding: "5px 7px", borderLeft: level > 0 ? "3px solid #0f766e" : "3px solid #94a3b8", background: "#fff", fontWeight: 700 }}>{title}</span>
+          <span style={{ marginLeft: indent + 10, color: "#475569", fontSize: 12 }}>{detail}</span>
+        </div>
+      </section>
+    </LabeledSample>
+  );
+}
+
+function FootnoteCard({ className, title, detail, area }: { className: string; title: string; detail: ReactNode; area: "display" | "policy" }) {
+  return (
+    <LabeledSample label={className}>
+      <section data-footnote-card={className} data-footnote-area={area} className={className} style={{ ...frame, width: 260, display: "grid", gap: 8, background: "#fff", color: "#111827" }}>
+        <div style={{ border: "1px solid #d1d5db", padding: 8, fontSize: 12, lineHeight: 1.35 }}>
+          Body copy with a footnote call<sup style={{ color: "#0f766e", fontWeight: 700 }}>1</sup> in the paragraph.
+        </div>
+        <div style={{ borderTop: "2px solid #0f766e", paddingTop: 7, display: "grid", gap: 5, fontSize: 12 }}>
+          <strong>{title}</strong>
+          <span>{detail}</span>
+        </div>
       </section>
     </LabeledSample>
   );
@@ -934,13 +1021,13 @@ export function BookmarkLevelPublishingDemo() {
   return (
     <PublishingCanvas title="bookmark-level" intro="Creates generated document or PDF bookmarks and chooses their outline depth.">
       <DemoSection label="bookmark-level:none" note="Keeps a heading out of the generated bookmark outline.">
-        <PagedMediaCard className="bookmark-level:none" title="Preface label" detail="Not included in the outline." />
+        <BookmarkCard className="bookmark-level:none" title="Preface label" detail="Not included in the outline." level={0} />
       </DemoSection>
       <DemoSection label="bookmark-level:1" note="Creates a top-level bookmark.">
-        <PagedMediaCard className="bookmark-level:1" title="1. Chapter" detail="Top-level PDF bookmark." />
+        <BookmarkCard className="bookmark-level:1" title="1. Chapter" detail="Top-level PDF bookmark." level={1} />
       </DemoSection>
       <DemoSection label="bookmark-level:2" note="Creates a nested bookmark below the level 1 chapter.">
-        <PagedMediaCard className="bookmark-level:2" title="1.1 Section" detail="nested outline" />
+        <BookmarkCard className="bookmark-level:2" title="1.1 Section" detail="Nested under the chapter bookmark." level={2} />
       </DemoSection>
       <BrowserGatedCssNote property="bookmark-level" value="1" effect="live PDF outline generation" />
     </PublishingCanvas>
@@ -951,13 +1038,13 @@ export function BookmarkLabelPublishingDemo() {
   return (
     <PublishingCanvas title="bookmark-label" intro="Chooses the label text used by a generated document or PDF bookmark.">
       <DemoSection label="bookmark-label:[content(text)]" note="Uses the element's visible text as the bookmark label.">
-        <PagedMediaCard className="bookmark-label:[content(text)]" title="Visible title" detail="Uses content(text)." />
+        <BookmarkCard className="bookmark-label:[content(text)]" title="Visible title" detail="Generated label comes from content(text)." />
       </DemoSection>
       <DemoSection label="bookmark-label:[attr(title)]" note="Uses an attribute value as the generated bookmark label.">
-        <PagedMediaCard className="bookmark-label:[attr(title)]" title="Attribute title" detail="attribute title" />
+        <BookmarkCard className="bookmark-label:[attr(title)]" title="Attribute title" detail="Generated label comes from attr(title)." />
       </DemoSection>
       <DemoSection label="bookmark-label:$label" note="Reads the label recipe from a CSS variable.">
-        <PagedMediaCard className="bookmark-label:$label" title="Template label" detail="Variable-driven label recipe." style={{ ["--label" as string]: "content(text)" }} />
+        <BookmarkCard className="bookmark-label:$label" title="Template label" detail="Generated label comes from a variable recipe." style={{ ["--label" as string]: "content(text)" }} />
       </DemoSection>
       <BrowserGatedCssNote property="bookmark-label" value="content(text)" effect="live PDF outline label generation" />
     </PublishingCanvas>
@@ -968,13 +1055,13 @@ export function BookmarkStatePublishingDemo() {
   return (
     <PublishingCanvas title="bookmark-state" intro="Chooses whether generated document or PDF bookmarks start expanded or collapsed.">
       <DemoSection label="bookmark-state:open" note="Starts a short outline branch expanded for scanning.">
-        <PagedMediaCard className="bookmark-state:open" title="Expanded chapter" detail="Children are visible in the outline." />
+        <BookmarkCard className="bookmark-state:open" title="Expanded chapter" detail="Children are visible in the outline." />
       </DemoSection>
       <DemoSection label="bookmark-state:closed" note="Starts a long outline branch collapsed.">
-        <PagedMediaCard className="bookmark-state:closed" title="Collapsed appendix" detail="collapsed outline" />
+        <BookmarkCard className="bookmark-state:closed" title="Collapsed appendix" detail="Nested children start hidden." />
       </DemoSection>
       <DemoSection label="bookmark-state:$state" note="Reads the open or closed state from a CSS variable.">
-        <PagedMediaCard className="bookmark-state:$state" title="Template state" detail="Variable-driven outline state." style={{ ["--state" as string]: "closed" }} />
+        <BookmarkCard className="bookmark-state:$state" title="Template state" detail="Variable-driven outline state." style={{ ["--state" as string]: "closed" }} />
       </DemoSection>
       <BrowserGatedCssNote property="bookmark-state" value="open" effect="live PDF outline state generation" />
     </PublishingCanvas>
@@ -985,13 +1072,13 @@ export function FootnoteDisplayPublishingDemo() {
   return (
     <PublishingCanvas title="footnote-display" intro="Chooses how footnotes are laid out in the footnote area of paged media.">
       <DemoSection label="footnote-display:block" note="Each footnote starts as its own block.">
-        <PagedMediaCard className="footnote-display:block" title="Block note" detail="Each footnote starts as its own block." />
+        <FootnoteCard className="footnote-display:block" title="Block note" detail="Each footnote starts as its own block in the footnote area." area="display" />
       </DemoSection>
       <DemoSection label="footnote-display:inline" note="Short notes can sit on the same line.">
-        <PagedMediaCard className="footnote-display:inline" title="Inline note" detail="Short notes can share one line." />
+        <FootnoteCard className="footnote-display:inline" title="Inline note" detail="Short notes can share one line when the formatter has room." area="display" />
       </DemoSection>
       <DemoSection label="footnote-display:compact" note="The formatter may use inline layout when notes fit and block layout when they do not.">
-        <PagedMediaCard className="footnote-display:compact" title="Compact note" detail="Inline when it fits, block when it needs room." />
+        <FootnoteCard className="footnote-display:compact" title="Compact note" detail="Inline when it fits, block when it needs room." area="display" />
       </DemoSection>
       <BrowserGatedCssNote property="footnote-display" value="block" effect="live paged-media footnote layout" />
     </PublishingCanvas>
@@ -1002,13 +1089,13 @@ export function FootnotePolicyPublishingDemo() {
   return (
     <PublishingCanvas title="footnote-policy" intro="Controls how footnote calls and footnote content stay together across page breaks.">
       <DemoSection label="footnote-policy:auto" note="Lets the formatter decide how much of the note must stay with the reference.">
-        <PagedMediaCard className="footnote-policy:auto" title="Flexible keep" detail="The formatter decides the keep strength." />
+        <FootnoteCard className="footnote-policy:auto" title="Flexible keep" detail="The formatter decides how strongly the note stays with the call." area="policy" />
       </DemoSection>
       <DemoSection label="footnote-policy:line" note="Keeps at least the first footnote line with its reference.">
-        <PagedMediaCard className="footnote-policy:line" title="First line keep" detail="The first line stays near the call." />
+        <FootnoteCard className="footnote-policy:line" title="First line keep" detail="The first footnote line stays near the reference call." area="policy" />
       </DemoSection>
       <DemoSection label="footnote-policy:block" note="Tries to keep the whole footnote block with its reference.">
-        <PagedMediaCard className="footnote-policy:block" title="Whole note keep" detail="The full note stays nearby when possible." />
+        <FootnoteCard className="footnote-policy:block" title="Whole note keep" detail="The full note block stays nearby when possible." area="policy" />
       </DemoSection>
       <BrowserGatedCssNote property="footnote-policy" value="line" effect="live paged-media footnote keep behavior" />
     </PublishingCanvas>
