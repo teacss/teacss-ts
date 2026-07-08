@@ -1,6 +1,6 @@
 import type { ConflictAtoms, ConflictMeta } from "@teacss/core";
 import * as constants from "./constants";
-import { type DirectionConflictSide, directionConflictMap, directionKeys, radiusConflictKeys, radiusCornersForConflict } from "./helpers/mappings";
+import { type DirectionConflictSide, type DirectionKey, directionConflictMap, directionKeys, radiusConflictKeys, radiusCornersForConflict } from "./helpers/mappings";
 
 type Overlaps = Record<string, string[]>;
 
@@ -22,37 +22,32 @@ function sideAtoms(family: string, sides: readonly DirectionConflictSide[]): str
   return sides.map((side) => `${family}-${side}`);
 }
 
-function logicalSpacingAtoms(family: string): string[] {
-  return [`${family}-inline-start`, `${family}-inline-end`, `${family}-block-start`, `${family}-block-end`];
+function spacingAtoms(family: string): string[] {
+  return sideAtoms(family, directionConflictMap[""]);
 }
 
-function spacingAtoms(family: string): string[] {
-  return unique([...sideAtoms(family, directionConflictMap[""]), ...logicalSpacingAtoms(family)]);
+function prefixDirection(prefix: string, direction: string): string {
+  return direction ? `${prefix}-${direction}` : prefix;
 }
 
 function spacingBox(prefix: string, family: string): Overlaps {
-  const out: Overlaps = { [`${prefix}`]: spacingAtoms(family) };
-  for (const key of directionKeys) {
-    if (key) out[`${prefix}-${key}`] = sideAtoms(family, directionConflictMap[key]);
-  }
-  return out;
+  return directional((direction) => prefixDirection(prefix, direction), family);
 }
 
-function directional(prefixFor: (direction: string) => string, family: string): Overlaps {
+function directional(prefixFor: (direction: DirectionKey) => string, family: string): Overlaps {
   const out: Overlaps = {};
   for (const key of directionKeys) out[prefixFor(key)] = sideAtoms(family, directionConflictMap[key]);
   return out;
 }
 
 function borderLonghand(kind: "width" | "style" | "color"): Overlaps {
-  return directional((d) => `border${d ? `-${d}` : ""}-${kind}`, `border-${kind}`);
+  return directional((d) => `${prefixDirection("border", d)}-${kind}`, `border-${kind}`);
 }
 
 function borderShorthand(): Overlaps {
   const out: Overlaps = {};
   for (const key of directionKeys) {
-    const sides = directionConflictMap[key];
-    out[`border${key ? `-${key}` : ""}`] = unique([...sideAtoms("border-width", sides), ...sideAtoms("border-style", sides), ...sideAtoms("border-color", sides)]);
+    out[prefixDirection("border", key)] = unique(["width", "style", "color"].flatMap((kind) => sideAtoms(`border-${kind}`, directionConflictMap[key])));
   }
   return out;
 }
@@ -72,43 +67,21 @@ function cornerShapeAtoms(key: string): string[] {
 
 function radiusOverlaps(): Overlaps {
   const out: Overlaps = {};
-  for (const key of radiusConflictKeys) out[`radius${key ? `-${key}` : ""}`] = radiusAtoms(key);
+  for (const key of radiusConflictKeys) out[prefixDirection("radius", key)] = radiusAtoms(key);
   return out;
 }
 
-const cornerSideKeys: Record<string, string> = {
-  t: "t",
-  r: "r",
-  b: "b",
-  l: "l",
-  u: "u",
-  d: "d",
-  s: "s",
-  e: "e",
-};
-
-const cornerNameKeys: Record<string, string> = {
-  tl: "tl",
-  tr: "tr",
-  br: "br",
-  bl: "bl",
-  ss: "ss",
-  se: "se",
-  es: "es",
-  ee: "ee",
-};
+const cornerKeys = radiusConflictKeys.filter((key) => key !== "");
 
 function cornerShapeOverlaps(): Overlaps {
   const out: Overlaps = { "corner-shape": cornerShapeAtoms("") };
-  for (const [side, key] of Object.entries(cornerSideKeys)) out[`corner-${side}-shape`] = cornerShapeAtoms(key);
-  for (const [corner, key] of Object.entries(cornerNameKeys)) out[`corner-${corner}-shape`] = cornerShapeAtoms(key);
+  for (const key of cornerKeys) out[`corner-${key}-shape`] = cornerShapeAtoms(key);
   return out;
 }
 
 function cornerOverlaps(): Overlaps {
   const out: Overlaps = { corner: unique([...cornerRadiusAtoms(""), ...cornerShapeAtoms("")]) };
-  for (const [side, key] of Object.entries(cornerSideKeys)) out[`corner-${side}`] = unique([...cornerRadiusAtoms(key), ...cornerShapeAtoms(key)]);
-  for (const [corner, key] of Object.entries(cornerNameKeys)) out[`corner-${corner}`] = unique([...cornerRadiusAtoms(key), ...cornerShapeAtoms(key)]);
+  for (const key of cornerKeys) out[`corner-${key}`] = unique([...cornerRadiusAtoms(key), ...cornerShapeAtoms(key)]);
   return out;
 }
 
@@ -121,9 +94,28 @@ function size(prefix: "" | "min-" | "max-", atomPrefix: "" | "min-" | "max-"): O
   };
 }
 
+const axisPropertyKeys = ["x", "y", "a", "c"] as const;
+const axisPropertyPart = {
+  x: "x",
+  y: "y",
+  a: "inline",
+  c: "block",
+} as const;
+type AxisPropertyKey = (typeof axisPropertyKeys)[number];
+
+function axisPropertyAtoms(property: string, keys: readonly AxisPropertyKey[]): string[] {
+  return keys.map((key) => `${property}-${axisPropertyPart[key]}`);
+}
+
+function axisPropertyOverlaps(prefix: string, property: string, rootKeys: readonly AxisPropertyKey[] = axisPropertyKeys): Overlaps {
+  const out: Overlaps = { [prefix]: axisPropertyAtoms(property, rootKeys) };
+  for (const key of axisPropertyKeys) out[`${prefix}-${key}`] = axisPropertyAtoms(property, [key]);
+  return out;
+}
+
 const borderImageAtoms = ["border-image-source", "border-image-slice", "border-image-width", "border-image-outset", "border-image-repeat"];
 const columnAtoms = ["column-width", "column-count"];
-const overflowAtoms = ["overflow-x", "overflow-y", "overflow-block", "overflow-inline"];
+const overflowAtoms = axisPropertyAtoms("overflow", ["x", "y", "c", "a"]);
 const textWrapAtoms = ["text-wrap-mode", "text-wrap-style"];
 const whiteSpaceAtoms = ["white-space-collapse", "text-wrap-mode", "white-space-trim"];
 const screenReaderAtoms = unique(["position", "width", "height", ...spacingAtoms("padding"), ...spacingAtoms("margin"), ...overflowAtoms, "clip", ...whiteSpaceAtoms, ...sideAtoms("border-width", directionConflictMap[""])]);
@@ -134,21 +126,20 @@ const textSpacingAtoms = ["text-spacing-trim", "text-autospace"];
 const textDecorationSkipAtoms = ["text-decoration-skip-self", "text-decoration-skip-box", "text-decoration-skip-spaces", "text-decoration-skip-inset", "text-decoration-skip-ink"];
 const verticalAlignAtoms = ["baseline-source", "alignment-baseline", "baseline-shift"];
 
-const insetOverlaps: Overlaps = {
-  i: ["inset-inline-start", "inset-inline-end", "inset-block-start", "inset-block-end", "top", "right", "bottom", "left"],
-  "i-x": ["left", "right"],
-  "i-y": ["top", "bottom"],
-  "i-a": ["inset-inline-start", "inset-inline-end"],
-  "i-c": ["inset-block-start", "inset-block-end"],
-  "i-s": ["inset-inline-start"],
-  "i-e": ["inset-inline-end"],
-  "i-u": ["inset-block-start"],
-  "i-d": ["inset-block-end"],
-  "i-t": ["top"],
-  "i-r": ["right"],
-  "i-b": ["bottom"],
-  "i-l": ["left"],
-};
+const insetRootSides: readonly DirectionConflictSide[] = ["inline-start", "inline-end", "block-start", "block-end", "top", "right", "bottom", "left"];
+
+function insetAtom(side: DirectionConflictSide): string {
+  return side === "top" || side === "right" || side === "bottom" || side === "left" ? side : `inset-${side}`;
+}
+
+function insetOverlaps(): Overlaps {
+  const out: Overlaps = {};
+  for (const key of directionKeys) {
+    const sides = key === "" ? insetRootSides : directionConflictMap[key];
+    out[prefixDirection("i", key)] = sides.map(insetAtom);
+  }
+  return out;
+}
 
 const filterComponentAtoms = {
   blur: "filter-blur",
@@ -175,29 +166,43 @@ const backdropComponentAtoms = {
 const pauseAtoms = ["pause-before", "pause-after"];
 const restAtoms = ["rest-before", "rest-after"];
 const cueAtoms = ["cue-before", "cue-after"];
-const columnRuleAtoms = ["column-rule-width", "column-rule-style", "column-rule-color"];
-const rowRuleAtoms = ["row-rule-width", "row-rule-style", "row-rule-color"];
-const ruleAtoms = [...columnRuleAtoms, ...rowRuleAtoms];
-const ruleBreakAtoms = ["column-rule-break", "row-rule-break"];
-const ruleColorAtoms = ["column-rule-color", "row-rule-color"];
-const ruleInsetAtoms = ["column-rule-inset", "row-rule-inset"];
-const ruleStyleAtoms = ["column-rule-style", "row-rule-style"];
-const ruleVisibilityItemsAtoms = ["column-rule-visibility-items", "row-rule-visibility-items"];
-const ruleWidthAtoms = ["column-rule-width", "row-rule-width"];
-const ruleAxisLonghandOverlaps: Overlaps = {
-  "rule-column-break": ["column-rule-break"],
-  "rule-row-break": ["row-rule-break"],
-  "rule-column-color": ["column-rule-color"],
-  "rule-row-color": ["row-rule-color"],
-  "rule-column-inset": ["column-rule-inset"],
-  "rule-row-inset": ["row-rule-inset"],
-  "rule-column-style": ["column-rule-style"],
-  "rule-row-style": ["row-rule-style"],
-  "rule-column-vis": ["column-rule-visibility-items"],
-  "rule-row-vis": ["row-rule-visibility-items"],
-  "rule-column-width": ["column-rule-width"],
-  "rule-row-width": ["row-rule-width"],
-};
+const ruleAxes = ["column", "row"] as const;
+const ruleShorthandFacets = ["width", "style", "color"] as const;
+const ruleLonghandFacetProperty = {
+  break: "break",
+  color: "color",
+  inset: "inset",
+  style: "style",
+  vis: "visibility-items",
+  width: "width",
+} as const;
+type RuleAxis = (typeof ruleAxes)[number];
+type RuleLonghandFacet = keyof typeof ruleLonghandFacetProperty;
+
+function ruleProperty(axis: RuleAxis, facet: RuleLonghandFacet): string {
+  return `${axis}-rule-${ruleLonghandFacetProperty[facet]}`;
+}
+
+function ruleAxisAtoms(axis: RuleAxis): string[] {
+  return ruleShorthandFacets.map((facet) => ruleProperty(axis, facet));
+}
+
+function ruleFacetAtoms(facet: RuleLonghandFacet): string[] {
+  return ruleAxes.map((axis) => ruleProperty(axis, facet));
+}
+
+function ruleFacetOverlaps(): Overlaps {
+  const out: Overlaps = {};
+  for (const facet of Object.keys(ruleLonghandFacetProperty) as RuleLonghandFacet[]) {
+    out[`rule-${facet}`] = ruleFacetAtoms(facet);
+    for (const axis of ruleAxes) out[`rule-${axis}-${facet}`] = [ruleProperty(axis, facet)];
+  }
+  return out;
+}
+
+const columnRuleAtoms = ruleAxisAtoms("column");
+const rowRuleAtoms = ruleAxisAtoms("row");
+const ruleAtoms = ruleAxes.flatMap(ruleAxisAtoms);
 
 const overlaps: Overlaps = {
   ...one("display"),
@@ -219,7 +224,7 @@ const overlaps: Overlaps = {
   ...one("min-intrinsic-sizing"),
   ...one("interpolate-size"),
 
-  ...insetOverlaps,
+  ...insetOverlaps(),
 
   gap: ["column-gap", "row-gap"],
   "gap-column": ["column-gap"],
@@ -227,14 +232,8 @@ const overlaps: Overlaps = {
   rule: ruleAtoms,
   "rule-column": columnRuleAtoms,
   "rule-row": rowRuleAtoms,
-  "rule-break": ruleBreakAtoms,
-  "rule-color": ruleColorAtoms,
-  "rule-inset": ruleInsetAtoms,
-  "rule-style": ruleStyleAtoms,
-  "rule-vis": ruleVisibilityItemsAtoms,
-  "rule-width": ruleWidthAtoms,
   "rule-overlap": ["rule-overlap"],
-  ...ruleAxisLonghandOverlaps,
+  ...ruleFacetOverlaps(),
   "place-content": ["align-content", "justify-content"],
   "align-content": ["align-content"],
   "justify-content": ["justify-content"],
@@ -275,26 +274,14 @@ const overlaps: Overlaps = {
   "wrap-flow": ["wrap-flow"],
   "wrap-through": ["wrap-through"],
 
-  "bg-position": ["background-position-x", "background-position-y", "background-position-inline", "background-position-block"],
-  "bg-position-x": ["background-position-x"],
-  "bg-position-y": ["background-position-y"],
-  "bg-position-a": ["background-position-inline"],
-  "bg-position-c": ["background-position-block"],
+  ...axisPropertyOverlaps("bg-position", "background-position"),
 
-  overflow: overflowAtoms,
-  "overflow-x": ["overflow-x"],
-  "overflow-y": ["overflow-y"],
-  "overflow-a": ["overflow-inline"],
-  "overflow-c": ["overflow-block"],
+  ...axisPropertyOverlaps("overflow", "overflow", ["x", "y", "c", "a"]),
   ...directional((d) => (d ? `overflow-m-${d}` : "overflow-m"), "overflow-clip-margin"),
   "block-ellipsis": ["block-ellipsis"],
   continue: ["continue"],
   "max-lines": ["max-lines"],
-  "overscroll-behavior": ["overscroll-behavior-x", "overscroll-behavior-y", "overscroll-behavior-block", "overscroll-behavior-inline"],
-  "overscroll-behavior-x": ["overscroll-behavior-x"],
-  "overscroll-behavior-y": ["overscroll-behavior-y"],
-  "overscroll-behavior-a": ["overscroll-behavior-inline"],
-  "overscroll-behavior-c": ["overscroll-behavior-block"],
+  ...axisPropertyOverlaps("overscroll-behavior", "overscroll-behavior", ["x", "y", "c", "a"]),
   "scroll-marker-group": ["scroll-marker-group"],
   "scroll-target-group": ["scroll-target-group"],
   "scroll-start-target": ["scroll-start-target"],
