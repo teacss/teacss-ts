@@ -72,7 +72,7 @@ function edgeAutocomplete(token?: InsetEdgeToken): string[] {
   return tokens.flatMap((item) => [`${item}:<multiplier>`, `${item}:<num>`, `${item}:auto`, `${item}:full`]);
 }
 
-function edgeRule(matcher: RegExp, token?: InsetEdgeToken): Rule<Theme> {
+function createInsetEdgeRule(matcher: RegExp, token?: InsetEdgeToken): Rule<Theme> {
   return [
     matcher,
     ((matches: string[], { theme }: RuleContext<Theme>): CSSEntries | undefined => {
@@ -90,7 +90,7 @@ export const spacing: Rule<Theme>[] = [
   createSpacingRule(/^p(?:-(s|e|u|d|x|y|r|l|t|b))?:(.+)$/, "padding", ["p:<multiplier>", "p-(x|y|s|e|u|d|t|r|b|l):<multiplier>", "p:0", "p-(x|y|s|e|u|d|t|r|b|l):0", "p:<num>", "p-(x|y|s|e|u|d|t|r|b|l):<num>"]),
   createSpacingRule(/^m(?:-(s|e|u|d|x|y|r|l|t|b))?:(.+)$/, "margin", ["m:<multiplier>", "m-(x|y|s|e|u|d|t|r|b|l):<multiplier>", "m:auto", "m-(x|y|s|e|u|d|t|r|b|l):auto", "m:0", "m-(x|y|s|e|u|d|t|r|b|l):0", "m:<num>", "m-(x|y|s|e|u|d|t|r|b|l):<num>"]),
 
-  edgeRule(/^inset(?:-(s|e|u|d|x|y|t|r|b|l))?:(.+)$/),
+  createInsetEdgeRule(/^inset(?:-(s|e|u|d|x|y|t|r|b|l))?:(.+)$/),
 
   [/^space-(x|y):(.+)$/, handlerSpace, { autocomplete: ["space-(x|y):$spacing", "space-(x|y):reverse"] }],
 ];
