@@ -167,9 +167,42 @@ function textGuidance(property: string, value: string, className: string): React
   return `Sets ${property} to ${value}.`;
 }
 
-function TextCanvas({ title, intro, property, label, note, children }: { title: string; intro: ReactNode; property: string; label: ReactNode; note: ReactNode; children: ReactNode }) {
+function TextCanvas({
+  title,
+  intro,
+  property,
+  label,
+  note,
+  children,
+  exampleTitleForSection,
+  groupReferenceRowsByCssProperty,
+  referenceGroupDataAttribute,
+}: {
+  title: string;
+  intro: ReactNode;
+  property: string;
+  label: ReactNode;
+  note: ReactNode;
+  children: ReactNode;
+  exampleTitleForSection?: (label: string, index: number) => ReactNode;
+  groupReferenceRowsByCssProperty?: boolean;
+  referenceGroupDataAttribute?: `data-${string}`;
+}) {
   return (
-    <StandardGeneratedDemo anchorPrefix={`text-${property}`} guidance={(value, className) => textGuidance(property, value, className)} intro={intro} label={label} note={note} property={property} splitDemoSections table={textTable} title={title}>
+    <StandardGeneratedDemo
+      anchorPrefix={`text-${property}`}
+      exampleTitleForSection={exampleTitleForSection}
+      groupReferenceRowsByCssProperty={groupReferenceRowsByCssProperty}
+      guidance={(value, className) => textGuidance(property, value, className)}
+      intro={intro}
+      label={label}
+      note={note}
+      property={property}
+      referenceGroupDataAttribute={referenceGroupDataAttribute}
+      splitDemoSections
+      table={textTable}
+      title={title}
+    >
       {children}
     </StandardGeneratedDemo>
   );
@@ -185,6 +218,96 @@ function BrowserGatedNote({ children }: { children: ReactNode }) {
 
 const wrapComparisonText = "A well-composed heading needs enough words to wrap into several readable lines without leaving a lonely final word.";
 const textBlock = "Readable interface copy often needs a predictable line budget, but the underlying content should stay available for layout, indexing, and assistive technology.";
+const overflowReferenceProps = {
+  exampleTitleForSection: (label: string) => label,
+  groupReferenceRowsByCssProperty: true,
+  referenceGroupDataAttribute: "data-family",
+} as const;
+
+function InlineOverflowSample({ className, children }: { className: string; children: ReactNode }) {
+  return (
+    <LabeledSample label={className}>
+      <p
+        className={`overflow:hidden text-wrap:nowrap ${className}`}
+        data-text-overflow-sample={className}
+        style={{
+          ...frame,
+          maxWidth: 220,
+          whiteSpace: "nowrap",
+        }}
+      >
+        {children}
+      </p>
+    </LabeledSample>
+  );
+}
+
+function TextTruncateSample() {
+  return (
+    <LabeledSample label="text-truncate">
+      <p className="text-truncate" data-text-truncate-sample="text-truncate" style={{ ...frame, maxWidth: 220 }}>
+        This filename is intentionally long so it demonstrates single-line truncation.
+      </p>
+    </LabeledSample>
+  );
+}
+
+function BlockEllipsisSample({ className, marker }: { className: string; marker: ReactNode }) {
+  return (
+    <LabeledSample label={`${className} max-lines:3`}>
+      <div className={`${className} max-lines:3`} data-block-ellipsis-sample={className} style={{ ...frame, display: "grid", gap: 8, maxWidth: 280 }}>
+        <p style={{ margin: 0, maxHeight: 74, overflow: "hidden", lineHeight: 1.45 }}>
+          {textBlock} {textBlock}
+        </p>
+        <span style={{ alignSelf: "start", color: "#0f766e", fontFamily: "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace", fontSize: 12, fontWeight: 700 }}>{marker}</span>
+      </div>
+    </LabeledSample>
+  );
+}
+
+function MaxLinesSample({ className, lines }: { className: string; lines?: number }) {
+  return (
+    <LabeledSample label={className}>
+      <p
+        className={`${className} block-ellipsis:auto`}
+        data-max-lines-sample={className}
+        style={{
+          ...frame,
+          display: lines == null ? "block" : "-webkit-box",
+          maxWidth: 280,
+          overflow: lines == null ? "visible" : "hidden",
+          WebkitBoxOrient: lines == null ? undefined : "vertical",
+          WebkitLineClamp: lines,
+        }}
+      >
+        {textBlock} {textBlock}
+      </p>
+    </LabeledSample>
+  );
+}
+
+function ContinueSample({ className, state }: { className: string; state: ReactNode }) {
+  return (
+    <LabeledSample label={className}>
+      <div className={className} data-continue-sample={className} style={{ ...frame, display: "grid", gap: 8, maxWidth: 300 }}>
+        <div style={{ display: "grid", gridTemplateColumns: "1fr auto 1fr", gap: 8, alignItems: "stretch" }}>
+          <div style={{ display: "grid", gap: 5, padding: 8, border: "1px solid color-mix(in oklab, currentColor 12%, transparent)" }}>
+            <span style={{ height: 8, background: "#14b8a6" }} />
+            <span style={{ height: 8, width: "86%", background: "#14b8a6" }} />
+            <span style={{ height: 8, width: "74%", background: "#14b8a6" }} />
+          </div>
+          <span style={{ borderInlineStart: "1px dashed #94a3b8" }} />
+          <div style={{ display: "grid", gap: 5, padding: 8, border: "1px solid color-mix(in oklab, currentColor 12%, transparent)", opacity: className.endsWith(":discard") ? 0.35 : 1 }}>
+            <span style={{ height: 8, background: "#14b8a6" }} />
+            <span style={{ height: 8, width: "82%", background: "#14b8a6" }} />
+            <span style={{ height: 8, width: "58%", background: "#14b8a6" }} />
+          </div>
+        </div>
+        <strong style={{ color: "#0f766e", fontSize: 12 }}>{state}</strong>
+      </div>
+    </LabeledSample>
+  );
+}
 
 const textAlignSamples = [
   { className: "text-align:left", children: "Left edge alignment" },
@@ -270,16 +393,30 @@ export function TextWrapDemo() {
 
 export function TextOverflowDemo() {
   return (
-    <TextCanvas title="text-overflow" intro="Controls how clipped inline text is signalled (needs overflow + nowrap)." property="text-overflow" label="text-overflow:" note="text-overflow only shows when the text is clipped, usually with overflow hidden and no wrapping.">
-      <DemoSection label="text-overflow:ellipsis" note="Marks truncated text with a trailing ellipsis.">
-        <p className="text-overflow:ellipsis" style={{ ...frame, maxWidth: 220, overflow: "hidden", whiteSpace: "nowrap" }}>
-          This sentence is far too long to fit on a single line here.
-        </p>
+    <TextCanvas
+      title="text-overflow"
+      intro="Controls how clipped inline text is signalled. It only becomes visible when inline overflow is clipped and wrapping is disabled."
+      property="text-overflow"
+      label="text-overflow:"
+      note="Use text-overflow for the marker choice, then pair it with overflow hidden or clip and a nowrap line."
+      {...overflowReferenceProps}
+    >
+      <DemoSection label="Ellipsis marker" note="ellipsis marks clipped inline text with the familiar trailing marker.">
+        <div style={demoSampleGrid}>
+          <InlineOverflowSample className="text-overflow:ellipsis">This sentence is far too long to fit on a single line here.</InlineOverflowSample>
+        </div>
       </DemoSection>
-      <DemoSection label="text-overflow:clip" note="Cuts the text off flush with the box edge, no marker.">
-        <p className="text-overflow:clip" style={{ ...frame, maxWidth: 220, overflow: "hidden", whiteSpace: "nowrap" }}>
-          This sentence is far too long to fit on a single line here.
-        </p>
+
+      <DemoSection label="Flush clipping" note="clip cuts the text at the box edge without adding a marker.">
+        <div style={demoSampleGrid}>
+          <InlineOverflowSample className="text-overflow:clip">This sentence is far too long to fit on a single line here.</InlineOverflowSample>
+        </div>
+      </DemoSection>
+
+      <DemoSection label="Alias form" note="truncate remains visible as an explicit text-overflow value while text-truncate covers the bundled shortcut.">
+        <div style={demoSampleGrid}>
+          <InlineOverflowSample className="text-overflow:truncate">This sentence is far too long to fit on a single line here.</InlineOverflowSample>
+        </div>
       </DemoSection>
     </TextCanvas>
   );
@@ -287,11 +424,18 @@ export function TextOverflowDemo() {
 
 export function TextTruncateDemo() {
   return (
-    <TextCanvas title="text-truncate" intro="text-truncate is a bare one-line overflow shortcut. It combines no wrapping, hidden overflow, and an ellipsis marker." property="text-truncate" label="text-truncate" note="Use this for compact labels, table cells, and navigation items where one line is the desired limit.">
-      <DemoSection label="text-truncate" note="The full sentence remains in the DOM, but the visual box stays on one line and marks overflow with an ellipsis.">
-        <p className="text-truncate" style={{ ...frame, maxWidth: 220 }}>
-          This filename is intentionally long so it demonstrates single-line truncation.
-        </p>
+    <TextCanvas
+      title="text-truncate"
+      intro="text-truncate is a bare one-line overflow shortcut. It combines no wrapping, hidden overflow, and an ellipsis marker."
+      property="text-truncate"
+      label="text-truncate"
+      note="Use this for compact labels, table cells, and navigation items where one line is the desired limit."
+      {...overflowReferenceProps}
+    >
+      <DemoSection label="One-line truncation" note="The full sentence remains in the DOM, but the visual box stays on one line and marks overflow with an ellipsis.">
+        <div style={demoSampleGrid}>
+          <TextTruncateSample />
+        </div>
       </DemoSection>
     </TextCanvas>
   );
@@ -305,23 +449,25 @@ export function BlockEllipsisDemo() {
       property="block-ellipsis"
       label="block-ellipsis:"
       note="Use no-ellipsis to suppress the marker, auto for the browser marker, or an arbitrary quoted marker when the design needs explicit copy."
+      {...overflowReferenceProps}
     >
-      <DemoSection label="block-ellipsis:auto max-lines:3" note="auto lets the browser choose the block overflow marker.">
-        <p className="block-ellipsis:auto max-lines:3" style={{ ...frame, maxWidth: 260 }}>
-          {textBlock} {textBlock}
-        </p>
+      <DemoSection label="Browser marker" note="auto lets the browser choose the block overflow marker for clipped fragmented text.">
+        <div style={demoSampleGrid}>
+          <BlockEllipsisSample className="block-ellipsis:auto" marker="auto marker" />
+        </div>
       </DemoSection>
 
-      <DemoSection label="block-ellipsis:no-ellipsis max-lines:3" note="no-ellipsis clips without adding a visible continuation marker.">
-        <p className="block-ellipsis:no-ellipsis max-lines:3" style={{ ...frame, maxWidth: 260 }}>
-          {textBlock} {textBlock}
-        </p>
+      <DemoSection label="No marker" note="no-ellipsis clips without adding a visible continuation marker.">
+        <div style={demoSampleGrid}>
+          <BlockEllipsisSample className="block-ellipsis:no-ellipsis" marker="no marker" />
+        </div>
       </DemoSection>
 
-      <DemoSection label="block-ellipsis:[quoted:more] max-lines:3" note="Arbitrary syntax keeps the marker value on the token's value side.">
-        <p className="block-ellipsis:[quoted:more] max-lines:3" style={{ ...frame, maxWidth: 260 }}>
-          {textBlock} {textBlock}
-        </p>
+      <DemoSection label="Custom marker" note="Arbitrary syntax keeps the marker value on the token's value side.">
+        <div style={demoSampleGrid}>
+          <BlockEllipsisSample className="block-ellipsis:[quoted:more]" marker="more" />
+        </div>
+        <BrowserGatedNote>Browser-gated reference: block-ellipsis is part of draft overflow behavior, so the preview keeps the real class visible and uses a small marker label to explain intent where the browser does not paint it yet.</BrowserGatedNote>
       </DemoSection>
     </TextCanvas>
   );
@@ -335,23 +481,25 @@ export function MaxLinesDemo() {
       property="max-lines"
       label="max-lines:"
       note="Use none to clear the limit, or a positive number when a block should stop after a fixed number of lines."
+      {...overflowReferenceProps}
     >
-      <DemoSection label="max-lines:2 block-ellipsis:auto" note="Two visible lines, then the block overflow behavior takes over.">
-        <p className="max-lines:2 block-ellipsis:auto" style={{ ...frame, maxWidth: 260 }}>
-          {textBlock} {textBlock}
-        </p>
+      <DemoSection label="Two-line budget" note="Two visible lines, then the block overflow behavior takes over.">
+        <div style={demoSampleGrid}>
+          <MaxLinesSample className="max-lines:2" lines={2} />
+        </div>
       </DemoSection>
 
-      <DemoSection label="max-lines:4 block-ellipsis:auto" note="A larger line budget shows more content before clipping.">
-        <p className="max-lines:4 block-ellipsis:auto" style={{ ...frame, maxWidth: 260 }}>
-          {textBlock} {textBlock}
-        </p>
+      <DemoSection label="Four-line budget" note="A larger line budget shows more content before clipping.">
+        <div style={demoSampleGrid}>
+          <MaxLinesSample className="max-lines:4" lines={4} />
+        </div>
       </DemoSection>
 
-      <DemoSection label="max-lines:none" note="none removes the line budget and lets the paragraph use its natural height.">
-        <p className="max-lines:none" style={{ ...frame, maxWidth: 260 }}>
-          {textBlock} {textBlock}
-        </p>
+      <DemoSection label="No line budget" note="none removes the line budget and lets the paragraph use its natural height.">
+        <div style={demoSampleGrid}>
+          <MaxLinesSample className="max-lines:none" />
+        </div>
+        <BrowserGatedNote>Browser-gated reference: max-lines support is still uneven, so the preview uses a WebKit line-clamp visual fallback while preserving the real TeaCSS token on the sample.</BrowserGatedNote>
       </DemoSection>
     </TextCanvas>
   );
@@ -365,23 +513,24 @@ export function ContinueDemo() {
       property="continue"
       label="continue:"
       note="Use auto for default continuation, discard to drop overflow fragments, and collapse where the CSS fragmentation behavior is supported."
+      {...overflowReferenceProps}
     >
-      <DemoSection label="continue:auto" note="Default continuation behavior for fragmented content.">
-        <p className="continue:auto" style={{ ...frame, maxWidth: 260 }}>
-          {textBlock}
-        </p>
+      <DemoSection label="Default continuation" note="auto keeps the browser default for overflowed fragmented content.">
+        <div style={demoSampleGrid}>
+          <ContinueSample className="continue:auto" state="browser default" />
+        </div>
       </DemoSection>
 
-      <DemoSection label="continue:discard" note="Requests discarding content that overflows the fragmentainer.">
-        <p className="continue:discard" style={{ ...frame, maxWidth: 260 }}>
-          {textBlock}
-        </p>
+      <DemoSection label="Discard overflow fragments" note="discard requests that content after the fragmentainer limit is dropped.">
+        <div style={demoSampleGrid}>
+          <ContinueSample className="continue:discard" state="overflow fragment discarded" />
+        </div>
       </DemoSection>
 
-      <DemoSection label="continue:collapse" note="Requests collapsed continuation where the browser implements this draft behavior.">
-        <p className="continue:collapse" style={{ ...frame, maxWidth: 260 }}>
-          {textBlock}
-        </p>
+      <DemoSection label="Collapse continuation" note="collapse requests collapsed continuation where the browser implements this draft behavior.">
+        <div style={demoSampleGrid}>
+          <ContinueSample className="continue:collapse" state="collapsed continuation" />
+        </div>
         <BrowserGatedNote>Browser-gated reference: CSS fragmentation support for continue values varies, so visual rendering may fall back even though the TeaCSS tokens emit the correct declarations.</BrowserGatedNote>
       </DemoSection>
     </TextCanvas>

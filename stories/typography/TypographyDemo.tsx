@@ -1,8 +1,9 @@
 import type { CSSProperties, ReactNode } from "react";
-import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
+import { DemoCanvasWithReference, DemoSection } from "../_shared/DemoCanvas";
 import { demoSampleGrid, LabeledSample } from "../_shared/DemoPrimitives";
 import { type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
 import { type RuleReferenceGroup, ruleFrame, ruleMono } from "../_shared/RuleTokenGallery";
+import { StandardGeneratedDemo } from "../_shared/StandardGeneratedSections";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
 import { isGlobalKeywordValue, referenceRows } from "../_shared/tokenReferenceRows";
 import tables from "../_vocab/tables.generated.json";
@@ -390,6 +391,27 @@ function TextSample({ label, className, children, style }: { label: string; clas
   );
 }
 
+function LineClampSample({ label, className, lines, children }: { label: string; className: string; lines?: number; children: ReactNode }) {
+  return (
+    <LabeledSample label={label}>
+      <p
+        className={className}
+        data-line-clamp-sample={label}
+        style={{
+          ...frame,
+          display: lines == null ? "block" : "-webkit-box",
+          maxWidth: 250,
+          overflow: lines == null ? "visible" : "hidden",
+          WebkitBoxOrient: lines == null ? undefined : "vertical",
+          WebkitLineClamp: lines,
+        }}
+      >
+        {children}
+      </p>
+    </LabeledSample>
+  );
+}
+
 function BrowserGatedNote({ children }: { children: ReactNode }) {
   return (
     <p data-support="browser-gated" style={supportNote}>
@@ -672,24 +694,47 @@ export function LineHeightDemo() {
 }
 
 export function LineClampDemo() {
-  const rows = rowsFor("line-clamp", lineClampGuidance);
   return (
-    <GuidedTypographyDemo title="line-clamp" intro="Clips multi-line text to a fixed number of visible lines." note="Use line clamp for previews and summaries; keep the full content available somewhere else." rows={rows}>
-      <div style={demoSampleGrid}>
-        <TextSample label="line-clamp:none" className="line-clamp:none" style={{ width: 250 }}>
-          {textBlock}
-        </TextSample>
-        <TextSample label="line-clamp:1" className="line-clamp:1" style={{ width: 250 }}>
-          {textBlock}
-        </TextSample>
-        <TextSample label="line-clamp:3" className="line-clamp:3" style={{ width: 250 }}>
-          {textBlock}
-        </TextSample>
-        <TextSample label="text-truncate" className="text-truncate" style={{ width: 250 }}>
-          this single line gets truncated with an ellipsis when it runs out of horizontal room
-        </TextSample>
-      </div>
-    </GuidedTypographyDemo>
+    <StandardGeneratedDemo
+      anchorPrefix="typography-line-clamp"
+      exampleTitleForSection={(label) => label}
+      groupReferenceRowsByCssProperty
+      guidance={lineClampGuidance}
+      intro="Clips multi-line text to a fixed number of visible lines."
+      note="Use line clamp for previews and summaries; keep the full content available somewhere else."
+      property="line-clamp"
+      referenceGroupDataAttribute="data-family"
+      splitDemoSections
+      table={typographyTable}
+      title="line-clamp"
+    >
+      <DemoSection label="No clamp" note="none removes line clamping so the text can grow to its natural height.">
+        <div style={demoSampleGrid}>
+          <LineClampSample label="line-clamp:none" className="line-clamp:none">
+            {textBlock} {textBlock}
+          </LineClampSample>
+        </div>
+      </DemoSection>
+
+      <DemoSection label="Multi-line clamps" note="Numeric values keep a preview to a fixed number of visible lines.">
+        <div style={demoSampleGrid}>
+          <LineClampSample label="line-clamp:1" className="line-clamp:1" lines={1}>
+            {textBlock} {textBlock}
+          </LineClampSample>
+          <LineClampSample label="line-clamp:3" className="line-clamp:3" lines={3}>
+            {textBlock} {textBlock}
+          </LineClampSample>
+        </div>
+      </DemoSection>
+
+      <DemoSection label="Single-line shortcut" note="text-truncate is the one-line overflow shortcut; use it when the desired clamp is exactly one inline line.">
+        <div style={demoSampleGrid}>
+          <LineClampSample label="text-truncate" className="text-truncate">
+            this single line gets truncated with an ellipsis when it runs out of horizontal room
+          </LineClampSample>
+        </div>
+      </DemoSection>
+    </StandardGeneratedDemo>
   );
 }
 

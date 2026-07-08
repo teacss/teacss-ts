@@ -1101,19 +1101,33 @@ export function OverflowDemo() {
 export function OverflowAnchorDemo() {
   const rows = rowsFor("overflow-anchor", overflowAnchorGuidance);
   return (
-    <GuidedContextDemo title="overflow-anchor" intro="Controls scroll anchoring: whether the browser tries to keep the viewport stable when content above changes." note="This property has no visible standalone effect; it matters in long scroll containers with dynamic content." rows={rows}>
-      <div className={demoSampleGridClassName}>
-        <LabeledSample label="overflow-anchor:auto">
-          <div className="overflow-anchor:auto" style={box}>
-            normal anchoring
-          </div>
-        </LabeledSample>
-        <LabeledSample label="overflow-anchor:none">
-          <div className="overflow-anchor:none" style={box}>
-            opt out
-          </div>
-        </LabeledSample>
-      </div>
+    <GuidedContextDemo
+      title="overflow-anchor"
+      intro="Controls scroll anchoring: whether the browser tries to keep the viewport stable when content above changes."
+      note="This property matters in long scroll containers with dynamic content; the preview shows which element stays eligible for anchoring."
+      rows={rows}
+      exampleTitleForSection={(label) => label}
+      groupReferenceRowsByCssProperty
+      referenceGroupDataAttribute="data-family"
+    >
+      <DemoSection label="Scroll anchoring states" note="auto keeps this block eligible for browser scroll anchoring; none opts it out when automatic stabilization would be surprising.">
+        <div className={demoSampleGridClassName}>
+          <LabeledSample label="overflow-anchor:auto">
+            <div className="overflow-anchor:auto" data-overflow-anchor-sample="overflow-anchor:auto" data-overflow-anchor-state="auto" style={{ ...frame, display: "grid", gap: 6, width: 236 }}>
+              <span style={{ height: 9, width: "74%", background: "color-mix(in oklab, currentColor 13%, transparent)" }} />
+              <span style={{ ...box, display: "block" }}>anchoring candidate</span>
+              <span style={{ height: 9, width: "88%", background: "color-mix(in oklab, currentColor 13%, transparent)" }} />
+            </div>
+          </LabeledSample>
+          <LabeledSample label="overflow-anchor:none">
+            <div className="overflow-anchor:none" data-overflow-anchor-sample="overflow-anchor:none" data-overflow-anchor-state="none" style={{ ...frame, display: "grid", gap: 6, width: 236 }}>
+              <span style={{ height: 9, width: "74%", background: "color-mix(in oklab, currentColor 13%, transparent)" }} />
+              <span style={{ ...box, display: "block", background: "#64748b" }}>opted out</span>
+              <span style={{ height: 9, width: "88%", background: "color-mix(in oklab, currentColor 13%, transparent)" }} />
+            </div>
+          </LabeledSample>
+        </div>
+      </DemoSection>
     </GuidedContextDemo>
   );
 }
@@ -1183,6 +1197,7 @@ export function OverflowClipMarginDemo() {
       note="Shorthand values are visible in current browsers; directional longhands are documented for the CSS Overflow 4 surface and remain grouped by the same direction model as spacing."
       rows={rows}
       exampleTitleForSection={(label) => label}
+      referenceGroupDataAttribute="data-family"
     >
       <DemoSection label="Shorthand values" note="Use overflow-clip-m when the same overflow clip margin applies to every side. It pairs with overflow:clip.">
         <div className={demoSampleGridClassName}>
