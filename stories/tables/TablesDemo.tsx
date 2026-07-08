@@ -3,7 +3,7 @@ import { cssWideGuidanceRows } from "../_shared/cssWideKeywords";
 import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
 import { LabeledSample as TableSample } from "../_shared/DemoPrimitives";
 import { type RuleGuidanceRow, type RuleReferenceGroup, rulePreviewRowClassName } from "../_shared/RuleTokenGallery";
-import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
+import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceNaturalColumnsCss, tokenReferenceTitles } from "../_shared/StandardStorySections";
 import { referenceRows, rowsByClassName, rowsByTokenValue } from "../_shared/tokenReferenceRows";
 
 const cellClassName = "border:[1px_solid_rgb(94_234_212)] p-y:[6px] p-x:[10px] bg-color:white";
@@ -113,6 +113,8 @@ const borderSpacingSourceHint = [
   "border-spacing-x:1x border-spacing-x:2x border-spacing-x:3x border-spacing-x:4x border-spacing-x:5x border-spacing-x:6x border-spacing-x:7x border-spacing-x:8x border-spacing-x:9x",
   "border-spacing-y:1x border-spacing-y:2x border-spacing-y:3x border-spacing-y:4x border-spacing-y:5x border-spacing-y:6x border-spacing-y:7x border-spacing-y:8x border-spacing-y:9x",
 ].join(" ");
+const borderSpacingReferenceScope = "data-border-spacing-token-reference";
+const borderSpacingReferenceCss = tokenReferenceNaturalColumnsCss(borderSpacingReferenceScope, 3);
 
 function TableLayoutTokenReference() {
   return keywordTokenReference("table-layout", tableLayoutRows, ["auto", "fixed"]);
@@ -159,7 +161,7 @@ function BorderSpacingTokenReference() {
     },
   ];
 
-  return <TokenReferenceGroups anchorPrefix="table-border-spacing" groupDataAttribute="data-family" groups={groups} title={tokenReferenceTitles.themeTokens} />;
+  return <TokenReferenceGroups anchorPrefix="table-border-spacing" css={borderSpacingReferenceCss} groupDataAttribute="data-family" groups={groups} scopeAttribute={borderSpacingReferenceScope} title={tokenReferenceTitles.themeTokens} />;
 }
 
 function CaptionSideTokenReference() {
