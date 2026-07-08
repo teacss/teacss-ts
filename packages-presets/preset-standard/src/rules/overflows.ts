@@ -1,6 +1,6 @@
 import type { Rule } from "@teacss/core";
 import * as constants from "../constants";
-import { directionMap, h, isDirectionKey, makeStaticRules } from "../helpers";
+import { directionSize, h, makeStaticRules } from "../helpers";
 import type { Theme } from "../types";
 
 function resolveOverflowClipMargin(value: string): string | number | undefined {
@@ -33,14 +33,7 @@ export const overflows: Rule<Theme>[] = [
   [/^overflow-block:(.+)$/, ([, v]) => ({ "overflow-block": h.bracket.cssvar(v) }), { autocomplete: "overflow-block:[]" }],
   [/^overflow-inline:(.+)$/, ([, v]) => ({ "overflow-inline": h.bracket.cssvar(v) }), { autocomplete: "overflow-inline:[]" }],
   [/^overflow-anchor:(.+)$/, ([, v]) => ({ "overflow-anchor": h.bracket.cssvar.global(v) }), { autocomplete: "overflow-anchor:[]" }],
-  [
-    /^overflow-m(?:-(x|y|s|e|u|d|t|r|b|l))?:(.+)$/,
-    ([, direction = "", v]) => {
-      if (!isDirectionKey(direction)) return;
-      return Object.fromEntries(directionMap[direction].map((suffix) => [`overflow-clip-margin${suffix}`, resolveOverflowClipMargin(v)]));
-    },
-    { autocomplete: ["overflow-m:<num>", "overflow-m-(x|y|s|e|u|d|t|r|b|l):<num>"] },
-  ],
+  [/^overflow-m(?:-(x|y|s|e|u|d|t|r|b|l))?:(.+)$/, directionSize("overflow-clip-margin", resolveOverflowClipMargin), { autocomplete: ["overflow-m:<num>", "overflow-m-(x|y|s|e|u|d|t|r|b|l):<num>"] }],
   [/^text-overflow:(.+)$/, ([, s]) => ({ "text-overflow": h.bracket.cssvar.global(s) }), { autocomplete: "text-overflow:[]" }],
   [/^line-clamp:none$/, () => ({ "-webkit-line-clamp": "unset", overflow: "visible", display: "block", "-webkit-box-orient": "horizontal" })],
   [/^line-clamp:(\d+|\[.+?\]|\$[\w-]+(?:\|.+)?)$/, ([, v]) => ({ "-webkit-line-clamp": h.bracket.cssvar(v) ?? v, overflow: "hidden", display: "-webkit-box", "-webkit-box-orient": "vertical" }), { autocomplete: "line-clamp:<num>" }],
