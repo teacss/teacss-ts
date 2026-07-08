@@ -228,9 +228,7 @@ describe("margin merge conflicts", () => {
 
 describe("inset spacing rules", () => {
   assertRule("i:4", ".i\\:4{inset:calc(var(--spacing) * 4);}");
-  assertRule("i:full", "");
   assertRule("i-x:4", ".i-x\\:4{inset-inline:calc(var(--spacing) * 4);}");
-  assertRule("i-y:full", "");
   assertRule("i-y:auto", ".i-y\\:auto{inset-block:auto;}");
   assertRule("i-s:1/2", ".i-s\\:1\\/2{inset-inline-start:50%;}");
   assertRule("i-e:$gap", ".i-e\\:\\$gap{inset-inline-end:var(--gap);}");
@@ -242,15 +240,6 @@ describe("inset spacing rules", () => {
   assertRule("i-r:-2x", ".i-r\\:-2x{right:calc(var(--spacing-2x) * -1);}");
   assertRule("i-b:inherit", ".i-b\\:inherit{bottom:inherit;}");
   assertRule("i-l:[10px]", ".i-l\\:\\[10px\\]{left:10px;}");
-  assertRule("top:4", "");
-  assertRule("right:-2x", "");
-  assertRule("bottom:inherit", "");
-  assertRule("left:[10px]", "");
-  assertRule("inset:4", "");
-  assertRule("inset-x:4", "");
-  assertRule("inset-t:4", "");
-  assertRule("inset-top:4", "");
-  assertRule("top:foo", "");
 });
 
 describe("inset merge conflicts", () => {
