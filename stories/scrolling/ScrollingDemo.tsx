@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { DemoSection } from "../_shared/DemoCanvas";
+import { TokenLabel } from "../_shared/DemoPrimitives";
 import { cascadeGuidance, type GeneratedVocabTable } from "../_shared/generatedGuidance";
 import { rulePreviewRow } from "../_shared/RuleTokenGallery";
 import { StandardGeneratedDemo } from "../_shared/StandardGeneratedSections";
@@ -10,6 +11,10 @@ const scroller = { display: "flex", gap: 12, overflowX: "auto", padding: 8, outl
 const card = { minWidth: 120, height: 80, display: "grid", placeItems: "center", color: "#fff", background: "#0f766e" } as const;
 const box = { padding: 8, outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)" } as const;
 const scrollingTable = { ...tables.scrolling, ...tables.scrollbars } as GeneratedVocabTable;
+const snapCard = { ...card, minWidth: 104, height: 64 } as const;
+const scrollSample = { display: "grid", gap: 6, flex: "1 1 220px", minWidth: 0 } as const;
+const scrollSampleLabel = { margin: 0, fontSize: 12, color: "color-mix(in oklab, currentColor 58%, transparent)", overflowWrap: "anywhere", wordBreak: "break-word" } as const;
+const verticalScroller = { ...scroller, display: "grid", height: 170, overflowX: "hidden", overflowY: "auto", alignItems: "start" } as const;
 
 // Per-property demos: each renders above its property's reference list.
 
@@ -37,16 +42,16 @@ function scrollSpacingGuidance(kind: "margin" | "padding", className: string, va
   const prefix = className.slice(0, className.indexOf(":"));
   const directions: Record<string, string> = {
     [`scroll-${kind[0]}`]: `all sides of the ${target}`,
-    [`scroll-${kind[0]}x`]: `the inline axis of the ${target}`,
-    [`scroll-${kind[0]}y`]: `the block axis of the ${target}`,
-    [`scroll-${kind[0]}t`]: `the physical top edge of the ${target}`,
-    [`scroll-${kind[0]}r`]: `the physical right edge of the ${target}`,
-    [`scroll-${kind[0]}b`]: `the physical bottom edge of the ${target}`,
-    [`scroll-${kind[0]}l`]: `the physical left edge of the ${target}`,
-    [`scroll-${kind[0]}is`]: `the logical inline-start edge of the ${target}`,
-    [`scroll-${kind[0]}ie`]: `the logical inline-end edge of the ${target}`,
-    [`scroll-${kind[0]}bs`]: `the logical block-start edge of the ${target}`,
-    [`scroll-${kind[0]}be`]: `the logical block-end edge of the ${target}`,
+    [`scroll-${kind[0]}-x`]: `the inline axis of the ${target}`,
+    [`scroll-${kind[0]}-y`]: `the block axis of the ${target}`,
+    [`scroll-${kind[0]}-t`]: `the physical top edge of the ${target}`,
+    [`scroll-${kind[0]}-r`]: `the physical right edge of the ${target}`,
+    [`scroll-${kind[0]}-b`]: `the physical bottom edge of the ${target}`,
+    [`scroll-${kind[0]}-l`]: `the physical left edge of the ${target}`,
+    [`scroll-${kind[0]}-s`]: `the logical inline-start edge of the ${target}`,
+    [`scroll-${kind[0]}-e`]: `the logical inline-end edge of the ${target}`,
+    [`scroll-${kind[0]}-u`]: `the logical block-start edge of the ${target}`,
+    [`scroll-${kind[0]}-d`]: `the logical block-end edge of the ${target}`,
   };
   return `Sets ${propertyLabel} on ${directions[prefix] ?? target} to spacing scale ${value}.`;
 }
@@ -137,9 +142,21 @@ function scrollingGuidance(property: string, value: string, className: string) {
   return `Uses ${className} to set ${property} to ${value}.`;
 }
 
-function ScrollingCanvas({ title, intro, property, label, note, children }: { title: string; intro: ReactNode; property: string; label: ReactNode; note: ReactNode; children: ReactNode }) {
+function ScrollingCanvas({ title, intro, property, label, note, children, groupReferenceRowsByCssProperty, splitDemoSections }: { title: string; intro: ReactNode; property: string; label: ReactNode; note: ReactNode; children: ReactNode; groupReferenceRowsByCssProperty?: boolean; splitDemoSections?: boolean }) {
   return (
-    <StandardGeneratedDemo anchorPrefix={`scrolling-${property}`} guidance={(value, className) => scrollingGuidance(property, value, className)} intro={intro} label={label} note={note} property={property} table={scrollingTable} title={title}>
+    <StandardGeneratedDemo
+      anchorPrefix={`scrolling-${property}`}
+      exampleTitleForSection={(sectionLabel) => sectionLabel}
+      groupReferenceRowsByCssProperty={groupReferenceRowsByCssProperty}
+      guidance={(value, className) => scrollingGuidance(property, value, className)}
+      intro={intro}
+      label={label}
+      note={note}
+      property={property}
+      splitDemoSections={splitDemoSections}
+      table={scrollingTable}
+      title={title}
+    >
       {children}
     </StandardGeneratedDemo>
   );
@@ -186,30 +203,120 @@ export function ScrollSnapAlignDemo() {
   );
 }
 
-export function ScrollPaddingDemo() {
+function ScrollPaddingSample({ className, vertical = false }: { className: string; vertical?: boolean }) {
+  const items = vertical ? ["top", "mid", "end"] : ["one", "two", "three"];
   return (
-    <ScrollingCanvas title="scroll-padding" intro="Insets the snap viewport so snapped items stop short of the container edge." property="scroll-padding" label="scroll-p:" note="Scroll padding is directional padding for the snap viewport; it belongs on the scroll container.">
-      <div className="snap-type:x-mandatory scroll-p:8x" style={scroller}>
-        {["1", "2", "3", "4", "5"].map((t) => (
-          <div key={t} className="snap-align:start" style={card}>
-            {t}
+    <div style={scrollSample}>
+      <p style={scrollSampleLabel}>
+        <TokenLabel>{className}</TokenLabel>
+      </p>
+      <section data-scroll-padding-sample={className} data-scroll-padding-target="" className={`snap-type:${vertical ? "y" : "x"}-mandatory ${className}`} style={vertical ? verticalScroller : scroller} aria-label={className}>
+        {items.map((item) => (
+          <div key={item} className="snap-align:start" style={snapCard}>
+            {item}
           </div>
         ))}
-      </div>
+      </section>
+    </div>
+  );
+}
+
+function ScrollMarginSample({ className, vertical = false }: { className: string; vertical?: boolean }) {
+  const items = vertical ? ["top", "target", "end"] : ["one", "target", "three"];
+  return (
+    <div style={scrollSample}>
+      <p style={scrollSampleLabel}>
+        <TokenLabel>{className}</TokenLabel>
+      </p>
+      <section data-scroll-margin-sample={className} className={`snap-type:${vertical ? "y" : "x"}-mandatory`} style={vertical ? verticalScroller : scroller} aria-label={className}>
+        {items.map((item, index) => (
+          <div key={item} data-scroll-margin-target={index === 1 ? className : undefined} className={index === 1 ? `snap-align:start ${className}` : "snap-align:start"} style={snapCard}>
+            {item}
+          </div>
+        ))}
+      </section>
+    </div>
+  );
+}
+
+export function ScrollPaddingDemo() {
+  return (
+    <ScrollingCanvas
+      title="scroll-padding"
+      intro="Insets the snap viewport so snapped items stop short of the container edge."
+      property="scroll-padding"
+      label="scroll-p:"
+      note="Scroll padding is directional padding for the snap viewport; it belongs on the scroll container."
+      groupReferenceRowsByCssProperty
+      splitDemoSections
+    >
+      <DemoSection label="All sides" note="scroll-p:* moves every snap edge inward from the scroll container.">
+        <div style={rulePreviewRow}>
+          <ScrollPaddingSample className="scroll-p:4x" />
+          <ScrollPaddingSample className="scroll-p:8x" />
+        </div>
+      </DemoSection>
+      <DemoSection label="Logical axes" note="scroll-p-x:* writes the inline axis, while scroll-p-y:* writes the block axis.">
+        <div style={rulePreviewRow}>
+          <ScrollPaddingSample className="scroll-p-x:4x" />
+          <ScrollPaddingSample className="scroll-p-y:4x" vertical />
+        </div>
+      </DemoSection>
+      <DemoSection label="Logical edges" note="s/e target inline-start/end, and u/d target block-start/end.">
+        <div style={rulePreviewRow}>
+          <ScrollPaddingSample className="scroll-p-s:4x" />
+          <ScrollPaddingSample className="scroll-p-u:4x" vertical />
+        </div>
+      </DemoSection>
+      <DemoSection label="Physical edges" note="Physical sides stay explicit for top, right, bottom, and left.">
+        <div style={rulePreviewRow}>
+          <ScrollPaddingSample className="scroll-p-t:4x" vertical />
+          <ScrollPaddingSample className="scroll-p-l:4x" />
+        </div>
+      </DemoSection>
+      <DemoSection label="Supported value forms" note="Numeric scale values, zero, and bracketed lengths all resolve through the spacing value handler.">
+        <div style={rulePreviewRow}>
+          <ScrollPaddingSample className="scroll-p:0" />
+          <ScrollPaddingSample className="scroll-p:[24px]" />
+        </div>
+      </DemoSection>
     </ScrollingCanvas>
   );
 }
 
 export function ScrollMarginDemo() {
   return (
-    <ScrollingCanvas title="scroll-margin" intro="Offsets a snap child's snap area from the container start." property="scroll-margin" label="scroll-m:" note="Scroll margin is directional margin for the target's snap area; it belongs on the snapped child.">
-      <div className="snap-type:x-mandatory" style={scroller}>
-        {["w", "x", "y", "z"].map((t, i) => (
-          <div key={t} className={i === 1 ? "snap-align:start scroll-ml:8x" : "snap-align:start"} style={card}>
-            {t}
-          </div>
-        ))}
-      </div>
+    <ScrollingCanvas title="scroll-margin" intro="Offsets a snap child's snap area from the container start." property="scroll-margin" label="scroll-m:" note="Scroll margin is directional margin for the target's snap area; it belongs on the snapped child." groupReferenceRowsByCssProperty splitDemoSections>
+      <DemoSection label="All sides" note="scroll-m:* expands the target snap area on every side.">
+        <div style={rulePreviewRow}>
+          <ScrollMarginSample className="scroll-m:4x" />
+          <ScrollMarginSample className="scroll-m:8x" />
+        </div>
+      </DemoSection>
+      <DemoSection label="Logical axes" note="scroll-m-x:* writes the inline axis, while scroll-m-y:* writes the block axis.">
+        <div style={rulePreviewRow}>
+          <ScrollMarginSample className="scroll-m-x:4x" />
+          <ScrollMarginSample className="scroll-m-y:4x" vertical />
+        </div>
+      </DemoSection>
+      <DemoSection label="Logical edges" note="s/e target inline-start/end, and u/d target block-start/end.">
+        <div style={rulePreviewRow}>
+          <ScrollMarginSample className="scroll-m-s:4x" />
+          <ScrollMarginSample className="scroll-m-u:4x" vertical />
+        </div>
+      </DemoSection>
+      <DemoSection label="Physical edges" note="Physical sides stay explicit for top, right, bottom, and left.">
+        <div style={rulePreviewRow}>
+          <ScrollMarginSample className="scroll-m-t:4x" vertical />
+          <ScrollMarginSample className="scroll-m-l:4x" />
+        </div>
+      </DemoSection>
+      <DemoSection label="Supported value forms" note="Numeric scale values, zero, negative values, auto, and bracketed lengths all resolve through the spacing value handler.">
+        <div style={rulePreviewRow}>
+          <ScrollMarginSample className="scroll-m:0" />
+          <ScrollMarginSample className="scroll-m:[24px]" />
+        </div>
+      </DemoSection>
     </ScrollingCanvas>
   );
 }

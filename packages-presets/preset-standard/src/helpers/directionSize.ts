@@ -47,7 +47,7 @@ export function resolveSpacingValue(size: string, theme: Theme): string | number
 }
 
 export function directionSize(propertyPrefix: string): DynamicMatcher<Theme> {
-  return (([_, direction, size]: string[], { theme }): CSSEntries | undefined => {
+  return (([_, direction = "", size]: string[], { theme }): CSSEntries | undefined => {
     if (!isDirectionKey(direction)) return;
     const v = resolveSpacingValue(size, theme);
     if (v == null) return;

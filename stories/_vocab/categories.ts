@@ -240,8 +240,8 @@ export const categories: Record<string, VocabGroup[]> = {
   scrolling: [
     { property: "scroll-behavior", prefixes: ["scroll-behavior"], values: c.scrollBehaviorValues },
     { property: "overscroll-behavior", prefixes: ["overscroll-behavior", "overscroll-behavior-x", "overscroll-behavior-y", "overscroll-behavior-block", "overscroll-behavior-inline"], values: c.overscrollBehaviorValues },
-    { property: "scroll-margin", prefixes: ["scroll-m", "scroll-mx", "scroll-my", "scroll-mt", "scroll-mr", "scroll-mb", "scroll-ml", "scroll-ms", "scroll-me", "scroll-mu", "scroll-md"], values: spacingValues },
-    { property: "scroll-padding", prefixes: ["scroll-p", "scroll-px", "scroll-py", "scroll-pt", "scroll-pr", "scroll-pb", "scroll-pl", "scroll-ps", "scroll-pe", "scroll-pu", "scroll-pd"], values: spacingValues },
+    { property: "scroll-margin", prefixes: ["scroll-m", "scroll-m-x", "scroll-m-y", "scroll-m-t", "scroll-m-r", "scroll-m-b", "scroll-m-l", "scroll-m-s", "scroll-m-e", "scroll-m-u", "scroll-m-d"], values: spacingValues },
+    { property: "scroll-padding", prefixes: ["scroll-p", "scroll-p-x", "scroll-p-y", "scroll-p-t", "scroll-p-r", "scroll-p-b", "scroll-p-l", "scroll-p-s", "scroll-p-e", "scroll-p-u", "scroll-p-d"], values: spacingValues },
     { property: "scroll-snap-type", prefixes: ["snap-type"], values: c.scrollSnapTypeValues },
     { property: "scroll-snap-align", prefixes: ["snap-align"], values: c.scrollSnapAlignValues },
     { property: "scroll-snap-stop", prefixes: ["snap-stop"], values: c.scrollSnapStopValues },

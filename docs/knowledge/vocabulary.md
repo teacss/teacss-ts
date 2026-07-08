@@ -1510,10 +1510,10 @@ Group order:
 | `scroll-m:4x` | `scroll-margin:var(--spacing-4x);` |
 | `scroll-m:5x` | `scroll-margin:var(--spacing-5x);` |
 | `scroll-m:6x` | `scroll-margin:var(--spacing-6x);` |
-| `scroll-ms:1x` | `scroll-margin-inline-start:var(--spacing-1x);` |
-| `scroll-me:1x` | `scroll-margin-inline-end:var(--spacing-1x);` |
-| `scroll-mu:1x` | `scroll-margin-block-start:var(--spacing-1x);` |
-| `scroll-md:1x` | `scroll-margin-block-end:var(--spacing-1x);` |
+| `scroll-m-s:1x` | `scroll-margin-inline-start:var(--spacing-1x);` |
+| `scroll-m-e:1x` | `scroll-margin-inline-end:var(--spacing-1x);` |
+| `scroll-m-u:1x` | `scroll-margin-block-start:var(--spacing-1x);` |
+| `scroll-m-d:1x` | `scroll-margin-block-end:var(--spacing-1x);` |
 | … | Storybook 展示剩余 89 条生成示例 |
 
 ### scroll-padding
@@ -1526,10 +1526,10 @@ Group order:
 | `scroll-p:4x` | `scroll-padding:var(--spacing-4x);` |
 | `scroll-p:5x` | `scroll-padding:var(--spacing-5x);` |
 | `scroll-p:6x` | `scroll-padding:var(--spacing-6x);` |
-| `scroll-ps:1x` | `scroll-padding-inline-start:var(--spacing-1x);` |
-| `scroll-pe:1x` | `scroll-padding-inline-end:var(--spacing-1x);` |
-| `scroll-pu:1x` | `scroll-padding-block-start:var(--spacing-1x);` |
-| `scroll-pd:1x` | `scroll-padding-block-end:var(--spacing-1x);` |
+| `scroll-p-s:1x` | `scroll-padding-inline-start:var(--spacing-1x);` |
+| `scroll-p-e:1x` | `scroll-padding-inline-end:var(--spacing-1x);` |
+| `scroll-p-u:1x` | `scroll-padding-block-start:var(--spacing-1x);` |
+| `scroll-p-d:1x` | `scroll-padding-block-end:var(--spacing-1x);` |
 | … | Storybook 展示剩余 89 条生成示例 |
 
 ### scroll-snap-type

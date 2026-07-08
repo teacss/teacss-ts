@@ -11,7 +11,7 @@ import type { Theme } from "../types";
  *
  * `scroll-margin` / `scroll-padding` mirror `p:` / `m:`: numeric values use the
  * spacing scale (`scroll-m:4` → `calc(var(--spacing) * 4)`), with direction
- * suffixes (`scroll-mt`, `scroll-mx`, …) and arbitrary values, all via the
+ * suffixes (`scroll-m-t`, `scroll-m-x`, …) and arbitrary values, all via the
  * shared `directionSize` handler. Enum rules carry an `[…]` / `$x` fallback.
  *
  * Also the scrollbar utilities: `scrollbar-width`, `scrollbar-gutter`,
@@ -63,8 +63,8 @@ export const scrolling: Rule<Theme>[] = [
   ...makeStaticRules("scroll-initial-target", constants.scrollInitialTargetValues),
 
   // scroll-margin / scroll-padding: spacing-scale, direction-suffixed, mirroring p/m.
-  [/^scroll-m((?:x|y|s|e|u|d|t|r|b|l)?):(.+)$/, directionSize("scroll-margin"), { autocomplete: ["scroll-m:<multiplier>", "scroll-m(x|y|s|e|u|d|t|r|b|l):<multiplier>", "scroll-m:<num>"] }],
-  [/^scroll-p((?:x|y|s|e|u|d|t|r|b|l)?):(.+)$/, directionSize("scroll-padding"), { autocomplete: ["scroll-p:<multiplier>", "scroll-p(x|y|s|e|u|d|t|r|b|l):<multiplier>", "scroll-p:<num>"] }],
+  [/^scroll-m(?:-(x|y|s|e|u|d|t|r|b|l))?:(.+)$/, directionSize("scroll-margin"), { autocomplete: ["scroll-m:<multiplier>", "scroll-m-(x|y|s|e|u|d|t|r|b|l):<multiplier>", "scroll-m:<num>"] }],
+  [/^scroll-p(?:-(x|y|s|e|u|d|t|r|b|l))?:(.+)$/, directionSize("scroll-padding"), { autocomplete: ["scroll-p:<multiplier>", "scroll-p-(x|y|s|e|u|d|t|r|b|l):<multiplier>", "scroll-p:<num>"] }],
 
   // Dynamic arbitrary-value / css-var fallbacks (static enums above win first; globals come from the enums).
   [/^scroll-behavior:(.+)$/, ([, v]) => ({ "scroll-behavior": h.bracket.cssvar(v) }), { autocomplete: "scroll-behavior:[]" }],

@@ -22,12 +22,6 @@ function sideAtoms(family: string, sides: readonly DirectionConflictSide[]): str
   return sides.map((side) => `${family}-${side}`);
 }
 
-function box(prefix: string, family: string): Overlaps {
-  const out: Overlaps = {};
-  for (const key of directionKeys) out[`${prefix}${key}`] = sideAtoms(family, directionConflictMap[key]);
-  return out;
-}
-
 function logicalSpacingAtoms(family: string): string[] {
   return [`${family}-inline-start`, `${family}-inline-end`, `${family}-block-start`, `${family}-block-end`];
 }
@@ -222,8 +216,8 @@ const overlaps: Overlaps = {
 
   ...spacingBox("p", "padding"),
   ...spacingBox("m", "margin"),
-  ...box("scroll-m", "scroll-margin"),
-  ...box("scroll-p", "scroll-padding"),
+  ...directional((d) => (d ? `scroll-m-${d}` : "scroll-m"), "scroll-margin"),
+  ...directional((d) => (d ? `scroll-p-${d}` : "scroll-p"), "scroll-padding"),
 
   ...size("", ""),
   ...size("min-", "min-"),
