@@ -1,6 +1,11 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { ScrollMarginDemo, ScrollPaddingDemo } from "./ScrollingDemo";
+import { ScrollMarginDemo, ScrollPaddingDemo, ScrollSnapAlignDemo, ScrollSnapStopDemo, ScrollSnapTypeDemo } from "./ScrollingDemo";
+
+function hasStandaloneToken(html: string, token: string) {
+  const escaped = token.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return new RegExp(`(^|[^A-Za-z0-9-])${escaped}($|[^A-Za-z0-9-])`).test(html);
+}
 
 describe("ScrollMarginDemo", () => {
   it("organizes examples and token references like spacing with separated direction suffixes", () => {
@@ -43,5 +48,34 @@ describe("ScrollPaddingDemo", () => {
     expect(html.includes('data-reference-subgroup="scroll-p-a"')).toEqual(true);
     expect(html.includes(">scroll-padding-left + scroll-padding-right</p>")).toEqual(true);
     expect(html.includes(">scroll-padding-inline</p>")).toEqual(true);
+  });
+});
+
+describe("scroll snap demos", () => {
+  it("uses full scroll-snap property tokens in core examples and token references", () => {
+    const typeHtml = renderToStaticMarkup(<ScrollSnapTypeDemo />);
+    const alignHtml = renderToStaticMarkup(<ScrollSnapAlignDemo />);
+    const stopHtml = renderToStaticMarkup(<ScrollSnapStopDemo />);
+
+    expect(typeHtml.includes(">Axis keywords</h4>")).toEqual(true);
+    expect(typeHtml.includes(">Strict snapping</h4>")).toEqual(true);
+    expect(typeHtml.includes("scroll-snap-type:x-mandatory")).toEqual(true);
+    expect(hasStandaloneToken(typeHtml, "snap-type:x-mandatory")).toEqual(false);
+    expect(typeHtml.includes('data-reference-subgroup="scroll-snap-type"')).toEqual(true);
+    expect(typeHtml.includes(">scroll-snap-type</p>")).toEqual(true);
+
+    expect(alignHtml.includes(">Start alignment</h4>")).toEqual(true);
+    expect(alignHtml.includes(">Center alignment</h4>")).toEqual(true);
+    expect(alignHtml.includes("scroll-snap-align:center")).toEqual(true);
+    expect(hasStandaloneToken(alignHtml, "snap-align:center")).toEqual(false);
+    expect(alignHtml.includes('data-reference-subgroup="scroll-snap-align"')).toEqual(true);
+    expect(alignHtml.includes(">scroll-snap-align</p>")).toEqual(true);
+
+    expect(stopHtml.includes(">Normal stop</h4>")).toEqual(true);
+    expect(stopHtml.includes(">Forced stop</h4>")).toEqual(true);
+    expect(stopHtml.includes("scroll-snap-stop:always")).toEqual(true);
+    expect(hasStandaloneToken(stopHtml, "snap-stop:always")).toEqual(false);
+    expect(stopHtml.includes('data-reference-subgroup="scroll-snap-stop"')).toEqual(true);
+    expect(stopHtml.includes(">scroll-snap-stop</p>")).toEqual(true);
   });
 });

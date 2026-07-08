@@ -170,51 +170,110 @@ function PlatformScrollbarNote({ property }: { property: string }) {
 
 export function ScrollSnapTypeDemo() {
   return (
-    <ScrollingCanvas title="scroll-snap-type" intro="Turns a scroll container into a snap container and sets the snap axis and strictness." property="scroll-snap-type" label="snap-type:" note="Choose an axis first, then add mandatory or proximity strictness when the scroll should settle on snap points.">
-      <div style={rulePreviewRow}>
-        <section className="snap-type:x-mandatory" style={scroller} aria-label="snap-type:x-mandatory horizontal scroller">
-          {["one", "two", "three", "four", "five"].map((t) => (
-            <div key={t} className="snap-align:start" style={card}>
-              {t}
-            </div>
-          ))}
-        </section>
-        <section className="snap-type:y-mandatory" style={{ ...scroller, display: "grid", height: 120, overflowX: "hidden", overflowY: "auto" }} aria-label="snap-type:y-mandatory vertical scroller">
-          {["top", "mid", "end"].map((t) => (
-            <div key={t} className="snap-align:start" style={card}>
-              {t}
-            </div>
-          ))}
-        </section>
-      </div>
+    <ScrollingCanvas
+      title="scroll-snap-type"
+      intro="Turns a scroll container into a snap container and sets the snap axis and strictness."
+      property="scroll-snap-type"
+      label="scroll-snap-type:"
+      note="Choose an axis first, then add mandatory or proximity strictness when the scroll should settle on snap points."
+      groupReferenceRowsByCssProperty
+      splitDemoSections
+    >
+      <DemoSection label="Axis keywords" note="Axis-only values define which scroll direction is eligible for snapping.">
+        <div style={rulePreviewRow}>
+          <section className="scroll-snap-type:x" style={scroller} aria-label="scroll-snap-type:x horizontal scroller">
+            {["one", "two", "three", "four", "five"].map((t) => (
+              <div key={t} className="scroll-snap-align:start" style={card}>
+                {t}
+              </div>
+            ))}
+          </section>
+          <section className="scroll-snap-type:y" style={{ ...scroller, display: "grid", height: 120, overflowX: "hidden", overflowY: "auto" }} aria-label="scroll-snap-type:y vertical scroller">
+            {["top", "mid", "end"].map((t) => (
+              <div key={t} className="scroll-snap-align:start" style={card}>
+                {t}
+              </div>
+            ))}
+          </section>
+        </div>
+      </DemoSection>
+      <DemoSection label="Strict snapping" note="Mandatory and proximity values combine the axis with how strongly the scroll should settle on snap points.">
+        <div style={rulePreviewRow}>
+          <section className="scroll-snap-type:x-mandatory" style={scroller} aria-label="scroll-snap-type:x-mandatory horizontal scroller">
+            {["one", "two", "three", "four", "five"].map((t) => (
+              <div key={t} className="scroll-snap-align:start" style={card}>
+                {t}
+              </div>
+            ))}
+          </section>
+          <section className="scroll-snap-type:y-proximity" style={{ ...scroller, display: "grid", height: 120, overflowX: "hidden", overflowY: "auto" }} aria-label="scroll-snap-type:y-proximity vertical scroller">
+            {["top", "mid", "end"].map((t) => (
+              <div key={t} className="scroll-snap-align:start" style={card}>
+                {t}
+              </div>
+            ))}
+          </section>
+        </div>
+      </DemoSection>
+      <DemoSection label="Supported value forms" note="Bracket and variable forms pass through when the snap type needs to be composed outside the keyword set.">
+        <div style={rulePreviewRow}>
+          <section className="scroll-snap-type:[x_mandatory]" style={scroller} aria-label="scroll-snap-type arbitrary horizontal scroller">
+            {["one", "two", "three"].map((t) => (
+              <div key={t} className="scroll-snap-align:start" style={card}>
+                {t}
+              </div>
+            ))}
+          </section>
+        </div>
+      </DemoSection>
     </ScrollingCanvas>
   );
 }
 
 export function ScrollSnapAlignDemo() {
   return (
-    <ScrollingCanvas title="scroll-snap-align" intro="Sets which edge of a snap child aligns to the snap viewport." property="scroll-snap-align" label="snap-align:" note="Scroll snap align belongs on each snapped child and chooses which child edge lines up with the snap viewport.">
-      <div className="snap-type:x-mandatory" style={scroller}>
-        {["a", "b", "c", "d", "e"].map((t) => (
-          <div key={t} className="snap-align:center" style={card}>
-            {t}
-          </div>
-        ))}
-      </div>
+    <ScrollingCanvas
+      title="scroll-snap-align"
+      intro="Sets which edge of a snap child aligns to the snap viewport."
+      property="scroll-snap-align"
+      label="scroll-snap-align:"
+      note="Scroll snap align belongs on each snapped child and chooses which child edge lines up with the snap viewport."
+      groupReferenceRowsByCssProperty
+      splitDemoSections
+    >
+      <DemoSection label="Start alignment" note="start aligns the snap child's start edge with the scroll container's snap viewport.">
+        <div className="scroll-snap-type:x-mandatory" style={scroller}>
+          {["one", "two", "three", "four", "five"].map((t) => (
+            <div key={t} className="scroll-snap-align:start" style={card}>
+              {t}
+            </div>
+          ))}
+        </div>
+      </DemoSection>
+      <DemoSection label="Center alignment" note="center pulls each snap child into the middle of the snap viewport.">
+        <div className="scroll-snap-type:x-mandatory" style={scroller}>
+          {["a", "b", "c", "d", "e"].map((t) => (
+            <div key={t} className="scroll-snap-align:center" style={card}>
+              {t}
+            </div>
+          ))}
+        </div>
+      </DemoSection>
     </ScrollingCanvas>
   );
 }
 
 function ScrollPaddingSample({ className, vertical = false }: { className: string; vertical?: boolean }) {
   const items = vertical ? ["top", "mid", "end"] : ["one", "two", "three"];
+  const snapTypeClassName = vertical ? "scroll-snap-type:y-mandatory" : "scroll-snap-type:x-mandatory";
   return (
     <div style={scrollSample}>
       <p style={scrollSampleLabel}>
         <TokenLabel>{className}</TokenLabel>
       </p>
-      <section data-scroll-padding-sample={className} data-scroll-padding-target="" className={`snap-type:${vertical ? "y" : "x"}-mandatory ${className}`} style={vertical ? verticalScroller : scroller} aria-label={className}>
+      <section data-scroll-padding-sample={className} data-scroll-padding-target="" className={`${snapTypeClassName} ${className}`} style={vertical ? verticalScroller : scroller} aria-label={className}>
         {items.map((item) => (
-          <div key={item} className="snap-align:start" style={snapCard}>
+          <div key={item} className="scroll-snap-align:start" style={snapCard}>
             {item}
           </div>
         ))}
@@ -225,14 +284,15 @@ function ScrollPaddingSample({ className, vertical = false }: { className: strin
 
 function ScrollMarginSample({ className, vertical = false }: { className: string; vertical?: boolean }) {
   const items = vertical ? ["top", "target", "end"] : ["one", "target", "three"];
+  const snapTypeClassName = vertical ? "scroll-snap-type:y-mandatory" : "scroll-snap-type:x-mandatory";
   return (
     <div style={scrollSample}>
       <p style={scrollSampleLabel}>
         <TokenLabel>{className}</TokenLabel>
       </p>
-      <section data-scroll-margin-sample={className} className={`snap-type:${vertical ? "y" : "x"}-mandatory`} style={vertical ? verticalScroller : scroller} aria-label={className}>
+      <section data-scroll-margin-sample={className} className={snapTypeClassName} style={vertical ? verticalScroller : scroller} aria-label={className}>
         {items.map((item, index) => (
-          <div key={item} data-scroll-margin-target={index === 1 ? className : undefined} className={index === 1 ? `snap-align:start ${className}` : "snap-align:start"} style={snapCard}>
+          <div key={item} data-scroll-margin-target={index === 1 ? className : undefined} className={index === 1 ? `scroll-snap-align:start ${className}` : "scroll-snap-align:start"} style={snapCard}>
             {item}
           </div>
         ))}
@@ -450,20 +510,39 @@ export function ScrollbarGutterDemo() {
   );
 }
 
-// Scroll/view-timeline properties and snap-stop wire up scroll-driven
+// Scroll/view-timeline properties and scroll-snap-stop wire up scroll-driven
 // animations. They have no static visual effect on their own — the class just
 // sets the property; the note explains what it does.
 
 export function ScrollSnapStopDemo() {
   return (
-    <ScrollingCanvas title="scroll-snap-stop" intro="Forces the scroll to stop at every snap point instead of skipping past them." property="scroll-snap-stop" label="snap-stop:" note="Snap stop belongs on snap children and decides whether momentum can skip over that child's snap point.">
-      <div className="snap-type:x-mandatory" style={scroller}>
-        {["one", "two", "three", "four", "five"].map((t) => (
-          <div key={t} className="snap-align:start snap-stop:always" style={card}>
-            {t}
-          </div>
-        ))}
-      </div>
+    <ScrollingCanvas
+      title="scroll-snap-stop"
+      intro="Forces the scroll to stop at every snap point instead of skipping past them."
+      property="scroll-snap-stop"
+      label="scroll-snap-stop:"
+      note="Snap stop belongs on snap children and decides whether momentum can skip over that child's snap point."
+      groupReferenceRowsByCssProperty
+      splitDemoSections
+    >
+      <DemoSection label="Normal stop" note="normal allows momentum scrolling to pass over snap points.">
+        <div className="scroll-snap-type:x-mandatory" style={scroller}>
+          {["one", "two", "three", "four", "five"].map((t) => (
+            <div key={t} className="scroll-snap-align:start scroll-snap-stop:normal" style={card}>
+              {t}
+            </div>
+          ))}
+        </div>
+      </DemoSection>
+      <DemoSection label="Forced stop" note="always forces the scroll to land on that snap child before moving on.">
+        <div className="scroll-snap-type:x-mandatory" style={scroller}>
+          {["one", "two", "three", "four", "five"].map((t) => (
+            <div key={t} className="scroll-snap-align:start scroll-snap-stop:always" style={card}>
+              {t}
+            </div>
+          ))}
+        </div>
+      </DemoSection>
     </ScrollingCanvas>
   );
 }
@@ -562,9 +641,9 @@ export function ScrollStartTargetDemo() {
       <p data-support="browser-gated" style={{ margin: 0, maxWidth: 620 }}>
         Browser-gated FPWD reference: CSS.supports(&quot;scroll-start-target&quot;, &quot;auto&quot;) may be false, so this static row verifies emitted classes and fallback behavior instead of claiming a guaranteed first-layout scroll offset.
       </p>
-      <section className="snap-type:x-mandatory" style={scroller} aria-label="scroll-start-target:auto carousel">
+      <section className="scroll-snap-type:x-mandatory" style={scroller} aria-label="scroll-start-target:auto carousel">
         {["intro", "setup", "start", "details"].map((item) => (
-          <div key={item} className={item === "start" ? "snap-align:start scroll-start-target:auto" : "snap-align:start scroll-start-target:none"} style={card}>
+          <div key={item} className={item === "start" ? "scroll-snap-align:start scroll-start-target:auto" : "scroll-snap-align:start scroll-start-target:none"} style={card}>
             {item}
           </div>
         ))}
@@ -576,9 +655,9 @@ export function ScrollStartTargetDemo() {
 export function ScrollInitialTargetDemo() {
   return (
     <ScrollingCanvas title="scroll-initial-target" intro="Marks the child that the nearest scroll container should initially scroll to." property="scroll-initial-target" label="scroll-initial-target:" note="The current Editor's Draft name uses nearest to mark the initial target for its nearest scroll container.">
-      <section className="snap-type:x-mandatory" style={scroller} aria-label="scroll-initial-target:nearest carousel">
+      <section className="scroll-snap-type:x-mandatory" style={scroller} aria-label="scroll-initial-target:nearest carousel">
         {["one", "two", "origin", "four"].map((item) => (
-          <div key={item} className={item === "origin" ? "snap-align:start scroll-initial-target:nearest" : "snap-align:start scroll-initial-target:none"} style={card}>
+          <div key={item} className={item === "origin" ? "scroll-snap-align:start scroll-initial-target:nearest" : "scroll-snap-align:start scroll-initial-target:none"} style={card}>
             {item}
           </div>
         ))}

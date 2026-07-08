@@ -54,8 +54,8 @@ CSS 原生 value side 保持原关键字:
 ```txt
 scroll-timeline-axis:inline
 scroll-timeline-axis:block
-snap-type:inline-mandatory
-snap-type:block-proximity
+scroll-snap-type:inline-mandatory
+scroll-snap-type:block-proximity
 ```
 
 不把这些 value 改成:
@@ -63,8 +63,8 @@ snap-type:block-proximity
 ```txt
 scroll-timeline-axis:a
 scroll-timeline-axis:c
-snap-type:a-mandatory
-snap-type:c-proximity
+scroll-snap-type:a-mandatory
+scroll-snap-type:c-proximity
 ```
 
 Property side 也不是机械替换所有 `inline` / `block` 字符串。凡是 CSS value side 或 CSS 专有 property term,默认不做方向码替换;只有 TeaCSS family 自己定义的方向段才使用 `x/y/a/c/t/r/b/l/s/e/u/d`。
@@ -738,10 +738,10 @@ Value-heavy family 统一归入 CSS value side:保持 CSS 原生关键字,不做
 ```txt
 scroll-timeline-axis:inline
 view-timeline-axis:block
-snap-type:inline-mandatory
-snap-type:block-proximity
-snap-align:start
-snap-align:end
+scroll-snap-type:inline-mandatory
+scroll-snap-type:block-proximity
+scroll-snap-align:start
+scroll-snap-align:end
 
 writing-mode:vertical-rl
 direction:rtl
@@ -767,9 +767,9 @@ block-step-align:start
 ```txt
 scroll-timeline-axis:a
 view-timeline-axis:c
-snap-type:a-mandatory
-snap-align:s
-snap-align:e
+scroll-snap-type:a-mandatory
+scroll-snap-align:s
+scroll-snap-align:e
 flex-direction:x
 grid-auto-flow:y
 resize:x
@@ -858,7 +858,7 @@ Reason: 这些 family 的方向词是 CSS value grammar 的一部分,或是 CSS 
 7. Value-heavy families and explicit value-side exceptions
    - Target:timeline / snap / writing mode / direction / flex / grid flow / alignment / float / clear / caption / typography / resize 等 value-heavy families 全部保持 CSS 原生 value;`bg-repeat:x/y` 和 `mask-repeat:x/y` 是明确保留的 repeat-family 例外。
    - Rule scope:`scrolling.ts`、`layouts.ts`、`flexbox.ts`、`grids.ts`、`alignments.ts`、`typography.ts`、`tables.ts`、`backgrounds.ts`、`masking.ts`、`adjustments.ts` 及其 tests。
-   - Remove:`resize:x/y`、`snap-align:s/e`、`float:s`、`clear:e`、`caption-side:s`、`text-align:s`、`block-step-align:s` 等 value-side direction code。
+   - Remove:`resize:x/y`、`scroll-snap-align:s/e`、`float:s`、`clear:e`、`caption-side:s`、`text-align:s`、`block-step-align:s` 等 value-side direction code。
    - Tests:targeted rule tests 覆盖 `resize:horizontal/vertical/block/inline`、negative `resize:x/y`、positive `bg-repeat:x/y` / `mask-repeat:x/y`,以及每类 value-heavy family 至少一个 native CSS value regression。
    - Test cleanup:实现后删除多余测试案例,只保留每类 value-heavy family 的代表性 native-value regression 和明确保留 / 删除例外。
    - Storybook:从 `stories/_vocab/categories.ts` 删除 value-side removed spellings,保留 repeat 例外;core examples 不再教学 `resize:x/y`,但保留 `bg-repeat:x/y`、`mask-repeat:x/y`。

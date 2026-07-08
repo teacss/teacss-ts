@@ -5346,9 +5346,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "CR",
         "syntax": [
-          "snap-align:"
+          "scroll-snap-align:"
         ],
-        "note": "Supported because `scroll-snap-align` is a common CSS shorthand that authors use as one coherent scrolling and overflow control, not as an accidental bundle of unrelated declarations. TeaCSS exposes it as `snap-align:` only where that authoring intent is clearer than forcing several separate classes; related longhands remain available when order or override control matters. It changes containment, snapping, clamping, or scroll behavior directly, so TeaCSS benefits from a precise token that avoids guessing at the surrounding layout. Its Candidate Recommendation status gives enough stability for default documentation while still leaving room for examples to clarify browser behavior."
+        "note": "Supported because `scroll-snap-align` is a common CSS shorthand that authors use as one coherent scrolling and overflow control, not as an accidental bundle of unrelated declarations. TeaCSS keeps it as `scroll-snap-align:` so the class name matches the emitted CSS property and remains easy to audit in Token reference. It changes containment, snapping, clamping, or scroll behavior directly, so TeaCSS benefits from a precise token that avoids guessing at the surrounding layout. Its Candidate Recommendation status gives enough stability for default documentation while still leaving room for examples to clarify browser behavior."
       },
       {
         "property": "scroll-snap-stop",
@@ -5356,9 +5356,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "CR",
         "syntax": [
-          "snap-stop:"
+          "scroll-snap-stop:"
         ],
-        "note": "Supported because `scroll-snap-stop` is a focused scrolling and overflow control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `snap-stop:` because that is the established project vocabulary for this area; the coverage row keeps the W3C property visible so the alias remains auditable. It changes containment, snapping, clamping, or scroll behavior directly, so TeaCSS benefits from a precise token that avoids guessing at the surrounding layout. Its Candidate Recommendation status gives enough stability for default documentation while still leaving room for examples to clarify browser behavior."
+        "note": "Supported because `scroll-snap-stop` is a focused scrolling and overflow control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps it as `scroll-snap-stop:` so the class name matches the emitted CSS property and remains easy to audit in Token reference. It changes containment, snapping, clamping, or scroll behavior directly, so TeaCSS benefits from a precise token that avoids guessing at the surrounding layout. Its Candidate Recommendation status gives enough stability for default documentation while still leaving room for examples to clarify browser behavior."
       },
       {
         "property": "scroll-snap-type",
@@ -5366,9 +5366,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "CR",
         "syntax": [
-          "snap-type:"
+          "scroll-snap-type:"
         ],
-        "note": "Supported because `scroll-snap-type` is a focused scrolling and overflow control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `snap-type:` because that is the established project vocabulary for this area; the coverage row keeps the W3C property visible so the alias remains auditable. It changes containment, snapping, clamping, or scroll behavior directly, so TeaCSS benefits from a precise token that avoids guessing at the surrounding layout. Its Candidate Recommendation status gives enough stability for default documentation while still leaving room for examples to clarify browser behavior."
+        "note": "Supported because `scroll-snap-type` is a focused scrolling and overflow control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps it as `scroll-snap-type:` so the class name matches the emitted CSS property and remains easy to audit in Token reference. It changes containment, snapping, clamping, or scroll behavior directly, so TeaCSS benefits from a precise token that avoids guessing at the surrounding layout. Its Candidate Recommendation status gives enough stability for default documentation while still leaving room for examples to clarify browser behavior."
       }
     ],
     "supported": 25,

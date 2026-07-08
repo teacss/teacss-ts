@@ -75,27 +75,30 @@ describe("overscroll-behavior (overscroll) + direction axes", () => {
   assertMerge(["overscroll:auto@hover", "overscroll:none@hover"], "overscroll:none@hover");
 });
 
-describe("scroll-snap-type (snap-type)", () => {
-  assertRule("scroll-snap-type:none", "");
-  assertRule("snap-type:y", ".snap-type\\:y{scroll-snap-type:y;}");
-  assertRule("snap-type:x-mandatory", ".snap-type\\:x-mandatory{scroll-snap-type:x mandatory;}");
-  assertRule("snap-type:both-proximity", ".snap-type\\:both-proximity{scroll-snap-type:both proximity;}");
-  assertRule("snap-type:inline-mandatory", ".snap-type\\:inline-mandatory{scroll-snap-type:inline mandatory;}");
-  assertRule("snap-type:$x", ".snap-type\\:\\$x{scroll-snap-type:var(--x);}");
-  assertRule("snap-type:[x_mandatory]", ".snap-type\\:\\[x_mandatory\\]{scroll-snap-type:x mandatory;}");
+describe("scroll-snap-type", () => {
+  assertRule("scroll-snap-type:none", ".scroll-snap-type\\:none{scroll-snap-type:none;}");
+  assertRule("scroll-snap-type:y", ".scroll-snap-type\\:y{scroll-snap-type:y;}");
+  assertRule("scroll-snap-type:x-mandatory", ".scroll-snap-type\\:x-mandatory{scroll-snap-type:x mandatory;}");
+  assertRule("scroll-snap-type:both-proximity", ".scroll-snap-type\\:both-proximity{scroll-snap-type:both proximity;}");
+  assertRule("scroll-snap-type:inline-mandatory", ".scroll-snap-type\\:inline-mandatory{scroll-snap-type:inline mandatory;}");
+  assertRule("scroll-snap-type:$x", ".scroll-snap-type\\:\\$x{scroll-snap-type:var(--x);}");
+  assertRule("scroll-snap-type:[x_mandatory]", ".scroll-snap-type\\:\\[x_mandatory\\]{scroll-snap-type:x mandatory;}");
+  assertRule("snap-type:x-mandatory", "");
   assertRule("scroll-snap:y", "");
 });
 
 describe("scroll-snap-align", () => {
-  assertRule("scroll-snap-align:start", "");
-  assertRule("snap-align:center", ".snap-align\\:center{scroll-snap-align:center;}");
-  assertRule("snap-align:$x", ".snap-align\\:\\$x{scroll-snap-align:var(--x);}");
+  assertRule("scroll-snap-align:start", ".scroll-snap-align\\:start{scroll-snap-align:start;}");
+  assertRule("scroll-snap-align:center", ".scroll-snap-align\\:center{scroll-snap-align:center;}");
+  assertRule("scroll-snap-align:$x", ".scroll-snap-align\\:\\$x{scroll-snap-align:var(--x);}");
+  assertRule("snap-align:center", "");
 });
 
 describe("scroll-snap-stop", () => {
-  assertRule("scroll-snap-stop:normal", "");
-  assertRule("snap-stop:always", ".snap-stop\\:always{scroll-snap-stop:always;}");
-  assertRule("snap-stop:[always]", ".snap-stop\\:\\[always\\]{scroll-snap-stop:always;}");
+  assertRule("scroll-snap-stop:normal", ".scroll-snap-stop\\:normal{scroll-snap-stop:normal;}");
+  assertRule("scroll-snap-stop:always", ".scroll-snap-stop\\:always{scroll-snap-stop:always;}");
+  assertRule("scroll-snap-stop:[always]", ".scroll-snap-stop\\:\\[always\\]{scroll-snap-stop:always;}");
+  assertRule("snap-stop:always", "");
 });
 
 describe("scroll-margin", () => {
@@ -209,8 +212,8 @@ describe("W3C: scrollbar global keywords", () => {
   assertRule("scrollbar-width:revert-layer", ".scrollbar-width\\:revert-layer{scrollbar-width:revert-layer;}");
   assertRule("scrollbar-width:unset", ".scrollbar-width\\:unset{scrollbar-width:unset;}");
   assertRule("scrollbar-gutter:inherit", ".scrollbar-gutter\\:inherit{scrollbar-gutter:inherit;}");
-  assertRule("scroll-snap-type:inherit", "");
-  assertRule("scroll-snap-stop:revert", "");
+  assertRule("scroll-snap-type:inherit", ".scroll-snap-type\\:inherit{scroll-snap-type:inherit;}");
+  assertRule("scroll-snap-stop:revert", ".scroll-snap-stop\\:revert{scroll-snap-stop:revert;}");
 });
 
 describe("scroll-timeline / view-timeline (definition side)", () => {

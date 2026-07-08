@@ -14748,155 +14748,155 @@
     ],
     "scroll-snap-type": [
       {
-        "class": "snap-type:none",
+        "class": "scroll-snap-type:none",
         "css": "scroll-snap-type:none;"
       },
       {
-        "class": "snap-type:x",
+        "class": "scroll-snap-type:x",
         "css": "scroll-snap-type:x;"
       },
       {
-        "class": "snap-type:y",
+        "class": "scroll-snap-type:y",
         "css": "scroll-snap-type:y;"
       },
       {
-        "class": "snap-type:both",
+        "class": "scroll-snap-type:both",
         "css": "scroll-snap-type:both;"
       },
       {
-        "class": "snap-type:block",
+        "class": "scroll-snap-type:block",
         "css": "scroll-snap-type:block;"
       },
       {
-        "class": "snap-type:inline",
+        "class": "scroll-snap-type:inline",
         "css": "scroll-snap-type:inline;"
       },
       {
-        "class": "snap-type:x-mandatory",
+        "class": "scroll-snap-type:x-mandatory",
         "css": "scroll-snap-type:x mandatory;"
       },
       {
-        "class": "snap-type:y-mandatory",
+        "class": "scroll-snap-type:y-mandatory",
         "css": "scroll-snap-type:y mandatory;"
       },
       {
-        "class": "snap-type:both-mandatory",
+        "class": "scroll-snap-type:both-mandatory",
         "css": "scroll-snap-type:both mandatory;"
       },
       {
-        "class": "snap-type:block-mandatory",
+        "class": "scroll-snap-type:block-mandatory",
         "css": "scroll-snap-type:block mandatory;"
       },
       {
-        "class": "snap-type:inline-mandatory",
+        "class": "scroll-snap-type:inline-mandatory",
         "css": "scroll-snap-type:inline mandatory;"
       },
       {
-        "class": "snap-type:x-proximity",
+        "class": "scroll-snap-type:x-proximity",
         "css": "scroll-snap-type:x proximity;"
       },
       {
-        "class": "snap-type:y-proximity",
+        "class": "scroll-snap-type:y-proximity",
         "css": "scroll-snap-type:y proximity;"
       },
       {
-        "class": "snap-type:both-proximity",
+        "class": "scroll-snap-type:both-proximity",
         "css": "scroll-snap-type:both proximity;"
       },
       {
-        "class": "snap-type:block-proximity",
+        "class": "scroll-snap-type:block-proximity",
         "css": "scroll-snap-type:block proximity;"
       },
       {
-        "class": "snap-type:inline-proximity",
+        "class": "scroll-snap-type:inline-proximity",
         "css": "scroll-snap-type:inline proximity;"
       },
       {
-        "class": "snap-type:inherit",
+        "class": "scroll-snap-type:inherit",
         "css": "scroll-snap-type:inherit;"
       },
       {
-        "class": "snap-type:initial",
+        "class": "scroll-snap-type:initial",
         "css": "scroll-snap-type:initial;"
       },
       {
-        "class": "snap-type:revert",
+        "class": "scroll-snap-type:revert",
         "css": "scroll-snap-type:revert;"
       },
       {
-        "class": "snap-type:revert-layer",
+        "class": "scroll-snap-type:revert-layer",
         "css": "scroll-snap-type:revert-layer;"
       },
       {
-        "class": "snap-type:unset",
+        "class": "scroll-snap-type:unset",
         "css": "scroll-snap-type:unset;"
       }
     ],
     "scroll-snap-align": [
       {
-        "class": "snap-align:none",
+        "class": "scroll-snap-align:none",
         "css": "scroll-snap-align:none;"
       },
       {
-        "class": "snap-align:start",
+        "class": "scroll-snap-align:start",
         "css": "scroll-snap-align:start;"
       },
       {
-        "class": "snap-align:end",
+        "class": "scroll-snap-align:end",
         "css": "scroll-snap-align:end;"
       },
       {
-        "class": "snap-align:center",
+        "class": "scroll-snap-align:center",
         "css": "scroll-snap-align:center;"
       },
       {
-        "class": "snap-align:inherit",
+        "class": "scroll-snap-align:inherit",
         "css": "scroll-snap-align:inherit;"
       },
       {
-        "class": "snap-align:initial",
+        "class": "scroll-snap-align:initial",
         "css": "scroll-snap-align:initial;"
       },
       {
-        "class": "snap-align:revert",
+        "class": "scroll-snap-align:revert",
         "css": "scroll-snap-align:revert;"
       },
       {
-        "class": "snap-align:revert-layer",
+        "class": "scroll-snap-align:revert-layer",
         "css": "scroll-snap-align:revert-layer;"
       },
       {
-        "class": "snap-align:unset",
+        "class": "scroll-snap-align:unset",
         "css": "scroll-snap-align:unset;"
       }
     ],
     "scroll-snap-stop": [
       {
-        "class": "snap-stop:normal",
+        "class": "scroll-snap-stop:normal",
         "css": "scroll-snap-stop:normal;"
       },
       {
-        "class": "snap-stop:always",
+        "class": "scroll-snap-stop:always",
         "css": "scroll-snap-stop:always;"
       },
       {
-        "class": "snap-stop:inherit",
+        "class": "scroll-snap-stop:inherit",
         "css": "scroll-snap-stop:inherit;"
       },
       {
-        "class": "snap-stop:initial",
+        "class": "scroll-snap-stop:initial",
         "css": "scroll-snap-stop:initial;"
       },
       {
-        "class": "snap-stop:revert",
+        "class": "scroll-snap-stop:revert",
         "css": "scroll-snap-stop:revert;"
       },
       {
-        "class": "snap-stop:revert-layer",
+        "class": "scroll-snap-stop:revert-layer",
         "css": "scroll-snap-stop:revert-layer;"
       },
       {
-        "class": "snap-stop:unset",
+        "class": "scroll-snap-stop:unset",
         "css": "scroll-snap-stop:unset;"
       }
     ],

@@ -50,9 +50,9 @@ export const scrolling: Rule<Theme>[] = [
   ...makeStaticRules("overscroll-y", constants.overscrollBehaviorValues, { property: "overscroll-behavior-y" }),
   ...makeStaticRules("overscroll-a", constants.overscrollBehaviorValues, { property: "overscroll-behavior-inline" }),
   ...makeStaticRules("overscroll-c", constants.overscrollBehaviorValues, { property: "overscroll-behavior-block" }),
-  ...makeStaticRules("snap-type", constants.scrollSnapTypeValues, { valueMap: snapTypeMap, property: "scroll-snap-type" }),
-  ...makeStaticRules("snap-align", constants.scrollSnapAlignValues, { property: "scroll-snap-align" }),
-  ...makeStaticRules("snap-stop", constants.scrollSnapStopValues, { property: "scroll-snap-stop" }),
+  ...makeStaticRules("scroll-snap-type", constants.scrollSnapTypeValues, { valueMap: snapTypeMap }),
+  ...makeStaticRules("scroll-snap-align", constants.scrollSnapAlignValues),
+  ...makeStaticRules("scroll-snap-stop", constants.scrollSnapStopValues),
   ...makeStaticRules("scroll-timeline-axis", constants.timelineAxisValues),
   ...makeStaticRules("view-timeline-axis", constants.timelineAxisValues),
 
@@ -73,9 +73,9 @@ export const scrolling: Rule<Theme>[] = [
   [/^overscroll-y:(.+)$/, ([, v]) => ({ "overscroll-behavior-y": h.bracket.cssvar(v) }), { autocomplete: "overscroll-y:[]" }],
   [/^overscroll-a:(.+)$/, ([, v]) => ({ "overscroll-behavior-inline": h.bracket.cssvar(v) }), { autocomplete: "overscroll-a:[]" }],
   [/^overscroll-c:(.+)$/, ([, v]) => ({ "overscroll-behavior-block": h.bracket.cssvar(v) }), { autocomplete: "overscroll-c:[]" }],
-  [/^snap-type:(.+)$/, ([, v]) => ({ "scroll-snap-type": h.bracket.cssvar(v) }), { autocomplete: "snap-type:[]" }],
-  [/^snap-align:(.+)$/, ([, v]) => ({ "scroll-snap-align": h.bracket.cssvar(v) }), { autocomplete: "snap-align:[]" }],
-  [/^snap-stop:(.+)$/, ([, v]) => ({ "scroll-snap-stop": h.bracket.cssvar(v) }), { autocomplete: "snap-stop:[]" }],
+  [/^scroll-snap-type:(.+)$/, ([, v]) => ({ "scroll-snap-type": h.bracket.cssvar(v) }), { autocomplete: "scroll-snap-type:[]" }],
+  [/^scroll-snap-align:(.+)$/, ([, v]) => ({ "scroll-snap-align": h.bracket.cssvar(v) }), { autocomplete: "scroll-snap-align:[]" }],
+  [/^scroll-snap-stop:(.+)$/, ([, v]) => ({ "scroll-snap-stop": h.bracket.cssvar(v) }), { autocomplete: "scroll-snap-stop:[]" }],
   // ── scroll-driven-animation timelines (definition side) ──────────────────────
   // *-timeline-name: `none | <dashed-ident>` (ident passthrough); *-timeline-axis: `block | inline | x | y`.
   [/^scroll-timeline-name:(.+)$/, ([, v]) => ({ "scroll-timeline-name": h.bracket.cssvar.none.global(v) ?? v }), { autocomplete: ["scroll-timeline-name:none", "scroll-timeline-name:[]"] }],

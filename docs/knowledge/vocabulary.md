@@ -1652,42 +1652,42 @@ Group order:
 
 | 名称 | 结果 |
 |---|---|
-| `snap-type:none` | `scroll-snap-type:none;` |
-| `snap-type:x` | `scroll-snap-type:x;` |
-| `snap-type:y` | `scroll-snap-type:y;` |
-| `snap-type:both` | `scroll-snap-type:both;` |
-| `snap-type:block` | `scroll-snap-type:block;` |
-| `snap-type:inline` | `scroll-snap-type:inline;` |
-| `snap-type:x-mandatory` | `scroll-snap-type:x mandatory;` |
-| `snap-type:y-mandatory` | `scroll-snap-type:y mandatory;` |
-| `snap-type:both-mandatory` | `scroll-snap-type:both mandatory;` |
+| `scroll-snap-type:none` | `scroll-snap-type:none;` |
+| `scroll-snap-type:x` | `scroll-snap-type:x;` |
+| `scroll-snap-type:y` | `scroll-snap-type:y;` |
+| `scroll-snap-type:both` | `scroll-snap-type:both;` |
+| `scroll-snap-type:block` | `scroll-snap-type:block;` |
+| `scroll-snap-type:inline` | `scroll-snap-type:inline;` |
+| `scroll-snap-type:x-mandatory` | `scroll-snap-type:x mandatory;` |
+| `scroll-snap-type:y-mandatory` | `scroll-snap-type:y mandatory;` |
+| `scroll-snap-type:both-mandatory` | `scroll-snap-type:both mandatory;` |
 | … | Storybook 展示剩余 12 条生成示例 |
 
 ### scroll-snap-align
 
 | 名称 | 结果 |
 |---|---|
-| `snap-align:none` | `scroll-snap-align:none;` |
-| `snap-align:start` | `scroll-snap-align:start;` |
-| `snap-align:end` | `scroll-snap-align:end;` |
-| `snap-align:center` | `scroll-snap-align:center;` |
-| `snap-align:inherit` | `scroll-snap-align:inherit;` |
-| `snap-align:initial` | `scroll-snap-align:initial;` |
-| `snap-align:revert` | `scroll-snap-align:revert;` |
-| `snap-align:revert-layer` | `scroll-snap-align:revert-layer;` |
-| `snap-align:unset` | `scroll-snap-align:unset;` |
+| `scroll-snap-align:none` | `scroll-snap-align:none;` |
+| `scroll-snap-align:start` | `scroll-snap-align:start;` |
+| `scroll-snap-align:end` | `scroll-snap-align:end;` |
+| `scroll-snap-align:center` | `scroll-snap-align:center;` |
+| `scroll-snap-align:inherit` | `scroll-snap-align:inherit;` |
+| `scroll-snap-align:initial` | `scroll-snap-align:initial;` |
+| `scroll-snap-align:revert` | `scroll-snap-align:revert;` |
+| `scroll-snap-align:revert-layer` | `scroll-snap-align:revert-layer;` |
+| `scroll-snap-align:unset` | `scroll-snap-align:unset;` |
 
 ### scroll-snap-stop
 
 | 名称 | 结果 |
 |---|---|
-| `snap-stop:normal` | `scroll-snap-stop:normal;` |
-| `snap-stop:always` | `scroll-snap-stop:always;` |
-| `snap-stop:inherit` | `scroll-snap-stop:inherit;` |
-| `snap-stop:initial` | `scroll-snap-stop:initial;` |
-| `snap-stop:revert` | `scroll-snap-stop:revert;` |
-| `snap-stop:revert-layer` | `scroll-snap-stop:revert-layer;` |
-| `snap-stop:unset` | `scroll-snap-stop:unset;` |
+| `scroll-snap-stop:normal` | `scroll-snap-stop:normal;` |
+| `scroll-snap-stop:always` | `scroll-snap-stop:always;` |
+| `scroll-snap-stop:inherit` | `scroll-snap-stop:inherit;` |
+| `scroll-snap-stop:initial` | `scroll-snap-stop:initial;` |
+| `scroll-snap-stop:revert` | `scroll-snap-stop:revert;` |
+| `scroll-snap-stop:revert-layer` | `scroll-snap-stop:revert-layer;` |
+| `scroll-snap-stop:unset` | `scroll-snap-stop:unset;` |
 
 ### scroll-marker-group
 
