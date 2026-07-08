@@ -136,18 +136,19 @@ describe("page (CSS Paged Media named page)", () => {
   assertMerge(["page:invoice", "page:appendix"], "page:appendix");
 });
 
-describe("margin-trim", () => {
-  assertRule("margin-trim:none", ".margin-trim\\:none{margin-trim:none;}");
-  assertRule("margin-trim:block", ".margin-trim\\:block{margin-trim:block;}");
-  assertRule("margin-trim:inline", ".margin-trim\\:inline{margin-trim:inline;}");
-  assertRule("margin-trim:block-start", ".margin-trim\\:block-start{margin-trim:block-start;}");
-  assertRule("margin-trim:inline-end", ".margin-trim\\:inline-end{margin-trim:inline-end;}");
-  assertRule("margin-trim:[block_inline]", ".margin-trim\\:\\[block_inline\\]{margin-trim:block inline;}");
-  assertRule("margin-trim:$trim", ".margin-trim\\:\\$trim{margin-trim:var(--trim);}");
-  assertRule("margin-trim:inherit", ".margin-trim\\:inherit{margin-trim:inherit;}");
-  assertRule("margin-trim:both", "");
+describe("m-trim", () => {
+  assertRule("m-trim:none", ".m-trim\\:none{margin-trim:none;}");
+  assertRule("m-trim:block", ".m-trim\\:block{margin-trim:block;}");
+  assertRule("m-trim:inline", ".m-trim\\:inline{margin-trim:inline;}");
+  assertRule("m-trim:block-start", ".m-trim\\:block-start{margin-trim:block-start;}");
+  assertRule("m-trim:inline-end", ".m-trim\\:inline-end{margin-trim:inline-end;}");
+  assertRule("m-trim:[block_inline]", ".m-trim\\:\\[block_inline\\]{margin-trim:block inline;}");
+  assertRule("m-trim:$trim", ".m-trim\\:\\$trim{margin-trim:var(--trim);}");
+  assertRule("m-trim:inherit", ".m-trim\\:inherit{margin-trim:inherit;}");
+  assertRule("m-trim:both", "");
+  assertRule("margin-trim:block", "");
 
-  assertMerge(["margin-trim:block", "margin-trim:inline"], "margin-trim:inline");
+  assertMerge(["m-trim:block", "m-trim:inline"], "m-trim:inline");
 });
 
 describe("pagination line controls", () => {

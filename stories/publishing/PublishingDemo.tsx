@@ -38,7 +38,7 @@ function publishingGuidance(property: string, value: string) {
     if (value.startsWith("$")) return "Reads the span behavior from a CSS variable.";
     return `Uses ${value} column-span behavior.`;
   }
-  if (property === "margin-trim") return value.startsWith("[") ? "Combines margin-trim axes with bracket syntax." : `Trims child margins on the ${value} edge set.`;
+  if (property === "m-trim") return value.startsWith("[") ? "Combines margin-trim axes with bracket syntax." : `Trims child margins on the ${value} edge set.`;
   if (property === "page") return value === "auto" ? "Uses the default page context." : `Assigns the element to the ${value} named page.`;
   if (property === "orphans" || property === "widows") return `Requires at least ${value} line${value === "1" ? "" : "s"} around a fragmentation break.`;
   if (property === "box-decoration-break") return value === "clone" ? "Paints each fragmented line box with its own border and background." : "Slices the border and background across fragmented line boxes.";
@@ -70,7 +70,7 @@ const publishingExampleGroupTitles: Record<string, readonly ReactNode[]> = {
   "column-fill": ["Column fill keywords", "Dynamic column fill", "Cascade keywords"],
   "column-span": ["Column span keywords", "Dynamic column span", "Cascade keywords"],
   "column-width": ["Automatic column width", "Generated column widths", "Dynamic column width", "Cascade keywords"],
-  "margin-trim": ["No margin trimming", "Axis trims", "Edge trims", "Dynamic trim set", "Cascade keywords"],
+  "m-trim": ["No margin trimming", "Axis trims", "Edge trims", "Dynamic trim set", "Cascade keywords"],
 };
 
 function publishingExampleGroups(property: string, groups: readonly StandardGeneratedExampleGroupInput[]): readonly StandardGeneratedExampleGroup[] {
@@ -196,7 +196,7 @@ const columnFillExtraReferenceRows = [
 
 const columnSpanExtraReferenceRows = [standardGeneratedReferenceRow("column-span:[all]", "column-span:all;", "Uses bracket syntax for an explicit column-span keyword."), standardGeneratedReferenceRow("column-span:$span", "column-span:var(--span);", "Reads the span behavior from a value-side CSS variable.")];
 
-const marginTrimExtraReferenceRows = [standardGeneratedReferenceRow("margin-trim:$trim", "margin-trim:var(--trim);", "Reads the margin-trim edge set from a value-side CSS variable.")];
+const marginTrimExtraReferenceRows = [standardGeneratedReferenceRow("m-trim:$trim", "margin-trim:var(--trim);", "Reads the margin-trim edge set from a value-side CSS variable.")];
 
 function MultiColumnBlock({ className, children, style }: { className: string; children?: ReactNode; style?: CSSProperties }) {
   return (
@@ -630,14 +630,16 @@ export function MarginTrimDemo() {
       title="margin-trim"
       intro="Lets a container trim child margins at its own block or inline edges."
       examplesNote="Core margin-trim examples: disabled trimming, axis trims, edge trims, dynamic forms, and cascade keywords."
+      label="m-trim:"
+      property="m-trim"
       extraReferenceRows={marginTrimExtraReferenceRows}
-      exampleGroups={publishingExampleGroups("margin-trim", [
+      exampleGroups={publishingExampleGroups("m-trim", [
         {
           note: "none leaves child margins untouched, which is useful when the container should preserve normal spacing.",
           samples: [
             {
               key: "none",
-              node: <TrimCard className="margin-trim:none" label="margins stay visible" />,
+              node: <TrimCard className="m-trim:none" label="margins stay visible" />,
             },
           ],
         },
@@ -646,11 +648,11 @@ export function MarginTrimDemo() {
           samples: [
             {
               key: "block",
-              node: <TrimCard className="margin-trim:block" label="block margins trimmed" block />,
+              node: <TrimCard className="m-trim:block" label="block margins trimmed" block />,
             },
             {
               key: "inline",
-              node: <TrimCard className="margin-trim:inline" label="inline margins trimmed" />,
+              node: <TrimCard className="m-trim:inline" label="inline margins trimmed" />,
             },
           ],
         },
@@ -659,19 +661,19 @@ export function MarginTrimDemo() {
           samples: [
             {
               key: "block-start",
-              node: <TrimCard className="margin-trim:block-start" label="block start trim" block />,
+              node: <TrimCard className="m-trim:block-start" label="block start trim" block />,
             },
             {
               key: "block-end",
-              node: <TrimCard className="margin-trim:block-end" label="block end trim" block />,
+              node: <TrimCard className="m-trim:block-end" label="block end trim" block />,
             },
             {
               key: "inline-start",
-              node: <TrimCard className="margin-trim:inline-start" label="inline start trim" />,
+              node: <TrimCard className="m-trim:inline-start" label="inline start trim" />,
             },
             {
               key: "inline-end",
-              node: <TrimCard className="margin-trim:inline-end" label="inline end trim" />,
+              node: <TrimCard className="m-trim:inline-end" label="inline end trim" />,
             },
           ],
         },
@@ -680,11 +682,11 @@ export function MarginTrimDemo() {
           samples: [
             {
               key: "bracket",
-              node: <TrimCard className="margin-trim:[block_inline]" label="block and inline trim" block />,
+              node: <TrimCard className="m-trim:[block_inline]" label="block and inline trim" block />,
             },
             {
               key: "variable",
-              node: <TrimCard className="margin-trim:$trim" label="variable trim set" block style={{ "--trim": "block inline" } as CSSProperties} />,
+              node: <TrimCard className="m-trim:$trim" label="variable trim set" block style={{ "--trim": "block inline" } as CSSProperties} />,
             },
           ],
         },
@@ -693,23 +695,23 @@ export function MarginTrimDemo() {
           samples: [
             {
               key: "inherit",
-              node: <TrimCard className="margin-trim:inherit" label="inherit trim set" />,
+              node: <TrimCard className="m-trim:inherit" label="inherit trim set" />,
             },
             {
               key: "initial",
-              node: <TrimCard className="margin-trim:initial" label="initial trim set" />,
+              node: <TrimCard className="m-trim:initial" label="initial trim set" />,
             },
             {
               key: "revert",
-              node: <TrimCard className="margin-trim:revert" label="revert trim set" />,
+              node: <TrimCard className="m-trim:revert" label="revert trim set" />,
             },
             {
               key: "revert-layer",
-              node: <TrimCard className="margin-trim:revert-layer" label="revert layer trim set" />,
+              node: <TrimCard className="m-trim:revert-layer" label="revert layer trim set" />,
             },
             {
               key: "unset",
-              node: <TrimCard className="margin-trim:unset" label="unset trim set" />,
+              node: <TrimCard className="m-trim:unset" label="unset trim set" />,
             },
           ],
         },

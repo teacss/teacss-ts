@@ -1202,16 +1202,16 @@ Group order:
 | `box-decoration:revert-layer` | `box-decoration-break:revert-layer;` |
 | … | Storybook 展示剩余 1 条生成示例 |
 
-### margin-trim
+### m-trim
 
 | 名称 | 结果 |
 |---|---|
-| `margin-trim:none` | `margin-trim:none;` |
-| `margin-trim:block` | `margin-trim:block;` |
-| `margin-trim:inline` | `margin-trim:inline;` |
-| `margin-trim:block-start` | `margin-trim:block-start;` |
-| `margin-trim:inline-start` | `margin-trim:inline-start;` |
-| `margin-trim:block-end` | `margin-trim:block-end;` |
+| `m-trim:none` | `margin-trim:none;` |
+| `m-trim:block` | `margin-trim:block;` |
+| `m-trim:inline` | `margin-trim:inline;` |
+| `m-trim:block-start` | `margin-trim:block-start;` |
+| `m-trim:inline-start` | `margin-trim:inline-start;` |
+| `m-trim:block-end` | `margin-trim:block-end;` |
 | … | Storybook 展示剩余 7 条生成示例 |
 
 ### page

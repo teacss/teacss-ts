@@ -264,7 +264,7 @@ const overlaps: Overlaps = {
   "column-width": ["column-width"],
   "column-fill": ["column-fill"],
   page: ["page"],
-  "margin-trim": ["margin-trim"],
+  "m-trim": ["margin-trim"],
   orphans: ["orphans"],
   widows: ["widows"],
   all: ["all"],

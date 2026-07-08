@@ -70,7 +70,7 @@ function overlapProbe(prefix: string): string {
     "column-width": "column-width:20",
     "column-fill": "column-fill:balance",
     page: "page:invoice",
-    "margin-trim": "margin-trim:block",
+    "m-trim": "m-trim:block",
     orphans: "orphans:2",
     widows: "widows:2",
     all: "all:initial",

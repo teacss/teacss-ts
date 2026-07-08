@@ -12058,57 +12058,57 @@
         "css": "box-decoration-break:unset;"
       }
     ],
-    "margin-trim": [
+    "m-trim": [
       {
-        "class": "margin-trim:none",
+        "class": "m-trim:none",
         "css": "margin-trim:none;"
       },
       {
-        "class": "margin-trim:block",
+        "class": "m-trim:block",
         "css": "margin-trim:block;"
       },
       {
-        "class": "margin-trim:inline",
+        "class": "m-trim:inline",
         "css": "margin-trim:inline;"
       },
       {
-        "class": "margin-trim:block-start",
+        "class": "m-trim:block-start",
         "css": "margin-trim:block-start;"
       },
       {
-        "class": "margin-trim:inline-start",
+        "class": "m-trim:inline-start",
         "css": "margin-trim:inline-start;"
       },
       {
-        "class": "margin-trim:block-end",
+        "class": "m-trim:block-end",
         "css": "margin-trim:block-end;"
       },
       {
-        "class": "margin-trim:inline-end",
+        "class": "m-trim:inline-end",
         "css": "margin-trim:inline-end;"
       },
       {
-        "class": "margin-trim:inherit",
+        "class": "m-trim:inherit",
         "css": "margin-trim:inherit;"
       },
       {
-        "class": "margin-trim:initial",
+        "class": "m-trim:initial",
         "css": "margin-trim:initial;"
       },
       {
-        "class": "margin-trim:revert",
+        "class": "m-trim:revert",
         "css": "margin-trim:revert;"
       },
       {
-        "class": "margin-trim:revert-layer",
+        "class": "m-trim:revert-layer",
         "css": "margin-trim:revert-layer;"
       },
       {
-        "class": "margin-trim:unset",
+        "class": "m-trim:unset",
         "css": "margin-trim:unset;"
       },
       {
-        "class": "margin-trim:[block_inline]",
+        "class": "m-trim:[block_inline]",
         "css": "margin-trim:block inline;"
       }
     ],

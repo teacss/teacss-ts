@@ -155,7 +155,7 @@ const directIntros: Record<string, string> = {
   "marker-mid": "Attaches SVG markers to every middle vertex of a shape or path.",
   "marker-end": "Attaches an SVG marker to the final vertex of a shape or path.",
   margin: "Adds outside spacing between the element and neighboring boxes.",
-  "margin-trim": "Lets a container trim child margins at its own block or inline edges.",
+  "m-trim": "Lets a container trim child margins at its own block or inline edges.",
   "mix-blend-mode": "Controls how the element's pixels blend with the backdrop behind it.",
   "max-lines": "Limits how many line boxes may be kept before block overflow handling applies.",
   "max-inline-size": "Caps the logical inline dimension, which follows the element's writing mode.",
