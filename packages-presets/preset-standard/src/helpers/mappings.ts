@@ -52,19 +52,17 @@ export const insetEdgeMap: Record<InsetEdgeKey, string[]> = {
   left: ["left"],
 };
 
-export const physicalInsetEdgeMap: Record<InsetEdgeKey, string[]> = {
-  inset: ["inset-top", "inset-right", "inset-bottom", "inset-left"],
-  "inset-x": ["inset-left", "inset-right"],
-  "inset-y": ["inset-top", "inset-bottom"],
-  "inset-s": ["inset-left"],
-  "inset-e": ["inset-right"],
-  "inset-u": ["inset-top"],
-  "inset-d": ["inset-bottom"],
-  top: ["inset-top"],
-  right: ["inset-right"],
-  bottom: ["inset-bottom"],
-  left: ["inset-left"],
-};
+type InsetDirectionKey = "" | "s" | "e" | "u" | "d" | "x" | "y";
+
+export const insetDirectionMap = {
+  "": "inset",
+  s: "inset-s",
+  e: "inset-e",
+  u: "inset-u",
+  d: "inset-d",
+  x: "inset-x",
+  y: "inset-y",
+} as const satisfies Record<InsetDirectionKey, InsetEdgeKey>;
 
 export const linearMap: Record<string, string[]> = {
   top: ["top"],

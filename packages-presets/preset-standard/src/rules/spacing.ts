@@ -1,8 +1,10 @@
 import type { CSSEntries, Rule, RuleContext } from "@teacss/core";
-import { defineProperty, directionMap, h, insetEdgeMap, notLastChildSelector, numberResolver, resolveSpacingValue, resolveThemeVariable } from "../helpers";
+import { defineProperty, directionMap, h, insetDirectionMap, insetEdgeMap, notLastChildSelector, numberResolver, resolveSpacingValue, resolveThemeVariable } from "../helpers";
 import type { Theme } from "../types";
 
 type SpacingDirection = keyof typeof directionMap;
+type InsetEdgeToken = keyof typeof insetEdgeMap;
+type InsetDirection = keyof typeof insetDirectionMap;
 
 const spaceDirectionMap = {
   x: { directions: ["-inline-start", "-inline-end"], reverseProperty: "--T-space-x-reverse" },
@@ -65,15 +67,22 @@ function resolveInsetValue(size: string, theme: Theme): string | number | undefi
   return resolveSpacingValue(size, theme);
 }
 
-function edgeRule(matcher: RegExp, token: keyof typeof insetEdgeMap): Rule<Theme> {
+function edgeAutocomplete(token?: InsetEdgeToken): string[] {
+  const tokens = token == null ? ["inset", "inset-(s|e|u|d|x|y)"] : [token];
+  return tokens.flatMap((item) => [`${item}:<multiplier>`, `${item}:<num>`, `${item}:auto`, `${item}:full`]);
+}
+
+function edgeRule(matcher: RegExp, token?: InsetEdgeToken): Rule<Theme> {
   return [
     matcher,
-    (([, size]: string[], { theme }: RuleContext<Theme>): CSSEntries | undefined => {
+    ((matches: string[], { theme }: RuleContext<Theme>): CSSEntries | undefined => {
+      const edgeToken = token ?? insetDirectionMap[(matches[1] || "") as InsetDirection];
+      const size = matches[matches.length - 1];
       const v = resolveInsetValue(size, theme);
       if (v == null) return;
-      return insetEdgeMap[token].map((p) => [p, v]);
+      return insetEdgeMap[edgeToken].map((p) => [p, v]);
     }) as never,
-    { autocomplete: [`${token}:<multiplier>`, `${token}:<num>`, `${token}:auto`, `${token}:full`] },
+    { autocomplete: edgeAutocomplete(token) },
   ];
 }
 
@@ -81,13 +90,7 @@ export const spacing: Rule<Theme>[] = [
   createSpacingRule(/^p(?:-(s|e|u|d|x|y|r|l|t|b))?:(.+)$/, "padding", ["p:<multiplier>", "p-(x|y|s|e|u|d|t|r|b|l):<multiplier>", "p:0", "p-(x|y|s|e|u|d|t|r|b|l):0", "p:<num>", "p-(x|y|s|e|u|d|t|r|b|l):<num>"]),
   createSpacingRule(/^m(?:-(s|e|u|d|x|y|r|l|t|b))?:(.+)$/, "margin", ["m:<multiplier>", "m-(x|y|s|e|u|d|t|r|b|l):<multiplier>", "m:auto", "m-(x|y|s|e|u|d|t|r|b|l):auto", "m:0", "m-(x|y|s|e|u|d|t|r|b|l):0", "m:<num>", "m-(x|y|s|e|u|d|t|r|b|l):<num>"]),
 
-  edgeRule(/^inset:(.+)$/, "inset"),
-  edgeRule(/^inset-x:(.+)$/, "inset-x"),
-  edgeRule(/^inset-y:(.+)$/, "inset-y"),
-  edgeRule(/^inset-s:(.+)$/, "inset-s"),
-  edgeRule(/^inset-e:(.+)$/, "inset-e"),
-  edgeRule(/^inset-u:(.+)$/, "inset-u"),
-  edgeRule(/^inset-d:(.+)$/, "inset-d"),
+  edgeRule(/^inset(?:-(s|e|u|d|x|y))?:(.+)$/),
   edgeRule(/^top:(.+)$/, "top"),
   edgeRule(/^right:(.+)$/, "right"),
   edgeRule(/^bottom:(.+)$/, "bottom"),

@@ -90,8 +90,9 @@ block axes. Use `space-x:reverse` or `space-y:reverse` for reversed child flow.
 
 Inside the inset spacing family, logical tokens use the same axis contract:
 `inset-x:`, `inset-y:`, `inset-s:`, `inset-e:`, `inset-u:`, and
-`inset-d:`. Physical pairs should be written explicitly, such as
-`left:4 right:4`.
+`inset-d:`. Physical positioned edges use the direct CSS property tokens
+`top:`, `right:`, `bottom:`, and `left:`. Physical pairs should be written
+explicitly, such as `left:4 right:4`.
 
 The same direction contract is used by helper-backed directional families such
 as border lines, overflow clip margin, scroll margin, and scroll padding:

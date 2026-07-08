@@ -242,6 +242,11 @@ describe("inset spacing rules", () => {
   assertRule("right:-2x", ".right\\:-2x{right:calc(var(--spacing-2x) * -1);}");
   assertRule("bottom:inherit", ".bottom\\:inherit{bottom:inherit;}");
   assertRule("left:[10px]", ".left\\:\\[10px\\]{left:10px;}");
+  assertRule("inset-t:4", "");
+  assertRule("inset-r:4", "");
+  assertRule("inset-b:4", "");
+  assertRule("inset-l:4", "");
+  assertRule("inset-top:4", "");
   assertRule("top:foo", "");
 });
 

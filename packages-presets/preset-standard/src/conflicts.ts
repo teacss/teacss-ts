@@ -1,6 +1,6 @@
 import type { ConflictAtoms, ConflictMeta } from "@teacss/core";
 import * as constants from "./constants";
-import { type DirectionConflictSide, directionConflictMap, directionKeys, physicalInsetEdgeMap, radiusConflictKeys, radiusCornersForConflict } from "./helpers/mappings";
+import { type DirectionConflictSide, directionConflictMap, directionKeys, radiusConflictKeys, radiusCornersForConflict } from "./helpers/mappings";
 
 type Overlaps = Record<string, string[]>;
 
@@ -148,6 +148,20 @@ const textSpacingAtoms = ["text-spacing-trim", "text-autospace"];
 const textDecorationSkipAtoms = ["text-decoration-skip-self", "text-decoration-skip-box", "text-decoration-skip-spaces", "text-decoration-skip-inset", "text-decoration-skip-ink"];
 const verticalAlignAtoms = ["baseline-source", "alignment-baseline", "baseline-shift"];
 
+const insetOverlaps: Overlaps = {
+  inset: ["inset-inline-start", "inset-inline-end", "inset-block-start", "inset-block-end", "top", "right", "bottom", "left"],
+  "inset-x": ["inset-inline-start", "inset-inline-end"],
+  "inset-y": ["inset-block-start", "inset-block-end"],
+  "inset-s": ["inset-inline-start"],
+  "inset-e": ["inset-inline-end"],
+  "inset-u": ["inset-block-start"],
+  "inset-d": ["inset-block-end"],
+  top: ["top"],
+  right: ["right"],
+  bottom: ["bottom"],
+  left: ["left"],
+};
+
 const filterComponentAtoms = {
   blur: "filter-blur",
   brightness: "filter-brightness",
@@ -217,7 +231,7 @@ const overlaps: Overlaps = {
   ...one("min-intrinsic-sizing"),
   ...one("interpolate-size"),
 
-  ...physicalInsetEdgeMap,
+  ...insetOverlaps,
 
   gap: ["column-gap", "row-gap"],
   "gap-x": ["column-gap"],

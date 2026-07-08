@@ -12,7 +12,7 @@ function overlapProbe(prefix: string): string {
   if (new RegExp(`^(p|m)${spacingDirections}$`).test(prefix)) return `${prefix}:1`;
   if (new RegExp(`^scroll-[mp]${directions}$`).test(prefix)) return `${prefix}:1`;
   if (/^(?:(?:min-|max-)?(?:w|h|x-size|y-size))$/.test(prefix)) return `${prefix}:1`;
-  if (/^(?:inset|inset-x|inset-y|inset-s|inset-e|inset-u|inset-d|top|right|bottom|left)$/.test(prefix)) return `${prefix}:1`;
+  if (/^(?:inset|inset-[seudxy]|top|right|bottom|left)$/.test(prefix)) return `${prefix}:1`;
   if (/^(?:gap|gap-x|gap-y)$/.test(prefix)) return `${prefix}:1`;
   if (/^(?:place|align|justify)-(?:content|items|self)$/.test(prefix)) return `${prefix}:center`;
 
@@ -453,12 +453,20 @@ describe("standard conflict table", () => {
     expect(conflicts.overlaps["mx-end"]).toBeUndefined();
     expect(conflicts.overlaps["my-start"]).toBeUndefined();
     expect(conflicts.overlaps["my-end"]).toBeUndefined();
-    expect(conflicts.overlaps["inset-x"]).toEqual(["inset-left", "inset-right"]);
-    expect(conflicts.overlaps["inset-y"]).toEqual(["inset-top", "inset-bottom"]);
-    expect(conflicts.overlaps["inset-s"]).toEqual(["inset-left"]);
-    expect(conflicts.overlaps["inset-e"]).toEqual(["inset-right"]);
-    expect(conflicts.overlaps["inset-u"]).toEqual(["inset-top"]);
-    expect(conflicts.overlaps["inset-d"]).toEqual(["inset-bottom"]);
+    expect(conflicts.overlaps["inset-x"]).toEqual(["inset-inline-start", "inset-inline-end"]);
+    expect(conflicts.overlaps["inset-y"]).toEqual(["inset-block-start", "inset-block-end"]);
+    expect(conflicts.overlaps["inset-s"]).toEqual(["inset-inline-start"]);
+    expect(conflicts.overlaps["inset-e"]).toEqual(["inset-inline-end"]);
+    expect(conflicts.overlaps["inset-u"]).toEqual(["inset-block-start"]);
+    expect(conflicts.overlaps["inset-d"]).toEqual(["inset-block-end"]);
+    expect(conflicts.overlaps.top).toEqual(["top"]);
+    expect(conflicts.overlaps.right).toEqual(["right"]);
+    expect(conflicts.overlaps.bottom).toEqual(["bottom"]);
+    expect(conflicts.overlaps.left).toEqual(["left"]);
+    expect(conflicts.overlaps["inset-t"]).toBeUndefined();
+    expect(conflicts.overlaps["inset-r"]).toBeUndefined();
+    expect(conflicts.overlaps["inset-b"]).toBeUndefined();
+    expect(conflicts.overlaps["inset-l"]).toBeUndefined();
     expect(conflicts.overlaps["inset-xs"]).toBeUndefined();
     expect(conflicts.overlaps["inset-xe"]).toBeUndefined();
     expect(conflicts.overlaps["inset-ys"]).toBeUndefined();
