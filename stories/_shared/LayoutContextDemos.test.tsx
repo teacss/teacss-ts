@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { BorderBoundaryDemo, BreakAfterDemo, BreakBeforeDemo, BreakInsideDemo, ColumnsDemo, ShapeImageThresholdDemo, ShapeInsideDemo, ShapeMarginDemo, ShapeOutsideDemo, WrapFlowDemo, WrapThroughDemo } from "./LayoutContextDemos";
+import { BorderBoundaryDemo, BreakAfterDemo, BreakBeforeDemo, BreakInsideDemo, ColumnsDemo, OverflowDemo, ShapeImageThresholdDemo, ShapeInsideDemo, ShapeMarginDemo, ShapeOutsideDemo, WrapFlowDemo, WrapThroughDemo } from "./LayoutContextDemos";
 
 describe("ColumnsDemo", () => {
   it("organizes examples across automatic counts, fixed counts, width hints, and dynamic forms", () => {
@@ -126,6 +126,31 @@ describe("BreakInsideDemo", () => {
     expect(html.includes('data-family="css-keywords"')).toEqual(true);
     expect(html.includes('data-family="global-keywords"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="break-inside"')).toEqual(true);
+  });
+});
+
+describe("OverflowDemo", () => {
+  it("organizes examples across shorthand, overflow-x, and overflow-y forms", () => {
+    const html = renderToStaticMarkup(<OverflowDemo />);
+
+    expect(html.includes(">Both-axis overflow</h4>")).toEqual(true);
+    expect(html.includes(">Inline overflow with overflow-x</h4>")).toEqual(true);
+    expect(html.includes(">Block overflow with overflow-y</h4>")).toEqual(true);
+    expect(html.includes("overflow:visible")).toEqual(true);
+    expect(html.includes("overflow:hidden")).toEqual(true);
+    expect(html.includes("overflow:clip")).toEqual(true);
+    expect(html.includes("overflow:auto")).toEqual(true);
+    expect(html.includes("overflow-x:auto")).toEqual(true);
+    expect(html.includes("overflow-x:hidden")).toEqual(true);
+    expect(html.includes("overflow-x:scroll")).toEqual(true);
+    expect(html.includes("overflow-y:auto")).toEqual(true);
+    expect(html.includes("overflow-y:hidden")).toEqual(true);
+    expect(html.includes("overflow-y:scroll")).toEqual(true);
+    expect(html.includes('data-overflow-sample="overflow-x:auto"')).toEqual(true);
+    expect(html.includes('data-overflow-axis="inline"')).toEqual(true);
+    expect(html.includes('data-overflow-axis="block"')).toEqual(true);
+    expect(html.includes('data-reference-subgroup="overflow-x"')).toEqual(true);
+    expect(html.includes('data-reference-subgroup="overflow-y"')).toEqual(true);
   });
 });
 

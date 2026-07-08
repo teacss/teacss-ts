@@ -344,6 +344,52 @@ function FragmentationSample({ className, children }: { className: string; child
   );
 }
 
+function OverflowSample({ axis, children, className }: { axis: "both" | "inline" | "block"; children: ReactNode; className: string }) {
+  const hasInlineOverflow = axis !== "block";
+  const hasBlockOverflow = axis !== "inline";
+  return (
+    <LabeledSample label={className}>
+      <div data-overflow-axis={axis} data-overflow-sample={className} style={{ ...frame, display: "grid", gap: 8, width: axis === "inline" ? 312 : 260 }}>
+        <div style={{ height: hasBlockOverflow ? 148 : 94, position: "relative" }}>
+          <div
+            className={className}
+            style={{
+              background: "color-mix(in oklab, currentColor 4%, transparent)",
+              border: "1px solid color-mix(in oklab, currentColor 18%, transparent)",
+              height: hasBlockOverflow ? 82 : 64,
+              position: "relative",
+              width: axis === "inline" ? 172 : 154,
+            }}
+          >
+            <div
+              style={{
+                boxSizing: "border-box",
+                display: "grid",
+                gap: 6,
+                minHeight: hasBlockOverflow ? 132 : 48,
+                padding: 8,
+                width: hasInlineOverflow ? 260 : "100%",
+              }}
+            >
+              <span style={{ height: 10, width: "92%", background: "#14b8a6" }} />
+              <span style={{ height: 10, width: hasInlineOverflow ? "84%" : "72%", background: "#14b8a6" }} />
+              <span style={{ height: 10, width: hasInlineOverflow ? "96%" : "64%", background: "#14b8a6" }} />
+              {hasBlockOverflow ? (
+                <>
+                  <span style={{ height: 10, width: hasInlineOverflow ? "76%" : "82%", background: "#14b8a6" }} />
+                  <span style={{ height: 10, width: hasInlineOverflow ? "88%" : "70%", background: "#14b8a6" }} />
+                  <span style={{ height: 10, width: hasInlineOverflow ? "68%" : "78%", background: "#14b8a6" }} />
+                </>
+              ) : null}
+            </div>
+          </div>
+        </div>
+        <span style={{ color: "#64748b", fontSize: 12, lineHeight: 1.35 }}>{children}</span>
+      </div>
+    </LabeledSample>
+  );
+}
+
 function contextExampleGroups(titles: readonly ReactNode[], groups: readonly StandardGeneratedExampleGroupInput[]): readonly StandardGeneratedExampleGroup[] {
   return groups.map((group, index) => ({ ...group, title: titles[index] ?? "Examples" }));
 }
@@ -928,39 +974,86 @@ export function PageDemo() {
 export function OverflowDemo() {
   const rows = rowsFor("overflow", overflowGuidance);
   return (
-    <GuidedContextDemo title="overflow" intro="Controls how content past the box edge is clipped, scrollable, or allowed to paint outside." note="Use the shorthand for both axes, or overflow-x / overflow-y when only one axis needs a different behavior." rows={rows}>
-      <div className={demoSampleGridClassName}>
-        <LabeledSample label="overflow:visible">
-          <div className="overflow:visible" style={{ ...frame, width: 128, height: 44, whiteSpace: "nowrap" }}>
-            content wider than the box
-          </div>
-        </LabeledSample>
-        <LabeledSample label="overflow:hidden">
-          <div className="overflow:hidden" style={{ ...frame, width: 128, height: 44, whiteSpace: "nowrap" }}>
-            content wider than the box
-          </div>
-        </LabeledSample>
-        <LabeledSample label="overflow:clip">
-          <div className="overflow:clip" style={{ ...frame, width: 128, height: 44, whiteSpace: "nowrap" }}>
-            content wider than the box
-          </div>
-        </LabeledSample>
-        <LabeledSample label="overflow:scroll">
-          <div className="overflow:scroll" style={{ ...frame, width: 128, height: 44, whiteSpace: "nowrap" }}>
-            content wider than the box
-          </div>
-        </LabeledSample>
-        <LabeledSample label="overflow:auto">
-          <div className="overflow:auto" style={{ ...frame, width: 128, height: 44, whiteSpace: "nowrap" }}>
-            content wider than the box
-          </div>
-        </LabeledSample>
-        <LabeledSample label="overflow-x:auto overflow-y:hidden">
-          <div className="overflow-x:auto overflow-y:hidden" style={{ ...frame, width: 148, height: 44, whiteSpace: "nowrap" }}>
-            horizontal scroll only
-          </div>
-        </LabeledSample>
-      </div>
+    <GuidedContextDemo
+      title="overflow"
+      intro="Controls how content past the box edge is clipped, scrollable, or allowed to paint outside."
+      note="Use overflow for both axes. Use overflow-x for inline-axis overflow and overflow-y for block-axis overflow when only one direction needs a different behavior."
+      rows={rows}
+      exampleGroups={[
+        {
+          title: "Both-axis overflow",
+          note: "The overflow shorthand applies the same clipping or scrolling behavior to content that exceeds either axis.",
+          samples: [
+            {
+              key: "overflow-both",
+              node: (
+                <div className={demoSampleGridClassName}>
+                  <OverflowSample axis="both" className="overflow:visible">
+                    paint past both edges
+                  </OverflowSample>
+                  <OverflowSample axis="both" className="overflow:hidden">
+                    clip both axes
+                  </OverflowSample>
+                  <OverflowSample axis="both" className="overflow:clip">
+                    hard clip without scrolling
+                  </OverflowSample>
+                  <OverflowSample axis="both" className="overflow:auto">
+                    add scrollbars only when needed
+                  </OverflowSample>
+                </div>
+              ),
+            },
+          ],
+        },
+        {
+          title: "Inline overflow with overflow-x",
+          note: "overflow-x targets horizontal overflow, so wide inline content can scroll, clip, or remain visible without changing the block axis.",
+          samples: [
+            {
+              key: "overflow-inline",
+              node: (
+                <div className={demoSampleGridClassName}>
+                  <OverflowSample axis="inline" className="overflow-x:auto">
+                    scroll wide content only when needed
+                  </OverflowSample>
+                  <OverflowSample axis="inline" className="overflow-x:hidden">
+                    hide extra inline content
+                  </OverflowSample>
+                  <OverflowSample axis="inline" className="overflow-x:scroll">
+                    always expose inline scrolling
+                  </OverflowSample>
+                </div>
+              ),
+            },
+          ],
+        },
+        {
+          title: "Block overflow with overflow-y",
+          note: "overflow-y targets vertical overflow, useful for panels, lists, and other boxes where height is constrained.",
+          samples: [
+            {
+              key: "overflow-block",
+              node: (
+                <div className={demoSampleGridClassName}>
+                  <OverflowSample axis="block" className="overflow-y:auto">
+                    scroll tall content only when needed
+                  </OverflowSample>
+                  <OverflowSample axis="block" className="overflow-y:hidden">
+                    hide extra block content
+                  </OverflowSample>
+                  <OverflowSample axis="block" className="overflow-y:scroll">
+                    always expose block scrolling
+                  </OverflowSample>
+                </div>
+              ),
+            },
+          ],
+        },
+      ]}
+      groupReferenceRowsByCssProperty
+      referenceGroupDataAttribute="data-family"
+    >
+      {null}
     </GuidedContextDemo>
   );
 }
