@@ -3,11 +3,10 @@ import * as constants from "../constants";
 import { h, makeStaticRules } from "../helpers";
 import type { Theme } from "../types";
 
-const signedDecimal = "[+-]?(?:\\d+(?:\\.\\d+)?|\\.\\d+)";
-const decibelRe = new RegExp(`^${signedDecimal}dB$`, "i");
-const frequencyRe = new RegExp(`^${signedDecimal}(?:Hz|kHz)$`, "i");
-const semitoneRe = new RegExp(`^${signedDecimal}st$`, "i");
-const signedPercentRe = new RegExp(`^${signedDecimal}%$`);
+const decibelRe = /^[+-]?(?:\d+(?:\.\d+)?|\.\d+)dB$/i;
+const frequencyRe = /^[+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:Hz|kHz)$/i;
+const semitoneRe = /^[+-]?(?:\d+(?:\.\d+)?|\.\d+)st$/i;
+const signedPercentRe = /^[+-]?(?:\d+(?:\.\d+)?|\.\d+)%$/;
 const nonNegativePercentLikeRe = /^(?:\+?(?:\d+(?:\.\d+)?|\.\d+)%?|\d+(?:\.\d+)?)$/;
 const rawUrlRe = /^url\(.+\)$/i;
 

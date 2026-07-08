@@ -1,10 +1,7 @@
 import type { Rule } from "@teacss/core";
 import * as constants from "../constants";
-import { type DirectionKey, directionMap, h, isDirectionKey, makeStaticRules } from "../helpers";
+import { directionMap, h, isDirectionKey, makeStaticRules } from "../helpers";
 import type { Theme } from "../types";
-
-const CLIP_MARGIN_DIRS = ["x", "y", "s", "e", "u", "d", "t", "r", "b", "l"] as const satisfies readonly Exclude<DirectionKey, "">[];
-const clipMarginDirectionPattern = `(?:${CLIP_MARGIN_DIRS.join("|")})`;
 
 function resolveOverflowClipMargin(value: string): string | number | undefined {
   return h.bracket.cssvar.global.px(value) ?? value;
@@ -38,7 +35,7 @@ export const overflows: Rule<Theme>[] = [
   [/^overflow-anchor:(.+)$/, ([, v]) => ({ "overflow-anchor": h.bracket.cssvar.global(v) }), { autocomplete: "overflow-anchor:[]" }],
   [/^overflow-clip-margin:(.+)$/, ([, v]) => ({ "overflow-clip-margin": resolveOverflowClipMargin(v) }), { autocomplete: "overflow-clip-margin:<num>" }],
   [
-    new RegExp(`^overflow-clip-m(${clipMarginDirectionPattern}):(.+)$`),
+    /^overflow-clip-m(x|y|s|e|u|d|t|r|b|l):(.+)$/,
     ([, direction, v]) => {
       if (!isDirectionKey(direction)) return;
       return Object.fromEntries(directionMap[direction].map((suffix) => [`overflow-clip-margin${suffix}`, resolveOverflowClipMargin(v)]));

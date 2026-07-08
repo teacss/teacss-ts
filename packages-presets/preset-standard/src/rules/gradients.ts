@@ -1,5 +1,5 @@
 import { type CSSObject, type CSSValueInput, type Rule, type RuleContext } from "@teacss/core";
-import { defineProperty, gradientAnglePattern, gradientRadialShapeSizes, gradientRadialShapes, h, isGradientAngle, resolveGradientAngle, resolveGradientDirective, resolveGradientInterpolation, resolveStopColor } from "../helpers";
+import { defineProperty, gradientRadialShapeSizes, gradientRadialShapes, h, isGradientAngle, resolveGradientAngle, resolveGradientDirective, resolveGradientInterpolation, resolveStopColor } from "../helpers";
 import type { Theme } from "../types";
 
 const GRADIENT_TYPES = ["linear", "radial", "conic"] as const;
@@ -98,8 +98,8 @@ function borderGradientColor([, pos, raw]: string[], { theme }: RuleContext<Them
   return [css, ...borderGradientProps];
 }
 
-const bgGradientMatcher = new RegExp(`^bg-(linear|radial|conic):(${gradientAnglePattern}|\\[.+?\\]|[a-z][a-z0-9-]*)(?:\\/(.+))?$`);
-const borderGradientMatcher = new RegExp(`^border-(linear|radial|conic):(${gradientAnglePattern}|\\[.+?\\]|[a-z][a-z0-9-]*)(?:\\/(.+))?$`);
+const bgGradientMatcher = /^bg-(linear|radial|conic):(-?(?:\d+(?:\.\d+)?|\.\d+)(?:deg|grad|rad|turn)?|\[.+?\]|[a-z][a-z0-9-]*)(?:\/(.+))?$/;
+const borderGradientMatcher = /^border-(linear|radial|conic):(-?(?:\d+(?:\.\d+)?|\.\d+)(?:deg|grad|rad|turn)?|\[.+?\]|[a-z][a-z0-9-]*)(?:\/(.+))?$/;
 
 export const gradients: Rule<Theme>[] = [
   ...GRADIENT_TYPES.map((type) => [`bg-${type}`, bgGradientImage(type)] as Rule<Theme>),

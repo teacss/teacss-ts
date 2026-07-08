@@ -29,16 +29,21 @@ function rulesIndexImports() {
 }
 
 function isDynamicRuleLine(line: string) {
-  return /^\[\s*(?:\/|new RegExp|[A-Za-z_$][\w$]*RE\b)/.test(line);
+  return /^\[\s*(?:\/|[A-Za-z_$][\w$]*RE\b)/.test(line);
 }
 
 function isStaticRuleLine(line: string) {
   return line.includes("makeStaticRules(") || /^\[\s*["'`]/.test(line) || /^\.{3}\s*constants\.[\w.]+\.map\(/.test(line) || /^\.{3}\s*percentDefaultFilterNames\.flatMap\(percentDefaultFilterRules\)/.test(line) || /^\.{3}\s*MASK_GRADIENTS\.map\(/.test(line) || /^\.{3}\s*(?:\(|\[)/.test(line);
 }
 
+function constructedRegExpViolations(file: string) {
+  const source = readFileSync(`${rulesDir}/${file}.ts`, "utf8");
+  return /\bnew\s+RegExp\s*\(/.test(source) ? [`${file}.ts`] : [];
+}
+
 function staticRuleOrderViolations(file: string) {
   const source = readFileSync(`${rulesDir}/${file}.ts`, "utf8");
-  const start = source.search(new RegExp(`export const ${file}: Rule<Theme>\\[\\] = \\[`));
+  const start = source.indexOf(`export const ${file}: Rule<Theme>[] = [`);
   const end = source.indexOf("\n];", start);
   const ruleArraySource = source.slice(start, end === -1 ? source.indexOf(";", start) : end);
   const startLine = source.slice(0, start).split("\n").length;
@@ -48,7 +53,7 @@ function staticRuleOrderViolations(file: string) {
 
   for (const [index, line] of ruleArraySource.split("\n").entries()) {
     const trimmed = line.trim();
-    if (openArrayRule && /^(?:\/|new RegExp|[A-Za-z_$][\w$]*RE\b)/.test(trimmed)) sawDynamicRule = true;
+    if (openArrayRule && /^(?:\/|[A-Za-z_$][\w$]*RE\b)/.test(trimmed)) sawDynamicRule = true;
     if (isDynamicRuleLine(trimmed)) sawDynamicRule = true;
     if (sawDynamicRule && isStaticRuleLine(trimmed)) violations.push(`${file}.ts:${startLine + index}`);
     openArrayRule = trimmed === "[";
@@ -84,5 +89,9 @@ describe("rule file structure", () => {
 
   test("static rules are listed before dynamic fallbacks", () => {
     expect(ruleFiles().flatMap(staticRuleOrderViolations)).toEqual([]);
+  });
+
+  test("rule modules use regex literals instead of constructed regex matchers", () => {
+    expect(ruleFiles().flatMap(constructedRegExpViolations)).toEqual([]);
   });
 });
