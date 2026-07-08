@@ -1,11 +1,49 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { ScrollMarginDemo, ScrollMarkerGroupDemo, ScrollPaddingDemo, ScrollSnapAlignDemo, ScrollSnapStopDemo, ScrollSnapTypeDemo, ScrollTargetGroupDemo } from "./ScrollingDemo";
+import { ScrollbarColorDemo, ScrollMarginDemo, ScrollMarkerGroupDemo, ScrollPaddingDemo, ScrollSnapAlignDemo, ScrollSnapStopDemo, ScrollSnapTypeDemo, ScrollTargetGroupDemo } from "./ScrollingDemo";
 
 function hasStandaloneToken(html: string, token: string) {
   const escaped = token.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   return new RegExp(`(^|[^A-Za-z0-9-])${escaped}($|[^A-Za-z0-9-])`).test(html);
 }
+
+function countOccurrences(source: string, needle: string) {
+  return source.split(needle).length - 1;
+}
+
+describe("ScrollbarColorDemo", () => {
+  it("organizes examples and token references like background-color", () => {
+    const html = renderToStaticMarkup(<ScrollbarColorDemo />);
+
+    expect(countOccurrences(html, 'data-scrollbarcolor-example-row=""')).toEqual(7);
+    expect(html.includes(">Theme palette</h4>")).toEqual(true);
+    expect(html.includes(">Opacity suffix</h4>")).toEqual(true);
+    expect(html.includes(">CSS variable fallback</h4>")).toEqual(true);
+    expect(html.includes(">CSS color keywords and functions</h4>")).toEqual(true);
+    expect(html.includes(">Arbitrary color</h4>")).toEqual(true);
+    expect(html.includes(">Complete scrollbar-color value</h4>")).toEqual(true);
+    expect(html.includes(">Special color behavior</h4>")).toEqual(true);
+    expect(html.includes("scrollbar-color:teal-500/50")).toEqual(true);
+    expect(html.includes("scrollbar-color:$scrollbar|auto")).toEqual(true);
+    expect(html.includes("scrollbar-color:rgb(0,0,0)")).toEqual(true);
+    expect(html.includes("scrollbar-color:[lab(50%_40_59.5)_transparent]")).toEqual(true);
+    expect(html.includes("scrollbar-color:[#0f766e_#ccfbf1]")).toEqual(true);
+    expect(html.includes("scrollbar-color:current")).toEqual(true);
+
+    expect(html.includes('data-scrollbarcolor-token-reference=""')).toEqual(true);
+    expect(html.includes('data-family="gray"')).toEqual(true);
+    expect(html.includes('data-family="red"')).toEqual(true);
+    expect(html.includes('data-token-columns="6"')).toEqual(true);
+    expect(html.includes(">Theme tokens</h3>")).toEqual(true);
+    expect(html.includes(">CSS color keywords</p>")).toEqual(true);
+    expect(html.includes(">Supported forms</p>")).toEqual(true);
+    expect(html.includes(">Global keywords</p>")).toEqual(true);
+    expect(html.includes("scrollbar-color:$value|rgb(0,0,0)")).toEqual(true);
+    expect(html.includes("scrollbar-color:[red_blue]")).toEqual(true);
+    expect(html.includes("scrollbar-color:auto")).toEqual(true);
+    expect(html.includes('data-reference-subgroup="scrollbar-color"')).toEqual(false);
+  });
+});
 
 describe("ScrollMarginDemo", () => {
   it("organizes examples and token references like spacing with separated direction suffixes", () => {
