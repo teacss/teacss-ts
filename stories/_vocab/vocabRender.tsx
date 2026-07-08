@@ -26,7 +26,7 @@ const colorValuePattern = /var\(--color-|currentColor|color-mix\(|#[0-9a-fA-F]{3
 const lengthValuePattern =
   /-?\d+(?:\.\d+)?%|var\(--(?:spacing|container|font-size|line-height|letter-spacing|word-spacing|radius|blur)-|\b\d+(?:\.\d+)?(?:px|pt|pc|in|cm|mm|rpx|em|rem|ex|rex|ch|rch|cap|rcap|ic|ric|lh|rlh|vw|vh|vi|vb|vmin|vmax|svw|svh|svi|svb|svmin|svmax|lvw|lvh|lvi|lvb|lvmin|lvmax|dvw|dvh|dvi|dvb|dvmin|dvmax|cqw|cqh|cqi|cqb|cqmin|cqmax)\b|calc\(var\(--spacing\)|\b(?:min-content|max-content|fit-content)\b|100vw|100vh/;
 const lengthPropertyPattern =
-  /(?:^|-)width$|(?:^|-)height$|(?:^|-)size$|(?:^|-)gap$|(?:^|-)margin$|(?:^|-)padding$|(?:^|-)inset$|(?:^|-)offset$|(?:^|-)radius$|(?:^|-)spacing$|(?:^|-)basis$|(?:^|-)indent$|(?:^|-)blur$|(?:^|-)spread$|(?:^|-)outset$|(?:^|-)dashoffset$|line-height|line-padding|tab-size|border-spacing|translate|perspective|distance|stroke-width|outline-width|rule-width|block-step-size|view-timeline-inset|shape-margin|overflow-clip-margin|columns|column-width|hyphenate-limit-zone|baseline-shift|initial-letter-wrap/;
+  /(?:^|-)width$|(?:^|-)height$|(?:^|-)size$|(?:^|-)gap$|(?:^|-)margin$|(?:^|-)padding$|(?:^|-)inset$|(?:^|-)offset$|(?:^|-)radius$|(?:^|-)spacing$|(?:^|-)basis$|(?:^|-)indent$|(?:^|-)blur$|(?:^|-)spread$|(?:^|-)outset$|(?:^|-)dashoffset$|line-height|line-padding|tab-size|border-spacing|translate|perspective|distance|stroke-width|outline-width|rule-width|block-step-size|view-timeline-inset|shape-margin|columns|column-width|hyphenate-limit-zone|baseline-shift|initial-letter-wrap/;
 const cssKeywordValues = new Set(["auto", "normal", "none", "full", "min", "max", "fit", "stretch", "thin", "medium", "thick", "contain", "cover"]);
 
 type ReferenceProfile = "color" | "length" | "semantic";

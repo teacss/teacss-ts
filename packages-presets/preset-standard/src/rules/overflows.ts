@@ -33,14 +33,13 @@ export const overflows: Rule<Theme>[] = [
   [/^overflow-block:(.+)$/, ([, v]) => ({ "overflow-block": h.bracket.cssvar(v) }), { autocomplete: "overflow-block:[]" }],
   [/^overflow-inline:(.+)$/, ([, v]) => ({ "overflow-inline": h.bracket.cssvar(v) }), { autocomplete: "overflow-inline:[]" }],
   [/^overflow-anchor:(.+)$/, ([, v]) => ({ "overflow-anchor": h.bracket.cssvar.global(v) }), { autocomplete: "overflow-anchor:[]" }],
-  [/^overflow-clip-margin:(.+)$/, ([, v]) => ({ "overflow-clip-margin": resolveOverflowClipMargin(v) }), { autocomplete: "overflow-clip-margin:<num>" }],
   [
-    /^overflow-clip-m(x|y|s|e|u|d|t|r|b|l):(.+)$/,
-    ([, direction, v]) => {
+    /^overflow-clip-m(?:-(x|y|s|e|u|d|t|r|b|l))?:(.+)$/,
+    ([, direction = "", v]) => {
       if (!isDirectionKey(direction)) return;
       return Object.fromEntries(directionMap[direction].map((suffix) => [`overflow-clip-margin${suffix}`, resolveOverflowClipMargin(v)]));
     },
-    { autocomplete: "overflow-clip-m(x|y|s|e|u|d|t|r|b|l):<num>" },
+    { autocomplete: ["overflow-clip-m:<num>", "overflow-clip-m-(x|y|s|e|u|d|t|r|b|l):<num>"] },
   ],
   [/^text-overflow:(.+)$/, ([, s]) => ({ "text-overflow": h.bracket.cssvar.global(s) }), { autocomplete: "text-overflow:[]" }],
   [/^line-clamp:none$/, () => ({ "-webkit-line-clamp": "unset", overflow: "visible", display: "block", "-webkit-box-orient": "horizontal" })],

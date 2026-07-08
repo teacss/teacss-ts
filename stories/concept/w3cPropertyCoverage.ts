@@ -4448,9 +4448,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "overflow-clip-margin:"
+          "overflow-clip-m:"
         ],
-        "note": "Supported because `overflow-clip-margin` is a focused scrolling and overflow control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `overflow-clip-margin:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It changes containment, snapping, clamping, or scroll behavior directly, so TeaCSS benefits from a precise token that avoids guessing at the surrounding layout. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `overflow-clip-margin` is a focused scrolling and overflow control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `overflow-clip-m:` so the clip-margin family keeps the same directional shape as margin while still naming the overflow clip area. It changes containment, snapping, clamping, or scroll behavior directly, so TeaCSS benefits from a precise token that avoids guessing at the surrounding layout. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "overflow-inline",
@@ -4568,9 +4568,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "overflow-clip-my:"
+          "overflow-clip-m-y:"
         ],
-        "note": "Supported because `overflow-clip-margin-block` is a focused scrolling and overflow control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `overflow-clip-my:` because that is the established project vocabulary for this area; the coverage row keeps the W3C property visible so the alias remains auditable. It changes containment, snapping, clamping, or scroll behavior directly, so TeaCSS benefits from a precise token that avoids guessing at the surrounding layout. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `overflow-clip-margin-block` is a focused scrolling and overflow control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `overflow-clip-m-y:` because that is the established project vocabulary for this area; the coverage row keeps the W3C property visible so the alias remains auditable. It changes containment, snapping, clamping, or scroll behavior directly, so TeaCSS benefits from a precise token that avoids guessing at the surrounding layout. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "overflow-clip-margin-block-end",
@@ -4578,9 +4578,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "overflow-clip-md:"
+          "overflow-clip-m-d:"
         ],
-        "note": "Supported because `overflow-clip-margin-block-end` is a focused scrolling and overflow control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `overflow-clip-md:` because that is the established project vocabulary for this area; the coverage row keeps the W3C property visible so the alias remains auditable. It changes containment, snapping, clamping, or scroll behavior directly, so TeaCSS benefits from a precise token that avoids guessing at the surrounding layout. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `overflow-clip-margin-block-end` is a focused scrolling and overflow control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `overflow-clip-m-d:` because that is the established project vocabulary for this area; the coverage row keeps the W3C property visible so the alias remains auditable. It changes containment, snapping, clamping, or scroll behavior directly, so TeaCSS benefits from a precise token that avoids guessing at the surrounding layout. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "overflow-clip-margin-block-start",
@@ -4588,9 +4588,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "overflow-clip-mu:"
+          "overflow-clip-m-u:"
         ],
-        "note": "Supported because `overflow-clip-margin-block-start` is a focused scrolling and overflow control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `overflow-clip-mu:` because that is the established project vocabulary for this area; the coverage row keeps the W3C property visible so the alias remains auditable. It changes containment, snapping, clamping, or scroll behavior directly, so TeaCSS benefits from a precise token that avoids guessing at the surrounding layout. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `overflow-clip-margin-block-start` is a focused scrolling and overflow control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `overflow-clip-m-u:` because that is the established project vocabulary for this area; the coverage row keeps the W3C property visible so the alias remains auditable. It changes containment, snapping, clamping, or scroll behavior directly, so TeaCSS benefits from a precise token that avoids guessing at the surrounding layout. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "overflow-clip-margin-bottom",
@@ -4598,9 +4598,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "overflow-clip-mb:"
+          "overflow-clip-m-b:"
         ],
-        "note": "Supported because `overflow-clip-margin-bottom` is a focused scrolling and overflow control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `overflow-clip-mb:` because that is the established project vocabulary for this area; the coverage row keeps the W3C property visible so the alias remains auditable. It changes containment, snapping, clamping, or scroll behavior directly, so TeaCSS benefits from a precise token that avoids guessing at the surrounding layout. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `overflow-clip-margin-bottom` is a focused scrolling and overflow control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `overflow-clip-m-b:` because that is the established project vocabulary for this area; the coverage row keeps the W3C property visible so the alias remains auditable. It changes containment, snapping, clamping, or scroll behavior directly, so TeaCSS benefits from a precise token that avoids guessing at the surrounding layout. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "overflow-clip-margin-inline",
@@ -4608,9 +4608,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "overflow-clip-mx:"
+          "overflow-clip-m-x:"
         ],
-        "note": "Supported because `overflow-clip-margin-inline` is a focused scrolling and overflow control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `overflow-clip-mx:` because that is the established project vocabulary for this area; the coverage row keeps the W3C property visible so the alias remains auditable. It changes containment, snapping, clamping, or scroll behavior directly, so TeaCSS benefits from a precise token that avoids guessing at the surrounding layout. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `overflow-clip-margin-inline` is a focused scrolling and overflow control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `overflow-clip-m-x:` because that is the established project vocabulary for this area; the coverage row keeps the W3C property visible so the alias remains auditable. It changes containment, snapping, clamping, or scroll behavior directly, so TeaCSS benefits from a precise token that avoids guessing at the surrounding layout. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "overflow-clip-margin-inline-end",
@@ -4618,9 +4618,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "overflow-clip-me:"
+          "overflow-clip-m-e:"
         ],
-        "note": "Supported because `overflow-clip-margin-inline-end` is a focused scrolling and overflow control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `overflow-clip-me:` because that is the established project vocabulary for this area; the coverage row keeps the W3C property visible so the alias remains auditable. It changes containment, snapping, clamping, or scroll behavior directly, so TeaCSS benefits from a precise token that avoids guessing at the surrounding layout. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `overflow-clip-margin-inline-end` is a focused scrolling and overflow control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `overflow-clip-m-e:` because that is the established project vocabulary for this area; the coverage row keeps the W3C property visible so the alias remains auditable. It changes containment, snapping, clamping, or scroll behavior directly, so TeaCSS benefits from a precise token that avoids guessing at the surrounding layout. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "overflow-clip-margin-inline-start",
@@ -4628,9 +4628,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "overflow-clip-ms:"
+          "overflow-clip-m-s:"
         ],
-        "note": "Supported because `overflow-clip-margin-inline-start` is a focused scrolling and overflow control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `overflow-clip-ms:` because that is the established project vocabulary for this area; the coverage row keeps the W3C property visible so the alias remains auditable. It changes containment, snapping, clamping, or scroll behavior directly, so TeaCSS benefits from a precise token that avoids guessing at the surrounding layout. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `overflow-clip-margin-inline-start` is a focused scrolling and overflow control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `overflow-clip-m-s:` because that is the established project vocabulary for this area; the coverage row keeps the W3C property visible so the alias remains auditable. It changes containment, snapping, clamping, or scroll behavior directly, so TeaCSS benefits from a precise token that avoids guessing at the surrounding layout. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "overflow-clip-margin-left",
@@ -4638,9 +4638,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "overflow-clip-ml:"
+          "overflow-clip-m-l:"
         ],
-        "note": "Supported because `overflow-clip-margin-left` is a focused scrolling and overflow control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `overflow-clip-ml:` because that is the established project vocabulary for this area; the coverage row keeps the W3C property visible so the alias remains auditable. It changes containment, snapping, clamping, or scroll behavior directly, so TeaCSS benefits from a precise token that avoids guessing at the surrounding layout. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `overflow-clip-margin-left` is a focused scrolling and overflow control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `overflow-clip-m-l:` because that is the established project vocabulary for this area; the coverage row keeps the W3C property visible so the alias remains auditable. It changes containment, snapping, clamping, or scroll behavior directly, so TeaCSS benefits from a precise token that avoids guessing at the surrounding layout. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "overflow-clip-margin-right",
@@ -4648,9 +4648,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "overflow-clip-mr:"
+          "overflow-clip-m-r:"
         ],
-        "note": "Supported because `overflow-clip-margin-right` is a focused scrolling and overflow control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `overflow-clip-mr:` because that is the established project vocabulary for this area; the coverage row keeps the W3C property visible so the alias remains auditable. It changes containment, snapping, clamping, or scroll behavior directly, so TeaCSS benefits from a precise token that avoids guessing at the surrounding layout. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `overflow-clip-margin-right` is a focused scrolling and overflow control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `overflow-clip-m-r:` because that is the established project vocabulary for this area; the coverage row keeps the W3C property visible so the alias remains auditable. It changes containment, snapping, clamping, or scroll behavior directly, so TeaCSS benefits from a precise token that avoids guessing at the surrounding layout. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "overflow-clip-margin-top",
@@ -4658,9 +4658,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "overflow-clip-mt:"
+          "overflow-clip-m-t:"
         ],
-        "note": "Supported because `overflow-clip-margin-top` is a focused scrolling and overflow control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `overflow-clip-mt:` because that is the established project vocabulary for this area; the coverage row keeps the W3C property visible so the alias remains auditable. It changes containment, snapping, clamping, or scroll behavior directly, so TeaCSS benefits from a precise token that avoids guessing at the surrounding layout. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `overflow-clip-margin-top` is a focused scrolling and overflow control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `overflow-clip-m-t:` because that is the established project vocabulary for this area; the coverage row keeps the W3C property visible so the alias remains auditable. It changes containment, snapping, clamping, or scroll behavior directly, so TeaCSS benefits from a precise token that avoids guessing at the surrounding layout. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       }
     ],
     "supported": 15,

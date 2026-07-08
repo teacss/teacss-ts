@@ -195,6 +195,19 @@ const groupedPrefixReferenceProperties = {
     { title: "bottom", dataValue: "i-b", prefix: "i-b:" },
     { title: "left", dataValue: "i-l", prefix: "i-l:" },
   ],
+  "overflow-clip-margin": [
+    { title: "overflow-clip-margin", dataValue: "overflow-clip-m", prefix: "overflow-clip-m:" },
+    { title: "overflow-clip-margin-inline", dataValue: "overflow-clip-m-x", prefix: "overflow-clip-m-x:" },
+    { title: "overflow-clip-margin-block", dataValue: "overflow-clip-m-y", prefix: "overflow-clip-m-y:" },
+    { title: "overflow-clip-margin-inline-start", dataValue: "overflow-clip-m-s", prefix: "overflow-clip-m-s:" },
+    { title: "overflow-clip-margin-inline-end", dataValue: "overflow-clip-m-e", prefix: "overflow-clip-m-e:" },
+    { title: "overflow-clip-margin-block-start", dataValue: "overflow-clip-m-u", prefix: "overflow-clip-m-u:" },
+    { title: "overflow-clip-margin-block-end", dataValue: "overflow-clip-m-d", prefix: "overflow-clip-m-d:" },
+    { title: "overflow-clip-margin-top", dataValue: "overflow-clip-m-t", prefix: "overflow-clip-m-t:" },
+    { title: "overflow-clip-margin-right", dataValue: "overflow-clip-m-r", prefix: "overflow-clip-m-r:" },
+    { title: "overflow-clip-margin-bottom", dataValue: "overflow-clip-m-b", prefix: "overflow-clip-m-b:" },
+    { title: "overflow-clip-margin-left", dataValue: "overflow-clip-m-l", prefix: "overflow-clip-m-l:" },
+  ],
 } as const;
 
 function groupedCssKeywordSections(property: string, rows: readonly GeneratedGuidanceRow[]) {

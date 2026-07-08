@@ -12784,267 +12784,267 @@
     ],
     "overflow-clip-margin": [
       {
-        "class": "overflow-clip-margin:0",
+        "class": "overflow-clip-m:0",
         "css": "overflow-clip-margin:0px;"
       },
       {
-        "class": "overflow-clip-margin:2",
+        "class": "overflow-clip-m:2",
         "css": "overflow-clip-margin:2px;"
       },
       {
-        "class": "overflow-clip-margin:4",
+        "class": "overflow-clip-m:4",
         "css": "overflow-clip-margin:4px;"
       },
       {
-        "class": "overflow-clip-margin:content-box",
+        "class": "overflow-clip-m:content-box",
         "css": "overflow-clip-margin:content-box;"
       },
       {
-        "class": "overflow-clip-margin:[1rem]",
+        "class": "overflow-clip-m:[1rem]",
         "css": "overflow-clip-margin:1rem;"
       },
       {
-        "class": "overflow-clip-margin:[content-box_2px]",
+        "class": "overflow-clip-m:[content-box_2px]",
         "css": "overflow-clip-margin:content-box 2px;"
       },
       {
-        "class": "overflow-clip-mx:0",
+        "class": "overflow-clip-m-x:0",
         "css": "overflow-clip-margin-inline:0px;"
       },
       {
-        "class": "overflow-clip-mx:2",
+        "class": "overflow-clip-m-x:2",
         "css": "overflow-clip-margin-inline:2px;"
       },
       {
-        "class": "overflow-clip-mx:4",
+        "class": "overflow-clip-m-x:4",
         "css": "overflow-clip-margin-inline:4px;"
       },
       {
-        "class": "overflow-clip-mx:content-box",
+        "class": "overflow-clip-m-x:content-box",
         "css": "overflow-clip-margin-inline:content-box;"
       },
       {
-        "class": "overflow-clip-mx:[1rem]",
+        "class": "overflow-clip-m-x:[1rem]",
         "css": "overflow-clip-margin-inline:1rem;"
       },
       {
-        "class": "overflow-clip-mx:[content-box_2px]",
+        "class": "overflow-clip-m-x:[content-box_2px]",
         "css": "overflow-clip-margin-inline:content-box 2px;"
       },
       {
-        "class": "overflow-clip-my:0",
+        "class": "overflow-clip-m-y:0",
         "css": "overflow-clip-margin-block:0px;"
       },
       {
-        "class": "overflow-clip-my:2",
+        "class": "overflow-clip-m-y:2",
         "css": "overflow-clip-margin-block:2px;"
       },
       {
-        "class": "overflow-clip-my:4",
+        "class": "overflow-clip-m-y:4",
         "css": "overflow-clip-margin-block:4px;"
       },
       {
-        "class": "overflow-clip-my:content-box",
+        "class": "overflow-clip-m-y:content-box",
         "css": "overflow-clip-margin-block:content-box;"
       },
       {
-        "class": "overflow-clip-my:[1rem]",
+        "class": "overflow-clip-m-y:[1rem]",
         "css": "overflow-clip-margin-block:1rem;"
       },
       {
-        "class": "overflow-clip-my:[content-box_2px]",
+        "class": "overflow-clip-m-y:[content-box_2px]",
         "css": "overflow-clip-margin-block:content-box 2px;"
       },
       {
-        "class": "overflow-clip-mt:0",
+        "class": "overflow-clip-m-t:0",
         "css": "overflow-clip-margin-top:0px;"
       },
       {
-        "class": "overflow-clip-mt:2",
+        "class": "overflow-clip-m-t:2",
         "css": "overflow-clip-margin-top:2px;"
       },
       {
-        "class": "overflow-clip-mt:4",
+        "class": "overflow-clip-m-t:4",
         "css": "overflow-clip-margin-top:4px;"
       },
       {
-        "class": "overflow-clip-mt:content-box",
+        "class": "overflow-clip-m-t:content-box",
         "css": "overflow-clip-margin-top:content-box;"
       },
       {
-        "class": "overflow-clip-mt:[1rem]",
+        "class": "overflow-clip-m-t:[1rem]",
         "css": "overflow-clip-margin-top:1rem;"
       },
       {
-        "class": "overflow-clip-mt:[content-box_2px]",
+        "class": "overflow-clip-m-t:[content-box_2px]",
         "css": "overflow-clip-margin-top:content-box 2px;"
       },
       {
-        "class": "overflow-clip-mr:0",
+        "class": "overflow-clip-m-r:0",
         "css": "overflow-clip-margin-right:0px;"
       },
       {
-        "class": "overflow-clip-mr:2",
+        "class": "overflow-clip-m-r:2",
         "css": "overflow-clip-margin-right:2px;"
       },
       {
-        "class": "overflow-clip-mr:4",
+        "class": "overflow-clip-m-r:4",
         "css": "overflow-clip-margin-right:4px;"
       },
       {
-        "class": "overflow-clip-mr:content-box",
+        "class": "overflow-clip-m-r:content-box",
         "css": "overflow-clip-margin-right:content-box;"
       },
       {
-        "class": "overflow-clip-mr:[1rem]",
+        "class": "overflow-clip-m-r:[1rem]",
         "css": "overflow-clip-margin-right:1rem;"
       },
       {
-        "class": "overflow-clip-mr:[content-box_2px]",
+        "class": "overflow-clip-m-r:[content-box_2px]",
         "css": "overflow-clip-margin-right:content-box 2px;"
       },
       {
-        "class": "overflow-clip-mb:0",
+        "class": "overflow-clip-m-b:0",
         "css": "overflow-clip-margin-bottom:0px;"
       },
       {
-        "class": "overflow-clip-mb:2",
+        "class": "overflow-clip-m-b:2",
         "css": "overflow-clip-margin-bottom:2px;"
       },
       {
-        "class": "overflow-clip-mb:4",
+        "class": "overflow-clip-m-b:4",
         "css": "overflow-clip-margin-bottom:4px;"
       },
       {
-        "class": "overflow-clip-mb:content-box",
+        "class": "overflow-clip-m-b:content-box",
         "css": "overflow-clip-margin-bottom:content-box;"
       },
       {
-        "class": "overflow-clip-mb:[1rem]",
+        "class": "overflow-clip-m-b:[1rem]",
         "css": "overflow-clip-margin-bottom:1rem;"
       },
       {
-        "class": "overflow-clip-mb:[content-box_2px]",
+        "class": "overflow-clip-m-b:[content-box_2px]",
         "css": "overflow-clip-margin-bottom:content-box 2px;"
       },
       {
-        "class": "overflow-clip-ml:0",
+        "class": "overflow-clip-m-l:0",
         "css": "overflow-clip-margin-left:0px;"
       },
       {
-        "class": "overflow-clip-ml:2",
+        "class": "overflow-clip-m-l:2",
         "css": "overflow-clip-margin-left:2px;"
       },
       {
-        "class": "overflow-clip-ml:4",
+        "class": "overflow-clip-m-l:4",
         "css": "overflow-clip-margin-left:4px;"
       },
       {
-        "class": "overflow-clip-ml:content-box",
+        "class": "overflow-clip-m-l:content-box",
         "css": "overflow-clip-margin-left:content-box;"
       },
       {
-        "class": "overflow-clip-ml:[1rem]",
+        "class": "overflow-clip-m-l:[1rem]",
         "css": "overflow-clip-margin-left:1rem;"
       },
       {
-        "class": "overflow-clip-ml:[content-box_2px]",
+        "class": "overflow-clip-m-l:[content-box_2px]",
         "css": "overflow-clip-margin-left:content-box 2px;"
       },
       {
-        "class": "overflow-clip-ms:0",
+        "class": "overflow-clip-m-s:0",
         "css": "overflow-clip-margin-inline-start:0px;"
       },
       {
-        "class": "overflow-clip-ms:2",
+        "class": "overflow-clip-m-s:2",
         "css": "overflow-clip-margin-inline-start:2px;"
       },
       {
-        "class": "overflow-clip-ms:4",
+        "class": "overflow-clip-m-s:4",
         "css": "overflow-clip-margin-inline-start:4px;"
       },
       {
-        "class": "overflow-clip-ms:content-box",
+        "class": "overflow-clip-m-s:content-box",
         "css": "overflow-clip-margin-inline-start:content-box;"
       },
       {
-        "class": "overflow-clip-ms:[1rem]",
+        "class": "overflow-clip-m-s:[1rem]",
         "css": "overflow-clip-margin-inline-start:1rem;"
       },
       {
-        "class": "overflow-clip-ms:[content-box_2px]",
+        "class": "overflow-clip-m-s:[content-box_2px]",
         "css": "overflow-clip-margin-inline-start:content-box 2px;"
       },
       {
-        "class": "overflow-clip-me:0",
+        "class": "overflow-clip-m-e:0",
         "css": "overflow-clip-margin-inline-end:0px;"
       },
       {
-        "class": "overflow-clip-me:2",
+        "class": "overflow-clip-m-e:2",
         "css": "overflow-clip-margin-inline-end:2px;"
       },
       {
-        "class": "overflow-clip-me:4",
+        "class": "overflow-clip-m-e:4",
         "css": "overflow-clip-margin-inline-end:4px;"
       },
       {
-        "class": "overflow-clip-me:content-box",
+        "class": "overflow-clip-m-e:content-box",
         "css": "overflow-clip-margin-inline-end:content-box;"
       },
       {
-        "class": "overflow-clip-me:[1rem]",
+        "class": "overflow-clip-m-e:[1rem]",
         "css": "overflow-clip-margin-inline-end:1rem;"
       },
       {
-        "class": "overflow-clip-me:[content-box_2px]",
+        "class": "overflow-clip-m-e:[content-box_2px]",
         "css": "overflow-clip-margin-inline-end:content-box 2px;"
       },
       {
-        "class": "overflow-clip-mu:0",
+        "class": "overflow-clip-m-u:0",
         "css": "overflow-clip-margin-block-start:0px;"
       },
       {
-        "class": "overflow-clip-mu:2",
+        "class": "overflow-clip-m-u:2",
         "css": "overflow-clip-margin-block-start:2px;"
       },
       {
-        "class": "overflow-clip-mu:4",
+        "class": "overflow-clip-m-u:4",
         "css": "overflow-clip-margin-block-start:4px;"
       },
       {
-        "class": "overflow-clip-mu:content-box",
+        "class": "overflow-clip-m-u:content-box",
         "css": "overflow-clip-margin-block-start:content-box;"
       },
       {
-        "class": "overflow-clip-mu:[1rem]",
+        "class": "overflow-clip-m-u:[1rem]",
         "css": "overflow-clip-margin-block-start:1rem;"
       },
       {
-        "class": "overflow-clip-mu:[content-box_2px]",
+        "class": "overflow-clip-m-u:[content-box_2px]",
         "css": "overflow-clip-margin-block-start:content-box 2px;"
       },
       {
-        "class": "overflow-clip-md:0",
+        "class": "overflow-clip-m-d:0",
         "css": "overflow-clip-margin-block-end:0px;"
       },
       {
-        "class": "overflow-clip-md:2",
+        "class": "overflow-clip-m-d:2",
         "css": "overflow-clip-margin-block-end:2px;"
       },
       {
-        "class": "overflow-clip-md:4",
+        "class": "overflow-clip-m-d:4",
         "css": "overflow-clip-margin-block-end:4px;"
       },
       {
-        "class": "overflow-clip-md:content-box",
+        "class": "overflow-clip-m-d:content-box",
         "css": "overflow-clip-margin-block-end:content-box;"
       },
       {
-        "class": "overflow-clip-md:[1rem]",
+        "class": "overflow-clip-m-d:[1rem]",
         "css": "overflow-clip-margin-block-end:1rem;"
       },
       {
-        "class": "overflow-clip-md:[content-box_2px]",
+        "class": "overflow-clip-m-d:[content-box_2px]",
         "css": "overflow-clip-margin-block-end:content-box 2px;"
       }
     ],

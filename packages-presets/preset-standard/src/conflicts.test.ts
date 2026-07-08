@@ -86,7 +86,7 @@ function overlapProbe(prefix: string): string {
     "overflow-y": "overflow-y:hidden",
     "overflow-block": "overflow-block:hidden",
     "overflow-inline": "overflow-inline:hidden",
-    "overflow-clip-margin": "overflow-clip-margin:1",
+    "overflow-clip-m": "overflow-clip-m:1",
     "block-ellipsis": "block-ellipsis:auto",
     continue: "continue:auto",
     "max-lines": "max-lines:2",
@@ -313,7 +313,7 @@ function overlapProbe(prefix: string): string {
   if (/^border(?:-(?:x|y|s|e|u|d|t|r|b|l))?-width$/.test(prefix)) return `${prefix}:1`;
   if (/^border(?:-(?:x|y|s|e|u|d|t|r|b|l))?-style$/.test(prefix)) return `${prefix}:solid`;
   if (/^border(?:-(?:x|y|s|e|u|d|t|r|b|l))?-color$/.test(prefix)) return `${prefix}:red-800`;
-  if (/^overflow-clip-m(?:x|y|s|e|u|d|t|r|b|l)$/.test(prefix)) return `${prefix}:1`;
+  if (/^overflow-clip-m-(?:x|y|s|e|u|d|t|r|b|l)$/.test(prefix)) return `${prefix}:1`;
   if (/^(?:filter-)?blur$|^backdrop-blur$/.test(prefix)) return `${prefix}:1`;
   if (/^(?:filter-)?(?:brightness|contrast|saturate)$|^backdrop-(?:brightness|contrast|saturate)$/.test(prefix)) return `${prefix}:50`;
   if (/^(?:filter-)?hue-rotate$|^backdrop-hue-rotate$/.test(prefix)) return `${prefix}:90`;

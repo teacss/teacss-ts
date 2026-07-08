@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import tables from "../_vocab/tables.generated.json";
+import { DemoSection } from "./DemoCanvas";
 import { demoSampleGridClassName, LabeledSample } from "./DemoPrimitives";
 import { type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "./generatedGuidance";
 import { StandardGeneratedDemo, type StandardGeneratedExampleGroup, type StandardGeneratedExampleGroupInput } from "./StandardGeneratedSections";
@@ -180,6 +181,7 @@ function GuidedContextDemo({
   children,
   support,
   exampleGroups,
+  exampleTitleForSection,
   groupReferenceRowsByCssProperty,
   referenceGroupDataAttribute,
 }: {
@@ -191,6 +193,7 @@ function GuidedContextDemo({
   children: ReactNode;
   support?: ReactNode;
   exampleGroups?: readonly StandardGeneratedExampleGroup[];
+  exampleTitleForSection?: (label: string, index: number) => ReactNode;
   groupReferenceRowsByCssProperty?: boolean;
   referenceGroupDataAttribute?: `data-${string}`;
 }) {
@@ -201,6 +204,7 @@ function GuidedContextDemo({
       anchorPrefix={`context-${title}`}
       exampleGroups={exampleGroups}
       guidance={guidance}
+      exampleTitleForSection={exampleTitleForSection}
       groupReferenceRowsByCssProperty={groupReferenceRowsByCssProperty}
       intro={intro}
       label={label ?? `${title}:`}
@@ -1114,37 +1118,107 @@ export function OverflowAnchorDemo() {
   );
 }
 
+function overflowClipMarginGuideStyles(className: string): CSSProperties[] {
+  const direction = /^overflow-clip-m(?:-(x|y|s|e|u|d|t|r|b|l))?:/.exec(className)?.[1] ?? "";
+  const base: CSSProperties = { position: "absolute", background: "#f59e0b", borderRadius: 2, opacity: 0.85, pointerEvents: "none" };
+  const inlineStart = { ...base, insetBlock: 6, insetInlineStart: 5, width: 4 };
+  const inlineEnd = { ...base, insetBlock: 6, insetInlineEnd: 5, width: 4 };
+  const blockStart = { ...base, insetBlockStart: 5, insetInline: 6, height: 4 };
+  const blockEnd = { ...base, insetBlockEnd: 5, insetInline: 6, height: 4 };
+  if (direction === "x") return [inlineStart, inlineEnd];
+  if (direction === "y") return [blockStart, blockEnd];
+  if (direction === "s" || direction === "l") return [inlineStart];
+  if (direction === "e" || direction === "r") return [inlineEnd];
+  if (direction === "u" || direction === "t") return [blockStart];
+  if (direction === "d" || direction === "b") return [blockEnd];
+  return [];
+}
+
+function OverflowClipMarginSample({ className, children = "clipped glow" }: { className: string; children?: ReactNode }) {
+  const guides = overflowClipMarginGuideStyles(className);
+  return (
+    <LabeledSample label={className}>
+      <div
+        className={`overflow:clip ${className}`}
+        data-overflow-clip-margin-sample={className}
+        style={{
+          ...frame,
+          width: 150,
+          height: 54,
+          padding: 10,
+          display: "grid",
+          placeItems: "center",
+          position: "relative",
+        }}
+      >
+        {guides.map((style, index) => (
+          <span aria-hidden key={`${className}-${index}`} data-overflow-clip-margin-guide={className} style={style} />
+        ))}
+        <div
+          style={{
+            width: 116,
+            height: 24,
+            display: "grid",
+            placeItems: "center",
+            background: "#14b8a6",
+            boxShadow: "0 0 0 12px color-mix(in oklab, #14b8a6 35%, transparent)",
+            color: "#fff",
+            fontSize: 11,
+            fontWeight: 700,
+          }}
+        >
+          {children}
+        </div>
+      </div>
+    </LabeledSample>
+  );
+}
+
 export function OverflowClipMarginDemo() {
   const rows = rowsFor("overflow-clip-margin", overflowClipMarginGuidance);
   return (
-    <GuidedContextDemo title="overflow-clip-margin" intro="Extends the paintable area past the overflow clip edge." note="Only visible with overflow:clip; it gives clipped visual effects a little room before being cut off." rows={rows}>
-      <div className={demoSampleGridClassName}>
-        <LabeledSample label="overflow-clip-margin:0">
-          <div className="overflow:clip overflow-clip-margin:0" style={{ ...frame, width: 132, height: 42, whiteSpace: "nowrap" }}>
-            clipped paint margin
-          </div>
-        </LabeledSample>
-        <LabeledSample label="overflow-clip-margin:2">
-          <div className="overflow:clip overflow-clip-margin:2" style={{ ...frame, width: 132, height: 42, whiteSpace: "nowrap" }}>
-            clipped paint margin
-          </div>
-        </LabeledSample>
-        <LabeledSample label="overflow-clip-margin:4">
-          <div className="overflow:clip overflow-clip-margin:4" style={{ ...frame, width: 132, height: 42, whiteSpace: "nowrap" }}>
-            clipped paint margin
-          </div>
-        </LabeledSample>
-        <LabeledSample label="overflow-clip-margin:[1rem]">
-          <div className="overflow:clip overflow-clip-margin:[1rem]" style={{ ...frame, width: 132, height: 42, whiteSpace: "nowrap" }}>
-            clipped paint margin
-          </div>
-        </LabeledSample>
-        <LabeledSample label="overflow-clip-margin:[content-box_2px]">
-          <div className="overflow:clip overflow-clip-margin:[content-box_2px]" style={{ ...frame, width: 132, height: 42, whiteSpace: "nowrap" }}>
-            clipped paint margin
-          </div>
-        </LabeledSample>
-      </div>
+    <GuidedContextDemo
+      title="overflow-clip-margin"
+      intro="Extends the paintable area past the overflow clip edge."
+      note="Shorthand values are visible in current browsers; directional longhands are documented for the CSS Overflow 4 surface and remain grouped by the same direction model as spacing."
+      rows={rows}
+      exampleTitleForSection={(label) => label}
+    >
+      <DemoSection label="Shorthand values" note="Use overflow-clip-m when the same overflow clip margin applies to every side. It pairs with overflow:clip.">
+        <div className={demoSampleGridClassName}>
+          <OverflowClipMarginSample className="overflow-clip-m:0" />
+          <OverflowClipMarginSample className="overflow-clip-m:4" />
+          <OverflowClipMarginSample className="overflow-clip-m:[1rem]" />
+        </div>
+      </DemoSection>
+      <DemoSection label="Logical axes" note="Logical axis prefixes match spacing: overflow-clip-m-x writes the inline axis, and overflow-clip-m-y writes the block axis.">
+        <div className={demoSampleGridClassName}>
+          <OverflowClipMarginSample className="overflow-clip-m-x:4">inline axis</OverflowClipMarginSample>
+          <OverflowClipMarginSample className="overflow-clip-m-y:4">block axis</OverflowClipMarginSample>
+        </div>
+      </DemoSection>
+      <DemoSection label="Logical edges" note="Logical edge prefixes match spacing: s/e are inline-start/end, and u/d are block-start/end.">
+        <div className={demoSampleGridClassName}>
+          <OverflowClipMarginSample className="overflow-clip-m-s:4">inline start</OverflowClipMarginSample>
+          <OverflowClipMarginSample className="overflow-clip-m-e:4">inline end</OverflowClipMarginSample>
+          <OverflowClipMarginSample className="overflow-clip-m-u:4">block start</OverflowClipMarginSample>
+          <OverflowClipMarginSample className="overflow-clip-m-d:4">block end</OverflowClipMarginSample>
+        </div>
+      </DemoSection>
+      <DemoSection label="Physical edges" note="Physical side prefixes stay explicit for top, right, bottom, and left.">
+        <div className={demoSampleGridClassName}>
+          <OverflowClipMarginSample className="overflow-clip-m-t:4">top</OverflowClipMarginSample>
+          <OverflowClipMarginSample className="overflow-clip-m-r:4">right</OverflowClipMarginSample>
+          <OverflowClipMarginSample className="overflow-clip-m-b:4">bottom</OverflowClipMarginSample>
+          <OverflowClipMarginSample className="overflow-clip-m-l:4">left</OverflowClipMarginSample>
+        </div>
+      </DemoSection>
+      <DemoSection label="Complete values" note="Bracket values keep complete CSS clip-margin grammar available when a visual box and length belong together.">
+        <div className={demoSampleGridClassName}>
+          <OverflowClipMarginSample className="overflow-clip-m:[content-box_2px]">content box</OverflowClipMarginSample>
+          <OverflowClipMarginSample className="overflow-clip-m:content-box">box keyword</OverflowClipMarginSample>
+        </div>
+      </DemoSection>
     </GuidedContextDemo>
   );
 }
