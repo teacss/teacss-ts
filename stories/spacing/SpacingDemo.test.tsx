@@ -51,13 +51,15 @@ describe("MarginDemo", () => {
 });
 
 describe("InsetDemo", () => {
-  it("keeps inset under spacing with i-prefixed logical axis subgroups", () => {
+  it("keeps inset under spacing with physical pairs and logical axis subgroups", () => {
     const html = renderToStaticMarkup(<InsetDemo />);
 
     expect(html.includes("All sides")).toEqual(true);
     expect(html.includes("Physical edges")).toEqual(true);
     expect(html.includes("Supported value forms")).toEqual(true);
-    expect(html.includes("i-x:* writes logical inline offsets")).toEqual(true);
+    expect(html.includes("i-x:* writes physical left and right offsets")).toEqual(true);
+    expect(html.includes("i-a:4x")).toEqual(true);
+    expect(html.includes("i-c:4x")).toEqual(true);
     expect(html.includes('data-reference-subgroup="i-s"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="i-d"')).toEqual(true);
     expect(html.includes(">inset-inline-start</p>")).toEqual(true);

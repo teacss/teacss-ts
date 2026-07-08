@@ -31,19 +31,11 @@ function spacingAtoms(family: string): string[] {
 }
 
 function spacingBox(prefix: string, family: string): Overlaps {
-  return {
-    [`${prefix}`]: spacingAtoms(family),
-    [`${prefix}-x`]: [`${family}-inline-start`, `${family}-inline-end`],
-    [`${prefix}-y`]: [`${family}-block-start`, `${family}-block-end`],
-    [`${prefix}-s`]: [`${family}-inline-start`],
-    [`${prefix}-e`]: [`${family}-inline-end`],
-    [`${prefix}-u`]: [`${family}-block-start`],
-    [`${prefix}-d`]: [`${family}-block-end`],
-    [`${prefix}-t`]: sideAtoms(family, directionConflictMap.t),
-    [`${prefix}-r`]: sideAtoms(family, directionConflictMap.r),
-    [`${prefix}-b`]: sideAtoms(family, directionConflictMap.b),
-    [`${prefix}-l`]: sideAtoms(family, directionConflictMap.l),
-  };
+  const out: Overlaps = { [`${prefix}`]: spacingAtoms(family) };
+  for (const key of directionKeys) {
+    if (key) out[`${prefix}-${key}`] = sideAtoms(family, directionConflictMap[key]);
+  }
+  return out;
 }
 
 function directional(prefixFor: (direction: string) => string, family: string): Overlaps {
@@ -124,8 +116,8 @@ function size(prefix: "" | "min-" | "max-", atomPrefix: "" | "min-" | "max-"): O
   return {
     [`${prefix}w`]: [`${atomPrefix}width`],
     [`${prefix}h`]: [`${atomPrefix}height`],
-    [`${prefix}x-size`]: [`${atomPrefix}width`],
-    [`${prefix}y-size`]: [`${atomPrefix}height`],
+    [`${prefix}a-size`]: [`${atomPrefix}inline-size`],
+    [`${prefix}c-size`]: [`${atomPrefix}block-size`],
   };
 }
 
@@ -144,8 +136,10 @@ const verticalAlignAtoms = ["baseline-source", "alignment-baseline", "baseline-s
 
 const insetOverlaps: Overlaps = {
   i: ["inset-inline-start", "inset-inline-end", "inset-block-start", "inset-block-end", "top", "right", "bottom", "left"],
-  "i-x": ["inset-inline-start", "inset-inline-end"],
-  "i-y": ["inset-block-start", "inset-block-end"],
+  "i-x": ["left", "right"],
+  "i-y": ["top", "bottom"],
+  "i-a": ["inset-inline-start", "inset-inline-end"],
+  "i-c": ["inset-block-start", "inset-block-end"],
   "i-s": ["inset-inline-start"],
   "i-e": ["inset-inline-end"],
   "i-u": ["inset-block-start"],
@@ -191,18 +185,18 @@ const ruleStyleAtoms = ["column-rule-style", "row-rule-style"];
 const ruleVisibilityItemsAtoms = ["column-rule-visibility-items", "row-rule-visibility-items"];
 const ruleWidthAtoms = ["column-rule-width", "row-rule-width"];
 const ruleAxisLonghandOverlaps: Overlaps = {
-  "rule-x-break": ["column-rule-break"],
-  "rule-y-break": ["row-rule-break"],
-  "rule-x-color": ["column-rule-color"],
-  "rule-y-color": ["row-rule-color"],
-  "rule-x-inset": ["column-rule-inset"],
-  "rule-y-inset": ["row-rule-inset"],
-  "rule-x-style": ["column-rule-style"],
-  "rule-y-style": ["row-rule-style"],
-  "rule-x-vis": ["column-rule-visibility-items"],
-  "rule-y-vis": ["row-rule-visibility-items"],
-  "rule-x-width": ["column-rule-width"],
-  "rule-y-width": ["row-rule-width"],
+  "rule-column-break": ["column-rule-break"],
+  "rule-row-break": ["row-rule-break"],
+  "rule-column-color": ["column-rule-color"],
+  "rule-row-color": ["row-rule-color"],
+  "rule-column-inset": ["column-rule-inset"],
+  "rule-row-inset": ["row-rule-inset"],
+  "rule-column-style": ["column-rule-style"],
+  "rule-row-style": ["row-rule-style"],
+  "rule-column-vis": ["column-rule-visibility-items"],
+  "rule-row-vis": ["row-rule-visibility-items"],
+  "rule-column-width": ["column-rule-width"],
+  "rule-row-width": ["row-rule-width"],
 };
 
 const overlaps: Overlaps = {
@@ -228,11 +222,11 @@ const overlaps: Overlaps = {
   ...insetOverlaps,
 
   gap: ["column-gap", "row-gap"],
-  "gap-x": ["column-gap"],
-  "gap-y": ["row-gap"],
+  "gap-column": ["column-gap"],
+  "gap-row": ["row-gap"],
   rule: ruleAtoms,
-  "rule-x": columnRuleAtoms,
-  "rule-y": rowRuleAtoms,
+  "rule-column": columnRuleAtoms,
+  "rule-row": rowRuleAtoms,
   "rule-break": ruleBreakAtoms,
   "rule-color": ruleColorAtoms,
   "rule-inset": ruleInsetAtoms,
@@ -281,15 +275,17 @@ const overlaps: Overlaps = {
   "wrap-flow": ["wrap-flow"],
   "wrap-through": ["wrap-through"],
 
-  "bg-position": ["background-position-x", "background-position-y"],
+  "bg-position": ["background-position-x", "background-position-y", "background-position-inline", "background-position-block"],
   "bg-position-x": ["background-position-x"],
   "bg-position-y": ["background-position-y"],
+  "bg-position-a": ["background-position-inline"],
+  "bg-position-c": ["background-position-block"],
 
   overflow: overflowAtoms,
   "overflow-x": ["overflow-x"],
   "overflow-y": ["overflow-y"],
-  "overflow-block": ["overflow-block"],
-  "overflow-inline": ["overflow-inline"],
+  "overflow-a": ["overflow-inline"],
+  "overflow-c": ["overflow-block"],
   ...directional((d) => (d ? `overflow-m-${d}` : "overflow-m"), "overflow-clip-margin"),
   "block-ellipsis": ["block-ellipsis"],
   continue: ["continue"],
@@ -297,8 +293,8 @@ const overlaps: Overlaps = {
   "overscroll-behavior": ["overscroll-behavior-x", "overscroll-behavior-y", "overscroll-behavior-block", "overscroll-behavior-inline"],
   "overscroll-behavior-x": ["overscroll-behavior-x"],
   "overscroll-behavior-y": ["overscroll-behavior-y"],
-  "overscroll-behavior-block": ["overscroll-behavior-block"],
-  "overscroll-behavior-inline": ["overscroll-behavior-inline"],
+  "overscroll-behavior-a": ["overscroll-behavior-inline"],
+  "overscroll-behavior-c": ["overscroll-behavior-block"],
   "scroll-marker-group": ["scroll-marker-group"],
   "scroll-target-group": ["scroll-target-group"],
   "scroll-start-target": ["scroll-start-target"],
@@ -541,8 +537,8 @@ const overlaps: Overlaps = {
 
   "contain-intrinsic-w": ["contain-intrinsic-width"],
   "contain-intrinsic-h": ["contain-intrinsic-height"],
-  "contain-intrinsic-x-size": ["contain-intrinsic-width"],
-  "contain-intrinsic-y-size": ["contain-intrinsic-height"],
+  "contain-intrinsic-a-size": ["contain-intrinsic-inline-size"],
+  "contain-intrinsic-c-size": ["contain-intrinsic-block-size"],
 };
 
 const keywords: Record<string, ConflictAtoms> = {};

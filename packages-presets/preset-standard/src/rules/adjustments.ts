@@ -14,7 +14,7 @@ export const adjustments: Rule<Theme>[] = [
   ...makeStaticRules("cursor", constants.cursorValues),
   ...makeStaticRules("field-sizing", constants.fieldSizingValues),
   ...makeStaticRules("pointer-events", constants.pointerEventsValues),
-  ...makeStaticRules("resize", constants.resizeValues, { valueMap: { x: "horizontal", y: "vertical" } }),
+  ...makeStaticRules("resize", constants.resizeValues),
   ...makeStaticRules("touch-action", constants.touchActionValues),
   ...makeStaticRules("user-select", constants.userSelectValues),
   ...makeStaticRules("user-drag", constants.userDragValues),

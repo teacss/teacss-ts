@@ -1,7 +1,9 @@
 export const directionMap = {
   "": [""],
-  x: ["-inline"],
-  y: ["-block"],
+  x: ["-left", "-right"],
+  y: ["-top", "-bottom"],
+  a: ["-inline"],
+  c: ["-block"],
   s: ["-inline-start"],
   e: ["-inline-end"],
   u: ["-block-start"],
@@ -15,7 +17,7 @@ export type DirectionKey = keyof typeof directionMap;
 
 export type DirectionConflictSide = "top" | "right" | "bottom" | "left" | "inline-start" | "inline-end" | "block-start" | "block-end";
 
-export const directionKeys = ["", "x", "y", "s", "e", "u", "d", "t", "r", "b", "l"] as const satisfies readonly DirectionKey[];
+export const directionKeys = ["", "x", "y", "a", "c", "s", "e", "u", "d", "t", "r", "b", "l"] as const satisfies readonly DirectionKey[];
 
 export function isDirectionKey(value: string): value is DirectionKey {
   return value in directionMap;
@@ -23,8 +25,10 @@ export function isDirectionKey(value: string): value is DirectionKey {
 
 export const directionConflictMap: Record<DirectionKey, readonly DirectionConflictSide[]> = {
   "": ["top", "right", "bottom", "left", "inline-start", "inline-end", "block-start", "block-end"],
-  x: ["inline-start", "inline-end"],
-  y: ["block-start", "block-end"],
+  x: ["left", "right"],
+  y: ["top", "bottom"],
+  a: ["inline-start", "inline-end"],
+  c: ["block-start", "block-end"],
   s: ["inline-start"],
   e: ["inline-end"],
   u: ["block-start"],
@@ -37,8 +41,10 @@ export const directionConflictMap: Record<DirectionKey, readonly DirectionConfli
 
 export const insetEdgeMap: Record<DirectionKey, string[]> = {
   "": ["inset"],
-  x: ["inset-inline"],
-  y: ["inset-block"],
+  x: ["left", "right"],
+  y: ["top", "bottom"],
+  a: ["inset-inline"],
+  c: ["inset-block"],
   s: ["inset-inline-start"],
   e: ["inset-inline-end"],
   u: ["inset-block-start"],

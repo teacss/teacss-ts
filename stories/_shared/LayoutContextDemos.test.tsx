@@ -134,8 +134,8 @@ describe("OverflowDemo", () => {
     const html = renderToStaticMarkup(<OverflowDemo />);
 
     expect(html.includes(">Both-axis overflow</h4>")).toEqual(true);
-    expect(html.includes(">Inline overflow with overflow-x</h4>")).toEqual(true);
-    expect(html.includes(">Block overflow with overflow-y</h4>")).toEqual(true);
+    expect(html.includes(">Horizontal overflow with overflow-x</h4>")).toEqual(true);
+    expect(html.includes(">Vertical overflow with overflow-y</h4>")).toEqual(true);
     expect(html.includes("overflow:visible")).toEqual(true);
     expect(html.includes("overflow:hidden")).toEqual(true);
     expect(html.includes("overflow:clip")).toEqual(true);

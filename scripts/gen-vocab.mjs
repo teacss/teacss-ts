@@ -1,7 +1,8 @@
 // Generate the vocabulary reference tables from the preset — the single source
 // of truth. Reads the authored per-category mapping (stories/_vocab/categories.ts),
 // expands every value to a token, runs each through presetStandard, and writes
-// the emitted CSS to stories/_vocab/tables.generated.json.
+// the emitted CSS to stories/_vocab/tables.generated.json plus the representative
+// docs/knowledge/vocabulary.md snapshot.
 //
 // Run under bun (`bun run gen:vocab`): bun loads the .ts mapping and resolves the
 // @teacss/* workspace packages natively.
@@ -13,6 +14,7 @@ import { categories } from "../stories/_vocab/categories.ts";
 import { declsOf } from "../stories/_vocab/declsOf.ts";
 
 const OUT = "stories/_vocab/tables.generated.json";
+const DOC_OUT = "docs/knowledge/vocabulary.md";
 const check = process.argv.includes("--check");
 
 // Reduce the generated CSS to the utility's own declarations: take the last
@@ -49,6 +51,7 @@ for (const [category, groups] of Object.entries(categories)) {
 }
 
 const serialized = `${JSON.stringify(out, null, 2)}\n`;
+const docSerialized = renderVocabularyMarkdown(out, categories);
 
 if (check) {
   const current = readFileSync(OUT, "utf8");
@@ -56,11 +59,86 @@ if (check) {
     console.error(`✖ ${OUT} is stale. Run: bun run gen:vocab`);
     process.exit(1);
   }
+  const currentDoc = readFileSync(DOC_OUT, "utf8");
+  if (currentDoc !== docSerialized) {
+    console.error(`✖ ${DOC_OUT} is stale. Run: bun run gen:vocab`);
+    process.exit(1);
+  }
 } else {
   writeFileSync(OUT, serialized);
+  writeFileSync(DOC_OUT, docSerialized);
 }
 
 const pageCount = Object.values(out).reduce((n, pages) => n + Object.keys(pages).length, 0);
 const total = Object.values(out).reduce((n, pages) => n + Object.values(pages).reduce((m, r) => m + r.length, 0), 0);
-console.log(`gen:vocab${check ? " --check" : ""} — ${Object.keys(out).length} categories, ${pageCount} property pages, ${total} rows -> ${OUT}`);
+console.log(`gen:vocab${check ? " --check" : ""} — ${Object.keys(out).length} categories, ${pageCount} property pages, ${total} rows -> ${OUT}, ${DOC_OUT}`);
 if (dropped.length) console.log(`  dropped ${dropped.length} empty-CSS tokens: ${dropped.slice(0, 20).join(", ")}${dropped.length > 20 ? " …" : ""}`);
+
+function renderVocabularyMarkdown(data, categoryDefinitions) {
+  const categoryNames = Object.keys(categoryDefinitions);
+  const lines = [
+    "# TeaCSS preset-standard 词汇表",
+    "",
+    "`presetStandard` 的词汇参考按 `stories/_vocab/categories.ts` 的 canonical group 顺序排列。每个二级标题是 canonical group id,每个三级标题是一页 canonical rule / property 页面;多个前缀可以合并到同一页面。",
+    "",
+    "- 语法以 v00 为准:冒号 `property:value`、统一 `@cond` 条件轴、值后 `!` important。",
+    "- 本文件列每页的代表性生成示例;完整逐值表以 Storybook `standard/<group>` 页面和 `stories/_vocab/tables.generated.json` 为准。",
+    "- 所有 utility 仍支持条件和 important 管线;若 spec 批准 token 迁移或重命名,以对应 spec 的 public contract 为准。",
+    "- 颜色值共用调色板 / 原始 CSS color / `$var` / `$var|fallback` / `/NN` 透明度语法,由各颜色属性自己的前缀承载。",
+    "- `bases/reset` 承载 cascade-wide `all:*`;不再有独立 `all` group/page。",
+    "",
+    "Group order:",
+    "",
+    ...categoryNames.map((category) => `- [${category}](#${anchor(category)})`),
+    "",
+    "---",
+    "",
+  ];
+
+  for (const category of categoryNames) {
+    lines.push(`## ${category}`, "");
+    const pageNames = uniquePageNames(categoryDefinitions[category]);
+    for (const pageName of pageNames) {
+      const rows = data[category]?.[pageName] ?? [];
+      lines.push(`### ${pageName}`, "");
+      if (!rows.length) {
+        lines.push("_No generated CSS rows._", "");
+        continue;
+      }
+
+      lines.push("| 名称 | 结果 |", "|---|---|");
+      const previewRows = rows.slice(0, 9);
+      for (const row of previewRows) {
+        lines.push(`| \`${escapeTableCell(row.class)}\` | \`${escapeTableCell(row.css)}\` |`);
+      }
+      if (rows.length > previewRows.length) {
+        lines.push(`| … | Storybook 展示剩余 ${rows.length - previewRows.length} 条生成示例 |`);
+      }
+      lines.push("");
+    }
+  }
+
+  return `${lines.join("\n").trimEnd()}\n`;
+}
+
+function uniquePageNames(groups) {
+  const names = [];
+  const seen = new Set();
+  for (const group of groups) {
+    if (seen.has(group.property)) continue;
+    seen.add(group.property);
+    names.push(group.property);
+  }
+  return names;
+}
+
+function escapeTableCell(value) {
+  return String(value).replaceAll("|", "\\|");
+}
+
+function anchor(value) {
+  return value
+    .toLowerCase()
+    .replace(/[^a-z0-9 -]/g, "")
+    .replace(/\s+/g, "-");
+}

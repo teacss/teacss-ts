@@ -51,12 +51,13 @@ describe("Border demos", () => {
 
     expect(countOccurrences(html, 'data-border-example-row=""')).toEqual(5);
     expect(html.includes(">Default border</h4>")).toEqual(true);
-    expect(html.includes(">Logical axes</h4>")).toEqual(true);
+    expect(html.includes(">Axis pairs</h4>")).toEqual(true);
     expect(html.includes(">Physical sides</h4>")).toEqual(true);
     expect(html.includes(">Logical sides</h4>")).toEqual(true);
     expect(html.includes(">Supported value forms</h4>")).toEqual(true);
     expect(html.includes("border border-color:current")).toEqual(true);
     expect(html.includes("border-x border-color:teal-500")).toEqual(true);
+    expect(html.includes("border-a border-color:jade-500")).toEqual(true);
     expect(html.includes("border-s border-color:jade-500")).toEqual(true);
     expect(html.includes("border:[2px_solid_#0f766e]")).toEqual(true);
   });
@@ -88,7 +89,7 @@ describe("Border demos", () => {
     expect(html.includes("border-color:[#abc]/30")).toEqual(true);
     expect(html.includes("border-color:[lab(50%_40_59.5)]")).toEqual(true);
     expect(html.includes("border-t-color:pink-500")).toEqual(true);
-    expect(html.includes("border-x-color:teal-500")).toEqual(true);
+    expect(html.includes("border-a-color:teal-500")).toEqual(true);
     expect(html.includes("border-s-color:jade-500")).toEqual(true);
   });
 
@@ -99,6 +100,7 @@ describe("Border demos", () => {
     const colorHtml = renderToStaticMarkup(<BorderColorDemo />);
 
     expect(borderHtml.includes('data-reference-subgroup="border"')).toEqual(true);
+    expect(borderHtml.includes('data-reference-subgroup="border-left + border-right"')).toEqual(true);
     expect(borderHtml.includes('data-reference-subgroup="border-inline"')).toEqual(true);
     expect(borderHtml.includes('data-reference-subgroup="border-block-start"')).toEqual(true);
     expect(borderHtml.includes(">border</p>")).toEqual(true);
@@ -107,12 +109,14 @@ describe("Border demos", () => {
     expect(borderHtml.includes("#D9D9D9")).toEqual(true);
 
     expect(widthHtml.includes('data-reference-subgroup="border-width"')).toEqual(true);
+    expect(widthHtml.includes('data-reference-subgroup="border-left-width + border-right-width"')).toEqual(true);
     expect(widthHtml.includes('data-reference-subgroup="border-inline-width"')).toEqual(true);
     expect(widthHtml.includes('data-reference-subgroup="border-top-width"')).toEqual(true);
     expect(widthHtml.includes(">border-width</p>")).toEqual(true);
     expect(widthHtml.includes("border-width:[3px]")).toEqual(true);
 
     expect(styleHtml.includes('data-reference-subgroup="border-style"')).toEqual(true);
+    expect(styleHtml.includes('data-reference-subgroup="border-left-style + border-right-style"')).toEqual(true);
     expect(styleHtml.includes('data-reference-subgroup="border-inline-style"')).toEqual(true);
     expect(styleHtml.includes('data-reference-subgroup="border-top-style"')).toEqual(true);
     expect(styleHtml.includes(">border-style</p>")).toEqual(true);
@@ -138,7 +142,7 @@ describe("Border demos", () => {
     expect(html.includes(">Global keywords</p>")).toEqual(true);
     expect(html.includes("border-color:$value|rgb(0,0,0)")).toEqual(true);
     expect(html.includes("border-t-color:blue-800")).toEqual(true);
-    expect(html.includes("border-x-color:pink-500")).toEqual(true);
+    expect(html.includes("border-a-color:pink-500")).toEqual(true);
     expect(html.includes("border-s-color:jade-500")).toEqual(true);
   });
 });

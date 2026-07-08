@@ -14,49 +14,49 @@ describe("gap", () => {
   assertRule("gap:revert-layer", ".gap\\:revert-layer{gap:revert-layer;}");
   assertRule("gap:unset", ".gap\\:unset{gap:unset;}");
 
-  assertMerge(["gap:4", "gap-x:8"], "gap:4 gap-x:8");
-  assertMerge(["gap-x:8", "gap:4"], "gap:4");
-  assertMerge(["gap:4", "gap-y:8"], "gap:4 gap-y:8");
-  assertMerge(["gap-y:8", "gap:4"], "gap:4");
+  assertMerge(["gap:4", "gap-column:8"], "gap:4 gap-column:8");
+  assertMerge(["gap-column:8", "gap:4"], "gap:4");
+  assertMerge(["gap:4", "gap-row:8"], "gap:4 gap-row:8");
+  assertMerge(["gap-row:8", "gap:4"], "gap:4");
   assertMerge(["gap:4", "gap:8"], "gap:8");
-  assertMerge(["gap:4!", "gap-x:8"], "gap:4!");
-  assertMerge(["gap-x:8", "gap:4!"], "gap:4!");
-  assertMerge(["gap:4@hover", "gap-x:8"], "gap:4@hover gap-x:8");
-  assertMerge(["gap-x:8@hover", "gap:4@hover"], "gap:4@hover");
+  assertMerge(["gap:4!", "gap-column:8"], "gap:4!");
+  assertMerge(["gap-column:8", "gap:4!"], "gap:4!");
+  assertMerge(["gap:4@hover", "gap-column:8"], "gap:4@hover gap-column:8");
+  assertMerge(["gap-column:8@hover", "gap:4@hover"], "gap:4@hover");
 });
 
-describe("gap-x", () => {
-  assertRule("gap-x:2", ".gap-x\\:2{column-gap:calc(var(--spacing) * 2);}");
-  assertRule("gap-x:1x", ".gap-x\\:1x{column-gap:var(--spacing-1x);}");
-  assertRule("gap-x:[10px]", ".gap-x\\:\\[10px\\]{column-gap:10px;}");
-  assertRule("gap-x:normal", ".gap-x\\:normal{column-gap:normal;}");
-  assertRule("gap-x:$x", ".gap-x\\:\\$x{column-gap:var(--x);}");
-  assertRule("gap-x:inherit", ".gap-x\\:inherit{column-gap:inherit;}");
-  assertRule("gap-x:unset", ".gap-x\\:unset{column-gap:unset;}");
+describe("gap-column", () => {
+  assertRule("gap-column:2", ".gap-column\\:2{column-gap:calc(var(--spacing) * 2);}");
+  assertRule("gap-column:1x", ".gap-column\\:1x{column-gap:var(--spacing-1x);}");
+  assertRule("gap-column:[10px]", ".gap-column\\:\\[10px\\]{column-gap:10px;}");
+  assertRule("gap-column:normal", ".gap-column\\:normal{column-gap:normal;}");
+  assertRule("gap-column:$x", ".gap-column\\:\\$x{column-gap:var(--x);}");
+  assertRule("gap-column:inherit", ".gap-column\\:inherit{column-gap:inherit;}");
+  assertRule("gap-column:unset", ".gap-column\\:unset{column-gap:unset;}");
   assertRule("column-gap:2", "");
 
-  assertMerge(["gap-x:2", "gap-x:4"], "gap-x:4");
-  assertMerge(["gap-x:2!", "gap-x:4"], "gap-x:2!");
-  assertMerge(["gap-x:2@hover", "gap-x:4"], "gap-x:2@hover gap-x:4");
-  assertMerge(["gap-x:2@hover", "gap-x:4@hover"], "gap-x:4@hover");
-  assertMerge(["gap-x:2", "gap-y:4"], "gap-x:2 gap-y:4");
+  assertMerge(["gap-column:2", "gap-column:4"], "gap-column:4");
+  assertMerge(["gap-column:2!", "gap-column:4"], "gap-column:2!");
+  assertMerge(["gap-column:2@hover", "gap-column:4"], "gap-column:2@hover gap-column:4");
+  assertMerge(["gap-column:2@hover", "gap-column:4@hover"], "gap-column:4@hover");
+  assertMerge(["gap-column:2", "gap-row:4"], "gap-column:2 gap-row:4");
 });
 
-describe("gap-y", () => {
-  assertRule("gap-y:4", ".gap-y\\:4{row-gap:calc(var(--spacing) * 4);}");
-  assertRule("gap-y:1x", ".gap-y\\:1x{row-gap:var(--spacing-1x);}");
-  assertRule("gap-y:[10px]", ".gap-y\\:\\[10px\\]{row-gap:10px;}");
-  assertRule("gap-y:normal", ".gap-y\\:normal{row-gap:normal;}");
-  assertRule("gap-y:$x", ".gap-y\\:\\$x{row-gap:var(--x);}");
-  assertRule("gap-y:inherit", ".gap-y\\:inherit{row-gap:inherit;}");
-  assertRule("gap-y:unset", ".gap-y\\:unset{row-gap:unset;}");
+describe("gap-row", () => {
+  assertRule("gap-row:4", ".gap-row\\:4{row-gap:calc(var(--spacing) * 4);}");
+  assertRule("gap-row:1x", ".gap-row\\:1x{row-gap:var(--spacing-1x);}");
+  assertRule("gap-row:[10px]", ".gap-row\\:\\[10px\\]{row-gap:10px;}");
+  assertRule("gap-row:normal", ".gap-row\\:normal{row-gap:normal;}");
+  assertRule("gap-row:$x", ".gap-row\\:\\$x{row-gap:var(--x);}");
+  assertRule("gap-row:inherit", ".gap-row\\:inherit{row-gap:inherit;}");
+  assertRule("gap-row:unset", ".gap-row\\:unset{row-gap:unset;}");
   assertRule("row-gap:4", "");
 
-  assertMerge(["gap-y:2", "gap-y:4"], "gap-y:4");
-  assertMerge(["gap-y:2!", "gap-y:4"], "gap-y:2!");
-  assertMerge(["gap-y:2@hover", "gap-y:4"], "gap-y:2@hover gap-y:4");
-  assertMerge(["gap-y:2@hover", "gap-y:4@hover"], "gap-y:4@hover");
-  assertMerge(["gap-y:4", "gap-x:2"], "gap-y:4 gap-x:2");
+  assertMerge(["gap-row:2", "gap-row:4"], "gap-row:4");
+  assertMerge(["gap-row:2!", "gap-row:4"], "gap-row:2!");
+  assertMerge(["gap-row:2@hover", "gap-row:4"], "gap-row:2@hover gap-row:4");
+  assertMerge(["gap-row:2@hover", "gap-row:4@hover"], "gap-row:4@hover");
+  assertMerge(["gap-row:4", "gap-column:2"], "gap-row:4 gap-column:2");
 });
 
 describe("CSS Gaps decoration break controls", () => {
@@ -67,28 +67,28 @@ describe("CSS Gaps decoration break controls", () => {
   assertRule("rule-break:inherit", ".rule-break\\:inherit{rule-break:inherit;}");
   assertRule("rule-break:through", "");
 
-  assertRule("rule-x-break:normal", ".rule-x-break\\:normal{column-rule-break:normal;}");
-  assertRule("rule-x-break:none", ".rule-x-break\\:none{column-rule-break:none;}");
-  assertRule("rule-x-break:intersection", ".rule-x-break\\:intersection{column-rule-break:intersection;}");
-  assertRule("rule-x-break:$mode", ".rule-x-break\\:\\$mode{column-rule-break:var(--mode);}");
-  assertRule("rule-x-break:inherit", ".rule-x-break\\:inherit{column-rule-break:inherit;}");
-  assertRule("rule-x-break:through", "");
+  assertRule("rule-column-break:normal", ".rule-column-break\\:normal{column-rule-break:normal;}");
+  assertRule("rule-column-break:none", ".rule-column-break\\:none{column-rule-break:none;}");
+  assertRule("rule-column-break:intersection", ".rule-column-break\\:intersection{column-rule-break:intersection;}");
+  assertRule("rule-column-break:$mode", ".rule-column-break\\:\\$mode{column-rule-break:var(--mode);}");
+  assertRule("rule-column-break:inherit", ".rule-column-break\\:inherit{column-rule-break:inherit;}");
+  assertRule("rule-column-break:through", "");
   assertRule("column-rule-break:normal", "");
 
-  assertRule("rule-y-break:normal", ".rule-y-break\\:normal{row-rule-break:normal;}");
-  assertRule("rule-y-break:intersection", ".rule-y-break\\:intersection{row-rule-break:intersection;}");
-  assertRule("rule-y-break:$mode", ".rule-y-break\\:\\$mode{row-rule-break:var(--mode);}");
+  assertRule("rule-row-break:normal", ".rule-row-break\\:normal{row-rule-break:normal;}");
+  assertRule("rule-row-break:intersection", ".rule-row-break\\:intersection{row-rule-break:intersection;}");
+  assertRule("rule-row-break:$mode", ".rule-row-break\\:\\$mode{row-rule-break:var(--mode);}");
   assertRule("row-rule-break:normal", "");
 
-  assertMerge(["rule-break:normal", "rule-x-break:none"], "rule-break:normal rule-x-break:none");
-  assertMerge(["rule-x-break:none", "rule-break:normal"], "rule-break:normal");
-  assertMerge(["rule-break:normal", "rule-y-break:intersection"], "rule-break:normal rule-y-break:intersection");
-  assertMerge(["rule-y-break:intersection", "rule-break:normal"], "rule-break:normal");
-  assertMerge(["rule-x-break:normal", "rule-x-break:none"], "rule-x-break:none");
-  assertMerge(["rule-x-break:normal!", "rule-x-break:none"], "rule-x-break:normal!");
-  assertMerge(["rule-x-break:normal@hover", "rule-x-break:none"], "rule-x-break:normal@hover rule-x-break:none");
-  assertMerge(["rule-x-break:normal@hover", "rule-x-break:none@hover"], "rule-x-break:none@hover");
-  assertMerge(["rule-y-break:normal", "rule-y-break:intersection"], "rule-y-break:intersection");
+  assertMerge(["rule-break:normal", "rule-column-break:none"], "rule-break:normal rule-column-break:none");
+  assertMerge(["rule-column-break:none", "rule-break:normal"], "rule-break:normal");
+  assertMerge(["rule-break:normal", "rule-row-break:intersection"], "rule-break:normal rule-row-break:intersection");
+  assertMerge(["rule-row-break:intersection", "rule-break:normal"], "rule-break:normal");
+  assertMerge(["rule-column-break:normal", "rule-column-break:none"], "rule-column-break:none");
+  assertMerge(["rule-column-break:normal!", "rule-column-break:none"], "rule-column-break:normal!");
+  assertMerge(["rule-column-break:normal@hover", "rule-column-break:none"], "rule-column-break:normal@hover rule-column-break:none");
+  assertMerge(["rule-column-break:normal@hover", "rule-column-break:none@hover"], "rule-column-break:none@hover");
+  assertMerge(["rule-row-break:normal", "rule-row-break:intersection"], "rule-row-break:intersection");
 });
 
 describe("CSS Gaps decoration rule shorthands", () => {
@@ -99,33 +99,33 @@ describe("CSS Gaps decoration rule shorthands", () => {
   assertRule("rule:inherit", ".rule\\:inherit{rule:inherit;}");
   assertRule("rule:2", "");
 
-  assertPrimitives("rule-x", ".rule-x{column-rule:1px solid var(--color-border, #D9D9D9);}");
-  assertUtilities("rule-x", "");
-  assertRule("rule-x:[2px_solid_red]", ".rule-x\\:\\[2px_solid_red\\]{column-rule:2px solid red;}");
-  assertRule("rule-x:$rule", ".rule-x\\:\\$rule{column-rule:var(--rule);}");
-  assertRule("rule-x:inherit", ".rule-x\\:inherit{column-rule:inherit;}");
-  assertRule("rule-x:2", "");
+  assertPrimitives("rule-column", ".rule-column{column-rule:1px solid var(--color-border, #D9D9D9);}");
+  assertUtilities("rule-column", "");
+  assertRule("rule-column:[2px_solid_red]", ".rule-column\\:\\[2px_solid_red\\]{column-rule:2px solid red;}");
+  assertRule("rule-column:$rule", ".rule-column\\:\\$rule{column-rule:var(--rule);}");
+  assertRule("rule-column:inherit", ".rule-column\\:inherit{column-rule:inherit;}");
+  assertRule("rule-column:2", "");
   assertRule("column-rule", "");
   assertRule("column-rule:[2px_solid_red]", "");
 
-  assertPrimitives("rule-y", ".rule-y{row-rule:1px solid var(--color-border, #D9D9D9);}");
-  assertUtilities("rule-y", "");
-  assertRule("rule-y:[thin_dashed_currentColor]", ".rule-y\\:\\[thin_dashed_currentColor\\]{row-rule:thin dashed currentColor;}");
-  assertRule("rule-y:$rule", ".rule-y\\:\\$rule{row-rule:var(--rule);}");
-  assertRule("rule-y:unset", ".rule-y\\:unset{row-rule:unset;}");
-  assertRule("rule-y:2", "");
+  assertPrimitives("rule-row", ".rule-row{row-rule:1px solid var(--color-border, #D9D9D9);}");
+  assertUtilities("rule-row", "");
+  assertRule("rule-row:[thin_dashed_currentColor]", ".rule-row\\:\\[thin_dashed_currentColor\\]{row-rule:thin dashed currentColor;}");
+  assertRule("rule-row:$rule", ".rule-row\\:\\$rule{row-rule:var(--rule);}");
+  assertRule("rule-row:unset", ".rule-row\\:unset{row-rule:unset;}");
+  assertRule("rule-row:2", "");
   assertRule("row-rule", "");
   assertRule("row-rule:[thin_dashed_currentColor]", "");
 
-  assertMerge(["rule:[1px_solid_red]", "rule-x-color:blue-800"], "rule:[1px_solid_red] rule-x-color:blue-800");
-  assertMerge(["rule-x-color:blue-800", "rule:[1px_solid_red]"], "rule:[1px_solid_red]");
-  assertMerge(["rule:[1px_solid_red]", "rule-y-width:thick"], "rule:[1px_solid_red] rule-y-width:thick");
-  assertMerge(["rule-y-width:thick", "rule:[1px_solid_red]"], "rule:[1px_solid_red]");
-  assertMerge(["rule-x:[1px_solid_red]", "rule-x:[2px_dashed_blue]"], "rule-x:[2px_dashed_blue]");
-  assertMerge(["rule-x:[1px_solid_red]", "rule-x-color:blue-800"], "rule-x:[1px_solid_red] rule-x-color:blue-800");
-  assertMerge(["rule-x-color:blue-800", "rule-x:[1px_solid_red]"], "rule-x:[1px_solid_red]");
-  assertMerge(["rule-y:[1px_solid_red]", "rule-y-width:thick"], "rule-y:[1px_solid_red] rule-y-width:thick");
-  assertMerge(["rule-y-width:thick", "rule-y:[1px_solid_red]"], "rule-y:[1px_solid_red]");
+  assertMerge(["rule:[1px_solid_red]", "rule-column-color:blue-800"], "rule:[1px_solid_red] rule-column-color:blue-800");
+  assertMerge(["rule-column-color:blue-800", "rule:[1px_solid_red]"], "rule:[1px_solid_red]");
+  assertMerge(["rule:[1px_solid_red]", "rule-row-width:thick"], "rule:[1px_solid_red] rule-row-width:thick");
+  assertMerge(["rule-row-width:thick", "rule:[1px_solid_red]"], "rule:[1px_solid_red]");
+  assertMerge(["rule-column:[1px_solid_red]", "rule-column:[2px_dashed_blue]"], "rule-column:[2px_dashed_blue]");
+  assertMerge(["rule-column:[1px_solid_red]", "rule-column-color:blue-800"], "rule-column:[1px_solid_red] rule-column-color:blue-800");
+  assertMerge(["rule-column-color:blue-800", "rule-column:[1px_solid_red]"], "rule-column:[1px_solid_red]");
+  assertMerge(["rule-row:[1px_solid_red]", "rule-row-width:thick"], "rule-row:[1px_solid_red] rule-row-width:thick");
+  assertMerge(["rule-row-width:thick", "rule-row:[1px_solid_red]"], "rule-row:[1px_solid_red]");
 });
 
 describe("CSS Gaps decoration inset shorthands", () => {
@@ -137,28 +137,28 @@ describe("CSS Gaps decoration inset shorthands", () => {
   assertRule("rule-inset:$inset", ".rule-inset\\:\\$inset{rule-inset:var(--inset);}");
   assertRule("rule-inset:unset", ".rule-inset\\:unset{rule-inset:unset;}");
 
-  assertRule("rule-x-inset:2", ".rule-x-inset\\:2{column-rule-inset:calc(var(--spacing) * 2);}");
-  assertRule("rule-x-inset:1x", ".rule-x-inset\\:1x{column-rule-inset:var(--spacing-1x);}");
-  assertRule("rule-x-inset:[10%]", ".rule-x-inset\\:\\[10\\%\\]{column-rule-inset:10%;}");
-  assertRule("rule-x-inset:[2px_4px/6px_8px]", ".rule-x-inset\\:\\[2px_4px\\/6px_8px\\]{column-rule-inset:2px 4px/6px 8px;}");
-  assertRule("rule-x-inset:overlap-join", ".rule-x-inset\\:overlap-join{column-rule-inset:overlap-join;}");
-  assertRule("rule-x-inset:$inset", ".rule-x-inset\\:\\$inset{column-rule-inset:var(--inset);}");
-  assertRule("rule-x-inset:unset", ".rule-x-inset\\:unset{column-rule-inset:unset;}");
+  assertRule("rule-column-inset:2", ".rule-column-inset\\:2{column-rule-inset:calc(var(--spacing) * 2);}");
+  assertRule("rule-column-inset:1x", ".rule-column-inset\\:1x{column-rule-inset:var(--spacing-1x);}");
+  assertRule("rule-column-inset:[10%]", ".rule-column-inset\\:\\[10\\%\\]{column-rule-inset:10%;}");
+  assertRule("rule-column-inset:[2px_4px/6px_8px]", ".rule-column-inset\\:\\[2px_4px\\/6px_8px\\]{column-rule-inset:2px 4px/6px 8px;}");
+  assertRule("rule-column-inset:overlap-join", ".rule-column-inset\\:overlap-join{column-rule-inset:overlap-join;}");
+  assertRule("rule-column-inset:$inset", ".rule-column-inset\\:\\$inset{column-rule-inset:var(--inset);}");
+  assertRule("rule-column-inset:unset", ".rule-column-inset\\:unset{column-rule-inset:unset;}");
   assertRule("column-rule-inset:2", "");
 
-  assertRule("rule-y-inset:2", ".rule-y-inset\\:2{row-rule-inset:calc(var(--spacing) * 2);}");
-  assertRule("rule-y-inset:[-5px]", ".rule-y-inset\\:\\[-5px\\]{row-rule-inset:-5px;}");
-  assertRule("rule-y-inset:[2px_4px/6px_8px]", ".rule-y-inset\\:\\[2px_4px\\/6px_8px\\]{row-rule-inset:2px 4px/6px 8px;}");
-  assertRule("rule-y-inset:overlap-join", ".rule-y-inset\\:overlap-join{row-rule-inset:overlap-join;}");
-  assertRule("rule-y-inset:$inset", ".rule-y-inset\\:\\$inset{row-rule-inset:var(--inset);}");
+  assertRule("rule-row-inset:2", ".rule-row-inset\\:2{row-rule-inset:calc(var(--spacing) * 2);}");
+  assertRule("rule-row-inset:[-5px]", ".rule-row-inset\\:\\[-5px\\]{row-rule-inset:-5px;}");
+  assertRule("rule-row-inset:[2px_4px/6px_8px]", ".rule-row-inset\\:\\[2px_4px\\/6px_8px\\]{row-rule-inset:2px 4px/6px 8px;}");
+  assertRule("rule-row-inset:overlap-join", ".rule-row-inset\\:overlap-join{row-rule-inset:overlap-join;}");
+  assertRule("rule-row-inset:$inset", ".rule-row-inset\\:\\$inset{row-rule-inset:var(--inset);}");
   assertRule("row-rule-inset:2", "");
 
-  assertMerge(["rule-inset:1", "rule-x-inset:2"], "rule-inset:1 rule-x-inset:2");
-  assertMerge(["rule-x-inset:2", "rule-inset:1"], "rule-inset:1");
-  assertMerge(["rule-inset:1", "rule-y-inset:2"], "rule-inset:1 rule-y-inset:2");
-  assertMerge(["rule-y-inset:2", "rule-inset:1"], "rule-inset:1");
-  assertMerge(["rule-x-inset:1", "rule-x-inset:2"], "rule-x-inset:2");
-  assertMerge(["rule-y-inset:1", "rule-y-inset:2"], "rule-y-inset:2");
+  assertMerge(["rule-inset:1", "rule-column-inset:2"], "rule-inset:1 rule-column-inset:2");
+  assertMerge(["rule-column-inset:2", "rule-inset:1"], "rule-inset:1");
+  assertMerge(["rule-inset:1", "rule-row-inset:2"], "rule-inset:1 rule-row-inset:2");
+  assertMerge(["rule-row-inset:2", "rule-inset:1"], "rule-inset:1");
+  assertMerge(["rule-column-inset:1", "rule-column-inset:2"], "rule-column-inset:2");
+  assertMerge(["rule-row-inset:1", "rule-row-inset:2"], "rule-row-inset:2");
 });
 
 describe("CSS Gaps decoration visibility items", () => {
@@ -171,38 +171,38 @@ describe("CSS Gaps decoration visibility items", () => {
   assertRule("rule-vis:visible", "");
   assertRule("rule-visibility-items:normal", "");
 
-  assertRule("rule-x-vis:normal", ".rule-x-vis\\:normal{column-rule-visibility-items:normal;}");
-  assertRule("rule-x-vis:all", ".rule-x-vis\\:all{column-rule-visibility-items:all;}");
-  assertRule("rule-x-vis:around", ".rule-x-vis\\:around{column-rule-visibility-items:around;}");
-  assertRule("rule-x-vis:between", ".rule-x-vis\\:between{column-rule-visibility-items:between;}");
-  assertRule("rule-x-vis:$visibility", ".rule-x-vis\\:\\$visibility{column-rule-visibility-items:var(--visibility);}");
-  assertRule("rule-x-vis:inherit", ".rule-x-vis\\:inherit{column-rule-visibility-items:inherit;}");
-  assertRule("rule-x-vis:visible", "");
-  assertRule("rule-x-visibility-items:normal", "");
+  assertRule("rule-column-vis:normal", ".rule-column-vis\\:normal{column-rule-visibility-items:normal;}");
+  assertRule("rule-column-vis:all", ".rule-column-vis\\:all{column-rule-visibility-items:all;}");
+  assertRule("rule-column-vis:around", ".rule-column-vis\\:around{column-rule-visibility-items:around;}");
+  assertRule("rule-column-vis:between", ".rule-column-vis\\:between{column-rule-visibility-items:between;}");
+  assertRule("rule-column-vis:$visibility", ".rule-column-vis\\:\\$visibility{column-rule-visibility-items:var(--visibility);}");
+  assertRule("rule-column-vis:inherit", ".rule-column-vis\\:inherit{column-rule-visibility-items:inherit;}");
+  assertRule("rule-column-vis:visible", "");
+  assertRule("rule-column-visibility-items:normal", "");
   assertRule("column-rule-visibility-items:normal", "");
 
-  assertRule("rule-y-vis:between", ".rule-y-vis\\:between{row-rule-visibility-items:between;}");
-  assertRule("rule-y-vis:$visibility", ".rule-y-vis\\:\\$visibility{row-rule-visibility-items:var(--visibility);}");
-  assertRule("rule-y-visibility-items:between", "");
+  assertRule("rule-row-vis:between", ".rule-row-vis\\:between{row-rule-visibility-items:between;}");
+  assertRule("rule-row-vis:$visibility", ".rule-row-vis\\:\\$visibility{row-rule-visibility-items:var(--visibility);}");
+  assertRule("rule-row-visibility-items:between", "");
   assertRule("row-rule-visibility-items:between", "");
 
-  assertMerge(["rule-vis:all", "rule-x-vis:between"], "rule-vis:all rule-x-vis:between");
-  assertMerge(["rule-x-vis:between", "rule-vis:all"], "rule-vis:all");
-  assertMerge(["rule-vis:all", "rule-y-vis:between"], "rule-vis:all rule-y-vis:between");
-  assertMerge(["rule-y-vis:between", "rule-vis:all"], "rule-vis:all");
-  assertMerge(["rule-x-vis:all", "rule-x-vis:between"], "rule-x-vis:between");
-  assertMerge(["rule-y-vis:all", "rule-y-vis:between"], "rule-y-vis:between");
+  assertMerge(["rule-vis:all", "rule-column-vis:between"], "rule-vis:all rule-column-vis:between");
+  assertMerge(["rule-column-vis:between", "rule-vis:all"], "rule-vis:all");
+  assertMerge(["rule-vis:all", "rule-row-vis:between"], "rule-vis:all rule-row-vis:between");
+  assertMerge(["rule-row-vis:between", "rule-vis:all"], "rule-vis:all");
+  assertMerge(["rule-column-vis:all", "rule-column-vis:between"], "rule-column-vis:between");
+  assertMerge(["rule-row-vis:all", "rule-row-vis:between"], "rule-row-vis:between");
 });
 
 describe("unsupported CSS Gaps decoration inset endpoints", () => {
-  assertRule("rule-x-inset-cap-start:2", "");
-  assertRule("rule-x-inset-cap-end:1x", "");
-  assertRule("rule-x-inset-junction-start:[10%]", "");
-  assertRule("rule-x-inset-junction-end:$inset", "");
-  assertRule("rule-y-inset-cap-start:2", "");
-  assertRule("rule-y-inset-cap-end:1x", "");
-  assertRule("rule-y-inset-junction-start:[-5px]", "");
-  assertRule("rule-y-inset-junction-end:$inset", "");
+  assertRule("rule-column-inset-cap-start:2", "");
+  assertRule("rule-column-inset-cap-end:1x", "");
+  assertRule("rule-column-inset-junction-start:[10%]", "");
+  assertRule("rule-column-inset-junction-end:$inset", "");
+  assertRule("rule-row-inset-cap-start:2", "");
+  assertRule("rule-row-inset-cap-end:1x", "");
+  assertRule("rule-row-inset-junction-start:[-5px]", "");
+  assertRule("rule-row-inset-junction-end:$inset", "");
   assertRule("column-rule-inset-cap-start:2", "");
   assertRule("column-rule-inset-cap-end:1x", "");
   assertRule("column-rule-inset-junction-start:[10%]", "");
@@ -231,14 +231,14 @@ describe("CSS Gaps decoration color, style, and width longhands", () => {
   assertRule("rule-color:[red,_blue]", ".rule-color\\:\\[red\\,_blue\\]{rule-color:red, blue;}");
   assertRule("rule-color:$rule", ".rule-color\\:\\$rule{rule-color:var(--rule);}");
   assertRule("rule-color:red-800/50", ".rule-color\\:red-800\\/50{rule-color:color-mix(in oklab, var(--color-red-800) 50%, transparent);}");
-  assertRule("rule-x-color:red-800", ".rule-x-color\\:red-800{column-rule-color:var(--color-red-800);}");
-  assertRule("rule-x-color:current", ".rule-x-color\\:current{column-rule-color:currentColor;}");
-  assertRule("rule-x-color:[red,_blue]", ".rule-x-color\\:\\[red\\,_blue\\]{column-rule-color:red, blue;}");
-  assertRule("rule-x-color:$rule", ".rule-x-color\\:\\$rule{column-rule-color:var(--rule);}");
-  assertRule("rule-x-color:red-800/50", ".rule-x-color\\:red-800\\/50{column-rule-color:color-mix(in oklab, var(--color-red-800) 50%, transparent);}");
+  assertRule("rule-column-color:red-800", ".rule-column-color\\:red-800{column-rule-color:var(--color-red-800);}");
+  assertRule("rule-column-color:current", ".rule-column-color\\:current{column-rule-color:currentColor;}");
+  assertRule("rule-column-color:[red,_blue]", ".rule-column-color\\:\\[red\\,_blue\\]{column-rule-color:red, blue;}");
+  assertRule("rule-column-color:$rule", ".rule-column-color\\:\\$rule{column-rule-color:var(--rule);}");
+  assertRule("rule-column-color:red-800/50", ".rule-column-color\\:red-800\\/50{column-rule-color:color-mix(in oklab, var(--color-red-800) 50%, transparent);}");
   assertRule("column-rule-color:red-800", "");
-  assertRule("rule-y-color:blue-800", ".rule-y-color\\:blue-800{row-rule-color:var(--color-blue-800);}");
-  assertRule("rule-y-color:[repeat(2,_red,_blue)]", ".rule-y-color\\:\\[repeat\\(2\\,_red\\,_blue\\)\\]{row-rule-color:repeat(2, red, blue);}");
+  assertRule("rule-row-color:blue-800", ".rule-row-color\\:blue-800{row-rule-color:var(--color-blue-800);}");
+  assertRule("rule-row-color:[repeat(2,_red,_blue)]", ".rule-row-color\\:\\[repeat\\(2\\,_red\\,_blue\\)\\]{row-rule-color:repeat(2, red, blue);}");
   assertRule("row-rule-color:blue-800", "");
 
   assertRule("rule-style:solid", ".rule-style\\:solid{rule-style:solid;}");
@@ -246,14 +246,14 @@ describe("CSS Gaps decoration color, style, and width longhands", () => {
   assertRule("rule-style:[solid,_dashed]", ".rule-style\\:\\[solid\\,_dashed\\]{rule-style:solid, dashed;}");
   assertRule("rule-style:$style", ".rule-style\\:\\$style{rule-style:var(--style);}");
   assertRule("rule-style:inherit", ".rule-style\\:inherit{rule-style:inherit;}");
-  assertRule("rule-x-style:solid", ".rule-x-style\\:solid{column-rule-style:solid;}");
-  assertRule("rule-x-style:dashed", ".rule-x-style\\:dashed{column-rule-style:dashed;}");
-  assertRule("rule-x-style:[solid,_dashed]", ".rule-x-style\\:\\[solid\\,_dashed\\]{column-rule-style:solid, dashed;}");
-  assertRule("rule-x-style:$style", ".rule-x-style\\:\\$style{column-rule-style:var(--style);}");
-  assertRule("rule-x-style:inherit", ".rule-x-style\\:inherit{column-rule-style:inherit;}");
+  assertRule("rule-column-style:solid", ".rule-column-style\\:solid{column-rule-style:solid;}");
+  assertRule("rule-column-style:dashed", ".rule-column-style\\:dashed{column-rule-style:dashed;}");
+  assertRule("rule-column-style:[solid,_dashed]", ".rule-column-style\\:\\[solid\\,_dashed\\]{column-rule-style:solid, dashed;}");
+  assertRule("rule-column-style:$style", ".rule-column-style\\:\\$style{column-rule-style:var(--style);}");
+  assertRule("rule-column-style:inherit", ".rule-column-style\\:inherit{column-rule-style:inherit;}");
   assertRule("column-rule-style:solid", "");
-  assertRule("rule-y-style:dotted", ".rule-y-style\\:dotted{row-rule-style:dotted;}");
-  assertRule("rule-y-style:[repeat(auto,_solid,_dashed)]", ".rule-y-style\\:\\[repeat\\(auto\\,_solid\\,_dashed\\)\\]{row-rule-style:repeat(auto, solid, dashed);}");
+  assertRule("rule-row-style:dotted", ".rule-row-style\\:dotted{row-rule-style:dotted;}");
+  assertRule("rule-row-style:[repeat(auto,_solid,_dashed)]", ".rule-row-style\\:\\[repeat\\(auto\\,_solid\\,_dashed\\)\\]{row-rule-style:repeat(auto, solid, dashed);}");
   assertRule("row-rule-style:dotted", "");
 
   assertRule("rule-width:thin", ".rule-width\\:thin{rule-width:thin;}");
@@ -262,34 +262,53 @@ describe("CSS Gaps decoration color, style, and width longhands", () => {
   assertRule("rule-width:[1px,_2px]", ".rule-width\\:\\[1px\\,_2px\\]{rule-width:1px, 2px;}");
   assertRule("rule-width:$width", ".rule-width\\:\\$width{rule-width:var(--width);}");
   assertRule("rule-width:unset", ".rule-width\\:unset{rule-width:unset;}");
-  assertRule("rule-x-width:thin", ".rule-x-width\\:thin{column-rule-width:thin;}");
-  assertRule("rule-x-width:medium", ".rule-x-width\\:medium{column-rule-width:medium;}");
-  assertRule("rule-x-width:2", ".rule-x-width\\:2{column-rule-width:2px;}");
-  assertRule("rule-x-width:[1px,_2px]", ".rule-x-width\\:\\[1px\\,_2px\\]{column-rule-width:1px, 2px;}");
-  assertRule("rule-x-width:$width", ".rule-x-width\\:\\$width{column-rule-width:var(--width);}");
-  assertRule("rule-x-width:unset", ".rule-x-width\\:unset{column-rule-width:unset;}");
+  assertRule("rule-column-width:thin", ".rule-column-width\\:thin{column-rule-width:thin;}");
+  assertRule("rule-column-width:medium", ".rule-column-width\\:medium{column-rule-width:medium;}");
+  assertRule("rule-column-width:2", ".rule-column-width\\:2{column-rule-width:2px;}");
+  assertRule("rule-column-width:[1px,_2px]", ".rule-column-width\\:\\[1px\\,_2px\\]{column-rule-width:1px, 2px;}");
+  assertRule("rule-column-width:$width", ".rule-column-width\\:\\$width{column-rule-width:var(--width);}");
+  assertRule("rule-column-width:unset", ".rule-column-width\\:unset{column-rule-width:unset;}");
   assertRule("column-rule-width:thin", "");
-  assertRule("rule-y-width:thick", ".rule-y-width\\:thick{row-rule-width:thick;}");
-  assertRule("rule-y-width:[repeat(2,_1px,_3px)]", ".rule-y-width\\:\\[repeat\\(2\\,_1px\\,_3px\\)\\]{row-rule-width:repeat(2, 1px, 3px);}");
+  assertRule("rule-row-width:thick", ".rule-row-width\\:thick{row-rule-width:thick;}");
+  assertRule("rule-row-width:[repeat(2,_1px,_3px)]", ".rule-row-width\\:\\[repeat\\(2\\,_1px\\,_3px\\)\\]{row-rule-width:repeat(2, 1px, 3px);}");
   assertRule("row-rule-width:thick", "");
 
-  assertMerge(["rule-color:red-800", "rule-x-color:blue-800"], "rule-color:red-800 rule-x-color:blue-800");
-  assertMerge(["rule-x-color:blue-800", "rule-color:red-800"], "rule-color:red-800");
-  assertMerge(["rule-color:red-800", "rule-y-color:blue-800"], "rule-color:red-800 rule-y-color:blue-800");
-  assertMerge(["rule-y-color:blue-800", "rule-color:red-800"], "rule-color:red-800");
-  assertMerge(["rule-style:solid", "rule-x-style:dashed"], "rule-style:solid rule-x-style:dashed");
-  assertMerge(["rule-x-style:dashed", "rule-style:solid"], "rule-style:solid");
-  assertMerge(["rule-style:solid", "rule-y-style:dotted"], "rule-style:solid rule-y-style:dotted");
-  assertMerge(["rule-y-style:dotted", "rule-style:solid"], "rule-style:solid");
-  assertMerge(["rule-width:thin", "rule-x-width:2"], "rule-width:thin rule-x-width:2");
-  assertMerge(["rule-x-width:2", "rule-width:thin"], "rule-width:thin");
-  assertMerge(["rule-width:thin", "rule-y-width:thick"], "rule-width:thin rule-y-width:thick");
-  assertMerge(["rule-y-width:thick", "rule-width:thin"], "rule-width:thin");
-  assertMerge(["rule-x-color:red-800", "rule-x-color:blue-800"], "rule-x-color:blue-800");
-  assertMerge(["rule-y-color:red-800", "rule-y-color:blue-800"], "rule-y-color:blue-800");
-  assertMerge(["rule-x-style:solid", "rule-x-style:dashed"], "rule-x-style:dashed");
-  assertMerge(["rule-y-style:solid", "rule-y-style:dotted"], "rule-y-style:dotted");
-  assertMerge(["rule-x-width:thin", "rule-x-width:2"], "rule-x-width:2");
-  assertMerge(["rule-y-width:thin", "rule-y-width:thick"], "rule-y-width:thick");
-  assertMerge(["rule-x-width:thin", "rule-y-width:thick"], "rule-x-width:thin rule-y-width:thick");
+  assertMerge(["rule-color:red-800", "rule-column-color:blue-800"], "rule-color:red-800 rule-column-color:blue-800");
+  assertMerge(["rule-column-color:blue-800", "rule-color:red-800"], "rule-color:red-800");
+  assertMerge(["rule-color:red-800", "rule-row-color:blue-800"], "rule-color:red-800 rule-row-color:blue-800");
+  assertMerge(["rule-row-color:blue-800", "rule-color:red-800"], "rule-color:red-800");
+  assertMerge(["rule-style:solid", "rule-column-style:dashed"], "rule-style:solid rule-column-style:dashed");
+  assertMerge(["rule-column-style:dashed", "rule-style:solid"], "rule-style:solid");
+  assertMerge(["rule-style:solid", "rule-row-style:dotted"], "rule-style:solid rule-row-style:dotted");
+  assertMerge(["rule-row-style:dotted", "rule-style:solid"], "rule-style:solid");
+  assertMerge(["rule-width:thin", "rule-column-width:2"], "rule-width:thin rule-column-width:2");
+  assertMerge(["rule-column-width:2", "rule-width:thin"], "rule-width:thin");
+  assertMerge(["rule-width:thin", "rule-row-width:thick"], "rule-width:thin rule-row-width:thick");
+  assertMerge(["rule-row-width:thick", "rule-width:thin"], "rule-width:thin");
+  assertMerge(["rule-column-color:red-800", "rule-column-color:blue-800"], "rule-column-color:blue-800");
+  assertMerge(["rule-row-color:red-800", "rule-row-color:blue-800"], "rule-row-color:blue-800");
+  assertMerge(["rule-column-style:solid", "rule-column-style:dashed"], "rule-column-style:dashed");
+  assertMerge(["rule-row-style:solid", "rule-row-style:dotted"], "rule-row-style:dotted");
+  assertMerge(["rule-column-width:thin", "rule-column-width:2"], "rule-column-width:2");
+  assertMerge(["rule-row-width:thin", "rule-row-width:thick"], "rule-row-width:thick");
+  assertMerge(["rule-column-width:thin", "rule-row-width:thick"], "rule-column-width:thin rule-row-width:thick");
+});
+
+describe("removed gap and rule x/y spellings", () => {
+  assertRule("gap-x:2", "");
+  assertRule("gap-y:4", "");
+  assertRule("rule-x", "");
+  assertRule("rule-y", "");
+  assertRule("rule-x:[1px_solid_red]", "");
+  assertRule("rule-y:[1px_solid_red]", "");
+  assertRule("rule-x-break:normal", "");
+  assertRule("rule-y-color:red-800", "");
+  assertRule("rule-x-inset:2", "");
+  assertRule("rule-y-style:dotted", "");
+  assertRule("rule-x-vis:between", "");
+  assertRule("rule-y-width:thick", "");
+  assertRule("gap-a:2", "");
+  assertRule("gap-c:2", "");
+  assertRule("rule-a:[1px_solid_red]", "");
+  assertRule("rule-c-width:2", "");
 });

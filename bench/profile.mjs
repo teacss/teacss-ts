@@ -15,7 +15,7 @@ function heavyTeaTokens() {
   const FRAC = ["1/2", "1/3", "2/3", "1/4", "3/4", "full"];
   const base = [];
   const add = (t) => base.push(t);
-  for (const p of ["p", "px", "py", "pt", "pr", "pb", "pl", "m", "mx", "my", "mt", "mr", "mb", "ml", "gap", "gap-x", "gap-y"]) for (const n of SP) add(`${p}:${n}`);
+  for (const p of ["p", "px", "py", "pt", "pr", "pb", "pl", "m", "mx", "my", "mt", "mr", "mb", "ml", "gap", "gap-column", "gap-row"]) for (const n of SP) add(`${p}:${n}`);
   for (const p of ["w", "h", "min-w", "max-w", "min-h", "max-h"]) for (const n of SP) add(`${p}:${n}`);
   for (const p of ["w", "h"]) for (const f of FRAC) add(`${p}:${f}`);
   for (const tea of ["bg-color", "text-color", "border-color"]) for (const c of COLORS) for (const s of STEPS) add(`${tea}:${c}-${s}`);

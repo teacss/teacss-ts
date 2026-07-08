@@ -8,7 +8,7 @@
 
 ## 核心规则
 
-面向后续 vocabulary 设计,TeaCSS 应把 physical side、logical axis 和 logical edge 分成三类短码。不要让新的 canonical 设计继续让同一个短码跨类别复用。
+面向后续 vocabulary 设计,TeaCSS 应把 physical axis / side、logical axis 和 logical edge 分开。不要让同一个短码跨类别复用。
 
 | 类别 | 短码 | 含义 | CSS 概念 |
 | --- | --- | --- | --- |
@@ -16,14 +16,16 @@
 | physical side | `r` | right | physical right side |
 | physical side | `b` | bottom | physical bottom side |
 | physical side | `l` | left | physical left side |
-| logical axis / pair | `x` | inline axis | `*-inline` |
-| logical axis / pair | `y` | block axis | `*-block` |
+| physical axis / pair | `x` | physical x axis | left + right / horizontal |
+| physical axis / pair | `y` | physical y axis | top + bottom / vertical |
+| logical axis / pair | `a` | inline axis; along inline axis | `*-inline` |
+| logical axis / pair | `c` | block axis; cross logical axis | `*-block` |
 | logical edge | `s` | inline-start | `*-inline-start` |
 | logical edge | `e` | inline-end | `*-inline-end` |
 | logical edge | `u` | block-start | `*-block-start` |
 | logical edge | `d` | block-end | `*-block-end` |
 
-在新设计中,`x` / `y` 永远表示 logical inline / block,不表示物理 horizontal / vertical。需要物理方向时使用 `t` / `r` / `b` / `l` 或完整 CSS 物理属性名。
+在当前设计中,`x` / `y` 永远表示 physical x / y axis 或 pair,不表示 logical inline / block。需要 logical axis 时使用 `a` / `c`;需要 physical side 时使用 `t` / `r` / `b` / `l`。
 
 `u` / `d` 是 block-start / block-end 的记忆码,不是物理 up / down。它们会跟随 writing mode,所以在竖排文本中不一定对应视觉上的上/下。
 
@@ -39,6 +41,8 @@ p-l:4
 
 p-x:4
 p-y:4
+p-a:4
+p-c:4
 
 p-s:4
 p-e:4
@@ -54,14 +58,16 @@ p-d:4
 | `p-r:` | `padding-right` |
 | `p-b:` | `padding-bottom` |
 | `p-l:` | `padding-left` |
-| `p-x:` | `padding-inline` |
-| `p-y:` | `padding-block` |
+| `p-x:` | `padding-left` + `padding-right` |
+| `p-y:` | `padding-top` + `padding-bottom` |
+| `p-a:` | `padding-inline` |
+| `p-c:` | `padding-block` |
 | `p-s:` | `padding-inline-start` |
 | `p-e:` | `padding-inline-end` |
 | `p-u:` | `padding-block-start` |
 | `p-d:` | `padding-block-end` |
 
-Spacing、inset、radius side、CSS Borders 4 corner side、border line、overflow clip margin、scroll margin 和 scroll padding 已按这个逻辑边短码合同实现。旧的 `xs` / `xe` / `ys` / `ye` edge 形态以及 helper-level `is` / `ie` / `bs` / `be` logical side 形态不保留兼容 alias。Radius logical corner 与 CSS Borders 4 `corner` / `corner-shape` logical corner 使用 CSS logical corner 的 start/end pair 形态 `ss` / `se` / `es` / `ee`;旧的 `us` / `ue` / `ds` / `de` 和 `bs-is` / `bs-ie` / `be-is` / `be-ie` 组合形态不保留兼容 alias。
+Spacing、inset、radius side、CSS Borders 4 corner side、border line、overflow clip margin、scroll margin 和 scroll padding 已按完整方向码合同实现。旧的 `xs` / `xe` / `ys` / `ye` edge 形态以及 helper-level `is` / `ie` / `bs` / `be` logical side 形态不保留兼容 alias。Radius logical corner 与 CSS Borders 4 `corner` / `corner-shape` logical corner 使用 CSS logical corner 的 start/end pair 形态 `ss` / `se` / `es` / `ee`;旧的 `us` / `ue` / `ds` / `de` 和 `bs-is` / `bs-ie` / `be-is` / `be-ie` 组合形态不保留兼容 alias。
 
 ## Corner 组合
 
@@ -96,20 +102,21 @@ corner-se-shape:scoop  /* corner-start-end-shape */
 
 已实现并 review-locked 的合同不能被这份词典直接覆盖:
 
-- Spacing / sizing 已通过人工检查并锁定。修改 `p-s:` / `p-e:` / `p-u:` / `p-d:`、`m-s:` / `m-e:` / `m-u:` / `m-d:` 或 `x-size:` / `y-size:` 前,必须先获得明确批准。
-- Inset 当前使用 compact `i` prefix:`i-x:` / `i-y:`、`i-s:` / `i-e:` / `i-u:` / `i-d:` 和 `i-t:` / `i-r:` / `i-b:` / `i-l:`;直接 `top:` / `right:` / `bottom:` / `left:` 不作为 TeaCSS token 保留。
+- Spacing / sizing 曾通过人工检查并锁定;本页根据后续明确批准更新为新方向合同。未来再次修改 `p/m/i/space`、`a-size/c-size`、`contain-intrinsic-a-size/c-size` 前,仍必须先获得明确批准。
+- Inset 当前使用 compact `i` prefix:`i-x:` / `i-y:` 表示 physical pair,`i-a:` / `i-c:` 表示 logical axis,`i-s:` / `i-e:` / `i-u:` / `i-d:` 表示 logical edge,`i-t:` / `i-r:` / `i-b:` / `i-l:` 表示 physical edge;直接 `top:` / `right:` / `bottom:` / `left:` 不作为 TeaCSS token 保留。
 - Radius 当前使用 `radius-t:` / `radius-r:` / `radius-b:` / `radius-l:`、`radius-s:` / `radius-e:` / `radius-u:` / `radius-d:` 和 `radius-ss:` / `radius-se:` / `radius-es:` / `radius-ee:`。
 - CSS Borders 4 `corner` / `corner-shape` 当前使用 radius-style 短写:`corner-t:` / `corner-r:` / `corner-b:` / `corner-l:` 表达 physical side,`corner-s:` / `corner-e:` / `corner-u:` / `corner-d:` 表达 logical side,`corner-tl:` / `corner-tr:` / `corner-br:` / `corner-bl:` 表达 physical single-corner,`corner-ss:` / `corner-se:` / `corner-es:` / `corner-ee:` 表达 logical single-corner;`corner-*-shape:` 使用同一套后缀。完整方向属性名如 `corner-top:`、`corner-inline-start:`、`corner-top-left:` 不保留 alias。
-- Border line、overflow clip margin、scroll margin 和 scroll padding 当前使用同一套全局 direction map:`x` / `y` 表示 logical axis,`s` / `e` / `u` / `d` 表示 logical edge,`t` / `r` / `b` / `l` 表示 physical side。
+- Border line、overflow clip margin、scroll margin 和 scroll padding 当前使用同一套全局 direction map:`x` / `y` 表示 physical axis / pair,`a` / `c` 表示 logical axis,`s` / `e` / `u` / `d` 表示 logical edge,`t` / `r` / `b` / `l` 表示 physical side。
 
 这份词典的作用是给后续迁移和新家族提供一个集中参考:先区分 physical side、logical axis 和 logical edge,再由每个属性族决定是否采用以及是否迁移旧写法。Spacing、inset 和 radius side 的旧 `xs` / `xe` / `ys` / `ye`、旧 helper-level `is` / `ie` / `bs` / `be` logical side 写法,以及旧 radius corner `us` / `ue` / `ds` / `de` 已由对应 spec 明确移除;其他历史实现不会因为这份词典自动失效。
 
 ## 设计守则
 
-- `b` 只表示 physical bottom,不表示 block。block 语义使用 `y`、`u` 或 `d`。
-- `x` / `y` 只表示 logical axis 或 pair,不表示 physical horizontal / vertical。
+- `b` 只表示 physical bottom,不表示 block。block axis 语义使用 `c`;block edge 语义使用 `u` 或 `d`。
+- `x` / `y` 只表示 physical axis 或 pair,不表示 logical inline / block。
+- `a` / `c` 只表示 logical inline / block axis。
 - `s` / `e` 只表示 inline-start / inline-end logical edge。
 - `u` / `d` 只表示 block-start / block-end logical edge。
 - Logical corner pair 中的 `s` / `e` 是 CSS logical corner 属性名里的 start / end slot,只在 `ss` / `se` / `es` / `ee` 这种 corner 组合里成立。
-- 物理 pair 不使用 `x` / `y`;需要 left + right 或 top + bottom 时显式组合 physical side token,除非某个家族另有已批准 shorthand。
+- 支持 pair shorthand 的 family 中,`x` 表示 left + right,`y` 表示 top + bottom;不支持 pair shorthand 的 family 应使用对应 side token 或完整 CSS property term。
 - 新短码不是自动全局开启。每个家族必须单独确认 canonical、移除项、兼容 alias、冲突合并和文档迁移。

@@ -683,7 +683,14 @@ function ColorRampPreview({ rows }: { rows: readonly PaletteSwatchRow[] }) {
 }
 
 function cssPropertyFromRow(row: GeneratedGuidanceRow) {
-  return row.css?.match(/^([^:;]+):/)?.[1];
+  const properties =
+    row.css
+      ?.split(";")
+      .map((declaration) => declaration.trim())
+      .filter(Boolean)
+      .map((declaration) => declaration.match(/^([^:;]+):/)?.[1] ?? "")
+      .filter(Boolean) ?? [];
+  return properties.length ? properties.join(" + ") : undefined;
 }
 
 function cssPropertyReferenceSections(rows: readonly GeneratedGuidanceRow[]): RuleReferenceSubgroup[] {
@@ -736,7 +743,7 @@ const borderSupportedRows = withAdditionalRows(borderGuidanceRows, [
   borderReferenceRow("border:[2px_solid_#0f766e]", "border:2px solid #0f766e;", "Uses bracket syntax for a complete CSS border shorthand."),
   borderReferenceRow("border:$value", "border:var(--value);", "Reads the complete border shorthand from a value-side CSS variable."),
   borderReferenceRow("border:$value|2px_solid_#0f766e", "border:var(--value, 2px solid #0f766e);", "Reads a CSS variable and falls back to a complete border shorthand when the variable is unset."),
-  borderReferenceRow("border-x:[2px_solid_#0f766e]", "border-inline:2px solid #0f766e;", "Uses bracket syntax for the inline-axis border shorthand."),
+  borderReferenceRow("border-a:[2px_solid_#0f766e]", "border-inline:2px solid #0f766e;", "Uses bracket syntax for the logical inline-axis border shorthand."),
   borderReferenceRow("border-u:$value", "border-block-start:var(--value);", "Reads a logical block-start border shorthand from a value-side CSS variable."),
 ]);
 const borderGlobalRows = globalKeywordValues.map((value) => borderInputRow("border", "border", value, value, cascadeGuidance("border", value)));
@@ -750,7 +757,7 @@ const borderWidthSupportedRows = withAdditionalRows(borderWidthGuidanceRows, [
   borderInputRow("border-width", "border-width", "[3px]", "3px", "Uses bracket syntax for an exact border width."),
   borderInputRow("border-width", "border-width", "$value", "var(--value)", "Reads border-width from a value-side CSS variable."),
   borderInputRow("border-width", "border-width", "$value|3px", "var(--value, 3px)", "Reads a CSS variable and falls back to 3px when the variable is unset."),
-  borderInputRow("border-x-width", "border-inline-width", "[3px]", "3px", "Uses bracket syntax for an exact inline-axis border width."),
+  borderInputRow("border-a-width", "border-inline-width", "[3px]", "3px", "Uses bracket syntax for an exact logical inline-axis border width."),
   borderInputRow("border-u-width", "border-block-start-width", "$value", "var(--value)", "Reads a logical block-start border width from a value-side CSS variable."),
 ]);
 const borderWidthGlobalRows = globalKeywordValues.map((value) => borderInputRow("border-width", "border-width", value, value, cascadeGuidance("border-width", value)));
@@ -765,7 +772,7 @@ const borderStyleSupportedRows = [
   borderInputRow("border-style", "border-style", "[dashed]", "dashed", "Uses bracket syntax for an exact border-style value."),
   borderInputRow("border-style", "border-style", "$value", "var(--value)", "Reads border-style from a value-side CSS variable."),
   borderInputRow("border-style", "border-style", "$value|dotted", "var(--value, dotted)", "Reads a CSS variable and falls back to dotted when the variable is unset."),
-  borderInputRow("border-x-style", "border-inline-style", "$value", "var(--value)", "Reads an inline-axis border style from a value-side CSS variable."),
+  borderInputRow("border-a-style", "border-inline-style", "$value", "var(--value)", "Reads a logical inline-axis border style from a value-side CSS variable."),
   borderInputRow("border-u-style", "border-block-start-style", "[dashed]", "dashed", "Uses bracket syntax for an exact logical block-start border style."),
 ];
 const borderStyleGlobalRows = borderStyleGuidanceRows.filter((row) => isGlobalKeywordValue(row.value));
@@ -800,7 +807,7 @@ const borderColorSupportedFormRows: GeneratedGuidanceRow[] = [
   borderColorInputRow("border-color", "border-color", "$value/50", "color-mix(in oklab, var(--value) 50%, transparent)", "Applies TeaCSS opacity syntax to a CSS variable color."),
   borderColorInputRow("border-color", "border-color", "[#abc]/30", "color-mix(in oklab, #abc 30%, transparent)", "Applies TeaCSS opacity syntax to a bracketed arbitrary color."),
   borderColorInputRow("border-t-color", "border-top-color", "blue-800", "var(--color-blue-800)", "Colors only the top border edge."),
-  borderColorInputRow("border-x-color", "border-inline-color", "pink-500", "var(--color-pink-500)", "Colors the inline axis border edges."),
+  borderColorInputRow("border-a-color", "border-inline-color", "pink-500", "var(--color-pink-500)", "Colors the logical inline-axis border edges."),
   borderColorInputRow("border-s-color", "border-inline-start-color", "jade-500", "var(--color-jade-500)", "Colors only the inline-start logical border edge."),
   borderColorInputRow("border-u-color", "border-block-start-color", "$value", "var(--value)", "Reads a logical block-start border color from a value-side CSS variable."),
 ];
@@ -839,7 +846,7 @@ function BorderColorTokenReference() {
 }
 
 const borderColorExampleBaseClassName = "border border-width:4 border-style:solid";
-const borderColorSourceHint = "border-color:black border-color:white border-t-color:pink-500 border-x-color:teal-500";
+const borderColorSourceHint = "border-color:black border-color:white border-t-color:pink-500 border-a-color:teal-500";
 
 function borderColorSample(className: string, children?: ReactNode, style?: CSSProperties): BorderSample {
   return {
@@ -854,7 +861,7 @@ const borderColorSamples = {
   arbitrary: borderColorSample("border-color:[lab(50%_40_59.5)]", "arbitrary", { color: "#fff" }),
   current: borderColorSample("border-color:current", "currentColor", { color: "#0f766e" }),
   functionColor: borderColorSample("border-color:rgb(0,0,0)", "color fn"),
-  inlineAxis: borderColorSample("border-x-color:teal-500", "inline"),
+  inlineAxis: borderColorSample("border-a-color:teal-500", "inline"),
   inlineStart: borderColorSample("border-s-color:jade-500", "inline start"),
   named: borderColorSample("border-color:red", "named color"),
   opacityArbitrary: borderColorSample("border-color:[#abc]/30", "30% alpha"),
@@ -994,9 +1001,9 @@ const borderExampleGroups: readonly CoreExampleGroup<BorderSample>[] = [
     samples: [borderSample("border", "default"), borderSample("border border-color:current", "current")],
   },
   {
-    title: "Logical axes",
-    note: "border-x maps to border-inline, and border-y maps to border-block. Use them when both edges on an axis move with writing mode.",
-    samples: [borderSample("border-x border-color:teal-500", "inline"), borderSample("border-y border-color:blue-500", "block")],
+    title: "Axis pairs",
+    note: "border-x/y target physical left/right and top/bottom pairs; border-a/c target logical inline/block axes.",
+    samples: [borderSample("border-x border-color:teal-500", "physical x"), borderSample("border-y border-color:blue-500", "physical y"), borderSample("border-a border-color:jade-500", "inline"), borderSample("border-c border-color:pink-500", "block")],
   },
   {
     title: "Physical sides",
@@ -1014,11 +1021,11 @@ const borderExampleGroups: readonly CoreExampleGroup<BorderSample>[] = [
     samples: [borderSample("border:[2px_solid_#0f766e]", "shorthand"), borderSample("border:$panelBorder|2px_solid_#0f766e", "fallback")],
   },
 ];
-const borderExamplesNote = "Each example focuses on one border authoring form: default border, logical axes, physical sides, logical sides, and complete shorthand values.";
+const borderExamplesNote = "Each example focuses on one border authoring form: default border, axis pairs, physical sides, logical sides, and complete shorthand values.";
 const borderReferenceNote = "Bare border shorthands, complete border shorthand forms, directional border forms, and global keywords. Open when you need the full generated surface.";
 
 function BorderExamplesSection() {
-  return <CoreExampleGroups groups={borderExampleGroups} listAttribute="data-border-example-list" renderSamples={(group) => <BorderSamples samples={group.samples} />} rowAttribute="data-border-example-row" sourceHint="border:[2px_solid_#0f766e] border-x border-color:teal-500" />;
+  return <CoreExampleGroups groups={borderExampleGroups} listAttribute="data-border-example-list" renderSamples={(group) => <BorderSamples samples={group.samples} />} rowAttribute="data-border-example-row" sourceHint="border:[2px_solid_#0f766e] border-x border-a border-color:teal-500" />;
 }
 
 const borderWidthExampleGroups: readonly CoreExampleGroup<BorderSample>[] = [
@@ -1030,7 +1037,7 @@ const borderWidthExampleGroups: readonly CoreExampleGroup<BorderSample>[] = [
   {
     title: "Directional widths",
     note: "Physical and logical edge prefixes change one side or axis while the bare border keeps the remaining edges visible.",
-    samples: [borderSample("border border-t-width:3 border-color:blue-500", "top"), borderSample("border border-x-width:3 border-color:pink-500", "inline"), borderSample("border border-u-width:3 border-color:jade-500", "block start")],
+    samples: [borderSample("border border-t-width:3 border-color:blue-500", "top"), borderSample("border border-x-width:3 border-color:pink-500", "physical x"), borderSample("border border-a-width:3 border-color:teal-500", "inline"), borderSample("border border-u-width:3 border-color:jade-500", "block start")],
   },
   {
     title: "Supported value forms",
@@ -1074,7 +1081,7 @@ function BorderStyleExamplesSection() {
 
 export function BorderDemo() {
   return (
-    <DemoCanvasWithReference title="border" intro="Bare border turns on a 1px solid border. Direction prefixes choose the full box, logical axes, physical sides, or logical sides." examplesNote={borderExamplesNote} reference={<BorderTokenReference />} referenceNote={borderReferenceNote}>
+    <DemoCanvasWithReference title="border" intro="Bare border turns on a 1px solid border. Direction prefixes choose the full box, physical pairs, logical axes, physical sides, or logical sides." examplesNote={borderExamplesNote} reference={<BorderTokenReference />} referenceNote={borderReferenceNote}>
       <BorderExamplesSection />
     </DemoCanvasWithReference>
   );

@@ -1017,7 +1017,7 @@ export function OverflowDemo() {
     <GuidedContextDemo
       title="overflow"
       intro="Controls how content past the box edge is clipped, scrollable, or allowed to paint outside."
-      note="Use overflow for both axes. Use overflow-x for inline-axis overflow and overflow-y for block-axis overflow when only one direction needs a different behavior."
+      note="Use overflow for both axes. Use overflow-x for horizontal overflow and overflow-y for vertical overflow when only one direction needs a different behavior."
       rows={rows}
       exampleGroups={[
         {
@@ -1046,8 +1046,8 @@ export function OverflowDemo() {
           ],
         },
         {
-          title: "Inline overflow with overflow-x",
-          note: "overflow-x targets horizontal overflow, so wide inline content can scroll, clip, or remain visible without changing the block axis.",
+          title: "Horizontal overflow with overflow-x",
+          note: "overflow-x targets horizontal overflow, so wide content can scroll, clip, or remain visible without changing vertical overflow.",
           samples: [
             {
               key: "overflow-inline",
@@ -1068,7 +1068,7 @@ export function OverflowDemo() {
           ],
         },
         {
-          title: "Block overflow with overflow-y",
+          title: "Vertical overflow with overflow-y",
           note: "overflow-y targets vertical overflow, useful for panels, lists, and other boxes where height is constrained.",
           samples: [
             {
@@ -1133,18 +1133,28 @@ export function OverflowAnchorDemo() {
 }
 
 function overflowClipMarginGuideStyles(className: string): CSSProperties[] {
-  const direction = /^overflow-m(?:-(x|y|s|e|u|d|t|r|b|l))?:/.exec(className)?.[1] ?? "";
+  const direction = /^overflow-m(?:-(x|y|a|c|s|e|u|d|t|r|b|l))?:/.exec(className)?.[1] ?? "";
   const base: CSSProperties = { position: "absolute", background: "#f59e0b", borderRadius: 2, opacity: 0.85, pointerEvents: "none" };
+  const leftSide = { ...base, top: 6, bottom: 6, left: 5, width: 4 };
+  const rightSide = { ...base, top: 6, bottom: 6, right: 5, width: 4 };
+  const topSide = { ...base, top: 5, left: 6, right: 6, height: 4 };
+  const bottomSide = { ...base, bottom: 5, left: 6, right: 6, height: 4 };
   const inlineStart = { ...base, insetBlock: 6, insetInlineStart: 5, width: 4 };
   const inlineEnd = { ...base, insetBlock: 6, insetInlineEnd: 5, width: 4 };
   const blockStart = { ...base, insetBlockStart: 5, insetInline: 6, height: 4 };
   const blockEnd = { ...base, insetBlockEnd: 5, insetInline: 6, height: 4 };
-  if (direction === "x") return [inlineStart, inlineEnd];
-  if (direction === "y") return [blockStart, blockEnd];
-  if (direction === "s" || direction === "l") return [inlineStart];
-  if (direction === "e" || direction === "r") return [inlineEnd];
-  if (direction === "u" || direction === "t") return [blockStart];
-  if (direction === "d" || direction === "b") return [blockEnd];
+  if (direction === "x") return [leftSide, rightSide];
+  if (direction === "y") return [topSide, bottomSide];
+  if (direction === "a") return [inlineStart, inlineEnd];
+  if (direction === "c") return [blockStart, blockEnd];
+  if (direction === "s") return [inlineStart];
+  if (direction === "e") return [inlineEnd];
+  if (direction === "u") return [blockStart];
+  if (direction === "d") return [blockEnd];
+  if (direction === "l") return [leftSide];
+  if (direction === "r") return [rightSide];
+  if (direction === "t") return [topSide];
+  if (direction === "b") return [bottomSide];
   return [];
 }
 
@@ -1206,10 +1216,12 @@ export function OverflowClipMarginDemo() {
           <OverflowClipMarginSample className="overflow-m:[1rem]" />
         </div>
       </DemoSection>
-      <DemoSection label="Logical axes" note="Logical axis prefixes match spacing: overflow-m-x writes the inline axis, and overflow-m-y writes the block axis.">
+      <DemoSection label="Axis pairs" note="overflow-m-x/y write physical left/right and top/bottom pairs; overflow-m-a/c write logical inline/block axes.">
         <div className={demoSampleGridClassName}>
-          <OverflowClipMarginSample className="overflow-m-x:4">inline axis</OverflowClipMarginSample>
-          <OverflowClipMarginSample className="overflow-m-y:4">block axis</OverflowClipMarginSample>
+          <OverflowClipMarginSample className="overflow-m-x:4">physical x</OverflowClipMarginSample>
+          <OverflowClipMarginSample className="overflow-m-y:4">physical y</OverflowClipMarginSample>
+          <OverflowClipMarginSample className="overflow-m-a:4">logical inline</OverflowClipMarginSample>
+          <OverflowClipMarginSample className="overflow-m-c:4">logical block</OverflowClipMarginSample>
         </div>
       </DemoSection>
       <DemoSection label="Logical edges" note="Logical edge prefixes match spacing: s/e are inline-start/end, and u/d are block-start/end.">

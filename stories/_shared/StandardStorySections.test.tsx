@@ -167,10 +167,12 @@ describe("StandardGeneratedTokenReference", () => {
 
   it("labels inset references by CSS property while preserving TeaCSS prefix groups", () => {
     const rows = [
-      standardGeneratedReferenceRow("i-y:auto", "inset-block:auto;", "Leaves the block axis auto."),
+      standardGeneratedReferenceRow("i-y:auto", "top:auto;bottom:auto;", "Leaves physical top and bottom auto."),
       standardGeneratedReferenceRow("i-r:-2x", "right:calc(var(--spacing-2x) * -1);", "Offsets the right edge negatively."),
       standardGeneratedReferenceRow("i:4", "inset:calc(var(--spacing) * 4);", "Offsets all edges."),
-      standardGeneratedReferenceRow("i-x:2", "inset-inline:calc(var(--spacing) * 2);", "Offsets inline logical edges."),
+      standardGeneratedReferenceRow("i-x:2", "left:calc(var(--spacing) * 2);right:calc(var(--spacing) * 2);", "Offsets physical left and right edges."),
+      standardGeneratedReferenceRow("i-a:2", "inset-inline:calc(var(--spacing) * 2);", "Offsets inline logical edges."),
+      standardGeneratedReferenceRow("i-c:3", "inset-block:calc(var(--spacing) * 3);", "Offsets block logical edges."),
       standardGeneratedReferenceRow("i-t:1/2", "top:50%;", "Offsets top by half."),
       standardGeneratedReferenceRow("i-s:$gap", "inset-inline-start:var(--gap);", "Reads the logical inline start edge from a variable."),
       standardGeneratedReferenceRow("i-u:[2ch]", "inset-block-start:2ch;", "Uses an exact logical block start inset."),
@@ -188,12 +190,16 @@ describe("StandardGeneratedTokenReference", () => {
     expect(html.includes('data-reference-subgroup="i"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="i-x"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="i-y"')).toEqual(true);
+    expect(html.includes('data-reference-subgroup="i-a"')).toEqual(true);
+    expect(html.includes('data-reference-subgroup="i-c"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="i-t"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="i-s"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="i-e"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="i-u"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="i-d"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="start"')).toEqual(false);
+    expect(html.includes(">left + right</p>")).toEqual(true);
+    expect(html.includes(">top + bottom</p>")).toEqual(true);
     expect(html.includes(">inset-inline</p>")).toEqual(true);
     expect(html.includes(">inset-block</p>")).toEqual(true);
     expect(html.includes(">inset-inline-start</p>")).toEqual(true);
@@ -202,8 +208,10 @@ describe("StandardGeneratedTokenReference", () => {
     expect(html.includes(">inset-block-end</p>")).toEqual(true);
     expect(html.includes(">i-x</p>")).toEqual(false);
     expect(html.includes(">i-y</p>")).toEqual(false);
+    expect(html.includes(">i-a</p>")).toEqual(false);
+    expect(html.includes(">i-c</p>")).toEqual(false);
     expect(html.includes(">i-s</p>")).toEqual(false);
     expect(html.includes(">i-d</p>")).toEqual(false);
-    expect(tokenListCount(html)).toEqual(11);
+    expect(tokenListCount(html)).toEqual(13);
   });
 });

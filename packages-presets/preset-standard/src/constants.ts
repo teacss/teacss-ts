@@ -217,6 +217,7 @@ export const tabSizeValues = ["0", "1", "2", "4", "8"] as const;
 export const backgroundPositionValues = [...placementKeywords, ...globalKeywords] as const;
 export const backgroundPositionXValues = ["left", "center", "right", ...globalKeywords] as const;
 export const backgroundPositionYValues = ["top", "center", "bottom", ...globalKeywords] as const;
+export const backgroundPositionLogicalValues = ["start", "end", "center", ...globalKeywords] as const;
 // W3C `<blend-mode>` (16 modes). Globals via the dynamic fallback.
 export const backgroundBlendModeValues = ["normal", "multiply", "screen", "overlay", "darken", "lighten", "color-dodge", "color-burn", "hard-light", "soft-light", "difference", "exclusion", "hue", "saturation", "color", "luminosity"] as const;
 // W3C `scroll | fixed | local`. Globals via the dynamic fallback.
@@ -313,7 +314,7 @@ export const colorSchemeValues = ["normal", "dark", "light", "light-dark", "dark
 export const cursorValues = ["auto", "default", "none", "context-menu", "help", "pointer", "progress", "wait", "cell", "crosshair", "text", "vertical-text", "alias", "copy", "move", "no-drop", "not-allowed","grab", "grabbing", "all-scroll", "col-resize", "row-resize", "n-resize", "e-resize", "s-resize", "w-resize", "ne-resize", "nw-resize", "se-resize", "sw-resize", "ew-resize", "ns-resize", "nesw-resize", "nwse-resize", "zoom-in", "zoom-out", ...globalKeywords] as const;
 export const fieldSizingValues = ["fixed", "content", ...globalKeywords] as const;
 export const pointerEventsValues = ["auto", "none", "visiblePainted", "visibleFill", "visibleStroke", "visible", "painted", "fill", "stroke", "all", "bounding-box", ...globalKeywords] as const;
-export const resizeValues = ["none", "both", "horizontal", "vertical", "block", "inline", "x", "y", ...globalKeywords] as const;
+export const resizeValues = ["none", "both", "horizontal", "vertical", "block", "inline", ...globalKeywords] as const;
 export const scrollBehaviorValues = ["auto", "smooth", ...globalKeywords] as const;
 export const scrollSnapAlignValues = ["none", "start", "end", "center", ...globalKeywords] as const;
 export const scrollSnapStopValues = ["normal", "always", ...globalKeywords] as const;

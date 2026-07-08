@@ -32,7 +32,7 @@ function simpleCorpus() {
   const FRAC = ["1/2", "1/3", "2/3", "1/4", "3/4", "full"];
   const pairs = [];
   const add = (tw, tea) => pairs.push({ tw, tea });
-  for (const p of ["p", "px", "py", "pt", "pr", "pb", "pl", "m", "mx", "my", "mt", "mr", "mb", "ml", "gap", "gap-x", "gap-y"]) for (const n of SP) add(`${p}-${n}`, `${p}:${n}`);
+  for (const p of ["p", "px", "py", "pt", "pr", "pb", "pl", "m", "mx", "my", "mt", "mr", "mb", "ml", "gap", "gap-column", "gap-row"]) for (const n of SP) add(`${p}-${n}`, `${p}:${n}`);
   for (const p of ["w", "h", "min-w", "max-w", "min-h", "max-h"]) for (const n of SP) add(`${p}-${n}`, `${p}:${n}`);
   for (const p of ["w", "h"]) for (const f of FRAC) add(`${p}-${f}`, `${p}:${f}`);
   for (const [tw, tea] of [
@@ -209,7 +209,7 @@ const HEAVY_RECIPES = [
 function arbitraryBase() {
   const pairs = [];
   const add = (tw, tea) => pairs.push({ tw, tea });
-  for (const p of ["p", "px", "py", "pt", "pr", "pb", "pl", "m", "mx", "my", "mt", "mr", "mb", "ml", "gap", "gap-x", "gap-y"]) for (let n = 1; n <= 120; n++) add(`${p}-[${n}px]`, `${p}:[${n}px]`);
+  for (const p of ["p", "px", "py", "pt", "pr", "pb", "pl", "m", "mx", "my", "mt", "mr", "mb", "ml", "gap", "gap-column", "gap-row"]) for (let n = 1; n <= 120; n++) add(`${p}-[${n}px]`, `${p}:[${n}px]`);
   for (const p of ["w", "h", "min-w", "max-w", "min-h", "max-h"]) {
     for (let n = 1; n <= 100; n++) {
       add(`${p}-[${n}%]`, `${p}:[${n}%]`);

@@ -44,31 +44,37 @@ describe("height sizing rules", () => {
 });
 
 describe("logical inline-size rules", () => {
-  assertRule("x-size:4", ".x-size\\:4{inline-size:calc(var(--spacing) * 4);}");
-  assertRule("x-size:screen", ".x-size\\:screen{inline-size:100vw;}");
-  assertRule("x-size:$x|2px", ".x-size\\:\\$x\\|2px{inline-size:var(--x, 2px);}");
-  assertRule("x-size:4!", ".x-size\\:4\\!{inline-size:calc(var(--spacing) * 4) !important;}");
-  assertRule("x-size:none", "");
+  assertRule("a-size:4", ".a-size\\:4{inline-size:calc(var(--spacing) * 4);}");
+  assertRule("a-size:screen", ".a-size\\:screen{inline-size:100vw;}");
+  assertRule("a-size:$x|2px", ".a-size\\:\\$x\\|2px{inline-size:var(--x, 2px);}");
+  assertRule("a-size:4!", ".a-size\\:4\\!{inline-size:calc(var(--spacing) * 4) !important;}");
+  assertRule("a-size:none", "");
 
-  assertRule("min-x-size:4", ".min-x-size\\:4{min-inline-size:calc(var(--spacing) * 4);}");
-  assertRule("min-x-size:none", "");
-  assertRule("max-x-size:9c", ".max-x-size\\:9c{max-inline-size:var(--container-9c);}");
-  assertRule("max-x-size:none", ".max-x-size\\:none{max-inline-size:none;}");
+  assertRule("min-a-size:4", ".min-a-size\\:4{min-inline-size:calc(var(--spacing) * 4);}");
+  assertRule("min-a-size:none", "");
+  assertRule("max-a-size:9c", ".max-a-size\\:9c{max-inline-size:var(--container-9c);}");
+  assertRule("max-a-size:none", ".max-a-size\\:none{max-inline-size:none;}");
 
+  assertRule("x-size:4", "");
+  assertRule("min-x-size:4", "");
+  assertRule("max-x-size:4", "");
   assertRule("inline-size:4", "");
 });
 
 describe("logical block-size rules", () => {
-  assertRule("y-size:4", ".y-size\\:4{block-size:calc(var(--spacing) * 4);}");
-  assertRule("y-size:screen", ".y-size\\:screen{block-size:100vh;}");
-  assertRule("y-size:dvh", ".y-size\\:dvh{block-size:100dvh;}");
-  assertRule("y-size:none", "");
+  assertRule("c-size:4", ".c-size\\:4{block-size:calc(var(--spacing) * 4);}");
+  assertRule("c-size:screen", ".c-size\\:screen{block-size:100vh;}");
+  assertRule("c-size:dvh", ".c-size\\:dvh{block-size:100dvh;}");
+  assertRule("c-size:none", "");
 
-  assertRule("min-y-size:4", ".min-y-size\\:4{min-block-size:calc(var(--spacing) * 4);}");
-  assertRule("min-y-size:none", "");
-  assertRule("max-y-size:full", ".max-y-size\\:full{max-block-size:100%;}");
-  assertRule("max-y-size:none", ".max-y-size\\:none{max-block-size:none;}");
+  assertRule("min-c-size:4", ".min-c-size\\:4{min-block-size:calc(var(--spacing) * 4);}");
+  assertRule("min-c-size:none", "");
+  assertRule("max-c-size:full", ".max-c-size\\:full{max-block-size:100%;}");
+  assertRule("max-c-size:none", ".max-c-size\\:none{max-block-size:none;}");
 
+  assertRule("y-size:4", "");
+  assertRule("min-y-size:4", "");
+  assertRule("max-y-size:4", "");
   assertRule("block-size:4", "");
 });
 
@@ -77,14 +83,19 @@ describe("sizing merge behavior", () => {
   assertMerge(["min-w:4", "min-w:8"], "min-w:8");
   assertMerge(["max-h:4", "max-h:8"], "max-h:8");
 
-  assertMerge(["x-size:4", "w:8"], "w:8");
-  assertMerge(["w:8", "x-size:4"], "x-size:4");
-  assertMerge(["y-size:4", "h:8"], "h:8");
-  assertMerge(["min-w:8", "min-x-size:4"], "min-x-size:4");
-  assertMerge(["max-y-size:full", "max-h:8"], "max-h:8");
-  assertMerge(["max-h:8", "max-y-size:full"], "max-y-size:full");
+  assertMerge(["a-size:4", "a-size:8"], "a-size:8");
+  assertMerge(["c-size:4", "c-size:8"], "c-size:8");
+  assertMerge(["min-a-size:4", "min-a-size:8"], "min-a-size:8");
+  assertMerge(["max-c-size:full", "max-c-size:8"], "max-c-size:8");
 
-  assertMerge(["x-size:4!", "w:8"], "x-size:4!");
-  assertMerge(["x-size:4@hover", "w:8"], "x-size:4@hover w:8");
-  assertMerge(["w:8@hover", "x-size:4@hover"], "x-size:4@hover");
+  assertMerge(["a-size:4", "w:8"], "a-size:4 w:8");
+  assertMerge(["w:8", "a-size:4"], "w:8 a-size:4");
+  assertMerge(["c-size:4", "h:8"], "c-size:4 h:8");
+  assertMerge(["min-w:8", "min-a-size:4"], "min-w:8 min-a-size:4");
+  assertMerge(["max-c-size:full", "max-h:8"], "max-c-size:full max-h:8");
+  assertMerge(["max-h:8", "max-c-size:full"], "max-h:8 max-c-size:full");
+
+  assertMerge(["a-size:4!", "a-size:8"], "a-size:4!");
+  assertMerge(["a-size:4@hover", "a-size:8"], "a-size:4@hover a-size:8");
+  assertMerge(["a-size:4@hover", "a-size:8@hover"], "a-size:8@hover");
 });

@@ -9,8 +9,8 @@ describe("overflows demos", () => {
     const html = renderToStaticMarkup(<OverflowDemo />);
 
     expect(html.includes(">Both-axis overflow</h4>")).toEqual(true);
-    expect(html.includes(">Inline overflow with overflow-x</h4>")).toEqual(true);
-    expect(html.includes(">Block overflow with overflow-y</h4>")).toEqual(true);
+    expect(html.includes(">Horizontal overflow with overflow-x</h4>")).toEqual(true);
+    expect(html.includes(">Vertical overflow with overflow-y</h4>")).toEqual(true);
     expect(html.includes('data-overflow-sample="overflow-x:auto"')).toEqual(true);
     expect(html.includes('data-overflow-axis="inline"')).toEqual(true);
     expect(html.includes('data-family="css-keywords"')).toEqual(true);
@@ -34,11 +34,14 @@ describe("overflows demos", () => {
     const html = renderToStaticMarkup(<OverflowClipMarginDemo />);
 
     expect(html.includes(">Shorthand values</h4>")).toEqual(true);
-    expect(html.includes(">Logical axes</h4>")).toEqual(true);
+    expect(html.includes(">Axis pairs</h4>")).toEqual(true);
     expect(html.includes(">Logical edges</h4>")).toEqual(true);
     expect(html.includes(">Physical edges</h4>")).toEqual(true);
     expect(html.includes('data-overflow-clip-margin-sample="overflow-m:4"')).toEqual(true);
+    expect(html.includes('data-overflow-clip-margin-sample="overflow-m-a:4"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="overflow-m-x"')).toEqual(true);
+    expect(html.includes('data-reference-subgroup="overflow-m-a"')).toEqual(true);
+    expect(html.includes("overflow-clip-margin-left + overflow-clip-margin-right")).toEqual(true);
     expect(html.includes("overflow-clip-margin-inline")).toEqual(true);
   });
 

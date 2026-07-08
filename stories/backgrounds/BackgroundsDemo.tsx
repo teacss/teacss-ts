@@ -59,8 +59,8 @@ function backgroundGuidance(property: string, value: string, className: string) 
 
   if (property === "background-repeat") {
     if (value === "repeat" || value === "both") return "Tiles the image on both axes.";
-    if (value === "repeat-x" || value === "x") return "Repeats the image only across the inline axis.";
-    if (value === "repeat-y" || value === "y") return "Repeats the image only down the block axis.";
+    if (value === "repeat-x" || value === "x") return "Repeats the image only across the horizontal axis.";
+    if (value === "repeat-y" || value === "y") return "Repeats the image only down the vertical axis.";
     if (value === "no-repeat" || value === "none") return "Disables image tiling; the image is drawn once.";
     if (value === "space") return "Repeats whole tiles and distributes leftover space between them.";
     if (value === "round") return "Repeats tiles and scales them so they fit without clipping.";
@@ -72,12 +72,12 @@ function backgroundGuidance(property: string, value: string, className: string) 
     return `Anchors the image to the ${value} side of the background positioning area.`;
   }
   if (property === "background-position-x") {
-    if (value === "left" || value === "center" || value === "right") return `Anchors the image on the inline axis at ${value}.`;
-    if (value.startsWith("[")) return "Uses bracket syntax for an exact inline-axis background position.";
+    if (value === "left" || value === "center" || value === "right") return `Anchors the image on the horizontal axis at ${value}.`;
+    if (value.startsWith("[")) return "Uses bracket syntax for an exact horizontal background position.";
   }
   if (property === "background-position-y") {
-    if (value === "top" || value === "center" || value === "bottom") return `Anchors the image on the block axis at ${value}.`;
-    if (value.startsWith("[")) return "Uses bracket syntax for an exact block-axis background position.";
+    if (value === "top" || value === "center" || value === "bottom") return `Anchors the image on the vertical axis at ${value}.`;
+    if (value.startsWith("[")) return "Uses bracket syntax for an exact vertical background position.";
   }
 
   if (property === "background-size") {
@@ -382,7 +382,7 @@ const backgroundRepeatExampleGroups = [
   },
   {
     title: "Single axis",
-    note: "repeat-x and x repeat only across the inline axis. Repeats the image only across the inline axis. repeat-y and y repeat only down the block axis.",
+    note: "repeat-x and x repeat only across the horizontal axis. repeat-y and y repeat only down the vertical axis.",
     samples: [backgroundRepeatSamples[1], backgroundRepeatSamples[2], backgroundRepeatSamples[7], backgroundRepeatSamples[8]],
   },
   {
@@ -520,8 +520,8 @@ const backgroundPositionXSamples = [
 
 const backgroundPositionXExampleGroups = [
   {
-    title: "Inline-axis anchors",
-    note: "left, center, and right move only the inline coordinate. The block coordinate can still come from background-position-y or the browser default.",
+    title: "Horizontal anchors",
+    note: "left, center, and right move only the horizontal coordinate. The vertical coordinate can still come from background-position-y or the browser default.",
     samples: backgroundPositionXSamples.slice(0, 3),
   },
   {
@@ -531,7 +531,7 @@ const backgroundPositionXExampleGroups = [
   },
   {
     title: "Global keywords",
-    note: "CSS-wide values inherit or reset only the inline coordinate.",
+    note: "CSS-wide values inherit or reset only the horizontal coordinate.",
     samples: backgroundPositionXSamples.slice(4),
   },
 ] as const satisfies readonly BackgroundExampleGroup[];
@@ -547,8 +547,8 @@ const backgroundPositionYSamples = [
 
 const backgroundPositionYExampleGroups = [
   {
-    title: "Block-axis anchors",
-    note: "top, center, and bottom move only the block coordinate. The inline coordinate can still come from background-position-x or the browser default.",
+    title: "Vertical anchors",
+    note: "top, center, and bottom move only the vertical coordinate. The horizontal coordinate can still come from background-position-x or the browser default.",
     samples: backgroundPositionYSamples.slice(0, 3),
   },
   {
@@ -558,13 +558,13 @@ const backgroundPositionYExampleGroups = [
   },
   {
     title: "Global keywords",
-    note: "CSS-wide values inherit or reset only the block coordinate.",
+    note: "CSS-wide values inherit or reset only the vertical coordinate.",
     samples: backgroundPositionYSamples.slice(4),
   },
 ] as const satisfies readonly BackgroundExampleGroup[];
 
-const backgroundPositionXExamplesNote = "Each example changes only the inline-axis background position while the block axis stays centered.";
-const backgroundPositionYExamplesNote = "Each example changes only the block-axis background position while the inline axis stays centered.";
+const backgroundPositionXExamplesNote = "Each example changes only the horizontal background position while the vertical axis stays centered.";
+const backgroundPositionYExamplesNote = "Each example changes only the vertical background position while the horizontal axis stays centered.";
 const backgroundPositionXReferenceNote = "CSS keywords, TeaCSS-supported forms, and global keywords for background-position-x.";
 const backgroundPositionYReferenceNote = "CSS keywords, TeaCSS-supported forms, and global keywords for background-position-y.";
 
@@ -926,7 +926,7 @@ export function BackgroundPositionXDemo() {
   return (
     <DemoCanvasWithReference
       title="background-position-x"
-      intro="Moves only the inline-axis coordinate of a background image. Pair it with background-position-y when both axes need explicit control."
+      intro="Moves only the horizontal coordinate of a background image. Pair it with background-position-y when both axes need explicit control."
       examplesNote={backgroundPositionXExamplesNote}
       reference={<BackgroundPositionXTokenReference />}
       referenceNote={backgroundPositionXReferenceNote}
@@ -941,7 +941,7 @@ export function BackgroundPositionYDemo() {
   return (
     <DemoCanvasWithReference
       title="background-position-y"
-      intro="Moves only the block-axis coordinate of a background image. Pair it with background-position-x when both axes need explicit control."
+      intro="Moves only the vertical coordinate of a background image. Pair it with background-position-x when both axes need explicit control."
       examplesNote={backgroundPositionYExamplesNote}
       reference={<BackgroundPositionYTokenReference />}
       referenceNote={backgroundPositionYReferenceNote}

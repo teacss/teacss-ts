@@ -7,8 +7,8 @@ describe("overflow", () => {
   assertRule("overflow:overlay", ".overflow\\:overlay{overflow:overlay;}");
   assertRule("overflow-x:scroll", ".overflow-x\\:scroll{overflow-x:scroll;}");
   assertRule("overflow-y:auto", ".overflow-y\\:auto{overflow-y:auto;}");
-  assertRule("overflow-block:clip", ".overflow-block\\:clip{overflow-block:clip;}");
-  assertRule("overflow-inline:auto", ".overflow-inline\\:auto{overflow-inline:auto;}");
+  assertRule("overflow-c:clip", ".overflow-c\\:clip{overflow-block:clip;}");
+  assertRule("overflow-a:auto", ".overflow-a\\:auto{overflow-inline:auto;}");
 
   assertRule("overflow:[clip]", ".overflow\\:\\[clip\\]{overflow:clip;}");
   assertRule("overflow:[hidden_scroll]", ".overflow\\:\\[hidden_scroll\\]{overflow:hidden scroll;}");
@@ -16,25 +16,27 @@ describe("overflow", () => {
 
   assertRule("overflow-x:[clip]", ".overflow-x\\:\\[clip\\]{overflow-x:clip;}");
   assertRule("overflow-y:$x", ".overflow-y\\:\\$x{overflow-y:var(--x);}");
-  assertRule("overflow-block:[hidden]", ".overflow-block\\:\\[hidden\\]{overflow-block:hidden;}");
-  assertRule("overflow-inline:$x", ".overflow-inline\\:\\$x{overflow-inline:var(--x);}");
+  assertRule("overflow-c:[hidden]", ".overflow-c\\:\\[hidden\\]{overflow-block:hidden;}");
+  assertRule("overflow-a:$x", ".overflow-a\\:\\$x{overflow-inline:var(--x);}");
 
   assertRule("overflow:inherit", ".overflow\\:inherit{overflow:inherit;}");
   assertRule("overflow-x:inherit", ".overflow-x\\:inherit{overflow-x:inherit;}");
   assertRule("overflow-y:initial", ".overflow-y\\:initial{overflow-y:initial;}");
-  assertRule("overflow-block:inherit", ".overflow-block\\:inherit{overflow-block:inherit;}");
-  assertRule("overflow-inline:unset", ".overflow-inline\\:unset{overflow-inline:unset;}");
+  assertRule("overflow-c:inherit", ".overflow-c\\:inherit{overflow-block:inherit;}");
+  assertRule("overflow-a:unset", ".overflow-a\\:unset{overflow-inline:unset;}");
 
   assertRule("overflow:foo", "");
-  assertRule("overflow-block:foo", "");
+  assertRule("overflow-c:foo", "");
+  assertRule("overflow-block:clip", "");
+  assertRule("overflow-inline:auto", "");
 
   assertMerge(["overflow:hidden", "overflow-x:scroll"], "overflow:hidden overflow-x:scroll");
   assertMerge(["overflow-x:scroll", "overflow:hidden"], "overflow:hidden");
-  assertMerge(["overflow:hidden", "overflow-block:clip"], "overflow:hidden overflow-block:clip");
-  assertMerge(["overflow-block:clip", "overflow:hidden"], "overflow:hidden");
+  assertMerge(["overflow:hidden", "overflow-c:clip"], "overflow:hidden overflow-c:clip");
+  assertMerge(["overflow-c:clip", "overflow:hidden"], "overflow:hidden");
   assertMerge(["overflow:hidden", "overflow:auto"], "overflow:auto");
   assertMerge(["overflow-x:hidden", "overflow-x:scroll"], "overflow-x:scroll");
-  assertMerge(["overflow-block:hidden", "overflow-block:clip"], "overflow-block:clip");
+  assertMerge(["overflow-c:hidden", "overflow-c:clip"], "overflow-c:clip");
   assertMerge(["overflow:hidden!", "overflow-x:scroll"], "overflow:hidden!");
   assertMerge(["overflow-x:scroll", "overflow:hidden!"], "overflow:hidden!");
   assertMerge(["overflow:hidden@hover", "overflow-x:scroll"], "overflow:hidden@hover overflow-x:scroll");
@@ -48,8 +50,10 @@ describe("overflow-anchor / overflow-m", () => {
   assertRule("overflow-m:5", ".overflow-m\\:5{overflow-clip-margin:5px;}");
   assertRule("overflow-m:content-box", ".overflow-m\\:content-box{overflow-clip-margin:content-box;}");
   assertRule("overflow-m:[10px]", ".overflow-m\\:\\[10px\\]{overflow-clip-margin:10px;}");
-  assertRule("overflow-m-x:5", ".overflow-m-x\\:5{overflow-clip-margin-inline:5px;}");
-  assertRule("overflow-m-y:2", ".overflow-m-y\\:2{overflow-clip-margin-block:2px;}");
+  assertRule("overflow-m-x:5", ".overflow-m-x\\:5{overflow-clip-margin-left:5px;overflow-clip-margin-right:5px;}");
+  assertRule("overflow-m-y:2", ".overflow-m-y\\:2{overflow-clip-margin-top:2px;overflow-clip-margin-bottom:2px;}");
+  assertRule("overflow-m-a:5", ".overflow-m-a\\:5{overflow-clip-margin-inline:5px;}");
+  assertRule("overflow-m-c:2", ".overflow-m-c\\:2{overflow-clip-margin-block:2px;}");
   assertRule("overflow-m-u:content-box", ".overflow-m-u\\:content-box{overflow-clip-margin-block-start:content-box;}");
   assertRule("overflow-m-e:[1rem]", ".overflow-m-e\\:\\[1rem\\]{overflow-clip-margin-inline-end:1rem;}");
   assertRule("overflow-m-s:5", ".overflow-m-s\\:5{overflow-clip-margin-inline-start:5px;}");
@@ -65,7 +69,9 @@ describe("overflow-anchor / overflow-m", () => {
   assertMerge(["overflow-m:4", "overflow-m-x:8"], "overflow-m:4 overflow-m-x:8");
   assertMerge(["overflow-m-x:8", "overflow-m:4"], "overflow-m:4");
   assertMerge(["overflow-m-x:4", "overflow-m-l:8"], "overflow-m-x:4 overflow-m-l:8");
-  assertMerge(["overflow-m-l:8", "overflow-m-x:4"], "overflow-m-l:8 overflow-m-x:4");
+  assertMerge(["overflow-m-l:8", "overflow-m-x:4"], "overflow-m-x:4");
+  assertMerge(["overflow-m-a:4", "overflow-m-e:8"], "overflow-m-a:4 overflow-m-e:8");
+  assertMerge(["overflow-m-e:8", "overflow-m-a:4"], "overflow-m-a:4");
 });
 
 describe("text-overflow", () => {

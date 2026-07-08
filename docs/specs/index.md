@@ -9,6 +9,7 @@ The current v0 language and status overview lives in [`docs/proposals/v00-teacss
 - Each spec traces back to a proposal: filename is `v<NN>.<seq>-<slug>.md`, where `<NN>` is the source proposal's number and `<seq>` is a zero-padded sequence within that proposal.
 - Use lowercase kebab-case slugs.
 - Each spec should include requirements, examples, expected output, verification, and acceptance criteria.
+- Each spec should include a post-implementation test cleanup note: after implementation, delete redundant test cases that only covered old spelling, duplicated matrices, or temporary migration scaffolding.
 - Specs describe behavior that should be locked by tests; keep tradeoffs and pending direction in `docs/proposals/`.
 - Mutable attributes (priority, status) live in the spec body and this index, never in the filename.
 - Update this index when adding or removing spec files.

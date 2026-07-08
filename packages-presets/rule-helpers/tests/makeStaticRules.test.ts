@@ -31,7 +31,7 @@ describe("makeShorthandRules", () => {
   });
 
   it("uses a property override", () => {
-    expect(makeShorthandRules("rule-x", "1px solid currentColor", { property: "column-rule" })).toEqual([["rule-x", { "column-rule": "1px solid currentColor" }, { layer: LAYER_PRIMITIVES }]]);
+    expect(makeShorthandRules("rule-column", "1px solid currentColor", { property: "column-rule" })).toEqual([["rule-column", { "column-rule": "1px solid currentColor" }, { layer: LAYER_PRIMITIVES }]]);
   });
 
   it("merges extra metadata while keeping the primitives layer", () => {

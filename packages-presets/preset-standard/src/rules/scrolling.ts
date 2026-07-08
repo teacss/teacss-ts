@@ -48,8 +48,8 @@ export const scrolling: Rule<Theme>[] = [
   ...makeStaticRules("overscroll-behavior", constants.overscrollBehaviorValues),
   ...makeStaticRules("overscroll-behavior-x", constants.overscrollBehaviorValues),
   ...makeStaticRules("overscroll-behavior-y", constants.overscrollBehaviorValues),
-  ...makeStaticRules("overscroll-behavior-block", constants.overscrollBehaviorValues),
-  ...makeStaticRules("overscroll-behavior-inline", constants.overscrollBehaviorValues),
+  ...makeStaticRules("overscroll-behavior-a", constants.overscrollBehaviorValues, { property: "overscroll-behavior-inline" }),
+  ...makeStaticRules("overscroll-behavior-c", constants.overscrollBehaviorValues, { property: "overscroll-behavior-block" }),
   ...makeStaticRules("snap-type", constants.scrollSnapTypeValues, { valueMap: snapTypeMap, property: "scroll-snap-type" }),
   ...makeStaticRules("snap-align", constants.scrollSnapAlignValues, { property: "scroll-snap-align" }),
   ...makeStaticRules("snap-stop", constants.scrollSnapStopValues, { property: "scroll-snap-stop" }),
@@ -63,16 +63,16 @@ export const scrolling: Rule<Theme>[] = [
   ...makeStaticRules("scroll-initial-target", constants.scrollInitialTargetValues),
 
   // scroll-margin / scroll-padding: spacing-scale, direction-suffixed, mirroring p/m.
-  [/^scroll-m(?:-(x|y|s|e|u|d|t|r|b|l))?:(.+)$/, directionSize("scroll-margin"), { autocomplete: ["scroll-m:<multiplier>", "scroll-m-(x|y|s|e|u|d|t|r|b|l):<multiplier>", "scroll-m:<num>"] }],
-  [/^scroll-p(?:-(x|y|s|e|u|d|t|r|b|l))?:(.+)$/, directionSize("scroll-padding"), { autocomplete: ["scroll-p:<multiplier>", "scroll-p-(x|y|s|e|u|d|t|r|b|l):<multiplier>", "scroll-p:<num>"] }],
+  [/^scroll-m(?:-(x|y|a|c|s|e|u|d|t|r|b|l))?:(.+)$/, directionSize("scroll-margin"), { autocomplete: ["scroll-m:<multiplier>", "scroll-m-(x|y|a|c|s|e|u|d|t|r|b|l):<multiplier>", "scroll-m:<num>"] }],
+  [/^scroll-p(?:-(x|y|a|c|s|e|u|d|t|r|b|l))?:(.+)$/, directionSize("scroll-padding"), { autocomplete: ["scroll-p:<multiplier>", "scroll-p-(x|y|a|c|s|e|u|d|t|r|b|l):<multiplier>", "scroll-p:<num>"] }],
 
   // Dynamic arbitrary-value / css-var fallbacks (static enums above win first; globals come from the enums).
   [/^scroll-behavior:(.+)$/, ([, v]) => ({ "scroll-behavior": h.bracket.cssvar(v) }), { autocomplete: "scroll-behavior:[]" }],
   [/^overscroll-behavior:(.+)$/, ([, v]) => ({ "overscroll-behavior": h.bracket.cssvar(v) }), { autocomplete: "overscroll-behavior:[]" }],
   [/^overscroll-behavior-x:(.+)$/, ([, v]) => ({ "overscroll-behavior-x": h.bracket.cssvar(v) }), { autocomplete: "overscroll-behavior-x:[]" }],
   [/^overscroll-behavior-y:(.+)$/, ([, v]) => ({ "overscroll-behavior-y": h.bracket.cssvar(v) }), { autocomplete: "overscroll-behavior-y:[]" }],
-  [/^overscroll-behavior-block:(.+)$/, ([, v]) => ({ "overscroll-behavior-block": h.bracket.cssvar(v) }), { autocomplete: "overscroll-behavior-block:[]" }],
-  [/^overscroll-behavior-inline:(.+)$/, ([, v]) => ({ "overscroll-behavior-inline": h.bracket.cssvar(v) }), { autocomplete: "overscroll-behavior-inline:[]" }],
+  [/^overscroll-behavior-a:(.+)$/, ([, v]) => ({ "overscroll-behavior-inline": h.bracket.cssvar(v) }), { autocomplete: "overscroll-behavior-a:[]" }],
+  [/^overscroll-behavior-c:(.+)$/, ([, v]) => ({ "overscroll-behavior-block": h.bracket.cssvar(v) }), { autocomplete: "overscroll-behavior-c:[]" }],
   [/^snap-type:(.+)$/, ([, v]) => ({ "scroll-snap-type": h.bracket.cssvar(v) }), { autocomplete: "snap-type:[]" }],
   [/^snap-align:(.+)$/, ([, v]) => ({ "scroll-snap-align": h.bracket.cssvar(v) }), { autocomplete: "snap-align:[]" }],
   [/^snap-stop:(.+)$/, ([, v]) => ({ "scroll-snap-stop": h.bracket.cssvar(v) }), { autocomplete: "snap-stop:[]" }],

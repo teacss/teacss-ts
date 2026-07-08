@@ -184,8 +184,10 @@ const groupedCssKeywordProperties = {
 const groupedPrefixReferenceProperties = {
   inset: [
     { title: "inset", dataValue: "i", prefix: "i:" },
-    { title: "inset-inline", dataValue: "i-x", prefix: "i-x:" },
-    { title: "inset-block", dataValue: "i-y", prefix: "i-y:" },
+    { title: "left + right", dataValue: "i-x", prefix: "i-x:" },
+    { title: "top + bottom", dataValue: "i-y", prefix: "i-y:" },
+    { title: "inset-inline", dataValue: "i-a", prefix: "i-a:" },
+    { title: "inset-block", dataValue: "i-c", prefix: "i-c:" },
     { title: "inset-inline-start", dataValue: "i-s", prefix: "i-s:" },
     { title: "inset-inline-end", dataValue: "i-e", prefix: "i-e:" },
     { title: "inset-block-start", dataValue: "i-u", prefix: "i-u:" },
@@ -197,8 +199,10 @@ const groupedPrefixReferenceProperties = {
   ],
   "overflow-clip-margin": [
     { title: "overflow-clip-margin", dataValue: "overflow-m", prefix: "overflow-m:" },
-    { title: "overflow-clip-margin-inline", dataValue: "overflow-m-x", prefix: "overflow-m-x:" },
-    { title: "overflow-clip-margin-block", dataValue: "overflow-m-y", prefix: "overflow-m-y:" },
+    { title: "overflow-clip-margin-left + overflow-clip-margin-right", dataValue: "overflow-m-x", prefix: "overflow-m-x:" },
+    { title: "overflow-clip-margin-top + overflow-clip-margin-bottom", dataValue: "overflow-m-y", prefix: "overflow-m-y:" },
+    { title: "overflow-clip-margin-inline", dataValue: "overflow-m-a", prefix: "overflow-m-a:" },
+    { title: "overflow-clip-margin-block", dataValue: "overflow-m-c", prefix: "overflow-m-c:" },
     { title: "overflow-clip-margin-inline-start", dataValue: "overflow-m-s", prefix: "overflow-m-s:" },
     { title: "overflow-clip-margin-inline-end", dataValue: "overflow-m-e", prefix: "overflow-m-e:" },
     { title: "overflow-clip-margin-block-start", dataValue: "overflow-m-u", prefix: "overflow-m-u:" },
@@ -247,9 +251,19 @@ function groupedPrefixReferenceSections(property: string, rows: readonly Generat
 }
 
 function cssPropertyFromReferenceRow(row: GeneratedGuidanceRow) {
-  const declaration = row.css?.split(";", 1)[0] ?? "";
-  const colonIndex = declaration.indexOf(":");
-  return colonIndex === -1 ? row.className.split(":", 1)[0] : declaration.slice(0, colonIndex);
+  const declarations = row.css
+    ?.split(";")
+    .map((declaration) => declaration.trim())
+    .filter(Boolean);
+  const properties =
+    declarations
+      ?.map((declaration) => {
+        const colonIndex = declaration.indexOf(":");
+        return colonIndex === -1 ? "" : declaration.slice(0, colonIndex);
+      })
+      .filter(Boolean) ?? [];
+  if (properties.length) return properties.join(" + ");
+  return row.className.split(":", 1)[0];
 }
 
 function classNamePrefix(row: GeneratedGuidanceRow) {

@@ -42,8 +42,10 @@ function scrollSpacingGuidance(kind: "margin" | "padding", className: string, va
   const prefix = className.slice(0, className.indexOf(":"));
   const directions: Record<string, string> = {
     [`scroll-${kind[0]}`]: `all sides of the ${target}`,
-    [`scroll-${kind[0]}-x`]: `the inline axis of the ${target}`,
-    [`scroll-${kind[0]}-y`]: `the block axis of the ${target}`,
+    [`scroll-${kind[0]}-x`]: `the physical left and right edges of the ${target}`,
+    [`scroll-${kind[0]}-y`]: `the physical top and bottom edges of the ${target}`,
+    [`scroll-${kind[0]}-a`]: `the logical inline axis of the ${target}`,
+    [`scroll-${kind[0]}-c`]: `the logical block axis of the ${target}`,
     [`scroll-${kind[0]}-t`]: `the physical top edge of the ${target}`,
     [`scroll-${kind[0]}-r`]: `the physical right edge of the ${target}`,
     [`scroll-${kind[0]}-b`]: `the physical bottom edge of the ${target}`,
@@ -256,10 +258,12 @@ export function ScrollPaddingDemo() {
           <ScrollPaddingSample className="scroll-p:8x" />
         </div>
       </DemoSection>
-      <DemoSection label="Logical axes" note="scroll-p-x:* writes the inline axis, while scroll-p-y:* writes the block axis.">
+      <DemoSection label="Axis pairs" note="scroll-p-x/y:* write physical left/right and top/bottom pairs; scroll-p-a/c:* write logical inline/block axes.">
         <div style={rulePreviewRow}>
           <ScrollPaddingSample className="scroll-p-x:4x" />
           <ScrollPaddingSample className="scroll-p-y:4x" vertical />
+          <ScrollPaddingSample className="scroll-p-a:4x" />
+          <ScrollPaddingSample className="scroll-p-c:4x" vertical />
         </div>
       </DemoSection>
       <DemoSection label="Logical edges" note="s/e target inline-start/end, and u/d target block-start/end.">
@@ -293,10 +297,12 @@ export function ScrollMarginDemo() {
           <ScrollMarginSample className="scroll-m:8x" />
         </div>
       </DemoSection>
-      <DemoSection label="Logical axes" note="scroll-m-x:* writes the inline axis, while scroll-m-y:* writes the block axis.">
+      <DemoSection label="Axis pairs" note="scroll-m-x/y:* write physical left/right and top/bottom pairs; scroll-m-a/c:* write logical inline/block axes.">
         <div style={rulePreviewRow}>
           <ScrollMarginSample className="scroll-m-x:4x" />
           <ScrollMarginSample className="scroll-m-y:4x" vertical />
+          <ScrollMarginSample className="scroll-m-a:4x" />
+          <ScrollMarginSample className="scroll-m-c:4x" vertical />
         </div>
       </DemoSection>
       <DemoSection label="Logical edges" note="s/e target inline-start/end, and u/d target block-start/end.">

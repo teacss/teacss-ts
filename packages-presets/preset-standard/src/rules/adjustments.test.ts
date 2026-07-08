@@ -170,13 +170,12 @@ describe("resize", () => {
   assertRule("resize:unset", ".resize\\:unset{resize:unset;}");
   assertRule("resize:none", ".resize\\:none{resize:none;}");
   assertRule("resize:both", ".resize\\:both{resize:both;}");
-  assertRule("resize:x", ".resize\\:x{resize:horizontal;}");
-  assertRule("resize:y", ".resize\\:y{resize:vertical;}");
-
   assertRule("resize:horizontal", ".resize\\:horizontal{resize:horizontal;}");
   assertRule("resize:vertical", ".resize\\:vertical{resize:vertical;}");
   assertRule("resize:block", ".resize\\:block{resize:block;}");
   assertRule("resize:inline", ".resize\\:inline{resize:inline;}");
+  assertRule("resize:x", "");
+  assertRule("resize:y", "");
 
   assertRule("resize:$x", ".resize\\:\\$x{resize:var(--x);}");
 });
@@ -352,7 +351,7 @@ describe("merge behavior", () => {
   assertMerge(["cursor:pointer", "cursor:wait"], "cursor:wait");
   assertMerge(["field-sizing:fixed", "field-sizing:content"], "field-sizing:content");
   assertMerge(["pointer-events:auto", "pointer-events:none"], "pointer-events:none");
-  assertMerge(["resize:x", "resize:y"], "resize:y");
+  assertMerge(["resize:horizontal", "resize:vertical"], "resize:vertical");
   assertMerge(["touch-action:pan-x", "touch-action:pan-y"], "touch-action:pan-y");
   assertMerge(["user-select:text", "user-select:none"], "user-select:none");
   assertMerge(["user-drag:none", "user-drag:element"], "user-drag:element");

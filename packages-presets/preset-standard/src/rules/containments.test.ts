@@ -67,7 +67,7 @@ describe("intrinsic size interpolation", () => {
   assertMerge(["interpolate-size:numeric-only", "interpolate-size:allow-keywords"], "interpolate-size:allow-keywords");
 });
 
-describe("contain-intrinsic-w / -h / -y-size / -x-size", () => {
+describe("contain-intrinsic-w / -h / -a-size / -c-size", () => {
   assertRule("contain-intrinsic-size:none", "");
 
   assertRule("contain-intrinsic-w:none", ".contain-intrinsic-w\\:none{contain-intrinsic-width:none;}");
@@ -86,21 +86,24 @@ describe("contain-intrinsic-w / -h / -y-size / -x-size", () => {
   assertRule("contain-intrinsic-h:$x", ".contain-intrinsic-h\\:\\$x{contain-intrinsic-height:var(--x);}");
   assertRule("contain-intrinsic-h:inherit", ".contain-intrinsic-h\\:inherit{contain-intrinsic-height:inherit;}");
 
-  assertRule("contain-intrinsic-y-size:none", ".contain-intrinsic-y-size\\:none{contain-intrinsic-block-size:none;}");
-  assertRule("contain-intrinsic-y-size:2c", ".contain-intrinsic-y-size\\:2c{contain-intrinsic-block-size:var(--container-2c);}");
-  assertRule("contain-intrinsic-y-size:3x", ".contain-intrinsic-y-size\\:3x{contain-intrinsic-block-size:var(--spacing-3x);}");
-  assertRule("contain-intrinsic-y-size:100", ".contain-intrinsic-y-size\\:100{contain-intrinsic-block-size:100px;}");
-  assertRule("contain-intrinsic-y-size:[auto_100px]", ".contain-intrinsic-y-size\\:\\[auto_100px\\]{contain-intrinsic-block-size:auto 100px;}");
-  assertRule("contain-intrinsic-y-size:$x", ".contain-intrinsic-y-size\\:\\$x{contain-intrinsic-block-size:var(--x);}");
-  assertRule("contain-intrinsic-y-size:inherit", ".contain-intrinsic-y-size\\:inherit{contain-intrinsic-block-size:inherit;}");
+  assertRule("contain-intrinsic-c-size:none", ".contain-intrinsic-c-size\\:none{contain-intrinsic-block-size:none;}");
+  assertRule("contain-intrinsic-c-size:2c", ".contain-intrinsic-c-size\\:2c{contain-intrinsic-block-size:var(--container-2c);}");
+  assertRule("contain-intrinsic-c-size:3x", ".contain-intrinsic-c-size\\:3x{contain-intrinsic-block-size:var(--spacing-3x);}");
+  assertRule("contain-intrinsic-c-size:100", ".contain-intrinsic-c-size\\:100{contain-intrinsic-block-size:100px;}");
+  assertRule("contain-intrinsic-c-size:[auto_100px]", ".contain-intrinsic-c-size\\:\\[auto_100px\\]{contain-intrinsic-block-size:auto 100px;}");
+  assertRule("contain-intrinsic-c-size:$x", ".contain-intrinsic-c-size\\:\\$x{contain-intrinsic-block-size:var(--x);}");
+  assertRule("contain-intrinsic-c-size:inherit", ".contain-intrinsic-c-size\\:inherit{contain-intrinsic-block-size:inherit;}");
 
-  assertRule("contain-intrinsic-x-size:none", ".contain-intrinsic-x-size\\:none{contain-intrinsic-inline-size:none;}");
-  assertRule("contain-intrinsic-x-size:2c", ".contain-intrinsic-x-size\\:2c{contain-intrinsic-inline-size:var(--container-2c);}");
-  assertRule("contain-intrinsic-x-size:3x", ".contain-intrinsic-x-size\\:3x{contain-intrinsic-inline-size:var(--spacing-3x);}");
-  assertRule("contain-intrinsic-x-size:50", ".contain-intrinsic-x-size\\:50{contain-intrinsic-inline-size:50px;}");
-  assertRule("contain-intrinsic-x-size:[auto_50px]", ".contain-intrinsic-x-size\\:\\[auto_50px\\]{contain-intrinsic-inline-size:auto 50px;}");
-  assertRule("contain-intrinsic-x-size:$x", ".contain-intrinsic-x-size\\:\\$x{contain-intrinsic-inline-size:var(--x);}");
-  assertRule("contain-intrinsic-x-size:inherit", ".contain-intrinsic-x-size\\:inherit{contain-intrinsic-inline-size:inherit;}");
+  assertRule("contain-intrinsic-a-size:none", ".contain-intrinsic-a-size\\:none{contain-intrinsic-inline-size:none;}");
+  assertRule("contain-intrinsic-a-size:2c", ".contain-intrinsic-a-size\\:2c{contain-intrinsic-inline-size:var(--container-2c);}");
+  assertRule("contain-intrinsic-a-size:3x", ".contain-intrinsic-a-size\\:3x{contain-intrinsic-inline-size:var(--spacing-3x);}");
+  assertRule("contain-intrinsic-a-size:50", ".contain-intrinsic-a-size\\:50{contain-intrinsic-inline-size:50px;}");
+  assertRule("contain-intrinsic-a-size:[auto_50px]", ".contain-intrinsic-a-size\\:\\[auto_50px\\]{contain-intrinsic-inline-size:auto 50px;}");
+  assertRule("contain-intrinsic-a-size:$x", ".contain-intrinsic-a-size\\:\\$x{contain-intrinsic-inline-size:var(--x);}");
+  assertRule("contain-intrinsic-a-size:inherit", ".contain-intrinsic-a-size\\:inherit{contain-intrinsic-inline-size:inherit;}");
+
+  assertRule("contain-intrinsic-x-size:50", "");
+  assertRule("contain-intrinsic-y-size:100", "");
 
   assertRule("contain-intrinsic-width:300", "");
   assertRule("contain-intrinsic-height:200", "");
@@ -109,9 +112,11 @@ describe("contain-intrinsic-w / -h / -y-size / -x-size", () => {
 
   assertMerge(["contain-intrinsic-w:4", "contain-intrinsic-w:8"], "contain-intrinsic-w:8");
   assertMerge(["contain-intrinsic-h:4", "contain-intrinsic-h:8"], "contain-intrinsic-h:8");
-  assertMerge(["contain-intrinsic-x-size:4", "contain-intrinsic-w:8"], "contain-intrinsic-w:8");
-  assertMerge(["contain-intrinsic-w:8", "contain-intrinsic-x-size:4"], "contain-intrinsic-x-size:4");
-  assertMerge(["contain-intrinsic-y-size:4", "contain-intrinsic-h:8"], "contain-intrinsic-h:8");
-  assertMerge(["contain-intrinsic-h:8", "contain-intrinsic-y-size:4"], "contain-intrinsic-y-size:4");
+  assertMerge(["contain-intrinsic-a-size:4", "contain-intrinsic-a-size:8"], "contain-intrinsic-a-size:8");
+  assertMerge(["contain-intrinsic-c-size:4", "contain-intrinsic-c-size:8"], "contain-intrinsic-c-size:8");
+  assertMerge(["contain-intrinsic-a-size:4", "contain-intrinsic-w:8"], "contain-intrinsic-a-size:4 contain-intrinsic-w:8");
+  assertMerge(["contain-intrinsic-w:8", "contain-intrinsic-a-size:4"], "contain-intrinsic-w:8 contain-intrinsic-a-size:4");
+  assertMerge(["contain-intrinsic-c-size:4", "contain-intrinsic-h:8"], "contain-intrinsic-c-size:4 contain-intrinsic-h:8");
+  assertMerge(["contain-intrinsic-h:8", "contain-intrinsic-c-size:4"], "contain-intrinsic-h:8 contain-intrinsic-c-size:4");
   assertMerge(["contain-intrinsic-w:4", "contain-intrinsic-h:8"], "contain-intrinsic-w:4 contain-intrinsic-h:8");
 });

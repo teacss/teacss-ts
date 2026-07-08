@@ -26,10 +26,10 @@ context-dependent guessing.
 | Family | Examples |
 | --- | --- |
 | variable | `$gap:1rem`, `$brand:#0f766e`, `$x:$y|1rem` |
-| spacing | `p:4`, `p-x:4`, `p-s:1x`, `m:auto`, `m:-4`, `m-s:1x`, `space-x:4`, `i-x:4`, `i-s:1x`, `i-t:4` |
-| sizing | `w:4`, `w:1/2`, `h:screen`, `x-size:full`, `min-y-size:4` |
+| spacing | `p:4`, `p-x:4`, `p-a:4`, `p-s:1x`, `m:auto`, `m:-4`, `m-a:auto`, `space-x:4`, `space-a:4`, `i-x:4`, `i-a:4`, `i-s:1x`, `i-t:4` |
+| sizing | `w:4`, `w:1/2`, `h:screen`, `a-size:full`, `min-c-size:4` |
 | layouts | `display:flex`, `hidden`, `box-sizing:border`, `float:left`, `z-index:10`, `anchor-name:--menu`, `position-try:flip-block` |
-| flexbox/grids/gutters | `flex-direction:row`, `flex:1`, `gap:4`, `gap-x:2`, `gap-y:4`, `grid-columns:3`, `grid-area:[a]` |
+| flexbox/grids/gutters | `flex-direction:row`, `flex:1`, `gap:4`, `gap-column:2`, `gap-row:4`, `grid-columns:3`, `grid-area:[a]` |
 | alignments | `justify-content:center`, `align-items:center`, `place-self:end` |
 | fonts/typography/decorations/contents | `text:sm`, `font-weight:bold`, `text-color:red-800`, `underline`, `content:[attr(data-label)]` |
 | gradients | `bg-linear-to:right`, `bg-from:teal-500`, `bg-to:pink-500`, `border-linear:45`, `border-from:cyan-500`, `border-to:pink-500` |
@@ -65,19 +65,22 @@ text-color:$ink|black
 Spacing and many size rules consume the spacing scale:
 
 ```txt
-p:4 p-x:4 p-y:2 p-t:1 p-b:1 p-s:2 p-d:2
-m:4 m-x:auto m-t:-2 m-s:4
-space-x:4 space-y:2 space-x:reverse
-i:4 i-x:4 i-y:2 i-s:1x i-t:4
-w:4 w:1/2 w:full h:screen x-size:full
+p:4 p-x:4 p-y:2 p-a:4 p-c:2 p-t:1 p-b:1 p-s:2 p-d:2
+m:4 m-x:auto m-a:auto m-t:-2 m-s:4
+space-x:4 space-y:2 space-a:4 space-c:2 space-x:reverse
+i:4 i-x:4 i-y:2 i-a:4 i-c:2 i-s:1x i-t:4
+w:4 w:1/2 w:full h:screen a-size:full c-size:screen
 ```
 
 Named spacing keys such as `1x` through `9x` and container keys such as `1c`
 through `9c` are common preset vocabulary, but support is rule-specific. When in
 doubt, prefer the explicit examples documented for that utility family.
 
-`x` / `y` mean logical inline / block across this surface. `p-x:` / `p-y:`
-and `m-x:` / `m-y:` write logical pair properties. Logical edges use `s` /
+`x` / `y` mean physical x / y pairs across this surface. `p-x:` / `m-x:`
+write left + right, while `p-y:` / `m-y:` write top + bottom. `a` / `c`
+mean logical inline / block axes: use `p-a:` / `p-c:`, `m-a:` / `m-c:`,
+`i-a:` / `i-c:`, and `a-size:` / `c-size:` for logical-axis output.
+Logical edges use `s` /
 `e` / `u` / `d` for inline-start / inline-end / block-start / block-end:
 `p-s:`, `p-e:`, `p-u:`, `p-d:`, `m-s:`, `m-e:`,
 `m-u:`, `m-d:`. Physical sides use family + hyphen + edge, with `t` / `r` /
@@ -85,21 +88,23 @@ and `m-x:` / `m-y:` write logical pair properties. Logical edges use `s` /
 Compact physical edge aliases such as `pt:` or `mt:` are not part of the
 standard preset.
 
-`space-x:` and `space-y:` are logical child-spacing shorthands for inline and
-block axes. Use `space-x:reverse` or `space-y:reverse` for reversed child flow.
+`space-x:` and `space-y:` are physical child-spacing shorthands for x and y
+pairs. `space-a:` and `space-c:` are the logical child-spacing shorthands for
+inline and block axes. Use `space-*:reverse` for reversed child flow on the
+same axis.
 
 Inside the inset spacing family, logical tokens use compact `i` syntax with the same axis contract:
-`i-x:`, `i-y:`, `i-s:`, `i-e:`, `i-u:`, and
-`i-d:`. Physical positioned edges use `i-t:`, `i-r:`,
+`i-a:`, `i-c:`, `i-s:`, `i-e:`, `i-u:`, and
+`i-d:`. Physical positioned pairs use `i-x:` / `i-y:`, and physical edges use `i-t:`, `i-r:`,
 `i-b:`, and `i-l:`. Direct CSS property tokens `top:`, `right:`,
-`bottom:`, and `left:` are not supported. Physical pairs should be written
-explicitly, such as `i-l:4 i-r:4`.
+`bottom:`, and `left:` are not supported.
 
 The same direction contract is used by helper-backed directional families such
 as border lines, overflow clip margin, scroll margin, and scroll padding:
-`border-s-width:`, `border-e-style:`, `border-u-color:`,
-`overflow-m-s:`, `overflow-m-d:`, `scroll-m-s:`, `scroll-m-e:`,
-`scroll-p-s:`, and `scroll-p-d:`. Older helper-level logical abbreviations such
+`border-a-width:`, `border-c-style:`, `border-s-width:`, `border-e-style:`,
+`border-u-color:`, `overflow-m-a:`, `overflow-m-c:`, `overflow-m-s:`,
+`overflow-m-d:`, `scroll-m-a:`, `scroll-m-c:`, `scroll-m-s:`, `scroll-m-e:`,
+`scroll-p-a:`, `scroll-p-c:`, `scroll-p-s:`, and `scroll-p-d:`. Older helper-level logical abbreviations such
 as `border-is:`, `overflow-mie:`, `overflow-ms:`, `scroll-mis:`, and `scroll-pbe:` are not
 standard preset aliases.
 

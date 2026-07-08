@@ -174,6 +174,10 @@ describe("mask edge masks (mask-x/y — both axes)", () => {
   assertRule("mask-y-from:10%", `.mask-y-from\\:10\\%{${BASE}${EDGE}${TOP}--T-mask-top-from-position:10%;${BOTTOM}--T-mask-bottom-from-position:10%;}`);
   assertRule("mask-x-via:red", "");
   assertRule("mask-t-via:50%", "");
+  assertRule("mask-a-from:20%", "");
+  assertRule("mask-c-to:red", "");
+  assertRule("mask-s-from:20%", "");
+  assertRule("mask-d-to:red", "");
 });
 
 describe("mask angle is a typed <angle> @property (interpolable)", () => {
@@ -230,6 +234,7 @@ describe("mask-repeat", () => {
   assertRule("mask-repeat:space", ".mask-repeat\\:space{mask-repeat:space;}");
   assertRule("mask-repeat:round", ".mask-repeat\\:round{mask-repeat:round;}");
   assertRule("mask-repeat:x", ".mask-repeat\\:x{mask-repeat:repeat-x;}");
+  assertRule("mask-repeat:y", ".mask-repeat\\:y{mask-repeat:repeat-y;}");
   assertRule("mask-repeat:none", ".mask-repeat\\:none{mask-repeat:no-repeat;}");
   assertRule("mask-repeat:[repeat_space]", ".mask-repeat\\:\\[repeat_space\\]{mask-repeat:repeat space;}");
   assertRule("mask-repeat:$x", ".mask-repeat\\:\\$x{mask-repeat:var(--x);}");

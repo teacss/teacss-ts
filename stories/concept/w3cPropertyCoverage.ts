@@ -693,9 +693,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "border-y:"
+          "border-c:"
         ],
-        "note": "Supported because `border-block` is a common CSS shorthand that authors use as one coherent paint and visual-rendering control, not as an accidental bundle of unrelated declarations. TeaCSS exposes it as `border-y:` only where that authoring intent is clearer than forcing several separate classes; related longhands remain available when order or override control matters. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `border-block` is a common CSS shorthand that authors use as one coherent paint and visual-rendering control, not as an accidental bundle of unrelated declarations. TeaCSS exposes it as `border-c:` so public syntax follows the logical block-axis direction code while emitting the CSS border-block property. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "border-block-clip",
@@ -711,9 +711,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "border-y-color:"
+          "border-c-color:"
         ],
-        "note": "Supported because `border-block-color` is a common CSS shorthand that authors use as one coherent paint and visual-rendering control, not as an accidental bundle of unrelated declarations. TeaCSS exposes it as `border-y-color:` only where that authoring intent is clearer than forcing several separate classes; related longhands remain available when order or override control matters. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `border-block-color` is a common CSS shorthand that authors use as one coherent paint and visual-rendering control, not as an accidental bundle of unrelated declarations. TeaCSS exposes it as `border-c-color:` so public syntax follows the logical block-axis direction code while emitting the CSS border-block-color property. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "border-block-end",
@@ -833,9 +833,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "border-y-style:"
+          "border-c-style:"
         ],
-        "note": "Supported because `border-block-style` is a focused paint and visual-rendering control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `border-y-style:` because that is the established project vocabulary for this area; the coverage row keeps the W3C property visible so the alias remains auditable. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `border-block-style` is a focused paint and visual-rendering control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `border-c-style:` so public syntax follows the logical block-axis direction code while emitting the CSS border-block-style property. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "border-block-width",
@@ -843,9 +843,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "border-y-width:"
+          "border-c-width:"
         ],
-        "note": "Supported because `border-block-width` is a focused paint and visual-rendering control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `border-y-width:` because that is the established project vocabulary for this area; the coverage row keeps the W3C property visible so the alias remains auditable. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `border-block-width` is a focused paint and visual-rendering control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `border-c-width:` so public syntax follows the logical block-axis direction code while emitting the CSS border-block-width property. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "border-bottom",
@@ -1027,9 +1027,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "border-x:"
+          "border-a:"
         ],
-        "note": "Supported because `border-inline` is a common CSS shorthand that authors use as one coherent paint and visual-rendering control, not as an accidental bundle of unrelated declarations. TeaCSS exposes it as `border-x:` only where that authoring intent is clearer than forcing several separate classes; related longhands remain available when order or override control matters. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `border-inline` is a common CSS shorthand that authors use as one coherent paint and visual-rendering control, not as an accidental bundle of unrelated declarations. TeaCSS exposes it as `border-a:` so public syntax follows the logical inline-axis direction code while emitting the CSS border-inline property. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "border-inline-clip",
@@ -1045,9 +1045,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "border-x-color:"
+          "border-a-color:"
         ],
-        "note": "Supported because `border-inline-color` is a common CSS shorthand that authors use as one coherent paint and visual-rendering control, not as an accidental bundle of unrelated declarations. TeaCSS exposes it as `border-x-color:` only where that authoring intent is clearer than forcing several separate classes; related longhands remain available when order or override control matters. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `border-inline-color` is a common CSS shorthand that authors use as one coherent paint and visual-rendering control, not as an accidental bundle of unrelated declarations. TeaCSS exposes it as `border-a-color:` so public syntax follows the logical inline-axis direction code while emitting the CSS border-inline-color property. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "border-inline-end",
@@ -1167,9 +1167,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "border-x-style:"
+          "border-a-style:"
         ],
-        "note": "Supported because `border-inline-style` is a focused paint and visual-rendering control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `border-x-style:` because that is the established project vocabulary for this area; the coverage row keeps the W3C property visible so the alias remains auditable. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `border-inline-style` is a focused paint and visual-rendering control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `border-a-style:` so public syntax follows the logical inline-axis direction code while emitting the CSS border-inline-style property. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "border-inline-width",
@@ -1177,9 +1177,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "border-x-width:"
+          "border-a-width:"
         ],
-        "note": "Supported because `border-inline-width` is a focused paint and visual-rendering control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `border-x-width:` because that is the established project vocabulary for this area; the coverage row keeps the W3C property visible so the alias remains auditable. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `border-inline-width` is a focused paint and visual-rendering control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `border-a-width:` so public syntax follows the logical inline-axis direction code while emitting the CSS border-inline-width property. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "border-left",
@@ -2785,9 +2785,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "gap-x:"
+          "gap-column:"
         ],
-        "note": "Supported because `column-gap` is a focused gap-axis control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `gap-x:` so axis-specific gap syntax follows the project x/y convention while this coverage row keeps the emitted W3C property auditable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `column-gap` is a focused gap-axis control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `gap-column:` so axis-specific gap syntax follows the explicit column/row convention while this coverage row keeps the emitted W3C property auditable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "column-rule",
@@ -2795,10 +2795,10 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "rule-x",
-          "rule-x:"
+          "rule-column",
+          "rule-column:"
         ],
-        "note": "Supported because `column-rule` is an axis-specific CSS Gap Decorations shorthand with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `rule-x` and `rule-x:` so rule-axis syntax matches `gap-x:` while this coverage row keeps the emitted W3C property auditable. It sets width, style, and color together for column-direction gap decorations while still allowing focused longhands to override later."
+        "note": "Supported because `column-rule` is an axis-specific CSS Gap Decorations shorthand with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `rule-column` and `rule-column:` so rule-axis syntax matches `gap-column:` while this coverage row keeps the emitted W3C property auditable. It sets width, style, and color together for column-direction gap decorations while still allowing focused longhands to override later."
       },
       {
         "property": "column-rule-break",
@@ -2806,9 +2806,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "rule-x-break:"
+          "rule-column-break:"
         ],
-        "note": "Supported because `column-rule-break` is a focused gap decoration control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `rule-x-break:` so column-direction rule controls share the same `rule-x-*` family. The indexed W3C status is WD; TeaCSS includes it because the emitted declaration is clear, tested, and documented in Storybook."
+        "note": "Supported because `column-rule-break` is a focused gap decoration control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `rule-column-break:` so column-direction rule controls share the same `rule-column-*` family. The indexed W3C status is WD; TeaCSS includes it because the emitted declaration is clear, tested, and documented in Storybook."
       },
       {
         "property": "column-rule-color",
@@ -2816,9 +2816,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "rule-x-color:"
+          "rule-column-color:"
         ],
-        "note": "Supported because `column-rule-color` is a focused gap decoration paint control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `rule-x-color:` so column-direction rule controls share the same `rule-x-*` family while the emitted CSS remains `column-rule-color`. The indexed W3C status is WD; TeaCSS includes it because the rendered effect is visible in Storybook."
+        "note": "Supported because `column-rule-color` is a focused gap decoration paint control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `rule-column-color:` so column-direction rule controls share the same `rule-column-*` family while the emitted CSS remains `column-rule-color`. The indexed W3C status is WD; TeaCSS includes it because the rendered effect is visible in Storybook."
       },
       {
         "property": "column-rule-inset",
@@ -2826,9 +2826,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "rule-x-inset:"
+          "rule-column-inset:"
         ],
-        "note": "Supported because `column-rule-inset` is the axis-specific inset shorthand requested by the CSS Gap Decorations draft and now has an implemented TeaCSS rule. TeaCSS exposes it as `rule-x-inset:` and keeps endpoint-level inset controls out, but this aggregate declaration has a clear authoring surface: spacing tokens, bracketed draft grammar, variables, and global keywords."
+        "note": "Supported because `column-rule-inset` is the axis-specific inset shorthand requested by the CSS Gap Decorations draft and now has an implemented TeaCSS rule. TeaCSS exposes it as `rule-column-inset:` and keeps endpoint-level inset controls out, but this aggregate declaration has a clear authoring surface: spacing tokens, bracketed draft grammar, variables, and global keywords."
       },
       {
         "property": "column-rule-inset-cap",
@@ -2900,9 +2900,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "rule-x-style:"
+          "rule-column-style:"
         ],
-        "note": "Supported because `column-rule-style` is a focused gap decoration style control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `rule-x-style:` so column-direction rule controls share the same `rule-x-*` family while the emitted CSS remains `column-rule-style`. The indexed W3C status is WD; TeaCSS includes it because the rule is direct and documented in Storybook."
+        "note": "Supported because `column-rule-style` is a focused gap decoration style control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `rule-column-style:` so column-direction rule controls share the same `rule-column-*` family while the emitted CSS remains `column-rule-style`. The indexed W3C status is WD; TeaCSS includes it because the rule is direct and documented in Storybook."
       },
       {
         "property": "column-rule-visibility-items",
@@ -2910,9 +2910,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "rule-x-vis:"
+          "rule-column-vis:"
         ],
-        "note": "Supported because `column-rule-visibility-items` is an axis-specific CSS Gap Decorations control with a small value set and an implemented TeaCSS rule. TeaCSS exposes it as `rule-x-vis:` so authors choose the decorated axis explicitly while the coverage row remains tied to the W3C property. The indexed W3C status is WD; TeaCSS includes it because the emitted declaration is direct, tested, and documented in Storybook."
+        "note": "Supported because `column-rule-visibility-items` is an axis-specific CSS Gap Decorations control with a small value set and an implemented TeaCSS rule. TeaCSS exposes it as `rule-column-vis:` so authors choose the decorated axis explicitly while the coverage row remains tied to the W3C property. The indexed W3C status is WD; TeaCSS includes it because the emitted declaration is direct, tested, and documented in Storybook."
       },
       {
         "property": "column-rule-width",
@@ -2920,9 +2920,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "rule-x-width:"
+          "rule-column-width:"
         ],
-        "note": "Supported because `column-rule-width` is a focused gap decoration width control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `rule-x-width:` so column-direction rule controls share the same `rule-x-*` family while the emitted CSS remains `column-rule-width`. The indexed W3C status is WD; TeaCSS includes it because the rule is direct and documented in Storybook."
+        "note": "Supported because `column-rule-width` is a focused gap decoration width control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `rule-column-width:` so column-direction rule controls share the same `rule-column-*` family while the emitted CSS remains `column-rule-width`. The indexed W3C status is WD; TeaCSS includes it because the rule is direct and documented in Storybook."
       },
       {
         "property": "gap",
@@ -2940,9 +2940,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "gap-y:"
+          "gap-row:"
         ],
-        "note": "Supported because `row-gap` is a focused gap-axis control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `gap-y:` so axis-specific gap syntax follows the project x/y convention while this coverage row keeps the emitted W3C property auditable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `row-gap` is a focused gap-axis control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `gap-row:` so axis-specific gap syntax follows the explicit column/row convention while this coverage row keeps the emitted W3C property auditable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "row-rule",
@@ -2950,10 +2950,10 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "rule-y",
-          "rule-y:"
+          "rule-row",
+          "rule-row:"
         ],
-        "note": "Supported because `row-rule` is an axis-specific CSS Gap Decorations shorthand with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `rule-y` and `rule-y:` so rule-axis syntax matches `gap-y:` while this coverage row keeps the emitted W3C property auditable. It sets width, style, and color together for row-direction gap decorations while still allowing focused longhands to override later."
+        "note": "Supported because `row-rule` is an axis-specific CSS Gap Decorations shorthand with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `rule-row` and `rule-row:` so rule-axis syntax matches `gap-row:` while this coverage row keeps the emitted W3C property auditable. It sets width, style, and color together for row-direction gap decorations while still allowing focused longhands to override later."
       },
       {
         "property": "row-rule-break",
@@ -2961,9 +2961,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "rule-y-break:"
+          "rule-row-break:"
         ],
-        "note": "Supported because `row-rule-break` is a focused gap decoration control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `rule-y-break:` so row-direction rule controls share the same `rule-y-*` family. The indexed W3C status is WD; TeaCSS includes it because the emitted declaration is clear, tested, and documented in Storybook."
+        "note": "Supported because `row-rule-break` is a focused gap decoration control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `rule-row-break:` so row-direction rule controls share the same `rule-row-*` family. The indexed W3C status is WD; TeaCSS includes it because the emitted declaration is clear, tested, and documented in Storybook."
       },
       {
         "property": "row-rule-color",
@@ -2971,9 +2971,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "rule-y-color:"
+          "rule-row-color:"
         ],
-        "note": "Supported because `row-rule-color` is a focused gap decoration paint control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `rule-y-color:` so row-direction rule controls share the same `rule-y-*` family while the emitted CSS remains `row-rule-color`. The indexed W3C status is WD; TeaCSS includes it because the rendered effect is visible in Storybook."
+        "note": "Supported because `row-rule-color` is a focused gap decoration paint control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `rule-row-color:` so row-direction rule controls share the same `rule-row-*` family while the emitted CSS remains `row-rule-color`. The indexed W3C status is WD; TeaCSS includes it because the rendered effect is visible in Storybook."
       },
       {
         "property": "row-rule-inset",
@@ -2981,9 +2981,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "rule-y-inset:"
+          "rule-row-inset:"
         ],
-        "note": "Supported because `row-rule-inset` is the axis-specific inset shorthand requested by the CSS Gap Decorations draft and now has an implemented TeaCSS rule. TeaCSS exposes it as `rule-y-inset:` and keeps endpoint-level inset controls out, but this aggregate declaration has a clear authoring surface: spacing tokens, bracketed draft grammar, variables, and global keywords."
+        "note": "Supported because `row-rule-inset` is the axis-specific inset shorthand requested by the CSS Gap Decorations draft and now has an implemented TeaCSS rule. TeaCSS exposes it as `rule-row-inset:` and keeps endpoint-level inset controls out, but this aggregate declaration has a clear authoring surface: spacing tokens, bracketed draft grammar, variables, and global keywords."
       },
       {
         "property": "row-rule-inset-cap",
@@ -3055,9 +3055,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "rule-y-style:"
+          "rule-row-style:"
         ],
-        "note": "Supported because `row-rule-style` is a focused gap decoration style control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `rule-y-style:` so row-direction rule controls share the same `rule-y-*` family while the emitted CSS remains `row-rule-style`. The indexed W3C status is WD; TeaCSS includes it because the rule is direct and documented in Storybook."
+        "note": "Supported because `row-rule-style` is a focused gap decoration style control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `rule-row-style:` so row-direction rule controls share the same `rule-row-*` family while the emitted CSS remains `row-rule-style`. The indexed W3C status is WD; TeaCSS includes it because the rule is direct and documented in Storybook."
       },
       {
         "property": "row-rule-visibility-items",
@@ -3065,9 +3065,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "rule-y-vis:"
+          "rule-row-vis:"
         ],
-        "note": "Supported because `row-rule-visibility-items` is an axis-specific CSS Gap Decorations control with a small value set and an implemented TeaCSS rule. TeaCSS exposes it as `rule-y-vis:` so authors choose the decorated axis explicitly while the coverage row remains tied to the W3C property. The indexed W3C status is WD; TeaCSS includes it because the emitted declaration is direct, tested, and documented in Storybook."
+        "note": "Supported because `row-rule-visibility-items` is an axis-specific CSS Gap Decorations control with a small value set and an implemented TeaCSS rule. TeaCSS exposes it as `rule-row-vis:` so authors choose the decorated axis explicitly while the coverage row remains tied to the W3C property. The indexed W3C status is WD; TeaCSS includes it because the emitted declaration is direct, tested, and documented in Storybook."
       },
       {
         "property": "row-rule-width",
@@ -3075,9 +3075,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "rule-y-width:"
+          "rule-row-width:"
         ],
-        "note": "Supported because `row-rule-width` is a focused gap decoration width control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `rule-y-width:` so row-direction rule controls share the same `rule-y-*` family while the emitted CSS remains `row-rule-width`. The indexed W3C status is WD; TeaCSS includes it because the rule is direct and documented in Storybook."
+        "note": "Supported because `row-rule-width` is a focused gap decoration width control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `rule-row-width:` so row-direction rule controls share the same `rule-row-*` family while the emitted CSS remains `row-rule-width`. The indexed W3C status is WD; TeaCSS includes it because the rule is direct and documented in Storybook."
       },
       {
         "property": "rule",
@@ -3088,7 +3088,7 @@ export const w3cPropertyCoverageGroups = [
           "rule",
           "rule:"
         ],
-        "note": "Supported because `rule` is the aggregate CSS Gap Decorations shorthand with an implemented TeaCSS rule. TeaCSS provides the bare `rule` primitive for the default gap decoration and `rule:` for complete value lists, while axis-specific declarations use the `rule-x` and `rule-y` families. The indexed W3C status is WD; TeaCSS includes it because the emitted declaration is direct, tested, and documented in Storybook."
+        "note": "Supported because `rule` is the aggregate CSS Gap Decorations shorthand with an implemented TeaCSS rule. TeaCSS provides the bare `rule` primitive for the default gap decoration and `rule:` for complete value lists, while axis-specific declarations use the `rule-column` and `rule-row` families. The indexed W3C status is WD; TeaCSS includes it because the emitted declaration is direct, tested, and documented in Storybook."
       },
       {
         "property": "rule-break",
@@ -3098,7 +3098,7 @@ export const w3cPropertyCoverageGroups = [
         "syntax": [
           "rule-break:"
         ],
-        "note": "Supported because `rule-break` controls where aggregate gap decoration segments break, and the value set is small enough to document and test directly. TeaCSS also provides `rule-x-break:` and `rule-y-break:` for axis-specific overrides. The indexed W3C status is WD; TeaCSS includes it because Storybook can show the behavior contract without adding endpoint-level draft aliases."
+        "note": "Supported because `rule-break` controls where aggregate gap decoration segments break, and the value set is small enough to document and test directly. TeaCSS also provides `rule-column-break:` and `rule-row-break:` for axis-specific overrides. The indexed W3C status is WD; TeaCSS includes it because Storybook can show the behavior contract without adding endpoint-level draft aliases."
       },
       {
         "property": "rule-color",
@@ -3108,7 +3108,7 @@ export const w3cPropertyCoverageGroups = [
         "syntax": [
           "rule-color:"
         ],
-        "note": "Supported because `rule-color` is the aggregate color list for gap decorations and maps cleanly to TeaCSS color handling. TeaCSS also provides `rule-x-color:` and `rule-y-color:` for axis-specific paint control. The indexed W3C status is WD; TeaCSS includes it because the emitted declaration is direct and the rendered effect is visible in Storybook."
+        "note": "Supported because `rule-color` is the aggregate color list for gap decorations and maps cleanly to TeaCSS color handling. TeaCSS also provides `rule-column-color:` and `rule-row-color:` for axis-specific paint control. The indexed W3C status is WD; TeaCSS includes it because the emitted declaration is direct and the rendered effect is visible in Storybook."
       },
       {
         "property": "rule-inset",
@@ -3170,7 +3170,7 @@ export const w3cPropertyCoverageGroups = [
         "syntax": [
           "rule-style:"
         ],
-        "note": "Supported because `rule-style` is the aggregate style list for gap decorations and has the same predictable value family as border-style-like controls. TeaCSS also provides `rule-x-style:` and `rule-y-style:` for axis-specific style control. The indexed W3C status is WD; TeaCSS includes it because the emitted declaration is direct and documented in Storybook."
+        "note": "Supported because `rule-style` is the aggregate style list for gap decorations and has the same predictable value family as border-style-like controls. TeaCSS also provides `rule-column-style:` and `rule-row-style:` for axis-specific style control. The indexed W3C status is WD; TeaCSS includes it because the emitted declaration is direct and documented in Storybook."
       },
       {
         "property": "rule-visibility-items",
@@ -3180,7 +3180,7 @@ export const w3cPropertyCoverageGroups = [
         "syntax": [
           "rule-vis:"
         ],
-        "note": "Supported because `rule-visibility-items` is an aggregate CSS Gap Decorations control with a small value set and an implemented TeaCSS rule. TeaCSS exposes it as `rule-vis:` and also provides `rule-x-vis:` and `rule-y-vis:` for axis-specific visibility control. The indexed W3C status is WD; TeaCSS includes it because the emitted declaration is direct, tested, and documented in Storybook."
+        "note": "Supported because `rule-visibility-items` is an aggregate CSS Gap Decorations control with a small value set and an implemented TeaCSS rule. TeaCSS exposes it as `rule-vis:` and also provides `rule-column-vis:` and `rule-row-vis:` for axis-specific visibility control. The indexed W3C status is WD; TeaCSS includes it because the emitted declaration is direct, tested, and documented in Storybook."
       },
       {
         "property": "rule-width",
@@ -3190,7 +3190,7 @@ export const w3cPropertyCoverageGroups = [
         "syntax": [
           "rule-width:"
         ],
-        "note": "Supported because `rule-width` is the aggregate width list for gap decorations and maps cleanly to TeaCSS pixel numbers, CSS width keywords, bracketed lists, variables, and global keywords. TeaCSS also provides `rule-x-width:` and `rule-y-width:` for axis-specific width control. The indexed W3C status is WD; TeaCSS includes it because the emitted declaration is direct and documented in Storybook."
+        "note": "Supported because `rule-width` is the aggregate width list for gap decorations and maps cleanly to TeaCSS pixel numbers, CSS width keywords, bracketed lists, variables, and global keywords. TeaCSS also provides `rule-column-width:` and `rule-row-width:` for axis-specific width control. The indexed W3C status is WD; TeaCSS includes it because the emitted declaration is direct and documented in Storybook."
       }
     ],
     "supported": 25,
@@ -3846,9 +3846,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "y-size:"
+          "c-size:"
         ],
-        "note": "Supported because `block-size` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it through `y-size:` so the public token follows the global logical axis contract while emitting the CSS block-size property. It changes box geometry or placement in a way authors routinely combine with other utilities, so the TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `block-size` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it through `c-size:` so the public token follows the global logical axis contract while emitting the CSS block-size property. It changes box geometry or placement in a way authors routinely combine with other utilities, so the TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "inline-size",
@@ -3856,9 +3856,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "x-size:"
+          "a-size:"
         ],
-        "note": "Supported because `inline-size` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it through `x-size:` so the public token follows the global logical axis contract while emitting the CSS inline-size property. It changes box geometry or placement in a way authors routinely combine with other utilities, so the TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `inline-size` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it through `a-size:` so the public token follows the global logical axis contract while emitting the CSS inline-size property. It changes box geometry or placement in a way authors routinely combine with other utilities, so the TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "inset",
@@ -3876,9 +3876,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "i-y:"
+          "i-c:"
         ],
-        "note": "Supported because `inset-block` is a common CSS shorthand that authors use as one coherent layout and positioning control, not as an accidental bundle of unrelated declarations. TeaCSS exposes it through `i-y:` inside the spacing-owned inset family so public syntax follows the logical axis contract while emitting the CSS inset-block property. It changes box geometry or placement in a way authors routinely combine with spacing utilities, so the TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `inset-block` is a common CSS shorthand that authors use as one coherent layout and positioning control, not as an accidental bundle of unrelated declarations. TeaCSS exposes it through `i-c:` inside the spacing-owned inset family so public syntax follows the logical block-axis contract while emitting the CSS inset-block property. It changes box geometry or placement in a way authors routinely combine with spacing utilities, so the TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "inset-block-end",
@@ -3906,9 +3906,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "i-x:"
+          "i-a:"
         ],
-        "note": "Supported because `inset-inline` is a common CSS shorthand that authors use as one coherent layout and positioning control, not as an accidental bundle of unrelated declarations. TeaCSS exposes it through `i-x:` inside the spacing-owned inset family so public syntax follows the logical axis contract while emitting the CSS inset-inline property. It changes box geometry or placement in a way authors routinely combine with spacing utilities, so the TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `inset-inline` is a common CSS shorthand that authors use as one coherent layout and positioning control, not as an accidental bundle of unrelated declarations. TeaCSS exposes it through `i-a:` inside the spacing-owned inset family so public syntax follows the logical inline-axis contract while emitting the CSS inset-inline property. It changes box geometry or placement in a way authors routinely combine with spacing utilities, so the TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "inset-inline-end",
@@ -3936,9 +3936,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "m-y:"
+          "m-c:"
         ],
-        "note": "Supported because `margin-block` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it through `m-y:` so public syntax follows the global logical axis contract while emitting margin-block. It changes box geometry or placement in a way authors routinely combine with other utilities, so the TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `margin-block` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it through `m-c:` so public syntax follows the logical block-axis contract while emitting margin-block. It changes box geometry or placement in a way authors routinely combine with other utilities, so the TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "margin-block-end",
@@ -3966,9 +3966,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "m-x:"
+          "m-a:"
         ],
-        "note": "Supported because `margin-inline` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it through `m-x:` so public syntax follows the global logical axis contract while emitting margin-inline. It changes box geometry or placement in a way authors routinely combine with other utilities, so the TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `margin-inline` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it through `m-a:` so public syntax follows the logical inline-axis contract while emitting margin-inline. It changes box geometry or placement in a way authors routinely combine with other utilities, so the TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "margin-inline-end",
@@ -3996,9 +3996,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "max-y-size:"
+          "max-c-size:"
         ],
-        "note": "Supported because `max-block-size` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it through `max-y-size:` so public syntax follows the logical axis contract while emitting max-block-size. It changes box geometry or placement in a way authors routinely combine with other utilities, so the TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `max-block-size` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it through `max-c-size:` so public syntax follows the logical axis contract while emitting max-block-size. It changes box geometry or placement in a way authors routinely combine with other utilities, so the TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "max-inline-size",
@@ -4006,9 +4006,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "max-x-size:"
+          "max-a-size:"
         ],
-        "note": "Supported because `max-inline-size` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it through `max-x-size:` so public syntax follows the logical axis contract while emitting max-inline-size. It changes box geometry or placement in a way authors routinely combine with other utilities, so the TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `max-inline-size` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it through `max-a-size:` so public syntax follows the logical axis contract while emitting max-inline-size. It changes box geometry or placement in a way authors routinely combine with other utilities, so the TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "min-block-size",
@@ -4016,9 +4016,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "min-y-size:"
+          "min-c-size:"
         ],
-        "note": "Supported because `min-block-size` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it through `min-y-size:` so public syntax follows the logical axis contract while emitting min-block-size. It changes box geometry or placement in a way authors routinely combine with other utilities, so the TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `min-block-size` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it through `min-c-size:` so public syntax follows the logical axis contract while emitting min-block-size. It changes box geometry or placement in a way authors routinely combine with other utilities, so the TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "min-inline-size",
@@ -4026,9 +4026,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "min-x-size:"
+          "min-a-size:"
         ],
-        "note": "Supported because `min-inline-size` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it through `min-x-size:` so public syntax follows the logical axis contract while emitting min-inline-size. It changes box geometry or placement in a way authors routinely combine with other utilities, so the TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `min-inline-size` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it through `min-a-size:` so public syntax follows the logical axis contract while emitting min-inline-size. It changes box geometry or placement in a way authors routinely combine with other utilities, so the TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "padding-block",
@@ -4036,9 +4036,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "p-y:"
+          "p-c:"
         ],
-        "note": "Supported because `padding-block` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it through `p-y:` so public syntax follows the global logical axis contract while emitting padding-block. It changes box geometry or placement in a way authors routinely combine with other utilities, so the TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `padding-block` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it through `p-c:` so public syntax follows the logical block-axis contract while emitting padding-block. It changes box geometry or placement in a way authors routinely combine with other utilities, so the TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "padding-block-end",
@@ -4066,9 +4066,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "p-x:"
+          "p-a:"
         ],
-        "note": "Supported because `padding-inline` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it through `p-x:` so public syntax follows the global logical axis contract while emitting padding-inline. It changes box geometry or placement in a way authors routinely combine with other utilities, so the TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `padding-inline` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it through `p-a:` so public syntax follows the logical inline-axis contract while emitting padding-inline. It changes box geometry or placement in a way authors routinely combine with other utilities, so the TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "padding-inline-end",
@@ -4438,9 +4438,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "overflow-block:"
+          "overflow-c:"
         ],
-        "note": "Supported because `overflow-block` is a focused scrolling and overflow control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `overflow-block:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It changes containment, snapping, clamping, or scroll behavior directly, so TeaCSS benefits from a precise token that avoids guessing at the surrounding layout. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `overflow-block` is a focused scrolling and overflow control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `overflow-c:` so the class follows the canonical logical block-axis direction code while emitting the CSS overflow-block property. It changes containment, snapping, clamping, or scroll behavior directly, so TeaCSS benefits from a precise token that avoids guessing at the surrounding layout. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "overflow-clip-margin",
@@ -4458,9 +4458,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "overflow-inline:"
+          "overflow-a:"
         ],
-        "note": "Supported because `overflow-inline` is a focused scrolling and overflow control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `overflow-inline:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It changes containment, snapping, clamping, or scroll behavior directly, so TeaCSS benefits from a precise token that avoids guessing at the surrounding layout. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `overflow-inline` is a focused scrolling and overflow control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `overflow-a:` so the class follows the canonical logical inline-axis direction code while emitting the CSS overflow-inline property. It changes containment, snapping, clamping, or scroll behavior directly, so TeaCSS benefits from a precise token that avoids guessing at the surrounding layout. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "overflow-x",
@@ -4718,9 +4718,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "FPWD",
         "syntax": [
-          "overscroll-behavior-block:"
+          "overscroll-behavior-c:"
         ],
-        "note": "Supported because `overscroll-behavior-block` is a focused scrolling and overflow control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `overscroll-behavior-block:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It changes containment, snapping, clamping, or scroll behavior directly, so TeaCSS benefits from a precise token that avoids guessing at the surrounding layout. The indexed W3C status is early; TeaCSS support here is limited to the documented rule and should not be read as a claim that the whole module is finalized."
+        "note": "Supported because `overscroll-behavior-block` is a focused scrolling and overflow control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `overscroll-behavior-c:` so the class follows the canonical logical block-axis direction code while emitting the CSS overscroll-behavior-block property. It changes containment, snapping, clamping, or scroll behavior directly, so TeaCSS benefits from a precise token that avoids guessing at the surrounding layout. The indexed W3C status is early; TeaCSS support here is limited to the documented rule and should not be read as a claim that the whole module is finalized."
       },
       {
         "property": "overscroll-behavior-inline",
@@ -4728,9 +4728,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "FPWD",
         "syntax": [
-          "overscroll-behavior-inline:"
+          "overscroll-behavior-a:"
         ],
-        "note": "Supported because `overscroll-behavior-inline` is a focused scrolling and overflow control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `overscroll-behavior-inline:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It changes containment, snapping, clamping, or scroll behavior directly, so TeaCSS benefits from a precise token that avoids guessing at the surrounding layout. The indexed W3C status is early; TeaCSS support here is limited to the documented rule and should not be read as a claim that the whole module is finalized."
+        "note": "Supported because `overscroll-behavior-inline` is a focused scrolling and overflow control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `overscroll-behavior-a:` so the class follows the canonical logical inline-axis direction code while emitting the CSS overscroll-behavior-inline property. It changes containment, snapping, clamping, or scroll behavior directly, so TeaCSS benefits from a precise token that avoids guessing at the surrounding layout. The indexed W3C status is early; TeaCSS support here is limited to the documented rule and should not be read as a claim that the whole module is finalized."
       },
       {
         "property": "overscroll-behavior-x",
@@ -5566,9 +5566,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "contain-intrinsic-y-size:"
+          "contain-intrinsic-c-size:"
         ],
-        "note": "Supported because `contain-intrinsic-block-size` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `contain-intrinsic-y-size:` because y is the project vocabulary for the logical block axis; the coverage row keeps the W3C property visible so the alias remains auditable. It changes box geometry or placement in a way authors routinely combine with other utilities, so a direct TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `contain-intrinsic-block-size` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `contain-intrinsic-c-size:` because c is the project vocabulary for the logical block axis; the coverage row keeps the W3C property visible so the alias remains auditable. It changes box geometry or placement in a way authors routinely combine with other utilities, so a direct TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "contain-intrinsic-height",
@@ -5586,9 +5586,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "contain-intrinsic-x-size:"
+          "contain-intrinsic-a-size:"
         ],
-        "note": "Supported because `contain-intrinsic-inline-size` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `contain-intrinsic-x-size:` because x is the project vocabulary for the logical inline axis; the coverage row keeps the W3C property visible so the alias remains auditable. It changes box geometry or placement in a way authors routinely combine with other utilities, so a direct TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `contain-intrinsic-inline-size` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `contain-intrinsic-a-size:` because a is the project vocabulary for the logical inline axis; the coverage row keeps the W3C property visible so the alias remains auditable. It changes box geometry or placement in a way authors routinely combine with other utilities, so a direct TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "contain-intrinsic-size",
@@ -5596,7 +5596,7 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "unsupported",
         "w3cStatus": "WD",
         "syntax": [],
-        "note": "Not provided because TeaCSS keeps contain-intrinsic placeholders explicit by axis: use `contain-intrinsic-w:` and `contain-intrinsic-h:` for physical axes, or `contain-intrinsic-x-size:` and `contain-intrinsic-y-size:` for logical axes. Avoiding the aggregate shorthand preserves predictable override behavior between width and height placeholders."
+        "note": "Not provided because TeaCSS keeps contain-intrinsic placeholders explicit by axis: use `contain-intrinsic-w:` and `contain-intrinsic-h:` for physical axes, or `contain-intrinsic-a-size:` and `contain-intrinsic-c-size:` for logical axes. Avoiding the aggregate shorthand preserves predictable override behavior between width and height placeholders."
       },
       {
         "property": "contain-intrinsic-width",

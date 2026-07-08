@@ -73,8 +73,8 @@ describe("InlineSizeDemo", () => {
     expect(html.includes(">Maximum inline size</h4>")).toEqual(true);
     expect(html.includes(">Supported value forms</h4>")).toEqual(true);
     expect(html.includes('data-sizing-example-sample-layout="cards"')).toEqual(true);
-    expect(html.includes("x-size:[120px]")).toEqual(true);
-    expect(html.includes("x-size:$value")).toEqual(true);
+    expect(html.includes("a-size:[120px]")).toEqual(true);
+    expect(html.includes("a-size:$value")).toEqual(true);
   });
 
   it("groups token references by concrete inline-size property", () => {
@@ -85,15 +85,15 @@ describe("InlineSizeDemo", () => {
     expect(html.includes('data-reference-subgroup="max-inline-size"')).toEqual(true);
   });
 
-  it("uses x-size logical tokens in examples and references", () => {
+  it("uses a-size logical tokens in examples and references", () => {
     const html = renderToStaticMarkup(<InlineSizeDemo />);
 
-    expect(html.includes("x-size:1c")).toEqual(true);
-    expect(html.includes("x-size:2c")).toEqual(true);
-    expect(html.includes("min-x-size:6x")).toEqual(true);
-    expect(html.includes("min-x-size:9x")).toEqual(true);
-    expect(html.includes("max-x-size:1c")).toEqual(true);
-    expect(html.includes("max-x-size:2c")).toEqual(true);
+    expect(html.includes("a-size:1c")).toEqual(true);
+    expect(html.includes("a-size:2c")).toEqual(true);
+    expect(html.includes("min-a-size:6x")).toEqual(true);
+    expect(html.includes("min-a-size:9x")).toEqual(true);
+    expect(html.includes("max-a-size:1c")).toEqual(true);
+    expect(html.includes("max-a-size:2c")).toEqual(true);
     expectNoDeprecatedLogicalSizingAliases(html);
   });
 });
@@ -108,8 +108,8 @@ describe("BlockSizeDemo", () => {
     expect(html.includes(">Maximum block size</h4>")).toEqual(true);
     expect(html.includes(">Supported value forms</h4>")).toEqual(true);
     expect(html.includes('data-sizing-example-sample-layout="cards"')).toEqual(true);
-    expect(html.includes("y-size:[72px]")).toEqual(true);
-    expect(html.includes("y-size:$value")).toEqual(true);
+    expect(html.includes("c-size:[72px]")).toEqual(true);
+    expect(html.includes("c-size:$value")).toEqual(true);
   });
 
   it("groups token references by concrete block-size property", () => {
@@ -120,15 +120,15 @@ describe("BlockSizeDemo", () => {
     expect(html.includes('data-reference-subgroup="max-block-size"')).toEqual(true);
   });
 
-  it("uses y-size logical tokens in examples and references", () => {
+  it("uses c-size logical tokens in examples and references", () => {
     const html = renderToStaticMarkup(<BlockSizeDemo />);
 
-    expect(html.includes("y-size:4x")).toEqual(true);
-    expect(html.includes("y-size:8x")).toEqual(true);
-    expect(html.includes("min-y-size:6x")).toEqual(true);
-    expect(html.includes("min-y-size:9x")).toEqual(true);
-    expect(html.includes("max-y-size:4x")).toEqual(true);
-    expect(html.includes("max-y-size:8x")).toEqual(true);
+    expect(html.includes("c-size:4x")).toEqual(true);
+    expect(html.includes("c-size:8x")).toEqual(true);
+    expect(html.includes("min-c-size:6x")).toEqual(true);
+    expect(html.includes("min-c-size:9x")).toEqual(true);
+    expect(html.includes("max-c-size:4x")).toEqual(true);
+    expect(html.includes("max-c-size:8x")).toEqual(true);
     expectNoDeprecatedLogicalSizingAliases(html);
   });
 });

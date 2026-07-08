@@ -90,7 +90,8 @@ After registration, `bg-color:brand-500` resolves to
 
 ```txt
 p:4                         padding from spacing scale
-p-x:4                       logical inline padding
+p-x:4                       physical left + right padding
+p-a:4                       logical inline padding
 p-t:2                       physical top padding
 m:-2                        negative margin, value-side negative
 m-t:-2                      physical top margin, value-side negative

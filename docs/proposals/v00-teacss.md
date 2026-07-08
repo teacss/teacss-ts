@@ -59,11 +59,11 @@ Stable conventions:
 
 Axis alias convention:
 
-- TeaCSS `x` / `y` axis aliases are logical axes, not physical coordinates.
-- `x` means the inline axis; `y` means the block axis.
-- Physical directions must use `t` / `r` / `b` / `l` or full physical property names such as `top`, `right`, `bottom`, and `left`.
-- Do not use `x` / `y` to mean physical horizontal / vertical direction in TeaCSS vocabulary.
-- Existing pre-1.0 vocabulary that still uses `x` / `y` physically is migration work, not a new precedent.
+- TeaCSS `x` / `y` axis aliases are physical axes or pairs.
+- `x` means the physical x axis; `y` means the physical y axis.
+- `a` means the logical inline axis; `c` means the logical block axis.
+- Physical sides use `t` / `r` / `b` / `l`; logical edges use `s` / `e` / `u` / `d`.
+- Do not use full direction words as parallel aliases when a family has an approved short direction code.
 
 Conditions all hang from `@`:
 
