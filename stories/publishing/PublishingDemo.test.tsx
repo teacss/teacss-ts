@@ -140,6 +140,12 @@ describe("MarginTrimDemo", () => {
     expect(html.includes("m-trim:revert")).toEqual(true);
     expect(html.includes("m-trim:revert-layer")).toEqual(true);
     expect(html.includes("m-trim:unset")).toEqual(true);
+    expect(html.includes('data-margin-trim-card=""')).toEqual(true);
+    expect(html.includes('data-trim-edge="block-start"')).toEqual(true);
+    expect(html.includes('data-trim-edge="inline-end"')).toEqual(true);
+    expect(html.includes('data-trim-state="trimmed"')).toEqual(true);
+    expect(html.includes('data-trim-state="kept"')).toEqual(true);
+    expect(html.includes("block-start margin trimmed")).toEqual(true);
     expect(html.includes('data-reference-subgroup="m-trim"')).toEqual(true);
   });
 });

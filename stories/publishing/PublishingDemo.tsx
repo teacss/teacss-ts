@@ -261,12 +261,97 @@ function PageSheet({ className, label, children, style }: { className: string; l
   );
 }
 
-function TrimCard({ className, label, block = false, style }: { className: string; label: string; block?: boolean; style?: CSSProperties }) {
+type MarginTrimEdge = "block-end" | "block-start" | "inline-end" | "inline-start";
+
+const marginTrimEdges: readonly MarginTrimEdge[] = ["block-start", "inline-start", "inline-end", "block-end"];
+const trimCardStyle = {
+  ...frame,
+  boxSizing: "border-box",
+  width: "min(100%, 400px)",
+  display: "grid",
+  gap: 8,
+  background: "#f8fafc",
+  color: "#0f172a",
+} as const;
+const trimDiagramStyle = {
+  display: "grid",
+  gridTemplateColumns: "minmax(64px, 0.6fr) minmax(128px, 1fr) minmax(64px, 0.6fr)",
+  gap: 5,
+  alignItems: "stretch",
+} as const;
+const trimContentStyle = {
+  display: "grid",
+  gap: 7,
+  alignContent: "center",
+  minHeight: 76,
+  padding: 8,
+  border: "1px solid #99f6e4",
+  background: "#ffffff",
+} as const;
+const trimChildStyle = {
+  padding: "6px 8px",
+  background: "#ccfbf1",
+  color: "#134e4a",
+  fontWeight: 600,
+} as const;
+const trimLegendStyle = {
+  display: "flex",
+  flexWrap: "wrap",
+  gap: "6px 10px",
+  fontSize: 11,
+  color: "#475569",
+} as const;
+
+function trimEdgeState(trimmedEdges: readonly MarginTrimEdge[], edge: MarginTrimEdge) {
+  return trimmedEdges.includes(edge) ? "trimmed" : "kept";
+}
+
+function TrimEdgeBand({ edge, trimmedEdges }: { edge: MarginTrimEdge; trimmedEdges: readonly MarginTrimEdge[] }) {
+  const state = trimEdgeState(trimmedEdges, edge);
+  const isBlockEdge = edge.startsWith("block");
+  const style: CSSProperties = {
+    display: "grid",
+    placeItems: "center",
+    minHeight: isBlockEdge ? 24 : 76,
+    padding: "4px 6px",
+    border: state === "trimmed" ? "1px dashed #e11d48" : "1px solid #93c5fd",
+    background: state === "trimmed" ? "repeating-linear-gradient(135deg, #ffe4e6 0 6px, #fecdd3 6px 12px)" : "#dbeafe",
+    color: state === "trimmed" ? "#9f1239" : "#1e3a8a",
+    fontSize: 11,
+    fontWeight: 700,
+    lineHeight: 1.2,
+    textAlign: "center",
+  };
+
+  if (edge === "block-start") style.gridColumn = "1 / 4";
+  if (edge === "block-end") style.gridColumn = "1 / 4";
+
+  return (
+    <div data-trim-edge={edge} data-trim-state={state} style={style}>
+      {edge} margin {state}
+    </div>
+  );
+}
+
+function TrimCard({ className, label, trimmedEdges = [], style }: { className: string; label: string; trimmedEdges?: readonly MarginTrimEdge[]; style?: CSSProperties }) {
   return (
     <LabeledSample label={className}>
-      <div className={className} style={{ ...frame, width: 260, display: "grid", gap: block ? 0 : 8, ...style }}>
-        <p style={{ margin: block ? "18px 0" : "0 12px", padding: "5px 7px", background: "color-mix(in oklab, currentColor 6%, transparent)" }}>first child margin</p>
-        <p style={{ margin: block ? "18px 0" : "0 12px", padding: "5px 7px", background: "color-mix(in oklab, currentColor 6%, transparent)" }}>{label}</p>
+      <div className={className} data-margin-trim-card="" data-trim-active={trimmedEdges.join(" ")} style={{ ...trimCardStyle, ...style }}>
+        <div style={trimDiagramStyle}>
+          <TrimEdgeBand edge="block-start" trimmedEdges={trimmedEdges} />
+          <TrimEdgeBand edge="inline-start" trimmedEdges={trimmedEdges} />
+          <div style={trimContentStyle}>
+            <div style={trimChildStyle}>first child</div>
+            <div style={trimChildStyle}>{label}</div>
+          </div>
+          <TrimEdgeBand edge="inline-end" trimmedEdges={trimmedEdges} />
+          <TrimEdgeBand edge="block-end" trimmedEdges={trimmedEdges} />
+        </div>
+        <div style={trimLegendStyle}>
+          <span>blue = child margin kept</span>
+          <span>red = child margin trimmed at container edge</span>
+          <span>edges: {marginTrimEdges.join(", ")}</span>
+        </div>
       </div>
     </LabeledSample>
   );
@@ -629,7 +714,7 @@ export function MarginTrimDemo() {
     <PublishingCanvas
       title="margin-trim"
       intro="Lets a container trim child margins at its own block or inline edges."
-      examplesNote="Core margin-trim examples: disabled trimming, axis trims, edge trims, dynamic forms, and cascade keywords."
+      examplesNote="Core margin-trim examples use edge diagrams: blue margins are kept, red margins are trimmed by the authored m-trim value."
       label="m-trim:"
       property="m-trim"
       extraReferenceRows={marginTrimExtraReferenceRows}
@@ -648,11 +733,11 @@ export function MarginTrimDemo() {
           samples: [
             {
               key: "block",
-              node: <TrimCard className="m-trim:block" label="block margins trimmed" block />,
+              node: <TrimCard className="m-trim:block" label="block margins trimmed" trimmedEdges={["block-start", "block-end"]} />,
             },
             {
               key: "inline",
-              node: <TrimCard className="m-trim:inline" label="inline margins trimmed" />,
+              node: <TrimCard className="m-trim:inline" label="inline margins trimmed" trimmedEdges={["inline-start", "inline-end"]} />,
             },
           ],
         },
@@ -661,19 +746,19 @@ export function MarginTrimDemo() {
           samples: [
             {
               key: "block-start",
-              node: <TrimCard className="m-trim:block-start" label="block start trim" block />,
+              node: <TrimCard className="m-trim:block-start" label="block start trim" trimmedEdges={["block-start"]} />,
             },
             {
               key: "block-end",
-              node: <TrimCard className="m-trim:block-end" label="block end trim" block />,
+              node: <TrimCard className="m-trim:block-end" label="block end trim" trimmedEdges={["block-end"]} />,
             },
             {
               key: "inline-start",
-              node: <TrimCard className="m-trim:inline-start" label="inline start trim" />,
+              node: <TrimCard className="m-trim:inline-start" label="inline start trim" trimmedEdges={["inline-start"]} />,
             },
             {
               key: "inline-end",
-              node: <TrimCard className="m-trim:inline-end" label="inline end trim" />,
+              node: <TrimCard className="m-trim:inline-end" label="inline end trim" trimmedEdges={["inline-end"]} />,
             },
           ],
         },
@@ -682,11 +767,11 @@ export function MarginTrimDemo() {
           samples: [
             {
               key: "bracket",
-              node: <TrimCard className="m-trim:[block_inline]" label="block and inline trim" block />,
+              node: <TrimCard className="m-trim:[block_inline]" label="block and inline trim" trimmedEdges={marginTrimEdges} />,
             },
             {
               key: "variable",
-              node: <TrimCard className="m-trim:$trim" label="variable trim set" block style={{ "--trim": "block inline" } as CSSProperties} />,
+              node: <TrimCard className="m-trim:$trim" label="variable trim set" trimmedEdges={marginTrimEdges} style={{ "--trim": "block inline" } as CSSProperties} />,
             },
           ],
         },
