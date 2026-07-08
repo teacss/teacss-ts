@@ -190,10 +190,10 @@ const groupedPrefixReferenceProperties = {
     { title: "inset-inline-end", dataValue: "inset-e", prefix: "inset-e:" },
     { title: "inset-block-start", dataValue: "inset-u", prefix: "inset-u:" },
     { title: "inset-block-end", dataValue: "inset-d", prefix: "inset-d:" },
-    { title: "top", dataValue: "top", prefix: "top:" },
-    { title: "right", dataValue: "right", prefix: "right:" },
-    { title: "bottom", dataValue: "bottom", prefix: "bottom:" },
-    { title: "left", dataValue: "left", prefix: "left:" },
+    { title: "top", dataValue: "inset-t", prefix: "inset-t:" },
+    { title: "right", dataValue: "inset-r", prefix: "inset-r:" },
+    { title: "bottom", dataValue: "inset-b", prefix: "inset-b:" },
+    { title: "left", dataValue: "inset-l", prefix: "inset-l:" },
   ],
 } as const;
 

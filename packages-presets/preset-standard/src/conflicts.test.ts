@@ -12,7 +12,7 @@ function overlapProbe(prefix: string): string {
   if (new RegExp(`^(p|m)${spacingDirections}$`).test(prefix)) return `${prefix}:1`;
   if (new RegExp(`^scroll-[mp]${directions}$`).test(prefix)) return `${prefix}:1`;
   if (/^(?:(?:min-|max-)?(?:w|h|x-size|y-size))$/.test(prefix)) return `${prefix}:1`;
-  if (/^(?:inset|inset-[seudxytrbl]|top|right|bottom|left)$/.test(prefix)) return `${prefix}:1`;
+  if (/^(?:inset|inset-[seudxytrbl])$/.test(prefix)) return `${prefix}:1`;
   if (/^(?:gap|gap-x|gap-y)$/.test(prefix)) return `${prefix}:1`;
   if (/^(?:place|align|justify)-(?:content|items|self)$/.test(prefix)) return `${prefix}:center`;
 
@@ -463,10 +463,10 @@ describe("standard conflict table", () => {
     expect(conflicts.overlaps["inset-r"]).toEqual(["right"]);
     expect(conflicts.overlaps["inset-b"]).toEqual(["bottom"]);
     expect(conflicts.overlaps["inset-l"]).toEqual(["left"]);
-    expect(conflicts.overlaps.top).toEqual(["top"]);
-    expect(conflicts.overlaps.right).toEqual(["right"]);
-    expect(conflicts.overlaps.bottom).toEqual(["bottom"]);
-    expect(conflicts.overlaps.left).toEqual(["left"]);
+    expect(conflicts.overlaps.top).toBeUndefined();
+    expect(conflicts.overlaps.right).toBeUndefined();
+    expect(conflicts.overlaps.bottom).toBeUndefined();
+    expect(conflicts.overlaps.left).toBeUndefined();
     expect(conflicts.overlaps["inset-xs"]).toBeUndefined();
     expect(conflicts.overlaps["inset-xe"]).toBeUndefined();
     expect(conflicts.overlaps["inset-ys"]).toBeUndefined();

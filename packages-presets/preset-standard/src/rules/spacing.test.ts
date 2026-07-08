@@ -238,14 +238,14 @@ describe("inset spacing rules", () => {
   assertRule("inset-u:[2ch]", ".inset-u\\:\\[2ch\\]{inset-block-start:2ch;}");
   assertRule("inset-d:auto", ".inset-d\\:auto{inset-block-end:auto;}");
   assertRule("inset-x:4!", ".inset-x\\:4\\!{inset-inline:calc(var(--spacing) * 4) !important;}");
-  assertRule("top:4", ".top\\:4{top:calc(var(--spacing) * 4);}");
-  assertRule("right:-2x", ".right\\:-2x{right:calc(var(--spacing-2x) * -1);}");
-  assertRule("bottom:inherit", ".bottom\\:inherit{bottom:inherit;}");
-  assertRule("left:[10px]", ".left\\:\\[10px\\]{left:10px;}");
   assertRule("inset-t:4", ".inset-t\\:4{top:calc(var(--spacing) * 4);}");
   assertRule("inset-r:-2x", ".inset-r\\:-2x{right:calc(var(--spacing-2x) * -1);}");
   assertRule("inset-b:inherit", ".inset-b\\:inherit{bottom:inherit;}");
   assertRule("inset-l:[10px]", ".inset-l\\:\\[10px\\]{left:10px;}");
+  assertRule("top:4", "");
+  assertRule("right:-2x", "");
+  assertRule("bottom:inherit", "");
+  assertRule("left:[10px]", "");
   assertRule("inset-top:4", "");
   assertRule("top:foo", "");
 });
@@ -253,8 +253,6 @@ describe("inset spacing rules", () => {
 describe("inset merge conflicts", () => {
   assertMerge(["inset:4", "inset-x:8"], "inset:4 inset-x:8");
   assertMerge(["inset-x:8", "inset:4"], "inset:4");
-  assertMerge(["inset:4", "top:8"], "inset:4 top:8");
-  assertMerge(["top:8", "inset:4"], "inset:4");
   assertMerge(["inset-x:4", "inset-s:8"], "inset-x:4 inset-s:8");
   assertMerge(["inset-s:8", "inset-x:4"], "inset-x:4");
   assertMerge(["inset-y:4", "inset-d:8"], "inset-y:4 inset-d:8");
@@ -262,10 +260,6 @@ describe("inset merge conflicts", () => {
   assertMerge(["inset:4", "inset-t:8"], "inset:4 inset-t:8");
   assertMerge(["inset-t:8", "inset:4"], "inset:4");
   assertMerge(["inset:4", "inset:8"], "inset:8");
-  assertMerge(["inset:4!", "top:8"], "inset:4!");
-  assertMerge(["top:8", "inset:4!"], "inset:4!");
-  assertMerge(["inset:4@hover", "top:8"], "inset:4@hover top:8");
-  assertMerge(["top:8@hover", "inset:4@hover"], "inset:4@hover");
 });
 
 describe("space rules", () => {

@@ -414,9 +414,9 @@ function InsetBoxSample({ className, dir, label = className, style, surfaceStyle
 }
 
 const insetExtraReferenceRows = [
-  standardGeneratedReferenceRow("top:1/2", "top:50%;", "Offsets the physical top edge by half of the containing block."),
-  standardGeneratedReferenceRow("top:[10px]", "top:10px;", "Uses bracket syntax for an exact top offset."),
-  standardGeneratedReferenceRow("top:$gap", "top:var(--gap);", "Reads the physical top offset from a CSS variable."),
+  standardGeneratedReferenceRow("inset-t:1/2", "top:50%;", "Offsets the physical top edge by half of the containing block."),
+  standardGeneratedReferenceRow("inset-t:[10px]", "top:10px;", "Uses bracket syntax for an exact top offset."),
+  standardGeneratedReferenceRow("inset-t:$gap", "top:var(--gap);", "Reads the physical top offset from a CSS variable."),
 ];
 
 const insetExampleGroups: readonly StandardGeneratedExampleGroup[] = [
@@ -451,16 +451,16 @@ const insetExampleGroups: readonly StandardGeneratedExampleGroup[] = [
   },
   {
     title: "Physical edges",
-    note: "top, right, bottom, and left target one physical side directly.",
+    note: "inset-t, inset-r, inset-b, and inset-l target one physical side directly.",
     samples: [
       {
         key: "inset-physical",
         node: (
           <div style={insetSamples}>
-            <InsetBoxSample className="top:2x" label="top:2x" style={{ left: 20 }} />
-            <InsetBoxSample className="right:2x" label="right:2x" style={{ top: 34 }} />
-            <InsetBoxSample className="bottom:2x" label="bottom:2x" style={{ left: 20 }} />
-            <InsetBoxSample className="left:2x" label="left:2x" style={{ top: 34 }} />
+            <InsetBoxSample className="inset-t:2x" label="inset-t:2x" style={{ left: 20 }} />
+            <InsetBoxSample className="inset-r:2x" label="inset-r:2x" style={{ top: 34 }} />
+            <InsetBoxSample className="inset-b:2x" label="inset-b:2x" style={{ left: 20 }} />
+            <InsetBoxSample className="inset-l:2x" label="inset-l:2x" style={{ top: 34 }} />
           </div>
         ),
       },
@@ -504,12 +504,12 @@ const insetExampleGroups: readonly StandardGeneratedExampleGroup[] = [
         key: "inset-supported-forms",
         node: (
           <div style={insetSamples}>
-            <InsetBoxSample className="top:auto" label="top:auto" style={{ left: 20 }} />
-            <InsetBoxSample className="top:full" label="top:full" style={{ left: 20, transform: "translateY(-100%)" }} />
-            <InsetBoxSample className="top:1/2" label="top:1/2" style={{ left: 20, transform: "translateY(-50%)" }} />
-            <InsetBoxSample className="top:-2x" label="top:-2x" style={{ left: 20 }} />
-            <InsetBoxSample className="top:[10px]" label="top:[10px]" style={{ left: 20 }} />
-            <InsetBoxSample className="top:$gap" label="top:$gap" surfaceStyle={{ "--gap": "22px" } as CSSProperties} style={{ left: 20 }} />
+            <InsetBoxSample className="inset-t:auto" label="inset-t:auto" style={{ left: 20 }} />
+            <InsetBoxSample className="inset-t:full" label="inset-t:full" style={{ left: 20, transform: "translateY(-100%)" }} />
+            <InsetBoxSample className="inset-t:1/2" label="inset-t:1/2" style={{ left: 20, transform: "translateY(-50%)" }} />
+            <InsetBoxSample className="inset-t:-2x" label="inset-t:-2x" style={{ left: 20 }} />
+            <InsetBoxSample className="inset-t:[10px]" label="inset-t:[10px]" style={{ left: 20 }} />
+            <InsetBoxSample className="inset-t:$gap" label="inset-t:$gap" surfaceStyle={{ "--gap": "22px" } as CSSProperties} style={{ left: 20 }} />
           </div>
         ),
       },
@@ -523,8 +523,8 @@ export function InsetDemo() {
       title="inset"
       intro="Offsets positioned elements with the spacing axis model: all edges, logical axes, logical edges, or physical edges."
       property="inset"
-      label="inset: / inset-x: / inset-y: / inset-s: / inset-e: / inset-u: / inset-d: / physical edges"
-      note="Inset utilities live in the spacing family because their values are distances. They affect positioned elements; top/right/bottom/left are physical edges, while inset-x/inset-y follow logical axes."
+      label="inset: / inset-x: / inset-y: / inset-s: / inset-e: / inset-u: / inset-d: / inset-t: / inset-r: / inset-b: / inset-l:"
+      note="Inset utilities live in the spacing family because their values are distances. They affect positioned elements; inset-t/inset-r/inset-b/inset-l are physical edges, while inset-x/inset-y follow logical axes."
       exampleGroups={insetExampleGroups}
       extraReferenceRows={insetExtraReferenceRows}
     />

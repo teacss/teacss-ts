@@ -91,8 +91,8 @@ block axes. Use `space-x:reverse` or `space-y:reverse` for reversed child flow.
 Inside the inset spacing family, logical tokens use the same axis contract:
 `inset-x:`, `inset-y:`, `inset-s:`, `inset-e:`, `inset-u:`, and
 `inset-d:`. Physical positioned edges use `inset-t:`, `inset-r:`,
-`inset-b:`, and `inset-l:`; direct CSS property tokens `top:`, `right:`,
-`bottom:`, and `left:` remain available. Physical pairs should be written
+`inset-b:`, and `inset-l:`. Direct CSS property tokens `top:`, `right:`,
+`bottom:`, and `left:` are not supported. Physical pairs should be written
 explicitly, such as `inset-l:4 inset-r:4`.
 
 The same direction contract is used by helper-backed directional families such

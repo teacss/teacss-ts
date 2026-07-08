@@ -162,13 +162,6 @@ const insetOverlaps: Overlaps = {
   "inset-l": ["left"],
 };
 
-const positionedEdgeOverlaps: Overlaps = {
-  top: ["top"],
-  right: ["right"],
-  bottom: ["bottom"],
-  left: ["left"],
-};
-
 const filterComponentAtoms = {
   blur: "filter-blur",
   brightness: "filter-brightness",
@@ -239,7 +232,6 @@ const overlaps: Overlaps = {
   ...one("interpolate-size"),
 
   ...insetOverlaps,
-  ...positionedEdgeOverlaps,
 
   gap: ["column-gap", "row-gap"],
   "gap-x": ["column-gap"],

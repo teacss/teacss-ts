@@ -63,11 +63,13 @@ describe("InsetDemo", () => {
     expect(html.includes(">inset-inline-start</p>")).toEqual(true);
     expect(html.includes(">inset-block-end</p>")).toEqual(true);
     expect(html.includes("inset:4x")).toEqual(true);
-    expect(html.includes("right:2x")).toEqual(true);
+    expect(html.includes("inset-r:2x")).toEqual(true);
     expect(html.includes("inset-s:2x")).toEqual(true);
     expect(html.includes("inset-d:2x")).toEqual(true);
-    expect(html.includes("top:auto")).toEqual(true);
-    expect(html.includes("top:full")).toEqual(true);
+    expect(html.includes("inset-t:auto")).toEqual(true);
+    expect(html.includes("inset-t:full")).toEqual(true);
+    expect(html.includes("top:auto")).toEqual(false);
+    expect(html.includes("right:2x")).toEqual(false);
     expect(html.includes("inset-inline-start:2x")).toEqual(false);
     expect(html.includes("inset-block-end:2x")).toEqual(false);
     expect(html.includes("inset-x-start:2x")).toEqual(false);

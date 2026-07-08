@@ -10,7 +10,7 @@ import tables from "../_vocab/tables.generated.json";
 
 const containmentTable = tables.containments as GeneratedVocabTable;
 const paintBoxClassName = `${ruleFrameClassName} position:relative w:[170px] h:[72px] p:0 overflow:visible bg-color:[rgb(245_243_255)]`;
-const overflowingChipClassName = "position:absolute left:[92px] top:[18px] w:[110px] p-y:[8px] p-x:[10px] text-color:white bg-color:teal-700";
+const overflowingChipClassName = "position:absolute inset-l:[92px] inset-t:[18px] w:[110px] p-y:[8px] p-x:[10px] text-color:white bg-color:teal-700";
 const intrinsicSizeSampleClassName = "flex:[1_1_190px] min-w:0";
 const intrinsicSizeStageClassName = `${ruleFrameClassName} box-sizing:border-box min-h:[96px] min-w:[168px] p:[10px] overflow:hidden bg-color:[rgb(248_250_252)]`;
 const intrinsicSizePlaceholderClassName = `${ruleFrameClassName} contain:size display:block max-w:[100%] bg-color:[rgb(204_251_241)] vertical-align:top`;

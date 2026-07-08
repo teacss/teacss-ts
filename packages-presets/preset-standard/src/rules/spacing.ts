@@ -58,7 +58,7 @@ function createSpacingRule(matcher: RegExp, property: "padding" | "margin", auto
 }
 
 // Inset values mirror the spacing scale for integers/named keys, but fractions
-// and `full` resolve to containing-block percentages (`top:1/2` -> 50%).
+// and `full` resolve to containing-block percentages (`inset-t:1/2` -> 50%).
 function resolveInsetValue(size: string, theme: Theme): string | number | undefined {
   if (size === "full" || /^-?\d+\/\d+$/.test(size)) {
     const pct = h.fraction(size);
@@ -91,10 +91,6 @@ export const spacing: Rule<Theme>[] = [
   createSpacingRule(/^m(?:-(s|e|u|d|x|y|r|l|t|b))?:(.+)$/, "margin", ["m:<multiplier>", "m-(x|y|s|e|u|d|t|r|b|l):<multiplier>", "m:auto", "m-(x|y|s|e|u|d|t|r|b|l):auto", "m:0", "m-(x|y|s|e|u|d|t|r|b|l):0", "m:<num>", "m-(x|y|s|e|u|d|t|r|b|l):<num>"]),
 
   edgeRule(/^inset(?:-(s|e|u|d|x|y|t|r|b|l))?:(.+)$/),
-  edgeRule(/^top:(.+)$/, "top"),
-  edgeRule(/^right:(.+)$/, "right"),
-  edgeRule(/^bottom:(.+)$/, "bottom"),
-  edgeRule(/^left:(.+)$/, "left"),
 
   [/^space-(x|y):(.+)$/, handlerSpace, { autocomplete: ["space-(x|y):$spacing", "space-(x|y):reverse"] }],
 ];
