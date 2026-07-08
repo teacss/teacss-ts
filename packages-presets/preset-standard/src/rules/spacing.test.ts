@@ -228,9 +228,9 @@ describe("margin merge conflicts", () => {
 
 describe("inset spacing rules", () => {
   assertRule("i:4", ".i\\:4{inset:calc(var(--spacing) * 4);}");
-  assertRule("i:full", ".i\\:full{inset:100%;}");
+  assertRule("i:full", "");
   assertRule("i-x:4", ".i-x\\:4{inset-inline:calc(var(--spacing) * 4);}");
-  assertRule("i-y:full", ".i-y\\:full{inset-block:100%;}");
+  assertRule("i-y:full", "");
   assertRule("i-y:auto", ".i-y\\:auto{inset-block:auto;}");
   assertRule("i-s:1/2", ".i-s\\:1\\/2{inset-inline-start:50%;}");
   assertRule("i-e:$gap", ".i-e\\:\\$gap{inset-inline-end:var(--gap);}");

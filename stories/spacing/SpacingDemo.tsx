@@ -498,14 +498,13 @@ const insetExampleGroups: readonly StandardGeneratedExampleGroup[] = [
   },
   {
     title: "Supported value forms",
-    note: "Inset offsets accept auto, full, fractions, negative spacing, bracket values, and CSS variables.",
+    note: "Inset offsets accept auto, fractions, negative spacing, bracket values, and CSS variables.",
     samples: [
       {
         key: "inset-supported-forms",
         node: (
           <div style={insetSamples}>
             <InsetBoxSample className="i-t:auto" label="i-t:auto" style={{ left: 20 }} />
-            <InsetBoxSample className="i-t:full" label="i-t:full" style={{ left: 20, transform: "translateY(-100%)" }} />
             <InsetBoxSample className="i-t:1/2" label="i-t:1/2" style={{ left: 20, transform: "translateY(-50%)" }} />
             <InsetBoxSample className="i-t:-2x" label="i-t:-2x" style={{ left: 20 }} />
             <InsetBoxSample className="i-t:[10px]" label="i-t:[10px]" style={{ left: 20 }} />

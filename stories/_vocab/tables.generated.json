@@ -974,10 +974,6 @@
         "css": "inset:auto;"
       },
       {
-        "class": "i:full",
-        "css": "inset:100%;"
-      },
-      {
         "class": "i:0",
         "css": "inset:0;"
       },
@@ -1056,10 +1052,6 @@
       {
         "class": "i-x:auto",
         "css": "inset-inline:auto;"
-      },
-      {
-        "class": "i-x:full",
-        "css": "inset-inline:100%;"
       },
       {
         "class": "i-x:0",
@@ -1142,10 +1134,6 @@
         "css": "inset-block:auto;"
       },
       {
-        "class": "i-y:full",
-        "css": "inset-block:100%;"
-      },
-      {
         "class": "i-y:0",
         "css": "inset-block:0;"
       },
@@ -1224,10 +1212,6 @@
       {
         "class": "i-s:auto",
         "css": "inset-inline-start:auto;"
-      },
-      {
-        "class": "i-s:full",
-        "css": "inset-inline-start:100%;"
       },
       {
         "class": "i-s:0",
@@ -1310,10 +1294,6 @@
         "css": "inset-inline-end:auto;"
       },
       {
-        "class": "i-e:full",
-        "css": "inset-inline-end:100%;"
-      },
-      {
         "class": "i-e:0",
         "css": "inset-inline-end:0;"
       },
@@ -1392,10 +1372,6 @@
       {
         "class": "i-u:auto",
         "css": "inset-block-start:auto;"
-      },
-      {
-        "class": "i-u:full",
-        "css": "inset-block-start:100%;"
       },
       {
         "class": "i-u:0",
@@ -1478,10 +1454,6 @@
         "css": "inset-block-end:auto;"
       },
       {
-        "class": "i-d:full",
-        "css": "inset-block-end:100%;"
-      },
-      {
         "class": "i-d:0",
         "css": "inset-block-end:0;"
       },
@@ -1560,10 +1532,6 @@
       {
         "class": "i-t:auto",
         "css": "top:auto;"
-      },
-      {
-        "class": "i-t:full",
-        "css": "top:100%;"
       },
       {
         "class": "i-t:0",
@@ -1646,10 +1614,6 @@
         "css": "right:auto;"
       },
       {
-        "class": "i-r:full",
-        "css": "right:100%;"
-      },
-      {
         "class": "i-r:0",
         "css": "right:0;"
       },
@@ -1730,10 +1694,6 @@
         "css": "bottom:auto;"
       },
       {
-        "class": "i-b:full",
-        "css": "bottom:100%;"
-      },
-      {
         "class": "i-b:0",
         "css": "bottom:0;"
       },
@@ -1812,10 +1772,6 @@
       {
         "class": "i-l:auto",
         "css": "left:auto;"
-      },
-      {
-        "class": "i-l:full",
-        "css": "left:100%;"
       },
       {
         "class": "i-l:0",

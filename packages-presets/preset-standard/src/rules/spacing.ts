@@ -61,9 +61,11 @@ function createSpacingRule(matcher: RegExp, property: SpacingProperty, autocompl
 }
 
 // Inset values mirror the spacing scale for integers/named keys, but fractions
-// and `full` resolve to containing-block percentages (`i-t:1/2` -> 50%).
+// resolve to containing-block percentages (`i-t:1/2` -> 50%). `full` is not a
+// CSS inset keyword, so keep it out of this resolver even though spacing accepts it.
 function resolveInsetValue(size: string, theme: Theme): string | number | undefined {
-  if (size === "full" || /^-?\d+\/\d+$/.test(size)) {
+  if (size === "full") return;
+  if (/^-?\d+\/\d+$/.test(size)) {
     const pct = h.fraction(size);
     if (pct != null) return pct;
   }
@@ -73,7 +75,7 @@ function resolveInsetValue(size: string, theme: Theme): string | number | undefi
 export const spacing: Rule<Theme>[] = [
   createSpacingRule(/^p(?:-(s|e|u|d|x|y|r|l|t|b))?:(.+)$/, "padding", ["p:<multiplier>", "p-(x|y|s|e|u|d|t|r|b|l):<multiplier>", "p:0", "p-(x|y|s|e|u|d|t|r|b|l):0", "p:<num>", "p-(x|y|s|e|u|d|t|r|b|l):<num>"]),
   createSpacingRule(/^m(?:-(s|e|u|d|x|y|r|l|t|b))?:(.+)$/, "margin", ["m:<multiplier>", "m-(x|y|s|e|u|d|t|r|b|l):<multiplier>", "m:auto", "m-(x|y|s|e|u|d|t|r|b|l):auto", "m:0", "m-(x|y|s|e|u|d|t|r|b|l):0", "m:<num>", "m-(x|y|s|e|u|d|t|r|b|l):<num>"]),
-  createSpacingRule(/^i(?:-(s|e|u|d|x|y|t|r|b|l))?:(.+)$/, "inset", ["i:<multiplier>", "i-(x|y|s|e|u|d|t|r|b|l):<multiplier>", "i:<num>", "i-(x|y|s|e|u|d|t|r|b|l):<num>", "i:auto", "i-(x|y|s|e|u|d|t|r|b|l):auto", "i:full", "i-(x|y|s|e|u|d|t|r|b|l):full"]),
+  createSpacingRule(/^i(?:-(s|e|u|d|x|y|t|r|b|l))?:(.+)$/, "inset", ["i:<multiplier>", "i-(x|y|s|e|u|d|t|r|b|l):<multiplier>", "i:<num>", "i-(x|y|s|e|u|d|t|r|b|l):<num>", "i:auto", "i-(x|y|s|e|u|d|t|r|b|l):auto"]),
 
   [/^space-(x|y):(.+)$/, handlerSpace, { autocomplete: ["space-(x|y):$spacing", "space-(x|y):reverse"] }],
 ];

@@ -168,7 +168,7 @@ describe("StandardGeneratedTokenReference", () => {
   it("labels inset references by CSS property while preserving TeaCSS prefix groups", () => {
     const rows = [
       standardGeneratedReferenceRow("i-y:auto", "inset-block:auto;", "Leaves the block axis auto."),
-      standardGeneratedReferenceRow("i-t:full", "top:100%;", "Moves from the top edge by the full size."),
+      standardGeneratedReferenceRow("i-r:-2x", "right:calc(var(--spacing-2x) * -1);", "Offsets the right edge negatively."),
       standardGeneratedReferenceRow("i:4", "inset:calc(var(--spacing) * 4);", "Offsets all edges."),
       standardGeneratedReferenceRow("i-x:2", "inset-inline:calc(var(--spacing) * 2);", "Offsets inline logical edges."),
       standardGeneratedReferenceRow("i-t:1/2", "top:50%;", "Offsets top by half."),

@@ -119,7 +119,7 @@ Group order:
 |---|---|
 | `i:4x` | `inset:var(--spacing-4x);` |
 | `i-x:4x` | `inset-inline:var(--spacing-4x);` |
-| `i-y:full` | `inset-block:100%;` |
+| `i-y:1/2` | `inset-block:50%;` |
 | `i-s:2x` | `inset-inline-start:var(--spacing-2x);` |
 | `i-e:2x` | `inset-inline-end:var(--spacing-2x);` |
 | `i-u:-1x` | `inset-block-start:calc(var(--spacing-1x) * -1);` |

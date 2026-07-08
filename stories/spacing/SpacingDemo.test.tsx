@@ -67,7 +67,8 @@ describe("InsetDemo", () => {
     expect(html.includes("i-s:2x")).toEqual(true);
     expect(html.includes("i-d:2x")).toEqual(true);
     expect(html.includes("i-t:auto")).toEqual(true);
-    expect(html.includes("i-t:full")).toEqual(true);
+    expect(html.includes("i-t:1/2")).toEqual(true);
+    expect(html.includes("i-t:full")).toEqual(false);
     expect(html.includes("top:auto")).toEqual(false);
     expect(html.includes("right:2x")).toEqual(false);
     expect(html.includes("inset-inline-start:2x")).toEqual(false);
