@@ -318,6 +318,23 @@ function ScrollMarkerGroupSample({ className, items = ["one", "two", "three"] }:
   );
 }
 
+function ScrollTargetGroupSample({ className, items = ["target a", "target b"] }: { className: string; items?: readonly string[] }) {
+  return (
+    <div style={scrollSample}>
+      <p style={scrollSampleLabel}>
+        <TokenLabel>{className}</TokenLabel>
+      </p>
+      <nav className={className} aria-label={className} style={{ ...box, display: "flex", gap: 8, flexWrap: "wrap" }}>
+        {items.map((item, index) => (
+          <a key={item} href={`#target-${index}`} style={{ color: "#0f766e" }}>
+            {item}
+          </a>
+        ))}
+      </nav>
+    </div>
+  );
+}
+
 export function ScrollPaddingDemo() {
   return (
     <ScrollingCanvas
@@ -609,27 +626,25 @@ export function ScrollTargetGroupDemo() {
       property="scroll-target-group"
       label="scroll-target-group:"
       note="Use auto for the browser's grouping behavior, or none when a subtree should not participate."
+      groupReferenceRowsByCssProperty
+      splitDemoSections
     >
-      <DemoSection label="scroll-target-group:auto" note="Allows the browser to group scroll targets for this subtree.">
-        <nav className="scroll-target-group:auto" aria-label="scroll target group auto" style={{ ...box, display: "flex", gap: 8, flexWrap: "wrap" }}>
-          <a href="#target-auto-a" style={{ color: "#0f766e" }}>
-            target a
-          </a>
-          <a href="#target-auto-b" style={{ color: "#0f766e" }}>
-            target b
-          </a>
-        </nav>
+      <DemoSection label="Browser grouping" note="auto lets the browser include this subtree in scroll target grouping where the draft feature is supported.">
+        <div style={rulePreviewRow}>
+          <ScrollTargetGroupSample className="scroll-target-group:auto" />
+        </div>
       </DemoSection>
 
-      <DemoSection label="scroll-target-group:none" note="Opts this subtree out of scroll target grouping.">
-        <nav className="scroll-target-group:none" aria-label="scroll target group none" style={{ ...box, display: "flex", gap: 8, flexWrap: "wrap" }}>
-          <a href="#target-none-a" style={{ color: "#0f766e" }}>
-            target a
-          </a>
-          <a href="#target-none-b" style={{ color: "#0f766e" }}>
-            target b
-          </a>
-        </nav>
+      <DemoSection label="Opt out" note="none removes a subtree from scroll target grouping when descendants should not participate.">
+        <div style={rulePreviewRow}>
+          <ScrollTargetGroupSample className="scroll-target-group:none" items={["plain a", "plain b"]} />
+        </div>
+      </DemoSection>
+
+      <DemoSection label="Supported value forms" note="CSS variables pass through for component-level configuration.">
+        <div style={rulePreviewRow}>
+          <ScrollTargetGroupSample className="scroll-target-group:$group" items={["var a", "var b"]} />
+        </div>
       </DemoSection>
       <BrowserGatedNote>Browser-gated reference: scroll target grouping is still draft behavior, so support can vary by browser.</BrowserGatedNote>
     </ScrollingCanvas>
