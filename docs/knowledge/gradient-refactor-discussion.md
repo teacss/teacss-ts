@@ -162,6 +162,19 @@ g1-at:* = second gradient stop position
 g2-at:* = third gradient stop position
 ```
 
+Scope / priority token:
+
+```txt
+g-* = global gradient component, shared by every active gradient surface
+g-*/background = background gradient component override
+g-*/border = border gradient component override
+g-*/mask = mask gradient component override
+```
+
+Global `g-*` tokens serve all gradients at the same time. When multiple gradient surfaces are active, `bg-image:*`, `border-image:*`, and mask gradient image tokens should all read from the shared `g-*` component set by default.
+
+Surface-scoped tokens have higher priority than global `g-*` only for their own surface. For example, `g0-color/border:*` overrides `g0-color:*` when assembling the border gradient, while the background and mask gradients continue using `g0-color:*` unless they define their own scoped override.
+
 示例目标写法:
 
 ```txt
@@ -171,6 +184,7 @@ bg-image:radial g-shape:circle g-size:closest-side g-at:center g0-color:white g1
 bg-image:conic g-angle:90 g-at:50%_75% g-space:hsl-longer g0-color:cyan-500 g1-color:pink-500
 
 border-image:linear g-to:right g0-color:teal-500 g1-color:pink-500
+bg-image:linear border-image:linear g-to:right g0-color:teal-500 g1-color:pink-500 g0-color/border:amber-400 g1-color/border:ruby-500
 border-image:repeating-conic g-angle:45 g-at:center g-space:oklch g0-color:cyan-500 g1-color:pink-500
 bg-image:linear g0-color:teal-500 g0-at:10% g1-color:cyan-500 g1-at:50% g2-color:pink-500 g2-at:90%
 ```
@@ -178,6 +192,8 @@ bg-image:linear g0-color:teal-500 g0-at:10% g1-color:cyan-500 g1-at:50% g2-color
 Open detail: `g-at:50%_75%` follows TeaCSS value escaping for CSS whitespace. If final grammar requires literal brackets for complex positions, the spec should spell out which unbracketed position forms are accepted.
 
 Open detail:当前讨论只明确 `g0` / `g1` / `g2` 三个 indexed stops。后续 spec 需要确认是否只支持三点 stop,还是允许 `g3+` 扩展。
+
+Open detail:scope suffix 的最终 parse 位置需要在 spec 中固定。当前讨论用 `g0-color/border:*`、`g-to/background:*`、`g-space/mask:*` 表达 surface override,但实现 spec 需要确认 slash scope 是否适用于全部 `g-*` component token。
 
 ## 需要讨论的问题
 
@@ -216,9 +232,12 @@ g2-color:
 g0-at:
 g1-at:
 g2-at:
+g-*/background:
+g-*/border:
+g-*/mask:
 ```
 
-仍待确认:mask gradients 是否也采用同一 `g-*` 子模型,还是因为 alpha / layer composition 保持 `mask-linear-*` family。
+默认 `g-*` 是全局子模型。`g-*/background`、`g-*/border`、`g-*/mask` 是 surface-scoped override,只覆盖对应 surface 的 gradient assembly。仍待确认:mask gradients 的 type token 是否也切到声明式 property family,以及 alpha / layer composition 是否需要额外 mask-only token。
 
 ### 3. Geometry 与 Stop 是否拆分更清楚
 
@@ -242,7 +261,8 @@ g2-at:
 
 当前 background 和 border gradients 各维护一套 `--T-*-gradient-*` 变量。需要讨论:
 
-- 是否继续保持每个 surface 独立变量 namespace。
+- 是否改为 global gradient component + surface override 的变量或 resolver 模型。
+- 未设置 scoped token 的 surface 应回落到 global `g-*`;已设置 scoped token 的 surface 只覆盖对应 component。
 - 是否抽出 shared gradient assembly helper,减少规则重复但不改变 public output。
 - 是否需要让 background、border、mask 的 stop assembly 行为更一致。
 
