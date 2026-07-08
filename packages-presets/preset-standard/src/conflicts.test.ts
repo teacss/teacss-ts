@@ -301,10 +301,10 @@ function overlapProbe(prefix: string): string {
     "min-intrinsic-sizing": "min-intrinsic-sizing:legacy",
     "interpolate-size": "interpolate-size:numeric-only",
     "contain-intrinsic-size": "contain-intrinsic-size:1",
-    "contain-intrinsic-width": "contain-intrinsic-width:1",
-    "contain-intrinsic-height": "contain-intrinsic-height:1",
-    "contain-intrinsic-inline-size": "contain-intrinsic-inline-size:1",
-    "contain-intrinsic-block-size": "contain-intrinsic-block-size:1",
+    "contain-intrinsic-w": "contain-intrinsic-w:1",
+    "contain-intrinsic-h": "contain-intrinsic-h:1",
+    "contain-intrinsic-x-size": "contain-intrinsic-x-size:1",
+    "contain-intrinsic-y-size": "contain-intrinsic-y-size:1",
   };
   if (exact[prefix]) return exact[prefix];
 

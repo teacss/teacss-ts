@@ -3,6 +3,14 @@ import * as constants from "../constants";
 import { h, makeStaticRules } from "../helpers";
 import type { Theme } from "../types";
 
+const containIntrinsicProperties = {
+  size: "contain-intrinsic-size",
+  w: "contain-intrinsic-width",
+  h: "contain-intrinsic-height",
+  "y-size": "contain-intrinsic-block-size",
+  "x-size": "contain-intrinsic-inline-size",
+} as const;
+
 /**
  * Containment utilities (CSS Containment module): `contain`, `content-visibility`,
  * and the container-query definition (`container-type`, `container-name`). Querying
@@ -22,12 +30,12 @@ export const containments: Rule<Theme>[] = [
   [/^contain:(.+)$/, ([, v]) => ({ contain: h.bracket.cssvar(v) }), { autocomplete: "contain:[]" }],
   [/^content-vis:(.+)$/, ([, s]) => ({ "content-visibility": h.bracket.cssvar.global(s) }), { autocomplete: "content-vis:[]" }],
   [/^min-intrinsic-sizing:(.+)$/, ([, v]) => ({ "min-intrinsic-sizing": h.bracket.cssvar.global(v) }), { autocomplete: ["min-intrinsic-sizing:legacy", "min-intrinsic-sizing:zero-if-scroll", "min-intrinsic-sizing:[]"] }],
-  // contain-intrinsic-size / -width / -height / -block-size / -inline-size: W3C `auto? [ none | <length> ]`.
+  // contain-intrinsic-size / -w / -h / -y-size / -x-size: W3C `auto? [ none | <length> ]`.
   // `none`→none, bare number→px (`300`→`300px`), `[auto_300px]`→`auto 300px`; `$var`/globals. One combined regex over the suffix.
   [
-    /^contain-intrinsic-(size|width|height|block-size|inline-size):(.+)$/,
-    ([, k, s]) => ({ [`contain-intrinsic-${k}`]: h.bracket.cssvar.none.global.px(s) }),
-    { autocomplete: ["contain-intrinsic-(size|width|height|block-size|inline-size):none", "contain-intrinsic-(size|width|height|block-size|inline-size):<num>", "contain-intrinsic-(size|width|height|block-size|inline-size):[auto_300px]"] },
+    /^contain-intrinsic-(size|w|h|y-size|x-size):(.+)$/,
+    ([, k, s]) => ({ [containIntrinsicProperties[k as keyof typeof containIntrinsicProperties]]: h.bracket.cssvar.none.global.px(s) }),
+    { autocomplete: ["contain-intrinsic-(size|w|h|y-size|x-size):none", "contain-intrinsic-(size|w|h|y-size|x-size):<num>", "contain-intrinsic-(size|w|h|y-size|x-size):[auto_300px]"] },
   ],
   [/^container-type:(.+)$/, ([, v]) => ({ "container-type": h.bracket.cssvar.global(v) }), { autocomplete: "container-type:[]" }],
   [/^container-name:(.+)$/, ([, v]) => ({ "container-name": h.bracket.cssvar.none.global(v) ?? v }), { autocomplete: ["container-name:none", "container-name:[]"] }],

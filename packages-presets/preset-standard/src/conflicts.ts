@@ -532,10 +532,10 @@ const overlaps: Overlaps = {
   "voice-volume": ["voice-volume"],
 
   "contain-intrinsic-size": ["contain-intrinsic-width", "contain-intrinsic-height"],
-  "contain-intrinsic-width": ["contain-intrinsic-width"],
-  "contain-intrinsic-height": ["contain-intrinsic-height"],
-  "contain-intrinsic-inline-size": ["contain-intrinsic-width"],
-  "contain-intrinsic-block-size": ["contain-intrinsic-height"],
+  "contain-intrinsic-w": ["contain-intrinsic-width"],
+  "contain-intrinsic-h": ["contain-intrinsic-height"],
+  "contain-intrinsic-x-size": ["contain-intrinsic-width"],
+  "contain-intrinsic-y-size": ["contain-intrinsic-height"],
 };
 
 const keywords: Record<string, ConflictAtoms> = {};

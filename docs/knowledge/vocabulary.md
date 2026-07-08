@@ -983,41 +983,41 @@ Group order:
 | `contain-intrinsic-size:300` | `contain-intrinsic-size:300px;` |
 | `contain-intrinsic-size:[auto_300px]` | `contain-intrinsic-size:auto 300px;` |
 
-### contain-intrinsic-width
+### contain-intrinsic-w
 
 | 名称 | 结果 |
 |---|---|
-| `contain-intrinsic-width:none` | `contain-intrinsic-width:none;` |
-| `contain-intrinsic-width:300px` | `contain-intrinsic-width:300px;` |
-| `contain-intrinsic-width:300` | `contain-intrinsic-width:300px;` |
-| `contain-intrinsic-width:[auto_300px]` | `contain-intrinsic-width:auto 300px;` |
+| `contain-intrinsic-w:none` | `contain-intrinsic-width:none;` |
+| `contain-intrinsic-w:300px` | `contain-intrinsic-width:300px;` |
+| `contain-intrinsic-w:300` | `contain-intrinsic-width:300px;` |
+| `contain-intrinsic-w:[auto_300px]` | `contain-intrinsic-width:auto 300px;` |
 
-### contain-intrinsic-height
-
-| 名称 | 结果 |
-|---|---|
-| `contain-intrinsic-height:none` | `contain-intrinsic-height:none;` |
-| `contain-intrinsic-height:200px` | `contain-intrinsic-height:200px;` |
-| `contain-intrinsic-height:200` | `contain-intrinsic-height:200px;` |
-| `contain-intrinsic-height:[auto_200px]` | `contain-intrinsic-height:auto 200px;` |
-
-### contain-intrinsic-block-size
+### contain-intrinsic-h
 
 | 名称 | 结果 |
 |---|---|
-| `contain-intrinsic-block-size:none` | `contain-intrinsic-block-size:none;` |
-| `contain-intrinsic-block-size:100px` | `contain-intrinsic-block-size:100px;` |
-| `contain-intrinsic-block-size:100` | `contain-intrinsic-block-size:100px;` |
-| `contain-intrinsic-block-size:[auto_100px]` | `contain-intrinsic-block-size:auto 100px;` |
+| `contain-intrinsic-h:none` | `contain-intrinsic-height:none;` |
+| `contain-intrinsic-h:200px` | `contain-intrinsic-height:200px;` |
+| `contain-intrinsic-h:200` | `contain-intrinsic-height:200px;` |
+| `contain-intrinsic-h:[auto_200px]` | `contain-intrinsic-height:auto 200px;` |
 
-### contain-intrinsic-inline-size
+### contain-intrinsic-y-size
 
 | 名称 | 结果 |
 |---|---|
-| `contain-intrinsic-inline-size:none` | `contain-intrinsic-inline-size:none;` |
-| `contain-intrinsic-inline-size:50px` | `contain-intrinsic-inline-size:50px;` |
-| `contain-intrinsic-inline-size:50` | `contain-intrinsic-inline-size:50px;` |
-| `contain-intrinsic-inline-size:[auto_50px]` | `contain-intrinsic-inline-size:auto 50px;` |
+| `contain-intrinsic-y-size:none` | `contain-intrinsic-block-size:none;` |
+| `contain-intrinsic-y-size:100px` | `contain-intrinsic-block-size:100px;` |
+| `contain-intrinsic-y-size:100` | `contain-intrinsic-block-size:100px;` |
+| `contain-intrinsic-y-size:[auto_100px]` | `contain-intrinsic-block-size:auto 100px;` |
+
+### contain-intrinsic-x-size
+
+| 名称 | 结果 |
+|---|---|
+| `contain-intrinsic-x-size:none` | `contain-intrinsic-inline-size:none;` |
+| `contain-intrinsic-x-size:50px` | `contain-intrinsic-inline-size:50px;` |
+| `contain-intrinsic-x-size:50` | `contain-intrinsic-inline-size:50px;` |
+| `contain-intrinsic-x-size:[auto_50px]` | `contain-intrinsic-inline-size:auto 50px;` |
 
 ### min-intrinsic-sizing
 

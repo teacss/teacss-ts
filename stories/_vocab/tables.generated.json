@@ -11280,75 +11280,75 @@
         "css": "contain-intrinsic-size:auto 300px;"
       }
     ],
-    "contain-intrinsic-width": [
+    "contain-intrinsic-w": [
       {
-        "class": "contain-intrinsic-width:none",
+        "class": "contain-intrinsic-w:none",
         "css": "contain-intrinsic-width:none;"
       },
       {
-        "class": "contain-intrinsic-width:300px",
+        "class": "contain-intrinsic-w:300px",
         "css": "contain-intrinsic-width:300px;"
       },
       {
-        "class": "contain-intrinsic-width:300",
+        "class": "contain-intrinsic-w:300",
         "css": "contain-intrinsic-width:300px;"
       },
       {
-        "class": "contain-intrinsic-width:[auto_300px]",
+        "class": "contain-intrinsic-w:[auto_300px]",
         "css": "contain-intrinsic-width:auto 300px;"
       }
     ],
-    "contain-intrinsic-height": [
+    "contain-intrinsic-h": [
       {
-        "class": "contain-intrinsic-height:none",
+        "class": "contain-intrinsic-h:none",
         "css": "contain-intrinsic-height:none;"
       },
       {
-        "class": "contain-intrinsic-height:200px",
+        "class": "contain-intrinsic-h:200px",
         "css": "contain-intrinsic-height:200px;"
       },
       {
-        "class": "contain-intrinsic-height:200",
+        "class": "contain-intrinsic-h:200",
         "css": "contain-intrinsic-height:200px;"
       },
       {
-        "class": "contain-intrinsic-height:[auto_200px]",
+        "class": "contain-intrinsic-h:[auto_200px]",
         "css": "contain-intrinsic-height:auto 200px;"
       }
     ],
-    "contain-intrinsic-block-size": [
+    "contain-intrinsic-y-size": [
       {
-        "class": "contain-intrinsic-block-size:none",
+        "class": "contain-intrinsic-y-size:none",
         "css": "contain-intrinsic-block-size:none;"
       },
       {
-        "class": "contain-intrinsic-block-size:100px",
+        "class": "contain-intrinsic-y-size:100px",
         "css": "contain-intrinsic-block-size:100px;"
       },
       {
-        "class": "contain-intrinsic-block-size:100",
+        "class": "contain-intrinsic-y-size:100",
         "css": "contain-intrinsic-block-size:100px;"
       },
       {
-        "class": "contain-intrinsic-block-size:[auto_100px]",
+        "class": "contain-intrinsic-y-size:[auto_100px]",
         "css": "contain-intrinsic-block-size:auto 100px;"
       }
     ],
-    "contain-intrinsic-inline-size": [
+    "contain-intrinsic-x-size": [
       {
-        "class": "contain-intrinsic-inline-size:none",
+        "class": "contain-intrinsic-x-size:none",
         "css": "contain-intrinsic-inline-size:none;"
       },
       {
-        "class": "contain-intrinsic-inline-size:50px",
+        "class": "contain-intrinsic-x-size:50px",
         "css": "contain-intrinsic-inline-size:50px;"
       },
       {
-        "class": "contain-intrinsic-inline-size:50",
+        "class": "contain-intrinsic-x-size:50",
         "css": "contain-intrinsic-inline-size:50px;"
       },
       {
-        "class": "contain-intrinsic-inline-size:[auto_50px]",
+        "class": "contain-intrinsic-x-size:[auto_50px]",
         "css": "contain-intrinsic-inline-size:auto 50px;"
       }
     ],
