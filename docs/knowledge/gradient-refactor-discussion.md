@@ -170,17 +170,14 @@ mask-image:repeating-conic
 Direction / position:
 
 ```txt
-g-angle:* = gradient angle / conic start angle
+g-angle:* = linear gradient angle / conic start angle
 g-to:right = linear gradient direction
-g-at:center = radial / conic center position
-g-at:right = radial / conic center position
-g-at:top-right = radial / conic center position
-g-at:50%_75% = radial / conic center position
+g-at:<css-position> = radial / conic center position
 ```
 
 `g-at:*` 支持 CSS position value side 的完整值,例如 `center`、`right`、`top-right`、`50%_75%`。这些值保持 CSS 原生方向词,不替换成 TeaCSS 方向码。带空格的位置值继续使用 TeaCSS value escaping,例如 `50%_75%` 表示 `50% 75%`。
 
-`g-angle:*` 和 `g-to:*` 都可以定义 linear gradient direction;如果它们在同一个 scope 中同时出现,最后出现的 token 赢。`g-angle:*` 在 conic gradient 中继续表示 start angle,而 `g-to:*` 只服务 linear gradient direction。
+`g-to:*` 只参与 linear / repeating-linear gradient direction。`g-angle:*` 在 linear / repeating-linear gradient 中表示 angle direction,在 conic / repeating-conic gradient 中表示 start angle。因此二者只在组装同一个 linear gradient direction 时冲突;如果它们在同一个 linear gradient scope 中同时出现,最后出现的 token 赢。`g-to:*` 不参与 radial / conic gradient assembly,也不覆盖 conic 的 `g-angle:*` start angle。
 
 Radial shape / size:
 
@@ -221,15 +218,15 @@ g1-at:* = gradient stop position at index 1
 g2-at:* = gradient stop position at index 2
 gN-at:* = gradient stop position at any numeric index
 
-g-stops:* = compact gradient stop list
+g-stops:[<stop-list>] = compact gradient stop list
 ```
 
 Stop 数量不固定。用户可以定义任意数量的 indexed stops,gradient assembly 按 numeric index 排序。默认 stop position 根据排序后的 stop 列表生成:第一个 stop 默认 `0%`,最后一个 stop 默认 `100%`,中间 stop 在两者之间平均分布。用户提供的 `gN-at:*` 会覆盖该 index stop 的默认位置。
 
-`g-stops:*` 提供简单 stop-list 写法。值侧用逗号分隔 stop items,每个 item 内继续使用 TeaCSS value escaping 表达 CSS 空格。例如:
+`g-stops:[...]` 提供简单 stop-list 写法。整体 stop list 必须用 bracket arbitrary value 包住,这样逗号分隔的多个 stop items 会作为一个 TeaCSS token 处理。每个 item 内继续使用 TeaCSS value escaping 表达 CSS 空格。例如:
 
 ```txt
-g-stops:red-500_0deg_90deg,yellow-400_90deg_180deg,green-500_180deg_360deg
+g-stops:[red-500_0deg_90deg,yellow-400_90deg_180deg,green-500_180deg_360deg]
 ```
 
 这表示三个 gradient stops,每个 stop 都包含颜色和两个位置。
@@ -249,7 +246,7 @@ Global `g-*` tokens serve all gradients at the same time. When multiple gradient
 
 Surface-scoped tokens have higher priority than global `g-*` only for their own surface. For example, `g0-color/border:*` overrides `g0-color:*` when assembling the border gradient, while the background and mask gradients continue using `g0-color:*` unless they define their own scoped override.
 
-Within the same target component and same scope, last token wins. This is already explicitly chosen for `g-angle:*` vs `g-to:*` when both define linear gradient direction.
+Within the same target component and same scope, last token wins. Direction conflicts are type-aware: `g-angle:*` and `g-to:*` only compete when both define the same linear gradient direction. In conic gradients, `g-angle:*` remains the start angle and `g-to:*` is not consumed.
 
 ## 5. Example Targets
 
@@ -301,7 +298,7 @@ bg-image:linear g0-color:teal-500 g1-color:cyan-500 g2-color:sky-500 g3-color:vi
 Compact stops:
 
 ```txt
-bg-image:conic g-stops:red-500_0deg_90deg,yellow-400_90deg_180deg,green-500_180deg_360deg
+bg-image:conic g-stops:[red-500_0deg_90deg,yellow-400_90deg_180deg,green-500_180deg_360deg]
 ```
 
 ## 6. Implementation Notes For Later Specs
@@ -342,17 +339,18 @@ bg-image:conic g-stops:red-500_0deg_90deg,yellow-400_90deg_180deg,green-500_180d
    - 例:`g0-color:* g1-color:* g0-color/border:*` 是否表示 border 只覆盖 stop 0,color stop 1 仍回落到 global?
 
 7. 同一 scope 同一 component 多次出现时是否统一 last token wins?
-   - 目前 `g-angle:*` 和 `g-to:*` 已按最后出现的 token 赢。
+   - 目前 linear gradient direction 中的 `g-angle:*` 和 `g-to:*` 已按最后出现的 token 赢。
+   - `g-to:*` 不参与 conic assembly,所以不会覆盖 conic `g-angle:*` start angle。
    - 建议 spec 统一到所有 `g-*` components。
 
 ### 7.3 Stop Model
 
-8. `g-stops:*` 与 indexed `gN-color:*` / `gN-at:*` 在同一 scope 中混用时怎么处理?
+8. `g-stops:[...]` 与 indexed `gN-color:*` / `gN-at:*` 在同一 scope 中混用时怎么处理?
    - 方案 A:最后出现的 stop model 赢。
    - 方案 B:禁止混用,避免 mental model 复杂。
 
-9. `g-stops/surface:*` 是否需要支持?
-   - 例如 `g-stops/border:red-500_0%,blue-500_100%`。
+9. `g-stops/surface:[...]` 是否需要支持?
+   - 例如 `g-stops/border:[red-500_0%,blue-500_100%]`。
 
 10. Partial explicit stop positions 如何影响其他默认位置?
     - 当前记录是:未设置位置的 stop 按 sorted stop list 平均分布。
@@ -363,11 +361,11 @@ bg-image:conic g-stops:red-500_0deg_90deg,yellow-400_90deg_180deg,green-500_180d
     - 方案 B:不匹配,不生成。
     - 方案 C:允许,但只有搭配 global/scoped color fallback 才生效。
 
-12. `g-stops:*` item 是否允许一个颜色后跟一个或两个位置?
+12. `g-stops:[...]` item 是否允许一个颜色后跟一个或两个位置?
     - 例如 `red-500_20%` 和 `red-500_0deg_90deg` 都允许吗?
 
-13. `g-stops:*` 如何处理复杂颜色或函数值中的逗号?
-    - 建议复杂颜色继续使用 bracket arbitrary value,避免逗号解析冲突。
+13. `g-stops:[...]` 如何处理复杂颜色或函数值中的逗号?
+    - 虽然整体 stop list 已经使用 bracket arbitrary value,内部颜色函数逗号仍需要明确解析/escaping 规则。
 
 ### 7.4 Value Grammar
 
