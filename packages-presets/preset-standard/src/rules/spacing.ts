@@ -65,13 +65,13 @@ function resolveInsetValue(size: string, theme: Theme): string | number | undefi
   return resolveSpacingValue(size, theme);
 }
 
-function edgeRule(matcher: RegExp, token: string, properties: string[]): Rule<Theme> {
+function edgeRule(matcher: RegExp, token: keyof typeof insetEdgeMap): Rule<Theme> {
   return [
     matcher,
     (([, size]: string[], { theme }: RuleContext<Theme>): CSSEntries | undefined => {
       const v = resolveInsetValue(size, theme);
       if (v == null) return;
-      return properties.map((p) => [p, v]);
+      return insetEdgeMap[token].map((p) => [p, v]);
     }) as never,
     { autocomplete: [`${token}:<multiplier>`, `${token}:<num>`, `${token}:auto`, `${token}:full`] },
   ];
@@ -81,17 +81,17 @@ export const spacing: Rule<Theme>[] = [
   createSpacingRule(/^p(?:-(s|e|u|d|x|y|r|l|t|b))?:(.+)$/, "padding", ["p:<multiplier>", "p-(x|y|s|e|u|d|t|r|b|l):<multiplier>", "p:0", "p-(x|y|s|e|u|d|t|r|b|l):0", "p:<num>", "p-(x|y|s|e|u|d|t|r|b|l):<num>"]),
   createSpacingRule(/^m(?:-(s|e|u|d|x|y|r|l|t|b))?:(.+)$/, "margin", ["m:<multiplier>", "m-(x|y|s|e|u|d|t|r|b|l):<multiplier>", "m:auto", "m-(x|y|s|e|u|d|t|r|b|l):auto", "m:0", "m-(x|y|s|e|u|d|t|r|b|l):0", "m:<num>", "m-(x|y|s|e|u|d|t|r|b|l):<num>"]),
 
-  edgeRule(/^inset:(.+)$/, "inset", insetEdgeMap.inset),
-  edgeRule(/^inset-x:(.+)$/, "inset-x", insetEdgeMap["inset-x"]),
-  edgeRule(/^inset-y:(.+)$/, "inset-y", insetEdgeMap["inset-y"]),
-  edgeRule(/^inset-s:(.+)$/, "inset-s", insetEdgeMap["inset-s"]),
-  edgeRule(/^inset-e:(.+)$/, "inset-e", insetEdgeMap["inset-e"]),
-  edgeRule(/^inset-u:(.+)$/, "inset-u", insetEdgeMap["inset-u"]),
-  edgeRule(/^inset-d:(.+)$/, "inset-d", insetEdgeMap["inset-d"]),
-  edgeRule(/^top:(.+)$/, "top", insetEdgeMap.top),
-  edgeRule(/^right:(.+)$/, "right", insetEdgeMap.right),
-  edgeRule(/^bottom:(.+)$/, "bottom", insetEdgeMap.bottom),
-  edgeRule(/^left:(.+)$/, "left", insetEdgeMap.left),
+  edgeRule(/^inset:(.+)$/, "inset"),
+  edgeRule(/^inset-x:(.+)$/, "inset-x"),
+  edgeRule(/^inset-y:(.+)$/, "inset-y"),
+  edgeRule(/^inset-s:(.+)$/, "inset-s"),
+  edgeRule(/^inset-e:(.+)$/, "inset-e"),
+  edgeRule(/^inset-u:(.+)$/, "inset-u"),
+  edgeRule(/^inset-d:(.+)$/, "inset-d"),
+  edgeRule(/^top:(.+)$/, "top"),
+  edgeRule(/^right:(.+)$/, "right"),
+  edgeRule(/^bottom:(.+)$/, "bottom"),
+  edgeRule(/^left:(.+)$/, "left"),
 
   [/^space-(x|y):(.+)$/, handlerSpace, { autocomplete: ["space-(x|y):$spacing", "space-(x|y):reverse"] }],
 ];
