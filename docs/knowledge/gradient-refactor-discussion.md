@@ -114,6 +114,71 @@ mask-l-to:
 - `mask-x/y/t/r/b/l-from/to` 只保留 physical edge / axis,不加 logical edge / axis。
 - 如果新增或重命名 property-side axis family,才使用 TeaCSS 方向码;不要机械替换 CSS value 或 CSS property term。
 
+## 当前讨论方向:声明式 Gradient Grammar
+
+Gradient 重构倾向改为 TeaCSS 声明式语法:先用真实 property family 定义 gradient image type,再用 `g-*` 组件 token 定义 geometry、position、shape、size、interpolation 和 stops。
+
+Type token:
+
+```txt
+bg-image:linear
+bg-image:radial
+bg-image:conic
+bg-image:repeating-linear
+bg-image:repeating-radial
+bg-image:repeating-conic
+
+border-image:linear
+border-image:radial
+border-image:conic
+border-image:repeating-linear
+border-image:repeating-radial
+border-image:repeating-conic
+```
+
+`bg-image:*` 输出 `background-image:*-gradient(...)` 或 `repeating-*-gradient(...)`。`border-image:*` 输出 `border-image-source:*-gradient(...)` 或 `repeating-*-gradient(...)`,并继续讨论是否保留当前 `border-image-slice:1` 的默认行为。
+
+Geometry / position / interpolation token:
+
+```txt
+g-angle:* = gradient angle / conic start angle
+g-to:right = linear gradient direction
+g-at:center = radial / conic center position
+g-at:50%_75% = radial / conic center position
+g-shape:* = radial shape
+g-size:* = radial size
+g-space:* = color interpolation space / hue interpolation mode
+```
+
+Stop token:
+
+```txt
+g0-color:* = first gradient stop color
+g1-color:* = second gradient stop color
+g2-color:* = third gradient stop color
+
+g0-at:* = first gradient stop position
+g1-at:* = second gradient stop position
+g2-at:* = third gradient stop position
+```
+
+示例目标写法:
+
+```txt
+bg-image:linear g-to:right g0-color:teal-500 g1-color:pink-500
+bg-image:linear g-angle:45 g-space:oklch g0-color:cyan-500 g1-color:pink-500
+bg-image:radial g-shape:circle g-size:closest-side g-at:center g0-color:white g1-color:transparent
+bg-image:conic g-angle:90 g-at:50%_75% g-space:hsl-longer g0-color:cyan-500 g1-color:pink-500
+
+border-image:linear g-to:right g0-color:teal-500 g1-color:pink-500
+border-image:repeating-conic g-angle:45 g-at:center g-space:oklch g0-color:cyan-500 g1-color:pink-500
+bg-image:linear g0-color:teal-500 g0-at:10% g1-color:cyan-500 g1-at:50% g2-color:pink-500 g2-at:90%
+```
+
+Open detail: `g-at:50%_75%` follows TeaCSS value escaping for CSS whitespace. If final grammar requires literal brackets for complex positions, the spec should spell out which unbracketed position forms are accepted.
+
+Open detail:当前讨论只明确 `g0` / `g1` / `g2` 三个 indexed stops。后续 spec 需要确认是否只支持三点 stop,还是允许 `g3+` 扩展。
+
 ## 需要讨论的问题
 
 ### 1. Family 边界
@@ -126,7 +191,7 @@ mask-l-to:
 
 ### 2. Canonical Token Model
 
-需要确认是否继续保持 surface-specific prefix:
+当前讨论倾向是不继续使用 type-in-prefix:
 
 ```txt
 bg-linear
@@ -134,16 +199,44 @@ border-linear
 mask-linear
 ```
 
-还是提炼更通用的 gradient 子模型,再投射到不同 CSS property。无论选择哪一种,最终 public syntax 必须只有一个 canonical spelling。
+而是使用 property family + shared `g-*` 子模型:
+
+```txt
+bg-image:<gradient-type>
+border-image:<gradient-type>
+g-angle:
+g-to:
+g-at:
+g-shape:
+g-size:
+g-space:
+g0-color:
+g1-color:
+g2-color:
+g0-at:
+g1-at:
+g2-at:
+```
+
+仍待确认:mask gradients 是否也采用同一 `g-*` 子模型,还是因为 alpha / layer composition 保持 `mask-linear-*` family。
 
 ### 3. Geometry 与 Stop 是否拆分更清楚
 
-当前 `bg-linear:45`、`bg-linear:oklch` 和 `bg-linear:45/oklch` 把 angle / interpolation 放在同一 family value 中。需要讨论:
+当前 `bg-linear:45`、`bg-linear:oklch` 和 `bg-linear:45/oklch` 把 angle / interpolation 放在同一 family value 中。新方向倾向拆成独立声明:
 
-- angle / shape / size / center / interpolation 是否继续合并在 gradient type token。
-- interpolation modifier `/oklch` 是否保留。
-- `from/via/to` value 同时接收 color 和百分比位置是否足够可预测。
-- 是否应该更鼓励显式 `*-from-position:` / `*-via-position:` / `*-to-position:`。
+- `g-angle:*` 定义 angle / conic start angle。
+- `g-to:*` 定义 linear direction。
+- `g-at:*` 定义 radial / conic center position。
+- `g-shape:*` 和 `g-size:*` 定义 radial shape / size。
+- `g-space:*` 定义 interpolation color space / hue path。
+- `g0-color:*` / `g1-color:*` / `g2-color:*` 定义 indexed stop colors。
+- `g0-at:*` / `g1-at:*` / `g2-at:*` 定义对应 stop positions。
+
+仍需讨论:
+
+- interpolation modifier `/oklch` 是否删除,统一改为 `g-space:*`。
+- 是否彻底删除 `from/via/to` stop model,统一改为 indexed stop model。
+- stop position 是否只允许 `g*-at:*`,不再让 color token value 同时接收颜色和百分比位置。
 
 ### 4. CSS 变量模型
 
