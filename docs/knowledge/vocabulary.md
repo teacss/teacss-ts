@@ -124,10 +124,14 @@ Group order:
 | `inset-e:2x` | `inset-inline-end:var(--spacing-2x);` |
 | `inset-u:-1x` | `inset-block-start:calc(var(--spacing-1x) * -1);` |
 | `inset-d:auto` | `inset-block-end:auto;` |
+| `inset-t:4x` | `top:var(--spacing-4x);` |
+| `inset-r:-2x` | `right:calc(var(--spacing-2x) * -1);` |
+| `inset-b:auto` | `bottom:auto;` |
+| `inset-l:0` | `left:0;` |
 | `top:4x` | `top:var(--spacing-4x);` |
 | `right:-2x` | `right:calc(var(--spacing-2x) * -1);` |
 | `left:0` | `left:0;` |
-| … | Storybook 展示剩余 221 条生成示例 |
+| … | Storybook 展示剩余 301 条生成示例 |
 
 
 ## sizing

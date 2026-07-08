@@ -37,7 +37,7 @@ TeaCSS v00 把 `x = inline axis`、`y = block axis` 定义成全局轴向别名�
 | border line / paint / width / style / color | 可使用 `border-x`、`border-y`、`border-x-start`、`border-y-end` 等家族局部 axis/edge 词汇 | 工作方案 |
 | radius | 不再归入 `border-*`;改为 `radius-*`;logical side 使用 `s` / `e` / `u` / `d`;logical corner 使用 CSS logical corner start/end pair `ss` / `se` / `es` / `ee`;不提供 `x/y` pair;旧 `rounded-*`、direct `border-*-radius:`、`xs/xe/ys/ye` 和 `us/ue/ds/de` 旧 radius 形态不保留兼容写法 | 已实现 v00.05 |
 | CSS Borders 4 corner / corner-shape | 不使用 `x/y`;side 使用 `t` / `r` / `b` / `l` 和 `s` / `e` / `u` / `d`;physical corner 使用 `tl` / `tr` / `br` / `bl`;logical corner 使用 `ss` / `se` / `es` / `ee`;完整方向属性名不作为 alias | 已实现 |
-| inset | `inset-x:` / `inset-y:` 表示 logical inline/block,`inset-s:` / `inset-e:` / `inset-u:` / `inset-d:` 表示 logical edges;physical positioned edges 使用直接 `top:` / `right:` / `bottom:` / `left:` CSS property token | v00.03 已实现 |
+| inset | `inset-x:` / `inset-y:` 表示 logical inline/block,`inset-s:` / `inset-e:` / `inset-u:` / `inset-d:` 表示 logical edges,`inset-t:` / `inset-r:` / `inset-b:` / `inset-l:` 表示 physical edges;直接 `top:` / `right:` / `bottom:` / `left:` 仍作为 CSS property token 可用 | v00.03 已实现 |
 | transform | 继续表示 CSS transform 的 Cartesian/physical `x/y/z` | 不变 |
 | touch-action / resize | 继续遵循 CSS 自身的 horizontal/vertical 或属性值语义 | 不变 |
 | scroll / overflow / gradient / 其他边角相关家族 | 逐个讨论,不从 spacing、sizing、border 或 inset 自动外推 | 待讨论 |
@@ -68,7 +68,7 @@ Spacing 和 sizing 的合同见 [`v00.01-spacing-sizing-axis-aliases.md`](../spe
 Inset 旧实现曾经同时包含 physical pair shorthand、physical edges、bare logical inline edges,以及 W3C logical longhand tokens:
 
 - 早期 `inset-x:` / `inset-y:` 曾表示 logical pair;中间实现改回 full logical names;当前合同又统一回 logical `x/y` shorthand,并把 logical edge 收敛为 `inset-s:` / `inset-e:` / `inset-u:` / `inset-d:`。
-- `top:`、`right:`、`bottom:`、`left:` 输出 physical positioned edge。
+- `inset-t:`、`inset-r:`、`inset-b:`、`inset-l:` 输出 physical edge;直接 `top:`、`right:`、`bottom:`、`left:` 也输出同名 CSS property。
 - `start:`、`end:` 输出 `inset-inline-start` / `inset-inline-end`。
 - `inset-inline:`、`inset-block:`、`inset-block-start:`、`inset-block-end:` 直接输出对应 W3C logical property。
 
@@ -83,14 +83,14 @@ Inset 旧实现曾经同时包含 physical pair shorthand、physical edges、bar
 | `inset-inline-end` | `inset-e:` | `inset-inline-end:`; old `inset-x-end:`; older `end:` |
 | `inset-block-start` | `inset-u:` | `inset-block-start:`; old `inset-y-start:` |
 | `inset-block-end` | `inset-d:` | `inset-block-end:`; old `inset-y-end:` |
-| physical edges | `top:` / `right:` / `bottom:` / `left:` | n/a |
+| physical edges | `inset-t:` / `inset-r:` / `inset-b:` / `inset-l:` | `top:` / `right:` / `bottom:` / `left:` remain direct CSS property tokens |
 
 这个设计的好处是:
 
 - 让 inset token 使用和 spacing / sizing / radius 一致的 logical axis grammar。
 - 避免同时教 `start:`、`end:`、`inset-inline-start:` 和 `inset-x-start:` / `inset-y-end:` 这几套写法。
-- 保留直接 CSS property token 作为 physical positioned edge:`top:` / `right:` / `bottom:` / `left:`。
-- 避免新增或保留 physical pair shorthand;需要 physical pair 时显式组合 `left:` + `right:` 或 `top:` + `bottom:`。
+- 保留 inset family 内的 physical single-edge tokens:`inset-t:` / `inset-r:` / `inset-b:` / `inset-l:`。
+- 避免新增或保留 physical pair shorthand;需要 physical pair 时显式组合 `inset-l:` + `inset-r:` 或 `inset-t:` + `inset-b:`。
 
 当前合同中 `inset-x:` / `inset-y:` 是 logical pair canonical。`inset-inline:` / `inset-block:` 已移除,不保留兼容 alias。
 

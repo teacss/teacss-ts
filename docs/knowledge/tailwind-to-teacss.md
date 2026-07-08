@@ -31,7 +31,7 @@
 | `overflow-auto` / `overflow-x-hidden` / `overflow-clip` | `overflow:auto` / `overflow-x:hidden` / `overflow:clip` |
 | `overscroll-contain` | `overscroll-behavior:contain` |
 | `static` `fixed` `absolute` `relative` `sticky` | 同名关键字 |
-| `top-0` `inset-x-4` `-bottom-2` `left-1/2` | `top:0` `left:4 right:4` `bottom:-2` `left:1/2` |
+| `top-0` `inset-x-4` `-bottom-2` `left-1/2` | `inset-t:0` `inset-l:4 inset-r:4` `inset-b:-2` `inset-l:1/2` |
 | `visible` / `invisible` / `collapse` | `vis:visible` / `vis:hidden` / `vis:collapse` |
 | `z-10` / `z-auto` / `z-[100]` | `z-index:10` / `z-index:auto` / `z-index:100` |
 
@@ -64,7 +64,7 @@
 | `space-x-4` / `space-y-2` / `-space-x-2` | `space-x:4` / `space-y:2` / `space-x:-2`(rule 输出 `& > * + *`) |
 | `inset-4` `inset-inline-4` `inset-block-2` `start-3` `end-3` | `inset:4` `inset-x:4` `inset-y:2` `inset-s:3` `inset-e:3` |
 
-TeaCSS 的 `x` / `y` 表示 logical inline / block axis:`p-x:` / `p-y:`、`m-x:` / `m-y:`、`space-x:` / `space-y:` 都是 logical axis。逻辑 edge 使用 `s` / `e` / `u` / `d`:inline-start、inline-end、block-start、block-end,例如 `p-s:`、`m-e:`、`inset-u:`。物理 spacing 方向使用 `t/r/b/l`,例如 `p-t:`、`m-l:`;inset 的物理定位边使用直接 CSS 属性 token `top:` / `right:` / `bottom:` / `left:`。如果要保留 Tailwind `inset-x-*` / `inset-y-*` 的物理 pair 语义,迁移时写 `left:* right:*` 或 `top:* bottom:*`。
+TeaCSS 的 `x` / `y` 表示 logical inline / block axis:`p-x:` / `p-y:`、`m-x:` / `m-y:`、`space-x:` / `space-y:` 都是 logical axis。逻辑 edge 使用 `s` / `e` / `u` / `d`:inline-start、inline-end、block-start、block-end,例如 `p-s:`、`m-e:`、`inset-u:`。物理方向使用 `t/r/b/l`,例如 `p-t:`、`m-l:`、`inset-t:`、`inset-r:`;直接 CSS 属性 token `top:` / `right:` / `bottom:` / `left:` 仍可用。如果要保留 Tailwind `inset-x-*` / `inset-y-*` 的物理 pair 语义,迁移时写 `inset-l:* inset-r:*` 或 `inset-t:* inset-b:*`。
 
 TeaCSS spacing 的 family + edge token 一律带 hyphen:`p-t:`、`p-r:`、`m-b:`、`m-l:`。不要把 Tailwind 的 `pt-*` / `mt-*` 迁成旧 TeaCSS compact 形态 `pt:` / `mt:`。
 

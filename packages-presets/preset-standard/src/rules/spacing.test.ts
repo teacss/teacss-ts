@@ -242,10 +242,10 @@ describe("inset spacing rules", () => {
   assertRule("right:-2x", ".right\\:-2x{right:calc(var(--spacing-2x) * -1);}");
   assertRule("bottom:inherit", ".bottom\\:inherit{bottom:inherit;}");
   assertRule("left:[10px]", ".left\\:\\[10px\\]{left:10px;}");
-  assertRule("inset-t:4", "");
-  assertRule("inset-r:4", "");
-  assertRule("inset-b:4", "");
-  assertRule("inset-l:4", "");
+  assertRule("inset-t:4", ".inset-t\\:4{top:calc(var(--spacing) * 4);}");
+  assertRule("inset-r:-2x", ".inset-r\\:-2x{right:calc(var(--spacing-2x) * -1);}");
+  assertRule("inset-b:inherit", ".inset-b\\:inherit{bottom:inherit;}");
+  assertRule("inset-l:[10px]", ".inset-l\\:\\[10px\\]{left:10px;}");
   assertRule("inset-top:4", "");
   assertRule("top:foo", "");
 });
@@ -259,6 +259,8 @@ describe("inset merge conflicts", () => {
   assertMerge(["inset-s:8", "inset-x:4"], "inset-x:4");
   assertMerge(["inset-y:4", "inset-d:8"], "inset-y:4 inset-d:8");
   assertMerge(["inset-d:8", "inset-y:4"], "inset-y:4");
+  assertMerge(["inset:4", "inset-t:8"], "inset:4 inset-t:8");
+  assertMerge(["inset-t:8", "inset:4"], "inset:4");
   assertMerge(["inset:4", "inset:8"], "inset:8");
   assertMerge(["inset:4!", "top:8"], "inset:4!");
   assertMerge(["top:8", "inset:4!"], "inset:4!");

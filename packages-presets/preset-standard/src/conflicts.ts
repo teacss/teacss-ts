@@ -156,6 +156,13 @@ const insetOverlaps: Overlaps = {
   "inset-e": ["inset-inline-end"],
   "inset-u": ["inset-block-start"],
   "inset-d": ["inset-block-end"],
+  "inset-t": ["top"],
+  "inset-r": ["right"],
+  "inset-b": ["bottom"],
+  "inset-l": ["left"],
+};
+
+const positionedEdgeOverlaps: Overlaps = {
   top: ["top"],
   right: ["right"],
   bottom: ["bottom"],
@@ -232,6 +239,7 @@ const overlaps: Overlaps = {
   ...one("interpolate-size"),
 
   ...insetOverlaps,
+  ...positionedEdgeOverlaps,
 
   gap: ["column-gap", "row-gap"],
   "gap-x": ["column-gap"],
