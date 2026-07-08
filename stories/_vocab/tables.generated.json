@@ -5892,9 +5892,7 @@
       {
         "class": "gap:normal",
         "css": "gap:normal;"
-      }
-    ],
-    "column-gap": [
+      },
       {
         "class": "gap-column:0",
         "css": "column-gap:0;"
@@ -5938,9 +5936,7 @@
       {
         "class": "gap-column:normal",
         "css": "column-gap:normal;"
-      }
-    ],
-    "row-gap": [
+      },
       {
         "class": "gap-row:0",
         "css": "row-gap:0;"
@@ -6026,9 +6022,7 @@
       {
         "class": "rule:unset",
         "css": "rule:unset;"
-      }
-    ],
-    "column-rule": [
+      },
       {
         "class": "rule-column",
         "css": "column-rule:1px solid var(--color-border, #D9D9D9);"
@@ -6068,9 +6062,7 @@
       {
         "class": "rule-column:unset",
         "css": "column-rule:unset;"
-      }
-    ],
-    "row-rule": [
+      },
       {
         "class": "rule-row",
         "css": "row-rule:1px solid var(--color-border, #D9D9D9);"
@@ -6144,9 +6136,7 @@
       {
         "class": "rule-break:unset",
         "css": "rule-break:unset;"
-      }
-    ],
-    "column-rule-break": [
+      },
       {
         "class": "rule-column-break:normal",
         "css": "column-rule-break:normal;"
@@ -6178,9 +6168,7 @@
       {
         "class": "rule-column-break:unset",
         "css": "column-rule-break:unset;"
-      }
-    ],
-    "row-rule-break": [
+      },
       {
         "class": "rule-row-break:normal",
         "css": "row-rule-break:normal;"
@@ -7730,9 +7718,7 @@
       {
         "class": "rule-color:$ruleColor",
         "css": "rule-color:var(--ruleColor);"
-      }
-    ],
-    "column-rule-color": [
+      },
       {
         "class": "rule-column-color:gray-100",
         "css": "column-rule-color:var(--color-gray-100);"
@@ -9248,9 +9234,7 @@
       {
         "class": "rule-column-color:$ruleColor",
         "css": "column-rule-color:var(--ruleColor);"
-      }
-    ],
-    "row-rule-color": [
+      },
       {
         "class": "rule-row-color:gray-100",
         "css": "row-rule-color:var(--color-gray-100);"
@@ -10824,9 +10808,7 @@
       {
         "class": "rule-inset:unset",
         "css": "rule-inset:unset;"
-      }
-    ],
-    "column-rule-inset": [
+      },
       {
         "class": "rule-column-inset:0",
         "css": "column-rule-inset:0;"
@@ -10882,9 +10864,7 @@
       {
         "class": "rule-column-inset:unset",
         "css": "column-rule-inset:unset;"
-      }
-    ],
-    "row-rule-inset": [
+      },
       {
         "class": "rule-row-inset:0",
         "css": "row-rule-inset:0;"
@@ -11044,9 +11024,7 @@
       {
         "class": "rule-style:$ruleStyle",
         "css": "rule-style:var(--ruleStyle);"
-      }
-    ],
-    "column-rule-style": [
+      },
       {
         "class": "rule-column-style:solid",
         "css": "column-rule-style:solid;"
@@ -11118,9 +11096,7 @@
       {
         "class": "rule-column-style:$ruleStyle",
         "css": "column-rule-style:var(--ruleStyle);"
-      }
-    ],
-    "row-rule-style": [
+      },
       {
         "class": "rule-row-style:solid",
         "css": "row-rule-style:solid;"
@@ -11234,9 +11210,7 @@
       {
         "class": "rule-vis:$visibility",
         "css": "rule-visibility-items:var(--visibility);"
-      }
-    ],
-    "column-rule-visibility-items": [
+      },
       {
         "class": "rule-column-vis:all",
         "css": "column-rule-visibility-items:all;"
@@ -11276,9 +11250,7 @@
       {
         "class": "rule-column-vis:$visibility",
         "css": "column-rule-visibility-items:var(--visibility);"
-      }
-    ],
-    "row-rule-visibility-items": [
+      },
       {
         "class": "rule-row-vis:all",
         "css": "row-rule-visibility-items:all;"
@@ -11372,9 +11344,7 @@
       {
         "class": "rule-width:$ruleWidth",
         "css": "rule-width:var(--ruleWidth);"
-      }
-    ],
-    "column-rule-width": [
+      },
       {
         "class": "rule-column-width:thin",
         "css": "column-rule-width:thin;"
@@ -11426,9 +11396,7 @@
       {
         "class": "rule-column-width:$ruleWidth",
         "css": "column-rule-width:var(--ruleWidth);"
-      }
-    ],
-    "row-rule-width": [
+      },
       {
         "class": "rule-row-width:thin",
         "css": "row-rule-width:thin;"

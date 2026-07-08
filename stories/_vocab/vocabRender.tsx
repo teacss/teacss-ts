@@ -33,6 +33,7 @@ type ReferenceProfile = "color" | "length" | "semantic";
 
 const rowsFor = (category: string, property: string) => data[category]?.[property] ?? [];
 const isBare = (className: string) => !className.includes(":");
+const groupedGutterReferenceProperties = new Set(["gap", "rule", "rule-break", "rule-color", "rule-inset", "rule-style", "rule-visibility-items", "rule-width"]);
 
 function firstDeclaration(css: string) {
   const declarations = cssLearningDeclarations(css);
@@ -49,6 +50,33 @@ function referenceRow(row: VocabRow) {
     css: row.css,
     guidance: explainCssDeclarations(row.css),
   };
+}
+
+function referenceCssProperty(row: VocabRow) {
+  return firstDeclaration(row.css)?.property ?? row.class.split(":", 1)[0];
+}
+
+function shouldGroupReferenceByCssProperty(category: string, property: string, rows: readonly VocabRow[]) {
+  if (category !== "gutters" || !groupedGutterReferenceProperties.has(property)) return false;
+  return new Set(rows.map(referenceCssProperty)).size > 1;
+}
+
+function cssPropertyReferenceGroupsFor(rows: readonly VocabRow[]): RuleReferenceGroup[] {
+  const groups: RuleReferenceGroup[] = [];
+  const indexes = new Map<string, number>();
+
+  for (const row of rows) {
+    const property = referenceCssProperty(row);
+    let index = indexes.get(property);
+    if (index == null) {
+      index = groups.length;
+      indexes.set(property, index);
+      groups.push({ title: property, dataValue: property, rows: [] });
+    }
+    groups[index].rows = [...groups[index].rows, referenceRow(row)];
+  }
+
+  return groups;
 }
 
 const semanticReferenceGroups = [
@@ -601,8 +629,10 @@ function TokenReferenceForProfile({ anchorPrefix, groups, profile }: { anchorPre
 export function propRender(category: string, property: string, Demo?: ComponentType) {
   const rows = rowsFor(category, property);
   const referenceProfile = referenceProfileFor(property, rows);
-  const referenceGroups = referenceGroupsFor(referenceProfile, rows);
-  const tokenReference = rows.length > 0 ? <TokenReferenceForProfile profile={referenceProfile} groups={referenceGroups} anchorPrefix={anchorPrefixFor(category, property)} /> : null;
+  const groupByCssProperty = shouldGroupReferenceByCssProperty(category, property, rows);
+  const referenceGroups = groupByCssProperty ? cssPropertyReferenceGroupsFor(rows) : referenceGroupsFor(referenceProfile, rows);
+  const anchorPrefix = anchorPrefixFor(category, property);
+  const tokenReference = rows.length > 0 ? groupByCssProperty ? <TokenReferenceGroups groups={referenceGroups} anchorPrefix={anchorPrefix} groupDataAttribute="data-property" /> : <TokenReferenceForProfile profile={referenceProfile} groups={referenceGroups} anchorPrefix={anchorPrefix} /> : null;
 
   return () => (
     <RuleReferenceProvider reference={tokenReference} referenceNote={rows.length > 0 ? referenceSummaryNoteFor(referenceProfile, referenceGroups) : undefined}>

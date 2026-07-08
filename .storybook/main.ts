@@ -34,7 +34,21 @@ const legacyStoryRedirectScript = `
       const legacyStoryIds = new Map([
         ["standard-gutters--column-gap", "standard-gutters--gap"],
         ["standard-gutters--row-gap", "standard-gutters--gap"],
-        ["standard-gutters--rule-visibility-items", "standard-gutters--rule-vis"]
+        ["standard-gutters--column-rule", "standard-gutters--rule"],
+        ["standard-gutters--row-rule", "standard-gutters--rule"],
+        ["standard-gutters--column-rule-break", "standard-gutters--rule-break"],
+        ["standard-gutters--row-rule-break", "standard-gutters--rule-break"],
+        ["standard-gutters--column-rule-color", "standard-gutters--rule-color"],
+        ["standard-gutters--row-rule-color", "standard-gutters--rule-color"],
+        ["standard-gutters--column-rule-inset", "standard-gutters--rule-inset"],
+        ["standard-gutters--row-rule-inset", "standard-gutters--rule-inset"],
+        ["standard-gutters--column-rule-style", "standard-gutters--rule-style"],
+        ["standard-gutters--row-rule-style", "standard-gutters--rule-style"],
+        ["standard-gutters--column-rule-visibility-items", "standard-gutters--rule-visibility-items"],
+        ["standard-gutters--row-rule-visibility-items", "standard-gutters--rule-visibility-items"],
+        ["standard-gutters--rule-vis", "standard-gutters--rule-visibility-items"],
+        ["standard-gutters--column-rule-width", "standard-gutters--rule-width"],
+        ["standard-gutters--row-rule-width", "standard-gutters--rule-width"]
       ]);
       const storyPathPrefix = "/story/";
       const url = new URL(window.location.href);

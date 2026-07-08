@@ -844,7 +844,7 @@ Reason: 这些 family 的方向词是 CSS value grammar 的一部分,或是 CSS 
    - Remove:`gap-x/y`、`rule-x/y`、`gap-a/c`、`rule-a/c` 及所有 `rule-x-*` / `rule-y-*` facet spelling。
    - Tests:`gutters.test.ts` 覆盖 `gap-column/row`、`rule-column/row`、facet CSS、broad-to-narrow merge、condition / important merge 和 removed spelling;`grids.test.ts` / `publishing.test.ts` 只补 regression tests 证明 row / column CSS terms 不被方向码替换。
    - Test cleanup:实现后删除多余测试案例,让最终 suite 只描述 `column` / `row` canonical spelling 和必要 removed spelling regression。
-   - Storybook:更新 `stories/gutters` 和 generated vocab;sidebar、story export、文件名和 Token reference title 使用 `column-gap`、`row-gap`、`column-rule`、`row-rule` 等 CSS property 名,core examples 不展示旧 `gap-x/y` 或 `rule-x/y`。
+   - Storybook:更新 `stories/gutters` 和 generated vocab;sidebar 和 story export 合并到父页 `gap`、`rule`、`rule-break`、`rule-color`、`rule-inset`、`rule-style`、`rule-visibility-items`、`rule-width`;Token reference 在父页内按 `gap`、`column-gap`、`row-gap`、`column-rule`、`row-rule` 等 emitted CSS property 分组;core examples 不展示旧 `gap-x/y` 或 `rule-x/y`。
 
 6. Position-like property-side axes and value-side boundaries
    - Target:`bg-position-x/y/a/c` 是 property-side axis family;`bg-position-a/c` 输出 `background-position-inline/block`;position-like values 保持 CSS grammar,不提供 `:t` / `:r` / `:ss` value alias。
