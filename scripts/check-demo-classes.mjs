@@ -3,6 +3,7 @@ import { dirname, join, relative, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { parseEntry, resolvePresets } from "@teacss/config";
 import { createGenerator } from "@teacss/core";
+import { generateEntryCss, optimize } from "@teacss/rsbuild";
 import { renderToStaticMarkup } from "react-dom/server";
 import { declsOf } from "../stories/_vocab/declsOf.ts";
 import { formatCss } from "../stories/_vocab/formatCss.ts";
@@ -200,6 +201,21 @@ async function createStorybookGenerator() {
   return { generator, scanned: result.matched };
 }
 
+async function processedStorybookCss() {
+  const cwd = process.cwd();
+  const entryPath = resolve(cwd, "index.css");
+  const entryCss = readFileSync(entryPath, "utf8");
+  const base = dirname(entryPath);
+  const { css: entryCssOutput } = await generateEntryCss(entryCss, {
+    base,
+    readSources: async (includes, excludes) => {
+      const files = globFiles(includes, { cwd: base, absolute: true, ignore: excludes });
+      return { files, sources: files.map((file) => readFileSync(file, "utf8")) };
+    },
+  });
+  return optimize(entryCssOutput, { minify: false });
+}
+
 async function matchedTokenSet(generator, tokens) {
   const { matched } = await generator.generate([...tokens], { minify: true, preflights: false });
   return matched;
@@ -239,6 +255,7 @@ for (const f of demoFiles("stories")) {
 }
 
 const { generator, scanned } = await createStorybookGenerator();
+const { css: downstreamCss } = await processedStorybookCss();
 
 // 2. Render every Storybook story so dynamic className values are checked too.
 const renderedClassTokens = new Map(); // class token -> first story
@@ -328,16 +345,28 @@ for (const [token, location] of renderedClassTokens) {
   if (!scanned.has(token) && !generatedPreviewClassTokens.has(token)) missingScannedClassTokens.push(`${token}   (${location})`);
 }
 
+const invalidDownstreamCss = [];
+for (const [label, needle] of [
+  ["font-family:sans", "font-family: var(--font-family-sans)"],
+  ["font-size:[14px]", "font-size: 14px"],
+  ["text-color:$color-foreground", "color: var(--color-foreground)"],
+  ["line-height:[1.5]", "line-height: 1.5"],
+]) {
+  if (!downstreamCss.includes(needle)) invalidDownstreamCss.push(`${label}   missing after downstream CSS processing`);
+}
+
 printFailures("demo source className token(s) emit no CSS", invalidSourceTokens);
 printFailures("rendered demo reference token(s) are invalid", invalidRenderedReferenceTokens);
 printFailures("rendered demo className token(s) emit no CSS", invalidRenderedClassTokens);
 printFailures("rendered demo className token(s) are absent from the Storybook @source scan", missingScannedClassTokens);
 printFailures("rendered demo tooltip(s) drift from generated CSS", invalidRenderedTooltips);
+printFailures("Storybook downstream CSS regression(s)", invalidDownstreamCss);
 
-if (invalidSourceTokens.length || invalidRenderedReferenceTokens.length || invalidRenderedClassTokens.length || missingScannedClassTokens.length || invalidRenderedTooltips.length) {
+if (invalidSourceTokens.length || invalidRenderedReferenceTokens.length || invalidRenderedClassTokens.length || missingScannedClassTokens.length || invalidRenderedTooltips.length || invalidDownstreamCss.length) {
   process.exit(1);
 }
 console.log(`✓ all ${sourceTokens.size} authored demo className tokens emit CSS`);
 console.log(`✓ all ${renderedReferenceTokens.size} rendered demo reference tokens emit CSS`);
 console.log(`✓ all ${renderedClassTokens.size} rendered demo className tokens are valid and source-scanned when needed`);
 console.log(`✓ all ${tooltipCssCache.size} rendered demo tooltips match generated CSS`);
+console.log("✓ Storybook downstream CSS keeps shared text utilities");

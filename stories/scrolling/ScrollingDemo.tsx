@@ -216,7 +216,8 @@ function colorPaletteGroups(rows: readonly GeneratedGuidanceRow[]) {
 
 const scrollbarColorGuidanceRows = rowsForGeneratedGuidance(scrollingTable, "scrollbar-color", (value, className) => scrollingGuidance("scrollbar-color", value, className));
 const scrollbarColorPaletteGroups = colorPaletteGroups(scrollbarColorGuidanceRows);
-const scrollbarColorComposite = "scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);";
+const scrollbarColorProperty = "scrollbar-color";
+const scrollbarColorComposite = `${scrollbarColorProperty}: var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);`;
 const paletteRamp: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 3, alignItems: "center" };
 const paletteRampSwatch: CSSProperties = { width: 11, height: 11, borderRadius: 2, outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)", outlineOffset: -1 };
 const scrollbarColorReferenceScope = "data-scrollbarcolor-token-reference";
@@ -230,7 +231,7 @@ function scrollbarThumbCss(cssValue: string) {
 
 function scrollbarColorThumbReferenceRow(value: string, cssValue: string, guidance: ReactNode): GeneratedGuidanceRow {
   return {
-    className: `scrollbar-color:${value}`,
+    className: `${scrollbarColorProperty}:${value}`,
     css: scrollbarThumbCss(cssValue),
     guidance,
     value,
@@ -239,8 +240,8 @@ function scrollbarColorThumbReferenceRow(value: string, cssValue: string, guidan
 
 function scrollbarColorDirectReferenceRow(value: string, cssValue: string, guidance: ReactNode): GeneratedGuidanceRow {
   return {
-    className: `scrollbar-color:${value}`,
-    css: `scrollbar-color:${cssValue};`,
+    className: `${scrollbarColorProperty}:${value}`,
+    css: `${scrollbarColorProperty}: ${cssValue};`,
     guidance,
     value,
   };
