@@ -329,8 +329,8 @@ export function ScrollMarginDemo() {
 
 export function ScrollBehaviorDemo() {
   return (
-    <ScrollingCanvas title="scroll-behavior" intro="Makes programmatic and anchor scrolling animate smoothly instead of jumping." property="scroll-behavior" label="scroll-behavior:" note="Scroll behavior affects anchor jumps and scripted scrolling inside the element.">
-      <div className="scroll-behavior:smooth" style={{ ...box, height: 100, overflowY: "auto" }}>
+    <ScrollingCanvas title="scroll-behavior" intro="Makes programmatic and anchor scrolling animate smoothly instead of jumping." property="scroll-behavior" label="scroll:" note="Scroll behavior affects anchor jumps and scripted scrolling inside the element.">
+      <div className="scroll:smooth" style={{ ...box, height: 100, overflowY: "auto" }}>
         <a href="#scroll-bottom" style={{ color: "#0f766e" }}>
           jump to bottom ↓
         </a>

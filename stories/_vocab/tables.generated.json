@@ -13616,31 +13616,31 @@
   "scrolling": {
     "scroll-behavior": [
       {
-        "class": "scroll-behavior:auto",
+        "class": "scroll:auto",
         "css": "scroll-behavior:auto;"
       },
       {
-        "class": "scroll-behavior:smooth",
+        "class": "scroll:smooth",
         "css": "scroll-behavior:smooth;"
       },
       {
-        "class": "scroll-behavior:inherit",
+        "class": "scroll:inherit",
         "css": "scroll-behavior:inherit;"
       },
       {
-        "class": "scroll-behavior:initial",
+        "class": "scroll:initial",
         "css": "scroll-behavior:initial;"
       },
       {
-        "class": "scroll-behavior:revert",
+        "class": "scroll:revert",
         "css": "scroll-behavior:revert;"
       },
       {
-        "class": "scroll-behavior:revert-layer",
+        "class": "scroll:revert-layer",
         "css": "scroll-behavior:revert-layer;"
       },
       {
-        "class": "scroll-behavior:unset",
+        "class": "scroll:unset",
         "css": "scroll-behavior:unset;"
       }
     ],

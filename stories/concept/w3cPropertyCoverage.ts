@@ -4488,9 +4488,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "scroll-behavior:"
+          "scroll:"
         ],
-        "note": "Supported because `scroll-behavior` is a focused scrolling and overflow control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `scroll-behavior:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It changes containment, snapping, clamping, or scroll behavior directly, so TeaCSS benefits from a precise token that avoids guessing at the surrounding layout. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `scroll-behavior` is a focused scrolling and overflow control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `scroll:` so it pairs with the existing short scrolling family while still emitting the CSS scroll-behavior property. It changes containment, snapping, clamping, or scroll behavior directly, so TeaCSS benefits from a precise token that avoids guessing at the surrounding layout. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "scrollbar-gutter",

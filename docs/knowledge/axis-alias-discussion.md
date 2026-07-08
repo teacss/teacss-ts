@@ -824,7 +824,7 @@ Reason: 这些 family 的方向词是 CSS value grammar 的一部分,或是 CSS 
    - Storybook:更新 `stories/spacing`、`stories/sizing`、`stories/containments` 的 core examples 和 `stories/_vocab/categories.ts`;Token reference 页按 emitted CSS property 分组,例如 `inline-size`、`block-size`、`contain-intrinsic-inline-size`、`contain-intrinsic-block-size`。
 
 3. Scroll / overflow axis families
-   - Target:`scroll-m`、`scroll-p`、`overflow-m` 使用完整方向码;`overflow-x/y` 是 native physical axis,`overflow-a/c` 输出 `overflow-inline/block`;`overscroll`、`overscroll-x/y/a/c` 输出 `overscroll-behavior*`。
+   - Target:`scroll` 输出 `scroll-behavior`;`scroll-m`、`scroll-p`、`overflow-m` 使用完整方向码;`overflow-x/y` 是 native physical axis,`overflow-a/c` 输出 `overflow-inline/block`;`overscroll`、`overscroll-x/y/a/c` 输出 `overscroll-behavior*`。
    - Rule scope:`scrolling.ts`、`overflows.ts` 及其 tests。
    - Remove:`overflow-inline/block`、`overscroll-inline/block`、`overscroll-behavior`、`overscroll-behavior-x/y/a/c` 或 `overscroll-behavior-inline/block` 作为并行 property-side alias。
    - Tests:`scrolling.test.ts`、`overflows.test.ts` 覆盖 emitted CSS、merge conflict、`scroll-timeline-axis:inline` / `view-timeline-axis:block` 这类 value-side native form 不变。

@@ -256,7 +256,7 @@ export const categories: Record<string, VocabGroup[]> = {
   ],
 
   scrolling: [
-    { property: "scroll-behavior", prefixes: ["scroll-behavior"], values: c.scrollBehaviorValues },
+    { property: "scroll-behavior", prefixes: ["scroll"], values: c.scrollBehaviorValues },
     { property: "overscroll-behavior", prefixes: ["overscroll", "overscroll-x", "overscroll-y", "overscroll-a", "overscroll-c"], values: c.overscrollBehaviorValues },
     { property: "scroll-margin", prefixes: ["scroll-m", "scroll-m-x", "scroll-m-y", "scroll-m-a", "scroll-m-c", "scroll-m-t", "scroll-m-r", "scroll-m-b", "scroll-m-l", "scroll-m-s", "scroll-m-e", "scroll-m-u", "scroll-m-d"], values: spacingValues },
     { property: "scroll-padding", prefixes: ["scroll-p", "scroll-p-x", "scroll-p-y", "scroll-p-a", "scroll-p-c", "scroll-p-t", "scroll-p-r", "scroll-p-b", "scroll-p-l", "scroll-p-s", "scroll-p-e", "scroll-p-u", "scroll-p-d"], values: spacingValues },

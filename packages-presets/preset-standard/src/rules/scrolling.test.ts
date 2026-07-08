@@ -2,21 +2,22 @@ import { describe } from "bun:test";
 import { assertMerge, assertRule } from "../../tests/testers";
 
 describe("scroll-behavior (scroll)", () => {
-  assertRule("scroll-behavior:auto", ".scroll-behavior\\:auto{scroll-behavior:auto;}");
-  assertRule("scroll-behavior:smooth", ".scroll-behavior\\:smooth{scroll-behavior:smooth;}");
+  assertRule("scroll:auto", ".scroll\\:auto{scroll-behavior:auto;}");
+  assertRule("scroll:smooth", ".scroll\\:smooth{scroll-behavior:smooth;}");
 
-  assertRule("scroll:auto", "");
+  assertRule("scroll-behavior:auto", "");
 
-  assertRule("scroll-behavior:[smooth]", ".scroll-behavior\\:\\[smooth\\]{scroll-behavior:smooth;}");
-  assertRule("scroll-behavior:$x", ".scroll-behavior\\:\\$x{scroll-behavior:var(--x);}");
+  assertRule("scroll:[smooth]", ".scroll\\:\\[smooth\\]{scroll-behavior:smooth;}");
+  assertRule("scroll:$x", ".scroll\\:\\$x{scroll-behavior:var(--x);}");
 
-  assertRule("scroll-behavior:inherit", ".scroll-behavior\\:inherit{scroll-behavior:inherit;}");
-  assertRule("scroll-behavior:initial", ".scroll-behavior\\:initial{scroll-behavior:initial;}");
-  assertRule("scroll-behavior:revert", ".scroll-behavior\\:revert{scroll-behavior:revert;}");
-  assertRule("scroll-behavior:revert-layer", ".scroll-behavior\\:revert-layer{scroll-behavior:revert-layer;}");
-  assertRule("scroll-behavior:unset", ".scroll-behavior\\:unset{scroll-behavior:unset;}");
+  assertRule("scroll:inherit", ".scroll\\:inherit{scroll-behavior:inherit;}");
+  assertRule("scroll:initial", ".scroll\\:initial{scroll-behavior:initial;}");
+  assertRule("scroll:revert", ".scroll\\:revert{scroll-behavior:revert;}");
+  assertRule("scroll:revert-layer", ".scroll\\:revert-layer{scroll-behavior:revert-layer;}");
+  assertRule("scroll:unset", ".scroll\\:unset{scroll-behavior:unset;}");
 
-  assertRule("scroll-behavior:instant", "");
+  assertRule("scroll:instant", "");
+  assertRule("scroll-behavior:smooth", "");
 });
 
 describe("overscroll-behavior (overscroll) + direction axes", () => {
@@ -231,7 +232,6 @@ describe("scroll-timeline / view-timeline (definition side)", () => {
   assertRule("view-timeline-inset:$x", ".view-timeline-inset\\:\\$x{view-timeline-inset:var(--x);}");
   assertRule("scroll-timeline:--t", ".scroll-timeline\\:--t{scroll-timeline:--t;}");
   assertRule("view-timeline:--v", ".view-timeline\\:--v{view-timeline:--v;}");
-  assertRule("scroll:smooth", "");
 
   assertMerge(["scroll-timeline:main", "scroll-timeline-axis:inline"], "scroll-timeline:main scroll-timeline-axis:inline");
   assertMerge(["scroll-timeline-axis:inline", "scroll-timeline:main"], "scroll-timeline:main");

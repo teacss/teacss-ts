@@ -5,7 +5,7 @@ import { directionSize, h, makeStaticRules } from "../helpers";
 import type { Theme } from "../types";
 
 /**
- * Scroll utilities: `scroll-behavior`,
+ * Scroll utilities: `scroll`,
  * `overscroll` (+ `-x`/`-y` axes), `scroll-snap-type` / `-align` /
  * `-stop`, and the spacing-scale `scroll-margin` / `scroll-padding`.
  *
@@ -44,7 +44,7 @@ for (const axis of ["x", "y", "both", "block", "inline"]) {
 }
 
 export const scrolling: Rule<Theme>[] = [
-  ...makeStaticRules("scroll-behavior", constants.scrollBehaviorValues),
+  ...makeStaticRules("scroll", constants.scrollBehaviorValues, { property: "scroll-behavior" }),
   ...makeStaticRules("overscroll", constants.overscrollBehaviorValues, { property: "overscroll-behavior" }),
   ...makeStaticRules("overscroll-x", constants.overscrollBehaviorValues, { property: "overscroll-behavior-x" }),
   ...makeStaticRules("overscroll-y", constants.overscrollBehaviorValues, { property: "overscroll-behavior-y" }),
@@ -67,7 +67,7 @@ export const scrolling: Rule<Theme>[] = [
   [/^scroll-p(?:-(x|y|a|c|s|e|u|d|t|r|b|l))?:(.+)$/, directionSize("scroll-padding"), { autocomplete: ["scroll-p:<multiplier>", "scroll-p-(x|y|a|c|s|e|u|d|t|r|b|l):<multiplier>", "scroll-p:<num>"] }],
 
   // Dynamic arbitrary-value / css-var fallbacks (static enums above win first; globals come from the enums).
-  [/^scroll-behavior:(.+)$/, ([, v]) => ({ "scroll-behavior": h.bracket.cssvar(v) }), { autocomplete: "scroll-behavior:[]" }],
+  [/^scroll:(.+)$/, ([, v]) => ({ "scroll-behavior": h.bracket.cssvar(v) }), { autocomplete: "scroll:[]" }],
   [/^overscroll:(.+)$/, ([, v]) => ({ "overscroll-behavior": h.bracket.cssvar(v) }), { autocomplete: "overscroll:[]" }],
   [/^overscroll-x:(.+)$/, ([, v]) => ({ "overscroll-behavior-x": h.bracket.cssvar(v) }), { autocomplete: "overscroll-x:[]" }],
   [/^overscroll-y:(.+)$/, ([, v]) => ({ "overscroll-behavior-y": h.bracket.cssvar(v) }), { autocomplete: "overscroll-y:[]" }],

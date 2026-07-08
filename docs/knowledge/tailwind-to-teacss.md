@@ -199,7 +199,7 @@ TeaCSS spacing 的 family + edge token 一律带 hyphen:`p-t:`、`p-r:`、`m-b:`
 | `field-sizing-content` | `field-sizing:content` |
 | `pointer-events-none` | `pointer-events:none` |
 | `resize` `resize-none` `resize-y` | `resize` `resize:none` `resize:vertical` |
-| `scroll-auto` `scroll-smooth` | `scroll-behavior:auto` `scroll-behavior:smooth` |
+| `scroll-auto` `scroll-smooth` | `scroll:auto` `scroll:smooth` |
 | `scroll-m-4` `scroll-p-2` | `scroll-m:4` `scroll-p:2` |
 | `snap-x` `snap-mandatory` `snap-center` `snap-always` | `snap-type:x` `snap-type:mandatory` `snap-align:center` `snap-stop:always` |
 | `touch-pan-x` `touch-none` | `touch:pan-x` `touch:none` |
