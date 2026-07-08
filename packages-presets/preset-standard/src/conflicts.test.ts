@@ -92,11 +92,11 @@ function overlapProbe(prefix: string): string {
     "block-ellipsis": "block-ellipsis:auto",
     continue: "continue:auto",
     "max-lines": "max-lines:2",
-    "overscroll-behavior": "overscroll-behavior:contain",
-    "overscroll-behavior-x": "overscroll-behavior-x:contain",
-    "overscroll-behavior-y": "overscroll-behavior-y:contain",
-    "overscroll-behavior-a": "overscroll-behavior-a:contain",
-    "overscroll-behavior-c": "overscroll-behavior-c:contain",
+    overscroll: "overscroll:contain",
+    "overscroll-x": "overscroll-x:contain",
+    "overscroll-y": "overscroll-y:contain",
+    "overscroll-a": "overscroll-a:contain",
+    "overscroll-c": "overscroll-c:contain",
     "scroll-marker-group": "scroll-marker-group:before",
     "scroll-target-group": "scroll-target-group:auto",
     "scroll-start-target": "scroll-start-target:auto",
@@ -386,8 +386,9 @@ describe("standard conflict table", () => {
     expect(conflicts.overlaps["overflow-a"]).toEqual(["overflow-inline"]);
     expect(conflicts.overlaps["overflow-c"]).toEqual(["overflow-block"]);
     expect(conflicts.overlaps["overflow-inline"]).toBeUndefined();
-    expect(conflicts.overlaps["overscroll-behavior-a"]).toEqual(["overscroll-behavior-inline"]);
-    expect(conflicts.overlaps["overscroll-behavior-c"]).toEqual(["overscroll-behavior-block"]);
+    expect(conflicts.overlaps["overscroll-a"]).toEqual(["overscroll-behavior-inline"]);
+    expect(conflicts.overlaps["overscroll-c"]).toEqual(["overscroll-behavior-block"]);
+    expect(conflicts.overlaps["overscroll-behavior-a"]).toBeUndefined();
     expect(conflicts.overlaps["overscroll-behavior-inline"]).toBeUndefined();
     expect(conflicts.overlaps["bg-position"]).toEqual(["background-position-x", "background-position-y", "background-position-inline", "background-position-block"]);
     expect(conflicts.overlaps["bg-position-x"]).toEqual(["background-position-x"]);

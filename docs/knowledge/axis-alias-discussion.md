@@ -686,7 +686,7 @@ overflow-a:auto = overflow-inline
 overflow-c:auto = overflow-block
 ```
 
-Overscroll / overscroll-behavior 同理:
+Overscroll / overscroll-behavior 使用短 family `overscroll`,但输出仍是 CSS property `overscroll-behavior*`:
 
 ```txt
 overscroll-x:contain = overscroll-behavior-x
@@ -695,9 +695,10 @@ overscroll-a:contain = overscroll-behavior-inline
 overscroll-c:contain = overscroll-behavior-block
 ```
 
-若公开 family 使用完整 `overscroll-behavior-*` 前缀,方向段仍按同一规则替换:
+不保留完整 `overscroll-behavior-*` 作为 TeaCSS family 前缀:
 
 ```txt
+overscroll-behavior:
 overscroll-behavior-x:
 overscroll-behavior-y:
 overscroll-behavior-a:
@@ -823,9 +824,9 @@ Reason: 这些 family 的方向词是 CSS value grammar 的一部分,或是 CSS 
    - Storybook:更新 `stories/spacing`、`stories/sizing`、`stories/containments` 的 core examples 和 `stories/_vocab/categories.ts`;Token reference 页按 emitted CSS property 分组,例如 `inline-size`、`block-size`、`contain-intrinsic-inline-size`、`contain-intrinsic-block-size`。
 
 3. Scroll / overflow axis families
-   - Target:`scroll-m`、`scroll-p`、`overflow-m` 使用完整方向码;`overflow-x/y` 是 native physical axis,`overflow-a/c` 输出 `overflow-inline/block`;`overscroll-*` 同理。
+   - Target:`scroll-m`、`scroll-p`、`overflow-m` 使用完整方向码;`overflow-x/y` 是 native physical axis,`overflow-a/c` 输出 `overflow-inline/block`;`overscroll`、`overscroll-x/y/a/c` 输出 `overscroll-behavior*`。
    - Rule scope:`scrolling.ts`、`overflows.ts` 及其 tests。
-   - Remove:`overflow-inline/block`、`overscroll-inline/block` 或 `overscroll-behavior-inline/block` 作为并行 property-side alias,除非后续 spec 明确保留完整 CSS property prefix。
+   - Remove:`overflow-inline/block`、`overscroll-inline/block`、`overscroll-behavior`、`overscroll-behavior-x/y/a/c` 或 `overscroll-behavior-inline/block` 作为并行 property-side alias。
    - Tests:`scrolling.test.ts`、`overflows.test.ts` 覆盖 emitted CSS、merge conflict、`scroll-timeline-axis:inline` / `view-timeline-axis:block` 这类 value-side native form 不变。
    - Test cleanup:实现后删除多余测试案例,不保留旧 overflow / overscroll alias 的迁移脚手架。
    - Storybook:更新 `stories/scrolling`、`stories/overflows` 和 generated vocab;Token reference 分组标题使用 `scroll-margin`、`scroll-padding`、`overflow`、`overflow-clip-margin`、`overscroll-behavior` 等 CSS property 名。

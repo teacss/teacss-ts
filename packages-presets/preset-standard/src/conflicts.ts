@@ -281,7 +281,7 @@ const overlaps: Overlaps = {
   "block-ellipsis": ["block-ellipsis"],
   continue: ["continue"],
   "max-lines": ["max-lines"],
-  ...axisPropertyOverlaps("overscroll-behavior", "overscroll-behavior", ["x", "y", "c", "a"]),
+  ...axisPropertyOverlaps("overscroll", "overscroll-behavior", ["x", "y", "c", "a"]),
   "scroll-marker-group": ["scroll-marker-group"],
   "scroll-target-group": ["scroll-target-group"],
   "scroll-start-target": ["scroll-start-target"],

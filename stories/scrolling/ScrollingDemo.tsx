@@ -118,7 +118,7 @@ function scrollingGuidance(property: string, value: string, className: string) {
     if (value === "smooth") return "Animate anchor and programmatic scrolling smoothly.";
   }
   if (property === "overscroll-behavior") {
-    const axis = className.startsWith("overscroll-behavior-x:") ? "horizontal" : className.startsWith("overscroll-behavior-y:") ? "vertical" : "both-axis";
+    const axis = className.startsWith("overscroll-x:") ? "horizontal" : className.startsWith("overscroll-y:") ? "vertical" : "both-axis";
     if (value === "auto") return `Let ${axis} scroll gestures chain to a parent scroller at the edge.`;
     if (value === "contain") return `Contain ${axis} scroll chaining inside this scroller while preserving local bounce affordances.`;
     if (value === "none") return `Block ${axis} scroll chaining and browser edge effects.`;
@@ -343,15 +343,15 @@ export function ScrollBehaviorDemo() {
 
 export function OverscrollBehaviorDemo() {
   return (
-    <ScrollingCanvas title="overscroll-behavior" intro="Controls scroll chaining when a scrollable area reaches its edge." property="overscroll-behavior" label="overscroll-behavior:" note="Use the shorthand for both axes, or axis-specific x/y utilities when only one scroll direction should stop chaining.">
+    <ScrollingCanvas title="overscroll-behavior" intro="Controls scroll chaining when a scrollable area reaches its edge." property="overscroll-behavior" label="overscroll:" note="Use the shorthand for both axes, or axis-specific x/y utilities when only one scroll direction should stop chaining.">
       <div style={rulePreviewRow}>
-        <div className="overscroll-behavior:contain" style={{ ...box, height: 100, overflowY: "auto", width: 220 }}>
+        <div className="overscroll:contain" style={{ ...box, height: 100, overflowY: "auto", width: 220 }}>
           <div style={{ height: 260 }}>vertical chaining is contained at this edge</div>
         </div>
-        <div className="overscroll-behavior-x:contain" style={{ ...box, height: 100, overflowX: "auto", width: 220, whiteSpace: "nowrap" }}>
+        <div className="overscroll-x:contain" style={{ ...box, height: 100, overflowX: "auto", width: 220, whiteSpace: "nowrap" }}>
           <div style={{ width: 520 }}>axis-specific horizontal chaining is contained</div>
         </div>
-        <div className="overscroll-behavior-y:none" style={{ ...box, height: 100, overflowY: "auto", width: 220 }}>
+        <div className="overscroll-y:none" style={{ ...box, height: 100, overflowY: "auto", width: 220 }}>
           <div style={{ height: 260 }}>vertical edge effects and chaining are both blocked</div>
         </div>
       </div>

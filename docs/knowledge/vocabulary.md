@@ -1607,15 +1607,15 @@ Group order:
 
 | 名称 | 结果 |
 |---|---|
-| `overscroll-behavior:auto` | `overscroll-behavior:auto;` |
-| `overscroll-behavior:contain` | `overscroll-behavior:contain;` |
-| `overscroll-behavior:none` | `overscroll-behavior:none;` |
-| `overscroll-behavior:inherit` | `overscroll-behavior:inherit;` |
-| `overscroll-behavior:initial` | `overscroll-behavior:initial;` |
-| `overscroll-behavior:revert` | `overscroll-behavior:revert;` |
-| `overscroll-behavior:revert-layer` | `overscroll-behavior:revert-layer;` |
-| `overscroll-behavior:unset` | `overscroll-behavior:unset;` |
-| `overscroll-behavior-x:auto` | `overscroll-behavior-x:auto;` |
+| `overscroll:auto` | `overscroll-behavior:auto;` |
+| `overscroll:contain` | `overscroll-behavior:contain;` |
+| `overscroll:none` | `overscroll-behavior:none;` |
+| `overscroll:inherit` | `overscroll-behavior:inherit;` |
+| `overscroll:initial` | `overscroll-behavior:initial;` |
+| `overscroll:revert` | `overscroll-behavior:revert;` |
+| `overscroll:revert-layer` | `overscroll-behavior:revert-layer;` |
+| `overscroll:unset` | `overscroll-behavior:unset;` |
+| `overscroll-x:auto` | `overscroll-behavior-x:auto;` |
 | … | Storybook 展示剩余 31 条生成示例 |
 
 ### scroll-margin

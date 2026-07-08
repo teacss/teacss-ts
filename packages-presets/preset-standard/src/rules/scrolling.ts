@@ -6,7 +6,7 @@ import type { Theme } from "../types";
 
 /**
  * Scroll utilities: `scroll-behavior`,
- * `overscroll-behavior` (+ `-x`/`-y` axes), `scroll-snap-type` / `-align` /
+ * `overscroll` (+ `-x`/`-y` axes), `scroll-snap-type` / `-align` /
  * `-stop`, and the spacing-scale `scroll-margin` / `scroll-padding`.
  *
  * `scroll-margin` / `scroll-padding` mirror `p:` / `m:`: numeric values use the
@@ -45,11 +45,11 @@ for (const axis of ["x", "y", "both", "block", "inline"]) {
 
 export const scrolling: Rule<Theme>[] = [
   ...makeStaticRules("scroll-behavior", constants.scrollBehaviorValues),
-  ...makeStaticRules("overscroll-behavior", constants.overscrollBehaviorValues),
-  ...makeStaticRules("overscroll-behavior-x", constants.overscrollBehaviorValues),
-  ...makeStaticRules("overscroll-behavior-y", constants.overscrollBehaviorValues),
-  ...makeStaticRules("overscroll-behavior-a", constants.overscrollBehaviorValues, { property: "overscroll-behavior-inline" }),
-  ...makeStaticRules("overscroll-behavior-c", constants.overscrollBehaviorValues, { property: "overscroll-behavior-block" }),
+  ...makeStaticRules("overscroll", constants.overscrollBehaviorValues, { property: "overscroll-behavior" }),
+  ...makeStaticRules("overscroll-x", constants.overscrollBehaviorValues, { property: "overscroll-behavior-x" }),
+  ...makeStaticRules("overscroll-y", constants.overscrollBehaviorValues, { property: "overscroll-behavior-y" }),
+  ...makeStaticRules("overscroll-a", constants.overscrollBehaviorValues, { property: "overscroll-behavior-inline" }),
+  ...makeStaticRules("overscroll-c", constants.overscrollBehaviorValues, { property: "overscroll-behavior-block" }),
   ...makeStaticRules("snap-type", constants.scrollSnapTypeValues, { valueMap: snapTypeMap, property: "scroll-snap-type" }),
   ...makeStaticRules("snap-align", constants.scrollSnapAlignValues, { property: "scroll-snap-align" }),
   ...makeStaticRules("snap-stop", constants.scrollSnapStopValues, { property: "scroll-snap-stop" }),
@@ -68,11 +68,11 @@ export const scrolling: Rule<Theme>[] = [
 
   // Dynamic arbitrary-value / css-var fallbacks (static enums above win first; globals come from the enums).
   [/^scroll-behavior:(.+)$/, ([, v]) => ({ "scroll-behavior": h.bracket.cssvar(v) }), { autocomplete: "scroll-behavior:[]" }],
-  [/^overscroll-behavior:(.+)$/, ([, v]) => ({ "overscroll-behavior": h.bracket.cssvar(v) }), { autocomplete: "overscroll-behavior:[]" }],
-  [/^overscroll-behavior-x:(.+)$/, ([, v]) => ({ "overscroll-behavior-x": h.bracket.cssvar(v) }), { autocomplete: "overscroll-behavior-x:[]" }],
-  [/^overscroll-behavior-y:(.+)$/, ([, v]) => ({ "overscroll-behavior-y": h.bracket.cssvar(v) }), { autocomplete: "overscroll-behavior-y:[]" }],
-  [/^overscroll-behavior-a:(.+)$/, ([, v]) => ({ "overscroll-behavior-inline": h.bracket.cssvar(v) }), { autocomplete: "overscroll-behavior-a:[]" }],
-  [/^overscroll-behavior-c:(.+)$/, ([, v]) => ({ "overscroll-behavior-block": h.bracket.cssvar(v) }), { autocomplete: "overscroll-behavior-c:[]" }],
+  [/^overscroll:(.+)$/, ([, v]) => ({ "overscroll-behavior": h.bracket.cssvar(v) }), { autocomplete: "overscroll:[]" }],
+  [/^overscroll-x:(.+)$/, ([, v]) => ({ "overscroll-behavior-x": h.bracket.cssvar(v) }), { autocomplete: "overscroll-x:[]" }],
+  [/^overscroll-y:(.+)$/, ([, v]) => ({ "overscroll-behavior-y": h.bracket.cssvar(v) }), { autocomplete: "overscroll-y:[]" }],
+  [/^overscroll-a:(.+)$/, ([, v]) => ({ "overscroll-behavior-inline": h.bracket.cssvar(v) }), { autocomplete: "overscroll-a:[]" }],
+  [/^overscroll-c:(.+)$/, ([, v]) => ({ "overscroll-behavior-block": h.bracket.cssvar(v) }), { autocomplete: "overscroll-c:[]" }],
   [/^snap-type:(.+)$/, ([, v]) => ({ "scroll-snap-type": h.bracket.cssvar(v) }), { autocomplete: "snap-type:[]" }],
   [/^snap-align:(.+)$/, ([, v]) => ({ "scroll-snap-align": h.bracket.cssvar(v) }), { autocomplete: "snap-align:[]" }],
   [/^snap-stop:(.+)$/, ([, v]) => ({ "scroll-snap-stop": h.bracket.cssvar(v) }), { autocomplete: "snap-stop:[]" }],

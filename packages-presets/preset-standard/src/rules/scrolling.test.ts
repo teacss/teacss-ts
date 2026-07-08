@@ -19,59 +19,59 @@ describe("scroll-behavior (scroll)", () => {
   assertRule("scroll-behavior:instant", "");
 });
 
-describe("overscroll-behavior + direction axes", () => {
-  assertRule("overscroll-behavior:auto", ".overscroll-behavior\\:auto{overscroll-behavior:auto;}");
-  assertRule("overscroll-behavior:contain", ".overscroll-behavior\\:contain{overscroll-behavior:contain;}");
-  assertRule("overscroll-behavior:none", ".overscroll-behavior\\:none{overscroll-behavior:none;}");
+describe("overscroll-behavior (overscroll) + direction axes", () => {
+  assertRule("overscroll:auto", ".overscroll\\:auto{overscroll-behavior:auto;}");
+  assertRule("overscroll:contain", ".overscroll\\:contain{overscroll-behavior:contain;}");
+  assertRule("overscroll:none", ".overscroll\\:none{overscroll-behavior:none;}");
 
-  assertRule("overscroll:contain", "");
+  assertRule("overscroll-behavior:contain", "");
 
-  assertRule("overscroll-behavior-x:auto", ".overscroll-behavior-x\\:auto{overscroll-behavior-x:auto;}");
-  assertRule("overscroll-behavior-x:contain", ".overscroll-behavior-x\\:contain{overscroll-behavior-x:contain;}");
-  assertRule("overscroll-behavior-x:none", ".overscroll-behavior-x\\:none{overscroll-behavior-x:none;}");
-  assertRule("overscroll-x:none", "");
+  assertRule("overscroll-x:auto", ".overscroll-x\\:auto{overscroll-behavior-x:auto;}");
+  assertRule("overscroll-x:contain", ".overscroll-x\\:contain{overscroll-behavior-x:contain;}");
+  assertRule("overscroll-x:none", ".overscroll-x\\:none{overscroll-behavior-x:none;}");
+  assertRule("overscroll-behavior-x:none", "");
 
-  assertRule("overscroll-behavior-y:auto", ".overscroll-behavior-y\\:auto{overscroll-behavior-y:auto;}");
-  assertRule("overscroll-behavior-y:contain", ".overscroll-behavior-y\\:contain{overscroll-behavior-y:contain;}");
-  assertRule("overscroll-behavior-y:none", ".overscroll-behavior-y\\:none{overscroll-behavior-y:none;}");
-  assertRule("overscroll-y:auto", "");
+  assertRule("overscroll-y:auto", ".overscroll-y\\:auto{overscroll-behavior-y:auto;}");
+  assertRule("overscroll-y:contain", ".overscroll-y\\:contain{overscroll-behavior-y:contain;}");
+  assertRule("overscroll-y:none", ".overscroll-y\\:none{overscroll-behavior-y:none;}");
+  assertRule("overscroll-behavior-y:auto", "");
 
-  assertRule("overscroll-behavior-c:contain", ".overscroll-behavior-c\\:contain{overscroll-behavior-block:contain;}");
-  assertRule("overscroll-behavior-a:none", ".overscroll-behavior-a\\:none{overscroll-behavior-inline:none;}");
+  assertRule("overscroll-c:contain", ".overscroll-c\\:contain{overscroll-behavior-block:contain;}");
+  assertRule("overscroll-a:none", ".overscroll-a\\:none{overscroll-behavior-inline:none;}");
 
-  assertRule("overscroll-behavior:$x", ".overscroll-behavior\\:\\$x{overscroll-behavior:var(--x);}");
-  assertRule("overscroll-behavior:[contain_auto]", ".overscroll-behavior\\:\\[contain_auto\\]{overscroll-behavior:contain auto;}");
-  assertRule("overscroll-behavior-x:$x", ".overscroll-behavior-x\\:\\$x{overscroll-behavior-x:var(--x);}");
-  assertRule("overscroll-behavior-y:[contain]", ".overscroll-behavior-y\\:\\[contain\\]{overscroll-behavior-y:contain;}");
-  assertRule("overscroll-behavior-c:$x", ".overscroll-behavior-c\\:\\$x{overscroll-behavior-block:var(--x);}");
-  assertRule("overscroll-behavior-a:[auto]", ".overscroll-behavior-a\\:\\[auto\\]{overscroll-behavior-inline:auto;}");
+  assertRule("overscroll:$x", ".overscroll\\:\\$x{overscroll-behavior:var(--x);}");
+  assertRule("overscroll:[contain_auto]", ".overscroll\\:\\[contain_auto\\]{overscroll-behavior:contain auto;}");
+  assertRule("overscroll-x:$x", ".overscroll-x\\:\\$x{overscroll-behavior-x:var(--x);}");
+  assertRule("overscroll-y:[contain]", ".overscroll-y\\:\\[contain\\]{overscroll-behavior-y:contain;}");
+  assertRule("overscroll-c:$x", ".overscroll-c\\:\\$x{overscroll-behavior-block:var(--x);}");
+  assertRule("overscroll-a:[auto]", ".overscroll-a\\:\\[auto\\]{overscroll-behavior-inline:auto;}");
 
-  assertRule("overscroll-behavior:inherit", ".overscroll-behavior\\:inherit{overscroll-behavior:inherit;}");
-  assertRule("overscroll-behavior:initial", ".overscroll-behavior\\:initial{overscroll-behavior:initial;}");
-  assertRule("overscroll-behavior:revert", ".overscroll-behavior\\:revert{overscroll-behavior:revert;}");
-  assertRule("overscroll-behavior:revert-layer", ".overscroll-behavior\\:revert-layer{overscroll-behavior:revert-layer;}");
-  assertRule("overscroll-behavior:unset", ".overscroll-behavior\\:unset{overscroll-behavior:unset;}");
-  assertRule("overscroll-behavior-x:inherit", ".overscroll-behavior-x\\:inherit{overscroll-behavior-x:inherit;}");
-  assertRule("overscroll-behavior-y:unset", ".overscroll-behavior-y\\:unset{overscroll-behavior-y:unset;}");
-  assertRule("overscroll-behavior-c:inherit", ".overscroll-behavior-c\\:inherit{overscroll-behavior-block:inherit;}");
-  assertRule("overscroll-behavior-a:unset", ".overscroll-behavior-a\\:unset{overscroll-behavior-inline:unset;}");
+  assertRule("overscroll:inherit", ".overscroll\\:inherit{overscroll-behavior:inherit;}");
+  assertRule("overscroll:initial", ".overscroll\\:initial{overscroll-behavior:initial;}");
+  assertRule("overscroll:revert", ".overscroll\\:revert{overscroll-behavior:revert;}");
+  assertRule("overscroll:revert-layer", ".overscroll\\:revert-layer{overscroll-behavior:revert-layer;}");
+  assertRule("overscroll:unset", ".overscroll\\:unset{overscroll-behavior:unset;}");
+  assertRule("overscroll-x:inherit", ".overscroll-x\\:inherit{overscroll-behavior-x:inherit;}");
+  assertRule("overscroll-y:unset", ".overscroll-y\\:unset{overscroll-behavior-y:unset;}");
+  assertRule("overscroll-c:inherit", ".overscroll-c\\:inherit{overscroll-behavior-block:inherit;}");
+  assertRule("overscroll-a:unset", ".overscroll-a\\:unset{overscroll-behavior-inline:unset;}");
 
-  assertRule("overscroll-behavior:foo", "");
-  assertRule("overscroll-behavior-x:foo", "");
-  assertRule("overscroll-behavior-c:foo", "");
+  assertRule("overscroll:foo", "");
+  assertRule("overscroll-x:foo", "");
+  assertRule("overscroll-c:foo", "");
   assertRule("overscroll-behavior-block:contain", "");
   assertRule("overscroll-behavior-inline:none", "");
 
-  assertMerge(["overscroll-behavior:contain", "overscroll-behavior-x:none"], "overscroll-behavior:contain overscroll-behavior-x:none");
-  assertMerge(["overscroll-behavior-x:none", "overscroll-behavior:contain"], "overscroll-behavior:contain");
-  assertMerge(["overscroll-behavior:contain", "overscroll-behavior-a:none"], "overscroll-behavior:contain overscroll-behavior-a:none");
-  assertMerge(["overscroll-behavior-a:none", "overscroll-behavior:contain"], "overscroll-behavior:contain");
-  assertMerge(["overscroll-behavior:auto", "overscroll-behavior:none"], "overscroll-behavior:none");
-  assertMerge(["overscroll-behavior-x:auto", "overscroll-behavior-x:none"], "overscroll-behavior-x:none");
-  assertMerge(["overscroll-behavior-c:auto", "overscroll-behavior-c:none"], "overscroll-behavior-c:none");
-  assertMerge(["overscroll-behavior:auto!", "overscroll-behavior:none"], "overscroll-behavior:auto!");
-  assertMerge(["overscroll-behavior:auto@hover", "overscroll-behavior:none"], "overscroll-behavior:auto@hover overscroll-behavior:none");
-  assertMerge(["overscroll-behavior:auto@hover", "overscroll-behavior:none@hover"], "overscroll-behavior:none@hover");
+  assertMerge(["overscroll:contain", "overscroll-x:none"], "overscroll:contain overscroll-x:none");
+  assertMerge(["overscroll-x:none", "overscroll:contain"], "overscroll:contain");
+  assertMerge(["overscroll:contain", "overscroll-a:none"], "overscroll:contain overscroll-a:none");
+  assertMerge(["overscroll-a:none", "overscroll:contain"], "overscroll:contain");
+  assertMerge(["overscroll:auto", "overscroll:none"], "overscroll:none");
+  assertMerge(["overscroll-x:auto", "overscroll-x:none"], "overscroll-x:none");
+  assertMerge(["overscroll-c:auto", "overscroll-c:none"], "overscroll-c:none");
+  assertMerge(["overscroll:auto!", "overscroll:none"], "overscroll:auto!");
+  assertMerge(["overscroll:auto@hover", "overscroll:none"], "overscroll:auto@hover overscroll:none");
+  assertMerge(["overscroll:auto@hover", "overscroll:none@hover"], "overscroll:none@hover");
 });
 
 describe("scroll-snap-type (snap-type)", () => {
