@@ -12,8 +12,8 @@ const containmentTable = tables.containments as GeneratedVocabTable;
 const paintBoxClassName = `${ruleFrameClassName} position:relative w:[170px] h:[72px] p:0 overflow:visible bg-color:[rgb(245_243_255)]`;
 const overflowingChipClassName = "position:absolute left:[92px] top:[18px] w:[110px] p-y:[8px] p-x:[10px] text-color:white bg-color:teal-700";
 const intrinsicSizeSampleClassName = "flex:[1_1_190px] min-w:0";
-const intrinsicSizeStageClassName = `${ruleFrameClassName} box-sizing:border-box min-h:[86px] min-w:[168px] p:[8px]`;
-const intrinsicSizePlaceholderClassName = `${ruleFrameClassName} display:inline-block max-w:[100%] text-color:transparent bg-color:[rgb(245_243_255)] vertical-align:top`;
+const intrinsicSizeStageClassName = `${ruleFrameClassName} box-sizing:border-box min-h:[96px] min-w:[168px] p:[10px] overflow:hidden bg-color:[rgb(248_250_252)]`;
+const intrinsicSizePlaceholderClassName = `${ruleFrameClassName} contain:size display:block max-w:[100%] bg-color:[rgb(204_251_241)] vertical-align:top`;
 const intrinsicSizePlaceholderMinHeightClassName = `${intrinsicSizePlaceholderClassName} min-h:[44px]`;
 const intrinsicSizePlaceholderWidthClassName = `${intrinsicSizePlaceholderClassName} w:[180px]`;
 const containSampleClassName = "flex:[1_1_158px] min-w:0";
@@ -33,13 +33,103 @@ type ContainmentReferenceRow = {
   guidance: ReactNode;
   value: string;
 };
+type ContainIntrinsicAxis = "block-size" | "height" | "inline-size" | "width";
+
+const intrinsicSizePreviewCss = `
+[data-contain-intrinsic-stage] {
+  background-image:
+    linear-gradient(90deg, color-mix(in oklab, #0f766e 7%, transparent) 1px, transparent 1px),
+    linear-gradient(0deg, color-mix(in oklab, #0f766e 7%, transparent) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+[data-contain-intrinsic-shell] {
+  display: inline-block;
+  position: relative;
+  max-inline-size: 100%;
+  vertical-align: top;
+}
+
+[data-contain-intrinsic-placeholder] {
+  box-sizing: border-box;
+  min-inline-size: 2px;
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, #0f766e 48%, transparent);
+}
+
+[data-contain-intrinsic-axis="height"] [data-contain-intrinsic-placeholder],
+[data-contain-intrinsic-axis="block-size"] [data-contain-intrinsic-placeholder] {
+  min-block-size: 2px;
+}
+
+[data-contain-intrinsic-placeholder][data-contain-intrinsic-skipped="false"] {
+  min-inline-size: 86px;
+  min-block-size: 38px;
+  padding: 7px 9px;
+  color: #0f172a;
+  background: #ffffff;
+}
+
+[data-contain-intrinsic-overlay] {
+  position: absolute;
+  inset-block-start: 6px;
+  inset-inline-start: 6px;
+  display: inline-block;
+  inline-size: max-content;
+  max-inline-size: calc(100% - 12px);
+  padding: 3px 6px;
+  border: 1px solid color-mix(in oklab, #0f766e 40%, transparent);
+  border-radius: 4px;
+  background: color-mix(in oklab, #ffffff 88%, #ccfbf1);
+  color: #0f766e;
+  font-family: ${ruleMono};
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.2;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+[data-contain-intrinsic-ghost] {
+  display: block;
+  inline-size: max-content;
+  max-inline-size: 100%;
+  margin-block-start: 8px;
+  padding: 5px 8px;
+  border: 1px dashed color-mix(in oklab, #64748b 46%, transparent);
+  background: color-mix(in oklab, #ffffff 78%, transparent);
+  color: color-mix(in oklab, #0f172a 62%, transparent);
+  font-family: ${ruleMono};
+  font-size: 11px;
+  line-height: 1.3;
+}
+`;
+
+const containIntrinsicAxisLabels: Record<ContainIntrinsicAxis, string> = {
+  "block-size": "reserved block size",
+  height: "reserved height",
+  "inline-size": "reserved inline size",
+  width: "reserved width",
+};
+const containIntrinsicWidthSourceHint =
+  "contain-intrinsic-w:none contain-intrinsic-w:1c contain-intrinsic-w:4x contain-intrinsic-w:300px contain-intrinsic-w:300 contain-intrinsic-w:[auto_300px] contain-intrinsic-w:$x contain-intrinsic-w:inherit contain-intrinsic-w:initial contain-intrinsic-w:revert contain-intrinsic-w:revert-layer contain-intrinsic-w:unset";
+const containIntrinsicHeightSourceHint =
+  "contain-intrinsic-h:none contain-intrinsic-h:1c contain-intrinsic-h:4x contain-intrinsic-h:200px contain-intrinsic-h:200 contain-intrinsic-h:[auto_200px] contain-intrinsic-h:$x contain-intrinsic-h:inherit contain-intrinsic-h:initial contain-intrinsic-h:revert contain-intrinsic-h:revert-layer contain-intrinsic-h:unset";
+const containIntrinsicBlockSizeSourceHint =
+  "contain-intrinsic-y-size:none contain-intrinsic-y-size:2c contain-intrinsic-y-size:3x contain-intrinsic-y-size:100px contain-intrinsic-y-size:100 contain-intrinsic-y-size:[auto_100px] contain-intrinsic-y-size:$x contain-intrinsic-y-size:inherit contain-intrinsic-y-size:initial contain-intrinsic-y-size:revert contain-intrinsic-y-size:revert-layer contain-intrinsic-y-size:unset";
+const containIntrinsicInlineSizeSourceHint =
+  "contain-intrinsic-x-size:none contain-intrinsic-x-size:2c contain-intrinsic-x-size:3x contain-intrinsic-x-size:50px contain-intrinsic-x-size:50 contain-intrinsic-x-size:[auto_50px] contain-intrinsic-x-size:$x contain-intrinsic-x-size:inherit contain-intrinsic-x-size:initial contain-intrinsic-x-size:revert contain-intrinsic-x-size:revert-layer contain-intrinsic-x-size:unset";
 
 function containmentRows(property: string) {
   return rowsForGeneratedGuidance(containmentTable, property, (value) => containmentGuidance(property, value));
 }
 
-function ContainmentCoreExamples({ groups }: { groups: readonly ContainmentExampleGroup[] }) {
-  return <CoreExampleGroups groups={groups} listAttribute="data-containment-example-list" renderSamples={(group) => <div className={rulePreviewRowClassName}>{group.samples}</div>} rowAttribute="data-containment-example-row" />;
+function ContainmentCoreExamples({ groups, sourceHint }: { groups: readonly ContainmentExampleGroup[]; sourceHint?: string }) {
+  return (
+    <>
+      <style>{intrinsicSizePreviewCss}</style>
+      <CoreExampleGroups groups={groups} listAttribute="data-containment-example-list" renderSamples={(group) => <div className={rulePreviewRowClassName}>{group.samples}</div>} rowAttribute="data-containment-example-row" sourceHint={sourceHint} />
+    </>
+  );
 }
 
 function ContainmentTokenReference({
@@ -380,51 +470,51 @@ function ContainBox({ children, className, label, style }: { children: ReactNode
   );
 }
 
-function ContainIntrinsicWidthBox({ children, className, label, skipped = true, style }: { children: ReactNode; className: string; label: ReactNode; skipped?: boolean; style?: CSSProperties }) {
+function ContainIntrinsicBox({ axis, children, className, label, placeholderClassName, skipped = true, style }: { axis: ContainIntrinsicAxis; children: ReactNode; className: string; label: ReactNode; placeholderClassName: string; skipped?: boolean; style?: CSSProperties }) {
   return (
     <Sample label={label} className={intrinsicSizeSampleClassName}>
-      <div className={intrinsicSizeStageClassName}>
-        <div className={`${skipped ? "content-vis:hidden " : ""}${className} ${intrinsicSizePlaceholderMinHeightClassName}`} style={style}>
-          {children}
+      <div className={intrinsicSizeStageClassName} data-contain-intrinsic-axis={axis} data-contain-intrinsic-stage="">
+        <div data-contain-intrinsic-shell="">
+          <div className={`${skipped ? "content-vis:hidden " : ""}${className} ${placeholderClassName}`} data-contain-intrinsic-placeholder="" data-contain-intrinsic-skipped={skipped ? "true" : "false"} style={style}>
+            {children}
+          </div>
+          {skipped ? <div data-contain-intrinsic-overlay="">{containIntrinsicAxisLabels[axis]}</div> : null}
         </div>
+        {skipped ? <div data-contain-intrinsic-ghost="">skipped content: {children}</div> : null}
       </div>
     </Sample>
+  );
+}
+
+function ContainIntrinsicWidthBox({ children, className, label, skipped = true, style }: { children: ReactNode; className: string; label: ReactNode; skipped?: boolean; style?: CSSProperties }) {
+  return (
+    <ContainIntrinsicBox axis="width" className={className} label={label} placeholderClassName={intrinsicSizePlaceholderMinHeightClassName} skipped={skipped} style={style}>
+      {children}
+    </ContainIntrinsicBox>
   );
 }
 
 function ContainIntrinsicHeightBox({ children, className, label, skipped = true, style }: { children: ReactNode; className: string; label: ReactNode; skipped?: boolean; style?: CSSProperties }) {
   return (
-    <Sample label={label} className={intrinsicSizeSampleClassName}>
-      <div className={intrinsicSizeStageClassName}>
-        <div className={`${skipped ? "content-vis:hidden " : ""}${className} ${intrinsicSizePlaceholderWidthClassName}`} style={style}>
-          {children}
-        </div>
-      </div>
-    </Sample>
+    <ContainIntrinsicBox axis="height" className={className} label={label} placeholderClassName={intrinsicSizePlaceholderWidthClassName} skipped={skipped} style={style}>
+      {children}
+    </ContainIntrinsicBox>
   );
 }
 
 function ContainIntrinsicBlockSizeBox({ children, className, label, skipped = true, style }: { children: ReactNode; className: string; label: ReactNode; skipped?: boolean; style?: CSSProperties }) {
   return (
-    <Sample label={label} className={intrinsicSizeSampleClassName}>
-      <div className={intrinsicSizeStageClassName}>
-        <div className={`${skipped ? "content-vis:hidden " : ""}${className} ${intrinsicSizePlaceholderWidthClassName}`} style={style}>
-          {children}
-        </div>
-      </div>
-    </Sample>
+    <ContainIntrinsicBox axis="block-size" className={className} label={label} placeholderClassName={intrinsicSizePlaceholderWidthClassName} skipped={skipped} style={style}>
+      {children}
+    </ContainIntrinsicBox>
   );
 }
 
 function ContainIntrinsicInlineSizeBox({ children, className, label, skipped = true, style }: { children: ReactNode; className: string; label: ReactNode; skipped?: boolean; style?: CSSProperties }) {
   return (
-    <Sample label={label} className={intrinsicSizeSampleClassName}>
-      <div className={intrinsicSizeStageClassName}>
-        <div className={`${skipped ? "content-vis:hidden " : ""}${className} ${intrinsicSizePlaceholderMinHeightClassName}`} style={style}>
-          {children}
-        </div>
-      </div>
-    </Sample>
+    <ContainIntrinsicBox axis="inline-size" className={className} label={label} placeholderClassName={intrinsicSizePlaceholderMinHeightClassName} skipped={skipped} style={style}>
+      {children}
+    </ContainIntrinsicBox>
   );
 }
 
@@ -958,6 +1048,7 @@ export function ContainIntrinsicWidthDemo() {
       referenceNote="CSS keywords, TeaCSS-supported forms, and global keywords for contain-intrinsic-width."
     >
       <ContainmentCoreExamples
+        sourceHint={containIntrinsicWidthSourceHint}
         groups={[
           {
             title: "No placeholder",
@@ -1053,6 +1144,7 @@ export function ContainIntrinsicHeightDemo() {
       referenceNote="CSS keywords, TeaCSS-supported forms, and global keywords for contain-intrinsic-height."
     >
       <ContainmentCoreExamples
+        sourceHint={containIntrinsicHeightSourceHint}
         groups={[
           {
             title: "No placeholder",
@@ -1148,6 +1240,7 @@ export function ContainIntrinsicBlockSizeDemo() {
       referenceNote="CSS keywords, TeaCSS-supported forms, and global keywords for contain-intrinsic-block-size."
     >
       <ContainmentCoreExamples
+        sourceHint={containIntrinsicBlockSizeSourceHint}
         groups={[
           {
             title: "No placeholder",
@@ -1243,6 +1336,7 @@ export function ContainIntrinsicInlineSizeDemo() {
       referenceNote="CSS keywords, TeaCSS-supported forms, and global keywords for contain-intrinsic-inline-size."
     >
       <ContainmentCoreExamples
+        sourceHint={containIntrinsicInlineSizeSourceHint}
         groups={[
           {
             title: "No placeholder",

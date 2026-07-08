@@ -51,6 +51,11 @@ describe("ContainIntrinsicWidthDemo", () => {
     const html = renderToStaticMarkup(<ContainIntrinsicWidthDemo />);
 
     expect(html.includes(">contain-intrinsic-width</h2>")).toEqual(true);
+    expect(html.includes('data-source="contain-intrinsic-w:none contain-intrinsic-w:1c')).toEqual(true);
+    expect(html.includes('data-contain-intrinsic-axis="width"')).toEqual(true);
+    expect(html.includes('data-contain-intrinsic-placeholder=""')).toEqual(true);
+    expect(html.includes('data-contain-intrinsic-ghost=""')).toEqual(true);
+    expect(html.includes("reserved width")).toEqual(true);
     expect(html.includes("No placeholder")).toEqual(true);
     expect(html.includes("Theme tokens")).toEqual(true);
     expect(html.includes("Exact CSS length")).toEqual(true);
@@ -78,6 +83,11 @@ describe("ContainIntrinsicHeightDemo", () => {
     const html = renderToStaticMarkup(<ContainIntrinsicHeightDemo />);
 
     expect(html.includes(">contain-intrinsic-height</h2>")).toEqual(true);
+    expect(html.includes('data-source="contain-intrinsic-h:none contain-intrinsic-h:1c')).toEqual(true);
+    expect(html.includes('data-contain-intrinsic-axis="height"')).toEqual(true);
+    expect(html.includes('data-contain-intrinsic-placeholder=""')).toEqual(true);
+    expect(html.includes('data-contain-intrinsic-ghost=""')).toEqual(true);
+    expect(html.includes("reserved height")).toEqual(true);
     expect(html.includes("No placeholder")).toEqual(true);
     expect(html.includes("Theme tokens")).toEqual(true);
     expect(html.includes("Exact CSS length")).toEqual(true);
@@ -105,6 +115,11 @@ describe("ContainIntrinsicBlockSizeDemo", () => {
     const html = renderToStaticMarkup(<ContainIntrinsicBlockSizeDemo />);
 
     expect(html.includes(">contain-intrinsic-block-size</h2>")).toEqual(true);
+    expect(html.includes('data-source="contain-intrinsic-y-size:none contain-intrinsic-y-size:2c')).toEqual(true);
+    expect(html.includes('data-contain-intrinsic-axis="block-size"')).toEqual(true);
+    expect(html.includes('data-contain-intrinsic-placeholder=""')).toEqual(true);
+    expect(html.includes('data-contain-intrinsic-ghost=""')).toEqual(true);
+    expect(html.includes("reserved block size")).toEqual(true);
     expect(html.includes("No placeholder")).toEqual(true);
     expect(html.includes("Theme tokens")).toEqual(true);
     expect(html.includes("Exact CSS length")).toEqual(true);
@@ -132,6 +147,11 @@ describe("ContainIntrinsicInlineSizeDemo", () => {
     const html = renderToStaticMarkup(<ContainIntrinsicInlineSizeDemo />);
 
     expect(html.includes(">contain-intrinsic-inline-size</h2>")).toEqual(true);
+    expect(html.includes('data-source="contain-intrinsic-x-size:none contain-intrinsic-x-size:2c')).toEqual(true);
+    expect(html.includes('data-contain-intrinsic-axis="inline-size"')).toEqual(true);
+    expect(html.includes('data-contain-intrinsic-placeholder=""')).toEqual(true);
+    expect(html.includes('data-contain-intrinsic-ghost=""')).toEqual(true);
+    expect(html.includes("reserved inline size")).toEqual(true);
     expect(html.includes("No placeholder")).toEqual(true);
     expect(html.includes("Theme tokens")).toEqual(true);
     expect(html.includes("Exact CSS length")).toEqual(true);
