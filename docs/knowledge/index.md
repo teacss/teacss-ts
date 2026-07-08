@@ -17,4 +17,5 @@
 - [词汇表](vocabulary.md):`presetStandard` 工具词汇的详细参考。
 - [方向码词典](direction-codes.md):集中记录 physical side、logical axis、logical edge 的短码边界,包括 `t/r/b/l`、`x/y` 和候选 `s/e/u/d` 约定。
 - [x/y 轴向别名与家族局部语义](axis-alias-discussion.md):方向缩写重新讨论草案,尚未定稿或切分成 specs。
+- [渐变重构讨论](gradient-refactor-discussion.md):gradients 体系重构讨论草案,尚未定稿或切分成 specs。
 - [Tailwind → TeaCSS](tailwind-to-teacss.md):Tailwind v4 工具类到 TeaCSS 写法的逐族对照。

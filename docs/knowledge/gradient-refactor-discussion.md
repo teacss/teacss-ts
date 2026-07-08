@@ -1,0 +1,210 @@
+# Gradient Refactor Discussion
+
+状态:discussion draft / not finalized / not implementation spec
+
+日期:2026-07-09
+
+范围:这份文档记录 TeaCSS gradients 体系重构的讨论稿。它不是 spec,不要求立即改代码、测试、Storybook、skills 或 generated vocabulary。等方向最终定稿后,再从这里拆分成 `docs/specs/` 中可验证、可实现的行为合同。
+
+## 目标
+
+Gradients 当前已经覆盖 background、border 和 mask 等多个使用场景,但规则、CSS 变量、Storybook 页面和 token reference 分散在不同 family 里。重构讨论的目标是先统一 mental model,再决定是否调整 public token。
+
+讨论时优先级保持 TeaCSS 的核心原则:
+
+- LLM 和人都能从 token 稳定预测输出。
+- 只保留一种 canonical 写法;不为了兼容保留多套 alias。
+- CSS value side 默认保持 CSS 原生 grammar;TeaCSS 只在 family 自己定义的 property-side 段使用自己的命名规则。
+- Storybook 的页面、侧边栏、Token reference 分组标题和 core examples 必须能直接解释 emitted CSS。
+
+## 当前实现面
+
+当前 gradients 规则主要在:
+
+- `packages-presets/preset-standard/src/rules/gradients.ts`
+- `packages-presets/preset-standard/src/rules/gradients.test.ts`
+- `packages-presets/preset-standard/src/merge-plugin.ts`
+- `stories/backgrounds/BackgroundGradientsDemo.tsx`
+- `stories/borders/BorderGradientsDemo.tsx`
+- `stories/masking/MaskGradientsDemo.tsx`
+- `docs/knowledge/vocabulary.md`
+- `stories/_vocab/categories.ts`
+
+相关 helper 包括:
+
+- `resolveGradientAngle`
+- `resolveGradientDirective`
+- `resolveGradientInterpolation`
+- `resolveStopColor`
+
+当前 background gradient family:
+
+```txt
+bg-linear
+bg-linear:<angle-or-interpolation>
+bg-linear-to:<css-side-or-corner>
+bg-radial
+bg-radial:<shape-or-size-or-interpolation>
+bg-radial-at:<css-position>
+bg-conic
+bg-conic:<angle-or-interpolation>
+bg-conic-at:<css-position>
+bg-from:<color-or-position>
+bg-via:<color-or-position>
+bg-to:<color-or-position>
+bg-from-position:<length-percentage>
+bg-via-position:<length-percentage>
+bg-to-position:<length-percentage>
+```
+
+当前 border gradient family 与 background 大体平行,但输出 `border-image-source` 并默认设置 `border-image-slice:1`:
+
+```txt
+border-linear
+border-linear:<angle-or-interpolation>
+border-linear-to:<css-side-or-corner>
+border-radial
+border-radial:<shape-or-size-or-interpolation>
+border-radial-at:<css-position>
+border-conic
+border-conic:<angle-or-interpolation>
+border-conic-at:<css-position>
+border-from:<color-or-position>
+border-via:<color-or-position>
+border-to:<color-or-position>
+border-from-position:<length-percentage>
+border-via-position:<length-percentage>
+border-to-position:<length-percentage>
+```
+
+Mask gradients are related but not identical. They have their own alpha-oriented stop behavior, layer composition, and physical edge mask family:
+
+```txt
+mask-linear
+mask-radial
+mask-conic
+mask-linear-from:
+mask-linear-via:
+mask-linear-to:
+mask-radial-from:
+mask-radial-via:
+mask-radial-to:
+mask-conic-from:
+mask-conic-via:
+mask-conic-to:
+mask-x-from:
+mask-x-to:
+mask-y-from:
+mask-y-to:
+mask-t-from:
+mask-t-to:
+mask-r-from:
+mask-r-to:
+mask-b-from:
+mask-b-to:
+mask-l-from:
+mask-l-to:
+```
+
+## 已有约束
+
+来自 axis alias 讨论稿的约束需要延续到 gradient 重构:
+
+- `bg-linear-to:right`、`border-linear-to:bottom-right`、`bg-radial-at:top-left`、`mask-radial-at:top` 这类 `to:` / `at:` 值保持 CSS value side,不改成 `:r`、`:br`、`:t` 等方向码。
+- `mask-x/y/t/r/b/l-from/to` 只保留 physical edge / axis,不加 logical edge / axis。
+- 如果新增或重命名 property-side axis family,才使用 TeaCSS 方向码;不要机械替换 CSS value 或 CSS property term。
+
+## 需要讨论的问题
+
+### 1. Family 边界
+
+需要确认 gradients 重构覆盖哪些 surface:
+
+- 只覆盖 background / border gradients。
+- 覆盖 background / border / mask gradients。
+- 是否需要把 raw image functions 如 `bg-image:[linear-gradient(...)]`、`mask-image:[radial-gradient(...)]` 纳入讨论。
+
+### 2. Canonical Token Model
+
+需要确认是否继续保持 surface-specific prefix:
+
+```txt
+bg-linear
+border-linear
+mask-linear
+```
+
+还是提炼更通用的 gradient 子模型,再投射到不同 CSS property。无论选择哪一种,最终 public syntax 必须只有一个 canonical spelling。
+
+### 3. Geometry 与 Stop 是否拆分更清楚
+
+当前 `bg-linear:45`、`bg-linear:oklch` 和 `bg-linear:45/oklch` 把 angle / interpolation 放在同一 family value 中。需要讨论:
+
+- angle / shape / size / center / interpolation 是否继续合并在 gradient type token。
+- interpolation modifier `/oklch` 是否保留。
+- `from/via/to` value 同时接收 color 和百分比位置是否足够可预测。
+- 是否应该更鼓励显式 `*-from-position:` / `*-via-position:` / `*-to-position:`。
+
+### 4. CSS 变量模型
+
+当前 background 和 border gradients 各维护一套 `--T-*-gradient-*` 变量。需要讨论:
+
+- 是否继续保持每个 surface 独立变量 namespace。
+- 是否抽出 shared gradient assembly helper,减少规则重复但不改变 public output。
+- 是否需要让 background、border、mask 的 stop assembly 行为更一致。
+
+### 5. Border Gradient 特殊性
+
+Border gradients 当前基于 `border-image-source` + `border-image-slice:1`。需要讨论:
+
+- 这个行为是否仍然是 border gradient 的 canonical output。
+- Storybook 是否需要更明确说明 `border-image` 与 `border-radius` 的关系。
+- 是否要保留 border gradient 与普通 border color / border image source 的 merge 边界。
+
+### 6. Mask Gradient 特殊性
+
+Mask gradients 的 color stop 语义偏 alpha / visibility,并且 edge mask 只使用 physical directions。需要讨论:
+
+- mask gradient 是否和 background / border 共享 stop grammar。
+- mask edge gradient 是否作为独立 family 保持在 mask 章节,不并入通用 gradient model。
+- mask 的 multi-layer composition 是否需要单独 spec。
+
+### 7. Storybook 与 Token Reference
+
+如果重构 public token 或输出,实现后需要确保:
+
+- Token reference 分组标题对应 emitted CSS property 名。
+- 侧边栏、story 名称和文件名使用对应属性或明确 family 名。
+- Core examples 展示 canonical token,不展示已删除 alias。
+- Background、border、mask gradient 页面之间的解释一致,但不掩盖各自 CSS 行为差异。
+
+### 8. Tests 与 Cleanup
+
+后续 spec 需要明确:
+
+- 正向 exact CSS 输出测试。
+- removed spelling 的负向测试。
+- merge conflict / overlap 测试。
+- generated vocabulary 检查。
+- Storybook demo class 检查。
+- 实现完成后删除多余测试案例或文件,尤其是旧 alias、重复矩阵和不再服务目标行为的迁移脚手架。
+
+## 后续切 Spec 建议
+
+定稿后可以拆成以下 specs:
+
+1. Gradient vocabulary model
+   - 明确保留 / 删除 / 新增的 public tokens。
+   - 明确 angle、position、shape、size、interpolation、stop color、stop position 的 token grammar。
+
+2. Background gradients
+   - 覆盖 `background-image` 输出、CSS variables、merge、Storybook 和 token reference。
+
+3. Border gradients
+   - 覆盖 `border-image-source`、`border-image-slice`、border conflict、radius caveat、Storybook 和 token reference。
+
+4. Mask gradients
+   - 覆盖 `mask-image` composition、alpha stops、edge masks、physical direction boundary、Storybook 和 token reference。
+
+5. Gradient shared helpers and cleanup
+   - 在 public behavior 已定稿后,再整理 shared helpers、重复测试和 `conflicts.ts` / merge plugin 相关代码。
