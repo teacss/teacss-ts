@@ -144,23 +144,49 @@ Geometry / position / interpolation token:
 g-angle:* = gradient angle / conic start angle
 g-to:right = linear gradient direction
 g-at:center = radial / conic center position
+g-at:right = radial / conic center position
+g-at:top-right = radial / conic center position
 g-at:50%_75% = radial / conic center position
-g-shape:* = radial shape
-g-size:* = radial size
-g-space:* = color interpolation space / hue interpolation mode
+g-shape:circle = radial circle shape
+g-shape:ellipse = radial ellipse shape
+g-size:closest-side = radial closest-side size
+g-size:closest-corner = radial closest-corner size
+g-size:farthest-side = radial farthest-side size
+g-size:farthest-corner = radial farthest-corner size
+g-space:oklab = oklab interpolation space
+g-space:oklch = oklch interpolation space
+g-space:srgb = srgb interpolation space
+g-space:hsl = hsl interpolation space
+g-space:lch = lch interpolation space
+g-hue:shorter = shorter hue interpolation
+g-hue:longer = longer hue interpolation
+g-hue:increasing = increasing hue interpolation
+g-hue:decreasing = decreasing hue interpolation
 ```
+
+`g-at:*` 支持 CSS position value side 的完整值,例如 `center`、`right`、`top-right`、`50%_75%`。这些值保持 CSS 原生方向词,不替换成 TeaCSS 方向码。带空格的位置值继续使用 TeaCSS value escaping,例如 `50%_75%` 表示 `50% 75%`。
+
+`g-angle:*` 和 `g-to:*` 都可以定义 linear gradient direction;如果它们在同一个 scope 中同时出现,最后出现的 token 赢。`g-angle:*` 在 conic gradient 中继续表示 start angle,而 `g-to:*` 只服务 linear gradient direction。
 
 Stop token:
 
 ```txt
-g0-color:* = first gradient stop color
-g1-color:* = second gradient stop color
-g2-color:* = third gradient stop color
+g0-color:* = gradient stop color at index 0
+g1-color:* = gradient stop color at index 1
+g2-color:* = gradient stop color at index 2
+gN-color:* = gradient stop color at any numeric index
 
-g0-at:* = first gradient stop position
-g1-at:* = second gradient stop position
-g2-at:* = third gradient stop position
+g0-at:* = gradient stop position at index 0
+g1-at:* = gradient stop position at index 1
+g2-at:* = gradient stop position at index 2
+gN-at:* = gradient stop position at any numeric index
+
+g-stops:* = compact gradient stop list
 ```
+
+Stop 数量不固定。用户可以定义任意数量的 indexed stops,gradient assembly 按 numeric index 排序。默认 stop position 根据排序后的 stop 列表生成:第一个 stop 默认 `0%`,最后一个 stop 默认 `100%`,中间 stop 在两者之间平均分布。用户提供的 `gN-at:*` 会覆盖该 index stop 的默认位置。
+
+`g-stops:*` 提供简单 stop-list 写法。值侧用逗号分隔 stop items,每个 item 内继续使用 TeaCSS value escaping 表达 CSS 空格。例如 `g-stops:red-500_0deg_90deg,yellow-400_90deg_180deg,green-500_180deg_360deg` 表示三个 gradient stops,每个 stop 都包含颜色和两个位置。
 
 Scope / priority token:
 
@@ -179,21 +205,22 @@ Surface-scoped tokens have higher priority than global `g-*` only for their own 
 
 ```txt
 bg-image:linear g-to:right g0-color:teal-500 g1-color:pink-500
-bg-image:linear g-angle:45 g-space:oklch g0-color:cyan-500 g1-color:pink-500
+bg-image:linear g-angle:45 g-space:oklch g-hue:shorter g0-color:cyan-500 g1-color:pink-500
 bg-image:radial g-shape:circle g-size:closest-side g-at:center g0-color:white g1-color:transparent
-bg-image:conic g-angle:90 g-at:50%_75% g-space:hsl-longer g0-color:cyan-500 g1-color:pink-500
+bg-image:radial g-shape:circle g-at:top-right g0-color:white g1-color:transparent
+bg-image:conic g-angle:90 g-at:50%_75% g-space:hsl g-hue:longer g0-color:cyan-500 g1-color:pink-500
 
 border-image:linear g-to:right g0-color:teal-500 g1-color:pink-500
 bg-image:linear border-image:linear g-to:right g0-color:teal-500 g1-color:pink-500 g0-color/border:amber-400 g1-color/border:ruby-500
 border-image:repeating-conic g-angle:45 g-at:center g-space:oklch g0-color:cyan-500 g1-color:pink-500
 bg-image:linear g0-color:teal-500 g0-at:10% g1-color:cyan-500 g1-at:50% g2-color:pink-500 g2-at:90%
+bg-image:linear g0-color:teal-500 g1-color:cyan-500 g2-color:sky-500 g3-color:violet-500 g4-color:pink-500
+bg-image:conic g-stops:red-500_0deg_90deg,yellow-400_90deg_180deg,green-500_180deg_360deg
 ```
 
-Open detail: `g-at:50%_75%` follows TeaCSS value escaping for CSS whitespace. If final grammar requires literal brackets for complex positions, the spec should spell out which unbracketed position forms are accepted.
-
-Open detail:当前讨论只明确 `g0` / `g1` / `g2` 三个 indexed stops。后续 spec 需要确认是否只支持三点 stop,还是允许 `g3+` 扩展。
-
 Open detail:scope suffix 的最终 parse 位置需要在 spec 中固定。当前讨论用 `g0-color/border:*`、`g-to/background:*`、`g-space/mask:*` 表达 surface override,但实现 spec 需要确认 slash scope 是否适用于全部 `g-*` component token。
+
+Open detail:`g-stops:*` 与 indexed `gN-color:*` / `gN-at:*` 在同一 scope 中混用时,后续 spec 需要确认是最后出现的 stop model 赢,还是禁止混用。
 
 ## 需要讨论的问题
 
@@ -226,12 +253,10 @@ g-at:
 g-shape:
 g-size:
 g-space:
-g0-color:
-g1-color:
-g2-color:
-g0-at:
-g1-at:
-g2-at:
+g-hue:
+gN-color:
+gN-at:
+g-stops:
 g-*/background:
 g-*/border:
 g-*/mask:
@@ -246,16 +271,20 @@ g-*/mask:
 - `g-angle:*` 定义 angle / conic start angle。
 - `g-to:*` 定义 linear direction。
 - `g-at:*` 定义 radial / conic center position。
-- `g-shape:*` 和 `g-size:*` 定义 radial shape / size。
-- `g-space:*` 定义 interpolation color space / hue path。
-- `g0-color:*` / `g1-color:*` / `g2-color:*` 定义 indexed stop colors。
-- `g0-at:*` / `g1-at:*` / `g2-at:*` 定义对应 stop positions。
+- `g-shape:*` 定义 radial shape,当前讨论值为 `circle`、`ellipse`。
+- `g-size:*` 定义 radial size,当前讨论值为 `closest-side`、`closest-corner`、`farthest-side`、`farthest-corner`。
+- `g-space:*` 定义 interpolation color space,当前讨论值为 `oklab`、`oklch`、`srgb`、`hsl`、`lch`。
+- `g-hue:*` 定义 hue interpolation method,当前讨论值为 `shorter`、`longer`、`increasing`、`decreasing`。
+- `g-angle:*` 与 `g-to:*` 在同一 scope 内同时出现时最后一个赢。
+- `gN-color:*` 定义任意 numeric index 的 stop color;assembly 按 index 数字排序。
+- `gN-at:*` 定义对应 stop position;未显式定义时按 sorted stop list 自动分配 `0%`、`100%` 和中间平均位置。
+- `g-stops:*` 定义 compact stop list,用于一次写出多个 color stops。
 
 仍需讨论:
 
-- interpolation modifier `/oklch` 是否删除,统一改为 `g-space:*`。
+- 旧 interpolation modifier `/oklch`、`/longer` 等是否删除,统一改为 `g-space:*` + `g-hue:*`。
 - 是否彻底删除 `from/via/to` stop model,统一改为 indexed stop model。
-- stop position 是否只允许 `g*-at:*`,不再让 color token value 同时接收颜色和百分比位置。
+- 是否禁止没有对应 `gN-color:*` 的孤立 `gN-at:*`,还是让它被忽略。
 
 ### 4. CSS 变量模型
 
