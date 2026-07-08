@@ -3,7 +3,7 @@ import { type CssWideKeyword, cssWideKeywordGuidance, cssWideKeywords } from "..
 import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
 import { type RuleReferenceGroup, type RuleReferenceSubgroup, type RuleTokenGroup, type RuleTokenRow, ruleFrame, ruleMono } from "../_shared/RuleTokenGallery";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
-import { rowsByTokenValue, tokenGroupsByTokenValue, tokenValueFromClassName } from "../_shared/tokenReferenceRows";
+import { tokenGroupsByTokenValue, tokenValueFromClassName } from "../_shared/tokenReferenceRows";
 
 const previewLabel: CSSProperties = { fontFamily: ruleMono, fontSize: 12.5, color: "#0f766e", whiteSpace: "nowrap" };
 const sampleRow: CSSProperties = { display: "grid", gap: 10, alignItems: "center" };
@@ -39,20 +39,6 @@ const sizeViewportValues = ["screen", "dvw", "dvh", "lvw", "lvh", "svw", "svh"] 
 const sizeVariableAndArbitraryValues = ["$value", "[2px]", "$x|2px"] as const;
 const sizeSupportedFormValues = [...sizeNumericLengthValues, ...sizeAliasValues, ...sizeViewportValues, ...sizeVariableAndArbitraryValues] as const;
 const sizeOtherValues = [...sizeNumericLengthValues, ...sizeBaseCssKeywordValues, ...sizeAliasValues, ...sizeViewportValues, ...sizeVariableAndArbitraryValues] as const;
-const interpolateSizeRows: RuleTokenRow[] = [
-  { className: "interpolate-size:numeric-only", css: "interpolate-size:numeric-only;" },
-  { className: "interpolate-size:allow-keywords", css: "interpolate-size:allow-keywords;" },
-  { className: "interpolate-size:$value", css: "interpolate-size:var(--value);" },
-  { className: "interpolate-size:[allow-keywords]", css: "interpolate-size:allow-keywords;" },
-  { className: "interpolate-size:inherit", css: "interpolate-size:inherit;" },
-  { className: "interpolate-size:initial", css: "interpolate-size:initial;" },
-  { className: "interpolate-size:revert", css: "interpolate-size:revert;" },
-  { className: "interpolate-size:revert-layer", css: "interpolate-size:revert-layer;" },
-  { className: "interpolate-size:unset", css: "interpolate-size:unset;" },
-];
-const interpolateSizeKeywordValues = ["numeric-only", "allow-keywords"] as const;
-const interpolateSizeSupportedFormValues = ["$value", "[allow-keywords]"] as const;
-
 type SizeAxis = "w" | "h";
 type SizeValue = (typeof sizeThemeValues)[number] | (typeof sizeOtherValues)[number] | (typeof sizeMaxOnlyCssKeywordValues)[number] | CssWideKeyword;
 type SizeDeclaration = { property: string; axis: SizeAxis };
@@ -185,48 +171,6 @@ function sizingReferenceGroups(groups: readonly RuleTokenGroup[]): RuleReference
   return definitions.filter((definition) => definition.sections?.some((section) => section.rows.length > 0));
 }
 
-function keywordSizingGuidance(property: string, value: string) {
-  if (isCssWideKeyword(value)) return cssWideKeywordGuidance(property, value);
-  if (value === "$value") return `Reads ${property} from the CSS variable --value.`;
-  if (value.startsWith("[") && value.endsWith("]")) return `Uses an arbitrary ${property} value; underscores inside brackets become spaces.`;
-  if (property === "interpolate-size" && value === "numeric-only") return "Keeps interpolation numeric-only, so intrinsic size keywords do not animate.";
-  if (property === "interpolate-size" && value === "allow-keywords") return "Allows supported intrinsic size keywords to participate in interpolation.";
-  return `Sets ${property} to ${value}.`;
-}
-
-function keywordReferenceRowsForValues(property: string, rows: readonly RuleTokenRow[], values: readonly string[]) {
-  return rowsByTokenValue(rows, values).map((row) => ({
-    className: row.className,
-    css: row.css,
-    guidance: keywordSizingGuidance(property, tokenValueFromClassName(row.className)),
-  }));
-}
-
-function keywordSizingReferenceGroups(property: string, rows: readonly RuleTokenRow[], keywordValues: readonly string[], supportedFormValues: readonly string[] = []): RuleReferenceGroup[] {
-  const groups: RuleReferenceGroup[] = [
-    {
-      title: tokenReferenceTitles.cssKeywords,
-      dataValue: "css-keywords",
-      preview: <SizingReferencePreview labels={keywordValues.slice(0, 3)} />,
-      rows: keywordReferenceRowsForValues(property, rows, keywordValues),
-    },
-    {
-      title: tokenReferenceTitles.supportedForms,
-      dataValue: "supported-forms",
-      preview: <SizingReferencePreview labels={supportedFormValues} />,
-      rows: keywordReferenceRowsForValues(property, rows, supportedFormValues),
-    },
-    {
-      title: tokenReferenceTitles.globalKeywords,
-      dataValue: "global-keywords",
-      preview: <SizingReferencePreview labels={["inherit", "initial", "unset"]} />,
-      rows: keywordReferenceRowsForValues(property, rows, cssWideKeywords),
-    },
-  ];
-
-  return groups.filter((group) => group.rows.length > 0);
-}
-
 function PreviewLabel({ children }: { children: string }) {
   return <code style={previewLabel}>{children}</code>;
 }
@@ -290,8 +234,6 @@ function SizingExamplesSection({ groups }: { groups: readonly SizingExampleGroup
 }
 
 const sizingReferenceNote = "Complete list of theme size tokens, CSS sizing keywords, supported TeaCSS forms, and global keywords. Open when you need the full generated surface.";
-const keywordSizingReferenceNote = "Complete list of CSS sizing keywords, supported TeaCSS forms, and global keywords. Open when you need the full generated surface.";
-
 function SizingPage({ title, intro, groups, exampleGroups }: { title: string; intro: ReactNode; groups: readonly RuleTokenGroup[]; exampleGroups: readonly SizingExampleGroup[] }) {
   const anchorPrefix = title.replace(/[^a-z0-9]+/g, "-");
   return (
@@ -304,87 +246,6 @@ function SizingPage({ title, intro, groups, exampleGroups }: { title: string; in
     >
       <SizingExamplesSection groups={exampleGroups} />
     </DemoCanvasWithReference>
-  );
-}
-
-const interpolateSizeExampleCss = `
-[data-interpolate-size-example] {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-  gap: 10px;
-}
-
-[data-interpolate-size-case] {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: 8px;
-  align-items: center;
-  min-width: 0;
-  padding: 12px;
-  border: 1px solid color-mix(in oklab, currentColor 12%, transparent);
-  background: color-mix(in oklab, currentColor 3%, transparent);
-}
-
-[data-interpolate-size-toggle] {
-  margin: 0;
-  accent-color: #0f766e;
-}
-
-[data-interpolate-size-label] {
-  font-family: ${ruleMono};
-  font-size: 12.5px;
-  color: #0f766e;
-}
-
-[data-interpolate-size-panel] {
-  grid-column: 1 / -1;
-  block-size: 2.5rem;
-  overflow: clip;
-  transition: block-size 280ms ease;
-  border: 1px dashed color-mix(in oklab, currentColor 18%, transparent);
-  background: color-mix(in oklab, currentColor 5%, transparent);
-}
-
-[data-interpolate-size-toggle]:checked ~ [data-interpolate-size-panel] {
-  block-size: max-content;
-}
-
-[data-interpolate-size-content] {
-  display: grid;
-  gap: 6px;
-  padding: 8px 10px;
-  font-size: 12.5px;
-  line-height: 1.45;
-}
-`;
-
-function InterpolateSizeCase({ className, id, title }: { className: string; id: string; title: string }) {
-  return (
-    <div data-interpolate-size-case="">
-      <input id={id} data-interpolate-size-toggle="" type="checkbox" />
-      <label htmlFor={id} data-interpolate-size-label="">
-        {title}
-      </label>
-      <div className={className} data-interpolate-size-panel="">
-        <div data-interpolate-size-content="">
-          <strong>{className}</strong>
-          <span>Collapsed block-size starts from a fixed length.</span>
-          <span>The checked state changes block-size to max-content, so allow-keywords has an intrinsic size transition to animate.</span>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function InterpolateSizeSamples() {
-  return (
-    <>
-      <style>{interpolateSizeExampleCss}</style>
-      <div data-interpolate-size-example="">
-        <InterpolateSizeCase id="interpolate-size-numeric-only" className="interpolate-size:numeric-only" title="numeric-only" />
-        <InterpolateSizeCase id="interpolate-size-allow-keywords" className="interpolate-size:allow-keywords" title="allow-keywords" />
-      </div>
-    </>
   );
 }
 
@@ -614,23 +475,5 @@ export function BlockSizeDemo() {
         sizingExample("Supported value forms", "Block-size accepts viewport aliases, dynamic viewport units, exact bracket values, and CSS variables in addition to theme scales.", <BlockSizeValueFormsPreview />, "cards"),
       ]}
     />
-  );
-}
-
-export function InterpolateSizeDemo() {
-  const title = "interpolate-size";
-  const transitionNote = "numeric-only keeps the conservative behavior. allow-keywords enables interpolation when a size transitions between a length and an intrinsic keyword such as max-content.";
-  const groups = [sizingExample("intrinsic keyword transition", transitionNote, <InterpolateSizeSamples />)];
-
-  return (
-    <DemoCanvasWithReference
-      title={title}
-      intro="Interpolate-size controls whether intrinsic size keywords can participate in CSS interpolation and transitions."
-      examplesNote="The example changes block-size from a fixed length to max-content so intrinsic keyword interpolation can be observed."
-      reference={<TokenReferenceGroups groups={keywordSizingReferenceGroups(title, interpolateSizeRows, interpolateSizeKeywordValues, interpolateSizeSupportedFormValues)} anchorPrefix={title} groupDataAttribute="data-family" />}
-      referenceNote={keywordSizingReferenceNote}
-    >
-      <SizingExamplesSection groups={groups} />
-    </DemoCanvasWithReference>
   );
 }

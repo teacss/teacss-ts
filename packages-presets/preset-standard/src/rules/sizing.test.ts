@@ -88,13 +88,3 @@ describe("sizing merge behavior", () => {
   assertMerge(["x-size:4@hover", "w:8"], "x-size:4@hover w:8");
   assertMerge(["w:8@hover", "x-size:4@hover"], "x-size:4@hover");
 });
-
-describe("intrinsic size interpolation", () => {
-  assertRule("interpolate-size:numeric-only", ".interpolate-size\\:numeric-only{interpolate-size:numeric-only;}");
-  assertRule("interpolate-size:allow-keywords", ".interpolate-size\\:allow-keywords{interpolate-size:allow-keywords;}");
-  assertRule("interpolate-size:$mode", ".interpolate-size\\:\\$mode{interpolate-size:var(--mode);}");
-  assertRule("interpolate-size:inherit", ".interpolate-size\\:inherit{interpolate-size:inherit;}");
-  assertRule("interpolate-size:auto", "");
-
-  assertMerge(["interpolate-size:numeric-only", "interpolate-size:allow-keywords"], "interpolate-size:allow-keywords");
-});

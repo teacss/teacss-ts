@@ -1,6 +1,5 @@
 import type { CSSEntries, Rule, RuleContext } from "@teacss/core";
-import * as constants from "../constants";
-import { h, makeStaticRules, resolveThemeVariable } from "../helpers";
+import { h, resolveThemeVariable } from "../helpers";
 import type { Theme } from "../types";
 
 function resolveSize(theme: Theme, axis: "w" | "h", value: string, allowNone = false): string | number | undefined {
@@ -33,9 +32,6 @@ function sizeProp(minmax: string, axis: "w" | "h"): string {
 }
 
 export const sizing: Rule<Theme>[] = [
-  ...makeStaticRules("interpolate-size", constants.interpolateSizeValues),
-  [/^interpolate-size:(.+)$/, ([, v]) => ({ "interpolate-size": h.bracket.cssvar.global(v) }), { autocomplete: ["interpolate-size:numeric-only", "interpolate-size:allow-keywords"] }],
-
   [
     /^(?:(min|max)-)?([wh]):(.+)$/,
     (([, mm, axis, s]: string[], { theme }: RuleContext<Theme>): CSSEntries | undefined => {

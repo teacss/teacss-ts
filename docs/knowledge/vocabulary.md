@@ -192,18 +192,6 @@ Group order:
 | `max-y-size:none` | `max-block-size:none;` |
 | … | Storybook 展示剩余 85 条生成示例 |
 
-### interpolate-size
-
-| 名称 | 结果 |
-|---|---|
-| `interpolate-size:numeric-only` | `interpolate-size:numeric-only;` |
-| `interpolate-size:allow-keywords` | `interpolate-size:allow-keywords;` |
-| `interpolate-size:inherit` | `interpolate-size:inherit;` |
-| `interpolate-size:initial` | `interpolate-size:initial;` |
-| `interpolate-size:revert` | `interpolate-size:revert;` |
-| `interpolate-size:revert-layer` | `interpolate-size:revert-layer;` |
-| … | Storybook 展示剩余 1 条生成示例 |
-
 ## layouts
 
 ### display
@@ -1030,6 +1018,18 @@ Group order:
 | `min-intrinsic-sizing:initial` | `min-intrinsic-sizing:initial;` |
 | `min-intrinsic-sizing:revert` | `min-intrinsic-sizing:revert;` |
 | … | Storybook 展示剩余 3 条生成示例 |
+
+### interpolate-size
+
+| 名称 | 结果 |
+|---|---|
+| `interpolate-size:numeric-only` | `interpolate-size:numeric-only;` |
+| `interpolate-size:allow-keywords` | `interpolate-size:allow-keywords;` |
+| `interpolate-size:inherit` | `interpolate-size:inherit;` |
+| `interpolate-size:initial` | `interpolate-size:initial;` |
+| `interpolate-size:revert` | `interpolate-size:revert;` |
+| `interpolate-size:revert-layer` | `interpolate-size:revert-layer;` |
+| … | Storybook 展示剩余 1 条生成示例 |
 
 
 ## tables

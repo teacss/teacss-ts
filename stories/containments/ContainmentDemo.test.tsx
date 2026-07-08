@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { ContainDemo, ContainerNameDemo, ContainerTypeDemo, ContainIntrinsicBlockSizeDemo, ContainIntrinsicHeightDemo, ContainIntrinsicInlineSizeDemo, ContainIntrinsicSizeDemo, ContainIntrinsicWidthDemo, ContentVisibilityDemo, MinIntrinsicSizingDemo } from "./ContainmentDemo";
+import { ContainDemo, ContainerNameDemo, ContainerTypeDemo, ContainIntrinsicBlockSizeDemo, ContainIntrinsicHeightDemo, ContainIntrinsicInlineSizeDemo, ContainIntrinsicSizeDemo, ContainIntrinsicWidthDemo, ContentVisibilityDemo, InterpolateSizeDemo, MinIntrinsicSizingDemo } from "./ContainmentDemo";
 
 describe("ContainerTypeDemo", () => {
   it("organizes examples across query container modes, dynamic forms, and globals", () => {
@@ -172,6 +172,18 @@ describe("MinIntrinsicSizingDemo", () => {
     expect(html.includes("min-intrinsic-sizing:legacy")).toEqual(true);
     expect(html.includes("min-intrinsic-sizing:zero-if-extrinsic")).toEqual(true);
     expect(html.includes("@supports (min-intrinsic-sizing: zero-if-scroll)")).toEqual(true);
+  });
+});
+
+describe("InterpolateSizeDemo", () => {
+  it("renders an effective intrinsic size transition example inside containments", () => {
+    const html = renderToStaticMarkup(<InterpolateSizeDemo />);
+
+    expect(html.includes('data-interpolate-size-example=""')).toEqual(true);
+    expect(html.includes('data-interpolate-size-toggle=""')).toEqual(true);
+    expect(html.includes('data-interpolate-size-panel=""')).toEqual(true);
+    expect(html.includes('class="interpolate-size:allow-keywords"')).toEqual(true);
+    expect(html.includes("block-size: max-content;")).toEqual(true);
   });
 });
 

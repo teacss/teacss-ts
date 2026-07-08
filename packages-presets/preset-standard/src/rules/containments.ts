@@ -27,9 +27,11 @@ export const containments: Rule<Theme>[] = [
   // container-name: `none | <custom-ident>+` (raw ident passthrough).
   ...makeStaticRules("container-type", constants.containerTypeValues),
   ...makeStaticRules("min-intrinsic-sizing", constants.minIntrinsicSizingValues),
+  ...makeStaticRules("interpolate-size", constants.interpolateSizeValues),
   [/^contain:(.+)$/, ([, v]) => ({ contain: h.bracket.cssvar(v) }), { autocomplete: "contain:[]" }],
   [/^content-vis:(.+)$/, ([, s]) => ({ "content-visibility": h.bracket.cssvar.global(s) }), { autocomplete: "content-vis:[]" }],
   [/^min-intrinsic-sizing:(.+)$/, ([, v]) => ({ "min-intrinsic-sizing": h.bracket.cssvar.global(v) }), { autocomplete: ["min-intrinsic-sizing:legacy", "min-intrinsic-sizing:zero-if-scroll", "min-intrinsic-sizing:[]"] }],
+  [/^interpolate-size:(.+)$/, ([, v]) => ({ "interpolate-size": h.bracket.cssvar.global(v) }), { autocomplete: ["interpolate-size:numeric-only", "interpolate-size:allow-keywords"] }],
   // contain-intrinsic-size / -w / -h / -y-size / -x-size: W3C `auto? [ none | <length> ]`.
   // `none`→none, bare number→px (`300`→`300px`), `[auto_300px]`→`auto 300px`; `$var`/globals. One combined regex over the suffix.
   [

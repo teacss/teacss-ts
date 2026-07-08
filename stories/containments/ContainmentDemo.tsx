@@ -25,7 +25,7 @@ const containerTypeSampleClassName = "flex:[1_1_190px] min-w:0";
 const containerTypeCardClassName = `${frameClassName} min-h:[62px] min-w:[168px]`;
 const containerNameSampleClassName = "flex:[1_1_390px] min-w:0";
 const containerNameCardClassName = `${frameClassName} box-sizing:border-box min-h:[62px] min-w:[168px] w:full`;
-const minIntrinsicSizingLabelStyle: CSSProperties = { fontFamily: ruleMono, fontSize: 12.5, color: "#0f766e", whiteSpace: "nowrap" };
+const containmentLabelStyle: CSSProperties = { fontFamily: ruleMono, fontSize: 12.5, color: "#0f766e", whiteSpace: "nowrap" };
 type ContainmentExampleGroup = CoreExampleGroup<ReactNode>;
 type ContainmentReferenceRow = {
   className: string;
@@ -255,6 +255,21 @@ const minIntrinsicSizingSupportedFormRows: ContainmentReferenceRow[] = [
   },
 ];
 
+const interpolateSizeSupportedFormRows: ContainmentReferenceRow[] = [
+  {
+    className: "interpolate-size:$value",
+    css: "interpolate-size:var(--value);",
+    guidance: "Reads the interpolation mode from a value-side CSS variable.",
+    value: "$value",
+  },
+  {
+    className: "interpolate-size:[allow-keywords]",
+    css: "interpolate-size:allow-keywords;",
+    guidance: "Uses bracket syntax for an exact interpolate-size keyword.",
+    value: "[allow-keywords]",
+  },
+];
+
 const minIntrinsicSizingExampleCss = `
 [data-min-intrinsic-sizing-example] {
   display: grid;
@@ -317,6 +332,57 @@ const minIntrinsicSizingExampleCss = `
 [data-min-intrinsic-sizing-extrinsic-case] {
   inline-size: 132px;
   max-inline-size: 132px;
+}
+`;
+
+const interpolateSizeExampleCss = `
+[data-interpolate-size-example] {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+}
+
+[data-interpolate-size-case] {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 8px;
+  align-items: center;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid color-mix(in oklab, currentColor 12%, transparent);
+  background: color-mix(in oklab, currentColor 3%, transparent);
+}
+
+[data-interpolate-size-toggle] {
+  margin: 0;
+  accent-color: #0f766e;
+}
+
+[data-interpolate-size-label] {
+  font-family: ${ruleMono};
+  font-size: 12.5px;
+  color: #0f766e;
+}
+
+[data-interpolate-size-panel] {
+  grid-column: 1 / -1;
+  block-size: 2.5rem;
+  overflow: clip;
+  transition: block-size 280ms ease;
+  border: 1px dashed color-mix(in oklab, currentColor 18%, transparent);
+  background: color-mix(in oklab, currentColor 5%, transparent);
+}
+
+[data-interpolate-size-toggle]:checked ~ [data-interpolate-size-panel] {
+  block-size: max-content;
+}
+
+[data-interpolate-size-content] {
+  display: grid;
+  gap: 6px;
+  padding: 8px 10px;
+  font-size: 12.5px;
+  line-height: 1.45;
 }
 `;
 
@@ -391,7 +457,7 @@ function ContainIntrinsicInlineSizeBox({ children, className, label, skipped = t
 }
 
 function MinIntrinsicSizingLabel({ children }: { children: string }) {
-  return <code style={minIntrinsicSizingLabelStyle}>{children}</code>;
+  return <code style={containmentLabelStyle}>{children}</code>;
 }
 
 function MinIntrinsicSizingCase({ className, title, variant }: { className: string; title: string; variant: "scroll" | "extrinsic" }) {
@@ -419,6 +485,36 @@ function MinIntrinsicSizingSamples() {
         <MinIntrinsicSizingCase className="min-intrinsic-sizing:legacy" title="legacy scroll container" variant="scroll" />
         <MinIntrinsicSizingCase className="min-intrinsic-sizing:zero-if-scroll" title="zero-if-scroll" variant="scroll" />
         <MinIntrinsicSizingCase className="min-intrinsic-sizing:zero-if-extrinsic" title="zero-if-extrinsic" variant="extrinsic" />
+      </div>
+    </>
+  );
+}
+
+function InterpolateSizeCase({ className, id, title }: { className: string; id: string; title: string }) {
+  return (
+    <div data-interpolate-size-case="">
+      <input id={id} data-interpolate-size-toggle="" type="checkbox" />
+      <label htmlFor={id} data-interpolate-size-label="">
+        {title}
+      </label>
+      <div className={className} data-interpolate-size-panel="">
+        <div data-interpolate-size-content="">
+          <strong>{className}</strong>
+          <span>Collapsed block-size starts from a fixed length.</span>
+          <span>The checked state changes block-size to max-content, so allow-keywords has an intrinsic size transition to animate.</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function InterpolateSizeSamples() {
+  return (
+    <>
+      <style>{interpolateSizeExampleCss}</style>
+      <div data-interpolate-size-example="">
+        <InterpolateSizeCase id="interpolate-size-numeric-only" className="interpolate-size:numeric-only" title="numeric-only" />
+        <InterpolateSizeCase id="interpolate-size-allow-keywords" className="interpolate-size:allow-keywords" title="allow-keywords" />
       </div>
     </>
   );
@@ -521,12 +617,23 @@ function minIntrinsicSizingGuidance(value: string) {
   return `Sets min-intrinsic-sizing to ${value}.`;
 }
 
+function interpolateSizeGuidance(value: string) {
+  const cascade = cascadeGuidance("interpolate-size", value);
+  if (cascade) return cascade;
+  if (value === "numeric-only") return "Keeps interpolation numeric-only, so intrinsic size keywords do not animate.";
+  if (value === "allow-keywords") return "Allows supported intrinsic size keywords to participate in interpolation.";
+  if (value.startsWith("[")) return "Uses bracket syntax for an exact interpolate-size keyword.";
+  if (value.startsWith("$")) return "Reads interpolate-size from a value-side CSS variable.";
+  return `Sets interpolate-size to ${value}.`;
+}
+
 function containmentGuidance(property: string, value: string) {
   if (property === "contain") return containGuidance(value);
   if (property === "content-visibility") return contentVisibilityGuidance(value);
   if (property === "container-type") return containerTypeGuidance(value);
   if (property === "container-name") return containerNameGuidance(value);
   if (property === "min-intrinsic-sizing") return minIntrinsicSizingGuidance(value);
+  if (property === "interpolate-size") return interpolateSizeGuidance(value);
   return intrinsicSizeGuidance(property, value);
 }
 
@@ -1297,6 +1404,28 @@ export function MinIntrinsicSizingDemo() {
             title: "Min-content contribution",
             note: "The sample puts a scroll container inside a parent sized with inline-size:min-content. When supported, zero-if-scroll prevents the long scrollable content from inflating that parent contribution.",
             samples: [<MinIntrinsicSizingSamples key="min-content-contribution" />],
+          },
+        ]}
+      />
+    </DemoCanvasWithReference>
+  );
+}
+
+export function InterpolateSizeDemo() {
+  return (
+    <DemoCanvasWithReference
+      title="interpolate-size"
+      intro="Controls whether intrinsic size keywords can participate in CSS interpolation and transitions."
+      examplesNote="The example changes block-size from a fixed length to max-content so intrinsic keyword interpolation can be observed."
+      reference={<ContainmentTokenReference property="interpolate-size" cssKeywordValues={["numeric-only", "allow-keywords"]} supportedFormValues={["$value", "[allow-keywords]"]} supportedFormRows={interpolateSizeSupportedFormRows} />}
+      referenceNote="CSS keywords, TeaCSS-supported forms, and global keywords for interpolate-size."
+    >
+      <ContainmentCoreExamples
+        groups={[
+          {
+            title: "Intrinsic keyword transition",
+            note: "numeric-only keeps the conservative behavior. allow-keywords enables interpolation when a size transitions between a length and an intrinsic keyword such as max-content.",
+            samples: [<InterpolateSizeSamples key="intrinsic-keyword-transition" />],
           },
         ]}
       />

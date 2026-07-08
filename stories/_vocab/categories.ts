@@ -83,7 +83,6 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "block-size", prefixes: ["y-size"], values: c.sizingValues },
     { property: "block-size", prefixes: ["min-y-size"], values: c.sizingValues },
     { property: "block-size", prefixes: ["max-y-size"], values: [...c.sizingValues, "none"] },
-    { property: "interpolate-size", prefixes: ["interpolate-size"], values: c.interpolateSizeValues },
   ],
 
   layouts: [
@@ -179,6 +178,7 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "contain-intrinsic-y-size", prefixes: ["contain-intrinsic-y-size"], values: ["none", "100px", "100", "[auto_100px]"] },
     { property: "contain-intrinsic-x-size", prefixes: ["contain-intrinsic-x-size"], values: ["none", "50px", "50", "[auto_50px]"] },
     { property: "min-intrinsic-sizing", prefixes: ["min-intrinsic-sizing"], values: [...c.minIntrinsicSizingValues, "[zero-if-scroll_zero-if-extrinsic]"] },
+    { property: "interpolate-size", prefixes: ["interpolate-size"], values: c.interpolateSizeValues },
   ],
 
   tables: [

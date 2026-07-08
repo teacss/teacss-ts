@@ -3407,36 +3407,6 @@
         "class": "max-y-size:none",
         "css": "max-block-size:none;"
       }
-    ],
-    "interpolate-size": [
-      {
-        "class": "interpolate-size:numeric-only",
-        "css": "interpolate-size:numeric-only;"
-      },
-      {
-        "class": "interpolate-size:allow-keywords",
-        "css": "interpolate-size:allow-keywords;"
-      },
-      {
-        "class": "interpolate-size:inherit",
-        "css": "interpolate-size:inherit;"
-      },
-      {
-        "class": "interpolate-size:initial",
-        "css": "interpolate-size:initial;"
-      },
-      {
-        "class": "interpolate-size:revert",
-        "css": "interpolate-size:revert;"
-      },
-      {
-        "class": "interpolate-size:revert-layer",
-        "css": "interpolate-size:revert-layer;"
-      },
-      {
-        "class": "interpolate-size:unset",
-        "css": "interpolate-size:unset;"
-      }
     ]
   },
   "layouts": {
@@ -11388,6 +11358,36 @@
       {
         "class": "min-intrinsic-sizing:[zero-if-scroll_zero-if-extrinsic]",
         "css": "min-intrinsic-sizing:zero-if-scroll zero-if-extrinsic;"
+      }
+    ],
+    "interpolate-size": [
+      {
+        "class": "interpolate-size:numeric-only",
+        "css": "interpolate-size:numeric-only;"
+      },
+      {
+        "class": "interpolate-size:allow-keywords",
+        "css": "interpolate-size:allow-keywords;"
+      },
+      {
+        "class": "interpolate-size:inherit",
+        "css": "interpolate-size:inherit;"
+      },
+      {
+        "class": "interpolate-size:initial",
+        "css": "interpolate-size:initial;"
+      },
+      {
+        "class": "interpolate-size:revert",
+        "css": "interpolate-size:revert;"
+      },
+      {
+        "class": "interpolate-size:revert-layer",
+        "css": "interpolate-size:revert-layer;"
+      },
+      {
+        "class": "interpolate-size:unset",
+        "css": "interpolate-size:unset;"
       }
     ]
   },
