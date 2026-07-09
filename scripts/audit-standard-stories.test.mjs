@@ -1,7 +1,7 @@
 import { describe, expect, it } from "bun:test";
 import { readFileSync } from "node:fs";
 import { categories } from "../stories/_vocab/categories.ts";
-import { createStandardStoryAudit, parseStandardStories, uniqueProperties } from "./audit-standard-stories.mjs";
+import { createStandardStoryAudit, parseStandardStories, parseStandardStoryExports, uniqueProperties } from "./audit-standard-stories.mjs";
 
 describe("audit-standard-stories", () => {
   it("parses standardStory calls with and without authored demos", () => {
@@ -13,6 +13,21 @@ describe("audit-standard-stories", () => {
     expect(stories).toEqual([
       { category: "sizing", property: "width", demo: "WidthDemo" },
       { category: "sizing", property: "height", demo: null },
+    ]);
+  });
+
+  it("maps direct and renamed story exports back to their vocabulary property", () => {
+    const stories = parseStandardStoryExports(`
+      export const Width: Story = standardStory("sizing", "width", WidthDemo);
+      export const GridColumns: Story = {
+        ...standardStory("grids", "grid-columns", GridColumnsDemo),
+        name: "grid-template-columns",
+      };
+    `);
+
+    expect(stories).toEqual([
+      { exportName: "Width", category: "sizing", property: "width", demo: "WidthDemo" },
+      { exportName: "GridColumns", category: "grids", property: "grid-columns", demo: "GridColumnsDemo" },
     ]);
   });
 

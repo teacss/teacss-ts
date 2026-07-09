@@ -1,0 +1,54 @@
+import { describe, expect, it } from "bun:test";
+import { inspectRenderedStory } from "./audit-story-learning.mjs";
+
+const completeHtml = `
+  <section>
+    <header><h2>display</h2><p>Chooses the element layout mode and explains when each TeaCSS class should be used. <a href="https://www.w3.org/TR/css-display-3/#propdef-display">W3C CSS: display</a></p></header>
+    <details data-examples-reference="open"><summary><span>Core examples</span></summary><article><h4>Layout modes</h4><p>Compare block, flex, and grid layout behavior.</p></article></details>
+    <details data-token-reference="collapsed"><summary><span>Token reference</span></summary><fieldset data-family="css-keywords"></fieldset></details>
+  </section>
+`;
+
+describe("inspectRenderedStory", () => {
+  it("accepts a complete standard property learning page", () => {
+    expect(
+      inspectRenderedStory({
+        category: "layouts",
+        property: "display",
+        displayName: "display",
+        html: completeHtml,
+        hasDemo: true,
+        exhaustiveValues: [],
+        colorReference: false,
+      }),
+    ).toEqual([]);
+  });
+
+  it("reports missing teaching structure and exhaustive value coverage", () => {
+    expect(
+      inspectRenderedStory({
+        category: "fonts",
+        property: "font-synthesis",
+        displayName: "font-synthesis",
+        html: "<h2>wrong title</h2>",
+        hasDemo: false,
+        exhaustiveValues: ["font-synthesis:none", "font-synthesis:weight"],
+        colorReference: false,
+      }),
+    ).toEqual(["title does not match the Storybook sidebar name", "description is missing or too short", "W3C property link is missing", "Core examples section is missing", "Token reference section is missing", "authored demo is missing", "complete value comparison is missing"]);
+  });
+
+  it("requires background-color-style groups for palette properties", () => {
+    expect(
+      inspectRenderedStory({
+        category: "typography",
+        property: "text-color",
+        displayName: "text-color",
+        html: completeHtml.replaceAll("display", "text-color"),
+        hasDemo: true,
+        exhaustiveValues: [],
+        colorReference: true,
+      }),
+    ).toEqual(["color Token reference is not grouped like background-color"]);
+  });
+});

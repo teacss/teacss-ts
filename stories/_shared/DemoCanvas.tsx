@@ -6,6 +6,7 @@ import { w3cCssPropertyReferenceForTitle } from "./w3cCss";
 
 const hairline = "color-mix(in oklab, currentColor 10%, transparent)";
 const RuleReferenceContext = createContext<{ content: ReactNode; note?: ReactNode } | null>(null);
+const StoryLearningSupplementContext = createContext<ReactNode>(null);
 const StandardExamplesContext = createContext<{ suppressInlineReferences: boolean } | null>(null);
 
 const canvasClassName = "display:grid gap:5x text-color:$color-foreground font-family:sans font-size:[14px] line-height:[1.5]";
@@ -67,16 +68,22 @@ export function PropertyIntro({ title, intro }: { title: ReactNode; intro?: Reac
 export function DemoCanvas({ title, intro, examplesNote, children }: { title: ReactNode; intro?: ReactNode; examplesNote?: ReactNode; children: ReactNode }) {
   const ruleReference = useContext(RuleReferenceContext);
   const ruleReferenceContent = ruleReference?.content;
+  const learningSupplement = useContext(StoryLearningSupplementContext);
   return (
     <section className={canvasClassName}>
       <style>{sectionsCss}</style>
       <PropertyIntro title={title} intro={intro} />
       <CoreExamplesSection note={examplesNote} suppressInlineReferences={Boolean(ruleReferenceContent)}>
         {children}
+        {learningSupplement}
       </CoreExamplesSection>
       {ruleReferenceContent ? <TokenReferenceSection note={ruleReference.note}>{ruleReferenceContent}</TokenReferenceSection> : null}
     </section>
   );
+}
+
+export function StoryLearningSupplementProvider({ supplement, children }: { supplement?: ReactNode; children: ReactNode }) {
+  return <StoryLearningSupplementContext.Provider value={supplement ?? null}>{children}</StoryLearningSupplementContext.Provider>;
 }
 
 export function RuleReferenceProvider({ reference, referenceNote, children }: { reference: ReactNode; referenceNote?: ReactNode; children: ReactNode }) {
