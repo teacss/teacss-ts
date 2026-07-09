@@ -91,6 +91,7 @@ describe("generated gradient shared components", () => {
   assertUtilities("g-shape:closest-side", ".g-shape\\:closest-side{--T-g-shape:closest-side;}");
   assertUtilities("g-shape:[40px_60%]", ".g-shape\\:\\[40px_60\\%\\]{--T-g-shape:40px 60%;}");
   assertUtilities("g-space:oklab", ".g-space\\:oklab{--T-g-space:in oklab;}");
+  assertUtilities("g-space:display-p3-linear", ".g-space\\:display-p3-linear{--T-g-space:in display-p3-linear;}");
   assertUtilities("g-space:oklch-longer", ".g-space\\:oklch-longer{--T-g-space:in oklch longer hue;}");
   assertUtilities("g-to/border:left", ".g-to\\/border\\:left{--T-g-border-linear:to left;}");
   assertUtilities("g-space/mask-border:hsl-shorter", ".g-space\\/mask-border\\:hsl-shorter{--T-g-mask-border-space:in hsl shorter hue;}");

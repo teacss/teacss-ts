@@ -1,5 +1,6 @@
 import { type CSSObject, type CSSValueInput, LAYER_PRIMITIVES, type Rule, type RuleContext, symbols } from "@teacss/core";
-import { defineProperty, gradientRadialShapeSizes, gradientRadialShapes, h, resolveGradientDirective, resolveStopColor } from "../helpers";
+import { defineProperty, h, hueInterpolationMethods, polarColorSpace, rectangularColorSpace } from "@teacss/rule-helpers";
+import { gradientRadialShapeSizes, resolveGradientDirective, resolveStopColor } from "../helpers";
 import type { Theme } from "../types";
 
 const GRADIENT_TYPES = ["linear", "radial", "conic", "repeating-linear", "repeating-radial", "repeating-conic"] as const;
@@ -12,11 +13,6 @@ type GradientKind = "linear" | "radial" | "conic";
 type GradientSurface = (typeof SURFACES)[number];
 type StopPositionKind = "lp" | "ap";
 
-const TO_VALUES = new Set(["top", "right", "bottom", "left", "top-left", "top-right", "bottom-left", "bottom-right"]);
-const AT_VALUES = new Set(["center", "top", "right", "bottom", "left", "top-left", "top-right", "bottom-left", "bottom-right"]);
-const RECTANGULAR_COLOR_SPACES = new Set(["srgb", "srgb-linear", "display-p3", "display-p3-linear", "a98-rgb", "prophoto-rgb", "rec2020", "lab", "oklab", "xyz", "xyz-d50", "xyz-d65"]);
-const POLAR_COLOR_SPACES = new Set(["hsl", "hwb", "lch", "oklch"]);
-const HUE_METHODS = new Set(["shorter", "longer", "increasing", "decreasing"]);
 const EXPLICIT_ANGLE_RE = /^-?(?:\d+(?:\.\d+)?|\.\d+)(?:deg|grad|rad|turn)$/;
 const PERCENT_RE = /^-?(?:\d+(?:\.\d+)?|\.\d+)%$/;
 const LENGTH_RE = /^-?(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|ch|ex|lh|rlh|vw|vh|vmin|vmax|svw|svh|lvw|lvh|dvw|dvh|cm|mm|in|pt|pc|q)$/;
@@ -115,13 +111,13 @@ function surfaceGradient(surface: GradientSurface, type: GradientType): (CSSValu
 }
 
 function resolveTo(value: string): string | undefined {
-  if (!TO_VALUES.has(value)) return;
+  const placement = h.placement(value);
+  if (placement == null || placement === "center") return;
   return resolveGradientDirective("to", value);
 }
 
 function resolveAt(value: string): string | undefined {
-  if (value[0] === "[" || value[0] === "$") return resolveGradientDirective("at", value);
-  if (!AT_VALUES.has(value)) return;
+  if (h.bracket.cssvar.placement(value) == null) return;
   return resolveGradientDirective("at", value);
 }
 
@@ -133,14 +129,18 @@ function resolveAngle(value: string, prefix = ""): string | undefined {
 function resolveShape(value: string): string | undefined {
   if (value[0] === "[") return h.bracket(value);
   if (value[0] === "$") return h.cssvar(value);
-  if (gradientRadialShapes.has(value) || gradientRadialShapeSizes.has(value)) return value;
+  if (gradientRadialShapeSizes.has(value)) return value;
   if (LENGTH_RE.test(value)) return value;
 }
 
 function resolveSpace(value: string): string | undefined {
-  if (RECTANGULAR_COLOR_SPACES.has(value) || POLAR_COLOR_SPACES.has(value)) return `in ${value}`;
-  const hue = value.match(/^(.+)-(shorter|longer|increasing|decreasing)$/);
-  if (hue && POLAR_COLOR_SPACES.has(hue[1]) && HUE_METHODS.has(hue[2])) return `in ${hue[1]} ${hue[2]} hue`;
+  if (rectangularColorSpace.includes(value) || polarColorSpace.includes(value)) return `in ${value}`;
+
+  const separator = value.lastIndexOf("-");
+  if (separator === -1) return;
+  const space = value.slice(0, separator);
+  const method = value.slice(separator + 1);
+  if (polarColorSpace.includes(space) && hueInterpolationMethods.includes(method)) return `in ${space} ${method} hue`;
 }
 
 function scopedProperty(scope: string | undefined, name: string): string | undefined {

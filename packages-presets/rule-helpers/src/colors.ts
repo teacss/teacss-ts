@@ -11,7 +11,7 @@ export type RGBAColorValue = [number, number, number, number] | [number, number,
 
 export const cssColorFunctions = ["hsl", "hsla", "hwb", "lab", "lch", "oklab", "oklch", "rgb", "rgba"];
 
-export const rectangularColorSpace = ["srgb", "srgb-linear", "display-p3", "a98-rgb", "prophoto-rgb", "rec2020", "lab", "oklab", "xyz", "xyz-d50", "xyz-d65"];
+export const rectangularColorSpace = ["srgb", "srgb-linear", "display-p3", "display-p3-linear", "a98-rgb", "prophoto-rgb", "rec2020", "lab", "oklab", "xyz", "xyz-d50", "xyz-d65"];
 export const polarColorSpace = ["hsl", "hwb", "lch", "oklch"];
 export const hueInterpolationMethods = ["shorter", "longer", "increasing", "decreasing"]; // hue interpolation methods for polar color spaces
 export const alphaPlaceholders = ["%alpha", "<alpha-value>"];
