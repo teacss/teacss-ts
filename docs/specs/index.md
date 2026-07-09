@@ -16,4 +16,6 @@ The current v0 language and status overview lives in [`docs/proposals/v00-teacss
 
 ## Index
 
-No specs are currently listed. This folder is being reorganized; when new spec files are added, update this index in the same change.
+| Spec | Status | Priority | Summary |
+|---|---|---|---|
+| [v00.01-gradient-assembly.md](./v00.01-gradient-assembly.md) | draft | P1 | Shared generated gradient assembly for background, border-image, and mask-border surfaces. |

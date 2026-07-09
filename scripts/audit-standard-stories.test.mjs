@@ -41,13 +41,14 @@ describe("audit-standard-stories", () => {
     expect(stories[3]).toEqual({ category: "spacing", property: "inset", demo: "InsetDemo" });
   });
 
-  it("keeps gradients before backgrounds in vocabulary and Storybook navigation", () => {
+  it("keeps gradients and masking before backgrounds in vocabulary and Storybook navigation", () => {
     const categoriesOrder = Object.keys(categories);
     const stories = parseStandardStories(readFileSync(new URL("../stories/gradients/gradients.stories.tsx", import.meta.url), "utf8"));
 
     expect(categoriesOrder[20]).toEqual("gradients");
-    expect(categoriesOrder[21]).toEqual("backgrounds");
-    expect(categoriesOrder[22]).toEqual("borders");
+    expect(categoriesOrder[21]).toEqual("masking");
+    expect(categoriesOrder[22]).toEqual("backgrounds");
+    expect(categoriesOrder[23]).toEqual("borders");
 
     expect(stories[0]).toEqual({ category: "gradients", property: "bg-linear", demo: "BgLinearDemo" });
     expect(stories[5]).toEqual({ category: "gradients", property: "bg-to", demo: "BgToDemo" });

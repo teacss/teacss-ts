@@ -40485,6 +40485,820 @@
       }
     ]
   },
+  "masking": {
+    "clip-path": [
+      {
+        "class": "clip-path:none",
+        "css": "clip-path:none;"
+      },
+      {
+        "class": "clip-path:[circle(50%)]",
+        "css": "clip-path:circle(50%);"
+      },
+      {
+        "class": "clip-path:[inset(10%)]",
+        "css": "clip-path:inset(10%);"
+      },
+      {
+        "class": "clip-path:[polygon(0_0,100%_0,50%_100%)]",
+        "css": "clip-path:polygon(0 0,100% 0,50% 100%);"
+      },
+      {
+        "class": "clip-path:inherit",
+        "css": "clip-path:inherit;"
+      }
+    ],
+    "mask-image": [
+      {
+        "class": "mask-image:none",
+        "css": "mask-image:none;"
+      }
+    ],
+    "mask-position": [
+      {
+        "class": "mask-position:top",
+        "css": "mask-position:top;"
+      },
+      {
+        "class": "mask-position:bottom",
+        "css": "mask-position:bottom;"
+      },
+      {
+        "class": "mask-position:left",
+        "css": "mask-position:left;"
+      },
+      {
+        "class": "mask-position:right",
+        "css": "mask-position:right;"
+      },
+      {
+        "class": "mask-position:center",
+        "css": "mask-position:center;"
+      },
+      {
+        "class": "mask-position:top-left",
+        "css": "mask-position:top left;"
+      },
+      {
+        "class": "mask-position:top-right",
+        "css": "mask-position:top right;"
+      },
+      {
+        "class": "mask-position:bottom-left",
+        "css": "mask-position:bottom left;"
+      },
+      {
+        "class": "mask-position:bottom-right",
+        "css": "mask-position:bottom right;"
+      },
+      {
+        "class": "mask-position:inherit",
+        "css": "mask-position:inherit;"
+      },
+      {
+        "class": "mask-position:initial",
+        "css": "mask-position:initial;"
+      },
+      {
+        "class": "mask-position:revert",
+        "css": "mask-position:revert;"
+      },
+      {
+        "class": "mask-position:revert-layer",
+        "css": "mask-position:revert-layer;"
+      },
+      {
+        "class": "mask-position:unset",
+        "css": "mask-position:unset;"
+      }
+    ],
+    "mask-size": [
+      {
+        "class": "mask-size:auto",
+        "css": "mask-size:auto;"
+      },
+      {
+        "class": "mask-size:cover",
+        "css": "mask-size:cover;"
+      },
+      {
+        "class": "mask-size:contain",
+        "css": "mask-size:contain;"
+      },
+      {
+        "class": "mask-size:full",
+        "css": "mask-size:100%;"
+      }
+    ],
+    "mask-repeat": [
+      {
+        "class": "mask-repeat:repeat",
+        "css": "mask-repeat:repeat;"
+      },
+      {
+        "class": "mask-repeat:repeat-x",
+        "css": "mask-repeat:repeat-x;"
+      },
+      {
+        "class": "mask-repeat:repeat-y",
+        "css": "mask-repeat:repeat-y;"
+      },
+      {
+        "class": "mask-repeat:no-repeat",
+        "css": "mask-repeat:no-repeat;"
+      },
+      {
+        "class": "mask-repeat:space",
+        "css": "mask-repeat:space;"
+      },
+      {
+        "class": "mask-repeat:round",
+        "css": "mask-repeat:round;"
+      },
+      {
+        "class": "mask-repeat:both",
+        "css": "mask-repeat:repeat;"
+      },
+      {
+        "class": "mask-repeat:x",
+        "css": "mask-repeat:repeat-x;"
+      },
+      {
+        "class": "mask-repeat:y",
+        "css": "mask-repeat:repeat-y;"
+      },
+      {
+        "class": "mask-repeat:none",
+        "css": "mask-repeat:no-repeat;"
+      }
+    ],
+    "mask-origin": [
+      {
+        "class": "mask-origin:border-box",
+        "css": "mask-origin:border-box;"
+      },
+      {
+        "class": "mask-origin:padding-box",
+        "css": "mask-origin:padding-box;"
+      },
+      {
+        "class": "mask-origin:content-box",
+        "css": "mask-origin:content-box;"
+      },
+      {
+        "class": "mask-origin:fill-box",
+        "css": "mask-origin:fill-box;"
+      },
+      {
+        "class": "mask-origin:stroke-box",
+        "css": "mask-origin:stroke-box;"
+      },
+      {
+        "class": "mask-origin:view-box",
+        "css": "mask-origin:view-box;"
+      },
+      {
+        "class": "mask-origin:border",
+        "css": "mask-origin:border-box;"
+      },
+      {
+        "class": "mask-origin:padding",
+        "css": "mask-origin:padding-box;"
+      },
+      {
+        "class": "mask-origin:content",
+        "css": "mask-origin:content-box;"
+      },
+      {
+        "class": "mask-origin:fill",
+        "css": "mask-origin:fill-box;"
+      },
+      {
+        "class": "mask-origin:stroke",
+        "css": "mask-origin:stroke-box;"
+      },
+      {
+        "class": "mask-origin:view",
+        "css": "mask-origin:view-box;"
+      }
+    ],
+    "mask-clip": [
+      {
+        "class": "mask-clip:border-box",
+        "css": "mask-clip:border-box;"
+      },
+      {
+        "class": "mask-clip:padding-box",
+        "css": "mask-clip:padding-box;"
+      },
+      {
+        "class": "mask-clip:content-box",
+        "css": "mask-clip:content-box;"
+      },
+      {
+        "class": "mask-clip:fill-box",
+        "css": "mask-clip:fill-box;"
+      },
+      {
+        "class": "mask-clip:stroke-box",
+        "css": "mask-clip:stroke-box;"
+      },
+      {
+        "class": "mask-clip:view-box",
+        "css": "mask-clip:view-box;"
+      },
+      {
+        "class": "mask-clip:no-clip",
+        "css": "mask-clip:no-clip;"
+      },
+      {
+        "class": "mask-clip:border",
+        "css": "mask-clip:border-box;"
+      },
+      {
+        "class": "mask-clip:padding",
+        "css": "mask-clip:padding-box;"
+      },
+      {
+        "class": "mask-clip:content",
+        "css": "mask-clip:content-box;"
+      },
+      {
+        "class": "mask-clip:fill",
+        "css": "mask-clip:fill-box;"
+      },
+      {
+        "class": "mask-clip:stroke",
+        "css": "mask-clip:stroke-box;"
+      },
+      {
+        "class": "mask-clip:view",
+        "css": "mask-clip:view-box;"
+      },
+      {
+        "class": "mask-clip:none",
+        "css": "mask-clip:no-clip;"
+      }
+    ],
+    "mask-mode": [
+      {
+        "class": "mask-mode:alpha",
+        "css": "mask-mode:alpha;"
+      },
+      {
+        "class": "mask-mode:luminance",
+        "css": "mask-mode:luminance;"
+      },
+      {
+        "class": "mask-mode:match-source",
+        "css": "mask-mode:match-source;"
+      },
+      {
+        "class": "mask-mode:match",
+        "css": "mask-mode:match-source;"
+      }
+    ],
+    "mask-composite": [
+      {
+        "class": "mask-composite:add",
+        "css": "mask-composite:add;"
+      },
+      {
+        "class": "mask-composite:subtract",
+        "css": "mask-composite:subtract;"
+      },
+      {
+        "class": "mask-composite:intersect",
+        "css": "mask-composite:intersect;"
+      },
+      {
+        "class": "mask-composite:exclude",
+        "css": "mask-composite:exclude;"
+      }
+    ],
+    "mask-type": [
+      {
+        "class": "mask-type:luminance",
+        "css": "mask-type:luminance;"
+      },
+      {
+        "class": "mask-type:alpha",
+        "css": "mask-type:alpha;"
+      }
+    ],
+    "mask-border-source": [
+      {
+        "class": "mask-border-source:none",
+        "css": "mask-border-source:none;"
+      },
+      {
+        "class": "mask-border-source:[url(m.png)]",
+        "css": "mask-border-source:url(m.png);"
+      },
+      {
+        "class": "mask-border-source:[linear-gradient(black,transparent)]",
+        "css": "mask-border-source:linear-gradient(black,transparent);"
+      }
+    ],
+    "mask-border-slice": [
+      {
+        "class": "mask-border-slice:30",
+        "css": "mask-border-slice:30;"
+      },
+      {
+        "class": "mask-border-slice:30%",
+        "css": "mask-border-slice:30%;"
+      },
+      {
+        "class": "mask-border-slice:[30_fill]",
+        "css": "mask-border-slice:30 fill;"
+      }
+    ],
+    "mask-border-width": [
+      {
+        "class": "mask-border-width:auto",
+        "css": "mask-border-width:auto;"
+      },
+      {
+        "class": "mask-border-width:10",
+        "css": "mask-border-width:10;"
+      },
+      {
+        "class": "mask-border-width:10px",
+        "css": "mask-border-width:10px;"
+      },
+      {
+        "class": "mask-border-width:[10px_20px]",
+        "css": "mask-border-width:10px 20px;"
+      }
+    ],
+    "mask-border-outset": [
+      {
+        "class": "mask-border-outset:0",
+        "css": "mask-border-outset:0;"
+      },
+      {
+        "class": "mask-border-outset:2",
+        "css": "mask-border-outset:2;"
+      },
+      {
+        "class": "mask-border-outset:[2_4]",
+        "css": "mask-border-outset:2 4;"
+      }
+    ],
+    "mask-border-repeat": [
+      {
+        "class": "mask-border-repeat:stretch",
+        "css": "mask-border-repeat:stretch;"
+      },
+      {
+        "class": "mask-border-repeat:repeat",
+        "css": "mask-border-repeat:repeat;"
+      },
+      {
+        "class": "mask-border-repeat:round",
+        "css": "mask-border-repeat:round;"
+      },
+      {
+        "class": "mask-border-repeat:space",
+        "css": "mask-border-repeat:space;"
+      },
+      {
+        "class": "mask-border-repeat:inherit",
+        "css": "mask-border-repeat:inherit;"
+      },
+      {
+        "class": "mask-border-repeat:initial",
+        "css": "mask-border-repeat:initial;"
+      },
+      {
+        "class": "mask-border-repeat:revert",
+        "css": "mask-border-repeat:revert;"
+      },
+      {
+        "class": "mask-border-repeat:revert-layer",
+        "css": "mask-border-repeat:revert-layer;"
+      },
+      {
+        "class": "mask-border-repeat:unset",
+        "css": "mask-border-repeat:unset;"
+      }
+    ],
+    "mask-border-mode": [
+      {
+        "class": "mask-border-mode:luminance",
+        "css": "mask-border-mode:luminance;"
+      },
+      {
+        "class": "mask-border-mode:alpha",
+        "css": "mask-border-mode:alpha;"
+      },
+      {
+        "class": "mask-border-mode:inherit",
+        "css": "mask-border-mode:inherit;"
+      },
+      {
+        "class": "mask-border-mode:initial",
+        "css": "mask-border-mode:initial;"
+      },
+      {
+        "class": "mask-border-mode:revert",
+        "css": "mask-border-mode:revert;"
+      },
+      {
+        "class": "mask-border-mode:revert-layer",
+        "css": "mask-border-mode:revert-layer;"
+      },
+      {
+        "class": "mask-border-mode:unset",
+        "css": "mask-border-mode:unset;"
+      }
+    ],
+    "mask-linear": [
+      {
+        "class": "mask-linear",
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:linear-gradient(var(--T-mask-linear-stops, var(--T-mask-linear-position)));--T-mask-linear-position:;"
+      },
+      {
+        "class": "mask-linear:0",
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:linear-gradient(var(--T-mask-linear-stops, var(--T-mask-linear-position)));--T-mask-linear-position:calc(1deg * 0);"
+      },
+      {
+        "class": "mask-linear:45",
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:linear-gradient(var(--T-mask-linear-stops, var(--T-mask-linear-position)));--T-mask-linear-position:calc(1deg * 45);"
+      },
+      {
+        "class": "mask-linear:90",
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:linear-gradient(var(--T-mask-linear-stops, var(--T-mask-linear-position)));--T-mask-linear-position:calc(1deg * 90);"
+      },
+      {
+        "class": "mask-linear:180",
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:linear-gradient(var(--T-mask-linear-stops, var(--T-mask-linear-position)));--T-mask-linear-position:calc(1deg * 180);"
+      },
+      {
+        "class": "mask-linear:[0.5turn]",
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:linear-gradient(var(--T-mask-linear-stops, var(--T-mask-linear-position)));--T-mask-linear-position:0.5turn;"
+      },
+      {
+        "class": "mask-linear-from:black",
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear-stops:var(--T-mask-linear-via-stops, var(--T-mask-linear-position), var(--T-mask-linear-from-color) var(--T-mask-linear-from-position), var(--T-mask-linear-to-color) var(--T-mask-linear-to-position));--T-mask-linear:linear-gradient(var(--T-mask-linear-stops));--T-mask-linear-from-color:black;"
+      },
+      {
+        "class": "mask-linear-from:transparent",
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear-stops:var(--T-mask-linear-via-stops, var(--T-mask-linear-position), var(--T-mask-linear-from-color) var(--T-mask-linear-from-position), var(--T-mask-linear-to-color) var(--T-mask-linear-to-position));--T-mask-linear:linear-gradient(var(--T-mask-linear-stops));--T-mask-linear-from-color:transparent;"
+      },
+      {
+        "class": "mask-linear-from:white",
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear-stops:var(--T-mask-linear-via-stops, var(--T-mask-linear-position), var(--T-mask-linear-from-color) var(--T-mask-linear-from-position), var(--T-mask-linear-to-color) var(--T-mask-linear-to-position));--T-mask-linear:linear-gradient(var(--T-mask-linear-stops));--T-mask-linear-from-color:white;"
+      },
+      {
+        "class": "mask-linear-from:current",
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear-stops:var(--T-mask-linear-via-stops, var(--T-mask-linear-position), var(--T-mask-linear-from-color) var(--T-mask-linear-from-position), var(--T-mask-linear-to-color) var(--T-mask-linear-to-position));--T-mask-linear:linear-gradient(var(--T-mask-linear-stops));--T-mask-linear-from-color:currentColor;"
+      },
+      {
+        "class": "mask-linear-via:black",
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear-via-stops:var(--T-mask-linear-position), var(--T-mask-linear-from-color) var(--T-mask-linear-from-position), var(--T-mask-linear-via-color) var(--T-mask-linear-via-position), var(--T-mask-linear-to-color) var(--T-mask-linear-to-position);--T-mask-linear-stops:var(--T-mask-linear-via-stops);--T-mask-linear:linear-gradient(var(--T-mask-linear-stops));--T-mask-linear-via-color:black;"
+      },
+      {
+        "class": "mask-linear-via:transparent",
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear-via-stops:var(--T-mask-linear-position), var(--T-mask-linear-from-color) var(--T-mask-linear-from-position), var(--T-mask-linear-via-color) var(--T-mask-linear-via-position), var(--T-mask-linear-to-color) var(--T-mask-linear-to-position);--T-mask-linear-stops:var(--T-mask-linear-via-stops);--T-mask-linear:linear-gradient(var(--T-mask-linear-stops));--T-mask-linear-via-color:transparent;"
+      },
+      {
+        "class": "mask-linear-via:white",
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear-via-stops:var(--T-mask-linear-position), var(--T-mask-linear-from-color) var(--T-mask-linear-from-position), var(--T-mask-linear-via-color) var(--T-mask-linear-via-position), var(--T-mask-linear-to-color) var(--T-mask-linear-to-position);--T-mask-linear-stops:var(--T-mask-linear-via-stops);--T-mask-linear:linear-gradient(var(--T-mask-linear-stops));--T-mask-linear-via-color:white;"
+      },
+      {
+        "class": "mask-linear-via:current",
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear-via-stops:var(--T-mask-linear-position), var(--T-mask-linear-from-color) var(--T-mask-linear-from-position), var(--T-mask-linear-via-color) var(--T-mask-linear-via-position), var(--T-mask-linear-to-color) var(--T-mask-linear-to-position);--T-mask-linear-stops:var(--T-mask-linear-via-stops);--T-mask-linear:linear-gradient(var(--T-mask-linear-stops));--T-mask-linear-via-color:currentColor;"
+      },
+      {
+        "class": "mask-linear-to:black",
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear-stops:var(--T-mask-linear-via-stops, var(--T-mask-linear-position), var(--T-mask-linear-from-color) var(--T-mask-linear-from-position), var(--T-mask-linear-to-color) var(--T-mask-linear-to-position));--T-mask-linear:linear-gradient(var(--T-mask-linear-stops));--T-mask-linear-to-color:black;"
+      },
+      {
+        "class": "mask-linear-to:transparent",
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear-stops:var(--T-mask-linear-via-stops, var(--T-mask-linear-position), var(--T-mask-linear-from-color) var(--T-mask-linear-from-position), var(--T-mask-linear-to-color) var(--T-mask-linear-to-position));--T-mask-linear:linear-gradient(var(--T-mask-linear-stops));--T-mask-linear-to-color:transparent;"
+      },
+      {
+        "class": "mask-linear-to:white",
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear-stops:var(--T-mask-linear-via-stops, var(--T-mask-linear-position), var(--T-mask-linear-from-color) var(--T-mask-linear-from-position), var(--T-mask-linear-to-color) var(--T-mask-linear-to-position));--T-mask-linear:linear-gradient(var(--T-mask-linear-stops));--T-mask-linear-to-color:white;"
+      },
+      {
+        "class": "mask-linear-to:current",
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear-stops:var(--T-mask-linear-via-stops, var(--T-mask-linear-position), var(--T-mask-linear-from-color) var(--T-mask-linear-from-position), var(--T-mask-linear-to-color) var(--T-mask-linear-to-position));--T-mask-linear:linear-gradient(var(--T-mask-linear-stops));--T-mask-linear-to-color:currentColor;"
+      }
+    ],
+    "mask-radial": [
+      {
+        "class": "mask-radial",
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-radial:radial-gradient(var(--T-mask-radial-stops, var(--T-mask-radial-size)));--T-mask-radial-size:;"
+      },
+      {
+        "class": "mask-radial:circle",
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-radial:radial-gradient(var(--T-mask-radial-stops, var(--T-mask-radial-size)));--T-mask-radial-shape:circle;"
+      },
+      {
+        "class": "mask-radial:ellipse",
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-radial:radial-gradient(var(--T-mask-radial-stops, var(--T-mask-radial-size)));--T-mask-radial-shape:ellipse;"
+      },
+      {
+        "class": "mask-radial:closest-side",
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-radial:radial-gradient(var(--T-mask-radial-stops, var(--T-mask-radial-size)));--T-mask-radial-size:closest-side;"
+      },
+      {
+        "class": "mask-radial:farthest-corner",
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-radial:radial-gradient(var(--T-mask-radial-stops, var(--T-mask-radial-size)));--T-mask-radial-size:farthest-corner;"
+      },
+      {
+        "class": "mask-radial-at:top",
+        "css": "--T-mask-radial-position:top;"
+      },
+      {
+        "class": "mask-radial-at:bottom",
+        "css": "--T-mask-radial-position:bottom;"
+      },
+      {
+        "class": "mask-radial-at:left",
+        "css": "--T-mask-radial-position:left;"
+      },
+      {
+        "class": "mask-radial-at:right",
+        "css": "--T-mask-radial-position:right;"
+      },
+      {
+        "class": "mask-radial-at:center",
+        "css": "--T-mask-radial-position:center;"
+      },
+      {
+        "class": "mask-radial-at:top-left",
+        "css": "--T-mask-radial-position:top left;"
+      },
+      {
+        "class": "mask-radial-at:top-right",
+        "css": "--T-mask-radial-position:top right;"
+      },
+      {
+        "class": "mask-radial-at:bottom-left",
+        "css": "--T-mask-radial-position:bottom left;"
+      },
+      {
+        "class": "mask-radial-at:bottom-right",
+        "css": "--T-mask-radial-position:bottom right;"
+      },
+      {
+        "class": "mask-radial-from:black",
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-radial-stops:var(--T-mask-radial-via-stops, var(--T-mask-radial-shape) var(--T-mask-radial-size) at var(--T-mask-radial-position), var(--T-mask-radial-from-color) var(--T-mask-radial-from-position), var(--T-mask-radial-to-color) var(--T-mask-radial-to-position));--T-mask-radial:radial-gradient(var(--T-mask-radial-stops));--T-mask-radial-from-color:black;"
+      },
+      {
+        "class": "mask-radial-from:transparent",
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-radial-stops:var(--T-mask-radial-via-stops, var(--T-mask-radial-shape) var(--T-mask-radial-size) at var(--T-mask-radial-position), var(--T-mask-radial-from-color) var(--T-mask-radial-from-position), var(--T-mask-radial-to-color) var(--T-mask-radial-to-position));--T-mask-radial:radial-gradient(var(--T-mask-radial-stops));--T-mask-radial-from-color:transparent;"
+      },
+      {
+        "class": "mask-radial-from:white",
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-radial-stops:var(--T-mask-radial-via-stops, var(--T-mask-radial-shape) var(--T-mask-radial-size) at var(--T-mask-radial-position), var(--T-mask-radial-from-color) var(--T-mask-radial-from-position), var(--T-mask-radial-to-color) var(--T-mask-radial-to-position));--T-mask-radial:radial-gradient(var(--T-mask-radial-stops));--T-mask-radial-from-color:white;"
+      },
+      {
+        "class": "mask-radial-from:current",
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-radial-stops:var(--T-mask-radial-via-stops, var(--T-mask-radial-shape) var(--T-mask-radial-size) at var(--T-mask-radial-position), var(--T-mask-radial-from-color) var(--T-mask-radial-from-position), var(--T-mask-radial-to-color) var(--T-mask-radial-to-position));--T-mask-radial:radial-gradient(var(--T-mask-radial-stops));--T-mask-radial-from-color:currentColor;"
+      },
+      {
+        "class": "mask-radial-via:black",
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-radial-via-stops:var(--T-mask-radial-shape) var(--T-mask-radial-size) at var(--T-mask-radial-position), var(--T-mask-radial-from-color) var(--T-mask-radial-from-position), var(--T-mask-radial-via-color) var(--T-mask-radial-via-position), var(--T-mask-radial-to-color) var(--T-mask-radial-to-position);--T-mask-radial-stops:var(--T-mask-radial-via-stops);--T-mask-radial:radial-gradient(var(--T-mask-radial-stops));--T-mask-radial-via-color:black;"
+      },
+      {
+        "class": "mask-radial-via:transparent",
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-radial-via-stops:var(--T-mask-radial-shape) var(--T-mask-radial-size) at var(--T-mask-radial-position), var(--T-mask-radial-from-color) var(--T-mask-radial-from-position), var(--T-mask-radial-via-color) var(--T-mask-radial-via-position), var(--T-mask-radial-to-color) var(--T-mask-radial-to-position);--T-mask-radial-stops:var(--T-mask-radial-via-stops);--T-mask-radial:radial-gradient(var(--T-mask-radial-stops));--T-mask-radial-via-color:transparent;"
+      },
+      {
+        "class": "mask-radial-via:white",
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-radial-via-stops:var(--T-mask-radial-shape) var(--T-mask-radial-size) at var(--T-mask-radial-position), var(--T-mask-radial-from-color) var(--T-mask-radial-from-position), var(--T-mask-radial-via-color) var(--T-mask-radial-via-position), var(--T-mask-radial-to-color) var(--T-mask-radial-to-position);--T-mask-radial-stops:var(--T-mask-radial-via-stops);--T-mask-radial:radial-gradient(var(--T-mask-radial-stops));--T-mask-radial-via-color:white;"
+      },
+      {
+        "class": "mask-radial-via:current",
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-radial-via-stops:var(--T-mask-radial-shape) var(--T-mask-radial-size) at var(--T-mask-radial-position), var(--T-mask-radial-from-color) var(--T-mask-radial-from-position), var(--T-mask-radial-via-color) var(--T-mask-radial-via-position), var(--T-mask-radial-to-color) var(--T-mask-radial-to-position);--T-mask-radial-stops:var(--T-mask-radial-via-stops);--T-mask-radial:radial-gradient(var(--T-mask-radial-stops));--T-mask-radial-via-color:currentColor;"
+      },
+      {
+        "class": "mask-radial-to:black",
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-radial-stops:var(--T-mask-radial-via-stops, var(--T-mask-radial-shape) var(--T-mask-radial-size) at var(--T-mask-radial-position), var(--T-mask-radial-from-color) var(--T-mask-radial-from-position), var(--T-mask-radial-to-color) var(--T-mask-radial-to-position));--T-mask-radial:radial-gradient(var(--T-mask-radial-stops));--T-mask-radial-to-color:black;"
+      },
+      {
+        "class": "mask-radial-to:transparent",
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-radial-stops:var(--T-mask-radial-via-stops, var(--T-mask-radial-shape) var(--T-mask-radial-size) at var(--T-mask-radial-position), var(--T-mask-radial-from-color) var(--T-mask-radial-from-position), var(--T-mask-radial-to-color) var(--T-mask-radial-to-position));--T-mask-radial:radial-gradient(var(--T-mask-radial-stops));--T-mask-radial-to-color:transparent;"
+      },
+      {
+        "class": "mask-radial-to:white",
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-radial-stops:var(--T-mask-radial-via-stops, var(--T-mask-radial-shape) var(--T-mask-radial-size) at var(--T-mask-radial-position), var(--T-mask-radial-from-color) var(--T-mask-radial-from-position), var(--T-mask-radial-to-color) var(--T-mask-radial-to-position));--T-mask-radial:radial-gradient(var(--T-mask-radial-stops));--T-mask-radial-to-color:white;"
+      },
+      {
+        "class": "mask-radial-to:current",
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-radial-stops:var(--T-mask-radial-via-stops, var(--T-mask-radial-shape) var(--T-mask-radial-size) at var(--T-mask-radial-position), var(--T-mask-radial-from-color) var(--T-mask-radial-from-position), var(--T-mask-radial-to-color) var(--T-mask-radial-to-position));--T-mask-radial:radial-gradient(var(--T-mask-radial-stops));--T-mask-radial-to-color:currentColor;"
+      }
+    ],
+    "mask-conic": [
+      {
+        "class": "mask-conic",
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic:conic-gradient(var(--T-mask-conic-stops, var(--T-mask-conic-position)));--T-mask-conic-position:;"
+      },
+      {
+        "class": "mask-conic:0",
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic:conic-gradient(var(--T-mask-conic-stops, var(--T-mask-conic-position)));--T-mask-conic-position:calc(1deg * 0);"
+      },
+      {
+        "class": "mask-conic:45",
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic:conic-gradient(var(--T-mask-conic-stops, var(--T-mask-conic-position)));--T-mask-conic-position:calc(1deg * 45);"
+      },
+      {
+        "class": "mask-conic:90",
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic:conic-gradient(var(--T-mask-conic-stops, var(--T-mask-conic-position)));--T-mask-conic-position:calc(1deg * 90);"
+      },
+      {
+        "class": "mask-conic:180",
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic:conic-gradient(var(--T-mask-conic-stops, var(--T-mask-conic-position)));--T-mask-conic-position:calc(1deg * 180);"
+      },
+      {
+        "class": "mask-conic-at:top",
+        "css": "--T-mask-conic-at:top;"
+      },
+      {
+        "class": "mask-conic-at:bottom",
+        "css": "--T-mask-conic-at:bottom;"
+      },
+      {
+        "class": "mask-conic-at:left",
+        "css": "--T-mask-conic-at:left;"
+      },
+      {
+        "class": "mask-conic-at:right",
+        "css": "--T-mask-conic-at:right;"
+      },
+      {
+        "class": "mask-conic-at:center",
+        "css": "--T-mask-conic-at:center;"
+      },
+      {
+        "class": "mask-conic-at:top-left",
+        "css": "--T-mask-conic-at:top left;"
+      },
+      {
+        "class": "mask-conic-at:top-right",
+        "css": "--T-mask-conic-at:top right;"
+      },
+      {
+        "class": "mask-conic-at:bottom-left",
+        "css": "--T-mask-conic-at:bottom left;"
+      },
+      {
+        "class": "mask-conic-at:bottom-right",
+        "css": "--T-mask-conic-at:bottom right;"
+      },
+      {
+        "class": "mask-conic-from:black",
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic-stops:var(--T-mask-conic-via-stops, from var(--T-mask-conic-position) at var(--T-mask-conic-at), var(--T-mask-conic-from-color) var(--T-mask-conic-from-position), var(--T-mask-conic-to-color) var(--T-mask-conic-to-position));--T-mask-conic:conic-gradient(var(--T-mask-conic-stops));--T-mask-conic-from-color:black;"
+      },
+      {
+        "class": "mask-conic-from:transparent",
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic-stops:var(--T-mask-conic-via-stops, from var(--T-mask-conic-position) at var(--T-mask-conic-at), var(--T-mask-conic-from-color) var(--T-mask-conic-from-position), var(--T-mask-conic-to-color) var(--T-mask-conic-to-position));--T-mask-conic:conic-gradient(var(--T-mask-conic-stops));--T-mask-conic-from-color:transparent;"
+      },
+      {
+        "class": "mask-conic-from:white",
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic-stops:var(--T-mask-conic-via-stops, from var(--T-mask-conic-position) at var(--T-mask-conic-at), var(--T-mask-conic-from-color) var(--T-mask-conic-from-position), var(--T-mask-conic-to-color) var(--T-mask-conic-to-position));--T-mask-conic:conic-gradient(var(--T-mask-conic-stops));--T-mask-conic-from-color:white;"
+      },
+      {
+        "class": "mask-conic-from:current",
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic-stops:var(--T-mask-conic-via-stops, from var(--T-mask-conic-position) at var(--T-mask-conic-at), var(--T-mask-conic-from-color) var(--T-mask-conic-from-position), var(--T-mask-conic-to-color) var(--T-mask-conic-to-position));--T-mask-conic:conic-gradient(var(--T-mask-conic-stops));--T-mask-conic-from-color:currentColor;"
+      },
+      {
+        "class": "mask-conic-via:black",
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic-via-stops:from var(--T-mask-conic-position) at var(--T-mask-conic-at), var(--T-mask-conic-from-color) var(--T-mask-conic-from-position), var(--T-mask-conic-via-color) var(--T-mask-conic-via-position), var(--T-mask-conic-to-color) var(--T-mask-conic-to-position);--T-mask-conic-stops:var(--T-mask-conic-via-stops);--T-mask-conic:conic-gradient(var(--T-mask-conic-stops));--T-mask-conic-via-color:black;"
+      },
+      {
+        "class": "mask-conic-via:transparent",
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic-via-stops:from var(--T-mask-conic-position) at var(--T-mask-conic-at), var(--T-mask-conic-from-color) var(--T-mask-conic-from-position), var(--T-mask-conic-via-color) var(--T-mask-conic-via-position), var(--T-mask-conic-to-color) var(--T-mask-conic-to-position);--T-mask-conic-stops:var(--T-mask-conic-via-stops);--T-mask-conic:conic-gradient(var(--T-mask-conic-stops));--T-mask-conic-via-color:transparent;"
+      },
+      {
+        "class": "mask-conic-via:white",
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic-via-stops:from var(--T-mask-conic-position) at var(--T-mask-conic-at), var(--T-mask-conic-from-color) var(--T-mask-conic-from-position), var(--T-mask-conic-via-color) var(--T-mask-conic-via-position), var(--T-mask-conic-to-color) var(--T-mask-conic-to-position);--T-mask-conic-stops:var(--T-mask-conic-via-stops);--T-mask-conic:conic-gradient(var(--T-mask-conic-stops));--T-mask-conic-via-color:white;"
+      },
+      {
+        "class": "mask-conic-via:current",
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic-via-stops:from var(--T-mask-conic-position) at var(--T-mask-conic-at), var(--T-mask-conic-from-color) var(--T-mask-conic-from-position), var(--T-mask-conic-via-color) var(--T-mask-conic-via-position), var(--T-mask-conic-to-color) var(--T-mask-conic-to-position);--T-mask-conic-stops:var(--T-mask-conic-via-stops);--T-mask-conic:conic-gradient(var(--T-mask-conic-stops));--T-mask-conic-via-color:currentColor;"
+      },
+      {
+        "class": "mask-conic-to:black",
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic-stops:var(--T-mask-conic-via-stops, from var(--T-mask-conic-position) at var(--T-mask-conic-at), var(--T-mask-conic-from-color) var(--T-mask-conic-from-position), var(--T-mask-conic-to-color) var(--T-mask-conic-to-position));--T-mask-conic:conic-gradient(var(--T-mask-conic-stops));--T-mask-conic-to-color:black;"
+      },
+      {
+        "class": "mask-conic-to:transparent",
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic-stops:var(--T-mask-conic-via-stops, from var(--T-mask-conic-position) at var(--T-mask-conic-at), var(--T-mask-conic-from-color) var(--T-mask-conic-from-position), var(--T-mask-conic-to-color) var(--T-mask-conic-to-position));--T-mask-conic:conic-gradient(var(--T-mask-conic-stops));--T-mask-conic-to-color:transparent;"
+      },
+      {
+        "class": "mask-conic-to:white",
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic-stops:var(--T-mask-conic-via-stops, from var(--T-mask-conic-position) at var(--T-mask-conic-at), var(--T-mask-conic-from-color) var(--T-mask-conic-from-position), var(--T-mask-conic-to-color) var(--T-mask-conic-to-position));--T-mask-conic:conic-gradient(var(--T-mask-conic-stops));--T-mask-conic-to-color:white;"
+      },
+      {
+        "class": "mask-conic-to:current",
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic-stops:var(--T-mask-conic-via-stops, from var(--T-mask-conic-position) at var(--T-mask-conic-at), var(--T-mask-conic-from-color) var(--T-mask-conic-from-position), var(--T-mask-conic-to-color) var(--T-mask-conic-to-position));--T-mask-conic:conic-gradient(var(--T-mask-conic-stops));--T-mask-conic-to-color:currentColor;"
+      }
+    ],
+    "mask-edges": [
+      {
+        "class": "mask-t-from:black",
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-top:linear-gradient(to top, var(--T-mask-top-from-color) var(--T-mask-top-from-position), var(--T-mask-top-to-color) var(--T-mask-top-to-position));--T-mask-top-from-color:black;"
+      },
+      {
+        "class": "mask-t-from:transparent",
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-top:linear-gradient(to top, var(--T-mask-top-from-color) var(--T-mask-top-from-position), var(--T-mask-top-to-color) var(--T-mask-top-to-position));--T-mask-top-from-color:transparent;"
+      },
+      {
+        "class": "mask-t-to:black",
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-top:linear-gradient(to top, var(--T-mask-top-from-color) var(--T-mask-top-from-position), var(--T-mask-top-to-color) var(--T-mask-top-to-position));--T-mask-top-to-color:black;"
+      },
+      {
+        "class": "mask-t-to:transparent",
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-top:linear-gradient(to top, var(--T-mask-top-from-color) var(--T-mask-top-from-position), var(--T-mask-top-to-color) var(--T-mask-top-to-position));--T-mask-top-to-color:transparent;"
+      },
+      {
+        "class": "mask-b-from:black",
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-bottom:linear-gradient(to bottom, var(--T-mask-bottom-from-color) var(--T-mask-bottom-from-position), var(--T-mask-bottom-to-color) var(--T-mask-bottom-to-position));--T-mask-bottom-from-color:black;"
+      },
+      {
+        "class": "mask-b-from:transparent",
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-bottom:linear-gradient(to bottom, var(--T-mask-bottom-from-color) var(--T-mask-bottom-from-position), var(--T-mask-bottom-to-color) var(--T-mask-bottom-to-position));--T-mask-bottom-from-color:transparent;"
+      },
+      {
+        "class": "mask-b-to:black",
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-bottom:linear-gradient(to bottom, var(--T-mask-bottom-from-color) var(--T-mask-bottom-from-position), var(--T-mask-bottom-to-color) var(--T-mask-bottom-to-position));--T-mask-bottom-to-color:black;"
+      },
+      {
+        "class": "mask-b-to:transparent",
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-bottom:linear-gradient(to bottom, var(--T-mask-bottom-from-color) var(--T-mask-bottom-from-position), var(--T-mask-bottom-to-color) var(--T-mask-bottom-to-position));--T-mask-bottom-to-color:transparent;"
+      },
+      {
+        "class": "mask-l-from:black",
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-left:linear-gradient(to left, var(--T-mask-left-from-color) var(--T-mask-left-from-position), var(--T-mask-left-to-color) var(--T-mask-left-to-position));--T-mask-left-from-color:black;"
+      },
+      {
+        "class": "mask-l-from:transparent",
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-left:linear-gradient(to left, var(--T-mask-left-from-color) var(--T-mask-left-from-position), var(--T-mask-left-to-color) var(--T-mask-left-to-position));--T-mask-left-from-color:transparent;"
+      },
+      {
+        "class": "mask-l-to:black",
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-left:linear-gradient(to left, var(--T-mask-left-from-color) var(--T-mask-left-from-position), var(--T-mask-left-to-color) var(--T-mask-left-to-position));--T-mask-left-to-color:black;"
+      },
+      {
+        "class": "mask-l-to:transparent",
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-left:linear-gradient(to left, var(--T-mask-left-from-color) var(--T-mask-left-from-position), var(--T-mask-left-to-color) var(--T-mask-left-to-position));--T-mask-left-to-color:transparent;"
+      },
+      {
+        "class": "mask-r-from:black",
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-right:linear-gradient(to right, var(--T-mask-right-from-color) var(--T-mask-right-from-position), var(--T-mask-right-to-color) var(--T-mask-right-to-position));--T-mask-right-from-color:black;"
+      },
+      {
+        "class": "mask-r-from:transparent",
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-right:linear-gradient(to right, var(--T-mask-right-from-color) var(--T-mask-right-from-position), var(--T-mask-right-to-color) var(--T-mask-right-to-position));--T-mask-right-from-color:transparent;"
+      },
+      {
+        "class": "mask-r-to:black",
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-right:linear-gradient(to right, var(--T-mask-right-from-color) var(--T-mask-right-from-position), var(--T-mask-right-to-color) var(--T-mask-right-to-position));--T-mask-right-to-color:black;"
+      },
+      {
+        "class": "mask-r-to:transparent",
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-right:linear-gradient(to right, var(--T-mask-right-from-color) var(--T-mask-right-from-position), var(--T-mask-right-to-color) var(--T-mask-right-to-position));--T-mask-right-to-color:transparent;"
+      },
+      {
+        "class": "mask-x-from:black",
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-left:linear-gradient(to left, var(--T-mask-left-from-color) var(--T-mask-left-from-position), var(--T-mask-left-to-color) var(--T-mask-left-to-position));--T-mask-left-from-color:black;--T-mask-right:linear-gradient(to right, var(--T-mask-right-from-color) var(--T-mask-right-from-position), var(--T-mask-right-to-color) var(--T-mask-right-to-position));--T-mask-right-from-color:black;"
+      },
+      {
+        "class": "mask-x-from:transparent",
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-left:linear-gradient(to left, var(--T-mask-left-from-color) var(--T-mask-left-from-position), var(--T-mask-left-to-color) var(--T-mask-left-to-position));--T-mask-left-from-color:transparent;--T-mask-right:linear-gradient(to right, var(--T-mask-right-from-color) var(--T-mask-right-from-position), var(--T-mask-right-to-color) var(--T-mask-right-to-position));--T-mask-right-from-color:transparent;"
+      },
+      {
+        "class": "mask-x-to:black",
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-left:linear-gradient(to left, var(--T-mask-left-from-color) var(--T-mask-left-from-position), var(--T-mask-left-to-color) var(--T-mask-left-to-position));--T-mask-left-to-color:black;--T-mask-right:linear-gradient(to right, var(--T-mask-right-from-color) var(--T-mask-right-from-position), var(--T-mask-right-to-color) var(--T-mask-right-to-position));--T-mask-right-to-color:black;"
+      },
+      {
+        "class": "mask-x-to:transparent",
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-left:linear-gradient(to left, var(--T-mask-left-from-color) var(--T-mask-left-from-position), var(--T-mask-left-to-color) var(--T-mask-left-to-position));--T-mask-left-to-color:transparent;--T-mask-right:linear-gradient(to right, var(--T-mask-right-from-color) var(--T-mask-right-from-position), var(--T-mask-right-to-color) var(--T-mask-right-to-position));--T-mask-right-to-color:transparent;"
+      },
+      {
+        "class": "mask-y-from:black",
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-top:linear-gradient(to top, var(--T-mask-top-from-color) var(--T-mask-top-from-position), var(--T-mask-top-to-color) var(--T-mask-top-to-position));--T-mask-top-from-color:black;--T-mask-bottom:linear-gradient(to bottom, var(--T-mask-bottom-from-color) var(--T-mask-bottom-from-position), var(--T-mask-bottom-to-color) var(--T-mask-bottom-to-position));--T-mask-bottom-from-color:black;"
+      },
+      {
+        "class": "mask-y-from:transparent",
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-top:linear-gradient(to top, var(--T-mask-top-from-color) var(--T-mask-top-from-position), var(--T-mask-top-to-color) var(--T-mask-top-to-position));--T-mask-top-from-color:transparent;--T-mask-bottom:linear-gradient(to bottom, var(--T-mask-bottom-from-color) var(--T-mask-bottom-from-position), var(--T-mask-bottom-to-color) var(--T-mask-bottom-to-position));--T-mask-bottom-from-color:transparent;"
+      },
+      {
+        "class": "mask-y-to:black",
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-top:linear-gradient(to top, var(--T-mask-top-from-color) var(--T-mask-top-from-position), var(--T-mask-top-to-color) var(--T-mask-top-to-position));--T-mask-top-to-color:black;--T-mask-bottom:linear-gradient(to bottom, var(--T-mask-bottom-from-color) var(--T-mask-bottom-from-position), var(--T-mask-bottom-to-color) var(--T-mask-bottom-to-position));--T-mask-bottom-to-color:black;"
+      },
+      {
+        "class": "mask-y-to:transparent",
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-top:linear-gradient(to top, var(--T-mask-top-from-color) var(--T-mask-top-from-position), var(--T-mask-top-to-color) var(--T-mask-top-to-position));--T-mask-top-to-color:transparent;--T-mask-bottom:linear-gradient(to bottom, var(--T-mask-bottom-from-color) var(--T-mask-bottom-from-position), var(--T-mask-bottom-to-color) var(--T-mask-bottom-to-position));--T-mask-bottom-to-color:transparent;"
+      }
+    ]
+  },
   "backgrounds": {
     "background-color": [
       {
@@ -89320,820 +90134,6 @@
       {
         "class": "lighting-color:white",
         "css": "lighting-color:white;"
-      }
-    ]
-  },
-  "masking": {
-    "clip-path": [
-      {
-        "class": "clip-path:none",
-        "css": "clip-path:none;"
-      },
-      {
-        "class": "clip-path:[circle(50%)]",
-        "css": "clip-path:circle(50%);"
-      },
-      {
-        "class": "clip-path:[inset(10%)]",
-        "css": "clip-path:inset(10%);"
-      },
-      {
-        "class": "clip-path:[polygon(0_0,100%_0,50%_100%)]",
-        "css": "clip-path:polygon(0 0,100% 0,50% 100%);"
-      },
-      {
-        "class": "clip-path:inherit",
-        "css": "clip-path:inherit;"
-      }
-    ],
-    "mask-image": [
-      {
-        "class": "mask-image:none",
-        "css": "mask-image:none;"
-      }
-    ],
-    "mask-position": [
-      {
-        "class": "mask-position:top",
-        "css": "mask-position:top;"
-      },
-      {
-        "class": "mask-position:bottom",
-        "css": "mask-position:bottom;"
-      },
-      {
-        "class": "mask-position:left",
-        "css": "mask-position:left;"
-      },
-      {
-        "class": "mask-position:right",
-        "css": "mask-position:right;"
-      },
-      {
-        "class": "mask-position:center",
-        "css": "mask-position:center;"
-      },
-      {
-        "class": "mask-position:top-left",
-        "css": "mask-position:top left;"
-      },
-      {
-        "class": "mask-position:top-right",
-        "css": "mask-position:top right;"
-      },
-      {
-        "class": "mask-position:bottom-left",
-        "css": "mask-position:bottom left;"
-      },
-      {
-        "class": "mask-position:bottom-right",
-        "css": "mask-position:bottom right;"
-      },
-      {
-        "class": "mask-position:inherit",
-        "css": "mask-position:inherit;"
-      },
-      {
-        "class": "mask-position:initial",
-        "css": "mask-position:initial;"
-      },
-      {
-        "class": "mask-position:revert",
-        "css": "mask-position:revert;"
-      },
-      {
-        "class": "mask-position:revert-layer",
-        "css": "mask-position:revert-layer;"
-      },
-      {
-        "class": "mask-position:unset",
-        "css": "mask-position:unset;"
-      }
-    ],
-    "mask-size": [
-      {
-        "class": "mask-size:auto",
-        "css": "mask-size:auto;"
-      },
-      {
-        "class": "mask-size:cover",
-        "css": "mask-size:cover;"
-      },
-      {
-        "class": "mask-size:contain",
-        "css": "mask-size:contain;"
-      },
-      {
-        "class": "mask-size:full",
-        "css": "mask-size:100%;"
-      }
-    ],
-    "mask-repeat": [
-      {
-        "class": "mask-repeat:repeat",
-        "css": "mask-repeat:repeat;"
-      },
-      {
-        "class": "mask-repeat:repeat-x",
-        "css": "mask-repeat:repeat-x;"
-      },
-      {
-        "class": "mask-repeat:repeat-y",
-        "css": "mask-repeat:repeat-y;"
-      },
-      {
-        "class": "mask-repeat:no-repeat",
-        "css": "mask-repeat:no-repeat;"
-      },
-      {
-        "class": "mask-repeat:space",
-        "css": "mask-repeat:space;"
-      },
-      {
-        "class": "mask-repeat:round",
-        "css": "mask-repeat:round;"
-      },
-      {
-        "class": "mask-repeat:both",
-        "css": "mask-repeat:repeat;"
-      },
-      {
-        "class": "mask-repeat:x",
-        "css": "mask-repeat:repeat-x;"
-      },
-      {
-        "class": "mask-repeat:y",
-        "css": "mask-repeat:repeat-y;"
-      },
-      {
-        "class": "mask-repeat:none",
-        "css": "mask-repeat:no-repeat;"
-      }
-    ],
-    "mask-origin": [
-      {
-        "class": "mask-origin:border-box",
-        "css": "mask-origin:border-box;"
-      },
-      {
-        "class": "mask-origin:padding-box",
-        "css": "mask-origin:padding-box;"
-      },
-      {
-        "class": "mask-origin:content-box",
-        "css": "mask-origin:content-box;"
-      },
-      {
-        "class": "mask-origin:fill-box",
-        "css": "mask-origin:fill-box;"
-      },
-      {
-        "class": "mask-origin:stroke-box",
-        "css": "mask-origin:stroke-box;"
-      },
-      {
-        "class": "mask-origin:view-box",
-        "css": "mask-origin:view-box;"
-      },
-      {
-        "class": "mask-origin:border",
-        "css": "mask-origin:border-box;"
-      },
-      {
-        "class": "mask-origin:padding",
-        "css": "mask-origin:padding-box;"
-      },
-      {
-        "class": "mask-origin:content",
-        "css": "mask-origin:content-box;"
-      },
-      {
-        "class": "mask-origin:fill",
-        "css": "mask-origin:fill-box;"
-      },
-      {
-        "class": "mask-origin:stroke",
-        "css": "mask-origin:stroke-box;"
-      },
-      {
-        "class": "mask-origin:view",
-        "css": "mask-origin:view-box;"
-      }
-    ],
-    "mask-clip": [
-      {
-        "class": "mask-clip:border-box",
-        "css": "mask-clip:border-box;"
-      },
-      {
-        "class": "mask-clip:padding-box",
-        "css": "mask-clip:padding-box;"
-      },
-      {
-        "class": "mask-clip:content-box",
-        "css": "mask-clip:content-box;"
-      },
-      {
-        "class": "mask-clip:fill-box",
-        "css": "mask-clip:fill-box;"
-      },
-      {
-        "class": "mask-clip:stroke-box",
-        "css": "mask-clip:stroke-box;"
-      },
-      {
-        "class": "mask-clip:view-box",
-        "css": "mask-clip:view-box;"
-      },
-      {
-        "class": "mask-clip:no-clip",
-        "css": "mask-clip:no-clip;"
-      },
-      {
-        "class": "mask-clip:border",
-        "css": "mask-clip:border-box;"
-      },
-      {
-        "class": "mask-clip:padding",
-        "css": "mask-clip:padding-box;"
-      },
-      {
-        "class": "mask-clip:content",
-        "css": "mask-clip:content-box;"
-      },
-      {
-        "class": "mask-clip:fill",
-        "css": "mask-clip:fill-box;"
-      },
-      {
-        "class": "mask-clip:stroke",
-        "css": "mask-clip:stroke-box;"
-      },
-      {
-        "class": "mask-clip:view",
-        "css": "mask-clip:view-box;"
-      },
-      {
-        "class": "mask-clip:none",
-        "css": "mask-clip:no-clip;"
-      }
-    ],
-    "mask-mode": [
-      {
-        "class": "mask-mode:alpha",
-        "css": "mask-mode:alpha;"
-      },
-      {
-        "class": "mask-mode:luminance",
-        "css": "mask-mode:luminance;"
-      },
-      {
-        "class": "mask-mode:match-source",
-        "css": "mask-mode:match-source;"
-      },
-      {
-        "class": "mask-mode:match",
-        "css": "mask-mode:match-source;"
-      }
-    ],
-    "mask-composite": [
-      {
-        "class": "mask-composite:add",
-        "css": "mask-composite:add;"
-      },
-      {
-        "class": "mask-composite:subtract",
-        "css": "mask-composite:subtract;"
-      },
-      {
-        "class": "mask-composite:intersect",
-        "css": "mask-composite:intersect;"
-      },
-      {
-        "class": "mask-composite:exclude",
-        "css": "mask-composite:exclude;"
-      }
-    ],
-    "mask-type": [
-      {
-        "class": "mask-type:luminance",
-        "css": "mask-type:luminance;"
-      },
-      {
-        "class": "mask-type:alpha",
-        "css": "mask-type:alpha;"
-      }
-    ],
-    "mask-border-source": [
-      {
-        "class": "mask-border-source:none",
-        "css": "mask-border-source:none;"
-      },
-      {
-        "class": "mask-border-source:[url(m.png)]",
-        "css": "mask-border-source:url(m.png);"
-      },
-      {
-        "class": "mask-border-source:[linear-gradient(black,transparent)]",
-        "css": "mask-border-source:linear-gradient(black,transparent);"
-      }
-    ],
-    "mask-border-slice": [
-      {
-        "class": "mask-border-slice:30",
-        "css": "mask-border-slice:30;"
-      },
-      {
-        "class": "mask-border-slice:30%",
-        "css": "mask-border-slice:30%;"
-      },
-      {
-        "class": "mask-border-slice:[30_fill]",
-        "css": "mask-border-slice:30 fill;"
-      }
-    ],
-    "mask-border-width": [
-      {
-        "class": "mask-border-width:auto",
-        "css": "mask-border-width:auto;"
-      },
-      {
-        "class": "mask-border-width:10",
-        "css": "mask-border-width:10;"
-      },
-      {
-        "class": "mask-border-width:10px",
-        "css": "mask-border-width:10px;"
-      },
-      {
-        "class": "mask-border-width:[10px_20px]",
-        "css": "mask-border-width:10px 20px;"
-      }
-    ],
-    "mask-border-outset": [
-      {
-        "class": "mask-border-outset:0",
-        "css": "mask-border-outset:0;"
-      },
-      {
-        "class": "mask-border-outset:2",
-        "css": "mask-border-outset:2;"
-      },
-      {
-        "class": "mask-border-outset:[2_4]",
-        "css": "mask-border-outset:2 4;"
-      }
-    ],
-    "mask-border-repeat": [
-      {
-        "class": "mask-border-repeat:stretch",
-        "css": "mask-border-repeat:stretch;"
-      },
-      {
-        "class": "mask-border-repeat:repeat",
-        "css": "mask-border-repeat:repeat;"
-      },
-      {
-        "class": "mask-border-repeat:round",
-        "css": "mask-border-repeat:round;"
-      },
-      {
-        "class": "mask-border-repeat:space",
-        "css": "mask-border-repeat:space;"
-      },
-      {
-        "class": "mask-border-repeat:inherit",
-        "css": "mask-border-repeat:inherit;"
-      },
-      {
-        "class": "mask-border-repeat:initial",
-        "css": "mask-border-repeat:initial;"
-      },
-      {
-        "class": "mask-border-repeat:revert",
-        "css": "mask-border-repeat:revert;"
-      },
-      {
-        "class": "mask-border-repeat:revert-layer",
-        "css": "mask-border-repeat:revert-layer;"
-      },
-      {
-        "class": "mask-border-repeat:unset",
-        "css": "mask-border-repeat:unset;"
-      }
-    ],
-    "mask-border-mode": [
-      {
-        "class": "mask-border-mode:luminance",
-        "css": "mask-border-mode:luminance;"
-      },
-      {
-        "class": "mask-border-mode:alpha",
-        "css": "mask-border-mode:alpha;"
-      },
-      {
-        "class": "mask-border-mode:inherit",
-        "css": "mask-border-mode:inherit;"
-      },
-      {
-        "class": "mask-border-mode:initial",
-        "css": "mask-border-mode:initial;"
-      },
-      {
-        "class": "mask-border-mode:revert",
-        "css": "mask-border-mode:revert;"
-      },
-      {
-        "class": "mask-border-mode:revert-layer",
-        "css": "mask-border-mode:revert-layer;"
-      },
-      {
-        "class": "mask-border-mode:unset",
-        "css": "mask-border-mode:unset;"
-      }
-    ],
-    "mask-linear": [
-      {
-        "class": "mask-linear",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:linear-gradient(var(--T-mask-linear-stops, var(--T-mask-linear-position)));--T-mask-linear-position:;"
-      },
-      {
-        "class": "mask-linear:0",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:linear-gradient(var(--T-mask-linear-stops, var(--T-mask-linear-position)));--T-mask-linear-position:calc(1deg * 0);"
-      },
-      {
-        "class": "mask-linear:45",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:linear-gradient(var(--T-mask-linear-stops, var(--T-mask-linear-position)));--T-mask-linear-position:calc(1deg * 45);"
-      },
-      {
-        "class": "mask-linear:90",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:linear-gradient(var(--T-mask-linear-stops, var(--T-mask-linear-position)));--T-mask-linear-position:calc(1deg * 90);"
-      },
-      {
-        "class": "mask-linear:180",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:linear-gradient(var(--T-mask-linear-stops, var(--T-mask-linear-position)));--T-mask-linear-position:calc(1deg * 180);"
-      },
-      {
-        "class": "mask-linear:[0.5turn]",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:linear-gradient(var(--T-mask-linear-stops, var(--T-mask-linear-position)));--T-mask-linear-position:0.5turn;"
-      },
-      {
-        "class": "mask-linear-from:black",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear-stops:var(--T-mask-linear-via-stops, var(--T-mask-linear-position), var(--T-mask-linear-from-color) var(--T-mask-linear-from-position), var(--T-mask-linear-to-color) var(--T-mask-linear-to-position));--T-mask-linear:linear-gradient(var(--T-mask-linear-stops));--T-mask-linear-from-color:black;"
-      },
-      {
-        "class": "mask-linear-from:transparent",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear-stops:var(--T-mask-linear-via-stops, var(--T-mask-linear-position), var(--T-mask-linear-from-color) var(--T-mask-linear-from-position), var(--T-mask-linear-to-color) var(--T-mask-linear-to-position));--T-mask-linear:linear-gradient(var(--T-mask-linear-stops));--T-mask-linear-from-color:transparent;"
-      },
-      {
-        "class": "mask-linear-from:white",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear-stops:var(--T-mask-linear-via-stops, var(--T-mask-linear-position), var(--T-mask-linear-from-color) var(--T-mask-linear-from-position), var(--T-mask-linear-to-color) var(--T-mask-linear-to-position));--T-mask-linear:linear-gradient(var(--T-mask-linear-stops));--T-mask-linear-from-color:white;"
-      },
-      {
-        "class": "mask-linear-from:current",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear-stops:var(--T-mask-linear-via-stops, var(--T-mask-linear-position), var(--T-mask-linear-from-color) var(--T-mask-linear-from-position), var(--T-mask-linear-to-color) var(--T-mask-linear-to-position));--T-mask-linear:linear-gradient(var(--T-mask-linear-stops));--T-mask-linear-from-color:currentColor;"
-      },
-      {
-        "class": "mask-linear-via:black",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear-via-stops:var(--T-mask-linear-position), var(--T-mask-linear-from-color) var(--T-mask-linear-from-position), var(--T-mask-linear-via-color) var(--T-mask-linear-via-position), var(--T-mask-linear-to-color) var(--T-mask-linear-to-position);--T-mask-linear-stops:var(--T-mask-linear-via-stops);--T-mask-linear:linear-gradient(var(--T-mask-linear-stops));--T-mask-linear-via-color:black;"
-      },
-      {
-        "class": "mask-linear-via:transparent",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear-via-stops:var(--T-mask-linear-position), var(--T-mask-linear-from-color) var(--T-mask-linear-from-position), var(--T-mask-linear-via-color) var(--T-mask-linear-via-position), var(--T-mask-linear-to-color) var(--T-mask-linear-to-position);--T-mask-linear-stops:var(--T-mask-linear-via-stops);--T-mask-linear:linear-gradient(var(--T-mask-linear-stops));--T-mask-linear-via-color:transparent;"
-      },
-      {
-        "class": "mask-linear-via:white",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear-via-stops:var(--T-mask-linear-position), var(--T-mask-linear-from-color) var(--T-mask-linear-from-position), var(--T-mask-linear-via-color) var(--T-mask-linear-via-position), var(--T-mask-linear-to-color) var(--T-mask-linear-to-position);--T-mask-linear-stops:var(--T-mask-linear-via-stops);--T-mask-linear:linear-gradient(var(--T-mask-linear-stops));--T-mask-linear-via-color:white;"
-      },
-      {
-        "class": "mask-linear-via:current",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear-via-stops:var(--T-mask-linear-position), var(--T-mask-linear-from-color) var(--T-mask-linear-from-position), var(--T-mask-linear-via-color) var(--T-mask-linear-via-position), var(--T-mask-linear-to-color) var(--T-mask-linear-to-position);--T-mask-linear-stops:var(--T-mask-linear-via-stops);--T-mask-linear:linear-gradient(var(--T-mask-linear-stops));--T-mask-linear-via-color:currentColor;"
-      },
-      {
-        "class": "mask-linear-to:black",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear-stops:var(--T-mask-linear-via-stops, var(--T-mask-linear-position), var(--T-mask-linear-from-color) var(--T-mask-linear-from-position), var(--T-mask-linear-to-color) var(--T-mask-linear-to-position));--T-mask-linear:linear-gradient(var(--T-mask-linear-stops));--T-mask-linear-to-color:black;"
-      },
-      {
-        "class": "mask-linear-to:transparent",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear-stops:var(--T-mask-linear-via-stops, var(--T-mask-linear-position), var(--T-mask-linear-from-color) var(--T-mask-linear-from-position), var(--T-mask-linear-to-color) var(--T-mask-linear-to-position));--T-mask-linear:linear-gradient(var(--T-mask-linear-stops));--T-mask-linear-to-color:transparent;"
-      },
-      {
-        "class": "mask-linear-to:white",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear-stops:var(--T-mask-linear-via-stops, var(--T-mask-linear-position), var(--T-mask-linear-from-color) var(--T-mask-linear-from-position), var(--T-mask-linear-to-color) var(--T-mask-linear-to-position));--T-mask-linear:linear-gradient(var(--T-mask-linear-stops));--T-mask-linear-to-color:white;"
-      },
-      {
-        "class": "mask-linear-to:current",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear-stops:var(--T-mask-linear-via-stops, var(--T-mask-linear-position), var(--T-mask-linear-from-color) var(--T-mask-linear-from-position), var(--T-mask-linear-to-color) var(--T-mask-linear-to-position));--T-mask-linear:linear-gradient(var(--T-mask-linear-stops));--T-mask-linear-to-color:currentColor;"
-      }
-    ],
-    "mask-radial": [
-      {
-        "class": "mask-radial",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-radial:radial-gradient(var(--T-mask-radial-stops, var(--T-mask-radial-size)));--T-mask-radial-size:;"
-      },
-      {
-        "class": "mask-radial:circle",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-radial:radial-gradient(var(--T-mask-radial-stops, var(--T-mask-radial-size)));--T-mask-radial-shape:circle;"
-      },
-      {
-        "class": "mask-radial:ellipse",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-radial:radial-gradient(var(--T-mask-radial-stops, var(--T-mask-radial-size)));--T-mask-radial-shape:ellipse;"
-      },
-      {
-        "class": "mask-radial:closest-side",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-radial:radial-gradient(var(--T-mask-radial-stops, var(--T-mask-radial-size)));--T-mask-radial-size:closest-side;"
-      },
-      {
-        "class": "mask-radial:farthest-corner",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-radial:radial-gradient(var(--T-mask-radial-stops, var(--T-mask-radial-size)));--T-mask-radial-size:farthest-corner;"
-      },
-      {
-        "class": "mask-radial-at:top",
-        "css": "--T-mask-radial-position:top;"
-      },
-      {
-        "class": "mask-radial-at:bottom",
-        "css": "--T-mask-radial-position:bottom;"
-      },
-      {
-        "class": "mask-radial-at:left",
-        "css": "--T-mask-radial-position:left;"
-      },
-      {
-        "class": "mask-radial-at:right",
-        "css": "--T-mask-radial-position:right;"
-      },
-      {
-        "class": "mask-radial-at:center",
-        "css": "--T-mask-radial-position:center;"
-      },
-      {
-        "class": "mask-radial-at:top-left",
-        "css": "--T-mask-radial-position:top left;"
-      },
-      {
-        "class": "mask-radial-at:top-right",
-        "css": "--T-mask-radial-position:top right;"
-      },
-      {
-        "class": "mask-radial-at:bottom-left",
-        "css": "--T-mask-radial-position:bottom left;"
-      },
-      {
-        "class": "mask-radial-at:bottom-right",
-        "css": "--T-mask-radial-position:bottom right;"
-      },
-      {
-        "class": "mask-radial-from:black",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-radial-stops:var(--T-mask-radial-via-stops, var(--T-mask-radial-shape) var(--T-mask-radial-size) at var(--T-mask-radial-position), var(--T-mask-radial-from-color) var(--T-mask-radial-from-position), var(--T-mask-radial-to-color) var(--T-mask-radial-to-position));--T-mask-radial:radial-gradient(var(--T-mask-radial-stops));--T-mask-radial-from-color:black;"
-      },
-      {
-        "class": "mask-radial-from:transparent",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-radial-stops:var(--T-mask-radial-via-stops, var(--T-mask-radial-shape) var(--T-mask-radial-size) at var(--T-mask-radial-position), var(--T-mask-radial-from-color) var(--T-mask-radial-from-position), var(--T-mask-radial-to-color) var(--T-mask-radial-to-position));--T-mask-radial:radial-gradient(var(--T-mask-radial-stops));--T-mask-radial-from-color:transparent;"
-      },
-      {
-        "class": "mask-radial-from:white",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-radial-stops:var(--T-mask-radial-via-stops, var(--T-mask-radial-shape) var(--T-mask-radial-size) at var(--T-mask-radial-position), var(--T-mask-radial-from-color) var(--T-mask-radial-from-position), var(--T-mask-radial-to-color) var(--T-mask-radial-to-position));--T-mask-radial:radial-gradient(var(--T-mask-radial-stops));--T-mask-radial-from-color:white;"
-      },
-      {
-        "class": "mask-radial-from:current",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-radial-stops:var(--T-mask-radial-via-stops, var(--T-mask-radial-shape) var(--T-mask-radial-size) at var(--T-mask-radial-position), var(--T-mask-radial-from-color) var(--T-mask-radial-from-position), var(--T-mask-radial-to-color) var(--T-mask-radial-to-position));--T-mask-radial:radial-gradient(var(--T-mask-radial-stops));--T-mask-radial-from-color:currentColor;"
-      },
-      {
-        "class": "mask-radial-via:black",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-radial-via-stops:var(--T-mask-radial-shape) var(--T-mask-radial-size) at var(--T-mask-radial-position), var(--T-mask-radial-from-color) var(--T-mask-radial-from-position), var(--T-mask-radial-via-color) var(--T-mask-radial-via-position), var(--T-mask-radial-to-color) var(--T-mask-radial-to-position);--T-mask-radial-stops:var(--T-mask-radial-via-stops);--T-mask-radial:radial-gradient(var(--T-mask-radial-stops));--T-mask-radial-via-color:black;"
-      },
-      {
-        "class": "mask-radial-via:transparent",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-radial-via-stops:var(--T-mask-radial-shape) var(--T-mask-radial-size) at var(--T-mask-radial-position), var(--T-mask-radial-from-color) var(--T-mask-radial-from-position), var(--T-mask-radial-via-color) var(--T-mask-radial-via-position), var(--T-mask-radial-to-color) var(--T-mask-radial-to-position);--T-mask-radial-stops:var(--T-mask-radial-via-stops);--T-mask-radial:radial-gradient(var(--T-mask-radial-stops));--T-mask-radial-via-color:transparent;"
-      },
-      {
-        "class": "mask-radial-via:white",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-radial-via-stops:var(--T-mask-radial-shape) var(--T-mask-radial-size) at var(--T-mask-radial-position), var(--T-mask-radial-from-color) var(--T-mask-radial-from-position), var(--T-mask-radial-via-color) var(--T-mask-radial-via-position), var(--T-mask-radial-to-color) var(--T-mask-radial-to-position);--T-mask-radial-stops:var(--T-mask-radial-via-stops);--T-mask-radial:radial-gradient(var(--T-mask-radial-stops));--T-mask-radial-via-color:white;"
-      },
-      {
-        "class": "mask-radial-via:current",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-radial-via-stops:var(--T-mask-radial-shape) var(--T-mask-radial-size) at var(--T-mask-radial-position), var(--T-mask-radial-from-color) var(--T-mask-radial-from-position), var(--T-mask-radial-via-color) var(--T-mask-radial-via-position), var(--T-mask-radial-to-color) var(--T-mask-radial-to-position);--T-mask-radial-stops:var(--T-mask-radial-via-stops);--T-mask-radial:radial-gradient(var(--T-mask-radial-stops));--T-mask-radial-via-color:currentColor;"
-      },
-      {
-        "class": "mask-radial-to:black",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-radial-stops:var(--T-mask-radial-via-stops, var(--T-mask-radial-shape) var(--T-mask-radial-size) at var(--T-mask-radial-position), var(--T-mask-radial-from-color) var(--T-mask-radial-from-position), var(--T-mask-radial-to-color) var(--T-mask-radial-to-position));--T-mask-radial:radial-gradient(var(--T-mask-radial-stops));--T-mask-radial-to-color:black;"
-      },
-      {
-        "class": "mask-radial-to:transparent",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-radial-stops:var(--T-mask-radial-via-stops, var(--T-mask-radial-shape) var(--T-mask-radial-size) at var(--T-mask-radial-position), var(--T-mask-radial-from-color) var(--T-mask-radial-from-position), var(--T-mask-radial-to-color) var(--T-mask-radial-to-position));--T-mask-radial:radial-gradient(var(--T-mask-radial-stops));--T-mask-radial-to-color:transparent;"
-      },
-      {
-        "class": "mask-radial-to:white",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-radial-stops:var(--T-mask-radial-via-stops, var(--T-mask-radial-shape) var(--T-mask-radial-size) at var(--T-mask-radial-position), var(--T-mask-radial-from-color) var(--T-mask-radial-from-position), var(--T-mask-radial-to-color) var(--T-mask-radial-to-position));--T-mask-radial:radial-gradient(var(--T-mask-radial-stops));--T-mask-radial-to-color:white;"
-      },
-      {
-        "class": "mask-radial-to:current",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-radial-stops:var(--T-mask-radial-via-stops, var(--T-mask-radial-shape) var(--T-mask-radial-size) at var(--T-mask-radial-position), var(--T-mask-radial-from-color) var(--T-mask-radial-from-position), var(--T-mask-radial-to-color) var(--T-mask-radial-to-position));--T-mask-radial:radial-gradient(var(--T-mask-radial-stops));--T-mask-radial-to-color:currentColor;"
-      }
-    ],
-    "mask-conic": [
-      {
-        "class": "mask-conic",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic:conic-gradient(var(--T-mask-conic-stops, var(--T-mask-conic-position)));--T-mask-conic-position:;"
-      },
-      {
-        "class": "mask-conic:0",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic:conic-gradient(var(--T-mask-conic-stops, var(--T-mask-conic-position)));--T-mask-conic-position:calc(1deg * 0);"
-      },
-      {
-        "class": "mask-conic:45",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic:conic-gradient(var(--T-mask-conic-stops, var(--T-mask-conic-position)));--T-mask-conic-position:calc(1deg * 45);"
-      },
-      {
-        "class": "mask-conic:90",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic:conic-gradient(var(--T-mask-conic-stops, var(--T-mask-conic-position)));--T-mask-conic-position:calc(1deg * 90);"
-      },
-      {
-        "class": "mask-conic:180",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic:conic-gradient(var(--T-mask-conic-stops, var(--T-mask-conic-position)));--T-mask-conic-position:calc(1deg * 180);"
-      },
-      {
-        "class": "mask-conic-at:top",
-        "css": "--T-mask-conic-at:top;"
-      },
-      {
-        "class": "mask-conic-at:bottom",
-        "css": "--T-mask-conic-at:bottom;"
-      },
-      {
-        "class": "mask-conic-at:left",
-        "css": "--T-mask-conic-at:left;"
-      },
-      {
-        "class": "mask-conic-at:right",
-        "css": "--T-mask-conic-at:right;"
-      },
-      {
-        "class": "mask-conic-at:center",
-        "css": "--T-mask-conic-at:center;"
-      },
-      {
-        "class": "mask-conic-at:top-left",
-        "css": "--T-mask-conic-at:top left;"
-      },
-      {
-        "class": "mask-conic-at:top-right",
-        "css": "--T-mask-conic-at:top right;"
-      },
-      {
-        "class": "mask-conic-at:bottom-left",
-        "css": "--T-mask-conic-at:bottom left;"
-      },
-      {
-        "class": "mask-conic-at:bottom-right",
-        "css": "--T-mask-conic-at:bottom right;"
-      },
-      {
-        "class": "mask-conic-from:black",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic-stops:var(--T-mask-conic-via-stops, from var(--T-mask-conic-position) at var(--T-mask-conic-at), var(--T-mask-conic-from-color) var(--T-mask-conic-from-position), var(--T-mask-conic-to-color) var(--T-mask-conic-to-position));--T-mask-conic:conic-gradient(var(--T-mask-conic-stops));--T-mask-conic-from-color:black;"
-      },
-      {
-        "class": "mask-conic-from:transparent",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic-stops:var(--T-mask-conic-via-stops, from var(--T-mask-conic-position) at var(--T-mask-conic-at), var(--T-mask-conic-from-color) var(--T-mask-conic-from-position), var(--T-mask-conic-to-color) var(--T-mask-conic-to-position));--T-mask-conic:conic-gradient(var(--T-mask-conic-stops));--T-mask-conic-from-color:transparent;"
-      },
-      {
-        "class": "mask-conic-from:white",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic-stops:var(--T-mask-conic-via-stops, from var(--T-mask-conic-position) at var(--T-mask-conic-at), var(--T-mask-conic-from-color) var(--T-mask-conic-from-position), var(--T-mask-conic-to-color) var(--T-mask-conic-to-position));--T-mask-conic:conic-gradient(var(--T-mask-conic-stops));--T-mask-conic-from-color:white;"
-      },
-      {
-        "class": "mask-conic-from:current",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic-stops:var(--T-mask-conic-via-stops, from var(--T-mask-conic-position) at var(--T-mask-conic-at), var(--T-mask-conic-from-color) var(--T-mask-conic-from-position), var(--T-mask-conic-to-color) var(--T-mask-conic-to-position));--T-mask-conic:conic-gradient(var(--T-mask-conic-stops));--T-mask-conic-from-color:currentColor;"
-      },
-      {
-        "class": "mask-conic-via:black",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic-via-stops:from var(--T-mask-conic-position) at var(--T-mask-conic-at), var(--T-mask-conic-from-color) var(--T-mask-conic-from-position), var(--T-mask-conic-via-color) var(--T-mask-conic-via-position), var(--T-mask-conic-to-color) var(--T-mask-conic-to-position);--T-mask-conic-stops:var(--T-mask-conic-via-stops);--T-mask-conic:conic-gradient(var(--T-mask-conic-stops));--T-mask-conic-via-color:black;"
-      },
-      {
-        "class": "mask-conic-via:transparent",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic-via-stops:from var(--T-mask-conic-position) at var(--T-mask-conic-at), var(--T-mask-conic-from-color) var(--T-mask-conic-from-position), var(--T-mask-conic-via-color) var(--T-mask-conic-via-position), var(--T-mask-conic-to-color) var(--T-mask-conic-to-position);--T-mask-conic-stops:var(--T-mask-conic-via-stops);--T-mask-conic:conic-gradient(var(--T-mask-conic-stops));--T-mask-conic-via-color:transparent;"
-      },
-      {
-        "class": "mask-conic-via:white",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic-via-stops:from var(--T-mask-conic-position) at var(--T-mask-conic-at), var(--T-mask-conic-from-color) var(--T-mask-conic-from-position), var(--T-mask-conic-via-color) var(--T-mask-conic-via-position), var(--T-mask-conic-to-color) var(--T-mask-conic-to-position);--T-mask-conic-stops:var(--T-mask-conic-via-stops);--T-mask-conic:conic-gradient(var(--T-mask-conic-stops));--T-mask-conic-via-color:white;"
-      },
-      {
-        "class": "mask-conic-via:current",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic-via-stops:from var(--T-mask-conic-position) at var(--T-mask-conic-at), var(--T-mask-conic-from-color) var(--T-mask-conic-from-position), var(--T-mask-conic-via-color) var(--T-mask-conic-via-position), var(--T-mask-conic-to-color) var(--T-mask-conic-to-position);--T-mask-conic-stops:var(--T-mask-conic-via-stops);--T-mask-conic:conic-gradient(var(--T-mask-conic-stops));--T-mask-conic-via-color:currentColor;"
-      },
-      {
-        "class": "mask-conic-to:black",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic-stops:var(--T-mask-conic-via-stops, from var(--T-mask-conic-position) at var(--T-mask-conic-at), var(--T-mask-conic-from-color) var(--T-mask-conic-from-position), var(--T-mask-conic-to-color) var(--T-mask-conic-to-position));--T-mask-conic:conic-gradient(var(--T-mask-conic-stops));--T-mask-conic-to-color:black;"
-      },
-      {
-        "class": "mask-conic-to:transparent",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic-stops:var(--T-mask-conic-via-stops, from var(--T-mask-conic-position) at var(--T-mask-conic-at), var(--T-mask-conic-from-color) var(--T-mask-conic-from-position), var(--T-mask-conic-to-color) var(--T-mask-conic-to-position));--T-mask-conic:conic-gradient(var(--T-mask-conic-stops));--T-mask-conic-to-color:transparent;"
-      },
-      {
-        "class": "mask-conic-to:white",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic-stops:var(--T-mask-conic-via-stops, from var(--T-mask-conic-position) at var(--T-mask-conic-at), var(--T-mask-conic-from-color) var(--T-mask-conic-from-position), var(--T-mask-conic-to-color) var(--T-mask-conic-to-position));--T-mask-conic:conic-gradient(var(--T-mask-conic-stops));--T-mask-conic-to-color:white;"
-      },
-      {
-        "class": "mask-conic-to:current",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic-stops:var(--T-mask-conic-via-stops, from var(--T-mask-conic-position) at var(--T-mask-conic-at), var(--T-mask-conic-from-color) var(--T-mask-conic-from-position), var(--T-mask-conic-to-color) var(--T-mask-conic-to-position));--T-mask-conic:conic-gradient(var(--T-mask-conic-stops));--T-mask-conic-to-color:currentColor;"
-      }
-    ],
-    "mask-edges": [
-      {
-        "class": "mask-t-from:black",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-top:linear-gradient(to top, var(--T-mask-top-from-color) var(--T-mask-top-from-position), var(--T-mask-top-to-color) var(--T-mask-top-to-position));--T-mask-top-from-color:black;"
-      },
-      {
-        "class": "mask-t-from:transparent",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-top:linear-gradient(to top, var(--T-mask-top-from-color) var(--T-mask-top-from-position), var(--T-mask-top-to-color) var(--T-mask-top-to-position));--T-mask-top-from-color:transparent;"
-      },
-      {
-        "class": "mask-t-to:black",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-top:linear-gradient(to top, var(--T-mask-top-from-color) var(--T-mask-top-from-position), var(--T-mask-top-to-color) var(--T-mask-top-to-position));--T-mask-top-to-color:black;"
-      },
-      {
-        "class": "mask-t-to:transparent",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-top:linear-gradient(to top, var(--T-mask-top-from-color) var(--T-mask-top-from-position), var(--T-mask-top-to-color) var(--T-mask-top-to-position));--T-mask-top-to-color:transparent;"
-      },
-      {
-        "class": "mask-b-from:black",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-bottom:linear-gradient(to bottom, var(--T-mask-bottom-from-color) var(--T-mask-bottom-from-position), var(--T-mask-bottom-to-color) var(--T-mask-bottom-to-position));--T-mask-bottom-from-color:black;"
-      },
-      {
-        "class": "mask-b-from:transparent",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-bottom:linear-gradient(to bottom, var(--T-mask-bottom-from-color) var(--T-mask-bottom-from-position), var(--T-mask-bottom-to-color) var(--T-mask-bottom-to-position));--T-mask-bottom-from-color:transparent;"
-      },
-      {
-        "class": "mask-b-to:black",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-bottom:linear-gradient(to bottom, var(--T-mask-bottom-from-color) var(--T-mask-bottom-from-position), var(--T-mask-bottom-to-color) var(--T-mask-bottom-to-position));--T-mask-bottom-to-color:black;"
-      },
-      {
-        "class": "mask-b-to:transparent",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-bottom:linear-gradient(to bottom, var(--T-mask-bottom-from-color) var(--T-mask-bottom-from-position), var(--T-mask-bottom-to-color) var(--T-mask-bottom-to-position));--T-mask-bottom-to-color:transparent;"
-      },
-      {
-        "class": "mask-l-from:black",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-left:linear-gradient(to left, var(--T-mask-left-from-color) var(--T-mask-left-from-position), var(--T-mask-left-to-color) var(--T-mask-left-to-position));--T-mask-left-from-color:black;"
-      },
-      {
-        "class": "mask-l-from:transparent",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-left:linear-gradient(to left, var(--T-mask-left-from-color) var(--T-mask-left-from-position), var(--T-mask-left-to-color) var(--T-mask-left-to-position));--T-mask-left-from-color:transparent;"
-      },
-      {
-        "class": "mask-l-to:black",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-left:linear-gradient(to left, var(--T-mask-left-from-color) var(--T-mask-left-from-position), var(--T-mask-left-to-color) var(--T-mask-left-to-position));--T-mask-left-to-color:black;"
-      },
-      {
-        "class": "mask-l-to:transparent",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-left:linear-gradient(to left, var(--T-mask-left-from-color) var(--T-mask-left-from-position), var(--T-mask-left-to-color) var(--T-mask-left-to-position));--T-mask-left-to-color:transparent;"
-      },
-      {
-        "class": "mask-r-from:black",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-right:linear-gradient(to right, var(--T-mask-right-from-color) var(--T-mask-right-from-position), var(--T-mask-right-to-color) var(--T-mask-right-to-position));--T-mask-right-from-color:black;"
-      },
-      {
-        "class": "mask-r-from:transparent",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-right:linear-gradient(to right, var(--T-mask-right-from-color) var(--T-mask-right-from-position), var(--T-mask-right-to-color) var(--T-mask-right-to-position));--T-mask-right-from-color:transparent;"
-      },
-      {
-        "class": "mask-r-to:black",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-right:linear-gradient(to right, var(--T-mask-right-from-color) var(--T-mask-right-from-position), var(--T-mask-right-to-color) var(--T-mask-right-to-position));--T-mask-right-to-color:black;"
-      },
-      {
-        "class": "mask-r-to:transparent",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-right:linear-gradient(to right, var(--T-mask-right-from-color) var(--T-mask-right-from-position), var(--T-mask-right-to-color) var(--T-mask-right-to-position));--T-mask-right-to-color:transparent;"
-      },
-      {
-        "class": "mask-x-from:black",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-left:linear-gradient(to left, var(--T-mask-left-from-color) var(--T-mask-left-from-position), var(--T-mask-left-to-color) var(--T-mask-left-to-position));--T-mask-left-from-color:black;--T-mask-right:linear-gradient(to right, var(--T-mask-right-from-color) var(--T-mask-right-from-position), var(--T-mask-right-to-color) var(--T-mask-right-to-position));--T-mask-right-from-color:black;"
-      },
-      {
-        "class": "mask-x-from:transparent",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-left:linear-gradient(to left, var(--T-mask-left-from-color) var(--T-mask-left-from-position), var(--T-mask-left-to-color) var(--T-mask-left-to-position));--T-mask-left-from-color:transparent;--T-mask-right:linear-gradient(to right, var(--T-mask-right-from-color) var(--T-mask-right-from-position), var(--T-mask-right-to-color) var(--T-mask-right-to-position));--T-mask-right-from-color:transparent;"
-      },
-      {
-        "class": "mask-x-to:black",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-left:linear-gradient(to left, var(--T-mask-left-from-color) var(--T-mask-left-from-position), var(--T-mask-left-to-color) var(--T-mask-left-to-position));--T-mask-left-to-color:black;--T-mask-right:linear-gradient(to right, var(--T-mask-right-from-color) var(--T-mask-right-from-position), var(--T-mask-right-to-color) var(--T-mask-right-to-position));--T-mask-right-to-color:black;"
-      },
-      {
-        "class": "mask-x-to:transparent",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-left:linear-gradient(to left, var(--T-mask-left-from-color) var(--T-mask-left-from-position), var(--T-mask-left-to-color) var(--T-mask-left-to-position));--T-mask-left-to-color:transparent;--T-mask-right:linear-gradient(to right, var(--T-mask-right-from-color) var(--T-mask-right-from-position), var(--T-mask-right-to-color) var(--T-mask-right-to-position));--T-mask-right-to-color:transparent;"
-      },
-      {
-        "class": "mask-y-from:black",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-top:linear-gradient(to top, var(--T-mask-top-from-color) var(--T-mask-top-from-position), var(--T-mask-top-to-color) var(--T-mask-top-to-position));--T-mask-top-from-color:black;--T-mask-bottom:linear-gradient(to bottom, var(--T-mask-bottom-from-color) var(--T-mask-bottom-from-position), var(--T-mask-bottom-to-color) var(--T-mask-bottom-to-position));--T-mask-bottom-from-color:black;"
-      },
-      {
-        "class": "mask-y-from:transparent",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-top:linear-gradient(to top, var(--T-mask-top-from-color) var(--T-mask-top-from-position), var(--T-mask-top-to-color) var(--T-mask-top-to-position));--T-mask-top-from-color:transparent;--T-mask-bottom:linear-gradient(to bottom, var(--T-mask-bottom-from-color) var(--T-mask-bottom-from-position), var(--T-mask-bottom-to-color) var(--T-mask-bottom-to-position));--T-mask-bottom-from-color:transparent;"
-      },
-      {
-        "class": "mask-y-to:black",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-top:linear-gradient(to top, var(--T-mask-top-from-color) var(--T-mask-top-from-position), var(--T-mask-top-to-color) var(--T-mask-top-to-position));--T-mask-top-to-color:black;--T-mask-bottom:linear-gradient(to bottom, var(--T-mask-bottom-from-color) var(--T-mask-bottom-from-position), var(--T-mask-bottom-to-color) var(--T-mask-bottom-to-position));--T-mask-bottom-to-color:black;"
-      },
-      {
-        "class": "mask-y-to:transparent",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-top:linear-gradient(to top, var(--T-mask-top-from-color) var(--T-mask-top-from-position), var(--T-mask-top-to-color) var(--T-mask-top-to-position));--T-mask-top-to-color:transparent;--T-mask-bottom:linear-gradient(to bottom, var(--T-mask-bottom-from-color) var(--T-mask-bottom-from-position), var(--T-mask-bottom-to-color) var(--T-mask-bottom-to-position));--T-mask-bottom-to-color:transparent;"
       }
     ]
   },
