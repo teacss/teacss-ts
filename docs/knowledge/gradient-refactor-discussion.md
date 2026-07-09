@@ -78,7 +78,7 @@ border-via-position:<length-percentage>
 border-to-position:<length-percentage>
 ```
 
-Mask gradients 相关但不完全相同。它们有 alpha-oriented stop behavior、layer composition,以及 physical edge mask family:
+Mask gradients 相关但不完全相同。它们有 alpha-oriented stop behavior、layer composition,以及 mask-only physical edge fade family:
 
 ```txt
 mask-linear
@@ -112,7 +112,7 @@ mask-l-to:
 来自 axis alias 讨论稿的约束需要延续到 gradient 重构:
 
 - `to:` / `at:` 值保持 CSS value side,不改成 TeaCSS 方向码。例如 `g-to:right`、`g-at:top-right`、`g-at:50%_75%` 都使用 CSS 原生方向词。
-- `mask-x/y/t/r/b/l-from/to` 只保留 physical edge / axis,不加 logical edge / axis。
+- `mask-x/y/t/r/b/l-from/to` 保留为 mask-only physical edge fade family,不加 logical edge / axis。
 - 如果新增或重命名 property-side axis family,才使用 TeaCSS 方向码;不要机械替换 CSS value 或 CSS property term。
 
 ## 4. 当前提案快照
@@ -167,7 +167,7 @@ mask-image:repeating-conic
 
 `mask-image:*` 输出 `mask-image:*-gradient(...)` 或 `repeating-*-gradient(...)`。这个决定只覆盖 `mask-image` 的渐变生成;`mask-mode`、`mask-size`、`mask-position`、`mask-repeat`、`mask-composite` 等仍保留为各自 CSS property family,不并入 `g-*` component model。
 
-`mask-x/y/t/r/b/l-from/to` 继续作为 physical edge mask / fade convenience family,不参与通用 `g-*` assembly,也不新增 logical 方向形式。
+`mask-x/y/t/r/b/l-from/to` 保留为 mask-only physical edge fade family。Edge fade 是 mask 特有的可见度效果,不提升为通用 `g-*` component,也不提供 `g-x-from:*`、`g-y-to:*` 或 background / border 对应写法。这组 token 继续只使用 physical `x/y/t/r/b/l`,不新增 logical 方向形式。
 
 ### 4.3 Shared `g-*` Components
 
@@ -329,7 +329,7 @@ bg-image:conic g-stops:[red-500_0deg_90deg,yellow-400_90deg_180deg,green-500_180
 
 ### 7.1 Surface Coverage
 
-已确认: mask gradients 覆盖 `mask-image:linear/radial/conic/repeating-*` 的渐变生成。`g-*/mask` 是 mask-image surface override,但不覆盖其他 mask properties。
+已确认: mask gradients 覆盖 `mask-image:linear/radial/conic/repeating-*` 的渐变生成。`g-*/mask` 是 mask-image surface override,但不覆盖其他 mask properties。`mask-x/y/t/r/b/l-from/to` 保留为 mask-only edge fade family,不进入通用 `g-*` model。
 
 1. Raw arbitrary image functions 是否只交给 property arbitrary value?
    - 例如 `bg-image:[linear-gradient(...)]`、`mask-image:[radial-gradient(...)]` 是否继续作为普通 arbitrary property value,不进入 gradient component assembly?
