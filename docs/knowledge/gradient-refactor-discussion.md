@@ -341,6 +341,8 @@ Global `g-*` tokens serve all gradients at the same time. When multiple gradient
 
 Standalone `g-*` tokens still emit CSS, because TeaCSS utilities generate according to their literal token meaning. A standalone component token should output only gradient component declarations, such as implementation-owned custom properties or equivalent internal declarations. It must not emit a concrete gradient image/source property unless an active surface type token is also present. In other words, `g-to:right` can output the direction component CSS, while `bg-image:linear` is the token that turns the effective components into `background-image:linear-gradient(...)`.
 
+Each active surface supports one assembled gradient layer. TeaCSS does not provide multiple generated gradient layers for the same surface in this model, and repeated type tokens for the same surface should resolve through normal conflict behavior instead of producing a comma-separated image list.
+
 All `g-*` components support `/background`、`/border`、`/mask` and `/mask-border` scope suffixes. Scope names use only these full names; no `bg`、`bd`、`mb` or other short aliases.
 
 Surface-scoped tokens have higher priority than global `g-*` only for their own surface. Scoped override is component-level fallback:for example, `g-0-stop/border:*` overrides `g-0-stop:*` when assembling the border gradient, while `g-1-stop:*` can still fall back from global if `g-1-stop/border:*` is absent. Background、mask 和 mask-border gradient assembly continues using global components unless those surfaces define their own scoped override.
@@ -441,6 +443,8 @@ border-image:linear g-stops/border:[teal-500_0%,pink-500_100%]
 
 已确认: raw arbitrary image functions 继续作为普通 arbitrary property value,不进入 gradient component assembly。例如 `bg-image:[linear-gradient(...)]`、`border-image-source:[linear-gradient(...)]`、`mask-image:[radial-gradient(...)]`、`mask-border-source:[linear-gradient(...)]` 不读取 `g-*` component。
 
+已确认:同一 surface 不支持多个 generated gradient layers。每个 surface 的声明式 assembly 只生成一个 gradient image;同一 surface 上重复出现多个 type token 时,按普通 conflict / merge 行为收敛为一个结果,不生成逗号分隔的多层 image list。
+
 ### 7.2 Scope Syntax And Priority
 
 已确认:
@@ -521,9 +525,10 @@ border-image:linear g-stops/border:[teal-500_0%,pink-500_100%]
 
 ### 7.7 Activation And Multi-Layer
 
-15. 同一 surface 是否支持多个 gradient layers?
-    - 当前讨论更像 single gradient assembly。
-    - 如果未来支持多层,需要新的 layer index 或 list grammar,不建议混入第一版。
+已确认:
+
+- 单独写 `g-*` 而没有 active surface type token 时仍然输出 component CSS,但不输出具体 gradient image/source 属性。
+- 同一 surface 不支持多个 generated gradient layers;如果未来支持多层,需要新的 layer index 或 list grammar,不混入第一版。
 
 ## 8. 后续切 Spec 建议
 
