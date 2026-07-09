@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -9,6 +9,50 @@ import { parseStandardStoryExports } from "./audit-standard-stories.mjs";
 
 const minimumDescriptionLength = 40;
 const colorReferenceHeadings = ["Theme tokens", "CSS color keywords", "Supported forms", "Global keywords"];
+
+const companionStories = [
+  {
+    storyPath: "stories/bases/bases.stories.tsx",
+    exportName: "Condition",
+    displayName: "condition",
+    profile: "reference",
+    requiredText: ["Pseudo-classes", "Relations (group / peer / in)", "Responsive breakpoints", "Container queries", "Negation (@!)", "Selector pieces"],
+  },
+  {
+    storyPath: "stories/bases/bases.stories.tsx",
+    exportName: "Responsive",
+    displayName: "responsive",
+    profile: "reference",
+    requiredText: ["Mobile-first overrides", "Responsive ranges", "Arbitrary breakpoints", "CSS entry configuration", "Container conditions"],
+    minimumMarkers: [{ marker: "data-responsive-example-row", count: 8 }],
+  },
+  {
+    storyPath: "stories/syntax/syntax.stories.tsx",
+    exportName: "Syntax",
+    displayName: "syntax",
+    profile: "reference",
+    minimumMarkers: [
+      { marker: "data-demo-section-row", count: 3 },
+      { marker: 'class="syn-sec"', count: 19 },
+      { marker: 'class="syn-desc"', count: 19 },
+    ],
+  },
+  {
+    storyPath: "stories/colors/colors.stories.tsx",
+    exportName: "Palette",
+    displayName: "palette",
+    profile: "reference",
+    minimumMarkers: [
+      { marker: "data-demo-section-row", count: 3 },
+      { marker: "data-band=", count: 5 },
+      { marker: "data-token=", count: 372 },
+    ],
+  },
+  { storyPath: "stories/concept/introduce.stories.tsx", exportName: "IntroduceStory", displayName: "introduce", profile: "guide", minimumSections: 5, minimumCodeSamples: 4 },
+  { storyPath: "stories/concept/w3c-properties.stories.tsx", exportName: "Coverage", displayName: "coverage", profile: "coverage" },
+  { storyPath: "stories/using/using.stories.tsx", exportName: "Installation", displayName: "installation", profile: "guide", minimumSections: 4, minimumCodeSamples: 4 },
+  { storyPath: "stories/using/editors.stories.tsx", exportName: "Editors", displayName: "editors", profile: "guide", minimumSections: 4, minimumCodeSamples: 3 },
+];
 
 function decodeHtml(value) {
   return value
@@ -31,10 +75,20 @@ function pageTitle(html) {
   return textContent(html.match(/<h2\b[^>]*>([\s\S]*?)<\/h2>/)?.[1] ?? "");
 }
 
+function firstLearningTitle(html) {
+  return textContent(html.match(/<h[12]\b[^>]*>([\s\S]*?)<\/h[12]>/)?.[1] ?? "");
+}
+
 function pageDescription(html) {
   const header = html.match(/<header\b[^>]*>([\s\S]*?)<\/header>/)?.[1] ?? "";
   const paragraph = header.match(/<p\b[^>]*>([\s\S]*?)<\/p>/)?.[1] ?? "";
   return textContent(paragraph.replace(/<a\b[^>]*>[\s\S]*?<\/a>/g, ""));
+}
+
+function learningDescription(html) {
+  const guideLead = html.match(/<p\b[^>]*class="[^"]*guide-lead[^"]*"[^>]*>([\s\S]*?)<\/p>/)?.[1];
+  if (guideLead) return textContent(guideLead.replace(/<a\b[^>]*>[\s\S]*?<\/a>/g, ""));
+  return pageDescription(html);
 }
 
 function coreExamplesHtml(html) {
@@ -57,6 +111,10 @@ function hasCompleteColorReference(html) {
   return colorReferenceHeadings.every((heading) => html.includes(heading));
 }
 
+function countOccurrences(value, marker) {
+  return value.split(marker).length - 1;
+}
+
 export function inspectRenderedStory({ property, displayName, html, hasDemo, exhaustiveValues, colorReference }) {
   const issues = [];
   const hasCoreExamples = html.includes('data-examples-reference="open"');
@@ -77,6 +135,56 @@ export function inspectRenderedStory({ property, displayName, html, hasDemo, exh
 
   if (colorReference && !hasCompleteColorReference(html)) issues.push("color Token reference is not grouped like background-color");
   return issues;
+}
+
+export function inspectRenderedCompanionStory({ displayName, html, profile, minimumSections = 0, minimumCodeSamples = 0, minimumMarkers = [], requiredText = [] }) {
+  const issues = [];
+
+  if (firstLearningTitle(html) !== displayName) issues.push("title does not match the Storybook sidebar name");
+  if (learningDescription(html).length < minimumDescriptionLength) issues.push("description is missing or too short");
+  if (!hasW3cLink(html)) issues.push("W3C learning link is missing");
+
+  if (profile === "reference") {
+    if (!html.includes('data-examples-reference="open"')) issues.push("Core examples section is missing");
+    else if (!hasExplainedCoreGroups(html)) issues.push("Core examples lack titled explanations");
+    if (!html.includes('data-token-reference="collapsed"')) issues.push("Token reference section is missing");
+  }
+
+  if (profile === "guide") {
+    const sectionCount = (html.match(/class="guide-step"/g) ?? []).length;
+    const codeSampleCount = (html.match(/class="guide-code"/g) ?? []).length;
+    if (sectionCount < minimumSections) issues.push("beginner guide steps are incomplete");
+    if (codeSampleCount < minimumCodeSamples) issues.push("beginner code examples are incomplete");
+  }
+
+  if (profile === "coverage") {
+    if (!html.includes('class="w3c-index"') || !html.includes('class="w3c-matrix"')) issues.push("coverage navigation or matrix is missing");
+    if (!["Supported", "Planned", "Not provided", "Pending"].every((label) => html.includes(label))) issues.push("coverage status legend is incomplete");
+    const propertyLinks = [...html.matchAll(/<a\b[^>]*class="[^"]*w3c-property-link[^"]*"[^>]*>/g)].map((match) => match[0].match(/href="([^"]+)"/)?.[1] ?? "");
+    const isOfficialCssSpec = (href) => href.startsWith("https://www.w3.org/") || href.startsWith("https://drafts.csswg.org/");
+    if (!propertyLinks.length || propertyLinks.some((href) => !isOfficialCssSpec(href))) issues.push("coverage property links are incomplete");
+  }
+
+  if (requiredText.some((text) => !html.includes(text)) || minimumMarkers.some(({ marker, count }) => countOccurrences(html, marker) < count)) issues.push("learning categories are incomplete");
+  return issues;
+}
+
+function discoverStoryExports(root) {
+  const storyPaths = [];
+
+  function visit(directory) {
+    for (const entry of readdirSync(directory, { withFileTypes: true })) {
+      const path = resolve(directory, entry.name);
+      if (entry.isDirectory()) visit(path);
+      else if (entry.name.endsWith(".stories.tsx")) storyPaths.push(path);
+    }
+  }
+
+  visit(resolve(root, "stories"));
+  return storyPaths.flatMap((storyPath) => {
+    const relativePath = storyPath.slice(root.length + 1);
+    return [...readFileSync(storyPath, "utf8").matchAll(/^export const ([A-Za-z0-9_]+): Story\b/gm)].map((match) => `${relativePath}#${match[1]}`);
+  });
 }
 
 function isPaletteReference(property, rows) {
@@ -115,6 +223,8 @@ export async function createStoryLearningAudit({ root = process.cwd(), categorie
       });
 
       pages.push({
+        kind: "property",
+        storyPath: `stories/${category}/${category}.stories.tsx`,
         category,
         property: storyExport.property,
         displayName,
@@ -122,6 +232,31 @@ export async function createStoryLearningAudit({ root = process.cwd(), categorie
         issues,
       });
     }
+  }
+
+  for (const companion of companionStories) {
+    const module = await import(pathToFileURL(resolve(root, companion.storyPath)).href);
+    const story = module[companion.exportName];
+    const html = story?.render ? renderStory(story) : "";
+    const issues = inspectRenderedCompanionStory({ ...companion, html });
+
+    pages.push({
+      kind: "companion",
+      storyPath: companion.storyPath,
+      category: companion.storyPath.split("/")[1],
+      property: companion.displayName,
+      displayName: companion.displayName,
+      exportName: companion.exportName,
+      issues,
+    });
+  }
+
+  const discoveredStoryExports = discoverStoryExports(root);
+  const auditedStoryExports = new Set(pages.map((page) => `${page.storyPath}#${page.exportName}`));
+  for (const storyId of discoveredStoryExports) {
+    if (auditedStoryExports.has(storyId)) continue;
+    const [storyPath, exportName] = storyId.split("#");
+    pages.push({ kind: "inventory", storyPath, category: "inventory", property: exportName, displayName: exportName, exportName, issues: ["Story export is missing from the learning audit"] });
   }
 
   const failures = pages.filter((page) => page.issues.length);
@@ -133,6 +268,9 @@ export async function createStoryLearningAudit({ root = process.cwd(), categorie
   return {
     summary: {
       pages: pages.length,
+      discoveredPages: discoveredStoryExports.length,
+      propertyPages: pages.filter((page) => page.kind === "property").length,
+      companionPages: pages.filter((page) => page.kind === "companion").length,
       passing: pages.length - failures.length,
       failing: failures.length,
       issueCounts,
@@ -143,7 +281,20 @@ export async function createStoryLearningAudit({ root = process.cwd(), categorie
 }
 
 export function storyLearningAuditToMarkdown(audit) {
-  const lines = ["# Story Learning Audit", "", `- Standard property pages: ${audit.summary.pages}`, `- Passing: ${audit.summary.passing}`, `- Failing: ${audit.summary.failing}`, "", "## Issues", "", ...Object.entries(audit.summary.issueCounts).map(([issue, count]) => `- ${issue}: ${count}`)];
+  const lines = [
+    "# Story Learning Audit",
+    "",
+    `- All Storybook pages: ${audit.summary.pages}`,
+    `- Discovered Story exports: ${audit.summary.discoveredPages}`,
+    `- Standard property pages: ${audit.summary.propertyPages}`,
+    `- Concept and guide pages: ${audit.summary.companionPages}`,
+    `- Passing: ${audit.summary.passing}`,
+    `- Failing: ${audit.summary.failing}`,
+    "",
+    "## Issues",
+    "",
+    ...Object.entries(audit.summary.issueCounts).map(([issue, count]) => `- ${issue}: ${count}`),
+  ];
 
   if (audit.failures.length) {
     lines.push("", "## Failing pages", "", ...audit.failures.map((page) => `- ${page.category}/${page.displayName}: ${page.issues.join("; ")}`));

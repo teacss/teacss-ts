@@ -1,15 +1,18 @@
 // concept/installation - install, configure the CSS entry, add the build
 // plugin, write classes.
 
-import { cssEntryExample, GuideCard, GuideCode, GuidePage, GuideStep, packageEntryExample } from "../_shared/GuideDocs";
+import { cssEntryExample, GuideCard, GuideCode, GuidePage, GuideStep, GuideW3cLink, packageEntryExample } from "../_shared/GuideDocs";
 
 export function Using() {
   return (
     <GuidePage>
       <header className="guide-header">
         <p className="guide-eyebrow">Started / installation</p>
-        <h1 className="guide-title">Install TeaCSS</h1>
-        <p className="guide-lead">Set up TeaCSS in four predictable pieces: install the package, declare a CSS entry, connect the build integration, then write class strings that read like CSS declarations.</p>
+        <h1 className="guide-title">installation</h1>
+        <p className="guide-lead">
+          Set up TeaCSS in four predictable pieces: install the package, declare a CSS entry, connect the build integration, then write class strings that read like CSS declarations. The CSS entry follows ordinary stylesheet parsing defined by{" "}
+          <GuideW3cLink href="https://www.w3.org/TR/css-syntax-3/">W3C CSS Syntax</GuideW3cLink>.
+        </p>
         <section className="guide-summary" aria-label="TeaCSS setup summary">
           <div className="guide-summary-item">
             <span className="guide-summary-label">package</span>

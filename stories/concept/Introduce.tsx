@@ -1,6 +1,6 @@
 // concept/introduce - README-aligned introduction for TeaCSS.
 
-import { GuideCard, GuideCode, GuidePage, GuideStep, minimalCssEntryExample } from "../_shared/GuideDocs";
+import { GuideCard, GuideCode, GuidePage, GuideStep, GuideW3cLink, minimalCssEntryExample } from "../_shared/GuideDocs";
 
 const principles = [
   ["Predictability over brevity", "A model should be able to infer the emitted CSS from the source token."],
@@ -19,10 +19,14 @@ const markupExample = ['<button class="p:4 bg-color:red-500 text-color:white bg-
 export function Introduce() {
   return (
     <GuidePage>
-      <h1 className="guide-title">Introduce TeaCSS</h1>
-      <p className="guide-lead">
-        TeaCSS is an <span className="guide-strong">LLM-friendly atomic CSS toolkit</span>. Utility classes read like CSS declarations, so humans can review them and large language models can generate, validate, and reason about them with fewer hidden rules.
-      </p>
+      <header className="guide-header">
+        <p className="guide-eyebrow">concept / introduce</p>
+        <h1 className="guide-title">introduce</h1>
+        <p className="guide-lead">
+          TeaCSS is an <span className="guide-strong">LLM-friendly atomic CSS toolkit</span>. Utility classes read like CSS declarations, so humans can review them and large language models can generate, validate, and reason about them with fewer hidden rules. TeaCSS borrows its declaration-shaped mental model from the{" "}
+          <GuideW3cLink href="https://www.w3.org/TR/css-syntax-3/">W3C CSS Syntax specification</GuideW3cLink>.
+        </p>
+      </header>
 
       <div className="guide-summary">
         <div className="guide-summary-item">

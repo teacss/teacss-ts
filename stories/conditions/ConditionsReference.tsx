@@ -165,7 +165,11 @@ export function ConditionsReference(): ReactNode {
       intro={
         <>
           The <code style={{ fontFamily: mono }}>@</code> condition axis: every selector, state, or environment relative to the classed element. Stack conditions with more <code style={{ fontFamily: mono }}>@</code>, negate with <code style={{ fontFamily: mono }}>@!</code>, and read{" "}
-          <code style={{ fontFamily: mono }}>&</code> as the styled element.
+          <code style={{ fontFamily: mono }}>&</code> as the styled element. TeaCSS selector conditions map to the matching model in{" "}
+          <a href="https://www.w3.org/TR/selectors-4/" target="_blank" rel="noreferrer" style={{ color: accent }}>
+            W3C Selectors Level 4
+          </a>
+          .
         </>
       }
       reference={reference}

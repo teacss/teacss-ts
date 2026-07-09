@@ -280,7 +280,11 @@ export function ResponsiveDemo(): ReactNode {
       intro={
         <>
           TeaCSS is <strong>mobile-first</strong>. A bare utility applies at every size; append a breakpoint condition — <Chip>@xs</Chip> <Chip>@sm</Chip> <Chip>@md</Chip> <Chip>@lg</Chip> <Chip>@xl</Chip> — and it takes effect at that width <em>and up</em>. It's just the <code style={{ fontFamily: mono }}>@</code>{" "}
-          condition axis: <Chip>w:16 h:16 w:32@md h:32@md</Chip>. Resize the window to watch the demos change.
+          condition axis: <Chip>w:16 h:16 w:32@md h:32@md</Chip>. Resize the window to watch the demos change. Breakpoint conditions follow the width-query model in{" "}
+          <a href="https://www.w3.org/TR/mediaqueries-5/" target="_blank" rel="noreferrer" style={{ color: accent }}>
+            W3C Media Queries Level 5
+          </a>
+          .
         </>
       }
       examplesNote="Each example focuses on one responsive authoring form: viewport breakpoints, mobile-first overrides, ranges, arbitrary widths, CSS entry configuration, and container conditions."

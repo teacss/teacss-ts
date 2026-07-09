@@ -1,7 +1,7 @@
 // concept/coverage - W3C CSS property coverage matrix for TeaCSS.
 
 import type { ReactNode } from "react";
-import { GuidePage } from "../_shared/GuideDocs";
+import { GuidePage, GuideW3cLink } from "../_shared/GuideDocs";
 import { type W3cTeaCssCoverage, w3cPropertyCoverageGroups, w3cPropertyCoverageSnapshotAt, w3cPropertyCoverageSummary } from "./w3cPropertyCoverage";
 
 const statusLabels: Record<W3cTeaCssCoverage, string> = {
@@ -349,8 +349,11 @@ export function W3cProperties() {
 
       <header className="guide-header">
         <p className="guide-eyebrow">concept / coverage</p>
-        <h1 className="guide-title">Coverage</h1>
-        <p className="guide-lead">A grouped index of W3C CSS properties, TeaCSS coverage decisions, and the primary TeaCSS writing form for supported entries. The matrix follows the W3C spec/module grouping maintained by the Storybook coverage data.</p>
+        <h1 className="guide-title">coverage</h1>
+        <p className="guide-lead">
+          A grouped index of W3C CSS properties, TeaCSS coverage decisions, and the primary TeaCSS writing form for supported entries. The matrix follows the module grouping represented by the <GuideW3cLink href="https://www.w3.org/TR/css-2023/">W3C CSS Snapshot</GuideW3cLink> and links every property to its defining
+          specification.
+        </p>
         <div className="guide-summary">
           <div className="guide-summary-item">
             <span className="guide-summary-label">W3C properties</span>

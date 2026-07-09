@@ -1,6 +1,7 @@
 import { type CSSProperties, type ReactNode, useState } from "react";
 import { colors } from "../../packages-presets/preset-standard/src/themes/colors";
 import { modes } from "../../packages-presets/preset-standard/src/themes/modes";
+import { DemoCanvasWithReference, DemoSection } from "../_shared/DemoCanvas";
 
 // A Radix-style color reference (radix-ui.com/colors): every named family as a
 // 12-step row, rendered from the palette source. Light/dark is driven by the
@@ -73,34 +74,26 @@ function CompactHeader({ tone, title, note, aside }: { tone: Tone; title: string
   );
 }
 
-function Header({ tone }: { tone: Tone }) {
+function PaletteStats({ tone }: { tone: Tone }) {
   const statRow: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 8 };
   const statPill: CSSProperties = { display: "inline-flex", gap: 6, alignItems: "baseline", border: `1px solid ${tone.hairline}`, padding: "4px 8px", fontFamily: mono, fontSize: 12, color: tone.muted, background: tone.panel };
   const statValue: CSSProperties = { color: tone.foreground };
 
   return (
-    <header style={{ display: "grid", gap: 10, paddingBottom: 14, borderBottom: `1px solid ${tone.hairline}` }}>
-      <div style={{ display: "grid", gap: 6 }}>
-        <h2 style={{ margin: 0, fontSize: 20, fontWeight: 650, letterSpacing: 0, color: tone.foreground }}>Palette</h2>
-        <p style={{ margin: 0, fontSize: 13.5, lineHeight: 1.6, color: tone.muted, maxWidth: "70ch" }}>
-          Named TeaCSS colors in radix-ui.com/colors order. Use the same value after any color prefix: <code style={{ fontFamily: mono }}>bg-color:red-500</code>, <code style={{ fontFamily: mono }}>border-color:blue-600</code>, <code style={{ fontFamily: mono }}>text-color:slate-950</code>.
-        </p>
-      </div>
-      <div style={statRow}>
-        <span style={statPill}>
-          <span style={statValue}>{familyCount}</span>
-          <span>families</span>
-        </span>
-        <span style={statPill}>
-          <span style={statValue}>{STEPS.length}</span>
-          <span>steps each</span>
-        </span>
-        <span style={statPill}>
-          <span style={statValue}>{swatchCount}</span>
-          <span>swatches</span>
-        </span>
-      </div>
-    </header>
+    <section style={statRow} aria-label="palette totals">
+      <span style={statPill}>
+        <span style={statValue}>{familyCount}</span>
+        <span>families</span>
+      </span>
+      <span style={statPill}>
+        <span style={statValue}>{STEPS.length}</span>
+        <span>steps each</span>
+      </span>
+      <span style={statPill}>
+        <span style={statValue}>{swatchCount}</span>
+        <span>swatches</span>
+      </span>
+    </section>
   );
 }
 
@@ -173,12 +166,53 @@ function PaletteGrid({ dark, tone, copiedToken, onCopied }: { dark: boolean; ton
 export function ColorsPalette({ dark = false }: { dark?: boolean }) {
   const [copiedToken, setCopiedToken] = useState("");
   const tone = toneFor(dark);
+  const red500 = rampOf("red", dark)["500"];
+  const blue600 = rampOf("blue", dark)["600"];
+  const slate100 = rampOf("slate", dark)["100"];
+  const slate950 = rampOf("slate", dark)["950"];
+  const sampleGrid: CSSProperties = { display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))", gap: 8 };
+  const sample: CSSProperties = { minHeight: 72, padding: 12, display: "grid", alignContent: "end", fontFamily: mono, fontSize: 12, border: `1px solid ${tone.hairline}` };
+  const reference = (
+    <div style={{ display: "grid", gap: 16, minWidth: 0 }}>
+      <PaletteStats tone={tone} />
+      <PaletteGrid dark={dark} tone={tone} copiedToken={copiedToken} onCopied={setCopiedToken} />
+    </div>
+  );
 
   return (
     <section style={{ display: "grid", gap: 20, fontFamily: sans, color: tone.foreground, width: "100%", minWidth: 0, background: tone.background, padding: "8px 0 0" }}>
-      <Header tone={tone} />
-      <BandGuide tone={tone} />
-      <PaletteGrid dark={dark} tone={tone} copiedToken={copiedToken} onCopied={setCopiedToken} />
+      <DemoCanvasWithReference
+        title="palette"
+        intro={
+          <>
+            TeaCSS provides 31 named color families with 12 purpose-oriented steps each. Reuse the same family-step token after any color property prefix, and choose a step by its intended role rather than by memorizing a hex value. Color values follow the{" "}
+            <a href="https://www.w3.org/TR/css-color-4/" target="_blank" rel="noreferrer">
+              W3C CSS Color specification
+            </a>
+            .
+          </>
+        }
+        examplesNote="Learn the palette in two dimensions: the property prefix decides what is colored, while the family and numbered step choose the color and intended contrast role."
+        reference={reference}
+        referenceNote={`All ${swatchCount} theme tokens grouped by ${familyCount} color families and the shared 12-step usage bands. Click any swatch to copy its bg-color class.`}
+      >
+        <DemoSection label="bg-color:gray-100 … text-color:slate-950" note="The numbered bands have the same purpose in every family: low steps for surfaces, middle steps for interaction and borders, solid steps for fills, and high steps for text.">
+          <BandGuide tone={tone} />
+        </DemoSection>
+        <DemoSection label="bg-color:red-500 / border-color:blue-600 / text-color:slate-950" note="Keep the family-step value and change only the property prefix. This makes one palette usable for backgrounds, borders, text, outlines, decorations, and every other color rule.">
+          <div style={sampleGrid}>
+            <div style={{ ...sample, color: "#18181b", background: red500 }}>bg-color:red-500</div>
+            <div style={{ ...sample, borderColor: blue600 }}>border-color:blue-600</div>
+            <div style={{ ...sample, color: slate950, background: slate100 }}>text-color:slate-950</div>
+          </div>
+        </DemoSection>
+        <DemoSection label="bg-color:red-500/50" note="Append /opacity to a theme color when the same hue needs controlled transparency. The base token remains red-500; /50 applies 50% alpha.">
+          <div style={{ ...sample, position: "relative", overflow: "hidden", background: "repeating-linear-gradient(45deg, #fff 0 8px, #e5e7eb 8px 16px)" }}>
+            <div style={{ position: "absolute", inset: 0, background: `color-mix(in oklab, ${red500} 50%, transparent)` }} />
+            <code style={{ position: "relative", color: "#18181b" }}>50% opacity</code>
+          </div>
+        </DemoSection>
+      </DemoCanvasWithReference>
     </section>
   );
 }

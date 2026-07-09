@@ -1,12 +1,18 @@
 // concept/editors - editor setup and language tooling overview.
 
-import { GuideCard, GuideCode, GuidePage, GuideStep, minimalCssEntryExample, packageEntryExample } from "../_shared/GuideDocs";
+import { GuideCard, GuideCode, GuidePage, GuideStep, GuideW3cLink, minimalCssEntryExample, packageEntryExample } from "../_shared/GuideDocs";
 
 export function Editors() {
   return (
     <GuidePage>
-      <h1 className="guide-title">Editors</h1>
-      <p className="guide-lead">TeaCSS editor support reads the same CSS entry as the build pipeline. That means completions, hover previews, color swatches, references, and token highlighting are based on the utilities your project can actually generate.</p>
+      <header className="guide-header">
+        <p className="guide-eyebrow">concept / editors</p>
+        <h1 className="guide-title">editors</h1>
+        <p className="guide-lead">
+          TeaCSS editor support reads the same CSS entry as the build pipeline. That means completions, hover previews, color swatches, references, and token highlighting are based on the utilities your project can actually generate. Its declaration-aware highlighting follows the token model defined by{" "}
+          <GuideW3cLink href="https://www.w3.org/TR/css-syntax-3/">W3C CSS Syntax</GuideW3cLink>.
+        </p>
+      </header>
 
       <GuideStep n={1} title="Enable TeaCSS language support">
         <p className="guide-p">Use the TeaCSS VS Code extension when it is available in your workspace or distributed by your team. The extension bundles the language server and engine, so your app does not need local editor-only dependencies.</p>

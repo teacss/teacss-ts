@@ -59,6 +59,7 @@ stories/
 - Storybook's own static styling should use TeaCSS utilities from `@teacss/preset-standard`; do not add a docs-only preset, Tailwind syntax, CSS modules, or a styling dependency for gallery chrome.
 - Inline `style` is allowed when the value is example data: CSS custom properties, dynamic dimensions, generated swatch colors, anchor/diagram geometry, complex background images, or selector/at-rule behavior that belongs in CSS.
 - Standard property pages must keep the order title → `Core examples` → `Token reference`. `Core examples` stays open by default; `Token reference` stays collapsed by default and must include every generated `data-token` row for the page.
+- Every visible page title must exactly match its Storybook sidebar name, and every introduction must explain the learning goal and link to the corresponding W3C CSS material. Concept reference pages such as `syntax`, `palette`, `condition`, and `responsive` use the same open `Core examples` and collapsed `Token reference` structure; task guides use numbered steps and runnable code samples instead of inventing token tables.
 - Adding or removing a rule means updating `stories/_vocab/categories.ts`, the matching story file, and then re-running `gen:vocab` (also runs inside `docs:build`). Updating syntax highlighting examples means re-running `gen:syntax`.
 - These are TeaCSS utilities — no source attribution. Canonical list: [`../knowledge/vocabulary.md`](../knowledge/vocabulary.md).
 
@@ -69,6 +70,7 @@ stories/
 - `bun run gen:w3c-css` — refreshes Storybook's local W3C/CSSWG property definition links from the official W3C CSS property index JSON.
 - `bun run check:generated` — verifies committed generated Storybook data is fresh.
 - `bun run audit:stories` — reports Standard category/page/token counts, static story alignment, and pages that still need authored `Core examples`.
+- `bun run audit:learning` — discovers every Story export, renders every property and concept/guide page, and checks the title, introduction, W3C link, explained examples, complete small value sets, color grouping, and page-specific learning categories.
 - `bun run scripts/check-demo-classes.mjs` — renders Storybook stories and checks authored/generated demo tokens still emit CSS and tooltip CSS stays aligned.
 - `bunx tsc -p tsconfig.json --noEmit` — clean.
 - `bun run docs:start` (`:3000`) — `standard/<group>` shows one page per property, each with its demo (if any) above its token reference, no console errors.

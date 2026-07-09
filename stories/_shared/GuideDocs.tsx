@@ -40,6 +40,7 @@ export const guideStyles = `
 .guide-eyebrow { margin: 0; font-family: ${mono}; font-size: 12px; font-weight: 650; color: var(--guide-accent); }
 .guide-title { margin: 0; font-size: 28px; font-weight: 700; letter-spacing: 0; line-height: 1.18; }
 .guide-lead { margin: 0; font-size: 14px; color: var(--guide-muted); max-width: 75ch; }
+.guide-link { color: var(--guide-accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
 .guide-lead code,
 .guide-p code,
 .guide-list code,
@@ -109,6 +110,14 @@ export function GuidePage({ children, className }: { children: ReactNode; classN
       <style>{guideStyles}</style>
       {children}
     </div>
+  );
+}
+
+export function GuideW3cLink({ children, href }: { children: ReactNode; href: string }) {
+  return (
+    <a className="guide-link" href={href} target="_blank" rel="noreferrer">
+      {children}
+    </a>
   );
 }
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { createStoryLearningAudit, inspectRenderedStory } from "./audit-story-learning.mjs";
+import { createStoryLearningAudit, inspectRenderedCompanionStory, inspectRenderedStory } from "./audit-story-learning.mjs";
 
 const completeHtml = `
   <section>
@@ -53,13 +53,52 @@ describe("inspectRenderedStory", () => {
   });
 });
 
+describe("inspectRenderedCompanionStory", () => {
+  it("accepts a complete concept reference page", () => {
+    expect(
+      inspectRenderedCompanionStory({
+        displayName: "responsive",
+        html: completeHtml.replaceAll("display", "responsive"),
+        profile: "reference",
+      }),
+    ).toEqual([]);
+  });
+
+  it("reports missing concept learning structure", () => {
+    expect(
+      inspectRenderedCompanionStory({
+        displayName: "installation",
+        html: '<h1>Install TeaCSS</h1><p class="guide-lead">Short.</p>',
+        profile: "guide",
+        minimumSections: 4,
+        minimumCodeSamples: 3,
+      }),
+    ).toEqual(["title does not match the Storybook sidebar name", "description is missing or too short", "W3C learning link is missing", "beginner guide steps are incomplete", "beginner code examples are incomplete"]);
+  });
+
+  it("reports an incomplete page-specific category review", () => {
+    expect(
+      inspectRenderedCompanionStory({
+        displayName: "responsive",
+        html: completeHtml.replaceAll("display", "responsive"),
+        profile: "reference",
+        requiredText: ["Container conditions"],
+        minimumMarkers: [{ marker: "data-responsive-example-row", count: 8 }],
+      }),
+    ).toEqual(["learning categories are incomplete"]);
+  });
+});
+
 describe("Storybook learning surface", () => {
-  it("passes every standard property page through the rendered learning audit", async () => {
+  it("passes every Storybook page through the rendered learning audit", async () => {
     const audit = await createStoryLearningAudit();
 
     expect(audit.summary).toEqual({
-      pages: 482,
-      passing: 482,
+      pages: 490,
+      discoveredPages: 490,
+      propertyPages: 482,
+      companionPages: 8,
+      passing: 490,
       failing: 0,
       issueCounts: {},
     });

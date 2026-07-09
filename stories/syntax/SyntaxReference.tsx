@@ -5,6 +5,7 @@
 // `syn-*` class names carry no colon, so the TeaCSS scanner ignores them.
 
 import type { CSSProperties, ReactNode } from "react";
+import { DemoCanvasWithReference, DemoSection } from "../_shared/DemoCanvas";
 import data from "./segments.generated.json";
 import { SYNTAX_COLOR_STYLE, SYNTAX_COLOR_VARS, type SyntaxColorRole } from "./syntaxColors";
 
@@ -31,20 +32,40 @@ const sans = "ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif";
 const styles = `
 ${SYNTAX_COLOR_STYLE}
 .syn-root { font-family: ${sans}; color: var(--color-foreground); max-width: 920px; }
-.syn-head { display: grid; gap: 6px; margin: 0 0 14px; }
-.syn-title { margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -0.01em; }
-.syn-sub { margin: 0; font-size: 13px; line-height: 1.6; color: color-mix(in oklab, currentColor 56%, transparent); max-width: 70ch; }
 .syn-legend { display: flex; flex-wrap: wrap; gap: 8px 14px; font-family: ${mono}; font-size: 11.5px; margin: 0 0 12px; }
 .syn-key { display: flex; align-items: center; gap: 7px; color: color-mix(in oklab, currentColor 60%, transparent); }
 .syn-swatch { width: 11px; height: 11px; }
 .syn-panel { background: var(--syntax-panel-background); padding: 2px 18px 14px; border: 1px solid var(--syntax-panel-border); }
 .syn-sec { display: grid; gap: 7px; padding: 11px 0; border-top: 1px solid var(--syntax-section-border); }
 .syn-sec:first-child { border-top: 0; }
-.syn-label { font-family: ${sans}; font-size: 11px; color: var(--syntax-label-color); }
+.syn-label { margin: 0; font-family: ${sans}; font-size: 12px; font-weight: 650; color: var(--syntax-label-color); }
+.syn-desc { margin: 0; font-family: ${sans}; font-size: 11.5px; line-height: 1.45; color: var(--syntax-count-color); }
 .syn-count { color: var(--syntax-count-color); }
 .syn-row { display: flex; flex-wrap: wrap; gap: 6px 18px; font-family: ${mono}; font-size: 12.5px; line-height: 1.5; }
 .syn-tok { white-space: nowrap; }
 `;
+
+const SECTION_DESCRIPTIONS: Record<string, string> = {
+  "Declarations & values": "The basic property:value shape, including theme values, fractions, and multi-part CSS values.",
+  "Arbitrary values  [ ]": "Bracket syntax preserves a one-off CSS value while underscores stand in for spaces.",
+  "Important & variables": "A trailing ! raises cascade priority; $ reads a named variable from the configured theme.",
+  "Bare-value utilities": "A few predictable utilities omit the colon because their single value is part of the utility name.",
+  "Pseudo-classes": "Append a named state after @ to apply the declaration only while that pseudo-class matches.",
+  "Pseudo-class functions  ( )": "Functional pseudo-classes put their argument in brackets so the full token stays class-safe.",
+  "Element state": "Element-state conditions target built-in states such as open and inert.",
+  "Pseudo-elements  :::": "Use @::name when the declaration should style a pseudo-element of the classed element.",
+  "Own class / id & combinators": "Selector pieces after @ target the subject, a child, descendant, or sibling.",
+  "Relations: group / peer / in": "Relationship conditions react to an ancestor, sibling, or containing element state.",
+  "Attributes: aria / data": "ARIA and data conditions turn accessible or application state into attribute selectors.",
+  "Direction & media / mode": "Direction and environment conditions wrap or qualify the same declaration.",
+  "Responsive breakpoints": "Named and arbitrary viewport conditions apply utilities within min/max width ranges.",
+  "Container queries": "Container conditions respond to the nearest query container instead of the viewport.",
+  "At-rules (pass-through)": "Functional at-rule conditions preserve explicit media, supports, or container queries.",
+  "Negation  @!": "Prefix a condition with ! to express the opposite selector or environment query.",
+  "Stacked conditions (AND)": "Multiple @ suffixes are an AND chain: every condition must match.",
+  "Multiple relations": "Named relations can be chained when more than one surrounding state must match.",
+  "Variant groups  { ; }": "Braces group several declarations so one shared condition is written only once.",
+};
 
 function Chip({ token }: { token: Token }): ReactNode {
   return (
@@ -58,42 +79,90 @@ function Chip({ token }: { token: Token }): ReactNode {
   );
 }
 
-export function SyntaxReference(): ReactNode {
-  const sections = data as Section[];
-  const total = sections.reduce((n, s) => n + s.tokens.length, 0);
+function tokenByText(sections: Section[], text: string): Token {
+  const token = sections.flatMap((section) => section.tokens).find((candidate) => candidate.text === text);
+  if (!token) throw new Error(`Missing generated syntax example: ${text}`);
+  return token;
+}
+
+function TokenPreview({ token }: { token: Token }) {
+  return (
+    <div style={{ border: "1px solid color-mix(in oklab, currentColor 12%, transparent)", background: "var(--syntax-panel-background)", padding: 14, fontFamily: mono, fontSize: 14, overflowX: "auto" }}>
+      <Chip token={token} />
+    </div>
+  );
+}
+
+function SyntaxCatalog({ sections, total }: { sections: Section[]; total: number }) {
   const wrap: CSSProperties = { display: "grid", gap: 4 };
+
   return (
     <div className="syn-root">
       <style>{styles}</style>
-      <header className="syn-head">
-        <h2 className="syn-title">Syntax</h2>
-        <p className="syn-sub">
-          How the TeaCSS editor extension colors a utility. Every token is split into its grammatical parts — property, value, conditions, and the punctuation that joins them — and tinted by role from the same light/dark palettes used in VS Code. {total} examples across {sections.length} groups, decomposed by the real
-          language-service tokenizer.
-        </p>
-      </header>
-      <div className="syn-legend">
+      <p style={{ margin: "0 0 12px", fontSize: 12.5, color: "color-mix(in oklab, currentColor 58%, transparent)" }}>
+        {total} generated examples across {sections.length} grammar groups. Colors come from the same tokenizer and light/dark palettes used by the TeaCSS VS Code extension.
+      </p>
+      <aside className="syn-legend" aria-label="syntax color legend">
         {LEGEND.map(([role, label]) => (
           <span className="syn-key" key={role}>
             <span className="syn-swatch" style={{ background: SYNTAX_COLOR_VARS[role] }} />
             {label}
           </span>
         ))}
-      </div>
+      </aside>
       <div className="syn-panel" style={wrap}>
-        {sections.map((sec) => (
-          <section className="syn-sec" key={sec.label}>
-            <div className="syn-label">
-              {sec.label} <span className="syn-count">· {sec.tokens.length}</span>
+        {sections.map((section) => (
+          <section className="syn-sec" key={section.label}>
+            <div>
+              <h3 className="syn-label">
+                {section.label} <span className="syn-count">· {section.tokens.length}</span>
+              </h3>
+              <p className="syn-desc">{SECTION_DESCRIPTIONS[section.label]}</p>
             </div>
             <div className="syn-row">
-              {sec.tokens.map((tok) => (
-                <Chip token={tok} key={tok.text} />
+              {section.tokens.map((token) => (
+                <Chip token={token} key={token.text} />
               ))}
             </div>
           </section>
         ))}
       </div>
     </div>
+  );
+}
+
+export function SyntaxReference(): ReactNode {
+  const sections = data as Section[];
+  const total = sections.reduce((n, s) => n + s.tokens.length, 0);
+  const declaration = tokenByText(sections, "bg-color:red-500");
+  const stacked = tokenByText(sections, "bg-color:red-500@hover@md");
+  const group = tokenByText(sections, "{p:4;text-color:red-500}@hover");
+
+  return (
+    <DemoCanvasWithReference
+      title="syntax"
+      intro={
+        <>
+          TeaCSS utilities use a predictable declaration-shaped grammar. The editor tokenizer separates property, value, importance, conditions, selector pieces, and groups using the same color roles shown below. This model is grounded in the{" "}
+          <a href="https://www.w3.org/TR/css-syntax-3/" target="_blank" rel="noreferrer">
+            W3C CSS Syntax specification
+          </a>
+          .
+        </>
+      }
+      examplesNote="Read the three forms in order: one declaration, a declaration with an AND condition chain, then several declarations sharing one condition."
+      reference={<SyntaxCatalog sections={sections} total={total} />}
+      referenceNote={`All ${total} generated syntax examples, grouped by the grammar feature they teach and colored by the real language-service tokenizer.`}
+    >
+      <DemoSection label={declaration.text} note="The colon separates the property prefix from its value: bg-color maps to background-color, and red-500 selects one theme color token.">
+        <TokenPreview token={declaration} />
+      </DemoSection>
+      <DemoSection label={stacked.text} note="Each @ suffix adds a condition. This utility applies only while hover matches and the viewport is at least the md breakpoint.">
+        <TokenPreview token={stacked} />
+      </DemoSection>
+      <DemoSection label={group.text} note="Braces collect multiple property:value declarations; the trailing @hover condition applies to every declaration inside the group.">
+        <TokenPreview token={group} />
+      </DemoSection>
+    </DemoCanvasWithReference>
   );
 }
