@@ -181,6 +181,11 @@ mask-border-image:repeating-conic
 
 ### 4.3 Shared `g-*` Components
 
+Source grammar notes:
+
+- [CSS Images 4 gradients](https://drafts.csswg.org/css-images-4/#gradients) allow the same `<color-interpolation-method>` component on linear, radial and conic gradients. Radial gradients additionally accept `<radial-shape> || <radial-size>` plus `at <position>`.
+- [CSS Color 4 color interpolation](https://www.w3.org/TR/css-color-4/#interpolation-space) defines `<color-interpolation-method>` as `in <rectangular-color-space>` or `in <polar-color-space> <hue-interpolation-method>?`.
+
 Direction / position:
 
 ```txt
@@ -196,28 +201,67 @@ g-at:<css-position> = radial / conic center position
 Radial shape / size:
 
 ```txt
-g-shape:circle = radial circle shape
-g-shape:ellipse = radial ellipse shape
-g-size:closest-side = radial closest-side size
-g-size:closest-corner = radial closest-corner size
-g-size:farthest-side = radial farthest-side size
-g-size:farthest-corner = radial farthest-corner size
+g-shape:circle = radial circle ending shape
+g-shape:ellipse = radial ellipse ending shape
+
+g-size:closest-side = radial closest-side extent
+g-size:farthest-side = radial farthest-side extent
+g-size:closest-corner = radial closest-corner extent
+g-size:farthest-corner = radial farthest-corner extent
+g-size:<length-percentage> = one explicit radial size
+g-size:[<length-percentage>_<length-percentage>] = two explicit radial sizes
+g-size:[<radial-extent>_<radial-extent>] = two radial extent keywords
 ```
+
+`g-shape:*` and `g-size:*` are radial-only geometry components. They are consumed by `radial` / `repeating-radial` surfaces and ignored by linear / conic assembly. If no radial surface is active, these tokens should not create gradient image output by themselves.
+
+`g-shape:*` covers the full CSS `<radial-shape>` value set: `circle` and `ellipse`.
+
+`g-size:*` covers the CSS Images 4 `<radial-size>` value set:
+
+- one or two `<radial-extent>` keywords: `closest-side`、`farthest-side`、`closest-corner`、`farthest-corner`;
+- one or two non-negative `<length-percentage>` values, including `0`, lengths such as `40px`, percentages such as `50%`, and bracketed compound values such as `[40px_60%]`.
+
+When assembling a radial gradient, TeaCSS should emit one canonical CSS order before stops. The proposed order is `in space/hue shape size at position`, matching CSS Images examples while still keeping component output predictable. If `g-shape:*` is absent, CSS radial shape defaults apply. In CSS Images 4, a single explicit size can produce a circle, while two-component sizes are invalid with `circle` and otherwise describe the horizontal and vertical ellipse radii.
 
 Interpolation:
 
 ```txt
+g-space:srgb = rectangular srgb interpolation space
+g-space:srgb-linear = rectangular srgb-linear interpolation space
+g-space:display-p3 = rectangular display-p3 interpolation space
+g-space:display-p3-linear = rectangular display-p3-linear interpolation space
+g-space:a98-rgb = rectangular a98-rgb interpolation space
+g-space:prophoto-rgb = rectangular prophoto-rgb interpolation space
+g-space:rec2020 = rectangular rec2020 interpolation space
+g-space:lab = rectangular lab interpolation space
 g-space:oklab = oklab interpolation space
-g-space:oklch = oklch interpolation space
-g-space:srgb = srgb interpolation space
+g-space:xyz = rectangular xyz interpolation space
+g-space:xyz-d50 = rectangular xyz-d50 interpolation space
+g-space:xyz-d65 = rectangular xyz-d65 interpolation space
+
 g-space:hsl = hsl interpolation space
+g-space:hwb = hwb interpolation space
 g-space:lch = lch interpolation space
+g-space:oklch = oklch interpolation space
 
 g-hue:shorter = shorter hue interpolation
 g-hue:longer = longer hue interpolation
 g-hue:increasing = increasing hue interpolation
 g-hue:decreasing = decreasing hue interpolation
 ```
+
+`g-space:*` covers the full CSS Color 4 `<color-space>` set used by `<color-interpolation-method>`.
+
+Rectangular spaces are `srgb`、`srgb-linear`、`display-p3`、`display-p3-linear`、`a98-rgb`、`prophoto-rgb`、`rec2020`、`lab`、`oklab`、`xyz`、`xyz-d50`、`xyz-d65`.
+
+Polar spaces are `hsl`、`hwb`、`lch`、`oklch`.
+
+`g-hue:*` covers the full CSS Color 4 `<hue-interpolation-method>` keyword set: `shorter`、`longer`、`increasing`、`decreasing`. CSS emits the trailing `hue` keyword, so `g-hue:longer` contributes `longer hue`.
+
+`g-hue:*` only forms valid CSS with a polar color space. If a matching scoped `g-space:*` is polar, the output is `in <polar-space> <hue-method> hue`. If `g-hue:*` appears without `g-space:*`, the current proposal uses `oklch` as the implicit polar space, matching the existing TeaCSS shorthand behavior such as old `bg-linear:longer` -> `in oklch longer hue`. If the effective `g-space:*` is rectangular, the combination is invalid and should not emit a malformed color interpolation method.
+
+If neither `g-space:*` nor `g-hue:*` is present, no explicit interpolation component is required; CSS Images 4 defaults gradient interpolation to Oklab. An implementation may still choose to emit `in oklab` explicitly for predictable generated CSS, but that should be a spec-level output decision rather than a separate user-facing token.
 
 Stops:
 
@@ -412,47 +456,53 @@ bg-image:conic g-stops:[red-500_0deg_90deg,yellow-400_90deg_180deg,green-500_180
     - 已确认方向:`center`、`right`、`top-right`、`50%_75%`。
     - 需要确认 `left_2rem_top_25%` 这类复杂 CSS position 是否也允许 unbracketed,还是必须 bracket。
 
-15. `g-space:*` 是否只收首批五个值?
-    - 当前候选:`oklab`、`oklch`、`srgb`、`hsl`、`lch`。
-    - CSS 还存在 `srgb-linear`、`lab`、`display-p3`、`xyz` 等,需要确认是否排除。
+15. `g-size:*` compound values 是否只支持 bracket arbitrary?
+    - 值域已经覆盖 CSS Images 4 `<radial-size>`。
+    - 需要确认是否只允许 `g-size:[40px_60%]`、`g-size:[closest-side_farthest-side]`,还是也允许 unbracketed `g-size:40px_60%`。
 
-16. `g-hue:*` 与 non-polar color space 同时出现时如何处理?
+16. `g-shape:*` / `g-size:*` 无效 radial 组合如何处理?
+    - 例如 `g-shape:circle g-size:[40px_60%]` 在 CSS 中无效。
+    - 方案 A:不匹配 / 不生成该 radial gradient。
+    - 方案 B:让浏览器处理无效 CSS。
+    - 建议倾向方案 A,保持 TeaCSS 输出可预测。
+
+17. `g-hue:*` 与 rectangular color space 同时出现时如何处理?
     - 例如 `g-space:srgb g-hue:longer`。
     - 方案 A:不匹配 / 不生成。
-    - 方案 B:仍输出,交给浏览器。
-    - 方案 C:只在 `hsl`、`lch`、`oklch` 中生效。
+    - 方案 B:忽略 `g-hue:*`,只输出 `in srgb`。
+    - 建议倾向方案 A,避免用户以为 hue strategy 已生效。
 
-17. `g-shape:*` / `g-size:*` 出现在 non-radial gradient 中如何处理?
-    - 例如 linear gradient 中写了 `g-shape:circle`。
-    - 需要决定忽略、保留变量但不使用、或让后出现的 type assembly 选择可用 component。
+18. 是否所有 CSS Color 4 color spaces 都进入第一版实现?
+    - 讨论稿现在按完整 CSS Color 4 值域记录,包括 `display-p3-linear`。
+    - 当前旧 helper 已覆盖大多数值,但实现时需要确认 helper 常量与这份完整列表一致。
 
 ### 7.5 Existing Token Removal
 
-18. 是否完全删除旧 `bg-linear` / `border-linear` / `mask-linear` type-in-prefix family?
+19. 是否完全删除旧 `bg-linear` / `border-linear` / `mask-linear` type-in-prefix family?
 
-19. 是否完全删除旧 `from/via/to` stop model?
+20. 是否完全删除旧 `from/via/to` stop model?
     - 例如 `bg-from:*`、`bg-via:*`、`bg-to:*`、`border-from:*`。
 
-20. 旧 interpolation modifier 是否完全删除?
+21. 旧 interpolation modifier 是否完全删除?
     - 例如 `bg-linear:oklch`、`bg-linear:45/oklch`、`bg-conic:hsl-longer`。
     - 新方向倾向统一为 `g-space:*` + `g-hue:*`。
 
 ### 7.6 Source Property Merge Behavior
 
-21. `border-image:*` 与普通 `border-image-source:*` 的 conflict group 如何划分?
+22. `border-image:*` 与普通 `border-image-source:*` 的 conflict group 如何划分?
 
-22. `mask-border-image:*` 与普通 `mask-border-source:*` 的 conflict group 如何划分?
+23. `mask-border-image:*` 与普通 `mask-border-source:*` 的 conflict group 如何划分?
 
-23. `bg-image:*` gradient type 与普通 `bg-image:[...]` non-gradient image value 如何 merge?
+24. `bg-image:*` gradient type 与普通 `bg-image:[...]` non-gradient image value 如何 merge?
 
-24. `mask-image:*` gradient type 与普通 `mask-image:[...]` non-gradient image value 如何 merge?
+25. `mask-image:*` gradient type 与普通 `mask-image:[...]` non-gradient image value 如何 merge?
 
 ### 7.7 Activation And Multi-Layer
 
-25. 单独写 `g-*` 而没有 active surface type token 时是否输出任何 CSS?
+26. 单独写 `g-*` 而没有 active surface type token 时是否输出任何 CSS?
     - 建议:不输出 gradient image,避免 orphan variables 成为 public behavior。
 
-26. 同一 surface 是否支持多个 gradient layers?
+27. 同一 surface 是否支持多个 gradient layers?
     - 当前讨论更像 single gradient assembly。
     - 如果未来支持多层,需要新的 layer index 或 list grammar,不建议混入第一版。
 
