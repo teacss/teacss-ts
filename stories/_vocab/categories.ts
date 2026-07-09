@@ -454,6 +454,8 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "background-gradient", prefixes: gradientStopColorPrefixes.map((prefix) => `${prefix}/bg`), values: gradientStopColorValues },
     { property: "background-gradient", prefixes: gradientStopAtPrefixes, values: gradientStopAtValues },
     { property: "background-gradient", prefixes: gradientStopAtPrefixes.map((prefix) => `${prefix}/bg`), values: gradientStopAtValues },
+    { property: "background-gradient", prefixes: gradientStopPrefixes, values: ["none"] },
+    { property: "background-gradient", prefixes: gradientStopPrefixes.map((prefix) => `${prefix}/bg`), values: ["none"] },
     { property: "border-gradient", prefixes: ["border-gradient"], values: gradientTypeValues },
     { property: "border-gradient", prefixes: ["g-to", "g-to/border"], values: gradientToValues },
     { property: "border-gradient", prefixes: ["g-angle", "g-angle/border", "g-from", "g-from/border"], values: gradientAngleValues },
@@ -464,6 +466,8 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "border-gradient", prefixes: gradientStopColorPrefixes.map((prefix) => `${prefix}/border`), values: gradientStopColorValues },
     { property: "border-gradient", prefixes: gradientStopAtPrefixes, values: gradientStopAtValues },
     { property: "border-gradient", prefixes: gradientStopAtPrefixes.map((prefix) => `${prefix}/border`), values: gradientStopAtValues },
+    { property: "border-gradient", prefixes: gradientStopPrefixes, values: ["none"] },
+    { property: "border-gradient", prefixes: gradientStopPrefixes.map((prefix) => `${prefix}/border`), values: ["none"] },
   ],
 
   backgrounds: [

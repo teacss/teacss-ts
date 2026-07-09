@@ -22,6 +22,9 @@ g-1-at:<position>
 ...
 g-9-color:<color>
 g-9-at:<position>
+g-0:none
+...
+g-9:none
 ```
 
 The index and field name are separate dash-delimited segments. Scoped forms keep the existing component-scope position:
@@ -31,6 +34,8 @@ g-0-color/bg:teal-500
 g-0-at/bg:0%
 g-0-color/border:red-500
 g-0-at/border:0deg
+g-5/bg:none
+g-5/border:none
 ```
 
 Each token owns exactly one field. Endpoint positions default to `0%` for index `0` and `100%` for index `9`, so a normal two-stop gradient only needs the colors:
@@ -49,7 +54,7 @@ g0:<color>_<position>
 g0:none
 ```
 
-Indexes `0` and `9` remain active by default. Authors may still override their positions with `g-0-at:*` and `g-9-at:*`; the defaults only make `g-0-at:0%` and `g-9-at:100%` redundant in normal cases. A middle index becomes active when either of its explicit fields is authored. The target vocabulary does not include a stop-level `none` or combined deactivation shorthand; callers that do not want a middle stop omit its `color` and `at` tokens.
+Indexes `0` and `9` remain active by default. Authors may still override their positions with `g-0-at:*` and `g-9-at:*`; the defaults only make `g-0-at:0%` and `g-9-at:100%` redundant in normal cases. A middle index becomes active when either of its explicit fields is authored. Any index can be explicitly disabled with `g-<index>:none`, including endpoint indexes `0` and `9`; scoped forms disable that stop only for the selected surface. Under TeaCSS merging, `none` conflicts with the same index and scope's `color` and `at` fields, so the later form wins. Callers can omit an unused middle stop or disable an already-composed stop explicitly.
 
 ## Why this direction
 
@@ -58,6 +63,7 @@ Indexes `0` and `9` remain active by default. Authors may still override their p
 - LLMs can generate and modify one field without reconstructing a compound token.
 - All indexes use the same `g-<index>-<field>` shape.
 - Merge conflicts remain field-level and are visible from the class names.
+- `g-<index>:none` provides a clear override when a composed stop must be removed.
 
 ## Implementation status
 
@@ -67,7 +73,8 @@ The migration was completed in verifiable slices:
 
 1. Added and tested the explicit `g-<index>-color:*` and `g-<index>-at:*` parser and merge behavior.
 2. Migrated repository-owned examples and generated references.
-3. Confirmed no runtime consumer depends on `g-<index>:*`, `g<index>-color:*`, `g<index>-at:*`, or `g-<middle-index>:none`.
+3. Confirmed no runtime consumer depends on combined `g-<index>:<color>_<position>` or compact-index `g<index>-*` forms.
 4. Removed those old forms and added negative matching coverage.
+5. Restored `g-0:none` through `g-9:none` as the single explicit stop-deactivation form.
 
 No permanent compatibility alias is planned.

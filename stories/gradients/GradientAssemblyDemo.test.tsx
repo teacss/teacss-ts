@@ -25,7 +25,7 @@ describe("Gradient assembly demos", () => {
     expect(html.includes('data-reference-subgroup="stop-color"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="stop-position"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="combined-stop"')).toEqual(false);
-    expect(html.includes('data-reference-subgroup="disabled-middle-stop"')).toEqual(false);
+    expect(html.includes('data-reference-subgroup="stop-disable"')).toEqual(true);
     expect(html.includes('data-reference-group="bg-scoped-overrides"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="bg-gradient-components"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="bg-indexed-stops"')).toEqual(true);
@@ -35,10 +35,13 @@ describe("Gradient assembly demos", () => {
     expect(html.includes('data-token="g-5-at:50%"')).toEqual(true);
     expect(countOccurrences(html, 'data-token="g-to/bg:right"')).toEqual(1);
     expect(countOccurrences(html, 'data-token="g-5-color/bg:teal-500"')).toEqual(1);
-    expect(html.includes('data-token="g-5:none"')).toEqual(false);
+    expect(html.includes('data-token="g-5:none"')).toEqual(true);
+    expect(countOccurrences(html, 'data-token="g-5/bg:none"')).toEqual(1);
     expect(html.includes('data-token="bg-linear"')).toEqual(false);
     expect(html.includes('aria-label="bg-from:')).toEqual(false);
     expect(html.includes("bg-gradient:linear g-to:right g-0-color:teal-500 g-9-color:pink-500")).toEqual(true);
+    expect(html.includes("bg-gradient:linear g-0-color:teal-500 g-5-color:amber-400 g-5-at:50% g-5/bg:none g-9-color:pink-600")).toEqual(true);
+    expect(html.includes("bg-gradient:linear g-0:none g-3-color:cyan-400 g-3-at:30% g-6-color:amber-400 g-6-at:60% g-9:none")).toEqual(true);
   });
 
   it("gives the transparent repeating radial example a contrasting base color", () => {

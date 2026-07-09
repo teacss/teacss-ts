@@ -52,7 +52,7 @@ const pages: Record<GradientPage["property"], GradientPage> = {
     scope: "bg",
     intro: "Generated background gradients use `bg-gradient:*` for the image type and shared `g-*` component tokens for direction, geometry, color space, and indexed stops.",
     referenceNote: "CSS keywords, TeaCSS component tokens, scoped overrides, indexed stops, and global keywords for generated background gradients.",
-    sourceHint: "bg-gradient:linear bg-gradient:radial bg-gradient:conic bg-gradient:repeating-linear bg-gradient:repeating-radial bg-gradient:repeating-conic g-to/bg:left g-0-color/bg:teal-500 g-0-color/bg:cyan-500 g-9-color/bg:amber-400 g-9-color/bg:pink-600",
+    sourceHint: "bg-gradient:linear bg-gradient:radial bg-gradient:conic bg-gradient:repeating-linear bg-gradient:repeating-radial bg-gradient:repeating-conic g-to/bg:left g-0-color/bg:teal-500 g-0-color/bg:cyan-500 g-5/bg:none g-9-color/bg:amber-400 g-9-color/bg:pink-600",
   },
   "border-gradient": {
     property: "border-gradient",
@@ -60,7 +60,8 @@ const pages: Record<GradientPage["property"], GradientPage> = {
     scope: "border",
     intro: "Generated border gradients use `border-gradient:*` for `border-image-source` and add a primitive `border-image-slice:1`. Add border width/style tokens to make the border visible.",
     referenceNote: "CSS keywords, TeaCSS component tokens, scoped overrides, indexed stops, and global keywords for generated border gradients.",
-    sourceHint: "border-gradient:linear border-gradient:radial border-gradient:conic border-gradient:repeating-linear border-gradient:repeating-radial border-gradient:repeating-conic g-to/border:left g-0-color/border:teal-500 g-0-color/border:cyan-500 g-9-color/border:amber-400 g-9-color/border:pink-600",
+    sourceHint:
+      "border-gradient:linear border-gradient:radial border-gradient:conic border-gradient:repeating-linear border-gradient:repeating-radial border-gradient:repeating-conic g-to/border:left g-0-color/border:teal-500 g-0-color/border:cyan-500 g-5/border:none g-9-color/border:amber-400 g-9-color/border:pink-600",
   },
 };
 
@@ -124,6 +125,8 @@ function stopSamples(page: GradientPage): GradientSample[] {
     { className: `${prefix}:linear g-0-color:teal-500 g-5-color:amber-400 g-5-at:50% g-9-color:pink-600`, children: "indexed stops" },
     { className: `${prefix}:linear g-0-color:teal-500 g-3-color:cyan-400 g-3-at:30% g-6-color:amber-400 g-6-at:60% g-9-color:pink-600`, children: "many stops" },
     { className: `${prefix}:linear g-0-color:teal-500 g-5-at:50% g-9-color:pink-600`, children: "field defaults" },
+    { className: `${prefix}:linear g-0-color:teal-500 g-5-color:amber-400 g-5-at:50% ${scopeToken(page, "g-5:none")} g-9-color:pink-600`, children: "disabled stop" },
+    { className: `${prefix}:linear g-0:none g-3-color:cyan-400 g-3-at:30% g-6-color:amber-400 g-6-at:60% g-9:none`, children: "disabled endpoints" },
     { className: `${prefix}:conic g-0-color:teal-500 g-0-at:0deg g-4-color:amber-400 g-4-at:160deg g-9-color:pink-600 g-9-at:360deg`, children: "angle stops" },
     { className: `${prefix}:linear ${scopeToken(page, "g-0-color:cyan-500")} ${scopeToken(page, "g-9-color:pink-600")}`, children: "scoped stops" },
   ];
@@ -142,8 +145,8 @@ function exampleGroups(page: GradientPage): readonly CoreExampleGroup<GradientSa
       samples: componentSamples(page),
     },
     {
-      title: "g-0 ... g-9 explicit fields",
-      note: "Indexed stops are ordered by number. Color and position are authored independently; endpoint positions default to 0% and 100%.",
+      title: "g-0 ... g-9 stop controls",
+      note: "Indexed stops are ordered by number. Color and position are authored independently; endpoint positions default to 0% and 100%, and g-N:none explicitly disables any index.",
       samples: stopSamples(page),
     },
   ];
@@ -159,6 +162,7 @@ function gradientGuidance(value: string, className: string) {
   if (className.startsWith("g-space")) return `Sets gradient interpolation to ${value}.`;
   if (/^g-\d-color/.test(className)) return `Sets this stop color to ${value}.`;
   if (/^g-\d-at/.test(className)) return `Sets this stop position to ${value}.`;
+  if (/^g-\d(?:\/(?:bg|border))?:none$/.test(className)) return "Disables this indexed stop.";
   return `Sets ${className} to ${value}.`;
 }
 
@@ -180,7 +184,7 @@ function tokenReference(page: GradientPage) {
   const rows = rowsFor(page);
   const typeRows = rows.filter((row) => row.className.startsWith(`${page.typePrefix}:`));
   const componentRows = rows.filter((row) => rowStarts(row, ["g-to", "g-angle", "g-from", "g-at", "g-shape", "g-space"]));
-  const stopRows = rows.filter((row) => /^g-\d-(?:color|at)/.test(row.className));
+  const stopRows = rows.filter((row) => /^g-\d(?:-(?:color|at))?(?:\/(?:bg|border))?:/.test(row.className));
   const sharedComponentRows = componentRows.filter((row) => !rowUsesScope(row, page.scope));
   const sharedStopRows = stopRows.filter((row) => !rowUsesScope(row, page.scope));
   const scopedComponentRows = componentRows.filter((row) => rowUsesScope(row, page.scope));
@@ -208,12 +212,13 @@ function tokenReference(page: GradientPage) {
       ],
     },
     {
-      title: "g-0 ... g-9 explicit stop fields",
+      title: "g-0 ... g-9 stop controls",
       dataValue: "gradient-stops",
       rows: [],
       sections: [
         { title: "stop color · g-N-color", dataValue: "stop-color", rows: referenceRows(sharedStopRows.filter((row) => /^g-\d-color:/.test(row.className))) },
         { title: "stop position · g-N-at", dataValue: "stop-position", rows: referenceRows(sharedStopRows.filter((row) => /^g-\d-at:/.test(row.className))) },
+        { title: "stop disable · g-N:none", dataValue: "stop-disable", rows: referenceRows(sharedStopRows.filter((row) => /^g-\d:none$/.test(row.className))) },
       ],
     },
     {

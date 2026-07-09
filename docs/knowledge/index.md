@@ -18,5 +18,5 @@
 - [方向码词典](direction-codes.md):集中记录 physical side、logical axis、logical edge 的短码边界,包括 `t/r/b/l`、`x/y` 和候选 `s/e/u/d` 约定。
 - [x/y 轴向别名与家族局部语义](axis-alias-discussion.md):方向缩写重新讨论草案,尚未定稿或切分成 specs。
 - [渐变重构讨论](gradient-refactor-discussion.md):gradients 体系的历史讨论；当前契约见 gradient assembly spec，mask-border 决策见 memory。
-- [渐变 stop 显式字段语法](gradient-stop-explicit-fields.md):记录只保留 `g-0-color:*` / `g-0-at:*` 的已实现语法、理由与迁移边界。
+- [渐变 stop 显式字段语法](gradient-stop-explicit-fields.md):记录 `g-<index>-color:*`、`g-<index>-at:*` 与 `g-<index>:none` 的已实现语法、理由与迁移边界。
 - [Tailwind → TeaCSS](tailwind-to-teacss.md):Tailwind v4 工具类到 TeaCSS 写法的逐族对照。
