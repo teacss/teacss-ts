@@ -57,4 +57,10 @@ describe("Gradient assembly demos", () => {
     expect(html.includes('data-token="border-linear"')).toEqual(false);
     expect(html.includes('aria-label="border-from:')).toEqual(false);
   });
+
+  it("uses opaque contrasting stops for the border repeating radial example", () => {
+    const html = renderToStaticMarkup(<BorderGradientDemo />);
+
+    expect(html.includes("border-gradient:repeating-radial g-shape:[circle_closest-side] g-at:[50%_75%] g-0:white_0% g-9:slate-950_52%")).toEqual(true);
+  });
 });
