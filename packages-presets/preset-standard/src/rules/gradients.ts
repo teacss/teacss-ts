@@ -1,5 +1,5 @@
 import { type CSSObject, type CSSValueInput, LAYER_PRIMITIVES, type Rule, type RuleContext, symbols } from "@teacss/core";
-import { defineProperty, explicitAngleRE, h, hueInterpolationMethods, lengthRE, percentRE, polarColorSpace, rectangularColorSpace } from "@teacss/rule-helpers";
+import { angleRE, defineProperty, h, hueInterpolationMethods, lengthRE, percentRE, polarColorSpace, rectangularColorSpace } from "@teacss/rule-helpers";
 import { gradientRadialShapeSizes, resolveGradientDirective, resolveStopColor } from "../helpers";
 import type { Theme } from "../types";
 
@@ -118,7 +118,7 @@ function resolveAt(value: string): string | undefined {
 }
 
 function resolveAngle(value: string, prefix = ""): string | undefined {
-  if (!explicitAngleRE.test(value)) return;
+  if (!angleRE.test(value)) return;
   return `${prefix}${value}`;
 }
 
@@ -163,7 +163,7 @@ function splitStop(value: string): [string, string] | undefined {
 function resolveStopPosition(value: string): Partial<Record<StopPositionKind, string>> | undefined {
   const raw = h.bracket.cssvar(value) ?? value;
   if (percentRE.test(raw)) return { lp: raw, ap: raw };
-  if (explicitAngleRE.test(raw)) return { ap: raw };
+  if (angleRE.test(raw)) return { ap: raw };
   if (lengthRE.test(raw)) return { lp: raw };
   if (raw.startsWith("var(")) return { lp: raw, ap: raw };
 }

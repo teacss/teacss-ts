@@ -1,6 +1,6 @@
 import type { CSSObject, CSSValueInput, Rule, RuleContext } from "@teacss/core";
 import * as constants from "../constants";
-import { boxMap, defineProperty, explicitAngleRE, h, linearMap, makeStaticRules, numberResolver, placementMap, repeatMap, resolvePosition, resolveStopColor } from "../helpers";
+import { angleRE, boxMap, defineProperty, h, linearMap, makeStaticRules, numberResolver, placementMap, repeatMap, resolvePosition, resolveStopColor } from "../helpers";
 import type { Theme } from "../types";
 
 /**
@@ -39,7 +39,7 @@ function maskGradientSetup(gradient: MaskGradient, val = ""): (CSSValueInput | s
     css[`--T-mask-${gradient}`] = `${gradient}-gradient(var(--T-mask-${gradient}-stops, var(--T-mask-${gradient}-position)))`;
     if (val === "") css[`--T-mask-${gradient}-position`] = "";
     else if (numberResolver(val) != null) css[`--T-mask-${gradient}-position`] = `calc(1deg * ${h.bracket.cssvar.number(val)})`;
-    else if (explicitAngleRE.test(val)) css[`--T-mask-${gradient}-position`] = val;
+    else if (angleRE.test(val)) css[`--T-mask-${gradient}-position`] = val;
     else {
       const position = h.bracket.cssvar.fraction(val);
       if (position == null) return;
