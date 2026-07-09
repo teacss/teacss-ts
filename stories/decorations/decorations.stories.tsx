@@ -2,10 +2,8 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { standardStory } from "../_vocab/standardStory";
 import {
   TextDecorationColorDemo,
-  TextDecorationInsetDemo,
   TextDecorationLineDemo,
   TextDecorationSkipBoxDemo,
-  TextDecorationSkipDemo,
   TextDecorationSkipInkDemo,
   TextDecorationSkipInsetDemo,
   TextDecorationSkipSelfDemo,
@@ -35,8 +33,6 @@ export const TextDecorationLine: Story = standardStory("decorations", "text-deco
 export const TextDecorationColor: Story = standardStory("decorations", "text-decoration-color", TextDecorationColorDemo);
 export const TextDecorationStyle: Story = standardStory("decorations", "text-decoration-style", TextDecorationStyleDemo);
 export const TextDecorationThickness: Story = standardStory("decorations", "text-decoration-thickness", TextDecorationThicknessDemo);
-export const TextDecorationInset: Story = standardStory("decorations", "text-decoration-inset", TextDecorationInsetDemo);
-export const TextDecorationSkip: Story = standardStory("decorations", "text-decoration-skip", TextDecorationSkipDemo);
 export const TextDecorationSkipInk: Story = standardStory("decorations", "text-decoration-skip-ink", TextDecorationSkipInkDemo);
 export const TextDecorationSkipBox: Story = standardStory("decorations", "text-decoration-skip-box", TextDecorationSkipBoxDemo);
 export const TextDecorationSkipInset: Story = standardStory("decorations", "text-decoration-skip-inset", TextDecorationSkipInsetDemo);

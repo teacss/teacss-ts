@@ -152,7 +152,6 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "item-wrap", prefixes: ["item-wrap"], values: [...c.itemWrapValues, "[wrap_reverse]"] },
     { property: "item-cross", prefixes: ["item-cross"], values: [...c.itemWrapValues, "[nowrap_reverse]"] },
     { property: "item-pack", prefixes: ["item-pack"], values: [...c.itemPackValues, "[balance_dense]"] },
-    { property: "flow-tolerance", prefixes: ["flow-tolerance"], values: ["normal", "infinite", "2", "[12%]", "$slack", ...c.globalKeywords] },
   ],
 
   alignments: [
@@ -230,7 +229,6 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "break-after", prefixes: ["break-after"], values: c.breakAfterValues },
     { property: "break-inside", prefixes: ["break-inside"], values: c.breakInsideValues },
     { property: "box-decoration-break", prefixes: ["box-decoration-break"], values: c.boxDecorationValues },
-    { property: "m-trim", prefixes: ["m-trim"], values: [...c.marginTrimValues, "[block_inline]"] },
     { property: "page", prefixes: ["page"], values: [...c.pageValues, "invoice", "appendix", "$page", "[narrow]"] },
     { property: "orphans", prefixes: ["orphans"], values: ["1", "2", "3", "$lines"] },
     { property: "widows", prefixes: ["widows"], values: ["1", "2", "3", "$lines"] },
@@ -262,10 +260,7 @@ export const categories: Record<string, VocabGroup[]> = {
     },
     { property: "text-overflow", prefixes: ["text-overflow"], values: c.textOverflowValues },
     { property: "text-truncate", bare: true, prefixes: [], values: ["text-truncate"] },
-    { property: "block-ellipsis", prefixes: ["block-ellipsis"], values: ["no-ellipsis", "auto", "[quoted:more]"] },
     { property: "line-clamp", prefixes: ["line-clamp"], values: c.lineClampValues },
-    { property: "max-lines", prefixes: ["max-lines"], values: ["none", "1", "2", "3", "4"] },
-    { property: "continue", prefixes: ["continue"], values: c.continueValues },
   ],
 
   scrolling: [
@@ -305,7 +300,6 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "font-weight", prefixes: ["font-weight"], values: [...c.fontWeightValues, ...c.fontWeightKeywords] },
     { property: "font-style", prefixes: ["font-style"], values: c.fontStyleValues },
     { property: "font-stretch", prefixes: ["font-stretch"], values: c.fontStretchValues },
-    { property: "font-width", prefixes: ["font-width"], values: [...c.fontWidthValues, "[75%]"] },
     { property: "font-smoothing", prefixes: ["font-smoothing"], values: c.fontSmoothingValues },
     { property: "font-kerning", prefixes: ["font-kerning"], values: c.fontKerningValues },
     { property: "font-optical-sizing", prefixes: ["font-optical-sizing"], values: c.fontOpticalSizingValues },
@@ -322,7 +316,6 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "font-synthesis-weight", prefixes: ["font-synthesis-weight"], values: c.fontSynthesisBooleanValues },
     { property: "font-synthesis-style", prefixes: ["font-synthesis-style"], values: c.fontSynthesisStyleValues },
     { property: "font-synthesis-small-caps", prefixes: ["font-synthesis-small-caps"], values: c.fontSynthesisBooleanValues },
-    { property: "font-synthesis-position", prefixes: ["font-synthesis-position"], values: c.fontSynthesisBooleanValues },
     { property: "font-language-override", prefixes: ["font-language-override"], values: ["normal", '["SRB"]', "$lang", ...c.globalKeywords] },
     { property: "font-palette", prefixes: ["font-palette"], values: [...c.fontPaletteValues, "[--brand]", "[palette-mix(in_oklab,normal_40%,dark)]", "$palette"] },
   ],
@@ -361,7 +354,6 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "word-spacing", prefixes: ["word-spacing"], values: c.wordSpacingValues },
     { property: "word-space-transform", prefixes: ["word-space-transform"], values: [...c.wordSpaceTransformValues, "[ideographic-space_auto-phrase]"] },
     { property: "tab-size", prefixes: ["tab-size"], values: c.tabSizeValues },
-    { property: "hanging-punctuation", prefixes: ["hanging-punctuation"], values: [...c.hangingPunctuationValues, "[first_force-end]"] },
     { property: "hyphens", prefixes: ["hyphens"], values: c.hyphensValues },
     { property: "hyphenate-character", prefixes: ["hyphenate-character"], values: ["auto", "$hy"] },
     { property: "hyphenate-limit-zone", prefixes: ["hyphenate-limit-zone"], values: ["0", "2", "25%", "[4em]", "$x"] },
@@ -402,8 +394,6 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "text-decoration-color", prefixes: ["decoration-color"], values: colorValues },
     { property: "text-decoration-style", prefixes: ["decoration-style"], values: c.decorationStyleValues },
     { property: "text-decoration-thickness", prefixes: ["decoration-thickness"], values: c.decorationThicknessValues },
-    { property: "text-decoration-inset", prefixes: ["text-decoration-inset"], values: ["auto", "0", "1", "2", "[1em_-1em]", "$x"] },
-    { property: "text-decoration-skip", prefixes: ["text-decoration-skip"], values: c.textDecorationSkipValues },
     { property: "text-decoration-skip-ink", prefixes: ["text-decoration-skip-ink"], values: c.textDecorationSkipInkValues },
     { property: "text-decoration-skip-box", prefixes: ["text-decoration-skip-box"], values: c.textDecorationSkipBoxValues },
     { property: "text-decoration-skip-inset", prefixes: ["text-decoration-skip-inset"], values: c.textDecorationSkipInsetValues },
@@ -436,7 +426,6 @@ export const categories: Record<string, VocabGroup[]> = {
 
   speech: [
     { property: "speak", prefixes: ["speak"], values: c.speakValues },
-    { property: "speak-as", prefixes: ["speak-as"], values: [...c.speakAsValues, "[spell-out_digits]", "[digits_literal-punctuation]"] },
     { property: "voice-family", prefixes: ["voice-family"], values: [...c.voiceFamilyValues, "[announcer]", "[announcer,_old_male]"] },
     { property: "voice-rate", prefixes: ["voice-rate"], values: [...c.voiceRateValues, "80", "120", "[fast_120%]"] },
     { property: "voice-pitch", prefixes: ["voice-pitch"], values: [...c.voicePitchRangeValues, "+2st", "50%", "[200Hz_absolute]"] },

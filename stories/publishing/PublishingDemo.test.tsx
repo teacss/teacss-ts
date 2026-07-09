@@ -11,7 +11,6 @@ import {
   ColumnWidthDemo,
   FootnoteDisplayPublishingDemo,
   FootnotePolicyPublishingDemo,
-  MarginTrimDemo,
   OrphansDemo,
   PagePublishingDemo,
   RunningPublishingDemo,
@@ -129,40 +128,6 @@ describe("BoxDecorationBreakPublishingDemo", () => {
     expect(html.includes('data-reference-subgroup="box-decoration-break"')).toEqual(true);
     expect(html.includes(">box-decoration-break</p>")).toEqual(true);
     expect(html.includes(">box-decoration</p>")).toEqual(false);
-  });
-});
-
-describe("MarginTrimDemo", () => {
-  it("organizes examples across disabled trimming, axes, edges, dynamic forms, and globals", () => {
-    const html = renderToStaticMarkup(<MarginTrimDemo />);
-
-    expect(html.includes(">No margin trimming</h4>")).toEqual(true);
-    expect(html.includes(">Axis trims</h4>")).toEqual(true);
-    expect(html.includes(">Edge trims</h4>")).toEqual(true);
-    expect(html.includes(">Dynamic trim set</h4>")).toEqual(true);
-    expect(html.includes(">Cascade keywords</h4>")).toEqual(true);
-    expect(html.includes(">margin-trim</h4>")).toEqual(false);
-    expect(html.includes("m-trim:none")).toEqual(true);
-    expect(html.includes("m-trim:block")).toEqual(true);
-    expect(html.includes("m-trim:inline")).toEqual(true);
-    expect(html.includes("m-trim:block-start")).toEqual(true);
-    expect(html.includes("m-trim:inline-start")).toEqual(true);
-    expect(html.includes("m-trim:block-end")).toEqual(true);
-    expect(html.includes("m-trim:inline-end")).toEqual(true);
-    expect(html.includes("m-trim:[block_inline]")).toEqual(true);
-    expect(html.includes("m-trim:$trim")).toEqual(true);
-    expect(html.includes("m-trim:inherit")).toEqual(true);
-    expect(html.includes("m-trim:initial")).toEqual(true);
-    expect(html.includes("m-trim:revert")).toEqual(true);
-    expect(html.includes("m-trim:revert-layer")).toEqual(true);
-    expect(html.includes("m-trim:unset")).toEqual(true);
-    expect(html.includes('data-margin-trim-card=""')).toEqual(true);
-    expect(html.includes('data-trim-edge="block-start"')).toEqual(true);
-    expect(html.includes('data-trim-edge="inline-end"')).toEqual(true);
-    expect(html.includes('data-trim-state="trimmed"')).toEqual(true);
-    expect(html.includes('data-trim-state="kept"')).toEqual(true);
-    expect(html.includes("block-start margin trimmed")).toEqual(true);
-    expect(html.includes('data-reference-subgroup="m-trim"')).toEqual(true);
   });
 });
 

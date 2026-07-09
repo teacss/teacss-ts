@@ -18,7 +18,6 @@ const fontWeightKeywordSet = new Set<string>(constants.fontWeightKeywords);
 const fontFamilyKeywordSet = new Set<string>(constants.fontFamilyKeywords);
 const fontStyleKeywordSet = new Set<string>(constants.fontStyleValues);
 const fontStretchKeywordSet = new Set<string>(constants.fontStretchValues);
-const fontWidthKeywordSet = new Set<string>(constants.fontWidthValues);
 const fontSynthesisKeywordSet = new Set<string>(constants.fontSynthesisValues);
 
 function resolveFontPalette(value: string): string | undefined {
@@ -54,7 +53,6 @@ export const fonts: Rule<Theme>[] = [
   ...makeStaticRules("font-synthesis-weight", constants.fontSynthesisBooleanValues),
   ...makeStaticRules("font-synthesis-style", constants.fontSynthesisStyleValues),
   ...makeStaticRules("font-synthesis-small-caps", constants.fontSynthesisBooleanValues),
-  ...makeStaticRules("font-synthesis-position", constants.fontSynthesisBooleanValues),
   // `font-kerning:` — `auto | normal | none`; `[…]`/`$var`/globals via fallback.
   ...makeStaticRules("font-kerning", constants.fontKerningValues),
   // `font-optical-sizing:` — `auto | none` (variable-font optical sizing); `[…]`/`$var`/globals via fallback.
@@ -65,8 +63,6 @@ export const fonts: Rule<Theme>[] = [
   ...makeStaticRules("font-variant-emoji", constants.fontVariantEmojiValues),
   // `font-stretch:` — keyword (normal / *-condensed / *-expanded), `<percentage>` via `[75%]`, else var/global. (删 fsr)
   [/^font-stretch:(.+)$/, ([, s]) => ({ "font-stretch": fontStretchKeywordSet.has(s) ? s : h.bracket.cssvar.global(s) }), { autocomplete: ["font-stretch:(normal|condensed|expanded|semi-condensed|semi-expanded|ultra-condensed|ultra-expanded)"] }],
-  // `font-width:` is the CSS Fonts 4 standard name; `font-stretch:` remains the legacy alias.
-  [/^font-width:(.+)$/, ([, s]) => ({ "font-width": fontWidthKeywordSet.has(s) ? s : h.bracket.cssvar.global(s) }), { autocomplete: ["font-width:(normal|condensed|expanded|semi-condensed|semi-expanded|ultra-condensed|ultra-expanded)", "font-width:[75%]"] }],
   [/^font-variant-numeric:(.+)$/, ([, s]) => ({ "font-variant-numeric": h.bracket.cssvar.global(s) }), { autocomplete: ["font-variant-numeric:[lining-nums_tabular-nums]"] }],
   [/^font-variant-caps:(.+)$/, ([, s]) => ({ "font-variant-caps": h.bracket.cssvar.global(s) }), { autocomplete: ["font-variant-caps:(normal|small-caps|all-small-caps|petite-caps|all-petite-caps|unicase|titling-caps)"] }],
   [/^font-variant-ligatures:(.+)$/, ([, s]) => ({ "font-variant-ligatures": h.bracket.cssvar.global(s) }), { autocomplete: ["font-variant-ligatures:(normal|none|common-ligatures|no-common-ligatures|discretionary-ligatures|historical-ligatures|contextual)", "font-variant-ligatures:[common-ligatures_no-contextual]"] }],
@@ -92,7 +88,6 @@ export const fonts: Rule<Theme>[] = [
   [/^font-synthesis-weight:(.+)$/, ([, s]) => ({ "font-synthesis-weight": h.bracket.cssvar.global(s) }), { autocomplete: ["font-synthesis-weight:(auto|none)"] }],
   [/^font-synthesis-style:(.+)$/, ([, s]) => ({ "font-synthesis-style": h.bracket.cssvar.global(s) }), { autocomplete: ["font-synthesis-style:(auto|none|oblique-only)"] }],
   [/^font-synthesis-small-caps:(.+)$/, ([, s]) => ({ "font-synthesis-small-caps": h.bracket.cssvar.global(s) }), { autocomplete: ["font-synthesis-small-caps:(auto|none)"] }],
-  [/^font-synthesis-position:(.+)$/, ([, s]) => ({ "font-synthesis-position": h.bracket.cssvar.global(s) }), { autocomplete: ["font-synthesis-position:(auto|none)"] }],
   [/^font-kerning:(.+)$/, ([, s]) => ({ "font-kerning": h.bracket.cssvar.global(s) }), { autocomplete: ["font-kerning:(auto|normal|none)"] }],
   [/^font-optical-sizing:(.+)$/, ([, s]) => ({ "font-optical-sizing": h.bracket.cssvar.global(s) }), { autocomplete: ["font-optical-sizing:(auto|none)"] }],
   // `font-variation:` prefix → `font-variation-settings` (output keeps the full W3C name) — `normal`, or axis-tag list via `["wght"_700]`; `$var`/global. Mirrors `font-feature:`.

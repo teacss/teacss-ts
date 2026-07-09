@@ -13,7 +13,6 @@ import {
   FontStretchDemo,
   FontStyleDemo,
   FontSynthesisDemo,
-  FontSynthesisPositionDemo,
   FontSynthesisSmallCapsDemo,
   FontSynthesisStyleDemo,
   FontSynthesisWeightDemo,
@@ -26,7 +25,6 @@ import {
   FontVariantPositionDemo,
   FontVariationSettingsDemo,
   FontWeightDemo,
-  FontWidthDemo,
 } from "./FontsDemo";
 
 const meta = {
@@ -42,7 +40,6 @@ export const FontSizeAdjust: Story = standardStory("fonts", "font-size-adjust", 
 export const FontWeight: Story = standardStory("fonts", "font-weight", FontWeightDemo);
 export const FontStyle: Story = standardStory("fonts", "font-style", FontStyleDemo);
 export const FontStretch: Story = standardStory("fonts", "font-stretch", FontStretchDemo);
-export const FontWidth: Story = standardStory("fonts", "font-width", FontWidthDemo);
 export const FontSmoothing: Story = standardStory("fonts", "font-smoothing", FontSmoothingDemo);
 export const FontKerning: Story = standardStory("fonts", "font-kerning", FontKerningDemo);
 export const FontOpticalSizing: Story = standardStory("fonts", "font-optical-sizing", FontOpticalSizingDemo);
@@ -59,6 +56,5 @@ export const FontSynthesis: Story = standardStory("fonts", "font-synthesis", Fon
 export const FontSynthesisWeight: Story = standardStory("fonts", "font-synthesis-weight", FontSynthesisWeightDemo);
 export const FontSynthesisStyle: Story = standardStory("fonts", "font-synthesis-style", FontSynthesisStyleDemo);
 export const FontSynthesisSmallCaps: Story = standardStory("fonts", "font-synthesis-small-caps", FontSynthesisSmallCapsDemo);
-export const FontSynthesisPosition: Story = standardStory("fonts", "font-synthesis-position", FontSynthesisPositionDemo);
 export const FontLanguageOverride: Story = standardStory("fonts", "font-language-override", FontLanguageOverrideDemo);
 export const FontPalette: Story = standardStory("fonts", "font-palette", FontPaletteDemo);

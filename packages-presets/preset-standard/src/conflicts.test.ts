@@ -64,7 +64,6 @@ function overlapProbe(prefix: string): string {
     "item-wrap": "item-wrap:wrap",
     "item-cross": "item-cross:nowrap",
     "item-pack": "item-pack:dense",
-    "flow-tolerance": "flow-tolerance:normal",
     columns: "columns:2",
     "column-count": "column-count:2",
     "column-width": "column-width:20",
@@ -89,9 +88,6 @@ function overlapProbe(prefix: string): string {
     "overflow-a": "overflow-a:hidden",
     "overflow-c": "overflow-c:hidden",
     "overflow-m": "overflow-m:1",
-    "block-ellipsis": "block-ellipsis:auto",
-    continue: "continue:auto",
-    "max-lines": "max-lines:2",
     overscroll: "overscroll:contain",
     "overscroll-x": "overscroll-x:contain",
     "overscroll-y": "overscroll-y:contain",
@@ -161,20 +157,16 @@ function overlapProbe(prefix: string): string {
     "font-variant-alternates": "font-variant-alternates:normal",
     "font-variant-position": "font-variant-position:sub",
     "font-stretch": "font-stretch:condensed",
-    "font-width": "font-width:condensed",
     "font-language-override": "font-language-override:normal",
     "font-palette": "font-palette:light",
     "font-synthesis-weight": "font-synthesis-weight:auto",
     "font-synthesis-style": "font-synthesis-style:auto",
     "font-synthesis-small-caps": "font-synthesis-small-caps:auto",
-    "font-synthesis-position": "font-synthesis-position:auto",
     "font-variant-emoji": "font-variant-emoji:emoji",
     "text-stroke": "text-stroke:1",
     "text-stroke-width": "text-stroke-width:1",
     "text-stroke-color": "text-stroke-color:red-800",
     "text-underline-position": "text-underline-position:auto",
-    "text-decoration-inset": "text-decoration-inset:auto",
-    "text-decoration-skip": "text-decoration-skip:auto",
     "text-decoration-skip-box": "text-decoration-skip-box:all",
     "text-decoration-skip-inset": "text-decoration-skip-inset:auto",
     "text-decoration-skip-self": "text-decoration-skip-self:skip-all",
@@ -291,7 +283,6 @@ function overlapProbe(prefix: string): string {
     "cue-before": "cue-before:none",
     "cue-after": "cue-after:none",
     speak: "speak:auto",
-    "speak-as": "speak-as:normal",
     "voice-balance": "voice-balance:center",
     "voice-duration": "voice-duration:auto",
     "voice-family": "voice-family:male",
@@ -401,7 +392,7 @@ describe("standard conflict table", () => {
     expect(conflicts.overlaps["border-is"]).toBeUndefined();
     expect(conflicts.overlaps.transition).toEqual(["transition-property", "transition-timing-function", "transition-duration"]);
     expect(conflicts.overlaps.columns).toEqual(["column-width", "column-count"]);
-    expect(conflicts.overlaps["font-stretch"]).toEqual(["font-width"]);
+    expect(conflicts.overlaps["font-stretch"]).toEqual(["font-stretch"]);
     expect(conflicts.overlaps["item-track"]).toEqual(["item-direction"]);
     expect(conflicts.overlaps["item-cross"]).toEqual(["item-wrap"]);
     expect(conflicts.overlaps["vertical-align"]).toEqual(["baseline-source", "alignment-baseline", "baseline-shift"]);

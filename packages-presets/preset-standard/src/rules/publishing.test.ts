@@ -136,21 +136,6 @@ describe("page (CSS Paged Media named page)", () => {
   assertMerge(["page:invoice", "page:appendix"], "page:appendix");
 });
 
-describe("m-trim", () => {
-  assertRule("m-trim:none", ".m-trim\\:none{margin-trim:none;}");
-  assertRule("m-trim:block", ".m-trim\\:block{margin-trim:block;}");
-  assertRule("m-trim:inline", ".m-trim\\:inline{margin-trim:inline;}");
-  assertRule("m-trim:block-start", ".m-trim\\:block-start{margin-trim:block-start;}");
-  assertRule("m-trim:inline-end", ".m-trim\\:inline-end{margin-trim:inline-end;}");
-  assertRule("m-trim:[block_inline]", ".m-trim\\:\\[block_inline\\]{margin-trim:block inline;}");
-  assertRule("m-trim:$trim", ".m-trim\\:\\$trim{margin-trim:var(--trim);}");
-  assertRule("m-trim:inherit", ".m-trim\\:inherit{margin-trim:inherit;}");
-  assertRule("m-trim:both", "");
-  assertRule("margin-trim:block", "");
-
-  assertMerge(["m-trim:block", "m-trim:inline"], "m-trim:inline");
-});
-
 describe("pagination line controls", () => {
   assertRule("orphans:2", ".orphans\\:2{orphans:2;}");
   assertRule("orphans:$lines", ".orphans\\:\\$lines{orphans:var(--lines);}");
@@ -168,4 +153,8 @@ describe("pagination line controls", () => {
 
   assertMerge(["orphans:2", "orphans:4"], "orphans:4");
   assertMerge(["widows:2", "widows:4"], "widows:4");
+});
+
+describe("properties not provided without Chromium support", () => {
+  assertRule("m-trim:block", "");
 });

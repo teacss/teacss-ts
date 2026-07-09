@@ -171,13 +171,6 @@ describe("CSS Grid 3 item flow controls", () => {
   assertRule("item-pack:[balance_dense]", ".item-pack\\:\\[balance_dense\\]{item-pack:balance dense;}");
   assertRule("item-pack:$pack", ".item-pack\\:\\$pack{item-pack:var(--pack);}");
 
-  assertRule("flow-tolerance:normal", ".flow-tolerance\\:normal{flow-tolerance:normal;}");
-  assertRule("flow-tolerance:infinite", ".flow-tolerance\\:infinite{flow-tolerance:infinite;}");
-  assertRule("flow-tolerance:2", ".flow-tolerance\\:2{flow-tolerance:0.5rem;}");
-  assertRule("flow-tolerance:[12%]", ".flow-tolerance\\:\\[12\\%\\]{flow-tolerance:12%;}");
-  assertRule("flow-tolerance:$slack", ".flow-tolerance\\:\\$slack{flow-tolerance:var(--slack);}");
-  assertRule("flow-tolerance:unset", ".flow-tolerance\\:unset{flow-tolerance:unset;}");
-
   assertRule("item-flow:row", "");
 
   assertMerge(["item-direction:row", "item-direction:column"], "item-direction:column");
@@ -193,7 +186,6 @@ describe("CSS Grid 3 item flow controls", () => {
   assertMerge(["item-wrap:wrap@hover", "item-cross:nowrap@hover"], "item-cross:nowrap@hover");
 
   assertMerge(["item-pack:dense", "item-pack:balance"], "item-pack:balance");
-  assertMerge(["flow-tolerance:normal", "flow-tolerance:infinite"], "flow-tolerance:infinite");
 });
 
 describe("grid-auto-columns", () => {
@@ -268,4 +260,9 @@ describe("grid-areas", () => {
   assertMerge(["grid-areas:none!", "grid-areas:$layout"], "grid-areas:none!");
   assertMerge(["grid-areas:none@hover", "grid-areas:$layout"], "grid-areas:none@hover grid-areas:$layout");
   assertMerge(["grid-areas:none@hover", "grid-areas:$layout@hover"], "grid-areas:$layout@hover");
+});
+
+describe("properties not provided without Chromium support", () => {
+  assertRule("flow-tolerance:normal", "");
+  assertRule("flow-tolerance:[12%]", "");
 });

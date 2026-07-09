@@ -56,15 +56,6 @@ function fontStretchGuidance(value: string) {
   return `Requests the ${value} width face when the font supports expanded widths.`;
 }
 
-function fontWidthGuidance(value: string) {
-  if (value === "normal") return "Uses the typeface's normal width face.";
-  const cascade = cascadeGuidance("font-width", value);
-  if (cascade) return cascade;
-  if (value.startsWith("[")) return "Requests an explicit percentage width for variable fonts with a width axis.";
-  if (value.includes("condensed")) return `Requests the ${value} width face using the CSS Fonts 4 standard property name.`;
-  return `Requests the ${value} width face using the CSS Fonts 4 standard property name.`;
-}
-
 function fontVariantNumericGuidance(value: string) {
   const cascade = cascadeGuidance("font-variant-numeric", value);
   if (cascade) return cascade;
@@ -356,19 +347,6 @@ export function FontStretchDemo() {
   return <FontGuidedDemo title="font-stretch" intro="Font stretch selects a wider or narrower face when the font supports it." property="font-stretch" label="font-stretch:" note="Use stretch only when the chosen font family actually exposes width variants." guidance={fontStretchGuidance} samples={samples} />;
 }
 
-export function FontWidthDemo() {
-  const samples: FontSampleRow[] = [
-    { className: "font-width:condensed", sample: "condensed width request" },
-    { className: "font-width:normal", sample: "normal width request" },
-    { className: "font-width:expanded", sample: "expanded width request" },
-  ];
-  return (
-    <FontGuidedDemo title="font-width" intro="Font width is the CSS Fonts 4 standard name for selecting condensed or expanded faces." property="font-width" label="font-width:" note="Use font-width for new code; font-stretch remains a legacy alias for the same concept." guidance={fontWidthGuidance} samples={samples}>
-      <BrowserGatedCssNote property="font-width" value="normal" effect="a visible width change" />
-    </FontGuidedDemo>
-  );
-}
-
 export function FontVariantNumericDemo() {
   const samples: FontSampleRow[] = [
     { className: "font-variant-numeric:tabular-nums", sample: "1234567890", style: numericSample },
@@ -486,26 +464,6 @@ export function FontSynthesisSmallCapsDemo() {
       guidance={(value) => fontSynthesisLonghandGuidance("font-synthesis-small-caps", value)}
       samples={samples}
     />
-  );
-}
-
-export function FontSynthesisPositionDemo() {
-  const samples: FontSampleRow[] = [
-    { className: "font-synthesis-position:auto", sample: "x2 may synthesize superscript", sampleClassName: "font-synthesis-position:auto font-variant-position:super" },
-    { className: "font-synthesis-position:none", sample: "x2 avoids synthetic superscript", sampleClassName: "font-synthesis-position:none font-variant-position:super" },
-  ];
-  return (
-    <FontGuidedDemo
-      title="font-synthesis-position"
-      intro="Font synthesis position controls whether subscript and superscript glyphs may be faked."
-      property="font-synthesis-position"
-      label="font-synthesis-position:"
-      note="Use it when chemical formulas, math, or references need real designed glyphs."
-      guidance={(value) => fontSynthesisLonghandGuidance("font-synthesis-position", value)}
-      samples={samples}
-    >
-      <BrowserGatedCssNote property="font-synthesis-position" value="auto" effect="a guaranteed subscript or superscript synthesis difference" />
-    </FontGuidedDemo>
   );
 }
 

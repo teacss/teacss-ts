@@ -32,14 +32,6 @@ describe("css speech speaking and voice properties", () => {
   assertRule("speak:always", ".speak\\:always{speak:always;}");
   assertRule("speak:loud", "");
 
-  assertRule("speak-as:normal", ".speak-as\\:normal{speak-as:normal;}");
-  assertRule("speak-as:spell-out", ".speak-as\\:spell-out{speak-as:spell-out;}");
-  assertRule("speak-as:digits", ".speak-as\\:digits{speak-as:digits;}");
-  assertRule("speak-as:literal-punctuation", ".speak-as\\:literal-punctuation{speak-as:literal-punctuation;}");
-  assertRule("speak-as:no-punctuation", ".speak-as\\:no-punctuation{speak-as:no-punctuation;}");
-  assertRule("speak-as:[spell-out_digits]", ".speak-as\\:\\[spell-out_digits\\]{speak-as:spell-out digits;}");
-  assertRule("speak-as:$mode", ".speak-as\\:\\$mode{speak-as:var(--mode);}");
-
   assertRule("voice-balance:left", ".voice-balance\\:left{voice-balance:left;}");
   assertRule("voice-balance:-50", ".voice-balance\\:-50{voice-balance:-50;}");
   assertRule("voice-balance:101", "");
@@ -84,7 +76,6 @@ describe("css speech merge behavior", () => {
   assertMerge(["rest:100", "rest-after:200"], "rest:100 rest-after:200");
   assertMerge(["cue:none", "cue-before:url(#chime)"], "cue:none cue-before:url(#chime)");
   assertMerge(["speak:auto", "speak:never"], "speak:never");
-  assertMerge(["speak-as:normal", "speak-as:digits"], "speak-as:digits");
   assertMerge(["voice-balance:left", "voice-balance:right"], "voice-balance:right");
   assertMerge(["voice-pitch:low", "voice-pitch:high"], "voice-pitch:high");
   assertMerge(["voice-range:low", "voice-range:high"], "voice-range:high");
@@ -92,4 +83,8 @@ describe("css speech merge behavior", () => {
   assertMerge(["voice-stress:normal", "voice-stress:strong"], "voice-stress:strong");
   assertMerge(["voice-volume:soft", "voice-volume:loud"], "voice-volume:loud");
   assertMerge(["voice-family:male", "voice-rate:fast"], "voice-family:male voice-rate:fast");
+});
+
+describe("properties not provided without Chromium support", () => {
+  assertRule("speak-as:digits", "");
 });

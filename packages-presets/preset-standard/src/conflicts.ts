@@ -123,7 +123,6 @@ const transitionAtoms = ["transition-property", "transition-timing-function", "t
 const animationAtoms = ["animation-name", "animation-duration", "animation-timing-function", "animation-delay", "animation-iteration-count", "animation-direction", "animation-fill-mode", "animation-play-state"];
 const positionTryAtoms = ["position-try-order", "position-try-fallbacks"];
 const textSpacingAtoms = ["text-spacing-trim", "text-autospace"];
-const textDecorationSkipAtoms = ["text-decoration-skip-self", "text-decoration-skip-box", "text-decoration-skip-spaces", "text-decoration-skip-inset", "text-decoration-skip-ink"];
 const verticalAlignAtoms = ["baseline-source", "alignment-baseline", "baseline-shift"];
 
 const insetRootSides: readonly DirectionConflictSide[] = ["inline-start", "inline-end", "block-start", "block-end", "top", "right", "bottom", "left"];
@@ -258,14 +257,12 @@ const overlaps: Overlaps = {
   ...aliases("item-direction", ["item-direction", "item-track"]),
   ...aliases("item-wrap", ["item-wrap", "item-cross"]),
   "item-pack": ["item-pack"],
-  "flow-tolerance": ["flow-tolerance"],
 
   columns: columnAtoms,
   "column-count": ["column-count"],
   "column-width": ["column-width"],
   "column-fill": ["column-fill"],
   page: ["page"],
-  "m-trim": ["margin-trim"],
   orphans: ["orphans"],
   widows: ["widows"],
   all: ["all"],
@@ -278,9 +275,6 @@ const overlaps: Overlaps = {
 
   ...axisPropertyOverlaps("overflow", "overflow", ["x", "y", "c", "a"]),
   ...directional((d) => (d ? `overflow-m-${d}` : "overflow-m"), "overflow-clip-margin"),
-  "block-ellipsis": ["block-ellipsis"],
-  continue: ["continue"],
-  "max-lines": ["max-lines"],
   ...axisPropertyOverlaps("overscroll", "overscroll-behavior", ["x", "y", "c", "a"]),
   "scroll-marker-group": ["scroll-marker-group"],
   "scroll-target-group": ["scroll-target-group"],
@@ -348,14 +342,12 @@ const overlaps: Overlaps = {
   "ruby-align": ["ruby-align"],
   "ruby-overhang": ["ruby-overhang"],
 
-  "font-stretch": ["font-width"],
-  "font-width": ["font-width"],
+  "font-stretch": ["font-stretch"],
   "font-language-override": ["font-language-override"],
   "font-palette": ["font-palette"],
   "font-synthesis-weight": ["font-synthesis-weight"],
   "font-synthesis-style": ["font-synthesis-style"],
   "font-synthesis-small-caps": ["font-synthesis-small-caps"],
-  "font-synthesis-position": ["font-synthesis-position"],
   ...aliases("font-variant-caps", ["font-variant-caps"]),
   ...aliases("font-variant-emoji", ["font-variant-emoji"]),
   ...aliases("font-variant-ligatures", ["font-variant-ligatures"]),
@@ -367,8 +359,6 @@ const overlaps: Overlaps = {
   "text-stroke-width": ["-webkit-text-stroke-width"],
   "text-stroke-color": ["-webkit-text-stroke-color"],
   "text-underline-position": ["text-underline-position"],
-  "text-decoration-inset": ["text-decoration-inset"],
-  "text-decoration-skip": textDecorationSkipAtoms,
   "text-decoration-skip-box": ["text-decoration-skip-box"],
   "text-decoration-skip-inset": ["text-decoration-skip-inset"],
   "text-decoration-skip-self": ["text-decoration-skip-self"],
@@ -512,7 +502,6 @@ const overlaps: Overlaps = {
   "cue-before": ["cue-before"],
   "cue-after": ["cue-after"],
   speak: ["speak"],
-  "speak-as": ["speak-as"],
   "voice-balance": ["voice-balance"],
   "voice-duration": ["voice-duration"],
   "voice-family": ["voice-family"],

@@ -41,7 +41,6 @@ export const decorations: Rule<Theme>[] = [
   ...makeStaticRules("decoration-thickness", constants.decorationThicknessValues, { property: "text-decoration-thickness" }),
   // text-underline-position: full W3C property; combinations such as `under left` use `[…]`.
   ...makeStaticRules("text-underline-position", constants.textUnderlinePositionValues),
-  ...makeStaticRules("text-decoration-skip", constants.textDecorationSkipValues),
   ...makeStaticRules("text-decoration-skip-box", constants.textDecorationSkipBoxValues),
   ...makeStaticRules("text-decoration-skip-inset", constants.textDecorationSkipInsetValues),
   ...makeStaticRules("text-decoration-skip-self", constants.textDecorationSkipSelfValues),
@@ -83,8 +82,6 @@ export const decorations: Rule<Theme>[] = [
   [/^underline-offset:(.+)$/, ([, s]) => ({ "text-underline-offset": h.auto.bracket.cssvar.global.px(s) }), { autocomplete: "underline-offset:<num>" }],
   [/^text-underline-position:(.+)$/, ([, s]) => ({ "text-underline-position": h.bracket.cssvar.global(s) }), { autocomplete: ["text-underline-position:(auto|under|left|right)", "text-underline-position:[]"] }],
   // CSS Text Decoration L4 pending longhands/shorthands. Full property prefixes only.
-  [/^text-decoration-inset:(.+)$/, ([, s]) => ({ "text-decoration-inset": h.auto.bracket.cssvar.global.px(s) }), { autocomplete: ["text-decoration-inset:auto", "text-decoration-inset:<num>", "text-decoration-inset:[]"] }],
-  [/^text-decoration-skip:(.+)$/, ([, s]) => ({ "text-decoration-skip": h.bracket.cssvar.global(s) }), { autocomplete: ["text-decoration-skip:(none|auto)"] }],
   [/^text-decoration-skip-box:(.+)$/, ([, s]) => ({ "text-decoration-skip-box": h.bracket.cssvar.global(s) }), { autocomplete: ["text-decoration-skip-box:(none|all)"] }],
   [/^text-decoration-skip-inset:(.+)$/, ([, s]) => ({ "text-decoration-skip-inset": h.bracket.cssvar.global(s) }), { autocomplete: ["text-decoration-skip-inset:(none|auto)"] }],
   [/^text-decoration-skip-self:(.+)$/, ([, s]) => ({ "text-decoration-skip-self": h.bracket.cssvar.global(s) }), { autocomplete: ["text-decoration-skip-self:(auto|skip-all|skip-underline|skip-overline|skip-line-through|no-skip)", "text-decoration-skip-self:[]"] }],

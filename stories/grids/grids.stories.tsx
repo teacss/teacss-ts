@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { standardStory } from "../_vocab/standardStory";
 import {
-  FlowToleranceDemo,
   GridAreaDemo,
   GridAreasDemo,
   GridAutoColumnsDemo,
@@ -60,4 +59,3 @@ export const ItemTrack: Story = standardStory("grids", "item-track", ItemTrackDe
 export const ItemWrap: Story = standardStory("grids", "item-wrap", ItemWrapDemo);
 export const ItemCross: Story = standardStory("grids", "item-cross", ItemCrossDemo);
 export const ItemPack: Story = standardStory("grids", "item-pack", ItemPackDemo);
-export const FlowTolerance: Story = standardStory("grids", "flow-tolerance", FlowToleranceDemo);

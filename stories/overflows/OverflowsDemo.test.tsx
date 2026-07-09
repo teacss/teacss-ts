@@ -1,7 +1,7 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
 import { OverflowAnchorDemo, OverflowClipMarginDemo, OverflowDemo } from "../_shared/LayoutContextDemos";
-import { BlockEllipsisDemo, ContinueDemo, MaxLinesDemo, TextOverflowDemo, TextTruncateDemo } from "../typography/TextDemo";
+import { TextOverflowDemo, TextTruncateDemo } from "../typography/TextDemo";
 import { LineClampDemo } from "../typography/TypographyDemo";
 
 describe("overflows demos", () => {
@@ -66,18 +66,6 @@ describe("overflows demos", () => {
     expect(html.includes('data-family="css-keywords"')).toEqual(true);
   });
 
-  it("organizes block-ellipsis examples around marker choices", () => {
-    const html = renderToStaticMarkup(<BlockEllipsisDemo />);
-
-    expect(html.includes(">Browser marker</h4>")).toEqual(true);
-    expect(html.includes(">No marker</h4>")).toEqual(true);
-    expect(html.includes(">Custom marker</h4>")).toEqual(true);
-    expect(html.includes('data-block-ellipsis-sample="block-ellipsis:auto"')).toEqual(true);
-    expect(html.includes('data-family="css-keywords"')).toEqual(true);
-    expect(html.includes('data-family="supported-forms"')).toEqual(true);
-    expect(html.includes('data-reference-subgroup="block-ellipsis"')).toEqual(true);
-  });
-
   it("organizes line-clamp examples around unclamped, clamped, and one-line forms", () => {
     const html = renderToStaticMarkup(<LineClampDemo />);
 
@@ -88,28 +76,5 @@ describe("overflows demos", () => {
     expect(html.includes('data-line-clamp-sample="text-truncate"')).toEqual(true);
     expect(html.includes('data-family="css-keywords"')).toEqual(true);
     expect(html.includes('data-family="supported-forms"')).toEqual(true);
-  });
-
-  it("organizes max-lines examples around line budgets", () => {
-    const html = renderToStaticMarkup(<MaxLinesDemo />);
-
-    expect(html.includes(">Two-line budget</h4>")).toEqual(true);
-    expect(html.includes(">Four-line budget</h4>")).toEqual(true);
-    expect(html.includes(">No line budget</h4>")).toEqual(true);
-    expect(html.includes('data-max-lines-sample="max-lines:2"')).toEqual(true);
-    expect(html.includes('data-family="css-keywords"')).toEqual(true);
-    expect(html.includes('data-reference-subgroup="max-lines"')).toEqual(true);
-  });
-
-  it("organizes continue examples around continuation behavior", () => {
-    const html = renderToStaticMarkup(<ContinueDemo />);
-
-    expect(html.includes(">Default continuation</h4>")).toEqual(true);
-    expect(html.includes(">Discard overflow fragments</h4>")).toEqual(true);
-    expect(html.includes(">Collapse continuation</h4>")).toEqual(true);
-    expect(html.includes('data-continue-sample="continue:discard"')).toEqual(true);
-    expect(html.includes('data-family="css-keywords"')).toEqual(true);
-    expect(html.includes('data-family="global-keywords"')).toEqual(true);
-    expect(html.includes('data-reference-subgroup="continue"')).toEqual(true);
   });
 });

@@ -44,7 +44,6 @@ const gridPlacementCssKeywordValues = ["auto"] as const;
 const itemDirectionCssKeywordValues = ["auto", "row", "column", "row-reverse", "column-reverse"] as const;
 const itemWrapCssKeywordValues = ["auto", "nowrap", "wrap", "normal", "reverse", "wrap-reverse"] as const;
 const itemPackCssKeywordValues = ["normal", "dense", "balance", "dense-balance"] as const;
-const flowToleranceCssKeywordValues = ["normal", "infinite"] as const;
 
 function gridGuidance(property: string, value: string) {
   const cascade = cascadeGuidance(property, value);
@@ -769,39 +768,6 @@ export function ItemPackDemo() {
       </DemoSection>
       <DemoSection label="item-pack:dense-balance" note="TeaCSS maps dense-balance to the CSS value dense balance, preserving the draft grammar's space-separated pair.">
         <ItemFlowPreview className="item-pack:dense-balance">
-          <Boxes n={5} />
-        </ItemFlowPreview>
-      </DemoSection>
-    </GridCanvas>
-  );
-}
-
-export function FlowToleranceDemo() {
-  return (
-    <GridCanvas
-      property="flow-tolerance"
-      intro="Sets the placement slack used when Grid 3 layout decides whether candidate tracks are close enough to be treated as tied."
-      note="Use flow-tolerance on Grid 3 lanes containers when small differences in track height should not cause visual backtracking."
-      cssKeywordValues={flowToleranceCssKeywordValues}
-    >
-      <GridDraftSupportNote property="flow-tolerance" value="infinite" />
-      <DemoSection label="flow-tolerance:normal" note="Normal uses the browser's default placement slack.">
-        <ItemFlowPreview className="flow-tolerance:normal">
-          <Boxes n={5} />
-        </ItemFlowPreview>
-      </DemoSection>
-      <DemoSection label="flow-tolerance:infinite" note="Infinite makes placement slack so broad that all candidates can tie.">
-        <ItemFlowPreview className="flow-tolerance:infinite">
-          <Boxes n={5} />
-        </ItemFlowPreview>
-      </DemoSection>
-      <DemoSection label="flow-tolerance:[12%]" note="Arbitrary percentage values set a concrete placement slack threshold relative to the grid-axis content box.">
-        <ItemFlowPreview className="flow-tolerance:[12%]">
-          <Boxes n={5} />
-        </ItemFlowPreview>
-      </DemoSection>
-      <DemoSection label="flow-tolerance:$slack" note="A CSS variable can carry a design-specific placement slack value.">
-        <ItemFlowPreview className="flow-tolerance:$slack" style={{ "--slack": "1em" } as CSSProperties}>
           <Boxes n={5} />
         </ItemFlowPreview>
       </DemoSection>

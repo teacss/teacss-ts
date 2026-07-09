@@ -217,7 +217,6 @@ function BrowserGatedNote({ children }: { children: ReactNode }) {
 }
 
 const wrapComparisonText = "A well-composed heading needs enough words to wrap into several readable lines without leaving a lonely final word.";
-const textBlock = "Readable interface copy often needs a predictable line budget, but the underlying content should stay available for layout, indexing, and assistive technology.";
 const overflowReferenceProps = {
   exampleTitleForSection: (label: string) => label,
   groupReferenceRowsByCssProperty: true,
@@ -248,63 +247,6 @@ function TextTruncateSample() {
       <p className="text-truncate" data-text-truncate-sample="text-truncate" style={{ ...frame, maxWidth: 220 }}>
         This filename is intentionally long so it demonstrates single-line truncation.
       </p>
-    </LabeledSample>
-  );
-}
-
-function BlockEllipsisSample({ className, marker }: { className: string; marker: ReactNode }) {
-  return (
-    <LabeledSample label={`${className} max-lines:3`}>
-      <div className={`${className} max-lines:3`} data-block-ellipsis-sample={className} style={{ ...frame, display: "grid", gap: 8, maxWidth: 280 }}>
-        <p style={{ margin: 0, maxHeight: 74, overflow: "hidden", lineHeight: 1.45 }}>
-          {textBlock} {textBlock}
-        </p>
-        <span style={{ alignSelf: "start", color: "#0f766e", fontFamily: "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace", fontSize: 12, fontWeight: 700 }}>{marker}</span>
-      </div>
-    </LabeledSample>
-  );
-}
-
-function MaxLinesSample({ className, lines }: { className: string; lines?: number }) {
-  return (
-    <LabeledSample label={className}>
-      <p
-        className={`${className} block-ellipsis:auto`}
-        data-max-lines-sample={className}
-        style={{
-          ...frame,
-          display: lines == null ? "block" : "-webkit-box",
-          maxWidth: 280,
-          overflow: lines == null ? "visible" : "hidden",
-          WebkitBoxOrient: lines == null ? undefined : "vertical",
-          WebkitLineClamp: lines,
-        }}
-      >
-        {textBlock} {textBlock}
-      </p>
-    </LabeledSample>
-  );
-}
-
-function ContinueSample({ className, state }: { className: string; state: ReactNode }) {
-  return (
-    <LabeledSample label={className}>
-      <div className={className} data-continue-sample={className} style={{ ...frame, display: "grid", gap: 8, maxWidth: 300 }}>
-        <div style={{ display: "grid", gridTemplateColumns: "1fr auto 1fr", gap: 8, alignItems: "stretch" }}>
-          <div style={{ display: "grid", gap: 5, padding: 8, border: "1px solid color-mix(in oklab, currentColor 12%, transparent)" }}>
-            <span style={{ height: 8, background: "#14b8a6" }} />
-            <span style={{ height: 8, width: "86%", background: "#14b8a6" }} />
-            <span style={{ height: 8, width: "74%", background: "#14b8a6" }} />
-          </div>
-          <span style={{ borderInlineStart: "1px dashed #94a3b8" }} />
-          <div style={{ display: "grid", gap: 5, padding: 8, border: "1px solid color-mix(in oklab, currentColor 12%, transparent)", opacity: className.endsWith(":discard") ? 0.35 : 1 }}>
-            <span style={{ height: 8, background: "#14b8a6" }} />
-            <span style={{ height: 8, width: "82%", background: "#14b8a6" }} />
-            <span style={{ height: 8, width: "58%", background: "#14b8a6" }} />
-          </div>
-        </div>
-        <strong style={{ color: "#0f766e", fontSize: 12 }}>{state}</strong>
-      </div>
     </LabeledSample>
   );
 }
@@ -441,102 +383,6 @@ export function TextTruncateDemo() {
   );
 }
 
-export function BlockEllipsisDemo() {
-  return (
-    <TextCanvas
-      title="block-ellipsis"
-      intro="block-ellipsis controls the marker used when block fragmentation clips text. It pairs with max-lines-style behavior rather than single-line inline overflow."
-      property="block-ellipsis"
-      label="block-ellipsis:"
-      note="Use no-ellipsis to suppress the marker, auto for the browser marker, or an arbitrary quoted marker when the design needs explicit copy."
-      {...overflowReferenceProps}
-    >
-      <DemoSection label="Browser marker" note="auto lets the browser choose the block overflow marker for clipped fragmented text.">
-        <div style={demoSampleGrid}>
-          <BlockEllipsisSample className="block-ellipsis:auto" marker="auto marker" />
-        </div>
-      </DemoSection>
-
-      <DemoSection label="No marker" note="no-ellipsis clips without adding a visible continuation marker.">
-        <div style={demoSampleGrid}>
-          <BlockEllipsisSample className="block-ellipsis:no-ellipsis" marker="no marker" />
-        </div>
-      </DemoSection>
-
-      <DemoSection label="Custom marker" note="Arbitrary syntax keeps the marker value on the token's value side.">
-        <div style={demoSampleGrid}>
-          <BlockEllipsisSample className="block-ellipsis:[quoted:more]" marker="more" />
-        </div>
-        <BrowserGatedNote>Browser-gated reference: block-ellipsis is part of draft overflow behavior, so the preview keeps the real class visible and uses a small marker label to explain intent where the browser does not paint it yet.</BrowserGatedNote>
-      </DemoSection>
-    </TextCanvas>
-  );
-}
-
-export function MaxLinesDemo() {
-  return (
-    <TextCanvas
-      title="max-lines"
-      intro="max-lines limits how many lines of fragmented block content remain visible. It is a block-fragmentation control, not the single-line text-truncate shortcut."
-      property="max-lines"
-      label="max-lines:"
-      note="Use none to clear the limit, or a positive number when a block should stop after a fixed number of lines."
-      {...overflowReferenceProps}
-    >
-      <DemoSection label="Two-line budget" note="Two visible lines, then the block overflow behavior takes over.">
-        <div style={demoSampleGrid}>
-          <MaxLinesSample className="max-lines:2" lines={2} />
-        </div>
-      </DemoSection>
-
-      <DemoSection label="Four-line budget" note="A larger line budget shows more content before clipping.">
-        <div style={demoSampleGrid}>
-          <MaxLinesSample className="max-lines:4" lines={4} />
-        </div>
-      </DemoSection>
-
-      <DemoSection label="No line budget" note="none removes the line budget and lets the paragraph use its natural height.">
-        <div style={demoSampleGrid}>
-          <MaxLinesSample className="max-lines:none" />
-        </div>
-        <BrowserGatedNote>Browser-gated reference: max-lines support is still uneven, so the preview uses a WebKit line-clamp visual fallback while preserving the real TeaCSS token on the sample.</BrowserGatedNote>
-      </DemoSection>
-    </TextCanvas>
-  );
-}
-
-export function ContinueDemo() {
-  return (
-    <TextCanvas
-      title="continue"
-      intro="continue controls what happens to fragmented content after the available fragmentainer ends. Browser support is still uneven, so examples keep the real tokens visible and explain intent."
-      property="continue"
-      label="continue:"
-      note="Use auto for default continuation, discard to drop overflow fragments, and collapse where the CSS fragmentation behavior is supported."
-      {...overflowReferenceProps}
-    >
-      <DemoSection label="Default continuation" note="auto keeps the browser default for overflowed fragmented content.">
-        <div style={demoSampleGrid}>
-          <ContinueSample className="continue:auto" state="browser default" />
-        </div>
-      </DemoSection>
-
-      <DemoSection label="Discard overflow fragments" note="discard requests that content after the fragmentainer limit is dropped.">
-        <div style={demoSampleGrid}>
-          <ContinueSample className="continue:discard" state="overflow fragment discarded" />
-        </div>
-      </DemoSection>
-
-      <DemoSection label="Collapse continuation" note="collapse requests collapsed continuation where the browser implements this draft behavior.">
-        <div style={demoSampleGrid}>
-          <ContinueSample className="continue:collapse" state="collapsed continuation" />
-        </div>
-        <BrowserGatedNote>Browser-gated reference: CSS fragmentation support for continue values varies, so visual rendering may fall back even though the TeaCSS tokens emit the correct declarations.</BrowserGatedNote>
-      </DemoSection>
-    </TextCanvas>
-  );
-}
-
 export function TextColorDemo() {
   return (
     <TextCanvas title="text-color" intro="Sets the text fill — any palette token works; see the Colors story for the full scale." property="text-color" label="text-color:" note="Use palette colors for text color; currentColor keeps icon/text systems inheritable.">
@@ -615,38 +461,6 @@ export function TextDecorationStyleDemo() {
         </p>
       </DemoSection>
     </TextCanvas>
-  );
-}
-
-export function TextDecorationInsetDemo() {
-  return (
-    <DecorationPropertyDemo
-      title="text-decoration-inset"
-      intro="Moves decoration lines inward or outward where the browser supports CSS Text Decoration inset controls."
-      note="Use auto for browser behavior, numbers for simple offsets, bracket syntax for paired insets, and variables when the value comes from design state."
-      samples={[
-        { className: "text-decoration-inset:auto", sampleClassName: "decoration-line:underline text-decoration-inset:auto", children: "auto inset" },
-        { className: "text-decoration-inset:2", sampleClassName: "decoration-line:underline text-decoration-inset:2", children: "numeric inset" },
-        { className: "text-decoration-inset:[1em_-1em]", sampleClassName: "decoration-line:underline text-decoration-inset:[1em_-1em]", children: "paired inset" },
-      ]}
-      supportNote="Browser-gated reference: text-decoration-inset is not uniformly implemented, so examples keep the emitted tokens inspectable even when visual rendering falls back."
-    />
-  );
-}
-
-export function TextDecorationSkipDemo() {
-  return (
-    <DecorationPropertyDemo
-      title="text-decoration-skip"
-      intro="Controls whether decoration lines skip parts of the text decoration area."
-      note="Use auto for browser-selected skipping, none to draw continuously, and global keywords for cascade behavior."
-      samples={[
-        { className: "text-decoration-skip:auto", sampleClassName: "decoration-line:underline text-decoration-skip:auto", children: "auto skip" },
-        { className: "text-decoration-skip:none", sampleClassName: "decoration-line:underline text-decoration-skip:none", children: "no skip" },
-        { className: "text-decoration-skip:inherit", sampleClassName: "decoration-line:underline text-decoration-skip:inherit", children: "inherit" },
-      ]}
-      supportNote="Browser-gated reference: CSS Text Decoration skip controls vary by engine; the tokens still document the emitted declarations."
-    />
   );
 }
 

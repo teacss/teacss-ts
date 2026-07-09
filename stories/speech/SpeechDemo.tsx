@@ -171,18 +171,6 @@ function SpeakSamples() {
         <code style={pill}>speak:always</code>
         <p style={miniLabel}>Aural rendering sample for speech output.</p>
       </div>
-      <div className="speak-as:spell-out" style={sampleCard}>
-        <code style={pill}>speak-as:spell-out</code>
-        <p style={miniLabel}>Aural rendering sample for speech output.</p>
-      </div>
-      <div className="speak-as:digits" style={sampleCard}>
-        <code style={pill}>speak-as:digits</code>
-        <p style={miniLabel}>Aural rendering sample for speech output.</p>
-      </div>
-      <div className="speak-as:literal-punctuation" style={sampleCard}>
-        <code style={pill}>speak-as:literal-punctuation</code>
-        <p style={miniLabel}>Aural rendering sample for speech output.</p>
-      </div>
     </div>
   );
 }
@@ -272,18 +260,6 @@ export function SpeakDemo() {
   ];
 
   return <SpeechDemo property="speak" intro="speak controls whether an element is included in aural rendering." examplesNote="Each example keeps the aural rendering class visible while documenting the intended speech-tree behavior." groups={groups} />;
-}
-
-export function SpeakAsDemo() {
-  const groups: readonly CoreExampleGroup<SpeechExampleSample>[] = [
-    {
-      title: "Pronunciation modes",
-      note: "speak-as helps speech synthesis spell out words, read digits, or preserve punctuation.",
-      samples: [{ key: "speak-as-samples", node: <SpeakSamples /> }],
-    },
-  ];
-
-  return <SpeechDemo property="speak-as" intro="speak-as controls how text is pronounced during aural rendering." examplesNote="Each example keeps the pronunciation token visible while describing the aural rendering mode." groups={groups} />;
 }
 
 export function VoiceBalanceDemo() {

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { standardStory } from "../_vocab/standardStory";
-import { CueAfterDemo, CueBeforeDemo, CueDemo, PauseAfterDemo, PauseBeforeDemo, PauseDemo, RestAfterDemo, RestBeforeDemo, RestDemo, SpeakAsDemo, SpeakDemo, VoiceBalanceDemo, VoiceDurationDemo, VoiceFamilyDemo, VoicePitchDemo, VoiceRangeDemo, VoiceRateDemo, VoiceStressDemo, VoiceVolumeDemo } from "./SpeechDemo";
+import { CueAfterDemo, CueBeforeDemo, CueDemo, PauseAfterDemo, PauseBeforeDemo, PauseDemo, RestAfterDemo, RestBeforeDemo, RestDemo, SpeakDemo, VoiceBalanceDemo, VoiceDurationDemo, VoiceFamilyDemo, VoicePitchDemo, VoiceRangeDemo, VoiceRateDemo, VoiceStressDemo, VoiceVolumeDemo } from "./SpeechDemo";
 
 const meta = {
   title: "standard/speech",
@@ -10,7 +10,6 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Speak: Story = standardStory("speech", "speak", SpeakDemo);
-export const SpeakAs: Story = standardStory("speech", "speak-as", SpeakAsDemo);
 export const VoiceFamily: Story = standardStory("speech", "voice-family", VoiceFamilyDemo);
 export const VoiceRate: Story = standardStory("speech", "voice-rate", VoiceRateDemo);
 export const VoicePitch: Story = standardStory("speech", "voice-pitch", VoicePitchDemo);

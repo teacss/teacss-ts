@@ -65,7 +65,6 @@ export const speech: Rule<Theme>[] = [
 
   // Speaking and voice controls.
   ...makeStaticRules("speak", constants.speakValues),
-  ...makeStaticRules("speak-as", constants.speakAsValues),
 
   ...makeStaticRules("voice-balance", constants.voiceBalanceValues),
   ...makeStaticRules("voice-duration", constants.voiceDurationValues),
@@ -85,7 +84,6 @@ export const speech: Rule<Theme>[] = [
   [/^cue-after:(.+)$/, ([, v]) => ({ "cue-after": cueValue(v) }), { autocomplete: ["cue-after:none", "cue-after:[url(#chime)]"] }],
   [/^cue:(.+)$/, ([, v]) => ({ cue: cueValue(v) }), { autocomplete: ["cue:none", "cue:[url(#chime)_none]"] }],
   [/^speak:(.+)$/, ([, v]) => ({ speak: arbitraryCssVarGlobal(v) }), { autocomplete: ["speak:(auto|never|always)"] }],
-  [/^speak-as:(.+)$/, ([, v]) => ({ "speak-as": arbitraryCssVarGlobal(v) }), { autocomplete: ["speak-as:(normal|spell-out|digits)", "speak-as:[spell-out_digits]"] }],
   [/^voice-balance:(.+)$/, ([, v]) => ({ "voice-balance": voiceBalance(v) }), { autocomplete: ["voice-balance:(left|center|right)", "voice-balance:<num>"] }],
   [/^voice-duration:(.+)$/, ([, v]) => ({ "voice-duration": nonNegativeTime(v) }), { autocomplete: ["voice-duration:auto", "voice-duration:<ms>"] }],
   [/^voice-family:(.+)$/, ([, v]) => ({ "voice-family": arbitraryCssVarGlobal(v) }), { autocomplete: ["voice-family:(male|female|neutral|preserve)", "voice-family:[announcer,_old_male]"] }],

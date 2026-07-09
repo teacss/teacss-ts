@@ -12,7 +12,6 @@ import {
   ColumnWidthDemo,
   FootnoteDisplayPublishingDemo,
   FootnotePolicyPublishingDemo,
-  MarginTrimDemo,
   OrphansDemo,
   PagePublishingDemo,
   RunningPublishingDemo,
@@ -35,7 +34,6 @@ export const BreakBefore: Story = standardStory("publishing", "break-before", Br
 export const BreakAfter: Story = standardStory("publishing", "break-after", BreakAfterDemo);
 export const BreakInside: Story = standardStory("publishing", "break-inside", BreakInsideDemo);
 export const BoxDecorationBreak: Story = standardStory("publishing", "box-decoration-break", BoxDecorationBreakPublishingDemo);
-export const MTrim: Story = { ...standardStory("publishing", "m-trim", MarginTrimDemo), name: "margin-trim" };
 export const Page: Story = standardStory("publishing", "page", PagePublishingDemo);
 export const Orphans: Story = standardStory("publishing", "orphans", OrphansDemo);
 export const Widows: Story = standardStory("publishing", "widows", WidowsDemo);

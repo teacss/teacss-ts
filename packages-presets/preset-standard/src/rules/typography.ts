@@ -55,8 +55,6 @@ export const typography: Rule<Theme>[] = [
   ...makeStaticRules("writing-mode", constants.writingModeValues, { valueMap: { normal: "horizontal-tb" } }),
   // text-combine-upright: `text-combine-upright:` — W3C `none | all | digits <n>`; enum direct; `digits 2` via `[digits_2]`; `$var`/globals.
   ...makeStaticRules("text-combine-upright", constants.textCombineUprightValues),
-  // hanging-punctuation: `hanging-punctuation:` — W3C `none | [ first || [ force-end | allow-end ] || last ]`; single keywords direct; combinations via `[first_force-end]`; `$var`/globals.
-  ...makeStaticRules("hanging-punctuation", constants.hangingPunctuationValues),
   // direction: W3C `ltr | rtl`; `[…]`/`$var`/globals via fallback.
   ...makeStaticRules("direction", constants.directionValues),
   // unicode-bidi: full CSS Writing Modes property; full prefix avoids bare bidi shortcuts.
@@ -117,7 +115,6 @@ export const typography: Rule<Theme>[] = [
   [/^initial-letter-wrap:(.+)$/, ([, s]) => ({ "initial-letter-wrap": h.bracket.cssvar.global.rem(s) }), { autocomplete: ["initial-letter-wrap:(none|first|all|grid)", "initial-letter-wrap:[]"] }],
   [/^writing-mode:(.+)$/, ([, s]) => ({ "writing-mode": h.bracket.cssvar.global(s) }), { autocomplete: "writing-mode:[]" }],
   [/^text-combine-upright:(.+)$/, ([, s]) => ({ "text-combine-upright": h.bracket.cssvar.global(s) }), { autocomplete: ["text-combine-upright:(none|all)", "text-combine-upright:[digits_2]"] }],
-  [/^hanging-punctuation:(.+)$/, ([, s]) => ({ "hanging-punctuation": h.bracket.cssvar.global(s) }), { autocomplete: ["hanging-punctuation:(none|first|last|force-end|allow-end)", "hanging-punctuation:[first_force-end]"] }],
   [/^direction:(.+)$/, ([, v]) => ({ direction: h.bracket.cssvar.global(v) }), { autocomplete: "direction:[]" }],
   [/^unicode-bidi:(.+)$/, ([, s]) => ({ "unicode-bidi": h.bracket.cssvar.global(s) }), { autocomplete: ["unicode-bidi:(normal|embed|isolate|bidi-override|isolate-override|plaintext)"] }],
   [/^hyphens:(.+)$/, ([, s]) => ({ hyphens: h.bracket.cssvar.global(s) }), { autocomplete: "hyphens:[]" }],

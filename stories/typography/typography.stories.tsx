@@ -13,7 +13,6 @@ import {
   BoxSnapDemo,
   DirectionDemo,
   DominantBaselineDemo,
-  HangingPunctuationDemo,
   HyphenateCharacterDemo,
   HyphenateLimitCharsDemo,
   HyphenateLimitLastDemo,
@@ -100,7 +99,6 @@ export const LetterSpacing: Story = standardStory("typography", "letter-spacing"
 export const WordSpacing: Story = standardStory("typography", "word-spacing", WordSpacingDemo);
 export const WordSpaceTransform: Story = standardStory("typography", "word-space-transform", WordSpaceTransformDemo);
 export const TabSize: Story = standardStory("typography", "tab-size", TabSizeDemo);
-export const HangingPunctuation: Story = standardStory("typography", "hanging-punctuation", HangingPunctuationDemo);
 export const Hyphens: Story = standardStory("typography", "hyphens", HyphensDemo);
 export const HyphenateCharacter: Story = standardStory("typography", "hyphenate-character", HyphenateCharacterDemo);
 export const HyphenateLimitZone: Story = standardStory("typography", "hyphenate-limit-zone", HyphenateLimitZoneDemo);

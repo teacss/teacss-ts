@@ -705,21 +705,6 @@ Group order:
 | `item-pack:unset` | `item-pack:unset;` |
 | … | Storybook 展示剩余 1 条生成示例 |
 
-### flow-tolerance
-
-| 名称 | 结果 |
-|---|---|
-| `flow-tolerance:normal` | `flow-tolerance:normal;` |
-| `flow-tolerance:infinite` | `flow-tolerance:infinite;` |
-| `flow-tolerance:2` | `flow-tolerance:0.5rem;` |
-| `flow-tolerance:[12%]` | `flow-tolerance:12%;` |
-| `flow-tolerance:$slack` | `flow-tolerance:var(--slack);` |
-| `flow-tolerance:inherit` | `flow-tolerance:inherit;` |
-| `flow-tolerance:initial` | `flow-tolerance:initial;` |
-| `flow-tolerance:revert` | `flow-tolerance:revert;` |
-| `flow-tolerance:revert-layer` | `flow-tolerance:revert-layer;` |
-| … | Storybook 展示剩余 1 条生成示例 |
-
 ## alignments
 
 ### justify-content
@@ -1297,21 +1282,6 @@ Group order:
 | `box-decoration-break:revert-layer` | `box-decoration-break:revert-layer;` |
 | `box-decoration-break:unset` | `box-decoration-break:unset;` |
 
-### m-trim
-
-| 名称 | 结果 |
-|---|---|
-| `m-trim:none` | `margin-trim:none;` |
-| `m-trim:block` | `margin-trim:block;` |
-| `m-trim:inline` | `margin-trim:inline;` |
-| `m-trim:block-start` | `margin-trim:block-start;` |
-| `m-trim:inline-start` | `margin-trim:inline-start;` |
-| `m-trim:block-end` | `margin-trim:block-end;` |
-| `m-trim:inline-end` | `margin-trim:inline-end;` |
-| `m-trim:inherit` | `margin-trim:inherit;` |
-| `m-trim:initial` | `margin-trim:initial;` |
-| … | Storybook 展示剩余 4 条生成示例 |
-
 ### page
 
 | 名称 | 结果 |
@@ -1543,14 +1513,6 @@ Group order:
 |---|---|
 | `text-truncate` | `overflow:hidden;text-overflow:ellipsis;white-space:nowrap;` |
 
-### block-ellipsis
-
-| 名称 | 结果 |
-|---|---|
-| `block-ellipsis:no-ellipsis` | `block-ellipsis:no-ellipsis;` |
-| `block-ellipsis:auto` | `block-ellipsis:auto;` |
-| `block-ellipsis:[quoted:more]` | `block-ellipsis:"more";` |
-
 ### line-clamp
 
 | 名称 | 结果 |
@@ -1565,29 +1527,6 @@ Group order:
 | `line-clamp:7` | `-webkit-line-clamp:7;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;` |
 | `line-clamp:8` | `-webkit-line-clamp:8;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;` |
 | … | Storybook 展示剩余 1 条生成示例 |
-
-### max-lines
-
-| 名称 | 结果 |
-|---|---|
-| `max-lines:none` | `max-lines:none;` |
-| `max-lines:1` | `max-lines:1;` |
-| `max-lines:2` | `max-lines:2;` |
-| `max-lines:3` | `max-lines:3;` |
-| `max-lines:4` | `max-lines:4;` |
-
-### continue
-
-| 名称 | 结果 |
-|---|---|
-| `continue:auto` | `continue:auto;` |
-| `continue:discard` | `continue:discard;` |
-| `continue:collapse` | `continue:collapse;` |
-| `continue:inherit` | `continue:inherit;` |
-| `continue:initial` | `continue:initial;` |
-| `continue:revert` | `continue:revert;` |
-| `continue:revert-layer` | `continue:revert-layer;` |
-| `continue:unset` | `continue:unset;` |
 
 ## scrolling
 
@@ -1967,21 +1906,6 @@ Group order:
 | `font-stretch:ultra-expanded` | `font-stretch:ultra-expanded;` |
 | … | Storybook 展示剩余 5 条生成示例 |
 
-### font-width
-
-| 名称 | 结果 |
-|---|---|
-| `font-width:normal` | `font-width:normal;` |
-| `font-width:ultra-condensed` | `font-width:ultra-condensed;` |
-| `font-width:extra-condensed` | `font-width:extra-condensed;` |
-| `font-width:condensed` | `font-width:condensed;` |
-| `font-width:semi-condensed` | `font-width:semi-condensed;` |
-| `font-width:semi-expanded` | `font-width:semi-expanded;` |
-| `font-width:expanded` | `font-width:expanded;` |
-| `font-width:extra-expanded` | `font-width:extra-expanded;` |
-| `font-width:ultra-expanded` | `font-width:ultra-expanded;` |
-| … | Storybook 展示剩余 6 条生成示例 |
-
 ### font-smoothing
 
 | 名称 | 结果 |
@@ -2183,18 +2107,6 @@ Group order:
 | `font-synthesis-small-caps:revert` | `font-synthesis-small-caps:revert;` |
 | `font-synthesis-small-caps:revert-layer` | `font-synthesis-small-caps:revert-layer;` |
 | `font-synthesis-small-caps:unset` | `font-synthesis-small-caps:unset;` |
-
-### font-synthesis-position
-
-| 名称 | 结果 |
-|---|---|
-| `font-synthesis-position:auto` | `font-synthesis-position:auto;` |
-| `font-synthesis-position:none` | `font-synthesis-position:none;` |
-| `font-synthesis-position:inherit` | `font-synthesis-position:inherit;` |
-| `font-synthesis-position:initial` | `font-synthesis-position:initial;` |
-| `font-synthesis-position:revert` | `font-synthesis-position:revert;` |
-| `font-synthesis-position:revert-layer` | `font-synthesis-position:revert-layer;` |
-| `font-synthesis-position:unset` | `font-synthesis-position:unset;` |
 
 ### font-language-override
 
@@ -2669,21 +2581,6 @@ Group order:
 | `tab-size:4` | `tab-size:4;` |
 | `tab-size:8` | `tab-size:8;` |
 
-### hanging-punctuation
-
-| 名称 | 结果 |
-|---|---|
-| `hanging-punctuation:none` | `hanging-punctuation:none;` |
-| `hanging-punctuation:first` | `hanging-punctuation:first;` |
-| `hanging-punctuation:last` | `hanging-punctuation:last;` |
-| `hanging-punctuation:force-end` | `hanging-punctuation:force-end;` |
-| `hanging-punctuation:allow-end` | `hanging-punctuation:allow-end;` |
-| `hanging-punctuation:inherit` | `hanging-punctuation:inherit;` |
-| `hanging-punctuation:initial` | `hanging-punctuation:initial;` |
-| `hanging-punctuation:revert` | `hanging-punctuation:revert;` |
-| `hanging-punctuation:revert-layer` | `hanging-punctuation:revert-layer;` |
-| … | Storybook 展示剩余 2 条生成示例 |
-
 ### hyphens
 
 | 名称 | 结果 |
@@ -3139,29 +3036,6 @@ Group order:
 | `decoration-thickness:auto` | `text-decoration-thickness:auto;` |
 | `decoration-thickness:from-font` | `text-decoration-thickness:from-font;` |
 
-### text-decoration-inset
-
-| 名称 | 结果 |
-|---|---|
-| `text-decoration-inset:auto` | `text-decoration-inset:auto;` |
-| `text-decoration-inset:0` | `text-decoration-inset:0px;` |
-| `text-decoration-inset:1` | `text-decoration-inset:1px;` |
-| `text-decoration-inset:2` | `text-decoration-inset:2px;` |
-| `text-decoration-inset:[1em_-1em]` | `text-decoration-inset:1em -1em;` |
-| `text-decoration-inset:$x` | `text-decoration-inset:var(--x);` |
-
-### text-decoration-skip
-
-| 名称 | 结果 |
-|---|---|
-| `text-decoration-skip:none` | `text-decoration-skip:none;` |
-| `text-decoration-skip:auto` | `text-decoration-skip:auto;` |
-| `text-decoration-skip:inherit` | `text-decoration-skip:inherit;` |
-| `text-decoration-skip:initial` | `text-decoration-skip:initial;` |
-| `text-decoration-skip:revert` | `text-decoration-skip:revert;` |
-| `text-decoration-skip:revert-layer` | `text-decoration-skip:revert-layer;` |
-| `text-decoration-skip:unset` | `text-decoration-skip:unset;` |
-
 ### text-decoration-skip-ink
 
 | 名称 | 结果 |
@@ -3465,21 +3339,6 @@ Group order:
 | `speak:revert` | `speak:revert;` |
 | `speak:revert-layer` | `speak:revert-layer;` |
 | `speak:unset` | `speak:unset;` |
-
-### speak-as
-
-| 名称 | 结果 |
-|---|---|
-| `speak-as:normal` | `speak-as:normal;` |
-| `speak-as:spell-out` | `speak-as:spell-out;` |
-| `speak-as:digits` | `speak-as:digits;` |
-| `speak-as:literal-punctuation` | `speak-as:literal-punctuation;` |
-| `speak-as:no-punctuation` | `speak-as:no-punctuation;` |
-| `speak-as:inherit` | `speak-as:inherit;` |
-| `speak-as:initial` | `speak-as:initial;` |
-| `speak-as:revert` | `speak-as:revert;` |
-| `speak-as:revert-layer` | `speak-as:revert-layer;` |
-| … | Storybook 展示剩余 3 条生成示例 |
 
 ### voice-family
 

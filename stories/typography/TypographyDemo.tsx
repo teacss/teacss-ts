@@ -278,16 +278,6 @@ function textCombineGuidance(value: string) {
   return cascadeGuidance("text-combine-upright", value);
 }
 
-function hangingPunctuationGuidance(value: string) {
-  if (value === "none") return "Keeps punctuation fully inside the text box.";
-  if (value === "first") return "Allows opening punctuation to hang into the start margin.";
-  if (value === "last") return "Allows closing punctuation to hang at the end edge.";
-  if (value === "force-end") return "Forces stops and commas to hang when they appear at the line end.";
-  if (value === "allow-end") return "Allows end punctuation to hang when it improves line fitting.";
-  if (value.startsWith("[")) return "Combines multiple punctuation hanging keywords in one exact value.";
-  return cascadeGuidance("hanging-punctuation", value);
-}
-
 function isThemeTypographyRow(row: TypographyRow) {
   return !row.value.startsWith("$") && /var\(--(?:line-height|letter-spacing|word-spacing)-/.test(row.css ?? "");
 }
@@ -1352,29 +1342,6 @@ export function TextCombineUprightDemo() {
         </TextSample>
         <TextSample label="text-combine-upright:all" className="writing-mode:vertical-rl" style={{ height: 140 }}>
           令和<span className="text-combine-upright:all">25</span>年
-        </TextSample>
-      </div>
-    </GuidedTypographyDemo>
-  );
-}
-
-export function HangingPunctuationDemo() {
-  const rows = rowsFor("hanging-punctuation", hangingPunctuationGuidance);
-  return (
-    <GuidedTypographyDemo title="hanging-punctuation" intro="Lets punctuation hang outside the text box edge for cleaner optical margins." note="Browser support varies, but the mental model is simple: punctuation can borrow space from the margin instead of disturbing text edges." rows={rows}>
-      <BrowserGatedNote>Browser-gated reference: CSS.supports("hanging-punctuation", "first") may be false in current browsers, so these rows keep the real TeaCSS classes inspectable while documenting fallback behavior.</BrowserGatedNote>
-      <div style={demoSampleGrid}>
-        <TextSample label="hanging-punctuation:none" className="hanging-punctuation:none" style={{ width: 240 }}>
-          "No hanging punctuation keeps quotes inside the box."
-        </TextSample>
-        <TextSample label="hanging-punctuation:first" className="hanging-punctuation:first" style={{ width: 240 }}>
-          "Opening punctuation can hang into the margin."
-        </TextSample>
-        <TextSample label="hanging-punctuation:force-end" className="hanging-punctuation:force-end" style={{ width: 240 }}>
-          End punctuation may hang at the edge.
-        </TextSample>
-        <TextSample label="hanging-punctuation:[first_force-end]" className="hanging-punctuation:[first_force-end]" style={{ width: 240 }}>
-          "Both start and end punctuation can hang."
         </TextSample>
       </div>
     </GuidedTypographyDemo>

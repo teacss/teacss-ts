@@ -427,21 +427,6 @@ describe("text-combine-upright", () => {
   assertRule("text-combine-upright:$x", ".text-combine-upright\\:\\$x{text-combine-upright:var(--x);}");
 });
 
-describe("hanging-punctuation", () => {
-  assertRule("hanging-punctuation:none", ".hanging-punctuation\\:none{hanging-punctuation:none;}");
-  assertRule("hanging-punctuation:first", ".hanging-punctuation\\:first{hanging-punctuation:first;}");
-  assertRule("hanging-punctuation:last", ".hanging-punctuation\\:last{hanging-punctuation:last;}");
-  assertRule("hanging-punctuation:force-end", ".hanging-punctuation\\:force-end{hanging-punctuation:force-end;}");
-  assertRule("hanging-punctuation:allow-end", ".hanging-punctuation\\:allow-end{hanging-punctuation:allow-end;}");
-  assertRule("hanging-punctuation:[first_force-end]", ".hanging-punctuation\\:\\[first_force-end\\]{hanging-punctuation:first force-end;}");
-  assertRule("hanging-punctuation:inherit", ".hanging-punctuation\\:inherit{hanging-punctuation:inherit;}");
-  assertRule("hanging-punctuation:initial", ".hanging-punctuation\\:initial{hanging-punctuation:initial;}");
-  assertRule("hanging-punctuation:revert", ".hanging-punctuation\\:revert{hanging-punctuation:revert;}");
-  assertRule("hanging-punctuation:revert-layer", ".hanging-punctuation\\:revert-layer{hanging-punctuation:revert-layer;}");
-  assertRule("hanging-punctuation:unset", ".hanging-punctuation\\:unset{hanging-punctuation:unset;}");
-  assertRule("hanging-punctuation:$x", ".hanging-punctuation\\:\\$x{hanging-punctuation:var(--x);}");
-});
-
 describe("v00.52 ruby and bidi typography controls", () => {
   assertRule("unicode-bidi:normal", ".unicode-bidi\\:normal{unicode-bidi:normal;}");
   assertRule("unicode-bidi:isolate-override", ".unicode-bidi\\:isolate-override{unicode-bidi:isolate-override;}");
@@ -473,4 +458,9 @@ describe("initial-letter", () => {
   assertRule("initial-letter:revert", ".initial-letter\\:revert{initial-letter:revert;}");
   assertRule("initial-letter:revert-layer", ".initial-letter\\:revert-layer{initial-letter:revert-layer;}");
   assertRule("initial-letter:unset", ".initial-letter\\:unset{initial-letter:unset;}");
+});
+
+describe("properties not provided without Chromium support", () => {
+  assertRule("hanging-punctuation:first", "");
+  assertRule("hanging-punctuation:[first_force-end]", "");
 });

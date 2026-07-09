@@ -123,26 +123,8 @@ describe("line-clamp", () => {
   assertMerge(["overflow:visible@hover", "line-clamp:2@hover"], "line-clamp:2@hover");
 });
 
-describe("v00.52 overflow suppression longhands", () => {
-  assertRule("block-ellipsis:no-ellipsis", ".block-ellipsis\\:no-ellipsis{block-ellipsis:no-ellipsis;}");
-  assertRule("block-ellipsis:auto", ".block-ellipsis\\:auto{block-ellipsis:auto;}");
-  assertRule("block-ellipsis:[quoted:more]", '.block-ellipsis\\:\\[quoted\\:more\\]{block-ellipsis:"more";}');
-  assertRule("block-ellipsis:$label", ".block-ellipsis\\:\\$label{block-ellipsis:var(--label);}");
-  assertRule("block-ellipsis:inherit", ".block-ellipsis\\:inherit{block-ellipsis:inherit;}");
-  assertRule("block-ellipsis:none", "");
-
-  assertRule("continue:auto", ".continue\\:auto{continue:auto;}");
-  assertRule("continue:discard", ".continue\\:discard{continue:discard;}");
-  assertRule("continue:collapse", ".continue\\:collapse{continue:collapse;}");
-  assertRule("continue:$mode", ".continue\\:\\$mode{continue:var(--mode);}");
-  assertRule("continue:inherit", ".continue\\:inherit{continue:inherit;}");
-  assertRule("continue:fragments", "");
-
-  assertRule("max-lines:none", ".max-lines\\:none{max-lines:none;}");
-  assertRule("max-lines:3", ".max-lines\\:3{max-lines:3;}");
-  assertRule("max-lines:$lines", ".max-lines\\:\\$lines{max-lines:var(--lines);}");
-  assertRule("max-lines:inherit", ".max-lines\\:inherit{max-lines:inherit;}");
-  assertRule("max-lines:0", "");
-  assertRule("max-lines:-1", "");
-  assertRule("max-lines:1.5", "");
+describe("properties not provided without Chromium support", () => {
+  assertRule("block-ellipsis:auto", "");
+  assertRule("continue:auto", "");
+  assertRule("max-lines:3", "");
 });

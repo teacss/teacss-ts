@@ -26,9 +26,9 @@ export const w3cPropertyCoverageSnapshotAt = "2026-07-10";
 
 export const w3cPropertyCoverageSummary = {
   "total": 724,
-  "supported": 588,
+  "supported": 577,
   "planned": 7,
-  "unsupported": 129,
+  "unsupported": 140,
   "pending": 0,
   "groups": 84
 } as const;
@@ -1900,12 +1900,10 @@ export const w3cPropertyCoverageGroups = [
       {
         "property": "margin-trim",
         "url": "https://www.w3.org/TR/css-box-4/#propdef-margin-trim",
-        "teacss": "supported",
+        "teacss": "unsupported",
         "w3cStatus": "WD",
-        "syntax": [
-          "m-trim:"
-        ],
-        "note": "Supported because `margin-trim` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `m-trim:` to keep this margin-family control aligned with the short `m:` prefix, while the emitted CSS remains the W3C `margin-trim` property. It changes box geometry or placement in a way authors routinely combine with other utilities, so a direct TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "syntax": [],
+        "note": "Not provided because current Chrome/Chromium does not support the standard `margin-trim` property. TeaCSS removed `m-trim:` rather than presenting an emitted declaration as usable browser support; reconsider when interoperable browser support exists."
       },
       {
         "property": "padding",
@@ -1958,9 +1956,9 @@ export const w3cPropertyCoverageGroups = [
         "note": "Supported because `padding-top` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `p-t:` because that is the established project vocabulary for this area; the coverage row keeps the W3C property visible so the alias remains auditable. It changes box geometry or placement in a way authors routinely combine with other utilities, so a direct TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       }
     ],
-    "supported": 11,
+    "supported": 10,
     "planned": 0,
-    "unsupported": 0,
+    "unsupported": 1,
     "pending": 0,
     "total": 11
   },
@@ -2583,17 +2581,15 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "unsupported",
         "w3cStatus": "WD",
         "syntax": [],
-        "note": "Not provided because `font-synthesis` is a shorthand in `css-fonts-4` whose expansion would hide multiple independent choices behind one class. TeaCSS favors atomic declarations that keep cascade order and generated CSS predictable, especially for model-authored code. Use `font-synthesis-position:`, `font-synthesis-small-caps:`, `font-synthesis-style:`, and `font-synthesis-weight:` when the individual pieces are needed."
+        "note": "Not provided because `font-synthesis` is a shorthand in `css-fonts-4` whose expansion would hide multiple independent choices behind one class. TeaCSS favors atomic declarations that keep cascade order and generated CSS predictable, especially for model-authored code. Use `font-synthesis-small-caps:`, `font-synthesis-style:`, and `font-synthesis-weight:` when the individual pieces are needed."
       },
       {
         "property": "font-synthesis-position",
         "url": "https://www.w3.org/TR/css-fonts-4/#propdef-font-synthesis-position",
-        "teacss": "supported",
+        "teacss": "unsupported",
         "w3cStatus": "WD",
-        "syntax": [
-          "font-synthesis-position:"
-        ],
-        "note": "Supported because `font-synthesis-position` is a focused typography and writing-system control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `font-synthesis-position:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It affects real text layout, international writing, or typographic polish, so Storybook can explain the CSS behavior with readable examples instead of hiding it behind a generic text helper. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "syntax": [],
+        "note": "Not provided because current Chrome/Chromium does not support the standard `font-synthesis-position` property. TeaCSS removed `font-synthesis-position:` rather than presenting an emitted declaration as usable browser support; reconsider when interoperable browser support exists."
       },
       {
         "property": "font-synthesis-small-caps",
@@ -2726,17 +2722,15 @@ export const w3cPropertyCoverageGroups = [
       {
         "property": "font-width",
         "url": "https://www.w3.org/TR/css-fonts-4/#propdef-font-width",
-        "teacss": "supported",
+        "teacss": "unsupported",
         "w3cStatus": "WD",
-        "syntax": [
-          "font-width:"
-        ],
-        "note": "Supported because `font-width` is a focused typography and writing-system control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `font-width:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It affects real text layout, international writing, or typographic polish, so Storybook can explain the CSS behavior with readable examples instead of hiding it behind a generic text helper. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "syntax": [],
+        "note": "Not provided because current Chrome/Chromium does not support the standard `font-width` property. TeaCSS removed `font-width:` rather than presenting an emitted declaration as usable browser support; use the supported `font-stretch:` property where appropriate and reconsider `font-width:` when interoperable browser support exists."
       }
     ],
-    "supported": 23,
+    "supported": 21,
     "planned": 0,
-    "unsupported": 3,
+    "unsupported": 5,
     "pending": 0,
     "total": 26
   },
@@ -3401,12 +3395,10 @@ export const w3cPropertyCoverageGroups = [
       {
         "property": "flow-tolerance",
         "url": "https://www.w3.org/TR/css-grid-3/#propdef-flow-tolerance",
-        "teacss": "supported",
+        "teacss": "unsupported",
         "w3cStatus": "WD",
-        "syntax": [
-          "flow-tolerance:"
-        ],
-        "note": "Supported because `flow-tolerance` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `flow-tolerance:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It changes box geometry or placement in a way authors routinely combine with other utilities, so a direct TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "syntax": [],
+        "note": "Not provided because current Chrome/Chromium does not support the standard `flow-tolerance` property. TeaCSS removed `flow-tolerance:` rather than presenting an emitted declaration as usable browser support; reconsider when interoperable browser support exists."
       },
       {
         "property": "item-cross",
@@ -3467,9 +3459,9 @@ export const w3cPropertyCoverageGroups = [
         "note": "Supported because `item-wrap` is a focused wrapping and exclusion-geometry control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `item-wrap:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It changes how content flows around a shape or boundary, which is visual but still layout-sensitive; a direct token makes that unusual behavior easier to inspect. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       }
     ],
-    "supported": 6,
+    "supported": 5,
     "planned": 0,
-    "unsupported": 1,
+    "unsupported": 2,
     "pending": 0,
     "total": 7
   },
@@ -4513,22 +4505,18 @@ export const w3cPropertyCoverageGroups = [
       {
         "property": "block-ellipsis",
         "url": "https://www.w3.org/TR/css-overflow-4/#propdef-block-ellipsis",
-        "teacss": "supported",
+        "teacss": "unsupported",
         "w3cStatus": "WD",
-        "syntax": [
-          "block-ellipsis:"
-        ],
-        "note": "Supported because `block-ellipsis` is a focused scrolling and overflow control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `block-ellipsis:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It changes containment, snapping, clamping, or scroll behavior directly, so TeaCSS benefits from a precise token that avoids guessing at the surrounding layout. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "syntax": [],
+        "note": "Not provided because current Chrome/Chromium does not support the standard `block-ellipsis` property. TeaCSS removed `block-ellipsis:` rather than presenting an emitted declaration as usable browser support; reconsider when interoperable browser support exists."
       },
       {
         "property": "continue",
         "url": "https://www.w3.org/TR/css-overflow-4/#propdef-continue",
-        "teacss": "supported",
+        "teacss": "unsupported",
         "w3cStatus": "WD",
-        "syntax": [
-          "continue:"
-        ],
-        "note": "Supported because `continue` is a focused scrolling and overflow control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `continue:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It changes containment, snapping, clamping, or scroll behavior directly, so TeaCSS benefits from a precise token that avoids guessing at the surrounding layout. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "syntax": [],
+        "note": "Not provided because current Chrome/Chromium does not support the standard `continue` property. TeaCSS removed `continue:` rather than presenting an emitted declaration as usable browser support; reconsider when interoperable browser support exists."
       },
       {
         "property": "line-clamp",
@@ -4543,12 +4531,10 @@ export const w3cPropertyCoverageGroups = [
       {
         "property": "max-lines",
         "url": "https://www.w3.org/TR/css-overflow-4/#propdef-max-lines",
-        "teacss": "supported",
+        "teacss": "unsupported",
         "w3cStatus": "WD",
-        "syntax": [
-          "max-lines:"
-        ],
-        "note": "Supported because `max-lines` is a focused scrolling and overflow control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `max-lines:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It changes containment, snapping, clamping, or scroll behavior directly, so TeaCSS benefits from a precise token that avoids guessing at the surrounding layout. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "syntax": [],
+        "note": "Not provided because current Chrome/Chromium does not support the standard `max-lines` property. TeaCSS removed `max-lines:` rather than presenting an emitted declaration as usable browser support; reconsider when interoperable browser support exists."
       },
       {
         "property": "overflow-clip-margin-block",
@@ -4651,9 +4637,9 @@ export const w3cPropertyCoverageGroups = [
         "note": "Supported because `overflow-clip-margin-top` is a focused scrolling and overflow control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `overflow-m-t:` because that is the established project vocabulary for this area; the coverage row keeps the W3C property visible so the alias remains auditable. It changes containment, snapping, clamping, or scroll behavior directly, so TeaCSS benefits from a precise token that avoids guessing at the surrounding layout. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       }
     ],
-    "supported": 15,
+    "supported": 12,
     "planned": 0,
-    "unsupported": 0,
+    "unsupported": 3,
     "pending": 0,
     "total": 15
   },
@@ -5727,12 +5713,10 @@ export const w3cPropertyCoverageGroups = [
       {
         "property": "speak-as",
         "url": "https://www.w3.org/TR/css-speech-1/#propdef-speak-as",
-        "teacss": "supported",
+        "teacss": "unsupported",
         "w3cStatus": "CRD",
-        "syntax": [
-          "speak-as:"
-        ],
-        "note": "Supported because `speak-as` is a focused speech and aural-output control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `speak-as:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It keeps aural CSS visible as a first-class accessibility surface, and the class can be taught as one declaration without inventing a TeaCSS-only abstraction. Its Candidate Recommendation status gives enough stability for default documentation while still leaving room for examples to clarify browser behavior."
+        "syntax": [],
+        "note": "Not provided because current Chrome/Chromium does not support the standard `speak-as` property. TeaCSS removed `speak-as:` rather than presenting an emitted declaration as usable browser support; reconsider when interoperable browser support exists."
       },
       {
         "property": "voice-balance",
@@ -5815,9 +5799,9 @@ export const w3cPropertyCoverageGroups = [
         "note": "Supported because `voice-volume` is a focused speech and aural-output control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `voice-volume:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It keeps aural CSS visible as a first-class accessibility surface, and the class can be taught as one declaration without inventing a TeaCSS-only abstraction. Its Candidate Recommendation status gives enough stability for default documentation while still leaving room for examples to clarify browser behavior."
       }
     ],
-    "supported": 19,
+    "supported": 18,
     "planned": 0,
-    "unsupported": 0,
+    "unsupported": 1,
     "pending": 0,
     "total": 19
   },
@@ -5913,12 +5897,10 @@ export const w3cPropertyCoverageGroups = [
       {
         "property": "hanging-punctuation",
         "url": "https://www.w3.org/TR/css-text-4/#propdef-hanging-punctuation",
-        "teacss": "supported",
+        "teacss": "unsupported",
         "w3cStatus": "WD",
-        "syntax": [
-          "hanging-punctuation:"
-        ],
-        "note": "Supported because `hanging-punctuation` is a focused typography and writing-system control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `hanging-punctuation:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It affects real text layout, international writing, or typographic polish, so Storybook can explain the CSS behavior with readable examples instead of hiding it behind a generic text helper. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "syntax": [],
+        "note": "Not provided because current Chrome/Chromium does not support the standard `hanging-punctuation` property. TeaCSS removed `hanging-punctuation:` rather than presenting an emitted declaration as usable browser support; reconsider when interoperable browser support exists."
       },
       {
         "property": "hyphenate-character",
@@ -6251,9 +6233,9 @@ export const w3cPropertyCoverageGroups = [
         "note": "Supported because `wrap-inside` is a focused typography and writing-system control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `wrap-inside:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It affects real text layout, international writing, or typographic polish, so Storybook can explain the CSS behavior with readable examples instead of hiding it behind a generic text helper. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       }
     ],
-    "supported": 34,
+    "supported": 33,
     "planned": 0,
-    "unsupported": 0,
+    "unsupported": 1,
     "pending": 0,
     "total": 34
   },
@@ -6371,22 +6353,18 @@ export const w3cPropertyCoverageGroups = [
       {
         "property": "text-decoration-inset",
         "url": "https://drafts.csswg.org/css-text-decor-4/#propdef-text-decoration-inset",
-        "teacss": "supported",
+        "teacss": "unsupported",
         "w3cStatus": "ED",
-        "syntax": [
-          "text-decoration-inset:"
-        ],
-        "note": "Supported because `text-decoration-inset` is a focused typography and writing-system control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `text-decoration-inset:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It affects real text layout, international writing, or typographic polish, so Storybook can explain the CSS behavior with readable examples instead of hiding it behind a generic text helper. The indexed W3C status is early; TeaCSS support here is limited to the documented rule and should not be read as a claim that the whole module is finalized."
+        "syntax": [],
+        "note": "Not provided because current Chrome/Chromium does not support the standard `text-decoration-inset` property. TeaCSS removed `text-decoration-inset:` rather than presenting an emitted declaration as usable browser support; reconsider when interoperable browser support exists."
       },
       {
         "property": "text-decoration-skip",
         "url": "https://www.w3.org/TR/css-text-decor-4/#propdef-text-decoration-skip",
-        "teacss": "supported",
+        "teacss": "unsupported",
         "w3cStatus": "WD",
-        "syntax": [
-          "text-decoration-skip:"
-        ],
-        "note": "Supported because `text-decoration-skip` is a focused typography and writing-system control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `text-decoration-skip:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It affects real text layout, international writing, or typographic polish, so Storybook can explain the CSS behavior with readable examples instead of hiding it behind a generic text helper. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "syntax": [],
+        "note": "Not provided because Chrome previously supported only an older limited form of `text-decoration-skip` and later removed it. TeaCSS removed `text-decoration-skip:` rather than presenting obsolete browser behavior as support; use focused supported properties such as `text-decoration-skip-ink:` where appropriate."
       },
       {
         "property": "text-decoration-skip-box",
@@ -6469,9 +6447,9 @@ export const w3cPropertyCoverageGroups = [
         "note": "Supported because `text-underline-offset` is a focused motion and timeline control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `underline-offset:` because that is the established project vocabulary for this area; the coverage row keeps the W3C property visible so the alias remains auditable. It belongs to the motion vocabulary authors compose deliberately, where a named atomic class is easier to audit than a bundled animation preset. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       }
     ],
-    "supported": 10,
+    "supported": 8,
     "planned": 0,
-    "unsupported": 0,
+    "unsupported": 2,
     "pending": 0,
     "total": 10
   },

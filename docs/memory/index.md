@@ -16,3 +16,4 @@ This folder stores durable project notes explicitly requested by the user or dis
 - [Documentation Standard](documentation-standard.md): durable documentation placement and writing rules.
 - [Standard Rule Authoring Order](standard-rule-authoring-order.md): preset-standard rule files should list bare values first, static rules next, and dynamic matchers last.
 - [Mask Border Planned](mask-border-planned.md): mask-border utilities remain planned until standard properties have interoperable browser support.
+- [Chromium-unsupported properties are not provided](chromium-unsupported-properties-not-provided.md): utilities for explicitly unsupported or removed Chrome properties are excluded until interoperable browser support exists.

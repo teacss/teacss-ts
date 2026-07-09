@@ -28,7 +28,6 @@ export const grids: Rule<Theme>[] = [
   ...makeStaticRules("item-wrap", constants.itemWrapValues),
   ...makeStaticRules("item-cross", constants.itemWrapValues),
   ...makeStaticRules("item-pack", constants.itemPackValues, { valueMap: { "dense-balance": "dense balance" } }),
-  ...makeStaticRules("flow-tolerance", constants.flowToleranceValues),
   // ── grid templates ─────────────────────────────────────────────────────────
   [
     /^(grid-columns|grid-rows|grid-template-columns|grid-template-rows):(.+)$/,
@@ -57,7 +56,6 @@ export const grids: Rule<Theme>[] = [
   [/^item-wrap:(.+)$/, ([, v]) => ({ "item-wrap": h.bracket.cssvar.global(v) }), { autocomplete: ["item-wrap:(auto|nowrap|wrap|normal|reverse|wrap-reverse)", "item-wrap:[wrap_reverse]"] }],
   [/^item-cross:(.+)$/, ([, v]) => ({ "item-cross": h.bracket.cssvar.global(v) }), { autocomplete: ["item-cross:(auto|nowrap|wrap|normal|reverse|wrap-reverse)", "item-cross:[nowrap_reverse]"] }],
   [/^item-pack:(.+)$/, ([, v]) => ({ "item-pack": h.bracket.cssvar.global(v) }), { autocomplete: ["item-pack:(normal|dense|balance|dense-balance)", "item-pack:[balance_dense]"] }],
-  [/^flow-tolerance:(.+)$/, ([, v]) => ({ "flow-tolerance": h.bracket.cssvar.global.rem(v) }), { autocomplete: ["flow-tolerance:(normal|infinite)", "flow-tolerance:<length-percentage>", "flow-tolerance:[]"] }],
 
   [/^grid-auto-(columns|rows):(.+)$/, ([, c, v]) => ({ [`grid-auto-${c}`]: gridDirectionMap[v] ?? h.bracket.cssvar.global.auto.rem(v) }), { autocomplete: ["(grid-auto-columns|grid-auto-rows):<num>"] }],
 
