@@ -193,7 +193,18 @@ export function UserSelectDemo() {
 
 export function UserDragDemo() {
   return (
-    <AuthoredInteractivityCanvas title="user-drag" intro="Controls whether an element can become the dragged item in WebKit-compatible browsers.">
+    <AuthoredInteractivityCanvas
+      title="user-drag"
+      intro={
+        <>
+          Controls whether an element can become the dragged item in WebKit-compatible browsers. This is a non-standard compatibility property; use the{" "}
+          <a href="https://www.w3.org/TR/html5/editing.html#dnd" target="_blank" rel="noreferrer" className="text-color:$teacss-accent">
+            W3C HTML drag-and-drop model
+          </a>{" "}
+          for the standard interaction contract.
+        </>
+      }
+    >
       <DemoSection label="user-drag:auto" note="Leaves the browser's default drag behavior in place.">
         <Surface className="user-drag:auto" title="image card" detail="browser decides whether it can be dragged" />
       </DemoSection>
