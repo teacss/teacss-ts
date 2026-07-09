@@ -123,7 +123,7 @@ Gradient 重构倾向改为 TeaCSS 声明式语法:
 3. 默认 `g-*` 是全局 component,同时服务所有 active gradient surfaces。
 4. 用户可以通过 surface-scoped token 覆盖某个 surface 的 component。
 
-当前讨论确认 active gradient surfaces 为 `background`、`border`、`mask`、`mask-border` 四类。
+当前讨论确认 active gradient surfaces 为 `background`、`border`、`mask`、`mask-border` 四类,分别通过 `bg-image:*`、`border-image:*`、`mask-image:*`、`mask-border-image:*` 激活。
 
 ### 4.2 Surface Type Tokens
 
@@ -166,18 +166,18 @@ mask-image:repeating-conic
 
 `mask-image:*` 输出 `mask-image:*-gradient(...)` 或 `repeating-*-gradient(...)`。这个决定只覆盖 `mask-image` 的渐变生成。
 
-Mask-border type token 进入同一声明式模型,覆盖 `mask-border-source` 的 gradient image 生成。当前讨论稿先用 surface 名 `mask-border` 作为 token family:
+Mask-border type token 进入同一声明式模型,覆盖 `mask-border-source` 的 gradient image 生成。当前讨论稿使用 `mask-border-image` 作为 token family:
 
 ```txt
-mask-border:linear
-mask-border:radial
-mask-border:conic
-mask-border:repeating-linear
-mask-border:repeating-radial
-mask-border:repeating-conic
+mask-border-image:linear
+mask-border-image:radial
+mask-border-image:conic
+mask-border-image:repeating-linear
+mask-border-image:repeating-radial
+mask-border-image:repeating-conic
 ```
 
-`mask-border:*` 输出 `mask-border-source:*-gradient(...)` 或 `repeating-*-gradient(...)`。这个决定只覆盖 `mask-border-source` 的渐变生成。
+`mask-border-image:*` 输出 `mask-border-source:*-gradient(...)` 或 `repeating-*-gradient(...)`。这个决定只覆盖 `mask-border-source` 的渐变生成。
 
 ### 4.3 Shared `g-*` Components
 
@@ -257,7 +257,7 @@ g-*/mask = mask gradient component override
 g-*/mask-border = mask-border gradient component override
 ```
 
-Global `g-*` tokens serve all gradients at the same time. When multiple gradient surfaces are active, `bg-image:*`, `border-image:*`, `mask-image:*`, and `mask-border:*` should all read from the shared `g-*` component set by default.
+Global `g-*` tokens serve all gradients at the same time. When multiple gradient surfaces are active, `bg-image:*`, `border-image:*`, `mask-image:*`, and `mask-border-image:*` should all read from the shared `g-*` component set by default.
 
 Surface-scoped tokens have higher priority than global `g-*` only for their own surface. For example, `g0-color/border:*` overrides `g0-color:*` when assembling the border gradient, while background、mask 和 mask-border gradient assembly continues using `g0-color:*` unless those surfaces define their own scoped override.
 
@@ -307,8 +307,8 @@ mask-image:radial g-shape:circle g-at:center g0-color:black g1-color:transparent
 Mask-border gradient:
 
 ```txt
-mask-border:linear g-to:right g0-color:black g1-color:transparent
-mask-border:repeating-conic g-angle:45 g-at:center g0-color:black g1-color:transparent
+mask-border-image:linear g-to:right g0-color:black g1-color:transparent
+mask-border-image:repeating-conic g-angle:45 g-at:center g0-color:black g1-color:transparent
 ```
 
 Shared global gradient components with border overrides:
@@ -320,7 +320,7 @@ bg-image:linear border-image:linear g-to:right g0-color:teal-500 g1-color:pink-5
 Shared global gradient components with mask-border overrides:
 
 ```txt
-bg-image:linear mask-border:linear g-to:right g0-color:teal-500 g1-color:pink-500 g0-color/mask-border:black g1-color/mask-border:transparent
+bg-image:linear mask-border-image:linear g-to:right g0-color:teal-500 g1-color:pink-500 g0-color/mask-border:black g1-color/mask-border:transparent
 ```
 
 Indexed stops:
@@ -441,7 +441,7 @@ bg-image:conic g-stops:[red-500_0deg_90deg,yellow-400_90deg_180deg,green-500_180
 
 21. `border-image:*` 与普通 `border-image-source:*` 的 conflict group 如何划分?
 
-22. `mask-border:*` 与普通 `mask-border-source:*` 的 conflict group 如何划分?
+22. `mask-border-image:*` 与普通 `mask-border-source:*` 的 conflict group 如何划分?
 
 23. `bg-image:*` gradient type 与普通 `bg-image:[...]` non-gradient image value 如何 merge?
 
