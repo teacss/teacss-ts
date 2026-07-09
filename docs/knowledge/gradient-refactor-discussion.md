@@ -216,7 +216,7 @@ g-size:[<length-percentage>_<length-percentage>] = two explicit radial sizes
 g-size:[<radial-extent>_<radial-extent>] = two radial extent keywords
 ```
 
-`g-shape:*` and `g-size:*` are radial-only geometry components. They are consumed by `radial` / `repeating-radial` surfaces and ignored by linear / conic assembly. If no radial surface is active, these tokens should not create gradient image output by themselves.
+`g-shape:*` and `g-size:*` are radial-only geometry components. They are consumed by `radial` / `repeating-radial` surfaces and ignored by linear / conic assembly. They still emit component CSS when written alone, but without an active radial surface they do not create `background-image`、`border-image-source`、`mask-image` or `mask-border-source` output by themselves.
 
 `g-shape:*` covers the full CSS `<radial-shape>` value set: `circle` and `ellipse`.
 
@@ -339,6 +339,8 @@ g-*/mask-border = mask-border gradient component override
 
 Global `g-*` tokens serve all gradients at the same time. When multiple gradient surfaces are active, `bg-image:*`, `border-image:*`, `mask-image:*`, and `mask-border:*` should all read from the shared `g-*` component set by default.
 
+Standalone `g-*` tokens still emit CSS, because TeaCSS utilities generate according to their literal token meaning. A standalone component token should output only gradient component declarations, such as implementation-owned custom properties or equivalent internal declarations. It must not emit a concrete gradient image/source property unless an active surface type token is also present. In other words, `g-to:right` can output the direction component CSS, while `bg-image:linear` is the token that turns the effective components into `background-image:linear-gradient(...)`.
+
 All `g-*` components support `/background`、`/border`、`/mask` and `/mask-border` scope suffixes. Scope names use only these full names; no `bg`、`bd`、`mb` or other short aliases.
 
 Surface-scoped tokens have higher priority than global `g-*` only for their own surface. Scoped override is component-level fallback:for example, `g-0-stop/border:*` overrides `g-0-stop:*` when assembling the border gradient, while `g-1-stop:*` can still fall back from global if `g-1-stop/border:*` is absent. Background、mask 和 mask-border gradient assembly continues using global components unless those surfaces define their own scoped override.
@@ -446,6 +448,7 @@ border-image:linear g-stops/border:[teal-500_0%,pink-500_100%]
 - Scope suffix 固定为 `g-component/surface:*`,例如 `g-0-stop/border:*`、`g-to/background:*`、`g-space/mask:*`、`g-0-stop/mask-border:*`。
 - 所有 `g-*` components 都支持 `/background`、`/border`、`/mask`、`/mask-border`。
 - Scope 名称只使用完整词 `background` / `border` / `mask` / `mask-border`,不提供 `bg`、`mb` 等缩写。
+- 单独写 `g-*` 而没有 active surface type token 时仍然输出 component CSS,但不输出具体 gradient image/source 属性。Active surface type token 负责把 effective components 组装成 `background-image`、`border-image-source`、`mask-image` 或 `mask-border-source`。
 - Scoped override 按 component fallback。例:`g-0-stop:* g-1-stop:* g-0-stop/border:*` 表示 border 只覆盖整颗 stop 0,stop 1 仍回落到 global。
 - 同一 scope 同一 component 多次出现时统一 last token wins。Direction conflicts 继续保持 type-aware:`g-angle:*` 和 `g-to:*` 只在 linear gradient direction 中竞争;`g-to:*` 不参与 conic assembly。
 
@@ -518,10 +521,7 @@ border-image:linear g-stops/border:[teal-500_0%,pink-500_100%]
 
 ### 7.7 Activation And Multi-Layer
 
-15. 单独写 `g-*` 而没有 active surface type token 时是否输出任何 CSS?
-    - 建议:不输出 gradient image,避免 orphan variables 成为 public behavior。
-
-16. 同一 surface 是否支持多个 gradient layers?
+15. 同一 surface 是否支持多个 gradient layers?
     - 当前讨论更像 single gradient assembly。
     - 如果未来支持多层,需要新的 layer index 或 list grammar,不建议混入第一版。
 
