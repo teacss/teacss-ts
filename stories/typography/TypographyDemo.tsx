@@ -645,7 +645,12 @@ export function LetterSpacingDemo() {
 export function WordSpacingDemo() {
   const rows = rowsFor("word-spacing", wordSpacingGuidance);
   return (
-    <GuidedTypographyDemo title="word-spacing" intro="Controls space between words." note="Theme word-spacing steps can tighten, stay neutral, or loosen; use explicit arbitrary values when the direction must be guaranteed." rows={rows}>
+    <GuidedTypographyDemo
+      title="word-spacing"
+      intro="Adjusts the additional space inserted between words. Use `word-spacing:*` to tighten or loosen copy without changing letter spacing or the font's own glyph metrics."
+      note="Theme word-spacing steps can tighten, stay neutral, or loosen; use explicit arbitrary values when the direction must be guaranteed."
+      rows={rows}
+    >
       <div style={demoSampleGrid}>
         <TextSample label="word-spacing:1x" className="word-spacing:1x">
           word spacing sample text

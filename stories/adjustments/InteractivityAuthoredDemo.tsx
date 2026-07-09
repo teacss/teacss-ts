@@ -177,7 +177,7 @@ export function PointerEventsDemo() {
 
 export function UserSelectDemo() {
   return (
-    <AuthoredInteractivityCanvas title="user-select" intro="Controls whether text can be selected.">
+    <AuthoredInteractivityCanvas title="user-select" intro="Controls whether users may select text in an element. Use `user-select:none` for drag handles, `all` for one-click copy surfaces, and `text` for normal readable content.">
       <DemoSection label="user-select:none" note="Prevents accidental selection on drag handles and command surfaces.">
         <Surface className="user-select:none" title="drag handle" detail="selection disabled" />
       </DemoSection>

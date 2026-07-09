@@ -303,7 +303,13 @@ function DecorationPropertyDemo({ title, intro, note, samples, supportNote }: { 
 
 export function TextAlignDemo() {
   return (
-    <TextCanvas title="text-align" intro="Aligns inline text within its box." property="text-align" label="text-align:" note="left/center/right pick physical edges; start/end follow writing direction; justify spreads full lines.">
+    <TextCanvas
+      title="text-align"
+      intro="Aligns inline content inside its line box. Use `text-align:*` for physical edges, writing-direction-aware start/end alignment, centering, or full-line justification."
+      property="text-align"
+      label="text-align:"
+      note="left/center/right pick physical edges; start/end follow writing direction; justify spreads full lines."
+    >
       <DemoSection label="text-align:" note="left/center/right pick physical edges; start/end follow writing direction; justify spreads words so full lines touch both sides.">
         <TextSamples samples={textAlignSamples} />
         <BrowserGatedNote>Browser-gated reference: CSS.supports("text-align", "justify-all") may be false, so unsupported browsers compute a fallback instead of proving every-line justification visually.</BrowserGatedNote>
@@ -325,7 +331,13 @@ export function TextTransformDemo() {
 
 export function TextWrapDemo() {
   return (
-    <TextCanvas title="text-wrap" intro="Controls how text wraps across lines." property="text-wrap" label="text-wrap:" note="Use wrap/nowrap for the main wrapping mode, then balance/pretty/stable when line quality matters.">
+    <TextCanvas
+      title="text-wrap"
+      intro="Controls whether and how text wraps across lines. Use `text-wrap:wrap` or `text-wrap:nowrap` for the basic mode, then balance, pretty, or stable when line-break quality matters."
+      property="text-wrap"
+      label="text-wrap:"
+      note="Use wrap/nowrap for the main wrapping mode, then balance/pretty/stable when line quality matters."
+    >
       <DemoSection label="text-wrap:" note="wrap/nowrap decide whether soft line breaks are allowed; balance, pretty, and stable tune the quality of those breaks.">
         <TextSamples samples={textWrapSamples} sampleStyle={{ ...frame, maxWidth: 260 }} />
       </DemoSection>
@@ -434,7 +446,13 @@ export function TextDecorationLineDemo() {
 
 export function TextDecorationStyleDemo() {
   return (
-    <TextCanvas title="text-decoration-style" intro="Sets the line style of the decoration." property="text-decoration-style" label="decoration-style:" note="Style changes only how an existing underline, overline, or line-through is drawn.">
+    <TextCanvas
+      title="text-decoration-style"
+      intro="Changes how an existing underline, overline, or line-through is drawn. Use `decoration-style:*` after choosing a decoration line; it does not create the line by itself."
+      property="text-decoration-style"
+      label="decoration-style:"
+      note="Style changes only how an existing underline, overline, or line-through is drawn."
+    >
       <DemoSection label="decoration-style:solid" note="A plain solid line.">
         <p className="decoration-line:underline decoration-style:solid" style={frame}>
           solid underline
@@ -565,7 +583,13 @@ export function TextUnderlinePositionDemo() {
 
 export function TextIndentDemo() {
   return (
-    <TextCanvas title="text-indent" intro="Indents the first line of a block." property="text-indent" label="text-indent:" note="Use text-indent for first-line paragraph indentation, not for moving the entire block.">
+    <TextCanvas
+      title="text-indent"
+      intro="Moves only the first formatted line of a block inward or outward. Use `text-indent:*` for paragraph indentation; use margin or padding when the entire block should move."
+      property="text-indent"
+      label="text-indent:"
+      note="Use text-indent for first-line paragraph indentation, not for moving the entire block."
+    >
       <DemoSection label="text-indent:8" note="Indents the first line by two character widths.">
         <p className="text-indent:8" style={{ ...frame, maxWidth: 280 }}>
           The first line of this paragraph is indented while the following lines start flush at the edge.

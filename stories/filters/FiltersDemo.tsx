@@ -645,7 +645,14 @@ export function ContrastDemo() {
 }
 
 export function SaturateDemo() {
-  return <PercentForegroundDemo property="saturate" kind="saturate" intro="Saturate scales color intensity." note="Use lower values to calm color and dynamic values above 100 when a deliberate over-saturated treatment is needed." />;
+  return (
+    <PercentForegroundDemo
+      property="saturate"
+      kind="saturate"
+      intro="Scales the color intensity of the whole rendered element. Use `saturate:*` below 100 to calm colors, at 100 to preserve them, or above 100 for deliberate emphasis."
+      note="Use lower values to calm color and dynamic values above 100 when a deliberate over-saturated treatment is needed."
+    />
+  );
 }
 
 export function GrayscaleDemo() {

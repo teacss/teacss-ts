@@ -219,7 +219,7 @@ export function MaskPositionDemo() {
   return (
     <MaskCanvas
       property="mask-position"
-      intro="Anchors the mask image within the box."
+      intro="Anchors a mask image inside its positioning area. Use `mask-position:*` for sides and corners, or bracket syntax when both axes need exact lengths or percentages."
       examplesNote="Core mask-position forms: side anchors, corner anchors, and exact two-axis positions."
       referenceNote="CSS keywords, TeaCSS-supported forms, and global keywords for mask-position."
       cssKeywordValues={["top", "bottom", "left", "right", "center", "top-left", "top-right", "bottom-left", "bottom-right"]}
