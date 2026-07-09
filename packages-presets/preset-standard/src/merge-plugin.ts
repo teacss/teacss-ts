@@ -62,7 +62,7 @@ function gradientComponentGroup(token: MergerTokenView): string[] | null {
     return [atom("g", scope, name)];
   }
 
-  const stop = token.prefix.match(/^g([0-9])-(color|at)(?:\/(.+))?$/);
+  const stop = token.prefix.match(/^g-([0-9])-(color|at)(?:\/(.+))?$/);
   if (!stop) return null;
   const [, index, field, rawScope] = stop;
   const scope = rawScope ?? "global";
@@ -150,7 +150,7 @@ export const standardMergePlugin: MergerPlugin = {
   group(token) {
     const generatedGradient = generatedGradientGroup(token);
     if (generatedGradient != null) return generatedGradient;
-    if (token.prefix.startsWith("g-") || /^g[0-9]-/.test(token.prefix)) return gradientComponentGroup(token);
+    if (token.prefix.startsWith("g-")) return gradientComponentGroup(token);
     if (token.prefix.startsWith("mask-")) return maskGroup(token);
     return null;
   },

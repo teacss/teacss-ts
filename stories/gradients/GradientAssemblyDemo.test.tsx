@@ -31,19 +31,20 @@ describe("Gradient assembly demos", () => {
     expect(html.includes('data-reference-subgroup="bg-indexed-stops"')).toEqual(true);
     expect(html.includes('data-token="bg-gradient:linear"')).toEqual(true);
     expect(html.includes('data-token="g-to:right"')).toEqual(true);
-    expect(html.includes('data-token="g5-color:teal-500"')).toEqual(true);
-    expect(html.includes('data-token="g5-at:50%"')).toEqual(true);
+    expect(html.includes('data-token="g-5-color:teal-500"')).toEqual(true);
+    expect(html.includes('data-token="g-5-at:50%"')).toEqual(true);
     expect(countOccurrences(html, 'data-token="g-to/bg:right"')).toEqual(1);
-    expect(countOccurrences(html, 'data-token="g5-color/bg:teal-500"')).toEqual(1);
+    expect(countOccurrences(html, 'data-token="g-5-color/bg:teal-500"')).toEqual(1);
     expect(html.includes('data-token="g-5:none"')).toEqual(false);
     expect(html.includes('data-token="bg-linear"')).toEqual(false);
     expect(html.includes('aria-label="bg-from:')).toEqual(false);
+    expect(html.includes("bg-gradient:linear g-to:right g-0-color:teal-500 g-9-color:pink-500")).toEqual(true);
   });
 
   it("gives the transparent repeating radial example a contrasting base color", () => {
     const html = renderToStaticMarkup(<BackgroundGradientDemo />);
 
-    expect(html.includes("bg-gradient:repeating-radial bg-color:slate-950 g-shape:[circle_closest-side] g-at:[50%_75%] g0-color:white g0-at:0% g9-color:transparent g9-at:52%")).toEqual(true);
+    expect(html.includes("bg-gradient:repeating-radial bg-color:slate-950 g-shape:[circle_closest-side] g-at:[50%_75%] g-0-color:white g-9-color:transparent g-9-at:52%")).toEqual(true);
   });
 
   it("renders the border-gradient page with scoped overrides and slice-aware examples", () => {
@@ -63,6 +64,6 @@ describe("Gradient assembly demos", () => {
   it("uses opaque contrasting stops for the border repeating radial example", () => {
     const html = renderToStaticMarkup(<BorderGradientDemo />);
 
-    expect(html.includes("border-gradient:repeating-radial g-shape:[circle_closest-side] g-at:[50%_75%] g0-color:white g0-at:0% g9-color:slate-950 g9-at:52%")).toEqual(true);
+    expect(html.includes("border-gradient:repeating-radial g-shape:[circle_closest-side] g-at:[50%_75%] g-0-color:white g-9-color:slate-950 g-9-at:52%")).toEqual(true);
   });
 });

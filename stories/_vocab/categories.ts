@@ -62,7 +62,7 @@ const gradientAtValues = ["center", "top", "right", "bottom", "left", "top-left"
 const gradientAngleValues = ["0deg", "45deg", "-45deg", "0.5turn", "100grad"] as const;
 const gradientShapeValues = ["circle", "ellipse", "closest-side", "closest-corner", "farthest-side", "farthest-corner", "[circle_closest-side]", "[40px_60%]", "$shape"] as const;
 const gradientSpaceValues = ["oklab", "oklch", "srgb", "hsl", "lch", "hwb", "lab", "display-p3", "rec2020", "oklch-longer", "hsl-shorter", "lch-increasing", "hwb-decreasing"] as const;
-const gradientStopPrefixes = ["g0", "g1", "g2", "g3", "g4", "g5", "g6", "g7", "g8", "g9"] as const;
+const gradientStopPrefixes = ["g-0", "g-1", "g-2", "g-3", "g-4", "g-5", "g-6", "g-7", "g-8", "g-9"] as const;
 const gradientStopColorPrefixes = gradientStopPrefixes.map((prefix) => `${prefix}-color`);
 const gradientStopAtPrefixes = gradientStopPrefixes.map((prefix) => `${prefix}-at`);
 const gradientStopColorValues = ["teal-500", "pink-600", "transparent", "current", "black", "white", "[#0f766e]", "$color"] as const;

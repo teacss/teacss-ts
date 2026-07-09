@@ -52,7 +52,7 @@ const pages: Record<GradientPage["property"], GradientPage> = {
     scope: "bg",
     intro: "Generated background gradients use `bg-gradient:*` for the image type and shared `g-*` component tokens for direction, geometry, color space, and indexed stops.",
     referenceNote: "CSS keywords, TeaCSS component tokens, scoped overrides, indexed stops, and global keywords for generated background gradients.",
-    sourceHint: "bg-gradient:linear bg-gradient:radial bg-gradient:conic bg-gradient:repeating-linear bg-gradient:repeating-radial bg-gradient:repeating-conic g-to/bg:left g0-color/bg:teal-500 g0-color/bg:cyan-500 g0-at/bg:0% g9-color/bg:amber-400 g9-color/bg:pink-600 g9-at/bg:100%",
+    sourceHint: "bg-gradient:linear bg-gradient:radial bg-gradient:conic bg-gradient:repeating-linear bg-gradient:repeating-radial bg-gradient:repeating-conic g-to/bg:left g-0-color/bg:teal-500 g-0-color/bg:cyan-500 g-9-color/bg:amber-400 g-9-color/bg:pink-600",
   },
   "border-gradient": {
     property: "border-gradient",
@@ -60,8 +60,7 @@ const pages: Record<GradientPage["property"], GradientPage> = {
     scope: "border",
     intro: "Generated border gradients use `border-gradient:*` for `border-image-source` and add a primitive `border-image-slice:1`. Add border width/style tokens to make the border visible.",
     referenceNote: "CSS keywords, TeaCSS component tokens, scoped overrides, indexed stops, and global keywords for generated border gradients.",
-    sourceHint:
-      "border-gradient:linear border-gradient:radial border-gradient:conic border-gradient:repeating-linear border-gradient:repeating-radial border-gradient:repeating-conic g-to/border:left g0-color/border:teal-500 g0-color/border:cyan-500 g0-at/border:0% g9-color/border:amber-400 g9-color/border:pink-600 g9-at/border:100%",
+    sourceHint: "border-gradient:linear border-gradient:radial border-gradient:conic border-gradient:repeating-linear border-gradient:repeating-radial border-gradient:repeating-conic g-to/border:left g-0-color/border:teal-500 g-0-color/border:cyan-500 g-9-color/border:amber-400 g-9-color/border:pink-600",
   },
 };
 
@@ -97,37 +96,36 @@ function scopeToken(page: GradientPage, token: string) {
 
 function baseSamples(page: GradientPage): GradientSample[] {
   const prefix = page.typePrefix;
-  const repeatingRadial =
-    page.scope === "bg" ? `${prefix}:repeating-radial bg-color:slate-950 g-shape:[circle_closest-side] g-at:[50%_75%] g0-color:white g0-at:0% g9-color:transparent g9-at:52%` : `${prefix}:repeating-radial g-shape:[circle_closest-side] g-at:[50%_75%] g0-color:white g0-at:0% g9-color:slate-950 g9-at:52%`;
+  const repeatingRadial = page.scope === "bg" ? `${prefix}:repeating-radial bg-color:slate-950 g-shape:[circle_closest-side] g-at:[50%_75%] g-0-color:white g-9-color:transparent g-9-at:52%` : `${prefix}:repeating-radial g-shape:[circle_closest-side] g-at:[50%_75%] g-0-color:white g-9-color:slate-950 g-9-at:52%`;
   return [
-    { className: `${prefix}:linear g-to:right g0-color:teal-500 g0-at:0% g9-color:pink-500 g9-at:100%`, children: "linear" },
-    { className: `${prefix}:radial g-shape:circle g-at:center g0-color:cyan-500 g0-at:0% g9-color:slate-950 g9-at:100%`, children: "radial" },
-    { className: `${prefix}:conic g-from:90deg g-at:center g0-color:teal-500 g0-at:0deg g9-color:pink-500 g9-at:360deg`, children: "conic" },
-    { className: `${prefix}:repeating-linear g-angle:45deg g0-color:teal-500 g0-at:0% g5-color:cyan-400 g5-at:35% g9-color:pink-500 g9-at:70%`, children: "repeating linear" },
+    { className: `${prefix}:linear g-to:right g-0-color:teal-500 g-9-color:pink-500`, children: "linear" },
+    { className: `${prefix}:radial g-shape:circle g-at:center g-0-color:cyan-500 g-9-color:slate-950`, children: "radial" },
+    { className: `${prefix}:conic g-from:90deg g-at:center g-0-color:teal-500 g-0-at:0deg g-9-color:pink-500 g-9-at:360deg`, children: "conic" },
+    { className: `${prefix}:repeating-linear g-angle:45deg g-0-color:teal-500 g-5-color:cyan-400 g-5-at:35% g-9-color:pink-500 g-9-at:70%`, children: "repeating linear" },
     { className: repeatingRadial, children: "repeating radial" },
-    { className: `${prefix}:repeating-conic g-from:45deg g-space:oklch-longer g0-color:teal-500 g0-at:0deg g5-color:amber-400 g5-at:120deg g9-color:pink-600 g9-at:240deg`, children: "repeating conic" },
+    { className: `${prefix}:repeating-conic g-from:45deg g-space:oklch-longer g-0-color:teal-500 g-0-at:0deg g-5-color:amber-400 g-5-at:120deg g-9-color:pink-600 g-9-at:240deg`, children: "repeating conic" },
   ];
 }
 
 function componentSamples(page: GradientPage): GradientSample[] {
   const prefix = page.typePrefix;
   return [
-    { className: `${prefix}:linear g-angle:45deg g0-color:teal-500 g0-at:0% g9-color:pink-500 g9-at:100%`, children: "g-angle" },
-    { className: `${prefix}:linear g-to:bottom-right g-space:hsl-shorter g0-color:amber-400 g0-at:0% g9-color:ruby-600 g9-at:100%`, children: "g-to + g-space" },
-    { className: `${prefix}:radial g-shape:[40px_60%] g-at:[50%_75%] g0-color:white g0-at:0% g9-color:teal-900 g9-at:100%`, children: "shape + at" },
-    { className: `${prefix}:conic g-from:0.5turn g-at:top-right g0-color:cyan-500 g0-at:0deg g9-color:pink-600 g9-at:360deg`, children: "g-from + g-at" },
-    { className: `${prefix}:linear ${scopeToken(page, "g-to:left")} ${scopeToken(page, "g0-color:teal-500")} ${scopeToken(page, "g0-at:0%")} ${scopeToken(page, "g9-color:amber-400")} ${scopeToken(page, "g9-at:100%")}`, children: "scoped" },
+    { className: `${prefix}:linear g-angle:45deg g-0-color:teal-500 g-9-color:pink-500`, children: "g-angle" },
+    { className: `${prefix}:linear g-to:bottom-right g-space:hsl-shorter g-0-color:amber-400 g-9-color:ruby-600`, children: "g-to + g-space" },
+    { className: `${prefix}:radial g-shape:[40px_60%] g-at:[50%_75%] g-0-color:white g-9-color:teal-900`, children: "shape + at" },
+    { className: `${prefix}:conic g-from:0.5turn g-at:top-right g-0-color:cyan-500 g-0-at:0deg g-9-color:pink-600 g-9-at:360deg`, children: "g-from + g-at" },
+    { className: `${prefix}:linear ${scopeToken(page, "g-to:left")} ${scopeToken(page, "g-0-color:teal-500")} ${scopeToken(page, "g-9-color:amber-400")}`, children: "scoped" },
   ];
 }
 
 function stopSamples(page: GradientPage): GradientSample[] {
   const prefix = page.typePrefix;
   return [
-    { className: `${prefix}:linear g0-color:teal-500 g0-at:0% g5-color:amber-400 g5-at:50% g9-color:pink-600 g9-at:100%`, children: "indexed stops" },
-    { className: `${prefix}:linear g0-color:teal-500 g0-at:0% g3-color:cyan-400 g3-at:30% g6-color:amber-400 g6-at:60% g9-color:pink-600 g9-at:100%`, children: "many stops" },
-    { className: `${prefix}:linear g0-color:teal-500 g5-at:50% g9-color:pink-600`, children: "field defaults" },
-    { className: `${prefix}:conic g0-color:teal-500 g0-at:0deg g4-color:amber-400 g4-at:160deg g9-color:pink-600 g9-at:360deg`, children: "angle stops" },
-    { className: `${prefix}:linear ${scopeToken(page, "g0-color:cyan-500")} ${scopeToken(page, "g0-at:0%")} ${scopeToken(page, "g9-color:pink-600")} ${scopeToken(page, "g9-at:100%")}`, children: "scoped stops" },
+    { className: `${prefix}:linear g-0-color:teal-500 g-5-color:amber-400 g-5-at:50% g-9-color:pink-600`, children: "indexed stops" },
+    { className: `${prefix}:linear g-0-color:teal-500 g-3-color:cyan-400 g-3-at:30% g-6-color:amber-400 g-6-at:60% g-9-color:pink-600`, children: "many stops" },
+    { className: `${prefix}:linear g-0-color:teal-500 g-5-at:50% g-9-color:pink-600`, children: "field defaults" },
+    { className: `${prefix}:conic g-0-color:teal-500 g-0-at:0deg g-4-color:amber-400 g-4-at:160deg g-9-color:pink-600 g-9-at:360deg`, children: "angle stops" },
+    { className: `${prefix}:linear ${scopeToken(page, "g-0-color:cyan-500")} ${scopeToken(page, "g-9-color:pink-600")}`, children: "scoped stops" },
   ];
 }
 
@@ -144,8 +142,8 @@ function exampleGroups(page: GradientPage): readonly CoreExampleGroup<GradientSa
       samples: componentSamples(page),
     },
     {
-      title: "g0 ... g9 explicit fields",
-      note: "Indexed stops are ordered by number. Color and position are always authored independently.",
+      title: "g-0 ... g-9 explicit fields",
+      note: "Indexed stops are ordered by number. Color and position are authored independently; endpoint positions default to 0% and 100%.",
       samples: stopSamples(page),
     },
   ];
@@ -159,8 +157,8 @@ function gradientGuidance(value: string, className: string) {
   if (className.startsWith("g-at")) return `Sets the radial or conic center position to ${value}.`;
   if (className.startsWith("g-shape")) return `Sets radial shape or geometry to ${value}.`;
   if (className.startsWith("g-space")) return `Sets gradient interpolation to ${value}.`;
-  if (/^g\d-color/.test(className)) return `Sets this stop color to ${value}.`;
-  if (/^g\d-at/.test(className)) return `Sets this stop position to ${value}.`;
+  if (/^g-\d-color/.test(className)) return `Sets this stop color to ${value}.`;
+  if (/^g-\d-at/.test(className)) return `Sets this stop position to ${value}.`;
   return `Sets ${className} to ${value}.`;
 }
 
@@ -182,7 +180,7 @@ function tokenReference(page: GradientPage) {
   const rows = rowsFor(page);
   const typeRows = rows.filter((row) => row.className.startsWith(`${page.typePrefix}:`));
   const componentRows = rows.filter((row) => rowStarts(row, ["g-to", "g-angle", "g-from", "g-at", "g-shape", "g-space"]));
-  const stopRows = rows.filter((row) => /^g\d-(?:color|at)/.test(row.className));
+  const stopRows = rows.filter((row) => /^g-\d-(?:color|at)/.test(row.className));
   const sharedComponentRows = componentRows.filter((row) => !rowUsesScope(row, page.scope));
   const sharedStopRows = stopRows.filter((row) => !rowUsesScope(row, page.scope));
   const scopedComponentRows = componentRows.filter((row) => rowUsesScope(row, page.scope));
@@ -210,12 +208,12 @@ function tokenReference(page: GradientPage) {
       ],
     },
     {
-      title: "g0 ... g9 explicit stop fields",
+      title: "g-0 ... g-9 explicit stop fields",
       dataValue: "gradient-stops",
       rows: [],
       sections: [
-        { title: "stop color · gN-color", dataValue: "stop-color", rows: referenceRows(sharedStopRows.filter((row) => /^g\d-color:/.test(row.className))) },
-        { title: "stop position · gN-at", dataValue: "stop-position", rows: referenceRows(sharedStopRows.filter((row) => /^g\d-at:/.test(row.className))) },
+        { title: "stop color · g-N-color", dataValue: "stop-color", rows: referenceRows(sharedStopRows.filter((row) => /^g-\d-color:/.test(row.className))) },
+        { title: "stop position · g-N-at", dataValue: "stop-position", rows: referenceRows(sharedStopRows.filter((row) => /^g-\d-at:/.test(row.className))) },
       ],
     },
     {

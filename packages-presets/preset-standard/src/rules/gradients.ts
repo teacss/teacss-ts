@@ -265,5 +265,5 @@ export const gradients: Rule<Theme>[] = [
     }) as never,
     { autocomplete: ["g-space:(oklab|oklch|srgb|hsl)", "g-space:(oklch-longer|hsl-shorter)"] },
   ],
-  [/^g([0-9])-(color|at)(?:\/(bg|border))?:(.+)$/, stopRule as never, { autocomplete: ["g<index>-color:$colors", "g<index>-at:<length-percentage>"] }],
+  [/^g-([0-9])-(color|at)(?:\/(bg|border))?:(.+)$/, stopRule as never, { autocomplete: ["g-<index>-color:$colors", "g-<index>-at:<length-percentage>"] }],
 ];
