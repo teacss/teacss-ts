@@ -1,5 +1,5 @@
 import { type CSSObject, type CSSValueInput, LAYER_PRIMITIVES, type Rule, type RuleContext, symbols } from "@teacss/core";
-import { defineProperty, h, hueInterpolationMethods, polarColorSpace, rectangularColorSpace } from "@teacss/rule-helpers";
+import { defineProperty, explicitAngleRE, h, hueInterpolationMethods, lengthRE, percentRE, polarColorSpace, rectangularColorSpace } from "@teacss/rule-helpers";
 import { gradientRadialShapeSizes, resolveGradientDirective, resolveStopColor } from "../helpers";
 import type { Theme } from "../types";
 
@@ -12,10 +12,6 @@ type GradientType = (typeof GRADIENT_TYPES)[number];
 type GradientKind = "linear" | "radial" | "conic";
 type GradientSurface = (typeof SURFACES)[number];
 type StopPositionKind = "lp" | "ap";
-
-const EXPLICIT_ANGLE_RE = /^-?(?:\d+(?:\.\d+)?|\.\d+)(?:deg|grad|rad|turn)$/;
-const PERCENT_RE = /^-?(?:\d+(?:\.\d+)?|\.\d+)%$/;
-const LENGTH_RE = /^-?(?:\d+(?:\.\d+)?|\.\d+)(?:px|rem|em|ch|ex|lh|rlh|vw|vh|vmin|vmax|svw|svh|lvw|lvh|dvw|dvh|cm|mm|in|pt|pc|q)$/;
 
 const allGradientProps: CSSValueInput[] = makeGradientProperties();
 
@@ -122,7 +118,7 @@ function resolveAt(value: string): string | undefined {
 }
 
 function resolveAngle(value: string, prefix = ""): string | undefined {
-  if (!EXPLICIT_ANGLE_RE.test(value)) return;
+  if (!explicitAngleRE.test(value)) return;
   return `${prefix}${value}`;
 }
 
@@ -130,7 +126,7 @@ function resolveShape(value: string): string | undefined {
   if (value[0] === "[") return h.bracket(value);
   if (value[0] === "$") return h.cssvar(value);
   if (gradientRadialShapeSizes.has(value)) return value;
-  if (LENGTH_RE.test(value)) return value;
+  if (lengthRE.test(value)) return value;
 }
 
 function resolveSpace(value: string): string | undefined {
@@ -166,9 +162,9 @@ function splitStop(value: string): [string, string] | undefined {
 
 function resolveStopPosition(value: string): Partial<Record<StopPositionKind, string>> | undefined {
   const raw = h.bracket.cssvar(value) ?? value;
-  if (PERCENT_RE.test(raw)) return { lp: raw, ap: raw };
-  if (EXPLICIT_ANGLE_RE.test(raw)) return { ap: raw };
-  if (LENGTH_RE.test(raw)) return { lp: raw };
+  if (percentRE.test(raw)) return { lp: raw, ap: raw };
+  if (explicitAngleRE.test(raw)) return { ap: raw };
+  if (lengthRE.test(raw)) return { lp: raw };
   if (raw.startsWith("var(")) return { lp: raw, ap: raw };
 }
 
