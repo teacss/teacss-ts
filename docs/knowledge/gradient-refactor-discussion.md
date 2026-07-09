@@ -281,9 +281,11 @@ g-stops/mask:[<stop-list>] = compact mask gradient stop list override
 g-stops/mask-border:[<stop-list>] = compact mask-border gradient stop list override
 ```
 
-TeaCSS stop model 有两种 authoring form:indexed stops 和 compact `g-stops:[...]`。两者都描述同一个 CSS color stop list,但不应该在同一个 effective surface scope 内混用。Indexed stops 适合可组合、可覆盖的 token;`g-stops:[...]` 适合一次性写完整 stop list,尤其是 conic 分段和 stripe。
+TeaCSS stop model 有两种 authoring form:indexed stops 和 compact `g-stops:[...]`。两者都描述同一个 CSS color stop list,但不应该在同一个 selected scope 内混用。Indexed stops 适合可组合、可覆盖的 token;`g-stops:[...]` 适合一次性写完整 stop list,尤其是 conic 分段和 stripe。
 
 TeaCSS gradients intentionally require every author-specified stop to have an explicit color and an explicit position. CSS can distribute omitted stop positions, but this proposal avoids that implicit behavior so tokens remain predictable and resolver logic stays simple. If an active surface type token has no explicit stop source, TeaCSS uses the surface default stop list instead of treating the gradient as incomplete.
+
+Stop source resolution is scope-first. A complete surface-scoped stop source replaces the global stop source for that surface, even when the authoring form changes. For example, global `g-stops:[...]` can feed background while `g-0-stop/border:*` and `g-1-stop/border:*` replace that global compact source for border. This is not considered compact / indexed mixing because the scoped indexed source wins before same-scope form validation runs.
 
 Indexed stop rules:
 
@@ -298,7 +300,8 @@ Indexed stop rules:
 
 Compact `g-stops:[...]` rules:
 
-- `g-stops:[...]` 是完整 stop list source。它不和 indexed `g-<index>-stop:*` 混用,也不做 item-level merge;同一个 effective surface scope 内同时出现 compact 和 indexed stops 时应视为无效组合。
+- `g-stops:[...]` 是完整 stop list source。它不和同一 selected scope 内的 indexed `g-<index>-stop:*` 混用,也不做 item-level merge;同一 selected scope 内同时出现 compact 和 indexed stops 时应视为无效组合。
+- Scoped indexed stops can replace a global compact stop source for their surface. Example:`g-stops:[red-500_0%,blue-500_100%] g-0-stop/border:black_0% g-1-stop/border:transparent_100%` is valid; background uses the global compact list, and border uses the scoped indexed list.
 - 整体 stop list 必须用 bracket arbitrary value 包住,这样逗号分隔的多个 stop items 会作为一个 TeaCSS token 处理。
 - List 按作者写入顺序组装,不做 numeric sorting。
 - Parser 需要先读取整个 bracket value,再只按 top-level comma 分割 stop items。分割时必须跟踪 parentheses / nested brackets;函数或 nested arbitrary color 内部的 comma 不切断 item。
@@ -348,6 +351,8 @@ Each active surface supports one assembled gradient layer. TeaCSS does not provi
 All `g-*` components support `/background`、`/border`、`/mask` and `/mask-border` scope suffixes. Scope names use only these full names; no `bg`、`bd`、`mb` or other short aliases.
 
 Surface-scoped tokens have higher priority than global `g-*` only for their own surface. Scoped override is component-level fallback:for example, `g-0-stop/border:*` overrides `g-0-stop:*` when assembling the border gradient, while `g-1-stop:*` can still fall back from global if `g-1-stop/border:*` is absent. Background、mask 和 mask-border gradient assembly continues using global components unless those surfaces define their own scoped override.
+
+Stop source fallback follows the same surface priority but at the source level. A complete scoped indexed source replaces a global compact source for that surface; it does not merge item-by-item with the global compact list.
 
 Within the same target component and same scope, last token wins. Direction conflicts are type-aware: `g-angle:*` and `g-to:*` only compete when both define the same linear gradient direction. In conic gradients, `g-angle:*` remains the start angle and `g-to:*` is not consumed.
 
@@ -458,13 +463,15 @@ border-image:linear g-stops/border:[teal-500_0%,pink-500_100%]
 - Scope 名称只使用完整词 `background` / `border` / `mask` / `mask-border`,不提供 `bg`、`mb` 等缩写。
 - 单独写 `g-*` 而没有 active surface type token 时仍然输出 component CSS,但不输出具体 gradient image/source 属性。Active surface type token 负责把 effective components 组装成 `background-image`、`border-image-source`、`mask-image` 或 `mask-border-source`。
 - Scoped override 按 component fallback。例:`g-0-stop:* g-1-stop:* g-0-stop/border:*` 表示 border 只覆盖整颗 stop 0,stop 1 仍回落到 global。
+- Stop source 按 scope-first 选择。完整 scoped indexed stops 会替换 global compact `g-stops:[...]`,不做 item-level merge,也不算同 scope 混用。
 - 同一 scope 同一 component 多次出现时统一 last token wins。Direction conflicts 继续保持 type-aware:`g-angle:*` 和 `g-to:*` 只在 linear gradient direction 中竞争;`g-to:*` 不参与 conic assembly。
 
 ### 7.3 Stop Model
 
 已确认:
 
-- `g-stops:[...]` 与 indexed `g-<index>-stop:*` 禁止在同一个 effective surface scope 内混用。
+- `g-stops:[...]` 与 indexed `g-<index>-stop:*` 禁止在同一个 selected scope 内混用。
+- 完整 scoped indexed stops 替换 global compact stops。例如 global `g-stops:[...]` 与 `g-0-stop/border:* g-1-stop/border:*` 可以共存;border surface 使用 scoped indexed stops。
 - `g-stops/surface:[...]` 需要支持,例如 `g-stops/border:[red-500_0%,blue-500_100%]`。
 - 每个作者声明的有效 stop 必须同时有 color 和显式带单位 position;不提供单个 stop 的默认位置。没有显式 stop source 时,active surface 使用 surface 默认 stop list。
 - `g-<index>-stop:*` 是唯一 indexed stop token,只支持 index `0` 到 `9`,不提供 `g-<index>-color:*` 或 `g-<index>-at:*`。
