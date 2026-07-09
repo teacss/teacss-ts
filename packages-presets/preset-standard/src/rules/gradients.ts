@@ -148,16 +148,6 @@ function componentRule(scope: string | undefined, name: string, value: string): 
   return [{ [property]: value }, ...allGradientProps];
 }
 
-function splitStop(value: string): [string, string] | undefined {
-  let depth = 0;
-  for (let i = 0; i < value.length; i++) {
-    const ch = value[i];
-    if (ch === "(" || ch === "[") depth++;
-    else if (ch === ")" || ch === "]") depth = Math.max(0, depth - 1);
-    else if (ch === "_" && depth === 0) return [value.slice(0, i), value.slice(i + 1)];
-  }
-}
-
 function resolveStopPosition(value: string): Partial<Record<StopPositionKind, string>> | undefined {
   const raw = h.bracket.cssvar(value) ?? value;
   if (percentRE.test(raw)) return { lp: raw, ap: raw };
@@ -180,18 +170,9 @@ function activateStop(css: CSSObject, scope: string | undefined, index: number, 
   }
 }
 
-function deactivateStop(scope: string | undefined, index: number): (CSSValueInput | string)[] | undefined {
-  if (!MIDDLE_STOP_INDEXES.includes(index as (typeof MIDDLE_STOP_INDEXES)[number])) return;
-  const lp = scopedProperty(scope, `${index}-lp`);
-  const ap = scopedProperty(scope, `${index}-ap`);
-  if (lp == null || ap == null) return;
-  return [{ [lp]: " ", [ap]: " " }, ...allGradientProps];
-}
-
 function stopRule([, rawIndex, field, rawScope, value]: string[], { theme }: RuleContext<Theme>): (CSSValueInput | string)[] | undefined {
   const index = Number(rawIndex);
   const scope = rawScope || undefined;
-  if (value === "none" && field == null) return deactivateStop(scope, index);
   if (value === "none") return;
 
   const css: CSSObject = {};
@@ -222,16 +203,8 @@ function stopRule([, rawIndex, field, rawScope, value]: string[], { theme }: Rul
 
   if (field === "color") {
     if (!setColor(value)) return;
-  } else if (field === "at") {
-    const kinds = setPosition(value);
-    if (kinds == null) return;
-    activationKinds = kinds;
   } else {
-    const stop = splitStop(value);
-    if (stop == null) return;
-    const [rawColor, rawPosition] = stop;
-    if (!setColor(rawColor)) return;
-    const kinds = setPosition(rawPosition);
+    const kinds = setPosition(value);
     if (kinds == null) return;
     activationKinds = kinds;
   }
@@ -292,5 +265,5 @@ export const gradients: Rule<Theme>[] = [
     }) as never,
     { autocomplete: ["g-space:(oklab|oklch|srgb|hsl)", "g-space:(oklch-longer|hsl-shorter)"] },
   ],
-  [/^g-([0-9])(?:-(color|at))?(?:\/(bg|border))?:(.+)$/, stopRule as never, { autocomplete: ["g-<index>:<color>_<position>", "g-<index>-color:$colors", "g-<index>-at:<length-percentage>"] }],
+  [/^g([0-9])-(color|at)(?:\/(bg|border))?:(.+)$/, stopRule as never, { autocomplete: ["g<index>-color:$colors", "g<index>-at:<length-percentage>"] }],
 ];

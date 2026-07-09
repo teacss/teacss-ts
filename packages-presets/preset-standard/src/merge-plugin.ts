@@ -20,12 +20,6 @@ interface ImageInfo {
   generic?: boolean;
 }
 
-interface GradientStopInfo {
-  scope: string;
-  index: string;
-  none: boolean;
-}
-
 function splitModifier(value: string | undefined): [string | undefined, string | undefined] {
   if (value == null) return [undefined, undefined];
   let depth = 0;
@@ -68,19 +62,12 @@ function gradientComponentGroup(token: MergerTokenView): string[] | null {
     return [atom("g", scope, name)];
   }
 
-  const stop = token.prefix.match(/^g-([0-9])(?:-(color|at))?(?:\/(.+))?$/);
+  const stop = token.prefix.match(/^g([0-9])-(color|at)(?:\/(.+))?$/);
   if (!stop) return null;
   const [, index, field, rawScope] = stop;
   const scope = rawScope ?? "global";
   if (rawScope != null && !gradientScopes.has(rawScope)) return null;
-  const props: string[] = [];
-  const middle = index !== "0" && index !== "9";
-  if (middle) props.push(atom("g", scope, "stop", index, "active"));
-  if (field === "color") props.push(atom("g", scope, "stop", index, "color"));
-  else if (field === "at") props.push(atom("g", scope, "stop", index, "at"));
-  else if (token.value === "none") props.push(atom("g", scope, "stop", index, "none"));
-  else props.push(atom("g", scope, "stop", index, "color"), atom("g", scope, "stop", index, "at"));
-  return props;
+  return [atom("g", scope, "stop", index, field)];
 }
 
 function maskGroup(token: MergerTokenView): string[] | null {
@@ -138,14 +125,6 @@ function imageInfo(token: MergerTokenView): ImageInfo | null {
   return null;
 }
 
-function gradientStopInfo(token: MergerTokenView): GradientStopInfo | null {
-  const stop = token.prefix.match(/^g-([1-8])(?:-(color|at))?(?:\/(.+))?$/);
-  if (!stop) return null;
-  const scope = stop[3] ?? "global";
-  if (stop[3] != null && !gradientScopes.has(stop[3])) return null;
-  return { scope, index: stop[1], none: stop[2] == null && token.value === "none" };
-}
-
 function resolveImage(earlier: MergerTokenView, later: MergerTokenView, fallback: ResolveVerdict): ResolveVerdict | null {
   const a = imageInfo(earlier);
   const b = imageInfo(later);
@@ -166,28 +145,16 @@ function resolveImage(earlier: MergerTokenView, later: MergerTokenView, fallback
   return fallback === "none" ? "none" : null;
 }
 
-function resolveGradientStop(earlier: MergerTokenView, later: MergerTokenView): ResolveVerdict | null {
-  const a = gradientStopInfo(earlier);
-  const b = gradientStopInfo(later);
-  if (!a || !b) return null;
-  if (a.scope !== b.scope || a.index !== b.index) return null;
-  if (!a.none && !b.none) return null;
-  if (earlier.important !== later.important) return earlier.important ? "later" : "earlier";
-  return "earlier";
-}
-
 export const standardMergePlugin: MergerPlugin = {
   name: "@teacss/preset-standard/merge",
   group(token) {
     const generatedGradient = generatedGradientGroup(token);
     if (generatedGradient != null) return generatedGradient;
-    if (token.prefix.startsWith("g-")) return gradientComponentGroup(token);
+    if (token.prefix.startsWith("g-") || /^g[0-9]-/.test(token.prefix)) return gradientComponentGroup(token);
     if (token.prefix.startsWith("mask-")) return maskGroup(token);
     return null;
   },
   resolve(earlier, later, ctx) {
-    const stop = resolveGradientStop(earlier, later);
-    if (stop != null) return stop;
     return resolveImage(earlier, later, ctx.defaultDrop);
   },
 };

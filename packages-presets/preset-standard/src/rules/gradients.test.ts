@@ -79,19 +79,24 @@ describe("generated gradient shared components", () => {
 });
 
 describe("generated gradient indexed stops", () => {
-  assertUtilities("g-0:teal-500_0%", ".g-0\\:teal-500_0\\%{--T-g-0-color:var(--color-teal-500);--T-g-0-at-lp:0%;--T-g-0-at-ap:0%;}");
-  assertUtilities("g-9:pink-500_100%", ".g-9\\:pink-500_100\\%{--T-g-9-color:var(--color-pink-500);--T-g-9-at-lp:100%;--T-g-9-at-ap:100%;}");
-  assertUtilities("g-5:orange-400_50%", ".g-5\\:orange-400_50\\%{--T-g-5-color:var(--color-orange-400);--T-g-5-at-lp:50%;--T-g-5-at-ap:50%;--T-g-5-lp:, var(--T-g-5-color,transparent) var(--T-g-5-at-lp,50%);--T-g-5-ap:, var(--T-g-5-color,transparent) var(--T-g-5-at-ap,50%);}");
-  assertUtilities("g-2-color:yellow-400", ".g-2-color\\:yellow-400{--T-g-2-color:var(--color-yellow-400);--T-g-2-lp:, var(--T-g-2-color,transparent) var(--T-g-2-at-lp,20%);--T-g-2-ap:, var(--T-g-2-color,transparent) var(--T-g-2-at-ap,20%);}");
-  assertUtilities("g-3-at:30%", ".g-3-at\\:30\\%{--T-g-3-at-lp:30%;--T-g-3-at-ap:30%;--T-g-3-lp:, var(--T-g-3-color,transparent) var(--T-g-3-at-lp,30%);--T-g-3-ap:, var(--T-g-3-color,transparent) var(--T-g-3-at-ap,30%);}");
-  assertUtilities("g-4-at:180deg", ".g-4-at\\:180deg{--T-g-4-at-ap:180deg;--T-g-4-ap:, var(--T-g-4-color,transparent) var(--T-g-4-at-ap,40%);}");
-  assertUtilities("g-0/border:red-500_0deg", ".g-0\\/border\\:red-500_0deg{--T-g-border-0-color:var(--color-red-500);--T-g-border-0-at-ap:0deg;}");
+  assertUtilities("g0-color:teal-500", ".g0-color\\:teal-500{--T-g-0-color:var(--color-teal-500);}");
+  assertUtilities("g9-at:100%", ".g9-at\\:100\\%{--T-g-9-at-lp:100%;--T-g-9-at-ap:100%;}");
+  assertUtilities("g5-color:orange-400", ".g5-color\\:orange-400{--T-g-5-color:var(--color-orange-400);--T-g-5-lp:, var(--T-g-5-color,transparent) var(--T-g-5-at-lp,50%);--T-g-5-ap:, var(--T-g-5-color,transparent) var(--T-g-5-at-ap,50%);}");
+  assertUtilities("g3-at:30%", ".g3-at\\:30\\%{--T-g-3-at-lp:30%;--T-g-3-at-ap:30%;--T-g-3-lp:, var(--T-g-3-color,transparent) var(--T-g-3-at-lp,30%);--T-g-3-ap:, var(--T-g-3-color,transparent) var(--T-g-3-at-ap,30%);}");
+  assertUtilities("g4-at:180deg", ".g4-at\\:180deg{--T-g-4-at-ap:180deg;--T-g-4-ap:, var(--T-g-4-color,transparent) var(--T-g-4-at-ap,40%);}");
+  assertUtilities("g0-color/border:red-500", ".g0-color\\/border\\:red-500{--T-g-border-0-color:var(--color-red-500);}");
+  assertUtilities("g0-at/border:0deg", ".g0-at\\/border\\:0deg{--T-g-border-0-at-ap:0deg;}");
 
-  assertMatched("g-0:red-500_0", []);
+  assertMatched("g-0:teal-500_0%", []);
+  assertMatched("g-0-color:teal-500", []);
+  assertMatched("g-0-at:0%", []);
+  assertMatched("g0:teal-500_0%", []);
+  assertMatched("g5:none", []);
   assertMatched("g-0:none", []);
   assertMatched("g-9:none", []);
-  assertMatched("g0:red-500_0%", []);
   assertMatched("g-10:red-500_100%", []);
+  assertMatched("g10-color:red-500", []);
+  assertMatched("g10-at:100%", []);
   assertMatched("g-stops:[red_0%,blue_100%]", []);
 });
 
@@ -109,9 +114,10 @@ describe("generated gradient merge behavior", () => {
   assertMerge(["g-to:right", "g-angle:45deg"], "g-angle:45deg");
   assertMerge(["g-angle:45deg", "g-to:right"], "g-to:right");
   assertMerge(["g-to:right", "g-to/border:left"], "g-to:right g-to/border:left");
-  assertMerge(["g-5:orange-400_50%", "g-5:none"], "g-5:none");
-  assertMerge(["g-5:none", "g-5-color:orange-400"], "g-5-color:orange-400");
-  assertMerge(["g-5-color:orange-400", "g-5-at:60%"], "g-5-color:orange-400 g-5-at:60%");
+  assertMerge(["g5-color:orange-400", "g5-color:amber-400"], "g5-color:amber-400");
+  assertMerge(["g5-at:50%", "g5-at:60%"], "g5-at:60%");
+  assertMerge(["g5-color:orange-400", "g5-at:60%"], "g5-color:orange-400 g5-at:60%");
+  assertMerge(["g5-color:orange-400", "g5-color/border:amber-400"], "g5-color:orange-400 g5-color/border:amber-400");
 });
 
 describe("removed gradient vocabulary", () => {
@@ -128,12 +134,12 @@ describe("removed gradient vocabulary", () => {
   assertMatched("mask-border:linear", []);
   assertMatched("mask-border-gradient:linear", []);
   assertMatched("g-to/mask-border:left", []);
-  assertMatched("g-0/mask-border:red-500_0%", []);
+  assertMatched("g0-color/mask-border:red-500", []);
 });
 
 describe("generated gradient component properties", () => {
   it("registers component variables as non-inheriting without theme-dependent initial values", async () => {
-    const css = await tester.css("border-gradient:linear g-0-color:red-500");
+    const css = await tester.css("border-gradient:linear g0-color:red-500");
 
     expect(css).toContain('@property --T-g-0-color{syntax:"*";inherits:false;}');
     expect(css).toContain('@property --T-g-border-0-color{syntax:"*";inherits:false;}');
