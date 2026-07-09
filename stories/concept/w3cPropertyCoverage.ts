@@ -27,8 +27,8 @@ export const w3cPropertyCoverageSnapshotAt = "2026-07-10";
 export const w3cPropertyCoverageSummary = {
   "total": 724,
   "supported": 577,
-  "planned": 7,
-  "unsupported": 140,
+  "planned": 0,
+  "unsupported": 147,
   "pending": 0,
   "groups": 84
 } as const;
@@ -4133,58 +4133,58 @@ export const w3cPropertyCoverageGroups = [
       {
         "property": "mask-border",
         "url": "https://www.w3.org/TR/css-masking-1/#propdef-mask-border",
-        "teacss": "planned",
+        "teacss": "unsupported",
         "w3cStatus": "CRD",
         "syntax": [],
-        "note": "Planned after interoperable browser support improves. TeaCSS removed the mask-border family because Chromium does not support the standard `mask-border-*` properties, so these utilities could not produce dependable cross-browser behavior. Use `border-gradient:*` when the goal is a colored gradient border."
+        "note": "Not provided because Chromium does not support the standard `mask-border-*` property family, so TeaCSS cannot offer dependable browser behavior. Use `border-gradient:*` when the goal is a colored gradient border."
       },
       {
         "property": "mask-border-mode",
         "url": "https://www.w3.org/TR/css-masking-1/#propdef-mask-border-mode",
-        "teacss": "planned",
+        "teacss": "unsupported",
         "w3cStatus": "CRD",
         "syntax": [],
-        "note": "Planned after interoperable browser support improves. TeaCSS removed `mask-border-mode:` because Chromium does not support the standard mask-border family, so the utility could not produce dependable cross-browser behavior."
+        "note": "Not provided because Chromium does not support the standard `mask-border-mode` property, so TeaCSS cannot offer dependable browser behavior."
       },
       {
         "property": "mask-border-outset",
         "url": "https://www.w3.org/TR/css-masking-1/#propdef-mask-border-outset",
-        "teacss": "planned",
+        "teacss": "unsupported",
         "w3cStatus": "CRD",
         "syntax": [],
-        "note": "Planned after interoperable browser support improves. TeaCSS removed `mask-border-outset:` because Chromium does not support the standard mask-border family, so the utility could not produce dependable cross-browser behavior."
+        "note": "Not provided because Chromium does not support the standard `mask-border-outset` property, so TeaCSS cannot offer dependable browser behavior."
       },
       {
         "property": "mask-border-repeat",
         "url": "https://www.w3.org/TR/css-masking-1/#propdef-mask-border-repeat",
-        "teacss": "planned",
+        "teacss": "unsupported",
         "w3cStatus": "CRD",
         "syntax": [],
-        "note": "Planned after interoperable browser support improves. TeaCSS removed `mask-border-repeat:` because Chromium does not support the standard mask-border family, so the utility could not produce dependable cross-browser behavior."
+        "note": "Not provided because Chromium does not support the standard `mask-border-repeat` property, so TeaCSS cannot offer dependable browser behavior."
       },
       {
         "property": "mask-border-slice",
         "url": "https://www.w3.org/TR/css-masking-1/#propdef-mask-border-slice",
-        "teacss": "planned",
+        "teacss": "unsupported",
         "w3cStatus": "CRD",
         "syntax": [],
-        "note": "Planned after interoperable browser support improves. TeaCSS removed `mask-border-slice:` because Chromium does not support the standard mask-border family, so the utility could not produce dependable cross-browser behavior."
+        "note": "Not provided because Chromium does not support the standard `mask-border-slice` property, so TeaCSS cannot offer dependable browser behavior."
       },
       {
         "property": "mask-border-source",
         "url": "https://www.w3.org/TR/css-masking-1/#propdef-mask-border-source",
-        "teacss": "planned",
+        "teacss": "unsupported",
         "w3cStatus": "CRD",
         "syntax": [],
-        "note": "Planned after interoperable browser support improves. TeaCSS removed `mask-border-source:` and the custom `mask-border-gradient:*` family because Chromium does not support the standard mask-border family. Use `border-gradient:*` for a colored gradient border."
+        "note": "Not provided because Chromium does not support the standard `mask-border-source` property. TeaCSS also removed the custom `mask-border-gradient:*` family; use `border-gradient:*` for a colored gradient border."
       },
       {
         "property": "mask-border-width",
         "url": "https://www.w3.org/TR/css-masking-1/#propdef-mask-border-width",
-        "teacss": "planned",
+        "teacss": "unsupported",
         "w3cStatus": "CRD",
         "syntax": [],
-        "note": "Planned after interoperable browser support improves. TeaCSS removed `mask-border-width:` because Chromium does not support the standard mask-border family, so the utility could not produce dependable cross-browser behavior."
+        "note": "Not provided because Chromium does not support the standard `mask-border-width` property, so TeaCSS cannot offer dependable browser behavior."
       },
       {
         "property": "mask-clip",
@@ -4278,8 +4278,8 @@ export const w3cPropertyCoverageGroups = [
       }
     ],
     "supported": 12,
-    "planned": 7,
-    "unsupported": 1,
+    "planned": 0,
+    "unsupported": 8,
     "pending": 0,
     "total": 20
   },

@@ -4,7 +4,7 @@
 
 日期:2026-07-09
 
-> 2026-07-10 更新：本文关于 mask-border gradient 与 mask-border longhands 的内容已被 [Mask Border Planned](../memory/mask-border-planned.md) 决策取代，不再描述当前实现。当前 shared gradient assembly 只覆盖 background 与 border。
+> 2026-07-10 更新：本文关于 mask-border gradient 与 mask-border longhands 的内容已被 [Mask Border Not Provided](../memory/mask-border-not-provided.md) 决策取代，不再描述当前实现。当前 shared gradient assembly 只覆盖 background 与 border。
 
 范围:本文整理 TeaCSS gradients 的目标语法和行为边界。它不是实现 spec,不要求立即改代码、测试、Storybook、skills 或 generated vocabulary。定稿后再拆成 `docs/specs/` 中可验证、可实现的 specs。
 
