@@ -8,7 +8,9 @@
 
 ## 1. 目标
 
-Gradients 当前覆盖 background、border 和 mask 等多个使用场景,但规则、CSS 变量、Storybook 页面和 token reference 分散在不同 family 里。重构讨论的目标是先统一 mental model,再决定是否调整 public token。
+Gradients 当前覆盖 background、border、mask 和 mask-border 等多个使用场景,但规则、CSS 变量、Storybook 页面和 token reference 分散在不同 family 里。重构讨论的目标是先统一 mental model,再决定是否调整 public token。
+
+本轮讨论只针对四个 CSS 属性的 gradient image/source 生成:`background-image`、`border-image-source`、`mask-image`、`mask-border-source`。其他 CSS 属性不进入这份讨论稿。
 
 讨论时优先级保持 TeaCSS 的核心原则:
 
@@ -24,6 +26,8 @@ Gradients 当前覆盖 background、border 和 mask 等多个使用场景,但规
 
 - `packages-presets/preset-standard/src/rules/gradients.ts`
 - `packages-presets/preset-standard/src/rules/gradients.test.ts`
+- `packages-presets/preset-standard/src/rules/masking.ts`
+- `packages-presets/preset-standard/src/rules/masking.test.ts`
 - `packages-presets/preset-standard/src/merge-plugin.ts`
 - `stories/backgrounds/BackgroundGradientsDemo.tsx`
 - `stories/borders/BorderGradientsDemo.tsx`
@@ -58,7 +62,7 @@ bg-via-position:<length-percentage>
 bg-to-position:<length-percentage>
 ```
 
-当前 border gradient family 与 background 大体平行,但输出 `border-image-source` 并默认设置 `border-image-slice:1`:
+当前 border gradient family 与 background 大体平行,输出 `border-image-source`:
 
 ```txt
 border-linear
@@ -78,7 +82,7 @@ border-via-position:<length-percentage>
 border-to-position:<length-percentage>
 ```
 
-Mask gradients 相关但不完全相同。它们有 alpha-oriented stop behavior、layer composition,以及 mask-only physical edge fade family:
+Mask gradients 相关但不完全相同。它们有 alpha-oriented stop behavior,输出到 `mask-image`:
 
 ```txt
 mask-linear
@@ -93,18 +97,12 @@ mask-radial-to:
 mask-conic-from:
 mask-conic-via:
 mask-conic-to:
-mask-x-from:
-mask-x-to:
-mask-y-from:
-mask-y-to:
-mask-t-from:
-mask-t-to:
-mask-r-from:
-mask-r-to:
-mask-b-from:
-mask-b-to:
-mask-l-from:
-mask-l-to:
+```
+
+当前 `mask-border-source` 可以接受 arbitrary image,但还没有专用 gradient assembly:
+
+```txt
+mask-border-source:
 ```
 
 ## 3. 已有约束
@@ -112,7 +110,6 @@ mask-l-to:
 来自 axis alias 讨论稿的约束需要延续到 gradient 重构:
 
 - `to:` / `at:` 值保持 CSS value side,不改成 TeaCSS 方向码。例如 `g-to:right`、`g-at:top-right`、`g-at:50%_75%` 都使用 CSS 原生方向词。
-- `mask-x/y/t/r/b/l-from/to` 保留为 mask-only physical edge fade family,不加 logical edge / axis。
 - 如果新增或重命名 property-side axis family,才使用 TeaCSS 方向码;不要机械替换 CSS value 或 CSS property term。
 
 ## 4. 当前提案快照
@@ -125,6 +122,8 @@ Gradient 重构倾向改为 TeaCSS 声明式语法:
 2. 用共享 `g-*` component token 定义 geometry、position、shape、size、interpolation 和 stops。
 3. 默认 `g-*` 是全局 component,同时服务所有 active gradient surfaces。
 4. 用户可以通过 surface-scoped token 覆盖某个 surface 的 component。
+
+当前讨论确认 active gradient surfaces 为 `background`、`border`、`mask`、`mask-border` 四类。
 
 ### 4.2 Surface Type Tokens
 
@@ -152,7 +151,7 @@ border-image:repeating-radial
 border-image:repeating-conic
 ```
 
-`border-image:*` 输出 `border-image-source:*-gradient(...)` 或 `repeating-*-gradient(...)`。是否继续默认输出 `border-image-slice:1` 仍待确认。
+`border-image:*` 输出 `border-image-source:*-gradient(...)` 或 `repeating-*-gradient(...)`。
 
 Mask type token 进入同一声明式模型,覆盖 `mask-image` 的 gradient image 生成:
 
@@ -165,9 +164,20 @@ mask-image:repeating-radial
 mask-image:repeating-conic
 ```
 
-`mask-image:*` 输出 `mask-image:*-gradient(...)` 或 `repeating-*-gradient(...)`。这个决定只覆盖 `mask-image` 的渐变生成;`mask-mode`、`mask-size`、`mask-position`、`mask-repeat`、`mask-composite` 等仍保留为各自 CSS property family,不并入 `g-*` component model。
+`mask-image:*` 输出 `mask-image:*-gradient(...)` 或 `repeating-*-gradient(...)`。这个决定只覆盖 `mask-image` 的渐变生成。
 
-`mask-x/y/t/r/b/l-from/to` 保留为 mask-only physical edge fade family。Edge fade 是 mask 特有的可见度效果,不提升为通用 `g-*` component,也不提供 `g-x-from:*`、`g-y-to:*` 或 background / border 对应写法。这组 token 继续只使用 physical `x/y/t/r/b/l`,不新增 logical 方向形式。
+Mask-border type token 进入同一声明式模型,覆盖 `mask-border-source` 的 gradient image 生成。当前讨论稿先用 surface 名 `mask-border` 作为 token family:
+
+```txt
+mask-border:linear
+mask-border:radial
+mask-border:conic
+mask-border:repeating-linear
+mask-border:repeating-radial
+mask-border:repeating-conic
+```
+
+`mask-border:*` 输出 `mask-border-source:*-gradient(...)` 或 `repeating-*-gradient(...)`。这个决定只覆盖 `mask-border-source` 的渐变生成。
 
 ### 4.3 Shared `g-*` Components
 
@@ -244,11 +254,12 @@ g-* = global gradient component, shared by every active gradient surface
 g-*/background = background gradient component override
 g-*/border = border gradient component override
 g-*/mask = mask gradient component override
+g-*/mask-border = mask-border gradient component override
 ```
 
-Global `g-*` tokens serve all gradients at the same time. When multiple gradient surfaces are active, `bg-image:*`, `border-image:*`, and mask gradient image tokens should all read from the shared `g-*` component set by default.
+Global `g-*` tokens serve all gradients at the same time. When multiple gradient surfaces are active, `bg-image:*`, `border-image:*`, `mask-image:*`, and `mask-border:*` should all read from the shared `g-*` component set by default.
 
-Surface-scoped tokens have higher priority than global `g-*` only for their own surface. For example, `g0-color/border:*` overrides `g0-color:*` when assembling the border gradient, while the background and mask gradients continue using `g0-color:*` unless they define their own scoped override.
+Surface-scoped tokens have higher priority than global `g-*` only for their own surface. For example, `g0-color/border:*` overrides `g0-color:*` when assembling the border gradient, while background、mask 和 mask-border gradient assembly continues using `g0-color:*` unless those surfaces define their own scoped override.
 
 Within the same target component and same scope, last token wins. Direction conflicts are type-aware: `g-angle:*` and `g-to:*` only compete when both define the same linear gradient direction. In conic gradients, `g-angle:*` remains the start angle and `g-to:*` is not consumed.
 
@@ -293,10 +304,23 @@ mask-image:linear g-to:bottom g0-color:black g1-color:transparent
 mask-image:radial g-shape:circle g-at:center g0-color:black g1-color:transparent
 ```
 
+Mask-border gradient:
+
+```txt
+mask-border:linear g-to:right g0-color:black g1-color:transparent
+mask-border:repeating-conic g-angle:45 g-at:center g0-color:black g1-color:transparent
+```
+
 Shared global gradient components with border overrides:
 
 ```txt
 bg-image:linear border-image:linear g-to:right g0-color:teal-500 g1-color:pink-500 g0-color/border:amber-400 g1-color/border:ruby-500
+```
+
+Shared global gradient components with mask-border overrides:
+
+```txt
+bg-image:linear mask-border:linear g-to:right g0-color:teal-500 g1-color:pink-500 g0-color/mask-border:black g1-color/mask-border:transparent
 ```
 
 Indexed stops:
@@ -320,7 +344,7 @@ bg-image:conic g-stops:[red-500_0deg_90deg,yellow-400_90deg_180deg,green-500_180
 - CSS generation 需要决定 global component + surface override 是通过 CSS variables 实现,还是通过 resolver assembly 生成最终 property。
 - Storybook 的页面、侧边栏、文件名和 Token reference 分组标题要对应 emitted CSS property 或明确 family 名。
 - Core examples 只展示 canonical token,不展示已删除 alias。
-- Background、border、mask gradient 页面之间的解释要一致,但不能掩盖各自 CSS 行为差异。
+- Background、border、mask、mask-border gradient 页面之间的解释要一致,但不能掩盖各自 CSS 行为差异。
 - Tests 需要覆盖 exact CSS output、removed spelling negative cases、merge conflict / overlap、generated vocabulary、Storybook demo class checks。
 - 实现完成后删除多余测试案例或文件,尤其是旧 alias、重复矩阵和不再服务目标行为的迁移脚手架。
 - 完成 public behavior 更新后,再根据最新规则优化 `conflicts.ts` / merge plugin;预计可以简化。
@@ -329,18 +353,18 @@ bg-image:conic g-stops:[red-500_0deg_90deg,yellow-400_90deg_180deg,green-500_180
 
 ### 7.1 Surface Coverage
 
-已确认: mask gradients 覆盖 `mask-image:linear/radial/conic/repeating-*` 的渐变生成。`g-*/mask` 是 mask-image surface override,但不覆盖其他 mask properties。`mask-x/y/t/r/b/l-from/to` 保留为 mask-only edge fade family,不进入通用 `g-*` model。
+已确认: gradient surfaces 为 `background-image`、`border-image-source`、`mask-image`、`mask-border-source` 四个 CSS 属性。`g-*/background`、`g-*/border`、`g-*/mask`、`g-*/mask-border` 只覆盖这四个属性的 gradient assembly,不覆盖其他 CSS 属性。
 
 1. Raw arbitrary image functions 是否只交给 property arbitrary value?
-   - 例如 `bg-image:[linear-gradient(...)]`、`mask-image:[radial-gradient(...)]` 是否继续作为普通 arbitrary property value,不进入 gradient component assembly?
+   - 例如 `bg-image:[linear-gradient(...)]`、`border-image-source:[linear-gradient(...)]`、`mask-image:[radial-gradient(...)]`、`mask-border-source:[linear-gradient(...)]` 是否继续作为普通 arbitrary property value,不进入 gradient component assembly?
 
 ### 7.2 Scope Syntax And Priority
 
 2. Scope suffix 是否最终固定为 `g-component/surface:*`?
-   - 示例:`g0-color/border:*`、`g-to/background:*`、`g-space/mask:*`。
-   - 需要确认是否所有 `g-*` component 都支持 `/background`、`/border`、`/mask`。
+   - 示例:`g0-color/border:*`、`g-to/background:*`、`g-space/mask:*`、`g0-color/mask-border:*`。
+   - 需要确认是否所有 `g-*` component 都支持 `/background`、`/border`、`/mask`、`/mask-border`。
 
-3. Scope 名称是否只使用完整词 `background` / `border` / `mask`,不提供 `bg` 等缩写?
+3. Scope 名称是否只使用完整词 `background` / `border` / `mask` / `mask-border`,不提供 `bg`、`mb` 等缩写?
 
 4. Scoped override 是否按 component fallback?
    - 例:`g0-color:* g1-color:* g0-color/border:*` 是否表示 border 只覆盖 stop 0,color stop 1 仍回落到 global?
@@ -413,24 +437,24 @@ bg-image:conic g-stops:[red-500_0deg_90deg,yellow-400_90deg_180deg,green-500_180
     - 例如 `bg-linear:oklch`、`bg-linear:45/oklch`、`bg-conic:hsl-longer`。
     - 新方向倾向统一为 `g-space:*` + `g-hue:*`。
 
-### 7.6 Border And Merge Behavior
+### 7.6 Source Property Merge Behavior
 
-21. `border-image:*` 是否继续自动输出 `border-image-slice:1`?
+21. `border-image:*` 与普通 `border-image-source:*` 的 conflict group 如何划分?
 
-22. Border gradient 与普通 `border-image-source:*`、`border-color:*`、`border:*` 的 conflict group 如何划分?
+22. `mask-border:*` 与普通 `mask-border-source:*` 的 conflict group 如何划分?
 
-23. `border-image` 与 `border-radius` 的 caveat 是否只在 Storybook 中说明,还是需要额外 token / helper?
+23. `bg-image:*` gradient type 与普通 `bg-image:[...]` non-gradient image value 如何 merge?
+
+24. `mask-image:*` gradient type 与普通 `mask-image:[...]` non-gradient image value 如何 merge?
 
 ### 7.7 Activation And Multi-Layer
 
-24. 单独写 `g-*` 而没有 active surface type token 时是否输出任何 CSS?
+25. 单独写 `g-*` 而没有 active surface type token 时是否输出任何 CSS?
     - 建议:不输出 gradient image,避免 orphan variables 成为 public behavior。
 
-25. 同一 surface 是否支持多个 gradient layers?
+26. 同一 surface 是否支持多个 gradient layers?
     - 当前讨论更像 single gradient assembly。
     - 如果未来支持多层,需要新的 layer index 或 list grammar,不建议混入第一版。
-
-26. `bg-image:*` 与普通 non-gradient image value 混用时如何 merge?
 
 ## 8. 后续切 Spec 建议
 
@@ -444,10 +468,13 @@ bg-image:conic g-stops:[red-500_0deg_90deg,yellow-400_90deg_180deg,green-500_180
    - 覆盖 `background-image` 输出、CSS variables 或 resolver assembly、merge、Storybook 和 token reference。
 
 3. Border gradients
-   - 覆盖 `border-image-source`、`border-image-slice`、border conflict、radius caveat、Storybook 和 token reference。
+   - 覆盖 `border-image-source` 输出、source property merge、Storybook 和 token reference。
 
 4. Mask gradients
-   - 覆盖 `mask-image` composition、alpha stops、edge masks、physical direction boundary、Storybook 和 token reference。
+   - 覆盖 `mask-image` 输出、source property merge、Storybook 和 token reference。
 
-5. Gradient shared helpers and cleanup
+5. Mask-border gradients
+   - 覆盖 `mask-border-source` 输出、source property merge、Storybook 和 token reference。
+
+6. Gradient shared helpers and cleanup
    - 在 public behavior 已定稿后,再整理 shared helpers、重复测试和 `conflicts.ts` / merge plugin 相关代码。
