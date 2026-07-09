@@ -15,9 +15,86 @@ describe("W3C mask-border coverage", () => {
     expect(masking?.supported).toEqual(12);
     expect(masking?.planned).toEqual(0);
     expect(masking?.unsupported).toEqual(8);
-    expect(w3cPropertyCoverageSummary.supported).toEqual(577);
-    expect(w3cPropertyCoverageSummary.planned).toEqual(0);
-    expect(w3cPropertyCoverageSummary.unsupported).toEqual(147);
+    expect(w3cPropertyCoverageSummary.supported).toEqual(586);
+    expect(w3cPropertyCoverageSummary.planned).toEqual(22);
+    expect(w3cPropertyCoverageSummary.unsupported).toEqual(116);
+  });
+});
+
+describe("W3C planned property coverage", () => {
+  const row = (module: string, property: string) => w3cPropertyCoverageGroups.find((group) => group.module === module)?.rows.find((candidate) => candidate.property === property);
+
+  it("plans the stable Chromium multicol and gap-decoration additions", () => {
+    expect(row("css-multicol-2", "column-height")?.teacss).toEqual("planned");
+    expect(row("css-multicol-2", "column-wrap")?.teacss).toEqual("planned");
+
+    expect(row("css-gaps-1", "column-rule-inset-cap")?.teacss).toEqual("planned");
+    expect(row("css-gaps-1", "column-rule-inset-cap-end")?.teacss).toEqual("planned");
+    expect(row("css-gaps-1", "column-rule-inset-cap-start")?.teacss).toEqual("planned");
+    expect(row("css-gaps-1", "column-rule-inset-end")?.teacss).toEqual("planned");
+    expect(row("css-gaps-1", "column-rule-inset-junction")?.teacss).toEqual("planned");
+    expect(row("css-gaps-1", "column-rule-inset-junction-end")?.teacss).toEqual("planned");
+    expect(row("css-gaps-1", "column-rule-inset-junction-start")?.teacss).toEqual("planned");
+    expect(row("css-gaps-1", "column-rule-inset-start")?.teacss).toEqual("planned");
+    expect(row("css-gaps-1", "row-rule-inset-cap")?.teacss).toEqual("planned");
+    expect(row("css-gaps-1", "row-rule-inset-cap-end")?.teacss).toEqual("planned");
+    expect(row("css-gaps-1", "row-rule-inset-cap-start")?.teacss).toEqual("planned");
+    expect(row("css-gaps-1", "row-rule-inset-end")?.teacss).toEqual("planned");
+    expect(row("css-gaps-1", "row-rule-inset-junction")?.teacss).toEqual("planned");
+    expect(row("css-gaps-1", "row-rule-inset-junction-end")?.teacss).toEqual("planned");
+    expect(row("css-gaps-1", "row-rule-inset-junction-start")?.teacss).toEqual("planned");
+    expect(row("css-gaps-1", "row-rule-inset-start")?.teacss).toEqual("planned");
+    expect(row("css-gaps-1", "rule-inset-cap")?.teacss).toEqual("planned");
+    expect(row("css-gaps-1", "rule-inset-end")?.teacss).toEqual("planned");
+    expect(row("css-gaps-1", "rule-inset-junction")?.teacss).toEqual("planned");
+    expect(row("css-gaps-1", "rule-inset-start")?.teacss).toEqual("planned");
+  });
+
+  it("keeps planned entries unimplemented and explains the plan", () => {
+    expect(row("css-multicol-2", "column-height")?.syntax).toEqual([]);
+    expect(row("css-multicol-2", "column-height")?.note.startsWith("Planned")).toEqual(true);
+    expect(row("css-gaps-1", "rule-inset-start")?.syntax).toEqual([]);
+    expect(row("css-gaps-1", "rule-inset-start")?.note.startsWith("Planned")).toEqual(true);
+  });
+});
+
+describe("W3C coverage statistics", () => {
+  it("recognizes the existing font-synthesis implementation", () => {
+    const fonts = w3cPropertyCoverageGroups.find((group) => group.module === "css-fonts-4");
+    const fontSynthesis = fonts?.rows.find((row) => row.property === "font-synthesis");
+
+    expect(fontSynthesis?.teacss).toEqual("supported");
+    expect(fontSynthesis?.syntax).toEqual(["font-synthesis:"]);
+    expect(fonts?.supported).toEqual(22);
+    expect(fonts?.planned).toEqual(0);
+    expect(fonts?.unsupported).toEqual(4);
+  });
+
+  it("keeps touched group counters and the summary exact", () => {
+    const anchors = w3cPropertyCoverageGroups.find((group) => group.module === "css-anchor-position-1");
+    const gaps = w3cPropertyCoverageGroups.find((group) => group.module === "css-gaps-1");
+    const multicol = w3cPropertyCoverageGroups.find((group) => group.module === "css-multicol-2");
+
+    expect(anchors?.supported).toEqual(10);
+    expect(anchors?.unsupported).toEqual(0);
+    expect(gaps?.supported).toEqual(25);
+    expect(gaps?.planned).toEqual(20);
+    expect(gaps?.unsupported).toEqual(0);
+    expect(multicol?.supported).toEqual(5);
+    expect(multicol?.planned).toEqual(2);
+    expect(multicol?.unsupported).toEqual(0);
+    expect(w3cPropertyCoverageSummary).toEqual({
+      groups: 84,
+      pending: 0,
+      planned: 22,
+      supported: 586,
+      total: 724,
+      unsupported: 116,
+    });
+    expect(w3cPropertyCoverageGroups.reduce((sum, group) => sum + group.supported, 0)).toEqual(w3cPropertyCoverageSummary.supported);
+    expect(w3cPropertyCoverageGroups.reduce((sum, group) => sum + group.planned, 0)).toEqual(w3cPropertyCoverageSummary.planned);
+    expect(w3cPropertyCoverageGroups.reduce((sum, group) => sum + group.unsupported, 0)).toEqual(w3cPropertyCoverageSummary.unsupported);
+    expect(w3cPropertyCoverageGroups.reduce((sum, group) => sum + group.total, 0)).toEqual(w3cPropertyCoverageSummary.total);
   });
 });
 

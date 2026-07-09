@@ -26,9 +26,9 @@ export const w3cPropertyCoverageSnapshotAt = "2026-07-10";
 
 export const w3cPropertyCoverageSummary = {
   "total": 724,
-  "supported": 577,
-  "planned": 0,
-  "unsupported": 147,
+  "supported": 586,
+  "planned": 22,
+  "unsupported": 116,
   "pending": 0,
   "groups": 84
 } as const;
@@ -364,9 +364,9 @@ export const w3cPropertyCoverageGroups = [
         "note": "Supported because `position-visibility` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `position-vis:` because that is the established project vocabulary for this area; the coverage row keeps the W3C property visible so the alias remains auditable. It changes box geometry or placement in a way authors routinely combine with other utilities, so a direct TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       }
     ],
-    "supported": 9,
+    "supported": 10,
     "planned": 0,
-    "unsupported": 1,
+    "unsupported": 0,
     "pending": 0,
     "total": 10
   },
@@ -2578,10 +2578,12 @@ export const w3cPropertyCoverageGroups = [
       {
         "property": "font-synthesis",
         "url": "https://www.w3.org/TR/css-fonts-4/#propdef-font-synthesis",
-        "teacss": "unsupported",
+        "teacss": "supported",
         "w3cStatus": "WD",
-        "syntax": [],
-        "note": "Not provided because `font-synthesis` is a shorthand in `css-fonts-4` whose expansion would hide multiple independent choices behind one class. TeaCSS favors atomic declarations that keep cascade order and generated CSS predictable, especially for model-authored code. Use `font-synthesis-small-caps:`, `font-synthesis-style:`, and `font-synthesis-weight:` when the individual pieces are needed."
+        "syntax": [
+          "font-synthesis:"
+        ],
+        "note": "Supported through the existing `font-synthesis:` rule for the implemented keyword, arbitrary, variable, and global forms. Coverage reflects the current tested rule and Storybook surface; the separate `font-synthesis-position` property remains Not provided because Chromium does not support it."
       },
       {
         "property": "font-synthesis-position",
@@ -2728,9 +2730,9 @@ export const w3cPropertyCoverageGroups = [
         "note": "Not provided because current Chrome/Chromium does not support the standard `font-width` property. TeaCSS removed `font-width:` rather than presenting an emitted declaration as usable browser support; use the supported `font-stretch:` property where appropriate and reconsider `font-width:` when interoperable browser support exists."
       }
     ],
-    "supported": 21,
+    "supported": 22,
     "planned": 0,
-    "unsupported": 5,
+    "unsupported": 4,
     "pending": 0,
     "total": 26
   },
@@ -2827,66 +2829,66 @@ export const w3cPropertyCoverageGroups = [
       {
         "property": "column-rule-inset-cap",
         "url": "https://www.w3.org/TR/css-gaps-1/#propdef-column-rule-inset-cap",
-        "teacss": "unsupported",
+        "teacss": "planned",
         "w3cStatus": "WD",
         "syntax": [],
-        "note": "Not provided because `column-rule-inset-cap` is part of the CSS Gap Decorations draft, where rule painting, insets, and junction behavior are still too unsettled for presetStandard. TeaCSS already supports the gap values and the most focused decoration longhands that can be shown clearly; this entry would add vocabulary before authors can verify consistent rendering. Because the spec is still a Working Draft, TeaCSS waits until the behavior has enough implementation evidence and a clear example surface."
+        "note": "Planned because Chromium 149 ships this CSS Gap Decorations inset control. TeaCSS already supports the aggregate inset properties; add this focused endpoint control with direct tests, vocabulary, and Storybook examples."
       },
       {
         "property": "column-rule-inset-cap-end",
         "url": "https://www.w3.org/TR/css-gaps-1/#propdef-column-rule-inset-cap-end",
-        "teacss": "unsupported",
+        "teacss": "planned",
         "w3cStatus": "WD",
         "syntax": [],
-        "note": "Not provided because `column-rule-inset-cap-end` is part of the CSS Gap Decorations draft, where rule painting, insets, visibility, and junction behavior are still too unsettled for presetStandard. TeaCSS keeps gap decoration support limited to the focused longhands that can be documented and tested without relying on unclear browser geometry. Because the spec is still a Working Draft, TeaCSS waits until the behavior has enough implementation evidence and a clear example surface."
+        "note": "Planned because Chromium 149 ships this CSS Gap Decorations inset control. TeaCSS already supports the aggregate inset properties; add this focused endpoint control with direct tests, vocabulary, and Storybook examples."
       },
       {
         "property": "column-rule-inset-cap-start",
         "url": "https://www.w3.org/TR/css-gaps-1/#propdef-column-rule-inset-cap-start",
-        "teacss": "unsupported",
+        "teacss": "planned",
         "w3cStatus": "WD",
         "syntax": [],
-        "note": "Not provided because `column-rule-inset-cap-start` is part of the CSS Gap Decorations draft, where rule painting, insets, visibility, and junction behavior are still too unsettled for presetStandard. TeaCSS keeps gap decoration support limited to the focused longhands that can be documented and tested without relying on unclear browser geometry. Because the spec is still a Working Draft, TeaCSS waits until the behavior has enough implementation evidence and a clear example surface."
+        "note": "Planned because Chromium 149 ships this CSS Gap Decorations inset control. TeaCSS already supports the aggregate inset properties; add this focused endpoint control with direct tests, vocabulary, and Storybook examples."
       },
       {
         "property": "column-rule-inset-end",
         "url": "https://www.w3.org/TR/css-gaps-1/#propdef-column-rule-inset-end",
-        "teacss": "unsupported",
+        "teacss": "planned",
         "w3cStatus": "WD",
         "syntax": [],
-        "note": "Not provided because `column-rule-inset-end` is part of the CSS Gap Decorations draft, where rule painting, insets, and junction behavior are still too unsettled for presetStandard. TeaCSS already supports the gap values and the most focused decoration longhands that can be shown clearly; this entry would add vocabulary before authors can verify consistent rendering. Because the spec is still a Working Draft, TeaCSS waits until the behavior has enough implementation evidence and a clear example surface."
+        "note": "Planned because Chromium 149 ships this CSS Gap Decorations inset control. TeaCSS already supports the aggregate inset properties; add this focused endpoint control with direct tests, vocabulary, and Storybook examples."
       },
       {
         "property": "column-rule-inset-junction",
         "url": "https://www.w3.org/TR/css-gaps-1/#propdef-column-rule-inset-junction",
-        "teacss": "unsupported",
+        "teacss": "planned",
         "w3cStatus": "WD",
         "syntax": [],
-        "note": "Not provided because `column-rule-inset-junction` is part of the CSS Gap Decorations draft, where rule painting, insets, and junction behavior are still too unsettled for presetStandard. TeaCSS already supports the gap values and the most focused decoration longhands that can be shown clearly; this entry would add vocabulary before authors can verify consistent rendering. Because the spec is still a Working Draft, TeaCSS waits until the behavior has enough implementation evidence and a clear example surface."
+        "note": "Planned because Chromium 149 ships this CSS Gap Decorations inset control. TeaCSS already supports the aggregate inset properties; add this focused endpoint control with direct tests, vocabulary, and Storybook examples."
       },
       {
         "property": "column-rule-inset-junction-end",
         "url": "https://www.w3.org/TR/css-gaps-1/#propdef-column-rule-inset-junction-end",
-        "teacss": "unsupported",
+        "teacss": "planned",
         "w3cStatus": "WD",
         "syntax": [],
-        "note": "Not provided because `column-rule-inset-junction-end` is part of the CSS Gap Decorations draft, where rule painting, insets, visibility, and junction behavior are still too unsettled for presetStandard. TeaCSS keeps gap decoration support limited to the focused longhands that can be documented and tested without relying on unclear browser geometry. Because the spec is still a Working Draft, TeaCSS waits until the behavior has enough implementation evidence and a clear example surface."
+        "note": "Planned because Chromium 149 ships this CSS Gap Decorations inset control. TeaCSS already supports the aggregate inset properties; add this focused endpoint control with direct tests, vocabulary, and Storybook examples."
       },
       {
         "property": "column-rule-inset-junction-start",
         "url": "https://www.w3.org/TR/css-gaps-1/#propdef-column-rule-inset-junction-start",
-        "teacss": "unsupported",
+        "teacss": "planned",
         "w3cStatus": "WD",
         "syntax": [],
-        "note": "Not provided because `column-rule-inset-junction-start` is part of the CSS Gap Decorations draft, where rule painting, insets, visibility, and junction behavior are still too unsettled for presetStandard. TeaCSS keeps gap decoration support limited to the focused longhands that can be documented and tested without relying on unclear browser geometry. Because the spec is still a Working Draft, TeaCSS waits until the behavior has enough implementation evidence and a clear example surface."
+        "note": "Planned because Chromium 149 ships this CSS Gap Decorations inset control. TeaCSS already supports the aggregate inset properties; add this focused endpoint control with direct tests, vocabulary, and Storybook examples."
       },
       {
         "property": "column-rule-inset-start",
         "url": "https://www.w3.org/TR/css-gaps-1/#propdef-column-rule-inset-start",
-        "teacss": "unsupported",
+        "teacss": "planned",
         "w3cStatus": "WD",
         "syntax": [],
-        "note": "Not provided because `column-rule-inset-start` is part of the CSS Gap Decorations draft, where rule painting, insets, and junction behavior are still too unsettled for presetStandard. TeaCSS already supports the gap values and the most focused decoration longhands that can be shown clearly; this entry would add vocabulary before authors can verify consistent rendering. Because the spec is still a Working Draft, TeaCSS waits until the behavior has enough implementation evidence and a clear example surface."
+        "note": "Planned because Chromium 149 ships this CSS Gap Decorations inset control. TeaCSS already supports the aggregate inset properties; add this focused endpoint control with direct tests, vocabulary, and Storybook examples."
       },
       {
         "property": "column-rule-style",
@@ -2982,66 +2984,66 @@ export const w3cPropertyCoverageGroups = [
       {
         "property": "row-rule-inset-cap",
         "url": "https://www.w3.org/TR/css-gaps-1/#propdef-row-rule-inset-cap",
-        "teacss": "unsupported",
+        "teacss": "planned",
         "w3cStatus": "WD",
         "syntax": [],
-        "note": "Not provided because `row-rule-inset-cap` is part of the CSS Gap Decorations draft, where rule painting, insets, and junction behavior are still too unsettled for presetStandard. TeaCSS already supports the gap values and the most focused decoration longhands that can be shown clearly; this entry would add vocabulary before authors can verify consistent rendering. Because the spec is still a Working Draft, TeaCSS waits until the behavior has enough implementation evidence and a clear example surface."
+        "note": "Planned because Chromium 149 ships this CSS Gap Decorations inset control. TeaCSS already supports the aggregate inset properties; add this focused endpoint control with direct tests, vocabulary, and Storybook examples."
       },
       {
         "property": "row-rule-inset-cap-end",
         "url": "https://www.w3.org/TR/css-gaps-1/#propdef-row-rule-inset-cap-end",
-        "teacss": "unsupported",
+        "teacss": "planned",
         "w3cStatus": "WD",
         "syntax": [],
-        "note": "Not provided because `row-rule-inset-cap-end` is part of the CSS Gap Decorations draft, where rule painting, insets, visibility, and junction behavior are still too unsettled for presetStandard. TeaCSS keeps gap decoration support limited to the focused longhands that can be documented and tested without relying on unclear browser geometry. Because the spec is still a Working Draft, TeaCSS waits until the behavior has enough implementation evidence and a clear example surface."
+        "note": "Planned because Chromium 149 ships this CSS Gap Decorations inset control. TeaCSS already supports the aggregate inset properties; add this focused endpoint control with direct tests, vocabulary, and Storybook examples."
       },
       {
         "property": "row-rule-inset-cap-start",
         "url": "https://www.w3.org/TR/css-gaps-1/#propdef-row-rule-inset-cap-start",
-        "teacss": "unsupported",
+        "teacss": "planned",
         "w3cStatus": "WD",
         "syntax": [],
-        "note": "Not provided because `row-rule-inset-cap-start` is part of the CSS Gap Decorations draft, where rule painting, insets, visibility, and junction behavior are still too unsettled for presetStandard. TeaCSS keeps gap decoration support limited to the focused longhands that can be documented and tested without relying on unclear browser geometry. Because the spec is still a Working Draft, TeaCSS waits until the behavior has enough implementation evidence and a clear example surface."
+        "note": "Planned because Chromium 149 ships this CSS Gap Decorations inset control. TeaCSS already supports the aggregate inset properties; add this focused endpoint control with direct tests, vocabulary, and Storybook examples."
       },
       {
         "property": "row-rule-inset-end",
         "url": "https://www.w3.org/TR/css-gaps-1/#propdef-row-rule-inset-end",
-        "teacss": "unsupported",
+        "teacss": "planned",
         "w3cStatus": "WD",
         "syntax": [],
-        "note": "Not provided because `row-rule-inset-end` is part of the CSS Gap Decorations draft, where rule painting, insets, and junction behavior are still too unsettled for presetStandard. TeaCSS already supports the gap values and the most focused decoration longhands that can be shown clearly; this entry would add vocabulary before authors can verify consistent rendering. Because the spec is still a Working Draft, TeaCSS waits until the behavior has enough implementation evidence and a clear example surface."
+        "note": "Planned because Chromium 149 ships this CSS Gap Decorations inset control. TeaCSS already supports the aggregate inset properties; add this focused endpoint control with direct tests, vocabulary, and Storybook examples."
       },
       {
         "property": "row-rule-inset-junction",
         "url": "https://www.w3.org/TR/css-gaps-1/#propdef-row-rule-inset-junction",
-        "teacss": "unsupported",
+        "teacss": "planned",
         "w3cStatus": "WD",
         "syntax": [],
-        "note": "Not provided because `row-rule-inset-junction` is part of the CSS Gap Decorations draft, where rule painting, insets, and junction behavior are still too unsettled for presetStandard. TeaCSS already supports the gap values and the most focused decoration longhands that can be shown clearly; this entry would add vocabulary before authors can verify consistent rendering. Because the spec is still a Working Draft, TeaCSS waits until the behavior has enough implementation evidence and a clear example surface."
+        "note": "Planned because Chromium 149 ships this CSS Gap Decorations inset control. TeaCSS already supports the aggregate inset properties; add this focused endpoint control with direct tests, vocabulary, and Storybook examples."
       },
       {
         "property": "row-rule-inset-junction-end",
         "url": "https://www.w3.org/TR/css-gaps-1/#propdef-row-rule-inset-junction-end",
-        "teacss": "unsupported",
+        "teacss": "planned",
         "w3cStatus": "WD",
         "syntax": [],
-        "note": "Not provided because `row-rule-inset-junction-end` is part of the CSS Gap Decorations draft, where rule painting, insets, visibility, and junction behavior are still too unsettled for presetStandard. TeaCSS keeps gap decoration support limited to the focused longhands that can be documented and tested without relying on unclear browser geometry. Because the spec is still a Working Draft, TeaCSS waits until the behavior has enough implementation evidence and a clear example surface."
+        "note": "Planned because Chromium 149 ships this CSS Gap Decorations inset control. TeaCSS already supports the aggregate inset properties; add this focused endpoint control with direct tests, vocabulary, and Storybook examples."
       },
       {
         "property": "row-rule-inset-junction-start",
         "url": "https://www.w3.org/TR/css-gaps-1/#propdef-row-rule-inset-junction-start",
-        "teacss": "unsupported",
+        "teacss": "planned",
         "w3cStatus": "WD",
         "syntax": [],
-        "note": "Not provided because `row-rule-inset-junction-start` is part of the CSS Gap Decorations draft, where rule painting, insets, visibility, and junction behavior are still too unsettled for presetStandard. TeaCSS keeps gap decoration support limited to the focused longhands that can be documented and tested without relying on unclear browser geometry. Because the spec is still a Working Draft, TeaCSS waits until the behavior has enough implementation evidence and a clear example surface."
+        "note": "Planned because Chromium 149 ships this CSS Gap Decorations inset control. TeaCSS already supports the aggregate inset properties; add this focused endpoint control with direct tests, vocabulary, and Storybook examples."
       },
       {
         "property": "row-rule-inset-start",
         "url": "https://www.w3.org/TR/css-gaps-1/#propdef-row-rule-inset-start",
-        "teacss": "unsupported",
+        "teacss": "planned",
         "w3cStatus": "WD",
         "syntax": [],
-        "note": "Not provided because `row-rule-inset-start` is part of the CSS Gap Decorations draft, where rule painting, insets, and junction behavior are still too unsettled for presetStandard. TeaCSS already supports the gap values and the most focused decoration longhands that can be shown clearly; this entry would add vocabulary before authors can verify consistent rendering. Because the spec is still a Working Draft, TeaCSS waits until the behavior has enough implementation evidence and a clear example surface."
+        "note": "Planned because Chromium 149 ships this CSS Gap Decorations inset control. TeaCSS already supports the aggregate inset properties; add this focused endpoint control with direct tests, vocabulary, and Storybook examples."
       },
       {
         "property": "row-rule-style",
@@ -3117,34 +3119,34 @@ export const w3cPropertyCoverageGroups = [
       {
         "property": "rule-inset-cap",
         "url": "https://www.w3.org/TR/css-gaps-1/#propdef-rule-inset-cap",
-        "teacss": "unsupported",
+        "teacss": "planned",
         "w3cStatus": "WD",
         "syntax": [],
-        "note": "Not provided because `rule-inset-cap` is part of the CSS Gap Decorations draft, where rule painting, insets, and junction behavior are still too unsettled for presetStandard. TeaCSS already supports the gap values and the most focused decoration longhands that can be shown clearly; this entry would add vocabulary before authors can verify consistent rendering. Because the spec is still a Working Draft, TeaCSS waits until the behavior has enough implementation evidence and a clear example surface."
+        "note": "Planned because Chromium 149 ships this CSS Gap Decorations inset control. TeaCSS already supports the aggregate inset properties; add this focused endpoint control with direct tests, vocabulary, and Storybook examples."
       },
       {
         "property": "rule-inset-end",
         "url": "https://www.w3.org/TR/css-gaps-1/#propdef-rule-inset-end",
-        "teacss": "unsupported",
+        "teacss": "planned",
         "w3cStatus": "WD",
         "syntax": [],
-        "note": "Not provided because `rule-inset-end` is part of the CSS Gap Decorations draft, where rule painting, insets, and junction behavior are still too unsettled for presetStandard. TeaCSS already supports the gap values and the most focused decoration longhands that can be shown clearly; this entry would add vocabulary before authors can verify consistent rendering. Because the spec is still a Working Draft, TeaCSS waits until the behavior has enough implementation evidence and a clear example surface."
+        "note": "Planned because Chromium 149 ships this CSS Gap Decorations inset control. TeaCSS already supports the aggregate inset properties; add this focused endpoint control with direct tests, vocabulary, and Storybook examples."
       },
       {
         "property": "rule-inset-junction",
         "url": "https://www.w3.org/TR/css-gaps-1/#propdef-rule-inset-junction",
-        "teacss": "unsupported",
+        "teacss": "planned",
         "w3cStatus": "WD",
         "syntax": [],
-        "note": "Not provided because `rule-inset-junction` is part of the CSS Gap Decorations draft, where rule painting, insets, and junction behavior are still too unsettled for presetStandard. TeaCSS already supports the gap values and the most focused decoration longhands that can be shown clearly; this entry would add vocabulary before authors can verify consistent rendering. Because the spec is still a Working Draft, TeaCSS waits until the behavior has enough implementation evidence and a clear example surface."
+        "note": "Planned because Chromium 149 ships this CSS Gap Decorations inset control. TeaCSS already supports the aggregate inset properties; add this focused endpoint control with direct tests, vocabulary, and Storybook examples."
       },
       {
         "property": "rule-inset-start",
         "url": "https://www.w3.org/TR/css-gaps-1/#propdef-rule-inset-start",
-        "teacss": "unsupported",
+        "teacss": "planned",
         "w3cStatus": "WD",
         "syntax": [],
-        "note": "Not provided because `rule-inset-start` is part of the CSS Gap Decorations draft, where rule painting, insets, and junction behavior are still too unsettled for presetStandard. TeaCSS already supports the gap values and the most focused decoration longhands that can be shown clearly; this entry would add vocabulary before authors can verify consistent rendering. Because the spec is still a Working Draft, TeaCSS waits until the behavior has enough implementation evidence and a clear example surface."
+        "note": "Planned because Chromium 149 ships this CSS Gap Decorations inset control. TeaCSS already supports the aggregate inset properties; add this focused endpoint control with direct tests, vocabulary, and Storybook examples."
       },
       {
         "property": "rule-overlap",
@@ -3188,8 +3190,8 @@ export const w3cPropertyCoverageGroups = [
       }
     ],
     "supported": 25,
-    "planned": 0,
-    "unsupported": 20,
+    "planned": 20,
+    "unsupported": 0,
     "pending": 0,
     "total": 45
   },
@@ -4309,10 +4311,10 @@ export const w3cPropertyCoverageGroups = [
       {
         "property": "column-height",
         "url": "https://drafts.csswg.org/css-multicol-2/#propdef-column-height",
-        "teacss": "unsupported",
+        "teacss": "planned",
         "w3cStatus": "ED",
         "syntax": [],
-        "note": "Not provided because `column-height` is a newer multicol control without enough stable implementation evidence. TeaCSS keeps the established column count, width, fill, span, and shorthand controls, which are easier to demonstrate and compose. At this early stage, publishing a token would turn a moving design hook into API surface before authors can reliably test it."
+        "note": "Planned because Chromium 145 ships wrapped multicol layout with `column-height`, giving TeaCSS a stable browser surface for a focused publishing control. Add the rule, direct tests, vocabulary entry, and Storybook examples together."
       },
       {
         "property": "column-span",
@@ -4337,10 +4339,10 @@ export const w3cPropertyCoverageGroups = [
       {
         "property": "column-wrap",
         "url": "https://drafts.csswg.org/css-multicol-2/#propdef-column-wrap",
-        "teacss": "unsupported",
+        "teacss": "planned",
         "w3cStatus": "ED",
         "syntax": [],
-        "note": "Not provided because `column-wrap` is a newer multicol control without enough stable implementation evidence. TeaCSS keeps the established column count, width, fill, span, and shorthand controls, which are easier to demonstrate and compose. At this early stage, publishing a token would turn a moving design hook into API surface before authors can reliably test it."
+        "note": "Planned because Chromium 145 ships wrapped multicol layout with `column-wrap`, giving TeaCSS a stable browser surface for a focused publishing control. Add the rule, direct tests, vocabulary entry, and Storybook examples together."
       },
       {
         "property": "columns",
@@ -4354,8 +4356,8 @@ export const w3cPropertyCoverageGroups = [
       }
     ],
     "supported": 5,
-    "planned": 0,
-    "unsupported": 2,
+    "planned": 2,
+    "unsupported": 0,
     "pending": 0,
     "total": 7
   },
