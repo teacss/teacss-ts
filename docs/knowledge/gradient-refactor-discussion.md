@@ -109,7 +109,7 @@ mask-border-source:
 
 来自 axis alias 讨论稿的约束需要延续到 gradient 重构:
 
-- `to:` / `at:` 值保持 CSS value side,不改成 TeaCSS 方向码。例如 `g-to:right`、`g-at:top-right`、`g-at:50%_75%` 都使用 CSS 原生方向词。
+- `to:` / `at:` 值保持 CSS value side,不改成 TeaCSS 方向码。例如 `g-to:right`、`g-at:top-right`、`g-at:[50%_75%]` 都使用 CSS 原生方向词。复杂 / 多段 value 必须使用 bracket arbitrary value。
 - 如果新增或重命名 property-side axis family,才使用 TeaCSS 方向码;不要机械替换 CSS value 或 CSS property term。
 
 ## 4. 当前提案快照
@@ -123,7 +123,7 @@ Gradient 重构倾向改为 TeaCSS 声明式语法:
 3. 默认 `g-*` 是全局 component,同时服务所有 active gradient surfaces。
 4. 用户可以通过 surface-scoped token 覆盖某个 surface 的 component。
 
-当前讨论确认 active gradient surfaces 为 `background`、`border`、`mask`、`mask-border` 四类,分别通过 `bg-image:*`、`border-image:*`、`mask-image:*`、`mask-border:*` 激活。
+当前讨论确认 active gradient surfaces 为 `background`、`border`、`mask`、`mask-border` 四类,分别通过 `bg-image:*`、`border-image:*`、`mask-image:*`、`mask-border-image:*` 激活。
 
 ### 4.2 Surface Type Tokens
 
@@ -151,7 +151,7 @@ border-image:repeating-radial
 border-image:repeating-conic
 ```
 
-`border-image:*` 输出 `border-image-source:*-gradient(...)` 或 `repeating-*-gradient(...)`。没有显式 stops 时,同样使用 surface 默认 stop list 生成有效 gradient image。
+`border-image:*` 输出 `border-image-source:*-gradient(...)` 或 `repeating-*-gradient(...)`,并同时输出 `border-image-slice:1`。没有显式 stops 时,同样使用 surface 默认 stop list 生成有效 gradient image。
 
 Mask type token 进入同一声明式模型,覆盖 `mask-image` 的 gradient image 生成:
 
@@ -166,18 +166,18 @@ mask-image:repeating-conic
 
 `mask-image:*` 输出 `mask-image:*-gradient(...)` 或 `repeating-*-gradient(...)`。没有显式 stops 时,同样使用 surface 默认 stop list 生成有效 gradient image。这个决定只覆盖 `mask-image` 的渐变生成。
 
-Mask-border type token 进入同一声明式模型,覆盖 `mask-border-source` 的 gradient image 生成。当前讨论稿使用 `mask-border` 作为 token family:
+Mask-border type token 进入同一声明式模型,覆盖 `mask-border-source` 的 gradient image 生成。当前讨论稿使用 `mask-border-image` 作为 token family:
 
 ```txt
-mask-border:linear
-mask-border:radial
-mask-border:conic
-mask-border:repeating-linear
-mask-border:repeating-radial
-mask-border:repeating-conic
+mask-border-image:linear
+mask-border-image:radial
+mask-border-image:conic
+mask-border-image:repeating-linear
+mask-border-image:repeating-radial
+mask-border-image:repeating-conic
 ```
 
-`mask-border:*` 输出 `mask-border-source:*-gradient(...)` 或 `repeating-*-gradient(...)`。没有显式 stops 时,同样使用 surface 默认 stop list 生成有效 gradient image。这个决定只覆盖 `mask-border-source` 的渐变生成。
+`mask-border-image:*` 输出 `mask-border-source:*-gradient(...)` 或 `repeating-*-gradient(...)`。没有显式 stops 时,同样使用 surface 默认 stop list 生成有效 gradient image。这个决定只覆盖 `mask-border-source` 的渐变生成。
 
 Raw arbitrary image functions continue to be ordinary arbitrary property values. For example, `bg-image:[linear-gradient(...)]`、`border-image-source:[linear-gradient(...)]`、`mask-image:[radial-gradient(...)]` 和 `mask-border-source:[linear-gradient(...)]` 不进入 `g-*` component assembly,也不读取 `g-*` component tokens。
 
@@ -197,7 +197,7 @@ g-to:right = linear gradient direction
 g-at:<css-position> = radial / conic center position
 ```
 
-`g-at:*` 支持 CSS position value side 的完整值,例如 `center`、`right`、`top-right`、`50%_75%`。这些值保持 CSS 原生方向词,不替换成 TeaCSS 方向码。带空格的位置值继续使用 TeaCSS value escaping,例如 `50%_75%` 表示 `50% 75%`。
+`g-at:*` 支持 CSS position value side 的完整值。简单 keyword / side-or-corner 值可以 unbracketed,例如 `center`、`right`、`top-right`。复杂 / 多段位置值必须使用 bracket arbitrary value,例如 `g-at:[50%_75%]` 表示 `at 50% 75%`, `g-at:[left_2rem_top_25%]` 表示 `at left 2rem top 25%`。这些值保持 CSS 原生方向词,不替换成 TeaCSS 方向码。
 
 `g-to:*` 只参与 linear / repeating-linear gradient direction。`g-angle:*` 在 linear / repeating-linear gradient 中表示 angle direction,在 conic / repeating-conic gradient 中表示 start angle。因此二者只在组装同一个 linear gradient direction 时冲突;如果它们在同一个 linear gradient scope 中同时出现,最后出现的 token 赢。`g-to:*` 不参与 radial / conic gradient assembly,也不覆盖 conic 的 `g-angle:*` start angle。
 
@@ -223,7 +223,8 @@ g-size:[<radial-extent>_<radial-extent>] = two radial extent keywords
 `g-size:*` covers the CSS Images 4 `<radial-size>` value set:
 
 - one or two `<radial-extent>` keywords: `closest-side`、`farthest-side`、`closest-corner`、`farthest-corner`;
-- one or two non-negative `<length-percentage>` values, including `0`, lengths such as `40px`, percentages such as `50%`, and bracketed compound values such as `[40px_60%]`.
+- one non-negative `<length-percentage>` value, including `0`, lengths such as `40px`, and percentages such as `50%`;
+- bracketed compound values such as `[40px_60%]` or `[closest-side_farthest-side]` for any two-part radial size.
 
 When assembling a radial gradient, TeaCSS should emit one canonical CSS order before stops. The proposed order is `in space/hue shape size at position`, matching CSS Images examples while still keeping component output predictable. If `g-shape:*` is absent, CSS radial shape defaults apply. In CSS Images 4, a single explicit size can produce a circle, while two-component sizes are invalid with `circle` and otherwise describe the horizontal and vertical ellipse radii.
 
@@ -340,7 +341,7 @@ g-*/mask = mask gradient component override
 g-*/mask-border = mask-border gradient component override
 ```
 
-Global `g-*` tokens serve all gradients at the same time. When multiple gradient surfaces are active, `bg-image:*`, `border-image:*`, `mask-image:*`, and `mask-border:*` should all read from the shared `g-*` component set by default.
+Global `g-*` tokens serve all gradients at the same time. When multiple gradient surfaces are active, `bg-image:*`, `border-image:*`, `mask-image:*`, and `mask-border-image:*` should all read from the shared `g-*` component set by default.
 
 Standalone `g-*` tokens still emit CSS, because TeaCSS utilities generate according to their literal token meaning. A standalone component token should output only gradient component declarations, such as implementation-owned custom properties or equivalent internal declarations. It must not emit a concrete gradient image/source property unless an active surface type token is also present. In other words, `g-to:right` can output the direction component CSS, while `bg-image:linear` is the token that turns the effective components into `background-image:linear-gradient(...)`.
 
@@ -380,7 +381,7 @@ bg-image:radial g-shape:circle g-at:top-right g-0-stop:white_0% g-1-stop:transpa
 Conic background:
 
 ```txt
-bg-image:conic g-angle:90 g-at:50%_75% g-space:hsl g-hue:longer g-0-stop:cyan-500_0deg g-1-stop:pink-500_360deg
+bg-image:conic g-angle:90 g-at:[50%_75%] g-space:hsl g-hue:longer g-0-stop:cyan-500_0deg g-1-stop:pink-500_360deg
 ```
 
 Border gradient:
@@ -400,8 +401,8 @@ mask-image:radial g-shape:circle g-at:center g-0-stop:black_0% g-1-stop:transpar
 Mask-border gradient:
 
 ```txt
-mask-border:linear g-to:right g-0-stop:black_0% g-1-stop:transparent_100%
-mask-border:repeating-conic g-angle:45 g-at:center g-0-stop:black_0deg g-1-stop:transparent_360deg
+mask-border-image:linear g-to:right g-0-stop:black_0% g-1-stop:transparent_100%
+mask-border-image:repeating-conic g-angle:45 g-at:center g-0-stop:black_0deg g-1-stop:transparent_360deg
 ```
 
 Shared global gradient components with border overrides:
@@ -413,7 +414,7 @@ bg-image:linear border-image:linear g-to:right g-0-stop:teal-500_0% g-1-stop:pin
 Shared global gradient components with mask-border overrides:
 
 ```txt
-bg-image:linear mask-border:linear g-to:right g-0-stop:teal-500_0% g-1-stop:pink-500_100% g-0-stop/mask-border:black_0% g-1-stop/mask-border:transparent_100%
+bg-image:linear mask-border-image:linear g-to:right g-0-stop:teal-500_0% g-1-stop:pink-500_100% g-0-stop/mask-border:black_0% g-1-stop/mask-border:transparent_100%
 ```
 
 Indexed stops:
@@ -452,6 +453,8 @@ border-image:linear g-stops/border:[teal-500_0%,pink-500_100%]
 
 已确认:active surface type token 在没有显式 stops 时也输出具体 gradient image/source 属性。显式 indexed stops 或 `g-stops:[...]` 合法存在时替换 surface 默认 stop list。`bg-image:*` 的默认 stop list 确认为 `transparent 0%, transparent 100%`。
 
+已确认:`border-image:*` gradient type token 同时输出 `border-image-source:*-gradient(...)` 和 `border-image-slice:1`。
+
 已确认:同一 surface 不支持多个 generated gradient layers。每个 surface 的声明式 assembly 只生成一个 gradient image;同一 surface 上重复出现多个 type token 时,按普通 conflict / merge 行为收敛为一个结果,不生成逗号分隔的多层 image list。
 
 ### 7.2 Scope Syntax And Priority
@@ -489,54 +492,55 @@ border-image:linear g-stops/border:[teal-500_0%,pink-500_100%]
     - 例:`right`、`bottom`、`bottom-right`。
     - 不提供 `r`、`br` 这类 TeaCSS direction code。
 
-3. `g-at:*` 的 unbracketed forms 到什么程度?
-    - 已确认方向:`center`、`right`、`top-right`、`50%_75%`。
-    - 需要确认 `left_2rem_top_25%` 这类复杂 CSS position 是否也允许 unbracketed,还是必须 bracket。
+已确认:
 
-4. `g-size:*` compound values 是否只支持 bracket arbitrary?
-    - 值域已经覆盖 CSS Images 4 `<radial-size>`。
-    - 需要确认是否只允许 `g-size:[40px_60%]`、`g-size:[closest-side_farthest-side]`,还是也允许 unbracketed `g-size:40px_60%`。
+- 复杂 / 多段 value 必须使用 bracket arbitrary value。
+- `g-at:*` 的简单 keyword / side-or-corner 值可以 unbracketed,例如 `center`、`right`、`top-right`。
+- `g-at:*` 的多段 CSS position 必须 bracket,例如 `g-at:[50%_75%]`、`g-at:[left_2rem_top_25%]`。
+- `g-size:*` 的 compound values 只支持 bracket arbitrary,例如 `g-size:[40px_60%]`、`g-size:[closest-side_farthest-side]`;不提供 unbracketed `g-size:40px_60%`。
 
-5. `g-shape:*` / `g-size:*` 无效 radial 组合如何处理?
+3. `g-shape:*` / `g-size:*` 无效 radial 组合如何处理?
     - 例如 `g-shape:circle g-size:[40px_60%]` 在 CSS 中无效。
     - 方案 A:不匹配 / 不生成该 radial gradient。
     - 方案 B:让浏览器处理无效 CSS。
     - 建议倾向方案 A,保持 TeaCSS 输出可预测。
 
-6. `g-hue:*` 与 rectangular color space 同时出现时如何处理?
+4. `g-hue:*` 与 rectangular color space 同时出现时如何处理?
     - 例如 `g-space:srgb g-hue:longer`。
     - 方案 A:不匹配 / 不生成。
     - 方案 B:忽略 `g-hue:*`,只输出 `in srgb`。
     - 建议倾向方案 A,避免用户以为 hue strategy 已生效。
 
-7. 是否所有 CSS Color 4 color spaces 都进入第一版实现?
+5. 是否所有 CSS Color 4 color spaces 都进入第一版实现?
     - 讨论稿现在按完整 CSS Color 4 值域记录,包括 `display-p3-linear`。
     - 当前旧 helper 已覆盖大多数值,但实现时需要确认 helper 常量与这份完整列表一致。
 
-8. 非 background surface 的默认 stop list 如何设定?
+6. 非 background surface 的默认 stop list 如何设定?
     - `bg-image:*` 已确认使用 `transparent 0%, transparent 100%`。
-    - `border-image:*`、`mask-image:*`、`mask-border:*` 需要分别确认默认 stops,尤其 mask 默认值要避免产生意外隐藏效果。
+    - `border-image:*`、`mask-image:*`、`mask-border-image:*` 需要分别确认默认 stops,尤其 mask 默认值要避免产生意外隐藏效果。
 
 ### 7.5 Existing Token Removal
 
-9. 是否完全删除旧 `bg-linear` / `border-linear` / `mask-linear` type-in-prefix family?
+已确认:旧 gradient tokens 全部删除,不保留兼容 alias,不进入 generated vocabulary、Storybook core examples 或 Token reference。
 
-10. 是否完全删除旧 `from/via/to` stop model?
-    - 例如 `bg-from:*`、`bg-via:*`、`bg-to:*`、`border-from:*`。
+删除范围包括:
 
-11. 旧 interpolation modifier 是否完全删除?
-    - 例如 `bg-linear:oklch`、`bg-linear:45/oklch`、`bg-conic:hsl-longer`。
-    - 新方向倾向统一为 `g-space:*` + `g-hue:*`。
+- 旧 type-in-prefix family,例如 `bg-linear`、`bg-radial`、`bg-conic`、`border-linear`、`border-radial`、`border-conic`、`mask-linear`、`mask-radial`、`mask-conic`。
+- 旧 `from/via/to` stop model,例如 `bg-from:*`、`bg-via:*`、`bg-to:*`、`border-from:*`、`border-via:*`、`border-to:*`、`mask-linear-from:*` 等。
+- 旧 interpolation modifier,例如 `bg-linear:oklch`、`bg-linear:45/oklch`、`bg-conic:hsl-longer`。
 
 ### 7.6 Source Property Merge Behavior
 
-12. `border-image:*` 与普通 `border-image-source:*` 的 conflict group 如何划分?
+已确认:gradient type token 与普通 source / image property token 冲突时,后出现的 token 赢。
 
-13. `mask-border:*` 与普通 `mask-border-source:*` 的 conflict group 如何划分?
+需要覆盖的冲突包括:
 
-14. `bg-image:*` gradient type 与普通 `bg-image:[...]` non-gradient image value 如何 merge?
+- `bg-image:linear` 与 `bg-image:[url(...)]`。
+- `border-image:linear` 与 `border-image-source:[...]`。
+- `mask-image:linear` 与 `mask-image:[...]`。
+- `mask-border-image:linear` 与 `mask-border-source:[...]`。
 
-15. `mask-image:*` gradient type 与普通 `mask-image:[...]` non-gradient image value 如何 merge?
+这些冲突只保留后出现的一侧作为 active image/source owner。`border-image:*` 的 `border-image-slice:1` 属于 `border-image:*` generated bundle;只有 `border-image:*` 在冲突中获胜时才随它输出。
 
 ### 7.7 Activation And Multi-Layer
 
