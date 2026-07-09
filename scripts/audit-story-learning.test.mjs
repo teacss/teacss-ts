@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { inspectRenderedStory } from "./audit-story-learning.mjs";
+import { createStoryLearningAudit, inspectRenderedStory } from "./audit-story-learning.mjs";
 
 const completeHtml = `
   <section>
@@ -50,5 +50,19 @@ describe("inspectRenderedStory", () => {
         colorReference: true,
       }),
     ).toEqual(["color Token reference is not grouped like background-color"]);
+  });
+});
+
+describe("Storybook learning surface", () => {
+  it("passes every standard property page through the rendered learning audit", async () => {
+    const audit = await createStoryLearningAudit();
+
+    expect(audit.summary).toEqual({
+      pages: 482,
+      passing: 482,
+      failing: 0,
+      issueCounts: {},
+    });
+    expect(audit.failures).toEqual([]);
   });
 });

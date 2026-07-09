@@ -83,6 +83,8 @@ describe("RuleColorDemo", () => {
     expect(html.includes('data-reference-subgroup="column-rule-color"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="row-rule-color"')).toEqual(true);
     expect(html.includes('data-color-axis="rule"')).toEqual(true);
+    expect(html.includes(">Global keywords</p>")).toEqual(true);
+    expect(html.includes("rule-color:inherit")).toEqual(true);
   });
 });
 

@@ -433,12 +433,13 @@ function colorPaletteGroups(property: string) {
 function GutterColorTokenReference({ property }: { property: string }) {
   const paletteGroups = colorPaletteGroups(property);
   const cssKeywordRows = [
-    ...paletteGroups.special.filter((row) => !row.value.startsWith("[") && !row.value.startsWith("$")),
+    ...paletteGroups.special.filter((row) => !row.value.startsWith("[") && !row.value.startsWith("$") && !row.value.includes("/") && !isGlobalKeywordValue(row.value)),
     ...Array.from(cssNamedColors)
       .filter((value) => !paletteGroups.special.some((row) => row.value === value))
       .map((value) => colorReferenceRow(property, value, value, `Passes the CSS ${value} color keyword through as a gap decoration color.`)),
   ];
-  const supportedFormRows = paletteGroups.special.filter((row) => row.value.startsWith("[") || row.value.startsWith("$"));
+  const supportedFormRows = paletteGroups.special.filter((row) => row.value.startsWith("[") || row.value.startsWith("$") || row.value.includes("/"));
+  const globalKeywordRows = paletteGroups.special.filter((row) => isGlobalKeywordValue(row.value));
   const groups: RuleReferenceGroup[] = [
     ...paletteGroups.palettes.map((group) => {
       const sections = cssPropertyReferenceSections(group.rows);
@@ -463,6 +464,7 @@ function GutterColorTokenReference({ property }: { property: string }) {
     }),
     gutterReferenceGroup(tokenReferenceTitles.cssColorKeywords, "css-color-keywords", cssKeywordRows),
     gutterReferenceGroup(tokenReferenceTitles.supportedForms, "supported-forms", supportedFormRows),
+    gutterReferenceGroup(tokenReferenceTitles.globalKeywords, "global-keywords", globalKeywordRows),
   ].filter((group): group is RuleReferenceGroup => group != null);
 
   return <TokenReferenceGroups anchorPrefix={property} css={gutterColorReferenceCss} groupDataAttribute="data-family" groups={groups} scopeAttribute={gutterReferenceScope} title={tokenReferenceTitles.themeTokens} />;
@@ -1145,7 +1147,7 @@ function RuleColorDemoBase() {
       intro="Sets the color list used by gap decorations across both axes or one axis."
       examplesNote="Core color forms: theme palette colors, bracketed color lists, and variable-backed lists."
       reference={<GutterColorTokenReference property="rule-color" />}
-      referenceNote="Theme color tokens, CSS color keywords, and supported forms for rule-color."
+      referenceNote="Theme color tokens, CSS color keywords, supported forms, and global keywords for rule-color."
     >
       <GutterCoreExamples groups={groups} />
     </DemoCanvasWithReference>

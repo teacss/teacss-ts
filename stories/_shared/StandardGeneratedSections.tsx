@@ -1,4 +1,5 @@
-import { Children, isValidElement, type ReactElement, type ReactNode } from "react";
+import { cssNamedColors } from "@teacss/rule-helpers/constants";
+import { Children, type CSSProperties, isValidElement, type ReactElement, type ReactNode } from "react";
 import { DemoCanvasWithReference, DemoSection } from "./DemoCanvas";
 import { type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "./generatedGuidance";
 import type { RuleReferenceGroup, RuleReferenceSubgroup } from "./RuleTokenGallery";
@@ -295,8 +296,108 @@ function cssPropertyReferenceSections(rows: readonly GeneratedGuidanceRow[]): Ru
   }));
 }
 
+type PaletteReferenceRow = GeneratedGuidanceRow & {
+  family: string;
+  step: string;
+  color: string;
+};
+
+const colorRampStyle: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 3, alignItems: "center" };
+const colorSwatchStyle: CSSProperties = { width: 11, height: 11, borderRadius: 2, outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)", outlineOffset: -1 };
+
+function paletteReferenceRow(row: GeneratedGuidanceRow): PaletteReferenceRow | null {
+  const match = row.css?.match(/var\(--color-([a-z0-9-]+)-(\d+)\)/);
+  if (!match || row.value !== `${match[1]}-${match[2]}`) return null;
+  return { ...row, family: match[1], step: match[2], color: match[0] };
+}
+
+function ColorRampPreview({ rows }: { rows: readonly PaletteReferenceRow[] }) {
+  return (
+    <div style={colorRampStyle}>
+      {rows.map((row) => (
+        <span key={row.className} style={{ ...colorSwatchStyle, backgroundColor: row.color }} data-step={row.step} />
+      ))}
+    </div>
+  );
+}
+
+function namedColorRows(rows: readonly GeneratedGuidanceRow[]) {
+  const template = rows.find((row) => row.value === "black" && row.css);
+  if (!template?.css) return [];
+
+  const existing = new Set(rows.map((row) => row.value));
+  const colonIndex = template.className.indexOf(":");
+  const prefix = colonIndex === -1 ? "" : template.className.slice(0, colonIndex + 1);
+
+  return Array.from(cssNamedColors)
+    .filter((value) => !existing.has(value))
+    .map(
+      (value): GeneratedGuidanceRow => ({
+        className: `${prefix}${value}`,
+        css: template.css?.replace(/\bblack\b/g, value),
+        guidance: `Uses the CSS named color ${value}.`,
+        value,
+      }),
+    );
+}
+
+function StandardGeneratedColorTokenReference({ anchorPrefix, groupDataAttribute, isSupportedForm, rows }: { anchorPrefix: string; groupDataAttribute?: DataAttribute; isSupportedForm: (row: GeneratedGuidanceRow) => boolean; rows: readonly GeneratedGuidanceRow[] }) {
+  const palettes = new Map<string, PaletteReferenceRow[]>();
+  const nonPaletteRows: GeneratedGuidanceRow[] = [];
+
+  for (const row of rows) {
+    const palette = paletteReferenceRow(row);
+    if (!palette) {
+      nonPaletteRows.push(row);
+      continue;
+    }
+    const familyRows = palettes.get(palette.family);
+    if (familyRows) familyRows.push(palette);
+    else palettes.set(palette.family, [palette]);
+  }
+
+  const cssKeywordRows = [...nonPaletteRows.filter((row) => !isSupportedForm(row) && !isGlobalKeywordValue(row.value)), ...namedColorRows(nonPaletteRows)];
+  const supportedRows = nonPaletteRows.filter((row) => isSupportedForm(row));
+  const globalRows = nonPaletteRows.filter((row) => isGlobalKeywordValue(row.value));
+  const paletteGroups: RuleReferenceGroup[] = Array.from(palettes, ([family, familyRows]) => ({
+    title: family,
+    dataValue: family,
+    hideTitle: true,
+    preview: <ColorRampPreview rows={familyRows} />,
+    tokenColumns: 6,
+    rows: referenceRows(familyRows),
+  }));
+  const otherGroups: RuleReferenceGroup[] = [
+    {
+      title: tokenReferenceTitles.cssColorKeywords,
+      dataValue: "css-color-keywords",
+      rows: referenceRows(cssKeywordRows),
+    },
+    {
+      title: tokenReferenceTitles.supportedForms,
+      dataValue: "supported-forms",
+      rows: referenceRows(supportedRows),
+    },
+    {
+      title: tokenReferenceTitles.globalKeywords,
+      dataValue: "global-keywords",
+      rows: referenceRows(globalRows),
+    },
+  ].filter((group) => group.rows.length);
+
+  return (
+    <>
+      <TokenReferenceGroups title={tokenReferenceTitles.themeTokens} anchorPrefix={`${anchorPrefix}-theme`} groupDataAttribute={groupDataAttribute} groups={paletteGroups} />
+      <TokenReferenceGroups anchorPrefix={`${anchorPrefix}-other`} groupDataAttribute={groupDataAttribute} groups={otherGroups} />
+    </>
+  );
+}
+
 export function StandardGeneratedTokenReference({ anchorPrefix, cssKeywordTitle = tokenReferenceTitles.cssKeywords, extraRows, groupDataAttribute, groupRowsByCssProperty = false, isSupportedForm = defaultIsSupportedForm, property = "", rows }: StandardGeneratedTokenReferenceProps) {
   const allRows = withAdditionalRows(rows, extraRows);
+  const paletteRows = allRows.filter((row) => paletteReferenceRow(row));
+  if (paletteRows.length >= 10) return <StandardGeneratedColorTokenReference anchorPrefix={anchorPrefix} groupDataAttribute={groupDataAttribute} isSupportedForm={isSupportedForm} rows={allRows} />;
+
   const cssKeywordRows = allRows.filter((row) => !isSupportedForm(row) && !isGlobalKeywordValue(row.value));
   const supportedRows = allRows.filter((row) => isSupportedForm(row));
   const globalRows = allRows.filter((row) => isGlobalKeywordValue(row.value));

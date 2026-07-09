@@ -79,8 +79,9 @@ export function inspectRenderedStory({ property, displayName, html, hasDemo, exh
   return issues;
 }
 
-function isPaletteReference(rows) {
-  return rows.filter((row) => /var\(--color-[a-z0-9-]+-\d+\)/.test(row.css)).length >= 10;
+function isPaletteReference(property, rows) {
+  const isColorProperty = property.includes("color") || property === "scrollbar-thumb" || property === "scrollbar-track";
+  return isColorProperty && rows.filter((row) => /var\(--color-[a-z0-9-]+-\d+\)/.test(row.css)).length >= 10;
 }
 
 function renderStory(story) {
@@ -110,7 +111,7 @@ export async function createStoryLearningAudit({ root = process.cwd(), categorie
         html,
         hasDemo: Boolean(storyExport.demo),
         exhaustiveValues,
-        colorReference: isPaletteReference(rows),
+        colorReference: isPaletteReference(storyExport.property, rows),
       });
 
       pages.push({

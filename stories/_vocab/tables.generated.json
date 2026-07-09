@@ -7666,6 +7666,42 @@
         "css": "rule-color:white;"
       },
       {
+        "class": "rule-color:[#abc]",
+        "css": "rule-color:#abc;"
+      },
+      {
+        "class": "rule-color:$color",
+        "css": "rule-color:var(--color);"
+      },
+      {
+        "class": "rule-color:$color|white",
+        "css": "rule-color:var(--color, white);"
+      },
+      {
+        "class": "rule-color:red-500/50",
+        "css": "rule-color:color-mix(in oklab, var(--color-red-500) 50%, transparent);"
+      },
+      {
+        "class": "rule-color:inherit",
+        "css": "rule-color:inherit;"
+      },
+      {
+        "class": "rule-color:initial",
+        "css": "rule-color:initial;"
+      },
+      {
+        "class": "rule-color:revert",
+        "css": "rule-color:revert;"
+      },
+      {
+        "class": "rule-color:revert-layer",
+        "css": "rule-color:revert-layer;"
+      },
+      {
+        "class": "rule-color:unset",
+        "css": "rule-color:unset;"
+      },
+      {
         "class": "rule-color:[red,_blue]",
         "css": "rule-color:red, blue;"
       },
@@ -9182,6 +9218,42 @@
         "css": "column-rule-color:white;"
       },
       {
+        "class": "rule-column-color:[#abc]",
+        "css": "column-rule-color:#abc;"
+      },
+      {
+        "class": "rule-column-color:$color",
+        "css": "column-rule-color:var(--color);"
+      },
+      {
+        "class": "rule-column-color:$color|white",
+        "css": "column-rule-color:var(--color, white);"
+      },
+      {
+        "class": "rule-column-color:red-500/50",
+        "css": "column-rule-color:color-mix(in oklab, var(--color-red-500) 50%, transparent);"
+      },
+      {
+        "class": "rule-column-color:inherit",
+        "css": "column-rule-color:inherit;"
+      },
+      {
+        "class": "rule-column-color:initial",
+        "css": "column-rule-color:initial;"
+      },
+      {
+        "class": "rule-column-color:revert",
+        "css": "column-rule-color:revert;"
+      },
+      {
+        "class": "rule-column-color:revert-layer",
+        "css": "column-rule-color:revert-layer;"
+      },
+      {
+        "class": "rule-column-color:unset",
+        "css": "column-rule-color:unset;"
+      },
+      {
         "class": "rule-column-color:[red,_blue]",
         "css": "column-rule-color:red, blue;"
       },
@@ -10696,6 +10768,42 @@
       {
         "class": "rule-row-color:white",
         "css": "row-rule-color:white;"
+      },
+      {
+        "class": "rule-row-color:[#abc]",
+        "css": "row-rule-color:#abc;"
+      },
+      {
+        "class": "rule-row-color:$color",
+        "css": "row-rule-color:var(--color);"
+      },
+      {
+        "class": "rule-row-color:$color|white",
+        "css": "row-rule-color:var(--color, white);"
+      },
+      {
+        "class": "rule-row-color:red-500/50",
+        "css": "row-rule-color:color-mix(in oklab, var(--color-red-500) 50%, transparent);"
+      },
+      {
+        "class": "rule-row-color:inherit",
+        "css": "row-rule-color:inherit;"
+      },
+      {
+        "class": "rule-row-color:initial",
+        "css": "row-rule-color:initial;"
+      },
+      {
+        "class": "rule-row-color:revert",
+        "css": "row-rule-color:revert;"
+      },
+      {
+        "class": "rule-row-color:revert-layer",
+        "css": "row-rule-color:revert-layer;"
+      },
+      {
+        "class": "rule-row-color:unset",
+        "css": "row-rule-color:unset;"
       },
       {
         "class": "rule-row-color:[red,_blue]",
@@ -16582,6 +16690,42 @@
       {
         "class": "scrollbar-color:white",
         "css": "--T-scrollbar-thumb:white;scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-color:[#abc]",
+        "css": "scrollbar-color:#abc;"
+      },
+      {
+        "class": "scrollbar-color:$color",
+        "css": "scrollbar-color:var(--color);"
+      },
+      {
+        "class": "scrollbar-color:$color|white",
+        "css": "scrollbar-color:var(--color, white);"
+      },
+      {
+        "class": "scrollbar-color:red-500/50",
+        "css": "--T-scrollbar-thumb:color-mix(in oklab, var(--color-red-500) 50%, transparent);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-color:inherit",
+        "css": "scrollbar-color:inherit;"
+      },
+      {
+        "class": "scrollbar-color:initial",
+        "css": "scrollbar-color:initial;"
+      },
+      {
+        "class": "scrollbar-color:revert",
+        "css": "scrollbar-color:revert;"
+      },
+      {
+        "class": "scrollbar-color:revert-layer",
+        "css": "scrollbar-color:revert-layer;"
+      },
+      {
+        "class": "scrollbar-color:unset",
+        "css": "scrollbar-color:unset;"
       }
     ],
     "scrollbar-thumb": [
@@ -18088,6 +18232,42 @@
       {
         "class": "scrollbar-thumb:white",
         "css": "--T-scrollbar-thumb:white;scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:[#abc]",
+        "css": "--T-scrollbar-thumb:#abc;scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:$color",
+        "css": "--T-scrollbar-thumb:var(--color);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:$color|white",
+        "css": "--T-scrollbar-thumb:var(--color, white);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:red-500/50",
+        "css": "--T-scrollbar-thumb:color-mix(in oklab, var(--color-red-500) 50%, transparent);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:inherit",
+        "css": "--T-scrollbar-thumb:inherit;scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:initial",
+        "css": "--T-scrollbar-thumb:initial;scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:revert",
+        "css": "--T-scrollbar-thumb:revert;scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:revert-layer",
+        "css": "--T-scrollbar-thumb:revert-layer;scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:unset",
+        "css": "--T-scrollbar-thumb:unset;scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
       }
     ],
     "scrollbar-track": [
@@ -19594,6 +19774,42 @@
       {
         "class": "scrollbar-track:white",
         "css": "--T-scrollbar-track:white;scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:[#abc]",
+        "css": "--T-scrollbar-track:#abc;scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:$color",
+        "css": "--T-scrollbar-track:var(--color);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:$color|white",
+        "css": "--T-scrollbar-track:var(--color, white);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:red-500/50",
+        "css": "--T-scrollbar-track:color-mix(in oklab, var(--color-red-500) 50%, transparent);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:inherit",
+        "css": "--T-scrollbar-track:inherit;scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:initial",
+        "css": "--T-scrollbar-track:initial;scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:revert",
+        "css": "--T-scrollbar-track:revert;scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:revert-layer",
+        "css": "--T-scrollbar-track:revert-layer;scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:unset",
+        "css": "--T-scrollbar-track:unset;scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
       }
     ],
     "scrollbar-gutter": [
@@ -22958,6 +23174,42 @@
       {
         "class": "text-color:white",
         "css": "color:white;"
+      },
+      {
+        "class": "text-color:[#abc]",
+        "css": "color:#abc;"
+      },
+      {
+        "class": "text-color:$color",
+        "css": "color:var(--color);"
+      },
+      {
+        "class": "text-color:$color|white",
+        "css": "color:var(--color, white);"
+      },
+      {
+        "class": "text-color:red-500/50",
+        "css": "color:color-mix(in oklab, var(--color-red-500) 50%, transparent);"
+      },
+      {
+        "class": "text-color:inherit",
+        "css": "color:inherit;"
+      },
+      {
+        "class": "text-color:initial",
+        "css": "color:initial;"
+      },
+      {
+        "class": "text-color:revert",
+        "css": "color:revert;"
+      },
+      {
+        "class": "text-color:revert-layer",
+        "css": "color:revert-layer;"
+      },
+      {
+        "class": "text-color:unset",
+        "css": "color:unset;"
       }
     ],
     "text-transform": [
@@ -26016,6 +26268,42 @@
       {
         "class": "decoration-color:white",
         "css": "text-decoration-color:white;"
+      },
+      {
+        "class": "decoration-color:[#abc]",
+        "css": "text-decoration-color:#abc;"
+      },
+      {
+        "class": "decoration-color:$color",
+        "css": "text-decoration-color:var(--color);"
+      },
+      {
+        "class": "decoration-color:$color|white",
+        "css": "text-decoration-color:var(--color, white);"
+      },
+      {
+        "class": "decoration-color:red-500/50",
+        "css": "text-decoration-color:color-mix(in oklab, var(--color-red-500) 50%, transparent);"
+      },
+      {
+        "class": "decoration-color:inherit",
+        "css": "text-decoration-color:inherit;"
+      },
+      {
+        "class": "decoration-color:initial",
+        "css": "text-decoration-color:initial;"
+      },
+      {
+        "class": "decoration-color:revert",
+        "css": "text-decoration-color:revert;"
+      },
+      {
+        "class": "decoration-color:revert-layer",
+        "css": "text-decoration-color:revert-layer;"
+      },
+      {
+        "class": "decoration-color:unset",
+        "css": "text-decoration-color:unset;"
       }
     ],
     "text-decoration-style": [
@@ -27860,6 +28148,42 @@
       {
         "class": "emphasis-color:white",
         "css": "text-emphasis-color:white;"
+      },
+      {
+        "class": "emphasis-color:[#abc]",
+        "css": "text-emphasis-color:#abc;"
+      },
+      {
+        "class": "emphasis-color:$color",
+        "css": "text-emphasis-color:var(--color);"
+      },
+      {
+        "class": "emphasis-color:$color|white",
+        "css": "text-emphasis-color:var(--color, white);"
+      },
+      {
+        "class": "emphasis-color:red-500/50",
+        "css": "text-emphasis-color:color-mix(in oklab, var(--color-red-500) 50%, transparent);"
+      },
+      {
+        "class": "emphasis-color:inherit",
+        "css": "text-emphasis-color:inherit;"
+      },
+      {
+        "class": "emphasis-color:initial",
+        "css": "text-emphasis-color:initial;"
+      },
+      {
+        "class": "emphasis-color:revert",
+        "css": "text-emphasis-color:revert;"
+      },
+      {
+        "class": "emphasis-color:revert-layer",
+        "css": "text-emphasis-color:revert-layer;"
+      },
+      {
+        "class": "emphasis-color:unset",
+        "css": "text-emphasis-color:unset;"
       }
     ],
     "text-emphasis-position": [
@@ -29506,6 +29830,42 @@
       {
         "class": "text-stroke-color:white",
         "css": "-webkit-text-stroke-color:white;"
+      },
+      {
+        "class": "text-stroke-color:[#abc]",
+        "css": "-webkit-text-stroke-color:#abc;"
+      },
+      {
+        "class": "text-stroke-color:$color",
+        "css": "-webkit-text-stroke-color:var(--color);"
+      },
+      {
+        "class": "text-stroke-color:$color|white",
+        "css": "-webkit-text-stroke-color:var(--color, white);"
+      },
+      {
+        "class": "text-stroke-color:red-500/50",
+        "css": "-webkit-text-stroke-color:color-mix(in oklab, var(--color-red-500) 50%, transparent);"
+      },
+      {
+        "class": "text-stroke-color:inherit",
+        "css": "-webkit-text-stroke-color:inherit;"
+      },
+      {
+        "class": "text-stroke-color:initial",
+        "css": "-webkit-text-stroke-color:initial;"
+      },
+      {
+        "class": "text-stroke-color:revert",
+        "css": "-webkit-text-stroke-color:revert;"
+      },
+      {
+        "class": "text-stroke-color:revert-layer",
+        "css": "-webkit-text-stroke-color:revert-layer;"
+      },
+      {
+        "class": "text-stroke-color:unset",
+        "css": "-webkit-text-stroke-color:unset;"
       }
     ]
   },
@@ -35620,6 +35980,42 @@
       {
         "class": "bg-color:white",
         "css": "background-color:white;"
+      },
+      {
+        "class": "bg-color:[#abc]",
+        "css": "background-color:#abc;"
+      },
+      {
+        "class": "bg-color:$color",
+        "css": "background-color:var(--color);"
+      },
+      {
+        "class": "bg-color:$color|white",
+        "css": "background-color:var(--color, white);"
+      },
+      {
+        "class": "bg-color:red-500/50",
+        "css": "background-color:color-mix(in oklab, var(--color-red-500) 50%, transparent);"
+      },
+      {
+        "class": "bg-color:inherit",
+        "css": "background-color:inherit;"
+      },
+      {
+        "class": "bg-color:initial",
+        "css": "background-color:initial;"
+      },
+      {
+        "class": "bg-color:revert",
+        "css": "background-color:revert;"
+      },
+      {
+        "class": "bg-color:revert-layer",
+        "css": "background-color:revert-layer;"
+      },
+      {
+        "class": "bg-color:unset",
+        "css": "background-color:unset;"
       }
     ],
     "background-image": [
@@ -39572,6 +39968,42 @@
         "css": "border-color:white;"
       },
       {
+        "class": "border-color:[#abc]",
+        "css": "border-color:#abc;"
+      },
+      {
+        "class": "border-color:$color",
+        "css": "border-color:var(--color);"
+      },
+      {
+        "class": "border-color:$color|white",
+        "css": "border-color:var(--color, white);"
+      },
+      {
+        "class": "border-color:red-500/50",
+        "css": "border-color:color-mix(in oklab, var(--color-red-500) 50%, transparent);"
+      },
+      {
+        "class": "border-color:inherit",
+        "css": "border-color:inherit;"
+      },
+      {
+        "class": "border-color:initial",
+        "css": "border-color:initial;"
+      },
+      {
+        "class": "border-color:revert",
+        "css": "border-color:revert;"
+      },
+      {
+        "class": "border-color:revert-layer",
+        "css": "border-color:revert-layer;"
+      },
+      {
+        "class": "border-color:unset",
+        "css": "border-color:unset;"
+      },
+      {
         "class": "border-t-color:gray-100",
         "css": "border-top-color:var(--color-gray-100);"
       },
@@ -41074,6 +41506,42 @@
       {
         "class": "border-t-color:white",
         "css": "border-top-color:white;"
+      },
+      {
+        "class": "border-t-color:[#abc]",
+        "css": "border-top-color:#abc;"
+      },
+      {
+        "class": "border-t-color:$color",
+        "css": "border-top-color:var(--color);"
+      },
+      {
+        "class": "border-t-color:$color|white",
+        "css": "border-top-color:var(--color, white);"
+      },
+      {
+        "class": "border-t-color:red-500/50",
+        "css": "border-top-color:color-mix(in oklab, var(--color-red-500) 50%, transparent);"
+      },
+      {
+        "class": "border-t-color:inherit",
+        "css": "border-top-color:inherit;"
+      },
+      {
+        "class": "border-t-color:initial",
+        "css": "border-top-color:initial;"
+      },
+      {
+        "class": "border-t-color:revert",
+        "css": "border-top-color:revert;"
+      },
+      {
+        "class": "border-t-color:revert-layer",
+        "css": "border-top-color:revert-layer;"
+      },
+      {
+        "class": "border-t-color:unset",
+        "css": "border-top-color:unset;"
       },
       {
         "class": "border-r-color:gray-100",
@@ -42580,6 +43048,42 @@
         "css": "border-right-color:white;"
       },
       {
+        "class": "border-r-color:[#abc]",
+        "css": "border-right-color:#abc;"
+      },
+      {
+        "class": "border-r-color:$color",
+        "css": "border-right-color:var(--color);"
+      },
+      {
+        "class": "border-r-color:$color|white",
+        "css": "border-right-color:var(--color, white);"
+      },
+      {
+        "class": "border-r-color:red-500/50",
+        "css": "border-right-color:color-mix(in oklab, var(--color-red-500) 50%, transparent);"
+      },
+      {
+        "class": "border-r-color:inherit",
+        "css": "border-right-color:inherit;"
+      },
+      {
+        "class": "border-r-color:initial",
+        "css": "border-right-color:initial;"
+      },
+      {
+        "class": "border-r-color:revert",
+        "css": "border-right-color:revert;"
+      },
+      {
+        "class": "border-r-color:revert-layer",
+        "css": "border-right-color:revert-layer;"
+      },
+      {
+        "class": "border-r-color:unset",
+        "css": "border-right-color:unset;"
+      },
+      {
         "class": "border-b-color:gray-100",
         "css": "border-bottom-color:var(--color-gray-100);"
       },
@@ -44082,6 +44586,42 @@
       {
         "class": "border-b-color:white",
         "css": "border-bottom-color:white;"
+      },
+      {
+        "class": "border-b-color:[#abc]",
+        "css": "border-bottom-color:#abc;"
+      },
+      {
+        "class": "border-b-color:$color",
+        "css": "border-bottom-color:var(--color);"
+      },
+      {
+        "class": "border-b-color:$color|white",
+        "css": "border-bottom-color:var(--color, white);"
+      },
+      {
+        "class": "border-b-color:red-500/50",
+        "css": "border-bottom-color:color-mix(in oklab, var(--color-red-500) 50%, transparent);"
+      },
+      {
+        "class": "border-b-color:inherit",
+        "css": "border-bottom-color:inherit;"
+      },
+      {
+        "class": "border-b-color:initial",
+        "css": "border-bottom-color:initial;"
+      },
+      {
+        "class": "border-b-color:revert",
+        "css": "border-bottom-color:revert;"
+      },
+      {
+        "class": "border-b-color:revert-layer",
+        "css": "border-bottom-color:revert-layer;"
+      },
+      {
+        "class": "border-b-color:unset",
+        "css": "border-bottom-color:unset;"
       },
       {
         "class": "border-l-color:gray-100",
@@ -45588,6 +46128,42 @@
         "css": "border-left-color:white;"
       },
       {
+        "class": "border-l-color:[#abc]",
+        "css": "border-left-color:#abc;"
+      },
+      {
+        "class": "border-l-color:$color",
+        "css": "border-left-color:var(--color);"
+      },
+      {
+        "class": "border-l-color:$color|white",
+        "css": "border-left-color:var(--color, white);"
+      },
+      {
+        "class": "border-l-color:red-500/50",
+        "css": "border-left-color:color-mix(in oklab, var(--color-red-500) 50%, transparent);"
+      },
+      {
+        "class": "border-l-color:inherit",
+        "css": "border-left-color:inherit;"
+      },
+      {
+        "class": "border-l-color:initial",
+        "css": "border-left-color:initial;"
+      },
+      {
+        "class": "border-l-color:revert",
+        "css": "border-left-color:revert;"
+      },
+      {
+        "class": "border-l-color:revert-layer",
+        "css": "border-left-color:revert-layer;"
+      },
+      {
+        "class": "border-l-color:unset",
+        "css": "border-left-color:unset;"
+      },
+      {
         "class": "border-x-color:gray-100",
         "css": "border-left-color:var(--color-gray-100);border-right-color:var(--color-gray-100);"
       },
@@ -47090,6 +47666,42 @@
       {
         "class": "border-x-color:white",
         "css": "border-left-color:white;border-right-color:white;"
+      },
+      {
+        "class": "border-x-color:[#abc]",
+        "css": "border-left-color:#abc;border-right-color:#abc;"
+      },
+      {
+        "class": "border-x-color:$color",
+        "css": "border-left-color:var(--color);border-right-color:var(--color);"
+      },
+      {
+        "class": "border-x-color:$color|white",
+        "css": "border-left-color:var(--color, white);border-right-color:var(--color, white);"
+      },
+      {
+        "class": "border-x-color:red-500/50",
+        "css": "border-left-color:color-mix(in oklab, var(--color-red-500) 50%, transparent);border-right-color:color-mix(in oklab, var(--color-red-500) 50%, transparent);"
+      },
+      {
+        "class": "border-x-color:inherit",
+        "css": "border-left-color:inherit;border-right-color:inherit;"
+      },
+      {
+        "class": "border-x-color:initial",
+        "css": "border-left-color:initial;border-right-color:initial;"
+      },
+      {
+        "class": "border-x-color:revert",
+        "css": "border-left-color:revert;border-right-color:revert;"
+      },
+      {
+        "class": "border-x-color:revert-layer",
+        "css": "border-left-color:revert-layer;border-right-color:revert-layer;"
+      },
+      {
+        "class": "border-x-color:unset",
+        "css": "border-left-color:unset;border-right-color:unset;"
       },
       {
         "class": "border-y-color:gray-100",
@@ -48596,6 +49208,42 @@
         "css": "border-top-color:white;border-bottom-color:white;"
       },
       {
+        "class": "border-y-color:[#abc]",
+        "css": "border-top-color:#abc;border-bottom-color:#abc;"
+      },
+      {
+        "class": "border-y-color:$color",
+        "css": "border-top-color:var(--color);border-bottom-color:var(--color);"
+      },
+      {
+        "class": "border-y-color:$color|white",
+        "css": "border-top-color:var(--color, white);border-bottom-color:var(--color, white);"
+      },
+      {
+        "class": "border-y-color:red-500/50",
+        "css": "border-top-color:color-mix(in oklab, var(--color-red-500) 50%, transparent);border-bottom-color:color-mix(in oklab, var(--color-red-500) 50%, transparent);"
+      },
+      {
+        "class": "border-y-color:inherit",
+        "css": "border-top-color:inherit;border-bottom-color:inherit;"
+      },
+      {
+        "class": "border-y-color:initial",
+        "css": "border-top-color:initial;border-bottom-color:initial;"
+      },
+      {
+        "class": "border-y-color:revert",
+        "css": "border-top-color:revert;border-bottom-color:revert;"
+      },
+      {
+        "class": "border-y-color:revert-layer",
+        "css": "border-top-color:revert-layer;border-bottom-color:revert-layer;"
+      },
+      {
+        "class": "border-y-color:unset",
+        "css": "border-top-color:unset;border-bottom-color:unset;"
+      },
+      {
         "class": "border-a-color:gray-100",
         "css": "border-inline-color:var(--color-gray-100);"
       },
@@ -50098,6 +50746,42 @@
       {
         "class": "border-a-color:white",
         "css": "border-inline-color:white;"
+      },
+      {
+        "class": "border-a-color:[#abc]",
+        "css": "border-inline-color:#abc;"
+      },
+      {
+        "class": "border-a-color:$color",
+        "css": "border-inline-color:var(--color);"
+      },
+      {
+        "class": "border-a-color:$color|white",
+        "css": "border-inline-color:var(--color, white);"
+      },
+      {
+        "class": "border-a-color:red-500/50",
+        "css": "border-inline-color:color-mix(in oklab, var(--color-red-500) 50%, transparent);"
+      },
+      {
+        "class": "border-a-color:inherit",
+        "css": "border-inline-color:inherit;"
+      },
+      {
+        "class": "border-a-color:initial",
+        "css": "border-inline-color:initial;"
+      },
+      {
+        "class": "border-a-color:revert",
+        "css": "border-inline-color:revert;"
+      },
+      {
+        "class": "border-a-color:revert-layer",
+        "css": "border-inline-color:revert-layer;"
+      },
+      {
+        "class": "border-a-color:unset",
+        "css": "border-inline-color:unset;"
       },
       {
         "class": "border-c-color:gray-100",
@@ -51604,6 +52288,42 @@
         "css": "border-block-color:white;"
       },
       {
+        "class": "border-c-color:[#abc]",
+        "css": "border-block-color:#abc;"
+      },
+      {
+        "class": "border-c-color:$color",
+        "css": "border-block-color:var(--color);"
+      },
+      {
+        "class": "border-c-color:$color|white",
+        "css": "border-block-color:var(--color, white);"
+      },
+      {
+        "class": "border-c-color:red-500/50",
+        "css": "border-block-color:color-mix(in oklab, var(--color-red-500) 50%, transparent);"
+      },
+      {
+        "class": "border-c-color:inherit",
+        "css": "border-block-color:inherit;"
+      },
+      {
+        "class": "border-c-color:initial",
+        "css": "border-block-color:initial;"
+      },
+      {
+        "class": "border-c-color:revert",
+        "css": "border-block-color:revert;"
+      },
+      {
+        "class": "border-c-color:revert-layer",
+        "css": "border-block-color:revert-layer;"
+      },
+      {
+        "class": "border-c-color:unset",
+        "css": "border-block-color:unset;"
+      },
+      {
         "class": "border-s-color:gray-100",
         "css": "border-inline-start-color:var(--color-gray-100);"
       },
@@ -53106,6 +53826,42 @@
       {
         "class": "border-s-color:white",
         "css": "border-inline-start-color:white;"
+      },
+      {
+        "class": "border-s-color:[#abc]",
+        "css": "border-inline-start-color:#abc;"
+      },
+      {
+        "class": "border-s-color:$color",
+        "css": "border-inline-start-color:var(--color);"
+      },
+      {
+        "class": "border-s-color:$color|white",
+        "css": "border-inline-start-color:var(--color, white);"
+      },
+      {
+        "class": "border-s-color:red-500/50",
+        "css": "border-inline-start-color:color-mix(in oklab, var(--color-red-500) 50%, transparent);"
+      },
+      {
+        "class": "border-s-color:inherit",
+        "css": "border-inline-start-color:inherit;"
+      },
+      {
+        "class": "border-s-color:initial",
+        "css": "border-inline-start-color:initial;"
+      },
+      {
+        "class": "border-s-color:revert",
+        "css": "border-inline-start-color:revert;"
+      },
+      {
+        "class": "border-s-color:revert-layer",
+        "css": "border-inline-start-color:revert-layer;"
+      },
+      {
+        "class": "border-s-color:unset",
+        "css": "border-inline-start-color:unset;"
       },
       {
         "class": "border-e-color:gray-100",
@@ -54612,6 +55368,42 @@
         "css": "border-inline-end-color:white;"
       },
       {
+        "class": "border-e-color:[#abc]",
+        "css": "border-inline-end-color:#abc;"
+      },
+      {
+        "class": "border-e-color:$color",
+        "css": "border-inline-end-color:var(--color);"
+      },
+      {
+        "class": "border-e-color:$color|white",
+        "css": "border-inline-end-color:var(--color, white);"
+      },
+      {
+        "class": "border-e-color:red-500/50",
+        "css": "border-inline-end-color:color-mix(in oklab, var(--color-red-500) 50%, transparent);"
+      },
+      {
+        "class": "border-e-color:inherit",
+        "css": "border-inline-end-color:inherit;"
+      },
+      {
+        "class": "border-e-color:initial",
+        "css": "border-inline-end-color:initial;"
+      },
+      {
+        "class": "border-e-color:revert",
+        "css": "border-inline-end-color:revert;"
+      },
+      {
+        "class": "border-e-color:revert-layer",
+        "css": "border-inline-end-color:revert-layer;"
+      },
+      {
+        "class": "border-e-color:unset",
+        "css": "border-inline-end-color:unset;"
+      },
+      {
         "class": "border-u-color:gray-100",
         "css": "border-block-start-color:var(--color-gray-100);"
       },
@@ -56116,6 +56908,42 @@
         "css": "border-block-start-color:white;"
       },
       {
+        "class": "border-u-color:[#abc]",
+        "css": "border-block-start-color:#abc;"
+      },
+      {
+        "class": "border-u-color:$color",
+        "css": "border-block-start-color:var(--color);"
+      },
+      {
+        "class": "border-u-color:$color|white",
+        "css": "border-block-start-color:var(--color, white);"
+      },
+      {
+        "class": "border-u-color:red-500/50",
+        "css": "border-block-start-color:color-mix(in oklab, var(--color-red-500) 50%, transparent);"
+      },
+      {
+        "class": "border-u-color:inherit",
+        "css": "border-block-start-color:inherit;"
+      },
+      {
+        "class": "border-u-color:initial",
+        "css": "border-block-start-color:initial;"
+      },
+      {
+        "class": "border-u-color:revert",
+        "css": "border-block-start-color:revert;"
+      },
+      {
+        "class": "border-u-color:revert-layer",
+        "css": "border-block-start-color:revert-layer;"
+      },
+      {
+        "class": "border-u-color:unset",
+        "css": "border-block-start-color:unset;"
+      },
+      {
         "class": "border-d-color:gray-100",
         "css": "border-block-end-color:var(--color-gray-100);"
       },
@@ -57618,6 +58446,42 @@
       {
         "class": "border-d-color:white",
         "css": "border-block-end-color:white;"
+      },
+      {
+        "class": "border-d-color:[#abc]",
+        "css": "border-block-end-color:#abc;"
+      },
+      {
+        "class": "border-d-color:$color",
+        "css": "border-block-end-color:var(--color);"
+      },
+      {
+        "class": "border-d-color:$color|white",
+        "css": "border-block-end-color:var(--color, white);"
+      },
+      {
+        "class": "border-d-color:red-500/50",
+        "css": "border-block-end-color:color-mix(in oklab, var(--color-red-500) 50%, transparent);"
+      },
+      {
+        "class": "border-d-color:inherit",
+        "css": "border-block-end-color:inherit;"
+      },
+      {
+        "class": "border-d-color:initial",
+        "css": "border-block-end-color:initial;"
+      },
+      {
+        "class": "border-d-color:revert",
+        "css": "border-block-end-color:revert;"
+      },
+      {
+        "class": "border-d-color:revert-layer",
+        "css": "border-block-end-color:revert-layer;"
+      },
+      {
+        "class": "border-d-color:unset",
+        "css": "border-block-end-color:unset;"
       }
     ],
     "border-shape": [
@@ -62764,6 +63628,42 @@
       {
         "class": "outline-color:white",
         "css": "outline-color:white;"
+      },
+      {
+        "class": "outline-color:[#abc]",
+        "css": "outline-color:#abc;"
+      },
+      {
+        "class": "outline-color:$color",
+        "css": "outline-color:var(--color);"
+      },
+      {
+        "class": "outline-color:$color|white",
+        "css": "outline-color:var(--color, white);"
+      },
+      {
+        "class": "outline-color:red-500/50",
+        "css": "outline-color:color-mix(in oklab, var(--color-red-500) 50%, transparent);"
+      },
+      {
+        "class": "outline-color:inherit",
+        "css": "outline-color:inherit;"
+      },
+      {
+        "class": "outline-color:initial",
+        "css": "outline-color:initial;"
+      },
+      {
+        "class": "outline-color:revert",
+        "css": "outline-color:revert;"
+      },
+      {
+        "class": "outline-color:revert-layer",
+        "css": "outline-color:revert-layer;"
+      },
+      {
+        "class": "outline-color:unset",
+        "css": "outline-color:unset;"
       }
     ],
     "outline-offset": [
@@ -64470,6 +65370,42 @@
       {
         "class": "divide-color:white",
         "css": "border-color:white;"
+      },
+      {
+        "class": "divide-color:[#abc]",
+        "css": "border-color:#abc;"
+      },
+      {
+        "class": "divide-color:$color",
+        "css": "border-color:var(--color);"
+      },
+      {
+        "class": "divide-color:$color|white",
+        "css": "border-color:var(--color, white);"
+      },
+      {
+        "class": "divide-color:red-500/50",
+        "css": "border-color:color-mix(in oklab, var(--color-red-500) 50%, transparent);"
+      },
+      {
+        "class": "divide-color:inherit",
+        "css": "border-color:inherit;"
+      },
+      {
+        "class": "divide-color:initial",
+        "css": "border-color:initial;"
+      },
+      {
+        "class": "divide-color:revert",
+        "css": "border-color:revert;"
+      },
+      {
+        "class": "divide-color:revert-layer",
+        "css": "border-color:revert-layer;"
+      },
+      {
+        "class": "divide-color:unset",
+        "css": "border-color:unset;"
       }
     ]
   },
@@ -65978,6 +66914,42 @@
       {
         "class": "shadow-color:white",
         "css": "--T-shadow-color:white;"
+      },
+      {
+        "class": "shadow-color:[#abc]",
+        "css": "--T-shadow-color:#abc;"
+      },
+      {
+        "class": "shadow-color:$color",
+        "css": "--T-shadow-color:var(--color);"
+      },
+      {
+        "class": "shadow-color:$color|white",
+        "css": "--T-shadow-color:var(--color, white);"
+      },
+      {
+        "class": "shadow-color:red-500/50",
+        "css": "--T-shadow-color:color-mix(in oklab, var(--color-red-500) 50%, transparent);"
+      },
+      {
+        "class": "shadow-color:inherit",
+        "css": "--T-shadow-color:inherit;"
+      },
+      {
+        "class": "shadow-color:initial",
+        "css": "--T-shadow-color:initial;"
+      },
+      {
+        "class": "shadow-color:revert",
+        "css": "--T-shadow-color:revert;"
+      },
+      {
+        "class": "shadow-color:revert-layer",
+        "css": "--T-shadow-color:revert-layer;"
+      },
+      {
+        "class": "shadow-color:unset",
+        "css": "--T-shadow-color:unset;"
       }
     ],
     "box-shadow": [
@@ -67514,6 +68486,42 @@
       {
         "class": "box-shadow-color:white",
         "css": "box-shadow-color:white;"
+      },
+      {
+        "class": "box-shadow-color:[#abc]",
+        "css": "box-shadow-color:#abc;"
+      },
+      {
+        "class": "box-shadow-color:$color",
+        "css": "box-shadow-color:var(--color);"
+      },
+      {
+        "class": "box-shadow-color:$color|white",
+        "css": "box-shadow-color:var(--color, white);"
+      },
+      {
+        "class": "box-shadow-color:red-500/50",
+        "css": "box-shadow-color:color-mix(in oklab, var(--color-red-500) 50%, transparent);"
+      },
+      {
+        "class": "box-shadow-color:inherit",
+        "css": "box-shadow-color:inherit;"
+      },
+      {
+        "class": "box-shadow-color:initial",
+        "css": "box-shadow-color:initial;"
+      },
+      {
+        "class": "box-shadow-color:revert",
+        "css": "box-shadow-color:revert;"
+      },
+      {
+        "class": "box-shadow-color:revert-layer",
+        "css": "box-shadow-color:revert-layer;"
+      },
+      {
+        "class": "box-shadow-color:unset",
+        "css": "box-shadow-color:unset;"
       },
       {
         "class": "box-shadow-color:[red,_blue]",
@@ -69230,6 +70238,42 @@
       {
         "class": "inset-shadow-color:white",
         "css": "--T-inset-shadow-color:white;"
+      },
+      {
+        "class": "inset-shadow-color:[#abc]",
+        "css": "--T-inset-shadow-color:#abc;"
+      },
+      {
+        "class": "inset-shadow-color:$color",
+        "css": "--T-inset-shadow-color:var(--color);"
+      },
+      {
+        "class": "inset-shadow-color:$color|white",
+        "css": "--T-inset-shadow-color:var(--color, white);"
+      },
+      {
+        "class": "inset-shadow-color:red-500/50",
+        "css": "--T-inset-shadow-color:color-mix(in oklab, var(--color-red-500) 50%, transparent);"
+      },
+      {
+        "class": "inset-shadow-color:inherit",
+        "css": "--T-inset-shadow-color:inherit;"
+      },
+      {
+        "class": "inset-shadow-color:initial",
+        "css": "--T-inset-shadow-color:initial;"
+      },
+      {
+        "class": "inset-shadow-color:revert",
+        "css": "--T-inset-shadow-color:revert;"
+      },
+      {
+        "class": "inset-shadow-color:revert-layer",
+        "css": "--T-inset-shadow-color:revert-layer;"
+      },
+      {
+        "class": "inset-shadow-color:unset",
+        "css": "--T-inset-shadow-color:unset;"
       }
     ],
     "ring": [
@@ -70788,6 +71832,42 @@
       {
         "class": "ring-color:white",
         "css": "--T-ring-color:white;"
+      },
+      {
+        "class": "ring-color:[#abc]",
+        "css": "--T-ring-color:#abc;"
+      },
+      {
+        "class": "ring-color:$color",
+        "css": "--T-ring-color:var(--color);"
+      },
+      {
+        "class": "ring-color:$color|white",
+        "css": "--T-ring-color:var(--color, white);"
+      },
+      {
+        "class": "ring-color:red-500/50",
+        "css": "--T-ring-color:color-mix(in oklab, var(--color-red-500) 50%, transparent);"
+      },
+      {
+        "class": "ring-color:inherit",
+        "css": "--T-ring-color:inherit;"
+      },
+      {
+        "class": "ring-color:initial",
+        "css": "--T-ring-color:initial;"
+      },
+      {
+        "class": "ring-color:revert",
+        "css": "--T-ring-color:revert;"
+      },
+      {
+        "class": "ring-color:revert-layer",
+        "css": "--T-ring-color:revert-layer;"
+      },
+      {
+        "class": "ring-color:unset",
+        "css": "--T-ring-color:unset;"
       }
     ],
     "ring-offset": [
@@ -72340,6 +73420,42 @@
       {
         "class": "ring-offset-color:white",
         "css": "--T-ring-offset-color:white;"
+      },
+      {
+        "class": "ring-offset-color:[#abc]",
+        "css": "--T-ring-offset-color:#abc;"
+      },
+      {
+        "class": "ring-offset-color:$color",
+        "css": "--T-ring-offset-color:var(--color);"
+      },
+      {
+        "class": "ring-offset-color:$color|white",
+        "css": "--T-ring-offset-color:var(--color, white);"
+      },
+      {
+        "class": "ring-offset-color:red-500/50",
+        "css": "--T-ring-offset-color:color-mix(in oklab, var(--color-red-500) 50%, transparent);"
+      },
+      {
+        "class": "ring-offset-color:inherit",
+        "css": "--T-ring-offset-color:inherit;"
+      },
+      {
+        "class": "ring-offset-color:initial",
+        "css": "--T-ring-offset-color:initial;"
+      },
+      {
+        "class": "ring-offset-color:revert",
+        "css": "--T-ring-offset-color:revert;"
+      },
+      {
+        "class": "ring-offset-color:revert-layer",
+        "css": "--T-ring-offset-color:revert-layer;"
+      },
+      {
+        "class": "ring-offset-color:unset",
+        "css": "--T-ring-offset-color:unset;"
       }
     ],
     "inset-ring": [
@@ -73898,6 +75014,42 @@
       {
         "class": "inset-ring-color:white",
         "css": "--T-inset-ring-color:white;"
+      },
+      {
+        "class": "inset-ring-color:[#abc]",
+        "css": "--T-inset-ring-color:#abc;"
+      },
+      {
+        "class": "inset-ring-color:$color",
+        "css": "--T-inset-ring-color:var(--color);"
+      },
+      {
+        "class": "inset-ring-color:$color|white",
+        "css": "--T-inset-ring-color:var(--color, white);"
+      },
+      {
+        "class": "inset-ring-color:red-500/50",
+        "css": "--T-inset-ring-color:color-mix(in oklab, var(--color-red-500) 50%, transparent);"
+      },
+      {
+        "class": "inset-ring-color:inherit",
+        "css": "--T-inset-ring-color:inherit;"
+      },
+      {
+        "class": "inset-ring-color:initial",
+        "css": "--T-inset-ring-color:initial;"
+      },
+      {
+        "class": "inset-ring-color:revert",
+        "css": "--T-inset-ring-color:revert;"
+      },
+      {
+        "class": "inset-ring-color:revert-layer",
+        "css": "--T-inset-ring-color:revert-layer;"
+      },
+      {
+        "class": "inset-ring-color:unset",
+        "css": "--T-inset-ring-color:unset;"
       }
     ],
     "text-shadow": [
@@ -75430,6 +76582,42 @@
       {
         "class": "text-shadow-color:white",
         "css": "--T-text-shadow-color:white;"
+      },
+      {
+        "class": "text-shadow-color:[#abc]",
+        "css": "--T-text-shadow-color:#abc;"
+      },
+      {
+        "class": "text-shadow-color:$color",
+        "css": "--T-text-shadow-color:var(--color);"
+      },
+      {
+        "class": "text-shadow-color:$color|white",
+        "css": "--T-text-shadow-color:var(--color, white);"
+      },
+      {
+        "class": "text-shadow-color:red-500/50",
+        "css": "--T-text-shadow-color:color-mix(in oklab, var(--color-red-500) 50%, transparent);"
+      },
+      {
+        "class": "text-shadow-color:inherit",
+        "css": "--T-text-shadow-color:inherit;"
+      },
+      {
+        "class": "text-shadow-color:initial",
+        "css": "--T-text-shadow-color:initial;"
+      },
+      {
+        "class": "text-shadow-color:revert",
+        "css": "--T-text-shadow-color:revert;"
+      },
+      {
+        "class": "text-shadow-color:revert-layer",
+        "css": "--T-text-shadow-color:revert-layer;"
+      },
+      {
+        "class": "text-shadow-color:unset",
+        "css": "--T-text-shadow-color:unset;"
       }
     ]
   },
@@ -77258,6 +78446,42 @@
       {
         "class": "fill-color:white",
         "css": "fill:white;"
+      },
+      {
+        "class": "fill-color:[#abc]",
+        "css": "fill:#abc;"
+      },
+      {
+        "class": "fill-color:$color",
+        "css": "fill:var(--color);"
+      },
+      {
+        "class": "fill-color:$color|white",
+        "css": "fill:var(--color, white);"
+      },
+      {
+        "class": "fill-color:red-500/50",
+        "css": "fill:color-mix(in oklab, var(--color-red-500) 50%, transparent);"
+      },
+      {
+        "class": "fill-color:inherit",
+        "css": "fill:inherit;"
+      },
+      {
+        "class": "fill-color:initial",
+        "css": "fill:initial;"
+      },
+      {
+        "class": "fill-color:revert",
+        "css": "fill:revert;"
+      },
+      {
+        "class": "fill-color:revert-layer",
+        "css": "fill:revert-layer;"
+      },
+      {
+        "class": "fill-color:unset",
+        "css": "fill:unset;"
       }
     ],
     "fill-opacity": [
@@ -78856,6 +80080,42 @@
       {
         "class": "stroke-color:white",
         "css": "stroke:white;"
+      },
+      {
+        "class": "stroke-color:[#abc]",
+        "css": "stroke:#abc;"
+      },
+      {
+        "class": "stroke-color:$color",
+        "css": "stroke:var(--color);"
+      },
+      {
+        "class": "stroke-color:$color|white",
+        "css": "stroke:var(--color, white);"
+      },
+      {
+        "class": "stroke-color:red-500/50",
+        "css": "stroke:color-mix(in oklab, var(--color-red-500) 50%, transparent);"
+      },
+      {
+        "class": "stroke-color:inherit",
+        "css": "stroke:inherit;"
+      },
+      {
+        "class": "stroke-color:initial",
+        "css": "stroke:initial;"
+      },
+      {
+        "class": "stroke-color:revert",
+        "css": "stroke:revert;"
+      },
+      {
+        "class": "stroke-color:revert-layer",
+        "css": "stroke:revert-layer;"
+      },
+      {
+        "class": "stroke-color:unset",
+        "css": "stroke:unset;"
       }
     ],
     "stroke-width": [
@@ -82068,6 +83328,42 @@
       {
         "class": "flood-color:white",
         "css": "flood-color:white;"
+      },
+      {
+        "class": "flood-color:[#abc]",
+        "css": "flood-color:#abc;"
+      },
+      {
+        "class": "flood-color:$color",
+        "css": "flood-color:var(--color);"
+      },
+      {
+        "class": "flood-color:$color|white",
+        "css": "flood-color:var(--color, white);"
+      },
+      {
+        "class": "flood-color:red-500/50",
+        "css": "flood-color:color-mix(in oklab, var(--color-red-500) 50%, transparent);"
+      },
+      {
+        "class": "flood-color:inherit",
+        "css": "flood-color:inherit;"
+      },
+      {
+        "class": "flood-color:initial",
+        "css": "flood-color:initial;"
+      },
+      {
+        "class": "flood-color:revert",
+        "css": "flood-color:revert;"
+      },
+      {
+        "class": "flood-color:revert-layer",
+        "css": "flood-color:revert-layer;"
+      },
+      {
+        "class": "flood-color:unset",
+        "css": "flood-color:unset;"
       }
     ],
     "flood-opacity": [
@@ -83636,6 +84932,42 @@
       {
         "class": "lighting-color:white",
         "css": "lighting-color:white;"
+      },
+      {
+        "class": "lighting-color:[#abc]",
+        "css": "lighting-color:#abc;"
+      },
+      {
+        "class": "lighting-color:$color",
+        "css": "lighting-color:var(--color);"
+      },
+      {
+        "class": "lighting-color:$color|white",
+        "css": "lighting-color:var(--color, white);"
+      },
+      {
+        "class": "lighting-color:red-500/50",
+        "css": "lighting-color:color-mix(in oklab, var(--color-red-500) 50%, transparent);"
+      },
+      {
+        "class": "lighting-color:inherit",
+        "css": "lighting-color:inherit;"
+      },
+      {
+        "class": "lighting-color:initial",
+        "css": "lighting-color:initial;"
+      },
+      {
+        "class": "lighting-color:revert",
+        "css": "lighting-color:revert;"
+      },
+      {
+        "class": "lighting-color:revert-layer",
+        "css": "lighting-color:revert-layer;"
+      },
+      {
+        "class": "lighting-color:unset",
+        "css": "lighting-color:unset;"
       }
     ]
   },
@@ -87780,6 +89112,42 @@
       {
         "class": "accent-color:white",
         "css": "accent-color:white;"
+      },
+      {
+        "class": "accent-color:[#abc]",
+        "css": "accent-color:#abc;"
+      },
+      {
+        "class": "accent-color:$color",
+        "css": "accent-color:var(--color);"
+      },
+      {
+        "class": "accent-color:$color|white",
+        "css": "accent-color:var(--color, white);"
+      },
+      {
+        "class": "accent-color:red-500/50",
+        "css": "accent-color:color-mix(in oklab, var(--color-red-500) 50%, transparent);"
+      },
+      {
+        "class": "accent-color:inherit",
+        "css": "accent-color:inherit;"
+      },
+      {
+        "class": "accent-color:initial",
+        "css": "accent-color:initial;"
+      },
+      {
+        "class": "accent-color:revert",
+        "css": "accent-color:revert;"
+      },
+      {
+        "class": "accent-color:revert-layer",
+        "css": "accent-color:revert-layer;"
+      },
+      {
+        "class": "accent-color:unset",
+        "css": "accent-color:unset;"
       }
     ],
     "caret-color": [
@@ -89286,6 +90654,42 @@
       {
         "class": "caret-color:white",
         "css": "caret-color:white;"
+      },
+      {
+        "class": "caret-color:[#abc]",
+        "css": "caret-color:#abc;"
+      },
+      {
+        "class": "caret-color:$color",
+        "css": "caret-color:var(--color);"
+      },
+      {
+        "class": "caret-color:$color|white",
+        "css": "caret-color:var(--color, white);"
+      },
+      {
+        "class": "caret-color:red-500/50",
+        "css": "caret-color:color-mix(in oklab, var(--color-red-500) 50%, transparent);"
+      },
+      {
+        "class": "caret-color:inherit",
+        "css": "caret-color:inherit;"
+      },
+      {
+        "class": "caret-color:initial",
+        "css": "caret-color:initial;"
+      },
+      {
+        "class": "caret-color:revert",
+        "css": "caret-color:revert;"
+      },
+      {
+        "class": "caret-color:revert-layer",
+        "css": "caret-color:revert-layer;"
+      },
+      {
+        "class": "caret-color:unset",
+        "css": "caret-color:unset;"
       }
     ],
     "caret-shape": [

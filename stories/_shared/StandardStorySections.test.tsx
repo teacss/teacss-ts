@@ -16,6 +16,28 @@ describe("coreExampleGroupsCss", () => {
 });
 
 describe("StandardGeneratedTokenReference", () => {
+  it("groups color references like background-color", () => {
+    const paletteRows = ["50", "100", "200", "300", "400"].flatMap((step) => [standardGeneratedReferenceRow(`text-color:red-${step}`, `color:var(--color-red-${step});`, `Uses red ${step}.`), standardGeneratedReferenceRow(`text-color:blue-${step}`, `color:var(--color-blue-${step});`, `Uses blue ${step}.`)]);
+    const rows = [
+      ...paletteRows,
+      standardGeneratedReferenceRow("text-color:transparent", "color:transparent;", "Uses transparency."),
+      standardGeneratedReferenceRow("text-color:black", "color:black;", "Uses black."),
+      standardGeneratedReferenceRow("text-color:$color", "color:var(--color);", "Uses a variable."),
+      standardGeneratedReferenceRow("text-color:inherit", "color:inherit;", "Inherits color."),
+    ];
+
+    const html = renderToStaticMarkup(<StandardGeneratedTokenReference anchorPrefix="text-color-test" property="text-color" rows={rows} />);
+
+    expect(html.includes(">Theme tokens</h3>")).toEqual(true);
+    expect(html.includes('data-reference-group="red"')).toEqual(true);
+    expect(html.includes('data-reference-group="blue"')).toEqual(true);
+    expect(html.includes('data-token-columns="6"')).toEqual(true);
+    expect(html.includes(">CSS color keywords</p>")).toEqual(true);
+    expect(html.includes("text-color:aliceblue")).toEqual(true);
+    expect(html.includes(">Supported forms</p>")).toEqual(true);
+    expect(html.includes(">Global keywords</p>")).toEqual(true);
+  });
+
   it("splits box-sizing keywords into prefixed and bare alias groups", () => {
     const rows = [
       standardGeneratedReferenceRow("box-sizing:border", "box-sizing:border-box;", "Uses border-box sizing."),

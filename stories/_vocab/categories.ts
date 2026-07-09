@@ -24,7 +24,7 @@ export type VocabGroup = {
 
 // Full palette: every family × every step (`red-500`, `blue-800`, …).
 const palette = Object.entries(colors).flatMap(([family, steps]) => Object.keys(steps).map((step) => `${family}-${step}`));
-const colorValues = [...palette, "transparent", "current", "black", "white"];
+const colorValues = [...palette, "transparent", "current", "black", "white", "[#abc]", "$color", "$color|white", "red-500/50", ...c.globalKeywords];
 
 // 1x…9x. DEFAULT is a theme-internal passthrough key, not a user-facing value.
 const spacingValues = Object.keys(spacing).filter((k) => k !== "DEFAULT");
