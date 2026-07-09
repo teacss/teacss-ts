@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { standardStory } from "../_vocab/standardStory";
-import { BackgroundGradientDemo, BorderGradientDemo, MaskBorderGradientDemo } from "./GradientAssemblyDemo";
+import { BackgroundGradientDemo, BorderGradientDemo } from "./GradientAssemblyDemo";
 
 const meta = {
   title: "standard/gradients",
@@ -11,4 +11,3 @@ type Story = StoryObj<typeof meta>;
 
 export const BackgroundGradient: Story = standardStory("gradients", "background-gradient", BackgroundGradientDemo);
 export const BorderGradient: Story = standardStory("gradients", "border-gradient", BorderGradientDemo);
-export const MaskBorderGradient: Story = standardStory("gradients", "mask-border-gradient", MaskBorderGradientDemo);

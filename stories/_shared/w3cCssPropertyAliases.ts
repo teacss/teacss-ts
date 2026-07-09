@@ -34,7 +34,6 @@ export const w3cCssPropertyAliases: Record<string, string | null> = {
   invert: "filter",
   "mask-conic": "mask-image",
   "mask-edges": "mask-image",
-  "mask-border-gradient": "mask-border-source",
   "mask-linear": "mask-image",
   "mask-radial": "mask-image",
   keyframes: "@keyframes",

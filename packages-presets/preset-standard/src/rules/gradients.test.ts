@@ -9,20 +9,12 @@ const borderLinearHead = "var(--T-g-border-linear,var(--T-g-linear,)) var(--T-g-
 const borderRadialHead = "var(--T-g-border-shape,var(--T-g-shape,)) var(--T-g-border-at,var(--T-g-at,)) var(--T-g-border-space,var(--T-g-space,in oklab))";
 const borderConicHead = "var(--T-g-border-conic,var(--T-g-conic,)) var(--T-g-border-at,var(--T-g-at,)) var(--T-g-border-space,var(--T-g-space,in oklab))";
 
-const maskBorderLinearHead = "var(--T-g-mask-border-linear,var(--T-g-linear,)) var(--T-g-mask-border-space,var(--T-g-space,in oklab))";
-const maskBorderRadialHead = "var(--T-g-mask-border-shape,var(--T-g-shape,)) var(--T-g-mask-border-at,var(--T-g-at,)) var(--T-g-mask-border-space,var(--T-g-space,in oklab))";
-const maskBorderConicHead = "var(--T-g-mask-border-conic,var(--T-g-conic,)) var(--T-g-mask-border-at,var(--T-g-at,)) var(--T-g-mask-border-space,var(--T-g-space,in oklab))";
-
 const bgMiddleLp = "var(--T-g-bg-1-lp,var(--T-g-1-lp,))var(--T-g-bg-2-lp,var(--T-g-2-lp,))var(--T-g-bg-3-lp,var(--T-g-3-lp,))var(--T-g-bg-4-lp,var(--T-g-4-lp,))var(--T-g-bg-5-lp,var(--T-g-5-lp,))var(--T-g-bg-6-lp,var(--T-g-6-lp,))var(--T-g-bg-7-lp,var(--T-g-7-lp,))var(--T-g-bg-8-lp,var(--T-g-8-lp,))";
 const bgMiddleAp = "var(--T-g-bg-1-ap,var(--T-g-1-ap,))var(--T-g-bg-2-ap,var(--T-g-2-ap,))var(--T-g-bg-3-ap,var(--T-g-3-ap,))var(--T-g-bg-4-ap,var(--T-g-4-ap,))var(--T-g-bg-5-ap,var(--T-g-5-ap,))var(--T-g-bg-6-ap,var(--T-g-6-ap,))var(--T-g-bg-7-ap,var(--T-g-7-ap,))var(--T-g-bg-8-ap,var(--T-g-8-ap,))";
 const borderMiddleLp =
   "var(--T-g-border-1-lp,var(--T-g-1-lp,))var(--T-g-border-2-lp,var(--T-g-2-lp,))var(--T-g-border-3-lp,var(--T-g-3-lp,))var(--T-g-border-4-lp,var(--T-g-4-lp,))var(--T-g-border-5-lp,var(--T-g-5-lp,))var(--T-g-border-6-lp,var(--T-g-6-lp,))var(--T-g-border-7-lp,var(--T-g-7-lp,))var(--T-g-border-8-lp,var(--T-g-8-lp,))";
 const borderMiddleAp =
   "var(--T-g-border-1-ap,var(--T-g-1-ap,))var(--T-g-border-2-ap,var(--T-g-2-ap,))var(--T-g-border-3-ap,var(--T-g-3-ap,))var(--T-g-border-4-ap,var(--T-g-4-ap,))var(--T-g-border-5-ap,var(--T-g-5-ap,))var(--T-g-border-6-ap,var(--T-g-6-ap,))var(--T-g-border-7-ap,var(--T-g-7-ap,))var(--T-g-border-8-ap,var(--T-g-8-ap,))";
-const maskBorderMiddleLp =
-  "var(--T-g-mask-border-1-lp,var(--T-g-1-lp,))var(--T-g-mask-border-2-lp,var(--T-g-2-lp,))var(--T-g-mask-border-3-lp,var(--T-g-3-lp,))var(--T-g-mask-border-4-lp,var(--T-g-4-lp,))var(--T-g-mask-border-5-lp,var(--T-g-5-lp,))var(--T-g-mask-border-6-lp,var(--T-g-6-lp,))var(--T-g-mask-border-7-lp,var(--T-g-7-lp,))var(--T-g-mask-border-8-lp,var(--T-g-8-lp,))";
-const maskBorderMiddleAp =
-  "var(--T-g-mask-border-1-ap,var(--T-g-1-ap,))var(--T-g-mask-border-2-ap,var(--T-g-2-ap,))var(--T-g-mask-border-3-ap,var(--T-g-3-ap,))var(--T-g-mask-border-4-ap,var(--T-g-4-ap,))var(--T-g-mask-border-5-ap,var(--T-g-5-ap,))var(--T-g-mask-border-6-ap,var(--T-g-6-ap,))var(--T-g-mask-border-7-ap,var(--T-g-7-ap,))var(--T-g-mask-border-8-ap,var(--T-g-8-ap,))";
 
 const bgStop0 = "var(--T-g-bg-0-color,var(--T-g-0-color,transparent)) var(--T-g-bg-0-at-lp,var(--T-g-0-at-lp,0%))";
 const bgStop9 = "var(--T-g-bg-9-color,var(--T-g-9-color,transparent)) var(--T-g-bg-9-at-lp,var(--T-g-9-at-lp,100%))";
@@ -34,11 +26,6 @@ const borderStop9 = "var(--T-g-border-9-color,var(--T-g-9-color,transparent)) va
 const borderConicStop0 = "var(--T-g-border-0-color,var(--T-g-0-color,transparent)) var(--T-g-border-0-at-ap,var(--T-g-0-at-ap,0%))";
 const borderConicStop9 = "var(--T-g-border-9-color,var(--T-g-9-color,transparent)) var(--T-g-border-9-at-ap,var(--T-g-9-at-ap,100%))";
 
-const maskBorderStop0 = "var(--T-g-mask-border-0-color,var(--T-g-0-color,var(--color-border, #D9D9D9))) var(--T-g-mask-border-0-at-lp,var(--T-g-0-at-lp,0%))";
-const maskBorderStop9 = "var(--T-g-mask-border-9-color,var(--T-g-9-color,var(--color-border, #D9D9D9))) var(--T-g-mask-border-9-at-lp,var(--T-g-9-at-lp,100%))";
-const maskBorderConicStop0 = "var(--T-g-mask-border-0-color,var(--T-g-0-color,var(--color-border, #D9D9D9))) var(--T-g-mask-border-0-at-ap,var(--T-g-0-at-ap,0%))";
-const maskBorderConicStop9 = "var(--T-g-mask-border-9-color,var(--T-g-9-color,var(--color-border, #D9D9D9))) var(--T-g-mask-border-9-at-ap,var(--T-g-9-at-ap,100%))";
-
 function bgImage(type: string, head: string, stop0 = bgStop0, stop9 = bgStop9) {
   const middle = type.endsWith("conic") ? bgMiddleAp : bgMiddleLp;
   return `background-image:${type}-gradient(${head}, ${stop0}${middle}, ${stop9});`;
@@ -47,11 +34,6 @@ function bgImage(type: string, head: string, stop0 = bgStop0, stop9 = bgStop9) {
 function borderImage(type: string, head: string, stop0 = borderStop0, stop9 = borderStop9) {
   const middle = type.endsWith("conic") ? borderMiddleAp : borderMiddleLp;
   return `border-image-source:${type}-gradient(${head}, ${stop0}${middle}, ${stop9});`;
-}
-
-function maskBorderImage(type: string, head: string, stop0 = maskBorderStop0, stop9 = maskBorderStop9) {
-  const middle = type.endsWith("conic") ? maskBorderMiddleAp : maskBorderMiddleLp;
-  return `mask-border-source:${type}-gradient(${head}, ${stop0}${middle}, ${stop9});`;
 }
 
 describe("generated gradient surface tokens", () => {
@@ -69,15 +51,7 @@ describe("generated gradient surface tokens", () => {
   assertUtilities("border-gradient:repeating-radial", `.border-gradient\\:repeating-radial{${borderImage("repeating-radial", borderRadialHead)}}`);
   assertUtilities("border-gradient:repeating-conic", `.border-gradient\\:repeating-conic{${borderImage("repeating-conic", borderConicHead, borderConicStop0, borderConicStop9)}}`);
 
-  assertUtilities("mask-border-gradient:linear", `.mask-border-gradient\\:linear{${maskBorderImage("linear", maskBorderLinearHead)}}`);
-  assertUtilities("mask-border-gradient:radial", `.mask-border-gradient\\:radial{${maskBorderImage("radial", maskBorderRadialHead)}}`);
-  assertUtilities("mask-border-gradient:conic", `.mask-border-gradient\\:conic{${maskBorderImage("conic", maskBorderConicHead, maskBorderConicStop0, maskBorderConicStop9)}}`);
-  assertUtilities("mask-border-gradient:repeating-linear", `.mask-border-gradient\\:repeating-linear{${maskBorderImage("repeating-linear", maskBorderLinearHead)}}`);
-  assertUtilities("mask-border-gradient:repeating-radial", `.mask-border-gradient\\:repeating-radial{${maskBorderImage("repeating-radial", maskBorderRadialHead)}}`);
-  assertUtilities("mask-border-gradient:repeating-conic", `.mask-border-gradient\\:repeating-conic{${maskBorderImage("repeating-conic", maskBorderConicHead, maskBorderConicStop0, maskBorderConicStop9)}}`);
-
   assertPrimitives("border-gradient:linear", ".border-gradient\\:linear{border-image-slice:1;}");
-  assertPrimitives("mask-border-gradient:linear", ".mask-border-gradient\\:linear{mask-border-slice:1;}");
 });
 
 describe("generated gradient shared components", () => {
@@ -94,7 +68,6 @@ describe("generated gradient shared components", () => {
   assertUtilities("g-space:display-p3-linear", ".g-space\\:display-p3-linear{--T-g-space:in display-p3-linear;}");
   assertUtilities("g-space:oklch-longer", ".g-space\\:oklch-longer{--T-g-space:in oklch longer hue;}");
   assertUtilities("g-to/border:left", ".g-to\\/border\\:left{--T-g-border-linear:to left;}");
-  assertUtilities("g-space/mask-border:hsl-shorter", ".g-space\\/mask-border\\:hsl-shorter{--T-g-mask-border-space:in hsl shorter hue;}");
 
   assertMatched("g-angle:45", []);
   assertMatched("g-from:90", []);
@@ -113,7 +86,6 @@ describe("generated gradient indexed stops", () => {
   assertUtilities("g-3-at:30%", ".g-3-at\\:30\\%{--T-g-3-at-lp:30%;--T-g-3-at-ap:30%;--T-g-3-lp:, var(--T-g-3-color,transparent) var(--T-g-3-at-lp,30%);--T-g-3-ap:, var(--T-g-3-color,transparent) var(--T-g-3-at-ap,30%);}");
   assertUtilities("g-4-at:180deg", ".g-4-at\\:180deg{--T-g-4-at-ap:180deg;--T-g-4-ap:, var(--T-g-4-color,transparent) var(--T-g-4-at-ap,40%);}");
   assertUtilities("g-0/border:red-500_0deg", ".g-0\\/border\\:red-500_0deg{--T-g-border-0-color:var(--color-red-500);--T-g-border-0-at-ap:0deg;}");
-  assertUtilities("g-5/mask-border:none", ".g-5\\/mask-border\\:none{--T-g-mask-border-5-lp: ;--T-g-mask-border-5-ap: ;}");
 
   assertMatched("g-0:red-500_0", []);
   assertMatched("g-0:none", []);
@@ -134,11 +106,6 @@ describe("generated gradient merge behavior", () => {
   assertMerge(["border-image:[linear-gradient(red,blue)_1]", "border-gradient:linear"], "border-gradient:linear");
   assertMerge(["border-gradient:linear", "border-image-slice:30"], "border-gradient:linear border-image-slice:30");
   assertMerge(["border-image-slice:30", "border-gradient:linear"], "border-image-slice:30 border-gradient:linear");
-  assertMerge(["mask-border-gradient:linear", "mask-border-source:none"], "mask-border-source:none");
-  assertMerge(["mask-border-source:none", "mask-border-gradient:linear"], "mask-border-gradient:linear");
-  assertMerge(["mask-border-gradient:linear", "mask-border-slice:30"], "mask-border-gradient:linear mask-border-slice:30");
-  assertMerge(["mask-border-slice:30", "mask-border-gradient:linear"], "mask-border-slice:30 mask-border-gradient:linear");
-
   assertMerge(["g-to:right", "g-angle:45deg"], "g-angle:45deg");
   assertMerge(["g-angle:45deg", "g-to:right"], "g-to:right");
   assertMerge(["g-to:right", "g-to/border:left"], "g-to:right g-to/border:left");
@@ -159,14 +126,17 @@ describe("removed gradient vocabulary", () => {
   assertMatched("border-to-position:100%", []);
   assertMatched("mask-gradient:linear", []);
   assertMatched("mask-border:linear", []);
+  assertMatched("mask-border-gradient:linear", []);
+  assertMatched("g-to/mask-border:left", []);
+  assertMatched("g-0/mask-border:red-500_0%", []);
 });
 
 describe("generated gradient component properties", () => {
   it("registers component variables as non-inheriting without theme-dependent initial values", async () => {
-    const css = await tester.css("mask-border-gradient:linear g-0-color:red-500");
+    const css = await tester.css("border-gradient:linear g-0-color:red-500");
 
     expect(css).toContain('@property --T-g-0-color{syntax:"*";inherits:false;}');
-    expect(css).toContain('@property --T-g-mask-border-0-color{syntax:"*";inherits:false;}');
-    expect(css).not.toContain('@property --T-g-mask-border-0-color{syntax:"*";inherits:false;initial-value:var(--color-border');
+    expect(css).toContain('@property --T-g-border-0-color{syntax:"*";inherits:false;}');
+    expect(css).not.toContain('@property --T-g-border-0-color{syntax:"*";inherits:false;initial-value:');
   });
 });

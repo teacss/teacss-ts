@@ -3760,21 +3760,6 @@ Group order:
 | `g-to/border:bottom` | `--T-g-border-linear:to bottom;` |
 | … | Storybook 展示剩余 286 条生成示例 |
 
-### mask-border-gradient
-
-| 名称 | 结果 |
-|---|---|
-| `mask-border-gradient:linear` | `mask-border-source:linear-gradient(var(--T-g-mask-border-linear,var(--T-g-linear,)) var(--T-g-mask-border-space,var(--T-g-space,in oklab)), var(--T-g-mask-border-0-color,var(--T-g-0-color,var(--color-border, #D9D9D9))) var(--T-g-mask-border-0-at-lp,var(--T-g-0-at-lp,0%))var(--T-g-mask-border-1-lp,var(--T-g-1-lp,))var(--T-g-mask-border-2-lp,var(--T-g-2-lp,))var(--T-g-mask-border-3-lp,var(--T-g-3-lp,))var(--T-g-mask-border-4-lp,var(--T-g-4-lp,))var(--T-g-mask-border-5-lp,var(--T-g-5-lp,))var(--T-g-mask-border-6-lp,var(--T-g-6-lp,))var(--T-g-mask-border-7-lp,var(--T-g-7-lp,))var(--T-g-mask-border-8-lp,var(--T-g-8-lp,)), var(--T-g-mask-border-9-color,var(--T-g-9-color,var(--color-border, #D9D9D9))) var(--T-g-mask-border-9-at-lp,var(--T-g-9-at-lp,100%)));` |
-| `mask-border-gradient:radial` | `mask-border-source:radial-gradient(var(--T-g-mask-border-shape,var(--T-g-shape,)) var(--T-g-mask-border-at,var(--T-g-at,)) var(--T-g-mask-border-space,var(--T-g-space,in oklab)), var(--T-g-mask-border-0-color,var(--T-g-0-color,var(--color-border, #D9D9D9))) var(--T-g-mask-border-0-at-lp,var(--T-g-0-at-lp,0%))var(--T-g-mask-border-1-lp,var(--T-g-1-lp,))var(--T-g-mask-border-2-lp,var(--T-g-2-lp,))var(--T-g-mask-border-3-lp,var(--T-g-3-lp,))var(--T-g-mask-border-4-lp,var(--T-g-4-lp,))var(--T-g-mask-border-5-lp,var(--T-g-5-lp,))var(--T-g-mask-border-6-lp,var(--T-g-6-lp,))var(--T-g-mask-border-7-lp,var(--T-g-7-lp,))var(--T-g-mask-border-8-lp,var(--T-g-8-lp,)), var(--T-g-mask-border-9-color,var(--T-g-9-color,var(--color-border, #D9D9D9))) var(--T-g-mask-border-9-at-lp,var(--T-g-9-at-lp,100%)));` |
-| `mask-border-gradient:conic` | `mask-border-source:conic-gradient(var(--T-g-mask-border-conic,var(--T-g-conic,)) var(--T-g-mask-border-at,var(--T-g-at,)) var(--T-g-mask-border-space,var(--T-g-space,in oklab)), var(--T-g-mask-border-0-color,var(--T-g-0-color,var(--color-border, #D9D9D9))) var(--T-g-mask-border-0-at-ap,var(--T-g-0-at-ap,0%))var(--T-g-mask-border-1-ap,var(--T-g-1-ap,))var(--T-g-mask-border-2-ap,var(--T-g-2-ap,))var(--T-g-mask-border-3-ap,var(--T-g-3-ap,))var(--T-g-mask-border-4-ap,var(--T-g-4-ap,))var(--T-g-mask-border-5-ap,var(--T-g-5-ap,))var(--T-g-mask-border-6-ap,var(--T-g-6-ap,))var(--T-g-mask-border-7-ap,var(--T-g-7-ap,))var(--T-g-mask-border-8-ap,var(--T-g-8-ap,)), var(--T-g-mask-border-9-color,var(--T-g-9-color,var(--color-border, #D9D9D9))) var(--T-g-mask-border-9-at-ap,var(--T-g-9-at-ap,100%)));` |
-| `mask-border-gradient:repeating-linear` | `mask-border-source:repeating-linear-gradient(var(--T-g-mask-border-linear,var(--T-g-linear,)) var(--T-g-mask-border-space,var(--T-g-space,in oklab)), var(--T-g-mask-border-0-color,var(--T-g-0-color,var(--color-border, #D9D9D9))) var(--T-g-mask-border-0-at-lp,var(--T-g-0-at-lp,0%))var(--T-g-mask-border-1-lp,var(--T-g-1-lp,))var(--T-g-mask-border-2-lp,var(--T-g-2-lp,))var(--T-g-mask-border-3-lp,var(--T-g-3-lp,))var(--T-g-mask-border-4-lp,var(--T-g-4-lp,))var(--T-g-mask-border-5-lp,var(--T-g-5-lp,))var(--T-g-mask-border-6-lp,var(--T-g-6-lp,))var(--T-g-mask-border-7-lp,var(--T-g-7-lp,))var(--T-g-mask-border-8-lp,var(--T-g-8-lp,)), var(--T-g-mask-border-9-color,var(--T-g-9-color,var(--color-border, #D9D9D9))) var(--T-g-mask-border-9-at-lp,var(--T-g-9-at-lp,100%)));` |
-| `mask-border-gradient:repeating-radial` | `mask-border-source:repeating-radial-gradient(var(--T-g-mask-border-shape,var(--T-g-shape,)) var(--T-g-mask-border-at,var(--T-g-at,)) var(--T-g-mask-border-space,var(--T-g-space,in oklab)), var(--T-g-mask-border-0-color,var(--T-g-0-color,var(--color-border, #D9D9D9))) var(--T-g-mask-border-0-at-lp,var(--T-g-0-at-lp,0%))var(--T-g-mask-border-1-lp,var(--T-g-1-lp,))var(--T-g-mask-border-2-lp,var(--T-g-2-lp,))var(--T-g-mask-border-3-lp,var(--T-g-3-lp,))var(--T-g-mask-border-4-lp,var(--T-g-4-lp,))var(--T-g-mask-border-5-lp,var(--T-g-5-lp,))var(--T-g-mask-border-6-lp,var(--T-g-6-lp,))var(--T-g-mask-border-7-lp,var(--T-g-7-lp,))var(--T-g-mask-border-8-lp,var(--T-g-8-lp,)), var(--T-g-mask-border-9-color,var(--T-g-9-color,var(--color-border, #D9D9D9))) var(--T-g-mask-border-9-at-lp,var(--T-g-9-at-lp,100%)));` |
-| `mask-border-gradient:repeating-conic` | `mask-border-source:repeating-conic-gradient(var(--T-g-mask-border-conic,var(--T-g-conic,)) var(--T-g-mask-border-at,var(--T-g-at,)) var(--T-g-mask-border-space,var(--T-g-space,in oklab)), var(--T-g-mask-border-0-color,var(--T-g-0-color,var(--color-border, #D9D9D9))) var(--T-g-mask-border-0-at-ap,var(--T-g-0-at-ap,0%))var(--T-g-mask-border-1-ap,var(--T-g-1-ap,))var(--T-g-mask-border-2-ap,var(--T-g-2-ap,))var(--T-g-mask-border-3-ap,var(--T-g-3-ap,))var(--T-g-mask-border-4-ap,var(--T-g-4-ap,))var(--T-g-mask-border-5-ap,var(--T-g-5-ap,))var(--T-g-mask-border-6-ap,var(--T-g-6-ap,))var(--T-g-mask-border-7-ap,var(--T-g-7-ap,))var(--T-g-mask-border-8-ap,var(--T-g-8-ap,)), var(--T-g-mask-border-9-color,var(--T-g-9-color,var(--color-border, #D9D9D9))) var(--T-g-mask-border-9-at-ap,var(--T-g-9-at-ap,100%)));` |
-| `g-to/mask-border:top` | `--T-g-mask-border-linear:to top;` |
-| `g-to/mask-border:right` | `--T-g-mask-border-linear:to right;` |
-| `g-to/mask-border:bottom` | `--T-g-mask-border-linear:to bottom;` |
-| … | Storybook 展示剩余 286 条生成示例 |
-
 ## masking
 
 ### clip-path
@@ -3886,65 +3871,6 @@ Group order:
 |---|---|
 | `mask-type:luminance` | `mask-type:luminance;` |
 | `mask-type:alpha` | `mask-type:alpha;` |
-
-### mask-border-source
-
-| 名称 | 结果 |
-|---|---|
-| `mask-border-source:none` | `mask-border-source:none;` |
-| `mask-border-source:[url(m.png)]` | `mask-border-source:url(m.png);` |
-| `mask-border-source:[linear-gradient(black,transparent)]` | `mask-border-source:linear-gradient(black,transparent);` |
-
-### mask-border-slice
-
-| 名称 | 结果 |
-|---|---|
-| `mask-border-slice:30` | `mask-border-slice:30;` |
-| `mask-border-slice:30%` | `mask-border-slice:30%;` |
-| `mask-border-slice:[30_fill]` | `mask-border-slice:30 fill;` |
-
-### mask-border-width
-
-| 名称 | 结果 |
-|---|---|
-| `mask-border-width:auto` | `mask-border-width:auto;` |
-| `mask-border-width:10` | `mask-border-width:10;` |
-| `mask-border-width:10px` | `mask-border-width:10px;` |
-| `mask-border-width:[10px_20px]` | `mask-border-width:10px 20px;` |
-
-### mask-border-outset
-
-| 名称 | 结果 |
-|---|---|
-| `mask-border-outset:0` | `mask-border-outset:0;` |
-| `mask-border-outset:2` | `mask-border-outset:2;` |
-| `mask-border-outset:[2_4]` | `mask-border-outset:2 4;` |
-
-### mask-border-repeat
-
-| 名称 | 结果 |
-|---|---|
-| `mask-border-repeat:stretch` | `mask-border-repeat:stretch;` |
-| `mask-border-repeat:repeat` | `mask-border-repeat:repeat;` |
-| `mask-border-repeat:round` | `mask-border-repeat:round;` |
-| `mask-border-repeat:space` | `mask-border-repeat:space;` |
-| `mask-border-repeat:inherit` | `mask-border-repeat:inherit;` |
-| `mask-border-repeat:initial` | `mask-border-repeat:initial;` |
-| `mask-border-repeat:revert` | `mask-border-repeat:revert;` |
-| `mask-border-repeat:revert-layer` | `mask-border-repeat:revert-layer;` |
-| `mask-border-repeat:unset` | `mask-border-repeat:unset;` |
-
-### mask-border-mode
-
-| 名称 | 结果 |
-|---|---|
-| `mask-border-mode:luminance` | `mask-border-mode:luminance;` |
-| `mask-border-mode:alpha` | `mask-border-mode:alpha;` |
-| `mask-border-mode:inherit` | `mask-border-mode:inherit;` |
-| `mask-border-mode:initial` | `mask-border-mode:initial;` |
-| `mask-border-mode:revert` | `mask-border-mode:revert;` |
-| `mask-border-mode:revert-layer` | `mask-border-mode:revert-layer;` |
-| `mask-border-mode:unset` | `mask-border-mode:unset;` |
 
 ### mask-linear
 

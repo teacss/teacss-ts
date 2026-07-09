@@ -4,7 +4,7 @@ const gradientKinds = new Set(["linear", "radial", "conic"]);
 const generatedGradientTypes = new Set(["linear", "radial", "conic", "repeating-linear", "repeating-radial", "repeating-conic"]);
 const radialShapes = new Set(["circle", "ellipse"]);
 const stopNames = new Set(["from", "via", "to"]);
-const gradientScopes = new Set(["bg", "border", "mask-border"]);
+const gradientScopes = new Set(["bg", "border"]);
 const maskEdgeSides: Record<string, string[]> = {
   x: ["left", "right"],
   y: ["top", "bottom"],
@@ -15,7 +15,7 @@ const maskEdgeSides: Record<string, string[]> = {
 };
 
 interface ImageInfo {
-  namespace: "bg" | "border" | "mask" | "mask-border";
+  namespace: "bg" | "border" | "mask";
   kind: string;
   generic?: boolean;
 }
@@ -52,11 +52,9 @@ function generatedGradientGroup(token: MergerTokenView): string[] | null {
   if (prefix === "bg-image") return ["background-image"];
   if (prefix === "border-image") return ["border-image-source", "border-image-slice", "border-image-width", "border-image-outset", "border-image-repeat"];
   if (prefix === "border-image-source") return ["border-image-source"];
-  if (prefix === "mask-border-source") return ["mask-border-source"];
 
   if (prefix === "bg-gradient" && value != null && generatedGradientTypes.has(value)) return ["background-image", atom("bg", "gradient", "source"), atom("bg", "gradient", "type")];
   if (prefix === "border-gradient" && value != null && generatedGradientTypes.has(value)) return ["border-image-source", atom("border", "gradient", "source"), atom("border", "gradient", "type")];
-  if (prefix === "mask-border-gradient" && value != null && generatedGradientTypes.has(value)) return ["mask-border-source", atom("mask-border", "gradient", "source"), atom("mask-border", "gradient", "type")];
 
   return null;
 }
@@ -129,8 +127,6 @@ function imageInfo(token: MergerTokenView): ImageInfo | null {
   if (prefix === "bg-gradient" && token.value != null && generatedGradientTypes.has(token.value)) return { namespace: "bg", kind: "gradient" };
   if (prefix === "border-image" || prefix === "border-image-source") return { namespace: "border", kind: "image", generic: true };
   if (prefix === "border-gradient" && token.value != null && generatedGradientTypes.has(token.value)) return { namespace: "border", kind: "gradient" };
-  if (prefix === "mask-border-source") return { namespace: "mask-border", kind: "image", generic: true };
-  if (prefix === "mask-border-gradient" && token.value != null && generatedGradientTypes.has(token.value)) return { namespace: "mask-border", kind: "gradient" };
   if (prefix === "mask-image") return { namespace: "mask", kind: "image", generic: true };
   if (prefix.startsWith("mask-")) {
     const parts = prefix.split("-");

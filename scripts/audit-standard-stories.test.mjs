@@ -52,7 +52,7 @@ describe("audit-standard-stories", () => {
 
     expect(stories[0]).toEqual({ category: "gradients", property: "background-gradient", demo: "BackgroundGradientDemo" });
     expect(stories[1]).toEqual({ category: "gradients", property: "border-gradient", demo: "BorderGradientDemo" });
-    expect(stories[2]).toEqual({ category: "gradients", property: "mask-border-gradient", demo: "MaskBorderGradientDemo" });
+    expect(stories.length).toEqual(2);
   });
 
   it("merges gap and rule axis variants into their parent Storybook pages", () => {
@@ -102,9 +102,9 @@ describe("audit-standard-stories", () => {
 
     expect(audit.summary).toEqual({
       categories: 37,
-      pages: 500,
-      tokens: 22584,
-      withDemo: 498,
+      pages: 493,
+      tokens: 22260,
+      withDemo: 491,
       withoutDemo: 2,
       missingStories: 0,
       extraStories: 0,

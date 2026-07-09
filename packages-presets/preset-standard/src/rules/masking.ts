@@ -150,10 +150,6 @@ export const masking: Rule<Theme>[] = [
   ...makeStaticRules("mask-position", constants.backgroundPositionValues, { valueMap: placementMap }),
   // mask-image: `none | <image>`; image via `[…]`, `$var`, globals.
   ...makeStaticRules("mask-image", constants.maskImageValues),
-  // mask-border-repeat: `[stretch|repeat|round|space]{1,2}`. Single keyword enum; combos via `[round_space]`; `$var`/globals.
-  ...makeStaticRules("mask-border-repeat", constants.maskBorderRepeatValues),
-  // mask-border-mode: `luminance | alpha`. Enum; `[…]`/`$var`/globals via fallback.
-  ...makeStaticRules("mask-border-mode", constants.maskBorderModeValues),
   [/^mask-(linear|radial|conic|x|y|t|b|l|r)-(from|to):(.+)$/, ((m: string[], ctx: RuleContext<Theme>) => handleMaskImage([m[0], m[1], m[2], m[3]], ctx)) as never, { autocomplete: ["mask-(linear|radial|conic|x|y|t|b|l|r)-(from|to):$colors", "mask-(linear|radial|conic|x|y|t|b|l|r)-(from|to):<percent>"] }],
   // `via` (middle color stop): linear/radial/conic only (edge masks stay from/to).
   [/^mask-(linear|radial|conic)-via:(.+)$/, ((m: string[], ctx: RuleContext<Theme>) => handleMaskImage([m[0], m[1], "via", m[2]], ctx)) as never, { autocomplete: ["mask-(linear|radial|conic)-via:$colors", "mask-(linear|radial|conic)-via:<percent>"] }],
@@ -187,17 +183,4 @@ export const masking: Rule<Theme>[] = [
   [/^mask-size:(.+)$/, ([, s]) => ({ "mask-size": h.bracket.cssvar.global.rem(s) }), { autocomplete: "mask-size:[]" }],
   [/^mask-position:(.+)$/, ([, s]) => ({ "mask-position": h.bracket.cssvar.global.rem(s) }), { autocomplete: "mask-position:[]" }],
   [/^mask-image:(.+)$/, ([, v]) => ({ "mask-image": h.bracket.cssvar.global(v) }), { autocomplete: "mask-image:[]" }],
-
-  // ── mask-border (source / slice / width / outset / repeat / mode) ─────────────
-  // Parallel to the `border-image-*` longhands in borders.ts (mask image acting as a border).
-  // mask-border-source: `none | <image>`. `none`/`$var`/globals direct; images via `[url(m.png)]` / `[linear-gradient(...)]`.
-  [/^mask-border-source:(.+)$/, ([, s]) => ({ "mask-border-source": h.bracket.cssvar.none.global(s) }), { autocomplete: ["mask-border-source:none", "mask-border-source:[]"] }],
-  // mask-border-slice: `[<number>|<percentage>]{1,4} && fill?`. Bare `30`/`30%` pass through; combos + `fill` via `[30_fill]`; `$var`/globals.
-  [/^mask-border-slice:(.+)$/, ([, s]) => ({ "mask-border-slice": h.bracket.cssvar.global(s) ?? s }), { autocomplete: ["mask-border-slice:<num>", "mask-border-slice:[30_fill]"] }],
-  // mask-border-width: `[<length-percentage>|<number>|auto]{1,4}`. Bare values pass through; `auto`/`$var`/globals; combos via `[…]`.
-  [/^mask-border-width:(.+)$/, ([, s]) => ({ "mask-border-width": h.bracket.cssvar.global.auto(s) ?? s }), { autocomplete: ["mask-border-width:auto", "mask-border-width:<num>"] }],
-  // mask-border-outset: `[<length>|<number>]{1,4}`. Bare values pass through; `$var`/globals; combos via `[…]`.
-  [/^mask-border-outset:(.+)$/, ([, s]) => ({ "mask-border-outset": h.bracket.cssvar.global(s) ?? s }), { autocomplete: ["mask-border-outset:<num>", "mask-border-outset:[2_4]"] }],
-  [/^mask-border-repeat:(.+)$/, ([, s]) => ({ "mask-border-repeat": h.bracket.cssvar.global(s) }), { autocomplete: ["mask-border-repeat:(stretch|repeat|round|space)", "mask-border-repeat:[round_space]"] }],
-  [/^mask-border-mode:(.+)$/, ([, s]) => ({ "mask-border-mode": h.bracket.cssvar.global(s) }), { autocomplete: "mask-border-mode:(luminance|alpha)" }],
 ];

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { BackgroundGradientDemo, BorderGradientDemo, MaskBorderGradientDemo } from "./GradientAssemblyDemo";
+import { BackgroundGradientDemo, BorderGradientDemo } from "./GradientAssemblyDemo";
 
 function countOccurrences(source: string, needle: string) {
   return source.split(needle).length - 1;
@@ -50,19 +50,5 @@ describe("Gradient assembly demos", () => {
     expect(html.includes("border-width:6 border-style:solid")).toEqual(true);
     expect(html.includes('data-token="border-linear"')).toEqual(false);
     expect(html.includes('aria-label="border-from:')).toEqual(false);
-  });
-
-  it("renders the mask-border-gradient page inside the gradients story surface", () => {
-    const html = renderToStaticMarkup(<MaskBorderGradientDemo />);
-
-    expect(countOccurrences(html, 'data-mask-border-gradient-example-row=""')).toEqual(3);
-    expect(html.includes(">mask-border-gradient</h2>")).toEqual(true);
-    expect(html.includes('data-reference-group="mask-border-gradient"')).toEqual(true);
-    expect(html.includes('data-reference-group="mask-border-scoped-overrides"')).toEqual(true);
-    expect(html.includes('data-token="mask-border-gradient:radial"')).toEqual(true);
-    expect(html.includes('data-token="g-space/mask-border:oklab"')).toEqual(true);
-    expect(html.includes("mask-border-gradient:linear")).toEqual(true);
-    expect(html.includes("mask-border:linear")).toEqual(false);
-    expect(html.includes("g-0/mask:")).toEqual(false);
   });
 });

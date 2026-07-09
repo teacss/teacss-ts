@@ -290,73 +290,6 @@ describe("mask-image", () => {
   assertRule("mask-image:inherit", ".mask-image\\:inherit{mask-image:inherit;}");
 });
 
-describe("mask-border-source", () => {
-  assertRule("mask-border-source:none", ".mask-border-source\\:none{mask-border-source:none;}");
-  assertRule("mask-border-source:[url(m.png)]", ".mask-border-source\\:\\[url\\(m\\.png\\)\\]{mask-border-source:url(m.png);}");
-  assertRule("mask-border-source:[linear-gradient(red,blue)]", ".mask-border-source\\:\\[linear-gradient\\(red\\,blue\\)\\]{mask-border-source:linear-gradient(red,blue);}");
-  assertRule("mask-border-source:$x", ".mask-border-source\\:\\$x{mask-border-source:var(--x);}");
-  assertRule("mask-border-source:inherit", ".mask-border-source\\:inherit{mask-border-source:inherit;}");
-  assertRule("mask-border-source:initial", ".mask-border-source\\:initial{mask-border-source:initial;}");
-  assertRule("mask-border-source:revert", ".mask-border-source\\:revert{mask-border-source:revert;}");
-  assertRule("mask-border-source:revert-layer", ".mask-border-source\\:revert-layer{mask-border-source:revert-layer;}");
-  assertRule("mask-border-source:unset", ".mask-border-source\\:unset{mask-border-source:unset;}");
-});
-
-describe("mask-border-slice", () => {
-  assertRule("mask-border-slice:30", ".mask-border-slice\\:30{mask-border-slice:30;}");
-  assertRule("mask-border-slice:30%", ".mask-border-slice\\:30\\%{mask-border-slice:30%;}");
-  assertRule("mask-border-slice:[30_fill]", ".mask-border-slice\\:\\[30_fill\\]{mask-border-slice:30 fill;}");
-  assertRule("mask-border-slice:[30%_fill]", ".mask-border-slice\\:\\[30\\%_fill\\]{mask-border-slice:30% fill;}");
-  assertRule("mask-border-slice:$x", ".mask-border-slice\\:\\$x{mask-border-slice:var(--x);}");
-  assertRule("mask-border-slice:inherit", ".mask-border-slice\\:inherit{mask-border-slice:inherit;}");
-  assertRule("mask-border-slice:unset", ".mask-border-slice\\:unset{mask-border-slice:unset;}");
-});
-
-describe("mask-border-width", () => {
-  assertRule("mask-border-width:auto", ".mask-border-width\\:auto{mask-border-width:auto;}");
-  assertRule("mask-border-width:10", ".mask-border-width\\:10{mask-border-width:10;}");
-  assertRule("mask-border-width:10px", ".mask-border-width\\:10px{mask-border-width:10px;}");
-  assertRule("mask-border-width:[10px_20px]", ".mask-border-width\\:\\[10px_20px\\]{mask-border-width:10px 20px;}");
-  assertRule("mask-border-width:$x", ".mask-border-width\\:\\$x{mask-border-width:var(--x);}");
-  assertRule("mask-border-width:inherit", ".mask-border-width\\:inherit{mask-border-width:inherit;}");
-  assertRule("mask-border-width:unset", ".mask-border-width\\:unset{mask-border-width:unset;}");
-});
-
-describe("mask-border-outset", () => {
-  assertRule("mask-border-outset:0", ".mask-border-outset\\:0{mask-border-outset:0;}");
-  assertRule("mask-border-outset:2", ".mask-border-outset\\:2{mask-border-outset:2;}");
-  assertRule("mask-border-outset:[2_4]", ".mask-border-outset\\:\\[2_4\\]{mask-border-outset:2 4;}");
-  assertRule("mask-border-outset:$x", ".mask-border-outset\\:\\$x{mask-border-outset:var(--x);}");
-  assertRule("mask-border-outset:inherit", ".mask-border-outset\\:inherit{mask-border-outset:inherit;}");
-  assertRule("mask-border-outset:unset", ".mask-border-outset\\:unset{mask-border-outset:unset;}");
-});
-
-describe("mask-border-repeat", () => {
-  assertRule("mask-border-repeat:stretch", ".mask-border-repeat\\:stretch{mask-border-repeat:stretch;}");
-  assertRule("mask-border-repeat:repeat", ".mask-border-repeat\\:repeat{mask-border-repeat:repeat;}");
-  assertRule("mask-border-repeat:round", ".mask-border-repeat\\:round{mask-border-repeat:round;}");
-  assertRule("mask-border-repeat:space", ".mask-border-repeat\\:space{mask-border-repeat:space;}");
-  assertRule("mask-border-repeat:[round_space]", ".mask-border-repeat\\:\\[round_space\\]{mask-border-repeat:round space;}");
-  assertRule("mask-border-repeat:$x", ".mask-border-repeat\\:\\$x{mask-border-repeat:var(--x);}");
-  assertRule("mask-border-repeat:inherit", ".mask-border-repeat\\:inherit{mask-border-repeat:inherit;}");
-  assertRule("mask-border-repeat:initial", ".mask-border-repeat\\:initial{mask-border-repeat:initial;}");
-  assertRule("mask-border-repeat:revert", ".mask-border-repeat\\:revert{mask-border-repeat:revert;}");
-  assertRule("mask-border-repeat:revert-layer", ".mask-border-repeat\\:revert-layer{mask-border-repeat:revert-layer;}");
-  assertRule("mask-border-repeat:unset", ".mask-border-repeat\\:unset{mask-border-repeat:unset;}");
-});
-
-describe("mask-border-mode", () => {
-  assertRule("mask-border-mode:luminance", ".mask-border-mode\\:luminance{mask-border-mode:luminance;}");
-  assertRule("mask-border-mode:alpha", ".mask-border-mode\\:alpha{mask-border-mode:alpha;}");
-  assertRule("mask-border-mode:[luminance]", ".mask-border-mode\\:\\[luminance\\]{mask-border-mode:luminance;}");
-  assertRule("mask-border-mode:$x", ".mask-border-mode\\:\\$x{mask-border-mode:var(--x);}");
-  assertRule("mask-border-mode:inherit", ".mask-border-mode\\:inherit{mask-border-mode:inherit;}");
-  assertRule("mask-border-mode:initial", ".mask-border-mode\\:initial{mask-border-mode:initial;}");
-  assertRule("mask-border-mode:revert", ".mask-border-mode\\:revert{mask-border-mode:revert;}");
-  assertRule("mask-border-mode:revert-layer", ".mask-border-mode\\:revert-layer{mask-border-mode:revert-layer;}");
-  assertRule("mask-border-mode:unset", ".mask-border-mode\\:unset{mask-border-mode:unset;}");
-});
-
 describe("merge behavior", () => {
   assertMerge(["mask-linear:45", "mask-linear:90"], "mask-linear:90");
   assertMerge(["mask-linear-from:red-800", "mask-linear-from:50%"], "mask-linear-from:red-800 mask-linear-from:50%");
@@ -391,16 +324,18 @@ describe("merge behavior", () => {
   assertMerge(["mask-position:center", "mask-position:top-left"], "mask-position:top-left");
   assertMerge(["mask-composite:add", "mask-composite:subtract"], "mask-composite:subtract");
   assertMerge(["mask-image:none", "mask-image:[url(x.png)]"], "mask-image:[url(x.png)]");
-  assertMerge(["mask-border-source:none", "mask-border-source:[url(m.png)]"], "mask-border-source:[url(m.png)]");
-  assertMerge(["mask-border-slice:30", "mask-border-slice:30%"], "mask-border-slice:30%");
-  assertMerge(["mask-border-width:auto", "mask-border-width:10px"], "mask-border-width:10px");
-  assertMerge(["mask-border-outset:0", "mask-border-outset:2"], "mask-border-outset:2");
-  assertMerge(["mask-border-repeat:stretch", "mask-border-repeat:repeat"], "mask-border-repeat:repeat");
-  assertMerge(["mask-border-mode:luminance", "mask-border-mode:alpha"], "mask-border-mode:alpha");
-
   assertMerge(["mask-linear:45!", "mask-linear:90"], "mask-linear:45!");
   assertMerge(["mask-x-from:red!", "mask-l-from:blue"], "mask-x-from:red!");
   assertMerge(["mask-linear:45@hover", "mask-linear:90"], "mask-linear:45@hover mask-linear:90");
   assertMerge(["mask-linear:45@hover", "mask-linear:90@hover"], "mask-linear:90@hover");
   assertMerge(["mask-linear:45", "mask-linear-from:red-800", "mask-linear-to:transparent"], "mask-linear:45 mask-linear-from:red-800 mask-linear-to:transparent");
+});
+
+describe("removed mask-border vocabulary", () => {
+  assertRule("mask-border-source:none", "");
+  assertRule("mask-border-slice:30", "");
+  assertRule("mask-border-width:10px", "");
+  assertRule("mask-border-outset:2", "");
+  assertRule("mask-border-repeat:repeat", "");
+  assertRule("mask-border-mode:alpha", "");
 });

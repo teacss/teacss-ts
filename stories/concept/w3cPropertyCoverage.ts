@@ -22,13 +22,13 @@ export type W3cPropertyCoverageGroup = {
   readonly rows: readonly W3cPropertyCoverageRow[];
 };
 
-export const w3cPropertyCoverageSnapshotAt = "2026-07-02";
+export const w3cPropertyCoverageSnapshotAt = "2026-07-10";
 
 export const w3cPropertyCoverageSummary = {
   "total": 724,
-  "supported": 594,
-  "planned": 0,
-  "unsupported": 130,
+  "supported": 588,
+  "planned": 7,
+  "unsupported": 129,
   "pending": 0,
   "groups": 84
 } as const;
@@ -4136,75 +4136,63 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "unsupported",
         "w3cStatus": "CRD",
         "syntax": [],
-        "note": "Not provided because `mask` is a shorthand in `css-masking-1` whose expansion would hide multiple independent choices behind one class. TeaCSS favors atomic declarations that keep cascade order and generated CSS predictable, especially for model-authored code. Use `mask-border-mode:`, `mask-border-outset:`, `mask-border-repeat:`, `mask-border-slice:`, and `mask-border-source:` when the individual pieces are needed."
+        "note": "Not provided because `mask` is a shorthand in `css-masking-1` whose expansion would hide multiple independent choices behind one class. TeaCSS favors atomic declarations that keep cascade order and generated CSS predictable, especially for model-authored code. Use focused utilities such as `mask-image:`, `mask-mode:`, `mask-position:`, `mask-repeat:`, and `mask-size:` when the individual pieces are needed."
       },
       {
         "property": "mask-border",
         "url": "https://www.w3.org/TR/css-masking-1/#propdef-mask-border",
-        "teacss": "unsupported",
+        "teacss": "planned",
         "w3cStatus": "CRD",
         "syntax": [],
-        "note": "Not provided because `mask-border` is a shorthand in `css-masking-1` whose expansion would hide multiple independent choices behind one class. TeaCSS favors atomic declarations that keep cascade order and generated CSS predictable, especially for model-authored code. Use `mask-border-mode:`, `mask-border-outset:`, `mask-border-repeat:`, `mask-border-slice:`, and `mask-border-source:` when the individual pieces are needed."
+        "note": "Planned after interoperable browser support improves. TeaCSS removed the mask-border family because Chromium does not support the standard `mask-border-*` properties, so these utilities could not produce dependable cross-browser behavior. Use `border-gradient:*` when the goal is a colored gradient border."
       },
       {
         "property": "mask-border-mode",
         "url": "https://www.w3.org/TR/css-masking-1/#propdef-mask-border-mode",
-        "teacss": "supported",
+        "teacss": "planned",
         "w3cStatus": "CRD",
-        "syntax": [
-          "mask-border-mode:"
-        ],
-        "note": "Supported because `mask-border-mode` is a focused paint and visual-rendering control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `mask-border-mode:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. Its Candidate Recommendation status gives enough stability for default documentation while still leaving room for examples to clarify browser behavior."
+        "syntax": [],
+        "note": "Planned after interoperable browser support improves. TeaCSS removed `mask-border-mode:` because Chromium does not support the standard mask-border family, so the utility could not produce dependable cross-browser behavior."
       },
       {
         "property": "mask-border-outset",
         "url": "https://www.w3.org/TR/css-masking-1/#propdef-mask-border-outset",
-        "teacss": "supported",
+        "teacss": "planned",
         "w3cStatus": "CRD",
-        "syntax": [
-          "mask-border-outset:"
-        ],
-        "note": "Supported because `mask-border-outset` is a focused paint and visual-rendering control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `mask-border-outset:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. Its Candidate Recommendation status gives enough stability for default documentation while still leaving room for examples to clarify browser behavior."
+        "syntax": [],
+        "note": "Planned after interoperable browser support improves. TeaCSS removed `mask-border-outset:` because Chromium does not support the standard mask-border family, so the utility could not produce dependable cross-browser behavior."
       },
       {
         "property": "mask-border-repeat",
         "url": "https://www.w3.org/TR/css-masking-1/#propdef-mask-border-repeat",
-        "teacss": "supported",
+        "teacss": "planned",
         "w3cStatus": "CRD",
-        "syntax": [
-          "mask-border-repeat:"
-        ],
-        "note": "Supported because `mask-border-repeat` is a focused paint and visual-rendering control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `mask-border-repeat:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. Its Candidate Recommendation status gives enough stability for default documentation while still leaving room for examples to clarify browser behavior."
+        "syntax": [],
+        "note": "Planned after interoperable browser support improves. TeaCSS removed `mask-border-repeat:` because Chromium does not support the standard mask-border family, so the utility could not produce dependable cross-browser behavior."
       },
       {
         "property": "mask-border-slice",
         "url": "https://www.w3.org/TR/css-masking-1/#propdef-mask-border-slice",
-        "teacss": "supported",
+        "teacss": "planned",
         "w3cStatus": "CRD",
-        "syntax": [
-          "mask-border-slice:"
-        ],
-        "note": "Supported because `mask-border-slice` is a focused paint and visual-rendering control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `mask-border-slice:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. Its Candidate Recommendation status gives enough stability for default documentation while still leaving room for examples to clarify browser behavior."
+        "syntax": [],
+        "note": "Planned after interoperable browser support improves. TeaCSS removed `mask-border-slice:` because Chromium does not support the standard mask-border family, so the utility could not produce dependable cross-browser behavior."
       },
       {
         "property": "mask-border-source",
         "url": "https://www.w3.org/TR/css-masking-1/#propdef-mask-border-source",
-        "teacss": "supported",
+        "teacss": "planned",
         "w3cStatus": "CRD",
-        "syntax": [
-          "mask-border-source:"
-        ],
-        "note": "Supported because `mask-border-source` is a focused paint and visual-rendering control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `mask-border-source:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. Its Candidate Recommendation status gives enough stability for default documentation while still leaving room for examples to clarify browser behavior."
+        "syntax": [],
+        "note": "Planned after interoperable browser support improves. TeaCSS removed `mask-border-source:` and the custom `mask-border-gradient:*` family because Chromium does not support the standard mask-border family. Use `border-gradient:*` for a colored gradient border."
       },
       {
         "property": "mask-border-width",
         "url": "https://www.w3.org/TR/css-masking-1/#propdef-mask-border-width",
-        "teacss": "supported",
+        "teacss": "planned",
         "w3cStatus": "CRD",
-        "syntax": [
-          "mask-border-width:"
-        ],
-        "note": "Supported because `mask-border-width` is a focused paint and visual-rendering control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `mask-border-width:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. Its Candidate Recommendation status gives enough stability for default documentation while still leaving room for examples to clarify browser behavior."
+        "syntax": [],
+        "note": "Planned after interoperable browser support improves. TeaCSS removed `mask-border-width:` because Chromium does not support the standard mask-border family, so the utility could not produce dependable cross-browser behavior."
       },
       {
         "property": "mask-clip",
@@ -4297,9 +4285,9 @@ export const w3cPropertyCoverageGroups = [
         "note": "Supported because `mask-type` is a focused paint and visual-rendering control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `mask-type:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. Its Candidate Recommendation status gives enough stability for default documentation while still leaving room for examples to clarify browser behavior."
       }
     ],
-    "supported": 18,
-    "planned": 0,
-    "unsupported": 2,
+    "supported": 12,
+    "planned": 7,
+    "unsupported": 1,
     "pending": 0,
     "total": 20
   },

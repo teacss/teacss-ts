@@ -1,13 +1,10 @@
 import type { CSSProperties } from "react";
 import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
 import { LabeledSample } from "../_shared/DemoPrimitives";
-import { BrowserGatedCssNote } from "../_shared/SupportNotes";
 import { MaskCoreExamples, type MaskExampleGroup, MaskTokenReference, maskGlobalKeywordRows, maskReferenceRow } from "./maskingGuidance";
 
 const filled = { width: 140, height: 140, background: "linear-gradient(135deg,#0f766e,#ec4899)" } as const;
 const tile = "mask-image:[radial-gradient(circle_at_center,black_45%,transparent_55%)]";
-const borderedBox = { width: 140, height: 140, border: "20px solid #0f766e", background: "linear-gradient(135deg,#0f766e,#ec4899)" } as const;
-const maskSrc = "mask-border-source:[linear-gradient(45deg,black,transparent)]";
 
 type StaticMaskSampleProps = {
   className: string;
@@ -62,27 +59,6 @@ const clipPathSupportedRows = [
   maskReferenceRow("clip-path:[polygon(50%_0,100%_100%,0_100%)]", "clip-path:polygon(50% 0,100% 100%,0 100%);", "Uses bracket syntax for an arbitrary polygon shape."),
   maskReferenceRow("clip-path:$value", "clip-path:var(--value);", "Reads clip-path from a value-side CSS variable."),
 ] as const;
-
-const maskBorderSourceSupportedRows = [
-  maskReferenceRow("mask-border-source:[linear-gradient(black,transparent)]", "mask-border-source:linear-gradient(black,transparent);", "Uses bracket syntax for a gradient mask-border source."),
-  maskReferenceRow("mask-border-source:$value", "mask-border-source:var(--value);", "Reads mask-border-source from a value-side CSS variable."),
-] as const;
-
-const maskBorderSliceSupportedRows = [
-  maskReferenceRow("mask-border-slice:[20_fill]", "mask-border-slice:20 fill;", "Uses bracket syntax for a slice value that also keeps the center region."),
-  maskReferenceRow("mask-border-slice:$value", "mask-border-slice:var(--value);", "Reads mask-border-slice from a value-side CSS variable."),
-] as const;
-
-const maskBorderWidthSupportedRows = [maskReferenceRow("mask-border-width:30px", "mask-border-width:30px;", "Uses a CSS length for mask-border-width."), maskReferenceRow("mask-border-width:$value", "mask-border-width:var(--value);", "Reads mask-border-width from a value-side CSS variable.")] as const;
-
-const maskBorderOutsetSupportedRows = [maskReferenceRow("mask-border-outset:10", "mask-border-outset:10;", "Outsets the mask border area by a numeric value."), maskReferenceRow("mask-border-outset:$value", "mask-border-outset:var(--value);", "Reads mask-border-outset from a value-side CSS variable.")] as const;
-
-const maskBorderRepeatSupportedRows = [
-  maskReferenceRow("mask-border-repeat:[round_space]", "mask-border-repeat:round space;", "Uses bracket syntax for different horizontal and vertical repeat modes."),
-  maskReferenceRow("mask-border-repeat:$value", "mask-border-repeat:var(--value);", "Reads mask-border-repeat from a value-side CSS variable."),
-] as const;
-
-const maskBorderModeSupportedRows = [maskReferenceRow("mask-border-mode:$value", "mask-border-mode:var(--value);", "Reads mask-border-mode from a value-side CSS variable.")] as const;
 
 export function MaskClipDemo() {
   return (
@@ -341,141 +317,6 @@ export function MaskOriginDemo() {
           title: "TeaCSS box alias",
           note: "Use shorter aliases such as content when the intent matches the CSS *-box value.",
           samples: [<StaticMaskSample key="content" className={`mask-origin:content ${tile}`} label={`mask-origin:content ${tile}`} style={{ ...filled, padding: 24, boxSizing: "border-box" }} />],
-        },
-      ]}
-    />
-  );
-}
-
-export function MaskBorderSourceDemo() {
-  return (
-    <MaskCanvas
-      property="mask-border-source"
-      intro="The image whose edges are sliced into a mask applied to the element's border area."
-      examplesNote="Core mask-border-source forms: none, image URLs, gradients, and value-side variables."
-      referenceNote="CSS keywords, TeaCSS-supported forms, and global keywords for mask-border-source."
-      cssKeywordValues={["none"]}
-      supportedFormRows={maskBorderSourceSupportedRows}
-      globalKeywordRows={maskGlobalKeywordRows("mask-border-source")}
-      groups={[
-        {
-          title: "Supported forms",
-          note: "Use bracket syntax for the source image that will be sliced into the mask border.",
-          samples: [<StaticMaskSample key="gradient" className="mask-border-source:[linear-gradient(black,transparent)] mask-border-slice:[20_fill]" label="mask-border-source:[linear-gradient(black,transparent)] mask-border-slice:[20_fill]" style={borderedBox} />],
-        },
-      ]}
-    />
-  );
-}
-
-export function MaskBorderSliceDemo() {
-  return (
-    <MaskCanvas
-      property="mask-border-slice"
-      intro="Slices the source into nine regions: corners, edges, and an optional filled middle."
-      examplesNote="Core mask-border-slice forms: numbers, percentages, fill, and variables."
-      referenceNote="TeaCSS-supported forms and global keywords for mask-border-slice."
-      supportedFormRows={maskBorderSliceSupportedRows}
-      globalKeywordRows={maskGlobalKeywordRows("mask-border-slice")}
-      groups={[
-        {
-          title: "Supported forms",
-          note: "Use bracket syntax when the slice value also needs the fill keyword.",
-          samples: [<StaticMaskSample key="fill" className={`${maskSrc} mask-border-slice:[20_fill]`} label={`${maskSrc} mask-border-slice:[20_fill]`} style={borderedBox} />],
-        },
-      ]}
-    />
-  );
-}
-
-export function MaskBorderWidthDemo() {
-  return (
-    <MaskCanvas
-      property="mask-border-width"
-      intro="Controls the width of the mask border with lengths, percentages, numeric multiples of border width, or auto."
-      examplesNote="Core mask-border-width forms: auto, numeric values, lengths, two-axis values, and variables."
-      referenceNote="CSS keywords, TeaCSS-supported forms, and global keywords for mask-border-width."
-      cssKeywordValues={["auto"]}
-      supportedFormRows={maskBorderWidthSupportedRows}
-      globalKeywordRows={maskGlobalKeywordRows("mask-border-width")}
-      groups={[
-        {
-          title: "Supported forms",
-          note: "Use lengths or variables when the mask border band should not follow the element's border width.",
-          samples: [<StaticMaskSample key="width" className={`${maskSrc} mask-border-slice:[20_fill] mask-border-width:30px`} label={`${maskSrc} mask-border-slice:[20_fill] mask-border-width:30px`} style={borderedBox} />],
-        },
-      ]}
-    />
-  );
-}
-
-export function MaskBorderOutsetDemo() {
-  return (
-    <MaskCanvas
-      property="mask-border-outset"
-      intro="Pushes the mask border outward beyond the border box by a length or number."
-      examplesNote="Core mask-border-outset forms: numeric outsets, two-axis values, and variables."
-      referenceNote="TeaCSS-supported forms and global keywords for mask-border-outset."
-      supportedFormRows={maskBorderOutsetSupportedRows}
-      globalKeywordRows={maskGlobalKeywordRows("mask-border-outset")}
-      groups={[
-        {
-          title: "Supported forms",
-          note: "Use numeric values or variables to push the mask border area outside the border box.",
-          samples: [<StaticMaskSample key="outset" className={`${maskSrc} mask-border-slice:[20_fill] mask-border-outset:10`} label={`${maskSrc} mask-border-slice:[20_fill] mask-border-outset:10`} style={borderedBox} />],
-        },
-      ]}
-    />
-  );
-}
-
-export function MaskBorderRepeatDemo() {
-  return (
-    <MaskCanvas
-      property="mask-border-repeat"
-      intro="Controls how edge slices fill the border area: stretch, repeat, round, or space."
-      examplesNote="Core mask-border-repeat forms: CSS repeat keywords, two-value patterns, and variables."
-      referenceNote="CSS keywords, TeaCSS-supported forms, and global keywords for mask-border-repeat."
-      cssKeywordValues={["stretch", "repeat", "round", "space"]}
-      supportedFormRows={maskBorderRepeatSupportedRows}
-      globalKeywordRows={maskGlobalKeywordRows("mask-border-repeat")}
-      groups={[
-        {
-          title: "CSS keywords",
-          note: "Repeat keywords decide how the sliced edge pieces fill the mask border area.",
-          samples: [<StaticMaskSample key="round" className={`${maskSrc} mask-border-slice:[20_fill] mask-border-repeat:round`} label={`${maskSrc} mask-border-slice:[20_fill] mask-border-repeat:round`} style={borderedBox} />],
-        },
-        {
-          title: "Supported forms",
-          note: "Use bracket syntax when horizontal and vertical mask-border-repeat values differ.",
-          samples: [<StaticMaskSample key="two-value" className={`${maskSrc} mask-border-slice:[20_fill] mask-border-repeat:[round_space]`} label={`${maskSrc} mask-border-slice:[20_fill] mask-border-repeat:[round_space]`} style={borderedBox} />],
-        },
-      ]}
-    />
-  );
-}
-
-export function MaskBorderModeDemo() {
-  return (
-    <MaskCanvas
-      property="mask-border-mode"
-      intro="Chooses whether the source's luminance or alpha channel defines the mask border."
-      examplesNote="Core mask-border-mode forms: luminance, alpha, and value-side variables."
-      referenceNote="CSS keywords, TeaCSS-supported forms, and global keywords for mask-border-mode."
-      cssKeywordValues={["luminance", "alpha"]}
-      supportedFormRows={maskBorderModeSupportedRows}
-      globalKeywordRows={maskGlobalKeywordRows("mask-border-mode")}
-      groups={[
-        {
-          title: "CSS keywords",
-          note: "luminance uses source brightness; alpha uses the source alpha channel.",
-          samples: [
-            <div key="luminance" style={{ display: "grid", gap: 8 }}>
-              <StaticMaskSample className={`${maskSrc} mask-border-slice:[20_fill] mask-border-mode:luminance`} label={`${maskSrc} mask-border-slice:[20_fill] mask-border-mode:luminance`} style={borderedBox} />
-              <BrowserGatedCssNote property="mask-border-mode" value="luminance" effect="a guaranteed live alpha-vs-luminance comparison" />
-            </div>,
-            <StaticMaskSample key="alpha" className={`${maskSrc} mask-border-slice:[20_fill] mask-border-mode:alpha`} label={`${maskSrc} mask-border-slice:[20_fill] mask-border-mode:alpha`} style={borderedBox} />,
-          ],
         },
       ]}
     />

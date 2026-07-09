@@ -4,7 +4,7 @@ import { gradientRadialShapeSizes, resolveGradientDirective, resolveStopColor } 
 import type { Theme } from "../types";
 
 const GRADIENT_TYPES = ["linear", "radial", "conic", "repeating-linear", "repeating-radial", "repeating-conic"] as const;
-const SURFACES = ["bg", "border", "mask-border"] as const;
+const SURFACES = ["bg", "border"] as const;
 const MIDDLE_STOP_INDEXES = [1, 2, 3, 4, 5, 6, 7, 8] as const;
 const STOP_INDEXES = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] as const;
 
@@ -60,8 +60,7 @@ function stopDefaultPosition(index: number): string {
 }
 
 function stopColor(scope: GradientSurface, index: number): string {
-  const fallback = scope === "mask-border" ? "var(--color-border, #D9D9D9)" : "transparent";
-  return scopedVar(scope, `${index}-color`, `${index}-color`, fallback);
+  return scopedVar(scope, `${index}-color`, `${index}-color`, "transparent");
 }
 
 function stopAt(scope: GradientSurface, index: number, kind: StopPositionKind): string {
@@ -97,11 +96,10 @@ function primitiveDeclaration(property: string, value: string): CSSValueInput {
 }
 
 function surfaceGradient(surface: GradientSurface, type: GradientType): (CSSValueInput | string)[] {
-  const css: CSSObject = surface === "bg" ? { "background-image": gradientValue(surface, type) } : surface === "border" ? { "border-image-source": gradientValue(surface, type) } : { "mask-border-source": gradientValue(surface, type) };
+  const css: CSSObject = surface === "bg" ? { "background-image": gradientValue(surface, type) } : { "border-image-source": gradientValue(surface, type) };
 
   const out: (CSSValueInput | string)[] = [css];
   if (surface === "border") out.push(primitiveDeclaration("border-image-slice", "1"));
-  if (surface === "mask-border") out.push(primitiveDeclaration("mask-border-slice", "1"));
   out.push(...allGradientProps);
   return out;
 }
@@ -245,10 +243,9 @@ function stopRule([, rawIndex, field, rawScope, value]: string[], { theme }: Rul
 export const gradients: Rule<Theme>[] = [
   ...GRADIENT_TYPES.map((type) => [`bg-gradient:${type}`, surfaceGradient("bg", type)] as Rule<Theme>),
   ...GRADIENT_TYPES.map((type) => [`border-gradient:${type}`, surfaceGradient("border", type)] as Rule<Theme>),
-  ...GRADIENT_TYPES.map((type) => [`mask-border-gradient:${type}`, surfaceGradient("mask-border", type)] as Rule<Theme>),
 
   [
-    /^g-to(?:\/(bg|border|mask-border))?:(.+)$/,
+    /^g-to(?:\/(bg|border))?:(.+)$/,
     (([, scope, value]: string[]) => {
       const resolved = resolveTo(value);
       return resolved == null ? undefined : componentRule(scope, "linear", resolved);
@@ -256,7 +253,7 @@ export const gradients: Rule<Theme>[] = [
     { autocomplete: ["g-to:(top|right|bottom|left|top-left|top-right|bottom-left|bottom-right)"] },
   ],
   [
-    /^g-angle(?:\/(bg|border|mask-border))?:(.+)$/,
+    /^g-angle(?:\/(bg|border))?:(.+)$/,
     (([, scope, value]: string[]) => {
       const resolved = resolveAngle(value);
       return resolved == null ? undefined : componentRule(scope, "linear", resolved);
@@ -264,7 +261,7 @@ export const gradients: Rule<Theme>[] = [
     { autocomplete: "g-angle:<angle>" },
   ],
   [
-    /^g-from(?:\/(bg|border|mask-border))?:(.+)$/,
+    /^g-from(?:\/(bg|border))?:(.+)$/,
     (([, scope, value]: string[]) => {
       const resolved = resolveAngle(value, "from ");
       return resolved == null ? undefined : componentRule(scope, "conic", resolved);
@@ -272,7 +269,7 @@ export const gradients: Rule<Theme>[] = [
     { autocomplete: "g-from:<angle>" },
   ],
   [
-    /^g-at(?:\/(bg|border|mask-border))?:(.+)$/,
+    /^g-at(?:\/(bg|border))?:(.+)$/,
     (([, scope, value]: string[]) => {
       const resolved = resolveAt(value);
       return resolved == null ? undefined : componentRule(scope, "at", resolved);
@@ -280,7 +277,7 @@ export const gradients: Rule<Theme>[] = [
     { autocomplete: ["g-at:(center|top|right|bottom|left|top-left|top-right|bottom-left|bottom-right)", "g-at:[]"] },
   ],
   [
-    /^g-shape(?:\/(bg|border|mask-border))?:(.+)$/,
+    /^g-shape(?:\/(bg|border))?:(.+)$/,
     (([, scope, value]: string[]) => {
       const resolved = resolveShape(value);
       return resolved == null ? undefined : componentRule(scope, "shape", resolved);
@@ -288,12 +285,12 @@ export const gradients: Rule<Theme>[] = [
     { autocomplete: ["g-shape:(circle|ellipse|closest-side|closest-corner|farthest-side|farthest-corner)", "g-shape:[]"] },
   ],
   [
-    /^g-space(?:\/(bg|border|mask-border))?:(.+)$/,
+    /^g-space(?:\/(bg|border))?:(.+)$/,
     (([, scope, value]: string[]) => {
       const resolved = resolveSpace(value);
       return resolved == null ? undefined : componentRule(scope, "space", resolved);
     }) as never,
     { autocomplete: ["g-space:(oklab|oklch|srgb|hsl)", "g-space:(oklch-longer|hsl-shorter)"] },
   ],
-  [/^g-([0-9])(?:-(color|at))?(?:\/(bg|border|mask-border))?:(.+)$/, stopRule as never, { autocomplete: ["g-<index>:<color>_<position>", "g-<index>-color:$colors", "g-<index>-at:<length-percentage>"] }],
+  [/^g-([0-9])(?:-(color|at))?(?:\/(bg|border))?:(.+)$/, stopRule as never, { autocomplete: ["g-<index>:<color>_<position>", "g-<index>-color:$colors", "g-<index>-at:<length-percentage>"] }],
 ];

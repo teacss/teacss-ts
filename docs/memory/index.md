@@ -15,3 +15,4 @@ This folder stores durable project notes explicitly requested by the user or dis
 - [Language Contract](language-contract.md): durable syntax and package-boundary rules for TeaCSS.
 - [Documentation Standard](documentation-standard.md): durable documentation placement and writing rules.
 - [Standard Rule Authoring Order](standard-rule-authoring-order.md): preset-standard rule files should list bare values first, static rules next, and dynamic matchers last.
+- [Mask Border Planned](mask-border-planned.md): mask-border utilities remain planned until standard properties have interoperable browser support.

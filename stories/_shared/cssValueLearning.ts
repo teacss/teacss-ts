@@ -779,7 +779,6 @@ function semanticExplanationFor(decl: CssLearningDeclaration): string | null {
   if (decl.property === "mask-clip") return `Clips mask painting with ${decl.value}.`;
   if (decl.property === "mask-size") return `Scales the mask image with ${decl.value}.`;
   if (decl.property === "mask-type") return `Interprets an SVG mask using ${decl.value}.`;
-  if (decl.property.startsWith("mask-border-")) return `Controls ${humanizeProperty(decl.property)} with ${decl.value}.`;
   if (decl.property === "stroke-width") return `Draws SVG strokes with ${decl.value} width.`;
   if (decl.property === "stroke-dasharray") return `Creates an SVG stroke dash pattern with ${decl.value}.`;
   if (decl.property === "stroke-dashoffset") return `Offsets the SVG stroke dash pattern by ${decl.value}.`;

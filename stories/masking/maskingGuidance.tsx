@@ -118,37 +118,6 @@ function maskGuidance(property: string, value: string, className: string) {
 
   if (property === "mask-image") return "Removes the mask image so the element is not cut by this property.";
 
-  if (property === "mask-border-source") {
-    if (value === "none") return "Removes the mask border source image.";
-    if (value.includes("url(")) return "Uses an image URL as the source sliced into the mask border.";
-    return "Uses a gradient image as the source sliced into the mask border.";
-  }
-
-  if (property === "mask-border-slice") {
-    if (value.includes("fill")) return "Slices the source and keeps the center region with fill.";
-    return `Slices the mask border source at ${value}.`;
-  }
-
-  if (property === "mask-border-width") {
-    if (value === "auto") return "Lets the mask border width follow the sliced source.";
-    if (value.includes("_")) return "Uses separate horizontal and vertical mask border widths.";
-    return `Sets the mask border width to ${value}.`;
-  }
-
-  if (property === "mask-border-outset") {
-    if (value.includes("_")) return "Outsets the mask border by separate values per axis.";
-    return `Outsets the mask border by ${value}.`;
-  }
-
-  if (property === "mask-border-repeat") {
-    if (value === "stretch") return "Stretches edge slices to fill the mask border.";
-    if (value === "repeat") return "Repeats edge slices without scaling them.";
-    if (value === "round") return "Repeats edge slices and scales them so whole copies fit.";
-    return "Repeats edge slices with space distributed between whole copies.";
-  }
-
-  if (property === "mask-border-mode") return value === "alpha" ? "Uses the source alpha channel for the mask border." : "Uses source brightness for the mask border.";
-
   if (property === "clip-path") {
     if (value === "none") return "Removes clipping so the whole box is visible.";
     if (value.includes("circle")) return "Clips the box to a circle.";

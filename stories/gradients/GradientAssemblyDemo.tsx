@@ -7,10 +7,10 @@ import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups } from "
 import { referenceRows } from "../_shared/tokenReferenceRows";
 import tables from "../_vocab/tables.generated.json";
 
-type GradientSurface = "bg" | "border" | "mask-border";
+type GradientSurface = "bg" | "border";
 type GradientPage = {
-  property: "background-gradient" | "border-gradient" | "mask-border-gradient";
-  typePrefix: "bg-gradient" | "border-gradient" | "mask-border-gradient";
+  property: "background-gradient" | "border-gradient";
+  typePrefix: "bg-gradient" | "border-gradient";
   scope: GradientSurface;
   intro: ReactNode;
   referenceNote: ReactNode;
@@ -45,14 +45,6 @@ const borderSampleStyle: CSSProperties = {
   borderWidth: 6,
   color: "color-mix(in oklab, currentColor 70%, transparent)",
 };
-const maskBorderSampleStyle: CSSProperties = {
-  ...sampleBaseStyle,
-  background: "#0f766e",
-  borderStyle: "solid",
-  borderWidth: 14,
-  color: "#fff",
-};
-
 const pages: Record<GradientPage["property"], GradientPage> = {
   "background-gradient": {
     property: "background-gradient",
@@ -70,25 +62,15 @@ const pages: Record<GradientPage["property"], GradientPage> = {
     referenceNote: "CSS keywords, TeaCSS component tokens, scoped overrides, indexed stops, and global keywords for generated border gradients.",
     sourceHint: "border-gradient:linear border-gradient:radial border-gradient:conic border-gradient:repeating-linear border-gradient:repeating-radial border-gradient:repeating-conic g-to/border:left g-0/border:teal-500_0% g-9/border:amber-400_100% g-0-color/border:cyan-500 g-9/border:pink-600_100%",
   },
-  "mask-border-gradient": {
-    property: "mask-border-gradient",
-    typePrefix: "mask-border-gradient",
-    scope: "mask-border",
-    intro: "Generated mask-border gradients use `mask-border-gradient:*` for `mask-border-source` and add a primitive `mask-border-slice:1`.",
-    referenceNote: "CSS keywords, TeaCSS component tokens, scoped overrides, indexed stops, and global keywords for generated mask-border gradients.",
-    sourceHint:
-      "mask-border-gradient:linear mask-border-gradient:radial mask-border-gradient:conic mask-border-gradient:repeating-linear mask-border-gradient:repeating-radial mask-border-gradient:repeating-conic g-to/mask-border:left g-0/mask-border:teal-500_0% g-9/mask-border:amber-400_100% g-0-color/mask-border:cyan-500 g-9/mask-border:pink-600_100%",
-  },
 };
 
 function sampleStyleFor(scope: GradientSurface): CSSProperties {
   if (scope === "bg") return backgroundSampleStyle;
-  if (scope === "border") return borderSampleStyle;
-  return maskBorderSampleStyle;
+  return borderSampleStyle;
 }
 
 function classFor(page: GradientPage, tokens: string) {
-  const setup = page.scope === "border" ? "border-width:6 border-style:solid" : page.scope === "mask-border" ? "border-width:14 border-style:solid bg-color:teal-600" : "";
+  const setup = page.scope === "border" ? "border-width:6 border-style:solid" : "";
   return `${setup} ${tokens}`.trim();
 }
 
@@ -266,8 +248,4 @@ export function BackgroundGradientDemo() {
 
 export function BorderGradientDemo() {
   return <GradientDemo property="border-gradient" />;
-}
-
-export function MaskBorderGradientDemo() {
-  return <GradientDemo property="mask-border-gradient" />;
 }

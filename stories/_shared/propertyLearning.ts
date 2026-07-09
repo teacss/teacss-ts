@@ -32,7 +32,6 @@ const directIntros: Record<string, string> = {
   reset: "Resets nearly all CSS properties on the element through the CSS all property.",
   all: "Resets nearly all CSS properties on the element through a CSS-wide cascade keyword.",
   "background-gradient": "Builds a generated background gradient from `bg-gradient:*` and shared `g-*` component tokens.",
-  "mask-border-gradient": "Builds a generated mask-border-source gradient from `mask-border-gradient:*` and shared `g-*` component tokens.",
   "block-size": "Sets the element's logical block dimension, which follows the writing mode.",
   clear: "Moves an element below earlier floated boxes instead of letting it wrap beside them.",
   "clip-path": "Clips the painted area to a shape, hiding anything outside that path.",
