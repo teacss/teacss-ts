@@ -179,11 +179,14 @@ mask-border-image:repeating-conic
 
 `mask-border-image:*` 输出 `mask-border-source:*-gradient(...)` 或 `repeating-*-gradient(...)`。这个决定只覆盖 `mask-border-source` 的渐变生成。
 
+Raw arbitrary image functions continue to be ordinary arbitrary property values. For example, `bg-image:[linear-gradient(...)]`、`border-image-source:[linear-gradient(...)]`、`mask-image:[radial-gradient(...)]` 和 `mask-border-source:[linear-gradient(...)]` 不进入 `g-*` component assembly,也不读取 `g-*` component tokens。
+
 ### 4.3 Shared `g-*` Components
 
 Source grammar notes:
 
 - [CSS Images 4 gradients](https://drafts.csswg.org/css-images-4/#gradients) allow the same `<color-interpolation-method>` component on linear, radial and conic gradients. Radial gradients additionally accept `<radial-shape> || <radial-size>` plus `at <position>`.
+- [CSS Images 4 color stop lists](https://drafts.csswg.org/css-images-4/#color-stop-syntax) define color stops, optional transition hints, one-position stops and two-position stops. Linear / radial gradients use length-percentage stop positions; conic gradients use angle-percentage stop positions. TeaCSS can still choose a narrower canonical token model for predictability.
 - [CSS Color 4 color interpolation](https://www.w3.org/TR/css-color-4/#interpolation-space) defines `<color-interpolation-method>` as `in <rectangular-color-space>` or `in <polar-color-space> <hue-interpolation-method>?`.
 
 Direction / position:
@@ -277,17 +280,47 @@ g2-at:* = gradient stop position at index 2
 gN-at:* = gradient stop position at any numeric index
 
 g-stops:[<stop-list>] = compact gradient stop list
+g-stops/background:[<stop-list>] = compact background gradient stop list override
+g-stops/border:[<stop-list>] = compact border gradient stop list override
+g-stops/mask:[<stop-list>] = compact mask gradient stop list override
+g-stops/mask-border:[<stop-list>] = compact mask-border gradient stop list override
 ```
 
-Stop 数量不固定。用户可以定义任意数量的 indexed stops,gradient assembly 按 numeric index 排序。默认 stop position 根据排序后的 stop 列表生成:第一个 stop 默认 `0%`,最后一个 stop 默认 `100%`,中间 stop 在两者之间平均分布。用户提供的 `gN-at:*` 会覆盖该 index stop 的默认位置。
+TeaCSS stop model 有两种 authoring form:indexed stops 和 compact `g-stops:[...]`。两者都描述同一个 CSS color stop list,但不应该在同一个 effective surface scope 内混用。Indexed stops 适合可组合、可覆盖的 token;`g-stops:[...]` 适合一次性写完整 stop list,尤其是 conic 分段和 stripe。
 
-`g-stops:[...]` 提供简单 stop-list 写法。整体 stop list 必须用 bracket arbitrary value 包住,这样逗号分隔的多个 stop items 会作为一个 TeaCSS token 处理。每个 item 内继续使用 TeaCSS value escaping 表达 CSS 空格。例如:
+Indexed stop rules:
+
+- Stop 数量不固定。任何 `gN-color:*` 都创建一个 color stop,其中 `N` 是非负整数 index。
+- Indexed stop 按 numeric index 升序组装,不是按 position 排序。`g0`、`g2`、`g10` 可以共存;缺失的 index 不会创建空 stop。
+- `gN-at:*` 不单独创建 stop;它只给同 index 的有效 `gN-color:*` 补位置。如果该 surface scope 没有同 index color,但有 lower-priority scope color fallback,可以附着到 fallback color。
+- `gN-at:*` 只表示一个 stop position,不表示 CSS two-position color stop。需要硬边区间时,使用两个相邻 stop 复用同一个 color。
+- 默认位置由 TeaCSS 按完整 color stop list 的 ordinal 平均生成:第一个 stop 默认 `0%`,最后一个 stop 默认 `100%`,中间 stop 默认按全列表等距分布。显式 `gN-at:*` 只覆盖该 index 的默认位置;如果中间某些 stops 显式设置位置,其他未设置 stops 仍然使用全列表平均默认值,不按显式 anchor 分段重新计算。
+- Stop position 是 gradient-type-aware。Linear / radial surfaces 接受 `<length-percentage>` position;conic surfaces 接受 `<angle-percentage>`、angle 或 `0`。百分比可以跨 linear / radial / conic 复用;角度 stop 应该只用于 conic surface 或 scoped 到 conic surface,避免给 linear / radial 生成无效 CSS。
+
+Compact `g-stops:[...]` rules:
+
+- `g-stops:[...]` 是完整 stop list source。它不和 indexed `gN-color:*` / `gN-at:*` 混用,也不做 item-level merge;同一个 effective surface scope 内同时出现 compact 和 indexed stops 时应视为无效组合。
+- 整体 stop list 必须用 bracket arbitrary value 包住,这样逗号分隔的多个 stop items 会作为一个 TeaCSS token 处理。
+- List 按作者写入顺序组装,不做 numeric sorting。
+- Parser 需要先读取整个 bracket value,再只按 top-level comma 分割 stop items。分割时必须跟踪 parentheses / nested brackets;函数或 nested arbitrary color 内部的 comma 不切断 item。
+- 每个 item 再按 top-level underscore 分成 color 和 optional position。函数参数或 nested bracket 内部的 underscore 只是 TeaCSS value escaping,不分割字段。
+- 每个 color stop item 使用 TeaCSS value escaping 表达 CSS 空格,只支持 `<color>` 或 `<color>_<position>` 两种形态。一个 color 后面不允许跟多个 positions。
+- CSS two-position color stop 不作为 `g-stops:[...]` 的 canonical 形态。需要同色区间时,重复写两个同色 stops,例如 `red-500_0deg,red-500_90deg`。
+- CSS transition hints 不作为第一版 canonical `g-stops` item。需要完整 CSS stop-list grammar 时,使用普通 arbitrary image value,例如 `bg-image:[linear-gradient(...)]`。
+- Palette color、global color keyword 和 arbitrary CSS color 的解析应该复用现有 gradient stop color resolver。复杂 CSS color 如果包含空格,继续使用 TeaCSS underscore escaping;如果包含 comma,必须位于函数或 nested bracket 中,并依赖上面的 depth-aware parsing,不能用简单字符串 split。
+- Position grammar 同 indexed stops 一样 type-aware。Linear / radial compact stops 使用 length-percentage positions;conic compact stops 使用 angle-percentage positions。百分比可复用,角度更适合 scoped 到 conic surface。
+- Compact stops 中未写 position 的 color stop 也使用全列表平均默认值;显式 item position 只覆盖该 item 自己的默认位置。
+
+Examples:
 
 ```txt
-g-stops:[red-500_0deg_90deg,yellow-400_90deg_180deg,green-500_180deg_360deg]
+g-stops:[teal-500,cyan-500,pink-500]
+g-stops:[teal-500_0%,cyan-500_50%,pink-500_100%]
+g-stops:[[rgba(255,0,0,.6)]_0%,blue-500_100%]
+g-stops:[red-500_0deg,red-500_90deg,yellow-400_90deg,yellow-400_180deg,green-500_180deg,green-500_360deg]
 ```
 
-这表示三个 gradient stops,每个 stop 都包含颜色和两个位置。
+最后一个例子用重复同色 stops 表达 conic 硬边分段,避免一个 item 承担多个 positions。
 
 ### 4.4 Scope And Priority
 
@@ -303,7 +336,9 @@ g-*/mask-border = mask-border gradient component override
 
 Global `g-*` tokens serve all gradients at the same time. When multiple gradient surfaces are active, `bg-image:*`, `border-image:*`, `mask-image:*`, and `mask-border-image:*` should all read from the shared `g-*` component set by default.
 
-Surface-scoped tokens have higher priority than global `g-*` only for their own surface. For example, `g0-color/border:*` overrides `g0-color:*` when assembling the border gradient, while background、mask 和 mask-border gradient assembly continues using `g0-color:*` unless those surfaces define their own scoped override.
+All `g-*` components support `/background`、`/border`、`/mask` and `/mask-border` scope suffixes. Scope names use only these full names; no `bg`、`bd`、`mb` or other short aliases.
+
+Surface-scoped tokens have higher priority than global `g-*` only for their own surface. Scoped override is component-level fallback:for example, `g0-color/border:*` overrides `g0-color:*` when assembling the border gradient, while `g1-color:*` can still fall back from global if `g1-color/border:*` is absent. Background、mask 和 mask-border gradient assembly continues using global components unless those surfaces define their own scoped override.
 
 Within the same target component and same scope, last token wins. Direction conflicts are type-aware: `g-angle:*` and `g-to:*` only compete when both define the same linear gradient direction. In conic gradients, `g-angle:*` remains the start angle and `g-to:*` is not consumed.
 
@@ -377,7 +412,8 @@ bg-image:linear g0-color:teal-500 g1-color:cyan-500 g2-color:sky-500 g3-color:vi
 Compact stops:
 
 ```txt
-bg-image:conic g-stops:[red-500_0deg_90deg,yellow-400_90deg_180deg,green-500_180deg_360deg]
+bg-image:conic g-stops:[red-500_0deg,red-500_90deg,yellow-400_90deg,yellow-400_180deg,green-500_180deg,green-500_360deg]
+border-image:linear g-stops/border:[teal-500_0%,pink-500_100%]
 ```
 
 ## 6. Implementation Notes For Later Specs
@@ -393,116 +429,96 @@ bg-image:conic g-stops:[red-500_0deg_90deg,yellow-400_90deg_180deg,green-500_180
 - 实现完成后删除多余测试案例或文件,尤其是旧 alias、重复矩阵和不再服务目标行为的迁移脚手架。
 - 完成 public behavior 更新后,再根据最新规则优化 `conflicts.ts` / merge plugin;预计可以简化。
 
-## 7. Open Questions
+## 7. Confirmed Decisions And Open Questions
 
 ### 7.1 Surface Coverage
 
 已确认: gradient surfaces 为 `background-image`、`border-image-source`、`mask-image`、`mask-border-source` 四个 CSS 属性。`g-*/background`、`g-*/border`、`g-*/mask`、`g-*/mask-border` 只覆盖这四个属性的 gradient assembly,不覆盖其他 CSS 属性。
 
-1. Raw arbitrary image functions 是否只交给 property arbitrary value?
-   - 例如 `bg-image:[linear-gradient(...)]`、`border-image-source:[linear-gradient(...)]`、`mask-image:[radial-gradient(...)]`、`mask-border-source:[linear-gradient(...)]` 是否继续作为普通 arbitrary property value,不进入 gradient component assembly?
+已确认: raw arbitrary image functions 继续作为普通 arbitrary property value,不进入 gradient component assembly。例如 `bg-image:[linear-gradient(...)]`、`border-image-source:[linear-gradient(...)]`、`mask-image:[radial-gradient(...)]`、`mask-border-source:[linear-gradient(...)]` 不读取 `g-*` component。
 
 ### 7.2 Scope Syntax And Priority
 
-2. Scope suffix 是否最终固定为 `g-component/surface:*`?
-   - 示例:`g0-color/border:*`、`g-to/background:*`、`g-space/mask:*`、`g0-color/mask-border:*`。
-   - 需要确认是否所有 `g-*` component 都支持 `/background`、`/border`、`/mask`、`/mask-border`。
+已确认:
 
-3. Scope 名称是否只使用完整词 `background` / `border` / `mask` / `mask-border`,不提供 `bg`、`mb` 等缩写?
-
-4. Scoped override 是否按 component fallback?
-   - 例:`g0-color:* g1-color:* g0-color/border:*` 是否表示 border 只覆盖 stop 0,color stop 1 仍回落到 global?
-
-5. 同一 scope 同一 component 多次出现时是否统一 last token wins?
-   - 目前 linear gradient direction 中的 `g-angle:*` 和 `g-to:*` 已按最后出现的 token 赢。
-   - `g-to:*` 不参与 conic assembly,所以不会覆盖 conic `g-angle:*` start angle。
-   - 建议 spec 统一到所有 `g-*` components。
+- Scope suffix 固定为 `g-component/surface:*`,例如 `g0-color/border:*`、`g-to/background:*`、`g-space/mask:*`、`g0-color/mask-border:*`。
+- 所有 `g-*` components 都支持 `/background`、`/border`、`/mask`、`/mask-border`。
+- Scope 名称只使用完整词 `background` / `border` / `mask` / `mask-border`,不提供 `bg`、`mb` 等缩写。
+- Scoped override 按 component fallback。例:`g0-color:* g1-color:* g0-color/border:*` 表示 border 只覆盖 stop 0,color stop 1 仍回落到 global。
+- 同一 scope 同一 component 多次出现时统一 last token wins。Direction conflicts 继续保持 type-aware:`g-angle:*` 和 `g-to:*` 只在 linear gradient direction 中竞争;`g-to:*` 不参与 conic assembly。
 
 ### 7.3 Stop Model
 
-6. `g-stops:[...]` 与 indexed `gN-color:*` / `gN-at:*` 在同一 scope 中混用时怎么处理?
-   - 方案 A:最后出现的 stop model 赢。
-   - 方案 B:禁止混用,避免 mental model 复杂。
+已确认:
 
-7. `g-stops/surface:[...]` 是否需要支持?
-   - 例如 `g-stops/border:[red-500_0%,blue-500_100%]`。
-
-8. Partial explicit stop positions 如何影响其他默认位置?
-    - 当前记录是:未设置位置的 stop 按 sorted stop list 平均分布。
-    - 需要确认如果中间某些 stop 显式设置位置,其他未设置 stop 是否仍按全列表平均位置,还是按显式 anchor 分段平均。
-
-9. 是否允许孤立 `gN-at:*`?
-    - 方案 A:没有对应 `gN-color:*` 时忽略。
-    - 方案 B:不匹配,不生成。
-    - 方案 C:允许,但只有搭配 global/scoped color fallback 才生效。
-
-10. `g-stops:[...]` item 是否允许一个颜色后跟一个或两个位置?
-    - 例如 `red-500_20%` 和 `red-500_0deg_90deg` 都允许吗?
-
-11. `g-stops:[...]` 如何处理复杂颜色或函数值中的逗号?
-    - 虽然整体 stop list 已经使用 bracket arbitrary value,内部颜色函数逗号仍需要明确解析/escaping 规则。
+- `g-stops:[...]` 与 indexed `gN-color:*` / `gN-at:*` 禁止在同一个 effective surface scope 内混用。
+- `g-stops/surface:[...]` 需要支持,例如 `g-stops/border:[red-500_0%,blue-500_100%]`。
+- 如果中间某些 stops 显式设置位置,其他未设置 stops 仍按全列表平均默认位置,不按显式 anchor 分段平均。
+- 允许孤立 `gN-at:*`,但只有搭配 global/scoped color fallback 才生效。
+- `g-stops:[...]` item 不允许一个颜色后跟多个 positions,只允许 `<color>` 或 `<color>_<position>`。
+- 整体 stop list 使用 bracket arbitrary value;内部颜色函数逗号通过 nested function / bracket aware parsing 保留,不能用简单 comma split。
 
 ### 7.4 Value Grammar
 
-12. `g-angle:*` 的 number 是否默认 `deg`?
+1. `g-angle:*` 的 number 是否默认 `deg`?
     - 例:`g-angle:45` 是否等于 `45deg`。
     - 是否同时允许 `45deg`、`0.25turn`、`1rad`、`100grad`?
 
-13. `g-to:*` 是否支持全部 CSS linear-gradient side-or-corner values?
+2. `g-to:*` 是否支持全部 CSS linear-gradient side-or-corner values?
     - 例:`right`、`bottom`、`bottom-right`。
     - 不提供 `r`、`br` 这类 TeaCSS direction code。
 
-14. `g-at:*` 的 unbracketed forms 到什么程度?
+3. `g-at:*` 的 unbracketed forms 到什么程度?
     - 已确认方向:`center`、`right`、`top-right`、`50%_75%`。
     - 需要确认 `left_2rem_top_25%` 这类复杂 CSS position 是否也允许 unbracketed,还是必须 bracket。
 
-15. `g-size:*` compound values 是否只支持 bracket arbitrary?
+4. `g-size:*` compound values 是否只支持 bracket arbitrary?
     - 值域已经覆盖 CSS Images 4 `<radial-size>`。
     - 需要确认是否只允许 `g-size:[40px_60%]`、`g-size:[closest-side_farthest-side]`,还是也允许 unbracketed `g-size:40px_60%`。
 
-16. `g-shape:*` / `g-size:*` 无效 radial 组合如何处理?
+5. `g-shape:*` / `g-size:*` 无效 radial 组合如何处理?
     - 例如 `g-shape:circle g-size:[40px_60%]` 在 CSS 中无效。
     - 方案 A:不匹配 / 不生成该 radial gradient。
     - 方案 B:让浏览器处理无效 CSS。
     - 建议倾向方案 A,保持 TeaCSS 输出可预测。
 
-17. `g-hue:*` 与 rectangular color space 同时出现时如何处理?
+6. `g-hue:*` 与 rectangular color space 同时出现时如何处理?
     - 例如 `g-space:srgb g-hue:longer`。
     - 方案 A:不匹配 / 不生成。
     - 方案 B:忽略 `g-hue:*`,只输出 `in srgb`。
     - 建议倾向方案 A,避免用户以为 hue strategy 已生效。
 
-18. 是否所有 CSS Color 4 color spaces 都进入第一版实现?
+7. 是否所有 CSS Color 4 color spaces 都进入第一版实现?
     - 讨论稿现在按完整 CSS Color 4 值域记录,包括 `display-p3-linear`。
     - 当前旧 helper 已覆盖大多数值,但实现时需要确认 helper 常量与这份完整列表一致。
 
 ### 7.5 Existing Token Removal
 
-19. 是否完全删除旧 `bg-linear` / `border-linear` / `mask-linear` type-in-prefix family?
+8. 是否完全删除旧 `bg-linear` / `border-linear` / `mask-linear` type-in-prefix family?
 
-20. 是否完全删除旧 `from/via/to` stop model?
+9. 是否完全删除旧 `from/via/to` stop model?
     - 例如 `bg-from:*`、`bg-via:*`、`bg-to:*`、`border-from:*`。
 
-21. 旧 interpolation modifier 是否完全删除?
+10. 旧 interpolation modifier 是否完全删除?
     - 例如 `bg-linear:oklch`、`bg-linear:45/oklch`、`bg-conic:hsl-longer`。
     - 新方向倾向统一为 `g-space:*` + `g-hue:*`。
 
 ### 7.6 Source Property Merge Behavior
 
-22. `border-image:*` 与普通 `border-image-source:*` 的 conflict group 如何划分?
+11. `border-image:*` 与普通 `border-image-source:*` 的 conflict group 如何划分?
 
-23. `mask-border-image:*` 与普通 `mask-border-source:*` 的 conflict group 如何划分?
+12. `mask-border-image:*` 与普通 `mask-border-source:*` 的 conflict group 如何划分?
 
-24. `bg-image:*` gradient type 与普通 `bg-image:[...]` non-gradient image value 如何 merge?
+13. `bg-image:*` gradient type 与普通 `bg-image:[...]` non-gradient image value 如何 merge?
 
-25. `mask-image:*` gradient type 与普通 `mask-image:[...]` non-gradient image value 如何 merge?
+14. `mask-image:*` gradient type 与普通 `mask-image:[...]` non-gradient image value 如何 merge?
 
 ### 7.7 Activation And Multi-Layer
 
-26. 单独写 `g-*` 而没有 active surface type token 时是否输出任何 CSS?
+15. 单独写 `g-*` 而没有 active surface type token 时是否输出任何 CSS?
     - 建议:不输出 gradient image,避免 orphan variables 成为 public behavior。
 
-27. 同一 surface 是否支持多个 gradient layers?
+16. 同一 surface 是否支持多个 gradient layers?
     - 当前讨论更像 single gradient assembly。
     - 如果未来支持多层,需要新的 layer index 或 list grammar,不建议混入第一版。
 
