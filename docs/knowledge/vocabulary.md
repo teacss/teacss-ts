@@ -31,8 +31,8 @@ Group order:
 - [contents](#contents)
 - [speech](#speech)
 - [gradients](#gradients)
-- [masking](#masking)
 - [backgrounds](#backgrounds)
+- [masking](#masking)
 - [borders](#borders)
 - [outlines](#outlines)
 - [dividers](#dividers)
@@ -3760,6 +3760,155 @@ Group order:
 | `g-to/border:bottom` | `--T-g-border-linear:to bottom;` |
 | … | Storybook 展示剩余 286 条生成示例 |
 
+## backgrounds
+
+### background-color
+
+| 名称 | 结果 |
+|---|---|
+| `bg-color:gray-100` | `background-color:var(--color-gray-100);` |
+| `bg-color:gray-150` | `background-color:var(--color-gray-150);` |
+| `bg-color:gray-200` | `background-color:var(--color-gray-200);` |
+| `bg-color:gray-300` | `background-color:var(--color-gray-300);` |
+| `bg-color:gray-400` | `background-color:var(--color-gray-400);` |
+| `bg-color:gray-500` | `background-color:var(--color-gray-500);` |
+| `bg-color:gray-600` | `background-color:var(--color-gray-600);` |
+| `bg-color:gray-700` | `background-color:var(--color-gray-700);` |
+| `bg-color:gray-800` | `background-color:var(--color-gray-800);` |
+| … | Storybook 展示剩余 367 条生成示例 |
+
+### background-image
+
+| 名称 | 结果 |
+|---|---|
+| `bg-image:none` | `background-image:none;` |
+
+### background-position
+
+| 名称 | 结果 |
+|---|---|
+| `bg-position:top` | `background-position:top;` |
+| `bg-position:bottom` | `background-position:bottom;` |
+| `bg-position:left` | `background-position:left;` |
+| `bg-position:right` | `background-position:right;` |
+| `bg-position:center` | `background-position:center;` |
+| `bg-position:top-left` | `background-position:top left;` |
+| `bg-position:top-right` | `background-position:top right;` |
+| `bg-position:bottom-left` | `background-position:bottom left;` |
+| `bg-position:bottom-right` | `background-position:bottom right;` |
+| … | Storybook 展示剩余 5 条生成示例 |
+
+### background-position-x
+
+| 名称 | 结果 |
+|---|---|
+| `bg-position-x:left` | `background-position-x:left;` |
+| `bg-position-x:center` | `background-position-x:center;` |
+| `bg-position-x:right` | `background-position-x:right;` |
+| `bg-position-x:inherit` | `background-position-x:inherit;` |
+| `bg-position-x:initial` | `background-position-x:initial;` |
+| `bg-position-x:revert` | `background-position-x:revert;` |
+| `bg-position-x:revert-layer` | `background-position-x:revert-layer;` |
+| `bg-position-x:unset` | `background-position-x:unset;` |
+| `bg-position-x:[left_2rem]` | `background-position-x:left 2rem;` |
+
+### background-position-y
+
+| 名称 | 结果 |
+|---|---|
+| `bg-position-y:top` | `background-position-y:top;` |
+| `bg-position-y:center` | `background-position-y:center;` |
+| `bg-position-y:bottom` | `background-position-y:bottom;` |
+| `bg-position-y:inherit` | `background-position-y:inherit;` |
+| `bg-position-y:initial` | `background-position-y:initial;` |
+| `bg-position-y:revert` | `background-position-y:revert;` |
+| `bg-position-y:revert-layer` | `background-position-y:revert-layer;` |
+| `bg-position-y:unset` | `background-position-y:unset;` |
+| `bg-position-y:[top_10%]` | `background-position-y:top 10%;` |
+
+### background-position-inline
+
+| 名称 | 结果 |
+|---|---|
+| `bg-position-a:start` | `background-position-inline:start;` |
+| `bg-position-a:end` | `background-position-inline:end;` |
+| `bg-position-a:center` | `background-position-inline:center;` |
+| `bg-position-a:inherit` | `background-position-inline:inherit;` |
+| `bg-position-a:initial` | `background-position-inline:initial;` |
+| `bg-position-a:revert` | `background-position-inline:revert;` |
+| `bg-position-a:revert-layer` | `background-position-inline:revert-layer;` |
+| `bg-position-a:unset` | `background-position-inline:unset;` |
+| `bg-position-a:[start_2rem]` | `background-position-inline:start 2rem;` |
+
+### background-position-block
+
+| 名称 | 结果 |
+|---|---|
+| `bg-position-c:start` | `background-position-block:start;` |
+| `bg-position-c:end` | `background-position-block:end;` |
+| `bg-position-c:center` | `background-position-block:center;` |
+| `bg-position-c:inherit` | `background-position-block:inherit;` |
+| `bg-position-c:initial` | `background-position-block:initial;` |
+| `bg-position-c:revert` | `background-position-block:revert;` |
+| `bg-position-c:revert-layer` | `background-position-block:revert-layer;` |
+| `bg-position-c:unset` | `background-position-block:unset;` |
+| `bg-position-c:[end_10%]` | `background-position-block:end 10%;` |
+
+### background-size
+
+| 名称 | 结果 |
+|---|---|
+| `bg-size:auto` | `background-size:auto;` |
+| `bg-size:cover` | `background-size:cover;` |
+| `bg-size:contain` | `background-size:contain;` |
+| `bg-size:full` | `background-size:100%;` |
+
+### background-repeat
+
+| 名称 | 结果 |
+|---|---|
+| `bg-repeat:repeat` | `background-repeat:repeat;` |
+| `bg-repeat:repeat-x` | `background-repeat:repeat-x;` |
+| `bg-repeat:repeat-y` | `background-repeat:repeat-y;` |
+| `bg-repeat:no-repeat` | `background-repeat:no-repeat;` |
+| `bg-repeat:space` | `background-repeat:space;` |
+| `bg-repeat:round` | `background-repeat:round;` |
+| `bg-repeat:both` | `background-repeat:repeat;` |
+| `bg-repeat:x` | `background-repeat:repeat-x;` |
+| `bg-repeat:y` | `background-repeat:repeat-y;` |
+| … | Storybook 展示剩余 1 条生成示例 |
+
+### background-attachment
+
+| 名称 | 结果 |
+|---|---|
+| `bg-attachment:fixed` | `background-attachment:fixed;` |
+| `bg-attachment:local` | `background-attachment:local;` |
+| `bg-attachment:scroll` | `background-attachment:scroll;` |
+
+### background-origin
+
+| 名称 | 结果 |
+|---|---|
+| `bg-origin:border-box` | `background-origin:border-box;` |
+| `bg-origin:padding-box` | `background-origin:padding-box;` |
+| `bg-origin:content-box` | `background-origin:content-box;` |
+| `bg-origin:border` | `background-origin:border-box;` |
+| `bg-origin:padding` | `background-origin:padding-box;` |
+| `bg-origin:content` | `background-origin:content-box;` |
+
+### background-clip
+
+| 名称 | 结果 |
+|---|---|
+| `bg-clip:border-box` | `background-clip:border-box;` |
+| `bg-clip:padding-box` | `background-clip:padding-box;` |
+| `bg-clip:content-box` | `background-clip:content-box;` |
+| `bg-clip:text` | `background-clip:text;` |
+| `bg-clip:border` | `background-clip:border-box;` |
+| `bg-clip:padding` | `background-clip:padding-box;` |
+| `bg-clip:content` | `background-clip:content-box;` |
+
 ## masking
 
 ### clip-path
@@ -3931,155 +4080,6 @@ Group order:
 | `mask-b-to:transparent` | `mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-bottom:linear-gradient(to bottom, var(--T-mask-bottom-from-color) var(--T-mask-bottom-from-position), var(--T-mask-bottom-to-color) var(--T-mask-bottom-to-position));--T-mask-bottom-to-color:transparent;` |
 | `mask-l-from:black` | `mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-left:linear-gradient(to left, var(--T-mask-left-from-color) var(--T-mask-left-from-position), var(--T-mask-left-to-color) var(--T-mask-left-to-position));--T-mask-left-from-color:black;` |
 | … | Storybook 展示剩余 15 条生成示例 |
-
-## backgrounds
-
-### background-color
-
-| 名称 | 结果 |
-|---|---|
-| `bg-color:gray-100` | `background-color:var(--color-gray-100);` |
-| `bg-color:gray-150` | `background-color:var(--color-gray-150);` |
-| `bg-color:gray-200` | `background-color:var(--color-gray-200);` |
-| `bg-color:gray-300` | `background-color:var(--color-gray-300);` |
-| `bg-color:gray-400` | `background-color:var(--color-gray-400);` |
-| `bg-color:gray-500` | `background-color:var(--color-gray-500);` |
-| `bg-color:gray-600` | `background-color:var(--color-gray-600);` |
-| `bg-color:gray-700` | `background-color:var(--color-gray-700);` |
-| `bg-color:gray-800` | `background-color:var(--color-gray-800);` |
-| … | Storybook 展示剩余 367 条生成示例 |
-
-### background-image
-
-| 名称 | 结果 |
-|---|---|
-| `bg-image:none` | `background-image:none;` |
-
-### background-position
-
-| 名称 | 结果 |
-|---|---|
-| `bg-position:top` | `background-position:top;` |
-| `bg-position:bottom` | `background-position:bottom;` |
-| `bg-position:left` | `background-position:left;` |
-| `bg-position:right` | `background-position:right;` |
-| `bg-position:center` | `background-position:center;` |
-| `bg-position:top-left` | `background-position:top left;` |
-| `bg-position:top-right` | `background-position:top right;` |
-| `bg-position:bottom-left` | `background-position:bottom left;` |
-| `bg-position:bottom-right` | `background-position:bottom right;` |
-| … | Storybook 展示剩余 5 条生成示例 |
-
-### background-position-x
-
-| 名称 | 结果 |
-|---|---|
-| `bg-position-x:left` | `background-position-x:left;` |
-| `bg-position-x:center` | `background-position-x:center;` |
-| `bg-position-x:right` | `background-position-x:right;` |
-| `bg-position-x:inherit` | `background-position-x:inherit;` |
-| `bg-position-x:initial` | `background-position-x:initial;` |
-| `bg-position-x:revert` | `background-position-x:revert;` |
-| `bg-position-x:revert-layer` | `background-position-x:revert-layer;` |
-| `bg-position-x:unset` | `background-position-x:unset;` |
-| `bg-position-x:[left_2rem]` | `background-position-x:left 2rem;` |
-
-### background-position-y
-
-| 名称 | 结果 |
-|---|---|
-| `bg-position-y:top` | `background-position-y:top;` |
-| `bg-position-y:center` | `background-position-y:center;` |
-| `bg-position-y:bottom` | `background-position-y:bottom;` |
-| `bg-position-y:inherit` | `background-position-y:inherit;` |
-| `bg-position-y:initial` | `background-position-y:initial;` |
-| `bg-position-y:revert` | `background-position-y:revert;` |
-| `bg-position-y:revert-layer` | `background-position-y:revert-layer;` |
-| `bg-position-y:unset` | `background-position-y:unset;` |
-| `bg-position-y:[top_10%]` | `background-position-y:top 10%;` |
-
-### background-position-inline
-
-| 名称 | 结果 |
-|---|---|
-| `bg-position-a:start` | `background-position-inline:start;` |
-| `bg-position-a:end` | `background-position-inline:end;` |
-| `bg-position-a:center` | `background-position-inline:center;` |
-| `bg-position-a:inherit` | `background-position-inline:inherit;` |
-| `bg-position-a:initial` | `background-position-inline:initial;` |
-| `bg-position-a:revert` | `background-position-inline:revert;` |
-| `bg-position-a:revert-layer` | `background-position-inline:revert-layer;` |
-| `bg-position-a:unset` | `background-position-inline:unset;` |
-| `bg-position-a:[start_2rem]` | `background-position-inline:start 2rem;` |
-
-### background-position-block
-
-| 名称 | 结果 |
-|---|---|
-| `bg-position-c:start` | `background-position-block:start;` |
-| `bg-position-c:end` | `background-position-block:end;` |
-| `bg-position-c:center` | `background-position-block:center;` |
-| `bg-position-c:inherit` | `background-position-block:inherit;` |
-| `bg-position-c:initial` | `background-position-block:initial;` |
-| `bg-position-c:revert` | `background-position-block:revert;` |
-| `bg-position-c:revert-layer` | `background-position-block:revert-layer;` |
-| `bg-position-c:unset` | `background-position-block:unset;` |
-| `bg-position-c:[end_10%]` | `background-position-block:end 10%;` |
-
-### background-size
-
-| 名称 | 结果 |
-|---|---|
-| `bg-size:auto` | `background-size:auto;` |
-| `bg-size:cover` | `background-size:cover;` |
-| `bg-size:contain` | `background-size:contain;` |
-| `bg-size:full` | `background-size:100%;` |
-
-### background-repeat
-
-| 名称 | 结果 |
-|---|---|
-| `bg-repeat:repeat` | `background-repeat:repeat;` |
-| `bg-repeat:repeat-x` | `background-repeat:repeat-x;` |
-| `bg-repeat:repeat-y` | `background-repeat:repeat-y;` |
-| `bg-repeat:no-repeat` | `background-repeat:no-repeat;` |
-| `bg-repeat:space` | `background-repeat:space;` |
-| `bg-repeat:round` | `background-repeat:round;` |
-| `bg-repeat:both` | `background-repeat:repeat;` |
-| `bg-repeat:x` | `background-repeat:repeat-x;` |
-| `bg-repeat:y` | `background-repeat:repeat-y;` |
-| … | Storybook 展示剩余 1 条生成示例 |
-
-### background-attachment
-
-| 名称 | 结果 |
-|---|---|
-| `bg-attachment:fixed` | `background-attachment:fixed;` |
-| `bg-attachment:local` | `background-attachment:local;` |
-| `bg-attachment:scroll` | `background-attachment:scroll;` |
-
-### background-origin
-
-| 名称 | 结果 |
-|---|---|
-| `bg-origin:border-box` | `background-origin:border-box;` |
-| `bg-origin:padding-box` | `background-origin:padding-box;` |
-| `bg-origin:content-box` | `background-origin:content-box;` |
-| `bg-origin:border` | `background-origin:border-box;` |
-| `bg-origin:padding` | `background-origin:padding-box;` |
-| `bg-origin:content` | `background-origin:content-box;` |
-
-### background-clip
-
-| 名称 | 结果 |
-|---|---|
-| `bg-clip:border-box` | `background-clip:border-box;` |
-| `bg-clip:padding-box` | `background-clip:padding-box;` |
-| `bg-clip:content-box` | `background-clip:content-box;` |
-| `bg-clip:text` | `background-clip:text;` |
-| `bg-clip:border` | `background-clip:border-box;` |
-| `bg-clip:padding` | `background-clip:padding-box;` |
-| `bg-clip:content` | `background-clip:content-box;` |
 
 ## borders
 

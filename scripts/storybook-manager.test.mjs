@@ -11,6 +11,12 @@ describe("Storybook manager config", () => {
 });
 
 describe("Storybook preview config", () => {
+  it("places masking after backgrounds in the standard sidebar", () => {
+    const source = readFileSync(".storybook/preview.tsx", "utf8");
+
+    expect(/"gradients",\s*"backgrounds",\s*"masking",\s*"borders"/.test(source)).toEqual(true);
+  });
+
   it("redirects old gutter story ids without indexing legacy stories", () => {
     const source = readFileSync(".storybook/main.ts", "utf8");
 

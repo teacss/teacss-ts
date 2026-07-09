@@ -487,6 +487,21 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "border-gradient", prefixes: gradientMiddleStopPrefixes.map((prefix) => `${prefix}/border`), values: ["none"] },
   ],
 
+  backgrounds: [
+    { property: "background-color", prefixes: ["bg-color"], values: colorValues },
+    { property: "background-image", prefixes: ["bg-image"], values: c.backgroundImageValues },
+    { property: "background-position", prefixes: ["bg-position"], values: [...c.backgroundPositionValues, ...c.placementKeywords] },
+    { property: "background-position-x", prefixes: ["bg-position-x"], values: [...c.backgroundPositionXValues, "[left_2rem]"] },
+    { property: "background-position-y", prefixes: ["bg-position-y"], values: [...c.backgroundPositionYValues, "[top_10%]"] },
+    { property: "background-position-inline", prefixes: ["bg-position-a"], values: [...c.backgroundPositionLogicalValues, "[start_2rem]"] },
+    { property: "background-position-block", prefixes: ["bg-position-c"], values: [...c.backgroundPositionLogicalValues, "[end_10%]"] },
+    { property: "background-size", prefixes: ["bg-size"], values: c.backgroundSizeValues },
+    { property: "background-repeat", prefixes: ["bg-repeat"], values: c.backgroundRepeatValues },
+    { property: "background-attachment", prefixes: ["bg-attachment"], values: c.backgroundAttachmentValues },
+    { property: "background-origin", prefixes: ["bg-origin"], values: c.backgroundOriginValues },
+    { property: "background-clip", prefixes: ["bg-clip"], values: c.backgroundClipValues },
+  ],
+
   masking: [
     { property: "clip-path", prefixes: ["clip-path"], values: ["none", "[circle(50%)]", "[inset(10%)]", "[polygon(0_0,100%_0,50%_100%)]", "inherit"] },
     { property: "mask-image", prefixes: ["mask-image"], values: c.maskImageValues },
@@ -510,21 +525,6 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "mask-conic", prefixes: ["mask-conic-at"], values: [...c.placementKeywords] },
     { property: "mask-conic", prefixes: ["mask-conic-from", "mask-conic-via", "mask-conic-to"], values: ["black", "transparent", "white", "current"] },
     { property: "mask-edges", prefixes: ["mask-t-from", "mask-t-to", "mask-b-from", "mask-b-to", "mask-l-from", "mask-l-to", "mask-r-from", "mask-r-to", "mask-x-from", "mask-x-to", "mask-y-from", "mask-y-to"], values: ["black", "transparent"] },
-  ],
-
-  backgrounds: [
-    { property: "background-color", prefixes: ["bg-color"], values: colorValues },
-    { property: "background-image", prefixes: ["bg-image"], values: c.backgroundImageValues },
-    { property: "background-position", prefixes: ["bg-position"], values: [...c.backgroundPositionValues, ...c.placementKeywords] },
-    { property: "background-position-x", prefixes: ["bg-position-x"], values: [...c.backgroundPositionXValues, "[left_2rem]"] },
-    { property: "background-position-y", prefixes: ["bg-position-y"], values: [...c.backgroundPositionYValues, "[top_10%]"] },
-    { property: "background-position-inline", prefixes: ["bg-position-a"], values: [...c.backgroundPositionLogicalValues, "[start_2rem]"] },
-    { property: "background-position-block", prefixes: ["bg-position-c"], values: [...c.backgroundPositionLogicalValues, "[end_10%]"] },
-    { property: "background-size", prefixes: ["bg-size"], values: c.backgroundSizeValues },
-    { property: "background-repeat", prefixes: ["bg-repeat"], values: c.backgroundRepeatValues },
-    { property: "background-attachment", prefixes: ["bg-attachment"], values: c.backgroundAttachmentValues },
-    { property: "background-origin", prefixes: ["bg-origin"], values: c.backgroundOriginValues },
-    { property: "background-clip", prefixes: ["bg-clip"], values: c.backgroundClipValues },
   ],
 
   borders: [
