@@ -1,10 +1,10 @@
 # Gradient stops use explicit fields
 
-Status: accepted; implementation pending
+Status: accepted and implemented
 
 ## Context
 
-The implemented `g-<index>:<color>_<position>` shorthand combines two independently meaningful fields and uses a different index shape from the desired canonical vocabulary.
+The previous `g-<index>:<color>_<position>` shorthand combined two independently meaningful fields and used a different index shape from the canonical vocabulary.
 
 ## Decision
 
@@ -15,7 +15,7 @@ Gradient stops will expose only `g<index>-color:<color>` and `g<index>-at:<posit
 - Stop color and position are independently readable, generated, validated, and merged.
 - A fully specified stop uses two tokens instead of one.
 - Middle stops are present when an explicit field is authored and are omitted by leaving both fields unauthored.
-- The runtime, tests, generated vocabulary, Storybook, docs, and published TeaCSS skill must migrate together before the old syntax is removed.
+- The runtime, tests, generated vocabulary, Storybook, docs, and published TeaCSS skill migrated together; the old syntax is removed.
 
 ## Alternatives considered
 

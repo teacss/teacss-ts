@@ -3602,7 +3602,7 @@ Group order:
 | `g-to:top` | `--T-g-linear:to top;` |
 | `g-to:right` | `--T-g-linear:to right;` |
 | `g-to:bottom` | `--T-g-linear:to bottom;` |
-| … | Storybook 展示剩余 575 条生成示例 |
+| … | Storybook 展示剩余 419 条生成示例 |
 
 ### border-gradient
 
@@ -3617,7 +3617,7 @@ Group order:
 | `g-to/border:top` | `--T-g-border-linear:to top;` |
 | `g-to/border:right` | `--T-g-border-linear:to right;` |
 | `g-to/border:bottom` | `--T-g-border-linear:to bottom;` |
-| … | Storybook 展示剩余 286 条生成示例 |
+| … | Storybook 展示剩余 208 条生成示例 |
 
 ## backgrounds
 

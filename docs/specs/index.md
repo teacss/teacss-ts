@@ -18,4 +18,4 @@ The current v0 language and status overview lives in [`docs/proposals/v00-teacss
 
 | Spec | Status | Priority | Summary |
 |---|---|---|---|
-| [v00.01-gradient-assembly.md](./v00.01-gradient-assembly.md) | accepted; stop syntax revision pending | P1 | Shared generated gradient assembly with explicit `g<index>-color:*` / `g<index>-at:*` stop fields. |
+| [v00.01-gradient-assembly.md](./v00.01-gradient-assembly.md) | accepted | P1 | Shared generated gradient assembly with explicit `g<index>-color:*` / `g<index>-at:*` stop fields. |

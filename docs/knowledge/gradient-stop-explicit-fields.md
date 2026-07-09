@@ -1,12 +1,12 @@
 # Gradient stop explicit-field syntax
 
-Status: accepted direction, implementation pending
+Status: implemented
 
 Date: 2026-07-10
 
 ## Context
 
-The implemented gradient assembly currently accepts compact stop tokens such as `g-0:teal-500_0%`. That form combines the stop color and position behind an underscore delimiter, while the separate field forms use a different index spelling (`g-0-color:*` and `g-0-at:*`). The combination saves one token but makes the grammar harder to scan, generate, validate, and edit independently.
+The previous gradient assembly accepted compact stop tokens such as `g-0:teal-500_0%`. That form combined the stop color and position behind an underscore delimiter, while the separate field forms used a different index spelling (`g-0-color:*` and `g-0-at:*`). The combination saved one token but made the grammar harder to scan, generate, validate, and edit independently.
 
 TeaCSS prioritizes predictable output and low mental overhead over brevity. Gradient stops should therefore expose their two fields directly and use one spelling for every index.
 
@@ -59,15 +59,15 @@ Indexes `0` and `9` remain active by default. A middle index becomes active when
 - All indexes use the same `g<index>-<field>` shape.
 - Merge conflicts remain field-level and are visible from the class names.
 
-## Migration boundary
+## Implementation status
 
-This is an accepted target, not a claim about the current runtime. The implementation still supports the older `g-<index>` forms until the gradient rule, tests, generated vocabulary, Storybook examples, package documentation, and external TeaCSS skill are migrated together.
+The runtime, merge plugin, rule tests, generated vocabulary, Storybook examples, package documentation, VS Code preview, and external TeaCSS skill use the explicit field syntax. The old `g-<index>` forms no longer match.
 
-The implementation change should proceed in verifiable slices:
+The migration was completed in verifiable slices:
 
-1. Add and test the explicit `g<index>-color:*` and `g<index>-at:*` parser and merge behavior.
-2. Migrate repository-owned examples and generated references.
-3. Confirm no repository consumer depends on `g-<index>:*`, `g-<index>-color:*`, `g-<index>-at:*`, or `g-<middle-index>:none`.
-4. Remove those old forms and add negative matching coverage.
+1. Added and tested the explicit `g<index>-color:*` and `g<index>-at:*` parser and merge behavior.
+2. Migrated repository-owned examples and generated references.
+3. Confirmed no runtime consumer depends on `g-<index>:*`, `g-<index>-color:*`, `g-<index>-at:*`, or `g-<middle-index>:none`.
+4. Removed those old forms and added negative matching coverage.
 
 No permanent compatibility alias is planned.
