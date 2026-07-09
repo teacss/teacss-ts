@@ -154,7 +154,7 @@ border-image:repeating-conic
 
 `border-image:*` 输出 `border-image-source:*-gradient(...)` 或 `repeating-*-gradient(...)`。是否继续默认输出 `border-image-slice:1` 仍待确认。
 
-Mask type token 仍待确认。如果 mask gradients 也进入同一声明式模型,候选形式是:
+Mask type token 进入同一声明式模型,覆盖 `mask-image` 的 gradient image 生成:
 
 ```txt
 mask-image:linear
@@ -164,6 +164,10 @@ mask-image:repeating-linear
 mask-image:repeating-radial
 mask-image:repeating-conic
 ```
+
+`mask-image:*` 输出 `mask-image:*-gradient(...)` 或 `repeating-*-gradient(...)`。这个决定只覆盖 `mask-image` 的渐变生成;`mask-mode`、`mask-size`、`mask-position`、`mask-repeat`、`mask-composite` 等仍保留为各自 CSS property family,不并入 `g-*` component model。
+
+`mask-x/y/t/r/b/l-from/to` 继续作为 physical edge mask / fade convenience family,不参与通用 `g-*` assembly,也不新增 logical 方向形式。
 
 ### 4.3 Shared `g-*` Components
 
@@ -282,6 +286,13 @@ border-image:linear g-to:right g0-color:teal-500 g1-color:pink-500
 border-image:repeating-conic g-angle:45 g-at:center g-space:oklch g0-color:cyan-500 g1-color:pink-500
 ```
 
+Mask gradient:
+
+```txt
+mask-image:linear g-to:bottom g0-color:black g1-color:transparent
+mask-image:radial g-shape:circle g-at:center g0-color:black g1-color:transparent
+```
+
 Shared global gradient components with border overrides:
 
 ```txt
@@ -318,112 +329,108 @@ bg-image:conic g-stops:[red-500_0deg_90deg,yellow-400_90deg_180deg,green-500_180
 
 ### 7.1 Surface Coverage
 
-1. Mask gradients 是否完全切到 `mask-image:linear/radial/conic/repeating-*`?
-   - 如果是,`g-*/mask` 就是完整 surface override。
-   - 如果不是,`g-*/mask` 只作为 future reservation 或 mask-only bridge。
+已确认: mask gradients 覆盖 `mask-image:linear/radial/conic/repeating-*` 的渐变生成。`g-*/mask` 是 mask-image surface override,但不覆盖其他 mask properties。
 
-2. `mask-x/y/t/r/b/l-from/to` edge mask 是否完全保持旧 family,不参与通用 `g-*` model?
-
-3. Raw arbitrary image functions 是否只交给 property arbitrary value?
+1. Raw arbitrary image functions 是否只交给 property arbitrary value?
    - 例如 `bg-image:[linear-gradient(...)]`、`mask-image:[radial-gradient(...)]` 是否继续作为普通 arbitrary property value,不进入 gradient component assembly?
 
 ### 7.2 Scope Syntax And Priority
 
-4. Scope suffix 是否最终固定为 `g-component/surface:*`?
+2. Scope suffix 是否最终固定为 `g-component/surface:*`?
    - 示例:`g0-color/border:*`、`g-to/background:*`、`g-space/mask:*`。
    - 需要确认是否所有 `g-*` component 都支持 `/background`、`/border`、`/mask`。
 
-5. Scope 名称是否只使用完整词 `background` / `border` / `mask`,不提供 `bg` 等缩写?
+3. Scope 名称是否只使用完整词 `background` / `border` / `mask`,不提供 `bg` 等缩写?
 
-6. Scoped override 是否按 component fallback?
+4. Scoped override 是否按 component fallback?
    - 例:`g0-color:* g1-color:* g0-color/border:*` 是否表示 border 只覆盖 stop 0,color stop 1 仍回落到 global?
 
-7. 同一 scope 同一 component 多次出现时是否统一 last token wins?
+5. 同一 scope 同一 component 多次出现时是否统一 last token wins?
    - 目前 linear gradient direction 中的 `g-angle:*` 和 `g-to:*` 已按最后出现的 token 赢。
    - `g-to:*` 不参与 conic assembly,所以不会覆盖 conic `g-angle:*` start angle。
    - 建议 spec 统一到所有 `g-*` components。
 
 ### 7.3 Stop Model
 
-8. `g-stops:[...]` 与 indexed `gN-color:*` / `gN-at:*` 在同一 scope 中混用时怎么处理?
+6. `g-stops:[...]` 与 indexed `gN-color:*` / `gN-at:*` 在同一 scope 中混用时怎么处理?
    - 方案 A:最后出现的 stop model 赢。
    - 方案 B:禁止混用,避免 mental model 复杂。
 
-9. `g-stops/surface:[...]` 是否需要支持?
+7. `g-stops/surface:[...]` 是否需要支持?
    - 例如 `g-stops/border:[red-500_0%,blue-500_100%]`。
 
-10. Partial explicit stop positions 如何影响其他默认位置?
+8. Partial explicit stop positions 如何影响其他默认位置?
     - 当前记录是:未设置位置的 stop 按 sorted stop list 平均分布。
     - 需要确认如果中间某些 stop 显式设置位置,其他未设置 stop 是否仍按全列表平均位置,还是按显式 anchor 分段平均。
 
-11. 是否允许孤立 `gN-at:*`?
+9. 是否允许孤立 `gN-at:*`?
     - 方案 A:没有对应 `gN-color:*` 时忽略。
     - 方案 B:不匹配,不生成。
     - 方案 C:允许,但只有搭配 global/scoped color fallback 才生效。
 
-12. `g-stops:[...]` item 是否允许一个颜色后跟一个或两个位置?
+10. `g-stops:[...]` item 是否允许一个颜色后跟一个或两个位置?
     - 例如 `red-500_20%` 和 `red-500_0deg_90deg` 都允许吗?
 
-13. `g-stops:[...]` 如何处理复杂颜色或函数值中的逗号?
+11. `g-stops:[...]` 如何处理复杂颜色或函数值中的逗号?
     - 虽然整体 stop list 已经使用 bracket arbitrary value,内部颜色函数逗号仍需要明确解析/escaping 规则。
 
 ### 7.4 Value Grammar
 
-14. `g-angle:*` 的 number 是否默认 `deg`?
+12. `g-angle:*` 的 number 是否默认 `deg`?
     - 例:`g-angle:45` 是否等于 `45deg`。
     - 是否同时允许 `45deg`、`0.25turn`、`1rad`、`100grad`?
 
-15. `g-to:*` 是否支持全部 CSS linear-gradient side-or-corner values?
+13. `g-to:*` 是否支持全部 CSS linear-gradient side-or-corner values?
     - 例:`right`、`bottom`、`bottom-right`。
     - 不提供 `r`、`br` 这类 TeaCSS direction code。
 
-16. `g-at:*` 的 unbracketed forms 到什么程度?
+14. `g-at:*` 的 unbracketed forms 到什么程度?
     - 已确认方向:`center`、`right`、`top-right`、`50%_75%`。
     - 需要确认 `left_2rem_top_25%` 这类复杂 CSS position 是否也允许 unbracketed,还是必须 bracket。
 
-17. `g-space:*` 是否只收首批五个值?
+15. `g-space:*` 是否只收首批五个值?
     - 当前候选:`oklab`、`oklch`、`srgb`、`hsl`、`lch`。
     - CSS 还存在 `srgb-linear`、`lab`、`display-p3`、`xyz` 等,需要确认是否排除。
 
-18. `g-hue:*` 与 non-polar color space 同时出现时如何处理?
+16. `g-hue:*` 与 non-polar color space 同时出现时如何处理?
     - 例如 `g-space:srgb g-hue:longer`。
     - 方案 A:不匹配 / 不生成。
     - 方案 B:仍输出,交给浏览器。
     - 方案 C:只在 `hsl`、`lch`、`oklch` 中生效。
 
-19. `g-shape:*` / `g-size:*` 出现在 non-radial gradient 中如何处理?
+17. `g-shape:*` / `g-size:*` 出现在 non-radial gradient 中如何处理?
     - 例如 linear gradient 中写了 `g-shape:circle`。
     - 需要决定忽略、保留变量但不使用、或让后出现的 type assembly 选择可用 component。
 
 ### 7.5 Existing Token Removal
 
-20. 是否完全删除旧 `bg-linear` / `border-linear` / `mask-linear` type-in-prefix family?
+18. 是否完全删除旧 `bg-linear` / `border-linear` / `mask-linear` type-in-prefix family?
 
-21. 是否完全删除旧 `from/via/to` stop model?
+19. 是否完全删除旧 `from/via/to` stop model?
     - 例如 `bg-from:*`、`bg-via:*`、`bg-to:*`、`border-from:*`。
 
-22. 旧 interpolation modifier 是否完全删除?
+20. 旧 interpolation modifier 是否完全删除?
     - 例如 `bg-linear:oklch`、`bg-linear:45/oklch`、`bg-conic:hsl-longer`。
     - 新方向倾向统一为 `g-space:*` + `g-hue:*`。
 
 ### 7.6 Border And Merge Behavior
 
-23. `border-image:*` 是否继续自动输出 `border-image-slice:1`?
+21. `border-image:*` 是否继续自动输出 `border-image-slice:1`?
 
-24. Border gradient 与普通 `border-image-source:*`、`border-color:*`、`border:*` 的 conflict group 如何划分?
+22. Border gradient 与普通 `border-image-source:*`、`border-color:*`、`border:*` 的 conflict group 如何划分?
 
-25. `border-image` 与 `border-radius` 的 caveat 是否只在 Storybook 中说明,还是需要额外 token / helper?
+23. `border-image` 与 `border-radius` 的 caveat 是否只在 Storybook 中说明,还是需要额外 token / helper?
 
 ### 7.7 Activation And Multi-Layer
 
-26. 单独写 `g-*` 而没有 active surface type token 时是否输出任何 CSS?
+24. 单独写 `g-*` 而没有 active surface type token 时是否输出任何 CSS?
     - 建议:不输出 gradient image,避免 orphan variables 成为 public behavior。
 
-27. 同一 surface 是否支持多个 gradient layers?
+25. 同一 surface 是否支持多个 gradient layers?
     - 当前讨论更像 single gradient assembly。
     - 如果未来支持多层,需要新的 layer index 或 list grammar,不建议混入第一版。
 
-28. `bg-image:*` 与普通 non-gradient image value 混用时如何 merge?
+26. `bg-image:*` 与普通 non-gradient image value 混用时如何 merge?
 
 ## 8. 后续切 Spec 建议
 
