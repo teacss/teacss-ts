@@ -556,38 +556,6 @@ function borderRepeatGuidance(value: string) {
   return `Sets border-image-repeat to ${value}.`;
 }
 
-function borderGradientStopGuidance(stop: "from" | "via" | "to", value: string) {
-  const label = stop === "from" ? "start" : stop === "via" ? "middle" : "end";
-  return colorGuidance(`the ${label} gradient border color stop`, value);
-}
-
-function borderGradientGuidance(property: string, value: string, className: string) {
-  if (property === "border-linear") {
-    if (className === "border-linear") return "Creates a default top-to-bottom linear gradient border.";
-    if (className.startsWith("border-linear-to:")) return `Points the linear border gradient toward ${value.replace("-", " ")}.`;
-    if (value === "oklch") return "Blends border gradient colors through OKLCH for a more perceptual color path.";
-    if (value === "longer") return "Uses the longer hue interpolation path for hue-aware border gradient blending.";
-    return `Sets the linear border gradient angle to ${value}.`;
-  }
-  if (property === "border-radial") {
-    if (className === "border-radial") return "Creates the default centered radial gradient border.";
-    if (className.startsWith("border-radial-at:")) return `Moves the radial border gradient center to ${value.replace("-", " ")}.`;
-    if (value === "circle" || value === "ellipse") return `Uses a ${value} radial gradient shape for the border image.`;
-    return `Uses the ${value} radial size keyword for the border gradient.`;
-  }
-  if (property === "border-conic") {
-    if (className === "border-conic") return "Creates the default centered conic gradient border.";
-    if (className.startsWith("border-conic-at:")) return `Moves the conic border gradient center to ${value.replace("-", " ")}.`;
-    return `Starts the conic border gradient sweep at ${value}.`;
-  }
-  if (property === "border-from" || property === "border-via" || property === "border-to") {
-    const stop = property.slice("border-".length) as "from" | "via" | "to";
-    if (className.includes("-position:")) return `Places the ${stop} border gradient stop at ${value}.`;
-    return borderGradientStopGuidance(stop, value);
-  }
-  return "";
-}
-
 function borderGuidance(property: string, value: string, className: string) {
   if (property === "border") return `Bare shorthand: turns on a 1px solid border on ${borderTarget(className, "-width")}.`;
   if (property === "border-width") return borderWidthGuidance(value, className);
@@ -605,10 +573,6 @@ function borderGuidance(property: string, value: string, className: string) {
   if (property === "border-style" || property === "outline-style" || property === "divide-style") return lineStyleGuidance(property, value);
   if (property === "divide-color") return colorGuidance("the divider lines", value);
   if (property.startsWith("border-image")) return borderImageGuidance(property, value);
-  if (property.startsWith("border-")) {
-    const gradient = borderGradientGuidance(property, value, className);
-    if (gradient) return gradient;
-  }
   return `Sets ${property} to ${value}.`;
 }
 

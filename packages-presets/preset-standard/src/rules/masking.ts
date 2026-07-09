@@ -66,7 +66,7 @@ function maskGradientSetup(gradient: MaskGradient, val = ""): (CSSValueInput | s
 
 /**
  * A mask stop value is either a color or a position. Resolve it into the right var
- * (mirrors bg-from's `gradientColor`): bare number → spacing-scale position; `%` → position;
+ * (same color resolver as generated gradients): bare number → spacing-scale position; `%` → position;
  * otherwise a color (named / palette / hex / `current` / `$var`) with optional `/NN` opacity → color-mix.
  */
 function applyMaskStop(css: CSSObject, posKey: string, colorKey: string, val: string, theme: Theme): void {
@@ -101,7 +101,7 @@ function handleMaskImage([, gradient = "", direction, val = ""]: string[], { the
       return maskGradientSetup(gradient as MaskGradient, val);
     } else {
       // color/position stop: from | to | via. `via` switches in a 3-stop chain through the
-      // `--T-mask-<g>-via-stops` conditional fallback (same mechanism as bg-via).
+      // `--T-mask-<g>-via-stops` conditional fallback.
       const base = gradient === "radial" ? "var(--T-mask-radial-shape) var(--T-mask-radial-size) at var(--T-mask-radial-position)" : gradient === "conic" ? "from var(--T-mask-conic-position) at var(--T-mask-conic-at)" : "var(--T-mask-linear-position)";
       const stop = (p: string) => `var(--T-mask-${gradient}-${p}-color) var(--T-mask-${gradient}-${p}-position)`;
       if (direction === "via") {

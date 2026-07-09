@@ -15,7 +15,7 @@ export type VocabGroup = {
   /** Page name for this group — shared values merge into one page (e.g. "width"). */
   property: string;
   /** Class prefixes, e.g. ["p", "p-x", "p-y"]. Ignored when `bare` is true. */
-  prefixes: string[];
+  prefixes: readonly string[];
   /** Every value to enumerate, e.g. spacing-scale keys or palette `name-NN`. */
   values: readonly string[];
   /** When true, the token is the bare value itself (e.g. `flex`), no prefix/colon. */
@@ -56,6 +56,19 @@ const borderShapeValues = [...c.borderShapeValues, "[circle(50%)]", "[circle(50%
 // Opacity / filter percents are continuous; enumerate a finite representative ramp.
 const percentRamp = ["0", "5", "10", "20", "25", "30", "40", "50", "60", "70", "75", "80", "90", "95", "100"];
 const animationNames = Object.keys(animation.keyframes);
+const gradientTypeValues = ["linear", "radial", "conic", "repeating-linear", "repeating-radial", "repeating-conic"] as const;
+const gradientToValues = ["top", "right", "bottom", "left", "top-left", "top-right", "bottom-left", "bottom-right"] as const;
+const gradientAtValues = ["center", "top", "right", "bottom", "left", "top-left", "top-right", "bottom-left", "bottom-right", "[50%_75%]", "$position"] as const;
+const gradientAngleValues = ["0deg", "45deg", "-45deg", "0.5turn", "100grad"] as const;
+const gradientShapeValues = ["circle", "ellipse", "closest-side", "closest-corner", "farthest-side", "farthest-corner", "[circle_closest-side]", "[40px_60%]", "$shape"] as const;
+const gradientSpaceValues = ["oklab", "oklch", "srgb", "hsl", "lch", "hwb", "lab", "display-p3", "rec2020", "oklch-longer", "hsl-shorter", "lch-increasing", "hwb-decreasing"] as const;
+const gradientStopPrefixes = ["g-0", "g-1", "g-2", "g-3", "g-4", "g-5", "g-6", "g-7", "g-8", "g-9"] as const;
+const gradientMiddleStopPrefixes = ["g-1", "g-2", "g-3", "g-4", "g-5", "g-6", "g-7", "g-8"] as const;
+const gradientStopColorPrefixes = gradientStopPrefixes.map((prefix) => `${prefix}-color`);
+const gradientStopAtPrefixes = gradientStopPrefixes.map((prefix) => `${prefix}-at`);
+const gradientStopValues = ["teal-500_0%", "amber-400_40%", "pink-600_100%", "cyan-500_180deg", "transparent_75%", "[#0f766e]_25%", "$stop_50%"] as const;
+const gradientStopColorValues = ["teal-500", "pink-600", "transparent", "current", "black", "white", "[#0f766e]", "$color"] as const;
+const gradientStopAtValues = ["0%", "10%", "50%", "100%", "24px", "[24px]", "180deg", "$position"] as const;
 
 export const categories: Record<string, VocabGroup[]> = {
   bases: [
@@ -444,36 +457,48 @@ export const categories: Record<string, VocabGroup[]> = {
   ],
 
   gradients: [
-    { property: "bg-linear", bare: true, prefixes: [], values: ["bg-linear"] },
-    { property: "bg-linear", prefixes: ["bg-linear"], values: ["45", "90", "135", "180", "[0.5turn]", "oklch", "longer"] },
-    { property: "bg-linear", prefixes: ["bg-linear-to"], values: ["top", "right", "bottom", "left", "top-right", "bottom-left"] },
-    { property: "bg-radial", bare: true, prefixes: [], values: ["bg-radial"] },
-    { property: "bg-radial", prefixes: ["bg-radial"], values: ["circle", "ellipse", "closest-side", "closest-corner", "farthest-side", "farthest-corner"] },
-    { property: "bg-radial", prefixes: ["bg-radial-at"], values: [...c.placementKeywords] },
-    { property: "bg-conic", bare: true, prefixes: [], values: ["bg-conic"] },
-    { property: "bg-conic", prefixes: ["bg-conic"], values: ["45", "90", "135", "180", "[0.5turn]"] },
-    { property: "bg-conic", prefixes: ["bg-conic-at"], values: [...c.placementKeywords] },
-    { property: "bg-from", prefixes: ["bg-from"], values: colorValues },
-    { property: "bg-from", prefixes: ["bg-from-position"], values: ["0%", "25%", "50%"] },
-    { property: "bg-via", prefixes: ["bg-via"], values: colorValues },
-    { property: "bg-via", prefixes: ["bg-via-position"], values: ["25%", "50%", "75%"] },
-    { property: "bg-to", prefixes: ["bg-to"], values: colorValues },
-    { property: "bg-to", prefixes: ["bg-to-position"], values: ["50%", "75%", "100%"] },
-    { property: "border-linear", bare: true, prefixes: [], values: ["border-linear"] },
-    { property: "border-linear", prefixes: ["border-linear"], values: ["45", "90", "135", "180", "[0.5turn]", "oklch", "longer"] },
-    { property: "border-linear", prefixes: ["border-linear-to"], values: ["top", "right", "bottom", "left", "top-right", "bottom-left"] },
-    { property: "border-radial", bare: true, prefixes: [], values: ["border-radial"] },
-    { property: "border-radial", prefixes: ["border-radial"], values: ["circle", "ellipse", "closest-side", "closest-corner", "farthest-side", "farthest-corner"] },
-    { property: "border-radial", prefixes: ["border-radial-at"], values: [...c.placementKeywords] },
-    { property: "border-conic", bare: true, prefixes: [], values: ["border-conic"] },
-    { property: "border-conic", prefixes: ["border-conic"], values: ["45", "90", "135", "180", "[0.5turn]"] },
-    { property: "border-conic", prefixes: ["border-conic-at"], values: [...c.placementKeywords] },
-    { property: "border-from", prefixes: ["border-from"], values: colorValues },
-    { property: "border-from", prefixes: ["border-from-position"], values: ["0%", "25%", "50%"] },
-    { property: "border-via", prefixes: ["border-via"], values: colorValues },
-    { property: "border-via", prefixes: ["border-via-position"], values: ["25%", "50%", "75%"] },
-    { property: "border-to", prefixes: ["border-to"], values: colorValues },
-    { property: "border-to", prefixes: ["border-to-position"], values: ["50%", "75%", "100%"] },
+    { property: "background-gradient", prefixes: ["bg-gradient"], values: gradientTypeValues },
+    { property: "background-gradient", prefixes: ["g-to", "g-to/bg"], values: gradientToValues },
+    { property: "background-gradient", prefixes: ["g-angle", "g-angle/bg", "g-from", "g-from/bg"], values: gradientAngleValues },
+    { property: "background-gradient", prefixes: ["g-at", "g-at/bg"], values: gradientAtValues },
+    { property: "background-gradient", prefixes: ["g-shape", "g-shape/bg"], values: gradientShapeValues },
+    { property: "background-gradient", prefixes: ["g-space", "g-space/bg"], values: gradientSpaceValues },
+    { property: "background-gradient", prefixes: gradientStopPrefixes, values: gradientStopValues },
+    { property: "background-gradient", prefixes: gradientStopPrefixes.map((prefix) => `${prefix}/bg`), values: gradientStopValues },
+    { property: "background-gradient", prefixes: gradientStopColorPrefixes, values: gradientStopColorValues },
+    { property: "background-gradient", prefixes: gradientStopColorPrefixes.map((prefix) => `${prefix}/bg`), values: gradientStopColorValues },
+    { property: "background-gradient", prefixes: gradientStopAtPrefixes, values: gradientStopAtValues },
+    { property: "background-gradient", prefixes: gradientStopAtPrefixes.map((prefix) => `${prefix}/bg`), values: gradientStopAtValues },
+    { property: "background-gradient", prefixes: gradientMiddleStopPrefixes, values: ["none"] },
+    { property: "background-gradient", prefixes: gradientMiddleStopPrefixes.map((prefix) => `${prefix}/bg`), values: ["none"] },
+    { property: "border-gradient", prefixes: ["border-gradient"], values: gradientTypeValues },
+    { property: "border-gradient", prefixes: ["g-to", "g-to/border"], values: gradientToValues },
+    { property: "border-gradient", prefixes: ["g-angle", "g-angle/border", "g-from", "g-from/border"], values: gradientAngleValues },
+    { property: "border-gradient", prefixes: ["g-at", "g-at/border"], values: gradientAtValues },
+    { property: "border-gradient", prefixes: ["g-shape", "g-shape/border"], values: gradientShapeValues },
+    { property: "border-gradient", prefixes: ["g-space", "g-space/border"], values: gradientSpaceValues },
+    { property: "border-gradient", prefixes: gradientStopPrefixes, values: gradientStopValues },
+    { property: "border-gradient", prefixes: gradientStopPrefixes.map((prefix) => `${prefix}/border`), values: gradientStopValues },
+    { property: "border-gradient", prefixes: gradientStopColorPrefixes, values: gradientStopColorValues },
+    { property: "border-gradient", prefixes: gradientStopColorPrefixes.map((prefix) => `${prefix}/border`), values: gradientStopColorValues },
+    { property: "border-gradient", prefixes: gradientStopAtPrefixes, values: gradientStopAtValues },
+    { property: "border-gradient", prefixes: gradientStopAtPrefixes.map((prefix) => `${prefix}/border`), values: gradientStopAtValues },
+    { property: "border-gradient", prefixes: gradientMiddleStopPrefixes, values: ["none"] },
+    { property: "border-gradient", prefixes: gradientMiddleStopPrefixes.map((prefix) => `${prefix}/border`), values: ["none"] },
+    { property: "mask-border-gradient", prefixes: ["mask-border-gradient"], values: gradientTypeValues },
+    { property: "mask-border-gradient", prefixes: ["g-to", "g-to/mask-border"], values: gradientToValues },
+    { property: "mask-border-gradient", prefixes: ["g-angle", "g-angle/mask-border", "g-from", "g-from/mask-border"], values: gradientAngleValues },
+    { property: "mask-border-gradient", prefixes: ["g-at", "g-at/mask-border"], values: gradientAtValues },
+    { property: "mask-border-gradient", prefixes: ["g-shape", "g-shape/mask-border"], values: gradientShapeValues },
+    { property: "mask-border-gradient", prefixes: ["g-space", "g-space/mask-border"], values: gradientSpaceValues },
+    { property: "mask-border-gradient", prefixes: gradientStopPrefixes, values: gradientStopValues },
+    { property: "mask-border-gradient", prefixes: gradientStopPrefixes.map((prefix) => `${prefix}/mask-border`), values: gradientStopValues },
+    { property: "mask-border-gradient", prefixes: gradientStopColorPrefixes, values: gradientStopColorValues },
+    { property: "mask-border-gradient", prefixes: gradientStopColorPrefixes.map((prefix) => `${prefix}/mask-border`), values: gradientStopColorValues },
+    { property: "mask-border-gradient", prefixes: gradientStopAtPrefixes, values: gradientStopAtValues },
+    { property: "mask-border-gradient", prefixes: gradientStopAtPrefixes.map((prefix) => `${prefix}/mask-border`), values: gradientStopAtValues },
+    { property: "mask-border-gradient", prefixes: gradientMiddleStopPrefixes, values: ["none"] },
+    { property: "mask-border-gradient", prefixes: gradientMiddleStopPrefixes.map((prefix) => `${prefix}/mask-border`), values: ["none"] },
   ],
 
   masking: [

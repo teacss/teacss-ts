@@ -569,10 +569,10 @@ bg-position-c:<value> = background-position-block:<value>
 保持 CSS value:
 
 ```txt
-bg-linear-to:right
-border-linear-to:bottom-right
-bg-radial-at:top-left
-border-conic-at:left
+g-to:right
+g-to/border:bottom-right
+g-at/bg:top-left
+g-at/border:left
 
 mask-radial-at:top
 mask-conic-at:bottom-right
@@ -594,9 +594,9 @@ position-try-fallbacks:flip-inline
 不提供 value-side 方向码:
 
 ```txt
-bg-linear-to:r
-border-linear-to:br
-bg-radial-at:tl
+g-to:r
+g-to/border:br
+g-at/bg:tl
 mask-radial-at:t
 bg-position:ss
 bg-position-a:t
@@ -850,7 +850,7 @@ Reason: 这些 family 的方向词是 CSS value grammar 的一部分,或是 CSS 
 6. Position-like property-side axes and value-side boundaries
    - Target:`bg-position-x/y/a/c` 是 property-side axis family;`bg-position-a/c` 输出 `background-position-inline/block`;position-like values 保持 CSS grammar,不提供 `:t` / `:r` / `:ss` value alias。
    - Rule scope:`backgrounds.ts`、`masking.ts`、`transforms.ts`、`motions.ts`、`layouts.ts` 及其 tests。
-   - Remove:position-like value-side direction aliases,例如 `bg-linear-to:r`、`bg-position:ss`、`object-position:t`、`transform-origin:r`、`position-area:s`、`position-try:flip-c`。
+   - Remove:position-like value-side direction aliases,例如 `g-to:r`、`bg-position:ss`、`object-position:t`、`transform-origin:r`、`position-area:s`、`position-try:flip-c`。
    - Tests:`backgrounds.test.ts` 覆盖 `bg-position-a/c`;`masking.test.ts`、`transforms.test.ts`、`motions.test.ts`、`layouts.test.ts` 覆盖 CSS native values 保留和 representative value-side aliases rejected。
    - Test cleanup:实现后删除多余测试案例,避免为每个 CSS value grammar 组合保留重复负向矩阵。
    - Storybook:更新 `stories/backgrounds`、`stories/masking`、`stories/transforms`、必要时更新 layouts / motions 页面;core examples 同时展示 `bg-position-a/c` 的 emitted CSS 和 value side 仍写 `top-left` / `inline-start` 等 CSS 原生值。
