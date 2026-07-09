@@ -5,7 +5,6 @@ import type { Theme } from "../types";
 
 const GRADIENT_TYPES = ["linear", "radial", "conic", "repeating-linear", "repeating-radial", "repeating-conic"] as const;
 const SURFACES = ["bg", "border"] as const;
-const MIDDLE_STOP_INDEXES = [1, 2, 3, 4, 5, 6, 7, 8] as const;
 const STOP_INDEXES = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] as const;
 
 type GradientType = (typeof GRADIENT_TYPES)[number];
@@ -71,8 +70,13 @@ function stop(scope: GradientSurface, index: number, kind: StopPositionKind): st
   return `${stopColor(scope, index)} ${stopAt(scope, index, kind)}`;
 }
 
-function middleStops(scope: GradientSurface, kind: StopPositionKind): string {
-  return MIDDLE_STOP_INDEXES.map((index) => scopedVar(scope, `${index}-${kind}`, `${index}-${kind}`)).join("");
+function stopFragment(scope: GradientSurface, index: number, kind: StopPositionKind): string {
+  const fallback = index === 0 || index === 9 ? `, ${stop(scope, index, kind)}` : "";
+  return scopedVar(scope, `${index}-${kind}`, `${index}-${kind}`, fallback);
+}
+
+function stopFragments(scope: GradientSurface, kind: StopPositionKind): string {
+  return STOP_INDEXES.map((index) => stopFragment(scope, index, kind)).join("");
 }
 
 function gradientHead(scope: GradientSurface, type: GradientType): string {
@@ -85,7 +89,7 @@ function gradientHead(scope: GradientSurface, type: GradientType): string {
 
 function gradientValue(scope: GradientSurface, type: GradientType): string {
   const stopKind: StopPositionKind = kindOf(type) === "conic" ? "ap" : "lp";
-  return `${type}-gradient(${gradientHead(scope, type)}, ${stop(scope, 0, stopKind)}${middleStops(scope, stopKind)}, ${stop(scope, 9, stopKind)})`;
+  return `${type}-gradient(${gradientHead(scope, type)}${stopFragments(scope, stopKind)})`;
 }
 
 function primitiveDeclaration(property: string, value: string): CSSValueInput {
@@ -156,23 +160,32 @@ function resolveStopPosition(value: string): Partial<Record<StopPositionKind, st
   if (raw.startsWith("var(")) return { lp: raw, ap: raw };
 }
 
-function middleStopFragment(scope: string | undefined, index: number, kind: StopPositionKind): string {
+function authoredStopFragment(scope: string | undefined, index: number, kind: StopPositionKind): string {
   const color = scope == null ? `var(${globalName(`${index}-color`)},transparent)` : `var(${scopedName(scope as GradientSurface, `${index}-color`)},var(${globalName(`${index}-color`)},transparent))`;
   const at = scope == null ? `var(${globalName(`${index}-at-${kind}`)},${stopDefaultPosition(index)})` : `var(${scopedName(scope as GradientSurface, `${index}-at-${kind}`)},var(${globalName(`${index}-at-${kind}`)},${stopDefaultPosition(index)}))`;
   return `, ${color} ${at}`;
 }
 
 function activateStop(css: CSSObject, scope: string | undefined, index: number, kinds: StopPositionKind[]): void {
-  if (!MIDDLE_STOP_INDEXES.includes(index as (typeof MIDDLE_STOP_INDEXES)[number])) return;
+  if (!STOP_INDEXES.includes(index as (typeof STOP_INDEXES)[number])) return;
   for (const kind of kinds) {
     const property = scopedProperty(scope, `${index}-${kind}`);
-    if (property != null) css[property] = middleStopFragment(scope, index, kind);
+    if (property != null) css[property] = authoredStopFragment(scope, index, kind);
   }
+}
+
+function deactivateStop(scope: string | undefined, index: number): (CSSValueInput | string)[] | undefined {
+  if (!STOP_INDEXES.includes(index as (typeof STOP_INDEXES)[number])) return;
+  const lp = scopedProperty(scope, `${index}-lp`);
+  const ap = scopedProperty(scope, `${index}-ap`);
+  if (lp == null || ap == null) return;
+  return [{ [lp]: " ", [ap]: " " }, ...allGradientProps];
 }
 
 function stopRule([, rawIndex, field, rawScope, value]: string[], { theme }: RuleContext<Theme>): (CSSValueInput | string)[] | undefined {
   const index = Number(rawIndex);
   const scope = rawScope || undefined;
+  if (field == null) return value === "none" ? deactivateStop(scope, index) : undefined;
   if (value === "none") return;
 
   const css: CSSObject = {};
@@ -265,5 +278,5 @@ export const gradients: Rule<Theme>[] = [
     }) as never,
     { autocomplete: ["g-space:(oklab|oklch|srgb|hsl)", "g-space:(oklch-longer|hsl-shorter)"] },
   ],
-  [/^g-([0-9])-(color|at)(?:\/(bg|border))?:(.+)$/, stopRule as never, { autocomplete: ["g-<index>-color:$colors", "g-<index>-at:<length-percentage>"] }],
+  [/^g-([0-9])(?:-(color|at))?(?:\/(bg|border))?:(.+)$/, stopRule as never, { autocomplete: ["g-<index>-color:$colors", "g-<index>-at:<length-percentage>", "g-<index>:none"] }],
 ];
