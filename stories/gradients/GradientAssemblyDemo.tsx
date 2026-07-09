@@ -189,25 +189,66 @@ function rowStarts(row: GeneratedGuidanceRow, prefixes: readonly string[]) {
   return prefixes.some((prefix) => row.className === prefix || row.className.startsWith(`${prefix}:`) || row.className.startsWith(`${prefix}/`));
 }
 
+function rowUsesScope(row: GeneratedGuidanceRow, scope: GradientSurface) {
+  const colon = row.className.indexOf(":");
+  const tokenName = colon === -1 ? row.className : row.className.slice(0, colon);
+  return tokenName.endsWith(`/${scope}`);
+}
+
 function tokenReference(page: GradientPage) {
   const rows = rowsFor(page);
-  const scoped = `/${page.scope}`;
   const typeRows = rows.filter((row) => row.className.startsWith(`${page.typePrefix}:`));
-  const directionRows = rows.filter((row) => rowStarts(row, ["g-to", "g-angle", "g-from"]));
-  const geometryRows = rows.filter((row) => rowStarts(row, ["g-at", "g-shape"]));
-  const spaceRows = rows.filter((row) => rowStarts(row, ["g-space"]));
+  const componentRows = rows.filter((row) => rowStarts(row, ["g-to", "g-angle", "g-from", "g-at", "g-shape", "g-space"]));
   const stopRows = rows.filter((row) => /^g-\d/.test(row.className));
-  const scopedRows = rows.filter((row) => row.className.includes(scoped));
+  const sharedComponentRows = componentRows.filter((row) => !rowUsesScope(row, page.scope));
+  const sharedStopRows = stopRows.filter((row) => !rowUsesScope(row, page.scope));
+  const scopedComponentRows = componentRows.filter((row) => rowUsesScope(row, page.scope));
+  const scopedStopRows = stopRows.filter((row) => rowUsesScope(row, page.scope));
   const groups: RuleReferenceGroup[] = [
-    { title: page.property, dataValue: page.property, rows: referenceRows(typeRows) },
-    { title: "gradient-direction", dataValue: "gradient-direction", rows: referenceRows(directionRows) },
-    { title: "gradient-geometry", dataValue: "gradient-geometry", rows: referenceRows(geometryRows) },
-    { title: "gradient-space", dataValue: "gradient-space", rows: referenceRows(spaceRows) },
-    { title: "gradient-stops", dataValue: "gradient-stops", rows: referenceRows(stopRows) },
-    { title: `${page.scope} scoped overrides`, dataValue: `${page.scope}-scoped-overrides`, rows: referenceRows(scopedRows) },
+    {
+      title: page.property,
+      dataValue: page.property,
+      rows: [],
+      sections: [
+        { title: "gradient types", dataValue: "gradient-types", rows: referenceRows(typeRows.filter((row) => !row.value.startsWith("repeating-"))) },
+        { title: "repeating gradient types", dataValue: "repeating-gradient-types", rows: referenceRows(typeRows.filter((row) => row.value.startsWith("repeating-"))) },
+      ],
+    },
+    {
+      title: "g-* shared components",
+      dataValue: "gradient-components",
+      rows: [],
+      sections: [
+        { title: "linear direction · g-to / g-angle", dataValue: "linear-direction", rows: referenceRows(sharedComponentRows.filter((row) => rowStarts(row, ["g-to", "g-angle"]))) },
+        { title: "conic start angle · g-from", dataValue: "conic-start-angle", rows: referenceRows(sharedComponentRows.filter((row) => rowStarts(row, ["g-from"]))) },
+        { title: "radial / conic position · g-at", dataValue: "radial-conic-position", rows: referenceRows(sharedComponentRows.filter((row) => rowStarts(row, ["g-at"]))) },
+        { title: "radial geometry · g-shape", dataValue: "radial-geometry", rows: referenceRows(sharedComponentRows.filter((row) => rowStarts(row, ["g-shape"]))) },
+        { title: "color interpolation · g-space", dataValue: "color-interpolation", rows: referenceRows(sharedComponentRows.filter((row) => rowStarts(row, ["g-space"]))) },
+      ],
+    },
+    {
+      title: "g-0 ... g-9 indexed stops",
+      dataValue: "gradient-stops",
+      rows: [],
+      sections: [
+        { title: "color + position · g-N", dataValue: "combined-stop", rows: referenceRows(sharedStopRows.filter((row) => /^g-\d:/.test(row.className) && row.value !== "none")) },
+        { title: "color only · g-N-color", dataValue: "stop-color", rows: referenceRows(sharedStopRows.filter((row) => /^g-\d-color:/.test(row.className))) },
+        { title: "position only · g-N-at", dataValue: "stop-position", rows: referenceRows(sharedStopRows.filter((row) => /^g-\d-at:/.test(row.className))) },
+        { title: "disable middle stop · g-N:none", dataValue: "disabled-middle-stop", rows: referenceRows(sharedStopRows.filter((row) => /^g-[1-8]:none$/.test(row.className))) },
+      ],
+    },
+    {
+      title: `${page.scope} scoped overrides`,
+      dataValue: `${page.scope}-scoped-overrides`,
+      rows: [],
+      sections: [
+        { title: `${page.scope} gradient components`, dataValue: `${page.scope}-gradient-components`, rows: referenceRows(scopedComponentRows) },
+        { title: `${page.scope} indexed stops`, dataValue: `${page.scope}-indexed-stops`, rows: referenceRows(scopedStopRows) },
+      ],
+    },
   ];
 
-  return <TokenReferenceGroups anchorPrefix={page.property} groups={groups} title={page.property} />;
+  return <TokenReferenceGroups anchorPrefix={page.property} groups={groups} />;
 }
 
 function GradientDemo({ property }: { property: GradientPage["property"] }) {
