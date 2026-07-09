@@ -123,7 +123,7 @@ Gradient 重构倾向改为 TeaCSS 声明式语法:
 3. 默认 `g-*` 是全局 component,同时服务所有 active gradient surfaces。
 4. 用户可以通过 surface-scoped token 覆盖某个 surface 的 component。
 
-当前讨论确认 active gradient surfaces 为 `background`、`border`、`mask`、`mask-border` 四类,分别通过 `bg-image:*`、`border-image:*`、`mask-image:*`、`mask-border-image:*` 激活。
+当前讨论确认 active gradient surfaces 为 `background`、`border`、`mask`、`mask-border` 四类,分别通过 `bg-image:*`、`border-image:*`、`mask-image:*`、`mask-border:*` 激活。
 
 ### 4.2 Surface Type Tokens
 
@@ -166,18 +166,18 @@ mask-image:repeating-conic
 
 `mask-image:*` 输出 `mask-image:*-gradient(...)` 或 `repeating-*-gradient(...)`。这个决定只覆盖 `mask-image` 的渐变生成。
 
-Mask-border type token 进入同一声明式模型,覆盖 `mask-border-source` 的 gradient image 生成。当前讨论稿使用 `mask-border-image` 作为 token family:
+Mask-border type token 进入同一声明式模型,覆盖 `mask-border-source` 的 gradient image 生成。当前讨论稿使用 `mask-border` 作为 token family:
 
 ```txt
-mask-border-image:linear
-mask-border-image:radial
-mask-border-image:conic
-mask-border-image:repeating-linear
-mask-border-image:repeating-radial
-mask-border-image:repeating-conic
+mask-border:linear
+mask-border:radial
+mask-border:conic
+mask-border:repeating-linear
+mask-border:repeating-radial
+mask-border:repeating-conic
 ```
 
-`mask-border-image:*` 输出 `mask-border-source:*-gradient(...)` 或 `repeating-*-gradient(...)`。这个决定只覆盖 `mask-border-source` 的渐变生成。
+`mask-border:*` 输出 `mask-border-source:*-gradient(...)` 或 `repeating-*-gradient(...)`。这个决定只覆盖 `mask-border-source` 的渐变生成。
 
 Raw arbitrary image functions continue to be ordinary arbitrary property values. For example, `bg-image:[linear-gradient(...)]`、`border-image-source:[linear-gradient(...)]`、`mask-image:[radial-gradient(...)]` 和 `mask-border-source:[linear-gradient(...)]` 不进入 `g-*` component assembly,也不读取 `g-*` component tokens。
 
@@ -274,16 +274,6 @@ g-1-stop:<color>_<position> = gradient stop at index 1
 g-2-stop:<color>_<position> = gradient stop at index 2
 g-<index>-stop:<color>_<position> = gradient stop at any numeric index
 
-g-0-color:* = gradient stop color component at index 0
-g-1-color:* = gradient stop color component at index 1
-g-2-color:* = gradient stop color component at index 2
-g-<index>-color:* = gradient stop color component at any numeric index
-
-g-0-at:* = gradient stop position component at index 0
-g-1-at:* = gradient stop position component at index 1
-g-2-at:* = gradient stop position component at index 2
-g-<index>-at:* = gradient stop position component at any numeric index
-
 g-stops:[<stop-list>] = compact gradient stop list
 g-stops/background:[<stop-list>] = compact background gradient stop list override
 g-stops/border:[<stop-list>] = compact border gradient stop list override
@@ -297,20 +287,18 @@ TeaCSS gradients intentionally require every emitted stop to have an explicit co
 
 Indexed stop rules:
 
-- `g-<index>-stop:<color>_<position>` 是 indexed stop 的推荐写法。它同时设置 stop color 和 stop position,其中 `_` 表示 CSS stop item 里的空格。
-- `g-<index>-color:*` + `g-<index>-at:*` 是等价长写,用于需要分别覆盖 color 或 position 的场景。
+- `g-<index>-stop:<color>_<position>` 是唯一的 indexed stop 写法。它同时设置 stop color 和 stop position,其中 `_` 表示 CSS stop item 里的空格。
 - Stop 数量不固定。任何非负整数 index 都可以创建 stop,例如 `g-0-stop:*`、`g-2-stop:*`、`g-10-stop:*`。
 - Indexed stop 按 numeric index 升序组装,不是按 position 排序。`g-0`、`g-2`、`g-10` 可以共存;缺失的 index 不会创建空 stop。
-- A stop is complete only when both color and position exist after scope fallback. `g-<index>-color:*` alone and `g-<index>-at:*` alone are incomplete components and do not emit a stop.
-- `g-<index>-stop:*` has the same component effect as setting `g-<index>-color:*` and `g-<index>-at:*` in the same scope. Later tokens still win per component, so `g-0-stop:red-500_0% g-0-color:blue-500` produces stop 0 as `blue-500 0%`.
-- `g-<index>-at:*` only represents one stop position, not a CSS two-position color stop. Need a hard edge or same-color range? Use two adjacent stops with the same color.
+- A stop is complete only when a `g-<index>-stop:*` token exists after scope fallback. TeaCSS does not provide separate `g-<index>-color:*` or `g-<index>-at:*` component tokens.
+- `g-<index>-stop:*` represents one color plus one stop position, not a CSS two-position color stop. Need a hard edge or same-color range? Use two adjacent stops with the same color.
 - Stop position must include an explicit unit. Use `0%`、`20%`、`40px`、`2rem`、`90deg`、`0.25turn`, etc.; bare `20` or bare `0` is not a valid canonical stop position.
 - Stop position is gradient-type-aware. Linear / radial surfaces accept explicit-unit `<length-percentage>` positions;conic surfaces accept explicit-unit `<angle-percentage>` positions. Percentages can be reused across linear / radial / conic;angle positions should only be used for conic surfaces or scoped to conic surfaces, avoiding invalid linear / radial output.
 - A gradient surface needs at least two complete stops before it can emit a generated gradient image.
 
 Compact `g-stops:[...]` rules:
 
-- `g-stops:[...]` 是完整 stop list source。它不和 indexed `g-<index>-stop:*` / `g-<index>-color:*` / `g-<index>-at:*` 混用,也不做 item-level merge;同一个 effective surface scope 内同时出现 compact 和 indexed stops 时应视为无效组合。
+- `g-stops:[...]` 是完整 stop list source。它不和 indexed `g-<index>-stop:*` 混用,也不做 item-level merge;同一个 effective surface scope 内同时出现 compact 和 indexed stops 时应视为无效组合。
 - 整体 stop list 必须用 bracket arbitrary value 包住,这样逗号分隔的多个 stop items 会作为一个 TeaCSS token 处理。
 - List 按作者写入顺序组装,不做 numeric sorting。
 - Parser 需要先读取整个 bracket value,再只按 top-level comma 分割 stop items。分割时必须跟踪 parentheses / nested brackets;函数或 nested arbitrary color 内部的 comma 不切断 item。
@@ -349,11 +337,11 @@ g-*/mask = mask gradient component override
 g-*/mask-border = mask-border gradient component override
 ```
 
-Global `g-*` tokens serve all gradients at the same time. When multiple gradient surfaces are active, `bg-image:*`, `border-image:*`, `mask-image:*`, and `mask-border-image:*` should all read from the shared `g-*` component set by default.
+Global `g-*` tokens serve all gradients at the same time. When multiple gradient surfaces are active, `bg-image:*`, `border-image:*`, `mask-image:*`, and `mask-border:*` should all read from the shared `g-*` component set by default.
 
 All `g-*` components support `/background`、`/border`、`/mask` and `/mask-border` scope suffixes. Scope names use only these full names; no `bg`、`bd`、`mb` or other short aliases.
 
-Surface-scoped tokens have higher priority than global `g-*` only for their own surface. Scoped override is component-level fallback:for example, `g-0-color/border:*` overrides `g-0-color:*` when assembling the border gradient, while `g-1-color:*` can still fall back from global if `g-1-color/border:*` is absent. Background、mask 和 mask-border gradient assembly continues using global components unless those surfaces define their own scoped override.
+Surface-scoped tokens have higher priority than global `g-*` only for their own surface. Scoped override is component-level fallback:for example, `g-0-stop/border:*` overrides `g-0-stop:*` when assembling the border gradient, while `g-1-stop:*` can still fall back from global if `g-1-stop/border:*` is absent. Background、mask 和 mask-border gradient assembly continues using global components unless those surfaces define their own scoped override.
 
 Within the same target component and same scope, last token wins. Direction conflicts are type-aware: `g-angle:*` and `g-to:*` only compete when both define the same linear gradient direction. In conic gradients, `g-angle:*` remains the start angle and `g-to:*` is not consumed.
 
@@ -401,8 +389,8 @@ mask-image:radial g-shape:circle g-at:center g-0-stop:black_0% g-1-stop:transpar
 Mask-border gradient:
 
 ```txt
-mask-border-image:linear g-to:right g-0-stop:black_0% g-1-stop:transparent_100%
-mask-border-image:repeating-conic g-angle:45 g-at:center g-0-stop:black_0deg g-1-stop:transparent_360deg
+mask-border:linear g-to:right g-0-stop:black_0% g-1-stop:transparent_100%
+mask-border:repeating-conic g-angle:45 g-at:center g-0-stop:black_0deg g-1-stop:transparent_360deg
 ```
 
 Shared global gradient components with border overrides:
@@ -414,14 +402,13 @@ bg-image:linear border-image:linear g-to:right g-0-stop:teal-500_0% g-1-stop:pin
 Shared global gradient components with mask-border overrides:
 
 ```txt
-bg-image:linear mask-border-image:linear g-to:right g-0-stop:teal-500_0% g-1-stop:pink-500_100% g-0-stop/mask-border:black_0% g-1-stop/mask-border:transparent_100%
+bg-image:linear mask-border:linear g-to:right g-0-stop:teal-500_0% g-1-stop:pink-500_100% g-0-stop/mask-border:black_0% g-1-stop/mask-border:transparent_100%
 ```
 
 Indexed stops:
 
 ```txt
 bg-image:linear g-0-stop:teal-500_10% g-1-stop:cyan-500_50% g-2-stop:pink-500_90%
-bg-image:linear g-0-color:teal-500 g-0-at:10% g-1-color:cyan-500 g-1-at:50% g-2-color:pink-500 g-2-at:90%
 ```
 
 Compact stops:
@@ -456,20 +443,20 @@ border-image:linear g-stops/border:[teal-500_0%,pink-500_100%]
 
 已确认:
 
-- Scope suffix 固定为 `g-component/surface:*`,例如 `g-0-color/border:*`、`g-to/background:*`、`g-space/mask:*`、`g-0-color/mask-border:*`。
+- Scope suffix 固定为 `g-component/surface:*`,例如 `g-0-stop/border:*`、`g-to/background:*`、`g-space/mask:*`、`g-0-stop/mask-border:*`。
 - 所有 `g-*` components 都支持 `/background`、`/border`、`/mask`、`/mask-border`。
 - Scope 名称只使用完整词 `background` / `border` / `mask` / `mask-border`,不提供 `bg`、`mb` 等缩写。
-- Scoped override 按 component fallback。例:`g-0-stop:* g-1-stop:* g-0-color/border:*` 表示 border 只覆盖 stop 0 的 color,stop 0 的 position 和 stop 1 仍回落到 global。
+- Scoped override 按 component fallback。例:`g-0-stop:* g-1-stop:* g-0-stop/border:*` 表示 border 只覆盖整颗 stop 0,stop 1 仍回落到 global。
 - 同一 scope 同一 component 多次出现时统一 last token wins。Direction conflicts 继续保持 type-aware:`g-angle:*` 和 `g-to:*` 只在 linear gradient direction 中竞争;`g-to:*` 不参与 conic assembly。
 
 ### 7.3 Stop Model
 
 已确认:
 
-- `g-stops:[...]` 与 indexed `g-<index>-stop:*` / `g-<index>-color:*` / `g-<index>-at:*` 禁止在同一个 effective surface scope 内混用。
+- `g-stops:[...]` 与 indexed `g-<index>-stop:*` 禁止在同一个 effective surface scope 内混用。
 - `g-stops/surface:[...]` 需要支持,例如 `g-stops/border:[red-500_0%,blue-500_100%]`。
 - 每个有效 stop 必须同时有 color 和显式带单位 position;不提供默认位置。
-- `g-<index>-color:*` 或 `g-<index>-at:*` 单独出现只是 incomplete component,不生成 stop。Scope fallback 后 color + position 都存在时才生成该 index 的 stop。
+- `g-<index>-stop:*` 是唯一 indexed stop token,不提供 `g-<index>-color:*` 或 `g-<index>-at:*`。
 - `g-stops:[...]` item 不允许一个颜色后跟多个 positions,只允许 `<color>_<position>`。
 - Stop position 必须显式带单位;不接受裸 `20` 或裸 `0`。
 - 整体 stop list 使用 bracket arbitrary value;内部颜色函数逗号通过 nested function / bracket aware parsing 保留,不能用简单 comma split。
@@ -523,7 +510,7 @@ border-image:linear g-stops/border:[teal-500_0%,pink-500_100%]
 
 11. `border-image:*` 与普通 `border-image-source:*` 的 conflict group 如何划分?
 
-12. `mask-border-image:*` 与普通 `mask-border-source:*` 的 conflict group 如何划分?
+12. `mask-border:*` 与普通 `mask-border-source:*` 的 conflict group 如何划分?
 
 13. `bg-image:*` gradient type 与普通 `bg-image:[...]` non-gradient image value 如何 merge?
 
