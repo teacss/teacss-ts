@@ -96,12 +96,13 @@ function scopeToken(page: GradientPage, token: string) {
 
 function baseSamples(page: GradientPage): GradientSample[] {
   const prefix = page.typePrefix;
+  const repeatingRadialBase = page.scope === "bg" ? " bg-color:slate-950" : "";
   return [
     { className: `${prefix}:linear g-to:right g-0:teal-500_0% g-9:pink-500_100%`, children: "linear" },
     { className: `${prefix}:radial g-shape:circle g-at:center g-0:cyan-500_0% g-9:slate-950_100%`, children: "radial" },
     { className: `${prefix}:conic g-from:90deg g-at:center g-0:teal-500_0deg g-9:pink-500_360deg`, children: "conic" },
     { className: `${prefix}:repeating-linear g-angle:45deg g-0:teal-500_0% g-5:cyan-400_35% g-9:pink-500_70%`, children: "repeating linear" },
-    { className: `${prefix}:repeating-radial g-shape:[circle_closest-side] g-at:[50%_75%] g-0:white_0% g-9:transparent_52%`, children: "repeating radial" },
+    { className: `${prefix}:repeating-radial${repeatingRadialBase} g-shape:[circle_closest-side] g-at:[50%_75%] g-0:white_0% g-9:transparent_52%`, children: "repeating radial" },
     { className: `${prefix}:repeating-conic g-from:45deg g-space:oklch-longer g-0:teal-500_0deg g-5:amber-400_120deg g-9:pink-600_240deg`, children: "repeating conic" },
   ];
 }

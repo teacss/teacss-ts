@@ -38,6 +38,12 @@ describe("Gradient assembly demos", () => {
     expect(html.includes('aria-label="bg-from:')).toEqual(false);
   });
 
+  it("gives the transparent repeating radial example a contrasting base color", () => {
+    const html = renderToStaticMarkup(<BackgroundGradientDemo />);
+
+    expect(html.includes("bg-gradient:repeating-radial bg-color:slate-950 g-shape:[circle_closest-side] g-at:[50%_75%] g-0:white_0% g-9:transparent_52%")).toEqual(true);
+  });
+
   it("renders the border-gradient page with scoped overrides and slice-aware examples", () => {
     const html = renderToStaticMarkup(<BorderGradientDemo />);
 
