@@ -138,7 +138,7 @@ bg-image:repeating-radial
 bg-image:repeating-conic
 ```
 
-`bg-image:*` 输出 `background-image:*-gradient(...)` 或 `repeating-*-gradient(...)`。
+`bg-image:*` 输出 `background-image:*-gradient(...)` 或 `repeating-*-gradient(...)`。即使没有显式 `g-*` stops,active surface type token 也应该输出一个有效的默认 `background-image`,例如 `bg-image:linear` 可以输出使用默认 stop list 的 `linear-gradient(...)`。
 
 Border type token:
 
@@ -151,7 +151,7 @@ border-image:repeating-radial
 border-image:repeating-conic
 ```
 
-`border-image:*` 输出 `border-image-source:*-gradient(...)` 或 `repeating-*-gradient(...)`。
+`border-image:*` 输出 `border-image-source:*-gradient(...)` 或 `repeating-*-gradient(...)`。没有显式 stops 时,同样使用 surface 默认 stop list 生成有效 gradient image。
 
 Mask type token 进入同一声明式模型,覆盖 `mask-image` 的 gradient image 生成:
 
@@ -164,7 +164,7 @@ mask-image:repeating-radial
 mask-image:repeating-conic
 ```
 
-`mask-image:*` 输出 `mask-image:*-gradient(...)` 或 `repeating-*-gradient(...)`。这个决定只覆盖 `mask-image` 的渐变生成。
+`mask-image:*` 输出 `mask-image:*-gradient(...)` 或 `repeating-*-gradient(...)`。没有显式 stops 时,同样使用 surface 默认 stop list 生成有效 gradient image。这个决定只覆盖 `mask-image` 的渐变生成。
 
 Mask-border type token 进入同一声明式模型,覆盖 `mask-border-source` 的 gradient image 生成。当前讨论稿使用 `mask-border` 作为 token family:
 
@@ -177,7 +177,7 @@ mask-border:repeating-radial
 mask-border:repeating-conic
 ```
 
-`mask-border:*` 输出 `mask-border-source:*-gradient(...)` 或 `repeating-*-gradient(...)`。这个决定只覆盖 `mask-border-source` 的渐变生成。
+`mask-border:*` 输出 `mask-border-source:*-gradient(...)` 或 `repeating-*-gradient(...)`。没有显式 stops 时,同样使用 surface 默认 stop list 生成有效 gradient image。这个决定只覆盖 `mask-border-source` 的渐变生成。
 
 Raw arbitrary image functions continue to be ordinary arbitrary property values. For example, `bg-image:[linear-gradient(...)]`、`border-image-source:[linear-gradient(...)]`、`mask-image:[radial-gradient(...)]` 和 `mask-border-source:[linear-gradient(...)]` 不进入 `g-*` component assembly,也不读取 `g-*` component tokens。
 
@@ -272,7 +272,7 @@ Stops:
 g-0-stop:<color>_<position> = gradient stop at index 0
 g-1-stop:<color>_<position> = gradient stop at index 1
 g-2-stop:<color>_<position> = gradient stop at index 2
-g-<index>-stop:<color>_<position> = gradient stop at any numeric index
+g-<index>-stop:<color>_<position> = gradient stop at index 0 through 9
 
 g-stops:[<stop-list>] = compact gradient stop list
 g-stops/background:[<stop-list>] = compact background gradient stop list override
@@ -283,18 +283,18 @@ g-stops/mask-border:[<stop-list>] = compact mask-border gradient stop list overr
 
 TeaCSS stop model 有两种 authoring form:indexed stops 和 compact `g-stops:[...]`。两者都描述同一个 CSS color stop list,但不应该在同一个 effective surface scope 内混用。Indexed stops 适合可组合、可覆盖的 token;`g-stops:[...]` 适合一次性写完整 stop list,尤其是 conic 分段和 stripe。
 
-TeaCSS gradients intentionally require every emitted stop to have an explicit color and an explicit position. CSS can distribute omitted stop positions, but this proposal avoids that implicit behavior so tokens remain predictable and resolver logic stays simple.
+TeaCSS gradients intentionally require every author-specified stop to have an explicit color and an explicit position. CSS can distribute omitted stop positions, but this proposal avoids that implicit behavior so tokens remain predictable and resolver logic stays simple. If an active surface type token has no explicit stop source, TeaCSS uses the surface default stop list instead of treating the gradient as incomplete.
 
 Indexed stop rules:
 
 - `g-<index>-stop:<color>_<position>` 是唯一的 indexed stop 写法。它同时设置 stop color 和 stop position,其中 `_` 表示 CSS stop item 里的空格。
-- Stop 数量不固定。任何非负整数 index 都可以创建 stop,例如 `g-0-stop:*`、`g-2-stop:*`、`g-10-stop:*`。
-- Indexed stop 按 numeric index 升序组装,不是按 position 排序。`g-0`、`g-2`、`g-10` 可以共存;缺失的 index 不会创建空 stop。
+- Indexed stop 最多 10 个,只支持 index `0` 到 `9`,也就是 `g-0-stop:*`、`g-1-stop:*` ... `g-9-stop:*`。`g-10-stop:*` 不进入 canonical vocabulary。
+- Indexed stop 按 numeric index 升序组装,不是按 position 排序。`g-0`、`g-2`、`g-9` 可以共存;缺失的 index 不会创建空 stop。
 - A stop is complete only when a `g-<index>-stop:*` token exists after scope fallback. TeaCSS does not provide separate `g-<index>-color:*` or `g-<index>-at:*` component tokens.
 - `g-<index>-stop:*` represents one color plus one stop position, not a CSS two-position color stop. Need a hard edge or same-color range? Use two adjacent stops with the same color.
 - Stop position must include an explicit unit. Use `0%`、`20%`、`40px`、`2rem`、`90deg`、`0.25turn`, etc.; bare `20` or bare `0` is not a valid canonical stop position.
 - Stop position is gradient-type-aware. Linear / radial surfaces accept explicit-unit `<length-percentage>` positions;conic surfaces accept explicit-unit `<angle-percentage>` positions. Percentages can be reused across linear / radial / conic;angle positions should only be used for conic surfaces or scoped to conic surfaces, avoiding invalid linear / radial output.
-- A gradient surface needs at least two complete stops before it can emit a generated gradient image.
+- Indexed stops need at least two complete stops before they replace the surface default stop list.
 
 Compact `g-stops:[...]` rules:
 
@@ -308,7 +308,7 @@ Compact `g-stops:[...]` rules:
 - CSS transition hints 不作为第一版 canonical `g-stops` item。需要完整 CSS stop-list grammar 时,使用普通 arbitrary image value,例如 `bg-image:[linear-gradient(...)]`。
 - Palette color、global color keyword 和 arbitrary CSS color 的解析应该复用现有 gradient stop color resolver。复杂 CSS color 如果包含空格,继续使用 TeaCSS underscore escaping;如果包含 comma,必须位于函数或 nested bracket 中,并依赖上面的 depth-aware parsing,不能用简单字符串 split。
 - Position grammar 同 indexed stops 一样 type-aware and explicit-unit. Linear / radial compact stops use explicit-unit length-percentage positions;conic compact stops use explicit-unit angle-percentage positions. Percentages can be reused;angle positions are best scoped to conic surfaces.
-- A compact stop list needs at least two complete stop items before it can emit a generated gradient image.
+- A compact stop list needs at least two complete stop items before it replaces the surface default stop list.
 
 Examples:
 
@@ -340,6 +340,8 @@ g-*/mask-border = mask-border gradient component override
 Global `g-*` tokens serve all gradients at the same time. When multiple gradient surfaces are active, `bg-image:*`, `border-image:*`, `mask-image:*`, and `mask-border:*` should all read from the shared `g-*` component set by default.
 
 Standalone `g-*` tokens still emit CSS, because TeaCSS utilities generate according to their literal token meaning. A standalone component token should output only gradient component declarations, such as implementation-owned custom properties or equivalent internal declarations. It must not emit a concrete gradient image/source property unless an active surface type token is also present. In other words, `g-to:right` can output the direction component CSS, while `bg-image:linear` is the token that turns the effective components into `background-image:linear-gradient(...)`.
+
+Active surface type tokens emit a concrete generated image/source property even without explicit stops. In that case, the assembled gradient uses a surface default stop list, so `bg-image:linear` remains a valid `background-image` utility while explicit `g-<index>-stop:*` or `g-stops:[...]` tokens provide the authored color stops. For `bg-image:*`, the confirmed default stop list is `transparent 0%, transparent 100%`.
 
 Each active surface supports one assembled gradient layer. TeaCSS does not provide multiple generated gradient layers for the same surface in this model, and repeated type tokens for the same surface should resolve through normal conflict behavior instead of producing a comma-separated image list.
 
@@ -443,6 +445,8 @@ border-image:linear g-stops/border:[teal-500_0%,pink-500_100%]
 
 已确认: raw arbitrary image functions 继续作为普通 arbitrary property value,不进入 gradient component assembly。例如 `bg-image:[linear-gradient(...)]`、`border-image-source:[linear-gradient(...)]`、`mask-image:[radial-gradient(...)]`、`mask-border-source:[linear-gradient(...)]` 不读取 `g-*` component。
 
+已确认:active surface type token 在没有显式 stops 时也输出具体 gradient image/source 属性。显式 indexed stops 或 `g-stops:[...]` 合法存在时替换 surface 默认 stop list。`bg-image:*` 的默认 stop list 确认为 `transparent 0%, transparent 100%`。
+
 已确认:同一 surface 不支持多个 generated gradient layers。每个 surface 的声明式 assembly 只生成一个 gradient image;同一 surface 上重复出现多个 type token 时,按普通 conflict / merge 行为收敛为一个结果,不生成逗号分隔的多层 image list。
 
 ### 7.2 Scope Syntax And Priority
@@ -462,8 +466,8 @@ border-image:linear g-stops/border:[teal-500_0%,pink-500_100%]
 
 - `g-stops:[...]` 与 indexed `g-<index>-stop:*` 禁止在同一个 effective surface scope 内混用。
 - `g-stops/surface:[...]` 需要支持,例如 `g-stops/border:[red-500_0%,blue-500_100%]`。
-- 每个有效 stop 必须同时有 color 和显式带单位 position;不提供默认位置。
-- `g-<index>-stop:*` 是唯一 indexed stop token,不提供 `g-<index>-color:*` 或 `g-<index>-at:*`。
+- 每个作者声明的有效 stop 必须同时有 color 和显式带单位 position;不提供单个 stop 的默认位置。没有显式 stop source 时,active surface 使用 surface 默认 stop list。
+- `g-<index>-stop:*` 是唯一 indexed stop token,只支持 index `0` 到 `9`,不提供 `g-<index>-color:*` 或 `g-<index>-at:*`。
 - `g-stops:[...]` item 不允许一个颜色后跟多个 positions,只允许 `<color>_<position>`。
 - Stop position 必须显式带单位;不接受裸 `20` 或裸 `0`。
 - 整体 stop list 使用 bracket arbitrary value;内部颜色函数逗号通过 nested function / bracket aware parsing 保留,不能用简单 comma split。
@@ -502,32 +506,37 @@ border-image:linear g-stops/border:[teal-500_0%,pink-500_100%]
     - 讨论稿现在按完整 CSS Color 4 值域记录,包括 `display-p3-linear`。
     - 当前旧 helper 已覆盖大多数值,但实现时需要确认 helper 常量与这份完整列表一致。
 
+8. 非 background surface 的默认 stop list 如何设定?
+    - `bg-image:*` 已确认使用 `transparent 0%, transparent 100%`。
+    - `border-image:*`、`mask-image:*`、`mask-border:*` 需要分别确认默认 stops,尤其 mask 默认值要避免产生意外隐藏效果。
+
 ### 7.5 Existing Token Removal
 
-8. 是否完全删除旧 `bg-linear` / `border-linear` / `mask-linear` type-in-prefix family?
+9. 是否完全删除旧 `bg-linear` / `border-linear` / `mask-linear` type-in-prefix family?
 
-9. 是否完全删除旧 `from/via/to` stop model?
+10. 是否完全删除旧 `from/via/to` stop model?
     - 例如 `bg-from:*`、`bg-via:*`、`bg-to:*`、`border-from:*`。
 
-10. 旧 interpolation modifier 是否完全删除?
+11. 旧 interpolation modifier 是否完全删除?
     - 例如 `bg-linear:oklch`、`bg-linear:45/oklch`、`bg-conic:hsl-longer`。
     - 新方向倾向统一为 `g-space:*` + `g-hue:*`。
 
 ### 7.6 Source Property Merge Behavior
 
-11. `border-image:*` 与普通 `border-image-source:*` 的 conflict group 如何划分?
+12. `border-image:*` 与普通 `border-image-source:*` 的 conflict group 如何划分?
 
-12. `mask-border:*` 与普通 `mask-border-source:*` 的 conflict group 如何划分?
+13. `mask-border:*` 与普通 `mask-border-source:*` 的 conflict group 如何划分?
 
-13. `bg-image:*` gradient type 与普通 `bg-image:[...]` non-gradient image value 如何 merge?
+14. `bg-image:*` gradient type 与普通 `bg-image:[...]` non-gradient image value 如何 merge?
 
-14. `mask-image:*` gradient type 与普通 `mask-image:[...]` non-gradient image value 如何 merge?
+15. `mask-image:*` gradient type 与普通 `mask-image:[...]` non-gradient image value 如何 merge?
 
 ### 7.7 Activation And Multi-Layer
 
 已确认:
 
 - 单独写 `g-*` 而没有 active surface type token 时仍然输出 component CSS,但不输出具体 gradient image/source 属性。
+- Active surface type token 没有显式 stops 时仍然输出具体 gradient image/source 属性,使用 surface 默认 stop list。
 - 同一 surface 不支持多个 generated gradient layers;如果未来支持多层,需要新的 layer index 或 list grammar,不混入第一版。
 
 ## 8. 后续切 Spec 建议
