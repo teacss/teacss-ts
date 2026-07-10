@@ -3,6 +3,7 @@ import type { CSSProperties, ReactNode } from "react";
 import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
 import { demoSampleGrid, LabeledSample } from "../_shared/DemoPrimitives";
 import { type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
+import { groupPaletteRows } from "../_shared/PaletteReference";
 import { type RuleReferenceGroup, ruleFrame } from "../_shared/RuleTokenGallery";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceNaturalColumnsCss, tokenReferenceTitles } from "../_shared/StandardStorySections";
 import { globalKeywordValues, isGlobalKeywordValue, referenceRows, rowsByValue, withAdditionalRows } from "../_shared/tokenReferenceRows";
@@ -11,10 +12,6 @@ import tables from "../_vocab/tables.generated.json";
 type FilterTarget = "foreground" | "backdrop";
 type FilterDemoRow = GeneratedGuidanceRow;
 type FilterExampleGroup = CoreExampleGroup<ReactNode>;
-type PaletteSwatchRow = FilterDemoRow & {
-  family: string;
-  step: string;
-};
 
 const filterTable = tables.filters as GeneratedVocabTable;
 const generatedTables = tables as Record<string, GeneratedVocabTable>;
@@ -70,15 +67,6 @@ const labelValue = (value: string) => {
 function rowsFor(property: string, guidance: (value: string, className: string) => ReactNode): FilterDemoRow[] {
   const sourceTable = Object.values(generatedTables).find((table) => Object.hasOwn(table, property)) ?? filterTable;
   return rowsForGeneratedGuidance(sourceTable, property, guidance);
-}
-
-function parsePaletteSwatch(row: FilterDemoRow): PaletteSwatchRow | null {
-  const dash = row.value.lastIndexOf("-");
-  if (dash <= 0) return null;
-  const family = row.value.slice(0, dash);
-  const step = row.value.slice(dash + 1);
-  if (!/^\d+$/.test(step)) return null;
-  return { ...row, family, step };
 }
 
 function FilterCoreExamples({ groups }: { groups: readonly FilterExampleGroup[] }) {
@@ -271,46 +259,6 @@ function filterColorGuidance(property: "flood-color" | "lighting-color", value: 
   return `Uses the ${value} palette color for ${target}.`;
 }
 
-function filterColorValue(row: FilterDemoRow, property: "flood-color" | "lighting-color") {
-  return row.css?.match(new RegExp(`${property}:([^;]+);`))?.[1]?.trim();
-}
-
-const hairline = "color-mix(in oklab, currentColor 13%, transparent)";
-const paletteRamp: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 3, alignItems: "center" };
-const paletteRampSwatch: CSSProperties = { width: 11, height: 11, borderRadius: 2, outline: `1px solid ${hairline}`, outlineOffset: -1 };
-
-function ColorRampPreview({ property, rows }: { property: "flood-color" | "lighting-color"; rows: readonly PaletteSwatchRow[] }) {
-  return (
-    <div style={paletteRamp}>
-      {rows.map((row) => (
-        <span key={row.className} style={{ ...paletteRampSwatch, backgroundColor: filterColorValue(row, property) }} data-step={row.step} />
-      ))}
-    </div>
-  );
-}
-
-function filterColorPaletteGroups(rows: readonly FilterDemoRow[]) {
-  const groups = new Map<string, PaletteSwatchRow[]>();
-  const special: FilterDemoRow[] = [];
-
-  for (const row of rows) {
-    const swatchRow = parsePaletteSwatch(row);
-    if (!swatchRow) {
-      special.push(row);
-      continue;
-    }
-
-    const groupRows = groups.get(swatchRow.family);
-    if (groupRows) groupRows.push(swatchRow);
-    else groups.set(swatchRow.family, [swatchRow]);
-  }
-
-  return {
-    palettes: Array.from(groups, ([family, rows]) => ({ family, rows })),
-    special,
-  };
-}
-
 function filterColorInputRow(property: "flood-color" | "lighting-color", value: string, cssValue: string, guidance: ReactNode): FilterDemoRow {
   return {
     className: `${property}:${value}`,
@@ -321,7 +269,7 @@ function filterColorInputRow(property: "flood-color" | "lighting-color", value: 
 }
 
 function FilterColorTokenReference({ property, rows }: { property: "flood-color" | "lighting-color"; rows: readonly FilterDemoRow[] }) {
-  const paletteGroups = filterColorPaletteGroups(rows.filter((row) => !isGlobalKeywordValue(row.value)));
+  const paletteGroups = groupPaletteRows(rows.filter((row) => !isGlobalKeywordValue(row.value)));
   const specialColorRows = paletteGroups.special.filter((row) => !isGlobalKeywordValue(row.value));
   const cssKeywordRows: FilterDemoRow[] = [
     ...specialColorRows,
@@ -346,7 +294,6 @@ function FilterColorTokenReference({ property, rows }: { property: "flood-color"
       title: group.family,
       dataValue: group.family,
       hideTitle: true,
-      preview: <ColorRampPreview property={property} rows={group.rows} />,
       tokenColumns: 6,
       rows: referenceRows(group.rows),
     })),

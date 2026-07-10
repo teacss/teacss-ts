@@ -31,25 +31,4 @@ describe("RuleReferenceSection", () => {
     expect(html).toContain('data-reference-subgroup="padding-top"');
     expect(tokenListCount(html)).toEqual(2);
   });
-
-  it("omits reference preview labels from the rendered output", () => {
-    const groups: RuleReferenceGroup[] = [
-      {
-        title: "Theme tokens",
-        preview: <code>theme-preview</code>,
-        rows: [],
-        sections: [
-          {
-            title: "padding",
-            rows: [{ className: "p:1x", css: "padding:var(--spacing-1x);", guidance: "Uses the spacing token." }],
-          },
-        ],
-      },
-    ];
-
-    const html = renderToStaticMarkup(<RuleReferenceSection groups={groups} anchorPrefix="spacing-test" groupDataAttribute="data-family" />);
-
-    expect(html.includes('data-reference-preview=""')).toEqual(false);
-    expect(html.includes("theme-preview")).toEqual(false);
-  });
 });

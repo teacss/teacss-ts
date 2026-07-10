@@ -3,6 +3,7 @@ import type { CSSProperties, ReactNode } from "react";
 import { DemoCanvasWithReference, DemoSection } from "../_shared/DemoCanvas";
 import { demoSampleGrid, LabeledSample } from "../_shared/DemoPrimitives";
 import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
+import { groupPaletteRows } from "../_shared/PaletteReference";
 import type { RuleReferenceGroup, RuleReferenceSubgroup } from "../_shared/RuleTokenGallery";
 import { StandardGeneratedDemo, StandardGeneratedTokenReference } from "../_shared/StandardGeneratedSections";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceNaturalColumnsCss, tokenReferenceTitles } from "../_shared/StandardStorySections";
@@ -593,59 +594,6 @@ function borderColorInputRow(prefix: string, property: string, value: string, cs
   };
 }
 
-type PaletteSwatchRow = GeneratedGuidanceRow & {
-  family: string;
-  step: string;
-};
-
-function parsePaletteSwatch(row: GeneratedGuidanceRow): PaletteSwatchRow | null {
-  const dash = row.value.lastIndexOf("-");
-  if (dash <= 0) return null;
-  const family = row.value.slice(0, dash);
-  const step = row.value.slice(dash + 1);
-  if (!/^\d+$/.test(step)) return null;
-  return { ...row, family, step };
-}
-
-function colorPaletteGroups(rows: readonly GeneratedGuidanceRow[]) {
-  const groups = new Map<string, PaletteSwatchRow[]>();
-  const special: GeneratedGuidanceRow[] = [];
-
-  for (const row of rows) {
-    const swatchRow = parsePaletteSwatch(row);
-    if (!swatchRow) {
-      special.push(row);
-      continue;
-    }
-
-    const familyRows = groups.get(swatchRow.family);
-    if (familyRows) familyRows.push(swatchRow);
-    else groups.set(swatchRow.family, [swatchRow]);
-  }
-
-  return {
-    palettes: Array.from(groups, ([family, rows]) => ({ family, rows })),
-    special,
-  };
-}
-
-const paletteRamp: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 3, alignItems: "center" };
-const paletteRampSwatch: CSSProperties = { width: 11, height: 11, borderRadius: 2, outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)", outlineOffset: -1 };
-
-function colorValueFromDeclaration(row: GeneratedGuidanceRow) {
-  return row.css?.match(/^[^:]+:([^;]+);/)?.[1]?.trim();
-}
-
-function ColorRampPreview({ rows }: { rows: readonly PaletteSwatchRow[] }) {
-  return (
-    <div style={paletteRamp}>
-      {rows.map((row) => (
-        <span key={row.className} style={{ ...paletteRampSwatch, backgroundColor: colorValueFromDeclaration(row) }} data-step={row.step} />
-      ))}
-    </div>
-  );
-}
-
 function cssPropertyFromRow(row: GeneratedGuidanceRow) {
   const properties =
     row.css
@@ -751,7 +699,7 @@ function BorderStyleTokenReference() {
 
 const borderColorGuidanceRows = rowsForGeneratedGuidance(bordersTable, "border-color", (value, className) => borderGuidance("border-color", value, className));
 const borderColorBaseRows = borderColorGuidanceRows.filter((row) => row.className.startsWith("border-color:"));
-const borderColorPaletteGroups = colorPaletteGroups(borderColorBaseRows);
+const borderColorPaletteGroups = groupPaletteRows(borderColorBaseRows);
 const borderColorCssKeywordRows: GeneratedGuidanceRow[] = [
   ...borderColorPaletteGroups.special,
   ...Array.from(cssNamedColors)
@@ -785,7 +733,6 @@ function BorderColorTokenReference() {
       title: group.family,
       dataValue: group.family,
       hideTitle: true,
-      preview: <ColorRampPreview rows={group.rows} />,
       tokenColumns: 6,
       rows: referenceRows(group.rows),
     })),
@@ -1210,7 +1157,7 @@ function outlineColorReferenceRow(value: string, cssValue: string, guidance: Rea
 }
 
 const outlineColorGuidanceRows = rowsForGeneratedGuidance(bordersTable, "outline-color", (value, className) => borderGuidance("outline-color", value, className));
-const outlineColorPaletteGroups = colorPaletteGroups(outlineColorGuidanceRows);
+const outlineColorPaletteGroups = groupPaletteRows(outlineColorGuidanceRows);
 const outlineColorCssKeywordRows = withAdditionalRows(outlineColorPaletteGroups.special, [
   outlineColorReferenceRow("red", "red", "Passes the CSS red color keyword through as the outline color."),
   outlineColorReferenceRow("auto", "auto", "Lets the browser choose the outline color."),
@@ -1235,7 +1182,6 @@ function OutlineColorTokenReference() {
       title: group.family,
       dataValue: group.family,
       hideTitle: true,
-      preview: <ColorRampPreview rows={group.rows} />,
       tokenColumns: 6,
       rows: referenceRows(group.rows),
     })),

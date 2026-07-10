@@ -35,7 +35,6 @@ export type RuleReferenceGroup = {
   sections?: readonly RuleReferenceSubgroup[];
   dataValue?: string;
   hideTitle?: boolean;
-  preview?: ReactNode;
   tokenColumns?: number;
 };
 

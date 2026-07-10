@@ -21,8 +21,6 @@ const directionLabel: CSSProperties = { margin: "0 0 6px", color: "color-mix(in 
 const paddingSample: CSSProperties = { display: "grid", gap: 6, flex: "1 1 190px", minWidth: 0 };
 const paddingSampleLabel: CSSProperties = { margin: 0, fontSize: 12, color: "color-mix(in oklab, currentColor 58%, transparent)", overflowWrap: "anywhere", wordBreak: "break-word" };
 const paddingSampleFrame: CSSProperties = { ...previewSurface, minHeight: 76, display: "grid", alignItems: "center" };
-const paddingReferencePreview: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 3 };
-const paddingReferencePreviewChip: CSSProperties = { fontFamily: mono, fontSize: 10.5, lineHeight: 1.3, color: "#fff", background: "#0f766e", padding: "1px 5px" };
 const marginSampleFrame: CSSProperties = { ...previewSurface, minHeight: 84, overflow: "hidden", display: "block" };
 const marginSampleTarget: CSSProperties = { ...inner, width: 96, minHeight: 32, boxSizing: "border-box", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: mono, fontSize: 12, lineHeight: 1.2, whiteSpace: "nowrap" };
 const paddingExamplesCss = `
@@ -926,18 +924,6 @@ function spacingGlobalSections(groups: readonly RuleTokenGroup[]): RuleReference
   });
 }
 
-function PaddingReferencePreview({ labels }: { labels: readonly string[] }) {
-  return (
-    <div style={paddingReferencePreview}>
-      {labels.map((label, index) => (
-        <code key={`${label}-${index}`} style={paddingReferencePreviewChip}>
-          {label}
-        </code>
-      ))}
-    </div>
-  );
-}
-
 function paddingReferenceSectionsForValues(groups: readonly RuleTokenGroup[], values: readonly string[]) {
   return guidanceSectionsForSpacingGroups(tokenGroupsByTokenValue(groups, values), "padding");
 }
@@ -1013,28 +999,24 @@ function MarginTokenReference() {
     {
       title: tokenReferenceTitles.themeTokens,
       dataValue: "theme-tokens",
-      preview: <PaddingReferencePreview labels={["m:1x", "m-x:1x", "m-a:1x", "m-t:1x", "..."]} />,
       rows: [],
       sections: marginReferenceSectionsForValues(marginReferenceGroups, marginThemeScaleValues),
     },
     {
       title: tokenReferenceTitles.cssKeywords,
       dataValue: "css-keywords",
-      preview: <PaddingReferencePreview labels={["auto"]} />,
       rows: [],
       sections: marginReferenceSectionsForValues(marginReferenceGroups, marginCssKeywordValues),
     },
     {
       title: tokenReferenceTitles.supportedForms,
       dataValue: "supported-forms",
-      preview: <PaddingReferencePreview labels={["m:0", "m:-1x", "m-x:*", "m-a:*", "m-t:*", "$value", "[...]"]} />,
       rows: [],
       sections: marginReferenceSectionsForValues(marginReferenceGroups, marginSupportedFormValues),
     },
     {
       title: tokenReferenceTitles.globalKeywords,
       dataValue: "global-keywords",
-      preview: <PaddingReferencePreview labels={["inherit", "initial", "unset"]} />,
       rows: [],
       sections: spacingGlobalSections(marginReferenceGroups),
     },
@@ -1050,13 +1032,11 @@ function SpaceTokenReference() {
     {
       title: tokenReferenceTitles.themeTokens,
       dataValue: "theme-tokens",
-      preview: <PaddingReferencePreview labels={["space-x:1x", "space-a:1x", "...", "space-c:9x"]} />,
       rows: spaceReferenceRows(tokenGroupsByTokenValue([spaceXGroups[0], spaceYGroups[0], spaceAGroups[0], spaceCGroups[0]], spaceThemeScaleValues)),
     },
     {
       title: tokenReferenceTitles.supportedForms,
       dataValue: "supported-forms",
-      preview: <PaddingReferencePreview labels={["$value", "[2px]", "reverse"]} />,
       rows: spaceReferenceRows(tokenGroupsByTokenValue([spaceXGroups[0], spaceYGroups[0], spaceAGroups[0], spaceCGroups[0]], spaceSupportedFormValues)),
     },
   ];

@@ -1,7 +1,8 @@
 import { cssNamedColors } from "@teacss/rule-helpers/constants";
-import { Children, type CSSProperties, isValidElement, type ReactElement, type ReactNode } from "react";
+import { Children, isValidElement, type ReactElement, type ReactNode } from "react";
 import { DemoCanvasWithReference, DemoSection } from "./DemoCanvas";
 import { type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "./generatedGuidance";
+import type { PaletteSwatchRow } from "./PaletteReference";
 import type { RuleReferenceGroup, RuleReferenceSubgroup } from "./RuleTokenGallery";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "./StandardStorySections";
 import { isGlobalKeywordValue, referenceRows, withAdditionalRows } from "./tokenReferenceRows";
@@ -296,29 +297,12 @@ function cssPropertyReferenceSections(rows: readonly GeneratedGuidanceRow[]): Ru
   }));
 }
 
-type PaletteReferenceRow = GeneratedGuidanceRow & {
-  family: string;
-  step: string;
-  color: string;
-};
-
-const colorRampStyle: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 3, alignItems: "center" };
-const colorSwatchStyle: CSSProperties = { width: 11, height: 11, borderRadius: 2, outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)", outlineOffset: -1 };
+type PaletteReferenceRow = PaletteSwatchRow<GeneratedGuidanceRow>;
 
 function paletteReferenceRow(row: GeneratedGuidanceRow): PaletteReferenceRow | null {
   const match = row.css?.match(/var\(--color-([a-z0-9-]+)-(\d+)\)/);
   if (!match || row.value !== `${match[1]}-${match[2]}`) return null;
-  return { ...row, family: match[1], step: match[2], color: match[0] };
-}
-
-function ColorRampPreview({ rows }: { rows: readonly PaletteReferenceRow[] }) {
-  return (
-    <div style={colorRampStyle}>
-      {rows.map((row) => (
-        <span key={row.className} style={{ ...colorSwatchStyle, backgroundColor: row.color }} data-step={row.step} />
-      ))}
-    </div>
-  );
+  return { ...row, family: match[1], step: match[2] };
 }
 
 function namedColorRows(rows: readonly GeneratedGuidanceRow[]) {
@@ -363,7 +347,6 @@ function StandardGeneratedColorTokenReference({ anchorPrefix, groupDataAttribute
     title: family,
     dataValue: family,
     hideTitle: true,
-    preview: <ColorRampPreview rows={familyRows} />,
     tokenColumns: 6,
     rows: referenceRows(familyRows),
   }));

@@ -3,10 +3,9 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { InsetDemo, MarginDemo, PaddingDemo } from "./SpacingDemo";
 
 describe("PaddingDemo", () => {
-  it("omits reference preview labels while keeping concrete padding groups", () => {
+  it("keeps concrete padding reference groups", () => {
     const html = renderToStaticMarkup(<PaddingDemo />);
 
-    expect(html.includes('data-reference-preview=""')).toEqual(false);
     expect(html.includes('data-reference-subgroup="padding"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="p-x"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="p-s"')).toEqual(true);
@@ -26,10 +25,9 @@ describe("PaddingDemo", () => {
 });
 
 describe("MarginDemo", () => {
-  it("omits reference preview labels while keeping concrete margin groups", () => {
+  it("keeps concrete margin reference groups", () => {
     const html = renderToStaticMarkup(<MarginDemo />);
 
-    expect(html.includes('data-reference-preview=""')).toEqual(false);
     expect(html.includes('data-family="theme-tokens"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="margin"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="m-x"')).toEqual(true);

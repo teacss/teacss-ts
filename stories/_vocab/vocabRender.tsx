@@ -41,10 +41,6 @@ function firstDeclaration(css: string) {
   return declarations.find((decl) => !decl.property.startsWith("--")) ?? declarations[0] ?? null;
 }
 
-function declarationValue(row: VocabRow) {
-  return firstDeclaration(row.css)?.value ?? "";
-}
-
 function referenceRow(row: VocabRow) {
   return {
     className: row.class,
@@ -150,40 +146,6 @@ type ColorPaletteRow = VocabRow & {
   step: string;
 };
 
-const colorRamp: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 3, alignItems: "center" };
-const colorRampSwatch: CSSProperties = { width: 11, height: 11, borderRadius: 2, outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)", outlineOffset: -1 };
-const referencePreview: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 3, alignItems: "center" };
-const referencePreviewChip: CSSProperties = { fontFamily: "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace", fontSize: 10.5, lineHeight: 1.3, color: "#fff", background: "#0f766e", padding: "1px 5px" };
-
-function ColorRampPreview({ rows }: { rows: readonly ColorPaletteRow[] }) {
-  const seenSteps = new Set<string>();
-  const swatches = rows.filter((row) => {
-    if (seenSteps.has(row.step)) return false;
-    seenSteps.add(row.step);
-    return true;
-  });
-
-  return (
-    <div style={colorRamp}>
-      {swatches.map((row) => (
-        <span key={row.class} style={{ ...colorRampSwatch, backgroundColor: declarationValue(row) }} data-step={row.step} />
-      ))}
-    </div>
-  );
-}
-
-function ReferencePreview({ labels }: { labels: readonly string[] }) {
-  return (
-    <div style={referencePreview}>
-      {labels.map((label) => (
-        <code key={label} style={referencePreviewChip}>
-          {label}
-        </code>
-      ))}
-    </div>
-  );
-}
-
 function colorPaletteRow(row: VocabRow): ColorPaletteRow | null {
   const value = normalizedValue(tokenValue(row.class)).replace(/\/\d+$/, "");
   const dash = value.lastIndexOf("-");
@@ -245,7 +207,6 @@ function colorReferenceGroupsFor(rows: VocabRow[]): RuleReferenceGroup[] {
       title: family,
       dataValue: family,
       hideTitle: true,
-      preview: <ColorRampPreview rows={paletteRows} />,
       tokenColumns: 6,
       rows: paletteRows.map(referenceRow),
     })),
@@ -286,11 +247,11 @@ function isLengthReferencePage(property: string, rows: readonly VocabRow[]) {
 
 type LengthReferenceKey = "theme-tokens" | "css-keywords" | "supported-forms" | "global-keywords";
 
-const lengthReferenceDefinitions: readonly { key: LengthReferenceKey; title: string; preview: readonly string[] }[] = [
-  { key: "theme-tokens", title: tokenReferenceTitles.themeTokens, preview: ["1x", "...", "9x"] },
-  { key: "css-keywords", title: tokenReferenceTitles.cssKeywords, preview: ["auto", "normal", "none"] },
-  { key: "supported-forms", title: tokenReferenceTitles.supportedForms, preview: ["0", "1/2", "10px", "$value", "[...]"] },
-  { key: "global-keywords", title: tokenReferenceTitles.globalKeywords, preview: ["inherit", "unset"] },
+const lengthReferenceDefinitions: readonly { key: LengthReferenceKey; title: string }[] = [
+  { key: "theme-tokens", title: tokenReferenceTitles.themeTokens },
+  { key: "css-keywords", title: tokenReferenceTitles.cssKeywords },
+  { key: "supported-forms", title: tokenReferenceTitles.supportedForms },
+  { key: "global-keywords", title: tokenReferenceTitles.globalKeywords },
 ];
 
 function lengthGroupKey(row: VocabRow): LengthReferenceKey {
@@ -311,13 +272,12 @@ function lengthReferenceGroupsFor(rows: VocabRow[]): RuleReferenceGroup[] {
     else groupedRows.set(key, [row]);
   }
 
-  return lengthReferenceDefinitions.flatMap(({ key, title, preview }) => {
+  return lengthReferenceDefinitions.flatMap(({ key, title }) => {
     const rowsForGroup = groupedRows.get(key);
     if (!rowsForGroup) return [];
     return {
       title,
       dataValue: key,
-      preview: <ReferencePreview labels={preview} />,
       rows: rowsForGroup.map(referenceRow),
     };
   });

@@ -3,6 +3,7 @@ import type { CSSProperties, ReactNode } from "react";
 import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
 import { demoSampleGridClassName, demoCompactFrameClassName as frameClassName, LabeledSample } from "../_shared/DemoPrimitives";
 import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
+import { groupPaletteRows } from "../_shared/PaletteReference";
 import type { RuleReferenceGroup, RuleReferenceSubgroup } from "../_shared/RuleTokenGallery";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceNaturalColumnsCss, tokenReferenceTitles } from "../_shared/StandardStorySections";
 import { isGlobalKeywordValue, referenceRows, rowsByValue } from "../_shared/tokenReferenceRows";
@@ -261,40 +262,9 @@ type GapExampleSample = {
 };
 
 type GapExampleGroup = CoreExampleGroup<GapExampleSample>;
-type PaletteSwatchRow = GeneratedGuidanceRow & {
-  family: string;
-  step: string;
-};
-
-function parsePaletteSwatch(row: GeneratedGuidanceRow): PaletteSwatchRow | null {
-  const dash = row.value.lastIndexOf("-");
-  if (dash <= 0) return null;
-  const family = row.value.slice(0, dash);
-  const step = row.value.slice(dash + 1);
-  if (!/^\d+$/.test(step)) return null;
-  return { ...row, family, step };
-}
 
 function cssPropertyFromRow(row: GeneratedGuidanceRow) {
   return row.css?.match(/^([^:;]+):/)?.[1];
-}
-
-function colorCssValue(row: GeneratedGuidanceRow) {
-  const property = cssPropertyFromRow(row);
-  return property ? row.css?.match(new RegExp(`${property}:([^;]+);`))?.[1]?.trim() : undefined;
-}
-
-const paletteRampClassName = "d:flex flex-wrap:wrap gap:[3px] align-items:center";
-const paletteRampSwatchClassName = "w:[11px] h:[11px] radius:[2px] outline:[1px_solid_color-mix(in_oklab,currentColor_13%,transparent)] outline-offset:[-1px]";
-
-function ColorRampPreview({ rows }: { rows: readonly PaletteSwatchRow[] }) {
-  return (
-    <div className={paletteRampClassName}>
-      {rows.map((row) => (
-        <span key={row.className} className={paletteRampSwatchClassName} style={{ backgroundColor: colorCssValue(row) }} data-step={row.step} />
-      ))}
-    </div>
-  );
 }
 
 function gutterReferenceRow(className: string, css: string, guidance: ReactNode): GeneratedGuidanceRow {
@@ -409,25 +379,7 @@ function gutterReferenceGroup(title: string, dataValue: string, rows: readonly G
 }
 
 function colorPaletteGroups(property: string) {
-  const groups = new Map<string, PaletteSwatchRow[]>();
-  const special: GeneratedGuidanceRow[] = [];
-
-  for (const row of rowsForGutter(property)) {
-    const swatchRow = parsePaletteSwatch(row);
-    if (!swatchRow) {
-      special.push(row);
-      continue;
-    }
-
-    const rows = groups.get(swatchRow.family);
-    if (rows) rows.push(swatchRow);
-    else groups.set(swatchRow.family, [swatchRow]);
-  }
-
-  return {
-    palettes: Array.from(groups, ([family, rows]) => ({ family, rows })),
-    special,
-  };
+  return groupPaletteRows(rowsForGutter(property));
 }
 
 function GutterColorTokenReference({ property }: { property: string }) {
@@ -448,7 +400,6 @@ function GutterColorTokenReference({ property }: { property: string }) {
             title: group.family,
             dataValue: group.family,
             hideTitle: true,
-            preview: <ColorRampPreview rows={group.rows} />,
             rows: referenceRows(group.rows),
             tokenColumns: 6,
           }
@@ -456,7 +407,6 @@ function GutterColorTokenReference({ property }: { property: string }) {
             title: group.family,
             dataValue: group.family,
             hideTitle: true,
-            preview: <ColorRampPreview rows={group.rows} />,
             rows: [],
             sections,
             tokenColumns: 6,

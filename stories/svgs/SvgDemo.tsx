@@ -4,6 +4,7 @@ import { type CssWideKeyword, cssWideKeywordGuidance } from "../_shared/cssWideK
 import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
 import { demoFrame, demoSampleGrid, LabeledSample } from "../_shared/DemoPrimitives";
 import { type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
+import { groupPaletteRows } from "../_shared/PaletteReference";
 import type { RuleReferenceGroup } from "../_shared/RuleTokenGallery";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceNaturalColumnsCss, tokenReferenceTitles } from "../_shared/StandardStorySections";
 import { BrowserGatedCssNote } from "../_shared/SupportNotes";
@@ -15,11 +16,6 @@ type SvgDemoRow = {
   css: string;
   guidance: ReactNode;
   sample: ReactNode;
-};
-
-type PaletteSwatchRow = GeneratedGuidanceRow & {
-  family: string;
-  step: string;
 };
 
 type SvgExampleSample = {
@@ -104,54 +100,6 @@ function asReferenceRow(row: SvgDemoRow): GeneratedGuidanceRow {
   };
 }
 
-function parsePaletteSwatch(row: GeneratedGuidanceRow): PaletteSwatchRow | null {
-  const dash = row.value.lastIndexOf("-");
-  if (dash <= 0) return null;
-  const family = row.value.slice(0, dash);
-  const step = row.value.slice(dash + 1);
-  if (!/^\d+$/.test(step)) return null;
-  return { ...row, family, step };
-}
-
-function colorPaletteGroups(rows: readonly GeneratedGuidanceRow[]) {
-  const groups = new Map<string, PaletteSwatchRow[]>();
-  const special: GeneratedGuidanceRow[] = [];
-
-  for (const row of rows) {
-    const swatchRow = parsePaletteSwatch(row);
-    if (!swatchRow) {
-      special.push(row);
-      continue;
-    }
-
-    const groupRows = groups.get(swatchRow.family);
-    if (groupRows) groupRows.push(swatchRow);
-    else groups.set(swatchRow.family, [swatchRow]);
-  }
-
-  return {
-    palettes: Array.from(groups, ([family, rows]) => ({ family, rows })),
-    special,
-  };
-}
-
-const paletteRamp: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 3, alignItems: "center" };
-const paletteRampSwatch: CSSProperties = { width: 11, height: 11, borderRadius: 2, outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)", outlineOffset: -1 };
-
-function svgColorValue(row: GeneratedGuidanceRow, target: SvgColorTarget) {
-  return (row.css ?? "").match(new RegExp(`${target}:([^;]+);`))?.[1]?.trim();
-}
-
-function ColorRampPreview({ rows, target }: { rows: readonly PaletteSwatchRow[]; target: SvgColorTarget }) {
-  return (
-    <div style={paletteRamp}>
-      {rows.map((row) => (
-        <span key={row.className} style={{ ...paletteRampSwatch, backgroundColor: svgColorValue(row, target) }} data-step={row.step} />
-      ))}
-    </div>
-  );
-}
-
 function svgColorReferenceRow(property: SvgColorProperty, value: string, cssValue: string, guidance: ReactNode): GeneratedGuidanceRow {
   const target = property === "fill-color" ? "fill" : "stroke";
   return {
@@ -165,7 +113,7 @@ function svgColorReferenceRow(property: SvgColorProperty, value: string, cssValu
 function SvgColorTokenReference({ property, rows, target }: { property: SvgColorProperty; rows: readonly SvgDemoRow[]; target: SvgColorTarget }) {
   const generatedRows = rowsForGeneratedGuidance(svgTable, property, (value) => svgColorGuidance(target, value));
   const colorRows = withAdditionalRows(generatedRows, rows.map(asReferenceRow));
-  const paletteGroups = colorPaletteGroups(colorRows);
+  const paletteGroups = groupPaletteRows(colorRows);
   const cssKeywordRows: GeneratedGuidanceRow[] = [
     ...paletteGroups.special,
     ...Array.from(cssNamedColors)
@@ -188,7 +136,6 @@ function SvgColorTokenReference({ property, rows, target }: { property: SvgColor
       title: group.family,
       dataValue: group.family,
       hideTitle: true,
-      preview: <ColorRampPreview rows={group.rows} target={target} />,
       tokenColumns: 6,
       rows: referenceRows(group.rows),
     })),

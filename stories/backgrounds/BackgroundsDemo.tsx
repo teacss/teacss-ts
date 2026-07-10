@@ -3,6 +3,7 @@ import type { CSSProperties, ReactNode } from "react";
 import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
 import { demoSampleGrid, LabeledSample } from "../_shared/DemoPrimitives";
 import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
+import { groupPaletteRows } from "../_shared/PaletteReference";
 import { type RuleReferenceGroup } from "../_shared/RuleTokenGallery";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceNaturalColumnsCss, tokenReferenceTitles } from "../_shared/StandardStorySections";
 import { globalKeywordValues, isGlobalKeywordValue, referenceRows, tokenValueFromClassName, withAdditionalRows } from "../_shared/tokenReferenceRows";
@@ -10,7 +11,6 @@ import tables from "../_vocab/tables.generated.json";
 
 const swatch = { width: 220, height: 64, display: "grid", placeItems: "center", color: "#fff", fontFamily: "ui-monospace, monospace" } as const;
 const backgroundsTable = tables.backgrounds as GeneratedVocabTable;
-const hairline = "color-mix(in oklab, currentColor 13%, transparent)";
 
 // A small dotted source image, used to show how repeat / position / size / origin
 // reshape one tile. Transparent gaps let the box surface show through.
@@ -107,44 +107,7 @@ const backgroundPositionGuidanceRows = rowsForGeneratedGuidance(backgroundsTable
 const backgroundRepeatGuidanceRows = rowsForGeneratedGuidance(backgroundsTable, "background-repeat", (value, className) => backgroundGuidance("background-repeat", value, className));
 const backgroundSizeGuidanceRows = rowsForGeneratedGuidance(backgroundsTable, "background-size", (value, className) => backgroundGuidance("background-size", value, className));
 
-type PaletteSwatchRow = GeneratedGuidanceRow & {
-  family: string;
-  step: string;
-};
-
-function parsePaletteSwatch(row: GeneratedGuidanceRow): PaletteSwatchRow | null {
-  const dash = row.value.lastIndexOf("-");
-  if (dash <= 0) return null;
-  const family = row.value.slice(0, dash);
-  const step = row.value.slice(dash + 1);
-  if (!/^\d+$/.test(step)) return null;
-  return { ...row, family, step };
-}
-
-const backgroundColorPaletteGroups = (() => {
-  const groups = new Map<string, PaletteSwatchRow[]>();
-  const special: GeneratedGuidanceRow[] = [];
-
-  for (const row of backgroundColorGuidanceRows) {
-    const swatchRow = parsePaletteSwatch(row);
-    if (!swatchRow) {
-      special.push(row);
-      continue;
-    }
-
-    const rows = groups.get(swatchRow.family);
-    if (rows) rows.push(swatchRow);
-    else groups.set(swatchRow.family, [swatchRow]);
-  }
-
-  return {
-    palettes: Array.from(groups, ([family, rows]) => ({ family, rows })),
-    special,
-  };
-})();
-
-const paletteRamp: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 3, alignItems: "center" };
-const paletteRampSwatch: CSSProperties = { width: 11, height: 11, borderRadius: 2, outline: `1px solid ${hairline}`, outlineOffset: -1 };
+const backgroundColorPaletteGroups = groupPaletteRows(backgroundColorGuidanceRows);
 const checkerboardBackground =
   "linear-gradient(45deg,var(--demo-checker-color,#e4e4e7) 25%,transparent 25%),linear-gradient(-45deg,var(--demo-checker-color,#e4e4e7) 25%,transparent 25%),linear-gradient(45deg,transparent 75%,var(--demo-checker-color,#e4e4e7) 75%),linear-gradient(-45deg,transparent 75%,var(--demo-checker-color,#e4e4e7) 75%)";
 const transparentSampleStyle: CSSProperties = {
@@ -154,10 +117,6 @@ const transparentSampleStyle: CSSProperties = {
   backgroundPosition: "0 0,0 8px,8px -8px,-8px 0",
   backgroundSize: "16px 16px",
 };
-
-function backgroundColorValue(row: GeneratedGuidanceRow) {
-  return row.css?.match(/background-color:([^;]+);/)?.[1]?.trim();
-}
 
 function backgroundColorInputRow(value: string, cssValue: string, guidance: ReactNode): GeneratedGuidanceRow {
   return {
@@ -204,16 +163,6 @@ const backgroundColorCssKeywordRows: GeneratedGuidanceRow[] = [
 const backgroundColorGlobalKeywordRows: GeneratedGuidanceRow[] = globalKeywordValues.map((value) => backgroundColorInputRow(value, value, cascadeGuidance("background-color", value)));
 const backgroundColorSourceHint = "bg-color:black bg-color:white";
 
-function ColorRampPreview({ rows }: { rows: readonly PaletteSwatchRow[] }) {
-  return (
-    <div style={paletteRamp}>
-      {rows.map((row) => (
-        <span key={row.className} style={{ ...paletteRampSwatch, backgroundColor: backgroundColorValue(row) }} data-step={row.step} />
-      ))}
-    </div>
-  );
-}
-
 const backgroundColorExamplesNote = "Each example focuses on one authoring form: theme palette colors, opacity, CSS variables, raw CSS colors, arbitrary values, and special color behavior.";
 const backgroundColorReferenceNote = "Complete list of theme palette tokens, CSS color keywords, TeaCSS-supported input forms, and global keywords. Open when you need the full generated surface.";
 const backgroundColorReferenceScope = "data-bgcolor-token-reference";
@@ -225,7 +174,6 @@ function BackgroundColorTokenReference() {
       title: group.family,
       dataValue: group.family,
       hideTitle: true,
-      preview: <ColorRampPreview rows={group.rows} />,
       tokenColumns: 6,
       rows: group.rows.map((row) => ({ className: row.className, css: row.css, guidance: row.guidance })),
     })),

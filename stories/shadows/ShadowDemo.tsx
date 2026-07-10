@@ -3,6 +3,7 @@ import type { CSSProperties, ReactNode } from "react";
 import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
 import { demoSampleGrid, LabeledSample } from "../_shared/DemoPrimitives";
 import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
+import { groupPaletteRows } from "../_shared/PaletteReference";
 import type { RuleReferenceGroup } from "../_shared/RuleTokenGallery";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceNaturalColumnsCss, tokenReferenceTitles } from "../_shared/StandardStorySections";
 import { BrowserGatedCssNote, BrowserGatedNote } from "../_shared/SupportNotes";
@@ -16,18 +17,12 @@ const ringBox = { ...box, margin: 6 } as const;
 const wellBox = { ...box, background: "#f4f4f5" } as const;
 const textBox = { minWidth: 116, minHeight: 56, display: "grid", placeItems: "center", fontSize: 28, fontWeight: 800, color: "#0f766e" } as const;
 const shadowsTable = tables.shadows as GeneratedVocabTable;
-const hairline = "color-mix(in oklab, currentColor 13%, transparent)";
 
 type ShadowSample = {
   className: string;
   sampleClassName?: string;
   children?: ReactNode;
   style?: CSSProperties;
-};
-
-type PaletteSwatchRow = GeneratedGuidanceRow & {
-  family: string;
-  step: string;
 };
 
 type ShadowExampleSample = {
@@ -69,40 +64,6 @@ function ShadowSamples({ samples, sampleStyle = box }: { samples: readonly Shado
   );
 }
 
-function parsePaletteSwatch(row: GeneratedGuidanceRow): PaletteSwatchRow | null {
-  const dash = row.value.lastIndexOf("-");
-  if (dash <= 0) return null;
-  const family = row.value.slice(0, dash);
-  const step = row.value.slice(dash + 1);
-  if (!/^\d+$/.test(step)) return null;
-  return { ...row, family, step };
-}
-
-function paletteGroups(rows: readonly GeneratedGuidanceRow[]) {
-  const groups = new Map<string, PaletteSwatchRow[]>();
-  const special: GeneratedGuidanceRow[] = [];
-
-  for (const row of rows) {
-    const swatchRow = parsePaletteSwatch(row);
-    if (!swatchRow) {
-      special.push(row);
-      continue;
-    }
-
-    const groupRows = groups.get(swatchRow.family);
-    if (groupRows) groupRows.push(swatchRow);
-    else groups.set(swatchRow.family, [swatchRow]);
-  }
-
-  return {
-    palettes: Array.from(groups, ([family, rows]) => ({ family, rows })),
-    special,
-  };
-}
-
-const paletteRamp: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 3, alignItems: "center" };
-const paletteRampSwatch: CSSProperties = { width: 11, height: 11, borderRadius: 2, outline: `1px solid ${hairline}`, outlineOffset: -1 };
-
 function shadowColorVar(property: string) {
   if (property === "box-shadow-color") return "";
   return `--T-${property}`;
@@ -111,22 +72,6 @@ function shadowColorVar(property: string) {
 function shadowColorCss(property: string, cssValue: string) {
   const colorVar = shadowColorVar(property);
   return colorVar ? `${colorVar}:${cssValue};` : `${property}:${cssValue};`;
-}
-
-function shadowColorValue(row: GeneratedGuidanceRow, property: string) {
-  const colorVar = shadowColorVar(property);
-  if (colorVar) return row.css?.match(new RegExp(`${colorVar}:([^;]+);`))?.[1]?.trim();
-  return row.css?.match(new RegExp(`${property}:([^;]+);`))?.[1]?.trim();
-}
-
-function ShadowColorRampPreview({ rows, property }: { rows: readonly PaletteSwatchRow[]; property: string }) {
-  return (
-    <div style={paletteRamp}>
-      {rows.map((row) => (
-        <span key={row.className} style={{ ...paletteRampSwatch, backgroundColor: shadowColorValue(row, property) }} data-step={row.step} />
-      ))}
-    </div>
-  );
 }
 
 function shadowColorInputRow(property: string, value: string, cssValue: string, guidance: ReactNode): GeneratedGuidanceRow {
@@ -144,7 +89,7 @@ function isSupportedShadowColorValue(value: string) {
 
 function ShadowColorTokenReference({ property, rows }: { property: string; rows: readonly GeneratedGuidanceRow[] }) {
   const target = shadowColorTarget(property);
-  const grouped = paletteGroups(rows);
+  const grouped = groupPaletteRows(rows);
   const generatedSupportedRows = grouped.special.filter((row) => isSupportedShadowColorValue(row.value));
   const specialColorRows = grouped.special.filter((row) => !isSupportedShadowColorValue(row.value));
   const cssKeywordRows: GeneratedGuidanceRow[] = [
@@ -169,7 +114,6 @@ function ShadowColorTokenReference({ property, rows }: { property: string; rows:
       title: group.family,
       dataValue: group.family,
       hideTitle: true,
-      preview: <ShadowColorRampPreview rows={group.rows} property={property} />,
       tokenColumns: 6,
       rows: referenceRows(group.rows),
     })),

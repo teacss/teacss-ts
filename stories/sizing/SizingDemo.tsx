@@ -13,8 +13,6 @@ const horizontalBar: CSSProperties = { display: "inline-grid", alignItems: "cent
 const verticalRail: CSSProperties = { ...ruleFrame, inlineSize: 74, blockSize: 136, padding: 6, display: "flex", alignItems: "flex-end", justifyContent: "center", overflow: "hidden", background: "color-mix(in oklab, currentColor 3%, transparent)" };
 const verticalBar: CSSProperties = { display: "block", inlineSize: 42, background: "#0f766e", boxSizing: "border-box", overflow: "hidden" };
 const clippedFill: CSSProperties = { backgroundImage: "repeating-linear-gradient(180deg, #0f766e 0 10px, #0d9488 10px 20px)" };
-const sizingReferencePreview: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 3 };
-const sizingReferencePreviewChip: CSSProperties = { fontFamily: ruleMono, fontSize: 10.5, lineHeight: 1.3, color: "#fff", background: "#0f766e", padding: "1px 5px" };
 const sizingExamplesCss = `
 [data-sizing-example-samples] {
   min-width: 0;
@@ -122,18 +120,6 @@ function sizingReferenceSectionsForValues(groups: readonly RuleTokenGroup[], val
   });
 }
 
-function SizingReferencePreview({ labels }: { labels: readonly string[] }) {
-  return (
-    <div style={sizingReferencePreview}>
-      {labels.map((label, index) => (
-        <code key={`${label}-${index}`} style={sizingReferencePreviewChip}>
-          {label}
-        </code>
-      ))}
-    </div>
-  );
-}
-
 function sizingReferenceGroups(groups: readonly RuleTokenGroup[]): RuleReferenceGroup[] {
   if (groups.length === 0) return [];
 
@@ -141,28 +127,24 @@ function sizingReferenceGroups(groups: readonly RuleTokenGroup[]): RuleReference
     {
       title: tokenReferenceTitles.themeTokens,
       dataValue: "theme-tokens",
-      preview: <SizingReferencePreview labels={["1c", "...", "9c", "1x", "...", "9x"]} />,
       rows: [],
       sections: sizingReferenceSectionsForValues(groups, sizeThemeValues),
     },
     {
       title: tokenReferenceTitles.cssKeywords,
       dataValue: "css-keywords",
-      preview: <SizingReferencePreview labels={["auto", "stretch", "none"]} />,
       rows: [],
       sections: sizingReferenceSectionsForValues(groups, sizeCssKeywordValues),
     },
     {
       title: tokenReferenceTitles.supportedForms,
       dataValue: "supported-forms",
-      preview: <SizingReferencePreview labels={["0", "full", "screen", "$value", "[2px]"]} />,
       rows: [],
       sections: sizingReferenceSectionsForValues(groups, sizeSupportedFormValues),
     },
     {
       title: tokenReferenceTitles.globalKeywords,
       dataValue: "global-keywords",
-      preview: <SizingReferencePreview labels={["inherit", "initial", "unset"]} />,
       rows: [],
       sections: sizingReferenceSectionsForValues(groups, cssWideKeywords),
     },
