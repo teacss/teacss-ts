@@ -587,8 +587,9 @@ offset-position:[bottom_right]
 position-area:top
 position-area:start
 position-try:flip-block
-position-try-fallbacks:flip-inline
 ```
+
+`position-try-order` 和 `position-try-fallbacks` 不提供独立 token;fallback order 与 candidates 统一通过 `position-try:<value>` 设置。
 
 不提供 value-side 方向码:
 

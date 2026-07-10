@@ -34,8 +34,6 @@ export const layouts: Rule<Theme>[] = [
   ...makeStaticRules("anchor-scope", constants.anchorScopeValues),
   ...makeStaticRules("position-area", constants.positionAreaValues),
   ...makeStaticRules("position-try", constants.positionTryValues),
-  ...makeStaticRules("position-try-fallbacks", constants.positionTryFallbackValues),
-  ...makeStaticRules("position-try-order", constants.positionTryOrderValues),
   ...makeStaticRules("position-vis", constants.positionVisibilityValues, { property: "position-visibility" }),
 
   [/^display:(.+)$/, ([, v]) => ({ display: h.bracket.cssvar.global(v) }), { autocomplete: ["display:[]"] }],
@@ -46,7 +44,5 @@ export const layouts: Rule<Theme>[] = [
   [/^anchor-scope:(.+)$/, ([, v]) => ({ "anchor-scope": bracketDashedIdentList(v) ?? h.bracket.cssvar.none.global(v) ?? dashedIdent(v) }), { autocomplete: ["anchor-scope:none", "anchor-scope:all", "anchor-scope:[]"] }],
   [/^position-area:(.+)$/, ([, v]) => ({ "position-area": h.bracket.cssvar.none.global(v) }), { autocomplete: ["position-area:top", "position-area:none", "position-area:[]"] }],
   [/^position-try:(.+)$/, ([, v]) => ({ "position-try": h.bracket.cssvar.none.global(v) ?? dashedIdent(v) }), { autocomplete: ["position-try:flip-block", "position-try:most-height", "position-try:[]"] }],
-  [/^position-try-fallbacks:(.+)$/, ([, v]) => ({ "position-try-fallbacks": h.bracket.cssvar.none.global(v) ?? dashedIdent(v) }), { autocomplete: ["position-try-fallbacks:none", "position-try-fallbacks:flip-inline", "position-try-fallbacks:[]"] }],
-  [/^position-try-order:(.+)$/, ([, v]) => ({ "position-try-order": h.bracket.cssvar.global(v) }), { autocomplete: ["position-try-order:normal", "position-try-order:most-inline-size", "position-try-order:[]"] }],
   [/^position-vis:(.+)$/, ([, v]) => ({ "position-visibility": h.bracket.cssvar.global(v) }), { autocomplete: ["position-vis:always", "position-vis:anchors-visible", "position-vis:[]"] }],
 ];

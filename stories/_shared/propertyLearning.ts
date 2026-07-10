@@ -191,8 +191,6 @@ const directIntros: Record<string, string> = {
   "anchor-scope": "Limits which named anchors are visible to descendants for CSS anchor positioning.",
   "anchor-name": "Names an element as a CSS anchor so other positioned elements can refer to it.",
   "position-try": "Sets anchor-position fallback order and fallback candidates with one shorthand.",
-  "position-try-fallbacks": "Lists fallback anchor-positioning strategies the browser may try when the preferred position overflows.",
-  "position-try-order": "Chooses how the browser ranks anchor-position fallbacks when several could fit.",
   "position-visibility": "Controls when an anchor-positioned element is hidden because its anchor is invalid, invisible, or overflowing.",
   quotes: "Sets the quotation marks inserted by open-quote and close-quote content.",
   "reading-flow": "Controls the order used for speech and sequential navigation in block, flex, or grid containers.",

@@ -455,8 +455,6 @@ const overlaps: Overlaps = {
 
   "anchor-scope": ["anchor-scope"],
   "position-try": positionTryAtoms,
-  "position-try-fallbacks": ["position-try-fallbacks"],
-  "position-try-order": ["position-try-order"],
   "position-vis": ["position-visibility"],
   overlay: ["overlay"],
   "reading-flow": ["reading-flow"],

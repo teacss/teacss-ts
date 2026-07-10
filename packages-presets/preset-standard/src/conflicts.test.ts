@@ -228,8 +228,6 @@ function overlapProbe(prefix: string): string {
     "animation-range-end": "animation-range-end:normal",
     "anchor-scope": "anchor-scope:none",
     "position-try": "position-try:flip-block",
-    "position-try-fallbacks": "position-try-fallbacks:none",
-    "position-try-order": "position-try-order:normal",
     "position-vis": "position-vis:always",
     overlay: "overlay:auto",
     "reading-flow": "reading-flow:normal",
@@ -403,6 +401,9 @@ describe("standard conflict table", () => {
     expect(conflicts.overlaps["item-track"]).toEqual(["item-direction"]);
     expect(conflicts.overlaps["item-cross"]).toEqual(["item-wrap"]);
     expect(conflicts.overlaps["vertical-align"]).toEqual(["baseline-source", "alignment-baseline", "baseline-shift"]);
+    expect(conflicts.overlaps["position-try"]).toEqual(["position-try-order", "position-try-fallbacks"]);
+    expect(conflicts.overlaps["position-try-order"]).toBeUndefined();
+    expect(conflicts.overlaps["position-try-fallbacks"]).toBeUndefined();
     expect(conflicts.overlaps.pause).toEqual(["pause-before", "pause-after"]);
     expect(conflicts.overlaps["box-shadow-color"]).toEqual(["box-shadow-color"]);
     expect(conflicts.keywords.outline).toBeUndefined();

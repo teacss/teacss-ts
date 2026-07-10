@@ -405,7 +405,6 @@ export const positionAreaValues = [
   "span-inline-start",
   "span-inline-end",
 ] as const;
-export const positionTryFallbackValues = ["none", "flip-block", "flip-inline", "flip-start", "flip-x", "flip-y", ...positionAreaValues, ...globalKeywords] as const;
 export const positionTryValues = ["none", "flip-block", "flip-inline", "flip-start", "flip-x", "flip-y", ...positionAreaValues, "normal", "most-width", "most-height", "most-block-size", "most-inline-size", ...globalKeywords] as const;
 export const caretShapeValues = ["auto", "bar", "block", "underscore", ...globalKeywords] as const;
 export const printColorAdjustValues = ["economy", "exact", ...globalKeywords] as const;

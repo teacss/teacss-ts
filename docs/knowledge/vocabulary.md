@@ -380,34 +380,6 @@ Group order:
 | `position-try:normal` | `position-try:normal;` |
 | … | Storybook 展示剩余 9 条生成示例 |
 
-### position-try-fallbacks
-
-| 名称 | 结果 |
-|---|---|
-| `position-try-fallbacks:none` | `position-try-fallbacks:none;` |
-| `position-try-fallbacks:flip-block` | `position-try-fallbacks:flip-block;` |
-| `position-try-fallbacks:flip-inline` | `position-try-fallbacks:flip-inline;` |
-| `position-try-fallbacks:flip-start` | `position-try-fallbacks:flip-start;` |
-| `position-try-fallbacks:top` | `position-try-fallbacks:top;` |
-| `position-try-fallbacks:inline-end` | `position-try-fallbacks:inline-end;` |
-| `position-try-fallbacks:--fallback` | `position-try-fallbacks:--fallback;` |
-| `position-try-fallbacks:[flip-inline_flip-block,_--fallback]` | `position-try-fallbacks:flip-inline flip-block, --fallback;` |
-
-### position-try-order
-
-| 名称 | 结果 |
-|---|---|
-| `position-try-order:normal` | `position-try-order:normal;` |
-| `position-try-order:most-width` | `position-try-order:most-width;` |
-| `position-try-order:most-height` | `position-try-order:most-height;` |
-| `position-try-order:most-block-size` | `position-try-order:most-block-size;` |
-| `position-try-order:most-inline-size` | `position-try-order:most-inline-size;` |
-| `position-try-order:inherit` | `position-try-order:inherit;` |
-| `position-try-order:initial` | `position-try-order:initial;` |
-| `position-try-order:revert` | `position-try-order:revert;` |
-| `position-try-order:revert-layer` | `position-try-order:revert-layer;` |
-| … | Storybook 展示剩余 1 条生成示例 |
-
 ## flexbox
 
 ### flex

@@ -331,27 +331,23 @@ export const w3cPropertyCoverageGroups = [
         "syntax": [
           "position-try:"
         ],
-        "note": "Supported because `position-try` is the CSS Anchor Positioning shorthand for `position-try-order` and `position-try-fallbacks`, and TeaCSS keeps the W3C property spelling as `position-try:`. Use it when the order and fallback list are one placement decision; keep `position-try-fallbacks:` and `position-try-order:` when those independent longhands need separate cascade control. The indexed W3C status is WD; TeaCSS includes it because the emitted shorthand remains predictable and Storybook documents the supported forms directly."
+        "note": "Supported because `position-try` is the CSS Anchor Positioning shorthand for fallback order and candidates. TeaCSS exposes only `position-try:` so the complete placement decision remains one predictable token."
       },
       {
         "property": "position-try-fallbacks",
         "url": "https://www.w3.org/TR/css-anchor-position-1/#propdef-position-try-fallbacks",
-        "teacss": "supported",
+        "teacss": "unsupported",
         "w3cStatus": "WD",
-        "syntax": [
-          "position-try-fallbacks:"
-        ],
-        "note": "Supported because `position-try-fallbacks` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `position-try-fallbacks:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It changes box geometry or placement in a way authors routinely combine with other utilities, so a direct TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "syntax": [],
+        "note": "Not provided. TeaCSS requires fallback candidates to be set through the `position-try:` shorthand."
       },
       {
         "property": "position-try-order",
         "url": "https://www.w3.org/TR/css-anchor-position-1/#propdef-position-try-order",
-        "teacss": "supported",
+        "teacss": "unsupported",
         "w3cStatus": "WD",
-        "syntax": [
-          "position-try-order:"
-        ],
-        "note": "Supported because `position-try-order` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `position-try-order:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It changes box geometry or placement in a way authors routinely combine with other utilities, so a direct TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "syntax": [],
+        "note": "Not provided. TeaCSS requires fallback order to be set through the `position-try:` shorthand."
       },
       {
         "property": "position-visibility",
