@@ -1,8 +1,8 @@
 # Specs
 
-This folder holds executable, SDD-style behavior contracts for TeaCSS — each an independent, verifiable slice of an accepted proposal, with requirements, examples, expected output, and acceptance criteria.
+This folder holds active, executable SDD-style behavior contracts for TeaCSS — each an independent, verifiable slice of an accepted proposal, with requirements, examples, expected output, and acceptance criteria.
 
-The current v0 language and status overview lives in [`docs/proposals/v00-teacss.md`](../proposals/v00-teacss.md). Specs here lock down accepted behavior slices, often before they ship, and remain the executable contract after implementation.
+The current v0 language and status overview lives in [`docs/proposals/v00-teacss.md`](../proposals/v00-teacss.md). Implemented behavior is locked by code and tests; completed specs are removed from this folder and remain available through git history.
 
 ## Rules
 
@@ -14,10 +14,6 @@ The current v0 language and status overview lives in [`docs/proposals/v00-teacss
 - Mutable attributes (priority, status) live in the spec body and this index, never in the filename.
 - Update this index when adding or removing spec files.
 
-## Index
+## Active specs
 
-| Spec | Status | Priority | Summary |
-|---|---|---|---|
-| [v00.01-gradient-assembly.md](./v00.01-gradient-assembly.md) | accepted | P1 | Shared generated gradient assembly with `bg-g:*` / `border-g:*` type entries, explicit stop fields, and `g-<index>:none` deactivation. |
-| [v00.02-gradient-surface-components.md](./v00.02-gradient-surface-components.md) | done | P1 | Type entries use `bg-g:*` / `border-g:*`; scoped components use `bg-g-*` / `border-g-*` while retaining shared `g-*`. |
-| [v00.03-mask-gradient-single-layer.md](./v00.03-mask-gradient-single-layer.md) | done | P1 | Single-layer `mask-g:*` gradients that read shared `g-*` state and support mask-only overrides. |
+No active specs.
