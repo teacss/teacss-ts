@@ -330,12 +330,17 @@ describe("standard conflict table", () => {
     expect(conflicts.keywords.flex).toBeUndefined();
     expect(conflicts.keywords.ruby).toBeUndefined();
     expect(conflicts.keywords.none).toBeUndefined();
+    expect(conflicts.keywords["flex-wrap"]).toBeUndefined();
+    expect(conflicts.keywords["flex-nowrap"]).toBeUndefined();
+    expect(conflicts.keywords["flex-wrap-reverse"]).toBeUndefined();
     expect(conflicts.overlaps.d).toEqual(["display"]);
     expect(conflicts.overlaps.display).toBeUndefined();
+    expect(conflicts.overlaps["flex-wrap"]).toEqual(["flex-wrap"]);
     expect(conflicts.overlaps.sr).toContain("padding-inline-start");
     expect(conflicts.overlaps.sr).toContain("overflow-inline");
     expect(conflicts.overlaps.sr).toContain("border-width-block-end");
-    expect(conflicts.keywords["text-truncate"]).toContain("text-overflow");
+    expect(conflicts.keywords["text-truncate"]).toBeUndefined();
+    expect(conflicts.keywords["text-overflow:truncate"]).toBeUndefined();
     expect(conflicts.overlaps.p).toContain("padding-left");
     expect(conflicts.overlaps.p).toContain("padding-inline-start");
     expect(conflicts.overlaps["p-x"]).toEqual(["padding-left", "padding-right"]);

@@ -476,22 +476,22 @@ export function AlignContentDemo() {
               node: (
                 <div className={alignmentSamplesClassName}>
                   <AlignContentSample label="align-content:normal">
-                    <div className={`d:flex flex-wrap gap:2x align-content:normal ${alignContentFrameClassName}`}>
+                    <div className={`d:flex flex-wrap:wrap gap:2x align-content:normal ${alignContentFrameClassName}`}>
                       <Boxes n={6} />
                     </div>
                   </AlignContentSample>
                   <AlignContentSample label="align-content:start">
-                    <div className={`d:flex flex-wrap gap:2x align-content:start ${alignContentFrameClassName}`}>
+                    <div className={`d:flex flex-wrap:wrap gap:2x align-content:start ${alignContentFrameClassName}`}>
                       <Boxes n={6} />
                     </div>
                   </AlignContentSample>
                   <AlignContentSample label="align-content:center">
-                    <div className={`d:flex flex-wrap gap:2x align-content:center ${alignContentFrameClassName}`}>
+                    <div className={`d:flex flex-wrap:wrap gap:2x align-content:center ${alignContentFrameClassName}`}>
                       <Boxes n={6} />
                     </div>
                   </AlignContentSample>
                   <AlignContentSample label="align-content:end">
-                    <div className={`d:flex flex-wrap gap:2x align-content:end ${alignContentFrameClassName}`}>
+                    <div className={`d:flex flex-wrap:wrap gap:2x align-content:end ${alignContentFrameClassName}`}>
                       <Boxes n={6} />
                     </div>
                   </AlignContentSample>
@@ -509,17 +509,17 @@ export function AlignContentDemo() {
               node: (
                 <div className={alignmentSamplesClassName}>
                   <AlignContentSample label="align-content:between">
-                    <div className={`d:flex flex-wrap gap:2x align-content:between ${alignContentFrameClassName}`}>
+                    <div className={`d:flex flex-wrap:wrap gap:2x align-content:between ${alignContentFrameClassName}`}>
                       <Boxes n={6} />
                     </div>
                   </AlignContentSample>
                   <AlignContentSample label="align-content:around">
-                    <div className={`d:flex flex-wrap gap:2x align-content:around ${alignContentFrameClassName}`}>
+                    <div className={`d:flex flex-wrap:wrap gap:2x align-content:around ${alignContentFrameClassName}`}>
                       <Boxes n={6} />
                     </div>
                   </AlignContentSample>
                   <AlignContentSample label="align-content:evenly">
-                    <div className={`d:flex flex-wrap gap:2x align-content:evenly ${alignContentFrameClassName}`}>
+                    <div className={`d:flex flex-wrap:wrap gap:2x align-content:evenly ${alignContentFrameClassName}`}>
                       <Boxes n={6} />
                     </div>
                   </AlignContentSample>
@@ -537,7 +537,7 @@ export function AlignContentDemo() {
               node: (
                 <div className={alignmentSamplesClassName}>
                   <AlignContentSample label="align-content:baseline">
-                    <div className={`d:flex flex-wrap gap:2x align-content:baseline ${alignContentFrameClassName}`}>
+                    <div className={`d:flex flex-wrap:wrap gap:2x align-content:baseline ${alignContentFrameClassName}`}>
                       <span style={{ ...box, fontSize: 22 }}>1</span>
                       <span className={boxClassName}>2</span>
                       <span style={{ ...box, fontSize: 13 }}>3</span>
@@ -547,7 +547,7 @@ export function AlignContentDemo() {
                     </div>
                   </AlignContentSample>
                   <AlignContentSample label="align-content:stretch">
-                    <div className={`d:flex flex-wrap gap:2x align-content:stretch ${alignContentFrameClassName}`}>
+                    <div className={`d:flex flex-wrap:wrap gap:2x align-content:stretch ${alignContentFrameClassName}`}>
                       <Boxes n={6} />
                     </div>
                   </AlignContentSample>
@@ -565,27 +565,27 @@ export function AlignContentDemo() {
               node: (
                 <div className={alignmentSamplesClassName}>
                   <AlignContentSample label="align-content:inherit">
-                    <div className={`d:flex flex-wrap gap:2x align-content:inherit ${alignContentFrameClassName}`}>
+                    <div className={`d:flex flex-wrap:wrap gap:2x align-content:inherit ${alignContentFrameClassName}`}>
                       <Boxes n={6} />
                     </div>
                   </AlignContentSample>
                   <AlignContentSample label="align-content:initial">
-                    <div className={`d:flex flex-wrap gap:2x align-content:initial ${alignContentFrameClassName}`}>
+                    <div className={`d:flex flex-wrap:wrap gap:2x align-content:initial ${alignContentFrameClassName}`}>
                       <Boxes n={6} />
                     </div>
                   </AlignContentSample>
                   <AlignContentSample label="align-content:revert">
-                    <div className={`d:flex flex-wrap gap:2x align-content:revert ${alignContentFrameClassName}`}>
+                    <div className={`d:flex flex-wrap:wrap gap:2x align-content:revert ${alignContentFrameClassName}`}>
                       <Boxes n={6} />
                     </div>
                   </AlignContentSample>
                   <AlignContentSample label="align-content:revert-layer">
-                    <div className={`d:flex flex-wrap gap:2x align-content:revert-layer ${alignContentFrameClassName}`}>
+                    <div className={`d:flex flex-wrap:wrap gap:2x align-content:revert-layer ${alignContentFrameClassName}`}>
                       <Boxes n={6} />
                     </div>
                   </AlignContentSample>
                   <AlignContentSample label="align-content:unset">
-                    <div className={`d:flex flex-wrap gap:2x align-content:unset ${alignContentFrameClassName}`}>
+                    <div className={`d:flex flex-wrap:wrap gap:2x align-content:unset ${alignContentFrameClassName}`}>
                       <Boxes n={6} />
                     </div>
                   </AlignContentSample>

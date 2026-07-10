@@ -58,7 +58,7 @@ function borderColorDeclaration(direction: string, value: string, { theme }: Rul
 }
 
 function borderWidthValue(value: string): string {
-  return value === "px" ? "1px" : `${value}px`;
+  return `${value}px`;
 }
 
 function borderShorthandStaticRules(): Rule<Theme>[] {
@@ -197,11 +197,12 @@ export const borders: Rule<Theme>[] = [
   ...makeStaticRules("corner-es", constants.cornerShapeValues, { property: "corner-end-start" }),
   ...makeStaticRules("corner-ee", constants.cornerShapeValues, { property: "corner-end-end" }),
 
-  // `border-width:`/`border-t-width:` etc — spacing / px / arbitrary / $var / global.
+  // `border-width:`/`border-t-width:` etc — spacing / numeric px / arbitrary / $var / global.
   [
     /^border(?:-((?:x|y|a|c|s|e|u|n|t|r|b|l)?))?-width:(.+)$/,
     (([, direction = "", value]: string[], { theme }: RuleContext<Theme>) => {
       if (!isDirectionKey(direction)) return;
+      if (value === "px") return;
       const width = resolveThemeVariable(theme, "spacing", value) ?? h.bracket.cssvar.global.px(value);
       return width == null ? undefined : borderPropertyDeclaration(direction, "width", width);
     }) as never,

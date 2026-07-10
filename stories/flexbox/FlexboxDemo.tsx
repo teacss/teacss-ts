@@ -25,7 +25,7 @@ const gapXSourceHint =
   "gap-column:0 gap-column:normal gap-column:1x gap-column:2x gap-column:3x gap-column:4x gap-column:5x gap-column:6x gap-column:7x gap-column:8x gap-column:9x gap-column:2 gap-column:[10px] gap-column:$x gap-column:inherit gap-column:initial gap-column:revert gap-column:revert-layer gap-column:unset";
 const gapYSourceHint = "gap-row:0 gap-row:normal gap-row:1x gap-row:2x gap-row:3x gap-row:4x gap-row:5x gap-row:6x gap-row:7x gap-row:8x gap-row:9x gap-row:2 gap-row:[10px] gap-row:$x gap-row:inherit gap-row:initial gap-row:revert gap-row:revert-layer gap-row:unset";
 const flexboxSourceHint = [
-  "flex flex-direction:row flex-direction:row-reverse flex-direction:column flex-direction:column-reverse flex-wrap:nowrap flex-wrap:wrap flex-wrap:wrap-reverse flex-nowrap flex-wrap flex-wrap-reverse flex:none flex:initial flex:auto flex:1 flex:2 flex:[2_2_0%] flex:$x flex-basis:auto flex-basis:full flex-basis:content flex-basis:min flex-basis:max flex-basis:fit flex-basis:stretch flex-basis:px flex-basis:1x flex-basis:2 flex-basis:1/2 flex-basis:1c flex-basis:2c flex-basis:3c flex-basis:4c flex-basis:5c flex-basis:6c flex-basis:7c flex-basis:8c flex-basis:9c flex-basis:[10rem] flex-basis:$x flex-basis:inherit flex-basis:initial flex-basis:revert flex-basis:revert-layer flex-basis:unset flex-grow:0 flex-grow:1 flex-grow:2 flex-grow:[--var] flex-grow:$x flex-grow:inherit flex-grow:initial flex-grow:revert flex-grow:revert-layer flex-grow:unset flex-shrink:0 flex-shrink:1 flex-shrink:none flex-shrink:[--var] flex-shrink:$x flex-shrink:inherit flex-shrink:initial flex-shrink:revert flex-shrink:revert-layer flex-shrink:unset order:first order:last order:none order:0 order:1 order:2 order:-2 order:[3] order:$x order:inherit order:initial order:revert order:revert-layer order:unset",
+  "flex flex-direction:row flex-direction:row-reverse flex-direction:column flex-direction:column-reverse flex-wrap:nowrap flex-wrap:wrap flex-wrap:wrap-reverse flex:none flex:initial flex:auto flex:1 flex:2 flex:[2_2_0%] flex:$x flex-basis:auto flex-basis:full flex-basis:content flex-basis:min flex-basis:max flex-basis:fit flex-basis:stretch flex-basis:px flex-basis:1x flex-basis:2 flex-basis:1/2 flex-basis:1c flex-basis:2c flex-basis:3c flex-basis:4c flex-basis:5c flex-basis:6c flex-basis:7c flex-basis:8c flex-basis:9c flex-basis:[10rem] flex-basis:$x flex-basis:inherit flex-basis:initial flex-basis:revert flex-basis:revert-layer flex-basis:unset flex-grow:0 flex-grow:1 flex-grow:2 flex-grow:[--var] flex-grow:$x flex-grow:inherit flex-grow:initial flex-grow:revert flex-grow:revert-layer flex-grow:unset flex-shrink:0 flex-shrink:1 flex-shrink:[--var] flex-shrink:$x flex-shrink:inherit flex-shrink:initial flex-shrink:revert flex-shrink:revert-layer flex-shrink:unset order:first order:last order:none order:0 order:1 order:2 order:-2 order:[3] order:$x order:inherit order:initial order:revert order:revert-layer order:unset",
   gapSourceHint,
   gapXSourceHint,
   gapYSourceHint,
@@ -59,11 +59,10 @@ function flexDirectionGuidance(value: string) {
   return "Stacks items along the block axis in reverse visual order.";
 }
 
-function flexWrapGuidance(value: string, className: string) {
-  const prefix = className.includes(":") ? "" : "Bare shorthand: ";
-  if (value === "wrap") return `${prefix}allows items to wrap onto additional lines.`;
-  if (value === "nowrap") return `${prefix}keeps every item on one flex line.`;
-  return `${prefix}wraps onto additional lines in the reverse cross-axis direction.`;
+function flexWrapGuidance(value: string) {
+  if (value === "wrap") return "Allows items to wrap onto additional lines.";
+  if (value === "nowrap") return "Keeps every item on one flex line.";
+  return "Wraps onto additional lines in the reverse cross-axis direction.";
 }
 
 function flexBasisGuidance(value: string) {
@@ -102,7 +101,7 @@ function flexboxGuidance(property: string, value: string, className: string) {
   const cascade = cascadeGuidance(property, value);
   if (cascade) return cascade;
   if (property === "flex-direction") return flexDirectionGuidance(value);
-  if (property === "flex-wrap") return flexWrapGuidance(value, className);
+  if (property === "flex-wrap") return flexWrapGuidance(value);
   if (property === "flex") {
     if (value === "none") return "Prevents the item from growing or shrinking; it keeps its content size.";
     if (value === "initial") return "Uses 0 1 auto: size to content, allow shrink, do not grow.";
@@ -485,19 +484,18 @@ export function FlexWrapDemo() {
     <FlexboxCanvas
       title="flex-wrap"
       intro="Controls whether items stay on one line or wrap onto new ones."
-      examplesNote="Core flex-wrap examples: CSS wrap keywords and TeaCSS bare wrap shorthands."
-      reference={<FlexboxTokenReference anchorPrefix="flexbox-flex-wrap" cssKeywordValues={["wrap", "nowrap", "wrap-reverse"]} rows={rows} supportedFormValues={["flex-wrap", "flex-nowrap", "flex-wrap-reverse"]} />}
-      referenceNote="CSS keywords and TeaCSS bare shorthand forms for flex-wrap."
+      examplesNote="Core flex-wrap examples use the CSS wrap keywords through flex-wrap:* syntax."
+      reference={<FlexboxTokenReference anchorPrefix="flexbox-flex-wrap" cssKeywordValues={["wrap", "nowrap", "wrap-reverse"]} rows={rows} />}
+      referenceNote="CSS keywords supported by flex-wrap:*."
     >
       <FlexboxCoreExamples
         groups={[
           {
             title: "No wrapping",
-            note: "nowrap keeps every item on one flex line; the bare flex-nowrap shorthand emits the same CSS.",
+            note: "nowrap keeps every item on one flex line.",
             samples: [
               <div key="nowrap" className={flexboxSamplesClassName}>
                 <FlexWrapSample label="flex-wrap:nowrap" className="d:flex flex-wrap:nowrap gap:2x" />
-                <FlexWrapSample label="flex-nowrap" className="d:flex flex-nowrap gap:2x" />
               </div>,
             ],
           },
@@ -507,17 +505,15 @@ export function FlexWrapDemo() {
             samples: [
               <div key="wrap" className={flexboxSamplesClassName}>
                 <FlexWrapSample label="flex-wrap:wrap" className="d:flex flex-wrap:wrap gap:2x" />
-                <FlexWrapSample label="flex-wrap" className="d:flex flex-wrap gap:2x" />
               </div>,
             ],
           },
           {
             title: "Reverse wrapping",
-            note: "wrap-reverse creates new lines in the reverse cross-axis direction; flex-wrap-reverse is the bare shorthand.",
+            note: "wrap-reverse creates new lines in the reverse cross-axis direction.",
             samples: [
               <div key="wrap-reverse" className={flexboxSamplesClassName}>
                 <FlexWrapSample label="flex-wrap:wrap-reverse" className="d:flex flex-wrap:wrap-reverse gap:2x" />
-                <FlexWrapSample label="flex-wrap-reverse" className="d:flex flex-wrap-reverse gap:2x" />
               </div>,
             ],
           },
@@ -793,8 +789,8 @@ export function FlexShrinkDemo() {
       title="flex-shrink"
       intro="Controls how much an item shrinks when space runs short."
       examplesNote="Core flex-shrink examples: default shrinking, no shrinking, dynamic values, and global cascade keywords."
-      reference={<FlexboxTokenReference anchorPrefix="flexbox-flex-shrink" globalKeywordPrefixes={[{ prefix: "flex-shrink", property: "flex-shrink" }]} rows={rows} supportedFormRows={supportedFormRows} supportedFormValues={["0", "1", "none"]} />}
-      referenceNote="Numeric values, the TeaCSS none alias, dynamic forms, and global keywords for flex-shrink."
+      reference={<FlexboxTokenReference anchorPrefix="flexbox-flex-shrink" globalKeywordPrefixes={[{ prefix: "flex-shrink", property: "flex-shrink" }]} rows={rows} supportedFormRows={supportedFormRows} supportedFormValues={["0", "1"]} />}
+      referenceNote="Numeric values, dynamic forms, and global keywords for flex-shrink."
     >
       <FlexboxCoreExamples
         groups={[
@@ -814,18 +810,12 @@ export function FlexShrinkDemo() {
           },
           {
             title: "No shrinking",
-            note: "flex-shrink:0 and flex-shrink:none both keep the item at its basis when the line gets tight.",
+            note: "flex-shrink:0 keeps the item at its basis when the line gets tight.",
             samples: [
               <div key="no-shrink" className={flexboxSamplesClassName}>
                 <FlexShrinkSample label="flex-shrink:0">
                   <DemoBox className="flex-shrink:0" style={{ width: 190 }}>
                     flex-shrink:0
-                  </DemoBox>
-                  <DemoBox style={{ flexShrink: 0 }}>other</DemoBox>
-                </FlexShrinkSample>
-                <FlexShrinkSample label="flex-shrink:none">
-                  <DemoBox className="flex-shrink:none" style={{ width: 190 }}>
-                    flex-shrink:none
                   </DemoBox>
                   <DemoBox style={{ flexShrink: 0 }}>other</DemoBox>
                 </FlexShrinkSample>

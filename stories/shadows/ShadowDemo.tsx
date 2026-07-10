@@ -409,7 +409,6 @@ const textShadowSamples = [
 
 const ringWidthSamples = [
   { className: "ring", sampleClassName: "ring ring-color:teal-500" },
-  { className: "ring-width:px", sampleClassName: "ring-width:px ring-color:teal-500" },
   { className: "ring-width:0", sampleClassName: "ring-width:0 ring-color:teal-500" },
   { className: "ring-width:1", sampleClassName: "ring-width:1 ring-color:teal-500" },
   { className: "ring-width:2", sampleClassName: "ring-width:2 ring-color:teal-500" },
@@ -424,7 +423,6 @@ const ringWidthSamples = [
 
 const insetRingWidthSamples = [
   { className: "inset-ring", sampleClassName: "inset-ring inset-ring-color:pink-500" },
-  { className: "inset-ring-width:px", sampleClassName: "inset-ring-width:px inset-ring-color:pink-500" },
   { className: "inset-ring-width:0", sampleClassName: "inset-ring-width:0 inset-ring-color:pink-500" },
   { className: "inset-ring-width:1", sampleClassName: "inset-ring-width:1 inset-ring-color:pink-500" },
   { className: "inset-ring-width:2", sampleClassName: "inset-ring-width:2 inset-ring-color:pink-500" },
@@ -438,7 +436,6 @@ const insetRingWidthSamples = [
 ] as const;
 
 const ringOffsetSamples = [
-  { className: "ring-offset:px", sampleClassName: "ring-width:2 ring-color:jade-500 ring-offset:px ring-offset-color:amber-400" },
   { className: "ring-offset:0", sampleClassName: "ring-width:2 ring-color:jade-500 ring-offset:0 ring-offset-color:amber-400" },
   { className: "ring-offset:1", sampleClassName: "ring-width:2 ring-color:jade-500 ring-offset:1 ring-offset-color:amber-400" },
   { className: "ring-offset:2", sampleClassName: "ring-width:2 ring-color:jade-500 ring-offset:2 ring-offset-color:amber-400" },

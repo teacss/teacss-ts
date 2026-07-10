@@ -124,7 +124,6 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "flex", prefixes: ["flex"], values: c.flexValues },
     { property: "flex-direction", prefixes: ["flex-direction"], values: c.flexDirectionValues },
     { property: "flex-wrap", prefixes: ["flex-wrap"], values: c.flexWrapValues },
-    { property: "flex-wrap", bare: true, prefixes: [], values: c.flexWrapValues.map((v) => `flex-${v}`) },
     { property: "flex-basis", prefixes: ["flex-basis"], values: c.flexBasisValues },
     { property: "flex-grow", prefixes: ["flex-grow"], values: c.flexGrowValues },
     { property: "flex-shrink", prefixes: ["flex-shrink"], values: c.flexShrinkValues },
@@ -256,8 +255,7 @@ export const categories: Record<string, VocabGroup[]> = {
       prefixes: ["overflow-m", "overflow-m-x", "overflow-m-y", "overflow-m-a", "overflow-m-c", "overflow-m-t", "overflow-m-r", "overflow-m-b", "overflow-m-l", "overflow-m-s", "overflow-m-e", "overflow-m-u", "overflow-m-n"],
       values: ["0", "2", "4", "content-box", "[1rem]", "[content-box_2px]"],
     },
-    { property: "text-overflow", prefixes: ["text-overflow"], values: c.textOverflowValues },
-    { property: "text-truncate", bare: true, prefixes: [], values: ["text-truncate"] },
+    { property: "text-overflow", prefixes: ["text-overflow"], values: [...c.textOverflowValues, "truncate"] },
     { property: "line-clamp", prefixes: ["line-clamp"], values: c.lineClampValues },
   ],
 
@@ -285,7 +283,7 @@ export const categories: Record<string, VocabGroup[]> = {
 
   scrollbars: [
     { property: "scrollbar-width", prefixes: ["scrollbar-width"], values: ["auto", "thin", "none"] },
-    { property: "scrollbar-color", prefixes: ["scrollbar-color"], values: colorValues },
+    { property: "scrollbar-color", prefixes: ["scrollbar-color"], values: ["auto", "[red_blue]", "$value", ...c.globalKeywords] },
     { property: "scrollbar-thumb", prefixes: ["scrollbar-thumb"], values: colorValues },
     { property: "scrollbar-track", prefixes: ["scrollbar-track"], values: colorValues },
     { property: "scrollbar-gutter", prefixes: ["scrollbar-gutter"], values: ["auto", "stable", "both-edges"] },

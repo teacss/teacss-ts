@@ -528,16 +528,12 @@ for (const value of constants.positionValues) {
 keyword("border-box", "box-sizing");
 keyword("content-box", "box-sizing");
 
-keyword("flex-wrap", "flex-wrap");
-keyword("flex-nowrap", "flex-wrap");
-keyword("flex-wrap-reverse", "flex-wrap");
 keyword("border-collapse", "border-collapse");
 keyword("border-separate", "border-collapse");
 
 keyword("divide-x", "divide-x-width");
 keyword("divide-y", "divide-y-width");
 
-keyword("text-truncate", [...overflowAtoms, "text-overflow", ...whiteSpaceAtoms]);
 keyword("filter", "filter");
 keyword("backdrop-filter", "backdrop-filter");
 keyword("grayscale", filterComponentAtoms.grayscale);

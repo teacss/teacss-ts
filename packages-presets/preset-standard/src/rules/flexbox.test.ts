@@ -36,19 +36,16 @@ describe("flex-wrap", () => {
   assertRule("flex-wrap:nowrap", ".flex-wrap\\:nowrap{flex-wrap:nowrap;}");
   assertRule("flex-wrap:wrap-reverse", ".flex-wrap\\:wrap-reverse{flex-wrap:wrap-reverse;}");
 
-  assertRule("flex-wrap", ".flex-wrap{flex-wrap:wrap;}");
-  assertRule("flex-nowrap", ".flex-nowrap{flex-wrap:nowrap;}");
-  assertRule("flex-wrap-reverse", ".flex-wrap-reverse{flex-wrap:wrap-reverse;}");
+  assertRule("flex-wrap", "");
+  assertRule("flex-nowrap", "");
+  assertRule("flex-wrap-reverse", "");
 
   assertRule("flex:wrap", "");
 
   assertMerge(["flex-wrap:wrap", "flex-wrap:nowrap"], "flex-wrap:nowrap");
-  assertMerge(["flex-wrap", "flex-nowrap"], "flex-nowrap");
-  assertMerge(["flex-wrap", "flex-wrap:nowrap"], "flex-wrap:nowrap");
-  assertMerge(["flex-nowrap", "flex-wrap:wrap"], "flex-wrap:wrap");
-  assertMerge(["flex-wrap!", "flex-nowrap"], "flex-wrap!");
-  assertMerge(["flex-wrap@hover", "flex-nowrap"], "flex-wrap@hover flex-nowrap");
-  assertMerge(["flex-wrap@hover", "flex-nowrap@hover"], "flex-nowrap@hover");
+  assertMerge(["flex-wrap:wrap!", "flex-wrap:nowrap"], "flex-wrap:wrap!");
+  assertMerge(["flex-wrap:wrap@hover", "flex-wrap:nowrap"], "flex-wrap:wrap@hover flex-wrap:nowrap");
+  assertMerge(["flex-wrap:wrap@hover", "flex-wrap:nowrap@hover"], "flex-wrap:nowrap@hover");
 });
 
 describe("flex-basis (flex-basis)", () => {
@@ -89,7 +86,7 @@ describe("flex-shrink (flex-shrink)", () => {
 
   assertRule("flex-shrink:0", ".flex-shrink\\:0{flex-shrink:0;}");
   assertRule("flex-shrink:1", ".flex-shrink\\:1{flex-shrink:1;}");
-  assertRule("flex-shrink:none", ".flex-shrink\\:none{flex-shrink:0;}");
+  assertRule("flex-shrink:none", "");
   assertRule("flex-shrink:[--var]", ".flex-shrink\\:\\[--var\\]{flex-shrink:var(--var);}");
   assertRule("flex-shrink:$x", ".flex-shrink\\:\\$x{flex-shrink:var(--x);}");
   assertRule("flex-shrink:inherit", ".flex-shrink\\:inherit{flex-shrink:inherit;}");

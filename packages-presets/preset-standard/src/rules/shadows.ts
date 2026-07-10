@@ -62,12 +62,12 @@ function ring(): Rule<Theme>[] {
     }) as never;
   return [
     ["ring", outer("1px") as never],
-    [/^ring-width:(.+)$/, width(outer, (d) => h.bracket.cssvar.px(d)), { autocomplete: ["ring-width:<num>"] }],
+    [/^ring-width:(.+)$/, width(outer, (d) => (d === "px" ? undefined : h.bracket.cssvar.px(d))), { autocomplete: ["ring-width:<num>"] }],
     ["inset-ring", inset("1px") as never],
-    [/^inset-ring-width:(.+)$/, width(inset, (d) => h.bracket.cssvar.px(d)), { autocomplete: ["inset-ring-width:<num>"] }],
+    [/^inset-ring-width:(.+)$/, width(inset, (d) => (d === "px" ? undefined : h.bracket.cssvar.px(d))), { autocomplete: ["inset-ring-width:<num>"] }],
     [/^ring-color:(.+)$/, colorHandler("--T-ring-color"), { autocomplete: "ring-color:$colors" }],
     [/^inset-ring-color:(.+)$/, colorHandler("--T-inset-ring-color"), { autocomplete: "inset-ring-color:$colors" }],
-    [/^ring-offset:(.+)$/, (([, d]: string[]) => ({ "--T-ring-offset-width": h.bracket.cssvar.px(d) })) as never, { autocomplete: "ring-offset:<num>" }],
+    [/^ring-offset:(.+)$/, (([, d]: string[]) => ({ "--T-ring-offset-width": d === "px" ? undefined : h.bracket.cssvar.px(d) })) as never, { autocomplete: "ring-offset:<num>" }],
     [/^ring-offset-color:(.+)$/, colorHandler("--T-ring-offset-color"), { autocomplete: "ring-offset-color:$colors" }],
   ];
 }

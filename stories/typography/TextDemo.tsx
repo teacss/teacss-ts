@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
 import { DemoSection } from "../_shared/DemoCanvas";
 import { demoSampleGrid, LabeledSample } from "../_shared/DemoPrimitives";
-import { cascadeGuidance, type GeneratedVocabTable } from "../_shared/generatedGuidance";
+import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable } from "../_shared/generatedGuidance";
 import { StandardGeneratedDemo } from "../_shared/StandardGeneratedSections";
 import tables from "../_vocab/tables.generated.json";
 
@@ -76,9 +76,9 @@ function textGuidance(property: string, value: string, className: string): React
   }
   if (property === "text-overflow") {
     if (value === "clip") return "Clips overflowing inline text without adding a marker.";
+    if (value === "truncate") return "Combines hidden overflow, an ellipsis marker, and no wrapping for one-line truncation.";
     return "Shows an ellipsis marker when overflowing inline text is clipped.";
   }
-  if (property === "text-truncate") return "Bare shortcut for single-line truncation: nowrap, hidden overflow, and an ellipsis together.";
   if (property === "block-ellipsis") {
     if (value === "no-ellipsis") return "Suppresses the block overflow marker when fragmented content is clipped.";
     if (value === "auto") return "Lets the browser choose a block overflow marker for clipped block content.";
@@ -176,6 +176,7 @@ function TextCanvas({
   children,
   exampleTitleForSection,
   groupReferenceRowsByCssProperty,
+  isSupportedForm,
   referenceGroupDataAttribute,
 }: {
   title: string;
@@ -186,6 +187,7 @@ function TextCanvas({
   children: ReactNode;
   exampleTitleForSection?: (label: string, index: number) => ReactNode;
   groupReferenceRowsByCssProperty?: boolean;
+  isSupportedForm?: (row: GeneratedGuidanceRow) => boolean;
   referenceGroupDataAttribute?: `data-${string}`;
 }) {
   return (
@@ -195,6 +197,7 @@ function TextCanvas({
       groupReferenceRowsByCssProperty={groupReferenceRowsByCssProperty}
       guidance={(value, className) => textGuidance(property, value, className)}
       intro={intro}
+      isSupportedForm={isSupportedForm}
       label={label}
       note={note}
       property={property}
@@ -243,8 +246,8 @@ function InlineOverflowSample({ className, children }: { className: string; chil
 
 function TextTruncateSample() {
   return (
-    <LabeledSample label="text-truncate">
-      <p className="text-truncate" data-text-truncate-sample="text-truncate" style={{ ...frame, maxWidth: 220 }}>
+    <LabeledSample label="text-overflow:truncate">
+      <p className="text-overflow:truncate" data-text-overflow-sample="text-overflow:truncate" style={{ ...frame, maxWidth: 220 }}>
         This filename is intentionally long so it demonstrates single-line truncation.
       </p>
     </LabeledSample>
@@ -353,6 +356,7 @@ export function TextOverflowDemo() {
       property="text-overflow"
       label="text-overflow:"
       note="Use text-overflow for the marker choice, then pair it with overflow hidden or clip and a nowrap line."
+      isSupportedForm={(row) => row.value === "truncate"}
       {...overflowReferenceProps}
     >
       <DemoSection label="Ellipsis marker" note="ellipsis marks clipped inline text with the familiar trailing marker.">
@@ -367,26 +371,7 @@ export function TextOverflowDemo() {
         </div>
       </DemoSection>
 
-      <DemoSection label="Alias form" note="truncate remains visible as an explicit text-overflow value while text-truncate covers the bundled shortcut.">
-        <div style={demoSampleGrid}>
-          <InlineOverflowSample className="text-overflow:truncate">This sentence is far too long to fit on a single line here.</InlineOverflowSample>
-        </div>
-      </DemoSection>
-    </TextCanvas>
-  );
-}
-
-export function TextTruncateDemo() {
-  return (
-    <TextCanvas
-      title="text-truncate"
-      intro="text-truncate is a bare one-line overflow shortcut. It combines no wrapping, hidden overflow, and an ellipsis marker."
-      property="text-truncate"
-      label="text-truncate"
-      note="Use this for compact labels, table cells, and navigation items where one line is the desired limit."
-      {...overflowReferenceProps}
-    >
-      <DemoSection label="One-line truncation" note="The full sentence remains in the DOM, but the visual box stays on one line and marks overflow with an ellipsis.">
+      <DemoSection label="Single-line truncation" note="truncate is the bundled one-line form: hidden overflow, an ellipsis marker, and no wrapping.">
         <div style={demoSampleGrid}>
           <TextTruncateSample />
         </div>

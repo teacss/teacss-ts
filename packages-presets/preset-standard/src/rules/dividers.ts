@@ -28,6 +28,7 @@ export const dividers: Rule<Theme>[] = [
   [
     /^divide-([xy])-width:(.+)$/,
     (([, axis, s]: string[], { symbols }: RuleContext<Theme>) => {
+      if (s === "px") return;
       let v = h.bracket.cssvar.global.px(s);
       if (v === "0") v = "0px";
       if (v == null) return;

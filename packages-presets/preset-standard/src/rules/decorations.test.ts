@@ -228,6 +228,8 @@ describe("text-stroke (-webkit-text-stroke / -width / -color)", () => {
   assertRule("text-stroke:$x", ".text-stroke\\:\\$x{-webkit-text-stroke:var(--x);}");
   assertRule("text-stroke:inherit", ".text-stroke\\:inherit{-webkit-text-stroke:inherit;}");
   assertRule("text-stroke:red", "");
+  assertRule("text-stroke-width:1", ".text-stroke-width\\:1{-webkit-text-stroke-width:1px;}");
+  assertRule("text-stroke-width:px", "");
   assertRule("text-stroke-width:2", ".text-stroke-width\\:2{-webkit-text-stroke-width:2px;}");
   assertRule("text-stroke-width:[thin]", ".text-stroke-width\\:\\[thin\\]{-webkit-text-stroke-width:thin;}");
   assertRule("text-stroke-width:$x", ".text-stroke-width\\:\\$x{-webkit-text-stroke-width:var(--x);}");

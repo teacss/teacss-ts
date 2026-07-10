@@ -1,7 +1,7 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
 import { OverflowAnchorDemo, OverflowClipMarginDemo, OverflowDemo } from "../_shared/LayoutContextDemos";
-import { TextOverflowDemo, TextTruncateDemo } from "../typography/TextDemo";
+import { TextOverflowDemo } from "../typography/TextDemo";
 import { LineClampDemo } from "../typography/TypographyDemo";
 
 describe("overflows demos", () => {
@@ -50,20 +50,14 @@ describe("overflows demos", () => {
 
     expect(html.includes(">Ellipsis marker</h4>")).toEqual(true);
     expect(html.includes(">Flush clipping</h4>")).toEqual(true);
-    expect(html.includes(">Alias form</h4>")).toEqual(true);
+    expect(html.includes(">Single-line truncation</h4>")).toEqual(true);
     expect(html.includes('data-text-overflow-sample="text-overflow:ellipsis"')).toEqual(true);
     expect(html.includes('data-text-overflow-sample="text-overflow:clip"')).toEqual(true);
+    expect(html.includes('data-text-overflow-sample="text-overflow:truncate"')).toEqual(true);
+    expect(html.includes("text-truncate")).toEqual(false);
     expect(html.includes('data-family="css-keywords"')).toEqual(true);
+    expect(html.includes('data-family="supported-forms"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="text-overflow"')).toEqual(true);
-  });
-
-  it("organizes text-truncate examples as the bare one-line shortcut", () => {
-    const html = renderToStaticMarkup(<TextTruncateDemo />);
-
-    expect(html.includes(">One-line truncation</h4>")).toEqual(true);
-    expect(html.includes("text-truncate")).toEqual(true);
-    expect(html.includes('data-text-truncate-sample="text-truncate"')).toEqual(true);
-    expect(html.includes('data-family="css-keywords"')).toEqual(true);
   });
 
   it("organizes line-clamp examples around unclamped, clamped, and one-line forms", () => {
@@ -73,7 +67,7 @@ describe("overflows demos", () => {
     expect(html.includes(">Multi-line clamps</h4>")).toEqual(true);
     expect(html.includes(">Single-line shortcut</h4>")).toEqual(true);
     expect(html.includes('data-line-clamp-sample="line-clamp:3"')).toEqual(true);
-    expect(html.includes('data-line-clamp-sample="text-truncate"')).toEqual(true);
+    expect(html.includes('data-line-clamp-sample="text-overflow:truncate"')).toEqual(true);
     expect(html.includes('data-family="css-keywords"')).toEqual(true);
     expect(html.includes('data-family="supported-forms"')).toEqual(true);
   });

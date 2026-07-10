@@ -90,7 +90,7 @@ export const decorations: Rule<Theme>[] = [
 
   // ── text-stroke (non-standard `-webkit-text-stroke-*`) ───────────────────────
   // longhands: `text-stroke-width:` (bare→px) and `text-stroke-color:` (color grammar).
-  [/^text-stroke-width:(.+)$/, ([, s]) => ({ "-webkit-text-stroke-width": h.bracket.cssvar.global.px(s) }), { autocomplete: "text-stroke-width:<num>" }],
+  [/^text-stroke-width:(.+)$/, ([, s]) => ({ "-webkit-text-stroke-width": s === "px" ? undefined : h.bracket.cssvar.global.px(s) }), { autocomplete: "text-stroke-width:<num>" }],
   [/^text-stroke-color:(.+)$/, colorHandler("-webkit-text-stroke-color"), { autocomplete: "text-stroke-color:$colors" }],
   // shorthand: `text-stroke:` → `-webkit-text-stroke` (bare number → px width; `[2px_red]` for width+color; `$var`/globals).
   [/^text-stroke:(.+)$/, ([, s]) => ({ "-webkit-text-stroke": h.bracket.cssvar.global.px(s) }), { autocomplete: "text-stroke:<num>" }],

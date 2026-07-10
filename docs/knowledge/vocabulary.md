@@ -406,9 +406,6 @@ Group order:
 | `flex-wrap:wrap` | `flex-wrap:wrap;` |
 | `flex-wrap:nowrap` | `flex-wrap:nowrap;` |
 | `flex-wrap:wrap-reverse` | `flex-wrap:wrap-reverse;` |
-| `flex-wrap` | `flex-wrap:wrap;` |
-| `flex-nowrap` | `flex-wrap:nowrap;` |
-| `flex-wrap-reverse` | `flex-wrap:wrap-reverse;` |
 
 ### flex-basis
 
@@ -438,7 +435,6 @@ Group order:
 |---|---|
 | `flex-shrink:0` | `flex-shrink:0;` |
 | `flex-shrink:1` | `flex-shrink:1;` |
-| `flex-shrink:none` | `flex-shrink:0;` |
 
 ### order
 
@@ -1477,13 +1473,7 @@ Group order:
 |---|---|
 | `text-overflow:clip` | `text-overflow:clip;` |
 | `text-overflow:ellipsis` | `text-overflow:ellipsis;` |
-| `text-overflow:truncate` | `text-overflow:ellipsis;` |
-
-### text-truncate
-
-| 名称 | 结果 |
-|---|---|
-| `text-truncate` | `overflow:hidden;text-overflow:ellipsis;white-space:nowrap;` |
+| `text-overflow:truncate` | `overflow:hidden;text-overflow:ellipsis;white-space:nowrap;` |
 
 ### line-clamp
 
@@ -1749,16 +1739,14 @@ Group order:
 
 | 名称 | 结果 |
 |---|---|
-| `scrollbar-color:gray-100` | `--T-scrollbar-thumb:var(--color-gray-100);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);` |
-| `scrollbar-color:gray-150` | `--T-scrollbar-thumb:var(--color-gray-150);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);` |
-| `scrollbar-color:gray-200` | `--T-scrollbar-thumb:var(--color-gray-200);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);` |
-| `scrollbar-color:gray-300` | `--T-scrollbar-thumb:var(--color-gray-300);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);` |
-| `scrollbar-color:gray-400` | `--T-scrollbar-thumb:var(--color-gray-400);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);` |
-| `scrollbar-color:gray-500` | `--T-scrollbar-thumb:var(--color-gray-500);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);` |
-| `scrollbar-color:gray-600` | `--T-scrollbar-thumb:var(--color-gray-600);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);` |
-| `scrollbar-color:gray-700` | `--T-scrollbar-thumb:var(--color-gray-700);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);` |
-| `scrollbar-color:gray-800` | `--T-scrollbar-thumb:var(--color-gray-800);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);` |
-| … | Storybook 展示剩余 376 条生成示例 |
+| `scrollbar-color:auto` | `scrollbar-color:auto;` |
+| `scrollbar-color:[red_blue]` | `scrollbar-color:red blue;` |
+| `scrollbar-color:$value` | `scrollbar-color:var(--value);` |
+| `scrollbar-color:inherit` | `scrollbar-color:inherit;` |
+| `scrollbar-color:initial` | `scrollbar-color:initial;` |
+| `scrollbar-color:revert` | `scrollbar-color:revert;` |
+| `scrollbar-color:revert-layer` | `scrollbar-color:revert-layer;` |
+| `scrollbar-color:unset` | `scrollbar-color:unset;` |
 
 ### scrollbar-thumb
 
@@ -3176,7 +3164,6 @@ Group order:
 
 | 名称 | 结果 |
 |---|---|
-| `text-stroke-width:px` | `-webkit-text-stroke-width:1px;` |
 | `text-stroke-width:0` | `-webkit-text-stroke-width:0px;` |
 | `text-stroke-width:1` | `-webkit-text-stroke-width:1px;` |
 | `text-stroke-width:2` | `-webkit-text-stroke-width:2px;` |
@@ -3185,7 +3172,8 @@ Group order:
 | `text-stroke-width:5` | `-webkit-text-stroke-width:5px;` |
 | `text-stroke-width:6` | `-webkit-text-stroke-width:6px;` |
 | `text-stroke-width:7` | `-webkit-text-stroke-width:7px;` |
-| … | Storybook 展示剩余 2 条生成示例 |
+| `text-stroke-width:8` | `-webkit-text-stroke-width:8px;` |
+| … | Storybook 展示剩余 1 条生成示例 |
 
 ### text-stroke-color
 
@@ -3892,7 +3880,6 @@ Group order:
 
 | 名称 | 结果 |
 |---|---|
-| `border-width:px` | `border-width:1px;` |
 | `border-width:0` | `border-width:0px;` |
 | `border-width:1` | `border-width:1px;` |
 | `border-width:2` | `border-width:2px;` |
@@ -3901,7 +3888,8 @@ Group order:
 | `border-width:5` | `border-width:5px;` |
 | `border-width:6` | `border-width:6px;` |
 | `border-width:7` | `border-width:7px;` |
-| … | Storybook 展示剩余 134 条生成示例 |
+| `border-width:8` | `border-width:8px;` |
+| … | Storybook 展示剩余 121 条生成示例 |
 
 ### border-style
 
@@ -4068,7 +4056,6 @@ Group order:
 
 | 名称 | 结果 |
 |---|---|
-| `outline-width:px` | `outline-width:1px;` |
 | `outline-width:0` | `outline-width:0px;` |
 | `outline-width:1` | `outline-width:1px;` |
 | `outline-width:2` | `outline-width:2px;` |
@@ -4077,7 +4064,8 @@ Group order:
 | `outline-width:5` | `outline-width:5px;` |
 | `outline-width:6` | `outline-width:6px;` |
 | `outline-width:7` | `outline-width:7px;` |
-| … | Storybook 展示剩余 2 条生成示例 |
+| `outline-width:8` | `outline-width:8px;` |
+| … | Storybook 展示剩余 1 条生成示例 |
 
 ### outline-style
 
@@ -4113,7 +4101,6 @@ Group order:
 
 | 名称 | 结果 |
 |---|---|
-| `outline-offset:px` | `outline-offset:1px;` |
 | `outline-offset:0` | `outline-offset:0px;` |
 | `outline-offset:1` | `outline-offset:1px;` |
 | `outline-offset:2` | `outline-offset:2px;` |
@@ -4122,7 +4109,8 @@ Group order:
 | `outline-offset:5` | `outline-offset:5px;` |
 | `outline-offset:6` | `outline-offset:6px;` |
 | `outline-offset:7` | `outline-offset:7px;` |
-| … | Storybook 展示剩余 2 条生成示例 |
+| `outline-offset:8` | `outline-offset:8px;` |
+| … | Storybook 展示剩余 1 条生成示例 |
 
 ## dividers
 
@@ -4130,7 +4118,6 @@ Group order:
 
 | 名称 | 结果 |
 |---|---|
-| `divide-x-width:px` | `border-left-width:1px;border-right-width:1px;` |
 | `divide-x-width:0` | `border-left-width:0px;border-right-width:0px;` |
 | `divide-x-width:1` | `border-left-width:1px;border-right-width:1px;` |
 | `divide-x-width:2` | `border-left-width:2px;border-right-width:2px;` |
@@ -4139,7 +4126,8 @@ Group order:
 | `divide-x-width:5` | `border-left-width:5px;border-right-width:5px;` |
 | `divide-x-width:6` | `border-left-width:6px;border-right-width:6px;` |
 | `divide-x-width:7` | `border-left-width:7px;border-right-width:7px;` |
-| … | Storybook 展示剩余 13 条生成示例 |
+| `divide-x-width:8` | `border-left-width:8px;border-right-width:8px;` |
+| … | Storybook 展示剩余 11 条生成示例 |
 
 ### divide-style
 
@@ -4308,7 +4296,6 @@ Group order:
 
 | 名称 | 结果 |
 |---|---|
-| `ring-width:px` | `--T-ring-shadow:0 0 0 var(--T-ring-offset-width, 0px) var(--T-ring-offset-color, #fff), 0 0 0 calc(1px + var(--T-ring-offset-width, 0px)) var(--T-ring-color, currentColor);box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
 | `ring-width:0` | `--T-ring-shadow:0 0 0 var(--T-ring-offset-width, 0px) var(--T-ring-offset-color, #fff), 0 0 0 calc(0px + var(--T-ring-offset-width, 0px)) var(--T-ring-color, currentColor);box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
 | `ring-width:1` | `--T-ring-shadow:0 0 0 var(--T-ring-offset-width, 0px) var(--T-ring-offset-color, #fff), 0 0 0 calc(1px + var(--T-ring-offset-width, 0px)) var(--T-ring-color, currentColor);box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
 | `ring-width:2` | `--T-ring-shadow:0 0 0 var(--T-ring-offset-width, 0px) var(--T-ring-offset-color, #fff), 0 0 0 calc(2px + var(--T-ring-offset-width, 0px)) var(--T-ring-color, currentColor);box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
@@ -4317,7 +4304,8 @@ Group order:
 | `ring-width:5` | `--T-ring-shadow:0 0 0 var(--T-ring-offset-width, 0px) var(--T-ring-offset-color, #fff), 0 0 0 calc(5px + var(--T-ring-offset-width, 0px)) var(--T-ring-color, currentColor);box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
 | `ring-width:6` | `--T-ring-shadow:0 0 0 var(--T-ring-offset-width, 0px) var(--T-ring-offset-color, #fff), 0 0 0 calc(6px + var(--T-ring-offset-width, 0px)) var(--T-ring-color, currentColor);box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
 | `ring-width:7` | `--T-ring-shadow:0 0 0 var(--T-ring-offset-width, 0px) var(--T-ring-offset-color, #fff), 0 0 0 calc(7px + var(--T-ring-offset-width, 0px)) var(--T-ring-color, currentColor);box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
-| … | Storybook 展示剩余 2 条生成示例 |
+| `ring-width:8` | `--T-ring-shadow:0 0 0 var(--T-ring-offset-width, 0px) var(--T-ring-offset-color, #fff), 0 0 0 calc(8px + var(--T-ring-offset-width, 0px)) var(--T-ring-color, currentColor);box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
+| … | Storybook 展示剩余 1 条生成示例 |
 
 ### ring-color
 
@@ -4338,7 +4326,6 @@ Group order:
 
 | 名称 | 结果 |
 |---|---|
-| `ring-offset:px` | `--T-ring-offset-width:1px;` |
 | `ring-offset:0` | `--T-ring-offset-width:0px;` |
 | `ring-offset:1` | `--T-ring-offset-width:1px;` |
 | `ring-offset:2` | `--T-ring-offset-width:2px;` |
@@ -4347,7 +4334,8 @@ Group order:
 | `ring-offset:5` | `--T-ring-offset-width:5px;` |
 | `ring-offset:6` | `--T-ring-offset-width:6px;` |
 | `ring-offset:7` | `--T-ring-offset-width:7px;` |
-| … | Storybook 展示剩余 2 条生成示例 |
+| `ring-offset:8` | `--T-ring-offset-width:8px;` |
+| … | Storybook 展示剩余 1 条生成示例 |
 
 ### ring-offset-color
 
@@ -4374,7 +4362,6 @@ Group order:
 
 | 名称 | 结果 |
 |---|---|
-| `inset-ring-width:px` | `--T-inset-ring-shadow:inset 0 0 0 1px var(--T-inset-ring-color, currentColor);box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
 | `inset-ring-width:0` | `--T-inset-ring-shadow:inset 0 0 0 0px var(--T-inset-ring-color, currentColor);box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
 | `inset-ring-width:1` | `--T-inset-ring-shadow:inset 0 0 0 1px var(--T-inset-ring-color, currentColor);box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
 | `inset-ring-width:2` | `--T-inset-ring-shadow:inset 0 0 0 2px var(--T-inset-ring-color, currentColor);box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
@@ -4383,7 +4370,8 @@ Group order:
 | `inset-ring-width:5` | `--T-inset-ring-shadow:inset 0 0 0 5px var(--T-inset-ring-color, currentColor);box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
 | `inset-ring-width:6` | `--T-inset-ring-shadow:inset 0 0 0 6px var(--T-inset-ring-color, currentColor);box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
 | `inset-ring-width:7` | `--T-inset-ring-shadow:inset 0 0 0 7px var(--T-inset-ring-color, currentColor);box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
-| … | Storybook 展示剩余 2 条生成示例 |
+| `inset-ring-width:8` | `--T-inset-ring-shadow:inset 0 0 0 8px var(--T-inset-ring-color, currentColor);box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
+| … | Storybook 展示剩余 1 条生成示例 |
 
 ### inset-ring-color
 

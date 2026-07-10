@@ -84,6 +84,8 @@ describe("border-<dir>: directional shorthand escape — only []/$var/global res
 });
 
 describe("border width/style/color explicit escapes — every direction", () => {
+  assertRule("border-width:1", ".border-width\\:1{border-width:1px;}");
+  assertRule("border-width:px", "");
   assertRule("border-width:2", ".border-width\\:2{border-width:2px;}");
   assertRule("border-width:1x", ".border-width\\:1x{border-width:var(--spacing-1x);}");
   assertRule("border-width:[3px]", ".border-width\\:\\[3px\\]{border-width:3px;}");
@@ -311,6 +313,7 @@ describe("divide-x / divide-y: bare 1px only — no value overload (v00.01)", ()
 });
 
 describe("divide escapes: axis width + all-edges color / style", () => {
+  assertRule("divide-x-width:px", "");
   assertRule("divide-x-width:2", ":where(.divide-x-width\\:2>:not(:last-child)){border-left-width:2px;border-right-width:2px;}");
   assertRule("divide-x-width:[3px]", ":where(.divide-x-width\\:\\[3px\\]>:not(:last-child)){border-left-width:3px;border-right-width:3px;}");
   assertRule("divide-x-width:$x", ":where(.divide-x-width\\:\\$x>:not(:last-child)){border-left-width:var(--x);border-right-width:var(--x);}");

@@ -18,11 +18,15 @@ describe("outline", () => {
 });
 
 describe("outline-width / -offset / -color / -style longhands", () => {
+  assertRule("outline-width:1", ".outline-width\\:1{outline-width:1px;}");
+  assertRule("outline-width:px", "");
   assertRule("outline-width:2", ".outline-width\\:2{outline-width:2px;}");
   assertRule("outline-width:thin", ".outline-width\\:thin{outline-width:thin;}");
   assertRule("outline-width:[3px]", ".outline-width\\:\\[3px\\]{outline-width:3px;}");
   assertRule("outline-width:$x", ".outline-width\\:\\$x{outline-width:var(--x);}");
   assertRule("outline-width:inherit", ".outline-width\\:inherit{outline-width:inherit;}");
+  assertRule("outline-offset:1", ".outline-offset\\:1{outline-offset:1px;}");
+  assertRule("outline-offset:px", "");
   assertRule("outline-offset:2", ".outline-offset\\:2{outline-offset:2px;}");
   assertRule("outline-offset:[2px]", ".outline-offset\\:\\[2px\\]{outline-offset:2px;}");
   assertRule("outline-color:red-800", ".outline-color\\:red-800{outline-color:var(--color-red-800);}");

@@ -148,6 +148,8 @@ describe("ring — bare 1px kept; ring: width form removed (v00.01, use ring-wid
 });
 
 describe("ring-width (explicit ring width — handles [], $var)", () => {
+  assertRule("ring-width:1", `.ring-width\\:1{--T-ring-shadow:${OFFSET}, 0 0 0 calc(1px + var(--T-ring-offset-width, 0px)) var(--T-ring-color, currentColor);${BOX}}`);
+  assertRule("ring-width:px", "");
   assertRule("ring-width:2", `.ring-width\\:2{--T-ring-shadow:${OFFSET}, 0 0 0 calc(2px + var(--T-ring-offset-width, 0px)) var(--T-ring-color, currentColor);${BOX}}`);
   assertRule("ring-width:[3px]", `.ring-width\\:\\[3px\\]{--T-ring-shadow:${OFFSET}, 0 0 0 calc(3px + var(--T-ring-offset-width, 0px)) var(--T-ring-color, currentColor);${BOX}}`);
   assertRule("ring-width:$x", `.ring-width\\:\\$x{--T-ring-shadow:${OFFSET}, 0 0 0 calc(var(--x) + var(--T-ring-offset-width, 0px)) var(--T-ring-color, currentColor);${BOX}}`);
@@ -162,6 +164,8 @@ describe("ring-width (explicit ring width — handles [], $var)", () => {
 describe("inset-ring — bare 1px kept; inset-ring: removed (use inset-ring-width:)", () => {
   assertRule("inset-ring", `.inset-ring{--T-inset-ring-shadow:inset 0 0 0 1px var(--T-inset-ring-color, currentColor);${BOX}}`);
   assertRule("inset-ring:2", "");
+  assertRule("inset-ring-width:1", `.inset-ring-width\\:1{--T-inset-ring-shadow:inset 0 0 0 1px var(--T-inset-ring-color, currentColor);${BOX}}`);
+  assertRule("inset-ring-width:px", "");
   assertRule("inset-ring-width:[3px]", `.inset-ring-width\\:\\[3px\\]{--T-inset-ring-shadow:inset 0 0 0 3px var(--T-inset-ring-color, currentColor);${BOX}}`);
   assertRule("inset-ring-width:$x", `.inset-ring-width\\:\\$x{--T-inset-ring-shadow:inset 0 0 0 var(--x) var(--T-inset-ring-color, currentColor);${BOX}}`);
   assertRule("inset-ring-color:red-800", ".inset-ring-color\\:red-800{--T-inset-ring-color:var(--color-red-800);}");
@@ -190,6 +194,8 @@ describe("ring-color — full color grammar (--T-ring-color)", () => {
 });
 
 describe("ring-offset (width) / ring-offset-color", () => {
+  assertRule("ring-offset:1", ".ring-offset\\:1{--T-ring-offset-width:1px;}");
+  assertRule("ring-offset:px", "");
   assertRule("ring-offset:2", ".ring-offset\\:2{--T-ring-offset-width:2px;}");
   assertRule("ring-offset:[3px]", ".ring-offset\\:\\[3px\\]{--T-ring-offset-width:3px;}");
   assertRule("ring-offset:$x", ".ring-offset\\:\\$x{--T-ring-offset-width:var(--x);}");

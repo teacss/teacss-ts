@@ -1,11 +1,10 @@
-import { cssNamedColors } from "@teacss/rule-helpers/constants";
 import type { CSSProperties, ReactNode } from "react";
 import { DemoCanvasWithReference, DemoSection } from "../_shared/DemoCanvas";
 import { demoSampleGrid, LabeledSample, TokenLabel } from "../_shared/DemoPrimitives";
-import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
+import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable } from "../_shared/generatedGuidance";
 import { type RuleReferenceGroup, rulePreviewRow } from "../_shared/RuleTokenGallery";
 import { StandardGeneratedDemo } from "../_shared/StandardGeneratedSections";
-import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceNaturalColumnsCss, tokenReferenceTitles } from "../_shared/StandardStorySections";
+import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
 import { BrowserGatedNote } from "../_shared/SupportNotes";
 import { globalKeywordValues, referenceRows, tokenValueFromClassName } from "../_shared/tokenReferenceRows";
 import tables from "../_vocab/tables.generated.json";
@@ -171,11 +170,6 @@ function PlatformScrollbarNote({ property }: { property: string }) {
   return <BrowserGatedNote>Platform-dependent reference: {property} computes on the scroll containers, but overlay-scrollbar platforms can report matching box metrics and show little or no static geometry difference.</BrowserGatedNote>;
 }
 
-type PaletteSwatchRow = GeneratedGuidanceRow & {
-  family: string;
-  step: string;
-};
-
 type ScrollbarColorSample = {
   className: string;
   children?: ReactNode;
@@ -183,60 +177,10 @@ type ScrollbarColorSample = {
   style?: CSSProperties;
 };
 
-function parsePaletteSwatch(row: GeneratedGuidanceRow): PaletteSwatchRow | null {
-  const dash = row.value.lastIndexOf("-");
-  if (dash <= 0) return null;
-  const family = row.value.slice(0, dash);
-  const step = row.value.slice(dash + 1);
-  if (!/^\d+$/.test(step)) return null;
-  return { ...row, family, step };
-}
-
-function colorPaletteGroups(rows: readonly GeneratedGuidanceRow[]) {
-  const groups = new Map<string, PaletteSwatchRow[]>();
-  const special: GeneratedGuidanceRow[] = [];
-
-  for (const row of rows) {
-    const swatchRow = parsePaletteSwatch(row);
-    if (!swatchRow) {
-      special.push(row);
-      continue;
-    }
-
-    const familyRows = groups.get(swatchRow.family);
-    if (familyRows) familyRows.push(swatchRow);
-    else groups.set(swatchRow.family, [swatchRow]);
-  }
-
-  return {
-    palettes: Array.from(groups, ([family, rows]) => ({ family, rows })),
-    special,
-  };
-}
-
-const scrollbarColorGuidanceRows = rowsForGeneratedGuidance(scrollingTable, "scrollbar-color", (value, className) => scrollingGuidance("scrollbar-color", value, className));
-const scrollbarColorPaletteGroups = colorPaletteGroups(scrollbarColorGuidanceRows);
 const scrollbarColorProperty = "scrollbar-color";
-const scrollbarColorComposite = `${scrollbarColorProperty}: var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);`;
-const paletteRamp: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 3, alignItems: "center" };
-const paletteRampSwatch: CSSProperties = { width: 11, height: 11, borderRadius: 2, outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)", outlineOffset: -1 };
 const scrollbarColorReferenceScope = "data-scrollbarcolor-token-reference";
-const scrollbarColorReferenceCss = tokenReferenceNaturalColumnsCss(scrollbarColorReferenceScope, 6);
-const scrollbarColorExamplesNote = "Each example focuses on one authoring form: theme palette colors, opacity, CSS variables, raw CSS colors, arbitrary complete values, two-color values, and special color behavior.";
-const scrollbarColorReferenceNote = "Complete list of theme palette tokens, CSS color keywords, TeaCSS-supported input forms, complete scrollbar-color values, and global keywords. Open when you need the full generated surface.";
-
-function scrollbarThumbCss(cssValue: string) {
-  return `--T-scrollbar-thumb:${cssValue};${scrollbarColorComposite}`;
-}
-
-function scrollbarColorThumbReferenceRow(value: string, cssValue: string, guidance: ReactNode): GeneratedGuidanceRow {
-  return {
-    className: `${scrollbarColorProperty}:${value}`,
-    css: scrollbarThumbCss(cssValue),
-    guidance,
-    value,
-  };
-}
+const scrollbarColorExamplesNote = "scrollbar-color accepts only complete W3C values: auto, a two-color bracket value, a full CSS variable, or a global keyword.";
+const scrollbarColorReferenceNote = "Use scrollbar-thumb:* and scrollbar-track:* when the two colors should be composed independently.";
 
 function scrollbarColorDirectReferenceRow(value: string, cssValue: string, guidance: ReactNode): GeneratedGuidanceRow {
   return {
@@ -247,57 +191,22 @@ function scrollbarColorDirectReferenceRow(value: string, cssValue: string, guida
   };
 }
 
-const scrollbarColorCssKeywordRows: GeneratedGuidanceRow[] = [
-  scrollbarColorDirectReferenceRow("auto", "auto", "Lets the browser choose scrollbar colors."),
-  ...scrollbarColorPaletteGroups.special,
-  ...Array.from(cssNamedColors)
-    .filter((value) => !scrollbarColorPaletteGroups.special.some((row) => row.value === value))
-    .map((value) => scrollbarColorThumbReferenceRow(value, value, `Passes the CSS ${value} color keyword through as the scrollbar thumb color.`)),
-];
+const scrollbarColorCssKeywordRows: GeneratedGuidanceRow[] = [scrollbarColorDirectReferenceRow("auto", "auto", "Lets the browser choose scrollbar colors.")];
 
 const scrollbarColorSupportedFormRows: GeneratedGuidanceRow[] = [
-  scrollbarColorThumbReferenceRow("#fff", "#fff", "Passes a raw hex color through as the scrollbar thumb color."),
-  scrollbarColorThumbReferenceRow("rgb(0,0,0)", "rgb(0,0,0)", "Passes a raw CSS color function through as the scrollbar thumb color."),
-  scrollbarColorDirectReferenceRow("[lab(50%_40_59.5)_transparent]", "lab(50% 40 59.5) transparent", "Uses bracket syntax for a complete scrollbar-color value with an arbitrary thumb color."),
+  scrollbarColorDirectReferenceRow("[lab(50%_40_59.5)_transparent]", "lab(50% 40 59.5) transparent", "Uses bracket syntax for a complete thumb-and-track value."),
   scrollbarColorDirectReferenceRow("[red_blue]", "red blue", "Uses bracket syntax for a complete two-color scrollbar-color value."),
   scrollbarColorDirectReferenceRow("$value", "var(--value)", "Reads the complete scrollbar-color value from a value-side CSS variable."),
   scrollbarColorDirectReferenceRow("$value|auto", "var(--value, auto)", "Reads a CSS variable and falls back to auto when the variable is unset."),
-  scrollbarColorDirectReferenceRow("$value|rgb(0,0,0)", "var(--value, rgb(0,0,0))", "Reads a CSS variable with a complete CSS color fallback."),
-  scrollbarColorThumbReferenceRow("red-500/50", "color-mix(in oklab, var(--color-red-500) 50%, transparent)", "Applies TeaCSS opacity syntax to a palette scrollbar thumb color."),
-  scrollbarColorThumbReferenceRow("current/50", "color-mix(in oklab, currentColor 50%, transparent)", "Applies TeaCSS opacity syntax to currentColor."),
-  scrollbarColorThumbReferenceRow("$value/50", "color-mix(in oklab, var(--value) 50%, transparent)", "Applies TeaCSS opacity syntax to a CSS variable thumb color."),
-  scrollbarColorThumbReferenceRow("[#abc]/30", "color-mix(in oklab, #abc 30%, transparent)", "Applies TeaCSS opacity syntax to a bracketed arbitrary thumb color."),
 ];
 
 const scrollbarColorGlobalKeywordRows: GeneratedGuidanceRow[] = globalKeywordValues.map((value) => scrollbarColorDirectReferenceRow(value, value, cascadeGuidance("scrollbar-color", value)));
 
-function scrollbarThumbColorValue(row: GeneratedGuidanceRow) {
-  return row.css?.match(/--T-scrollbar-thumb:([^;]+);/)?.[1]?.trim();
-}
-
-function ColorRampPreview({ rows }: { rows: readonly PaletteSwatchRow[] }) {
-  return (
-    <div style={paletteRamp}>
-      {rows.map((row) => (
-        <span key={row.className} style={{ ...paletteRampSwatch, backgroundColor: scrollbarThumbColorValue(row) }} data-step={row.step} />
-      ))}
-    </div>
-  );
-}
-
 function ScrollbarColorTokenReference() {
   const groups: RuleReferenceGroup[] = [
-    ...scrollbarColorPaletteGroups.palettes.map((group) => ({
-      title: group.family,
-      dataValue: group.family,
-      hideTitle: true,
-      preview: <ColorRampPreview rows={group.rows} />,
-      tokenColumns: 6,
-      rows: referenceRows(group.rows),
-    })),
     {
-      title: tokenReferenceTitles.cssColorKeywords,
-      dataValue: "css-color-keywords",
+      title: tokenReferenceTitles.cssKeywords,
+      dataValue: "css-keywords",
       rows: referenceRows(scrollbarColorCssKeywordRows),
     },
     {
@@ -312,7 +221,7 @@ function ScrollbarColorTokenReference() {
     },
   ];
 
-  return <TokenReferenceGroups anchorPrefix="scrollbar-color" css={scrollbarColorReferenceCss} groupDataAttribute="data-family" groups={groups} scopeAttribute={scrollbarColorReferenceScope} title={tokenReferenceTitles.themeTokens} />;
+  return <TokenReferenceGroups anchorPrefix="scrollbar-color" groupDataAttribute="data-family" groups={groups} scopeAttribute={scrollbarColorReferenceScope} title="Token reference" />;
 }
 
 function scrollbarColorSample(className: string, children?: ReactNode, style?: CSSProperties): ScrollbarColorSample {
@@ -344,52 +253,24 @@ function ScrollbarColorSamples({ samples }: { samples: readonly ScrollbarColorSa
 const scrollbarColorSamples = {
   arbitrary: scrollbarColorSample("scrollbar-color:[lab(50%_40_59.5)_transparent]", "arbitrary"),
   complete: scrollbarColorSample("scrollbar-color:[#0f766e_#ccfbf1]", "thumb + track"),
-  current: scrollbarColorSample("scrollbar-color:current", "currentColor", { color: "#0f766e" }),
-  functionColor: scrollbarColorSample("scrollbar-color:rgb(0,0,0)", "color fn"),
-  named: scrollbarColorSample("scrollbar-color:red", "named color"),
-  opacityArbitrary: scrollbarColorSample("scrollbar-color:[#abc]/30", "30% alpha"),
-  opacityPalette: scrollbarColorSample("scrollbar-color:teal-500/50", "50% alpha"),
-  paletteBlue: scrollbarColorSample("scrollbar-color:blue-500", "palette"),
-  paletteTeal: scrollbarColorSample("scrollbar-color:teal-500", "palette"),
-  transparent: scrollbarColorSample("scrollbar-color:transparent", "transparent"),
   variable: scrollbarColorSample("scrollbar-color:$scrollbar|auto", "var fallback", { "--scrollbar": "#0f766e #ccfbf1" } as CSSProperties),
 } as const;
 
 const scrollbarColorExampleGroups: readonly CoreExampleGroup<ScrollbarColorSample>[] = [
-  {
-    title: "Theme palette",
-    note: "Use palette tokens for stable scrollbar thumb colors that follow TeaCSS theme variables. The track stays transparent unless a complete value or track utility supplies it.",
-    samples: [scrollbarColorSamples.paletteBlue, scrollbarColorSamples.paletteTeal],
-  },
-  {
-    title: "Opacity suffix",
-    note: "Add /NN when the thumb color needs alpha. TeaCSS emits color-mix() for palette, currentColor, variable, and bracketed colors.",
-    samples: [scrollbarColorSamples.opacityPalette, scrollbarColorSamples.opacityArbitrary],
-  },
   {
     title: "CSS variable fallback",
     note: "Use $name|fallback when the complete scrollbar-color value is supplied at runtime but still needs a predictable CSS fallback.",
     samples: [scrollbarColorSamples.variable],
   },
   {
-    title: "CSS color keywords and functions",
-    note: "Raw CSS color keywords and color functions can be passed through as thumb colors when the value is not part of the TeaCSS palette.",
-    samples: [scrollbarColorSamples.named, scrollbarColorSamples.functionColor],
-  },
-  {
-    title: "Arbitrary color",
-    note: "Bracket syntax passes a complete scrollbar-color value through, so arbitrary colors should include the track side when needed.",
+    title: "Arbitrary two-color value",
+    note: "Bracket syntax keeps a complete thumb-and-track value together, including color functions that contain spaces.",
     samples: [scrollbarColorSamples.arbitrary],
   },
   {
     title: "Complete scrollbar-color value",
     note: "Use a bracketed two-color value when the thumb and track should be authored together in the W3C property spelling.",
     samples: [scrollbarColorSamples.complete],
-  },
-  {
-    title: "Special color behavior",
-    note: "transparent clears the thumb color while preserving scroll behavior. current follows currentColor, which is useful for stateful UI.",
-    samples: [scrollbarColorSamples.transparent, scrollbarColorSamples.current],
   },
 ];
 

@@ -65,7 +65,6 @@ export const w3cCssPropertyAliases: Record<string, string | null> = {
   "skew-y": "transform",
   space: "margin-inline",
   "text-color": "color",
-  "text-truncate": "text-overflow",
   "text-shadow-color": "text-shadow",
   "text-stroke": "stroke",
   "text-stroke-color": "stroke-color",

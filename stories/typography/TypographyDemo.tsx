@@ -107,7 +107,7 @@ function lineHeightGuidance(value: string) {
 }
 
 function lineClampGuidance(value: string, className: string) {
-  if (className === "text-truncate") return "Single-line truncation: nowrap, hidden overflow, and an ellipsis together.";
+  if (className === "text-overflow:truncate") return "Single-line truncation: nowrap, hidden overflow, and an ellipsis together.";
   if (value === "none") return "Removes line clamping so the text can grow to its natural height.";
   return `Limits the block to ${value} visible line${value === "1" ? "" : "s"} and clips the rest.`;
 }
@@ -722,9 +722,9 @@ export function LineClampDemo() {
         </div>
       </DemoSection>
 
-      <DemoSection label="Single-line shortcut" note="text-truncate is the one-line overflow shortcut; use it when the desired clamp is exactly one inline line.">
+      <DemoSection label="Single-line shortcut" note="text-overflow:truncate is the one-line overflow shortcut; use it when the desired clamp is exactly one inline line.">
         <div style={demoSampleGrid}>
-          <LineClampSample label="text-truncate" className="text-truncate">
+          <LineClampSample label="text-overflow:truncate" className="text-overflow:truncate">
             this single line gets truncated with an ellipsis when it runs out of horizontal room
           </LineClampSample>
         </div>

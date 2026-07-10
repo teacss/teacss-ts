@@ -177,6 +177,7 @@ function resolveGradientStop(earlier: MergerTokenView, later: MergerTokenView): 
 export const standardMergePlugin: MergerPlugin = {
   name: "@teacss/preset-standard/merge",
   group(token) {
+    if (token.prefix === "text-overflow" && token.value === "truncate") return ["overflow-x", "overflow-y", "overflow-block", "overflow-inline", "text-overflow", "white-space-collapse", "text-wrap-mode", "white-space-trim"];
     const generatedGradient = generatedGradientGroup(token);
     if (generatedGradient != null) return generatedGradient;
     if (token.prefix.startsWith("g-") || token.prefix.startsWith("bg-g-") || token.prefix.startsWith("border-g-") || token.prefix.startsWith("mask-g-")) return gradientComponentGroup(token);

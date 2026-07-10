@@ -48,7 +48,7 @@ describe("OrderDemo", () => {
 });
 
 describe("FlexShrinkDemo", () => {
-  it("organizes examples across flex-shrink values, aliases, dynamic forms, and globals", () => {
+  it("organizes examples across flex-shrink values, dynamic forms, and globals", () => {
     const html = renderToStaticMarkup(<FlexShrinkDemo />);
 
     expect(html.includes("Default shrinking")).toEqual(true);
@@ -57,7 +57,7 @@ describe("FlexShrinkDemo", () => {
     expect(html.includes("Global keywords")).toEqual(true);
     expect(html.includes("flex-shrink:1")).toEqual(true);
     expect(html.includes("flex-shrink:0")).toEqual(true);
-    expect(html.includes("flex-shrink:none")).toEqual(true);
+    expect(html.includes("flex-shrink:none")).toEqual(false);
     expect(html.includes("flex-shrink:[--var]")).toEqual(true);
     expect(html.includes("flex-shrink:$x")).toEqual(true);
     expect(html.includes("flex-shrink:inherit")).toEqual(true);
@@ -122,7 +122,7 @@ describe("FlexBasisDemo", () => {
 });
 
 describe("FlexWrapDemo", () => {
-  it("organizes examples across flex-wrap longhands and bare shorthands", () => {
+  it("organizes examples around flex-wrap:* only", () => {
     const html = renderToStaticMarkup(<FlexWrapDemo />);
 
     expect(html.includes("No wrapping")).toEqual(true);
@@ -131,9 +131,9 @@ describe("FlexWrapDemo", () => {
     expect(html.includes("flex-wrap:nowrap")).toEqual(true);
     expect(html.includes("flex-wrap:wrap")).toEqual(true);
     expect(html.includes("flex-wrap:wrap-reverse")).toEqual(true);
-    expect(html.includes("flex-nowrap")).toEqual(true);
-    expect(html.includes("flex-wrap")).toEqual(true);
-    expect(html.includes("flex-wrap-reverse")).toEqual(true);
+    expect(html.includes("d:flex flex-nowrap")).toEqual(false);
+    expect(html.includes("d:flex flex-wrap gap:2x")).toEqual(false);
+    expect(html.includes("d:flex flex-wrap-reverse")).toEqual(false);
   });
 });
 
