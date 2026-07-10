@@ -10,7 +10,7 @@ const STOP_INDEXES = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] as const;
 type GradientType = (typeof GRADIENT_TYPES)[number];
 type GradientKind = "linear" | "radial" | "conic";
 type GradientSurface = (typeof SURFACES)[number];
-type StopPositionKind = "lp" | "ap";
+type StopPositionKind = "length" | "angle";
 
 const allGradientProps: CSSValueInput[] = makeGradientProperties();
 
@@ -25,11 +25,11 @@ function makeGradientProperties(): CSSValueInput[] {
   }
 
   for (const index of STOP_INDEXES) {
-    for (const name of [`${index}-color`, `${index}-at-lp`, `${index}-at-ap`]) add(`--T-g-${name}`);
-    for (const kind of ["lp", "ap"]) add(`--T-g-${index}-${kind}`);
+    for (const name of [`${index}-color`, `${index}-at-length`, `${index}-at-angle`]) add(`--T-g-${name}`);
+    for (const kind of ["length", "angle"]) add(`--T-g-${index}-${kind}`);
     for (const scope of SURFACES) {
-      for (const name of [`${index}-color`, `${index}-at-lp`, `${index}-at-ap`]) addScoped(scope, name);
-      for (const kind of ["lp", "ap"]) addScoped(scope, `${index}-${kind}`);
+      for (const name of [`${index}-color`, `${index}-at-length`, `${index}-at-angle`]) addScoped(scope, name);
+      for (const kind of ["length", "angle"]) addScoped(scope, `${index}-${kind}`);
     }
   }
 
@@ -88,7 +88,7 @@ function gradientHead(scope: GradientSurface, type: GradientType): string {
 }
 
 function gradientValue(scope: GradientSurface, type: GradientType): string {
-  const stopKind: StopPositionKind = kindOf(type) === "conic" ? "ap" : "lp";
+  const stopKind: StopPositionKind = kindOf(type) === "conic" ? "angle" : "length";
   return `${type}-gradient(${gradientHead(scope, type)}${stopFragments(scope, stopKind)})`;
 }
 
@@ -154,10 +154,10 @@ function componentRule(scope: string | undefined, name: string, value: string): 
 
 function resolveStopPosition(value: string): Partial<Record<StopPositionKind, string>> | undefined {
   const raw = h.bracket.cssvar(value) ?? value;
-  if (percentRE.test(raw)) return { lp: raw, ap: raw };
-  if (angleRE.test(raw)) return { ap: raw };
-  if (lengthRE.test(raw)) return { lp: raw };
-  if (raw.startsWith("var(")) return { lp: raw, ap: raw };
+  if (percentRE.test(raw)) return { length: raw, angle: raw };
+  if (angleRE.test(raw)) return { angle: raw };
+  if (lengthRE.test(raw)) return { length: raw };
+  if (raw.startsWith("var(")) return { length: raw, angle: raw };
 }
 
 function authoredStopFragment(scope: string | undefined, index: number, kind: StopPositionKind): string {
@@ -176,10 +176,10 @@ function activateStop(css: CSSObject, scope: string | undefined, index: number, 
 
 function deactivateStop(scope: string | undefined, index: number): (CSSValueInput | string)[] | undefined {
   if (!STOP_INDEXES.includes(index as (typeof STOP_INDEXES)[number])) return;
-  const lp = scopedProperty(scope, `${index}-lp`);
-  const ap = scopedProperty(scope, `${index}-ap`);
-  if (lp == null || ap == null) return;
-  return [{ [lp]: " ", [ap]: " " }, ...allGradientProps];
+  const length = scopedProperty(scope, `${index}-length`);
+  const angle = scopedProperty(scope, `${index}-angle`);
+  if (length == null || angle == null) return;
+  return [{ [length]: " ", [angle]: " " }, ...allGradientProps];
 }
 
 function stopRule([, rawIndex, field, rawScope, value]: string[], { theme }: RuleContext<Theme>): (CSSValueInput | string)[] | undefined {
@@ -201,7 +201,7 @@ function stopRule([, rawIndex, field, rawScope, value]: string[], { theme }: Rul
     const position = resolveStopPosition(rawPosition);
     if (position == null) return;
     const kinds: StopPositionKind[] = [];
-    for (const kind of ["lp", "ap"] as const) {
+    for (const kind of ["length", "angle"] as const) {
       const pos = position[kind];
       if (pos == null) continue;
       const property = scopedProperty(scope, `${index}-at-${kind}`);
@@ -212,7 +212,7 @@ function stopRule([, rawIndex, field, rawScope, value]: string[], { theme }: Rul
     return kinds.length ? kinds : undefined;
   };
 
-  let activationKinds: StopPositionKind[] = ["lp", "ap"];
+  let activationKinds: StopPositionKind[] = ["length", "angle"];
 
   if (field === "color") {
     if (!setColor(value)) return;

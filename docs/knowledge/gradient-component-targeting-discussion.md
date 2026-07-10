@@ -1,6 +1,6 @@
 # Gradient Component Targeting Discussion
 
-状态:discussion / not approved / no implementation
+状态:public token discussion / not approved / internal length-angle naming implemented
 
 日期:2026-07-10
 
@@ -9,7 +9,7 @@
 - [Gradient assembly spec](../specs/v00.01-gradient-assembly.md)
 - [Gradient stop explicit-field syntax](gradient-stop-explicit-fields.md)
 
-本文讨论 generated background/border gradient components 的 public token naming。目标是保留 `g-*` 作为 background 与 border 共用的全局组件层,并把 surface-specific override 从 slash suffix 移到 prefix。内部 stop position 维度同时从 `lp` / `ap` 展开为 `length` / `angle`;除这些名称外,运行行为不变。本文不规定 slash namespace 的未来用途,也不修改 accepted spec 或当前实现。
+本文讨论 generated background/border gradient components 的 public token naming。目标是保留 `g-*` 作为 background 与 border 共用的全局组件层,并把 surface-specific override 从 slash suffix 移到 prefix。内部 stop position 维度已先行从 `lp` / `ap` 展开为 `length` / `angle`;除这些名称外,运行行为不变。本文不规定 slash namespace 的未来用途。Public token proposal 尚未修改 accepted syntax 或当前 token implementation。
 
 ## 1. Current Syntax
 
@@ -130,7 +130,7 @@ This preserves the original role of `g-to:*` and other global components:one dec
 
 ## 5. Internal CSS Naming And Behavioral Equivalence
 
-This decision supersedes the earlier plan to keep every internal property name unchanged。The internal stop-position dimensions use full semantic names:
+This implemented decision supersedes the earlier plan to keep every internal property name unchanged。The internal stop-position dimensions now use full semantic names:
 
 ```txt
 lp -> length
@@ -139,9 +139,9 @@ ap -> angle
 
 `length` continues to mean the length-percentage domain used by linear and radial gradients。`angle` continues to mean the angle-percentage domain used by conic gradients。A percentage remains valid in both domains。
 
-Required internal property mapping:
+Implemented internal property mapping:
 
-| Current | Candidate |
+| Old | Implemented |
 |---|---|
 | `--T-g-5-at-lp` | `--T-g-5-at-length` |
 | `--T-g-5-at-ap` | `--T-g-5-at-angle` |
@@ -258,7 +258,6 @@ If this proposal is approved,the migration is a direct cutover:
 - Old `g-*/bg:*` and `g-*/border:*` scoped forms are removed in the same change。
 - No compatibility aliases、deprecation window、warning-only parser path or dual-syntax merge behavior is provided。
 - Old scoped forms must have negative matching coverage so they cannot silently keep working。
-- Old internal `lp` / `ap` custom-property names are replaced directly by `length` / `angle`;no internal compatibility aliases are emitted or registered。
 - Repository-owned rules、merge behavior、tests、Storybook、generated vocabulary、docs、VS Code preview and external skill migrate atomically。
 - Global `g-*` forms are unchanged and are not part of the removal。
 - Release notes must identify the scoped-token rename as a breaking public syntax change and provide a mechanical old-to-new mapping。
