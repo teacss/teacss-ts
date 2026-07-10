@@ -55,6 +55,7 @@ describe("W3C completed planned property coverage", () => {
     expect(row("css-multicol-2", "column-height")?.note.startsWith("Supported")).toEqual(true);
     expect(row("css-gaps-1", "rule-inset-start")?.syntax).toEqual(["rule-inset-start:"]);
     expect(row("css-gaps-1", "rule-inset-start")?.note.startsWith("Supported")).toEqual(true);
+    expect(row("css-gaps-1", "rule-inset-junction")?.syntax).toEqual(["rule-inset-jun:"]);
   });
 });
 

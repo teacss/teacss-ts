@@ -1,10 +1,10 @@
 # Rule inset 缩写讨论
 
-> 状态：讨论中，未定稿，不授权实施。
+> 状态：部分实施。`junction` → `jun` 已确认并实现；cap 与 endpoint 的进一步缩写仍在讨论中。
 
 ## 讨论范围
 
-本文只讨论 gap decoration 的 `rule-inset-*` TeaCSS token 如何缩短。当前代码、CSS property、测试、Storybook、generated vocabulary 和外部技能文档均保持不变。
+本文记录 gap decoration 的 `rule-inset-*` TeaCSS token 缩写边界。`jun` 已进入代码、测试、Storybook、generated vocabulary 和外部技能文档；其余候选仍不授权实施。
 
 ## 当前实现
 
@@ -15,9 +15,9 @@ rule-inset-cap:
 rule-column-inset-cap-start:
 rule-row-inset-cap-end:
 
-rule-inset-junction:
-rule-column-inset-junction-start:
-rule-row-inset-junction-end:
+rule-inset-jun:
+rule-column-inset-jun-start:
+rule-row-inset-jun-end:
 
 rule-inset-start:
 rule-inset-end:
@@ -28,7 +28,7 @@ rule-inset-end:
 ## 当前讨论约束
 
 - `cap` 已经足够短，暂不继续缩写。
-- `junction` 统一缩写为 `jun`，不用 `join`。
+- `junction` 已统一缩写为 `jun`，不用 `join`。
 - `column` / `row` 保持完整单词，不用 `x` / `y` 替代。
 - endpoint 不能直接套用全局方向码，因为这里的 CSS `start` / `end` 表示 gap segment endpoint，不是固定 logical edge。
 - `s` / `e` 在全局方向码中只表示 inline-start / inline-end；`u` / `n` 只表示 block-start / block-end。
@@ -70,11 +70,11 @@ rule-row-inset-cap:
 
 但这种写法会让 `s/e` 在本家族中变成 segment-start / segment-end，与全局 inline-start / inline-end 含义冲突。本稿不把它视为已确认方案。更保守的候选是继续使用 `start` / `end`，或引入只属于 endpoint 的 `st` / `en`；两者仍待选择。
 
-### Junction
+### Junction（已实现）
 
-`junction` 在所有候选 token 中统一缩写为 `jun`：
+`junction` 在所有公开 token 中统一缩写为 `jun`：
 
-| 当前 token | 候选 token | CSS property |
+| 已移除 token | 当前 token | CSS property |
 | --- | --- | --- |
 | `rule-inset-junction:` | `rule-inset-jun:` | `rule-inset-junction` |
 | `rule-column-inset-junction:` | `rule-column-inset-jun:` | `column-rule-inset-junction` |
@@ -82,7 +82,7 @@ rule-row-inset-cap:
 
 `jun` 只是 component 名称缩写，不承担方向含义。
 
-endpoint 部分尚未定稿。保守写法只缩短 `junction`：
+endpoint 保留完整 `start` / `end`，只缩短 `junction`：
 
 ```txt
 rule-column-inset-jun-start:
@@ -91,7 +91,7 @@ rule-row-inset-jun-start:
 rule-row-inset-jun-end:
 ```
 
-若后续选用独立 endpoint 短码，可以再讨论 `-st` / `-en`；不应在未确认含义边界前直接写成 `-s` / `-e`。
+旧的 `junction` token 不保留兼容 alias。若后续选用独立 endpoint 短码，可以再讨论 `-st` / `-en`；不应在未确认含义边界前直接写成 `-s` / `-e`。
 
 ### Rule inset endpoints
 
@@ -107,7 +107,7 @@ rule-row-inset-jun-end:
 2. 是否接受 `s` / `e` 在 rule-inset 家族中改为 segment-start / segment-end 的局部语义；当前不推荐。
 3. `rule-inset-cap:` 是否进一步缩短为 `rule-cap:`。
 4. `rule-inset-jun:` 是否进一步移除 `inset`，缩短为 `rule-jun:`。
-5. 新语法是否直接替换现有语法，是否保留兼容 alias。
-6. Storybook 是否继续为 cap、jun 和各 endpoint 分页，还是按 component 合并说明。
 
-在以上问题确认并形成 spec 前，不调整实现。
+当前实现直接替换旧 token，不保留兼容 alias。Storybook 继续按真实 CSS property 为 cap、junction 和各 endpoint 分页，页面内展示当前 canonical TeaCSS token。
+
+剩余问题在明确确认并形成 spec 前，不继续调整实现。

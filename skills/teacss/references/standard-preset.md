@@ -29,7 +29,7 @@ context-dependent guessing.
 | spacing | `p:4`, `p-x:4`, `p-a:4`, `p-s:1x`, `m:auto`, `m:-4`, `m-a:auto`, `space-x:4`, `space-a:4`, `i-x:4`, `i-a:4`, `i-s:1x`, `i-t:4` |
 | sizing | `w:4`, `w:1/2`, `h:screen`, `a-size:full`, `min-c-size:4` |
 | layouts | `d:flex`, `d:none`, `box-sizing:border`, `float:left`, `z-index:10`, `anchor-name:--menu`, `position-try:flip-block` |
-| flexbox/grids/gutters | `flex-direction:row`, `flex:1`, `gap:4`, `gap-column:2`, `gap-row:4`, `grid-columns:3`, `grid-area:[a]` |
+| flexbox/grids/gutters | `flex-direction:row`, `flex:1`, `gap:4`, `gap-column:2`, `gap-row:4`, `rule-inset-jun:2`, `rule-row-inset-jun-end:[10%]`, `grid-columns:3`, `grid-area:[a]` |
 | alignments | `justify-content:center`, `align-items:center`, `place-self:end` |
 | fonts/typography/decorations/contents | `text:sm`, `font-weight:bold`, `text-color:red-800`, `underline`, `content:[attr(data-label)]` |
 | gradients | `bg-g:linear`, `border-g:conic`, `mask-g:radial`, `g-to:right`, `g-in:oklab`, `mask-g-at:center`, `g-0-color:teal-500`, `bg-g-5-position:50%`, `border-g-5-angle:180deg`, `mask-g-5:none` |

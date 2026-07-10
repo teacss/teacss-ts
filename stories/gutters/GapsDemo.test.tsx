@@ -86,9 +86,9 @@ describe("Rule inset endpoint demos", () => {
     expect(cap.includes("rule-row-inset-cap:$inset")).toEqual(true);
     expect(capStart.includes("rule-column-inset-cap-start:2")).toEqual(true);
     expect(capEnd.includes("rule-column-inset-cap-end:[10%]")).toEqual(true);
-    expect(junction.includes("rule-inset-junction:2")).toEqual(true);
-    expect(junctionStart.includes("rule-row-inset-junction-start:2")).toEqual(true);
-    expect(junctionEnd.includes("rule-row-inset-junction-end:[10%]")).toEqual(true);
+    expect(junction.includes("rule-inset-jun:2")).toEqual(true);
+    expect(junctionStart.includes("rule-row-inset-jun-start:2")).toEqual(true);
+    expect(junctionEnd.includes("rule-row-inset-jun-end:[10%]")).toEqual(true);
     expect(start.includes("rule-inset-start:2")).toEqual(true);
     expect(end.includes("rule-inset-end:$inset")).toEqual(true);
     expect(cap.includes('data-gutter-example-list=""')).toEqual(true);

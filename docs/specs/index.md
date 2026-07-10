@@ -16,4 +16,4 @@ The current v0 language and status overview lives in [`docs/proposals/v00-teacss
 
 ## Active specs
 
-- [v00.01 Rule inset junction token abbreviation](v00.01-rule-inset-jun.md) — Accepted / P1: replace the `junction` component in rule-inset TeaCSS tokens with `jun` while preserving emitted CSS property names.
+No active specs.

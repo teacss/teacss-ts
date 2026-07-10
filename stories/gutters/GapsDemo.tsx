@@ -470,7 +470,7 @@ export function GapsSourceScanAnchors() {
       <span className="rule-break:normal rule-break:none rule-break:intersection rule-column-break:normal rule-column-break:none rule-column-break:intersection rule-row-break:normal rule-row-break:none rule-row-break:intersection" />
       <span className="rule rule:$rule rule:[2px_solid_red] rule-column:[2px_solid_red] rule-column:[thin_dashed_currentColor] rule-row:[thin_dashed_currentColor] rule-row:[repeat(2,_1px_solid_red,_3px_dotted_blue)]" />
       <span className="rule-inset:2 rule-inset:1x rule-inset:[2px_4px/6px_8px] rule-column-inset:2 rule-column-inset:[2px_4px/6px_8px] rule-row-inset:2 rule-row-inset:[2px_4px/6px_8px]" />
-      <span className="rule-inset-cap:2 rule-inset-cap:[2px_4px] rule-inset-cap:[10%] rule-inset-cap:$inset rule-column-inset-cap:2 rule-row-inset-cap:$inset rule-column-inset-cap-start:2 rule-column-inset-cap-start:[10%] rule-column-inset-cap-start:$inset rule-row-inset-cap-start:[10%] rule-column-inset-cap-end:2 rule-column-inset-cap-end:[10%] rule-column-inset-cap-end:$inset rule-row-inset-cap-end:[-5px] rule-inset-junction:2 rule-inset-junction:[10%] rule-inset-junction:$inset rule-column-inset-junction:[2px_4px] rule-row-inset-junction:$inset rule-column-inset-junction-start:2 rule-row-inset-junction-start:2 rule-row-inset-junction-start:[10%] rule-row-inset-junction-start:$inset rule-column-inset-junction-end:2 rule-column-inset-junction-end:[-5px] rule-row-inset-junction-end:2 rule-row-inset-junction-end:[10%] rule-row-inset-junction-end:$inset rule-inset-start:2 rule-inset-start:[10%] rule-inset-start:$inset rule-column-inset-start:[10%] rule-row-inset-start:$inset rule-inset-end:2 rule-inset-end:[10%] rule-inset-end:$inset rule-column-inset-end:[10%] rule-row-inset-end:$inset" />
+      <span className="rule-inset-cap:2 rule-inset-cap:[2px_4px] rule-inset-cap:[10%] rule-inset-cap:$inset rule-column-inset-cap:2 rule-row-inset-cap:$inset rule-column-inset-cap-start:2 rule-column-inset-cap-start:[10%] rule-column-inset-cap-start:$inset rule-row-inset-cap-start:[10%] rule-column-inset-cap-end:2 rule-column-inset-cap-end:[10%] rule-column-inset-cap-end:$inset rule-row-inset-cap-end:[-5px] rule-inset-jun:2 rule-inset-jun:[10%] rule-inset-jun:$inset rule-column-inset-jun:[2px_4px] rule-row-inset-jun:$inset rule-column-inset-jun-start:2 rule-row-inset-jun-start:2 rule-row-inset-jun-start:[10%] rule-row-inset-jun-start:$inset rule-column-inset-jun-end:2 rule-column-inset-jun-end:[-5px] rule-row-inset-jun-end:2 rule-row-inset-jun-end:[10%] rule-row-inset-jun-end:$inset rule-inset-start:2 rule-inset-start:[10%] rule-inset-start:$inset rule-column-inset-start:[10%] rule-row-inset-start:$inset rule-inset-end:2 rule-inset-end:[10%] rule-inset-end:$inset rule-column-inset-end:[10%] rule-row-inset-end:$inset" />
       <span className="rule-vis:normal rule-vis:all rule-vis:around rule-vis:between rule-vis:$visibility rule-column-vis:normal rule-column-vis:all rule-column-vis:around rule-column-vis:between rule-column-vis:$visibility rule-row-vis:normal rule-row-vis:all rule-row-vis:around rule-row-vis:between rule-row-vis:$visibility" />
       <span className="rule-overlap:row-over-column rule-overlap:column-over-row" />
       <span className="rule-color:red-800 rule-color:$ruleColor rule-color:[red,_blue] rule-column-color:red-800 rule-column-color:[red,_blue] rule-row-color:blue-800 rule-row-color:[repeat(2,_red,_blue)]" />
@@ -1054,15 +1054,15 @@ export function RuleInsetCapEndDemo() {
 }
 
 export function RuleInsetJunctionDemo() {
-  return <InsetEndpointDemo axis="rule" kind="junction" property="rule-inset-junction" tokenPrefix="rule-inset-junction" />;
+  return <InsetEndpointDemo axis="rule" kind="junction" property="rule-inset-junction" tokenPrefix="rule-inset-jun" />;
 }
 
 export function RuleInsetJunctionStartDemo() {
-  return <InsetEndpointDemo axis="row" kind="junction-start" property="rule-inset-junction-start" tokenPrefix="rule-row-inset-junction-start" />;
+  return <InsetEndpointDemo axis="row" kind="junction-start" property="rule-inset-junction-start" tokenPrefix="rule-row-inset-jun-start" />;
 }
 
 export function RuleInsetJunctionEndDemo() {
-  return <InsetEndpointDemo axis="row" kind="junction-end" property="rule-inset-junction-end" tokenPrefix="rule-row-inset-junction-end" />;
+  return <InsetEndpointDemo axis="row" kind="junction-end" property="rule-inset-junction-end" tokenPrefix="rule-row-inset-jun-end" />;
 }
 
 export function RuleInsetStartDemo() {
