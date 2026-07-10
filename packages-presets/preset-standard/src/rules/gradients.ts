@@ -226,8 +226,8 @@ function stopRule([, rawScope, rawIndex, field, value]: string[], { theme }: Rul
 }
 
 export const gradients: Rule<Theme>[] = [
-  ...GRADIENT_TYPES.map((type) => [`bg-gradient:${type}`, surfaceGradient("bg", type)] as Rule<Theme>),
-  ...GRADIENT_TYPES.map((type) => [`border-gradient:${type}`, surfaceGradient("border", type)] as Rule<Theme>),
+  ...GRADIENT_TYPES.map((type) => [`bg-g:${type}`, surfaceGradient("bg", type)] as Rule<Theme>),
+  ...GRADIENT_TYPES.map((type) => [`border-g:${type}`, surfaceGradient("border", type)] as Rule<Theme>),
 
   [
     /^(?:(bg|border)-)?g-to:(.+)$/,

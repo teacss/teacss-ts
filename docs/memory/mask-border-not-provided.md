@@ -17,5 +17,5 @@ Chromium does not support the standard `mask-border-*` properties, so these util
 ## Guidance
 
 - Keep ordinary mask utilities such as `mask-image:`, `mask-mode:`, `mask-position:`, `mask-repeat:`, and `mask-size:`.
-- Use `border-gradient:*` when the goal is a colored gradient border.
+- Use `border-g:*` when the goal is a colored gradient border.
 - Reconsider the mask-border family only after interoperable browser support improves.

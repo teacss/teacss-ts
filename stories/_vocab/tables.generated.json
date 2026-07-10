@@ -30956,27 +30956,27 @@
   "gradients": {
     "background-gradient": [
       {
-        "class": "bg-gradient:linear",
+        "class": "bg-g:linear",
         "css": "background-image:linear-gradient(var(--T-g-bg-linear,var(--T-g-linear,)) var(--T-g-bg-space,var(--T-g-space,in oklab))var(--T-g-bg-0-position,var(--T-g-0-position,, var(--T-g-bg-0-color,var(--T-g-0-color,transparent)) var(--T-g-bg-0-at-position,var(--T-g-0-at-position,0%))))var(--T-g-bg-1-position,var(--T-g-1-position,))var(--T-g-bg-2-position,var(--T-g-2-position,))var(--T-g-bg-3-position,var(--T-g-3-position,))var(--T-g-bg-4-position,var(--T-g-4-position,))var(--T-g-bg-5-position,var(--T-g-5-position,))var(--T-g-bg-6-position,var(--T-g-6-position,))var(--T-g-bg-7-position,var(--T-g-7-position,))var(--T-g-bg-8-position,var(--T-g-8-position,))var(--T-g-bg-9-position,var(--T-g-9-position,, var(--T-g-bg-9-color,var(--T-g-9-color,transparent)) var(--T-g-bg-9-at-position,var(--T-g-9-at-position,100%)))));"
       },
       {
-        "class": "bg-gradient:radial",
+        "class": "bg-g:radial",
         "css": "background-image:radial-gradient(var(--T-g-bg-shape,var(--T-g-shape,)) var(--T-g-bg-at,var(--T-g-at,)) var(--T-g-bg-space,var(--T-g-space,in oklab))var(--T-g-bg-0-position,var(--T-g-0-position,, var(--T-g-bg-0-color,var(--T-g-0-color,transparent)) var(--T-g-bg-0-at-position,var(--T-g-0-at-position,0%))))var(--T-g-bg-1-position,var(--T-g-1-position,))var(--T-g-bg-2-position,var(--T-g-2-position,))var(--T-g-bg-3-position,var(--T-g-3-position,))var(--T-g-bg-4-position,var(--T-g-4-position,))var(--T-g-bg-5-position,var(--T-g-5-position,))var(--T-g-bg-6-position,var(--T-g-6-position,))var(--T-g-bg-7-position,var(--T-g-7-position,))var(--T-g-bg-8-position,var(--T-g-8-position,))var(--T-g-bg-9-position,var(--T-g-9-position,, var(--T-g-bg-9-color,var(--T-g-9-color,transparent)) var(--T-g-bg-9-at-position,var(--T-g-9-at-position,100%)))));"
       },
       {
-        "class": "bg-gradient:conic",
+        "class": "bg-g:conic",
         "css": "background-image:conic-gradient(var(--T-g-bg-conic,var(--T-g-conic,)) var(--T-g-bg-at,var(--T-g-at,)) var(--T-g-bg-space,var(--T-g-space,in oklab))var(--T-g-bg-0-angle,var(--T-g-0-angle,, var(--T-g-bg-0-color,var(--T-g-0-color,transparent)) var(--T-g-bg-0-at-angle,var(--T-g-0-at-angle,0%))))var(--T-g-bg-1-angle,var(--T-g-1-angle,))var(--T-g-bg-2-angle,var(--T-g-2-angle,))var(--T-g-bg-3-angle,var(--T-g-3-angle,))var(--T-g-bg-4-angle,var(--T-g-4-angle,))var(--T-g-bg-5-angle,var(--T-g-5-angle,))var(--T-g-bg-6-angle,var(--T-g-6-angle,))var(--T-g-bg-7-angle,var(--T-g-7-angle,))var(--T-g-bg-8-angle,var(--T-g-8-angle,))var(--T-g-bg-9-angle,var(--T-g-9-angle,, var(--T-g-bg-9-color,var(--T-g-9-color,transparent)) var(--T-g-bg-9-at-angle,var(--T-g-9-at-angle,100%)))));"
       },
       {
-        "class": "bg-gradient:repeating-linear",
+        "class": "bg-g:repeating-linear",
         "css": "background-image:repeating-linear-gradient(var(--T-g-bg-linear,var(--T-g-linear,)) var(--T-g-bg-space,var(--T-g-space,in oklab))var(--T-g-bg-0-position,var(--T-g-0-position,, var(--T-g-bg-0-color,var(--T-g-0-color,transparent)) var(--T-g-bg-0-at-position,var(--T-g-0-at-position,0%))))var(--T-g-bg-1-position,var(--T-g-1-position,))var(--T-g-bg-2-position,var(--T-g-2-position,))var(--T-g-bg-3-position,var(--T-g-3-position,))var(--T-g-bg-4-position,var(--T-g-4-position,))var(--T-g-bg-5-position,var(--T-g-5-position,))var(--T-g-bg-6-position,var(--T-g-6-position,))var(--T-g-bg-7-position,var(--T-g-7-position,))var(--T-g-bg-8-position,var(--T-g-8-position,))var(--T-g-bg-9-position,var(--T-g-9-position,, var(--T-g-bg-9-color,var(--T-g-9-color,transparent)) var(--T-g-bg-9-at-position,var(--T-g-9-at-position,100%)))));"
       },
       {
-        "class": "bg-gradient:repeating-radial",
+        "class": "bg-g:repeating-radial",
         "css": "background-image:repeating-radial-gradient(var(--T-g-bg-shape,var(--T-g-shape,)) var(--T-g-bg-at,var(--T-g-at,)) var(--T-g-bg-space,var(--T-g-space,in oklab))var(--T-g-bg-0-position,var(--T-g-0-position,, var(--T-g-bg-0-color,var(--T-g-0-color,transparent)) var(--T-g-bg-0-at-position,var(--T-g-0-at-position,0%))))var(--T-g-bg-1-position,var(--T-g-1-position,))var(--T-g-bg-2-position,var(--T-g-2-position,))var(--T-g-bg-3-position,var(--T-g-3-position,))var(--T-g-bg-4-position,var(--T-g-4-position,))var(--T-g-bg-5-position,var(--T-g-5-position,))var(--T-g-bg-6-position,var(--T-g-6-position,))var(--T-g-bg-7-position,var(--T-g-7-position,))var(--T-g-bg-8-position,var(--T-g-8-position,))var(--T-g-bg-9-position,var(--T-g-9-position,, var(--T-g-bg-9-color,var(--T-g-9-color,transparent)) var(--T-g-bg-9-at-position,var(--T-g-9-at-position,100%)))));"
       },
       {
-        "class": "bg-gradient:repeating-conic",
+        "class": "bg-g:repeating-conic",
         "css": "background-image:repeating-conic-gradient(var(--T-g-bg-conic,var(--T-g-conic,)) var(--T-g-bg-at,var(--T-g-at,)) var(--T-g-bg-space,var(--T-g-space,in oklab))var(--T-g-bg-0-angle,var(--T-g-0-angle,, var(--T-g-bg-0-color,var(--T-g-0-color,transparent)) var(--T-g-bg-0-at-angle,var(--T-g-0-at-angle,0%))))var(--T-g-bg-1-angle,var(--T-g-1-angle,))var(--T-g-bg-2-angle,var(--T-g-2-angle,))var(--T-g-bg-3-angle,var(--T-g-3-angle,))var(--T-g-bg-4-angle,var(--T-g-4-angle,))var(--T-g-bg-5-angle,var(--T-g-5-angle,))var(--T-g-bg-6-angle,var(--T-g-6-angle,))var(--T-g-bg-7-angle,var(--T-g-7-angle,))var(--T-g-bg-8-angle,var(--T-g-8-angle,))var(--T-g-bg-9-angle,var(--T-g-9-angle,, var(--T-g-bg-9-color,var(--T-g-9-color,transparent)) var(--T-g-bg-9-at-angle,var(--T-g-9-at-angle,100%)))));"
       },
       {
@@ -33326,27 +33326,27 @@
     ],
     "border-gradient": [
       {
-        "class": "border-gradient:linear",
+        "class": "border-g:linear",
         "css": "border-image-source:linear-gradient(var(--T-g-border-linear,var(--T-g-linear,)) var(--T-g-border-space,var(--T-g-space,in oklab))var(--T-g-border-0-position,var(--T-g-0-position,, var(--T-g-border-0-color,var(--T-g-0-color,transparent)) var(--T-g-border-0-at-position,var(--T-g-0-at-position,0%))))var(--T-g-border-1-position,var(--T-g-1-position,))var(--T-g-border-2-position,var(--T-g-2-position,))var(--T-g-border-3-position,var(--T-g-3-position,))var(--T-g-border-4-position,var(--T-g-4-position,))var(--T-g-border-5-position,var(--T-g-5-position,))var(--T-g-border-6-position,var(--T-g-6-position,))var(--T-g-border-7-position,var(--T-g-7-position,))var(--T-g-border-8-position,var(--T-g-8-position,))var(--T-g-border-9-position,var(--T-g-9-position,, var(--T-g-border-9-color,var(--T-g-9-color,transparent)) var(--T-g-border-9-at-position,var(--T-g-9-at-position,100%)))));"
       },
       {
-        "class": "border-gradient:radial",
+        "class": "border-g:radial",
         "css": "border-image-source:radial-gradient(var(--T-g-border-shape,var(--T-g-shape,)) var(--T-g-border-at,var(--T-g-at,)) var(--T-g-border-space,var(--T-g-space,in oklab))var(--T-g-border-0-position,var(--T-g-0-position,, var(--T-g-border-0-color,var(--T-g-0-color,transparent)) var(--T-g-border-0-at-position,var(--T-g-0-at-position,0%))))var(--T-g-border-1-position,var(--T-g-1-position,))var(--T-g-border-2-position,var(--T-g-2-position,))var(--T-g-border-3-position,var(--T-g-3-position,))var(--T-g-border-4-position,var(--T-g-4-position,))var(--T-g-border-5-position,var(--T-g-5-position,))var(--T-g-border-6-position,var(--T-g-6-position,))var(--T-g-border-7-position,var(--T-g-7-position,))var(--T-g-border-8-position,var(--T-g-8-position,))var(--T-g-border-9-position,var(--T-g-9-position,, var(--T-g-border-9-color,var(--T-g-9-color,transparent)) var(--T-g-border-9-at-position,var(--T-g-9-at-position,100%)))));"
       },
       {
-        "class": "border-gradient:conic",
+        "class": "border-g:conic",
         "css": "border-image-source:conic-gradient(var(--T-g-border-conic,var(--T-g-conic,)) var(--T-g-border-at,var(--T-g-at,)) var(--T-g-border-space,var(--T-g-space,in oklab))var(--T-g-border-0-angle,var(--T-g-0-angle,, var(--T-g-border-0-color,var(--T-g-0-color,transparent)) var(--T-g-border-0-at-angle,var(--T-g-0-at-angle,0%))))var(--T-g-border-1-angle,var(--T-g-1-angle,))var(--T-g-border-2-angle,var(--T-g-2-angle,))var(--T-g-border-3-angle,var(--T-g-3-angle,))var(--T-g-border-4-angle,var(--T-g-4-angle,))var(--T-g-border-5-angle,var(--T-g-5-angle,))var(--T-g-border-6-angle,var(--T-g-6-angle,))var(--T-g-border-7-angle,var(--T-g-7-angle,))var(--T-g-border-8-angle,var(--T-g-8-angle,))var(--T-g-border-9-angle,var(--T-g-9-angle,, var(--T-g-border-9-color,var(--T-g-9-color,transparent)) var(--T-g-border-9-at-angle,var(--T-g-9-at-angle,100%)))));"
       },
       {
-        "class": "border-gradient:repeating-linear",
+        "class": "border-g:repeating-linear",
         "css": "border-image-source:repeating-linear-gradient(var(--T-g-border-linear,var(--T-g-linear,)) var(--T-g-border-space,var(--T-g-space,in oklab))var(--T-g-border-0-position,var(--T-g-0-position,, var(--T-g-border-0-color,var(--T-g-0-color,transparent)) var(--T-g-border-0-at-position,var(--T-g-0-at-position,0%))))var(--T-g-border-1-position,var(--T-g-1-position,))var(--T-g-border-2-position,var(--T-g-2-position,))var(--T-g-border-3-position,var(--T-g-3-position,))var(--T-g-border-4-position,var(--T-g-4-position,))var(--T-g-border-5-position,var(--T-g-5-position,))var(--T-g-border-6-position,var(--T-g-6-position,))var(--T-g-border-7-position,var(--T-g-7-position,))var(--T-g-border-8-position,var(--T-g-8-position,))var(--T-g-border-9-position,var(--T-g-9-position,, var(--T-g-border-9-color,var(--T-g-9-color,transparent)) var(--T-g-border-9-at-position,var(--T-g-9-at-position,100%)))));"
       },
       {
-        "class": "border-gradient:repeating-radial",
+        "class": "border-g:repeating-radial",
         "css": "border-image-source:repeating-radial-gradient(var(--T-g-border-shape,var(--T-g-shape,)) var(--T-g-border-at,var(--T-g-at,)) var(--T-g-border-space,var(--T-g-space,in oklab))var(--T-g-border-0-position,var(--T-g-0-position,, var(--T-g-border-0-color,var(--T-g-0-color,transparent)) var(--T-g-border-0-at-position,var(--T-g-0-at-position,0%))))var(--T-g-border-1-position,var(--T-g-1-position,))var(--T-g-border-2-position,var(--T-g-2-position,))var(--T-g-border-3-position,var(--T-g-3-position,))var(--T-g-border-4-position,var(--T-g-4-position,))var(--T-g-border-5-position,var(--T-g-5-position,))var(--T-g-border-6-position,var(--T-g-6-position,))var(--T-g-border-7-position,var(--T-g-7-position,))var(--T-g-border-8-position,var(--T-g-8-position,))var(--T-g-border-9-position,var(--T-g-9-position,, var(--T-g-border-9-color,var(--T-g-9-color,transparent)) var(--T-g-border-9-at-position,var(--T-g-9-at-position,100%)))));"
       },
       {
-        "class": "border-gradient:repeating-conic",
+        "class": "border-g:repeating-conic",
         "css": "border-image-source:repeating-conic-gradient(var(--T-g-border-conic,var(--T-g-conic,)) var(--T-g-border-at,var(--T-g-at,)) var(--T-g-border-space,var(--T-g-space,in oklab))var(--T-g-border-0-angle,var(--T-g-0-angle,, var(--T-g-border-0-color,var(--T-g-0-color,transparent)) var(--T-g-border-0-at-angle,var(--T-g-0-at-angle,0%))))var(--T-g-border-1-angle,var(--T-g-1-angle,))var(--T-g-border-2-angle,var(--T-g-2-angle,))var(--T-g-border-3-angle,var(--T-g-3-angle,))var(--T-g-border-4-angle,var(--T-g-4-angle,))var(--T-g-border-5-angle,var(--T-g-5-angle,))var(--T-g-border-6-angle,var(--T-g-6-angle,))var(--T-g-border-7-angle,var(--T-g-7-angle,))var(--T-g-border-8-angle,var(--T-g-8-angle,))var(--T-g-border-9-angle,var(--T-g-9-angle,, var(--T-g-border-9-color,var(--T-g-9-color,transparent)) var(--T-g-border-9-at-angle,var(--T-g-9-at-angle,100%)))));"
       },
       {

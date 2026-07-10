@@ -448,7 +448,7 @@ export const categories: Record<string, VocabGroup[]> = {
   ],
 
   gradients: [
-    { property: "background-gradient", prefixes: ["bg-gradient"], values: gradientTypeValues },
+    { property: "background-gradient", prefixes: ["bg-g"], values: gradientTypeValues },
     { property: "background-gradient", prefixes: ["g-to", "bg-g-to"], values: gradientDirectionValues },
     { property: "background-gradient", prefixes: ["g-from", "bg-g-from"], values: gradientFromValues },
     { property: "background-gradient", prefixes: ["g-at", "bg-g-at"], values: gradientAtValues },
@@ -462,7 +462,7 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "background-gradient", prefixes: gradientStopAnglePrefixes.map((prefix) => `bg-${prefix}`), values: gradientStopAngleValues },
     { property: "background-gradient", prefixes: gradientStopPrefixes, values: ["none"] },
     { property: "background-gradient", prefixes: gradientStopPrefixes.map((prefix) => `bg-${prefix}`), values: ["none"] },
-    { property: "border-gradient", prefixes: ["border-gradient"], values: gradientTypeValues },
+    { property: "border-gradient", prefixes: ["border-g"], values: gradientTypeValues },
     { property: "border-gradient", prefixes: ["g-to", "border-g-to"], values: gradientDirectionValues },
     { property: "border-gradient", prefixes: ["g-from", "border-g-from"], values: gradientFromValues },
     { property: "border-gradient", prefixes: ["g-at", "border-g-at"], values: gradientAtValues },

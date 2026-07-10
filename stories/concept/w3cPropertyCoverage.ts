@@ -4138,7 +4138,7 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "unsupported",
         "w3cStatus": "CRD",
         "syntax": [],
-        "note": "Not provided because Chromium does not support the standard `mask-border-*` property family, so TeaCSS cannot offer dependable browser behavior. Use `border-gradient:*` when the goal is a colored gradient border."
+        "note": "Not provided because Chromium does not support the standard `mask-border-*` property family, so TeaCSS cannot offer dependable browser behavior. Use `border-g:*` when the goal is a colored gradient border."
       },
       {
         "property": "mask-border-mode",
@@ -4178,7 +4178,7 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "unsupported",
         "w3cStatus": "CRD",
         "syntax": [],
-        "note": "Not provided because Chromium does not support the standard `mask-border-source` property. TeaCSS also removed the custom `mask-border-gradient:*` family; use `border-gradient:*` for a colored gradient border."
+        "note": "Not provided because Chromium does not support the standard `mask-border-source` property. TeaCSS also removed the custom `mask-border-gradient:*` family; use `border-g:*` for a colored gradient border."
       },
       {
         "property": "mask-border-width",

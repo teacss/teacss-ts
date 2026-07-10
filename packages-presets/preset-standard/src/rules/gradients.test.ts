@@ -39,21 +39,21 @@ function borderImage(type: string, head: string, stop0 = borderStop0, stop9 = bo
 }
 
 describe("generated gradient surface tokens", () => {
-  assertUtilities("bg-gradient:linear", `.bg-gradient\\:linear{${bgImage("linear", bgLinearHead)}}`);
-  assertUtilities("bg-gradient:radial", `.bg-gradient\\:radial{${bgImage("radial", bgRadialHead)}}`);
-  assertUtilities("bg-gradient:conic", `.bg-gradient\\:conic{${bgImage("conic", bgConicHead, bgConicStop0, bgConicStop9)}}`);
-  assertUtilities("bg-gradient:repeating-linear", `.bg-gradient\\:repeating-linear{${bgImage("repeating-linear", bgLinearHead)}}`);
-  assertUtilities("bg-gradient:repeating-radial", `.bg-gradient\\:repeating-radial{${bgImage("repeating-radial", bgRadialHead)}}`);
-  assertUtilities("bg-gradient:repeating-conic", `.bg-gradient\\:repeating-conic{${bgImage("repeating-conic", bgConicHead, bgConicStop0, bgConicStop9)}}`);
+  assertUtilities("bg-g:linear", `.bg-g\\:linear{${bgImage("linear", bgLinearHead)}}`);
+  assertUtilities("bg-g:radial", `.bg-g\\:radial{${bgImage("radial", bgRadialHead)}}`);
+  assertUtilities("bg-g:conic", `.bg-g\\:conic{${bgImage("conic", bgConicHead, bgConicStop0, bgConicStop9)}}`);
+  assertUtilities("bg-g:repeating-linear", `.bg-g\\:repeating-linear{${bgImage("repeating-linear", bgLinearHead)}}`);
+  assertUtilities("bg-g:repeating-radial", `.bg-g\\:repeating-radial{${bgImage("repeating-radial", bgRadialHead)}}`);
+  assertUtilities("bg-g:repeating-conic", `.bg-g\\:repeating-conic{${bgImage("repeating-conic", bgConicHead, bgConicStop0, bgConicStop9)}}`);
 
-  assertUtilities("border-gradient:linear", `.border-gradient\\:linear{${borderImage("linear", borderLinearHead)}}`);
-  assertUtilities("border-gradient:radial", `.border-gradient\\:radial{${borderImage("radial", borderRadialHead)}}`);
-  assertUtilities("border-gradient:conic", `.border-gradient\\:conic{${borderImage("conic", borderConicHead, borderConicStop0, borderConicStop9)}}`);
-  assertUtilities("border-gradient:repeating-linear", `.border-gradient\\:repeating-linear{${borderImage("repeating-linear", borderLinearHead)}}`);
-  assertUtilities("border-gradient:repeating-radial", `.border-gradient\\:repeating-radial{${borderImage("repeating-radial", borderRadialHead)}}`);
-  assertUtilities("border-gradient:repeating-conic", `.border-gradient\\:repeating-conic{${borderImage("repeating-conic", borderConicHead, borderConicStop0, borderConicStop9)}}`);
+  assertUtilities("border-g:linear", `.border-g\\:linear{${borderImage("linear", borderLinearHead)}}`);
+  assertUtilities("border-g:radial", `.border-g\\:radial{${borderImage("radial", borderRadialHead)}}`);
+  assertUtilities("border-g:conic", `.border-g\\:conic{${borderImage("conic", borderConicHead, borderConicStop0, borderConicStop9)}}`);
+  assertUtilities("border-g:repeating-linear", `.border-g\\:repeating-linear{${borderImage("repeating-linear", borderLinearHead)}}`);
+  assertUtilities("border-g:repeating-radial", `.border-g\\:repeating-radial{${borderImage("repeating-radial", borderRadialHead)}}`);
+  assertUtilities("border-g:repeating-conic", `.border-g\\:repeating-conic{${borderImage("repeating-conic", borderConicHead, borderConicStop0, borderConicStop9)}}`);
 
-  assertPrimitives("border-gradient:linear", ".border-gradient\\:linear{border-image-slice:1;}");
+  assertPrimitives("border-g:linear", ".border-g\\:linear{border-image-slice:1;}");
 });
 
 describe("generated gradient shared components", () => {
@@ -124,16 +124,16 @@ describe("generated gradient indexed stops", () => {
 });
 
 describe("generated gradient merge behavior", () => {
-  assertMerge(["bg-gradient:linear", "bg-gradient:conic"], "bg-gradient:conic");
-  assertMerge(["bg-gradient:linear", "border-gradient:conic"], "bg-gradient:linear border-gradient:conic");
-  assertMerge(["bg-gradient:linear", "bg-image:none"], "bg-image:none");
-  assertMerge(["bg-image:none", "bg-gradient:linear"], "bg-gradient:linear");
-  assertMerge(["border-gradient:linear", "border-image-source:none"], "border-image-source:none");
-  assertMerge(["border-image-source:none", "border-gradient:linear"], "border-gradient:linear");
-  assertMerge(["border-gradient:linear", "border-image:[linear-gradient(red,blue)_1]"], "border-image:[linear-gradient(red,blue)_1]");
-  assertMerge(["border-image:[linear-gradient(red,blue)_1]", "border-gradient:linear"], "border-gradient:linear");
-  assertMerge(["border-gradient:linear", "border-image-slice:30"], "border-gradient:linear border-image-slice:30");
-  assertMerge(["border-image-slice:30", "border-gradient:linear"], "border-image-slice:30 border-gradient:linear");
+  assertMerge(["bg-g:linear", "bg-g:conic"], "bg-g:conic");
+  assertMerge(["bg-g:linear", "border-g:conic"], "bg-g:linear border-g:conic");
+  assertMerge(["bg-g:linear", "bg-image:none"], "bg-image:none");
+  assertMerge(["bg-image:none", "bg-g:linear"], "bg-g:linear");
+  assertMerge(["border-g:linear", "border-image-source:none"], "border-image-source:none");
+  assertMerge(["border-image-source:none", "border-g:linear"], "border-g:linear");
+  assertMerge(["border-g:linear", "border-image:[linear-gradient(red,blue)_1]"], "border-image:[linear-gradient(red,blue)_1]");
+  assertMerge(["border-image:[linear-gradient(red,blue)_1]", "border-g:linear"], "border-g:linear");
+  assertMerge(["border-g:linear", "border-image-slice:30"], "border-g:linear border-image-slice:30");
+  assertMerge(["border-image-slice:30", "border-g:linear"], "border-image-slice:30 border-g:linear");
   assertMerge(["g-to:right", "g-to:45deg"], "g-to:45deg");
   assertMerge(["g-to:45deg", "g-to:right"], "g-to:right");
   assertMerge(["g-to:right", "bg-g-to:left"], "g-to:right bg-g-to:left");
@@ -162,6 +162,8 @@ describe("generated gradient merge behavior", () => {
 });
 
 describe("removed gradient vocabulary", () => {
+  assertMatched("bg-gradient:linear", []);
+  assertMatched("border-gradient:linear", []);
   assertMatched("bg-linear", []);
   assertMatched("bg-linear:oklch", []);
   assertMatched("bg-linear-to:right", []);
@@ -219,7 +221,7 @@ describe("generated gradient component properties", () => {
   });
 
   it("registers component variables as non-inheriting without theme-dependent initial values", async () => {
-    const css = await tester.css("border-gradient:linear g-0-color:red-500");
+    const css = await tester.css("border-g:linear g-0-color:red-500");
 
     expect(css).toContain('@property --T-g-0-color{syntax:"*";inherits:false;}');
     expect(css).toContain('@property --T-g-border-0-color{syntax:"*";inherits:false;}');
@@ -227,14 +229,14 @@ describe("generated gradient component properties", () => {
   });
 
   it("uses endpoint default positions when only stop colors are authored", async () => {
-    const css = await tester.css("bg-gradient:linear g-0-color:teal-500 g-9-color:pink-500");
+    const css = await tester.css("bg-g:linear g-0-color:teal-500 g-9-color:pink-500");
 
     expect(css).toContain("var(--T-g-bg-0-at-position,var(--T-g-0-at-position,0%))");
     expect(css).toContain("var(--T-g-bg-9-at-position,var(--T-g-9-at-position,100%))");
   });
 
   it("allows endpoint fragments to be explicitly disabled", async () => {
-    const css = await tester.css("bg-gradient:linear g-0:none g-5-color:orange-400 g-9-color:pink-500");
+    const css = await tester.css("bg-g:linear g-0:none g-5-color:orange-400 g-9-color:pink-500");
 
     expect(css).toContain("var(--T-g-bg-0-position,var(--T-g-0-position,");
     expect(css).toContain("--T-g-0-position: ;");

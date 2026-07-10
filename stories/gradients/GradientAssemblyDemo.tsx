@@ -10,7 +10,7 @@ import tables from "../_vocab/tables.generated.json";
 type GradientSurface = "bg" | "border";
 type GradientPage = {
   property: "background-gradient" | "border-gradient";
-  typePrefix: "bg-gradient" | "border-gradient";
+  typePrefix: "bg-g" | "border-g";
   scope: GradientSurface;
   intro: ReactNode;
   referenceNote: ReactNode;
@@ -53,20 +53,19 @@ const sharedSampleStyle: CSSProperties = {
 const pages: Record<GradientPage["property"], GradientPage> = {
   "background-gradient": {
     property: "background-gradient",
-    typePrefix: "bg-gradient",
+    typePrefix: "bg-g",
     scope: "bg",
-    intro: "Generated background gradients use `bg-gradient:*` for the image type and `bg-g-*` for background-only overrides. Shared `g-*` components and stops are documented in common-gradient.",
+    intro: "Generated background gradients use `bg-g:*` for the image type and `bg-g-*` for background-only overrides. Shared `g-*` components and stops are documented in common-gradient.",
     referenceNote: "Background gradient types plus bg-g-* component and indexed-stop overrides.",
-    sourceHint: "bg-gradient:linear bg-gradient:radial bg-gradient:conic bg-gradient:repeating-linear bg-gradient:repeating-radial bg-gradient:repeating-conic bg-g-to:left bg-g-0-color:teal-500 bg-g-0-color:cyan-500 bg-g-5:none bg-g-9-color:amber-400 bg-g-9-color:pink-600",
+    sourceHint: "bg-g:linear bg-g:radial bg-g:conic bg-g:repeating-linear bg-g:repeating-radial bg-g:repeating-conic bg-g-to:left bg-g-0-color:teal-500 bg-g-0-color:cyan-500 bg-g-5:none bg-g-9-color:amber-400 bg-g-9-color:pink-600",
   },
   "border-gradient": {
     property: "border-gradient",
-    typePrefix: "border-gradient",
+    typePrefix: "border-g",
     scope: "border",
-    intro: "Generated border gradients use `border-gradient:*` for `border-image-source` and `border-g-*` for border-only overrides. Shared `g-*` components and stops are documented in common-gradient. Add border width/style tokens to make the border visible.",
+    intro: "Generated border gradients use `border-g:*` for `border-image-source` and `border-g-*` for border-only overrides. Shared `g-*` components and stops are documented in common-gradient. Add border width/style tokens to make the border visible.",
     referenceNote: "Border gradient types plus border-g-* component and indexed-stop overrides.",
-    sourceHint:
-      "border-gradient:linear border-gradient:radial border-gradient:conic border-gradient:repeating-linear border-gradient:repeating-radial border-gradient:repeating-conic border-g-to:left border-g-0-color:teal-500 border-g-0-color:cyan-500 border-g-5:none border-g-9-color:amber-400 border-g-9-color:pink-600",
+    sourceHint: "border-g:linear border-g:radial border-g:conic border-g:repeating-linear border-g:repeating-radial border-g:repeating-conic border-g-to:left border-g-0-color:teal-500 border-g-0-color:cyan-500 border-g-5:none border-g-9-color:amber-400 border-g-9-color:pink-600",
   },
 };
 
@@ -128,21 +127,21 @@ function baseSamples(page: GradientPage): GradientSample[] {
 
 function sharedComponentSamples(): GradientSample[] {
   return [
-    { className: "bg-gradient:linear border-gradient:linear g-to:right g-0-color:teal-500 g-9-color:pink-500", children: "shared linear" },
-    { className: "bg-gradient:radial border-gradient:radial g-shape:[40px_60%] g-at:[50%_75%] g-0-color:white g-9-color:teal-900", children: "shared radial" },
-    { className: "bg-gradient:conic border-gradient:conic g-from:0.5turn g-at:top-right g-0-color:cyan-500 g-0-angle:0deg g-9-color:pink-600 g-9-angle:360deg", children: "shared conic" },
-    { className: "bg-gradient:linear border-gradient:conic g-to:45deg g-from:90deg g-at:center g-0-color:teal-500 g-0-position:0% g-0-angle:0deg g-9-color:pink-500 g-9-position:100% g-9-angle:360deg", children: "different surface types" },
-    { className: "bg-gradient:linear border-gradient:linear g-to:$direction|45deg g-0-color:teal-500 g-9-color:pink-500", children: "variable direction" },
+    { className: "bg-g:linear border-g:linear g-to:right g-0-color:teal-500 g-9-color:pink-500", children: "shared linear" },
+    { className: "bg-g:radial border-g:radial g-shape:[40px_60%] g-at:[50%_75%] g-0-color:white g-9-color:teal-900", children: "shared radial" },
+    { className: "bg-g:conic border-g:conic g-from:0.5turn g-at:top-right g-0-color:cyan-500 g-0-angle:0deg g-9-color:pink-600 g-9-angle:360deg", children: "shared conic" },
+    { className: "bg-g:linear border-g:conic g-to:45deg g-from:90deg g-at:center g-0-color:teal-500 g-0-position:0% g-0-angle:0deg g-9-color:pink-500 g-9-position:100% g-9-angle:360deg", children: "different surface types" },
+    { className: "bg-g:linear border-g:linear g-to:$direction|45deg g-0-color:teal-500 g-9-color:pink-500", children: "variable direction" },
   ];
 }
 
 function sharedStopSamples(): GradientSample[] {
   return [
-    { className: "bg-gradient:linear border-gradient:linear g-0-color:teal-500 g-5-color:amber-400 g-5-position:50% g-9-color:pink-600", children: "indexed positions" },
-    { className: "bg-gradient:linear border-gradient:linear g-0-color:teal-500 g-3-color:cyan-400 g-3-position:30% g-6-color:amber-400 g-6-position:60% g-9-color:pink-600", children: "many stops" },
-    { className: "bg-gradient:linear border-gradient:conic g-0-color:teal-500 g-0-position:0% g-0-angle:0deg g-5-color:amber-400 g-5-position:50% g-5-angle:180deg g-9-color:pink-600 g-9-position:100% g-9-angle:360deg", children: "position + angle" },
-    { className: "bg-gradient:linear border-gradient:linear g-0-color:teal-500 g-5:none g-9-color:pink-600", children: "disabled stop" },
-    { className: "bg-gradient:linear border-gradient:linear g-0:none g-3-color:cyan-400 g-3-position:30% g-6-color:amber-400 g-6-position:60% g-9:none", children: "disabled endpoints" },
+    { className: "bg-g:linear border-g:linear g-0-color:teal-500 g-5-color:amber-400 g-5-position:50% g-9-color:pink-600", children: "indexed positions" },
+    { className: "bg-g:linear border-g:linear g-0-color:teal-500 g-3-color:cyan-400 g-3-position:30% g-6-color:amber-400 g-6-position:60% g-9-color:pink-600", children: "many stops" },
+    { className: "bg-g:linear border-g:conic g-0-color:teal-500 g-0-position:0% g-0-angle:0deg g-5-color:amber-400 g-5-position:50% g-5-angle:180deg g-9-color:pink-600 g-9-position:100% g-9-angle:360deg", children: "position + angle" },
+    { className: "bg-g:linear border-g:linear g-0-color:teal-500 g-5:none g-9-color:pink-600", children: "disabled stop" },
+    { className: "bg-g:linear border-g:linear g-0:none g-3-color:cyan-400 g-3-position:30% g-6-color:amber-400 g-6-position:60% g-9:none", children: "disabled endpoints" },
   ];
 }
 
@@ -188,7 +187,7 @@ function surfaceExampleGroups(page: GradientPage): readonly CoreExampleGroup<Gra
 
 function gradientGuidance(value: string, className: string) {
   const sharedClassName = className.replace(/^(?:bg|border)-(?=g-)/, "");
-  if (className.includes("-gradient:")) return `Selects the generated gradient type ${value}.`;
+  if (className.startsWith("bg-g:") || className.startsWith("border-g:")) return `Selects the generated gradient type ${value}.`;
   if (sharedClassName.startsWith("g-to")) return `Sets the linear direction to ${value}.`;
   if (sharedClassName.startsWith("g-from")) return `Sets the conic start angle to ${value}.`;
   if (sharedClassName.startsWith("g-at")) return `Sets the radial or conic center position to ${value}.`;

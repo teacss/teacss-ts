@@ -14,8 +14,8 @@
 
 当前 generated gradient 体系服务于两个表面：
 
-- `bg-gradient:*` 生成 `background-image`。
-- `border-gradient:*` 生成 `border-image-source`，并提供 primitive `border-image-slice:1`。
+- `bg-g:*` 生成 `background-image`。
+- `border-g:*` 生成 `border-image-source`，并提供 primitive `border-image-slice:1`。
 
 支持六种类型：
 
@@ -74,10 +74,10 @@ g-shape:$shape|circle
 示例：
 
 ```txt
-bg-gradient:linear g-to:right g-0-color:teal-500 g-9-color:pink-500
-bg-gradient:linear g-to:45deg g-0-color:teal-500 g-9-color:pink-500
-border-gradient:radial border-g-shape:circle border-g-at:center
-border-gradient:conic border-g-from:90deg
+bg-g:linear g-to:right g-0-color:teal-500 g-9-color:pink-500
+bg-g:linear g-to:45deg g-0-color:teal-500 g-9-color:pink-500
+border-g:radial border-g-shape:circle border-g-at:center
+border-g:conic border-g-from:90deg
 ```
 
 单独使用组件或色标 token 只写入内部状态，不会生成可见渐变。
@@ -139,14 +139,14 @@ border-g-5:none
 普通两色渐变不需要显式位置：
 
 ```txt
-bg-gradient:linear g-0-color:teal-500 g-9-color:pink-500
+bg-g:linear g-0-color:teal-500 g-9-color:pink-500
 ```
 
 同一共享 index 可以同时服务不同类型的表面：
 
 ```txt
-bg-gradient:linear
-border-gradient:conic
+bg-g:linear
+border-g:conic
 g-5-position:20px
 g-5-angle:180deg
 ```
@@ -187,8 +187,8 @@ background 的 index 5 使用 `20px`，border 的 index 5 使用 `180deg`。
 `standard/gradients` 使用三个 Story，避免公共 token 在两个表面页面重复出现：
 
 - `common-gradient`：只说明 background 与 border 共用的 `g-*` 组件和 `g-0 ... g-9` indexed stops，并展示同一元素复用共享状态的场景。
-- `background-gradient`：只说明 `bg-gradient:*` 类型和 `bg-g-*` background 覆盖层。
-- `border-gradient`：只说明 `border-gradient:*` 类型和 `border-g-*` border 覆盖层。
+- `background-gradient`：只说明 `bg-g:*` 类型和 `bg-g-*` background 覆盖层。
+- `border-gradient`：只说明 `border-g:*` 类型和 `border-g-*` border 覆盖层。
 
 表面示例可以组合共享 `g-*` token 来生成实际渐变，但共享 token 的完整 Token reference 只出现在 `common-gradient`。
 

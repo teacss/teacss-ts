@@ -52,8 +52,8 @@ function generatedGradientGroup(token: MergerTokenView): string[] | null {
   if (prefix === "border-image") return ["border-image-source", "border-image-slice", "border-image-width", "border-image-outset", "border-image-repeat"];
   if (prefix === "border-image-source") return ["border-image-source"];
 
-  if (prefix === "bg-gradient" && value != null && generatedGradientTypes.has(value)) return ["background-image", atom("bg", "gradient", "source"), atom("bg", "gradient", "type")];
-  if (prefix === "border-gradient" && value != null && generatedGradientTypes.has(value)) return ["border-image-source", atom("border", "gradient", "source"), atom("border", "gradient", "type")];
+  if (prefix === "bg-g" && value != null && generatedGradientTypes.has(value)) return ["background-image", atom("bg", "gradient", "source"), atom("bg", "gradient", "type")];
+  if (prefix === "border-g" && value != null && generatedGradientTypes.has(value)) return ["border-image-source", atom("border", "gradient", "source"), atom("border", "gradient", "type")];
 
   return null;
 }
@@ -118,9 +118,9 @@ function maskGroup(token: MergerTokenView): string[] | null {
 function imageInfo(token: MergerTokenView): ImageInfo | null {
   const prefix = token.prefix;
   if (prefix === "bg-image") return { namespace: "bg", kind: "image", generic: true };
-  if (prefix === "bg-gradient" && token.value != null && generatedGradientTypes.has(token.value)) return { namespace: "bg", kind: "gradient" };
+  if (prefix === "bg-g" && token.value != null && generatedGradientTypes.has(token.value)) return { namespace: "bg", kind: "gradient" };
   if (prefix === "border-image" || prefix === "border-image-source") return { namespace: "border", kind: "image", generic: true };
-  if (prefix === "border-gradient" && token.value != null && generatedGradientTypes.has(token.value)) return { namespace: "border", kind: "gradient" };
+  if (prefix === "border-g" && token.value != null && generatedGradientTypes.has(token.value)) return { namespace: "border", kind: "gradient" };
   if (prefix === "mask-image") return { namespace: "mask", kind: "image", generic: true };
   if (prefix.startsWith("mask-")) {
     const parts = prefix.split("-");
