@@ -27,6 +27,14 @@ const companionStories = [
     minimumMarkers: [{ marker: "data-responsive-example-row", count: 8 }],
   },
   {
+    storyPath: "stories/gradients/gradients.stories.tsx",
+    exportName: "GradientComponents",
+    displayName: "gradient-components",
+    profile: "reference",
+    requiredText: ["g-* shared components", "g-0 ... g-9 shared stops", "background and border gradients"],
+    minimumMarkers: [{ marker: "data-gradient-components-example-row", count: 2 }],
+  },
+  {
     storyPath: "stories/syntax/syntax.stories.tsx",
     exportName: "Syntax",
     displayName: "syntax",

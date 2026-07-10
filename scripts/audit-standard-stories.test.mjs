@@ -58,13 +58,16 @@ describe("audit-standard-stories", () => {
 
   it("keeps gradients before backgrounds and masking after backgrounds in vocabulary and Storybook navigation", () => {
     const categoriesOrder = Object.keys(categories);
-    const stories = parseStandardStories(readFileSync(new URL("../stories/gradients/gradients.stories.tsx", import.meta.url), "utf8"));
+    const storySource = readFileSync(new URL("../stories/gradients/gradients.stories.tsx", import.meta.url), "utf8");
+    const stories = parseStandardStories(storySource);
 
     expect(categoriesOrder[20]).toEqual("gradients");
     expect(categoriesOrder[21]).toEqual("backgrounds");
     expect(categoriesOrder[22]).toEqual("masking");
     expect(categoriesOrder[23]).toEqual("borders");
 
+    expect(storySource).toContain("export const GradientComponents: Story");
+    expect(storySource.indexOf("export const GradientComponents: Story")).toBeLessThan(storySource.indexOf("export const BackgroundGradient: Story"));
     expect(stories[0]).toEqual({ category: "gradients", property: "background-gradient", demo: "BackgroundGradientDemo" });
     expect(stories[1]).toEqual({ category: "gradients", property: "border-gradient", demo: "BorderGradientDemo" });
     expect(stories.length).toEqual(2);

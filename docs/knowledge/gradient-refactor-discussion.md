@@ -182,7 +182,17 @@ background 的 index 5 使用 `20px`，border 的 index 5 使用 `180deg`。
 - Surface override -> global -> default fallback chain 在最终装配时生效。
 - 普通 `bg-image:*`、`border-image:*` 与 `border-image-source:*` 不参与组件装配，但与 generated source owner 按既有 merge 规则竞争。
 
-## 7. 当前不支持的语法
+## 7. Storybook 说明边界
+
+`standard/gradients` 使用三个 Story，避免公共 token 在两个表面页面重复出现：
+
+- `gradient-components`：只说明 background 与 border 共用的 `g-*` 组件和 `g-0 ... g-9` indexed stops，并展示同一元素复用共享状态的场景。
+- `background-gradient`：只说明 `bg-gradient:*` 类型和 `bg-g-*` background 覆盖层。
+- `border-gradient`：只说明 `border-gradient:*` 类型和 `border-g-*` border 覆盖层。
+
+表面示例可以组合共享 `g-*` token 来生成实际渐变，但共享 token 的完整 Token reference 只出现在 `gradient-components`。
+
+## 8. 当前不支持的语法
 
 以下形式不属于当前 generated background/border gradient 体系：
 

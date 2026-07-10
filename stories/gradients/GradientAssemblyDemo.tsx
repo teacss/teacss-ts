@@ -45,21 +45,26 @@ const borderSampleStyle: CSSProperties = {
   borderWidth: 6,
   color: "color-mix(in oklab, currentColor 70%, transparent)",
 };
+const sharedSampleStyle: CSSProperties = {
+  ...backgroundSampleStyle,
+  borderStyle: "solid",
+  borderWidth: 6,
+};
 const pages: Record<GradientPage["property"], GradientPage> = {
   "background-gradient": {
     property: "background-gradient",
     typePrefix: "bg-gradient",
     scope: "bg",
-    intro: "Generated background gradients use `bg-gradient:*` for the image type, shared `g-*` components, and `bg-g-*` background overrides.",
-    referenceNote: "CSS keywords, TeaCSS component tokens, scoped overrides, indexed stops, and global keywords for generated background gradients.",
+    intro: "Generated background gradients use `bg-gradient:*` for the image type and `bg-g-*` for background-only overrides. Shared `g-*` components and stops are documented in gradient-components.",
+    referenceNote: "Background gradient types plus bg-g-* component and indexed-stop overrides.",
     sourceHint: "bg-gradient:linear bg-gradient:radial bg-gradient:conic bg-gradient:repeating-linear bg-gradient:repeating-radial bg-gradient:repeating-conic bg-g-to:left bg-g-0-color:teal-500 bg-g-0-color:cyan-500 bg-g-5:none bg-g-9-color:amber-400 bg-g-9-color:pink-600",
   },
   "border-gradient": {
     property: "border-gradient",
     typePrefix: "border-gradient",
     scope: "border",
-    intro: "Generated border gradients use `border-gradient:*` for `border-image-source`, shared `g-*` components, and `border-g-*` border overrides. Add border width/style tokens to make the border visible.",
-    referenceNote: "CSS keywords, TeaCSS component tokens, scoped overrides, indexed stops, and global keywords for generated border gradients.",
+    intro: "Generated border gradients use `border-gradient:*` for `border-image-source` and `border-g-*` for border-only overrides. Shared `g-*` components and stops are documented in gradient-components. Add border width/style tokens to make the border visible.",
+    referenceNote: "Border gradient types plus border-g-* component and indexed-stop overrides.",
     sourceHint:
       "border-gradient:linear border-gradient:radial border-gradient:conic border-gradient:repeating-linear border-gradient:repeating-radial border-gradient:repeating-conic border-g-to:left border-g-0-color:teal-500 border-g-0-color:cyan-500 border-g-5:none border-g-9-color:amber-400 border-g-9-color:pink-600",
   },
@@ -89,6 +94,20 @@ function GradientSamples({ page, samples }: { page: GradientPage; samples: reado
   );
 }
 
+function SharedGradientSamples({ samples }: { samples: readonly GradientSample[] }) {
+  return (
+    <div style={demoSampleGrid}>
+      {samples.map((sample) => (
+        <LabeledSample key={sample.className} label={sample.className}>
+          <div className={sample.className} style={sharedSampleStyle}>
+            {sample.children}
+          </div>
+        </LabeledSample>
+      ))}
+    </div>
+  );
+}
+
 function scopeToken(page: GradientPage, token: string) {
   return `${page.scope}-${token}`;
 }
@@ -107,31 +126,52 @@ function baseSamples(page: GradientPage): GradientSample[] {
   ];
 }
 
-function componentSamples(page: GradientPage): GradientSample[] {
-  const prefix = page.typePrefix;
+function sharedComponentSamples(): GradientSample[] {
   return [
-    { className: `${prefix}:linear g-to:45deg g-0-color:teal-500 g-9-color:pink-500`, children: "g-to angle" },
-    { className: `${prefix}:linear g-to:bottom-right g-space:hsl-shorter g-0-color:amber-400 g-9-color:ruby-600`, children: "g-to + g-space" },
-    { className: `${prefix}:radial g-shape:[40px_60%] g-at:[50%_75%] g-0-color:white g-9-color:teal-900`, children: "shape + at" },
-    { className: `${prefix}:conic g-from:0.5turn g-at:top-right g-0-color:cyan-500 g-0-angle:0deg g-9-color:pink-600 g-9-angle:360deg`, children: "g-from + g-at" },
-    { className: `${prefix}:linear ${scopeToken(page, "g-to:left")} ${scopeToken(page, "g-0-color:teal-500")} ${scopeToken(page, "g-9-color:amber-400")}`, children: "scoped" },
+    { className: "bg-gradient:linear border-gradient:linear g-to:right g-0-color:teal-500 g-9-color:pink-500", children: "shared linear" },
+    { className: "bg-gradient:radial border-gradient:radial g-shape:[40px_60%] g-at:[50%_75%] g-0-color:white g-9-color:teal-900", children: "shared radial" },
+    { className: "bg-gradient:conic border-gradient:conic g-from:0.5turn g-at:top-right g-0-color:cyan-500 g-0-angle:0deg g-9-color:pink-600 g-9-angle:360deg", children: "shared conic" },
+    { className: "bg-gradient:linear border-gradient:conic g-to:45deg g-from:90deg g-at:center g-0-color:teal-500 g-0-position:0% g-0-angle:0deg g-9-color:pink-500 g-9-position:100% g-9-angle:360deg", children: "different surface types" },
+    { className: "bg-gradient:linear border-gradient:linear g-to:$direction|45deg g-0-color:teal-500 g-9-color:pink-500", children: "variable direction" },
   ];
 }
 
-function stopSamples(page: GradientPage): GradientSample[] {
+function sharedStopSamples(): GradientSample[] {
+  return [
+    { className: "bg-gradient:linear border-gradient:linear g-0-color:teal-500 g-5-color:amber-400 g-5-position:50% g-9-color:pink-600", children: "indexed positions" },
+    { className: "bg-gradient:linear border-gradient:linear g-0-color:teal-500 g-3-color:cyan-400 g-3-position:30% g-6-color:amber-400 g-6-position:60% g-9-color:pink-600", children: "many stops" },
+    { className: "bg-gradient:linear border-gradient:conic g-0-color:teal-500 g-0-position:0% g-0-angle:0deg g-5-color:amber-400 g-5-position:50% g-5-angle:180deg g-9-color:pink-600 g-9-position:100% g-9-angle:360deg", children: "position + angle" },
+    { className: "bg-gradient:linear border-gradient:linear g-0-color:teal-500 g-5:none g-9-color:pink-600", children: "disabled stop" },
+    { className: "bg-gradient:linear border-gradient:linear g-0:none g-3-color:cyan-400 g-3-position:30% g-6-color:amber-400 g-6-position:60% g-9:none", children: "disabled endpoints" },
+  ];
+}
+
+function surfaceOverrideSamples(page: GradientPage): GradientSample[] {
   const prefix = page.typePrefix;
   return [
-    { className: `${prefix}:linear g-0-color:teal-500 g-5-color:amber-400 g-5-position:50% g-9-color:pink-600`, children: "indexed stops" },
-    { className: `${prefix}:linear g-0-color:teal-500 g-3-color:cyan-400 g-3-position:30% g-6-color:amber-400 g-6-position:60% g-9-color:pink-600`, children: "many stops" },
-    { className: `${prefix}:linear g-0-color:teal-500 g-5-position:50% g-9-color:pink-600`, children: "field defaults" },
-    { className: `${prefix}:linear g-0-color:teal-500 g-5-color:amber-400 g-5-position:50% ${scopeToken(page, "g-5:none")} g-9-color:pink-600`, children: "disabled stop" },
-    { className: `${prefix}:linear g-0:none g-3-color:cyan-400 g-3-position:30% g-6-color:amber-400 g-6-position:60% g-9:none`, children: "disabled endpoints" },
-    { className: `${prefix}:conic g-0-color:teal-500 g-0-angle:0deg g-4-color:amber-400 g-4-angle:160deg g-9-color:pink-600 g-9-angle:360deg`, children: "angle stops" },
+    { className: `${prefix}:linear g-to:right ${scopeToken(page, "g-to:left")} g-0-color:teal-500 g-9-color:pink-500`, children: "component override" },
+    { className: `${prefix}:linear g-0-color:teal-500 ${scopeToken(page, "g-0-color:cyan-500")} g-9-color:pink-600`, children: "stop override" },
+    { className: `${prefix}:linear g-0-color:teal-500 g-5-color:amber-400 g-5-position:50% ${scopeToken(page, "g-5:none")} g-9-color:pink-600`, children: "scoped disable" },
     { className: `${prefix}:linear ${scopeToken(page, "g-0-color:cyan-500")} ${scopeToken(page, "g-9-color:pink-600")}`, children: "scoped stops" },
   ];
 }
 
-function exampleGroups(page: GradientPage): readonly CoreExampleGroup<GradientSample>[] {
+function sharedExampleGroups(): readonly CoreExampleGroup<GradientSample>[] {
+  return [
+    {
+      title: "g-* shared components",
+      note: "Direction, center, radial geometry, interpolation, and component variables can feed background and border gradients on the same element.",
+      samples: sharedComponentSamples(),
+    },
+    {
+      title: "g-0 ... g-9 shared stops",
+      note: "Indexed colors and type-specific positions are shared; position and angle fields can coexist when the two surfaces use different gradient types.",
+      samples: sharedStopSamples(),
+    },
+  ];
+}
+
+function surfaceExampleGroups(page: GradientPage): readonly CoreExampleGroup<GradientSample>[] {
   return [
     {
       title: page.property,
@@ -139,14 +179,9 @@ function exampleGroups(page: GradientPage): readonly CoreExampleGroup<GradientSa
       samples: baseSamples(page),
     },
     {
-      title: "g-* components",
-      note: "`g-*` components are shared; `bg-g-*` and `border-g-*` override the matching component for one surface.",
-      samples: componentSamples(page),
-    },
-    {
-      title: "g-0 ... g-9 stop controls",
-      note: "Indexed stops are ordered by number. Color and position are authored independently; endpoint positions default to 0% and 100%, and g-N:none explicitly disables any index.",
-      samples: stopSamples(page),
+      title: `${page.scope}-g-* overrides`,
+      note: `The ${page.scope}-g-* layer overrides shared gradient components and indexed stops only for this surface.`,
+      samples: surfaceOverrideSamples(page),
     },
   ];
 }
@@ -181,24 +216,11 @@ function rowUsesAnyScope(row: GeneratedGuidanceRow) {
   return /^(?:bg|border)-g-/.test(row.className);
 }
 
-function tokenReference(page: GradientPage) {
-  const rows = rowsFor(page);
-  const sharedRows = page.scope === "border" ? rowsFor(pages["background-gradient"]) : rows;
-  const typeRows = rows.filter((row) => row.className.startsWith(`${page.typePrefix}:`));
-  const sharedComponentRows = sharedRows.filter((row) => rowStarts(row, ["g-to", "g-from", "g-at", "g-shape", "g-space"]) && !rowUsesAnyScope(row));
-  const sharedStopRows = sharedRows.filter((row) => /^g-\d(?:-(?:color|position|angle))?:/.test(row.className));
-  const scopedComponentRows = rows.filter((row) => rowStarts(row, [`${page.scope}-g-to`, `${page.scope}-g-from`, `${page.scope}-g-at`, `${page.scope}-g-shape`, `${page.scope}-g-space`]) && rowUsesScope(row, page.scope));
-  const scopedStopRows = rows.filter((row) => /^(?:bg|border)-g-\d(?:-(?:color|position|angle))?:/.test(row.className) && rowUsesScope(row, page.scope));
+function sharedTokenReference() {
+  const rows = rowsFor(pages["background-gradient"]);
+  const sharedComponentRows = rows.filter((row) => rowStarts(row, ["g-to", "g-from", "g-at", "g-shape", "g-space"]) && !rowUsesAnyScope(row));
+  const sharedStopRows = rows.filter((row) => /^g-\d(?:-(?:color|position|angle))?:/.test(row.className));
   const groups: RuleReferenceGroup[] = [
-    {
-      title: page.property,
-      dataValue: page.property,
-      rows: [],
-      sections: [
-        { title: "gradient types", dataValue: "gradient-types", rows: referenceRows(typeRows.filter((row) => !row.value.startsWith("repeating-"))) },
-        { title: "repeating gradient types", dataValue: "repeating-gradient-types", rows: referenceRows(typeRows.filter((row) => row.value.startsWith("repeating-"))) },
-      ],
-    },
     {
       title: "g-* shared components",
       dataValue: "gradient-components",
@@ -212,7 +234,7 @@ function tokenReference(page: GradientPage) {
       ],
     },
     {
-      title: "g-0 ... g-9 stop controls",
+      title: "g-0 ... g-9 shared stops",
       dataValue: "gradient-stops",
       rows: [],
       sections: [
@@ -220,6 +242,26 @@ function tokenReference(page: GradientPage) {
         { title: "linear / radial stop position · g-N-position", dataValue: "stop-position", rows: referenceRows(sharedStopRows.filter((row) => /^g-\d-position:/.test(row.className))) },
         { title: "conic stop angle · g-N-angle", dataValue: "stop-angle", rows: referenceRows(sharedStopRows.filter((row) => /^g-\d-angle:/.test(row.className))) },
         { title: "stop disable · g-N:none", dataValue: "stop-disable", rows: referenceRows(sharedStopRows.filter((row) => /^g-\d:none$/.test(row.className))) },
+      ],
+    },
+  ];
+
+  return <TokenReferenceGroups anchorPrefix="gradient-components" groups={groups} />;
+}
+
+function surfaceTokenReference(page: GradientPage) {
+  const rows = rowsFor(page);
+  const typeRows = rows.filter((row) => row.className.startsWith(`${page.typePrefix}:`));
+  const scopedComponentRows = rows.filter((row) => rowStarts(row, [`${page.scope}-g-to`, `${page.scope}-g-from`, `${page.scope}-g-at`, `${page.scope}-g-shape`, `${page.scope}-g-space`]) && rowUsesScope(row, page.scope));
+  const scopedStopRows = rows.filter((row) => /^(?:bg|border)-g-\d(?:-(?:color|position|angle))?:/.test(row.className) && rowUsesScope(row, page.scope));
+  const groups: RuleReferenceGroup[] = [
+    {
+      title: page.property,
+      dataValue: page.property,
+      rows: [],
+      sections: [
+        { title: "gradient types", dataValue: "gradient-types", rows: referenceRows(typeRows.filter((row) => !row.value.startsWith("repeating-"))) },
+        { title: "repeating gradient types", dataValue: "repeating-gradient-types", rows: referenceRows(typeRows.filter((row) => row.value.startsWith("repeating-"))) },
       ],
     },
     {
@@ -239,8 +281,29 @@ function tokenReference(page: GradientPage) {
 function GradientDemo({ property }: { property: GradientPage["property"] }) {
   const page = pages[property];
   return (
-    <DemoCanvasWithReference title={page.property} intro={page.intro} examplesNote="Representative examples for gradient type tokens, shared components, indexed stops, scoped overrides, and repeating forms." reference={tokenReference(page)} referenceNote={page.referenceNote}>
-      <CoreExampleGroups groups={exampleGroups(page)} listAttribute={`data-${page.property}-example-list` as const} renderSamples={(group) => <GradientSamples page={page} samples={group.samples} />} rowAttribute={`data-${page.property}-example-row` as const} sourceHint={page.sourceHint} />
+    <DemoCanvasWithReference title={page.property} intro={page.intro} examplesNote={`Examples for ${page.typePrefix}:* types and ${page.scope}-g-* overrides. Shared g-* components and stops are documented in gradient-components.`} reference={surfaceTokenReference(page)} referenceNote={page.referenceNote}>
+      <CoreExampleGroups groups={surfaceExampleGroups(page)} listAttribute={`data-${page.property}-example-list` as const} renderSamples={(group) => <GradientSamples page={page} samples={group.samples} />} rowAttribute={`data-${page.property}-example-row` as const} sourceHint={page.sourceHint} />
+    </DemoCanvasWithReference>
+  );
+}
+
+export function GradientComponentsDemo() {
+  return (
+    <DemoCanvasWithReference
+      title="gradient-components"
+      intro={
+        <>
+          Shared `g-*` components and indexed stops can feed generated background and border gradients on the same element. Surface-prefixed components remain on their surface-specific pages.{" "}
+          <a href="https://www.w3.org/TR/css-images-4/#gradients" target="_blank" rel="noreferrer" className="text-color:$teacss-accent">
+            W3C CSS Images: gradients
+          </a>
+        </>
+      }
+      examplesNote="Common scenarios for reusing direction, geometry, interpolation, variables, and indexed stops across background-gradient and border-gradient."
+      reference={sharedTokenReference()}
+      referenceNote="Shared g-* components and g-0 ... g-9 indexed stops. Surface-specific overrides are documented separately."
+    >
+      <CoreExampleGroups groups={sharedExampleGroups()} listAttribute="data-gradient-components-example-list" renderSamples={(group) => <SharedGradientSamples samples={group.samples} />} rowAttribute="data-gradient-components-example-row" />
     </DemoCanvasWithReference>
   );
 }
