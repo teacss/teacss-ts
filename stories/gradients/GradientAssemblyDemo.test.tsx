@@ -58,6 +58,10 @@ describe("Gradient assembly demos", () => {
     expect(html.includes('data-reference-group="border-gradient"')).toEqual(true);
     expect(html.includes('data-reference-group="border-scoped-overrides"')).toEqual(true);
     expect(html.includes('data-token="border-gradient:conic"')).toEqual(true);
+    expect(html.includes('data-token="g-to:right"')).toEqual(true);
+    expect(html.includes('data-token="g-5-color:teal-500"')).toEqual(true);
+    expect(html.includes('data-token="g-5-at:50%"')).toEqual(true);
+    expect(html.includes('data-token="g-5:none"')).toEqual(true);
     expect(html.includes('data-token="g-to/border:right"')).toEqual(true);
     expect(html.includes("border-width:6 border-style:solid")).toEqual(true);
     expect(html.includes('data-token="border-linear"')).toEqual(false);

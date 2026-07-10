@@ -180,15 +180,20 @@ function rowUsesScope(row: GeneratedGuidanceRow, scope: GradientSurface) {
   return tokenName.endsWith(`/${scope}`);
 }
 
+function rowUsesAnyScope(row: GeneratedGuidanceRow) {
+  const colon = row.className.indexOf(":");
+  const tokenName = colon === -1 ? row.className : row.className.slice(0, colon);
+  return tokenName.includes("/");
+}
+
 function tokenReference(page: GradientPage) {
   const rows = rowsFor(page);
+  const sharedRows = page.scope === "border" ? rowsFor(pages["background-gradient"]) : rows;
   const typeRows = rows.filter((row) => row.className.startsWith(`${page.typePrefix}:`));
-  const componentRows = rows.filter((row) => rowStarts(row, ["g-to", "g-angle", "g-from", "g-at", "g-shape", "g-space"]));
-  const stopRows = rows.filter((row) => /^g-\d(?:-(?:color|at))?(?:\/(?:bg|border))?:/.test(row.className));
-  const sharedComponentRows = componentRows.filter((row) => !rowUsesScope(row, page.scope));
-  const sharedStopRows = stopRows.filter((row) => !rowUsesScope(row, page.scope));
-  const scopedComponentRows = componentRows.filter((row) => rowUsesScope(row, page.scope));
-  const scopedStopRows = stopRows.filter((row) => rowUsesScope(row, page.scope));
+  const sharedComponentRows = sharedRows.filter((row) => rowStarts(row, ["g-to", "g-angle", "g-from", "g-at", "g-shape", "g-space"]) && !rowUsesAnyScope(row));
+  const sharedStopRows = sharedRows.filter((row) => /^g-\d(?:-(?:color|at))?:/.test(row.className));
+  const scopedComponentRows = rows.filter((row) => rowStarts(row, ["g-to", "g-angle", "g-from", "g-at", "g-shape", "g-space"]) && rowUsesScope(row, page.scope));
+  const scopedStopRows = rows.filter((row) => /^g-\d(?:-(?:color|at))?\/(?:bg|border):/.test(row.className) && rowUsesScope(row, page.scope));
   const groups: RuleReferenceGroup[] = [
     {
       title: page.property,
