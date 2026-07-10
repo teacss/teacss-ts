@@ -30,6 +30,10 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+export const GridAreas: Story = {
+  ...standardStory("grids", "grid-areas", GridAreasDemo),
+  name: "grid-template-areas",
+};
 export const GridColumns: Story = {
   ...standardStory("grids", "grid-columns", GridColumnsDemo),
   name: "grid-template-columns",
@@ -42,10 +46,6 @@ export const GridAutoFlow: Story = standardStory("grids", "grid-auto-flow", Grid
 export const GridAutoColumns: Story = standardStory("grids", "grid-auto-columns", GridAutoColumnsDemo);
 export const GridAutoRows: Story = standardStory("grids", "grid-auto-rows", GridAutoRowsDemo);
 export const GridArea: Story = standardStory("grids", "grid-area", GridAreaDemo);
-export const GridAreas: Story = {
-  ...standardStory("grids", "grid-areas", GridAreasDemo),
-  name: "grid-template-areas",
-};
 export const GridColumn: Story = standardStory("grids", "grid-column", GridColumnDemo);
 export const GridColumnSpan: Story = standardStory("grids", "grid-column-span", GridColumnSpanDemo);
 export const GridColumnStart: Story = standardStory("grids", "grid-column-start", GridColumnStartDemo);

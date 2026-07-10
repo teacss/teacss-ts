@@ -56,6 +56,17 @@ describe("audit-standard-stories", () => {
     expect(stories[3]).toEqual({ category: "spacing", property: "inset", demo: "InsetDemo" });
   });
 
+  it("keeps grid-template-areas before grid-template-columns in vocabulary and Storybook navigation", () => {
+    const properties = uniqueProperties(categories.grids);
+    const stories = parseStandardStories(readFileSync(new URL("../stories/grids/grids.stories.tsx", import.meta.url), "utf8"));
+
+    expect(properties[0]).toEqual("grid-areas");
+    expect(properties[1]).toEqual("grid-columns");
+
+    expect(stories[0]).toEqual({ category: "grids", property: "grid-areas", demo: "GridAreasDemo" });
+    expect(stories[1]).toEqual({ category: "grids", property: "grid-columns", demo: "GridColumnsDemo" });
+  });
+
   it("keeps gradients before backgrounds and masking after backgrounds in vocabulary and Storybook navigation", () => {
     const categoriesOrder = Object.keys(categories);
     const storySource = readFileSync(new URL("../stories/gradients/gradients.stories.tsx", import.meta.url), "utf8");

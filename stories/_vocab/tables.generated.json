@@ -4528,6 +4528,16 @@
     ]
   },
   "grids": {
+    "grid-areas": [
+      {
+        "class": "grid-areas:none",
+        "css": "grid-template-areas:none;"
+      },
+      {
+        "class": "grid-areas:$layout",
+        "css": "grid-template-areas:var(--layout);"
+      }
+    ],
     "grid-columns": [
       {
         "class": "grid-columns:none",
@@ -4718,16 +4728,6 @@
       {
         "class": "grid-area:auto",
         "css": "grid-area:auto;"
-      }
-    ],
-    "grid-areas": [
-      {
-        "class": "grid-areas:none",
-        "css": "grid-template-areas:none;"
-      },
-      {
-        "class": "grid-areas:$layout",
-        "css": "grid-template-areas:var(--layout);"
       }
     ],
     "grid-column": [

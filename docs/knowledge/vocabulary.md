@@ -446,6 +446,13 @@ Group order:
 
 ## grids
 
+### grid-areas
+
+| 名称 | 结果 |
+|---|---|
+| `grid-areas:none` | `grid-template-areas:none;` |
+| `grid-areas:$layout` | `grid-template-areas:var(--layout);` |
+
 ### grid-columns
 
 | 名称 | 结果 |
@@ -516,13 +523,6 @@ Group order:
 | `grid-area:[1/1/2/3]` | `grid-area:1/1/2/3;` |
 | `grid-area:[a]` | `grid-area:a;` |
 | `grid-area:auto` | `grid-area:auto;` |
-
-### grid-areas
-
-| 名称 | 结果 |
-|---|---|
-| `grid-areas:none` | `grid-template-areas:none;` |
-| `grid-areas:$layout` | `grid-template-areas:var(--layout);` |
 
 ### grid-column
 
