@@ -1,9 +1,9 @@
 import { existsSync, promises as fs } from "node:fs";
 import process from "node:process";
-import type { ResolvedConfig, SourceCodeTransformerEnforce, UserConfig } from "@teacss/core";
+import type { ResolvedConfig, UserConfig } from "@teacss/core";
 import { hash, SKIP_COMMENT_RE, toArray } from "@teacss/core";
 import transformerDirectives from "@teacss/directives";
-import { applyTransformers, createContext } from "@teacss/runtime";
+import { applyTransformerPipeline, createContext } from "@teacss/runtime";
 import { cyan, dim, green, yellow } from "colorette";
 import { consola } from "consola";
 import { basename, dirname, normalize, relative, resolve } from "pathe";
@@ -220,26 +220,15 @@ export async function build(_options: CliOptions) {
 }
 
 async function transformFiles(ctx: ReturnType<typeof createContext>, sources: FileEntryItem[]) {
-  const run = (sources: FileEntryItem[], enforce: SourceCodeTransformerEnforce) =>
-    Promise.all(
-      sources.map(
-        (source) =>
-          new Promise<FileEntryItem>((resolve) => {
-            applyTransformers(ctx, source.transformedCode ?? source.code, source.id, enforce).then((transformsRes) => {
-              resolve({
-                ...source,
-                transformedCode: transformsRes?.code ?? source.transformedCode,
-              });
-            });
-          }),
-      ),
-    );
-
-  const preTrans = await run(sources, "pre");
-  const defaultTrans = await run(preTrans, "default");
-  const postTrans = await run(defaultTrans, "post");
-
-  return postTrans;
+  return Promise.all(
+    sources.map(async (source) => {
+      const transformsRes = await applyTransformerPipeline(ctx, source.transformedCode ?? source.code, source.id);
+      return {
+        ...source,
+        transformedCode: transformsRes?.code ?? source.transformedCode,
+      };
+    }),
+  );
 }
 
 async function generateSingle(options: ResolvedCliOptions, outFile: string, files: FileEntryItem[]) {

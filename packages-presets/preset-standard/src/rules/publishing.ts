@@ -45,11 +45,13 @@ function resolveColumnWidth(value: string, theme: Theme): string | number | unde
 }
 
 export const publishing: Rule<Theme>[] = [
-  // Multicol longhands: `column-count` is a positive integer, `column-width` is a non-negative
-  // length (bare numbers use px), and `column-fill` is a keyword enum.
+  // Multicol longhands: count is a positive integer, width/height are non-negative lengths
+  // (bare numbers use px), and fill/wrap are keyword enums.
   ...makeStaticRules("column-count", constants.columnCountValues),
+  ...makeStaticRules("column-height", constants.columnHeightValues),
   ...makeStaticRules("column-width", constants.columnWidthValues),
   ...makeStaticRules("column-fill", constants.columnFillValues),
+  ...makeStaticRules("column-wrap", constants.columnWrapValues),
   // column-span (multicol): W3C `none | all`; `[…]`/`$var`/globals via fallback.
   ...makeStaticRules("column-span", constants.columnSpanValues),
   ...makeStaticRules("break-before", constants.breakBeforeValues),
@@ -73,8 +75,10 @@ export const publishing: Rule<Theme>[] = [
     { autocomplete: ["columns:auto", "columns:$container", "columns:<num>"] },
   ],
   [/^column-count:(.+)$/, ([, v]) => ({ "column-count": resolvePositiveInteger(v) }), { autocomplete: ["column-count:auto", "column-count:<integer>"] }],
+  [/^column-height:(.+)$/, ([, v], { theme }) => ({ "column-height": resolveColumnWidth(v, theme) }), { autocomplete: ["column-height:auto", "column-height:<length>"] }],
   [/^column-width:(.+)$/, ([, v], { theme }) => ({ "column-width": resolveColumnWidth(v, theme) }), { autocomplete: ["column-width:auto", "column-width:<length>"] }],
   [/^column-fill:(.+)$/, ([, v]) => ({ "column-fill": h.bracket.cssvar.global(v) }), { autocomplete: ["column-fill:balance", "column-fill:auto"] }],
+  [/^column-wrap:(.+)$/, ([, v]) => ({ "column-wrap": h.bracket.cssvar.global(v) }), { autocomplete: ["column-wrap:auto", "column-wrap:nowrap", "column-wrap:wrap"] }],
   [/^column-span:(.+)$/, ([, v]) => ({ "column-span": h.bracket.cssvar.global(v) }), { autocomplete: "column-span:[]" }],
   [
     /^page:(.+)$/,

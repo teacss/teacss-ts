@@ -34,8 +34,10 @@ export const isolationValues = ["auto", "isolate", ...globalKeywords] as const;
 export const allValues = [...globalKeywords] as const;
 export const columnCountValues = ["auto", ...globalKeywords] as const;
 export const columnFillValues = ["auto", "balance", "balance-all", ...globalKeywords] as const;
+export const columnHeightValues = ["auto", ...globalKeywords] as const;
 export const columnSpanValues = ["none", "all", ...globalKeywords] as const;
 export const columnWidthValues = ["auto", ...globalKeywords] as const;
+export const columnWrapValues = ["auto", "nowrap", "wrap", ...globalKeywords] as const;
 // No globals in the static set — globals go through the `object-fit:` / `object-position:` dynamic fallbacks.
 export const objectFitValues = ["contain", "cover", "fill", "none", "scale-down"] as const;
 export const objectPositionValues = [...placementKeywords] as const;
@@ -173,8 +175,8 @@ export const textBoxEdgeValues = ["auto", "text", "ideographic", "ideographic-in
 export const inlineSizingValues = ["normal", "stretch", ...globalKeywords] as const;
 export const initialLetterAlignValues = ["alphabetic", "ideographic", "hanging", "leading", "border-box", ...globalKeywords] as const;
 export const initialLetterWrapValues = ["none", "first", "all", "grid", ...globalKeywords] as const;
-// W3C `horizontal-tb | vertical-rl | vertical-lr | sideways-rl | sideways-lr`; `normal` is a convenience alias for `horizontal-tb` (see valueMap). Globals handled by the dynamic fallback.
-export const writingModeValues = ["horizontal-tb", "vertical-rl", "vertical-lr", "sideways-rl", "sideways-lr", "normal"] as const;
+// W3C `horizontal-tb | vertical-rl | vertical-lr | sideways-rl | sideways-lr`. Globals handled by the dynamic fallback.
+export const writingModeValues = ["horizontal-tb", "vertical-rl", "vertical-lr", "sideways-rl", "sideways-lr"] as const;
 export const textCombineUprightValues = ["none", "all", ...globalKeywords] as const;
 // W3C `normal | pre | nowrap | pre-wrap | pre-line | break-spaces`. Globals handled by the dynamic fallback.
 export const whiteSpaceValues = ["normal", "nowrap", "pre", "pre-line", "pre-wrap", "break-spaces"] as const;

@@ -40,6 +40,21 @@ function publishingGuidance(property: string, value: string) {
     if (/^\d/.test(value)) return "Uses a bare number as a pixel preferred column width.";
     return `Uses ${value} preferred column width.`;
   }
+  if (property === "column-height") {
+    if (value === "auto") return "Lets the multicol container choose the row height from available space.";
+    if (value.startsWith("[")) return "Uses an explicit preferred column row height.";
+    if (value.startsWith("$")) return "Reads the preferred column row height from a CSS variable.";
+    if (value.endsWith("c")) return "Uses the container scale as the preferred column row height.";
+    if (/^\d/.test(value)) return "Uses a bare number as a pixel preferred column row height.";
+    return `Uses ${value} preferred column row height.`;
+  }
+  if (property === "column-wrap") {
+    if (value === "auto") return "Uses the browser's default overflow direction for additional columns.";
+    if (value === "wrap") return "Places overflow columns on new rows in the block direction.";
+    if (value === "nowrap") return "Keeps overflow columns in the inline direction.";
+    if (value.startsWith("$")) return "Reads the overflow direction from a CSS variable.";
+    return `Uses ${value} column overflow behavior.`;
+  }
   if (property === "column-fill") {
     if (value === "auto") return "Fills one column before continuing into the next.";
     if (value === "balance") return "Balances content so columns end at similar heights.";
@@ -84,9 +99,11 @@ type PublishingCanvasProps = {
 const publishingExampleGroupTitles: Record<string, readonly ReactNode[]> = {
   "box-decoration-break": ["Fragment painting", "Cascade keywords"],
   "column-count": ["Automatic column count", "Column count scale", "Dynamic column count", "Cascade keywords"],
+  "column-height": ["Automatic column height", "Generated column heights", "Dynamic column height", "Cascade keywords"],
   "column-fill": ["Column fill keywords", "Dynamic column fill", "Cascade keywords"],
   "column-span": ["Column span keywords", "Dynamic column span", "Cascade keywords"],
   "column-width": ["Automatic column width", "Generated column widths", "Dynamic column width", "Cascade keywords"],
+  "column-wrap": ["Column overflow direction", "Cascade keywords"],
   "m-trim": ["No margin trimming", "Axis trims", "Edge trims", "Dynamic trim set", "Cascade keywords"],
 };
 
@@ -204,6 +221,14 @@ const columnWidthExtraReferenceRows = [
   standardGeneratedReferenceRow("column-width:revert", "column-width:revert;", "Reverts column-width to the previous cascade origin."),
   standardGeneratedReferenceRow("column-width:revert-layer", "column-width:revert-layer;", "Reverts column-width within the current cascade layer."),
   standardGeneratedReferenceRow("column-width:unset", "column-width:unset;", "Unsets column-width according to inheritance rules."),
+];
+
+const columnHeightExtraReferenceRows = [
+  standardGeneratedReferenceRow("column-height:inherit", "column-height:inherit;", "Inherits the preferred column height from the parent."),
+  standardGeneratedReferenceRow("column-height:initial", "column-height:initial;", "Resets column-height to its CSS initial value."),
+  standardGeneratedReferenceRow("column-height:revert", "column-height:revert;", "Reverts column-height to the previous cascade origin."),
+  standardGeneratedReferenceRow("column-height:revert-layer", "column-height:revert-layer;", "Reverts column-height within the current cascade layer."),
+  standardGeneratedReferenceRow("column-height:unset", "column-height:unset;", "Unsets column-height according to inheritance rules."),
 ];
 
 const columnFillExtraReferenceRows = [
@@ -553,6 +578,89 @@ export function ColumnWidthDemo() {
     >
       <DemoSection label="column-width:12" note="Creates narrow columns when the container has room.">
         <MultiColumnBlock className="column-width:12" style={{ width: 300 }} />
+      </DemoSection>
+    </PublishingCanvas>
+  );
+}
+
+export function ColumnHeightDemo() {
+  return (
+    <PublishingCanvas
+      title="column-height"
+      intro="Sets the block-direction height of each row of columns in a wrapped multi-column container."
+      examplesNote="Core column-height examples: automatic layout, generated lengths, dynamic forms, and cascade keywords."
+      extraReferenceRows={columnHeightExtraReferenceRows}
+      exampleGroups={publishingExampleGroups("column-height", [
+        {
+          note: "column-height:auto leaves row sizing to the available multicol container.",
+          samples: [{ key: "auto", node: <MultiColumnBlock className="column-height:auto column-count:3" style={{ height: 150 }} /> }],
+        },
+        {
+          note: "Generated examples cover a bare pixel number and the theme container scale.",
+          samples: [
+            { key: "number", node: <MultiColumnBlock className="column-height:12 column-count:3" style={{ height: 150 }} /> },
+            { key: "container", node: <MultiColumnBlock className="column-height:1c column-count:3" style={{ height: 180 }} /> },
+          ],
+        },
+        {
+          note: "Bracket syntax and value-side variables cover exact row heights outside the generated list.",
+          samples: [
+            { key: "bracket", node: <MultiColumnBlock className="column-height:[20ch] column-count:3" style={{ height: 180 }} /> },
+            { key: "variable", node: <MultiColumnBlock className="column-height:$height column-count:3" style={{ "--height": "18ch", height: 180 } as CSSProperties} /> },
+          ],
+        },
+        {
+          note: "Cascade keywords keep the column-height property explicit while resetting or inheriting row sizing.",
+          samples: [
+            { key: "inherit", node: <MultiColumnBlock className="column-height:inherit column-count:3" style={{ height: 150 }} /> },
+            { key: "initial", node: <MultiColumnBlock className="column-height:initial column-count:3" style={{ height: 150 }} /> },
+            { key: "revert", node: <MultiColumnBlock className="column-height:revert column-count:3" style={{ height: 150 }} /> },
+            { key: "revert-layer", node: <MultiColumnBlock className="column-height:revert-layer column-count:3" style={{ height: 150 }} /> },
+            { key: "unset", node: <MultiColumnBlock className="column-height:unset column-count:3" style={{ height: 150 }} /> },
+          ],
+        },
+      ])}
+    >
+      <DemoSection label="column-height:12" note="Keeps each wrapped column row at a compact, explicit block height.">
+        <MultiColumnBlock className="column-height:12 column-count:3" style={{ height: 150 }} />
+      </DemoSection>
+    </PublishingCanvas>
+  );
+}
+
+export function ColumnWrapDemo() {
+  return (
+    <PublishingCanvas
+      title="column-wrap"
+      intro="Controls whether overflow columns remain inline or wrap into new block-direction rows."
+      examplesNote="Core column-wrap examples: automatic behavior, nowrap, wrap, and cascade keywords."
+      exampleGroups={publishingExampleGroups("column-wrap", [
+        {
+          note: "auto leaves the overflow direction to the browser.",
+          samples: [{ key: "auto", node: <MultiColumnBlock className="column-wrap:auto column-height:12 column-count:3" style={{ height: 150 }} /> }],
+        },
+        {
+          note: "nowrap keeps overflow columns in the inline direction; wrap creates new rows in the block direction.",
+          samples: [
+            { key: "nowrap", node: <MultiColumnBlock className="column-wrap:nowrap column-height:12 column-count:3" style={{ height: 150 }} /> },
+            { key: "wrap", node: <MultiColumnBlock className="column-wrap:wrap column-height:12 column-count:3" style={{ height: 150 }} /> },
+            { key: "variable", node: <MultiColumnBlock className="column-wrap:$wrap column-height:12 column-count:3" style={{ "--wrap": "wrap", height: 150 } as CSSProperties} /> },
+          ],
+        },
+        {
+          note: "Cascade keywords keep the overflow direction explicit while restoring inherited or initial behavior.",
+          samples: [
+            { key: "inherit", node: <MultiColumnBlock className="column-wrap:inherit column-height:12 column-count:3" style={{ height: 150 }} /> },
+            { key: "initial", node: <MultiColumnBlock className="column-wrap:initial column-height:12 column-count:3" style={{ height: 150 }} /> },
+            { key: "revert", node: <MultiColumnBlock className="column-wrap:revert column-height:12 column-count:3" style={{ height: 150 }} /> },
+            { key: "revert-layer", node: <MultiColumnBlock className="column-wrap:revert-layer column-height:12 column-count:3" style={{ height: 150 }} /> },
+            { key: "unset", node: <MultiColumnBlock className="column-wrap:unset column-height:12 column-count:3" style={{ height: 150 }} /> },
+          ],
+        },
+      ])}
+    >
+      <DemoSection label="column-wrap:wrap" note="Moves overflow columns into a new block-direction row when the current row is full.">
+        <MultiColumnBlock className="column-wrap:wrap column-height:12 column-count:3" style={{ height: 150 }} />
       </DemoSection>
     </PublishingCanvas>
   );

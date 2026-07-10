@@ -51,8 +51,8 @@ export const typography: Rule<Theme>[] = [
   ...makeStaticRules("inline-sizing", constants.inlineSizingValues),
   ...makeStaticRules("initial-letter-align", constants.initialLetterAlignValues),
   ...makeStaticRules("initial-letter-wrap", constants.initialLetterWrapValues),
-  // writing-mode: `writing-mode:` (full name only). W3C `horizontal-tb | vertical-rl | vertical-lr | sideways-rl | sideways-lr`; `normal`→`horizontal-tb` alias; `[…]`/`$var`/globals via fallback.
-  ...makeStaticRules("writing-mode", constants.writingModeValues, { valueMap: { normal: "horizontal-tb" } }),
+  // writing-mode: `writing-mode:` (full name only). W3C `horizontal-tb | vertical-rl | vertical-lr | sideways-rl | sideways-lr`; `[…]`/`$var`/globals via fallback.
+  ...makeStaticRules("writing-mode", constants.writingModeValues),
   // text-combine-upright: `text-combine-upright:` — W3C `none | all | digits <n>`; enum direct; `digits 2` via `[digits_2]`; `$var`/globals.
   ...makeStaticRules("text-combine-upright", constants.textCombineUprightValues),
   // direction: W3C `ltr | rtl`; `[…]`/`$var`/globals via fallback.

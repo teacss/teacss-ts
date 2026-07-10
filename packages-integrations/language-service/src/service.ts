@@ -10,6 +10,7 @@ import { getMatchedPositionsFromDoc } from "./core/cache";
 import type { ContextLogger } from "./core/context";
 import { ContextManager } from "./core/context";
 import { defaultSettings, type MatchedPosition, type ServerSettings, type UnoContext } from "./settings";
+import { createSegmentClassifier } from "./utils/classifier";
 import { getColorString, parseColorToRGBA } from "./utils/color";
 import { getCSS, getPrettiedCSS, getPrettiedMarkdown } from "./utils/css";
 import { isVueWithPug, shouldProvideAutocomplete, uriToFsPath } from "./utils/position";
@@ -35,10 +36,7 @@ const typeIndex = new Map(tokenSegmentTypes.map((type, i) => [type, i]));
 const modifierBit = new Map(tokenModifiers.map((modifier, i) => [modifier, 1 << i]));
 const teacssBit = modifierBit.get(TEACSS_MODIFIER) ?? 0;
 
-const colorLiteralRE = /^#(?:[0-9a-f]{3,8})$/i;
-const colorFunctionRE = /^(?:rgb|rgba|hsl|hsla|oklch|oklab|lab|lch|color)\(/i;
 const numericValueRE = /^-?(?:\d+\.?\d*|\.\d+)[a-z%]*$/i;
-const atRuleConditionRE = /^(?:media|supports|container)\b/;
 const customBlockRE = /@custom(?![\w-])[^{}]*\{([^}]*)\}/g;
 const customDeclRE = /(--[A-Za-z0-9-]+)(\s*:\s*)([^;}]*)/g;
 
@@ -68,27 +66,7 @@ function getClassifier(generator: TeacssGenerator): SegmentClassifier {
   const cached = classifierCache.get(generator);
   if (cached) return cached;
 
-  const theme = (generator.config?.theme ?? {}) as Record<string, any>;
-  const colorFamilies = new Set(Object.keys(theme.colors ?? {}));
-  const breakpoints = new Set(Object.keys(theme.breakpoint ?? theme.breakpoints ?? {}));
-
-  const classifier: SegmentClassifier = {
-    isColorValue(value) {
-      let v = value.trim();
-      if (v.startsWith("[") && v.endsWith("]")) v = v.slice(1, -1);
-      if (!v) return false;
-      if (v === "current" || v === "transparent") return true;
-      if (colorLiteralRE.test(v) || colorFunctionRE.test(v)) return true;
-      // Theme palette value, e.g. `red-500`, `gray-700/50`.
-      const family = v.split("/")[0].split("-")[0];
-      return colorFamilies.has(family);
-    },
-    isBreakpoint(condition) {
-      if (atRuleConditionRE.test(condition)) return true;
-      const name = condition.replace(/^(?:max|min)-/, "").split(/[^a-z0-9]/i)[0];
-      return breakpoints.has(name);
-    },
-  };
+  const classifier = createSegmentClassifier((generator.config?.theme ?? {}) as Record<string, unknown>);
 
   classifierCache.set(generator, classifier);
   return classifier;

@@ -2,7 +2,7 @@ import process from "node:process";
 import type { TeacssPluginContext, UserConfigDefaults } from "@teacss/core";
 import { CSS_PLACEHOLDER } from "@teacss/core";
 import transformerDirectives from "@teacss/directives";
-import { applyTransformers, createContext } from "@teacss/runtime";
+import { applyTransformerPipeline, createContext } from "@teacss/runtime";
 import type { LightningCSSOptions, Plugin, ViteDevServer, UserConfig as ViteUserConfig } from "vite";
 import type { TeacssVitePluginConfig } from "./types";
 
@@ -125,10 +125,7 @@ export function pluginTeacss<Theme extends object>(configOrPath?: TeacssVitePlug
       // extraction) and `default` ones (e.g. `@apply` in `.css`) both fire. Each
       // phase threads its output forward; a given file is normally changed by at
       // most one phase, so the last phase's sourcemap maps back to the original.
-      const pre = await applyTransformers(ctx, code, id, "pre");
-      const def = await applyTransformers(ctx, pre?.code ?? code, id, "default");
-      const post = await applyTransformers(ctx, def?.code ?? pre?.code ?? code, id, "post");
-      const transformed = post ?? def ?? pre;
+      const transformed = await applyTransformerPipeline(ctx, code, id);
       if (ctx.filter(code, id)) {
         await ctx.extract(transformed?.code ?? code, id);
       }

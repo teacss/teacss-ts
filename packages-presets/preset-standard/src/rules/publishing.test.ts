@@ -28,6 +28,13 @@ describe("multicol longhands", () => {
   assertRule("column-count:-1", "");
   assertRule("column-count:1.5", "");
 
+  assertRule("column-height:auto", ".column-height\\:auto{column-height:auto;}");
+  assertRule("column-height:12", ".column-height\\:12{column-height:12px;}");
+  assertRule("column-height:1c", ".column-height\\:1c{column-height:var(--container-1c);}");
+  assertRule("column-height:[20ch]", ".column-height\\:\\[20ch\\]{column-height:20ch;}");
+  assertRule("column-height:$height", ".column-height\\:\\$height{column-height:var(--height);}");
+  assertRule("column-height:-1", "");
+
   assertRule("column-width:auto", ".column-width\\:auto{column-width:auto;}");
   assertRule("column-width:12", ".column-width\\:12{column-width:12px;}");
   assertRule("column-width:1c", ".column-width\\:1c{column-width:var(--container-1c);}");
@@ -42,6 +49,11 @@ describe("multicol longhands", () => {
   assertRule("column-fill:$fill", ".column-fill\\:\\$fill{column-fill:var(--fill);}");
   assertRule("column-fill:inherit", ".column-fill\\:inherit{column-fill:inherit;}");
   assertRule("column-fill:even", "");
+  assertRule("column-wrap:auto", ".column-wrap\\:auto{column-wrap:auto;}");
+  assertRule("column-wrap:nowrap", ".column-wrap\\:nowrap{column-wrap:nowrap;}");
+  assertRule("column-wrap:wrap", ".column-wrap\\:wrap{column-wrap:wrap;}");
+  assertRule("column-wrap:$wrap", ".column-wrap\\:\\$wrap{column-wrap:var(--wrap);}");
+  assertRule("column-wrap:none", "");
 
   assertMerge(["columns:3", "column-count:2"], "columns:3 column-count:2");
   assertMerge(["column-count:2", "columns:3"], "columns:3");

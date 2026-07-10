@@ -5,6 +5,7 @@ import { demoSampleGridClassName, demoCompactFrameClassName as frameClassName, L
 import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
 import { groupPaletteRows } from "../_shared/PaletteReference";
 import type { RuleReferenceGroup, RuleReferenceSubgroup } from "../_shared/RuleTokenGallery";
+import { standardGeneratedReferenceRow } from "../_shared/StandardGeneratedSections";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceNaturalColumnsCss, tokenReferenceTitles } from "../_shared/StandardStorySections";
 import { isGlobalKeywordValue, referenceRows, rowsByValue } from "../_shared/tokenReferenceRows";
 import tables from "../_vocab/tables.generated.json";
@@ -267,15 +268,7 @@ function cssPropertyFromRow(row: GeneratedGuidanceRow) {
   return row.css?.match(/^([^:;]+):/)?.[1];
 }
 
-function gutterReferenceRow(className: string, css: string, guidance: ReactNode): GeneratedGuidanceRow {
-  const colonIndex = className.indexOf(":");
-  return {
-    className,
-    css,
-    guidance,
-    value: colonIndex === -1 ? className : className.slice(colonIndex + 1),
-  };
-}
+const gutterReferenceRow = standardGeneratedReferenceRow;
 
 function colorReferenceRow(property: string, value: string, cssValue: string, guidance: ReactNode) {
   return gutterReferenceRow(`${property}:${value}`, `${property}:${cssValue};`, guidance);
@@ -302,7 +295,7 @@ function gutterGuidance(property: string, value: string) {
     if (value.startsWith("$")) return "Reads the gap-rule shorthand list from a value-side CSS variable.";
   }
 
-  if (property.endsWith("-rule-inset")) {
+  if (property.includes("rule-inset")) {
     if (value === "overlap-join") return "Extends the inset through joined decoration overlaps.";
     if (value === "0" || value === "1" || value === "2") return `Uses ${value} from the spacing scale for the gap decoration inset.`;
     if (value === "1x") return "Uses the 1x spacing theme token for the gap decoration inset.";
@@ -477,6 +470,7 @@ export function GapsSourceScanAnchors() {
       <span className="rule-break:normal rule-break:none rule-break:intersection rule-column-break:normal rule-column-break:none rule-column-break:intersection rule-row-break:normal rule-row-break:none rule-row-break:intersection" />
       <span className="rule rule:$rule rule:[2px_solid_red] rule-column:[2px_solid_red] rule-column:[thin_dashed_currentColor] rule-row:[thin_dashed_currentColor] rule-row:[repeat(2,_1px_solid_red,_3px_dotted_blue)]" />
       <span className="rule-inset:2 rule-inset:1x rule-inset:[2px_4px/6px_8px] rule-column-inset:2 rule-column-inset:[2px_4px/6px_8px] rule-row-inset:2 rule-row-inset:[2px_4px/6px_8px]" />
+      <span className="rule-inset-cap:2 rule-inset-cap:[2px_4px] rule-inset-cap:[10%] rule-inset-cap:$inset rule-column-inset-cap:2 rule-row-inset-cap:$inset rule-column-inset-cap-start:2 rule-column-inset-cap-start:[10%] rule-column-inset-cap-start:$inset rule-row-inset-cap-start:[10%] rule-column-inset-cap-end:2 rule-column-inset-cap-end:[10%] rule-column-inset-cap-end:$inset rule-row-inset-cap-end:[-5px] rule-inset-junction:2 rule-inset-junction:[10%] rule-inset-junction:$inset rule-column-inset-junction:[2px_4px] rule-row-inset-junction:$inset rule-column-inset-junction-start:2 rule-row-inset-junction-start:2 rule-row-inset-junction-start:[10%] rule-row-inset-junction-start:$inset rule-column-inset-junction-end:2 rule-column-inset-junction-end:[-5px] rule-row-inset-junction-end:2 rule-row-inset-junction-end:[10%] rule-row-inset-junction-end:$inset rule-inset-start:2 rule-inset-start:[10%] rule-inset-start:$inset rule-column-inset-start:[10%] rule-row-inset-start:$inset rule-inset-end:2 rule-inset-end:[10%] rule-inset-end:$inset rule-column-inset-end:[10%] rule-row-inset-end:$inset" />
       <span className="rule-vis:normal rule-vis:all rule-vis:around rule-vis:between rule-vis:$visibility rule-column-vis:normal rule-column-vis:all rule-column-vis:around rule-column-vis:between rule-column-vis:$visibility rule-row-vis:normal rule-row-vis:all rule-row-vis:around rule-row-vis:between rule-row-vis:$visibility" />
       <span className="rule-overlap:row-over-column rule-overlap:column-over-row" />
       <span className="rule-color:red-800 rule-color:$ruleColor rule-color:[red,_blue] rule-column-color:red-800 rule-column-color:[red,_blue] rule-row-color:blue-800 rule-row-color:[repeat(2,_red,_blue)]" />
@@ -1004,6 +998,79 @@ function InsetDemo() {
       <GutterCoreExamples groups={groups} />
     </DemoCanvasWithReference>
   );
+}
+
+type InsetEndpointKind = "cap" | "cap-end" | "cap-start" | "end" | "junction" | "junction-end" | "junction-start" | "start";
+
+function insetEndpointGuide(axis: RuleAxis, kind: InsetEndpointKind) {
+  if (kind.includes("junction")) return insetGuide(axis, 8, 14, redRuleGuide);
+  if (kind.endsWith("start")) return insetGuide(axis, 12, 0, blueRuleGuide);
+  if (kind.endsWith("end")) return insetGuide(axis, 4, 0, variableRuleGuide);
+  return insetGuide(axis, 8, 0, activeRuleGuide);
+}
+
+function InsetEndpointDemo({ axis, kind, property, tokenPrefix }: { axis: RuleAxis; kind: InsetEndpointKind; property: string; tokenPrefix: string }) {
+  const groups: GapExampleGroup[] = [
+    {
+      title: "Spacing value",
+      note: `Numeric values set the ${kind} inset through the spacing scale.`,
+      samples: [{ token: `${tokenPrefix}:2`, ...insetEndpointGuide(axis, kind), mode: "spacing-endpoint" }],
+    },
+    {
+      title: "Exact length",
+      note: `Bracket syntax keeps the ${kind} inset length explicit.`,
+      samples: [{ token: `${tokenPrefix}:[10%]`, ...insetEndpointGuide(axis, kind), mode: "exact-endpoint" }],
+    },
+    {
+      title: "Variable-backed value",
+      note: `A value-side variable can provide the ${kind} inset without changing the property contract.`,
+      samples: [{ token: `${tokenPrefix}:$inset`, ...insetEndpointGuide(axis, kind), mode: "variable-endpoint" }],
+    },
+  ];
+
+  return (
+    <DemoCanvasWithReference
+      title={property}
+      intro={`Sets the ${kind} endpoint inset for ${axis === "rule" ? "both" : axis} gap decorations.`}
+      examplesNote="Core endpoint forms: spacing values, exact percentages, and variable-backed values."
+      reference={<GutterTokenReference property={property} cssKeywordValues={["overlap-join"]} themeTokenValues={["1x"]} />}
+      referenceNote={`CSS inset values, overlap-join, variables, and global keywords for ${property}.`}
+    >
+      <GutterCoreExamples groups={groups} />
+    </DemoCanvasWithReference>
+  );
+}
+
+export function RuleInsetCapDemo() {
+  return <InsetEndpointDemo axis="rule" kind="cap" property="rule-inset-cap" tokenPrefix="rule-inset-cap" />;
+}
+
+export function RuleInsetCapStartDemo() {
+  return <InsetEndpointDemo axis="column" kind="cap-start" property="rule-inset-cap-start" tokenPrefix="rule-column-inset-cap-start" />;
+}
+
+export function RuleInsetCapEndDemo() {
+  return <InsetEndpointDemo axis="column" kind="cap-end" property="rule-inset-cap-end" tokenPrefix="rule-column-inset-cap-end" />;
+}
+
+export function RuleInsetJunctionDemo() {
+  return <InsetEndpointDemo axis="rule" kind="junction" property="rule-inset-junction" tokenPrefix="rule-inset-junction" />;
+}
+
+export function RuleInsetJunctionStartDemo() {
+  return <InsetEndpointDemo axis="row" kind="junction-start" property="rule-inset-junction-start" tokenPrefix="rule-row-inset-junction-start" />;
+}
+
+export function RuleInsetJunctionEndDemo() {
+  return <InsetEndpointDemo axis="row" kind="junction-end" property="rule-inset-junction-end" tokenPrefix="rule-row-inset-junction-end" />;
+}
+
+export function RuleInsetStartDemo() {
+  return <InsetEndpointDemo axis="rule" kind="start" property="rule-inset-start" tokenPrefix="rule-inset-start" />;
+}
+
+export function RuleInsetEndDemo() {
+  return <InsetEndpointDemo axis="rule" kind="end" property="rule-inset-end" tokenPrefix="rule-inset-end" />;
 }
 
 function VisibilityItemsDemo() {

@@ -34,6 +34,8 @@ const gapReferenceValues = [...c.gapValues, "normal"] as const;
 const gapRuleValues = ["[2px_solid_red]", "[thin_dashed_currentColor]", "[repeat(2,_1px_solid_red,_3px_dotted_blue)]", "$rule", ...c.globalKeywords] as const;
 const gapRuleColorValues = [...colorValues, "[red,_blue]", "[repeat(2,_red,_blue)]", "$ruleColor"] as const;
 const gapRuleInsetValues = ["0", "1", "1x", "2", "[10%]", "[-5px]", "[2px_4px/6px_8px]", "$inset", ...c.gapRuleInsetValues] as const;
+const gapRuleInsetEndpointValues = ["0", "1", "1x", "2", "[10%]", "[-5px]", "[2px]", "$inset", ...c.gapRuleInsetValues] as const;
+const gapRuleInsetShorthandValues = [...gapRuleInsetEndpointValues, "[2px_4px]"] as const;
 const gapRuleStyleValues = [...c.borderStyleValues, "[solid,_dashed]", "[repeat(auto,_solid,_dashed)]", "$ruleStyle"] as const;
 const gapRuleVisibilityItemsValues = [...c.gapRuleVisibilityItemsValues, "$visibility"] as const;
 const gapRuleWidthValues = [...c.gapRuleWidthValues, "1", "2", "[1px,_2px]", "[repeat(2,_1px,_3px)]", "$ruleWidth"] as const;
@@ -182,6 +184,14 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "rule-inset", prefixes: ["rule-inset"], values: gapRuleInsetValues },
     { property: "rule-inset", prefixes: ["rule-column-inset"], values: gapRuleInsetValues },
     { property: "rule-inset", prefixes: ["rule-row-inset"], values: gapRuleInsetValues },
+    { property: "rule-inset-cap", prefixes: ["rule-inset-cap", "rule-column-inset-cap", "rule-row-inset-cap"], values: gapRuleInsetShorthandValues },
+    { property: "rule-inset-cap-start", prefixes: ["rule-column-inset-cap-start", "rule-row-inset-cap-start"], values: gapRuleInsetEndpointValues },
+    { property: "rule-inset-cap-end", prefixes: ["rule-column-inset-cap-end", "rule-row-inset-cap-end"], values: gapRuleInsetEndpointValues },
+    { property: "rule-inset-junction", prefixes: ["rule-inset-junction", "rule-column-inset-junction", "rule-row-inset-junction"], values: gapRuleInsetShorthandValues },
+    { property: "rule-inset-junction-start", prefixes: ["rule-column-inset-junction-start", "rule-row-inset-junction-start"], values: gapRuleInsetEndpointValues },
+    { property: "rule-inset-junction-end", prefixes: ["rule-column-inset-junction-end", "rule-row-inset-junction-end"], values: gapRuleInsetEndpointValues },
+    { property: "rule-inset-start", prefixes: ["rule-inset-start", "rule-column-inset-start", "rule-row-inset-start"], values: gapRuleInsetEndpointValues },
+    { property: "rule-inset-end", prefixes: ["rule-inset-end", "rule-column-inset-end", "rule-row-inset-end"], values: gapRuleInsetEndpointValues },
     { property: "rule-overlap", prefixes: ["rule-overlap"], values: c.ruleOverlapValues },
     { property: "rule-style", prefixes: ["rule-style"], values: gapRuleStyleValues },
     { property: "rule-style", prefixes: ["rule-column-style"], values: gapRuleStyleValues },
@@ -219,8 +229,10 @@ export const categories: Record<string, VocabGroup[]> = {
   publishing: [
     { property: "columns", prefixes: ["columns"], values: ["auto", "1", "2", "3", "4", "5", "6", "7", "8", "9", ...c.containerKeywords] },
     { property: "column-count", prefixes: ["column-count"], values: ["auto", "1", "2", "3", "4", "5"] },
+    { property: "column-height", prefixes: ["column-height"], values: ["auto", "12", "1c", "[20ch]", "$height"] },
     { property: "column-width", prefixes: ["column-width"], values: ["auto", "12", "1c", "[20ch]", "$measure"] },
     { property: "column-fill", prefixes: ["column-fill"], values: c.columnFillValues },
+    { property: "column-wrap", prefixes: ["column-wrap"], values: ["auto", "nowrap", "wrap", "$wrap", ...c.globalKeywords] },
     { property: "column-span", prefixes: ["column-span"], values: c.columnSpanValues },
     { property: "break-before", prefixes: ["break-before"], values: c.breakBeforeValues },
     { property: "break-after", prefixes: ["break-after"], values: c.breakAfterValues },

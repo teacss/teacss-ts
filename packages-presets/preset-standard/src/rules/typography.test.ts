@@ -282,7 +282,7 @@ describe("writing-mode (full name only — no abbrev)", () => {
   assertRule("writing-mode:vertical-lr", ".writing-mode\\:vertical-lr{writing-mode:vertical-lr;}");
   assertRule("writing-mode:sideways-rl", ".writing-mode\\:sideways-rl{writing-mode:sideways-rl;}");
   assertRule("writing-mode:sideways-lr", ".writing-mode\\:sideways-lr{writing-mode:sideways-lr;}");
-  assertRule("writing-mode:normal", ".writing-mode\\:normal{writing-mode:horizontal-tb;}");
+  assertRule("writing-mode:normal", "");
   assertRule("writing-mode:[vertical-rl]", ".writing-mode\\:\\[vertical-rl\\]{writing-mode:vertical-rl;}");
   assertRule("writing-mode:$x", ".writing-mode\\:\\$x{writing-mode:var(--x);}");
   assertRule("writing-mode:inherit", ".writing-mode\\:inherit{writing-mode:inherit;}");

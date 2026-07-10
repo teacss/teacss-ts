@@ -887,6 +887,126 @@ Group order:
 | `rule-inset:overlap-join` | `rule-inset:overlap-join;` |
 | … | Storybook 展示剩余 33 条生成示例 |
 
+### rule-inset-cap
+
+| 名称 | 结果 |
+|---|---|
+| `rule-inset-cap:0` | `rule-inset-cap:0;` |
+| `rule-inset-cap:1` | `rule-inset-cap:calc(var(--spacing) * 1);` |
+| `rule-inset-cap:1x` | `rule-inset-cap:var(--spacing-1x);` |
+| `rule-inset-cap:2` | `rule-inset-cap:calc(var(--spacing) * 2);` |
+| `rule-inset-cap:[10%]` | `rule-inset-cap:10%;` |
+| `rule-inset-cap:[-5px]` | `rule-inset-cap:-5px;` |
+| `rule-inset-cap:[2px]` | `rule-inset-cap:2px;` |
+| `rule-inset-cap:$inset` | `rule-inset-cap:var(--inset);` |
+| `rule-inset-cap:overlap-join` | `rule-inset-cap:overlap-join;` |
+| … | Storybook 展示剩余 36 条生成示例 |
+
+### rule-inset-cap-start
+
+| 名称 | 结果 |
+|---|---|
+| `rule-column-inset-cap-start:0` | `column-rule-inset-cap-start:0;` |
+| `rule-column-inset-cap-start:1` | `column-rule-inset-cap-start:calc(var(--spacing) * 1);` |
+| `rule-column-inset-cap-start:1x` | `column-rule-inset-cap-start:var(--spacing-1x);` |
+| `rule-column-inset-cap-start:2` | `column-rule-inset-cap-start:calc(var(--spacing) * 2);` |
+| `rule-column-inset-cap-start:[10%]` | `column-rule-inset-cap-start:10%;` |
+| `rule-column-inset-cap-start:[-5px]` | `column-rule-inset-cap-start:-5px;` |
+| `rule-column-inset-cap-start:[2px]` | `column-rule-inset-cap-start:2px;` |
+| `rule-column-inset-cap-start:$inset` | `column-rule-inset-cap-start:var(--inset);` |
+| `rule-column-inset-cap-start:overlap-join` | `column-rule-inset-cap-start:overlap-join;` |
+| … | Storybook 展示剩余 19 条生成示例 |
+
+### rule-inset-cap-end
+
+| 名称 | 结果 |
+|---|---|
+| `rule-column-inset-cap-end:0` | `column-rule-inset-cap-end:0;` |
+| `rule-column-inset-cap-end:1` | `column-rule-inset-cap-end:calc(var(--spacing) * 1);` |
+| `rule-column-inset-cap-end:1x` | `column-rule-inset-cap-end:var(--spacing-1x);` |
+| `rule-column-inset-cap-end:2` | `column-rule-inset-cap-end:calc(var(--spacing) * 2);` |
+| `rule-column-inset-cap-end:[10%]` | `column-rule-inset-cap-end:10%;` |
+| `rule-column-inset-cap-end:[-5px]` | `column-rule-inset-cap-end:-5px;` |
+| `rule-column-inset-cap-end:[2px]` | `column-rule-inset-cap-end:2px;` |
+| `rule-column-inset-cap-end:$inset` | `column-rule-inset-cap-end:var(--inset);` |
+| `rule-column-inset-cap-end:overlap-join` | `column-rule-inset-cap-end:overlap-join;` |
+| … | Storybook 展示剩余 19 条生成示例 |
+
+### rule-inset-junction
+
+| 名称 | 结果 |
+|---|---|
+| `rule-inset-junction:0` | `rule-inset-junction:0;` |
+| `rule-inset-junction:1` | `rule-inset-junction:calc(var(--spacing) * 1);` |
+| `rule-inset-junction:1x` | `rule-inset-junction:var(--spacing-1x);` |
+| `rule-inset-junction:2` | `rule-inset-junction:calc(var(--spacing) * 2);` |
+| `rule-inset-junction:[10%]` | `rule-inset-junction:10%;` |
+| `rule-inset-junction:[-5px]` | `rule-inset-junction:-5px;` |
+| `rule-inset-junction:[2px]` | `rule-inset-junction:2px;` |
+| `rule-inset-junction:$inset` | `rule-inset-junction:var(--inset);` |
+| `rule-inset-junction:overlap-join` | `rule-inset-junction:overlap-join;` |
+| … | Storybook 展示剩余 36 条生成示例 |
+
+### rule-inset-junction-start
+
+| 名称 | 结果 |
+|---|---|
+| `rule-column-inset-junction-start:0` | `column-rule-inset-junction-start:0;` |
+| `rule-column-inset-junction-start:1` | `column-rule-inset-junction-start:calc(var(--spacing) * 1);` |
+| `rule-column-inset-junction-start:1x` | `column-rule-inset-junction-start:var(--spacing-1x);` |
+| `rule-column-inset-junction-start:2` | `column-rule-inset-junction-start:calc(var(--spacing) * 2);` |
+| `rule-column-inset-junction-start:[10%]` | `column-rule-inset-junction-start:10%;` |
+| `rule-column-inset-junction-start:[-5px]` | `column-rule-inset-junction-start:-5px;` |
+| `rule-column-inset-junction-start:[2px]` | `column-rule-inset-junction-start:2px;` |
+| `rule-column-inset-junction-start:$inset` | `column-rule-inset-junction-start:var(--inset);` |
+| `rule-column-inset-junction-start:overlap-join` | `column-rule-inset-junction-start:overlap-join;` |
+| … | Storybook 展示剩余 19 条生成示例 |
+
+### rule-inset-junction-end
+
+| 名称 | 结果 |
+|---|---|
+| `rule-column-inset-junction-end:0` | `column-rule-inset-junction-end:0;` |
+| `rule-column-inset-junction-end:1` | `column-rule-inset-junction-end:calc(var(--spacing) * 1);` |
+| `rule-column-inset-junction-end:1x` | `column-rule-inset-junction-end:var(--spacing-1x);` |
+| `rule-column-inset-junction-end:2` | `column-rule-inset-junction-end:calc(var(--spacing) * 2);` |
+| `rule-column-inset-junction-end:[10%]` | `column-rule-inset-junction-end:10%;` |
+| `rule-column-inset-junction-end:[-5px]` | `column-rule-inset-junction-end:-5px;` |
+| `rule-column-inset-junction-end:[2px]` | `column-rule-inset-junction-end:2px;` |
+| `rule-column-inset-junction-end:$inset` | `column-rule-inset-junction-end:var(--inset);` |
+| `rule-column-inset-junction-end:overlap-join` | `column-rule-inset-junction-end:overlap-join;` |
+| … | Storybook 展示剩余 19 条生成示例 |
+
+### rule-inset-start
+
+| 名称 | 结果 |
+|---|---|
+| `rule-inset-start:0` | `rule-inset-start:0;` |
+| `rule-inset-start:1` | `rule-inset-start:calc(var(--spacing) * 1);` |
+| `rule-inset-start:1x` | `rule-inset-start:var(--spacing-1x);` |
+| `rule-inset-start:2` | `rule-inset-start:calc(var(--spacing) * 2);` |
+| `rule-inset-start:[10%]` | `rule-inset-start:10%;` |
+| `rule-inset-start:[-5px]` | `rule-inset-start:-5px;` |
+| `rule-inset-start:[2px]` | `rule-inset-start:2px;` |
+| `rule-inset-start:$inset` | `rule-inset-start:var(--inset);` |
+| `rule-inset-start:overlap-join` | `rule-inset-start:overlap-join;` |
+| … | Storybook 展示剩余 33 条生成示例 |
+
+### rule-inset-end
+
+| 名称 | 结果 |
+|---|---|
+| `rule-inset-end:0` | `rule-inset-end:0;` |
+| `rule-inset-end:1` | `rule-inset-end:calc(var(--spacing) * 1);` |
+| `rule-inset-end:1x` | `rule-inset-end:var(--spacing-1x);` |
+| `rule-inset-end:2` | `rule-inset-end:calc(var(--spacing) * 2);` |
+| `rule-inset-end:[10%]` | `rule-inset-end:10%;` |
+| `rule-inset-end:[-5px]` | `rule-inset-end:-5px;` |
+| `rule-inset-end:[2px]` | `rule-inset-end:2px;` |
+| `rule-inset-end:$inset` | `rule-inset-end:var(--inset);` |
+| `rule-inset-end:overlap-join` | `rule-inset-end:overlap-join;` |
+| … | Storybook 展示剩余 33 条生成示例 |
+
 ### rule-overlap
 
 | 名称 | 结果 |
@@ -1158,6 +1278,16 @@ Group order:
 | `column-count:4` | `column-count:4;` |
 | `column-count:5` | `column-count:5;` |
 
+### column-height
+
+| 名称 | 结果 |
+|---|---|
+| `column-height:auto` | `column-height:auto;` |
+| `column-height:12` | `column-height:12px;` |
+| `column-height:1c` | `column-height:var(--container-1c);` |
+| `column-height:[20ch]` | `column-height:20ch;` |
+| `column-height:$height` | `column-height:var(--height);` |
+
 ### column-width
 
 | 名称 | 结果 |
@@ -1180,6 +1310,20 @@ Group order:
 | `column-fill:revert` | `column-fill:revert;` |
 | `column-fill:revert-layer` | `column-fill:revert-layer;` |
 | `column-fill:unset` | `column-fill:unset;` |
+
+### column-wrap
+
+| 名称 | 结果 |
+|---|---|
+| `column-wrap:auto` | `column-wrap:auto;` |
+| `column-wrap:nowrap` | `column-wrap:nowrap;` |
+| `column-wrap:wrap` | `column-wrap:wrap;` |
+| `column-wrap:$wrap` | `column-wrap:var(--wrap);` |
+| `column-wrap:inherit` | `column-wrap:inherit;` |
+| `column-wrap:initial` | `column-wrap:initial;` |
+| `column-wrap:revert` | `column-wrap:revert;` |
+| `column-wrap:revert-layer` | `column-wrap:revert-layer;` |
+| `column-wrap:unset` | `column-wrap:unset;` |
 
 ### column-span
 
@@ -2842,7 +2986,6 @@ Group order:
 | `writing-mode:vertical-lr` | `writing-mode:vertical-lr;` |
 | `writing-mode:sideways-rl` | `writing-mode:sideways-rl;` |
 | `writing-mode:sideways-lr` | `writing-mode:sideways-lr;` |
-| `writing-mode:normal` | `writing-mode:horizontal-tb;` |
 
 ### direction
 

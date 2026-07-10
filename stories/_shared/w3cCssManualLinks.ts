@@ -2,6 +2,8 @@
 // official CSS all-properties index JSON used by w3cCssPropertyLinks.generated.
 export const w3cCssManualPropertyLinks: Record<string, string> = {
   "@keyframes": "https://www.w3.org/TR/css-animations-1/#keyframes",
+  "column-height": "https://www.w3.org/TR/css-multicol-2/#propdef-column-height",
+  "column-wrap": "https://www.w3.org/TR/css-multicol-2/#propdef-column-wrap",
   "field-sizing": "https://www.w3.org/TR/css-forms-1/#propdef-field-sizing",
   "font-smooth": "https://www.w3.org/TR/2001/WD-css3-fonts-20010731/#propdef-font-smooth",
   "paint-order": "https://www.w3.org/TR/SVG2/painting.html#PaintOrder",

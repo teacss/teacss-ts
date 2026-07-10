@@ -7,8 +7,10 @@ import {
   BoxDecorationBreakPublishingDemo,
   ColumnCountDemo,
   ColumnFillDemo,
+  ColumnHeightDemo,
   ColumnSpanPublishingDemo,
   ColumnWidthDemo,
+  ColumnWrapDemo,
   FootnoteDisplayPublishingDemo,
   FootnotePolicyPublishingDemo,
   OrphansDemo,
@@ -64,6 +66,36 @@ describe("ColumnWidthDemo", () => {
     expect(html.includes("column-width:unset")).toEqual(true);
     expect(html.includes('data-family="supported-forms"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="column-width"')).toEqual(true);
+  });
+});
+
+describe("ColumnHeightDemo", () => {
+  it("organizes automatic, generated, dynamic, and cascade height forms", () => {
+    const html = renderToStaticMarkup(<ColumnHeightDemo />);
+
+    expect(html.includes(">Automatic column height</h4>")).toEqual(true);
+    expect(html.includes(">Generated column heights</h4>")).toEqual(true);
+    expect(html.includes(">Dynamic column height</h4>")).toEqual(true);
+    expect(html.includes("column-height:12")).toEqual(true);
+    expect(html.includes("column-height:1c")).toEqual(true);
+    expect(html.includes("column-height:[20ch]")).toEqual(true);
+    expect(html.includes("column-height:$height")).toEqual(true);
+    expect(html.includes("column-height:inherit")).toEqual(true);
+    expect(html.includes('data-reference-subgroup="column-height"')).toEqual(true);
+  });
+});
+
+describe("ColumnWrapDemo", () => {
+  it("organizes automatic, direction, dynamic, and cascade wrap forms", () => {
+    const html = renderToStaticMarkup(<ColumnWrapDemo />);
+
+    expect(html.includes(">Column overflow direction</h4>")).toEqual(true);
+    expect(html.includes("column-wrap:auto")).toEqual(true);
+    expect(html.includes("column-wrap:nowrap")).toEqual(true);
+    expect(html.includes("column-wrap:wrap")).toEqual(true);
+    expect(html.includes("column-wrap:$wrap")).toEqual(true);
+    expect(html.includes("column-wrap:inherit")).toEqual(true);
+    expect(html.includes('data-reference-subgroup="column-wrap"')).toEqual(true);
   });
 });
 

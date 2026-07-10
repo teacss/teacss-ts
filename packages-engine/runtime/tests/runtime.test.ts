@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { applyTransformers, createContext, defaultFilesystemGlobs, defaultPipelineInclude } from "../src/index";
+import { applyTransformerPipeline, applyTransformers, createContext, defaultFilesystemGlobs, defaultPipelineInclude } from "../src/index";
 
 describe("defaults", () => {
   it("pipeline include matches common source files", () => {
@@ -32,5 +32,19 @@ describe("applyTransformers", () => {
   it("skips transformers whose enforce phase does not match", async () => {
     const ctx = ctxWith([{ enforce: "pre", transform: (s: any) => s.append("X") }]);
     expect(await applyTransformers(ctx, "a", "a.ts", "default")).toBeUndefined();
+  });
+
+  it("threads transformed code through pre, default, and post phases", async () => {
+    const ctx = ctxWith([
+      { enforce: "pre", transform: (s: any) => s.append("P") },
+      { enforce: "default", transform: (s: any) => s.append("D") },
+      { enforce: "post", transform: (s: any) => s.append("S") },
+    ]);
+    const res = await applyTransformerPipeline(ctx, "a", "a.ts");
+    expect(res?.code).toBe("aPDS");
+  });
+
+  it("returns undefined when the three-phase pipeline makes no change", async () => {
+    expect(await applyTransformerPipeline(ctxWith([]), "a", "a.ts")).toBeUndefined();
   });
 });

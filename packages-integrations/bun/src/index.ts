@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import process from "node:process";
 import type { UserConfig, UserConfigDefaults } from "@teacss/core";
 import transformerDirectives from "@teacss/directives";
-import { applyTransformers, createContext, defaultFilesystemGlobs } from "@teacss/runtime";
+import { applyTransformerPipeline, createContext, defaultFilesystemGlobs } from "@teacss/runtime";
 import type { BunPlugin } from "bun";
 import { glob } from "tinyglobby";
 
@@ -59,10 +59,8 @@ export function pluginTeacss(configOrPath?: UserConfig<object> | string, default
       // Every `.css` → inline the authoring directives.
       build.onLoad({ filter: CSS_RE }, async (args) => {
         const code = await readFile(args.path, "utf8");
-        const pre = await applyTransformers(ctx, code, args.path, "pre");
-        const def = await applyTransformers(ctx, pre?.code ?? code, args.path, "default");
-        const post = await applyTransformers(ctx, def?.code ?? pre?.code ?? code, args.path, "post");
-        return { contents: (post ?? def ?? pre)?.code ?? code, loader: "css" };
+        const transformed = await applyTransformerPipeline(ctx, code, args.path);
+        return { contents: transformed?.code ?? code, loader: "css" };
       });
     },
   };

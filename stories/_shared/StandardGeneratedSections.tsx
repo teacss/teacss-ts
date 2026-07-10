@@ -5,7 +5,7 @@ import { type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGu
 import type { PaletteSwatchRow } from "./PaletteReference";
 import type { RuleReferenceGroup, RuleReferenceSubgroup } from "./RuleTokenGallery";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "./StandardStorySections";
-import { isGlobalKeywordValue, referenceRows, withAdditionalRows } from "./tokenReferenceRows";
+import { isGlobalKeywordValue, referenceRows, tokenValueFromClassName, withAdditionalRows } from "./tokenReferenceRows";
 
 type DataAttribute = `data-${string}`;
 
@@ -59,12 +59,11 @@ type StandardGeneratedDemoProps = {
 };
 
 export function standardGeneratedReferenceRow(className: string, css: string, guidance: ReactNode): GeneratedGuidanceRow {
-  const colonIndex = className.indexOf(":");
   return {
     className,
     css,
     guidance,
-    value: colonIndex === -1 ? className : className.slice(colonIndex + 1),
+    value: tokenValueFromClassName(className),
   };
 }
 

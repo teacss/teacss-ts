@@ -194,11 +194,28 @@ describe("CSS Gaps decoration visibility items", () => {
   assertMerge(["rule-row-vis:all", "rule-row-vis:between"], "rule-row-vis:between");
 });
 
-describe("unsupported CSS Gaps decoration inset endpoints", () => {
-  assertRule("rule-column-inset-cap-start:2", "");
-  assertRule("rule-row-inset-junction-start:[-5px]", "");
+describe("CSS Gaps decoration inset endpoint controls", () => {
+  assertRule("rule-inset-cap:2", ".rule-inset-cap\\:2{rule-inset-cap:calc(var(--spacing) * 2);}");
+  assertRule("rule-column-inset-cap:[2px_4px]", ".rule-column-inset-cap\\:\\[2px_4px\\]{column-rule-inset-cap:2px 4px;}");
+  assertRule("rule-row-inset-cap:$inset", ".rule-row-inset-cap\\:\\$inset{row-rule-inset-cap:var(--inset);}");
+  assertRule("rule-column-inset-cap-start:2", ".rule-column-inset-cap-start\\:2{column-rule-inset-cap-start:calc(var(--spacing) * 2);}");
+  assertRule("rule-row-inset-cap-start:[-5px]", ".rule-row-inset-cap-start\\:\\[-5px\\]{row-rule-inset-cap-start:-5px;}");
+  assertRule("rule-column-inset-cap-end:2", ".rule-column-inset-cap-end\\:2{column-rule-inset-cap-end:calc(var(--spacing) * 2);}");
+  assertRule("rule-row-inset-cap-end:[10%]", ".rule-row-inset-cap-end\\:\\[10\\%\\]{row-rule-inset-cap-end:10%;}");
+  assertRule("rule-inset-junction:2", ".rule-inset-junction\\:2{rule-inset-junction:calc(var(--spacing) * 2);}");
+  assertRule("rule-column-inset-junction:[2px_4px]", ".rule-column-inset-junction\\:\\[2px_4px\\]{column-rule-inset-junction:2px 4px;}");
+  assertRule("rule-row-inset-junction:$inset", ".rule-row-inset-junction\\:\\$inset{row-rule-inset-junction:var(--inset);}");
+  assertRule("rule-column-inset-junction-start:2", ".rule-column-inset-junction-start\\:2{column-rule-inset-junction-start:calc(var(--spacing) * 2);}");
+  assertRule("rule-row-inset-junction-start:[-5px]", ".rule-row-inset-junction-start\\:\\[-5px\\]{row-rule-inset-junction-start:-5px;}");
+  assertRule("rule-column-inset-junction-end:2", ".rule-column-inset-junction-end\\:2{column-rule-inset-junction-end:calc(var(--spacing) * 2);}");
+  assertRule("rule-row-inset-junction-end:[10%]", ".rule-row-inset-junction-end\\:\\[10\\%\\]{row-rule-inset-junction-end:10%;}");
+  assertRule("rule-inset-start:2", ".rule-inset-start\\:2{rule-inset-start:calc(var(--spacing) * 2);}");
+  assertRule("rule-column-inset-start:[2px]", ".rule-column-inset-start\\:\\[2px\\]{column-rule-inset-start:2px;}");
+  assertRule("rule-row-inset-start:$inset", ".rule-row-inset-start\\:\\$inset{row-rule-inset-start:var(--inset);}");
+  assertRule("rule-inset-end:2", ".rule-inset-end\\:2{rule-inset-end:calc(var(--spacing) * 2);}");
+  assertRule("rule-column-inset-end:[2px]", ".rule-column-inset-end\\:\\[2px\\]{column-rule-inset-end:2px;}");
+  assertRule("rule-row-inset-end:$inset", ".rule-row-inset-end\\:\\$inset{row-rule-inset-end:var(--inset);}");
   assertRule("column-rule-inset-junction-start:[10%]", "");
-  assertRule("rule-inset-cap:2", "");
 });
 
 describe("CSS Gaps decoration overlap", () => {

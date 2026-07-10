@@ -5,6 +5,7 @@
 // so we pre-tokenize here, mirroring scripts/gen-vocab.mjs. Run: bun run gen:syntax
 import { readFileSync, writeFileSync } from "node:fs";
 import { createGenerator } from "../packages-engine/core/src/index.ts";
+import { createSegmentClassifier } from "../packages-integrations/language-service/src/utils/classifier.ts";
 import { getTokenSegments } from "../packages-integrations/language-service/src/utils/tokenSegments.ts";
 import { presetStandard } from "../packages-presets/preset-standard/src/index.ts";
 import { SECTIONS } from "../stories/syntax/syntax.examples.ts";
@@ -14,24 +15,7 @@ const g = await createGenerator({ presets: [presetStandard()] });
 const OUT = "stories/syntax/segments.generated.json";
 const check = process.argv.includes("--check");
 const theme = g.config?.theme ?? {};
-const colorFamilies = new Set(Object.keys(theme.colors ?? {}));
-const breakpoints = new Set(Object.keys(theme.breakpoint ?? theme.breakpoints ?? {}));
-const hexRE = /^#(?:[0-9a-f]{3,8})$/i;
-const fnRE = /^(?:rgb|rgba|hsl|hsla|oklch|oklab|lab|lch|color)\(/i;
-const classify = {
-  isColorValue(value) {
-    let v = value.trim();
-    if (v.startsWith("[") && v.endsWith("]")) v = v.slice(1, -1);
-    if (!v) return false;
-    if (v === "current" || v === "transparent") return true;
-    if (hexRE.test(v) || fnRE.test(v)) return true;
-    return colorFamilies.has(v.split("/")[0].split("-")[0]);
-  },
-  isBreakpoint(condition) {
-    if (/^(?:media|supports|container)\b/.test(condition)) return true;
-    return breakpoints.has(condition.replace(/^(?:max|min)-/, "").split(/[^a-z0-9]/i)[0]);
-  },
-};
+const classify = createSegmentClassifier(theme);
 
 // Map a token segment (type + modifier) to a stable color role. The story owns
 // the palette, so re-theming never needs a regenerate.

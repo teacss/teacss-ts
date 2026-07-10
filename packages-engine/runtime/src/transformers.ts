@@ -40,3 +40,18 @@ export async function applyTransformers(ctx: TeacssPluginContext, original: stri
     };
   }
 }
+
+/** Run source transformers in their stable pre → default → post order. */
+export async function applyTransformerPipeline(ctx: TeacssPluginContext, original: string, id: string) {
+  let code = original;
+  let result: Awaited<ReturnType<typeof applyTransformers>>;
+
+  for (const enforce of ["pre", "default", "post"] as const) {
+    const next = await applyTransformers(ctx, code, id, enforce);
+    if (!next) continue;
+    code = next.code;
+    result = next;
+  }
+
+  return result;
+}

@@ -8,6 +8,41 @@ function spacingScale(theme: Theme, size: string): string | number | undefined {
   return resolveThemeVariable(theme, "spacing", size) ?? h.bracket.cssvar.spacing.global.rem(size);
 }
 
+function insetValue(theme: Theme, value: string, allowPair: boolean): string | number | undefined {
+  if (!allowPair && value.startsWith("[") && value.includes("_")) return undefined;
+  return spacingScale(theme, value);
+}
+
+const insetShorthandDefinitions = [
+  ["rule-inset-cap", "rule-inset-cap", /^rule-inset-cap:(.+)$/],
+  ["rule-column-inset-cap", "column-rule-inset-cap", /^rule-column-inset-cap:(.+)$/],
+  ["rule-row-inset-cap", "row-rule-inset-cap", /^rule-row-inset-cap:(.+)$/],
+  ["rule-inset-junction", "rule-inset-junction", /^rule-inset-junction:(.+)$/],
+  ["rule-column-inset-junction", "column-rule-inset-junction", /^rule-column-inset-junction:(.+)$/],
+  ["rule-row-inset-junction", "row-rule-inset-junction", /^rule-row-inset-junction:(.+)$/],
+] as const;
+
+const insetEndpointDefinitions = [
+  ["rule-column-inset-cap-start", "column-rule-inset-cap-start", /^rule-column-inset-cap-start:(.+)$/],
+  ["rule-row-inset-cap-start", "row-rule-inset-cap-start", /^rule-row-inset-cap-start:(.+)$/],
+  ["rule-column-inset-cap-end", "column-rule-inset-cap-end", /^rule-column-inset-cap-end:(.+)$/],
+  ["rule-row-inset-cap-end", "row-rule-inset-cap-end", /^rule-row-inset-cap-end:(.+)$/],
+  ["rule-column-inset-junction-start", "column-rule-inset-junction-start", /^rule-column-inset-junction-start:(.+)$/],
+  ["rule-row-inset-junction-start", "row-rule-inset-junction-start", /^rule-row-inset-junction-start:(.+)$/],
+  ["rule-column-inset-junction-end", "column-rule-inset-junction-end", /^rule-column-inset-junction-end:(.+)$/],
+  ["rule-row-inset-junction-end", "row-rule-inset-junction-end", /^rule-row-inset-junction-end:(.+)$/],
+  ["rule-inset-start", "rule-inset-start", /^rule-inset-start:(.+)$/],
+  ["rule-column-inset-start", "column-rule-inset-start", /^rule-column-inset-start:(.+)$/],
+  ["rule-row-inset-start", "row-rule-inset-start", /^rule-row-inset-start:(.+)$/],
+  ["rule-inset-end", "rule-inset-end", /^rule-inset-end:(.+)$/],
+  ["rule-column-inset-end", "column-rule-inset-end", /^rule-column-inset-end:(.+)$/],
+  ["rule-row-inset-end", "row-rule-inset-end", /^rule-row-inset-end:(.+)$/],
+] as const;
+
+function insetEndpointRules(token: string, property: string, matcher: RegExp, allowPair = false): Rule<Theme>[] {
+  return [...makeStaticRules(token, constants.gapRuleInsetValues, { property }), [matcher, (([, v]: string[], { theme }: RuleContext<Theme>) => ({ [property]: insetValue(theme, v, allowPair) })) as never, { autocomplete: `${token}:<num>` }]];
+}
+
 /**
  * CSS Gaps Level 1 gap and gap decoration utilities. Aggregate `rule*`
  * shorthands apply the same decoration value to both column and row rules.
@@ -52,6 +87,9 @@ export const gutters: Rule<Theme>[] = [
   [/^rule-inset:(.+)$/, (([, v]: string[], { theme }: RuleContext<Theme>) => ({ "rule-inset": spacingScale(theme, v) })) as never, { autocomplete: "rule-inset:<num>" }],
   [/^rule-column-inset:(.+)$/, (([, v]: string[], { theme }: RuleContext<Theme>) => ({ "column-rule-inset": spacingScale(theme, v) })) as never, { autocomplete: "rule-column-inset:<num>" }],
   [/^rule-row-inset:(.+)$/, (([, v]: string[], { theme }: RuleContext<Theme>) => ({ "row-rule-inset": spacingScale(theme, v) })) as never, { autocomplete: "rule-row-inset:<num>" }],
+
+  ...insetShorthandDefinitions.flatMap(([token, property, matcher]) => insetEndpointRules(token, property, matcher, true)),
+  ...insetEndpointDefinitions.flatMap(([token, property, matcher]) => insetEndpointRules(token, property, matcher)),
 
   [/^rule-vis:(.+)$/, ([, v]) => ({ "rule-visibility-items": h.bracket.cssvar(v) }), { autocomplete: "rule-vis:[]" }],
   [/^rule-column-vis:(.+)$/, ([, v]) => ({ "column-rule-visibility-items": h.bracket.cssvar(v) }), { autocomplete: "rule-column-vis:[]" }],

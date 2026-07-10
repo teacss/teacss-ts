@@ -3,6 +3,7 @@ import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
 import { demoSampleGrid } from "../_shared/DemoPrimitives";
 import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
 import type { RuleReferenceGroup } from "../_shared/RuleTokenGallery";
+import { standardGeneratedReferenceRow } from "../_shared/StandardGeneratedSections";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
 import { globalKeywordValues, isGlobalKeywordValue, referenceRows, rowsByValue, withAdditionalRows } from "../_shared/tokenReferenceRows";
 import tables from "../_vocab/tables.generated.json";
@@ -25,15 +26,7 @@ function animationFallbackGuidance(property: string, value: string) {
   return `Sets ${property} to ${value}.`;
 }
 
-export function animationReferenceRow(className: string, css: string, guidance: ReactNode): GeneratedGuidanceRow {
-  const colonIndex = className.indexOf(":");
-  return {
-    className,
-    css,
-    guidance,
-    value: colonIndex === -1 ? className : className.slice(colonIndex + 1),
-  };
-}
+export const animationReferenceRow = standardGeneratedReferenceRow;
 
 export function animationGlobalKeywordRows(prefix: string, cssProperty: string) {
   return globalKeywordValues.map((value) => animationReferenceRow(`${prefix}:${value}`, `${cssProperty}:${value};`, cascadeGuidance(cssProperty, value)));

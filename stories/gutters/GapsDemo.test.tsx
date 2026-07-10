@@ -1,6 +1,23 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { RuleBreakDemo, RuleColorDemo, RuleDemo, RuleInsetDemo, RuleOverlapDemo, RuleStyleDemo, RuleVisibilityItemsDemo, RuleWidthDemo } from "./GapsDemo";
+import {
+  RuleBreakDemo,
+  RuleColorDemo,
+  RuleDemo,
+  RuleInsetCapDemo,
+  RuleInsetCapEndDemo,
+  RuleInsetCapStartDemo,
+  RuleInsetDemo,
+  RuleInsetEndDemo,
+  RuleInsetJunctionDemo,
+  RuleInsetJunctionEndDemo,
+  RuleInsetJunctionStartDemo,
+  RuleInsetStartDemo,
+  RuleOverlapDemo,
+  RuleStyleDemo,
+  RuleVisibilityItemsDemo,
+  RuleWidthDemo,
+} from "./GapsDemo";
 
 function countOccurrences(source: string, needle: string) {
   return source.split(needle).length - 1;
@@ -50,6 +67,32 @@ describe("RuleInsetDemo", () => {
     expect(html.includes('data-reference-subgroup="column-rule-inset"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="row-rule-inset"')).toEqual(true);
     expect(html.includes('data-inset-overlay=""')).toEqual(true);
+  });
+});
+
+describe("Rule inset endpoint demos", () => {
+  it("publishes the generic and axis-aware inset endpoint contracts", () => {
+    const cap = renderToStaticMarkup(<RuleInsetCapDemo />);
+    const capStart = renderToStaticMarkup(<RuleInsetCapStartDemo />);
+    const capEnd = renderToStaticMarkup(<RuleInsetCapEndDemo />);
+    const junction = renderToStaticMarkup(<RuleInsetJunctionDemo />);
+    const junctionStart = renderToStaticMarkup(<RuleInsetJunctionStartDemo />);
+    const junctionEnd = renderToStaticMarkup(<RuleInsetJunctionEndDemo />);
+    const start = renderToStaticMarkup(<RuleInsetStartDemo />);
+    const end = renderToStaticMarkup(<RuleInsetEndDemo />);
+
+    expect(cap.includes("rule-inset-cap:2")).toEqual(true);
+    expect(cap.includes("rule-column-inset-cap:[10%]")).toEqual(true);
+    expect(cap.includes("rule-row-inset-cap:$inset")).toEqual(true);
+    expect(capStart.includes("rule-column-inset-cap-start:2")).toEqual(true);
+    expect(capEnd.includes("rule-column-inset-cap-end:[10%]")).toEqual(true);
+    expect(junction.includes("rule-inset-junction:2")).toEqual(true);
+    expect(junctionStart.includes("rule-row-inset-junction-start:2")).toEqual(true);
+    expect(junctionEnd.includes("rule-row-inset-junction-end:[10%]")).toEqual(true);
+    expect(start.includes("rule-inset-start:2")).toEqual(true);
+    expect(end.includes("rule-inset-end:$inset")).toEqual(true);
+    expect(cap.includes('data-gutter-example-list=""')).toEqual(true);
+    expect(start.includes('data-gutter-example-list=""')).toEqual(true);
   });
 });
 

@@ -5,7 +5,7 @@ import { demoSampleGrid, LabeledSample } from "../_shared/DemoPrimitives";
 import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
 import { groupPaletteRows } from "../_shared/PaletteReference";
 import type { RuleReferenceGroup, RuleReferenceSubgroup } from "../_shared/RuleTokenGallery";
-import { StandardGeneratedDemo, StandardGeneratedTokenReference } from "../_shared/StandardGeneratedSections";
+import { StandardGeneratedDemo, StandardGeneratedTokenReference, standardGeneratedReferenceRow } from "../_shared/StandardGeneratedSections";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceNaturalColumnsCss, tokenReferenceTitles } from "../_shared/StandardStorySections";
 import { BrowserGatedCssNote } from "../_shared/SupportNotes";
 import { globalKeywordValues, isGlobalKeywordValue, referenceRows, tokenValueFromClassName, withAdditionalRows } from "../_shared/tokenReferenceRows";
@@ -637,14 +637,7 @@ function cssPropertyReferenceGroups(anchorPrefix: string, groups: readonly (Rule
   return <TokenReferenceGroups anchorPrefix={anchorPrefix} groupDataAttribute="data-family" groups={groups.filter((group): group is RuleReferenceGroup => group != null)} />;
 }
 
-function borderReferenceRow(className: string, css: string, guidance: ReactNode): GeneratedGuidanceRow {
-  return {
-    className,
-    css,
-    guidance,
-    value: tokenValueFromClassName(className),
-  };
-}
+const borderReferenceRow = standardGeneratedReferenceRow;
 
 function borderInputRow(prefix: string, property: string, value: string, cssValue: string, guidance: ReactNode): GeneratedGuidanceRow {
   return borderReferenceRow(`${prefix}:${value}`, `${property}:${cssValue};`, guidance);
@@ -1078,14 +1071,7 @@ export function BorderShapeDemo() {
   );
 }
 
-function outlineReferenceRow(className: string, css: string, guidance: ReactNode): GeneratedGuidanceRow {
-  return {
-    className,
-    css,
-    guidance,
-    value: tokenValueFromClassName(className),
-  };
-}
+const outlineReferenceRow = standardGeneratedReferenceRow;
 
 function outlineReferenceGroup(title: string, dataValue: string, property: string, rows: readonly GeneratedGuidanceRow[]): RuleReferenceGroup | null {
   if (!rows.length) return null;

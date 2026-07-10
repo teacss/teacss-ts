@@ -5,6 +5,7 @@ import { demoSampleGrid, LabeledSample } from "../_shared/DemoPrimitives";
 import { type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
 import { groupPaletteRows } from "../_shared/PaletteReference";
 import { type RuleReferenceGroup, ruleFrame } from "../_shared/RuleTokenGallery";
+import { standardGeneratedReferenceRow } from "../_shared/StandardGeneratedSections";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceNaturalColumnsCss, tokenReferenceTitles } from "../_shared/StandardStorySections";
 import { globalKeywordValues, isGlobalKeywordValue, referenceRows, rowsByValue, withAdditionalRows } from "../_shared/tokenReferenceRows";
 import tables from "../_vocab/tables.generated.json";
@@ -154,15 +155,7 @@ function backdropFilterKeywordGuidance(value: string) {
   return cascadeGuidance("backdrop-filter", value);
 }
 
-function filterReferenceRow(className: string, css: string, guidance: ReactNode): FilterDemoRow {
-  const colonIndex = className.indexOf(":");
-  return {
-    className,
-    css,
-    guidance,
-    value: colonIndex === -1 ? className : className.slice(colonIndex + 1),
-  };
-}
+const filterReferenceRow = standardGeneratedReferenceRow;
 
 function filterCss(property: "filter" | "backdrop-filter", value: string) {
   if (property === "backdrop-filter") return `-webkit-backdrop-filter:${value};backdrop-filter:${value};`;

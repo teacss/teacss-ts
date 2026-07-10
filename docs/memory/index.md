@@ -19,4 +19,4 @@ This folder stores durable project notes explicitly requested by the user or dis
 - [Linear gradient direction uses `g-to`](gradient-linear-direction.md): side/corner and angle directions share one `g-to:*` component; the standalone `g-angle:*` component is removed.
 - [Mask Border Not Provided](mask-border-not-provided.md): mask-border utilities are not provided because Chromium lacks standard property support.
 - [Chromium-unsupported properties are not provided](chromium-unsupported-properties-not-provided.md): utilities for explicitly unsupported or removed Chrome properties are excluded until interoperable browser support exists.
-- [Chromium-supported properties planned for TeaCSS](chromium-supported-properties-planned.md): 22 stable Chromium multicol and gap-decoration properties are the current implementation backlog.
+- [Chromium-supported properties implemented in TeaCSS](chromium-supported-properties-planned.md): the 22 Chromium multicol and gap-decoration properties formerly tracked as Planned are now implemented.

@@ -1,4 +1,4 @@
-import { customToTheme, parseEntry, resolvePresets } from "@teacss/config";
+import { parseEntry, resolveEntryConfig } from "@teacss/config";
 import { createGenerator } from "@teacss/core";
 
 export interface GenerateEntryOptions {
@@ -25,11 +25,6 @@ export interface GenerateEntryResult {
   hasPreset: boolean;
 }
 
-/** The theme's scale-namespace keys (drops `modes` / `defaultMode` and any non-object). */
-function scaleKeys(theme: Record<string, unknown>): string[] {
-  return Object.keys(theme).filter((k) => k !== "modes" && k !== "defaultMode" && theme[k] != null && typeof theme[k] === "object");
-}
-
 /**
  * Drive generation from a CSS entry: parse its directives, resolve `@preset`,
  * register `@custom` into the theme, scan `@source` content, and generate.
@@ -45,20 +40,13 @@ export async function generateEntry(entryCss: string, options: GenerateEntryOpti
   const { base, readSources, contents } = options;
   const entry = parseEntry(entryCss);
 
-  const presets = entry.presets.length ? await resolvePresets(entry.presets, base) : [];
-
-  // Discover the theme's scale namespaces from the resolved presets, map @custom
-  // into a theme patch, then re-create the generator with it deep-merged.
-  const probe = await createGenerator({ presets });
-  const themeKeys = scaleKeys(probe.config.theme as Record<string, unknown>);
-  const { theme, unknown } = customToTheme(entry.custom, themeKeys);
-
-  const generator = await createGenerator({ presets, theme });
+  const resolved = await resolveEntryConfig(entryCss, base);
+  const generator = await createGenerator(resolved.config);
 
   const includes = entry.sources.filter((s) => !s.exclude).map((s) => s.glob);
   const excludes = entry.sources.filter((s) => s.exclude).map((s) => s.glob);
   const { files, sources } = contents ? { files: [], sources: contents } : readSources ? await readSources(includes, excludes) : { files: [], sources: [] };
 
   const result = await generator.generate(sources.join("\n"));
-  return { layers: result.getLayers() || "", files, unknown, matched: result.matched.size, hasTeacss: entry.hasTeacss, hasPreset: presets.length > 0 };
+  return { layers: result.getLayers() || "", files, unknown: resolved.unknown, matched: result.matched.size, hasTeacss: resolved.hasTeacss, hasPreset: Boolean(resolved.config.presets?.length) };
 }

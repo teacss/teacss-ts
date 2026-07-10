@@ -6,6 +6,10 @@ This package creates generator contexts, loads CSS-entry configuration, tracks
 source modules, and runs source transformers. It keeps build-pipeline concerns
 out of `@teacss/core` and preset packages.
 
+Use `applyTransformerPipeline` for the standard `pre` → `default` → `post`
+sequence; `applyTransformers` remains available when an integration needs one
+phase explicitly.
+
 It is used by the CLI, Vite, PostCSS, language-service, and related tooling.
 
 ## Status
