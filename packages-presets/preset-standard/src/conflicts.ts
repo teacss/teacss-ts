@@ -1,21 +1,16 @@
 import type { ConflictAtoms, ConflictMeta } from "@teacss/core";
-import * as constants from "./constants";
 import { type DirectionConflictSide, type DirectionKey, directionConflictMap, directionKeys, radiusConflictKeys, radiusCornersForConflict } from "./helpers/mappings";
 
 type Overlaps = Record<string, string[]>;
+type RadiusConflictKey = (typeof radiusConflictKeys)[number];
 
-const cssWideKeywords = new Set<string>(constants.globalKeywords);
-
-function unique(items: readonly string[]): string[] {
-  return [...new Set(items)];
-}
-
-function one(prefix: string, atom = prefix): Overlaps {
-  return { [prefix]: [atom] };
-}
+// Keep the lightweight `/merge` entry independent from the full standard value vocabulary.
+const positionKeywords = ["static", "fixed", "absolute", "relative", "sticky"];
 
 function aliases(atom: string, prefixes: readonly string[]): Overlaps {
-  return Object.fromEntries(prefixes.map((prefix) => [prefix, [atom]]));
+  const out: Overlaps = {};
+  for (const prefix of prefixes) out[prefix] = [atom];
+  return out;
 }
 
 function sideAtoms(family: string, sides: readonly DirectionConflictSide[]): string[] {
@@ -44,25 +39,31 @@ function borderLonghand(kind: "width" | "style" | "color"): Overlaps {
   return directional((d) => `${prefixDirection("border", d)}-${kind}`, `border-${kind}`);
 }
 
+const borderShorthandKinds = ["width", "style", "color"] as const;
+
 function borderShorthand(): Overlaps {
   const out: Overlaps = {};
   for (const key of directionKeys) {
-    out[prefixDirection("border", key)] = unique(["width", "style", "color"].flatMap((kind) => sideAtoms(`border-${kind}`, directionConflictMap[key])));
+    out[prefixDirection("border", key)] = borderShorthandKinds.flatMap((kind) => sideAtoms(`border-${kind}`, directionConflictMap[key]));
   }
   return out;
 }
 
-function radiusAtoms(key: string): string[] {
-  const corners = key === "" ? ["top-left", "top-right", "bottom-right", "bottom-left", "start-start", "start-end", "end-start", "end-end"] : radiusCornersForConflict(key);
+const radiusCornersByConflict = {} as Record<RadiusConflictKey, string[]>;
+for (const key of radiusConflictKeys) radiusCornersByConflict[key] = radiusCornersForConflict(key);
+const allRadiusCorners = ["top-left", "top-right", "bottom-right", "bottom-left", "start-start", "start-end", "end-start", "end-end"];
+
+function radiusAtoms(key: RadiusConflictKey): string[] {
+  const corners = key === "" ? allRadiusCorners : radiusCornersByConflict[key];
   return corners.map((corner) => `border-${corner}-radius`);
 }
 
-function cornerRadiusAtoms(key: string): string[] {
-  return radiusCornersForConflict(key).map((corner) => `border-${corner}-radius`);
+function cornerRadiusAtoms(key: RadiusConflictKey): string[] {
+  return radiusCornersByConflict[key].map((corner) => `border-${corner}-radius`);
 }
 
-function cornerShapeAtoms(key: string): string[] {
-  return radiusCornersForConflict(key).map((corner) => `corner-${corner}-shape`);
+function cornerShapeAtoms(key: RadiusConflictKey): string[] {
+  return radiusCornersByConflict[key].map((corner) => `corner-${corner}-shape`);
 }
 
 function radiusOverlaps(): Overlaps {
@@ -80,8 +81,8 @@ function cornerShapeOverlaps(): Overlaps {
 }
 
 function cornerOverlaps(): Overlaps {
-  const out: Overlaps = { corner: unique([...cornerRadiusAtoms(""), ...cornerShapeAtoms("")]) };
-  for (const key of cornerKeys) out[`corner-${key}`] = unique([...cornerRadiusAtoms(key), ...cornerShapeAtoms(key)]);
+  const out: Overlaps = { corner: [...cornerRadiusAtoms(""), ...cornerShapeAtoms("")] };
+  for (const key of cornerKeys) out[`corner-${key}`] = [...cornerRadiusAtoms(key), ...cornerShapeAtoms(key)];
   return out;
 }
 
@@ -109,7 +110,7 @@ function axisPropertyAtoms(property: string, keys: readonly AxisPropertyKey[]): 
 
 function axisPropertyOverlaps(prefix: string, property: string, rootKeys: readonly AxisPropertyKey[] = axisPropertyKeys): Overlaps {
   const out: Overlaps = { [prefix]: axisPropertyAtoms(property, rootKeys) };
-  for (const key of axisPropertyKeys) out[`${prefix}-${key}`] = axisPropertyAtoms(property, [key]);
+  for (const key of axisPropertyKeys) out[`${prefix}-${key}`] = [`${property}-${axisPropertyPart[key]}`];
   return out;
 }
 
@@ -118,7 +119,7 @@ const columnAtoms = ["column-width", "column-count"];
 const overflowAtoms = axisPropertyAtoms("overflow", ["x", "y", "c", "a"]);
 const textWrapAtoms = ["text-wrap-mode", "text-wrap-style"];
 const whiteSpaceAtoms = ["white-space-collapse", "text-wrap-mode", "white-space-trim"];
-const screenReaderAtoms = unique(["position", "width", "height", ...spacingAtoms("padding"), ...spacingAtoms("margin"), ...overflowAtoms, "clip", ...whiteSpaceAtoms, ...sideAtoms("border-width", directionConflictMap[""])]);
+const screenReaderAtoms = ["position", "width", "height", ...spacingAtoms("padding"), ...spacingAtoms("margin"), ...overflowAtoms, "clip", ...whiteSpaceAtoms, ...sideAtoms("border-width", directionConflictMap[""])];
 const transitionAtoms = ["transition-property", "transition-timing-function", "transition-duration"];
 const animationAtoms = ["animation-name", "animation-duration", "animation-timing-function", "animation-delay", "animation-iteration-count", "animation-direction", "animation-fill-mode", "animation-play-state"];
 const positionTryAtoms = ["position-try-order", "position-try-fallbacks"];
@@ -201,16 +202,16 @@ function ruleFacetOverlaps(): Overlaps {
 
 const columnRuleAtoms = ruleAxisAtoms("column");
 const rowRuleAtoms = ruleAxisAtoms("row");
-const ruleAtoms = ruleAxes.flatMap(ruleAxisAtoms);
+const ruleAtoms = [...columnRuleAtoms, ...rowRuleAtoms];
 
 const overlaps: Overlaps = {
-  ...one("d", "display"),
-  ...one("box-sizing"),
-  ...one("position"),
-  ...one("vis", "visibility"),
-  ...one("flex-direction"),
-  ...one("flex-wrap"),
-  ...one("border-collapse"),
+  d: ["display"],
+  "box-sizing": ["box-sizing"],
+  position: ["position"],
+  vis: ["visibility"],
+  "flex-direction": ["flex-direction"],
+  "flex-wrap": ["flex-wrap"],
+  "border-collapse": ["border-collapse"],
 
   ...spacingBox("p", "padding"),
   ...spacingBox("m", "margin"),
@@ -220,8 +221,8 @@ const overlaps: Overlaps = {
   ...size("", ""),
   ...size("min-", "min-"),
   ...size("max-", "max-"),
-  ...one("min-intrinsic-sizing"),
-  ...one("interpolate-size"),
+  "min-intrinsic-sizing": ["min-intrinsic-sizing"],
+  "interpolate-size": ["interpolate-size"],
 
   ...insetOverlaps(),
 
@@ -271,7 +272,7 @@ const overlaps: Overlaps = {
   "wrap-flow": ["wrap-flow"],
   "wrap-through": ["wrap-through"],
 
-  ...one("bg-position", "background-position"),
+  "bg-position": ["background-position"],
 
   ...axisPropertyOverlaps("overflow", "overflow", ["x", "y", "c", "a"]),
   ...directional((d) => (d ? `overflow-m-${d}` : "overflow-m"), "overflow-clip-margin"),
@@ -521,9 +522,7 @@ function keyword(name: string, atoms: ConflictAtoms): void {
   keywords[name] = atoms;
 }
 
-for (const value of constants.positionValues) {
-  if (!cssWideKeywords.has(value)) keyword(value, "position");
-}
+for (const value of positionKeywords) keyword(value, "position");
 
 keyword("border-box", "box-sizing");
 keyword("content-box", "box-sizing");
