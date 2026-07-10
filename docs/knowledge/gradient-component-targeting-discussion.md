@@ -9,7 +9,7 @@
 - [Gradient assembly spec](../specs/v00.01-gradient-assembly.md)
 - [Gradient stop explicit-field syntax](gradient-stop-explicit-fields.md)
 
-本文讨论 generated background/border gradient components 的 target syntax。目标是保留 `g-*` 作为 background 与 border 共用的全局组件层,并把 surface-specific override 从 slash suffix 移到 prefix。本文不规定 slash namespace 的未来用途,也不修改 accepted spec 或当前实现。
+本文讨论 generated background/border gradient components 的 public token naming。目标是保留 `g-*` 作为 background 与 border 共用的全局组件层,并把 surface-specific override 从 slash suffix 移到 prefix。除公共 token spelling 与对应 class selector 外,内部 CSS 状态完全不变。本文不规定 slash namespace 的未来用途,也不修改 accepted spec 或当前实现。
 
 ## 1. Current Syntax
 
@@ -128,7 +128,28 @@ border:     border-g-to:<absent> -> g-to:right -> default
 
 This preserves the original role of `g-to:*` and other global components:one declaration can feed both assemblies,while surface-prefixed declarations opt into divergence。
 
-## 5. Merge And Conflict Requirements
+## 5. Internal CSS Equivalence Contract
+
+This proposal changes only public surface-specific token names and their generated class selectors。Each new token must write exactly the same internal state as its old counterpart:
+
+```txt
+g-to/bg:right       -> bg-g-to:right       -> --T-g-bg-linear:to right
+g-at/border:center  -> border-g-at:center  -> --T-g-border-at:at center
+g-0-color/bg:*      -> bg-g-0-color:*      -> --T-g-bg-0-color:*
+g-5/border:none     -> border-g-5:none      -> --T-g-border-5-lp / --T-g-border-5-ap
+```
+
+The following are frozen:
+
+- Existing `--T-g-bg-*`、`--T-g-border-*` and global `--T-g-*` property names。
+- Existing `@property` registrations、`inherits:false` behavior and absence of theme-dependent initial values。
+- Existing scoped -> global -> default fallback chains。
+- Existing linear/radial length-percentage and conic angle-percentage stop-state split。
+- Existing assembly output、defaults、source-owner behavior and merge atoms。
+
+Do not rename internal properties to forms such as `--T-bg-g-*` or `--T-border-g-*`。Except for the class selector corresponding to the renamed token,the emitted declarations must remain equivalent。
+
+## 6. Merge And Conflict Requirements
 
 - Global `g-*` and surface-prefixed `bg-g-*` / `border-g-*` do not delete each other。
 - Same surface and component uses ordinary later-token-wins behavior。
@@ -138,7 +159,7 @@ This preserves the original role of `g-to:*` and other global components:one dec
 - Background and border components remain independent source states。
 - Standalone component tokens remain invisible without an active surface type。
 
-## 6. Indexed Stops
+## 7. Indexed Stops
 
 Surface-first migration applies uniformly to stop fields and deactivation:
 
@@ -154,7 +175,7 @@ g-5/border:none     -> border-g-5:none
 
 Global indexed fields remain reusable by both surfaces。For example,`g-0-color:teal-500` supplies the same stop color to background and border unless `bg-g-0-color:*` or `border-g-0-color:*` overrides it。
 
-## 7. Migration Contract
+## 8. Migration Contract
 
 If this proposal is approved,the migration is a direct cutover:
 
@@ -168,13 +189,13 @@ If this proposal is approved,the migration is a direct cutover:
 
 Because old scoped forms are invalid after cutover,an old and new form never compete in the merger。Only new forms participate in surface-level conflict resolution。
 
-## 8. Open Questions
+## 9. Open Questions
 
 - Is any type-qualified component state actually required?
 - If such a requirement appears later,which qualifier shape and precedence model should be used?
 - Should Storybook group tokens by global、background and border?
 
-## 9. Non-Goals
+## 10. Non-Goals
 
 - No implementation in this discussion。
 - No change to generated gradient CSS semantics、defaults、supported types or source-owner behavior。
@@ -182,7 +203,8 @@ Because old scoped forms are invalid after cutover,an old and new form never com
 - No change to sizing or spacing rules。
 - No new surface aliases such as `background`、`b` or `bd`。
 - No reservation of `/` for gradient type or any other future syntax。
+- No internal CSS custom-property、fallback-chain or merge-atom renaming。
 
-## 10. Next Step
+## 11. Next Step
 
 First confirm the surface-first override shape and global `g-*` reuse contract。Type qualification remains a separate future discussion driven by a concrete requirement。Only after this discussion is approved should the accepted gradient spec、rules、merge plugin、tests、Storybook、generated vocabulary、docs、VS Code preview and external skill migrate together。
