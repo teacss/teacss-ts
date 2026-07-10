@@ -32,7 +32,7 @@ context-dependent guessing.
 | flexbox/grids/gutters | `flex-direction:row`, `flex:1`, `gap:4`, `gap-column:2`, `gap-row:4`, `grid-columns:3`, `grid-area:[a]` |
 | alignments | `justify-content:center`, `align-items:center`, `place-self:end` |
 | fonts/typography/decorations/contents | `text:sm`, `font-weight:bold`, `text-color:red-800`, `underline`, `content:[attr(data-label)]` |
-| gradients | `bg-g:linear`, `border-g:conic`, `g-to:right`, `g-to:45deg`, `bg-g-to:left`, `border-g-to:45deg`, `g-0-color:teal-500`, `bg-g-5-position:50%`, `border-g-5-angle:180deg`, `border-g-5:none` |
+| gradients | `bg-g:linear`, `border-g:conic`, `g-to:right`, `g-to:45deg`, `g-in:oklab`, `bg-g-to:left`, `border-g-in:oklch-longer`, `g-0-color:teal-500`, `bg-g-5-position:50%`, `border-g-5-angle:180deg`, `border-g-5:none` |
 | backgrounds/borders | `bg-color:red-500`, `bg-image:[url(/x.png)]`, `radius:2x`, `radius-ss:2x`, `corner-t:[12px_bevel]`, `corner-se:[12px_bevel]`, `border-s-width:2`, `border-color:red-500` |
 | shadows/graphics/svgs/filters/transforms | `box-shadow:md`, `will-change:transform`, `fill-color:red-500`, `blur:sm`, `scale:110` |
 | transitions/motions/animations | `transition:colors`, `duration:200`, `view-transition-name:card`, `animation:spin` |
@@ -54,14 +54,15 @@ Examples:
 
 ```txt
 bg-g:linear g-to:right g-0-color:teal-500 g-9-color:pink-500
-bg-g:linear g-to:45deg bg-g-to:left
+bg-g:linear g-to:45deg g-in:oklab bg-g-to:left
 border-g:conic border-g-from:90deg border-g-5-angle:180deg
+border-g:conic border-g-in:oklch-longer
 bg-g:linear g-to:$direction|45deg
 border-g:conic g-from:$angle|45deg g-at:$position|center
 bg-g:radial g-shape:$shape|circle
 ```
 
-`g-to:` accepts either a side/corner direction, an angle, or a CSS variable containing the complete direction fragment (`to right` or `45deg`). `g-from:`, `g-at:`, and the single unsplit `g-shape:` component also accept CSS variables and `|fallback`. The surface-prefixed form overrides the matching global component only for that surface. Indexed stop fields use `*-color:*`, `*-position:<length-percentage>`, `*-angle:<angle-percentage>`, and `*:none`. `position` serves linear/radial gradients; `angle` serves conic gradients. Percentage and CSS-variable positions stay in the explicitly named field. The old `*-offset:*`, removed `g-angle:*`, and slash-scoped spellings such as `g-to/bg:*` and `g-5/border:none` are not supported.
+`g-to:` accepts either a side/corner direction, an angle, or a CSS variable containing the complete direction fragment (`to right` or `45deg`). `g-from:`, `g-at:`, and the single unsplit `g-shape:` component also accept CSS variables and `|fallback`. `g-in:` selects the interpolation color space and may include a hue method, such as `g-in:oklch-longer`. The surface-prefixed form overrides the matching global component only for that surface. Indexed stop fields use `*-color:*`, `*-position:<length-percentage>`, `*-angle:<angle-percentage>`, and `*:none`. `position` serves linear/radial gradients; `angle` serves conic gradients. Percentage and CSS-variable positions stay in the explicitly named field. The old `g-space:*`, `*-offset:*`, removed `g-angle:*`, and slash-scoped spellings such as `g-to/bg:*` and `g-5/border:none` are not supported.
 
 ## Colors
 

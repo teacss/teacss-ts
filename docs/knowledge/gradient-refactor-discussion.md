@@ -51,7 +51,7 @@ repeating-conic
 | `g-from:<angle>` | conic / repeating-conic | 锥形渐变起始角度 |
 | `g-at:<position>` | radial / conic 及 repeating 类型 | 中心位置 |
 | `g-shape:<shape-or-size>` | radial / repeating-radial | 径向形状或尺寸 |
-| `g-space:<color-space>` | 全部类型 | 色彩插值空间 |
+| `g-in:<color-space>` | 全部类型 | 色彩插值空间 |
 
 `g-to:*` 是 linear direction 的唯一入口，同时接受 `right`、`top-left` 等方向和 `45deg`、`0.5turn` 等角度。Indexed stop 的 `g-<index>-angle:*` 表达 conic stop 位置，不属于 linear direction 组件。
 
@@ -172,6 +172,7 @@ background 的 index 5 使用 `20px`，border 的 index 5 使用 `180deg`。
 - Generated gradient type token 负责最终 `background-image` 或 `border-image-source` 装配。
 - 组件与 stop token 只写实现拥有的 CSS custom properties。
 - 内部 owner 顺序保持 `--T-g-*`、`--T-g-bg-*`、`--T-g-border-*`。
+- 色彩插值状态分别使用 `--T-g-in`、`--T-g-bg-in` 与 `--T-g-border-in`。
 - Stop position 内部状态使用 `position` 与 `angle` 两个 domain。
 - 组件状态通过 `@property` 注册为 `inherits:false`，不使用依赖主题的 `initial-value`。
 - Surface override -> global -> default fallback chain 在最终装配时生效。

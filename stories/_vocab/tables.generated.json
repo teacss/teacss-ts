@@ -30957,27 +30957,27 @@
     "background-gradient": [
       {
         "class": "bg-g:linear",
-        "css": "background-image:linear-gradient(var(--T-g-bg-linear,var(--T-g-linear,)) var(--T-g-bg-space,var(--T-g-space,in oklab))var(--T-g-bg-0-position,var(--T-g-0-position,, var(--T-g-bg-0-color,var(--T-g-0-color,transparent)) var(--T-g-bg-0-at-position,var(--T-g-0-at-position,0%))))var(--T-g-bg-1-position,var(--T-g-1-position,))var(--T-g-bg-2-position,var(--T-g-2-position,))var(--T-g-bg-3-position,var(--T-g-3-position,))var(--T-g-bg-4-position,var(--T-g-4-position,))var(--T-g-bg-5-position,var(--T-g-5-position,))var(--T-g-bg-6-position,var(--T-g-6-position,))var(--T-g-bg-7-position,var(--T-g-7-position,))var(--T-g-bg-8-position,var(--T-g-8-position,))var(--T-g-bg-9-position,var(--T-g-9-position,, var(--T-g-bg-9-color,var(--T-g-9-color,transparent)) var(--T-g-bg-9-at-position,var(--T-g-9-at-position,100%)))));"
+        "css": "background-image:linear-gradient(var(--T-g-bg-linear,var(--T-g-linear,)) var(--T-g-bg-in,var(--T-g-in,in oklab))var(--T-g-bg-0-position,var(--T-g-0-position,, var(--T-g-bg-0-color,var(--T-g-0-color,transparent)) var(--T-g-bg-0-at-position,var(--T-g-0-at-position,0%))))var(--T-g-bg-1-position,var(--T-g-1-position,))var(--T-g-bg-2-position,var(--T-g-2-position,))var(--T-g-bg-3-position,var(--T-g-3-position,))var(--T-g-bg-4-position,var(--T-g-4-position,))var(--T-g-bg-5-position,var(--T-g-5-position,))var(--T-g-bg-6-position,var(--T-g-6-position,))var(--T-g-bg-7-position,var(--T-g-7-position,))var(--T-g-bg-8-position,var(--T-g-8-position,))var(--T-g-bg-9-position,var(--T-g-9-position,, var(--T-g-bg-9-color,var(--T-g-9-color,transparent)) var(--T-g-bg-9-at-position,var(--T-g-9-at-position,100%)))));"
       },
       {
         "class": "bg-g:radial",
-        "css": "background-image:radial-gradient(var(--T-g-bg-shape,var(--T-g-shape,)) var(--T-g-bg-at,var(--T-g-at,)) var(--T-g-bg-space,var(--T-g-space,in oklab))var(--T-g-bg-0-position,var(--T-g-0-position,, var(--T-g-bg-0-color,var(--T-g-0-color,transparent)) var(--T-g-bg-0-at-position,var(--T-g-0-at-position,0%))))var(--T-g-bg-1-position,var(--T-g-1-position,))var(--T-g-bg-2-position,var(--T-g-2-position,))var(--T-g-bg-3-position,var(--T-g-3-position,))var(--T-g-bg-4-position,var(--T-g-4-position,))var(--T-g-bg-5-position,var(--T-g-5-position,))var(--T-g-bg-6-position,var(--T-g-6-position,))var(--T-g-bg-7-position,var(--T-g-7-position,))var(--T-g-bg-8-position,var(--T-g-8-position,))var(--T-g-bg-9-position,var(--T-g-9-position,, var(--T-g-bg-9-color,var(--T-g-9-color,transparent)) var(--T-g-bg-9-at-position,var(--T-g-9-at-position,100%)))));"
+        "css": "background-image:radial-gradient(var(--T-g-bg-shape,var(--T-g-shape,)) var(--T-g-bg-at,var(--T-g-at,)) var(--T-g-bg-in,var(--T-g-in,in oklab))var(--T-g-bg-0-position,var(--T-g-0-position,, var(--T-g-bg-0-color,var(--T-g-0-color,transparent)) var(--T-g-bg-0-at-position,var(--T-g-0-at-position,0%))))var(--T-g-bg-1-position,var(--T-g-1-position,))var(--T-g-bg-2-position,var(--T-g-2-position,))var(--T-g-bg-3-position,var(--T-g-3-position,))var(--T-g-bg-4-position,var(--T-g-4-position,))var(--T-g-bg-5-position,var(--T-g-5-position,))var(--T-g-bg-6-position,var(--T-g-6-position,))var(--T-g-bg-7-position,var(--T-g-7-position,))var(--T-g-bg-8-position,var(--T-g-8-position,))var(--T-g-bg-9-position,var(--T-g-9-position,, var(--T-g-bg-9-color,var(--T-g-9-color,transparent)) var(--T-g-bg-9-at-position,var(--T-g-9-at-position,100%)))));"
       },
       {
         "class": "bg-g:conic",
-        "css": "background-image:conic-gradient(var(--T-g-bg-conic,var(--T-g-conic,)) var(--T-g-bg-at,var(--T-g-at,)) var(--T-g-bg-space,var(--T-g-space,in oklab))var(--T-g-bg-0-angle,var(--T-g-0-angle,, var(--T-g-bg-0-color,var(--T-g-0-color,transparent)) var(--T-g-bg-0-at-angle,var(--T-g-0-at-angle,0%))))var(--T-g-bg-1-angle,var(--T-g-1-angle,))var(--T-g-bg-2-angle,var(--T-g-2-angle,))var(--T-g-bg-3-angle,var(--T-g-3-angle,))var(--T-g-bg-4-angle,var(--T-g-4-angle,))var(--T-g-bg-5-angle,var(--T-g-5-angle,))var(--T-g-bg-6-angle,var(--T-g-6-angle,))var(--T-g-bg-7-angle,var(--T-g-7-angle,))var(--T-g-bg-8-angle,var(--T-g-8-angle,))var(--T-g-bg-9-angle,var(--T-g-9-angle,, var(--T-g-bg-9-color,var(--T-g-9-color,transparent)) var(--T-g-bg-9-at-angle,var(--T-g-9-at-angle,100%)))));"
+        "css": "background-image:conic-gradient(var(--T-g-bg-conic,var(--T-g-conic,)) var(--T-g-bg-at,var(--T-g-at,)) var(--T-g-bg-in,var(--T-g-in,in oklab))var(--T-g-bg-0-angle,var(--T-g-0-angle,, var(--T-g-bg-0-color,var(--T-g-0-color,transparent)) var(--T-g-bg-0-at-angle,var(--T-g-0-at-angle,0%))))var(--T-g-bg-1-angle,var(--T-g-1-angle,))var(--T-g-bg-2-angle,var(--T-g-2-angle,))var(--T-g-bg-3-angle,var(--T-g-3-angle,))var(--T-g-bg-4-angle,var(--T-g-4-angle,))var(--T-g-bg-5-angle,var(--T-g-5-angle,))var(--T-g-bg-6-angle,var(--T-g-6-angle,))var(--T-g-bg-7-angle,var(--T-g-7-angle,))var(--T-g-bg-8-angle,var(--T-g-8-angle,))var(--T-g-bg-9-angle,var(--T-g-9-angle,, var(--T-g-bg-9-color,var(--T-g-9-color,transparent)) var(--T-g-bg-9-at-angle,var(--T-g-9-at-angle,100%)))));"
       },
       {
         "class": "bg-g:repeating-linear",
-        "css": "background-image:repeating-linear-gradient(var(--T-g-bg-linear,var(--T-g-linear,)) var(--T-g-bg-space,var(--T-g-space,in oklab))var(--T-g-bg-0-position,var(--T-g-0-position,, var(--T-g-bg-0-color,var(--T-g-0-color,transparent)) var(--T-g-bg-0-at-position,var(--T-g-0-at-position,0%))))var(--T-g-bg-1-position,var(--T-g-1-position,))var(--T-g-bg-2-position,var(--T-g-2-position,))var(--T-g-bg-3-position,var(--T-g-3-position,))var(--T-g-bg-4-position,var(--T-g-4-position,))var(--T-g-bg-5-position,var(--T-g-5-position,))var(--T-g-bg-6-position,var(--T-g-6-position,))var(--T-g-bg-7-position,var(--T-g-7-position,))var(--T-g-bg-8-position,var(--T-g-8-position,))var(--T-g-bg-9-position,var(--T-g-9-position,, var(--T-g-bg-9-color,var(--T-g-9-color,transparent)) var(--T-g-bg-9-at-position,var(--T-g-9-at-position,100%)))));"
+        "css": "background-image:repeating-linear-gradient(var(--T-g-bg-linear,var(--T-g-linear,)) var(--T-g-bg-in,var(--T-g-in,in oklab))var(--T-g-bg-0-position,var(--T-g-0-position,, var(--T-g-bg-0-color,var(--T-g-0-color,transparent)) var(--T-g-bg-0-at-position,var(--T-g-0-at-position,0%))))var(--T-g-bg-1-position,var(--T-g-1-position,))var(--T-g-bg-2-position,var(--T-g-2-position,))var(--T-g-bg-3-position,var(--T-g-3-position,))var(--T-g-bg-4-position,var(--T-g-4-position,))var(--T-g-bg-5-position,var(--T-g-5-position,))var(--T-g-bg-6-position,var(--T-g-6-position,))var(--T-g-bg-7-position,var(--T-g-7-position,))var(--T-g-bg-8-position,var(--T-g-8-position,))var(--T-g-bg-9-position,var(--T-g-9-position,, var(--T-g-bg-9-color,var(--T-g-9-color,transparent)) var(--T-g-bg-9-at-position,var(--T-g-9-at-position,100%)))));"
       },
       {
         "class": "bg-g:repeating-radial",
-        "css": "background-image:repeating-radial-gradient(var(--T-g-bg-shape,var(--T-g-shape,)) var(--T-g-bg-at,var(--T-g-at,)) var(--T-g-bg-space,var(--T-g-space,in oklab))var(--T-g-bg-0-position,var(--T-g-0-position,, var(--T-g-bg-0-color,var(--T-g-0-color,transparent)) var(--T-g-bg-0-at-position,var(--T-g-0-at-position,0%))))var(--T-g-bg-1-position,var(--T-g-1-position,))var(--T-g-bg-2-position,var(--T-g-2-position,))var(--T-g-bg-3-position,var(--T-g-3-position,))var(--T-g-bg-4-position,var(--T-g-4-position,))var(--T-g-bg-5-position,var(--T-g-5-position,))var(--T-g-bg-6-position,var(--T-g-6-position,))var(--T-g-bg-7-position,var(--T-g-7-position,))var(--T-g-bg-8-position,var(--T-g-8-position,))var(--T-g-bg-9-position,var(--T-g-9-position,, var(--T-g-bg-9-color,var(--T-g-9-color,transparent)) var(--T-g-bg-9-at-position,var(--T-g-9-at-position,100%)))));"
+        "css": "background-image:repeating-radial-gradient(var(--T-g-bg-shape,var(--T-g-shape,)) var(--T-g-bg-at,var(--T-g-at,)) var(--T-g-bg-in,var(--T-g-in,in oklab))var(--T-g-bg-0-position,var(--T-g-0-position,, var(--T-g-bg-0-color,var(--T-g-0-color,transparent)) var(--T-g-bg-0-at-position,var(--T-g-0-at-position,0%))))var(--T-g-bg-1-position,var(--T-g-1-position,))var(--T-g-bg-2-position,var(--T-g-2-position,))var(--T-g-bg-3-position,var(--T-g-3-position,))var(--T-g-bg-4-position,var(--T-g-4-position,))var(--T-g-bg-5-position,var(--T-g-5-position,))var(--T-g-bg-6-position,var(--T-g-6-position,))var(--T-g-bg-7-position,var(--T-g-7-position,))var(--T-g-bg-8-position,var(--T-g-8-position,))var(--T-g-bg-9-position,var(--T-g-9-position,, var(--T-g-bg-9-color,var(--T-g-9-color,transparent)) var(--T-g-bg-9-at-position,var(--T-g-9-at-position,100%)))));"
       },
       {
         "class": "bg-g:repeating-conic",
-        "css": "background-image:repeating-conic-gradient(var(--T-g-bg-conic,var(--T-g-conic,)) var(--T-g-bg-at,var(--T-g-at,)) var(--T-g-bg-space,var(--T-g-space,in oklab))var(--T-g-bg-0-angle,var(--T-g-0-angle,, var(--T-g-bg-0-color,var(--T-g-0-color,transparent)) var(--T-g-bg-0-at-angle,var(--T-g-0-at-angle,0%))))var(--T-g-bg-1-angle,var(--T-g-1-angle,))var(--T-g-bg-2-angle,var(--T-g-2-angle,))var(--T-g-bg-3-angle,var(--T-g-3-angle,))var(--T-g-bg-4-angle,var(--T-g-4-angle,))var(--T-g-bg-5-angle,var(--T-g-5-angle,))var(--T-g-bg-6-angle,var(--T-g-6-angle,))var(--T-g-bg-7-angle,var(--T-g-7-angle,))var(--T-g-bg-8-angle,var(--T-g-8-angle,))var(--T-g-bg-9-angle,var(--T-g-9-angle,, var(--T-g-bg-9-color,var(--T-g-9-color,transparent)) var(--T-g-bg-9-at-angle,var(--T-g-9-at-angle,100%)))));"
+        "css": "background-image:repeating-conic-gradient(var(--T-g-bg-conic,var(--T-g-conic,)) var(--T-g-bg-at,var(--T-g-at,)) var(--T-g-bg-in,var(--T-g-in,in oklab))var(--T-g-bg-0-angle,var(--T-g-0-angle,, var(--T-g-bg-0-color,var(--T-g-0-color,transparent)) var(--T-g-bg-0-at-angle,var(--T-g-0-at-angle,0%))))var(--T-g-bg-1-angle,var(--T-g-1-angle,))var(--T-g-bg-2-angle,var(--T-g-2-angle,))var(--T-g-bg-3-angle,var(--T-g-3-angle,))var(--T-g-bg-4-angle,var(--T-g-4-angle,))var(--T-g-bg-5-angle,var(--T-g-5-angle,))var(--T-g-bg-6-angle,var(--T-g-6-angle,))var(--T-g-bg-7-angle,var(--T-g-7-angle,))var(--T-g-bg-8-angle,var(--T-g-8-angle,))var(--T-g-bg-9-angle,var(--T-g-9-angle,, var(--T-g-bg-9-color,var(--T-g-9-color,transparent)) var(--T-g-bg-9-at-angle,var(--T-g-9-at-angle,100%)))));"
       },
       {
         "class": "g-to:top",
@@ -31300,108 +31300,108 @@
         "css": "--T-g-bg-shape:var(--shape);"
       },
       {
-        "class": "g-space:oklab",
-        "css": "--T-g-space:in oklab;"
+        "class": "g-in:oklab",
+        "css": "--T-g-in:in oklab;"
       },
       {
-        "class": "g-space:oklch",
-        "css": "--T-g-space:in oklch;"
+        "class": "g-in:oklch",
+        "css": "--T-g-in:in oklch;"
       },
       {
-        "class": "g-space:srgb",
-        "css": "--T-g-space:in srgb;"
+        "class": "g-in:srgb",
+        "css": "--T-g-in:in srgb;"
       },
       {
-        "class": "g-space:hsl",
-        "css": "--T-g-space:in hsl;"
+        "class": "g-in:hsl",
+        "css": "--T-g-in:in hsl;"
       },
       {
-        "class": "g-space:lch",
-        "css": "--T-g-space:in lch;"
+        "class": "g-in:lch",
+        "css": "--T-g-in:in lch;"
       },
       {
-        "class": "g-space:hwb",
-        "css": "--T-g-space:in hwb;"
+        "class": "g-in:hwb",
+        "css": "--T-g-in:in hwb;"
       },
       {
-        "class": "g-space:lab",
-        "css": "--T-g-space:in lab;"
+        "class": "g-in:lab",
+        "css": "--T-g-in:in lab;"
       },
       {
-        "class": "g-space:display-p3",
-        "css": "--T-g-space:in display-p3;"
+        "class": "g-in:display-p3",
+        "css": "--T-g-in:in display-p3;"
       },
       {
-        "class": "g-space:rec2020",
-        "css": "--T-g-space:in rec2020;"
+        "class": "g-in:rec2020",
+        "css": "--T-g-in:in rec2020;"
       },
       {
-        "class": "g-space:oklch-longer",
-        "css": "--T-g-space:in oklch longer hue;"
+        "class": "g-in:oklch-longer",
+        "css": "--T-g-in:in oklch longer hue;"
       },
       {
-        "class": "g-space:hsl-shorter",
-        "css": "--T-g-space:in hsl shorter hue;"
+        "class": "g-in:hsl-shorter",
+        "css": "--T-g-in:in hsl shorter hue;"
       },
       {
-        "class": "g-space:lch-increasing",
-        "css": "--T-g-space:in lch increasing hue;"
+        "class": "g-in:lch-increasing",
+        "css": "--T-g-in:in lch increasing hue;"
       },
       {
-        "class": "g-space:hwb-decreasing",
-        "css": "--T-g-space:in hwb decreasing hue;"
+        "class": "g-in:hwb-decreasing",
+        "css": "--T-g-in:in hwb decreasing hue;"
       },
       {
-        "class": "bg-g-space:oklab",
-        "css": "--T-g-bg-space:in oklab;"
+        "class": "bg-g-in:oklab",
+        "css": "--T-g-bg-in:in oklab;"
       },
       {
-        "class": "bg-g-space:oklch",
-        "css": "--T-g-bg-space:in oklch;"
+        "class": "bg-g-in:oklch",
+        "css": "--T-g-bg-in:in oklch;"
       },
       {
-        "class": "bg-g-space:srgb",
-        "css": "--T-g-bg-space:in srgb;"
+        "class": "bg-g-in:srgb",
+        "css": "--T-g-bg-in:in srgb;"
       },
       {
-        "class": "bg-g-space:hsl",
-        "css": "--T-g-bg-space:in hsl;"
+        "class": "bg-g-in:hsl",
+        "css": "--T-g-bg-in:in hsl;"
       },
       {
-        "class": "bg-g-space:lch",
-        "css": "--T-g-bg-space:in lch;"
+        "class": "bg-g-in:lch",
+        "css": "--T-g-bg-in:in lch;"
       },
       {
-        "class": "bg-g-space:hwb",
-        "css": "--T-g-bg-space:in hwb;"
+        "class": "bg-g-in:hwb",
+        "css": "--T-g-bg-in:in hwb;"
       },
       {
-        "class": "bg-g-space:lab",
-        "css": "--T-g-bg-space:in lab;"
+        "class": "bg-g-in:lab",
+        "css": "--T-g-bg-in:in lab;"
       },
       {
-        "class": "bg-g-space:display-p3",
-        "css": "--T-g-bg-space:in display-p3;"
+        "class": "bg-g-in:display-p3",
+        "css": "--T-g-bg-in:in display-p3;"
       },
       {
-        "class": "bg-g-space:rec2020",
-        "css": "--T-g-bg-space:in rec2020;"
+        "class": "bg-g-in:rec2020",
+        "css": "--T-g-bg-in:in rec2020;"
       },
       {
-        "class": "bg-g-space:oklch-longer",
-        "css": "--T-g-bg-space:in oklch longer hue;"
+        "class": "bg-g-in:oklch-longer",
+        "css": "--T-g-bg-in:in oklch longer hue;"
       },
       {
-        "class": "bg-g-space:hsl-shorter",
-        "css": "--T-g-bg-space:in hsl shorter hue;"
+        "class": "bg-g-in:hsl-shorter",
+        "css": "--T-g-bg-in:in hsl shorter hue;"
       },
       {
-        "class": "bg-g-space:lch-increasing",
-        "css": "--T-g-bg-space:in lch increasing hue;"
+        "class": "bg-g-in:lch-increasing",
+        "css": "--T-g-bg-in:in lch increasing hue;"
       },
       {
-        "class": "bg-g-space:hwb-decreasing",
-        "css": "--T-g-bg-space:in hwb decreasing hue;"
+        "class": "bg-g-in:hwb-decreasing",
+        "css": "--T-g-bg-in:in hwb decreasing hue;"
       },
       {
         "class": "g-0-color:teal-500",
@@ -33327,27 +33327,27 @@
     "border-gradient": [
       {
         "class": "border-g:linear",
-        "css": "border-image-source:linear-gradient(var(--T-g-border-linear,var(--T-g-linear,)) var(--T-g-border-space,var(--T-g-space,in oklab))var(--T-g-border-0-position,var(--T-g-0-position,, var(--T-g-border-0-color,var(--T-g-0-color,transparent)) var(--T-g-border-0-at-position,var(--T-g-0-at-position,0%))))var(--T-g-border-1-position,var(--T-g-1-position,))var(--T-g-border-2-position,var(--T-g-2-position,))var(--T-g-border-3-position,var(--T-g-3-position,))var(--T-g-border-4-position,var(--T-g-4-position,))var(--T-g-border-5-position,var(--T-g-5-position,))var(--T-g-border-6-position,var(--T-g-6-position,))var(--T-g-border-7-position,var(--T-g-7-position,))var(--T-g-border-8-position,var(--T-g-8-position,))var(--T-g-border-9-position,var(--T-g-9-position,, var(--T-g-border-9-color,var(--T-g-9-color,transparent)) var(--T-g-border-9-at-position,var(--T-g-9-at-position,100%)))));"
+        "css": "border-image-source:linear-gradient(var(--T-g-border-linear,var(--T-g-linear,)) var(--T-g-border-in,var(--T-g-in,in oklab))var(--T-g-border-0-position,var(--T-g-0-position,, var(--T-g-border-0-color,var(--T-g-0-color,transparent)) var(--T-g-border-0-at-position,var(--T-g-0-at-position,0%))))var(--T-g-border-1-position,var(--T-g-1-position,))var(--T-g-border-2-position,var(--T-g-2-position,))var(--T-g-border-3-position,var(--T-g-3-position,))var(--T-g-border-4-position,var(--T-g-4-position,))var(--T-g-border-5-position,var(--T-g-5-position,))var(--T-g-border-6-position,var(--T-g-6-position,))var(--T-g-border-7-position,var(--T-g-7-position,))var(--T-g-border-8-position,var(--T-g-8-position,))var(--T-g-border-9-position,var(--T-g-9-position,, var(--T-g-border-9-color,var(--T-g-9-color,transparent)) var(--T-g-border-9-at-position,var(--T-g-9-at-position,100%)))));"
       },
       {
         "class": "border-g:radial",
-        "css": "border-image-source:radial-gradient(var(--T-g-border-shape,var(--T-g-shape,)) var(--T-g-border-at,var(--T-g-at,)) var(--T-g-border-space,var(--T-g-space,in oklab))var(--T-g-border-0-position,var(--T-g-0-position,, var(--T-g-border-0-color,var(--T-g-0-color,transparent)) var(--T-g-border-0-at-position,var(--T-g-0-at-position,0%))))var(--T-g-border-1-position,var(--T-g-1-position,))var(--T-g-border-2-position,var(--T-g-2-position,))var(--T-g-border-3-position,var(--T-g-3-position,))var(--T-g-border-4-position,var(--T-g-4-position,))var(--T-g-border-5-position,var(--T-g-5-position,))var(--T-g-border-6-position,var(--T-g-6-position,))var(--T-g-border-7-position,var(--T-g-7-position,))var(--T-g-border-8-position,var(--T-g-8-position,))var(--T-g-border-9-position,var(--T-g-9-position,, var(--T-g-border-9-color,var(--T-g-9-color,transparent)) var(--T-g-border-9-at-position,var(--T-g-9-at-position,100%)))));"
+        "css": "border-image-source:radial-gradient(var(--T-g-border-shape,var(--T-g-shape,)) var(--T-g-border-at,var(--T-g-at,)) var(--T-g-border-in,var(--T-g-in,in oklab))var(--T-g-border-0-position,var(--T-g-0-position,, var(--T-g-border-0-color,var(--T-g-0-color,transparent)) var(--T-g-border-0-at-position,var(--T-g-0-at-position,0%))))var(--T-g-border-1-position,var(--T-g-1-position,))var(--T-g-border-2-position,var(--T-g-2-position,))var(--T-g-border-3-position,var(--T-g-3-position,))var(--T-g-border-4-position,var(--T-g-4-position,))var(--T-g-border-5-position,var(--T-g-5-position,))var(--T-g-border-6-position,var(--T-g-6-position,))var(--T-g-border-7-position,var(--T-g-7-position,))var(--T-g-border-8-position,var(--T-g-8-position,))var(--T-g-border-9-position,var(--T-g-9-position,, var(--T-g-border-9-color,var(--T-g-9-color,transparent)) var(--T-g-border-9-at-position,var(--T-g-9-at-position,100%)))));"
       },
       {
         "class": "border-g:conic",
-        "css": "border-image-source:conic-gradient(var(--T-g-border-conic,var(--T-g-conic,)) var(--T-g-border-at,var(--T-g-at,)) var(--T-g-border-space,var(--T-g-space,in oklab))var(--T-g-border-0-angle,var(--T-g-0-angle,, var(--T-g-border-0-color,var(--T-g-0-color,transparent)) var(--T-g-border-0-at-angle,var(--T-g-0-at-angle,0%))))var(--T-g-border-1-angle,var(--T-g-1-angle,))var(--T-g-border-2-angle,var(--T-g-2-angle,))var(--T-g-border-3-angle,var(--T-g-3-angle,))var(--T-g-border-4-angle,var(--T-g-4-angle,))var(--T-g-border-5-angle,var(--T-g-5-angle,))var(--T-g-border-6-angle,var(--T-g-6-angle,))var(--T-g-border-7-angle,var(--T-g-7-angle,))var(--T-g-border-8-angle,var(--T-g-8-angle,))var(--T-g-border-9-angle,var(--T-g-9-angle,, var(--T-g-border-9-color,var(--T-g-9-color,transparent)) var(--T-g-border-9-at-angle,var(--T-g-9-at-angle,100%)))));"
+        "css": "border-image-source:conic-gradient(var(--T-g-border-conic,var(--T-g-conic,)) var(--T-g-border-at,var(--T-g-at,)) var(--T-g-border-in,var(--T-g-in,in oklab))var(--T-g-border-0-angle,var(--T-g-0-angle,, var(--T-g-border-0-color,var(--T-g-0-color,transparent)) var(--T-g-border-0-at-angle,var(--T-g-0-at-angle,0%))))var(--T-g-border-1-angle,var(--T-g-1-angle,))var(--T-g-border-2-angle,var(--T-g-2-angle,))var(--T-g-border-3-angle,var(--T-g-3-angle,))var(--T-g-border-4-angle,var(--T-g-4-angle,))var(--T-g-border-5-angle,var(--T-g-5-angle,))var(--T-g-border-6-angle,var(--T-g-6-angle,))var(--T-g-border-7-angle,var(--T-g-7-angle,))var(--T-g-border-8-angle,var(--T-g-8-angle,))var(--T-g-border-9-angle,var(--T-g-9-angle,, var(--T-g-border-9-color,var(--T-g-9-color,transparent)) var(--T-g-border-9-at-angle,var(--T-g-9-at-angle,100%)))));"
       },
       {
         "class": "border-g:repeating-linear",
-        "css": "border-image-source:repeating-linear-gradient(var(--T-g-border-linear,var(--T-g-linear,)) var(--T-g-border-space,var(--T-g-space,in oklab))var(--T-g-border-0-position,var(--T-g-0-position,, var(--T-g-border-0-color,var(--T-g-0-color,transparent)) var(--T-g-border-0-at-position,var(--T-g-0-at-position,0%))))var(--T-g-border-1-position,var(--T-g-1-position,))var(--T-g-border-2-position,var(--T-g-2-position,))var(--T-g-border-3-position,var(--T-g-3-position,))var(--T-g-border-4-position,var(--T-g-4-position,))var(--T-g-border-5-position,var(--T-g-5-position,))var(--T-g-border-6-position,var(--T-g-6-position,))var(--T-g-border-7-position,var(--T-g-7-position,))var(--T-g-border-8-position,var(--T-g-8-position,))var(--T-g-border-9-position,var(--T-g-9-position,, var(--T-g-border-9-color,var(--T-g-9-color,transparent)) var(--T-g-border-9-at-position,var(--T-g-9-at-position,100%)))));"
+        "css": "border-image-source:repeating-linear-gradient(var(--T-g-border-linear,var(--T-g-linear,)) var(--T-g-border-in,var(--T-g-in,in oklab))var(--T-g-border-0-position,var(--T-g-0-position,, var(--T-g-border-0-color,var(--T-g-0-color,transparent)) var(--T-g-border-0-at-position,var(--T-g-0-at-position,0%))))var(--T-g-border-1-position,var(--T-g-1-position,))var(--T-g-border-2-position,var(--T-g-2-position,))var(--T-g-border-3-position,var(--T-g-3-position,))var(--T-g-border-4-position,var(--T-g-4-position,))var(--T-g-border-5-position,var(--T-g-5-position,))var(--T-g-border-6-position,var(--T-g-6-position,))var(--T-g-border-7-position,var(--T-g-7-position,))var(--T-g-border-8-position,var(--T-g-8-position,))var(--T-g-border-9-position,var(--T-g-9-position,, var(--T-g-border-9-color,var(--T-g-9-color,transparent)) var(--T-g-border-9-at-position,var(--T-g-9-at-position,100%)))));"
       },
       {
         "class": "border-g:repeating-radial",
-        "css": "border-image-source:repeating-radial-gradient(var(--T-g-border-shape,var(--T-g-shape,)) var(--T-g-border-at,var(--T-g-at,)) var(--T-g-border-space,var(--T-g-space,in oklab))var(--T-g-border-0-position,var(--T-g-0-position,, var(--T-g-border-0-color,var(--T-g-0-color,transparent)) var(--T-g-border-0-at-position,var(--T-g-0-at-position,0%))))var(--T-g-border-1-position,var(--T-g-1-position,))var(--T-g-border-2-position,var(--T-g-2-position,))var(--T-g-border-3-position,var(--T-g-3-position,))var(--T-g-border-4-position,var(--T-g-4-position,))var(--T-g-border-5-position,var(--T-g-5-position,))var(--T-g-border-6-position,var(--T-g-6-position,))var(--T-g-border-7-position,var(--T-g-7-position,))var(--T-g-border-8-position,var(--T-g-8-position,))var(--T-g-border-9-position,var(--T-g-9-position,, var(--T-g-border-9-color,var(--T-g-9-color,transparent)) var(--T-g-border-9-at-position,var(--T-g-9-at-position,100%)))));"
+        "css": "border-image-source:repeating-radial-gradient(var(--T-g-border-shape,var(--T-g-shape,)) var(--T-g-border-at,var(--T-g-at,)) var(--T-g-border-in,var(--T-g-in,in oklab))var(--T-g-border-0-position,var(--T-g-0-position,, var(--T-g-border-0-color,var(--T-g-0-color,transparent)) var(--T-g-border-0-at-position,var(--T-g-0-at-position,0%))))var(--T-g-border-1-position,var(--T-g-1-position,))var(--T-g-border-2-position,var(--T-g-2-position,))var(--T-g-border-3-position,var(--T-g-3-position,))var(--T-g-border-4-position,var(--T-g-4-position,))var(--T-g-border-5-position,var(--T-g-5-position,))var(--T-g-border-6-position,var(--T-g-6-position,))var(--T-g-border-7-position,var(--T-g-7-position,))var(--T-g-border-8-position,var(--T-g-8-position,))var(--T-g-border-9-position,var(--T-g-9-position,, var(--T-g-border-9-color,var(--T-g-9-color,transparent)) var(--T-g-border-9-at-position,var(--T-g-9-at-position,100%)))));"
       },
       {
         "class": "border-g:repeating-conic",
-        "css": "border-image-source:repeating-conic-gradient(var(--T-g-border-conic,var(--T-g-conic,)) var(--T-g-border-at,var(--T-g-at,)) var(--T-g-border-space,var(--T-g-space,in oklab))var(--T-g-border-0-angle,var(--T-g-0-angle,, var(--T-g-border-0-color,var(--T-g-0-color,transparent)) var(--T-g-border-0-at-angle,var(--T-g-0-at-angle,0%))))var(--T-g-border-1-angle,var(--T-g-1-angle,))var(--T-g-border-2-angle,var(--T-g-2-angle,))var(--T-g-border-3-angle,var(--T-g-3-angle,))var(--T-g-border-4-angle,var(--T-g-4-angle,))var(--T-g-border-5-angle,var(--T-g-5-angle,))var(--T-g-border-6-angle,var(--T-g-6-angle,))var(--T-g-border-7-angle,var(--T-g-7-angle,))var(--T-g-border-8-angle,var(--T-g-8-angle,))var(--T-g-border-9-angle,var(--T-g-9-angle,, var(--T-g-border-9-color,var(--T-g-9-color,transparent)) var(--T-g-border-9-at-angle,var(--T-g-9-at-angle,100%)))));"
+        "css": "border-image-source:repeating-conic-gradient(var(--T-g-border-conic,var(--T-g-conic,)) var(--T-g-border-at,var(--T-g-at,)) var(--T-g-border-in,var(--T-g-in,in oklab))var(--T-g-border-0-angle,var(--T-g-0-angle,, var(--T-g-border-0-color,var(--T-g-0-color,transparent)) var(--T-g-border-0-at-angle,var(--T-g-0-at-angle,0%))))var(--T-g-border-1-angle,var(--T-g-1-angle,))var(--T-g-border-2-angle,var(--T-g-2-angle,))var(--T-g-border-3-angle,var(--T-g-3-angle,))var(--T-g-border-4-angle,var(--T-g-4-angle,))var(--T-g-border-5-angle,var(--T-g-5-angle,))var(--T-g-border-6-angle,var(--T-g-6-angle,))var(--T-g-border-7-angle,var(--T-g-7-angle,))var(--T-g-border-8-angle,var(--T-g-8-angle,))var(--T-g-border-9-angle,var(--T-g-9-angle,, var(--T-g-border-9-color,var(--T-g-9-color,transparent)) var(--T-g-border-9-at-angle,var(--T-g-9-at-angle,100%)))));"
       },
       {
         "class": "border-g-to:top",
@@ -33510,56 +33510,56 @@
         "css": "--T-g-border-shape:var(--shape);"
       },
       {
-        "class": "border-g-space:oklab",
-        "css": "--T-g-border-space:in oklab;"
+        "class": "border-g-in:oklab",
+        "css": "--T-g-border-in:in oklab;"
       },
       {
-        "class": "border-g-space:oklch",
-        "css": "--T-g-border-space:in oklch;"
+        "class": "border-g-in:oklch",
+        "css": "--T-g-border-in:in oklch;"
       },
       {
-        "class": "border-g-space:srgb",
-        "css": "--T-g-border-space:in srgb;"
+        "class": "border-g-in:srgb",
+        "css": "--T-g-border-in:in srgb;"
       },
       {
-        "class": "border-g-space:hsl",
-        "css": "--T-g-border-space:in hsl;"
+        "class": "border-g-in:hsl",
+        "css": "--T-g-border-in:in hsl;"
       },
       {
-        "class": "border-g-space:lch",
-        "css": "--T-g-border-space:in lch;"
+        "class": "border-g-in:lch",
+        "css": "--T-g-border-in:in lch;"
       },
       {
-        "class": "border-g-space:hwb",
-        "css": "--T-g-border-space:in hwb;"
+        "class": "border-g-in:hwb",
+        "css": "--T-g-border-in:in hwb;"
       },
       {
-        "class": "border-g-space:lab",
-        "css": "--T-g-border-space:in lab;"
+        "class": "border-g-in:lab",
+        "css": "--T-g-border-in:in lab;"
       },
       {
-        "class": "border-g-space:display-p3",
-        "css": "--T-g-border-space:in display-p3;"
+        "class": "border-g-in:display-p3",
+        "css": "--T-g-border-in:in display-p3;"
       },
       {
-        "class": "border-g-space:rec2020",
-        "css": "--T-g-border-space:in rec2020;"
+        "class": "border-g-in:rec2020",
+        "css": "--T-g-border-in:in rec2020;"
       },
       {
-        "class": "border-g-space:oklch-longer",
-        "css": "--T-g-border-space:in oklch longer hue;"
+        "class": "border-g-in:oklch-longer",
+        "css": "--T-g-border-in:in oklch longer hue;"
       },
       {
-        "class": "border-g-space:hsl-shorter",
-        "css": "--T-g-border-space:in hsl shorter hue;"
+        "class": "border-g-in:hsl-shorter",
+        "css": "--T-g-border-in:in hsl shorter hue;"
       },
       {
-        "class": "border-g-space:lch-increasing",
-        "css": "--T-g-border-space:in lch increasing hue;"
+        "class": "border-g-in:lch-increasing",
+        "css": "--T-g-border-in:in lch increasing hue;"
       },
       {
-        "class": "border-g-space:hwb-decreasing",
-        "css": "--T-g-border-space:in hwb decreasing hue;"
+        "class": "border-g-in:hwb-decreasing",
+        "css": "--T-g-border-in:in hwb decreasing hue;"
       },
       {
         "class": "border-g-0-color:teal-500",

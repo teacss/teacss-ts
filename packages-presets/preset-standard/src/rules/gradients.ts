@@ -20,9 +20,9 @@ function makeGradientProperties(): CSSValueInput[] {
   const add = (name: string) => names.add(name);
   const addScoped = (scope: GradientSurface, name: string) => add(`--T-g-${scope}-${name}`);
 
-  for (const name of ["linear", "conic", "at", "shape", "space"]) add(`--T-g-${name}`);
+  for (const name of ["linear", "conic", "at", "shape", "in"]) add(`--T-g-${name}`);
   for (const scope of SURFACES) {
-    for (const name of ["linear", "conic", "at", "shape", "space"]) addScoped(scope, name);
+    for (const name of ["linear", "conic", "at", "shape", "in"]) addScoped(scope, name);
   }
 
   for (const index of STOP_INDEXES) {
@@ -82,10 +82,10 @@ function stopFragments(scope: GradientSurface, kind: StopPositionKind): string {
 
 function gradientHead(scope: GradientSurface, type: GradientType): string {
   const kind = kindOf(type);
-  const space = scopedVar(scope, "space", "space", "in oklab");
-  if (kind === "linear") return `${scopedVar(scope, "linear", "linear")} ${space}`;
-  if (kind === "radial") return `${scopedVar(scope, "shape", "shape")} ${scopedVar(scope, "at", "at")} ${space}`;
-  return `${scopedVar(scope, "conic", "conic")} ${scopedVar(scope, "at", "at")} ${space}`;
+  const interpolation = scopedVar(scope, "in", "in", "in oklab");
+  if (kind === "linear") return `${scopedVar(scope, "linear", "linear")} ${interpolation}`;
+  if (kind === "radial") return `${scopedVar(scope, "shape", "shape")} ${scopedVar(scope, "at", "at")} ${interpolation}`;
+  return `${scopedVar(scope, "conic", "conic")} ${scopedVar(scope, "at", "at")} ${interpolation}`;
 }
 
 function gradientValue(scope: GradientSurface, type: GradientType): string {
@@ -298,12 +298,12 @@ export const gradients: Rule<Theme>[] = [
     },
   ],
   [
-    /^(?:(bg|border)-)?g-space:(.+)$/,
+    /^(?:(bg|border)-)?g-in:(.+)$/,
     (([, scope, value]: string[]) => {
       const resolved = resolveSpace(value);
-      return resolved == null ? undefined : componentRule(scope, "space", resolved);
+      return resolved == null ? undefined : componentRule(scope, "in", resolved);
     }) as never,
-    { autocomplete: ["g-space:(oklab|oklch|srgb|hsl)", "g-space:(oklch-longer|hsl-shorter)", "bg-g-space:(oklab|oklch|srgb|hsl)", "bg-g-space:(oklch-longer|hsl-shorter)", "border-g-space:(oklab|oklch|srgb|hsl)", "border-g-space:(oklch-longer|hsl-shorter)"] },
+    { autocomplete: ["g-in:(oklab|oklch|srgb|hsl)", "g-in:(oklch-longer|hsl-shorter)", "bg-g-in:(oklab|oklch|srgb|hsl)", "bg-g-in:(oklch-longer|hsl-shorter)", "border-g-in:(oklab|oklch|srgb|hsl)", "border-g-in:(oklch-longer|hsl-shorter)"] },
   ],
   [
     /^(?:(bg|border)-)?g-([0-9])(?:-(color|position|angle))?:(.+)$/,

@@ -1,13 +1,13 @@
 import { describe, expect, it } from "bun:test";
 import { assertMatched, assertMerge, assertPrimitives, assertUtilities, tester } from "../../tests/testers";
 
-const bgLinearHead = "var(--T-g-bg-linear,var(--T-g-linear,)) var(--T-g-bg-space,var(--T-g-space,in oklab))";
-const bgRadialHead = "var(--T-g-bg-shape,var(--T-g-shape,)) var(--T-g-bg-at,var(--T-g-at,)) var(--T-g-bg-space,var(--T-g-space,in oklab))";
-const bgConicHead = "var(--T-g-bg-conic,var(--T-g-conic,)) var(--T-g-bg-at,var(--T-g-at,)) var(--T-g-bg-space,var(--T-g-space,in oklab))";
+const bgLinearHead = "var(--T-g-bg-linear,var(--T-g-linear,)) var(--T-g-bg-in,var(--T-g-in,in oklab))";
+const bgRadialHead = "var(--T-g-bg-shape,var(--T-g-shape,)) var(--T-g-bg-at,var(--T-g-at,)) var(--T-g-bg-in,var(--T-g-in,in oklab))";
+const bgConicHead = "var(--T-g-bg-conic,var(--T-g-conic,)) var(--T-g-bg-at,var(--T-g-at,)) var(--T-g-bg-in,var(--T-g-in,in oklab))";
 
-const borderLinearHead = "var(--T-g-border-linear,var(--T-g-linear,)) var(--T-g-border-space,var(--T-g-space,in oklab))";
-const borderRadialHead = "var(--T-g-border-shape,var(--T-g-shape,)) var(--T-g-border-at,var(--T-g-at,)) var(--T-g-border-space,var(--T-g-space,in oklab))";
-const borderConicHead = "var(--T-g-border-conic,var(--T-g-conic,)) var(--T-g-border-at,var(--T-g-at,)) var(--T-g-border-space,var(--T-g-space,in oklab))";
+const borderLinearHead = "var(--T-g-border-linear,var(--T-g-linear,)) var(--T-g-border-in,var(--T-g-in,in oklab))";
+const borderRadialHead = "var(--T-g-border-shape,var(--T-g-shape,)) var(--T-g-border-at,var(--T-g-at,)) var(--T-g-border-in,var(--T-g-in,in oklab))";
+const borderConicHead = "var(--T-g-border-conic,var(--T-g-conic,)) var(--T-g-border-at,var(--T-g-at,)) var(--T-g-border-in,var(--T-g-in,in oklab))";
 
 const bgMiddlePosition =
   "var(--T-g-bg-1-position,var(--T-g-1-position,))var(--T-g-bg-2-position,var(--T-g-2-position,))var(--T-g-bg-3-position,var(--T-g-3-position,))var(--T-g-bg-4-position,var(--T-g-4-position,))var(--T-g-bg-5-position,var(--T-g-5-position,))var(--T-g-bg-6-position,var(--T-g-6-position,))var(--T-g-bg-7-position,var(--T-g-7-position,))var(--T-g-bg-8-position,var(--T-g-8-position,))";
@@ -70,9 +70,11 @@ describe("generated gradient shared components", () => {
   assertUtilities("g-from:$angle|45deg", ".g-from\\:\\$angle\\|45deg{--T-g-conic:from var(--angle, 45deg);}");
   assertUtilities("g-at:$position|center", ".g-at\\:\\$position\\|center{--T-g-at:at var(--position, center);}");
   assertUtilities("g-shape:$shape|circle", ".g-shape\\:\\$shape\\|circle{--T-g-shape:var(--shape, circle);}");
-  assertUtilities("g-space:oklab", ".g-space\\:oklab{--T-g-space:in oklab;}");
-  assertUtilities("g-space:display-p3-linear", ".g-space\\:display-p3-linear{--T-g-space:in display-p3-linear;}");
-  assertUtilities("g-space:oklch-longer", ".g-space\\:oklch-longer{--T-g-space:in oklch longer hue;}");
+  assertUtilities("g-in:oklab", ".g-in\\:oklab{--T-g-in:in oklab;}");
+  assertUtilities("g-in:display-p3-linear", ".g-in\\:display-p3-linear{--T-g-in:in display-p3-linear;}");
+  assertUtilities("g-in:oklch-longer", ".g-in\\:oklch-longer{--T-g-in:in oklch longer hue;}");
+  assertUtilities("bg-g-in:oklab", ".bg-g-in\\:oklab{--T-g-bg-in:in oklab;}");
+  assertUtilities("border-g-in:oklch-longer", ".border-g-in\\:oklch-longer{--T-g-border-in:in oklch longer hue;}");
   assertUtilities("bg-g-to:left", ".bg-g-to\\:left{--T-g-bg-linear:to left;}");
   assertUtilities("border-g-to:left", ".border-g-to\\:left{--T-g-border-linear:to left;}");
   assertUtilities("bg-g-to:$direction", ".bg-g-to\\:\\$direction{--T-g-bg-linear:var(--direction);}");
@@ -85,7 +87,7 @@ describe("generated gradient shared components", () => {
   assertMatched("g-to:right-top", []);
   assertMatched("g-size:closest-side", []);
   assertMatched("g-hue:shorter", []);
-  assertMatched("g-space:srgb-longer", []);
+  assertMatched("g-in:srgb-longer", []);
   assertMatched("mask-g-at:center", []);
 });
 
@@ -187,6 +189,9 @@ describe("removed gradient vocabulary", () => {
   assertMatched("g-0-at/border:0deg", []);
   assertMatched("g-5/bg:none", []);
   assertMatched("g-5/border:none", []);
+  assertMatched("g-space:oklab", []);
+  assertMatched("bg-g-space:oklab", []);
+  assertMatched("border-g-space:oklab", []);
 });
 
 describe("generated gradient component properties", () => {
@@ -221,10 +226,16 @@ describe("generated gradient component properties", () => {
   });
 
   it("registers component variables as non-inheriting without theme-dependent initial values", async () => {
-    const css = await tester.css("border-g:linear g-0-color:red-500");
+    const css = await tester.css("bg-g:linear border-g:linear g-in:oklab g-0-color:red-500");
 
+    expect(css).toContain('@property --T-g-in{syntax:"*";inherits:false;}');
+    expect(css).toContain('@property --T-g-bg-in{syntax:"*";inherits:false;}');
+    expect(css).toContain('@property --T-g-border-in{syntax:"*";inherits:false;}');
     expect(css).toContain('@property --T-g-0-color{syntax:"*";inherits:false;}');
     expect(css).toContain('@property --T-g-border-0-color{syntax:"*";inherits:false;}');
+    expect(css).not.toContain("@property --T-g-space{");
+    expect(css).not.toContain("@property --T-g-bg-space{");
+    expect(css).not.toContain("@property --T-g-border-space{");
     expect(css).not.toContain('@property --T-g-border-0-color{syntax:"*";inherits:false;initial-value:');
   });
 

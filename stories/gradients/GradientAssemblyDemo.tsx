@@ -121,7 +121,7 @@ function baseSamples(page: GradientPage): GradientSample[] {
     { className: `${prefix}:conic g-from:90deg g-at:center g-0-color:teal-500 g-0-angle:0deg g-9-color:pink-500 g-9-angle:360deg`, children: "conic" },
     { className: `${prefix}:repeating-linear g-to:45deg g-0-color:teal-500 g-5-color:cyan-400 g-5-position:35% g-9-color:pink-500 g-9-position:70%`, children: "repeating linear" },
     { className: repeatingRadial, children: "repeating radial" },
-    { className: `${prefix}:repeating-conic g-from:45deg g-space:oklch-longer g-0-color:teal-500 g-0-angle:0deg g-5-color:amber-400 g-5-angle:120deg g-9-color:pink-600 g-9-angle:240deg`, children: "repeating conic" },
+    { className: `${prefix}:repeating-conic g-from:45deg g-in:oklch-longer g-0-color:teal-500 g-0-angle:0deg g-5-color:amber-400 g-5-angle:120deg g-9-color:pink-600 g-9-angle:240deg`, children: "repeating conic" },
   ];
 }
 
@@ -192,7 +192,7 @@ function gradientGuidance(value: string, className: string) {
   if (sharedClassName.startsWith("g-from")) return `Sets the conic start angle to ${value}.`;
   if (sharedClassName.startsWith("g-at")) return `Sets the radial or conic center position to ${value}.`;
   if (sharedClassName.startsWith("g-shape")) return `Sets radial shape or geometry to ${value}.`;
-  if (sharedClassName.startsWith("g-space")) return `Sets gradient interpolation to ${value}.`;
+  if (sharedClassName.startsWith("g-in")) return `Sets gradient interpolation to ${value}.`;
   if (/^g-\d-color/.test(sharedClassName)) return `Sets this stop color to ${value}.`;
   if (/^g-\d-(?:position|angle)/.test(sharedClassName)) return `Sets this stop position to ${value}.`;
   if (/^g-\d:none$/.test(sharedClassName)) return "Disables this indexed stop.";
@@ -217,7 +217,7 @@ function rowUsesAnyScope(row: GeneratedGuidanceRow) {
 
 function sharedTokenReference() {
   const rows = rowsFor(pages["background-gradient"]);
-  const sharedComponentRows = rows.filter((row) => rowStarts(row, ["g-to", "g-from", "g-at", "g-shape", "g-space"]) && !rowUsesAnyScope(row));
+  const sharedComponentRows = rows.filter((row) => rowStarts(row, ["g-to", "g-from", "g-at", "g-shape", "g-in"]) && !rowUsesAnyScope(row));
   const sharedStopRows = rows.filter((row) => /^g-\d(?:-(?:color|position|angle))?:/.test(row.className));
   const groups: RuleReferenceGroup[] = [
     {
@@ -229,7 +229,7 @@ function sharedTokenReference() {
         { title: "conic start angle · g-from", dataValue: "conic-start-angle", rows: referenceRows(sharedComponentRows.filter((row) => rowStarts(row, ["g-from"]))) },
         { title: "radial / conic position · g-at", dataValue: "radial-conic-position", rows: referenceRows(sharedComponentRows.filter((row) => rowStarts(row, ["g-at"]))) },
         { title: "radial geometry · g-shape", dataValue: "radial-geometry", rows: referenceRows(sharedComponentRows.filter((row) => rowStarts(row, ["g-shape"]))) },
-        { title: "color interpolation · g-space", dataValue: "color-interpolation", rows: referenceRows(sharedComponentRows.filter((row) => rowStarts(row, ["g-space"]))) },
+        { title: "color interpolation · g-in", dataValue: "color-interpolation", rows: referenceRows(sharedComponentRows.filter((row) => rowStarts(row, ["g-in"]))) },
       ],
     },
     {
@@ -251,7 +251,7 @@ function sharedTokenReference() {
 function surfaceTokenReference(page: GradientPage) {
   const rows = rowsFor(page);
   const typeRows = rows.filter((row) => row.className.startsWith(`${page.typePrefix}:`));
-  const scopedComponentRows = rows.filter((row) => rowStarts(row, [`${page.scope}-g-to`, `${page.scope}-g-from`, `${page.scope}-g-at`, `${page.scope}-g-shape`, `${page.scope}-g-space`]) && rowUsesScope(row, page.scope));
+  const scopedComponentRows = rows.filter((row) => rowStarts(row, [`${page.scope}-g-to`, `${page.scope}-g-from`, `${page.scope}-g-at`, `${page.scope}-g-shape`, `${page.scope}-g-in`]) && rowUsesScope(row, page.scope));
   const scopedStopRows = rows.filter((row) => /^(?:bg|border)-g-\d(?:-(?:color|position|angle))?:/.test(row.className) && rowUsesScope(row, page.scope));
   const groups: RuleReferenceGroup[] = [
     {
