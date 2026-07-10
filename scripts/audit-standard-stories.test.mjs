@@ -97,14 +97,10 @@ describe("audit-standard-stories", () => {
     expect(properties[3]).toEqual("rule-color");
     expect(properties[4]).toEqual("rule-inset");
     expect(properties[5]).toEqual("rule-inset-cap");
-    expect(properties[6]).toEqual("rule-inset-cap-start");
-    expect(properties[7]).toEqual("rule-inset-cap-end");
-    expect(properties[8]).toEqual("rule-inset-junction");
-    expect(properties[9]).toEqual("rule-inset-junction-start");
-    expect(properties[10]).toEqual("rule-inset-junction-end");
-    expect(properties[11]).toEqual("rule-inset-start");
-    expect(properties[12]).toEqual("rule-inset-end");
-    expect(properties[13]).toEqual("rule-overlap");
+    expect(properties[6]).toEqual("rule-inset-junction");
+    expect(properties[7]).toEqual("rule-inset-start");
+    expect(properties[8]).toEqual("rule-inset-end");
+    expect(properties[9]).toEqual("rule-overlap");
 
     expect(stories[0]).toEqual({ category: "gutters", property: "gap", demo: "GapDemo" });
     expect(stories[1]).toEqual({ category: "gutters", property: "rule", demo: "RuleDemo" });
@@ -112,14 +108,14 @@ describe("audit-standard-stories", () => {
     expect(stories[3]).toEqual({ category: "gutters", property: "rule-color", demo: "RuleColorDemo" });
     expect(stories[4]).toEqual({ category: "gutters", property: "rule-inset", demo: "RuleInsetDemo" });
     expect(stories[5]).toEqual({ category: "gutters", property: "rule-inset-cap", demo: "RuleInsetCapDemo" });
-    expect(stories[6]).toEqual({ category: "gutters", property: "rule-inset-cap-start", demo: "RuleInsetCapStartDemo" });
-    expect(stories[7]).toEqual({ category: "gutters", property: "rule-inset-cap-end", demo: "RuleInsetCapEndDemo" });
-    expect(stories[8]).toEqual({ category: "gutters", property: "rule-inset-junction", demo: "RuleInsetJunctionDemo" });
-    expect(stories[9]).toEqual({ category: "gutters", property: "rule-inset-junction-start", demo: "RuleInsetJunctionStartDemo" });
-    expect(stories[10]).toEqual({ category: "gutters", property: "rule-inset-junction-end", demo: "RuleInsetJunctionEndDemo" });
-    expect(stories[11]).toEqual({ category: "gutters", property: "rule-inset-start", demo: "RuleInsetStartDemo" });
-    expect(stories[12]).toEqual({ category: "gutters", property: "rule-inset-end", demo: "RuleInsetEndDemo" });
-    expect(stories[13]).toEqual({ category: "gutters", property: "rule-overlap", demo: "RuleOverlapDemo" });
+    expect(stories[6]).toEqual({ category: "gutters", property: "rule-inset-junction", demo: "RuleInsetJunctionDemo" });
+    expect(stories[7]).toEqual({ category: "gutters", property: "rule-inset-start", demo: "RuleInsetStartDemo" });
+    expect(stories[8]).toEqual({ category: "gutters", property: "rule-inset-end", demo: "RuleInsetEndDemo" });
+    expect(stories[9]).toEqual({ category: "gutters", property: "rule-overlap", demo: "RuleOverlapDemo" });
+    expect(storySource).not.toContain("RuleInsetCapStart");
+    expect(storySource).not.toContain("RuleInsetCapEnd");
+    expect(storySource).not.toContain("RuleInsetJunctionStart");
+    expect(storySource).not.toContain("RuleInsetJunctionEnd");
     expect(storySource).not.toContain("export const ColumnGap");
     expect(storySource).not.toContain("export const RowGap");
     expect(storySource).not.toContain('standardStory("gutters", "column-gap"');
@@ -149,9 +145,9 @@ describe("audit-standard-stories", () => {
 
     expect(audit.summary).toEqual({
       categories: 37,
-      pages: 486,
-      tokens: 22638,
-      withDemo: 486,
+      pages: 482,
+      tokens: 22526,
+      withDemo: 482,
       withoutDemo: 0,
       missingStories: 0,
       extraStories: 0,

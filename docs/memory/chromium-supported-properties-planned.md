@@ -1,11 +1,12 @@
-# Chromium-supported properties implemented in TeaCSS
+# Chromium property review decisions
 
-The 22 properties previously tracked as Planned are now implemented and recorded as `Supported` in the W3C coverage matrix. Each property has a rule, direct tests, vocabulary entries, and a Storybook example.
+The 22 properties previously tracked as Planned have been reviewed against the TeaCSS vocabulary boundary. Fourteen are implemented and eight fine-grained gap-decoration endpoints are intentionally Not provided.
 
 - Chromium 145 multicol wrapping: `column-height` and `column-wrap`.
-- Chromium 149 gap-decoration inset details: `column-rule-inset-cap`, `column-rule-inset-cap-end`, `column-rule-inset-cap-start`, `column-rule-inset-end`, `column-rule-inset-junction`, `column-rule-inset-junction-end`, `column-rule-inset-junction-start`, `column-rule-inset-start`, and the corresponding eight `row-rule-*` properties, plus `rule-inset-cap`, `rule-inset-end`, `rule-inset-junction`, and `rule-inset-start`.
+- Chromium 149 implemented gap-decoration properties: column/row `rule-inset-cap`, `rule-inset-start`, `rule-inset-end`, and `rule-inset-junction`, plus the four generic properties.
+- Chromium 149 Not provided properties: column/row `rule-inset-cap-start`, `rule-inset-cap-end`, `rule-inset-junction-start`, and `rule-inset-junction-end`.
 
-TeaCSS publishes `column-height:` and `column-wrap:` directly. Gap-decoration properties use the established axis-aware tokens such as `rule-column-inset-cap:`, `rule-row-inset-jun-start:`, and the generic `rule-inset-start:`. Cap and junction shorthands accept the CSS pair form; endpoint and start/end controls accept a single inset value. The existing aggregate `rule-inset:`, `rule-column-inset:`, and `rule-row-inset:` surfaces remain supported.
+TeaCSS publishes `column-height:` and `column-wrap:` directly. Gap-decoration properties use axis-aware tokens such as `rule-column-inset-cap:`, `rule-row-inset-junction:`, and the generic `rule-inset-start:`. Cap and junction shorthands accept the CSS pair form but do not expose their start/end subdivisions. The existing aggregate `rule-inset:`, `rule-column-inset:`, and `rule-row-inset:` surfaces remain supported.
 
 `font-synthesis` is not part of this backlog: TeaCSS already implements `font-synthesis:`, so Coverage records it as `Supported`. The separate Chromium-unsupported `font-synthesis-position` property remains `Not provided`.
 

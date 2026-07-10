@@ -10958,642 +10958,186 @@
         "css": "row-rule-inset-cap:2px 4px;"
       }
     ],
-    "rule-inset-cap-start": [
-      {
-        "class": "rule-column-inset-cap-start:0",
-        "css": "column-rule-inset-cap-start:0;"
-      },
-      {
-        "class": "rule-column-inset-cap-start:1",
-        "css": "column-rule-inset-cap-start:calc(var(--spacing) * 1);"
-      },
-      {
-        "class": "rule-column-inset-cap-start:1x",
-        "css": "column-rule-inset-cap-start:var(--spacing-1x);"
-      },
-      {
-        "class": "rule-column-inset-cap-start:2",
-        "css": "column-rule-inset-cap-start:calc(var(--spacing) * 2);"
-      },
-      {
-        "class": "rule-column-inset-cap-start:[10%]",
-        "css": "column-rule-inset-cap-start:10%;"
-      },
-      {
-        "class": "rule-column-inset-cap-start:[-5px]",
-        "css": "column-rule-inset-cap-start:-5px;"
-      },
-      {
-        "class": "rule-column-inset-cap-start:[2px]",
-        "css": "column-rule-inset-cap-start:2px;"
-      },
-      {
-        "class": "rule-column-inset-cap-start:$inset",
-        "css": "column-rule-inset-cap-start:var(--inset);"
-      },
-      {
-        "class": "rule-column-inset-cap-start:overlap-join",
-        "css": "column-rule-inset-cap-start:overlap-join;"
-      },
-      {
-        "class": "rule-column-inset-cap-start:inherit",
-        "css": "column-rule-inset-cap-start:inherit;"
-      },
-      {
-        "class": "rule-column-inset-cap-start:initial",
-        "css": "column-rule-inset-cap-start:initial;"
-      },
-      {
-        "class": "rule-column-inset-cap-start:revert",
-        "css": "column-rule-inset-cap-start:revert;"
-      },
-      {
-        "class": "rule-column-inset-cap-start:revert-layer",
-        "css": "column-rule-inset-cap-start:revert-layer;"
-      },
-      {
-        "class": "rule-column-inset-cap-start:unset",
-        "css": "column-rule-inset-cap-start:unset;"
-      },
-      {
-        "class": "rule-row-inset-cap-start:0",
-        "css": "row-rule-inset-cap-start:0;"
-      },
-      {
-        "class": "rule-row-inset-cap-start:1",
-        "css": "row-rule-inset-cap-start:calc(var(--spacing) * 1);"
-      },
-      {
-        "class": "rule-row-inset-cap-start:1x",
-        "css": "row-rule-inset-cap-start:var(--spacing-1x);"
-      },
-      {
-        "class": "rule-row-inset-cap-start:2",
-        "css": "row-rule-inset-cap-start:calc(var(--spacing) * 2);"
-      },
-      {
-        "class": "rule-row-inset-cap-start:[10%]",
-        "css": "row-rule-inset-cap-start:10%;"
-      },
-      {
-        "class": "rule-row-inset-cap-start:[-5px]",
-        "css": "row-rule-inset-cap-start:-5px;"
-      },
-      {
-        "class": "rule-row-inset-cap-start:[2px]",
-        "css": "row-rule-inset-cap-start:2px;"
-      },
-      {
-        "class": "rule-row-inset-cap-start:$inset",
-        "css": "row-rule-inset-cap-start:var(--inset);"
-      },
-      {
-        "class": "rule-row-inset-cap-start:overlap-join",
-        "css": "row-rule-inset-cap-start:overlap-join;"
-      },
-      {
-        "class": "rule-row-inset-cap-start:inherit",
-        "css": "row-rule-inset-cap-start:inherit;"
-      },
-      {
-        "class": "rule-row-inset-cap-start:initial",
-        "css": "row-rule-inset-cap-start:initial;"
-      },
-      {
-        "class": "rule-row-inset-cap-start:revert",
-        "css": "row-rule-inset-cap-start:revert;"
-      },
-      {
-        "class": "rule-row-inset-cap-start:revert-layer",
-        "css": "row-rule-inset-cap-start:revert-layer;"
-      },
-      {
-        "class": "rule-row-inset-cap-start:unset",
-        "css": "row-rule-inset-cap-start:unset;"
-      }
-    ],
-    "rule-inset-cap-end": [
-      {
-        "class": "rule-column-inset-cap-end:0",
-        "css": "column-rule-inset-cap-end:0;"
-      },
-      {
-        "class": "rule-column-inset-cap-end:1",
-        "css": "column-rule-inset-cap-end:calc(var(--spacing) * 1);"
-      },
-      {
-        "class": "rule-column-inset-cap-end:1x",
-        "css": "column-rule-inset-cap-end:var(--spacing-1x);"
-      },
-      {
-        "class": "rule-column-inset-cap-end:2",
-        "css": "column-rule-inset-cap-end:calc(var(--spacing) * 2);"
-      },
-      {
-        "class": "rule-column-inset-cap-end:[10%]",
-        "css": "column-rule-inset-cap-end:10%;"
-      },
-      {
-        "class": "rule-column-inset-cap-end:[-5px]",
-        "css": "column-rule-inset-cap-end:-5px;"
-      },
-      {
-        "class": "rule-column-inset-cap-end:[2px]",
-        "css": "column-rule-inset-cap-end:2px;"
-      },
-      {
-        "class": "rule-column-inset-cap-end:$inset",
-        "css": "column-rule-inset-cap-end:var(--inset);"
-      },
-      {
-        "class": "rule-column-inset-cap-end:overlap-join",
-        "css": "column-rule-inset-cap-end:overlap-join;"
-      },
-      {
-        "class": "rule-column-inset-cap-end:inherit",
-        "css": "column-rule-inset-cap-end:inherit;"
-      },
-      {
-        "class": "rule-column-inset-cap-end:initial",
-        "css": "column-rule-inset-cap-end:initial;"
-      },
-      {
-        "class": "rule-column-inset-cap-end:revert",
-        "css": "column-rule-inset-cap-end:revert;"
-      },
-      {
-        "class": "rule-column-inset-cap-end:revert-layer",
-        "css": "column-rule-inset-cap-end:revert-layer;"
-      },
-      {
-        "class": "rule-column-inset-cap-end:unset",
-        "css": "column-rule-inset-cap-end:unset;"
-      },
-      {
-        "class": "rule-row-inset-cap-end:0",
-        "css": "row-rule-inset-cap-end:0;"
-      },
-      {
-        "class": "rule-row-inset-cap-end:1",
-        "css": "row-rule-inset-cap-end:calc(var(--spacing) * 1);"
-      },
-      {
-        "class": "rule-row-inset-cap-end:1x",
-        "css": "row-rule-inset-cap-end:var(--spacing-1x);"
-      },
-      {
-        "class": "rule-row-inset-cap-end:2",
-        "css": "row-rule-inset-cap-end:calc(var(--spacing) * 2);"
-      },
-      {
-        "class": "rule-row-inset-cap-end:[10%]",
-        "css": "row-rule-inset-cap-end:10%;"
-      },
-      {
-        "class": "rule-row-inset-cap-end:[-5px]",
-        "css": "row-rule-inset-cap-end:-5px;"
-      },
-      {
-        "class": "rule-row-inset-cap-end:[2px]",
-        "css": "row-rule-inset-cap-end:2px;"
-      },
-      {
-        "class": "rule-row-inset-cap-end:$inset",
-        "css": "row-rule-inset-cap-end:var(--inset);"
-      },
-      {
-        "class": "rule-row-inset-cap-end:overlap-join",
-        "css": "row-rule-inset-cap-end:overlap-join;"
-      },
-      {
-        "class": "rule-row-inset-cap-end:inherit",
-        "css": "row-rule-inset-cap-end:inherit;"
-      },
-      {
-        "class": "rule-row-inset-cap-end:initial",
-        "css": "row-rule-inset-cap-end:initial;"
-      },
-      {
-        "class": "rule-row-inset-cap-end:revert",
-        "css": "row-rule-inset-cap-end:revert;"
-      },
-      {
-        "class": "rule-row-inset-cap-end:revert-layer",
-        "css": "row-rule-inset-cap-end:revert-layer;"
-      },
-      {
-        "class": "rule-row-inset-cap-end:unset",
-        "css": "row-rule-inset-cap-end:unset;"
-      }
-    ],
     "rule-inset-junction": [
       {
-        "class": "rule-inset-jun:0",
+        "class": "rule-inset-junction:0",
         "css": "rule-inset-junction:0;"
       },
       {
-        "class": "rule-inset-jun:1",
+        "class": "rule-inset-junction:1",
         "css": "rule-inset-junction:calc(var(--spacing) * 1);"
       },
       {
-        "class": "rule-inset-jun:1x",
+        "class": "rule-inset-junction:1x",
         "css": "rule-inset-junction:var(--spacing-1x);"
       },
       {
-        "class": "rule-inset-jun:2",
+        "class": "rule-inset-junction:2",
         "css": "rule-inset-junction:calc(var(--spacing) * 2);"
       },
       {
-        "class": "rule-inset-jun:[10%]",
+        "class": "rule-inset-junction:[10%]",
         "css": "rule-inset-junction:10%;"
       },
       {
-        "class": "rule-inset-jun:[-5px]",
+        "class": "rule-inset-junction:[-5px]",
         "css": "rule-inset-junction:-5px;"
       },
       {
-        "class": "rule-inset-jun:[2px]",
+        "class": "rule-inset-junction:[2px]",
         "css": "rule-inset-junction:2px;"
       },
       {
-        "class": "rule-inset-jun:$inset",
+        "class": "rule-inset-junction:$inset",
         "css": "rule-inset-junction:var(--inset);"
       },
       {
-        "class": "rule-inset-jun:overlap-join",
+        "class": "rule-inset-junction:overlap-join",
         "css": "rule-inset-junction:overlap-join;"
       },
       {
-        "class": "rule-inset-jun:inherit",
+        "class": "rule-inset-junction:inherit",
         "css": "rule-inset-junction:inherit;"
       },
       {
-        "class": "rule-inset-jun:initial",
+        "class": "rule-inset-junction:initial",
         "css": "rule-inset-junction:initial;"
       },
       {
-        "class": "rule-inset-jun:revert",
+        "class": "rule-inset-junction:revert",
         "css": "rule-inset-junction:revert;"
       },
       {
-        "class": "rule-inset-jun:revert-layer",
+        "class": "rule-inset-junction:revert-layer",
         "css": "rule-inset-junction:revert-layer;"
       },
       {
-        "class": "rule-inset-jun:unset",
+        "class": "rule-inset-junction:unset",
         "css": "rule-inset-junction:unset;"
       },
       {
-        "class": "rule-inset-jun:[2px_4px]",
+        "class": "rule-inset-junction:[2px_4px]",
         "css": "rule-inset-junction:2px 4px;"
       },
       {
-        "class": "rule-column-inset-jun:0",
+        "class": "rule-column-inset-junction:0",
         "css": "column-rule-inset-junction:0;"
       },
       {
-        "class": "rule-column-inset-jun:1",
+        "class": "rule-column-inset-junction:1",
         "css": "column-rule-inset-junction:calc(var(--spacing) * 1);"
       },
       {
-        "class": "rule-column-inset-jun:1x",
+        "class": "rule-column-inset-junction:1x",
         "css": "column-rule-inset-junction:var(--spacing-1x);"
       },
       {
-        "class": "rule-column-inset-jun:2",
+        "class": "rule-column-inset-junction:2",
         "css": "column-rule-inset-junction:calc(var(--spacing) * 2);"
       },
       {
-        "class": "rule-column-inset-jun:[10%]",
+        "class": "rule-column-inset-junction:[10%]",
         "css": "column-rule-inset-junction:10%;"
       },
       {
-        "class": "rule-column-inset-jun:[-5px]",
+        "class": "rule-column-inset-junction:[-5px]",
         "css": "column-rule-inset-junction:-5px;"
       },
       {
-        "class": "rule-column-inset-jun:[2px]",
+        "class": "rule-column-inset-junction:[2px]",
         "css": "column-rule-inset-junction:2px;"
       },
       {
-        "class": "rule-column-inset-jun:$inset",
+        "class": "rule-column-inset-junction:$inset",
         "css": "column-rule-inset-junction:var(--inset);"
       },
       {
-        "class": "rule-column-inset-jun:overlap-join",
+        "class": "rule-column-inset-junction:overlap-join",
         "css": "column-rule-inset-junction:overlap-join;"
       },
       {
-        "class": "rule-column-inset-jun:inherit",
+        "class": "rule-column-inset-junction:inherit",
         "css": "column-rule-inset-junction:inherit;"
       },
       {
-        "class": "rule-column-inset-jun:initial",
+        "class": "rule-column-inset-junction:initial",
         "css": "column-rule-inset-junction:initial;"
       },
       {
-        "class": "rule-column-inset-jun:revert",
+        "class": "rule-column-inset-junction:revert",
         "css": "column-rule-inset-junction:revert;"
       },
       {
-        "class": "rule-column-inset-jun:revert-layer",
+        "class": "rule-column-inset-junction:revert-layer",
         "css": "column-rule-inset-junction:revert-layer;"
       },
       {
-        "class": "rule-column-inset-jun:unset",
+        "class": "rule-column-inset-junction:unset",
         "css": "column-rule-inset-junction:unset;"
       },
       {
-        "class": "rule-column-inset-jun:[2px_4px]",
+        "class": "rule-column-inset-junction:[2px_4px]",
         "css": "column-rule-inset-junction:2px 4px;"
       },
       {
-        "class": "rule-row-inset-jun:0",
+        "class": "rule-row-inset-junction:0",
         "css": "row-rule-inset-junction:0;"
       },
       {
-        "class": "rule-row-inset-jun:1",
+        "class": "rule-row-inset-junction:1",
         "css": "row-rule-inset-junction:calc(var(--spacing) * 1);"
       },
       {
-        "class": "rule-row-inset-jun:1x",
+        "class": "rule-row-inset-junction:1x",
         "css": "row-rule-inset-junction:var(--spacing-1x);"
       },
       {
-        "class": "rule-row-inset-jun:2",
+        "class": "rule-row-inset-junction:2",
         "css": "row-rule-inset-junction:calc(var(--spacing) * 2);"
       },
       {
-        "class": "rule-row-inset-jun:[10%]",
+        "class": "rule-row-inset-junction:[10%]",
         "css": "row-rule-inset-junction:10%;"
       },
       {
-        "class": "rule-row-inset-jun:[-5px]",
+        "class": "rule-row-inset-junction:[-5px]",
         "css": "row-rule-inset-junction:-5px;"
       },
       {
-        "class": "rule-row-inset-jun:[2px]",
+        "class": "rule-row-inset-junction:[2px]",
         "css": "row-rule-inset-junction:2px;"
       },
       {
-        "class": "rule-row-inset-jun:$inset",
+        "class": "rule-row-inset-junction:$inset",
         "css": "row-rule-inset-junction:var(--inset);"
       },
       {
-        "class": "rule-row-inset-jun:overlap-join",
+        "class": "rule-row-inset-junction:overlap-join",
         "css": "row-rule-inset-junction:overlap-join;"
       },
       {
-        "class": "rule-row-inset-jun:inherit",
+        "class": "rule-row-inset-junction:inherit",
         "css": "row-rule-inset-junction:inherit;"
       },
       {
-        "class": "rule-row-inset-jun:initial",
+        "class": "rule-row-inset-junction:initial",
         "css": "row-rule-inset-junction:initial;"
       },
       {
-        "class": "rule-row-inset-jun:revert",
+        "class": "rule-row-inset-junction:revert",
         "css": "row-rule-inset-junction:revert;"
       },
       {
-        "class": "rule-row-inset-jun:revert-layer",
+        "class": "rule-row-inset-junction:revert-layer",
         "css": "row-rule-inset-junction:revert-layer;"
       },
       {
-        "class": "rule-row-inset-jun:unset",
+        "class": "rule-row-inset-junction:unset",
         "css": "row-rule-inset-junction:unset;"
       },
       {
-        "class": "rule-row-inset-jun:[2px_4px]",
+        "class": "rule-row-inset-junction:[2px_4px]",
         "css": "row-rule-inset-junction:2px 4px;"
-      }
-    ],
-    "rule-inset-junction-start": [
-      {
-        "class": "rule-column-inset-jun-start:0",
-        "css": "column-rule-inset-junction-start:0;"
-      },
-      {
-        "class": "rule-column-inset-jun-start:1",
-        "css": "column-rule-inset-junction-start:calc(var(--spacing) * 1);"
-      },
-      {
-        "class": "rule-column-inset-jun-start:1x",
-        "css": "column-rule-inset-junction-start:var(--spacing-1x);"
-      },
-      {
-        "class": "rule-column-inset-jun-start:2",
-        "css": "column-rule-inset-junction-start:calc(var(--spacing) * 2);"
-      },
-      {
-        "class": "rule-column-inset-jun-start:[10%]",
-        "css": "column-rule-inset-junction-start:10%;"
-      },
-      {
-        "class": "rule-column-inset-jun-start:[-5px]",
-        "css": "column-rule-inset-junction-start:-5px;"
-      },
-      {
-        "class": "rule-column-inset-jun-start:[2px]",
-        "css": "column-rule-inset-junction-start:2px;"
-      },
-      {
-        "class": "rule-column-inset-jun-start:$inset",
-        "css": "column-rule-inset-junction-start:var(--inset);"
-      },
-      {
-        "class": "rule-column-inset-jun-start:overlap-join",
-        "css": "column-rule-inset-junction-start:overlap-join;"
-      },
-      {
-        "class": "rule-column-inset-jun-start:inherit",
-        "css": "column-rule-inset-junction-start:inherit;"
-      },
-      {
-        "class": "rule-column-inset-jun-start:initial",
-        "css": "column-rule-inset-junction-start:initial;"
-      },
-      {
-        "class": "rule-column-inset-jun-start:revert",
-        "css": "column-rule-inset-junction-start:revert;"
-      },
-      {
-        "class": "rule-column-inset-jun-start:revert-layer",
-        "css": "column-rule-inset-junction-start:revert-layer;"
-      },
-      {
-        "class": "rule-column-inset-jun-start:unset",
-        "css": "column-rule-inset-junction-start:unset;"
-      },
-      {
-        "class": "rule-row-inset-jun-start:0",
-        "css": "row-rule-inset-junction-start:0;"
-      },
-      {
-        "class": "rule-row-inset-jun-start:1",
-        "css": "row-rule-inset-junction-start:calc(var(--spacing) * 1);"
-      },
-      {
-        "class": "rule-row-inset-jun-start:1x",
-        "css": "row-rule-inset-junction-start:var(--spacing-1x);"
-      },
-      {
-        "class": "rule-row-inset-jun-start:2",
-        "css": "row-rule-inset-junction-start:calc(var(--spacing) * 2);"
-      },
-      {
-        "class": "rule-row-inset-jun-start:[10%]",
-        "css": "row-rule-inset-junction-start:10%;"
-      },
-      {
-        "class": "rule-row-inset-jun-start:[-5px]",
-        "css": "row-rule-inset-junction-start:-5px;"
-      },
-      {
-        "class": "rule-row-inset-jun-start:[2px]",
-        "css": "row-rule-inset-junction-start:2px;"
-      },
-      {
-        "class": "rule-row-inset-jun-start:$inset",
-        "css": "row-rule-inset-junction-start:var(--inset);"
-      },
-      {
-        "class": "rule-row-inset-jun-start:overlap-join",
-        "css": "row-rule-inset-junction-start:overlap-join;"
-      },
-      {
-        "class": "rule-row-inset-jun-start:inherit",
-        "css": "row-rule-inset-junction-start:inherit;"
-      },
-      {
-        "class": "rule-row-inset-jun-start:initial",
-        "css": "row-rule-inset-junction-start:initial;"
-      },
-      {
-        "class": "rule-row-inset-jun-start:revert",
-        "css": "row-rule-inset-junction-start:revert;"
-      },
-      {
-        "class": "rule-row-inset-jun-start:revert-layer",
-        "css": "row-rule-inset-junction-start:revert-layer;"
-      },
-      {
-        "class": "rule-row-inset-jun-start:unset",
-        "css": "row-rule-inset-junction-start:unset;"
-      }
-    ],
-    "rule-inset-junction-end": [
-      {
-        "class": "rule-column-inset-jun-end:0",
-        "css": "column-rule-inset-junction-end:0;"
-      },
-      {
-        "class": "rule-column-inset-jun-end:1",
-        "css": "column-rule-inset-junction-end:calc(var(--spacing) * 1);"
-      },
-      {
-        "class": "rule-column-inset-jun-end:1x",
-        "css": "column-rule-inset-junction-end:var(--spacing-1x);"
-      },
-      {
-        "class": "rule-column-inset-jun-end:2",
-        "css": "column-rule-inset-junction-end:calc(var(--spacing) * 2);"
-      },
-      {
-        "class": "rule-column-inset-jun-end:[10%]",
-        "css": "column-rule-inset-junction-end:10%;"
-      },
-      {
-        "class": "rule-column-inset-jun-end:[-5px]",
-        "css": "column-rule-inset-junction-end:-5px;"
-      },
-      {
-        "class": "rule-column-inset-jun-end:[2px]",
-        "css": "column-rule-inset-junction-end:2px;"
-      },
-      {
-        "class": "rule-column-inset-jun-end:$inset",
-        "css": "column-rule-inset-junction-end:var(--inset);"
-      },
-      {
-        "class": "rule-column-inset-jun-end:overlap-join",
-        "css": "column-rule-inset-junction-end:overlap-join;"
-      },
-      {
-        "class": "rule-column-inset-jun-end:inherit",
-        "css": "column-rule-inset-junction-end:inherit;"
-      },
-      {
-        "class": "rule-column-inset-jun-end:initial",
-        "css": "column-rule-inset-junction-end:initial;"
-      },
-      {
-        "class": "rule-column-inset-jun-end:revert",
-        "css": "column-rule-inset-junction-end:revert;"
-      },
-      {
-        "class": "rule-column-inset-jun-end:revert-layer",
-        "css": "column-rule-inset-junction-end:revert-layer;"
-      },
-      {
-        "class": "rule-column-inset-jun-end:unset",
-        "css": "column-rule-inset-junction-end:unset;"
-      },
-      {
-        "class": "rule-row-inset-jun-end:0",
-        "css": "row-rule-inset-junction-end:0;"
-      },
-      {
-        "class": "rule-row-inset-jun-end:1",
-        "css": "row-rule-inset-junction-end:calc(var(--spacing) * 1);"
-      },
-      {
-        "class": "rule-row-inset-jun-end:1x",
-        "css": "row-rule-inset-junction-end:var(--spacing-1x);"
-      },
-      {
-        "class": "rule-row-inset-jun-end:2",
-        "css": "row-rule-inset-junction-end:calc(var(--spacing) * 2);"
-      },
-      {
-        "class": "rule-row-inset-jun-end:[10%]",
-        "css": "row-rule-inset-junction-end:10%;"
-      },
-      {
-        "class": "rule-row-inset-jun-end:[-5px]",
-        "css": "row-rule-inset-junction-end:-5px;"
-      },
-      {
-        "class": "rule-row-inset-jun-end:[2px]",
-        "css": "row-rule-inset-junction-end:2px;"
-      },
-      {
-        "class": "rule-row-inset-jun-end:$inset",
-        "css": "row-rule-inset-junction-end:var(--inset);"
-      },
-      {
-        "class": "rule-row-inset-jun-end:overlap-join",
-        "css": "row-rule-inset-junction-end:overlap-join;"
-      },
-      {
-        "class": "rule-row-inset-jun-end:inherit",
-        "css": "row-rule-inset-junction-end:inherit;"
-      },
-      {
-        "class": "rule-row-inset-jun-end:initial",
-        "css": "row-rule-inset-junction-end:initial;"
-      },
-      {
-        "class": "rule-row-inset-jun-end:revert",
-        "css": "row-rule-inset-junction-end:revert;"
-      },
-      {
-        "class": "rule-row-inset-jun-end:revert-layer",
-        "css": "row-rule-inset-junction-end:revert-layer;"
-      },
-      {
-        "class": "rule-row-inset-jun-end:unset",
-        "css": "row-rule-inset-junction-end:unset;"
       }
     ],
     "rule-inset-start": [

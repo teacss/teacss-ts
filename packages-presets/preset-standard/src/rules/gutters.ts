@@ -17,20 +17,12 @@ const insetShorthandDefinitions = [
   ["rule-inset-cap", "rule-inset-cap", /^rule-inset-cap:(.+)$/],
   ["rule-column-inset-cap", "column-rule-inset-cap", /^rule-column-inset-cap:(.+)$/],
   ["rule-row-inset-cap", "row-rule-inset-cap", /^rule-row-inset-cap:(.+)$/],
-  ["rule-inset-jun", "rule-inset-junction", /^rule-inset-jun:(.+)$/],
-  ["rule-column-inset-jun", "column-rule-inset-junction", /^rule-column-inset-jun:(.+)$/],
-  ["rule-row-inset-jun", "row-rule-inset-junction", /^rule-row-inset-jun:(.+)$/],
+  ["rule-inset-junction", "rule-inset-junction", /^rule-inset-junction:(.+)$/],
+  ["rule-column-inset-junction", "column-rule-inset-junction", /^rule-column-inset-junction:(.+)$/],
+  ["rule-row-inset-junction", "row-rule-inset-junction", /^rule-row-inset-junction:(.+)$/],
 ] as const;
 
 const insetEndpointDefinitions = [
-  ["rule-column-inset-cap-start", "column-rule-inset-cap-start", /^rule-column-inset-cap-start:(.+)$/],
-  ["rule-row-inset-cap-start", "row-rule-inset-cap-start", /^rule-row-inset-cap-start:(.+)$/],
-  ["rule-column-inset-cap-end", "column-rule-inset-cap-end", /^rule-column-inset-cap-end:(.+)$/],
-  ["rule-row-inset-cap-end", "row-rule-inset-cap-end", /^rule-row-inset-cap-end:(.+)$/],
-  ["rule-column-inset-jun-start", "column-rule-inset-junction-start", /^rule-column-inset-jun-start:(.+)$/],
-  ["rule-row-inset-jun-start", "row-rule-inset-junction-start", /^rule-row-inset-jun-start:(.+)$/],
-  ["rule-column-inset-jun-end", "column-rule-inset-junction-end", /^rule-column-inset-jun-end:(.+)$/],
-  ["rule-row-inset-jun-end", "row-rule-inset-junction-end", /^rule-row-inset-jun-end:(.+)$/],
   ["rule-inset-start", "rule-inset-start", /^rule-inset-start:(.+)$/],
   ["rule-column-inset-start", "column-rule-inset-start", /^rule-column-inset-start:(.+)$/],
   ["rule-row-inset-start", "row-rule-inset-start", /^rule-row-inset-start:(.+)$/],

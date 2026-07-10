@@ -26,9 +26,9 @@ export const w3cPropertyCoverageSnapshotAt = "2026-07-10";
 
 export const w3cPropertyCoverageSummary = {
   "total": 724,
-  "supported": 608,
+  "supported": 600,
   "planned": 0,
-  "unsupported": 116,
+  "unsupported": 124,
   "pending": 0,
   "groups": 84
 } as const;
@@ -2830,22 +2830,18 @@ export const w3cPropertyCoverageGroups = [
       {
         "property": "column-rule-inset-cap-end",
         "url": "https://www.w3.org/TR/css-gaps-1/#propdef-column-rule-inset-cap-end",
-        "teacss": "supported",
+        "teacss": "unsupported",
         "w3cStatus": "WD",
-        "syntax": [
-          "rule-column-inset-cap-end:"
-        ],
-        "note": "Supported because the column cap-end inset endpoint has an implemented TeaCSS rule, direct tests, vocabulary, and a Storybook example. TeaCSS exposes it as `rule-column-inset-cap-end:`."
+        "syntax": [],
+        "note": "Not provided because TeaCSS keeps cap inset authoring at the `rule-column-inset-cap:` shorthand boundary instead of exposing its end subdivision."
       },
       {
         "property": "column-rule-inset-cap-start",
         "url": "https://www.w3.org/TR/css-gaps-1/#propdef-column-rule-inset-cap-start",
-        "teacss": "supported",
+        "teacss": "unsupported",
         "w3cStatus": "WD",
-        "syntax": [
-          "rule-column-inset-cap-start:"
-        ],
-        "note": "Supported because the column cap-start inset endpoint has an implemented TeaCSS rule, direct tests, vocabulary, and a Storybook example. TeaCSS exposes it as `rule-column-inset-cap-start:`."
+        "syntax": [],
+        "note": "Not provided because TeaCSS keeps cap inset authoring at the `rule-column-inset-cap:` shorthand boundary instead of exposing its start subdivision."
       },
       {
         "property": "column-rule-inset-end",
@@ -2863,29 +2859,25 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "rule-column-inset-jun:"
+          "rule-column-inset-junction:"
         ],
-        "note": "Supported because the column junction inset shorthand has an implemented TeaCSS rule, direct tests, vocabulary, and a Storybook example. TeaCSS exposes the axis explicitly as `rule-column-inset-jun:`."
+        "note": "Supported because the column junction inset shorthand has an implemented TeaCSS rule, direct tests, vocabulary, and a Storybook example. TeaCSS exposes the axis explicitly as `rule-column-inset-junction:`."
       },
       {
         "property": "column-rule-inset-junction-end",
         "url": "https://www.w3.org/TR/css-gaps-1/#propdef-column-rule-inset-junction-end",
-        "teacss": "supported",
+        "teacss": "unsupported",
         "w3cStatus": "WD",
-        "syntax": [
-          "rule-column-inset-jun-end:"
-        ],
-        "note": "Supported because the column junction-end inset endpoint has an implemented TeaCSS rule, direct tests, vocabulary, and a Storybook example. TeaCSS exposes it as `rule-column-inset-jun-end:`."
+        "syntax": [],
+        "note": "Not provided because TeaCSS keeps junction inset authoring at the `rule-column-inset-junction:` shorthand boundary instead of exposing its end subdivision."
       },
       {
         "property": "column-rule-inset-junction-start",
         "url": "https://www.w3.org/TR/css-gaps-1/#propdef-column-rule-inset-junction-start",
-        "teacss": "supported",
+        "teacss": "unsupported",
         "w3cStatus": "WD",
-        "syntax": [
-          "rule-column-inset-jun-start:"
-        ],
-        "note": "Supported because the column junction-start inset endpoint has an implemented TeaCSS rule, direct tests, vocabulary, and a Storybook example. TeaCSS exposes it as `rule-column-inset-jun-start:`."
+        "syntax": [],
+        "note": "Not provided because TeaCSS keeps junction inset authoring at the `rule-column-inset-junction:` shorthand boundary instead of exposing its start subdivision."
       },
       {
         "property": "column-rule-inset-start",
@@ -3000,22 +2992,18 @@ export const w3cPropertyCoverageGroups = [
       {
         "property": "row-rule-inset-cap-end",
         "url": "https://www.w3.org/TR/css-gaps-1/#propdef-row-rule-inset-cap-end",
-        "teacss": "supported",
+        "teacss": "unsupported",
         "w3cStatus": "WD",
-        "syntax": [
-          "rule-row-inset-cap-end:"
-        ],
-        "note": "Supported because the row cap-end inset endpoint has an implemented TeaCSS rule, direct tests, vocabulary, and a Storybook example. TeaCSS exposes it as `rule-row-inset-cap-end:`."
+        "syntax": [],
+        "note": "Not provided because TeaCSS keeps cap inset authoring at the `rule-row-inset-cap:` shorthand boundary instead of exposing its end subdivision."
       },
       {
         "property": "row-rule-inset-cap-start",
         "url": "https://www.w3.org/TR/css-gaps-1/#propdef-row-rule-inset-cap-start",
-        "teacss": "supported",
+        "teacss": "unsupported",
         "w3cStatus": "WD",
-        "syntax": [
-          "rule-row-inset-cap-start:"
-        ],
-        "note": "Supported because the row cap-start inset endpoint has an implemented TeaCSS rule, direct tests, vocabulary, and a Storybook example. TeaCSS exposes it as `rule-row-inset-cap-start:`."
+        "syntax": [],
+        "note": "Not provided because TeaCSS keeps cap inset authoring at the `rule-row-inset-cap:` shorthand boundary instead of exposing its start subdivision."
       },
       {
         "property": "row-rule-inset-end",
@@ -3033,29 +3021,25 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "rule-row-inset-jun:"
+          "rule-row-inset-junction:"
         ],
-        "note": "Supported because the row junction inset shorthand has an implemented TeaCSS rule, direct tests, vocabulary, and a Storybook example. TeaCSS exposes the axis explicitly as `rule-row-inset-jun:`."
+        "note": "Supported because the row junction inset shorthand has an implemented TeaCSS rule, direct tests, vocabulary, and a Storybook example. TeaCSS exposes the axis explicitly as `rule-row-inset-junction:`."
       },
       {
         "property": "row-rule-inset-junction-end",
         "url": "https://www.w3.org/TR/css-gaps-1/#propdef-row-rule-inset-junction-end",
-        "teacss": "supported",
+        "teacss": "unsupported",
         "w3cStatus": "WD",
-        "syntax": [
-          "rule-row-inset-jun-end:"
-        ],
-        "note": "Supported because the row junction-end inset endpoint has an implemented TeaCSS rule, direct tests, vocabulary, and a Storybook example. TeaCSS exposes it as `rule-row-inset-jun-end:`."
+        "syntax": [],
+        "note": "Not provided because TeaCSS keeps junction inset authoring at the `rule-row-inset-junction:` shorthand boundary instead of exposing its end subdivision."
       },
       {
         "property": "row-rule-inset-junction-start",
         "url": "https://www.w3.org/TR/css-gaps-1/#propdef-row-rule-inset-junction-start",
-        "teacss": "supported",
+        "teacss": "unsupported",
         "w3cStatus": "WD",
-        "syntax": [
-          "rule-row-inset-jun-start:"
-        ],
-        "note": "Supported because the row junction-start inset endpoint has an implemented TeaCSS rule, direct tests, vocabulary, and a Storybook example. TeaCSS exposes it as `rule-row-inset-jun-start:`."
+        "syntax": [],
+        "note": "Not provided because TeaCSS keeps junction inset authoring at the `rule-row-inset-junction:` shorthand boundary instead of exposing its start subdivision."
       },
       {
         "property": "row-rule-inset-start",
@@ -3164,9 +3148,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "rule-inset-jun:"
+          "rule-inset-junction:"
         ],
-        "note": "Supported because the generic junction inset shorthand has an implemented TeaCSS rule, direct tests, vocabulary, and a Storybook example. TeaCSS exposes it as `rule-inset-jun:` and keeps axis-specific controls available."
+        "note": "Supported because the generic junction inset shorthand has an implemented TeaCSS rule, direct tests, vocabulary, and a Storybook example. TeaCSS exposes it as `rule-inset-junction:` and keeps axis-specific controls available."
       },
       {
         "property": "rule-inset-start",
@@ -3219,9 +3203,9 @@ export const w3cPropertyCoverageGroups = [
         "note": "Supported because `rule-width` is the aggregate width list for gap decorations and maps cleanly to TeaCSS pixel numbers, CSS width keywords, bracketed lists, variables, and global keywords. TeaCSS also provides `rule-column-width:` and `rule-row-width:` for axis-specific width control. The indexed W3C status is WD; TeaCSS includes it because the emitted declaration is direct and documented in Storybook."
       }
     ],
-    "supported": 45,
+    "supported": 37,
     "planned": 0,
-    "unsupported": 0,
+    "unsupported": 8,
     "pending": 0,
     "total": 45
   },

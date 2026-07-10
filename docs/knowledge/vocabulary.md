@@ -902,80 +902,20 @@ Group order:
 | `rule-inset-cap:overlap-join` | `rule-inset-cap:overlap-join;` |
 | … | Storybook 展示剩余 36 条生成示例 |
 
-### rule-inset-cap-start
-
-| 名称 | 结果 |
-|---|---|
-| `rule-column-inset-cap-start:0` | `column-rule-inset-cap-start:0;` |
-| `rule-column-inset-cap-start:1` | `column-rule-inset-cap-start:calc(var(--spacing) * 1);` |
-| `rule-column-inset-cap-start:1x` | `column-rule-inset-cap-start:var(--spacing-1x);` |
-| `rule-column-inset-cap-start:2` | `column-rule-inset-cap-start:calc(var(--spacing) * 2);` |
-| `rule-column-inset-cap-start:[10%]` | `column-rule-inset-cap-start:10%;` |
-| `rule-column-inset-cap-start:[-5px]` | `column-rule-inset-cap-start:-5px;` |
-| `rule-column-inset-cap-start:[2px]` | `column-rule-inset-cap-start:2px;` |
-| `rule-column-inset-cap-start:$inset` | `column-rule-inset-cap-start:var(--inset);` |
-| `rule-column-inset-cap-start:overlap-join` | `column-rule-inset-cap-start:overlap-join;` |
-| … | Storybook 展示剩余 19 条生成示例 |
-
-### rule-inset-cap-end
-
-| 名称 | 结果 |
-|---|---|
-| `rule-column-inset-cap-end:0` | `column-rule-inset-cap-end:0;` |
-| `rule-column-inset-cap-end:1` | `column-rule-inset-cap-end:calc(var(--spacing) * 1);` |
-| `rule-column-inset-cap-end:1x` | `column-rule-inset-cap-end:var(--spacing-1x);` |
-| `rule-column-inset-cap-end:2` | `column-rule-inset-cap-end:calc(var(--spacing) * 2);` |
-| `rule-column-inset-cap-end:[10%]` | `column-rule-inset-cap-end:10%;` |
-| `rule-column-inset-cap-end:[-5px]` | `column-rule-inset-cap-end:-5px;` |
-| `rule-column-inset-cap-end:[2px]` | `column-rule-inset-cap-end:2px;` |
-| `rule-column-inset-cap-end:$inset` | `column-rule-inset-cap-end:var(--inset);` |
-| `rule-column-inset-cap-end:overlap-join` | `column-rule-inset-cap-end:overlap-join;` |
-| … | Storybook 展示剩余 19 条生成示例 |
-
 ### rule-inset-junction
 
 | 名称 | 结果 |
 |---|---|
-| `rule-inset-jun:0` | `rule-inset-junction:0;` |
-| `rule-inset-jun:1` | `rule-inset-junction:calc(var(--spacing) * 1);` |
-| `rule-inset-jun:1x` | `rule-inset-junction:var(--spacing-1x);` |
-| `rule-inset-jun:2` | `rule-inset-junction:calc(var(--spacing) * 2);` |
-| `rule-inset-jun:[10%]` | `rule-inset-junction:10%;` |
-| `rule-inset-jun:[-5px]` | `rule-inset-junction:-5px;` |
-| `rule-inset-jun:[2px]` | `rule-inset-junction:2px;` |
-| `rule-inset-jun:$inset` | `rule-inset-junction:var(--inset);` |
-| `rule-inset-jun:overlap-join` | `rule-inset-junction:overlap-join;` |
+| `rule-inset-junction:0` | `rule-inset-junction:0;` |
+| `rule-inset-junction:1` | `rule-inset-junction:calc(var(--spacing) * 1);` |
+| `rule-inset-junction:1x` | `rule-inset-junction:var(--spacing-1x);` |
+| `rule-inset-junction:2` | `rule-inset-junction:calc(var(--spacing) * 2);` |
+| `rule-inset-junction:[10%]` | `rule-inset-junction:10%;` |
+| `rule-inset-junction:[-5px]` | `rule-inset-junction:-5px;` |
+| `rule-inset-junction:[2px]` | `rule-inset-junction:2px;` |
+| `rule-inset-junction:$inset` | `rule-inset-junction:var(--inset);` |
+| `rule-inset-junction:overlap-join` | `rule-inset-junction:overlap-join;` |
 | … | Storybook 展示剩余 36 条生成示例 |
-
-### rule-inset-junction-start
-
-| 名称 | 结果 |
-|---|---|
-| `rule-column-inset-jun-start:0` | `column-rule-inset-junction-start:0;` |
-| `rule-column-inset-jun-start:1` | `column-rule-inset-junction-start:calc(var(--spacing) * 1);` |
-| `rule-column-inset-jun-start:1x` | `column-rule-inset-junction-start:var(--spacing-1x);` |
-| `rule-column-inset-jun-start:2` | `column-rule-inset-junction-start:calc(var(--spacing) * 2);` |
-| `rule-column-inset-jun-start:[10%]` | `column-rule-inset-junction-start:10%;` |
-| `rule-column-inset-jun-start:[-5px]` | `column-rule-inset-junction-start:-5px;` |
-| `rule-column-inset-jun-start:[2px]` | `column-rule-inset-junction-start:2px;` |
-| `rule-column-inset-jun-start:$inset` | `column-rule-inset-junction-start:var(--inset);` |
-| `rule-column-inset-jun-start:overlap-join` | `column-rule-inset-junction-start:overlap-join;` |
-| … | Storybook 展示剩余 19 条生成示例 |
-
-### rule-inset-junction-end
-
-| 名称 | 结果 |
-|---|---|
-| `rule-column-inset-jun-end:0` | `column-rule-inset-junction-end:0;` |
-| `rule-column-inset-jun-end:1` | `column-rule-inset-junction-end:calc(var(--spacing) * 1);` |
-| `rule-column-inset-jun-end:1x` | `column-rule-inset-junction-end:var(--spacing-1x);` |
-| `rule-column-inset-jun-end:2` | `column-rule-inset-junction-end:calc(var(--spacing) * 2);` |
-| `rule-column-inset-jun-end:[10%]` | `column-rule-inset-junction-end:10%;` |
-| `rule-column-inset-jun-end:[-5px]` | `column-rule-inset-junction-end:-5px;` |
-| `rule-column-inset-jun-end:[2px]` | `column-rule-inset-junction-end:2px;` |
-| `rule-column-inset-jun-end:$inset` | `column-rule-inset-junction-end:var(--inset);` |
-| `rule-column-inset-jun-end:overlap-join` | `column-rule-inset-junction-end:overlap-join;` |
-| … | Storybook 展示剩余 19 条生成示例 |
 
 ### rule-inset-start
 

@@ -17,6 +17,6 @@
 - [词汇表](vocabulary.md):`presetStandard` 工具词汇的详细参考。
 - [方向码词典](direction-codes.md):集中记录 physical side、logical axis、logical edge 的短码边界,包括 `t/r/b/l`、`x/y` 和 `s/e/u/n` 约定。
 - [x/y 轴向别名与家族局部语义](axis-alias-discussion.md):方向缩写重新讨论草案,尚未定稿或切分成 specs。
-- [Rule inset 缩写讨论](rule-inset-alias-discussion.md):记录已实现的 `junction` → `jun` token 缩写及仍待决定的 cap/endpoint 方向。
+- [Rule inset component 边界](rule-inset-component-boundary.md):记录 cap/junction shorthand、完整 `junction` 拼写和不提供 component endpoint 细分的决定。
 - [Mask 渐变可组合讨论](mask-gradient-composition-discussion.md):梳理 `mask-linear`、`mask-radial`、`mask-conic` 的现有组合边界、候选模型与待确认问题。
 - [Tailwind → TeaCSS](tailwind-to-teacss.md):Tailwind v4 工具类到 TeaCSS 写法的逐族对照。

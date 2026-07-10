@@ -15,9 +15,9 @@ describe("W3C mask-border coverage", () => {
     expect(masking?.supported).toEqual(12);
     expect(masking?.planned).toEqual(0);
     expect(masking?.unsupported).toEqual(8);
-    expect(w3cPropertyCoverageSummary.supported).toEqual(608);
+    expect(w3cPropertyCoverageSummary.supported).toEqual(600);
     expect(w3cPropertyCoverageSummary.planned).toEqual(0);
-    expect(w3cPropertyCoverageSummary.unsupported).toEqual(116);
+    expect(w3cPropertyCoverageSummary.unsupported).toEqual(124);
   });
 });
 
@@ -29,20 +29,20 @@ describe("W3C completed planned property coverage", () => {
     expect(row("css-multicol-2", "column-wrap")?.teacss).toEqual("supported");
 
     expect(row("css-gaps-1", "column-rule-inset-cap")?.teacss).toEqual("supported");
-    expect(row("css-gaps-1", "column-rule-inset-cap-end")?.teacss).toEqual("supported");
-    expect(row("css-gaps-1", "column-rule-inset-cap-start")?.teacss).toEqual("supported");
+    expect(row("css-gaps-1", "column-rule-inset-cap-end")?.teacss).toEqual("unsupported");
+    expect(row("css-gaps-1", "column-rule-inset-cap-start")?.teacss).toEqual("unsupported");
     expect(row("css-gaps-1", "column-rule-inset-end")?.teacss).toEqual("supported");
     expect(row("css-gaps-1", "column-rule-inset-junction")?.teacss).toEqual("supported");
-    expect(row("css-gaps-1", "column-rule-inset-junction-end")?.teacss).toEqual("supported");
-    expect(row("css-gaps-1", "column-rule-inset-junction-start")?.teacss).toEqual("supported");
+    expect(row("css-gaps-1", "column-rule-inset-junction-end")?.teacss).toEqual("unsupported");
+    expect(row("css-gaps-1", "column-rule-inset-junction-start")?.teacss).toEqual("unsupported");
     expect(row("css-gaps-1", "column-rule-inset-start")?.teacss).toEqual("supported");
     expect(row("css-gaps-1", "row-rule-inset-cap")?.teacss).toEqual("supported");
-    expect(row("css-gaps-1", "row-rule-inset-cap-end")?.teacss).toEqual("supported");
-    expect(row("css-gaps-1", "row-rule-inset-cap-start")?.teacss).toEqual("supported");
+    expect(row("css-gaps-1", "row-rule-inset-cap-end")?.teacss).toEqual("unsupported");
+    expect(row("css-gaps-1", "row-rule-inset-cap-start")?.teacss).toEqual("unsupported");
     expect(row("css-gaps-1", "row-rule-inset-end")?.teacss).toEqual("supported");
     expect(row("css-gaps-1", "row-rule-inset-junction")?.teacss).toEqual("supported");
-    expect(row("css-gaps-1", "row-rule-inset-junction-end")?.teacss).toEqual("supported");
-    expect(row("css-gaps-1", "row-rule-inset-junction-start")?.teacss).toEqual("supported");
+    expect(row("css-gaps-1", "row-rule-inset-junction-end")?.teacss).toEqual("unsupported");
+    expect(row("css-gaps-1", "row-rule-inset-junction-start")?.teacss).toEqual("unsupported");
     expect(row("css-gaps-1", "row-rule-inset-start")?.teacss).toEqual("supported");
     expect(row("css-gaps-1", "rule-inset-cap")?.teacss).toEqual("supported");
     expect(row("css-gaps-1", "rule-inset-end")?.teacss).toEqual("supported");
@@ -55,7 +55,8 @@ describe("W3C completed planned property coverage", () => {
     expect(row("css-multicol-2", "column-height")?.note.startsWith("Supported")).toEqual(true);
     expect(row("css-gaps-1", "rule-inset-start")?.syntax).toEqual(["rule-inset-start:"]);
     expect(row("css-gaps-1", "rule-inset-start")?.note.startsWith("Supported")).toEqual(true);
-    expect(row("css-gaps-1", "rule-inset-junction")?.syntax).toEqual(["rule-inset-jun:"]);
+    expect(row("css-gaps-1", "rule-inset-junction")?.syntax).toEqual(["rule-inset-junction:"]);
+    expect(row("css-gaps-1", "row-rule-inset-junction-end")?.syntax).toEqual([]);
   });
 });
 
@@ -78,9 +79,9 @@ describe("W3C coverage statistics", () => {
 
     expect(anchors?.supported).toEqual(10);
     expect(anchors?.unsupported).toEqual(0);
-    expect(gaps?.supported).toEqual(45);
+    expect(gaps?.supported).toEqual(37);
     expect(gaps?.planned).toEqual(0);
-    expect(gaps?.unsupported).toEqual(0);
+    expect(gaps?.unsupported).toEqual(8);
     expect(multicol?.supported).toEqual(7);
     expect(multicol?.planned).toEqual(0);
     expect(multicol?.unsupported).toEqual(0);
@@ -88,9 +89,9 @@ describe("W3C coverage statistics", () => {
       groups: 84,
       pending: 0,
       planned: 0,
-      supported: 608,
+      supported: 600,
       total: 724,
-      unsupported: 116,
+      unsupported: 124,
     });
     expect(w3cPropertyCoverageGroups.reduce((sum, group) => sum + group.supported, 0)).toEqual(w3cPropertyCoverageSummary.supported);
     expect(w3cPropertyCoverageGroups.reduce((sum, group) => sum + group.planned, 0)).toEqual(w3cPropertyCoverageSummary.planned);
