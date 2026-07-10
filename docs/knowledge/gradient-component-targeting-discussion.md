@@ -46,7 +46,7 @@ Migration mapping:
 | Removed | Current |
 |---|---|
 | `g-to/bg:right` | `bg-g-to:right` |
-| `g-angle/border:45deg` | `border-g-angle:45deg` |
+| `g-angle/border:45deg` | `border-g-to:45deg` |
 | `g-0-color/bg:teal-500` | `bg-g-0-color:teal-500` |
 | `g-0-at/bg:20px` | `bg-g-0-offset:20px` |
 | `g-0-at/border:0deg` | `border-g-0-angle:0deg` |
@@ -56,12 +56,14 @@ Global forms remain reusable by both surfaces:
 
 ```txt
 g-to:right
-g-angle:45deg
+g-to:45deg
 g-0-color:teal-500
 g-0-offset:0%
 g-0-angle:0deg
 g-5:none
 ```
+
+`g-to:*` 是 linear direction 的唯一公共入口，同时接受 side/corner 与带单位 angle。独立的 `g-angle:*` 不再保留，避免同一个组件存在两套命名。Indexed stop 的 `g-<index>-angle:*` 表达 conic stop 位置，语义不同，继续保留。
 
 Surface-specific forms use an explicit owner prefix:
 

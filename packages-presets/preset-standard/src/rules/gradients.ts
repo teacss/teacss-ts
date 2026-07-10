@@ -232,14 +232,7 @@ export const gradients: Rule<Theme>[] = [
       return resolved == null ? undefined : componentRule(scope, "linear", resolved);
     }) as never,
     {
-      autocomplete: [
-        "g-to:(top|right|bottom|left|top-left|top-right|bottom-left|bottom-right)",
-        "g-to:<angle>",
-        "bg-g-to:(top|right|bottom|left|top-left|top-right|bottom-left|bottom-right)",
-        "bg-g-to:<angle>",
-        "border-g-to:(top|right|bottom|left|top-left|top-right|bottom-left|bottom-right)",
-        "border-g-to:<angle>",
-      ],
+      autocomplete: ["g-to:(top|right|bottom|left|top-left|top-right|bottom-left|bottom-right)", "g-to:<angle>", "bg-g-to:(top|right|bottom|left|top-left|top-right|bottom-left|bottom-right)", "bg-g-to:<angle>", "border-g-to:(top|right|bottom|left|top-left|top-right|bottom-left|bottom-right)", "border-g-to:<angle>"],
     },
   ],
   [

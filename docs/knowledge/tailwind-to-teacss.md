@@ -119,7 +119,7 @@ TeaCSS spacing 的 family + edge token 一律带 hyphen:`p-t:`、`p-r:`、`m-b:`
 | `bg-no-repeat` `bg-repeat-x` | `bg-repeat:no-repeat` `bg-repeat:repeat-x` |
 | `bg-cover` `bg-contain` `bg-[length:200px]` | `bg-size:cover` `bg-size:contain` `bg-size:[200px]` |
 | `bg-[url(/x.png)]` | `bg-image:[url(/x.png)]` |
-| `bg-linear-to-r` / `bg-linear-45` / `bg-radial` / `bg-conic` | `bg-gradient:linear g-to:right` / `bg-gradient:linear g-angle:45deg` / `bg-gradient:radial` / `bg-gradient:conic` |
+| `bg-linear-to-r` / `bg-linear-45` / `bg-radial` / `bg-conic` | `bg-gradient:linear g-to:right` / `bg-gradient:linear g-to:45deg` / `bg-gradient:radial` / `bg-gradient:conic` |
 | `from-blue-500` `via-50%` `to-red-500` | `g-0-color:blue-500` `g-5-color:<color>` / `g-5-offset:50%` `g-9-color:red-500` (for conic stops use `g-5-angle:50%`; endpoints default to `0%` / `100%`) |
 
 ## Borders
