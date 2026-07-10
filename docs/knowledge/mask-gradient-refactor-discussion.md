@@ -12,25 +12,41 @@
 
 本文讨论 `mask-image` generated gradients 与 physical edge fades 的重新规划。它不是实现 spec,不批准任何候选 token,也不要求立即修改 rules、merge behavior、tests、Storybook、generated vocabulary 或 agent-facing skill。
 
-## 1. Problem Statement
+## 1. Confirmed Discussion Boundary
 
-How might we 让用户与 LLM 用已经建立的 gradient assembly 心智模型描述 mask gradients,同时不隐藏 mask 独有的多层 image、alpha/luminance 与 compositing 行为?
+Mask gradient 不与 background/border gradient 共用 assembly、component state、scope 或 public tokens。
 
-当前 `mask-*` gradient engine 早于 shared gradient assembly。它能表达常用 mask 效果,但公共语法、stop 模型、layer ownership 与 merge behavior 已和 `background-gradient` / `border-gradient` 分叉。继续独立演进会增加模型必须记忆的例外;直接照搬 shared gradient assembly 又可能丢失 edge masks 的多层合成能力。
+明确边界:
 
-目标用户是直接编写 TeaCSS tokens 的开发者和生成 TeaCSS 的 LLM。成功标准不是 token 数量更少,而是:
+- Mask 有自己的 rule engine 与 merge boundary。
+- Mask 不复用 `g-*` 系列。
+- 不新增 `g-*/mask:*`、`g-*/mask-gradient:*` 或其他 mask scope。
+- Unscoped `g-*` 永远不参与 mask output。
+- Gradient assembly 只作为命名与结构设计的参考,不是 mask runtime dependency。
+- Mask 可以参考 type token、显式字段、indexed stop 与 source-owner conflict 的清晰度,但 public prefix 必须属于 mask 自己。
 
-- 单个 token 的作用可以从名称预测。
-- mask 与 background/border gradient 的相同概念尽量使用同一模型。
-- mask 特有的 layer/composite 行为保持显式,不会被一个看似普通的 gradient token 隐藏。
-- raw `mask-image:*`、generated mask gradient、edge compositor 与 explicit `mask-composite:*` 的 owner/conflict 边界可解释、可测试。
+因此 accepted gradient assembly 继续只覆盖 background 与 border。未来 mask spec 不应反向扩大 `g-*` 的 surface scope。
+
+## 2. Problem Statement
+
+How might we 为 mask gradients 建立一套独立、可预测、mask-specific 的命名模型,同时借鉴 gradient 重构中已经验证过的显式命名原则,并保留 mask 独有的多层 image、alpha/luminance 与 compositing 能力?
+
+当前 `mask-*` gradient engine 早于 gradient assembly。它能表达常用 mask 效果,但 type、stop、layer ownership 与 merge behavior 混在一套隐式 compositor 中。重新规划的目标不是让 mask 加入 shared gradient assembly,而是避免重复已经发现的命名问题。
+
+目标用户是直接编写 TeaCSS tokens 的开发者和生成 TeaCSS 的 LLM。成功标准:
+
+- 单个 token 的作用可以从 mask-specific 名称预测。
+- Color、position、type、geometry 与 composite 等概念不靠 value parser 猜字段。
+- Raw `mask-image:*`、generated mask gradient、edge compositor 与 explicit `mask-composite:*` 的 owner/conflict 边界可解释、可测试。
+- Mask 特有的 layer/composite 行为保持显式,不会被一个看似普通的 gradient token 隐藏。
+- Mask vocabulary 自成体系;理解或修改 mask 不要求追踪 background/border 的 `g-*` state。
 - 目标语法只有一种 canonical spelling,不靠永久 compatibility aliases 维持旧模型。
 
-## 2. Current Implementation
+## 3. Current Implementation
 
 当前实现位于 `packages-presets/preset-standard/src/rules/masking.ts` 与 `merge-plugin.ts`,主要分成两组。
 
-### 2.1 Generated mask gradients
+### 3.1 Generated mask gradients
 
 当前 type/setup families:
 
@@ -65,7 +81,7 @@ mask-composite: intersect;
 
 未使用的 layer 由 opaque white gradient 作为 neutral layer。这个设计让 linear、radial 与 conic masks 可以在同一元素上相交组合,但也意味着一个看似单层的 `mask-linear` token 实际写入三个 image layers 和 composite policy。
 
-### 2.2 Physical edge fades
+### 3.2 Physical edge fades
 
 当前 edge families:
 
@@ -87,7 +103,7 @@ mask-y-to:*
 
 单边生成一个 directional linear layer;`x` / `y` 会生成两个 layers;四个 physical sides 最多共同组成四层 linear masks。它们依赖 `mask-composite:intersect` 才能表达“所有边缘条件同时生效”。
 
-### 2.3 Ordinary mask properties
+### 3.3 Ordinary mask properties
 
 普通 property families 仍独立存在:
 
@@ -105,33 +121,42 @@ mask-type:*
 
 这些 properties 中多数是 list-valued。任何 generated multi-layer design 都必须说明对应 list 的数量、顺序与对齐关系,不能只讨论 `mask-image` 字符串。
 
-## 3. What Changed In The Gradient Model
+## 4. Naming Lessons From Gradient
 
-Accepted gradient assembly 已建立以下规则:
+Gradient assembly 只提供以下命名参考,不提供可复用 token 或 runtime state。
 
-- Surface type 与 components 分离:`bg-gradient:<type>` / `border-gradient:<type>` 激活 surface,`g-*` 描述 assembly。
-- 支持 `linear`、`radial`、`conic` 与三种 `repeating-*` types。
-- Direction、position、radial geometry 与 interpolation 使用 `g-to:*`、`g-angle:*`、`g-from:*`、`g-at:*`、`g-shape:*`、`g-space:*`。
-- Stops 使用 `g-<index>-color:*`、`g-<index>-at:*` 与 `g-<index>:none`,indexes 为 `0` through `9`。
-- Color 与 position 是显式字段,不根据 value 猜字段。
-- Angles 要求 CSS units;stop positions 按 active gradient type 验证。
-- 每个 surface 只生成一个 main gradient layer。
-- Generated source 与 ordinary image/source family 是明确的 source-owner conflict。
-- Global component、surface-scoped component 与 surface default 有固定 fallback 顺序。
+### 4.1 Useful principles
 
-这些规则解决了当前 mask engine 的 type-in-prefix、fixed `from/via/to`、ambiguous stop field 与有限 gradient types 问题。但“每个 surface 只有一个 generated layer”不能直接覆盖 physical edge compositor。
+- Type activator 与其他字段分开,避免一个 token 同时承担 type、angle 与 interpolation。
+- Color 与 position 使用显式字段,不根据 value 判断字段角色。
+- Repeated stops 使用稳定 index,局部修改不需要重写整个 stop list。
+- Field names 直接表达输出角色,例如 `color` 与 `at`。
+- `none` 作为明确 deactivation marker,不伪装成 color。
+- Generated source 与 raw property value 是明确的 source-owner conflict。
+- 只有一种 canonical spelling;旧命名不永久保留 aliases。
 
-## 4. Mask-Specific Constraints
+### 4.2 What mask does not inherit
 
-### 4.1 Alpha and luminance
+- 不继承 `g-to:*`、`g-angle:*`、`g-from:*`、`g-at:*`、`g-shape:*` 或 `g-space:*`。
+- 不继承 `g-<index>-color:*`、`g-<index>-at:*` 或 `g-<index>:none`。
+- 不继承 global/scoped component fallback。
+- 不要求与 background/border 使用相同 defaults。
+- 不要求一个 mask source 只能有一个 layer。
+- 不把 mask validity 或 merge behavior 放进 shared gradient resolver。
+
+Mask 若采用相似概念,必须使用 mask-specific prefix 并由 mask rule engine 独立解析。
+
+## 5. Mask-Specific Constraints
+
+### 5.1 Alpha and luminance
 
 CSS gradient image 作为 mask source 时通常按 alpha 解释;opaque black 与 opaque white 在 alpha mode 下都保留像素,transparent 隐藏像素。`mask-mode:luminance` 会改变这一含义。
 
 因此 mask examples 不能只说“black 显示、white 隐藏”或沿用 color-gradient 的视觉语言。默认 stop colors、Storybook explanations 与 token learning 必须明确它们依赖 alpha/luminance mode。
 
-### 4.2 Multiple image layers are semantic
+### 5.2 Multiple image layers are semantic
 
-Background/border 当前只允许一个 generated gradient layer。Mask edge fades 的 `x` / `y` / four-side intersection 天然需要多个 layers,layer order 与 composite operators 会影响结果。
+Mask edge fades 的 `x` / `y` / four-side intersection 天然需要多个 layers,layer order 与 composite operators 会影响结果。
 
 Multiple mask layers 不是单纯的 implementation detail。若公共 token 激活多层 output,讨论必须覆盖:
 
@@ -141,109 +166,126 @@ Multiple mask layers 不是单纯的 implementation detail。若公共 token 激
 - generated layers 与 raw `mask-image:*` 是否能共存;
 - later-token-wins 是替换整个 source bundle,还是修改 bundle 内的一个 layer。
 
-### 4.3 Composite ownership
+### 5.3 Composite ownership
 
 单个 generated gradient layer 不需要 TeaCSS 强制输出 `mask-composite:intersect`。多个 edge layers 若要相交则需要 composite policy。
 
-因此 generated gradient source owner 与 edge compositor bundle 不应自动拥有完全相同的 properties。显式 `mask-composite:*` 与 compositor primitive default 谁赢,必须像 border gradient 的 primitive slice default 一样有清晰边界,不能依赖偶然 emission order。
+因此 generated gradient source owner 与 edge compositor bundle 不应自动拥有完全相同的 properties。显式 `mask-composite:*` 与 compositor primitive default 谁赢,必须有清晰边界,不能依赖偶然 emission order。
 
-### 4.4 Raw image escape hatch
+### 5.4 Raw image escape hatch
 
 `mask-image:[radial-gradient(...)]` 必须继续作为 ordinary property escape hatch。Generated mask gradient 若也写 `mask-image`,两者至少是 source-owner conflicts;除非未来明确设计完整 layer composer,否则不应静默把 raw image 与 generated layer 拼成一个 list。
 
-### 4.5 Physical directions
+### 5.5 Physical directions
 
-Gradient value positions 使用 CSS native values,例如 `g-to:bottom`;TeaCSS physical direction codes 用于 property family structure 时可继续是 `t/r/b/l/x/y`。Edge compositor 是否保留这些 codes,与 ordinary gradient direction 是否使用 `g-to:*`,是两个独立问题。
+Mask gradient value positions 应使用 CSS native values。TeaCSS physical direction codes 用于 edge family structure 时可继续是 `t/r/b/l/x/y`。普通 mask gradient direction 与 edge activator 是两个独立命名问题。
 
-## 5. Candidate Directions
+## 6. Candidate Naming Directions
 
-以下方向用于比较,均未批准。
+以下 token 仅用于比较 naming shape,均未批准。
 
-### Direction A: Exact single-surface reuse
+### Direction A: Full mask-gradient prefix
 
-新增一个 generated mask surface,完全复用 gradient components 与 indexed stops。概念示例:
+所有 generated mask gradient components 都使用完整 `mask-gradient-*` prefix:
 
 ```txt
 mask-gradient:linear
-g-to/mask:bottom
-g-0-color/mask:black
-g-0-at/mask:0%
-g-9-color/mask:transparent
-g-9-at/mask:100%
+mask-gradient-to:bottom
+mask-gradient-angle:45deg
+mask-gradient-at:center
+mask-gradient-shape:circle
+mask-gradient-space:oklab
+
+mask-gradient-0-color:black
+mask-gradient-0-at:0%
+mask-gradient-9-color:transparent
+mask-gradient-9-at:100%
+mask-gradient-5:none
 ```
 
-Characteristics:
-
-- 一个 mask surface 只生成一个 gradient layer。
-- `mask` 成为新的 component scope。
-- `mask-gradient:*` 与 `mask-image:*` 是 source-owner conflict。
-- 不在同一 surface 内组合 linear/radial/conic layers。
-- Physical edge fades 不属于这个 model。
-
 Advantages:
 
-- 与 accepted gradient assembly 的预测模型最一致。
-- 可直接获得 repeating types、indexed stops、explicit fields 与 interpolation。
-- 单层 output 不需要隐式 `mask-composite`。
+- 每个 component 明确属于 mask gradient,不会与 ordinary mask properties 或 edge compositor 混淆。
+- 不需要 component scope 或跨系统 fallback。
+- LLM 可以从完整 prefix 预测 family ownership。
 
 Risks:
 
-- 现有 linear/radial/conic intersection 能力消失或需要另一套 API。
-- Global `g-*` 是否应该同时影响 mask 需要谨慎确认;gradient colors 用于 visual paint 与用于 mask alpha 的意图常不同。
+- Token 较长。
+- `mask-gradient-from:*` 作为 conic start angle 时可能与旧 stop `from` 心智模型混淆,需要选择更明确字段名。
+- 若未来支持 multiple generated mask layers,单一 prefix 仍需新的 layer addressing 设计。
 
-### Direction B: Shared single-gradient surface plus separate edge compositor
+### Direction B: Short mask component prefix
 
-普通 mask gradient 采用 Direction A。Physical edge fades 作为独立 compositor family,只复用“type/components/explicit fields/owner bundle”这些设计原则,不假装自己是单层 gradient surface。
+Type 使用 `mask-gradient:*`,components 与 stops 使用较短 `mask-*`:
 
-Characteristics:
-
-- `mask-gradient:<type>` 负责一个 ordinary generated mask gradient。
-- Edge activators、edge stop fields、layer order 与 composite policy 在独立专题中定义。
-- Ordinary gradient 与 edge compositor 默认互相替换,除非未来 spec 明确设计它们的 layer composition。
-- Edge compositor 的 generated `mask-image` + primitive composite policy 被视为一个 source bundle。
-
-Advantages:
-
-- 相同概念使用 shared gradient model,mask 特有复杂度留在明确边界内。
-- 可以先完成 single-gradient 设计,再独立验证 edge layering,不必一次解决通用 mask layer DSL。
-- 保留 edge convenience 的空间,同时移除当前单个 `mask-linear` 隐式占用三层 image 的意外行为。
-
-Risks:
-
-- 用户仍需理解两套 activator:ordinary mask gradient 与 edge compositor。
-- 若 edge component naming 与 `g-*` 差异过大,仍会形成新的记忆负担。
-
-### Direction C: Full numbered mask layer compositor
-
-把每个 generated mask gradient 和 edge fade 都建模为显式 numbered layer,并让每层拥有 type、components、stops 与 composite operator。
+```txt
+mask-gradient:linear
+mask-to:bottom
+mask-angle:45deg
+mask-at:center
+mask-shape:circle
+mask-0-color:black
+mask-0-at:0%
+mask-9-color:transparent
+```
 
 Advantages:
 
-- 表达能力最完整,可以组合 linear/radial/conic/raw-like generated layers。
-- Layer order、per-layer composite 与 list-valued longhands 有理论上的统一入口。
+- 比完整 prefix 简短。
+- 仍然完全独立于 `g-*`。
 
 Risks:
 
-- 公共语法与 merge plugin 复杂度显著增加。
+- `mask-*` namespace 已包含 image、position、size、repeat、mode、composite 与 edge families,component ownership不够直接。
+- `mask-at:*` / `mask-shape:*` 看起来可能是 ordinary CSS property utility,但实际只是 generated gradient state。
+- Edge compositor 很难获得同样清晰且不冲突的命名空间。
+
+### Direction C: Type-qualified mask families
+
+保留 type-in-prefix,但把字段改为显式命名:
+
+```txt
+mask-linear:45deg
+mask-linear-0-color:black
+mask-linear-0-at:0%
+mask-linear-9-color:transparent
+mask-linear-9-at:100%
+
+mask-radial-shape:circle
+mask-radial-at:center
+mask-radial-0-color:black
+mask-radial-9-color:transparent
+```
+
+Advantages:
+
+- 每个字段天然知道适用 type,不需要 inactive component rules。
+- 最接近当前 vocabulary,implementation migration 较直接。
+
+Risks:
+
+- 相同 stop vocabulary 会在每个 type 下重复。
+- 更换 type 时必须重写 component token prefixes。
+- 多种 type 是否继续作为可组合 layers,还是互相冲突,仍不明确。
+- Repeating variants 会进一步扩展 type-qualified prefixes。
+
+### Direction D: Full numbered mask layer compositor
+
+把每个 generated mask gradient 和 edge fade 建模为显式 numbered mask layer,每层拥有独立 type、fields、stops 与 composite operator。
+
+Advantages:
+
+- 表达能力最完整,可以组合 linear/radial/conic/edge layers。
+- Layer order 与 per-layer composite 可以成为显式语义。
+
+Risks:
+
+- Public syntax 与 merge plugin 复杂度显著增加。
 - 用户必须管理 layer indexes,LLM 生成与局部修改更容易破坏 list alignment。
 - 当前需求没有证明 TeaCSS 需要一个通用 mask layer language。
 
 这是 10x capability 方向,不适合作为第一版默认选择。
-
-### Direction D: Keep current families, retrofit explicit fields
-
-保留 `mask-linear` / `mask-radial` / `mask-conic` 与多层 intersection engine,只把 stops 改为 explicit color/position fields,并补齐 repeating types 或部分 `g-*` concepts。
-
-Advantages:
-
-- 对当前 implementation architecture 改动较小。
-- 保留现有多类型 intersection 与 edge behavior。
-
-Risks:
-
-- Type-in-prefix 与 fixed layer slots 继续偏离 shared gradient assembly。
-- “看起来像改名,实际仍是另一套模型”,长期会保留大部分认知成本。
-- Repeating type、indexed stops 与 surface scoping 很容易继续产生例外。
 
 ### Direction E: Remove generated mask gradients
 
@@ -259,77 +301,87 @@ Risks:
 - TeaCSS 失去高频、难手写且适合结构化生成的 mask use cases。
 - 用户与 LLM 必须在 bracket arbitrary value 内重建完整 gradient grammar。
 
-这个方向是有价值的基线,但不符合“让相同 gradient concepts 可预测复用”的目标。
+这个方向是有价值的基线,但不符合建立 predictable mask-specific vocabulary 的目标。
 
-## 6. Initial Recommendation For Discussion
+## 7. Initial Recommendation For Discussion
 
-优先继续评估 Direction B:
+优先继续评估 Direction A,同时把 physical edge fades 放在独立 mask-specific namespace 中:
 
-1. Ordinary generated mask gradient 复用 accepted gradient assembly 的 type/component/indexed-stop 结构。
-2. `mask-image:*` 保持 raw escape hatch,与 ordinary generated mask gradient 明确冲突。
-3. Ordinary generated mask gradient 只生成一个 layer,不隐式输出 `mask-composite`。
-4. Physical edge fades 保留为独立 mask compositor problem。
-5. 第一阶段不引入通用 numbered mask layer DSL。
+1. Ordinary generated mask gradient 使用完整 `mask-gradient-*` naming family。
+2. Type、geometry、direction、interpolation 与 indexed stops 都由 mask rules 独立解析和生成。
+3. 不提供任何 `g-*` alias、mask scope 或跨 gradient/mask fallback。
+4. `mask-image:*` 保持 raw escape hatch,与 generated mask gradient 明确冲突。
+5. Ordinary generated mask gradient 是否只生成一个 layer,需要与现有 mixed linear/radial/conic use cases一起确认。
+6. Physical edge fades 使用独立 edge compositor family,不占用 ordinary mask gradient component prefixes。
+7. 第一阶段不引入通用 numbered mask layer DSL。
 
-这个 recommendation 只是讨论起点。它刻意不批准 `mask-gradient:*`、`/mask` scope 或任何 edge token spelling。
+这个 recommendation 只是讨论起点。它不批准 `mask-gradient:*`、`mask-gradient-<component>:*`、`mask-gradient-<index>-<field>:*` 或任何 edge token spelling。
 
-## 7. Decisions Needed Before A Spec
+## 8. Decisions Needed Before A Spec
 
-### 7.1 Surface and scope names
+### 8.1 Public naming family
 
-- Generated type token 是否为 `mask-gradient:<type>`?
-- Shared component scope 是否为 `mask`?
-- Unscoped global `g-*` 是否允许 feeding mask,还是 mask components 必须显式 scoped 以避免 visual color stops 意外影响 alpha masks?
+- Type token 是否为 `mask-gradient:<type>`?
+- Components 是否统一使用完整 `mask-gradient-*` prefix?
+- Conic start angle 应使用 `mask-gradient-from:*`、`mask-gradient-start-angle:*` 或其他无歧义名称?
+- Stop field 是否使用 `mask-gradient-<index>-color:*` / `mask-gradient-<index>-at:*` / `mask-gradient-<index>:none`?
 
-### 7.2 Supported types
+### 8.2 Supported types and layers
 
-- 是否与 shared gradient assembly 一样支持六种 normal/repeating types?
+- 是否支持六种 normal/repeating types?
+- 同一元素上的多个 mask gradient types 是互相冲突,还是成为多个 generated layers?
 - Bare generated mask gradient 的 default stops 是 `black 0% -> transparent 100%`,还是其他 semantic default?
 - Bare radial/conic mask 是否需要不同 defaults?
 
-### 7.3 Component reuse
+### 8.3 Mask-specific fields
 
-- 是否原样复用 `g-to`、`g-angle`、`g-from`、`g-at`、`g-shape`、`g-space`?
-- Mask interpolation 是否默认 `in oklab`,还是 alpha mask 不应引入这一 default?
-- Indexed stops 是否同样支持 `0` through `9` 与 `none`?
+- Mask 是否需要 direction、start angle、position、radial geometry 与 interpolation 的全部字段?
+- Mask interpolation 是否默认 `in oklab`,还是 alpha mask 应使用不同 default?
+- Indexed stops 是否支持 `0` through `9` 与 `none`?
+- Stop position validation 是否按 active mask gradient type 独立执行?
 
-### 7.4 Source ownership
+### 8.4 Source ownership
 
-- `mask-gradient:*` 与 `mask-image:*` 是否 whole-source later-token-wins?
+- Generated mask gradient 与 `mask-image:*` 是否 whole-source later-token-wins?
 - Generated gradient 与 edge compositor 是否 whole-bundle conflicts?
 - 是否明确禁止 generated gradient 与 raw image 的自动 layer concatenation?
 
-### 7.5 Edge compositor
+### 8.5 Edge compositor
 
-- Edge activation 的 public shape 是 single edge、axis pair、还是可累积 side components?
-- Edge stops 是否使用 indexed explicit fields,还是只需要显式 `from-color` / `from-at` / `to-color` / `to-at`?
+- Edge family 使用什么独立 prefix,才能与 ordinary `mask-gradient-*` 清晰分离?
+- Edge activation 是 single edge、axis pair、还是可累积 side components?
+- Edge stops 使用 indexed explicit fields,还是只需要显式 `from-color` / `from-at` / `to-color` / `to-at`?
 - `x` / `y` 是 physical axis aliases 还是两个 side activators 的 shorthand expansion?
 - Edge layer order 是否固定为 top/right/bottom/left,以及 order 是否为 public semantics?
 - Edge compositor 默认 composite 是否固定为 `intersect`,是否允许 override?
 
-### 7.6 Other mask longhands
+### 8.6 Other mask longhands
 
 - Generated single layer 是否允许普通 `mask-position:*` / `mask-size:*` / `mask-repeat:*` 直接配置?
-- Edge multi-layer bundle 如何与这些 list-valued longhands 对齐?
+- Multi-layer bundle 如何与这些 list-valued longhands 对齐?
 - 一个 scalar ordinary longhand 是否广播到所有 generated layers,还是必须输出 matching lists?
 
-### 7.7 Migration boundary
+### 8.7 Migration boundary
 
 - 旧 `mask-linear` / `mask-radial` / `mask-conic` / edge families 是否直接移除,不保留 aliases?
 - Existing Storybook pages 是否收敛成 `mask-gradient` 与 `mask-edges`,或使用其他 property/page headings?
 - Generated vocabulary 与 published TeaCSS skill 何时同步迁移?
 
-## 8. Assumptions To Validate
+## 9. Assumptions To Validate
 
+- [ ] Full `mask-gradient-*` prefixes improve LLM predictability enough to justify their length. Compare representative generate/edit prompts against shorter `mask-*` candidates.
 - [ ] Most users need one generated mask gradient more often than mixed linear/radial/conic layers. Validate against current Storybook examples and repository usage.
 - [ ] Physical edge fades are valuable enough to keep as a first-class family. Validate with intended product examples rather than only implementation history.
-- [ ] Reusing `g-*` components reduces LLM error rate even when mask defaults differ. Validate with representative generation/edit prompts.
+- [ ] Indexed explicit stop fields improve mask authoring without forcing background/border `g-*` knowledge. Validate with independent mask examples.
 - [ ] A single-layer generated mask can safely compose with ordinary mask longhands without hidden list alignment. Verify against CSS Masking behavior in Chromium.
 - [ ] Edge intersection can be expressed as a stable generated bundle across supported browsers. Verify layer order and `mask-composite` semantics with focused browser fixtures.
 - [ ] No external users require compatibility aliases during the pre-1.0 migration. Confirm before implementation.
 
-## 9. Not Doing In This Discussion
+## 10. Not Doing In This Discussion
 
+- No shared public tokens or runtime state between mask and gradient assembly.
+- No `g-*` mask components, aliases or scopes.
+- No change to background/border gradient behavior.
 - No change to sizing or spacing rules.
 - No resurrection of `mask-border-*`; Chromium support decision remains governed by [Mask Border Not Provided](../memory/mask-border-not-provided.md).
 - No implementation or accepted behavior contract.
@@ -338,11 +390,8 @@ Risks:
 - No automatic mixing of raw `mask-image:*` with generated layers.
 - No assumption that black/white have fixed visibility semantics independent of `mask-mode`.
 
-## 10. Suggested Next Step
+## 11. Suggested Next Step
 
-Resolve the decisions in sections 7.1 through 7.5 first. If Direction B remains preferred, split the result into a dedicated mask compositor spec with two explicit surfaces:
+先确认 section 8.1 的 mask-specific naming family,再讨论 section 8.2 的 single-layer versus multi-layer behavior。这两个决定会约束 edge compositor 与 merge model,不应反过来用当前 implementation shape 锁定命名。
 
-1. single generated mask gradient;
-2. physical edge compositor bundle.
-
-Only after that spec is accepted should implementation, merge behavior, migration tests, Storybook, generated vocabulary, docs and external skill change together.
+命名和 layer model 定稿后,再拆成 dedicated mask compositor spec。只有 spec accepted 后,implementation、merge behavior、migration tests、Storybook、generated vocabulary、docs 与 external skill 才一起修改。

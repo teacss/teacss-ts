@@ -19,5 +19,5 @@
 - [x/y 轴向别名与家族局部语义](axis-alias-discussion.md):方向缩写重新讨论草案,尚未定稿或切分成 specs。
 - [渐变重构讨论](gradient-refactor-discussion.md):gradients 体系的历史讨论；当前契约见 gradient assembly spec，mask-border 决策见 memory。
 - [渐变 stop 显式字段语法](gradient-stop-explicit-fields.md):记录 `g-<index>-color:*`、`g-<index>-at:*` 与 `g-<index>:none` 的已实现语法、理由与迁移边界。
-- [Mask gradient 重构讨论](mask-gradient-refactor-discussion.md):讨论 generated mask gradients 如何复用 gradient assembly,以及 physical edge fades、multiple layers 与 `mask-composite` 的独立边界。
+- [Mask gradient 重构讨论](mask-gradient-refactor-discussion.md):讨论 mask-specific gradient 命名如何参考 gradient 的显式字段设计,以及 physical edge fades、multiple layers 与 `mask-composite` 的独立边界。
 - [Tailwind → TeaCSS](tailwind-to-teacss.md):Tailwind v4 工具类到 TeaCSS 写法的逐族对照。
