@@ -10,7 +10,7 @@
 - [Gradient surface components spec](../specs/v00.02-gradient-surface-components.md)
 - [Gradient stop explicit-field syntax](gradient-stop-explicit-fields.md)
 
-Generated background/border gradient components 现在保留 `g-*` 作为 background 与 border 共用的全局组件层,并使用 `bg-g-*` / `border-g-*` 作为 surface-specific override。内部 stop position 维度使用 `length` / `angle`;运行能力、fallback、merge 和 assembly 行为不变。本文不规定 slash namespace 的未来用途。
+Generated background/border gradient components 现在保留 `g-*` 作为 background 与 border 共用的全局组件层,并使用 `bg-g-*` / `border-g-*` 作为 surface-specific override。内部 stop position 维度使用 `distance` / `angle`;运行能力、fallback、merge 和 assembly 行为不变。本文不规定 slash namespace 的未来用途。
 
 ## 1. Current Syntax
 
@@ -132,36 +132,32 @@ This preserves the original role of `g-to:*` and other global components:one dec
 
 ## 5. Internal CSS Naming And Behavioral Equivalence
 
-This implemented decision supersedes the earlier plan to keep every internal property name unchanged。The internal stop-position dimensions now use full semantic names:
+The internal stop-position dimensions now use semantic names:
 
 ```txt
-lp -> length
-ap -> angle
+distance
+angle
 ```
 
-`length` continues to mean the length-percentage domain used by linear and radial gradients。`angle` continues to mean the angle-percentage domain used by conic gradients。A percentage remains valid in both domains。
+`distance` means the length-percentage domain used by linear and radial gradients。`angle` means the angle-percentage domain used by conic gradients。A percentage remains valid in both domains。
 
 Implemented internal property mapping:
 
-| Old | Implemented |
+| Previous | Current |
 |---|---|
-| `--T-g-5-at-lp` | `--T-g-5-at-length` |
-| `--T-g-5-at-ap` | `--T-g-5-at-angle` |
-| `--T-g-5-lp` | `--T-g-5-length` |
-| `--T-g-5-ap` | `--T-g-5-angle` |
-| `--T-g-bg-5-at-lp` | `--T-g-bg-5-at-length` |
-| `--T-g-bg-5-at-ap` | `--T-g-bg-5-at-angle` |
-| `--T-g-border-5-lp` | `--T-g-border-5-length` |
-| `--T-g-border-5-ap` | `--T-g-border-5-angle` |
+| `--T-g-5-at-length` | `--T-g-5-at-distance` |
+| `--T-g-5-length` | `--T-g-5-distance` |
+| `--T-g-bg-5-at-length` | `--T-g-bg-5-at-distance` |
+| `--T-g-border-5-length` | `--T-g-border-5-distance` |
 
-The mapping applies uniformly to indexes `0` through `9`,global state and both surface scopes。Internal TypeScript dimension identifiers、CSS custom properties and tests should use `length` / `angle`,not `lp` / `ap`。
+The mapping applies uniformly to indexes `0` through `9`,global state and both surface scopes。`angle` names remain unchanged。Internal TypeScript dimension identifiers、CSS custom properties and tests use `distance` / `angle`,not `lp` / `ap` / `length`。
 
 New public tokens write the renamed but semantically equivalent state:
 
 ```txt
-bg-g-5-at:20px         -> --T-g-bg-5-at-length / --T-g-bg-5-length
+bg-g-5-at:20px         -> --T-g-bg-5-at-distance / --T-g-bg-5-distance
 border-g-5-at:180deg   -> --T-g-border-5-at-angle / --T-g-border-5-angle
-border-g-5:none        -> --T-g-border-5-length / --T-g-border-5-angle
+border-g-5:none        -> --T-g-border-5-distance / --T-g-border-5-angle
 ```
 
 The internal owner order remains `--T-g-bg-*` and `--T-g-border-*`;do not introduce `--T-bg-g-*` or `--T-border-g-*`。Internal names unrelated to the stop-position dimension also remain unchanged。
@@ -170,10 +166,10 @@ The following behavior is frozen:
 
 - Existing `@property` registration semantics、`inherits:false` behavior and absence of theme-dependent initial values。
 - Existing scoped -> global -> default fallback chains。
-- Existing linear/radial length-percentage and conic angle-percentage stop-state split。
+- Existing linear/radial `distance` and conic `angle` stop-state split。
 - Existing assembly output structure、defaults、source-owner behavior and merge semantics。
 
-Except for the public class selector and the deterministic `lp` -> `length` / `ap` -> `angle` internal identifier replacement,the emitted declarations must remain behaviorally equivalent。
+Except for the public class selector and the deterministic internal identifier replacements,the emitted declarations remain behaviorally equivalent。
 
 ## 6. Merge And Conflict Requirements
 
@@ -234,11 +230,11 @@ Different fields at the same scope and index coexist,so color and position can b
 
 The existing internal position-state split is preserved:
 
-- `color` activates both `length` and `angle` stop fragments。
-- A percentage `at` value activates both `length` and `angle`。
-- A length `at` value activates only `length`,for linear and radial gradients。
+- `color` activates both `distance` and `angle` stop fragments。
+- A percentage `at` value activates both `distance` and `angle`。
+- A length `at` value activates only `distance`,for linear and radial gradients。
 - An angle `at` value activates only `angle`,for conic gradients。
-- A CSS-variable position remains eligible for both `length` and `angle`,with validation deferred to CSS。
+- A CSS-variable position remains eligible for both `distance` and `angle`,with validation deferred to CSS。
 
 Therefore shared state can have different visible effects on different active surface types:
 
