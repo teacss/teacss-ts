@@ -5906,10 +5906,6 @@
         "css": "rule:unset;"
       },
       {
-        "class": "rule-column",
-        "css": "column-rule:1px solid var(--color-border, #D9D9D9);"
-      },
-      {
         "class": "rule-column:[2px_solid_red]",
         "css": "column-rule:2px solid red;"
       },
@@ -5944,10 +5940,6 @@
       {
         "class": "rule-column:unset",
         "css": "column-rule:unset;"
-      },
-      {
-        "class": "rule-row",
-        "css": "row-rule:1px solid var(--color-border, #D9D9D9);"
       },
       {
         "class": "rule-row:[2px_solid_red]",

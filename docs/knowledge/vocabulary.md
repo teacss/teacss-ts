@@ -844,7 +844,7 @@ Group order:
 | `rule:initial` | `rule:initial;` |
 | `rule:revert` | `rule:revert;` |
 | `rule:revert-layer` | `rule:revert-layer;` |
-| … | Storybook 展示剩余 21 条生成示例 |
+| … | Storybook 展示剩余 19 条生成示例 |
 
 ### rule-break
 

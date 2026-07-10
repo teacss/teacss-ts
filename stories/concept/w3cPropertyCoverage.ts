@@ -2783,10 +2783,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "rule-column",
           "rule-column:"
         ],
-        "note": "Supported because `column-rule` is an axis-specific CSS Gap Decorations shorthand with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `rule-column` and `rule-column:` so rule-axis syntax matches `gap-column:` while this coverage row keeps the emitted W3C property auditable. It sets width, style, and color together for column-direction gap decorations while still allowing focused longhands to override later."
+        "note": "Supported because `column-rule` is an axis-specific CSS Gap Decorations shorthand with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `rule-column:` so rule-axis syntax matches `gap-column:` while this coverage row keeps the emitted W3C property auditable. It sets width, style, and color together for column-direction gap decorations while still allowing focused longhands to override later."
       },
       {
         "property": "column-rule-break",
@@ -2938,10 +2937,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "rule-row",
           "rule-row:"
         ],
-        "note": "Supported because `row-rule` is an axis-specific CSS Gap Decorations shorthand with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `rule-row` and `rule-row:` so rule-axis syntax matches `gap-row:` while this coverage row keeps the emitted W3C property auditable. It sets width, style, and color together for row-direction gap decorations while still allowing focused longhands to override later."
+        "note": "Supported because `row-rule` is an axis-specific CSS Gap Decorations shorthand with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `rule-row:` so rule-axis syntax matches `gap-row:` while this coverage row keeps the emitted W3C property auditable. It sets width, style, and color together for row-direction gap decorations while still allowing focused longhands to override later."
       },
       {
         "property": "row-rule-break",
@@ -3076,7 +3074,7 @@ export const w3cPropertyCoverageGroups = [
           "rule",
           "rule:"
         ],
-        "note": "Supported because `rule` is the aggregate CSS Gap Decorations shorthand with an implemented TeaCSS rule. TeaCSS provides the bare `rule` primitive for the default gap decoration and `rule:` for complete value lists, while axis-specific declarations use the `rule-column` and `rule-row` families. The indexed W3C status is WD; TeaCSS includes it because the emitted declaration is direct, tested, and documented in Storybook."
+        "note": "Supported because `rule` is the aggregate CSS Gap Decorations shorthand with an implemented TeaCSS rule. TeaCSS provides the bare `rule` primitive for the default gap decoration and `rule:` for complete value lists, while axis-specific declarations use `rule-column:` and `rule-row:`. The indexed W3C status is WD; TeaCSS includes it because the emitted declaration is direct, tested, and documented in Storybook."
       },
       {
         "property": "rule-break",

@@ -15,8 +15,6 @@ function spacingScale(theme: Theme, size: string): string | number | undefined {
  */
 export const gutters: Rule<Theme>[] = [
   ...makeShorthandRules("rule", primitives.borderValue),
-  ...makeShorthandRules("rule-column", primitives.borderValue, { property: "column-rule" }),
-  ...makeShorthandRules("rule-row", primitives.borderValue, { property: "row-rule" }),
 
   ...makeStaticRules("rule-break", constants.gapRuleBreakValues),
   ...makeStaticRules("rule-column-break", constants.gapRuleBreakValues, { property: "column-rule-break" }),

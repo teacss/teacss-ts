@@ -99,7 +99,7 @@ describe("CSS Gaps decoration rule shorthands", () => {
   assertRule("rule:inherit", ".rule\\:inherit{rule:inherit;}");
   assertRule("rule:2", "");
 
-  assertPrimitives("rule-column", ".rule-column{column-rule:1px solid var(--color-border, #D9D9D9);}");
+  assertPrimitives("rule-column", "");
   assertUtilities("rule-column", "");
   assertRule("rule-column:[2px_solid_red]", ".rule-column\\:\\[2px_solid_red\\]{column-rule:2px solid red;}");
   assertRule("rule-column:$rule", ".rule-column\\:\\$rule{column-rule:var(--rule);}");
@@ -108,7 +108,7 @@ describe("CSS Gaps decoration rule shorthands", () => {
   assertRule("column-rule", "");
   assertRule("column-rule:[2px_solid_red]", "");
 
-  assertPrimitives("rule-row", ".rule-row{row-rule:1px solid var(--color-border, #D9D9D9);}");
+  assertPrimitives("rule-row", "");
   assertUtilities("rule-row", "");
   assertRule("rule-row:[thin_dashed_currentColor]", ".rule-row\\:\\[thin_dashed_currentColor\\]{row-rule:thin dashed currentColor;}");
   assertRule("rule-row:$rule", ".rule-row\\:\\$rule{row-rule:var(--rule);}");

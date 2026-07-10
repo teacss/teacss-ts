@@ -429,8 +429,8 @@ Rule 使用 broad + column / row model:
 rule = column-rule + row-rule
 rule:... = column-rule + row-rule
 
-rule-column = column-rule
-rule-row = row-rule
+rule-column:<value> = column-rule:<value>
+rule-row:<value> = row-rule:<value>
 
 rule-column-width:
 rule-column-style:
@@ -838,10 +838,10 @@ Reason: 这些 family 的方向词是 CSS value grammar 的一部分,或是 CSS 
    - Storybook:更新 `stories/borders`;Token reference 分组标题使用对应 CSS property,例如 `border-inline`、`border-block`、`border-start-start-radius`、`corner-inline-start-shape`。
 
 5. Gap / rule and row / column families
-   - Target:`gap-column/row`、`rule-column/row` 是 canonical spelling;`rule` broad token 同时覆盖 column 和 row;row / column grid/publishing families 保持完整 CSS term。
+   - Target:`gap-column/row`、`rule-column:<value>` / `rule-row:<value>` 是 canonical spelling;`rule` broad token 同时覆盖 column 和 row;row / column grid/publishing families 保持完整 CSS term。
    - Rule scope:`gutters.ts`、`grids.ts`、`publishing.ts` 及其 tests。
    - Remove:`gap-x/y`、`rule-x/y`、`gap-a/c`、`rule-a/c` 及所有 `rule-x-*` / `rule-y-*` facet spelling。
-   - Tests:`gutters.test.ts` 覆盖 `gap-column/row`、`rule-column/row`、facet CSS、broad-to-narrow merge、condition / important merge 和 removed spelling;`grids.test.ts` / `publishing.test.ts` 只补 regression tests 证明 row / column CSS terms 不被方向码替换。
+   - Tests:`gutters.test.ts` 覆盖 `gap-column/row`、`rule-column:<value>` / `rule-row:<value>`、facet CSS、broad-to-narrow merge、condition / important merge 和 removed spelling;`grids.test.ts` / `publishing.test.ts` 只补 regression tests 证明 row / column CSS terms 不被方向码替换。
    - Test cleanup:实现后删除多余测试案例,让最终 suite 只描述 `column` / `row` canonical spelling 和必要 removed spelling regression。
    - Storybook:更新 `stories/gutters` 和 generated vocab;sidebar 和 story export 合并到父页 `gap`、`rule`、`rule-break`、`rule-color`、`rule-inset`、`rule-style`、`rule-visibility-items`、`rule-width`;Token reference 在父页内按 `gap`、`column-gap`、`row-gap`、`column-rule`、`row-rule` 等 emitted CSS property 分组;core examples 不展示旧 `gap-x/y` 或 `rule-x/y`。
 
