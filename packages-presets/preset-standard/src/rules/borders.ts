@@ -5,25 +5,43 @@ import * as primitives from "../primitives";
 import type { Theme } from "../types";
 
 type BorderComponent = "width" | "style";
+type BorderPropertyComponent = BorderComponent | "color";
 
-const CORNER_SIDE_KEYS = radiusConflictKeys.filter((key) => key.length === 1);
-const CORNER_NAME_KEYS = radiusConflictKeys.filter((key) => key.length === 2);
-const RADIUS_PROPERTIES_BY_SUFFIX = Object.fromEntries(radiusConflictKeys.map((suffix) => [suffix, radiusCornersForConflict(suffix).map((corner) => `border-${corner}-radius`)])) as Record<string, readonly string[]>;
-const CORNER_SIDE_PROPERTY_BY_KEY = Object.fromEntries(CORNER_SIDE_KEYS.flatMap((side) => (isDirectionKey(side) ? [[side, `corner${directionMap[side][0]}`]] : []))) as Record<string, string>;
-const CORNER_NAME_PROPERTY_BY_KEY = Object.fromEntries(
-  CORNER_NAME_KEYS.flatMap((corner) => {
-    const propertySuffix = cornerMap[corner]?.[0];
-    return propertySuffix == null ? [] : [[corner, `corner${propertySuffix}`]];
-  }),
-) as Record<string, string>;
-const SUPERELLIPSE_FUNCTION_RE = /^superellipse\((?:-?(?:\d+(?:\.\d+)?|\.\d+)|-?infinity)\)$/;
-
-function borderPropertyPrefixes(direction: DirectionKey): string[] {
-  return directionMap[direction].map((suffix) => `border${suffix}`);
+interface BorderProperties {
+  shorthand: readonly string[];
+  width: readonly string[];
+  style: readonly string[];
+  color: readonly string[];
 }
 
-function borderPropertyNames(direction: DirectionKey, component: BorderComponent | "color"): string[] {
-  return borderPropertyPrefixes(direction).map((prefix) => `${prefix}-${component}`);
+const BORDER_PROPERTIES_BY_DIRECTION = {} as Record<DirectionKey, BorderProperties>;
+for (const direction of directionKeys) {
+  const shorthand = directionMap[direction].map((suffix) => `border${suffix}`);
+  BORDER_PROPERTIES_BY_DIRECTION[direction] = {
+    shorthand,
+    width: shorthand.map((property) => `${property}-width`),
+    style: shorthand.map((property) => `${property}-style`),
+    color: shorthand.map((property) => `${property}-color`),
+  };
+}
+
+const RADIUS_PROPERTIES_BY_SUFFIX: Record<string, readonly string[]> = {};
+const CORNER_PROPERTY_BY_KEY: Record<string, string> = {};
+for (const suffix of radiusConflictKeys) {
+  RADIUS_PROPERTIES_BY_SUFFIX[suffix] = radiusCornersForConflict(suffix).map((corner) => `border-${corner}-radius`);
+  if (!suffix) continue;
+
+  const propertySuffix = suffix.length === 1 && isDirectionKey(suffix) ? directionMap[suffix][0] : cornerMap[suffix]?.[0];
+  if (propertySuffix != null) CORNER_PROPERTY_BY_KEY[suffix] = `corner${propertySuffix}`;
+}
+const SUPERELLIPSE_FUNCTION_RE = /^superellipse\((?:-?(?:\d+(?:\.\d+)?|\.\d+)|-?infinity)\)$/;
+
+function borderPropertyPrefixes(direction: DirectionKey): readonly string[] {
+  return BORDER_PROPERTIES_BY_DIRECTION[direction].shorthand;
+}
+
+function borderPropertyNames(direction: DirectionKey, component: BorderPropertyComponent): readonly string[] {
+  return BORDER_PROPERTIES_BY_DIRECTION[direction][component];
 }
 
 function propertyDeclaration(property: string, value: string | number | undefined): CSSObject {
@@ -31,7 +49,9 @@ function propertyDeclaration(property: string, value: string | number | undefine
 }
 
 function propertiesDeclaration(properties: readonly string[], value: string | number | undefined): CSSObject {
-  return Object.fromEntries(properties.map((property) => [property, value]));
+  const declaration: CSSObject = {};
+  for (const property of properties) declaration[property] = value;
+  return declaration;
 }
 
 function globalValueDeclaration(property: string, value: string): CSSObject {
@@ -48,13 +68,9 @@ function borderPropertyDeclaration(direction: DirectionKey, component: BorderCom
 
 function borderColorDeclaration(direction: string, value: string, { theme }: RuleContext<Theme>): CSSObject | undefined {
   if (!isDirectionKey(direction)) return;
-  const out: CSSObject = {};
-  for (const property of borderPropertyNames(direction, "color")) {
-    const declaration = applyColor(property, value, theme);
-    if (declaration == null) return;
-    Object.assign(out, declaration);
-  }
-  return out;
+  const resolved = applyColor("border-color", value, theme);
+  if (resolved == null) return;
+  return propertiesDeclaration(borderPropertyNames(direction, "color"), resolved["border-color"]);
 }
 
 function borderWidthValue(value: string): string {
@@ -65,13 +81,19 @@ function borderShorthandStaticRules(): Rule<Theme>[] {
   return directionKeys.map((direction) => [`border${direction ? `-${direction}` : ""}`, propertiesDeclaration(borderPropertyPrefixes(direction), primitives.borderValue), { layer: LAYER_PRIMITIVES }]) as Rule<Theme>[];
 }
 
-function borderDirectionalStaticRules(component: BorderComponent, values: readonly string[], valueFor: (value: string) => string | number = (value) => value): Rule<Theme>[] {
-  return directionKeys.flatMap((direction) => {
-    if (!direction) return [];
-    return makeStaticRules(`border-${direction}-${component}`, values, {
-      valueMap: (value) => borderPropertyDeclaration(direction, component, valueFor(value)),
-    });
-  });
+function borderStaticRules(component: BorderComponent, values: readonly string[], valueFor: (value: string) => string | number = (value) => value): Rule<Theme>[] {
+  const rules: Rule<Theme>[] = [];
+  const ruleValues = [...new Set(values)];
+  const resolvedValues = ruleValues.map(valueFor);
+  for (const direction of directionKeys) {
+    const prefix = `border-${direction ? `${direction}-` : ""}${component}`;
+    const properties = borderPropertyNames(direction, component);
+    for (let index = 0; index < ruleValues.length; index++) {
+      const value = ruleValues[index];
+      rules.push([value ? `${prefix}:${value}` : prefix, propertiesDeclaration(properties, resolvedValues[index])]);
+    }
+  }
+  return rules;
 }
 
 function radiusValue(value: string, theme: Theme): string | number | undefined {
@@ -138,9 +160,9 @@ function radiusDeclarationsForSuffix(suffix: string, value: string | number): CS
   };
 }
 
-function cornerDeclaration(propertyByKey: Record<string, string>, key: string, value: string | number | undefined, suffix = ""): CSSObject | undefined {
+function cornerDeclaration(key: string, value: string | number | undefined, suffix = ""): CSSObject | undefined {
   if (value == null) return;
-  const property = propertyByKey[key];
+  const property = CORNER_PROPERTY_BY_KEY[key];
   return property == null ? undefined : { [`${property}${suffix}`]: value };
 }
 
@@ -155,10 +177,8 @@ function cornerValue(value: string, theme: Theme): string | number | undefined {
 
 export const borders: Rule<Theme>[] = [
   ...borderShorthandStaticRules(),
-  ...makeStaticRules("border-width", constants.borderWidthValues, { valueMap: borderWidthValue }),
-  ...borderDirectionalStaticRules("width", constants.borderWidthValues, borderWidthValue),
-  ...makeStaticRules("border-style", constants.borderStyleValues),
-  ...borderDirectionalStaticRules("style", constants.borderStyleValues),
+  ...borderStaticRules("width", constants.borderWidthValues, borderWidthValue),
+  ...borderStaticRules("style", constants.borderStyleValues),
   // `border-repeat:` (v00.03) — short prefix aligning with bg-repeat/mask-repeat; property stays border-image-repeat.
   ...makeStaticRules("border-repeat", constants.borderImageRepeatValues, { property: "border-image-repeat" }),
   ...makeStaticRules("border-shape", constants.borderShapeValues),
@@ -225,7 +245,7 @@ export const borders: Rule<Theme>[] = [
     /^corner-(t|r|b|l|s|e|u|n)-shape:(.+)$/,
     (([, side, value]: string[]) => {
       const shape = cornerShapeValue(value);
-      return cornerDeclaration(CORNER_SIDE_PROPERTY_BY_KEY, side, shape, "-shape");
+      return cornerDeclaration(side, shape, "-shape");
     }) as never,
     { autocomplete: "corner-(t|r|b|l|s|e|u|n)-shape:$cornerShape" },
   ],
@@ -233,7 +253,7 @@ export const borders: Rule<Theme>[] = [
     /^corner-(tl|tr|br|bl|ss|se|es|ee)-shape:(.+)$/,
     (([, corner, value]: string[]) => {
       const shape = cornerShapeValue(value);
-      return cornerDeclaration(CORNER_NAME_PROPERTY_BY_KEY, corner, shape, "-shape");
+      return cornerDeclaration(corner, shape, "-shape");
     }) as never,
     { autocomplete: "corner-(tl|tr|br|bl|ss|se|es|ee)-shape:$cornerShape" },
   ],
@@ -249,7 +269,7 @@ export const borders: Rule<Theme>[] = [
     /^corner-(t|r|b|l|s|e|u|n):(.+)$/,
     (([, side, value]: string[], { theme }: RuleContext<Theme>) => {
       const cornerResult = cornerValue(value, theme);
-      return cornerDeclaration(CORNER_SIDE_PROPERTY_BY_KEY, side, cornerResult);
+      return cornerDeclaration(side, cornerResult);
     }) as never,
     { autocomplete: "corner-(t|r|b|l|s|e|u|n):[]" },
   ],
@@ -257,7 +277,7 @@ export const borders: Rule<Theme>[] = [
     /^corner-(tl|tr|br|bl|ss|se|es|ee):(.+)$/,
     (([, corner, value]: string[], { theme }: RuleContext<Theme>) => {
       const cornerResult = cornerValue(value, theme);
-      return cornerDeclaration(CORNER_NAME_PROPERTY_BY_KEY, corner, cornerResult);
+      return cornerDeclaration(corner, cornerResult);
     }) as never,
     { autocomplete: "corner-(tl|tr|br|bl|ss|se|es|ee):[]" },
   ],
