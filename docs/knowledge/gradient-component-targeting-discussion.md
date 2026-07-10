@@ -175,6 +175,57 @@ g-5/border:none     -> border-g-5:none
 
 Global indexed fields remain reusable by both surfaces。For example,`g-0-color:teal-500` supplies the same stop color to background and border unless `bg-g-0-color:*` or `border-g-0-color:*` overrides it。
 
+### Effective field and activity lookup
+
+For each indexed field,the effective lookup remains:
+
+```txt
+same-surface field
+-> global field
+-> index default
+```
+
+The active stop fragment follows the same surface-first fallback。Global and surface-specific stop state use separate merge groups and do not delete each other,regardless of their token order。The required outcomes include:
+
+| Tokens | Background | Border |
+|---|---|---|
+| `g-5:none bg-g-5-color:red-500` | index 5 active with red | index 5 disabled |
+| `g-5-color:red-500 bg-g-5:none` | index 5 disabled | index 5 active with red |
+| `g-5-color:red-500 bg-g-5-color:blue-500` | index 5 active with blue | index 5 active with red |
+
+A surface-specific authored field reactivates that stop for its surface even when the global stop is disabled。A surface-specific `none` disables only that surface and leaves the global state available to the other surface。
+
+Within the same scope,index and condition,`none` conflicts with both `color` and `at`;the later token wins:
+
+```txt
+bg-g-5:none bg-g-5-color:red-500  -> background index 5 active
+bg-g-5-color:red-500 bg-g-5:none  -> background index 5 disabled
+```
+
+Different fields at the same scope and index coexist,so color and position can be authored independently。
+
+### Type-sensitive position activation
+
+The existing internal position-state split is preserved:
+
+- `color` activates both length-percentage (`lp`) and angle-percentage (`ap`) stop fragments。
+- A percentage `at` value activates both `lp` and `ap`。
+- A length `at` value activates only `lp`,for linear and radial gradients。
+- An angle `at` value activates only `ap`,for conic gradients。
+- A CSS-variable position remains eligible for both `lp` and `ap`,with validation deferred to CSS。
+
+Therefore shared state can have different visible effects on different active surface types:
+
+```txt
+bg-gradient:linear
+border-gradient:conic
+g-5-at:180deg
+```
+
+Index 5 remains inactive for the background linear gradient and becomes active for the border conic gradient。This is shared authored state with per-type applicability,not a promise that both surfaces always render the same result。
+
+Indexes `0` and `9` remain active by default;indexes `1` through `8` require an effective authored field。Global or surface-specific `none` can still disable either endpoint under the same scope rules。
+
 ## 8. Migration Contract
 
 If this proposal is approved,the migration is a direct cutover:
