@@ -110,6 +110,7 @@ function surfaceGradient(surface: GradientSurface, type: GradientType): (CSSValu
 }
 
 function resolveTo(value: string): string | undefined {
+  if (angleRE.test(value)) return value;
   const placement = h.placement(value);
   if (placement == null || placement === "center") return;
   return resolveGradientDirective("to", value);
@@ -230,15 +231,16 @@ export const gradients: Rule<Theme>[] = [
       const resolved = resolveTo(value);
       return resolved == null ? undefined : componentRule(scope, "linear", resolved);
     }) as never,
-    { autocomplete: ["g-to:(top|right|bottom|left|top-left|top-right|bottom-left|bottom-right)", "bg-g-to:(top|right|bottom|left|top-left|top-right|bottom-left|bottom-right)", "border-g-to:(top|right|bottom|left|top-left|top-right|bottom-left|bottom-right)"] },
-  ],
-  [
-    /^(?:(bg|border)-)?g-angle:(.+)$/,
-    (([, scope, value]: string[]) => {
-      const resolved = resolveAngle(value);
-      return resolved == null ? undefined : componentRule(scope, "linear", resolved);
-    }) as never,
-    { autocomplete: ["g-angle:<angle>", "bg-g-angle:<angle>", "border-g-angle:<angle>"] },
+    {
+      autocomplete: [
+        "g-to:(top|right|bottom|left|top-left|top-right|bottom-left|bottom-right)",
+        "g-to:<angle>",
+        "bg-g-to:(top|right|bottom|left|top-left|top-right|bottom-left|bottom-right)",
+        "bg-g-to:<angle>",
+        "border-g-to:(top|right|bottom|left|top-left|top-right|bottom-left|bottom-right)",
+        "border-g-to:<angle>",
+      ],
+    },
   ],
   [
     /^(?:(bg|border)-)?g-from:(.+)$/,

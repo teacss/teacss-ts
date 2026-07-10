@@ -59,7 +59,7 @@ describe("generated gradient surface tokens", () => {
 describe("generated gradient shared components", () => {
   assertUtilities("g-to:right", ".g-to\\:right{--T-g-linear:to right;}");
   assertUtilities("g-to:top-right", ".g-to\\:top-right{--T-g-linear:to top right;}");
-  assertUtilities("g-angle:45deg", ".g-angle\\:45deg{--T-g-linear:45deg;}");
+  assertUtilities("g-to:45deg", ".g-to\\:45deg{--T-g-linear:45deg;}");
   assertUtilities("g-from:90deg", ".g-from\\:90deg{--T-g-conic:from 90deg;}");
   assertUtilities("g-at:center", ".g-at\\:center{--T-g-at:at center;}");
   assertUtilities("g-at:[left_2rem_top_25%]", ".g-at\\:\\[left_2rem_top_25\\%\\]{--T-g-at:at left 2rem top 25%;}");
@@ -72,7 +72,7 @@ describe("generated gradient shared components", () => {
   assertUtilities("bg-g-to:left", ".bg-g-to\\:left{--T-g-bg-linear:to left;}");
   assertUtilities("border-g-to:left", ".border-g-to\\:left{--T-g-border-linear:to left;}");
 
-  assertMatched("g-angle:45", []);
+  assertMatched("g-to:45", []);
   assertMatched("g-from:90", []);
   assertMatched("g-to:right-top", []);
   assertMatched("g-size:closest-side", []);
@@ -125,15 +125,15 @@ describe("generated gradient merge behavior", () => {
   assertMerge(["border-image:[linear-gradient(red,blue)_1]", "border-gradient:linear"], "border-gradient:linear");
   assertMerge(["border-gradient:linear", "border-image-slice:30"], "border-gradient:linear border-image-slice:30");
   assertMerge(["border-image-slice:30", "border-gradient:linear"], "border-image-slice:30 border-gradient:linear");
-  assertMerge(["g-to:right", "g-angle:45deg"], "g-angle:45deg");
-  assertMerge(["g-angle:45deg", "g-to:right"], "g-to:right");
+  assertMerge(["g-to:right", "g-to:45deg"], "g-to:45deg");
+  assertMerge(["g-to:45deg", "g-to:right"], "g-to:right");
   assertMerge(["g-to:right", "bg-g-to:left"], "g-to:right bg-g-to:left");
   assertMerge(["bg-g-to:left", "g-to:right"], "bg-g-to:left g-to:right");
   assertMerge(["bg-g-to:left", "border-g-to:bottom"], "bg-g-to:left border-g-to:bottom");
-  assertMerge(["bg-g-to:right", "bg-g-angle:45deg"], "bg-g-angle:45deg");
-  assertMerge(["bg-g-to:right!", "bg-g-angle:45deg"], "bg-g-to:right!");
-  assertMerge(["bg-g-to:right@hover", "bg-g-angle:45deg@hover"], "bg-g-angle:45deg@hover");
-  assertMerge(["bg-g-to:right@hover", "bg-g-angle:45deg"], "bg-g-to:right@hover bg-g-angle:45deg");
+  assertMerge(["bg-g-to:right", "bg-g-to:45deg"], "bg-g-to:45deg");
+  assertMerge(["bg-g-to:right!", "bg-g-to:45deg"], "bg-g-to:right!");
+  assertMerge(["bg-g-to:right@hover", "bg-g-to:45deg@hover"], "bg-g-to:45deg@hover");
+  assertMerge(["bg-g-to:right@hover", "bg-g-to:45deg"], "bg-g-to:right@hover bg-g-to:45deg");
   assertMerge(["g-5-color:orange-400", "g-5-color:amber-400"], "g-5-color:amber-400");
   assertMerge(["g-5-offset:50%", "g-5-offset:60%"], "g-5-offset:60%");
   assertMerge(["g-5-angle:50%", "g-5-angle:60%"], "g-5-angle:60%");
@@ -169,6 +169,9 @@ describe("removed gradient vocabulary", () => {
   assertMatched("g-0-color/mask-border:red-500", []);
   assertMatched("g-to/bg:left", []);
   assertMatched("g-angle/border:45deg", []);
+  assertMatched("g-angle:45deg", []);
+  assertMatched("bg-g-angle:45deg", []);
+  assertMatched("border-g-angle:45deg", []);
   assertMatched("g-0-color/bg:red-500", []);
   assertMatched("g-0-at/border:0deg", []);
   assertMatched("g-5/bg:none", []);

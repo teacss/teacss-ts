@@ -59,10 +59,10 @@ function generatedGradientGroup(token: MergerTokenView): string[] | null {
 }
 
 function gradientComponentGroup(token: MergerTokenView): string[] | null {
-  const component = token.prefix.match(/^(?:(bg|border)-)?g-(to|angle|from|at|shape|space)$/);
+  const component = token.prefix.match(/^(?:(bg|border)-)?g-(to|from|at|shape|space)$/);
   if (component) {
     const scope = component[1] ?? "global";
-    const name = component[2] === "to" || component[2] === "angle" ? "linear" : component[2] === "from" ? "conic" : component[2];
+    const name = component[2] === "to" ? "linear" : component[2] === "from" ? "conic" : component[2];
     return [atom("g", scope, name)];
   }
 
