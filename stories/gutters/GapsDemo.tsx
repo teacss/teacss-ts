@@ -10,8 +10,8 @@ import tables from "../_vocab/tables.generated.json";
 
 const guttersTable = tables.gutters as GeneratedVocabTable;
 
-const cellClassName = "display:grid place-items:center box-sizing:border-box min-w:[42px] min-h:[32px] bg-color:[color-mix(in_oklab,Canvas_82%,currentColor_18%)] border:[1px_solid_color-mix(in_oklab,currentColor_13%,transparent)] font-size:[11px] font-family:mono";
-const boardClassName = `${frameClassName} display:grid grid-columns:[repeat(3,42px)] grid-rows:[repeat(3,32px)] gap:3x w:max`;
+const cellClassName = "d:grid place-items:center box-sizing:border-box min-w:[42px] min-h:[32px] bg-color:[color-mix(in_oklab,Canvas_82%,currentColor_18%)] border:[1px_solid_color-mix(in_oklab,currentColor_13%,transparent)] font-size:[11px] font-family:mono";
+const boardClassName = `${frameClassName} d:grid grid-columns:[repeat(3,42px)] grid-rows:[repeat(3,32px)] gap:3x w:max`;
 const boardGuideStyle: CSSProperties = {
   backgroundImage:
     "linear-gradient(to right, transparent 0 42px, var(--preview-column-rule) 42px 54px, transparent 54px 96px, var(--preview-column-rule-alt) 96px 108px, transparent 108px), linear-gradient(to bottom, transparent 0 32px, var(--preview-row-rule) 32px 44px, transparent 44px 76px, var(--preview-row-rule-alt) 76px 88px, transparent 88px)",
@@ -284,7 +284,7 @@ function colorCssValue(row: GeneratedGuidanceRow) {
   return property ? row.css?.match(new RegExp(`${property}:([^;]+);`))?.[1]?.trim() : undefined;
 }
 
-const paletteRampClassName = "display:flex flex-wrap:wrap gap:[3px] align-items:center";
+const paletteRampClassName = "d:flex flex-wrap:wrap gap:[3px] align-items:center";
 const paletteRampSwatchClassName = "w:[11px] h:[11px] radius:[2px] outline:[1px_solid_color-mix(in_oklab,currentColor_13%,transparent)] outline-offset:[-1px]";
 
 function ColorRampPreview({ rows }: { rows: readonly PaletteSwatchRow[] }) {

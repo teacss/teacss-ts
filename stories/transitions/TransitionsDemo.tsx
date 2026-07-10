@@ -161,10 +161,10 @@ export function TransitionBehaviorDemo() {
       guidance={transitionBehaviorGuidance}
     >
       <div style={demoRow}>
-        <div className="transition transition-duration:500 transition-behavior:normal display:none@hover text-color:white bg-color:teal-700" style={box}>
+        <div className="transition transition-duration:500 transition-behavior:normal d:none@hover text-color:white bg-color:teal-700" style={box}>
           normal
         </div>
-        <div className="transition transition-duration:500 transition-behavior:discrete display:none@hover text-color:white bg-color:teal-700" style={box}>
+        <div className="transition transition-duration:500 transition-behavior:discrete d:none@hover text-color:white bg-color:teal-700" style={box}>
           allow discrete
         </div>
       </div>

@@ -18,8 +18,8 @@ describe("splitCode — plain tokens (no brackets)", () => {
   });
 
   it("treats quotes, semicolons, and braces as boundaries", () => {
-    expect(tokens('class="flex p:4"')).toContain("flex");
-    expect(tokens('class="flex p:4"')).toContain("p:4");
+    expect(tokens('class="d:flex p:4"')).toContain("d:flex");
+    expect(tokens('class="d:flex p:4"')).toContain("p:4");
     expect(tokens("a;b")).toEqual(["a", "b"]);
   });
 

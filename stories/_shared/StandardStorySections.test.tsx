@@ -76,22 +76,15 @@ describe("StandardGeneratedTokenReference", () => {
     expect(tokenListCount(html)).toEqual(1);
   });
 
-  it("splits display keywords into prefixed and bare alias groups", () => {
-    const rows = [
-      standardGeneratedReferenceRow("display:block", "display:block;", "Uses block display."),
-      standardGeneratedReferenceRow("display:flex", "display:flex;", "Uses flex display."),
-      standardGeneratedReferenceRow("display:hidden", "display:none;", "Removes the box."),
-      standardGeneratedReferenceRow("block", "display:block;", "Bare alias for block display."),
-      standardGeneratedReferenceRow("flex", "display:flex;", "Bare alias for flex display."),
-      standardGeneratedReferenceRow("hidden", "display:none;", "Bare alias for display none."),
-    ];
+  it("groups display keywords under the d: contract", () => {
+    const rows = [standardGeneratedReferenceRow("d:block", "display:block;", "Uses block display."), standardGeneratedReferenceRow("d:flex", "display:flex;", "Uses flex display."), standardGeneratedReferenceRow("d:none", "display:none;", "Removes the box.")];
 
     const html = renderToStaticMarkup(<StandardGeneratedTokenReference anchorPrefix="display-test" property="display" rows={rows} />);
 
     expect(html.includes('data-reference-group="css-keywords"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="display"')).toEqual(true);
-    expect(html.includes('data-reference-subgroup="display-aliases"')).toEqual(true);
-    expect(tokenListCount(html)).toEqual(2);
+    expect(html.includes('data-reference-subgroup="display-aliases"')).toEqual(false);
+    expect(tokenListCount(html)).toEqual(1);
   });
 
   it("groups float keywords under the float subgroup", () => {

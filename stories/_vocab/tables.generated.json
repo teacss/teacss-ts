@@ -3752,223 +3752,111 @@
   "layouts": {
     "display": [
       {
-        "class": "display:block",
+        "class": "d:block",
         "css": "display:block;"
       },
       {
-        "class": "display:inline",
+        "class": "d:inline",
         "css": "display:inline;"
       },
       {
-        "class": "display:inline-block",
+        "class": "d:inline-block",
         "css": "display:inline-block;"
       },
       {
-        "class": "display:inline-flex",
+        "class": "d:inline-flex",
         "css": "display:inline-flex;"
       },
       {
-        "class": "display:inline-grid",
+        "class": "d:inline-grid",
         "css": "display:inline-grid;"
       },
       {
-        "class": "display:inline-table",
+        "class": "d:inline-table",
         "css": "display:inline-table;"
       },
       {
-        "class": "display:flex",
+        "class": "d:flex",
         "css": "display:flex;"
       },
       {
-        "class": "display:grid",
+        "class": "d:grid",
         "css": "display:grid;"
       },
       {
-        "class": "display:table",
+        "class": "d:table",
         "css": "display:table;"
       },
       {
-        "class": "display:table-caption",
+        "class": "d:table-caption",
         "css": "display:table-caption;"
       },
       {
-        "class": "display:table-cell",
+        "class": "d:table-cell",
         "css": "display:table-cell;"
       },
       {
-        "class": "display:table-column",
+        "class": "d:table-column",
         "css": "display:table-column;"
       },
       {
-        "class": "display:table-column-group",
+        "class": "d:table-column-group",
         "css": "display:table-column-group;"
       },
       {
-        "class": "display:table-footer-group",
+        "class": "d:table-footer-group",
         "css": "display:table-footer-group;"
       },
       {
-        "class": "display:table-header-group",
+        "class": "d:table-header-group",
         "css": "display:table-header-group;"
       },
       {
-        "class": "display:table-row",
+        "class": "d:table-row",
         "css": "display:table-row;"
       },
       {
-        "class": "display:table-row-group",
+        "class": "d:table-row-group",
         "css": "display:table-row-group;"
       },
       {
-        "class": "display:flow",
+        "class": "d:flow",
         "css": "display:flow;"
       },
       {
-        "class": "display:flow-root",
+        "class": "d:flow-root",
         "css": "display:flow-root;"
       },
       {
-        "class": "display:ruby",
+        "class": "d:ruby",
         "css": "display:ruby;"
       },
       {
-        "class": "display:ruby-base",
+        "class": "d:ruby-base",
         "css": "display:ruby-base;"
       },
       {
-        "class": "display:ruby-text",
+        "class": "d:ruby-text",
         "css": "display:ruby-text;"
       },
       {
-        "class": "display:ruby-base-container",
+        "class": "d:ruby-base-container",
         "css": "display:ruby-base-container;"
       },
       {
-        "class": "display:ruby-text-container",
+        "class": "d:ruby-text-container",
         "css": "display:ruby-text-container;"
       },
       {
-        "class": "display:list-item",
+        "class": "d:list-item",
         "css": "display:list-item;"
       },
       {
-        "class": "display:contents",
+        "class": "d:contents",
         "css": "display:contents;"
       },
       {
-        "class": "display:none",
-        "css": "display:none;"
-      },
-      {
-        "class": "display:hidden",
-        "css": "display:none;"
-      },
-      {
-        "class": "block",
-        "css": "display:block;"
-      },
-      {
-        "class": "inline",
-        "css": "display:inline;"
-      },
-      {
-        "class": "inline-block",
-        "css": "display:inline-block;"
-      },
-      {
-        "class": "inline-flex",
-        "css": "display:inline-flex;"
-      },
-      {
-        "class": "inline-grid",
-        "css": "display:inline-grid;"
-      },
-      {
-        "class": "inline-table",
-        "css": "display:inline-table;"
-      },
-      {
-        "class": "flex",
-        "css": "display:flex;"
-      },
-      {
-        "class": "grid",
-        "css": "display:grid;"
-      },
-      {
-        "class": "table",
-        "css": "display:table;"
-      },
-      {
-        "class": "table-caption",
-        "css": "display:table-caption;"
-      },
-      {
-        "class": "table-cell",
-        "css": "display:table-cell;"
-      },
-      {
-        "class": "table-column",
-        "css": "display:table-column;"
-      },
-      {
-        "class": "table-column-group",
-        "css": "display:table-column-group;"
-      },
-      {
-        "class": "table-footer-group",
-        "css": "display:table-footer-group;"
-      },
-      {
-        "class": "table-header-group",
-        "css": "display:table-header-group;"
-      },
-      {
-        "class": "table-row",
-        "css": "display:table-row;"
-      },
-      {
-        "class": "table-row-group",
-        "css": "display:table-row-group;"
-      },
-      {
-        "class": "flow",
-        "css": "display:flow;"
-      },
-      {
-        "class": "flow-root",
-        "css": "display:flow-root;"
-      },
-      {
-        "class": "ruby",
-        "css": "display:ruby;"
-      },
-      {
-        "class": "ruby-base",
-        "css": "display:ruby-base;"
-      },
-      {
-        "class": "ruby-text",
-        "css": "display:ruby-text;"
-      },
-      {
-        "class": "ruby-base-container",
-        "css": "display:ruby-base-container;"
-      },
-      {
-        "class": "ruby-text-container",
-        "css": "display:ruby-text-container;"
-      },
-      {
-        "class": "list-item",
-        "css": "display:list-item;"
-      },
-      {
-        "class": "contents",
-        "css": "display:contents;"
-      },
-      {
-        "class": "hidden",
+        "class": "d:none",
         "css": "display:none;"
       }
     ],

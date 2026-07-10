@@ -9,12 +9,12 @@ const RuleReferenceContext = createContext<{ content: ReactNode; note?: ReactNod
 const StoryLearningSupplementContext = createContext<ReactNode>(null);
 const StandardExamplesContext = createContext<{ suppressInlineReferences: boolean } | null>(null);
 
-const canvasClassName = "display:grid gap:5x text-color:$color-foreground font-family:sans font-size:[14px] line-height:[1.5]";
-const headerClassName = "display:grid gap:1x p-b:4x border-b border-b-color:[color-mix(in_oklab,currentColor_10%,transparent)]";
+const canvasClassName = "d:grid gap:5x text-color:$color-foreground font-family:sans font-size:[14px] line-height:[1.5]";
+const headerClassName = "d:grid gap:1x p-b:4x border-b border-b-color:[color-mix(in_oklab,currentColor_10%,transparent)]";
 const titleClassName = "m:0 font-family:sans font-size:[16px] font-weight:6x letter-spacing:0 text-color:$color-foreground";
 const introClassName = "m:0 max-w:[67ch] font-size:[13.5px] line-height:[1.6] text-color:[color-mix(in_oklab,currentColor_55%,transparent)]";
-const sectionClassName = "display:grid gap:4x align-items:start min-w:0";
-const sectionInfoClassName = "display:grid align-content:start gap:1x min-w:0";
+const sectionClassName = "d:grid gap:4x align-items:start min-w:0";
+const sectionInfoClassName = "d:grid align-content:start gap:1x min-w:0";
 const sectionTitleClassName = "m:0 font-size:[12.5px] font-weight:7x";
 const sectionSampleClassName = "min-w:0";
 const labelClassName = "font-family:mono font-size:[12.5px] text-color:$teacss-accent bg-color:[color-mix(in_oklab,currentColor_7%,transparent)] p-x:2x overflow-wrap:anywhere word-break:break-word";

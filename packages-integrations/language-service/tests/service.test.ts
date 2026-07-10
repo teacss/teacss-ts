@@ -122,7 +122,7 @@ it("colors only TeaCSS utilities inside TSX class helper expressions", async () 
 
 it("does not color TeaCSS-looking tokens inside JSX comments", async () => {
   const { root, service } = await createWorkspace();
-  const code = '<div>{/* p:4 {p:4;flex}@hover */}<span className="p:4" /></div>\n';
+  const code = '<div>{/* p:4 {p:4;d:flex}@hover */}<span className="p:4" /></div>\n';
   const doc = makeDoc(root, code);
 
   const positions = await service.getMatchedPositions(doc);
@@ -135,7 +135,7 @@ it("does not color TeaCSS-looking tokens inside JSX comments", async () => {
 
 it("colors adjacent variant groups by each inner token role", async () => {
   const { root, service } = await createWorkspace();
-  const code = '<section data-case="variant group delimiters" className="{p:4;text-color:white;bg-color:red-500}@hover {flex;gap:4}@md" />\n';
+  const code = '<section data-case="variant group delimiters" className="{p:4;text-color:white;bg-color:red-500}@hover {d:flex;gap:4}@md" />\n';
   const doc = makeDoc(root, code);
 
   const segments = await semanticSegments(service, doc);
@@ -156,7 +156,9 @@ it("colors adjacent variant groups by each inner token role", async () => {
     { text: "@", type: "operator", modifiers: ["condition", "teacss"] },
     { text: "hover", type: "keyword", modifiers: ["pseudoClass", "teacss"] },
     { text: "{", type: "operator", modifiers: ["group", "teacss"] },
-    { text: "flex", type: "class", modifiers: ["teacss"] },
+    { text: "d", type: "property", modifiers: ["teacss"] },
+    { text: ":", type: "operator", modifiers: ["teacss"] },
+    { text: "flex", type: "keyword", modifiers: ["teacss"] },
     { text: ";", type: "operator", modifiers: ["group", "teacss"] },
     { text: "gap", type: "property", modifiers: ["teacss"] },
     { text: ":", type: "operator", modifiers: ["teacss"] },
@@ -165,7 +167,8 @@ it("colors adjacent variant groups by each inner token role", async () => {
     { text: "@", type: "operator", modifiers: ["condition", "teacss"] },
     { text: "md", type: "keyword", modifiers: ["query", "teacss"] },
   ]);
-  expect(segments).toContainEqual({ text: "flex", type: "class", modifiers: ["teacss"] });
+  expect(segments).toContainEqual({ text: "d", type: "property", modifiers: ["teacss"] });
+  expect(segments).toContainEqual({ text: "flex", type: "keyword", modifiers: ["teacss"] });
   expect(segments).toContainEqual({ text: "gap", type: "property", modifiers: ["teacss"] });
   expect(segments).toContainEqual({ text: "md", type: "keyword", modifiers: ["query", "teacss"] });
   expect(segments.filter((segment) => segment.text === "{" || segment.text === ";" || segment.text === "}").every((segment) => segment.modifiers.includes("group"))).toBe(true);

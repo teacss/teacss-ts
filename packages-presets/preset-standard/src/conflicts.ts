@@ -204,7 +204,7 @@ const rowRuleAtoms = ruleAxisAtoms("row");
 const ruleAtoms = ruleAxes.flatMap(ruleAxisAtoms);
 
 const overlaps: Overlaps = {
-  ...one("display"),
+  ...one("d", "display"),
   ...one("box-sizing"),
   ...one("position"),
   ...one("vis", "visibility"),
@@ -521,9 +521,6 @@ function keyword(name: string, atoms: ConflictAtoms): void {
   keywords[name] = atoms;
 }
 
-for (const value of constants.displayValues) {
-  if (value !== "none" && !cssWideKeywords.has(value)) keyword(value, "display");
-}
 for (const value of constants.positionValues) {
   if (!cssWideKeywords.has(value)) keyword(value, "position");
 }

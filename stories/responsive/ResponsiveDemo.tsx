@@ -63,22 +63,22 @@ function ActiveBreakpointPills() {
   return (
     <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
       <span style={{ fontSize: 13, color: muted }}>Active now:</span>
-      <span className="display:inline-block display:none@xs" style={pill}>
+      <span className="d:inline-block d:none@xs" style={pill}>
         base &lt; xs
       </span>
-      <span className="display:none display:inline-block@xs display:none@sm" style={pill}>
+      <span className="d:none d:inline-block@xs d:none@sm" style={pill}>
         @xs
       </span>
-      <span className="display:none display:inline-block@sm display:none@md" style={pill}>
+      <span className="d:none d:inline-block@sm d:none@md" style={pill}>
         @sm
       </span>
-      <span className="display:none display:inline-block@md display:none@lg" style={pill}>
+      <span className="d:none d:inline-block@md d:none@lg" style={pill}>
         @md
       </span>
-      <span className="display:none display:inline-block@lg display:none@xl" style={pill}>
+      <span className="d:none d:inline-block@lg d:none@xl" style={pill}>
         @lg
       </span>
-      <span className="display:none display:inline-block@xl" style={pill}>
+      <span className="d:none d:inline-block@xl" style={pill}>
         @xl
       </span>
     </div>
@@ -144,9 +144,9 @@ const responsiveExampleGroups = [
     title: "Responsive layout",
     note: "Classic component layout: stacked on small screens, side-by-side from @md by changing flex-direction.",
     samples: [
-      <ResponsiveLabeledSample key="responsive-layout" label="flex flex-direction:column flex-direction:row@md">
+      <ResponsiveLabeledSample key="responsive-layout" label="d:flex flex-direction:column flex-direction:row@md">
         <div style={responsiveSurface}>
-          <div className="flex flex-direction:column flex-direction:row@md" style={{ gap: 14, border: `1px solid ${hairline}`, overflow: "hidden" }}>
+          <div className="d:flex flex-direction:column flex-direction:row@md" style={{ gap: 14, border: `1px solid ${hairline}`, overflow: "hidden" }}>
             <div className="w:24 h:24 w:32@md h:32@md" style={{ background: accent, flexShrink: 0, display: "grid", placeItems: "center", color: "#fff", fontFamily: mono, fontSize: 12 }}>
               media
             </div>
@@ -163,9 +163,9 @@ const responsiveExampleGroups = [
     title: "Responsive ranges",
     note: "Stack a min and a max condition to target a band. @md@max-lg means md up to lg only.",
     samples: [
-      <ResponsiveLabeledSample key="responsive-range" label="display:none flex@md@max-lg">
+      <ResponsiveLabeledSample key="responsive-range" label="d:none d:flex@md@max-lg">
         <div style={responsiveSurface}>
-          <div className="display:none flex@md@max-lg" style={{ background: "color-mix(in oklab, #16a34a 85%, transparent)", color: "#fff", padding: "8px 12px", fontFamily: mono, fontSize: 12 }}>
+          <div className="d:none d:flex@md@max-lg" style={{ background: "color-mix(in oklab, #16a34a 85%, transparent)", color: "#fff", padding: "8px 12px", fontFamily: mono, fontSize: 12 }}>
             visible only @md-@lg
           </div>
           <p style={{ margin: "8px 0 0", fontSize: 12.5, color: muted }}>Hidden below @md and at @lg and up.</p>
@@ -212,10 +212,10 @@ const responsiveExampleGroups = [
     title: "Container conditions",
     note: "Use @container-* when the condition should resolve against the nearest query container instead of the viewport.",
     samples: [
-      <ResponsiveLabeledSample key="container-conditions" label="container-type:inline-size + flex-direction:row@container-sm">
+      <ResponsiveLabeledSample key="container-conditions" label="container-type:inline-size + d:flex + flex-direction:row@container-sm">
         <div style={responsiveSurface}>
           <div className="container-type:inline-size" style={{ resize: "horizontal", overflow: "auto", border: `1px dashed ${hairline}`, padding: 12, minWidth: 180, maxWidth: "100%", width: 320 }}>
-            <div className="flex flex-direction:column flex-direction:row@container-sm" style={{ gap: 10 }}>
+            <div className="d:flex flex-direction:column flex-direction:row@container-sm" style={{ gap: 10 }}>
               <div className="w:14 h:14" style={{ background: accent, flexShrink: 0 }} />
               <div style={{ fontSize: 12.5, color: muted }}>Stacks while the container is narrow; rows once it passes @container-sm.</div>
             </div>

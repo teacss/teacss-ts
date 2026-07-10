@@ -4,7 +4,7 @@
 
 ## 约定
 
-- **声明**:Tailwind 的 `prop-value` → TeaCSS `prop:value`;**仅值关键字**(`flex`/`block`/`italic`)两边同名。
+- **声明**:Tailwind 的 `prop-value` → TeaCSS `prop:value`;少量独立关键字(如 `relative`/`italic`)两边同名。
 - **`<n>`**:间距/尺寸 scale,`p-4` → `p:4`(`4 = 1rem`,由 rule 启用 scale)。
 - **颜色**:TeaCSS 用 12 档语义编号 **`100…950`**(含半档 `150`/`850`)。号段与 Tailwind 的 `50–950` 大致对齐,常见值同号直译:`bg-red-500` → `bg-color:red-500`。但底层是另一条 ramp(不是 Tailwind 同一条曲线,且无 `50`、多 `150`/`850`),颜色值会有差异。透明度 `/n`:`bg-red-500/50` → `bg-color:red-500/50`。
 - **任意值**:`[...]` → `:[...]`(`w-[50%]` → `w:[50%]`,空格用 `_`)。
@@ -23,7 +23,7 @@
 | `columns-3` / `columns-[10rem]` | `columns:3` / `columns:[10rem]` |
 | `break-after-page` / `break-before-*` / `break-inside-avoid` | `break-after:page` / `break-before:*` / `break-inside:avoid` |
 | `box-border` / `box-content` | `box-sizing:border` / `box-sizing:content`(或裸关键字 `border-box` / `content-box`) |
-| `block` `inline` `inline-block` `flex` `inline-flex` `grid` `inline-grid` `contents` `table` `hidden` `flow-root` | 同名关键字 |
+| `block` `inline` `inline-block` `flex` `inline-flex` `grid` `inline-grid` `contents` `table` `hidden` `flow-root` | `d:block` `d:inline` `d:inline-block` `d:flex` `d:inline-flex` `d:grid` `d:inline-grid` `d:contents` `d:table` `d:none` `d:flow-root` |
 | `float-left` / `float-right` / `float-none` | `float:left` / `float:right` / `float:none` |
 | `clear-both` | `clear:both` |
 | `isolate` / `isolation-auto` | `isolate` / `isolation:auto` |

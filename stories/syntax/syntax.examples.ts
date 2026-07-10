@@ -11,7 +11,7 @@ export const SECTIONS: SyntaxSection[] = [
   { label: "Declarations & values", tokens: ["p:4", "m:-2", "bg-color:red-500", "text-align:center", "font-weight:bold", "z-index:10", "w:1.5", "text-color:#fff", "bg-color:red-500/50", "opacity:50"] },
   { label: "Arbitrary values  [ ]", tokens: ["m:[10px]", "m:[1rem_2rem]", "border:[1px_solid_red]", "grid-cols:[1fr_2fr]", "text:[var(--x)]"] },
   { label: "Important & variables", tokens: ["bg-color:red-500!", "p:4!", "m:$gap", "m:$gap|1rem", "text-color:$brand|red", "$size:2.5rem", "$brand:#0f766e"] },
-  { label: "Bare-value utilities", tokens: ["flex", "block", "grid", "truncate", "italic", "underline", "hidden", "relative"] },
+  { label: "Display and bare-value utilities", tokens: ["d:flex", "d:block", "d:grid", "d:none", "truncate", "italic", "underline", "relative"] },
   {
     label: "Pseudo-classes",
     tokens: ["bg-color:red-500@hover", "bg-color:red-500@focus", "bg-color:red-500@active", "bg-color:red-500@checked", "bg-color:red-500@disabled", "bg-color:red-500@first", "bg-color:red-500@last", "bg-color:red-500@odd", "bg-color:red-500@empty", "bg-color:red-500@required", "bg-color:red-500@focus-visible"],
@@ -29,5 +29,5 @@ export const SECTIONS: SyntaxSection[] = [
   { label: "Negation  @!", tokens: ["bg-color:red-500@!disabled", "bg-color:red-500@!hover", "bg-color:red-500@!forced-colors", "bg-color:red-500@!supports(display:grid)"] },
   { label: "Stacked conditions (AND)", tokens: ["bg-color:red-500@hover@md", "text-color:blue-600!@active@disabled@lg", "bg-color:red-500@dark@hover@lg", "p:4@md@hover@::before", "text-color:$brand@group-hover@container-sm", "bg-color:red-500@!disabled@md"] },
   { label: "Multiple relations", tokens: ["bg-color:red-500@>li@+span@~p", "text-color:red-500@.active@#main@::before", "bg-color:red-500@group-hover@peer-checked@hover"] },
-  { label: "Variant groups  { ; }", tokens: ["{p:4;text-color:red-500}@hover", "{gap:2;flex}@container-sm", "{m:$gap;bg-color:red-500!}@dark@lg", "{p:4;text-color:red-500;flex}@hover@md"] },
+  { label: "Variant groups  { ; }", tokens: ["{p:4;text-color:red-500}@hover", "{gap:2;d:flex}@container-sm", "{m:$gap;bg-color:red-500!}@dark@lg", "{p:4;text-color:red-500;d:flex}@hover@md"] },
 ];

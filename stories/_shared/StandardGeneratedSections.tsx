@@ -139,10 +139,10 @@ const groupedCssKeywordProperties = {
     prefixedTitle: "clear",
   },
   display: {
-    aliasDataValue: "display-aliases",
-    aliasTitle: "display aliases",
+    aliasDataValue: "display",
+    aliasTitle: "display",
     prefixedDataValue: "display",
-    prefixedPrefix: "display:",
+    prefixedPrefix: "d:",
     prefixedTitle: "display",
   },
   float: {

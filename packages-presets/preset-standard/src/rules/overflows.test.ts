@@ -115,8 +115,8 @@ describe("line-clamp", () => {
 
   assertMerge(["line-clamp:2", "overflow:visible"], "line-clamp:2 overflow:visible");
   assertMerge(["overflow:visible", "line-clamp:2"], "line-clamp:2");
-  assertMerge(["line-clamp:2", "display:block"], "line-clamp:2 display:block");
-  assertMerge(["display:block", "line-clamp:2"], "line-clamp:2");
+  assertMerge(["line-clamp:2", "d:block"], "line-clamp:2 d:block");
+  assertMerge(["d:block", "line-clamp:2"], "line-clamp:2");
   assertMerge(["line-clamp:2", "line-clamp:3"], "line-clamp:3");
   assertMerge(["line-clamp:2!", "overflow:visible"], "line-clamp:2!");
   assertMerge(["overflow:visible", "line-clamp:2!"], "line-clamp:2!");

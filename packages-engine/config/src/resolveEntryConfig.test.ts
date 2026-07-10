@@ -11,7 +11,7 @@ const ENTRY = `
   --color-brand-500: #0f766e;
   --totally-random: 1;
 }
-@recipe btn { @apply inline-flex p:4; }
+@recipe btn { @apply d:inline-flex p:4; }
 @teacss;
 `;
 

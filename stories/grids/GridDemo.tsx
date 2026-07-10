@@ -9,13 +9,13 @@ import { BrowserGatedCssNote } from "../_shared/SupportNotes";
 import { isGlobalKeywordValue, referenceRows, rowsByValue, tokenValueFromClassName, withAdditionalRows } from "../_shared/tokenReferenceRows";
 import tables from "../_vocab/tables.generated.json";
 
-const boxClassName = "display:inline-block bg-color:teal-700 text-color:white p-y:[6px] p-x:[10px] min-w:[18px] text-align:center";
+const boxClassName = "d:inline-block bg-color:teal-700 text-color:white p-y:[6px] p-x:[10px] min-w:[18px] text-align:center";
 const implicitTrackFrameClassName = `${frameClassName} overflow:auto`;
 const longBoxClassName = `${boxClassName} max-w:[150px] white-space:normal`;
 const gridTable = tables.grids as GeneratedVocabTable;
 const gridColumnScaleClasses = ["grid-columns:1", "grid-columns:2", "grid-columns:3", "grid-columns:4", "grid-columns:5", "grid-columns:6", "grid-columns:7", "grid-columns:8", "grid-columns:9"] as const;
 const gridRowScaleClasses = ["grid-rows:1", "grid-rows:2", "grid-rows:3", "grid-rows:4", "grid-rows:5", "grid-rows:6", "grid-rows:7", "grid-rows:8", "grid-rows:9"] as const;
-const gridExampleSamplesClassName = "display:grid gap:3x min-w:0";
+const gridExampleSamplesClassName = "d:grid gap:3x min-w:0";
 
 const gridExamplesCss = `
 [data-grid-example-samples] > * {
@@ -444,7 +444,7 @@ function GridColumnScalePreview() {
       {gridColumnScaleClasses.map((className, index) => (
         <div key={className} className={`${frameClassName} w:[160px] p:[8px]`}>
           <p className={`${demoSampleLabelClassName} m-b:[6px] font-family:mono`}>{className}</p>
-          <div className={`grid ${className} gap:1x`}>
+          <div className={`d:grid ${className} gap:1x`}>
             {Array.from({ length: index + 1 }, (_, i) => (
               <span key={i} className={`${boxClassName} min-w:0 p:[4px_0]`}>
                 {i + 1}
@@ -463,9 +463,9 @@ function GridRowScalePreview() {
       {gridRowScaleClasses.map((className, index) => (
         <div key={className} className={`${frameClassName} w:[132px] p:[8px]`}>
           <p className={`${demoSampleLabelClassName} m-b:[6px] font-family:mono`}>{className}</p>
-          <div className={`grid ${className} grid-auto-flow:column gap:1x h:[120px]`}>
+          <div className={`d:grid ${className} grid-auto-flow:column gap:1x h:[120px]`}>
             {Array.from({ length: index + 1 }, (_, i) => (
-              <span key={i} className={`${boxClassName} min-w:0 p:[0_6px] display:grid place-items:center`}>
+              <span key={i} className={`${boxClassName} min-w:0 p:[0_6px] d:grid place-items:center`}>
                 {i + 1}
               </span>
             ))}
@@ -478,7 +478,7 @@ function GridRowScalePreview() {
 
 function ColumnTrackPreview({ className, children, style }: { className: string; children: ReactNode; style?: CSSProperties }) {
   return (
-    <div className={`grid grid-auto-flow:column ${className} gap:2x ${implicitTrackFrameClassName} w:[360px]`} style={style}>
+    <div className={`d:grid grid-auto-flow:column ${className} gap:2x ${implicitTrackFrameClassName} w:[360px]`} style={style}>
       {children}
     </div>
   );
@@ -486,7 +486,7 @@ function ColumnTrackPreview({ className, children, style }: { className: string;
 
 function RowTrackPreview({ className, children, height, style }: { className: string; children: ReactNode; height?: number; style?: CSSProperties }) {
   return (
-    <div className={`grid grid-columns:2 ${className} gap:2x ${implicitTrackFrameClassName}`} style={{ minHeight: height, ...style }}>
+    <div className={`d:grid grid-columns:2 ${className} gap:2x ${implicitTrackFrameClassName}`} style={{ minHeight: height, ...style }}>
       {children}
     </div>
   );
@@ -509,22 +509,22 @@ export function GridColumnsDemo() {
         <GridColumnScalePreview />
       </DemoSection>
       <DemoSection label="grid-columns:2" note="Two equal columns; items flow across then onto the next row.">
-        <div className={`grid grid-columns:2 gap:2x ${frameClassName}`}>
+        <div className={`d:grid grid-columns:2 gap:2x ${frameClassName}`}>
           <Boxes n={4} />
         </div>
       </DemoSection>
       <DemoSection label="grid-columns:3" note="Three equal columns.">
-        <div className={`grid grid-columns:3 gap:2x ${frameClassName}`}>
+        <div className={`d:grid grid-columns:3 gap:2x ${frameClassName}`}>
           <Boxes n={6} />
         </div>
       </DemoSection>
       <DemoSection label="grid-columns:4" note="Four equal columns — same property, denser layout.">
-        <div className={`grid grid-columns:4 gap:2x ${frameClassName}`}>
+        <div className={`d:grid grid-columns:4 gap:2x ${frameClassName}`}>
           <Boxes n={8} />
         </div>
       </DemoSection>
       <DemoSection label="grid-columns:$tracks" note="A CSS variable can hold a full track list, so the grid can mix fixed columns with flexible space.">
-        <div className={`grid grid-columns:$tracks gap:2x ${frameClassName} w:[320px]`} style={{ "--tracks": "72px 1fr 48px" } as CSSProperties}>
+        <div className={`d:grid grid-columns:$tracks gap:2x ${frameClassName} w:[320px]`} style={{ "--tracks": "72px 1fr 48px" } as CSSProperties}>
           <Boxes n={3} />
         </div>
       </DemoSection>
@@ -549,17 +549,17 @@ export function GridRowsDemo() {
         <GridRowScalePreview />
       </DemoSection>
       <DemoSection label="grid-rows:2" note="Two rows; with column flow, items fill each column top-to-bottom first.">
-        <div className={`grid grid-rows:2 grid-auto-flow:column gap:2x ${frameClassName}`}>
+        <div className={`d:grid grid-rows:2 grid-auto-flow:column gap:2x ${frameClassName}`}>
           <Boxes n={4} />
         </div>
       </DemoSection>
       <DemoSection label="grid-rows:3" note="Three rows — items fill three deep before starting a new column.">
-        <div className={`grid grid-rows:3 grid-auto-flow:column gap:2x ${frameClassName}`}>
+        <div className={`d:grid grid-rows:3 grid-auto-flow:column gap:2x ${frameClassName}`}>
           <Boxes n={6} />
         </div>
       </DemoSection>
       <DemoSection label="grid-rows:$rows" note="A CSS variable can hold a mixed row track list. Here the middle row flexes between fixed header and footer rows.">
-        <div className={`grid grid-rows:$rows grid-auto-flow:column gap:2x ${frameClassName} h:[150px]`} style={{ "--rows": "32px 1fr 48px" } as CSSProperties}>
+        <div className={`d:grid grid-rows:$rows grid-auto-flow:column gap:2x ${frameClassName} h:[150px]`} style={{ "--rows": "32px 1fr 48px" } as CSSProperties}>
           <Boxes n={5} />
         </div>
       </DemoSection>
@@ -571,17 +571,17 @@ export function GridAutoFlowDemo() {
   return (
     <GridCanvas property="grid-auto-flow" intro="Controls the direction and packing of auto-placed items." note="Use grid-auto-flow on the grid container to decide how auto-placed children fill available cells." cssKeywordValues={gridAutoFlowCssKeywordValues}>
       <DemoSection label="grid-auto-flow:row" note="Auto-placed items fill across each row, then wrap down (the default).">
-        <div className={`grid grid-columns:3 grid-auto-flow:row gap:2x ${frameClassName}`}>
+        <div className={`d:grid grid-columns:3 grid-auto-flow:row gap:2x ${frameClassName}`}>
           <Boxes n={6} />
         </div>
       </DemoSection>
       <DemoSection label="grid-auto-flow:column" note="Items fill down each column instead of across rows.">
-        <div className={`grid grid-rows:2 grid-auto-flow:column gap:2x ${frameClassName}`}>
+        <div className={`d:grid grid-rows:2 grid-auto-flow:column gap:2x ${frameClassName}`}>
           <Boxes n={6} />
         </div>
       </DemoSection>
       <DemoSection label="grid-auto-flow:dense" note="Two wide items create a first-row hole; dense lets the later one-cell item backfill it.">
-        <div data-dense-fixture="dense" className={`grid grid-columns:3 grid-auto-flow:dense gap:2x ${frameClassName}`}>
+        <div data-dense-fixture="dense" className={`d:grid grid-columns:3 grid-auto-flow:dense gap:2x ${frameClassName}`}>
           <span data-grid-item="wide-a" className={`grid-column-span:2 ${boxClassName}`}>
             wide a
           </span>
@@ -595,7 +595,7 @@ export function GridAutoFlowDemo() {
         </div>
       </DemoSection>
       <DemoSection label="grid-auto-flow:row-dense" note="Combines row flow with dense packing: row dense still fills rows first, then backfills earlier gaps when later items fit.">
-        <div data-dense-fixture="row-dense" className={`grid grid-columns:3 grid-auto-flow:row-dense gap:2x ${frameClassName}`}>
+        <div data-dense-fixture="row-dense" className={`d:grid grid-columns:3 grid-auto-flow:row-dense gap:2x ${frameClassName}`}>
           <span data-grid-item="row-wide-a" className={`grid-column-span:2 ${boxClassName}`}>
             wide a
           </span>
@@ -609,7 +609,7 @@ export function GridAutoFlowDemo() {
         </div>
       </DemoSection>
       <DemoSection label="grid-auto-flow:column-dense" note="Combines column flow with dense packing: column dense fills down columns first, then backfills earlier vertical gaps.">
-        <div className={`grid grid-rows:3 grid-auto-flow:column-dense gap:2x ${frameClassName} h:[150px]`}>
+        <div className={`d:grid grid-rows:3 grid-auto-flow:column-dense gap:2x ${frameClassName} h:[150px]`}>
           <span className={`grid-row-span:2 ${boxClassName} h:full`}>tall</span>
           <span className={boxClassName}>b</span>
           <span className={`grid-row-span:2 ${boxClassName} h:full`}>tall</span>
@@ -623,7 +623,7 @@ export function GridAutoFlowDemo() {
 
 function ItemFlowPreview({ className, children, style }: { className: string; children?: ReactNode; style?: CSSProperties }) {
   return (
-    <div className={`grid grid-columns:3 gap:2x ${className} ${frameClassName}`} style={style}>
+    <div className={`d:grid grid-columns:3 gap:2x ${className} ${frameClassName}`} style={style}>
       {children ?? <Boxes n={6} />}
     </div>
   );
@@ -829,7 +829,7 @@ export function GridAutoColumnsDemo() {
         </ColumnTrackPreview>
       </DemoSection>
       <DemoSection label="grid-auto-columns:[minmax(80px,_1fr)]" note="Here the explicit grid has two columns, but one item is placed in column 4. CSS creates implicit columns to reach it, and this token sizes those new columns.">
-        <div className={`grid grid-columns:2 grid-auto-columns:[minmax(80px,_1fr)] gap:2x ${implicitTrackFrameClassName} w:[360px]`}>
+        <div className={`d:grid grid-columns:2 grid-auto-columns:[minmax(80px,_1fr)] gap:2x ${implicitTrackFrameClassName} w:[360px]`}>
           <span className={boxClassName}>a</span>
           <span className={boxClassName}>b</span>
           <span className={`grid-column:4 ${boxClassName}`}>item is placed in column 4</span>
@@ -893,7 +893,7 @@ export function GridAutoRowsDemo() {
         </RowTrackPreview>
       </DemoSection>
       <DemoSection label="grid-auto-rows:[minmax(48px,_1fr)]" note="Here the explicit grid has two rows, but one item is placed in row 4. CSS creates implicit rows to reach it, then this token sizes those rows.">
-        <div className={`grid grid-columns:2 grid-rows:2 grid-auto-rows:[minmax(48px,_1fr)] gap:2x ${implicitTrackFrameClassName}`}>
+        <div className={`d:grid grid-columns:2 grid-rows:2 grid-auto-rows:[minmax(48px,_1fr)] gap:2x ${implicitTrackFrameClassName}`}>
           <span className={boxClassName}>a</span>
           <span className={boxClassName}>b</span>
           <span className={`grid-row:4 ${boxClassName}`}>item is placed in row 4</span>
@@ -919,21 +919,21 @@ export function GridAreaDemo() {
       supportedFormRows={supportedFormRows}
     >
       <DemoSection label="grid-area:[1/1/2/3]" note="The item spans both columns of the top row (rows 1→2, columns 1→3).">
-        <div className={`grid grid-columns:2 gap:2x ${frameClassName}`}>
+        <div className={`d:grid grid-columns:2 gap:2x ${frameClassName}`}>
           <span className={`grid-area:[1/1/2/3] ${boxClassName}`}>area</span>
           <span className={boxClassName}>b</span>
           <span className={boxClassName}>c</span>
         </div>
       </DemoSection>
       <DemoSection label="grid-area:[content]  inside grid-areas:$layout" note="Named areas are easier to read than line numbers for app shells: the parent names regions, and the child selects one.">
-        <div className={`grid grid-areas:$layout grid-columns:[72px_1fr] gap:2x ${frameClassName}`} style={namedAreaStyle}>
+        <div className={`d:grid grid-areas:$layout grid-columns:[72px_1fr] gap:2x ${frameClassName}`} style={namedAreaStyle}>
           <span className={`grid-area:[header] ${boxClassName}`}>header</span>
           <span className={`grid-area:[aside] ${boxClassName}`}>aside</span>
           <span className={`grid-area:[content] ${boxClassName}`}>content</span>
         </div>
       </DemoSection>
       <DemoSection label="grid-area:auto" note="Resets the item back to auto-placed flow, so Grid decides the next open cell.">
-        <div className={`grid grid-columns:3 gap:2x ${frameClassName}`}>
+        <div className={`d:grid grid-columns:3 gap:2x ${frameClassName}`}>
           <span className={boxClassName}>a</span>
           <span className={`grid-area:auto ${boxClassName}`}>auto-placed</span>
           <span className={boxClassName}>c</span>
@@ -956,14 +956,14 @@ export function GridColumnDemo() {
       supportedFormRows={supportedFormRows}
     >
       <DemoSection label="grid-column:[1/3]" note="The item stretches from column line 1 to line 3, covering two tracks.">
-        <div className={`grid grid-columns:2 gap:2x ${frameClassName}`}>
+        <div className={`d:grid grid-columns:2 gap:2x ${frameClassName}`}>
           <span className={`grid-column:[1/3] ${boxClassName}`}>1 / 3</span>
           <span className={boxClassName}>b</span>
           <span className={boxClassName}>c</span>
         </div>
       </DemoSection>
       <DemoSection label="grid-column:[span_2/auto]" note="The item spans two tracks starting from its auto-placed position.">
-        <div className={`grid grid-columns:3 gap:2x ${frameClassName}`}>
+        <div className={`d:grid grid-columns:3 gap:2x ${frameClassName}`}>
           <span className={boxClassName}>a</span>
           <span className={`grid-column:[span_2/auto] ${boxClassName}`}>span 2</span>
           <span className={boxClassName}>c</span>
@@ -986,14 +986,14 @@ export function GridRowDemo() {
       supportedFormRows={supportedFormRows}
     >
       <DemoSection label="grid-row:[1/3]" note="The item stretches down from row line 1 to line 3, covering two tracks.">
-        <div className={`grid grid-columns:2 grid-rows:2 gap:2x ${frameClassName}`}>
+        <div className={`d:grid grid-columns:2 grid-rows:2 gap:2x ${frameClassName}`}>
           <span className={`grid-row:[1/3] ${boxClassName} h:full`}>1 / 3</span>
           <span className={boxClassName}>b</span>
           <span className={boxClassName}>c</span>
         </div>
       </DemoSection>
       <DemoSection label="grid-row:[span_2/auto]" note="The item spans two rows starting from its auto-placed position.">
-        <div className={`grid grid-columns:2 grid-rows:2 gap:2x ${frameClassName}`}>
+        <div className={`d:grid grid-columns:2 grid-rows:2 gap:2x ${frameClassName}`}>
           <span className={`grid-row:[span_2/auto] ${boxClassName} h:full`}>span 2</span>
           <span className={boxClassName}>b</span>
           <span className={boxClassName}>c</span>
@@ -1007,7 +1007,7 @@ export function GridColumnSpanDemo() {
   return (
     <GridCanvas property="grid-column-span" intro="Spans an item across a number of column tracks." note="Use grid-column-span when the item should keep its auto start line but cover more column tracks." referenceNote="TeaCSS-supported numeric spans and the full-column shorthand for grid-column-span.">
       <DemoSection label="grid-column-span:2" note="The first item spans two columns.">
-        <div className={`grid grid-columns:3 gap:2x ${frameClassName}`}>
+        <div className={`d:grid grid-columns:3 gap:2x ${frameClassName}`}>
           <span className={`grid-column-span:2 ${boxClassName}`}>span 2</span>
           <span className={boxClassName}>b</span>
           <span className={boxClassName}>c</span>
@@ -1015,7 +1015,7 @@ export function GridColumnSpanDemo() {
         </div>
       </DemoSection>
       <DemoSection label="grid-column-span:3" note="The first item spans all three columns, forming a full-width band.">
-        <div className={`grid grid-columns:3 gap:2x ${frameClassName}`}>
+        <div className={`d:grid grid-columns:3 gap:2x ${frameClassName}`}>
           <span className={`grid-column-span:3 ${boxClassName}`}>span 3</span>
           <span className={boxClassName}>b</span>
           <span className={boxClassName}>c</span>
@@ -1023,7 +1023,7 @@ export function GridColumnSpanDemo() {
         </div>
       </DemoSection>
       <DemoSection label="grid-column-span:full" note="Uses the common full-width shortcut: the item starts at the first column line and ends at the last.">
-        <div className={`grid grid-columns:4 gap:2x ${frameClassName}`}>
+        <div className={`d:grid grid-columns:4 gap:2x ${frameClassName}`}>
           <span className={`grid-column-span:full ${boxClassName}`}>full-width</span>
           <span className={boxClassName}>b</span>
           <span className={boxClassName}>c</span>
@@ -1039,14 +1039,14 @@ export function GridRowSpanDemo() {
   return (
     <GridCanvas property="grid-row-span" intro="Spans an item across a number of row tracks." note="Use grid-row-span when the item should keep its auto start line but cover more row tracks." referenceNote="TeaCSS-supported numeric spans and the full-row shorthand for grid-row-span.">
       <DemoSection label="grid-row-span:2" note="The first item spans two rows.">
-        <div className={`grid grid-columns:2 grid-rows:2 gap:2x ${frameClassName}`}>
+        <div className={`d:grid grid-columns:2 grid-rows:2 gap:2x ${frameClassName}`}>
           <span className={`grid-row-span:2 ${boxClassName} h:full`}>span 2</span>
           <span className={boxClassName}>b</span>
           <span className={boxClassName}>c</span>
         </div>
       </DemoSection>
       <DemoSection label="grid-row-span:3" note="The first item spans all three rows down the column.">
-        <div className={`grid grid-columns:2 grid-rows:3 gap:2x ${frameClassName}`}>
+        <div className={`d:grid grid-columns:2 grid-rows:3 gap:2x ${frameClassName}`}>
           <span className={`grid-row-span:3 ${boxClassName} h:full`}>span 3</span>
           <span className={boxClassName}>b</span>
           <span className={boxClassName}>c</span>
@@ -1054,7 +1054,7 @@ export function GridRowSpanDemo() {
         </div>
       </DemoSection>
       <DemoSection label="grid-row-span:full" note="Uses the common full-height shortcut: the item starts at the first row line and ends at the last.">
-        <div className={`grid grid-columns:2 grid-rows:3 gap:2x ${frameClassName} h:[150px]`}>
+        <div className={`d:grid grid-columns:2 grid-rows:3 gap:2x ${frameClassName} h:[150px]`}>
           <span className={`grid-row-span:full ${boxClassName} h:full`}>full-height</span>
           <span className={boxClassName}>b</span>
           <span className={boxClassName}>c</span>
@@ -1078,12 +1078,12 @@ export function GridColumnStartDemo() {
       supportedFormRows={supportedFormRows}
     >
       <DemoSection label="grid-column-start:1  (… end:4)" note="Starting at line 1, the item begins in the first track and spans the full width.">
-        <div className={`grid grid-columns:3 gap:2x ${frameClassName}`}>
+        <div className={`d:grid grid-columns:3 gap:2x ${frameClassName}`}>
           <span className={`grid-column-start:1 grid-column-end:4 ${boxClassName}`}>start 1</span>
         </div>
       </DemoSection>
       <DemoSection label="grid-column-start:2  (… end:4)" note="Bumping the start to line 2 begins the item one track in, so the first track stays empty.">
-        <div className={`grid grid-columns:3 gap:2x ${frameClassName}`}>
+        <div className={`d:grid grid-columns:3 gap:2x ${frameClassName}`}>
           <span className={`grid-column-start:2 grid-column-end:4 ${boxClassName}`}>start 2</span>
         </div>
       </DemoSection>
@@ -1104,12 +1104,12 @@ export function GridColumnEndDemo() {
       supportedFormRows={supportedFormRows}
     >
       <DemoSection label="grid-column-start:1  grid-column-end:2" note="Ending at line 2 stops the item after the first track.">
-        <div className={`grid grid-columns:3 gap:2x ${frameClassName}`}>
+        <div className={`d:grid grid-columns:3 gap:2x ${frameClassName}`}>
           <span className={`grid-column-start:1 grid-column-end:2 ${boxClassName}`}>end 2</span>
         </div>
       </DemoSection>
       <DemoSection label="grid-column-start:1  grid-column-end:-1" note="Line -1 is the last line, so the item stretches across every track.">
-        <div className={`grid grid-columns:3 gap:2x ${frameClassName}`}>
+        <div className={`d:grid grid-columns:3 gap:2x ${frameClassName}`}>
           <span className={`grid-column-start:1 grid-column-end:-1 ${boxClassName}`}>end -1 (full)</span>
         </div>
       </DemoSection>
@@ -1130,13 +1130,13 @@ export function GridRowStartDemo() {
       supportedFormRows={supportedFormRows}
     >
       <DemoSection label="grid-row-start:1  (… end:4)" note="Starting at line 1, the item begins in the top row and fills the full height.">
-        <div className={`grid grid-rows:3 gap:2x ${frameClassName} h:[150px]`}>
-          <span className={`grid-row-start:1 grid-row-end:4 ${boxClassName} display:grid place-items:center`}>start 1</span>
+        <div className={`d:grid grid-rows:3 gap:2x ${frameClassName} h:[150px]`}>
+          <span className={`grid-row-start:1 grid-row-end:4 ${boxClassName} d:grid place-items:center`}>start 1</span>
         </div>
       </DemoSection>
       <DemoSection label="grid-row-start:2  (… end:4)" note="Starting at line 2 begins the item one row down, leaving the top row empty.">
-        <div className={`grid grid-rows:3 gap:2x ${frameClassName} h:[150px]`}>
-          <span className={`grid-row-start:2 grid-row-end:4 ${boxClassName} display:grid place-items:center`}>start 2</span>
+        <div className={`d:grid grid-rows:3 gap:2x ${frameClassName} h:[150px]`}>
+          <span className={`grid-row-start:2 grid-row-end:4 ${boxClassName} d:grid place-items:center`}>start 2</span>
         </div>
       </DemoSection>
     </GridCanvas>
@@ -1156,13 +1156,13 @@ export function GridRowEndDemo() {
       supportedFormRows={supportedFormRows}
     >
       <DemoSection label="grid-row-start:1  grid-row-end:2" note="Ending at line 2 stops the item after the top row.">
-        <div className={`grid grid-rows:3 gap:2x ${frameClassName} h:[150px]`}>
-          <span className={`grid-row-start:1 grid-row-end:2 ${boxClassName} display:grid place-items:center`}>end 2</span>
+        <div className={`d:grid grid-rows:3 gap:2x ${frameClassName} h:[150px]`}>
+          <span className={`grid-row-start:1 grid-row-end:2 ${boxClassName} d:grid place-items:center`}>end 2</span>
         </div>
       </DemoSection>
       <DemoSection label="grid-row-start:1  grid-row-end:-1" note="Line -1 is the last line, so the item stretches across every row.">
-        <div className={`grid grid-rows:3 gap:2x ${frameClassName} h:[150px]`}>
-          <span className={`grid-row-start:1 grid-row-end:-1 ${boxClassName} display:grid place-items:center`}>end -1 (full)</span>
+        <div className={`d:grid grid-rows:3 gap:2x ${frameClassName} h:[150px]`}>
+          <span className={`grid-row-start:1 grid-row-end:-1 ${boxClassName} d:grid place-items:center`}>end -1 (full)</span>
         </div>
       </DemoSection>
     </GridCanvas>
@@ -1186,14 +1186,14 @@ export function GridAreasDemo() {
       globalKeywordPrefixes={[{ prefix: "grid-areas", property: "grid-template-areas" }]}
     >
       <DemoSection label='grid-areas:$layout  (--layout: "head head" "nav main")' note="The parent defines named regions, then each child chooses one region with grid-area:[name].">
-        <div className={`grid grid-areas:$layout grid-columns:[72px_1fr] gap:2x ${frameClassName}`} style={layoutStyle}>
+        <div className={`d:grid grid-areas:$layout grid-columns:[72px_1fr] gap:2x ${frameClassName}`} style={layoutStyle}>
           <span className={`grid-area:[head] ${boxClassName}`}>head</span>
           <span className={`grid-area:[nav] ${boxClassName}`}>nav</span>
           <span className={`grid-area:[main] ${boxClassName}`}>main</span>
         </div>
       </DemoSection>
       <DemoSection label="grid-areas:none" note="Clears any inherited named template.">
-        <div className={`grid-areas:none ${frameClassName} display:inline-block`}>no named areas</div>
+        <div className={`grid-areas:none ${frameClassName} d:inline-block`}>no named areas</div>
       </DemoSection>
     </GridCanvas>
   );

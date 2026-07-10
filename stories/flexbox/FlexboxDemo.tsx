@@ -8,14 +8,14 @@ import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenRe
 import { referenceRows, rowsByValue, tokenValueFromClassName, withAdditionalRows } from "../_shared/tokenReferenceRows";
 import tables from "../_vocab/tables.generated.json";
 
-const boxClassName = "display:inline-block bg-color:teal-700 text-color:white p-y:[6px] p-x:[10px] min-w:[18px] text-align:center";
+const boxClassName = "d:inline-block bg-color:teal-700 text-color:white p-y:[6px] p-x:[10px] min-w:[18px] text-align:center";
 const flexboxTable = tables.flexbox as GeneratedVocabTable;
 const guttersTable = tables.gutters as GeneratedVocabTable;
-const flexboxSampleStackClassName = "display:grid gap:[10px] min-w:0";
-const flexboxSamplesClassName = "display:flex flex-wrap:wrap gap:[10px] align-items:start";
-const flexDirectionSampleClassName = "display:grid gap:[6px] flex:[1_1_260px] min-w:0";
-const flexWideSampleClassName = "display:grid gap:[6px] flex:[1_1_300px] min-w:0";
-const flexExtraWideSampleClassName = "display:grid gap:[6px] flex:[1_1_320px] min-w:0";
+const flexboxSampleStackClassName = "d:grid gap:[10px] min-w:0";
+const flexboxSamplesClassName = "d:flex flex-wrap:wrap gap:[10px] align-items:start";
+const flexDirectionSampleClassName = "d:grid gap:[6px] flex:[1_1_260px] min-w:0";
+const flexWideSampleClassName = "d:grid gap:[6px] flex:[1_1_300px] min-w:0";
+const flexExtraWideSampleClassName = "d:grid gap:[6px] flex:[1_1_320px] min-w:0";
 const flexBasisReadableTokenClassName = "flex-shrink:0 min-w:[124px] white-space:nowrap";
 const gapThemeValues = ["1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x"] as const;
 const gapValues = ["0", "normal", ...gapThemeValues] as const;
@@ -347,8 +347,8 @@ function DemoBox({ children, className, style }: { children: ReactNode; classNam
   );
 }
 
-const gapCardGridClassName = "display:grid grid-columns:[repeat(auto-fit,minmax(210px,1fr))] gap:[10px] min-w:0";
-const gapCardClassName = "display:grid gap:[6px] min-w:0";
+const gapCardGridClassName = "d:grid grid-columns:[repeat(auto-fit,minmax(210px,1fr))] gap:[10px] min-w:0";
+const gapCardClassName = "d:grid gap:[6px] min-w:0";
 const gapFlexPreviewClassName = `${frameClassName} min-h:[62px] flex-wrap:wrap align-items:center overflow:hidden`;
 const gapGridPreviewClassName = `${frameClassName} min-h:[96px] align-items:center overflow:hidden`;
 
@@ -395,7 +395,7 @@ function OrderSample({ children, label, style }: { children: ReactNode; label: s
       <p className={demoSampleLabelClassName}>
         <TokenLabel>{label}</TokenLabel>
       </p>
-      <div className={`flex gap:2x ${frameClassName} min-h:[78px] align-items:center flex-wrap:wrap`} style={style}>
+      <div className={`d:flex gap:2x ${frameClassName} min-h:[78px] align-items:center flex-wrap:wrap`} style={style}>
         {children}
       </div>
     </div>
@@ -408,7 +408,7 @@ function FlexBasisSample({ children, label, style }: { children: ReactNode; labe
       <p className={demoSampleLabelClassName}>
         <TokenLabel>{label}</TokenLabel>
       </p>
-      <div className={`flex flex-wrap:wrap gap:2x ${frameClassName} w:[min(100%,360px)] min-h:[78px] align-items:center overflow:hidden`} style={style}>
+      <div className={`d:flex flex-wrap:wrap gap:2x ${frameClassName} w:[min(100%,360px)] min-h:[78px] align-items:center overflow:hidden`} style={style}>
         {children}
       </div>
     </div>
@@ -421,7 +421,7 @@ function FlexGrowSample({ children, label, style }: { children: ReactNode; label
       <p className={demoSampleLabelClassName}>
         <TokenLabel>{label}</TokenLabel>
       </p>
-      <div className={`flex gap:2x ${frameClassName} w:[min(100%,340px)] min-h:[78px] align-items:center overflow:hidden`} style={style}>
+      <div className={`d:flex gap:2x ${frameClassName} w:[min(100%,340px)] min-h:[78px] align-items:center overflow:hidden`} style={style}>
         {children}
       </div>
     </div>
@@ -434,7 +434,7 @@ function FlexShrinkSample({ children, label, style }: { children: ReactNode; lab
       <p className={demoSampleLabelClassName}>
         <TokenLabel>{label}</TokenLabel>
       </p>
-      <div className={`flex gap:2x ${frameClassName} w:[min(100%,270px)] min-h:[78px] align-items:center overflow:hidden`} style={style}>
+      <div className={`d:flex gap:2x ${frameClassName} w:[min(100%,270px)] min-h:[78px] align-items:center overflow:hidden`} style={style}>
         {children}
       </div>
     </div>
@@ -458,8 +458,8 @@ export function FlexDirectionDemo() {
             note: "row follows the inline axis in source order; row-reverse uses the same axis while reversing the visual flow.",
             samples: [
               <div key="inline-axis" className={flexboxSamplesClassName}>
-                <FlexDirectionSample label="flex-direction:row" className="flex flex-direction:row gap:2x" />
-                <FlexDirectionSample label="flex-direction:row-reverse" className="flex flex-direction:row-reverse gap:2x" />
+                <FlexDirectionSample label="flex-direction:row" className="d:flex flex-direction:row gap:2x" />
+                <FlexDirectionSample label="flex-direction:row-reverse" className="d:flex flex-direction:row-reverse gap:2x" />
               </div>,
             ],
           },
@@ -468,8 +468,8 @@ export function FlexDirectionDemo() {
             note: "column stacks along the block axis; column-reverse keeps the vertical axis but flips visual order.",
             samples: [
               <div key="block-axis" className={flexboxSamplesClassName}>
-                <FlexDirectionSample label="flex-direction:column" className="flex flex-direction:column gap:2x" vertical />
-                <FlexDirectionSample label="flex-direction:column-reverse" className="flex flex-direction:column-reverse gap:2x" vertical />
+                <FlexDirectionSample label="flex-direction:column" className="d:flex flex-direction:column gap:2x" vertical />
+                <FlexDirectionSample label="flex-direction:column-reverse" className="d:flex flex-direction:column-reverse gap:2x" vertical />
               </div>,
             ],
           },
@@ -496,8 +496,8 @@ export function FlexWrapDemo() {
             note: "nowrap keeps every item on one flex line; the bare flex-nowrap shorthand emits the same CSS.",
             samples: [
               <div key="nowrap" className={flexboxSamplesClassName}>
-                <FlexWrapSample label="flex-wrap:nowrap" className="flex flex-wrap:nowrap gap:2x" />
-                <FlexWrapSample label="flex-nowrap" className="flex flex-nowrap gap:2x" />
+                <FlexWrapSample label="flex-wrap:nowrap" className="d:flex flex-wrap:nowrap gap:2x" />
+                <FlexWrapSample label="flex-nowrap" className="d:flex flex-nowrap gap:2x" />
               </div>,
             ],
           },
@@ -506,8 +506,8 @@ export function FlexWrapDemo() {
             note: "wrap lets items move onto additional lines when the inline space runs out.",
             samples: [
               <div key="wrap" className={flexboxSamplesClassName}>
-                <FlexWrapSample label="flex-wrap:wrap" className="flex flex-wrap:wrap gap:2x" />
-                <FlexWrapSample label="flex-wrap" className="flex flex-wrap gap:2x" />
+                <FlexWrapSample label="flex-wrap:wrap" className="d:flex flex-wrap:wrap gap:2x" />
+                <FlexWrapSample label="flex-wrap" className="d:flex flex-wrap gap:2x" />
               </div>,
             ],
           },
@@ -516,8 +516,8 @@ export function FlexWrapDemo() {
             note: "wrap-reverse creates new lines in the reverse cross-axis direction; flex-wrap-reverse is the bare shorthand.",
             samples: [
               <div key="wrap-reverse" className={flexboxSamplesClassName}>
-                <FlexWrapSample label="flex-wrap:wrap-reverse" className="flex flex-wrap:wrap-reverse gap:2x" />
-                <FlexWrapSample label="flex-wrap-reverse" className="flex flex-wrap-reverse gap:2x" />
+                <FlexWrapSample label="flex-wrap:wrap-reverse" className="d:flex flex-wrap:wrap-reverse gap:2x" />
+                <FlexWrapSample label="flex-wrap-reverse" className="d:flex flex-wrap-reverse gap:2x" />
               </div>,
             ],
           },
@@ -549,15 +549,15 @@ export function FlexDemo() {
             title: "CSS keywords",
             note: "none, initial, and auto are the predictable named shorthand states.",
             samples: [
-              <div key="none" className="flex gap:2x" style={frame}>
+              <div key="none" className="d:flex gap:2x" style={frame}>
                 <DemoBox className="flex:none">none</DemoBox>
                 <DemoBox className="flex:none">none</DemoBox>
               </div>,
-              <div key="initial" className="flex gap:2x" style={frame}>
+              <div key="initial" className="d:flex gap:2x" style={frame}>
                 <DemoBox className="flex:initial">initial</DemoBox>
                 <DemoBox className="flex:initial">initial</DemoBox>
               </div>,
-              <div key="auto" className="flex gap:2x" style={frame}>
+              <div key="auto" className="d:flex gap:2x" style={frame}>
                 <DemoBox className="flex:auto">auto</DemoBox>
                 <DemoBox className="flex:auto">auto</DemoBox>
               </div>,
@@ -567,11 +567,11 @@ export function FlexDemo() {
             title: "Supported forms",
             note: "Numeric values, bracket syntax, and CSS variables cover authored flex shorthand values.",
             samples: [
-              <div key="numeric" className="flex gap:2x" style={frame}>
+              <div key="numeric" className="d:flex gap:2x" style={frame}>
                 <DemoBox className="flex:1">flex:1</DemoBox>
                 <DemoBox className="flex:2">flex:2</DemoBox>
               </div>,
-              <div key="dynamic" className="flex gap:2x" style={{ ...frame, "--x": "0 0 9rem" } as CSSProperties}>
+              <div key="dynamic" className="d:flex gap:2x" style={{ ...frame, "--x": "0 0 9rem" } as CSSProperties}>
                 <DemoBox className="flex:[2_2_0%]">flex:[2_2_0%]</DemoBox>
                 <DemoBox className="flex:$x">flex:$x</DemoBox>
               </div>,
@@ -985,9 +985,9 @@ const gapDemoCopy = {
 } as const;
 
 function gapPreviewClassName(property: GapProperty, value: string) {
-  if (property === "gap") return `flex gap:${value}`;
-  if (property === "gap-column") return `grid grid-columns:3 gap-column:${value}`;
-  return `grid grid-columns:3 gap-row:${value}`;
+  if (property === "gap") return `d:flex gap:${value}`;
+  if (property === "gap-column") return `d:grid grid-columns:3 gap-column:${value}`;
+  return `d:grid grid-columns:3 gap-row:${value}`;
 }
 
 function GapPreviewCards({ property, values }: { property: GapProperty; values: readonly string[] }) {

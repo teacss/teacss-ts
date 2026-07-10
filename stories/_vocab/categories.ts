@@ -18,7 +18,7 @@ export type VocabGroup = {
   prefixes: readonly string[];
   /** Every value to enumerate, e.g. spacing-scale keys or palette `name-NN`. */
   values: readonly string[];
-  /** When true, the token is the bare value itself (e.g. `flex`), no prefix/colon. */
+  /** When true, the token is the bare value itself (e.g. `border-box`), no prefix/colon. */
   bare?: boolean;
 };
 
@@ -102,8 +102,7 @@ export const categories: Record<string, VocabGroup[]> = {
   ],
 
   layouts: [
-    { property: "display", prefixes: ["display"], values: c.displayValues },
-    { property: "display", bare: true, prefixes: [], values: c.displayValues },
+    { property: "display", prefixes: ["d"], values: c.displayValues },
     { property: "visibility", prefixes: ["vis"], values: c.visibilityValues },
     { property: "position", prefixes: ["position"], values: c.positionValues },
     { property: "position", bare: true, prefixes: [], values: c.positionValues },

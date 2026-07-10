@@ -1441,8 +1441,8 @@ export function DivideWidthDemo() {
         </div>
       </DemoSection>
 
-      <DemoSection label="divide-x-width:2 divide-style:solid divide-color:teal-500 flex" note="Vertical dividers between children laid out in a row.">
-        <div className="divide-x-width:2 divide-style:solid divide-color:teal-500 flex" style={surface}>
+      <DemoSection label="divide-x-width:2 divide-style:solid divide-color:teal-500 d:flex" note="Vertical dividers between children laid out in a row.">
+        <div className="divide-x-width:2 divide-style:solid divide-color:teal-500 d:flex" style={surface}>
           <div style={{ padding: 8 }}>col one</div>
           <div style={{ padding: 8 }}>col two</div>
           <div style={{ padding: 8 }}>col three</div>

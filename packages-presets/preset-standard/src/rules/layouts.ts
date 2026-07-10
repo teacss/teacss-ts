@@ -24,7 +24,7 @@ export const layouts: Rule<Theme>[] = [
   ["content-box", { "box-sizing": "content-box" }],
 
   ...makeStaticRules("box-sizing", constants.boxSizingValues, { valueMap: { border: "border-box", content: "content-box" } }),
-  ...makeStaticRules(["display", false], constants.displayValues, { valueMap: { hidden: "none" }, bareExclude: ["none"] }),
+  ...makeStaticRules("d", constants.displayValues, { property: "display" }),
   ...makeStaticRules("vis", constants.visibilityValues, { property: "visibility" }),
   ...makeStaticRules("float", constants.floatValues, { valueMap: { start: "inline-start", end: "inline-end" } }),
   ...makeStaticRules("clear", constants.clearValues, { valueMap: { start: "inline-start", end: "inline-end" } }),
@@ -36,7 +36,7 @@ export const layouts: Rule<Theme>[] = [
   ...makeStaticRules("position-try", constants.positionTryValues),
   ...makeStaticRules("position-vis", constants.positionVisibilityValues, { property: "position-visibility" }),
 
-  [/^display:(.+)$/, ([, v]) => ({ display: h.bracket.cssvar.global(v) }), { autocomplete: ["display:[]"] }],
+  [/^d:(.+)$/, ([, v]) => ({ display: h.bracket.cssvar.global(v) }), { autocomplete: ["d:[]"] }],
   [/^z-index:(.+)$/, ([, v]) => ({ "z-index": h.bracket.cssvar.global.number(v) }), { autocomplete: ["z-index:<num>"] }],
   [/^overlay:(.+)$/, ([, v]) => ({ overlay: h.bracket.cssvar.global(v) }), { autocomplete: ["overlay:auto", "overlay:none"] }],
   [/^anchor-name:(.+)$/, ([, v]) => ({ "anchor-name": h.bracket.cssvar.none.global(v) ?? v }), { autocomplete: ["anchor-name:none", "anchor-name:[]"] }],

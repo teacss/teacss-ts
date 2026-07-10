@@ -13,7 +13,7 @@ const paintBoxClassName = `${ruleFrameClassName} position:relative w:[170px] h:[
 const overflowingChipClassName = "position:absolute i-l:[92px] i-t:[18px] w:[110px] p-y:[8px] p-x:[10px] text-color:white bg-color:teal-700";
 const intrinsicSizeSampleClassName = "flex:[1_1_190px] min-w:0";
 const intrinsicSizeStageClassName = `${ruleFrameClassName} box-sizing:border-box min-h:[96px] min-w:[168px] p:[10px] overflow:hidden bg-color:[rgb(248_250_252)]`;
-const intrinsicSizePlaceholderClassName = `${ruleFrameClassName} contain:size display:block max-w:[100%] bg-color:[rgb(204_251_241)] vertical-align:top`;
+const intrinsicSizePlaceholderClassName = `${ruleFrameClassName} contain:size d:block max-w:[100%] bg-color:[rgb(204_251_241)] vertical-align:top`;
 const intrinsicSizePlaceholderMinHeightClassName = `${intrinsicSizePlaceholderClassName} min-h:[44px]`;
 const intrinsicSizePlaceholderWidthClassName = `${intrinsicSizePlaceholderClassName} w:[180px]`;
 const containSampleClassName = "flex:[1_1_158px] min-w:0";
@@ -180,7 +180,7 @@ function ContainmentTokenReference({
 
   return <TokenReferenceGroups anchorPrefix={property} groups={groups} />;
 }
-const sizeContainBoxClassName = `${ruleFrameClassName} display:inline-block bg-color:[rgb(245_243_255)] vertical-align:top`;
+const sizeContainBoxClassName = `${ruleFrameClassName} d:inline-block bg-color:[rgb(245_243_255)] vertical-align:top`;
 
 const containSupportedFormRows: ContainmentReferenceRow[] = [
   {
@@ -727,7 +727,7 @@ export function ContainerTypeDemo() {
             samples: [
               <Sample key="inline-size" label="container-type:inline-size">
                 <div className={`container-type:inline-size ${frameClassName} resize:horizontal overflow:auto w:[420px] min-w:[220px] max-w:[100%]`}>
-                  <div className="flex flex-direction:column flex-direction:row@container-sm gap:[10px]">
+                  <div className="d:flex flex-direction:column flex-direction:row@container-sm gap:[10px]">
                     <span className={`${chipClassName} bg-color:teal-700 text-color:white`}>item one</span>
                     <span className={`${chipClassName} bg-color:teal-700 text-color:white`}>item two</span>
                   </div>
@@ -974,7 +974,7 @@ export function ContainDemo() {
             samples: [
               <Sample key="size" label="contain:size + contain-intrinsic-a-size:[140px] + contain-intrinsic-c-size:[56px]" className={containSampleClassName}>
                 <div className={`contain:size contain-intrinsic-a-size:[140px] contain-intrinsic-c-size:[56px] ${sizeContainBoxClassName}`}>
-                  <span className={`${chipClassName} display:inline-block w:[220px]`}>child is wider than the placeholder</span>
+                  <span className={`${chipClassName} d:inline-block w:[220px]`}>child is wider than the placeholder</span>
                 </div>
               </Sample>,
               <ContainBox key="inline-size" label="contain:inline-size" className="contain:inline-size">

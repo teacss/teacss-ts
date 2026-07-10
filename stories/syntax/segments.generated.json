@@ -505,32 +505,73 @@
     ]
   },
   {
-    "label": "Bare-value utilities",
+    "label": "Display and bare-value utilities",
     "tokens": [
       {
-        "text": "flex",
+        "text": "d:flex",
         "segments": [
+          {
+            "text": "d",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
           {
             "text": "flex",
-            "role": "bare"
+            "role": "value"
           }
         ]
       },
       {
-        "text": "block",
+        "text": "d:block",
         "segments": [
+          {
+            "text": "d",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
           {
             "text": "block",
-            "role": "bare"
+            "role": "value"
           }
         ]
       },
       {
-        "text": "grid",
+        "text": "d:grid",
         "segments": [
           {
+            "text": "d",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
             "text": "grid",
-            "role": "bare"
+            "role": "value"
+          }
+        ]
+      },
+      {
+        "text": "d:none",
+        "segments": [
+          {
+            "text": "d",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
+            "text": "none",
+            "role": "value"
           }
         ]
       },
@@ -557,15 +598,6 @@
         "segments": [
           {
             "text": "underline",
-            "role": "bare"
-          }
-        ]
-      },
-      {
-        "text": "hidden",
-        "segments": [
-          {
-            "text": "hidden",
             "role": "bare"
           }
         ]
@@ -2754,7 +2786,7 @@
         ]
       },
       {
-        "text": "{gap:2;flex}@container-sm",
+        "text": "{gap:2;d:flex}@container-sm",
         "segments": [
           {
             "text": "{",
@@ -2777,8 +2809,16 @@
             "role": "group"
           },
           {
+            "text": "d",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
             "text": "flex",
-            "role": "bare"
+            "role": "value"
           },
           {
             "text": "}",
@@ -2860,7 +2900,7 @@
         ]
       },
       {
-        "text": "{p:4;text-color:red-500;flex}@hover@md",
+        "text": "{p:4;text-color:red-500;d:flex}@hover@md",
         "segments": [
           {
             "text": "{",
@@ -2899,8 +2939,16 @@
             "role": "group"
           },
           {
+            "text": "d",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
             "text": "flex",
-            "role": "bare"
+            "role": "value"
           },
           {
             "text": "}",

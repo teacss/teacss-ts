@@ -9,9 +9,9 @@ export const demoFrame: CSSProperties = {
 };
 
 export const demoCompactFrameClassName = `${ruleFrameClassName} bg-color:[color-mix(in_oklab,currentColor_3%,transparent)] p:2x`;
-export const demoChipClassName = "display:inline-block radius:2x p-x:[10px] p-y:2x";
+export const demoChipClassName = "d:inline-block radius:2x p-x:[10px] p-y:2x";
 export const demoSampleLabelClassName = "m:0 font-size:[12px] text-color:[color-mix(in_oklab,currentColor_58%,transparent)]";
-export const demoLabeledSampleClassName = "display:grid gap:[6px]";
+export const demoLabeledSampleClassName = "d:grid gap:[6px]";
 export const demoSampleGridClassName = `${rulePreviewRowClassName} gap:3x`;
 export const demoWrapRowClassName = `${rulePreviewRowClassName} gap:[10px] align-items:center`;
 export const demoTokenLabelClassName = "font-family:mono overflow-wrap:anywhere word-break:break-word";

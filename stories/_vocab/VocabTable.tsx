@@ -47,7 +47,7 @@ const styles = `
 const anchorName = (name: string) => ({ anchorName: name }) as unknown as CSSProperties;
 const positionAnchor = (name: string) => ({ positionAnchor: name }) as unknown as CSSProperties;
 
-// A bare value sets its property with no prefix (e.g. `border-box`, `flex`); a
+// A bare value sets its property with no prefix (e.g. `border-box`); a
 // prefixed class carries a colon (`box-sizing:border-box`). Anchor names stay
 // unique by keying off each row's index in the original list.
 const isBare = (cls: string) => !cls.includes(":");

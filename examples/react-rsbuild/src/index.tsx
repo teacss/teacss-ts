@@ -8,7 +8,7 @@ function App() {
   const [active, setActive] = useState(false);
 
   return (
-    <main className="rsbuild-shell grid place-items:center p:6">
+    <main className="rsbuild-shell d:grid place-items:center p:6">
       <section className="rsbuild-card max-w:2c">
         <p className="text:sm font-weight:6x text-color:rs-500">React + Rsbuild</p>
         <h1 className="m-t:2 text:3xl font-weight:8x">TeaCSS through a normal CSS entry</h1>

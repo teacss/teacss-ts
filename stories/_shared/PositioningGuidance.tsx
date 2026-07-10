@@ -5,24 +5,23 @@ import { StandardGeneratedDemo, type StandardGeneratedExampleGroup } from "./Sta
 
 const positioningTable = { ...tables.layouts, ...tables.spacing } as GeneratedVocabTable;
 
-function displayGuidance(value: string, className: string) {
-  const prefix = className.includes(":") ? "" : "Bare shorthand: ";
-  if (value === "block") return `${prefix}starts on a new line and fills the available inline size.`;
-  if (value === "inline") return `${prefix}flows inside text and does not accept normal width or height sizing.`;
-  if (value === "inline-block") return `${prefix}flows inline while still accepting width, height, padding, and margin like a small block.`;
-  if (value === "inline-flex") return `${prefix}creates an inline-level flex container.`;
-  if (value === "inline-grid") return `${prefix}creates an inline-level grid container.`;
-  if (value === "inline-table") return `${prefix}creates an inline-level table wrapper.`;
-  if (value === "flex") return `${prefix}creates a block-level flex container for one-dimensional layout.`;
-  if (value === "grid") return `${prefix}creates a block-level grid container for two-dimensional layout.`;
-  if (value.startsWith("table")) return `${prefix}uses the CSS table layout role ${value}.`;
-  if (value === "flow") return `${prefix}uses normal block-and-inline flow layout.`;
-  if (value === "flow-root") return `${prefix}creates a new block formatting context so floats and margins stay contained.`;
-  if (value.startsWith("ruby")) return `${prefix}uses a ruby annotation layout role.`;
-  if (value === "list-item") return `${prefix}renders like a list item with marker behavior.`;
-  if (value === "contents") return `${prefix}removes this element's own box while keeping its children in layout.`;
-  if (value === "none" || value === "hidden") return `${prefix}removes the element and its children from layout and painting.`;
-  return `${prefix}sets display to ${value}.`;
+function displayGuidance(value: string) {
+  if (value === "block") return "Starts on a new line and fills the available inline size.";
+  if (value === "inline") return "Flows inside text and does not accept normal width or height sizing.";
+  if (value === "inline-block") return "Flows inline while still accepting width, height, padding, and margin like a small block.";
+  if (value === "inline-flex") return "Creates an inline-level flex container.";
+  if (value === "inline-grid") return "Creates an inline-level grid container.";
+  if (value === "inline-table") return "Creates an inline-level table wrapper.";
+  if (value === "flex") return "Creates a block-level flex container for one-dimensional layout.";
+  if (value === "grid") return "Creates a block-level grid container for two-dimensional layout.";
+  if (value.startsWith("table")) return `Uses the CSS table layout role ${value}.`;
+  if (value === "flow") return "Uses normal block-and-inline flow layout.";
+  if (value === "flow-root") return "Creates a new block formatting context so floats and margins stay contained.";
+  if (value.startsWith("ruby")) return "Uses a ruby annotation layout role.";
+  if (value === "list-item") return "Renders like a list item with marker behavior.";
+  if (value === "contents") return "Removes this element's own box while keeping its children in layout.";
+  if (value === "none") return "Removes the element and its children from layout and painting.";
+  return `Sets display to ${value}.`;
 }
 
 function boxSizingGuidance(value: string, className: string) {
@@ -138,7 +137,7 @@ function overlayGuidance(value: string) {
 }
 
 function positioningGuidance(property: string, value: string, className: string): ReactNode {
-  if (property === "display") return displayGuidance(value, className);
+  if (property === "display") return displayGuidance(value);
   if (property === "box-sizing") return boxSizingGuidance(value, className);
   if (property === "visibility") {
     if (value === "visible") return "Paints the element normally.";

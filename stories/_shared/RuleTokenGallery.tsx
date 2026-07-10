@@ -41,22 +41,22 @@ export type RuleReferenceGroup = {
 
 export const ruleMono = "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace";
 export const ruleFrameClassName = "outline outline-width:1 outline-color:[color-mix(in_oklab,currentColor_13%,transparent)] bg-color:[color-mix(in_oklab,currentColor_3%,transparent)]";
-export const rulePreviewRowClassName = "display:flex flex-wrap:wrap gap:2x align-items:start";
+export const rulePreviewRowClassName = "d:flex flex-wrap:wrap gap:2x align-items:start";
 export const ruleFrame: CSSProperties = { outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)", background: "color-mix(in oklab, currentColor 3%, transparent)" };
 export const rulePreviewRow: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 10, alignItems: "flex-start" };
 
-const referenceSectionClassName = "display:grid gap:3x p-t:[2px]";
-const referenceGroupsClassName = "display:grid gap:0";
-const referenceGroupBaseClassName = "display:grid gap:1x align-items:start min-a-size:0 m:0 p-x:0 p-b:[7px] border-r-width:0 border-b-width:0 border-l-width:0";
+const referenceSectionClassName = "d:grid gap:3x p-t:[2px]";
+const referenceGroupsClassName = "d:grid gap:0";
+const referenceGroupBaseClassName = "d:grid gap:1x align-items:start min-a-size:0 m:0 p-x:0 p-b:[7px] border-r-width:0 border-b-width:0 border-l-width:0";
 const referenceGroupClassName = `${referenceGroupBaseClassName} p-t:0 border-t-width:0`;
 const separatedReferenceGroupClassName = `${referenceGroupBaseClassName} p-t:[9px] border-t-width:1 border-t-style:dashed border-t-color:[color-mix(in_oklab,currentColor_13%,transparent)]`;
-const referenceGroupHeaderClassName = "display:flex flex-wrap:wrap align-items:center gap:[6px_10px] min-w:0";
+const referenceGroupHeaderClassName = "d:flex flex-wrap:wrap align-items:center gap:[6px_10px] min-w:0";
 const referenceGroupTitleClassName = "m:0 font-family:mono font-size:[12px] font-weight:7x text-color:[color-mix(in_oklab,currentColor_55%,transparent)]";
-const referenceSubgroupsClassName = "display:grid gap:2x min-w:0";
-const referenceSubgroupClassName = "display:grid gap:1x min-w:0";
+const referenceSubgroupsClassName = "d:grid gap:2x min-w:0";
+const referenceSubgroupClassName = "d:grid gap:1x min-w:0";
 const referenceSubgroupTitleClassName = "m:0 font-family:mono font-size:[11.5px] font-weight:7x text-color:[color-mix(in_oklab,currentColor_48%,transparent)]";
-const referenceTokenListClassName = "display:flex flex-wrap:wrap gap:2x min-w:0 font-family:mono font-size:[12.5px] white-space:normal overflow-wrap:anywhere";
-const referenceTokenGridClassName = "display:grid align-items:center";
+const referenceTokenListClassName = "d:flex flex-wrap:wrap gap:2x min-w:0 font-family:mono font-size:[12.5px] white-space:normal overflow-wrap:anywhere";
+const referenceTokenGridClassName = "d:grid align-items:center";
 const referenceTokenItemClassName = "max-w:full min-w:0 overflow-wrap:anywhere word-break:break-word";
 const referenceTokenGridStyle = (columns: number) => ({ "--rr-token-columns": columns }) as CSSProperties;
 const referenceCss = `

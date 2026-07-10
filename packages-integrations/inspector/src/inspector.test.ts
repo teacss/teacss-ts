@@ -85,7 +85,7 @@ it("createInspectorApi routes /, /overview, /repl, /module; 404 + host/size guar
   expect(root.body.modules).toEqual(["a.tsx"]);
   expect(root.body.config.presets.length).toBeGreaterThan(0);
   expect((await call("/overview")).body.matched.some((m: { token: string }) => m.token === "p:4")).toBe(true);
-  expect((await call("/repl?token=flex")).body.matched[0].token).toBe("flex");
+  expect((await call("/repl?token=d%3Aflex")).body.matched[0].token).toBe("d:flex");
   expect((await call("/module?id=a.tsx")).body.code).toContain("p:4");
   expect((await call("/module?id=nope.tsx")).status).toBe(404);
   expect((await call("/nope")).nexted).toBe(true);
@@ -104,12 +104,12 @@ it("/overview is recomputed only when the store version changes (cache)", async 
 
   expect((await call("/overview")).body.matched.some((m: { token: string }) => m.token === "p:4")).toBe(true);
   // Mutate the modules WITHOUT bumping the version → the cache serves the old result.
-  modules.set("a.tsx", { code: "", tokens: new Set(["flex"]) });
+  modules.set("a.tsx", { code: "", tokens: new Set(["d:flex"]) });
   const cached = await call("/overview");
   expect(cached.body.matched.some((m: { token: string }) => m.token === "p:4")).toBe(true); // stale (cached)
   // Bump the version → recompute reflects the change.
   version = 2;
   const fresh = await call("/overview");
-  expect(fresh.body.matched.some((m: { token: string }) => m.token === "flex")).toBe(true);
+  expect(fresh.body.matched.some((m: { token: string }) => m.token === "d:flex")).toBe(true);
   expect(fresh.body.matched.some((m: { token: string }) => m.token === "p:4")).toBe(false);
 });

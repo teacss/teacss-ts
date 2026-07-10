@@ -64,17 +64,17 @@ function DisplayNoneSample({ className }: { className: string }) {
 const displayExampleGroups: readonly StandardGeneratedExampleGroup[] = [
   {
     title: "Flex and grid containers",
-    note: "display:flex creates a one-dimensional flex container. display:grid creates a two-dimensional grid container.",
+    note: "d:flex creates a one-dimensional flex container. d:grid creates a two-dimensional grid container.",
     samples: [
       {
         key: "display-containers",
         node: (
           <div style={displaySamples}>
-            <DisplayContainerSample className="display:flex" style={{ gap: 8, alignItems: "center" }}>
+            <DisplayContainerSample className="d:flex" style={{ gap: 8, alignItems: "center" }}>
               <span style={box}>a</span>
               <span style={box}>b</span>
             </DisplayContainerSample>
-            <DisplayContainerSample className="display:grid" style={{ gap: 8, gridTemplateColumns: "repeat(3, minmax(0, 1fr))" }}>
+            <DisplayContainerSample className="d:grid" style={{ gap: 8, gridTemplateColumns: "repeat(3, minmax(0, 1fr))" }}>
               <span style={box}>1</span>
               <span style={box}>2</span>
               <span style={box}>3</span>
@@ -86,14 +86,14 @@ const displayExampleGroups: readonly StandardGeneratedExampleGroup[] = [
   },
   {
     title: "Inline participation",
-    note: "display:inline-block stays in text flow while accepting width and height. display:inline flows as text and ignores normal box sizing.",
+    note: "d:inline-block stays in text flow while accepting width and height. d:inline flows as text and ignores normal box sizing.",
     samples: [
       {
         key: "display-inline",
         node: (
           <div style={displaySamples}>
-            <DisplayTextSample className="display:inline-block">inline-block</DisplayTextSample>
-            <DisplayTextSample className="display:inline">inline</DisplayTextSample>
+            <DisplayTextSample className="d:inline-block">inline-block</DisplayTextSample>
+            <DisplayTextSample className="d:inline">inline</DisplayTextSample>
           </div>
         ),
       },
@@ -101,26 +101,8 @@ const displayExampleGroups: readonly StandardGeneratedExampleGroup[] = [
   },
   {
     title: "Removed boxes",
-    note: "display:none removes the element and its children from layout and painting, so adjacent content closes the gap.",
-    samples: [{ key: "display-none", node: <DisplayNoneSample className="display:none" /> }],
-  },
-  {
-    title: "Bare aliases",
-    note: "Bare display keywords emit the same display CSS when the shorter class is easier to read in markup.",
-    samples: [
-      {
-        key: "display-bare",
-        node: (
-          <div style={displaySamples}>
-            <DisplayContainerSample className="flex" style={{ gap: 8, alignItems: "center" }}>
-              <span style={box}>flex</span>
-              <span style={box}>alias</span>
-            </DisplayContainerSample>
-            <DisplayNoneSample className="hidden" />
-          </div>
-        ),
-      },
-    ],
+    note: "d:none removes the element and its children from layout and painting, so adjacent content closes the gap.",
+    samples: [{ key: "display-none", node: <DisplayNoneSample className="d:none" /> }],
   },
 ];
 
@@ -767,8 +749,8 @@ export function DisplayDemo() {
       title="display"
       intro="Switches the box's outer/inner display mode — flex, grid, inline-block, inline, and none."
       property="display"
-      label="display: / display"
-      note="Display controls whether a box behaves like block, inline, flex, grid, table, ruby, list item, contents, or none. Bare aliases emit the same display CSS."
+      label="d:"
+      note="Use d: to choose whether a box behaves like block, inline, flex, grid, table, ruby, list item, contents, or none."
       exampleGroups={displayExampleGroups}
     />
   );

@@ -61,7 +61,7 @@ describe("@teacss/rsbuild generate", () => {
   it("extracts + generates the utilities used in inline content (no PostCSS)", async () => {
     const { css, utilities, files } = await generate({
       config: { presets: [presetStandard()] },
-      contents: [`<div class="p:4 bg-color:red-500 flex"></div>`],
+      contents: [`<div class="p:4 bg-color:red-500 d:flex"></div>`],
     });
     expect(utilities).toBeGreaterThan(0);
     expect(css).toContain(".p\\:4");
@@ -73,10 +73,10 @@ describe("@teacss/rsbuild generate", () => {
   it("only emits utilities that appear in content", async () => {
     const { css } = await generate({
       config: { presets: [presetStandard()] },
-      contents: [`<div class="flex"></div>`],
+      contents: [`<div class="d:flex"></div>`],
     });
-    expect(css).toContain(".flex");
-    expect(css).not.toContain(".grid{");
+    expect(css).toContain(".d\\:flex");
+    expect(css).not.toContain(".d\\:grid{");
   });
 });
 

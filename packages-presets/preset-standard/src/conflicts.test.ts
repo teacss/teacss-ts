@@ -17,7 +17,7 @@ function overlapProbe(prefix: string): string {
   if (/^(?:place|align|justify)-(?:content|items|self)$/.test(prefix)) return `${prefix}:center`;
 
   const exact: Record<string, string> = {
-    display: "display:block",
+    d: "d:block",
     "box-sizing": "box-sizing:border",
     position: "position:relative",
     vis: "vis:hidden",
@@ -327,9 +327,11 @@ describe("standard conflict table", () => {
     expect(radiusCornersForConflict("u")).toEqual(["start-start", "start-end"]);
     expect(radiusCornersForConflict("n")).toEqual(["end-start", "end-end"]);
     expect(radiusCornersForConflict("s")).toEqual(["start-start", "end-start"]);
-    expect(conflicts.keywords.flex).toBe("display");
-    expect(conflicts.keywords.ruby).toBe("display");
+    expect(conflicts.keywords.flex).toBeUndefined();
+    expect(conflicts.keywords.ruby).toBeUndefined();
     expect(conflicts.keywords.none).toBeUndefined();
+    expect(conflicts.overlaps.d).toEqual(["display"]);
+    expect(conflicts.overlaps.display).toBeUndefined();
     expect(conflicts.overlaps.sr).toContain("padding-inline-start");
     expect(conflicts.overlaps.sr).toContain("overflow-inline");
     expect(conflicts.overlaps.sr).toContain("border-width-block-end");
@@ -442,10 +444,9 @@ describe("standard conflict table", () => {
 
 describe("pre-bound cn (preset-standard/merge)", () => {
   it("merges with the standard table, zero-config", () => {
-    expect(cn("p:4 flex", "p:8")).toBe("flex p:8");
+    expect(cn("p:4 d:flex", "p:8")).toBe("d:flex p:8");
     expect(cn("p:4", "p-x:8")).toBe("p:4 p-x:8");
-    expect(cn("flex", "hidden")).toBe("hidden");
-    expect(cn("display:block", "hidden")).toBe("hidden");
+    expect(cn("d:flex", "d:none")).toBe("d:none");
     expect(cn("border-box", "box-sizing:content")).toBe("box-sizing:content");
     expect(cn("{p:4;m:2}@hover", "p:8@hover")).toBe("m:2@hover p:8@hover");
   });
@@ -456,7 +457,7 @@ describe("generator.merge (bound to resolved conflicts)", () => {
     const tea = await createGenerator({ presets: [presetStandard()] });
     expect(tea.merge("p:4", "p-x:8")).toBe("p:4 p-x:8");
     expect(tea.merge("p-s:4", "p-x:8")).toBe("p-s:4 p-x:8");
-    expect(tea.merge("flex", "hidden")).toBe("hidden");
+    expect(tea.merge("d:flex", "d:none")).toBe("d:none");
     expect(tea.merge("transition-duration:300", "transition")).toBe("transition");
   });
 });

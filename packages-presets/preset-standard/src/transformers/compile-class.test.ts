@@ -33,20 +33,20 @@ describe("transformerCompileClass — shape", () => {
 
 describe("transformerCompileClass — basic compile (`:css:`)", () => {
   it("replaces `:css: tokens` with a hashed `css-…` class and registers it as a shortcut", async () => {
-    const { out, shortcuts, tokens, invalidated } = await run('<div class=":css: flex p:4">');
+    const { out, shortcuts, tokens, invalidated } = await run('<div class=":css: d:flex p:4">');
 
     const name = compiledName(out)!;
     expect(name).toMatch(/^css-[0-9a-z]{6}$/); // 6-char base36 hash
     expect(out).toBe(`<div class="${name}">`); // quotes preserved, trigger gone
     expect(out).not.toContain("@apply");
     expect(out).not.toContain(":css:");
-    expect(shortcuts.find((s) => s[0] === name)?.[1]).toBe("flex p:4"); // shortcut body = the tokens
+    expect(shortcuts.find((s) => s[0] === name)?.[1]).toBe("d:flex p:4"); // shortcut body = the tokens
     expect(tokens.has(name)).toBe(true); // token registered for generation
     expect(invalidated).toBe(true); // regeneration triggered
   });
 
   it("the compiled class actually generates the underlying utilities' CSS", async () => {
-    const { out, generator } = await run('<div class=":css: flex p:4 bg-color:red-500">');
+    const { out, generator } = await run('<div class=":css: d:flex p:4 bg-color:red-500">');
     const name = compiledName(out)!;
 
     const css = (await generator.generate(name, { preflights: false })).css;
@@ -57,63 +57,63 @@ describe("transformerCompileClass — basic compile (`:css:`)", () => {
   });
 
   it("preserves the original quote character", async () => {
-    const single = await run("<div class=':css: flex'>");
+    const single = await run("<div class=':css: d:flex'>");
     expect(single.out).toMatch(/^<div class='css-[0-9a-z]{6}'>$/);
   });
 
   it("leaves a file with no trigger untouched (no shortcut, no invalidate)", async () => {
-    const { out, shortcuts, invalidated } = await run('<div class="flex p:4">');
-    expect(out).toBe('<div class="flex p:4">');
+    const { out, shortcuts, invalidated } = await run('<div class="d:flex p:4">');
+    expect(out).toBe('<div class="d:flex p:4">');
     expect(shortcuts.some((s) => s[0].startsWith("css-"))).toBe(false);
     expect(invalidated).toBe(false);
   });
 
   it("compiles multiple triggers in one file independently", async () => {
-    const { out, shortcuts } = await run('<a class=":css: flex">x</a><b class=":css: grid">y</b>');
+    const { out, shortcuts } = await run('<a class=":css: d:flex">x</a><b class=":css: d:grid">y</b>');
     const names = [...out.matchAll(/css-[0-9a-z]{6}/g)].map((m) => m[0]);
     expect(names.length).toBe(2);
     expect(names[0]).not.toBe(names[1]); // different bodies → different hashes
-    expect(shortcuts.find((s) => s[0] === names[0])?.[1]).toBe("flex");
-    expect(shortcuts.find((s) => s[0] === names[1])?.[1]).toBe("grid");
+    expect(shortcuts.find((s) => s[0] === names[0])?.[1]).toBe("d:flex");
+    expect(shortcuts.find((s) => s[0] === names[1])?.[1]).toBe("d:grid");
   });
 
   it("is content-addressed: identical token sets hash to the same class", async () => {
-    const a = compiledName((await run('<div class=":css: p:4 flex">')).out);
-    const b = compiledName((await run('<div class=":css: p:4 flex">')).out);
+    const a = compiledName((await run('<div class=":css: p:4 d:flex">')).out);
+    const b = compiledName((await run('<div class=":css: p:4 d:flex">')).out);
     expect(a).toBe(b);
   });
 });
 
 describe("transformerCompileClass — named (`:css-NAME:`)", () => {
   it("uses the captured name as the class (`css-NAME`)", async () => {
-    const { out, shortcuts } = await run('<div class=":css-card: flex p:4">');
+    const { out, shortcuts } = await run('<div class=":css-card: d:flex p:4">');
     expect(out).toBe('<div class="css-card">');
-    expect(shortcuts.find((s) => s[0] === "css-card")?.[1]).toBe("flex p:4");
+    expect(shortcuts.find((s) => s[0] === "css-card")?.[1]).toBe("d:flex p:4");
   });
 
   it("alwaysHash appends a hash to the explicit name", async () => {
-    const { out } = await run('<div class=":css-card: flex">', { alwaysHash: true });
+    const { out } = await run('<div class=":css-card: d:flex">', { alwaysHash: true });
     expect(out).toMatch(/^<div class="css-card-[0-9a-z]{6}">$/);
   });
 
   it("throws on a duplicated explicit name with a different body", async () => {
-    await expect(run('<a class=":css-card: flex"></a><b class=":css-card: grid"></b>')).rejects.toThrow(/Duplicated compile class name "css-card"/);
+    await expect(run('<a class=":css-card: d:flex"></a><b class=":css-card: d:grid"></b>')).rejects.toThrow(/Duplicated compile class name "css-card"/);
   });
 });
 
 describe("transformerCompileClass — keepUnknown", () => {
   it("keeps unknown classes inline and compiles only the known ones (default)", async () => {
-    const { out, shortcuts } = await run('<div class=":css: flex not-a-real-token p:4">');
+    const { out, shortcuts } = await run('<div class=":css: d:flex not-a-real-token p:4">');
     const name = compiledName(out)!;
     expect(out).toBe(`<div class="${name} not-a-real-token">`); // compiled class + kept unknown
-    expect(shortcuts.find((s) => s[0] === name)?.[1]).toBe("flex p:4"); // unknown excluded from the shortcut body
+    expect(shortcuts.find((s) => s[0] === name)?.[1]).toBe("d:flex p:4"); // unknown excluded from the shortcut body
   });
 
   it("with keepUnknown:false, folds everything into the shortcut (no kept tokens)", async () => {
-    const { out, shortcuts } = await run('<div class=":css: flex not-a-real-token">', { keepUnknown: false });
+    const { out, shortcuts } = await run('<div class=":css: d:flex not-a-real-token">', { keepUnknown: false });
     const name = compiledName(out)!;
     expect(out).toBe(`<div class="${name}">`); // single class, nothing kept inline
-    expect(shortcuts.find((s) => s[0] === name)?.[1]).toBe("flex not-a-real-token");
+    expect(shortcuts.find((s) => s[0] === name)?.[1]).toBe("d:flex not-a-real-token");
   });
 
   it("emits no compiled class when every token is unknown (just strips the trigger)", async () => {
@@ -126,32 +126,32 @@ describe("transformerCompileClass — keepUnknown", () => {
 
 describe("transformerCompileClass — options", () => {
   it("classPrefix overrides the `css-` prefix", async () => {
-    const { out, shortcuts } = await run('<div class=":css: flex">', { classPrefix: "uno-" });
+    const { out, shortcuts } = await run('<div class=":css: d:flex">', { classPrefix: "uno-" });
     const name = out.match(/uno-[0-9a-z]{6}/)?.[0];
     expect(out).toBe(`<div class="${name}">`);
-    expect(shortcuts.find((s) => s[0] === name)?.[1]).toBe("flex");
+    expect(shortcuts.find((s) => s[0] === name)?.[1]).toBe("d:flex");
   });
 
   it("a custom hashFn determines the class name", async () => {
-    const { out } = await run('<div class=":css: flex">', { hashFn: () => "fixed" });
+    const { out } = await run('<div class=":css: d:flex">', { hashFn: () => "fixed" });
     expect(out).toBe('<div class="css-fixed">');
   });
 
   it("registers the shortcut under a custom layer", async () => {
-    const { out, shortcuts } = await run('<div class=":css: flex">', { layer: "components" });
+    const { out, shortcuts } = await run('<div class=":css: d:flex">', { layer: "components" });
     const entry = shortcuts.find((s) => s[0] === compiledName(out));
     expect(entry?.[2]).toEqual({ layer: "components" });
   });
 
   it("a string trigger word matches only that word", async () => {
-    const hit = await run('<div class=":uno: flex">', { trigger: ":uno:" });
+    const hit = await run('<div class=":uno: d:flex">', { trigger: ":uno:" });
     expect(hit.out).toMatch(/^<div class="css-[0-9a-z]{6}">$/);
-    const miss = await run('<div class=":css: flex">', { trigger: ":uno:" });
-    expect(miss.out).toBe('<div class=":css: flex">'); // default trigger no longer matches
+    const miss = await run('<div class=":css: d:flex">', { trigger: ":uno:" });
+    expect(miss.out).toBe('<div class=":css: d:flex">'); // default trigger no longer matches
   });
 
   it("a custom regex trigger with a `name` group sets the class name", async () => {
-    const { out } = await run('<div class=":x-btn: flex">', { trigger: /(["'`]):x-(?<name>[^\s:]+):\s([\s\S]*?)\1/g });
+    const { out } = await run('<div class=":x-btn: d:flex">', { trigger: /(["'`]):x-(?<name>[^\s:]+):\s([\s\S]*?)\1/g });
     expect(out).toBe('<div class="css-btn">');
   });
 });
@@ -168,9 +168,9 @@ describe("transformerCompileClass — shared state across files", () => {
   it("reuses one transformer's `compiledClass` set; an explicit name re-registered with the same body is fine", async () => {
     const generator = await makeGen();
     const tokens = new Set<string>();
-    const a = await run('<div class=":css-card: flex p:4">', {}, { generator, tokens });
+    const a = await run('<div class=":css-card: d:flex p:4">', {}, { generator, tokens });
     // Same name + same body in a second pass on the same generator/tokens — no throw.
-    const b = await run('<div class=":css-card: flex p:4">', {}, { generator, tokens });
+    const b = await run('<div class=":css-card: d:flex p:4">', {}, { generator, tokens });
     expect(a.out).toBe('<div class="css-card">');
     expect(b.out).toBe('<div class="css-card">');
   });
@@ -190,7 +190,7 @@ describe("transformerCompileClass — enabled by default in presetStandard", () 
   it("`compileClass` options flow through the preset (classPrefix)", async () => {
     const transformer = findCompile(presetStandard({ compileClass: { classPrefix: "uno-" } }))!;
     const generator = await makeGen();
-    const s = new MagicString('<div class=":css: flex">');
+    const s = new MagicString('<div class=":css: d:flex">');
     await transformer.transform(s, "x.tsx", { generator, tokens: new Set<string>(), invalidate: () => {} } as unknown as TeacssPluginContext);
     expect(s.toString()).toMatch(/^<div class="uno-[0-9a-z]{6}">$/);
   });

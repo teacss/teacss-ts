@@ -10,16 +10,16 @@ function build(token: string, subject: string, theme?: object) {
 }
 
 describe("#08 breakpoints (theme.breakpoint: sm 768px · md 1024px · lg 1280px · xl 1640px · xs 520px)", () => {
-  test("flex@md -> @media (min-width: 1024px)", () => {
-    expect(build("flex@md", ".flex").parents).toEqual(["@media (min-width: 1024px)"]);
+  test("d:flex@md -> @media (min-width: 1024px)", () => {
+    expect(build("d:flex@md", ".d\\:flex").parents).toEqual(["@media (min-width: 1024px)"]);
   });
 
-  test("hidden@max-sm -> @media (max-width: 768px)", () => {
-    expect(build("hidden@max-sm", ".hidden").parents).toEqual(["@media (max-width: 768px)"]);
+  test("d:none@max-sm -> @media (max-width: 768px)", () => {
+    expect(build("d:none@max-sm", ".d\\:none").parents).toEqual(["@media (max-width: 768px)"]);
   });
 
-  test("range block@sm@max-lg -> two AND parents", () => {
-    expect(build("block@sm@max-lg", ".block").parents).toEqual(["@media (min-width: 768px)", "@media (max-width: 1280px)"]);
+  test("range d:block@sm@max-lg -> two AND parents", () => {
+    expect(build("d:block@sm@max-lg", ".d\\:block").parents).toEqual(["@media (min-width: 768px)", "@media (max-width: 1280px)"]);
   });
 
   test("arbitrary @min-[600px] / @max-[600px]", () => {
@@ -34,15 +34,15 @@ describe("#08 breakpoints (theme.breakpoint: sm 768px · md 1024px · lg 1280px 
   });
 
   test("at-rule sits outside the selector (subject unchanged)", () => {
-    const { selector, parents } = build("flex@md", ".flex");
-    expect(selector).toBe(".flex");
+    const { selector, parents } = build("d:flex@md", ".d\\:flex");
+    expect(selector).toBe(".d\\:flex");
     expect(parents).toEqual(["@media (min-width: 1024px)"]);
   });
 });
 
 describe("#11 container queries", () => {
-  test("flex@container-sm -> @container (min-width: 24rem)", () => {
-    expect(build("flex@container-sm", ".flex").parents).toEqual(["@container (min-width: 24rem)"]);
+  test("d:flex@container-sm -> @container (min-width: 24rem)", () => {
+    expect(build("d:flex@container-sm", ".d\\:flex").parents).toEqual(["@container (min-width: 24rem)"]);
   });
 
   test("@container-max-sm -> @container (max-width: 24rem)", () => {
@@ -63,22 +63,22 @@ describe("#11 container queries", () => {
 });
 
 describe("#10 arbitrary at-rules", () => {
-  test("flex@media(min-width:600px) -> @media (min-width:600px)", () => {
-    expect(build("flex@media(min-width:600px)", ".flex").parents).toEqual(["@media (min-width:600px)"]);
+  test("d:flex@media(min-width:600px) -> @media (min-width:600px)", () => {
+    expect(build("d:flex@media(min-width:600px)", ".d\\:flex").parents).toEqual(["@media (min-width:600px)"]);
   });
 
-  test("grid@supports(display:grid) -> @supports (display:grid)", () => {
-    expect(build("grid@supports(display:grid)", ".grid").parents).toEqual(["@supports (display:grid)"]);
+  test("d:grid@supports(display:grid) -> @supports (display:grid)", () => {
+    expect(build("d:grid@supports(display:grid)", ".d\\:grid").parents).toEqual(["@supports (display:grid)"]);
   });
 
   test("inner : not re-parsed (literal region)", () => {
-    const { parents } = build("flex@supports(aspect-ratio:1/1)", ".flex");
+    const { parents } = build("d:flex@supports(aspect-ratio:1/1)", ".d\\:flex");
     expect(parents).toEqual(["@supports (aspect-ratio:1/1)"]);
   });
 
   test("stacks with a selector condition, at-rule outside", () => {
-    const { selector, parents } = build("flex@media(min-width:600px)@hover", ".flex");
-    expect(selector).toBe(".flex:hover");
+    const { selector, parents } = build("d:flex@media(min-width:600px)@hover", ".d\\:flex");
+    expect(selector).toBe(".d\\:flex:hover");
     expect(parents).toEqual(["@media (min-width:600px)"]);
   });
 });

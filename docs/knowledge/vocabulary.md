@@ -204,16 +204,16 @@ Group order:
 
 | 名称 | 结果 |
 |---|---|
-| `display:block` | `display:block;` |
-| `display:inline` | `display:inline;` |
-| `display:inline-block` | `display:inline-block;` |
-| `display:inline-flex` | `display:inline-flex;` |
-| `display:inline-grid` | `display:inline-grid;` |
-| `display:inline-table` | `display:inline-table;` |
-| `display:flex` | `display:flex;` |
-| `display:grid` | `display:grid;` |
-| `display:table` | `display:table;` |
-| … | Storybook 展示剩余 46 条生成示例 |
+| `d:block` | `display:block;` |
+| `d:inline` | `display:inline;` |
+| `d:inline-block` | `display:inline-block;` |
+| `d:inline-flex` | `display:inline-flex;` |
+| `d:inline-grid` | `display:inline-grid;` |
+| `d:inline-table` | `display:inline-table;` |
+| `d:flex` | `display:flex;` |
+| `d:grid` | `display:grid;` |
+| `d:table` | `display:table;` |
+| … | Storybook 展示剩余 18 条生成示例 |
 
 ### visibility
 
