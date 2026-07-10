@@ -16,6 +16,4 @@ The current v0 language and status overview lives in [`docs/proposals/v00-teacss
 
 ## Active specs
 
-| Spec | Status | Priority | Summary |
-| --- | --- | --- | --- |
-| [v00.04-logical-block-end-n.md](./v00.04-logical-block-end-n.md) | done | P0 | Atomically replaces the logical block-end property-side code `d` with `n` across rules, tooling, stories, generated vocabulary, and documentation. |
+No active specs.
