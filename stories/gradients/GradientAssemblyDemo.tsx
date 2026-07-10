@@ -132,6 +132,10 @@ function sharedComponentSamples(): GradientSample[] {
     { className: "bg-g:conic border-g:conic g-from:0.5turn g-at:top-right g-0-color:cyan-500 g-0-angle:0deg g-9-color:pink-600 g-9-angle:360deg", children: "shared conic" },
     { className: "bg-g:linear border-g:conic g-to:45deg g-from:90deg g-at:center g-0-color:teal-500 g-0-position:0% g-0-angle:0deg g-9-color:pink-500 g-9-position:100% g-9-angle:360deg", children: "different surface types" },
     { className: "bg-g:linear border-g:linear g-to:$direction|[to_right] g-0-color:teal-500 g-9-color:pink-500", children: "variable direction" },
+    { className: "bg-g:conic border-g:conic g-from:$from|[from_45deg] g-at:center g-0-color:cyan-500 g-0-angle:0deg g-9-color:pink-600 g-9-angle:360deg", children: "variable conic start" },
+    { className: "bg-g:radial border-g:radial g-shape:circle g-at:$at|[at_center] g-0-color:white g-9-color:teal-900", children: "variable center" },
+    { className: "bg-g:radial border-g:radial g-shape:$shape|[circle_closest-side] g-at:center g-0-color:cyan-400 g-9-color:slate-950", children: "variable shape / size" },
+    { className: "bg-g:linear border-g:linear g-to:45deg g-in:$in|[in_oklch_longer_hue] g-0-color:teal-500 g-9-color:pink-600", children: "variable interpolation" },
   ];
 }
 
@@ -159,7 +163,7 @@ function sharedExampleGroups(): readonly CoreExampleGroup<GradientSample>[] {
   return [
     {
       title: "g-* shared components",
-      note: "Direction, center, radial geometry, interpolation, and component variables can feed background and border gradients on the same element.",
+      note: "Direction, center, radial shape/size, interpolation, and component variables can feed background and border gradients on the same element.",
       samples: sharedComponentSamples(),
     },
     {
@@ -188,11 +192,11 @@ function surfaceExampleGroups(page: GradientPage): readonly CoreExampleGroup<Gra
 function gradientGuidance(value: string, className: string) {
   const sharedClassName = className.replace(/^(?:bg|border)-(?=g-)/, "");
   if (className.startsWith("bg-g:") || className.startsWith("border-g:")) return `Selects the generated gradient type ${value}.`;
-  if (sharedClassName.startsWith("g-to")) return `Sets the linear direction to ${value}.`;
-  if (sharedClassName.startsWith("g-from")) return `Sets the conic start angle to ${value}.`;
-  if (sharedClassName.startsWith("g-at")) return `Sets the radial or conic center position to ${value}.`;
-  if (sharedClassName.startsWith("g-shape")) return `Sets radial shape or geometry to ${value}.`;
-  if (sharedClassName.startsWith("g-in")) return `Sets gradient interpolation to ${value}.`;
+  if (sharedClassName.startsWith("g-to")) return value.startsWith("$") ? `Reads a complete linear direction fragment from ${value}, such as to right or 45deg.` : `Sets the linear direction to ${value}.`;
+  if (sharedClassName.startsWith("g-from")) return value.startsWith("$") ? `Reads a complete conic start fragment from ${value}, including the from keyword.` : `Sets the conic start angle to ${value}.`;
+  if (sharedClassName.startsWith("g-at")) return value.startsWith("$") ? `Reads a complete center-position fragment from ${value}, including the at keyword.` : `Sets the radial or conic center position to ${value}.`;
+  if (sharedClassName.startsWith("g-shape")) return value.startsWith("$") ? `Reads a radial shape/size fragment from ${value}; at and in belong to separate components.` : `Sets the radial shape/size fragment to ${value}.`;
+  if (sharedClassName.startsWith("g-in")) return value.startsWith("$") ? `Reads a complete interpolation fragment from ${value}, including the in keyword.` : `Sets gradient interpolation to ${value}.`;
   if (/^g-\d-color/.test(sharedClassName)) return `Sets this stop color to ${value}.`;
   if (/^g-\d-(?:position|angle)/.test(sharedClassName)) return `Sets this stop position to ${value}.`;
   if (/^g-\d:none$/.test(sharedClassName)) return "Disables this indexed stop.";
@@ -228,7 +232,7 @@ function sharedTokenReference() {
         { title: "linear direction · g-to", dataValue: "linear-direction", rows: referenceRows(sharedComponentRows.filter((row) => rowStarts(row, ["g-to"]))) },
         { title: "conic start angle · g-from", dataValue: "conic-start-angle", rows: referenceRows(sharedComponentRows.filter((row) => rowStarts(row, ["g-from"]))) },
         { title: "radial / conic position · g-at", dataValue: "radial-conic-position", rows: referenceRows(sharedComponentRows.filter((row) => rowStarts(row, ["g-at"]))) },
-        { title: "radial geometry · g-shape", dataValue: "radial-geometry", rows: referenceRows(sharedComponentRows.filter((row) => rowStarts(row, ["g-shape"]))) },
+        { title: "radial shape / size · g-shape", dataValue: "radial-shape-size", rows: referenceRows(sharedComponentRows.filter((row) => rowStarts(row, ["g-shape"]))) },
         { title: "color interpolation · g-in", dataValue: "color-interpolation", rows: referenceRows(sharedComponentRows.filter((row) => rowStarts(row, ["g-in"]))) },
       ],
     },
@@ -298,7 +302,7 @@ export function CommonGradientDemo() {
           </a>
         </>
       }
-      examplesNote="Common scenarios for reusing direction, geometry, interpolation, variables, and indexed stops across background-gradient and border-gradient."
+      examplesNote="Common scenarios for reusing direction, shape/size, interpolation, variables, and indexed stops across background-gradient and border-gradient."
       reference={sharedTokenReference()}
       referenceNote="Shared g-* components and g-0 ... g-9 indexed stops. Surface-specific overrides are documented separately."
     >

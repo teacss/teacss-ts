@@ -19,6 +19,13 @@ describe("Gradient assembly demos", () => {
     expect(html.includes('data-token="g-at:$at"')).toEqual(true);
     expect(html.includes('data-token="g-shape:$shape"')).toEqual(true);
     expect(html.includes('data-token="g-in:$in"')).toEqual(true);
+    expect(html.includes("g-to:$direction|[to_right]")).toEqual(true);
+    expect(html.includes("g-from:$from|[from_45deg]")).toEqual(true);
+    expect(html.includes("g-at:$at|[at_center]")).toEqual(true);
+    expect(html.includes("g-shape:$shape|[circle_closest-side]")).toEqual(true);
+    expect(html.includes("g-in:$in|[in_oklch_longer_hue]")).toEqual(true);
+    expect(html.includes("including the from keyword")).toEqual(true);
+    expect(html.includes("at and in belong to separate components")).toEqual(true);
     expect(html.includes('data-token="g-5-color:teal-500"')).toEqual(true);
     expect(html.includes('data-token="g-5-position:50%"')).toEqual(true);
     expect(html.includes('data-token="g-5:none"')).toEqual(true);

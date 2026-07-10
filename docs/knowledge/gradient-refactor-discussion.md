@@ -1,6 +1,6 @@
 # 渐变体系现状
 
-状态：当前实现
+状态：当前实现；组件命名与 variable 契约已定稿
 
 日期：2026-07-10
 
@@ -80,7 +80,7 @@ repeating-conic
 | `g-to` | `g-to:$direction\|[to_right]` | `to right` 或 `45deg` |
 | `g-from` | `g-from:$from\|[from_45deg]` | `from 45deg` |
 | `g-at` | `g-at:$at\|[at_center]` | `at center` 或其他完整 position fragment |
-| `g-shape` | `g-shape:$shape\|[circle_closest-side]` | 完整 radial geometry |
+| `g-shape` | `g-shape:$shape\|[circle_closest-side]` | radial shape/size fragment，不包含 `at`、position 或 `in` |
 | `g-in` | `g-in:$in\|[in_oklab]` | `in oklab` 或包含 hue method 的完整 interpolation fragment |
 
 变量示例：
@@ -94,6 +94,10 @@ g-in:$in|[in_oklab]
 ```
 
 多词 fallback 使用 bracket arbitrary syntax，将下划线还原为空格。普通字面量仍使用简写，例如 `g-from:45deg`、`g-at:center` 和 `g-in:oklab`；完整片段契约只约束 CSS variable 的内容。方向与角度继续共用 `g-to:`，不新增独立 `g-angle:`；`g-shape:` 不拆分 shape 与 size。
+
+Token 中显式写出的 fallback 会校验组件片段边界：`g-to` 接受角度或带 `to` 的方向，`g-from` / `g-at` / `g-in` 分别要求 `from` / `at` / `in`，`g-shape` 拒绝属于独立组件的 `at` 与 `in`。CSS variable 的运行时内容无法静态校验，仍必须遵守同一契约。
+
+`g-shape` 的合法内容只覆盖 radial shape 与 size，例如 `circle`、`closest-side`、`circle closest-side`、`40px 60%`。中心位置由 `g-at` 表达，插值方式由 `g-in` 表达。
 
 示例：
 
@@ -254,6 +258,12 @@ g-5:<color>_<position>
 g-to/bg:right
 g-5/border:none
 bg-g-to/linear:right
+g-to:$direction|right
+g-from:$from|45deg
+g-at:$at|center
+g-in:$in|oklab
+g-shape:[circle_at_center]
+g-shape:$shape|[circle_in_oklab]
 mask-g-*
 ```
 

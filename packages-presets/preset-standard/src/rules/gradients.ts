@@ -12,6 +12,7 @@ type GradientType = (typeof GRADIENT_TYPES)[number];
 type GradientKind = "linear" | "radial" | "conic";
 type GradientSurface = (typeof SURFACES)[number];
 type StopPositionKind = "position" | "angle";
+type FragmentValidator = (fragment: string) => boolean;
 
 const allGradientProps: CSSValueInput[] = makeGradientProperties();
 
@@ -109,20 +110,31 @@ function surfaceGradient(surface: GradientSurface, type: GradientType): (CSSValu
   return out;
 }
 
-function resolveComponentVariable(value: string): string | undefined {
-  if (value[0] !== "$") return;
+function hasDirective(fragment: string, directive: "to" | "from" | "at" | "in"): boolean {
+  const prefix = `${directive} `;
+  return fragment.startsWith(prefix) && fragment.slice(prefix.length).trim().length > 0;
+}
 
+function isToFragment(fragment: string): boolean {
+  return angleRE.test(fragment) || hasDirective(fragment, "to");
+}
+
+function isShapeSizeFragment(fragment: string): boolean {
+  return fragment.trim().length > 0 && !/(?:^|\s)(?:at|in)(?=\s|$)/.test(fragment);
+}
+
+function resolveComponentVariable(value: string, isValidFallback: FragmentValidator): string | undefined {
   const separator = value.indexOf("|");
   if (separator === -1) return h.cssvar(value);
 
   const fallback = value.slice(separator + 1);
   const resolvedFallback = h.bracket(fallback) ?? fallback;
+  if (!isValidFallback(resolvedFallback)) return;
   return h.cssvar(`${value.slice(0, separator)}|${resolvedFallback}`);
 }
 
 function resolveTo(value: string): string | undefined {
-  const cssVar = resolveComponentVariable(value);
-  if (cssVar != null) return cssVar;
+  if (value[0] === "$") return resolveComponentVariable(value, isToFragment);
   if (angleRE.test(value)) return value;
   const placement = h.placement(value);
   if (placement == null || placement === "center") return;
@@ -130,30 +142,29 @@ function resolveTo(value: string): string | undefined {
 }
 
 function resolveAt(value: string): string | undefined {
-  const cssVar = resolveComponentVariable(value);
-  if (cssVar != null) return cssVar;
+  if (value[0] === "$") return resolveComponentVariable(value, (fragment) => hasDirective(fragment, "at"));
   if (h.bracket.cssvar.placement(value) == null) return;
   return resolveGradientDirective("at", value);
 }
 
 function resolveFrom(value: string): string | undefined {
-  const cssVar = resolveComponentVariable(value);
-  if (cssVar != null) return cssVar;
+  if (value[0] === "$") return resolveComponentVariable(value, (fragment) => hasDirective(fragment, "from"));
   if (!angleRE.test(value)) return;
   return `from ${value}`;
 }
 
 function resolveShape(value: string): string | undefined {
-  const cssVar = resolveComponentVariable(value);
-  if (cssVar != null) return cssVar;
-  if (value[0] === "[") return h.bracket(value);
+  if (value[0] === "$") return resolveComponentVariable(value, isShapeSizeFragment);
+  if (value[0] === "[") {
+    const fragment = h.bracket(value);
+    return fragment != null && isShapeSizeFragment(fragment) ? fragment : undefined;
+  }
   if (gradientRadialShapeSizes.has(value)) return value;
   if (lengthRE.test(value)) return value;
 }
 
-function resolveSpace(value: string): string | undefined {
-  const cssVar = resolveComponentVariable(value);
-  if (cssVar != null) return cssVar;
+function resolveIn(value: string): string | undefined {
+  if (value[0] === "$") return resolveComponentVariable(value, (fragment) => hasDirective(fragment, "in"));
   if (rectangularColorSpace.includes(value) || polarColorSpace.includes(value)) return `in ${value}`;
 
   const separator = value.lastIndexOf("-");
@@ -316,7 +327,7 @@ export const gradients: Rule<Theme>[] = [
   [
     /^(?:(bg|border)-)?g-in:(.+)$/,
     (([, scope, value]: string[]) => {
-      const resolved = resolveSpace(value);
+      const resolved = resolveIn(value);
       return resolved == null ? undefined : componentRule(scope, "in", resolved);
     }) as never,
     {

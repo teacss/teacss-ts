@@ -71,6 +71,7 @@ describe("generated gradient shared components", () => {
   assertUtilities("g-at:$at|[at_center]", ".g-at\\:\\$at\\|\\[at_center\\]{--T-g-at:var(--at, at center);}");
   assertUtilities("g-shape:$shape|[circle_closest-side]", ".g-shape\\:\\$shape\\|\\[circle_closest-side\\]{--T-g-shape:var(--shape, circle closest-side);}");
   assertUtilities("g-in:$in|[in_oklab]", ".g-in\\:\\$in\\|\\[in_oklab\\]{--T-g-in:var(--in, in oklab);}");
+  assertUtilities("g-in:$in|[in_oklch_longer_hue]", ".g-in\\:\\$in\\|\\[in_oklch_longer_hue\\]{--T-g-in:var(--in, in oklch longer hue);}");
   assertUtilities("g-in:oklab", ".g-in\\:oklab{--T-g-in:in oklab;}");
   assertUtilities("g-in:display-p3-linear", ".g-in\\:display-p3-linear{--T-g-in:in display-p3-linear;}");
   assertUtilities("g-in:oklch-longer", ".g-in\\:oklch-longer{--T-g-in:in oklch longer hue;}");
@@ -90,6 +91,14 @@ describe("generated gradient shared components", () => {
   assertMatched("g-size:closest-side", []);
   assertMatched("g-hue:shorter", []);
   assertMatched("g-in:srgb-longer", []);
+  assertMatched("g-to:$direction|right", []);
+  assertMatched("g-from:$from|45deg", []);
+  assertMatched("g-at:$at|center", []);
+  assertMatched("g-in:$in|oklab", []);
+  assertMatched("g-shape:$shape|[_]", []);
+  assertMatched("g-shape:[circle_at_center]", []);
+  assertMatched("g-shape:$shape|[circle_at_center]", []);
+  assertMatched("g-shape:$shape|[circle_in_oklab]", []);
   assertMatched("mask-g-at:center", []);
 });
 
