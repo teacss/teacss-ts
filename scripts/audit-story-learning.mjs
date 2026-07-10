@@ -28,11 +28,11 @@ const companionStories = [
   },
   {
     storyPath: "stories/gradients/gradients.stories.tsx",
-    exportName: "GradientComponents",
-    displayName: "gradient-components",
+    exportName: "CommonGradient",
+    displayName: "common-gradient",
     profile: "reference",
     requiredText: ["g-* shared components", "g-0 ... g-9 shared stops", "background and border gradients"],
-    minimumMarkers: [{ marker: "data-gradient-components-example-row", count: 2 }],
+    minimumMarkers: [{ marker: "data-common-gradient-example-row", count: 2 }],
   },
   {
     storyPath: "stories/syntax/syntax.stories.tsx",

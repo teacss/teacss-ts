@@ -55,7 +55,7 @@ const pages: Record<GradientPage["property"], GradientPage> = {
     property: "background-gradient",
     typePrefix: "bg-gradient",
     scope: "bg",
-    intro: "Generated background gradients use `bg-gradient:*` for the image type and `bg-g-*` for background-only overrides. Shared `g-*` components and stops are documented in gradient-components.",
+    intro: "Generated background gradients use `bg-gradient:*` for the image type and `bg-g-*` for background-only overrides. Shared `g-*` components and stops are documented in common-gradient.",
     referenceNote: "Background gradient types plus bg-g-* component and indexed-stop overrides.",
     sourceHint: "bg-gradient:linear bg-gradient:radial bg-gradient:conic bg-gradient:repeating-linear bg-gradient:repeating-radial bg-gradient:repeating-conic bg-g-to:left bg-g-0-color:teal-500 bg-g-0-color:cyan-500 bg-g-5:none bg-g-9-color:amber-400 bg-g-9-color:pink-600",
   },
@@ -63,7 +63,7 @@ const pages: Record<GradientPage["property"], GradientPage> = {
     property: "border-gradient",
     typePrefix: "border-gradient",
     scope: "border",
-    intro: "Generated border gradients use `border-gradient:*` for `border-image-source` and `border-g-*` for border-only overrides. Shared `g-*` components and stops are documented in gradient-components. Add border width/style tokens to make the border visible.",
+    intro: "Generated border gradients use `border-gradient:*` for `border-image-source` and `border-g-*` for border-only overrides. Shared `g-*` components and stops are documented in common-gradient. Add border width/style tokens to make the border visible.",
     referenceNote: "Border gradient types plus border-g-* component and indexed-stop overrides.",
     sourceHint:
       "border-gradient:linear border-gradient:radial border-gradient:conic border-gradient:repeating-linear border-gradient:repeating-radial border-gradient:repeating-conic border-g-to:left border-g-0-color:teal-500 border-g-0-color:cyan-500 border-g-5:none border-g-9-color:amber-400 border-g-9-color:pink-600",
@@ -246,7 +246,7 @@ function sharedTokenReference() {
     },
   ];
 
-  return <TokenReferenceGroups anchorPrefix="gradient-components" groups={groups} />;
+  return <TokenReferenceGroups anchorPrefix="common-gradient" groups={groups} />;
 }
 
 function surfaceTokenReference(page: GradientPage) {
@@ -281,16 +281,16 @@ function surfaceTokenReference(page: GradientPage) {
 function GradientDemo({ property }: { property: GradientPage["property"] }) {
   const page = pages[property];
   return (
-    <DemoCanvasWithReference title={page.property} intro={page.intro} examplesNote={`Examples for ${page.typePrefix}:* types and ${page.scope}-g-* overrides. Shared g-* components and stops are documented in gradient-components.`} reference={surfaceTokenReference(page)} referenceNote={page.referenceNote}>
+    <DemoCanvasWithReference title={page.property} intro={page.intro} examplesNote={`Examples for ${page.typePrefix}:* types and ${page.scope}-g-* overrides. Shared g-* components and stops are documented in common-gradient.`} reference={surfaceTokenReference(page)} referenceNote={page.referenceNote}>
       <CoreExampleGroups groups={surfaceExampleGroups(page)} listAttribute={`data-${page.property}-example-list` as const} renderSamples={(group) => <GradientSamples page={page} samples={group.samples} />} rowAttribute={`data-${page.property}-example-row` as const} sourceHint={page.sourceHint} />
     </DemoCanvasWithReference>
   );
 }
 
-export function GradientComponentsDemo() {
+export function CommonGradientDemo() {
   return (
     <DemoCanvasWithReference
-      title="gradient-components"
+      title="common-gradient"
       intro={
         <>
           Shared `g-*` components and indexed stops can feed generated background and border gradients on the same element. Surface-prefixed components remain on their surface-specific pages.{" "}
@@ -303,7 +303,7 @@ export function GradientComponentsDemo() {
       reference={sharedTokenReference()}
       referenceNote="Shared g-* components and g-0 ... g-9 indexed stops. Surface-specific overrides are documented separately."
     >
-      <CoreExampleGroups groups={sharedExampleGroups()} listAttribute="data-gradient-components-example-list" renderSamples={(group) => <SharedGradientSamples samples={group.samples} />} rowAttribute="data-gradient-components-example-row" />
+      <CoreExampleGroups groups={sharedExampleGroups()} listAttribute="data-common-gradient-example-list" renderSamples={(group) => <SharedGradientSamples samples={group.samples} />} rowAttribute="data-common-gradient-example-row" />
     </DemoCanvasWithReference>
   );
 }

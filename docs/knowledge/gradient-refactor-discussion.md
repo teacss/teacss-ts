@@ -186,11 +186,11 @@ background 的 index 5 使用 `20px`，border 的 index 5 使用 `180deg`。
 
 `standard/gradients` 使用三个 Story，避免公共 token 在两个表面页面重复出现：
 
-- `gradient-components`：只说明 background 与 border 共用的 `g-*` 组件和 `g-0 ... g-9` indexed stops，并展示同一元素复用共享状态的场景。
+- `common-gradient`：只说明 background 与 border 共用的 `g-*` 组件和 `g-0 ... g-9` indexed stops，并展示同一元素复用共享状态的场景。
 - `background-gradient`：只说明 `bg-gradient:*` 类型和 `bg-g-*` background 覆盖层。
 - `border-gradient`：只说明 `border-gradient:*` 类型和 `border-g-*` border 覆盖层。
 
-表面示例可以组合共享 `g-*` token 来生成实际渐变，但共享 token 的完整 Token reference 只出现在 `gradient-components`。
+表面示例可以组合共享 `g-*` token 来生成实际渐变，但共享 token 的完整 Token reference 只出现在 `common-gradient`。
 
 ## 8. 当前不支持的语法
 

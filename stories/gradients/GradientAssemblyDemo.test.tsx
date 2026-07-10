@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { BackgroundGradientDemo, BorderGradientDemo, GradientComponentsDemo } from "./GradientAssemblyDemo";
+import { BackgroundGradientDemo, BorderGradientDemo, CommonGradientDemo } from "./GradientAssemblyDemo";
 
 function countOccurrences(source: string, needle: string) {
   return source.split(needle).length - 1;
@@ -8,10 +8,10 @@ function countOccurrences(source: string, needle: string) {
 
 describe("Gradient assembly demos", () => {
   it("renders shared gradient components and indexed stops in their own page", () => {
-    const html = renderToStaticMarkup(<GradientComponentsDemo />);
+    const html = renderToStaticMarkup(<CommonGradientDemo />);
 
-    expect(countOccurrences(html, 'data-gradient-components-example-row=""')).toEqual(2);
-    expect(html.includes(">gradient-components</h2>")).toEqual(true);
+    expect(countOccurrences(html, 'data-common-gradient-example-row=""')).toEqual(2);
+    expect(html.includes(">common-gradient</h2>")).toEqual(true);
     expect(html.includes('data-reference-group="gradient-components"')).toEqual(true);
     expect(html.includes('data-reference-group="gradient-stops"')).toEqual(true);
     expect(html.includes('data-token="g-to:right"')).toEqual(true);
