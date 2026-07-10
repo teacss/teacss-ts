@@ -32,11 +32,31 @@ context-dependent guessing.
 | flexbox/grids/gutters | `flex-direction:row`, `flex:1`, `gap:4`, `gap-column:2`, `gap-row:4`, `grid-columns:3`, `grid-area:[a]` |
 | alignments | `justify-content:center`, `align-items:center`, `place-self:end` |
 | fonts/typography/decorations/contents | `text:sm`, `font-weight:bold`, `text-color:red-800`, `underline`, `content:[attr(data-label)]` |
-| gradients | `bg-gradient:linear`, `border-gradient:conic`, `g-to:right`, `g-angle:45deg`, `g-0-color:teal-500`, `g-5-at:50%`, `g-5:none`, `g-9-color:pink-500` |
+| gradients | `bg-gradient:linear`, `border-gradient:conic`, `g-to:right`, `bg-g-to:left`, `border-g-angle:45deg`, `g-0-color:teal-500`, `bg-g-5-at:50%`, `border-g-5:none` |
 | backgrounds/borders | `bg-color:red-500`, `bg-image:[url(/x.png)]`, `radius:2x`, `radius-ss:2x`, `corner-t:[12px_bevel]`, `corner-se:[12px_bevel]`, `border-s-width:2`, `border-color:red-500` |
 | shadows/graphics/svgs/filters/transforms | `box-shadow:md`, `will-change:transform`, `fill-color:red-500`, `blur:sm`, `scale:110` |
 | transitions/motions/animations | `transition:colors`, `duration:200`, `view-transition-name:card`, `animation:spin` |
 | scrolling/scrollbars/tables/adjustments/navigations | `scroll:smooth`, `overscroll:auto`, `scroll-m-s:4`, `scroll-p-s:4`, `scrollbar-width:thin`, `border-collapse`, `cursor:pointer`, `sr-only` |
+
+## Generated Gradients
+
+Use `bg-gradient:*` or `border-gradient:*` to select the generated gradient type. Gradient components have three layers:
+
+```txt
+g-*          shared by background and border
+bg-g-*       background override
+border-g-*   border override
+```
+
+Examples:
+
+```txt
+bg-gradient:linear g-to:right g-0-color:teal-500 g-9-color:pink-500
+bg-gradient:linear g-to:right bg-g-to:left
+border-gradient:conic border-g-from:90deg border-g-5-at:180deg
+```
+
+The surface-prefixed form overrides the matching global component only for that surface. Indexed stop fields use the same shape: `bg-g-5-color:*`, `bg-g-5-at:*`, `bg-g-5:none`, and the corresponding `border-g-*` forms. Slash-scoped spellings such as `g-to/bg:*` and `g-5/border:none` are not supported.
 
 ## Colors
 

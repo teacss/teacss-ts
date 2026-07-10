@@ -27,15 +27,15 @@ g-0:none
 g-9:none
 ```
 
-The index and field name are separate dash-delimited segments. Scoped forms keep the existing component-scope position:
+The index and field name are separate dash-delimited segments. Surface overrides use the surface-first gradient prefix:
 
 ```txt
-g-0-color/bg:teal-500
-g-0-at/bg:0%
-g-0-color/border:red-500
-g-0-at/border:0deg
-g-5/bg:none
-g-5/border:none
+bg-g-0-color:teal-500
+bg-g-0-at:0%
+border-g-0-color:red-500
+border-g-0-at:0deg
+bg-g-5:none
+border-g-5:none
 ```
 
 Each token owns exactly one field. Endpoint positions default to `0%` for index `0` and `100%` for index `9`, so a normal two-stop gradient only needs the colors:

@@ -50,18 +50,18 @@ const pages: Record<GradientPage["property"], GradientPage> = {
     property: "background-gradient",
     typePrefix: "bg-gradient",
     scope: "bg",
-    intro: "Generated background gradients use `bg-gradient:*` for the image type and shared `g-*` component tokens for direction, geometry, color space, and indexed stops.",
+    intro: "Generated background gradients use `bg-gradient:*` for the image type, shared `g-*` components, and `bg-g-*` background overrides.",
     referenceNote: "CSS keywords, TeaCSS component tokens, scoped overrides, indexed stops, and global keywords for generated background gradients.",
-    sourceHint: "bg-gradient:linear bg-gradient:radial bg-gradient:conic bg-gradient:repeating-linear bg-gradient:repeating-radial bg-gradient:repeating-conic g-to/bg:left g-0-color/bg:teal-500 g-0-color/bg:cyan-500 g-5/bg:none g-9-color/bg:amber-400 g-9-color/bg:pink-600",
+    sourceHint: "bg-gradient:linear bg-gradient:radial bg-gradient:conic bg-gradient:repeating-linear bg-gradient:repeating-radial bg-gradient:repeating-conic bg-g-to:left bg-g-0-color:teal-500 bg-g-0-color:cyan-500 bg-g-5:none bg-g-9-color:amber-400 bg-g-9-color:pink-600",
   },
   "border-gradient": {
     property: "border-gradient",
     typePrefix: "border-gradient",
     scope: "border",
-    intro: "Generated border gradients use `border-gradient:*` for `border-image-source` and add a primitive `border-image-slice:1`. Add border width/style tokens to make the border visible.",
+    intro: "Generated border gradients use `border-gradient:*` for `border-image-source`, shared `g-*` components, and `border-g-*` border overrides. Add border width/style tokens to make the border visible.",
     referenceNote: "CSS keywords, TeaCSS component tokens, scoped overrides, indexed stops, and global keywords for generated border gradients.",
     sourceHint:
-      "border-gradient:linear border-gradient:radial border-gradient:conic border-gradient:repeating-linear border-gradient:repeating-radial border-gradient:repeating-conic g-to/border:left g-0-color/border:teal-500 g-0-color/border:cyan-500 g-5/border:none g-9-color/border:amber-400 g-9-color/border:pink-600",
+      "border-gradient:linear border-gradient:radial border-gradient:conic border-gradient:repeating-linear border-gradient:repeating-radial border-gradient:repeating-conic border-g-to:left border-g-0-color:teal-500 border-g-0-color:cyan-500 border-g-5:none border-g-9-color:amber-400 border-g-9-color:pink-600",
   },
 };
 
@@ -90,9 +90,7 @@ function GradientSamples({ page, samples }: { page: GradientPage; samples: reado
 }
 
 function scopeToken(page: GradientPage, token: string) {
-  const colon = token.indexOf(":");
-  if (colon === -1) return token;
-  return `${token.slice(0, colon)}/${page.scope}${token.slice(colon)}`;
+  return `${page.scope}-${token}`;
 }
 
 function baseSamples(page: GradientPage): GradientSample[] {
@@ -141,7 +139,7 @@ function exampleGroups(page: GradientPage): readonly CoreExampleGroup<GradientSa
     },
     {
       title: "g-* components",
-      note: "`g-to`, `g-angle`, `g-from`, `g-at`, `g-shape`, and `g-space` are shared components with optional surface scopes.",
+      note: "`g-*` components are shared; `bg-g-*` and `border-g-*` override the matching component for one surface.",
       samples: componentSamples(page),
     },
     {
@@ -153,16 +151,17 @@ function exampleGroups(page: GradientPage): readonly CoreExampleGroup<GradientSa
 }
 
 function gradientGuidance(value: string, className: string) {
+  const sharedClassName = className.replace(/^(?:bg|border)-(?=g-)/, "");
   if (className.includes("-gradient:")) return `Selects the generated gradient type ${value}.`;
-  if (className.startsWith("g-to")) return `Sets the linear direction to ${value}.`;
-  if (className.startsWith("g-angle")) return `Sets the linear angle to ${value}.`;
-  if (className.startsWith("g-from")) return `Sets the conic start angle to ${value}.`;
-  if (className.startsWith("g-at")) return `Sets the radial or conic center position to ${value}.`;
-  if (className.startsWith("g-shape")) return `Sets radial shape or geometry to ${value}.`;
-  if (className.startsWith("g-space")) return `Sets gradient interpolation to ${value}.`;
-  if (/^g-\d-color/.test(className)) return `Sets this stop color to ${value}.`;
-  if (/^g-\d-at/.test(className)) return `Sets this stop position to ${value}.`;
-  if (/^g-\d(?:\/(?:bg|border))?:none$/.test(className)) return "Disables this indexed stop.";
+  if (sharedClassName.startsWith("g-to")) return `Sets the linear direction to ${value}.`;
+  if (sharedClassName.startsWith("g-angle")) return `Sets the linear angle to ${value}.`;
+  if (sharedClassName.startsWith("g-from")) return `Sets the conic start angle to ${value}.`;
+  if (sharedClassName.startsWith("g-at")) return `Sets the radial or conic center position to ${value}.`;
+  if (sharedClassName.startsWith("g-shape")) return `Sets radial shape or geometry to ${value}.`;
+  if (sharedClassName.startsWith("g-space")) return `Sets gradient interpolation to ${value}.`;
+  if (/^g-\d-color/.test(sharedClassName)) return `Sets this stop color to ${value}.`;
+  if (/^g-\d-at/.test(sharedClassName)) return `Sets this stop position to ${value}.`;
+  if (/^g-\d:none$/.test(sharedClassName)) return "Disables this indexed stop.";
   return `Sets ${className} to ${value}.`;
 }
 
@@ -171,19 +170,15 @@ function rowsFor(page: GradientPage) {
 }
 
 function rowStarts(row: GeneratedGuidanceRow, prefixes: readonly string[]) {
-  return prefixes.some((prefix) => row.className === prefix || row.className.startsWith(`${prefix}:`) || row.className.startsWith(`${prefix}/`));
+  return prefixes.some((prefix) => row.className === prefix || row.className.startsWith(`${prefix}:`));
 }
 
 function rowUsesScope(row: GeneratedGuidanceRow, scope: GradientSurface) {
-  const colon = row.className.indexOf(":");
-  const tokenName = colon === -1 ? row.className : row.className.slice(0, colon);
-  return tokenName.endsWith(`/${scope}`);
+  return row.className.startsWith(`${scope}-g-`);
 }
 
 function rowUsesAnyScope(row: GeneratedGuidanceRow) {
-  const colon = row.className.indexOf(":");
-  const tokenName = colon === -1 ? row.className : row.className.slice(0, colon);
-  return tokenName.includes("/");
+  return /^(?:bg|border)-g-/.test(row.className);
 }
 
 function tokenReference(page: GradientPage) {
@@ -192,8 +187,8 @@ function tokenReference(page: GradientPage) {
   const typeRows = rows.filter((row) => row.className.startsWith(`${page.typePrefix}:`));
   const sharedComponentRows = sharedRows.filter((row) => rowStarts(row, ["g-to", "g-angle", "g-from", "g-at", "g-shape", "g-space"]) && !rowUsesAnyScope(row));
   const sharedStopRows = sharedRows.filter((row) => /^g-\d(?:-(?:color|at))?:/.test(row.className));
-  const scopedComponentRows = rows.filter((row) => rowStarts(row, ["g-to", "g-angle", "g-from", "g-at", "g-shape", "g-space"]) && rowUsesScope(row, page.scope));
-  const scopedStopRows = rows.filter((row) => /^g-\d(?:-(?:color|at))?\/(?:bg|border):/.test(row.className) && rowUsesScope(row, page.scope));
+  const scopedComponentRows = rows.filter((row) => rowStarts(row, [`${page.scope}-g-to`, `${page.scope}-g-angle`, `${page.scope}-g-from`, `${page.scope}-g-at`, `${page.scope}-g-shape`, `${page.scope}-g-space`]) && rowUsesScope(row, page.scope));
+  const scopedStopRows = rows.filter((row) => /^(?:bg|border)-g-\d(?:-(?:color|at))?:/.test(row.className) && rowUsesScope(row, page.scope));
   const groups: RuleReferenceGroup[] = [
     {
       title: page.property,

@@ -570,9 +570,9 @@ bg-position-c:<value> = background-position-block:<value>
 
 ```txt
 g-to:right
-g-to/border:bottom-right
-g-at/bg:top-left
-g-at/border:left
+border-g-to:bottom-right
+bg-g-at:top-left
+border-g-at:left
 
 mask-radial-at:top
 mask-conic-at:bottom-right
@@ -595,8 +595,8 @@ position-try-fallbacks:flip-inline
 
 ```txt
 g-to:r
-g-to/border:br
-g-at/bg:tl
+border-g-to:br
+bg-g-at:tl
 mask-radial-at:t
 bg-position:ss
 bg-position-a:t

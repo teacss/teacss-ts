@@ -33,14 +33,14 @@ describe("Gradient assembly demos", () => {
     expect(html.includes('data-token="g-to:right"')).toEqual(true);
     expect(html.includes('data-token="g-5-color:teal-500"')).toEqual(true);
     expect(html.includes('data-token="g-5-at:50%"')).toEqual(true);
-    expect(countOccurrences(html, 'data-token="g-to/bg:right"')).toEqual(1);
-    expect(countOccurrences(html, 'data-token="g-5-color/bg:teal-500"')).toEqual(1);
+    expect(countOccurrences(html, 'data-token="bg-g-to:right"')).toEqual(1);
+    expect(countOccurrences(html, 'data-token="bg-g-5-color:teal-500"')).toEqual(1);
     expect(html.includes('data-token="g-5:none"')).toEqual(true);
-    expect(countOccurrences(html, 'data-token="g-5/bg:none"')).toEqual(1);
+    expect(countOccurrences(html, 'data-token="bg-g-5:none"')).toEqual(1);
     expect(html.includes('data-token="bg-linear"')).toEqual(false);
     expect(html.includes('aria-label="bg-from:')).toEqual(false);
     expect(html.includes("bg-gradient:linear g-to:right g-0-color:teal-500 g-9-color:pink-500")).toEqual(true);
-    expect(html.includes("bg-gradient:linear g-0-color:teal-500 g-5-color:amber-400 g-5-at:50% g-5/bg:none g-9-color:pink-600")).toEqual(true);
+    expect(html.includes("bg-gradient:linear g-0-color:teal-500 g-5-color:amber-400 g-5-at:50% bg-g-5:none g-9-color:pink-600")).toEqual(true);
     expect(html.includes("bg-gradient:linear g-0:none g-3-color:cyan-400 g-3-at:30% g-6-color:amber-400 g-6-at:60% g-9:none")).toEqual(true);
   });
 
@@ -62,7 +62,7 @@ describe("Gradient assembly demos", () => {
     expect(html.includes('data-token="g-5-color:teal-500"')).toEqual(true);
     expect(html.includes('data-token="g-5-at:50%"')).toEqual(true);
     expect(html.includes('data-token="g-5:none"')).toEqual(true);
-    expect(html.includes('data-token="g-to/border:right"')).toEqual(true);
+    expect(html.includes('data-token="border-g-to:right"')).toEqual(true);
     expect(html.includes("border-width:6 border-style:solid")).toEqual(true);
     expect(html.includes('data-token="border-linear"')).toEqual(false);
     expect(html.includes('aria-label="border-from:')).toEqual(false);

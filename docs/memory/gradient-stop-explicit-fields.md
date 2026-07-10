@@ -8,7 +8,7 @@ The previous `g-<index>:<color>_<position>` shorthand combined two independently
 
 ## Decision
 
-Gradient stops expose `g-<index>-color:<color>`, `g-<index>-at:<position>`, and `g-<index>:none` for indexes `0` through `9`, including scoped forms such as `g-0-color/border:red-500` and `g-5/border:none`. The index is a separate dash-delimited segment. Combined stop tokens and compact indexes such as `g0-color:*` are not part of the target contract. Endpoint positions default to `0%` and `100%`, so normal two-stop gradients may omit `g-0-at:0%` and `g-9-at:100%`.
+Gradient stops expose `g-<index>-color:<color>`, `g-<index>-at:<position>`, and `g-<index>:none` for indexes `0` through `9`, including surface overrides such as `border-g-0-color:red-500` and `border-g-5:none`. The index is a separate dash-delimited segment. Combined stop tokens and compact indexes such as `g0-color:*` are not part of the target contract. Endpoint positions default to `0%` and `100%`, so normal two-stop gradients may omit `g-0-at:0%` and `g-9-at:100%`.
 
 ## Consequences
 

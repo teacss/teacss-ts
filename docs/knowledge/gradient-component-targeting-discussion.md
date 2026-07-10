@@ -1,6 +1,6 @@
 # Gradient Component Targeting Discussion
 
-状态:direction confirmed / spec drafted / implementation not approved
+状态:implemented
 
 日期:2026-07-10
 
@@ -10,7 +10,7 @@
 - [Gradient surface components spec](../specs/v00.02-gradient-surface-components.md)
 - [Gradient stop explicit-field syntax](gradient-stop-explicit-fields.md)
 
-本文讨论 generated background/border gradient components 的 public token naming。已确认保留 `g-*` 作为 background 与 border 共用的全局组件层,并把 surface-specific override 从 slash suffix 移到 `bg-g-*` / `border-g-*` prefix。内部 stop position 维度已先行从 `lp` / `ap` 展开为 `length` / `angle`;除这些名称外,运行行为不变。本文不规定 slash namespace 的未来用途。Public token implementation 尚未修改,实施以关联 spec 获得接受为 gate。
+Generated background/border gradient components 现在保留 `g-*` 作为 background 与 border 共用的全局组件层,并使用 `bg-g-*` / `border-g-*` 作为 surface-specific override。内部 stop position 维度使用 `length` / `angle`;运行能力、fallback、merge 和 assembly 行为不变。本文不规定 slash namespace 的未来用途。
 
 ## 1. Current Syntax
 
@@ -18,29 +18,30 @@
 
 ```txt
 g-<component>:<value>
-g-<component>/<surface>:<value>
+bg-g-<component>:<value>
+border-g-<component>:<value>
 ```
 
 Examples:
 
 ```txt
 g-to:right
-g-to/bg:right
-g-to/border:right
+bg-g-to:right
+border-g-to:right
 
 g-0-color:teal-500
-g-0-color/bg:teal-500
-g-0-color/border:red-500
-g-5/bg:none
+bg-g-0-color:teal-500
+border-g-0-color:red-500
+bg-g-5:none
 ```
 
-`/bg` 与 `/border` 目前表达 surface-specific override。Effective lookup 是 surface-scoped component -> global component -> surface default。
+`bg-g-*` 与 `border-g-*` 表达 surface-specific override。Effective lookup 是 surface override -> global component -> surface default。
 
 ## 2. Confirmed Surface-First Syntax
 
 Migration mapping:
 
-| Current | Confirmed |
+| Removed | Current |
 |---|---|
 | `g-to/bg:right` | `bg-g-to:right` |
 | `g-angle/border:45deg` | `border-g-angle:45deg` |
@@ -253,7 +254,7 @@ Indexes `0` and `9` remain active by default;indexes `1` through `8` require an 
 
 ## 8. Migration Contract
 
-When the linked spec is accepted and implemented,the migration is a direct cutover:
+The migration is a direct cutover:
 
 - Only `bg-g-*` and `border-g-*` surface-specific forms are recognized。
 - Old `g-*/bg:*` and `g-*/border:*` scoped forms are removed in the same change。
@@ -281,6 +282,6 @@ Because old scoped forms are invalid after cutover,an old and new form never com
 - No reservation of `/` for gradient type or any other future syntax。
 - No fallback-chain、assembly、source-owner or merge-behavior changes beyond the approved identifier replacements。
 
-## 11. Next Step
+## 11. Result
 
-Review and accept [Gradient surface components spec](../specs/v00.02-gradient-surface-components.md)。Type qualification remains a separate future discussion driven by a concrete requirement。Only after the spec is accepted should the gradient rules、merge plugin、tests、Storybook、generated vocabulary、docs、VS Code preview and external skill migrate together。
+[Gradient surface components spec](../specs/v00.02-gradient-surface-components.md) 已实施。Rules、merge plugin、tests、Storybook、generated vocabulary、docs、VS Code preview 与 external skill 已迁移到三层命名。Type qualification 仍是由具体需求驱动的独立未来讨论。

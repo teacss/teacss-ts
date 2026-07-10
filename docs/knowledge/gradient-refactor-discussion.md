@@ -1,12 +1,13 @@
 # 渐变体系现状
 
-状态：重新梳理中 / 尚未确认新方案 / 不调整代码
+状态：当前实现
 
 日期：2026-07-10
 
 关联：
 
 - [渐变装配规范](../specs/v00.01-gradient-assembly.md)
+- [渐变表面组件规范](../specs/v00.02-gradient-surface-components.md)
 - [渐变色标显式字段语法](gradient-stop-explicit-fields.md)
 
 ## 当前体系
@@ -33,8 +34,8 @@ repeating-conic
 
 ```txt
 g-<component>:<value>
-g-<component>/bg:<value>
-g-<component>/border:<value>
+bg-g-<component>:<value>
+border-g-<component>:<value>
 ```
 
 取值顺序：
