@@ -54,9 +54,12 @@ Examples:
 bg-gradient:linear g-to:right g-0-color:teal-500 g-9-color:pink-500
 bg-gradient:linear g-to:45deg bg-g-to:left
 border-gradient:conic border-g-from:90deg border-g-5-angle:180deg
+bg-gradient:linear g-to:$direction|45deg
+border-gradient:conic g-from:$angle|45deg g-at:$position|center
+bg-gradient:radial g-shape:$shape|circle
 ```
 
-`g-to:` accepts either a side/corner direction or an angle. The surface-prefixed form overrides the matching global component only for that surface. Indexed stop fields use `*-color:*`, `*-position:<length-percentage>`, `*-angle:<angle-percentage>`, and `*:none`. `position` serves linear/radial gradients; `angle` serves conic gradients. Percentage and CSS-variable positions stay in the explicitly named field. The old `*-offset:*`, removed `g-angle:*`, and slash-scoped spellings such as `g-to/bg:*` and `g-5/border:none` are not supported.
+`g-to:` accepts either a side/corner direction, an angle, or a CSS variable containing the complete direction fragment (`to right` or `45deg`). `g-from:`, `g-at:`, and the single unsplit `g-shape:` component also accept CSS variables and `|fallback`. The surface-prefixed form overrides the matching global component only for that surface. Indexed stop fields use `*-color:*`, `*-position:<length-percentage>`, `*-angle:<angle-percentage>`, and `*:none`. `position` serves linear/radial gradients; `angle` serves conic gradients. Percentage and CSS-variable positions stay in the explicitly named field. The old `*-offset:*`, removed `g-angle:*`, and slash-scoped spellings such as `g-to/bg:*` and `g-5/border:none` are not supported.
 
 ## Colors
 

@@ -8,7 +8,7 @@ Linear gradient direction previously had two public component names: `g-to:*` fo
 
 ## Decision
 
-`g-to:*`, `bg-g-to:*`, and `border-g-to:*` are the only linear-direction components. Each accepts either a side/corner value such as `right` or a unit-bearing angle such as `45deg`. The separate `g-angle:*` component is removed without a compatibility alias. Indexed stop fields such as `g-5-angle:*` remain because they represent conic stop positions, not linear direction.
+`g-to:*`, `bg-g-to:*`, and `border-g-to:*` are the only linear-direction components. Each accepts either a side/corner value such as `right`, a unit-bearing angle such as `45deg`, or a CSS variable such as `$direction`. A direction variable contains the complete linear-direction fragment, for example `to right` or `45deg`. The separate `g-angle:*` component is removed without a compatibility alias. Indexed stop fields such as `g-5-angle:*` remain because they represent conic stop positions, not linear direction.
 
 ## Consequences
 

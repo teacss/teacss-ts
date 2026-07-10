@@ -60,6 +60,17 @@ border-g-<component>:<value>
 
 `g-to:*` 是 linear direction 的唯一入口，同时接受 `right`、`top-left` 等方向和 `45deg`、`0.5turn` 等角度。Indexed stop 的 `g-<index>-angle:*` 表达 conic stop 位置，不属于 linear direction 组件。
 
+四个几何组件都接受 TeaCSS CSS variable 与 `|fallback`：
+
+```txt
+g-to:$direction|45deg
+g-from:$angle|45deg
+g-at:$position|center
+g-shape:$shape|circle
+```
+
+`g-to:$direction` 读取完整 linear direction 片段，变量值可以是 `to right` 或 `45deg`；因此方向与角度继续共用 `g-to:`，不新增或改名组件。`g-from:` 与 `g-at:` 分别在变量外保留 `from` 与 `at` 语法。`g-shape:` 读取完整 radial geometry，不拆分 shape 与 size。
+
 示例：
 
 ```txt

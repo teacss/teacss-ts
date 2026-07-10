@@ -31032,6 +31032,10 @@
         "css": "--T-g-linear:100grad;"
       },
       {
+        "class": "g-to:$direction",
+        "css": "--T-g-linear:var(--direction);"
+      },
+      {
         "class": "bg-g-to:top",
         "css": "--T-g-bg-linear:to top;"
       },
@@ -31084,6 +31088,10 @@
         "css": "--T-g-bg-linear:100grad;"
       },
       {
+        "class": "bg-g-to:$direction",
+        "css": "--T-g-bg-linear:var(--direction);"
+      },
+      {
         "class": "g-from:0deg",
         "css": "--T-g-conic:from 0deg;"
       },
@@ -31104,6 +31112,10 @@
         "css": "--T-g-conic:from 100grad;"
       },
       {
+        "class": "g-from:$angle",
+        "css": "--T-g-conic:from var(--angle);"
+      },
+      {
         "class": "bg-g-from:0deg",
         "css": "--T-g-bg-conic:from 0deg;"
       },
@@ -31122,6 +31134,10 @@
       {
         "class": "bg-g-from:100grad",
         "css": "--T-g-bg-conic:from 100grad;"
+      },
+      {
+        "class": "bg-g-from:$angle",
+        "css": "--T-g-bg-conic:from var(--angle);"
       },
       {
         "class": "g-at:center",
@@ -33386,6 +33402,10 @@
         "css": "--T-g-border-linear:100grad;"
       },
       {
+        "class": "border-g-to:$direction",
+        "css": "--T-g-border-linear:var(--direction);"
+      },
+      {
         "class": "border-g-from:0deg",
         "css": "--T-g-border-conic:from 0deg;"
       },
@@ -33404,6 +33424,10 @@
       {
         "class": "border-g-from:100grad",
         "css": "--T-g-border-conic:from 100grad;"
+      },
+      {
+        "class": "border-g-from:$angle",
+        "css": "--T-g-border-conic:from var(--angle);"
       },
       {
         "class": "border-g-at:center",
