@@ -64,7 +64,7 @@
 | `space-x-4` / `space-y-2` / `-space-x-2` | `space-x:4` / `space-y:2` / `space-x:-2`(rule 输出 `& > * + *`) |
 | `inset-4` `inset-inline-4` `inset-block-2` `start-3` `end-3` | `i:4` `i-a:4` `i-c:2` `i-s:3` `i-e:3` |
 
-TeaCSS 的 `x` / `y` 表示 physical x / y pair:`p-x:` / `m-x:` / `i-x:` 写 left + right,`p-y:` / `m-y:` / `i-y:` 写 top + bottom。逻辑 axis 使用 `a` / `c`:inline / block,例如 `p-a:`、`m-c:`、`i-a:`、`space-c:`。逻辑 edge 使用 `s` / `e` / `u` / `d`:inline-start、inline-end、block-start、block-end,例如 `p-s:`、`m-e:`、`i-u:`。物理方向使用 `t/r/b/l`,例如 `p-t:`、`m-l:`、`i-t:`、`i-r:`。Inset 的 physical edge 必须使用 `i-t:` / `i-r:` / `i-b:` / `i-l:`,不支持直接 `top:` / `right:` / `bottom:` / `left:` token。
+TeaCSS 的 `x` / `y` 表示 physical x / y pair:`p-x:` / `m-x:` / `i-x:` 写 left + right,`p-y:` / `m-y:` / `i-y:` 写 top + bottom。逻辑 axis 使用 `a` / `c`:inline / block,例如 `p-a:`、`m-c:`、`i-a:`、`space-c:`。逻辑 edge 使用 `s` / `e` / `u` / `n`:inline-start、inline-end、block-start、block-end,例如 `p-s:`、`m-e:`、`i-u:`、`i-n:`。物理方向使用 `t/r/b/l`,例如 `p-t:`、`m-l:`、`i-t:`、`i-r:`。Inset 的 physical edge 必须使用 `i-t:` / `i-r:` / `i-b:` / `i-l:`,不支持直接 `top:` / `right:` / `bottom:` / `left:` token。
 
 TeaCSS spacing 的 family + edge token 一律带 hyphen:`p-t:`、`p-r:`、`m-b:`、`m-l:`。不要把 Tailwind 的 `pt-*` / `mt-*` 迁成旧 TeaCSS compact 形态 `pt:` / `mt:`。
 

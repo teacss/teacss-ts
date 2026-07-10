@@ -106,7 +106,7 @@ function borderTarget(className: string, suffix: string) {
   if (key === "s") return "the inline-start edge";
   if (key === "e") return "the inline-end edge";
   if (key === "u") return "the block-start edge";
-  if (key === "d") return "the block-end edge";
+  if (key === "n") return "the block-end edge";
   return "the matching edge";
 }
 
@@ -154,7 +154,7 @@ const radiusCssProperties: Record<string, string> = {
   "radius-s": "border-start-start-radius + border-end-start-radius",
   "radius-e": "border-start-end-radius + border-end-end-radius",
   "radius-u": "border-start-start-radius + border-start-end-radius",
-  "radius-d": "border-end-start-radius + border-end-end-radius",
+  "radius-n": "border-end-start-radius + border-end-end-radius",
   "radius-tl": "border-top-left-radius",
   "radius-tr": "border-top-right-radius",
   "radius-br": "border-bottom-right-radius",
@@ -191,7 +191,7 @@ function radiusTarget(className: string) {
   if (key === "s") return "the inline-start logical corner pair";
   if (key === "e") return "the inline-end logical corner pair";
   if (key === "u") return "the block-start logical corner pair";
-  if (key === "d") return "the block-end logical corner pair";
+  if (key === "n") return "the block-end logical corner pair";
   if (key === "tl") return "the top-left corner";
   if (key === "tr") return "the top-right corner";
   if (key === "bl") return "the bottom-left corner";
@@ -205,7 +205,7 @@ function radiusTarget(className: string) {
 
 function isRadiusSideShorthand(className: string) {
   const token = className.slice(0, className.indexOf(":"));
-  return /^radius-(?:t|r|b|l|s|e|u|d)$/.test(token);
+  return /^radius-(?:t|r|b|l|s|e|u|n)$/.test(token);
 }
 
 function isRadiusThemeRow(row: GeneratedGuidanceRow) {
@@ -275,8 +275,8 @@ const borderRadiusExampleGroups: readonly CoreExampleGroup<BorderSample>[] = [
   },
   {
     title: "Logical side shorthands",
-    note: "radius-s:, radius-e:, radius-u:, and radius-d: expand to the two logical corner longhands on that inline or block side.",
-    samples: [radiusSample("radius-s:4x", "inline start"), radiusSample("radius-e:4x", "inline end"), radiusSample("radius-u:4x", "block start"), radiusSample("radius-d:4x", "block end")],
+    note: "radius-s:, radius-e:, radius-u:, and radius-n: expand to the two logical corner longhands on that inline or block side.",
+    samples: [radiusSample("radius-s:4x", "inline start"), radiusSample("radius-e:4x", "inline end"), radiusSample("radius-u:4x", "block start"), radiusSample("radius-n:4x", "block end")],
   },
   {
     title: "Physical corners",
@@ -330,8 +330,8 @@ const cornerShapeExampleGroups: readonly CoreExampleGroup<BorderSample>[] = [
   },
   {
     title: "Logical side shorthands",
-    note: "corner-s-shape:, corner-e-shape:, corner-u-shape:, and corner-d-shape: target inline-start, inline-end, block-start, and block-end corner pairs.",
-    samples: [cornerShapeSample("corner-s-shape:bevel", "inline start"), cornerShapeSample("corner-e-shape:[squircle_square]", "inline end"), cornerShapeSample("corner-u-shape:notch", "block start"), cornerShapeSample("corner-d-shape:scoop", "block end")],
+    note: "corner-s-shape:, corner-e-shape:, corner-u-shape:, and corner-n-shape: target inline-start, inline-end, block-start, and block-end corner pairs.",
+    samples: [cornerShapeSample("corner-s-shape:bevel", "inline start"), cornerShapeSample("corner-e-shape:[squircle_square]", "inline end"), cornerShapeSample("corner-u-shape:notch", "block start"), cornerShapeSample("corner-n-shape:scoop", "block end")],
   },
   {
     title: "Physical corners",
@@ -370,7 +370,7 @@ const cornerExampleBaseClassName = "border-width:4 border-style:solid border-col
 const cornerExampleSampleStyle = { ...box, minWidth: 140, textAlign: "center" } as const;
 const cornerExamplesNote = "Each example focuses on one corner authoring form: all corners, physical side shorthands, logical side shorthands, physical corners, logical corners, and supported value forms.";
 const cornerSourceHint =
-  "corner:none corner:2x corner:[14px_bevel] corner:[14px_scoop] corner:[14px_notch] corner-t:[10px_26px_scoop_notch] corner-r:[14px_bevel] corner-b:[14px_scoop] corner-l:[14px_notch] corner-s:[14px_bevel] corner-e:[14px_scoop] corner-u:[14px_notch] corner-d:2x corner-tl:[18px_superellipse(2)] corner-tr:[14px_scoop] corner-br:[14px_notch] corner-bl:[14px_bevel] corner-ss:[14px_bevel] corner-se:[18px_superellipse(2)] corner-es:[14px_scoop] corner-ee:[14px_notch] corner:$corner radius:[14px] radius-t:[10px_26px] radius-r:[14px] radius-b:[14px] radius-l:[14px] radius-s:[14px] radius-e:[14px] radius-u:[14px] radius-d:2x radius-tl:[18px] radius-tr:[14px] radius-br:[14px] radius-bl:[14px] radius-ss:[14px] radius-se:[18px] radius-es:[14px] radius-ee:[14px]";
+  "corner:none corner:2x corner:[14px_bevel] corner:[14px_scoop] corner:[14px_notch] corner-t:[10px_26px_scoop_notch] corner-r:[14px_bevel] corner-b:[14px_scoop] corner-l:[14px_notch] corner-s:[14px_bevel] corner-e:[14px_scoop] corner-u:[14px_notch] corner-n:2x corner-tl:[18px_superellipse(2)] corner-tr:[14px_scoop] corner-br:[14px_notch] corner-bl:[14px_bevel] corner-ss:[14px_bevel] corner-se:[18px_superellipse(2)] corner-es:[14px_scoop] corner-ee:[14px_notch] corner:$corner radius:[14px] radius-t:[10px_26px] radius-r:[14px] radius-b:[14px] radius-l:[14px] radius-s:[14px] radius-e:[14px] radius-u:[14px] radius-n:2x radius-tl:[18px] radius-tr:[14px] radius-br:[14px] radius-bl:[14px] radius-ss:[14px] radius-se:[18px] radius-es:[14px] radius-ee:[14px]";
 const cornerShapeValueTokens = new Set(["round", "scoop", "bevel", "notch", "square", "squircle"]);
 
 function cornerRadiusFallbackValue(value: string) {
@@ -421,8 +421,8 @@ const cornerExampleGroups: readonly CoreExampleGroup<BorderSample>[] = [
   },
   {
     title: "Logical side shorthands",
-    note: "corner-s:, corner-e:, corner-u:, and corner-d: target inline-start, inline-end, block-start, and block-end corner pairs.",
-    samples: [cornerSample("corner-s:[14px_bevel]", "inline start"), cornerSample("corner-e:[14px_scoop]", "inline end"), cornerSample("corner-u:[14px_notch]", "block start"), cornerSample("corner-d:2x", "block end")],
+    note: "corner-s:, corner-e:, corner-u:, and corner-n: target inline-start, inline-end, block-start, and block-end corner pairs.",
+    samples: [cornerSample("corner-s:[14px_bevel]", "inline start"), cornerSample("corner-e:[14px_scoop]", "inline end"), cornerSample("corner-u:[14px_notch]", "block start"), cornerSample("corner-n:2x", "block end")],
   },
   {
     title: "Physical corners",
@@ -477,7 +477,7 @@ function cornerTarget(className: string) {
   if (key === "bottom" || key === "b") return "the bottom corners";
   if (key === "left" || key === "l") return "the left corners";
   if (key === "block-start" || key === "u") return "the block-start corners";
-  if (key === "block-end" || key === "d") return "the block-end corners";
+  if (key === "block-end" || key === "n") return "the block-end corners";
   if (key === "inline-start" || key === "s") return "the inline-start corners";
   if (key === "inline-end" || key === "e") return "the inline-end corners";
   if (key === "top-left" || key === "tl") return "the top-left corner";
@@ -976,8 +976,8 @@ const borderExampleGroups: readonly CoreExampleGroup<BorderSample>[] = [
   },
   {
     title: "Logical sides",
-    note: "s, e, u, and d target inline-start, inline-end, block-start, and block-end edges.",
-    samples: [borderSample("border-s border-color:jade-500", "inline start"), borderSample("border-e border-color:jade-500", "inline end"), borderSample("border-u border-color:jade-500", "block start"), borderSample("border-d border-color:jade-500", "block end")],
+    note: "s, e, u, and n target inline-start, inline-end, block-start, and block-end edges.",
+    samples: [borderSample("border-s border-color:jade-500", "inline start"), borderSample("border-e border-color:jade-500", "inline end"), borderSample("border-u border-color:jade-500", "block start"), borderSample("border-n border-color:jade-500", "block end")],
   },
   {
     title: "Supported value forms",

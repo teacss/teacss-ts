@@ -56,7 +56,7 @@ function scrollSpacingGuidance(kind: "margin" | "padding", className: string, va
     [`scroll-${kind[0]}-s`]: `the logical inline-start edge of the ${target}`,
     [`scroll-${kind[0]}-e`]: `the logical inline-end edge of the ${target}`,
     [`scroll-${kind[0]}-u`]: `the logical block-start edge of the ${target}`,
-    [`scroll-${kind[0]}-d`]: `the logical block-end edge of the ${target}`,
+    [`scroll-${kind[0]}-n`]: `the logical block-end edge of the ${target}`,
   };
   return `Sets ${propertyLabel} on ${directions[prefix] ?? target} to spacing scale ${value}.`;
 }
@@ -589,7 +589,7 @@ export function ScrollPaddingDemo() {
           <ScrollPaddingSample className="scroll-p-c:4x" vertical />
         </div>
       </DemoSection>
-      <DemoSection label="Logical edges" note="s/e target inline-start/end, and u/d target block-start/end.">
+      <DemoSection label="Logical edges" note="s/e target inline-start/end, and u/n target block-start/end.">
         <div style={rulePreviewRow}>
           <ScrollPaddingSample className="scroll-p-s:4x" />
           <ScrollPaddingSample className="scroll-p-u:4x" vertical />
@@ -628,7 +628,7 @@ export function ScrollMarginDemo() {
           <ScrollMarginSample className="scroll-m-c:4x" vertical />
         </div>
       </DemoSection>
-      <DemoSection label="Logical edges" note="s/e target inline-start/end, and u/d target block-start/end.">
+      <DemoSection label="Logical edges" note="s/e target inline-start/end, and u/n target block-start/end.">
         <div style={rulePreviewRow}>
           <ScrollMarginSample className="scroll-m-s:4x" />
           <ScrollMarginSample className="scroll-m-u:4x" vertical />

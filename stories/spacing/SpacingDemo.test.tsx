@@ -61,13 +61,13 @@ describe("InsetDemo", () => {
     expect(html.includes("i-a:4x")).toEqual(true);
     expect(html.includes("i-c:4x")).toEqual(true);
     expect(html.includes('data-reference-subgroup="i-s"')).toEqual(true);
-    expect(html.includes('data-reference-subgroup="i-d"')).toEqual(true);
+    expect(html.includes('data-reference-subgroup="i-n"')).toEqual(true);
     expect(html.includes(">inset-inline-start</p>")).toEqual(true);
     expect(html.includes(">inset-block-end</p>")).toEqual(true);
     expect(html.includes("i:4x")).toEqual(true);
     expect(html.includes("i-r:2x")).toEqual(true);
     expect(html.includes("i-s:2x")).toEqual(true);
-    expect(html.includes("i-d:2x")).toEqual(true);
+    expect(html.includes("i-n:2x")).toEqual(true);
     expect(html.includes("i-t:auto")).toEqual(true);
     expect(html.includes("i-t:1/2")).toEqual(true);
     expect(html.includes("i-t:full")).toEqual(false);

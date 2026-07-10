@@ -62,7 +62,7 @@ Axis alias convention:
 - TeaCSS `x` / `y` axis aliases are physical axes or pairs.
 - `x` means the physical x axis; `y` means the physical y axis.
 - `a` means the logical inline axis; `c` means the logical block axis.
-- Physical sides use `t` / `r` / `b` / `l`; logical edges use `s` / `e` / `u` / `d`.
+- Physical sides use `t` / `r` / `b` / `l`; logical edges use `s` / `e` / `u` / `n`.
 - Do not use full direction words as parallel aliases when a family has an approved short direction code.
 
 Conditions all hang from `@`:

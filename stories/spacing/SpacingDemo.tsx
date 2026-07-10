@@ -113,7 +113,7 @@ const logicalInlinePaddingGroups = [
 ] as const;
 const logicalBlockPaddingGroups = [
   { title: "p-u", prefix: "p-u", property: "padding-block-start" },
-  { title: "p-d", prefix: "p-d", property: "padding-block-end" },
+  { title: "p-n", prefix: "p-n", property: "padding-block-end" },
 ] as const;
 const physicalMarginGroups = [
   { title: "m-t", prefix: "m-t", property: "margin-top" },
@@ -127,7 +127,7 @@ const logicalInlineMarginGroups = [
 ] as const;
 const logicalBlockMarginGroups = [
   { title: "m-u", prefix: "m-u", property: "margin-block-start" },
-  { title: "m-d", prefix: "m-d", property: "margin-block-end" },
+  { title: "m-n", prefix: "m-n", property: "margin-block-end" },
 ] as const;
 const allSidesPaddingRows = [
   { className: "p:1x", css: "padding:var(--spacing-1x);" },
@@ -539,14 +539,14 @@ const insetExampleGroups: readonly StandardGeneratedExampleGroup[] = [
   },
   {
     title: "Logical block edges",
-    note: "i-u:* and i-d:* target one logical block side.",
+    note: "i-u:* and i-n:* target one logical block side.",
     samples: [
       {
         key: "inset-logical-block-edges",
         node: (
           <div style={insetSamples}>
             <InsetBoxSample className="i-u:2x" label="i-u:2x" style={{ left: 20, minWidth: 164 }} />
-            <InsetBoxSample className="i-d:2x" label="i-d:2x" style={{ left: 20, minWidth: 156 }} />
+            <InsetBoxSample className="i-n:2x" label="i-n:2x" style={{ left: 20, minWidth: 156 }} />
           </div>
         ),
       },
@@ -578,8 +578,8 @@ export function InsetDemo() {
       title="inset"
       intro="Offsets positioned elements with the spacing axis model: all edges, physical pairs, logical axes, logical edges, or physical edges."
       property="inset"
-      label="i: / i-x: / i-y: / i-a: / i-c: / i-s: / i-e: / i-u: / i-d: / i-t: / i-r: / i-b: / i-l:"
-      note="Inset utilities live in the spacing family because their values are distances. They affect positioned elements; i-x/i-y are physical pairs, i-a/i-c are logical axes, i-s/i-e/i-u/i-d are logical edges, and i-t/i-r/i-b/i-l are physical edges."
+      label="i: / i-x: / i-y: / i-a: / i-c: / i-s: / i-e: / i-u: / i-n: / i-t: / i-r: / i-b: / i-l:"
+      note="Inset utilities live in the spacing family because their values are distances. They affect positioned elements; i-x/i-y are physical pairs, i-a/i-c are logical axes, i-s/i-e/i-u/i-n are logical edges, and i-t/i-r/i-b/i-l are physical edges."
       exampleGroups={insetExampleGroups}
       extraReferenceRows={insetExtraReferenceRows}
     />
@@ -654,15 +654,15 @@ function PaddingExamplesSection() {
         ),
         spacingExample(
           "Logical block edges",
-          "p-u:* and p-d:* follow block start/end. They become especially useful when writing-mode changes.",
+          "p-u:* and p-n:* follow block start/end. They become especially useful when writing-mode changes.",
           <>
             <PaddingScenario label="writing-mode=horizontal-tb">
               <div style={previewRow}>
                 <div className="p-u:8x" style={paddingTarget}>
                   <span style={paddingContent}>p-u:8x</span>
                 </div>
-                <div className="p-d:8x" style={paddingTarget}>
-                  <span style={paddingContent}>p-d:8x</span>
+                <div className="p-n:8x" style={paddingTarget}>
+                  <span style={paddingContent}>p-n:8x</span>
                 </div>
               </div>
             </PaddingScenario>
@@ -671,8 +671,8 @@ function PaddingExamplesSection() {
                 <div className="p-u:8x" style={verticalPaddingTarget}>
                   <span style={paddingContent}>p-u:8x</span>
                 </div>
-                <div className="p-d:8x" style={verticalPaddingTarget}>
-                  <span style={paddingContent}>p-d:8x</span>
+                <div className="p-n:8x" style={verticalPaddingTarget}>
+                  <span style={paddingContent}>p-n:8x</span>
                 </div>
               </div>
             </PaddingScenario>
@@ -790,15 +790,15 @@ function MarginExamplesSection() {
         ),
         spacingExample(
           "Logical block edges",
-          "m-u:* and m-d:* follow block start/end. They become useful when writing-mode changes.",
+          "m-u:* and m-n:* follow block start/end. They become useful when writing-mode changes.",
           <>
             <MarginScenario label="writing-mode=horizontal-tb">
               <div style={previewRow}>
                 <div className="m-u:6x" style={marginSampleTarget}>
                   m-u:6x
                 </div>
-                <div className="m-d:6x" style={marginSampleTarget}>
-                  m-d:6x
+                <div className="m-n:6x" style={marginSampleTarget}>
+                  m-n:6x
                 </div>
               </div>
             </MarginScenario>
@@ -807,8 +807,8 @@ function MarginExamplesSection() {
                 <div className="m-u:6x" style={{ ...marginSampleTarget, writingMode: "vertical-rl" }}>
                   m-u:6x
                 </div>
-                <div className="m-d:6x" style={{ ...marginSampleTarget, writingMode: "vertical-rl" }}>
-                  m-d:6x
+                <div className="m-n:6x" style={{ ...marginSampleTarget, writingMode: "vertical-rl" }}>
+                  m-n:6x
                 </div>
               </div>
             </MarginScenario>
@@ -1068,7 +1068,7 @@ export function PaddingDemo() {
   return (
     <DemoCanvasWithReference
       title="padding"
-      intro="Padding is the space inside an element, between its content and border. Use `p:*` for all sides, `p-x:*` / `p-y:*` for physical pairs, `p-a:*` / `p-c:*` for logical axes, `p-s:*` / `p-e:*` / `p-u:*` / `p-d:*` for logical edges, and `p-t:*` / `p-r:*` / `p-b:*` / `p-l:*` for physical edges. CSS padding cannot be negative; use margin for outside spacing."
+      intro="Padding is the space inside an element, between its content and border. Use `p:*` for all sides, `p-x:*` / `p-y:*` for physical pairs, `p-a:*` / `p-c:*` for logical axes, `p-s:*` / `p-e:*` / `p-u:*` / `p-n:*` for logical edges, and `p-t:*` / `p-r:*` / `p-b:*` / `p-l:*` for physical edges. CSS padding cannot be negative; use margin for outside spacing."
       examplesNote="Each example focuses on one padding authoring form: all sides, physical pairs, logical axes, physical edges, logical edges, and supported value forms."
       reference={<PaddingTokenReference />}
       referenceNote={paddingReferenceNote}
@@ -1082,7 +1082,7 @@ export function MarginDemo() {
   return (
     <DemoCanvasWithReference
       title="margin"
-      intro="Margin creates outside space around an element. Use `m:*` for all sides, `m-x:*` / `m-y:*` for physical pairs, `m-a:*` / `m-c:*` for logical axes, `m-s:*` / `m-e:*` / `m-u:*` / `m-d:*` for logical edges, and `m-t:*` / `m-r:*` / `m-b:*` / `m-l:*` for physical edges. Margin also supports `auto` and negative values on the value side."
+      intro="Margin creates outside space around an element. Use `m:*` for all sides, `m-x:*` / `m-y:*` for physical pairs, `m-a:*` / `m-c:*` for logical axes, `m-s:*` / `m-e:*` / `m-u:*` / `m-n:*` for logical edges, and `m-t:*` / `m-r:*` / `m-b:*` / `m-l:*` for physical edges. Margin also supports `auto` and negative values on the value side."
       examplesNote="Each example focuses on one margin authoring form: all sides, physical pairs, logical axes, physical edges, logical edges, and supported value forms."
       reference={<MarginTokenReference />}
       referenceNote={marginReferenceNote}

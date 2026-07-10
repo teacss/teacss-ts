@@ -114,7 +114,8 @@ describe("scroll-margin", () => {
   assertRule("scroll-m-s:4", ".scroll-m-s\\:4{scroll-margin-inline-start:calc(var(--spacing) * 4);}");
   assertRule("scroll-m-e:4", ".scroll-m-e\\:4{scroll-margin-inline-end:calc(var(--spacing) * 4);}");
   assertRule("scroll-m-u:4", ".scroll-m-u\\:4{scroll-margin-block-start:calc(var(--spacing) * 4);}");
-  assertRule("scroll-m-d:4", ".scroll-m-d\\:4{scroll-margin-block-end:calc(var(--spacing) * 4);}");
+  assertRule("scroll-m-n:4", ".scroll-m-n\\:4{scroll-margin-block-end:calc(var(--spacing) * 4);}");
+  assertRule("scroll-m-d:4", "");
   assertRule("scroll-m:0", ".scroll-m\\:0{scroll-margin:0;}");
   assertRule("scroll-m:-4", ".scroll-m\\:-4{scroll-margin:calc(var(--spacing) * -4);}");
   assertRule("scroll-m:1/2", ".scroll-m\\:1\\/2{scroll-margin:calc(var(--spacing) * 0.5);}");
@@ -150,7 +151,8 @@ describe("scroll-padding", () => {
   assertRule("scroll-p-s:4", ".scroll-p-s\\:4{scroll-padding-inline-start:calc(var(--spacing) * 4);}");
   assertRule("scroll-p-e:4", ".scroll-p-e\\:4{scroll-padding-inline-end:calc(var(--spacing) * 4);}");
   assertRule("scroll-p-u:4", ".scroll-p-u\\:4{scroll-padding-block-start:calc(var(--spacing) * 4);}");
-  assertRule("scroll-p-d:4", ".scroll-p-d\\:4{scroll-padding-block-end:calc(var(--spacing) * 4);}");
+  assertRule("scroll-p-n:4", ".scroll-p-n\\:4{scroll-padding-block-end:calc(var(--spacing) * 4);}");
+  assertRule("scroll-p-d:4", "");
   assertRule("scroll-p:0", ".scroll-p\\:0{scroll-padding:0;}");
   assertRule("scroll-p:1/2", ".scroll-p\\:1\\/2{scroll-padding:calc(var(--spacing) * 0.5);}");
   assertRule("scroll-p:[10px]", ".scroll-p\\:\\[10px\\]{scroll-padding:10px;}");

@@ -1133,7 +1133,7 @@ export function OverflowAnchorDemo() {
 }
 
 function overflowClipMarginGuideStyles(className: string): CSSProperties[] {
-  const direction = /^overflow-m(?:-(x|y|a|c|s|e|u|d|t|r|b|l))?:/.exec(className)?.[1] ?? "";
+  const direction = /^overflow-m(?:-(x|y|a|c|s|e|u|n|t|r|b|l))?:/.exec(className)?.[1] ?? "";
   const base: CSSProperties = { position: "absolute", background: "#f59e0b", borderRadius: 2, opacity: 0.85, pointerEvents: "none" };
   const leftSide = { ...base, top: 6, bottom: 6, left: 5, width: 4 };
   const rightSide = { ...base, top: 6, bottom: 6, right: 5, width: 4 };
@@ -1150,7 +1150,7 @@ function overflowClipMarginGuideStyles(className: string): CSSProperties[] {
   if (direction === "s") return [inlineStart];
   if (direction === "e") return [inlineEnd];
   if (direction === "u") return [blockStart];
-  if (direction === "d") return [blockEnd];
+  if (direction === "n") return [blockEnd];
   if (direction === "l") return [leftSide];
   if (direction === "r") return [rightSide];
   if (direction === "t") return [topSide];
@@ -1224,12 +1224,12 @@ export function OverflowClipMarginDemo() {
           <OverflowClipMarginSample className="overflow-m-c:4">logical block</OverflowClipMarginSample>
         </div>
       </DemoSection>
-      <DemoSection label="Logical edges" note="Logical edge prefixes match spacing: s/e are inline-start/end, and u/d are block-start/end.">
+      <DemoSection label="Logical edges" note="Logical edge prefixes match spacing: s/e are inline-start/end, and u/n are block-start/end.">
         <div className={demoSampleGridClassName}>
           <OverflowClipMarginSample className="overflow-m-s:4">inline start</OverflowClipMarginSample>
           <OverflowClipMarginSample className="overflow-m-e:4">inline end</OverflowClipMarginSample>
           <OverflowClipMarginSample className="overflow-m-u:4">block start</OverflowClipMarginSample>
-          <OverflowClipMarginSample className="overflow-m-d:4">block end</OverflowClipMarginSample>
+          <OverflowClipMarginSample className="overflow-m-n:4">block end</OverflowClipMarginSample>
         </div>
       </DemoSection>
       <DemoSection label="Physical edges" note="Physical side prefixes stay explicit for top, right, bottom, and left.">

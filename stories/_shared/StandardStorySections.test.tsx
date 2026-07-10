@@ -201,7 +201,7 @@ describe("StandardGeneratedTokenReference", () => {
       standardGeneratedReferenceRow("i:inherit", "inset:inherit;", "Inherits all inset edges."),
       standardGeneratedReferenceRow("i-t:unset", "top:unset;", "Unsets top."),
       standardGeneratedReferenceRow("i-e:revert", "inset-inline-end:revert;", "Reverts the inline end edge."),
-      standardGeneratedReferenceRow("i-d:unset", "inset-block-end:unset;", "Unsets the block end edge."),
+      standardGeneratedReferenceRow("i-n:unset", "inset-block-end:unset;", "Unsets the block end edge."),
     ];
 
     const html = renderToStaticMarkup(<StandardGeneratedTokenReference anchorPrefix="inset-test" property="inset" rows={rows} />);
@@ -218,7 +218,7 @@ describe("StandardGeneratedTokenReference", () => {
     expect(html.includes('data-reference-subgroup="i-s"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="i-e"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="i-u"')).toEqual(true);
-    expect(html.includes('data-reference-subgroup="i-d"')).toEqual(true);
+    expect(html.includes('data-reference-subgroup="i-n"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="start"')).toEqual(false);
     expect(html.includes(">left + right</p>")).toEqual(true);
     expect(html.includes(">top + bottom</p>")).toEqual(true);
@@ -233,7 +233,7 @@ describe("StandardGeneratedTokenReference", () => {
     expect(html.includes(">i-a</p>")).toEqual(false);
     expect(html.includes(">i-c</p>")).toEqual(false);
     expect(html.includes(">i-s</p>")).toEqual(false);
-    expect(html.includes(">i-d</p>")).toEqual(false);
+    expect(html.includes(">i-n</p>")).toEqual(false);
     expect(tokenListCount(html)).toEqual(13);
   });
 });

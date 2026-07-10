@@ -170,7 +170,7 @@ export const borders: Rule<Theme>[] = [
   ...makeStaticRules("corner-s-shape", constants.cornerShapeValues, { property: "corner-inline-start-shape" }),
   ...makeStaticRules("corner-e-shape", constants.cornerShapeValues, { property: "corner-inline-end-shape" }),
   ...makeStaticRules("corner-u-shape", constants.cornerShapeValues, { property: "corner-block-start-shape" }),
-  ...makeStaticRules("corner-d-shape", constants.cornerShapeValues, { property: "corner-block-end-shape" }),
+  ...makeStaticRules("corner-n-shape", constants.cornerShapeValues, { property: "corner-block-end-shape" }),
   ...makeStaticRules("corner-tl-shape", constants.cornerShapeValues, { property: "corner-top-left-shape" }),
   ...makeStaticRules("corner-tr-shape", constants.cornerShapeValues, { property: "corner-top-right-shape" }),
   ...makeStaticRules("corner-br-shape", constants.cornerShapeValues, { property: "corner-bottom-right-shape" }),
@@ -187,7 +187,7 @@ export const borders: Rule<Theme>[] = [
   ...makeStaticRules("corner-s", constants.cornerShapeValues, { property: "corner-inline-start" }),
   ...makeStaticRules("corner-e", constants.cornerShapeValues, { property: "corner-inline-end" }),
   ...makeStaticRules("corner-u", constants.cornerShapeValues, { property: "corner-block-start" }),
-  ...makeStaticRules("corner-d", constants.cornerShapeValues, { property: "corner-block-end" }),
+  ...makeStaticRules("corner-n", constants.cornerShapeValues, { property: "corner-block-end" }),
   ...makeStaticRules("corner-tl", constants.cornerShapeValues, { property: "corner-top-left" }),
   ...makeStaticRules("corner-tr", constants.cornerShapeValues, { property: "corner-top-right" }),
   ...makeStaticRules("corner-br", constants.cornerShapeValues, { property: "corner-bottom-right" }),
@@ -199,21 +199,21 @@ export const borders: Rule<Theme>[] = [
 
   // `border-width:`/`border-t-width:` etc — spacing / px / arbitrary / $var / global.
   [
-    /^border(?:-((?:x|y|a|c|s|e|u|d|t|r|b|l)?))?-width:(.+)$/,
+    /^border(?:-((?:x|y|a|c|s|e|u|n|t|r|b|l)?))?-width:(.+)$/,
     (([, direction = "", value]: string[], { theme }: RuleContext<Theme>) => {
       if (!isDirectionKey(direction)) return;
       const width = resolveThemeVariable(theme, "spacing", value) ?? h.bracket.cssvar.global.px(value);
       return width == null ? undefined : borderPropertyDeclaration(direction, "width", width);
     }) as never,
-    { autocomplete: ["border-width:<num>", "border-(x|y|a|c|s|e|u|d|t|r|b|l)-width:<num>"] },
+    { autocomplete: ["border-width:<num>", "border-(x|y|a|c|s|e|u|n|t|r|b|l)-width:<num>"] },
   ],
   // `border-style:`/`border-t-style:` etc — enum keyword / arbitrary / $var / global.
-  [/^border(?:-((?:x|y|a|c|s|e|u|d|t|r|b|l)?))?-style:(.+)$/, (([, direction = "", value]: string[]) => (isDirectionKey(direction) ? globalValueDeclarations(borderPropertyNames(direction, "style"), value) : undefined)) as never, { autocomplete: ["border-style:[]", "border-(x|y|a|c|s|e|u|d|t|r|b|l)-style:[]"] }],
-  [/^border(?:-((?:x|y|a|c|s|e|u|d|t|r|b|l)?))?-color:(.+)$/, (([, direction = "", value]: string[], ctx: RuleContext<Theme>) => borderColorDeclaration(direction, value, ctx)) as never, { autocomplete: ["border-color:$colors", "border-(x|y|a|c|s|e|u|d|t|r|b|l)-color:$colors"] }],
+  [/^border(?:-((?:x|y|a|c|s|e|u|n|t|r|b|l)?))?-style:(.+)$/, (([, direction = "", value]: string[]) => (isDirectionKey(direction) ? globalValueDeclarations(borderPropertyNames(direction, "style"), value) : undefined)) as never, { autocomplete: ["border-style:[]", "border-(x|y|a|c|s|e|u|n|t|r|b|l)-style:[]"] }],
+  [/^border(?:-((?:x|y|a|c|s|e|u|n|t|r|b|l)?))?-color:(.+)$/, (([, direction = "", value]: string[], ctx: RuleContext<Theme>) => borderColorDeclaration(direction, value, ctx)) as never, { autocomplete: ["border-color:$colors", "border-(x|y|a|c|s|e|u|n|t|r|b|l)-color:$colors"] }],
   // `border:` / `border-<dir>:` raw shorthand escape — only `[…]` / `$var` / globals resolve (single values
   // no longer dispatch; use `border-width:` / `border-style:` / `border-color:`).
   [/^border:(.+)$/, ([, value]) => globalValueDeclaration("border", value), { autocomplete: "border:[]" }],
-  [/^border-(x|y|a|c|s|e|u|d|t|r|b|l):(.+)$/, (([, direction, value]: string[]) => (isDirectionKey(direction) ? globalValueDeclarations(borderPropertyPrefixes(direction), value) : undefined)) as never, { autocomplete: "border-(x|y|a|c|s|e|u|d|t|r|b|l):[]" }],
+  [/^border-(x|y|a|c|s|e|u|n|t|r|b|l):(.+)$/, (([, direction, value]: string[]) => (isDirectionKey(direction) ? globalValueDeclarations(borderPropertyPrefixes(direction), value) : undefined)) as never, { autocomplete: "border-(x|y|a|c|s|e|u|n|t|r|b|l):[]" }],
 
   // ── CSS Borders 4 corner-shape / corner / border-shape ─────────────────────
   // Direct W3C property prefixes. Multi-value shorthand syntax uses `[...]` so spaces
@@ -221,12 +221,12 @@ export const borders: Rule<Theme>[] = [
   [/^border-shape:(.+)$/, ([, value]) => globalValueDeclaration("border-shape", value), { autocomplete: "border-shape:[circle(50%)]" }],
   [/^corner-shape:(.+)$/, ([, value]) => propertyDeclaration("corner-shape", cornerShapeValue(value)), { autocomplete: ["corner-shape:[]", "corner-shape:$cornerShape"] }],
   [
-    /^corner-(t|r|b|l|s|e|u|d)-shape:(.+)$/,
+    /^corner-(t|r|b|l|s|e|u|n)-shape:(.+)$/,
     (([, side, value]: string[]) => {
       const shape = cornerShapeValue(value);
       return cornerDeclaration(CORNER_SIDE_PROPERTY_BY_KEY, side, shape, "-shape");
     }) as never,
-    { autocomplete: "corner-(t|r|b|l|s|e|u|d)-shape:$cornerShape" },
+    { autocomplete: "corner-(t|r|b|l|s|e|u|n)-shape:$cornerShape" },
   ],
   [
     /^corner-(tl|tr|br|bl|ss|se|es|ee)-shape:(.+)$/,
@@ -245,12 +245,12 @@ export const borders: Rule<Theme>[] = [
     { autocomplete: ["corner:$radius", "corner:[]"] },
   ],
   [
-    /^corner-(t|r|b|l|s|e|u|d):(.+)$/,
+    /^corner-(t|r|b|l|s|e|u|n):(.+)$/,
     (([, side, value]: string[], { theme }: RuleContext<Theme>) => {
       const cornerResult = cornerValue(value, theme);
       return cornerDeclaration(CORNER_SIDE_PROPERTY_BY_KEY, side, cornerResult);
     }) as never,
-    { autocomplete: "corner-(t|r|b|l|s|e|u|d):[]" },
+    { autocomplete: "corner-(t|r|b|l|s|e|u|n):[]" },
   ],
   [
     /^corner-(tl|tr|br|bl|ss|se|es|ee):(.+)$/,
@@ -265,14 +265,14 @@ export const borders: Rule<Theme>[] = [
   // Side tokens emit the two browser-supported corner longhands they own;
   // corner tokens emit the corresponding single corner longhand.
   [
-    /^radius(?:-(t|r|b|l|tl|tr|br|bl|s|e|u|d|ss|se|es|ee))?:(.+)$/,
+    /^radius(?:-(t|r|b|l|tl|tr|br|bl|s|e|u|n|ss|se|es|ee))?:(.+)$/,
     (([, suffix, value]: string[], { theme }: RuleContext<Theme>) => {
       const radius = radiusValue(value, theme);
       if (radius == null) return;
       if (!suffix) return { "border-radius": radius };
       return radiusDeclarationsForSuffix(suffix, radius);
     }) as never,
-    { autocomplete: ["radius:$radius", "radius:full", "radius:none", "radius-(t|r|b|l|tl|tr|br|bl|s|e|u|d|ss|se|es|ee):$radius"] },
+    { autocomplete: ["radius:$radius", "radius:full", "radius:none", "radius-(t|r|b|l|tl|tr|br|bl|s|e|u|n|ss|se|es|ee):$radius"] },
   ],
 
   // ── border-image (source / slice / width / outset / repeat + shorthand) ──────

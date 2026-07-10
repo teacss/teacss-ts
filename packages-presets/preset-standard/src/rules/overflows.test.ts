@@ -57,7 +57,8 @@ describe("overflow-anchor / overflow-m", () => {
   assertRule("overflow-m-u:content-box", ".overflow-m-u\\:content-box{overflow-clip-margin-block-start:content-box;}");
   assertRule("overflow-m-e:[1rem]", ".overflow-m-e\\:\\[1rem\\]{overflow-clip-margin-inline-end:1rem;}");
   assertRule("overflow-m-s:5", ".overflow-m-s\\:5{overflow-clip-margin-inline-start:5px;}");
-  assertRule("overflow-m-d:inherit", ".overflow-m-d\\:inherit{overflow-clip-margin-block-end:inherit;}");
+  assertRule("overflow-m-n:inherit", ".overflow-m-n\\:inherit{overflow-clip-margin-block-end:inherit;}");
+  assertRule("overflow-m-d:inherit", "");
   assertRule("overflow-m-t:$m", ".overflow-m-t\\:\\$m{overflow-clip-margin-top:var(--m);}");
   assertRule("overflow-m-l:inherit", ".overflow-m-l\\:inherit{overflow-clip-margin-left:inherit;}");
   assertRule("overflow-clip-margin:5", "");

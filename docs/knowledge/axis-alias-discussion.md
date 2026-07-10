@@ -2,7 +2,7 @@
 
 状态:discussion draft / not finalized / not implementation spec
 
-日期:2026-07-08
+日期:2026-07-10
 
 范围:这份文档记录 TeaCSS 方向缩写体系的重新讨论稿。它不是 spec,不要求立即改代码、测试、Storybook、skills 或 generated vocabulary。等方向最终定稿后,再从这里拆分成 `docs/specs/` 中可验证、可实现的行为合同。
 
@@ -32,7 +32,7 @@ TeaCSS 的方向缩写应当让人和 LLM 都能稳定预测输出。当前讨�
 | `s` | logical inline-start edge |
 | `e` | logical inline-end edge |
 | `u` | logical block-start edge |
-| `d` | logical block-end edge |
+| `n` | logical block-end edge |
 
 `c` 表示 writing-mode 意义上的 logical block axis,不是 flexbox 的 cross axis。`a/c` 是 logical axis 方向码;如果某个 family 已经采用 logical axis shorthand,就使用 `a/c`,不再保留 parallel `inline` / `block` property-side alias。
 
@@ -67,7 +67,7 @@ scroll-snap-type:a-mandatory
 scroll-snap-type:c-proximity
 ```
 
-Property side 也不是机械替换所有 `inline` / `block` 字符串。凡是 CSS value side 或 CSS 专有 property term,默认不做方向码替换;只有 TeaCSS family 自己定义的方向段才使用 `x/y/a/c/t/r/b/l/s/e/u/d`。
+Property side 也不是机械替换所有 `inline` / `block` 字符串。凡是 CSS value side 或 CSS 专有 property term,默认不做方向码替换;只有 TeaCSS family 自己定义的方向段才使用 `x/y/a/c/t/r/b/l/s/e/u/n`。
 
 也就是说,只有当 `inline` / `block` 是某个 TeaCSS family 的方向段时,才替换成 `a` / `c`。如果它是 CSS property 名自身的稳定术语,保留原名:
 
@@ -115,11 +115,11 @@ m-l:4 = margin-left
 p-s:4 = padding-inline-start
 p-e:4 = padding-inline-end
 p-u:4 = padding-block-start
-p-d:4 = padding-block-end
+p-n:4 = padding-block-end
 m-s:4 = margin-inline-start
 m-e:4 = margin-inline-end
 m-u:4 = margin-block-start
-m-d:4 = margin-block-end
+m-n:4 = margin-block-end
 ```
 
 Child spacing 是 axis utility,不是 single-edge utility:
@@ -137,7 +137,7 @@ space-c:4 = logical block-axis child spacing
 space-s:
 space-e:
 space-u:
-space-d:
+space-n:
 ```
 
 ## Sizing
@@ -202,7 +202,7 @@ i-l:4 = left
 i-s:4 = inset-inline-start
 i-e:4 = inset-inline-end
 i-u:4 = inset-block-start
-i-d:4 = inset-block-end
+i-n:4 = inset-block-end
 ```
 
 注意 CSS 没有 `inset-left` / `inset-right` / `inset-top` / `inset-bottom` 属性。`i-t:` / `i-r:` / `i-b:` / `i-l:` 输出 positioned physical properties `top` / `right` / `bottom` / `left`。
@@ -224,7 +224,7 @@ scroll-m-l:4 = scroll-margin-left
 scroll-m-s:4 = scroll-margin-inline-start
 scroll-m-e:4 = scroll-margin-inline-end
 scroll-m-u:4 = scroll-margin-block-start
-scroll-m-d:4 = scroll-margin-block-end
+scroll-m-n:4 = scroll-margin-block-end
 ```
 
 ```txt
@@ -240,7 +240,7 @@ scroll-p-l:4 = scroll-padding-left
 scroll-p-s:4 = scroll-padding-inline-start
 scroll-p-e:4 = scroll-padding-inline-end
 scroll-p-u:4 = scroll-padding-block-start
-scroll-p-d:4 = scroll-padding-block-end
+scroll-p-n:4 = scroll-padding-block-end
 ```
 
 ## Overflow Clip Margin
@@ -262,7 +262,7 @@ overflow-m-l:4 = physical left edge
 overflow-m-s:4 = logical inline-start edge
 overflow-m-e:4 = logical inline-end edge
 overflow-m-u:4 = logical block-start edge
-overflow-m-d:4 = logical block-end edge
+overflow-m-n:4 = logical block-end edge
 ```
 
 后续 spec 需要逐项确认底层 CSS longhand / generated CSS 的准确属性名和当前实现边界。
@@ -284,7 +284,7 @@ border-l = border-left
 border-s = border-inline-start
 border-e = border-inline-end
 border-u = border-block-start
-border-d = border-block-end
+border-n = border-block-end
 ```
 
 Facet token 使用 `border-<direction>-<facet>:` 词序:
@@ -299,10 +299,10 @@ border-r-style:
 border-s-width:
 border-e-color:
 border-u-style:
-border-d-width:
+border-n-width:
 ```
 
-不使用 `border-width-s:` / `border-color-d:` 这种 facet-before-direction 词序。
+不使用 `border-width-s:` / `border-color-n:` 这种 facet-before-direction 词序。
 
 ## Radius
 
@@ -328,7 +328,7 @@ radius-l:4 = physical left side corners
 radius-s:4 = logical inline-start side corners
 radius-e:4 = logical inline-end side corners
 radius-u:4 = logical block-start side corners
-radius-d:4 = logical block-end side corners
+radius-n:4 = logical block-end side corners
 
 radius-tl:4 = border-top-left-radius
 radius-tr:4 = border-top-right-radius
@@ -374,7 +374,7 @@ corner-l:4 = corner-left
 corner-s:4 = corner-inline-start
 corner-e:4 = corner-inline-end
 corner-u:4 = corner-block-start
-corner-d:4 = corner-block-end
+corner-n:4 = corner-block-end
 
 corner-tl:4 = corner-top-left
 corner-tr:4 = corner-top-right
@@ -398,7 +398,7 @@ corner-l-shape:round = corner-left-shape
 corner-s-shape:round = corner-inline-start-shape
 corner-e-shape:round = corner-inline-end-shape
 corner-u-shape:round = corner-block-start-shape
-corner-d-shape:round = corner-block-end-shape
+corner-n-shape:round = corner-block-end-shape
 
 corner-tl-shape:round = corner-top-left-shape
 corner-tr-shape:round = corner-top-right-shape
@@ -629,11 +629,11 @@ nav-left:
 ```txt
 nav-u:
 nav-r:
-nav-d:
+nav-n:
 nav-l:
 ```
 
-Reason: `nav-up/right/down/left` 是 CSS spatial navigation 的 property term,不是 TeaCSS family 自己定义的方向段。尤其 `u/d` 在 TeaCSS 方向码中已经表示 logical block-start / block-end,不能拿来表达 physical up / down。
+Reason: `nav-up/right/down/left` 是 CSS spatial navigation 的 property term,不是 TeaCSS family 自己定义的方向段。尤其 `u/n` 在 TeaCSS 方向码中已经表示 logical block-start / block-end,不能拿来表达 physical up / down。
 
 ## Mask Edge Gradients
 
@@ -788,7 +788,7 @@ Reason: 这些 family 的方向词是 CSS value grammar 的一部分,或是 CSS 
 默认策略是 single canonical spelling:
 
 - 每个 family 只保留一个 canonical direction spelling。
-- 当 property-side 方向段采用 `x/y/a/c/t/r/b/l/s/e/u/d` 时,不保留完整方向词作为并行 alias。
+- 当 property-side 方向段采用 `x/y/a/c/t/r/b/l/s/e/u/n` 时,不保留完整方向词作为并行 alias。
 - 例外只在对应 family 小节或后续 spec 明确批准。
 
 ## Migration Spec / Tests / Storybook Scope
@@ -808,7 +808,7 @@ Reason: 这些 family 的方向词是 CSS value grammar 的一部分,或是 CSS 
 建议拆成以下 specs:
 
 1. Direction foundation
-   - Target: `x/y` 固定为 physical axis / pair,`a/c` 固定为 logical axis,`t/r/b/l` 固定为 physical edge,`s/e/u/d` 固定为 logical edge。
+   - Target: `x/y` 固定为 physical axis / pair,`a/c` 固定为 logical axis,`t/r/b/l` 固定为 physical edge,`s/e/u/n` 固定为 logical edge。
    - Rule scope: shared direction maps、direction conflict maps、spacing-size direction helper、merge conflict helpers。
    - Remove:任何把 `x/y` 当成 inline / block 默认语义的共享 helper。
    - Tests:helper-level 或 representative rule-level tests 证明 `x/y` 默认不再输出 inline / block,支持 logical axis 的 family 通过 `a/c` 输出 inline / block。
@@ -834,7 +834,7 @@ Reason: 这些 family 的方向词是 CSS value grammar 的一部分,或是 CSS 
 4. Borders, radius, corner
    - Target:border line / width / style / color 使用完整方向码和 `border-<direction>-<facet>:` 词序;`radius`、`corner`、`corner-shape` 只提供 all / side / corner,不提供 axis token。
    - Rule scope:`borders.ts` 及其 tests,如果 corner 规则拆在其他文件则同 spec 覆盖。
-   - Remove:`border-width-s` / `border-color-d` 这类 facet-before-direction spelling,以及 `radius-x/y/a/c`、`corner-x/y/a/c`、`corner-x/y/a/c-shape`。
+   - Remove:`border-width-s` / `border-color-n` 这类 facet-before-direction spelling,以及 `radius-x/y/a/c`、`corner-x/y/a/c`、`corner-x/y/a/c-shape`。
    - Tests:`borders.test.ts` 覆盖 border direction facets、merge、radius side / corner、corner side / corner、corner-shape side / corner 和 removed axis tokens。
    - Test cleanup:实现后删除多余测试案例,保留 canonical border / radius / corner 行为覆盖,移除旧词序和 axis-token 重复覆盖。
    - Storybook:更新 `stories/borders`;Token reference 分组标题使用对应 CSS property,例如 `border-inline`、`border-block`、`border-start-start-radius`、`corner-inline-start-shape`。

@@ -7,7 +7,7 @@ export const directionMap = {
   s: ["-inline-start"],
   e: ["-inline-end"],
   u: ["-block-start"],
-  d: ["-block-end"],
+  n: ["-block-end"],
   t: ["-top"],
   r: ["-right"],
   b: ["-bottom"],
@@ -17,7 +17,7 @@ export type DirectionKey = keyof typeof directionMap;
 
 export type DirectionConflictSide = "top" | "right" | "bottom" | "left" | "inline-start" | "inline-end" | "block-start" | "block-end";
 
-export const directionKeys = ["", "x", "y", "a", "c", "s", "e", "u", "d", "t", "r", "b", "l"] as const satisfies readonly DirectionKey[];
+export const directionKeys = ["", "x", "y", "a", "c", "s", "e", "u", "n", "t", "r", "b", "l"] as const satisfies readonly DirectionKey[];
 
 export function isDirectionKey(value: string): value is DirectionKey {
   return value in directionMap;
@@ -32,7 +32,7 @@ export const directionConflictMap: Record<DirectionKey, readonly DirectionConfli
   s: ["inline-start"],
   e: ["inline-end"],
   u: ["block-start"],
-  d: ["block-end"],
+  n: ["block-end"],
   t: ["top"],
   r: ["right"],
   b: ["bottom"],
@@ -48,7 +48,7 @@ export const insetEdgeMap: Record<DirectionKey, string[]> = {
   s: ["inset-inline-start"],
   e: ["inset-inline-end"],
   u: ["inset-block-start"],
-  d: ["inset-block-end"],
+  n: ["inset-block-end"],
   t: ["top"],
   r: ["right"],
   b: ["bottom"],
@@ -86,7 +86,7 @@ export const cornerMap: Record<string, string[]> = {
   ee: ["-end-end"],
 };
 
-export const radiusConflictKeys = ["", "t", "r", "b", "l", "tl", "tr", "br", "bl", "s", "e", "u", "d", "ss", "se", "es", "ee"] as const;
+export const radiusConflictKeys = ["", "t", "r", "b", "l", "tl", "tr", "br", "bl", "s", "e", "u", "n", "ss", "se", "es", "ee"] as const;
 
 const radiusConflictOrder = ["top-left", "top-right", "bottom-right", "bottom-left", "start-start", "start-end", "end-start", "end-end"];
 const radiusConflictMap: Record<string, string[]> = {
@@ -102,7 +102,7 @@ const radiusConflictMap: Record<string, string[]> = {
   s: ["start-start", "end-start"],
   e: ["start-end", "end-end"],
   u: ["start-start", "start-end"],
-  d: ["end-start", "end-end"],
+  n: ["end-start", "end-end"],
   ss: ["start-start"],
   se: ["start-end"],
   es: ["end-start"],

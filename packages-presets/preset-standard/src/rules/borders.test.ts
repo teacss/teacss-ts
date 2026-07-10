@@ -18,7 +18,8 @@ describe("border bare shorthand — full + every direction", () => {
   assertPrimitives("border-s", ".border-s{border-inline-start:1px solid var(--color-border, #D9D9D9);}");
   assertPrimitives("border-e", ".border-e{border-inline-end:1px solid var(--color-border, #D9D9D9);}");
   assertPrimitives("border-u", ".border-u{border-block-start:1px solid var(--color-border, #D9D9D9);}");
-  assertPrimitives("border-d", ".border-d{border-block-end:1px solid var(--color-border, #D9D9D9);}");
+  assertPrimitives("border-n", ".border-n{border-block-end:1px solid var(--color-border, #D9D9D9);}");
+  assertPrimitives("border-d", "");
 
   assertMerge(["border", "border-x-width:2"], "border border-x-width:2");
   assertMerge(["border-x-width:2", "border"], "border-x-width:2 border");
@@ -68,7 +69,8 @@ describe("border-<dir>: directional shorthand escape — only []/$var/global res
   assertRule("border-s:[2px]", ".border-s\\:\\[2px\\]{border-inline-start:2px;}");
   assertRule("border-e:$x", ".border-e\\:\\$x{border-inline-end:var(--x);}");
   assertRule("border-u:[2px]", ".border-u\\:\\[2px\\]{border-block-start:2px;}");
-  assertRule("border-d:inherit", ".border-d\\:inherit{border-block-end:inherit;}");
+  assertRule("border-n:inherit", ".border-n\\:inherit{border-block-end:inherit;}");
+  assertRule("border-d:inherit", "");
   assertRule("border-t:2", "");
 
   assertMerge(["border-t:[2px_solid_red]", "border-t-width:4"], "border-t:[2px_solid_red] border-t-width:4");
@@ -98,15 +100,19 @@ describe("border width/style/color explicit escapes — every direction", () => 
   assertRule("border-s-width:1x", ".border-s-width\\:1x{border-inline-start-width:var(--spacing-1x);}");
   assertRule("border-e-width:inherit", ".border-e-width\\:inherit{border-inline-end-width:inherit;}");
   assertRule("border-u-width:$x", ".border-u-width\\:\\$x{border-block-start-width:var(--x);}");
-  assertRule("border-d-width:$x", ".border-d-width\\:\\$x{border-block-end-width:var(--x);}");
+  assertRule("border-n-width:$x", ".border-n-width\\:\\$x{border-block-end-width:var(--x);}");
+  assertRule("border-d-width:$x", "");
   assertRule("border-t-style:dashed", ".border-t-style\\:dashed{border-top-style:dashed;}");
   assertRule("border-x-style:$x", ".border-x-style\\:\\$x{border-left-style:var(--x);border-right-style:var(--x);}");
   assertRule("border-a-style:$x", ".border-a-style\\:\\$x{border-inline-style:var(--x);}");
   assertRule("border-u-style:dotted", ".border-u-style\\:dotted{border-block-start-style:dotted;}");
+  assertRule("border-n-style:dotted", ".border-n-style\\:dotted{border-block-end-style:dotted;}");
+  assertRule("border-d-style:dotted", "");
   assertRule("border-t-color:blue-800", ".border-t-color\\:blue-800{border-top-color:var(--color-blue-800);}");
   assertRule("border-x-color:blue", ".border-x-color\\:blue{border-left-color:blue;border-right-color:blue;}");
   assertRule("border-a-color:blue", ".border-a-color\\:blue{border-inline-color:blue;}");
-  assertRule("border-d-color:[#abc]", ".border-d-color\\:\\[\\#abc\\]{border-block-end-color:#abc;}");
+  assertRule("border-n-color:[#abc]", ".border-n-color\\:\\[\\#abc\\]{border-block-end-color:#abc;}");
+  assertRule("border-d-color:[#abc]", "");
 
   assertMerge(["border-width:1", "border-x-width:2"], "border-width:1 border-x-width:2");
   assertMerge(["border-x-width:2", "border-width:1"], "border-width:1");
@@ -195,7 +201,8 @@ describe("border-radius (radius family)", () => {
   assertRule("radius-s:2x", ".radius-s\\:2x{border-start-start-radius:var(--radius-2x);border-end-start-radius:var(--radius-2x);}");
   assertRule("radius-e:$edge-radius", ".radius-e\\:\\$edge-radius{border-start-end-radius:var(--edge-radius);border-end-end-radius:var(--edge-radius);}");
   assertRule("radius-u:[10px_20px/30px_40px]", ".radius-u\\:\\[10px_20px\\/30px_40px\\]{border-start-start-radius:10px 30px;border-start-end-radius:20px 40px;}");
-  assertRule("radius-d:2x", ".radius-d\\:2x{border-end-start-radius:var(--radius-2x);border-end-end-radius:var(--radius-2x);}");
+  assertRule("radius-n:2x", ".radius-n\\:2x{border-end-start-radius:var(--radius-2x);border-end-end-radius:var(--radius-2x);}");
+  assertRule("radius-d:2x", "");
 
   assertRule("radius-tl:1x", ".radius-tl\\:1x{border-top-left-radius:var(--radius-1x);}");
   assertRule("radius-tr:1x", ".radius-tr\\:1x{border-top-right-radius:var(--radius-1x);}");
@@ -230,6 +237,8 @@ describe("CSS Borders 4 corner shape, corner, and border-shape", () => {
   assertRule("corner-t-shape:scoop", ".corner-t-shape\\:scoop{corner-top-shape:scoop;}");
   assertRule("corner-r-shape:[round_bevel]", ".corner-r-shape\\:\\[round_bevel\\]{corner-right-shape:round bevel;}");
   assertRule("corner-u-shape:notch", ".corner-u-shape\\:notch{corner-block-start-shape:notch;}");
+  assertRule("corner-n-shape:scoop", ".corner-n-shape\\:scoop{corner-block-end-shape:scoop;}");
+  assertRule("corner-d-shape:scoop", "");
   assertRule("corner-e-shape:[squircle_square]", ".corner-e-shape\\:\\[squircle_square\\]{corner-inline-end-shape:squircle square;}");
   assertRule("corner-tl-shape:superellipse(2)", ".corner-tl-shape\\:superellipse\\(2\\){corner-top-left-shape:superellipse(2);}");
   assertRule("corner-br-shape:[superellipse(-1)]", ".corner-br-shape\\:\\[superellipse\\(-1\\)\\]{corner-bottom-right-shape:superellipse(-1);}");
@@ -250,6 +259,8 @@ describe("CSS Borders 4 corner shape, corner, and border-shape", () => {
   assertRule("corner:inherit", ".corner\\:inherit{corner:inherit;}");
   assertRule("corner-t:[10px_20px_scoop_notch]", ".corner-t\\:\\[10px_20px_scoop_notch\\]{corner-top:10px 20px scoop notch;}");
   assertRule("corner-s:2x", ".corner-s\\:2x{corner-inline-start:var(--radius-2x);}");
+  assertRule("corner-n:2x", ".corner-n\\:2x{corner-block-end:var(--radius-2x);}");
+  assertRule("corner-d:2x", "");
   assertRule("corner-ss:2x", ".corner-ss\\:2x{corner-start-start:var(--radius-2x);}");
   assertRule("corner-se:[12px_superellipse(2)]", ".corner-se\\:\\[12px_superellipse\\(2\\)\\]{corner-start-end:12px superellipse(2);}");
   assertRule("corner-es:bevel", ".corner-es\\:bevel{corner-end-start:bevel;}");

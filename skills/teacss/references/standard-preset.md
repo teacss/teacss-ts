@@ -103,7 +103,7 @@ text-color:$ink|black
 Spacing and many size rules consume the spacing scale:
 
 ```txt
-p:4 p-x:4 p-y:2 p-a:4 p-c:2 p-t:1 p-b:1 p-s:2 p-d:2
+p:4 p-x:4 p-y:2 p-a:4 p-c:2 p-t:1 p-b:1 p-s:2 p-n:2
 m:4 m-x:auto m-a:auto m-t:-2 m-s:4
 space-x:4 space-y:2 space-a:4 space-c:2 space-x:reverse
 i:4 i-x:4 i-y:2 i-a:4 i-c:2 i-s:1x i-t:4
@@ -119,9 +119,9 @@ write left + right, while `p-y:` / `m-y:` write top + bottom. `a` / `c`
 mean logical inline / block axes: use `p-a:` / `p-c:`, `m-a:` / `m-c:`,
 `i-a:` / `i-c:`, and `a-size:` / `c-size:` for logical-axis output.
 Logical edges use `s` /
-`e` / `u` / `d` for inline-start / inline-end / block-start / block-end:
-`p-s:`, `p-e:`, `p-u:`, `p-d:`, `m-s:`, `m-e:`,
-`m-u:`, `m-d:`. Physical sides use family + hyphen + edge, with `t` / `r` /
+`e` / `u` / `n` for inline-start / inline-end / block-start / block-end:
+`p-s:`, `p-e:`, `p-u:`, `p-n:`, `m-s:`, `m-e:`,
+`m-u:`, `m-n:`. Physical sides use family + hyphen + edge, with `t` / `r` /
 `b` / `l` for top / right / bottom / left: `p-t:`, `p-r:`, `m-b:`, `m-l:`.
 Compact physical edge aliases such as `pt:` or `mt:` are not part of the
 standard preset.
@@ -133,7 +133,7 @@ same axis.
 
 Inside the inset spacing family, logical tokens use compact `i` syntax with the same axis contract:
 `i-a:`, `i-c:`, `i-s:`, `i-e:`, `i-u:`, and
-`i-d:`. Physical positioned pairs use `i-x:` / `i-y:`, and physical edges use `i-t:`, `i-r:`,
+`i-n:`. Physical positioned pairs use `i-x:` / `i-y:`, and physical edges use `i-t:`, `i-r:`,
 `i-b:`, and `i-l:`. Direct CSS property tokens `top:`, `right:`,
 `bottom:`, and `left:` are not supported.
 
@@ -141,8 +141,8 @@ The same direction contract is used by helper-backed directional families such
 as border lines, overflow clip margin, scroll margin, and scroll padding:
 `border-a-width:`, `border-c-style:`, `border-s-width:`, `border-e-style:`,
 `border-u-color:`, `overflow-m-a:`, `overflow-m-c:`, `overflow-m-s:`,
-`overflow-m-d:`, `scroll-m-a:`, `scroll-m-c:`, `scroll-m-s:`, `scroll-m-e:`,
-`scroll-p-a:`, `scroll-p-c:`, `scroll-p-s:`, and `scroll-p-d:`. Older helper-level logical abbreviations such
+`overflow-m-n:`, `scroll-m-a:`, `scroll-m-c:`, `scroll-m-s:`, `scroll-m-e:`,
+`scroll-p-a:`, `scroll-p-c:`, `scroll-p-s:`, and `scroll-p-n:`. Older helper-level logical abbreviations such
 as `border-is:`, `overflow-mie:`, `overflow-ms:`, `scroll-mis:`, and `scroll-pbe:` are not
 standard preset aliases.
 
