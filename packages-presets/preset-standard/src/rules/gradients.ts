@@ -6,6 +6,7 @@ import type { Theme } from "../types";
 const GRADIENT_TYPES = ["linear", "radial", "conic", "repeating-linear", "repeating-radial", "repeating-conic"] as const;
 const SURFACES = ["bg", "border"] as const;
 const STOP_INDEXES = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] as const;
+const STOP_INDEX_AUTOCOMPLETE = "(0|1|2|3|4|5|6|7|8|9)";
 
 type GradientType = (typeof GRADIENT_TYPES)[number];
 type GradientKind = "linear" | "radial" | "conic";
@@ -294,18 +295,24 @@ export const gradients: Rule<Theme>[] = [
     stopRule as never,
     {
       autocomplete: [
-        "g-<index>-color:$colors",
-        "g-<index>-offset:<length-percentage>",
-        "g-<index>-angle:<angle-percentage>",
-        "g-<index>:none",
-        "bg-g-<index>-color:$colors",
-        "bg-g-<index>-offset:<length-percentage>",
-        "bg-g-<index>-angle:<angle-percentage>",
-        "bg-g-<index>:none",
-        "border-g-<index>-color:$colors",
-        "border-g-<index>-offset:<length-percentage>",
-        "border-g-<index>-angle:<angle-percentage>",
-        "border-g-<index>:none",
+        `g-${STOP_INDEX_AUTOCOMPLETE}-color:$colors`,
+        `g-${STOP_INDEX_AUTOCOMPLETE}-offset:(0%|50%|100%|24px)`,
+        `g-${STOP_INDEX_AUTOCOMPLETE}-offset:[]`,
+        `g-${STOP_INDEX_AUTOCOMPLETE}-angle:(0%|50%|100%|0deg|180deg|360deg)`,
+        `g-${STOP_INDEX_AUTOCOMPLETE}-angle:[]`,
+        `g-${STOP_INDEX_AUTOCOMPLETE}:none`,
+        `bg-g-${STOP_INDEX_AUTOCOMPLETE}-color:$colors`,
+        `bg-g-${STOP_INDEX_AUTOCOMPLETE}-offset:(0%|50%|100%|24px)`,
+        `bg-g-${STOP_INDEX_AUTOCOMPLETE}-offset:[]`,
+        `bg-g-${STOP_INDEX_AUTOCOMPLETE}-angle:(0%|50%|100%|0deg|180deg|360deg)`,
+        `bg-g-${STOP_INDEX_AUTOCOMPLETE}-angle:[]`,
+        `bg-g-${STOP_INDEX_AUTOCOMPLETE}:none`,
+        `border-g-${STOP_INDEX_AUTOCOMPLETE}-color:$colors`,
+        `border-g-${STOP_INDEX_AUTOCOMPLETE}-offset:(0%|50%|100%|24px)`,
+        `border-g-${STOP_INDEX_AUTOCOMPLETE}-offset:[]`,
+        `border-g-${STOP_INDEX_AUTOCOMPLETE}-angle:(0%|50%|100%|0deg|180deg|360deg)`,
+        `border-g-${STOP_INDEX_AUTOCOMPLETE}-angle:[]`,
+        `border-g-${STOP_INDEX_AUTOCOMPLETE}:none`,
       ],
     },
   ],

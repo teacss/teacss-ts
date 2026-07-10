@@ -10,7 +10,7 @@
 - [Gradient surface components spec](../specs/v00.02-gradient-surface-components.md)
 - [Gradient stop explicit-field syntax](gradient-stop-explicit-fields.md)
 
-Generated background/border gradient components 现在保留 `g-*` 作为 background 与 border 共用的全局组件层,并使用 `bg-g-*` / `border-g-*` 作为 surface-specific override。内部 stop position 维度使用 `distance` / `angle`;运行能力、fallback、merge 和 assembly 行为不变。本文不规定 slash namespace 的未来用途。
+Generated background/border gradient components 现在保留 `g-*` 作为 background 与 border 共用的全局组件层,并使用 `bg-g-*` / `border-g-*` 作为 surface-specific override。Indexed stop position 显式拆分为 `offset` / `angle`，两种 domain 可以在同一 index 共存。本文不规定 slash namespace 的未来用途。
 
 ## 1. Current Syntax
 
@@ -32,6 +32,8 @@ border-g-to:right
 g-0-color:teal-500
 bg-g-0-color:teal-500
 border-g-0-color:red-500
+bg-g-5-offset:50%
+border-g-5-angle:180deg
 bg-g-5:none
 ```
 
@@ -46,16 +48,18 @@ Migration mapping:
 | `g-to/bg:right` | `bg-g-to:right` |
 | `g-angle/border:45deg` | `border-g-angle:45deg` |
 | `g-0-color/bg:teal-500` | `bg-g-0-color:teal-500` |
-| `g-0-at/border:0deg` | `border-g-0-at:0deg` |
+| `g-0-at/bg:20px` | `bg-g-0-offset:20px` |
+| `g-0-at/border:0deg` | `border-g-0-angle:0deg` |
 | `g-5/bg:none` | `bg-g-5:none` |
 
-Global forms remain unchanged and are reusable by both surfaces:
+Global forms remain reusable by both surfaces:
 
 ```txt
 g-to:right
 g-angle:45deg
 g-0-color:teal-500
-g-0-at:0%
+g-0-offset:0%
+g-0-angle:0deg
 g-5:none
 ```
 
@@ -130,34 +134,34 @@ border:     border-g-to:<absent> -> g-to:right -> default
 
 This preserves the original role of `g-to:*` and other global components:one declaration can feed both assemblies,while surface-prefixed declarations opt into divergence。
 
-## 5. Internal CSS Naming And Behavioral Equivalence
+## 5. Internal CSS Naming
 
 The internal stop-position dimensions now use semantic names:
 
 ```txt
-distance
+offset
 angle
 ```
 
-`distance` means the length-percentage domain used by linear and radial gradients。`angle` means the angle-percentage domain used by conic gradients。A percentage remains valid in both domains。
+`offset` means the length-percentage domain used by linear and radial gradients。`angle` means the angle-percentage domain used by conic gradients。A percentage is valid in either domain but stays in the explicitly named field。
 
 Implemented internal property mapping:
 
 | Previous | Current |
 |---|---|
-| `--T-g-5-at-length` | `--T-g-5-at-distance` |
-| `--T-g-5-length` | `--T-g-5-distance` |
-| `--T-g-bg-5-at-length` | `--T-g-bg-5-at-distance` |
-| `--T-g-border-5-length` | `--T-g-border-5-distance` |
+| `--T-g-5-at-distance` | `--T-g-5-at-offset` |
+| `--T-g-5-distance` | `--T-g-5-offset` |
+| `--T-g-bg-5-at-distance` | `--T-g-bg-5-at-offset` |
+| `--T-g-border-5-distance` | `--T-g-border-5-offset` |
 
-The mapping applies uniformly to indexes `0` through `9`,global state and both surface scopes。`angle` names remain unchanged。Internal TypeScript dimension identifiers、CSS custom properties and tests use `distance` / `angle`,not `lp` / `ap` / `length`。
+The mapping applies uniformly to indexes `0` through `9`,global state and both surface scopes。`angle` names remain unchanged。Internal TypeScript dimension identifiers、CSS custom properties and tests use `offset` / `angle`,not `lp` / `ap` / `length` / `distance`。
 
 New public tokens write the renamed but semantically equivalent state:
 
 ```txt
-bg-g-5-at:20px         -> --T-g-bg-5-at-distance / --T-g-bg-5-distance
-border-g-5-at:180deg   -> --T-g-border-5-at-angle / --T-g-border-5-angle
-border-g-5:none        -> --T-g-border-5-distance / --T-g-border-5-angle
+bg-g-5-offset:20px      -> --T-g-bg-5-at-offset / --T-g-bg-5-offset
+border-g-5-angle:180deg -> --T-g-border-5-at-angle / --T-g-border-5-angle
+border-g-5:none         -> --T-g-border-5-offset / --T-g-border-5-angle
 ```
 
 The internal owner order remains `--T-g-bg-*` and `--T-g-border-*`;do not introduce `--T-bg-g-*` or `--T-border-g-*`。Internal names unrelated to the stop-position dimension also remain unchanged。
@@ -166,10 +170,10 @@ The following behavior is frozen:
 
 - Existing `@property` registration semantics、`inherits:false` behavior and absence of theme-dependent initial values。
 - Existing scoped -> global -> default fallback chains。
-- Existing linear/radial `distance` and conic `angle` stop-state split。
-- Existing assembly output structure、defaults、source-owner behavior and merge semantics。
+- Linear/radial `offset` and conic `angle` stop-state split。
+- Existing assembly output structure、defaults and source-owner behavior。
 
-Except for the public class selector and the deterministic internal identifier replacements,the emitted declarations remain behaviorally equivalent。
+The position-field merge behavior intentionally changes:same-index `offset` and `angle` no longer conflict。
 
 ## 6. Merge And Conflict Requirements
 
@@ -187,11 +191,11 @@ Surface-first migration applies uniformly to stop fields and deactivation:
 
 ```txt
 g-0-color/bg:*      -> bg-g-0-color:*
-g-0-at/bg:*         -> bg-g-0-at:*
+g-0-at/bg:20px      -> bg-g-0-offset:20px
 g-5/bg:none         -> bg-g-5:none
 
 g-0-color/border:*  -> border-g-0-color:*
-g-0-at/border:*     -> border-g-0-at:*
+g-0-at/border:0deg  -> border-g-0-angle:0deg
 g-5/border:none     -> border-g-5:none
 ```
 
@@ -217,34 +221,34 @@ The active stop fragment follows the same surface-first fallback。Global and su
 
 A surface-specific authored field reactivates that stop for its surface even when the global stop is disabled。A surface-specific `none` disables only that surface and leaves the global state available to the other surface。
 
-Within the same scope,index and condition,`none` conflicts with both `color` and `at`;the later token wins:
+Within the same scope,index and condition,`none` conflicts with `color`、`offset` and `angle`;the later token wins:
 
 ```txt
 bg-g-5:none bg-g-5-color:red-500  -> background index 5 active
 bg-g-5-color:red-500 bg-g-5:none  -> background index 5 disabled
 ```
 
-Different fields at the same scope and index coexist,so color and position can be authored independently。
+Different fields at the same scope and index coexist,so color、offset and angle can be authored independently。
 
 ### Type-sensitive position activation
 
-The existing internal position-state split is preserved:
+The position-state split is explicit:
 
-- `color` activates both `distance` and `angle` stop fragments。
-- A percentage `at` value activates both `distance` and `angle`。
-- A length `at` value activates only `distance`,for linear and radial gradients。
-- An angle `at` value activates only `angle`,for conic gradients。
-- A CSS-variable position remains eligible for both `distance` and `angle`,with validation deferred to CSS。
+- `color` activates both `offset` and `angle` stop fragments。
+- `offset` accepts length-percentage and activates only linear/radial stop state。
+- `angle` accepts angle-percentage and activates only conic stop state。
+- Percentage and CSS-variable positions stay in the explicitly named field。
 
 Therefore shared state can have different visible effects on different active surface types:
 
 ```txt
 bg-gradient:linear
 border-gradient:conic
-g-5-at:180deg
+g-5-offset:20px
+g-5-angle:180deg
 ```
 
-Index 5 remains inactive for the background linear gradient and becomes active for the border conic gradient。This is shared authored state with per-type applicability,not a promise that both surfaces always render the same result。
+Index 5 uses `20px` in the background linear gradient and `180deg` in the border conic gradient。Both tokens survive merging。
 
 Indexes `0` and `9` remain active by default;indexes `1` through `8` require an effective authored field。Global or surface-specific `none` can still disable either endpoint under the same scope rules。
 
@@ -257,8 +261,8 @@ The migration is a direct cutover:
 - No compatibility aliases、deprecation window、warning-only parser path or dual-syntax merge behavior is provided。
 - Old scoped forms must have negative matching coverage so they cannot silently keep working。
 - Repository-owned rules、merge behavior、tests、Storybook、generated vocabulary、docs、VS Code preview and external skill migrate atomically。
-- Global `g-*` forms are unchanged and are not part of the removal。
-- Release notes must identify the scoped-token rename as a breaking public syntax change and provide a mechanical old-to-new mapping。
+- Global gradient components remain unchanged;the indexed `g-<index>-at:*` field is removed together with its scoped forms。
+- Release notes must identify the indexed-field split as a breaking public syntax change and provide a mechanical old-to-new mapping based on the value domain。
 
 Because old scoped forms are invalid after cutover,an old and new form never compete in the merger。Only new forms participate in surface-level conflict resolution。
 

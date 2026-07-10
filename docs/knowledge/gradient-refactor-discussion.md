@@ -54,20 +54,23 @@ border-g-<component>:<value>
 
 ```txt
 g-<index>-color:<color>
-g-<index>-at:<position>
+g-<index>-offset:<length-percentage>
+g-<index>-angle:<angle-percentage>
 g-<index>:none
 ```
 
 - 索引 `0` 和 `9` 默认启用。
 - 索引 `1` 至 `8` 在写入有效字段后启用。
-- `color` 与 `at` 独立覆盖。
+- `color`、`offset` 与 `angle` 独立覆盖。
 - `none` 禁用同一范围内的对应色标。
 - 表面字段优先于全局字段。
 
 内部位置状态分为：
 
-- `distance`：用于线性和径向渐变中色标沿渐变轴或半径的位置，接受长度或百分比。
+- `offset`：用于线性和径向渐变中色标沿渐变轴或半径的位置，接受长度或百分比。
 - `angle`：用于锥形渐变的角度或百分比位置。
+
+percentage 与 CSS variable 只进入显式指定的字段；`offset` 和 `angle` 可以在同一 index 与 scope 中共存。
 
 ## 输出边界
 

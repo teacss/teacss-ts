@@ -95,14 +95,15 @@ function scopeToken(page: GradientPage, token: string) {
 
 function baseSamples(page: GradientPage): GradientSample[] {
   const prefix = page.typePrefix;
-  const repeatingRadial = page.scope === "bg" ? `${prefix}:repeating-radial bg-color:slate-950 g-shape:[circle_closest-side] g-at:[50%_75%] g-0-color:white g-9-color:transparent g-9-at:52%` : `${prefix}:repeating-radial g-shape:[circle_closest-side] g-at:[50%_75%] g-0-color:white g-9-color:slate-950 g-9-at:52%`;
+  const repeatingRadial =
+    page.scope === "bg" ? `${prefix}:repeating-radial bg-color:slate-950 g-shape:[circle_closest-side] g-at:[50%_75%] g-0-color:white g-9-color:transparent g-9-offset:52%` : `${prefix}:repeating-radial g-shape:[circle_closest-side] g-at:[50%_75%] g-0-color:white g-9-color:slate-950 g-9-offset:52%`;
   return [
     { className: `${prefix}:linear g-to:right g-0-color:teal-500 g-9-color:pink-500`, children: "linear" },
     { className: `${prefix}:radial g-shape:circle g-at:center g-0-color:cyan-500 g-9-color:slate-950`, children: "radial" },
-    { className: `${prefix}:conic g-from:90deg g-at:center g-0-color:teal-500 g-0-at:0deg g-9-color:pink-500 g-9-at:360deg`, children: "conic" },
-    { className: `${prefix}:repeating-linear g-angle:45deg g-0-color:teal-500 g-5-color:cyan-400 g-5-at:35% g-9-color:pink-500 g-9-at:70%`, children: "repeating linear" },
+    { className: `${prefix}:conic g-from:90deg g-at:center g-0-color:teal-500 g-0-angle:0deg g-9-color:pink-500 g-9-angle:360deg`, children: "conic" },
+    { className: `${prefix}:repeating-linear g-angle:45deg g-0-color:teal-500 g-5-color:cyan-400 g-5-offset:35% g-9-color:pink-500 g-9-offset:70%`, children: "repeating linear" },
     { className: repeatingRadial, children: "repeating radial" },
-    { className: `${prefix}:repeating-conic g-from:45deg g-space:oklch-longer g-0-color:teal-500 g-0-at:0deg g-5-color:amber-400 g-5-at:120deg g-9-color:pink-600 g-9-at:240deg`, children: "repeating conic" },
+    { className: `${prefix}:repeating-conic g-from:45deg g-space:oklch-longer g-0-color:teal-500 g-0-angle:0deg g-5-color:amber-400 g-5-angle:120deg g-9-color:pink-600 g-9-angle:240deg`, children: "repeating conic" },
   ];
 }
 
@@ -112,7 +113,7 @@ function componentSamples(page: GradientPage): GradientSample[] {
     { className: `${prefix}:linear g-angle:45deg g-0-color:teal-500 g-9-color:pink-500`, children: "g-angle" },
     { className: `${prefix}:linear g-to:bottom-right g-space:hsl-shorter g-0-color:amber-400 g-9-color:ruby-600`, children: "g-to + g-space" },
     { className: `${prefix}:radial g-shape:[40px_60%] g-at:[50%_75%] g-0-color:white g-9-color:teal-900`, children: "shape + at" },
-    { className: `${prefix}:conic g-from:0.5turn g-at:top-right g-0-color:cyan-500 g-0-at:0deg g-9-color:pink-600 g-9-at:360deg`, children: "g-from + g-at" },
+    { className: `${prefix}:conic g-from:0.5turn g-at:top-right g-0-color:cyan-500 g-0-angle:0deg g-9-color:pink-600 g-9-angle:360deg`, children: "g-from + g-at" },
     { className: `${prefix}:linear ${scopeToken(page, "g-to:left")} ${scopeToken(page, "g-0-color:teal-500")} ${scopeToken(page, "g-9-color:amber-400")}`, children: "scoped" },
   ];
 }
@@ -120,12 +121,12 @@ function componentSamples(page: GradientPage): GradientSample[] {
 function stopSamples(page: GradientPage): GradientSample[] {
   const prefix = page.typePrefix;
   return [
-    { className: `${prefix}:linear g-0-color:teal-500 g-5-color:amber-400 g-5-at:50% g-9-color:pink-600`, children: "indexed stops" },
-    { className: `${prefix}:linear g-0-color:teal-500 g-3-color:cyan-400 g-3-at:30% g-6-color:amber-400 g-6-at:60% g-9-color:pink-600`, children: "many stops" },
-    { className: `${prefix}:linear g-0-color:teal-500 g-5-at:50% g-9-color:pink-600`, children: "field defaults" },
-    { className: `${prefix}:linear g-0-color:teal-500 g-5-color:amber-400 g-5-at:50% ${scopeToken(page, "g-5:none")} g-9-color:pink-600`, children: "disabled stop" },
-    { className: `${prefix}:linear g-0:none g-3-color:cyan-400 g-3-at:30% g-6-color:amber-400 g-6-at:60% g-9:none`, children: "disabled endpoints" },
-    { className: `${prefix}:conic g-0-color:teal-500 g-0-at:0deg g-4-color:amber-400 g-4-at:160deg g-9-color:pink-600 g-9-at:360deg`, children: "angle stops" },
+    { className: `${prefix}:linear g-0-color:teal-500 g-5-color:amber-400 g-5-offset:50% g-9-color:pink-600`, children: "indexed stops" },
+    { className: `${prefix}:linear g-0-color:teal-500 g-3-color:cyan-400 g-3-offset:30% g-6-color:amber-400 g-6-offset:60% g-9-color:pink-600`, children: "many stops" },
+    { className: `${prefix}:linear g-0-color:teal-500 g-5-offset:50% g-9-color:pink-600`, children: "field defaults" },
+    { className: `${prefix}:linear g-0-color:teal-500 g-5-color:amber-400 g-5-offset:50% ${scopeToken(page, "g-5:none")} g-9-color:pink-600`, children: "disabled stop" },
+    { className: `${prefix}:linear g-0:none g-3-color:cyan-400 g-3-offset:30% g-6-color:amber-400 g-6-offset:60% g-9:none`, children: "disabled endpoints" },
+    { className: `${prefix}:conic g-0-color:teal-500 g-0-angle:0deg g-4-color:amber-400 g-4-angle:160deg g-9-color:pink-600 g-9-angle:360deg`, children: "angle stops" },
     { className: `${prefix}:linear ${scopeToken(page, "g-0-color:cyan-500")} ${scopeToken(page, "g-9-color:pink-600")}`, children: "scoped stops" },
   ];
 }
@@ -186,9 +187,9 @@ function tokenReference(page: GradientPage) {
   const sharedRows = page.scope === "border" ? rowsFor(pages["background-gradient"]) : rows;
   const typeRows = rows.filter((row) => row.className.startsWith(`${page.typePrefix}:`));
   const sharedComponentRows = sharedRows.filter((row) => rowStarts(row, ["g-to", "g-angle", "g-from", "g-at", "g-shape", "g-space"]) && !rowUsesAnyScope(row));
-  const sharedStopRows = sharedRows.filter((row) => /^g-\d(?:-(?:color|at))?:/.test(row.className));
+  const sharedStopRows = sharedRows.filter((row) => /^g-\d(?:-(?:color|offset|angle))?:/.test(row.className));
   const scopedComponentRows = rows.filter((row) => rowStarts(row, [`${page.scope}-g-to`, `${page.scope}-g-angle`, `${page.scope}-g-from`, `${page.scope}-g-at`, `${page.scope}-g-shape`, `${page.scope}-g-space`]) && rowUsesScope(row, page.scope));
-  const scopedStopRows = rows.filter((row) => /^(?:bg|border)-g-\d(?:-(?:color|at))?:/.test(row.className) && rowUsesScope(row, page.scope));
+  const scopedStopRows = rows.filter((row) => /^(?:bg|border)-g-\d(?:-(?:color|offset|angle))?:/.test(row.className) && rowUsesScope(row, page.scope));
   const groups: RuleReferenceGroup[] = [
     {
       title: page.property,
@@ -217,7 +218,8 @@ function tokenReference(page: GradientPage) {
       rows: [],
       sections: [
         { title: "stop color · g-N-color", dataValue: "stop-color", rows: referenceRows(sharedStopRows.filter((row) => /^g-\d-color:/.test(row.className))) },
-        { title: "stop position · g-N-at", dataValue: "stop-position", rows: referenceRows(sharedStopRows.filter((row) => /^g-\d-at:/.test(row.className))) },
+        { title: "linear / radial stop offset · g-N-offset", dataValue: "stop-offset", rows: referenceRows(sharedStopRows.filter((row) => /^g-\d-offset:/.test(row.className))) },
+        { title: "conic stop angle · g-N-angle", dataValue: "stop-angle", rows: referenceRows(sharedStopRows.filter((row) => /^g-\d-angle:/.test(row.className))) },
         { title: "stop disable · g-N:none", dataValue: "stop-disable", rows: referenceRows(sharedStopRows.filter((row) => /^g-\d:none$/.test(row.className))) },
       ],
     },
