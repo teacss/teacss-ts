@@ -9,7 +9,7 @@
 - [Gradient assembly spec](../specs/v00.01-gradient-assembly.md)
 - [Gradient stop explicit-field syntax](gradient-stop-explicit-fields.md)
 
-本文讨论 generated background/border gradient components 的 public token naming。目标是保留 `g-*` 作为 background 与 border 共用的全局组件层,并把 surface-specific override 从 slash suffix 移到 prefix。除公共 token spelling 与对应 class selector 外,内部 CSS 状态完全不变。本文不规定 slash namespace 的未来用途,也不修改 accepted spec 或当前实现。
+本文讨论 generated background/border gradient components 的 public token naming。目标是保留 `g-*` 作为 background 与 border 共用的全局组件层,并把 surface-specific override 从 slash suffix 移到 prefix。内部 stop position 维度同时从 `lp` / `ap` 展开为 `length` / `angle`;除这些名称外,运行行为不变。本文不规定 slash namespace 的未来用途,也不修改 accepted spec 或当前实现。
 
 ## 1. Current Syntax
 
@@ -128,26 +128,50 @@ border:     border-g-to:<absent> -> g-to:right -> default
 
 This preserves the original role of `g-to:*` and other global components:one declaration can feed both assemblies,while surface-prefixed declarations opt into divergence。
 
-## 5. Internal CSS Equivalence Contract
+## 5. Internal CSS Naming And Behavioral Equivalence
 
-This proposal changes only public surface-specific token names and their generated class selectors。Each new token must write exactly the same internal state as its old counterpart:
+This decision supersedes the earlier plan to keep every internal property name unchanged。The internal stop-position dimensions use full semantic names:
 
 ```txt
-g-to/bg:right       -> bg-g-to:right       -> --T-g-bg-linear:to right
-g-at/border:center  -> border-g-at:center  -> --T-g-border-at:at center
-g-0-color/bg:*      -> bg-g-0-color:*      -> --T-g-bg-0-color:*
-g-5/border:none     -> border-g-5:none      -> --T-g-border-5-lp / --T-g-border-5-ap
+lp -> length
+ap -> angle
 ```
 
-The following are frozen:
+`length` continues to mean the length-percentage domain used by linear and radial gradients。`angle` continues to mean the angle-percentage domain used by conic gradients。A percentage remains valid in both domains。
 
-- Existing `--T-g-bg-*`、`--T-g-border-*` and global `--T-g-*` property names。
-- Existing `@property` registrations、`inherits:false` behavior and absence of theme-dependent initial values。
+Required internal property mapping:
+
+| Current | Candidate |
+|---|---|
+| `--T-g-5-at-lp` | `--T-g-5-at-length` |
+| `--T-g-5-at-ap` | `--T-g-5-at-angle` |
+| `--T-g-5-lp` | `--T-g-5-length` |
+| `--T-g-5-ap` | `--T-g-5-angle` |
+| `--T-g-bg-5-at-lp` | `--T-g-bg-5-at-length` |
+| `--T-g-bg-5-at-ap` | `--T-g-bg-5-at-angle` |
+| `--T-g-border-5-lp` | `--T-g-border-5-length` |
+| `--T-g-border-5-ap` | `--T-g-border-5-angle` |
+
+The mapping applies uniformly to indexes `0` through `9`,global state and both surface scopes。Internal TypeScript dimension identifiers、CSS custom properties and tests should use `length` / `angle`,not `lp` / `ap`。
+
+New public tokens write the renamed but semantically equivalent state:
+
+```txt
+bg-g-5-at:20px         -> --T-g-bg-5-at-length / --T-g-bg-5-length
+border-g-5-at:180deg   -> --T-g-border-5-at-angle / --T-g-border-5-angle
+border-g-5:none        -> --T-g-border-5-length / --T-g-border-5-angle
+```
+
+The internal owner order remains `--T-g-bg-*` and `--T-g-border-*`;do not introduce `--T-bg-g-*` or `--T-border-g-*`。Internal names unrelated to the stop-position dimension also remain unchanged。
+
+The following behavior is frozen:
+
+- Existing `@property` registration semantics、`inherits:false` behavior and absence of theme-dependent initial values。
 - Existing scoped -> global -> default fallback chains。
 - Existing linear/radial length-percentage and conic angle-percentage stop-state split。
-- Existing assembly output、defaults、source-owner behavior and merge atoms。
+- Existing assembly output structure、defaults、source-owner behavior and merge semantics。
 
-Do not rename internal properties to forms such as `--T-bg-g-*` or `--T-border-g-*`。Except for the class selector corresponding to the renamed token,the emitted declarations must remain equivalent。
+Except for the public class selector and the deterministic `lp` -> `length` / `ap` -> `angle` internal identifier replacement,the emitted declarations must remain behaviorally equivalent。
 
 ## 6. Merge And Conflict Requirements
 
@@ -208,11 +232,11 @@ Different fields at the same scope and index coexist,so color and position can b
 
 The existing internal position-state split is preserved:
 
-- `color` activates both length-percentage (`lp`) and angle-percentage (`ap`) stop fragments。
-- A percentage `at` value activates both `lp` and `ap`。
-- A length `at` value activates only `lp`,for linear and radial gradients。
-- An angle `at` value activates only `ap`,for conic gradients。
-- A CSS-variable position remains eligible for both `lp` and `ap`,with validation deferred to CSS。
+- `color` activates both `length` and `angle` stop fragments。
+- A percentage `at` value activates both `length` and `angle`。
+- A length `at` value activates only `length`,for linear and radial gradients。
+- An angle `at` value activates only `angle`,for conic gradients。
+- A CSS-variable position remains eligible for both `length` and `angle`,with validation deferred to CSS。
 
 Therefore shared state can have different visible effects on different active surface types:
 
@@ -234,6 +258,7 @@ If this proposal is approved,the migration is a direct cutover:
 - Old `g-*/bg:*` and `g-*/border:*` scoped forms are removed in the same change。
 - No compatibility aliases、deprecation window、warning-only parser path or dual-syntax merge behavior is provided。
 - Old scoped forms must have negative matching coverage so they cannot silently keep working。
+- Old internal `lp` / `ap` custom-property names are replaced directly by `length` / `angle`;no internal compatibility aliases are emitted or registered。
 - Repository-owned rules、merge behavior、tests、Storybook、generated vocabulary、docs、VS Code preview and external skill migrate atomically。
 - Global `g-*` forms are unchanged and are not part of the removal。
 - Release notes must identify the scoped-token rename as a breaking public syntax change and provide a mechanical old-to-new mapping。
@@ -254,7 +279,7 @@ Because old scoped forms are invalid after cutover,an old and new form never com
 - No change to sizing or spacing rules。
 - No new surface aliases such as `background`、`b` or `bd`。
 - No reservation of `/` for gradient type or any other future syntax。
-- No internal CSS custom-property、fallback-chain or merge-atom renaming。
+- No fallback-chain、assembly、source-owner or merge-behavior changes beyond the approved identifier replacements。
 
 ## 11. Next Step
 
