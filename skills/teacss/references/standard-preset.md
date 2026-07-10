@@ -57,12 +57,13 @@ bg-g:linear g-to:right g-0-color:teal-500 g-9-color:pink-500
 bg-g:linear g-to:45deg g-in:oklab bg-g-to:left
 border-g:conic border-g-from:90deg border-g-5-angle:180deg
 border-g:conic border-g-in:oklch-longer
-bg-g:linear g-to:$direction|45deg
-border-g:conic g-from:$angle|45deg g-at:$position|center
-bg-g:radial g-shape:$shape|circle
+bg-g:linear g-to:$direction|[to_right]
+border-g:conic g-from:$from|[from_45deg] g-at:$at|[at_center]
+bg-g:radial g-shape:$shape|[circle_closest-side]
+border-g:linear g-in:$in|[in_oklab]
 ```
 
-`g-to:` accepts either a side/corner direction, an angle, or a CSS variable containing the complete direction fragment (`to right` or `45deg`). `g-from:`, `g-at:`, and the single unsplit `g-shape:` component also accept CSS variables and `|fallback`. `g-in:` selects the interpolation color space and may include a hue method, such as `g-in:oklch-longer`. The surface-prefixed form overrides the matching global component only for that surface. Indexed stop fields use `*-color:*`, `*-position:<length-percentage>`, `*-angle:<angle-percentage>`, and `*:none`. `position` serves linear/radial gradients; `angle` serves conic gradients. Percentage and CSS-variable positions stay in the explicitly named field. The old `g-space:*`, `*-offset:*`, removed `g-angle:*`, and slash-scoped spellings such as `g-to/bg:*` and `g-5/border:none` are not supported.
+`g-to:` accepts either a side/corner direction, an angle, or a CSS variable containing the complete direction fragment (`to right` or `45deg`). All five component variables contain complete CSS grammar fragments: `to right`, `from 45deg`, `at center`, `circle closest-side`, or `in oklab`. Use bracket syntax for a multiword fallback, as shown above. `g-shape:` remains unsplit. Literal `g-in:` values select the interpolation color space and may include a hue method, such as `g-in:oklch-longer`. The surface-prefixed form overrides the matching global component only for that surface. Indexed stop fields use `*-color:*`, `*-position:<length-percentage>`, `*-angle:<angle-percentage>`, and `*:none`. `position` serves linear/radial gradients; `angle` serves conic gradients. Percentage and CSS-variable positions stay in the explicitly named field. The old `g-space:*`, `*-offset:*`, removed `g-angle:*`, and slash-scoped spellings such as `g-to/bg:*` and `g-5/border:none` are not supported.
 
 ## Colors
 

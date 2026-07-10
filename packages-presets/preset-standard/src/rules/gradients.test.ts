@@ -66,10 +66,11 @@ describe("generated gradient shared components", () => {
   assertUtilities("g-shape:circle", ".g-shape\\:circle{--T-g-shape:circle;}");
   assertUtilities("g-shape:closest-side", ".g-shape\\:closest-side{--T-g-shape:closest-side;}");
   assertUtilities("g-shape:[40px_60%]", ".g-shape\\:\\[40px_60\\%\\]{--T-g-shape:40px 60%;}");
-  assertUtilities("g-to:$direction|45deg", ".g-to\\:\\$direction\\|45deg{--T-g-linear:var(--direction, 45deg);}");
-  assertUtilities("g-from:$angle|45deg", ".g-from\\:\\$angle\\|45deg{--T-g-conic:from var(--angle, 45deg);}");
-  assertUtilities("g-at:$position|center", ".g-at\\:\\$position\\|center{--T-g-at:at var(--position, center);}");
-  assertUtilities("g-shape:$shape|circle", ".g-shape\\:\\$shape\\|circle{--T-g-shape:var(--shape, circle);}");
+  assertUtilities("g-to:$direction|[to_right]", ".g-to\\:\\$direction\\|\\[to_right\\]{--T-g-linear:var(--direction, to right);}");
+  assertUtilities("g-from:$from|[from_45deg]", ".g-from\\:\\$from\\|\\[from_45deg\\]{--T-g-conic:var(--from, from 45deg);}");
+  assertUtilities("g-at:$at|[at_center]", ".g-at\\:\\$at\\|\\[at_center\\]{--T-g-at:var(--at, at center);}");
+  assertUtilities("g-shape:$shape|[circle_closest-side]", ".g-shape\\:\\$shape\\|\\[circle_closest-side\\]{--T-g-shape:var(--shape, circle closest-side);}");
+  assertUtilities("g-in:$in|[in_oklab]", ".g-in\\:\\$in\\|\\[in_oklab\\]{--T-g-in:var(--in, in oklab);}");
   assertUtilities("g-in:oklab", ".g-in\\:oklab{--T-g-in:in oklab;}");
   assertUtilities("g-in:display-p3-linear", ".g-in\\:display-p3-linear{--T-g-in:in display-p3-linear;}");
   assertUtilities("g-in:oklch-longer", ".g-in\\:oklch-longer{--T-g-in:in oklch longer hue;}");
@@ -78,9 +79,10 @@ describe("generated gradient shared components", () => {
   assertUtilities("bg-g-to:left", ".bg-g-to\\:left{--T-g-bg-linear:to left;}");
   assertUtilities("border-g-to:left", ".border-g-to\\:left{--T-g-border-linear:to left;}");
   assertUtilities("bg-g-to:$direction", ".bg-g-to\\:\\$direction{--T-g-bg-linear:var(--direction);}");
-  assertUtilities("border-g-from:$angle", ".border-g-from\\:\\$angle{--T-g-border-conic:from var(--angle);}");
-  assertUtilities("bg-g-at:$position", ".bg-g-at\\:\\$position{--T-g-bg-at:at var(--position);}");
+  assertUtilities("border-g-from:$from", ".border-g-from\\:\\$from{--T-g-border-conic:var(--from);}");
+  assertUtilities("bg-g-at:$at", ".bg-g-at\\:\\$at{--T-g-bg-at:var(--at);}");
   assertUtilities("border-g-shape:$shape", ".border-g-shape\\:\\$shape{--T-g-border-shape:var(--shape);}");
+  assertUtilities("bg-g-in:$in", ".bg-g-in\\:\\$in{--T-g-bg-in:var(--in);}");
 
   assertMatched("g-to:45", []);
   assertMatched("g-from:90", []);

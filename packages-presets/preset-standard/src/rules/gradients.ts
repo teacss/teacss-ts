@@ -109,8 +109,19 @@ function surfaceGradient(surface: GradientSurface, type: GradientType): (CSSValu
   return out;
 }
 
+function resolveComponentVariable(value: string): string | undefined {
+  if (value[0] !== "$") return;
+
+  const separator = value.indexOf("|");
+  if (separator === -1) return h.cssvar(value);
+
+  const fallback = value.slice(separator + 1);
+  const resolvedFallback = h.bracket(fallback) ?? fallback;
+  return h.cssvar(`${value.slice(0, separator)}|${resolvedFallback}`);
+}
+
 function resolveTo(value: string): string | undefined {
-  const cssVar = h.cssvar(value);
+  const cssVar = resolveComponentVariable(value);
   if (cssVar != null) return cssVar;
   if (angleRE.test(value)) return value;
   const placement = h.placement(value);
@@ -119,25 +130,30 @@ function resolveTo(value: string): string | undefined {
 }
 
 function resolveAt(value: string): string | undefined {
+  const cssVar = resolveComponentVariable(value);
+  if (cssVar != null) return cssVar;
   if (h.bracket.cssvar.placement(value) == null) return;
   return resolveGradientDirective("at", value);
 }
 
-function resolveAngle(value: string, prefix = ""): string | undefined {
-  const cssVar = h.cssvar(value);
-  if (cssVar != null) return `${prefix}${cssVar}`;
+function resolveFrom(value: string): string | undefined {
+  const cssVar = resolveComponentVariable(value);
+  if (cssVar != null) return cssVar;
   if (!angleRE.test(value)) return;
-  return `${prefix}${value}`;
+  return `from ${value}`;
 }
 
 function resolveShape(value: string): string | undefined {
+  const cssVar = resolveComponentVariable(value);
+  if (cssVar != null) return cssVar;
   if (value[0] === "[") return h.bracket(value);
-  if (value[0] === "$") return h.cssvar(value);
   if (gradientRadialShapeSizes.has(value)) return value;
   if (lengthRE.test(value)) return value;
 }
 
 function resolveSpace(value: string): string | undefined {
+  const cssVar = resolveComponentVariable(value);
+  if (cssVar != null) return cssVar;
   if (rectangularColorSpace.includes(value) || polarColorSpace.includes(value)) return `in ${value}`;
 
   const separator = value.lastIndexOf("-");
@@ -252,10 +268,10 @@ export const gradients: Rule<Theme>[] = [
   [
     /^(?:(bg|border)-)?g-from:(.+)$/,
     (([, scope, value]: string[]) => {
-      const resolved = resolveAngle(value, "from ");
+      const resolved = resolveFrom(value);
       return resolved == null ? undefined : componentRule(scope, "conic", resolved);
     }) as never,
-    { autocomplete: ["g-from:<angle>", "g-from:$angle", "bg-g-from:<angle>", "bg-g-from:$angle", "border-g-from:<angle>", "border-g-from:$angle"] },
+    { autocomplete: ["g-from:<angle>", "g-from:$from", "bg-g-from:<angle>", "bg-g-from:$from", "border-g-from:<angle>", "border-g-from:$from"] },
   ],
   [
     /^(?:(bg|border)-)?g-at:(.+)$/,
@@ -267,13 +283,13 @@ export const gradients: Rule<Theme>[] = [
       autocomplete: [
         "g-at:(center|top|right|bottom|left|top-left|top-right|bottom-left|bottom-right)",
         "g-at:[]",
-        "g-at:$position",
+        "g-at:$at",
         "bg-g-at:(center|top|right|bottom|left|top-left|top-right|bottom-left|bottom-right)",
         "bg-g-at:[]",
-        "bg-g-at:$position",
+        "bg-g-at:$at",
         "border-g-at:(center|top|right|bottom|left|top-left|top-right|bottom-left|bottom-right)",
         "border-g-at:[]",
-        "border-g-at:$position",
+        "border-g-at:$at",
       ],
     },
   ],
@@ -303,7 +319,9 @@ export const gradients: Rule<Theme>[] = [
       const resolved = resolveSpace(value);
       return resolved == null ? undefined : componentRule(scope, "in", resolved);
     }) as never,
-    { autocomplete: ["g-in:(oklab|oklch|srgb|hsl)", "g-in:(oklch-longer|hsl-shorter)", "bg-g-in:(oklab|oklch|srgb|hsl)", "bg-g-in:(oklch-longer|hsl-shorter)", "border-g-in:(oklab|oklch|srgb|hsl)", "border-g-in:(oklch-longer|hsl-shorter)"] },
+    {
+      autocomplete: ["g-in:(oklab|oklch|srgb|hsl)", "g-in:(oklch-longer|hsl-shorter)", "g-in:$in", "bg-g-in:(oklab|oklch|srgb|hsl)", "bg-g-in:(oklch-longer|hsl-shorter)", "bg-g-in:$in", "border-g-in:(oklab|oklch|srgb|hsl)", "border-g-in:(oklch-longer|hsl-shorter)", "border-g-in:$in"],
+    },
   ],
   [
     /^(?:(bg|border)-)?g-([0-9])(?:-(color|position|angle))?:(.+)$/,

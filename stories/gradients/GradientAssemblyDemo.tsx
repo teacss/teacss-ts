@@ -131,7 +131,7 @@ function sharedComponentSamples(): GradientSample[] {
     { className: "bg-g:radial border-g:radial g-shape:[40px_60%] g-at:[50%_75%] g-0-color:white g-9-color:teal-900", children: "shared radial" },
     { className: "bg-g:conic border-g:conic g-from:0.5turn g-at:top-right g-0-color:cyan-500 g-0-angle:0deg g-9-color:pink-600 g-9-angle:360deg", children: "shared conic" },
     { className: "bg-g:linear border-g:conic g-to:45deg g-from:90deg g-at:center g-0-color:teal-500 g-0-position:0% g-0-angle:0deg g-9-color:pink-500 g-9-position:100% g-9-angle:360deg", children: "different surface types" },
-    { className: "bg-g:linear border-g:linear g-to:$direction|45deg g-0-color:teal-500 g-9-color:pink-500", children: "variable direction" },
+    { className: "bg-g:linear border-g:linear g-to:$direction|[to_right] g-0-color:teal-500 g-9-color:pink-500", children: "variable direction" },
   ];
 }
 

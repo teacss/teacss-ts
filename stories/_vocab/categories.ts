@@ -58,12 +58,12 @@ const percentRamp = ["0", "5", "10", "20", "25", "30", "40", "50", "60", "70", "
 const animationNames = Object.keys(animation.keyframes);
 const gradientTypeValues = ["linear", "radial", "conic", "repeating-linear", "repeating-radial", "repeating-conic"] as const;
 const gradientToValues = ["top", "right", "bottom", "left", "top-left", "top-right", "bottom-left", "bottom-right"] as const;
-const gradientAtValues = ["center", "top", "right", "bottom", "left", "top-left", "top-right", "bottom-left", "bottom-right", "[50%_75%]", "$position"] as const;
+const gradientAtValues = ["center", "top", "right", "bottom", "left", "top-left", "top-right", "bottom-left", "bottom-right", "[50%_75%]", "$at"] as const;
 const gradientAngleValues = ["0deg", "45deg", "-45deg", "0.5turn", "100grad"] as const;
 const gradientDirectionValues = [...gradientToValues, ...gradientAngleValues, "$direction"] as const;
-const gradientFromValues = [...gradientAngleValues, "$angle"] as const;
+const gradientFromValues = [...gradientAngleValues, "$from"] as const;
 const gradientShapeValues = ["circle", "ellipse", "closest-side", "closest-corner", "farthest-side", "farthest-corner", "[circle_closest-side]", "[40px_60%]", "$shape"] as const;
-const gradientSpaceValues = ["oklab", "oklch", "srgb", "hsl", "lch", "hwb", "lab", "display-p3", "rec2020", "oklch-longer", "hsl-shorter", "lch-increasing", "hwb-decreasing"] as const;
+const gradientSpaceValues = ["oklab", "oklch", "srgb", "hsl", "lch", "hwb", "lab", "display-p3", "rec2020", "oklch-longer", "hsl-shorter", "lch-increasing", "hwb-decreasing", "$in"] as const;
 const gradientStopPrefixes = ["g-0", "g-1", "g-2", "g-3", "g-4", "g-5", "g-6", "g-7", "g-8", "g-9"] as const;
 const gradientStopColorPrefixes = gradientStopPrefixes.map((prefix) => `${prefix}-color`);
 const gradientStopPositionPrefixes = gradientStopPrefixes.map((prefix) => `${prefix}-position`);

@@ -73,26 +73,27 @@ repeating-conic
 - 极坐标 hue method：`shorter`、`longer`、`increasing`、`decreasing`，例如 `g-in:oklch-longer`。
 - 未写 `g-in:*` 时显式使用 `in oklab`。
 
-组件的 CSS variable 契约并不完全相同：
+五个组件使用统一的 CSS variable 契约：变量保存完整 CSS grammar fragment，规则不会在变量外补写 `to`、`from`、`at` 或 `in`。
 
 | 组件 | Variable 示例 | Variable 保存的内容 |
 |---|---|---|
-| `g-to` | `g-to:$direction\|45deg` | 完整 linear direction fragment，例如 `to right` 或 `45deg` |
-| `g-from` | `g-from:$angle\|45deg` | 角度；规则在外部添加 `from` |
-| `g-at` | `g-at:$position\|center` | position；规则在外部添加 `at` |
-| `g-shape` | `g-shape:$shape\|circle` | 完整 radial geometry |
-| `g-in` | — | 当前只接受固定色彩空间与 hue method，不接受 CSS variable |
+| `g-to` | `g-to:$direction\|[to_right]` | `to right` 或 `45deg` |
+| `g-from` | `g-from:$from\|[from_45deg]` | `from 45deg` |
+| `g-at` | `g-at:$at\|[at_center]` | `at center` 或其他完整 position fragment |
+| `g-shape` | `g-shape:$shape\|[circle_closest-side]` | 完整 radial geometry |
+| `g-in` | `g-in:$in\|[in_oklab]` | `in oklab` 或包含 hue method 的完整 interpolation fragment |
 
 变量示例：
 
 ```txt
-g-to:$direction|45deg
-g-from:$angle|45deg
-g-at:$position|center
-g-shape:$shape|circle
+g-to:$direction|[to_right]
+g-from:$from|[from_45deg]
+g-at:$at|[at_center]
+g-shape:$shape|[circle_closest-side]
+g-in:$in|[in_oklab]
 ```
 
-`g-to:$direction` 不会在变量外再添加 `to`；因此方向与角度继续共用 `g-to:`，不新增独立 `g-angle:`。`g-shape:` 不拆分 shape 与 size。
+多词 fallback 使用 bracket arbitrary syntax，将下划线还原为空格。普通字面量仍使用简写，例如 `g-from:45deg`、`g-at:center` 和 `g-in:oklab`；完整片段契约只约束 CSS variable 的内容。方向与角度继续共用 `g-to:`，不新增独立 `g-angle:`；`g-shape:` 不拆分 shape 与 size。
 
 示例：
 
@@ -262,26 +263,18 @@ mask-g-*
 
 本节只记录当前方案仍需确认的边界，不代表实施授权。
 
-### 9.1 组件 variable 契约不统一
-
-`g-to:$direction` 读取完整 fragment，`g-from:$angle` 与 `g-at:$position` 读取不带关键字的值，`g-shape:$shape` 又读取完整 geometry，而 `g-in:*` 完全不支持 variable。现有行为可用，但 LLM 和用户必须记忆不同载荷规则。需要决定是否统一为“变量只保存 value，关键字由规则添加”，以及 `g-in:$space` 是否应成为能力。
-
-### 9.2 Index 与默认百分比不是完全同构
-
-Index `0` 至 `8` 的默认位置等于 index × 10%，但 index `9` 是 `100%`。这保证了固定 endpoint，却破坏了“index 9 等于 90%”的直觉。需要确认 index 首先表示顺序槽位，还是同时承担默认位置含义。
-
-### 9.3 `none` 可以产生无效 gradient
+### 9.1 `none` 可以产生无效 gradient
 
 任意 endpoint 都能禁用，但少于两个 active stops 时实现仍输出该 gradient，不自动恢复 endpoint。该行为保持显式和可预测，却容易让局部 override 无声地使整个表面失效。需要决定这是应保留的低层能力，还是需要 tooling 诊断。
 
-### 9.4 Stop 表达能力仍有上限
+### 9.2 Stop 表达能力仍有上限
 
 当前最多十个 stops，不直接表达 CSS transition hint，也没有单个 stop 的 two-position 语法；two-position stop 需要相邻 indexes 重复颜色。该边界足以覆盖常见渐变，但不是 CSS gradient grammar 的完整映射。
 
-### 9.5 不相关组件会静默保留
+### 9.3 不相关组件会静默保留
 
 类型不匹配的组件不会报错，例如 linear surface 会忽略 `g-from:*`。这是 shared state 同时服务不同 surface type 的必要结果，但单表面使用时也可能隐藏误用。更合理的改进方向可能是 editor/inspector 诊断，而不是收紧 rule matching。
 
-### 9.6 Border gradient 仍依赖独立几何配置
+### 9.4 Border gradient 仍依赖独立几何配置
 
 `border-g:*` 只装配 source 并提供 slice 默认值，不统一处理 border width、outset、repeat 等外围配置。能力边界清楚，但完整示例与使用提示仍需持续说明这些 utilities 如何组合。

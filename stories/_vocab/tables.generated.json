@@ -31112,8 +31112,8 @@
         "css": "--T-g-conic:from 100grad;"
       },
       {
-        "class": "g-from:$angle",
-        "css": "--T-g-conic:from var(--angle);"
+        "class": "g-from:$from",
+        "css": "--T-g-conic:var(--from);"
       },
       {
         "class": "bg-g-from:0deg",
@@ -31136,8 +31136,8 @@
         "css": "--T-g-bg-conic:from 100grad;"
       },
       {
-        "class": "bg-g-from:$angle",
-        "css": "--T-g-bg-conic:from var(--angle);"
+        "class": "bg-g-from:$from",
+        "css": "--T-g-bg-conic:var(--from);"
       },
       {
         "class": "g-at:center",
@@ -31180,8 +31180,8 @@
         "css": "--T-g-at:at 50% 75%;"
       },
       {
-        "class": "g-at:$position",
-        "css": "--T-g-at:at var(--position);"
+        "class": "g-at:$at",
+        "css": "--T-g-at:var(--at);"
       },
       {
         "class": "bg-g-at:center",
@@ -31224,8 +31224,8 @@
         "css": "--T-g-bg-at:at 50% 75%;"
       },
       {
-        "class": "bg-g-at:$position",
-        "css": "--T-g-bg-at:at var(--position);"
+        "class": "bg-g-at:$at",
+        "css": "--T-g-bg-at:var(--at);"
       },
       {
         "class": "g-shape:circle",
@@ -31352,6 +31352,10 @@
         "css": "--T-g-in:in hwb decreasing hue;"
       },
       {
+        "class": "g-in:$in",
+        "css": "--T-g-in:var(--in);"
+      },
+      {
         "class": "bg-g-in:oklab",
         "css": "--T-g-bg-in:in oklab;"
       },
@@ -31402,6 +31406,10 @@
       {
         "class": "bg-g-in:hwb-decreasing",
         "css": "--T-g-bg-in:in hwb decreasing hue;"
+      },
+      {
+        "class": "bg-g-in:$in",
+        "css": "--T-g-bg-in:var(--in);"
       },
       {
         "class": "g-0-color:teal-500",
@@ -33426,8 +33434,8 @@
         "css": "--T-g-border-conic:from 100grad;"
       },
       {
-        "class": "border-g-from:$angle",
-        "css": "--T-g-border-conic:from var(--angle);"
+        "class": "border-g-from:$from",
+        "css": "--T-g-border-conic:var(--from);"
       },
       {
         "class": "border-g-at:center",
@@ -33470,8 +33478,8 @@
         "css": "--T-g-border-at:at 50% 75%;"
       },
       {
-        "class": "border-g-at:$position",
-        "css": "--T-g-border-at:at var(--position);"
+        "class": "border-g-at:$at",
+        "css": "--T-g-border-at:var(--at);"
       },
       {
         "class": "border-g-shape:circle",
@@ -33560,6 +33568,10 @@
       {
         "class": "border-g-in:hwb-decreasing",
         "css": "--T-g-border-in:in hwb decreasing hue;"
+      },
+      {
+        "class": "border-g-in:$in",
+        "css": "--T-g-border-in:var(--in);"
       },
       {
         "class": "border-g-0-color:teal-500",
