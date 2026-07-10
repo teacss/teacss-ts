@@ -10,7 +10,7 @@ const STOP_INDEXES = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] as const;
 type GradientType = (typeof GRADIENT_TYPES)[number];
 type GradientKind = "linear" | "radial" | "conic";
 type GradientSurface = (typeof SURFACES)[number];
-type StopPositionKind = "distance" | "angle";
+type StopPositionKind = "offset" | "angle";
 
 const allGradientProps: CSSValueInput[] = makeGradientProperties();
 
@@ -25,11 +25,11 @@ function makeGradientProperties(): CSSValueInput[] {
   }
 
   for (const index of STOP_INDEXES) {
-    for (const name of [`${index}-color`, `${index}-at-distance`, `${index}-at-angle`]) add(`--T-g-${name}`);
-    for (const kind of ["distance", "angle"]) add(`--T-g-${index}-${kind}`);
+    for (const name of [`${index}-color`, `${index}-at-offset`, `${index}-at-angle`]) add(`--T-g-${name}`);
+    for (const kind of ["offset", "angle"]) add(`--T-g-${index}-${kind}`);
     for (const scope of SURFACES) {
-      for (const name of [`${index}-color`, `${index}-at-distance`, `${index}-at-angle`]) addScoped(scope, name);
-      for (const kind of ["distance", "angle"]) addScoped(scope, `${index}-${kind}`);
+      for (const name of [`${index}-color`, `${index}-at-offset`, `${index}-at-angle`]) addScoped(scope, name);
+      for (const kind of ["offset", "angle"]) addScoped(scope, `${index}-${kind}`);
     }
   }
 
@@ -88,7 +88,7 @@ function gradientHead(scope: GradientSurface, type: GradientType): string {
 }
 
 function gradientValue(scope: GradientSurface, type: GradientType): string {
-  const stopKind: StopPositionKind = kindOf(type) === "conic" ? "angle" : "distance";
+  const stopKind: StopPositionKind = kindOf(type) === "conic" ? "angle" : "offset";
   return `${type}-gradient(${gradientHead(scope, type)}${stopFragments(scope, stopKind)})`;
 }
 
@@ -152,12 +152,11 @@ function componentRule(scope: string | undefined, name: string, value: string): 
   return [{ [property]: value }, ...allGradientProps];
 }
 
-function resolveStopPosition(value: string): Partial<Record<StopPositionKind, string>> | undefined {
+function resolveStopPosition(kind: StopPositionKind, value: string): string | undefined {
   const raw = h.bracket.cssvar(value) ?? value;
-  if (percentRE.test(raw)) return { distance: raw, angle: raw };
-  if (angleRE.test(raw)) return { angle: raw };
-  if (lengthRE.test(raw)) return { distance: raw };
-  if (raw.startsWith("var(")) return { distance: raw, angle: raw };
+  if (raw.startsWith("var(") || percentRE.test(raw)) return raw;
+  if (kind === "angle") return angleRE.test(raw) ? raw : undefined;
+  return lengthRE.test(raw) ? raw : undefined;
 }
 
 function authoredStopFragment(scope: string | undefined, index: number, kind: StopPositionKind): string {
@@ -176,10 +175,10 @@ function activateStop(css: CSSObject, scope: string | undefined, index: number, 
 
 function deactivateStop(scope: string | undefined, index: number): (CSSValueInput | string)[] | undefined {
   if (!STOP_INDEXES.includes(index as (typeof STOP_INDEXES)[number])) return;
-  const distance = scopedProperty(scope, `${index}-distance`);
+  const offset = scopedProperty(scope, `${index}-offset`);
   const angle = scopedProperty(scope, `${index}-angle`);
-  if (distance == null || angle == null) return;
-  return [{ [distance]: " ", [angle]: " " }, ...allGradientProps];
+  if (offset == null || angle == null) return;
+  return [{ [offset]: " ", [angle]: " " }, ...allGradientProps];
 }
 
 function stopRule([, rawScope, rawIndex, field, value]: string[], { theme }: RuleContext<Theme>): (CSSValueInput | string)[] | undefined {
@@ -197,29 +196,23 @@ function stopRule([, rawScope, rawIndex, field, value]: string[], { theme }: Rul
     css[property] = color;
     return true;
   };
-  const setPosition = (rawPosition: string): StopPositionKind[] | undefined => {
-    const position = resolveStopPosition(rawPosition);
-    if (position == null) return;
-    const kinds: StopPositionKind[] = [];
-    for (const kind of ["distance", "angle"] as const) {
-      const pos = position[kind];
-      if (pos == null) continue;
-      const property = scopedProperty(scope, `${index}-at-${kind}`);
-      if (property == null) return;
-      css[property] = pos;
-      kinds.push(kind);
-    }
-    return kinds.length ? kinds : undefined;
+  const setPosition = (kind: StopPositionKind, rawPosition: string): boolean => {
+    const position = resolveStopPosition(kind, rawPosition);
+    if (position == null) return false;
+    const property = scopedProperty(scope, `${index}-at-${kind}`);
+    if (property == null) return false;
+    css[property] = position;
+    return true;
   };
 
-  let activationKinds: StopPositionKind[] = ["distance", "angle"];
+  let activationKinds: StopPositionKind[] = ["offset", "angle"];
 
   if (field === "color") {
     if (!setColor(value)) return;
   } else {
-    const kinds = setPosition(value);
-    if (kinds == null) return;
-    activationKinds = kinds;
+    const kind = field as StopPositionKind;
+    if (!setPosition(kind, value)) return;
+    activationKinds = [kind];
   }
 
   activateStop(css, scope, index, activationKinds);
@@ -297,10 +290,23 @@ export const gradients: Rule<Theme>[] = [
     { autocomplete: ["g-space:(oklab|oklch|srgb|hsl)", "g-space:(oklch-longer|hsl-shorter)", "bg-g-space:(oklab|oklch|srgb|hsl)", "bg-g-space:(oklch-longer|hsl-shorter)", "border-g-space:(oklab|oklch|srgb|hsl)", "border-g-space:(oklch-longer|hsl-shorter)"] },
   ],
   [
-    /^(?:(bg|border)-)?g-([0-9])(?:-(color|at))?:(.+)$/,
+    /^(?:(bg|border)-)?g-([0-9])(?:-(color|offset|angle))?:(.+)$/,
     stopRule as never,
     {
-      autocomplete: ["g-<index>-color:$colors", "g-<index>-at:<length-percentage>", "g-<index>:none", "bg-g-<index>-color:$colors", "bg-g-<index>-at:<length-percentage>", "bg-g-<index>:none", "border-g-<index>-color:$colors", "border-g-<index>-at:<length-percentage>", "border-g-<index>:none"],
+      autocomplete: [
+        "g-<index>-color:$colors",
+        "g-<index>-offset:<length-percentage>",
+        "g-<index>-angle:<angle-percentage>",
+        "g-<index>:none",
+        "bg-g-<index>-color:$colors",
+        "bg-g-<index>-offset:<length-percentage>",
+        "bg-g-<index>-angle:<angle-percentage>",
+        "bg-g-<index>:none",
+        "border-g-<index>-color:$colors",
+        "border-g-<index>-offset:<length-percentage>",
+        "border-g-<index>-angle:<angle-percentage>",
+        "border-g-<index>:none",
+      ],
     },
   ],
 ];

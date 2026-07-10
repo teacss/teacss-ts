@@ -66,7 +66,7 @@ function gradientComponentGroup(token: MergerTokenView): string[] | null {
     return [atom("g", scope, name)];
   }
 
-  const stop = token.prefix.match(/^(?:(bg|border)-)?g-([0-9])(?:-(color|at))?$/);
+  const stop = token.prefix.match(/^(?:(bg|border)-)?g-([0-9])(?:-(color|offset|angle))?$/);
   if (!stop) return null;
   const [, rawScope, index, field] = stop;
   const scope = rawScope ?? "global";
@@ -133,7 +133,7 @@ function imageInfo(token: MergerTokenView): ImageInfo | null {
 }
 
 function gradientStopInfo(token: MergerTokenView): GradientStopInfo | null {
-  const stop = token.prefix.match(/^(?:(bg|border)-)?g-([0-9])(?:-(color|at))?$/);
+  const stop = token.prefix.match(/^(?:(bg|border)-)?g-([0-9])(?:-(color|offset|angle))?$/);
   if (!stop) return null;
   const scope = stop[1] ?? "global";
   const none = stop[3] == null && token.value === "none";
