@@ -182,7 +182,7 @@ function deactivateStop(scope: string | undefined, index: number): (CSSValueInpu
   return [{ [length]: " ", [angle]: " " }, ...allGradientProps];
 }
 
-function stopRule([, rawIndex, field, rawScope, value]: string[], { theme }: RuleContext<Theme>): (CSSValueInput | string)[] | undefined {
+function stopRule([, rawScope, rawIndex, field, value]: string[], { theme }: RuleContext<Theme>): (CSSValueInput | string)[] | undefined {
   const index = Number(rawIndex);
   const scope = rawScope || undefined;
   if (field == null) return value === "none" ? deactivateStop(scope, index) : undefined;
@@ -231,52 +231,76 @@ export const gradients: Rule<Theme>[] = [
   ...GRADIENT_TYPES.map((type) => [`border-gradient:${type}`, surfaceGradient("border", type)] as Rule<Theme>),
 
   [
-    /^g-to(?:\/(bg|border))?:(.+)$/,
+    /^(?:(bg|border)-)?g-to:(.+)$/,
     (([, scope, value]: string[]) => {
       const resolved = resolveTo(value);
       return resolved == null ? undefined : componentRule(scope, "linear", resolved);
     }) as never,
-    { autocomplete: ["g-to:(top|right|bottom|left|top-left|top-right|bottom-left|bottom-right)"] },
+    { autocomplete: ["g-to:(top|right|bottom|left|top-left|top-right|bottom-left|bottom-right)", "bg-g-to:(top|right|bottom|left|top-left|top-right|bottom-left|bottom-right)", "border-g-to:(top|right|bottom|left|top-left|top-right|bottom-left|bottom-right)"] },
   ],
   [
-    /^g-angle(?:\/(bg|border))?:(.+)$/,
+    /^(?:(bg|border)-)?g-angle:(.+)$/,
     (([, scope, value]: string[]) => {
       const resolved = resolveAngle(value);
       return resolved == null ? undefined : componentRule(scope, "linear", resolved);
     }) as never,
-    { autocomplete: "g-angle:<angle>" },
+    { autocomplete: ["g-angle:<angle>", "bg-g-angle:<angle>", "border-g-angle:<angle>"] },
   ],
   [
-    /^g-from(?:\/(bg|border))?:(.+)$/,
+    /^(?:(bg|border)-)?g-from:(.+)$/,
     (([, scope, value]: string[]) => {
       const resolved = resolveAngle(value, "from ");
       return resolved == null ? undefined : componentRule(scope, "conic", resolved);
     }) as never,
-    { autocomplete: "g-from:<angle>" },
+    { autocomplete: ["g-from:<angle>", "bg-g-from:<angle>", "border-g-from:<angle>"] },
   ],
   [
-    /^g-at(?:\/(bg|border))?:(.+)$/,
+    /^(?:(bg|border)-)?g-at:(.+)$/,
     (([, scope, value]: string[]) => {
       const resolved = resolveAt(value);
       return resolved == null ? undefined : componentRule(scope, "at", resolved);
     }) as never,
-    { autocomplete: ["g-at:(center|top|right|bottom|left|top-left|top-right|bottom-left|bottom-right)", "g-at:[]"] },
+    {
+      autocomplete: [
+        "g-at:(center|top|right|bottom|left|top-left|top-right|bottom-left|bottom-right)",
+        "g-at:[]",
+        "bg-g-at:(center|top|right|bottom|left|top-left|top-right|bottom-left|bottom-right)",
+        "bg-g-at:[]",
+        "border-g-at:(center|top|right|bottom|left|top-left|top-right|bottom-left|bottom-right)",
+        "border-g-at:[]",
+      ],
+    },
   ],
   [
-    /^g-shape(?:\/(bg|border))?:(.+)$/,
+    /^(?:(bg|border)-)?g-shape:(.+)$/,
     (([, scope, value]: string[]) => {
       const resolved = resolveShape(value);
       return resolved == null ? undefined : componentRule(scope, "shape", resolved);
     }) as never,
-    { autocomplete: ["g-shape:(circle|ellipse|closest-side|closest-corner|farthest-side|farthest-corner)", "g-shape:[]"] },
+    {
+      autocomplete: [
+        "g-shape:(circle|ellipse|closest-side|closest-corner|farthest-side|farthest-corner)",
+        "g-shape:[]",
+        "bg-g-shape:(circle|ellipse|closest-side|closest-corner|farthest-side|farthest-corner)",
+        "bg-g-shape:[]",
+        "border-g-shape:(circle|ellipse|closest-side|closest-corner|farthest-side|farthest-corner)",
+        "border-g-shape:[]",
+      ],
+    },
   ],
   [
-    /^g-space(?:\/(bg|border))?:(.+)$/,
+    /^(?:(bg|border)-)?g-space:(.+)$/,
     (([, scope, value]: string[]) => {
       const resolved = resolveSpace(value);
       return resolved == null ? undefined : componentRule(scope, "space", resolved);
     }) as never,
-    { autocomplete: ["g-space:(oklab|oklch|srgb|hsl)", "g-space:(oklch-longer|hsl-shorter)"] },
+    { autocomplete: ["g-space:(oklab|oklch|srgb|hsl)", "g-space:(oklch-longer|hsl-shorter)", "bg-g-space:(oklab|oklch|srgb|hsl)", "bg-g-space:(oklch-longer|hsl-shorter)", "border-g-space:(oklab|oklch|srgb|hsl)", "border-g-space:(oklch-longer|hsl-shorter)"] },
   ],
-  [/^g-([0-9])(?:-(color|at))?(?:\/(bg|border))?:(.+)$/, stopRule as never, { autocomplete: ["g-<index>-color:$colors", "g-<index>-at:<length-percentage>", "g-<index>:none"] }],
+  [
+    /^(?:(bg|border)-)?g-([0-9])(?:-(color|at))?:(.+)$/,
+    stopRule as never,
+    {
+      autocomplete: ["g-<index>-color:$colors", "g-<index>-at:<length-percentage>", "g-<index>:none", "bg-g-<index>-color:$colors", "bg-g-<index>-at:<length-percentage>", "bg-g-<index>:none", "border-g-<index>-color:$colors", "border-g-<index>-at:<length-percentage>", "border-g-<index>:none"],
+    },
+  ],
 ];

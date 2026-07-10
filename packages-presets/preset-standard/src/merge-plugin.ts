@@ -4,7 +4,6 @@ const gradientKinds = new Set(["linear", "radial", "conic"]);
 const generatedGradientTypes = new Set(["linear", "radial", "conic", "repeating-linear", "repeating-radial", "repeating-conic"]);
 const radialShapes = new Set(["circle", "ellipse"]);
 const stopNames = new Set(["from", "via", "to"]);
-const gradientScopes = new Set(["bg", "border"]);
 const maskEdgeSides: Record<string, string[]> = {
   x: ["left", "right"],
   y: ["top", "bottom"],
@@ -60,19 +59,17 @@ function generatedGradientGroup(token: MergerTokenView): string[] | null {
 }
 
 function gradientComponentGroup(token: MergerTokenView): string[] | null {
-  const component = token.prefix.match(/^g-(to|angle|from|at|shape|space)(?:\/(.+))?$/);
+  const component = token.prefix.match(/^(?:(bg|border)-)?g-(to|angle|from|at|shape|space)$/);
   if (component) {
-    const scope = component[2] ?? "global";
-    if (component[2] != null && !gradientScopes.has(component[2])) return null;
-    const name = component[1] === "to" || component[1] === "angle" ? "linear" : component[1] === "from" ? "conic" : component[1];
+    const scope = component[1] ?? "global";
+    const name = component[2] === "to" || component[2] === "angle" ? "linear" : component[2] === "from" ? "conic" : component[2];
     return [atom("g", scope, name)];
   }
 
-  const stop = token.prefix.match(/^g-([0-9])(?:-(color|at))?(?:\/(.+))?$/);
+  const stop = token.prefix.match(/^(?:(bg|border)-)?g-([0-9])(?:-(color|at))?$/);
   if (!stop) return null;
-  const [, index, field, rawScope] = stop;
+  const [, rawScope, index, field] = stop;
   const scope = rawScope ?? "global";
-  if (rawScope != null && !gradientScopes.has(rawScope)) return null;
   if (field == null && token.value !== "none") return null;
   if (field != null && token.value === "none") return null;
   const props = [atom("g", scope, "stop", index, "active")];
@@ -136,14 +133,13 @@ function imageInfo(token: MergerTokenView): ImageInfo | null {
 }
 
 function gradientStopInfo(token: MergerTokenView): GradientStopInfo | null {
-  const stop = token.prefix.match(/^g-([0-9])(?:-(color|at))?(?:\/(.+))?$/);
+  const stop = token.prefix.match(/^(?:(bg|border)-)?g-([0-9])(?:-(color|at))?$/);
   if (!stop) return null;
-  const scope = stop[3] ?? "global";
-  if (stop[3] != null && !gradientScopes.has(stop[3])) return null;
-  const none = stop[2] == null && token.value === "none";
-  if (stop[2] == null && !none) return null;
-  if (stop[2] != null && token.value === "none") return null;
-  return { scope, index: stop[1], none };
+  const scope = stop[1] ?? "global";
+  const none = stop[3] == null && token.value === "none";
+  if (stop[3] == null && !none) return null;
+  if (stop[3] != null && token.value === "none") return null;
+  return { scope, index: stop[2], none };
 }
 
 function resolveImage(earlier: MergerTokenView, later: MergerTokenView, fallback: ResolveVerdict): ResolveVerdict | null {
@@ -181,7 +177,7 @@ export const standardMergePlugin: MergerPlugin = {
   group(token) {
     const generatedGradient = generatedGradientGroup(token);
     if (generatedGradient != null) return generatedGradient;
-    if (token.prefix.startsWith("g-")) return gradientComponentGroup(token);
+    if (token.prefix.startsWith("g-") || token.prefix.startsWith("bg-g-") || token.prefix.startsWith("border-g-")) return gradientComponentGroup(token);
     if (token.prefix.startsWith("mask-")) return maskGroup(token);
     return null;
   },

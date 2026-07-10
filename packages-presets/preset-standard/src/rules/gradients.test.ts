@@ -69,7 +69,8 @@ describe("generated gradient shared components", () => {
   assertUtilities("g-space:oklab", ".g-space\\:oklab{--T-g-space:in oklab;}");
   assertUtilities("g-space:display-p3-linear", ".g-space\\:display-p3-linear{--T-g-space:in display-p3-linear;}");
   assertUtilities("g-space:oklch-longer", ".g-space\\:oklch-longer{--T-g-space:in oklch longer hue;}");
-  assertUtilities("g-to/border:left", ".g-to\\/border\\:left{--T-g-border-linear:to left;}");
+  assertUtilities("bg-g-to:left", ".bg-g-to\\:left{--T-g-bg-linear:to left;}");
+  assertUtilities("border-g-to:left", ".border-g-to\\:left{--T-g-border-linear:to left;}");
 
   assertMatched("g-angle:45", []);
   assertMatched("g-from:90", []);
@@ -77,7 +78,7 @@ describe("generated gradient shared components", () => {
   assertMatched("g-size:closest-side", []);
   assertMatched("g-hue:shorter", []);
   assertMatched("g-space:srgb-longer", []);
-  assertMatched("g-at/mask:center", []);
+  assertMatched("mask-g-at:center", []);
 });
 
 describe("generated gradient indexed stops", () => {
@@ -87,15 +88,15 @@ describe("generated gradient indexed stops", () => {
   assertUtilities("g-3-at:30%", ".g-3-at\\:30\\%{--T-g-3-at-length:30%;--T-g-3-at-angle:30%;--T-g-3-length:, var(--T-g-3-color,transparent) var(--T-g-3-at-length,30%);--T-g-3-angle:, var(--T-g-3-color,transparent) var(--T-g-3-at-angle,30%);}");
   assertUtilities("g-4-at:180deg", ".g-4-at\\:180deg{--T-g-4-at-angle:180deg;--T-g-4-angle:, var(--T-g-4-color,transparent) var(--T-g-4-at-angle,40%);}");
   assertUtilities(
-    "g-0-color/border:red-500",
-    ".g-0-color\\/border\\:red-500{--T-g-border-0-color:var(--color-red-500);--T-g-border-0-length:, var(--T-g-border-0-color,var(--T-g-0-color,transparent)) var(--T-g-border-0-at-length,var(--T-g-0-at-length,0%));--T-g-border-0-angle:, var(--T-g-border-0-color,var(--T-g-0-color,transparent)) var(--T-g-border-0-at-angle,var(--T-g-0-at-angle,0%));}",
+    "border-g-0-color:red-500",
+    ".border-g-0-color\\:red-500{--T-g-border-0-color:var(--color-red-500);--T-g-border-0-length:, var(--T-g-border-0-color,var(--T-g-0-color,transparent)) var(--T-g-border-0-at-length,var(--T-g-0-at-length,0%));--T-g-border-0-angle:, var(--T-g-border-0-color,var(--T-g-0-color,transparent)) var(--T-g-border-0-at-angle,var(--T-g-0-at-angle,0%));}",
   );
-  assertUtilities("g-0-at/border:0deg", ".g-0-at\\/border\\:0deg{--T-g-border-0-at-angle:0deg;--T-g-border-0-angle:, var(--T-g-border-0-color,var(--T-g-0-color,transparent)) var(--T-g-border-0-at-angle,var(--T-g-0-at-angle,0%));}");
+  assertUtilities("border-g-0-at:0deg", ".border-g-0-at\\:0deg{--T-g-border-0-at-angle:0deg;--T-g-border-0-angle:, var(--T-g-border-0-color,var(--T-g-0-color,transparent)) var(--T-g-border-0-at-angle,var(--T-g-0-at-angle,0%));}");
   assertUtilities("g-0:none", ".g-0\\:none{--T-g-0-length: ;--T-g-0-angle: ;}");
   assertUtilities("g-5:none", ".g-5\\:none{--T-g-5-length: ;--T-g-5-angle: ;}");
   assertUtilities("g-9:none", ".g-9\\:none{--T-g-9-length: ;--T-g-9-angle: ;}");
-  assertUtilities("g-1/bg:none", ".g-1\\/bg\\:none{--T-g-bg-1-length: ;--T-g-bg-1-angle: ;}");
-  assertUtilities("g-8/border:none", ".g-8\\/border\\:none{--T-g-border-8-length: ;--T-g-border-8-angle: ;}");
+  assertUtilities("bg-g-1:none", ".bg-g-1\\:none{--T-g-bg-1-length: ;--T-g-bg-1-angle: ;}");
+  assertUtilities("border-g-8:none", ".border-g-8\\:none{--T-g-border-8-length: ;--T-g-border-8-angle: ;}");
 
   assertMatched("g-0:teal-500_0%", []);
   assertMatched("g0-color:teal-500", []);
@@ -123,16 +124,27 @@ describe("generated gradient merge behavior", () => {
   assertMerge(["border-image-slice:30", "border-gradient:linear"], "border-image-slice:30 border-gradient:linear");
   assertMerge(["g-to:right", "g-angle:45deg"], "g-angle:45deg");
   assertMerge(["g-angle:45deg", "g-to:right"], "g-to:right");
-  assertMerge(["g-to:right", "g-to/border:left"], "g-to:right g-to/border:left");
+  assertMerge(["g-to:right", "bg-g-to:left"], "g-to:right bg-g-to:left");
+  assertMerge(["bg-g-to:left", "g-to:right"], "bg-g-to:left g-to:right");
+  assertMerge(["bg-g-to:left", "border-g-to:bottom"], "bg-g-to:left border-g-to:bottom");
+  assertMerge(["bg-g-to:right", "bg-g-angle:45deg"], "bg-g-angle:45deg");
+  assertMerge(["bg-g-to:right!", "bg-g-angle:45deg"], "bg-g-to:right!");
+  assertMerge(["bg-g-to:right@hover", "bg-g-angle:45deg@hover"], "bg-g-angle:45deg@hover");
+  assertMerge(["bg-g-to:right@hover", "bg-g-angle:45deg"], "bg-g-to:right@hover bg-g-angle:45deg");
   assertMerge(["g-5-color:orange-400", "g-5-color:amber-400"], "g-5-color:amber-400");
   assertMerge(["g-5-at:50%", "g-5-at:60%"], "g-5-at:60%");
   assertMerge(["g-5-color:orange-400", "g-5-at:60%"], "g-5-color:orange-400 g-5-at:60%");
-  assertMerge(["g-5-color:orange-400", "g-5-color/border:amber-400"], "g-5-color:orange-400 g-5-color/border:amber-400");
+  assertMerge(["g-5-color:orange-400", "border-g-5-color:amber-400"], "g-5-color:orange-400 border-g-5-color:amber-400");
   assertMerge(["g-5-color:orange-400", "g-5-at:60%", "g-5:none"], "g-5:none");
   assertMerge(["g-5:none", "g-5-color:orange-400"], "g-5-color:orange-400");
   assertMerge(["g-0-color:teal-500", "g-0:none"], "g-0:none");
   assertMerge(["g-9:none", "g-9-at:80%"], "g-9-at:80%");
-  assertMerge(["g-5:none", "g-5-color/border:amber-400"], "g-5:none g-5-color/border:amber-400");
+  assertMerge(["g-5:none", "bg-g-5-color:red-500"], "g-5:none bg-g-5-color:red-500");
+  assertMerge(["g-5-color:red-500", "bg-g-5:none"], "g-5-color:red-500 bg-g-5:none");
+  assertMerge(["g-5-color:red-500", "bg-g-5-color:blue-500"], "g-5-color:red-500 bg-g-5-color:blue-500");
+  assertMerge(["bg-g-5:none", "bg-g-5-color:red-500"], "bg-g-5-color:red-500");
+  assertMerge(["bg-g-5-color:red-500", "bg-g-5:none"], "bg-g-5:none");
+  assertMerge(["g-5-at:20px", "g-5-at:180deg"], "g-5-at:180deg");
 });
 
 describe("removed gradient vocabulary", () => {
@@ -150,11 +162,17 @@ describe("removed gradient vocabulary", () => {
   assertMatched("mask-border-gradient:linear", []);
   assertMatched("g-to/mask-border:left", []);
   assertMatched("g-0-color/mask-border:red-500", []);
+  assertMatched("g-to/bg:left", []);
+  assertMatched("g-angle/border:45deg", []);
+  assertMatched("g-0-color/bg:red-500", []);
+  assertMatched("g-0-at/border:0deg", []);
+  assertMatched("g-5/bg:none", []);
+  assertMatched("g-5/border:none", []);
 });
 
 describe("generated gradient component properties", () => {
   it("uses length and angle for internal stop-position dimensions", async () => {
-    const css = await tester.css("g-5-at:50% g-5-at/bg:20px g-5-at/border:180deg g-6:none");
+    const css = await tester.css("g-5-at:50% bg-g-5-at:20px border-g-5-at:180deg g-6:none");
 
     expect(css.includes("--T-g-5-at-length:50%")).toEqual(true);
     expect(css.includes("--T-g-5-at-angle:50%")).toEqual(true);
