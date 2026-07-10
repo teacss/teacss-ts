@@ -19,3 +19,4 @@ The current v0 language and status overview lives in [`docs/proposals/v00-teacss
 | Spec | Status | Priority | Summary |
 |---|---|---|---|
 | [v00.01-gradient-assembly.md](./v00.01-gradient-assembly.md) | accepted | P1 | Shared generated gradient assembly with explicit stop fields and `g-<index>:none` deactivation. |
+| [v00.02-gradient-surface-components.md](./v00.02-gradient-surface-components.md) | draft | P1 | Rename scoped gradient components to `bg-g-*` and `border-g-*` while retaining shared `g-*` behavior. |

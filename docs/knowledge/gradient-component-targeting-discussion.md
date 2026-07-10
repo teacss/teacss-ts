@@ -1,15 +1,16 @@
 # Gradient Component Targeting Discussion
 
-状态:public token discussion / not approved / internal length-angle naming implemented
+状态:direction confirmed / spec drafted / implementation not approved
 
 日期:2026-07-10
 
 关联:
 
 - [Gradient assembly spec](../specs/v00.01-gradient-assembly.md)
+- [Gradient surface components spec](../specs/v00.02-gradient-surface-components.md)
 - [Gradient stop explicit-field syntax](gradient-stop-explicit-fields.md)
 
-本文讨论 generated background/border gradient components 的 public token naming。目标是保留 `g-*` 作为 background 与 border 共用的全局组件层,并把 surface-specific override 从 slash suffix 移到 prefix。内部 stop position 维度已先行从 `lp` / `ap` 展开为 `length` / `angle`;除这些名称外,运行行为不变。本文不规定 slash namespace 的未来用途。Public token proposal 尚未修改 accepted syntax 或当前 token implementation。
+本文讨论 generated background/border gradient components 的 public token naming。已确认保留 `g-*` 作为 background 与 border 共用的全局组件层,并把 surface-specific override 从 slash suffix 移到 `bg-g-*` / `border-g-*` prefix。内部 stop position 维度已先行从 `lp` / `ap` 展开为 `length` / `angle`;除这些名称外,运行行为不变。本文不规定 slash namespace 的未来用途。Public token implementation 尚未修改,实施以关联 spec 获得接受为 gate。
 
 ## 1. Current Syntax
 
@@ -35,11 +36,11 @@ g-5/bg:none
 
 `/bg` 与 `/border` 目前表达 surface-specific override。Effective lookup 是 surface-scoped component -> global component -> surface default。
 
-## 2. Proposed Surface-First Syntax
+## 2. Confirmed Surface-First Syntax
 
-Candidate mapping:
+Migration mapping:
 
-| Current | Candidate |
+| Current | Confirmed |
 |---|---|
 | `g-to/bg:right` | `bg-g-to:right` |
 | `g-angle/border:45deg` | `border-g-angle:45deg` |
@@ -102,9 +103,9 @@ bg-g-from/conic:45deg
 
 Type qualification should be introduced only if a concrete requirement needs multiple type-specific component states on the same surface。At that point,`/linear`、a type prefix,or another shape can be compared without treating the slash form as pre-approved。
 
-## 4. Candidate Lookup Model
+## 4. Confirmed Lookup Model
 
-The smallest candidate lookup is:
+The lookup remains:
 
 ```txt
 same surface override
@@ -252,7 +253,7 @@ Indexes `0` and `9` remain active by default;indexes `1` through `8` require an 
 
 ## 8. Migration Contract
 
-If this proposal is approved,the migration is a direct cutover:
+When the linked spec is accepted and implemented,the migration is a direct cutover:
 
 - Only `bg-g-*` and `border-g-*` surface-specific forms are recognized。
 - Old `g-*/bg:*` and `g-*/border:*` scoped forms are removed in the same change。
@@ -264,11 +265,11 @@ If this proposal is approved,the migration is a direct cutover:
 
 Because old scoped forms are invalid after cutover,an old and new form never compete in the merger。Only new forms participate in surface-level conflict resolution。
 
-## 9. Open Questions
+## 9. Deferred Topics
 
-- Is any type-qualified component state actually required?
-- If such a requirement appears later,which qualifier shape and precedence model should be used?
-- Should Storybook group tokens by global、background and border?
+- Type-qualified component state 是否需要,留待具体需求出现后另行讨论。
+- Future qualifier shape 与 precedence model 不属于当前命名变更。
+- Storybook 在实施时按 global、background、border 展示现有能力,不引入新的分组语义。
 
 ## 10. Non-Goals
 
@@ -282,4 +283,4 @@ Because old scoped forms are invalid after cutover,an old and new form never com
 
 ## 11. Next Step
 
-First confirm the surface-first override shape and global `g-*` reuse contract。Type qualification remains a separate future discussion driven by a concrete requirement。Only after this discussion is approved should the accepted gradient spec、rules、merge plugin、tests、Storybook、generated vocabulary、docs、VS Code preview and external skill migrate together。
+Review and accept [Gradient surface components spec](../specs/v00.02-gradient-surface-components.md)。Type qualification remains a separate future discussion driven by a concrete requirement。Only after the spec is accepted should the gradient rules、merge plugin、tests、Storybook、generated vocabulary、docs、VS Code preview and external skill migrate together。
