@@ -59,7 +59,14 @@ const referenceTokenGridClassName = "d:grid align-items:center";
 const referenceTokenItemClassName = "max-w:full min-w:0 overflow-wrap:anywhere word-break:break-word";
 const referenceTokenGridStyle = (columns: number) => ({ "--rr-token-columns": columns }) as CSSProperties;
 const referenceCss = `
+.rr-token-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+}
+
 .rr-token-list[data-token-columns] {
+  display: grid;
   grid-template-columns: repeat(var(--rr-token-columns), max-content);
 }
 
