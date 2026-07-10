@@ -16,4 +16,4 @@ The current v0 language and status overview lives in [`docs/proposals/v00-teacss
 
 ## Active specs
 
-No active specs.
+- [v00.02 Rule inset component boundary](v00.02-rule-inset-component-boundary.md) — Accepted / P1: keep cap and full-junction shorthands while removing their start/end subdivisions.
