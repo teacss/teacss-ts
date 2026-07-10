@@ -110,6 +110,8 @@ function surfaceGradient(surface: GradientSurface, type: GradientType): (CSSValu
 }
 
 function resolveTo(value: string): string | undefined {
+  const cssVar = h.cssvar(value);
+  if (cssVar != null) return cssVar;
   if (angleRE.test(value)) return value;
   const placement = h.placement(value);
   if (placement == null || placement === "center") return;
@@ -122,6 +124,8 @@ function resolveAt(value: string): string | undefined {
 }
 
 function resolveAngle(value: string, prefix = ""): string | undefined {
+  const cssVar = h.cssvar(value);
+  if (cssVar != null) return `${prefix}${cssVar}`;
   if (!angleRE.test(value)) return;
   return `${prefix}${value}`;
 }
@@ -232,7 +236,17 @@ export const gradients: Rule<Theme>[] = [
       return resolved == null ? undefined : componentRule(scope, "linear", resolved);
     }) as never,
     {
-      autocomplete: ["g-to:(top|right|bottom|left|top-left|top-right|bottom-left|bottom-right)", "g-to:<angle>", "bg-g-to:(top|right|bottom|left|top-left|top-right|bottom-left|bottom-right)", "bg-g-to:<angle>", "border-g-to:(top|right|bottom|left|top-left|top-right|bottom-left|bottom-right)", "border-g-to:<angle>"],
+      autocomplete: [
+        "g-to:(top|right|bottom|left|top-left|top-right|bottom-left|bottom-right)",
+        "g-to:<angle>",
+        "g-to:$direction",
+        "bg-g-to:(top|right|bottom|left|top-left|top-right|bottom-left|bottom-right)",
+        "bg-g-to:<angle>",
+        "bg-g-to:$direction",
+        "border-g-to:(top|right|bottom|left|top-left|top-right|bottom-left|bottom-right)",
+        "border-g-to:<angle>",
+        "border-g-to:$direction",
+      ],
     },
   ],
   [
@@ -241,7 +255,7 @@ export const gradients: Rule<Theme>[] = [
       const resolved = resolveAngle(value, "from ");
       return resolved == null ? undefined : componentRule(scope, "conic", resolved);
     }) as never,
-    { autocomplete: ["g-from:<angle>", "bg-g-from:<angle>", "border-g-from:<angle>"] },
+    { autocomplete: ["g-from:<angle>", "g-from:$angle", "bg-g-from:<angle>", "bg-g-from:$angle", "border-g-from:<angle>", "border-g-from:$angle"] },
   ],
   [
     /^(?:(bg|border)-)?g-at:(.+)$/,
@@ -253,10 +267,13 @@ export const gradients: Rule<Theme>[] = [
       autocomplete: [
         "g-at:(center|top|right|bottom|left|top-left|top-right|bottom-left|bottom-right)",
         "g-at:[]",
+        "g-at:$position",
         "bg-g-at:(center|top|right|bottom|left|top-left|top-right|bottom-left|bottom-right)",
         "bg-g-at:[]",
+        "bg-g-at:$position",
         "border-g-at:(center|top|right|bottom|left|top-left|top-right|bottom-left|bottom-right)",
         "border-g-at:[]",
+        "border-g-at:$position",
       ],
     },
   ],
@@ -270,10 +287,13 @@ export const gradients: Rule<Theme>[] = [
       autocomplete: [
         "g-shape:(circle|ellipse|closest-side|closest-corner|farthest-side|farthest-corner)",
         "g-shape:[]",
+        "g-shape:$shape",
         "bg-g-shape:(circle|ellipse|closest-side|closest-corner|farthest-side|farthest-corner)",
         "bg-g-shape:[]",
+        "bg-g-shape:$shape",
         "border-g-shape:(circle|ellipse|closest-side|closest-corner|farthest-side|farthest-corner)",
         "border-g-shape:[]",
+        "border-g-shape:$shape",
       ],
     },
   ],

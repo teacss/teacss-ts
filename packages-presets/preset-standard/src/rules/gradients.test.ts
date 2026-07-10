@@ -66,11 +66,19 @@ describe("generated gradient shared components", () => {
   assertUtilities("g-shape:circle", ".g-shape\\:circle{--T-g-shape:circle;}");
   assertUtilities("g-shape:closest-side", ".g-shape\\:closest-side{--T-g-shape:closest-side;}");
   assertUtilities("g-shape:[40px_60%]", ".g-shape\\:\\[40px_60\\%\\]{--T-g-shape:40px 60%;}");
+  assertUtilities("g-to:$direction|45deg", ".g-to\\:\\$direction\\|45deg{--T-g-linear:var(--direction, 45deg);}");
+  assertUtilities("g-from:$angle|45deg", ".g-from\\:\\$angle\\|45deg{--T-g-conic:from var(--angle, 45deg);}");
+  assertUtilities("g-at:$position|center", ".g-at\\:\\$position\\|center{--T-g-at:at var(--position, center);}");
+  assertUtilities("g-shape:$shape|circle", ".g-shape\\:\\$shape\\|circle{--T-g-shape:var(--shape, circle);}");
   assertUtilities("g-space:oklab", ".g-space\\:oklab{--T-g-space:in oklab;}");
   assertUtilities("g-space:display-p3-linear", ".g-space\\:display-p3-linear{--T-g-space:in display-p3-linear;}");
   assertUtilities("g-space:oklch-longer", ".g-space\\:oklch-longer{--T-g-space:in oklch longer hue;}");
   assertUtilities("bg-g-to:left", ".bg-g-to\\:left{--T-g-bg-linear:to left;}");
   assertUtilities("border-g-to:left", ".border-g-to\\:left{--T-g-border-linear:to left;}");
+  assertUtilities("bg-g-to:$direction", ".bg-g-to\\:\\$direction{--T-g-bg-linear:var(--direction);}");
+  assertUtilities("border-g-from:$angle", ".border-g-from\\:\\$angle{--T-g-border-conic:from var(--angle);}");
+  assertUtilities("bg-g-at:$position", ".bg-g-at\\:\\$position{--T-g-bg-at:at var(--position);}");
+  assertUtilities("border-g-shape:$shape", ".border-g-shape\\:\\$shape{--T-g-border-shape:var(--shape);}");
 
   assertMatched("g-to:45", []);
   assertMatched("g-from:90", []);
