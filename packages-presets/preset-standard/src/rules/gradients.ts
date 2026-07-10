@@ -11,7 +11,7 @@ const STOP_INDEX_AUTOCOMPLETE = "(0|1|2|3|4|5|6|7|8|9)";
 type GradientType = (typeof GRADIENT_TYPES)[number];
 type GradientKind = "linear" | "radial" | "conic";
 type GradientSurface = (typeof SURFACES)[number];
-type StopPositionKind = "offset" | "angle";
+type StopPositionKind = "position" | "angle";
 
 const allGradientProps: CSSValueInput[] = makeGradientProperties();
 
@@ -26,11 +26,11 @@ function makeGradientProperties(): CSSValueInput[] {
   }
 
   for (const index of STOP_INDEXES) {
-    for (const name of [`${index}-color`, `${index}-at-offset`, `${index}-at-angle`]) add(`--T-g-${name}`);
-    for (const kind of ["offset", "angle"]) add(`--T-g-${index}-${kind}`);
+    for (const name of [`${index}-color`, `${index}-at-position`, `${index}-at-angle`]) add(`--T-g-${name}`);
+    for (const kind of ["position", "angle"]) add(`--T-g-${index}-${kind}`);
     for (const scope of SURFACES) {
-      for (const name of [`${index}-color`, `${index}-at-offset`, `${index}-at-angle`]) addScoped(scope, name);
-      for (const kind of ["offset", "angle"]) addScoped(scope, `${index}-${kind}`);
+      for (const name of [`${index}-color`, `${index}-at-position`, `${index}-at-angle`]) addScoped(scope, name);
+      for (const kind of ["position", "angle"]) addScoped(scope, `${index}-${kind}`);
     }
   }
 
@@ -89,7 +89,7 @@ function gradientHead(scope: GradientSurface, type: GradientType): string {
 }
 
 function gradientValue(scope: GradientSurface, type: GradientType): string {
-  const stopKind: StopPositionKind = kindOf(type) === "conic" ? "angle" : "offset";
+  const stopKind: StopPositionKind = kindOf(type) === "conic" ? "angle" : "position";
   return `${type}-gradient(${gradientHead(scope, type)}${stopFragments(scope, stopKind)})`;
 }
 
@@ -177,10 +177,10 @@ function activateStop(css: CSSObject, scope: string | undefined, index: number, 
 
 function deactivateStop(scope: string | undefined, index: number): (CSSValueInput | string)[] | undefined {
   if (!STOP_INDEXES.includes(index as (typeof STOP_INDEXES)[number])) return;
-  const offset = scopedProperty(scope, `${index}-offset`);
+  const position = scopedProperty(scope, `${index}-position`);
   const angle = scopedProperty(scope, `${index}-angle`);
-  if (offset == null || angle == null) return;
-  return [{ [offset]: " ", [angle]: " " }, ...allGradientProps];
+  if (position == null || angle == null) return;
+  return [{ [position]: " ", [angle]: " " }, ...allGradientProps];
 }
 
 function stopRule([, rawScope, rawIndex, field, value]: string[], { theme }: RuleContext<Theme>): (CSSValueInput | string)[] | undefined {
@@ -207,7 +207,7 @@ function stopRule([, rawScope, rawIndex, field, value]: string[], { theme }: Rul
     return true;
   };
 
-  let activationKinds: StopPositionKind[] = ["offset", "angle"];
+  let activationKinds: StopPositionKind[] = ["position", "angle"];
 
   if (field === "color") {
     if (!setColor(value)) return;
@@ -286,25 +286,25 @@ export const gradients: Rule<Theme>[] = [
     { autocomplete: ["g-space:(oklab|oklch|srgb|hsl)", "g-space:(oklch-longer|hsl-shorter)", "bg-g-space:(oklab|oklch|srgb|hsl)", "bg-g-space:(oklch-longer|hsl-shorter)", "border-g-space:(oklab|oklch|srgb|hsl)", "border-g-space:(oklch-longer|hsl-shorter)"] },
   ],
   [
-    /^(?:(bg|border)-)?g-([0-9])(?:-(color|offset|angle))?:(.+)$/,
+    /^(?:(bg|border)-)?g-([0-9])(?:-(color|position|angle))?:(.+)$/,
     stopRule as never,
     {
       autocomplete: [
         `g-${STOP_INDEX_AUTOCOMPLETE}-color:$colors`,
-        `g-${STOP_INDEX_AUTOCOMPLETE}-offset:(0%|50%|100%|24px)`,
-        `g-${STOP_INDEX_AUTOCOMPLETE}-offset:[]`,
+        `g-${STOP_INDEX_AUTOCOMPLETE}-position:(0%|50%|100%|24px)`,
+        `g-${STOP_INDEX_AUTOCOMPLETE}-position:[]`,
         `g-${STOP_INDEX_AUTOCOMPLETE}-angle:(0%|50%|100%|0deg|180deg|360deg)`,
         `g-${STOP_INDEX_AUTOCOMPLETE}-angle:[]`,
         `g-${STOP_INDEX_AUTOCOMPLETE}:none`,
         `bg-g-${STOP_INDEX_AUTOCOMPLETE}-color:$colors`,
-        `bg-g-${STOP_INDEX_AUTOCOMPLETE}-offset:(0%|50%|100%|24px)`,
-        `bg-g-${STOP_INDEX_AUTOCOMPLETE}-offset:[]`,
+        `bg-g-${STOP_INDEX_AUTOCOMPLETE}-position:(0%|50%|100%|24px)`,
+        `bg-g-${STOP_INDEX_AUTOCOMPLETE}-position:[]`,
         `bg-g-${STOP_INDEX_AUTOCOMPLETE}-angle:(0%|50%|100%|0deg|180deg|360deg)`,
         `bg-g-${STOP_INDEX_AUTOCOMPLETE}-angle:[]`,
         `bg-g-${STOP_INDEX_AUTOCOMPLETE}:none`,
         `border-g-${STOP_INDEX_AUTOCOMPLETE}-color:$colors`,
-        `border-g-${STOP_INDEX_AUTOCOMPLETE}-offset:(0%|50%|100%|24px)`,
-        `border-g-${STOP_INDEX_AUTOCOMPLETE}-offset:[]`,
+        `border-g-${STOP_INDEX_AUTOCOMPLETE}-position:(0%|50%|100%|24px)`,
+        `border-g-${STOP_INDEX_AUTOCOMPLETE}-position:[]`,
         `border-g-${STOP_INDEX_AUTOCOMPLETE}-angle:(0%|50%|100%|0deg|180deg|360deg)`,
         `border-g-${STOP_INDEX_AUTOCOMPLETE}-angle:[]`,
         `border-g-${STOP_INDEX_AUTOCOMPLETE}:none`,
