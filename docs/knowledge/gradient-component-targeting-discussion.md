@@ -154,14 +154,27 @@ g-5/border:none     -> border-g-5:none
 
 Global indexed fields remain reusable by both surfaces。For example,`g-0-color:teal-500` supplies the same stop color to background and border unless `bg-g-0-color:*` or `border-g-0-color:*` overrides it。
 
-## 7. Open Questions
+## 7. Migration Contract
+
+If this proposal is approved,the migration is a direct cutover:
+
+- Only `bg-g-*` and `border-g-*` surface-specific forms are recognized。
+- Old `g-*/bg:*` and `g-*/border:*` scoped forms are removed in the same change。
+- No compatibility aliases、deprecation window、warning-only parser path or dual-syntax merge behavior is provided。
+- Old scoped forms must have negative matching coverage so they cannot silently keep working。
+- Repository-owned rules、merge behavior、tests、Storybook、generated vocabulary、docs、VS Code preview and external skill migrate atomically。
+- Global `g-*` forms are unchanged and are not part of the removal。
+- Release notes must identify the scoped-token rename as a breaking public syntax change and provide a mechanical old-to-new mapping。
+
+Because old scoped forms are invalid after cutover,an old and new form never compete in the merger。Only new forms participate in surface-level conflict resolution。
+
+## 8. Open Questions
 
 - Is any type-qualified component state actually required?
 - If such a requirement appears later,which qualifier shape and precedence model should be used?
 - Should Storybook group tokens by global、background and border?
-- Are old `/bg` and `/border` forms removed directly or temporarily accepted during migration?
 
-## 8. Non-Goals
+## 9. Non-Goals
 
 - No implementation in this discussion。
 - No change to generated gradient CSS semantics、defaults、supported types or source-owner behavior。
@@ -170,6 +183,6 @@ Global indexed fields remain reusable by both surfaces。For example,`g-0-color:
 - No new surface aliases such as `background`、`b` or `bd`。
 - No reservation of `/` for gradient type or any other future syntax。
 
-## 9. Next Step
+## 10. Next Step
 
 First confirm the surface-first override shape and global `g-*` reuse contract。Type qualification remains a separate future discussion driven by a concrete requirement。Only after this discussion is approved should the accepted gradient spec、rules、merge plugin、tests、Storybook、generated vocabulary、docs、VS Code preview and external skill migrate together。
