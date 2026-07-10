@@ -48,6 +48,8 @@ bg-g-*       background override
 border-g-*   border override
 ```
 
+The colon immediately after `g` selects a type (`bg-g:linear`); a dash after `g` starts a surface override (`bg-g-to:left` or `bg-g-5:none`).
+
 Examples:
 
 ```txt

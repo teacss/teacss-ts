@@ -30,23 +30,18 @@ repeating-conic
 
 每个表面当前只装配一层 generated gradient。Mask gradient 使用独立体系，不读取 background/border 的组件、色标、内部状态或覆盖关系。
 
-## 2. 公共语法
+## 2. 公开语法总览
 
-渐变状态分为三层：
+| 用途 | 全局共享 | Background | Border |
+|---|---|---|---|
+| 选择类型 | — | `bg-g:<type>` | `border-g:<type>` |
+| 设置组件 | `g-<component>:<value>` | `bg-g-<component>:<value>` | `border-g-<component>:<value>` |
+| 设置 stop 字段 | `g-<index>-<field>:<value>` | `bg-g-<index>-<field>:<value>` | `border-g-<index>-<field>:<value>` |
+| 禁用 stop | `g-<index>:none` | `bg-g-<index>:none` | `border-g-<index>:none` |
 
-```txt
-g-*                 # background 与 border 共用的全局层
-bg-g-*              # background 覆盖层
-border-g-*          # border 覆盖层
-```
+`bg-g:` / `border-g:` 中 `g` 后面的冒号表示 generated gradient 类型入口；`bg-g-` / `border-g-` 中 `g` 后面的短横线表示表面覆盖层。两者前缀相近，但职责不同。
 
-组件语法：
-
-```txt
-g-<component>:<value>
-bg-g-<component>:<value>
-border-g-<component>:<value>
-```
+只有类型 token 生成最终渐变图像。组件与 stop token 只写入三层状态：共享 `g-*`、background `bg-g-*` 和 border `border-g-*`。
 
 当前组件：
 
@@ -80,7 +75,7 @@ border-g:radial border-g-shape:circle border-g-at:center
 border-g:conic border-g-from:90deg
 ```
 
-单独使用组件或色标 token 只写入内部状态，不会生成可见渐变。
+单独使用组件或 stop token 只写入内部状态，不会生成可见渐变。
 
 ## 3. 覆盖模型
 
