@@ -7,7 +7,7 @@
 关联:
 
 - [Gradient assembly spec](../specs/v00.01-gradient-assembly.md)
-- [Gradient stop explicit-field syntax](gradient-stop-explicit-fields.md)
+- [渐变体系现状](gradient-refactor-discussion.md)
 
 本文讨论 generated `mask-image` gradients 与 physical edge fades 的重构。新模型必须完整覆盖当前能力,并增加 indexed stops;multi-layer 是硬性要求,不是可选方向。
 
