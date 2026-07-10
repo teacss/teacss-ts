@@ -20,3 +20,4 @@ The current v0 language and status overview lives in [`docs/proposals/v00-teacss
 |---|---|---|---|
 | [v00.01-gradient-assembly.md](./v00.01-gradient-assembly.md) | accepted | P1 | Shared generated gradient assembly with `bg-g:*` / `border-g:*` type entries, explicit stop fields, and `g-<index>:none` deactivation. |
 | [v00.02-gradient-surface-components.md](./v00.02-gradient-surface-components.md) | done | P1 | Type entries use `bg-g:*` / `border-g:*`; scoped components use `bg-g-*` / `border-g-*` while retaining shared `g-*`. |
+| [v00.03-mask-gradient-single-layer.md](./v00.03-mask-gradient-single-layer.md) | done | P1 | Single-layer `mask-g:*` gradients that read shared `g-*` state and support mask-only overrides. |

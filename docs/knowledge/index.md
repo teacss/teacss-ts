@@ -17,6 +17,6 @@
 - [词汇表](vocabulary.md):`presetStandard` 工具词汇的详细参考。
 - [方向码词典](direction-codes.md):集中记录 physical side、logical axis、logical edge 的短码边界,包括 `t/r/b/l`、`x/y` 和候选 `s/e/u/d` 约定。
 - [x/y 轴向别名与家族局部语义](axis-alias-discussion.md):方向缩写重新讨论草案,尚未定稿或切分成 specs。
-- [渐变体系现状](gradient-refactor-discussion.md):集中记录当前 `bg-g:*` / `border-g:*` 类型入口、三层组件、indexed stops、覆盖与合并、内部状态、明确限制与待讨论点。
-- [Mask gradient 重构讨论](mask-gradient-refactor-discussion.md):讨论 `mask-gradient:<type>` + `mask-g-*` 独立命名、完整现有能力覆盖、indexed stops 与 multi-layer mask compositor。
+- [渐变体系现状](gradient-refactor-discussion.md):集中记录当前 `bg-g:*` / `border-g:*` / `mask-g:*` 类型入口、共享与三种表面覆盖层、indexed stops、source ownership、Storybook 与明确边界。
+- [Mask 多层渐变讨论](mask-gradient-refactor-discussion.md):只记录尚未实施的 `mask-g-linear` / `mask-g-radial` / `mask-g-conic` 多层方向与待定问题。
 - [Tailwind → TeaCSS](tailwind-to-teacss.md):Tailwind v4 工具类到 TeaCSS 写法的逐族对照。

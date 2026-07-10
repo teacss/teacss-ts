@@ -50,6 +50,10 @@ const sharedSampleStyle: CSSProperties = {
   borderStyle: "solid",
   borderWidth: 6,
 };
+const maskSampleStyle: CSSProperties = {
+  ...sampleBaseStyle,
+  background: "linear-gradient(135deg, #0d9488, #db2777)",
+};
 const pages: Record<GradientPage["property"], GradientPage> = {
   "background-gradient": {
     property: "background-gradient",
@@ -107,6 +111,20 @@ function SharedGradientSamples({ samples }: { samples: readonly GradientSample[]
   );
 }
 
+function MaskGradientSamples({ samples }: { samples: readonly GradientSample[] }) {
+  return (
+    <div style={demoSampleGrid}>
+      {samples.map((sample) => (
+        <LabeledSample key={sample.className} label={sample.className}>
+          <div className={sample.className} style={maskSampleStyle}>
+            {sample.children}
+          </div>
+        </LabeledSample>
+      ))}
+    </div>
+  );
+}
+
 function scopeToken(page: GradientPage, token: string) {
   return `${page.scope}-${token}`;
 }
@@ -128,6 +146,7 @@ function baseSamples(page: GradientPage): GradientSample[] {
 function sharedComponentSamples(): GradientSample[] {
   return [
     { className: "bg-g:linear border-g:linear g-to:right g-0-color:teal-500 g-9-color:pink-500", children: "shared linear" },
+    { className: "bg-g:linear border-g:linear mask-g:linear g-to:right g-0-color:white g-9-color:transparent", children: "shared across three surfaces" },
     { className: "bg-g:radial border-g:radial g-shape:[40px_60%] g-at:[50%_75%] g-0-color:white g-9-color:teal-900", children: "shared radial" },
     { className: "bg-g:conic border-g:conic g-from:0.5turn g-at:top-right g-0-color:cyan-500 g-0-angle:0deg g-9-color:pink-600 g-9-angle:360deg", children: "shared conic" },
     { className: "bg-g:linear border-g:conic g-to:45deg g-from:90deg g-at:center g-0-color:teal-500 g-0-position:0% g-0-angle:0deg g-9-color:pink-500 g-9-position:100% g-9-angle:360deg", children: "different surface types" },
@@ -159,11 +178,29 @@ function surfaceOverrideSamples(page: GradientPage): GradientSample[] {
   ];
 }
 
+function maskTypeSamples(): GradientSample[] {
+  return [
+    { className: "mask-g:linear g-to:right g-0-color:black g-9-color:transparent", children: "linear mask" },
+    { className: "mask-g:radial g-shape:circle g-at:center g-0-color:black g-9-color:transparent", children: "radial mask" },
+    { className: "mask-g:conic g-from:90deg g-at:center g-0-color:black g-0-angle:0deg g-9-color:transparent g-9-angle:360deg", children: "conic mask" },
+    { className: "mask-g:linear g-to:45deg g-0-color:transparent g-5-color:black g-5-position:50% g-9-color:transparent", children: "indexed mask stops" },
+  ];
+}
+
+function maskOverrideSamples(): GradientSample[] {
+  return [
+    { className: "mask-g:linear g-to:right mask-g-to:left g-0-color:black g-9-color:transparent", children: "component override" },
+    { className: "mask-g:radial g-shape:ellipse mask-g-shape:circle g-at:center mask-g-at:top-right g-0-color:black g-9-color:transparent", children: "shape + position override" },
+    { className: "mask-g:linear g-0-color:black mask-g-0-color:transparent g-9-color:transparent mask-g-9-color:black", children: "stop override" },
+    { className: "mask-g:linear g-0-color:black g-5-color:black g-5-position:50% mask-g-5:none g-9-color:transparent", children: "mask stop disable" },
+  ];
+}
+
 function sharedExampleGroups(): readonly CoreExampleGroup<GradientSample>[] {
   return [
     {
       title: "g-* shared components",
-      note: "Direction, center, radial shape/size, interpolation, and component variables can feed background and border gradients on the same element.",
+      note: "Direction, center, radial shape/size, interpolation, and component variables can feed background, border, and mask gradients on the same element.",
       samples: sharedComponentSamples(),
     },
     {
@@ -189,9 +226,24 @@ function surfaceExampleGroups(page: GradientPage): readonly CoreExampleGroup<Gra
   ];
 }
 
+function maskExampleGroups(): readonly CoreExampleGroup<GradientSample>[] {
+  return [
+    {
+      title: "mask-gradient",
+      note: "The three mask-g:* values select one generated mask-image gradient and read shared g-* components and indexed stops.",
+      samples: maskTypeSamples(),
+    },
+    {
+      title: "mask-g-* overrides",
+      note: "Mask-prefixed components and stops override the matching shared g-* state only for mask-image.",
+      samples: maskOverrideSamples(),
+    },
+  ];
+}
+
 function gradientGuidance(value: string, className: string) {
-  const sharedClassName = className.replace(/^(?:bg|border)-(?=g-)/, "");
-  if (className.startsWith("bg-g:") || className.startsWith("border-g:")) return `Selects the generated gradient type ${value}.`;
+  const sharedClassName = className.replace(/^(?:bg|border|mask)-(?=g-)/, "");
+  if (className.startsWith("bg-g:") || className.startsWith("border-g:") || className.startsWith("mask-g:")) return `Selects the generated gradient type ${value}.`;
   if (sharedClassName.startsWith("g-to")) return value.startsWith("$") ? `Reads a complete linear direction fragment from ${value}, such as to right or 45deg.` : `Sets the linear direction to ${value}.`;
   if (sharedClassName.startsWith("g-from")) return value.startsWith("$") ? `Reads a complete conic start fragment from ${value}, including the from keyword.` : `Sets the conic start angle to ${value}.`;
   if (sharedClassName.startsWith("g-at")) return value.startsWith("$") ? `Reads a complete center-position fragment from ${value}, including the at keyword.` : `Sets the radial or conic center position to ${value}.`;
@@ -216,7 +268,7 @@ function rowUsesScope(row: GeneratedGuidanceRow, scope: GradientSurface) {
 }
 
 function rowUsesAnyScope(row: GeneratedGuidanceRow) {
-  return /^(?:bg|border)-g-/.test(row.className);
+  return /^(?:bg|border|mask)-g-/.test(row.className);
 }
 
 function sharedTokenReference() {
@@ -281,6 +333,32 @@ function surfaceTokenReference(page: GradientPage) {
   return <TokenReferenceGroups anchorPrefix={page.property} groups={groups} />;
 }
 
+function maskTokenReference() {
+  const rows = rowsForGeneratedGuidance(gradientsTable, "mask-gradient", gradientGuidance);
+  const typeRows = rows.filter((row) => row.className.startsWith("mask-g:"));
+  const componentRows = rows.filter((row) => rowStarts(row, ["mask-g-to", "mask-g-from", "mask-g-at", "mask-g-shape", "mask-g-in"]));
+  const stopRows = rows.filter((row) => /^mask-g-\d(?:-(?:color|position|angle))?:/.test(row.className));
+  const groups: RuleReferenceGroup[] = [
+    {
+      title: "mask-gradient",
+      dataValue: "mask-gradient",
+      rows: [],
+      sections: [{ title: "single-layer mask types", dataValue: "mask-gradient-types", rows: referenceRows(typeRows) }],
+    },
+    {
+      title: "mask scoped overrides",
+      dataValue: "mask-scoped-overrides",
+      rows: [],
+      sections: [
+        { title: "mask gradient components", dataValue: "mask-gradient-components", rows: referenceRows(componentRows) },
+        { title: "mask indexed stops", dataValue: "mask-indexed-stops", rows: referenceRows(stopRows) },
+      ],
+    },
+  ];
+
+  return <TokenReferenceGroups anchorPrefix="mask-gradient" groups={groups} />;
+}
+
 function GradientDemo({ property }: { property: GradientPage["property"] }) {
   const page = pages[property];
   return (
@@ -296,13 +374,13 @@ export function CommonGradientDemo() {
       title="common-gradient"
       intro={
         <>
-          Shared `g-*` components and indexed stops can feed generated background and border gradients on the same element. Surface-prefixed components remain on their surface-specific pages.{" "}
+          Shared `g-*` components and indexed stops can feed generated background, border, and mask gradients on the same element. Surface-prefixed components remain on their surface-specific pages.{" "}
           <a href="https://www.w3.org/TR/css-images-4/#gradients" target="_blank" rel="noreferrer" className="text-color:$teacss-accent">
             W3C CSS Images: gradients
           </a>
         </>
       }
-      examplesNote="Common scenarios for reusing direction, shape/size, interpolation, variables, and indexed stops across background-gradient and border-gradient."
+      examplesNote="Common scenarios for reusing direction, shape/size, interpolation, variables, and indexed stops across background-gradient, border-gradient, and mask-gradient."
       reference={sharedTokenReference()}
       referenceNote="Shared g-* components and g-0 ... g-9 indexed stops. Surface-specific overrides are documented separately."
     >
@@ -317,4 +395,24 @@ export function BackgroundGradientDemo() {
 
 export function BorderGradientDemo() {
   return <GradientDemo property="border-gradient" />;
+}
+
+export function MaskGradientDemo() {
+  return (
+    <DemoCanvasWithReference
+      title="mask-gradient"
+      intro="Generated single-layer mask gradients use mask-g:* for the type, shared g-* state for reusable components and stops, and mask-g-* for mask-only overrides."
+      examplesNote="Examples for one generated mask-image layer. Multi-layer mask-g-linear / mask-g-radial / mask-g-conic syntax is not part of this page."
+      reference={maskTokenReference()}
+      referenceNote="Single-layer mask gradient types plus mask-g-* component and indexed-stop overrides."
+    >
+      <CoreExampleGroups
+        groups={maskExampleGroups()}
+        listAttribute="data-mask-gradient-example-list"
+        renderSamples={(group) => <MaskGradientSamples samples={group.samples} />}
+        rowAttribute="data-mask-gradient-example-row"
+        sourceHint="mask-g:linear mask-g:radial mask-g:conic mask-g-to:left mask-g-shape:circle mask-g-at:top-right mask-g-0-color:transparent mask-g-5:none mask-g-9-color:black"
+      />
+    </DemoCanvasWithReference>
+  );
 }

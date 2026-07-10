@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { BackgroundGradientDemo, BorderGradientDemo, CommonGradientDemo } from "./GradientAssemblyDemo";
+import { BackgroundGradientDemo, BorderGradientDemo, CommonGradientDemo, MaskGradientDemo } from "./GradientAssemblyDemo";
 
 function countOccurrences(source: string, needle: string) {
   return source.split(needle).length - 1;
@@ -24,6 +24,7 @@ describe("Gradient assembly demos", () => {
     expect(html.includes("g-at:$at|[at_center]")).toEqual(true);
     expect(html.includes("g-shape:$shape|[circle_closest-side]")).toEqual(true);
     expect(html.includes("g-in:$in|[in_oklch_longer_hue]")).toEqual(true);
+    expect(html.includes("bg-g:linear border-g:linear mask-g:linear")).toEqual(true);
     expect(html.includes("including the from keyword")).toEqual(true);
     expect(html.includes("at and in belong to separate components")).toEqual(true);
     expect(html.includes('data-token="g-5-color:teal-500"')).toEqual(true);
@@ -95,6 +96,24 @@ describe("Gradient assembly demos", () => {
     expect(html.includes("border-width:6 border-style:solid")).toEqual(true);
     expect(html.includes('data-token="border-linear"')).toEqual(false);
     expect(html.includes('aria-label="border-from:')).toEqual(false);
+  });
+
+  it("renders the single-layer mask-gradient page after border-gradient", () => {
+    const html = renderToStaticMarkup(<MaskGradientDemo />);
+
+    expect(countOccurrences(html, 'data-mask-gradient-example-row=""')).toEqual(2);
+    expect(html.includes(">mask-gradient</h2>")).toEqual(true);
+    expect(html.includes('data-reference-group="mask-gradient"')).toEqual(true);
+    expect(html.includes('data-reference-group="mask-scoped-overrides"')).toEqual(true);
+    expect(html.includes('data-token="mask-g:linear"')).toEqual(true);
+    expect(html.includes('data-token="mask-g:radial"')).toEqual(true);
+    expect(html.includes('data-token="mask-g:conic"')).toEqual(true);
+    expect(html.includes('data-token="mask-g-to:right"')).toEqual(true);
+    expect(html.includes('data-token="mask-g-5:none"')).toEqual(true);
+    expect(html.includes("mask-g:radial g-shape:circle g-at:center")).toEqual(true);
+    expect(html.includes("mask-g:linear g-to:right mask-g-to:left")).toEqual(true);
+    expect(html.includes('data-token="mask-g:repeating-linear"')).toEqual(false);
+    expect(html.includes("mask-linear-from:")).toEqual(false);
   });
 
   it("uses opaque contrasting stops for the border repeating radial example", () => {

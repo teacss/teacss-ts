@@ -54,19 +54,20 @@ function generatedGradientGroup(token: MergerTokenView): string[] | null {
 
   if (prefix === "bg-g" && value != null && generatedGradientTypes.has(value)) return ["background-image", atom("bg", "gradient", "source"), atom("bg", "gradient", "type")];
   if (prefix === "border-g" && value != null && generatedGradientTypes.has(value)) return ["border-image-source", atom("border", "gradient", "source"), atom("border", "gradient", "type")];
+  if (prefix === "mask-g" && value != null && gradientKinds.has(value)) return ["mask-image", atom("mask", "single-gradient", "source"), atom("mask", "single-gradient", "type")];
 
   return null;
 }
 
 function gradientComponentGroup(token: MergerTokenView): string[] | null {
-  const component = token.prefix.match(/^(?:(bg|border)-)?g-(to|from|at|shape|space)$/);
+  const component = token.prefix.match(/^(?:(bg|border|mask)-)?g-(to|from|at|shape|in)$/);
   if (component) {
     const scope = component[1] ?? "global";
     const name = component[2] === "to" ? "linear" : component[2] === "from" ? "conic" : component[2];
     return [atom("g", scope, name)];
   }
 
-  const stop = token.prefix.match(/^(?:(bg|border)-)?g-([0-9])(?:-(color|position|angle))?$/);
+  const stop = token.prefix.match(/^(?:(bg|border|mask)-)?g-([0-9])(?:-(color|position|angle))?$/);
   if (!stop) return null;
   const [, rawScope, index, field] = stop;
   const scope = rawScope ?? "global";
@@ -122,18 +123,19 @@ function imageInfo(token: MergerTokenView): ImageInfo | null {
   if (prefix === "border-image" || prefix === "border-image-source") return { namespace: "border", kind: "image", generic: true };
   if (prefix === "border-g" && token.value != null && generatedGradientTypes.has(token.value)) return { namespace: "border", kind: "gradient" };
   if (prefix === "mask-image") return { namespace: "mask", kind: "image", generic: true };
+  if (prefix === "mask-g" && token.value != null && gradientKinds.has(token.value)) return { namespace: "mask", kind: "single-gradient" };
   if (prefix.startsWith("mask-")) {
     const parts = prefix.split("-");
     const kind = parts[1];
     if ((gradientKinds.has(kind) && (parts.length === 2 || parts[2] === "at" || stopNames.has(parts[2]))) || (maskEdgeSides[kind] && stopNames.has(parts[2]))) {
-      return { namespace: "mask", kind: "gradient" };
+      return { namespace: "mask", kind: "multi-gradient" };
     }
   }
   return null;
 }
 
 function gradientStopInfo(token: MergerTokenView): GradientStopInfo | null {
-  const stop = token.prefix.match(/^(?:(bg|border)-)?g-([0-9])(?:-(color|position|angle))?$/);
+  const stop = token.prefix.match(/^(?:(bg|border|mask)-)?g-([0-9])(?:-(color|position|angle))?$/);
   if (!stop) return null;
   const scope = stop[1] ?? "global";
   const none = stop[3] == null && token.value === "none";
@@ -177,7 +179,7 @@ export const standardMergePlugin: MergerPlugin = {
   group(token) {
     const generatedGradient = generatedGradientGroup(token);
     if (generatedGradient != null) return generatedGradient;
-    if (token.prefix.startsWith("g-") || token.prefix.startsWith("bg-g-") || token.prefix.startsWith("border-g-")) return gradientComponentGroup(token);
+    if (token.prefix.startsWith("g-") || token.prefix.startsWith("bg-g-") || token.prefix.startsWith("border-g-") || token.prefix.startsWith("mask-g-")) return gradientComponentGroup(token);
     if (token.prefix.startsWith("mask-")) return maskGroup(token);
     return null;
   },
