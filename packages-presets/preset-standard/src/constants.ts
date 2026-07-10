@@ -210,9 +210,6 @@ export const tabSizeValues = ["0", "1", "2", "4", "8"] as const;
 
 // backgrounds
 export const backgroundPositionValues = [...placementKeywords, ...globalKeywords] as const;
-export const backgroundPositionXValues = ["left", "center", "right", ...globalKeywords] as const;
-export const backgroundPositionYValues = ["top", "center", "bottom", ...globalKeywords] as const;
-export const backgroundPositionLogicalValues = ["start", "end", "center", ...globalKeywords] as const;
 // W3C `<blend-mode>` (16 modes). Globals via the dynamic fallback.
 export const backgroundBlendModeValues = ["normal", "multiply", "screen", "overlay", "darken", "lighten", "color-dodge", "color-burn", "hard-light", "soft-light", "difference", "exclusion", "hue", "saturation", "color", "luminosity"] as const;
 // W3C `scroll | fixed | local`. Globals via the dynamic fallback.

@@ -8,8 +8,6 @@ export type LearningTokenRow = {
 const directIntros: Record<string, string> = {
   "aspect-ratio": "Sets the preferred ratio between an element's width and height, so media boxes and cards keep a stable shape.",
   "background-color": "Sets the color painted behind an element's content and padding.",
-  "background-position-x": "Sets only the horizontal component of background image positioning.",
-  "background-position-y": "Sets only the vertical component of background image positioning.",
   "block-ellipsis": "Chooses the marker shown when block content is clamped and clipped.",
   "bookmark-label": "Sets the text label used for a generated document or PDF bookmark.",
   "bookmark-level": "Sets the outline depth for generated document or PDF bookmarks.",

@@ -4,7 +4,6 @@ import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
 import { demoSampleGrid, LabeledSample } from "../_shared/DemoPrimitives";
 import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
 import { type RuleReferenceGroup } from "../_shared/RuleTokenGallery";
-import { StandardGeneratedTokenReference } from "../_shared/StandardGeneratedSections";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceNaturalColumnsCss, tokenReferenceTitles } from "../_shared/StandardStorySections";
 import { globalKeywordValues, isGlobalKeywordValue, referenceRows, tokenValueFromClassName, withAdditionalRows } from "../_shared/tokenReferenceRows";
 import tables from "../_vocab/tables.generated.json";
@@ -71,19 +70,6 @@ function backgroundGuidance(property: string, value: string, className: string) 
     if (value.includes("-")) return `Anchors the image to the ${value.replace("-", " ")} corner.`;
     return `Anchors the image to the ${value} side of the background positioning area.`;
   }
-  if (property === "background-position-x") {
-    if (value === "left" || value === "center" || value === "right") return `Anchors the image on the horizontal axis at ${value}.`;
-    if (value.startsWith("[")) return "Uses bracket syntax for an exact horizontal background position.";
-  }
-  if (property === "background-position-y") {
-    if (value === "top" || value === "center" || value === "bottom") return `Anchors the image on the vertical axis at ${value}.`;
-    if (value.startsWith("[")) return "Uses bracket syntax for an exact vertical background position.";
-  }
-  if (property === "background-position-inline" || property === "background-position-block") {
-    const axis = property.endsWith("inline") ? "inline" : "block";
-    if (value === "start" || value === "center" || value === "end") return `Anchors the image at the logical ${axis}-axis ${value}, following writing mode and direction.`;
-    if (value.startsWith("[")) return `Uses bracket syntax for an edge-relative ${axis}-axis offset.`;
-  }
 
   if (property === "background-size") {
     if (value === "auto") return "Keeps the image at its natural size.";
@@ -118,10 +104,6 @@ const backgroundClipGuidanceRows = rowsForGeneratedGuidance(backgroundsTable, "b
 const backgroundImageGuidanceRows = rowsForGeneratedGuidance(backgroundsTable, "background-image", (value, className) => backgroundGuidance("background-image", value, className));
 const backgroundOriginGuidanceRows = rowsForGeneratedGuidance(backgroundsTable, "background-origin", (value, className) => backgroundGuidance("background-origin", value, className));
 const backgroundPositionGuidanceRows = rowsForGeneratedGuidance(backgroundsTable, "background-position", (value, className) => backgroundGuidance("background-position", value, className));
-const backgroundPositionXGuidanceRows = rowsForGeneratedGuidance(backgroundsTable, "background-position-x", (value, className) => backgroundGuidance("background-position-x", value, className));
-const backgroundPositionYGuidanceRows = rowsForGeneratedGuidance(backgroundsTable, "background-position-y", (value, className) => backgroundGuidance("background-position-y", value, className));
-const backgroundPositionInlineGuidanceRows = rowsForGeneratedGuidance(backgroundsTable, "background-position-inline", (value, className) => backgroundGuidance("background-position-inline", value, className));
-const backgroundPositionBlockGuidanceRows = rowsForGeneratedGuidance(backgroundsTable, "background-position-block", (value, className) => backgroundGuidance("background-position-block", value, className));
 const backgroundRepeatGuidanceRows = rowsForGeneratedGuidance(backgroundsTable, "background-repeat", (value, className) => backgroundGuidance("background-repeat", value, className));
 const backgroundSizeGuidanceRows = rowsForGeneratedGuidance(backgroundsTable, "background-size", (value, className) => backgroundGuidance("background-size", value, className));
 
@@ -360,14 +342,6 @@ const backgroundColorExampleGroups: readonly CoreExampleGroup<BackgroundSample>[
   },
 ] as const;
 
-type BackgroundExampleGroup = CoreExampleGroup<BackgroundSample> & {
-  sampleStyle?: CSSProperties;
-};
-
-function BackgroundExamplesSection({ groups, sampleStyle = swatch }: { groups: readonly BackgroundExampleGroup[]; sampleStyle?: CSSProperties }) {
-  return <CoreExampleGroups groups={groups} listAttribute="data-background-example-list" renderSamples={(group) => <BackgroundSamples samples={group.samples} sampleStyle={group.sampleStyle ?? sampleStyle} />} rowAttribute="data-background-example-row" />;
-}
-
 const backgroundRepeatSamples = [
   { className: "bg-repeat:repeat", sampleClassName: "bg-repeat:repeat" },
   { className: "bg-repeat:repeat-x", sampleClassName: "bg-repeat:repeat-x" },
@@ -514,135 +488,6 @@ function BackgroundPositionTokenReference() {
 
 function BackgroundPositionSection({ sampleStyle }: { sampleStyle: CSSProperties }) {
   return <CoreExampleGroups groups={backgroundPositionExampleGroups} listAttribute="data-bgposition-example-list" renderSamples={(group) => <BackgroundSamples samples={group.samples} sampleStyle={sampleStyle} />} rowAttribute="data-bgposition-example-row" />;
-}
-
-const backgroundPositionXSamples = [
-  { className: "bg-position-x:left", sampleClassName: "bg-position-x:left" },
-  { className: "bg-position-x:center", sampleClassName: "bg-position-x:center" },
-  { className: "bg-position-x:right", sampleClassName: "bg-position-x:right" },
-  { className: "bg-position-x:[left_2rem]", sampleClassName: "bg-position-x:[left_2rem]" },
-  { className: "bg-position-x:inherit", sampleClassName: "bg-position-x:inherit" },
-  { className: "bg-position-x:initial", sampleClassName: "bg-position-x:initial" },
-] as const;
-
-const backgroundPositionXExampleGroups = [
-  {
-    title: "Horizontal anchors",
-    note: "left, center, and right move only the horizontal coordinate. The vertical coordinate can still come from background-position-y or the browser default.",
-    samples: backgroundPositionXSamples.slice(0, 3),
-  },
-  {
-    title: "Offset from an edge",
-    note: "Bracket syntax keeps the CSS two-part x-position grammar together, such as left plus a fixed offset.",
-    samples: backgroundPositionXSamples.slice(3, 4),
-  },
-  {
-    title: "Global keywords",
-    note: "CSS-wide values inherit or reset only the horizontal coordinate.",
-    samples: backgroundPositionXSamples.slice(4),
-  },
-] as const satisfies readonly BackgroundExampleGroup[];
-
-const backgroundPositionYSamples = [
-  { className: "bg-position-y:top", sampleClassName: "bg-position-y:top" },
-  { className: "bg-position-y:center", sampleClassName: "bg-position-y:center" },
-  { className: "bg-position-y:bottom", sampleClassName: "bg-position-y:bottom" },
-  { className: "bg-position-y:[top_10%]", sampleClassName: "bg-position-y:[top_10%]" },
-  { className: "bg-position-y:inherit", sampleClassName: "bg-position-y:inherit" },
-  { className: "bg-position-y:initial", sampleClassName: "bg-position-y:initial" },
-] as const;
-
-const backgroundPositionYExampleGroups = [
-  {
-    title: "Vertical anchors",
-    note: "top, center, and bottom move only the vertical coordinate. The horizontal coordinate can still come from background-position-x or the browser default.",
-    samples: backgroundPositionYSamples.slice(0, 3),
-  },
-  {
-    title: "Offset from an edge",
-    note: "Bracket syntax keeps the CSS y-position grammar together, such as top plus a percentage offset.",
-    samples: backgroundPositionYSamples.slice(3, 4),
-  },
-  {
-    title: "Global keywords",
-    note: "CSS-wide values inherit or reset only the vertical coordinate.",
-    samples: backgroundPositionYSamples.slice(4),
-  },
-] as const satisfies readonly BackgroundExampleGroup[];
-
-const backgroundPositionXExamplesNote = "Each example changes only the horizontal background position while the vertical axis stays centered.";
-const backgroundPositionYExamplesNote = "Each example changes only the vertical background position while the horizontal axis stays centered.";
-const backgroundPositionXReferenceNote = "CSS keywords, TeaCSS-supported forms, and global keywords for background-position-x.";
-const backgroundPositionYReferenceNote = "CSS keywords, TeaCSS-supported forms, and global keywords for background-position-y.";
-
-function BackgroundPositionXTokenReference() {
-  return <StandardGeneratedTokenReference anchorPrefix="bg-position-x" rows={backgroundPositionXGuidanceRows} />;
-}
-
-function BackgroundPositionYTokenReference() {
-  return <StandardGeneratedTokenReference anchorPrefix="bg-position-y" rows={backgroundPositionYGuidanceRows} />;
-}
-
-const backgroundPositionInlineSamples = [
-  { className: "bg-position-a:start", sampleClassName: "bg-position-a:start" },
-  { className: "bg-position-a:center", sampleClassName: "bg-position-a:center" },
-  { className: "bg-position-a:end", sampleClassName: "bg-position-a:end" },
-  { className: "bg-position-a:[start_2rem]", sampleClassName: "bg-position-a:[start_2rem]" },
-  { className: "bg-position-a:inherit", sampleClassName: "bg-position-a:inherit" },
-  { className: "bg-position-a:initial", sampleClassName: "bg-position-a:initial" },
-] as const;
-
-const backgroundPositionInlineExampleGroups = [
-  {
-    title: "Logical inline anchors",
-    note: "start and end follow inline direction, while center stays in the middle. In horizontal left-to-right text these resemble left, right, and center without hard-coding physical sides.",
-    samples: backgroundPositionInlineSamples.slice(0, 3),
-  },
-  {
-    title: "Writing-mode aware",
-    note: "The same start token follows the inline axis when writing mode changes. This vertical sample moves the image toward the top instead of a physical left edge.",
-    samples: [{ ...backgroundPositionInlineSamples[0], children: "vertical inline start", style: { writingMode: "vertical-rl" } }],
-  },
-  {
-    title: "Offset and cascade forms",
-    note: "Bracket syntax keeps an edge plus offset together. Global keywords inherit or reset only the logical inline coordinate.",
-    samples: backgroundPositionInlineSamples.slice(3),
-  },
-] as const satisfies readonly BackgroundExampleGroup[];
-
-const backgroundPositionBlockSamples = [
-  { className: "bg-position-c:start", sampleClassName: "bg-position-c:start" },
-  { className: "bg-position-c:center", sampleClassName: "bg-position-c:center" },
-  { className: "bg-position-c:end", sampleClassName: "bg-position-c:end" },
-  { className: "bg-position-c:[end_10%]", sampleClassName: "bg-position-c:[end_10%]" },
-  { className: "bg-position-c:inherit", sampleClassName: "bg-position-c:inherit" },
-  { className: "bg-position-c:initial", sampleClassName: "bg-position-c:initial" },
-] as const;
-
-const backgroundPositionBlockExampleGroups = [
-  {
-    title: "Logical block anchors",
-    note: "start and end follow block flow, while center stays in the middle. In horizontal writing these usually correspond to top and bottom.",
-    samples: backgroundPositionBlockSamples.slice(0, 3),
-  },
-  {
-    title: "Writing-mode aware",
-    note: "The same start token follows the block axis when writing mode changes. In vertical-rl text the block start edge is on the right.",
-    samples: [{ ...backgroundPositionBlockSamples[0], children: "vertical block start", style: { writingMode: "vertical-rl" } }],
-  },
-  {
-    title: "Offset and cascade forms",
-    note: "Bracket syntax keeps an edge plus offset together. Global keywords inherit or reset only the logical block coordinate.",
-    samples: backgroundPositionBlockSamples.slice(3),
-  },
-] as const satisfies readonly BackgroundExampleGroup[];
-
-function BackgroundPositionInlineTokenReference() {
-  return <StandardGeneratedTokenReference anchorPrefix="bg-position-a" rows={backgroundPositionInlineGuidanceRows} />;
-}
-
-function BackgroundPositionBlockTokenReference() {
-  return <StandardGeneratedTokenReference anchorPrefix="bg-position-c" rows={backgroundPositionBlockGuidanceRows} />;
 }
 
 const backgroundSizeSamples = [
@@ -986,66 +831,6 @@ export function BackgroundPositionDemo() {
   return (
     <DemoCanvasWithReference title="background-position" intro="Anchors a single (non-repeating) background image within the box." examplesNote={backgroundPositionExamplesNote} reference={<BackgroundPositionTokenReference />} referenceNote={backgroundPositionReferenceNote}>
       <BackgroundPositionSection sampleStyle={base} />
-    </DemoCanvasWithReference>
-  );
-}
-
-export function BackgroundPositionXDemo() {
-  const base = { ...swatch, ...photo, backgroundRepeat: "no-repeat", backgroundSize: "72px auto", backgroundPositionY: "center" } as const;
-  return (
-    <DemoCanvasWithReference
-      title="background-position-x"
-      intro="Moves only the horizontal coordinate of a background image. Pair it with background-position-y when both axes need explicit control."
-      examplesNote={backgroundPositionXExamplesNote}
-      reference={<BackgroundPositionXTokenReference />}
-      referenceNote={backgroundPositionXReferenceNote}
-    >
-      <BackgroundExamplesSection groups={backgroundPositionXExampleGroups} sampleStyle={base} />
-    </DemoCanvasWithReference>
-  );
-}
-
-export function BackgroundPositionYDemo() {
-  const base = { ...swatch, ...photo, backgroundRepeat: "no-repeat", backgroundSize: "72px auto", backgroundPositionX: "center" } as const;
-  return (
-    <DemoCanvasWithReference
-      title="background-position-y"
-      intro="Moves only the vertical coordinate of a background image. Pair it with background-position-x when both axes need explicit control."
-      examplesNote={backgroundPositionYExamplesNote}
-      reference={<BackgroundPositionYTokenReference />}
-      referenceNote={backgroundPositionYReferenceNote}
-    >
-      <BackgroundExamplesSection groups={backgroundPositionYExampleGroups} sampleStyle={base} />
-    </DemoCanvasWithReference>
-  );
-}
-
-export function BackgroundPositionInlineDemo() {
-  const base = { ...swatch, ...photo, backgroundRepeat: "no-repeat", backgroundSize: "46px 46px", backgroundPositionBlock: "center" } as CSSProperties;
-  return (
-    <DemoCanvasWithReference
-      title="background-position-inline"
-      intro="Sets only the logical inline coordinate of a background image. Use `bg-position-a:*` when placement should follow writing direction instead of hard-coding left or right."
-      examplesNote="The examples compare inline start, center, end, writing-mode behavior, edge offsets, and cascade forms."
-      reference={<BackgroundPositionInlineTokenReference />}
-      referenceNote="CSS logical-axis keywords, TeaCSS bracket forms, and global keywords for background-position-inline."
-    >
-      <CoreExampleGroups groups={backgroundPositionInlineExampleGroups} listAttribute="data-bgpositioninline-example-list" renderSamples={(group) => <BackgroundSamples samples={group.samples} sampleStyle={base} />} rowAttribute="data-bgpositioninline-example-row" />
-    </DemoCanvasWithReference>
-  );
-}
-
-export function BackgroundPositionBlockDemo() {
-  const base = { ...swatch, ...photo, backgroundRepeat: "no-repeat", backgroundSize: "46px 46px", backgroundPositionInline: "center" } as CSSProperties;
-  return (
-    <DemoCanvasWithReference
-      title="background-position-block"
-      intro="Sets only the logical block coordinate of a background image. Use `bg-position-c:*` when placement should follow writing mode instead of hard-coding top or bottom."
-      examplesNote="The examples compare block start, center, end, writing-mode behavior, edge offsets, and cascade forms."
-      reference={<BackgroundPositionBlockTokenReference />}
-      referenceNote="CSS logical-axis keywords, TeaCSS bracket forms, and global keywords for background-position-block."
-    >
-      <CoreExampleGroups groups={backgroundPositionBlockExampleGroups} listAttribute="data-bgpositionblock-example-list" renderSamples={(group) => <BackgroundSamples samples={group.samples} sampleStyle={base} />} rowAttribute="data-bgpositionblock-example-row" />
     </DemoCanvasWithReference>
   );
 }

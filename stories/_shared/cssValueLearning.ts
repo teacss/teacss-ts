@@ -614,7 +614,6 @@ function semanticExplanationFor(decl: CssLearningDeclaration): string | null {
   if (decl.property === "object-position") return `Positions replaced content at ${decl.value} inside its box.`;
   if (decl.property === "mask-repeat") return `Repeats the mask image using ${decl.value}.`;
   if (alignmentProperties.has(decl.property)) return `Uses ${decl.value} for ${humanizeProperty(decl.property)} alignment.`;
-  if (decl.property === "background-position-x" || decl.property === "background-position-y") return `Positions the ${humanizeProperty(decl.property)} reference at ${decl.value}.`;
   if (positionLikeProperties.has(decl.property)) return `Positions the ${humanizeProperty(decl.property)} reference at ${decl.value}.`;
   if (decl.property === "z-index") return `Controls stacking order with z-index ${decl.value}.`;
   if (decl.property.startsWith("overflow-clip-margin")) return `Extends the ${humanizeProperty(decl.property)} edge by ${decl.value}.`;

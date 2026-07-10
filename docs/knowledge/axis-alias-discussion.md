@@ -557,14 +557,13 @@ rotate-z:
 
 Position-like values 全部保持 CSS value,不提供 `:t` / `:r` / `:ss` 之类 value-side 方向码缩写。
 
-Background position 的 axis longhand 是 property-side family 方向段,需要提供 `x/y/a/c`:
+Background position 只提供完整属性:
 
 ```txt
-bg-position-x:<value> = background-position-x:<value>
-bg-position-y:<value> = background-position-y:<value>
-bg-position-a:<value> = background-position-inline:<value>
-bg-position-c:<value> = background-position-block:<value>
+bg-position:<value> = background-position:<value>
 ```
+
+不提供 `background-position-x`、`background-position-y`、`background-position-inline`、`background-position-block` 对应的 TeaCSS token。
 
 保持 CSS value:
 
@@ -599,8 +598,6 @@ border-g-to:br
 bg-g-at:tl
 mask-radial-at:t
 bg-position:ss
-bg-position-a:t
-bg-position-c:ss
 object-position:t
 transform-origin:r
 perspective-origin:ss
@@ -609,7 +606,7 @@ position-area:s
 position-try:flip-c
 ```
 
-Reason: `bg-position-a/c` 的 `a/c` 是 TeaCSS family 自己定义的 property-side 方向段。`bg-position:top-left`、`bg-position-a:<value>` 的 `<value>`、gradient `to:right` / `at:top-left` 等仍是 CSS value grammar,不改写成方向码。
+Reason: `bg-position:top-left`、gradient `to:right` / `at:top-left` 等是 CSS value grammar,不改写成方向码。Background position 不建立单轴或逻辑轴 longhand family。
 
 ## Navigation Direction Properties
 
@@ -848,12 +845,12 @@ Reason: 这些 family 的方向词是 CSS value grammar 的一部分,或是 CSS 
    - Storybook:更新 `stories/gutters` 和 generated vocab;sidebar 和 story export 合并到父页 `gap`、`rule`、`rule-break`、`rule-color`、`rule-inset`、`rule-style`、`rule-visibility-items`、`rule-width`;Token reference 在父页内按 `gap`、`column-gap`、`row-gap`、`column-rule`、`row-rule` 等 emitted CSS property 分组;core examples 不展示旧 `gap-x/y` 或 `rule-x/y`。
 
 6. Position-like property-side axes and value-side boundaries
-   - Target:`bg-position-x/y/a/c` 是 property-side axis family;`bg-position-a/c` 输出 `background-position-inline/block`;position-like values 保持 CSS grammar,不提供 `:t` / `:r` / `:ss` value alias。
+   - Target:`bg-position:` 输出 `background-position`;不提供 `background-position-x/y/inline/block` longhand token;其他 position-like values 保持 CSS grammar,不提供 `:t` / `:r` / `:ss` value alias。
    - Rule scope:`backgrounds.ts`、`masking.ts`、`transforms.ts`、`motions.ts`、`layouts.ts` 及其 tests。
-   - Remove:position-like value-side direction aliases,例如 `g-to:r`、`bg-position:ss`、`object-position:t`、`transform-origin:r`、`position-area:s`、`position-try:flip-c`。
-   - Tests:`backgrounds.test.ts` 覆盖 `bg-position-a/c`;`masking.test.ts`、`transforms.test.ts`、`motions.test.ts`、`layouts.test.ts` 覆盖 CSS native values 保留和 representative value-side aliases rejected。
+   - Remove:`bg-position-x/y/a/c` 及 position-like value-side direction aliases,例如 `g-to:r`、`bg-position:ss`、`object-position:t`、`transform-origin:r`、`position-area:s`、`position-try:flip-c`。
+   - Tests:`backgrounds.test.ts` 覆盖 `bg-position:` 并拒绝四个 longhand token;`masking.test.ts`、`transforms.test.ts`、`motions.test.ts`、`layouts.test.ts` 覆盖 CSS native values 保留和 representative value-side aliases rejected。
    - Test cleanup:实现后删除多余测试案例,避免为每个 CSS value grammar 组合保留重复负向矩阵。
-   - Storybook:更新 `stories/backgrounds`、`stories/masking`、`stories/transforms`、必要时更新 layouts / motions 页面;core examples 同时展示 `bg-position-a/c` 的 emitted CSS 和 value side 仍写 `top-left` / `inline-start` 等 CSS 原生值。
+   - Storybook:`stories/backgrounds` 只展示 `background-position`;其他 position-like 页面继续使用 `top-left` / `inline-start` 等 CSS 原生值。
 
 7. Value-heavy families and explicit value-side exceptions
    - Target:timeline / snap / writing mode / direction / flex / grid flow / alignment / float / clear / caption / typography / resize 等 value-heavy families 全部保持 CSS 原生 value;`bg-repeat:x/y` 和 `mask-repeat:x/y` 是明确保留的 repeat-family 例外。

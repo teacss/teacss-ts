@@ -78,10 +78,6 @@ function overlapProbe(prefix: string): string {
     "wrap-flow": "wrap-flow:both",
     "wrap-through": "wrap-through:wrap",
     "bg-position": "bg-position:center",
-    "bg-position-x": "bg-position-x:center",
-    "bg-position-y": "bg-position-y:center",
-    "bg-position-a": "bg-position-a:center",
-    "bg-position-c": "bg-position-c:center",
     overflow: "overflow:hidden",
     "overflow-x": "overflow-x:hidden",
     "overflow-y": "overflow-y:hidden",
@@ -389,10 +385,11 @@ describe("standard conflict table", () => {
     expect(conflicts.overlaps["overscroll-c"]).toEqual(["overscroll-behavior-block"]);
     expect(conflicts.overlaps["overscroll-behavior-a"]).toBeUndefined();
     expect(conflicts.overlaps["overscroll-behavior-inline"]).toBeUndefined();
-    expect(conflicts.overlaps["bg-position"]).toEqual(["background-position-x", "background-position-y", "background-position-inline", "background-position-block"]);
-    expect(conflicts.overlaps["bg-position-x"]).toEqual(["background-position-x"]);
-    expect(conflicts.overlaps["bg-position-a"]).toEqual(["background-position-inline"]);
-    expect(conflicts.overlaps["bg-position-c"]).toEqual(["background-position-block"]);
+    expect(conflicts.overlaps["bg-position"]).toEqual(["background-position"]);
+    expect(conflicts.overlaps["bg-position-x"]).toBeUndefined();
+    expect(conflicts.overlaps["bg-position-y"]).toBeUndefined();
+    expect(conflicts.overlaps["bg-position-a"]).toBeUndefined();
+    expect(conflicts.overlaps["bg-position-c"]).toBeUndefined();
     expect(conflicts.overlaps["bg-position-inline"]).toBeUndefined();
     expect(conflicts.overlaps["border-x-width"]).toEqual(["border-width-left", "border-width-right"]);
     expect(conflicts.overlaps["border-u"]).toContain("border-width-block-start");

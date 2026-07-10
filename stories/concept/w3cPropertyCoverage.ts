@@ -577,7 +577,7 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "unsupported",
         "w3cStatus": "FPWD",
         "syntax": [],
-        "note": "Not provided because `background-position-block` is a logical-axis background positioning longhand that has less authoring and implementation evidence than the established `bg-position:` family. TeaCSS already teaches image anchoring through `bg-position:`, `bg-position-x:`, and `bg-position-y:`; adding a second, immature axis model would make the same visual concept harder to predict. At this early stage, publishing a token would turn a moving design hook into API surface before authors can reliably test it."
+        "note": "Not provided. TeaCSS supports background image placement through `bg-position:` and does not expose individual background-position longhands."
       },
       {
         "property": "background-position-inline",
@@ -585,27 +585,23 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "unsupported",
         "w3cStatus": "FPWD",
         "syntax": [],
-        "note": "Not provided because `background-position-inline` is a logical-axis background positioning longhand that has less authoring and implementation evidence than the established `bg-position:` family. TeaCSS already teaches image anchoring through `bg-position:`, `bg-position-x:`, and `bg-position-y:`; adding a second, immature axis model would make the same visual concept harder to predict. At this early stage, publishing a token would turn a moving design hook into API surface before authors can reliably test it."
+        "note": "Not provided. TeaCSS supports background image placement through `bg-position:` and does not expose individual background-position longhands."
       },
       {
         "property": "background-position-x",
         "url": "https://www.w3.org/TR/css-backgrounds-4/#propdef-background-position-x",
-        "teacss": "supported",
+        "teacss": "unsupported",
         "w3cStatus": "FPWD",
-        "syntax": [
-          "bg-position-x:"
-        ],
-        "note": "Supported because `background-position-x` is a focused paint and visual-rendering control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `bg-position-x:` because that is the established project vocabulary for this area; the coverage row keeps the W3C property visible so the alias remains auditable. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. The indexed W3C status is early; TeaCSS support here is limited to the documented rule and should not be read as a claim that the whole module is finalized."
+        "syntax": [],
+        "note": "Not provided. TeaCSS supports background image placement through `bg-position:` and does not expose individual background-position longhands."
       },
       {
         "property": "background-position-y",
         "url": "https://www.w3.org/TR/css-backgrounds-4/#propdef-background-position-y",
-        "teacss": "supported",
+        "teacss": "unsupported",
         "w3cStatus": "FPWD",
-        "syntax": [
-          "bg-position-y:"
-        ],
-        "note": "Supported because `background-position-y` is a focused paint and visual-rendering control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `bg-position-y:` because that is the established project vocabulary for this area; the coverage row keeps the W3C property visible so the alias remains auditable. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. The indexed W3C status is early; TeaCSS support here is limited to the documented rule and should not be read as a claim that the whole module is finalized."
+        "syntax": [],
+        "note": "Not provided. TeaCSS supports background image placement through `bg-position:` and does not expose individual background-position longhands."
       },
       {
         "property": "background-repeat",

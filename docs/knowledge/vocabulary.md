@@ -3672,62 +3672,6 @@ Group order:
 | `bg-position:bottom-right` | `background-position:bottom right;` |
 | … | Storybook 展示剩余 5 条生成示例 |
 
-### background-position-x
-
-| 名称 | 结果 |
-|---|---|
-| `bg-position-x:left` | `background-position-x:left;` |
-| `bg-position-x:center` | `background-position-x:center;` |
-| `bg-position-x:right` | `background-position-x:right;` |
-| `bg-position-x:inherit` | `background-position-x:inherit;` |
-| `bg-position-x:initial` | `background-position-x:initial;` |
-| `bg-position-x:revert` | `background-position-x:revert;` |
-| `bg-position-x:revert-layer` | `background-position-x:revert-layer;` |
-| `bg-position-x:unset` | `background-position-x:unset;` |
-| `bg-position-x:[left_2rem]` | `background-position-x:left 2rem;` |
-
-### background-position-y
-
-| 名称 | 结果 |
-|---|---|
-| `bg-position-y:top` | `background-position-y:top;` |
-| `bg-position-y:center` | `background-position-y:center;` |
-| `bg-position-y:bottom` | `background-position-y:bottom;` |
-| `bg-position-y:inherit` | `background-position-y:inherit;` |
-| `bg-position-y:initial` | `background-position-y:initial;` |
-| `bg-position-y:revert` | `background-position-y:revert;` |
-| `bg-position-y:revert-layer` | `background-position-y:revert-layer;` |
-| `bg-position-y:unset` | `background-position-y:unset;` |
-| `bg-position-y:[top_10%]` | `background-position-y:top 10%;` |
-
-### background-position-inline
-
-| 名称 | 结果 |
-|---|---|
-| `bg-position-a:start` | `background-position-inline:start;` |
-| `bg-position-a:end` | `background-position-inline:end;` |
-| `bg-position-a:center` | `background-position-inline:center;` |
-| `bg-position-a:inherit` | `background-position-inline:inherit;` |
-| `bg-position-a:initial` | `background-position-inline:initial;` |
-| `bg-position-a:revert` | `background-position-inline:revert;` |
-| `bg-position-a:revert-layer` | `background-position-inline:revert-layer;` |
-| `bg-position-a:unset` | `background-position-inline:unset;` |
-| `bg-position-a:[start_2rem]` | `background-position-inline:start 2rem;` |
-
-### background-position-block
-
-| 名称 | 结果 |
-|---|---|
-| `bg-position-c:start` | `background-position-block:start;` |
-| `bg-position-c:end` | `background-position-block:end;` |
-| `bg-position-c:center` | `background-position-block:center;` |
-| `bg-position-c:inherit` | `background-position-block:inherit;` |
-| `bg-position-c:initial` | `background-position-block:initial;` |
-| `bg-position-c:revert` | `background-position-block:revert;` |
-| `bg-position-c:revert-layer` | `background-position-block:revert-layer;` |
-| `bg-position-c:unset` | `background-position-block:unset;` |
-| `bg-position-c:[end_10%]` | `background-position-block:end 10%;` |
-
 ### background-size
 
 | 名称 | 结果 |

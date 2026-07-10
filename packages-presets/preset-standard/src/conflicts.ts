@@ -271,7 +271,7 @@ const overlaps: Overlaps = {
   "wrap-flow": ["wrap-flow"],
   "wrap-through": ["wrap-through"],
 
-  ...axisPropertyOverlaps("bg-position", "background-position"),
+  ...one("bg-position", "background-position"),
 
   ...axisPropertyOverlaps("overflow", "overflow", ["x", "y", "c", "a"]),
   ...directional((d) => (d ? `overflow-m-${d}` : "overflow-m"), "overflow-clip-margin"),
