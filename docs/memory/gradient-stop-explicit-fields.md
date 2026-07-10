@@ -8,13 +8,13 @@ The previous `g-<index>:<color>_<position>` shorthand combined two independently
 
 ## Decision
 
-Gradient stops expose `g-<index>-color:<color>`, `g-<index>-offset:<length-percentage>`, `g-<index>-angle:<angle-percentage>`, and `g-<index>:none` for indexes `0` through `9`, including surface overrides such as `border-g-0-color:red-500` and `border-g-5:none`. The index is a separate dash-delimited segment. `offset` serves linear/radial gradients and `angle` serves conic gradients; percentage and CSS-variable values stay in the explicitly named domain. Combined stop tokens, compact indexes such as `g0-color:*`, and the former `g-<index>-at:*` field are not part of the target contract. Endpoint positions default to `0%` and `100%`, so normal two-stop gradients may omit explicit position tokens.
+Gradient stops expose `g-<index>-color:<color>`, `g-<index>-position:<length-percentage>`, `g-<index>-angle:<angle-percentage>`, and `g-<index>:none` for indexes `0` through `9`, including surface overrides such as `border-g-0-color:red-500` and `border-g-5:none`. The index is a separate dash-delimited segment. `position` serves linear/radial gradients and `angle` serves conic gradients; percentage and CSS-variable values stay in the explicitly named domain. Combined stop tokens, compact indexes such as `g0-color:*`, and the former `g-<index>-at:*` field are not part of the target contract. Endpoint positions default to `0%` and `100%`, so normal two-stop gradients may omit explicit position tokens.
 
 ## Consequences
 
-- Stop color, offset, and angle are independently readable, generated, validated, and merged.
+- Stop color, position, and angle are independently readable, generated, validated, and merged.
 - A non-default stop position uses a second token; default endpoint positions need no position token.
-- Offset and angle can coexist at the same index and scope without cross-unit merge conflicts.
+- Position and angle can coexist at the same index and scope without cross-unit merge conflicts.
 - Middle stops are present when an explicit field is authored and are omitted by leaving every field unauthored.
 - Any stop, including index `0` or `9`, can be explicitly disabled; `none` conflicts with fields at the same index and scope under merging.
 - The runtime, tests, generated vocabulary, Storybook, docs, and published TeaCSS skill migrated together; the old syntax is removed.

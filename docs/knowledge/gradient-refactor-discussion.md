@@ -96,7 +96,7 @@ background 使用 `left`，border 继续使用共享的 `right`。全局层与�
 
 ```txt
 g-<index>-color:<color>
-g-<index>-offset:<length-percentage>
+g-<index>-position:<length-percentage>
 g-<index>-angle:<angle-percentage>
 g-<index>:none
 ```
@@ -105,18 +105,18 @@ g-<index>:none
 
 ```txt
 bg-g-5-color:amber-400
-bg-g-5-offset:50%
+bg-g-5-position:50%
 border-g-5-angle:180deg
 border-g-5:none
 ```
 
 字段语义：
 
-- `color` 设置颜色，并同时激活 linear/radial 的 `offset` fragment 与 conic 的 `angle` fragment。
-- `offset` 接受长度、百分比或 CSS variable，只激活 linear/radial stop state。
+- `color` 设置颜色，并同时激活 linear/radial 的 `position` fragment 与 conic 的 `angle` fragment。
+- `position` 接受长度、百分比或 CSS variable，只激活 linear/radial stop state。
 - `angle` 接受角度、百分比或 CSS variable，只激活 conic stop state。
 - Percentage 与 CSS variable 保持在显式指定的 domain，不进行跨字段推断。
-- 同一 index 与 scope 中的 `offset` 和 `angle` 可以共存。
+- 同一 index 与 scope 中的 `position` 和 `angle` 可以共存。
 
 默认与启用规则：
 
@@ -136,7 +136,7 @@ bg-gradient:linear g-0-color:teal-500 g-9-color:pink-500
 ```txt
 bg-gradient:linear
 border-gradient:conic
-g-5-offset:20px
+g-5-position:20px
 g-5-angle:180deg
 ```
 
@@ -148,7 +148,7 @@ background 的 index 5 使用 `20px`，border 的 index 5 使用 `180deg`。
 - 同一 scope 中的 `g-to:right` 与 `g-to:45deg` 属于同一个 linear direction 组件。
 - 全局层、background 覆盖层与 border 覆盖层互不删除。
 - 同一 scope、index 和 field 使用 later-token-wins。
-- 同一 index 的 `color`、`offset` 与 `angle` 是不同 field，可以共存。
+- 同一 index 的 `color`、`position` 与 `angle` 是不同 field，可以共存。
 - `none` 与同一 scope 和 index 的全部字段冲突，later-token-wins。
 - Background 与 border 的组件和 source state 相互独立。
 - 同一表面的 generated gradient type 后写覆盖先写。
@@ -166,7 +166,7 @@ background 的 index 5 使用 `20px`，border 的 index 5 使用 `180deg`。
 - Generated gradient type token 负责最终 `background-image` 或 `border-image-source` 装配。
 - 组件与 stop token 只写实现拥有的 CSS custom properties。
 - 内部 owner 顺序保持 `--T-g-*`、`--T-g-bg-*`、`--T-g-border-*`。
-- Stop position 内部状态使用 `offset` 与 `angle` 两个 domain。
+- Stop position 内部状态使用 `position` 与 `angle` 两个 domain。
 - 组件状态通过 `@property` 注册为 `inherits:false`，不使用依赖主题的 `initial-value`。
 - Surface override -> global -> default fallback chain 在最终装配时生效。
 - 普通 `bg-image:*`、`border-image:*` 与 `border-image-source:*` 不参与组件装配，但与 generated source owner 按既有 merge 规则竞争。
@@ -178,6 +178,7 @@ background 的 index 5 使用 `20px`，border 的 index 5 使用 `180deg`。
 ```txt
 g-angle:45deg
 g-5-at:50%
+g-5-offset:50%
 g-5:<color>_<position>
 g-to/bg:right
 g-5/border:none
