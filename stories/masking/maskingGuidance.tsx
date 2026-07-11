@@ -9,6 +9,7 @@ import tables from "../_vocab/tables.generated.json";
 const maskingTable = tables.masking as GeneratedVocabTable;
 
 export type MaskExampleGroup = CoreExampleGroup<ReactNode>;
+export type TypedMaskProperty = "mask-linear" | "mask-radial" | "mask-conic";
 
 const boxNames: Record<string, string> = {
   border: "border box",
@@ -46,25 +47,32 @@ const edgeNames: Record<string, string> = {
   y: "top and bottom edges",
 };
 
+const typedMaskStopRoles: Record<TypedMaskProperty, readonly string[]> = {
+  "mask-linear": ["first", "optional middle", "last"],
+  "mask-radial": ["center", "optional ring", "outer"],
+  "mask-conic": ["sweep start", "optional middle", "sweep end"],
+};
+
 function readableColor(value: string) {
   if (value === "current") return "currentColor";
   return value;
 }
 
 function visibilityStop(value: string) {
-  if (value === "transparent") return "hides pixels at this stop.";
-  if (value === "black") return "keeps pixels fully visible at this stop.";
-  if (value === "white") return "also keeps pixels fully visible in alpha-based masks.";
-  if (value === "current") return "uses currentColor; its alpha controls visibility.";
-  return `uses ${value} as the stop value.`;
+  if (value === "transparent") return "has zero alpha and hides pixels at this stop under the default alpha interpretation.";
+  if (value === "black" || value === "white") return "is opaque and keeps pixels fully visible at this stop under the default alpha interpretation.";
+  if (value === "current") return "uses currentColor; under the default alpha interpretation, its alpha controls visibility.";
+  return `uses ${value} as the stop value; under the default alpha interpretation, its alpha controls visibility.`;
 }
 
 function gradientStopGuidance(kind: string, value: string, className: string) {
   const match = /^mask-(?:linear|radial|conic)-([012])-(color|position|angle):/.exec(className);
   if (!match) return `Sets the ${kind} mask stop to ${value}.`;
-  const stop = match[1] === "0" ? "first" : match[1] === "1" ? "middle" : "last";
-  if (match[2] === "color") return `Sets the ${kind} mask's ${stop} color stop to ${readableColor(value)}; ${visibilityStop(value)}`;
-  return `Sets the ${kind} mask's ${stop} stop ${match[2]} to ${value}.`;
+  const property = `mask-${kind}` as TypedMaskProperty;
+  const stop = typedMaskStopRoles[property][Number(match[1])];
+  const optional = match[1] === "1" ? " Authoring either field includes this optional stop in the gradient." : "";
+  if (match[2] === "color") return `Sets the ${kind} mask's ${stop} stop color to ${readableColor(value)}; ${visibilityStop(value)}${optional}`;
+  return `Sets the ${kind} mask's ${stop} stop ${match[2]} to ${value}.${optional}`;
 }
 
 function positionGuidance(property: string, value: string) {
@@ -124,28 +132,29 @@ function maskGuidance(property: string, value: string, className: string) {
   }
 
   if (property === "mask-linear") {
-    if (className === "mask-linear") return "Enables the linear mask layer with the default gradient assembly.";
+    if (className === "mask-linear") return "Enables the default linear slot. Any indexed linear stop field also activates this same layer.";
     return gradientStopGuidance("linear", value, className);
   }
 
   if (property === "mask-radial") {
-    if (className === "mask-radial") return "Enables the radial mask layer with the default gradient assembly.";
-    if (className.startsWith("mask-radial-at:")) return positionGuidance("the radial mask center", value);
+    if (className === "mask-radial") return "Enables the default radial slot. Any indexed radial stop field also activates this same layer.";
+    if (className.startsWith("mask-radial-at:")) return `${positionGuidance("the radial mask center", value)} Placement configures the layer but does not activate it by itself.`;
     return gradientStopGuidance("radial", value, className);
   }
 
   if (property === "mask-conic") {
-    if (className === "mask-conic") return "Enables the conic mask layer with the default gradient assembly.";
-    if (className.startsWith("mask-conic-at:")) return positionGuidance("the conic mask pivot", value);
+    if (className === "mask-conic") return "Enables the default conic slot. Any indexed conic stop field also activates this same layer.";
+    if (className.startsWith("mask-conic-at:")) return `${positionGuidance("the conic mask pivot", value)} Pivot placement does not activate the layer by itself.`;
     return gradientStopGuidance("conic", value, className);
   }
 
   if (property === "mask-edges") {
     const match = /^mask-([tblrxy])-([01])-(color|position):/.exec(className);
     if (match) {
-      const stop = match[2] === "0" ? "first" : "last";
-      if (match[3] === "color") return `Sets the ${stop} stop for the ${edgeNames[match[1]]} fade to ${readableColor(value)}; ${visibilityStop(value)}`;
-      return `Sets the ${stop} stop position for the ${edgeNames[match[1]]} fade to ${value}.`;
+      const stop = match[2] === "0" ? "first/from" : "last/to";
+      const activation = match[1] === "x" || match[1] === "y" ? " The same field is mirrored across both edges of the axis." : " This field activates the named edge fade.";
+      if (match[3] === "color") return `Sets the ${stop} stop for the ${edgeNames[match[1]]} fade to ${readableColor(value)}; ${visibilityStop(value)}${activation}`;
+      return `Sets the ${stop} stop position for the ${edgeNames[match[1]]} fade to ${value}.${activation}`;
     }
   }
 
@@ -172,6 +181,109 @@ export function rowsForMasking(property: string) {
 
 export function MaskCoreExamples({ groups, sourceHint }: { groups: readonly MaskExampleGroup[]; sourceHint?: string }) {
   return <CoreExampleGroups groups={groups} listAttribute="data-mask-example-list" renderSamples={(group) => <div style={demoSampleGrid}>{group.samples}</div>} rowAttribute="data-mask-example-row" sourceHint={sourceHint} />;
+}
+
+function rowsForTokenPrefix(rows: readonly GeneratedGuidanceRow[], prefix: string) {
+  return rows.filter((row) => !isGlobalKeywordValue(row.value) && (row.className === prefix || row.className.startsWith(`${prefix}:`)));
+}
+
+function appendResidualGroups(groups: RuleReferenceGroup[], rows: readonly GeneratedGuidanceRow[], assignedRows: readonly GeneratedGuidanceRow[]) {
+  const assignedClassNames = new Set(assignedRows.map((row) => row.className));
+  const residualRows = rows.filter((row) => !assignedClassNames.has(row.className) && !isGlobalKeywordValue(row.value));
+  if (residualRows.length) {
+    groups.push({
+      title: "Other supported forms",
+      dataValue: "other-supported-forms",
+      rows: referenceRows(residualRows),
+    });
+  }
+
+  const globalRows = rows.filter((row) => isGlobalKeywordValue(row.value));
+  if (globalRows.length) {
+    groups.push({
+      title: tokenReferenceTitles.globalKeywords,
+      dataValue: "global-keywords",
+      rows: referenceRows(globalRows),
+    });
+  }
+}
+
+export function MaskGradientTokenReference({ property, supportedFormRows = [] }: { property: TypedMaskProperty; supportedFormRows?: readonly GeneratedGuidanceRow[] }) {
+  const rows = withAdditionalRows(rowsForMasking(property), supportedFormRows);
+  const placementPrefix = property === "mask-radial" ? "mask-radial-at" : property === "mask-conic" ? "mask-conic-at" : undefined;
+  const placementRows = placementPrefix ? rowsForTokenPrefix(rows, placementPrefix) : [];
+  const activatorRows = rows.filter((row) => row.className === property);
+  const colorRows = ["0", "1", "2"].map((index) => rowsForTokenPrefix(rows, `${property}-${index}-color`));
+  const locationField = property === "mask-conic" ? "angle" : "position";
+  const locationRows = ["0", "1", "2"].map((index) => rowsForTokenPrefix(rows, `${property}-${index}-${locationField}`));
+  const stopRoles = typedMaskStopRoles[property];
+  const setupSections = [
+    { title: `Activator · ${property}`, dataValue: "activator", rows: referenceRows(activatorRows) },
+    ...(placementPrefix
+      ? [
+          {
+            title: `${property === "mask-radial" ? "Center" : "Pivot"} · ${placementPrefix}`,
+            dataValue: property === "mask-radial" ? "center-placement" : "pivot-placement",
+            rows: referenceRows(placementRows),
+          },
+        ]
+      : []),
+  ];
+  const groups: RuleReferenceGroup[] = [
+    {
+      title: "Layer setup",
+      dataValue: "layer-setup",
+      rows: [],
+      sections: setupSections,
+    },
+    {
+      title: "Stop colors · default alpha interpretation",
+      dataValue: "stop-colors",
+      rows: [],
+      sections: colorRows.map((stopRows, index) => ({ title: `${index} ${stopRoles[index]} · ${property}-${index}-color`, dataValue: `stop-${index}-color`, rows: referenceRows(stopRows) })),
+    },
+    {
+      title: `${locationField === "angle" ? "Stop angles · where the sweep changes" : "Stop positions · where the fade changes"}`,
+      dataValue: locationField === "angle" ? "stop-angles" : "stop-positions",
+      rows: [],
+      sections: locationRows.map((stopRows, index) => ({ title: `${index} ${stopRoles[index]} · ${property}-${index}-${locationField}`, dataValue: `stop-${index}-${locationField}`, rows: referenceRows(stopRows) })),
+    },
+  ];
+
+  appendResidualGroups(groups, rows, [...activatorRows, ...placementRows, ...colorRows.flat(), ...locationRows.flat()]);
+  return <TokenReferenceGroups anchorPrefix={`masking-${property}`} groups={groups} />;
+}
+
+export function MaskEdgesTokenReference({ supportedFormRows = [] }: { supportedFormRows?: readonly GeneratedGuidanceRow[] }) {
+  const rows = withAdditionalRows(rowsForMasking("mask-edges"), supportedFormRows);
+  const semanticRows = rows.filter((row) => !isGlobalKeywordValue(row.value));
+  const singleEdgeColorRows = semanticRows.filter((row) => /^mask-[trbl]-[01]-color:/.test(row.className));
+  const singleEdgePositionRows = semanticRows.filter((row) => /^mask-[trbl]-[01]-position:/.test(row.className));
+  const axisColorRows = semanticRows.filter((row) => /^mask-[xy]-[01]-color:/.test(row.className));
+  const axisPositionRows = semanticRows.filter((row) => /^mask-[xy]-[01]-position:/.test(row.className));
+  const groups: RuleReferenceGroup[] = [
+    {
+      title: "Single edges · t / r / b / l",
+      dataValue: "single-edge-stops",
+      rows: [],
+      sections: [
+        { title: "Color · 0 first/from / 1 last/to", dataValue: "single-edge-colors", rows: referenceRows(singleEdgeColorRows) },
+        { title: "Position · defaults 0% / 100%", dataValue: "single-edge-positions", rows: referenceRows(singleEdgePositionRows) },
+      ],
+    },
+    {
+      title: "Axis pairs · x / y",
+      dataValue: "axis-edge-stops",
+      rows: [],
+      sections: [
+        { title: "Color · same first/last slots in both gradients", dataValue: "axis-edge-colors", rows: referenceRows(axisColorRows) },
+        { title: "Position · same positions in both gradients", dataValue: "axis-edge-positions", rows: referenceRows(axisPositionRows) },
+      ],
+    },
+  ];
+
+  appendResidualGroups(groups, rows, [...singleEdgeColorRows, ...singleEdgePositionRows, ...axisColorRows, ...axisPositionRows]);
+  return <TokenReferenceGroups anchorPrefix="masking-mask-edges" groups={groups} />;
 }
 
 export function MaskTokenReference({
