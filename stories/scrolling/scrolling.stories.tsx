@@ -13,11 +13,9 @@ import {
   ScrollStartTargetDemo,
   ScrollTargetGroupDemo,
   ScrollTimelineAxisDemo,
-  ScrollTimelineDemo,
   ScrollTimelineNameDemo,
   TimelineScopeDemo,
   ViewTimelineAxisDemo,
-  ViewTimelineDemo,
   ViewTimelineInsetDemo,
   ViewTimelineNameDemo,
 } from "./ScrollingDemo";
@@ -40,10 +38,8 @@ export const ScrollMarkerGroup: Story = standardStory("scrolling", "scroll-marke
 export const ScrollTargetGroup: Story = standardStory("scrolling", "scroll-target-group", ScrollTargetGroupDemo);
 export const ScrollStartTarget: Story = standardStory("scrolling", "scroll-start-target", ScrollStartTargetDemo);
 export const ScrollInitialTarget: Story = standardStory("scrolling", "scroll-initial-target", ScrollInitialTargetDemo);
-export const ScrollTimeline: Story = standardStory("scrolling", "scroll-timeline", ScrollTimelineDemo);
 export const ScrollTimelineName: Story = standardStory("scrolling", "scroll-timeline-name", ScrollTimelineNameDemo);
 export const ScrollTimelineAxis: Story = standardStory("scrolling", "scroll-timeline-axis", ScrollTimelineAxisDemo);
-export const ViewTimeline: Story = standardStory("scrolling", "view-timeline", ViewTimelineDemo);
 export const ViewTimelineName: Story = standardStory("scrolling", "view-timeline-name", ViewTimelineNameDemo);
 export const ViewTimelineAxis: Story = standardStory("scrolling", "view-timeline-axis", ViewTimelineAxisDemo);
 export const ViewTimelineInset: Story = standardStory("scrolling", "view-timeline-inset", ViewTimelineInsetDemo);

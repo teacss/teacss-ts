@@ -140,14 +140,29 @@ describe("audit-standard-stories", () => {
     expect(stories[7]).toEqual({ category: "containments", property: "contain-intrinsic-inline-size", demo: "ContainIntrinsicInlineSizeDemo" });
   });
 
+  it("keeps timeline longhands while dropping timeline shorthand pages", () => {
+    const properties = uniqueProperties(categories.scrolling);
+    const stories = parseStandardStories(readFileSync(new URL("../stories/scrolling/scrolling.stories.tsx", import.meta.url), "utf8"));
+
+    expect(properties.includes("scroll-timeline")).toEqual(false);
+    expect(properties.includes("view-timeline")).toEqual(false);
+    expect(stories.some((story) => story.property === "scroll-timeline")).toEqual(false);
+    expect(stories.some((story) => story.property === "view-timeline")).toEqual(false);
+    expect(properties.includes("scroll-timeline-name")).toEqual(true);
+    expect(properties.includes("scroll-timeline-axis")).toEqual(true);
+    expect(properties.includes("view-timeline-name")).toEqual(true);
+    expect(properties.includes("view-timeline-axis")).toEqual(true);
+    expect(properties.includes("view-timeline-inset")).toEqual(true);
+  });
+
   it("audits the current standard story surface", () => {
     const audit = createStandardStoryAudit();
 
     expect(audit.summary).toEqual({
       categories: 37,
-      pages: 482,
-      tokens: 22526,
-      withDemo: 482,
+      pages: 480,
+      tokens: 22520,
+      withDemo: 480,
       withoutDemo: 0,
       missingStories: 0,
       extraStories: 0,

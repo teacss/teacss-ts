@@ -11,6 +11,25 @@ describe("W3C display coverage", () => {
   });
 });
 
+describe("W3C timeline shorthand coverage", () => {
+  it("keeps timeline longhands while marking the shorthands Not provided", () => {
+    const scrollAnimations = w3cPropertyCoverageGroups.find((group) => group.module === "scroll-animations-1");
+    const row = (property: string) => scrollAnimations?.rows.find((candidate) => candidate.property === property);
+
+    expect(row("scroll-timeline")?.teacss).toEqual("unsupported");
+    expect(row("scroll-timeline")?.syntax).toEqual([]);
+    expect(row("view-timeline")?.teacss).toEqual("unsupported");
+    expect(row("view-timeline")?.syntax).toEqual([]);
+    expect(row("scroll-timeline-name")?.syntax).toEqual(["scroll-timeline-name:"]);
+    expect(row("scroll-timeline-axis")?.syntax).toEqual(["scroll-timeline-axis:"]);
+    expect(row("view-timeline-name")?.syntax).toEqual(["view-timeline-name:"]);
+    expect(row("view-timeline-axis")?.syntax).toEqual(["view-timeline-axis:"]);
+    expect(row("view-timeline-inset")?.syntax).toEqual(["view-timeline-inset:"]);
+    expect(scrollAnimations?.supported).toEqual(9);
+    expect(scrollAnimations?.unsupported).toEqual(2);
+  });
+});
+
 describe("W3C mask-border coverage", () => {
   it("marks the removed mask-border family as Not provided", () => {
     const masking = w3cPropertyCoverageGroups.find((group) => group.module === "css-masking-1");
@@ -25,9 +44,9 @@ describe("W3C mask-border coverage", () => {
     expect(masking?.supported).toEqual(12);
     expect(masking?.planned).toEqual(0);
     expect(masking?.unsupported).toEqual(8);
-    expect(w3cPropertyCoverageSummary.supported).toEqual(600);
+    expect(w3cPropertyCoverageSummary.supported).toEqual(598);
     expect(w3cPropertyCoverageSummary.planned).toEqual(0);
-    expect(w3cPropertyCoverageSummary.unsupported).toEqual(124);
+    expect(w3cPropertyCoverageSummary.unsupported).toEqual(126);
   });
 });
 
@@ -99,9 +118,9 @@ describe("W3C coverage statistics", () => {
       groups: 84,
       pending: 0,
       planned: 0,
-      supported: 600,
+      supported: 598,
       total: 724,
-      unsupported: 124,
+      unsupported: 126,
     });
     expect(w3cPropertyCoverageGroups.reduce((sum, group) => sum + group.supported, 0)).toEqual(w3cPropertyCoverageSummary.supported);
     expect(w3cPropertyCoverageGroups.reduce((sum, group) => sum + group.planned, 0)).toEqual(w3cPropertyCoverageSummary.planned);

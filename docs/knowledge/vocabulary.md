@@ -1725,14 +1725,6 @@ Group order:
 | `scroll-initial-target:revert-layer` | `scroll-initial-target:revert-layer;` |
 | `scroll-initial-target:unset` | `scroll-initial-target:unset;` |
 
-### scroll-timeline
-
-| 名称 | 结果 |
-|---|---|
-| `scroll-timeline:none` | `scroll-timeline:none;` |
-| `scroll-timeline:--reveal` | `scroll-timeline:--reveal;` |
-| `scroll-timeline:--page` | `scroll-timeline:--page;` |
-
 ### scroll-timeline-name
 
 | 名称 | 结果 |
@@ -1754,14 +1746,6 @@ Group order:
 | `scroll-timeline-axis:revert` | `scroll-timeline-axis:revert;` |
 | `scroll-timeline-axis:revert-layer` | `scroll-timeline-axis:revert-layer;` |
 | `scroll-timeline-axis:unset` | `scroll-timeline-axis:unset;` |
-
-### view-timeline
-
-| 名称 | 结果 |
-|---|---|
-| `view-timeline:none` | `view-timeline:none;` |
-| `view-timeline:--reveal` | `view-timeline:--reveal;` |
-| `view-timeline:--page` | `view-timeline:--page;` |
 
 ### view-timeline-name
 

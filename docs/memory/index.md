@@ -21,3 +21,4 @@ This folder stores durable project notes explicitly requested by the user or dis
 - [Chromium-unsupported properties are not provided](chromium-unsupported-properties-not-provided.md): utilities for explicitly unsupported or removed Chrome properties are excluded until interoperable browser support exists.
 - [Chromium property review decisions](chromium-supported-properties-planned.md): records which multicol and gap-decoration properties are implemented or intentionally not provided.
 - [Rule inset component boundary](rule-inset-component-boundary.md): cap/junction shorthands use full names and do not expose start/end subdivisions.
+- [Timeline shorthand boundary](timeline-shorthand-boundary.md): timeline shorthands are not provided; fully spelled name/axis/inset longhands remain supported.

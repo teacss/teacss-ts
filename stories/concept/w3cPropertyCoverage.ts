@@ -26,9 +26,9 @@ export const w3cPropertyCoverageSnapshotAt = "2026-07-10";
 
 export const w3cPropertyCoverageSummary = {
   "total": 724,
-  "supported": 600,
+  "supported": 598,
   "planned": 0,
-  "unsupported": 124,
+  "unsupported": 126,
   "pending": 0,
   "groups": 84
 } as const;
@@ -7661,12 +7661,10 @@ export const w3cPropertyCoverageGroups = [
       {
         "property": "scroll-timeline",
         "url": "https://www.w3.org/TR/scroll-animations-1/#propdef-scroll-timeline",
-        "teacss": "supported",
+        "teacss": "unsupported",
         "w3cStatus": "WD",
-        "syntax": [
-          "scroll-timeline:"
-        ],
-        "note": "Supported because `scroll-timeline` is a common CSS shorthand that authors use as one coherent motion and timeline control, not as an accidental bundle of unrelated declarations. TeaCSS exposes it as `scroll-timeline:` only where that authoring intent is clearer than forcing several separate classes; related longhands remain available when order or override control matters. It belongs to the motion vocabulary authors compose deliberately, where a named atomic class is easier to audit than a bundled animation preset. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "syntax": [],
+        "note": "Not provided because the `scroll-timeline` shorthand combines timeline name and axis state that TeaCSS keeps explicit. Use the fully spelled `scroll-timeline-name:` and `scroll-timeline-axis:` utilities so each token maps predictably to one CSS property."
       },
       {
         "property": "scroll-timeline-axis",
@@ -7701,12 +7699,10 @@ export const w3cPropertyCoverageGroups = [
       {
         "property": "view-timeline",
         "url": "https://www.w3.org/TR/scroll-animations-1/#propdef-view-timeline",
-        "teacss": "supported",
+        "teacss": "unsupported",
         "w3cStatus": "WD",
-        "syntax": [
-          "view-timeline:"
-        ],
-        "note": "Supported because `view-timeline` is a focused motion and timeline control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `view-timeline:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It belongs to the motion vocabulary authors compose deliberately, where a named atomic class is easier to audit than a bundled animation preset. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "syntax": [],
+        "note": "Not provided because the `view-timeline` shorthand combines timeline name, axis, and inset state that TeaCSS keeps explicit. Use the fully spelled `view-timeline-name:`, `view-timeline-axis:`, and `view-timeline-inset:` utilities so each token maps predictably to one CSS property."
       },
       {
         "property": "view-timeline-axis",
@@ -7739,9 +7735,9 @@ export const w3cPropertyCoverageGroups = [
         "note": "Supported because `view-timeline-name` is a focused motion and timeline control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `view-timeline-name:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It belongs to the motion vocabulary authors compose deliberately, where a named atomic class is easier to audit than a bundled animation preset. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       }
     ],
-    "supported": 11,
+    "supported": 9,
     "planned": 0,
-    "unsupported": 0,
+    "unsupported": 2,
     "pending": 0,
     "total": 11
   },

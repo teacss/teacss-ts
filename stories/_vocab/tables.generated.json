@@ -15524,20 +15524,6 @@
         "css": "scroll-initial-target:unset;"
       }
     ],
-    "scroll-timeline": [
-      {
-        "class": "scroll-timeline:none",
-        "css": "scroll-timeline:none;"
-      },
-      {
-        "class": "scroll-timeline:--reveal",
-        "css": "scroll-timeline:--reveal;"
-      },
-      {
-        "class": "scroll-timeline:--page",
-        "css": "scroll-timeline:--page;"
-      }
-    ],
     "scroll-timeline-name": [
       {
         "class": "scroll-timeline-name:none",
@@ -15588,20 +15574,6 @@
       {
         "class": "scroll-timeline-axis:unset",
         "css": "scroll-timeline-axis:unset;"
-      }
-    ],
-    "view-timeline": [
-      {
-        "class": "view-timeline:none",
-        "css": "view-timeline:none;"
-      },
-      {
-        "class": "view-timeline:--reveal",
-        "css": "view-timeline:--reveal;"
-      },
-      {
-        "class": "view-timeline:--page",
-        "css": "view-timeline:--page;"
       }
     ],
     "view-timeline-name": [

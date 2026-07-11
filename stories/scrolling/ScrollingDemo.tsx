@@ -133,7 +133,7 @@ function scrollingGuidance(property: string, value: string, className: string) {
     if (value === "x") return "Track progress along the physical horizontal axis.";
     if (value === "y") return "Track progress along the physical vertical axis.";
   }
-  if (property === "scroll-timeline-name" || property === "timeline-scope" || property === "scroll-timeline" || property === "view-timeline-name" || property === "view-timeline" || property === "view-timeline-inset") return timelineGuidance(property, value);
+  if (property === "scroll-timeline-name" || property === "timeline-scope" || property === "view-timeline-name" || property === "view-timeline-inset") return timelineGuidance(property, value);
   if (property === "scroll-start-target") {
     if (value === "none") return "Leaves this element out of first-layout scroll target selection.";
     if (value === "auto") return "Marks this element as the scroll start target in the FPWD spelling.";
@@ -866,31 +866,11 @@ export function TimelineScopeDemo() {
   );
 }
 
-export function ScrollTimelineDemo() {
-  return (
-    <ScrollingCanvas title="scroll-timeline" intro="Shorthand that names a scroll-timeline and sets its axis at once." property="scroll-timeline" label="scroll-timeline:" note="The shorthand sets a scroll timeline name and can be paired with axis utilities when direction needs to be explicit.">
-      <div className="scroll-timeline:--reveal" style={{ ...box, height: 60, overflowX: "auto" }}>
-        <div style={{ width: 600 }}>scroll-timeline shorthand</div>
-      </div>
-    </ScrollingCanvas>
-  );
-}
-
 export function ViewTimelineNameDemo() {
   return (
     <ScrollingCanvas title="view-timeline-name" intro="Names a view-progress timeline driven by the element crossing the viewport." property="view-timeline-name" label="view-timeline-name:" note="View timeline names let animations reference the progress of this element entering and leaving the viewport.">
       <div className="view-timeline-name:--reveal" style={box}>
         names a --reveal view-timeline
-      </div>
-    </ScrollingCanvas>
-  );
-}
-
-export function ViewTimelineDemo() {
-  return (
-    <ScrollingCanvas title="view-timeline" intro="Shorthand that names a view-timeline and sets its axis at once." property="view-timeline" label="view-timeline:" note="The shorthand creates a view-progress timeline for the element and gives it a reusable name.">
-      <div className="view-timeline:--reveal" style={box}>
-        view-timeline shorthand
       </div>
     </ScrollingCanvas>
   );
