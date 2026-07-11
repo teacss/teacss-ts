@@ -11,10 +11,10 @@ describe("Storybook manager config", () => {
 });
 
 describe("Storybook preview config", () => {
-  it("places masking after backgrounds in the standard sidebar", () => {
+  it("places visual surface groups immediately before containments in the standard sidebar", () => {
     const source = readFileSync(".storybook/preview.tsx", "utf8");
 
-    expect(/"gradients",\s*"backgrounds",\s*"masking",\s*"borders"/.test(source)).toEqual(true);
+    expect(/"gradients",\s*"backgrounds",\s*"masking",\s*"borders",\s*"outlines",\s*"dividers",\s*"containments"/.test(source)).toEqual(true);
   });
 
   it("redirects old gutter story ids without indexing legacy stories", () => {
