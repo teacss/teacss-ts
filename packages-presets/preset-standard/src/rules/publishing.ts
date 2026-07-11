@@ -9,20 +9,6 @@ import type { Theme } from "../types";
  * footnotes.
  */
 
-const customIdentRe = /^(?:-?[_A-Za-z]|--[_A-Za-z])[-_A-Za-z0-9]*$/;
-
-function customIdent(value: string): string | undefined {
-  const arbitrary = h.bracket.cssvar.none.global(value);
-  if (arbitrary != null) return arbitrary;
-  return customIdentRe.test(value) ? value : undefined;
-}
-
-function resolvePageName(value: string): string | undefined {
-  const escaped = h.bracket.cssvar.global(value);
-  if (escaped != null) return escaped;
-  return /^(?:-?[_A-Za-z]|--[_A-Za-z])[-_A-Za-z0-9]*$/.test(value) ? value : undefined;
-}
-
 function resolveColumnWidth(value: string, theme: Theme): string | number | undefined {
   const escaped = h.bracket.cssvar.global(value);
   if (escaped != null) return escaped;
@@ -71,7 +57,7 @@ export const publishing: Rule<Theme>[] = [
   [
     /^page:(.+)$/,
     ([, v]) => {
-      const page = resolvePageName(v);
+      const page = h.bracket.cssvar.global.customIdent(v);
       if (page != null) return { page };
     },
     { autocomplete: ["page:auto", "page:<custom-ident>", "page:[]"] },
@@ -81,7 +67,7 @@ export const publishing: Rule<Theme>[] = [
   [/^bookmark-level:(.+)$/, ([, s]) => ({ "bookmark-level": h.bracket.cssvar.global.positiveInteger(s) }), { autocomplete: ["bookmark-level:none", "bookmark-level:<integer>"] }],
   [/^bookmark-label:(.+)$/, ([, s]) => ({ "bookmark-label": h.bracket.cssvar.global(s) }), { autocomplete: ["bookmark-label:[content(text)]", "bookmark-label:[attr(title)]", "bookmark-label:$label"] }],
   [/^bookmark-state:(.+)$/, ([, s]) => ({ "bookmark-state": h.bracket.cssvar.global(s) }), { autocomplete: ["bookmark-state:open", "bookmark-state:closed"] }],
-  [/^running:(.+)$/, ([, s]) => ({ running: customIdent(s) }), { autocomplete: ["running:none", "running:<custom-ident>", "running:$name"] }],
+  [/^running:(.+)$/, ([, s]) => ({ running: h.bracket.cssvar.none.global.customIdent(s) }), { autocomplete: ["running:none", "running:<custom-ident>", "running:$name"] }],
   [/^footnote-display:(.+)$/, ([, s]) => ({ "footnote-display": h.bracket.cssvar.global(s) }), { autocomplete: ["footnote-display:block", "footnote-display:inline", "footnote-display:compact"] }],
   [/^footnote-policy:(.+)$/, ([, s]) => ({ "footnote-policy": h.bracket.cssvar.global(s) }), { autocomplete: ["footnote-policy:auto", "footnote-policy:line", "footnote-policy:block"] }],
 ];

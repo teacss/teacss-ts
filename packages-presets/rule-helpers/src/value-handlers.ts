@@ -135,6 +135,10 @@ export function positiveInteger(str: string) {
   if (/^[1-9]\d*$/.test(str)) return str;
 }
 
+export function customIdent(str: string) {
+  if (/^(?:-?[_A-Za-z]|--[_A-Za-z])[-_A-Za-z0-9]*$/.test(str)) return str;
+}
+
 export function percent(str: string) {
   if (str.endsWith("%")) return str;
   if (numberRE.test(str)) {

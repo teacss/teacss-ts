@@ -40,6 +40,14 @@ describe("value handlers (individual)", () => {
     expect(v.positiveInteger("-1")).toEqual(undefined);
   });
 
+  it("customIdent accepts CSS identifiers and rejects numeric or functional values", () => {
+    expect(v.customIdent("invoice")).toEqual("invoice");
+    expect(v.customIdent("-appendix")).toEqual("-appendix");
+    expect(v.customIdent("--print-page")).toEqual("--print-page");
+    expect(v.customIdent("123")).toEqual(undefined);
+    expect(v.customIdent("chapter()")).toEqual(undefined);
+  });
+
   it("bracket: arbitrary values, css vars, rejects non-brackets", () => {
     expect(v.bracket("[10px]")).toBe("10px");
     expect(v.bracket("[--foo]")).toBe("var(--foo)");
