@@ -4,7 +4,12 @@
 
 ## 讨论范围
 
-本文只讨论 `mask-linear`、`mask-radial`、`mask-conic` 如何组成多层 `mask-image`。暂不确定新语法、CSS variable、迁移方式或实现计划。
+本文讨论两组互相关联的问题：
+
+1. `mask-linear`、`mask-radial`、`mask-conic` 如何组成多层 `mask-image`。
+2. 占用 linear 插槽的 edge mask 如何把方向、stop、颜色和位置表达清楚。
+
+本文是知识库中的讨论记录，不是 spec。下文出现的新 token 都是候选语法；在单独批准并拆分成可验证 spec 前，不授权修改规则、测试、Storybook、generated vocabulary、README 或外部技能文档。
 
 ## 当前状态
 
@@ -25,6 +30,283 @@
 - `mask-g:*` 是另一套单层生成器。同一表面只能选择一种类型；它与本引擎混用时由后出现的来源生效。
 
 因此，“让三种 mask 渐变可组合”不能只理解为跨类型共存，因为这一点已经支持。需要继续确认的是：是否要支持同类型重复、任意顺序和独立 composite。
+
+## Edge mask 当前命名问题
+
+当前 edge mask 使用以下形式：
+
+```txt
+mask-<direction>-<from|to>:<color-or-position>
+```
+
+其中 `direction` 只提供 physical 方向和 physical pair：
+
+```txt
+t r b l x y
+```
+
+`from` / `to` 各自同时承载两个不同字段：
+
+```html
+<div class="mask-t-from:black mask-t-from:20% mask-t-to:transparent mask-t-to:80%"></div>
+```
+
+当前解析器根据值的形状判断它是颜色还是位置。百分比和 spacing 数字直接进入 position；其他值先进入共享颜色解析器，只有颜色解析失败后才尝试 position。由于颜色解析器接受 `$var`、任意值和 raw passthrough，这些形式在当前行为中优先归入 color，而不是一个真正中立的 color/position 二选一。这样能够用同一前缀组合两个字段，但存在以下问题：
+
+- token 名本身不能说明它设置的是 color 还是 position。
+- `$var`、任意值和未来扩展值依赖 color-first 解析优先级，阅读代码时无法只看 token 判断字段归属。
+- 当前命名无法明确表达“这个 `$var` / 任意值就是 position”；新增显式 position field 可能同时构成能力扩展，不能只按重命名处理。
+- 同一个 `from` / `to` 前缀实际拥有两条独立 merge 维度，公共名称没有暴露这个事实。
+- 自动补全、诊断、Storybook 分组和 LLM 生成都必须解释“同一个前缀接受两类互不相同的值”。
+- `from` / `to` 是渐变行进方向，不是 TeaCSS 的 logical start/end 方向码；在 edge family 中混合方向词和 stop 词会增加阅读成本。
+
+这个问题与多层 composition 属于同一主题，因为 edge mask 会生成 directional linear gradients，并占用 `--T-mask-linear` 插槽。命名优化可以让 edge stop 字段更明确，但不会单独解决 edge mask 与普通 `mask-linear` 的插槽竞争。
+
+## 主候选：0 / 1 stop + 显式字段
+
+当前优先讨论以下 token 结构：
+
+```txt
+mask-<direction>-<stop>-<field>:<value>
+```
+
+四个结构段各自只表达一个维度：
+
+| 结构段 | 候选值 | 含义 |
+| --- | --- | --- |
+| `direction` | `t` / `r` / `b` / `l` | 一条 physical edge gradient |
+| `direction` | `x` / `y` | 同时设置一对 physical edge gradients |
+| `stop` | `0` | 当前的 `from` stop，即 gradient list 中的第一个 stop |
+| `stop` | `1` | 当前的 `to` stop，即 gradient list 中的第二个 stop |
+| `field` | `color` | stop 的颜色 / alpha |
+| `field` | `position` | stop 的 `<length-percentage>` 位置 |
+
+候选完整矩阵：
+
+| 范围 | stop 0 color | stop 0 position | stop 1 color | stop 1 position |
+| --- | --- | --- | --- | --- |
+| top | `mask-t-0-color:` | `mask-t-0-position:` | `mask-t-1-color:` | `mask-t-1-position:` |
+| right | `mask-r-0-color:` | `mask-r-0-position:` | `mask-r-1-color:` | `mask-r-1-position:` |
+| bottom | `mask-b-0-color:` | `mask-b-0-position:` | `mask-b-1-color:` | `mask-b-1-position:` |
+| left | `mask-l-0-color:` | `mask-l-0-position:` | `mask-l-1-color:` | `mask-l-1-position:` |
+| physical x pair | `mask-x-0-color:` | `mask-x-0-position:` | `mask-x-1-color:` | `mask-x-1-position:` |
+| physical y pair | `mask-y-0-color:` | `mask-y-0-position:` | `mask-y-1-color:` | `mask-y-1-position:` |
+
+现有形式与主候选的对应关系：
+
+| 当前 token | 主候选 token | 字段 |
+| --- | --- | --- |
+| `mask-t-from:black` | `mask-t-0-color:black` | top gradient stop 0 color |
+| `mask-t-from:20%` | `mask-t-0-position:20%` | top gradient stop 0 position |
+| `mask-t-to:transparent` | `mask-t-1-color:transparent` | top gradient stop 1 color |
+| `mask-t-to:80%` | `mask-t-1-position:80%` | top gradient stop 1 position |
+| `mask-x-from:$fade` | `mask-x-0-color:$fade` | 按当前 color-first 解析行为保留输出；若作者需要 position，必须显式改用候选 `mask-x-0-position:$fade` |
+
+完整的 top edge fade 候选写法：
+
+```html
+<div
+  class="mask-t-0-color:black mask-t-0-position:20% mask-t-1-color:transparent mask-t-1-position:80%"
+></div>
+```
+
+使用默认位置时可以只写颜色：
+
+```html
+<div class="mask-t-0-color:black mask-t-1-color:transparent"></div>
+```
+
+这组名称的目标不是让 token 最短，而是让每个 token 在没有解析值的情况下仍能唯一确定写入的状态槽。
+
+### 0 / 1 的精确定义
+
+`0` / `1` 是 edge family 内固定的两个 stop slot，不是物理方向码，也不是百分比：
+
+- `0` 必须严格等价于当前 `from`。
+- `1` 必须严格等价于当前 `to`。
+- 第一阶段不因为使用数字就自动提供 `2`、`3` 或 `via`。
+- `mask-t` / `mask-r` / `mask-b` / `mask-l` 中，stop 1 位于 token 所命名的目标 edge；stop 0 位于 gradient 的起点。
+- `mask-x` 同时展开为 left 和 right gradients；`mask-y` 同时展开为 top 和 bottom gradients。同一个 stop/field 值写入这一对 gradient 的对应状态槽。
+
+按当前行为，默认值是：
+
+| stop | 默认 color | 默认 position |
+| --- | --- | --- |
+| `0` / 当前 `from` | `black` | `0%` |
+| `1` / 当前 `to` | `transparent` | `100%` |
+
+如果未来采用主候选，推荐保持这些默认值不变，把“命名迁移”和“视觉默认值调整”分成两个决定。否则同一次公共语法迁移还会暗中改变未完整填写四个字段的输出。
+
+### Color 与 position 的值域
+
+显式 field 应取消 color / position 的值类型推断：
+
+```txt
+mask-t-0-color:<color>
+mask-t-0-position:<length-percentage>
+```
+
+建议未来 spec 分别列出两个值域，并区分“保留现有能力”与“因显式字段而新增的能力”：
+
+- `color` 复用当前 mask stop 的颜色解析能力，包括 TeaCSS palette、CSS color、透明度修饰、`$var` / fallback 和任意颜色。
+- `position` 至少保留当前稳定的百分比和 spacing 数字能力。
+- 如果 `position` 进一步接受完整 `<length-percentage>`、`$var` 和任意值，这是主候选带来的明确能力扩展，必须在 spec 中单独批准并测试，不能伪装成纯重命名。
+- 一个 color token 只写 color 状态；一个 position token 只写 position 状态。
+- `mask-t-0-color:$fade` 不再需要猜测 `$fade` 的运行时类型。
+- 无法进入目标字段值域的 token 应当不匹配或产生明确诊断，不能再静默回退到另一个字段。
+
+这只是候选边界。精确允许哪些 raw CSS 值、global keyword 和 fallback 组合，需要在实现前的 spec 中逐项固定，不能由本文直接扩展现有公共语法。
+
+### 激活与生成边界
+
+候选字段 token 应继续沿用当前 edge mask 的激活方式：任意一个合法 edge field token 都会建立 edge gradient assembly，并让其余未填写字段使用默认值。本文不提议新增 `mask-edges:` 或 bare `mask-t` token。
+
+命名改变后，底层仍然是四个 physical edge gradient 插槽：
+
+```txt
+top right bottom left
+```
+
+`x` / `y` 是批量写入这四个插槽的 pair shorthand，不是额外的第五、第六个 gradient。这个边界必须继续体现在 merge 规则中。
+
+### Merge、条件与 important
+
+未来 spec 应把 merge identity 明确拆成：
+
+```txt
+physical edge set × stop × field × condition scope
+```
+
+由此得到以下预期：
+
+- `mask-t-0-color:*` 与 `mask-t-0-position:*` 不冲突，因为 field 不同。
+- 同一方向、同一 stop、同一 field 在相同条件范围内遵循 later-wins。
+- `mask-x-*` 覆盖 left + right，`mask-y-*` 覆盖 top + bottom；axis token 与 single-edge token 的覆盖关系继续遵循当前 broad/specific merge 语义。
+- 颜色覆盖不能误删同一 stop 的位置，位置覆盖也不能误删颜色。
+- `@condition` 和 `!` 继续走 TeaCSS 统一管线，不为 edge mask 建立特殊规则。
+
+需要在未来测试中直接固定的代表场景：
+
+```txt
+mask-t-0-color:red mask-t-0-color:blue
+mask-t-0-color:red mask-t-0-position:20%
+mask-x-0-color:red mask-l-0-color:blue
+mask-l-0-color:red mask-x-0-color:blue
+mask-y-1-position:80% mask-t-1-position:60%
+mask-t-0-color:black@hover mask-t-1-color:transparent@hover
+mask-x-0-color:black! mask-l-0-color:transparent
+```
+
+本文暂不把这些例子的最终 merge 字符串写成已批准合同；它们是后续 spec 必须逐项回答的场景。
+
+### 与通用 gradient stop 的关系
+
+TeaCSS 通用 gradient stop 已采用显式字段：
+
+```txt
+g-0-color:
+g-0-position:
+g-0-angle:
+```
+
+主候选与它保持“索引和字段分别占一个 dash-delimited segment”的结构一致，但索引范围不同：
+
+- 通用 gradient 使用 `0` 到 `9`，默认端点是 `0` 和 `9`。
+- edge mask 当前只有两个固定 stop，主候选使用 `0` 和 `1`。
+
+`0` / `1` 的优点是准确表达一个二元 stop pair，也直接对应当前 `from` / `to`。风险是使用者可能从通用 gradient 推断 edge mask 的终点也应是 `9`，或误以为 `2` 以后已经存在。
+
+因此，如果接受 `0` / `1`，文档、autocomplete 和诊断都必须明确：这是 edge family 局部的二元 slot，不是通用 10-stop scale。未来即使需要多 stop edge mask，也必须重新讨论，不能因为语法上出现数字就静默开放 `2+`。
+
+## 迁移讨论
+
+把 `mask-*-from/to:` 替换为 `mask-*-0/1-color/position:` 是公共语法变化，不能只改规则正则。需要在实现前选择迁移策略。
+
+### 方案 A：expand → migrate → contract
+
+1. Expand：临时同时识别旧语法与新语法，但 autocomplete、Storybook 和新文档只推荐新语法。
+2. Migrate：迁移仓库内 stories、tests、generated vocabulary、README、knowledge、skills 和示例；为可机械判断的旧 token 提供检查或转换工具。
+3. Contract：确认仓库与已知使用面不再依赖旧语法后，再单独批准移除 `from/to` alias。
+
+优点是中间状态可发布、可回退。缺点是过渡期存在两套公共拼写，会降低 TeaCSS 的可预测性，所以旧 alias 不应永久保留。
+
+### 方案 B：一次性 breaking migration
+
+在一个明确标记的 breaking change 中同时替换实现、测试和全部文档，不保留 alias。
+
+优点是公共词汇立即回到单一形态。缺点是现有项目中的旧 class 会直接失效，而且纯字符串替换无法可靠处理所有依赖旧解析器和 theme 决定字段的 token。
+
+### 自动迁移的边界
+
+以下值可以较可靠地机械迁移：
+
+```txt
+mask-t-from:red-500  -> mask-t-0-color:red-500
+mask-t-from:20%      -> mask-t-0-position:20%
+mask-l-to:4          -> mask-l-1-position:4
+```
+
+以下值按当前 color-first 行为会进入 color，因此兼容迁移应先保持这个已实现结果：
+
+```txt
+mask-t-from:$fade              -> mask-t-0-color:$fade
+mask-x-to:[var(--stop)]        -> mask-x-1-color:[var(--stop)]
+mask-y-from:[--custom-value]   -> mask-y-0-color:[--custom-value]
+```
+
+迁移工具不应凭新的命名意图重解释旧 token。它应复用旧规则和项目 theme 来判定实际输出；如果无法加载同一解析上下文，就输出待人工确认项，而不是自行猜测。作者若原本希望 `$var` / 任意值表达 position，应在迁移后显式改成新的 `*-position:` 形式；这属于采用新增能力，不是保持旧输出。
+
+## 命名备选
+
+### 备选一：保留 from / to，增加显式字段
+
+```txt
+mask-t-from-color:black
+mask-t-from-position:20%
+mask-t-to-color:transparent
+mask-t-to-position:80%
+```
+
+优点是与当前词义连续，迁移关系直观，也不会与通用 gradient 的数字范围产生混淆。缺点是名称更长，并继续使用 `from/to` 这组依赖 gradient 行进方向理解的术语。
+
+### 备选二：使用 0 / 9
+
+```txt
+mask-t-0-color:black
+mask-t-9-color:transparent
+```
+
+优点是与通用 gradient 的默认端点一致。缺点是 edge mask 实际没有 1 到 8 的 stop，`9` 会暗示一个并不存在的十槽模型，也不直接表达当前只有两个固定 stop。
+
+### 备选三：继续使用值推断
+
+保留 `mask-t-from:*` / `mask-t-to:*`，只改文档和 Storybook 展示。
+
+优点是不产生迁移成本。缺点是无法从名称区分 color / position，`$var` 和任意值的字段歧义仍然存在，因此没有解决本次讨论的核心问题。
+
+### 备选四：复用全局 g stop
+
+先选择 edge mask，再使用 `g-0-color:*` / `g-9-position:*` 设置 stop。
+
+优点是 stop 词汇表只有一套。缺点是会把 edge mask、background gradient、border gradient 和普通 mask gradient 的状态作用域混在一起，难以定义覆盖与组合关系，不适合作为当前方向。
+
+## 当前建议
+
+在尚未批准实施的前提下，本文把以下方向作为优先候选：
+
+```txt
+mask-<t|r|b|l|x|y>-<0|1>-<color|position>:<value>
+```
+
+理由：
+
+- 方向、stop 和字段三组信息都显式存在于 token 名中。
+- `0` / `1` 与当前二元 `from` / `to` 一一对应。
+- color 与 position 可以独立补全、校验、合并和覆盖。
+- `$var` 与任意值不再需要通过值形状猜字段。
+- `x/y` pair 仍能沿用现有 physical direction contract。
+
+这个建议只针对 edge mask。它不自动把 `mask-linear-from/via/to`、`mask-radial-from/via/to` 或 `mask-conic-from/via/to` 改成数字索引，也不改变通用 `g-0…g-9` 词汇。是否继续统一这些相邻 family，需要单独讨论，以免一次变更同时扩大 stop 数量、层模型和公共命名范围。
 
 ## 需要定义的组合能力
 
@@ -105,8 +387,22 @@ CSS 遮罩层的顺序会影响结果。若顺序依赖 class 的书写顺序，
 - 单层、三类型固定组合和复杂多层场景的心智模型一致。
 - 合并、条件变体和 `!` 不会暗中改变其他层。
 - 与边缘遮罩、`mask-g:*`、`mask-image:*` 的覆盖边界可被直接说明和测试。
+- Edge stop token 不读取 value 就能确定 color / position 字段。
+- `0` / `1` 与 current `from` / `to`、默认值和 gradient 行进方向有唯一映射。
+- `x/y` pair 与 single-edge token 的 merge 关系按 stop 和 field 独立计算。
+- 迁移方案能复用旧解析上下文，或明确报告无法复现上下文的 token，不静默猜测。
 
 ## 当前待确认
+
+### Edge stop 命名
+
+1. 是否接受 `mask-<direction>-<0|1>-<color|position>:` 作为 edge mask 的目标结构？
+2. Edge family 使用 `0/1`，而通用 gradient 默认端点使用 `0/9`，这项局部差异是否可以接受？
+3. 是否只迁移 edge mask，保留 `mask-linear/radial/conic-from/via/to` 的现状？
+4. 迁移采用临时 alias 的 expand/migrate/contract，还是批准一次性 breaking migration？
+5. `*-position:` 是否批准新增完整 `<length-percentage>`、`$var` 和任意值能力，还是第一阶段只保留现有数字 / 百分比范围？
+
+### 多层 composition
 
 1. 主要目标只是保留三种类型同时存在，还是必须支持两个及以上相同类型？
 2. 是否必须表达任意顺序，例如 `linear → conic → linear`？
