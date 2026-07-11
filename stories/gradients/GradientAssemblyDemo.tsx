@@ -62,7 +62,7 @@ const pages: Record<GradientPage["property"], GradientPage> = {
     intro: "Generated background gradients use `bg-g:*` for the image type and `bg-g-*` for background-only overrides. Shared `g-*` components and stops are documented in common-gradient.",
     referenceNote: "Background gradient types plus bg-g-* component and indexed-stop overrides.",
     sourceHint:
-      "bg-g:linear bg-g:radial bg-g:conic bg-g:repeating-linear bg-g:repeating-radial bg-g:repeating-conic bg-g-to:left bg-g-from:45deg bg-g-at:top-right bg-g-shape:circle bg-g-in:oklch-longer bg-g-0-color:teal-500 bg-g-0-color:cyan-500 bg-g-5-position:100% bg-g-5-angle:180deg bg-g-5:none bg-g-9-color:amber-400 bg-g-9-color:pink-600",
+      "bg-g:linear bg-g:radial bg-g:conic bg-g:repeating-linear bg-g:repeating-radial bg-g:repeating-conic bg-g-to:left bg-g-from:45deg bg-g-at:top-right bg-g-shape:circle bg-g-in:oklch-longer bg-g-1-color:teal-500 bg-g-1-color:cyan-500 bg-g-5-position:100% bg-g-5-angle:180deg bg-g-5:none bg-g-9-color:amber-400 bg-g-9-color:pink-600",
   },
   "border-gradient": {
     property: "border-gradient",
@@ -71,7 +71,7 @@ const pages: Record<GradientPage["property"], GradientPage> = {
     intro: "Generated border gradients use `border-g:*` for `border-image-source` and `border-g-*` for border-only overrides. Shared `g-*` components and stops are documented in common-gradient. Add border width/style tokens to make the border visible.",
     referenceNote: "Border gradient types plus border-g-* component and indexed-stop overrides.",
     sourceHint:
-      "border-g:linear border-g:radial border-g:conic border-g:repeating-linear border-g:repeating-radial border-g:repeating-conic border-g-to:left border-g-from:45deg border-g-at:top-right border-g-shape:circle border-g-in:oklch-longer border-g-0-color:teal-500 border-g-0-color:cyan-500 border-g-5-position:100% border-g-5-angle:180deg border-g-5:none border-g-9-color:amber-400 border-g-9-color:pink-600",
+      "border-g:linear border-g:radial border-g:conic border-g:repeating-linear border-g:repeating-radial border-g:repeating-conic border-g-to:left border-g-from:45deg border-g-at:top-right border-g-shape:circle border-g-in:oklch-longer border-g-1-color:teal-500 border-g-1-color:cyan-500 border-g-5-position:100% border-g-5-angle:180deg border-g-5:none border-g-9-color:amber-400 border-g-9-color:pink-600",
   },
 };
 
@@ -134,86 +134,86 @@ function scopeToken(page: GradientPage, token: string) {
 function baseSamples(page: GradientPage): GradientSample[] {
   const prefix = page.typePrefix;
   const repeatingRadial =
-    page.scope === "bg" ? `${prefix}:repeating-radial bg-color:slate-950 g-shape:[circle_closest-side] g-at:[50%_75%] g-0-color:white g-9-color:transparent g-9-position:52%` : `${prefix}:repeating-radial g-shape:[circle_closest-side] g-at:[50%_75%] g-0-color:white g-9-color:slate-950 g-9-position:52%`;
+    page.scope === "bg" ? `${prefix}:repeating-radial bg-color:slate-950 g-shape:[circle_closest-side] g-at:[50%_75%] g-1-color:white g-9-color:transparent g-9-position:52%` : `${prefix}:repeating-radial g-shape:[circle_closest-side] g-at:[50%_75%] g-1-color:white g-9-color:slate-950 g-9-position:52%`;
   return [
-    { className: `${prefix}:linear g-to:right g-0-color:teal-500 g-9-color:pink-500`, children: "linear" },
-    { className: `${prefix}:radial g-shape:circle g-at:center g-0-color:cyan-500 g-9-color:slate-950`, children: "radial" },
-    { className: `${prefix}:conic g-from:90deg g-at:center g-0-color:teal-500 g-0-angle:0deg g-9-color:pink-500 g-9-angle:360deg`, children: "conic" },
-    { className: `${prefix}:repeating-linear g-to:45deg g-0-color:teal-500 g-5-color:cyan-400 g-5-position:35% g-9-color:pink-500 g-9-position:70%`, children: "repeating linear" },
+    { className: `${prefix}:linear g-to:right g-1-color:teal-500 g-9-color:pink-500`, children: "linear" },
+    { className: `${prefix}:radial g-shape:circle g-at:center g-1-color:cyan-500 g-9-color:slate-950`, children: "radial" },
+    { className: `${prefix}:conic g-from:90deg g-at:center g-1-color:teal-500 g-1-angle:0deg g-9-color:pink-500 g-9-angle:360deg`, children: "conic" },
+    { className: `${prefix}:repeating-linear g-to:45deg g-1-color:teal-500 g-5-color:cyan-400 g-5-position:35% g-9-color:pink-500 g-9-position:70%`, children: "repeating linear" },
     { className: repeatingRadial, children: "repeating radial" },
-    { className: `${prefix}:repeating-conic g-from:45deg g-in:oklch-longer g-0-color:teal-500 g-0-angle:0deg g-5-color:amber-400 g-5-angle:120deg g-9-color:pink-600 g-9-angle:240deg`, children: "repeating conic" },
+    { className: `${prefix}:repeating-conic g-from:45deg g-in:oklch-longer g-1-color:teal-500 g-1-angle:0deg g-5-color:amber-400 g-5-angle:120deg g-9-color:pink-600 g-9-angle:240deg`, children: "repeating conic" },
   ];
 }
 
 function sharedComponentSamples(): GradientSample[] {
   return [
-    { className: "bg-g:linear border-g:linear g-to:right g-0-color:teal-500 g-9-color:pink-500", children: "shared linear" },
-    { className: "bg-g:linear border-g:linear mask-g:linear g-to:right g-0-color:white g-9-color:transparent", children: "shared across three surfaces" },
-    { className: "bg-g:radial border-g:radial g-shape:[40px_60%] g-at:[50%_75%] g-0-color:white g-9-color:teal-900", children: "shared radial" },
-    { className: "bg-g:conic border-g:conic g-from:0.5turn g-at:top-right g-0-color:cyan-500 g-0-angle:0deg g-9-color:pink-600 g-9-angle:360deg", children: "shared conic" },
-    { className: "bg-g:linear border-g:conic g-to:45deg g-from:90deg g-at:center g-0-color:teal-500 g-0-position:0% g-0-angle:0deg g-9-color:pink-500 g-9-position:100% g-9-angle:360deg", children: "different surface types" },
-    { className: "bg-g:linear border-g:linear g-to:$direction|[to_right] g-0-color:teal-500 g-9-color:pink-500", children: "variable direction" },
-    { className: "bg-g:conic border-g:conic g-from:$from|[from_45deg] g-at:center g-0-color:cyan-500 g-0-angle:0deg g-9-color:pink-600 g-9-angle:360deg", children: "variable conic start" },
-    { className: "bg-g:radial border-g:radial g-shape:circle g-at:$at|[at_center] g-0-color:white g-9-color:teal-900", children: "variable center" },
-    { className: "bg-g:radial border-g:radial g-shape:$shape|[circle_closest-side] g-at:center g-0-color:cyan-400 g-9-color:slate-950", children: "variable shape / size" },
-    { className: "bg-g:linear border-g:linear g-to:45deg g-in:$in|[in_oklch_longer_hue] g-0-color:teal-500 g-9-color:pink-600", children: "variable interpolation" },
+    { className: "bg-g:linear border-g:linear g-to:right g-1-color:teal-500 g-9-color:pink-500", children: "shared linear" },
+    { className: "bg-g:linear border-g:linear mask-g:linear g-to:right g-1-color:white g-9-color:transparent", children: "shared across three surfaces" },
+    { className: "bg-g:radial border-g:radial g-shape:[40px_60%] g-at:[50%_75%] g-1-color:white g-9-color:teal-900", children: "shared radial" },
+    { className: "bg-g:conic border-g:conic g-from:0.5turn g-at:top-right g-1-color:cyan-500 g-1-angle:0deg g-9-color:pink-600 g-9-angle:360deg", children: "shared conic" },
+    { className: "bg-g:linear border-g:conic g-to:45deg g-from:90deg g-at:center g-1-color:teal-500 g-1-position:0% g-1-angle:0deg g-9-color:pink-500 g-9-position:100% g-9-angle:360deg", children: "different surface types" },
+    { className: "bg-g:linear border-g:linear g-to:$direction|[to_right] g-1-color:teal-500 g-9-color:pink-500", children: "variable direction" },
+    { className: "bg-g:conic border-g:conic g-from:$from|[from_45deg] g-at:center g-1-color:cyan-500 g-1-angle:0deg g-9-color:pink-600 g-9-angle:360deg", children: "variable conic start" },
+    { className: "bg-g:radial border-g:radial g-shape:circle g-at:$at|[at_center] g-1-color:white g-9-color:teal-900", children: "variable center" },
+    { className: "bg-g:radial border-g:radial g-shape:$shape|[circle_closest-side] g-at:center g-1-color:cyan-400 g-9-color:slate-950", children: "variable shape / size" },
+    { className: "bg-g:linear border-g:linear g-to:45deg g-in:$in|[in_oklch_longer_hue] g-1-color:teal-500 g-9-color:pink-600", children: "variable interpolation" },
   ];
 }
 
 function sharedStopSamples(): GradientSample[] {
   return [
-    { className: "bg-g:linear border-g:linear g-0-color:teal-500 g-5-color:amber-400 g-5-position:50% g-9-color:pink-600", children: "indexed positions" },
-    { className: "bg-g:linear border-g:linear g-0-color:teal-500 g-3-color:cyan-400 g-3-position:30% g-6-color:amber-400 g-6-position:60% g-9-color:pink-600", children: "many stops" },
-    { className: "bg-g:linear border-g:conic g-0-color:teal-500 g-0-position:0% g-0-angle:0deg g-5-color:amber-400 g-5-position:50% g-5-angle:180deg g-9-color:pink-600 g-9-position:100% g-9-angle:360deg", children: "position + angle" },
-    { className: "bg-g:linear border-g:linear g-0-color:teal-500 g-5:none g-9-color:pink-600", children: "disabled stop" },
-    { className: "bg-g:linear border-g:linear g-0:none g-3-color:cyan-400 g-3-position:30% g-6-color:amber-400 g-6-position:60% g-9:none", children: "disabled endpoints" },
+    { className: "bg-g:linear border-g:linear g-1-color:teal-500 g-5-color:amber-400 g-5-position:50% g-9-color:pink-600", children: "indexed positions" },
+    { className: "bg-g:linear border-g:linear g-1-color:teal-500 g-3-color:cyan-400 g-3-position:30% g-6-color:amber-400 g-6-position:60% g-9-color:pink-600", children: "many stops" },
+    { className: "bg-g:linear border-g:conic g-1-color:teal-500 g-1-position:0% g-1-angle:0deg g-5-color:amber-400 g-5-position:50% g-5-angle:180deg g-9-color:pink-600 g-9-position:100% g-9-angle:360deg", children: "position + angle" },
+    { className: "bg-g:linear border-g:linear g-1-color:teal-500 g-5:none g-9-color:pink-600", children: "disabled stop" },
+    { className: "bg-g:linear border-g:linear g-1:none g-3-color:cyan-400 g-3-position:30% g-6-color:amber-400 g-6-position:60% g-9:none", children: "disabled endpoints" },
   ];
 }
 
 function surfaceComponentOverrideSamples(page: GradientPage): GradientSample[] {
   const prefix = page.typePrefix;
   return [
-    { className: `${prefix}:linear g-to:right ${scopeToken(page, "g-to:left")} g-0-color:teal-500 g-9-color:pink-500`, children: "linear direction" },
-    { className: `${prefix}:conic g-from:0deg ${scopeToken(page, "g-from:45deg")} g-at:center g-0-color:teal-500 g-0-angle:0deg g-9-color:pink-600 g-9-angle:360deg`, children: "conic start" },
-    { className: `${prefix}:radial g-shape:ellipse ${scopeToken(page, "g-shape:circle")} g-at:center ${scopeToken(page, "g-at:top-right")} g-0-color:white g-9-color:teal-900`, children: "radial geometry" },
-    { className: `${prefix}:linear g-in:oklab ${scopeToken(page, "g-in:oklch-longer")} g-to:45deg g-0-color:teal-500 g-9-color:pink-600`, children: "color interpolation" },
+    { className: `${prefix}:linear g-to:right ${scopeToken(page, "g-to:left")} g-1-color:teal-500 g-9-color:pink-500`, children: "linear direction" },
+    { className: `${prefix}:conic g-from:0deg ${scopeToken(page, "g-from:45deg")} g-at:center g-1-color:teal-500 g-1-angle:0deg g-9-color:pink-600 g-9-angle:360deg`, children: "conic start" },
+    { className: `${prefix}:radial g-shape:ellipse ${scopeToken(page, "g-shape:circle")} g-at:center ${scopeToken(page, "g-at:top-right")} g-1-color:white g-9-color:teal-900`, children: "radial geometry" },
+    { className: `${prefix}:linear g-in:oklab ${scopeToken(page, "g-in:oklch-longer")} g-to:45deg g-1-color:teal-500 g-9-color:pink-600`, children: "color interpolation" },
   ];
 }
 
 function surfaceStopOverrideSamples(page: GradientPage): GradientSample[] {
   const prefix = page.typePrefix;
   return [
-    { className: `${prefix}:linear g-0-color:teal-500 ${scopeToken(page, "g-0-color:cyan-500")} g-9-color:pink-600`, children: "stop override" },
-    { className: `${prefix}:linear g-0-color:teal-500 g-5-color:amber-400 g-5-position:50% ${scopeToken(page, "g-5-position:100%")} g-9-color:pink-600`, children: "position override" },
-    { className: `${prefix}:conic g-0-color:teal-500 g-0-angle:0deg g-5-color:amber-400 g-5-angle:0deg ${scopeToken(page, "g-5-angle:180deg")} g-9-color:pink-600 g-9-angle:360deg`, children: "angle override" },
-    { className: `${prefix}:linear g-0-color:teal-500 g-5-color:amber-400 g-5-position:50% ${scopeToken(page, "g-5:none")} g-9-color:pink-600`, children: "scoped disable" },
+    { className: `${prefix}:linear g-1-color:teal-500 ${scopeToken(page, "g-1-color:cyan-500")} g-9-color:pink-600`, children: "stop override" },
+    { className: `${prefix}:linear g-1-color:teal-500 g-5-color:amber-400 g-5-position:50% ${scopeToken(page, "g-5-position:100%")} g-9-color:pink-600`, children: "position override" },
+    { className: `${prefix}:conic g-1-color:teal-500 g-1-angle:0deg g-5-color:amber-400 g-5-angle:0deg ${scopeToken(page, "g-5-angle:180deg")} g-9-color:pink-600 g-9-angle:360deg`, children: "angle override" },
+    { className: `${prefix}:linear g-1-color:teal-500 g-5-color:amber-400 g-5-position:50% ${scopeToken(page, "g-5:none")} g-9-color:pink-600`, children: "scoped disable" },
   ];
 }
 
 function maskTypeSamples(): GradientSample[] {
   return [
-    { className: "mask-g:linear g-to:right g-0-color:black g-9-color:transparent", children: "linear mask" },
-    { className: "mask-g:radial g-shape:circle g-at:center g-0-color:black g-9-color:transparent", children: "radial mask" },
-    { className: "mask-g:conic g-from:90deg g-at:center g-0-color:black g-0-angle:0deg g-9-color:transparent g-9-angle:360deg", children: "conic mask" },
-    { className: "mask-g:linear g-to:45deg g-0-color:transparent g-5-color:black g-5-position:50% g-9-color:transparent", children: "indexed mask stops" },
+    { className: "mask-g:linear g-to:right g-1-color:black g-9-color:transparent", children: "linear mask" },
+    { className: "mask-g:radial g-shape:circle g-at:center g-1-color:black g-9-color:transparent", children: "radial mask" },
+    { className: "mask-g:conic g-from:90deg g-at:center g-1-color:black g-1-angle:0deg g-9-color:transparent g-9-angle:360deg", children: "conic mask" },
+    { className: "mask-g:linear g-to:45deg g-1-color:transparent g-5-color:black g-5-position:50% g-9-color:transparent", children: "indexed mask stops" },
   ];
 }
 
 function maskComponentOverrideSamples(): GradientSample[] {
   return [
-    { className: "mask-g:linear g-to:right mask-g-to:left g-0-color:black g-9-color:transparent", children: "linear direction" },
-    { className: "mask-g:conic g-from:0deg mask-g-from:45deg g-at:center g-0-color:black g-0-angle:0deg g-9-color:transparent g-9-angle:360deg", children: "conic start" },
-    { className: "mask-g:radial g-shape:ellipse mask-g-shape:circle g-at:center mask-g-at:top-right g-0-color:black g-9-color:transparent", children: "radial geometry" },
-    { className: "mask-g:linear g-in:oklab mask-g-in:oklch-longer g-to:45deg g-0-color:black g-9-color:transparent", children: "color interpolation" },
+    { className: "mask-g:linear g-to:right mask-g-to:left g-1-color:black g-9-color:transparent", children: "linear direction" },
+    { className: "mask-g:conic g-from:0deg mask-g-from:45deg g-at:center g-1-color:black g-1-angle:0deg g-9-color:transparent g-9-angle:360deg", children: "conic start" },
+    { className: "mask-g:radial g-shape:ellipse mask-g-shape:circle g-at:center mask-g-at:top-right g-1-color:black g-9-color:transparent", children: "radial geometry" },
+    { className: "mask-g:linear g-in:oklab mask-g-in:oklch-longer g-to:45deg g-1-color:black g-9-color:transparent", children: "color interpolation" },
   ];
 }
 
 function maskStopOverrideSamples(): GradientSample[] {
   return [
-    { className: "mask-g:linear g-0-color:black mask-g-0-color:transparent g-9-color:transparent mask-g-9-color:black", children: "stop override" },
-    { className: "mask-g:linear g-0-color:transparent g-5-color:black g-5-position:50% mask-g-5-position:100% g-9-color:transparent", children: "position override" },
-    { className: "mask-g:conic g-0-color:transparent g-0-angle:0deg g-5-color:black g-5-angle:0deg mask-g-5-angle:180deg g-9-color:transparent g-9-angle:360deg", children: "angle override" },
-    { className: "mask-g:linear g-0-color:black g-5-color:black g-5-position:50% mask-g-5:none g-9-color:transparent", children: "mask stop disable" },
+    { className: "mask-g:linear g-1-color:black mask-g-1-color:transparent g-9-color:transparent mask-g-9-color:black", children: "stop override" },
+    { className: "mask-g:linear g-1-color:transparent g-5-color:black g-5-position:50% mask-g-5-position:100% g-9-color:transparent", children: "position override" },
+    { className: "mask-g:conic g-1-color:transparent g-1-angle:0deg g-5-color:black g-5-angle:0deg mask-g-5-angle:180deg g-9-color:transparent g-9-angle:360deg", children: "angle override" },
+    { className: "mask-g:linear g-1-color:black g-5-color:black g-5-position:50% mask-g-5:none g-9-color:transparent", children: "mask stop disable" },
   ];
 }
 
@@ -225,8 +225,8 @@ function sharedExampleGroups(): readonly CoreExampleGroup<GradientSample>[] {
       samples: sharedComponentSamples(),
     },
     {
-      title: "g-0 ... g-9 shared stops",
-      note: "Indexed colors and type-specific positions are shared; position and angle fields can coexist when the two surfaces use different gradient types.",
+      title: "g-1 ... g-9 shared stops",
+      note: "Indexed colors and type-specific positions are shared. Index 1 defaults to 0%, index 5 to 50%, and index 9 to 100%; indexes 2 through 8 keep their tens-percentage defaults. Position and angle fields can coexist when two surfaces use different gradient types.",
       samples: sharedStopSamples(),
     },
   ];
@@ -320,7 +320,7 @@ function sharedTokenReference() {
       ],
     },
     {
-      title: "Shared indexed stops · g-0 ... g-9",
+      title: "Shared indexed stops · g-1 ... g-9",
       dataValue: "shared-indexed-stops",
       rows: [],
       sections: [
@@ -447,7 +447,7 @@ export function CommonGradientDemo() {
       }
       examplesNote="Common scenarios for reusing direction, shape/size, interpolation, variables, and indexed stops across background-gradient, border-gradient, and mask-gradient."
       reference={sharedTokenReference()}
-      referenceNote="Shared g-* components and g-0 ... g-9 indexed stops. Surface-specific overrides are documented separately."
+      referenceNote="Shared g-* components and g-1 ... g-9 indexed stops. Index 1 is the 0% start, index 5 is the 50% middle, index 9 is the 100% end, and indexes 2 through 8 keep their tens-percentage defaults. Surface-specific overrides are documented separately."
     >
       <CoreExampleGroups groups={sharedExampleGroups()} listAttribute="data-common-gradient-example-list" renderSamples={(group) => <SharedGradientSamples samples={group.samples} />} rowAttribute="data-common-gradient-example-row" />
     </DemoCanvasWithReference>
@@ -476,7 +476,7 @@ export function MaskGradientDemo() {
         listAttribute="data-mask-gradient-example-list"
         renderSamples={(group) => <MaskGradientSamples samples={group.samples} />}
         rowAttribute="data-mask-gradient-example-row"
-        sourceHint="mask-g:linear mask-g:radial mask-g:conic mask-g-to:left mask-g-from:45deg mask-g-shape:circle mask-g-at:top-right mask-g-in:oklch-longer mask-g-0-color:transparent mask-g-5-position:100% mask-g-5-angle:180deg mask-g-5:none mask-g-9-color:black"
+        sourceHint="mask-g:linear mask-g:radial mask-g:conic mask-g-to:left mask-g-from:45deg mask-g-shape:circle mask-g-at:top-right mask-g-in:oklch-longer mask-g-1-color:transparent mask-g-5-position:100% mask-g-5-angle:180deg mask-g-5:none mask-g-9-color:black"
       />
     </DemoCanvasWithReference>
   );

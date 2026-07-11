@@ -6,8 +6,8 @@ import type { Theme } from "../types";
 const GRADIENT_TYPES = ["linear", "radial", "conic", "repeating-linear", "repeating-radial", "repeating-conic"] as const;
 const MASK_GRADIENT_TYPES = ["linear", "radial", "conic"] as const;
 const SURFACES = ["bg", "border", "mask"] as const;
-const STOP_INDEXES = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] as const;
-const STOP_INDEX_AUTOCOMPLETE = "(0|1|2|3|4|5|6|7|8|9)";
+const STOP_INDEXES = [1, 2, 3, 4, 5, 6, 7, 8, 9] as const;
+const STOP_INDEX_AUTOCOMPLETE = "(1|2|3|4|5|6|7|8|9)";
 
 type GradientType = (typeof GRADIENT_TYPES)[number];
 type GradientKind = "linear" | "radial" | "conic";
@@ -58,6 +58,7 @@ function scopedVar(scope: GradientSurface, name: string, global: string, fallbac
 }
 
 function stopDefaultPosition(index: number): string {
+  if (index === 1) return "0%";
   return index === 9 ? "100%" : `${index * 10}%`;
 }
 
@@ -74,7 +75,7 @@ function stop(scope: GradientSurface, index: number, kind: StopPositionKind): st
 }
 
 function stopFragment(scope: GradientSurface, index: number, kind: StopPositionKind): string {
-  const fallback = index === 0 || index === 9 ? `, ${stop(scope, index, kind)}` : "";
+  const fallback = index === 1 || index === 9 ? `, ${stop(scope, index, kind)}` : "";
   return scopedVar(scope, `${index}-${kind}`, `${index}-${kind}`, fallback);
 }
 
@@ -359,7 +360,7 @@ export const gradients: Rule<Theme>[] = [
     },
   ],
   [
-    /^(?:(bg|border|mask)-)?g-([0-9])(?:-(color|position|angle))?:(.+)$/,
+    /^(?:(bg|border|mask)-)?g-([1-9])(?:-(color|position|angle))?:(.+)$/,
     stopRule as never,
     {
       autocomplete: [

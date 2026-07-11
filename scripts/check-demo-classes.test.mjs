@@ -35,8 +35,8 @@ describe("check-demo-classes script", () => {
   it("keeps conic stop registrations in the downstream CSS guard", () => {
     const source = readFileSync("scripts/check-demo-classes.mjs", "utf8");
 
-    expect(source.includes("@property --T-mask-conic-0-position")).toEqual(true);
     expect(source.includes("@property --T-mask-conic-1-position")).toEqual(true);
-    expect(source.includes("@property --T-mask-conic-2-position")).toEqual(true);
+    expect(source.includes("@property --T-mask-conic-5-position")).toEqual(true);
+    expect(source.includes("@property --T-mask-conic-9-position")).toEqual(true);
   });
 });

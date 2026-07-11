@@ -67,7 +67,7 @@ const gradientDirectionValues = [...gradientToValues, ...gradientAngleValues, "$
 const gradientFromValues = [...gradientAngleValues, "$from"] as const;
 const gradientShapeValues = ["circle", "ellipse", "closest-side", "closest-corner", "farthest-side", "farthest-corner", "[circle_closest-side]", "[40px_60%]", "$shape"] as const;
 const gradientSpaceValues = ["oklab", "oklch", "srgb", "hsl", "lch", "hwb", "lab", "display-p3", "rec2020", "oklch-longer", "hsl-shorter", "lch-increasing", "hwb-decreasing", "$in"] as const;
-const gradientStopPrefixes = ["g-0", "g-1", "g-2", "g-3", "g-4", "g-5", "g-6", "g-7", "g-8", "g-9"] as const;
+const gradientStopPrefixes = ["g-1", "g-2", "g-3", "g-4", "g-5", "g-6", "g-7", "g-8", "g-9"] as const;
 const gradientStopColorPrefixes = gradientStopPrefixes.map((prefix) => `${prefix}-color`);
 const gradientStopPositionPrefixes = gradientStopPrefixes.map((prefix) => `${prefix}-position`);
 const gradientStopAnglePrefixes = gradientStopPrefixes.map((prefix) => `${prefix}-angle`);
@@ -268,20 +268,20 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "mask-composite", prefixes: ["mask-composite"], values: c.maskCompositeValues },
     { property: "mask-type", prefixes: ["mask-type"], values: c.maskTypeValues },
     { property: "mask-linear", bare: true, prefixes: [], values: ["mask-linear"] },
-    { property: "mask-linear", prefixes: ["mask-linear-0-color", "mask-linear-1-color", "mask-linear-2-color"], values: ["black", "transparent", "white", "current"] },
-    { property: "mask-linear", prefixes: ["mask-linear-0-position", "mask-linear-1-position", "mask-linear-2-position"], values: ["0%", "50%", "100%"] },
+    { property: "mask-linear", prefixes: ["mask-linear-1-color", "mask-linear-5-color", "mask-linear-9-color"], values: ["black", "transparent", "white", "current"] },
+    { property: "mask-linear", prefixes: ["mask-linear-1-position", "mask-linear-5-position", "mask-linear-9-position"], values: ["0%", "50%", "100%"] },
     { property: "mask-radial", bare: true, prefixes: [], values: ["mask-radial"] },
     { property: "mask-radial", prefixes: ["mask-radial-at"], values: [...c.placementKeywords] },
-    { property: "mask-radial", prefixes: ["mask-radial-0-color", "mask-radial-1-color", "mask-radial-2-color"], values: ["black", "transparent", "white", "current"] },
-    { property: "mask-radial", prefixes: ["mask-radial-0-position", "mask-radial-1-position", "mask-radial-2-position"], values: ["0%", "50%", "100%"] },
+    { property: "mask-radial", prefixes: ["mask-radial-1-color", "mask-radial-5-color", "mask-radial-9-color"], values: ["black", "transparent", "white", "current"] },
+    { property: "mask-radial", prefixes: ["mask-radial-1-position", "mask-radial-5-position", "mask-radial-9-position"], values: ["0%", "50%", "100%"] },
     { property: "mask-conic", bare: true, prefixes: [], values: ["mask-conic"] },
     { property: "mask-conic", prefixes: ["mask-conic-at"], values: [...c.placementKeywords] },
-    { property: "mask-conic", prefixes: ["mask-conic-0-color", "mask-conic-1-color", "mask-conic-2-color"], values: ["black", "transparent", "white", "current"] },
-    { property: "mask-conic", prefixes: ["mask-conic-0-angle", "mask-conic-1-angle", "mask-conic-2-angle"], values: ["0%", "50%", "100%", "0deg", "180deg", "360deg"] },
-    { property: "mask-edges", prefixes: ["mask-t-0-color", "mask-t-1-color", "mask-b-0-color", "mask-b-1-color", "mask-l-0-color", "mask-l-1-color", "mask-r-0-color", "mask-r-1-color", "mask-x-0-color", "mask-x-1-color", "mask-y-0-color", "mask-y-1-color"], values: ["black", "transparent"] },
+    { property: "mask-conic", prefixes: ["mask-conic-1-color", "mask-conic-5-color", "mask-conic-9-color"], values: ["black", "transparent", "white", "current"] },
+    { property: "mask-conic", prefixes: ["mask-conic-1-angle", "mask-conic-5-angle", "mask-conic-9-angle"], values: ["0%", "50%", "100%", "0deg", "180deg", "360deg"] },
+    { property: "mask-edges", prefixes: ["mask-t-1-color", "mask-t-9-color", "mask-b-1-color", "mask-b-9-color", "mask-l-1-color", "mask-l-9-color", "mask-r-1-color", "mask-r-9-color", "mask-x-1-color", "mask-x-9-color", "mask-y-1-color", "mask-y-9-color"], values: ["black", "transparent"] },
     {
       property: "mask-edges",
-      prefixes: ["mask-t-0-position", "mask-t-1-position", "mask-b-0-position", "mask-b-1-position", "mask-l-0-position", "mask-l-1-position", "mask-r-0-position", "mask-r-1-position", "mask-x-0-position", "mask-x-1-position", "mask-y-0-position", "mask-y-1-position"],
+      prefixes: ["mask-t-1-position", "mask-t-9-position", "mask-b-1-position", "mask-b-9-position", "mask-l-1-position", "mask-l-9-position", "mask-r-1-position", "mask-r-9-position", "mask-x-1-position", "mask-x-9-position", "mask-y-1-position", "mask-y-9-position"],
       values: ["0%", "50%", "100%"],
     },
   ],

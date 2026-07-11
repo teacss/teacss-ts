@@ -3,13 +3,13 @@ import type { MergerPlugin, MergerTokenView, ResolveVerdict } from "@teacss/core
 const gradientKinds = new Set(["linear", "radial", "conic"]);
 const generatedGradientTypes = new Set(["linear", "radial", "conic", "repeating-linear", "repeating-radial", "repeating-conic"]);
 const legacyTypedStopIndexes = new Map([
-  ["from", "0"],
-  ["via", "1"],
-  ["to", "2"],
+  ["from", "1"],
+  ["via", "5"],
+  ["to", "9"],
 ]);
 const legacyEdgeStopIndexes = new Map([
-  ["from", "0"],
-  ["to", "1"],
+  ["from", "1"],
+  ["to", "9"],
 ]);
 const maskEdgeSides: Record<string, string[]> = {
   x: ["left", "right"],
@@ -51,14 +51,15 @@ function maskStopGroupInfo(token: MergerTokenView): MaskStopGroupInfo | null {
   const parts = token.prefix.split("-");
   if (parts[0] !== "mask") return null;
   const kind = parts[1];
+  if (token.value == null || token.value.length === 0) return null;
 
   if (gradientKinds.has(kind)) {
     const legacyIndex = legacyTypedStopIndexes.get(parts[2]);
-    if (legacyIndex != null) {
+    if (parts.length === 3 && legacyIndex != null) {
       const position = isPositionStop(token.value);
       return { kind, index: legacyIndex, field: position ? (kind === "conic" ? "angle" : "position") : "color" };
     }
-    if (/^[012]$/.test(parts[2])) {
+    if (parts.length === 4 && /^[159]$/.test(parts[2])) {
       const field = parts[3];
       if ((kind === "conic" && (field === "color" || field === "angle")) || (kind !== "conic" && (field === "color" || field === "position"))) return { kind, index: parts[2], field };
     }
@@ -68,10 +69,10 @@ function maskStopGroupInfo(token: MergerTokenView): MaskStopGroupInfo | null {
   const sides = maskEdgeSides[kind];
   if (!sides) return null;
   const legacyIndex = legacyEdgeStopIndexes.get(parts[2]);
-  if (legacyIndex != null) {
+  if (parts.length === 3 && legacyIndex != null) {
     return { kind: "edge", sides, index: legacyIndex, field: isPositionStop(token.value) ? "position" : "color" };
   }
-  if (/^[01]$/.test(parts[2]) && (parts[3] === "color" || parts[3] === "position")) return { kind: "edge", sides, index: parts[2], field: parts[3] };
+  if (parts.length === 4 && /^[19]$/.test(parts[2]) && (parts[3] === "color" || parts[3] === "position")) return { kind: "edge", sides, index: parts[2], field: parts[3] };
   return null;
 }
 
@@ -97,8 +98,9 @@ function gradientComponentGroup(token: MergerTokenView): string[] | null {
     return [atom("g", scope, name)];
   }
 
-  const stop = token.prefix.match(/^(?:(bg|border|mask)-)?g-([0-9])(?:-(color|position|angle))?$/);
+  const stop = token.prefix.match(/^(?:(bg|border|mask)-)?g-([1-9])(?:-(color|position|angle))?$/);
   if (!stop) return null;
+  if (token.value == null || token.value.length === 0) return null;
   const [, rawScope, index, field] = stop;
   const scope = rawScope ?? "global";
   if (field == null && token.value !== "none") return null;
@@ -130,7 +132,7 @@ function maskGroup(token: MergerTokenView): string[] | null {
       return group;
     }
 
-    if ((kind === "radial" || kind === "conic") && parts[2] === "at") return ["mask-image", "mask-composite", atom("mask", kind, "at")];
+    if ((kind === "radial" || kind === "conic") && parts.length === 3 && parts[2] === "at" && token.value != null && token.value.length > 0) return ["mask-image", "mask-composite", atom("mask", kind, "at")];
   }
 
   return null;
@@ -148,7 +150,7 @@ function imageInfo(token: MergerTokenView): ImageInfo | null {
     const parts = prefix.split("-");
     const kind = parts[1];
     const bareGradient = gradientKinds.has(kind) && parts.length === 2 && token.value == null;
-    const gradientPlacement = gradientKinds.has(kind) && parts[2] === "at";
+    const gradientPlacement = gradientKinds.has(kind) && parts.length === 3 && parts[2] === "at" && token.value != null && token.value.length > 0;
     if (bareGradient || gradientPlacement || maskStopGroupInfo(token) != null) {
       return { namespace: "mask", kind: "multi-gradient" };
     }
@@ -157,8 +159,9 @@ function imageInfo(token: MergerTokenView): ImageInfo | null {
 }
 
 function gradientStopInfo(token: MergerTokenView): GradientStopInfo | null {
-  const stop = token.prefix.match(/^(?:(bg|border|mask)-)?g-([0-9])(?:-(color|position|angle))?$/);
+  const stop = token.prefix.match(/^(?:(bg|border|mask)-)?g-([1-9])(?:-(color|position|angle))?$/);
   if (!stop) return null;
+  if (token.value == null || token.value.length === 0) return null;
   const scope = stop[1] ?? "global";
   const none = stop[3] == null && token.value === "none";
   if (stop[3] == null && !none) return null;

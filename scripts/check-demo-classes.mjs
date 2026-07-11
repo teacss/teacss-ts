@@ -351,9 +351,9 @@ for (const [label, needle] of [
   ["font-size:[14px]", "font-size: 14px"],
   ["text-color:$color-foreground", "color: var(--color-foreground)"],
   ["line-height:[1.5]", "line-height: 1.5"],
-  ["mask-conic stop 0 registration", "@property --T-mask-conic-0-position"],
   ["mask-conic stop 1 registration", "@property --T-mask-conic-1-position"],
-  ["mask-conic stop 2 registration", "@property --T-mask-conic-2-position"],
+  ["mask-conic stop 5 registration", "@property --T-mask-conic-5-position"],
+  ["mask-conic stop 9 registration", "@property --T-mask-conic-9-position"],
 ]) {
   if (!downstreamCss.includes(needle)) invalidDownstreamCss.push(`${label}   missing after downstream CSS processing`);
 }

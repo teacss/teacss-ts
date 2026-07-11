@@ -1,18 +1,18 @@
 # Mask 渐变可组合讨论
 
-> 状态：讨论中；stop canonical syntax 已按 [`v00.56-mask-stop-explicit-fields.md`](../specs/v00.56-mask-stop-explicit-fields.md) 完成 expand/migrate，value-bearing typed setup shorthand 已批准移除，旧 stop alias 的 contract 尚待单独批准；多层 composition 仍未定稿。
+> 状态：讨论中；显式 field、typed setup 与 legacy word alias gate 由 [`v00.56-mask-stop-explicit-fields.md`](../specs/v00.56-mask-stop-explicit-fields.md) 管理，canonical 数字锚点由 [`v00.57-unified-gradient-stop-indexes.md`](../specs/v00.57-unified-gradient-stop-indexes.md) 统一为 generated `1…9`、typed `1/5/9`、edge `1/9`；多层 composition 仍未定稿。
 
 ## 讨论范围
 
-本文讨论两组互相关联的问题：
+本文讨论三组互相关联的问题：
 
 1. `mask-linear`、`mask-radial`、`mask-conic` 如何组成多层 `mask-image`。
 2. 占用 linear 插槽的 edge mask 如何把方向、stop、颜色和位置表达清楚。
 3. `mask-linear`、`mask-radial`、`mask-conic` 的 `from / via / to` stop 如何采用与 edge mask 相同的“索引 + 显式字段”结构。
 
-本文是知识库中的讨论记录，不是实施合同。下文保留 stop 命名的选择上下文；当前实现合同以对应 spec 和测试为准。
+本文是知识库中的讨论记录，不是实施合同。下文保留 stop 命名的选择上下文；凡涉及早期 `0/1/2` 或 `0/1` 方案的历史理由，均已被 `v00.57` 的数字合同 supersede，不能当作当前语法。
 
-Stop 公共语法的可执行目标、兼容阶段、迁移映射和验收条件以 [`v00.56-mask-stop-explicit-fields.md`](../specs/v00.56-mask-stop-explicit-fields.md) 为准；本文继续保留选择理由与未决的多层 composition 讨论。
+Stop 公共语法的可执行目标、兼容阶段、迁移映射和验收条件以 `v00.56` 与 `v00.57` 为准；本文继续保留选择理由与未决的多层 composition 讨论。
 
 ## 当前状态
 
@@ -40,9 +40,9 @@ Stop 公共语法的可执行目标、兼容阶段、迁移映射和验收条件
 
 `mask-linear:<angle>`、`mask-radial:<shape|size>` 和 `mask-conic:<angle>` 已移除，因为 value-bearing setup token 没有在名称中说明它设置的是 direction、shape、size 还是 start angle。此次移除不引入替代 token；后续若需要重新开放这些字段，必须先设计带显式 field 的独立公共合同。
 
-## Edge mask 当前命名问题
+## Edge mask 的历史命名问题
 
-当前 edge mask 使用以下形式：
+显式字段迁移前，edge mask 使用以下形式；它们现在只作为隐藏 compatibility alias 保留：
 
 ```txt
 mask-<direction>-<from|to>:<color-or-position>
@@ -60,7 +60,7 @@ t r b l x y
 <div class="mask-t-from:black mask-t-from:20% mask-t-to:transparent mask-t-to:80%"></div>
 ```
 
-当前解析器根据值的形状判断它是颜色还是位置。百分比和 spacing 数字直接进入 position；其他值先进入共享颜色解析器，只有颜色解析失败后才尝试 position。由于颜色解析器接受 `$var`、任意值和 raw passthrough，这些形式在当前行为中优先归入 color，而不是一个真正中立的 color/position 二选一。这样能够用同一前缀组合两个字段，但存在以下问题：
+旧 alias 解析器根据值的形状判断它是颜色还是位置。百分比和 spacing 数字直接进入 position；其他值先进入共享颜色解析器，只有颜色解析失败后才尝试 position。由于颜色解析器接受 `$var`、任意值和 raw passthrough，这些形式会优先归入 color，而不是一个真正中立的 color/position 二选一。这样能够用同一前缀组合两个字段，但存在以下问题：
 
 - token 名本身不能说明它设置的是 color 还是 position。
 - `$var`、任意值和未来扩展值依赖 color-first 解析优先级，阅读代码时无法只看 token 判断字段归属。
@@ -71,9 +71,9 @@ t r b l x y
 
 这个问题与多层 composition 属于同一主题，因为 edge mask 会生成 directional linear gradients，并占用 `--T-mask-linear` 插槽。命名优化可以让 edge stop 字段更明确，但不会单独解决 edge mask 与普通 `mask-linear` 的插槽竞争。
 
-## 已确认方向：0 / 1 stop + 显式字段
+## 已确认方向：1 / 9 stop + 显式字段
 
-Edge stop 已确认保持 `0 / 1`，目标 token 结构为：
+Edge stop 已按统一数字锚点固定为 `1 / 9`，token 结构为：
 
 ```txt
 mask-<direction>-<stop>-<field>:<value>
@@ -85,90 +85,90 @@ mask-<direction>-<stop>-<field>:<value>
 | --- | --- | --- |
 | `direction` | `t` / `r` / `b` / `l` | 一条 physical edge gradient |
 | `direction` | `x` / `y` | 同时设置一对 physical edge gradients |
-| `stop` | `0` | 当前的 `from` stop，即 gradient list 中的第一个 stop |
-| `stop` | `1` | 当前的 `to` stop，即 gradient list 中的第二个 stop |
+| `stop` | `1` | `from` / first，即 gradient list 中的第一个 stop |
+| `stop` | `9` | `to` / last，即 gradient list 中的第二个 stop |
 | `field` | `color` | stop 的颜色 / alpha |
 | `field` | `position` | stop 的 `<length-percentage>` 位置 |
 
 候选完整矩阵：
 
-| 范围 | stop 0 color | stop 0 position | stop 1 color | stop 1 position |
+| 范围 | stop 1 color | stop 1 position | stop 9 color | stop 9 position |
 | --- | --- | --- | --- | --- |
-| top | `mask-t-0-color:` | `mask-t-0-position:` | `mask-t-1-color:` | `mask-t-1-position:` |
-| right | `mask-r-0-color:` | `mask-r-0-position:` | `mask-r-1-color:` | `mask-r-1-position:` |
-| bottom | `mask-b-0-color:` | `mask-b-0-position:` | `mask-b-1-color:` | `mask-b-1-position:` |
-| left | `mask-l-0-color:` | `mask-l-0-position:` | `mask-l-1-color:` | `mask-l-1-position:` |
-| physical x pair | `mask-x-0-color:` | `mask-x-0-position:` | `mask-x-1-color:` | `mask-x-1-position:` |
-| physical y pair | `mask-y-0-color:` | `mask-y-0-position:` | `mask-y-1-color:` | `mask-y-1-position:` |
+| top | `mask-t-1-color:` | `mask-t-1-position:` | `mask-t-9-color:` | `mask-t-9-position:` |
+| right | `mask-r-1-color:` | `mask-r-1-position:` | `mask-r-9-color:` | `mask-r-9-position:` |
+| bottom | `mask-b-1-color:` | `mask-b-1-position:` | `mask-b-9-color:` | `mask-b-9-position:` |
+| left | `mask-l-1-color:` | `mask-l-1-position:` | `mask-l-9-color:` | `mask-l-9-position:` |
+| physical x pair | `mask-x-1-color:` | `mask-x-1-position:` | `mask-x-9-color:` | `mask-x-9-position:` |
+| physical y pair | `mask-y-1-color:` | `mask-y-1-position:` | `mask-y-9-color:` | `mask-y-9-position:` |
 
 现有形式与目标结构的对应关系：
 
 | 当前 token | 目标 token | 字段 |
 | --- | --- | --- |
-| `mask-t-from:black` | `mask-t-0-color:black` | top gradient stop 0 color |
-| `mask-t-from:20%` | `mask-t-0-position:20%` | top gradient stop 0 position |
-| `mask-t-to:transparent` | `mask-t-1-color:transparent` | top gradient stop 1 color |
-| `mask-t-to:80%` | `mask-t-1-position:80%` | top gradient stop 1 position |
-| `mask-x-from:$fade` | `mask-x-0-color:$fade` | 按当前 color-first 解析行为保留输出；若作者需要 position，必须显式改用候选 `mask-x-0-position:$fade` |
+| `mask-t-from:black` | `mask-t-1-color:black` | top gradient stop 1 color |
+| `mask-t-from:20%` | `mask-t-1-position:20%` | top gradient stop 1 position |
+| `mask-t-to:transparent` | `mask-t-9-color:transparent` | top gradient stop 9 color |
+| `mask-t-to:80%` | `mask-t-9-position:80%` | top gradient stop 9 position |
+| `mask-x-from:$fade` | `mask-x-1-color:$fade` | 按当前 color-first 解析行为保留输出；若作者需要 position，必须显式改用候选 `mask-x-1-position:$fade` |
 
 完整的 top edge fade 候选写法：
 
 ```html
 <div
-  class="mask-t-0-color:black mask-t-0-position:20% mask-t-1-color:transparent mask-t-1-position:80%"
+  class="mask-t-1-color:black mask-t-1-position:20% mask-t-9-color:transparent mask-t-9-position:80%"
 ></div>
 ```
 
 使用默认位置时可以只写颜色：
 
 ```html
-<div class="mask-t-0-color:black mask-t-1-color:transparent"></div>
+<div class="mask-t-1-color:black mask-t-9-color:transparent"></div>
 ```
 
 这组名称的目标不是让 token 最短，而是让每个 token 在没有解析值的情况下仍能唯一确定写入的状态槽。
 
-### 0 / 1 的精确定义
+### 1 / 9 的精确定义
 
-`0` / `1` 是 edge family 内固定的两个 stop slot，不是物理方向码，也不是百分比：
+`1` / `9` 是 edge family 内固定的两个 stop slot，不是物理方向码，也不是不可覆盖的百分比：
 
-- `0` 必须严格等价于当前 `from`。
-- `1` 必须严格等价于当前 `to`。
-- 第一阶段不因为使用数字就自动提供 `2`、`3` 或 `via`。
-- `mask-t` / `mask-r` / `mask-b` / `mask-l` 中，stop 1 位于 token 所命名的目标 edge；stop 0 位于 gradient 的起点。
+- `1` 必须严格等价于旧 `from`，默认位置是 `0%`。
+- `9` 必须严格等价于旧 `to`，默认位置是 `100%`。
+- 使用统一数字并不为 edge family 开放 `2…8` 或 `via`。
+- `mask-t` / `mask-r` / `mask-b` / `mask-l` 中，stop 9 位于 token 所命名的目标 edge；stop 1 位于 gradient 的起点。
 - `mask-x` 同时展开为 left 和 right gradients；`mask-y` 同时展开为 top 和 bottom gradients。同一个 stop/field 值写入这一对 gradient 的对应状态槽。
 
 按当前行为，默认值是：
 
 | stop | 默认 color | 默认 position |
 | --- | --- | --- |
-| `0` / 当前 `from` | `black` | `0%` |
-| `1` / 当前 `to` | `transparent` | `100%` |
+| `1` / 旧 `from` | `black` | `0%` |
+| `9` / 旧 `to` | `transparent` | `100%` |
 
-实施已确认方向时，推荐保持这些默认值不变，把“命名迁移”和“视觉默认值调整”分成两个决定。否则同一次公共语法迁移还会暗中改变未完整填写四个字段的输出。
+数字迁移保持这些视觉默认值不变；显式 `position` 仍可覆盖默认位置。
 
 ### Color 与 position 的值域
 
 显式 field 应取消 color / position 的值类型推断：
 
 ```txt
-mask-t-0-color:<color>
-mask-t-0-position:<length-percentage>
+mask-t-1-color:<color>
+mask-t-1-position:<length-percentage>
 ```
 
-建议未来 spec 分别列出两个值域，并区分“保留现有能力”与“因显式字段而新增的能力”：
+当前 spec 分别锁定两个值域，并区分“保留现有能力”与“因显式字段而新增的能力”：
 
 - `color` 复用当前 mask stop 的颜色解析能力，包括 TeaCSS palette、CSS color、透明度修饰、`$var` / fallback 和任意颜色。
 - `position` 至少保留当前稳定的百分比和 spacing 数字能力。
 - 如果 `position` 进一步接受完整 `<length-percentage>`、`$var` 和任意值，这是显式 position field 可能带来的能力扩展，必须在 spec 中单独批准并测试，不能伪装成纯重命名。
 - 一个 color token 只写 color 状态；一个 position token 只写 position 状态。
-- `mask-t-0-color:$fade` 不再需要猜测 `$fade` 的运行时类型。
+- `mask-t-1-color:$fade` 不再需要猜测 `$fade` 的运行时类型。
 - 无法进入目标字段值域的 token 应当不匹配或产生明确诊断，不能再静默回退到另一个字段。
 
-这只是候选边界。精确允许哪些 raw CSS 值、global keyword 和 fallback 组合，需要在实现前的 spec 中逐项固定，不能由本文直接扩展现有公共语法。
+精确允许哪些 raw CSS 值、global keyword 和 fallback 组合由 spec 与测试固定，不能由本文扩展公共语法。
 
 ### 激活与生成边界
 
-候选字段 token 应继续沿用当前 edge mask 的激活方式：任意一个合法 edge field token 都会建立 edge gradient assembly，并让其余未填写字段使用默认值。本文不提议新增 `mask-edges:` 或 bare `mask-t` token。
+Canonical field token 沿用 edge mask 的激活方式：任意一个合法 edge field token 都会建立 edge gradient assembly，并让其余未填写字段使用默认值。不提供 `mask-edges:` 或 bare `mask-t` token。
 
 命名改变后，底层仍然是四个 physical edge gradient 插槽：
 
@@ -180,7 +180,7 @@ top right bottom left
 
 ### Merge、条件与 important
 
-未来 spec 应把 merge identity 明确拆成：
+Merge identity 已明确拆成：
 
 ```txt
 physical edge set × stop × field × condition scope
@@ -188,48 +188,48 @@ physical edge set × stop × field × condition scope
 
 由此得到以下预期：
 
-- `mask-t-0-color:*` 与 `mask-t-0-position:*` 不冲突，因为 field 不同。
+- `mask-t-1-color:*` 与 `mask-t-1-position:*` 不冲突，因为 field 不同。
 - 同一方向、同一 stop、同一 field 在相同条件范围内遵循 later-wins。
 - `mask-x-*` 覆盖 left + right，`mask-y-*` 覆盖 top + bottom；axis token 与 single-edge token 的覆盖关系继续遵循当前 broad/specific merge 语义。
 - 颜色覆盖不能误删同一 stop 的位置，位置覆盖也不能误删颜色。
 - `@condition` 和 `!` 继续走 TeaCSS 统一管线，不为 edge mask 建立特殊规则。
 
-需要在未来测试中直接固定的代表场景：
+直接测试覆盖的代表场景：
 
 ```txt
-mask-t-0-color:red mask-t-0-color:blue
-mask-t-0-color:red mask-t-0-position:20%
-mask-x-0-color:red mask-l-0-color:blue
-mask-l-0-color:red mask-x-0-color:blue
-mask-y-1-position:80% mask-t-1-position:60%
-mask-t-0-color:black@hover mask-t-1-color:transparent@hover
-mask-x-0-color:black! mask-l-0-color:transparent
+mask-t-1-color:red mask-t-1-color:blue
+mask-t-1-color:red mask-t-1-position:20%
+mask-x-1-color:red mask-l-1-color:blue
+mask-l-1-color:red mask-x-1-color:blue
+mask-y-9-position:80% mask-t-9-position:60%
+mask-t-1-color:black@hover mask-t-9-color:transparent@hover
+mask-x-1-color:black! mask-l-1-color:transparent
 ```
 
-本文暂不把这些例子的最终 merge 字符串写成已批准合同；它们是后续 spec 必须逐项回答的场景。
+这些场景的最终结果以 spec 与直接 merge 测试为准。
 
 ### 与通用 gradient stop 的关系
 
-TeaCSS 通用 gradient stop 已采用显式字段：
+TeaCSS 通用 gradient stop 使用相同数字锚点与显式字段：
 
 ```txt
-g-0-color:
-g-0-position:
-g-0-angle:
+g-1-color:
+g-1-position:
+g-1-angle:
 ```
 
 目标结构与它保持“索引和字段分别占一个 dash-delimited segment”的结构一致，但索引范围不同：
 
-- 通用 gradient 使用 `0` 到 `9`，默认端点是 `0` 和 `9`。
-- edge mask 当前只有两个固定 stop，目标结构使用 `0` 和 `1`。
+- 通用 gradient 使用 `1` 到 `9`，默认端点是 `1` 和 `9`。
+- edge mask 只有两个固定 stop，也使用 `1` 和 `9`。
 
-`0` / `1` 的优点是准确表达一个二元 stop pair，也直接对应当前 `from` / `to`。风险是使用者可能从通用 gradient 推断 edge mask 的终点也应是 `9`，或误以为 `2` 以后已经存在。
+统一后的数字语义不代表 family 容量相同：通用 gradient 可按字段激活 `2…8`，edge mask 不接受这些索引。
 
-由于已经确认 `0` / `1`，文档、autocomplete 和诊断都必须明确：这是 edge family 局部的二元 slot，不是通用 10-stop scale。未来即使需要多 stop edge mask，也必须重新讨论，不能因为语法上出现数字就静默开放 `2+`。
+文档、autocomplete 和诊断必须明确 edge family 仍是二元 slot。未来即使需要多 stop edge mask，也必须重新讨论，不能因为数字全集包含 `2…8` 就静默开放。
 
 ## 迁移讨论
 
-把 edge mask 的 `mask-*-from/to:` 替换为 `mask-*-0/1-color/position:`，以及把 typed mask gradient 的 `from/via/to` 替换为索引化字段，都是公共语法变化，不能只改规则正则。需要在实现前选择迁移策略。
+以下记录 `v00.56` 的 legacy word alias 迁移背景。当前 canonical edge 目标是 `mask-*-1/9-color/position:`，typed 目标是 `1/5/9`；word alias 的最终移除仍需独立批准。
 
 ### 方案 A：expand → migrate → contract
 
@@ -250,29 +250,29 @@ g-0-angle:
 以下值可以较可靠地机械迁移：
 
 ```txt
-mask-t-from:red-500  -> mask-t-0-color:red-500
-mask-t-from:20%      -> mask-t-0-position:20%
-mask-l-to:4          -> mask-l-1-position:4
-mask-linear-from:black       -> mask-linear-0-color:black
-mask-radial-via:50%          -> mask-radial-1-position:50%
-mask-conic-to:75%            -> mask-conic-2-angle:75%
+mask-t-from:red-500  -> mask-t-1-color:red-500
+mask-t-from:20%      -> mask-t-1-position:20%
+mask-l-to:4          -> mask-l-9-position:4
+mask-linear-from:black       -> mask-linear-1-color:black
+mask-radial-via:50%          -> mask-radial-5-position:50%
+mask-conic-to:75%            -> mask-conic-9-angle:75%
 ```
 
 以下值按当前 color-first 行为会进入 color，因此兼容迁移应先保持这个已实现结果：
 
 ```txt
-mask-t-from:$fade              -> mask-t-0-color:$fade
-mask-x-to:[var(--stop)]        -> mask-x-1-color:[var(--stop)]
-mask-y-from:[--custom-value]   -> mask-y-0-color:[--custom-value]
-mask-linear-from:$fade         -> mask-linear-0-color:$fade
-mask-conic-via:$sweep          -> mask-conic-1-color:$sweep
+mask-t-from:$fade              -> mask-t-1-color:$fade
+mask-x-to:[var(--stop)]        -> mask-x-9-color:[var(--stop)]
+mask-y-from:[--custom-value]   -> mask-y-1-color:[--custom-value]
+mask-linear-from:$fade         -> mask-linear-1-color:$fade
+mask-conic-via:$sweep          -> mask-conic-5-color:$sweep
 ```
 
 迁移工具不应凭新的命名意图重解释旧 token。它应复用旧规则和项目 theme 来判定实际输出；如果无法加载同一解析上下文，就输出待人工确认项，而不是自行猜测。作者若原本希望 `$var` / 任意值表达 position，应在迁移后显式改成新的 `*-position:` 形式；这属于采用新增能力，不是保持旧输出。
 
 ## 命名备选
 
-以下备选保留为选择依据，但不再作为当前 edge stop 的目标命名。
+以下选项保留为选择依据；备选二后来由 `v00.57` 采纳为当前方向，其余不是当前语法。
 
 ### 备选一：保留 from / to，增加显式字段
 
@@ -285,14 +285,14 @@ mask-t-to-position:80%
 
 优点是与当前词义连续，迁移关系直观，也不会与通用 gradient 的数字范围产生混淆。缺点是名称更长，并继续使用 `from/to` 这组依赖 gradient 行进方向理解的术语。
 
-### 备选二：使用 0 / 9
+### 备选二：统一 endpoint 锚点 1 / 9（现行）
 
 ```txt
-mask-t-0-color:black
+mask-t-1-color:black
 mask-t-9-color:transparent
 ```
 
-优点是与通用 gradient 的默认端点一致。缺点是 edge mask 实际没有 1 到 8 的 stop，`9` 会暗示一个并不存在的十槽模型，也不直接表达当前只有两个固定 stop。
+优点是与通用 gradient、typed mask 的 first/last 数字语义一致。Edge 实际仍没有 `2…8`；这一容量边界由 matcher、autocomplete 和文档明确限制。
 
 ### 备选三：继续使用值推断
 
@@ -302,33 +302,33 @@ mask-t-9-color:transparent
 
 ### 备选四：复用全局 g stop
 
-先选择 edge mask，再使用 `g-0-color:*` / `g-9-position:*` 设置 stop。
+先选择 edge mask，再使用 `g-1-color:*` / `g-9-position:*` 设置 stop。
 
 优点是 stop 词汇表只有一套。缺点是会把 edge mask、background gradient、border gradient 和普通 mask gradient 的状态作用域混在一起，难以定义覆盖与组合关系，不适合作为当前方向。
 
 ## 已确认的 edge stop 命名
 
-在尚未批准实施的前提下，已确认使用以下目标结构：
+当前已实施以下结构：
 
 ```txt
-mask-<t|r|b|l|x|y>-<0|1>-<color|position>:<value>
+mask-<t|r|b|l|x|y>-<1|9>-<color|position>:<value>
 ```
 
 理由：
 
 - 方向、stop 和字段三组信息都显式存在于 token 名中。
-- `0` / `1` 与当前二元 `from` / `to` 一一对应。
+- `1` / `9` 与旧二元 `from` / `to` 一一对应，并与全局 first/last 锚点一致。
 - color 与 position 可以独立补全、校验、合并和覆盖。
 - `$var` 与任意值不再需要通过值形状猜字段。
 - `x/y` pair 仍能沿用现有 physical direction contract。
 
-这个已确认决定首先锁定 edge mask。下面按照同一结构原则，为 `mask-linear`、`mask-radial` 和 `mask-conic` 提出 typed mask gradient stop 命名设计；它不会改变通用 `g-0…g-9` 词汇。
+这个决定锁定 edge mask。下面按照同一结构原则记录 `mask-linear`、`mask-radial` 和 `mask-conic` 的 typed stop 命名；通用 gradient 的当前词汇是 `g-1…g-9`。
 
 ## Typed mask gradient stop 命名设计
 
 ### 当前问题
 
-`mask-linear`、`mask-radial` 和 `mask-conic` 当前使用 `from / via / to`，并与旧 edge mask 一样让一个前缀同时承载 color 和 stop location：
+显式字段迁移前，`mask-linear`、`mask-radial` 和 `mask-conic` 使用 `from / via / to`，并与旧 edge mask 一样让一个前缀同时承载 color 和 stop location：
 
 ```txt
 mask-linear-from:black
@@ -341,9 +341,9 @@ mask-conic-to:75%
 
 因此它们存在同一组问题：字段需要根据 value 推断、color 与 location 的 merge identity 没有出现在名称中、`$var` 和任意值优先进入 color，而且 autocomplete 必须让同一个前缀接受多个不同值域。
 
-### 设计范围
+### 记录范围
 
-本节只设计 stop 子项命名。当前 gradient setup 与中心配置合同如下：
+本节记录 stop 子项命名。当前 gradient setup 与中心配置合同如下：
 
 ```txt
 mask-linear
@@ -355,7 +355,7 @@ mask-conic-at:center
 
 其中三个 bare token 选择并激活对应类型，两个 `*-at:` token 显式设置 gradient center。历史上的 value-bearing setup shorthand 已按“Typed gradient 激活合同”移除，不属于 stop 迁移的兼容 alias，也没有新别名替代。
 
-目标是把 stop token 统一为：
+Canonical stop token 已统一为：
 
 ```txt
 mask-<gradient>-<stop>-<field>:<value>
@@ -363,97 +363,97 @@ mask-<gradient>-<stop>-<field>:<value>
 
 其中 `gradient` 是 `linear` / `radial` / `conic`，`stop` 是固定索引，`field` 明确说明 value domain。
 
-### 固定 0 / 1 / 2 stop
+### 固定 1 / 5 / 9 stop
 
-Typed mask gradient 当前最多有 `from / via / to` 三个 stop，因此设计使用三个固定 slot：
+Typed mask gradient 对应 legacy `from / via / to` 三个角色，因此使用三个固定 slot：
 
-| stop | 当前名称 | 角色 | 默认 location | 是否始终进入 gradient list |
+| stop | Legacy 名称 | 角色 | 默认 location | 是否始终进入 gradient list |
 | --- | --- | --- | --- | --- |
-| `0` | `from` | 第一个 endpoint | `0%` | 是 |
-| `1` | `via` | 可选 middle stop | `50%` | 仅当任一 stop 1 field 被设置时 |
-| `2` | `to` | 最后一个 endpoint | `100%` | 是 |
+| `1` | `from` | 第一个 endpoint | `0%` | 是 |
+| `5` | `via` | 可选 middle stop | `50%` | 仅当任一 stop 5 field 被设置时 |
+| `9` | `to` | 最后一个 endpoint | `100%` | 是 |
 
 索引不能根据 `via` 是否存在而动态变化。也就是说：
 
-- `0` 永远是第一个 stop。
-- `1` 永远是可选 middle stop。
-- `2` 永远是最后一个 stop。
-- 没有 stop 1 时，gradient list 使用 `0 → 2`，不能把 stop 2 临时改名为 stop 1。
-- 第一阶段不因为使用数字就自动提供 stop `3+`。
+- `1` 永远是第一个 stop。
+- `5` 永远是可选 middle stop。
+- `9` 永远是最后一个 stop。
+- 没有 stop 5 时，gradient list 使用 `1 → 9`，不能动态改写索引。
+- 使用统一数字不自动开放 `2/3/4/6/7/8`。
 
-这与 edge mask 的 `0 / 1` 不冲突。数字表达的是“该 family 本地 stop list 中的顺序”，不是全局固定的 `from / to` 语义：edge mask 只有两个 slot，所以 `1` 是最后一个；typed mask gradient 有三个固定 slot，所以 `1` 是 middle，`2` 才是最后一个。
+这与 edge mask 的 `1 / 9` 使用同一 first/last 语义。Family 容量仍不同：edge 只有两个 slot，typed gradient 额外提供语义 middle `5`。
 
 ### 显式字段
 
 Linear 和 radial color stop 的 location 使用 `position`：
 
 ```txt
-mask-linear-0-color:
-mask-linear-0-position:
-mask-radial-0-color:
-mask-radial-0-position:
+mask-linear-1-color:
+mask-linear-1-position:
+mask-radial-1-color:
+mask-radial-1-position:
 ```
 
 Conic color stop 的 location 使用 `angle`：
 
 ```txt
-mask-conic-0-color:
-mask-conic-0-angle:
+mask-conic-1-color:
+mask-conic-1-angle:
 ```
 
 这里的“同样规则”指结构一致：`gradient + stop index + explicit field`，而不是强迫三个 gradient 使用相同 field 名。Conic stop 的 CSS domain 是 `<angle-percentage>`；使用 `angle` 能与已经实现的通用 gradient stop 合同保持一致：
 
 ```txt
-g-0-position:  # linear / radial
-g-0-angle:     # conic
+g-1-position:  # linear / radial
+g-1-angle:     # conic
 ```
 
-不建议为 conic 使用 `mask-conic-0-position:`。`mask-conic-at:` 已经表示 gradient center，而 conic stop location 属于 angle domain；继续复用 `position` 会把 center position 和 color-stop angle 混在一起。当前也不提供 conic start-angle setup token。
+不建议为 conic 使用 `mask-conic-1-position:`。`mask-conic-at:` 已经表示 gradient center，而 conic stop location 属于 angle domain；继续复用 `position` 会把 center position 和 color-stop angle 混在一起。当前也不提供 conic start-angle setup token。
 
-### 完整目标矩阵
+### 完整 canonical 矩阵
 
-| Gradient | stop 0 | stop 1 | stop 2 |
+| Gradient | stop 1 | stop 5 | stop 9 |
 | --- | --- | --- | --- |
-| linear color | `mask-linear-0-color:` | `mask-linear-1-color:` | `mask-linear-2-color:` |
-| linear location | `mask-linear-0-position:` | `mask-linear-1-position:` | `mask-linear-2-position:` |
-| radial color | `mask-radial-0-color:` | `mask-radial-1-color:` | `mask-radial-2-color:` |
-| radial location | `mask-radial-0-position:` | `mask-radial-1-position:` | `mask-radial-2-position:` |
-| conic color | `mask-conic-0-color:` | `mask-conic-1-color:` | `mask-conic-2-color:` |
-| conic location | `mask-conic-0-angle:` | `mask-conic-1-angle:` | `mask-conic-2-angle:` |
+| linear color | `mask-linear-1-color:` | `mask-linear-5-color:` | `mask-linear-9-color:` |
+| linear location | `mask-linear-1-position:` | `mask-linear-5-position:` | `mask-linear-9-position:` |
+| radial color | `mask-radial-1-color:` | `mask-radial-5-color:` | `mask-radial-9-color:` |
+| radial location | `mask-radial-1-position:` | `mask-radial-5-position:` | `mask-radial-9-position:` |
+| conic color | `mask-conic-1-color:` | `mask-conic-5-color:` | `mask-conic-9-color:` |
+| conic location | `mask-conic-1-angle:` | `mask-conic-5-angle:` | `mask-conic-9-angle:` |
 
-现有名称到目标名称的映射：
+隐藏 legacy alias 到 canonical 名称的映射：
 
 | 当前 token | 目标 token |
 | --- | --- |
-| `mask-linear-from:black` | `mask-linear-0-color:black` |
-| `mask-linear-from:20%` | `mask-linear-0-position:20%` |
-| `mask-linear-via:transparent` | `mask-linear-1-color:transparent` |
-| `mask-linear-via:50%` | `mask-linear-1-position:50%` |
-| `mask-linear-to:black` | `mask-linear-2-color:black` |
-| `mask-linear-to:80%` | `mask-linear-2-position:80%` |
-| `mask-radial-from:black` | `mask-radial-0-color:black` |
-| `mask-radial-via:50%` | `mask-radial-1-position:50%` |
-| `mask-radial-to:transparent` | `mask-radial-2-color:transparent` |
-| `mask-conic-from:black` | `mask-conic-0-color:black` |
-| `mask-conic-via:60%` | `mask-conic-1-angle:60%` |
-| `mask-conic-to:transparent` | `mask-conic-2-color:transparent` |
-| `mask-conic-to:75%` | `mask-conic-2-angle:75%` |
+| `mask-linear-from:black` | `mask-linear-1-color:black` |
+| `mask-linear-from:20%` | `mask-linear-1-position:20%` |
+| `mask-linear-via:transparent` | `mask-linear-5-color:transparent` |
+| `mask-linear-via:50%` | `mask-linear-5-position:50%` |
+| `mask-linear-to:black` | `mask-linear-9-color:black` |
+| `mask-linear-to:80%` | `mask-linear-9-position:80%` |
+| `mask-radial-from:black` | `mask-radial-1-color:black` |
+| `mask-radial-via:50%` | `mask-radial-5-position:50%` |
+| `mask-radial-to:transparent` | `mask-radial-9-color:transparent` |
+| `mask-conic-from:black` | `mask-conic-1-color:black` |
+| `mask-conic-via:60%` | `mask-conic-5-angle:60%` |
+| `mask-conic-to:transparent` | `mask-conic-9-color:transparent` |
+| `mask-conic-to:75%` | `mask-conic-9-angle:75%` |
 
 ### 完整示例
 
-Two-stop linear mask 使用 stop `0` 和 `2`：
+Two-stop linear mask 使用 stop `1` 和 `9`：
 
 ```html
 <div
-  class="mask-linear mask-linear-0-color:black mask-linear-0-position:20% mask-linear-2-color:transparent mask-linear-2-position:80%"
+  class="mask-linear mask-linear-1-color:black mask-linear-1-position:20% mask-linear-9-color:transparent mask-linear-9-position:80%"
 ></div>
 ```
 
-Three-stop radial mask 显式启用 stop `1`：
+Three-stop radial mask 显式启用 stop `5`：
 
 ```html
 <div
-  class="mask-radial mask-radial-at:center mask-radial-0-color:black mask-radial-1-color:transparent mask-radial-1-position:50% mask-radial-2-color:black"
+  class="mask-radial mask-radial-at:center mask-radial-1-color:black mask-radial-5-color:transparent mask-radial-5-position:50% mask-radial-9-color:black"
 ></div>
 ```
 
@@ -461,38 +461,38 @@ Conic mask 使用 angle field 表达 color-stop location：
 
 ```html
 <div
-  class="mask-conic mask-conic-at:center mask-conic-0-color:black mask-conic-0-angle:0% mask-conic-1-color:transparent mask-conic-1-angle:50% mask-conic-2-color:black mask-conic-2-angle:100%"
+  class="mask-conic mask-conic-at:center mask-conic-1-color:black mask-conic-1-angle:0% mask-conic-5-color:transparent mask-conic-5-angle:50% mask-conic-9-color:black mask-conic-9-angle:100%"
 ></div>
 ```
 
 ### 默认值与 middle stop 激活
 
-为避免命名迁移暗中改变视觉输出，目标结构应以当前默认值为基线：
+Canonical 结构保持原视觉默认值：
 
 | stop | 默认 color | linear / radial location | conic location |
 | --- | --- | --- | --- |
-| `0` | `black` | `0%` | `0%` |
-| `1` | `transparent` | `50%` | `50%` |
-| `2` | `transparent` | `100%` | `100%` |
+| `1` | `black` | `0%` | `0%` |
+| `5` | `transparent` | `50%` | `50%` |
+| `9` | `transparent` | `100%` | `100%` |
 
-Stop 1 继续是显式激活的 middle stop：
+Stop 5 是显式激活的 middle stop：
 
-- 未出现任何 `mask-<gradient>-1-*` token 时，stop 1 不进入 gradient list。
-- 出现 stop 1 color 或 location 中任意一个字段时，stop 1 进入 gradient list，缺少的另一个字段使用默认值。
-- Stop 0 和 stop 2 是固定 endpoints；只设置其中一个字段时，其余 endpoint 字段仍使用默认值。
-- 本设计不新增 `mask-<gradient>-<stop>:none`，也不自动允许 stop `3+`。
+- 未出现任何 `mask-<gradient>-5-*` token 时，stop 5 不进入 gradient list。
+- 出现 stop 5 color 或 location 中任意一个字段时，stop 5 进入 gradient list，缺少的另一个字段使用默认值。
+- Stop 1 和 stop 9 是固定 endpoints；只设置其中一个字段时，其余 endpoint 字段仍使用默认值。
+- 本设计不新增 `mask-<gradient>-<stop>:none`，也不开放其他 typed index。
 
 ### 值域
 
-目标 field 的建议值域：
+Canonical field 值域：
 
-| Field | 建议 domain | 说明 |
+| Field | Domain | 说明 |
 | --- | --- | --- |
 | `color` | TeaCSS color grammar | palette、CSS color、透明度修饰、`$var` / fallback、任意颜色 |
 | `position` | `<length-percentage>` | linear / radial stop location；当前数字和百分比能力必须保留，扩展值需要在 spec 中确认 |
 | `angle` | `<angle-percentage>` | conic stop location；百分比与显式 angle 必须分别验证 |
 
-显式字段取消 color-first 推断。`mask-conic-1-angle:$sweep` 明确表示 angle variable，而 `mask-conic-1-color:$sweep` 明确表示 color variable。
+显式字段取消 color-first 推断。`mask-conic-5-angle:$sweep` 明确表示 angle variable，而 `mask-conic-5-color:$sweep` 明确表示 color variable。
 
 ### Merge、条件与 important
 
@@ -506,20 +506,20 @@ gradient type × stop × field × condition scope
 
 - 同一 gradient / stop / field 在相同条件范围内 later-wins。
 - 同一个 stop 的 color 与 position/angle 不冲突。
-- Stop 0、1、2 互不误删。
+- Stop 1、5、9 互不误删。
 - Linear、radial、conic stop 状态互不覆盖，并继续占用各自固定 gradient slot。
 - `@condition` 和 `!` 继续使用 TeaCSS 统一管线。
 - Edge mask 与 `mask-linear` 仍在更高层竞争 linear slot；stop 重命名本身不解决这个 composition 冲突。
 
-未来 spec 至少需要直接固定：
+直接测试至少固定：
 
 ```txt
-mask-linear-0-color:red mask-linear-0-color:blue
-mask-linear-0-color:black mask-linear-0-position:20%
-mask-radial-1-color:black mask-radial-1-position:50%
-mask-conic-1-color:black mask-conic-1-angle:180deg
-mask-linear-0-color:black@hover mask-linear-2-color:transparent@hover
-mask-conic-0-angle:0deg! mask-conic-0-angle:30deg
+mask-linear-1-color:red mask-linear-1-color:blue
+mask-linear-1-color:black mask-linear-1-position:20%
+mask-radial-5-color:black mask-radial-5-position:50%
+mask-conic-5-color:black mask-conic-5-angle:180deg
+mask-linear-1-color:black@hover mask-linear-9-color:transparent@hover
+mask-conic-1-angle:0deg! mask-conic-1-angle:30deg
 ```
 
 ### 与通用 gradient stop 的关系
@@ -528,9 +528,9 @@ mask-conic-0-angle:0deg! mask-conic-0-angle:30deg
 
 | Family | 固定 / 可用 stop | 说明 |
 | --- | --- | --- |
-| edge mask | `0 / 1` | 固定二元 edge fade，不开放 `2+` |
-| typed mask gradient | `0 / 1 / 2` | `0` first、`1` optional middle、`2` last，不开放 `3+` |
-| 通用 `g-*` gradient | `0…9` | 通用十槽 stop 系统，默认 endpoints 是 `0 / 9` |
+| edge mask | `1 / 9` | 固定二元 edge fade，不开放 middle |
+| typed mask gradient | `1 / 5 / 9` | `1` first、`5` optional middle、`9` last，不开放其他 index |
+| 通用 `g-*` gradient | `1…9` | 通用九槽 stop 系统，默认 endpoints 是 `1 / 9` |
 
 一致性来自 token 结构和显式 field，而不是要求所有 family 拥有相同索引上限。每个 family 的索引容量必须由文档、autocomplete 和 matcher 明确限制。
 
@@ -593,7 +593,7 @@ CSS 遮罩层的顺序会影响结果。若顺序依赖 class 的书写顺序，
 
 ### 边缘遮罩
 
-边缘遮罩当前使用 linear 插槽。新模型必须选择：边缘遮罩继续占用普通 linear 层、成为独立层，或与可组合渐变引擎互斥。否则 `mask-linear` 和 `mask-t-0-color:*` 等 edge token 的覆盖关系仍不清晰。
+边缘遮罩当前使用 linear 插槽。新模型必须选择：边缘遮罩继续占用普通 linear 层、成为独立层，或与可组合渐变引擎互斥。否则 `mask-linear` 和 `mask-t-1-color:*` 等 edge token 的覆盖关系仍不清晰。
 
 ### 与 `mask-g:*` 的关系
 
@@ -614,9 +614,9 @@ CSS 遮罩层的顺序会影响结果。若顺序依赖 class 的书写顺序，
 - 合并、条件变体和 `!` 不会暗中改变其他层。
 - 与边缘遮罩、`mask-g:*`、`mask-image:*` 的覆盖边界可被直接说明和测试。
 - Edge stop token 不读取 value 就能确定 color / position 字段。
-- `0` / `1` 与 current `from` / `to`、默认值和 gradient 行进方向有唯一映射。
+- `1` / `9` 与 legacy `from` / `to`、默认值和 gradient 行进方向有唯一映射。
 - `x/y` pair 与 single-edge token 的 merge 关系按 stop 和 field 独立计算。
-- Typed mask gradient 的 `0 / 1 / 2` 不因 middle stop 是否存在而动态改义。
+- Typed mask gradient 的 `1 / 5 / 9` 不因 middle stop 是否存在而动态改义。
 - Linear / radial 使用 position field，conic 使用 angle field，并与通用 gradient stop domain 对齐。
 - Edge、typed mask gradient 和通用 gradient 的局部索引容量不同，但 token 结构保持一致。
 - 迁移方案能复用旧解析上下文，或明确报告无法复现上下文的 token，不静默猜测。
@@ -625,7 +625,7 @@ CSS 遮罩层的顺序会影响结果。若顺序依赖 class 的书写顺序，
 
 ### Edge stop 命名
 
-已确认：edge family 使用 `0 / 1` 两个固定 stop，并接受它与通用 gradient `0 / 9` 默认端点的局部差异；`from / to`、`first / last` 和 `0 / 9` 不作为目标命名。
+已确认并实施：edge family 使用 `1 / 9` 两个固定 stop，与通用 gradient 的 first/last 锚点一致；不开放 `2…8`。
 
 已按迁移 spec 确认并实施 expand/migrate：canonical position 接受明确的 `<length-percentage>`、`$var` 和任意值；旧 spelling 仅作为隐藏 alias 保留。Alias contract 仍待单独批准。
 
@@ -635,10 +635,10 @@ CSS 遮罩层的顺序会影响结果。若顺序依赖 class 的书写顺序，
 
 - Gradient setup 只保留 bare `mask-linear` / `mask-radial` / `mask-conic`；`mask-radial-at:`、`mask-conic-at:` 和 indexed stop fields 保留。
 - Value-bearing setup shorthand 已移除，且没有引入替代 token。
-- `mask-linear` / `mask-radial` 使用固定 `0 / 1 / 2` 和 `color / position` 字段。
-- `mask-conic` 使用固定 `0 / 1 / 2` 和 `color / angle` 字段。
-- `0` 对应 `from`，`1` 对应可选 `via`，`2` 对应 `to`。
-- 不根据 `via` 是否存在动态改写 stop index，也不开放 `3+`。
+- `mask-linear` / `mask-radial` 使用固定 `1 / 5 / 9` 和 `color / position` 字段。
+- `mask-conic` 使用固定 `1 / 5 / 9` 和 `color / angle` 字段。
+- `1` 对应 legacy `from`，`5` 对应可选 `via`，`9` 对应 `to`。
+- 不根据 `via` 是否存在动态改写 stop index，也不开放其他 typed index。
 
 这些命名、middle activation 和 field domain 已由迁移 spec 与直接测试锁定。仍待决定的只有旧 alias contract；它不改变 canonical syntax。
 

@@ -10,6 +10,7 @@ const maskingTable = tables.masking as GeneratedVocabTable;
 
 export type MaskExampleGroup = CoreExampleGroup<ReactNode>;
 export type TypedMaskProperty = "mask-linear" | "mask-radial" | "mask-conic";
+type TypedMaskStopIndex = "1" | "5" | "9";
 
 const boxNames: Record<string, string> = {
   border: "border box",
@@ -47,10 +48,11 @@ const edgeNames: Record<string, string> = {
   y: "top and bottom edges",
 };
 
-const typedMaskStopRoles: Record<TypedMaskProperty, readonly string[]> = {
-  "mask-linear": ["first", "optional middle", "last"],
-  "mask-radial": ["center", "optional ring", "outer"],
-  "mask-conic": ["sweep start", "optional middle", "sweep end"],
+const typedMaskStopIndexes = ["1", "5", "9"] as const;
+const typedMaskStopRoles: Record<TypedMaskProperty, Record<TypedMaskStopIndex, string>> = {
+  "mask-linear": { "1": "first", "5": "optional middle", "9": "last" },
+  "mask-radial": { "1": "center", "5": "optional ring", "9": "outer" },
+  "mask-conic": { "1": "sweep start", "5": "optional middle", "9": "sweep end" },
 };
 
 function readableColor(value: string) {
@@ -66,11 +68,11 @@ function visibilityStop(value: string) {
 }
 
 function gradientStopGuidance(kind: string, value: string, className: string) {
-  const match = /^mask-(?:linear|radial|conic)-([012])-(color|position|angle):/.exec(className);
+  const match = /^mask-(?:linear|radial|conic)-([159])-(color|position|angle):/.exec(className);
   if (!match) return `Sets the ${kind} mask stop to ${value}.`;
   const property = `mask-${kind}` as TypedMaskProperty;
-  const stop = typedMaskStopRoles[property][Number(match[1])];
-  const optional = match[1] === "1" ? " Authoring either field includes this optional stop in the gradient." : "";
+  const stop = typedMaskStopRoles[property][match[1] as TypedMaskStopIndex];
+  const optional = match[1] === "5" ? " Authoring either field includes this optional stop in the gradient." : "";
   if (match[2] === "color") return `Sets the ${kind} mask's ${stop} stop color to ${readableColor(value)}; ${visibilityStop(value)}${optional}`;
   return `Sets the ${kind} mask's ${stop} stop ${match[2]} to ${value}.${optional}`;
 }
@@ -149,9 +151,9 @@ function maskGuidance(property: string, value: string, className: string) {
   }
 
   if (property === "mask-edges") {
-    const match = /^mask-([tblrxy])-([01])-(color|position):/.exec(className);
+    const match = /^mask-([tblrxy])-([19])-(color|position):/.exec(className);
     if (match) {
-      const stop = match[2] === "0" ? "first/from" : "last/to";
+      const stop = match[2] === "1" ? "first/from" : "last/to";
       const activation = match[1] === "x" || match[1] === "y" ? " The same field is mirrored across both edges of the axis." : " This field activates the named edge fade.";
       if (match[3] === "color") return `Sets the ${stop} stop for the ${edgeNames[match[1]]} fade to ${readableColor(value)}; ${visibilityStop(value)}${activation}`;
       return `Sets the ${stop} stop position for the ${edgeNames[match[1]]} fade to ${value}.${activation}`;
@@ -213,9 +215,9 @@ export function MaskGradientTokenReference({ property, supportedFormRows = [] }:
   const placementPrefix = property === "mask-radial" ? "mask-radial-at" : property === "mask-conic" ? "mask-conic-at" : undefined;
   const placementRows = placementPrefix ? rowsForTokenPrefix(rows, placementPrefix) : [];
   const activatorRows = rows.filter((row) => row.className === property);
-  const colorRows = ["0", "1", "2"].map((index) => rowsForTokenPrefix(rows, `${property}-${index}-color`));
+  const colorRows = typedMaskStopIndexes.map((index) => ({ index, rows: rowsForTokenPrefix(rows, `${property}-${index}-color`) }));
   const locationField = property === "mask-conic" ? "angle" : "position";
-  const locationRows = ["0", "1", "2"].map((index) => rowsForTokenPrefix(rows, `${property}-${index}-${locationField}`));
+  const locationRows = typedMaskStopIndexes.map((index) => ({ index, rows: rowsForTokenPrefix(rows, `${property}-${index}-${locationField}`) }));
   const stopRoles = typedMaskStopRoles[property];
   const setupSections = [
     { title: `Activator · ${property}`, dataValue: "activator", rows: referenceRows(activatorRows) },
@@ -240,34 +242,34 @@ export function MaskGradientTokenReference({ property, supportedFormRows = [] }:
       title: "Stop colors · default alpha interpretation",
       dataValue: "stop-colors",
       rows: [],
-      sections: colorRows.map((stopRows, index) => ({ title: `${index} ${stopRoles[index]} · ${property}-${index}-color`, dataValue: `stop-${index}-color`, rows: referenceRows(stopRows) })),
+      sections: colorRows.map(({ index, rows: stopRows }) => ({ title: `${index} ${stopRoles[index]} · ${property}-${index}-color`, dataValue: `stop-${index}-color`, rows: referenceRows(stopRows) })),
     },
     {
       title: `${locationField === "angle" ? "Stop angles · where the sweep changes" : "Stop positions · where the fade changes"}`,
       dataValue: locationField === "angle" ? "stop-angles" : "stop-positions",
       rows: [],
-      sections: locationRows.map((stopRows, index) => ({ title: `${index} ${stopRoles[index]} · ${property}-${index}-${locationField}`, dataValue: `stop-${index}-${locationField}`, rows: referenceRows(stopRows) })),
+      sections: locationRows.map(({ index, rows: stopRows }) => ({ title: `${index} ${stopRoles[index]} · ${property}-${index}-${locationField}`, dataValue: `stop-${index}-${locationField}`, rows: referenceRows(stopRows) })),
     },
   ];
 
-  appendResidualGroups(groups, rows, [...activatorRows, ...placementRows, ...colorRows.flat(), ...locationRows.flat()]);
+  appendResidualGroups(groups, rows, [...activatorRows, ...placementRows, ...colorRows.flatMap(({ rows: stopRows }) => stopRows), ...locationRows.flatMap(({ rows: stopRows }) => stopRows)]);
   return <TokenReferenceGroups anchorPrefix={`masking-${property}`} groups={groups} />;
 }
 
 export function MaskEdgesTokenReference({ supportedFormRows = [] }: { supportedFormRows?: readonly GeneratedGuidanceRow[] }) {
   const rows = withAdditionalRows(rowsForMasking("mask-edges"), supportedFormRows);
   const semanticRows = rows.filter((row) => !isGlobalKeywordValue(row.value));
-  const singleEdgeColorRows = semanticRows.filter((row) => /^mask-[trbl]-[01]-color:/.test(row.className));
-  const singleEdgePositionRows = semanticRows.filter((row) => /^mask-[trbl]-[01]-position:/.test(row.className));
-  const axisColorRows = semanticRows.filter((row) => /^mask-[xy]-[01]-color:/.test(row.className));
-  const axisPositionRows = semanticRows.filter((row) => /^mask-[xy]-[01]-position:/.test(row.className));
+  const singleEdgeColorRows = semanticRows.filter((row) => /^mask-[trbl]-[19]-color:/.test(row.className));
+  const singleEdgePositionRows = semanticRows.filter((row) => /^mask-[trbl]-[19]-position:/.test(row.className));
+  const axisColorRows = semanticRows.filter((row) => /^mask-[xy]-[19]-color:/.test(row.className));
+  const axisPositionRows = semanticRows.filter((row) => /^mask-[xy]-[19]-position:/.test(row.className));
   const groups: RuleReferenceGroup[] = [
     {
       title: "Single edges · t / r / b / l",
       dataValue: "single-edge-stops",
       rows: [],
       sections: [
-        { title: "Color · 0 first/from / 1 last/to", dataValue: "single-edge-colors", rows: referenceRows(singleEdgeColorRows) },
+        { title: "Color · 1 first/from / 9 last/to", dataValue: "single-edge-colors", rows: referenceRows(singleEdgeColorRows) },
         { title: "Position · defaults 0% / 100%", dataValue: "single-edge-positions", rows: referenceRows(singleEdgePositionRows) },
       ],
     },

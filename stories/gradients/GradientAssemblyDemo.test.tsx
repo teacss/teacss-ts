@@ -12,6 +12,9 @@ describe("Gradient assembly demos", () => {
 
     expect(countOccurrences(html, 'data-common-gradient-example-row=""')).toEqual(2);
     expect(html.includes(">common-gradient</h2>")).toEqual(true);
+    expect(html.includes("g-1 ... g-9 shared stops")).toEqual(true);
+    expect(html.includes("Index 1 defaults to 0%, index 5 to 50%, and index 9 to 100%; indexes 2 through 8 keep their tens-percentage defaults.")).toEqual(true);
+    expect(html.includes("g-0 ... g-9 shared stops")).toEqual(false);
     expect(html.includes('data-reference-group="shared-gradient-components"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="linear-direction"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="radial-shape-size"')).toEqual(true);
@@ -44,7 +47,7 @@ describe("Gradient assembly demos", () => {
     expect(html.includes('data-token="bg-g-to:right"')).toEqual(false);
     expect(html.includes('data-token="border-g-to:right"')).toEqual(false);
     expect(html.includes("bg-g:linear border-g:linear")).toEqual(true);
-    expect(html.includes("bg-g:linear border-g:linear g-0:none g-3-color:cyan-400 g-3-position:30% g-6-color:amber-400 g-6-position:60% g-9:none")).toEqual(true);
+    expect(html.includes("bg-g:linear border-g:linear g-1:none g-3-color:cyan-400 g-3-position:30% g-6-color:amber-400 g-6-position:60% g-9:none")).toEqual(true);
   });
 
   it("renders the background-gradient page with canonical examples and token reference groups", () => {
@@ -79,19 +82,19 @@ describe("Gradient assembly demos", () => {
     expect(countOccurrences(html, 'data-token="bg-g-5:none"')).toEqual(1);
     expect(html.includes('data-token="bg-linear"')).toEqual(false);
     expect(html.includes('aria-label="bg-from:')).toEqual(false);
-    expect(html.includes("bg-g:linear g-to:right g-0-color:teal-500 g-9-color:pink-500")).toEqual(true);
+    expect(html.includes("bg-g:linear g-to:right g-1-color:teal-500 g-9-color:pink-500")).toEqual(true);
     expect(html.includes("bg-g:conic g-from:0deg bg-g-from:45deg")).toEqual(true);
     expect(html.includes("bg-g:radial g-shape:ellipse bg-g-shape:circle g-at:center bg-g-at:top-right")).toEqual(true);
     expect(html.includes("bg-g:linear g-in:oklab bg-g-in:oklch-longer")).toEqual(true);
     expect(html.includes("g-5-position:50% bg-g-5-position:100%")).toEqual(true);
     expect(html.includes("g-5-angle:0deg bg-g-5-angle:180deg")).toEqual(true);
-    expect(html.includes("bg-g:linear g-0-color:teal-500 g-5-color:amber-400 g-5-position:50% bg-g-5:none g-9-color:pink-600")).toEqual(true);
+    expect(html.includes("bg-g:linear g-1-color:teal-500 g-5-color:amber-400 g-5-position:50% bg-g-5:none g-9-color:pink-600")).toEqual(true);
   });
 
   it("gives the transparent repeating radial example a contrasting base color", () => {
     const html = renderToStaticMarkup(<BackgroundGradientDemo />);
 
-    expect(html.includes("bg-g:repeating-radial bg-color:slate-950 g-shape:[circle_closest-side] g-at:[50%_75%] g-0-color:white g-9-color:transparent g-9-position:52%")).toEqual(true);
+    expect(html.includes("bg-g:repeating-radial bg-color:slate-950 g-shape:[circle_closest-side] g-at:[50%_75%] g-1-color:white g-9-color:transparent g-9-position:52%")).toEqual(true);
   });
 
   it("renders the border-gradient page with scoped overrides and slice-aware examples", () => {
@@ -159,6 +162,6 @@ describe("Gradient assembly demos", () => {
   it("uses opaque contrasting stops for the border repeating radial example", () => {
     const html = renderToStaticMarkup(<BorderGradientDemo />);
 
-    expect(html.includes("border-g:repeating-radial g-shape:[circle_closest-side] g-at:[50%_75%] g-0-color:white g-9-color:slate-950 g-9-position:52%")).toEqual(true);
+    expect(html.includes("border-g:repeating-radial g-shape:[circle_closest-side] g-at:[50%_75%] g-1-color:white g-9-color:slate-950 g-9-position:52%")).toEqual(true);
   });
 });

@@ -635,35 +635,35 @@ Reason: `nav-up/right/down/left` 是 CSS spatial navigation 的 property term,�
 
 ## Mask Edge Gradients
 
-`mask-x/y/t/r/b/l-from/to` 是 TeaCSS 自己定义的 edge mask family,但只保留 physical 方向,不增加 logical 方向。
+`mask-x/y/t/r/b/l-<stop>-<field>` 是 TeaCSS 自己定义的 edge mask family,但只保留 physical 方向,不增加 logical 方向。Stop 使用统一数字锚点：`1` 是 first，`9` 是 last。
 
 提供:
 
 ```txt
-mask-x-0-color:
-mask-x-0-position:
 mask-x-1-color:
 mask-x-1-position:
-mask-y-0-color:
-mask-y-0-position:
+mask-x-9-color:
+mask-x-9-position:
 mask-y-1-color:
 mask-y-1-position:
-mask-t-0-color:
-mask-t-0-position:
+mask-y-9-color:
+mask-y-9-position:
 mask-t-1-color:
 mask-t-1-position:
-mask-r-0-color:
-mask-r-0-position:
+mask-t-9-color:
+mask-t-9-position:
 mask-r-1-color:
 mask-r-1-position:
-mask-b-0-color:
-mask-b-0-position:
+mask-r-9-color:
+mask-r-9-position:
 mask-b-1-color:
 mask-b-1-position:
-mask-l-0-color:
-mask-l-0-position:
+mask-b-9-color:
+mask-b-9-position:
 mask-l-1-color:
 mask-l-1-position:
+mask-l-9-color:
+mask-l-9-position:
 ```
 
 不提供:

@@ -32,7 +32,7 @@ context-dependent guessing.
 | flexbox/grids/gutters | `flex-direction:row`, `flex:1`, `gap:4`, `gap-column:2`, `gap-row:4`, `rule-inset-junction:2`, `rule-row-inset-junction:[10%]`, `grid-columns:3`, `grid-area:[a]` |
 | alignments | `justify-content:center`, `align-items:center`, `place-self:end` |
 | fonts/typography/decorations/contents | `text:sm`, `font-weight:bold`, `text-color:red-800`, `underline`, `content:[attr(data-label)]` |
-| gradients | `bg-g:linear`, `border-g:conic`, `mask-g:radial`, `g-to:right`, `g-in:oklab`, `mask-g-at:center`, `g-0-color:teal-500`, `bg-g-5-position:50%`, `border-g-5-angle:180deg`, `mask-g-5:none` |
+| gradients | `bg-g:linear`, `border-g:conic`, `mask-g:radial`, `g-to:right`, `g-in:oklab`, `mask-g-at:center`, `g-1-color:teal-500`, `bg-g-5-position:50%`, `border-g-5-angle:180deg`, `mask-g-5:none` |
 | backgrounds/borders | `bg-color:red-500`, `bg-image:[url(/x.png)]`, `radius:2x`, `radius-ss:2x`, `corner-t:[12px_bevel]`, `corner-se:[12px_bevel]`, `border-s-width:2`, `border-color:red-500` |
 | shadows/graphics/svgs/filters/transforms | `box-shadow:md`, `will-change:transform`, `fill-color:red-500`, `blur:sm`, `scale:110` |
 | transitions/motions/animations | `transition:colors`, `duration:200`, `view-transition-name:card`, `animation:spin` |
@@ -54,7 +54,7 @@ The colon immediately after `g` selects a type (`mask-g:linear`); a dash after `
 Examples:
 
 ```txt
-bg-g:linear g-to:right g-0-color:teal-500 g-9-color:pink-500
+bg-g:linear g-to:right g-1-color:teal-500 g-9-color:pink-500
 bg-g:linear g-to:45deg g-in:oklab bg-g-to:left
 border-g:conic border-g-from:90deg border-g-5-angle:180deg
 border-g:conic border-g-in:oklch-longer
@@ -62,15 +62,15 @@ bg-g:linear g-to:$direction|[to_right]
 border-g:conic g-from:$from|[from_45deg] g-at:$at|[at_center]
 bg-g:radial g-shape:$shape|[circle_closest-side]
 border-g:linear g-in:$in|[in_oklab]
-mask-g:linear g-to:right g-0-color:black g-9-color:transparent
+mask-g:linear g-to:right g-1-color:black g-9-color:transparent
 mask-g:radial g-shape:circle g-at:center mask-g-at:top-right
-mask-g:conic g-from:90deg g-0-angle:0deg g-9-angle:360deg
-mask-g:linear g-0-color:black mask-g-5-position:50% mask-g-5:none g-9-color:transparent
+mask-g:conic g-from:90deg g-1-angle:0deg g-9-angle:360deg
+mask-g:linear g-1-color:black mask-g-5-position:50% mask-g-5:none g-9-color:transparent
 ```
 
 `g-to:` accepts either a side/corner direction, an angle, or a CSS variable containing the complete direction fragment (`to right` or `45deg`). All five component variables contain complete CSS grammar fragments: `to right`, `from 45deg`, `at center`, `circle closest-side`, or `in oklab`. Use bracket syntax for a multiword fallback, as shown above; incomplete explicit fallbacks do not match. `g-shape:` remains unsplit and contains only the radial shape/size fragment — never `at`, position, or `in`. Literal `g-in:` values select the interpolation color space and may include a hue method, such as `g-in:oklch-longer`.
 
-The surface-prefixed form overrides the matching shared component only for that surface. Indexed stop fields use `*-color:*`, `*-position:<length-percentage>`, `*-angle:<angle-percentage>`, and `*:none`. `position` serves linear/radial gradients; `angle` serves conic gradients. Percentage and CSS-variable positions stay in the explicitly named field. Indexes 0 and 9 are active by default at 0% and 100%; indexes 1 through 8 activate when a field is authored. Default stop colors are transparent on every surface, so a visible mask should explicitly author opaque and transparent colors.
+The surface-prefixed form overrides the matching shared component only for that surface. Indexed stop fields use `*-color:*`, `*-position:<length-percentage>`, `*-angle:<angle-percentage>`, and `*:none`. `position` serves linear/radial gradients; `angle` serves conic gradients. Percentage and CSS-variable positions stay in the explicitly named field. Generated gradients accept indexes 1 through 9. Indexes 1 and 9 are active by default at 0% and 100%; indexes 2 through 8 activate when a field is authored. Index 5 is the 50% middle anchor, while the other intermediate indexes keep their tens-percentage defaults. Default stop colors are transparent on every surface, so a visible mask should explicitly author opaque and transparent colors.
 
 Each `mask-g:*` token produces one `mask-image` layer. Multiple mask types are last-token-wins, and `mask-g:*` does not write `mask-composite`. The existing `mask-linear` / `mask-radial` / `mask-conic` multi-slot engine remains separate; mixing it with `mask-g:*` selects the later source family. Repeating `mask-g:*` types and future `mask-g-linear` / `mask-g-radial` / `mask-g-conic` multi-layer entries are not supported.
 
@@ -81,23 +81,23 @@ The old `g-space:*`, `*-offset:*`, removed `g-angle:*`, `mask-gradient:*`, and s
 The separate `mask-linear`, `mask-radial`, and `mask-conic` engine uses fixed local stop indexes with explicit fields. Linear and radial use `color` / `position`; conic uses `color` / `angle`:
 
 ```txt
-mask-linear mask-linear-0-color:black mask-linear-2-color:transparent
-mask-radial mask-radial-at:center mask-radial-0-color:black mask-radial-1-color:transparent mask-radial-1-position:50% mask-radial-2-color:black
-mask-conic mask-conic-at:center mask-conic-0-color:black mask-conic-1-color:transparent mask-conic-1-angle:180deg mask-conic-2-color:black
+mask-linear mask-linear-1-color:black mask-linear-9-color:transparent
+mask-radial mask-radial-at:center mask-radial-1-color:black mask-radial-5-color:transparent mask-radial-5-position:50% mask-radial-9-color:black
+mask-conic mask-conic-at:center mask-conic-1-color:black mask-conic-5-color:transparent mask-conic-5-angle:180deg mask-conic-9-color:black
 ```
 
-For these three families, `0` is the first endpoint, `1` is the optional middle stop, and `2` is the last endpoint. A two-stop mask uses `0` and `2`; index `1` activates only when one of its fields is authored. Do not use indexes above `2`, `none`, `from` / `via` / `to` stop spellings, or `position` for conic stop locations.
+For these three families, `1` is the first endpoint, `5` is the optional middle stop, and `9` is the last endpoint. A two-stop mask uses `1` and `9`; index `5` activates only when one of its fields is authored. Do not use other indexes, `none`, `from` / `via` / `to` stop spellings, or `position` for conic stop locations.
 
 Use only the bare `mask-linear`, `mask-radial`, and `mask-conic` setup activators. `mask-radial-at:*`, `mask-conic-at:*`, and the indexed stop fields remain supported. Value-bearing `mask-linear:<angle>`, `mask-radial:<shape|size>`, and `mask-conic:<angle>` setup shorthands are not supported because their token names do not identify the field being changed; no replacement setup aliases are provided.
 
 Directional edge masks use a smaller binary stop family:
 
 ```txt
-mask-t-0-color:black mask-t-0-position:20% mask-t-1-color:transparent mask-t-1-position:80%
-mask-x-0-color:transparent mask-x-1-color:black
+mask-t-1-color:black mask-t-1-position:20% mask-t-9-color:transparent mask-t-9-position:80%
+mask-x-1-color:transparent mask-x-9-color:black
 ```
 
-Edge indexes are only `0` and `1`. Directions are the physical single edges `t/r/b/l` and the physical pairs `x/y`; there are no logical-edge aliases or stop `2+`.
+Edge indexes are only `1` and `9`. Directions are the physical single edges `t/r/b/l` and the physical pairs `x/y`; there are no logical-edge aliases or middle stops.
 
 ## Colors
 
