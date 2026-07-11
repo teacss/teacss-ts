@@ -351,6 +351,9 @@ for (const [label, needle] of [
   ["font-size:[14px]", "font-size: 14px"],
   ["text-color:$color-foreground", "color: var(--color-foreground)"],
   ["line-height:[1.5]", "line-height: 1.5"],
+  ["mask-conic first stop registration", "@property --T-mask-conic-from-position"],
+  ["mask-conic middle stop registration", "@property --T-mask-conic-via-position"],
+  ["mask-conic last stop registration", "@property --T-mask-conic-to-position"],
 ]) {
   if (!downstreamCss.includes(needle)) invalidDownstreamCss.push(`${label}   missing after downstream CSS processing`);
 }
@@ -369,4 +372,4 @@ console.log(`✓ all ${sourceTokens.size} authored demo className tokens emit CS
 console.log(`✓ all ${renderedReferenceTokens.size} rendered demo reference tokens emit CSS`);
 console.log(`✓ all ${renderedClassTokens.size} rendered demo className tokens are valid and source-scanned when needed`);
 console.log(`✓ all ${tooltipCssCache.size} rendered demo tooltips match generated CSS`);
-console.log("✓ Storybook downstream CSS keeps shared text utilities");
+console.log("✓ Storybook downstream CSS keeps shared text utilities and mask stop registrations");

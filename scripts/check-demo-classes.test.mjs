@@ -31,4 +31,12 @@ describe("check-demo-classes script", () => {
 
     expect(source).toContain("__TEACSS_CHECK_DEMO_CLASSES_SUPPRESS_TOKEN_REFERENCE__");
   });
+
+  it("keeps conic stop registrations in the downstream CSS guard", () => {
+    const source = readFileSync("scripts/check-demo-classes.mjs", "utf8");
+
+    expect(source.includes("@property --T-mask-conic-from-position")).toEqual(true);
+    expect(source.includes("@property --T-mask-conic-via-position")).toEqual(true);
+    expect(source.includes("@property --T-mask-conic-to-position")).toEqual(true);
+  });
 });

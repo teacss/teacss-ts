@@ -52,7 +52,7 @@ const BASE_MASK_IMAGE: CSSObject = {
 const MASK_IMAGE_PROPERTIES = MASK_GRADIENTS.map((gradient) => defineProperty(`--T-mask-${gradient}`, { initialValue: MASK_INITIAL }));
 const MASK_STOP_INITIAL_POSITION: Record<MaskStop, string> = { from: "0%", via: "50%", to: "100%" };
 
-function createMaskStopProperties(prefix: string, stops: readonly MaskStop[], positionSyntax: "<length-percentage>" | "<angle-percentage>"): CSSValueInput[] {
+function createMaskStopProperties(prefix: string, stops: readonly MaskStop[], positionSyntax: "<length-percentage>" | "*"): CSSValueInput[] {
   return stops.flatMap((stop) => {
     const position = defineProperty(`${prefix}-${stop}-position`, { syntax: positionSyntax, initialValue: MASK_STOP_INITIAL_POSITION[stop] });
     const color = defineProperty(`${prefix}-${stop}-color`, { syntax: "<color>", initialValue: stop === "from" ? "black" : "transparent" });
@@ -68,7 +68,7 @@ function createGradientProperties(gradient: MaskGradient): CSSValueInput[] {
   if (gradient === "radial") properties.push(defineProperty("--T-mask-radial-shape", { initialValue: "ellipse" }), defineProperty("--T-mask-radial-size", { initialValue: "farthest-corner" }));
   if (gradient === "conic") properties.push(defineProperty("--T-mask-conic-at", { initialValue: "center" }));
   properties.push(gradient === "radial" ? defineProperty("--T-mask-radial-position", { initialValue: "center" }) : defineProperty(`--T-mask-${gradient}-position`, { syntax: "<angle>", initialValue: "0deg" }), defineProperty(`--T-mask-${gradient}-via-stops`));
-  properties.push(...createMaskStopProperties(`--T-mask-${gradient}`, MASK_STOP_BY_INDEX, gradient === "conic" ? "<angle-percentage>" : "<length-percentage>"));
+  properties.push(...createMaskStopProperties(`--T-mask-${gradient}`, MASK_STOP_BY_INDEX, gradient === "conic" ? "*" : "<length-percentage>"));
   return properties;
 }
 

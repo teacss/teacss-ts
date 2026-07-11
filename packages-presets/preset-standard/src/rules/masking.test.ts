@@ -171,6 +171,7 @@ describe("mask-conic indexed explicit stops", () => {
   assertRule("mask-conic-0-angle:0deg", `.mask-conic-0-angle\\:0deg{${BASE}${CONIC_STOPS}--T-mask-conic-from-position:0deg;}`);
   assertRule("mask-conic-1-color:transparent", `.mask-conic-1-color\\:transparent{${BASE}${CONIC_VIA}--T-mask-conic-via-color:transparent;}`);
   assertRule("mask-conic-1-angle:50%", `.mask-conic-1-angle\\:50\\%{${BASE}${CONIC_VIA}--T-mask-conic-via-position:50%;}`);
+  assertRule("mask-conic-1-angle:[calc(50%+10deg)]", `.mask-conic-1-angle\\:\\[calc\\(50\\%\\+10deg\\)\\]{${BASE}${CONIC_VIA}--T-mask-conic-via-position:calc(50% + 10deg);}`);
   assertRule("mask-conic-1-angle:$sweep|180deg", `.mask-conic-1-angle\\:\\$sweep\\|180deg{${BASE}${CONIC_VIA}--T-mask-conic-via-position:var(--sweep, 180deg);}`);
   assertRule("mask-conic-2-color:transparent", `.mask-conic-2-color\\:transparent{${BASE}${CONIC_STOPS}--T-mask-conic-to-color:transparent;}`);
   assertRule("mask-conic-2-angle:[1turn]", `.mask-conic-2-angle\\:\\[1turn\\]{${BASE}${CONIC_STOPS}--T-mask-conic-to-position:1turn;}`);
@@ -224,7 +225,7 @@ describe("mask edge indexed explicit stops", () => {
   assertRule("mask-x-0-color:20%", "");
 });
 
-describe("mask angle is a typed <angle> @property (interpolable)", () => {
+describe("mask custom property registrations", () => {
   it("linear/conic -position registered as <angle>", async () => {
     const linear = (await tester.properties("mask-linear")) ?? "";
     const conic = (await tester.properties("mask-conic")) ?? "";
@@ -235,9 +236,12 @@ describe("mask angle is a typed <angle> @property (interpolable)", () => {
     const radial = (await tester.properties("mask-radial-from:black")) ?? "";
     expect(radial).toContain('@property --T-mask-radial-position{syntax:"*"');
   });
-  it("conic indexed stop locations use <angle-percentage>", async () => {
+  it("conic indexed stop locations keep the full angle-percentage domain", async () => {
     const conic = (await tester.properties("mask-conic-1-angle:180deg")) ?? "";
-    expect(conic).toContain('@property --T-mask-conic-via-position{syntax:"<angle-percentage>"');
+    expect(conic.includes('@property --T-mask-conic-from-position{syntax:"*"')).toEqual(true);
+    expect(conic.includes('@property --T-mask-conic-via-position{syntax:"*"')).toEqual(true);
+    expect(conic.includes('@property --T-mask-conic-to-position{syntax:"*"')).toEqual(true);
+    expect(conic.includes('syntax:"<angle-percentage>"')).toEqual(false);
   });
 });
 
