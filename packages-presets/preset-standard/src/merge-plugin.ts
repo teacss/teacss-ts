@@ -4,6 +4,8 @@ const gradientKinds = new Set(["linear", "radial", "conic"]);
 const generatedGradientTypes = new Set(["linear", "radial", "conic", "repeating-linear", "repeating-radial", "repeating-conic"]);
 const radialShapes = new Set(["circle", "ellipse"]);
 const stopNames = new Set(["from", "via", "to"]);
+const typedStopIndexes: Record<string, string> = { from: "0", via: "1", to: "2" };
+const edgeStopIndexes: Record<string, string> = { from: "0", to: "1" };
 const maskEdgeSides: Record<string, string[]> = {
   x: ["left", "right"],
   y: ["top", "bottom"],
@@ -45,6 +47,39 @@ function isPositionStop(value: string | undefined): boolean {
   return value != null && (value.endsWith("%") || /^-?(?:\d+(?:\.\d+)?|\.\d+)$/.test(value));
 }
 
+interface MaskStopGroupInfo {
+  kind: string;
+  stop: string;
+  field: string;
+  sides?: string[];
+}
+
+function maskStopGroupInfo(token: MergerTokenView): MaskStopGroupInfo | null {
+  const parts = token.prefix.split("-");
+  if (parts[0] !== "mask") return null;
+  const kind = parts[1];
+
+  if (gradientKinds.has(kind)) {
+    if (stopNames.has(parts[2])) {
+      const position = isPositionStop(token.value);
+      return { kind, stop: typedStopIndexes[parts[2]], field: position ? (kind === "conic" ? "angle" : "position") : "color" };
+    }
+    if (/^[012]$/.test(parts[2])) {
+      const field = parts[3];
+      if ((kind === "conic" && (field === "color" || field === "angle")) || (kind !== "conic" && (field === "color" || field === "position"))) return { kind, stop: parts[2], field };
+    }
+    return null;
+  }
+
+  const sides = maskEdgeSides[kind];
+  if (!sides) return null;
+  if (edgeStopIndexes[parts[2]] != null) {
+    return { kind: "edge", sides, stop: edgeStopIndexes[parts[2]], field: isPositionStop(token.value) ? "position" : "color" };
+  }
+  if (/^[01]$/.test(parts[2]) && (parts[3] === "color" || parts[3] === "position")) return { kind: "edge", sides, stop: parts[2], field: parts[3] };
+  return null;
+}
+
 function generatedGradientGroup(token: MergerTokenView): string[] | null {
   const prefix = token.prefix;
   const value = token.value;
@@ -84,6 +119,14 @@ function maskGroup(token: MergerTokenView): string[] | null {
   if (token.prefix === "mask-image") return ["mask-image"];
   if (token.prefix === "mask-composite") return ["mask-composite"];
 
+  const stop = maskStopGroupInfo(token);
+  if (stop != null) {
+    const groups = ["mask-image", "mask-composite"];
+    if (stop.sides) groups.push(...stop.sides.map((side) => atom("mask", "edge", side, stop.stop, stop.field)));
+    else groups.push(atom("mask", stop.kind, stop.stop, stop.field));
+    return groups;
+  }
+
   const kind = parts[1];
   if (gradientKinds.has(kind)) {
     if (parts.length === 2) {
@@ -100,17 +143,6 @@ function maskGroup(token: MergerTokenView): string[] | null {
     }
 
     if ((kind === "radial" || kind === "conic") && parts[2] === "at") return ["mask-image", "mask-composite", atom("mask", kind, "at")];
-
-    if (stopNames.has(parts[2])) {
-      const position = isPositionStop(token.value);
-      return ["mask-image", "mask-composite", atom("mask", kind, parts[2], position ? "position" : "color")];
-    }
-  }
-
-  const sides = maskEdgeSides[kind];
-  if (sides && stopNames.has(parts[2])) {
-    const position = isPositionStop(token.value);
-    return ["mask-image", "mask-composite", ...sides.map((side) => atom("mask", "edge", side, parts[2], position ? "position" : "color"))];
   }
 
   return null;
@@ -127,7 +159,7 @@ function imageInfo(token: MergerTokenView): ImageInfo | null {
   if (prefix.startsWith("mask-")) {
     const parts = prefix.split("-");
     const kind = parts[1];
-    if ((gradientKinds.has(kind) && (parts.length === 2 || parts[2] === "at" || stopNames.has(parts[2]))) || (maskEdgeSides[kind] && stopNames.has(parts[2]))) {
+    if ((gradientKinds.has(kind) && (parts.length === 2 || parts[2] === "at")) || maskStopGroupInfo(token) != null) {
       return { namespace: "mask", kind: "multi-gradient" };
     }
   }
