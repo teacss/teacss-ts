@@ -127,6 +127,14 @@ export function number(str: string) {
   if (!Number.isNaN(num)) return round(num);
 }
 
+export function integer(str: string) {
+  if (/^-?\d+$/.test(str)) return str;
+}
+
+export function positiveInteger(str: string) {
+  if (/^[1-9]\d*$/.test(str)) return str;
+}
+
 export function percent(str: string) {
   if (str.endsWith("%")) return str;
   if (numberRE.test(str)) {

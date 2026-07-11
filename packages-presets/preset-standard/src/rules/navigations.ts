@@ -8,11 +8,6 @@ import type { Theme } from "../types";
  * spatial navigation, directional nav targets, and the screen-reader visibility
  * helpers (`sr:only` / `sr:visible`).
  */
-function resolveInteger(value: string): string | number | undefined {
-  const escaped = h.bracket.cssvar.global(value);
-  if (escaped != null) return escaped;
-  if (/^-?\d+$/.test(value)) return Number.parseInt(value, 10);
-}
 
 export const navigations: Rule<Theme>[] = [
   ...makeStaticRules("reading-flow", constants.readingFlowValues),
@@ -49,7 +44,7 @@ export const navigations: Rule<Theme>[] = [
     },
   }),
   [/^reading-flow:(.+)$/, ([, v]) => ({ "reading-flow": h.bracket.cssvar.global(v) }), { autocomplete: ["reading-flow:normal", "reading-flow:source-order", "reading-flow:grid-rows"] }],
-  [/^reading-order:(.+)$/, ([, v]) => ({ "reading-order": resolveInteger(v) }), { autocomplete: ["reading-order:<integer>"] }],
+  [/^reading-order:(.+)$/, ([, v]) => ({ "reading-order": h.bracket.cssvar.global.integer(v) }), { autocomplete: ["reading-order:<integer>"] }],
   [/^nav-(up|right|down|left):(.+)$/, ([, side, v]) => ({ [`nav-${side}`]: h.bracket.cssvar.global(v) }), { autocomplete: "nav-(up|right|down|left):[]" }],
   [/^spatial-navigation-contain:(.+)$/, ([, v]) => ({ "spatial-navigation-contain": h.bracket.cssvar.global(v) }), { autocomplete: ["spatial-navigation-contain:auto", "spatial-navigation-contain:contain"] }],
   [/^spatial-navigation-action:(.+)$/, ([, v]) => ({ "spatial-navigation-action": h.bracket.cssvar.global(v) }), { autocomplete: ["spatial-navigation-action:auto", "spatial-navigation-action:focus", "spatial-navigation-action:scroll"] }],

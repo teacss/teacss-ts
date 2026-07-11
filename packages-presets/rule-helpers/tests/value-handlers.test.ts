@@ -31,6 +31,15 @@ describe("value handlers (individual)", () => {
     expect(v.alpha("invalid")).toEqual(undefined);
   });
 
+  it("integer handlers reject fractional values and positiveInteger rejects zero", () => {
+    expect(v.integer("-2")).toEqual("-2");
+    expect(v.integer("0")).toEqual("0");
+    expect(v.integer("1.5")).toEqual(undefined);
+    expect(v.positiveInteger("1")).toEqual("1");
+    expect(v.positiveInteger("0")).toEqual(undefined);
+    expect(v.positiveInteger("-1")).toEqual(undefined);
+  });
+
   it("bracket: arbitrary values, css vars, rejects non-brackets", () => {
     expect(v.bracket("[10px]")).toBe("10px");
     expect(v.bracket("[--foo]")).toBe("var(--foo)");

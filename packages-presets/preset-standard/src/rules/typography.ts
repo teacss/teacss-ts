@@ -3,12 +3,6 @@ import * as constants from "../constants";
 import { h, makeStaticRules, resolveThemeVariable, wordBreakMap } from "../helpers";
 import type { Theme } from "../types";
 
-function positiveInteger(value: string): string | undefined {
-  const arbitrary = h.bracket.cssvar.global(value);
-  if (arbitrary != null) return arbitrary;
-  return /^[1-9]\d*$/.test(value) ? value : undefined;
-}
-
 function nonNegativeLength(value: string): string | undefined {
   const arbitrary = h.bracket.cssvar.global(value);
   if (arbitrary != null) return arbitrary;
@@ -122,8 +116,8 @@ export const typography: Rule<Theme>[] = [
   [/^hyphenate-character:(.+)$/, ([, s]) => ({ "hyphenate-character": s === "auto" ? "auto" : h.bracket.cssvar.global(s) }), { autocomplete: ["hyphenate-character:auto"] }],
   // hyphenate limit properties: zone takes a length-percentage; chars/lines use positive integer grammar.
   [/^hyphenate-limit-zone:(.+)$/, ([, s]) => ({ "hyphenate-limit-zone": h.bracket.cssvar.global.px(s) }), { autocomplete: "hyphenate-limit-zone:<num>" }],
-  [/^hyphenate-limit-chars:(.+)$/, ([, s]) => ({ "hyphenate-limit-chars": s === "auto" ? "auto" : positiveInteger(s) }), { autocomplete: ["hyphenate-limit-chars:auto", "hyphenate-limit-chars:<num>", "hyphenate-limit-chars:[]"] }],
-  [/^hyphenate-limit-lines:(.+)$/, ([, s]) => ({ "hyphenate-limit-lines": s === "no-limit" ? "no-limit" : positiveInteger(s) }), { autocomplete: ["hyphenate-limit-lines:no-limit", "hyphenate-limit-lines:<num>"] }],
+  [/^hyphenate-limit-chars:(.+)$/, ([, s]) => ({ "hyphenate-limit-chars": s === "auto" ? "auto" : h.bracket.cssvar.global.positiveInteger(s) }), { autocomplete: ["hyphenate-limit-chars:auto", "hyphenate-limit-chars:<num>", "hyphenate-limit-chars:[]"] }],
+  [/^hyphenate-limit-lines:(.+)$/, ([, s]) => ({ "hyphenate-limit-lines": s === "no-limit" ? "no-limit" : h.bracket.cssvar.global.positiveInteger(s) }), { autocomplete: ["hyphenate-limit-lines:no-limit", "hyphenate-limit-lines:<num>"] }],
   [/^hyphenate-limit-last:(.+)$/, ([, s]) => ({ "hyphenate-limit-last": h.bracket.cssvar.global(s) }), { autocomplete: ["hyphenate-limit-last:(none|always|column|page|spread)"] }],
   // tab-size: `tab-size:`. W3C `<number> | <length>` + globals; bare number → unitless integer, length passthrough; `[…]`/`$var`/globals.
   [/^tab-size:(.+)$/, ([, s]) => ({ "tab-size": h.bracket.cssvar.global.number.rem(s) }), { autocomplete: "tab-size:<num>" }],
