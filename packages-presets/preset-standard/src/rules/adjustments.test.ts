@@ -186,7 +186,6 @@ describe("v00.52 UI interaction properties", () => {
   assertRule("window-drag:$drag", ".window-drag\\:\\$drag{window-drag:var(--drag);}");
   assertRule("window-drag:inherit", ".window-drag\\:inherit{window-drag:inherit;}");
   assertRule("window-drag:auto", "");
-
 });
 
 describe("merge behavior", () => {
