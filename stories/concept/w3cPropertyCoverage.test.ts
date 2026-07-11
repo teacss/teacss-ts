@@ -1,6 +1,16 @@
 import { describe, expect, it } from "bun:test";
 import { w3cPropertyCoverageGroups, w3cPropertyCoverageSummary } from "./w3cPropertyCoverage";
 
+describe("W3C display coverage", () => {
+  it("uses the public d: prefix", () => {
+    const display = w3cPropertyCoverageGroups.find((group) => group.module === "css-display-3")?.rows.find((row) => row.property === "display");
+
+    expect(display?.syntax).toEqual(["d:"]);
+    expect(display?.note.includes("`d:`")).toEqual(true);
+    expect(display?.note.includes("`display:`")).toEqual(false);
+  });
+});
+
 describe("W3C mask-border coverage", () => {
   it("marks the removed mask-border family as Not provided", () => {
     const masking = w3cPropertyCoverageGroups.find((group) => group.module === "css-masking-1");
