@@ -16,7 +16,7 @@ export { cssNamedColors };
 /**
  * Resolve a gradient/mask stop's color portion (`<color>[/NN]`) → a CSS color with any opacity
  * applied, or `undefined` if it doesn't resolve to a color (so the caller treats it as a position).
- * Shared by generated gradient and typed mask stop parsers.
+ * Shared by the background-gradient and mask-gradient stop parsers.
  */
 export function resolveStopColor(val: string, theme: Theme): string | undefined {
   const [colorPart, opacity] = splitOpacity(val);

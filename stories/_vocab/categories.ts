@@ -59,6 +59,7 @@ const borderShapeValues = [...c.borderShapeValues, "[circle(50%)]", "[circle(50%
 const percentRamp = ["0", "5", "10", "20", "25", "30", "40", "50", "60", "70", "75", "80", "90", "95", "100"];
 const animationNames = Object.keys(animation.keyframes);
 const gradientTypeValues = ["linear", "radial", "conic", "repeating-linear", "repeating-radial", "repeating-conic"] as const;
+const maskGradientTypeValues = ["linear", "radial", "conic"] as const;
 const gradientToValues = ["top", "right", "bottom", "left", "top-left", "top-right", "bottom-left", "bottom-right"] as const;
 const gradientAtValues = ["center", "top", "right", "bottom", "left", "top-left", "top-right", "bottom-left", "bottom-right", "[50%_75%]", "$at"] as const;
 const gradientAngleValues = ["0deg", "45deg", "-45deg", "0.5turn", "100grad"] as const;
@@ -228,6 +229,20 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "border-gradient", prefixes: gradientStopAnglePrefixes.map((prefix) => `border-${prefix}`), values: gradientStopAngleValues },
     { property: "border-gradient", prefixes: gradientStopPrefixes, values: ["none"] },
     { property: "border-gradient", prefixes: gradientStopPrefixes.map((prefix) => `border-${prefix}`), values: ["none"] },
+    { property: "mask-gradient", prefixes: ["mask-g"], values: maskGradientTypeValues },
+    { property: "mask-gradient", prefixes: ["g-to", "mask-g-to"], values: gradientDirectionValues },
+    { property: "mask-gradient", prefixes: ["g-from", "mask-g-from"], values: gradientFromValues },
+    { property: "mask-gradient", prefixes: ["g-at", "mask-g-at"], values: gradientAtValues },
+    { property: "mask-gradient", prefixes: ["g-shape", "mask-g-shape"], values: gradientShapeValues },
+    { property: "mask-gradient", prefixes: ["g-in", "mask-g-in"], values: gradientSpaceValues },
+    { property: "mask-gradient", prefixes: gradientStopColorPrefixes, values: gradientStopColorValues },
+    { property: "mask-gradient", prefixes: gradientStopColorPrefixes.map((prefix) => `mask-${prefix}`), values: gradientStopColorValues },
+    { property: "mask-gradient", prefixes: gradientStopPositionPrefixes, values: gradientStopPositionValues },
+    { property: "mask-gradient", prefixes: gradientStopPositionPrefixes.map((prefix) => `mask-${prefix}`), values: gradientStopPositionValues },
+    { property: "mask-gradient", prefixes: gradientStopAnglePrefixes, values: gradientStopAngleValues },
+    { property: "mask-gradient", prefixes: gradientStopAnglePrefixes.map((prefix) => `mask-${prefix}`), values: gradientStopAngleValues },
+    { property: "mask-gradient", prefixes: gradientStopPrefixes, values: ["none"] },
+    { property: "mask-gradient", prefixes: gradientStopPrefixes.map((prefix) => `mask-${prefix}`), values: ["none"] },
   ],
 
   backgrounds: [

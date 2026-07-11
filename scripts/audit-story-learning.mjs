@@ -31,7 +31,7 @@ const companionStories = [
     exportName: "CommonGradient",
     displayName: "common-gradient",
     profile: "reference",
-    requiredText: ["g-* shared components", "g-1 ... g-9 shared stops", "background and border gradients"],
+    requiredText: ["g-* shared components", "g-1 ... g-9 shared stops", "background, border, and mask gradients"],
     minimumMarkers: [{ marker: "data-common-gradient-example-row", count: 2 }],
   },
   {
