@@ -24,6 +24,7 @@ export type RuleGuidanceRow = {
 export type RuleReferenceSubgroup = {
   title: string;
   rows: readonly RuleGuidanceRow[];
+  adaptiveColumns?: boolean;
   dataValue?: string;
   hideTitle?: boolean;
   tokenColumns?: number;
@@ -32,6 +33,7 @@ export type RuleReferenceSubgroup = {
 export type RuleReferenceGroup = {
   title: string;
   rows: readonly RuleGuidanceRow[];
+  adaptiveColumns?: boolean;
   sections?: readonly RuleReferenceSubgroup[];
   dataValue?: string;
   hideTitle?: boolean;
@@ -80,6 +82,16 @@ const referenceCss = `
   .rr-token-list[data-token-columns] {
     grid-template-columns: minmax(0, max-content);
   }
+}
+
+.rr-token-list[data-token-layout="adaptive"] {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+}
+
+.rr-token-list[data-token-layout="adaptive"] .rg-token {
+  overflow-wrap: normal;
+  white-space: nowrap;
+  word-break: normal;
 }
 `;
 const anchorName = (name: string) => ({ anchorName: name }) as unknown as CSSProperties;
@@ -269,12 +281,12 @@ function StaticRuleToken({ className }: { className: string }) {
   );
 }
 
-function RuleReferenceTokenList({ anchorPrefix, groupIndex, rows, sectionIndex, tokenColumns }: { anchorPrefix: string; groupIndex: number; rows: readonly RuleGuidanceRow[]; sectionIndex?: number; tokenColumns?: number }) {
+function RuleReferenceTokenList({ adaptiveColumns, anchorPrefix, groupIndex, rows, sectionIndex, tokenColumns }: { adaptiveColumns?: boolean; anchorPrefix: string; groupIndex: number; rows: readonly RuleGuidanceRow[]; sectionIndex?: number; tokenColumns?: number }) {
   const anchorPart = sectionIndex == null ? `${groupIndex}` : `${groupIndex}-${sectionIndex}`;
   const tokenListClassName = tokenColumns ? `rr-token-list ${referenceTokenListClassName} ${referenceTokenGridClassName}` : `rr-token-list ${referenceTokenListClassName}`;
 
   return (
-    <div className={tokenListClassName} style={tokenColumns ? referenceTokenGridStyle(tokenColumns) : undefined} data-token-columns={tokenColumns}>
+    <div className={tokenListClassName} style={tokenColumns ? referenceTokenGridStyle(tokenColumns) : undefined} data-token-columns={tokenColumns} data-token-layout={adaptiveColumns ? "adaptive" : undefined}>
       {rows.map((row, rowIndex) => {
         const anchor = `--rr-${anchorPrefix}-${anchorPart}-${rowIndex}`;
         const tooltipId = `rr-${anchorPrefix}-${anchorPart}-${rowIndex}`;
@@ -305,12 +317,12 @@ export function RuleReferenceSection({ groups, anchorPrefix, groupDataAttribute 
                   {group.sections.map((section, sectionIndex) => (
                     <div key={`${section.title}-${sectionIndex}`} className={referenceSubgroupClassName} data-reference-subgroup={section.dataValue ?? section.title}>
                       {section.hideTitle ? null : <p className={referenceSubgroupTitleClassName}>{section.title}</p>}
-                      <RuleReferenceTokenList anchorPrefix={anchorPrefix} groupIndex={groupIndex} rows={section.rows} sectionIndex={sectionIndex} tokenColumns={section.tokenColumns ?? group.tokenColumns} />
+                      <RuleReferenceTokenList adaptiveColumns={section.adaptiveColumns ?? group.adaptiveColumns} anchorPrefix={anchorPrefix} groupIndex={groupIndex} rows={section.rows} sectionIndex={sectionIndex} tokenColumns={section.tokenColumns ?? group.tokenColumns} />
                     </div>
                   ))}
                 </div>
               ) : (
-                <RuleReferenceTokenList anchorPrefix={anchorPrefix} groupIndex={groupIndex} rows={group.rows} tokenColumns={group.tokenColumns} />
+                <RuleReferenceTokenList adaptiveColumns={group.adaptiveColumns} anchorPrefix={anchorPrefix} groupIndex={groupIndex} rows={group.rows} tokenColumns={group.tokenColumns} />
               )}
             </fieldset>
           );

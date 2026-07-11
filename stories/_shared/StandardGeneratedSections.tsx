@@ -344,6 +344,7 @@ function StandardGeneratedColorTokenReference({ anchorPrefix, groupDataAttribute
   const globalRows = nonPaletteRows.filter((row) => isGlobalKeywordValue(row.value));
   const paletteGroups: RuleReferenceGroup[] = Array.from(palettes, ([family, familyRows]) => ({
     title: family,
+    adaptiveColumns: true,
     dataValue: family,
     hideTitle: true,
     tokenColumns: 6,

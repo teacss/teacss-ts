@@ -32,6 +32,8 @@ describe("StandardGeneratedTokenReference", () => {
     expect(html.includes('data-reference-group="red"')).toEqual(true);
     expect(html.includes('data-reference-group="blue"')).toEqual(true);
     expect(html.includes('data-token-columns="6"')).toEqual(true);
+    expect(html.includes('data-token-layout="adaptive"')).toEqual(true);
+    expect(html.includes("repeat(auto-fit, minmax(min(100%, 13rem), 1fr))")).toEqual(true);
     expect(html.includes(">CSS color keywords</p>")).toEqual(true);
     expect(html.includes("text-color:aliceblue")).toEqual(true);
     expect(html.includes(">Supported forms</p>")).toEqual(true);
