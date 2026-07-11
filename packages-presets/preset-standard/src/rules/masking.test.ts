@@ -194,6 +194,13 @@ describe("mask-conic indexed explicit stops", () => {
   assertRule("mask-conic-0-color:180deg", "");
 });
 
+describe("mask placement emission order", () => {
+  it("keeps radial placement before conic placement", async () => {
+    const css = await tester.rule(new Set(["mask-conic-at:center", "mask-radial-at:center"]));
+    expect(css).toEqual(".mask-radial-at\\:center{--T-mask-radial-position:center;}.mask-conic-at\\:center{--T-mask-conic-at:center;}");
+  });
+});
+
 describe("mask edge masks (mask-t/r/b/l — from & to, color & position)", () => {
   assertRule("mask-t-from:50%", `.mask-t-from\\:50\\%{${BASE}${EDGE}${TOP}--T-mask-top-from-position:50%;}`);
   assertRule("mask-t-to:30%", `.mask-t-to\\:30\\%{${BASE}${EDGE}${TOP}--T-mask-top-to-position:30%;}`);
