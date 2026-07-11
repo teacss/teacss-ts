@@ -1,6 +1,6 @@
-# Mask stops use fixed indexes and explicit fields
+# Mask stops use fixed indexes; typed mask setup is bare-only
 
-Status: accepted and implemented through expand/migrate; legacy alias contract is pending.
+Status: accepted and implemented; value-bearing typed setup shorthands are removed, while the legacy stop alias contract remains pending.
 
 ## Decision
 
@@ -16,6 +16,12 @@ mask-t-0-color:black mask-t-0-position:20% mask-t-1-color:transparent mask-t-1-p
 ```
 
 Fields own separate value domains and merge identities. `$var` and arbitrary values no longer require color/location inference in canonical tokens. Conic stop variables use `<angle-percentage>` registration; their existing internal names, defaults, gradient assembly, layer order, and composite behavior remain unchanged.
+
+## Activation contract
+
+The typed gradient setup tokens are only the bare `mask-linear`, `mask-radial`, and `mask-conic` activators. `mask-radial-at:<position>`, `mask-conic-at:<position>`, and the indexed stop fields remain supported.
+
+`mask-linear:<angle>`, `mask-radial:<shape|size>`, and `mask-conic:<angle>` are removed. A value-bearing setup token did not name the direction, shape, size, or start-angle field it changed, so it was not predictable from the token alone. No replacement alias was introduced.
 
 ## Migration state
 

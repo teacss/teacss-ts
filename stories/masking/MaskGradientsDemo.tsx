@@ -44,7 +44,6 @@ const linearSupportedRows = [
 ] as const;
 
 const radialSupportedRows = [
-  maskReferenceRow("mask-radial:[120px]", "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-radial:radial-gradient(var(--T-mask-radial-stops, var(--T-mask-radial-size)));--T-mask-radial-size:120px;", "Uses bracket syntax for an exact radial mask size."),
   maskReferenceRow(
     "mask-radial-1-color:$mid|black",
     "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-radial-via-stops:var(--T-mask-radial-shape) var(--T-mask-radial-size) at var(--T-mask-radial-position), var(--T-mask-radial-from-color) var(--T-mask-radial-from-position), var(--T-mask-radial-via-color) var(--T-mask-radial-via-position), var(--T-mask-radial-to-color) var(--T-mask-radial-to-position);--T-mask-radial-stops:var(--T-mask-radial-via-stops);--T-mask-radial:radial-gradient(var(--T-mask-radial-stops));--T-mask-radial-via-color:var(--mid, black);",
@@ -58,11 +57,6 @@ const radialSupportedRows = [
 ] as const;
 
 const conicSupportedRows = [
-  maskReferenceRow(
-    "mask-conic:[0.25turn]",
-    "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic:conic-gradient(var(--T-mask-conic-stops, var(--T-mask-conic-position)));--T-mask-conic-position:0.25turn;",
-    "Uses bracket syntax for an exact conic start angle.",
-  ),
   maskReferenceRow(
     "mask-conic-1-color:$sweep|black",
     "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic-via-stops:from var(--T-mask-conic-position) at var(--T-mask-conic-at), var(--T-mask-conic-from-color) var(--T-mask-conic-from-position), var(--T-mask-conic-via-color) var(--T-mask-conic-via-position), var(--T-mask-conic-to-color) var(--T-mask-conic-to-position);--T-mask-conic-stops:var(--T-mask-conic-via-stops);--T-mask-conic:conic-gradient(var(--T-mask-conic-stops));--T-mask-conic-via-color:var(--sweep, black);",
@@ -125,52 +119,41 @@ const edgeSupportedRows = [
 
 const linearGroups: readonly MaskExampleGroup[] = [
   {
-    title: "Gradient direction",
-    note: "Use unitless angles for degrees, or bracket syntax when the angle needs an explicit CSS unit.",
-    samples: [
-      <MaskSample key="linear-90" className="mask-linear:90 mask-linear-0-color:black mask-linear-2-color:transparent" label="mask-linear:90 mask-linear-0-color:black mask-linear-2-color:transparent" />,
-      <MaskSample key="linear-0" className="mask-linear:0 mask-linear-0-color:black mask-linear-2-color:transparent" label="mask-linear:0 mask-linear-0-color:black mask-linear-2-color:transparent" />,
-      <MaskSample key="linear-45" className="mask-linear:45 mask-linear-0-color:black mask-linear-2-color:transparent" label="mask-linear:45 mask-linear-0-color:black mask-linear-2-color:transparent" />,
-      <MaskSample key="linear-turn" className="mask-linear:[0.5turn] mask-linear-0-color:black mask-linear-2-color:transparent" label="mask-linear:[0.5turn] mask-linear-0-color:black mask-linear-2-color:transparent" />,
-    ],
+    title: "Default layer",
+    note: "Use the bare token to enable the default linear mask, then set visibility with explicit indexed stop fields.",
+    samples: [<MaskSample key="linear-default" className="mask-linear mask-linear-0-color:black mask-linear-2-color:transparent" label="mask-linear mask-linear-0-color:black mask-linear-2-color:transparent" />],
   },
   {
     title: "Stop colors",
     note: "Black, white, currentColor, arbitrary colors, and CSS variables all become gradient stops. In masks, alpha decides what remains visible.",
     samples: [
-      <MaskSample key="linear-var" className="mask-linear:90 mask-linear-0-color:$fade|black mask-linear-2-color:transparent" label="mask-linear-0-color:$fade|black" />,
-      <MaskSample key="linear-arbitrary" className="mask-linear:90 mask-linear-0-color:[rgba(0,0,0,.85)] mask-linear-2-color:transparent" label="mask-linear-0-color:[rgba(0,0,0,.85)]" />,
+      <MaskSample key="linear-var" className="mask-linear mask-linear-0-color:$fade|black mask-linear-2-color:transparent" label="mask-linear-0-color:$fade|black" />,
+      <MaskSample key="linear-arbitrary" className="mask-linear mask-linear-0-color:[rgba(0,0,0,.85)] mask-linear-2-color:transparent" label="mask-linear-0-color:[rgba(0,0,0,.85)]" />,
     ],
   },
   {
     title: "Stop positions",
     note: "Color stops and position stops are separate tokens, so you can pin the middle or final fade point independently.",
     samples: [
-      <MaskSample key="linear-via-position" className="mask-linear:90 mask-linear-0-color:transparent mask-linear-1-color:black mask-linear-1-position:50% mask-linear-2-color:transparent" label="mask-linear-1-color:black mask-linear-1-position:50%" />,
-      <MaskSample key="linear-to-position" className="mask-linear:90 mask-linear-0-color:black mask-linear-2-color:transparent mask-linear-2-position:70%" label="mask-linear-2-color:transparent mask-linear-2-position:70%" />,
-      <MaskSample key="linear-three-stop" className="mask-linear:90 mask-linear-0-color:transparent mask-linear-1-color:black mask-linear-2-color:transparent" label="mask-linear-0-color:transparent mask-linear-1-color:black mask-linear-2-color:transparent" />,
+      <MaskSample key="linear-via-position" className="mask-linear mask-linear-0-color:transparent mask-linear-1-color:black mask-linear-1-position:50% mask-linear-2-color:transparent" label="mask-linear-1-color:black mask-linear-1-position:50%" />,
+      <MaskSample key="linear-to-position" className="mask-linear mask-linear-0-color:black mask-linear-2-color:transparent mask-linear-2-position:70%" label="mask-linear-2-color:transparent mask-linear-2-position:70%" />,
+      <MaskSample key="linear-three-stop" className="mask-linear mask-linear-0-color:transparent mask-linear-1-color:black mask-linear-2-color:transparent" label="mask-linear-0-color:transparent mask-linear-1-color:black mask-linear-2-color:transparent" />,
     ],
   },
 ];
 
 const radialGroups: readonly MaskExampleGroup[] = [
   {
-    title: "Shape and reach",
-    note: "Use the bare token for the default radial mask, shape keywords for circle or ellipse, size keywords for reach, and bracket syntax for exact sizes.",
-    samples: [
-      <MaskSample key="radial-default" className="mask-radial mask-radial-0-color:black mask-radial-2-color:transparent" label="mask-radial mask-radial-0-color:black mask-radial-2-color:transparent" />,
-      <MaskSample key="radial-circle" className="mask-radial:circle mask-radial-0-color:black mask-radial-2-color:transparent" label="mask-radial:circle mask-radial-0-color:black mask-radial-2-color:transparent" />,
-      <MaskSample key="radial-closest" className="mask-radial:closest-side mask-radial-0-color:black mask-radial-2-color:transparent" label="mask-radial:closest-side mask-radial-0-color:black mask-radial-2-color:transparent" />,
-      <MaskSample key="radial-farthest" className="mask-radial:farthest-corner mask-radial-0-color:black mask-radial-2-color:transparent" label="mask-radial:farthest-corner mask-radial-0-color:black mask-radial-2-color:transparent" />,
-      <MaskSample key="radial-size" className="mask-radial:circle mask-radial:[120px] mask-radial-0-color:black mask-radial-2-color:transparent" label="mask-radial:circle mask-radial:[120px] mask-radial-0-color:black mask-radial-2-color:transparent" />,
-    ],
+    title: "Default layer",
+    note: "Use the bare token to enable the default radial mask, then set its center and stops with explicitly named fields.",
+    samples: [<MaskSample key="radial-default" className="mask-radial mask-radial-0-color:black mask-radial-2-color:transparent" label="mask-radial mask-radial-0-color:black mask-radial-2-color:transparent" />],
   },
   {
     title: "Center position",
     note: "Move the radial origin with mask-radial-at when the visible area should grow from a corner or edge.",
     samples: [
-      <MaskSample key="radial-top-left" className="mask-radial:circle mask-radial-at:top-left mask-radial-0-color:black mask-radial-2-color:transparent" label="mask-radial-at:top-left" />,
-      <MaskSample key="radial-bottom-right" className="mask-radial:circle mask-radial-at:bottom-right mask-radial-0-color:black mask-radial-2-color:transparent" label="mask-radial-at:bottom-right" />,
+      <MaskSample key="radial-top-left" className="mask-radial mask-radial-at:top-left mask-radial-0-color:black mask-radial-2-color:transparent" label="mask-radial-at:top-left" />,
+      <MaskSample key="radial-bottom-right" className="mask-radial mask-radial-at:bottom-right mask-radial-0-color:black mask-radial-2-color:transparent" label="mask-radial-at:bottom-right" />,
     ],
   },
   {
@@ -185,12 +168,10 @@ const radialGroups: readonly MaskExampleGroup[] = [
 
 const conicGroups: readonly MaskExampleGroup[] = [
   {
-    title: "Angle and pivot",
-    note: "Use conic angles to rotate the sweep and mask-conic-at to move the pivot point.",
+    title: "Default layer and pivot",
+    note: "Use the bare token for the default conic mask and mask-conic-at to move its pivot point.",
     samples: [
       <MaskSample key="conic-default" className="mask-conic mask-conic-0-color:black mask-conic-2-color:transparent" label="mask-conic mask-conic-0-color:black mask-conic-2-color:transparent" />,
-      <MaskSample key="conic-90" className="mask-conic:90 mask-conic-0-color:black mask-conic-2-color:transparent" label="mask-conic:90 mask-conic-0-color:black mask-conic-2-color:transparent" />,
-      <MaskSample key="conic-turn" className="mask-conic:[0.25turn] mask-conic-0-color:black mask-conic-2-color:transparent" label="mask-conic:[0.25turn] mask-conic-0-color:black mask-conic-2-color:transparent" />,
       <MaskSample key="conic-top-left" className="mask-conic mask-conic-at:top-left mask-conic-0-color:black mask-conic-2-color:transparent" label="mask-conic-at:top-left" />,
       <MaskSample key="conic-bottom-right" className="mask-conic mask-conic-at:bottom-right mask-conic-0-color:black mask-conic-2-color:transparent" label="mask-conic-at:bottom-right" />,
     ],
@@ -238,7 +219,7 @@ export function MaskLinearDemo() {
     <DemoCanvasWithReference
       title="mask-linear"
       intro="Linear gradient mask: fades an element's pixels along a straight line. The stop tokens set alpha: black, white, and current keep pixels; transparent hides them."
-      examplesNote="Core linear mask forms: direction, stop colors, value-side variables, arbitrary colors, and stop positions."
+      examplesNote="Core linear mask forms: the bare activator, stop colors, value-side variables, arbitrary colors, and stop positions."
       reference={<MaskTokenReference property="mask-linear" cssColorKeywordValues={colorStopKeywords} supportedFormRows={linearSupportedRows} />}
       referenceNote="CSS color keywords and TeaCSS-supported forms for linear mask gradients."
     >
@@ -251,12 +232,10 @@ export function MaskRadialDemo() {
   return (
     <DemoCanvasWithReference
       title="mask-radial"
-      intro="Radial gradient mask: fades outward from a center point. Shape, size, center, and stop tokens combine into one radial mask layer."
-      examplesNote="Core radial mask forms: shape and size, center position, value-side variables, and ring stops."
-      reference={
-        <MaskTokenReference property="mask-radial" cssColorKeywordValues={colorStopKeywords} cssKeywordValues={["circle", "ellipse", "closest-side", "farthest-corner", "top", "bottom", "left", "right", "center", "top-left", "top-right", "bottom-left", "bottom-right"]} supportedFormRows={radialSupportedRows} />
-      }
-      referenceNote="CSS keywords, CSS color keywords, and TeaCSS-supported forms for radial mask gradients."
+      intro="Radial gradient mask: fades outward from a center point. The bare activator, center, and stop tokens combine into one radial mask layer."
+      examplesNote="Core radial mask forms: the bare activator, center position, value-side variables, and ring stops."
+      reference={<MaskTokenReference property="mask-radial" cssColorKeywordValues={colorStopKeywords} cssKeywordValues={["top", "bottom", "left", "right", "center", "top-left", "top-right", "bottom-left", "bottom-right"]} supportedFormRows={radialSupportedRows} />}
+      referenceNote="CSS position keywords, CSS color keywords, and TeaCSS-supported forms for radial mask gradients."
     >
       <MaskCoreExamples groups={radialGroups} />
     </DemoCanvasWithReference>
@@ -267,10 +246,10 @@ export function MaskConicDemo() {
   return (
     <DemoCanvasWithReference
       title="mask-conic"
-      intro="Conic gradient mask: opacity sweeps around a center point like a clock hand. Angle, pivot, and stop positions choose where visibility changes."
-      examplesNote="Core conic mask forms: sweep angle, pivot position, value-side variables, and stop positions."
+      intro="Conic gradient mask: opacity sweeps around a center point like a clock hand. The pivot and explicit stop angles choose where visibility changes."
+      examplesNote="Core conic mask forms: the bare activator, pivot position, value-side variables, and stop angles."
       reference={<MaskTokenReference property="mask-conic" cssColorKeywordValues={colorStopKeywords} cssKeywordValues={["top", "bottom", "left", "right", "center", "top-left", "top-right", "bottom-left", "bottom-right"]} supportedFormRows={conicSupportedRows} />}
-      referenceNote="CSS keywords, CSS color keywords, and TeaCSS-supported forms for conic mask gradients."
+      referenceNote="CSS position keywords, CSS color keywords, and TeaCSS-supported forms for conic mask gradients."
     >
       <MaskCoreExamples groups={conicGroups} />
     </DemoCanvasWithReference>

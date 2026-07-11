@@ -81,12 +81,14 @@ The old `g-space:*`, `*-offset:*`, removed `g-angle:*`, `mask-gradient:*`, and s
 The separate `mask-linear`, `mask-radial`, and `mask-conic` engine uses fixed local stop indexes with explicit fields. Linear and radial use `color` / `position`; conic uses `color` / `angle`:
 
 ```txt
-mask-linear:90 mask-linear-0-color:black mask-linear-2-color:transparent
-mask-radial:circle mask-radial-0-color:black mask-radial-1-color:transparent mask-radial-1-position:50% mask-radial-2-color:black
-mask-conic mask-conic-0-color:black mask-conic-1-color:transparent mask-conic-1-angle:180deg mask-conic-2-color:black
+mask-linear mask-linear-0-color:black mask-linear-2-color:transparent
+mask-radial mask-radial-at:center mask-radial-0-color:black mask-radial-1-color:transparent mask-radial-1-position:50% mask-radial-2-color:black
+mask-conic mask-conic-at:center mask-conic-0-color:black mask-conic-1-color:transparent mask-conic-1-angle:180deg mask-conic-2-color:black
 ```
 
 For these three families, `0` is the first endpoint, `1` is the optional middle stop, and `2` is the last endpoint. A two-stop mask uses `0` and `2`; index `1` activates only when one of its fields is authored. Do not use indexes above `2`, `none`, `from` / `via` / `to` stop spellings, or `position` for conic stop locations.
+
+Use only the bare `mask-linear`, `mask-radial`, and `mask-conic` setup activators. `mask-radial-at:*`, `mask-conic-at:*`, and the indexed stop fields remain supported. Value-bearing `mask-linear:<angle>`, `mask-radial:<shape|size>`, and `mask-conic:<angle>` setup shorthands are not supported because their token names do not identify the field being changed; no replacement setup aliases are provided.
 
 Directional edge masks use a smaller binary stop family:
 

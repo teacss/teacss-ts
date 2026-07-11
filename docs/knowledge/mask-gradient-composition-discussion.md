@@ -1,6 +1,6 @@
 # Mask 渐变可组合讨论
 
-> 状态：讨论中；stop canonical syntax 已按 [`v00.56-mask-stop-explicit-fields.md`](../specs/v00.56-mask-stop-explicit-fields.md) 完成 expand/migrate，旧 alias 的 contract 尚待单独批准；多层 composition 仍未定稿。
+> 状态：讨论中；stop canonical syntax 已按 [`v00.56-mask-stop-explicit-fields.md`](../specs/v00.56-mask-stop-explicit-fields.md) 完成 expand/migrate，value-bearing typed setup shorthand 已批准移除，旧 stop alias 的 contract 尚待单独批准；多层 composition 仍未定稿。
 
 ## 讨论范围
 
@@ -19,7 +19,7 @@ Stop 公共语法的可执行目标、兼容阶段、迁移映射和验收条件
 这三个 token 已经可以跨类型组合：
 
 ```html
-<div class="mask-linear:45 mask-radial:circle mask-conic:90"></div>
+<div class="mask-linear mask-radial mask-radial-at:center mask-conic mask-conic-at:center"></div>
 ```
 
 当前引擎固定生成三个插槽，顺序为 `linear → radial → conic`，并统一使用 `mask-composite:intersect`。未启用的插槽由不改变结果的全白遮罩占位。
@@ -33,6 +33,12 @@ Stop 公共语法的可执行目标、兼容阶段、迁移映射和验收条件
 - `mask-g:*` 是另一套单层生成器。同一表面只能选择一种类型；它与本引擎混用时由后出现的来源生效。
 
 因此，“让三种 mask 渐变可组合”不能只理解为跨类型共存，因为这一点已经支持。需要继续确认的是：是否要支持同类型重复、任意顺序和独立 composite。
+
+### Typed gradient 激活合同
+
+三个 typed gradient 的 setup token 只保留 bare activator：`mask-linear`、`mask-radial` 和 `mask-conic`。`mask-radial-at:<position>`、`mask-conic-at:<position>` 与各类型的 indexed stop fields 继续保留。
+
+`mask-linear:<angle>`、`mask-radial:<shape|size>` 和 `mask-conic:<angle>` 已移除，因为 value-bearing setup token 没有在名称中说明它设置的是 direction、shape、size 还是 start angle。此次移除不引入替代 token；后续若需要重新开放这些字段，必须先设计带显式 field 的独立公共合同。
 
 ## Edge mask 当前命名问题
 
@@ -337,19 +343,17 @@ mask-conic-to:75%
 
 ### 设计范围
 
-本节只设计 stop 子项命名。以下 gradient 类型、方向、形状、尺寸和中心配置继续保持各自职责，不纳入本次重命名：
+本节只设计 stop 子项命名。当前 gradient setup 与中心配置合同如下：
 
 ```txt
 mask-linear
-mask-linear:45
 mask-radial
-mask-radial:circle
-mask-radial:closest-side
 mask-radial-at:center
 mask-conic
-mask-conic:90
 mask-conic-at:center
 ```
+
+其中三个 bare token 选择并激活对应类型，两个 `*-at:` token 显式设置 gradient center。历史上的 value-bearing setup shorthand 已按“Typed gradient 激活合同”移除，不属于 stop 迁移的兼容 alias，也没有新别名替代。
 
 目标是把 stop token 统一为：
 
@@ -404,7 +408,7 @@ g-0-position:  # linear / radial
 g-0-angle:     # conic
 ```
 
-不建议为 conic 使用 `mask-conic-0-position:`。`mask-conic-at:` 已经表示 gradient center，而 conic stop location 又属于 angle domain；继续复用 `position` 会把 center position、gradient start angle 和 color-stop angle 三个概念混在一起。
+不建议为 conic 使用 `mask-conic-0-position:`。`mask-conic-at:` 已经表示 gradient center，而 conic stop location 属于 angle domain；继续复用 `position` 会把 center position 和 color-stop angle 混在一起。当前也不提供 conic start-angle setup token。
 
 ### 完整目标矩阵
 
@@ -441,7 +445,7 @@ Two-stop linear mask 使用 stop `0` 和 `2`：
 
 ```html
 <div
-  class="mask-linear:90 mask-linear-0-color:black mask-linear-0-position:20% mask-linear-2-color:transparent mask-linear-2-position:80%"
+  class="mask-linear mask-linear-0-color:black mask-linear-0-position:20% mask-linear-2-color:transparent mask-linear-2-position:80%"
 ></div>
 ```
 
@@ -449,7 +453,7 @@ Three-stop radial mask 显式启用 stop `1`：
 
 ```html
 <div
-  class="mask-radial:circle mask-radial-at:center mask-radial-0-color:black mask-radial-1-color:transparent mask-radial-1-position:50% mask-radial-2-color:black"
+  class="mask-radial mask-radial-at:center mask-radial-0-color:black mask-radial-1-color:transparent mask-radial-1-position:50% mask-radial-2-color:black"
 ></div>
 ```
 
@@ -457,7 +461,7 @@ Conic mask 使用 angle field 表达 color-stop location：
 
 ```html
 <div
-  class="mask-conic:0 mask-conic-at:center mask-conic-0-color:black mask-conic-0-angle:0% mask-conic-1-color:transparent mask-conic-1-angle:50% mask-conic-2-color:black mask-conic-2-angle:100%"
+  class="mask-conic mask-conic-at:center mask-conic-0-color:black mask-conic-0-angle:0% mask-conic-1-color:transparent mask-conic-1-angle:50% mask-conic-2-color:black mask-conic-2-angle:100%"
 ></div>
 ```
 
@@ -629,6 +633,8 @@ CSS 遮罩层的顺序会影响结果。若顺序依赖 class 的书写顺序，
 
 已实施：
 
+- Gradient setup 只保留 bare `mask-linear` / `mask-radial` / `mask-conic`；`mask-radial-at:`、`mask-conic-at:` 和 indexed stop fields 保留。
+- Value-bearing setup shorthand 已移除，且没有引入替代 token。
 - `mask-linear` / `mask-radial` 使用固定 `0 / 1 / 2` 和 `color / position` 字段。
 - `mask-conic` 使用固定 `0 / 1 / 2` 和 `color / angle` 字段。
 - `0` 对应 `from`，`1` 对应可选 `via`，`2` 对应 `to`。

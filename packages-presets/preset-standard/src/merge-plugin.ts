@@ -2,7 +2,6 @@ import type { MergerPlugin, MergerTokenView, ResolveVerdict } from "@teacss/core
 
 const gradientKinds = new Set(["linear", "radial", "conic"]);
 const generatedGradientTypes = new Set(["linear", "radial", "conic", "repeating-linear", "repeating-radial", "repeating-conic"]);
-const radialShapes = new Set(["circle", "ellipse"]);
 const stopNames = new Set(["from", "via", "to"]);
 const typedStopIndexes: Record<string, string> = { from: "0", via: "1", to: "2" };
 const edgeStopIndexes: Record<string, string> = { from: "0", to: "1" };
@@ -25,18 +24,6 @@ interface GradientStopInfo {
   scope: string;
   index: string;
   none: boolean;
-}
-
-function splitModifier(value: string | undefined): [string | undefined, string | undefined] {
-  if (value == null) return [undefined, undefined];
-  let depth = 0;
-  for (let i = value.length - 1; i >= 0; i--) {
-    const ch = value[i];
-    if (ch === ")" || ch === "]") depth++;
-    else if (ch === "(" || ch === "[") depth--;
-    else if (ch === "/" && depth === 0) return [value.slice(0, i), value.slice(i + 1)];
-  }
-  return [value, undefined];
 }
 
 function atom(namespace: string, ...parts: string[]): string {
@@ -129,16 +116,9 @@ function maskGroup(token: MergerTokenView): string[] | null {
 
   const kind = parts[1];
   if (gradientKinds.has(kind)) {
-    if (parts.length === 2) {
+    if (parts.length === 2 && token.value == null) {
       const group = ["mask-image", "mask-composite", atom("mask", kind)];
-      const [value] = splitModifier(token.value);
-      if (kind === "radial") {
-        if (value == null) group.push(atom("mask", kind, "size"));
-        else if (radialShapes.has(value)) group.push(atom("mask", kind, "shape"));
-        else group.push(atom("mask", kind, "size"));
-      } else {
-        group.push(atom("mask", kind, "position"));
-      }
+      group.push(atom("mask", kind, kind === "radial" ? "size" : "position"));
       return group;
     }
 
@@ -159,7 +139,9 @@ function imageInfo(token: MergerTokenView): ImageInfo | null {
   if (prefix.startsWith("mask-")) {
     const parts = prefix.split("-");
     const kind = parts[1];
-    if ((gradientKinds.has(kind) && (parts.length === 2 || parts[2] === "at")) || maskStopGroupInfo(token) != null) {
+    const bareGradient = gradientKinds.has(kind) && parts.length === 2 && token.value == null;
+    const gradientPlacement = gradientKinds.has(kind) && parts[2] === "at";
+    if (bareGradient || gradientPlacement || maskStopGroupInfo(token) != null) {
       return { namespace: "mask", kind: "multi-gradient" };
     }
   }

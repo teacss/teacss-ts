@@ -12,6 +12,9 @@ describe("Mask gradient demos", () => {
     expect(html.includes("mask-linear-from:")).toEqual(false);
     expect(html.includes("mask-linear-via:")).toEqual(false);
     expect(html.includes("mask-linear-to:")).toEqual(false);
+    expect(html.includes("mask-linear:0")).toEqual(false);
+    expect(html.includes("mask-linear:90")).toEqual(false);
+    expect(html.includes("mask-linear:[0.5turn]")).toEqual(false);
   });
 
   it("publishes indexed explicit fields for radial masks", () => {
@@ -23,6 +26,9 @@ describe("Mask gradient demos", () => {
     expect(html.includes("mask-radial-from:")).toEqual(false);
     expect(html.includes("mask-radial-via:")).toEqual(false);
     expect(html.includes("mask-radial-to:")).toEqual(false);
+    expect(html.includes("mask-radial:circle")).toEqual(false);
+    expect(html.includes("mask-radial:closest-side")).toEqual(false);
+    expect(html.includes("mask-radial:[120px]")).toEqual(false);
   });
 
   it("uses angle fields for conic stop locations", () => {
@@ -35,6 +41,8 @@ describe("Mask gradient demos", () => {
     expect(html.includes("mask-conic-from:")).toEqual(false);
     expect(html.includes("mask-conic-via:")).toEqual(false);
     expect(html.includes("mask-conic-to:")).toEqual(false);
+    expect(html.includes("mask-conic:90")).toEqual(false);
+    expect(html.includes("mask-conic:[0.25turn]")).toEqual(false);
   });
 
   it("publishes binary indexed edge stops", () => {

@@ -59,11 +59,6 @@ function visibilityStop(value: string) {
   return `uses ${value} as the stop value.`;
 }
 
-function angleGuidance(kind: string, value: string) {
-  if (value.startsWith("[")) return `Uses exact CSS for the ${kind} gradient angle.`;
-  return `Rotates the ${kind} gradient start by ${value} degrees.`;
-}
-
 function gradientStopGuidance(kind: string, value: string, className: string) {
   const match = /^mask-(?:linear|radial|conic)-([012])-(color|position|angle):/.exec(className);
   if (!match) return `Sets the ${kind} mask stop to ${value}.`;
@@ -130,23 +125,19 @@ function maskGuidance(property: string, value: string, className: string) {
 
   if (property === "mask-linear") {
     if (className === "mask-linear") return "Enables the linear mask layer with the default gradient assembly.";
-    if (/^mask-linear-[012]-(?:color|position):/.test(className)) return gradientStopGuidance("linear", value, className);
-    return angleGuidance("linear", value);
+    return gradientStopGuidance("linear", value, className);
   }
 
   if (property === "mask-radial") {
     if (className === "mask-radial") return "Enables the radial mask layer with the default gradient assembly.";
     if (className.startsWith("mask-radial-at:")) return positionGuidance("the radial mask center", value);
-    if (/^mask-radial-[012]-(?:color|position):/.test(className)) return gradientStopGuidance("radial", value, className);
-    if (value === "circle" || value === "ellipse") return `Sets the radial mask shape to ${value}.`;
-    return `Sets the radial mask size keyword to ${value}.`;
+    return gradientStopGuidance("radial", value, className);
   }
 
   if (property === "mask-conic") {
     if (className === "mask-conic") return "Enables the conic mask layer with the default gradient assembly.";
     if (className.startsWith("mask-conic-at:")) return positionGuidance("the conic mask pivot", value);
-    if (/^mask-conic-[012]-(?:color|angle):/.test(className)) return gradientStopGuidance("conic", value, className);
-    return angleGuidance("conic", value);
+    return gradientStopGuidance("conic", value, className);
   }
 
   if (property === "mask-edges") {
