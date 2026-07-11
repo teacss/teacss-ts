@@ -1,6 +1,6 @@
 # Mask 渐变可组合讨论
 
-> 状态：讨论中，未定稿，不授权实施。
+> 状态：讨论中，edge stop 的 `0 / 1` 命名方向已确认；其余设计未定稿，不授权实施。
 
 ## 讨论范围
 
@@ -62,9 +62,9 @@ t r b l x y
 
 这个问题与多层 composition 属于同一主题，因为 edge mask 会生成 directional linear gradients，并占用 `--T-mask-linear` 插槽。命名优化可以让 edge stop 字段更明确，但不会单独解决 edge mask 与普通 `mask-linear` 的插槽竞争。
 
-## 主候选：0 / 1 stop + 显式字段
+## 已确认方向：0 / 1 stop + 显式字段
 
-当前优先讨论以下 token 结构：
+Edge stop 已确认保持 `0 / 1`，目标 token 结构为：
 
 ```txt
 mask-<direction>-<stop>-<field>:<value>
@@ -92,9 +92,9 @@ mask-<direction>-<stop>-<field>:<value>
 | physical x pair | `mask-x-0-color:` | `mask-x-0-position:` | `mask-x-1-color:` | `mask-x-1-position:` |
 | physical y pair | `mask-y-0-color:` | `mask-y-0-position:` | `mask-y-1-color:` | `mask-y-1-position:` |
 
-现有形式与主候选的对应关系：
+现有形式与目标结构的对应关系：
 
-| 当前 token | 主候选 token | 字段 |
+| 当前 token | 目标 token | 字段 |
 | --- | --- | --- |
 | `mask-t-from:black` | `mask-t-0-color:black` | top gradient stop 0 color |
 | `mask-t-from:20%` | `mask-t-0-position:20%` | top gradient stop 0 position |
@@ -135,7 +135,7 @@ mask-<direction>-<stop>-<field>:<value>
 | `0` / 当前 `from` | `black` | `0%` |
 | `1` / 当前 `to` | `transparent` | `100%` |
 
-如果未来采用主候选，推荐保持这些默认值不变，把“命名迁移”和“视觉默认值调整”分成两个决定。否则同一次公共语法迁移还会暗中改变未完整填写四个字段的输出。
+实施已确认方向时，推荐保持这些默认值不变，把“命名迁移”和“视觉默认值调整”分成两个决定。否则同一次公共语法迁移还会暗中改变未完整填写四个字段的输出。
 
 ### Color 与 position 的值域
 
@@ -150,7 +150,7 @@ mask-t-0-position:<length-percentage>
 
 - `color` 复用当前 mask stop 的颜色解析能力，包括 TeaCSS palette、CSS color、透明度修饰、`$var` / fallback 和任意颜色。
 - `position` 至少保留当前稳定的百分比和 spacing 数字能力。
-- 如果 `position` 进一步接受完整 `<length-percentage>`、`$var` 和任意值，这是主候选带来的明确能力扩展，必须在 spec 中单独批准并测试，不能伪装成纯重命名。
+- 如果 `position` 进一步接受完整 `<length-percentage>`、`$var` 和任意值，这是显式 position field 可能带来的能力扩展，必须在 spec 中单独批准并测试，不能伪装成纯重命名。
 - 一个 color token 只写 color 状态；一个 position token 只写 position 状态。
 - `mask-t-0-color:$fade` 不再需要猜测 `$fade` 的运行时类型。
 - 无法进入目标字段值域的 token 应当不匹配或产生明确诊断，不能再静默回退到另一个字段。
@@ -209,14 +209,14 @@ g-0-position:
 g-0-angle:
 ```
 
-主候选与它保持“索引和字段分别占一个 dash-delimited segment”的结构一致，但索引范围不同：
+目标结构与它保持“索引和字段分别占一个 dash-delimited segment”的结构一致，但索引范围不同：
 
 - 通用 gradient 使用 `0` 到 `9`，默认端点是 `0` 和 `9`。
-- edge mask 当前只有两个固定 stop，主候选使用 `0` 和 `1`。
+- edge mask 当前只有两个固定 stop，目标结构使用 `0` 和 `1`。
 
 `0` / `1` 的优点是准确表达一个二元 stop pair，也直接对应当前 `from` / `to`。风险是使用者可能从通用 gradient 推断 edge mask 的终点也应是 `9`，或误以为 `2` 以后已经存在。
 
-因此，如果接受 `0` / `1`，文档、autocomplete 和诊断都必须明确：这是 edge family 局部的二元 slot，不是通用 10-stop scale。未来即使需要多 stop edge mask，也必须重新讨论，不能因为语法上出现数字就静默开放 `2+`。
+由于已经确认 `0` / `1`，文档、autocomplete 和诊断都必须明确：这是 edge family 局部的二元 slot，不是通用 10-stop scale。未来即使需要多 stop edge mask，也必须重新讨论，不能因为语法上出现数字就静默开放 `2+`。
 
 ## 迁移讨论
 
@@ -258,6 +258,8 @@ mask-y-from:[--custom-value]   -> mask-y-0-color:[--custom-value]
 
 ## 命名备选
 
+以下备选保留为选择依据，但不再作为当前 edge stop 的目标命名。
+
 ### 备选一：保留 from / to，增加显式字段
 
 ```txt
@@ -290,9 +292,9 @@ mask-t-9-color:transparent
 
 优点是 stop 词汇表只有一套。缺点是会把 edge mask、background gradient、border gradient 和普通 mask gradient 的状态作用域混在一起，难以定义覆盖与组合关系，不适合作为当前方向。
 
-## 当前建议
+## 已确认的 edge stop 命名
 
-在尚未批准实施的前提下，本文把以下方向作为优先候选：
+在尚未批准实施的前提下，已确认使用以下目标结构：
 
 ```txt
 mask-<t|r|b|l|x|y>-<0|1>-<color|position>:<value>
@@ -396,11 +398,13 @@ CSS 遮罩层的顺序会影响结果。若顺序依赖 class 的书写顺序，
 
 ### Edge stop 命名
 
-1. 是否接受 `mask-<direction>-<0|1>-<color|position>:` 作为 edge mask 的目标结构？
-2. Edge family 使用 `0/1`，而通用 gradient 默认端点使用 `0/9`，这项局部差异是否可以接受？
-3. 是否只迁移 edge mask，保留 `mask-linear/radial/conic-from/via/to` 的现状？
-4. 迁移采用临时 alias 的 expand/migrate/contract，还是批准一次性 breaking migration？
-5. `*-position:` 是否批准新增完整 `<length-percentage>`、`$var` 和任意值能力，还是第一阶段只保留现有数字 / 百分比范围？
+已确认：edge family 使用 `0 / 1` 两个固定 stop，并接受它与通用 gradient `0 / 9` 默认端点的局部差异；`from / to`、`first / last` 和 `0 / 9` 不作为目标命名。
+
+仍待确认：
+
+1. 是否只迁移 edge mask，保留 `mask-linear/radial/conic-from/via/to` 的现状？
+2. 迁移采用临时 alias 的 expand/migrate/contract，还是批准一次性 breaking migration？
+3. `*-position:` 是否批准新增完整 `<length-percentage>`、`$var` 和任意值能力，还是第一阶段只保留现有数字 / 百分比范围？
 
 ### 多层 composition
 
