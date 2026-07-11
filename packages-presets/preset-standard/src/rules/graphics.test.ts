@@ -124,12 +124,24 @@ describe("image-resolution", () => {
   assertRule("image-resolution:-1dppx", "");
 });
 
+describe("dynamic-range-limit", () => {
+  assertRule("dynamic-range-limit:standard", ".dynamic-range-limit\\:standard{dynamic-range-limit:standard;}");
+  assertRule("dynamic-range-limit:no-limit", ".dynamic-range-limit\\:no-limit{dynamic-range-limit:no-limit;}");
+  assertRule("dynamic-range-limit:constrained", ".dynamic-range-limit\\:constrained{dynamic-range-limit:constrained;}");
+  assertRule("dynamic-range-limit:inherit", ".dynamic-range-limit\\:inherit{dynamic-range-limit:inherit;}");
+  assertRule("dynamic-range-limit:$hdr", ".dynamic-range-limit\\:\\$hdr{dynamic-range-limit:var(--hdr);}");
+  assertRule("dynamic-range-limit:[dynamic-range-limit-mix(standard_40%,no-limit_60%)]", ".dynamic-range-limit\\:\\[dynamic-range-limit-mix\\(standard_40\\%\\,no-limit_60\\%\\)\\]{dynamic-range-limit:dynamic-range-limit-mix(standard 40%,no-limit 60%);}");
+  assertRule("dynamic-range-limit:auto", "");
+  assertRule("dynamic-range-limit:dynamic-range-limit-mix(standard_40%,no-limit_60%)", "");
+});
+
 describe("merge behavior", () => {
   assertMerge(["will-change:auto", "will-change:transform"], "will-change:transform");
   assertMerge(["text-rendering:auto", "text-rendering:legibility"], "text-rendering:legibility");
   assertMerge(["image-rendering:auto", "image-rendering:pixelated"], "image-rendering:pixelated");
   assertMerge(["image-orientation:none", "image-orientation:[90deg]"], "image-orientation:[90deg]");
   assertMerge(["image-resolution:from-image", "image-resolution:300dpi"], "image-resolution:300dpi");
+  assertMerge(["dynamic-range-limit:standard", "dynamic-range-limit:constrained"], "dynamic-range-limit:constrained");
 
   assertMerge(["will-change:auto!", "will-change:transform"], "will-change:auto!");
   assertMerge(["will-change:auto@hover", "will-change:transform"], "will-change:auto@hover will-change:transform");

@@ -28,6 +28,41 @@ describe("reading-order", () => {
   assertMerge(["reading-order:0", "reading-order:-1"], "reading-order:-1");
 });
 
+describe("directional navigation", () => {
+  assertRule("nav-up:auto", ".nav-up\\:auto{nav-up:auto;}");
+  assertRule("nav-right:[#next_current]", ".nav-right\\:\\[\\#next_current\\]{nav-right:#next current;}");
+  assertRule("nav-down:$target", ".nav-down\\:\\$target{nav-down:var(--target);}");
+  assertRule("nav-left:inherit", ".nav-left\\:inherit{nav-left:inherit;}");
+  assertRule("nav-up:next", "");
+
+  assertMerge(["nav-up:auto", "nav-up:[#next]"], "nav-up:[#next]");
+});
+
+describe("spatial navigation", () => {
+  assertRule("spatial-navigation-contain:auto", ".spatial-navigation-contain\\:auto{spatial-navigation-contain:auto;}");
+  assertRule("spatial-navigation-contain:contain", ".spatial-navigation-contain\\:contain{spatial-navigation-contain:contain;}");
+  assertRule("spatial-navigation-contain:$mode", ".spatial-navigation-contain\\:\\$mode{spatial-navigation-contain:var(--mode);}");
+  assertRule("spatial-navigation-contain:inherit", ".spatial-navigation-contain\\:inherit{spatial-navigation-contain:inherit;}");
+  assertRule("spatial-navigation-contain:none", "");
+
+  assertRule("spatial-navigation-action:auto", ".spatial-navigation-action\\:auto{spatial-navigation-action:auto;}");
+  assertRule("spatial-navigation-action:focus", ".spatial-navigation-action\\:focus{spatial-navigation-action:focus;}");
+  assertRule("spatial-navigation-action:scroll", ".spatial-navigation-action\\:scroll{spatial-navigation-action:scroll;}");
+  assertRule("spatial-navigation-action:$action", ".spatial-navigation-action\\:\\$action{spatial-navigation-action:var(--action);}");
+  assertRule("spatial-navigation-action:inherit", ".spatial-navigation-action\\:inherit{spatial-navigation-action:inherit;}");
+  assertRule("spatial-navigation-action:contain", "");
+
+  assertRule("spatial-navigation-function:normal", ".spatial-navigation-function\\:normal{spatial-navigation-function:normal;}");
+  assertRule("spatial-navigation-function:grid", ".spatial-navigation-function\\:grid{spatial-navigation-function:grid;}");
+  assertRule("spatial-navigation-function:$algorithm", ".spatial-navigation-function\\:\\$algorithm{spatial-navigation-function:var(--algorithm);}");
+  assertRule("spatial-navigation-function:inherit", ".spatial-navigation-function\\:inherit{spatial-navigation-function:inherit;}");
+  assertRule("spatial-navigation-function:focus", "");
+
+  assertMerge(["spatial-navigation-contain:auto", "spatial-navigation-contain:contain"], "spatial-navigation-contain:contain");
+  assertMerge(["spatial-navigation-action:auto", "spatial-navigation-action:focus"], "spatial-navigation-action:focus");
+  assertMerge(["spatial-navigation-function:normal", "spatial-navigation-function:grid"], "spatial-navigation-function:grid");
+});
+
 describe("screen-reader", () => {
   assertRule("sr:only", ".sr\\:only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0;}");
   assertRule("sr:visible", ".sr\\:visible{position:static;width:auto;height:auto;padding:0;margin:0;overflow:visible;clip:auto;white-space:normal;}");
