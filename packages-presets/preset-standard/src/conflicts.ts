@@ -461,11 +461,9 @@ const overlaps: Overlaps = {
   "reading-flow": ["reading-flow"],
   "reading-order": ["reading-order"],
 
-  "scroll-timeline": ["scroll-timeline-name", "scroll-timeline-axis"],
   "scroll-timeline-name": ["scroll-timeline-name"],
   "scroll-timeline-axis": ["scroll-timeline-axis"],
   "timeline-scope": ["timeline-scope"],
-  "view-timeline": ["view-timeline-name", "view-timeline-axis"],
   "view-timeline-name": ["view-timeline-name"],
   "view-timeline-axis": ["view-timeline-axis"],
   "caret-animation": ["caret-animation"],

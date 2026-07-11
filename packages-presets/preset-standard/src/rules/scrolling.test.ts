@@ -243,22 +243,14 @@ describe("scroll-timeline / view-timeline (definition side)", () => {
   assertRule("view-timeline-inset:auto", ".view-timeline-inset\\:auto{view-timeline-inset:auto;}");
   assertRule("view-timeline-inset:[10px_20px]", ".view-timeline-inset\\:\\[10px_20px\\]{view-timeline-inset:10px 20px;}");
   assertRule("view-timeline-inset:$x", ".view-timeline-inset\\:\\$x{view-timeline-inset:var(--x);}");
-  assertRule("scroll-timeline:--t", ".scroll-timeline\\:--t{scroll-timeline:--t;}");
-  assertRule("view-timeline:--v", ".view-timeline\\:--v{view-timeline:--v;}");
+  assertRule("scroll-timeline:--t", "");
+  assertRule("view-timeline:--v", "");
 
-  assertMerge(["scroll-timeline:main", "scroll-timeline-axis:inline"], "scroll-timeline:main scroll-timeline-axis:inline");
-  assertMerge(["scroll-timeline-axis:inline", "scroll-timeline:main"], "scroll-timeline:main");
-  assertMerge(["scroll-timeline:main", "scroll-timeline-name:none"], "scroll-timeline:main scroll-timeline-name:none");
-  assertMerge(["scroll-timeline-name:none", "scroll-timeline:main"], "scroll-timeline:main");
-  assertMerge(["scroll-timeline:main", "scroll-timeline:other"], "scroll-timeline:other");
+  assertMerge(["scroll-timeline-name:--reveal", "scroll-timeline-name:--page"], "scroll-timeline-name:--page");
+  assertMerge(["scroll-timeline-axis:block", "scroll-timeline-axis:inline"], "scroll-timeline-axis:inline");
   assertMerge(["timeline-scope:--reveal", "timeline-scope:--page"], "timeline-scope:--page");
-  assertMerge(["view-timeline:main", "view-timeline-axis:inline"], "view-timeline:main view-timeline-axis:inline");
-  assertMerge(["view-timeline-axis:inline", "view-timeline:main"], "view-timeline:main");
-  assertMerge(["view-timeline:main", "view-timeline-name:none"], "view-timeline:main view-timeline-name:none");
-  assertMerge(["view-timeline-name:none", "view-timeline:main"], "view-timeline:main");
-  assertMerge(["view-timeline:main", "view-timeline:other"], "view-timeline:other");
-  assertMerge(["scroll-timeline:main!", "scroll-timeline-axis:inline"], "scroll-timeline:main!");
-  assertMerge(["scroll-timeline:main@hover", "scroll-timeline-axis:inline@hover"], "scroll-timeline:main@hover scroll-timeline-axis:inline@hover");
+  assertMerge(["view-timeline-name:--reveal", "view-timeline-name:--page"], "view-timeline-name:--page");
+  assertMerge(["view-timeline-axis:block", "view-timeline-axis:inline"], "view-timeline-axis:inline");
 });
 
 describe("scroll-marker-group / scroll-target-group", () => {
