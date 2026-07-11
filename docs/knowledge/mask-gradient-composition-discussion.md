@@ -1,6 +1,6 @@
 # Mask 渐变可组合讨论
 
-> 状态：讨论中，edge stop 的 `0 / 1` 命名方向已确认；typed mask gradient stop 的索引化命名已有设计提案，尚待确认；不授权实施。
+> 状态：讨论中；stop 命名与迁移合同已提炼为 [`v00.56-mask-stop-explicit-fields.md`](../specs/v00.56-mask-stop-explicit-fields.md) draft spec，尚待批准；多层 composition 仍未定稿，不授权实施。
 
 ## 讨论范围
 
@@ -10,7 +10,9 @@
 2. 占用 linear 插槽的 edge mask 如何把方向、stop、颜色和位置表达清楚。
 3. `mask-linear`、`mask-radial`、`mask-conic` 的 `from / via / to` stop 如何采用与 edge mask 相同的“索引 + 显式字段”结构。
 
-本文是知识库中的讨论记录，不是 spec。下文出现的新 token 都是候选语法；在单独批准并拆分成可验证 spec 前，不授权修改规则、测试、Storybook、generated vocabulary、README 或外部技能文档。
+本文是知识库中的讨论记录，不是实施合同。下文出现的新 token 保留讨论上下文；在对应 draft spec 获得批准前，不授权修改规则、测试、Storybook、generated vocabulary、README 或外部技能文档。
+
+Stop 公共语法的可执行目标、兼容阶段、迁移映射和验收条件以 draft spec [`v00.56-mask-stop-explicit-fields.md`](../specs/v00.56-mask-stop-explicit-fields.md) 为准；本文继续保留选择理由与未决的多层 composition 讨论。
 
 ## 当前状态
 
