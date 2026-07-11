@@ -16,4 +16,4 @@ The current v0 language and status overview lives in [`docs/proposals/v00-teacss
 
 ## Active specs
 
-No active specs.
+- [v00.03 Remove timeline shorthands](v00.03-remove-timeline-shorthands.md) — Accepted / P1: remove `scroll-timeline:` and `view-timeline:` while retaining fully spelled longhand utilities.
