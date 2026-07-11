@@ -135,6 +135,12 @@ export function percent(str: string) {
   }
 }
 
+/** Resolve TeaCSS's 0–100 alpha scale while preserving authored decimal numbers. */
+export function alpha(str: string) {
+  if (/^\d*\.\d+$/.test(str)) return str;
+  return percent(str);
+}
+
 export function fraction(str: string) {
   if (!str) return;
   if (str === "full") return "100%";

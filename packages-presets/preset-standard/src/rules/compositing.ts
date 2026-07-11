@@ -8,8 +8,6 @@ import type { Theme } from "../types";
  * background-blend-mode and opacity. (Shadows / rings live in shadows.ts; mask
  * static properties and the mask gradient engine in masking.ts.)
  */
-const alphaValue = (value: string) => (/^\d*\.\d+$/.test(value) ? value : h.bracket.global.percent.cssvar(value));
-
 export const compositing: Rule<Theme>[] = [
   // ── isolation ────────────────────────────────────────────────────────────────
   ...makeStaticRules("isolation", constants.isolationValues),
@@ -25,9 +23,9 @@ export const compositing: Rule<Theme>[] = [
 
   // ── opacity ────────────────────────────────────────────────────────────────
   // W3C `<alpha-value>` = `<number> | <percentage>`. A bare decimal (`op:0.5`) is a number; a bare integer (`op:50`) is on the 0–100 percentage scale; `[…]`/`$var`/globals pass through.
-  [/^opacity:(.+)$/, ([, d]) => ({ opacity: /^\d*\.\d+$/.test(d) ? d : h.bracket.global.percent.cssvar(d) }), { autocomplete: ["opacity:<percent>"] }],
+  [/^opacity:(.+)$/, ([, d]) => ({ opacity: h.bracket.global.alpha.cssvar(d) }), { autocomplete: ["opacity:<percent>"] }],
   [/^color-interpolation-filters:(.+)$/, ([, s]) => ({ "color-interpolation-filters": h.bracket.cssvar.global(s) }), { autocomplete: ["color-interpolation-filters:auto", "color-interpolation-filters:sRGB", "color-interpolation-filters:linearRGB"] }],
   [/^flood-color:(.+)$/, colorHandler("flood-color"), { autocomplete: "flood-color:$colors" }],
-  [/^flood-opacity:(.+)$/, ([, d]) => ({ "flood-opacity": alphaValue(d) }), { autocomplete: "flood-opacity:<percent>" }],
+  [/^flood-opacity:(.+)$/, ([, d]) => ({ "flood-opacity": h.bracket.global.alpha.cssvar(d) }), { autocomplete: "flood-opacity:<percent>" }],
   [/^lighting-color:(.+)$/, colorHandler("lighting-color"), { autocomplete: "lighting-color:$colors" }],
 ];

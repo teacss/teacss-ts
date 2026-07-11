@@ -23,6 +23,14 @@ describe("value handlers (individual)", () => {
     expect(v.fraction("full")).toBe("100%");
   });
 
+  it("alpha: decimals stay unitless while integer scale values become percentages", () => {
+    expect(v.alpha(".5")).toEqual(".5");
+    expect(v.alpha("0.25")).toEqual("0.25");
+    expect(v.alpha("50")).toEqual("50%");
+    expect(v.alpha("50%")).toEqual("50%");
+    expect(v.alpha("invalid")).toEqual(undefined);
+  });
+
   it("bracket: arbitrary values, css vars, rejects non-brackets", () => {
     expect(v.bracket("[10px]")).toBe("10px");
     expect(v.bracket("[--foo]")).toBe("var(--foo)");

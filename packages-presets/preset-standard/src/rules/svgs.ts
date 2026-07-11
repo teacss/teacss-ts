@@ -19,7 +19,6 @@ const strokePaint = (() => {
   }) as never;
 })();
 
-const alphaValue = (value: string) => (/^\d*\.\d+$/.test(value) ? value : h.bracket.global.percent.cssvar(value));
 const markerValue = (value: string) => h.bracket.cssvar.global(value) ?? (rawUrlRe.test(value) ? value : undefined);
 
 export const svgs: Rule<Theme>[] = [
@@ -54,8 +53,8 @@ export const svgs: Rule<Theme>[] = [
   [/^stroke-miterlimit:(.+)$/, ([, s]) => ({ "stroke-miterlimit": h.bracket.cssvar.global.number(s) }), { autocomplete: "stroke-miterlimit:<num>" }],
 
   // fill-opacity / stroke-opacity — `<alpha-value>`: a bare decimal stays as-is, otherwise number → `%` (same as `opacity:`).
-  [/^fill-opacity:(.+)$/, ([, d]) => ({ "fill-opacity": alphaValue(d) }), { autocomplete: "fill-opacity:<percent>" }],
-  [/^stroke-opacity:(.+)$/, ([, d]) => ({ "stroke-opacity": alphaValue(d) }), { autocomplete: "stroke-opacity:<percent>" }],
+  [/^fill-opacity:(.+)$/, ([, d]) => ({ "fill-opacity": h.bracket.global.alpha.cssvar(d) }), { autocomplete: "fill-opacity:<percent>" }],
+  [/^stroke-opacity:(.+)$/, ([, d]) => ({ "stroke-opacity": h.bracket.global.alpha.cssvar(d) }), { autocomplete: "stroke-opacity:<percent>" }],
   [/^fill-rule:(.+)$/, ([, s]) => ({ "fill-rule": h.bracket.cssvar.global(s) }), { autocomplete: "fill-rule:[]" }],
   [/^clip-rule:(.+)$/, ([, s]) => ({ "clip-rule": h.bracket.cssvar.global(s) }), { autocomplete: "clip-rule:[]" }],
   [/^paint-order:(.+)$/, ([, s]) => ({ "paint-order": h.bracket.cssvar.global(s) }), { autocomplete: "paint-order:[]" }],
