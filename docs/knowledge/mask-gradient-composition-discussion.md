@@ -1,6 +1,6 @@
 # Mask 渐变可组合讨论
 
-> 状态：讨论中；显式 field、typed setup 与 legacy word alias gate 由 [`v00.56-mask-stop-explicit-fields.md`](../specs/v00.56-mask-stop-explicit-fields.md) 管理，canonical 数字锚点由 [`v00.57-unified-gradient-stop-indexes.md`](../specs/v00.57-unified-gradient-stop-indexes.md) 统一为 generated `1…9`、typed `1/5/9`、edge `1/9`；多层 composition 仍未定稿。
+> 状态：讨论中；显式 stop field 与 edge alias gate 由 [`v00.56-mask-stop-explicit-fields.md`](../specs/v00.56-mask-stop-explicit-fields.md) 管理，canonical 数字锚点由 [`v00.57-unified-gradient-stop-indexes.md`](../specs/v00.57-unified-gradient-stop-indexes.md) 统一为 generated `1…9`、typed `1/5/9`、edge `1/9`；typed setup、完整单槽参数和 typed alias contraction 由 [`v00.58-typed-mask-setup-and-slot-arguments.md`](../specs/v00.58-typed-mask-setup-and-slot-arguments.md) 管理。同类型重复、任意顺序与逐边界 composite 仍未定稿。
 
 ## 讨论范围
 
@@ -8,18 +8,18 @@
 
 1. `mask-linear`、`mask-radial`、`mask-conic` 如何组成多层 `mask-image`。
 2. 占用 linear 插槽的 edge mask 如何把方向、stop、颜色和位置表达清楚。
-3. `mask-linear`、`mask-radial`、`mask-conic` 的 `from / via / to` stop 如何采用与 edge mask 相同的“索引 + 显式字段”结构。
+3. `mask-linear`、`mask-radial`、`mask-conic` 的 typed stop 如何采用与 edge mask 相同的“索引 + 显式字段”结构，以及 direction/shape/start-angle 和完整单槽参数如何与这些 stops 组合。
 
 本文是知识库中的讨论记录，不是实施合同。下文保留 stop 命名的选择上下文；凡涉及早期 `0/1/2` 或 `0/1` 方案的历史理由，均已被 `v00.57` 的数字合同 supersede，不能当作当前语法。
 
-Stop 公共语法的可执行目标、兼容阶段、迁移映射和验收条件以 `v00.56` 与 `v00.57` 为准；本文继续保留选择理由与未决的多层 composition 讨论。
+Stop 数字和字段值域以 `v00.56` 与 `v00.57` 为准；typed setup、完整单槽参数、source ownership 和 typed alias 迁移以 `v00.58` 为准。本文继续保留选择理由与未决的扩展多层 composition 讨论。
 
 ## 当前状态
 
-这三个 token 已经可以跨类型组合：
+这三种 typed gradient 已经可以跨类型组合：
 
 ```html
-<div class="mask-linear mask-radial mask-radial-at:center mask-conic mask-conic-at:center"></div>
+<div class="mask-linear-to:right mask-radial-shape:circle mask-radial-at:center mask-conic-from:45deg mask-conic-at:center"></div>
 ```
 
 当前引擎固定生成三个插槽，顺序为 `linear → radial → conic`，并统一使用 `mask-composite:intersect`。未启用的插槽由不改变结果的全白遮罩占位。
@@ -30,15 +30,34 @@ Stop 公共语法的可执行目标、兼容阶段、迁移映射和验收条件
 - 三种类型的先后顺序固定，token 的书写顺序不能改变遮罩层顺序。
 - 所有层统一采用 `intersect`，不能独立描述相邻层之间的 composite 运算。
 - `mask-t-*`、`mask-r-*` 等边缘遮罩会占用 linear 插槽，因此会与 `mask-linear` 共享状态。
+- 每个 typed family 可以用 structured setup/stops，或用非空 `mask-*:[…]` 给出完整单槽 gradient arguments；同 family 两种 source 互斥，跨 family 共存。
 - `mask-g:*` 是另一套单层生成器。同一表面只能选择一种类型；它与本引擎混用时由后出现的来源生效。
 
 因此，“让三种 mask 渐变可组合”不能只理解为跨类型共存，因为这一点已经支持。需要继续确认的是：是否要支持同类型重复、任意顺序和独立 composite。
 
 ### Typed gradient 激活合同
 
-三个 typed gradient 的 setup token 只保留 bare activator：`mask-linear`、`mask-radial` 和 `mask-conic`。`mask-radial-at:<position>`、`mask-conic-at:<position>` 与各类型的 indexed stop fields 继续保留。
+三个 bare activator `mask-linear`、`mask-radial` 和 `mask-conic` 继续保留。显式 setup components 是：
 
-`mask-linear:<angle>`、`mask-radial:<shape|size>` 和 `mask-conic:<angle>` 已移除，因为 value-bearing setup token 没有在名称中说明它设置的是 direction、shape、size 还是 start angle。此次移除不引入替代 token；后续若需要重新开放这些字段，必须先设计带显式 field 的独立公共合同。
+```txt
+mask-linear-to:<direction|angle|arbitrary|$var>
+mask-radial-shape:<shape-size-fragment>
+mask-conic-from:<angle|arbitrary|$var>
+```
+
+Bare activator、显式 setup component 或任一 indexed stop field 都会激活对应 typed slot，并默认使用 stop `1 = black 0%` 和 `9 = transparent 100%`。`mask-radial-at:<position>` 与 `mask-conic-at:<position>` 只配置 center，单独使用不激活。
+
+完整单槽参数只使用：
+
+```txt
+mask-linear:[<complete-linear-gradient-arguments>]
+mask-radial:[<complete-radial-gradient-arguments>]
+mask-conic:[<complete-conic-gradient-arguments>]
+```
+
+Bracket 内是不含外层函数名的完整 argument list；TeaCSS 自动包装对应 gradient 函数。同 family 的 structured source 与 bracket source 按 important/later 规则互斥。
+
+无 bracket 的 `mask-linear:<angle>`、`mask-radial:<shape|size>` 和 `mask-conic:<angle>` 仍不匹配，因为名称未说明 field。旧 typed `from / via / to` stop aliases 也已删除；`mask-linear-to:` 只表示 direction/angle setup，`mask-conic-from:` 只表示 start-angle setup。
 
 ## Edge mask 的历史命名问题
 
@@ -229,25 +248,25 @@ g-1-angle:
 
 ## 迁移讨论
 
-以下记录 `v00.56` 的 legacy word alias 迁移背景。当前 canonical edge 目标是 `mask-*-1/9-color/position:`，typed 目标是 `1/5/9`；word alias 的最终移除仍需独立批准。
+以下记录 `v00.56` 的 legacy word alias 迁移背景。Canonical edge 是 `mask-*-1/9-color/position:`，typed 是 `1/5/9`。当前 typed aliases 已由 `v00.58` 按 breaking migration 移除；只有 edge `from / to` alias 的最终移除仍需独立批准。
 
-### 方案 A：expand → migrate → contract
+### 方案 A：expand → migrate → contract（edge 当前状态）
 
 1. Expand：临时同时识别旧语法与新语法，但 autocomplete、Storybook 和新文档只推荐新语法。
 2. Migrate：迁移仓库内 stories、tests、generated vocabulary、README、knowledge、skills 和示例；为可机械判断的旧 token 提供检查或转换工具。
-3. Contract：确认仓库与已知使用面不再依赖旧语法后，再单独批准移除 `from/to` alias。
+3. Contract：确认仓库与已知使用面不再依赖旧语法后，再单独批准移除 edge `from/to` alias。
 
 优点是中间状态可发布、可回退。缺点是过渡期存在两套公共拼写，会降低 TeaCSS 的可预测性，所以旧 alias 不应永久保留。
 
-### 方案 B：一次性 breaking migration
+### 方案 B：一次性 breaking migration（typed 已采用）
 
-在一个明确标记的 breaking change 中同时替换实现、测试和全部文档，不保留 alias。
+在一个明确标记的 breaking change 中同时替换实现、测试和全部文档，不保留 alias。`v00.58` 对 typed stop aliases 采用这一方向，同时把 `mask-linear-to:` 与 `mask-conic-from:` 重新定义为显式 setup fields。Edge aliases 未跟随这次 contraction。
 
 优点是公共词汇立即回到单一形态。缺点是现有项目中的旧 class 会直接失效，而且纯字符串替换无法可靠处理所有依赖旧解析器和 theme 决定字段的 token。
 
 ### 自动迁移的边界
 
-以下值可以较可靠地机械迁移：
+以下是历史 word alias 到 canonical fields 的迁移例子。其中 typed 迁移现在是必须的，edge 迁移是去除隐藏兼容依赖的建议：
 
 ```txt
 mask-t-from:red-500  -> mask-t-1-color:red-500
@@ -343,17 +362,23 @@ mask-conic-to:75%
 
 ### 记录范围
 
-本节记录 stop 子项命名。当前 gradient setup 与中心配置合同如下：
+本节记录 stop 子项命名。当前 gradient setup、中心配置与完整单槽参数合同如下：
 
 ```txt
 mask-linear
+mask-linear-to:right
+mask-linear:[45deg,black,transparent]
 mask-radial
+mask-radial-shape:circle
 mask-radial-at:center
+mask-radial:[circle_at_center,black,transparent]
 mask-conic
+mask-conic-from:45deg
 mask-conic-at:center
+mask-conic:[from_45deg_at_center,black,transparent]
 ```
 
-其中三个 bare token 选择并激活对应类型，两个 `*-at:` token 显式设置 gradient center。历史上的 value-bearing setup shorthand 已按“Typed gradient 激活合同”移除，不属于 stop 迁移的兼容 alias，也没有新别名替代。
+三个 bare token 选择并激活默认 setup；`to / shape / from` 分别设置 linear direction、radial shape/size fragment 和 conic start angle，并激活对应槽。两个 `*-at:` token 只配置 gradient center。非空 `mask-*:[…]` 提供不含外层函数名的完整 argument list，并与同 family structured source 互斥。无 bracket 的历史 value-bearing setup shorthand 仍不匹配。
 
 Canonical stop token 已统一为：
 
@@ -408,7 +433,7 @@ g-1-position:  # linear / radial
 g-1-angle:     # conic
 ```
 
-不建议为 conic 使用 `mask-conic-1-position:`。`mask-conic-at:` 已经表示 gradient center，而 conic stop location 属于 angle domain；继续复用 `position` 会把 center position 和 color-stop angle 混在一起。当前也不提供 conic start-angle setup token。
+不建议为 conic 使用 `mask-conic-1-position:`。`mask-conic-at:` 已经表示 gradient center，而 conic stop location 属于 angle domain；继续复用 `position` 会把 center position 和 color-stop angle 混在一起。`mask-conic-from:<angle>` 现在显式设置 gradient start angle，与 indexed stop angle 不是同一个 field。
 
 ### 完整 canonical 矩阵
 
@@ -421,9 +446,9 @@ g-1-angle:     # conic
 | conic color | `mask-conic-1-color:` | `mask-conic-5-color:` | `mask-conic-9-color:` |
 | conic location | `mask-conic-1-angle:` | `mask-conic-5-angle:` | `mask-conic-9-angle:` |
 
-隐藏 legacy alias 到 canonical 名称的映射：
+已删除的 typed legacy alias 到 canonical 名称的迁移映射（不是当前 runtime alias 表）：
 
-| 当前 token | 目标 token |
+| 历史 token | Canonical token |
 | --- | --- |
 | `mask-linear-from:black` | `mask-linear-1-color:black` |
 | `mask-linear-from:20%` | `mask-linear-1-position:20%` |
@@ -445,7 +470,7 @@ Two-stop linear mask 使用 stop `1` 和 `9`：
 
 ```html
 <div
-  class="mask-linear mask-linear-1-color:black mask-linear-1-position:20% mask-linear-9-color:transparent mask-linear-9-position:80%"
+  class="mask-linear-to:right mask-linear-1-color:black mask-linear-1-position:20% mask-linear-9-color:transparent mask-linear-9-position:80%"
 ></div>
 ```
 
@@ -453,7 +478,7 @@ Three-stop radial mask 显式启用 stop `5`：
 
 ```html
 <div
-  class="mask-radial mask-radial-at:center mask-radial-1-color:black mask-radial-5-color:transparent mask-radial-5-position:50% mask-radial-9-color:black"
+  class="mask-radial-shape:circle mask-radial-at:center mask-radial-1-color:black mask-radial-5-color:transparent mask-radial-5-position:50% mask-radial-9-color:black"
 ></div>
 ```
 
@@ -461,8 +486,16 @@ Conic mask 使用 angle field 表达 color-stop location：
 
 ```html
 <div
-  class="mask-conic mask-conic-at:center mask-conic-1-color:black mask-conic-1-angle:0% mask-conic-5-color:transparent mask-conic-5-angle:50% mask-conic-9-color:black mask-conic-9-angle:100%"
+  class="mask-conic-from:45deg mask-conic-at:center mask-conic-1-color:black mask-conic-1-angle:0% mask-conic-5-color:transparent mask-conic-5-angle:50% mask-conic-9-color:black mask-conic-9-angle:100%"
 ></div>
+```
+
+需要直接持有整个 typed slot 时，使用 bracket 完整参数，不与同 family 上述 structured tokens 混用：
+
+```html
+<div class="mask-linear:[70deg,transparent_10%,black,transparent_80%]"></div>
+<div class="mask-radial:[circle_at_center,black_0%,transparent_100%]"></div>
+<div class="mask-conic:[from_45deg_at_center,black_0deg,transparent_1turn]"></div>
 ```
 
 ### 默认值与 middle stop 激活
@@ -496,7 +529,7 @@ Canonical field 值域：
 
 ### Merge、条件与 important
 
-Typed mask gradient stop 的 merge identity 应是：
+Typed mask gradient stop 的 merge identity 是：
 
 ```txt
 gradient type × stop × field × condition scope
@@ -510,6 +543,14 @@ gradient type × stop × field × condition scope
 - Linear、radial、conic stop 状态互不覆盖，并继续占用各自固定 gradient slot。
 - `@condition` 和 `!` 继续使用 TeaCSS 统一管线。
 - Edge mask 与 `mask-linear` 仍在更高层竞争 linear slot；stop 重命名本身不解决这个 composition 冲突。
+
+Setup 和完整参数另有 source ownership：
+
+- Bare/setup/indexed stops 属于同 family `structured` source，component 与 stops 可共存。
+- `mask-*:[…]` 属于该 family `custom` source，与 structured source 在同 scope 互斥；important 优先，否则 later-wins。
+- 不同 typed family 互不删除。
+- `mask-radial-at:*` / `mask-conic-at:*` 不拥有 source，单独使用不激活；custom arguments 也不读取它们。
+- Edge source 与 linear source 共槽，所以 linear custom 与 edge token 同样按 important/later 冲突。
 
 直接测试至少固定：
 
@@ -573,7 +614,7 @@ linear、radial、conic 分别拥有多个编号插槽。
 
 ### 方向五：保留现有引擎，复杂场景使用完整值
 
-常用场景继续使用三个固定插槽；需要重复类型或任意顺序时，直接设置完整 `mask-image` 值。
+常用场景继续使用三个固定插槽。当前 `mask-*:[…]` 可以完整定义其中一个 typed slot，但仍不能重复同类型或重排三槽。需要任意类型列表和顺序时，仍需直接设置完整 `mask-image` 值。
 
 优点：不增加新的组件语法。缺点：复杂层不能继续复用 TeaCSS 的渐变组件 token，也无法逐层覆盖。
 
@@ -620,6 +661,8 @@ CSS 遮罩层的顺序会影响结果。若顺序依赖 class 的书写顺序，
 - Linear / radial 使用 position field，conic 使用 angle field，并与通用 gradient stop domain 对齐。
 - Edge、typed mask gradient 和通用 gradient 的局部索引容量不同，但 token 结构保持一致。
 - 迁移方案能复用旧解析上下文，或明确报告无法复现上下文的 token，不静默猜测。
+- Structured/custom source 在同 family 内有确定的 important/later 所有权，不同 family 不互删除。
+- 完整单槽写法只有非空 `mask-*:[…]`，不再发明平行 `args` 名称。
 
 ## 当前待确认
 
@@ -633,14 +676,18 @@ CSS 遮罩层的顺序会影响结果。若顺序依赖 class 的书写顺序，
 
 已实施：
 
-- Gradient setup 只保留 bare `mask-linear` / `mask-radial` / `mask-conic`；`mask-radial-at:`、`mask-conic-at:` 和 indexed stop fields 保留。
-- Value-bearing setup shorthand 已移除，且没有引入替代 token。
+- Bare `mask-linear` / `mask-radial` / `mask-conic` 保留；`mask-linear-to:`、`mask-radial-shape:` 和 `mask-conic-from:` 显式设置 setup field 并激活默认 `1 / 9` stops。
+- `mask-radial-at:` 和 `mask-conic-at:` 只配置 center，单独使用不激活。
+- 完整单槽参数只使用非空 `mask-linear:[…]` / `mask-radial:[…]` / `mask-conic:[…]`，由 TeaCSS 包装外层 gradient 函数。
+- 无 bracket 的 value-bearing setup shorthand 仍不匹配。
 - `mask-linear` / `mask-radial` 使用固定 `1 / 5 / 9` 和 `color / position` 字段。
 - `mask-conic` 使用固定 `1 / 5 / 9` 和 `color / angle` 字段。
 - `1` 对应 legacy `from`，`5` 对应可选 `via`，`9` 对应 `to`。
 - 不根据 `via` 是否存在动态改写 stop index，也不开放其他 typed index。
+- Typed `from / via / to` stop aliases 已删除；`mask-linear-to:` 和 `mask-conic-from:` 仅使用新 setup 语义。
+- Structured 与 bracket custom 在同 family 互斥，跨 family 共存；linear custom 与 edge source 共槽。
 
-这些命名、middle activation 和 field domain 已由迁移 spec 与直接测试锁定。仍待决定的只有旧 alias contract；它不改变 canonical syntax。
+这些命名、middle activation、field domain 和 source ownership 已由 `v00.56`、`v00.57`、`v00.58` 与直接测试锁定。Typed 语法无待定 alias contract；仍待独立决定的是 edge alias 以及更广的 layer composition。
 
 ### 多层 composition
 

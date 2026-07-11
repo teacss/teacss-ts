@@ -1,4 +1,4 @@
-import { h, hueInterpolationMethods, polarColorSpace, rectangularColorSpace } from "@teacss/rule-helpers";
+import { angleRE, h, hueInterpolationMethods, lengthRE, polarColorSpace, rectangularColorSpace } from "@teacss/rule-helpers";
 import { placementMap } from "./mappings";
 
 const HUE_METHODS = new Set(hueInterpolationMethods);
@@ -42,6 +42,70 @@ export function resolveGradientInterpolation(modifier?: string): string | undefi
 export function resolveGradientDirective(keyword: "at" | "to", value: string): string | undefined {
   const resolved = h.bracket.cssvar(value) ?? (keyword === "to" ? resolveSideOrCorner(value) : resolvePosition(value));
   return resolved == null ? undefined : `${keyword} ${resolved}`;
+}
+
+function hasDirective(fragment: string, directive: "to" | "from" | "at" | "in"): boolean {
+  const prefix = `${directive} `;
+  return fragment.startsWith(prefix) && fragment.slice(prefix.length).trim().length > 0;
+}
+
+function resolveComponentVariable(value: string, isValidFallback: (fragment: string, arbitrary: boolean) => boolean): string | undefined {
+  const separator = value.indexOf("|");
+  if (separator === -1) return h.cssvar(value);
+
+  const fallback = value.slice(separator + 1);
+  const arbitraryFallback = h.bracket(fallback);
+  const resolvedFallback = arbitraryFallback ?? fallback;
+  if (!isValidFallback(resolvedFallback, arbitraryFallback != null)) return;
+  return h.cssvar(`${value.slice(0, separator)}|${resolvedFallback}`);
+}
+
+export function resolveGradientToComponent(value: string): string | undefined {
+  if (value[0] === "$") return resolveComponentVariable(value, (fragment) => angleRE.test(fragment) || hasDirective(fragment, "to"));
+  if (angleRE.test(value)) return value;
+  const placement = h.placement(value);
+  if (placement == null || placement === "center") return;
+  return resolveGradientDirective("to", value);
+}
+
+export function resolveGradientFromComponent(value: string): string | undefined {
+  if (value[0] === "$") return resolveComponentVariable(value, (fragment) => hasDirective(fragment, "from"));
+  if (!angleRE.test(value)) return;
+  return `from ${value}`;
+}
+
+export function resolveGradientAngleValue(value: string): string | undefined {
+  const isValid = (fragment: string, arbitrary: boolean) => (arbitrary ? fragment.trim().length > 0 && !/(?:^|\s)(?:from|at|in)(?=\s|$)/.test(fragment) : angleRE.test(fragment));
+  if (value[0] === "$") return resolveComponentVariable(value, isValid);
+  const arbitrary = h.bracket(value);
+  const angle = arbitrary ?? value;
+  return isValid(angle, arbitrary != null) ? angle : undefined;
+}
+
+export function resolveGradientAtComponent(value: string): string | undefined {
+  if (value[0] === "$") return resolveComponentVariable(value, (fragment) => hasDirective(fragment, "at"));
+  if (h.bracket.cssvar.placement(value) == null) return;
+  return resolveGradientDirective("at", value);
+}
+
+export function resolveGradientShapeComponent(value: string): string | undefined {
+  if (value[0] === "$") return resolveComponentVariable(value, (fragment) => fragment.trim().length > 0 && !/(?:^|\s)(?:at|in)(?=\s|$)/.test(fragment));
+  if (value[0] === "[") {
+    const fragment = h.bracket(value);
+    return fragment != null && fragment.trim().length > 0 && !/(?:^|\s)(?:at|in)(?=\s|$)/.test(fragment) ? fragment : undefined;
+  }
+  if (gradientRadialShapeSizes.has(value) || lengthRE.test(value)) return value;
+}
+
+export function resolveGradientInComponent(value: string): string | undefined {
+  if (value[0] === "$") return resolveComponentVariable(value, (fragment) => hasDirective(fragment, "in"));
+  if (COLOR_SPACES.has(value)) return `in ${value}`;
+
+  const separator = value.lastIndexOf("-");
+  if (separator === -1) return;
+  const space = value.slice(0, separator);
+  const method = value.slice(separator + 1);
+  if (POLAR_COLOR_SPACES.has(space) && HUE_METHODS.has(method)) return `in ${space} ${method} hue`;
 }
 
 export function resolvePosition(value: string): string | undefined {

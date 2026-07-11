@@ -32,7 +32,7 @@ context-dependent guessing.
 | flexbox/grids/gutters | `flex-direction:row`, `flex:1`, `gap:4`, `gap-column:2`, `gap-row:4`, `rule-inset-junction:2`, `rule-row-inset-junction:[10%]`, `grid-columns:3`, `grid-area:[a]` |
 | alignments | `justify-content:center`, `align-items:center`, `place-self:end` |
 | fonts/typography/decorations/contents | `text:sm`, `font-weight:bold`, `text-color:red-800`, `underline`, `content:[attr(data-label)]` |
-| gradients | `bg-g:linear`, `border-g:conic`, `mask-g:radial`, `g-to:right`, `g-in:oklab`, `mask-g-at:center`, `g-1-color:teal-500`, `bg-g-5-position:50%`, `border-g-5-angle:180deg`, `mask-g-5:none` |
+| gradients | `bg-g:linear`, `border-g:conic`, `mask-g:radial`, `g-to:right`, `g-in:oklab`, `g-1-color:teal-500`, `mask-linear-to:right`, `mask-radial-shape:circle`, `mask-conic-from:45deg`, `mask-linear:[45deg,black,transparent]` |
 | backgrounds/borders | `bg-color:red-500`, `bg-image:[url(/x.png)]`, `radius:2x`, `radius-ss:2x`, `corner-t:[12px_bevel]`, `corner-se:[12px_bevel]`, `border-s-width:2`, `border-color:red-500` |
 | shadows/graphics/svgs/filters/transforms | `box-shadow:md`, `will-change:transform`, `fill-color:red-500`, `blur:sm`, `scale:110` |
 | transitions/motions/animations | `transition:colors`, `duration:200`, `view-transition-name:card`, `animation:spin` |
@@ -78,17 +78,44 @@ The old `g-space:*`, `*-offset:*`, removed `g-angle:*`, `mask-gradient:*`, and s
 
 ## Multi-slot Mask Gradients
 
-The separate `mask-linear`, `mask-radial`, and `mask-conic` engine uses fixed local stop indexes with explicit fields. Linear and radial use `color` / `position`; conic uses `color` / `angle`:
+The separate `mask-linear`, `mask-radial`, and `mask-conic` engine has one fixed slot for each type, always ordered linear, radial, then conic. Use a bare token for the default setup, or use an explicitly named setup component:
 
 ```txt
 mask-linear mask-linear-1-color:black mask-linear-9-color:transparent
-mask-radial mask-radial-at:center mask-radial-1-color:black mask-radial-5-color:transparent mask-radial-5-position:50% mask-radial-9-color:black
-mask-conic mask-conic-at:center mask-conic-1-color:black mask-conic-5-color:transparent mask-conic-5-angle:180deg mask-conic-9-color:black
+mask-linear-to:right mask-linear-1-color:black mask-linear-9-color:transparent
+mask-linear-to:$direction|[to_right] mask-linear-1-color:black mask-linear-9-color:transparent
+
+mask-radial-shape:circle mask-radial-at:center mask-radial-1-color:black mask-radial-5-color:transparent mask-radial-5-position:50% mask-radial-9-color:black
+mask-radial-shape:$shape|[circle_100px] mask-radial-at:top-right mask-radial-1-color:black mask-radial-9-color:transparent
+
+mask-conic-from:45deg mask-conic-at:center mask-conic-1-color:black mask-conic-5-color:transparent mask-conic-5-angle:180deg mask-conic-9-color:black
+mask-conic-from:$start|[45deg] mask-conic-1-color:black mask-conic-9-color:transparent
 ```
 
-For these three families, `1` is the first endpoint, `5` is the optional middle stop, and `9` is the last endpoint. A two-stop mask uses `1` and `9`; index `5` activates only when one of its fields is authored. Do not use other indexes, `none`, `from` / `via` / `to` stop spellings, or `position` for conic stop locations.
+`mask-linear-to:` accepts a side/corner, angle, arbitrary value, or CSS variable containing the complete CSS direction fragment. Literal `right` becomes `to right`; a variable or fallback contains `to right` or `45deg`. `mask-radial-shape:` owns the complete shape/size fragment, such as `circle`, `closest-side`, or `[ellipse_100px_50px]`; it never contains `at` or `in`, and there is no separate `mask-radial-size:`. `mask-conic-from:` accepts a start angle, not a color-stop value. The `to`, `shape`, and `from` setup components activate their slot with the default endpoint stops.
 
-Use only the bare `mask-linear`, `mask-radial`, and `mask-conic` setup activators. `mask-radial-at:*`, `mask-conic-at:*`, and the indexed stop fields remain supported. Value-bearing `mask-linear:<angle>`, `mask-radial:<shape|size>`, and `mask-conic:<angle>` setup shorthands are not supported because their token names do not identify the field being changed; no replacement setup aliases are provided.
+`mask-radial-at:*` and `mask-conic-at:*` configure the center of structured assembly but do not activate a slot by themselves. Indexed stop fields do activate their family. Linear and radial use `color` / `position`; conic uses `color` / `angle`. For all three families, `1` is the first endpoint, `5` is the optional middle stop, and `9` is the last endpoint. A two-stop mask uses `1` and `9`; index `5` activates only when one of its fields is authored. Do not use other indexes, `none`, or `position` for conic stop locations.
+
+When component tokens are too restrictive, supply the complete argument list for exactly one typed slot with a non-empty bracket value. Omit the outer CSS function name; TeaCSS adds it:
+
+```txt
+mask-linear:[70deg,transparent_10%,black,transparent_80%]
+mask-radial:[circle_at_center,black_0%,transparent_100%]
+mask-conic:[from_45deg_at_center,black_0deg,transparent_1turn]
+```
+
+This is the only complete-slot custom form. Plain `mask-linear:45deg`, `mask-radial:circle`, and `mask-conic:45deg`, variable argument forms such as `mask-radial:$args`, and empty brackets do not match. A bracket value owns the complete source for its family and does not read that family's setup or indexed stops. Do not mix structured tokens and complete arguments for the same family: important wins, otherwise the later source wins. Different typed families coexist. Linear complete arguments and directional edge masks share the linear source and conflict by the same rule.
+
+The former typed `from` / `via` / `to` stop spellings are not supported. Use indexed explicit stop fields instead. In particular, `mask-linear-to:` now only means direction/angle setup, and `mask-conic-from:` now only means start-angle setup:
+
+```txt
+mask-linear-9-color:transparent
+mask-linear-9-position:80%
+mask-radial-5-color:black
+mask-radial-5-position:50%
+mask-conic-1-color:black
+mask-conic-1-angle:30%
+```
 
 Directional edge masks use a smaller binary stop family:
 

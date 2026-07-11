@@ -1,12 +1,13 @@
 import type { CSSObject, CSSValueInput, DynamicMatcher, Rule } from "@teacss/core";
 import * as constants from "../constants";
-import { angleRE, boxMap, defineProperty, h, makeStaticRules, numberResolver, percentRE, placementMap, repeatMap, resolvePosition, resolveStopColor } from "../helpers";
+import { boxMap, defineProperty, h, makeStaticRules, placementMap, repeatMap, resolveStopColor } from "../helpers";
+import { type MaskStopField, resolveMaskExplicitStopSyntax, resolveMaskGradientPlacement, resolveMaskGradientSetup, resolveMaskGradientSlot, resolveMaskInferredStopSyntax } from "../helpers/mask";
 import type { Theme } from "../types";
 
 /**
  * Masking utilities: composable gradient masks followed by static mask properties
- * and `clip-path`. Indexed stop fields are canonical; from/via/to remain hidden
- * compatibility aliases until the contract phase.
+ * and `clip-path`. Indexed stop fields are canonical for typed gradients;
+ * from/to remain compatibility aliases only for edge masks.
  */
 
 const MASK_INITIAL = "linear-gradient(#fff, #fff)";
@@ -29,11 +30,9 @@ type MaskStopIndex = (typeof MASK_STOP_INDEXES)[number];
 type MaskEdgeStopIndex = (typeof MASK_EDGE_STOP_INDEXES)[number];
 type MaskEdge = (typeof MASK_EDGES)[number];
 type PhysicalEdge = (typeof PHYSICAL_EDGES)[number];
-type MaskStopField = "color" | "position" | "angle";
 type ResolvedMaskStop = readonly [field: "color" | "position", value: string];
 
 interface MaskGradientDefinition {
-  setupImage: string;
   stopImage: string;
   stops: string;
   stopsWithMiddle: string;
@@ -66,9 +65,9 @@ const MASK_EDGE_STOP_PROPERTIES = Object.fromEntries(PHYSICAL_EDGES.map((directi
 
 function createGradientProperties(gradient: MaskGradient): CSSValueInput[] {
   const properties = [...MASK_IMAGE_PROPERTIES];
-  if (gradient === "radial") properties.push(defineProperty("--T-mask-radial-shape", { initialValue: "ellipse" }), defineProperty("--T-mask-radial-size", { initialValue: "farthest-corner" }));
+  if (gradient === "radial") properties.push(defineProperty("--T-mask-radial-shape", { initialValue: "ellipse farthest-corner" }));
   if (gradient === "conic") properties.push(defineProperty("--T-mask-conic-at", { initialValue: "center" }));
-  properties.push(gradient === "radial" ? defineProperty("--T-mask-radial-position", { initialValue: "center" }) : defineProperty(`--T-mask-${gradient}-position`, { syntax: "<angle>", initialValue: "0deg" }), defineProperty(`--T-mask-${gradient}-5-stops`));
+  properties.push(gradient === "radial" ? defineProperty("--T-mask-radial-position", { initialValue: "center" }) : defineProperty(`--T-mask-${gradient}-position`, { syntax: gradient === "linear" ? "*" : "<angle>", initialValue: "0deg" }), defineProperty(`--T-mask-${gradient}-5-stops`));
   properties.push(...createMaskStopProperties(`--T-mask-${gradient}`, MASK_STOP_INDEXES, MASK_STOP_INITIAL_POSITIONS, gradient === "conic" ? "*" : "<length-percentage>"));
   return properties;
 }
@@ -81,12 +80,14 @@ function createEdgeDefinition(edge: MaskEdge): MaskEdgeDefinition {
   };
 }
 
+function gradientSetupProperty(gradient: MaskGradient): string {
+  return gradient === "radial" ? "--T-mask-radial-shape" : `--T-mask-${gradient}-position`;
+}
+
 function createGradientDefinition(gradient: MaskGradient): MaskGradientDefinition {
-  const base = gradient === "radial" ? "var(--T-mask-radial-shape) var(--T-mask-radial-size) at var(--T-mask-radial-position)" : gradient === "conic" ? "from var(--T-mask-conic-position) at var(--T-mask-conic-at)" : "var(--T-mask-linear-position)";
+  const base = gradient === "radial" ? "var(--T-mask-radial-shape) at var(--T-mask-radial-position)" : gradient === "conic" ? "from var(--T-mask-conic-position) at var(--T-mask-conic-at)" : "var(--T-mask-linear-position)";
   const stop = (index: MaskStopIndex) => `var(--T-mask-${gradient}-${index}-color) var(--T-mask-${gradient}-${index}-position)`;
-  const setupFallback = gradient === "radial" ? "var(--T-mask-radial-size)" : `var(--T-mask-${gradient}-position)`;
   return {
-    setupImage: `${gradient}-gradient(var(--T-mask-${gradient}-stops, ${setupFallback}))`,
     stopImage: `${gradient}-gradient(var(--T-mask-${gradient}-stops))`,
     stops: `var(--T-mask-${gradient}-5-stops, ${base}, ${stop("1")}, ${stop("9")})`,
     stopsWithMiddle: `${base}, ${stop("1")}, ${stop("5")}, ${stop("9")}`,
@@ -102,32 +103,39 @@ const MASK_GRADIENT_DEFINITIONS: Record<MaskGradient, MaskGradientDefinition> = 
 const MASK_EDGE_DEFINITIONS = Object.fromEntries(MASK_EDGES.map((edge) => [edge, createEdgeDefinition(edge)])) as Record<MaskEdge, MaskEdgeDefinition>;
 const MASK_EDGE_IMAGE = Object.fromEntries(PHYSICAL_EDGES.map((direction) => [direction, `linear-gradient(to ${direction}, var(--T-mask-${direction}-1-color) var(--T-mask-${direction}-1-position), var(--T-mask-${direction}-9-color) var(--T-mask-${direction}-9-position))`])) as Record<PhysicalEdge, string>;
 
-function maskGradientSetup(gradient: MaskGradient): CSSValueInput[] {
+function maskGradientSetup(gradient: MaskGradient, value?: string): CSSValueInput[] {
   const definition = MASK_GRADIENT_DEFINITIONS[gradient];
-  const setupProperty = gradient === "radial" ? "--T-mask-radial-size" : `--T-mask-${gradient}-position`;
-  const css: CSSObject = { ...BASE_MASK_IMAGE, [`--T-mask-${gradient}`]: definition.setupImage, [setupProperty]: "" };
+  const css: CSSObject = { ...BASE_MASK_IMAGE, [`--T-mask-${gradient}-stops`]: definition.stops, [`--T-mask-${gradient}`]: definition.stopImage };
+  if (value != null) css[gradientSetupProperty(gradient)] = value;
   return [css, ...definition.properties];
 }
 
-function resolveInferredMaskStop(value: string, theme: Theme): ResolvedMaskStop | undefined {
-  if (!value) return;
-  if (numberResolver(value) != null) return ["position", `calc(var(--spacing) * ${h.bracket.cssvar.fraction.number(value)})`];
-  const color = value.endsWith("%") ? undefined : resolveStopColor(value, theme);
-  return color == null ? ["position", h.bracket.cssvar.fraction.rem(value) ?? ""] : ["color", color];
+function maskGradientSlot(gradient: MaskGradient, value: string): CSSValueInput[] | undefined {
+  const args = resolveMaskGradientSlot(value);
+  if (args == null) return;
+  return [{ ...BASE_MASK_IMAGE, [`--T-mask-${gradient}`]: `${gradient}-gradient(${args})` }, ...MASK_IMAGE_PROPERTIES];
 }
 
-function resolveExplicitMaskStop(field: MaskStopField, value: string, theme: Theme): ResolvedMaskStop | undefined {
+function resolveInferredMaskStop(value: string, theme: Theme): ResolvedMaskStop | undefined {
+  const syntax = resolveMaskInferredStopSyntax(value);
+  if (syntax == null) return;
+  const [field, resolvedValue] = syntax;
   if (field === "color") {
-    if (numberResolver(value) != null || percentRE.test(value) || angleRE.test(value) || h.rem(value) != null) return;
     const color = resolveStopColor(value, theme);
     return color == null ? undefined : ["color", color];
   }
-  if (field === "position") {
-    const position = numberResolver(value) != null ? `calc(var(--spacing) * ${h.bracket.cssvar.fraction.number(value)})` : h.bracket.cssvar.fraction.rem(value);
-    return position == null ? undefined : ["position", position];
+  return resolvedValue == null ? undefined : ["position", resolvedValue];
+}
+
+function resolveExplicitMaskStop(field: MaskStopField, value: string, theme: Theme): ResolvedMaskStop | undefined {
+  const syntax = resolveMaskExplicitStopSyntax(field, value);
+  if (syntax == null) return;
+  const [resolvedField, resolvedValue] = syntax;
+  if (resolvedField === "color") {
+    const color = resolveStopColor(value, theme);
+    return color == null ? undefined : ["color", color];
   }
-  const angle = h.bracket.cssvar(value) ?? (percentRE.test(value) || angleRE.test(value) ? value : undefined);
-  return angle == null ? undefined : ["position", angle];
+  return resolvedValue == null ? undefined : ["position", resolvedValue];
 }
 
 function maskGradientStop(gradient: MaskGradient, index: MaskStopIndex, value: string, theme: Theme, field?: MaskStopField): (CSSValueInput | string)[] | undefined {
@@ -163,14 +171,13 @@ function maskEdgeStop(edge: MaskEdge, index: MaskEdgeStopIndex, value: string, t
 const indexedGradientStop: DynamicMatcher<Theme> = ([, gradient, index, field, value], { theme }) => maskGradientStop(gradient as MaskGradient, index as MaskStopIndex, value, theme, field as MaskStopField);
 const indexedConicStop: DynamicMatcher<Theme> = ([, index, field, value], { theme }) => maskGradientStop("conic", index as MaskStopIndex, value, theme, field as MaskStopField);
 const indexedEdgeStop: DynamicMatcher<Theme> = ([, edge, index, field, value], { theme }) => maskEdgeStop(edge as MaskEdge, index as MaskEdgeStopIndex, value, theme, field as MaskStopField);
-const legacyEndpointStop: DynamicMatcher<Theme> = ([, kind, endpoint, value], { theme }) => {
+const legacyEdgeStop: DynamicMatcher<Theme> = ([, kind, endpoint, value], { theme }) => {
   const first = endpoint === "from";
-  return kind in MASK_EDGE_DIRECTIONS ? maskEdgeStop(kind as MaskEdge, first ? "1" : "9", value, theme) : maskGradientStop(kind as MaskGradient, first ? "1" : "9", value, theme);
+  return maskEdgeStop(kind as MaskEdge, first ? "1" : "9", value, theme);
 };
-const legacyMiddleStop: DynamicMatcher<Theme> = ([, gradient, value], { theme }) => maskGradientStop(gradient as MaskGradient, "5", value, theme);
 function createMaskPlacement(property: string): DynamicMatcher<Theme> {
   return ([, value]) => {
-    const position = h.bracket.cssvar(value) ?? resolvePosition(value);
+    const position = resolveMaskGradientPlacement(value);
     return position == null ? undefined : { [property]: position };
   };
 }
@@ -179,10 +186,9 @@ const conicPlacement = createMaskPlacement("--T-mask-conic-at");
 
 export const masking: Rule<Theme>[] = [
   // ── mask gradient image engine ───────────────────────────────────────────────
-  // Canonical stops use an explicit index + field. The from/via/to matchers below
-  // remain hidden compatibility aliases until the separately approved contract phase.
+  // Canonical typed stops use an explicit index + field; edge from/to aliases remain.
   //   position: mask-radial-at:<pos> / mask-conic-at:<pos> (placement keyword → spaced)
-  //   gradient setup: bare activators only (mask-linear · mask-radial · mask-conic)
+  //   setup: bare activators or mask-linear-to / mask-radial-shape / mask-conic-from
   ...MASK_GRADIENTS.map((gradient) => [`mask-${gradient}`, maskGradientSetup(gradient)] as Rule<Theme>),
   ...makeStaticRules("mask-clip", constants.maskClipValues, { valueMap: { ...boxMap, none: "no-clip" } }),
   ...makeStaticRules("mask-origin", constants.maskOriginValues, { valueMap: boxMap }),
@@ -194,11 +200,35 @@ export const masking: Rule<Theme>[] = [
   ...makeStaticRules("mask-position", constants.backgroundPositionValues, { valueMap: placementMap }),
   // mask-image: `none | <image>`; image via `[…]`, `$var`, globals.
   ...makeStaticRules("mask-image", constants.maskImageValues),
+  [/^mask-(linear|radial|conic):(\[.+\])$/, ([, gradient, value]) => maskGradientSlot(gradient as MaskGradient, value), { autocomplete: "mask-(linear|radial|conic):[]" }],
+  [
+    /^mask-linear-to:(.+)$/,
+    ([, value]) => {
+      const direction = resolveMaskGradientSetup("linear", value);
+      return direction == null ? undefined : maskGradientSetup("linear", direction);
+    },
+    { autocomplete: ["mask-linear-to:(top|right|bottom|left|top-left|top-right|bottom-left|bottom-right)", "mask-linear-to:<angle>", "mask-linear-to:[]", "mask-linear-to:$direction"] },
+  ],
+  [
+    /^mask-radial-shape:(.+)$/,
+    ([, value]) => {
+      const shape = resolveMaskGradientSetup("radial", value);
+      return shape == null ? undefined : maskGradientSetup("radial", shape);
+    },
+    { autocomplete: ["mask-radial-shape:(circle|ellipse|closest-side|closest-corner|farthest-side|farthest-corner)", "mask-radial-shape:[]", "mask-radial-shape:$shape"] },
+  ],
+  [
+    /^mask-conic-from:(.+)$/,
+    ([, value]) => {
+      const from = resolveMaskGradientSetup("conic", value);
+      return from == null ? undefined : maskGradientSetup("conic", from);
+    },
+    { autocomplete: ["mask-conic-from:<angle>", "mask-conic-from:[]", "mask-conic-from:$from"] },
+  ],
   [/^mask-(linear|radial)-([159])-(color|position):(.+)$/, indexedGradientStop, { autocomplete: ["mask-(linear|radial)-(1|5|9)-color:$colors", "mask-(linear|radial)-(1|5|9)-position:(0%|50%|100%|24px)", "mask-(linear|radial)-(1|5|9)-position:[]"] }],
   [/^mask-conic-([159])-(color|angle):(.+)$/, indexedConicStop, { autocomplete: ["mask-conic-(1|5|9)-color:$colors", "mask-conic-(1|5|9)-angle:(0%|50%|100%|0deg|180deg|360deg)", "mask-conic-(1|5|9)-angle:[]"] }],
   [/^mask-(x|y|t|b|l|r)-([19])-(color|position):(.+)$/, indexedEdgeStop, { autocomplete: ["mask-(x|y|t|b|l|r)-(1|9)-color:$colors", "mask-(x|y|t|b|l|r)-(1|9)-position:(0%|50%|100%|24px)", "mask-(x|y|t|b|l|r)-(1|9)-position:[]"] }],
-  [/^mask-(linear|radial|conic|x|y|t|b|l|r)-(from|to):(.+)$/, legacyEndpointStop],
-  [/^mask-(linear|radial|conic)-via:(.+)$/, legacyMiddleStop],
+  [/^mask-(x|y|t|b|l|r)-(from|to):(.+)$/, legacyEdgeStop],
   [/^mask-radial-at:(.+)$/, radialPlacement, { autocomplete: "mask-radial-at:(center|top|bottom|left|right|top-left|top-right|bottom-left|bottom-right)" }],
   [/^mask-conic-at:(.+)$/, conicPlacement, { autocomplete: "mask-conic-at:(center|top|bottom|left|right|top-left|top-right|bottom-left|bottom-right)" }],
 

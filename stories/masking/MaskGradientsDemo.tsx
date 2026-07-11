@@ -5,11 +5,11 @@ import { MaskCoreExamples, MaskEdgesTokenReference, type MaskExampleGroup, MaskG
 
 const filled = { width: 280, height: 88, background: "linear-gradient(135deg,#0f766e,#ec4899)" } as const;
 const linearSourceHint =
-  "mask-linear mask-linear-1-color:black mask-linear-1-color:transparent mask-linear-1-color:$fade|black mask-linear-1-color:[rgba(0,0,0,.85)] mask-linear-5-color:black mask-linear-5-color:transparent mask-linear-5-position:50% mask-linear-9-color:black mask-linear-9-color:transparent mask-linear-9-position:70% mask-radial-1-color:black mask-radial-9-color:transparent";
+  "mask-linear mask-linear-to:right mask-linear-to:45deg mask-linear:[70deg,transparent_10%,black,transparent_80%] mask-linear-1-color:black mask-linear-1-color:transparent mask-linear-1-color:$fade|black mask-linear-1-color:[rgba(0,0,0,.85)] mask-linear-5-color:black mask-linear-5-color:transparent mask-linear-5-position:50% mask-linear-9-color:black mask-linear-9-color:transparent mask-linear-9-position:70% mask-radial-shape:circle mask-radial-at:center mask-conic-from:45deg mask-conic-at:center";
 const radialSourceHint =
-  "mask-radial mask-radial-at:top-left mask-radial-at:bottom-right mask-radial-1-color:black mask-radial-1-color:transparent mask-radial-5-color:black mask-radial-5-color:$mid|black mask-radial-5-position:45% mask-radial-9-color:transparent mask-conic-1-color:black mask-conic-9-color:transparent";
+  "mask-radial mask-radial-shape:circle mask-radial-shape:[ellipse_140px_60px] mask-radial-at:top-left mask-radial-at:bottom-right mask-radial:[circle_at_35%_50%,black_0%,transparent_75%] mask-radial-1-color:black mask-radial-1-color:transparent mask-radial-5-color:black mask-radial-5-color:$mid|black mask-radial-5-position:45% mask-radial-9-color:transparent mask-conic-from:45deg";
 const conicSourceHint =
-  "mask-conic mask-conic-at:top-left mask-conic-at:bottom-right mask-conic-1-color:black mask-conic-1-color:transparent mask-conic-1-angle:0deg mask-conic-5-color:$sweep|black mask-conic-5-angle:60% mask-conic-9-color:transparent mask-conic-9-angle:75% mask-conic-9-angle:360deg mask-linear-1-color:black mask-linear-9-color:transparent";
+  "mask-conic mask-conic-from:45deg mask-conic-from:[0.25turn] mask-conic-at:top-left mask-conic-at:bottom-right mask-conic:[from_45deg_at_center,black_0deg,transparent_300deg] mask-conic-1-color:black mask-conic-1-color:transparent mask-conic-1-angle:0deg mask-conic-5-color:$sweep|black mask-conic-5-angle:60% mask-conic-9-color:transparent mask-conic-9-angle:75% mask-conic-9-angle:360deg mask-linear-to:right";
 const edgeSourceHint =
   "mask-t-1-color:black mask-t-9-color:transparent mask-r-1-color:black mask-r-9-color:transparent mask-b-1-color:black mask-b-1-position:20% mask-b-9-color:transparent mask-b-9-position:80% mask-l-1-color:black mask-l-1-position:4 mask-l-9-color:transparent mask-l-9-position:80% mask-x-1-color:black mask-x-1-position:20% mask-x-9-color:transparent mask-x-9-position:80% mask-y-1-color:black mask-y-1-position:15% mask-y-9-color:transparent mask-y-9-position:85%";
 
@@ -28,6 +28,16 @@ function MaskSample({ className, label = className, style }: MaskSampleProps) {
 }
 
 const linearSupportedRows = [
+  maskReferenceRow(
+    "mask-linear-to:right",
+    "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear-stops:var(--T-mask-linear-5-stops, var(--T-mask-linear-position), var(--T-mask-linear-1-color) var(--T-mask-linear-1-position), var(--T-mask-linear-9-color) var(--T-mask-linear-9-position));--T-mask-linear:linear-gradient(var(--T-mask-linear-stops));--T-mask-linear-position:to right;",
+    "Sets the linear direction to the right and activates the slot with the default 1 → 9 fade.",
+  ),
+  maskReferenceRow(
+    "mask-linear:[70deg,transparent_10%,black,transparent_80%]",
+    "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:linear-gradient(70deg,transparent 10%,black,transparent 80%);",
+    "Owns the complete linear slot with the bracket contents passed directly to linear-gradient(...).",
+  ),
   maskReferenceRow(
     "mask-linear-1-color:$fade|black",
     "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear-stops:var(--T-mask-linear-5-stops, var(--T-mask-linear-position), var(--T-mask-linear-1-color) var(--T-mask-linear-1-position), var(--T-mask-linear-9-color) var(--T-mask-linear-9-position));--T-mask-linear:linear-gradient(var(--T-mask-linear-stops));--T-mask-linear-1-color:var(--fade, black);",
@@ -52,18 +62,38 @@ const linearSupportedRows = [
 
 const radialSupportedRows = [
   maskReferenceRow(
+    "mask-radial-shape:circle",
+    "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-radial-stops:var(--T-mask-radial-5-stops, var(--T-mask-radial-shape) at var(--T-mask-radial-position), var(--T-mask-radial-1-color) var(--T-mask-radial-1-position), var(--T-mask-radial-9-color) var(--T-mask-radial-9-position));--T-mask-radial:radial-gradient(var(--T-mask-radial-stops));--T-mask-radial-shape:circle;",
+    "Sets the radial shape and activates the slot with the default 1 → 9 fade.",
+  ),
+  maskReferenceRow(
+    "mask-radial:[circle_at_35%_50%,black_0%,transparent_75%]",
+    "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-radial:radial-gradient(circle at 35% 50%,black 0%,transparent 75%);",
+    "Owns the complete radial slot with shape, center, and stops inside one bracket argument list.",
+  ),
+  maskReferenceRow(
     "mask-radial-5-color:$mid|black",
-    "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-radial-5-stops:var(--T-mask-radial-shape) var(--T-mask-radial-size) at var(--T-mask-radial-position), var(--T-mask-radial-1-color) var(--T-mask-radial-1-position), var(--T-mask-radial-5-color) var(--T-mask-radial-5-position), var(--T-mask-radial-9-color) var(--T-mask-radial-9-position);--T-mask-radial-stops:var(--T-mask-radial-5-stops);--T-mask-radial:radial-gradient(var(--T-mask-radial-stops));--T-mask-radial-5-color:var(--mid, black);",
+    "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-radial-5-stops:var(--T-mask-radial-shape) at var(--T-mask-radial-position), var(--T-mask-radial-1-color) var(--T-mask-radial-1-position), var(--T-mask-radial-5-color) var(--T-mask-radial-5-position), var(--T-mask-radial-9-color) var(--T-mask-radial-9-position);--T-mask-radial-stops:var(--T-mask-radial-5-stops);--T-mask-radial:radial-gradient(var(--T-mask-radial-stops));--T-mask-radial-5-color:var(--mid, black);",
     "Reads the middle radial stop from a value-side CSS variable and falls back to black.",
   ),
   maskReferenceRow(
     "mask-radial-5-position:45%",
-    "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-radial-5-stops:var(--T-mask-radial-shape) var(--T-mask-radial-size) at var(--T-mask-radial-position), var(--T-mask-radial-1-color) var(--T-mask-radial-1-position), var(--T-mask-radial-5-color) var(--T-mask-radial-5-position), var(--T-mask-radial-9-color) var(--T-mask-radial-9-position);--T-mask-radial-stops:var(--T-mask-radial-5-stops);--T-mask-radial:radial-gradient(var(--T-mask-radial-stops));--T-mask-radial-5-position:45%;",
+    "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-radial-5-stops:var(--T-mask-radial-shape) at var(--T-mask-radial-position), var(--T-mask-radial-1-color) var(--T-mask-radial-1-position), var(--T-mask-radial-5-color) var(--T-mask-radial-5-position), var(--T-mask-radial-9-color) var(--T-mask-radial-9-position);--T-mask-radial-stops:var(--T-mask-radial-5-stops);--T-mask-radial:radial-gradient(var(--T-mask-radial-stops));--T-mask-radial-5-position:45%;",
     "Pins the radial middle stop at 45%.",
   ),
 ] as const;
 
 const conicSupportedRows = [
+  maskReferenceRow(
+    "mask-conic-from:45deg",
+    "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic-stops:var(--T-mask-conic-5-stops, from var(--T-mask-conic-position) at var(--T-mask-conic-at), var(--T-mask-conic-1-color) var(--T-mask-conic-1-position), var(--T-mask-conic-9-color) var(--T-mask-conic-9-position));--T-mask-conic:conic-gradient(var(--T-mask-conic-stops));--T-mask-conic-position:45deg;",
+    "Sets the conic start angle and activates the slot with the default 1 → 9 sweep.",
+  ),
+  maskReferenceRow(
+    "mask-conic:[from_45deg_at_center,black_0deg,transparent_300deg]",
+    "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic:conic-gradient(from 45deg at center,black 0deg,transparent 300deg);",
+    "Owns the complete conic slot with the start angle, pivot, and stops inside one bracket argument list.",
+  ),
   maskReferenceRow(
     "mask-conic-5-color:$sweep|black",
     "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic-5-stops:from var(--T-mask-conic-position) at var(--T-mask-conic-at), var(--T-mask-conic-1-color) var(--T-mask-conic-1-position), var(--T-mask-conic-5-color) var(--T-mask-conic-5-position), var(--T-mask-conic-9-color) var(--T-mask-conic-9-position);--T-mask-conic-stops:var(--T-mask-conic-5-stops);--T-mask-conic:conic-gradient(var(--T-mask-conic-stops));--T-mask-conic-5-color:var(--sweep, black);",
@@ -126,6 +156,11 @@ const edgeSupportedRows = [
 
 const linearGroups: readonly MaskExampleGroup[] = [
   {
+    title: "Direction or angle · mask-linear-to",
+    note: "mask-linear-to:* owns the linear setup component and activates the slot with the default black 0% → transparent 100% stops. Use a named direction or an angle; this is not the final color-stop alias used by the old contract.",
+    samples: [<MaskSample key="linear-to-right" className="mask-linear-to:right" />, <MaskSample key="linear-to-angle" className="mask-linear-to:45deg" />],
+  },
+  {
     title: "Endpoint fade · 1 → 9",
     note: "Stop fields activate the linear layer. Stop 1 is the first endpoint (black at 0% by default); stop 9 is the last (transparent at 100%). A normal two-stop fade does not use stop 5.",
     samples: [<MaskSample key="linear-endpoints" className="mask-linear-1-color:black mask-linear-9-color:transparent" />],
@@ -139,27 +174,37 @@ const linearGroups: readonly MaskExampleGroup[] = [
     ],
   },
   {
+    title: "Complete slot arguments · mask-linear:[…]",
+    note: "The non-empty bracket form passes one complete argument list to linear-gradient(...), without the function name. It owns the whole linear slot, so choose it instead of mixing same-slot setup or indexed stop tokens.",
+    samples: [<MaskSample key="linear-complete-args" className="mask-linear:[70deg,transparent_10%,black,transparent_80%]" />],
+  },
+  {
     title: "Color and position are separate",
     note: "A *-color token controls alpha visibility; a *-position token controls where that same stop lands. Variables, arbitrary colors, percentages, and lengths remain independently composable.",
     samples: [<MaskSample key="linear-var" className="mask-linear-1-color:$fade|black mask-linear-9-color:transparent" />, <MaskSample key="linear-arbitrary" className="mask-linear-1-color:[rgba(0,0,0,.85)] mask-linear-9-color:transparent mask-linear-9-position:70%" />],
   },
   {
-    title: "Typed layer composition",
-    note: "The linear, radial, and conic slots keep a fixed order and intersect. This recipe clips the linear fade again with a radial fade; inactive typed slots remain neutral.",
-    samples: [<MaskSample key="linear-radial-composition" className="mask-linear-1-color:black mask-linear-9-color:transparent mask-radial-1-color:black mask-radial-9-color:transparent" />],
+    title: "Three typed slots · fixed-order intersection",
+    note: "Linear, radial, and conic keep independent slots in a fixed order and intersect. Each setup token activates its own default 1 → 9 fade; radial and conic placement configure only their matching slot.",
+    samples: [<MaskSample key="three-typed-slots" className="mask-linear-to:right mask-radial-shape:circle mask-radial-at:center mask-conic-from:45deg mask-conic-at:center" />],
   },
 ];
 
 const radialGroups: readonly MaskExampleGroup[] = [
   {
+    title: "Shape and size · mask-radial-shape",
+    note: "mask-radial-shape:* owns the complete shape/size fragment and activates the slot with the default 1 → 9 fade. Keywords cover common geometry; brackets preserve multi-part CSS fragments.",
+    samples: [<MaskSample key="radial-circle" className="mask-radial-shape:circle" />, <MaskSample key="radial-ellipse-size" className="mask-radial-shape:[ellipse_140px_60px]" />],
+  },
+  {
     title: "Endpoint fade · 1 → 9",
-    note: "Stop 1 starts at the radial center; stop 9 reaches outward. The default geometry is ellipse + farthest-corner + center, and stop fields activate the layer without requiring the bare token.",
+    note: "Stop 1 starts at the radial center; stop 9 reaches outward. The default geometry is ellipse farthest-corner at center, and stop fields activate the layer without requiring the bare token.",
     samples: [<MaskSample key="radial-endpoints" className="mask-radial-1-color:black mask-radial-9-color:transparent" />],
   },
   {
     title: "Center · mask-radial-at",
-    note: "mask-radial-at:* moves only the center. It configures the radial layer but does not activate it alone, so pair it with the bare token or any indexed stop field.",
-    samples: [<MaskSample key="radial-top-left" className="mask-radial-at:top-left mask-radial-1-color:black mask-radial-9-color:transparent" />, <MaskSample key="radial-bottom-right" className="mask-radial-at:bottom-right mask-radial-1-color:black mask-radial-9-color:transparent" />],
+    note: "mask-radial-at:* moves only the center and does not activate the slot by itself. Pair it with mask-radial-shape:*, the bare activator, or an indexed stop field.",
+    samples: [<MaskSample key="radial-top-left" className="mask-radial-shape:circle mask-radial-at:top-left" />, <MaskSample key="radial-bottom-right" className="mask-radial-shape:circle mask-radial-at:bottom-right" />],
   },
   {
     title: "Middle ring · 5",
@@ -170,13 +215,23 @@ const radialGroups: readonly MaskExampleGroup[] = [
     ],
   },
   {
+    title: "Complete slot arguments · mask-radial:[…]",
+    note: "The non-empty bracket form passes one complete argument list to radial-gradient(...), without the function name. Put shape, center, and stops inside it; do not mix it with structured tokens for the same radial slot.",
+    samples: [<MaskSample key="radial-complete-args" className="mask-radial:[circle_at_35%_50%,black_0%,transparent_75%]" />],
+  },
+  {
     title: "Typed layer composition",
     note: "Radial and conic masks occupy separate fixed slots and intersect. Geometry stays local to its own slot, so moving the radial center does not move the conic pivot.",
-    samples: [<MaskSample key="radial-conic-composition" className="mask-radial-at:top-left mask-radial-1-color:black mask-radial-9-color:transparent mask-conic-1-color:black mask-conic-9-color:transparent" />],
+    samples: [<MaskSample key="radial-conic-composition" className="mask-radial-shape:circle mask-radial-at:top-left mask-conic-from:45deg" />],
   },
 ];
 
 const conicGroups: readonly MaskExampleGroup[] = [
+  {
+    title: "Start angle · mask-conic-from",
+    note: "mask-conic-from:* rotates the conic start and activates the slot with the default 1 → 9 sweep. It accepts an angle; indexed *-angle fields still place individual color stops.",
+    samples: [<MaskSample key="conic-from-angle" className="mask-conic-from:45deg" />, <MaskSample key="conic-from-arbitrary" className="mask-conic-from:[0.25turn]" />],
+  },
   {
     title: "Endpoint sweep · 1 → 9",
     note: "Stop 1 begins the sweep and stop 9 ends it. The default start is 0deg and the default pivot is center; conic stop locations use the explicit angle field.",
@@ -184,8 +239,8 @@ const conicGroups: readonly MaskExampleGroup[] = [
   },
   {
     title: "Pivot · mask-conic-at",
-    note: "mask-conic-at:* moves the pivot; mask-conic-N-angle:* locates a color stop. Pivot placement configures the layer but needs a bare activator or stop field to make the layer active.",
-    samples: [<MaskSample key="conic-top-left" className="mask-conic-at:top-left mask-conic-1-color:black mask-conic-9-color:transparent" />, <MaskSample key="conic-bottom-right" className="mask-conic-at:bottom-right mask-conic-1-color:black mask-conic-9-color:transparent" />],
+    note: "mask-conic-at:* moves the pivot; mask-conic-N-angle:* locates a color stop. Pivot placement configures the slot but does not activate it, so these samples pair it with mask-conic-from:*.",
+    samples: [<MaskSample key="conic-top-left" className="mask-conic-from:45deg mask-conic-at:top-left" />, <MaskSample key="conic-bottom-right" className="mask-conic-from:45deg mask-conic-at:bottom-right" />],
   },
   {
     title: "Sweep angles · 5 / 9",
@@ -193,9 +248,14 @@ const conicGroups: readonly MaskExampleGroup[] = [
     samples: [<MaskSample key="conic-var" className="mask-conic-1-color:transparent mask-conic-5-color:$sweep|black mask-conic-5-angle:60% mask-conic-9-color:transparent" />, <MaskSample key="conic-to" className="mask-conic-1-color:black mask-conic-9-color:transparent mask-conic-9-angle:75%" />],
   },
   {
+    title: "Complete slot arguments · mask-conic:[…]",
+    note: "The non-empty bracket form passes one complete argument list to conic-gradient(...), without the function name. Put the start angle, pivot, and stops inside it instead of mixing same-slot structured tokens.",
+    samples: [<MaskSample key="conic-complete-args" className="mask-conic:[from_45deg_at_center,black_0deg,transparent_300deg]" />],
+  },
+  {
     title: "Typed layer composition",
-    note: "Conic and linear masks keep independent stop fields, then intersect in the fixed typed-layer stack. Conic angles never change the linear fade locations.",
-    samples: [<MaskSample key="conic-linear-composition" className="mask-conic-1-color:black mask-conic-9-color:transparent mask-linear-1-color:black mask-linear-9-color:transparent" />],
+    note: "Conic and linear masks keep independent setup and stop fields, then intersect in the fixed typed-layer stack. Conic angles never change the linear direction or fade locations.",
+    samples: [<MaskSample key="conic-linear-composition" className="mask-conic-from:45deg mask-linear-to:right" />],
   },
 ];
 
@@ -236,10 +296,10 @@ export function MaskLinearDemo() {
   return (
     <DemoCanvasWithReference
       title="mask-linear"
-      intro="A fixed 0deg linear mask slot. mask-linear selects its default setup, while any indexed stop field also activates the layer. Under the default alpha interpretation, opaque colors reveal pixels, transparent hides them, and active typed layers intersect."
-      examplesNote="Read each token as family → stop index → field → value. Linear masks use fixed stops 1 first, 5 optional middle, and 9 last; color and position are independent fields."
+      intro="A typed linear mask slot with explicit setup, indexed stops, and a complete-argument escape hatch. mask-linear-to:* sets a direction or angle; mask-linear:[…] owns the whole slot. Under the default alpha interpretation, opaque colors reveal pixels and transparent hides them."
+      examplesNote="Choose structured setup plus indexed fields, or one complete bracket argument list. Structured linear masks use stops 1 first, 5 optional middle, and 9 last; setup and stop fields activate the slot."
       reference={<MaskGradientTokenReference property="mask-linear" supportedFormRows={linearSupportedRows} />}
-      referenceNote="Grammar: mask-linear-N-color:* and mask-linear-N-position:*. N is 1 first, 5 optional middle, or 9 last. Value-bearing mask-linear:* setup is not provided."
+      referenceNote="Grammar: mask-linear-to:<direction|angle>, mask-linear-{1|5|9}-{color|position}:*, or mask-linear:[<complete linear-gradient arguments>]. Plain mask-linear:<value> forms remain invalid."
     >
       <MaskCoreExamples groups={linearGroups} sourceHint={linearSourceHint} />
     </DemoCanvasWithReference>
@@ -250,10 +310,10 @@ export function MaskRadialDemo() {
   return (
     <DemoCanvasWithReference
       title="mask-radial"
-      intro="A radial mask with fixed ellipse + farthest-corner + center defaults. mask-radial-at:* can move the center; indexed color and position fields define the center, optional ring, and outer stops."
-      examplesNote="Radial stop 1 starts at the center, stop 5 is an optional ring, and stop 9 reaches outward. Placement configures the center; a bare token or stop field activates the layer. Colors use alpha visibility by default."
+      intro="A typed radial mask slot with explicit shape/size setup, independent center placement, indexed stops, and a complete-argument escape hatch. The default geometry remains ellipse farthest-corner at center."
+      examplesNote="mask-radial-shape:* activates the slot; mask-radial-at:* only configures its center. Structured masks use stop 1 at the center, optional ring 5, and outer stop 9. The bracket form owns all radial-gradient arguments."
       reference={<MaskGradientTokenReference property="mask-radial" supportedFormRows={radialSupportedRows} />}
-      referenceNote="Grammar: mask-radial-at:* plus mask-radial-N-color:* / mask-radial-N-position:*. Shape and size setup values are not provided; the center token does not activate alone."
+      referenceNote="Grammar: mask-radial-shape:<shape-size fragment>, mask-radial-at:<position>, mask-radial-{1|5|9}-{color|position}:*, or mask-radial:[<complete radial-gradient arguments>]. Plain mask-radial:<value> remains invalid."
     >
       <MaskCoreExamples groups={radialGroups} sourceHint={radialSourceHint} />
     </DemoCanvasWithReference>
@@ -264,10 +324,10 @@ export function MaskConicDemo() {
   return (
     <DemoCanvasWithReference
       title="mask-conic"
-      intro="A conic mask with a 0deg start and center pivot by default. mask-conic-at:* moves the pivot; mask-conic-N-angle:* locates a color stop. These are separate concepts."
-      examplesNote="Conic masks use stops 1 first, 5 optional middle, and 9 last. Color controls alpha visibility by default; angle controls the stop's location around the sweep."
+      intro="A typed conic mask slot with an explicit start angle, independent pivot placement, indexed sweep stops, and a complete-argument escape hatch. mask-conic-from:* and mask-conic-N-angle:* are separate concepts."
+      examplesNote="mask-conic-from:* activates and rotates the slot; mask-conic-at:* only configures its pivot. Stops 1, 5, and 9 control alpha colors and their positions around the sweep. The bracket form owns all conic-gradient arguments."
       reference={<MaskGradientTokenReference property="mask-conic" supportedFormRows={conicSupportedRows} />}
-      referenceNote="Grammar: mask-conic-at:* plus mask-conic-N-color:* / mask-conic-N-angle:*. The at token is pivot placement, not a stop angle, and no start-angle setup shorthand is provided."
+      referenceNote="Grammar: mask-conic-from:<angle>, mask-conic-at:<position>, mask-conic-{1|5|9}-{color|angle}:*, or mask-conic:[<complete conic-gradient arguments>]. Plain mask-conic:<value> remains invalid."
     >
       <MaskCoreExamples groups={conicGroups} sourceHint={conicSourceHint} />
     </DemoCanvasWithReference>

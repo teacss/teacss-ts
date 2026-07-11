@@ -1,6 +1,6 @@
-# Mask stops use fixed indexes; typed mask setup is bare-only
+# Mask stops use fixed indexes and typed setup uses explicit components
 
-Status: accepted and implemented; value-bearing typed setup shorthands are removed, while the legacy stop alias contract remains pending.
+Status: accepted and implemented. Typed stop aliases are removed; edge stop aliases remain hidden compatibility entries.
 
 ## Decision
 
@@ -19,10 +19,22 @@ Fields own separate value domains and merge identities. `$var` and arbitrary val
 
 ## Activation contract
 
-The typed gradient setup tokens are only the bare `mask-linear`, `mask-radial`, and `mask-conic` activators. `mask-radial-at:<position>`, `mask-conic-at:<position>`, and the indexed stop fields remain supported.
+Bare `mask-linear`, `mask-radial`, and `mask-conic` remain default activators. Explicit setup components are `mask-linear-to:<direction|angle|arbitrary|$var>`, `mask-radial-shape:<shape-size-fragment>`, and `mask-conic-from:<angle|arbitrary|$var>`. These components activate their typed slot with the default `1 / 9` stops. Radial shape owns the complete shape/size fragment; there is no separate `mask-radial-size:`.
 
-`mask-linear:<angle>`, `mask-radial:<shape|size>`, and `mask-conic:<angle>` are removed. A value-bearing setup token did not name the direction, shape, size, or start-angle field it changed, so it was not predictable from the token alone. No replacement alias was introduced.
+`mask-radial-at:<position>` and `mask-conic-at:<position>` configure structured assembly but do not activate a slot by themselves. Indexed stop fields still activate their family.
 
-## Migration state
+Complete single-slot custom arguments use only non-empty bracket forms. The outer function is supplied by TeaCSS:
 
-The former `from / via / to` tokens remain temporary hidden compatibility aliases and share canonical merge identities: typed `from / via / to` map to `1 / 5 / 9`, while edge `from / to` map to `1 / 9`. Autocomplete, Storybook, generated vocabulary, documentation, and the published TeaCSS skill expose only indexed explicit fields. Removing the aliases is a separate contract step that requires explicit approval and zero-use evidence.
+```txt
+mask-linear:[45deg,black,transparent]
+mask-radial:[circle_at_center,black_0%,transparent_100%]
+mask-conic:[from_45deg_at_center,black_0deg,transparent_1turn]
+```
+
+Plain `mask-linear:45deg`, `mask-radial:circle`, `mask-conic:45deg`, empty brackets, and `$args` forms are not supported.
+
+## Ownership and migration state
+
+Structured setup/stops and bracket custom arguments are mutually exclusive sources within the same typed family; important wins, otherwise later wins. Different typed families coexist in the fixed `linear → radial → conic` order. Edge masks share the linear source, so a linear bracket source and an edge source conflict by the same rule. `at` components do not own a source.
+
+Former typed `from / via / to` stop aliases are removed. `mask-linear-to:` now means linear direction/angle setup, and `mask-conic-from:` now means conic start-angle setup. Migrate typed stops to indexed explicit fields. Edge `from / to` aliases still map to `1 / 9` as hidden compatibility entries; only their removal remains behind a separate approval gate. Public docs, autocomplete, Storybook, and generated vocabulary expose canonical fields rather than edge aliases.

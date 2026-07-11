@@ -81,6 +81,10 @@ function positionGuidance(property: string, value: string) {
   return `Places ${property} at the ${positionNames[value] ?? value}.`;
 }
 
+function completeMaskSlotGuidance(kind: string) {
+  return `Passes a complete argument list to ${kind}-gradient(...) and activates that typed slot. The bracket form owns the whole ${kind} slot, so do not mix it with same-slot structured setup or stop tokens.`;
+}
+
 function maskGuidance(property: string, value: string, className: string) {
   const cascade = cascadeGuidance(property, value);
   if (cascade) return cascade;
@@ -135,18 +139,24 @@ function maskGuidance(property: string, value: string, className: string) {
 
   if (property === "mask-linear") {
     if (className === "mask-linear") return "Enables the default linear slot. Any indexed linear stop field also activates this same layer.";
+    if (className.startsWith("mask-linear-to:")) return "Sets the linear direction or angle and activates the slot with the default 1 → 9 stops.";
+    if (className.startsWith("mask-linear:[")) return completeMaskSlotGuidance("linear");
     return gradientStopGuidance("linear", value, className);
   }
 
   if (property === "mask-radial") {
     if (className === "mask-radial") return "Enables the default radial slot. Any indexed radial stop field also activates this same layer.";
+    if (className.startsWith("mask-radial-shape:")) return "Sets the complete radial shape/size fragment and activates the slot with the default 1 → 9 stops.";
     if (className.startsWith("mask-radial-at:")) return `${positionGuidance("the radial mask center", value)} Placement configures the layer but does not activate it by itself.`;
+    if (className.startsWith("mask-radial:[")) return completeMaskSlotGuidance("radial");
     return gradientStopGuidance("radial", value, className);
   }
 
   if (property === "mask-conic") {
     if (className === "mask-conic") return "Enables the default conic slot. Any indexed conic stop field also activates this same layer.";
+    if (className.startsWith("mask-conic-from:")) return "Sets the conic start angle and activates the slot with the default 1 → 9 stops. This setup field is separate from indexed color-stop angles.";
     if (className.startsWith("mask-conic-at:")) return `${positionGuidance("the conic mask pivot", value)} Pivot placement does not activate the layer by itself.`;
+    if (className.startsWith("mask-conic:[")) return completeMaskSlotGuidance("conic");
     return gradientStopGuidance("conic", value, className);
   }
 
@@ -212,15 +222,23 @@ function appendResidualGroups(groups: RuleReferenceGroup[], rows: readonly Gener
 
 export function MaskGradientTokenReference({ property, supportedFormRows = [] }: { property: TypedMaskProperty; supportedFormRows?: readonly GeneratedGuidanceRow[] }) {
   const rows = withAdditionalRows(rowsForMasking(property), supportedFormRows);
+  const setupPrefix = property === "mask-linear" ? "mask-linear-to" : property === "mask-radial" ? "mask-radial-shape" : "mask-conic-from";
+  const setupRows = rowsForTokenPrefix(rows, setupPrefix);
   const placementPrefix = property === "mask-radial" ? "mask-radial-at" : property === "mask-conic" ? "mask-conic-at" : undefined;
   const placementRows = placementPrefix ? rowsForTokenPrefix(rows, placementPrefix) : [];
   const activatorRows = rows.filter((row) => row.className === property);
+  const completeSlotRows = rows.filter((row) => row.className.startsWith(`${property}:[`));
   const colorRows = typedMaskStopIndexes.map((index) => ({ index, rows: rowsForTokenPrefix(rows, `${property}-${index}-color`) }));
   const locationField = property === "mask-conic" ? "angle" : "position";
   const locationRows = typedMaskStopIndexes.map((index) => ({ index, rows: rowsForTokenPrefix(rows, `${property}-${index}-${locationField}`) }));
   const stopRoles = typedMaskStopRoles[property];
   const setupSections = [
     { title: `Activator · ${property}`, dataValue: "activator", rows: referenceRows(activatorRows) },
+    {
+      title: `${property === "mask-linear" ? "Direction or angle" : property === "mask-radial" ? "Shape and size" : "Start angle"} · ${setupPrefix}`,
+      dataValue: property === "mask-linear" ? "direction-angle" : property === "mask-radial" ? "shape-size" : "start-angle",
+      rows: referenceRows(setupRows),
+    },
     ...(placementPrefix
       ? [
           {
@@ -230,6 +248,11 @@ export function MaskGradientTokenReference({ property, supportedFormRows = [] }:
           },
         ]
       : []),
+    {
+      title: `Complete slot arguments · ${property}:[…]`,
+      dataValue: "complete-slot-arguments",
+      rows: referenceRows(completeSlotRows),
+    },
   ];
   const groups: RuleReferenceGroup[] = [
     {
@@ -252,7 +275,7 @@ export function MaskGradientTokenReference({ property, supportedFormRows = [] }:
     },
   ];
 
-  appendResidualGroups(groups, rows, [...activatorRows, ...placementRows, ...colorRows.flatMap(({ rows: stopRows }) => stopRows), ...locationRows.flatMap(({ rows: stopRows }) => stopRows)]);
+  appendResidualGroups(groups, rows, [...activatorRows, ...setupRows, ...placementRows, ...completeSlotRows, ...colorRows.flatMap(({ rows: stopRows }) => stopRows), ...locationRows.flatMap(({ rows: stopRows }) => stopRows)]);
   return <TokenReferenceGroups anchorPrefix={`masking-${property}`} groups={groups} />;
 }
 

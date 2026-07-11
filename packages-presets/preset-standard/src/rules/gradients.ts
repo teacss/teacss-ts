@@ -1,6 +1,6 @@
 import { type CSSObject, type CSSValueInput, LAYER_PRIMITIVES, type Rule, type RuleContext, symbols } from "@teacss/core";
-import { angleRE, defineProperty, h, hueInterpolationMethods, lengthRE, percentRE, polarColorSpace, rectangularColorSpace } from "@teacss/rule-helpers";
-import { gradientRadialShapeSizes, resolveGradientDirective, resolveStopColor } from "../helpers";
+import { angleRE, defineProperty, h, lengthRE, percentRE } from "@teacss/rule-helpers";
+import { resolveGradientAtComponent, resolveGradientFromComponent, resolveGradientInComponent, resolveGradientShapeComponent, resolveGradientToComponent, resolveStopColor } from "../helpers";
 import type { Theme } from "../types";
 
 const GRADIENT_TYPES = ["linear", "radial", "conic", "repeating-linear", "repeating-radial", "repeating-conic"] as const;
@@ -13,7 +13,6 @@ type GradientType = (typeof GRADIENT_TYPES)[number];
 type GradientKind = "linear" | "radial" | "conic";
 type GradientSurface = (typeof SURFACES)[number];
 type StopPositionKind = "position" | "angle";
-type FragmentValidator = (fragment: string) => boolean;
 
 const allGradientProps: CSSValueInput[] = makeGradientProperties();
 
@@ -112,70 +111,6 @@ function surfaceGradient(surface: GradientSurface, type: GradientType): (CSSValu
   return out;
 }
 
-function hasDirective(fragment: string, directive: "to" | "from" | "at" | "in"): boolean {
-  const prefix = `${directive} `;
-  return fragment.startsWith(prefix) && fragment.slice(prefix.length).trim().length > 0;
-}
-
-function isToFragment(fragment: string): boolean {
-  return angleRE.test(fragment) || hasDirective(fragment, "to");
-}
-
-function isShapeSizeFragment(fragment: string): boolean {
-  return fragment.trim().length > 0 && !/(?:^|\s)(?:at|in)(?=\s|$)/.test(fragment);
-}
-
-function resolveComponentVariable(value: string, isValidFallback: FragmentValidator): string | undefined {
-  const separator = value.indexOf("|");
-  if (separator === -1) return h.cssvar(value);
-
-  const fallback = value.slice(separator + 1);
-  const resolvedFallback = h.bracket(fallback) ?? fallback;
-  if (!isValidFallback(resolvedFallback)) return;
-  return h.cssvar(`${value.slice(0, separator)}|${resolvedFallback}`);
-}
-
-function resolveTo(value: string): string | undefined {
-  if (value[0] === "$") return resolveComponentVariable(value, isToFragment);
-  if (angleRE.test(value)) return value;
-  const placement = h.placement(value);
-  if (placement == null || placement === "center") return;
-  return resolveGradientDirective("to", value);
-}
-
-function resolveAt(value: string): string | undefined {
-  if (value[0] === "$") return resolveComponentVariable(value, (fragment) => hasDirective(fragment, "at"));
-  if (h.bracket.cssvar.placement(value) == null) return;
-  return resolveGradientDirective("at", value);
-}
-
-function resolveFrom(value: string): string | undefined {
-  if (value[0] === "$") return resolveComponentVariable(value, (fragment) => hasDirective(fragment, "from"));
-  if (!angleRE.test(value)) return;
-  return `from ${value}`;
-}
-
-function resolveShape(value: string): string | undefined {
-  if (value[0] === "$") return resolveComponentVariable(value, isShapeSizeFragment);
-  if (value[0] === "[") {
-    const fragment = h.bracket(value);
-    return fragment != null && isShapeSizeFragment(fragment) ? fragment : undefined;
-  }
-  if (gradientRadialShapeSizes.has(value)) return value;
-  if (lengthRE.test(value)) return value;
-}
-
-function resolveIn(value: string): string | undefined {
-  if (value[0] === "$") return resolveComponentVariable(value, (fragment) => hasDirective(fragment, "in"));
-  if (rectangularColorSpace.includes(value) || polarColorSpace.includes(value)) return `in ${value}`;
-
-  const separator = value.lastIndexOf("-");
-  if (separator === -1) return;
-  const space = value.slice(0, separator);
-  const method = value.slice(separator + 1);
-  if (polarColorSpace.includes(space) && hueInterpolationMethods.includes(method)) return `in ${space} ${method} hue`;
-}
-
 function scopedProperty(scope: string | undefined, name: string): string | undefined {
   if (scope != null && !SURFACES.includes(scope as GradientSurface)) return;
   return scope == null ? globalName(name) : scopedName(scope as GradientSurface, name);
@@ -262,7 +197,7 @@ export const gradients: Rule<Theme>[] = [
   [
     /^(?:(bg|border|mask)-)?g-to:(.+)$/,
     (([, scope, value]: string[]) => {
-      const resolved = resolveTo(value);
+      const resolved = resolveGradientToComponent(value);
       return resolved == null ? undefined : componentRule(scope, "linear", resolved);
     }) as never,
     {
@@ -285,7 +220,7 @@ export const gradients: Rule<Theme>[] = [
   [
     /^(?:(bg|border|mask)-)?g-from:(.+)$/,
     (([, scope, value]: string[]) => {
-      const resolved = resolveFrom(value);
+      const resolved = resolveGradientFromComponent(value);
       return resolved == null ? undefined : componentRule(scope, "conic", resolved);
     }) as never,
     { autocomplete: ["g-from:<angle>", "g-from:$from", "bg-g-from:<angle>", "bg-g-from:$from", "border-g-from:<angle>", "border-g-from:$from", "mask-g-from:<angle>", "mask-g-from:$from"] },
@@ -293,7 +228,7 @@ export const gradients: Rule<Theme>[] = [
   [
     /^(?:(bg|border|mask)-)?g-at:(.+)$/,
     (([, scope, value]: string[]) => {
-      const resolved = resolveAt(value);
+      const resolved = resolveGradientAtComponent(value);
       return resolved == null ? undefined : componentRule(scope, "at", resolved);
     }) as never,
     {
@@ -316,7 +251,7 @@ export const gradients: Rule<Theme>[] = [
   [
     /^(?:(bg|border|mask)-)?g-shape:(.+)$/,
     (([, scope, value]: string[]) => {
-      const resolved = resolveShape(value);
+      const resolved = resolveGradientShapeComponent(value);
       return resolved == null ? undefined : componentRule(scope, "shape", resolved);
     }) as never,
     {
@@ -339,7 +274,7 @@ export const gradients: Rule<Theme>[] = [
   [
     /^(?:(bg|border|mask)-)?g-in:(.+)$/,
     (([, scope, value]: string[]) => {
-      const resolved = resolveIn(value);
+      const resolved = resolveGradientInComponent(value);
       return resolved == null ? undefined : componentRule(scope, "in", resolved);
     }) as never,
     {
