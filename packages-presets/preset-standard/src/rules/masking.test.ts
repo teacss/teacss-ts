@@ -6,22 +6,22 @@ const LINEAR_SETUP = "--T-mask-linear:linear-gradient(var(--T-mask-linear-stops,
 const RADIAL_SETUP = "--T-mask-radial:radial-gradient(var(--T-mask-radial-stops, var(--T-mask-radial-size)));";
 const CONIC_SETUP = "--T-mask-conic:conic-gradient(var(--T-mask-conic-stops, var(--T-mask-conic-position)));";
 
-const LINEAR_STOPS = "--T-mask-linear-stops:var(--T-mask-linear-via-stops, var(--T-mask-linear-position), var(--T-mask-linear-from-color) var(--T-mask-linear-from-position), var(--T-mask-linear-to-color) var(--T-mask-linear-to-position));--T-mask-linear:linear-gradient(var(--T-mask-linear-stops));";
+const LINEAR_STOPS = "--T-mask-linear-stops:var(--T-mask-linear-1-stops, var(--T-mask-linear-position), var(--T-mask-linear-0-color) var(--T-mask-linear-0-position), var(--T-mask-linear-2-color) var(--T-mask-linear-2-position));--T-mask-linear:linear-gradient(var(--T-mask-linear-stops));";
 const RADIAL_STOPS =
-  "--T-mask-radial-stops:var(--T-mask-radial-via-stops, var(--T-mask-radial-shape) var(--T-mask-radial-size) at var(--T-mask-radial-position), var(--T-mask-radial-from-color) var(--T-mask-radial-from-position), var(--T-mask-radial-to-color) var(--T-mask-radial-to-position));--T-mask-radial:radial-gradient(var(--T-mask-radial-stops));";
-const CONIC_STOPS = "--T-mask-conic-stops:var(--T-mask-conic-via-stops, from var(--T-mask-conic-position) at var(--T-mask-conic-at), var(--T-mask-conic-from-color) var(--T-mask-conic-from-position), var(--T-mask-conic-to-color) var(--T-mask-conic-to-position));--T-mask-conic:conic-gradient(var(--T-mask-conic-stops));";
+  "--T-mask-radial-stops:var(--T-mask-radial-1-stops, var(--T-mask-radial-shape) var(--T-mask-radial-size) at var(--T-mask-radial-position), var(--T-mask-radial-0-color) var(--T-mask-radial-0-position), var(--T-mask-radial-2-color) var(--T-mask-radial-2-position));--T-mask-radial:radial-gradient(var(--T-mask-radial-stops));";
+const CONIC_STOPS = "--T-mask-conic-stops:var(--T-mask-conic-1-stops, from var(--T-mask-conic-position) at var(--T-mask-conic-at), var(--T-mask-conic-0-color) var(--T-mask-conic-0-position), var(--T-mask-conic-2-color) var(--T-mask-conic-2-position));--T-mask-conic:conic-gradient(var(--T-mask-conic-stops));";
 
-const LINEAR_VIA =
-  "--T-mask-linear-via-stops:var(--T-mask-linear-position), var(--T-mask-linear-from-color) var(--T-mask-linear-from-position), var(--T-mask-linear-via-color) var(--T-mask-linear-via-position), var(--T-mask-linear-to-color) var(--T-mask-linear-to-position);--T-mask-linear-stops:var(--T-mask-linear-via-stops);--T-mask-linear:linear-gradient(var(--T-mask-linear-stops));";
-const RADIAL_VIA =
-  "--T-mask-radial-via-stops:var(--T-mask-radial-shape) var(--T-mask-radial-size) at var(--T-mask-radial-position), var(--T-mask-radial-from-color) var(--T-mask-radial-from-position), var(--T-mask-radial-via-color) var(--T-mask-radial-via-position), var(--T-mask-radial-to-color) var(--T-mask-radial-to-position);--T-mask-radial-stops:var(--T-mask-radial-via-stops);--T-mask-radial:radial-gradient(var(--T-mask-radial-stops));";
-const CONIC_VIA =
-  "--T-mask-conic-via-stops:from var(--T-mask-conic-position) at var(--T-mask-conic-at), var(--T-mask-conic-from-color) var(--T-mask-conic-from-position), var(--T-mask-conic-via-color) var(--T-mask-conic-via-position), var(--T-mask-conic-to-color) var(--T-mask-conic-to-position);--T-mask-conic-stops:var(--T-mask-conic-via-stops);--T-mask-conic:conic-gradient(var(--T-mask-conic-stops));";
+const LINEAR_MIDDLE =
+  "--T-mask-linear-1-stops:var(--T-mask-linear-position), var(--T-mask-linear-0-color) var(--T-mask-linear-0-position), var(--T-mask-linear-1-color) var(--T-mask-linear-1-position), var(--T-mask-linear-2-color) var(--T-mask-linear-2-position);--T-mask-linear-stops:var(--T-mask-linear-1-stops);--T-mask-linear:linear-gradient(var(--T-mask-linear-stops));";
+const RADIAL_MIDDLE =
+  "--T-mask-radial-1-stops:var(--T-mask-radial-shape) var(--T-mask-radial-size) at var(--T-mask-radial-position), var(--T-mask-radial-0-color) var(--T-mask-radial-0-position), var(--T-mask-radial-1-color) var(--T-mask-radial-1-position), var(--T-mask-radial-2-color) var(--T-mask-radial-2-position);--T-mask-radial-stops:var(--T-mask-radial-1-stops);--T-mask-radial:radial-gradient(var(--T-mask-radial-stops));";
+const CONIC_MIDDLE =
+  "--T-mask-conic-1-stops:from var(--T-mask-conic-position) at var(--T-mask-conic-at), var(--T-mask-conic-0-color) var(--T-mask-conic-0-position), var(--T-mask-conic-1-color) var(--T-mask-conic-1-position), var(--T-mask-conic-2-color) var(--T-mask-conic-2-position);--T-mask-conic-stops:var(--T-mask-conic-1-stops);--T-mask-conic:conic-gradient(var(--T-mask-conic-stops));";
 const EDGE = "--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);";
-const TOP = "--T-mask-top:linear-gradient(to top, var(--T-mask-top-from-color) var(--T-mask-top-from-position), var(--T-mask-top-to-color) var(--T-mask-top-to-position));";
-const RIGHT = "--T-mask-right:linear-gradient(to right, var(--T-mask-right-from-color) var(--T-mask-right-from-position), var(--T-mask-right-to-color) var(--T-mask-right-to-position));";
-const BOTTOM = "--T-mask-bottom:linear-gradient(to bottom, var(--T-mask-bottom-from-color) var(--T-mask-bottom-from-position), var(--T-mask-bottom-to-color) var(--T-mask-bottom-to-position));";
-const LEFT = "--T-mask-left:linear-gradient(to left, var(--T-mask-left-from-color) var(--T-mask-left-from-position), var(--T-mask-left-to-color) var(--T-mask-left-to-position));";
+const TOP = "--T-mask-top:linear-gradient(to top, var(--T-mask-top-0-color) var(--T-mask-top-0-position), var(--T-mask-top-1-color) var(--T-mask-top-1-position));";
+const RIGHT = "--T-mask-right:linear-gradient(to right, var(--T-mask-right-0-color) var(--T-mask-right-0-position), var(--T-mask-right-1-color) var(--T-mask-right-1-position));";
+const BOTTOM = "--T-mask-bottom:linear-gradient(to bottom, var(--T-mask-bottom-0-color) var(--T-mask-bottom-0-position), var(--T-mask-bottom-1-color) var(--T-mask-bottom-1-position));";
+const LEFT = "--T-mask-left:linear-gradient(to left, var(--T-mask-left-0-color) var(--T-mask-left-0-position), var(--T-mask-left-1-color) var(--T-mask-left-1-position));";
 
 describe("removed value-bearing mask gradient setup shorthands", () => {
   assertRule("mask-linear:0", "");
@@ -42,45 +42,45 @@ describe("mask-linear default setup", () => {
 });
 
 describe("mask-linear-from (color / position stop)", () => {
-  assertRule("mask-linear-from:black", `.mask-linear-from\\:black{${BASE}${LINEAR_STOPS}--T-mask-linear-from-color:black;}`);
-  assertRule("mask-linear-from:red-800", `.mask-linear-from\\:red-800{${BASE}${LINEAR_STOPS}--T-mask-linear-from-color:var(--color-red-800);}`);
-  assertRule("mask-linear-from:[#abc]", `.mask-linear-from\\:\\[\\#abc\\]{${BASE}${LINEAR_STOPS}--T-mask-linear-from-color:#abc;}`);
-  assertRule("mask-linear-from:red-800/50", `.mask-linear-from\\:red-800\\/50{${BASE}${LINEAR_STOPS}--T-mask-linear-from-color:color-mix(in oklab, var(--color-red-800) 50%, transparent);}`);
-  assertRule("mask-linear-from:current", `.mask-linear-from\\:current{${BASE}${LINEAR_STOPS}--T-mask-linear-from-color:currentColor;}`);
-  assertRule("mask-linear-from:$x", `.mask-linear-from\\:\\$x{${BASE}${LINEAR_STOPS}--T-mask-linear-from-color:var(--x);}`);
-  assertRule("mask-linear-from:50%", `.mask-linear-from\\:50\\%{${BASE}${LINEAR_STOPS}--T-mask-linear-from-position:50%;}`);
-  assertRule("mask-linear-from:4", `.mask-linear-from\\:4{${BASE}${LINEAR_STOPS}--T-mask-linear-from-position:calc(var(--spacing) * 4);}`);
+  assertRule("mask-linear-from:black", `.mask-linear-from\\:black{${BASE}${LINEAR_STOPS}--T-mask-linear-0-color:black;}`);
+  assertRule("mask-linear-from:red-800", `.mask-linear-from\\:red-800{${BASE}${LINEAR_STOPS}--T-mask-linear-0-color:var(--color-red-800);}`);
+  assertRule("mask-linear-from:[#abc]", `.mask-linear-from\\:\\[\\#abc\\]{${BASE}${LINEAR_STOPS}--T-mask-linear-0-color:#abc;}`);
+  assertRule("mask-linear-from:red-800/50", `.mask-linear-from\\:red-800\\/50{${BASE}${LINEAR_STOPS}--T-mask-linear-0-color:color-mix(in oklab, var(--color-red-800) 50%, transparent);}`);
+  assertRule("mask-linear-from:current", `.mask-linear-from\\:current{${BASE}${LINEAR_STOPS}--T-mask-linear-0-color:currentColor;}`);
+  assertRule("mask-linear-from:$x", `.mask-linear-from\\:\\$x{${BASE}${LINEAR_STOPS}--T-mask-linear-0-color:var(--x);}`);
+  assertRule("mask-linear-from:50%", `.mask-linear-from\\:50\\%{${BASE}${LINEAR_STOPS}--T-mask-linear-0-position:50%;}`);
+  assertRule("mask-linear-from:4", `.mask-linear-from\\:4{${BASE}${LINEAR_STOPS}--T-mask-linear-0-position:calc(var(--spacing) * 4);}`);
 });
 
 describe("mask-linear-to (color / position stop)", () => {
-  assertRule("mask-linear-to:transparent", `.mask-linear-to\\:transparent{${BASE}${LINEAR_STOPS}--T-mask-linear-to-color:transparent;}`);
-  assertRule("mask-linear-to:red-800", `.mask-linear-to\\:red-800{${BASE}${LINEAR_STOPS}--T-mask-linear-to-color:var(--color-red-800);}`);
-  assertRule("mask-linear-to:[#abc]", `.mask-linear-to\\:\\[\\#abc\\]{${BASE}${LINEAR_STOPS}--T-mask-linear-to-color:#abc;}`);
-  assertRule("mask-linear-to:current/50", `.mask-linear-to\\:current\\/50{${BASE}${LINEAR_STOPS}--T-mask-linear-to-color:color-mix(in oklab, currentColor 50%, transparent);}`);
-  assertRule("mask-linear-to:$x", `.mask-linear-to\\:\\$x{${BASE}${LINEAR_STOPS}--T-mask-linear-to-color:var(--x);}`);
-  assertRule("mask-linear-to:80%", `.mask-linear-to\\:80\\%{${BASE}${LINEAR_STOPS}--T-mask-linear-to-position:80%;}`);
+  assertRule("mask-linear-to:transparent", `.mask-linear-to\\:transparent{${BASE}${LINEAR_STOPS}--T-mask-linear-2-color:transparent;}`);
+  assertRule("mask-linear-to:red-800", `.mask-linear-to\\:red-800{${BASE}${LINEAR_STOPS}--T-mask-linear-2-color:var(--color-red-800);}`);
+  assertRule("mask-linear-to:[#abc]", `.mask-linear-to\\:\\[\\#abc\\]{${BASE}${LINEAR_STOPS}--T-mask-linear-2-color:#abc;}`);
+  assertRule("mask-linear-to:current/50", `.mask-linear-to\\:current\\/50{${BASE}${LINEAR_STOPS}--T-mask-linear-2-color:color-mix(in oklab, currentColor 50%, transparent);}`);
+  assertRule("mask-linear-to:$x", `.mask-linear-to\\:\\$x{${BASE}${LINEAR_STOPS}--T-mask-linear-2-color:var(--x);}`);
+  assertRule("mask-linear-to:80%", `.mask-linear-to\\:80\\%{${BASE}${LINEAR_STOPS}--T-mask-linear-2-position:80%;}`);
 });
 
 describe("mask-linear-via (middle stop)", () => {
-  assertRule("mask-linear-via:red-800", `.mask-linear-via\\:red-800{${BASE}${LINEAR_VIA}--T-mask-linear-via-color:var(--color-red-800);}`);
-  assertRule("mask-linear-via:transparent", `.mask-linear-via\\:transparent{${BASE}${LINEAR_VIA}--T-mask-linear-via-color:transparent;}`);
-  assertRule("mask-linear-via:[#abc]", `.mask-linear-via\\:\\[\\#abc\\]{${BASE}${LINEAR_VIA}--T-mask-linear-via-color:#abc;}`);
-  assertRule("mask-linear-via:current/50", `.mask-linear-via\\:current\\/50{${BASE}${LINEAR_VIA}--T-mask-linear-via-color:color-mix(in oklab, currentColor 50%, transparent);}`);
-  assertRule("mask-linear-via:$x", `.mask-linear-via\\:\\$x{${BASE}${LINEAR_VIA}--T-mask-linear-via-color:var(--x);}`);
-  assertRule("mask-linear-via:50%", `.mask-linear-via\\:50\\%{${BASE}${LINEAR_VIA}--T-mask-linear-via-position:50%;}`);
+  assertRule("mask-linear-via:red-800", `.mask-linear-via\\:red-800{${BASE}${LINEAR_MIDDLE}--T-mask-linear-1-color:var(--color-red-800);}`);
+  assertRule("mask-linear-via:transparent", `.mask-linear-via\\:transparent{${BASE}${LINEAR_MIDDLE}--T-mask-linear-1-color:transparent;}`);
+  assertRule("mask-linear-via:[#abc]", `.mask-linear-via\\:\\[\\#abc\\]{${BASE}${LINEAR_MIDDLE}--T-mask-linear-1-color:#abc;}`);
+  assertRule("mask-linear-via:current/50", `.mask-linear-via\\:current\\/50{${BASE}${LINEAR_MIDDLE}--T-mask-linear-1-color:color-mix(in oklab, currentColor 50%, transparent);}`);
+  assertRule("mask-linear-via:$x", `.mask-linear-via\\:\\$x{${BASE}${LINEAR_MIDDLE}--T-mask-linear-1-color:var(--x);}`);
+  assertRule("mask-linear-via:50%", `.mask-linear-via\\:50\\%{${BASE}${LINEAR_MIDDLE}--T-mask-linear-1-position:50%;}`);
 });
 
 describe("mask-linear indexed explicit stops", () => {
-  assertRule("mask-linear-0-color:black", `.mask-linear-0-color\\:black{${BASE}${LINEAR_STOPS}--T-mask-linear-from-color:black;}`);
-  assertRule("mask-linear-0-color:red-800/50", `.mask-linear-0-color\\:red-800\\/50{${BASE}${LINEAR_STOPS}--T-mask-linear-from-color:color-mix(in oklab, var(--color-red-800) 50%, transparent);}`);
-  assertRule("mask-linear-0-color:$fade|black", `.mask-linear-0-color\\:\\$fade\\|black{${BASE}${LINEAR_STOPS}--T-mask-linear-from-color:var(--fade, black);}`);
-  assertRule("mask-linear-0-position:4", `.mask-linear-0-position\\:4{${BASE}${LINEAR_STOPS}--T-mask-linear-from-position:calc(var(--spacing) * 4);}`);
-  assertRule("mask-linear-0-position:20px", `.mask-linear-0-position\\:20px{${BASE}${LINEAR_STOPS}--T-mask-linear-from-position:20px;}`);
-  assertRule("mask-linear-0-position:$stop|20%", `.mask-linear-0-position\\:\\$stop\\|20\\%{${BASE}${LINEAR_STOPS}--T-mask-linear-from-position:var(--stop, 20%);}`);
-  assertRule("mask-linear-1-color:black", `.mask-linear-1-color\\:black{${BASE}${LINEAR_VIA}--T-mask-linear-via-color:black;}`);
-  assertRule("mask-linear-1-position:50%", `.mask-linear-1-position\\:50\\%{${BASE}${LINEAR_VIA}--T-mask-linear-via-position:50%;}`);
-  assertRule("mask-linear-2-color:transparent", `.mask-linear-2-color\\:transparent{${BASE}${LINEAR_STOPS}--T-mask-linear-to-color:transparent;}`);
-  assertRule("mask-linear-2-position:80%", `.mask-linear-2-position\\:80\\%{${BASE}${LINEAR_STOPS}--T-mask-linear-to-position:80%;}`);
+  assertRule("mask-linear-0-color:black", `.mask-linear-0-color\\:black{${BASE}${LINEAR_STOPS}--T-mask-linear-0-color:black;}`);
+  assertRule("mask-linear-0-color:red-800/50", `.mask-linear-0-color\\:red-800\\/50{${BASE}${LINEAR_STOPS}--T-mask-linear-0-color:color-mix(in oklab, var(--color-red-800) 50%, transparent);}`);
+  assertRule("mask-linear-0-color:$fade|black", `.mask-linear-0-color\\:\\$fade\\|black{${BASE}${LINEAR_STOPS}--T-mask-linear-0-color:var(--fade, black);}`);
+  assertRule("mask-linear-0-position:4", `.mask-linear-0-position\\:4{${BASE}${LINEAR_STOPS}--T-mask-linear-0-position:calc(var(--spacing) * 4);}`);
+  assertRule("mask-linear-0-position:20px", `.mask-linear-0-position\\:20px{${BASE}${LINEAR_STOPS}--T-mask-linear-0-position:20px;}`);
+  assertRule("mask-linear-0-position:$stop|20%", `.mask-linear-0-position\\:\\$stop\\|20\\%{${BASE}${LINEAR_STOPS}--T-mask-linear-0-position:var(--stop, 20%);}`);
+  assertRule("mask-linear-1-color:black", `.mask-linear-1-color\\:black{${BASE}${LINEAR_MIDDLE}--T-mask-linear-1-color:black;}`);
+  assertRule("mask-linear-1-position:50%", `.mask-linear-1-position\\:50\\%{${BASE}${LINEAR_MIDDLE}--T-mask-linear-1-position:50%;}`);
+  assertRule("mask-linear-2-color:transparent", `.mask-linear-2-color\\:transparent{${BASE}${LINEAR_STOPS}--T-mask-linear-2-color:transparent;}`);
+  assertRule("mask-linear-2-position:80%", `.mask-linear-2-position\\:80\\%{${BASE}${LINEAR_STOPS}--T-mask-linear-2-position:80%;}`);
   assertRule("mask-linear-0-color:50%", "");
   assertRule("mask-linear-0-position:red", "");
   assertRule("mask-linear-3-color:black", "");
@@ -99,31 +99,31 @@ describe("mask-radial default setup + mask-radial-at (position)", () => {
 });
 
 describe("mask-radial-from (color / position stop)", () => {
-  assertRule("mask-radial-from:red-800", `.mask-radial-from\\:red-800{${BASE}${RADIAL_STOPS}--T-mask-radial-from-color:var(--color-red-800);}`);
-  assertRule("mask-radial-from:[#abc]", `.mask-radial-from\\:\\[\\#abc\\]{${BASE}${RADIAL_STOPS}--T-mask-radial-from-color:#abc;}`);
-  assertRule("mask-radial-from:current/50", `.mask-radial-from\\:current\\/50{${BASE}${RADIAL_STOPS}--T-mask-radial-from-color:color-mix(in oklab, currentColor 50%, transparent);}`);
-  assertRule("mask-radial-from:$x", `.mask-radial-from\\:\\$x{${BASE}${RADIAL_STOPS}--T-mask-radial-from-color:var(--x);}`);
-  assertRule("mask-radial-from:20%", `.mask-radial-from\\:20\\%{${BASE}${RADIAL_STOPS}--T-mask-radial-from-position:20%;}`);
+  assertRule("mask-radial-from:red-800", `.mask-radial-from\\:red-800{${BASE}${RADIAL_STOPS}--T-mask-radial-0-color:var(--color-red-800);}`);
+  assertRule("mask-radial-from:[#abc]", `.mask-radial-from\\:\\[\\#abc\\]{${BASE}${RADIAL_STOPS}--T-mask-radial-0-color:#abc;}`);
+  assertRule("mask-radial-from:current/50", `.mask-radial-from\\:current\\/50{${BASE}${RADIAL_STOPS}--T-mask-radial-0-color:color-mix(in oklab, currentColor 50%, transparent);}`);
+  assertRule("mask-radial-from:$x", `.mask-radial-from\\:\\$x{${BASE}${RADIAL_STOPS}--T-mask-radial-0-color:var(--x);}`);
+  assertRule("mask-radial-from:20%", `.mask-radial-from\\:20\\%{${BASE}${RADIAL_STOPS}--T-mask-radial-0-position:20%;}`);
 });
 
 describe("mask-radial-to (color / position stop)", () => {
-  assertRule("mask-radial-to:transparent", `.mask-radial-to\\:transparent{${BASE}${RADIAL_STOPS}--T-mask-radial-to-color:transparent;}`);
-  assertRule("mask-radial-to:red-800", `.mask-radial-to\\:red-800{${BASE}${RADIAL_STOPS}--T-mask-radial-to-color:var(--color-red-800);}`);
-  assertRule("mask-radial-to:50%", `.mask-radial-to\\:50\\%{${BASE}${RADIAL_STOPS}--T-mask-radial-to-position:50%;}`);
+  assertRule("mask-radial-to:transparent", `.mask-radial-to\\:transparent{${BASE}${RADIAL_STOPS}--T-mask-radial-2-color:transparent;}`);
+  assertRule("mask-radial-to:red-800", `.mask-radial-to\\:red-800{${BASE}${RADIAL_STOPS}--T-mask-radial-2-color:var(--color-red-800);}`);
+  assertRule("mask-radial-to:50%", `.mask-radial-to\\:50\\%{${BASE}${RADIAL_STOPS}--T-mask-radial-2-position:50%;}`);
 });
 
 describe("mask-radial-via (middle stop)", () => {
-  assertRule("mask-radial-via:red-800", `.mask-radial-via\\:red-800{${BASE}${RADIAL_VIA}--T-mask-radial-via-color:var(--color-red-800);}`);
-  assertRule("mask-radial-via:transparent", `.mask-radial-via\\:transparent{${BASE}${RADIAL_VIA}--T-mask-radial-via-color:transparent;}`);
-  assertRule("mask-radial-via:$x", `.mask-radial-via\\:\\$x{${BASE}${RADIAL_VIA}--T-mask-radial-via-color:var(--x);}`);
-  assertRule("mask-radial-via:40%", `.mask-radial-via\\:40\\%{${BASE}${RADIAL_VIA}--T-mask-radial-via-position:40%;}`);
+  assertRule("mask-radial-via:red-800", `.mask-radial-via\\:red-800{${BASE}${RADIAL_MIDDLE}--T-mask-radial-1-color:var(--color-red-800);}`);
+  assertRule("mask-radial-via:transparent", `.mask-radial-via\\:transparent{${BASE}${RADIAL_MIDDLE}--T-mask-radial-1-color:transparent;}`);
+  assertRule("mask-radial-via:$x", `.mask-radial-via\\:\\$x{${BASE}${RADIAL_MIDDLE}--T-mask-radial-1-color:var(--x);}`);
+  assertRule("mask-radial-via:40%", `.mask-radial-via\\:40\\%{${BASE}${RADIAL_MIDDLE}--T-mask-radial-1-position:40%;}`);
 });
 
 describe("mask-radial indexed explicit stops", () => {
-  assertRule("mask-radial-0-color:black", `.mask-radial-0-color\\:black{${BASE}${RADIAL_STOPS}--T-mask-radial-from-color:black;}`);
-  assertRule("mask-radial-1-color:transparent", `.mask-radial-1-color\\:transparent{${BASE}${RADIAL_VIA}--T-mask-radial-via-color:transparent;}`);
-  assertRule("mask-radial-1-position:[calc(40%+10px)]", `.mask-radial-1-position\\:\\[calc\\(40\\%\\+10px\\)\\]{${BASE}${RADIAL_VIA}--T-mask-radial-via-position:calc(40% + 10px);}`);
-  assertRule("mask-radial-2-position:100%", `.mask-radial-2-position\\:100\\%{${BASE}${RADIAL_STOPS}--T-mask-radial-to-position:100%;}`);
+  assertRule("mask-radial-0-color:black", `.mask-radial-0-color\\:black{${BASE}${RADIAL_STOPS}--T-mask-radial-0-color:black;}`);
+  assertRule("mask-radial-1-color:transparent", `.mask-radial-1-color\\:transparent{${BASE}${RADIAL_MIDDLE}--T-mask-radial-1-color:transparent;}`);
+  assertRule("mask-radial-1-position:[calc(40%+10px)]", `.mask-radial-1-position\\:\\[calc\\(40\\%\\+10px\\)\\]{${BASE}${RADIAL_MIDDLE}--T-mask-radial-1-position:calc(40% + 10px);}`);
+  assertRule("mask-radial-2-position:100%", `.mask-radial-2-position\\:100\\%{${BASE}${RADIAL_STOPS}--T-mask-radial-2-position:100%;}`);
   assertRule("mask-radial-1-angle:180deg", "");
 });
 
@@ -146,35 +146,35 @@ describe("mask-conic default setup + mask-conic-at (position)", () => {
 });
 
 describe("mask-conic-from (color / position stop)", () => {
-  assertRule("mask-conic-from:red-800", `.mask-conic-from\\:red-800{${BASE}${CONIC_STOPS}--T-mask-conic-from-color:var(--color-red-800);}`);
-  assertRule("mask-conic-from:current", `.mask-conic-from\\:current{${BASE}${CONIC_STOPS}--T-mask-conic-from-color:currentColor;}`);
-  assertRule("mask-conic-from:red-800/50", `.mask-conic-from\\:red-800\\/50{${BASE}${CONIC_STOPS}--T-mask-conic-from-color:color-mix(in oklab, var(--color-red-800) 50%, transparent);}`);
-  assertRule("mask-conic-from:$x", `.mask-conic-from\\:\\$x{${BASE}${CONIC_STOPS}--T-mask-conic-from-color:var(--x);}`);
-  assertRule("mask-conic-from:30%", `.mask-conic-from\\:30\\%{${BASE}${CONIC_STOPS}--T-mask-conic-from-position:30%;}`);
+  assertRule("mask-conic-from:red-800", `.mask-conic-from\\:red-800{${BASE}${CONIC_STOPS}--T-mask-conic-0-color:var(--color-red-800);}`);
+  assertRule("mask-conic-from:current", `.mask-conic-from\\:current{${BASE}${CONIC_STOPS}--T-mask-conic-0-color:currentColor;}`);
+  assertRule("mask-conic-from:red-800/50", `.mask-conic-from\\:red-800\\/50{${BASE}${CONIC_STOPS}--T-mask-conic-0-color:color-mix(in oklab, var(--color-red-800) 50%, transparent);}`);
+  assertRule("mask-conic-from:$x", `.mask-conic-from\\:\\$x{${BASE}${CONIC_STOPS}--T-mask-conic-0-color:var(--x);}`);
+  assertRule("mask-conic-from:30%", `.mask-conic-from\\:30\\%{${BASE}${CONIC_STOPS}--T-mask-conic-0-position:30%;}`);
 });
 
 describe("mask-conic-to (color / position stop)", () => {
-  assertRule("mask-conic-to:transparent", `.mask-conic-to\\:transparent{${BASE}${CONIC_STOPS}--T-mask-conic-to-color:transparent;}`);
-  assertRule("mask-conic-to:red-800", `.mask-conic-to\\:red-800{${BASE}${CONIC_STOPS}--T-mask-conic-to-color:var(--color-red-800);}`);
-  assertRule("mask-conic-to:75%", `.mask-conic-to\\:75\\%{${BASE}${CONIC_STOPS}--T-mask-conic-to-position:75%;}`);
+  assertRule("mask-conic-to:transparent", `.mask-conic-to\\:transparent{${BASE}${CONIC_STOPS}--T-mask-conic-2-color:transparent;}`);
+  assertRule("mask-conic-to:red-800", `.mask-conic-to\\:red-800{${BASE}${CONIC_STOPS}--T-mask-conic-2-color:var(--color-red-800);}`);
+  assertRule("mask-conic-to:75%", `.mask-conic-to\\:75\\%{${BASE}${CONIC_STOPS}--T-mask-conic-2-position:75%;}`);
 });
 
 describe("mask-conic-via (middle stop)", () => {
-  assertRule("mask-conic-via:red-800", `.mask-conic-via\\:red-800{${BASE}${CONIC_VIA}--T-mask-conic-via-color:var(--color-red-800);}`);
-  assertRule("mask-conic-via:current", `.mask-conic-via\\:current{${BASE}${CONIC_VIA}--T-mask-conic-via-color:currentColor;}`);
-  assertRule("mask-conic-via:$x", `.mask-conic-via\\:\\$x{${BASE}${CONIC_VIA}--T-mask-conic-via-color:var(--x);}`);
-  assertRule("mask-conic-via:60%", `.mask-conic-via\\:60\\%{${BASE}${CONIC_VIA}--T-mask-conic-via-position:60%;}`);
+  assertRule("mask-conic-via:red-800", `.mask-conic-via\\:red-800{${BASE}${CONIC_MIDDLE}--T-mask-conic-1-color:var(--color-red-800);}`);
+  assertRule("mask-conic-via:current", `.mask-conic-via\\:current{${BASE}${CONIC_MIDDLE}--T-mask-conic-1-color:currentColor;}`);
+  assertRule("mask-conic-via:$x", `.mask-conic-via\\:\\$x{${BASE}${CONIC_MIDDLE}--T-mask-conic-1-color:var(--x);}`);
+  assertRule("mask-conic-via:60%", `.mask-conic-via\\:60\\%{${BASE}${CONIC_MIDDLE}--T-mask-conic-1-position:60%;}`);
 });
 
 describe("mask-conic indexed explicit stops", () => {
-  assertRule("mask-conic-0-color:black", `.mask-conic-0-color\\:black{${BASE}${CONIC_STOPS}--T-mask-conic-from-color:black;}`);
-  assertRule("mask-conic-0-angle:0deg", `.mask-conic-0-angle\\:0deg{${BASE}${CONIC_STOPS}--T-mask-conic-from-position:0deg;}`);
-  assertRule("mask-conic-1-color:transparent", `.mask-conic-1-color\\:transparent{${BASE}${CONIC_VIA}--T-mask-conic-via-color:transparent;}`);
-  assertRule("mask-conic-1-angle:50%", `.mask-conic-1-angle\\:50\\%{${BASE}${CONIC_VIA}--T-mask-conic-via-position:50%;}`);
-  assertRule("mask-conic-1-angle:[calc(50%+10deg)]", `.mask-conic-1-angle\\:\\[calc\\(50\\%\\+10deg\\)\\]{${BASE}${CONIC_VIA}--T-mask-conic-via-position:calc(50% + 10deg);}`);
-  assertRule("mask-conic-1-angle:$sweep|180deg", `.mask-conic-1-angle\\:\\$sweep\\|180deg{${BASE}${CONIC_VIA}--T-mask-conic-via-position:var(--sweep, 180deg);}`);
-  assertRule("mask-conic-2-color:transparent", `.mask-conic-2-color\\:transparent{${BASE}${CONIC_STOPS}--T-mask-conic-to-color:transparent;}`);
-  assertRule("mask-conic-2-angle:[1turn]", `.mask-conic-2-angle\\:\\[1turn\\]{${BASE}${CONIC_STOPS}--T-mask-conic-to-position:1turn;}`);
+  assertRule("mask-conic-0-color:black", `.mask-conic-0-color\\:black{${BASE}${CONIC_STOPS}--T-mask-conic-0-color:black;}`);
+  assertRule("mask-conic-0-angle:0deg", `.mask-conic-0-angle\\:0deg{${BASE}${CONIC_STOPS}--T-mask-conic-0-position:0deg;}`);
+  assertRule("mask-conic-1-color:transparent", `.mask-conic-1-color\\:transparent{${BASE}${CONIC_MIDDLE}--T-mask-conic-1-color:transparent;}`);
+  assertRule("mask-conic-1-angle:50%", `.mask-conic-1-angle\\:50\\%{${BASE}${CONIC_MIDDLE}--T-mask-conic-1-position:50%;}`);
+  assertRule("mask-conic-1-angle:[calc(50%+10deg)]", `.mask-conic-1-angle\\:\\[calc\\(50\\%\\+10deg\\)\\]{${BASE}${CONIC_MIDDLE}--T-mask-conic-1-position:calc(50% + 10deg);}`);
+  assertRule("mask-conic-1-angle:$sweep|180deg", `.mask-conic-1-angle\\:\\$sweep\\|180deg{${BASE}${CONIC_MIDDLE}--T-mask-conic-1-position:var(--sweep, 180deg);}`);
+  assertRule("mask-conic-2-color:transparent", `.mask-conic-2-color\\:transparent{${BASE}${CONIC_STOPS}--T-mask-conic-2-color:transparent;}`);
+  assertRule("mask-conic-2-angle:[1turn]", `.mask-conic-2-angle\\:\\[1turn\\]{${BASE}${CONIC_STOPS}--T-mask-conic-2-position:1turn;}`);
   assertRule("mask-conic-0-angle:45", "");
   assertRule("mask-conic-0-angle:20px", "");
   assertRule("mask-conic-0-position:20%", "");
@@ -189,22 +189,22 @@ describe("mask placement emission order", () => {
 });
 
 describe("mask edge masks (mask-t/r/b/l — from & to, color & position)", () => {
-  assertRule("mask-t-from:50%", `.mask-t-from\\:50\\%{${BASE}${EDGE}${TOP}--T-mask-top-from-position:50%;}`);
-  assertRule("mask-t-to:30%", `.mask-t-to\\:30\\%{${BASE}${EDGE}${TOP}--T-mask-top-to-position:30%;}`);
-  assertRule("mask-t-from:red-800", `.mask-t-from\\:red-800{${BASE}${EDGE}${TOP}--T-mask-top-from-color:var(--color-red-800);}`);
-  assertRule("mask-r-from:red", `.mask-r-from\\:red{${BASE}${EDGE}${RIGHT}--T-mask-right-from-color:red;}`);
-  assertRule("mask-r-to:red-800", `.mask-r-to\\:red-800{${BASE}${EDGE}${RIGHT}--T-mask-right-to-color:var(--color-red-800);}`);
-  assertRule("mask-b-from:red", `.mask-b-from\\:red{${BASE}${EDGE}${BOTTOM}--T-mask-bottom-from-color:red;}`);
-  assertRule("mask-b-to:red-800/50", `.mask-b-to\\:red-800\\/50{${BASE}${EDGE}${BOTTOM}--T-mask-bottom-to-color:color-mix(in oklab, var(--color-red-800) 50%, transparent);}`);
-  assertRule("mask-l-from:4", `.mask-l-from\\:4{${BASE}${EDGE}${LEFT}--T-mask-left-from-position:calc(var(--spacing) * 4);}`);
-  assertRule("mask-l-to:80%", `.mask-l-to\\:80\\%{${BASE}${EDGE}${LEFT}--T-mask-left-to-position:80%;}`);
+  assertRule("mask-t-from:50%", `.mask-t-from\\:50\\%{${BASE}${EDGE}${TOP}--T-mask-top-0-position:50%;}`);
+  assertRule("mask-t-to:30%", `.mask-t-to\\:30\\%{${BASE}${EDGE}${TOP}--T-mask-top-1-position:30%;}`);
+  assertRule("mask-t-from:red-800", `.mask-t-from\\:red-800{${BASE}${EDGE}${TOP}--T-mask-top-0-color:var(--color-red-800);}`);
+  assertRule("mask-r-from:red", `.mask-r-from\\:red{${BASE}${EDGE}${RIGHT}--T-mask-right-0-color:red;}`);
+  assertRule("mask-r-to:red-800", `.mask-r-to\\:red-800{${BASE}${EDGE}${RIGHT}--T-mask-right-1-color:var(--color-red-800);}`);
+  assertRule("mask-b-from:red", `.mask-b-from\\:red{${BASE}${EDGE}${BOTTOM}--T-mask-bottom-0-color:red;}`);
+  assertRule("mask-b-to:red-800/50", `.mask-b-to\\:red-800\\/50{${BASE}${EDGE}${BOTTOM}--T-mask-bottom-1-color:color-mix(in oklab, var(--color-red-800) 50%, transparent);}`);
+  assertRule("mask-l-from:4", `.mask-l-from\\:4{${BASE}${EDGE}${LEFT}--T-mask-left-0-position:calc(var(--spacing) * 4);}`);
+  assertRule("mask-l-to:80%", `.mask-l-to\\:80\\%{${BASE}${EDGE}${LEFT}--T-mask-left-1-position:80%;}`);
 });
 
 describe("mask edge masks (mask-x/y — both axes)", () => {
-  assertRule("mask-x-from:20%", `.mask-x-from\\:20\\%{${BASE}${EDGE}${LEFT}--T-mask-left-from-position:20%;${RIGHT}--T-mask-right-from-position:20%;}`);
-  assertRule("mask-x-to:red", `.mask-x-to\\:red{${BASE}${EDGE}${LEFT}--T-mask-left-to-color:red;${RIGHT}--T-mask-right-to-color:red;}`);
-  assertRule("mask-y-to:30%", `.mask-y-to\\:30\\%{${BASE}${EDGE}${TOP}--T-mask-top-to-position:30%;${BOTTOM}--T-mask-bottom-to-position:30%;}`);
-  assertRule("mask-y-from:10%", `.mask-y-from\\:10\\%{${BASE}${EDGE}${TOP}--T-mask-top-from-position:10%;${BOTTOM}--T-mask-bottom-from-position:10%;}`);
+  assertRule("mask-x-from:20%", `.mask-x-from\\:20\\%{${BASE}${EDGE}${LEFT}--T-mask-left-0-position:20%;${RIGHT}--T-mask-right-0-position:20%;}`);
+  assertRule("mask-x-to:red", `.mask-x-to\\:red{${BASE}${EDGE}${LEFT}--T-mask-left-1-color:red;${RIGHT}--T-mask-right-1-color:red;}`);
+  assertRule("mask-y-to:30%", `.mask-y-to\\:30\\%{${BASE}${EDGE}${TOP}--T-mask-top-1-position:30%;${BOTTOM}--T-mask-bottom-1-position:30%;}`);
+  assertRule("mask-y-from:10%", `.mask-y-from\\:10\\%{${BASE}${EDGE}${TOP}--T-mask-top-0-position:10%;${BOTTOM}--T-mask-bottom-0-position:10%;}`);
   assertRule("mask-x-via:red", "");
   assertRule("mask-t-via:50%", "");
   assertRule("mask-a-from:20%", "");
@@ -214,18 +214,31 @@ describe("mask edge masks (mask-x/y — both axes)", () => {
 });
 
 describe("mask edge indexed explicit stops", () => {
-  assertRule("mask-t-0-color:red-800", `.mask-t-0-color\\:red-800{${BASE}${EDGE}${TOP}--T-mask-top-from-color:var(--color-red-800);}`);
-  assertRule("mask-t-0-position:20%", `.mask-t-0-position\\:20\\%{${BASE}${EDGE}${TOP}--T-mask-top-from-position:20%;}`);
-  assertRule("mask-t-1-color:transparent", `.mask-t-1-color\\:transparent{${BASE}${EDGE}${TOP}--T-mask-top-to-color:transparent;}`);
-  assertRule("mask-t-1-position:$fade|80%", `.mask-t-1-position\\:\\$fade\\|80\\%{${BASE}${EDGE}${TOP}--T-mask-top-to-position:var(--fade, 80%);}`);
-  assertRule("mask-x-0-color:black", `.mask-x-0-color\\:black{${BASE}${EDGE}${LEFT}--T-mask-left-from-color:black;${RIGHT}--T-mask-right-from-color:black;}`);
-  assertRule("mask-y-1-position:85%", `.mask-y-1-position\\:85\\%{${BASE}${EDGE}${TOP}--T-mask-top-to-position:85%;${BOTTOM}--T-mask-bottom-to-position:85%;}`);
+  assertRule("mask-t-0-color:red-800", `.mask-t-0-color\\:red-800{${BASE}${EDGE}${TOP}--T-mask-top-0-color:var(--color-red-800);}`);
+  assertRule("mask-t-0-position:20%", `.mask-t-0-position\\:20\\%{${BASE}${EDGE}${TOP}--T-mask-top-0-position:20%;}`);
+  assertRule("mask-t-1-color:transparent", `.mask-t-1-color\\:transparent{${BASE}${EDGE}${TOP}--T-mask-top-1-color:transparent;}`);
+  assertRule("mask-t-1-position:$fade|80%", `.mask-t-1-position\\:\\$fade\\|80\\%{${BASE}${EDGE}${TOP}--T-mask-top-1-position:var(--fade, 80%);}`);
+  assertRule("mask-x-0-color:black", `.mask-x-0-color\\:black{${BASE}${EDGE}${LEFT}--T-mask-left-0-color:black;${RIGHT}--T-mask-right-0-color:black;}`);
+  assertRule("mask-y-1-position:85%", `.mask-y-1-position\\:85\\%{${BASE}${EDGE}${TOP}--T-mask-top-1-position:85%;${BOTTOM}--T-mask-bottom-1-position:85%;}`);
   assertRule("mask-t-2-color:black", "");
   assertRule("mask-t-0-angle:0deg", "");
   assertRule("mask-x-0-color:20%", "");
 });
 
 describe("mask custom property registrations", () => {
+  it("registers canonical stops by index instead of legacy labels", async () => {
+    const gradient = (await tester.properties("mask-linear-1-position:50%")) ?? "";
+    const edge = (await tester.properties("mask-t-1-position:80%")) ?? "";
+    expect(gradient.includes("@property --T-mask-linear-0-position")).toEqual(true);
+    expect(gradient.includes("@property --T-mask-linear-1-position")).toEqual(true);
+    expect(gradient.includes("@property --T-mask-linear-2-position")).toEqual(true);
+    expect(gradient.includes('@property --T-mask-linear-1-position{syntax:"<length-percentage>";inherits:false;initial-value:50%;}')).toEqual(true);
+    expect(/--T-mask-linear-(?:from|via|to)-/.test(gradient)).toEqual(false);
+    expect(edge.includes("@property --T-mask-top-0-position")).toEqual(true);
+    expect(edge.includes("@property --T-mask-top-1-position")).toEqual(true);
+    expect(edge.includes('@property --T-mask-top-1-position{syntax:"<length-percentage>";inherits:false;initial-value:100%;}')).toEqual(true);
+    expect(/--T-mask-top-(?:from|to)-/.test(edge)).toEqual(false);
+  });
   it("linear/conic -position registered as <angle>", async () => {
     const linear = (await tester.properties("mask-linear")) ?? "";
     const conic = (await tester.properties("mask-conic")) ?? "";
@@ -238,9 +251,9 @@ describe("mask custom property registrations", () => {
   });
   it("conic indexed stop locations keep the full angle-percentage domain", async () => {
     const conic = (await tester.properties("mask-conic-1-angle:180deg")) ?? "";
-    expect(conic.includes('@property --T-mask-conic-from-position{syntax:"*"')).toEqual(true);
-    expect(conic.includes('@property --T-mask-conic-via-position{syntax:"*"')).toEqual(true);
-    expect(conic.includes('@property --T-mask-conic-to-position{syntax:"*"')).toEqual(true);
+    expect(conic.includes('@property --T-mask-conic-0-position{syntax:"*"')).toEqual(true);
+    expect(conic.includes('@property --T-mask-conic-1-position{syntax:"*"')).toEqual(true);
+    expect(conic.includes('@property --T-mask-conic-2-position{syntax:"*"')).toEqual(true);
     expect(conic.includes('syntax:"<angle-percentage>"')).toEqual(false);
   });
 });
@@ -392,6 +405,7 @@ describe("merge behavior", () => {
   assertMerge(["mask-x-0-color:black!", "mask-l-0-color:transparent"], "mask-x-0-color:black!");
   assertMerge(["mask-linear-0-color:black@hover", "mask-linear-0-color:blue"], "mask-linear-0-color:black@hover mask-linear-0-color:blue");
   assertMerge(["mask-linear-0-color:black@hover", "mask-linear-0-color:blue@hover"], "mask-linear-0-color:blue@hover");
+  assertMerge(["mask-image:none", "mask-linear-constructor:red"], "mask-image:none mask-linear-constructor:red");
 });
 
 describe("removed mask-border vocabulary", () => {

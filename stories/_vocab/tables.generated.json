@@ -18827,87 +18827,87 @@
       },
       {
         "class": "mask-linear-0-color:black",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear-stops:var(--T-mask-linear-via-stops, var(--T-mask-linear-position), var(--T-mask-linear-from-color) var(--T-mask-linear-from-position), var(--T-mask-linear-to-color) var(--T-mask-linear-to-position));--T-mask-linear:linear-gradient(var(--T-mask-linear-stops));--T-mask-linear-from-color:black;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear-stops:var(--T-mask-linear-1-stops, var(--T-mask-linear-position), var(--T-mask-linear-0-color) var(--T-mask-linear-0-position), var(--T-mask-linear-2-color) var(--T-mask-linear-2-position));--T-mask-linear:linear-gradient(var(--T-mask-linear-stops));--T-mask-linear-0-color:black;"
       },
       {
         "class": "mask-linear-0-color:transparent",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear-stops:var(--T-mask-linear-via-stops, var(--T-mask-linear-position), var(--T-mask-linear-from-color) var(--T-mask-linear-from-position), var(--T-mask-linear-to-color) var(--T-mask-linear-to-position));--T-mask-linear:linear-gradient(var(--T-mask-linear-stops));--T-mask-linear-from-color:transparent;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear-stops:var(--T-mask-linear-1-stops, var(--T-mask-linear-position), var(--T-mask-linear-0-color) var(--T-mask-linear-0-position), var(--T-mask-linear-2-color) var(--T-mask-linear-2-position));--T-mask-linear:linear-gradient(var(--T-mask-linear-stops));--T-mask-linear-0-color:transparent;"
       },
       {
         "class": "mask-linear-0-color:white",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear-stops:var(--T-mask-linear-via-stops, var(--T-mask-linear-position), var(--T-mask-linear-from-color) var(--T-mask-linear-from-position), var(--T-mask-linear-to-color) var(--T-mask-linear-to-position));--T-mask-linear:linear-gradient(var(--T-mask-linear-stops));--T-mask-linear-from-color:white;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear-stops:var(--T-mask-linear-1-stops, var(--T-mask-linear-position), var(--T-mask-linear-0-color) var(--T-mask-linear-0-position), var(--T-mask-linear-2-color) var(--T-mask-linear-2-position));--T-mask-linear:linear-gradient(var(--T-mask-linear-stops));--T-mask-linear-0-color:white;"
       },
       {
         "class": "mask-linear-0-color:current",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear-stops:var(--T-mask-linear-via-stops, var(--T-mask-linear-position), var(--T-mask-linear-from-color) var(--T-mask-linear-from-position), var(--T-mask-linear-to-color) var(--T-mask-linear-to-position));--T-mask-linear:linear-gradient(var(--T-mask-linear-stops));--T-mask-linear-from-color:currentColor;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear-stops:var(--T-mask-linear-1-stops, var(--T-mask-linear-position), var(--T-mask-linear-0-color) var(--T-mask-linear-0-position), var(--T-mask-linear-2-color) var(--T-mask-linear-2-position));--T-mask-linear:linear-gradient(var(--T-mask-linear-stops));--T-mask-linear-0-color:currentColor;"
       },
       {
         "class": "mask-linear-1-color:black",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear-via-stops:var(--T-mask-linear-position), var(--T-mask-linear-from-color) var(--T-mask-linear-from-position), var(--T-mask-linear-via-color) var(--T-mask-linear-via-position), var(--T-mask-linear-to-color) var(--T-mask-linear-to-position);--T-mask-linear-stops:var(--T-mask-linear-via-stops);--T-mask-linear:linear-gradient(var(--T-mask-linear-stops));--T-mask-linear-via-color:black;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear-1-stops:var(--T-mask-linear-position), var(--T-mask-linear-0-color) var(--T-mask-linear-0-position), var(--T-mask-linear-1-color) var(--T-mask-linear-1-position), var(--T-mask-linear-2-color) var(--T-mask-linear-2-position);--T-mask-linear-stops:var(--T-mask-linear-1-stops);--T-mask-linear:linear-gradient(var(--T-mask-linear-stops));--T-mask-linear-1-color:black;"
       },
       {
         "class": "mask-linear-1-color:transparent",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear-via-stops:var(--T-mask-linear-position), var(--T-mask-linear-from-color) var(--T-mask-linear-from-position), var(--T-mask-linear-via-color) var(--T-mask-linear-via-position), var(--T-mask-linear-to-color) var(--T-mask-linear-to-position);--T-mask-linear-stops:var(--T-mask-linear-via-stops);--T-mask-linear:linear-gradient(var(--T-mask-linear-stops));--T-mask-linear-via-color:transparent;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear-1-stops:var(--T-mask-linear-position), var(--T-mask-linear-0-color) var(--T-mask-linear-0-position), var(--T-mask-linear-1-color) var(--T-mask-linear-1-position), var(--T-mask-linear-2-color) var(--T-mask-linear-2-position);--T-mask-linear-stops:var(--T-mask-linear-1-stops);--T-mask-linear:linear-gradient(var(--T-mask-linear-stops));--T-mask-linear-1-color:transparent;"
       },
       {
         "class": "mask-linear-1-color:white",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear-via-stops:var(--T-mask-linear-position), var(--T-mask-linear-from-color) var(--T-mask-linear-from-position), var(--T-mask-linear-via-color) var(--T-mask-linear-via-position), var(--T-mask-linear-to-color) var(--T-mask-linear-to-position);--T-mask-linear-stops:var(--T-mask-linear-via-stops);--T-mask-linear:linear-gradient(var(--T-mask-linear-stops));--T-mask-linear-via-color:white;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear-1-stops:var(--T-mask-linear-position), var(--T-mask-linear-0-color) var(--T-mask-linear-0-position), var(--T-mask-linear-1-color) var(--T-mask-linear-1-position), var(--T-mask-linear-2-color) var(--T-mask-linear-2-position);--T-mask-linear-stops:var(--T-mask-linear-1-stops);--T-mask-linear:linear-gradient(var(--T-mask-linear-stops));--T-mask-linear-1-color:white;"
       },
       {
         "class": "mask-linear-1-color:current",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear-via-stops:var(--T-mask-linear-position), var(--T-mask-linear-from-color) var(--T-mask-linear-from-position), var(--T-mask-linear-via-color) var(--T-mask-linear-via-position), var(--T-mask-linear-to-color) var(--T-mask-linear-to-position);--T-mask-linear-stops:var(--T-mask-linear-via-stops);--T-mask-linear:linear-gradient(var(--T-mask-linear-stops));--T-mask-linear-via-color:currentColor;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear-1-stops:var(--T-mask-linear-position), var(--T-mask-linear-0-color) var(--T-mask-linear-0-position), var(--T-mask-linear-1-color) var(--T-mask-linear-1-position), var(--T-mask-linear-2-color) var(--T-mask-linear-2-position);--T-mask-linear-stops:var(--T-mask-linear-1-stops);--T-mask-linear:linear-gradient(var(--T-mask-linear-stops));--T-mask-linear-1-color:currentColor;"
       },
       {
         "class": "mask-linear-2-color:black",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear-stops:var(--T-mask-linear-via-stops, var(--T-mask-linear-position), var(--T-mask-linear-from-color) var(--T-mask-linear-from-position), var(--T-mask-linear-to-color) var(--T-mask-linear-to-position));--T-mask-linear:linear-gradient(var(--T-mask-linear-stops));--T-mask-linear-to-color:black;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear-stops:var(--T-mask-linear-1-stops, var(--T-mask-linear-position), var(--T-mask-linear-0-color) var(--T-mask-linear-0-position), var(--T-mask-linear-2-color) var(--T-mask-linear-2-position));--T-mask-linear:linear-gradient(var(--T-mask-linear-stops));--T-mask-linear-2-color:black;"
       },
       {
         "class": "mask-linear-2-color:transparent",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear-stops:var(--T-mask-linear-via-stops, var(--T-mask-linear-position), var(--T-mask-linear-from-color) var(--T-mask-linear-from-position), var(--T-mask-linear-to-color) var(--T-mask-linear-to-position));--T-mask-linear:linear-gradient(var(--T-mask-linear-stops));--T-mask-linear-to-color:transparent;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear-stops:var(--T-mask-linear-1-stops, var(--T-mask-linear-position), var(--T-mask-linear-0-color) var(--T-mask-linear-0-position), var(--T-mask-linear-2-color) var(--T-mask-linear-2-position));--T-mask-linear:linear-gradient(var(--T-mask-linear-stops));--T-mask-linear-2-color:transparent;"
       },
       {
         "class": "mask-linear-2-color:white",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear-stops:var(--T-mask-linear-via-stops, var(--T-mask-linear-position), var(--T-mask-linear-from-color) var(--T-mask-linear-from-position), var(--T-mask-linear-to-color) var(--T-mask-linear-to-position));--T-mask-linear:linear-gradient(var(--T-mask-linear-stops));--T-mask-linear-to-color:white;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear-stops:var(--T-mask-linear-1-stops, var(--T-mask-linear-position), var(--T-mask-linear-0-color) var(--T-mask-linear-0-position), var(--T-mask-linear-2-color) var(--T-mask-linear-2-position));--T-mask-linear:linear-gradient(var(--T-mask-linear-stops));--T-mask-linear-2-color:white;"
       },
       {
         "class": "mask-linear-2-color:current",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear-stops:var(--T-mask-linear-via-stops, var(--T-mask-linear-position), var(--T-mask-linear-from-color) var(--T-mask-linear-from-position), var(--T-mask-linear-to-color) var(--T-mask-linear-to-position));--T-mask-linear:linear-gradient(var(--T-mask-linear-stops));--T-mask-linear-to-color:currentColor;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear-stops:var(--T-mask-linear-1-stops, var(--T-mask-linear-position), var(--T-mask-linear-0-color) var(--T-mask-linear-0-position), var(--T-mask-linear-2-color) var(--T-mask-linear-2-position));--T-mask-linear:linear-gradient(var(--T-mask-linear-stops));--T-mask-linear-2-color:currentColor;"
       },
       {
         "class": "mask-linear-0-position:0%",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear-stops:var(--T-mask-linear-via-stops, var(--T-mask-linear-position), var(--T-mask-linear-from-color) var(--T-mask-linear-from-position), var(--T-mask-linear-to-color) var(--T-mask-linear-to-position));--T-mask-linear:linear-gradient(var(--T-mask-linear-stops));--T-mask-linear-from-position:0;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear-stops:var(--T-mask-linear-1-stops, var(--T-mask-linear-position), var(--T-mask-linear-0-color) var(--T-mask-linear-0-position), var(--T-mask-linear-2-color) var(--T-mask-linear-2-position));--T-mask-linear:linear-gradient(var(--T-mask-linear-stops));--T-mask-linear-0-position:0;"
       },
       {
         "class": "mask-linear-0-position:50%",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear-stops:var(--T-mask-linear-via-stops, var(--T-mask-linear-position), var(--T-mask-linear-from-color) var(--T-mask-linear-from-position), var(--T-mask-linear-to-color) var(--T-mask-linear-to-position));--T-mask-linear:linear-gradient(var(--T-mask-linear-stops));--T-mask-linear-from-position:50%;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear-stops:var(--T-mask-linear-1-stops, var(--T-mask-linear-position), var(--T-mask-linear-0-color) var(--T-mask-linear-0-position), var(--T-mask-linear-2-color) var(--T-mask-linear-2-position));--T-mask-linear:linear-gradient(var(--T-mask-linear-stops));--T-mask-linear-0-position:50%;"
       },
       {
         "class": "mask-linear-0-position:100%",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear-stops:var(--T-mask-linear-via-stops, var(--T-mask-linear-position), var(--T-mask-linear-from-color) var(--T-mask-linear-from-position), var(--T-mask-linear-to-color) var(--T-mask-linear-to-position));--T-mask-linear:linear-gradient(var(--T-mask-linear-stops));--T-mask-linear-from-position:100%;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear-stops:var(--T-mask-linear-1-stops, var(--T-mask-linear-position), var(--T-mask-linear-0-color) var(--T-mask-linear-0-position), var(--T-mask-linear-2-color) var(--T-mask-linear-2-position));--T-mask-linear:linear-gradient(var(--T-mask-linear-stops));--T-mask-linear-0-position:100%;"
       },
       {
         "class": "mask-linear-1-position:0%",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear-via-stops:var(--T-mask-linear-position), var(--T-mask-linear-from-color) var(--T-mask-linear-from-position), var(--T-mask-linear-via-color) var(--T-mask-linear-via-position), var(--T-mask-linear-to-color) var(--T-mask-linear-to-position);--T-mask-linear-stops:var(--T-mask-linear-via-stops);--T-mask-linear:linear-gradient(var(--T-mask-linear-stops));--T-mask-linear-via-position:0;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear-1-stops:var(--T-mask-linear-position), var(--T-mask-linear-0-color) var(--T-mask-linear-0-position), var(--T-mask-linear-1-color) var(--T-mask-linear-1-position), var(--T-mask-linear-2-color) var(--T-mask-linear-2-position);--T-mask-linear-stops:var(--T-mask-linear-1-stops);--T-mask-linear:linear-gradient(var(--T-mask-linear-stops));--T-mask-linear-1-position:0;"
       },
       {
         "class": "mask-linear-1-position:50%",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear-via-stops:var(--T-mask-linear-position), var(--T-mask-linear-from-color) var(--T-mask-linear-from-position), var(--T-mask-linear-via-color) var(--T-mask-linear-via-position), var(--T-mask-linear-to-color) var(--T-mask-linear-to-position);--T-mask-linear-stops:var(--T-mask-linear-via-stops);--T-mask-linear:linear-gradient(var(--T-mask-linear-stops));--T-mask-linear-via-position:50%;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear-1-stops:var(--T-mask-linear-position), var(--T-mask-linear-0-color) var(--T-mask-linear-0-position), var(--T-mask-linear-1-color) var(--T-mask-linear-1-position), var(--T-mask-linear-2-color) var(--T-mask-linear-2-position);--T-mask-linear-stops:var(--T-mask-linear-1-stops);--T-mask-linear:linear-gradient(var(--T-mask-linear-stops));--T-mask-linear-1-position:50%;"
       },
       {
         "class": "mask-linear-1-position:100%",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear-via-stops:var(--T-mask-linear-position), var(--T-mask-linear-from-color) var(--T-mask-linear-from-position), var(--T-mask-linear-via-color) var(--T-mask-linear-via-position), var(--T-mask-linear-to-color) var(--T-mask-linear-to-position);--T-mask-linear-stops:var(--T-mask-linear-via-stops);--T-mask-linear:linear-gradient(var(--T-mask-linear-stops));--T-mask-linear-via-position:100%;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear-1-stops:var(--T-mask-linear-position), var(--T-mask-linear-0-color) var(--T-mask-linear-0-position), var(--T-mask-linear-1-color) var(--T-mask-linear-1-position), var(--T-mask-linear-2-color) var(--T-mask-linear-2-position);--T-mask-linear-stops:var(--T-mask-linear-1-stops);--T-mask-linear:linear-gradient(var(--T-mask-linear-stops));--T-mask-linear-1-position:100%;"
       },
       {
         "class": "mask-linear-2-position:0%",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear-stops:var(--T-mask-linear-via-stops, var(--T-mask-linear-position), var(--T-mask-linear-from-color) var(--T-mask-linear-from-position), var(--T-mask-linear-to-color) var(--T-mask-linear-to-position));--T-mask-linear:linear-gradient(var(--T-mask-linear-stops));--T-mask-linear-to-position:0;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear-stops:var(--T-mask-linear-1-stops, var(--T-mask-linear-position), var(--T-mask-linear-0-color) var(--T-mask-linear-0-position), var(--T-mask-linear-2-color) var(--T-mask-linear-2-position));--T-mask-linear:linear-gradient(var(--T-mask-linear-stops));--T-mask-linear-2-position:0;"
       },
       {
         "class": "mask-linear-2-position:50%",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear-stops:var(--T-mask-linear-via-stops, var(--T-mask-linear-position), var(--T-mask-linear-from-color) var(--T-mask-linear-from-position), var(--T-mask-linear-to-color) var(--T-mask-linear-to-position));--T-mask-linear:linear-gradient(var(--T-mask-linear-stops));--T-mask-linear-to-position:50%;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear-stops:var(--T-mask-linear-1-stops, var(--T-mask-linear-position), var(--T-mask-linear-0-color) var(--T-mask-linear-0-position), var(--T-mask-linear-2-color) var(--T-mask-linear-2-position));--T-mask-linear:linear-gradient(var(--T-mask-linear-stops));--T-mask-linear-2-position:50%;"
       },
       {
         "class": "mask-linear-2-position:100%",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear-stops:var(--T-mask-linear-via-stops, var(--T-mask-linear-position), var(--T-mask-linear-from-color) var(--T-mask-linear-from-position), var(--T-mask-linear-to-color) var(--T-mask-linear-to-position));--T-mask-linear:linear-gradient(var(--T-mask-linear-stops));--T-mask-linear-to-position:100%;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear-stops:var(--T-mask-linear-1-stops, var(--T-mask-linear-position), var(--T-mask-linear-0-color) var(--T-mask-linear-0-position), var(--T-mask-linear-2-color) var(--T-mask-linear-2-position));--T-mask-linear:linear-gradient(var(--T-mask-linear-stops));--T-mask-linear-2-position:100%;"
       }
     ],
     "mask-radial": [
@@ -18953,87 +18953,87 @@
       },
       {
         "class": "mask-radial-0-color:black",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-radial-stops:var(--T-mask-radial-via-stops, var(--T-mask-radial-shape) var(--T-mask-radial-size) at var(--T-mask-radial-position), var(--T-mask-radial-from-color) var(--T-mask-radial-from-position), var(--T-mask-radial-to-color) var(--T-mask-radial-to-position));--T-mask-radial:radial-gradient(var(--T-mask-radial-stops));--T-mask-radial-from-color:black;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-radial-stops:var(--T-mask-radial-1-stops, var(--T-mask-radial-shape) var(--T-mask-radial-size) at var(--T-mask-radial-position), var(--T-mask-radial-0-color) var(--T-mask-radial-0-position), var(--T-mask-radial-2-color) var(--T-mask-radial-2-position));--T-mask-radial:radial-gradient(var(--T-mask-radial-stops));--T-mask-radial-0-color:black;"
       },
       {
         "class": "mask-radial-0-color:transparent",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-radial-stops:var(--T-mask-radial-via-stops, var(--T-mask-radial-shape) var(--T-mask-radial-size) at var(--T-mask-radial-position), var(--T-mask-radial-from-color) var(--T-mask-radial-from-position), var(--T-mask-radial-to-color) var(--T-mask-radial-to-position));--T-mask-radial:radial-gradient(var(--T-mask-radial-stops));--T-mask-radial-from-color:transparent;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-radial-stops:var(--T-mask-radial-1-stops, var(--T-mask-radial-shape) var(--T-mask-radial-size) at var(--T-mask-radial-position), var(--T-mask-radial-0-color) var(--T-mask-radial-0-position), var(--T-mask-radial-2-color) var(--T-mask-radial-2-position));--T-mask-radial:radial-gradient(var(--T-mask-radial-stops));--T-mask-radial-0-color:transparent;"
       },
       {
         "class": "mask-radial-0-color:white",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-radial-stops:var(--T-mask-radial-via-stops, var(--T-mask-radial-shape) var(--T-mask-radial-size) at var(--T-mask-radial-position), var(--T-mask-radial-from-color) var(--T-mask-radial-from-position), var(--T-mask-radial-to-color) var(--T-mask-radial-to-position));--T-mask-radial:radial-gradient(var(--T-mask-radial-stops));--T-mask-radial-from-color:white;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-radial-stops:var(--T-mask-radial-1-stops, var(--T-mask-radial-shape) var(--T-mask-radial-size) at var(--T-mask-radial-position), var(--T-mask-radial-0-color) var(--T-mask-radial-0-position), var(--T-mask-radial-2-color) var(--T-mask-radial-2-position));--T-mask-radial:radial-gradient(var(--T-mask-radial-stops));--T-mask-radial-0-color:white;"
       },
       {
         "class": "mask-radial-0-color:current",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-radial-stops:var(--T-mask-radial-via-stops, var(--T-mask-radial-shape) var(--T-mask-radial-size) at var(--T-mask-radial-position), var(--T-mask-radial-from-color) var(--T-mask-radial-from-position), var(--T-mask-radial-to-color) var(--T-mask-radial-to-position));--T-mask-radial:radial-gradient(var(--T-mask-radial-stops));--T-mask-radial-from-color:currentColor;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-radial-stops:var(--T-mask-radial-1-stops, var(--T-mask-radial-shape) var(--T-mask-radial-size) at var(--T-mask-radial-position), var(--T-mask-radial-0-color) var(--T-mask-radial-0-position), var(--T-mask-radial-2-color) var(--T-mask-radial-2-position));--T-mask-radial:radial-gradient(var(--T-mask-radial-stops));--T-mask-radial-0-color:currentColor;"
       },
       {
         "class": "mask-radial-1-color:black",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-radial-via-stops:var(--T-mask-radial-shape) var(--T-mask-radial-size) at var(--T-mask-radial-position), var(--T-mask-radial-from-color) var(--T-mask-radial-from-position), var(--T-mask-radial-via-color) var(--T-mask-radial-via-position), var(--T-mask-radial-to-color) var(--T-mask-radial-to-position);--T-mask-radial-stops:var(--T-mask-radial-via-stops);--T-mask-radial:radial-gradient(var(--T-mask-radial-stops));--T-mask-radial-via-color:black;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-radial-1-stops:var(--T-mask-radial-shape) var(--T-mask-radial-size) at var(--T-mask-radial-position), var(--T-mask-radial-0-color) var(--T-mask-radial-0-position), var(--T-mask-radial-1-color) var(--T-mask-radial-1-position), var(--T-mask-radial-2-color) var(--T-mask-radial-2-position);--T-mask-radial-stops:var(--T-mask-radial-1-stops);--T-mask-radial:radial-gradient(var(--T-mask-radial-stops));--T-mask-radial-1-color:black;"
       },
       {
         "class": "mask-radial-1-color:transparent",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-radial-via-stops:var(--T-mask-radial-shape) var(--T-mask-radial-size) at var(--T-mask-radial-position), var(--T-mask-radial-from-color) var(--T-mask-radial-from-position), var(--T-mask-radial-via-color) var(--T-mask-radial-via-position), var(--T-mask-radial-to-color) var(--T-mask-radial-to-position);--T-mask-radial-stops:var(--T-mask-radial-via-stops);--T-mask-radial:radial-gradient(var(--T-mask-radial-stops));--T-mask-radial-via-color:transparent;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-radial-1-stops:var(--T-mask-radial-shape) var(--T-mask-radial-size) at var(--T-mask-radial-position), var(--T-mask-radial-0-color) var(--T-mask-radial-0-position), var(--T-mask-radial-1-color) var(--T-mask-radial-1-position), var(--T-mask-radial-2-color) var(--T-mask-radial-2-position);--T-mask-radial-stops:var(--T-mask-radial-1-stops);--T-mask-radial:radial-gradient(var(--T-mask-radial-stops));--T-mask-radial-1-color:transparent;"
       },
       {
         "class": "mask-radial-1-color:white",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-radial-via-stops:var(--T-mask-radial-shape) var(--T-mask-radial-size) at var(--T-mask-radial-position), var(--T-mask-radial-from-color) var(--T-mask-radial-from-position), var(--T-mask-radial-via-color) var(--T-mask-radial-via-position), var(--T-mask-radial-to-color) var(--T-mask-radial-to-position);--T-mask-radial-stops:var(--T-mask-radial-via-stops);--T-mask-radial:radial-gradient(var(--T-mask-radial-stops));--T-mask-radial-via-color:white;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-radial-1-stops:var(--T-mask-radial-shape) var(--T-mask-radial-size) at var(--T-mask-radial-position), var(--T-mask-radial-0-color) var(--T-mask-radial-0-position), var(--T-mask-radial-1-color) var(--T-mask-radial-1-position), var(--T-mask-radial-2-color) var(--T-mask-radial-2-position);--T-mask-radial-stops:var(--T-mask-radial-1-stops);--T-mask-radial:radial-gradient(var(--T-mask-radial-stops));--T-mask-radial-1-color:white;"
       },
       {
         "class": "mask-radial-1-color:current",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-radial-via-stops:var(--T-mask-radial-shape) var(--T-mask-radial-size) at var(--T-mask-radial-position), var(--T-mask-radial-from-color) var(--T-mask-radial-from-position), var(--T-mask-radial-via-color) var(--T-mask-radial-via-position), var(--T-mask-radial-to-color) var(--T-mask-radial-to-position);--T-mask-radial-stops:var(--T-mask-radial-via-stops);--T-mask-radial:radial-gradient(var(--T-mask-radial-stops));--T-mask-radial-via-color:currentColor;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-radial-1-stops:var(--T-mask-radial-shape) var(--T-mask-radial-size) at var(--T-mask-radial-position), var(--T-mask-radial-0-color) var(--T-mask-radial-0-position), var(--T-mask-radial-1-color) var(--T-mask-radial-1-position), var(--T-mask-radial-2-color) var(--T-mask-radial-2-position);--T-mask-radial-stops:var(--T-mask-radial-1-stops);--T-mask-radial:radial-gradient(var(--T-mask-radial-stops));--T-mask-radial-1-color:currentColor;"
       },
       {
         "class": "mask-radial-2-color:black",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-radial-stops:var(--T-mask-radial-via-stops, var(--T-mask-radial-shape) var(--T-mask-radial-size) at var(--T-mask-radial-position), var(--T-mask-radial-from-color) var(--T-mask-radial-from-position), var(--T-mask-radial-to-color) var(--T-mask-radial-to-position));--T-mask-radial:radial-gradient(var(--T-mask-radial-stops));--T-mask-radial-to-color:black;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-radial-stops:var(--T-mask-radial-1-stops, var(--T-mask-radial-shape) var(--T-mask-radial-size) at var(--T-mask-radial-position), var(--T-mask-radial-0-color) var(--T-mask-radial-0-position), var(--T-mask-radial-2-color) var(--T-mask-radial-2-position));--T-mask-radial:radial-gradient(var(--T-mask-radial-stops));--T-mask-radial-2-color:black;"
       },
       {
         "class": "mask-radial-2-color:transparent",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-radial-stops:var(--T-mask-radial-via-stops, var(--T-mask-radial-shape) var(--T-mask-radial-size) at var(--T-mask-radial-position), var(--T-mask-radial-from-color) var(--T-mask-radial-from-position), var(--T-mask-radial-to-color) var(--T-mask-radial-to-position));--T-mask-radial:radial-gradient(var(--T-mask-radial-stops));--T-mask-radial-to-color:transparent;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-radial-stops:var(--T-mask-radial-1-stops, var(--T-mask-radial-shape) var(--T-mask-radial-size) at var(--T-mask-radial-position), var(--T-mask-radial-0-color) var(--T-mask-radial-0-position), var(--T-mask-radial-2-color) var(--T-mask-radial-2-position));--T-mask-radial:radial-gradient(var(--T-mask-radial-stops));--T-mask-radial-2-color:transparent;"
       },
       {
         "class": "mask-radial-2-color:white",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-radial-stops:var(--T-mask-radial-via-stops, var(--T-mask-radial-shape) var(--T-mask-radial-size) at var(--T-mask-radial-position), var(--T-mask-radial-from-color) var(--T-mask-radial-from-position), var(--T-mask-radial-to-color) var(--T-mask-radial-to-position));--T-mask-radial:radial-gradient(var(--T-mask-radial-stops));--T-mask-radial-to-color:white;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-radial-stops:var(--T-mask-radial-1-stops, var(--T-mask-radial-shape) var(--T-mask-radial-size) at var(--T-mask-radial-position), var(--T-mask-radial-0-color) var(--T-mask-radial-0-position), var(--T-mask-radial-2-color) var(--T-mask-radial-2-position));--T-mask-radial:radial-gradient(var(--T-mask-radial-stops));--T-mask-radial-2-color:white;"
       },
       {
         "class": "mask-radial-2-color:current",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-radial-stops:var(--T-mask-radial-via-stops, var(--T-mask-radial-shape) var(--T-mask-radial-size) at var(--T-mask-radial-position), var(--T-mask-radial-from-color) var(--T-mask-radial-from-position), var(--T-mask-radial-to-color) var(--T-mask-radial-to-position));--T-mask-radial:radial-gradient(var(--T-mask-radial-stops));--T-mask-radial-to-color:currentColor;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-radial-stops:var(--T-mask-radial-1-stops, var(--T-mask-radial-shape) var(--T-mask-radial-size) at var(--T-mask-radial-position), var(--T-mask-radial-0-color) var(--T-mask-radial-0-position), var(--T-mask-radial-2-color) var(--T-mask-radial-2-position));--T-mask-radial:radial-gradient(var(--T-mask-radial-stops));--T-mask-radial-2-color:currentColor;"
       },
       {
         "class": "mask-radial-0-position:0%",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-radial-stops:var(--T-mask-radial-via-stops, var(--T-mask-radial-shape) var(--T-mask-radial-size) at var(--T-mask-radial-position), var(--T-mask-radial-from-color) var(--T-mask-radial-from-position), var(--T-mask-radial-to-color) var(--T-mask-radial-to-position));--T-mask-radial:radial-gradient(var(--T-mask-radial-stops));--T-mask-radial-from-position:0;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-radial-stops:var(--T-mask-radial-1-stops, var(--T-mask-radial-shape) var(--T-mask-radial-size) at var(--T-mask-radial-position), var(--T-mask-radial-0-color) var(--T-mask-radial-0-position), var(--T-mask-radial-2-color) var(--T-mask-radial-2-position));--T-mask-radial:radial-gradient(var(--T-mask-radial-stops));--T-mask-radial-0-position:0;"
       },
       {
         "class": "mask-radial-0-position:50%",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-radial-stops:var(--T-mask-radial-via-stops, var(--T-mask-radial-shape) var(--T-mask-radial-size) at var(--T-mask-radial-position), var(--T-mask-radial-from-color) var(--T-mask-radial-from-position), var(--T-mask-radial-to-color) var(--T-mask-radial-to-position));--T-mask-radial:radial-gradient(var(--T-mask-radial-stops));--T-mask-radial-from-position:50%;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-radial-stops:var(--T-mask-radial-1-stops, var(--T-mask-radial-shape) var(--T-mask-radial-size) at var(--T-mask-radial-position), var(--T-mask-radial-0-color) var(--T-mask-radial-0-position), var(--T-mask-radial-2-color) var(--T-mask-radial-2-position));--T-mask-radial:radial-gradient(var(--T-mask-radial-stops));--T-mask-radial-0-position:50%;"
       },
       {
         "class": "mask-radial-0-position:100%",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-radial-stops:var(--T-mask-radial-via-stops, var(--T-mask-radial-shape) var(--T-mask-radial-size) at var(--T-mask-radial-position), var(--T-mask-radial-from-color) var(--T-mask-radial-from-position), var(--T-mask-radial-to-color) var(--T-mask-radial-to-position));--T-mask-radial:radial-gradient(var(--T-mask-radial-stops));--T-mask-radial-from-position:100%;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-radial-stops:var(--T-mask-radial-1-stops, var(--T-mask-radial-shape) var(--T-mask-radial-size) at var(--T-mask-radial-position), var(--T-mask-radial-0-color) var(--T-mask-radial-0-position), var(--T-mask-radial-2-color) var(--T-mask-radial-2-position));--T-mask-radial:radial-gradient(var(--T-mask-radial-stops));--T-mask-radial-0-position:100%;"
       },
       {
         "class": "mask-radial-1-position:0%",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-radial-via-stops:var(--T-mask-radial-shape) var(--T-mask-radial-size) at var(--T-mask-radial-position), var(--T-mask-radial-from-color) var(--T-mask-radial-from-position), var(--T-mask-radial-via-color) var(--T-mask-radial-via-position), var(--T-mask-radial-to-color) var(--T-mask-radial-to-position);--T-mask-radial-stops:var(--T-mask-radial-via-stops);--T-mask-radial:radial-gradient(var(--T-mask-radial-stops));--T-mask-radial-via-position:0;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-radial-1-stops:var(--T-mask-radial-shape) var(--T-mask-radial-size) at var(--T-mask-radial-position), var(--T-mask-radial-0-color) var(--T-mask-radial-0-position), var(--T-mask-radial-1-color) var(--T-mask-radial-1-position), var(--T-mask-radial-2-color) var(--T-mask-radial-2-position);--T-mask-radial-stops:var(--T-mask-radial-1-stops);--T-mask-radial:radial-gradient(var(--T-mask-radial-stops));--T-mask-radial-1-position:0;"
       },
       {
         "class": "mask-radial-1-position:50%",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-radial-via-stops:var(--T-mask-radial-shape) var(--T-mask-radial-size) at var(--T-mask-radial-position), var(--T-mask-radial-from-color) var(--T-mask-radial-from-position), var(--T-mask-radial-via-color) var(--T-mask-radial-via-position), var(--T-mask-radial-to-color) var(--T-mask-radial-to-position);--T-mask-radial-stops:var(--T-mask-radial-via-stops);--T-mask-radial:radial-gradient(var(--T-mask-radial-stops));--T-mask-radial-via-position:50%;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-radial-1-stops:var(--T-mask-radial-shape) var(--T-mask-radial-size) at var(--T-mask-radial-position), var(--T-mask-radial-0-color) var(--T-mask-radial-0-position), var(--T-mask-radial-1-color) var(--T-mask-radial-1-position), var(--T-mask-radial-2-color) var(--T-mask-radial-2-position);--T-mask-radial-stops:var(--T-mask-radial-1-stops);--T-mask-radial:radial-gradient(var(--T-mask-radial-stops));--T-mask-radial-1-position:50%;"
       },
       {
         "class": "mask-radial-1-position:100%",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-radial-via-stops:var(--T-mask-radial-shape) var(--T-mask-radial-size) at var(--T-mask-radial-position), var(--T-mask-radial-from-color) var(--T-mask-radial-from-position), var(--T-mask-radial-via-color) var(--T-mask-radial-via-position), var(--T-mask-radial-to-color) var(--T-mask-radial-to-position);--T-mask-radial-stops:var(--T-mask-radial-via-stops);--T-mask-radial:radial-gradient(var(--T-mask-radial-stops));--T-mask-radial-via-position:100%;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-radial-1-stops:var(--T-mask-radial-shape) var(--T-mask-radial-size) at var(--T-mask-radial-position), var(--T-mask-radial-0-color) var(--T-mask-radial-0-position), var(--T-mask-radial-1-color) var(--T-mask-radial-1-position), var(--T-mask-radial-2-color) var(--T-mask-radial-2-position);--T-mask-radial-stops:var(--T-mask-radial-1-stops);--T-mask-radial:radial-gradient(var(--T-mask-radial-stops));--T-mask-radial-1-position:100%;"
       },
       {
         "class": "mask-radial-2-position:0%",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-radial-stops:var(--T-mask-radial-via-stops, var(--T-mask-radial-shape) var(--T-mask-radial-size) at var(--T-mask-radial-position), var(--T-mask-radial-from-color) var(--T-mask-radial-from-position), var(--T-mask-radial-to-color) var(--T-mask-radial-to-position));--T-mask-radial:radial-gradient(var(--T-mask-radial-stops));--T-mask-radial-to-position:0;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-radial-stops:var(--T-mask-radial-1-stops, var(--T-mask-radial-shape) var(--T-mask-radial-size) at var(--T-mask-radial-position), var(--T-mask-radial-0-color) var(--T-mask-radial-0-position), var(--T-mask-radial-2-color) var(--T-mask-radial-2-position));--T-mask-radial:radial-gradient(var(--T-mask-radial-stops));--T-mask-radial-2-position:0;"
       },
       {
         "class": "mask-radial-2-position:50%",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-radial-stops:var(--T-mask-radial-via-stops, var(--T-mask-radial-shape) var(--T-mask-radial-size) at var(--T-mask-radial-position), var(--T-mask-radial-from-color) var(--T-mask-radial-from-position), var(--T-mask-radial-to-color) var(--T-mask-radial-to-position));--T-mask-radial:radial-gradient(var(--T-mask-radial-stops));--T-mask-radial-to-position:50%;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-radial-stops:var(--T-mask-radial-1-stops, var(--T-mask-radial-shape) var(--T-mask-radial-size) at var(--T-mask-radial-position), var(--T-mask-radial-0-color) var(--T-mask-radial-0-position), var(--T-mask-radial-2-color) var(--T-mask-radial-2-position));--T-mask-radial:radial-gradient(var(--T-mask-radial-stops));--T-mask-radial-2-position:50%;"
       },
       {
         "class": "mask-radial-2-position:100%",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-radial-stops:var(--T-mask-radial-via-stops, var(--T-mask-radial-shape) var(--T-mask-radial-size) at var(--T-mask-radial-position), var(--T-mask-radial-from-color) var(--T-mask-radial-from-position), var(--T-mask-radial-to-color) var(--T-mask-radial-to-position));--T-mask-radial:radial-gradient(var(--T-mask-radial-stops));--T-mask-radial-to-position:100%;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-radial-stops:var(--T-mask-radial-1-stops, var(--T-mask-radial-shape) var(--T-mask-radial-size) at var(--T-mask-radial-position), var(--T-mask-radial-0-color) var(--T-mask-radial-0-position), var(--T-mask-radial-2-color) var(--T-mask-radial-2-position));--T-mask-radial:radial-gradient(var(--T-mask-radial-stops));--T-mask-radial-2-position:100%;"
       }
     ],
     "mask-conic": [
@@ -19079,365 +19079,365 @@
       },
       {
         "class": "mask-conic-0-color:black",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic-stops:var(--T-mask-conic-via-stops, from var(--T-mask-conic-position) at var(--T-mask-conic-at), var(--T-mask-conic-from-color) var(--T-mask-conic-from-position), var(--T-mask-conic-to-color) var(--T-mask-conic-to-position));--T-mask-conic:conic-gradient(var(--T-mask-conic-stops));--T-mask-conic-from-color:black;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic-stops:var(--T-mask-conic-1-stops, from var(--T-mask-conic-position) at var(--T-mask-conic-at), var(--T-mask-conic-0-color) var(--T-mask-conic-0-position), var(--T-mask-conic-2-color) var(--T-mask-conic-2-position));--T-mask-conic:conic-gradient(var(--T-mask-conic-stops));--T-mask-conic-0-color:black;"
       },
       {
         "class": "mask-conic-0-color:transparent",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic-stops:var(--T-mask-conic-via-stops, from var(--T-mask-conic-position) at var(--T-mask-conic-at), var(--T-mask-conic-from-color) var(--T-mask-conic-from-position), var(--T-mask-conic-to-color) var(--T-mask-conic-to-position));--T-mask-conic:conic-gradient(var(--T-mask-conic-stops));--T-mask-conic-from-color:transparent;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic-stops:var(--T-mask-conic-1-stops, from var(--T-mask-conic-position) at var(--T-mask-conic-at), var(--T-mask-conic-0-color) var(--T-mask-conic-0-position), var(--T-mask-conic-2-color) var(--T-mask-conic-2-position));--T-mask-conic:conic-gradient(var(--T-mask-conic-stops));--T-mask-conic-0-color:transparent;"
       },
       {
         "class": "mask-conic-0-color:white",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic-stops:var(--T-mask-conic-via-stops, from var(--T-mask-conic-position) at var(--T-mask-conic-at), var(--T-mask-conic-from-color) var(--T-mask-conic-from-position), var(--T-mask-conic-to-color) var(--T-mask-conic-to-position));--T-mask-conic:conic-gradient(var(--T-mask-conic-stops));--T-mask-conic-from-color:white;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic-stops:var(--T-mask-conic-1-stops, from var(--T-mask-conic-position) at var(--T-mask-conic-at), var(--T-mask-conic-0-color) var(--T-mask-conic-0-position), var(--T-mask-conic-2-color) var(--T-mask-conic-2-position));--T-mask-conic:conic-gradient(var(--T-mask-conic-stops));--T-mask-conic-0-color:white;"
       },
       {
         "class": "mask-conic-0-color:current",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic-stops:var(--T-mask-conic-via-stops, from var(--T-mask-conic-position) at var(--T-mask-conic-at), var(--T-mask-conic-from-color) var(--T-mask-conic-from-position), var(--T-mask-conic-to-color) var(--T-mask-conic-to-position));--T-mask-conic:conic-gradient(var(--T-mask-conic-stops));--T-mask-conic-from-color:currentColor;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic-stops:var(--T-mask-conic-1-stops, from var(--T-mask-conic-position) at var(--T-mask-conic-at), var(--T-mask-conic-0-color) var(--T-mask-conic-0-position), var(--T-mask-conic-2-color) var(--T-mask-conic-2-position));--T-mask-conic:conic-gradient(var(--T-mask-conic-stops));--T-mask-conic-0-color:currentColor;"
       },
       {
         "class": "mask-conic-1-color:black",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic-via-stops:from var(--T-mask-conic-position) at var(--T-mask-conic-at), var(--T-mask-conic-from-color) var(--T-mask-conic-from-position), var(--T-mask-conic-via-color) var(--T-mask-conic-via-position), var(--T-mask-conic-to-color) var(--T-mask-conic-to-position);--T-mask-conic-stops:var(--T-mask-conic-via-stops);--T-mask-conic:conic-gradient(var(--T-mask-conic-stops));--T-mask-conic-via-color:black;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic-1-stops:from var(--T-mask-conic-position) at var(--T-mask-conic-at), var(--T-mask-conic-0-color) var(--T-mask-conic-0-position), var(--T-mask-conic-1-color) var(--T-mask-conic-1-position), var(--T-mask-conic-2-color) var(--T-mask-conic-2-position);--T-mask-conic-stops:var(--T-mask-conic-1-stops);--T-mask-conic:conic-gradient(var(--T-mask-conic-stops));--T-mask-conic-1-color:black;"
       },
       {
         "class": "mask-conic-1-color:transparent",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic-via-stops:from var(--T-mask-conic-position) at var(--T-mask-conic-at), var(--T-mask-conic-from-color) var(--T-mask-conic-from-position), var(--T-mask-conic-via-color) var(--T-mask-conic-via-position), var(--T-mask-conic-to-color) var(--T-mask-conic-to-position);--T-mask-conic-stops:var(--T-mask-conic-via-stops);--T-mask-conic:conic-gradient(var(--T-mask-conic-stops));--T-mask-conic-via-color:transparent;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic-1-stops:from var(--T-mask-conic-position) at var(--T-mask-conic-at), var(--T-mask-conic-0-color) var(--T-mask-conic-0-position), var(--T-mask-conic-1-color) var(--T-mask-conic-1-position), var(--T-mask-conic-2-color) var(--T-mask-conic-2-position);--T-mask-conic-stops:var(--T-mask-conic-1-stops);--T-mask-conic:conic-gradient(var(--T-mask-conic-stops));--T-mask-conic-1-color:transparent;"
       },
       {
         "class": "mask-conic-1-color:white",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic-via-stops:from var(--T-mask-conic-position) at var(--T-mask-conic-at), var(--T-mask-conic-from-color) var(--T-mask-conic-from-position), var(--T-mask-conic-via-color) var(--T-mask-conic-via-position), var(--T-mask-conic-to-color) var(--T-mask-conic-to-position);--T-mask-conic-stops:var(--T-mask-conic-via-stops);--T-mask-conic:conic-gradient(var(--T-mask-conic-stops));--T-mask-conic-via-color:white;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic-1-stops:from var(--T-mask-conic-position) at var(--T-mask-conic-at), var(--T-mask-conic-0-color) var(--T-mask-conic-0-position), var(--T-mask-conic-1-color) var(--T-mask-conic-1-position), var(--T-mask-conic-2-color) var(--T-mask-conic-2-position);--T-mask-conic-stops:var(--T-mask-conic-1-stops);--T-mask-conic:conic-gradient(var(--T-mask-conic-stops));--T-mask-conic-1-color:white;"
       },
       {
         "class": "mask-conic-1-color:current",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic-via-stops:from var(--T-mask-conic-position) at var(--T-mask-conic-at), var(--T-mask-conic-from-color) var(--T-mask-conic-from-position), var(--T-mask-conic-via-color) var(--T-mask-conic-via-position), var(--T-mask-conic-to-color) var(--T-mask-conic-to-position);--T-mask-conic-stops:var(--T-mask-conic-via-stops);--T-mask-conic:conic-gradient(var(--T-mask-conic-stops));--T-mask-conic-via-color:currentColor;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic-1-stops:from var(--T-mask-conic-position) at var(--T-mask-conic-at), var(--T-mask-conic-0-color) var(--T-mask-conic-0-position), var(--T-mask-conic-1-color) var(--T-mask-conic-1-position), var(--T-mask-conic-2-color) var(--T-mask-conic-2-position);--T-mask-conic-stops:var(--T-mask-conic-1-stops);--T-mask-conic:conic-gradient(var(--T-mask-conic-stops));--T-mask-conic-1-color:currentColor;"
       },
       {
         "class": "mask-conic-2-color:black",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic-stops:var(--T-mask-conic-via-stops, from var(--T-mask-conic-position) at var(--T-mask-conic-at), var(--T-mask-conic-from-color) var(--T-mask-conic-from-position), var(--T-mask-conic-to-color) var(--T-mask-conic-to-position));--T-mask-conic:conic-gradient(var(--T-mask-conic-stops));--T-mask-conic-to-color:black;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic-stops:var(--T-mask-conic-1-stops, from var(--T-mask-conic-position) at var(--T-mask-conic-at), var(--T-mask-conic-0-color) var(--T-mask-conic-0-position), var(--T-mask-conic-2-color) var(--T-mask-conic-2-position));--T-mask-conic:conic-gradient(var(--T-mask-conic-stops));--T-mask-conic-2-color:black;"
       },
       {
         "class": "mask-conic-2-color:transparent",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic-stops:var(--T-mask-conic-via-stops, from var(--T-mask-conic-position) at var(--T-mask-conic-at), var(--T-mask-conic-from-color) var(--T-mask-conic-from-position), var(--T-mask-conic-to-color) var(--T-mask-conic-to-position));--T-mask-conic:conic-gradient(var(--T-mask-conic-stops));--T-mask-conic-to-color:transparent;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic-stops:var(--T-mask-conic-1-stops, from var(--T-mask-conic-position) at var(--T-mask-conic-at), var(--T-mask-conic-0-color) var(--T-mask-conic-0-position), var(--T-mask-conic-2-color) var(--T-mask-conic-2-position));--T-mask-conic:conic-gradient(var(--T-mask-conic-stops));--T-mask-conic-2-color:transparent;"
       },
       {
         "class": "mask-conic-2-color:white",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic-stops:var(--T-mask-conic-via-stops, from var(--T-mask-conic-position) at var(--T-mask-conic-at), var(--T-mask-conic-from-color) var(--T-mask-conic-from-position), var(--T-mask-conic-to-color) var(--T-mask-conic-to-position));--T-mask-conic:conic-gradient(var(--T-mask-conic-stops));--T-mask-conic-to-color:white;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic-stops:var(--T-mask-conic-1-stops, from var(--T-mask-conic-position) at var(--T-mask-conic-at), var(--T-mask-conic-0-color) var(--T-mask-conic-0-position), var(--T-mask-conic-2-color) var(--T-mask-conic-2-position));--T-mask-conic:conic-gradient(var(--T-mask-conic-stops));--T-mask-conic-2-color:white;"
       },
       {
         "class": "mask-conic-2-color:current",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic-stops:var(--T-mask-conic-via-stops, from var(--T-mask-conic-position) at var(--T-mask-conic-at), var(--T-mask-conic-from-color) var(--T-mask-conic-from-position), var(--T-mask-conic-to-color) var(--T-mask-conic-to-position));--T-mask-conic:conic-gradient(var(--T-mask-conic-stops));--T-mask-conic-to-color:currentColor;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic-stops:var(--T-mask-conic-1-stops, from var(--T-mask-conic-position) at var(--T-mask-conic-at), var(--T-mask-conic-0-color) var(--T-mask-conic-0-position), var(--T-mask-conic-2-color) var(--T-mask-conic-2-position));--T-mask-conic:conic-gradient(var(--T-mask-conic-stops));--T-mask-conic-2-color:currentColor;"
       },
       {
         "class": "mask-conic-0-angle:0%",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic-stops:var(--T-mask-conic-via-stops, from var(--T-mask-conic-position) at var(--T-mask-conic-at), var(--T-mask-conic-from-color) var(--T-mask-conic-from-position), var(--T-mask-conic-to-color) var(--T-mask-conic-to-position));--T-mask-conic:conic-gradient(var(--T-mask-conic-stops));--T-mask-conic-from-position:0%;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic-stops:var(--T-mask-conic-1-stops, from var(--T-mask-conic-position) at var(--T-mask-conic-at), var(--T-mask-conic-0-color) var(--T-mask-conic-0-position), var(--T-mask-conic-2-color) var(--T-mask-conic-2-position));--T-mask-conic:conic-gradient(var(--T-mask-conic-stops));--T-mask-conic-0-position:0%;"
       },
       {
         "class": "mask-conic-0-angle:50%",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic-stops:var(--T-mask-conic-via-stops, from var(--T-mask-conic-position) at var(--T-mask-conic-at), var(--T-mask-conic-from-color) var(--T-mask-conic-from-position), var(--T-mask-conic-to-color) var(--T-mask-conic-to-position));--T-mask-conic:conic-gradient(var(--T-mask-conic-stops));--T-mask-conic-from-position:50%;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic-stops:var(--T-mask-conic-1-stops, from var(--T-mask-conic-position) at var(--T-mask-conic-at), var(--T-mask-conic-0-color) var(--T-mask-conic-0-position), var(--T-mask-conic-2-color) var(--T-mask-conic-2-position));--T-mask-conic:conic-gradient(var(--T-mask-conic-stops));--T-mask-conic-0-position:50%;"
       },
       {
         "class": "mask-conic-0-angle:100%",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic-stops:var(--T-mask-conic-via-stops, from var(--T-mask-conic-position) at var(--T-mask-conic-at), var(--T-mask-conic-from-color) var(--T-mask-conic-from-position), var(--T-mask-conic-to-color) var(--T-mask-conic-to-position));--T-mask-conic:conic-gradient(var(--T-mask-conic-stops));--T-mask-conic-from-position:100%;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic-stops:var(--T-mask-conic-1-stops, from var(--T-mask-conic-position) at var(--T-mask-conic-at), var(--T-mask-conic-0-color) var(--T-mask-conic-0-position), var(--T-mask-conic-2-color) var(--T-mask-conic-2-position));--T-mask-conic:conic-gradient(var(--T-mask-conic-stops));--T-mask-conic-0-position:100%;"
       },
       {
         "class": "mask-conic-0-angle:0deg",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic-stops:var(--T-mask-conic-via-stops, from var(--T-mask-conic-position) at var(--T-mask-conic-at), var(--T-mask-conic-from-color) var(--T-mask-conic-from-position), var(--T-mask-conic-to-color) var(--T-mask-conic-to-position));--T-mask-conic:conic-gradient(var(--T-mask-conic-stops));--T-mask-conic-from-position:0deg;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic-stops:var(--T-mask-conic-1-stops, from var(--T-mask-conic-position) at var(--T-mask-conic-at), var(--T-mask-conic-0-color) var(--T-mask-conic-0-position), var(--T-mask-conic-2-color) var(--T-mask-conic-2-position));--T-mask-conic:conic-gradient(var(--T-mask-conic-stops));--T-mask-conic-0-position:0deg;"
       },
       {
         "class": "mask-conic-0-angle:180deg",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic-stops:var(--T-mask-conic-via-stops, from var(--T-mask-conic-position) at var(--T-mask-conic-at), var(--T-mask-conic-from-color) var(--T-mask-conic-from-position), var(--T-mask-conic-to-color) var(--T-mask-conic-to-position));--T-mask-conic:conic-gradient(var(--T-mask-conic-stops));--T-mask-conic-from-position:180deg;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic-stops:var(--T-mask-conic-1-stops, from var(--T-mask-conic-position) at var(--T-mask-conic-at), var(--T-mask-conic-0-color) var(--T-mask-conic-0-position), var(--T-mask-conic-2-color) var(--T-mask-conic-2-position));--T-mask-conic:conic-gradient(var(--T-mask-conic-stops));--T-mask-conic-0-position:180deg;"
       },
       {
         "class": "mask-conic-0-angle:360deg",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic-stops:var(--T-mask-conic-via-stops, from var(--T-mask-conic-position) at var(--T-mask-conic-at), var(--T-mask-conic-from-color) var(--T-mask-conic-from-position), var(--T-mask-conic-to-color) var(--T-mask-conic-to-position));--T-mask-conic:conic-gradient(var(--T-mask-conic-stops));--T-mask-conic-from-position:360deg;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic-stops:var(--T-mask-conic-1-stops, from var(--T-mask-conic-position) at var(--T-mask-conic-at), var(--T-mask-conic-0-color) var(--T-mask-conic-0-position), var(--T-mask-conic-2-color) var(--T-mask-conic-2-position));--T-mask-conic:conic-gradient(var(--T-mask-conic-stops));--T-mask-conic-0-position:360deg;"
       },
       {
         "class": "mask-conic-1-angle:0%",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic-via-stops:from var(--T-mask-conic-position) at var(--T-mask-conic-at), var(--T-mask-conic-from-color) var(--T-mask-conic-from-position), var(--T-mask-conic-via-color) var(--T-mask-conic-via-position), var(--T-mask-conic-to-color) var(--T-mask-conic-to-position);--T-mask-conic-stops:var(--T-mask-conic-via-stops);--T-mask-conic:conic-gradient(var(--T-mask-conic-stops));--T-mask-conic-via-position:0%;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic-1-stops:from var(--T-mask-conic-position) at var(--T-mask-conic-at), var(--T-mask-conic-0-color) var(--T-mask-conic-0-position), var(--T-mask-conic-1-color) var(--T-mask-conic-1-position), var(--T-mask-conic-2-color) var(--T-mask-conic-2-position);--T-mask-conic-stops:var(--T-mask-conic-1-stops);--T-mask-conic:conic-gradient(var(--T-mask-conic-stops));--T-mask-conic-1-position:0%;"
       },
       {
         "class": "mask-conic-1-angle:50%",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic-via-stops:from var(--T-mask-conic-position) at var(--T-mask-conic-at), var(--T-mask-conic-from-color) var(--T-mask-conic-from-position), var(--T-mask-conic-via-color) var(--T-mask-conic-via-position), var(--T-mask-conic-to-color) var(--T-mask-conic-to-position);--T-mask-conic-stops:var(--T-mask-conic-via-stops);--T-mask-conic:conic-gradient(var(--T-mask-conic-stops));--T-mask-conic-via-position:50%;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic-1-stops:from var(--T-mask-conic-position) at var(--T-mask-conic-at), var(--T-mask-conic-0-color) var(--T-mask-conic-0-position), var(--T-mask-conic-1-color) var(--T-mask-conic-1-position), var(--T-mask-conic-2-color) var(--T-mask-conic-2-position);--T-mask-conic-stops:var(--T-mask-conic-1-stops);--T-mask-conic:conic-gradient(var(--T-mask-conic-stops));--T-mask-conic-1-position:50%;"
       },
       {
         "class": "mask-conic-1-angle:100%",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic-via-stops:from var(--T-mask-conic-position) at var(--T-mask-conic-at), var(--T-mask-conic-from-color) var(--T-mask-conic-from-position), var(--T-mask-conic-via-color) var(--T-mask-conic-via-position), var(--T-mask-conic-to-color) var(--T-mask-conic-to-position);--T-mask-conic-stops:var(--T-mask-conic-via-stops);--T-mask-conic:conic-gradient(var(--T-mask-conic-stops));--T-mask-conic-via-position:100%;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic-1-stops:from var(--T-mask-conic-position) at var(--T-mask-conic-at), var(--T-mask-conic-0-color) var(--T-mask-conic-0-position), var(--T-mask-conic-1-color) var(--T-mask-conic-1-position), var(--T-mask-conic-2-color) var(--T-mask-conic-2-position);--T-mask-conic-stops:var(--T-mask-conic-1-stops);--T-mask-conic:conic-gradient(var(--T-mask-conic-stops));--T-mask-conic-1-position:100%;"
       },
       {
         "class": "mask-conic-1-angle:0deg",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic-via-stops:from var(--T-mask-conic-position) at var(--T-mask-conic-at), var(--T-mask-conic-from-color) var(--T-mask-conic-from-position), var(--T-mask-conic-via-color) var(--T-mask-conic-via-position), var(--T-mask-conic-to-color) var(--T-mask-conic-to-position);--T-mask-conic-stops:var(--T-mask-conic-via-stops);--T-mask-conic:conic-gradient(var(--T-mask-conic-stops));--T-mask-conic-via-position:0deg;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic-1-stops:from var(--T-mask-conic-position) at var(--T-mask-conic-at), var(--T-mask-conic-0-color) var(--T-mask-conic-0-position), var(--T-mask-conic-1-color) var(--T-mask-conic-1-position), var(--T-mask-conic-2-color) var(--T-mask-conic-2-position);--T-mask-conic-stops:var(--T-mask-conic-1-stops);--T-mask-conic:conic-gradient(var(--T-mask-conic-stops));--T-mask-conic-1-position:0deg;"
       },
       {
         "class": "mask-conic-1-angle:180deg",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic-via-stops:from var(--T-mask-conic-position) at var(--T-mask-conic-at), var(--T-mask-conic-from-color) var(--T-mask-conic-from-position), var(--T-mask-conic-via-color) var(--T-mask-conic-via-position), var(--T-mask-conic-to-color) var(--T-mask-conic-to-position);--T-mask-conic-stops:var(--T-mask-conic-via-stops);--T-mask-conic:conic-gradient(var(--T-mask-conic-stops));--T-mask-conic-via-position:180deg;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic-1-stops:from var(--T-mask-conic-position) at var(--T-mask-conic-at), var(--T-mask-conic-0-color) var(--T-mask-conic-0-position), var(--T-mask-conic-1-color) var(--T-mask-conic-1-position), var(--T-mask-conic-2-color) var(--T-mask-conic-2-position);--T-mask-conic-stops:var(--T-mask-conic-1-stops);--T-mask-conic:conic-gradient(var(--T-mask-conic-stops));--T-mask-conic-1-position:180deg;"
       },
       {
         "class": "mask-conic-1-angle:360deg",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic-via-stops:from var(--T-mask-conic-position) at var(--T-mask-conic-at), var(--T-mask-conic-from-color) var(--T-mask-conic-from-position), var(--T-mask-conic-via-color) var(--T-mask-conic-via-position), var(--T-mask-conic-to-color) var(--T-mask-conic-to-position);--T-mask-conic-stops:var(--T-mask-conic-via-stops);--T-mask-conic:conic-gradient(var(--T-mask-conic-stops));--T-mask-conic-via-position:360deg;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic-1-stops:from var(--T-mask-conic-position) at var(--T-mask-conic-at), var(--T-mask-conic-0-color) var(--T-mask-conic-0-position), var(--T-mask-conic-1-color) var(--T-mask-conic-1-position), var(--T-mask-conic-2-color) var(--T-mask-conic-2-position);--T-mask-conic-stops:var(--T-mask-conic-1-stops);--T-mask-conic:conic-gradient(var(--T-mask-conic-stops));--T-mask-conic-1-position:360deg;"
       },
       {
         "class": "mask-conic-2-angle:0%",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic-stops:var(--T-mask-conic-via-stops, from var(--T-mask-conic-position) at var(--T-mask-conic-at), var(--T-mask-conic-from-color) var(--T-mask-conic-from-position), var(--T-mask-conic-to-color) var(--T-mask-conic-to-position));--T-mask-conic:conic-gradient(var(--T-mask-conic-stops));--T-mask-conic-to-position:0%;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic-stops:var(--T-mask-conic-1-stops, from var(--T-mask-conic-position) at var(--T-mask-conic-at), var(--T-mask-conic-0-color) var(--T-mask-conic-0-position), var(--T-mask-conic-2-color) var(--T-mask-conic-2-position));--T-mask-conic:conic-gradient(var(--T-mask-conic-stops));--T-mask-conic-2-position:0%;"
       },
       {
         "class": "mask-conic-2-angle:50%",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic-stops:var(--T-mask-conic-via-stops, from var(--T-mask-conic-position) at var(--T-mask-conic-at), var(--T-mask-conic-from-color) var(--T-mask-conic-from-position), var(--T-mask-conic-to-color) var(--T-mask-conic-to-position));--T-mask-conic:conic-gradient(var(--T-mask-conic-stops));--T-mask-conic-to-position:50%;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic-stops:var(--T-mask-conic-1-stops, from var(--T-mask-conic-position) at var(--T-mask-conic-at), var(--T-mask-conic-0-color) var(--T-mask-conic-0-position), var(--T-mask-conic-2-color) var(--T-mask-conic-2-position));--T-mask-conic:conic-gradient(var(--T-mask-conic-stops));--T-mask-conic-2-position:50%;"
       },
       {
         "class": "mask-conic-2-angle:100%",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic-stops:var(--T-mask-conic-via-stops, from var(--T-mask-conic-position) at var(--T-mask-conic-at), var(--T-mask-conic-from-color) var(--T-mask-conic-from-position), var(--T-mask-conic-to-color) var(--T-mask-conic-to-position));--T-mask-conic:conic-gradient(var(--T-mask-conic-stops));--T-mask-conic-to-position:100%;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic-stops:var(--T-mask-conic-1-stops, from var(--T-mask-conic-position) at var(--T-mask-conic-at), var(--T-mask-conic-0-color) var(--T-mask-conic-0-position), var(--T-mask-conic-2-color) var(--T-mask-conic-2-position));--T-mask-conic:conic-gradient(var(--T-mask-conic-stops));--T-mask-conic-2-position:100%;"
       },
       {
         "class": "mask-conic-2-angle:0deg",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic-stops:var(--T-mask-conic-via-stops, from var(--T-mask-conic-position) at var(--T-mask-conic-at), var(--T-mask-conic-from-color) var(--T-mask-conic-from-position), var(--T-mask-conic-to-color) var(--T-mask-conic-to-position));--T-mask-conic:conic-gradient(var(--T-mask-conic-stops));--T-mask-conic-to-position:0deg;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic-stops:var(--T-mask-conic-1-stops, from var(--T-mask-conic-position) at var(--T-mask-conic-at), var(--T-mask-conic-0-color) var(--T-mask-conic-0-position), var(--T-mask-conic-2-color) var(--T-mask-conic-2-position));--T-mask-conic:conic-gradient(var(--T-mask-conic-stops));--T-mask-conic-2-position:0deg;"
       },
       {
         "class": "mask-conic-2-angle:180deg",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic-stops:var(--T-mask-conic-via-stops, from var(--T-mask-conic-position) at var(--T-mask-conic-at), var(--T-mask-conic-from-color) var(--T-mask-conic-from-position), var(--T-mask-conic-to-color) var(--T-mask-conic-to-position));--T-mask-conic:conic-gradient(var(--T-mask-conic-stops));--T-mask-conic-to-position:180deg;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic-stops:var(--T-mask-conic-1-stops, from var(--T-mask-conic-position) at var(--T-mask-conic-at), var(--T-mask-conic-0-color) var(--T-mask-conic-0-position), var(--T-mask-conic-2-color) var(--T-mask-conic-2-position));--T-mask-conic:conic-gradient(var(--T-mask-conic-stops));--T-mask-conic-2-position:180deg;"
       },
       {
         "class": "mask-conic-2-angle:360deg",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic-stops:var(--T-mask-conic-via-stops, from var(--T-mask-conic-position) at var(--T-mask-conic-at), var(--T-mask-conic-from-color) var(--T-mask-conic-from-position), var(--T-mask-conic-to-color) var(--T-mask-conic-to-position));--T-mask-conic:conic-gradient(var(--T-mask-conic-stops));--T-mask-conic-to-position:360deg;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic-stops:var(--T-mask-conic-1-stops, from var(--T-mask-conic-position) at var(--T-mask-conic-at), var(--T-mask-conic-0-color) var(--T-mask-conic-0-position), var(--T-mask-conic-2-color) var(--T-mask-conic-2-position));--T-mask-conic:conic-gradient(var(--T-mask-conic-stops));--T-mask-conic-2-position:360deg;"
       }
     ],
     "mask-edges": [
       {
         "class": "mask-t-0-color:black",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-top:linear-gradient(to top, var(--T-mask-top-from-color) var(--T-mask-top-from-position), var(--T-mask-top-to-color) var(--T-mask-top-to-position));--T-mask-top-from-color:black;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-top:linear-gradient(to top, var(--T-mask-top-0-color) var(--T-mask-top-0-position), var(--T-mask-top-1-color) var(--T-mask-top-1-position));--T-mask-top-0-color:black;"
       },
       {
         "class": "mask-t-0-color:transparent",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-top:linear-gradient(to top, var(--T-mask-top-from-color) var(--T-mask-top-from-position), var(--T-mask-top-to-color) var(--T-mask-top-to-position));--T-mask-top-from-color:transparent;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-top:linear-gradient(to top, var(--T-mask-top-0-color) var(--T-mask-top-0-position), var(--T-mask-top-1-color) var(--T-mask-top-1-position));--T-mask-top-0-color:transparent;"
       },
       {
         "class": "mask-t-1-color:black",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-top:linear-gradient(to top, var(--T-mask-top-from-color) var(--T-mask-top-from-position), var(--T-mask-top-to-color) var(--T-mask-top-to-position));--T-mask-top-to-color:black;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-top:linear-gradient(to top, var(--T-mask-top-0-color) var(--T-mask-top-0-position), var(--T-mask-top-1-color) var(--T-mask-top-1-position));--T-mask-top-1-color:black;"
       },
       {
         "class": "mask-t-1-color:transparent",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-top:linear-gradient(to top, var(--T-mask-top-from-color) var(--T-mask-top-from-position), var(--T-mask-top-to-color) var(--T-mask-top-to-position));--T-mask-top-to-color:transparent;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-top:linear-gradient(to top, var(--T-mask-top-0-color) var(--T-mask-top-0-position), var(--T-mask-top-1-color) var(--T-mask-top-1-position));--T-mask-top-1-color:transparent;"
       },
       {
         "class": "mask-b-0-color:black",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-bottom:linear-gradient(to bottom, var(--T-mask-bottom-from-color) var(--T-mask-bottom-from-position), var(--T-mask-bottom-to-color) var(--T-mask-bottom-to-position));--T-mask-bottom-from-color:black;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-bottom:linear-gradient(to bottom, var(--T-mask-bottom-0-color) var(--T-mask-bottom-0-position), var(--T-mask-bottom-1-color) var(--T-mask-bottom-1-position));--T-mask-bottom-0-color:black;"
       },
       {
         "class": "mask-b-0-color:transparent",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-bottom:linear-gradient(to bottom, var(--T-mask-bottom-from-color) var(--T-mask-bottom-from-position), var(--T-mask-bottom-to-color) var(--T-mask-bottom-to-position));--T-mask-bottom-from-color:transparent;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-bottom:linear-gradient(to bottom, var(--T-mask-bottom-0-color) var(--T-mask-bottom-0-position), var(--T-mask-bottom-1-color) var(--T-mask-bottom-1-position));--T-mask-bottom-0-color:transparent;"
       },
       {
         "class": "mask-b-1-color:black",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-bottom:linear-gradient(to bottom, var(--T-mask-bottom-from-color) var(--T-mask-bottom-from-position), var(--T-mask-bottom-to-color) var(--T-mask-bottom-to-position));--T-mask-bottom-to-color:black;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-bottom:linear-gradient(to bottom, var(--T-mask-bottom-0-color) var(--T-mask-bottom-0-position), var(--T-mask-bottom-1-color) var(--T-mask-bottom-1-position));--T-mask-bottom-1-color:black;"
       },
       {
         "class": "mask-b-1-color:transparent",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-bottom:linear-gradient(to bottom, var(--T-mask-bottom-from-color) var(--T-mask-bottom-from-position), var(--T-mask-bottom-to-color) var(--T-mask-bottom-to-position));--T-mask-bottom-to-color:transparent;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-bottom:linear-gradient(to bottom, var(--T-mask-bottom-0-color) var(--T-mask-bottom-0-position), var(--T-mask-bottom-1-color) var(--T-mask-bottom-1-position));--T-mask-bottom-1-color:transparent;"
       },
       {
         "class": "mask-l-0-color:black",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-left:linear-gradient(to left, var(--T-mask-left-from-color) var(--T-mask-left-from-position), var(--T-mask-left-to-color) var(--T-mask-left-to-position));--T-mask-left-from-color:black;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-left:linear-gradient(to left, var(--T-mask-left-0-color) var(--T-mask-left-0-position), var(--T-mask-left-1-color) var(--T-mask-left-1-position));--T-mask-left-0-color:black;"
       },
       {
         "class": "mask-l-0-color:transparent",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-left:linear-gradient(to left, var(--T-mask-left-from-color) var(--T-mask-left-from-position), var(--T-mask-left-to-color) var(--T-mask-left-to-position));--T-mask-left-from-color:transparent;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-left:linear-gradient(to left, var(--T-mask-left-0-color) var(--T-mask-left-0-position), var(--T-mask-left-1-color) var(--T-mask-left-1-position));--T-mask-left-0-color:transparent;"
       },
       {
         "class": "mask-l-1-color:black",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-left:linear-gradient(to left, var(--T-mask-left-from-color) var(--T-mask-left-from-position), var(--T-mask-left-to-color) var(--T-mask-left-to-position));--T-mask-left-to-color:black;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-left:linear-gradient(to left, var(--T-mask-left-0-color) var(--T-mask-left-0-position), var(--T-mask-left-1-color) var(--T-mask-left-1-position));--T-mask-left-1-color:black;"
       },
       {
         "class": "mask-l-1-color:transparent",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-left:linear-gradient(to left, var(--T-mask-left-from-color) var(--T-mask-left-from-position), var(--T-mask-left-to-color) var(--T-mask-left-to-position));--T-mask-left-to-color:transparent;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-left:linear-gradient(to left, var(--T-mask-left-0-color) var(--T-mask-left-0-position), var(--T-mask-left-1-color) var(--T-mask-left-1-position));--T-mask-left-1-color:transparent;"
       },
       {
         "class": "mask-r-0-color:black",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-right:linear-gradient(to right, var(--T-mask-right-from-color) var(--T-mask-right-from-position), var(--T-mask-right-to-color) var(--T-mask-right-to-position));--T-mask-right-from-color:black;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-right:linear-gradient(to right, var(--T-mask-right-0-color) var(--T-mask-right-0-position), var(--T-mask-right-1-color) var(--T-mask-right-1-position));--T-mask-right-0-color:black;"
       },
       {
         "class": "mask-r-0-color:transparent",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-right:linear-gradient(to right, var(--T-mask-right-from-color) var(--T-mask-right-from-position), var(--T-mask-right-to-color) var(--T-mask-right-to-position));--T-mask-right-from-color:transparent;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-right:linear-gradient(to right, var(--T-mask-right-0-color) var(--T-mask-right-0-position), var(--T-mask-right-1-color) var(--T-mask-right-1-position));--T-mask-right-0-color:transparent;"
       },
       {
         "class": "mask-r-1-color:black",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-right:linear-gradient(to right, var(--T-mask-right-from-color) var(--T-mask-right-from-position), var(--T-mask-right-to-color) var(--T-mask-right-to-position));--T-mask-right-to-color:black;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-right:linear-gradient(to right, var(--T-mask-right-0-color) var(--T-mask-right-0-position), var(--T-mask-right-1-color) var(--T-mask-right-1-position));--T-mask-right-1-color:black;"
       },
       {
         "class": "mask-r-1-color:transparent",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-right:linear-gradient(to right, var(--T-mask-right-from-color) var(--T-mask-right-from-position), var(--T-mask-right-to-color) var(--T-mask-right-to-position));--T-mask-right-to-color:transparent;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-right:linear-gradient(to right, var(--T-mask-right-0-color) var(--T-mask-right-0-position), var(--T-mask-right-1-color) var(--T-mask-right-1-position));--T-mask-right-1-color:transparent;"
       },
       {
         "class": "mask-x-0-color:black",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-left:linear-gradient(to left, var(--T-mask-left-from-color) var(--T-mask-left-from-position), var(--T-mask-left-to-color) var(--T-mask-left-to-position));--T-mask-left-from-color:black;--T-mask-right:linear-gradient(to right, var(--T-mask-right-from-color) var(--T-mask-right-from-position), var(--T-mask-right-to-color) var(--T-mask-right-to-position));--T-mask-right-from-color:black;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-left:linear-gradient(to left, var(--T-mask-left-0-color) var(--T-mask-left-0-position), var(--T-mask-left-1-color) var(--T-mask-left-1-position));--T-mask-left-0-color:black;--T-mask-right:linear-gradient(to right, var(--T-mask-right-0-color) var(--T-mask-right-0-position), var(--T-mask-right-1-color) var(--T-mask-right-1-position));--T-mask-right-0-color:black;"
       },
       {
         "class": "mask-x-0-color:transparent",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-left:linear-gradient(to left, var(--T-mask-left-from-color) var(--T-mask-left-from-position), var(--T-mask-left-to-color) var(--T-mask-left-to-position));--T-mask-left-from-color:transparent;--T-mask-right:linear-gradient(to right, var(--T-mask-right-from-color) var(--T-mask-right-from-position), var(--T-mask-right-to-color) var(--T-mask-right-to-position));--T-mask-right-from-color:transparent;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-left:linear-gradient(to left, var(--T-mask-left-0-color) var(--T-mask-left-0-position), var(--T-mask-left-1-color) var(--T-mask-left-1-position));--T-mask-left-0-color:transparent;--T-mask-right:linear-gradient(to right, var(--T-mask-right-0-color) var(--T-mask-right-0-position), var(--T-mask-right-1-color) var(--T-mask-right-1-position));--T-mask-right-0-color:transparent;"
       },
       {
         "class": "mask-x-1-color:black",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-left:linear-gradient(to left, var(--T-mask-left-from-color) var(--T-mask-left-from-position), var(--T-mask-left-to-color) var(--T-mask-left-to-position));--T-mask-left-to-color:black;--T-mask-right:linear-gradient(to right, var(--T-mask-right-from-color) var(--T-mask-right-from-position), var(--T-mask-right-to-color) var(--T-mask-right-to-position));--T-mask-right-to-color:black;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-left:linear-gradient(to left, var(--T-mask-left-0-color) var(--T-mask-left-0-position), var(--T-mask-left-1-color) var(--T-mask-left-1-position));--T-mask-left-1-color:black;--T-mask-right:linear-gradient(to right, var(--T-mask-right-0-color) var(--T-mask-right-0-position), var(--T-mask-right-1-color) var(--T-mask-right-1-position));--T-mask-right-1-color:black;"
       },
       {
         "class": "mask-x-1-color:transparent",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-left:linear-gradient(to left, var(--T-mask-left-from-color) var(--T-mask-left-from-position), var(--T-mask-left-to-color) var(--T-mask-left-to-position));--T-mask-left-to-color:transparent;--T-mask-right:linear-gradient(to right, var(--T-mask-right-from-color) var(--T-mask-right-from-position), var(--T-mask-right-to-color) var(--T-mask-right-to-position));--T-mask-right-to-color:transparent;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-left:linear-gradient(to left, var(--T-mask-left-0-color) var(--T-mask-left-0-position), var(--T-mask-left-1-color) var(--T-mask-left-1-position));--T-mask-left-1-color:transparent;--T-mask-right:linear-gradient(to right, var(--T-mask-right-0-color) var(--T-mask-right-0-position), var(--T-mask-right-1-color) var(--T-mask-right-1-position));--T-mask-right-1-color:transparent;"
       },
       {
         "class": "mask-y-0-color:black",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-top:linear-gradient(to top, var(--T-mask-top-from-color) var(--T-mask-top-from-position), var(--T-mask-top-to-color) var(--T-mask-top-to-position));--T-mask-top-from-color:black;--T-mask-bottom:linear-gradient(to bottom, var(--T-mask-bottom-from-color) var(--T-mask-bottom-from-position), var(--T-mask-bottom-to-color) var(--T-mask-bottom-to-position));--T-mask-bottom-from-color:black;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-top:linear-gradient(to top, var(--T-mask-top-0-color) var(--T-mask-top-0-position), var(--T-mask-top-1-color) var(--T-mask-top-1-position));--T-mask-top-0-color:black;--T-mask-bottom:linear-gradient(to bottom, var(--T-mask-bottom-0-color) var(--T-mask-bottom-0-position), var(--T-mask-bottom-1-color) var(--T-mask-bottom-1-position));--T-mask-bottom-0-color:black;"
       },
       {
         "class": "mask-y-0-color:transparent",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-top:linear-gradient(to top, var(--T-mask-top-from-color) var(--T-mask-top-from-position), var(--T-mask-top-to-color) var(--T-mask-top-to-position));--T-mask-top-from-color:transparent;--T-mask-bottom:linear-gradient(to bottom, var(--T-mask-bottom-from-color) var(--T-mask-bottom-from-position), var(--T-mask-bottom-to-color) var(--T-mask-bottom-to-position));--T-mask-bottom-from-color:transparent;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-top:linear-gradient(to top, var(--T-mask-top-0-color) var(--T-mask-top-0-position), var(--T-mask-top-1-color) var(--T-mask-top-1-position));--T-mask-top-0-color:transparent;--T-mask-bottom:linear-gradient(to bottom, var(--T-mask-bottom-0-color) var(--T-mask-bottom-0-position), var(--T-mask-bottom-1-color) var(--T-mask-bottom-1-position));--T-mask-bottom-0-color:transparent;"
       },
       {
         "class": "mask-y-1-color:black",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-top:linear-gradient(to top, var(--T-mask-top-from-color) var(--T-mask-top-from-position), var(--T-mask-top-to-color) var(--T-mask-top-to-position));--T-mask-top-to-color:black;--T-mask-bottom:linear-gradient(to bottom, var(--T-mask-bottom-from-color) var(--T-mask-bottom-from-position), var(--T-mask-bottom-to-color) var(--T-mask-bottom-to-position));--T-mask-bottom-to-color:black;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-top:linear-gradient(to top, var(--T-mask-top-0-color) var(--T-mask-top-0-position), var(--T-mask-top-1-color) var(--T-mask-top-1-position));--T-mask-top-1-color:black;--T-mask-bottom:linear-gradient(to bottom, var(--T-mask-bottom-0-color) var(--T-mask-bottom-0-position), var(--T-mask-bottom-1-color) var(--T-mask-bottom-1-position));--T-mask-bottom-1-color:black;"
       },
       {
         "class": "mask-y-1-color:transparent",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-top:linear-gradient(to top, var(--T-mask-top-from-color) var(--T-mask-top-from-position), var(--T-mask-top-to-color) var(--T-mask-top-to-position));--T-mask-top-to-color:transparent;--T-mask-bottom:linear-gradient(to bottom, var(--T-mask-bottom-from-color) var(--T-mask-bottom-from-position), var(--T-mask-bottom-to-color) var(--T-mask-bottom-to-position));--T-mask-bottom-to-color:transparent;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-top:linear-gradient(to top, var(--T-mask-top-0-color) var(--T-mask-top-0-position), var(--T-mask-top-1-color) var(--T-mask-top-1-position));--T-mask-top-1-color:transparent;--T-mask-bottom:linear-gradient(to bottom, var(--T-mask-bottom-0-color) var(--T-mask-bottom-0-position), var(--T-mask-bottom-1-color) var(--T-mask-bottom-1-position));--T-mask-bottom-1-color:transparent;"
       },
       {
         "class": "mask-t-0-position:0%",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-top:linear-gradient(to top, var(--T-mask-top-from-color) var(--T-mask-top-from-position), var(--T-mask-top-to-color) var(--T-mask-top-to-position));--T-mask-top-from-position:0;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-top:linear-gradient(to top, var(--T-mask-top-0-color) var(--T-mask-top-0-position), var(--T-mask-top-1-color) var(--T-mask-top-1-position));--T-mask-top-0-position:0;"
       },
       {
         "class": "mask-t-0-position:50%",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-top:linear-gradient(to top, var(--T-mask-top-from-color) var(--T-mask-top-from-position), var(--T-mask-top-to-color) var(--T-mask-top-to-position));--T-mask-top-from-position:50%;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-top:linear-gradient(to top, var(--T-mask-top-0-color) var(--T-mask-top-0-position), var(--T-mask-top-1-color) var(--T-mask-top-1-position));--T-mask-top-0-position:50%;"
       },
       {
         "class": "mask-t-0-position:100%",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-top:linear-gradient(to top, var(--T-mask-top-from-color) var(--T-mask-top-from-position), var(--T-mask-top-to-color) var(--T-mask-top-to-position));--T-mask-top-from-position:100%;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-top:linear-gradient(to top, var(--T-mask-top-0-color) var(--T-mask-top-0-position), var(--T-mask-top-1-color) var(--T-mask-top-1-position));--T-mask-top-0-position:100%;"
       },
       {
         "class": "mask-t-1-position:0%",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-top:linear-gradient(to top, var(--T-mask-top-from-color) var(--T-mask-top-from-position), var(--T-mask-top-to-color) var(--T-mask-top-to-position));--T-mask-top-to-position:0;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-top:linear-gradient(to top, var(--T-mask-top-0-color) var(--T-mask-top-0-position), var(--T-mask-top-1-color) var(--T-mask-top-1-position));--T-mask-top-1-position:0;"
       },
       {
         "class": "mask-t-1-position:50%",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-top:linear-gradient(to top, var(--T-mask-top-from-color) var(--T-mask-top-from-position), var(--T-mask-top-to-color) var(--T-mask-top-to-position));--T-mask-top-to-position:50%;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-top:linear-gradient(to top, var(--T-mask-top-0-color) var(--T-mask-top-0-position), var(--T-mask-top-1-color) var(--T-mask-top-1-position));--T-mask-top-1-position:50%;"
       },
       {
         "class": "mask-t-1-position:100%",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-top:linear-gradient(to top, var(--T-mask-top-from-color) var(--T-mask-top-from-position), var(--T-mask-top-to-color) var(--T-mask-top-to-position));--T-mask-top-to-position:100%;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-top:linear-gradient(to top, var(--T-mask-top-0-color) var(--T-mask-top-0-position), var(--T-mask-top-1-color) var(--T-mask-top-1-position));--T-mask-top-1-position:100%;"
       },
       {
         "class": "mask-b-0-position:0%",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-bottom:linear-gradient(to bottom, var(--T-mask-bottom-from-color) var(--T-mask-bottom-from-position), var(--T-mask-bottom-to-color) var(--T-mask-bottom-to-position));--T-mask-bottom-from-position:0;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-bottom:linear-gradient(to bottom, var(--T-mask-bottom-0-color) var(--T-mask-bottom-0-position), var(--T-mask-bottom-1-color) var(--T-mask-bottom-1-position));--T-mask-bottom-0-position:0;"
       },
       {
         "class": "mask-b-0-position:50%",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-bottom:linear-gradient(to bottom, var(--T-mask-bottom-from-color) var(--T-mask-bottom-from-position), var(--T-mask-bottom-to-color) var(--T-mask-bottom-to-position));--T-mask-bottom-from-position:50%;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-bottom:linear-gradient(to bottom, var(--T-mask-bottom-0-color) var(--T-mask-bottom-0-position), var(--T-mask-bottom-1-color) var(--T-mask-bottom-1-position));--T-mask-bottom-0-position:50%;"
       },
       {
         "class": "mask-b-0-position:100%",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-bottom:linear-gradient(to bottom, var(--T-mask-bottom-from-color) var(--T-mask-bottom-from-position), var(--T-mask-bottom-to-color) var(--T-mask-bottom-to-position));--T-mask-bottom-from-position:100%;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-bottom:linear-gradient(to bottom, var(--T-mask-bottom-0-color) var(--T-mask-bottom-0-position), var(--T-mask-bottom-1-color) var(--T-mask-bottom-1-position));--T-mask-bottom-0-position:100%;"
       },
       {
         "class": "mask-b-1-position:0%",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-bottom:linear-gradient(to bottom, var(--T-mask-bottom-from-color) var(--T-mask-bottom-from-position), var(--T-mask-bottom-to-color) var(--T-mask-bottom-to-position));--T-mask-bottom-to-position:0;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-bottom:linear-gradient(to bottom, var(--T-mask-bottom-0-color) var(--T-mask-bottom-0-position), var(--T-mask-bottom-1-color) var(--T-mask-bottom-1-position));--T-mask-bottom-1-position:0;"
       },
       {
         "class": "mask-b-1-position:50%",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-bottom:linear-gradient(to bottom, var(--T-mask-bottom-from-color) var(--T-mask-bottom-from-position), var(--T-mask-bottom-to-color) var(--T-mask-bottom-to-position));--T-mask-bottom-to-position:50%;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-bottom:linear-gradient(to bottom, var(--T-mask-bottom-0-color) var(--T-mask-bottom-0-position), var(--T-mask-bottom-1-color) var(--T-mask-bottom-1-position));--T-mask-bottom-1-position:50%;"
       },
       {
         "class": "mask-b-1-position:100%",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-bottom:linear-gradient(to bottom, var(--T-mask-bottom-from-color) var(--T-mask-bottom-from-position), var(--T-mask-bottom-to-color) var(--T-mask-bottom-to-position));--T-mask-bottom-to-position:100%;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-bottom:linear-gradient(to bottom, var(--T-mask-bottom-0-color) var(--T-mask-bottom-0-position), var(--T-mask-bottom-1-color) var(--T-mask-bottom-1-position));--T-mask-bottom-1-position:100%;"
       },
       {
         "class": "mask-l-0-position:0%",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-left:linear-gradient(to left, var(--T-mask-left-from-color) var(--T-mask-left-from-position), var(--T-mask-left-to-color) var(--T-mask-left-to-position));--T-mask-left-from-position:0;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-left:linear-gradient(to left, var(--T-mask-left-0-color) var(--T-mask-left-0-position), var(--T-mask-left-1-color) var(--T-mask-left-1-position));--T-mask-left-0-position:0;"
       },
       {
         "class": "mask-l-0-position:50%",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-left:linear-gradient(to left, var(--T-mask-left-from-color) var(--T-mask-left-from-position), var(--T-mask-left-to-color) var(--T-mask-left-to-position));--T-mask-left-from-position:50%;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-left:linear-gradient(to left, var(--T-mask-left-0-color) var(--T-mask-left-0-position), var(--T-mask-left-1-color) var(--T-mask-left-1-position));--T-mask-left-0-position:50%;"
       },
       {
         "class": "mask-l-0-position:100%",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-left:linear-gradient(to left, var(--T-mask-left-from-color) var(--T-mask-left-from-position), var(--T-mask-left-to-color) var(--T-mask-left-to-position));--T-mask-left-from-position:100%;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-left:linear-gradient(to left, var(--T-mask-left-0-color) var(--T-mask-left-0-position), var(--T-mask-left-1-color) var(--T-mask-left-1-position));--T-mask-left-0-position:100%;"
       },
       {
         "class": "mask-l-1-position:0%",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-left:linear-gradient(to left, var(--T-mask-left-from-color) var(--T-mask-left-from-position), var(--T-mask-left-to-color) var(--T-mask-left-to-position));--T-mask-left-to-position:0;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-left:linear-gradient(to left, var(--T-mask-left-0-color) var(--T-mask-left-0-position), var(--T-mask-left-1-color) var(--T-mask-left-1-position));--T-mask-left-1-position:0;"
       },
       {
         "class": "mask-l-1-position:50%",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-left:linear-gradient(to left, var(--T-mask-left-from-color) var(--T-mask-left-from-position), var(--T-mask-left-to-color) var(--T-mask-left-to-position));--T-mask-left-to-position:50%;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-left:linear-gradient(to left, var(--T-mask-left-0-color) var(--T-mask-left-0-position), var(--T-mask-left-1-color) var(--T-mask-left-1-position));--T-mask-left-1-position:50%;"
       },
       {
         "class": "mask-l-1-position:100%",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-left:linear-gradient(to left, var(--T-mask-left-from-color) var(--T-mask-left-from-position), var(--T-mask-left-to-color) var(--T-mask-left-to-position));--T-mask-left-to-position:100%;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-left:linear-gradient(to left, var(--T-mask-left-0-color) var(--T-mask-left-0-position), var(--T-mask-left-1-color) var(--T-mask-left-1-position));--T-mask-left-1-position:100%;"
       },
       {
         "class": "mask-r-0-position:0%",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-right:linear-gradient(to right, var(--T-mask-right-from-color) var(--T-mask-right-from-position), var(--T-mask-right-to-color) var(--T-mask-right-to-position));--T-mask-right-from-position:0;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-right:linear-gradient(to right, var(--T-mask-right-0-color) var(--T-mask-right-0-position), var(--T-mask-right-1-color) var(--T-mask-right-1-position));--T-mask-right-0-position:0;"
       },
       {
         "class": "mask-r-0-position:50%",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-right:linear-gradient(to right, var(--T-mask-right-from-color) var(--T-mask-right-from-position), var(--T-mask-right-to-color) var(--T-mask-right-to-position));--T-mask-right-from-position:50%;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-right:linear-gradient(to right, var(--T-mask-right-0-color) var(--T-mask-right-0-position), var(--T-mask-right-1-color) var(--T-mask-right-1-position));--T-mask-right-0-position:50%;"
       },
       {
         "class": "mask-r-0-position:100%",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-right:linear-gradient(to right, var(--T-mask-right-from-color) var(--T-mask-right-from-position), var(--T-mask-right-to-color) var(--T-mask-right-to-position));--T-mask-right-from-position:100%;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-right:linear-gradient(to right, var(--T-mask-right-0-color) var(--T-mask-right-0-position), var(--T-mask-right-1-color) var(--T-mask-right-1-position));--T-mask-right-0-position:100%;"
       },
       {
         "class": "mask-r-1-position:0%",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-right:linear-gradient(to right, var(--T-mask-right-from-color) var(--T-mask-right-from-position), var(--T-mask-right-to-color) var(--T-mask-right-to-position));--T-mask-right-to-position:0;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-right:linear-gradient(to right, var(--T-mask-right-0-color) var(--T-mask-right-0-position), var(--T-mask-right-1-color) var(--T-mask-right-1-position));--T-mask-right-1-position:0;"
       },
       {
         "class": "mask-r-1-position:50%",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-right:linear-gradient(to right, var(--T-mask-right-from-color) var(--T-mask-right-from-position), var(--T-mask-right-to-color) var(--T-mask-right-to-position));--T-mask-right-to-position:50%;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-right:linear-gradient(to right, var(--T-mask-right-0-color) var(--T-mask-right-0-position), var(--T-mask-right-1-color) var(--T-mask-right-1-position));--T-mask-right-1-position:50%;"
       },
       {
         "class": "mask-r-1-position:100%",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-right:linear-gradient(to right, var(--T-mask-right-from-color) var(--T-mask-right-from-position), var(--T-mask-right-to-color) var(--T-mask-right-to-position));--T-mask-right-to-position:100%;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-right:linear-gradient(to right, var(--T-mask-right-0-color) var(--T-mask-right-0-position), var(--T-mask-right-1-color) var(--T-mask-right-1-position));--T-mask-right-1-position:100%;"
       },
       {
         "class": "mask-x-0-position:0%",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-left:linear-gradient(to left, var(--T-mask-left-from-color) var(--T-mask-left-from-position), var(--T-mask-left-to-color) var(--T-mask-left-to-position));--T-mask-left-from-position:0;--T-mask-right:linear-gradient(to right, var(--T-mask-right-from-color) var(--T-mask-right-from-position), var(--T-mask-right-to-color) var(--T-mask-right-to-position));--T-mask-right-from-position:0;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-left:linear-gradient(to left, var(--T-mask-left-0-color) var(--T-mask-left-0-position), var(--T-mask-left-1-color) var(--T-mask-left-1-position));--T-mask-left-0-position:0;--T-mask-right:linear-gradient(to right, var(--T-mask-right-0-color) var(--T-mask-right-0-position), var(--T-mask-right-1-color) var(--T-mask-right-1-position));--T-mask-right-0-position:0;"
       },
       {
         "class": "mask-x-0-position:50%",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-left:linear-gradient(to left, var(--T-mask-left-from-color) var(--T-mask-left-from-position), var(--T-mask-left-to-color) var(--T-mask-left-to-position));--T-mask-left-from-position:50%;--T-mask-right:linear-gradient(to right, var(--T-mask-right-from-color) var(--T-mask-right-from-position), var(--T-mask-right-to-color) var(--T-mask-right-to-position));--T-mask-right-from-position:50%;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-left:linear-gradient(to left, var(--T-mask-left-0-color) var(--T-mask-left-0-position), var(--T-mask-left-1-color) var(--T-mask-left-1-position));--T-mask-left-0-position:50%;--T-mask-right:linear-gradient(to right, var(--T-mask-right-0-color) var(--T-mask-right-0-position), var(--T-mask-right-1-color) var(--T-mask-right-1-position));--T-mask-right-0-position:50%;"
       },
       {
         "class": "mask-x-0-position:100%",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-left:linear-gradient(to left, var(--T-mask-left-from-color) var(--T-mask-left-from-position), var(--T-mask-left-to-color) var(--T-mask-left-to-position));--T-mask-left-from-position:100%;--T-mask-right:linear-gradient(to right, var(--T-mask-right-from-color) var(--T-mask-right-from-position), var(--T-mask-right-to-color) var(--T-mask-right-to-position));--T-mask-right-from-position:100%;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-left:linear-gradient(to left, var(--T-mask-left-0-color) var(--T-mask-left-0-position), var(--T-mask-left-1-color) var(--T-mask-left-1-position));--T-mask-left-0-position:100%;--T-mask-right:linear-gradient(to right, var(--T-mask-right-0-color) var(--T-mask-right-0-position), var(--T-mask-right-1-color) var(--T-mask-right-1-position));--T-mask-right-0-position:100%;"
       },
       {
         "class": "mask-x-1-position:0%",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-left:linear-gradient(to left, var(--T-mask-left-from-color) var(--T-mask-left-from-position), var(--T-mask-left-to-color) var(--T-mask-left-to-position));--T-mask-left-to-position:0;--T-mask-right:linear-gradient(to right, var(--T-mask-right-from-color) var(--T-mask-right-from-position), var(--T-mask-right-to-color) var(--T-mask-right-to-position));--T-mask-right-to-position:0;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-left:linear-gradient(to left, var(--T-mask-left-0-color) var(--T-mask-left-0-position), var(--T-mask-left-1-color) var(--T-mask-left-1-position));--T-mask-left-1-position:0;--T-mask-right:linear-gradient(to right, var(--T-mask-right-0-color) var(--T-mask-right-0-position), var(--T-mask-right-1-color) var(--T-mask-right-1-position));--T-mask-right-1-position:0;"
       },
       {
         "class": "mask-x-1-position:50%",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-left:linear-gradient(to left, var(--T-mask-left-from-color) var(--T-mask-left-from-position), var(--T-mask-left-to-color) var(--T-mask-left-to-position));--T-mask-left-to-position:50%;--T-mask-right:linear-gradient(to right, var(--T-mask-right-from-color) var(--T-mask-right-from-position), var(--T-mask-right-to-color) var(--T-mask-right-to-position));--T-mask-right-to-position:50%;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-left:linear-gradient(to left, var(--T-mask-left-0-color) var(--T-mask-left-0-position), var(--T-mask-left-1-color) var(--T-mask-left-1-position));--T-mask-left-1-position:50%;--T-mask-right:linear-gradient(to right, var(--T-mask-right-0-color) var(--T-mask-right-0-position), var(--T-mask-right-1-color) var(--T-mask-right-1-position));--T-mask-right-1-position:50%;"
       },
       {
         "class": "mask-x-1-position:100%",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-left:linear-gradient(to left, var(--T-mask-left-from-color) var(--T-mask-left-from-position), var(--T-mask-left-to-color) var(--T-mask-left-to-position));--T-mask-left-to-position:100%;--T-mask-right:linear-gradient(to right, var(--T-mask-right-from-color) var(--T-mask-right-from-position), var(--T-mask-right-to-color) var(--T-mask-right-to-position));--T-mask-right-to-position:100%;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-left:linear-gradient(to left, var(--T-mask-left-0-color) var(--T-mask-left-0-position), var(--T-mask-left-1-color) var(--T-mask-left-1-position));--T-mask-left-1-position:100%;--T-mask-right:linear-gradient(to right, var(--T-mask-right-0-color) var(--T-mask-right-0-position), var(--T-mask-right-1-color) var(--T-mask-right-1-position));--T-mask-right-1-position:100%;"
       },
       {
         "class": "mask-y-0-position:0%",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-top:linear-gradient(to top, var(--T-mask-top-from-color) var(--T-mask-top-from-position), var(--T-mask-top-to-color) var(--T-mask-top-to-position));--T-mask-top-from-position:0;--T-mask-bottom:linear-gradient(to bottom, var(--T-mask-bottom-from-color) var(--T-mask-bottom-from-position), var(--T-mask-bottom-to-color) var(--T-mask-bottom-to-position));--T-mask-bottom-from-position:0;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-top:linear-gradient(to top, var(--T-mask-top-0-color) var(--T-mask-top-0-position), var(--T-mask-top-1-color) var(--T-mask-top-1-position));--T-mask-top-0-position:0;--T-mask-bottom:linear-gradient(to bottom, var(--T-mask-bottom-0-color) var(--T-mask-bottom-0-position), var(--T-mask-bottom-1-color) var(--T-mask-bottom-1-position));--T-mask-bottom-0-position:0;"
       },
       {
         "class": "mask-y-0-position:50%",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-top:linear-gradient(to top, var(--T-mask-top-from-color) var(--T-mask-top-from-position), var(--T-mask-top-to-color) var(--T-mask-top-to-position));--T-mask-top-from-position:50%;--T-mask-bottom:linear-gradient(to bottom, var(--T-mask-bottom-from-color) var(--T-mask-bottom-from-position), var(--T-mask-bottom-to-color) var(--T-mask-bottom-to-position));--T-mask-bottom-from-position:50%;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-top:linear-gradient(to top, var(--T-mask-top-0-color) var(--T-mask-top-0-position), var(--T-mask-top-1-color) var(--T-mask-top-1-position));--T-mask-top-0-position:50%;--T-mask-bottom:linear-gradient(to bottom, var(--T-mask-bottom-0-color) var(--T-mask-bottom-0-position), var(--T-mask-bottom-1-color) var(--T-mask-bottom-1-position));--T-mask-bottom-0-position:50%;"
       },
       {
         "class": "mask-y-0-position:100%",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-top:linear-gradient(to top, var(--T-mask-top-from-color) var(--T-mask-top-from-position), var(--T-mask-top-to-color) var(--T-mask-top-to-position));--T-mask-top-from-position:100%;--T-mask-bottom:linear-gradient(to bottom, var(--T-mask-bottom-from-color) var(--T-mask-bottom-from-position), var(--T-mask-bottom-to-color) var(--T-mask-bottom-to-position));--T-mask-bottom-from-position:100%;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-top:linear-gradient(to top, var(--T-mask-top-0-color) var(--T-mask-top-0-position), var(--T-mask-top-1-color) var(--T-mask-top-1-position));--T-mask-top-0-position:100%;--T-mask-bottom:linear-gradient(to bottom, var(--T-mask-bottom-0-color) var(--T-mask-bottom-0-position), var(--T-mask-bottom-1-color) var(--T-mask-bottom-1-position));--T-mask-bottom-0-position:100%;"
       },
       {
         "class": "mask-y-1-position:0%",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-top:linear-gradient(to top, var(--T-mask-top-from-color) var(--T-mask-top-from-position), var(--T-mask-top-to-color) var(--T-mask-top-to-position));--T-mask-top-to-position:0;--T-mask-bottom:linear-gradient(to bottom, var(--T-mask-bottom-from-color) var(--T-mask-bottom-from-position), var(--T-mask-bottom-to-color) var(--T-mask-bottom-to-position));--T-mask-bottom-to-position:0;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-top:linear-gradient(to top, var(--T-mask-top-0-color) var(--T-mask-top-0-position), var(--T-mask-top-1-color) var(--T-mask-top-1-position));--T-mask-top-1-position:0;--T-mask-bottom:linear-gradient(to bottom, var(--T-mask-bottom-0-color) var(--T-mask-bottom-0-position), var(--T-mask-bottom-1-color) var(--T-mask-bottom-1-position));--T-mask-bottom-1-position:0;"
       },
       {
         "class": "mask-y-1-position:50%",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-top:linear-gradient(to top, var(--T-mask-top-from-color) var(--T-mask-top-from-position), var(--T-mask-top-to-color) var(--T-mask-top-to-position));--T-mask-top-to-position:50%;--T-mask-bottom:linear-gradient(to bottom, var(--T-mask-bottom-from-color) var(--T-mask-bottom-from-position), var(--T-mask-bottom-to-color) var(--T-mask-bottom-to-position));--T-mask-bottom-to-position:50%;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-top:linear-gradient(to top, var(--T-mask-top-0-color) var(--T-mask-top-0-position), var(--T-mask-top-1-color) var(--T-mask-top-1-position));--T-mask-top-1-position:50%;--T-mask-bottom:linear-gradient(to bottom, var(--T-mask-bottom-0-color) var(--T-mask-bottom-0-position), var(--T-mask-bottom-1-color) var(--T-mask-bottom-1-position));--T-mask-bottom-1-position:50%;"
       },
       {
         "class": "mask-y-1-position:100%",
-        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-top:linear-gradient(to top, var(--T-mask-top-from-color) var(--T-mask-top-from-position), var(--T-mask-top-to-color) var(--T-mask-top-to-position));--T-mask-top-to-position:100%;--T-mask-bottom:linear-gradient(to bottom, var(--T-mask-bottom-from-color) var(--T-mask-bottom-from-position), var(--T-mask-bottom-to-color) var(--T-mask-bottom-to-position));--T-mask-bottom-to-position:100%;"
+        "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-top:linear-gradient(to top, var(--T-mask-top-0-color) var(--T-mask-top-0-position), var(--T-mask-top-1-color) var(--T-mask-top-1-position));--T-mask-top-1-position:100%;--T-mask-bottom:linear-gradient(to bottom, var(--T-mask-bottom-0-color) var(--T-mask-bottom-0-position), var(--T-mask-bottom-1-color) var(--T-mask-bottom-1-position));--T-mask-bottom-1-position:100%;"
       }
     ]
   },

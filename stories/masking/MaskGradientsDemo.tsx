@@ -30,22 +30,22 @@ function MaskSample({ className, label = className, style }: MaskSampleProps) {
 const linearSupportedRows = [
   maskReferenceRow(
     "mask-linear-0-color:$fade|black",
-    "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear-stops:var(--T-mask-linear-via-stops, var(--T-mask-linear-position), var(--T-mask-linear-from-color) var(--T-mask-linear-from-position), var(--T-mask-linear-to-color) var(--T-mask-linear-to-position));--T-mask-linear:linear-gradient(var(--T-mask-linear-stops));--T-mask-linear-from-color:var(--fade, black);",
+    "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear-stops:var(--T-mask-linear-1-stops, var(--T-mask-linear-position), var(--T-mask-linear-0-color) var(--T-mask-linear-0-position), var(--T-mask-linear-2-color) var(--T-mask-linear-2-position));--T-mask-linear:linear-gradient(var(--T-mask-linear-stops));--T-mask-linear-0-color:var(--fade, black);",
     "Reads the first linear stop from a value-side CSS variable and falls back to black.",
   ),
   maskReferenceRow(
     "mask-linear-0-color:[rgba(0,0,0,.85)]",
-    "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear-stops:var(--T-mask-linear-via-stops, var(--T-mask-linear-position), var(--T-mask-linear-from-color) var(--T-mask-linear-from-position), var(--T-mask-linear-to-color) var(--T-mask-linear-to-position));--T-mask-linear:linear-gradient(var(--T-mask-linear-stops));--T-mask-linear-from-color:rgba(0,0,0,.85);",
+    "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear-stops:var(--T-mask-linear-1-stops, var(--T-mask-linear-position), var(--T-mask-linear-0-color) var(--T-mask-linear-0-position), var(--T-mask-linear-2-color) var(--T-mask-linear-2-position));--T-mask-linear:linear-gradient(var(--T-mask-linear-stops));--T-mask-linear-0-color:rgba(0,0,0,.85);",
     "Uses bracket syntax for an arbitrary first stop color. The alpha channel controls visibility.",
   ),
   maskReferenceRow(
     "mask-linear-1-position:50%",
-    "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear-via-stops:var(--T-mask-linear-position), var(--T-mask-linear-from-color) var(--T-mask-linear-from-position), var(--T-mask-linear-via-color) var(--T-mask-linear-via-position), var(--T-mask-linear-to-color) var(--T-mask-linear-to-position);--T-mask-linear-stops:var(--T-mask-linear-via-stops);--T-mask-linear:linear-gradient(var(--T-mask-linear-stops));--T-mask-linear-via-position:50%;",
+    "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear-1-stops:var(--T-mask-linear-position), var(--T-mask-linear-0-color) var(--T-mask-linear-0-position), var(--T-mask-linear-1-color) var(--T-mask-linear-1-position), var(--T-mask-linear-2-color) var(--T-mask-linear-2-position);--T-mask-linear-stops:var(--T-mask-linear-1-stops);--T-mask-linear:linear-gradient(var(--T-mask-linear-stops));--T-mask-linear-1-position:50%;",
     "Pins the middle linear stop at 50%.",
   ),
   maskReferenceRow(
     "mask-linear-2-position:70%",
-    "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear-stops:var(--T-mask-linear-via-stops, var(--T-mask-linear-position), var(--T-mask-linear-from-color) var(--T-mask-linear-from-position), var(--T-mask-linear-to-color) var(--T-mask-linear-to-position));--T-mask-linear:linear-gradient(var(--T-mask-linear-stops));--T-mask-linear-to-position:70%;",
+    "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear-stops:var(--T-mask-linear-1-stops, var(--T-mask-linear-position), var(--T-mask-linear-0-color) var(--T-mask-linear-0-position), var(--T-mask-linear-2-color) var(--T-mask-linear-2-position));--T-mask-linear:linear-gradient(var(--T-mask-linear-stops));--T-mask-linear-2-position:70%;",
     "Ends the linear fade at 70% instead of the far edge.",
   ),
 ] as const;
@@ -53,12 +53,12 @@ const linearSupportedRows = [
 const radialSupportedRows = [
   maskReferenceRow(
     "mask-radial-1-color:$mid|black",
-    "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-radial-via-stops:var(--T-mask-radial-shape) var(--T-mask-radial-size) at var(--T-mask-radial-position), var(--T-mask-radial-from-color) var(--T-mask-radial-from-position), var(--T-mask-radial-via-color) var(--T-mask-radial-via-position), var(--T-mask-radial-to-color) var(--T-mask-radial-to-position);--T-mask-radial-stops:var(--T-mask-radial-via-stops);--T-mask-radial:radial-gradient(var(--T-mask-radial-stops));--T-mask-radial-via-color:var(--mid, black);",
+    "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-radial-1-stops:var(--T-mask-radial-shape) var(--T-mask-radial-size) at var(--T-mask-radial-position), var(--T-mask-radial-0-color) var(--T-mask-radial-0-position), var(--T-mask-radial-1-color) var(--T-mask-radial-1-position), var(--T-mask-radial-2-color) var(--T-mask-radial-2-position);--T-mask-radial-stops:var(--T-mask-radial-1-stops);--T-mask-radial:radial-gradient(var(--T-mask-radial-stops));--T-mask-radial-1-color:var(--mid, black);",
     "Reads the middle radial stop from a value-side CSS variable and falls back to black.",
   ),
   maskReferenceRow(
     "mask-radial-1-position:45%",
-    "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-radial-via-stops:var(--T-mask-radial-shape) var(--T-mask-radial-size) at var(--T-mask-radial-position), var(--T-mask-radial-from-color) var(--T-mask-radial-from-position), var(--T-mask-radial-via-color) var(--T-mask-radial-via-position), var(--T-mask-radial-to-color) var(--T-mask-radial-to-position);--T-mask-radial-stops:var(--T-mask-radial-via-stops);--T-mask-radial:radial-gradient(var(--T-mask-radial-stops));--T-mask-radial-via-position:45%;",
+    "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-radial-1-stops:var(--T-mask-radial-shape) var(--T-mask-radial-size) at var(--T-mask-radial-position), var(--T-mask-radial-0-color) var(--T-mask-radial-0-position), var(--T-mask-radial-1-color) var(--T-mask-radial-1-position), var(--T-mask-radial-2-color) var(--T-mask-radial-2-position);--T-mask-radial-stops:var(--T-mask-radial-1-stops);--T-mask-radial:radial-gradient(var(--T-mask-radial-stops));--T-mask-radial-1-position:45%;",
     "Pins the radial middle stop at 45%.",
   ),
 ] as const;
@@ -66,17 +66,17 @@ const radialSupportedRows = [
 const conicSupportedRows = [
   maskReferenceRow(
     "mask-conic-1-color:$sweep|black",
-    "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic-via-stops:from var(--T-mask-conic-position) at var(--T-mask-conic-at), var(--T-mask-conic-from-color) var(--T-mask-conic-from-position), var(--T-mask-conic-via-color) var(--T-mask-conic-via-position), var(--T-mask-conic-to-color) var(--T-mask-conic-to-position);--T-mask-conic-stops:var(--T-mask-conic-via-stops);--T-mask-conic:conic-gradient(var(--T-mask-conic-stops));--T-mask-conic-via-color:var(--sweep, black);",
+    "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic-1-stops:from var(--T-mask-conic-position) at var(--T-mask-conic-at), var(--T-mask-conic-0-color) var(--T-mask-conic-0-position), var(--T-mask-conic-1-color) var(--T-mask-conic-1-position), var(--T-mask-conic-2-color) var(--T-mask-conic-2-position);--T-mask-conic-stops:var(--T-mask-conic-1-stops);--T-mask-conic:conic-gradient(var(--T-mask-conic-stops));--T-mask-conic-1-color:var(--sweep, black);",
     "Reads the middle conic stop from a value-side CSS variable and falls back to black.",
   ),
   maskReferenceRow(
     "mask-conic-1-angle:60%",
-    "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic-via-stops:from var(--T-mask-conic-position) at var(--T-mask-conic-at), var(--T-mask-conic-from-color) var(--T-mask-conic-from-position), var(--T-mask-conic-via-color) var(--T-mask-conic-via-position), var(--T-mask-conic-to-color) var(--T-mask-conic-to-position);--T-mask-conic-stops:var(--T-mask-conic-via-stops);--T-mask-conic:conic-gradient(var(--T-mask-conic-stops));--T-mask-conic-via-position:60%;",
+    "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic-1-stops:from var(--T-mask-conic-position) at var(--T-mask-conic-at), var(--T-mask-conic-0-color) var(--T-mask-conic-0-position), var(--T-mask-conic-1-color) var(--T-mask-conic-1-position), var(--T-mask-conic-2-color) var(--T-mask-conic-2-position);--T-mask-conic-stops:var(--T-mask-conic-1-stops);--T-mask-conic:conic-gradient(var(--T-mask-conic-stops));--T-mask-conic-1-position:60%;",
     "Pins the conic middle stop at 60%.",
   ),
   maskReferenceRow(
     "mask-conic-2-angle:75%",
-    "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic-stops:var(--T-mask-conic-via-stops, from var(--T-mask-conic-position) at var(--T-mask-conic-at), var(--T-mask-conic-from-color) var(--T-mask-conic-from-position), var(--T-mask-conic-to-color) var(--T-mask-conic-to-position));--T-mask-conic:conic-gradient(var(--T-mask-conic-stops));--T-mask-conic-to-position:75%;",
+    "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-conic-stops:var(--T-mask-conic-1-stops, from var(--T-mask-conic-position) at var(--T-mask-conic-at), var(--T-mask-conic-0-color) var(--T-mask-conic-0-position), var(--T-mask-conic-2-color) var(--T-mask-conic-2-position));--T-mask-conic:conic-gradient(var(--T-mask-conic-stops));--T-mask-conic-2-position:75%;",
     "Ends the conic fade at 75% of the sweep.",
   ),
 ] as const;
@@ -84,42 +84,42 @@ const conicSupportedRows = [
 const edgeSupportedRows = [
   maskReferenceRow(
     "mask-b-0-position:20%",
-    "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-bottom:linear-gradient(to bottom, var(--T-mask-bottom-from-color) var(--T-mask-bottom-from-position), var(--T-mask-bottom-to-color) var(--T-mask-bottom-to-position));--T-mask-bottom-from-position:20%;",
+    "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-bottom:linear-gradient(to bottom, var(--T-mask-bottom-0-color) var(--T-mask-bottom-0-position), var(--T-mask-bottom-1-color) var(--T-mask-bottom-1-position));--T-mask-bottom-0-position:20%;",
     "Starts the bottom-edge fade at 20%.",
   ),
   maskReferenceRow(
     "mask-b-1-position:80%",
-    "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-bottom:linear-gradient(to bottom, var(--T-mask-bottom-from-color) var(--T-mask-bottom-from-position), var(--T-mask-bottom-to-color) var(--T-mask-bottom-to-position));--T-mask-bottom-to-position:80%;",
+    "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-bottom:linear-gradient(to bottom, var(--T-mask-bottom-0-color) var(--T-mask-bottom-0-position), var(--T-mask-bottom-1-color) var(--T-mask-bottom-1-position));--T-mask-bottom-1-position:80%;",
     "Finishes the bottom-edge fade at 80%.",
   ),
   maskReferenceRow(
     "mask-l-0-position:4",
-    "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-left:linear-gradient(to left, var(--T-mask-left-from-color) var(--T-mask-left-from-position), var(--T-mask-left-to-color) var(--T-mask-left-to-position));--T-mask-left-from-position:calc(var(--spacing) * 4);",
+    "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-left:linear-gradient(to left, var(--T-mask-left-0-color) var(--T-mask-left-0-position), var(--T-mask-left-1-color) var(--T-mask-left-1-position));--T-mask-left-0-position:calc(var(--spacing) * 4);",
     "Uses the spacing scale for the left-edge fade start.",
   ),
   maskReferenceRow(
     "mask-l-1-position:80%",
-    "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-left:linear-gradient(to left, var(--T-mask-left-from-color) var(--T-mask-left-from-position), var(--T-mask-left-to-color) var(--T-mask-left-to-position));--T-mask-left-to-position:80%;",
+    "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-left:linear-gradient(to left, var(--T-mask-left-0-color) var(--T-mask-left-0-position), var(--T-mask-left-1-color) var(--T-mask-left-1-position));--T-mask-left-1-position:80%;",
     "Finishes the left-edge fade at 80%.",
   ),
   maskReferenceRow(
     "mask-x-0-position:20%",
-    "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-left:linear-gradient(to left, var(--T-mask-left-from-color) var(--T-mask-left-from-position), var(--T-mask-left-to-color) var(--T-mask-left-to-position));--T-mask-left-from-position:20%;--T-mask-right:linear-gradient(to right, var(--T-mask-right-from-color) var(--T-mask-right-from-position), var(--T-mask-right-to-color) var(--T-mask-right-to-position));--T-mask-right-from-position:20%;",
+    "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-left:linear-gradient(to left, var(--T-mask-left-0-color) var(--T-mask-left-0-position), var(--T-mask-left-1-color) var(--T-mask-left-1-position));--T-mask-left-0-position:20%;--T-mask-right:linear-gradient(to right, var(--T-mask-right-0-color) var(--T-mask-right-0-position), var(--T-mask-right-1-color) var(--T-mask-right-1-position));--T-mask-right-0-position:20%;",
     "Starts both horizontal edge fades at 20%.",
   ),
   maskReferenceRow(
     "mask-x-1-position:80%",
-    "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-left:linear-gradient(to left, var(--T-mask-left-from-color) var(--T-mask-left-from-position), var(--T-mask-left-to-color) var(--T-mask-left-to-position));--T-mask-left-to-position:80%;--T-mask-right:linear-gradient(to right, var(--T-mask-right-from-color) var(--T-mask-right-from-position), var(--T-mask-right-to-color) var(--T-mask-right-to-position));--T-mask-right-to-position:80%;",
+    "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-left:linear-gradient(to left, var(--T-mask-left-0-color) var(--T-mask-left-0-position), var(--T-mask-left-1-color) var(--T-mask-left-1-position));--T-mask-left-1-position:80%;--T-mask-right:linear-gradient(to right, var(--T-mask-right-0-color) var(--T-mask-right-0-position), var(--T-mask-right-1-color) var(--T-mask-right-1-position));--T-mask-right-1-position:80%;",
     "Finishes both horizontal edge fades at 80%.",
   ),
   maskReferenceRow(
     "mask-y-0-position:15%",
-    "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-top:linear-gradient(to top, var(--T-mask-top-from-color) var(--T-mask-top-from-position), var(--T-mask-top-to-color) var(--T-mask-top-to-position));--T-mask-top-from-position:15%;--T-mask-bottom:linear-gradient(to bottom, var(--T-mask-bottom-from-color) var(--T-mask-bottom-from-position), var(--T-mask-bottom-to-color) var(--T-mask-bottom-to-position));--T-mask-bottom-from-position:15%;",
+    "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-top:linear-gradient(to top, var(--T-mask-top-0-color) var(--T-mask-top-0-position), var(--T-mask-top-1-color) var(--T-mask-top-1-position));--T-mask-top-0-position:15%;--T-mask-bottom:linear-gradient(to bottom, var(--T-mask-bottom-0-color) var(--T-mask-bottom-0-position), var(--T-mask-bottom-1-color) var(--T-mask-bottom-1-position));--T-mask-bottom-0-position:15%;",
     "Starts both vertical edge fades at 15%.",
   ),
   maskReferenceRow(
     "mask-y-1-position:85%",
-    "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-top:linear-gradient(to top, var(--T-mask-top-from-color) var(--T-mask-top-from-position), var(--T-mask-top-to-color) var(--T-mask-top-to-position));--T-mask-top-to-position:85%;--T-mask-bottom:linear-gradient(to bottom, var(--T-mask-bottom-from-color) var(--T-mask-bottom-from-position), var(--T-mask-bottom-to-color) var(--T-mask-bottom-to-position));--T-mask-bottom-to-position:85%;",
+    "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-top:linear-gradient(to top, var(--T-mask-top-0-color) var(--T-mask-top-0-position), var(--T-mask-top-1-color) var(--T-mask-top-1-position));--T-mask-top-1-position:85%;--T-mask-bottom:linear-gradient(to bottom, var(--T-mask-bottom-0-color) var(--T-mask-bottom-0-position), var(--T-mask-bottom-1-color) var(--T-mask-bottom-1-position));--T-mask-bottom-1-position:85%;",
     "Finishes both vertical edge fades at 85%.",
   ),
 ] as const;

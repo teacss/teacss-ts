@@ -15,7 +15,7 @@ mask-conic-1-color:black mask-conic-1-angle:180deg
 mask-t-0-color:black mask-t-0-position:20% mask-t-1-color:transparent mask-t-1-position:80%
 ```
 
-Fields own separate value domains and merge identities. `$var` and arbitrary values no longer require color/location inference in canonical tokens. Conic stop variables use the universal `*` registration because the Properties and Values API has no browser-valid `<angle-percentage>` syntax; the public field domain remains `<angle-percentage>`, including mixed `calc()` values. Their existing internal names, defaults, gradient assembly, layer order, and composite behavior remain unchanged.
+Fields own separate value domains and merge identities. `$var` and arbitrary values no longer require color/location inference in canonical tokens. Internal stop custom properties use the same numeric indexes as canonical tokens instead of `from / via / to`; typed masks use `0 / 1 / 2`, while physical edges use `0 / 1`. Conic stop variables use the universal `*` registration because the Properties and Values API has no browser-valid `<angle-percentage>` syntax; the public field domain remains `<angle-percentage>`, including mixed `calc()` values. Defaults, gradient assembly, layer order, and composite behavior remain unchanged.
 
 ## Activation contract
 
