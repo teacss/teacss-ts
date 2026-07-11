@@ -7,7 +7,6 @@ import type { Theme } from "../types";
 // `stroke:` accepts only a paint: <color> / url() / `context-*` keyword / escape hatch (`[…]` / `$var` /
 // global). Anything else (a bare width like `stroke:2`, or an unknown ident) emits nothing.
 const SVG_PAINT_KEYWORDS = new Set(["context-fill", "context-stroke"]);
-const rawUrlRe = /^url\(.+\)$/i;
 const strokePaint = (() => {
   const emit = colorHandler("stroke");
   return ((m: RegExpMatchArray, ctx: RuleContext<Theme>) => {
@@ -18,7 +17,7 @@ const strokePaint = (() => {
   }) as never;
 })();
 
-const markerValue = (value: string) => h.bracket.cssvar.global(value) ?? (rawUrlRe.test(value) ? value : undefined);
+const markerValue = (value: string) => h.bracket.cssvar.global.url(value);
 
 export const svgs: Rule<Theme>[] = [
   // fill

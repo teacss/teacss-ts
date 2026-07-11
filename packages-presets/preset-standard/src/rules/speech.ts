@@ -8,7 +8,6 @@ const frequencyRe = /^[+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:Hz|kHz)$/i;
 const semitoneRe = /^[+-]?(?:\d+(?:\.\d+)?|\.\d+)st$/i;
 const signedPercentRe = /^[+-]?(?:\d+(?:\.\d+)?|\.\d+)%$/;
 const nonNegativePercentLikeRe = /^(?:\+?(?:\d+(?:\.\d+)?|\.\d+)%?|\d+(?:\.\d+)?)$/;
-const rawUrlRe = /^url\(.+\)$/i;
 
 function arbitraryCssVarGlobal(value: string) {
   return h.bracket.cssvar.global(value);
@@ -20,7 +19,7 @@ function nonNegativeTime(value: string) {
 }
 
 function cueValue(value: string) {
-  return arbitraryCssVarGlobal(value) ?? (rawUrlRe.test(value) ? value : undefined);
+  return h.bracket.cssvar.global.url(value);
 }
 
 function voiceBalance(value: string) {

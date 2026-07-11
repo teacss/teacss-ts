@@ -48,6 +48,13 @@ describe("value handlers (individual)", () => {
     expect(v.customIdent("chapter()")).toEqual(undefined);
   });
 
+  it("url accepts complete CSS url functions only", () => {
+    expect(v.url("url(#marker)")).toEqual("url(#marker)");
+    expect(v.url("URL(image.png)")).toEqual("URL(image.png)");
+    expect(v.url("image.png")).toEqual(undefined);
+    expect(v.url("url()")).toEqual(undefined);
+  });
+
   it("bracket: arbitrary values, css vars, rejects non-brackets", () => {
     expect(v.bracket("[10px]")).toBe("10px");
     expect(v.bracket("[--foo]")).toBe("var(--foo)");
