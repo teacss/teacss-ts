@@ -1,5 +1,4 @@
 import type { CSSObject, CSSValueInput, Rule } from "@teacss/core";
-import { globalKeywords } from "@teacss/rule-helpers";
 import * as constants from "../constants";
 import { defineProperty, h, makeStaticRules, placementMap } from "../helpers";
 import type { Theme } from "../types";
@@ -141,7 +140,7 @@ export const transforms: Rule<Theme>[] = [
       if (b === "none") return { translate: "none" };
       const v = translateValue(b);
       if (v == null) return;
-      if (typeof v === "string" && (globalKeywords as readonly string[]).includes(v)) return { translate: v };
+      if (typeof v === "string" && h.global(v) != null) return { translate: v };
       if (typeof v === "string" && hasTopLevelComma(v)) return;
       const parts = typeof v === "string" ? splitTopLevelWhitespace(v) : [];
       if (axis && parts.length > 1) return;
@@ -166,7 +165,7 @@ export const transforms: Rule<Theme>[] = [
       const v = h.bracket.cssvar.global.degree(b);
       if (v == null) return;
       // global keywords can't sit inside a function/var() — apply to the composed property directly.
-      if (typeof v === "string" && (globalKeywords as readonly string[]).includes(v)) return axis ? { transform: v } : { rotate: v };
+      if (typeof v === "string" && h.global(v) != null) return axis ? { transform: v } : { rotate: v };
       if (!axis) return { rotate: v };
       return [{ [`--T-rotate-${axis}`]: `rotate${axis.toUpperCase()}(${v})`, transform: TRANSFORM_CSS }, ...transformProps];
     }) as never,
@@ -181,7 +180,7 @@ export const transforms: Rule<Theme>[] = [
       if (b === "none") return { scale: "none" };
       const v = h.bracket.cssvar.global.none.fraction.percent(b);
       if (v == null) return;
-      if (typeof v === "string" && (globalKeywords as readonly string[]).includes(v)) return { scale: v };
+      if (typeof v === "string" && h.global(v) != null) return { scale: v };
       // axis-less `scale:` sets both x and y; otherwise just the named axis. Unset axes fall back to 1.
       const vars = axis ? { [`--T-scale-${axis}`]: v } : { "--T-scale-x": v, "--T-scale-y": v };
       return [{ ...vars, scale: SCALE_CSS }, ...scaleProps];

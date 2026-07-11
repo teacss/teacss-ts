@@ -26,7 +26,7 @@ function hasTwoTopLevelValues(value: string) {
 }
 
 const scrollbarColor = ([, value]: RegExpMatchArray, { theme }: RuleContext<Theme>) => {
-  if (value === "auto" || (globalKeywords as readonly string[]).includes(value)) return { "scrollbar-color": value };
+  if (value === "auto" || h.global(value) != null) return { "scrollbar-color": value };
 
   const cssVar = h.cssvar(value);
   if (cssVar != null) return { "scrollbar-color": cssVar };

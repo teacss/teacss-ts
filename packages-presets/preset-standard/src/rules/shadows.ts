@@ -16,7 +16,6 @@ import type { Theme } from "../types";
 
 // Composed box-shadow chain: each utility writes its own layer var.
 const BOX_SHADOW = "var(--T-inset-shadow, 0 0 #0000), var(--T-inset-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000)";
-const GLOBAL_RE = /^(inherit|initial|unset|revert|revert-layer)$/;
 
 // Color vars (--T-shadow-color / --T-inset-shadow-color / --T-ring-color) are registered as
 // @property with `inherits: false` (defineProperty's default) and NO initial-value (universal
@@ -91,7 +90,7 @@ function shadowRule(scaleKey: "shadow" | "insetShadow" | "textShadow", prop: str
     let css: CSSObject | undefined;
     if (themed != null) css = layerVar ? { [layerVar]: themed, "box-shadow": BOX_SHADOW } : { [prop]: themed };
     // a CSS-wide keyword applies to the property itself, not through a layer var (var() can't carry `inherit` etc.)
-    else if (GLOBAL_RE.test(d)) css = { [prop]: d };
+    else if (h.global(d) != null) css = { [prop]: d };
     else {
       const arb = h.bracket.cssvar(d);
       if (arb != null) css = layerVar ? { [layerVar]: arb, "box-shadow": BOX_SHADOW } : { [prop]: arb };

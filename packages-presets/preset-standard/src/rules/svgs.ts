@@ -1,6 +1,5 @@
 import type { Rule, RuleContext } from "@teacss/core";
 import { isArbitrary } from "@teacss/core";
-import { globalKeywords } from "@teacss/rule-helpers";
 import * as constants from "../constants";
 import { colorHandler, h, isDefiniteColor, makeStaticRules, splitOpacity } from "../helpers";
 import type { Theme } from "../types";
@@ -13,7 +12,7 @@ const strokePaint = (() => {
   const emit = colorHandler("stroke");
   return ((m: RegExpMatchArray, ctx: RuleContext<Theme>) => {
     const [colorPart] = splitOpacity(m[1]);
-    const explicit = isArbitrary(colorPart) || colorPart[0] === "$" || colorPart.includes("(") || (globalKeywords as readonly string[]).includes(colorPart);
+    const explicit = isArbitrary(colorPart) || colorPart[0] === "$" || colorPart.includes("(") || h.global(colorPart) != null;
     if (explicit || SVG_PAINT_KEYWORDS.has(colorPart) || isDefiniteColor(m[1], ctx.theme)) return emit(m, ctx);
     return undefined;
   }) as never;

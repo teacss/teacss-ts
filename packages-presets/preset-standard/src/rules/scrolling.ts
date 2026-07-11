@@ -1,5 +1,4 @@
 import type { Rule } from "@teacss/core";
-import { globalKeywords } from "@teacss/rule-helpers";
 import * as constants from "../constants";
 import { directionSize, h, makeStaticRules } from "../helpers";
 import type { Theme } from "../types";
@@ -29,7 +28,7 @@ function dashedIdentList(value: string): string | undefined {
   }
   const cssVar = h.cssvar(value);
   if (cssVar != null) return cssVar;
-  if (value === "none" || (globalKeywords as readonly string[]).includes(value)) return value;
+  if (value === "none" || h.global(value) != null) return value;
   const parts = value.split(",");
   return parts.every((part) => part.startsWith("--") && part.length > 2) ? value : undefined;
 }
