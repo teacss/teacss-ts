@@ -4,8 +4,7 @@ import { resolveGradientAtComponent, resolveGradientFromComponent, resolveGradie
 import type { Theme } from "../types";
 
 const GRADIENT_TYPES = ["linear", "radial", "conic", "repeating-linear", "repeating-radial", "repeating-conic"] as const;
-const MASK_GRADIENT_TYPES = ["linear", "radial", "conic"] as const;
-const SURFACES = ["bg", "border", "mask"] as const;
+const SURFACES = ["bg", "border"] as const;
 const STOP_INDEXES = [1, 2, 3, 4, 5, 6, 7, 8, 9] as const;
 const STOP_INDEX_AUTOCOMPLETE = "(1|2|3|4|5|6|7|8|9)";
 
@@ -103,7 +102,7 @@ function primitiveDeclaration(property: string, value: string): CSSValueInput {
 }
 
 function surfaceGradient(surface: GradientSurface, type: GradientType): (CSSValueInput | string)[] {
-  const css: CSSObject = surface === "bg" ? { "background-image": gradientValue(surface, type) } : surface === "border" ? { "border-image-source": gradientValue(surface, type) } : { "mask-image": gradientValue(surface, type) };
+  const css: CSSObject = surface === "bg" ? { "background-image": gradientValue(surface, type) } : { "border-image-source": gradientValue(surface, type) };
 
   const out: (CSSValueInput | string)[] = [css];
   if (surface === "border") out.push(primitiveDeclaration("border-image-slice", "1"));
@@ -192,10 +191,9 @@ function stopRule([, rawScope, rawIndex, field, value]: string[], { theme }: Rul
 export const gradients: Rule<Theme>[] = [
   ...GRADIENT_TYPES.map((type) => [`bg-g:${type}`, surfaceGradient("bg", type)] as Rule<Theme>),
   ...GRADIENT_TYPES.map((type) => [`border-g:${type}`, surfaceGradient("border", type)] as Rule<Theme>),
-  ...MASK_GRADIENT_TYPES.map((type) => [`mask-g:${type}`, surfaceGradient("mask", type)] as Rule<Theme>),
 
   [
-    /^(?:(bg|border|mask)-)?g-to:(.+)$/,
+    /^(?:(bg|border)-)?g-to:(.+)$/,
     (([, scope, value]: string[]) => {
       const resolved = resolveGradientToComponent(value);
       return resolved == null ? undefined : componentRule(scope, "linear", resolved);
@@ -211,22 +209,19 @@ export const gradients: Rule<Theme>[] = [
         "border-g-to:(top|right|bottom|left|top-left|top-right|bottom-left|bottom-right)",
         "border-g-to:<angle>",
         "border-g-to:$direction",
-        "mask-g-to:(top|right|bottom|left|top-left|top-right|bottom-left|bottom-right)",
-        "mask-g-to:<angle>",
-        "mask-g-to:$direction",
       ],
     },
   ],
   [
-    /^(?:(bg|border|mask)-)?g-from:(.+)$/,
+    /^(?:(bg|border)-)?g-from:(.+)$/,
     (([, scope, value]: string[]) => {
       const resolved = resolveGradientFromComponent(value);
       return resolved == null ? undefined : componentRule(scope, "conic", resolved);
     }) as never,
-    { autocomplete: ["g-from:<angle>", "g-from:$from", "bg-g-from:<angle>", "bg-g-from:$from", "border-g-from:<angle>", "border-g-from:$from", "mask-g-from:<angle>", "mask-g-from:$from"] },
+    { autocomplete: ["g-from:<angle>", "g-from:$from", "bg-g-from:<angle>", "bg-g-from:$from", "border-g-from:<angle>", "border-g-from:$from"] },
   ],
   [
-    /^(?:(bg|border|mask)-)?g-at:(.+)$/,
+    /^(?:(bg|border)-)?g-at:(.+)$/,
     (([, scope, value]: string[]) => {
       const resolved = resolveGradientAtComponent(value);
       return resolved == null ? undefined : componentRule(scope, "at", resolved);
@@ -242,14 +237,11 @@ export const gradients: Rule<Theme>[] = [
         "border-g-at:(center|top|right|bottom|left|top-left|top-right|bottom-left|bottom-right)",
         "border-g-at:[]",
         "border-g-at:$at",
-        "mask-g-at:(center|top|right|bottom|left|top-left|top-right|bottom-left|bottom-right)",
-        "mask-g-at:[]",
-        "mask-g-at:$at",
       ],
     },
   ],
   [
-    /^(?:(bg|border|mask)-)?g-shape:(.+)$/,
+    /^(?:(bg|border)-)?g-shape:(.+)$/,
     (([, scope, value]: string[]) => {
       const resolved = resolveGradientShapeComponent(value);
       return resolved == null ? undefined : componentRule(scope, "shape", resolved);
@@ -265,37 +257,21 @@ export const gradients: Rule<Theme>[] = [
         "border-g-shape:(circle|ellipse|closest-side|closest-corner|farthest-side|farthest-corner)",
         "border-g-shape:[]",
         "border-g-shape:$shape",
-        "mask-g-shape:(circle|ellipse|closest-side|closest-corner|farthest-side|farthest-corner)",
-        "mask-g-shape:[]",
-        "mask-g-shape:$shape",
       ],
     },
   ],
   [
-    /^(?:(bg|border|mask)-)?g-in:(.+)$/,
+    /^(?:(bg|border)-)?g-in:(.+)$/,
     (([, scope, value]: string[]) => {
       const resolved = resolveGradientInComponent(value);
       return resolved == null ? undefined : componentRule(scope, "in", resolved);
     }) as never,
     {
-      autocomplete: [
-        "g-in:(oklab|oklch|srgb|hsl)",
-        "g-in:(oklch-longer|hsl-shorter)",
-        "g-in:$in",
-        "bg-g-in:(oklab|oklch|srgb|hsl)",
-        "bg-g-in:(oklch-longer|hsl-shorter)",
-        "bg-g-in:$in",
-        "border-g-in:(oklab|oklch|srgb|hsl)",
-        "border-g-in:(oklch-longer|hsl-shorter)",
-        "border-g-in:$in",
-        "mask-g-in:(oklab|oklch|srgb|hsl)",
-        "mask-g-in:(oklch-longer|hsl-shorter)",
-        "mask-g-in:$in",
-      ],
+      autocomplete: ["g-in:(oklab|oklch|srgb|hsl)", "g-in:(oklch-longer|hsl-shorter)", "g-in:$in", "bg-g-in:(oklab|oklch|srgb|hsl)", "bg-g-in:(oklch-longer|hsl-shorter)", "bg-g-in:$in", "border-g-in:(oklab|oklch|srgb|hsl)", "border-g-in:(oklch-longer|hsl-shorter)", "border-g-in:$in"],
     },
   ],
   [
-    /^(?:(bg|border|mask)-)?g-([1-9])(?:-(color|position|angle))?:(.+)$/,
+    /^(?:(bg|border)-)?g-([1-9])(?:-(color|position|angle))?:(.+)$/,
     stopRule as never,
     {
       autocomplete: [
@@ -317,12 +293,6 @@ export const gradients: Rule<Theme>[] = [
         `border-g-${STOP_INDEX_AUTOCOMPLETE}-angle:(0%|50%|100%|0deg|180deg|360deg)`,
         `border-g-${STOP_INDEX_AUTOCOMPLETE}-angle:[]`,
         `border-g-${STOP_INDEX_AUTOCOMPLETE}:none`,
-        `mask-g-${STOP_INDEX_AUTOCOMPLETE}-color:$colors`,
-        `mask-g-${STOP_INDEX_AUTOCOMPLETE}-position:(0%|50%|100%|24px)`,
-        `mask-g-${STOP_INDEX_AUTOCOMPLETE}-position:[]`,
-        `mask-g-${STOP_INDEX_AUTOCOMPLETE}-angle:(0%|50%|100%|0deg|180deg|360deg)`,
-        `mask-g-${STOP_INDEX_AUTOCOMPLETE}-angle:[]`,
-        `mask-g-${STOP_INDEX_AUTOCOMPLETE}:none`,
       ],
     },
   ],

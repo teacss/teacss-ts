@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { BackgroundGradientDemo, BorderGradientDemo, CommonGradientDemo, MaskGradientDemo } from "./GradientAssemblyDemo";
+import { BackgroundGradientDemo, BorderGradientDemo, CommonGradientDemo } from "./GradientAssemblyDemo";
 
 function countOccurrences(source: string, needle: string) {
   return source.split(needle).length - 1;
@@ -36,7 +36,8 @@ describe("Gradient assembly demos", () => {
     expect(html.includes("g-at:$at|[at_center]")).toEqual(true);
     expect(html.includes("g-shape:$shape|[circle_closest-side]")).toEqual(true);
     expect(html.includes("g-in:$in|[in_oklch_longer_hue]")).toEqual(true);
-    expect(html.includes("bg-g:linear border-g:linear mask-g:linear")).toEqual(true);
+    expect(html.includes("bg-g:linear border-g:linear")).toEqual(true);
+    expect(html.includes("mask-g:")).toEqual(false);
     expect(html.includes("including the from keyword")).toEqual(true);
     expect(html.includes("at and in belong to separate components")).toEqual(true);
     expect(html.includes('data-token="g-5-color:teal-500"')).toEqual(true);
@@ -124,39 +125,6 @@ describe("Gradient assembly demos", () => {
     expect(html.includes("border-g:linear g-in:oklab border-g-in:oklch-longer")).toEqual(true);
     expect(html.includes('data-token="border-linear"')).toEqual(false);
     expect(html.includes('aria-label="border-from:')).toEqual(false);
-  });
-
-  it("renders the single-layer mask-gradient page after border-gradient", () => {
-    const html = renderToStaticMarkup(<MaskGradientDemo />);
-
-    expect(countOccurrences(html, 'data-mask-gradient-example-row=""')).toEqual(3);
-    expect(html.includes(">mask-gradient</h2>")).toEqual(true);
-    expect(html.includes('data-reference-group="mask-gradient-types"')).toEqual(true);
-    expect(html.includes('data-reference-subgroup="single-layer-gradient-types"')).toEqual(true);
-    expect(html.includes('data-reference-group="mask-component-overrides"')).toEqual(true);
-    expect(html.includes('data-reference-subgroup="mask-linear-direction"')).toEqual(true);
-    expect(html.includes('data-reference-subgroup="mask-radial-shape-size"')).toEqual(true);
-    expect(html.includes('data-reference-subgroup="mask-radial-conic-position"')).toEqual(true);
-    expect(html.includes('data-reference-subgroup="mask-conic-start-angle"')).toEqual(true);
-    expect(html.includes('data-reference-subgroup="mask-color-interpolation"')).toEqual(true);
-    expect(html.includes('data-reference-group="mask-indexed-stop-overrides"')).toEqual(true);
-    expect(html.includes('data-reference-subgroup="mask-stop-color"')).toEqual(true);
-    expect(html.includes('data-reference-subgroup="mask-linear-radial-stop-position"')).toEqual(true);
-    expect(html.includes('data-reference-subgroup="mask-conic-stop-angle"')).toEqual(true);
-    expect(html.includes('data-reference-subgroup="mask-stop-disable"')).toEqual(true);
-    expect(html.includes('data-token="mask-g:linear"')).toEqual(true);
-    expect(html.includes('data-token="mask-g:radial"')).toEqual(true);
-    expect(html.includes('data-token="mask-g:conic"')).toEqual(true);
-    expect(html.includes('data-token="mask-g-to:right"')).toEqual(true);
-    expect(html.includes('data-token="mask-g-5:none"')).toEqual(true);
-    expect(html.includes("mask-g:radial g-shape:circle g-at:center")).toEqual(true);
-    expect(html.includes("mask-g:linear g-to:right mask-g-to:left")).toEqual(true);
-    expect(html.includes("mask-g:conic g-from:0deg mask-g-from:45deg")).toEqual(true);
-    expect(html.includes("mask-g:linear g-in:oklab mask-g-in:oklch-longer")).toEqual(true);
-    expect(html.includes("g-5-position:50% mask-g-5-position:100%")).toEqual(true);
-    expect(html.includes("g-5-angle:0deg mask-g-5-angle:180deg")).toEqual(true);
-    expect(html.includes('data-token="mask-g:repeating-linear"')).toEqual(false);
-    expect(html.includes("mask-linear-0-color:")).toEqual(false);
   });
 
   it("uses opaque contrasting stops for the border repeating radial example", () => {

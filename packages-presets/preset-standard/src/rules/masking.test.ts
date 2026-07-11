@@ -403,8 +403,6 @@ describe("merge behavior", () => {
   assertMerge(["mask-t-1-color:black", "mask-linear:[45deg,black,transparent]"], "mask-linear:[45deg,black,transparent]");
   assertMerge(["mask-linear:[45deg,black,transparent]!", "mask-linear-to:right"], "mask-linear:[45deg,black,transparent]!");
   assertMerge(["mask-linear:[45deg,black,transparent]@hover", "mask-linear-to:right"], "mask-linear:[45deg,black,transparent]@hover mask-linear-to:right");
-  assertMerge(["mask-g:linear", "mask-conic:[black,transparent]"], "mask-conic:[black,transparent]");
-  assertMerge(["mask-conic:[black,transparent]", "mask-g:linear"], "mask-g:linear");
   assertMerge(["mask-image:none", "mask-linear-to:transparent"], "mask-image:none mask-linear-to:transparent");
   assertMerge(["mask-image:none", "mask-conic-from:black"], "mask-image:none mask-conic-from:black");
   assertMerge(["mask-image:none", "mask-radial-shape:center"], "mask-image:none mask-radial-shape:center");
@@ -430,8 +428,6 @@ describe("merge behavior", () => {
   assertMerge(["mask-composite:exclude", "mask-linear:45"], "mask-composite:exclude mask-linear:45");
   assertMerge(["mask-image:none", "mask-radial:circle"], "mask-image:none mask-radial:circle");
   assertMerge(["mask-linear:45", "mask-image:none"], "mask-linear:45 mask-image:none");
-  assertMerge(["mask-g:linear", "mask-conic:90"], "mask-g:linear mask-conic:90");
-  assertMerge(["mask-conic:90", "mask-g:linear"], "mask-conic:90 mask-g:linear");
   assertMerge(["mask-conic-at:center", "mask-conic-at:top"], "mask-conic-at:top");
   assertMerge(["mask-radial-at:center", "mask-radial-at:foo-bar"], "mask-radial-at:center mask-radial-at:foo-bar");
   assertMerge(["mask-radial-at:center", "mask-radial-at:[_]"], "mask-radial-at:center mask-radial-at:[_]");

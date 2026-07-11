@@ -1036,21 +1036,6 @@ Group order:
 | `border-g-to:bottom` | `--T-g-border-linear:to bottom;` |
 | … | Storybook 展示剩余 267 条生成示例 |
 
-### mask-gradient
-
-| 名称 | 结果 |
-|---|---|
-| `mask-g:linear` | `mask-image:linear-gradient(var(--T-g-mask-linear,var(--T-g-linear,)) var(--T-g-mask-in,var(--T-g-in,in oklab))var(--T-g-mask-1-position,var(--T-g-1-position,, var(--T-g-mask-1-color,var(--T-g-1-color,transparent)) var(--T-g-mask-1-at-position,var(--T-g-1-at-position,0%))))var(--T-g-mask-2-position,var(--T-g-2-position,))var(--T-g-mask-3-position,var(--T-g-3-position,))var(--T-g-mask-4-position,var(--T-g-4-position,))var(--T-g-mask-5-position,var(--T-g-5-position,))var(--T-g-mask-6-position,var(--T-g-6-position,))var(--T-g-mask-7-position,var(--T-g-7-position,))var(--T-g-mask-8-position,var(--T-g-8-position,))var(--T-g-mask-9-position,var(--T-g-9-position,, var(--T-g-mask-9-color,var(--T-g-9-color,transparent)) var(--T-g-mask-9-at-position,var(--T-g-9-at-position,100%)))));` |
-| `mask-g:radial` | `mask-image:radial-gradient(var(--T-g-mask-shape,var(--T-g-shape,)) var(--T-g-mask-at,var(--T-g-at,)) var(--T-g-mask-in,var(--T-g-in,in oklab))var(--T-g-mask-1-position,var(--T-g-1-position,, var(--T-g-mask-1-color,var(--T-g-1-color,transparent)) var(--T-g-mask-1-at-position,var(--T-g-1-at-position,0%))))var(--T-g-mask-2-position,var(--T-g-2-position,))var(--T-g-mask-3-position,var(--T-g-3-position,))var(--T-g-mask-4-position,var(--T-g-4-position,))var(--T-g-mask-5-position,var(--T-g-5-position,))var(--T-g-mask-6-position,var(--T-g-6-position,))var(--T-g-mask-7-position,var(--T-g-7-position,))var(--T-g-mask-8-position,var(--T-g-8-position,))var(--T-g-mask-9-position,var(--T-g-9-position,, var(--T-g-mask-9-color,var(--T-g-9-color,transparent)) var(--T-g-mask-9-at-position,var(--T-g-9-at-position,100%)))));` |
-| `mask-g:conic` | `mask-image:conic-gradient(var(--T-g-mask-conic,var(--T-g-conic,)) var(--T-g-mask-at,var(--T-g-at,)) var(--T-g-mask-in,var(--T-g-in,in oklab))var(--T-g-mask-1-angle,var(--T-g-1-angle,, var(--T-g-mask-1-color,var(--T-g-1-color,transparent)) var(--T-g-mask-1-at-angle,var(--T-g-1-at-angle,0%))))var(--T-g-mask-2-angle,var(--T-g-2-angle,))var(--T-g-mask-3-angle,var(--T-g-3-angle,))var(--T-g-mask-4-angle,var(--T-g-4-angle,))var(--T-g-mask-5-angle,var(--T-g-5-angle,))var(--T-g-mask-6-angle,var(--T-g-6-angle,))var(--T-g-mask-7-angle,var(--T-g-7-angle,))var(--T-g-mask-8-angle,var(--T-g-8-angle,))var(--T-g-mask-9-angle,var(--T-g-9-angle,, var(--T-g-mask-9-color,var(--T-g-9-color,transparent)) var(--T-g-mask-9-at-angle,var(--T-g-9-at-angle,100%)))));` |
-| `mask-g-to:top` | `--T-g-mask-linear:to top;` |
-| `mask-g-to:right` | `--T-g-mask-linear:to right;` |
-| `mask-g-to:bottom` | `--T-g-mask-linear:to bottom;` |
-| `mask-g-to:left` | `--T-g-mask-linear:to left;` |
-| `mask-g-to:top-left` | `--T-g-mask-linear:to top left;` |
-| `mask-g-to:top-right` | `--T-g-mask-linear:to top right;` |
-| … | Storybook 展示剩余 264 条生成示例 |
-
 ## backgrounds
 
 ### background-color

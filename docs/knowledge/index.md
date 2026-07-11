@@ -19,5 +19,4 @@
 - [x/y 轴向别名与家族局部语义](axis-alias-discussion.md):方向缩写重新讨论草案,尚未定稿或切分成 specs。
 - [Rule inset component 边界](rule-inset-component-boundary.md):记录 cap/junction shorthand、完整 `junction` 拼写和不提供 component endpoint 细分的决定。
 - [Timeline shorthand 边界](timeline-shorthand-boundary.md):不提供 `scroll-timeline:` / `view-timeline:` shorthand，保留完整长名称的 timeline longhand。
-- [Generated mask gradient 多层设计](mask-generated-gradient-layers.md):定义 `mask-g-linear`、`mask-g-radial`、`mask-g-conic` 的固定三层 assembly、family overrides、fallback、merge 与迁移边界；当前为待实施方案。
 - [Tailwind → TeaCSS](tailwind-to-teacss.md):Tailwind v4 工具类到 TeaCSS 写法的逐族对照。

@@ -32,7 +32,7 @@ context-dependent guessing.
 | flexbox/grids/gutters | `flex-direction:row`, `flex:1`, `gap:4`, `gap-column:2`, `gap-row:4`, `rule-inset-junction:2`, `rule-row-inset-junction:[10%]`, `grid-columns:3`, `grid-area:[a]` |
 | alignments | `justify-content:center`, `align-items:center`, `place-self:end` |
 | fonts/typography/decorations/contents | `text:sm`, `font-weight:bold`, `text-color:red-800`, `underline`, `content:[attr(data-label)]` |
-| gradients | `bg-g:linear`, `border-g:conic`, `mask-g:radial`, `g-to:right`, `g-in:oklab`, `g-1-color:teal-500`, `mask-linear-to:right`, `mask-radial-shape:circle`, `mask-conic-from:45deg`, `mask-linear:[45deg,black,transparent]` |
+| gradients | `bg-g:linear`, `border-g:conic`, `g-to:right`, `g-in:oklab`, `g-1-color:teal-500`, `mask-linear-to:right`, `mask-radial-shape:circle`, `mask-conic-from:45deg`, `mask-linear:[45deg,black,transparent]` |
 | backgrounds/borders | `bg-color:red-500`, `bg-image:[url(/x.png)]`, `radius:2x`, `radius-ss:2x`, `corner-t:[12px_bevel]`, `corner-se:[12px_bevel]`, `border-s-width:2`, `border-color:red-500` |
 | shadows/graphics/svgs/filters/transforms | `box-shadow:md`, `will-change:transform`, `fill-color:red-500`, `blur:sm`, `scale:110` |
 | transitions/motions/animations | `transition:colors`, `duration:200`, `view-transition-name:card`, `animation:spin` |
@@ -40,16 +40,15 @@ context-dependent guessing.
 
 ## Generated Gradients
 
-Use `bg-g:*`, `border-g:*`, or `mask-g:*` to select a single generated gradient for that surface. Gradient state has one shared layer and three surface override layers:
+Use `bg-g:*` or `border-g:*` to select a generated gradient for that surface. Gradient state has one shared layer and two surface override layers:
 
 ```txt
-g-*          shared by background, border, and mask
+g-*          shared by background and border
 bg-g-*       background override
 border-g-*   border override
-mask-g-*     mask override
 ```
 
-The colon immediately after `g` selects a type (`mask-g:linear`); a dash after `g` starts a surface override (`mask-g-to:left` or `mask-g-5:none`). Background and border accept linear, radial, conic, and their repeating variants. Mask accepts only linear, radial, and conic.
+The colon immediately after `g` selects a type (`bg-g:linear`); a dash after `g` starts a surface override (`bg-g-to:left` or `border-g-5:none`). Background and border accept linear, radial, conic, and their repeating variants. Generated mask gradients are not provided; use the multi-slot masking family below.
 
 Examples:
 
@@ -62,17 +61,13 @@ bg-g:linear g-to:$direction|[to_right]
 border-g:conic g-from:$from|[from_45deg] g-at:$at|[at_center]
 bg-g:radial g-shape:$shape|[circle_closest-side]
 border-g:linear g-in:$in|[in_oklab]
-mask-g:linear g-to:right g-1-color:black g-9-color:transparent
-mask-g:radial g-shape:circle g-at:center mask-g-at:top-right
-mask-g:conic g-from:90deg g-1-angle:0deg g-9-angle:360deg
-mask-g:linear g-1-color:black mask-g-5-position:50% mask-g-5:none g-9-color:transparent
 ```
 
 `g-to:` accepts either a side/corner direction, an angle, or a CSS variable containing the complete direction fragment (`to right` or `45deg`). All five component variables contain complete CSS grammar fragments: `to right`, `from 45deg`, `at center`, `circle closest-side`, or `in oklab`. Use bracket syntax for a multiword fallback, as shown above; incomplete explicit fallbacks do not match. `g-shape:` remains unsplit and contains only the radial shape/size fragment — never `at`, position, or `in`. Literal `g-in:` values select the interpolation color space and may include a hue method, such as `g-in:oklch-longer`.
 
-The surface-prefixed form overrides the matching shared component only for that surface. Indexed stop fields use `*-color:*`, `*-position:<length-percentage>`, `*-angle:<angle-percentage>`, and `*:none`. `position` serves linear/radial gradients; `angle` serves conic gradients. Percentage and CSS-variable positions stay in the explicitly named field. Generated gradients accept indexes 1 through 9. Indexes 1 and 9 are active by default at 0% and 100%; indexes 2 through 8 activate when a field is authored. Index 5 is the 50% middle anchor, while the other intermediate indexes keep their tens-percentage defaults. Default stop colors are transparent on every surface, so a visible mask should explicitly author opaque and transparent colors.
+The surface-prefixed form overrides the matching shared component only for that surface. Indexed stop fields use `*-color:*`, `*-position:<length-percentage>`, `*-angle:<angle-percentage>`, and `*:none`. `position` serves linear/radial gradients; `angle` serves conic gradients. Percentage and CSS-variable positions stay in the explicitly named field. Generated gradients accept indexes 1 through 9. Indexes 1 and 9 are active by default at 0% and 100%; indexes 2 through 8 activate when a field is authored. Index 5 is the 50% middle anchor, while the other intermediate indexes keep their tens-percentage defaults. Default stop colors are transparent.
 
-Each `mask-g:*` token produces one `mask-image` layer. Multiple mask types are last-token-wins, and `mask-g:*` does not write `mask-composite`. The existing `mask-linear` / `mask-radial` / `mask-conic` multi-slot engine remains separate; mixing it with `mask-g:*` selects the later source family. Repeating `mask-g:*` types and future `mask-g-linear` / `mask-g-radial` / `mask-g-conic` multi-layer entries are not supported.
+The removed `mask-g:*` / `mask-g-*` surface has no compatibility alias. Migrate to `mask-linear`, `mask-radial`, or `mask-conic`; use the complete `mask-*:[…]` form when a generated mask previously required stops outside typed `1/5/9`.
 
 The old `g-space:*`, `*-offset:*`, removed `g-angle:*`, `mask-gradient:*`, and slash-scoped spellings such as `g-to/bg:*` and `g-5/border:none` are not supported.
 
