@@ -65,8 +65,11 @@ function angleGuidance(kind: string, value: string) {
 }
 
 function gradientStopGuidance(kind: string, value: string, className: string) {
-  const stop = className.includes("-from:") ? "first" : className.includes("-via:") ? "middle" : "last";
-  return `Sets the ${kind} mask's ${stop} color stop to ${readableColor(value)}; ${visibilityStop(value)}`;
+  const match = /^mask-(?:linear|radial|conic)-([012])-(color|position|angle):/.exec(className);
+  if (!match) return `Sets the ${kind} mask stop to ${value}.`;
+  const stop = match[1] === "0" ? "first" : match[1] === "1" ? "middle" : "last";
+  if (match[2] === "color") return `Sets the ${kind} mask's ${stop} color stop to ${readableColor(value)}; ${visibilityStop(value)}`;
+  return `Sets the ${kind} mask's ${stop} stop ${match[2]} to ${value}.`;
 }
 
 function positionGuidance(property: string, value: string) {
@@ -127,14 +130,14 @@ function maskGuidance(property: string, value: string, className: string) {
 
   if (property === "mask-linear") {
     if (className === "mask-linear") return "Enables the linear mask layer with the default gradient assembly.";
-    if (className.startsWith("mask-linear-from:") || className.startsWith("mask-linear-via:") || className.startsWith("mask-linear-to:")) return gradientStopGuidance("linear", value, className);
+    if (/^mask-linear-[012]-(?:color|position):/.test(className)) return gradientStopGuidance("linear", value, className);
     return angleGuidance("linear", value);
   }
 
   if (property === "mask-radial") {
     if (className === "mask-radial") return "Enables the radial mask layer with the default gradient assembly.";
     if (className.startsWith("mask-radial-at:")) return positionGuidance("the radial mask center", value);
-    if (className.startsWith("mask-radial-from:") || className.startsWith("mask-radial-via:") || className.startsWith("mask-radial-to:")) return gradientStopGuidance("radial", value, className);
+    if (/^mask-radial-[012]-(?:color|position):/.test(className)) return gradientStopGuidance("radial", value, className);
     if (value === "circle" || value === "ellipse") return `Sets the radial mask shape to ${value}.`;
     return `Sets the radial mask size keyword to ${value}.`;
   }
@@ -142,13 +145,17 @@ function maskGuidance(property: string, value: string, className: string) {
   if (property === "mask-conic") {
     if (className === "mask-conic") return "Enables the conic mask layer with the default gradient assembly.";
     if (className.startsWith("mask-conic-at:")) return positionGuidance("the conic mask pivot", value);
-    if (className.startsWith("mask-conic-from:") || className.startsWith("mask-conic-via:") || className.startsWith("mask-conic-to:")) return gradientStopGuidance("conic", value, className);
+    if (/^mask-conic-[012]-(?:color|angle):/.test(className)) return gradientStopGuidance("conic", value, className);
     return angleGuidance("conic", value);
   }
 
   if (property === "mask-edges") {
-    const match = /^mask-([tblrxy])-(from|to):/.exec(className);
-    if (match) return `Sets the ${match[2]} stop for the ${edgeNames[match[1]]} fade to ${readableColor(value)}; ${visibilityStop(value)}`;
+    const match = /^mask-([tblrxy])-([01])-(color|position):/.exec(className);
+    if (match) {
+      const stop = match[2] === "0" ? "first" : "last";
+      if (match[3] === "color") return `Sets the ${stop} stop for the ${edgeNames[match[1]]} fade to ${readableColor(value)}; ${visibilityStop(value)}`;
+      return `Sets the ${stop} stop position for the ${edgeNames[match[1]]} fade to ${value}.`;
+    }
   }
 
   return `Sets ${property} to ${value}.`;

@@ -16,6 +16,7 @@ This folder stores durable project notes explicitly requested by the user or dis
 - [Documentation Standard](documentation-standard.md): durable documentation placement and writing rules.
 - [Standard Rule Authoring Order](standard-rule-authoring-order.md): preset-standard rule files should list bare values first, static rules next, and dynamic matchers last.
 - [Gradient stops use explicit fields](gradient-stop-explicit-fields.md): implemented syntax uses explicit color/position/angle fields and `g-<index>:none` deactivation.
+- [Mask stops use fixed indexes and explicit fields](mask-stop-explicit-fields.md): edge masks use binary `0/1` stops; typed masks use `0/1/2` with explicit color/position/angle fields and temporary hidden legacy aliases.
 - [Linear gradient direction uses `g-to`](gradient-linear-direction.md): side/corner and angle directions share one `g-to:*` component; the standalone `g-angle:*` component is removed.
 - [Mask Border Not Provided](mask-border-not-provided.md): mask-border utilities are not provided because Chromium lacks standard property support.
 - [Chromium-unsupported properties are not provided](chromium-unsupported-properties-not-provided.md): utilities for explicitly unsupported or removed Chrome properties are excluded until interoperable browser support exists.

@@ -1,6 +1,6 @@
 # Mask 渐变可组合讨论
 
-> 状态：讨论中；stop 命名与迁移合同已提炼为 [`v00.56-mask-stop-explicit-fields.md`](../specs/v00.56-mask-stop-explicit-fields.md) draft spec，尚待批准；多层 composition 仍未定稿，不授权实施。
+> 状态：讨论中；stop canonical syntax 已按 [`v00.56-mask-stop-explicit-fields.md`](../specs/v00.56-mask-stop-explicit-fields.md) 完成 expand/migrate，旧 alias 的 contract 尚待单独批准；多层 composition 仍未定稿。
 
 ## 讨论范围
 
@@ -10,9 +10,9 @@
 2. 占用 linear 插槽的 edge mask 如何把方向、stop、颜色和位置表达清楚。
 3. `mask-linear`、`mask-radial`、`mask-conic` 的 `from / via / to` stop 如何采用与 edge mask 相同的“索引 + 显式字段”结构。
 
-本文是知识库中的讨论记录，不是实施合同。下文出现的新 token 保留讨论上下文；在对应 draft spec 获得批准前，不授权修改规则、测试、Storybook、generated vocabulary、README 或外部技能文档。
+本文是知识库中的讨论记录，不是实施合同。下文保留 stop 命名的选择上下文；当前实现合同以对应 spec 和测试为准。
 
-Stop 公共语法的可执行目标、兼容阶段、迁移映射和验收条件以 draft spec [`v00.56-mask-stop-explicit-fields.md`](../specs/v00.56-mask-stop-explicit-fields.md) 为准；本文继续保留选择理由与未决的多层 composition 讨论。
+Stop 公共语法的可执行目标、兼容阶段、迁移映射和验收条件以 [`v00.56-mask-stop-explicit-fields.md`](../specs/v00.56-mask-stop-explicit-fields.md) 为准；本文继续保留选择理由与未决的多层 composition 讨论。
 
 ## 当前状态
 
@@ -589,7 +589,7 @@ CSS 遮罩层的顺序会影响结果。若顺序依赖 class 的书写顺序，
 
 ### 边缘遮罩
 
-边缘遮罩当前使用 linear 插槽。新模型必须选择：边缘遮罩继续占用普通 linear 层、成为独立层，或与可组合渐变引擎互斥。否则 `mask-linear` 和 `mask-t-from:*` 的覆盖关系仍不清晰。
+边缘遮罩当前使用 linear 插槽。新模型必须选择：边缘遮罩继续占用普通 linear 层、成为独立层，或与可组合渐变引擎互斥。否则 `mask-linear` 和 `mask-t-0-color:*` 等 edge token 的覆盖关系仍不清晰。
 
 ### 与 `mask-g:*` 的关系
 
@@ -623,26 +623,18 @@ CSS 遮罩层的顺序会影响结果。若顺序依赖 class 的书写顺序，
 
 已确认：edge family 使用 `0 / 1` 两个固定 stop，并接受它与通用 gradient `0 / 9` 默认端点的局部差异；`from / to`、`first / last` 和 `0 / 9` 不作为目标命名。
 
-仍待确认：
-
-1. Edge 与 typed mask gradient 的迁移采用临时 alias 的 expand/migrate/contract，还是批准一次性 breaking migration？
-2. Edge `*-position:` 是否批准新增完整 `<length-percentage>`、`$var` 和任意值能力，还是第一阶段只保留现有数字 / 百分比范围？
+已按迁移 spec 确认并实施 expand/migrate：canonical position 接受明确的 `<length-percentage>`、`$var` 和任意值；旧 spelling 仅作为隐藏 alias 保留。Alias contract 仍待单独批准。
 
 ### Typed mask gradient stop 命名
 
-当前设计建议：
+已实施：
 
 - `mask-linear` / `mask-radial` 使用固定 `0 / 1 / 2` 和 `color / position` 字段。
 - `mask-conic` 使用固定 `0 / 1 / 2` 和 `color / angle` 字段。
 - `0` 对应 `from`，`1` 对应可选 `via`，`2` 对应 `to`。
 - 不根据 `via` 是否存在动态改写 stop index，也不开放 `3+`。
 
-仍待确认：
-
-1. 是否批准 typed mask gradient 使用固定 `0 / 1 / 2`，并接受这里的 stop 1 是 middle，而 edge family 的 stop 1 是 final？
-2. 是否批准 conic stop location 使用 `angle`，不使用通用的 `position`？
-3. Stop 1 是否继续采用“任一字段出现即进入 gradient list”的显式激活规则？
-4. Linear / radial position 与 conic angle 的精确 raw value、`$var`、任意值和 global keyword 范围是什么？
+这些命名、middle activation 和 field domain 已由迁移 spec 与直接测试锁定。仍待决定的只有旧 alias contract；它不改变 canonical syntax。
 
 ### 多层 composition
 
@@ -652,4 +644,4 @@ CSS 遮罩层的顺序会影响结果。若顺序依赖 class 的书写顺序，
 4. 可组合能力应扩展现有 `mask-linear` / `mask-radial` / `mask-conic`，还是建立独立的有序层体系？
 5. 边缘遮罩应当作为普通 linear 层参与排序，还是继续保持独立且与渐变层互斥？
 
-在这些问题确认前，不调整代码、公开 token、CSS variable、Storybook 或外部技能文档。
+在这些 composition 问题确认前，不调整 layer 模型、顺序或 composite；stop canonical syntax 的实现不授权扩大 composition 范围。

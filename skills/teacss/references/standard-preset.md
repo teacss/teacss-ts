@@ -76,6 +76,27 @@ Each `mask-g:*` token produces one `mask-image` layer. Multiple mask types are l
 
 The old `g-space:*`, `*-offset:*`, removed `g-angle:*`, `mask-gradient:*`, and slash-scoped spellings such as `g-to/bg:*` and `g-5/border:none` are not supported.
 
+## Multi-slot Mask Gradients
+
+The separate `mask-linear`, `mask-radial`, and `mask-conic` engine uses fixed local stop indexes with explicit fields. Linear and radial use `color` / `position`; conic uses `color` / `angle`:
+
+```txt
+mask-linear:90 mask-linear-0-color:black mask-linear-2-color:transparent
+mask-radial:circle mask-radial-0-color:black mask-radial-1-color:transparent mask-radial-1-position:50% mask-radial-2-color:black
+mask-conic mask-conic-0-color:black mask-conic-1-color:transparent mask-conic-1-angle:180deg mask-conic-2-color:black
+```
+
+For these three families, `0` is the first endpoint, `1` is the optional middle stop, and `2` is the last endpoint. A two-stop mask uses `0` and `2`; index `1` activates only when one of its fields is authored. Do not use indexes above `2`, `none`, `from` / `via` / `to` stop spellings, or `position` for conic stop locations.
+
+Directional edge masks use a smaller binary stop family:
+
+```txt
+mask-t-0-color:black mask-t-0-position:20% mask-t-1-color:transparent mask-t-1-position:80%
+mask-x-0-color:transparent mask-x-1-color:black
+```
+
+Edge indexes are only `0` and `1`. Directions are the physical single edges `t/r/b/l` and the physical pairs `x/y`; there are no logical-edge aliases or stop `2+`.
+
 ## Colors
 
 - `theme.colors` defines palette colors as `name-step`, with steps

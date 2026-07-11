@@ -215,8 +215,8 @@ describe("generated gradient merge behavior", () => {
   assertMerge(["mask-image:none", "mask-g:linear"], "mask-g:linear");
   assertMerge(["mask-g:linear", "mask-radial"], "mask-radial");
   assertMerge(["mask-radial", "mask-g:linear"], "mask-g:linear");
-  assertMerge(["mask-g:linear", "mask-t-from:20%"], "mask-t-from:20%");
-  assertMerge(["mask-t-from:20%", "mask-g:linear"], "mask-g:linear");
+  assertMerge(["mask-g:linear", "mask-t-0-position:20%"], "mask-t-0-position:20%");
+  assertMerge(["mask-t-0-position:20%", "mask-g:linear"], "mask-g:linear");
   assertMerge(["mask-g:linear", "mask-composite:exclude"], "mask-g:linear mask-composite:exclude");
   assertMerge(["mask-composite:exclude", "mask-g:linear"], "mask-composite:exclude mask-g:linear");
   assertMerge(["g-to:right", "mask-g-to:left"], "g-to:right mask-g-to:left");

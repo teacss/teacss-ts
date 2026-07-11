@@ -16,4 +16,4 @@ The current v0 language and status overview lives in [`docs/proposals/v00-teacss
 
 ## Active specs
 
-- [`v00.56-mask-stop-explicit-fields.md`](v00.56-mask-stop-explicit-fields.md) — Draft / P1：把 edge 与 typed mask gradient stop 迁移到固定索引和显式 color / position / angle 字段，并定义 expand → migrate → contract 合同。
+- [`v00.56-mask-stop-explicit-fields.md`](v00.56-mask-stop-explicit-fields.md) — Accepted / P1：expand/migrate 已实施；edge 与 typed mask gradient 使用固定索引和显式字段，旧 alias contract 等待单独批准。
