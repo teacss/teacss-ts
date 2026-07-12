@@ -21,6 +21,7 @@ describe("ColumnsDemo", () => {
     expect(html.includes('data-family="css-keywords"')).toEqual(true);
     expect(html.includes('data-family="supported-forms"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="columns"')).toEqual(true);
+    expect(html.includes('data-columns-scroll="" class="min-w:0 max-w:full overflow-x:auto"')).toEqual(true);
   });
 });
 

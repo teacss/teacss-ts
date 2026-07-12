@@ -241,27 +241,29 @@ const columnSpanExtraReferenceRows = [standardGeneratedReferenceRow("column-span
 function MultiColumnBlock({ className, children, style }: { className: string; children?: ReactNode; style?: CSSProperties }) {
   return (
     <LabeledSample label={className}>
-      <div className={className} data-multicol-card={className} style={{ ...frame, width: 340, columnGap: 16, columnRule: "1px solid color-mix(in oklab, currentColor 16%, transparent)", lineHeight: 1.42, ...style }}>
-        {children ?? (
-          <>
-            <p style={articleCardStyle}>
-              <strong style={articleKickerStyle}>Lead</strong>
-              Main article copy starts here.
-            </p>
-            <p style={articleCardStyle}>
-              <strong style={articleKickerStyle}>Body</strong>
-              Supporting paragraphs flow into the next column.
-            </p>
-            <p style={articleCardStyle}>
-              <strong style={articleKickerStyle}>Aside</strong>
-              Short blocks make the column count visible.
-            </p>
-            <p style={articleCardStyle}>
-              <strong style={articleKickerStyle}>End</strong>
-              The final block shows where the flow lands.
-            </p>
-          </>
-        )}
+      <div data-multicol-scroll="" className="min-w:0 max-w:full overflow-x:auto">
+        <div className={`${className} box-sizing:border-box w:[340px] max-w:full`} data-multicol-card={className} style={{ ...frame, columnGap: 16, columnRule: "1px solid color-mix(in oklab, currentColor 16%, transparent)", lineHeight: 1.42, ...style }}>
+          {children ?? (
+            <>
+              <p style={articleCardStyle}>
+                <strong style={articleKickerStyle}>Lead</strong>
+                Main article copy starts here.
+              </p>
+              <p style={articleCardStyle}>
+                <strong style={articleKickerStyle}>Body</strong>
+                Supporting paragraphs flow into the next column.
+              </p>
+              <p style={articleCardStyle}>
+                <strong style={articleKickerStyle}>Aside</strong>
+                Short blocks make the column count visible.
+              </p>
+              <p style={articleCardStyle}>
+                <strong style={articleKickerStyle}>End</strong>
+                The final block shows where the flow lands.
+              </p>
+            </>
+          )}
+        </div>
       </div>
     </LabeledSample>
   );

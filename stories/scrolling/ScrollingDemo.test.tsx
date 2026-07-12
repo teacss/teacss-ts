@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { OverscrollBehaviorDemo, ScrollbarColorDemo, ScrollMarginDemo, ScrollMarkerGroupDemo, ScrollPaddingDemo, ScrollSnapAlignDemo, ScrollSnapStopDemo, ScrollSnapTypeDemo, ScrollTargetGroupDemo } from "./ScrollingDemo";
+import { OverscrollBehaviorDemo, ScrollbarColorDemo, ScrollMarginDemo, ScrollMarkerGroupDemo, ScrollPaddingDemo, ScrollSnapAlignDemo, ScrollSnapStopDemo, ScrollSnapTypeDemo, ScrollTargetGroupDemo, ScrollTimelineAxisDemo } from "./ScrollingDemo";
 
 function hasStandaloneToken(html: string, token: string) {
   const escaped = token.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -167,5 +167,23 @@ describe("ScrollTargetGroupDemo", () => {
     expect(html.includes("scroll-target-group:$group")).toEqual(true);
     expect(html.includes('data-reference-subgroup="scroll-target-group"')).toEqual(true);
     expect(html.includes(">scroll-target-group</p>")).toEqual(true);
+  });
+});
+
+describe("ScrollTimelineAxisDemo", () => {
+  it("contains its 600px inline range in a constrained local scroller", () => {
+    const html = renderToStaticMarkup(<ScrollTimelineAxisDemo />);
+    const scroller = html.match(/<section[^>]*data-scroll-timeline-axis-scroller=""[^>]*>/)?.[0] ?? "";
+    const content = html.match(/<div[^>]*data-scroll-timeline-axis-content=""[^>]*>/)?.[0] ?? "";
+
+    expect(scroller.includes("scroll-timeline-axis:inline")).toEqual(true);
+    expect(scroller.includes("box-sizing:border")).toEqual(true);
+    expect(scroller.includes("w:full")).toEqual(true);
+    expect(scroller.includes("max-w:[360px]")).toEqual(true);
+    expect(scroller.includes("min-w:0")).toEqual(true);
+    expect(scroller.includes("overflow-x:auto")).toEqual(true);
+    expect(scroller.includes("style=")).toEqual(false);
+    expect(content.includes("w:[600px]")).toEqual(true);
+    expect(content.includes("style=")).toEqual(false);
   });
 });

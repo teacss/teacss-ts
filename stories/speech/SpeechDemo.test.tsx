@@ -1,0 +1,20 @@
+import { describe, expect, it } from "bun:test";
+import { renderToStaticMarkup } from "react-dom/server";
+import { PauseDemo } from "./SpeechDemo";
+
+describe("Speech boundary demos", () => {
+  it("keeps the seven-column aural rail inside a local horizontal scroller", () => {
+    const html = renderToStaticMarkup(<PauseDemo />);
+    const rail = html.match(/<section[^>]*data-speech-aural-rail=""[^>]*>/)?.[0] ?? "";
+
+    expect(rail.includes("d:grid")).toEqual(true);
+    expect(rail.includes("grid-columns:[repeat(7,minmax(88px,1fr))]")).toEqual(true);
+    expect(rail.includes("box-sizing:border")).toEqual(true);
+    expect(rail.includes("w:full")).toEqual(true);
+    expect(rail.includes("max-w:full")).toEqual(true);
+    expect(rail.includes("min-w:0")).toEqual(true);
+    expect(rail.includes("overflow-x:auto")).toEqual(true);
+    expect(rail.includes("style=")).toEqual(false);
+    expect(html.includes('data-speech-example-sample="" class="min-w:0"')).toEqual(true);
+  });
+});

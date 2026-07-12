@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import { DemoCanvasWithReference, DemoSection } from "../_shared/DemoCanvas";
-import { demoSampleGrid, LabeledSample } from "../_shared/DemoPrimitives";
+import { demoFrameClassName, demoSampleGrid, LabeledSample } from "../_shared/DemoPrimitives";
 import { type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
 import { type RuleReferenceGroup, ruleFrame, ruleMono } from "../_shared/RuleTokenGallery";
 import { StandardGeneratedDemo } from "../_shared/StandardGeneratedSections";
@@ -373,7 +373,7 @@ function GuidedTypographyDemo({ title, intro, note, rows, children }: { title: s
 
 function TextSample({ label, className, children, style }: { label: string; className: string; children: ReactNode; style?: CSSProperties }) {
   return (
-    <LabeledSample label={label}>
+    <LabeledSample label={label} className="min-w:0 max-w:full overflow-x:auto">
       <p className={className} style={{ ...frame, ...style }}>
         {children}
       </p>
@@ -381,21 +381,10 @@ function TextSample({ label, className, children, style }: { label: string; clas
   );
 }
 
-function LineClampSample({ label, className, lines, children }: { label: string; className: string; lines?: number; children: ReactNode }) {
+function LineClampSample({ label, className, children }: { label: string; className: string; children: ReactNode }) {
   return (
-    <LabeledSample label={label}>
-      <p
-        className={className}
-        data-line-clamp-sample={label}
-        style={{
-          ...frame,
-          display: lines == null ? "block" : "-webkit-box",
-          maxWidth: 250,
-          overflow: lines == null ? "visible" : "hidden",
-          WebkitBoxOrient: lines == null ? undefined : "vertical",
-          WebkitLineClamp: lines,
-        }}
-      >
+    <LabeledSample label={label} className="min-w:0 max-w:full">
+      <p className={`${className} ${demoFrameClassName} box-sizing:border-box w:full max-w:[250px] m:0`} data-line-clamp-sample={label}>
         {children}
       </p>
     </LabeledSample>
@@ -533,21 +522,21 @@ export function OverflowWrapDemo() {
   return (
     <GuidedTypographyDemo title="overflow-wrap" intro="Lets long words break when they would otherwise overflow the box." note="This is usually the safest fix for long URLs, hashes, file names, and user-generated words." rows={rows}>
       <div style={demoSampleGrid}>
-        <TextSample label="overflow-wrap:normal" className="overflow-wrap:normal" style={{ width: 132 }}>
+        <TextSample label="overflow-wrap:normal" className="overflow-wrap:normal w:[132px] max-w:full">
           {longWord}
         </TextSample>
-        <TextSample label="overflow-wrap:break-word" className="overflow-wrap:break-word" style={{ width: 132 }}>
+        <TextSample label="overflow-wrap:break-word" className="overflow-wrap:break-word w:[132px] max-w:full">
           {longWord}
         </TextSample>
-        <TextSample label="overflow-wrap:anywhere" className="overflow-wrap:anywhere" style={{ width: 132 }}>
+        <TextSample label="overflow-wrap:anywhere" className="overflow-wrap:anywhere w:[132px] max-w:full">
           {longWord}
         </TextSample>
       </div>
-      <div data-min-content-comparison="overflow-wrap" style={{ display: "grid", gridTemplateColumns: "repeat(2, max-content)", gap: 12, alignItems: "start" }}>
-        <TextSample label="overflow-wrap:break-word min-content" className="overflow-wrap:break-word" style={{ width: "min-content", maxWidth: 160 }}>
+      <div data-min-content-comparison="overflow-wrap" className="d:grid grid-columns:[repeat(2,minmax(0,1fr))] grid-columns:[minmax(0,1fr)]@max-[480px] gap:3x align-items:start min-w:0 max-w:full">
+        <TextSample label="overflow-wrap:break-word min-content" className="overflow-wrap:break-word w:min max-w:[160px]">
           {longWord}
         </TextSample>
-        <TextSample label="overflow-wrap:anywhere min-content" className="overflow-wrap:anywhere" style={{ width: "min-content", maxWidth: 160 }}>
+        <TextSample label="overflow-wrap:anywhere min-content" className="overflow-wrap:anywhere w:min max-w:[160px]">
           {longWord}
         </TextSample>
       </div>
@@ -713,10 +702,10 @@ export function LineClampDemo() {
 
       <DemoSection label="Multi-line clamps" note="Numeric values keep a preview to a fixed number of visible lines.">
         <div style={demoSampleGrid}>
-          <LineClampSample label="line-clamp:1" className="line-clamp:1" lines={1}>
+          <LineClampSample label="line-clamp:1" className="line-clamp:1">
             {textBlock} {textBlock}
           </LineClampSample>
-          <LineClampSample label="line-clamp:3" className="line-clamp:3" lines={3}>
+          <LineClampSample label="line-clamp:3" className="line-clamp:3">
             {textBlock} {textBlock}
           </LineClampSample>
         </div>

@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
-import { demoChip, demoFrame } from "../_shared/DemoPrimitives";
+import { demoChip, demoFrame, demoFrameClassName } from "../_shared/DemoPrimitives";
 import { cascadeGuidance, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
 import type { RuleReferenceGroup } from "../_shared/RuleTokenGallery";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
@@ -13,9 +13,9 @@ const sampleGrid: CSSProperties = { display: "grid", gridTemplateColumns: "repea
 const sampleCard: CSSProperties = { ...demoFrame, display: "grid", gap: 8, alignContent: "start", minHeight: 90 };
 const pill: CSSProperties = { ...demoChip, background: "color-mix(in oklab, currentColor 7%, transparent)", outline: "1px solid color-mix(in oklab, currentColor 14%, transparent)" };
 const miniLabel: CSSProperties = { margin: 0, color: "color-mix(in oklab, currentColor 58%, transparent)", fontSize: 12 };
-const auralRail: CSSProperties = { ...demoFrame, display: "grid", gridTemplateColumns: "repeat(7,minmax(88px,1fr))", gap: 8, overflowX: "auto" };
-const auralCell: CSSProperties = { ...pill, minHeight: 58, display: "grid", placeItems: "center", textAlign: "center", fontSize: 12 };
-const examplesStack: CSSProperties = { display: "grid", gap: 12 };
+const auralRailClassName = `${demoFrameClassName} box-sizing:border d:grid grid-columns:[repeat(7,minmax(88px,1fr))] gap:2x w:full max-w:full min-w:0 overflow-x:auto`;
+const auralCellClassName = "d:grid place-items:center min-h:[58px] radius:2x p-x:[10px] p-y:2x text-align:center font-size:[12px] bg-color:[color-mix(in_oklab,currentColor_7%,transparent)] outline outline-width:1 outline-color:[color-mix(in_oklab,currentColor_14%,transparent)]";
+const examplesStackClassName = "d:grid gap:3x min-w:0";
 
 type SpeechExampleSample = {
   key: string;
@@ -79,9 +79,11 @@ function SpeechCoreExamples({ groups }: { groups: readonly CoreExampleGroup<Spee
       groups={groups}
       listAttribute="data-speech-example-list"
       renderSamples={(group) => (
-        <div style={examplesStack}>
+        <div className={examplesStackClassName}>
           {group.samples.map((sample) => (
-            <div key={sample.key}>{sample.node}</div>
+            <div key={sample.key} data-speech-example-sample="" className="min-w:0">
+              {sample.node}
+            </div>
           ))}
         </div>
       )}
@@ -92,29 +94,29 @@ function SpeechCoreExamples({ groups }: { groups: readonly CoreExampleGroup<Spee
 
 function AuralBoxDiagram() {
   return (
-    <div style={auralRail}>
-      <div className="pause-before:strong" style={auralCell}>
+    <section data-speech-aural-rail="" className={auralRailClassName} aria-label="Aural box boundary order">
+      <div className={`pause-before:strong ${auralCellClassName}`}>
         <span>pause before</span>
       </div>
-      <div className="cue-before:url(#chime)" style={auralCell}>
+      <div className={`cue-before:url(#chime) ${auralCellClassName}`}>
         <span>cue before</span>
       </div>
-      <div className="rest-before:80" style={auralCell}>
+      <div className={`rest-before:80 ${auralCellClassName}`}>
         <span>rest before</span>
       </div>
-      <div className="speak:always" style={auralCell}>
+      <div className={`speak:always ${auralCellClassName}`}>
         <span>spoken box</span>
       </div>
-      <div className="rest-after:80" style={auralCell}>
+      <div className={`rest-after:80 ${auralCellClassName}`}>
         <span>rest after</span>
       </div>
-      <div className="cue-after:none" style={auralCell}>
+      <div className={`cue-after:none ${auralCellClassName}`}>
         <span>cue after</span>
       </div>
-      <div className="pause-after:strong" style={auralCell}>
+      <div className={`pause-after:strong ${auralCellClassName}`}>
         <span>pause after</span>
       </div>
-    </div>
+    </section>
   );
 }
 

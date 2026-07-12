@@ -2,7 +2,7 @@ import type { CSSProperties, ReactNode } from "react";
 import { DemoCanvasWithReference, DemoSection } from "../_shared/DemoCanvas";
 import { demoSampleGrid, LabeledSample, TokenLabel } from "../_shared/DemoPrimitives";
 import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable } from "../_shared/generatedGuidance";
-import { type RuleReferenceGroup, rulePreviewRow } from "../_shared/RuleTokenGallery";
+import { type RuleReferenceGroup, ruleFrameClassName, rulePreviewRow } from "../_shared/RuleTokenGallery";
 import { StandardGeneratedDemo } from "../_shared/StandardGeneratedSections";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
 import { BrowserGatedNote } from "../_shared/SupportNotes";
@@ -17,6 +17,7 @@ const snapCard = { ...card, minWidth: 104, height: 64 } as const;
 const scrollSample = { display: "grid", gap: 6, flex: "1 1 220px", minWidth: 0 } as const;
 const scrollSampleLabel = { margin: 0, fontSize: 12, color: "color-mix(in oklab, currentColor 58%, transparent)", overflowWrap: "anywhere", wordBreak: "break-word" } as const;
 const verticalScroller = { ...scroller, display: "grid", height: 170, overflowX: "hidden", overflowY: "auto", alignItems: "start" } as const;
+const scrollTimelineAxisScrollerClassName = `${ruleFrameClassName} box-sizing:border w:full max-w:[360px] min-w:0 h:[60px] p:2x overflow-x:auto`;
 
 // Per-property demos: each renders above its property's reference list.
 
@@ -812,9 +813,11 @@ export function ScrollInitialTargetDemo() {
 export function ScrollTimelineAxisDemo() {
   return (
     <ScrollingCanvas title="scroll-timeline-axis" intro="Picks which scroll axis a named scroll-timeline tracks." property="scroll-timeline-axis" label="scroll-timeline-axis:" note="Timeline axis values decide which scroll direction drives the scroll-progress timeline.">
-      <div className="scroll-timeline-axis:inline" style={{ ...box, height: 60, overflowX: "auto" }}>
-        <div style={{ width: 600 }}>scroll-timeline tracks the inline axis</div>
-      </div>
+      <section data-scroll-timeline-axis-scroller="" className={`scroll-timeline-axis:inline ${scrollTimelineAxisScrollerClassName}`} aria-label="scroll-timeline-axis:inline local scroller">
+        <div data-scroll-timeline-axis-content="" className="w:[600px]">
+          scroll-timeline tracks the inline axis
+        </div>
+      </section>
     </ScrollingCanvas>
   );
 }

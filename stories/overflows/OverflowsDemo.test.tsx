@@ -2,7 +2,7 @@ import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
 import { OverflowAnchorDemo, OverflowClipMarginDemo, OverflowDemo } from "../_shared/LayoutContextDemos";
 import { TextOverflowDemo } from "../typography/TextDemo";
-import { LineClampDemo } from "../typography/TypographyDemo";
+import { LineClampDemo, OverflowWrapDemo } from "../typography/TypographyDemo";
 
 describe("overflows demos", () => {
   it("organizes overflow examples and token references like spacing", () => {
@@ -62,6 +62,8 @@ describe("overflows demos", () => {
 
   it("organizes line-clamp examples around unclamped, clamped, and one-line forms", () => {
     const html = renderToStaticMarkup(<LineClampDemo />);
+    const lineClampSample = html.match(/<p class="[^"]*" data-line-clamp-sample="line-clamp:3"[^>]*>/)?.[0] ?? "";
+    const truncateSample = html.match(/<p class="[^"]*" data-line-clamp-sample="text-overflow:truncate"[^>]*>/)?.[0] ?? "";
 
     expect(html.includes(">No clamp</h4>")).toEqual(true);
     expect(html.includes(">Multi-line clamps</h4>")).toEqual(true);
@@ -70,5 +72,19 @@ describe("overflows demos", () => {
     expect(html.includes('data-line-clamp-sample="text-overflow:truncate"')).toEqual(true);
     expect(html.includes('data-family="css-keywords"')).toEqual(true);
     expect(html.includes('data-family="supported-forms"')).toEqual(true);
+    expect(lineClampSample.includes("max-w:[250px]")).toEqual(true);
+    expect(lineClampSample.includes("style=")).toEqual(false);
+    expect(truncateSample.includes("style=")).toEqual(false);
+  });
+
+  it("contains intrinsic overflow-wrap comparisons inside the sample area", () => {
+    const html = renderToStaticMarkup(<OverflowWrapDemo />);
+
+    expect(html.includes('data-min-content-comparison="overflow-wrap"')).toEqual(true);
+    expect(html.includes("grid-columns:[repeat(2,minmax(0,1fr))]")).toEqual(true);
+    expect(html.includes("grid-columns:[minmax(0,1fr)]@max-[480px]")).toEqual(true);
+    expect(html.includes("min-w:0 max-w:full overflow-x:auto")).toEqual(true);
+    expect(html.includes("w:min max-w:[160px]")).toEqual(true);
+    expect(html.includes("grid-template-columns:repeat(2,max-content)")).toEqual(false);
   });
 });

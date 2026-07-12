@@ -312,20 +312,21 @@ function ColumnArticle() {
 function ColumnSample({ className, children, width = 420, style }: { className: string; children?: ReactNode; width?: number; style?: CSSProperties }) {
   return (
     <LabeledSample label={className}>
-      <div
-        className={className}
-        data-columns-sample={className}
-        style={{
-          ...frame,
-          columnGap: 18,
-          columnRule: "1px solid color-mix(in oklab, currentColor 16%, transparent)",
-          lineHeight: 1.45,
-          maxWidth: "100%",
-          width,
-          ...style,
-        }}
-      >
-        {children ?? <ColumnArticle />}
+      <div data-columns-scroll="" className="min-w:0 max-w:full overflow-x:auto">
+        <div
+          className={`${className} box-sizing:border-box max-w:full`}
+          data-columns-sample={className}
+          style={{
+            ...frame,
+            columnGap: 18,
+            columnRule: "1px solid color-mix(in oklab, currentColor 16%, transparent)",
+            lineHeight: 1.45,
+            width,
+            ...style,
+          }}
+        >
+          {children ?? <ColumnArticle />}
+        </div>
       </div>
     </LabeledSample>
   );
