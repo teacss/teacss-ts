@@ -12021,7 +12021,7 @@
       },
       {
         "class": "bg-g:conic",
-        "css": "background-image:conic-gradient(var(--T-g-bg-conic,var(--T-g-conic,)) var(--T-g-bg-at,var(--T-g-at,)) var(--T-g-bg-in,var(--T-g-in,in oklab))var(--T-g-bg-1-angle,var(--T-g-1-angle,, var(--T-g-bg-1-color,var(--T-g-1-color,transparent)) var(--T-g-bg-1-at-angle,var(--T-g-1-at-angle,0%))))var(--T-g-bg-2-angle,var(--T-g-2-angle,))var(--T-g-bg-3-angle,var(--T-g-3-angle,))var(--T-g-bg-4-angle,var(--T-g-4-angle,))var(--T-g-bg-5-angle,var(--T-g-5-angle,))var(--T-g-bg-6-angle,var(--T-g-6-angle,))var(--T-g-bg-7-angle,var(--T-g-7-angle,))var(--T-g-bg-8-angle,var(--T-g-8-angle,))var(--T-g-bg-9-angle,var(--T-g-9-angle,, var(--T-g-bg-9-color,var(--T-g-9-color,transparent)) var(--T-g-bg-9-at-angle,var(--T-g-9-at-angle,100%)))));"
+        "css": "background-image:conic-gradient(var(--T-g-bg-conic,var(--T-g-conic,)) var(--T-g-bg-pivot,var(--T-g-pivot,)) var(--T-g-bg-in,var(--T-g-in,in oklab))var(--T-g-bg-1-angle,var(--T-g-1-angle,, var(--T-g-bg-1-color,var(--T-g-1-color,transparent)) var(--T-g-bg-1-at-angle,var(--T-g-1-at-angle,0%))))var(--T-g-bg-2-angle,var(--T-g-2-angle,))var(--T-g-bg-3-angle,var(--T-g-3-angle,))var(--T-g-bg-4-angle,var(--T-g-4-angle,))var(--T-g-bg-5-angle,var(--T-g-5-angle,))var(--T-g-bg-6-angle,var(--T-g-6-angle,))var(--T-g-bg-7-angle,var(--T-g-7-angle,))var(--T-g-bg-8-angle,var(--T-g-8-angle,))var(--T-g-bg-9-angle,var(--T-g-9-angle,, var(--T-g-bg-9-color,var(--T-g-9-color,transparent)) var(--T-g-bg-9-at-angle,var(--T-g-9-at-angle,100%)))));"
       },
       {
         "class": "bg-g:repeating-linear",
@@ -12033,7 +12033,7 @@
       },
       {
         "class": "bg-g:repeating-conic",
-        "css": "background-image:repeating-conic-gradient(var(--T-g-bg-conic,var(--T-g-conic,)) var(--T-g-bg-at,var(--T-g-at,)) var(--T-g-bg-in,var(--T-g-in,in oklab))var(--T-g-bg-1-angle,var(--T-g-1-angle,, var(--T-g-bg-1-color,var(--T-g-1-color,transparent)) var(--T-g-bg-1-at-angle,var(--T-g-1-at-angle,0%))))var(--T-g-bg-2-angle,var(--T-g-2-angle,))var(--T-g-bg-3-angle,var(--T-g-3-angle,))var(--T-g-bg-4-angle,var(--T-g-4-angle,))var(--T-g-bg-5-angle,var(--T-g-5-angle,))var(--T-g-bg-6-angle,var(--T-g-6-angle,))var(--T-g-bg-7-angle,var(--T-g-7-angle,))var(--T-g-bg-8-angle,var(--T-g-8-angle,))var(--T-g-bg-9-angle,var(--T-g-9-angle,, var(--T-g-bg-9-color,var(--T-g-9-color,transparent)) var(--T-g-bg-9-at-angle,var(--T-g-9-at-angle,100%)))));"
+        "css": "background-image:repeating-conic-gradient(var(--T-g-bg-conic,var(--T-g-conic,)) var(--T-g-bg-pivot,var(--T-g-pivot,)) var(--T-g-bg-in,var(--T-g-in,in oklab))var(--T-g-bg-1-angle,var(--T-g-1-angle,, var(--T-g-bg-1-color,var(--T-g-1-color,transparent)) var(--T-g-bg-1-at-angle,var(--T-g-1-at-angle,0%))))var(--T-g-bg-2-angle,var(--T-g-2-angle,))var(--T-g-bg-3-angle,var(--T-g-3-angle,))var(--T-g-bg-4-angle,var(--T-g-4-angle,))var(--T-g-bg-5-angle,var(--T-g-5-angle,))var(--T-g-bg-6-angle,var(--T-g-6-angle,))var(--T-g-bg-7-angle,var(--T-g-7-angle,))var(--T-g-bg-8-angle,var(--T-g-8-angle,))var(--T-g-bg-9-angle,var(--T-g-9-angle,, var(--T-g-bg-9-color,var(--T-g-9-color,transparent)) var(--T-g-bg-9-at-angle,var(--T-g-9-at-angle,100%)))));"
       },
       {
         "class": "g-to:top",
@@ -12068,28 +12068,8 @@
         "css": "--T-g-linear:to bottom right;"
       },
       {
-        "class": "g-to:0deg",
-        "css": "--T-g-linear:0deg;"
-      },
-      {
-        "class": "g-to:45deg",
-        "css": "--T-g-linear:45deg;"
-      },
-      {
-        "class": "g-to:-45deg",
-        "css": "--T-g-linear:-45deg;"
-      },
-      {
-        "class": "g-to:0.5turn",
-        "css": "--T-g-linear:0.5turn;"
-      },
-      {
-        "class": "g-to:100grad",
-        "css": "--T-g-linear:100grad;"
-      },
-      {
-        "class": "g-to:$direction",
-        "css": "--T-g-linear:var(--direction);"
+        "class": "g-to:$to",
+        "css": "--T-g-linear:var(--to);"
       },
       {
         "class": "bg-g-to:top",
@@ -12124,28 +12104,56 @@
         "css": "--T-g-bg-linear:to bottom right;"
       },
       {
-        "class": "bg-g-to:0deg",
+        "class": "bg-g-to:$to",
+        "css": "--T-g-bg-linear:var(--to);"
+      },
+      {
+        "class": "g-angle:0deg",
+        "css": "--T-g-linear:0deg;"
+      },
+      {
+        "class": "g-angle:45deg",
+        "css": "--T-g-linear:45deg;"
+      },
+      {
+        "class": "g-angle:-45deg",
+        "css": "--T-g-linear:-45deg;"
+      },
+      {
+        "class": "g-angle:0.5turn",
+        "css": "--T-g-linear:0.5turn;"
+      },
+      {
+        "class": "g-angle:100grad",
+        "css": "--T-g-linear:100grad;"
+      },
+      {
+        "class": "g-angle:$angle",
+        "css": "--T-g-linear:var(--angle);"
+      },
+      {
+        "class": "bg-g-angle:0deg",
         "css": "--T-g-bg-linear:0deg;"
       },
       {
-        "class": "bg-g-to:45deg",
+        "class": "bg-g-angle:45deg",
         "css": "--T-g-bg-linear:45deg;"
       },
       {
-        "class": "bg-g-to:-45deg",
+        "class": "bg-g-angle:-45deg",
         "css": "--T-g-bg-linear:-45deg;"
       },
       {
-        "class": "bg-g-to:0.5turn",
+        "class": "bg-g-angle:0.5turn",
         "css": "--T-g-bg-linear:0.5turn;"
       },
       {
-        "class": "bg-g-to:100grad",
+        "class": "bg-g-angle:100grad",
         "css": "--T-g-bg-linear:100grad;"
       },
       {
-        "class": "bg-g-to:$direction",
-        "css": "--T-g-bg-linear:var(--direction);"
+        "class": "bg-g-angle:$angle",
+        "css": "--T-g-bg-linear:var(--angle);"
       },
       {
         "class": "g-from:0deg",
@@ -12282,6 +12290,94 @@
       {
         "class": "bg-g-at:$at",
         "css": "--T-g-bg-at:var(--at);"
+      },
+      {
+        "class": "g-pivot:center",
+        "css": "--T-g-pivot:at center;"
+      },
+      {
+        "class": "g-pivot:top",
+        "css": "--T-g-pivot:at top;"
+      },
+      {
+        "class": "g-pivot:right",
+        "css": "--T-g-pivot:at right;"
+      },
+      {
+        "class": "g-pivot:bottom",
+        "css": "--T-g-pivot:at bottom;"
+      },
+      {
+        "class": "g-pivot:left",
+        "css": "--T-g-pivot:at left;"
+      },
+      {
+        "class": "g-pivot:top-left",
+        "css": "--T-g-pivot:at top left;"
+      },
+      {
+        "class": "g-pivot:top-right",
+        "css": "--T-g-pivot:at top right;"
+      },
+      {
+        "class": "g-pivot:bottom-left",
+        "css": "--T-g-pivot:at bottom left;"
+      },
+      {
+        "class": "g-pivot:bottom-right",
+        "css": "--T-g-pivot:at bottom right;"
+      },
+      {
+        "class": "g-pivot:[50%_75%]",
+        "css": "--T-g-pivot:at 50% 75%;"
+      },
+      {
+        "class": "g-pivot:$pivot",
+        "css": "--T-g-pivot:var(--pivot);"
+      },
+      {
+        "class": "bg-g-pivot:center",
+        "css": "--T-g-bg-pivot:at center;"
+      },
+      {
+        "class": "bg-g-pivot:top",
+        "css": "--T-g-bg-pivot:at top;"
+      },
+      {
+        "class": "bg-g-pivot:right",
+        "css": "--T-g-bg-pivot:at right;"
+      },
+      {
+        "class": "bg-g-pivot:bottom",
+        "css": "--T-g-bg-pivot:at bottom;"
+      },
+      {
+        "class": "bg-g-pivot:left",
+        "css": "--T-g-bg-pivot:at left;"
+      },
+      {
+        "class": "bg-g-pivot:top-left",
+        "css": "--T-g-bg-pivot:at top left;"
+      },
+      {
+        "class": "bg-g-pivot:top-right",
+        "css": "--T-g-bg-pivot:at top right;"
+      },
+      {
+        "class": "bg-g-pivot:bottom-left",
+        "css": "--T-g-bg-pivot:at bottom left;"
+      },
+      {
+        "class": "bg-g-pivot:bottom-right",
+        "css": "--T-g-bg-pivot:at bottom right;"
+      },
+      {
+        "class": "bg-g-pivot:[50%_75%]",
+        "css": "--T-g-bg-pivot:at 50% 75%;"
+      },
+      {
+        "class": "bg-g-pivot:$pivot",
+        "css": "--T-g-bg-pivot:var(--pivot);"
       },
       {
         "class": "g-shape:circle",
@@ -14207,7 +14303,7 @@
       },
       {
         "class": "border-g:conic",
-        "css": "border-image-source:conic-gradient(var(--T-g-border-conic,var(--T-g-conic,)) var(--T-g-border-at,var(--T-g-at,)) var(--T-g-border-in,var(--T-g-in,in oklab))var(--T-g-border-1-angle,var(--T-g-1-angle,, var(--T-g-border-1-color,var(--T-g-1-color,transparent)) var(--T-g-border-1-at-angle,var(--T-g-1-at-angle,0%))))var(--T-g-border-2-angle,var(--T-g-2-angle,))var(--T-g-border-3-angle,var(--T-g-3-angle,))var(--T-g-border-4-angle,var(--T-g-4-angle,))var(--T-g-border-5-angle,var(--T-g-5-angle,))var(--T-g-border-6-angle,var(--T-g-6-angle,))var(--T-g-border-7-angle,var(--T-g-7-angle,))var(--T-g-border-8-angle,var(--T-g-8-angle,))var(--T-g-border-9-angle,var(--T-g-9-angle,, var(--T-g-border-9-color,var(--T-g-9-color,transparent)) var(--T-g-border-9-at-angle,var(--T-g-9-at-angle,100%)))));"
+        "css": "border-image-source:conic-gradient(var(--T-g-border-conic,var(--T-g-conic,)) var(--T-g-border-pivot,var(--T-g-pivot,)) var(--T-g-border-in,var(--T-g-in,in oklab))var(--T-g-border-1-angle,var(--T-g-1-angle,, var(--T-g-border-1-color,var(--T-g-1-color,transparent)) var(--T-g-border-1-at-angle,var(--T-g-1-at-angle,0%))))var(--T-g-border-2-angle,var(--T-g-2-angle,))var(--T-g-border-3-angle,var(--T-g-3-angle,))var(--T-g-border-4-angle,var(--T-g-4-angle,))var(--T-g-border-5-angle,var(--T-g-5-angle,))var(--T-g-border-6-angle,var(--T-g-6-angle,))var(--T-g-border-7-angle,var(--T-g-7-angle,))var(--T-g-border-8-angle,var(--T-g-8-angle,))var(--T-g-border-9-angle,var(--T-g-9-angle,, var(--T-g-border-9-color,var(--T-g-9-color,transparent)) var(--T-g-border-9-at-angle,var(--T-g-9-at-angle,100%)))));"
       },
       {
         "class": "border-g:repeating-linear",
@@ -14219,7 +14315,7 @@
       },
       {
         "class": "border-g:repeating-conic",
-        "css": "border-image-source:repeating-conic-gradient(var(--T-g-border-conic,var(--T-g-conic,)) var(--T-g-border-at,var(--T-g-at,)) var(--T-g-border-in,var(--T-g-in,in oklab))var(--T-g-border-1-angle,var(--T-g-1-angle,, var(--T-g-border-1-color,var(--T-g-1-color,transparent)) var(--T-g-border-1-at-angle,var(--T-g-1-at-angle,0%))))var(--T-g-border-2-angle,var(--T-g-2-angle,))var(--T-g-border-3-angle,var(--T-g-3-angle,))var(--T-g-border-4-angle,var(--T-g-4-angle,))var(--T-g-border-5-angle,var(--T-g-5-angle,))var(--T-g-border-6-angle,var(--T-g-6-angle,))var(--T-g-border-7-angle,var(--T-g-7-angle,))var(--T-g-border-8-angle,var(--T-g-8-angle,))var(--T-g-border-9-angle,var(--T-g-9-angle,, var(--T-g-border-9-color,var(--T-g-9-color,transparent)) var(--T-g-border-9-at-angle,var(--T-g-9-at-angle,100%)))));"
+        "css": "border-image-source:repeating-conic-gradient(var(--T-g-border-conic,var(--T-g-conic,)) var(--T-g-border-pivot,var(--T-g-pivot,)) var(--T-g-border-in,var(--T-g-in,in oklab))var(--T-g-border-1-angle,var(--T-g-1-angle,, var(--T-g-border-1-color,var(--T-g-1-color,transparent)) var(--T-g-border-1-at-angle,var(--T-g-1-at-angle,0%))))var(--T-g-border-2-angle,var(--T-g-2-angle,))var(--T-g-border-3-angle,var(--T-g-3-angle,))var(--T-g-border-4-angle,var(--T-g-4-angle,))var(--T-g-border-5-angle,var(--T-g-5-angle,))var(--T-g-border-6-angle,var(--T-g-6-angle,))var(--T-g-border-7-angle,var(--T-g-7-angle,))var(--T-g-border-8-angle,var(--T-g-8-angle,))var(--T-g-border-9-angle,var(--T-g-9-angle,, var(--T-g-border-9-color,var(--T-g-9-color,transparent)) var(--T-g-border-9-at-angle,var(--T-g-9-at-angle,100%)))));"
       },
       {
         "class": "border-g-to:top",
@@ -14254,28 +14350,32 @@
         "css": "--T-g-border-linear:to bottom right;"
       },
       {
-        "class": "border-g-to:0deg",
+        "class": "border-g-to:$to",
+        "css": "--T-g-border-linear:var(--to);"
+      },
+      {
+        "class": "border-g-angle:0deg",
         "css": "--T-g-border-linear:0deg;"
       },
       {
-        "class": "border-g-to:45deg",
+        "class": "border-g-angle:45deg",
         "css": "--T-g-border-linear:45deg;"
       },
       {
-        "class": "border-g-to:-45deg",
+        "class": "border-g-angle:-45deg",
         "css": "--T-g-border-linear:-45deg;"
       },
       {
-        "class": "border-g-to:0.5turn",
+        "class": "border-g-angle:0.5turn",
         "css": "--T-g-border-linear:0.5turn;"
       },
       {
-        "class": "border-g-to:100grad",
+        "class": "border-g-angle:100grad",
         "css": "--T-g-border-linear:100grad;"
       },
       {
-        "class": "border-g-to:$direction",
-        "css": "--T-g-border-linear:var(--direction);"
+        "class": "border-g-angle:$angle",
+        "css": "--T-g-border-linear:var(--angle);"
       },
       {
         "class": "border-g-from:0deg",
@@ -14344,6 +14444,50 @@
       {
         "class": "border-g-at:$at",
         "css": "--T-g-border-at:var(--at);"
+      },
+      {
+        "class": "border-g-pivot:center",
+        "css": "--T-g-border-pivot:at center;"
+      },
+      {
+        "class": "border-g-pivot:top",
+        "css": "--T-g-border-pivot:at top;"
+      },
+      {
+        "class": "border-g-pivot:right",
+        "css": "--T-g-border-pivot:at right;"
+      },
+      {
+        "class": "border-g-pivot:bottom",
+        "css": "--T-g-border-pivot:at bottom;"
+      },
+      {
+        "class": "border-g-pivot:left",
+        "css": "--T-g-border-pivot:at left;"
+      },
+      {
+        "class": "border-g-pivot:top-left",
+        "css": "--T-g-border-pivot:at top left;"
+      },
+      {
+        "class": "border-g-pivot:top-right",
+        "css": "--T-g-border-pivot:at top right;"
+      },
+      {
+        "class": "border-g-pivot:bottom-left",
+        "css": "--T-g-border-pivot:at bottom left;"
+      },
+      {
+        "class": "border-g-pivot:bottom-right",
+        "css": "--T-g-border-pivot:at bottom right;"
+      },
+      {
+        "class": "border-g-pivot:[50%_75%]",
+        "css": "--T-g-border-pivot:at 50% 75%;"
+      },
+      {
+        "class": "border-g-pivot:$pivot",
+        "css": "--T-g-border-pivot:var(--pivot);"
       },
       {
         "class": "border-g-shape:circle",
@@ -15313,7 +15457,7 @@
       },
       {
         "class": "mask-g:conic",
-        "css": "mask-image:conic-gradient(var(--T-g-mask-conic,var(--T-g-conic,)) var(--T-g-mask-at,var(--T-g-at,)) var(--T-g-mask-in,var(--T-g-in,in oklab))var(--T-g-mask-1-angle,var(--T-g-1-angle,, var(--T-g-mask-1-color,var(--T-g-1-color,transparent)) var(--T-g-mask-1-at-angle,var(--T-g-1-at-angle,0%))))var(--T-g-mask-2-angle,var(--T-g-2-angle,))var(--T-g-mask-3-angle,var(--T-g-3-angle,))var(--T-g-mask-4-angle,var(--T-g-4-angle,))var(--T-g-mask-5-angle,var(--T-g-5-angle,))var(--T-g-mask-6-angle,var(--T-g-6-angle,))var(--T-g-mask-7-angle,var(--T-g-7-angle,))var(--T-g-mask-8-angle,var(--T-g-8-angle,))var(--T-g-mask-9-angle,var(--T-g-9-angle,, var(--T-g-mask-9-color,var(--T-g-9-color,transparent)) var(--T-g-mask-9-at-angle,var(--T-g-9-at-angle,100%)))));"
+        "css": "mask-image:conic-gradient(var(--T-g-mask-conic,var(--T-g-conic,)) var(--T-g-mask-pivot,var(--T-g-pivot,)) var(--T-g-mask-in,var(--T-g-in,in oklab))var(--T-g-mask-1-angle,var(--T-g-1-angle,, var(--T-g-mask-1-color,var(--T-g-1-color,transparent)) var(--T-g-mask-1-at-angle,var(--T-g-1-at-angle,0%))))var(--T-g-mask-2-angle,var(--T-g-2-angle,))var(--T-g-mask-3-angle,var(--T-g-3-angle,))var(--T-g-mask-4-angle,var(--T-g-4-angle,))var(--T-g-mask-5-angle,var(--T-g-5-angle,))var(--T-g-mask-6-angle,var(--T-g-6-angle,))var(--T-g-mask-7-angle,var(--T-g-7-angle,))var(--T-g-mask-8-angle,var(--T-g-8-angle,))var(--T-g-mask-9-angle,var(--T-g-9-angle,, var(--T-g-mask-9-color,var(--T-g-9-color,transparent)) var(--T-g-mask-9-at-angle,var(--T-g-9-at-angle,100%)))));"
       },
       {
         "class": "mask-g-to:top",
@@ -15348,28 +15492,32 @@
         "css": "--T-g-mask-linear:to bottom right;"
       },
       {
-        "class": "mask-g-to:0deg",
+        "class": "mask-g-to:$to",
+        "css": "--T-g-mask-linear:var(--to);"
+      },
+      {
+        "class": "mask-g-angle:0deg",
         "css": "--T-g-mask-linear:0deg;"
       },
       {
-        "class": "mask-g-to:45deg",
+        "class": "mask-g-angle:45deg",
         "css": "--T-g-mask-linear:45deg;"
       },
       {
-        "class": "mask-g-to:-45deg",
+        "class": "mask-g-angle:-45deg",
         "css": "--T-g-mask-linear:-45deg;"
       },
       {
-        "class": "mask-g-to:0.5turn",
+        "class": "mask-g-angle:0.5turn",
         "css": "--T-g-mask-linear:0.5turn;"
       },
       {
-        "class": "mask-g-to:100grad",
+        "class": "mask-g-angle:100grad",
         "css": "--T-g-mask-linear:100grad;"
       },
       {
-        "class": "mask-g-to:$direction",
-        "css": "--T-g-mask-linear:var(--direction);"
+        "class": "mask-g-angle:$angle",
+        "css": "--T-g-mask-linear:var(--angle);"
       },
       {
         "class": "mask-g-from:0deg",
@@ -15438,6 +15586,50 @@
       {
         "class": "mask-g-at:$at",
         "css": "--T-g-mask-at:var(--at);"
+      },
+      {
+        "class": "mask-g-pivot:center",
+        "css": "--T-g-mask-pivot:at center;"
+      },
+      {
+        "class": "mask-g-pivot:top",
+        "css": "--T-g-mask-pivot:at top;"
+      },
+      {
+        "class": "mask-g-pivot:right",
+        "css": "--T-g-mask-pivot:at right;"
+      },
+      {
+        "class": "mask-g-pivot:bottom",
+        "css": "--T-g-mask-pivot:at bottom;"
+      },
+      {
+        "class": "mask-g-pivot:left",
+        "css": "--T-g-mask-pivot:at left;"
+      },
+      {
+        "class": "mask-g-pivot:top-left",
+        "css": "--T-g-mask-pivot:at top left;"
+      },
+      {
+        "class": "mask-g-pivot:top-right",
+        "css": "--T-g-mask-pivot:at top right;"
+      },
+      {
+        "class": "mask-g-pivot:bottom-left",
+        "css": "--T-g-mask-pivot:at bottom left;"
+      },
+      {
+        "class": "mask-g-pivot:bottom-right",
+        "css": "--T-g-mask-pivot:at bottom right;"
+      },
+      {
+        "class": "mask-g-pivot:[50%_75%]",
+        "css": "--T-g-mask-pivot:at 50% 75%;"
+      },
+      {
+        "class": "mask-g-pivot:$pivot",
+        "css": "--T-g-mask-pivot:var(--pivot);"
       },
       {
         "class": "mask-g-shape:circle",

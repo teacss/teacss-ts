@@ -17,7 +17,8 @@ This folder stores durable project notes explicitly requested by the user or dis
 - [Standard Rule Authoring Order](standard-rule-authoring-order.md): preset-standard rule files should list bare values first, static rules next, and dynamic matchers last.
 - [Gradient stops use explicit fields](gradient-stop-explicit-fields.md): generated gradients use indexes `1…9`, explicit color/position/angle fields, and `g-<index>:none` deactivation.
 - [Mask stops use fixed indexes and explicit setup fields](mask-stop-explicit-fields.md): edge masks use `1/9`; typed masks use `1/5/9`, explicit `to/shape/from` setup, bracket-only complete slot arguments, and no typed stop aliases.
-- [Linear gradient direction uses `g-to`](gradient-linear-direction.md): side/corner and angle directions share one `g-to:*` component; the standalone `g-angle:*` component is removed.
+- [Linear gradient direction uses `g-to` and `g-angle`](gradient-linear-direction.md): side/corner and angle directions have explicit components that share one merge state.
+- [Generated gradient centers use `g-at` and `g-pivot`](gradient-at-pivot.md): radial and conic centers have separate components and internal states.
 - [Mask Border Not Provided](mask-border-not-provided.md): mask-border utilities are not provided because Chromium lacks standard property support.
 - [Chromium-unsupported properties are not provided](chromium-unsupported-properties-not-provided.md): utilities for explicitly unsupported or removed Chrome properties are excluded until interoperable browser support exists.
 - [Chromium property review decisions](chromium-supported-properties-planned.md): records which multicol and gap-decoration properties are implemented or intentionally not provided.

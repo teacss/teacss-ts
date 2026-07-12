@@ -63,6 +63,11 @@ function resolveComponentVariable(value: string, isValidFallback: (fragment: str
 export function resolveGradientToComponent(value: string): string | undefined {
   if (value[0] === "$") return resolveComponentVariable(value, (fragment) => angleRE.test(fragment) || hasDirective(fragment, "to"));
   if (angleRE.test(value)) return value;
+  return resolveGradientSideComponent(value);
+}
+
+export function resolveGradientSideComponent(value: string): string | undefined {
+  if (value[0] === "$") return resolveComponentVariable(value, (fragment) => hasDirective(fragment, "to"));
   const placement = h.placement(value);
   if (placement == null || placement === "center") return;
   return resolveGradientDirective("to", value);
@@ -75,7 +80,7 @@ export function resolveGradientFromComponent(value: string): string | undefined 
 }
 
 export function resolveGradientAngleValue(value: string): string | undefined {
-  const isValid = (fragment: string, arbitrary: boolean) => (arbitrary ? fragment.trim().length > 0 && !/(?:^|\s)(?:from|at|in)(?=\s|$)/.test(fragment) : angleRE.test(fragment));
+  const isValid = (fragment: string, arbitrary: boolean) => (arbitrary ? fragment.trim().length > 0 && !/(?:^|\s)(?:to|from|at|in)(?=\s|$)/.test(fragment) : angleRE.test(fragment));
   if (value[0] === "$") return resolveComponentVariable(value, isValid);
   const arbitrary = h.bracket(value);
   const angle = arbitrary ?? value;

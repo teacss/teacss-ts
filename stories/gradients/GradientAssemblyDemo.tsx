@@ -62,7 +62,7 @@ const pages: Record<GradientPage["property"], GradientPage> = {
     intro: "Generated background gradients use `bg-g:*` for the image type and `bg-g-*` for background-only overrides. Shared `g-*` components and stops are documented in common-gradient.",
     referenceNote: "Background gradient types plus bg-g-* component and indexed-stop overrides.",
     sourceHint:
-      "bg-g:linear bg-g:radial bg-g:conic bg-g:repeating-linear bg-g:repeating-radial bg-g:repeating-conic bg-g-to:left bg-g-from:45deg bg-g-at:top-right bg-g-shape:circle bg-g-in:oklch-longer bg-g-1-color:teal-500 bg-g-1-color:cyan-500 bg-g-5-position:100% bg-g-5-angle:180deg bg-g-5:none bg-g-9-color:amber-400 bg-g-9-color:pink-600",
+      "bg-g:linear bg-g:radial bg-g:conic bg-g:repeating-linear bg-g:repeating-radial bg-g:repeating-conic bg-g-to:left bg-g-angle:45deg bg-g-from:45deg bg-g-at:top-right bg-g-pivot:top-right bg-g-shape:circle bg-g-in:oklch-longer bg-g-1-color:teal-500 bg-g-1-color:cyan-500 bg-g-5-position:100% bg-g-5-angle:180deg bg-g-5:none bg-g-9-color:amber-400 bg-g-9-color:pink-600",
   },
   "border-gradient": {
     property: "border-gradient",
@@ -71,7 +71,7 @@ const pages: Record<GradientPage["property"], GradientPage> = {
     intro: "Generated border gradients use `border-g:*` for `border-image-source` and `border-g-*` for border-only overrides. Shared `g-*` components and stops are documented in common-gradient. Add border width/style tokens to make the border visible.",
     referenceNote: "Border gradient types plus border-g-* component and indexed-stop overrides.",
     sourceHint:
-      "border-g:linear border-g:radial border-g:conic border-g:repeating-linear border-g:repeating-radial border-g:repeating-conic border-g-to:left border-g-from:45deg border-g-at:top-right border-g-shape:circle border-g-in:oklch-longer border-g-1-color:teal-500 border-g-1-color:cyan-500 border-g-5-position:100% border-g-5-angle:180deg border-g-5:none border-g-9-color:amber-400 border-g-9-color:pink-600",
+      "border-g:linear border-g:radial border-g:conic border-g:repeating-linear border-g:repeating-radial border-g:repeating-conic border-g-to:left border-g-angle:45deg border-g-from:45deg border-g-at:top-right border-g-pivot:top-right border-g-shape:circle border-g-in:oklch-longer border-g-1-color:teal-500 border-g-1-color:cyan-500 border-g-5-position:100% border-g-5-angle:180deg border-g-5:none border-g-9-color:amber-400 border-g-9-color:pink-600",
   },
 };
 
@@ -138,8 +138,8 @@ function baseSamples(page: GradientPage): GradientSample[] {
   return [
     { className: `${prefix}:linear g-to:right g-1-color:teal-500 g-9-color:pink-500`, children: "linear" },
     { className: `${prefix}:radial g-shape:circle g-at:center g-1-color:cyan-500 g-9-color:slate-950`, children: "radial" },
-    { className: `${prefix}:conic g-from:90deg g-at:center g-1-color:teal-500 g-1-angle:0deg g-9-color:pink-500 g-9-angle:360deg`, children: "conic" },
-    { className: `${prefix}:repeating-linear g-to:45deg g-1-color:teal-500 g-5-color:cyan-400 g-5-position:35% g-9-color:pink-500 g-9-position:70%`, children: "repeating linear" },
+    { className: `${prefix}:conic g-from:90deg g-pivot:center g-1-color:teal-500 g-1-angle:0deg g-9-color:pink-500 g-9-angle:360deg`, children: "conic" },
+    { className: `${prefix}:repeating-linear g-angle:45deg g-1-color:teal-500 g-5-color:cyan-400 g-5-position:35% g-9-color:pink-500 g-9-position:70%`, children: "repeating linear" },
     { className: repeatingRadial, children: "repeating radial" },
     { className: `${prefix}:repeating-conic g-from:45deg g-in:oklch-longer g-1-color:teal-500 g-1-angle:0deg g-5-color:amber-400 g-5-angle:120deg g-9-color:pink-600 g-9-angle:240deg`, children: "repeating conic" },
   ];
@@ -150,13 +150,13 @@ function sharedComponentSamples(): GradientSample[] {
     { className: "bg-g:linear border-g:linear g-to:right g-1-color:teal-500 g-9-color:pink-500", children: "shared linear" },
     { className: "bg-g:linear border-g:linear mask-g:linear g-to:right g-1-color:white g-9-color:transparent", children: "shared across three surfaces" },
     { className: "bg-g:radial border-g:radial g-shape:[40px_60%] g-at:[50%_75%] g-1-color:white g-9-color:teal-900", children: "shared radial" },
-    { className: "bg-g:conic border-g:conic g-from:0.5turn g-at:top-right g-1-color:cyan-500 g-1-angle:0deg g-9-color:pink-600 g-9-angle:360deg", children: "shared conic" },
-    { className: "bg-g:linear border-g:conic g-to:45deg g-from:90deg g-at:center g-1-color:teal-500 g-1-position:0% g-1-angle:0deg g-9-color:pink-500 g-9-position:100% g-9-angle:360deg", children: "different surface types" },
-    { className: "bg-g:linear border-g:linear g-to:$direction|[to_right] g-1-color:teal-500 g-9-color:pink-500", children: "variable direction" },
-    { className: "bg-g:conic border-g:conic g-from:$from|[from_45deg] g-at:center g-1-color:cyan-500 g-1-angle:0deg g-9-color:pink-600 g-9-angle:360deg", children: "variable conic start" },
+    { className: "bg-g:conic border-g:conic g-from:0.5turn g-pivot:top-right g-1-color:cyan-500 g-1-angle:0deg g-9-color:pink-600 g-9-angle:360deg", children: "shared conic" },
+    { className: "bg-g:linear border-g:conic g-angle:45deg g-from:90deg g-pivot:center g-1-color:teal-500 g-1-position:0% g-1-angle:0deg g-9-color:pink-500 g-9-position:100% g-9-angle:360deg", children: "different surface types" },
+    { className: "bg-g:linear border-g:linear g-to:$to|[to_right] g-1-color:teal-500 g-9-color:pink-500", children: "variable direction" },
+    { className: "bg-g:conic border-g:conic g-from:$from|[from_45deg] g-pivot:$pivot|[at_center] g-1-color:cyan-500 g-1-angle:0deg g-9-color:pink-600 g-9-angle:360deg", children: "variable conic start / pivot" },
     { className: "bg-g:radial border-g:radial g-shape:circle g-at:$at|[at_center] g-1-color:white g-9-color:teal-900", children: "variable center" },
     { className: "bg-g:radial border-g:radial g-shape:$shape|[circle_closest-side] g-at:center g-1-color:cyan-400 g-9-color:slate-950", children: "variable shape / size" },
-    { className: "bg-g:linear border-g:linear g-to:45deg g-in:$in|[in_oklch_longer_hue] g-1-color:teal-500 g-9-color:pink-600", children: "variable interpolation" },
+    { className: "bg-g:linear border-g:linear g-angle:45deg g-in:$in|[in_oklch_longer_hue] g-1-color:teal-500 g-9-color:pink-600", children: "variable interpolation" },
   ];
 }
 
@@ -174,9 +174,9 @@ function surfaceComponentOverrideSamples(page: GradientPage): GradientSample[] {
   const prefix = page.typePrefix;
   return [
     { className: `${prefix}:linear g-to:right ${scopeToken(page, "g-to:left")} g-1-color:teal-500 g-9-color:pink-500`, children: "linear direction" },
-    { className: `${prefix}:conic g-from:0deg ${scopeToken(page, "g-from:45deg")} g-at:center g-1-color:teal-500 g-1-angle:0deg g-9-color:pink-600 g-9-angle:360deg`, children: "conic start" },
+    { className: `${prefix}:conic g-from:0deg ${scopeToken(page, "g-from:45deg")} g-pivot:center ${scopeToken(page, "g-pivot:top-right")} g-1-color:teal-500 g-1-angle:0deg g-9-color:pink-600 g-9-angle:360deg`, children: "conic start / pivot" },
     { className: `${prefix}:radial g-shape:ellipse ${scopeToken(page, "g-shape:circle")} g-at:center ${scopeToken(page, "g-at:top-right")} g-1-color:white g-9-color:teal-900`, children: "radial geometry" },
-    { className: `${prefix}:linear g-in:oklab ${scopeToken(page, "g-in:oklch-longer")} g-to:45deg g-1-color:teal-500 g-9-color:pink-600`, children: "color interpolation" },
+    { className: `${prefix}:linear g-angle:0deg ${scopeToken(page, "g-angle:45deg")} g-in:oklab ${scopeToken(page, "g-in:oklch-longer")} g-1-color:teal-500 g-9-color:pink-600`, children: "linear angle / interpolation" },
   ];
 }
 
@@ -194,17 +194,17 @@ function maskTypeSamples(): GradientSample[] {
   return [
     { className: "mask-g:linear g-to:right g-1-color:black g-9-color:transparent", children: "linear mask" },
     { className: "mask-g:radial g-shape:circle g-at:center g-1-color:black g-9-color:transparent", children: "radial mask" },
-    { className: "mask-g:conic g-from:90deg g-at:center g-1-color:black g-1-angle:0deg g-9-color:transparent g-9-angle:360deg", children: "conic mask" },
-    { className: "mask-g:linear g-to:45deg g-1-color:transparent g-5-color:black g-5-position:50% g-9-color:transparent", children: "indexed mask stops" },
+    { className: "mask-g:conic g-from:90deg g-pivot:center g-1-color:black g-1-angle:0deg g-9-color:transparent g-9-angle:360deg", children: "conic mask" },
+    { className: "mask-g:linear g-angle:45deg g-1-color:transparent g-5-color:black g-5-position:50% g-9-color:transparent", children: "indexed mask stops" },
   ];
 }
 
 function maskComponentOverrideSamples(): GradientSample[] {
   return [
     { className: "mask-g:linear g-to:right mask-g-to:left g-1-color:black g-9-color:transparent", children: "linear direction" },
-    { className: "mask-g:conic g-from:0deg mask-g-from:45deg g-at:center g-1-color:black g-1-angle:0deg g-9-color:transparent g-9-angle:360deg", children: "conic start" },
+    { className: "mask-g:conic g-from:0deg mask-g-from:45deg g-pivot:center mask-g-pivot:top-right g-1-color:black g-1-angle:0deg g-9-color:transparent g-9-angle:360deg", children: "conic start / pivot" },
     { className: "mask-g:radial g-shape:ellipse mask-g-shape:circle g-at:center mask-g-at:top-right g-1-color:black g-9-color:transparent", children: "radial geometry" },
-    { className: "mask-g:linear g-in:oklab mask-g-in:oklch-longer g-to:45deg g-1-color:black g-9-color:transparent", children: "color interpolation" },
+    { className: "mask-g:linear g-angle:0deg mask-g-angle:45deg g-in:oklab mask-g-in:oklch-longer g-1-color:black g-9-color:transparent", children: "linear angle / interpolation" },
   ];
 }
 
@@ -275,9 +275,11 @@ function maskExampleGroups(): readonly CoreExampleGroup<GradientSample>[] {
 function gradientGuidance(value: string, className: string) {
   const sharedClassName = className.replace(/^(?:bg|border|mask)-(?=g-)/, "");
   if (className.startsWith("bg-g:") || className.startsWith("border-g:") || className.startsWith("mask-g:")) return `Selects the generated gradient type ${value}.`;
-  if (sharedClassName.startsWith("g-to")) return value.startsWith("$") ? `Reads a complete linear direction fragment from ${value}, such as to right or 45deg.` : `Sets the linear direction to ${value}.`;
+  if (sharedClassName.startsWith("g-to")) return value.startsWith("$") ? `Reads a complete linear side/corner fragment from ${value}, including the to keyword.` : `Sets the linear side/corner direction to ${value}.`;
+  if (sharedClassName.startsWith("g-angle")) return value.startsWith("$") ? `Reads a linear angle fragment from ${value}.` : `Sets the linear angle to ${value}.`;
   if (sharedClassName.startsWith("g-from")) return value.startsWith("$") ? `Reads a complete conic start fragment from ${value}, including the from keyword.` : `Sets the conic start angle to ${value}.`;
-  if (sharedClassName.startsWith("g-at")) return value.startsWith("$") ? `Reads a complete center-position fragment from ${value}, including the at keyword.` : `Sets the radial or conic center position to ${value}.`;
+  if (sharedClassName.startsWith("g-at")) return value.startsWith("$") ? `Reads a complete radial center-position fragment from ${value}, including the at keyword.` : `Sets the radial center position to ${value}.`;
+  if (sharedClassName.startsWith("g-pivot")) return value.startsWith("$") ? `Reads a complete conic pivot-position fragment from ${value}, including the at keyword.` : `Sets the conic pivot position to ${value}.`;
   if (sharedClassName.startsWith("g-shape")) return value.startsWith("$") ? `Reads a radial shape/size fragment from ${value}; at and in belong to separate components.` : `Sets the radial shape/size fragment to ${value}.`;
   if (sharedClassName.startsWith("g-in")) return value.startsWith("$") ? `Reads a complete interpolation fragment from ${value}, including the in keyword.` : `Sets gradient interpolation to ${value}.`;
   if (/^g-\d-color/.test(sharedClassName)) return `Sets this stop color to ${value}.`;
@@ -304,7 +306,7 @@ function rowUsesAnyScope(row: GeneratedGuidanceRow) {
 
 function sharedTokenReference() {
   const rows = rowsFor(pages["background-gradient"]);
-  const sharedComponentRows = rows.filter((row) => rowStarts(row, ["g-to", "g-from", "g-at", "g-shape", "g-in"]) && !rowUsesAnyScope(row));
+  const sharedComponentRows = rows.filter((row) => rowStarts(row, ["g-to", "g-angle", "g-from", "g-at", "g-pivot", "g-shape", "g-in"]) && !rowUsesAnyScope(row));
   const sharedStopRows = rows.filter((row) => /^g-\d(?:-(?:color|position|angle))?:/.test(row.className));
   const groups: RuleReferenceGroup[] = [
     {
@@ -312,9 +314,11 @@ function sharedTokenReference() {
       dataValue: "shared-gradient-components",
       rows: [],
       sections: [
-        { title: "Linear direction · g-to", dataValue: "linear-direction", rows: referenceRows(sharedComponentRows.filter((row) => rowStarts(row, ["g-to"]))) },
+        { title: "Linear side / corner · g-to", dataValue: "linear-to", rows: referenceRows(sharedComponentRows.filter((row) => rowStarts(row, ["g-to"]))) },
+        { title: "Linear angle · g-angle", dataValue: "linear-angle", rows: referenceRows(sharedComponentRows.filter((row) => rowStarts(row, ["g-angle"]))) },
         { title: "Radial shape / size · g-shape", dataValue: "radial-shape-size", rows: referenceRows(sharedComponentRows.filter((row) => rowStarts(row, ["g-shape"]))) },
-        { title: "Radial / conic position · g-at", dataValue: "radial-conic-position", rows: referenceRows(sharedComponentRows.filter((row) => rowStarts(row, ["g-at"]))) },
+        { title: "Radial position · g-at", dataValue: "radial-position", rows: referenceRows(sharedComponentRows.filter((row) => rowStarts(row, ["g-at"]))) },
+        { title: "Conic pivot · g-pivot", dataValue: "conic-pivot", rows: referenceRows(sharedComponentRows.filter((row) => rowStarts(row, ["g-pivot"]))) },
         { title: "Conic start angle · g-from", dataValue: "conic-start-angle", rows: referenceRows(sharedComponentRows.filter((row) => rowStarts(row, ["g-from"]))) },
         { title: "Color interpolation · g-in", dataValue: "color-interpolation", rows: referenceRows(sharedComponentRows.filter((row) => rowStarts(row, ["g-in"]))) },
       ],
@@ -338,7 +342,7 @@ function sharedTokenReference() {
 function surfaceTokenReference(page: GradientPage) {
   const rows = rowsFor(page);
   const typeRows = rows.filter((row) => row.className.startsWith(`${page.typePrefix}:`));
-  const scopedComponentRows = rows.filter((row) => rowStarts(row, [`${page.scope}-g-to`, `${page.scope}-g-from`, `${page.scope}-g-at`, `${page.scope}-g-shape`, `${page.scope}-g-in`]) && rowUsesScope(row, page.scope));
+  const scopedComponentRows = rows.filter((row) => rowStarts(row, [`${page.scope}-g-to`, `${page.scope}-g-angle`, `${page.scope}-g-from`, `${page.scope}-g-at`, `${page.scope}-g-pivot`, `${page.scope}-g-shape`, `${page.scope}-g-in`]) && rowUsesScope(row, page.scope));
   const scopedStopRows = rows.filter((row) => /^(?:bg|border)-g-\d(?:-(?:color|position|angle))?:/.test(row.className) && rowUsesScope(row, page.scope));
   const groups: RuleReferenceGroup[] = [
     {
@@ -355,9 +359,11 @@ function surfaceTokenReference(page: GradientPage) {
       dataValue: `${page.scope}-component-overrides`,
       rows: [],
       sections: [
-        { title: `Linear direction · ${page.scope}-g-to`, dataValue: `${page.scope}-linear-direction`, rows: referenceRows(scopedComponentRows.filter((row) => rowStarts(row, [`${page.scope}-g-to`]))) },
+        { title: `Linear side / corner · ${page.scope}-g-to`, dataValue: `${page.scope}-linear-to`, rows: referenceRows(scopedComponentRows.filter((row) => rowStarts(row, [`${page.scope}-g-to`]))) },
+        { title: `Linear angle · ${page.scope}-g-angle`, dataValue: `${page.scope}-linear-angle`, rows: referenceRows(scopedComponentRows.filter((row) => rowStarts(row, [`${page.scope}-g-angle`]))) },
         { title: `Radial shape / size · ${page.scope}-g-shape`, dataValue: `${page.scope}-radial-shape-size`, rows: referenceRows(scopedComponentRows.filter((row) => rowStarts(row, [`${page.scope}-g-shape`]))) },
-        { title: `Radial / conic position · ${page.scope}-g-at`, dataValue: `${page.scope}-radial-conic-position`, rows: referenceRows(scopedComponentRows.filter((row) => rowStarts(row, [`${page.scope}-g-at`]))) },
+        { title: `Radial position · ${page.scope}-g-at`, dataValue: `${page.scope}-radial-position`, rows: referenceRows(scopedComponentRows.filter((row) => rowStarts(row, [`${page.scope}-g-at`]))) },
+        { title: `Conic pivot · ${page.scope}-g-pivot`, dataValue: `${page.scope}-conic-pivot`, rows: referenceRows(scopedComponentRows.filter((row) => rowStarts(row, [`${page.scope}-g-pivot`]))) },
         { title: `Conic start angle · ${page.scope}-g-from`, dataValue: `${page.scope}-conic-start-angle`, rows: referenceRows(scopedComponentRows.filter((row) => rowStarts(row, [`${page.scope}-g-from`]))) },
         { title: `Color interpolation · ${page.scope}-g-in`, dataValue: `${page.scope}-color-interpolation`, rows: referenceRows(scopedComponentRows.filter((row) => rowStarts(row, [`${page.scope}-g-in`]))) },
       ],
@@ -381,7 +387,7 @@ function surfaceTokenReference(page: GradientPage) {
 function maskTokenReference() {
   const rows = rowsForGeneratedGuidance(gradientsTable, "mask-gradient", gradientGuidance);
   const typeRows = rows.filter((row) => row.className.startsWith("mask-g:"));
-  const componentRows = rows.filter((row) => rowStarts(row, ["mask-g-to", "mask-g-from", "mask-g-at", "mask-g-shape", "mask-g-in"]));
+  const componentRows = rows.filter((row) => rowStarts(row, ["mask-g-to", "mask-g-angle", "mask-g-from", "mask-g-at", "mask-g-pivot", "mask-g-shape", "mask-g-in"]));
   const stopRows = rows.filter((row) => /^mask-g-\d(?:-(?:color|position|angle))?:/.test(row.className));
   const groups: RuleReferenceGroup[] = [
     {
@@ -395,9 +401,11 @@ function maskTokenReference() {
       dataValue: "mask-component-overrides",
       rows: [],
       sections: [
-        { title: "Linear direction · mask-g-to", dataValue: "mask-linear-direction", rows: referenceRows(componentRows.filter((row) => rowStarts(row, ["mask-g-to"]))) },
+        { title: "Linear side / corner · mask-g-to", dataValue: "mask-linear-to", rows: referenceRows(componentRows.filter((row) => rowStarts(row, ["mask-g-to"]))) },
+        { title: "Linear angle · mask-g-angle", dataValue: "mask-linear-angle", rows: referenceRows(componentRows.filter((row) => rowStarts(row, ["mask-g-angle"]))) },
         { title: "Radial shape / size · mask-g-shape", dataValue: "mask-radial-shape-size", rows: referenceRows(componentRows.filter((row) => rowStarts(row, ["mask-g-shape"]))) },
-        { title: "Radial / conic position · mask-g-at", dataValue: "mask-radial-conic-position", rows: referenceRows(componentRows.filter((row) => rowStarts(row, ["mask-g-at"]))) },
+        { title: "Radial position · mask-g-at", dataValue: "mask-radial-position", rows: referenceRows(componentRows.filter((row) => rowStarts(row, ["mask-g-at"]))) },
+        { title: "Conic pivot · mask-g-pivot", dataValue: "mask-conic-pivot", rows: referenceRows(componentRows.filter((row) => rowStarts(row, ["mask-g-pivot"]))) },
         { title: "Conic start angle · mask-g-from", dataValue: "mask-conic-start-angle", rows: referenceRows(componentRows.filter((row) => rowStarts(row, ["mask-g-from"]))) },
         { title: "Color interpolation · mask-g-in", dataValue: "mask-color-interpolation", rows: referenceRows(componentRows.filter((row) => rowStarts(row, ["mask-g-in"]))) },
       ],
@@ -476,7 +484,7 @@ export function MaskGradientDemo() {
         listAttribute="data-mask-gradient-example-list"
         renderSamples={(group) => <MaskGradientSamples samples={group.samples} />}
         rowAttribute="data-mask-gradient-example-row"
-        sourceHint="mask-g:linear mask-g:radial mask-g:conic mask-g-to:left mask-g-from:45deg mask-g-shape:circle mask-g-at:top-right mask-g-in:oklch-longer mask-g-1-color:transparent mask-g-5-position:100% mask-g-5-angle:180deg mask-g-5:none mask-g-9-color:black"
+        sourceHint="mask-g:linear mask-g:radial mask-g:conic mask-g-to:left mask-g-angle:45deg mask-g-from:45deg mask-g-shape:circle mask-g-at:top-right mask-g-pivot:top-right mask-g-in:oklch-longer mask-g-1-color:transparent mask-g-5-position:100% mask-g-5-angle:180deg mask-g-5:none mask-g-9-color:black"
       />
     </DemoCanvasWithReference>
   );

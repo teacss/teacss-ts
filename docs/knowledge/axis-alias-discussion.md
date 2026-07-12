@@ -572,6 +572,8 @@ g-to:right
 border-g-to:bottom-right
 bg-g-at:top-left
 border-g-at:left
+bg-g-pivot:top-left
+border-g-pivot:left
 
 mask-radial-at:top
 mask-conic-at:bottom-right
@@ -597,6 +599,7 @@ position-try:flip-block
 g-to:r
 border-g-to:br
 bg-g-at:tl
+bg-g-pivot:tl
 mask-radial-at:t
 bg-position:ss
 object-position:t

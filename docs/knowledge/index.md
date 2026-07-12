@@ -17,6 +17,6 @@
 - [词汇表](vocabulary.md):`presetStandard` 工具词汇的详细参考。
 - [方向码词典](direction-codes.md):集中记录 physical side、logical axis、logical edge 的短码边界,包括 `t/r/b/l`、`x/y` 和 `s/e/u/n` 约定。
 - [x/y 轴向别名与家族局部语义](axis-alias-discussion.md):方向缩写重新讨论草案,尚未定稿或切分成 specs。
-- [Generated gradient type-specific component](gradient-type-specific-components-discussion.md):讨论以 `g-linear-*`、`g-radial-*`、`g-conic-*` 明确 gradient head component、grammar 与 state ownership；当前未批准、未实施。
+- [Generated gradient component conflict 边界](gradient-component-conflict-boundary.md):记录 `g-to` / `g-angle` 与 `g-at` / `g-pivot` 的 grammar、state、merge、surface override 和 breaking migration 边界。
 - [Rule inset component 边界](rule-inset-component-boundary.md):记录 cap/junction shorthand、完整 `junction` 拼写和不提供 component endpoint 细分的决定。
 - [Tailwind → TeaCSS](tailwind-to-teacss.md):Tailwind v4 工具类到 TeaCSS 写法的逐族对照。

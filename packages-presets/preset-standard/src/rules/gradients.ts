@@ -1,6 +1,6 @@
 import { type CSSObject, type CSSValueInput, LAYER_PRIMITIVES, type Rule, type RuleContext, symbols } from "@teacss/core";
 import { angleRE, defineProperty, h, lengthRE, percentRE } from "@teacss/rule-helpers";
-import { resolveGradientAtComponent, resolveGradientFromComponent, resolveGradientInComponent, resolveGradientShapeComponent, resolveGradientToComponent, resolveStopColor } from "../helpers";
+import { resolveGradientAngleValue, resolveGradientAtComponent, resolveGradientFromComponent, resolveGradientInComponent, resolveGradientShapeComponent, resolveGradientSideComponent, resolveStopColor } from "../helpers";
 import type { Theme } from "../types";
 
 const GRADIENT_TYPES = ["linear", "radial", "conic", "repeating-linear", "repeating-radial", "repeating-conic"] as const;
@@ -21,9 +21,9 @@ function makeGradientProperties(): CSSValueInput[] {
   const add = (name: string) => names.add(name);
   const addScoped = (scope: GradientSurface, name: string) => add(`--T-g-${scope}-${name}`);
 
-  for (const name of ["linear", "conic", "at", "shape", "in"]) add(`--T-g-${name}`);
+  for (const name of ["linear", "conic", "at", "pivot", "shape", "in"]) add(`--T-g-${name}`);
   for (const scope of SURFACES) {
-    for (const name of ["linear", "conic", "at", "shape", "in"]) addScoped(scope, name);
+    for (const name of ["linear", "conic", "at", "pivot", "shape", "in"]) addScoped(scope, name);
   }
 
   for (const index of STOP_INDEXES) {
@@ -87,7 +87,7 @@ function gradientHead(scope: GradientSurface, type: GradientType): string {
   const interpolation = scopedVar(scope, "in", "in", "in oklab");
   if (kind === "linear") return `${scopedVar(scope, "linear", "linear")} ${interpolation}`;
   if (kind === "radial") return `${scopedVar(scope, "shape", "shape")} ${scopedVar(scope, "at", "at")} ${interpolation}`;
-  return `${scopedVar(scope, "conic", "conic")} ${scopedVar(scope, "at", "at")} ${interpolation}`;
+  return `${scopedVar(scope, "conic", "conic")} ${scopedVar(scope, "pivot", "pivot")} ${interpolation}`;
 }
 
 function gradientValue(scope: GradientSurface, type: GradientType): string {
@@ -197,25 +197,29 @@ export const gradients: Rule<Theme>[] = [
   [
     /^(?:(bg|border|mask)-)?g-to:(.+)$/,
     (([, scope, value]: string[]) => {
-      const resolved = resolveGradientToComponent(value);
+      const resolved = resolveGradientSideComponent(value);
       return resolved == null ? undefined : componentRule(scope, "linear", resolved);
     }) as never,
     {
       autocomplete: [
         "g-to:(top|right|bottom|left|top-left|top-right|bottom-left|bottom-right)",
-        "g-to:<angle>",
-        "g-to:$direction",
+        "g-to:$to",
         "bg-g-to:(top|right|bottom|left|top-left|top-right|bottom-left|bottom-right)",
-        "bg-g-to:<angle>",
-        "bg-g-to:$direction",
+        "bg-g-to:$to",
         "border-g-to:(top|right|bottom|left|top-left|top-right|bottom-left|bottom-right)",
-        "border-g-to:<angle>",
-        "border-g-to:$direction",
+        "border-g-to:$to",
         "mask-g-to:(top|right|bottom|left|top-left|top-right|bottom-left|bottom-right)",
-        "mask-g-to:<angle>",
-        "mask-g-to:$direction",
+        "mask-g-to:$to",
       ],
     },
+  ],
+  [
+    /^(?:(bg|border|mask)-)?g-angle:(.+)$/,
+    (([, scope, value]: string[]) => {
+      const resolved = resolveGradientAngleValue(value);
+      return resolved == null ? undefined : componentRule(scope, "linear", resolved);
+    }) as never,
+    { autocomplete: ["g-angle:<angle>", "g-angle:$angle", "bg-g-angle:<angle>", "bg-g-angle:$angle", "border-g-angle:<angle>", "border-g-angle:$angle", "mask-g-angle:<angle>", "mask-g-angle:$angle"] },
   ],
   [
     /^(?:(bg|border|mask)-)?g-from:(.+)$/,
@@ -245,6 +249,29 @@ export const gradients: Rule<Theme>[] = [
         "mask-g-at:(center|top|right|bottom|left|top-left|top-right|bottom-left|bottom-right)",
         "mask-g-at:[]",
         "mask-g-at:$at",
+      ],
+    },
+  ],
+  [
+    /^(?:(bg|border|mask)-)?g-pivot:(.+)$/,
+    (([, scope, value]: string[]) => {
+      const resolved = resolveGradientAtComponent(value);
+      return resolved == null ? undefined : componentRule(scope, "pivot", resolved);
+    }) as never,
+    {
+      autocomplete: [
+        "g-pivot:(center|top|right|bottom|left|top-left|top-right|bottom-left|bottom-right)",
+        "g-pivot:[]",
+        "g-pivot:$pivot",
+        "bg-g-pivot:(center|top|right|bottom|left|top-left|top-right|bottom-left|bottom-right)",
+        "bg-g-pivot:[]",
+        "bg-g-pivot:$pivot",
+        "border-g-pivot:(center|top|right|bottom|left|top-left|top-right|bottom-left|bottom-right)",
+        "border-g-pivot:[]",
+        "border-g-pivot:$pivot",
+        "mask-g-pivot:(center|top|right|bottom|left|top-left|top-right|bottom-left|bottom-right)",
+        "mask-g-pivot:[]",
+        "mask-g-pivot:$pivot",
       ],
     },
   ],

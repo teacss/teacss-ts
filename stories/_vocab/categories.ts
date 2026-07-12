@@ -61,9 +61,13 @@ const animationNames = Object.keys(animation.keyframes);
 const gradientTypeValues = ["linear", "radial", "conic", "repeating-linear", "repeating-radial", "repeating-conic"] as const;
 const maskGradientTypeValues = ["linear", "radial", "conic"] as const;
 const gradientToValues = ["top", "right", "bottom", "left", "top-left", "top-right", "bottom-left", "bottom-right"] as const;
-const gradientAtValues = ["center", "top", "right", "bottom", "left", "top-left", "top-right", "bottom-left", "bottom-right", "[50%_75%]", "$at"] as const;
+const gradientPlacementValues = ["center", "top", "right", "bottom", "left", "top-left", "top-right", "bottom-left", "bottom-right", "[50%_75%]"] as const;
+const gradientAtValues = [...gradientPlacementValues, "$at"] as const;
+const gradientPivotValues = [...gradientPlacementValues, "$pivot"] as const;
 const gradientAngleValues = ["0deg", "45deg", "-45deg", "0.5turn", "100grad"] as const;
 const gradientDirectionValues = [...gradientToValues, ...gradientAngleValues, "$direction"] as const;
+const generatedGradientToValues = [...gradientToValues, "$to"] as const;
+const generatedGradientAngleValues = [...gradientAngleValues, "$angle"] as const;
 const gradientFromValues = [...gradientAngleValues, "$from"] as const;
 const gradientShapeValues = ["circle", "ellipse", "closest-side", "closest-corner", "farthest-side", "farthest-corner", "[circle_closest-side]", "[40px_60%]", "$shape"] as const;
 const gradientSpaceValues = ["oklab", "oklch", "srgb", "hsl", "lch", "hwb", "lab", "display-p3", "rec2020", "oklch-longer", "hsl-shorter", "lch-increasing", "hwb-decreasing", "$in"] as const;
@@ -202,9 +206,11 @@ export const categories: Record<string, VocabGroup[]> = {
 
   gradients: [
     { property: "background-gradient", prefixes: ["bg-g"], values: gradientTypeValues },
-    { property: "background-gradient", prefixes: ["g-to", "bg-g-to"], values: gradientDirectionValues },
+    { property: "background-gradient", prefixes: ["g-to", "bg-g-to"], values: generatedGradientToValues },
+    { property: "background-gradient", prefixes: ["g-angle", "bg-g-angle"], values: generatedGradientAngleValues },
     { property: "background-gradient", prefixes: ["g-from", "bg-g-from"], values: gradientFromValues },
     { property: "background-gradient", prefixes: ["g-at", "bg-g-at"], values: gradientAtValues },
+    { property: "background-gradient", prefixes: ["g-pivot", "bg-g-pivot"], values: gradientPivotValues },
     { property: "background-gradient", prefixes: ["g-shape", "bg-g-shape"], values: gradientShapeValues },
     { property: "background-gradient", prefixes: ["g-in", "bg-g-in"], values: gradientSpaceValues },
     { property: "background-gradient", prefixes: gradientStopColorPrefixes, values: gradientStopColorValues },
@@ -216,9 +222,11 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "background-gradient", prefixes: gradientStopPrefixes, values: ["none"] },
     { property: "background-gradient", prefixes: gradientStopPrefixes.map((prefix) => `bg-${prefix}`), values: ["none"] },
     { property: "border-gradient", prefixes: ["border-g"], values: gradientTypeValues },
-    { property: "border-gradient", prefixes: ["g-to", "border-g-to"], values: gradientDirectionValues },
+    { property: "border-gradient", prefixes: ["g-to", "border-g-to"], values: generatedGradientToValues },
+    { property: "border-gradient", prefixes: ["g-angle", "border-g-angle"], values: generatedGradientAngleValues },
     { property: "border-gradient", prefixes: ["g-from", "border-g-from"], values: gradientFromValues },
     { property: "border-gradient", prefixes: ["g-at", "border-g-at"], values: gradientAtValues },
+    { property: "border-gradient", prefixes: ["g-pivot", "border-g-pivot"], values: gradientPivotValues },
     { property: "border-gradient", prefixes: ["g-shape", "border-g-shape"], values: gradientShapeValues },
     { property: "border-gradient", prefixes: ["g-in", "border-g-in"], values: gradientSpaceValues },
     { property: "border-gradient", prefixes: gradientStopColorPrefixes, values: gradientStopColorValues },
@@ -230,9 +238,11 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "border-gradient", prefixes: gradientStopPrefixes, values: ["none"] },
     { property: "border-gradient", prefixes: gradientStopPrefixes.map((prefix) => `border-${prefix}`), values: ["none"] },
     { property: "mask-gradient", prefixes: ["mask-g"], values: maskGradientTypeValues },
-    { property: "mask-gradient", prefixes: ["g-to", "mask-g-to"], values: gradientDirectionValues },
+    { property: "mask-gradient", prefixes: ["g-to", "mask-g-to"], values: generatedGradientToValues },
+    { property: "mask-gradient", prefixes: ["g-angle", "mask-g-angle"], values: generatedGradientAngleValues },
     { property: "mask-gradient", prefixes: ["g-from", "mask-g-from"], values: gradientFromValues },
     { property: "mask-gradient", prefixes: ["g-at", "mask-g-at"], values: gradientAtValues },
+    { property: "mask-gradient", prefixes: ["g-pivot", "mask-g-pivot"], values: gradientPivotValues },
     { property: "mask-gradient", prefixes: ["g-shape", "mask-g-shape"], values: gradientShapeValues },
     { property: "mask-gradient", prefixes: ["g-in", "mask-g-in"], values: gradientSpaceValues },
     { property: "mask-gradient", prefixes: gradientStopColorPrefixes, values: gradientStopColorValues },
