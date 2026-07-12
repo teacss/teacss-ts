@@ -160,6 +160,8 @@ describe("font-variant-numeric (font-variant-numeric / fvn — no long prefix, n
 
 describe("font-feature (prefix → font-feature-settings)", () => {
   assertRule("font-feature:normal", ".font-feature\\:normal{font-feature-settings:normal;}");
+  assertRule('font-feature:["liga"_1]', '.font-feature\\:\\[\\"liga\\"_1\\]{font-feature-settings:"liga" 1;}');
+  assertRule('font-feature:["smcp"]', '.font-feature\\:\\[\\"smcp\\"\\]{font-feature-settings:"smcp";}');
 
   assertRule("font-feature:$x", ".font-feature\\:\\$x{font-feature-settings:var(--x);}");
 
@@ -336,7 +338,8 @@ describe("font-variant-position", () => {
 
 describe("font-variation (font-variation-settings)", () => {
   assertRule("font-variation:normal", ".font-variation\\:normal{font-variation-settings:normal;}");
-  assertRule("font-variation:[wght_700]", ".font-variation\\:\\[wght_700\\]{font-variation-settings:wght 700;}");
+  assertRule('font-variation:["wght"_700]', '.font-variation\\:\\[\\"wght\\"_700\\]{font-variation-settings:"wght" 700;}');
+  assertRule('font-variation:["opsz"_48]', '.font-variation\\:\\[\\"opsz\\"_48\\]{font-variation-settings:"opsz" 48;}');
   assertRule("font-variation:$x", ".font-variation\\:\\$x{font-variation-settings:var(--x);}");
   assertRule("font-variation:inherit", ".font-variation\\:inherit{font-variation-settings:inherit;}");
   assertRule("font-variation:initial", ".font-variation\\:initial{font-variation-settings:initial;}");

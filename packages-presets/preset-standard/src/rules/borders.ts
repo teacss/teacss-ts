@@ -102,6 +102,12 @@ function radiusValue(value: string, theme: Theme): string | number | undefined {
   return resolveThemeVariable(theme, "radius", value) ?? h.bracket.cssvar.none.global.fraction.rem(value);
 }
 
+function radiusCornerValue(value: string, theme: Theme): string | number | undefined {
+  const radius = radiusValue(value, theme);
+  if (typeof radius === "string" && splitTopLevelSlash(radius)[1] != null) return;
+  return radius;
+}
+
 function splitTopLevelSlash(value: string): [string, string | undefined] {
   let depth = 0;
   for (let i = 0; i < value.length; i++) {
@@ -286,14 +292,28 @@ export const borders: Rule<Theme>[] = [
   // Side tokens emit the two browser-supported corner longhands they own;
   // corner tokens emit the corresponding single corner longhand.
   [
-    /^radius(?:-(t|r|b|l|tl|tr|br|bl|s|e|u|n|ss|se|es|ee))?:(.+)$/,
-    (([, suffix, value]: string[], { theme }: RuleContext<Theme>) => {
+    /^radius:(.+)$/,
+    (([, value]: string[], { theme }: RuleContext<Theme>) => {
       const radius = radiusValue(value, theme);
-      if (radius == null) return;
-      if (!suffix) return { "border-radius": radius };
-      return radiusDeclarationsForSuffix(suffix, radius);
+      return radius == null ? undefined : { "border-radius": radius };
     }) as never,
-    { autocomplete: ["radius:$radius", "radius:full", "radius:none", "radius-(t|r|b|l|tl|tr|br|bl|s|e|u|n|ss|se|es|ee):$radius"] },
+    { autocomplete: ["radius:$radius", "radius:full", "radius:none", "radius:[]"] },
+  ],
+  [
+    /^radius-(t|r|b|l|s|e|u|n):(.+)$/,
+    (([, side, value]: string[], { theme }: RuleContext<Theme>) => {
+      const radius = radiusValue(value, theme);
+      return radius == null ? undefined : radiusDeclarationsForSuffix(side, radius);
+    }) as never,
+    { autocomplete: ["radius-(t|r|b|l|s|e|u|n):$radius", "radius-(t|r|b|l|s|e|u|n):[]"] },
+  ],
+  [
+    /^radius-(tl|tr|br|bl|ss|se|es|ee):(.+)$/,
+    (([, corner, value]: string[], { theme }: RuleContext<Theme>) => {
+      const radius = radiusCornerValue(value, theme);
+      return radius == null ? undefined : radiusDeclarationsForSuffix(corner, radius);
+    }) as never,
+    { autocomplete: ["radius-(tl|tr|br|bl|ss|se|es|ee):$radius", "radius-(tl|tr|br|bl|ss|se|es|ee):[]"] },
   ],
 
   // ── border-image (source / slice / width / outset / repeat + shorthand) ──────

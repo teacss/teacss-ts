@@ -19,7 +19,10 @@ describe("BorderRadiusDemo", () => {
     expect(html.includes(">Supported value forms</h4>")).toEqual(true);
     expect(html.includes("radius-s:4x")).toEqual(true);
     expect(html.includes("radius-ss:4x")).toEqual(true);
+    expect(html.includes("radius:[10px_20px/16px_32px]")).toEqual(true);
     expect(html.includes("radius-u:[10px_28px/16px_32px]")).toEqual(true);
+    expect(html.includes("radius-tl:[10px_16px]")).toEqual(true);
+    expect(html.includes("radius-tl:[10px_20px/30px_40px]")).toEqual(false);
     expect(html.includes("rounded:")).toEqual(false);
   });
 

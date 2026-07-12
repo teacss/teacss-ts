@@ -86,7 +86,7 @@ export const fonts: Rule<Theme>[] = [
   // `font-style:` — normal/italic/oblique keyword, `oblique <angle>` via arbitrary, else var/global. (删 fsy)
   [/^font-style:(.+)$/, ([, s]) => ({ "font-style": fontStyleKeywordSet.has(s) ? s : h.bracket.cssvar.global(s) }), { autocomplete: ["font-style:(normal|italic|oblique)", "font-style:[oblique_<angle>]"] }],
   // `font-feature:` prefix → `font-feature-settings` (output keeps the full W3C name) — `normal`, or feature-tag list via `["liga"_1]`; $var/global.
-  [/^font-feature:(.+)$/, ([, s]) => ({ "font-feature-settings": s === "normal" ? "normal" : h.bracket.cssvar.global(s) }), { autocomplete: ["font-feature:normal", "font-feature:[]"] }],
+  [/^font-feature:(.+)$/, ([, s]) => ({ "font-feature-settings": s === "normal" ? "normal" : h.bracket.cssvar.global(s) }), { autocomplete: ["font-feature:normal", 'font-feature:["liga"_1]'] }],
   // `font-synthesis:` — keyword (none | weight | style | small-caps | position), combinations via `[weight_style]`. (删 fsn)
   [/^font-synthesis:(.+)$/, ([, s]) => ({ "font-synthesis": fontSynthesisKeywordSet.has(s) ? s : h.bracket.cssvar.global(s) }), { autocomplete: ["font-synthesis:(none|weight|style|small-caps|position)"] }],
   globalValueRule(/^font-synthesis-weight:(.+)$/, "font-synthesis-weight", ["font-synthesis-weight:(auto|none)"]),
@@ -95,7 +95,7 @@ export const fonts: Rule<Theme>[] = [
   globalValueRule(/^font-kerning:(.+)$/, "font-kerning", ["font-kerning:(auto|normal|none)"]),
   globalValueRule(/^font-optical-sizing:(.+)$/, "font-optical-sizing", ["font-optical-sizing:(auto|none)"]),
   // `font-variation:` prefix → `font-variation-settings` (output keeps the full W3C name) — `normal`, or axis-tag list via `["wght"_700]`; `$var`/global. Mirrors `font-feature:`.
-  [/^font-variation:(.+)$/, ([, s]) => ({ "font-variation-settings": s === "normal" ? "normal" : h.bracket.cssvar.global(s) }), { autocomplete: ["font-variation:normal", "font-variation:[wght_700]"] }],
+  [/^font-variation:(.+)$/, ([, s]) => ({ "font-variation-settings": s === "normal" ? "normal" : h.bracket.cssvar.global(s) }), { autocomplete: ["font-variation:normal", 'font-variation:["wght"_700]'] }],
   // `font-size-adjust:` — `none | <number> | [<metric> <number>|from-font]`; none/global direct, number passes through, metric pairs via `[ex-height_0.5]`; `$var`. (`from-font` keyword passes through.)
   [/^font-size-adjust:(.+)$/, ([, s]) => ({ "font-size-adjust": h.bracket.cssvar.none.global(s) ?? s }), { autocomplete: ["font-size-adjust:none", "font-size-adjust:<num>", "font-size-adjust:[ex-height_0.5]"] }],
   globalValueRule(/^font-language-override:(.+)$/, "font-language-override", ["font-language-override:normal", 'font-language-override:["SRB"]']),

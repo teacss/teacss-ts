@@ -44,8 +44,10 @@ const boxShadowOffsetValues = ["none", "0", "1", "2", "-1", "[2px_4px]", "[2px_4
 const boxShadowBlurValues = ["0", "1", "2", "4", "[4px,_8px]", "$shadowBlur", ...c.globalKeywords] as const;
 const boxShadowSpreadValues = ["0", "1", "2", "-1", "[2px,_-1px]", "$shadowSpread", ...c.globalKeywords] as const;
 const boxShadowPositionValues = [...c.boxShadowPositionValues, "[outset,_inset]", "$shadowPosition"] as const;
-const borderRadiusPrefixes = ["radius", "radius-t", "radius-r", "radius-b", "radius-l", "radius-tl", "radius-tr", "radius-br", "radius-bl", "radius-s", "radius-e", "radius-u", "radius-n", "radius-ss", "radius-se", "radius-es", "radius-ee"];
-const borderRadiusValues = [...c.borderRadiusValues, "[10px_20px]", "[10px_20px/30px_40px]", "$edgeRadius", "inherit"] as const;
+const borderRadiusSidePrefixes = ["radius-t", "radius-r", "radius-b", "radius-l", "radius-s", "radius-e", "radius-u", "radius-n"];
+const borderRadiusCornerPrefixes = ["radius-tl", "radius-tr", "radius-br", "radius-bl", "radius-ss", "radius-se", "radius-es", "radius-ee"];
+const borderRadiusValues = [...c.borderRadiusValues, "[10px_20px]", "$edgeRadius", "inherit"] as const;
+const borderRadiusShorthandValues = [...borderRadiusValues, "[10px_20px/30px_40px]"] as const;
 const cornerSidePrefixes = ["corner-t", "corner-r", "corner-b", "corner-l", "corner-s", "corner-e", "corner-u", "corner-n"];
 const cornerNamePrefixes = ["corner-tl", "corner-tr", "corner-br", "corner-bl", "corner-ss", "corner-se", "corner-es", "corner-ee"];
 const cornerPrefixes = ["corner", ...cornerSidePrefixes, ...cornerNamePrefixes];
@@ -314,11 +316,9 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "border-image-width", prefixes: ["border-image-width"], values: ["0", "1", "2", "3", "4", "[10px]"] },
     { property: "border-image-outset", prefixes: ["border-image-outset"], values: ["0", "1", "2", "3", "4", "[7px]"] },
     { property: "border-repeat", prefixes: ["border-repeat"], values: c.borderImageRepeatValues },
-    {
-      property: "border-radius",
-      prefixes: borderRadiusPrefixes,
-      values: borderRadiusValues,
-    },
+    { property: "border-radius", prefixes: ["radius"], values: borderRadiusShorthandValues },
+    { property: "border-radius", prefixes: borderRadiusSidePrefixes, values: borderRadiusShorthandValues },
+    { property: "border-radius", prefixes: borderRadiusCornerPrefixes, values: borderRadiusValues },
     { property: "corner", prefixes: cornerPrefixes, values: cornerValues },
     { property: "corner-shape", prefixes: cornerShapePrefixes, values: cornerShapeValues },
   ],
@@ -442,8 +442,8 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "font-smoothing", prefixes: ["font-smoothing"], values: c.fontSmoothingValues },
     { property: "font-kerning", prefixes: ["font-kerning"], values: c.fontKerningValues },
     { property: "font-optical-sizing", prefixes: ["font-optical-sizing"], values: c.fontOpticalSizingValues },
-    { property: "font-feature-settings", prefixes: ["font-feature"], values: ["normal", "[liga_1]", "[smcp]", "[tnum]"] },
-    { property: "font-variation-settings", prefixes: ["font-variation"], values: ["normal", "[wght_700]", "[wght_300]", "[opsz_48]"] },
+    { property: "font-feature-settings", prefixes: ["font-feature"], values: ["normal", '["liga"_1]', '["smcp"]', '["tnum"]'] },
+    { property: "font-variation-settings", prefixes: ["font-variation"], values: ["normal", '["wght"_700]', '["wght"_300]', '["opsz"_48]'] },
     { property: "font-variant-numeric", prefixes: ["font-variant-numeric"], values: c.fontNumericValues },
     { property: "font-variant-caps", prefixes: ["font-variant-caps"], values: c.fontVariantCapsValues },
     { property: "font-variant-ligatures", prefixes: ["font-variant-ligatures"], values: c.fontVariantLigaturesValues },

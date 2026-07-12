@@ -207,10 +207,13 @@ describe("border-radius (radius family)", () => {
   assertRule("radius-d:2x", "");
 
   assertRule("radius-tl:1x", ".radius-tl\\:1x{border-top-left-radius:var(--radius-1x);}");
+  assertRule("radius-tl:[10px_20px]", ".radius-tl\\:\\[10px_20px\\]{border-top-left-radius:10px 20px;}");
+  assertRule("radius-tl:[10px_20px/30px_40px]", "");
   assertRule("radius-tr:1x", ".radius-tr\\:1x{border-top-right-radius:var(--radius-1x);}");
   assertRule("radius-br:1x", ".radius-br\\:1x{border-bottom-right-radius:var(--radius-1x);}");
   assertRule("radius-bl:1x", ".radius-bl\\:1x{border-bottom-left-radius:var(--radius-1x);}");
   assertRule("radius-ss:2x", ".radius-ss\\:2x{border-start-start-radius:var(--radius-2x);}");
+  assertRule("radius-ss:[10px_20px/30px_40px]", "");
   assertRule("radius-se:2x", ".radius-se\\:2x{border-start-end-radius:var(--radius-2x);}");
   assertRule("radius-es:2x", ".radius-es\\:2x{border-end-start-radius:var(--radius-2x);}");
   assertRule("radius-ee:2x", ".radius-ee\\:2x{border-end-end-radius:var(--radius-2x);}");

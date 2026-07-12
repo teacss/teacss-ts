@@ -146,15 +146,15 @@ function fontSynthesisLonghandGuidance(property: string, value: string) {
 
 function fontFeatureGuidance(value: string) {
   if (value === "normal") return "Uses normal OpenType feature settings.";
-  if (value === "[liga_1]") return "Forces the standard ligature OpenType feature on.";
-  if (value === "[smcp]") return "Requests the small-caps OpenType feature by tag.";
+  if (value === '["liga"_1]') return "Forces the standard ligature OpenType feature on.";
+  if (value === '["smcp"]') return "Requests the small-caps OpenType feature by tag.";
   return "Requests tabular-number OpenType behavior by feature tag.";
 }
 
 function fontVariationGuidance(value: string) {
   if (value === "normal") return "Uses the font's normal variable-axis settings.";
-  if (value === "[wght_300]") return "Sets the variable font weight axis to a lighter 300 value.";
-  if (value === "[wght_700]") return "Sets the variable font weight axis to a strong 700 value.";
+  if (value === '["wght"_300]') return "Sets the variable font weight axis to a lighter 300 value.";
+  if (value === '["wght"_700]') return "Sets the variable font weight axis to a strong 700 value.";
   return "Sets the optical-size variable font axis to 48 when the font exposes it.";
 }
 
@@ -377,9 +377,9 @@ export function FontSmoothingDemo() {
 
 export function FontFeatureSettingsDemo() {
   const samples: FontSampleRow[] = [
-    { className: "font-feature:[liga_1]", sample: "office film ligatures" },
-    { className: "font-feature:[smcp]", sample: "small caps feature" },
-    { className: "font-feature:[tnum]", sample: "1234567890", style: numericSample },
+    { className: 'font-feature:["liga"_1]', sample: "office film ligatures" },
+    { className: 'font-feature:["smcp"]', sample: "small caps feature" },
+    { className: 'font-feature:["tnum"]', sample: "1234567890", style: numericSample },
   ];
   return (
     <FontGuidedDemo
@@ -574,9 +574,9 @@ export function FontVariantEmojiDemo() {
 export function FontVariationSettingsDemo() {
   const samples: FontSampleRow[] = [
     { className: "font-variation:normal", sample: "normal axes" },
-    { className: "font-variation:[wght_300]", sample: "variable weight 300" },
-    { className: "font-variation:[wght_700]", sample: "variable weight 700" },
-    { className: "font-variation:[opsz_48]", sample: "optical size 48" },
+    { className: 'font-variation:["wght"_300]', sample: "variable weight 300" },
+    { className: 'font-variation:["wght"_700]', sample: "variable weight 700" },
+    { className: 'font-variation:["opsz"_48]', sample: "optical size 48" },
   ];
   return (
     <FontGuidedDemo

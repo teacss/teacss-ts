@@ -1424,7 +1424,7 @@ Group order:
 | `radius:5x` | `border-radius:var(--radius-5x);` |
 | `radius:6x` | `border-radius:var(--radius-6x);` |
 | `radius:[10px_20px]` | `border-radius:10px 20px;` |
-| … | Storybook 展示剩余 195 条生成示例 |
+| … | Storybook 展示剩余 187 条生成示例 |
 
 ### corner
 
@@ -2538,18 +2538,18 @@ Group order:
 | 名称 | 结果 |
 |---|---|
 | `font-feature:normal` | `font-feature-settings:normal;` |
-| `font-feature:[liga_1]` | `font-feature-settings:liga 1;` |
-| `font-feature:[smcp]` | `font-feature-settings:smcp;` |
-| `font-feature:[tnum]` | `font-feature-settings:tnum;` |
+| `font-feature:["liga"_1]` | `font-feature-settings:"liga" 1;` |
+| `font-feature:["smcp"]` | `font-feature-settings:"smcp";` |
+| `font-feature:["tnum"]` | `font-feature-settings:"tnum";` |
 
 ### font-variation-settings
 
 | 名称 | 结果 |
 |---|---|
 | `font-variation:normal` | `font-variation-settings:normal;` |
-| `font-variation:[wght_700]` | `font-variation-settings:wght 700;` |
-| `font-variation:[wght_300]` | `font-variation-settings:wght 300;` |
-| `font-variation:[opsz_48]` | `font-variation-settings:opsz 48;` |
+| `font-variation:["wght"_700]` | `font-variation-settings:"wght" 700;` |
+| `font-variation:["wght"_300]` | `font-variation-settings:"wght" 300;` |
+| `font-variation:["opsz"_48]` | `font-variation-settings:"opsz" 48;` |
 
 ### font-variant-numeric
 

@@ -291,8 +291,8 @@ const borderRadiusExampleGroups: readonly CoreExampleGroup<BorderSample>[] = [
   },
   {
     title: "Supported value forms",
-    note: "Radius accepts bracketed values, slash syntax for elliptical radii, CSS variables, and global cascade keywords. Side shorthands split paired values across their two corners.",
-    samples: [radiusSample("radius:[10px_20px]", "two values"), radiusSample("radius-t:[10px_28px]", "side pair"), radiusSample("radius-u:[10px_28px/16px_32px]", "slash"), radiusSample("radius:$edgeRadius", "variable")],
+    note: "The all-corner shorthand accepts CSS slash syntax, side shorthands split paired horizontal and vertical radii across their two corners, and a single corner uses a space-separated horizontal/vertical pair.",
+    samples: [radiusSample("radius:[10px_20px/16px_32px]", "all corners"), radiusSample("radius-u:[10px_28px/16px_32px]", "side pair"), radiusSample("radius-tl:[10px_16px]", "single corner"), radiusSample("radius:$edgeRadius", "variable")],
   },
 ];
 
