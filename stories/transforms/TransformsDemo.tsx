@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from "react";
+import type { ReactNode } from "react";
 import { DemoSection } from "../_shared/DemoCanvas";
 import { cascadeGuidance, type GeneratedVocabTable } from "../_shared/generatedGuidance";
 import { StandardGeneratedDemo } from "../_shared/StandardGeneratedSections";
@@ -6,37 +6,33 @@ import { BrowserGatedCssNote } from "../_shared/SupportNotes";
 import { tokenValueFromClassName } from "../_shared/tokenReferenceRows";
 import tables from "../_vocab/tables.generated.json";
 
-const box = { width: 80, height: 56, display: "grid", placeItems: "center", color: "#fff", background: "#0f766e" } as const;
-const stage = { display: "grid", placeItems: "center", height: 96, outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)", background: "color-mix(in oklab, currentColor 3%, transparent)" } as const;
-const transformsTable = tables.transforms as GeneratedVocabTable;
+const transformsTable = { ...tables.transforms, ...tables.motions } as GeneratedVocabTable;
 
 // Per-property demos: each renders above its property's reference list.
 // Transforms are statically visible, so each shows several representative
 // values side by side. Where it clarifies the effect, a dashed "ghost" marks
 // the element's original (untransformed) footprint behind the transformed box.
 
-// A faint dashed outline pinned to the cell, sized like the box, marking where
-// the element sat before the transform. The transformed box overlaps it.
-const ghost: CSSProperties = {
-  position: "absolute",
-  width: 80,
-  height: 56,
-  border: "1px dashed color-mix(in oklab, currentColor 35%, transparent)",
-};
+const transformBoxLayoutClassName = "w:[80px] h:[56px] d:grid place-items:center text-color:#fff font-size:[12px] font-weight:[650] text-align:center box-sizing:border";
+const transformBoxClassName = `${transformBoxLayoutClassName} bg-color:#0f766e`;
+const transformStageBaseClassName = "position:relative d:grid place-items:center min-w:0 max-w:full overflow:hidden outline:[1px_solid_color-mix(in_oklab,currentColor_13%,transparent)] bg-color:[color-mix(in_oklab,currentColor_3%,transparent)]";
+const transformStageHeightClassNames = { default: "h:[96px]", tall: "h:[150px]", vertical: "h:[130px]" } as const;
+const transformRowClassName = "d:grid grid-columns:[repeat(auto-fit,minmax(min(100%,130px),1fr))] gap:3x min-w:0 max-w:full";
+const transformGhostClassName = "position:absolute w:[80px] h:[56px] border-width:1 border-style:dashed border-color:[color-mix(in_oklab,currentColor_35%,transparent)] pointer-events:none";
+const transformLabelClassName = "position:absolute i-t:[6px] i-l:2x m:0 max-w:[calc(100%_-_16px)] font-family:mono font-size:[11px] line-height:[1.25] text-color:[color-mix(in_oklab,currentColor_58%,transparent)] overflow-wrap:anywhere word-break:break-word";
+const transformParentClassName = "w:full h:full d:grid place-items:center min-w:0";
 
-// A horizontal row of independent stages, one per representative value.
-const row: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 12 };
-const cellStage: CSSProperties = { ...stage, position: "relative", flex: "1 1 130px", minWidth: 130 };
+type TransformStageHeight = keyof typeof transformStageHeightClassNames;
 
 type TransformSample = {
   className: string;
   label?: ReactNode;
   children?: ReactNode;
-  stageStyle?: CSSProperties;
-  boxStyle?: CSSProperties;
+  stageClassName?: string;
+  stageHeight?: TransformStageHeight;
+  boxClassName?: string;
   withGhost?: boolean;
   parentClassName?: string;
-  parentStyle?: CSSProperties;
 };
 
 function transformGuidance(property: string, value: string) {
@@ -105,6 +101,7 @@ function transformGuidance(property: string, value: string) {
 
 function TransformCanvas({ property, intro, children }: { property: string; intro: ReactNode; children: ReactNode }) {
   const note = "Hover any token for usage and emitted CSS.";
+  const referenceFamily = property.startsWith("offset-") ? "motion-path" : "transform";
   return (
     <StandardGeneratedDemo
       anchorPrefix={`transforms-${property}`}
@@ -113,7 +110,7 @@ function TransformCanvas({ property, intro, children }: { property: string; intr
       label={`${property}:`}
       note={note}
       property={property}
-      referenceNote={`CSS transform keywords, TeaCSS-supported forms, and global keywords for ${property}.`}
+      referenceNote={`CSS ${referenceFamily} keywords, TeaCSS-supported forms, and global keywords for ${property}.`}
       splitDemoSections
       table={transformsTable}
       title={property}
@@ -123,34 +120,82 @@ function TransformCanvas({ property, intro, children }: { property: string; intr
   );
 }
 
-function TransformSampleCell({ className, label, children, stageStyle, boxStyle, withGhost = false, parentClassName, parentStyle }: TransformSample) {
+function TransformSampleCell({ className, label, children, stageClassName, stageHeight = "default", boxClassName, withGhost = false, parentClassName }: TransformSample) {
+  const stageClasses = `${transformStageBaseClassName} ${transformStageHeightClassNames[stageHeight]}${stageClassName ? ` ${stageClassName}` : ""}`;
+  const boxClasses = `${transformBoxClassName}${boxClassName ? ` ${boxClassName}` : ""} ${className}`;
   const content = (
-    <div className={className} style={{ ...box, ...boxStyle }}>
+    <div className={boxClasses} data-transform-target="">
       {children ?? tokenValueFromClassName(className)}
     </div>
   );
 
   return (
-    <div style={{ ...cellStage, ...stageStyle }}>
-      <p style={{ position: "absolute", top: 6, left: 8, margin: 0, fontSize: 11, color: "color-mix(in oklab, currentColor 58%, transparent)" }}>{label ?? className}</p>
-      {withGhost ? <div style={ghost} /> : null}
-      {parentClassName ? (
-        <div className={parentClassName} style={{ display: "grid", placeItems: "center", ...parentStyle }}>
-          {content}
-        </div>
-      ) : (
-        content
-      )}
+    <div className={stageClasses} data-transform-stage="">
+      <p className={transformLabelClassName}>{label ?? className}</p>
+      {withGhost ? <div className={transformGhostClassName} aria-hidden="true" /> : null}
+      {parentClassName ? <div className={`${transformParentClassName} ${parentClassName}`}>{content}</div> : content}
     </div>
   );
 }
 
-function TransformSampleGrid({ samples, withGhost = false, stageStyle, parentClassName }: { samples: readonly TransformSample[]; withGhost?: boolean; stageStyle?: CSSProperties; parentClassName?: string }) {
+function TransformSampleGrid({ samples, withGhost = false, stageClassName, stageHeight, parentClassName }: { samples: readonly TransformSample[]; withGhost?: boolean; stageClassName?: string; stageHeight?: TransformStageHeight; parentClassName?: string }) {
   return (
-    <div style={row}>
-      {samples.map((sample) => {
-        return <TransformSampleCell key={sample.className} {...sample} withGhost={sample.withGhost ?? withGhost} stageStyle={{ ...stageStyle, ...sample.stageStyle }} parentClassName={sample.parentClassName ?? parentClassName} />;
+    <div className={transformRowClassName}>
+      {samples.map((sample, index) => {
+        const sampleStageClassName = [stageClassName, sample.stageClassName].filter(Boolean).join(" ");
+        return <TransformSampleCell key={`${sample.className}-${index}`} {...sample} withGhost={sample.withGhost ?? withGhost} stageClassName={sampleStageClassName || undefined} stageHeight={sample.stageHeight ?? stageHeight} parentClassName={sample.parentClassName ?? parentClassName} />;
       })}
+    </div>
+  );
+}
+
+function PerspectiveSample({ className, label, value }: { className: string; label: string; value: "none" | "300" | "600" }) {
+  return (
+    <div className={`${transformStageBaseClassName} ${transformStageHeightClassNames.default}`} data-perspective-stage={value}>
+      <p className={transformLabelClassName}>{label}</p>
+      <div className={`${transformParentClassName} ${className} transform-style:3d`}>
+        <div className={`${transformBoxClassName} rotate-y:45`} data-transform-target="">
+          {value}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+const depthSceneClassName = "position:relative w:[80px] h:[56px]";
+const depthFrontClassName = `${transformBoxLayoutClassName} position:absolute i:0 translate-z:[28px] bg-color:#0f766e`;
+const depthBackClassName = `${transformBoxLayoutClassName} position:absolute i:0 translate-z:[-28px] bg-color:#0ea5e9`;
+
+function ScaleZSample({ className, label }: { className: string; label: string }) {
+  return (
+    <div className={`${transformStageBaseClassName} ${transformStageHeightClassNames.default} perspective:300`} data-transform-context="scale-z-depth">
+      <p className={transformLabelClassName}>{label}</p>
+      <div className={`${depthSceneClassName} transform-style:3d rotate-y:45`} data-depth-rotator="">
+        <div className={`position:relative w:full h:full transform-style:3d ${className}`} data-depth-group="">
+          <div className={depthFrontClassName} data-depth-layer="front">
+            front
+          </div>
+          <div className={depthBackClassName} data-depth-layer="back">
+            back
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function TransformStyleDepthSample({ className, label }: { className: string; label: string }) {
+  return (
+    <div className={`${transformStageBaseClassName} ${transformStageHeightClassNames.default} perspective:300`} data-transform-context="transform-style-depth">
+      <p className={transformLabelClassName}>{label}</p>
+      <div className={`${depthSceneClassName} rotate-y:35 ${className}`} data-depth-group="">
+        <div className={`${transformBoxLayoutClassName} position:absolute i:0 translate-z:[36px] bg-color:#0f766e`} data-depth-layer="front">
+          front
+        </div>
+        <div className={`${transformBoxLayoutClassName} position:absolute i:0 translate-z:[-20px] bg-color:#0ea5e9`} data-depth-layer="back">
+          back
+        </div>
+      </div>
     </div>
   );
 }
@@ -185,7 +230,7 @@ export function ScaleDemo() {
   return (
     <TransformCanvas property="scale" intro="Scales both axes by a percentage of the original size. The dashed ghost marks the original 100% footprint.">
       <DemoSection label="scale:" note="scale:none disables the individual scale property; numeric values can still be authored when a custom ratio is needed.">
-        <div style={row}>
+        <div className={transformRowClassName}>
           <TransformSampleCell className="scale:none" withGhost />
           <TransformSampleCell className="scale:50" withGhost />
           <TransformSampleCell className="scale:100" withGhost />
@@ -200,8 +245,8 @@ export function TranslateDemo() {
   return (
     <TransformCanvas property="translate" intro="Moves the element along the x and y axes without affecting layout. The dashed ghost marks the original position.">
       <DemoSection label="translate:" note="translate:full shifts by the element's own size; bracket values can provide explicit x/y offsets.">
-        <div style={row}>
-          <TransformSampleCell className="translate:full" withGhost stageStyle={{ height: 150 }} />
+        <div className={transformRowClassName}>
+          <TransformSampleCell className="translate:full" withGhost stageHeight="tall" />
           <TransformSampleCell className="translate:[8px_4px]" withGhost />
           <TransformSampleCell className="translate:[14px_6px]" withGhost />
         </div>
@@ -264,30 +309,12 @@ export function PerspectiveDemo() {
   return (
     <TransformCanvas property="perspective" intro="perspective on the parent (with preserve-3d) gives child 3D rotations real depth — a smaller value exaggerates the foreshortening.">
       <DemoSection label="perspective:none" note="Removes perspective, so the child rotation is flattened without distance-based foreshortening.">
-        <div style={cellStage}>
-          <div className="perspective:none transform-style:3d" style={{ display: "grid", placeItems: "center" }}>
-            <div className="rotate-y:45" style={box}>
-              none
-            </div>
-          </div>
-        </div>
+        <PerspectiveSample className="perspective:none" label="perspective:none" value="none" />
       </DemoSection>
       <DemoSection label="perspective:600 / perspective:300 with rotate-y:45" note="The same child rotation reads as more dramatic depth at the closer 300 perspective.">
-        <div style={row}>
-          <div style={cellStage}>
-            <div className="perspective:600 transform-style:3d" style={{ display: "grid", placeItems: "center" }}>
-              <div className="rotate-y:45" style={box}>
-                600
-              </div>
-            </div>
-          </div>
-          <div style={cellStage}>
-            <div className="perspective:300 transform-style:3d" style={{ display: "grid", placeItems: "center" }}>
-              <div className="rotate-y:45" style={box}>
-                300
-              </div>
-            </div>
-          </div>
+        <div className={transformRowClassName}>
+          <PerspectiveSample className="perspective:600" label="perspective:600" value="600" />
+          <PerspectiveSample className="perspective:300" label="perspective:300" value="300" />
         </div>
       </DemoSection>
     </TransformCanvas>
@@ -298,7 +325,7 @@ export function SkewXDemo() {
   return (
     <TransformCanvas property="skew-x" intro="Skews the element along the x axis, slanting it horizontally (composes via transform).">
       <DemoSection label="skew-x:" note="Increasing horizontal slant; the dashed ghost marks the unskewed box.">
-        <div style={row}>
+        <div className={transformRowClassName}>
           <TransformSampleCell className="skew-x:3" withGhost />
           <TransformSampleCell className="skew-x:6" withGhost />
           <TransformSampleCell className="skew-x:12" withGhost />
@@ -313,11 +340,11 @@ export function RotateXDemo() {
   return (
     <TransformCanvas property="rotate-x" intro="3D rotation about the horizontal x axis — needs perspective on the stage to read as depth.">
       <DemoSection label="rotate-x:" note="Tipping the box around its horizontal axis; 90deg turns it edge-on, 180deg shows its back face.">
-        <div style={row}>
-          <TransformSampleCell className="rotate-x:45" stageStyle={{ perspective: 300 }} />
-          <TransformSampleCell className="rotate-x:90" stageStyle={{ perspective: 300 }} />
-          <TransformSampleCell className="rotate-x:180" stageStyle={{ perspective: 300 }} />
-          <TransformSampleCell className="rotate-x:270" stageStyle={{ perspective: 300 }} />
+        <div className={transformRowClassName}>
+          <TransformSampleCell className="rotate-x:45" stageClassName="perspective:300" />
+          <TransformSampleCell className="rotate-x:90" stageClassName="perspective:300" />
+          <TransformSampleCell className="rotate-x:180" stageClassName="perspective:300" />
+          <TransformSampleCell className="rotate-x:270" stageClassName="perspective:300" />
         </div>
       </DemoSection>
     </TransformCanvas>
@@ -338,7 +365,7 @@ export function ZoomDemo() {
   return (
     <TransformCanvas property="zoom" intro="zoom magnifies the box and its layout footprint (unlike scale, it affects surrounding layout).">
       <DemoSection label="zoom:" note="50 is smaller, 100 is the original size, and larger values increase both the visual size and layout footprint.">
-        <div style={row}>
+        <div className={transformRowClassName}>
           <TransformSampleCell className="zoom:50" />
           <TransformSampleCell className="zoom:100" />
           <TransformSampleCell className="zoom:150" />
@@ -372,23 +399,10 @@ export function TransformBoxDemo() {
 export function TransformStyleDemo() {
   return (
     <TransformCanvas property="transform-style" intro="transform-style:3d keeps children in their own 3D space so depth reads through; flat collapses them onto the parent's plane.">
-      <DemoSection label="transform-style:3d vs flat (same perspective + rotate-y:45)" note="3d preserves the child's depth; flat projects it onto the parent, losing the perspective.">
-        <BrowserGatedCssNote property="transform-style" value="preserve-3d" effect="a guaranteed visible flat-vs-3d geometry difference in this compact static card" />
-        <div style={row}>
-          <div style={cellStage}>
-            <div className="perspective:300 transform-style:3d" style={{ display: "grid", placeItems: "center" }}>
-              <div className="rotate-y:45" style={box}>
-                3d
-              </div>
-            </div>
-          </div>
-          <div style={cellStage}>
-            <div className="perspective:300 transform-style:flat" style={{ display: "grid", placeItems: "center" }}>
-              <div className="rotate-y:45" style={box}>
-                flat
-              </div>
-            </div>
-          </div>
+      <DemoSection label="transform-style:3d vs flat (nested z layers)" note="Both tilted parents contain children at positive and negative z positions. preserve-3d keeps that separation; flat collapses it before the parent rotation.">
+        <div className={transformRowClassName}>
+          <TransformStyleDepthSample className="transform-style:3d" label="transform-style:3d" />
+          <TransformStyleDepthSample className="transform-style:flat" label="transform-style:flat" />
         </div>
       </DemoSection>
     </TransformCanvas>
@@ -401,26 +415,26 @@ export function PerspectiveOriginDemo() {
       <DemoSection label="perspective-origin:" note="Shifting the vanishing point changes the viewing angle of the same rotate-y:45 child.">
         <TransformSampleGrid
           samples={[
-            { className: "rotate-y:45", parentClassName: "perspective-origin:top", parentStyle: { perspective: 300 }, label: "perspective-origin:top", children: "top" },
-            { className: "rotate-y:45", parentClassName: "perspective-origin:bottom", parentStyle: { perspective: 300 }, label: "perspective-origin:bottom", children: "bottom" },
-            { className: "rotate-y:45", parentClassName: "perspective-origin:left", parentStyle: { perspective: 300 }, label: "perspective-origin:left", children: "left" },
-            { className: "rotate-y:45", parentClassName: "perspective-origin:right", parentStyle: { perspective: 300 }, label: "perspective-origin:right", children: "right" },
-            { className: "rotate-y:45", parentClassName: "perspective-origin:center", parentStyle: { perspective: 300 }, label: "perspective-origin:center", children: "center" },
-            { className: "rotate-y:45", parentClassName: "perspective-origin:top-left", parentStyle: { perspective: 300 }, label: "perspective-origin:top-left", children: "top-left" },
-            { className: "rotate-y:45", parentClassName: "perspective-origin:top-right", parentStyle: { perspective: 300 }, label: "perspective-origin:top-right", children: "top-right" },
-            { className: "rotate-y:45", parentClassName: "perspective-origin:bottom-left", parentStyle: { perspective: 300 }, label: "perspective-origin:bottom-left", children: "bottom-left" },
-            { className: "rotate-y:45", parentClassName: "perspective-origin:bottom-right", parentStyle: { perspective: 300 }, label: "perspective-origin:bottom-right", children: "bottom-right" },
+            { className: "rotate-y:45", parentClassName: "perspective:300 perspective-origin:top", label: "perspective-origin:top", children: "top" },
+            { className: "rotate-y:45", parentClassName: "perspective:300 perspective-origin:bottom", label: "perspective-origin:bottom", children: "bottom" },
+            { className: "rotate-y:45", parentClassName: "perspective:300 perspective-origin:left", label: "perspective-origin:left", children: "left" },
+            { className: "rotate-y:45", parentClassName: "perspective:300 perspective-origin:right", label: "perspective-origin:right", children: "right" },
+            { className: "rotate-y:45", parentClassName: "perspective:300 perspective-origin:center", label: "perspective-origin:center", children: "center" },
+            { className: "rotate-y:45", parentClassName: "perspective:300 perspective-origin:top-left", label: "perspective-origin:top-left", children: "top-left" },
+            { className: "rotate-y:45", parentClassName: "perspective:300 perspective-origin:top-right", label: "perspective-origin:top-right", children: "top-right" },
+            { className: "rotate-y:45", parentClassName: "perspective:300 perspective-origin:bottom-left", label: "perspective-origin:bottom-left", children: "bottom-left" },
+            { className: "rotate-y:45", parentClassName: "perspective:300 perspective-origin:bottom-right", label: "perspective-origin:bottom-right", children: "bottom-right" },
           ]}
         />
       </DemoSection>
       <DemoSection label="perspective-origin:inherit / initial / revert / revert-layer / unset" note="Cascade keywords are included as live classes even when their visual result depends on parent cascade state.">
         <TransformSampleGrid
           samples={[
-            { className: "rotate-y:45", parentClassName: "perspective-origin:inherit", parentStyle: { perspective: 300 }, label: "perspective-origin:inherit", children: "inherit" },
-            { className: "rotate-y:45", parentClassName: "perspective-origin:initial", parentStyle: { perspective: 300 }, label: "perspective-origin:initial", children: "initial" },
-            { className: "rotate-y:45", parentClassName: "perspective-origin:revert", parentStyle: { perspective: 300 }, label: "perspective-origin:revert", children: "revert" },
-            { className: "rotate-y:45", parentClassName: "perspective-origin:revert-layer", parentStyle: { perspective: 300 }, label: "perspective-origin:revert-layer", children: "revert-layer" },
-            { className: "rotate-y:45", parentClassName: "perspective-origin:unset", parentStyle: { perspective: 300 }, label: "perspective-origin:unset", children: "unset" },
+            { className: "rotate-y:45", parentClassName: "perspective:300 perspective-origin:inherit", label: "perspective-origin:inherit", children: "inherit" },
+            { className: "rotate-y:45", parentClassName: "perspective:300 perspective-origin:initial", label: "perspective-origin:initial", children: "initial" },
+            { className: "rotate-y:45", parentClassName: "perspective:300 perspective-origin:revert", label: "perspective-origin:revert", children: "revert" },
+            { className: "rotate-y:45", parentClassName: "perspective:300 perspective-origin:revert-layer", label: "perspective-origin:revert-layer", children: "revert-layer" },
+            { className: "rotate-y:45", parentClassName: "perspective:300 perspective-origin:unset", label: "perspective-origin:unset", children: "unset" },
           ]}
         />
       </DemoSection>
@@ -433,7 +447,7 @@ export function BackfaceVisibilityDemo() {
     <TransformCanvas property="backface-visibility" intro="backface-visibility:hidden hides the element once its back faces the viewer; visible keeps it painted.">
       <DemoSection label="backface-vis:" note="Every sample is flipped 180 degrees. visible paints the back face; hidden suppresses it; cascade keywords depend on the inherited cascade state.">
         <TransformSampleGrid
-          stageStyle={{ perspective: 300 }}
+          stageClassName="perspective:300"
           samples={[
             { className: "backface-vis:visible rotate-y:180", label: "backface-vis:visible", children: "visible" },
             { className: "backface-vis:hidden rotate-y:180", label: "backface-vis:hidden", children: "hidden" },
@@ -453,7 +467,7 @@ export function SkewDemo() {
   return (
     <TransformCanvas property="skew" intro="Skews the element on both axes at once (composes via transform).">
       <DemoSection label="skew:" note="Slants on both x and y; the dashed ghost marks the unskewed box.">
-        <div style={row}>
+        <div className={transformRowClassName}>
           <TransformSampleCell className="skew:3" withGhost />
           <TransformSampleCell className="skew:6" withGhost />
           <TransformSampleCell className="skew:12" withGhost />
@@ -468,7 +482,7 @@ export function SkewYDemo() {
   return (
     <TransformCanvas property="skew-y" intro="Skews the element along the y axis, slanting it vertically (composes via transform).">
       <DemoSection label="skew-y:" note="Increasing vertical slant; the dashed ghost marks the unskewed box.">
-        <div style={row}>
+        <div className={transformRowClassName}>
           <TransformSampleCell className="skew-y:3" withGhost />
           <TransformSampleCell className="skew-y:6" withGhost />
           <TransformSampleCell className="skew-y:12" withGhost />
@@ -483,11 +497,11 @@ export function RotateYDemo() {
   return (
     <TransformCanvas property="rotate-y" intro="3D rotation about the vertical y axis — needs perspective on the stage to read as depth.">
       <DemoSection label="rotate-y:" note="Turning the box like a door; 90deg faces edge-on, 180deg shows the back face.">
-        <div style={row}>
-          <TransformSampleCell className="rotate-y:45" stageStyle={{ perspective: 300 }} />
-          <TransformSampleCell className="rotate-y:90" stageStyle={{ perspective: 300 }} />
-          <TransformSampleCell className="rotate-y:180" stageStyle={{ perspective: 300 }} />
-          <TransformSampleCell className="rotate-y:270" stageStyle={{ perspective: 300 }} />
+        <div className={transformRowClassName}>
+          <TransformSampleCell className="rotate-y:45" stageClassName="perspective:300" />
+          <TransformSampleCell className="rotate-y:90" stageClassName="perspective:300" />
+          <TransformSampleCell className="rotate-y:180" stageClassName="perspective:300" />
+          <TransformSampleCell className="rotate-y:270" stageClassName="perspective:300" />
         </div>
       </DemoSection>
     </TransformCanvas>
@@ -498,7 +512,7 @@ export function RotateZDemo() {
   return (
     <TransformCanvas property="rotate-z" intro="Rotation about the z axis — the same plane as a 2D rotate.">
       <DemoSection label="rotate-z:" note="In-plane rotation; identical to 2D rotate. The ghost marks the original orientation.">
-        <div style={row}>
+        <div className={transformRowClassName}>
           <TransformSampleCell className="rotate-z:45" withGhost />
           <TransformSampleCell className="rotate-z:90" withGhost />
           <TransformSampleCell className="rotate-z:180" withGhost />
@@ -522,18 +536,15 @@ export function ScaleYDemo() {
 export function ScaleZDemo() {
   return (
     <TransformCanvas property="scale-z" intro="Scales the z axis — only visible once children sit in a 3D space (perspective + preserve-3d).">
-      <DemoSection label="scale-z:" note="Scales depth along the z axis inside a 3D parent; paired with rotate-y so the depth is visible.">
-        <TransformSampleGrid
-          parentClassName="perspective:300 transform-style:3d"
-          samples={[
-            { className: "scale-z:50 rotate-y:45", label: "scale-z:50" },
-            { className: "scale-z:75 rotate-y:45", label: "scale-z:75" },
-            { className: "scale-z:90 rotate-y:45", label: "scale-z:90" },
-            { className: "scale-z:100 rotate-y:45", label: "scale-z:100" },
-            { className: "scale-z:110 rotate-y:45", label: "scale-z:110" },
-            { className: "scale-z:125 rotate-y:45", label: "scale-z:125" },
-          ]}
-        />
+      <DemoSection label="scale-z:" note="Each tilted preserve-3d group has front and back faces translated to opposite z depths. scale-z changes their separation, making the z-only scale observable.">
+        <div className={transformRowClassName}>
+          <ScaleZSample className="scale-z:50" label="scale-z:50" />
+          <ScaleZSample className="scale-z:75" label="scale-z:75" />
+          <ScaleZSample className="scale-z:90" label="scale-z:90" />
+          <ScaleZSample className="scale-z:100" label="scale-z:100" />
+          <ScaleZSample className="scale-z:110" label="scale-z:110" />
+          <ScaleZSample className="scale-z:125" label="scale-z:125" />
+        </div>
       </DemoSection>
     </TransformCanvas>
   );
@@ -553,7 +564,7 @@ export function TranslateYDemo() {
   return (
     <TransformCanvas property="translate-y" intro="Moves the element along the y axis only.">
       <DemoSection label="translate-y:" note="Increasing downward shift off the original position (the ghost); full means one box height.">
-        <TransformSampleGrid withGhost stageStyle={{ height: 130 }} samples={[{ className: "translate-y:1" }, { className: "translate-y:2" }, { className: "translate-y:4" }, { className: "translate-y:8" }, { className: "translate-y:full" }]} />
+        <TransformSampleGrid withGhost stageHeight="vertical" samples={[{ className: "translate-y:1" }, { className: "translate-y:2" }, { className: "translate-y:4" }, { className: "translate-y:8" }, { className: "translate-y:full" }]} />
       </DemoSection>
     </TransformCanvas>
   );
@@ -569,30 +580,39 @@ export function TranslateZDemo() {
   );
 }
 
-// CSS Motion Path (offset-*): a dot rides along an offset-path. A small keyframe
-// animation drives offset-distance from 0% → 100% so the motion is actually visible.
-const motionStage = { display: "grid", placeItems: "center", height: 120, outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)", background: "color-mix(in oklab, currentColor 3%, transparent)" } as const;
-const dot = { width: 16, height: 16, background: "#0f766e" } as const;
-const motionKeyframes = "@keyframes T-offset-ride{from{offset-distance:0%}to{offset-distance:100%}}";
+const motionStageClassName = `${transformStageBaseClassName} h:[120px]`;
+const motionCanvasClassName = "position:relative d:grid place-items:center w:[calc(100%_-_24px)] h:[calc(100%_-_36px)] m-t:[16px]";
+const motionDotClassName = "position:relative z-index:1 w:[16px] h:[16px] bg-color:#0f766e radius:full";
+const motionMarkerClassName = "position:relative z-index:1 w:[28px] h:[12px] bg-color:#0f766e";
+const motionGuideClassNames = {
+  box: "position:absolute w:[80px] h:[56px] border-width:1 border-style:dashed border-color:[color-mix(in_oklab,currentColor_24%,transparent)]",
+  circle: "position:absolute w:[64px] h:[64px] border-width:1 border-style:dashed border-color:[color-mix(in_oklab,currentColor_24%,transparent)] radius:full",
+  diagonal: "position:absolute w:[72%] h:[1px] bg-color:[color-mix(in_oklab,currentColor_20%,transparent)] rotate:-45",
+  horizontal: "position:absolute w:[72%] h:[1px] bg-color:[color-mix(in_oklab,currentColor_20%,transparent)]",
+  none: "d:none",
+} as const;
+
+function MotionPathSample({ className, guide = "horizontal", label, marker = false }: { className: string; guide?: keyof typeof motionGuideClassNames; label: string; marker?: boolean }) {
+  return (
+    <div className={motionStageClassName} data-motion-mode="static">
+      <p className={transformLabelClassName}>{label}</p>
+      <div className={motionCanvasClassName} data-motion-canvas="">
+        <span className={motionGuideClassNames[guide]} aria-hidden="true" />
+        <span className={`${marker ? motionMarkerClassName : motionDotClassName} ${className}`} data-motion-target="" />
+      </div>
+    </div>
+  );
+}
 
 export function OffsetPathDemo() {
   return (
     <TransformCanvas property="offset-path" intro="Defines the geometry a positioned element travels along (ray / shape / url / coord-box). path('…') needs a quoted string, so supply it via a $var.">
-      <style>{motionKeyframes}</style>
-      <DemoSection label="offset-path:" note="The animated dot rides each generated path value. none clears the path; border-box uses a coord-box reference.">
-        <div style={row}>
-          <div style={motionStage}>
-            <div className="offset-path:none" style={dot} />
-          </div>
-          <div style={motionStage}>
-            <div className="offset-path:[ray(45deg)]" style={{ ...dot, animation: "T-offset-ride 2s linear infinite alternate" }} />
-          </div>
-          <div style={motionStage}>
-            <div className="offset-path:[circle(50%)]" style={{ ...dot, animation: "T-offset-ride 2.5s linear infinite" }} />
-          </div>
-          <div style={motionStage}>
-            <div className="offset-path:border-box offset-distance:50%" style={dot} />
-          </div>
+      <DemoSection label="offset-path:" note="Stable markers sit halfway along each real path, so the comparison remains inspectable without continuous motion. none clears the path; border-box uses a coordinate-box path.">
+        <div className={transformRowClassName}>
+          <MotionPathSample className="offset-path:none" guide="none" label="offset-path:none" />
+          <MotionPathSample className="offset-path:[ray(45deg)] offset-distance:50%" guide="diagonal" label="ray(45deg) · 50%" />
+          <MotionPathSample className="offset-path:[circle(50%)] offset-distance:50%" guide="circle" label="circle(50%) · 50%" />
+          <MotionPathSample className="offset-path:border-box offset-distance:50%" guide="box" label="border-box · 50%" />
         </div>
       </DemoSection>
     </TransformCanvas>
@@ -601,21 +621,13 @@ export function OffsetPathDemo() {
 
 export function OffsetDistanceDemo() {
   return (
-    <TransformCanvas property="offset-distance" intro="How far along the offset-path the element sits (length / percentage). Bare numbers become rem.">
+    <TransformCanvas property="offset-distance" intro="How far along the offset-path the element sits (length / percentage). Brackets preserve an exact authored length.">
       <DemoSection label="offset-distance:" note="Each dot uses the same horizontal ray and changes only its distance along the path.">
-        <div style={row}>
-          <div style={motionStage}>
-            <div className="offset-path:[ray(0deg)] offset-distance:0" style={dot} />
-          </div>
-          <div style={motionStage}>
-            <div className="offset-path:[ray(0deg)] offset-distance:10" style={dot} />
-          </div>
-          <div style={motionStage}>
-            <div className="offset-path:[ray(0deg)] offset-distance:50%" style={dot} />
-          </div>
-          <div style={motionStage}>
-            <div className="offset-path:[ray(0deg)] offset-distance:100%" style={dot} />
-          </div>
+        <div className={transformRowClassName}>
+          <MotionPathSample className="offset-path:[ray(0deg)] offset-distance:0" label="offset-distance:0" />
+          <MotionPathSample className="offset-path:[ray(0deg)] offset-distance:[10px]" label="offset-distance:[10px]" />
+          <MotionPathSample className="offset-path:[ray(0deg)] offset-distance:50%" label="offset-distance:50%" />
+          <MotionPathSample className="offset-path:[ray(0deg)] offset-distance:100%" label="offset-distance:100%" />
         </div>
       </DemoSection>
     </TransformCanvas>
@@ -626,19 +638,11 @@ export function OffsetRotateDemo() {
   return (
     <TransformCanvas property="offset-rotate" intro="The element's rotation as it follows the path: auto (tangent), reverse, a fixed angle, or auto plus an angle offset.">
       <DemoSection label="offset-rotate:" note="Each marker sits halfway along the same ray. auto follows the tangent, reverse flips it, and angle values force or offset rotation.">
-        <div style={row}>
-          <div style={motionStage}>
-            <div className="offset-path:[ray(0deg)] offset-distance:50% offset-rotate:auto" style={{ ...dot, width: 28, height: 12 }} />
-          </div>
-          <div style={motionStage}>
-            <div className="offset-path:[ray(0deg)] offset-distance:50% offset-rotate:reverse" style={{ ...dot, width: 28, height: 12 }} />
-          </div>
-          <div style={motionStage}>
-            <div className="offset-path:[ray(0deg)] offset-distance:50% offset-rotate:90deg" style={{ ...dot, width: 28, height: 12 }} />
-          </div>
-          <div style={motionStage}>
-            <div className="offset-path:[ray(0deg)] offset-distance:50% offset-rotate:[auto_90deg]" style={{ ...dot, width: 28, height: 12 }} />
-          </div>
+        <div className={transformRowClassName}>
+          <MotionPathSample className="offset-path:[ray(0deg)] offset-distance:50% offset-rotate:auto" label="offset-rotate:auto" marker />
+          <MotionPathSample className="offset-path:[ray(0deg)] offset-distance:50% offset-rotate:reverse" label="offset-rotate:reverse" marker />
+          <MotionPathSample className="offset-path:[ray(0deg)] offset-distance:50% offset-rotate:90deg" label="offset-rotate:90deg" marker />
+          <MotionPathSample className="offset-path:[ray(0deg)] offset-distance:50% offset-rotate:[auto_90deg]" label="auto + 90deg" marker />
         </div>
       </DemoSection>
     </TransformCanvas>
@@ -649,16 +653,10 @@ export function OffsetAnchorDemo() {
   return (
     <TransformCanvas property="offset-anchor" intro="Which point of the element is placed on the path: auto (the transform-origin) or an explicit position.">
       <DemoSection label="offset-anchor:" note="All samples use the same path point; changing the anchor changes which point of the box sits on that path.">
-        <div style={row}>
-          <div style={motionStage}>
-            <div className="offset-path:[ray(0deg)] offset-distance:50% offset-anchor:auto" style={dot} />
-          </div>
-          <div style={motionStage}>
-            <div className="offset-path:[ray(0deg)] offset-distance:50% offset-anchor:center" style={dot} />
-          </div>
-          <div style={motionStage}>
-            <div className="offset-path:[ray(0deg)] offset-distance:50% offset-anchor:[top_left]" style={dot} />
-          </div>
+        <div className={transformRowClassName}>
+          <MotionPathSample className="offset-path:[ray(0deg)] offset-distance:50% offset-anchor:auto" label="offset-anchor:auto" />
+          <MotionPathSample className="offset-path:[ray(0deg)] offset-distance:50% offset-anchor:center" label="offset-anchor:center" />
+          <MotionPathSample className="offset-path:[ray(0deg)] offset-distance:50% offset-anchor:[top_left]" label="offset-anchor:top left" />
         </div>
       </DemoSection>
     </TransformCanvas>
@@ -669,16 +667,10 @@ export function OffsetPositionDemo() {
   return (
     <TransformCanvas property="offset-position" intro="The starting position of a path that begins at the element itself (normal | auto | a position) — used when offset-path is a bare ray or shape without an origin.">
       <DemoSection label="offset-position:" note="The same implicit ray starts from normal, auto, or an explicit top-left origin.">
-        <div style={row}>
-          <div style={motionStage}>
-            <div className="offset-position:normal offset-path:[ray(0deg)] offset-distance:30%" style={dot} />
-          </div>
-          <div style={motionStage}>
-            <div className="offset-position:auto offset-path:[ray(0deg)] offset-distance:30%" style={dot} />
-          </div>
-          <div style={motionStage}>
-            <div className="offset-position:[top_left] offset-path:[ray(0deg)] offset-distance:30%" style={dot} />
-          </div>
+        <div className={transformRowClassName}>
+          <MotionPathSample className="offset-position:normal offset-path:[ray(0deg)] offset-distance:30%" label="offset-position:normal" />
+          <MotionPathSample className="offset-position:auto offset-path:[ray(0deg)] offset-distance:30%" label="offset-position:auto" />
+          <MotionPathSample className="offset-position:[top_left] offset-path:[ray(0deg)] offset-distance:30%" label="offset-position:top left" />
         </div>
       </DemoSection>
     </TransformCanvas>
