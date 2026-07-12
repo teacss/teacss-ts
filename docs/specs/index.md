@@ -16,4 +16,4 @@ The current v0 language and status overview lives in [`docs/proposals/v00-teacss
 
 ## Active specs
 
-There are currently no active specs.
+- [`v00.60-generated-mask-gradient-layers.md`](v00.60-generated-mask-gradient-layers.md) — Draft / P1：让 `mask-g:linear`、`mask-g:radial`、`mask-g:conic` 以固定 family slots additive 组合，并增加 family-specific component 与 `1…9` stop override；background 与 border 保持单层。
