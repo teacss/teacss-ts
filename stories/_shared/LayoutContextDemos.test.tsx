@@ -1,6 +1,30 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { BorderBoundaryDemo, BreakAfterDemo, BreakBeforeDemo, BreakInsideDemo, ColumnsDemo, OverflowDemo, ShapeImageThresholdDemo, ShapeInsideDemo, ShapeMarginDemo, ShapeOutsideDemo, WrapFlowDemo, WrapThroughDemo } from "./LayoutContextDemos";
+import {
+  AspectRatioDemo,
+  BorderBoundaryDemo,
+  BreakAfterDemo,
+  BreakBeforeDemo,
+  BreakInsideDemo,
+  ColumnSpanDemo,
+  ColumnsDemo,
+  ObjectFitDemo,
+  ObjectPositionDemo,
+  OverflowAnchorDemo,
+  OverflowClipMarginDemo,
+  OverflowDemo,
+  PageDemo,
+  ShapeImageThresholdDemo,
+  ShapeInsideDemo,
+  ShapeMarginDemo,
+  ShapeOutsideDemo,
+  WrapFlowDemo,
+  WrapThroughDemo,
+} from "./LayoutContextDemos";
+
+function countOccurrences(source: string, needle: string) {
+  return source.split(needle).length - 1;
+}
 
 describe("ColumnsDemo", () => {
   it("organizes examples across automatic counts, fixed counts, width hints, and dynamic forms", () => {
@@ -21,7 +45,21 @@ describe("ColumnsDemo", () => {
     expect(html.includes('data-family="css-keywords"')).toEqual(true);
     expect(html.includes('data-family="supported-forms"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="columns"')).toEqual(true);
-    expect(html.includes('data-columns-scroll="" class="min-w:0 max-w:full overflow-x:auto"')).toEqual(true);
+    expect(html.includes('data-columns-scroll="" class="min-w:0 max-w:full overflow-x:auto overscroll-x:contain scrollbar-width:thin"')).toEqual(true);
+    expect(html.includes('aria-label="Local columns preview for columns:3c; scroll horizontally if columns overflow"')).toEqual(true);
+    expect(countOccurrences(html, " style=")).toEqual(1);
+  });
+});
+
+describe("ColumnSpanDemo", () => {
+  it("uses a real multi-column context without inline layout styles", () => {
+    const html = renderToStaticMarkup(<ColumnSpanDemo />);
+
+    expect(html.includes('data-column-span-context="columns:3"')).toEqual(true);
+    expect(html.includes("columns:3")).toEqual(true);
+    expect(html.includes("column-span:all")).toEqual(true);
+    expect(html.includes("column-span:none")).toEqual(true);
+    expect(html.includes(" style=")).toEqual(false);
   });
 });
 
@@ -57,6 +95,13 @@ describe("BreakBeforeDemo", () => {
     expect(html.includes("break-before:unset")).toEqual(true);
     expect(html.includes('data-fragmentation-sample="break-before:column"')).toEqual(true);
     expect(html.includes('data-break-mode="before"')).toEqual(true);
+    expect(html.includes('data-fragmentation-context="columns"')).toEqual(true);
+    expect(html.includes("columns:2")).toEqual(true);
+    expect(html.includes('data-fragmentation-fallback="break-before:page"')).toEqual(true);
+    expect(html.includes('data-example-mode="ordinary-flow-fallback"')).toEqual(true);
+    expect(html.includes("CSS.supports(&quot;break-before&quot;, &quot;page&quot;)")).toEqual(true);
+    expect(html.includes("CSS.supports(&quot;break-before&quot;, &quot;region&quot;)")).toEqual(true);
+    expect(html.includes(" style=")).toEqual(false);
     expect(html.includes('data-family="css-keywords"')).toEqual(true);
     expect(html.includes('data-family="global-keywords"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="break-before"')).toEqual(true);
@@ -95,6 +140,11 @@ describe("BreakAfterDemo", () => {
     expect(html.includes("break-after:unset")).toEqual(true);
     expect(html.includes('data-fragmentation-sample="break-after:column"')).toEqual(true);
     expect(html.includes('data-break-mode="after"')).toEqual(true);
+    expect(html.includes('data-fragmentation-context="columns"')).toEqual(true);
+    expect(html.includes('data-fragmentation-fallback="break-after:page"')).toEqual(true);
+    expect(html.includes("CSS.supports(&quot;break-after&quot;, &quot;page&quot;)")).toEqual(true);
+    expect(html.includes("CSS.supports(&quot;break-after&quot;, &quot;region&quot;)")).toEqual(true);
+    expect(html.includes(" style=")).toEqual(false);
     expect(html.includes('data-family="css-keywords"')).toEqual(true);
     expect(html.includes('data-family="global-keywords"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="break-after"')).toEqual(true);
@@ -124,6 +174,11 @@ describe("BreakInsideDemo", () => {
     expect(html.includes("break-inside:unset")).toEqual(true);
     expect(html.includes('data-fragmentation-sample="break-inside:avoid-column"')).toEqual(true);
     expect(html.includes('data-break-mode="inside"')).toEqual(true);
+    expect(html.includes('data-fragmentation-context="columns"')).toEqual(true);
+    expect(html.includes('data-fragmentation-fallback="break-inside:avoid-page"')).toEqual(true);
+    expect(html.includes("CSS.supports(&quot;break-inside&quot;, &quot;avoid-page&quot;)")).toEqual(true);
+    expect(html.includes("CSS.supports(&quot;break-inside&quot;, &quot;avoid-region&quot;)")).toEqual(true);
+    expect(html.includes(" style=")).toEqual(false);
     expect(html.includes('data-family="css-keywords"')).toEqual(true);
     expect(html.includes('data-family="global-keywords"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="break-inside"')).toEqual(true);
@@ -152,6 +207,19 @@ describe("OverflowDemo", () => {
     expect(html.includes('data-overflow-axis="block"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="overflow-x"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="overflow-y"')).toEqual(true);
+    expect(html.includes(" style=")).toEqual(false);
+  });
+});
+
+describe("PageDemo", () => {
+  it("keeps page classes on ordinary-flow articles without drawing fake sheets", () => {
+    const html = renderToStaticMarkup(<PageDemo />);
+
+    expect(html.includes('data-page-fallback="page:invoice"')).toEqual(true);
+    expect(html.includes('data-example-mode="ordinary-flow-fallback"')).toEqual(true);
+    expect(html.includes("Named @page selection appears only in paged or print output")).toEqual(true);
+    expect(html.includes("data-page-sheet")).toEqual(false);
+    expect(html.includes(" style=")).toEqual(false);
   });
 });
 
@@ -167,6 +235,9 @@ describe("ShapeOutsideDemo", () => {
     expect(html.includes('data-shape-kind="circle"')).toEqual(true);
     expect(html.includes("float contour")).toEqual(true);
     expect(html.includes("wrap text")).toEqual(true);
+    expect(html.includes("float:left")).toEqual(true);
+    expect(html.includes("clear:both")).toEqual(true);
+    expect(html.includes(" style=")).toEqual(false);
   });
 });
 
@@ -177,10 +248,12 @@ describe("ShapeInsideDemo", () => {
     expect(html.includes("shape-inside:auto")).toEqual(true);
     expect(html.includes("shape-inside:display")).toEqual(true);
     expect(html.includes("shape-inside:[circle(50%)]")).toEqual(true);
-    expect(html.includes('data-round-display-sample="shape-inside:display"')).toEqual(true);
+    expect(html.includes('data-layout-fallback="shape-inside:display"')).toEqual(true);
     expect(html.includes('data-inside-shape-target="shape-inside:[circle(50%)]"')).toEqual(true);
-    expect(html.includes("round display edge")).toEqual(true);
-    expect(html.includes("inside shape guide")).toEqual(true);
+    expect(html.includes('data-example-mode="ordinary-flow-fallback"')).toEqual(true);
+    expect(html.includes("Screen fallback stays rectangular")).toEqual(true);
+    expect(html.includes("data-round-display-sample")).toEqual(false);
+    expect(html.includes(" style=")).toEqual(false);
   });
 });
 
@@ -196,6 +269,8 @@ describe("ShapeMarginDemo", () => {
     expect(html.includes('data-shape-target="shape-outside:[circle(50%)] shape-margin:8"')).toEqual(true);
     expect(html.includes('data-shape-margin="true"')).toEqual(true);
     expect(html.includes("margin ring")).toEqual(true);
+    expect(html.includes("float:left")).toEqual(true);
+    expect(html.includes(" style=")).toEqual(false);
   });
 });
 
@@ -206,10 +281,11 @@ describe("BorderBoundaryDemo", () => {
     expect(html.includes("border-boundary:none")).toEqual(true);
     expect(html.includes("border-boundary:parent")).toEqual(true);
     expect(html.includes("border-boundary:display")).toEqual(true);
-    expect(html.includes('data-boundary-sample="border-boundary:display"')).toEqual(true);
+    expect(html.includes('data-layout-fallback="border-boundary:display"')).toEqual(true);
     expect(html.includes('data-boundary-target="border-boundary:display"')).toEqual(true);
-    expect(html.includes("parent boundary")).toEqual(true);
-    expect(html.includes("display boundary")).toEqual(true);
+    expect(html.includes("Screen fallback keeps the border inside ordinary flow")).toEqual(true);
+    expect(html.includes("data-boundary-sample")).toEqual(false);
+    expect(html.includes(" style=")).toEqual(false);
   });
 });
 
@@ -222,8 +298,10 @@ describe("WrapFlowDemo", () => {
     expect(html.includes("wrap-flow:clear")).toEqual(true);
     expect(html.includes('data-exclusion-sample="wrap-flow:both"')).toEqual(true);
     expect(html.includes('data-wrap-flow-target="wrap-flow:both"')).toEqual(true);
-    expect(html.includes("exclusion area")).toEqual(true);
-    expect(html.includes("available inline space")).toEqual(true);
+    expect(html.includes('data-example-mode="ordinary-flow-fallback"')).toEqual(true);
+    expect(html.includes("Screen fallback keeps this block in ordinary flow")).toEqual(true);
+    expect(html.includes("available inline space")).toEqual(false);
+    expect(html.includes(" style=")).toEqual(false);
   });
 });
 
@@ -235,8 +313,10 @@ describe("WrapThroughDemo", () => {
     expect(html.includes("wrap-through:none")).toEqual(true);
     expect(html.includes('data-wrap-through-sample="wrap-through:none"')).toEqual(true);
     expect(html.includes('data-wrap-through-target="wrap-through:none"')).toEqual(true);
-    expect(html.includes("parent exclusion")).toEqual(true);
-    expect(html.includes("fresh context")).toEqual(true);
+    expect(html.includes('data-example-mode="ordinary-flow-fallback"')).toEqual(true);
+    expect(html.includes("Screen fallback cannot expose an exclusion context")).toEqual(true);
+    expect(html.includes("parent exclusion")).toEqual(false);
+    expect(html.includes(" style=")).toEqual(false);
   });
 });
 
@@ -250,9 +330,37 @@ describe("ShapeImageThresholdDemo", () => {
     expect(html.includes("shape-image-threshold:50%")).toEqual(true);
     expect(html.includes('data-alpha-threshold-sample="shape-image-threshold:0.5"')).toEqual(true);
     expect(html.includes('data-alpha-shape-float="shape-image-threshold:0.5"')).toEqual(true);
+    expect(html.includes("float:left")).toEqual(true);
     expect(html.includes("shape-outside image context")).toEqual(true);
     expect(html.includes("image alpha mask")).toEqual(true);
     expect(html.includes("solid pixels")).toEqual(true);
     expect(html.includes("transparent pixels")).toEqual(true);
+    expect(html.includes("outlined pixels join the image shape")).toEqual(false);
+    expect(countOccurrences(html, " style=")).toEqual(4);
+  });
+});
+
+describe("remaining live layout demos", () => {
+  it("uses TeaCSS classes for overflow anchoring and clip-margin geometry", () => {
+    const anchorHtml = renderToStaticMarkup(<OverflowAnchorDemo />);
+    const clipHtml = renderToStaticMarkup(<OverflowClipMarginDemo />);
+
+    expect(anchorHtml.includes("Static preview: overflow-anchor has no standalone visual effect")).toEqual(true);
+    expect(anchorHtml.includes(" style=")).toEqual(false);
+    expect(clipHtml.includes("overflow:clip")).toEqual(true);
+    expect(clipHtml.includes("data-overflow-clip-margin-guide")).toEqual(true);
+    expect(clipHtml.includes(" style=")).toEqual(false);
+  });
+
+  it("uses real fixed media boxes and TeaCSS layout classes", () => {
+    const fitHtml = renderToStaticMarkup(<ObjectFitDemo />);
+    const positionHtml = renderToStaticMarkup(<ObjectPositionDemo />);
+    const ratioHtml = renderToStaticMarkup(<AspectRatioDemo />);
+
+    expect(fitHtml.includes('width="108" height="72"')).toEqual(true);
+    expect(fitHtml.includes(" style=")).toEqual(false);
+    expect(positionHtml.includes(" style=")).toEqual(false);
+    expect(ratioHtml.includes("aspect-ratio:square")).toEqual(true);
+    expect(ratioHtml.includes(" style=")).toEqual(false);
   });
 });

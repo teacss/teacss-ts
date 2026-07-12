@@ -9,29 +9,13 @@ import { BrowserGatedCssNote, BrowserGatedNote } from "./SupportNotes";
 type ContextRow = GeneratedGuidanceRow;
 
 const contextTable = { ...tables.bases, ...tables.publishing, ...tables.wrapping, ...tables.graphics, ...tables.overflows } as GeneratedVocabTable;
-const box = { background: "#0f766e", color: "#fff", padding: "6px 10px" } as const;
-const frame = { outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)", background: "color-mix(in oklab, currentColor 3%, transparent)", padding: 8 } as const;
 const alphaShapeMaskUrl = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' fill='black' fill-opacity='.12'/%3E%3Ccircle cx='56' cy='62' r='48' fill='black' fill-opacity='.52'/%3E%3Ccircle cx='76' cy='58' r='31' fill='black'/%3E%3C/svg%3E";
 const photo = "https://images.unsplash.com/photo-1518791841217-8f162f1e1131?w=320&q=70";
-const thumb: CSSProperties = { width: 108, height: 72, display: "block", background: "color-mix(in oklab, currentColor 6%, transparent)" };
 const sampleText = "one two three four five six seven eight nine ten eleven twelve thirteen fourteen";
-const columnCardStyle: CSSProperties = {
-  breakInside: "avoid",
-  margin: "0 0 10px",
-  padding: "7px 8px",
-  border: "1px solid color-mix(in oklab, currentColor 12%, transparent)",
-  borderRadius: 4,
-  background: "color-mix(in oklab, currentColor 5%, transparent)",
-};
-const columnKickerStyle: CSSProperties = {
-  display: "block",
-  marginBottom: 2,
-  color: "#0f766e",
-  fontSize: 11,
-  fontWeight: 700,
-  letterSpacing: 0,
-  textTransform: "uppercase",
-};
+const frameClassName = "outline outline-width:1 outline-color:[color-mix(in_oklab,currentColor_13%,transparent)] bg-color:[color-mix(in_oklab,currentColor_3%,transparent)] p:2x";
+const boxClassName = "bg-color:[#0f766e] text-color:white p-y:[6px] p-x:[10px]";
+const mutedTextClassName = "text-color:[#64748b] font-size:[12px] line-height:[1.35]";
+const lineClassName = "d:block h:[9px] bg-color:[color-mix(in_oklab,currentColor_13%,transparent)]";
 
 function rowsFor(property: string, guidance: (value: string, className: string) => ReactNode): ContextRow[] {
   return rowsForGeneratedGuidance(contextTable, property, guidance);
@@ -160,8 +144,8 @@ function wrapFlowGuidance(value: string) {
   if (value === "both") return "Allows inline content to flow on both sides of the exclusion area.";
   if (value === "start") return "Allows inline content on the start side and keeps the end side empty.";
   if (value === "end") return "Allows inline content on the end side and keeps the start side empty.";
-  if (value === "minimum") return "Uses the side with the smallest available inline space.";
-  if (value === "maximum") return "Uses the side with the largest available inline space.";
+  if (value === "minimum") return "Uses whichever inline side offers the smaller opening.";
+  if (value === "maximum") return "Uses whichever inline side offers the larger opening.";
   if (value === "clear") return "Keeps inline content before and after the exclusion in the block direction.";
   return cascadeGuidance("wrap-flow", value);
 }
@@ -223,55 +207,23 @@ function GuidedContextDemo({
 
 function RoundDisplayShell({ className, children }: { className: string; children: ReactNode }) {
   const isBoundarySample = className.startsWith("border-boundary");
-  const guideLabel = isBoundarySample ? (className.endsWith(":parent") ? "parent boundary" : className.endsWith(":display") ? "display boundary" : "unconstrained border") : className.endsWith(":display") ? "round display edge" : className.includes("[circle") ? "inside shape guide" : "normal content area";
+  const fallbackNote = isBoundarySample ? "Screen fallback keeps the border inside ordinary flow; a supporting round-display engine may clip it to the declared boundary." : "Screen fallback stays rectangular; a supporting round-display or Shapes engine may use the declared inside contour.";
   return (
     <LabeledSample label={className}>
       <div
-        className={className}
-        data-boundary-sample={isBoundarySample ? className : undefined}
+        className={`${className} ${frameClassName} box-sizing:border-box max-w:full w:[260px] min-h:[176px] d:grid gap:2x align-content:start`}
         data-boundary-target={isBoundarySample ? className : undefined}
         data-inside-shape-target={isBoundarySample ? undefined : className}
-        data-round-display-sample={isBoundarySample ? undefined : className}
-        style={{
-          ...frame,
-          width: 232,
-          minHeight: 204,
-          display: "grid",
-          gap: 10,
-          justifyItems: "center",
-          padding: 14,
-        }}
+        data-layout-fallback={className}
+        data-example-mode="ordinary-flow-fallback"
       >
-        <div
-          style={{
-            position: "relative",
-            width: 156,
-            height: 156,
-            borderRadius: "50%",
-            border: "2px solid color-mix(in oklab, #14b8a6 70%, currentColor)",
-            display: "grid",
-            placeItems: "center",
-            overflow: "hidden",
-            padding: 18,
-            textAlign: "center",
-          }}
-        >
-          <div
-            style={{
-              position: "absolute",
-              inset: isBoundarySample && className.endsWith(":parent") ? 12 : 22,
-              border: isBoundarySample ? "2px dashed color-mix(in oklab, #f59e0b 80%, currentColor)" : "1px dashed color-mix(in oklab, #0f766e 80%, currentColor)",
-              borderRadius: className.includes("[circle") || className.endsWith(":display") ? "50%" : 6,
-            }}
-          />
-          <div style={{ display: "grid", gap: 5, justifyItems: "stretch", width: "100%", zIndex: 1 }}>
-            <span style={{ fontWeight: 700 }}>{children}</span>
-            <span style={{ height: 7, background: "color-mix(in oklab, currentColor 12%, transparent)" }} />
-            <span style={{ height: 7, width: "82%", justifySelf: "center", background: "color-mix(in oklab, currentColor 12%, transparent)" }} />
-            <span style={{ height: 7, width: "62%", justifySelf: "center", background: "color-mix(in oklab, currentColor 12%, transparent)" }} />
-          </div>
+        <div className="d:grid gap:[5px] p:2x border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_16%,transparent)] bg-color:[color-mix(in_oklab,currentColor_4%,transparent)]">
+          <strong>{children}</strong>
+          <span className="h:[7px] bg-color:[color-mix(in_oklab,currentColor_12%,transparent)]" />
+          <span className="h:[7px] w:[82%] bg-color:[color-mix(in_oklab,currentColor_12%,transparent)]" />
+          <span className="h:[7px] w:[62%] bg-color:[color-mix(in_oklab,currentColor_12%,transparent)]" />
         </div>
-        <span style={{ color: "#0f766e", fontSize: 12, fontWeight: 700 }}>{guideLabel}</span>
+        <p className="m:0 text-color:[#0f766e] font-size:[12px] line-height:[1.45]">{fallbackNote}</p>
       </div>
     </LabeledSample>
   );
@@ -279,9 +231,9 @@ function RoundDisplayShell({ className, children }: { className: string; childre
 
 function FigureImage({ className, caption }: { className: string; caption: string }) {
   return (
-    <figure style={{ margin: 0, textAlign: "center" }}>
-      <img className={className} src={photo} alt="" style={thumb} />
-      <figcaption style={{ fontSize: 11, marginTop: 3 }}>{caption}</figcaption>
+    <figure className="m:0 text-align:center">
+      <img className={`${className} d:block w:[108px] h:[72px] bg-color:[color-mix(in_oklab,currentColor_6%,transparent)]`} src={photo} alt="" width="108" height="72" />
+      <figcaption className="font-size:[11px] m-t:[3px]">{caption}</figcaption>
     </figure>
   );
 }
@@ -289,64 +241,72 @@ function FigureImage({ className, caption }: { className: string; caption: strin
 function ColumnArticle() {
   return (
     <>
-      <p style={columnCardStyle}>
-        <strong style={columnKickerStyle}>Lead</strong>
+      <p className="break-inside:avoid m:[0_0_10px] p-y:[7px] p-x:2x border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_12%,transparent)] radius:1x bg-color:[color-mix(in_oklab,currentColor_5%,transparent)]">
+        <strong className="d:block m-b:[2px] text-color:[#0f766e] font-size:[11px] font-weight:7x text-transform:uppercase">Lead</strong>
         Opening copy sets the topic and gives the formatter enough text to wrap.
       </p>
-      <p style={columnCardStyle}>
-        <strong style={columnKickerStyle}>Detail</strong>
+      <p className="break-inside:avoid m:[0_0_10px] p-y:[7px] p-x:2x border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_12%,transparent)] radius:1x bg-color:[color-mix(in_oklab,currentColor_5%,transparent)]">
+        <strong className="d:block m-b:[2px] text-color:[#0f766e] font-size:[11px] font-weight:7x text-transform:uppercase">Detail</strong>
         The next block continues in the following column when the class creates one.
       </p>
-      <p style={columnCardStyle}>
-        <strong style={columnKickerStyle}>Quote</strong>
+      <p className="break-inside:avoid m:[0_0_10px] p-y:[7px] p-x:2x border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_12%,transparent)] radius:1x bg-color:[color-mix(in_oklab,currentColor_5%,transparent)]">
+        <strong className="d:block m-b:[2px] text-color:[#0f766e] font-size:[11px] font-weight:7x text-transform:uppercase">Quote</strong>
         Short fragments make the column breaks easy to scan in a compact preview.
       </p>
-      <p style={columnCardStyle}>
-        <strong style={columnKickerStyle}>Note</strong>
+      <p className="break-inside:avoid m:[0_0_10px] p-y:[7px] p-x:2x border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_12%,transparent)] radius:1x bg-color:[color-mix(in_oklab,currentColor_5%,transparent)]">
+        <strong className="d:block m-b:[2px] text-color:[#0f766e] font-size:[11px] font-weight:7x text-transform:uppercase">Note</strong>
         Width tokens behave as preferred column measures instead of fixed counts.
       </p>
     </>
   );
 }
 
-function ColumnSample({ className, children, width = 420, style }: { className: string; children?: ReactNode; width?: number; style?: CSSProperties }) {
+const columnSampleWidthClassNames = {
+  standard: "w:[360px]",
+  wide: "w:[520px]",
+  large: "w:[540px]",
+} as const;
+
+function ColumnSample({ className, children, size = "standard", variables }: { className: string; children?: ReactNode; size?: keyof typeof columnSampleWidthClassNames; variables?: CSSProperties }) {
   return (
     <LabeledSample label={className}>
-      <div data-columns-scroll="" className="min-w:0 max-w:full overflow-x:auto">
-        <div
-          className={`${className} box-sizing:border-box max-w:full`}
-          data-columns-sample={className}
-          style={{
-            ...frame,
-            columnGap: 18,
-            columnRule: "1px solid color-mix(in oklab, currentColor 16%, transparent)",
-            lineHeight: 1.45,
-            width,
-            ...style,
-          }}
-        >
+      <section data-columns-scroll="" className="min-w:0 max-w:full overflow-x:auto overscroll-x:contain scrollbar-width:thin" aria-label={`Local columns preview for ${className}; scroll horizontally if columns overflow`}>
+        <div className={`${className} ${frameClassName} ${columnSampleWidthClassNames[size]} box-sizing:border-box max-w:full gap-column:[18px] rule-column:[1px_solid_color-mix(in_oklab,currentColor_16%,transparent)] line-height:[1.45]`} data-columns-sample={className} style={variables}>
           {children ?? <ColumnArticle />}
         </div>
-      </div>
+      </section>
     </LabeledSample>
   );
 }
 
+function usesLiveColumnFragmentation(className: string) {
+  const value = className.slice(className.indexOf(":") + 1);
+  if (className.startsWith("break-inside")) return value === "auto" || value === "avoid" || value === "avoid-column";
+  return value === "auto" || value === "avoid" || value === "always" || value === "all" || value === "column" || value === "avoid-column";
+}
+
 function FragmentationSample({ className, children }: { className: string; children: ReactNode }) {
   const breakMode = className.startsWith("break-before") ? "before" : className.startsWith("break-after") ? "after" : "inside";
+  if (!usesLiveColumnFragmentation(className)) {
+    return (
+      <LabeledSample label={className}>
+        <article className={`${className} ${frameClassName} box-sizing:border-box max-w:full w:[318px] min-h:[148px] d:grid gap:2x align-content:start`} data-fragmentation-fallback={className} data-break-mode={breakMode} data-example-mode="ordinary-flow-fallback">
+          <strong className="text-color:[#0f766e]">Ordinary screen flow</strong>
+          <p className="m:0 line-height:[1.45]">{children}</p>
+          <p className={mutedTextClassName}>The class remains inspectable here, but this screen preview does not draw a page or region break that the browser did not create.</p>
+        </article>
+      </LabeledSample>
+    );
+  }
   return (
     <LabeledSample label={className}>
-      <div data-fragmentation-sample={className} data-break-mode={breakMode} style={{ ...frame, width: 318, display: "grid", gridTemplateColumns: "1fr auto 1fr", gap: 8, alignItems: "stretch" }}>
-        <div style={{ display: "grid", gap: 5, alignContent: "start", border: "1px solid color-mix(in oklab, currentColor 12%, transparent)", padding: 8 }}>
-          <strong style={{ fontSize: 12 }}>before</strong>
-          <span style={{ height: 7, background: "color-mix(in oklab, currentColor 14%, transparent)" }} />
-          <span style={{ height: 7, width: "78%", background: "color-mix(in oklab, currentColor 14%, transparent)" }} />
-        </div>
-        <div style={{ display: "grid", placeItems: "center", borderInline: "1px dashed #94a3b8", padding: "0 4px", color: "#64748b", fontSize: 11, writingMode: "vertical-rl" }}>{breakMode} break</div>
-        <div className={className} style={{ ...box, display: "grid", gap: 5, alignContent: "start", minHeight: 88 }}>
-          <strong style={{ fontSize: 12 }}>target</strong>
+      <div className={`columns:2 column-fill:auto h:[190px] w:[318px] max-w:full box-sizing:border-box gap-column:2x ${frameClassName} line-height:[1.4]`} data-fragmentation-sample={className} data-break-mode={breakMode} data-fragmentation-context="columns">
+        <p className="m:[0_0_8px]">Lead copy occupies the first column before the target.</p>
+        <article className={`${className} ${boxClassName} break-inside:avoid m-b:2x min-h:[76px] d:grid gap:1x align-content:start`}>
+          <strong>target</strong>
           <span>{children}</span>
-        </div>
+        </article>
+        <p className="m:0">Following copy shows where column flow resumes.</p>
       </div>
     </LabeledSample>
   );
@@ -355,44 +315,32 @@ function FragmentationSample({ className, children }: { className: string; child
 function OverflowSample({ axis, children, className }: { axis: "both" | "inline" | "block"; children: ReactNode; className: string }) {
   const hasInlineOverflow = axis !== "block";
   const hasBlockOverflow = axis !== "inline";
+  const sampleWidthClassName = axis === "inline" ? "w:[312px]" : "w:[260px]";
+  const stageHeightClassName = hasBlockOverflow ? "h:[148px]" : "h:[94px]";
+  const targetHeightClassName = hasBlockOverflow ? "h:[82px]" : "h:[64px]";
+  const targetWidthClassName = axis === "inline" ? "w:[172px]" : "w:[154px]";
+  const contentHeightClassName = hasBlockOverflow ? "min-h:[132px]" : "min-h:[48px]";
+  const contentWidthClassName = hasInlineOverflow ? "w:[260px]" : "w:full";
   return (
     <LabeledSample label={className}>
-      <div data-overflow-axis={axis} data-overflow-sample={className} style={{ ...frame, display: "grid", gap: 8, width: axis === "inline" ? 312 : 260 }}>
-        <div style={{ height: hasBlockOverflow ? 148 : 94, position: "relative" }}>
-          <div
-            className={className}
-            style={{
-              background: "color-mix(in oklab, currentColor 4%, transparent)",
-              border: "1px solid color-mix(in oklab, currentColor 18%, transparent)",
-              height: hasBlockOverflow ? 82 : 64,
-              position: "relative",
-              width: axis === "inline" ? 172 : 154,
-            }}
-          >
-            <div
-              style={{
-                boxSizing: "border-box",
-                display: "grid",
-                gap: 6,
-                minHeight: hasBlockOverflow ? 132 : 48,
-                padding: 8,
-                width: hasInlineOverflow ? 260 : "100%",
-              }}
-            >
-              <span style={{ height: 10, width: "92%", background: "#14b8a6" }} />
-              <span style={{ height: 10, width: hasInlineOverflow ? "84%" : "72%", background: "#14b8a6" }} />
-              <span style={{ height: 10, width: hasInlineOverflow ? "96%" : "64%", background: "#14b8a6" }} />
+      <div data-overflow-axis={axis} data-overflow-sample={className} className={`${frameClassName} ${sampleWidthClassName} max-w:full box-sizing:border-box d:grid gap:2x`}>
+        <div className={`${stageHeightClassName} relative`}>
+          <div className={`${className} ${targetHeightClassName} ${targetWidthClassName} relative bg-color:[color-mix(in_oklab,currentColor_4%,transparent)] border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_18%,transparent)]`}>
+            <div className={`${contentHeightClassName} ${contentWidthClassName} box-sizing:border-box d:grid gap:[6px] p:2x`}>
+              <span className="d:block h:[10px] w:[92%] bg-color:[#14b8a6]" />
+              <span className={`d:block h:[10px] ${hasInlineOverflow ? "w:[84%]" : "w:[72%]"} bg-color:[#14b8a6]`} />
+              <span className={`d:block h:[10px] ${hasInlineOverflow ? "w:[96%]" : "w:[64%]"} bg-color:[#14b8a6]`} />
               {hasBlockOverflow ? (
                 <>
-                  <span style={{ height: 10, width: hasInlineOverflow ? "76%" : "82%", background: "#14b8a6" }} />
-                  <span style={{ height: 10, width: hasInlineOverflow ? "88%" : "70%", background: "#14b8a6" }} />
-                  <span style={{ height: 10, width: hasInlineOverflow ? "68%" : "78%", background: "#14b8a6" }} />
+                  <span className={`d:block h:[10px] ${hasInlineOverflow ? "w:[76%]" : "w:[82%]"} bg-color:[#14b8a6]`} />
+                  <span className={`d:block h:[10px] ${hasInlineOverflow ? "w:[88%]" : "w:[70%]"} bg-color:[#14b8a6]`} />
+                  <span className={`d:block h:[10px] ${hasInlineOverflow ? "w:[68%]" : "w:[78%]"} bg-color:[#14b8a6]`} />
                 </>
               ) : null}
             </div>
           </div>
         </div>
-        <span style={{ color: "#64748b", fontSize: 12, lineHeight: 1.35 }}>{children}</span>
+        <span className={mutedTextClassName}>{children}</span>
       </div>
     </LabeledSample>
   );
@@ -444,14 +392,17 @@ const breakBeforeExampleGroups: readonly StandardGeneratedExampleGroup[] = conte
         {
           key: "break-before-page",
           node: (
-            <div className={demoSampleGridClassName}>
-              <FragmentationSample className="break-before:avoid-page">avoid a page break before this box</FragmentationSample>
-              <FragmentationSample className="break-before:page">start a page before this box</FragmentationSample>
-              <FragmentationSample className="break-before:left">start on a left page</FragmentationSample>
-              <FragmentationSample className="break-before:right">start on a right page</FragmentationSample>
-              <FragmentationSample className="break-before:recto">start on a recto page</FragmentationSample>
-              <FragmentationSample className="break-before:verso">start on a verso page</FragmentationSample>
-            </div>
+            <>
+              <div className={demoSampleGridClassName}>
+                <FragmentationSample className="break-before:avoid-page">avoid a page break before this box</FragmentationSample>
+                <FragmentationSample className="break-before:page">start a page before this box</FragmentationSample>
+                <FragmentationSample className="break-before:left">start on a left page</FragmentationSample>
+                <FragmentationSample className="break-before:right">start on a right page</FragmentationSample>
+                <FragmentationSample className="break-before:recto">start on a recto page</FragmentationSample>
+                <FragmentationSample className="break-before:verso">start on a verso page</FragmentationSample>
+              </div>
+              <BrowserGatedCssNote property="break-before" value="page" effect="a visible page break in screen media" />
+            </>
           ),
         },
       ],
@@ -476,10 +427,13 @@ const breakBeforeExampleGroups: readonly StandardGeneratedExampleGroup[] = conte
         {
           key: "break-before-region",
           node: (
-            <div className={demoSampleGridClassName}>
-              <FragmentationSample className="break-before:avoid-region">avoid a region break before this box</FragmentationSample>
-              <FragmentationSample className="break-before:region">start a region before this box</FragmentationSample>
-            </div>
+            <>
+              <div className={demoSampleGridClassName}>
+                <FragmentationSample className="break-before:avoid-region">avoid a region break before this box</FragmentationSample>
+                <FragmentationSample className="break-before:region">start a region before this box</FragmentationSample>
+              </div>
+              <BrowserGatedCssNote property="break-before" value="region" effect="a visible CSS Region break" />
+            </>
           ),
         },
       ],
@@ -541,14 +495,17 @@ const breakAfterExampleGroups: readonly StandardGeneratedExampleGroup[] = contex
         {
           key: "break-after-page",
           node: (
-            <div className={demoSampleGridClassName}>
-              <FragmentationSample className="break-after:avoid-page">avoid a page break after this box</FragmentationSample>
-              <FragmentationSample className="break-after:page">start a page after this box</FragmentationSample>
-              <FragmentationSample className="break-after:left">continue after a left page break</FragmentationSample>
-              <FragmentationSample className="break-after:right">continue after a right page break</FragmentationSample>
-              <FragmentationSample className="break-after:recto">continue after a recto page break</FragmentationSample>
-              <FragmentationSample className="break-after:verso">continue after a verso page break</FragmentationSample>
-            </div>
+            <>
+              <div className={demoSampleGridClassName}>
+                <FragmentationSample className="break-after:avoid-page">avoid a page break after this box</FragmentationSample>
+                <FragmentationSample className="break-after:page">start a page after this box</FragmentationSample>
+                <FragmentationSample className="break-after:left">continue after a left page break</FragmentationSample>
+                <FragmentationSample className="break-after:right">continue after a right page break</FragmentationSample>
+                <FragmentationSample className="break-after:recto">continue after a recto page break</FragmentationSample>
+                <FragmentationSample className="break-after:verso">continue after a verso page break</FragmentationSample>
+              </div>
+              <BrowserGatedCssNote property="break-after" value="page" effect="a visible page break in screen media" />
+            </>
           ),
         },
       ],
@@ -573,10 +530,13 @@ const breakAfterExampleGroups: readonly StandardGeneratedExampleGroup[] = contex
         {
           key: "break-after-region",
           node: (
-            <div className={demoSampleGridClassName}>
-              <FragmentationSample className="break-after:avoid-region">avoid a region break after this box</FragmentationSample>
-              <FragmentationSample className="break-after:region">start a region after this box</FragmentationSample>
-            </div>
+            <>
+              <div className={demoSampleGridClassName}>
+                <FragmentationSample className="break-after:avoid-region">avoid a region break after this box</FragmentationSample>
+                <FragmentationSample className="break-after:region">start a region after this box</FragmentationSample>
+              </div>
+              <BrowserGatedCssNote property="break-after" value="region" effect="a visible CSS Region break" />
+            </>
           ),
         },
       ],
@@ -636,9 +596,12 @@ const breakInsideExampleGroups: readonly StandardGeneratedExampleGroup[] = conte
         {
           key: "break-inside-page",
           node: (
-            <div className={demoSampleGridClassName}>
-              <FragmentationSample className="break-inside:avoid-page">keep out of page splits</FragmentationSample>
-            </div>
+            <>
+              <div className={demoSampleGridClassName}>
+                <FragmentationSample className="break-inside:avoid-page">keep out of page splits</FragmentationSample>
+              </div>
+              <BrowserGatedCssNote property="break-inside" value="avoid-page" effect="a visible page-fragmentation comparison in screen media" />
+            </>
           ),
         },
       ],
@@ -662,9 +625,12 @@ const breakInsideExampleGroups: readonly StandardGeneratedExampleGroup[] = conte
         {
           key: "break-inside-region",
           node: (
-            <div className={demoSampleGridClassName}>
-              <FragmentationSample className="break-inside:avoid-region">keep out of region splits</FragmentationSample>
-            </div>
+            <>
+              <div className={demoSampleGridClassName}>
+                <FragmentationSample className="break-inside:avoid-region">keep out of region splits</FragmentationSample>
+              </div>
+              <BrowserGatedCssNote property="break-inside" value="avoid-region" effect="a visible CSS Region split comparison" />
+            </>
           ),
         },
       ],
@@ -692,155 +658,106 @@ const breakInsideExampleGroups: readonly StandardGeneratedExampleGroup[] = conte
 function PageSheetSample({ className, label, children }: { className: string; label: string; children: ReactNode }) {
   return (
     <LabeledSample label={className}>
-      <div className={className} style={{ ...frame, width: 168, minHeight: 196, padding: 12, background: "#fff", color: "#111827", boxShadow: "0 0 0 1px color-mix(in oklab, currentColor 15%, transparent), 0 12px 30px rgb(15 23 42 / 0.12)" }}>
-        <div style={{ display: "flex", justifyContent: "space-between", borderBottom: "1px solid #d1d5db", paddingBottom: 6, marginBottom: 10, fontSize: 11, textTransform: "uppercase" }}>
+      <article className={`${className} ${frameClassName} box-sizing:border-box max-w:full w:[240px] min-h:[164px] d:grid gap:2x align-content:start`} data-page-fallback={className} data-example-mode="ordinary-flow-fallback">
+        <div className="d:flex justify-content:between gap:2x p-b:[6px] border-b-width:1 border-b-style:solid border-b-color:[color-mix(in_oklab,currentColor_16%,transparent)] font-size:[11px] text-transform:uppercase">
           <span>{label}</span>
-          <span>@page</span>
+          <span>screen flow</span>
         </div>
-        <div style={{ display: "grid", gap: 8, fontSize: 12, lineHeight: 1.35 }}>
-          {children}
-          <div style={{ height: 54, border: "1px dashed #9ca3af", background: "repeating-linear-gradient(0deg, #f3f4f6 0 5px, #fff 5px 10px)" }} />
-        </div>
-      </div>
+        <div className="d:grid gap:2x font-size:[12px] line-height:[1.45]">{children}</div>
+        <p className={`${mutedTextClassName} m:0`}>The page name is applied, but @page selection is observable only in paged or print output.</p>
+      </article>
     </LabeledSample>
   );
 }
 
-function ShapeWrapSample({ className, shapeStyle, children }: { className: string; shapeStyle: CSSProperties; children: ReactNode }) {
+function ShapeWrapSample({ className, children }: { className: string; children: ReactNode }) {
   const hasMargin = className.includes("shape-margin");
   const shapeKind = className.includes("[circle") ? "circle" : className.includes("border-box") ? "border-box" : "rectangle";
   const contourLabel = shapeKind === "circle" ? "circle float contour" : shapeKind === "border-box" ? "border-box float contour" : "rectangular float contour";
+  const shapeClassName = shapeKind === "circle" ? "radius:full clip-path:[circle(50%)]" : "";
+  const marginClassName = hasMargin ? "m-e:[28px] box-shadow:[0_0_0_14px_color-mix(in_oklab,#14b8a6_22%,transparent)]" : "m-e:4x";
   return (
     <LabeledSample label={className}>
-      <div data-shape-wrap-sample={className} style={{ ...frame, maxWidth: 372, minHeight: 160, lineHeight: 1.45 }}>
-        <div style={{ marginBottom: 8, color: "#0f766e", fontSize: 12, fontWeight: 700 }}>
-          float contour <span style={{ color: "#64748b", fontWeight: 400 }}>sets where wrap text bends</span>
+      <div data-shape-wrap-sample={className} className={`${frameClassName} max-w:[372px] min-h:[160px] line-height:[1.45]`}>
+        <div className="m-b:2x text-color:[#0f766e] font-size:[12px] font-weight:7x">
+          float contour <span className="text-color:[#64748b] font-weight:normal">sets where wrap text bends</span>
         </div>
         <div
-          className={className}
+          className={`${className} ${shapeClassName} ${marginClassName} float:left box-sizing:border-box w:[92px] h:[92px] m-b:[10px] p:2x d:grid place-items:center bg-color:[#0f766e] border-width:2 border-style:solid border-color:[color-mix(in_oklab,#0f766e_85%,currentColor)] text-color:white font-size:[11px] font-weight:7x line-height:[1.15] text-align:center`}
           data-shape-kind={shapeKind}
           data-shape-margin={hasMargin ? "true" : undefined}
           data-shape-target={className}
-          style={{
-            float: "left",
-            width: 92,
-            height: 92,
-            background: "#0f766e",
-            border: "2px solid color-mix(in oklab, #0f766e 85%, currentColor)",
-            boxShadow: hasMargin ? "0 0 0 14px color-mix(in oklab, #14b8a6 22%, transparent)" : "none",
-            color: "#fff",
-            display: "grid",
-            fontSize: 11,
-            fontWeight: 700,
-            lineHeight: 1.15,
-            marginBlockEnd: 10,
-            marginInlineEnd: hasMargin ? 28 : 16,
-            padding: 8,
-            placeItems: "center",
-            textAlign: "center",
-            ...shapeStyle,
-          }}
         >
           {shapeKind === "circle" ? "circle" : "float"}
         </div>
-        <p style={{ margin: 0 }}>
+        <p className="m:0">
           <strong>{contourLabel}</strong>
           <br />
-          {hasMargin ? <span style={{ color: "#0f766e", fontWeight: 700 }}>margin ring </span> : null}
+          {hasMargin ? <span className="text-color:[#0f766e] font-weight:7x">margin ring </span> : null}
           {children}
         </p>
-        <div style={{ clear: "both" }} />
+        <div className="clear:both" />
       </div>
     </LabeledSample>
   );
 }
 
 function ExclusionSample({ className, children }: { className: string; children: ReactNode }) {
-  const isClear = className.endsWith(":clear");
   return (
     <LabeledSample label={className}>
-      <div data-exclusion-sample={className} style={{ ...frame, position: "relative", width: 340, minHeight: 172, padding: 14, overflow: "hidden" }}>
-        <div style={{ color: "#0f766e", fontSize: 12, fontWeight: 700, marginBottom: 8 }}>available inline space</div>
-        <div
-          className={className}
-          data-wrap-flow-target={className}
-          style={{ position: "absolute", insetBlockStart: isClear ? 72 : 58, insetInlineStart: 134, width: 78, height: 58, background: "#14b8a6", borderRadius: 4, color: "#fff", display: "grid", fontSize: 11, fontWeight: 700, lineHeight: 1.15, placeItems: "center", textAlign: "center" }}
-        >
-          exclusion area
+      <article data-exclusion-sample={className} data-example-mode="ordinary-flow-fallback" className={`${frameClassName} box-sizing:border-box max-w:full w:[340px] min-h:[224px] d:grid gap:2x align-content:start`}>
+        <strong className="text-color:[#0f766e] font-size:[12px]">Ordinary screen flow</strong>
+        <div className={`${className} ${boxClassName} min-h:[58px] d:grid place-items:center text-align:center font-size:[11px] font-weight:7x`} data-wrap-flow-target={className}>
+          declared exclusion target
         </div>
-        <div style={{ display: "grid", gap: 7, maxWidth: 308 }}>
-          <span style={{ height: 9, width: "42%", background: "color-mix(in oklab, currentColor 13%, transparent)" }} />
-          <span style={{ height: 9, width: className.endsWith(":auto") ? "86%" : isClear ? "62%" : "36%", background: "color-mix(in oklab, currentColor 13%, transparent)" }} />
-          <span style={{ height: 9, width: className.endsWith(":auto") ? "76%" : isClear ? "48%" : "92%", justifySelf: className.endsWith(":both") ? "end" : "start", background: "color-mix(in oklab, currentColor 13%, transparent)" }} />
-          <span style={{ height: 9, width: isClear ? "94%" : "58%", marginTop: isClear ? 60 : 14, background: "color-mix(in oklab, currentColor 13%, transparent)" }} />
-        </div>
-        <p style={{ margin: "10px 0 0", maxWidth: 300, lineHeight: 1.45 }}>{children}</p>
-      </div>
+        <p className="m:0 max-w:[300px] line-height:[1.45]">{children}</p>
+        <p className={`${mutedTextClassName} m:0`}>Screen fallback keeps this block in ordinary flow; the preview does not invent surrounding line-wrap changes.</p>
+      </article>
     </LabeledSample>
   );
 }
 
 function WrapThroughSample({ className, children }: { className: string; children: ReactNode }) {
-  const startsFreshContext = className.endsWith(":none");
   return (
     <LabeledSample label={className}>
-      <div data-wrap-through-sample={className} style={{ ...frame, position: "relative", width: 340, minHeight: 164, padding: 14 }}>
-        <div className="wrap-flow:both" style={{ position: "absolute", insetBlockStart: 50, insetInlineStart: 128, width: 82, height: 58, background: "#14b8a6", borderRadius: 4, color: "#fff", display: "grid", fontSize: 11, fontWeight: 700, lineHeight: 1.15, placeItems: "center", textAlign: "center" }}>
-          parent exclusion
+      <article data-wrap-through-sample={className} data-example-mode="ordinary-flow-fallback" className={`${frameClassName} box-sizing:border-box max-w:full w:[340px] min-h:[164px] d:grid gap:2x align-content:start`}>
+        <strong className="text-color:[#0f766e] font-size:[12px]">Ordinary descendant flow</strong>
+        <div className={`${className} d:grid gap:2x`} data-wrap-through-target={className}>
+          <span className={`${boxClassName} d:block`}>declared wrapping context</span>
+          <p className="m:0 line-height:[1.45]">{children}</p>
+          <p className={`${mutedTextClassName} m:0`}>Screen fallback cannot expose an exclusion context to inherit or reset; the class remains inspectable.</p>
         </div>
-        <div className={className} data-wrap-through-target={className} style={{ position: "relative", zIndex: 1, display: "grid", gap: 8 }}>
-          <strong style={{ color: startsFreshContext ? "#b45309" : "#0f766e", fontSize: 12 }}>{startsFreshContext ? "fresh context" : "parent context"}</strong>
-          <span style={{ height: 9, width: startsFreshContext ? "88%" : "40%", background: "color-mix(in oklab, currentColor 13%, transparent)" }} />
-          <span style={{ height: 9, width: startsFreshContext ? "76%" : "34%", background: "color-mix(in oklab, currentColor 13%, transparent)" }} />
-          <span style={{ height: 9, width: startsFreshContext ? "82%" : "42%", marginTop: startsFreshContext ? 34 : 0, background: "color-mix(in oklab, currentColor 13%, transparent)" }} />
-          <p style={{ margin: "8px 0 0", lineHeight: 1.45 }}>{children}</p>
-        </div>
-      </div>
+      </article>
     </LabeledSample>
   );
 }
 
-function ShapeImageThresholdSample({ className, activePixels }: { className: string; activePixels: number }) {
+function ShapeImageThresholdSample({ className }: { className: string }) {
   return (
     <LabeledSample label={className}>
-      <div data-alpha-threshold-sample={className} style={{ ...frame, lineHeight: 1.45, maxWidth: 388, minHeight: 190 }}>
-        <div style={{ marginBottom: 8, color: "#0f766e", fontSize: 12, fontWeight: 700 }}>
-          shape-outside image context <span style={{ color: "#64748b", fontWeight: 400 }}>threshold decides which alpha pixels form the contour</span>
+      <div data-alpha-threshold-sample={className} className={`${frameClassName} line-height:[1.45] max-w:[388px] min-h:[190px]`}>
+        <div className="m-b:2x text-color:[#0f766e] font-size:[12px] font-weight:7x">
+          shape-outside image context <span className="text-color:[#64748b] font-weight:normal">threshold decides which alpha pixels form the contour</span>
         </div>
         <div
-          className={className}
+          className={`${className} float:left w:[96px] h:[96px] m-b:[10px] m-e:[18px] bg-color:[#14b8a6] bg-size:cover border-width:1 border-style:solid border-color:[color-mix(in_oklab,#0f766e_60%,currentColor)]`}
           data-alpha-shape-float={className}
           style={{
-            backgroundColor: "#14b8a6",
             backgroundImage: `url("${alphaShapeMaskUrl}")`,
-            backgroundSize: "cover",
-            border: "1px solid color-mix(in oklab, #0f766e 60%, currentColor)",
-            float: "left",
-            height: 96,
-            marginBlockEnd: 10,
-            marginInlineEnd: 18,
             shapeOutside: `url("${alphaShapeMaskUrl}")`,
-            width: 96,
           }}
         />
-        <p style={{ margin: 0 }}>
+        <p className="m:0">
           <strong>image alpha mask</strong>
           <br />
           Transparent pixels fall away; solid pixels push the wrap contour. Higher thresholds keep only stronger alpha areas.
         </p>
-        <div style={{ clear: "both", height: 8 }} />
-        <div style={{ display: "flex", justifyContent: "space-between", color: "#64748b", fontSize: 11 }}>
+        <div className="clear:both h:2x" />
+        <div className="d:flex justify-content:between text-color:[#64748b] font-size:[11px]">
           <span>transparent pixels</span>
           <span>solid pixels</span>
         </div>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(5, 1fr)", gap: 6 }}>
-          <span style={{ height: 38, background: "rgb(20 184 166 / 0.12)", border: activePixels >= 5 ? "2px solid #0f766e" : "1px solid color-mix(in oklab, currentColor 12%, transparent)" }} />
-          <span style={{ height: 38, background: "rgb(20 184 166 / 0.28)", border: activePixels >= 4 ? "2px solid #0f766e" : "1px solid color-mix(in oklab, currentColor 12%, transparent)" }} />
-          <span style={{ height: 38, background: "rgb(20 184 166 / 0.5)", border: activePixels >= 3 ? "2px solid #0f766e" : "1px solid color-mix(in oklab, currentColor 12%, transparent)" }} />
-          <span style={{ height: 38, background: "rgb(20 184 166 / 0.74)", border: activePixels >= 2 ? "2px solid #0f766e" : "1px solid color-mix(in oklab, currentColor 12%, transparent)" }} />
-          <span style={{ height: 38, background: "rgb(20 184 166 / 1)", border: activePixels >= 1 ? "2px solid #0f766e" : "1px solid color-mix(in oklab, currentColor 12%, transparent)" }} />
-        </div>
-        <span style={{ color: "#0f766e", fontSize: 12, fontWeight: 700 }}>outlined pixels join the image shape</span>
+        <p className={`${mutedTextClassName} m:[6px_0_0]`}>The browser computes the contour from the real image alpha mask; this card does not redraw or guess the selected pixels.</p>
       </div>
     </LabeledSample>
   );
@@ -863,9 +780,9 @@ export function ColumnsDemo() {
               key: "columns-counts",
               node: (
                 <div className={demoSampleGridClassName}>
-                  <ColumnSample className="columns:auto" width={360} />
-                  <ColumnSample className="columns:2" width={360} />
-                  <ColumnSample className="columns:4" width={360} />
+                  <ColumnSample className="columns:auto" />
+                  <ColumnSample className="columns:2" />
+                  <ColumnSample className="columns:4" />
                 </div>
               ),
             },
@@ -879,8 +796,8 @@ export function ColumnsDemo() {
               key: "columns-widths",
               node: (
                 <div className={demoSampleGridClassName}>
-                  <ColumnSample className="columns:1c" width={540} />
-                  <ColumnSample className="columns:3c" width={540} />
+                  <ColumnSample className="columns:1c" size="large" />
+                  <ColumnSample className="columns:3c" size="large" />
                 </div>
               ),
             },
@@ -894,8 +811,8 @@ export function ColumnsDemo() {
               key: "columns-dynamic",
               node: (
                 <div className={demoSampleGridClassName}>
-                  <ColumnSample className="columns:[14rem_2]" width={520} />
-                  <ColumnSample className="columns:$measure" width={520} style={{ "--measure": "12rem 3" } as CSSProperties} />
+                  <ColumnSample className="columns:[14rem_2]" size="wide" />
+                  <ColumnSample className="columns:$measure" size="wide" variables={{ "--measure": "12rem 3" } as CSSProperties} />
                 </div>
               ),
             },
@@ -915,19 +832,14 @@ export function ColumnSpanDemo() {
     <GuidedContextDemo title="column-span" intro="Lets an element inside multi-column text stay in one column or span across all columns." note="The useful value is usually all, for headings that should interrupt the full column set." rows={rows}>
       <div className={demoSampleGridClassName}>
         <LabeledSample label="column-span:all">
-          <div className="columns:3" style={{ ...frame, columnGap: 12, width: 300 }}>
-            <h3 className="column-span:all" style={{ ...box, margin: "0 0 8px" }}>
-              spans all columns
-            </h3>
+          <div className={`columns:3 ${frameClassName} gap-column:[12px] w:[300px] max-w:full box-sizing:border-box`} data-column-span-context="columns:3">
+            <h3 className={`column-span:all ${boxClassName} m:[0_0_8px]`}>spans all columns</h3>
             {sampleText}
           </div>
         </LabeledSample>
         <LabeledSample label="column-span:none">
-          <div className="columns:3" style={{ ...frame, columnGap: 12, width: 300 }}>
-            <strong className="column-span:none" style={box}>
-              stays in flow
-            </strong>{" "}
-            {sampleText}
+          <div className={`columns:3 ${frameClassName} gap-column:[12px] w:[300px] max-w:full box-sizing:border-box`} data-column-span-context="columns:3">
+            <strong className={`column-span:none ${boxClassName}`}>stays in flow</strong> {sampleText}
           </div>
         </LabeledSample>
       </div>
@@ -993,6 +905,7 @@ export function PageDemo() {
       intro="Assigns an element to a named page type in paged media, so print-oriented CSS can choose a matching @page rule."
       note="The visual effect appears when printing or rendering paged output. Pair page:invoice with an @page invoice rule for page size, margins, headers, or footers."
       rows={rows}
+      support={<BrowserGatedNote>Named @page selection appears only in paged or print output; this screen preview keeps each article in ordinary flow.</BrowserGatedNote>}
     >
       <div className={demoSampleGridClassName}>
         <PageSheetSample className="page:auto" label="default">
@@ -1110,21 +1023,22 @@ export function OverflowAnchorDemo() {
       exampleTitleForSection={(label) => label}
       groupReferenceRowsByCssProperty
       referenceGroupDataAttribute="data-family"
+      support={<BrowserGatedNote>Static preview: overflow-anchor has no standalone visual effect. Observe it in a live scroll container while content above changes.</BrowserGatedNote>}
     >
       <DemoSection label="Scroll anchoring states" note="auto keeps this block eligible for browser scroll anchoring; none opts it out when automatic stabilization would be surprising.">
         <div className={demoSampleGridClassName}>
           <LabeledSample label="overflow-anchor:auto">
-            <div className="overflow-anchor:auto" data-overflow-anchor-sample="overflow-anchor:auto" data-overflow-anchor-state="auto" style={{ ...frame, display: "grid", gap: 6, width: 236 }}>
-              <span style={{ height: 9, width: "74%", background: "color-mix(in oklab, currentColor 13%, transparent)" }} />
-              <span style={{ ...box, display: "block" }}>anchoring candidate</span>
-              <span style={{ height: 9, width: "88%", background: "color-mix(in oklab, currentColor 13%, transparent)" }} />
+            <div className={`overflow-anchor:auto ${frameClassName} d:grid gap:[6px] w:[236px] max-w:full box-sizing:border-box`} data-overflow-anchor-sample="overflow-anchor:auto" data-overflow-anchor-state="auto">
+              <span className={`${lineClassName} w:[74%]`} />
+              <span className={`${boxClassName} d:block`}>anchoring candidate</span>
+              <span className={`${lineClassName} w:[88%]`} />
             </div>
           </LabeledSample>
           <LabeledSample label="overflow-anchor:none">
-            <div className="overflow-anchor:none" data-overflow-anchor-sample="overflow-anchor:none" data-overflow-anchor-state="none" style={{ ...frame, display: "grid", gap: 6, width: 236 }}>
-              <span style={{ height: 9, width: "74%", background: "color-mix(in oklab, currentColor 13%, transparent)" }} />
-              <span style={{ ...box, display: "block", background: "#64748b" }}>opted out</span>
-              <span style={{ height: 9, width: "88%", background: "color-mix(in oklab, currentColor 13%, transparent)" }} />
+            <div className={`overflow-anchor:none ${frameClassName} d:grid gap:[6px] w:[236px] max-w:full box-sizing:border-box`} data-overflow-anchor-sample="overflow-anchor:none" data-overflow-anchor-state="none">
+              <span className={`${lineClassName} w:[74%]`} />
+              <span className={`${boxClassName} d:block bg-color:[#64748b]`}>opted out</span>
+              <span className={`${lineClassName} w:[88%]`} />
             </div>
           </LabeledSample>
         </div>
@@ -1133,17 +1047,17 @@ export function OverflowAnchorDemo() {
   );
 }
 
-function overflowClipMarginGuideStyles(className: string): CSSProperties[] {
+function overflowClipMarginGuideClassNames(className: string): string[] {
   const direction = /^overflow-m(?:-(x|y|a|c|s|e|u|n|t|r|b|l))?:/.exec(className)?.[1] ?? "";
-  const base: CSSProperties = { position: "absolute", background: "#f59e0b", borderRadius: 2, opacity: 0.85, pointerEvents: "none" };
-  const leftSide = { ...base, top: 6, bottom: 6, left: 5, width: 4 };
-  const rightSide = { ...base, top: 6, bottom: 6, right: 5, width: 4 };
-  const topSide = { ...base, top: 5, left: 6, right: 6, height: 4 };
-  const bottomSide = { ...base, bottom: 5, left: 6, right: 6, height: 4 };
-  const inlineStart = { ...base, insetBlock: 6, insetInlineStart: 5, width: 4 };
-  const inlineEnd = { ...base, insetBlock: 6, insetInlineEnd: 5, width: 4 };
-  const blockStart = { ...base, insetBlockStart: 5, insetInline: 6, height: 4 };
-  const blockEnd = { ...base, insetBlockEnd: 5, insetInline: 6, height: 4 };
+  const base = "absolute bg-color:[#f59e0b] radius:[2px] opacity:85 pointer-events:none";
+  const leftSide = `${base} i-t:[6px] i-b:[6px] i-l:[5px] w:[4px]`;
+  const rightSide = `${base} i-t:[6px] i-b:[6px] i-r:[5px] w:[4px]`;
+  const topSide = `${base} i-t:[5px] i-l:[6px] i-r:[6px] h:[4px]`;
+  const bottomSide = `${base} i-b:[5px] i-l:[6px] i-r:[6px] h:[4px]`;
+  const inlineStart = leftSide;
+  const inlineEnd = rightSide;
+  const blockStart = topSide;
+  const blockEnd = bottomSide;
   if (direction === "x") return [leftSide, rightSide];
   if (direction === "y") return [topSide, bottomSide];
   if (direction === "a") return [inlineStart, inlineEnd];
@@ -1160,40 +1074,14 @@ function overflowClipMarginGuideStyles(className: string): CSSProperties[] {
 }
 
 function OverflowClipMarginSample({ className, children = "clipped glow" }: { className: string; children?: ReactNode }) {
-  const guides = overflowClipMarginGuideStyles(className);
+  const guides = overflowClipMarginGuideClassNames(className);
   return (
     <LabeledSample label={className}>
-      <div
-        className={`overflow:clip ${className}`}
-        data-overflow-clip-margin-sample={className}
-        style={{
-          ...frame,
-          width: 150,
-          height: 54,
-          padding: 10,
-          display: "grid",
-          placeItems: "center",
-          position: "relative",
-        }}
-      >
-        {guides.map((style, index) => (
-          <span aria-hidden key={`${className}-${index}`} data-overflow-clip-margin-guide={className} style={style} />
+      <div className={`overflow:clip ${className} ${frameClassName} box-sizing:border-box w:[150px] h:[74px] d:grid place-items:center relative`} data-overflow-clip-margin-sample={className}>
+        {guides.map((guideClassName, index) => (
+          <span aria-hidden key={`${className}-${index}`} data-overflow-clip-margin-guide={className} className={guideClassName} />
         ))}
-        <div
-          style={{
-            width: 116,
-            height: 24,
-            display: "grid",
-            placeItems: "center",
-            background: "#14b8a6",
-            boxShadow: "0 0 0 12px color-mix(in oklab, #14b8a6 35%, transparent)",
-            color: "#fff",
-            fontSize: 11,
-            fontWeight: 700,
-          }}
-        >
-          {children}
-        </div>
+        <div className="w:[116px] h:[24px] d:grid place-items:center bg-color:[#14b8a6] box-shadow:[0_0_0_12px_color-mix(in_oklab,#14b8a6_35%,transparent)] text-color:white font-size:[11px] font-weight:7x">{children}</div>
       </div>
     </LabeledSample>
   );
@@ -1319,19 +1207,13 @@ export function AspectRatioDemo() {
     <GuidedContextDemo title="aspect-ratio" intro="Gives an element a preferred width-to-height ratio even before content has loaded." note="Aspect ratio is excellent for reserving media space and preventing layout shift." rows={rows}>
       <div className={demoSampleGridClassName}>
         <LabeledSample label="aspect-ratio:auto">
-          <div className="aspect-ratio:auto" style={{ ...box, width: 96, display: "grid", placeItems: "center" }}>
-            auto
-          </div>
+          <div className={`aspect-ratio:auto ${boxClassName} w:[96px] d:grid place-items:center`}>auto</div>
         </LabeledSample>
         <LabeledSample label="aspect-ratio:square">
-          <div className="aspect-ratio:square" style={{ ...box, width: 96, display: "grid", placeItems: "center" }}>
-            1:1
-          </div>
+          <div className={`aspect-ratio:square ${boxClassName} w:[96px] d:grid place-items:center`}>1:1</div>
         </LabeledSample>
         <LabeledSample label="aspect-ratio:video">
-          <div className="aspect-ratio:video" style={{ ...box, width: 128, display: "grid", placeItems: "center" }}>
-            16:9
-          </div>
+          <div className={`aspect-ratio:video ${boxClassName} w:[128px] d:grid place-items:center`}>16:9</div>
         </LabeledSample>
       </div>
     </GuidedContextDemo>
@@ -1343,15 +1225,9 @@ export function ShapeOutsideDemo() {
   return (
     <GuidedContextDemo title="shape-outside" intro="Changes the shape that inline content wraps around a floated element." note="A shape only affects layout when the element is floated; otherwise it is just a declared shape value." rows={rows}>
       <div className={demoSampleGridClassName}>
-        <ShapeWrapSample className="shape-outside:none" shapeStyle={{ width: 72, height: 72 }}>
-          Without a custom shape, text wraps around the float's rectangle.
-        </ShapeWrapSample>
-        <ShapeWrapSample className="shape-outside:border-box" shapeStyle={{ width: 72, height: 72 }}>
-          Shape-box keywords follow the chosen box edge.
-        </ShapeWrapSample>
-        <ShapeWrapSample className="shape-outside:[circle(50%)]" shapeStyle={{ borderRadius: "50%", clipPath: "circle(50%)", shapeMargin: 8 }}>
-          A circular shape makes the wrapped lines curve around the floated element.
-        </ShapeWrapSample>
+        <ShapeWrapSample className="shape-outside:none">Without a custom shape, text wraps around the float's rectangle.</ShapeWrapSample>
+        <ShapeWrapSample className="shape-outside:border-box">Shape-box keywords follow the chosen box edge.</ShapeWrapSample>
+        <ShapeWrapSample className="shape-outside:[circle(50%)]">A circular shape makes the wrapped lines curve around the floated element.</ShapeWrapSample>
       </div>
     </GuidedContextDemo>
   );
@@ -1387,18 +1263,10 @@ export function ShapeMarginDemo() {
   return (
     <GuidedContextDemo title="shape-margin" intro="Adds space around a shape-outside contour before text wraps against it." note="Use shape-margin to keep wrapped text from crowding a custom floated shape." rows={rows}>
       <div className={demoSampleGridClassName}>
-        <ShapeWrapSample className="shape-outside:[circle(50%)] shape-margin:8" shapeStyle={{ borderRadius: "50%", clipPath: "circle(50%)" }}>
-          The text keeps the declared shape-margin away from the circle.
-        </ShapeWrapSample>
-        <ShapeWrapSample className="shape-outside:[circle(50%)] shape-margin:1rem" shapeStyle={{ borderRadius: "50%", clipPath: "circle(50%)" }}>
-          The text keeps the declared shape-margin away from the circle.
-        </ShapeWrapSample>
-        <ShapeWrapSample className="shape-outside:[circle(50%)] shape-margin:10%" shapeStyle={{ borderRadius: "50%", clipPath: "circle(50%)" }}>
-          The text keeps the declared shape-margin away from the circle.
-        </ShapeWrapSample>
-        <ShapeWrapSample className="shape-outside:[circle(50%)] shape-margin:[2px]" shapeStyle={{ borderRadius: "50%", clipPath: "circle(50%)" }}>
-          The text keeps the declared shape-margin away from the circle.
-        </ShapeWrapSample>
+        <ShapeWrapSample className="shape-outside:[circle(50%)] shape-margin:8">The text keeps the declared shape-margin away from the circle.</ShapeWrapSample>
+        <ShapeWrapSample className="shape-outside:[circle(50%)] shape-margin:1rem">The text keeps the declared shape-margin away from the circle.</ShapeWrapSample>
+        <ShapeWrapSample className="shape-outside:[circle(50%)] shape-margin:10%">The text keeps the declared shape-margin away from the circle.</ShapeWrapSample>
+        <ShapeWrapSample className="shape-outside:[circle(50%)] shape-margin:[2px]">The text keeps the declared shape-margin away from the circle.</ShapeWrapSample>
       </div>
     </GuidedContextDemo>
   );
@@ -1416,13 +1284,13 @@ export function BorderBoundaryDemo() {
     >
       <div className={demoSampleGridClassName}>
         <RoundDisplayShell className="border-boundary:none">
-          <span style={{ border: "3px solid #0f766e", padding: 8 }}>none</span>
+          <span className="border-width:3 border-style:solid border-color:[#0f766e] p:2x">none</span>
         </RoundDisplayShell>
         <RoundDisplayShell className="border-boundary:parent">
-          <span style={{ border: "3px solid #14b8a6", padding: 8 }}>parent</span>
+          <span className="border-width:3 border-style:solid border-color:[#14b8a6] p:2x">parent</span>
         </RoundDisplayShell>
         <RoundDisplayShell className="border-boundary:display">
-          <span style={{ border: "3px solid #f59e0b", padding: 8 }}>display</span>
+          <span className="border-width:3 border-style:solid border-color:[#f59e0b] p:2x">display</span>
         </RoundDisplayShell>
       </div>
     </GuidedContextDemo>
@@ -1459,7 +1327,7 @@ export function WrapThroughDemo() {
       support={<BrowserGatedCssNote property="wrap-through" value="none" effect="a guaranteed descendant wrapping-context difference" />}
     >
       <div className={demoSampleGridClassName}>
-        <WrapThroughSample className="wrap-through:wrap">Descendant text keeps the parent exclusion active.</WrapThroughSample>
+        <WrapThroughSample className="wrap-through:wrap">Descendant text keeps an outside exclusion active where supported.</WrapThroughSample>
         <WrapThroughSample className="wrap-through:none">Descendant text starts a fresh context and ignores outside exclusions.</WrapThroughSample>
       </div>
     </GuidedContextDemo>
@@ -1477,10 +1345,10 @@ export function ShapeImageThresholdDemo() {
       support={<BrowserGatedNote>Image-shape context reference: these rows keep the real TeaCSS classes inspectable, but a visible wrap-contour change requires pairing shape-image-threshold with an image-based shape-outside value.</BrowserGatedNote>}
     >
       <div className={demoSampleGridClassName}>
-        <ShapeImageThresholdSample className="shape-image-threshold:0" activePixels={5} />
-        <ShapeImageThresholdSample className="shape-image-threshold:0.5" activePixels={3} />
-        <ShapeImageThresholdSample className="shape-image-threshold:1" activePixels={1} />
-        <ShapeImageThresholdSample className="shape-image-threshold:50%" activePixels={3} />
+        <ShapeImageThresholdSample className="shape-image-threshold:0" />
+        <ShapeImageThresholdSample className="shape-image-threshold:0.5" />
+        <ShapeImageThresholdSample className="shape-image-threshold:1" />
+        <ShapeImageThresholdSample className="shape-image-threshold:50%" />
       </div>
     </GuidedContextDemo>
   );
