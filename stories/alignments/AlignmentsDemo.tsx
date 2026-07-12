@@ -5,30 +5,42 @@ import { StandardGeneratedDemo, type StandardGeneratedExampleGroup } from "../_s
 import tables from "../_vocab/tables.generated.json";
 
 const alignmentsTable = tables.alignments as GeneratedVocabTable;
-const box = { background: "#0f766e", color: "#fff", padding: "6px 10px", minWidth: 18, textAlign: "center" } as const;
-const boxClassName = "d:inline-block bg-color:teal-700 text-color:white p-y:[6px] p-x:[10px] min-w:[18px] text-align:center";
-const alignmentSamplesClassName = "d:flex flex-wrap:wrap gap:[10px] align-items:start";
-const alignmentSampleWideClassName = "flex:[1_1_300px] min-w:0";
-const alignmentSampleNarrowClassName = "flex:[1_1_150px] min-w:0";
-const justifyContentFrameClassName = `${frameClassName} min-h:[58px]`;
-const justifyContentSafeFrameClassName = `${frameClassName} w:[min(100%,150px)] min-h:[58px] overflow:auto`;
-const justifyItemsFrameClassName = `${frameClassName} min-h:[58px]`;
-const justifyItemsSafeFrameClassName = `${frameClassName} w:[min(100%,270px)] min-h:[58px] overflow:auto`;
-const justifySelfFrameClassName = `${frameClassName} min-h:[58px]`;
-const justifySelfSafeFrameClassName = `${frameClassName} w:[min(100%,260px)] min-h:[58px] overflow:auto`;
-const alignItemsFrameClassName = `${frameClassName} w:[min(100%,150px)] h:[70px]`;
-const alignItemsSafeFrameClassName = `${frameClassName} w:[min(100%,150px)] h:[48px] overflow:auto`;
-const alignItemsBaselineLastFrameClassName = `${frameClassName} w:[min(100%,150px)] h:[84px]`;
-const alignSelfFrameClassName = `${frameClassName} w:[min(100%,150px)] h:[72px]`;
-const alignSelfSafeFrameClassName = `${frameClassName} w:[min(100%,150px)] h:[48px] overflow:auto`;
-const alignSelfBaselineLastFrameClassName = `${frameClassName} w:[min(100%,150px)] h:[84px]`;
-const alignContentFrameClassName = `${frameClassName} w:[min(100%,150px)] h:[128px]`;
-const placeContentFrameClassName = `${frameClassName} w:[min(100%,300px)] h:[128px]`;
-const placeContentSafeFrameClassName = `${frameClassName} w:[min(100%,220px)] h:[92px] overflow:auto`;
-const placeItemsFrameClassName = `${frameClassName} w:[min(100%,300px)] h:[96px]`;
-const placeItemsSafeFrameClassName = `${frameClassName} w:[min(100%,270px)] h:[72px] overflow:auto`;
-const placeSelfFrameClassName = `${frameClassName} w:[min(100%,300px)] h:[96px]`;
-const placeSelfSafeFrameClassName = `${frameClassName} w:[min(100%,260px)] h:[72px] overflow:auto`;
+const boxSurfaceClassName = "box-sizing:border-box bg-color:teal-700 text-color:white p-y:[6px] p-x:[10px] text-align:center";
+const boxClassName = `d:inline-block min-w:[18px] ${boxSurfaceClassName}`;
+const justifyContentOverflowBoxClassName = `d:inline-block min-w:[84px] ${boxSurfaceClassName}`;
+const justifyItemsOverflowBoxClassName = `d:inline-block min-w:[108px] ${boxSurfaceClassName}`;
+const placeContentOverflowBoxClassName = `d:inline-block min-w:[112px] min-h:[104px] ${boxSurfaceClassName}`;
+const placeItemsOverflowBoxClassName = `d:inline-block min-w:[112px] min-h:[84px] ${boxSurfaceClassName}`;
+const baselineLargeBoxClassName = `${boxClassName} font-size:[22px]`;
+const baselineSmallBoxClassName = `${boxClassName} font-size:[13px]`;
+const loweredBaselineBoxClassName = `${baselineSmallBoxClassName} p-t:[14px]`;
+const multilineBoxClassName = `${boxClassName} line-height:[1.1]`;
+const stretchBoxClassName = `d:grid place-items:center p-y:0 min-w:[18px] ${boxSurfaceClassName}`;
+const blockBoxClassName = `d:block min-w:[18px] ${boxSurfaceClassName}`;
+const alignmentSamplesClassName = "d:flex flex-wrap:wrap gap:[10px] align-items:start min-w:0 max-w:full";
+const alignmentSampleWideClassName = "flex:[1_1_300px] min-w:0 max-w:full";
+const alignmentSampleNarrowClassName = "flex:[1_1_150px] min-w:0 max-w:full";
+const alignmentFrameClassName = `${frameClassName} box-sizing:border-box max-w:full`;
+const justifyContentFrameClassName = `${alignmentFrameClassName} min-h:[58px]`;
+const justifyContentSafeFrameClassName = `${alignmentFrameClassName} w:[min(100%,150px)] min-h:[58px] overflow:auto`;
+const justifyItemsFrameClassName = `${alignmentFrameClassName} min-h:[58px]`;
+const justifyItemsSafeFrameClassName = `${alignmentFrameClassName} w:[min(100%,270px)] min-h:[58px] overflow:auto`;
+const justifySelfFrameClassName = `${alignmentFrameClassName} min-h:[58px]`;
+const justifySelfSafeFrameClassName = `${alignmentFrameClassName} w:[min(100%,260px)] min-h:[58px] overflow:auto`;
+const alignItemsFrameClassName = `${alignmentFrameClassName} w:[min(100%,150px)] h:[70px]`;
+const alignItemsSafeFrameClassName = `${alignmentFrameClassName} w:[min(100%,150px)] h:[48px] overflow:auto`;
+const alignItemsBaselineLastFrameClassName = `${alignmentFrameClassName} w:[min(100%,150px)] h:[84px]`;
+const alignSelfFrameClassName = `${alignmentFrameClassName} w:[min(100%,150px)] h:[72px]`;
+const alignSelfSafeFrameClassName = `${alignmentFrameClassName} w:[min(100%,150px)] h:[48px] overflow:auto`;
+const alignSelfBaselineLastFrameClassName = `${alignmentFrameClassName} w:[min(100%,150px)] h:[84px]`;
+const alignContentFrameClassName = `${alignmentFrameClassName} w:[min(100%,150px)] h:[128px]`;
+const placeContentFrameClassName = `${alignmentFrameClassName} w:[min(100%,300px)] h:[128px]`;
+const placeContentSafeFrameClassName = `${alignmentFrameClassName} w:[min(100%,220px)] h:[92px] overflow:auto`;
+const placeItemsFrameClassName = `${alignmentFrameClassName} w:[min(100%,300px)] h:[96px]`;
+const placeItemsSafeFrameClassName = `${alignmentFrameClassName} w:[min(100%,270px)] h:[72px] overflow:auto`;
+const placeSelfFrameClassName = `${alignmentFrameClassName} w:[min(100%,300px)] h:[96px]`;
+const placeSelfSafeFrameClassName = `${alignmentFrameClassName} w:[min(100%,260px)] h:[72px] overflow:auto`;
+const cascadeExampleCaveat = "These rows demonstrate authored cascade forms; they do not guarantee visual differences. Without an ancestor or layer value, several may compute alike.";
 
 function alignmentTarget(property: string) {
   if (property.endsWith("-content")) return "content tracks";
@@ -151,14 +163,14 @@ export function JustifyContentDemo() {
                 <div className={alignmentSamplesClassName}>
                   <AlignmentSample label="justify-content:safe-center">
                     <div className={`d:flex justify-content:safe-center gap:2x ${justifyContentSafeFrameClassName}`}>
-                      <span style={{ ...box, minWidth: 84 }}>wide</span>
-                      <span style={{ ...box, minWidth: 84 }}>wide</span>
+                      <span className={justifyContentOverflowBoxClassName}>wide</span>
+                      <span className={justifyContentOverflowBoxClassName}>wide</span>
                     </div>
                   </AlignmentSample>
                   <AlignmentSample label="justify-content:safe-end">
                     <div className={`d:flex justify-content:safe-end gap:2x ${justifyContentSafeFrameClassName}`}>
-                      <span style={{ ...box, minWidth: 84 }}>wide</span>
-                      <span style={{ ...box, minWidth: 84 }}>wide</span>
+                      <span className={justifyContentOverflowBoxClassName}>wide</span>
+                      <span className={justifyContentOverflowBoxClassName}>wide</span>
                     </div>
                   </AlignmentSample>
                 </div>
@@ -214,7 +226,7 @@ export function JustifyContentDemo() {
         },
         {
           title: "Global keywords",
-          note: "CSS-wide keywords are valid authoring forms when a component needs to inherit, reset, or defer cascade behavior.",
+          note: `CSS-wide keywords are valid authoring forms when a component needs to inherit, reset, or defer cascade behavior. ${cascadeExampleCaveat}`,
           samples: [
             {
               key: "global-keywords",
@@ -300,13 +312,13 @@ export function AlignItemsDemo() {
                 <div className={alignmentSamplesClassName}>
                   <AlignmentSample width="narrow" label="align-items:safe-center">
                     <div className={`d:flex align-items:safe-center gap:2x ${alignItemsSafeFrameClassName}`}>
-                      <span style={{ ...box, minHeight: 58 }}>tall</span>
+                      <span className={`${boxClassName} min-h:[58px]`}>tall</span>
                       <span className={boxClassName}>2</span>
                     </div>
                   </AlignmentSample>
                   <AlignmentSample width="narrow" label="align-items:safe-end">
                     <div className={`d:flex align-items:safe-end gap:2x ${alignItemsSafeFrameClassName}`}>
-                      <span style={{ ...box, minHeight: 58 }}>tall</span>
+                      <span className={`${boxClassName} min-h:[58px]`}>tall</span>
                       <span className={boxClassName}>2</span>
                     </div>
                   </AlignmentSample>
@@ -325,27 +337,27 @@ export function AlignItemsDemo() {
                 <div className={alignmentSamplesClassName}>
                   <AlignmentSample width="narrow" label="align-items:baseline">
                     <div className={`d:flex align-items:baseline gap:2x ${alignItemsFrameClassName}`}>
-                      <span style={{ ...box, fontSize: 22 }}>1</span>
+                      <span className={baselineLargeBoxClassName}>1</span>
                       <span className={boxClassName}>2</span>
-                      <span style={{ ...box, fontSize: 13, paddingTop: 14 }}>3</span>
+                      <span className={loweredBaselineBoxClassName}>3</span>
                     </div>
                   </AlignmentSample>
                   <AlignmentSample width="narrow" label="align-items:last">
                     <div className={`d:flex align-items:last gap:2x ${alignItemsBaselineLastFrameClassName}`}>
-                      <span style={{ ...box, lineHeight: 1.1 }}>
+                      <span className={multilineBoxClassName}>
                         first
                         <br />
                         last
                       </span>
-                      <span style={{ ...box, fontSize: 22 }}>2</span>
+                      <span className={baselineLargeBoxClassName}>2</span>
                       <span className={boxClassName}>3</span>
                     </div>
                   </AlignmentSample>
                   <AlignmentSample width="narrow" label="align-items:stretch">
                     <div className={`d:flex align-items:stretch gap:2x ${alignItemsFrameClassName}`}>
-                      <span style={{ ...box, padding: "0 10px", display: "grid", placeItems: "center" }}>1</span>
-                      <span style={{ ...box, padding: "0 10px", display: "grid", placeItems: "center" }}>2</span>
-                      <span style={{ ...box, padding: "0 10px", display: "grid", placeItems: "center" }}>3</span>
+                      <span className={stretchBoxClassName}>1</span>
+                      <span className={stretchBoxClassName}>2</span>
+                      <span className={stretchBoxClassName}>3</span>
                     </div>
                   </AlignmentSample>
                 </div>
@@ -355,7 +367,7 @@ export function AlignItemsDemo() {
         },
         {
           title: "Global keywords",
-          note: "CSS-wide keywords are valid authoring forms when item alignment needs cascade-level control.",
+          note: `CSS-wide keywords are valid authoring forms when item alignment needs cascade-level control. ${cascadeExampleCaveat}`,
           samples: [
             {
               key: "global-keywords",
@@ -474,12 +486,12 @@ export function AlignContentDemo() {
                 <div className={alignmentSamplesClassName}>
                   <AlignmentSample width="narrow" label="align-content:baseline">
                     <div className={`d:flex flex-wrap:wrap gap:2x align-content:baseline ${alignContentFrameClassName}`}>
-                      <span style={{ ...box, fontSize: 22 }}>1</span>
+                      <span className={baselineLargeBoxClassName}>1</span>
                       <span className={boxClassName}>2</span>
-                      <span style={{ ...box, fontSize: 13 }}>3</span>
-                      <span style={{ ...box, fontSize: 22 }}>4</span>
+                      <span className={baselineSmallBoxClassName}>3</span>
+                      <span className={baselineLargeBoxClassName}>4</span>
                       <span className={boxClassName}>5</span>
-                      <span style={{ ...box, fontSize: 13 }}>6</span>
+                      <span className={baselineSmallBoxClassName}>6</span>
                     </div>
                   </AlignmentSample>
                   <AlignmentSample width="narrow" label="align-content:stretch">
@@ -494,7 +506,7 @@ export function AlignContentDemo() {
         },
         {
           title: "Global keywords",
-          note: "CSS-wide keywords are valid authoring forms when wrapped-row distribution needs cascade-level control.",
+          note: `CSS-wide keywords are valid authoring forms when wrapped-row distribution needs cascade-level control. ${cascadeExampleCaveat}`,
           samples: [
             {
               key: "global-keywords",
@@ -603,16 +615,16 @@ export function JustifyItemsDemo() {
                 <div className={alignmentSamplesClassName}>
                   <AlignmentSample label="justify-items:safe-center">
                     <div className={`d:grid grid-columns:3 gap:2x justify-items:safe-center ${justifyItemsSafeFrameClassName}`}>
-                      <span style={{ ...box, minWidth: 108 }}>wide</span>
-                      <span style={{ ...box, minWidth: 108 }}>wide</span>
-                      <span style={{ ...box, minWidth: 108 }}>wide</span>
+                      <span className={justifyItemsOverflowBoxClassName}>wide</span>
+                      <span className={justifyItemsOverflowBoxClassName}>wide</span>
+                      <span className={justifyItemsOverflowBoxClassName}>wide</span>
                     </div>
                   </AlignmentSample>
                   <AlignmentSample label="justify-items:safe-end">
                     <div className={`d:grid grid-columns:3 gap:2x justify-items:safe-end ${justifyItemsSafeFrameClassName}`}>
-                      <span style={{ ...box, minWidth: 108 }}>wide</span>
-                      <span style={{ ...box, minWidth: 108 }}>wide</span>
-                      <span style={{ ...box, minWidth: 108 }}>wide</span>
+                      <span className={justifyItemsOverflowBoxClassName}>wide</span>
+                      <span className={justifyItemsOverflowBoxClassName}>wide</span>
+                      <span className={justifyItemsOverflowBoxClassName}>wide</span>
                     </div>
                   </AlignmentSample>
                 </div>
@@ -622,7 +634,7 @@ export function JustifyItemsDemo() {
         },
         {
           title: "Global keywords",
-          note: "CSS-wide keywords are valid authoring forms when grid item alignment needs cascade-level control.",
+          note: `CSS-wide keywords are valid authoring forms when grid item alignment needs cascade-level control. ${cascadeExampleCaveat}`,
           samples: [
             {
               key: "global-keywords",
@@ -688,9 +700,7 @@ export function JustifySelfDemo() {
                   <AlignmentSample label="justify-self:stretch">
                     <div className={`d:grid grid-columns:3 gap:2x justify-items:center ${justifySelfFrameClassName}`}>
                       <span className={boxClassName}>1</span>
-                      <span className="justify-self:stretch" style={{ ...box, display: "block" }}>
-                        stretch
-                      </span>
+                      <span className={`justify-self:stretch ${blockBoxClassName}`}>stretch</span>
                       <span className={boxClassName}>3</span>
                     </div>
                   </AlignmentSample>
@@ -744,17 +754,13 @@ export function JustifySelfDemo() {
                   <AlignmentSample label="justify-self:safe-center">
                     <div className={`d:grid grid-columns:2 gap:2x justify-items:start ${justifySelfSafeFrameClassName}`}>
                       <span className={boxClassName}>1</span>
-                      <span className="justify-self:safe-center" style={{ ...box, minWidth: 112 }}>
-                        center safe
-                      </span>
+                      <span className={`justify-self:safe-center min-w:[144px] d:inline-block ${boxSurfaceClassName}`}>center safe</span>
                     </div>
                   </AlignmentSample>
                   <AlignmentSample label="justify-self:safe-end">
                     <div className={`d:grid grid-columns:2 gap:2x justify-items:start ${justifySelfSafeFrameClassName}`}>
                       <span className={boxClassName}>1</span>
-                      <span className="justify-self:safe-end" style={{ ...box, minWidth: 112 }}>
-                        end safe
-                      </span>
+                      <span className={`justify-self:safe-end min-w:[144px] d:inline-block ${boxSurfaceClassName}`}>end safe</span>
                     </div>
                   </AlignmentSample>
                 </div>
@@ -764,7 +770,7 @@ export function JustifySelfDemo() {
         },
         {
           title: "Global keywords",
-          note: "CSS-wide keywords are valid authoring forms when a single item's alignment needs cascade-level control.",
+          note: `CSS-wide keywords are valid authoring forms when a single item's alignment needs cascade-level control. ${cascadeExampleCaveat}`,
           samples: [
             {
               key: "global-keywords",
@@ -839,9 +845,7 @@ export function AlignSelfDemo() {
                   <AlignmentSample width="narrow" label="align-self:stretch">
                     <div className={`d:flex align-items:center gap:2x ${alignSelfFrameClassName}`}>
                       <span className={boxClassName}>1</span>
-                      <span className="align-self:stretch" style={{ ...box, display: "grid", placeItems: "center" }}>
-                        stretch
-                      </span>
+                      <span className={`align-self:stretch ${stretchBoxClassName}`}>stretch</span>
                     </div>
                   </AlignmentSample>
                 </div>
@@ -891,17 +895,13 @@ export function AlignSelfDemo() {
                   <AlignmentSample width="narrow" label="align-self:safe-center">
                     <div className={`d:flex align-items:start gap:2x ${alignSelfSafeFrameClassName}`}>
                       <span className={boxClassName}>1</span>
-                      <span className="align-self:safe-center" style={{ ...box, minHeight: 58 }}>
-                        center safe
-                      </span>
+                      <span className={`${boxClassName} align-self:safe-center min-h:[58px]`}>center safe</span>
                     </div>
                   </AlignmentSample>
                   <AlignmentSample width="narrow" label="align-self:safe-end">
                     <div className={`d:flex align-items:start gap:2x ${alignSelfSafeFrameClassName}`}>
                       <span className={boxClassName}>1</span>
-                      <span className="align-self:safe-end" style={{ ...box, minHeight: 58 }}>
-                        end safe
-                      </span>
+                      <span className={`${boxClassName} align-self:safe-end min-h:[58px]`}>end safe</span>
                     </div>
                   </AlignmentSample>
                 </div>
@@ -919,14 +919,14 @@ export function AlignSelfDemo() {
                 <div className={alignmentSamplesClassName}>
                   <AlignmentSample width="narrow" label="align-self:baseline">
                     <div className={`d:flex align-items:center gap:2x ${alignSelfFrameClassName}`}>
-                      <span style={{ ...box, fontSize: 22 }}>1</span>
+                      <span className={baselineLargeBoxClassName}>1</span>
                       <span className={`align-self:baseline ${boxClassName}`}>baseline</span>
                     </div>
                   </AlignmentSample>
                   <AlignmentSample width="narrow" label="align-self:last">
                     <div className={`d:flex align-items:center gap:2x ${alignSelfBaselineLastFrameClassName}`}>
-                      <span style={{ ...box, fontSize: 22 }}>1</span>
-                      <span className="align-self:last" style={{ ...box, lineHeight: 1.1 }}>
+                      <span className={baselineLargeBoxClassName}>1</span>
+                      <span className={`align-self:last ${multilineBoxClassName}`}>
                         first
                         <br />
                         last
@@ -940,7 +940,7 @@ export function AlignSelfDemo() {
         },
         {
           title: "Global keywords",
-          note: "CSS-wide keywords are valid authoring forms when one item's cross-axis alignment needs cascade-level control.",
+          note: `CSS-wide keywords are valid authoring forms when one item's cross-axis alignment needs cascade-level control. ${cascadeExampleCaveat}`,
           samples: [
             {
               key: "global-keywords",
@@ -1031,14 +1031,14 @@ export function PlaceContentDemo() {
                 <div className={alignmentSamplesClassName}>
                   <AlignmentSample label="place-content:safe-center">
                     <div className={`d:grid grid-columns:[auto_auto] gap:2x place-content:safe-center ${placeContentSafeFrameClassName}`}>
-                      <span style={{ ...box, minWidth: 104, minHeight: 38 }}>wide</span>
-                      <span style={{ ...box, minWidth: 104, minHeight: 38 }}>wide</span>
+                      <span className={placeContentOverflowBoxClassName}>oversized</span>
+                      <span className={placeContentOverflowBoxClassName}>oversized</span>
                     </div>
                   </AlignmentSample>
                   <AlignmentSample label="place-content:safe-end">
                     <div className={`d:grid grid-columns:[auto_auto] gap:2x place-content:safe-end ${placeContentSafeFrameClassName}`}>
-                      <span style={{ ...box, minWidth: 104, minHeight: 38 }}>wide</span>
-                      <span style={{ ...box, minWidth: 104, minHeight: 38 }}>wide</span>
+                      <span className={placeContentOverflowBoxClassName}>oversized</span>
+                      <span className={placeContentOverflowBoxClassName}>oversized</span>
                     </div>
                   </AlignmentSample>
                 </div>
@@ -1094,7 +1094,7 @@ export function PlaceContentDemo() {
         },
         {
           title: "Global keywords",
-          note: "CSS-wide keywords are valid authoring forms when both content-track axes need cascade-level control.",
+          note: `CSS-wide keywords are valid authoring forms when both content-track axes need cascade-level control. ${cascadeExampleCaveat}`,
           samples: [
             {
               key: "global-keywords",
@@ -1180,16 +1180,16 @@ export function PlaceItemsDemo() {
                 <div className={alignmentSamplesClassName}>
                   <AlignmentSample label="place-items:safe-center">
                     <div className={`d:grid grid-columns:3 gap:2x place-items:safe-center ${placeItemsSafeFrameClassName}`}>
-                      <span style={{ ...box, minWidth: 84, minHeight: 44 }}>wide</span>
-                      <span style={{ ...box, minWidth: 84, minHeight: 44 }}>wide</span>
-                      <span style={{ ...box, minWidth: 84, minHeight: 44 }}>wide</span>
+                      <span className={placeItemsOverflowBoxClassName}>oversized</span>
+                      <span className={placeItemsOverflowBoxClassName}>oversized</span>
+                      <span className={placeItemsOverflowBoxClassName}>oversized</span>
                     </div>
                   </AlignmentSample>
                   <AlignmentSample label="place-items:safe-end">
                     <div className={`d:grid grid-columns:3 gap:2x place-items:safe-end ${placeItemsSafeFrameClassName}`}>
-                      <span style={{ ...box, minWidth: 84, minHeight: 44 }}>wide</span>
-                      <span style={{ ...box, minWidth: 84, minHeight: 44 }}>wide</span>
-                      <span style={{ ...box, minWidth: 84, minHeight: 44 }}>wide</span>
+                      <span className={placeItemsOverflowBoxClassName}>oversized</span>
+                      <span className={placeItemsOverflowBoxClassName}>oversized</span>
+                      <span className={placeItemsOverflowBoxClassName}>oversized</span>
                     </div>
                   </AlignmentSample>
                 </div>
@@ -1207,9 +1207,9 @@ export function PlaceItemsDemo() {
                 <div className={alignmentSamplesClassName}>
                   <AlignmentSample label="place-items:baseline">
                     <div className={`d:grid grid-columns:3 gap:2x place-items:baseline ${placeItemsFrameClassName}`}>
-                      <span style={{ ...box, fontSize: 22 }}>1</span>
+                      <span className={baselineLargeBoxClassName}>1</span>
                       <span className={boxClassName}>2</span>
-                      <span style={{ ...box, fontSize: 13 }}>3</span>
+                      <span className={baselineSmallBoxClassName}>3</span>
                     </div>
                   </AlignmentSample>
                   <AlignmentSample label="place-items:stretch">
@@ -1224,7 +1224,7 @@ export function PlaceItemsDemo() {
         },
         {
           title: "Global keywords",
-          note: "CSS-wide keywords are valid authoring forms when every item's two-axis alignment needs cascade-level control.",
+          note: `CSS-wide keywords are valid authoring forms when every item's two-axis alignment needs cascade-level control. ${cascadeExampleCaveat}`,
           samples: [
             {
               key: "global-keywords",
@@ -1289,9 +1289,7 @@ export function PlaceSelfDemo() {
                   <AlignmentSample label="place-self:stretch">
                     <div className={`d:grid grid-columns:2 gap:2x place-items:center ${placeSelfFrameClassName}`}>
                       <span className={boxClassName}>1</span>
-                      <span className="place-self:stretch" style={{ ...box, display: "grid", placeItems: "center" }}>
-                        stretch
-                      </span>
+                      <span className={`place-self:stretch ${stretchBoxClassName}`}>stretch</span>
                     </div>
                   </AlignmentSample>
                 </div>
@@ -1344,17 +1342,13 @@ export function PlaceSelfDemo() {
                   <AlignmentSample label="place-self:safe-center">
                     <div className={`d:grid grid-columns:2 gap:2x place-items:start ${placeSelfSafeFrameClassName}`}>
                       <span className={boxClassName}>1</span>
-                      <span className="place-self:safe-center" style={{ ...box, minWidth: 96, minHeight: 44 }}>
-                        center safe
-                      </span>
+                      <span className={`place-self:safe-center min-w:[144px] min-h:[88px] d:inline-block ${boxSurfaceClassName}`}>center safe</span>
                     </div>
                   </AlignmentSample>
                   <AlignmentSample label="place-self:safe-end">
                     <div className={`d:grid grid-columns:2 gap:2x place-items:start ${placeSelfSafeFrameClassName}`}>
                       <span className={boxClassName}>1</span>
-                      <span className="place-self:safe-end" style={{ ...box, minWidth: 96, minHeight: 44 }}>
-                        end safe
-                      </span>
+                      <span className={`place-self:safe-end min-w:[144px] min-h:[88px] d:inline-block ${boxSurfaceClassName}`}>end safe</span>
                     </div>
                   </AlignmentSample>
                 </div>
@@ -1364,7 +1358,7 @@ export function PlaceSelfDemo() {
         },
         {
           title: "Global keywords",
-          note: "CSS-wide keywords are valid authoring forms when one item's two-axis alignment needs cascade-level control.",
+          note: `CSS-wide keywords are valid authoring forms when one item's two-axis alignment needs cascade-level control. ${cascadeExampleCaveat}`,
           samples: [
             {
               key: "global-keywords",

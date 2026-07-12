@@ -5,7 +5,9 @@ import { AlignContentDemo, AlignItemsDemo, AlignSelfDemo, JustifyContentDemo, Ju
 describe("JustifyContentDemo", () => {
   it("organizes examples across packing, safe overflow, distribution, stretch, and globals", () => {
     const html = renderToStaticMarkup(<JustifyContentDemo />);
+    const oversizedItem = html.match(/<span class="[^"]*min-w:\[84px\][^"]*"/)?.[0] ?? "";
 
+    expect(html.includes('style="')).toEqual(false);
     expect(html.includes("Packing modes")).toEqual(true);
     expect(html.includes("Safe overflow alignment")).toEqual(true);
     expect(html.includes("Distributed spacing")).toEqual(true);
@@ -26,13 +28,19 @@ describe("JustifyContentDemo", () => {
     expect(html.includes("justify-content:revert")).toEqual(true);
     expect(html.includes("justify-content:revert-layer")).toEqual(true);
     expect(html.includes("justify-content:unset")).toEqual(true);
+    expect(html.includes("min-w:[84px]")).toEqual(true);
+    expect(html.includes("overflow:auto")).toEqual(true);
+    expect(html.includes("do not guarantee visual differences")).toEqual(true);
+    expect(oversizedItem.includes("min-w:[18px]")).toEqual(false);
   });
 });
 
 describe("JustifyItemsDemo", () => {
   it("organizes examples across default stretching, item placement, safe overflow, and globals", () => {
     const html = renderToStaticMarkup(<JustifyItemsDemo />);
+    const oversizedItem = html.match(/<span class="[^"]*min-w:\[108px\][^"]*"/)?.[0] ?? "";
 
+    expect(html.includes('style="')).toEqual(false);
     expect(html.includes("Default and stretch")).toEqual(true);
     expect(html.includes("Inline item placement")).toEqual(true);
     expect(html.includes("Safe overflow alignment")).toEqual(true);
@@ -49,13 +57,19 @@ describe("JustifyItemsDemo", () => {
     expect(html.includes("justify-items:revert")).toEqual(true);
     expect(html.includes("justify-items:revert-layer")).toEqual(true);
     expect(html.includes("justify-items:unset")).toEqual(true);
+    expect(html.includes("min-w:[108px]")).toEqual(true);
+    expect(html.includes("overflow:auto")).toEqual(true);
+    expect(html.includes("do not guarantee visual differences")).toEqual(true);
+    expect(oversizedItem.includes("min-w:[18px]")).toEqual(false);
   });
 });
 
 describe("JustifySelfDemo", () => {
   it("organizes examples across auto stretching, self placement, safe overflow, and globals", () => {
     const html = renderToStaticMarkup(<JustifySelfDemo />);
+    const oversizedItem = html.match(/<span class="[^"]*justify-self:safe-center[^"]*"/)?.[0] ?? "";
 
+    expect(html.includes('style="')).toEqual(false);
     expect(html.includes("Auto and stretch")).toEqual(true);
     expect(html.includes("Inline self placement")).toEqual(true);
     expect(html.includes("Safe overflow alignment")).toEqual(true);
@@ -72,6 +86,10 @@ describe("JustifySelfDemo", () => {
     expect(html.includes("justify-self:revert")).toEqual(true);
     expect(html.includes("justify-self:revert-layer")).toEqual(true);
     expect(html.includes("justify-self:unset")).toEqual(true);
+    expect(html.includes("justify-self:safe-center min-w:[144px]")).toEqual(true);
+    expect(html.includes("overflow:auto")).toEqual(true);
+    expect(html.includes("do not guarantee visual differences")).toEqual(true);
+    expect(oversizedItem.includes("min-w:[18px]")).toEqual(false);
   });
 });
 
@@ -79,6 +97,7 @@ describe("AlignContentDemo", () => {
   it("organizes examples across wrapped-row packing, distribution, baseline stretching, and globals", () => {
     const html = renderToStaticMarkup(<AlignContentDemo />);
 
+    expect(html.includes('style="')).toEqual(false);
     expect(html.includes("Wrapped-row packing")).toEqual(true);
     expect(html.includes("Distributed rows")).toEqual(true);
     expect(html.includes("Baseline and stretch")).toEqual(true);
@@ -97,6 +116,9 @@ describe("AlignContentDemo", () => {
     expect(html.includes("align-content:revert")).toEqual(true);
     expect(html.includes("align-content:revert-layer")).toEqual(true);
     expect(html.includes("align-content:unset")).toEqual(true);
+    expect(html.includes("font-size:[22px]")).toEqual(true);
+    expect(html.includes("font-size:[13px]")).toEqual(true);
+    expect(html.includes("do not guarantee visual differences")).toEqual(true);
   });
 });
 
@@ -104,6 +126,7 @@ describe("AlignItemsDemo", () => {
   it("organizes examples across cross-axis placement, safe overflow, baseline stretching, and globals", () => {
     const html = renderToStaticMarkup(<AlignItemsDemo />);
 
+    expect(html.includes('style="')).toEqual(false);
     expect(html.includes("Cross-axis placement")).toEqual(true);
     expect(html.includes("Safe overflow alignment")).toEqual(true);
     expect(html.includes("Baseline and stretch")).toEqual(true);
@@ -121,6 +144,11 @@ describe("AlignItemsDemo", () => {
     expect(html.includes("align-items:revert")).toEqual(true);
     expect(html.includes("align-items:revert-layer")).toEqual(true);
     expect(html.includes("align-items:unset")).toEqual(true);
+    expect(html.includes("min-h:[58px]")).toEqual(true);
+    expect(html.includes("font-size:[22px]")).toEqual(true);
+    expect(html.includes("font-size:[13px] p-t:[14px]")).toEqual(true);
+    expect(html.includes("d:grid place-items:center p-y:0")).toEqual(true);
+    expect(html.includes("do not guarantee visual differences")).toEqual(true);
   });
 });
 
@@ -128,6 +156,7 @@ describe("AlignSelfDemo", () => {
   it("organizes examples across auto stretching, self placement, safe overflow, baseline alignment, and globals", () => {
     const html = renderToStaticMarkup(<AlignSelfDemo />);
 
+    expect(html.includes('style="')).toEqual(false);
     expect(html.includes("Auto and stretch")).toEqual(true);
     expect(html.includes("Cross-axis self placement")).toEqual(true);
     expect(html.includes("Safe overflow alignment")).toEqual(true);
@@ -147,13 +176,18 @@ describe("AlignSelfDemo", () => {
     expect(html.includes("align-self:revert")).toEqual(true);
     expect(html.includes("align-self:revert-layer")).toEqual(true);
     expect(html.includes("align-self:unset")).toEqual(true);
+    expect(html.includes("align-self:safe-center min-h:[58px]")).toEqual(true);
+    expect(html.includes("align-self:stretch d:grid place-items:center p-y:0")).toEqual(true);
+    expect(html.includes("do not guarantee visual differences")).toEqual(true);
   });
 });
 
 describe("PlaceContentDemo", () => {
   it("organizes examples across two-axis packing, safe overflow, distribution, stretching, and globals", () => {
     const html = renderToStaticMarkup(<PlaceContentDemo />);
+    const oversizedItem = html.match(/<span class="[^"]*min-h:\[104px\][^"]*"/)?.[0] ?? "";
 
+    expect(html.includes('style="')).toEqual(false);
     expect(html.includes("Two-axis packing")).toEqual(true);
     expect(html.includes("Safe overflow alignment")).toEqual(true);
     expect(html.includes("Distributed track spacing")).toEqual(true);
@@ -173,13 +207,19 @@ describe("PlaceContentDemo", () => {
     expect(html.includes("place-content:revert")).toEqual(true);
     expect(html.includes("place-content:revert-layer")).toEqual(true);
     expect(html.includes("place-content:unset")).toEqual(true);
+    expect(html.includes("min-w:[112px] min-h:[104px]")).toEqual(true);
+    expect(html.includes("overflow:auto")).toEqual(true);
+    expect(html.includes("do not guarantee visual differences")).toEqual(true);
+    expect(oversizedItem.includes("min-w:[18px]")).toEqual(false);
   });
 });
 
 describe("PlaceItemsDemo", () => {
   it("organizes examples across two-axis item placement, safe overflow, baseline stretching, and globals", () => {
     const html = renderToStaticMarkup(<PlaceItemsDemo />);
+    const oversizedItem = html.match(/<span class="[^"]*min-h:\[84px\][^"]*"/)?.[0] ?? "";
 
+    expect(html.includes('style="')).toEqual(false);
     expect(html.includes("Two-axis item placement")).toEqual(true);
     expect(html.includes("Safe overflow alignment")).toEqual(true);
     expect(html.includes("Baseline and stretch")).toEqual(true);
@@ -196,13 +236,20 @@ describe("PlaceItemsDemo", () => {
     expect(html.includes("place-items:revert")).toEqual(true);
     expect(html.includes("place-items:revert-layer")).toEqual(true);
     expect(html.includes("place-items:unset")).toEqual(true);
+    expect(html.includes("min-w:[112px] min-h:[84px]")).toEqual(true);
+    expect(html.includes("font-size:[22px]")).toEqual(true);
+    expect(html.includes("font-size:[13px]")).toEqual(true);
+    expect(html.includes("do not guarantee visual differences")).toEqual(true);
+    expect(oversizedItem.includes("min-w:[18px]")).toEqual(false);
   });
 });
 
 describe("PlaceSelfDemo", () => {
   it("organizes examples across auto stretching, two-axis self placement, safe overflow, and globals", () => {
     const html = renderToStaticMarkup(<PlaceSelfDemo />);
+    const oversizedItem = html.match(/<span class="[^"]*place-self:safe-center[^"]*"/)?.[0] ?? "";
 
+    expect(html.includes('style="')).toEqual(false);
     expect(html.includes("Auto and stretch")).toEqual(true);
     expect(html.includes("Two-axis self placement")).toEqual(true);
     expect(html.includes("Safe overflow alignment")).toEqual(true);
@@ -219,5 +266,9 @@ describe("PlaceSelfDemo", () => {
     expect(html.includes("place-self:revert")).toEqual(true);
     expect(html.includes("place-self:revert-layer")).toEqual(true);
     expect(html.includes("place-self:unset")).toEqual(true);
+    expect(html.includes("place-self:safe-center min-w:[144px] min-h:[88px]")).toEqual(true);
+    expect(html.includes("place-self:stretch d:grid place-items:center p-y:0")).toEqual(true);
+    expect(html.includes("do not guarantee visual differences")).toEqual(true);
+    expect(oversizedItem.includes("min-w:[18px]")).toEqual(false);
   });
 });
