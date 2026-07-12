@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { InsetDemo, MarginDemo, PaddingDemo } from "./SpacingDemo";
+import { InsetDemo, MarginDemo, PaddingDemo, SpaceDemo } from "./SpacingDemo";
 
 describe("PaddingDemo", () => {
   it("keeps concrete padding reference groups", () => {
@@ -21,6 +21,13 @@ describe("PaddingDemo", () => {
     expect(html.includes("padding-inline-start:8x")).toEqual(false);
     expect(html.includes("px-start:8x")).toEqual(false);
     expect(html.includes("pt:6x")).toEqual(false);
+    expect(html.includes('style="')).toEqual(false);
+    expect(html.includes("<style")).toEqual(false);
+    expect(html.includes('data-padding-sample="p:2x"')).toEqual(true);
+    expect(html.includes("p:2x outline outline-width:1")).toEqual(true);
+    expect(html.includes("min-h:[76px] d:grid align-items:center justify-items:start")).toEqual(true);
+    expect(html.includes("grid-columns:[repeat(4,minmax(0,1fr))]")).toEqual(true);
+    expect(html.includes("grid-columns:[repeat(auto-fit,minmax(min(100%,150px),1fr))]@max-[760px]")).toEqual(true);
   });
 });
 
@@ -45,6 +52,11 @@ describe("MarginDemo", () => {
     expect(html.includes("margin-inline-start:6x")).toEqual(false);
     expect(html.includes("mx-start:6x")).toEqual(false);
     expect(html.includes("mt:6x")).toEqual(false);
+    expect(html.includes('style="')).toEqual(false);
+    expect(html.includes("<style")).toEqual(false);
+    expect(html.includes('data-margin-sample="m-x:auto"')).toEqual(true);
+    expect(html.includes("m-x:auto w:[120px]")).toEqual(true);
+    expect(html.includes('data-margin-sample="m:-1x"')).toEqual(true);
   });
 });
 
@@ -75,5 +87,27 @@ describe("InsetDemo", () => {
     expect(html.includes("inset-block-end:2x")).toEqual(false);
     expect(html.includes("inset-x-start:2x")).toEqual(false);
     expect(html.includes("inset-y-end:2x")).toEqual(false);
+    expect(html.includes('style="')).toEqual(false);
+    expect(html.includes("<style")).toEqual(false);
+    expect(html.includes('data-inset-sample="i-t:1/2"')).toEqual(true);
+    expect(html.includes("translate-y:[-50%]")).toEqual(true);
+    expect(html.includes("$gap:22px")).toEqual(true);
+    expect(html.includes('dir="rtl"')).toEqual(true);
+    expect(html.includes("writing-mode:vertical-rl")).toEqual(true);
+  });
+});
+
+describe("SpaceDemo", () => {
+  it("labels real physical, logical, and reverse child-spacing comparisons", () => {
+    const html = renderToStaticMarkup(<SpaceDemo />);
+
+    expect(html.includes('style="')).toEqual(false);
+    expect(html.includes("<style")).toEqual(false);
+    expect(html.includes('data-space-sample="space-y:2x"')).toEqual(true);
+    expect(html.includes('data-space-sample="space-y:4x space-y:reverse"')).toEqual(true);
+    expect(html.includes('data-space-sample="space-a:4x space-a:reverse"')).toEqual(true);
+    expect(html.includes('data-space-sample="space-c:4x space-c:reverse"')).toEqual(true);
+    expect(html.includes("writing-mode:vertical-rl d:flex flex-direction:row-reverse")).toEqual(true);
+    expect(html.includes("writing-mode:vertical-rl d:flex flex-direction:column-reverse")).toEqual(true);
   });
 });

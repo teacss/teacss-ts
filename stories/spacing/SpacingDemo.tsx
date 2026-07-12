@@ -1,73 +1,29 @@
-import { type CSSProperties, Fragment, type ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 import { type CssWideKeyword, cssWideKeywordGuidance, cssWideKeywords } from "../_shared/cssWideKeywords";
 import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
-import { TokenLabel } from "../_shared/DemoPrimitives";
+import { demoSampleLabelClassName, LabeledSample, TokenLabel } from "../_shared/DemoPrimitives";
 import { PositioningCanvas } from "../_shared/PositioningGuidance";
-import { type RuleGuidanceRow, type RuleReferenceGroup, type RuleReferenceSubgroup, type RuleTokenGroup, type RuleTokenRow } from "../_shared/RuleTokenGallery";
+import { type RuleGuidanceRow, type RuleReferenceGroup, type RuleReferenceSubgroup, type RuleTokenGroup, type RuleTokenRow, ruleFrameClassName } from "../_shared/RuleTokenGallery";
 import { type StandardGeneratedExampleGroup, standardGeneratedReferenceRow } from "../_shared/StandardGeneratedSections";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
 import { tokenGroupsByTokenValue, tokenValueFromClassName } from "../_shared/tokenReferenceRows";
 
-const frame: CSSProperties = { outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)", background: "color-mix(in oklab, currentColor 3%, transparent)" };
-const inner: CSSProperties = { background: "#0f766e", color: "#fff", padding: "4px 8px" };
-const mono = "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace";
-const previewSurface: CSSProperties = { ...frame, padding: 14, overflow: "auto" };
-const previewRow: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 10, alignItems: "flex-start" };
-const paddingTarget: CSSProperties = { ...frame, display: "inline-block", minWidth: 92, boxSizing: "border-box" };
-const paddingScaleTarget: CSSProperties = { ...paddingTarget, boxSizing: "content-box" };
-const verticalPaddingTarget: CSSProperties = { ...paddingTarget, writingMode: "vertical-rl" };
-const paddingContent: CSSProperties = { display: "block", minWidth: 54, minHeight: 28, background: "#0f766e", color: "#fff", fontFamily: mono, fontSize: 12, lineHeight: "28px", textAlign: "center", whiteSpace: "nowrap" };
-const directionLabel: CSSProperties = { margin: "0 0 6px", color: "color-mix(in oklab, currentColor 58%, transparent)", fontSize: 12, fontFamily: mono };
-const paddingSample: CSSProperties = { display: "grid", gap: 6, flex: "1 1 190px", minWidth: 0 };
-const paddingSampleLabel: CSSProperties = { margin: 0, fontSize: 12, color: "color-mix(in oklab, currentColor 58%, transparent)", overflowWrap: "anywhere", wordBreak: "break-word" };
-const paddingSampleFrame: CSSProperties = { ...previewSurface, minHeight: 76, display: "grid", alignItems: "center" };
-const marginSampleFrame: CSSProperties = { ...previewSurface, minHeight: 84, overflow: "hidden", display: "block" };
-const marginSampleTarget: CSSProperties = { ...inner, width: 96, minHeight: 32, boxSizing: "border-box", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: mono, fontSize: 12, lineHeight: 1.2, whiteSpace: "nowrap" };
-const paddingExamplesCss = `
-[data-padding-example-samples] {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  align-items: flex-start;
-}
-
-[data-padding-example-samples][data-padding-example-sample-layout="four"] {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 8px;
-}
-
-@media (max-width: 760px) {
-  [data-padding-example-samples][data-padding-example-sample-layout="four"] {
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  }
-}
-`;
-const marginExamplesCss = `
-[data-margin-example-samples] {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  align-items: flex-start;
-}
-
-[data-margin-example-samples][data-margin-example-sample-layout="four"] {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 8px;
-}
-
-@media (max-width: 760px) {
-  [data-margin-example-samples][data-margin-example-sample-layout="four"] {
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  }
-}
-`;
-const spaceExamplesCss = `
-[data-space-example-samples] {
-  min-width: 0;
-}
-`;
+const innerClassName = "bg-color:[#0f766e] text-color:white p-y:1x p-x:2x";
+const previewSurfaceClassName = `${ruleFrameClassName} p:[14px] overflow:auto`;
+const previewRowClassName = "d:flex flex-wrap:wrap gap:[10px] align-items:start min-w:0 max-w:full";
+const paddingTargetClassName = `${ruleFrameClassName} d:inline-block min-w:[92px] box-sizing:border-box`;
+const paddingScaleTargetClassName = `${ruleFrameClassName} d:inline-block min-w:[92px] box-sizing:content-box`;
+const verticalPaddingTargetClassName = `${paddingTargetClassName} writing-mode:vertical-rl`;
+const paddingContentClassName = `${innerClassName} d:block min-w:[54px] min-h:[28px] font-family:mono font-size:[12px] line-height:[28px] text-align:center white-space:nowrap`;
+const directionLabelClassName = "m-t:0 m-x:0 m-b:[6px] text-color:[color-mix(in_oklab,currentColor_58%,transparent)] font-family:mono font-size:[12px]";
+const spacingSampleClassName = "d:grid gap:[6px] flex:[1_1_190px] min-w:0 max-w:full";
+const spacingSampleLabelClassName = `${demoSampleLabelClassName} overflow-wrap:anywhere word-break:break-word`;
+const paddingSampleFrameClassName = `${previewSurfaceClassName} min-h:[76px] d:grid align-items:center justify-items:start`;
+const marginSampleFrameClassName = `${ruleFrameClassName} p:[14px] min-h:[84px] overflow:hidden d:block`;
+const marginSampleTargetClassName = `${innerClassName} min-h:[32px] box-sizing:border-box d:flex align-items:center justify-content:center font-family:mono font-size:[12px] line-height:[1.2] white-space:nowrap`;
+const wrappingSamplesClassName = "d:flex flex-wrap:wrap gap:[10px] align-items:start min-w:0 max-w:full";
+const fourColumnSamplesClassName = "d:grid grid-columns:[repeat(4,minmax(0,1fr))] grid-columns:[repeat(auto-fit,minmax(min(100%,150px),1fr))]@max-[760px] gap:2x min-w:0 max-w:full";
+const containedSamplesClassName = "min-w:0 max-w:full";
 const paddingEdgeValues = ["1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x", "0", "$value", "[2px]"] as const;
 const marginValues = ["1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x", "0", "auto", "-1x", "-4", "-0.5", "$value", "[2px]", "$x|2px"] as const;
 const spaceThemeScaleValues = ["1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x"] as const;
@@ -373,15 +329,15 @@ function PaddingToken({ className }: { className: string }) {
   return <TokenLabel>{className}</TokenLabel>;
 }
 
-function PaddingSample({ className, children, targetStyle = paddingScaleTarget }: { className: string; id?: string; children?: ReactNode; targetStyle?: CSSProperties }) {
+function PaddingSample({ className, id, children, targetClassName = paddingScaleTargetClassName }: { className: string; id?: string; children?: ReactNode; targetClassName?: string }) {
   return (
-    <div style={paddingSample}>
-      <p style={paddingSampleLabel}>
+    <div className={spacingSampleClassName} data-sample-id={id}>
+      <p className={spacingSampleLabelClassName}>
         <PaddingToken className={className} />
       </p>
-      <div style={paddingSampleFrame}>
-        <div className={className} style={targetStyle}>
-          <span style={paddingContent}>{children ?? className}</span>
+      <div className={paddingSampleFrameClassName}>
+        <div className={`${className} ${targetClassName}`} data-padding-sample={className}>
+          <span className={paddingContentClassName}>{children ?? className}</span>
         </div>
       </div>
     </div>
@@ -390,9 +346,9 @@ function PaddingSample({ className, children, targetStyle = paddingScaleTarget }
 
 function PaddingScenario({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <div style={paddingSample}>
-      <p style={directionLabel}>{label}</p>
-      <div style={paddingSampleFrame}>{children}</div>
+    <div className={spacingSampleClassName}>
+      <p className={directionLabelClassName}>{label}</p>
+      <div className={paddingSampleFrameClassName}>{children}</div>
     </div>
   );
 }
@@ -405,38 +361,50 @@ function spacingExample(title: ReactNode, note: ReactNode, sample: ReactNode, sa
   return { title, note, sampleLayout, samples: [sample] };
 }
 
-function SpacingExamplesSection({ css, groups, listAttribute, rowAttribute, sampleAttribute, sampleLayoutAttribute }: { css: string; groups: readonly SpacingExampleGroup[]; listAttribute: `data-${string}`; rowAttribute: `data-${string}`; sampleAttribute: `data-${string}`; sampleLayoutAttribute: `data-${string}` }) {
+function SpacingExamplesSection({
+  groups,
+  listAttribute,
+  rowAttribute,
+  sampleAttribute,
+  sampleLayoutAttribute,
+  defaultSamplesClassName,
+}: {
+  groups: readonly SpacingExampleGroup[];
+  listAttribute: `data-${string}`;
+  rowAttribute: `data-${string}`;
+  sampleAttribute: `data-${string}`;
+  sampleLayoutAttribute: `data-${string}`;
+  defaultSamplesClassName: string;
+}) {
   return (
-    <>
-      <CoreExampleGroups
-        groups={groups}
-        listAttribute={listAttribute}
-        renderSamples={(group) => {
-          const sampleAttributes = {
-            [sampleAttribute]: "",
-            ...(group.sampleLayout ? { [sampleLayoutAttribute]: group.sampleLayout } : {}),
-          };
+    <CoreExampleGroups
+      groups={groups}
+      listAttribute={listAttribute}
+      renderSamples={(group) => {
+        const sampleAttributes = {
+          [sampleAttribute]: "",
+          ...(group.sampleLayout ? { [sampleLayoutAttribute]: group.sampleLayout } : {}),
+        };
+        const samplesClassName = group.sampleLayout === "four" ? fourColumnSamplesClassName : defaultSamplesClassName;
 
-          return (
-            <div {...sampleAttributes}>
-              {group.samples.map((sample, index) => (
-                <Fragment key={index}>{sample}</Fragment>
-              ))}
-            </div>
-          );
-        }}
-        rowAttribute={rowAttribute}
-      />
-      <style>{css}</style>
-    </>
+        return (
+          <div {...sampleAttributes} className={samplesClassName}>
+            {group.samples.map((sample, index) => (
+              <Fragment key={index}>{sample}</Fragment>
+            ))}
+          </div>
+        );
+      }}
+      rowAttribute={rowAttribute}
+    />
   );
 }
 
-const insetSamples: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 10, alignItems: "flex-start" };
-const insetSample: CSSProperties = { display: "grid", gap: 6, flex: "1 1 220px", minWidth: 0 };
-const insetSampleLabel: CSSProperties = { margin: 0, display: "flex", flexWrap: "wrap", gap: 4, alignItems: "center", fontSize: 12, color: "color-mix(in oklab, currentColor 58%, transparent)", overflowWrap: "anywhere", wordBreak: "break-word" };
-const insetSurface: CSSProperties = { ...frame, position: "relative", minHeight: 112, padding: 12, overflow: "hidden", boxSizing: "border-box" };
-const insetTarget: CSSProperties = { ...inner, padding: "6px 10px", minWidth: 78, minHeight: 30, boxSizing: "border-box", display: "grid", placeItems: "center", fontFamily: mono, fontSize: 12, lineHeight: 1.2, textAlign: "center", whiteSpace: "nowrap" };
+const insetSamplesClassName = wrappingSamplesClassName;
+const insetSampleClassName = "d:grid gap:[6px] flex:[1_1_220px] min-w:0 max-w:full";
+const insetSampleLabelClassName = "m:0 d:flex flex-wrap:wrap gap:1x align-items:center font-size:[12px] text-color:[color-mix(in_oklab,currentColor_58%,transparent)] overflow-wrap:anywhere word-break:break-word";
+const insetSurfaceClassName = `${ruleFrameClassName} position:relative min-h:[112px] p:3x overflow:hidden box-sizing:border-box`;
+const insetTargetClassName = "bg-color:[#0f766e] text-color:white p-y:[6px] p-x:[10px] min-w:[78px] min-h:[30px] box-sizing:border-box d:grid place-items:center font-family:mono font-size:[12px] line-height:[1.2] text-align:center white-space:nowrap";
 
 function InsetToken({ className }: { className: string }) {
   return <TokenLabel>{className}</TokenLabel>;
@@ -444,7 +412,7 @@ function InsetToken({ className }: { className: string }) {
 
 function InsetTokenRow({ tokens }: { tokens: readonly string[] }) {
   return (
-    <p style={insetSampleLabel}>
+    <p className={insetSampleLabelClassName}>
       {tokens.map((token) => (
         <InsetToken key={token} className={token} />
       ))}
@@ -452,12 +420,12 @@ function InsetTokenRow({ tokens }: { tokens: readonly string[] }) {
   );
 }
 
-function InsetBoxSample({ className, dir, label = className, style, surfaceStyle, tokens = [className] }: { className: string; dir?: "ltr" | "rtl"; label?: ReactNode; style?: CSSProperties; surfaceStyle?: CSSProperties; tokens?: readonly string[] }) {
+function InsetBoxSample({ className, dir, label = className, targetClassName = "", surfaceClassName = "", tokens = [className] }: { className: string; dir?: "ltr" | "rtl"; label?: ReactNode; targetClassName?: string; surfaceClassName?: string; tokens?: readonly string[] }) {
   return (
-    <div style={insetSample}>
+    <div className={insetSampleClassName}>
       <InsetTokenRow tokens={tokens} />
-      <div dir={dir} className="relative" style={{ ...insetSurface, ...surfaceStyle }}>
-        <span className={`absolute ${className}`} style={{ ...insetTarget, ...style }}>
+      <div dir={dir} className={`${insetSurfaceClassName}${surfaceClassName ? ` ${surfaceClassName}` : ""}`}>
+        <span className={`position:absolute ${className} ${insetTargetClassName}${targetClassName ? ` ${targetClassName}` : ""}`} data-inset-sample={className}>
           {label}
         </span>
       </div>
@@ -479,7 +447,7 @@ const insetExampleGroups: readonly StandardGeneratedExampleGroup[] = [
       {
         key: "inset-all-sides",
         node: (
-          <div style={insetSamples}>
+          <div className={insetSamplesClassName}>
             <InsetBoxSample className="i:4x" label="i:4x" />
           </div>
         ),
@@ -493,11 +461,11 @@ const insetExampleGroups: readonly StandardGeneratedExampleGroup[] = [
       {
         key: "inset-axis",
         node: (
-          <div style={insetSamples}>
-            <InsetBoxSample className="i-x:4x" label="i-x:4x" style={{ top: 34, height: 30 }} />
-            <InsetBoxSample className="i-y:4x" label="i-y:4x" style={{ left: 64, width: 94 }} />
-            <InsetBoxSample className="i-a:4x" label="i-a:4x" style={{ top: 34, height: 30 }} />
-            <InsetBoxSample className="i-c:4x" label="i-c:4x" style={{ left: 64, width: 94 }} />
+          <div className={insetSamplesClassName}>
+            <InsetBoxSample className="i-x:4x" label="i-x:4x" targetClassName="i-t:[34px] h:[30px]" />
+            <InsetBoxSample className="i-y:4x" label="i-y:4x" targetClassName="i-l:[64px] w:[94px]" />
+            <InsetBoxSample className="i-a:4x" label="i-a:4x" targetClassName="i-t:[34px] h:[30px]" />
+            <InsetBoxSample className="i-c:4x" label="i-c:4x" targetClassName="i-l:[64px] w:[94px]" />
           </div>
         ),
       },
@@ -510,11 +478,11 @@ const insetExampleGroups: readonly StandardGeneratedExampleGroup[] = [
       {
         key: "inset-physical",
         node: (
-          <div style={insetSamples}>
-            <InsetBoxSample className="i-t:2x" label="i-t:2x" style={{ left: 20 }} />
-            <InsetBoxSample className="i-r:2x" label="i-r:2x" style={{ top: 34 }} />
-            <InsetBoxSample className="i-b:2x" label="i-b:2x" style={{ left: 20 }} />
-            <InsetBoxSample className="i-l:2x" label="i-l:2x" style={{ top: 34 }} />
+          <div className={insetSamplesClassName}>
+            <InsetBoxSample className="i-t:2x" label="i-t:2x" targetClassName="i-l:[20px]" />
+            <InsetBoxSample className="i-r:2x" label="i-r:2x" targetClassName="i-t:[34px]" />
+            <InsetBoxSample className="i-b:2x" label="i-b:2x" targetClassName="i-l:[20px]" />
+            <InsetBoxSample className="i-l:2x" label="i-l:2x" targetClassName="i-t:[34px]" />
           </div>
         ),
       },
@@ -522,14 +490,16 @@ const insetExampleGroups: readonly StandardGeneratedExampleGroup[] = [
   },
   {
     title: "Logical inline edges",
-    note: "i-s:* and i-e:* write logical inline offsets, so the physical side follows writing direction.",
+    note: "i-s:* and i-e:* write logical inline offsets. Compare LTR and RTL: inline start and end swap physical sides without changing the utility.",
     samples: [
       {
         key: "inset-logical-edges",
         node: (
-          <div style={insetSamples}>
-            <InsetBoxSample className="i-s:2x" label="i-s:2x" style={{ top: 34, minWidth: 168 }} />
-            <InsetBoxSample className="i-e:2x" label="i-e:2x" style={{ top: 34, minWidth: 160 }} />
+          <div className={insetSamplesClassName}>
+            <InsetBoxSample className="i-s:2x" dir="ltr" label={<span dir="ltr">dir=ltr</span>} targetClassName="i-t:[34px]" />
+            <InsetBoxSample className="i-s:2x" dir="rtl" label={<span dir="ltr">dir=rtl</span>} targetClassName="i-t:[34px]" />
+            <InsetBoxSample className="i-e:2x" dir="ltr" label={<span dir="ltr">dir=ltr</span>} targetClassName="i-t:[34px]" />
+            <InsetBoxSample className="i-e:2x" dir="rtl" label={<span dir="ltr">dir=rtl</span>} targetClassName="i-t:[34px]" />
           </div>
         ),
       },
@@ -537,14 +507,16 @@ const insetExampleGroups: readonly StandardGeneratedExampleGroup[] = [
   },
   {
     title: "Logical block edges",
-    note: "i-u:* and i-n:* target one logical block side.",
+    note: "i-u:* and i-n:* target logical block start and end. In vertical-rl, those sides move from top/bottom to right/left.",
     samples: [
       {
         key: "inset-logical-block-edges",
         node: (
-          <div style={insetSamples}>
-            <InsetBoxSample className="i-u:2x" label="i-u:2x" style={{ left: 20, minWidth: 164 }} />
-            <InsetBoxSample className="i-n:2x" label="i-n:2x" style={{ left: 20, minWidth: 156 }} />
+          <div className={insetSamplesClassName}>
+            <InsetBoxSample className="i-u:2x" label="horizontal-tb" targetClassName="i-l:[20px]" />
+            <InsetBoxSample className="i-n:2x" label="horizontal-tb" targetClassName="i-l:[20px]" />
+            <InsetBoxSample className="i-u:2x" label={<span className="writing-mode:horizontal-tb">vertical-rl</span>} surfaceClassName="writing-mode:vertical-rl" targetClassName="i-t:[20px]" />
+            <InsetBoxSample className="i-n:2x" label={<span className="writing-mode:horizontal-tb">vertical-rl</span>} surfaceClassName="writing-mode:vertical-rl" targetClassName="i-t:[20px]" />
           </div>
         ),
       },
@@ -557,12 +529,12 @@ const insetExampleGroups: readonly StandardGeneratedExampleGroup[] = [
       {
         key: "inset-supported-forms",
         node: (
-          <div style={insetSamples}>
-            <InsetBoxSample className="i-t:auto" label="i-t:auto" style={{ left: 20 }} />
-            <InsetBoxSample className="i-t:1/2" label="i-t:1/2" style={{ left: 20, transform: "translateY(-50%)" }} />
-            <InsetBoxSample className="i-t:-2x" label="i-t:-2x" style={{ left: 20 }} />
-            <InsetBoxSample className="i-t:[10px]" label="i-t:[10px]" style={{ left: 20 }} />
-            <InsetBoxSample className="i-t:$gap" label="i-t:$gap" surfaceStyle={{ "--gap": "22px" } as CSSProperties} style={{ left: 20 }} />
+          <div className={insetSamplesClassName}>
+            <InsetBoxSample className="i-t:auto" label="i-t:auto" targetClassName="i-l:[20px]" />
+            <InsetBoxSample className="i-t:1/2" label="i-t:1/2" targetClassName="i-l:[20px] translate-y:[-50%]" />
+            <InsetBoxSample className="i-t:-2x" label="i-t:-2x" targetClassName="i-l:[20px]" />
+            <InsetBoxSample className="i-t:[10px]" label="i-t:[10px]" targetClassName="i-l:[20px]" />
+            <InsetBoxSample className="i-t:$gap" label="i-t:$gap" surfaceClassName="$gap:22px" targetClassName="i-l:[20px]" />
           </div>
         ),
       },
@@ -621,7 +593,7 @@ function PaddingExamplesSection() {
 
   return (
     <SpacingExamplesSection
-      css={paddingExamplesCss}
+      defaultSamplesClassName={wrappingSamplesClassName}
       groups={[
         ...groups,
         spacingExample(
@@ -629,22 +601,22 @@ function PaddingExamplesSection() {
           "p-s:* and p-e:* follow inline start/end, so the same class responds to the element direction instead of hard-coding left or right.",
           <>
             <PaddingScenario label="dir=ltr">
-              <div dir="ltr" style={previewRow}>
-                <div className="p-s:8x" style={paddingTarget}>
-                  <span style={paddingContent}>p-s:8x</span>
+              <div dir="ltr" className={previewRowClassName}>
+                <div className={`p-s:8x ${paddingTargetClassName}`} data-padding-sample="p-s:8x">
+                  <span className={paddingContentClassName}>p-s:8x</span>
                 </div>
-                <div className="p-e:8x" style={paddingTarget}>
-                  <span style={paddingContent}>p-e:8x</span>
+                <div className={`p-e:8x ${paddingTargetClassName}`} data-padding-sample="p-e:8x">
+                  <span className={paddingContentClassName}>p-e:8x</span>
                 </div>
               </div>
             </PaddingScenario>
             <PaddingScenario label="dir=rtl">
-              <div dir="rtl" style={previewRow}>
-                <div className="p-s:8x" style={paddingTarget}>
-                  <span style={paddingContent}>p-s:8x</span>
+              <div dir="rtl" className={previewRowClassName}>
+                <div className={`p-s:8x ${paddingTargetClassName}`} data-padding-sample="p-s:8x">
+                  <span className={paddingContentClassName}>p-s:8x</span>
                 </div>
-                <div className="p-e:8x" style={paddingTarget}>
-                  <span style={paddingContent}>p-e:8x</span>
+                <div className={`p-e:8x ${paddingTargetClassName}`} data-padding-sample="p-e:8x">
+                  <span className={paddingContentClassName}>p-e:8x</span>
                 </div>
               </div>
             </PaddingScenario>
@@ -655,22 +627,22 @@ function PaddingExamplesSection() {
           "p-u:* and p-n:* follow block start/end. They become especially useful when writing-mode changes.",
           <>
             <PaddingScenario label="writing-mode=horizontal-tb">
-              <div style={previewRow}>
-                <div className="p-u:8x" style={paddingTarget}>
-                  <span style={paddingContent}>p-u:8x</span>
+              <div className={previewRowClassName}>
+                <div className={`p-u:8x ${paddingTargetClassName}`} data-padding-sample="p-u:8x">
+                  <span className={paddingContentClassName}>p-u:8x</span>
                 </div>
-                <div className="p-n:8x" style={paddingTarget}>
-                  <span style={paddingContent}>p-n:8x</span>
+                <div className={`p-n:8x ${paddingTargetClassName}`} data-padding-sample="p-n:8x">
+                  <span className={paddingContentClassName}>p-n:8x</span>
                 </div>
               </div>
             </PaddingScenario>
             <PaddingScenario label="writing-mode=vertical-rl">
-              <div style={previewRow}>
-                <div className="p-u:8x" style={verticalPaddingTarget}>
-                  <span style={paddingContent}>p-u:8x</span>
+              <div className={previewRowClassName}>
+                <div className={`p-u:8x ${verticalPaddingTargetClassName}`} data-padding-sample="p-u:8x">
+                  <span className={paddingContentClassName}>p-u:8x</span>
                 </div>
-                <div className="p-n:8x" style={verticalPaddingTarget}>
-                  <span style={paddingContent}>p-n:8x</span>
+                <div className={`p-n:8x ${verticalPaddingTargetClassName}`} data-padding-sample="p-n:8x">
+                  <span className={paddingContentClassName}>p-n:8x</span>
                 </div>
               </div>
             </PaddingScenario>
@@ -700,14 +672,14 @@ function MarginToken({ className }: { className: string }) {
   return <TokenLabel>{className}</TokenLabel>;
 }
 
-function MarginSample({ className, children, targetStyle = marginSampleTarget }: { className: string; id?: string; children?: ReactNode; targetStyle?: CSSProperties }) {
+function MarginSample({ className, id, children, targetClassName = "w:[96px]" }: { className: string; id?: string; children?: ReactNode; targetClassName?: string }) {
   return (
-    <div style={paddingSample}>
-      <p style={paddingSampleLabel}>
+    <div className={spacingSampleClassName} data-sample-id={id}>
+      <p className={spacingSampleLabelClassName}>
         <MarginToken className={className} />
       </p>
-      <div style={marginSampleFrame}>
-        <div className={className} style={targetStyle}>
+      <div className={marginSampleFrameClassName}>
+        <div className={`${className} ${targetClassName} ${marginSampleTargetClassName}`} data-margin-sample={className}>
           {children ?? className}
         </div>
       </div>
@@ -717,9 +689,9 @@ function MarginSample({ className, children, targetStyle = marginSampleTarget }:
 
 function MarginScenario({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <div style={paddingSample}>
-      <p style={directionLabel}>{label}</p>
-      <div style={marginSampleFrame}>{children}</div>
+    <div className={spacingSampleClassName}>
+      <p className={directionLabelClassName}>{label}</p>
+      <div className={marginSampleFrameClassName}>{children}</div>
     </div>
   );
 }
@@ -727,7 +699,7 @@ function MarginScenario({ label, children }: { label: string; children: ReactNod
 function MarginExamplesSection() {
   return (
     <SpacingExamplesSection
-      css={marginExamplesCss}
+      defaultSamplesClassName={wrappingSamplesClassName}
       groups={[
         spacingExample(
           "All sides",
@@ -742,9 +714,9 @@ function MarginExamplesSection() {
           "Axis pairs",
           "m-x:* targets physical left and right. m-y:* targets physical top and bottom. m-a:* and m-c:* target logical inline and block axes.",
           <>
-            <MarginSample className="m-x:auto" id="axis-inline-auto" targetStyle={{ ...marginSampleTarget, width: 120, textAlign: "center" }} />
+            <MarginSample className="m-x:auto" id="axis-inline-auto" targetClassName="w:[120px]" />
             <MarginSample className="m-y:6x" id="axis-block" />
-            <MarginSample className="m-a:auto" id="axis-logical-inline-auto" targetStyle={{ ...marginSampleTarget, width: 120, textAlign: "center" }} />
+            <MarginSample className="m-a:auto" id="axis-logical-inline-auto" targetClassName="w:[120px]" />
             <MarginSample className="m-c:6x" id="axis-logical-block" />
           </>,
           "four",
@@ -765,21 +737,21 @@ function MarginExamplesSection() {
           "m-s:* and m-e:* follow inline start/end, so the same class responds to text direction instead of hard-coding left or right.",
           <>
             <MarginScenario label="dir=ltr">
-              <div dir="ltr" style={previewRow}>
-                <div className="m-s:6x" style={marginSampleTarget}>
+              <div dir="ltr" className={previewRowClassName}>
+                <div className={`m-s:6x w:[96px] ${marginSampleTargetClassName}`} data-margin-sample="m-s:6x">
                   m-s:6x
                 </div>
-                <div className="m-e:6x" style={marginSampleTarget}>
+                <div className={`m-e:6x w:[96px] ${marginSampleTargetClassName}`} data-margin-sample="m-e:6x">
                   m-e:6x
                 </div>
               </div>
             </MarginScenario>
             <MarginScenario label="dir=rtl">
-              <div dir="rtl" style={previewRow}>
-                <div className="m-s:6x" style={marginSampleTarget}>
+              <div dir="rtl" className={previewRowClassName}>
+                <div className={`m-s:6x w:[96px] ${marginSampleTargetClassName}`} data-margin-sample="m-s:6x">
                   m-s:6x
                 </div>
-                <div className="m-e:6x" style={marginSampleTarget}>
+                <div className={`m-e:6x w:[96px] ${marginSampleTargetClassName}`} data-margin-sample="m-e:6x">
                   m-e:6x
                 </div>
               </div>
@@ -791,21 +763,21 @@ function MarginExamplesSection() {
           "m-u:* and m-n:* follow block start/end. They become useful when writing-mode changes.",
           <>
             <MarginScenario label="writing-mode=horizontal-tb">
-              <div style={previewRow}>
-                <div className="m-u:6x" style={marginSampleTarget}>
+              <div className={previewRowClassName}>
+                <div className={`m-u:6x w:[96px] ${marginSampleTargetClassName}`} data-margin-sample="m-u:6x">
                   m-u:6x
                 </div>
-                <div className="m-n:6x" style={marginSampleTarget}>
+                <div className={`m-n:6x w:[96px] ${marginSampleTargetClassName}`} data-margin-sample="m-n:6x">
                   m-n:6x
                 </div>
               </div>
             </MarginScenario>
             <MarginScenario label="writing-mode=vertical-rl">
-              <div style={previewRow}>
-                <div className="m-u:6x" style={{ ...marginSampleTarget, writingMode: "vertical-rl" }}>
+              <div className={previewRowClassName}>
+                <div className={`m-u:6x w:[96px] ${marginSampleTargetClassName} writing-mode:vertical-rl`} data-margin-sample="m-u:6x">
                   m-u:6x
                 </div>
-                <div className="m-n:6x" style={{ ...marginSampleTarget, writingMode: "vertical-rl" }}>
+                <div className={`m-n:6x w:[96px] ${marginSampleTargetClassName} writing-mode:vertical-rl`} data-margin-sample="m-n:6x">
                   m-n:6x
                 </div>
               </div>
@@ -817,7 +789,7 @@ function MarginExamplesSection() {
           "Margin supports zero, auto, negative values, exact CSS values, and variables with fallbacks.",
           <>
             <MarginSample className="m:0" id="form-zero" />
-            <MarginSample className="m:auto" id="form-auto" targetStyle={{ ...marginSampleTarget, width: 120, textAlign: "center" }} />
+            <MarginSample className="m:auto" id="form-auto" targetClassName="w:[120px]" />
             <MarginSample className="m:-1x" id="form-negative" />
             <MarginSample className="m:$x|2px" id="form-variable" />
           </>,
@@ -1072,6 +1044,28 @@ export function MarginDemo() {
   );
 }
 
+const childSpacingSamplesClassName = "d:flex flex-wrap:wrap gap:3x align-items:start min-w:0 max-w:full";
+const childSpacingSampleClassName = "flex:[1_1_220px] min-w:0 max-w:full";
+const childSpacingSurfaceClassName = `${ruleFrameClassName} box-sizing:border-box min-w:0 max-w:full overflow:auto`;
+
+function ChildSpacingSample({ className, layoutClassName = "" }: { className: string; layoutClassName?: string }) {
+  return (
+    <LabeledSample label={<TokenLabel>{className}</TokenLabel>} className={childSpacingSampleClassName}>
+      <div className={`${className} ${childSpacingSurfaceClassName}${layoutClassName ? ` ${layoutClassName}` : ""}`} data-space-sample={className}>
+        <div className={innerClassName}>
+          <span className="d:block writing-mode:horizontal-tb">one</span>
+        </div>
+        <div className={innerClassName}>
+          <span className="d:block writing-mode:horizontal-tb">two</span>
+        </div>
+        <div className={innerClassName}>
+          <span className="d:block writing-mode:horizontal-tb">three</span>
+        </div>
+      </div>
+    </LabeledSample>
+  );
+}
+
 export function SpaceDemo() {
   return (
     <DemoCanvasWithReference
@@ -1082,80 +1076,40 @@ export function SpaceDemo() {
       referenceNote={spaceReferenceNote}
     >
       <SpacingExamplesSection
-        css={spaceExamplesCss}
+        defaultSamplesClassName={containedSamplesClassName}
         groups={[
           spacingExample(
             "space-y:",
             "Physical y-axis spacing inserted between stacked children. Larger values create larger spaces, and reverse moves the spacing to the opposite side for reversed columns.",
-            <div style={{ display: "flex", gap: 12, alignItems: "flex-start" }}>
-              <div className="space-y:2x" style={frame}>
-                <div style={inner}>one</div>
-                <div style={inner}>two</div>
-                <div style={inner}>three</div>
-              </div>
-              <div className="space-y:6x" style={frame}>
-                <div style={inner}>one</div>
-                <div style={inner}>two</div>
-                <div style={inner}>three</div>
-              </div>
-              <div className="space-y:4x space-y:reverse" style={{ ...frame, display: "flex", flexDirection: "column-reverse" }}>
-                <div style={inner}>one</div>
-                <div style={inner}>two</div>
-                <div style={inner}>three</div>
-              </div>
+            <div className={childSpacingSamplesClassName}>
+              <ChildSpacingSample className="space-y:2x" />
+              <ChildSpacingSample className="space-y:6x" />
+              <ChildSpacingSample className="space-y:4x space-y:reverse" layoutClassName="d:flex flex-direction:column-reverse" />
             </div>,
           ),
           spacingExample(
             "space-x:",
             "Physical x-axis spacing inserted between inline children. Use reverse with a reversed row direction so the visible gap stays between siblings.",
-            <div style={{ display: "grid", gap: 8 }}>
-              <div className="space-x:2x" style={{ ...frame, display: "flex" }}>
-                <div style={inner}>one</div>
-                <div style={inner}>two</div>
-                <div style={inner}>three</div>
-              </div>
-              <div className="space-x:6x" style={{ ...frame, display: "flex" }}>
-                <div style={inner}>one</div>
-                <div style={inner}>two</div>
-                <div style={inner}>three</div>
-              </div>
-              <div className="space-x:4x space-x:reverse" style={{ ...frame, display: "flex", flexDirection: "row-reverse" }}>
-                <div style={inner}>one</div>
-                <div style={inner}>two</div>
-                <div style={inner}>three</div>
-              </div>
+            <div className={childSpacingSamplesClassName}>
+              <ChildSpacingSample className="space-x:2x" layoutClassName="d:flex" />
+              <ChildSpacingSample className="space-x:6x" layoutClassName="d:flex" />
+              <ChildSpacingSample className="space-x:4x space-x:reverse" layoutClassName="d:flex flex-direction:row-reverse" />
             </div>,
           ),
           spacingExample(
             "space-a:",
-            "Logical inline-axis spacing follows writing mode while keeping the child-spacing rule explicit.",
-            <div style={{ display: "grid", gap: 8 }}>
-              <div className="space-a:2x" style={{ ...frame, display: "flex" }}>
-                <div style={inner}>one</div>
-                <div style={inner}>two</div>
-                <div style={inner}>three</div>
-              </div>
-              <div className="space-a:4x space-a:reverse" style={{ ...frame, display: "flex", flexDirection: "row-reverse" }}>
-                <div style={inner}>one</div>
-                <div style={inner}>two</div>
-                <div style={inner}>three</div>
-              </div>
+            "Logical inline-axis spacing follows writing mode. The vertical-rl reverse sample turns the inline axis vertical, rather than repeating the physical x-axis example.",
+            <div className={childSpacingSamplesClassName}>
+              <ChildSpacingSample className="space-a:2x" layoutClassName="d:flex" />
+              <ChildSpacingSample className="space-a:4x space-a:reverse" layoutClassName="writing-mode:vertical-rl d:flex flex-direction:row-reverse min-h:[150px]" />
             </div>,
           ),
           spacingExample(
             "space-c:",
-            "Logical block-axis spacing follows writing mode for stacked or vertical writing layouts.",
-            <div style={{ display: "grid", gap: 8 }}>
-              <div className="space-c:2x" style={frame}>
-                <div style={inner}>one</div>
-                <div style={inner}>two</div>
-                <div style={inner}>three</div>
-              </div>
-              <div className="space-c:4x space-c:reverse" style={{ ...frame, display: "flex", flexDirection: "column-reverse" }}>
-                <div style={inner}>one</div>
-                <div style={inner}>two</div>
-                <div style={inner}>three</div>
-              </div>
+            "Logical block-axis spacing follows writing mode. The vertical-rl reverse sample moves the block axis horizontally and keeps spacing between reversed siblings.",
+            <div className={childSpacingSamplesClassName}>
+              <ChildSpacingSample className="space-c:2x" />
+              <ChildSpacingSample className="space-c:4x space-c:reverse" layoutClassName="writing-mode:vertical-rl d:flex flex-direction:column-reverse min-h:[112px]" />
             </div>,
           ),
         ]}
