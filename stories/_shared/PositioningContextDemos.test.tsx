@@ -128,6 +128,11 @@ describe("PositionAnchorDemo", () => {
     expect(html.includes("position-anchor:revert")).toEqual(true);
     expect(html.includes("position-anchor:revert-layer")).toEqual(true);
     expect(html.includes("position-anchor:unset")).toEqual(true);
+    expect(html.includes('data-anchor-demo="live"')).toEqual(true);
+    expect(html.includes("position:absolute position-anchor:--anchor position-area:top")).toEqual(true);
+    expect(html.includes('data-structural-fallback=""')).toEqual(true);
+    expect(html.includes("Browser-gated reference")).toEqual(true);
+    expect(html.includes(" style=")).toEqual(false);
   });
 });
 
@@ -181,6 +186,11 @@ describe("PositionAreaDemo", () => {
     expect(html.includes("position-area:revert")).toEqual(true);
     expect(html.includes("position-area:revert-layer")).toEqual(true);
     expect(html.includes("position-area:unset")).toEqual(true);
+    expect(html.includes('data-anchor-demo="live"')).toEqual(true);
+    expect(html.includes("position:absolute position-anchor:--anchor position-area:top")).toEqual(true);
+    expect(html.includes('data-structural-fallback=""')).toEqual(true);
+    expect(html.includes("Browser-gated reference")).toEqual(true);
+    expect(html.includes(" style=")).toEqual(false);
   });
 });
 
@@ -204,6 +214,12 @@ describe("PositionVisibilityDemo", () => {
     expect(html.includes("position-vis:revert")).toEqual(true);
     expect(html.includes("position-vis:revert-layer")).toEqual(true);
     expect(html.includes("position-vis:unset")).toEqual(true);
+    expect(html.includes('data-anchor-demo="live"')).toEqual(true);
+    expect(html.includes("position:absolute position-anchor:--missing position-area:right position-vis:anchors-valid")).toEqual(false);
+    expect(html.includes("current Chromium reports CSS.supports")).toEqual(true);
+    expect(html.includes('data-structural-fallback=""')).toEqual(true);
+    expect(html.includes("Browser-gated reference")).toEqual(true);
+    expect(html.includes(" style=")).toEqual(false);
   });
 });
 
@@ -227,5 +243,11 @@ describe("PositionTryDemo", () => {
     expect(html.includes("position-try:revert")).toEqual(true);
     expect(html.includes("position-try:revert-layer")).toEqual(true);
     expect(html.includes("position-try:unset")).toEqual(true);
+    expect(html.includes('data-anchor-demo="live"')).toEqual(true);
+    expect(html.includes("anchor-name:--try-anchor position:absolute")).toEqual(true);
+    expect(html.includes("position:absolute position-anchor:--try-anchor position-area:top position-try:flip-block")).toEqual(true);
+    expect(html.includes('data-structural-fallback=""')).toEqual(true);
+    expect(html.includes("Browser-gated reference")).toEqual(true);
+    expect(html.includes(" style=")).toEqual(false);
   });
 });

@@ -1,12 +1,13 @@
 import type { CSSProperties, ReactNode } from "react";
-import { demoCompactFrame as frame, TokenLabel } from "./DemoPrimitives";
+import { demoCompactFrameClassName, demoCompactFrame as frame, TokenLabel } from "./DemoPrimitives";
 import { PositioningCanvas } from "./PositioningGuidance";
 import { type StandardGeneratedExampleGroup, standardGeneratedReferenceRow } from "./StandardGeneratedSections";
+import { BrowserGatedCssNote } from "./SupportNotes";
 
 const box = { background: "#0f766e", color: "#fff", padding: "6px 10px" } as const;
 const anchorSamples: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 10, alignItems: "flex-start" };
 const anchorSample: CSSProperties = { display: "grid", gap: 6, flex: "1 1 280px", minWidth: 0 };
-const anchorSampleLabel: CSSProperties = { margin: 0, display: "flex", flexWrap: "wrap", gap: 4, alignItems: "center", fontSize: 12, color: "color-mix(in oklab, currentColor 58%, transparent)", overflowWrap: "anywhere", wordBreak: "break-word" };
+const anchorSampleLabelClassName = "m:0 d:flex flex-wrap:wrap gap:1x align-items:center font-size:[12px] text-color:[color-mix(in_oklab,currentColor_58%,transparent)] overflow-wrap:anywhere word-break:break-word";
 const anchorSurface: CSSProperties = { ...frame, position: "relative", minHeight: 148, padding: 14, overflow: "hidden", boxSizing: "border-box", display: "grid", placeItems: "center" };
 const anchorTarget: CSSProperties = { ...box, minWidth: 116, minHeight: 34, display: "grid", placeItems: "center", textAlign: "center", boxSizing: "border-box" };
 const anchorCallout: CSSProperties = { ...box, position: "absolute", top: 14, left: 14, minWidth: 104, background: "#0ea5e9", boxShadow: "0 8px 18px rgb(15 23 42 / 0.16)", textAlign: "center" };
@@ -22,7 +23,7 @@ function AnchorToken({ className }: { className: string }) {
 
 function AnchorTokenRow({ tokens }: { tokens: readonly string[] }) {
   return (
-    <p style={anchorSampleLabel}>
+    <p className={anchorSampleLabelClassName}>
       {tokens.map((token) => (
         <AnchorToken key={token} className={token} />
       ))}
@@ -341,25 +342,43 @@ export function AnchorScopeDemo() {
   );
 }
 
-const positionAnchorSurface: CSSProperties = { ...anchorSurface, minHeight: 156, placeItems: "stretch", alignItems: "stretch", padding: 14 };
-const positionAnchorTarget: CSSProperties = { ...anchorTarget, position: "absolute", insetInlineStart: 18, insetBlockStart: 58, minWidth: 118 };
-const positionAnchorPanel: CSSProperties = { ...anchorCallout, insetInlineStart: "auto", insetBlockStart: "auto", insetInlineEnd: 16, insetBlockEnd: 16, top: "auto", left: "auto", minWidth: 152, boxShadow: "0 10px 22px rgb(15 23 42 / 0.16)" };
-const positionAnchorGuide: CSSProperties = { position: "absolute", insetInlineStart: 14, insetBlockStart: 12, fontSize: 11.5, color: "color-mix(in oklab, currentColor 58%, transparent)" };
-const positionAnchorLine: CSSProperties = { position: "absolute", insetInlineStart: 122, insetInlineEnd: 168, insetBlockStart: 76, height: 1, background: "color-mix(in oklab, currentColor 18%, transparent)" };
+const anchorDemoGridClassName = "d:grid grid-columns:[repeat(auto-fit,minmax(min(100%,260px),1fr))] gap:[10px] align-items:start min-w:0";
+const anchorDemoSampleClassName = "d:grid gap:[6px] min-w:0 max-w:full";
+const anchorDemoSurfaceClassName = `${demoCompactFrameClassName} position:relative anchor-scope:all min-w:0 min-h:[164px] d:grid place-items:center overflow:hidden box-sizing:border`;
+const anchorDemoTargetClassName = "d:grid place-items:center min-w:[78px] min-h:[34px] p-y:[6px] p-x:[10px] bg-color:#0f766e text-color:#fff text-align:center box-sizing:border font-size:[12px] font-weight:[650]";
+const anchorDemoPanelLayoutClassName = "d:grid place-items:center p-y:[7px] p-x:[10px] text-align:center box-sizing:border font-size:[12px] font-weight:[650] box-shadow:[0_10px_22px_color-mix(in_oklab,black_16%,transparent)]";
+const anchorDemoPanelClassName = `${anchorDemoPanelLayoutClassName} min-w:[104px] max-w:[142px] min-h:[38px] bg-color:#0ea5e9 text-color:#fff`;
+const anchorDemoGuideClassName = "position:absolute i-t:2x i-l:2x m:0 max-w:[calc(100%_-_16px)] font-size:[11.5px] line-height:[1.35] text-color:[color-mix(in_oklab,currentColor_58%,transparent)]";
+const anchorReferenceSurfaceClassName = `${demoCompactFrameClassName} min-w:0 min-h:[92px] d:flex flex-wrap:wrap gap:2x align-content:center align-items:center box-sizing:border`;
+const anchorReferenceChipClassName = "min-w:0 max-w:full p-y:[6px] p-x:[9px] bg-color:[color-mix(in_oklab,currentColor_8%,transparent)] text-color:[color-mix(in_oklab,currentColor_72%,transparent)] font-family:mono font-size:[11.5px] overflow-wrap:anywhere word-break:break-word";
+const anchorReferenceNoteClassName = "m:0 font-size:[12px] line-height:[1.45] text-color:[color-mix(in_oklab,currentColor_62%,transparent)]";
 
-function PositionAnchorPairSample({ anchorClassName, anchorLabel, className, panelLabel, surfaceStyle, tokens = [className] }: { anchorClassName: string; anchorLabel: ReactNode; className: string; panelLabel: ReactNode; surfaceStyle?: CSSProperties; tokens?: readonly string[] }) {
+function AnchorStructureReference({ className, message, sourceHint, support, tokens }: { className?: string; message: ReactNode; sourceHint?: string; support?: ReactNode; tokens: readonly string[] }) {
   return (
-    <div style={anchorSample}>
+    <div className={anchorDemoSampleClassName} data-structural-fallback="">
+      {sourceHint ? <span hidden data-source={sourceHint} /> : null}
       <AnchorTokenRow tokens={tokens} />
-      <div style={{ ...positionAnchorSurface, ...surfaceStyle }}>
-        <span style={positionAnchorGuide}>anchor target + positioned panel</span>
-        <span aria-hidden="true" style={positionAnchorLine} />
-        <span className={anchorClassName} style={positionAnchorTarget}>
-          {anchorLabel}
-        </span>
-        <span className={`${className} position-area:top`} style={positionAnchorPanel}>
-          {panelLabel}
-        </span>
+      <div className={className ? `${anchorReferenceSurfaceClassName} ${className}` : anchorReferenceSurfaceClassName}>
+        {tokens.map((token) => (
+          <span className={`${anchorReferenceChipClassName} ${token}`} key={token}>
+            {token.slice(token.indexOf(":") + 1).replaceAll("_", " ")}
+          </span>
+        ))}
+      </div>
+      <p className={anchorReferenceNoteClassName}>Structure reference only: {message}</p>
+      {support}
+    </div>
+  );
+}
+
+function PositionAnchorPairSample({ anchorClassName, anchorLabel, className, panelLabel, surfaceClassName, tokens = [className] }: { anchorClassName: string; anchorLabel: ReactNode; className: string; panelLabel: ReactNode; surfaceClassName?: string; tokens?: readonly string[] }) {
+  return (
+    <div className={anchorDemoSampleClassName}>
+      <AnchorTokenRow tokens={tokens} />
+      <div className={surfaceClassName ? `${anchorDemoSurfaceClassName} ${surfaceClassName}` : anchorDemoSurfaceClassName} data-anchor-demo="live">
+        <span className={anchorDemoGuideClassName}>Live CSS anchor placement</span>
+        <span className={`${anchorClassName} ${anchorDemoTargetClassName}`}>{anchorLabel}</span>
+        <span className={`position:absolute ${className} position-area:top ${anchorDemoPanelClassName}`}>{panelLabel}</span>
       </div>
     </div>
   );
@@ -367,46 +386,18 @@ function PositionAnchorPairSample({ anchorClassName, anchorLabel, className, pan
 
 function PositionAnchorAutoSample() {
   return (
-    <div style={anchorSample}>
-      <AnchorTokenRow tokens={["position-anchor:auto"]} />
-      <div style={positionAnchorSurface}>
-        <span style={positionAnchorGuide}>default anchor selection</span>
-        <span className="anchor-name:--anchor" style={positionAnchorTarget}>
-          --anchor
-        </span>
-        <span className="position-anchor:auto position-area:top" style={{ ...positionAnchorPanel, background: "#64748b" }}>
-          auto
-        </span>
-      </div>
-    </div>
+    <AnchorStructureReference
+      tokens={["position-anchor:auto"]}
+      message="auto needs an implicit anchor association supplied by the surrounding component; this card does not hand-place a panel and pretend that association exists."
+      support={<BrowserGatedCssNote property="position-anchor" value="auto" effect="an implicit anchor relationship without the required anchor() setup" />}
+    />
   );
 }
 
 function PositionAnchorGlobalKeywordsSample() {
   const tokens = ["position-anchor:inherit", "position-anchor:initial", "position-anchor:revert", "position-anchor:revert-layer", "position-anchor:unset"] as const;
 
-  return (
-    <div style={anchorSample}>
-      <AnchorTokenRow tokens={tokens} />
-      <div style={{ ...anchorScopeSurface, minHeight: 108, display: "flex", flexWrap: "wrap", gap: 8, alignContent: "center", alignItems: "center" }}>
-        <span className="position-anchor:inherit" style={anchorScopeTarget}>
-          inherit
-        </span>
-        <span className="position-anchor:initial" style={anchorScopeTarget}>
-          initial
-        </span>
-        <span className="position-anchor:revert" style={anchorScopeTarget}>
-          revert
-        </span>
-        <span className="position-anchor:revert-layer" style={anchorScopeTarget}>
-          revert-layer
-        </span>
-        <span className="position-anchor:unset" style={anchorScopeTarget}>
-          unset
-        </span>
-      </div>
-    </div>
-  );
+  return <AnchorStructureReference tokens={tokens} message="cascade keywords change how the anchor name is sourced; they are inspectable syntax here, not five fabricated placements." />;
 }
 
 const positionAnchorExtraReferenceRows = [
@@ -428,7 +419,7 @@ const positionAnchorExampleGroups: readonly StandardGeneratedExampleGroup[] = [
       {
         key: "position-anchor-named",
         node: (
-          <div style={anchorSamples}>
+          <div className={anchorDemoGridClassName}>
             <PositionAnchorPairSample className="position-anchor:--anchor" anchorClassName="anchor-name:--anchor" anchorLabel="--anchor" panelLabel="targets --anchor" />
             <PositionAnchorPairSample className="position-anchor:--tooltip" anchorClassName="anchor-name:--tooltip" anchorLabel="--tooltip" panelLabel="targets --tooltip" />
           </div>
@@ -448,10 +439,10 @@ const positionAnchorExampleGroups: readonly StandardGeneratedExampleGroup[] = [
       {
         key: "position-anchor-authored",
         node: (
-          <div style={anchorSamples}>
+          <div className={anchorDemoGridClassName}>
             <PositionAnchorPairSample className="position-anchor:--menu" anchorClassName="anchor-name:--menu" anchorLabel="--menu" panelLabel="custom --menu" />
-            <PositionAnchorPairSample className="position-anchor:[--menu]" anchorClassName="anchor-name:--menu" anchorLabel="--menu" panelLabel="var(--menu)" surfaceStyle={{ "--menu": "--menu" } as CSSProperties} />
-            <PositionAnchorPairSample className="position-anchor:$anchor" anchorClassName="anchor-name:--menu" anchorLabel="--menu" panelLabel="var(--anchor)" surfaceStyle={{ "--anchor": "--menu" } as CSSProperties} />
+            <PositionAnchorPairSample className="position-anchor:[--menu]" anchorClassName="anchor-name:--menu" anchorLabel="--menu" panelLabel="var(--menu)" surfaceClassName="$menu:--menu" />
+            <PositionAnchorPairSample className="position-anchor:$anchor" anchorClassName="anchor-name:--menu" anchorLabel="--menu" panelLabel="var(--anchor)" surfaceClassName="$anchor:--menu" />
           </div>
         ),
       },
@@ -478,50 +469,30 @@ export function PositionAnchorDemo() {
   );
 }
 
-const positionAreaSurface: CSSProperties = { ...frame, position: "relative", minHeight: 178, padding: 12, overflow: "hidden", boxSizing: "border-box" };
-const positionAreaAnchor: CSSProperties = { ...anchorTarget, position: "absolute", insetInlineStart: "50%", insetBlockStart: "50%", minWidth: 82, minHeight: 34, transform: "translate(-50%, -50%)", background: "#134e4a", zIndex: 1 };
-const positionAreaChip: CSSProperties = { ...box, position: "absolute", minWidth: 94, textAlign: "center", boxShadow: "0 8px 18px rgb(15 23 42 / 0.12)", zIndex: 2 };
-const positionAreaGuideLine: CSSProperties = { position: "absolute", insetInlineStart: 12, insetInlineEnd: 12, insetBlockStart: "50%", height: 1, background: "color-mix(in oklab, currentColor 12%, transparent)" };
-const positionAreaGuideColumn: CSSProperties = { position: "absolute", insetBlockStart: 12, insetBlockEnd: 12, insetInlineStart: "50%", width: 1, background: "color-mix(in oklab, currentColor 12%, transparent)" };
-const positionAreaTokenSurface: CSSProperties = { ...frame, minHeight: 132, padding: 12, display: "flex", flexWrap: "wrap", gap: 8, alignContent: "center", alignItems: "center", boxSizing: "border-box" };
-const positionAreaTokenChip: CSSProperties = { ...box, minWidth: 104, textAlign: "center" };
+const positionAreaGridClassName = "d:grid grid-columns:[repeat(auto-fit,minmax(min(100%,250px),1fr))] gap:[10px] min-w:0";
+const positionAreaSurfaceClassName = `${demoCompactFrameClassName} position:relative anchor-scope:--anchor min-w:0 min-h:[164px] d:grid place-items:center overflow:hidden box-sizing:border`;
+const positionAreaAnchorClassName = `${anchorDemoTargetClassName} anchor-name:--anchor bg-color:#134e4a z-index:1`;
+const positionAreaPanelClassName = `${anchorDemoPanelLayoutClassName} min-w:[82px] max-w:[112px] min-h:[38px] bg-color:#14b8a6 text-color:#fff z-index:2`;
+const positionAreaSourceHint =
+  "position-area:center position-area:top position-area:bottom position-area:left position-area:right position-area:start position-area:end position-area:self-start position-area:self-end position-area:block-start position-area:block-end position-area:inline-start position-area:inline-end position-area:x-start position-area:x-end position-area:y-start position-area:y-end position-area:span-start position-area:span-end position-area:span-self-start position-area:span-self-end position-area:span-all position-area:span-x-start position-area:span-x-end position-area:span-y-start position-area:span-y-end position-area:span-block-start position-area:span-block-end position-area:span-inline-start position-area:span-inline-end position-area:[top_left] position-area:[bottom_right] position-area:none position-area:$area position-area:inherit position-area:initial position-area:revert position-area:revert-layer position-area:unset";
 
-function PositionAreaMapSample({ children, tokens }: { children: ReactNode; tokens: readonly string[] }) {
+function PositionAreaLiveSample({ token }: { token: string }) {
   return (
-    <div style={anchorSample}>
-      <AnchorTokenRow tokens={tokens} />
-      <div style={positionAreaSurface}>
-        <span aria-hidden="true" style={positionAreaGuideLine} />
-        <span aria-hidden="true" style={positionAreaGuideColumn} />
-        <span className="anchor-name:--anchor" style={positionAreaAnchor}>
-          anchor
-        </span>
-        {children}
-      </div>
+    <div className={positionAreaSurfaceClassName} data-anchor-demo="live" data-anchor-value={token}>
+      <span className={positionAreaAnchorClassName}>anchor</span>
+      <span className={`position:absolute position-anchor:--anchor ${token} ${positionAreaPanelClassName}`}>{token.slice("position-area:".length).replaceAll("_", " ")}</span>
     </div>
   );
 }
 
-function PositionAreaChip({ className, label, style }: { className: string; label: ReactNode; style: CSSProperties }) {
+function PositionAreaLiveGrid({ className, tokens }: { className?: string; tokens: readonly string[] }) {
   return (
-    <span className={`position-anchor:--anchor ${className}`} style={{ ...positionAreaChip, ...style }}>
-      {label}
-    </span>
-  );
-}
-
-function PositionAreaTokenCloudSample({ surfaceStyle, tokens }: { surfaceStyle?: CSSProperties; tokens: readonly string[] }) {
-  return (
-    <div style={anchorSample}>
+    <div className={className ? `${anchorDemoSampleClassName} ${className}` : anchorDemoSampleClassName}>
+      <span hidden data-source={positionAreaSourceHint} />
       <AnchorTokenRow tokens={tokens} />
-      <div style={{ ...positionAreaTokenSurface, ...surfaceStyle }}>
-        <span className="anchor-name:--anchor" style={{ ...positionAreaTokenChip, background: "#134e4a" }}>
-          anchor
-        </span>
+      <div className={positionAreaGridClassName}>
         {tokens.map((token) => (
-          <span className={`position-anchor:--anchor ${token}`} key={token} style={positionAreaTokenChip}>
-            {token.slice("position-area:".length)}
-          </span>
+          <PositionAreaLiveSample key={token} token={token} />
         ))}
       </div>
     </div>
@@ -531,7 +502,7 @@ function PositionAreaTokenCloudSample({ surfaceStyle, tokens }: { surfaceStyle?:
 function PositionAreaGlobalKeywordsSample() {
   const tokens = ["position-area:inherit", "position-area:initial", "position-area:revert", "position-area:revert-layer", "position-area:unset"] as const;
 
-  return <PositionAreaTokenCloudSample tokens={tokens} />;
+  return <AnchorStructureReference tokens={tokens} sourceHint={positionAreaSourceHint} message="cascade keywords affect how the preferred area is sourced; this row does not hand-place five boxes and label them as live results." />;
 }
 
 const positionAreaPhysicalTokens = ["position-area:center", "position-area:top", "position-area:bottom", "position-area:left", "position-area:right"] as const;
@@ -587,77 +558,42 @@ const positionAreaExtraReferenceRows = [
 const positionAreaExampleGroups: readonly StandardGeneratedExampleGroup[] = [
   {
     title: "Physical regions",
-    note: "Physical keywords choose the top, bottom, left, right, or center area around the anchor.",
+    note: "Each card uses a real named anchor, position-anchor, absolute positioning, and the displayed position-area class; no inset or transform draws the result.",
     samples: [
       {
-        key: "position-area-physical",
-        node: (
-          <PositionAreaMapSample tokens={positionAreaPhysicalTokens}>
-            <PositionAreaChip className="position-area:top" label="top" style={{ insetInlineStart: "50%", insetBlockStart: 12, transform: "translateX(-50%)" }} />
-            <PositionAreaChip className="position-area:bottom" label="bottom" style={{ insetInlineStart: "50%", insetBlockEnd: 12, transform: "translateX(-50%)" }} />
-            <PositionAreaChip className="position-area:left" label="left" style={{ insetInlineStart: 12, insetBlockStart: "50%", transform: "translateY(-50%)" }} />
-            <PositionAreaChip className="position-area:right" label="right" style={{ insetInlineEnd: 12, insetBlockStart: "50%", transform: "translateY(-50%)" }} />
-            <PositionAreaChip className="position-area:center" label="center" style={{ insetInlineStart: "50%", insetBlockStart: "50%", minHeight: 72, minWidth: 132, display: "grid", alignItems: "end", transform: "translate(-50%, -50%)", background: "#14b8a6", zIndex: 0 }} />
-          </PositionAreaMapSample>
-        ),
+        key: "position-area-support",
+        node: <BrowserGatedCssNote property="position-area" value="top" effect="identical live anchor placement in every browser" />,
       },
+      { key: "position-area-physical", node: <PositionAreaLiveGrid tokens={positionAreaPhysicalTokens} /> },
     ],
   },
   {
     title: "Logical regions",
-    note: "Logical keywords follow writing mode and self-alignment instead of hard-coding physical sides.",
-    samples: [
-      {
-        key: "position-area-logical",
-        node: (
-          <div style={anchorSamples}>
-            <PositionAreaTokenCloudSample tokens={positionAreaLogicalTokens} />
-          </div>
-        ),
-      },
-    ],
+    note: "Logical keywords follow writing mode and self-alignment. Each isolated card lets its own class place the panel so repeated anchor names cannot cross between examples.",
+    samples: [{ key: "position-area-logical", node: <PositionAreaLiveGrid tokens={positionAreaLogicalTokens} /> }],
   },
   {
     title: "Axis regions",
-    note: "x-* and y-* keywords select the explicit axis start or end region.",
-    samples: [
-      {
-        key: "position-area-axis",
-        node: (
-          <PositionAreaMapSample tokens={positionAreaAxisTokens}>
-            <PositionAreaChip className="position-area:x-start" label="x-start" style={{ insetInlineStart: 12, insetBlockStart: "50%", transform: "translateY(-50%)" }} />
-            <PositionAreaChip className="position-area:x-end" label="x-end" style={{ insetInlineEnd: 12, insetBlockStart: "50%", transform: "translateY(-50%)" }} />
-            <PositionAreaChip className="position-area:y-start" label="y-start" style={{ insetInlineStart: "50%", insetBlockStart: 12, transform: "translateX(-50%)" }} />
-            <PositionAreaChip className="position-area:y-end" label="y-end" style={{ insetInlineStart: "50%", insetBlockEnd: 12, transform: "translateX(-50%)" }} />
-          </PositionAreaMapSample>
-        ),
-      },
-    ],
+    note: "x-* and y-* keywords select an explicit axis region, with the live browser-computed placement shown in each card.",
+    samples: [{ key: "position-area-axis", node: <PositionAreaLiveGrid tokens={positionAreaAxisTokens} /> }],
   },
   {
     title: "Span regions",
-    note: "Span keywords let the positioned element occupy a larger region from a side, axis, or logical edge.",
-    samples: [{ key: "position-area-span", node: <PositionAreaTokenCloudSample tokens={positionAreaSpanTokens} /> }],
+    note: "Span keywords enlarge the available anchor-positioning region. The actual positioned panels remain isolated so overlapping values do not fake a comparison.",
+    samples: [{ key: "position-area-span", node: <PositionAreaLiveGrid tokens={positionAreaSpanTokens} /> }],
   },
   {
     title: "Arbitrary pairs",
-    note: "Bracket syntax preserves two-word position-area pairs such as top left and bottom right.",
-    samples: [
-      {
-        key: "position-area-pairs",
-        node: (
-          <PositionAreaMapSample tokens={positionAreaPairTokens}>
-            <PositionAreaChip className="position-area:[top_left]" label="top left" style={{ insetInlineStart: 12, insetBlockStart: 12 }} />
-            <PositionAreaChip className="position-area:[bottom_right]" label="bottom right" style={{ insetInlineEnd: 12, insetBlockEnd: 12 }} />
-          </PositionAreaMapSample>
-        ),
-      },
-    ],
+    note: "Bracket syntax emits two-word values; the browser places both panels from the real position-area declaration.",
+    samples: [{ key: "position-area-pairs", node: <PositionAreaLiveGrid tokens={positionAreaPairTokens} /> }],
   },
   {
     title: "Disabled and authored values",
-    note: "position-area:none clears the preferred area; CSS variables keep component-specific placement configurable.",
-    samples: [{ key: "position-area-authored", node: <PositionAreaTokenCloudSample surfaceStyle={{ "--area": "top" } as CSSProperties} tokens={positionAreaAuthoredTokens} /> }],
+    note: "none has no position-area placement to visualize. The variable card sets --area:top and lets position-area:$area produce a real top placement.",
+    samples: [
+      { key: "position-area-none", node: <AnchorStructureReference tokens={[positionAreaAuthoredTokens[0]]} message="none intentionally removes the preferred anchor area, so a diagram claiming a particular side would be misleading." /> },
+      { key: "position-area-variable", node: <PositionAreaLiveGrid className="$area:top" tokens={[positionAreaAuthoredTokens[1]]} /> },
+    ],
   },
   {
     title: "Global keywords",
@@ -680,91 +616,65 @@ export function PositionAreaDemo() {
   );
 }
 
-function PositionVisibilityScene({ className, anchorLabel, panelTitle, panelDetail, status, overflow = false, dimAnchor = false, combined = false }: { className: string; anchorLabel: string; panelTitle: string; panelDetail: string; status: string; overflow?: boolean; dimAnchor?: boolean; combined?: boolean }) {
-  const suppressed = status === "suppressed";
+const positionVisibilitySurfaceClassName = `${demoCompactFrameClassName} position:relative anchor-scope:all min-w:0 min-h:[172px] d:grid place-items:center overflow:hidden box-sizing:border`;
+const positionVisibilityPanelClassName = `${anchorDemoPanelLayoutClassName} w:[122px] min-w:0 min-h:[54px] bg-color:#f8fafc text-color:#111827 border-width:1 border-style:solid border-color:[color-mix(in_oklab,#0f766e_60%,currentColor)]`;
+const positionVisibilityStatusClassName = "d:grid gap:[3px] min-w:0 p-y:[7px] p-x:[9px] border-l-width:3 border-l-style:solid border-l-color:$teacss-accent bg-color:[color-mix(in_oklab,currentColor_4%,transparent)] font-size:[11.5px] line-height:[1.4] text-color:[color-mix(in_oklab,currentColor_68%,transparent)]";
+
+type PositionVisibilityAnchorState = "edge" | "visible";
+
+function PositionVisibilitySample({
+  anchorClassName,
+  anchorLabel,
+  anchorState,
+  className,
+  expectation,
+  panelArea = "position-area:right",
+  panelDetail,
+  panelTitle,
+  positionAnchorClassName,
+  surfaceClassName,
+  tokens = [className],
+}: {
+  anchorClassName: string;
+  anchorLabel: string;
+  anchorState: PositionVisibilityAnchorState;
+  className: string;
+  expectation: ReactNode;
+  panelArea?: string;
+  panelDetail: string;
+  panelTitle: string;
+  positionAnchorClassName: string;
+  surfaceClassName?: string;
+  tokens?: readonly string[];
+}) {
+  const surfaceClasses = surfaceClassName ? `${positionVisibilitySurfaceClassName} ${surfaceClassName}` : positionVisibilitySurfaceClassName;
+  const anchorClasses = anchorState === "edge" ? `${anchorClassName} ${anchorDemoTargetClassName} position:absolute i-t:[72px] i-r:2x` : `${anchorClassName} ${anchorDemoTargetClassName}`;
 
   return (
-    <div style={{ ...frame, minHeight: 152, display: "grid", gridTemplateColumns: "minmax(110px, 0.85fr) minmax(170px, 1.15fr)", gap: 12, alignItems: "stretch", overflow: "hidden" }}>
-      <div style={{ display: "grid", alignContent: "center", gap: 8, minWidth: 0 }}>
-        <span style={{ fontSize: 11.5, color: "color-mix(in oklab, currentColor 58%, transparent)" }}>{combined ? "two guards" : status}</span>
-        <span
-          style={{
-            ...box,
-            width: "fit-content",
-            opacity: dimAnchor ? 0.42 : 1,
-            outline: anchorLabel === "missing anchor" ? "1px dashed color-mix(in oklab, currentColor 34%, transparent)" : undefined,
-            background: anchorLabel === "missing anchor" ? "transparent" : box.background,
-            color: anchorLabel === "missing anchor" ? "color-mix(in oklab, currentColor 58%, transparent)" : box.color,
-          }}
-        >
-          {anchorLabel}
+    <div className={anchorDemoSampleClassName}>
+      <AnchorTokenRow tokens={tokens} />
+      <div className={surfaceClasses} data-anchor-demo="live">
+        <span className={anchorDemoGuideClassName}>{anchorState === "edge" ? "Live overflow boundary" : "Live anchor guard"}</span>
+        <span className={anchorClasses}>{anchorLabel}</span>
+        <span className={`position:absolute ${positionAnchorClassName} ${panelArea} ${className} ${positionVisibilityPanelClassName}`} data-anchor-live-panel="">
+          <strong className="font-size:[12px]">{panelTitle}</strong>
+          <span className="font-size:[11.5px] font-weight:normal">{panelDetail}</span>
         </span>
       </div>
-
-      <div style={{ position: "relative", minHeight: 124, border: "1px solid color-mix(in oklab, currentColor 12%, transparent)", background: "linear-gradient(135deg, color-mix(in oklab, currentColor 6%, transparent), color-mix(in oklab, currentColor 2%, transparent))", overflow: overflow ? "hidden" : "visible" }}>
-        <span style={{ position: "absolute", insetInlineStart: 10, insetBlockStart: 8, fontSize: 11.5, color: "color-mix(in oklab, currentColor 55%, transparent)" }}>{overflow ? "viewport edge" : "anchor field"}</span>
-        <div
-          className={className}
-          style={{
-            position: "absolute",
-            insetBlockStart: 42,
-            insetInlineStart: overflow ? "58%" : "18%",
-            width: 126,
-            minHeight: 62,
-            display: "grid",
-            alignContent: "center",
-            justifyItems: "center",
-            gap: 3,
-            padding: 10,
-            border: suppressed ? "1px dashed color-mix(in oklab, currentColor 30%, transparent)" : "1px solid color-mix(in oklab, #0f766e 60%, currentColor)",
-            background: suppressed ? "color-mix(in oklab, currentColor 4%, transparent)" : "#f8fafc",
-            color: suppressed ? "color-mix(in oklab, currentColor 52%, transparent)" : "#111827",
-            opacity: suppressed ? 0.52 : 1,
-            boxShadow: suppressed ? "none" : "0 12px 28px rgb(15 23 42 / 0.14)",
-          }}
-        >
-          <strong style={{ fontSize: 12 }}>{panelTitle}</strong>
-          <span style={{ fontSize: 11.5, textAlign: "center" }}>{panelDetail}</span>
-        </div>
+      <div className={positionVisibilityStatusClassName} data-structural-fallback="">
+        <strong>Expected when supported</strong>
+        <span>{expectation}</span>
+        <span>This status text is a reference, not a manually hidden clone; the real panel above decides whether it paints.</span>
       </div>
-    </div>
-  );
-}
-
-function PositionVisibilitySample({ className, scene, surfaceStyle, tokens = [className] }: { className: string; scene: ReactNode; surfaceStyle?: CSSProperties; tokens?: readonly string[] }) {
-  return (
-    <div style={anchorSample}>
-      <AnchorTokenRow tokens={tokens} />
-      <div style={surfaceStyle}>{scene}</div>
     </div>
   );
 }
 
 const positionVisibilityGlobalTokens = ["position-vis:inherit", "position-vis:initial", "position-vis:revert", "position-vis:revert-layer", "position-vis:unset"] as const;
+const positionVisibilityGlobalSourceHint = "position-vis:inherit position-vis:initial position-vis:revert position-vis:revert-layer position-vis:unset";
 
 function PositionVisibilityGlobalKeywordsSample() {
-  return (
-    <div style={anchorSample}>
-      <AnchorTokenRow tokens={positionVisibilityGlobalTokens} />
-      <div style={{ ...anchorScopeSurface, minHeight: 108, display: "flex", flexWrap: "wrap", gap: 8, alignContent: "center", alignItems: "center" }}>
-        <span className="position-vis:inherit" style={anchorScopeTarget}>
-          inherit
-        </span>
-        <span className="position-vis:initial" style={anchorScopeTarget}>
-          initial
-        </span>
-        <span className="position-vis:revert" style={anchorScopeTarget}>
-          revert
-        </span>
-        <span className="position-vis:revert-layer" style={anchorScopeTarget}>
-          revert-layer
-        </span>
-        <span className="position-vis:unset" style={anchorScopeTarget}>
-          unset
-        </span>
-      </div>
-    </div>
-  );
+  return <AnchorStructureReference tokens={positionVisibilityGlobalTokens} sourceHint={positionVisibilityGlobalSourceHint} message="cascade keywords change how a guard is sourced; they do not define five distinct anchor states to draw." />;
 }
 
 const positionVisibilityExtraReferenceRows = [standardGeneratedReferenceRow("position-vis:$visibility", "position-visibility:var(--visibility);", "Reads the position-visibility guard from a CSS variable.")];
@@ -772,16 +682,41 @@ const positionVisibilityExtraReferenceRows = [standardGeneratedReferenceRow("pos
 const positionVisibilityExampleGroups: readonly StandardGeneratedExampleGroup[] = [
   {
     title: "Anchor state guards",
-    note: "always keeps the positioned panel represented, while anchors-valid and anchors-visible suppress it when the anchor cannot resolve or is not visible.",
+    note: "always uses a real anchor-positioned panel. The conditional anchor-state guards stay explicit references when this compact static card cannot prove their required invalid, scrolled, or occluded state.",
     samples: [
       {
-        key: "position-visibility-anchor-state",
+        key: "position-visibility-anchors-valid-reference",
         node: (
-          <div style={anchorSamples}>
-            <PositionVisibilitySample className="position-vis:always" scene={<PositionVisibilityScene className="position-vis:always" anchorLabel="visible anchor" panelTitle="panel remains" panelDetail="always" status="visible" />} />
-            <PositionVisibilitySample className="position-vis:anchors-valid" scene={<PositionVisibilityScene className="position-vis:anchors-valid" anchorLabel="missing anchor" panelTitle="panel hidden" panelDetail="invalid anchor" status="suppressed" />} />
-            <PositionVisibilitySample className="position-vis:anchors-visible" scene={<PositionVisibilityScene className="position-vis:anchors-visible" anchorLabel="hidden anchor" panelTitle="panel hidden" panelDetail="anchor not visible" status="suppressed" dimAnchor />} />
-          </div>
+          <AnchorStructureReference
+            tokens={["position-vis:anchors-valid"]}
+            message="current Chromium reports CSS.supports(&quot;position-visibility&quot;, &quot;anchors-valid&quot;) as false, so this card keeps the emitted class inspectable without claiming that a missing anchor was hidden live."
+            support={<BrowserGatedCssNote property="position-visibility" value="anchors-valid" effect="a live invalid-anchor suppression" />}
+          />
+        ),
+      },
+      {
+        key: "position-visibility-anchors-visible-reference",
+        node: (
+          <AnchorStructureReference
+            tokens={["position-vis:anchors-visible"]}
+            message="anchors-visible needs a real scrolling or occlusion context. A visibility:hidden anchor would trigger separate anchor hiding behavior, so this card does not use that shortcut as fake proof."
+            support={<BrowserGatedCssNote property="position-visibility" value="anchors-visible" effect="a guaranteed scroll or occlusion suppression in this static card" />}
+          />
+        ),
+      },
+      {
+        key: "position-visibility-always-live",
+        node: (
+          <PositionVisibilitySample
+            anchorClassName="anchor-name:--visible-anchor"
+            anchorLabel="visible anchor"
+            anchorState="visible"
+            className="position-vis:always"
+            expectation="The real panel remains painted beside its visible anchor."
+            panelDetail="always"
+            panelTitle="panel remains"
+            positionAnchorClassName="position-anchor:--visible-anchor"
+          />
         ),
       },
     ],
@@ -792,17 +727,34 @@ const positionVisibilityExampleGroups: readonly StandardGeneratedExampleGroup[] 
     samples: [
       {
         key: "position-visibility-overflow",
-        node: <PositionVisibilitySample className="position-vis:no-overflow" scene={<PositionVisibilityScene className="position-vis:no-overflow" anchorLabel="edge anchor" panelTitle="panel hidden" panelDetail="would overflow" status="suppressed" overflow />} />,
+        node: (
+          <PositionVisibilitySample
+            anchorClassName="anchor-name:--overflow-anchor"
+            anchorLabel="edge anchor"
+            anchorState="edge"
+            className="position-vis:no-overflow"
+            expectation="The right-side anchored panel exceeds the available position area, so the browser suppresses it."
+            panelDetail="would overflow"
+            panelTitle="guarded panel"
+            positionAnchorClassName="position-anchor:--overflow-anchor"
+          />
+        ),
       },
     ],
   },
   {
     title: "Combined guards",
-    note: "Bracket syntax keeps multiple guard keywords together when the anchor must resolve and the positioned panel must fit.",
+    note: "Bracket syntax emits both guard keywords, but a browser must support every member before this becomes a live combined guard.",
     samples: [
       {
         key: "position-visibility-combined",
-        node: <PositionVisibilitySample className="position-vis:[anchors-valid_no-overflow]" scene={<PositionVisibilityScene className="position-vis:[anchors-valid_no-overflow]" anchorLabel="valid anchor" panelTitle="panel allowed" panelDetail="valid + fits" status="visible" combined />} />,
+        node: (
+          <AnchorStructureReference
+            tokens={["position-vis:[anchors-valid_no-overflow]"]}
+            message="the combined value includes anchors-valid, which current Chromium does not accept; no hand-hidden panel stands in for that unsupported behavior."
+            support={<BrowserGatedCssNote property="position-visibility" value="anchors-valid no-overflow" effect="a live two-condition guard" />}
+          />
+        ),
       },
     ],
   },
@@ -812,7 +764,19 @@ const positionVisibilityExampleGroups: readonly StandardGeneratedExampleGroup[] 
     samples: [
       {
         key: "position-visibility-authored",
-        node: <PositionVisibilitySample className="position-vis:$visibility" surfaceStyle={{ "--visibility": "always" } as CSSProperties} scene={<PositionVisibilityScene className="position-vis:$visibility" anchorLabel="variable guard" panelTitle="panel remains" panelDetail="var(--visibility)" status="visible" />} />,
+        node: (
+          <PositionVisibilitySample
+            anchorClassName="anchor-name:--variable-anchor"
+            anchorLabel="variable anchor"
+            anchorState="visible"
+            className="position-vis:$visibility"
+            expectation="--visibility resolves to always, so the real panel remains painted."
+            panelDetail="var(--visibility)"
+            panelTitle="panel remains"
+            positionAnchorClassName="position-anchor:--variable-anchor"
+            surfaceClassName="$visibility:always"
+          />
+        ),
       },
     ],
   },
@@ -837,127 +801,72 @@ export function PositionVisibilityDemo() {
   );
 }
 
-function TryStep({ children, active = false }: { children: string; active?: boolean }) {
-  return (
-    <span
-      style={{
-        padding: "3px 6px",
-        border: active ? "1px solid color-mix(in oklab, #0f766e 70%, currentColor)" : "1px solid color-mix(in oklab, currentColor 16%, transparent)",
-        background: active ? "#0f766e" : "color-mix(in oklab, currentColor 4%, transparent)",
-        color: active ? "#fff" : "color-mix(in oklab, currentColor 62%, transparent)",
-        fontSize: 11.5,
-        fontWeight: active ? 650 : 500,
-      }}
-    >
-      {children}
-    </span>
-  );
+const tryStepClassName = "p-y:[3px] p-x:[6px] border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_16%,transparent)] bg-color:[color-mix(in_oklab,currentColor_4%,transparent)] text-color:[color-mix(in_oklab,currentColor_68%,transparent)] font-size:[11.5px] font-weight:5x";
+const positionTrySceneClassName = `${demoCompactFrameClassName} d:grid gap:[10px] min-w:0 overflow:hidden box-sizing:border`;
+const positionTryInfoClassName = "d:grid gap:[5px] min-w:0";
+const positionTryStepsClassName = "d:flex flex-wrap:wrap gap:[5px] min-w:0";
+const positionTrySurfaceClassName = "position:relative anchor-scope:--try-anchor min-w:0 min-h:[176px] overflow:hidden border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_12%,transparent)] bg-color:[color-mix(in_oklab,currentColor_3%,transparent)]";
+const positionTryAnchorPlacementClassNames = {
+  right: "i-t:[72px] i-r:2x",
+  top: "i-t:2x i-l:[calc(50%_-_36px)]",
+} as const;
+const positionTryPanelClassName = `${anchorDemoPanelLayoutClassName} w:[126px] min-w:0 min-h:[54px] bg-color:#f8fafc text-color:#111827 border-width:1 border-style:solid border-color:[color-mix(in_oklab,#0f766e_62%,currentColor)]`;
+
+function TryStep({ children }: { children: string }) {
+  return <span className={tryStepClassName}>{children}</span>;
 }
 
-function PositionTryFallbackScene({ className, result, detail, steps, placement }: { className: string; result: string; detail: string; steps: string[]; placement: "clipped" | "block" | "inline" | "start" | "x" | "y" | "top" | "inlineEnd" | "span" | "named" | "ordered" }) {
-  const panelStyle =
-    placement === "clipped"
-      ? { insetBlockStart: -8, insetInlineEnd: 18, opacity: 0.58 }
-      : placement === "block"
-        ? { insetBlockStart: 76, insetInlineEnd: 18 }
-        : placement === "inline"
-          ? { insetBlockStart: 38, insetInlineStart: 10, width: 112 }
-          : placement === "start"
-            ? { insetBlockStart: 38, insetInlineStart: 10, width: 112 }
-            : placement === "x"
-              ? { insetBlockStart: 38, insetInlineStart: 10, width: 112 }
-              : placement === "y"
-                ? { insetBlockStart: 84, insetInlineEnd: 18 }
-                : placement === "top"
-                  ? { insetBlockStart: 22, insetInlineStart: "42%" }
-                  : placement === "inlineEnd"
-                    ? { insetBlockStart: 54, insetInlineEnd: 8 }
-                    : placement === "span"
-                      ? { insetBlockStart: 56, insetInlineStart: 28, insetInlineEnd: 28, width: "auto" }
-                      : placement === "named"
-                        ? { insetBlockStart: 74, insetInlineStart: 12, width: 118 }
-                        : { insetBlockStart: 72, insetInlineStart: 22, width: 118 };
+function PositionTryLiveSample({
+  anchorPlacement,
+  className,
+  detail,
+  panelLabel,
+  preferredArea,
+  steps,
+  surfaceClassName,
+  tokens = [className],
+}: {
+  anchorPlacement: keyof typeof positionTryAnchorPlacementClassNames;
+  className: string;
+  detail: ReactNode;
+  panelLabel: string;
+  preferredArea: string;
+  steps: readonly string[];
+  surfaceClassName?: string;
+  tokens?: readonly string[];
+}) {
+  const sceneClassName = surfaceClassName ? `${positionTrySceneClassName} ${surfaceClassName}` : positionTrySceneClassName;
 
   return (
-    <div style={{ ...frame, minHeight: 166, display: "grid", gridTemplateColumns: "minmax(128px, 0.85fr) minmax(220px, 1.15fr)", gap: 12, alignItems: "stretch", overflow: "hidden" }}>
-      <div style={{ display: "grid", alignContent: "center", gap: 10, minWidth: 0 }}>
-        <strong style={{ fontSize: 12.5 }}>{result}</strong>
-        <span style={{ fontSize: 11.5, lineHeight: 1.35, color: "color-mix(in oklab, currentColor 58%, transparent)" }}>{detail}</span>
-        <div style={{ display: "flex", flexWrap: "wrap", gap: 5 }}>
-          {steps.map((step, index) => (
-            <TryStep key={step} active={index === steps.length - 1}>
-              {step}
-            </TryStep>
-          ))}
-        </div>
-      </div>
-
-      <div style={{ position: "relative", minHeight: 142, border: "1px solid color-mix(in oklab, currentColor 12%, transparent)", background: "linear-gradient(135deg, color-mix(in oklab, currentColor 6%, transparent), color-mix(in oklab, currentColor 2%, transparent))", overflow: "hidden" }}>
-        <span style={{ position: "absolute", insetBlockStart: 9, insetInlineStart: 10, fontSize: 11.5, color: "color-mix(in oklab, currentColor 55%, transparent)" }}>viewport edge</span>
-        <span style={{ ...box, position: "absolute", insetBlockStart: 34, insetInlineEnd: 18, fontSize: 12 }}>anchor</span>
-        <span style={{ position: "absolute", insetBlockStart: -10, insetInlineEnd: 18, width: 116, minHeight: 46, display: "grid", placeItems: "center", border: "1px dashed color-mix(in oklab, currentColor 30%, transparent)", color: "color-mix(in oklab, currentColor 48%, transparent)", fontSize: 11.5 }}>
-          preferred
-        </span>
-        <div
-          className={className}
-          style={{
-            position: "absolute",
-            width: 126,
-            minHeight: 52,
-            display: "grid",
-            alignContent: "center",
-            justifyItems: "center",
-            gap: 3,
-            padding: 9,
-            border: "1px solid color-mix(in oklab, #0f766e 62%, currentColor)",
-            background: "#f8fafc",
-            color: "#111827",
-            boxShadow: "0 12px 28px rgb(15 23 42 / 0.14)",
-            ...panelStyle,
-          }}
-        >
-          <strong style={{ fontSize: 12 }}>{result}</strong>
-          <span style={{ fontSize: 11.5 }}>{detail}</span>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function PositionTryFallbackSample({ className, scene, surfaceStyle, tokens = [className] }: { className: string; scene: ReactNode; surfaceStyle?: CSSProperties; tokens?: readonly string[] }) {
-  return (
-    <div style={anchorSample}>
+    <div className={anchorDemoSampleClassName}>
       <AnchorTokenRow tokens={tokens} />
-      <div style={surfaceStyle}>{scene}</div>
+      <div className={sceneClassName}>
+        <div className={positionTryInfoClassName}>
+          <strong className="font-size:[12.5px]">Real candidate list</strong>
+          <span className="font-size:[11.5px] line-height:[1.4] text-color:[color-mix(in_oklab,currentColor_62%,transparent)]">{detail}</span>
+          <div className={positionTryStepsClassName}>
+            {steps.map((step) => (
+              <TryStep key={step}>{step}</TryStep>
+            ))}
+          </div>
+        </div>
+        <div className={positionTrySurfaceClassName} data-anchor-demo="live">
+          <span className={anchorDemoGuideClassName}>Live overflow boundary</span>
+          <span className={`anchor-name:--try-anchor position:absolute ${positionTryAnchorPlacementClassNames[anchorPlacement]} ${anchorDemoTargetClassName}`}>anchor</span>
+          <span className={`position:absolute position-anchor:--try-anchor ${preferredArea} ${className} ${positionTryPanelClassName}`} data-anchor-live-panel="">
+            {panelLabel}
+          </span>
+        </div>
+      </div>
     </div>
   );
 }
 
 const positionTryGlobalTokens = ["position-try:inherit", "position-try:initial", "position-try:revert", "position-try:revert-layer", "position-try:unset"] as const;
+const positionTryGlobalSourceHint = "position-try:inherit position-try:initial position-try:revert position-try:revert-layer position-try:unset";
 
 function PositionTryGlobalKeywordsSample() {
-  return (
-    <div style={anchorSample}>
-      <AnchorTokenRow tokens={positionTryGlobalTokens} />
-      <div style={{ ...anchorScopeSurface, minHeight: 108, display: "flex", flexWrap: "wrap", gap: 8, alignContent: "center", alignItems: "center" }}>
-        <span className="position-try:inherit" style={anchorScopeTarget}>
-          inherit
-        </span>
-        <span className="position-try:initial" style={anchorScopeTarget}>
-          initial
-        </span>
-        <span className="position-try:revert" style={anchorScopeTarget}>
-          revert
-        </span>
-        <span className="position-try:revert-layer" style={anchorScopeTarget}>
-          revert-layer
-        </span>
-        <span className="position-try:unset" style={anchorScopeTarget}>
-          unset
-        </span>
-      </div>
-    </div>
-  );
+  return <AnchorStructureReference tokens={positionTryGlobalTokens} sourceHint={positionTryGlobalSourceHint} message="cascade keywords source the shorthand through inheritance or rollback; they are not separate fallback geometries to draw." />;
 }
 
 const positionTryExtraReferenceRows = [
@@ -974,15 +883,19 @@ const positionTryExtraReferenceRows = [
 const positionTryExampleGroups: readonly StandardGeneratedExampleGroup[] = [
   {
     title: "Fallback shorthand",
-    note: "position-try:* sets the fallback list and leaves position-try-order at its initial normal order when no order value is supplied.",
+    note: "Every panel starts with a real preferred position-area. The displayed position-try class—not a top/left drawing—lets the browser keep or replace that area when it does not fit.",
     samples: [
       {
-        key: "position-try-fallbacks",
+        key: "position-try-support",
+        node: <BrowserGatedCssNote property="position-try" value="flip-block" effect="identical fallback selection in every browser" />,
+      },
+      {
+        key: "position-try-fallbacks-live",
         node: (
-          <div style={anchorSamples}>
-            <PositionTryFallbackSample className="position-try:none" scene={<PositionTryFallbackScene className="position-try:none" result="preferred overflows" detail="no fallback" steps={["preferred"]} placement="clipped" />} />
-            <PositionTryFallbackSample className="position-try:flip-block" scene={<PositionTryFallbackScene className="position-try:flip-block" result="flipped block" detail="below anchor" steps={["preferred", "flip-block"]} placement="block" />} />
-            <PositionTryFallbackSample className="position-try:top" scene={<PositionTryFallbackScene className="position-try:top" result="top area" detail="above anchor" steps={["preferred", "top"]} placement="top" />} />
+          <div className={anchorDemoGridClassName}>
+            <PositionTryLiveSample anchorPlacement="top" className="position-try:none" detail="The preferred top area is kept because this shorthand supplies no fallback candidate." panelLabel="top / no fallback" preferredArea="position-area:top" steps={["preferred: top", "none"]} />
+            <PositionTryLiveSample anchorPlacement="top" className="position-try:flip-block" detail="The top area is too short for the panel, so a supporting browser can flip it to block-end." panelLabel="flip-block panel" preferredArea="position-area:top" steps={["preferred: top", "flip-block"]} />
+            <PositionTryLiveSample anchorPlacement="right" className="position-try:top" detail="The right area is too narrow, so top is supplied as the fallback area." panelLabel="top fallback panel" preferredArea="position-area:right" steps={["preferred: right", "top"]} />
           </div>
         ),
       },
@@ -990,16 +903,20 @@ const positionTryExampleGroups: readonly StandardGeneratedExampleGroup[] = [
   },
   {
     title: "Order and fallback together",
-    note: "Bracket syntax keeps the order keyword and fallback list together when the shorthand needs both pieces.",
+    note: "Bracket syntax emits the real order and fallback list. The compact cards constrain an edge so the browser has an actual overflow decision to make.",
     samples: [
       {
         key: "position-try-order-fallbacks",
         node: (
-          <div style={anchorSamples}>
-            <PositionTryFallbackSample className="position-try:[most-height_flip-block]" scene={<PositionTryFallbackScene className="position-try:[most-height_flip-block]" result="most height" detail="flip block" steps={["most-height", "flip-block"]} placement="block" />} />
-            <PositionTryFallbackSample
+          <div className={anchorDemoGridClassName}>
+            <PositionTryLiveSample anchorPlacement="top" className="position-try:[most-height_flip-block]" detail="most-height orders the candidates; flip-block supplies the alternate side." panelLabel="ordered block panel" preferredArea="position-area:top" steps={["most-height", "flip-block"]} />
+            <PositionTryLiveSample
+              anchorPlacement="right"
               className="position-try:[most-width_flip-inline,_--fallback]"
-              scene={<PositionTryFallbackScene className="position-try:[most-width_flip-inline,_--fallback]" result="wide then named" detail="fallback list" steps={["most-width", "flip-inline", "--fallback"]} placement="ordered" />}
+              detail="most-width orders the list; flip-inline is usable even when the later named option is not defined in this story."
+              panelLabel="ordered inline panel"
+              preferredArea="position-area:right"
+              steps={["most-width", "flip-inline", "--fallback"]}
             />
           </div>
         ),
@@ -1008,14 +925,26 @@ const positionTryExampleGroups: readonly StandardGeneratedExampleGroup[] = [
   },
   {
     title: "Named and variable values",
-    note: "Dashed identifiers reference named @position-try rules; CSS variables can hold a complete shorthand value.",
+    note: "A dashed identifier only becomes a live fallback when a matching @position-try rule exists. The variable example resolves to flip-block and drives a real placement.",
     samples: [
       {
         key: "position-try-authored",
         node: (
-          <div style={anchorSamples}>
-            <PositionTryFallbackSample className="position-try:--fallback" scene={<PositionTryFallbackScene className="position-try:--fallback" result="named try option" detail="--fallback" steps={["preferred", "--fallback"]} placement="named" />} />
-            <PositionTryFallbackSample className="position-try:$try" surfaceStyle={{ "--try": "flip-block" } as CSSProperties} scene={<PositionTryFallbackScene className="position-try:$try" result="variable shorthand" detail="var(--try)" steps={["preferred", "var(--try)"]} placement="block" />} />
+          <div className={anchorDemoGridClassName}>
+            <AnchorStructureReference
+              tokens={["position-try:--fallback"]}
+              message="this story deliberately has no matching @position-try --fallback rule, so drawing a chosen side would falsely claim a live result."
+              support={<BrowserGatedCssNote property="position-try" value="--fallback" effect="a named fallback without a matching @position-try rule" />}
+            />
+            <PositionTryLiveSample
+              anchorPlacement="top"
+              className="position-try:$try"
+              detail="--try resolves to flip-block on this card; the real panel can move below the top-edge anchor."
+              panelLabel="variable flip panel"
+              preferredArea="position-area:top"
+              steps={["preferred: top", "var(--try)"]}
+              surfaceClassName="$try:flip-block"
+            />
           </div>
         ),
       },
