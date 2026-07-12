@@ -17,6 +17,10 @@ function gridTemplateValue(v: string): string | number | undefined {
   return h.bracket.cssvar.global(v);
 }
 
+function globalCssVar(property: string) {
+  return ([, value]: RegExpMatchArray) => ({ [property]: h.bracket.cssvar.global(value) });
+}
+
 export const grids: Rule<Theme>[] = [
   // ── grid-auto-flow / grid-auto-columns/rows ──────────────────────────────
   ...makeStaticRules("grid-auto-flow", constants.gridAutoFlowValues, { valueMap: { "row-dense": "row dense", "column-dense": "column dense" } }),
@@ -51,11 +55,11 @@ export const grids: Rule<Theme>[] = [
   ],
   [/^grid-(column|row)-(start|end):(.+)$/, ([, c, d, v]) => ({ [`grid-${c}-${d}`]: h.bracket.cssvar.global.auto.number(v) }), { autocomplete: ["(grid-column|grid-row)-(start|end):<num>"] }],
   [/^grid-(column|row):(.+)$/, ([, c, v]) => ({ [`grid-${c}`]: h.bracket.cssvar.global.auto.number(v) }), { autocomplete: ["(grid-column|grid-row):<num>", "(grid-column|grid-row):auto"] }],
-  [/^item-direction:(.+)$/, ([, v]) => ({ "item-direction": h.bracket.cssvar.global(v) }), { autocomplete: ["item-direction:(auto|row|column|row-reverse|column-reverse)"] }],
-  [/^item-track:(.+)$/, ([, v]) => ({ "item-track": h.bracket.cssvar.global(v) }), { autocomplete: ["item-track:(auto|row|column|row-reverse|column-reverse)"] }],
-  [/^item-wrap:(.+)$/, ([, v]) => ({ "item-wrap": h.bracket.cssvar.global(v) }), { autocomplete: ["item-wrap:(auto|nowrap|wrap|normal|reverse|wrap-reverse)", "item-wrap:[wrap_reverse]"] }],
-  [/^item-cross:(.+)$/, ([, v]) => ({ "item-cross": h.bracket.cssvar.global(v) }), { autocomplete: ["item-cross:(auto|nowrap|wrap|normal|reverse|wrap-reverse)", "item-cross:[nowrap_reverse]"] }],
-  [/^item-pack:(.+)$/, ([, v]) => ({ "item-pack": h.bracket.cssvar.global(v) }), { autocomplete: ["item-pack:(normal|dense|balance|dense-balance)", "item-pack:[balance_dense]"] }],
+  [/^item-direction:(.+)$/, globalCssVar("item-direction"), { autocomplete: ["item-direction:(auto|row|column|row-reverse|column-reverse)"] }],
+  [/^item-track:(.+)$/, globalCssVar("item-track"), { autocomplete: ["item-track:(auto|row|column|row-reverse|column-reverse)"] }],
+  [/^item-wrap:(.+)$/, globalCssVar("item-wrap"), { autocomplete: ["item-wrap:(auto|nowrap|wrap|normal|reverse|wrap-reverse)", "item-wrap:[wrap_reverse]"] }],
+  [/^item-cross:(.+)$/, globalCssVar("item-cross"), { autocomplete: ["item-cross:(auto|nowrap|wrap|normal|reverse|wrap-reverse)", "item-cross:[nowrap_reverse]"] }],
+  [/^item-pack:(.+)$/, globalCssVar("item-pack"), { autocomplete: ["item-pack:(normal|dense|balance|dense-balance)", "item-pack:[balance_dense]"] }],
 
   [/^grid-auto-(columns|rows):(.+)$/, ([, c, v]) => ({ [`grid-auto-${c}`]: gridDirectionMap[v] ?? h.bracket.cssvar.global.auto.rem(v) }), { autocomplete: ["(grid-auto-columns|grid-auto-rows):<num>"] }],
 
