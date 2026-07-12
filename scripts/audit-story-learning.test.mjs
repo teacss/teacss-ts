@@ -5,7 +5,7 @@ const completeHtml = `
   <section>
     <header><h2>display</h2><p>Chooses the element layout mode and explains when each TeaCSS class should be used. <a href="https://www.w3.org/TR/css-display-3/#propdef-display">W3C CSS: display</a></p></header>
     <details data-examples-reference="open"><summary><span>Core examples</span></summary><article><h4>Layout modes</h4><p>Compare block, flex, and grid layout behavior.</p></article></details>
-    <details data-token-reference="collapsed"><summary><span>Token reference</span></summary><fieldset data-family="css-keywords"></fieldset></details>
+    <details data-token-reference="collapsed"><summary><span>Token reference</span></summary><fieldset data-family="css-keywords"><span data-token="display:block"></span></fieldset></details>
   </section>
 `;
 
@@ -18,13 +18,13 @@ describe("inspectRenderedStory", () => {
         displayName: "display",
         html: completeHtml,
         hasDemo: true,
-        exhaustiveValues: [],
+        referenceValues: ["display:block"],
         colorReference: false,
       }),
     ).toEqual([]);
   });
 
-  it("reports missing teaching structure and exhaustive value coverage", () => {
+  it("reports missing teaching structure", () => {
     expect(
       inspectRenderedStory({
         category: "fonts",
@@ -32,10 +32,38 @@ describe("inspectRenderedStory", () => {
         displayName: "font-synthesis",
         html: "<h2>wrong title</h2>",
         hasDemo: false,
-        exhaustiveValues: ["font-synthesis:none", "font-synthesis:weight"],
+        referenceValues: ["font-synthesis:none", "font-synthesis:weight"],
         colorReference: false,
       }),
-    ).toEqual(["title does not match the Storybook sidebar name", "description is missing or too short", "W3C property link is missing", "Core examples section is missing", "Token reference section is missing", "authored demo is missing", "complete value comparison is missing"]);
+    ).toEqual(["title does not match the Storybook sidebar name", "description is missing or too short", "W3C property link is missing", "Core examples section is missing", "Token reference section is missing", "authored demo is missing"]);
+  });
+
+  it("reports directly named values missing from an otherwise present Token reference", () => {
+    expect(
+      inspectRenderedStory({
+        category: "layouts",
+        property: "display",
+        displayName: "display",
+        html: completeHtml,
+        hasDemo: true,
+        referenceValues: ["display:block", "display:flex"],
+        colorReference: false,
+      }),
+    ).toEqual(["Token reference is missing directly named values"]);
+  });
+
+  it("does not count visual-example markers as Token reference coverage", () => {
+    expect(
+      inspectRenderedStory({
+        category: "layouts",
+        property: "display",
+        displayName: "display",
+        html: completeHtml.replace("<article>", '<article data-token="display:flex">'),
+        hasDemo: true,
+        referenceValues: ["display:block", "display:flex"],
+        colorReference: false,
+      }),
+    ).toEqual(["Token reference is missing directly named values"]);
   });
 
   it("requires background-color-style groups for palette properties", () => {
@@ -46,7 +74,7 @@ describe("inspectRenderedStory", () => {
         displayName: "text-color",
         html: completeHtml.replaceAll("display", "text-color"),
         hasDemo: true,
-        exhaustiveValues: [],
+        referenceValues: ["text-color:block"],
         colorReference: true,
       }),
     ).toEqual(["color Token reference is not grouped like background-color"]);

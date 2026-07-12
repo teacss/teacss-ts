@@ -717,7 +717,9 @@ const borderColorSupportedFormRows: GeneratedGuidanceRow[] = [
   borderColorInputRow("border-u-color", "border-block-start-color", "$value", "var(--value)", "Reads a logical block-start border color from a value-side CSS variable."),
 ];
 const borderColorGlobalKeywordRows: GeneratedGuidanceRow[] = globalKeywordValues.map((value) => borderColorInputRow("border-color", "border-color", value, value, cascadeGuidance("border-color", value)));
+const borderColorDirectionalKeywordRows = borderColorGuidanceRows.filter((row) => !row.className.startsWith("border-color:") && ["transparent", "current", "black", "white"].includes(row.value));
 function BorderColorTokenReference() {
+  const directionalKeywords = cssPropertyReferenceGroup("Directional CSS color keywords", "directional-css-color-keywords", borderColorDirectionalKeywordRows);
   const groups: RuleReferenceGroup[] = [
     ...borderColorPaletteGroups.palettes.map((group) => ({
       title: group.family,
@@ -731,6 +733,7 @@ function BorderColorTokenReference() {
       dataValue: "css-color-keywords",
       rows: referenceRows(borderColorCssKeywordRows),
     },
+    ...(directionalKeywords ? [directionalKeywords] : []),
     {
       title: tokenReferenceTitles.supportedForms,
       dataValue: "supported-forms",

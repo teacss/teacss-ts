@@ -2,10 +2,14 @@ import type { CSSProperties, ReactNode } from "react";
 import { cssWideGuidanceRows } from "../_shared/cssWideKeywords";
 import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
 import { LabeledSample, demoSampleGrid as sampleGrid } from "../_shared/DemoPrimitives";
+import type { GeneratedVocabTable } from "../_shared/generatedGuidance";
 import { type RuleGuidanceRow, type RuleReferenceGroup, ruleFrame } from "../_shared/RuleTokenGallery";
+import { StandardGeneratedDemo } from "../_shared/StandardGeneratedSections";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
 import { BrowserGatedCssNote } from "../_shared/SupportNotes";
 import { referenceRows, rowsByTokenValue } from "../_shared/tokenReferenceRows";
+import tables from "../_vocab/tables.generated.json";
+import { interactivityGuidance } from "../adjustments/InteractivityDemo";
 
 type RenderingRow = RuleGuidanceRow & {
   sample: ReactNode;
@@ -16,6 +20,13 @@ const frame: CSSProperties = { ...ruleFrame, padding: 12 };
 const keywordFrame: CSSProperties = { ...frame, display: "inline-grid", placeItems: "center", minWidth: 128, minHeight: 56, boxSizing: "border-box" };
 const textFrame: CSSProperties = { ...frame, margin: 0, maxWidth: 220 };
 const imageBox: CSSProperties = { width: 96, height: 96, backgroundSize: "100% 100%" };
+const graphicsTable = tables.graphics as GeneratedVocabTable;
+const dynamicRangeFrameClassName = "d:grid gap:2x max-w:[620px] p:3x outline outline-width:1 outline-color:[color-mix(in_oklab,currentColor_13%,transparent)] bg-color:[color-mix(in_oklab,currentColor_3%,transparent)]";
+const dynamicRangeGridClassName = "d:grid grid-columns:[repeat(auto-fit,minmax(min(100%,150px),1fr))] gap:2x";
+const dynamicRangePanelClassName = "p:3x border border-width:1 border-color:[color-mix(in_oklab,currentColor_16%,transparent)]";
+const dynamicRangeLabelClassName = "d:block m-b:[6px]";
+const dynamicRangeCaptionClassName = "font-size:[13px] line-height:[1.35]";
+const dynamicRangeCodeClassName = "d:block p-y:2x p-x:[10px] white-space:normal bg-color:gray-100 text-color:gray-900 border border-width:1 border-color:gray-300";
 
 // A 2x2 checker upscaled, so image-rendering differences are visible.
 const tinyChecker = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='2' height='2'%3E%3Crect width='1' height='1' fill='%237c3aed'/%3E%3Crect x='1' y='1' width='1' height='1' fill='%237c3aed'/%3E%3C/svg%3E\")";
@@ -56,6 +67,38 @@ function ImageResolutionSample({ label, className, children }: { label: ReactNod
         {children}
       </div>
     </LabeledSample>
+  );
+}
+
+export function DynamicRangeLimitDemo() {
+  const panels = [
+    { token: "dynamic-range-limit:standard", label: "standard", caption: "Clamp highlights to reference white.", className: "bg-color:amber-100 text-color:amber-900" },
+    { token: "dynamic-range-limit:constrained", label: "constrained", caption: "Keep highlights moderated in mixed media.", className: "bg-color:teal-100 text-color:teal-900" },
+    { token: "dynamic-range-limit:no-limit", label: "no-limit", caption: "Allow the display's HDR headroom.", className: "bg-color:blue-100 text-color:blue-900" },
+  ] as const;
+
+  return (
+    <StandardGeneratedDemo
+      anchorPrefix="graphics-dynamic-range-limit"
+      guidance={(value, className) => interactivityGuidance("dynamic-range-limit", value, className)}
+      intro="Controls how much HDR highlight range descendants may use."
+      note="Dynamic range limit is inherited. Use the keywords for broad SDR/HDR policy, or a bracketed dynamic-range-limit-mix() function when a gradual mix is needed."
+      property="dynamic-range-limit"
+      table={graphicsTable}
+      title="dynamic-range-limit"
+    >
+      <div className={dynamicRangeFrameClassName}>
+        <div className={dynamicRangeGridClassName}>
+          {panels.map((panel) => (
+            <div key={panel.token} className={`${panel.token} ${dynamicRangePanelClassName} ${panel.className}`}>
+              <strong className={dynamicRangeLabelClassName}>{panel.label}</strong>
+              <span className={dynamicRangeCaptionClassName}>{panel.caption}</span>
+            </div>
+          ))}
+        </div>
+        <code className={`dynamic-range-limit:[dynamic-range-limit-mix(standard_40%,no-limit_60%)] ${dynamicRangeCodeClassName}`}>dynamic-range-limit: dynamic-range-limit-mix(standard 40%, no-limit 60%)</code>
+      </div>
+    </StandardGeneratedDemo>
   );
 }
 

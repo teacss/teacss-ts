@@ -1,6 +1,6 @@
 import type { ComponentType, CSSProperties, ReactNode } from "react";
 import { cssLearningDeclarations, explainCssDeclarations } from "../_shared/cssValueLearning";
-import { DemoCanvas, RuleReferenceProvider, StoryLearningSupplementProvider } from "../_shared/DemoCanvas";
+import { DemoCanvas, RuleReferenceProvider } from "../_shared/DemoCanvas";
 import { learningIntroForProperty } from "../_shared/propertyLearning";
 import { type RuleReferenceGroup } from "../_shared/RuleTokenGallery";
 import { CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
@@ -18,7 +18,6 @@ const sceneShell: CSSProperties = { width: "100%", minHeight: 112, boxSizing: "b
 const sceneFineText: CSSProperties = { fontSize: 11.5, color: muted, lineHeight: 1.35 };
 const sceneAccentBox: CSSProperties = { background: "#0f766e", color: "#fff", padding: "5px 8px", fontSize: 12, fontWeight: 650 };
 const representativeExampleLimit = 18;
-const exhaustiveSemanticValueLimit = 6;
 const globalKeywordValues = new Set(["inherit", "initial", "revert", "revert-layer", "unset"]);
 const themeVariablePattern = /var\(--(?:color|spacing|container|radius|shadow|inset-shadow|text-shadow|blur|drop-shadow|font-family|font-size|font-weight|line-height|letter-spacing|word-spacing|timing)-/;
 const numericValuePattern = /^-?\d+(?:\.\d+)?(?:\/\d+)?$/;
@@ -111,16 +110,8 @@ function isThemeTokenRow(row: VocabRow) {
   return themeVariablePattern.test(row.css);
 }
 
-export function exhaustiveSemanticRows(rows: readonly VocabRow[]) {
-  const uniqueRows = new Map<string, VocabRow>();
-
-  for (const row of rows) {
-    if (isGlobalKeywordRow(row) || isVariableOrArbitraryRow(row) || isThemeTokenRow(row)) continue;
-    if (!uniqueRows.has(row.css)) uniqueRows.set(row.css, row);
-  }
-
-  if (uniqueRows.size === 0 || uniqueRows.size > exhaustiveSemanticValueLimit) return [];
-  return [...uniqueRows.values()];
+export function directReferenceRows(rows: readonly VocabRow[]) {
+  return rows.filter((row) => !isGlobalKeywordRow(row) && !isVariableOrArbitraryRow(row) && !isThemeTokenRow(row));
 }
 
 function isSupportedFormRow(row: VocabRow) {
@@ -581,44 +572,6 @@ function RuleExamplePreview({ category, property, profile, rows }: { category: s
   );
 }
 
-function ExhaustiveValuePreview({ category, property, profile, rows }: { category: string; property: string; profile: ReferenceProfile; rows: readonly VocabRow[] }) {
-  const exhaustiveRows = exhaustiveSemanticRows(rows);
-  if (!exhaustiveRows.length) return null;
-
-  const owner = `${exampleOwner(category, property)}-exhaustive`;
-  const groups = [
-    {
-      title: "Complete value cases",
-      note: "Every directly named value for this property is shown below. Theme scales, variables, arbitrary values, and global cascade keywords stay in Token reference so this comparison remains focused on CSS behavior.",
-      samples: exhaustiveRows,
-    },
-  ];
-
-  return (
-    <div data-exhaustive-values={property}>
-      <style>{exampleCss(owner, exhaustiveRows)}</style>
-      <CoreExampleGroups
-        groups={groups}
-        listAttribute="data-exhaustive-value-list"
-        renderSamples={(group) => (
-          <div style={exampleGrid}>
-            {group.samples.map((row, index) => (
-              <article key={row.class} style={exampleCard} data-exhaustive-value={row.class}>
-                <code style={exampleLabel}>{row.class}</code>
-                <p style={{ ...sceneFineText, margin: 0 }}>{explainCssDeclarations(row.css)}</p>
-                <div style={exampleFrame}>
-                  <ExampleScene category={category} property={property} profile={profile} row={row} owner={owner} index={index} />
-                </div>
-              </article>
-            ))}
-          </div>
-        )}
-        rowAttribute="data-exhaustive-value-row"
-      />
-    </div>
-  );
-}
-
 function anchorPrefixFor(category: string, property: string) {
   return `${category}-${property}`.replace(/[^a-z0-9]+/g, "-");
 }
@@ -644,19 +597,16 @@ export function propRender(category: string, property: string, Demo?: ComponentT
   const referenceGroups = groupByCssProperty ? cssPropertyReferenceGroupsFor(rows) : referenceGroupsFor(referenceProfile, rows);
   const anchorPrefix = anchorPrefixFor(category, property);
   const tokenReference = rows.length > 0 ? groupByCssProperty ? <TokenReferenceGroups groups={referenceGroups} anchorPrefix={anchorPrefix} groupDataAttribute="data-property" /> : <TokenReferenceForProfile profile={referenceProfile} groups={referenceGroups} anchorPrefix={anchorPrefix} /> : null;
-  const learningSupplement = Demo ? <ExhaustiveValuePreview category={category} property={property} profile={referenceProfile} rows={rows} /> : null;
 
   return () => (
-    <StoryLearningSupplementProvider supplement={learningSupplement}>
-      <RuleReferenceProvider reference={tokenReference} referenceNote={rows.length > 0 ? referenceSummaryNoteFor(referenceProfile, referenceGroups) : undefined}>
-        {Demo ? (
-          <Demo />
-        ) : (
-          <DemoCanvas title={property} intro={learningIntroForProperty(category, property, rows)}>
-            <RuleExamplePreview category={category} property={property} profile={referenceProfile} rows={rows} />
-          </DemoCanvas>
-        )}
-      </RuleReferenceProvider>
-    </StoryLearningSupplementProvider>
+    <RuleReferenceProvider reference={tokenReference} referenceNote={rows.length > 0 ? referenceSummaryNoteFor(referenceProfile, referenceGroups) : undefined}>
+      {Demo ? (
+        <Demo />
+      ) : (
+        <DemoCanvas title={property} intro={learningIntroForProperty(category, property, rows)}>
+          <RuleExamplePreview category={category} property={property} profile={referenceProfile} rows={rows} />
+        </DemoCanvas>
+      )}
+    </RuleReferenceProvider>
   );
 }

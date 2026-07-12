@@ -4,7 +4,7 @@ import { pathToFileURL } from "node:url";
 import { renderToStaticMarkup } from "react-dom/server";
 import { categories } from "../stories/_vocab/categories.ts";
 import tables from "../stories/_vocab/tables.generated.json" with { type: "json" };
-import { exhaustiveSemanticRows } from "../stories/_vocab/vocabRender.tsx";
+import { directReferenceRows } from "../stories/_vocab/vocabRender.tsx";
 import { parseStandardStoryExports } from "./audit-standard-stories.mjs";
 
 const minimumDescriptionLength = 40;
@@ -123,7 +123,13 @@ function countOccurrences(value, marker) {
   return value.split(marker).length - 1;
 }
 
-export function inspectRenderedStory({ property, displayName, html, hasDemo, exhaustiveValues, colorReference }) {
+function referencedValues(html) {
+  const referenceStart = html.indexOf('data-token-reference="collapsed"');
+  if (referenceStart === -1) return new Set();
+  return new Set([...html.slice(referenceStart).matchAll(/\bdata-token="([^"]*)"/g)].map((match) => decodeHtml(match[1])));
+}
+
+export function inspectRenderedStory({ displayName, html, hasDemo, referenceValues, colorReference }) {
   const issues = [];
   const hasCoreExamples = html.includes('data-examples-reference="open"');
   const hasTokenReference = html.includes('data-token-reference="collapsed"');
@@ -136,9 +142,9 @@ export function inspectRenderedStory({ property, displayName, html, hasDemo, exh
   if (!hasTokenReference) issues.push("Token reference section is missing");
   if (!hasDemo) issues.push("authored demo is missing");
 
-  if (exhaustiveValues.length) {
-    const complete = html.includes(`data-exhaustive-values="${property}"`) && exhaustiveValues.every((value) => html.includes(`data-exhaustive-value="${value}"`));
-    if (!complete) issues.push("complete value comparison is missing");
+  if (hasTokenReference && referenceValues.length) {
+    const tokenValues = referencedValues(html);
+    if (referenceValues.some((value) => !tokenValues.has(value))) issues.push("Token reference is missing directly named values");
   }
 
   if (colorReference && !hasCompleteColorReference(html)) issues.push("color Token reference is not grouped like background-color");
@@ -219,14 +225,14 @@ export async function createStoryLearningAudit({ root = process.cwd(), categorie
       const rows = tablesInput[category]?.[storyExport.property] ?? [];
       const displayName = story?.name ?? storyExport.property;
       const html = story?.render ? renderStory(story) : "";
-      const exhaustiveValues = exhaustiveSemanticRows(rows).map((row) => row.class);
+      const referenceValues = directReferenceRows(rows).map((row) => row.class);
       const issues = inspectRenderedStory({
         category,
         property: storyExport.property,
         displayName,
         html,
         hasDemo: Boolean(storyExport.demo),
-        exhaustiveValues,
+        referenceValues,
         colorReference: isPaletteReference(storyExport.property, rows),
       });
 

@@ -147,6 +147,11 @@ describe("Border demos", () => {
     expect(html.includes("border-t-color:blue-800")).toEqual(true);
     expect(html.includes("border-a-color:pink-500")).toEqual(true);
     expect(html.includes("border-s-color:jade-500")).toEqual(true);
+    expect(html.includes('data-token="border-t-color:black"')).toEqual(true);
+    expect(html.includes('data-token="border-r-color:white"')).toEqual(true);
+    expect(html.includes('data-token="border-a-color:transparent"')).toEqual(true);
+    expect(html.includes('data-reference-subgroup="border-top-color"')).toEqual(true);
+    expect(html.includes('data-reference-subgroup="border-inline-color"')).toEqual(true);
   });
 });
 

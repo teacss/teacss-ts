@@ -1,6 +1,6 @@
 import { cssNamedColors } from "@teacss/rule-helpers/constants";
 import { Children, isValidElement, type ReactElement, type ReactNode } from "react";
-import { DemoCanvasWithReference, DemoSection } from "./DemoCanvas";
+import { DemoCanvas, DemoCanvasWithReference, DemoSection } from "./DemoCanvas";
 import { type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "./generatedGuidance";
 import type { PaletteSwatchRow } from "./PaletteReference";
 import type { RuleReferenceGroup, RuleReferenceSubgroup } from "./RuleTokenGallery";
@@ -53,10 +53,13 @@ type StandardGeneratedDemoProps = {
   referenceGroupDataAttribute?: DataAttribute;
   referenceNote?: ReactNode;
   rowAttribute?: DataAttribute;
+  sourceHint?: string;
   splitDemoSections?: boolean;
   table: GeneratedVocabTable;
   title: ReactNode;
 };
+
+const generatedSamplesClassName = "d:grid gap:3x";
 
 export function standardGeneratedReferenceRow(className: string, css: string, guidance: ReactNode): GeneratedGuidanceRow {
   return {
@@ -446,6 +449,7 @@ export function StandardGeneratedDemo({
   referenceGroupDataAttribute,
   referenceNote,
   rowAttribute,
+  sourceHint,
   splitDemoSections,
   table,
   title,
@@ -464,6 +468,30 @@ export function StandardGeneratedDemo({
           },
         ]);
 
+  const examples = (
+    <CoreExampleGroups
+      groups={groups}
+      listAttribute={listAttribute ?? (`data-${key}-example-list` as DataAttribute)}
+      renderSamples={(group) => (
+        <div className={generatedSamplesClassName}>
+          {group.samples.map((sample) => (
+            <div key={sample.key}>{sample.node}</div>
+          ))}
+        </div>
+      )}
+      rowAttribute={rowAttribute ?? (`data-${key}-example-row` as DataAttribute)}
+      sourceHint={sourceHint}
+    />
+  );
+
+  if (!rows.length && !extraReferenceRows?.length) {
+    return (
+      <DemoCanvas title={title} intro={intro} examplesNote={examplesNote}>
+        {examples}
+      </DemoCanvas>
+    );
+  }
+
   return (
     <DemoCanvasWithReference
       title={title}
@@ -474,18 +502,7 @@ export function StandardGeneratedDemo({
       }
       referenceNote={referenceNote ?? `CSS keywords, TeaCSS-supported forms, and global keywords for ${property}.`}
     >
-      <CoreExampleGroups
-        groups={groups}
-        listAttribute={listAttribute ?? (`data-${key}-example-list` as DataAttribute)}
-        renderSamples={(group) => (
-          <div style={{ display: "grid", gap: 12 }}>
-            {group.samples.map((sample) => (
-              <div key={sample.key}>{sample.node}</div>
-            ))}
-          </div>
-        )}
-        rowAttribute={rowAttribute ?? (`data-${key}-example-row` as DataAttribute)}
-      />
+      {examples}
     </DemoCanvasWithReference>
   );
 }

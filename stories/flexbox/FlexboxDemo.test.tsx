@@ -158,12 +158,12 @@ describe("GapDemo", () => {
     expect(html.includes("gap:revert")).toEqual(true);
     expect(html.includes("gap:revert-layer")).toEqual(true);
     expect(html.includes("gap:unset")).toEqual(true);
-    expect(html.includes("gap-column:0")).toEqual(false);
-    expect(html.includes("gap-row:0")).toEqual(false);
+    expect(html.includes('data-token="gap-column:0"')).toEqual(true);
+    expect(html.includes('data-token="gap-row:0"')).toEqual(true);
     expect(html.includes("data-reference-subgroup")).toEqual(true);
     expect(html.includes('data-reference-subgroup="gap"')).toEqual(true);
-    expect(html.includes('data-reference-subgroup="column-gap"')).toEqual(false);
-    expect(html.includes('data-reference-subgroup="row-gap"')).toEqual(false);
+    expect(html.includes('data-reference-subgroup="column-gap"')).toEqual(true);
+    expect(html.includes('data-reference-subgroup="row-gap"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="gap-column"')).toEqual(false);
     expect(html.includes('data-reference-subgroup="gap-row"')).toEqual(false);
   });

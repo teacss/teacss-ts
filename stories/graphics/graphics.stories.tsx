@@ -1,8 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { AspectRatioDemo, ObjectFitDemo, ObjectPositionDemo } from "../_shared/LayoutContextDemos";
 import { standardStory } from "../_vocab/standardStory";
-import { DynamicRangeLimitDemo } from "../adjustments/InteractivityDemo";
-import { ImageOrientationDemo, ImageRenderingDemo, ImageResolutionDemo, TextRenderingDemo, WillChangeDemo } from "./RenderingDemo";
+import { DynamicRangeLimitDemo, ImageOrientationDemo, ImageRenderingDemo, ImageResolutionDemo, TextRenderingDemo, WillChangeDemo } from "./RenderingDemo";
 
 const meta = {
   title: "standard/graphics",

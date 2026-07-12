@@ -60,7 +60,7 @@ const pages: Record<GradientPage["property"], GradientPage> = {
     typePrefix: "bg-g",
     scope: "bg",
     intro: "Generated background gradients use `bg-g:*` for the image type and `bg-g-*` for background-only overrides. Shared `g-*` components and stops are documented in common-gradient.",
-    referenceNote: "Background gradient types plus bg-g-* component and indexed-stop overrides.",
+    referenceNote: "Background gradient types, shared g-* values, and bg-g-* component and indexed-stop overrides.",
     sourceHint:
       "bg-g:linear bg-g:radial bg-g:conic bg-g:repeating-linear bg-g:repeating-radial bg-g:repeating-conic bg-g-to:left bg-g-angle:45deg bg-g-from:45deg bg-g-at:top-right bg-g-pivot:top-right bg-g-shape:circle bg-g-in:oklch-longer bg-g-1-color:teal-500 bg-g-1-color:cyan-500 bg-g-5-position:100% bg-g-5-angle:180deg bg-g-5:none bg-g-9-color:amber-400 bg-g-9-color:pink-600",
   },
@@ -516,12 +516,21 @@ function maskTokenReference() {
 
 function GradientDemo({ property }: { property: GradientPage["property"] }) {
   const page = pages[property];
+  const reference =
+    page.property === "background-gradient" ? (
+      <>
+        {surfaceTokenReference(page)}
+        {sharedTokenReference()}
+      </>
+    ) : (
+      surfaceTokenReference(page)
+    );
   return (
     <DemoCanvasWithReference
       title={page.property}
       intro={page.intro}
       examplesNote={`Examples are grouped into ${page.typePrefix}:* types, ${page.scope}-g-* component overrides, and ${page.scope}-g-N-* indexed stop overrides. Shared g-* state is documented in common-gradient.`}
-      reference={surfaceTokenReference(page)}
+      reference={reference}
       referenceNote={page.referenceNote}
     >
       <CoreExampleGroups groups={surfaceExampleGroups(page)} listAttribute={`data-${page.property}-example-list` as const} renderSamples={(group) => <GradientSamples page={page} samples={group.samples} />} rowAttribute={`data-${page.property}-example-row` as const} sourceHint={page.sourceHint} />

@@ -36,7 +36,6 @@ type FlexboxExampleGroup = CoreExampleGroup<ReactNode>;
 type FlexboxRow = GeneratedGuidanceRow;
 type FlexboxTableName = "flexbox" | "gutters";
 const gapProperties = ["gap", "gap-column", "gap-row"] as const;
-const gapReferenceProperties = ["gap"] as const;
 type GapProperty = (typeof gapProperties)[number];
 type FlexboxReferenceRow = {
   className: string;
@@ -254,7 +253,7 @@ function gapRowsForProperty(rows: readonly FlexboxRow[], property: GapProperty) 
 }
 
 function gapReferenceSections(rows: readonly FlexboxRow[], values: readonly string[]): RuleReferenceSubgroup[] {
-  return gapReferenceProperties.map((property) => {
+  return gapProperties.map((property) => {
     const cssProperty = gapCssProperty(property);
     return {
       title: cssProperty,
@@ -264,19 +263,19 @@ function gapReferenceSections(rows: readonly FlexboxRow[], values: readonly stri
   });
 }
 
-function gapSupportedFormSections(): RuleReferenceSubgroup[] {
-  return gapReferenceProperties.map((property) => {
+function gapSupportedFormSections(rows: readonly FlexboxRow[]): RuleReferenceSubgroup[] {
+  return gapProperties.map((property) => {
     const cssProperty = gapCssProperty(property);
     return {
       title: cssProperty,
       dataValue: cssProperty,
-      rows: referenceRows(gapSupportedFormRows(property)),
+      rows: referenceRows([...rowsByValue(gapRowsForProperty(rows, property), ["0"]), ...gapSupportedFormRows(property)]),
     };
   });
 }
 
 function gapGlobalKeywordSections(): RuleReferenceSubgroup[] {
-  return gapReferenceProperties.map((property) => {
+  return gapProperties.map((property) => {
     const cssProperty = gapCssProperty(property);
     return {
       title: cssProperty,
@@ -304,7 +303,7 @@ function GapTokenReference({ rows }: { rows: readonly FlexboxRow[] }) {
       title: tokenReferenceTitles.supportedForms,
       dataValue: "supported-forms",
       rows: [],
-      sections: gapSupportedFormSections(),
+      sections: gapSupportedFormSections(rows),
     },
     {
       title: tokenReferenceTitles.globalKeywords,
@@ -999,7 +998,7 @@ export function GapDemo() {
       intro="Sets uniform spacing between flex or grid items."
       examplesNote="Core gap examples: uniform gap, supported value forms, and cascade keywords."
       reference={<GapTokenReference rows={rows} />}
-      referenceNote="Theme spacing tokens, CSS normal, TeaCSS-supported forms, and global keywords for gap."
+      referenceNote="Theme spacing tokens, CSS normal, TeaCSS-supported forms, and global keywords for gap, column-gap, and row-gap."
     >
       <FlexboxCoreExamples
         sourceHint={gapSourceHint}
