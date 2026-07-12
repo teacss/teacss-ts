@@ -1,41 +1,42 @@
 import type { CSSProperties, ReactNode } from "react";
-import { demoCompactFrame as frame, TokenLabel } from "./DemoPrimitives";
+import { demoCompactFrameClassName, TokenLabel } from "./DemoPrimitives";
 import { PositioningCanvas } from "./PositioningGuidance";
 import { type StandardGeneratedExampleGroup, standardGeneratedReferenceRow } from "./StandardGeneratedSections";
+import { BrowserGatedNote } from "./SupportNotes";
 
-const box = { background: "#0f766e", color: "#fff", padding: "6px 10px" } as const;
-const displaySamples: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 10, alignItems: "flex-start" };
-const displaySample: CSSProperties = { display: "grid", gap: 6, flex: "1 1 190px", minWidth: 0 };
-const displaySampleLabel: CSSProperties = { margin: 0, fontSize: 12, color: "color-mix(in oklab, currentColor 58%, transparent)", overflowWrap: "anywhere", wordBreak: "break-word" };
-const displaySurface: CSSProperties = { ...frame, minHeight: 74, padding: 12, overflow: "auto", boxSizing: "border-box" };
-const displayTextSurface: CSSProperties = { ...frame, minHeight: 74, padding: 12, overflow: "auto", boxSizing: "border-box", lineHeight: 1.8 };
+const boxClassName = "bg-color:[#0f766e] text-color:white p-y:[6px] p-x:[10px]";
+const samplesClassName = "d:flex flex-wrap:wrap gap:[10px] align-items:start";
+const sampleLabelClassName = "m:0 font-size:[12px] text-color:[color-mix(in_oklab,currentColor_58%,transparent)] overflow-wrap:anywhere word-break:break-word";
+const surfaceClassName = `${demoCompactFrameClassName} box-sizing:border-box overflow:auto overscroll:contain scrollbar-width:thin`;
+const mutedLabelClassName = "d:block m-b:[6px] font-size:[11.5px] text-color:[color-mix(in_oklab,currentColor_55%,transparent)]";
+const displaySampleClassName = "d:grid gap:[6px] flex:[1_1_190px] min-w:0 max-w:full";
 
 function DisplayToken({ className }: { className: string }) {
   return <TokenLabel>{className}</TokenLabel>;
 }
 
-function DisplayContainerSample({ className, children, style }: { className: string; children: ReactNode; style?: CSSProperties }) {
+function DisplayContainerSample({ className, children, layoutClassName = "" }: { className: string; children: ReactNode; layoutClassName?: string }) {
   return (
-    <div style={displaySample}>
-      <p style={displaySampleLabel}>
+    <div className={displaySampleClassName}>
+      <p className={sampleLabelClassName}>
         <DisplayToken className={className} />
       </p>
-      <div className={className} style={{ ...displaySurface, ...style }}>
+      <div className={`${className} ${layoutClassName} ${surfaceClassName} min-h:[74px] p:3x`} data-display-surface={className}>
         {children}
       </div>
     </div>
   );
 }
 
-function DisplayTextSample({ className, children, style }: { className: string; children: ReactNode; style?: CSSProperties }) {
+function DisplayTextSample({ className, children }: { className: string; children: ReactNode }) {
   return (
-    <div style={displaySample}>
-      <p style={displaySampleLabel}>
+    <div className={displaySampleClassName}>
+      <p className={sampleLabelClassName}>
         <DisplayToken className={className} />
       </p>
-      <div style={displayTextSurface}>
+      <div className={`${surfaceClassName} min-h:[74px] p:3x line-height:[1.8]`}>
         text{" "}
-        <span className={className} style={{ ...box, width: 92, ...style }}>
+        <span className={`${className} ${boxClassName} w:[92px]`} data-display-target={className}>
           {children}
         </span>{" "}
         text wraps beside it
@@ -46,16 +47,16 @@ function DisplayTextSample({ className, children, style }: { className: string; 
 
 function DisplayNoneSample({ className }: { className: string }) {
   return (
-    <div style={displaySample}>
-      <p style={displaySampleLabel}>
+    <div className={displaySampleClassName}>
+      <p className={sampleLabelClassName}>
         <DisplayToken className={className} />
       </p>
-      <div style={{ ...displaySurface, display: "flex", gap: 8, alignItems: "center" }}>
-        <span style={box}>before</span>
-        <span className={className} style={box}>
+      <div className={`${surfaceClassName} min-h:[74px] p:3x d:flex gap:2x align-items:center`}>
+        <span className={boxClassName}>before</span>
+        <span className={`${className} ${boxClassName}`} data-display-target={className}>
           removed
         </span>
-        <span style={box}>after</span>
+        <span className={boxClassName}>after</span>
       </div>
     </div>
   );
@@ -69,15 +70,15 @@ const displayExampleGroups: readonly StandardGeneratedExampleGroup[] = [
       {
         key: "display-containers",
         node: (
-          <div style={displaySamples}>
-            <DisplayContainerSample className="d:flex" style={{ gap: 8, alignItems: "center" }}>
-              <span style={box}>a</span>
-              <span style={box}>b</span>
+          <div className={samplesClassName}>
+            <DisplayContainerSample className="d:flex" layoutClassName="gap:2x align-items:center">
+              <span className={boxClassName}>a</span>
+              <span className={boxClassName}>b</span>
             </DisplayContainerSample>
-            <DisplayContainerSample className="d:grid" style={{ gap: 8, gridTemplateColumns: "repeat(3, minmax(0, 1fr))" }}>
-              <span style={box}>1</span>
-              <span style={box}>2</span>
-              <span style={box}>3</span>
+            <DisplayContainerSample className="d:grid" layoutClassName="gap:2x grid-columns:[repeat(3,minmax(0,1fr))]">
+              <span className={boxClassName}>1</span>
+              <span className={boxClassName}>2</span>
+              <span className={boxClassName}>3</span>
             </DisplayContainerSample>
           </div>
         ),
@@ -91,7 +92,7 @@ const displayExampleGroups: readonly StandardGeneratedExampleGroup[] = [
       {
         key: "display-inline",
         node: (
-          <div style={displaySamples}>
+          <div className={samplesClassName}>
             <DisplayTextSample className="d:inline-block">inline-block</DisplayTextSample>
             <DisplayTextSample className="d:inline">inline</DisplayTextSample>
           </div>
@@ -106,11 +107,7 @@ const displayExampleGroups: readonly StandardGeneratedExampleGroup[] = [
   },
 ];
 
-const boxSizingSamples: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 10, alignItems: "flex-start" };
-const boxSizingSample: CSSProperties = { display: "grid", gap: 6, flex: "1 1 245px", minWidth: 0 };
-const boxSizingSampleLabel: CSSProperties = { margin: 0, fontSize: 12, color: "color-mix(in oklab, currentColor 58%, transparent)", overflowWrap: "anywhere", wordBreak: "break-word" };
-const boxSizingSurface: CSSProperties = { ...frame, minHeight: 128, padding: 14, overflow: "auto", boxSizing: "border-box" };
-const boxSizingGuide: CSSProperties = { width: 160, height: 5, borderRadius: 2, background: "color-mix(in oklab, currentColor 16%, transparent)" };
+const boxSizingSampleClassName = "d:grid gap:[6px] flex:[1_1_245px] min-w:0 max-w:full";
 
 function BoxSizingToken({ className }: { className: string }) {
   return <TokenLabel>{className}</TokenLabel>;
@@ -118,15 +115,15 @@ function BoxSizingToken({ className }: { className: string }) {
 
 function BoxSizingSample({ className, label }: { className: string; label: string }) {
   return (
-    <div style={boxSizingSample}>
-      <p style={boxSizingSampleLabel}>
+    <div className={boxSizingSampleClassName}>
+      <p className={sampleLabelClassName}>
         <BoxSizingToken className={className} />
       </p>
-      <div style={boxSizingSurface}>
-        <div style={{ display: "grid", gap: 8, justifyItems: "start" }}>
-          <span style={{ fontSize: 11.5, color: "color-mix(in oklab, currentColor 55%, transparent)" }}>declared width: 160px</span>
-          <span aria-hidden="true" style={boxSizingGuide} />
-          <div className={className} style={{ ...box, width: 160, padding: 16, border: "4px solid #134e4a" }}>
+      <div className={`${surfaceClassName} min-h:[128px] p:[14px]`}>
+        <div className="d:grid gap:2x justify-items:start">
+          <span className="font-size:[11.5px] text-color:[color-mix(in_oklab,currentColor_55%,transparent)]">declared width: 160px</span>
+          <span aria-hidden="true" className="w:[160px] h:[5px] radius:[2px] bg-color:[color-mix(in_oklab,currentColor_16%,transparent)]" />
+          <div className={`${className} ${boxClassName} w:[160px] p:4x border-width:4 border-style:solid border-color:[#134e4a]`} data-box-sizing-target={className}>
             {label}
           </div>
         </div>
@@ -143,7 +140,7 @@ const boxSizingExampleGroups: readonly StandardGeneratedExampleGroup[] = [
       {
         key: "box-sizing-shorthands",
         node: (
-          <div style={boxSizingSamples}>
+          <div className={samplesClassName}>
             <BoxSizingSample className="box-sizing:border" label="outer stays 160px" />
             <BoxSizingSample className="box-sizing:content" label="outer grows" />
           </div>
@@ -158,7 +155,7 @@ const boxSizingExampleGroups: readonly StandardGeneratedExampleGroup[] = [
       {
         key: "box-sizing-keywords",
         node: (
-          <div style={boxSizingSamples}>
+          <div className={samplesClassName}>
             <BoxSizingSample className="box-sizing:border-box" label="border-box" />
             <BoxSizingSample className="box-sizing:content-box" label="content-box" />
           </div>
@@ -173,7 +170,7 @@ const boxSizingExampleGroups: readonly StandardGeneratedExampleGroup[] = [
       {
         key: "box-sizing-aliases",
         node: (
-          <div style={boxSizingSamples}>
+          <div className={samplesClassName}>
             <BoxSizingSample className="border-box" label="border-box" />
             <BoxSizingSample className="content-box" label="content-box" />
           </div>
@@ -183,10 +180,7 @@ const boxSizingExampleGroups: readonly StandardGeneratedExampleGroup[] = [
   },
 ];
 
-const floatSamples: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 10, alignItems: "flex-start" };
-const floatSample: CSSProperties = { display: "grid", gap: 6, flex: "1 1 245px", minWidth: 0 };
-const floatSampleLabel: CSSProperties = { margin: 0, fontSize: 12, color: "color-mix(in oklab, currentColor 58%, transparent)", overflowWrap: "anywhere", wordBreak: "break-word" };
-const floatSurface: CSSProperties = { ...frame, minHeight: 118, padding: 12, overflow: "auto", boxSizing: "border-box", lineHeight: 1.55, unicodeBidi: "plaintext" };
+const floatSampleClassName = "d:grid gap:[6px] flex:[1_1_245px] min-w:0 max-w:full";
 const floatCopy = "Inline content wraps around the floated box and then continues below it when the line needs more space.";
 
 function FloatToken({ className }: { className: string }) {
@@ -195,16 +189,16 @@ function FloatToken({ className }: { className: string }) {
 
 function FloatWrapSample({ className, dir = "ltr", label }: { className: string; dir?: "ltr" | "rtl"; label: string }) {
   const side = className.includes("right") || className.endsWith(":end") || className.endsWith("inline-end") ? "end" : "start";
-  const margin = side === "end" ? { marginInlineStart: 10 } : { marginInlineEnd: 10 };
+  const marginClassName = side === "end" ? "m-s:[10px]" : "m-e:[10px]";
 
   return (
-    <div style={floatSample}>
-      <p style={floatSampleLabel}>
+    <div className={floatSampleClassName}>
+      <p className={sampleLabelClassName}>
         <FloatToken className={className} />
       </p>
-      <div dir={dir} style={floatSurface}>
-        <span style={{ display: "block", marginBottom: 6, fontSize: 11.5, color: "color-mix(in oklab, currentColor 55%, transparent)" }}>dir={dir}</span>
-        <span className={className} style={{ ...box, ...margin, marginBlockEnd: 6 }}>
+      <div dir={dir} className={`${surfaceClassName} min-h:[118px] p:3x line-height:[1.55] unicode-bidi:plaintext`} data-float-surface={dir}>
+        <span className={mutedLabelClassName}>dir={dir}</span>
+        <span className={`${className} ${boxClassName} ${marginClassName} m-b:[6px]`} data-float-target={className}>
           {label}
         </span>
         {floatCopy} {floatCopy}
@@ -215,13 +209,13 @@ function FloatWrapSample({ className, dir = "ltr", label }: { className: string;
 
 function FloatNoneSample() {
   return (
-    <div style={floatSample}>
-      <p style={floatSampleLabel}>
+    <div className={floatSampleClassName}>
+      <p className={sampleLabelClassName}>
         <FloatToken className="float:none" />
       </p>
-      <div style={floatSurface}>
+      <div className={`${surfaceClassName} min-h:[118px] p:3x line-height:[1.55] unicode-bidi:plaintext`} data-float-surface="ltr">
         <span>Text stays in normal flow before </span>
-        <span className="float:none" style={box}>
+        <span className={`float:none ${boxClassName}`} data-float-target="float:none">
           none
         </span>
         <span> and after the element; no side wrapping slot is created.</span>
@@ -238,7 +232,7 @@ const floatExampleGroups: readonly StandardGeneratedExampleGroup[] = [
       {
         key: "float-physical",
         node: (
-          <div style={floatSamples}>
+          <div className={samplesClassName}>
             <FloatWrapSample className="float:left" label="left" />
             <FloatWrapSample className="float:right" label="right" />
           </div>
@@ -253,7 +247,7 @@ const floatExampleGroups: readonly StandardGeneratedExampleGroup[] = [
       {
         key: "float-logical-shorthands",
         node: (
-          <div style={floatSamples}>
+          <div className={samplesClassName}>
             <FloatWrapSample className="float:start" label="start" />
             <FloatWrapSample className="float:end" dir="rtl" label="end" />
           </div>
@@ -268,7 +262,7 @@ const floatExampleGroups: readonly StandardGeneratedExampleGroup[] = [
       {
         key: "float-logical-keywords",
         node: (
-          <div style={floatSamples}>
+          <div className={samplesClassName}>
             <FloatWrapSample className="float:inline-start" dir="rtl" label="inline-start" />
             <FloatWrapSample className="float:inline-end" label="inline-end" />
           </div>
@@ -283,11 +277,8 @@ const floatExampleGroups: readonly StandardGeneratedExampleGroup[] = [
   },
 ];
 
-const clearSamples: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 10, alignItems: "flex-start" };
-const clearSample: CSSProperties = { display: "grid", gap: 6, flex: "1 1 245px", minWidth: 0 };
-const clearSampleLabel: CSSProperties = { margin: 0, fontSize: 12, color: "color-mix(in oklab, currentColor 58%, transparent)", overflowWrap: "anywhere", wordBreak: "break-word" };
-const clearSurface: CSSProperties = { ...frame, minHeight: 136, padding: 12, overflow: "auto", boxSizing: "border-box", lineHeight: 1.45, unicodeBidi: "plaintext" };
-const clearLine: CSSProperties = { margin: "8px 0 0", padding: "6px 8px", background: "color-mix(in oklab, #0f766e 10%, transparent)", border: "1px solid color-mix(in oklab, #0f766e 42%, transparent)", color: "#134e4a", fontWeight: 650 };
+const clearSampleClassName = "d:grid gap:[6px] flex:[1_1_245px] min-w:0 max-w:full";
+const clearLineClassName = "m:[8px_0_0] p-y:[6px] p-x:2x bg-color:[color-mix(in_oklab,#0f766e_10%,transparent)] border-width:1 border-style:solid border-color:[color-mix(in_oklab,#0f766e_42%,transparent)] text-color:[#134e4a] font-weight:[650]";
 
 function ClearToken({ className }: { className: string }) {
   return <TokenLabel>{className}</TokenLabel>;
@@ -295,31 +286,31 @@ function ClearToken({ className }: { className: string }) {
 
 function ClearSample({ className, dir = "ltr", floats, label }: { className: string; dir?: "ltr" | "rtl"; floats: readonly { className: string; label: string }[]; label: string }) {
   return (
-    <div style={clearSample}>
-      <p style={clearSampleLabel}>
+    <div className={clearSampleClassName}>
+      <p className={sampleLabelClassName}>
         <ClearToken className={className} />
       </p>
-      <div dir={dir} style={clearSurface}>
-        <span dir="ltr" style={{ display: "block", marginBottom: 6, fontSize: 11.5, color: "color-mix(in oklab, currentColor 55%, transparent)" }}>
+      <div dir={dir} className={`${surfaceClassName} min-h:[136px] p:3x line-height:[1.45] unicode-bidi:plaintext`}>
+        <span dir="ltr" className={mutedLabelClassName}>
           dir={dir}
         </span>
         {floats.map((item) => {
           const isEnd = item.className.includes("right") || item.className.endsWith(":end") || item.className.endsWith("inline-end");
-          const margin = isEnd ? { marginInlineStart: 8 } : { marginInlineEnd: 8 };
+          const marginClassName = isEnd ? "m-s:2x" : "m-e:2x";
 
           return (
-            <span key={item.className} className={item.className} style={{ ...box, ...margin, marginBlockEnd: 6 }}>
+            <span key={item.className} className={`${item.className} ${boxClassName} ${marginClassName} m-b:[6px]`}>
               {item.label}
             </span>
           );
         })}
-        <p dir="ltr" style={{ margin: 0 }}>
+        <p dir="ltr" className="m:0">
           Text before the clearing box wraps beside the floated sibling.
         </p>
-        <div className={className} style={clearLine}>
+        <div className={`${className} ${clearLineClassName}`} data-clear-target={className}>
           {label}
         </div>
-        <p dir="ltr" style={{ margin: "6px 0 0", fontSize: 12.5, color: "color-mix(in oklab, currentColor 58%, transparent)" }}>
+        <p dir="ltr" className="m:[6px_0_0] font-size:[12.5px] text-color:[color-mix(in_oklab,currentColor_58%,transparent)]">
           Following content starts after the clear decision.
         </p>
       </div>
@@ -335,7 +326,7 @@ const clearExampleGroups: readonly StandardGeneratedExampleGroup[] = [
       {
         key: "clear-physical",
         node: (
-          <div style={clearSamples}>
+          <div className={samplesClassName}>
             <ClearSample className="clear:left" floats={[{ className: "float:left", label: "left float" }]} label="clear:left" />
             <ClearSample className="clear:right" floats={[{ className: "float:right", label: "right float" }]} label="clear:right" />
             <ClearSample
@@ -358,7 +349,7 @@ const clearExampleGroups: readonly StandardGeneratedExampleGroup[] = [
       {
         key: "clear-logical-shorthands",
         node: (
-          <div style={clearSamples}>
+          <div className={samplesClassName}>
             <ClearSample className="clear:start" floats={[{ className: "float:start", label: "start float" }]} label="clear:start" />
             <ClearSample className="clear:end" dir="rtl" floats={[{ className: "float:end", label: "end float" }]} label="clear:end" />
           </div>
@@ -373,7 +364,7 @@ const clearExampleGroups: readonly StandardGeneratedExampleGroup[] = [
       {
         key: "clear-logical-keywords",
         node: (
-          <div style={clearSamples}>
+          <div className={samplesClassName}>
             <ClearSample className="clear:inline-start" dir="rtl" floats={[{ className: "float:inline-start", label: "inline-start float" }]} label="clear:inline-start" />
             <ClearSample className="clear:inline-end" floats={[{ className: "float:inline-end", label: "inline-end float" }]} label="clear:inline-end" />
           </div>
@@ -388,10 +379,7 @@ const clearExampleGroups: readonly StandardGeneratedExampleGroup[] = [
   },
 ];
 
-const visibilitySamples: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 10, alignItems: "flex-start" };
-const visibilitySample: CSSProperties = { display: "grid", gap: 6, flex: "1 1 220px", minWidth: 0 };
-const visibilitySampleLabel: CSSProperties = { margin: 0, fontSize: 12, color: "color-mix(in oklab, currentColor 58%, transparent)", overflowWrap: "anywhere", wordBreak: "break-word" };
-const visibilitySurface: CSSProperties = { ...frame, minHeight: 74, padding: 12, overflow: "auto", boxSizing: "border-box" };
+const visibilitySampleClassName = "d:grid gap:[6px] flex:[1_1_220px] min-w:0 max-w:full";
 
 function VisibilityToken({ className }: { className: string }) {
   return <TokenLabel>{className}</TokenLabel>;
@@ -399,16 +387,16 @@ function VisibilityToken({ className }: { className: string }) {
 
 function VisibilityInlineSample({ className, target = "target" }: { className: string; target?: string }) {
   return (
-    <div style={visibilitySample}>
-      <p style={visibilitySampleLabel}>
+    <div className={visibilitySampleClassName}>
+      <p className={sampleLabelClassName}>
         <VisibilityToken className={className} />
       </p>
-      <div style={{ ...visibilitySurface, display: "flex", gap: 8, alignItems: "center" }}>
-        <span style={box}>before</span>
-        <span className={className} style={box}>
+      <div className={`${surfaceClassName} min-h:[74px] p:3x d:flex gap:2x align-items:center`}>
+        <span className={boxClassName}>before</span>
+        <span className={`${className} ${boxClassName}`} data-visibility-target={className}>
           {target}
         </span>
-        <span style={box}>after</span>
+        <span className={boxClassName}>after</span>
       </div>
     </div>
   );
@@ -416,21 +404,21 @@ function VisibilityInlineSample({ className, target = "target" }: { className: s
 
 function VisibilityCollapseSample({ className }: { className: string }) {
   return (
-    <div style={visibilitySample}>
-      <p style={visibilitySampleLabel}>
+    <div className={visibilitySampleClassName}>
+      <p className={sampleLabelClassName}>
         <VisibilityToken className={className} />
       </p>
-      <div style={visibilitySurface}>
-        <table style={{ borderCollapse: "collapse", minWidth: 180 }}>
+      <div className={`${surfaceClassName} min-h:[74px] p:3x`}>
+        <table className="border-collapse:collapse min-w:[180px]" data-visibility-table={className}>
           <tbody>
             <tr>
-              <td style={box}>row 1</td>
+              <td className={boxClassName}>row 1</td>
             </tr>
             <tr className={className}>
-              <td style={box}>row 2</td>
+              <td className={boxClassName}>row 2</td>
             </tr>
             <tr>
-              <td style={box}>row 3</td>
+              <td className={boxClassName}>row 3</td>
             </tr>
           </tbody>
         </table>
@@ -447,7 +435,7 @@ const visibilityExampleGroups: readonly StandardGeneratedExampleGroup[] = [
       {
         key: "visibility-keywords",
         node: (
-          <div style={visibilitySamples}>
+          <div className={samplesClassName}>
             <VisibilityInlineSample className="vis:visible" target="visible" />
             <VisibilityInlineSample className="vis:hidden" target="hidden" />
           </div>
@@ -462,10 +450,9 @@ const visibilityExampleGroups: readonly StandardGeneratedExampleGroup[] = [
   },
 ];
 
-const positionSamples: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 10, alignItems: "flex-start" };
-const positionSample: CSSProperties = { display: "grid", gap: 6, flex: "1 1 230px", minWidth: 0 };
-const positionSampleLabel: CSSProperties = { margin: 0, display: "flex", flexWrap: "wrap", gap: 4, alignItems: "center", fontSize: 12, color: "color-mix(in oklab, currentColor 58%, transparent)", overflowWrap: "anywhere", wordBreak: "break-word" };
-const positionSurface: CSSProperties = { ...frame, minHeight: 92, padding: 12, overflow: "hidden", boxSizing: "border-box" };
+const positionSampleClassName = "d:grid gap:[6px] flex:[1_1_230px] min-w:0 max-w:full";
+const positionSampleLabelClassName = `${sampleLabelClassName} d:flex flex-wrap:wrap gap:1x align-items:center`;
+const positionSurfaceClassName = `${demoCompactFrameClassName} box-sizing:border-box overflow:hidden`;
 
 function PositionToken({ className }: { className: string }) {
   return <TokenLabel>{className}</TokenLabel>;
@@ -473,7 +460,7 @@ function PositionToken({ className }: { className: string }) {
 
 function PositionTokenRow({ tokens }: { tokens: readonly string[] }) {
   return (
-    <p style={positionSampleLabel}>
+    <p className={positionSampleLabelClassName}>
       {tokens.map((token) => (
         <PositionToken key={token} className={token} />
       ))}
@@ -483,14 +470,14 @@ function PositionTokenRow({ tokens }: { tokens: readonly string[] }) {
 
 function PositionFlowSample({ className, label }: { className: string; label: string }) {
   return (
-    <div style={positionSample}>
+    <div className={positionSampleClassName}>
       <PositionTokenRow tokens={[className, "i-t:1x", "i-l:2x"]} />
-      <div style={{ ...positionSurface, minHeight: 86, display: "flex", gap: 8, alignItems: "center" }}>
-        <span style={{ ...box, opacity: 0.52 }}>before</span>
-        <span className={`${className} i-t:1x i-l:2x`} style={box}>
+      <div className={`${positionSurfaceClassName} min-h:[86px] p:3x d:flex gap:2x align-items:center`}>
+        <span className={`${boxClassName} opacity:52`}>before</span>
+        <span className={`${className} i-t:1x i-l:2x ${boxClassName}`} data-position-flow={className}>
           {label}
         </span>
-        <span style={{ ...box, opacity: 0.52 }}>after</span>
+        <span className={`${boxClassName} opacity:52`}>after</span>
       </div>
     </div>
   );
@@ -498,16 +485,12 @@ function PositionFlowSample({ className, label }: { className: string; label: st
 
 function PositionCornerSample({ containerClassName, childClassName }: { containerClassName: string; childClassName: string }) {
   return (
-    <div style={positionSample}>
+    <div className={positionSampleClassName}>
       <PositionTokenRow tokens={[containerClassName, childClassName, "i-t:2x", "i-r:2x"]} />
-      <div className={containerClassName} style={{ ...positionSurface, minHeight: 104 }}>
-        <span style={{ fontSize: 11.5, color: "color-mix(in oklab, currentColor 55%, transparent)" }}>containing block</span>
-        <span className={`${childClassName} i-t:2x i-r:2x z-index:10`} style={box}>
-          top-right
-        </span>
-        <span className={`${childClassName} i-b:2x i-l:2x z-index:10`} style={box}>
-          bottom-left
-        </span>
+      <div className={`${containerClassName} ${positionSurfaceClassName} min-h:[104px] p:3x`} data-position-corner-context={containerClassName}>
+        <span className="font-size:[11.5px] text-color:[color-mix(in_oklab,currentColor_55%,transparent)]">containing block</span>
+        <span className={`${childClassName} i-t:2x i-r:2x z-index:10 ${boxClassName}`}>top-right</span>
+        <span className={`${childClassName} i-b:2x i-l:2x z-index:10 ${boxClassName}`}>bottom-left</span>
       </div>
     </div>
   );
@@ -515,11 +498,11 @@ function PositionCornerSample({ containerClassName, childClassName }: { containe
 
 function PositionFixedSample({ className }: { className: string }) {
   return (
-    <div style={positionSample}>
+    <div className={positionSampleClassName}>
       <PositionTokenRow tokens={[className, "i-t:2x", "i-r:2x"]} />
-      <div style={{ ...positionSurface, minHeight: 96, position: "relative", transform: "translateZ(0)" }}>
-        <span style={{ fontSize: 11.5, color: "color-mix(in oklab, currentColor 55%, transparent)" }}>transformed viewport</span>
-        <span className={`${className} i-t:2x i-r:2x z-index:10`} style={box}>
+      <div className={`${positionSurfaceClassName} relative transform:[translateZ(0)] min-h:[96px] p:3x`} data-position-fixed-context="transformed-containing-block">
+        <span className="font-size:[11.5px] text-color:[color-mix(in_oklab,currentColor_55%,transparent)]">transformed containing block</span>
+        <span className={`${className} i-t:2x i-r:2x z-index:10 ${boxClassName}`} data-position-fixed-target={className}>
           fixed
         </span>
       </div>
@@ -529,15 +512,15 @@ function PositionFixedSample({ className }: { className: string }) {
 
 function PositionStickySample({ className }: { className: string }) {
   return (
-    <div style={positionSample}>
+    <div className={positionSampleClassName}>
       <PositionTokenRow tokens={[className, "i-t:0"]} />
-      <div style={{ ...positionSurface, height: 128, overflow: "auto", padding: 0 }}>
-        <div className={`${className} i-t:0 z-index:10`} style={box}>
+      <div className={`${demoCompactFrameClassName} box-sizing:border-box h:[128px] overflow:auto overscroll-y:contain scrollbar-width:thin`} data-position-sticky-scroll={className}>
+        <div className={`${className} i-t:0 z-index:10 ${boxClassName}`} data-position-sticky-target={className}>
           sticky header
         </div>
-        <div style={{ padding: 8, display: "grid", gap: 6 }}>
+        <div className="p:2x d:grid gap:[6px]">
           {Array.from({ length: 7 }, (_, i) => (
-            <div key={i} style={{ ...box, background: "#2dd4bf" }}>
+            <div key={i} className={`${boxClassName} bg-color:[#2dd4bf]`}>
               row {i + 1}
             </div>
           ))}
@@ -555,7 +538,7 @@ const positionExampleGroups: readonly StandardGeneratedExampleGroup[] = [
       {
         key: "position-flow",
         node: (
-          <div style={positionSamples}>
+          <div className={samplesClassName}>
             <PositionFlowSample className="position:static" label="static" />
             <PositionFlowSample className="position:relative" label="relative" />
           </div>
@@ -580,7 +563,7 @@ const positionExampleGroups: readonly StandardGeneratedExampleGroup[] = [
       {
         key: "position-layered",
         node: (
-          <div style={positionSamples}>
+          <div className={samplesClassName}>
             <PositionFixedSample className="position:fixed" />
             <PositionStickySample className="position:sticky" />
           </div>
@@ -595,7 +578,7 @@ const positionExampleGroups: readonly StandardGeneratedExampleGroup[] = [
       {
         key: "position-bare",
         node: (
-          <div style={positionSamples}>
+          <div className={samplesClassName}>
             <PositionCornerSample containerClassName="relative" childClassName="absolute" />
             <PositionStickySample className="sticky" />
           </div>
@@ -605,16 +588,15 @@ const positionExampleGroups: readonly StandardGeneratedExampleGroup[] = [
   },
 ];
 
-const zIndexSample: CSSProperties = { display: "grid", gap: 6, flex: "1 1 260px", minWidth: 0 };
-const zIndexSampleLabel: CSSProperties = { margin: 0, display: "flex", flexWrap: "wrap", gap: 4, alignItems: "center", fontSize: 12, color: "color-mix(in oklab, currentColor 58%, transparent)", overflowWrap: "anywhere", wordBreak: "break-word" };
-const zIndexSurface: CSSProperties = { ...frame, minHeight: 156, padding: 12, overflow: "hidden", boxSizing: "border-box", position: "relative", isolation: "isolate" };
-const zIndexGuide: CSSProperties = { position: "absolute", inset: "42px 16px 28px", border: "1px dashed color-mix(in oklab, currentColor 22%, transparent)", background: "color-mix(in oklab, currentColor 4%, transparent)" };
-const zIndexLayer: CSSProperties = { ...box, minWidth: 78, textAlign: "center", boxShadow: "0 10px 22px rgb(15 23 42 / 0.18)", border: "1px solid rgb(255 255 255 / 0.24)" };
+const zIndexSampleClassName = "d:grid gap:[6px] flex:[1_1_260px] min-w:0 max-w:full";
+const zIndexSurfaceClassName = `${demoCompactFrameClassName} min-h:[156px] p:3x overflow:hidden box-sizing:border-box relative isolation:isolate`;
+const zIndexLayerClassName = `${boxClassName} min-w:[78px] text-align:center box-shadow:[0_10px_22px_rgb(15_23_42_/_0.18)] border-width:1 border-style:solid border-color:[rgb(255_255_255_/_0.24)]`;
 
 type ZIndexLayer = {
   className: string;
   label: string;
-  style: CSSProperties;
+  positionClassName: string;
+  toneClassName: string;
 };
 
 function ZIndexToken({ className }: { className: string }) {
@@ -623,7 +605,7 @@ function ZIndexToken({ className }: { className: string }) {
 
 function ZIndexTokenRow({ tokens }: { tokens: readonly string[] }) {
   return (
-    <p style={zIndexSampleLabel}>
+    <p className={positionSampleLabelClassName}>
       {tokens.map((token) => (
         <ZIndexToken key={token} className={token} />
       ))}
@@ -631,21 +613,41 @@ function ZIndexTokenRow({ tokens }: { tokens: readonly string[] }) {
   );
 }
 
-function ZIndexStackSample({ layers, surfaceStyle }: { layers: readonly ZIndexLayer[]; surfaceStyle?: CSSProperties }) {
+function ZIndexStackSample({ layers, variables }: { layers: readonly ZIndexLayer[]; variables?: CSSProperties }) {
   return (
-    <div style={zIndexSample}>
+    <div className={zIndexSampleClassName}>
       <ZIndexTokenRow tokens={layers.map((layer) => layer.className)} />
-      <div className="relative" style={{ ...zIndexSurface, ...surfaceStyle }}>
-        <span style={{ position: "absolute", top: 12, left: 12, fontSize: 11.5, color: "color-mix(in oklab, currentColor 55%, transparent)" }}>same stacking context</span>
-        <span aria-hidden="true" style={zIndexGuide} />
-        <span className="absolute z-index:auto" style={{ ...zIndexLayer, top: 54, left: 20, background: "#64748b" }}>
+      <div className={zIndexSurfaceClassName} data-z-index-context="isolated" style={variables}>
+        <span className="absolute i-t:3x i-l:3x font-size:[11.5px] text-color:[color-mix(in_oklab,currentColor_55%,transparent)]">same stacking context</span>
+        <span aria-hidden="true" className="absolute i-t:[42px] i-r:[16px] i-b:[28px] i-l:[16px] border-width:1 border-style:dashed border-color:[color-mix(in_oklab,currentColor_22%,transparent)] bg-color:[color-mix(in_oklab,currentColor_4%,transparent)]" />
+        <span className={`absolute z-index:auto i-t:[54px] i-l:[20px] bg-color:[#64748b] ${zIndexLayerClassName}`} data-z-index-stack="z-index:auto">
           baseline
         </span>
         {layers.map((layer) => (
-          <span key={layer.className} className={`absolute ${layer.className}`} style={{ ...zIndexLayer, ...layer.style }}>
+          <span key={layer.className} className={`absolute ${layer.className} ${layer.positionClassName} ${layer.toneClassName} ${zIndexLayerClassName}`} data-z-index-stack={layer.className}>
             {layer.label}
           </span>
         ))}
+      </div>
+    </div>
+  );
+}
+
+function ZIndexCascadeSample() {
+  const tokens = ["z-index:inherit", "z-index:initial", "z-index:revert", "z-index:revert-layer", "z-index:unset"] as const;
+
+  return (
+    <div className={zIndexSampleClassName}>
+      <ZIndexTokenRow tokens={tokens} />
+      <div className={`${demoCompactFrameClassName} min-h:[156px] p:3x d:grid gap:2x align-content:start overflow:auto`}>
+        <p className="m:0 font-size:[12px] text-color:[color-mix(in_oklab,currentColor_58%,transparent)]">Cascade keywords resolve from this parent or the cascade. They do not imply a different painted overlap by themselves.</p>
+        <div className="z-index:12 d:flex flex-wrap:wrap gap:2x">
+          {tokens.map((token) => (
+            <span key={token} className={`${token} ${boxClassName} min-w:[86px] text-align:center`} data-z-index-cascade={token} data-example-mode="cascade-reference">
+              {token.slice("z-index:".length)}
+            </span>
+          ))}
+        </div>
       </div>
     </div>
   );
@@ -672,9 +674,9 @@ const zIndexExampleGroups: readonly StandardGeneratedExampleGroup[] = [
         node: (
           <ZIndexStackSample
             layers={[
-              { className: "z-index:1", label: "z-index:1", style: { top: 64, left: 88, background: "#14b8a6" } },
-              { className: "z-index:10", label: "z-index:10", style: { top: 82, left: 146, background: "#0f766e" } },
-              { className: "z-index:100", label: "z-index:100", style: { top: 100, left: 204, background: "#134e4a" } },
+              { className: "z-index:1", label: "z-index:1", positionClassName: "i-t:[64px] i-l:[88px]", toneClassName: "bg-color:[#14b8a6]" },
+              { className: "z-index:10", label: "z-index:10", positionClassName: "i-t:[82px] i-l:[146px]", toneClassName: "bg-color:[#0f766e]" },
+              { className: "z-index:100", label: "z-index:100", positionClassName: "i-t:[100px] i-l:[204px]", toneClassName: "bg-color:[#134e4a]" },
             ]}
           />
         ),
@@ -690,8 +692,8 @@ const zIndexExampleGroups: readonly StandardGeneratedExampleGroup[] = [
         node: (
           <ZIndexStackSample
             layers={[
-              { className: "z-index:-1", label: "z-index:-1", style: { top: 76, left: 92, background: "#334155" } },
-              { className: "z-index:auto", label: "z-index:auto", style: { top: 96, left: 150, background: "#0f766e" } },
+              { className: "z-index:-1", label: "z-index:-1", positionClassName: "i-t:[76px] i-l:[92px]", toneClassName: "bg-color:[#334155]" },
+              { className: "z-index:auto", label: "z-index:auto", positionClassName: "i-t:[96px] i-l:[150px]", toneClassName: "bg-color:[#0f766e]" },
             ]}
           />
         ),
@@ -706,11 +708,11 @@ const zIndexExampleGroups: readonly StandardGeneratedExampleGroup[] = [
         key: "z-index-authored",
         node: (
           <ZIndexStackSample
-            surfaceStyle={{ "--layer": 20 } as CSSProperties}
+            variables={{ "--layer": 20 } as CSSProperties}
             layers={[
-              { className: "z-index:5", label: "z-index:5", style: { top: 70, left: 92, background: "#0ea5e9" } },
-              { className: "z-index:[5]", label: "z-index:[5]", style: { top: 88, left: 150, background: "#0284c7" } },
-              { className: "z-index:$layer", label: "z-index:$layer", style: { top: 106, left: 208, background: "#0f766e" } },
+              { className: "z-index:5", label: "z-index:5", positionClassName: "i-t:[70px] i-l:[92px]", toneClassName: "bg-color:[#0ea5e9]" },
+              { className: "z-index:[5]", label: "z-index:[5]", positionClassName: "i-t:[88px] i-l:[150px]", toneClassName: "bg-color:[#0284c7]" },
+              { className: "z-index:$layer", label: "z-index:$layer", positionClassName: "i-t:[106px] i-l:[208px]", toneClassName: "bg-color:[#0f766e]" },
             ]}
           />
         ),
@@ -723,18 +725,7 @@ const zIndexExampleGroups: readonly StandardGeneratedExampleGroup[] = [
     samples: [
       {
         key: "z-index-globals",
-        node: (
-          <ZIndexStackSample
-            surfaceStyle={{ zIndex: 12 }}
-            layers={[
-              { className: "z-index:inherit", label: "inherit", style: { top: 58, left: 54, background: "#0f766e" } },
-              { className: "z-index:initial", label: "initial", style: { top: 82, left: 116, background: "#64748b" } },
-              { className: "z-index:revert", label: "revert", style: { top: 106, left: 172, background: "#475569" } },
-              { className: "z-index:revert-layer", label: "revert-layer", style: { top: 58, left: 238, background: "#334155" } },
-              { className: "z-index:unset", label: "unset", style: { top: 116, left: 300, background: "#134e4a" } },
-            ]}
-          />
-        ),
+        node: <ZIndexCascadeSample />,
       },
     ],
   },
@@ -817,9 +808,7 @@ export function ZIndexDemo() {
   );
 }
 
-const overlaySamples: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 10, alignItems: "flex-start" };
-const overlaySample: CSSProperties = { display: "grid", gap: 6, flex: "1 1 320px", minWidth: 0 };
-const overlaySampleLabel: CSSProperties = { margin: 0, display: "flex", flexWrap: "wrap", gap: 4, alignItems: "center", fontSize: 12, color: "color-mix(in oklab, currentColor 58%, transparent)", overflowWrap: "anywhere", wordBreak: "break-word" };
+const overlaySampleClassName = "d:grid gap:[6px] flex:[1_1_320px] min-w:0 max-w:full";
 
 function OverlayToken({ className }: { className: string }) {
   return <TokenLabel>{className}</TokenLabel>;
@@ -827,7 +816,7 @@ function OverlayToken({ className }: { className: string }) {
 
 function OverlayTokenRow({ tokens }: { tokens: readonly string[] }) {
   return (
-    <p style={overlaySampleLabel}>
+    <p className={positionSampleLabelClassName}>
       {tokens.map((token) => (
         <OverlayToken key={token} className={token} />
       ))}
@@ -835,49 +824,18 @@ function OverlayTokenRow({ tokens }: { tokens: readonly string[] }) {
   );
 }
 
-function OverlayLayerSample({ className, panelStyle, state, supporting, tokens = [className] }: { className: string; panelStyle?: CSSProperties; state: "closing" | "removed"; supporting: string; tokens?: readonly string[] }) {
-  const isClosing = state === "closing";
-
+function OverlayLayerSample({ className, supporting, tokens = [className], variables }: { className: string; supporting: string; tokens?: readonly string[]; variables?: CSSProperties }) {
   return (
-    <div style={overlaySample}>
+    <div className={overlaySampleClassName}>
       <OverlayTokenRow tokens={tokens} />
-      <div style={{ ...frame, position: "relative", minHeight: 172, overflow: "hidden", display: "grid", gridTemplateColumns: "minmax(0, 1fr) 132px", gap: 12, alignItems: "stretch" }}>
-        <div style={{ display: "grid", gap: 7, alignContent: "start", minWidth: 0 }}>
-          <div style={{ height: 10, width: "68%", borderRadius: 2, background: "color-mix(in oklab, currentColor 16%, transparent)" }} />
-          <div style={{ height: 10, width: "92%", borderRadius: 2, background: "color-mix(in oklab, currentColor 10%, transparent)" }} />
-          <div style={{ height: 10, width: "78%", borderRadius: 2, background: "color-mix(in oklab, currentColor 10%, transparent)" }} />
-          <span style={{ ...box, width: "fit-content", marginTop: 8 }}>open popover</span>
-          <p style={{ margin: "8px 0 0", fontSize: 12, color: "color-mix(in oklab, currentColor 58%, transparent)" }}>{supporting}</p>
+      <article className={`${demoCompactFrameClassName} box-sizing:border-box min-h:[172px] p:3x d:grid gap:2x align-content:start overflow:auto`} data-overlay-fallback={className} data-example-mode="ordinary-flow-fallback">
+        <strong className="font-size:[12.5px]">Static top-layer reference</strong>
+        <div className={`${className} ${boxClassName} min-h:[54px] d:grid place-items:center text-align:center`} data-overlay-target={className} style={variables}>
+          declared {className}
         </div>
-
-        <div style={{ position: "relative", minHeight: 132, border: "1px solid color-mix(in oklab, currentColor 12%, transparent)", background: "color-mix(in oklab, currentColor 4%, transparent)" }}>
-          {isClosing ? <div style={{ position: "absolute", inset: 0, background: "rgb(15 23 42 / 0.28)" }} /> : null}
-          <div
-            className={className}
-            style={{
-              position: "absolute",
-              insetInline: 14,
-              top: isClosing ? 26 : 70,
-              minHeight: 74,
-              display: "grid",
-              alignContent: "center",
-              justifyItems: "center",
-              gap: 4,
-              padding: 12,
-              border: "1px solid color-mix(in oklab, #0f766e 58%, currentColor)",
-              background: isClosing ? "#f8fafc" : "color-mix(in oklab, currentColor 8%, transparent)",
-              color: isClosing ? "#111827" : "color-mix(in oklab, currentColor 45%, transparent)",
-              boxShadow: isClosing ? "0 18px 38px rgb(15 23 42 / 0.24)" : "none",
-              opacity: isClosing ? 1 : 0.54,
-              outline: isClosing ? "3px solid rgb(20 184 166 / 0.22)" : "1px dashed color-mix(in oklab, currentColor 22%, transparent)",
-              ...panelStyle,
-            }}
-          >
-            <strong style={{ fontSize: 12.5 }}>{isClosing ? "top-layer panel" : "no overlay panel"}</strong>
-            <span style={{ fontSize: 11.5 }}>{isClosing ? "discrete exit" : "removed immediately"}</span>
-          </div>
-        </div>
-      </div>
+        <p className="m:0 font-size:[12px] line-height:[1.45] text-color:[color-mix(in_oklab,currentColor_58%,transparent)]">{supporting}</p>
+        <p className="m:0 font-size:[12px] line-height:[1.45] text-color:[#0f766e]">A visible difference requires a real dialog or popover entering or leaving the top layer through a discrete transition.</p>
+      </article>
     </div>
   );
 }
@@ -886,24 +844,24 @@ function OverlayGlobalKeywordsSample() {
   const tokens = ["overlay:inherit", "overlay:initial", "overlay:revert", "overlay:revert-layer", "overlay:unset"] as const;
 
   return (
-    <div style={overlaySample}>
+    <div className={overlaySampleClassName}>
       <OverlayTokenRow tokens={tokens} />
-      <div style={{ ...frame, minHeight: 136, display: "grid", gap: 8, alignContent: "start", overflow: "auto" }}>
-        <p style={{ margin: 0, fontSize: 12, color: "color-mix(in oklab, currentColor 58%, transparent)" }}>Cascade keywords choose where the overlay value comes from while keeping the same top-layer transition surface.</p>
-        <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-          <span className="overlay:inherit" style={{ ...box, minWidth: 86, textAlign: "center" }}>
+      <div className={`${demoCompactFrameClassName} min-h:[136px] p:3x d:grid gap:2x align-content:start overflow:auto`}>
+        <p className="m:0 font-size:[12px] text-color:[color-mix(in_oklab,currentColor_58%,transparent)]">Cascade keywords choose where the overlay value comes from. They do not create a top-layer lifecycle or visible transition on these ordinary elements.</p>
+        <div className="d:flex flex-wrap:wrap gap:2x">
+          <span className={`overlay:inherit ${boxClassName} min-w:[86px] text-align:center`} data-overlay-fallback="overlay:inherit" data-example-mode="ordinary-flow-fallback">
             inherit
           </span>
-          <span className="overlay:initial" style={{ ...box, minWidth: 86, textAlign: "center" }}>
+          <span className={`overlay:initial ${boxClassName} min-w:[86px] text-align:center`} data-overlay-fallback="overlay:initial" data-example-mode="ordinary-flow-fallback">
             initial
           </span>
-          <span className="overlay:revert" style={{ ...box, minWidth: 86, textAlign: "center" }}>
+          <span className={`overlay:revert ${boxClassName} min-w:[86px] text-align:center`} data-overlay-fallback="overlay:revert" data-example-mode="ordinary-flow-fallback">
             revert
           </span>
-          <span className="overlay:revert-layer" style={{ ...box, minWidth: 86, textAlign: "center" }}>
+          <span className={`overlay:revert-layer ${boxClassName} min-w:[86px] text-align:center`} data-overlay-fallback="overlay:revert-layer" data-example-mode="ordinary-flow-fallback">
             revert-layer
           </span>
-          <span className="overlay:unset" style={{ ...box, minWidth: 86, textAlign: "center" }}>
+          <span className={`overlay:unset ${boxClassName} min-w:[86px] text-align:center`} data-overlay-fallback="overlay:unset" data-example-mode="ordinary-flow-fallback">
             unset
           </span>
         </div>
@@ -922,10 +880,13 @@ const overlayExampleGroups: readonly StandardGeneratedExampleGroup[] = [
       {
         key: "overlay-keywords",
         node: (
-          <div style={overlaySamples}>
-            <OverlayLayerSample className="overlay:auto" state="closing" supporting="The page stays dimmed while the panel finishes its exit." />
-            <OverlayLayerSample className="overlay:none" state="removed" supporting="The page returns to normal immediately because no overlay exit state is kept." />
-          </div>
+          <>
+            <div className={samplesClassName}>
+              <OverlayLayerSample className="overlay:auto" supporting="auto preserves top-layer representation only while an actual discrete exit transition is running." />
+              <OverlayLayerSample className="overlay:none" supporting="none does not preserve that top-layer representation during an actual discrete exit transition." />
+            </div>
+            <BrowserGatedNote>Static preview: overlay needs a real top-layer lifecycle. These ordinary-flow cards keep the classes inspectable without pretending that a dialog or popover is closing.</BrowserGatedNote>
+          </>
         ),
       },
     ],
@@ -937,9 +898,9 @@ const overlayExampleGroups: readonly StandardGeneratedExampleGroup[] = [
       {
         key: "overlay-authored",
         node: (
-          <div style={overlaySamples}>
-            <OverlayLayerSample className="overlay:[auto]" state="closing" supporting="Bracket syntax emits the exact auto value for the discrete overlay exit." />
-            <OverlayLayerSample className="overlay:$overlay" panelStyle={{ "--overlay": "auto" } as CSSProperties} state="closing" supporting="The custom property resolves to auto, so the panel remains represented during exit." />
+          <div className={samplesClassName}>
+            <OverlayLayerSample className="overlay:[auto]" supporting="Bracket syntax emits the exact auto value for use in a real top-layer transition." />
+            <OverlayLayerSample className="overlay:$overlay" variables={{ "--overlay": "auto" } as CSSProperties} supporting="The custom property resolves to auto for a real top-layer transition." />
           </div>
         ),
       },

@@ -1,7 +1,77 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
 import { AnchorNameDemo, AnchorScopeDemo, PositionAnchorDemo, PositionAreaDemo, PositionTryDemo, PositionVisibilityDemo } from "./AnchorPositioningDemos";
-import { OverlayDemo, VisibilityDemo, ZIndexDemo } from "./PositioningContextDemos";
+import { BoxSizingDemo, ClearDemo, DisplayDemo, FloatDemo, OverlayDemo, PositionDemo, VisibilityDemo, ZIndexDemo } from "./PositioningContextDemos";
+
+function countOccurrences(source: string, needle: string) {
+  return source.split(needle).length - 1;
+}
+
+describe("DisplayDemo", () => {
+  it("uses live display contexts with TeaCSS classes only", () => {
+    const html = renderToStaticMarkup(<DisplayDemo />);
+
+    expect(html.includes('data-display-surface="d:flex"')).toEqual(true);
+    expect(html.includes('data-display-surface="d:grid"')).toEqual(true);
+    expect(html.includes("grid-columns:[repeat(3,minmax(0,1fr))]")).toEqual(true);
+    expect(html.includes('data-display-target="d:inline-block"')).toEqual(true);
+    expect(html.includes('data-display-target="d:none"')).toEqual(true);
+    expect(html.includes(" style=")).toEqual(false);
+  });
+});
+
+describe("BoxSizingDemo", () => {
+  it("compares actual outer widths without inline geometry", () => {
+    const html = renderToStaticMarkup(<BoxSizingDemo />);
+
+    expect(html.includes('data-box-sizing-target="box-sizing:border"')).toEqual(true);
+    expect(html.includes('data-box-sizing-target="box-sizing:content"')).toEqual(true);
+    expect(html.includes("w:[160px]")).toEqual(true);
+    expect(html.includes("border-width:4")).toEqual(true);
+    expect(html.includes(" style=")).toEqual(false);
+  });
+});
+
+describe("FloatDemo", () => {
+  it("uses real float contexts and logical margins", () => {
+    const html = renderToStaticMarkup(<FloatDemo />);
+
+    expect(html.includes('data-float-target="float:left"')).toEqual(true);
+    expect(html.includes('data-float-target="float:inline-start"')).toEqual(true);
+    expect(html.includes('data-float-surface="rtl"')).toEqual(true);
+    expect(html.includes("m-e:[10px]")).toEqual(true);
+    expect(html.includes("m-s:[10px]")).toEqual(true);
+    expect(html.includes(" style=")).toEqual(false);
+  });
+});
+
+describe("ClearDemo", () => {
+  it("clears actual preceding floats without hand-drawn offsets", () => {
+    const html = renderToStaticMarkup(<ClearDemo />);
+
+    expect(html.includes('data-clear-target="clear:left"')).toEqual(true);
+    expect(html.includes('data-clear-target="clear:both"')).toEqual(true);
+    expect(html.includes('data-clear-target="clear:inline-end"')).toEqual(true);
+    expect(html.includes("float:left")).toEqual(true);
+    expect(html.includes("float:right")).toEqual(true);
+    expect(html.includes(" style=")).toEqual(false);
+  });
+});
+
+describe("PositionDemo", () => {
+  it("uses real relative, absolute, fixed, and sticky contexts", () => {
+    const html = renderToStaticMarkup(<PositionDemo />);
+
+    expect(html.includes('data-position-flow="position:static"')).toEqual(true);
+    expect(html.includes('data-position-flow="position:relative"')).toEqual(true);
+    expect(html.includes('data-position-corner-context="position:relative"')).toEqual(true);
+    expect(html.includes('data-position-fixed-context="transformed-containing-block"')).toEqual(true);
+    expect(html.includes("transform:[translateZ(0)]")).toEqual(true);
+    expect(html.includes('data-position-sticky-scroll="position:sticky"')).toEqual(true);
+    expect(html.includes("overflow:auto")).toEqual(true);
+    expect(html.includes(" style=")).toEqual(false);
+  });
+});
 
 describe("ZIndexDemo", () => {
   it("organizes examples across z-index authoring forms", () => {
@@ -24,6 +94,10 @@ describe("ZIndexDemo", () => {
     expect(html.includes("z-index:revert")).toEqual(true);
     expect(html.includes("z-index:revert-layer")).toEqual(true);
     expect(html.includes("z-index:unset")).toEqual(true);
+    expect(html.includes('data-z-index-stack="z-index:100"')).toEqual(true);
+    expect(html.includes('data-z-index-cascade="z-index:inherit"')).toEqual(true);
+    expect(html.includes('data-example-mode="cascade-reference"')).toEqual(true);
+    expect(countOccurrences(html, " style=")).toEqual(1);
   });
 });
 
@@ -43,6 +117,13 @@ describe("OverlayDemo", () => {
     expect(html.includes("overlay:revert")).toEqual(true);
     expect(html.includes("overlay:revert-layer")).toEqual(true);
     expect(html.includes("overlay:unset")).toEqual(true);
+    expect(html.includes('data-overlay-fallback="overlay:auto"')).toEqual(true);
+    expect(html.includes('data-overlay-fallback="overlay:none"')).toEqual(true);
+    expect(html.includes('data-example-mode="ordinary-flow-fallback"')).toEqual(true);
+    expect(html.includes("Static preview: overlay needs a real top-layer lifecycle")).toEqual(true);
+    expect(html.includes("page stays dimmed")).toEqual(false);
+    expect(html.includes("top-layer panel")).toEqual(false);
+    expect(countOccurrences(html, " style=")).toEqual(1);
   });
 });
 
@@ -59,6 +140,9 @@ describe("VisibilityDemo", () => {
     expect(html.includes('class="visible"')).toEqual(false);
     expect(html.includes('class="invisible"')).toEqual(false);
     expect(html.includes('class="collapse"')).toEqual(false);
+    expect(html.includes('data-visibility-target="vis:hidden"')).toEqual(true);
+    expect(html.includes('data-visibility-table="vis:collapse"')).toEqual(true);
+    expect(html.includes(" style=")).toEqual(false);
   });
 });
 
