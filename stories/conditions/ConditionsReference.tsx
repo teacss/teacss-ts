@@ -7,6 +7,7 @@ import { DEFAULT_CONTAINERS } from "../../packages-presets/preset-standard/src/c
 import { DIRECTIONS, MEDIA_FEATURES } from "../../packages-presets/preset-standard/src/conditions/media";
 import { PSEUDO_CLASSES, PSEUDO_FUNCTIONS, STATE_ATTRS } from "../../packages-presets/preset-standard/src/conditions/pseudo";
 import { DemoCanvasWithReference, DemoSection } from "../_shared/DemoCanvas";
+import { conditionsReferenceSourceHint } from "./ConditionsReference.source";
 
 // A reference for the whole `@` condition axis. Most rows are sourced directly
 // from the live vocabulary maps (pseudo / media / direction / supports / breakpoints
@@ -184,7 +185,7 @@ export function ConditionsReference(): ReactNode {
       reference={reference}
     >
       <DemoSection label="bg-color:red-500@hover@md" note="A condition follows the utility it modifies. The control becomes red only when hover and @md both match; focus-visible provides the equivalent keyboard interaction.">
-        <span hidden data-source="bg-color:red-500@focus-visible@md text-color:white@hover@md text-color:white@focus-visible@md" />
+        <span hidden data-source={conditionsReferenceSourceHint} />
         <button
           type="button"
           data-condition-live=""
