@@ -1,12 +1,15 @@
-import { type CSSProperties, Fragment, type ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
-import { demoSampleGrid, demoFrame as frame, LabeledSample, TokenLabel, demoWrapRow as wrap } from "../_shared/DemoPrimitives";
+import { demoFrameClassName, demoSampleGridClassName, demoWrapRowClassName, LabeledSample, TokenLabel } from "../_shared/DemoPrimitives";
 import { type RuleGuidanceRow, type RuleReferenceGroup } from "../_shared/RuleTokenGallery";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups } from "../_shared/StandardStorySections";
 
-const chip = { padding: "8px 12px", borderRadius: 6, display: "inline-block" } as const;
-const unpaddedChip = { borderRadius: 6, display: "inline-block" } as const;
-const valueChip: CSSProperties = { ...chip, minWidth: 128, textAlign: "center", color: "#fff" };
+const chipClassName = "d:inline-block p-y:2x p-x:3x radius:[6px]";
+const unpaddedChipClassName = "d:inline-block radius:[6px]";
+const valueChipClassName = `${chipClassName} min-w:[128px] text-align:center text-color:white`;
+const whiteChipClassName = `${chipClassName} bg-color:white border-width:1 border-style:solid border-color:gray-200`;
+const brandBorderChipClassName = `${chipClassName} text-color:gray-900 bg-color:white border-width:2 border-style:solid`;
+const variableWrapFrameClassName = `${demoFrameClassName} ${demoWrapRowClassName}`;
 
 const variableRows = [
   { className: "$brand:#0f766e", guidance: "Define a local CSS custom property on the current element.", css: "--brand:#0f766e;" },
@@ -48,18 +51,18 @@ const variableExampleGroups = [
     note: "$name:value writes a CSS custom property on the current element, so a parent can define semantic values once for its children.",
     samples: [
       <LabeledSample key="$brand:#0f766e" label={<VariableToken className="$brand:#0f766e" />}>
-        <div className="$brand:#0f766e" style={{ ...frame, ...wrap }}>
-          <span className="bg-color:$brand text-color:white" style={chip}>
+        <div className={`$brand:#0f766e ${variableWrapFrameClassName}`} data-variable-scope="">
+          <span className={`bg-color:$brand text-color:white ${chipClassName}`} data-variable-consumer="">
             brand fill
           </span>
-          <span className="text-color:$brand" style={{ ...chip, background: "#fff", border: "1px solid #e4e4e7" }}>
+          <span className={`text-color:$brand ${whiteChipClassName}`} data-variable-consumer="">
             brand text
           </span>
         </div>
       </LabeledSample>,
       <LabeledSample key="$gap:1rem" label={<VariableToken className="$gap:1rem" />}>
-        <div className="$gap:1rem" style={{ ...frame, ...wrap }}>
-          <span className="p:$gap bg-color:teal-700 text-color:white" style={unpaddedChip}>
+        <div className={`$gap:1rem ${variableWrapFrameClassName}`} data-variable-scope="">
+          <span className={`p:$gap bg-color:teal-700 text-color:white ${unpaddedChipClassName}`} data-variable-consumer="">
             shared spacing
           </span>
         </div>
@@ -71,14 +74,14 @@ const variableExampleGroups = [
     note: "A value-side $name reads var(--name), so different color properties can consume one parent-defined brand color.",
     samples: [
       <LabeledSample key="consume-color" label={<VariableToken className="$brand:#0f766e" />}>
-        <div className="$brand:#0f766e" style={{ ...frame, ...wrap }}>
-          <span className="bg-color:$brand text-color:white" style={chip}>
+        <div className={`$brand:#0f766e ${variableWrapFrameClassName}`} data-variable-scope="">
+          <span className={`bg-color:$brand text-color:white ${chipClassName}`} data-variable-consumer="">
             bg-color:$brand
           </span>
-          <span className="text-color:$brand" style={{ ...chip, background: "#fff", border: "1px solid #e4e4e7" }}>
+          <span className={`text-color:$brand ${whiteChipClassName}`} data-variable-consumer="">
             text-color:$brand
           </span>
-          <span className="border-color:$brand" style={{ ...chip, color: "#18181b", background: "#fff", borderWidth: 2, borderStyle: "solid" }}>
+          <span className={`border-color:$brand ${brandBorderChipClassName}`} data-variable-consumer="">
             border-color:$brand
           </span>
         </div>
@@ -90,22 +93,22 @@ const variableExampleGroups = [
     note: "Children consume the same spacing variable through padding, margin, and width without repeating the raw length.",
     samples: [
       <LabeledSample key="p:$gap" label={<VariableToken className="p:$gap" />}>
-        <div className="$gap:1rem" style={frame}>
-          <span className="p:$gap bg-color:teal-700 text-color:white" style={unpaddedChip}>
+        <div className={`$gap:1rem ${demoFrameClassName}`} data-variable-scope="">
+          <span className={`p:$gap bg-color:teal-700 text-color:white ${unpaddedChipClassName}`} data-variable-consumer="">
             p:$gap
           </span>
         </div>
       </LabeledSample>,
       <LabeledSample key="m:$gap" label={<VariableToken className="m:$gap" />}>
-        <div className="$gap:1rem" style={frame}>
-          <span className="m:$gap bg-color:teal-700 text-color:white" style={chip}>
+        <div className={`$gap:1rem ${demoFrameClassName}`} data-variable-scope="">
+          <span className={`m:$gap bg-color:teal-700 text-color:white ${chipClassName}`} data-variable-consumer="">
             m:$gap
           </span>
         </div>
       </LabeledSample>,
       <LabeledSample key="w:$gap" label={<VariableToken className="w:$gap" />}>
-        <div className="$gap:8rem" style={frame}>
-          <span className="w:$gap bg-color:teal-700 text-color:white" style={valueChip}>
+        <div className={`$gap:8rem ${demoFrameClassName}`} data-variable-scope="">
+          <span className={`w:$gap bg-color:teal-700 ${valueChipClassName}`} data-variable-consumer="">
             w:$gap
           </span>
         </div>
@@ -117,8 +120,8 @@ const variableExampleGroups = [
     note: "A custom property can reference another custom property, keeping component aliases close to the place that uses them.",
     samples: [
       <LabeledSample key="$x:$gap" label={<VariableToken className="$x:$gap" />}>
-        <div className="$gap:8rem $x:$gap" style={{ ...frame, ...wrap }}>
-          <span className="w:$x bg-color:teal-700 text-color:white" style={valueChip}>
+        <div className={`$gap:8rem $x:$gap ${variableWrapFrameClassName}`} data-variable-scope="">
+          <span className={`w:$x bg-color:teal-700 ${valueChipClassName}`} data-variable-consumer="">
             w:$x
           </span>
         </div>
@@ -133,7 +136,7 @@ function VariableExamplesSection() {
       groups={variableExampleGroups}
       listAttribute="data-variable-example-list"
       renderSamples={(group) => (
-        <div style={demoSampleGrid}>
+        <div className={demoSampleGridClassName}>
           {group.samples.map((sample, index) => (
             <Fragment key={index}>{sample}</Fragment>
           ))}
