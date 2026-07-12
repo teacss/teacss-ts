@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { TransitionBehaviorDemo, ViewTransitionClassDemo, ViewTransitionGroupDemo, ViewTransitionScopeDemo } from "./TransitionsDemo";
+import { TransitionBehaviorDemo, TransitionDelayDemo, TransitionDemo, TransitionDurationDemo, TransitionPropertyDemo, TransitionTimingFunctionDemo, ViewTransitionClassDemo, ViewTransitionGroupDemo, ViewTransitionScopeDemo } from "./TransitionsDemo";
 
 describe("TransitionBehaviorDemo", () => {
   it("keeps the trigger present while the discrete child hides", () => {
@@ -12,6 +12,17 @@ describe("TransitionBehaviorDemo", () => {
     expect(html.includes("d:none@group-focus-within")).toEqual(true);
     expect(html.includes("d:none@hover")).toEqual(false);
     expect(/<button[^>]*data-transition-trigger=""[^>]*style=/.test(html)).toEqual(false);
+  });
+});
+
+describe("basic Transition demos", () => {
+  it("uses keyboard-operable TeaCSS controls without inline presentation", () => {
+    const html = [<TransitionDemo key="transition" />, <TransitionPropertyDemo key="property" />, <TransitionTimingFunctionDemo key="timing" />, <TransitionDurationDemo key="duration" />, <TransitionDelayDemo key="delay" />].map((demo) => renderToStaticMarkup(demo)).join("");
+
+    expect(html.match(/data-transition-sample=""/g)?.length).toEqual(24);
+    expect(html.match(/<button(?=[^>]*data-transition-sample="")(?=[^>]*type="button")[^>]*>/g)?.length).toEqual(24);
+    expect(html.includes("@focus-visible")).toEqual(true);
+    expect(html.includes("style=")).toEqual(false);
   });
 });
 

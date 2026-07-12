@@ -1,9 +1,9 @@
-import { type CSSProperties, type ReactNode, useRef, useState } from "react";
+import { type ReactNode, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { DemoSection } from "../_shared/DemoCanvas";
 import { LabeledSample } from "../_shared/DemoPrimitives";
 import { cascadeGuidance, type GeneratedVocabTable } from "../_shared/generatedGuidance";
-import { ruleFrameClassName, rulePreviewRow, rulePreviewRowClassName } from "../_shared/RuleTokenGallery";
+import { ruleFrameClassName, rulePreviewRowClassName } from "../_shared/RuleTokenGallery";
 import { StandardGeneratedDemo } from "../_shared/StandardGeneratedSections";
 import { BrowserGatedCssNote } from "../_shared/SupportNotes";
 import { startViewTransition, type ViewTransitionHost } from "../_shared/viewTransitions";
@@ -11,17 +11,8 @@ import tables from "../_vocab/tables.generated.json";
 
 const transitionTable = tables.transitions as GeneratedVocabTable;
 
-const box: CSSProperties = {
-  minWidth: 128,
-  padding: "10px 14px",
-  borderRadius: 6,
-  cursor: "pointer",
-  textAlign: "center",
-};
-
-const demoRow: CSSProperties = { ...rulePreviewRow, gap: 12 };
 const demoRowClassName = `${rulePreviewRowClassName} gap:3x`;
-const transitionBoxClassName = "min-w:[128px] p-y:[10px] p-x:[14px] radius:[6px] cursor:pointer text-align:center";
+const transitionBoxClassName = "appearance:none box-sizing:border min-w:[128px] p-y:[10px] p-x:[14px] border-width:0 radius:[6px] cursor:pointer text-align:center font-family:inherit font-size:inherit line-height:inherit outline-offset:3";
 const behaviorTriggerClassName = `${ruleFrameClassName} group appearance:none box-sizing:border d:grid align-content:start gap:2x min-w:[176px] min-h:[112px] p:3x border-width:0 outline-offset:3 cursor:pointer font-family:inherit font-size:inherit line-height:inherit text-align:left text-color:inherit`;
 const behaviorHintClassName = "font-size:[12px] line-height:[1.4] text-color:[color-mix(in_oklab,currentColor_68%,transparent)]";
 const behaviorStateClassName = `${transitionBoxClassName} transition-property:all transition-duration:500 opacity:0@group-hover opacity:0@group-focus-within d:none@group-hover d:none@group-focus-within text-color:white bg-color:teal-700`;
@@ -120,16 +111,20 @@ function ViewTransitionDemo({ children, intro, note, property, referenceNote }: 
   );
 }
 
+function TransitionSampleButton({ children, className }: { children: ReactNode; className: string }) {
+  return (
+    <button type="button" data-transition-sample="" className={`${className} ${transitionBoxClassName}`}>
+      {children}
+    </button>
+  );
+}
+
 export function TransitionDemo() {
   return (
     <GuidedTransitionDemo title="transition" intro="The transition shorthand animates a state change with TeaCSS's common UI defaults." property="transition" label="transition" note="Put transition on the element whose hover, focus, active, or data-state styles will change." guidance={transitionGuidance}>
-      <div style={demoRow}>
-        <div className="transition transition-duration:300 scale:110@hover text-color:white bg-color:teal-700" style={box}>
-          hover scale
-        </div>
-        <div className="transition transition-property:colors transition-duration:300 bg-color:teal-700 bg-color:green-600@hover text-color:white" style={box}>
-          hover color
-        </div>
+      <div className={demoRowClassName}>
+        <TransitionSampleButton className="transition transition-duration:300 scale:110@hover scale:110@focus-visible text-color:white bg-color:teal-700">hover scale</TransitionSampleButton>
+        <TransitionSampleButton className="transition transition-property:colors transition-duration:300 bg-color:teal-700 bg-color:green-600@hover bg-color:green-600@focus-visible text-color:white">hover color</TransitionSampleButton>
       </div>
     </GuidedTransitionDemo>
   );
@@ -145,22 +140,12 @@ export function TransitionPropertyDemo() {
       note="The animated state change must touch one of the named properties; everything else still snaps."
       guidance={transitionPropertyGuidance}
     >
-      <div style={demoRow}>
-        <div className="transition-property:none transition-duration:400 rotate:12@hover text-color:white bg-color:teal-700" style={box}>
-          snaps
-        </div>
-        <div className="transition-property:transform transition-duration:400 rotate:12@hover text-color:white bg-color:teal-700" style={box}>
-          transform
-        </div>
-        <div className="transition-property:colors transition-duration:400 bg-color:teal-700 bg-color:pink-500@hover text-color:white" style={box}>
-          colors
-        </div>
-        <div className="transition-property:opacity transition-duration:400 opacity:50@hover text-color:white bg-color:teal-700" style={box}>
-          opacity
-        </div>
-        <div className="transition-property:shadow transition-duration:400 box-shadow:4x@hover text-color:white bg-color:teal-700" style={box}>
-          shadow
-        </div>
+      <div className={demoRowClassName}>
+        <TransitionSampleButton className="transition-property:none transition-duration:400 rotate:12@hover rotate:12@focus-visible text-color:white bg-color:teal-700">snaps</TransitionSampleButton>
+        <TransitionSampleButton className="transition-property:transform transition-duration:400 rotate:12@hover rotate:12@focus-visible text-color:white bg-color:teal-700">transform</TransitionSampleButton>
+        <TransitionSampleButton className="transition-property:colors transition-duration:400 bg-color:teal-700 bg-color:pink-500@hover bg-color:pink-500@focus-visible text-color:white">colors</TransitionSampleButton>
+        <TransitionSampleButton className="transition-property:opacity transition-duration:400 opacity:50@hover opacity:50@focus-visible text-color:white bg-color:teal-700">opacity</TransitionSampleButton>
+        <TransitionSampleButton className="transition-property:shadow transition-duration:400 box-shadow:4x@hover box-shadow:4x@focus-visible text-color:white bg-color:teal-700">shadow</TransitionSampleButton>
       </div>
     </GuidedTransitionDemo>
   );
@@ -200,28 +185,14 @@ export function TransitionTimingFunctionDemo() {
       note="Every sample moves the same distance and duration; only the easing curve changes."
       guidance={transitionTimingGuidance}
     >
-      <div style={demoRow}>
-        <div className="transition transition-duration:700 transition-timing:linear translate:[18px_0]@hover text-color:white bg-color:teal-700" style={box}>
-          linear
-        </div>
-        <div className="transition transition-duration:700 transition-timing:ease translate:[18px_0]@hover text-color:white bg-color:teal-700" style={box}>
-          ease
-        </div>
-        <div className="transition transition-duration:700 transition-timing:ease-in translate:[18px_0]@hover text-color:white bg-color:teal-700" style={box}>
-          ease-in
-        </div>
-        <div className="transition transition-duration:700 transition-timing:ease-out translate:[18px_0]@hover text-color:white bg-color:teal-700" style={box}>
-          ease-out
-        </div>
-        <div className="transition transition-duration:700 transition-timing:ease-in-out translate:[18px_0]@hover text-color:white bg-color:teal-700" style={box}>
-          ease-in-out
-        </div>
-        <div className="transition transition-duration:700 transition-timing:step-start translate:[18px_0]@hover text-color:white bg-color:teal-700" style={box}>
-          step-start
-        </div>
-        <div className="transition transition-duration:700 transition-timing:step-end translate:[18px_0]@hover text-color:white bg-color:teal-700" style={box}>
-          step-end
-        </div>
+      <div className={demoRowClassName}>
+        <TransitionSampleButton className="transition transition-duration:700 transition-timing:linear translate:[18px_0]@hover translate:[18px_0]@focus-visible text-color:white bg-color:teal-700">linear</TransitionSampleButton>
+        <TransitionSampleButton className="transition transition-duration:700 transition-timing:ease translate:[18px_0]@hover translate:[18px_0]@focus-visible text-color:white bg-color:teal-700">ease</TransitionSampleButton>
+        <TransitionSampleButton className="transition transition-duration:700 transition-timing:ease-in translate:[18px_0]@hover translate:[18px_0]@focus-visible text-color:white bg-color:teal-700">ease-in</TransitionSampleButton>
+        <TransitionSampleButton className="transition transition-duration:700 transition-timing:ease-out translate:[18px_0]@hover translate:[18px_0]@focus-visible text-color:white bg-color:teal-700">ease-out</TransitionSampleButton>
+        <TransitionSampleButton className="transition transition-duration:700 transition-timing:ease-in-out translate:[18px_0]@hover translate:[18px_0]@focus-visible text-color:white bg-color:teal-700">ease-in-out</TransitionSampleButton>
+        <TransitionSampleButton className="transition transition-duration:700 transition-timing:step-start translate:[18px_0]@hover translate:[18px_0]@focus-visible text-color:white bg-color:teal-700">step-start</TransitionSampleButton>
+        <TransitionSampleButton className="transition transition-duration:700 transition-timing:step-end translate:[18px_0]@hover translate:[18px_0]@focus-visible text-color:white bg-color:teal-700">step-end</TransitionSampleButton>
       </div>
     </GuidedTransitionDemo>
   );
@@ -237,22 +208,12 @@ export function TransitionDurationDemo() {
       note="Short durations feel responsive; long durations should communicate a meaningful movement or staged reveal."
       guidance={transitionDurationGuidance}
     >
-      <div style={demoRow}>
-        <div className="transition transition-duration:75 opacity:50@hover text-color:white bg-color:teal-700" style={box}>
-          75ms
-        </div>
-        <div className="transition transition-duration:150 opacity:50@hover text-color:white bg-color:teal-700" style={box}>
-          150ms
-        </div>
-        <div className="transition transition-duration:300 opacity:50@hover text-color:white bg-color:teal-700" style={box}>
-          300ms
-        </div>
-        <div className="transition transition-duration:700 opacity:50@hover text-color:white bg-color:teal-700" style={box}>
-          700ms
-        </div>
-        <div className="transition transition-duration:1000 opacity:50@hover text-color:white bg-color:teal-700" style={box}>
-          1000ms
-        </div>
+      <div className={demoRowClassName}>
+        <TransitionSampleButton className="transition transition-duration:75 opacity:50@hover opacity:50@focus-visible text-color:white bg-color:teal-700">75ms</TransitionSampleButton>
+        <TransitionSampleButton className="transition transition-duration:150 opacity:50@hover opacity:50@focus-visible text-color:white bg-color:teal-700">150ms</TransitionSampleButton>
+        <TransitionSampleButton className="transition transition-duration:300 opacity:50@hover opacity:50@focus-visible text-color:white bg-color:teal-700">300ms</TransitionSampleButton>
+        <TransitionSampleButton className="transition transition-duration:700 opacity:50@hover opacity:50@focus-visible text-color:white bg-color:teal-700">700ms</TransitionSampleButton>
+        <TransitionSampleButton className="transition transition-duration:1000 opacity:50@hover opacity:50@focus-visible text-color:white bg-color:teal-700">1000ms</TransitionSampleButton>
       </div>
     </GuidedTransitionDemo>
   );
@@ -261,22 +222,12 @@ export function TransitionDurationDemo() {
 export function TransitionDelayDemo() {
   return (
     <GuidedTransitionDemo title="transition-delay" intro="transition-delay waits before a transition starts." property="transition-delay" label="transition-delay:" note="Delay can create staggered motion, but too much delay makes controls feel unresponsive." guidance={transitionDelayGuidance}>
-      <div style={demoRow}>
-        <div className="transition transition-delay:75 transition-duration:300 opacity:50@hover text-color:white bg-color:teal-700" style={box}>
-          delay 75
-        </div>
-        <div className="transition transition-delay:150 transition-duration:300 opacity:50@hover text-color:white bg-color:teal-700" style={box}>
-          delay 150
-        </div>
-        <div className="transition transition-delay:300 transition-duration:300 opacity:50@hover text-color:white bg-color:teal-700" style={box}>
-          delay 300
-        </div>
-        <div className="transition transition-delay:700 transition-duration:300 opacity:50@hover text-color:white bg-color:teal-700" style={box}>
-          delay 700
-        </div>
-        <div className="transition transition-delay:1000 transition-duration:300 opacity:50@hover text-color:white bg-color:teal-700" style={box}>
-          delay 1000
-        </div>
+      <div className={demoRowClassName}>
+        <TransitionSampleButton className="transition transition-delay:75 transition-duration:300 opacity:50@hover opacity:50@focus-visible text-color:white bg-color:teal-700">delay 75</TransitionSampleButton>
+        <TransitionSampleButton className="transition transition-delay:150 transition-duration:300 opacity:50@hover opacity:50@focus-visible text-color:white bg-color:teal-700">delay 150</TransitionSampleButton>
+        <TransitionSampleButton className="transition transition-delay:300 transition-duration:300 opacity:50@hover opacity:50@focus-visible text-color:white bg-color:teal-700">delay 300</TransitionSampleButton>
+        <TransitionSampleButton className="transition transition-delay:700 transition-duration:300 opacity:50@hover opacity:50@focus-visible text-color:white bg-color:teal-700">delay 700</TransitionSampleButton>
+        <TransitionSampleButton className="transition transition-delay:1000 transition-duration:300 opacity:50@hover opacity:50@focus-visible text-color:white bg-color:teal-700">delay 1000</TransitionSampleButton>
       </div>
     </GuidedTransitionDemo>
   );
