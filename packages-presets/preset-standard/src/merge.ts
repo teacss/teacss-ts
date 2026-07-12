@@ -1,5 +1,4 @@
-import type { Merger } from "@teacss/core/merge";
-import { createMerger } from "@teacss/core/merge";
+import { createMerger, type Merger } from "@teacss/merge";
 import { conflicts } from "./conflicts";
 import { standardMergePlugin } from "./merge-plugin";
 
@@ -11,7 +10,7 @@ import { standardMergePlugin } from "./merge-plugin";
  *
  * The name `cn` is the public callable (the shadcn convention LLMs reach for);
  * the subpath stays `/merge` (descriptive). Custom presets build their own
- * runtime mergers with `createMerger({ conflicts })` from `@teacss/core/merge`.
+ * runtime mergers with `createMerger({ conflicts })` from `@teacss/merge`.
  */
 let standardMerger: Merger | undefined;
 

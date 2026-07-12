@@ -13,6 +13,7 @@ This folder stores durable project notes explicitly requested by the user or dis
 ## Index
 
 - [Language Contract](language-contract.md): durable syntax and package-boundary rules for TeaCSS.
+- [Generic merger package boundary](merge-package-boundary.md): generic class merging lives only in `@teacss/merge`; standard `cn` remains pre-bound and Core has no merger surface.
 - [Documentation Standard](documentation-standard.md): durable documentation placement and writing rules.
 - [Standard Rule Authoring Order](standard-rule-authoring-order.md): preset-standard rule files should list bare values first, static rules next, and dynamic matchers last.
 - [Gradient stops use explicit fields](gradient-stop-explicit-fields.md): generated gradients use indexes `1…9`, explicit color/position/angle fields, and `g-<index>:none` deactivation.

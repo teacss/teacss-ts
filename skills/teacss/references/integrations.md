@@ -175,6 +175,22 @@ that conflict by semantic footprints. It is not a sorter.
 Advanced users who need the standard preset merger directly can import it from
 `@teacss/preset-standard/merge`.
 
+For a generic merger with custom conflict metadata or plugins, install and
+import the dedicated package:
+
+```sh
+bun add @teacss/merge
+```
+
+```ts
+import { createMerger } from "@teacss/merge";
+
+const cn = createMerger({ conflicts, plugins });
+```
+
+Generic merger APIs are not exported from `@teacss/core`; the generator has no
+`merge` method and its config does not accept `conflicts` or `mergePlugins`.
+
 ## Editor Tooling
 
 - `@teacss/language-service` provides completion, hover, colors, diagnostics,

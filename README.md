@@ -71,6 +71,24 @@ Grouped utilities can share the same condition:
 </button>
 ```
 
+Use the standard preset's pre-bound runtime merger for component class names:
+
+```ts
+import { cn } from "teacss";
+
+cn("p:4 flex", "p:8"); // "flex p:8"
+```
+
+Generic class merging is a separate package for custom conflict metadata:
+
+```sh
+bun add @teacss/merge
+```
+
+```ts
+import { createMerger } from "@teacss/merge";
+```
+
 ## Status
 
 TeaCSS is currently pre-1.0 and under active development.

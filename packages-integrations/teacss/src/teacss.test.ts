@@ -1,6 +1,7 @@
 import { describe, expect, it } from "bun:test";
 import { join } from "node:path";
 import * as ts from "typescript";
+import * as coreEntry from "./core";
 import { createGenerator } from "./core";
 import { cn } from "./index";
 import { presetIcons } from "./preset-icons";
@@ -23,7 +24,7 @@ function emitDeclaration(fileName: string): string {
     moduleResolution: ts.ModuleResolutionKind.Bundler,
     paths: {
       "@teacss/core": ["packages-engine/core/src/index.ts"],
-      "@teacss/core/merge": ["packages-engine/core/src/merge.ts"],
+      "@teacss/merge": ["packages-engine/merge/src/index.ts"],
       "@teacss/preset-standard": ["packages-presets/preset-standard/src/index.ts"],
       "@teacss/preset-standard/merge": ["packages-presets/preset-standard/src/merge.ts"],
       "@teacss/rule-helpers": ["packages-presets/rule-helpers/src/index.ts"],
@@ -52,21 +53,23 @@ describe("teacss meta-package", () => {
   it("declares the all-in-one `cn` export as the merger type", () => {
     const declaration = emitDeclaration(join(import.meta.dir, "index.ts"));
 
-    expect(declaration).toContain('import type { Merger } from "@teacss/core";');
+    expect(declaration).toContain('import type { Merger } from "@teacss/merge";');
     expect(declaration).toContain("declare const cn: Merger;");
     expect(declaration).not.toContain("@teacss/preset-standard/merge");
   });
 
   it("teacss/core exposes the engine API", () => {
-    expect(typeof createGenerator).toBe("function");
+    expect(typeof createGenerator).toEqual("function");
+    expect("createMerger" in coreEntry).toEqual(false);
   });
 
-  it("teacss/core exposes merger extension types", () => {
+  it("teacss/core does not expose merger APIs", () => {
     const declaration = emitDeclaration(join(import.meta.dir, "core.ts"));
 
-    expect(declaration).toContain("MergerPlugin");
-    expect(declaration).toContain("MergerTokenView");
-    expect(declaration).toContain("ResolveVerdict");
+    expect(declaration).toContain("Preset");
+    expect(declaration).not.toContain("createMerger");
+    expect(declaration).not.toContain("MergerPlugin");
+    expect(declaration).not.toContain("ConflictMeta");
   });
 
   it("teacss/preset-standard re-exports the standard preset + config API", () => {

@@ -1,5 +1,5 @@
 import clsx from "clsx";
-import { createMerger } from "../packages-engine/core/dist/index.js";
+import { createMerger } from "../packages-engine/merge/dist/index.js";
 import { cn } from "../packages-presets/preset-standard/dist/merge.js";
 import { conflicts } from "../packages-presets/preset-standard/src/conflicts.ts";
 import { standardMergePlugin } from "../packages-presets/preset-standard/src/merge-plugin.ts";

@@ -43,11 +43,13 @@ Generation rules:
 | Package | Role |
 | --- | --- |
 | `@teacss/core` | Mechanism: token parsing, condition resolution, generator, layers, config, and shortcuts. |
+| `@teacss/merge` | Generic runtime class joining, conflict resolution, extension hooks, and merger types. |
 | `@teacss/preset-standard` | Vocabulary: utilities, values, palette, theme defaults, condition aliases, and preset-specific behavior. |
 | `@teacss/cli` | Source scanning, CSS output, watch mode, and command-line UX. |
 | `@teacss/postcss` | PostCSS integration and placeholder injection. |
 
 Do not hard-code standard preset vocabulary into `@teacss/core` parsing behavior.
+Import generic merger APIs only from `@teacss/merge`. `@teacss/core` has no merger export, `generator.merge`, `conflicts` config, or `mergePlugins` config. Use `cn` from `teacss` or `@teacss/preset-standard/merge` when the standard conflict metadata should be pre-bound.
 
 ## Documentation Contract
 

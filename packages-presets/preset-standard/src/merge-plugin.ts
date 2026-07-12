@@ -1,4 +1,4 @@
-import type { MergerPlugin, MergerTokenView, ResolveVerdict } from "@teacss/core/merge";
+import type { MergerPlugin, MergerTokenView, ResolveVerdict } from "@teacss/merge";
 import { classifyMaskExplicitStop, classifyMaskInferredStop } from "./helpers/mask-syntax";
 
 const gradientKinds = new Set(["linear", "radial", "conic"]);

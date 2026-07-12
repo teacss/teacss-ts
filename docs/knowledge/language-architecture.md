@@ -12,6 +12,8 @@ TeaCSS 是一套围绕统一 `@` 条件轴的冒号语法原子 CSS 工具。最
 
 `@teacss/preset-standard` 负责工具名、值的 scale、调色板规则、条件别名、主题默认值,以及一切与词汇相关的行为。
 
+`@teacss/merge` 负责独立的 runtime class joining 与 conflict resolution。它不属于 generator 管线;Core 不暴露 merger,也不接收 merger conflict/plugin 配置。
+
 ## Token 形态
 
 ```txt
@@ -64,6 +66,7 @@ imports(-200) properties(-150) preflights(-100) shortcuts(-50) primitives(-10) u
 | 包 | 边界 |
 | --- | --- |
 | `@teacss/core` | 机制:解析、条件求值、生成器、层级、配置、shortcuts。 |
+| `@teacss/merge` | Runtime class joining、generic conflict resolution、扩展 hooks 与 merger types。 |
 | `@teacss/preset-standard` | 词汇:工具、值、调色板、主题、条件别名、默认模式。 |
 | `@teacss/cli` | 源码扫描、CSS 文件输出、watch 模式与命令行体验。 |
 | `@teacss/postcss` | PostCSS 插件集成与 CSS 占位符注入。 |

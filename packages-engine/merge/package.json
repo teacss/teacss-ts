@@ -1,0 +1,36 @@
+{
+  "name": "@teacss/merge",
+  "version": "0.3.0",
+  "description": "TeaCSS class-name merger — clsx-style joining with semantic conflict resolution.",
+  "homepage": "https://css.teasim.com",
+  "bugs": "https://github.com/teacss/teacss/issues",
+  "repository": "git+ssh://git@github.com:teacss/teacss.git",
+  "funding": "https://github.com/sponsors/billgo",
+  "license": "MIT",
+  "author": "Billgo <hi@billgo.me>",
+  "sideEffects": false,
+  "type": "module",
+  "exports": {
+    ".": "./dist/index.js",
+    "./package.json": "./package.json"
+  },
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "bunx rimraf dist && bunx tsdown --config tsdown.config.mts",
+    "dev": "tsdown --watch",
+    "test": "bun test"
+  },
+  "devDependencies": {
+    "@teacss/core": "workspace:*"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

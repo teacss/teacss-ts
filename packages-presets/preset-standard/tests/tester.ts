@@ -1,4 +1,6 @@
-import { type ClassValue, createGenerator, type GenerateOptions, type GenerateResult, LAYER_IMPORTS, LAYER_PREFLIGHTS, LAYER_PRIMITIVES, LAYER_PROPERTIES, LAYER_SHORTCUTS, LAYER_UTILITIES, type PresetOrFactoryAwaitable, type TeacssGenerator, type UserConfig, type UserConfigDefaults } from "@teacss/core";
+import { createGenerator, type GenerateOptions, type GenerateResult, LAYER_IMPORTS, LAYER_PREFLIGHTS, LAYER_PRIMITIVES, LAYER_PROPERTIES, LAYER_SHORTCUTS, LAYER_UTILITIES, type PresetOrFactoryAwaitable, type TeacssGenerator, type UserConfig, type UserConfigDefaults } from "@teacss/core";
+import type { ClassValue } from "@teacss/merge";
+import { cn } from "../src/merge";
 
 export type RuleTesterInput = string | string[] | Set<string>;
 export type RuleTesterMergeInput = ClassValue | ClassValue[];
@@ -146,7 +148,7 @@ export async function createTester<Theme extends object = object>(input: CreateT
     },
 
     merge(...input) {
-      return generator.merge(...input);
+      return cn(...input);
     },
 
     async assertCss(input, expected, assertOptions = {}) {

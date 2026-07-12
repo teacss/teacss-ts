@@ -16,7 +16,8 @@
 | 包 | 当前职责 |
 | --- | --- |
 | `teacss` | all-in-one 入口;暴露 runtime `cn` 和集成子路径。 |
-| `teacss/core` | 引擎 API 和 merger extension types。 |
+| `teacss/core` | 引擎 API;不暴露 generic merger。 |
+| `@teacss/merge` | 唯一的 generic class merger 入口与扩展类型。 |
 | `teacss/preset-standard` | 标准 preset 与配置 API。 |
 | `teacss/vite` | Vite plugin pair。 |
 | `teacss/rsbuild` | Rsbuild 插件。 |
@@ -104,6 +105,8 @@ import { cn } from "teacss";
 ```
 
 核心原则是同属性 / 同条件后写覆盖先写;不同条件并存;`!important` 参与裁决。
+
+`teacss` 和 `@teacss/preset-standard/merge` 暴露的是标准词汇预绑定的 `cn`。自定义 conflict metadata 或 merger plugin 使用独立的 `@teacss/merge`;Core generator 不提供 `merge` 方法,Core config 也不接受 `conflicts` 或 `mergePlugins`。
 
 ## 标准 preset 与 Storybook
 

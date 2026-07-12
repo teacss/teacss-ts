@@ -1,7 +1,5 @@
 import type { Preset, UserConfig } from "@teacss/core";
 import { definePreset } from "@teacss/core";
-import { conflicts } from "./conflicts";
-import { standardMergePlugin } from "./merge-plugin";
 import { postprocessors } from "./postprocessors";
 import { preflights } from "./preflights";
 import { rules } from "./rules";
@@ -57,9 +55,7 @@ export const presetStandard = definePreset<object, PresetStandardOptions>((optio
   const preset: Preset<object> = {
     name: "@teacss/preset-standard",
     rules,
-    conflicts,
     blocklist: [blocksCommaCssVarFallback],
-    mergePlugins: [standardMergePlugin],
     shortcuts,
     theme,
     variants: variants(options),

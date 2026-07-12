@@ -27,6 +27,7 @@
   },
   "dependencies": {
     "@teacss/core": "workspace:*",
+    "@teacss/merge": "workspace:*",
     "@teacss/rule-helpers": "workspace:*"
   },
   "devDependencies": {

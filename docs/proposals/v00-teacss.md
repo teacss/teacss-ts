@@ -113,8 +113,9 @@ v0 application configuration only comes from the CSS entry. There is no `teacss.
 
 | Layer | Owns |
 | --- | --- |
-| `@teacss/core` | Token parsing, condition parsing, layers, generator, shortcuts, and class merge mechanics. |
-| `@teacss/preset-standard` | Standard utility names, value domains, palette, default theme, condition aliases, and conflict metadata. |
+| `@teacss/core` | Token parsing, condition parsing, layers, generator, and shortcuts. |
+| `@teacss/merge` | Generic runtime class joining, conflict resolution, extension hooks, and merger types. |
+| `@teacss/preset-standard` | Standard utility names, value domains, palette, default theme, condition aliases, and the conflict metadata used by its pre-bound `cn`. |
 | integrations / tools | CLI, build integrations, language service, VS Code, and Storybook docs. |
 
 Standard preset vocabulary should not be hard-coded into core, and app-level JavaScript configuration should not extend the standard language. Vocabulary changes must update rules, tests, vocabulary docs, and Storybook together.
@@ -126,7 +127,7 @@ v0 is implemented and documented across:
 - Atomic language: `property:value`, keywords, `!`, the unified `@` condition axis, literal regions, and groups.
 - CSS entry: `@preset`, `@source`, `@custom`, and `@teacss`.
 - Standard preset: canonical rule groups, generated vocabulary, and Storybook reference.
-- Reuse layer: `@apply`, `cn`, and shortcuts.
+- Reuse layer: `@apply`, shortcuts, the standard pre-bound `cn`, and standalone generic merging through `@teacss/merge`.
 - Editor intelligence: semantic tokens, hover, completion, document colors, and diagnostics.
 - Verification gate: `bun run verify` covers lint, typecheck, build, packaging, examples, tests, and rules.
 

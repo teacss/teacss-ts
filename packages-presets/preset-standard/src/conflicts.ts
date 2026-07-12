@@ -1,4 +1,4 @@
-import type { ConflictAtoms, ConflictMeta } from "@teacss/core";
+import type { ConflictAtoms, ConflictMeta } from "@teacss/merge";
 import { type DirectionConflictSide, type DirectionKey, directionConflictMap, directionKeys, radiusConflictKeys, radiusCornersForConflict } from "./helpers/mappings";
 
 type Overlaps = Record<string, string[]>;

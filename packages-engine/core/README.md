@@ -26,6 +26,16 @@ const { css } = await generator.generate("p:4 bg-color:red-500@hover");
 Most apps should install `teacss`. Use `@teacss/core` directly when building
 presets, generators, or tooling.
 
+Generic runtime class merging is intentionally separate from the generator:
+
+```sh
+bun add @teacss/merge
+```
+
+```ts
+import { createMerger } from "@teacss/merge";
+```
+
 ## Status
 
 Pre-1.0. Public engine APIs may change before the stable release.

@@ -20,6 +20,7 @@
       "@teacss/inspector",
       "@teacss/language-server",
       "@teacss/language-service",
+      "@teacss/merge",
       "@teacss/postcss",
       "@teacss/preset-icons",
       "@teacss/preset-standard",

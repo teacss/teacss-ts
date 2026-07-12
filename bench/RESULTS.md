@@ -65,7 +65,7 @@ Net: on this baseline TeaCSS is faster across the measured range and still rough
 
 ---
 
-## Class merge — `@teacss/automerge` `cn` (`merge-bench.mjs`)
+## Class merge — `@teacss/merge` `cn` (`merge-bench.mjs`)
 
 Component base + caller override (where conflicts live), N=20k distinct overrides.
 No tailwind-merge comparison (its conflict table is Tailwind's vocabulary, not

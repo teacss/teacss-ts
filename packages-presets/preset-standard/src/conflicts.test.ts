@@ -465,16 +465,6 @@ describe("pre-bound cn (preset-standard/merge)", () => {
   });
 });
 
-describe("generator.merge (bound to resolved conflicts)", () => {
-  it("merges using the preset's conflicts", async () => {
-    const tea = await createGenerator({ presets: [presetStandard()] });
-    expect(tea.merge("p:4", "p-x:8")).toBe("p:4 p-x:8");
-    expect(tea.merge("p-s:4", "p-x:8")).toBe("p-s:4 p-x:8");
-    expect(tea.merge("d:flex", "d:none")).toBe("d:none");
-    expect(tea.merge("transition-duration:300", "transition")).toBe("transition");
-  });
-});
-
 describe("conformance — the table points at real standard rules", () => {
   it("every declared keyword resolves to CSS", async () => {
     const tea = await createGenerator({ presets: [presetStandard()] });

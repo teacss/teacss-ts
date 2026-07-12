@@ -8,5 +8,6 @@
 - Use `@!disabled` for condition negation and `bg-color:red-500!` for important declarations.
 - Use `{decl;decl}@cond` only as local grouping; grouping expands to atomic tokens and emits no CSS by itself.
 - `@teacss/core` owns mechanism: parsing, condition resolution, generation, layers, config, and shortcuts.
+- `@teacss/merge` is the only generic class-merger package; Core has no merger exports, merger method, or merger config fields.
 - `@teacss/preset-standard` owns vocabulary: utility names, value scales, palette, theme, condition aliases, and preset-specific behavior.
 - Keep implemented behavior separate from proposals and pending decisions.

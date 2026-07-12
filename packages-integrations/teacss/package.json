@@ -1,7 +1,7 @@
 {
   "name": "teacss",
   "version": "0.3.0",
-  "description": "The all-in-one entry for TeaCSS. `import { cn } from \"teacss\"` is the runtime class merger; `teacss/core` is the engine, plus the standard preset and build integrations (Vite, PostCSS, Astro, Rsbuild, Bun) under one install.",
+  "description": "The all-in-one entry for TeaCSS. `import { cn } from \"teacss\"` is the standard runtime class merger; `teacss/core` is the engine, plus build integrations under one install. Use `@teacss/merge` for custom mergers.",
   "homepage": "https://css.teasim.com",
   "bugs": "https://github.com/teacss/teacss/issues",
   "repository": "git+ssh://git@github.com:teacss/teacss.git",
@@ -37,6 +37,7 @@
     "@teacss/bun": "workspace:*",
     "@teacss/cli": "workspace:*",
     "@teacss/core": "workspace:*",
+    "@teacss/merge": "workspace:*",
     "@teacss/postcss": "workspace:*",
     "@teacss/preset-icons": "workspace:*",
     "@teacss/preset-standard": "workspace:*",
