@@ -93,6 +93,7 @@ type PublishingCanvasProps = {
   note?: ReactNode;
   property?: string;
   referenceNote?: ReactNode;
+  sourceHint?: string;
   title: string;
 };
 
@@ -180,7 +181,7 @@ function publishingSectionTitle(property: string, label: string): ReactNode {
   return titleCase(value);
 }
 
-function PublishingCanvas({ title, intro, property = title, label = `${property}:`, note = `Representative authored examples for ${property}.`, examplesNote, exampleGroups, extraReferenceRows, referenceNote, children }: PublishingCanvasProps) {
+function PublishingCanvas({ title, intro, property = title, label = `${property}:`, note = `Representative authored examples for ${property}.`, examplesNote, exampleGroups, extraReferenceRows, referenceNote, sourceHint, children }: PublishingCanvasProps) {
   return (
     <StandardGeneratedDemo
       anchorPrefix={`publishing-${property}`}
@@ -196,6 +197,7 @@ function PublishingCanvas({ title, intro, property = title, label = `${property}
       property={property}
       referenceGroupDataAttribute="data-family"
       referenceNote={referenceNote}
+      sourceHint={sourceHint}
       splitDemoSections
       table={publishingTable}
       title={title}
@@ -636,6 +638,7 @@ export function ColumnWrapDemo() {
       title="column-wrap"
       intro="Controls whether overflow columns remain inline or wrap into new block-direction rows."
       examplesNote="Core column-wrap examples: automatic behavior, nowrap, wrap, and cascade keywords."
+      sourceHint="column-wrap:auto"
       exampleGroups={publishingExampleGroups("column-wrap", [
         {
           note: "auto leaves the overflow direction to the browser.",

@@ -98,6 +98,7 @@ describe("ColumnWrapDemo", () => {
     expect(html.includes("column-wrap:inherit")).toEqual(true);
     expect(html.includes('data-reference-subgroup="column-wrap"')).toEqual(true);
     expect(html.includes('data-multicol-scroll="" class="min-w:0 max-w:full overflow-x:auto"')).toEqual(true);
+    expect(html.includes('data-source="column-wrap:auto"')).toEqual(true);
   });
 });
 
