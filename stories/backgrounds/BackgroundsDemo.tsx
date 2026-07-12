@@ -171,7 +171,7 @@ function BackgroundColorTokenReference() {
       title: group.family,
       dataValue: group.family,
       hideTitle: true,
-      tokenColumns: 6,
+      tokenColumns: 6 as const,
       rows: group.rows.map((row) => ({ className: row.className, css: row.css, guidance: row.guidance })),
     })),
     {

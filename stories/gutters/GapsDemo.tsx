@@ -362,7 +362,7 @@ function cssPropertyReferenceSections(rows: readonly GeneratedGuidanceRow[]): Ru
   }));
 }
 
-function gutterReferenceGroup(title: string, dataValue: string, rows: readonly GeneratedGuidanceRow[], tokenColumns?: number): RuleReferenceGroup | null {
+function gutterReferenceGroup(title: string, dataValue: string, rows: readonly GeneratedGuidanceRow[], tokenColumns?: 3 | 6): RuleReferenceGroup | null {
   if (!rows.length) return null;
   const sections = cssPropertyReferenceSections(rows);
   if (sections.length <= 1) return { title, dataValue, rows: referenceRows(rows), tokenColumns };

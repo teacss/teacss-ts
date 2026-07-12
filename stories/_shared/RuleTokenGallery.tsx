@@ -1,6 +1,6 @@
 import { type CSSProperties, isValidElement, type ReactNode, useState } from "react";
 import { formatCss } from "../_vocab/formatCss";
-import { SYNTAX_COLOR_STYLE, SYNTAX_COLOR_VARS, type SyntaxColorRole } from "../syntax/syntaxColors";
+import { SYNTAX_TEXT_CLASS_NAMES, SYNTAX_THEME_CLASS_NAME, type SyntaxColorRole } from "../syntax/syntaxColors";
 import { HighlightedCode } from "./CodeHighlight";
 import { explainCssDeclarations } from "./cssValueLearning";
 import { useStandardExamplesContext } from "./DemoCanvas";
@@ -27,7 +27,7 @@ export type RuleReferenceSubgroup = {
   adaptiveColumns?: boolean;
   dataValue?: string;
   hideTitle?: boolean;
-  tokenColumns?: number;
+  tokenColumns?: 3 | 6;
 };
 
 export type RuleReferenceGroup = {
@@ -37,7 +37,7 @@ export type RuleReferenceGroup = {
   sections?: readonly RuleReferenceSubgroup[];
   dataValue?: string;
   hideTitle?: boolean;
-  tokenColumns?: number;
+  tokenColumns?: 3 | 6;
 };
 
 export const ruleMono = "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace";
@@ -46,56 +46,26 @@ export const rulePreviewRowClassName = "d:flex flex-wrap:wrap gap:2x align-items
 export const ruleFrame: CSSProperties = { outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)", background: "color-mix(in oklab, currentColor 3%, transparent)" };
 export const rulePreviewRow: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 10, alignItems: "flex-start" };
 
-const referenceSectionClassName = "d:grid gap:3x p-t:[2px]";
+const referenceSectionClassName = `${SYNTAX_THEME_CLASS_NAME} d:grid gap:3x p-t:[2px]`;
 const referenceGroupsClassName = "d:grid gap:0";
 const referenceGroupBaseClassName = "d:grid gap:1x align-items:start min-a-size:0 m:0 p-x:0 p-b:[7px] border-r-width:0 border-b-width:0 border-l-width:0";
 const referenceGroupClassName = `${referenceGroupBaseClassName} p-t:0 border-t-width:0`;
 const separatedReferenceGroupClassName = `${referenceGroupBaseClassName} p-t:[9px] border-t-width:1 border-t-style:dashed border-t-color:[color-mix(in_oklab,currentColor_13%,transparent)]`;
 const referenceGroupHeaderClassName = "d:flex flex-wrap:wrap align-items:center gap:[6px_10px] min-w:0";
-const referenceGroupTitleClassName = "m:0 font-family:mono font-size:[12px] font-weight:7x text-color:[color-mix(in_oklab,currentColor_55%,transparent)]";
+const referenceGroupTitleClassName = "m:0 font-family:mono font-size:[12px] font-weight:7x text-color:[color-mix(in_oklab,currentColor_68%,transparent)]";
 const referenceSubgroupsClassName = "d:grid gap:2x min-w:0";
 const referenceSubgroupClassName = "d:grid gap:1x min-w:0";
-const referenceSubgroupTitleClassName = "m:0 font-family:mono font-size:[11.5px] font-weight:7x text-color:[color-mix(in_oklab,currentColor_48%,transparent)]";
-const referenceTokenListClassName = "d:flex flex-wrap:wrap gap:2x min-w:0 font-family:mono font-size:[12.5px] white-space:normal overflow-wrap:anywhere";
-const referenceTokenGridClassName = "d:grid align-items:center";
+const referenceSubgroupTitleClassName = "m:0 font-family:mono font-size:[11.5px] font-weight:7x text-color:[color-mix(in_oklab,currentColor_68%,transparent)]";
+const referenceTokenListBaseClassName = "rr-token-list gap:[12px_18px] min-w:0 font-family:mono font-size:[12.5px] white-space:normal overflow-wrap:anywhere";
+const referenceFlexibleTokenListClassName = `${referenceTokenListBaseClassName} d:flex flex-wrap:wrap`;
+const referenceAdaptiveTokenListClassName = `${referenceTokenListBaseClassName} d:grid grid-columns:[repeat(auto-fit,minmax(min(100%,13rem),1fr))] white-space:nowrap@_* overflow-wrap:normal@_* word-break:normal@_*`;
+const referenceFixedTokenListClassNames = {
+  3: `${referenceTokenListBaseClassName} d:grid align-items:center grid-columns:[repeat(3,max-content)] grid-columns:[repeat(2,minmax(0,max-content))]@max-[720px] grid-columns:[minmax(0,max-content)]@max-[360px]`,
+  6: `${referenceTokenListBaseClassName} d:grid align-items:center grid-columns:[repeat(6,max-content)] grid-columns:[repeat(2,minmax(0,max-content))]@max-[720px] grid-columns:[minmax(0,max-content)]@max-[360px]`,
+} as const;
 const referenceTokenItemClassName = "max-w:full min-w:0 overflow-wrap:anywhere word-break:break-word";
-const referenceTokenGridStyle = (columns: number) => ({ "--rr-token-columns": columns }) as CSSProperties;
-const referenceCss = `
-.rr-token-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px 18px;
-}
-
-.rr-token-list[data-token-columns] {
-  display: grid;
-  grid-template-columns: repeat(var(--rr-token-columns), max-content);
-}
-
-@media (max-width: 720px) {
-  .rr-token-list[data-token-columns] {
-    grid-template-columns: repeat(2, minmax(0, max-content));
-  }
-}
-
-@media (max-width: 360px) {
-  .rr-token-list[data-token-columns] {
-    grid-template-columns: minmax(0, max-content);
-  }
-}
-
-.rr-token-list[data-token-layout="adaptive"] {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
-}
-
-.rr-token-list[data-token-layout="adaptive"] .rg-token {
-  overflow-wrap: normal;
-  white-space: nowrap;
-  word-break: normal;
-}
-`;
-const anchorName = (name: string) => ({ anchorName: name }) as unknown as CSSProperties;
-const positionAnchor = (name: string) => ({ positionAnchor: name }) as unknown as CSSProperties;
+const guidanceTokenClassName = `rg-token ${referenceTokenItemClassName} anchor-name:--rule-token anchor-scope:--rule-token`;
+const guidanceCardClassName = "rg-card position-anchor:--rule-token";
 
 type SyntaxSegment = {
   text: string;
@@ -209,16 +179,12 @@ function SyntaxTokenText({ token }: { token: string }) {
   return (
     <>
       {utilitySyntaxSegments(token).map((segment, index) => (
-        <span key={`${segment.role}-${index}`} data-syntax-role={segment.role} style={{ color: SYNTAX_COLOR_VARS[segment.role] }}>
+        <span className={SYNTAX_TEXT_CLASS_NAMES[segment.role]} key={`${segment.role}-${index}`} data-syntax-role={segment.role}>
           {segment.text}
         </span>
       ))}
     </>
   );
-}
-
-function RuleReferenceTheme() {
-  return <style>{`${SYNTAX_COLOR_STYLE}\n${referenceCss}`}</style>;
 }
 
 function textFromNode(node: ReactNode): string | null {
@@ -239,30 +205,30 @@ function tooltipExplanation(css: string, guidance?: ReactNode) {
   return textFromNode(guidance)?.trim() || explainCssDeclarations(css);
 }
 
-export function RuleGuidanceToken({ row, anchor, tooltipId, guidance }: { row: RuleTokenRow; anchor: string; tooltipId: string; guidance?: ReactNode }) {
-  const [isOpen, setIsOpen] = useState(false);
+export function RuleGuidanceToken({ row, tooltipId, guidance }: { row: RuleTokenRow; tooltipId: string; guidance?: ReactNode }) {
+  const [tooltipState, setTooltipState] = useState<"dismissed" | "idle" | "open">("idle");
   return (
     <button
       type="button"
-      className={`rg-token ${referenceTokenItemClassName}`}
-      style={anchorName(anchor)}
+      className={guidanceTokenClassName}
       aria-label={row.className}
       aria-describedby={tooltipId}
       data-token={row.className}
-      data-open={isOpen ? "true" : undefined}
-      onBlur={() => setIsOpen(false)}
-      onClick={() => setIsOpen(true)}
-      onFocus={() => setIsOpen(true)}
+      data-dismissed={tooltipState === "dismissed" ? "true" : undefined}
+      data-open={tooltipState === "open" ? "true" : undefined}
+      onBlur={() => setTooltipState("idle")}
+      onClick={() => setTooltipState("open")}
+      onFocus={() => setTooltipState("open")}
       onKeyDown={(event) => {
-        if (event.key === "Escape") setIsOpen(false);
+        if (event.key === "Escape") setTooltipState("dismissed");
       }}
-      onPointerEnter={() => setIsOpen(true)}
-      onPointerLeave={() => setIsOpen(false)}
+      onPointerEnter={() => setTooltipState("open")}
+      onPointerLeave={() => setTooltipState((state) => (state === "dismissed" ? state : "idle"))}
     >
       <code>
         <SyntaxTokenText token={row.className} />
       </code>
-      <span id={tooltipId} className="rg-card" role="tooltip" style={positionAnchor(anchor)} data-explain={tooltipExplanation(row.css, guidance)}>
+      <span id={tooltipId} className={guidanceCardClassName} role="tooltip" data-explain={tooltipExplanation(row.css, guidance)}>
         <code>
           <HighlightedCode code={formatCss(row.className, row.css)} language="css" />
         </code>
@@ -281,17 +247,21 @@ function StaticRuleToken({ className }: { className: string }) {
   );
 }
 
-function RuleReferenceTokenList({ adaptiveColumns, anchorPrefix, groupIndex, rows, sectionIndex, tokenColumns }: { adaptiveColumns?: boolean; anchorPrefix: string; groupIndex: number; rows: readonly RuleGuidanceRow[]; sectionIndex?: number; tokenColumns?: number }) {
+function tokenListClassName(adaptiveColumns: boolean | undefined, tokenColumns: 3 | 6 | undefined) {
+  if (adaptiveColumns) return referenceAdaptiveTokenListClassName;
+  if (tokenColumns === 3 || tokenColumns === 6) return referenceFixedTokenListClassNames[tokenColumns];
+  return referenceFlexibleTokenListClassName;
+}
+
+function RuleReferenceTokenList({ adaptiveColumns, anchorPrefix, groupIndex, rows, sectionIndex, tokenColumns }: { adaptiveColumns?: boolean; anchorPrefix: string; groupIndex: number; rows: readonly RuleGuidanceRow[]; sectionIndex?: number; tokenColumns?: 3 | 6 }) {
   const anchorPart = sectionIndex == null ? `${groupIndex}` : `${groupIndex}-${sectionIndex}`;
-  const tokenListClassName = tokenColumns ? `rr-token-list ${referenceTokenListClassName} ${referenceTokenGridClassName}` : `rr-token-list ${referenceTokenListClassName}`;
 
   return (
-    <div className={tokenListClassName} style={tokenColumns ? referenceTokenGridStyle(tokenColumns) : undefined} data-token-columns={tokenColumns} data-token-layout={adaptiveColumns ? "adaptive" : undefined}>
+    <div className={tokenListClassName(adaptiveColumns, tokenColumns)} data-token-columns={tokenColumns} data-token-layout={adaptiveColumns ? "adaptive" : undefined}>
       {rows.map((row, rowIndex) => {
-        const anchor = `--rr-${anchorPrefix}-${anchorPart}-${rowIndex}`;
         const tooltipId = `rr-${anchorPrefix}-${anchorPart}-${rowIndex}`;
 
-        if (row.css) return <RuleGuidanceToken key={row.className} row={{ className: row.className, css: row.css }} anchor={anchor} tooltipId={tooltipId} guidance={row.guidance} />;
+        if (row.css) return <RuleGuidanceToken key={row.className} row={{ className: row.className, css: row.css }} tooltipId={tooltipId} guidance={row.guidance} />;
         return <StaticRuleToken key={row.className} className={row.className} />;
       })}
     </div>
@@ -304,7 +274,6 @@ export function RuleReferenceSection({ groups, anchorPrefix, groupDataAttribute 
 
   return (
     <section className={referenceSectionClassName} aria-label="Description">
-      <RuleReferenceTheme />
       <div className={referenceGroupsClassName}>
         {groups.map((group, groupIndex) => {
           const dataAttributes = groupDataAttribute ? { [groupDataAttribute]: group.dataValue ?? group.title } : { "data-reference-group": group.dataValue ?? group.title };

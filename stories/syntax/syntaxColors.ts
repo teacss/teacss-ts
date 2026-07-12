@@ -41,41 +41,33 @@ export const SYNTAX_LIGHT_COLORS: Record<SyntaxColorRole, string> = {
   group: "#6f6f77",
 };
 
-export const SYNTAX_COLOR_VARS: Record<SyntaxColorRole, string> = {
-  property: `var(--syntax-property-color, ${SYNTAX_LIGHT_COLORS.property})`,
-  value: `var(--syntax-value-color, ${SYNTAX_LIGHT_COLORS.value})`,
-  bare: `var(--syntax-bare-color, ${SYNTAX_LIGHT_COLORS.bare})`,
-  condition: `var(--syntax-condition-color, ${SYNTAX_LIGHT_COLORS.condition})`,
-  separator: `var(--syntax-separator-color, ${SYNTAX_LIGHT_COLORS.separator})`,
-  combinator: `var(--syntax-combinator-color, ${SYNTAX_LIGHT_COLORS.combinator})`,
-  important: `var(--syntax-important-color, ${SYNTAX_LIGHT_COLORS.important})`,
-  variable: `var(--syntax-variable-color, ${SYNTAX_LIGHT_COLORS.variable})`,
-  bracket: `var(--syntax-bracket-color, ${SYNTAX_LIGHT_COLORS.bracket})`,
-  group: `var(--syntax-group-color, ${SYNTAX_LIGHT_COLORS.group})`,
-};
+// Keep these utilities literal so TeaCSS can discover every role at build time.
+// The variables let the same token markup follow Storybook's light/dark class.
+export const SYNTAX_THEME_CLASS_NAME =
+  "$syntax-property-color:#146de0 $syntax-property-color:#AFCEF6@dark $syntax-value-color:#835bce $syntax-value-color:#D2A3FF@dark $syntax-bare-color:#a24eb1 $syntax-bare-color:#BFA3E6@dark $syntax-condition-color:#2a7d7f $syntax-condition-color:#67C7C9@dark $syntax-separator-color:#de135a $syntax-separator-color:#F390B3@dark $syntax-combinator-color:#71717b $syntax-combinator-color:#BDBDC2@dark $syntax-important-color:#96671a $syntax-important-color:#DFAE5E@dark $syntax-variable-color:#746a9d $syntax-variable-color:#9A93B8@dark $syntax-bracket-color:#836f47 $syntax-bracket-color:#C5B698@dark $syntax-group-color:#6f6f77 $syntax-group-color:#A1A1A7@dark $syntax-panel-background:#ffffff $syntax-panel-background:#2d2a2e@dark $syntax-panel-border:[color-mix(in_oklab,currentColor_13%,transparent)] $syntax-panel-border:#3a373b@dark $syntax-section-border:[color-mix(in_oklab,currentColor_10%,transparent)] $syntax-section-border:#3a373b@dark $syntax-label-color:[color-mix(in_oklab,currentColor_68%,transparent)] $syntax-label-color:#A9A4AD@dark $syntax-count-color:[color-mix(in_oklab,currentColor_68%,transparent)] $syntax-count-color:#A9A4AD@dark";
 
-const syntaxColorDeclarations = (colors: Record<SyntaxColorRole, string>) =>
-  Object.entries(colors)
-    .map(([role, color]) => `--syntax-${role}-color: ${color};`)
-    .join("");
+export const SYNTAX_TEXT_CLASS_NAMES = {
+  property: "text-color:$syntax-property-color",
+  value: "text-color:$syntax-value-color",
+  bare: "text-color:$syntax-bare-color",
+  condition: "text-color:$syntax-condition-color",
+  separator: "text-color:$syntax-separator-color",
+  combinator: "text-color:$syntax-combinator-color",
+  important: "text-color:$syntax-important-color",
+  variable: "text-color:$syntax-variable-color",
+  bracket: "text-color:$syntax-bracket-color",
+  group: "text-color:$syntax-group-color",
+} satisfies Record<SyntaxColorRole, string>;
 
-export const SYNTAX_COLOR_STYLE = `
-:root,
-.light {
-  ${syntaxColorDeclarations(SYNTAX_LIGHT_COLORS)}
-  --syntax-panel-background: #ffffff;
-  --syntax-panel-border: color-mix(in oklab, currentColor 13%, transparent);
-  --syntax-section-border: color-mix(in oklab, currentColor 10%, transparent);
-  --syntax-label-color: color-mix(in oklab, currentColor 58%, transparent);
-  --syntax-count-color: color-mix(in oklab, currentColor 42%, transparent);
-}
-
-.dark {
-  ${syntaxColorDeclarations(SYNTAX_DARK_COLORS)}
-  --syntax-panel-background: #2d2a2e;
-  --syntax-panel-border: #3a373b;
-  --syntax-section-border: #3a373b;
-  --syntax-label-color: #939293;
-  --syntax-count-color: #6a686b;
-}
-`;
+export const SYNTAX_BACKGROUND_CLASS_NAMES = {
+  property: "bg-color:$syntax-property-color",
+  value: "bg-color:$syntax-value-color",
+  bare: "bg-color:$syntax-bare-color",
+  condition: "bg-color:$syntax-condition-color",
+  separator: "bg-color:$syntax-separator-color",
+  combinator: "bg-color:$syntax-combinator-color",
+  important: "bg-color:$syntax-important-color",
+  variable: "bg-color:$syntax-variable-color",
+  bracket: "bg-color:$syntax-bracket-color",
+  group: "bg-color:$syntax-group-color",
+} satisfies Record<SyntaxColorRole, string>;

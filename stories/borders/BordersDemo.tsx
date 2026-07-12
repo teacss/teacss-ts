@@ -723,7 +723,7 @@ function BorderColorTokenReference() {
       title: group.family,
       dataValue: group.family,
       hideTitle: true,
-      tokenColumns: 6,
+      tokenColumns: 6 as const,
       rows: referenceRows(group.rows),
     })),
     {
@@ -1162,7 +1162,7 @@ function OutlineColorTokenReference() {
       title: group.family,
       dataValue: group.family,
       hideTitle: true,
-      tokenColumns: 6,
+      tokenColumns: 6 as const,
       rows: referenceRows(group.rows),
     })),
     {

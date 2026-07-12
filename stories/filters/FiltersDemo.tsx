@@ -286,7 +286,7 @@ function FilterColorTokenReference({ property, rows }: { property: "flood-color"
       title: group.family,
       dataValue: group.family,
       hideTitle: true,
-      tokenColumns: 6,
+      tokenColumns: 6 as const,
       rows: referenceRows(group.rows),
     })),
     {

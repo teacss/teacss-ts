@@ -2,12 +2,10 @@
 // language-service tokenizer output (segments.generated.json, produced by
 // scripts/gen-syntax.mjs). Each example is decomposed into its grammatical parts
 // and colored by role, matching the TeaCSS VS Code extension's active light/dark palette.
-// `syn-*` class names carry no colon, so the TeaCSS scanner ignores them.
-
-import type { CSSProperties, ReactNode } from "react";
+import type { ReactNode } from "react";
 import { DemoCanvasWithReference, DemoSection } from "../_shared/DemoCanvas";
 import data from "./segments.generated.json";
-import { SYNTAX_COLOR_STYLE, SYNTAX_COLOR_VARS, type SyntaxColorRole } from "./syntaxColors";
+import { SYNTAX_BACKGROUND_CLASS_NAMES, SYNTAX_TEXT_CLASS_NAMES, SYNTAX_THEME_CLASS_NAME, type SyntaxColorRole } from "./syntaxColors";
 
 type Role = SyntaxColorRole;
 type Token = { text: string; segments: { text: string; role: Role }[] };
@@ -26,34 +24,31 @@ const LEGEND: [Role, string][] = [
   ["group", "{ } ; group"],
 ];
 
-const mono = "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace";
-const sans = "ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif";
-
-const styles = `
-${SYNTAX_COLOR_STYLE}
-.syn-root { font-family: ${sans}; color: var(--color-foreground); max-width: 920px; }
-.syn-legend { display: flex; flex-wrap: wrap; gap: 8px 14px; font-family: ${mono}; font-size: 11.5px; margin: 0 0 12px; }
-.syn-key { display: flex; align-items: center; gap: 7px; color: color-mix(in oklab, currentColor 60%, transparent); }
-.syn-swatch { width: 11px; height: 11px; }
-.syn-panel { background: var(--syntax-panel-background); padding: 2px 18px 14px; border: 1px solid var(--syntax-panel-border); }
-.syn-sec { display: grid; gap: 7px; padding: 11px 0; border-top: 1px solid var(--syntax-section-border); }
-.syn-sec:first-child { border-top: 0; }
-.syn-label { margin: 0; font-family: ${sans}; font-size: 12px; font-weight: 650; color: var(--syntax-label-color); }
-.syn-desc { margin: 0; font-family: ${sans}; font-size: 11.5px; line-height: 1.45; color: var(--syntax-count-color); }
-.syn-count { color: var(--syntax-count-color); }
-.syn-row { display: flex; flex-wrap: wrap; gap: 6px 18px; font-family: ${mono}; font-size: 12.5px; line-height: 1.5; }
-.syn-tok { white-space: nowrap; }
-`;
+const rootClassName = `${SYNTAX_THEME_CLASS_NAME} min-w:0 max-w:[920px] font-family:sans text-color:$color-foreground`;
+const catalogIntroClassName = "m-t:0 m-x:0 m-b:3x font-size:[12.5px] text-color:[color-mix(in_oklab,currentColor_58%,transparent)]";
+const legendClassName = "d:flex flex-wrap:wrap gap:[8px_14px] m-t:0 m-x:0 m-b:3x font-family:mono font-size:[11.5px]";
+const legendKeyClassName = "d:flex align-items:center gap:[7px] text-color:[color-mix(in_oklab,currentColor_60%,transparent)]";
+const legendSwatchClassName = "w:[11px] h:[11px] flex:none";
+const panelClassName = "box-sizing:border d:grid gap:1x min-w:0 max-w:full p-t:[2px] p-x:[18px] p-b:[14px] border-width:1 border-style:solid border-color:$syntax-panel-border bg-color:$syntax-panel-background";
+const sectionClassName = "d:grid gap:[7px] min-w:0 p-y:[11px] border-t-width:1 border-t-style:solid border-t-color:$syntax-section-border";
+const firstSectionClassName = "d:grid gap:[7px] min-w:0 p-y:[11px] border-t-width:0";
+const sectionLabelClassName = "m:0 font-family:sans font-size:[12px] font-weight:[650] text-color:$syntax-label-color";
+const sectionDescriptionClassName = "m:0 font-family:sans font-size:[11.5px] line-height:[1.45] text-color:$syntax-count-color";
+const sectionCountClassName = "text-color:$syntax-count-color";
+const tokenRowClassName = "d:flex flex-wrap:wrap gap:[6px_18px] min-w:0 max-w:full overflow-x:auto font-family:mono font-size:[12.5px] line-height:[1.5]";
+const tokenClassName = "white-space:nowrap";
+const previewClassName = `${SYNTAX_THEME_CLASS_NAME} box-sizing:border max-w:full overflow-x:auto border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_12%,transparent)] bg-color:$syntax-panel-background p:[14px] font-family:mono font-size:[14px]`;
+const w3cLinkClassName = "text-color:$teacss-accent decoration-thickness:1 underline-offset:2";
 
 const SECTION_DESCRIPTIONS: Record<string, string> = {
   "Declarations & values": "The basic property:value shape, including theme values, fractions, and multi-part CSS values.",
   "Arbitrary values  [ ]": "Bracket syntax preserves a one-off CSS value while underscores stand in for spaces.",
   "Important & variables": "A trailing ! raises cascade priority; $ reads a named variable from the configured theme.",
-  "Bare-value utilities": "A few predictable utilities omit the colon because their single value is part of the utility name.",
+  "Display and bare-value utilities": "Display utilities and bare-value utilities share the same tokenizer roles; a bare utility omits the colon because its single value is part of the utility name.",
   "Pseudo-classes": "Append a named state after @ to apply the declaration only while that pseudo-class matches.",
   "Pseudo-class functions  ( )": "Functional pseudo-classes put their argument in brackets so the full token stays class-safe.",
   "Element state": "Element-state conditions target built-in states such as open and inert.",
-  "Pseudo-elements  :::": "Use @::name when the declaration should style a pseudo-element of the classed element.",
+  "Pseudo-elements  ::": "Pseudo-element conditions start with @:: and style a generated part such as ::before or ::placeholder.",
   "Own class / id & combinators": "Selector pieces after @ target the subject, a child, descendant, or sibling.",
   "Relations: group / peer / in": "Relationship conditions react to an ancestor, sibling, or containing element state.",
   "Attributes: aria / data": "ARIA and data conditions turn accessible or application state into attribute selectors.",
@@ -67,11 +62,17 @@ const SECTION_DESCRIPTIONS: Record<string, string> = {
   "Variant groups  { ; }": "Braces group several declarations so one shared condition is written only once.",
 };
 
+function sectionDescription(label: string) {
+  const description = SECTION_DESCRIPTIONS[label];
+  if (!description) throw new Error(`Missing syntax section description: ${label}`);
+  return description;
+}
+
 function Chip({ token }: { token: Token }): ReactNode {
   return (
-    <span className="syn-tok">
+    <span className={tokenClassName}>
       {token.segments.map((seg, i) => (
-        <span key={i} style={{ color: SYNTAX_COLOR_VARS[seg.role] }}>
+        <span className={SYNTAX_TEXT_CLASS_NAMES[seg.role]} key={i}>
           {seg.text}
         </span>
       ))}
@@ -87,39 +88,38 @@ function tokenByText(sections: Section[], text: string): Token {
 
 function TokenPreview({ token }: { token: Token }) {
   return (
-    <div style={{ border: "1px solid color-mix(in oklab, currentColor 12%, transparent)", background: "var(--syntax-panel-background)", padding: 14, fontFamily: mono, fontSize: 14, overflowX: "auto" }}>
+    <div className={previewClassName}>
       <Chip token={token} />
     </div>
   );
 }
 
 function SyntaxCatalog({ sections, total }: { sections: Section[]; total: number }) {
-  const wrap: CSSProperties = { display: "grid", gap: 4 };
-
   return (
-    <div className="syn-root">
-      <style>{styles}</style>
-      <p style={{ margin: "0 0 12px", fontSize: 12.5, color: "color-mix(in oklab, currentColor 58%, transparent)" }}>
+    <div className={rootClassName}>
+      <p className={catalogIntroClassName}>
         {total} generated examples across {sections.length} grammar groups. Colors come from the same tokenizer and light/dark palettes used by the TeaCSS VS Code extension.
       </p>
-      <aside className="syn-legend" aria-label="syntax color legend">
+      <aside className={legendClassName} aria-label="syntax color legend">
         {LEGEND.map(([role, label]) => (
-          <span className="syn-key" key={role}>
-            <span className="syn-swatch" style={{ background: SYNTAX_COLOR_VARS[role] }} />
+          <span className={legendKeyClassName} key={role}>
+            <span className={`${legendSwatchClassName} ${SYNTAX_BACKGROUND_CLASS_NAMES[role]}`} />
             {label}
           </span>
         ))}
       </aside>
-      <div className="syn-panel" style={wrap}>
-        {sections.map((section) => (
-          <section className="syn-sec" key={section.label}>
+      <div className={panelClassName}>
+        {sections.map((section, index) => (
+          <section className={index === 0 ? firstSectionClassName : sectionClassName} data-syntax-section="" key={section.label}>
             <div>
-              <h3 className="syn-label">
-                {section.label} <span className="syn-count">· {section.tokens.length}</span>
+              <h3 className={sectionLabelClassName}>
+                {section.label} <span className={sectionCountClassName}>· {section.tokens.length}</span>
               </h3>
-              <p className="syn-desc">{SECTION_DESCRIPTIONS[section.label]}</p>
+              <p className={sectionDescriptionClassName} data-syntax-description="">
+                {sectionDescription(section.label)}
+              </p>
             </div>
-            <div className="syn-row">
+            <div className={tokenRowClassName}>
               {section.tokens.map((token) => (
                 <Chip token={token} key={token.text} />
               ))}
@@ -144,7 +144,7 @@ export function SyntaxReference(): ReactNode {
       intro={
         <>
           TeaCSS utilities use a predictable declaration-shaped grammar. The editor tokenizer separates property, value, importance, conditions, selector pieces, and groups using the same color roles shown below. This model is grounded in the{" "}
-          <a href="https://www.w3.org/TR/css-syntax-3/" target="_blank" rel="noreferrer">
+          <a href="https://www.w3.org/TR/css-syntax-3/" target="_blank" rel="noreferrer" className={w3cLinkClassName}>
             W3C CSS Syntax specification
           </a>
           .

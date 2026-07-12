@@ -257,7 +257,7 @@ body {
   top: auto;
 }
 
-@supports (anchor-name: --x) {
+@supports (anchor-name: --x) and (anchor-scope: --x) and (position-anchor: --x) {
   .rg-card {
     position: fixed;
     left: anchor(left);
@@ -268,9 +268,9 @@ body {
   }
 }
 
-.rg-token:hover .rg-card,
-.rg-token:focus .rg-card,
-.rg-token:focus-visible .rg-card,
+.rg-token:not([data-dismissed="true"]):hover .rg-card,
+.rg-token:not([data-dismissed="true"]):focus .rg-card,
+.rg-token:not([data-dismissed="true"]):focus-visible .rg-card,
 .rg-token[data-open="true"] .rg-card {
   display: block;
 }

@@ -41,8 +41,8 @@ const companionStories = [
     profile: "reference",
     minimumMarkers: [
       { marker: "data-demo-section-row", count: 3 },
-      { marker: 'class="syn-sec"', count: 19 },
-      { marker: 'class="syn-desc"', count: 19 },
+      { marker: 'data-syntax-section=""', count: 19 },
+      { marker: 'data-syntax-description=""', count: 19 },
     ],
   },
   {

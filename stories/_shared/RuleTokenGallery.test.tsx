@@ -1,4 +1,5 @@
 import { describe, expect, it } from "bun:test";
+import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { type RuleReferenceGroup, RuleReferenceSection } from "./RuleTokenGallery";
 
@@ -7,7 +8,7 @@ function tokenListCount(html: string) {
 }
 
 describe("RuleReferenceSection", () => {
-  it("keeps flexible and fixed-column token lists separated by explicit layout gaps", () => {
+  it("uses TeaCSS utilities for flexible and fixed-column token lists", () => {
     const groups: RuleReferenceGroup[] = [
       {
         title: "CSS keywords",
@@ -21,12 +22,24 @@ describe("RuleReferenceSection", () => {
         rows: [{ className: "text-color:red-500", css: "color:var(--color-red-500);", guidance: "Uses red 500." }],
         tokenColumns: 6,
       },
+      {
+        title: "Three-column values",
+        rows: [{ className: "border-spacing:1x", css: "border-spacing:var(--spacing-1x);", guidance: "Uses one spacing step." }],
+        tokenColumns: 3,
+      },
     ];
 
     const html = renderToStaticMarkup(<RuleReferenceSection groups={groups} anchorPrefix="layout-test" />);
 
-    expect(html).toContain(".rr-token-list {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 12px 18px;");
-    expect(html).toContain(".rr-token-list[data-token-columns] {\n  display: grid;");
+    expect(html.includes("<style")).toEqual(false);
+    expect(html.includes(" style=")).toEqual(false);
+    expect(html.includes("grid-columns:[repeat(6,max-content)]")).toEqual(true);
+    expect(html.includes("grid-columns:[repeat(3,max-content)]")).toEqual(true);
+    expect(html.includes("grid-columns:[repeat(2,minmax(0,max-content))]@max-[720px]")).toEqual(true);
+    expect(html.includes("text-color:$syntax-property-color")).toEqual(true);
+    expect(html.includes("anchor-name:--rule-token anchor-scope:--rule-token")).toEqual(true);
+    expect(html.includes("rg-card position-anchor:--rule-token")).toEqual(true);
+    expect(html.includes("text-color:[color-mix(in_oklab,currentColor_68%,transparent)]")).toEqual(true);
   });
 
   it("renders subgrouped reference rows as separate token lists", () => {
@@ -52,5 +65,13 @@ describe("RuleReferenceSection", () => {
     expect(html).toContain('data-reference-subgroup="padding"');
     expect(html).toContain('data-reference-subgroup="padding-top"');
     expect(tokenListCount(html)).toEqual(2);
+  });
+
+  it("guards scoped anchor positioning and honors keyboard dismissal", () => {
+    const css = readFileSync(new URL("../../index.css", import.meta.url), "utf8");
+
+    expect(css.includes("@supports (anchor-name: --x) and (anchor-scope: --x) and (position-anchor: --x)")).toEqual(true);
+    expect(css.includes('.rg-token:not([data-dismissed="true"]):focus .rg-card')).toEqual(true);
+    expect(css.includes('.rg-token:not([data-dismissed="true"]):focus-visible .rg-card')).toEqual(true);
   });
 });
