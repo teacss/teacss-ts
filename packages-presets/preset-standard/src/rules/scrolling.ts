@@ -33,6 +33,10 @@ function dashedIdentList(value: string): string | undefined {
   return parts.every((part) => part.startsWith("--") && part.length > 2) ? value : undefined;
 }
 
+function bracketCssVar(property: string) {
+  return ([, value]: RegExpMatchArray) => ({ [property]: h.bracket.cssvar(value) });
+}
+
 // `x-mandatory` → `x mandatory` (axis-strictness combos only; leaves single
 // axes and global keywords like `revert-layer` untouched).
 const snapTypeMap: Record<string, string> = {};
@@ -66,15 +70,15 @@ export const scrolling: Rule<Theme>[] = [
   [/^scroll-p(?:-(x|y|a|c|s|e|u|n|t|r|b|l))?:(.+)$/, directionSize("scroll-padding"), { autocomplete: ["scroll-p:<multiplier>", "scroll-p-(x|y|a|c|s|e|u|n|t|r|b|l):<multiplier>", "scroll-p:<num>"] }],
 
   // Dynamic arbitrary-value / css-var fallbacks (static enums above win first; globals come from the enums).
-  [/^scroll:(.+)$/, ([, v]) => ({ "scroll-behavior": h.bracket.cssvar(v) }), { autocomplete: "scroll:[]" }],
-  [/^overscroll:(.+)$/, ([, v]) => ({ "overscroll-behavior": h.bracket.cssvar(v) }), { autocomplete: "overscroll:[]" }],
-  [/^overscroll-x:(.+)$/, ([, v]) => ({ "overscroll-behavior-x": h.bracket.cssvar(v) }), { autocomplete: "overscroll-x:[]" }],
-  [/^overscroll-y:(.+)$/, ([, v]) => ({ "overscroll-behavior-y": h.bracket.cssvar(v) }), { autocomplete: "overscroll-y:[]" }],
-  [/^overscroll-a:(.+)$/, ([, v]) => ({ "overscroll-behavior-inline": h.bracket.cssvar(v) }), { autocomplete: "overscroll-a:[]" }],
-  [/^overscroll-c:(.+)$/, ([, v]) => ({ "overscroll-behavior-block": h.bracket.cssvar(v) }), { autocomplete: "overscroll-c:[]" }],
-  [/^scroll-snap-type:(.+)$/, ([, v]) => ({ "scroll-snap-type": h.bracket.cssvar(v) }), { autocomplete: "scroll-snap-type:[]" }],
-  [/^scroll-snap-align:(.+)$/, ([, v]) => ({ "scroll-snap-align": h.bracket.cssvar(v) }), { autocomplete: "scroll-snap-align:[]" }],
-  [/^scroll-snap-stop:(.+)$/, ([, v]) => ({ "scroll-snap-stop": h.bracket.cssvar(v) }), { autocomplete: "scroll-snap-stop:[]" }],
+  [/^scroll:(.+)$/, bracketCssVar("scroll-behavior"), { autocomplete: "scroll:[]" }],
+  [/^overscroll:(.+)$/, bracketCssVar("overscroll-behavior"), { autocomplete: "overscroll:[]" }],
+  [/^overscroll-x:(.+)$/, bracketCssVar("overscroll-behavior-x"), { autocomplete: "overscroll-x:[]" }],
+  [/^overscroll-y:(.+)$/, bracketCssVar("overscroll-behavior-y"), { autocomplete: "overscroll-y:[]" }],
+  [/^overscroll-a:(.+)$/, bracketCssVar("overscroll-behavior-inline"), { autocomplete: "overscroll-a:[]" }],
+  [/^overscroll-c:(.+)$/, bracketCssVar("overscroll-behavior-block"), { autocomplete: "overscroll-c:[]" }],
+  [/^scroll-snap-type:(.+)$/, bracketCssVar("scroll-snap-type"), { autocomplete: "scroll-snap-type:[]" }],
+  [/^scroll-snap-align:(.+)$/, bracketCssVar("scroll-snap-align"), { autocomplete: "scroll-snap-align:[]" }],
+  [/^scroll-snap-stop:(.+)$/, bracketCssVar("scroll-snap-stop"), { autocomplete: "scroll-snap-stop:[]" }],
   // ── scroll-driven-animation timelines (definition side) ──────────────────────
   // *-timeline-name: `none | <dashed-ident>` (ident passthrough); *-timeline-axis: `block | inline | x | y`.
   [/^scroll-timeline-name:(.+)$/, ([, v]) => ({ "scroll-timeline-name": h.bracket.cssvar.none.global(v) ?? v }), { autocomplete: ["scroll-timeline-name:none", "scroll-timeline-name:[]"] }],
