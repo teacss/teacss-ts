@@ -1,6 +1,6 @@
-import type { CSSProperties, ReactNode } from "react";
+import type { ReactNode } from "react";
 import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
-import { demoSampleGrid, LabeledSample } from "../_shared/DemoPrimitives";
+import { demoSampleGridClassName, LabeledSample } from "../_shared/DemoPrimitives";
 import { cascadeGuidance, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
 import type { RuleReferenceGroup } from "../_shared/RuleTokenGallery";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
@@ -8,11 +8,15 @@ import { BrowserGatedCssNote } from "../_shared/SupportNotes";
 import { isGlobalKeywordValue, referenceRows, rowsByValue } from "../_shared/tokenReferenceRows";
 import tables from "../_vocab/tables.generated.json";
 
-const frame = { outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)", background: "color-mix(in oklab, currentColor 3%, transparent)", padding: 10 } as const;
-const muted = "color-mix(in oklab, currentColor 58%, transparent)";
-const accent = "#0f766e";
-const accentSoft = "color-mix(in oklab, #0f766e 16%, transparent)";
-const pathLine = "1px dashed color-mix(in oklab, #0f766e 45%, transparent)";
+const frameClassName = "box-sizing:border min-w:0 max-w:full outline outline-width:1 outline-color:[color-mix(in_oklab,currentColor_13%,transparent)] bg-color:[color-mix(in_oklab,currentColor_3%,transparent)] p:[10px]";
+const mutedTextClassName = "m:0 min-w:0 font-size:[12px] line-height:[1.45] text-color:[color-mix(in_oklab,currentColor_62%,transparent)]";
+const sampleStackClassName = "d:grid gap:2x min-w:0 max-w:full";
+const sampleHeaderClassName = "d:flex flex-wrap:wrap justify-content:between align-items:baseline gap:[4px_10px] min-w:0";
+const focusableButtonLayoutClassName = "box-sizing:border d:grid place-items:center gap:1x min-w:0 min-h:[44px] p:[7px] border-style:solid font-family:sans font-size:[12px] font-weight:[650] text-align:center cursor:pointer outline-offset:2";
+const focusableCardClassName = `${focusableButtonLayoutClassName} border-width:1 border-color:[color-mix(in_oklab,currentColor_18%,transparent)] bg-color:Canvas text-color:CanvasText`;
+const explicitTargetClassName = `${focusableButtonLayoutClassName} border-width:2 border-color:[#0f766e] bg-color:Canvas text-color:CanvasText`;
+const currentButtonClassName = `${focusableButtonLayoutClassName} border-width:0 bg-color:[#0f766e] text-color:white`;
+const readingCardClassName = `${focusableCardClassName} align-content:center border-l-width:4 border-l-color:[#0f766e] flex:[1_1_86px]`;
 const navigationSourceHint = "nav-up:auto nav-up:[#next_current] nav-right:auto nav-right:[#next_current] nav-down:auto nav-down:[#next_current] nav-left:auto nav-left:[#next_current]";
 const navigationsTable = tables.navigations as GeneratedVocabTable;
 
@@ -38,8 +42,8 @@ function navigationGuidance(property: string, value: string) {
   }
 
   if (property.startsWith("nav-")) {
-    if (value === "auto") return "Lets the browser choose the next focusable element from geometry and source order.";
-    if (value.startsWith("[")) return "Uses bracket syntax for an explicit directional focus target selector.";
+    if (value === "auto") return "Lets a supporting browser choose the next focusable element from geometry and source order.";
+    if (value.startsWith("[")) return "Uses bracket syntax for an explicit directional focus target and browsing-context keyword.";
   }
 
   if (property === "spatial-navigation-contain") {
@@ -104,170 +108,188 @@ function NavigationTokenReference({ cssKeywordValues = [], property }: { cssKeyw
 }
 
 function NavigationCoreExamples({ groups, sourceHint }: { groups: readonly NavigationExampleGroup[]; sourceHint?: string }) {
-  return <CoreExampleGroups groups={groups} listAttribute="data-navigation-example-list" renderSamples={(group) => <div style={demoSampleGrid}>{group.samples}</div>} rowAttribute="data-navigation-example-row" sourceHint={sourceHint} />;
+  return <CoreExampleGroups groups={groups} listAttribute="data-navigation-example-list" renderSamples={(group) => <div className={`${demoSampleGridClassName} min-w:0 max-w:full`}>{group.samples}</div>} rowAttribute="data-navigation-example-row" sourceHint={sourceHint} />;
 }
 
-function FocusTile({ children, active = false, target = false, style }: { children: ReactNode; active?: boolean; target?: boolean; style?: CSSProperties }) {
-  return (
-    <div
-      style={{
-        minHeight: 42,
-        display: "grid",
-        placeItems: "center",
-        border: target ? `2px solid ${accent}` : "1px solid color-mix(in oklab, currentColor 13%, transparent)",
-        background: active ? accent : target ? accentSoft : "color-mix(in oklab, currentColor 5%, transparent)",
-        color: active ? "#fff" : undefined,
-        fontSize: 12,
-        fontWeight: active || target ? 650 : 500,
-        textAlign: "center",
-        padding: 6,
-        ...style,
-      }}
-    >
-      {children}
-    </div>
-  );
+function ReadingStructureNote() {
+  return <p className={mutedTextClassName}>The cards are real focusable buttons. The labels describe DOM and visual structure; they do not simulate a changed reading path. Press Tab to observe what this browser actually supports.</p>;
 }
 
-function ReadingFlowBoard({ className, mode, children, grid = false }: { className: string; mode: string; children: ReactNode; grid?: boolean }) {
+function ReadingFlowBoard({ className, mode, children, domOrder = "A → B → C", grid = false }: { className: string; mode: string; children: ReactNode; domOrder?: string; grid?: boolean }) {
+  const layoutClassName = grid ? "d:grid grid-columns:[repeat(3,minmax(0,1fr))] grid-columns:[minmax(0,1fr)]@max-[420px] gap:2x min-w:0" : "d:flex flex-wrap:wrap gap:2x min-w:0";
+
   return (
-    <LabeledSample label={className}>
-      <div className={className} style={{ ...frame, width: "min(100%, 420px)", display: "grid", gap: 10 }}>
-        <div style={{ display: "flex", justifyContent: "space-between", gap: 10, color: muted, fontSize: 12 }}>
-          <span>source: A to B to C</span>
-          <strong>{mode}</strong>
+    <LabeledSample label={className} className="flex:[1_1_360px] min-w:0 max-w:full">
+      <div data-navigation-structure="reading-flow" className={`${className} ${frameClassName} d:grid gap:[10px] w:full max-w:[420px]`}>
+        <div className={sampleHeaderClassName}>
+          <span className={mutedTextClassName}>DOM order: {domOrder}</span>
+          <strong className="font-size:[12px]">{mode}</strong>
         </div>
-        <div style={{ display: grid ? "grid" : "flex", gridTemplateColumns: grid ? "repeat(3, minmax(70px, 1fr))" : undefined, gap: 8 }}>{children}</div>
+        <div className={layoutClassName}>{children}</div>
+        <ReadingStructureNote />
       </div>
     </LabeledSample>
   );
 }
 
-function ReadingCard({ label, detail, order, style }: { label: string; detail: string; order?: number; style?: CSSProperties }) {
+function ReadingCard({ label, detail, orderClassName }: { label: string; detail: string; orderClassName?: string }) {
   return (
-    <div style={{ ...frame, minWidth: 86, display: "grid", gap: 4, order, borderInlineStart: `4px solid ${accent}`, ...style }}>
+    <button type="button" className={orderClassName ? `${orderClassName} ${readingCardClassName}` : readingCardClassName}>
       <strong>{label}</strong>
-      <span style={{ color: muted, fontSize: 12 }}>{detail}</span>
-    </div>
+      <span className={mutedTextClassName}>{detail}</span>
+    </button>
   );
 }
 
-function ReadingOrderBoard({ className, highlight, style }: { className: string; highlight: string; style?: CSSProperties }) {
+function ReadingOrderBoard({ className, highlight }: { className: string; highlight: string }) {
   return (
-    <LabeledSample label={className}>
-      <div style={{ ...frame, width: "min(100%, 420px)", display: "grid", gap: 8 }}>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(76px, 1fr))", gap: 8, alignItems: "stretch" }}>
-          <ReadingCard label="visual A" detail="normal" />
-          <div className={className} style={{ ...frame, display: "grid", gap: 4, background: accentSoft, borderInlineStart: `4px solid ${accent}`, ...style }}>
+    <LabeledSample label={className} className="flex:[1_1_360px] min-w:0 max-w:full">
+      <div className={`reading-flow:source-order ${frameClassName} d:grid gap:2x w:full max-w:[420px]`}>
+        <div className="d:grid grid-columns:[repeat(3,minmax(0,1fr))] grid-columns:[minmax(0,1fr)]@max-[420px] gap:2x align-items:stretch min-w:0">
+          <ReadingCard label="A" detail="DOM first" />
+          <button type="button" className={`${className} ${readingCardClassName}`}>
             <strong>{highlight}</strong>
-            <span style={{ color: muted, fontSize: 12 }}>reading group</span>
-          </div>
-          <ReadingCard label="visual C" detail="normal" />
+            <span className={mutedTextClassName}>reading-order target</span>
+          </button>
+          <ReadingCard label="C" detail="DOM third" />
         </div>
-        <div style={{ borderTop: pathLine, paddingTop: 7, color: muted, fontSize: 12 }}>Assistive reading order can change while visual layout stays stable.</div>
+        <p className={mutedTextClassName}>Visual positions stay unchanged. Press Tab from A to observe whether this browser changes the sequential focus order.</p>
       </div>
     </LabeledSample>
   );
 }
 
 const directionCopy = {
-  up: { property: "nav-up", target: "up target", gridArea: "1 / 2", marker: "move up" },
-  right: { property: "nav-right", target: "right target", gridArea: "2 / 3", marker: "move right" },
-  down: { property: "nav-down", target: "down target", gridArea: "3 / 2", marker: "move down" },
-  left: { property: "nav-left", target: "left target", gridArea: "2 / 1", marker: "move left" },
+  up: { property: "nav-up", target: "target #next · up", positionClassName: "grid-area:[1/2]", marker: "up control", arrowKey: "Arrow Up" },
+  right: { property: "nav-right", target: "target #next · right", positionClassName: "grid-area:[2/3]", marker: "right control", arrowKey: "Arrow Right" },
+  down: { property: "nav-down", target: "target #next · down", positionClassName: "grid-area:[3/2]", marker: "down control", arrowKey: "Arrow Down" },
+  left: { property: "nav-left", target: "target #next · left", positionClassName: "grid-area:[2/1]", marker: "left control", arrowKey: "Arrow Left" },
 } as const;
 
 type Direction = keyof typeof directionCopy;
 
 function DirectionPad({ className, direction, explicit = false }: { className: string; direction: Direction; explicit?: boolean }) {
   const copy = directionCopy[direction];
+  const instructionsId = explicit ? `${copy.property}-instructions` : `${copy.property}-auto-instructions`;
 
   return (
-    <LabeledSample label={className}>
-      <div style={{ ...frame, width: "min(100%, 360px)", display: "grid", gridTemplateColumns: "repeat(3, minmax(70px, 1fr))", gridTemplateRows: "repeat(3, 54px)", gap: 7 }}>
-        {(["up", "right", "down", "left"] as Direction[]).map((item) => {
-          const itemCopy = directionCopy[item];
-          return (
-            <FocusTile key={item} target={explicit && item === direction} style={{ gridArea: itemCopy.gridArea }}>
-              {item === direction ? copy.target : itemCopy.marker}
-            </FocusTile>
-          );
-        })}
-        <button className={className} type="button" style={{ gridArea: "2 / 2", border: 0, background: accent, color: "#fff", font: "inherit", fontSize: 12, fontWeight: 700, padding: 8 }}>
-          current
-        </button>
+    <LabeledSample label={className} className="flex:[1_1_320px] min-w:0 max-w:full">
+      <div className={`${frameClassName} d:grid gap:[10px] w:full max-w:[360px]`}>
+        <fieldset className="m:0 p:0 border-width:0 d:grid grid-columns:[repeat(3,minmax(0,1fr))] grid-rows:[repeat(3,54px)] gap:[7px] min-w:0">
+          <legend className="sr:only">{direction} directional focus candidates</legend>
+          {(["up", "right", "down", "left"] as Direction[]).map((item) => {
+            const itemCopy = directionCopy[item];
+            const isExplicitTarget = explicit && item === direction;
+
+            return (
+              <button id={isExplicitTarget ? "next" : undefined} key={item} type="button" className={`${itemCopy.positionClassName} ${isExplicitTarget ? explicitTargetClassName : focusableCardClassName}`}>
+                {isExplicitTarget ? copy.target : itemCopy.marker}
+              </button>
+            );
+          })}
+          <button className={`${className} grid-area:[2/2] ${currentButtonClassName}`} type="button" aria-describedby={instructionsId}>
+            current
+          </button>
+        </fieldset>
+        <p id={instructionsId} className={mutedTextClassName}>
+          Click the current button, then press {copy.arrowKey}. Use Tab to inspect the same real focusable controls when this browser does not implement {copy.property}. The grid shows positions only; the browser remains responsible for moving focus.
+        </p>
       </div>
     </LabeledSample>
   );
 }
 
-function SpatialGrid({ className, title, caption, activeIndex = 4, contained = false }: { className: string; title: string; caption: string; activeIndex?: number; contained?: boolean }) {
-  const cells = ["A", "B", "C", "D", "E", "F"];
-
+function StaticStructureNote({ children }: { children: ReactNode }) {
   return (
-    <LabeledSample label={className}>
-      <div className={className} style={{ ...frame, width: "min(100%, 320px)", display: "grid", gap: 9, outlineStyle: contained ? "solid" : "dashed" }}>
-        <div style={{ display: "flex", justifyContent: "space-between", gap: 8 }}>
+    <p className={mutedTextClassName}>
+      <strong>Static structure only:</strong> {children}
+    </p>
+  );
+}
+
+function SpatialGrid({ className, title, caption }: { className: string; title: string; caption: string }) {
+  return (
+    <LabeledSample label={className} className="flex:[1_1_280px] min-w:0 max-w:full">
+      <div className={`${className} ${frameClassName} d:grid gap:[9px] w:full max-w:[320px]`}>
+        <div className={sampleHeaderClassName}>
           <strong>{title}</strong>
-          <span style={{ color: muted, fontSize: 12 }}>{caption}</span>
+          <span className={mutedTextClassName}>{caption}</span>
         </div>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(48px, 1fr))", gap: 7 }}>
-          {cells.map((cell, index) => (
-            <button
-              key={cell}
-              type="button"
-              style={{ border: `1px solid ${index === activeIndex ? accent : "color-mix(in oklab, currentColor 18%, transparent)"}`, background: index === activeIndex ? accent : "Canvas", color: index === activeIndex ? "#fff" : "CanvasText", minHeight: 38, font: "inherit", fontSize: 12, fontWeight: 650 }}
-            >
-              {cell}
-            </button>
-          ))}
-        </div>
+        <fieldset className="m:0 p:0 border-width:0 d:grid grid-columns:[repeat(3,minmax(0,1fr))] gap:[7px] min-w:0">
+          <legend className="sr:only">{title} focus candidates</legend>
+          <button type="button" className={focusableCardClassName}>
+            A
+          </button>
+          <button type="button" className={focusableCardClassName}>
+            B
+          </button>
+          <button type="button" className={focusableCardClassName}>
+            C
+          </button>
+          <button type="button" className={focusableCardClassName}>
+            D
+          </button>
+          <button type="button" className={focusableCardClassName}>
+            E
+          </button>
+          <button type="button" className={focusableCardClassName}>
+            F
+          </button>
+        </fieldset>
+        <StaticStructureNote>The border marks the candidate container, but it does not simulate containment or move focus.</StaticStructureNote>
       </div>
     </LabeledSample>
   );
 }
 
 function SpatialActionPanel({ className, title, caption, scroll = false }: { className: string; title: string; caption: string; scroll?: boolean }) {
+  const panelClassName = scroll ? "max-h:[180px] overflow-y:auto" : "";
+
   return (
-    <LabeledSample label={className}>
-      <div className={className} style={{ ...frame, width: "min(100%, 300px)", maxHeight: 144, overflowY: "auto", display: "grid", gap: 8 }}>
+    <LabeledSample label={className} className="flex:[1_1_270px] min-w:0 max-w:full">
+      <div className={`${className} ${frameClassName} ${panelClassName} d:grid gap:2x w:full max-w:[300px]`}>
         <strong>{title}</strong>
-        <span style={{ color: muted, fontSize: 12 }}>{caption}</span>
-        <button type="button" style={{ border: 0, background: accent, color: "#fff", padding: "7px 10px", font: "inherit", fontSize: 12, fontWeight: 650 }}>
-          focused control
+        <span className={mutedTextClassName}>{caption}</span>
+        <button type="button" className={focusableCardClassName}>
+          first focusable control
+        </button>
+        <button type="button" className={focusableCardClassName}>
+          second focusable control
         </button>
         {scroll ? (
-          <div style={{ minHeight: 92, display: "grid", alignContent: "end", borderTop: pathLine, paddingTop: 8 }}>
-            <span style={{ color: muted, fontSize: 12 }}>scroll container keeps moving before focus leaves</span>
+          <div className="min-h:[96px] d:grid align-content:end border-t-width:1 border-t-style:dashed border-t-color:[color-mix(in_oklab,#0f766e_45%,transparent)] p-t:2x">
+            <span className={mutedTextClassName}>Real overflow gives the browser room to scroll.</span>
           </div>
-        ) : (
-          <button type="button" style={{ border: "1px solid color-mix(in oklab, currentColor 18%, transparent)", background: "Canvas", color: "CanvasText", padding: "7px 10px", font: "inherit", fontSize: 12 }}>
-            neighbor control
-          </button>
-        )}
+        ) : null}
+        <StaticStructureNote>The controls and overflow are real; the page does not pretend that focus or scrolling won.</StaticStructureNote>
       </div>
     </LabeledSample>
   );
 }
 
 function SpatialFunctionMap({ className, title, caption, aligned = false }: { className: string; title: string; caption: string; aligned?: boolean }) {
+  const candidateLayoutClassName = aligned ? "d:grid grid-columns:[repeat(3,minmax(0,1fr))] gap:2x min-w:0" : "d:grid grid-columns:[repeat(2,minmax(0,1fr))] gap:[8px_18px] min-w:0";
+
   return (
-    <LabeledSample label={className}>
-      <div className={className} style={{ ...frame, width: "min(100%, 340px)", display: "grid", gap: 8 }}>
-        <div style={{ display: "flex", justifyContent: "space-between", gap: 8 }}>
+    <LabeledSample label={className} className="flex:[1_1_300px] min-w:0 max-w:full">
+      <div className={`${className} ${frameClassName} d:grid gap:2x w:full max-w:[340px]`}>
+        <div className={sampleHeaderClassName}>
           <strong>{title}</strong>
-          <span style={{ color: muted, fontSize: 12 }}>{caption}</span>
+          <span className={mutedTextClassName}>{caption}</span>
         </div>
-        <div style={{ position: "relative", minHeight: 138 }}>
-          <FocusTile active style={{ position: "absolute", left: 18, top: 46, width: 82 }}>
+        <fieldset className={`m:0 p:0 border-width:0 ${candidateLayoutClassName}`}>
+          <legend className="sr:only">{title} focus candidates</legend>
+          <button type="button" className={focusableCardClassName}>
             current
-          </FocusTile>
-          <FocusTile target style={{ position: "absolute", right: aligned ? 30 : 80, top: aligned ? 46 : 18, width: 86 }}>
-            next focus
-          </FocusTile>
-          <FocusTile style={{ position: "absolute", right: 18, bottom: 12, width: 82 }}>other</FocusTile>
-          <div style={{ position: "absolute", left: 112, right: 108, top: aligned ? 66 : 40, borderTop: pathLine }} />
-        </div>
+          </button>
+          <button type="button" className={focusableCardClassName}>
+            candidate A
+          </button>
+          <button type="button" className={focusableCardClassName}>
+            candidate B
+          </button>
+        </fieldset>
+        <StaticStructureNote>The geometry is real, but no candidate is highlighted as if the unsupported algorithm had selected it.</StaticStructureNote>
       </div>
     </LabeledSample>
   );
@@ -277,39 +299,39 @@ export function ReadingFlowDemo() {
   const groups: NavigationExampleGroup[] = [
     {
       title: "Source and visual order",
-      note: "Choose whether the reading path follows source markup or meaningful visual flex order.",
+      note: "Compare DOM order with visual flex order, then use Tab to test the browser instead of trusting a painted path.",
       samples: [
-        <ReadingFlowBoard key="source-order" className="reading-flow:source-order" mode="source order">
-          <ReadingCard label="A" detail="read first" />
-          <ReadingCard label="B" detail="read second" />
-          <ReadingCard label="C" detail="read third" />
+        <ReadingFlowBoard key="source-order" className="reading-flow:source-order" mode="visual order: A → B → C">
+          <ReadingCard label="A" detail="DOM first" />
+          <ReadingCard label="B" detail="DOM second" />
+          <ReadingCard label="C" detail="DOM third" />
         </ReadingFlowBoard>,
-        <ReadingFlowBoard key="flex-visual" className="reading-flow:flex-visual" mode="visual flex order">
-          <ReadingCard label="A" detail="source first" order={2} />
-          <ReadingCard label="B" detail="visual first" order={1} />
-          <ReadingCard label="C" detail="visual third" order={3} />
+        <ReadingFlowBoard key="flex-visual" className="reading-flow:flex-visual" mode="visual order: B → A → C">
+          <ReadingCard label="A" detail="DOM first" orderClassName="order:2" />
+          <ReadingCard label="B" detail="DOM second" orderClassName="order:1" />
+          <ReadingCard label="C" detail="DOM third" orderClassName="order:3" />
         </ReadingFlowBoard>,
       ],
     },
     {
-      title: "Grid paths",
-      note: "Use row or column reading paths when a grid's visual grouping carries the structure.",
+      title: "Grid structures",
+      note: "The numbered buttons stay in one DOM sequence; the property asks a supporting browser to interpret that grid by rows or columns.",
       samples: [
-        <ReadingFlowBoard key="grid-rows" className="reading-flow:grid-rows" mode="row path" grid>
-          <ReadingCard label="1" detail="row 1" />
-          <ReadingCard label="2" detail="row 1" />
-          <ReadingCard label="3" detail="row 1" />
-          <ReadingCard label="4" detail="row 2" />
-          <ReadingCard label="5" detail="row 2" />
-          <ReadingCard label="6" detail="row 2" />
+        <ReadingFlowBoard key="grid-rows" className="reading-flow:grid-rows" mode="requested path: rows" domOrder="1 → 2 → 3 → 4 → 5 → 6" grid>
+          <ReadingCard label="1" detail="DOM 1" />
+          <ReadingCard label="2" detail="DOM 2" />
+          <ReadingCard label="3" detail="DOM 3" />
+          <ReadingCard label="4" detail="DOM 4" />
+          <ReadingCard label="5" detail="DOM 5" />
+          <ReadingCard label="6" detail="DOM 6" />
         </ReadingFlowBoard>,
-        <ReadingFlowBoard key="grid-columns" className="reading-flow:grid-columns" mode="column path" grid>
-          <ReadingCard label="1" detail="col 1" />
-          <ReadingCard label="3" detail="col 2" />
-          <ReadingCard label="5" detail="col 3" />
-          <ReadingCard label="2" detail="col 1" />
-          <ReadingCard label="4" detail="col 2" />
-          <ReadingCard label="6" detail="col 3" />
+        <ReadingFlowBoard key="grid-columns" className="reading-flow:grid-columns" mode="requested path: columns" domOrder="1 → 2 → 3 → 4 → 5 → 6" grid>
+          <ReadingCard label="1" detail="DOM 1" />
+          <ReadingCard label="2" detail="DOM 2" />
+          <ReadingCard label="3" detail="DOM 3" />
+          <ReadingCard label="4" detail="DOM 4" />
+          <ReadingCard label="5" detail="DOM 5" />
+          <ReadingCard label="6" detail="DOM 6" />
         </ReadingFlowBoard>,
       ],
     },
@@ -318,12 +340,15 @@ export function ReadingFlowDemo() {
   return (
     <DemoCanvasWithReference
       title="reading-flow"
-      intro="Controls the reading and sequential navigation order inside a layout container."
-      examplesNote="Core reading-flow forms: source order, visual flex order, and grid row or column paths."
+      intro="Controls the reading and sequential navigation order inside a layout container when the browser supports it. Keep source order meaningful as the baseline."
+      examplesNote="These examples use real focusable buttons. Visual order is labeled separately from DOM order so a static fallback cannot masquerade as reading-flow behavior."
       reference={<NavigationTokenReference property="reading-flow" cssKeywordValues={["normal", "source-order", "flex-visual", "flex-flow", "grid-rows", "grid-columns", "grid-order"]} />}
       referenceNote="CSS keywords and global keywords for reading-flow."
     >
-      <NavigationCoreExamples groups={groups} />
+      <div className={sampleStackClassName}>
+        <NavigationCoreExamples groups={groups} />
+        <BrowserGatedCssNote property="reading-flow" value="flex-visual" effect="a changed reading or sequential focus path" />
+      </div>
     </DemoCanvasWithReference>
   );
 }
@@ -332,24 +357,23 @@ export function ReadingOrderDemo() {
   const groups: NavigationExampleGroup[] = [
     {
       title: "Supported forms",
-      note: "Use numeric reading order groups or a value-side CSS variable while the visual layout stays stable.",
-      samples: [
-        <ReadingOrderBoard key="-1" className="reading-order:-1" highlight="priority item" />,
-        <ReadingOrderBoard key="1" className="reading-order:1" highlight="follow-up item" />,
-        <ReadingOrderBoard key="$order" className="reading-order:$order" highlight="variable order" style={{ "--order": 2 } as CSSProperties} />,
-      ],
+      note: "Each token is applied to the middle focusable button inside a reading-flow context; visual positions deliberately stay fixed.",
+      samples: [<ReadingOrderBoard key="-1" className="reading-order:-1" highlight="priority -1" />, <ReadingOrderBoard key="1" className="reading-order:1" highlight="follow-up 1" />, <ReadingOrderBoard key="$order" className="reading-order:$order $order:2" highlight="variable 2" />],
     },
   ];
 
   return (
     <DemoCanvasWithReference
       title="reading-order"
-      intro="Moves an item within its parent's reading flow without changing the visual layout."
-      examplesNote="Core reading-order forms: signed numeric groups and variable-backed order."
+      intro="Moves an item within its parent's reading flow without changing visual layout when the browser supports the feature."
+      examplesNote="Tab through the real buttons to test sequential focus. The page never paints a fake active or reordered state."
       reference={<NavigationTokenReference property="reading-order" />}
       referenceNote="TeaCSS-supported numeric and variable forms for reading-order."
     >
-      <NavigationCoreExamples groups={groups} />
+      <div className={sampleStackClassName}>
+        <NavigationCoreExamples groups={groups} />
+        <BrowserGatedCssNote property="reading-order" value="-1" effect="a changed sequential focus or assistive reading order" />
+      </div>
     </DemoCanvasWithReference>
   );
 }
@@ -362,21 +386,24 @@ function DirectionalNavigationDemo({ direction }: { direction: Direction }) {
   return (
     <DemoCanvasWithReference
       title={property}
-      intro={`Declares the focus target when keyboard navigation moves ${direction}.`}
-      examplesNote="Core directional navigation forms: automatic browser target selection and explicit selector targets."
+      intro={`Shows the legacy CSS declaration for choosing a focus target when directional keyboard navigation moves ${direction}. Browser support is very limited, so the demo keeps the controls real and the fallback honest.`}
+      examplesNote="Click the current button and try the named arrow key. Use Tab as the dependable fallback for inspecting the same focusable DOM controls."
       reference={<NavigationTokenReference property={property} cssKeywordValues={["auto"]} />}
-      referenceNote={`CSS keywords and supported selector forms for ${property}.`}
+      referenceNote={`CSS keywords and supported target forms for ${property}. The documented bracket token emits #next current, so the demo provides id=next.`}
     >
-      <NavigationCoreExamples
-        sourceHint={navigationSourceHint}
-        groups={[
-          {
-            title: "CSS keyword and selector target",
-            note: `Let the browser choose a ${direction} target automatically, or point movement at an explicit selector target.`,
-            samples: [<DirectionPad key="auto" className={`${property}:auto`} direction={direction} />, <DirectionPad key="explicit" className={explicitToken} direction={direction} explicit />],
-          },
-        ]}
-      />
+      <div className={sampleStackClassName}>
+        <NavigationCoreExamples
+          sourceHint={navigationSourceHint}
+          groups={[
+            {
+              title: "CSS keyword and explicit target",
+              note: `The ${explicitToken} class is on the current button, and the intended ${direction} button is the real DOM target with id="next".`,
+              samples: [<DirectionPad key="auto" className={`${property}:auto`} direction={direction} />, <DirectionPad key="explicit" className={explicitToken} direction={direction} explicit />],
+            },
+          ]}
+        />
+        <BrowserGatedCssNote property={property} value="#next current" effect={`guaranteed ${direction}-arrow focus movement`} />
+      </div>
     </DemoCanvasWithReference>
   );
 }
@@ -401,26 +428,23 @@ export function SpatialNavigationContainDemo() {
   return (
     <DemoCanvasWithReference
       title="spatial-navigation-contain"
-      intro="Creates a boundary for directional focus navigation."
-      examplesNote="Core containment keywords: default focus search and local spatial-navigation boundaries."
+      intro="Creates a boundary for directional focus navigation in supporting browsers."
+      examplesNote="The grids contain real buttons and expose the TeaCSS class on the candidate container; their static borders do not claim that focus was contained."
       reference={<NavigationTokenReference property="spatial-navigation-contain" cssKeywordValues={["auto", "contain"]} />}
       referenceNote="CSS keywords and global keywords for spatial-navigation-contain."
     >
-      <NavigationCoreExamples
-        groups={[
-          {
-            title: "CSS keywords",
-            note: "Use default container discovery, or keep directional focus search inside the local surface first.",
-            samples: [
-              <SpatialGrid key="auto" className="spatial-navigation-contain:auto" title="default search" caption="outer controls can be candidates" />,
-              <div key="contain" style={{ display: "grid", gap: 8 }}>
-                <SpatialGrid className="spatial-navigation-contain:contain" title="local focus boundary" caption="search local controls first" contained />
-                <BrowserGatedCssNote property="spatial-navigation-contain" value="contain" effect="guaranteed live directional focus containment" />
-              </div>,
-            ],
-          },
-        ]}
-      />
+      <div className={sampleStackClassName}>
+        <NavigationCoreExamples
+          groups={[
+            {
+              title: "CSS keywords",
+              note: "Use Tab to inspect every control. A supporting spatial-navigation implementation may use the container when an arrow key is pressed.",
+              samples: [<SpatialGrid key="auto" className="spatial-navigation-contain:auto" title="default candidate search" caption="container structure" />, <SpatialGrid key="contain" className="spatial-navigation-contain:contain" title="local candidate boundary" caption="container structure" />],
+            },
+          ]}
+        />
+        <BrowserGatedCssNote property="spatial-navigation-contain" value="contain" effect="guaranteed live directional focus containment" />
+      </div>
     </DemoCanvasWithReference>
   );
 }
@@ -429,27 +453,27 @@ export function SpatialNavigationActionDemo() {
   return (
     <DemoCanvasWithReference
       title="spatial-navigation-action"
-      intro="Chooses whether directional navigation should move focus or scroll a container."
-      examplesNote="Core action keywords: automatic behavior, focus movement, and scroll-first behavior."
+      intro="Chooses whether directional navigation should move focus or scroll a container in supporting browsers."
+      examplesNote="The controls and scrollable region are real. The captions identify author intent without fabricating which action a browser chose."
       reference={<NavigationTokenReference property="spatial-navigation-action" cssKeywordValues={["auto", "focus", "scroll"]} />}
       referenceNote="CSS keywords and global keywords for spatial-navigation-action."
     >
-      <NavigationCoreExamples
-        groups={[
-          {
-            title: "CSS keywords",
-            note: "Let the browser decide, explicitly move focus, or keep a scroll container moving first.",
-            samples: [
-              <SpatialActionPanel key="auto" className="spatial-navigation-action:auto" title="automatic action" caption="browser chooses" />,
-              <SpatialActionPanel key="focus" className="spatial-navigation-action:focus" title="focus action" caption="move to neighbor" />,
-              <div key="scroll" style={{ display: "grid", gap: 8 }}>
-                <SpatialActionPanel className="spatial-navigation-action:scroll" title="scroll container" caption="scroll before leaving" scroll />
-                <BrowserGatedCssNote property="spatial-navigation-action" value="scroll" effect="guaranteed live keyboard scroll behavior" />
-              </div>,
-            ],
-          },
-        ]}
-      />
+      <div className={sampleStackClassName}>
+        <NavigationCoreExamples
+          groups={[
+            {
+              title: "CSS keywords",
+              note: "Focus the real controls with Tab and scroll the overflow sample normally; arrow-key arbitration remains browser-gated.",
+              samples: [
+                <SpatialActionPanel key="auto" className="spatial-navigation-action:auto" title="automatic action" caption="browser chooses" />,
+                <SpatialActionPanel key="focus" className="spatial-navigation-action:focus" title="focus intent" caption="author requests focus" />,
+                <SpatialActionPanel key="scroll" className="spatial-navigation-action:scroll" title="scroll intent" caption="real overflow region" scroll />,
+              ],
+            },
+          ]}
+        />
+        <BrowserGatedCssNote property="spatial-navigation-action" value="scroll" effect="guaranteed arrow-key focus-versus-scroll arbitration" />
+      </div>
     </DemoCanvasWithReference>
   );
 }
@@ -458,26 +482,23 @@ export function SpatialNavigationFunctionDemo() {
   return (
     <DemoCanvasWithReference
       title="spatial-navigation-function"
-      intro="Chooses the algorithm used to select the next directional focus target."
-      examplesNote="Core function keywords: nearest-candidate search and grid-oriented movement."
+      intro="Chooses the algorithm used to select the next directional focus target in supporting browsers."
+      examplesNote="The buttons provide real candidate geometry. No candidate is pre-highlighted because that would fake the algorithm's result."
       reference={<NavigationTokenReference property="spatial-navigation-function" cssKeywordValues={["normal", "grid"]} />}
       referenceNote="CSS keywords and global keywords for spatial-navigation-function."
     >
-      <NavigationCoreExamples
-        groups={[
-          {
-            title: "CSS keywords",
-            note: "Use distance-based selection, or favor aligned rows and columns for grid-like controls.",
-            samples: [
-              <SpatialFunctionMap key="normal" className="spatial-navigation-function:normal" title="normal search" caption="nearest candidate" />,
-              <div key="grid" style={{ display: "grid", gap: 8 }}>
-                <SpatialFunctionMap className="spatial-navigation-function:grid" title="grid-oriented movement" caption="aligned candidate" aligned />
-                <BrowserGatedCssNote property="spatial-navigation-function" value="grid" effect="guaranteed live spatial-navigation algorithm changes" />
-              </div>,
-            ],
-          },
-        ]}
-      />
+      <div className={sampleStackClassName}>
+        <NavigationCoreExamples
+          groups={[
+            {
+              title: "CSS keywords",
+              note: "Use the real controls to inspect DOM and geometry. A supporting browser, not this static story, decides the next candidate.",
+              samples: [<SpatialFunctionMap key="normal" className="spatial-navigation-function:normal" title="general geometry" caption="normal intent" />, <SpatialFunctionMap key="grid" className="spatial-navigation-function:grid" title="aligned geometry" caption="grid intent" aligned />],
+            },
+          ]}
+        />
+        <BrowserGatedCssNote property="spatial-navigation-function" value="grid" effect="guaranteed live spatial-navigation algorithm changes" />
+      </div>
     </DemoCanvasWithReference>
   );
 }
