@@ -1,18 +1,23 @@
-import type { CSSProperties, ReactNode } from "react";
+import type { ReactNode } from "react";
 import { cssWideGuidanceRows } from "../_shared/cssWideKeywords";
 import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
-import { LabeledSample, demoSampleGrid as sampleGrid } from "../_shared/DemoPrimitives";
-import { type RuleGuidanceRow, type RuleReferenceGroup, ruleFrame } from "../_shared/RuleTokenGallery";
+import { demoSampleGridClassName, LabeledSample } from "../_shared/DemoPrimitives";
+import { type RuleGuidanceRow, type RuleReferenceGroup, ruleFrameClassName } from "../_shared/RuleTokenGallery";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
 import { referenceRows, rowsByTokenValue } from "../_shared/tokenReferenceRows";
 
 type CompositingRow = RuleGuidanceRow;
 type CompositingExampleGroup = CoreExampleGroup<ReactNode>;
 
-const box: CSSProperties = { width: 120, height: 56, display: "grid", placeItems: "center", color: "#fff", background: "#0f766e" };
-const chip: CSSProperties = { background: "#0f766e", color: "#fff", padding: "6px 10px" };
-const frame: CSSProperties = { ...ruleFrame, padding: 8 };
-const swatch: CSSProperties = { width: 160, minHeight: 64, display: "grid", placeItems: "center", color: "#fff", fontFamily: "ui-monospace, monospace", fontSize: 12, textAlign: "center" };
+const boxClassName = "box-sizing:border w:[120px] h:[56px] d:grid place-items:center text-color:white bg-color:teal-700";
+const blendStageClassName = "position:relative w:[148px] h:[80px] overflow:hidden bg-image:[linear-gradient(135deg,#fde68a,#38bdf8)]";
+const blendLayerClassName = "position:absolute w:[120px] h:[56px] d:grid place-items:center text-color:white";
+const backgroundBlendSwatchClassName = "box-sizing:border w:[160px] min-h:[64px] d:grid place-items:center p:2x text-color:white font-family:mono font-size:[12px] text-align:center bg-color:blue-500 bg-image:[linear-gradient(135deg,#ec4899,#facc15)]";
+const isolationSceneClassName = `${ruleFrameClassName} position:relative box-sizing:border w:[min(100%,240px)] min-h:[108px] overflow:hidden bg-color:[color-mix(in_oklab,currentColor_3%,transparent)]`;
+const isolationBackdropClassName = "position:absolute i:0 bg-image:[linear-gradient(135deg,#fde68a_0%,#fde68a_48%,#38bdf8_48%,#38bdf8_100%)]";
+const isolationGroupClassName = "position:relative d:grid align-content:space-between gap:2x min-h:[108px] p:3x";
+const isolationCaptionClassName = "position:relative max-w:[25ch] font-size:[11.5px] line-height:[1.35] font-weight:7x text-color:[#172554]";
+const isolationBlenderClassName = "mix-blend-mode:multiply justify-self:end d:grid place-items:center w:[112px] min-h:[48px] p:2x bg-color:cyan-400 text-color:[#172554] font-size:[12px] font-weight:7x text-align:center";
 const opacityValues = ["0", "5", "10", "20", "25", "30", "40", "50", "60", "70", "75", "80", "90", "95", "100"] as const;
 const blendModes = ["normal", "multiply", "screen", "overlay", "darken", "lighten", "color-dodge", "color-burn", "hard-light", "soft-light", "difference", "exclusion", "hue", "saturation", "color", "luminosity", "plus-darker", "plus-lighter"] as const;
 const backgroundBlendModes = blendModes.filter((mode) => mode !== "plus-darker" && mode !== "plus-lighter");
@@ -23,7 +28,7 @@ const compositingSourceHint = [
   "bg-blend-mode:normal bg-blend-mode:multiply bg-blend-mode:screen bg-blend-mode:overlay bg-blend-mode:darken bg-blend-mode:lighten bg-blend-mode:color-dodge bg-blend-mode:color-burn bg-blend-mode:hard-light bg-blend-mode:soft-light bg-blend-mode:difference bg-blend-mode:exclusion bg-blend-mode:hue bg-blend-mode:saturation bg-blend-mode:color bg-blend-mode:luminosity",
 ].join(" ");
 function CompositingCoreExamples({ groups }: { groups: readonly CompositingExampleGroup[] }) {
-  return <CoreExampleGroups groups={groups} listAttribute="data-compositing-example-list" renderSamples={(group) => <div style={sampleGrid}>{group.samples}</div>} rowAttribute="data-compositing-example-row" sourceHint={compositingSourceHint} />;
+  return <CoreExampleGroups groups={groups} listAttribute="data-compositing-example-list" renderSamples={(group) => <div className={demoSampleGridClassName}>{group.samples}</div>} rowAttribute="data-compositing-example-row" sourceHint={compositingSourceHint} />;
 }
 
 function cssKeywordTokenReference(anchorPrefix: string, rows: readonly CompositingRow[], cssKeywordValues: readonly string[]) {
@@ -94,7 +99,7 @@ function blendGuidance(mode: BlendMode, target: "element" | "background") {
 function OpacitySample({ value }: { value: (typeof opacityValues)[number] }) {
   return (
     <LabeledSample label={`opacity:${value}`}>
-      <div data-compositing-subject={`opacity:${value}`} className={`opacity:${value}`} style={box}>
+      <div data-compositing-subject={`opacity:${value}`} className={`opacity:${value} ${boxClassName}`}>
         {value}%
       </div>
     </LabeledSample>
@@ -104,9 +109,9 @@ function OpacitySample({ value }: { value: (typeof opacityValues)[number] }) {
 function MixBlendSample({ mode }: { mode: BlendMode }) {
   return (
     <LabeledSample label={`mix-blend-mode:${mode}`}>
-      <div style={{ position: "relative", width: 148, height: 80, background: "linear-gradient(135deg, #fde68a, #38bdf8)" }}>
-        <div style={{ ...box, position: "absolute", left: 0, top: 0, background: "#ec4899" }} />
-        <div data-compositing-subject={`mix-blend-mode:${mode}`} className={`mix-blend-mode:${mode}`} style={{ ...box, position: "absolute", left: 30, top: 18, background: "#22d3ee" }}>
+      <div className={blendStageClassName}>
+        <div className={`${blendLayerClassName} i-l:0 i-t:0 bg-color:pink-500`} />
+        <div data-compositing-subject={`mix-blend-mode:${mode}`} className={`mix-blend-mode:${mode} ${blendLayerClassName} i-l:[30px] i-t:[18px] bg-color:cyan-400`}>
           {mode}
         </div>
       </div>
@@ -117,8 +122,24 @@ function MixBlendSample({ mode }: { mode: BlendMode }) {
 function BackgroundBlendSample({ mode }: { mode: Exclude<BlendMode, "plus-darker" | "plus-lighter"> }) {
   return (
     <LabeledSample label={`bg-blend-mode:${mode}`}>
-      <div data-compositing-subject={`bg-blend-mode:${mode}`} className={`bg-blend-mode:${mode}`} style={{ ...swatch, backgroundColor: "#3b82f6", backgroundImage: "linear-gradient(135deg,#ec4899,#facc15)" }}>
+      <div data-compositing-subject={`bg-blend-mode:${mode}`} className={`bg-blend-mode:${mode} ${backgroundBlendSwatchClassName}`}>
         {mode}
+      </div>
+    </LabeledSample>
+  );
+}
+
+function IsolationSample({ className, label }: { className: "isolation:auto" | "isolation:isolate"; label: string }) {
+  return (
+    <LabeledSample label={className} className="flex:[1_1_240px] min-w:0 max-w:full">
+      <div data-isolation-scene="" className={isolationSceneClassName}>
+        <div data-isolation-backdrop="" className={isolationBackdropClassName} aria-hidden="true" />
+        <div data-compositing-subject={className} className={`${className} ${isolationGroupClassName}`}>
+          <span className={isolationCaptionClassName}>{label}</span>
+          <span data-isolation-blender="" className={isolationBlenderClassName}>
+            multiply child
+          </span>
+        </div>
       </div>
     </LabeledSample>
   );
@@ -193,19 +214,8 @@ export function IsolationDemo() {
         groups={[
           {
             title: "CSS keywords",
-            note: "It has no standalone visual effect; it matters when descendants blend, overlap, or stack.",
-            samples: [
-              <div key="auto" data-compositing-subject="isolation:auto" className="isolation:auto relative" style={{ ...frame, height: 48, position: "relative" }}>
-                <span className="absolute i-t:2x i-l:2x" style={{ ...chip, position: "absolute", top: 8, left: 8 }}>
-                  auto
-                </span>
-              </div>,
-              <div key="isolate" data-compositing-subject="isolation:isolate" className="isolation:isolate relative" style={{ ...frame, height: 48, position: "relative" }}>
-                <span className="absolute i-t:2x i-l:2x" style={{ ...chip, position: "absolute", top: 8, left: 8 }}>
-                  isolated
-                </span>
-              </div>,
-            ],
+            note: "Isolation needs a compositing context to become visible: auto lets the descendant blend with the scene behind the group, while isolate keeps that descendant blend inside the group.",
+            samples: [<IsolationSample key="auto" className="isolation:auto" label="outer backdrop can affect the child" />, <IsolationSample key="isolate" className="isolation:isolate" label="outer backdrop is outside this blend group" />],
           },
         ]}
       />
