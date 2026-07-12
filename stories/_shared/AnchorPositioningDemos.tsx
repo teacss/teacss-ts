@@ -672,6 +672,7 @@ function PositionVisibilitySample({
 
 const positionVisibilityGlobalTokens = ["position-vis:inherit", "position-vis:initial", "position-vis:revert", "position-vis:revert-layer", "position-vis:unset"] as const;
 const positionVisibilityGlobalSourceHint = "position-vis:inherit position-vis:initial position-vis:revert position-vis:revert-layer position-vis:unset";
+const positionVisibilityConditionalSourceHint = "position-vis:anchors-valid position-vis:anchors-visible position-vis:[anchors-valid_no-overflow]";
 
 function PositionVisibilityGlobalKeywordsSample() {
   return <AnchorStructureReference tokens={positionVisibilityGlobalTokens} sourceHint={positionVisibilityGlobalSourceHint} message="cascade keywords change how a guard is sourced; they do not define five distinct anchor states to draw." />;
@@ -689,6 +690,7 @@ const positionVisibilityExampleGroups: readonly StandardGeneratedExampleGroup[] 
         node: (
           <AnchorStructureReference
             tokens={["position-vis:anchors-valid"]}
+            sourceHint={positionVisibilityConditionalSourceHint}
             message="current Chromium reports CSS.supports(&quot;position-visibility&quot;, &quot;anchors-valid&quot;) as false, so this card keeps the emitted class inspectable without claiming that a missing anchor was hidden live."
             support={<BrowserGatedCssNote property="position-visibility" value="anchors-valid" effect="a live invalid-anchor suppression" />}
           />

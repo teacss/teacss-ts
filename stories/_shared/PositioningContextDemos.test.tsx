@@ -214,6 +214,7 @@ describe("PositionVisibilityDemo", () => {
     expect(html.includes("position-vis:revert")).toEqual(true);
     expect(html.includes("position-vis:revert-layer")).toEqual(true);
     expect(html.includes("position-vis:unset")).toEqual(true);
+    expect(html.includes('data-source="position-vis:anchors-valid position-vis:anchors-visible position-vis:[anchors-valid_no-overflow]"')).toEqual(true);
     expect(html.includes('data-anchor-demo="live"')).toEqual(true);
     expect(html.includes("position:absolute position-anchor:--missing position-area:right position-vis:anchors-valid")).toEqual(false);
     expect(html.includes("current Chromium reports CSS.supports")).toEqual(true);
