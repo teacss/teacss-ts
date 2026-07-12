@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from "react";
+import type { ReactNode } from "react";
 // Import the vocab maps from their individual files (not the conditions index) —
 // the index re-exports resolvers that pull in core runtime (node:crypto via hash),
 // which can't bundle for the browser. These files carry only type-only core imports.
@@ -14,12 +14,22 @@ import { DemoCanvasWithReference, DemoSection } from "../_shared/DemoCanvas";
 // attributes, negation, selector pieces) are shown with representative examples.
 // `&` denotes the styled element (the classed subject).
 
-const sans = "ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif";
-const mono = "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace";
-const muted = "color-mix(in oklab, currentColor 56%, transparent)";
-const hairline = "color-mix(in oklab, currentColor 12%, transparent)";
-const chipBg = "color-mix(in oklab, currentColor 7%, transparent)";
-const accent = "#0f766e";
+const referenceClassName = "d:grid gap:6x max-w:[880px] font-family:sans font-size:[14px] line-height:[1.5]";
+const sectionClassName = "d:grid gap:2x";
+const sectionHeaderClassName = "d:grid gap:[2px] p-b:[6px] border-b-width:1 border-b-style:solid border-b-color:[color-mix(in_oklab,currentColor_12%,transparent)]";
+const sectionTitleClassName = "m:0 font-size:[14px] font-weight:6x";
+const sectionCountClassName = "font-size:[12px] font-weight:4x text-color:[color-mix(in_oklab,currentColor_56%,transparent)]";
+const sectionIntroClassName = "m:0 font-size:[12px] text-color:[color-mix(in_oklab,currentColor_56%,transparent)]";
+const rowsClassName = "d:grid gap:[1px] min-w:0";
+const rowClassName = "d:grid grid-columns:[minmax(150px,0.8fr)_minmax(0,1.5fr)] grid-columns:[minmax(0,1fr)]@max-[520px] gap:3x align-items:baseline p-y:[3px] min-w:0";
+const tokenClassName = "justify-self:start max-w:full p-y:[2px] p-x:[7px] bg-color:[color-mix(in_oklab,currentColor_7%,transparent)] text-color:teal-700 font-family:mono font-size:[12px] white-space:normal overflow-wrap:anywhere word-break:break-word";
+const outputClassName = "min-w:0 font-family:mono font-size:[12px] line-height:[1.5]";
+const outputValueClassName = "overflow-wrap:anywhere word-break:break-word";
+const outputNoteClassName = "d:block font-family:sans font-size:[11.5px] text-color:[color-mix(in_oklab,currentColor_56%,transparent)]";
+const introCodeClassName = "font-family:mono";
+const introLinkClassName = "text-color:teal-700";
+const conditionChipRowClassName = "d:flex flex-wrap:wrap gap:2x";
+const conditionChipClassName = "p-y:[3px] p-x:2x bg-color:[color-mix(in_oklab,currentColor_7%,transparent)] text-color:teal-700 font-family:mono font-size:[12px] overflow-wrap:anywhere word-break:break-word";
 
 type Row = { token: string; out: string; note?: string };
 
@@ -126,20 +136,20 @@ const SECTIONS: { title: string; intro: string; rows: Row[] }[] = [
 
 function Section({ title, intro, rows }: { title: string; intro: string; rows: Row[] }) {
   return (
-    <section style={{ display: "grid", gap: 8 }}>
-      <div style={{ display: "grid", gap: 2, paddingBottom: 6, borderBottom: `1px solid ${hairline}` }}>
-        <h3 style={{ margin: 0, fontSize: 14, fontWeight: 600 }}>
-          {title} <span style={{ color: muted, fontWeight: 400, fontSize: 12 }}>· {rows.length}</span>
+    <section className={sectionClassName}>
+      <div className={sectionHeaderClassName}>
+        <h3 className={sectionTitleClassName}>
+          {title} <span className={sectionCountClassName}>· {rows.length}</span>
         </h3>
-        <p style={{ margin: 0, fontSize: 12, color: muted }}>{intro}</p>
+        <p className={sectionIntroClassName}>{intro}</p>
       </div>
-      <div style={{ display: "grid", gap: 1 }}>
+      <div className={rowsClassName}>
         {rows.map((r) => (
-          <div key={r.token} style={{ display: "grid", gridTemplateColumns: "minmax(150px, 0.8fr) 1.5fr", gap: 12, alignItems: "baseline", padding: "3px 0" }}>
-            <code style={{ fontFamily: mono, fontSize: 12, color: accent, background: chipBg, padding: "2px 7px", justifySelf: "start", whiteSpace: "nowrap" }}>{r.token}</code>
-            <div style={{ fontFamily: mono, fontSize: 12, lineHeight: 1.5, minWidth: 0 }}>
-              <span style={{ wordBreak: "break-word" }}>{r.out}</span>
-              {r.note ? <span style={{ display: "block", fontFamily: sans, color: muted, fontSize: 11.5 }}>{r.note}</span> : null}
+          <div key={r.token} className={rowClassName}>
+            <code className={tokenClassName}>{r.token}</code>
+            <div className={outputClassName}>
+              <span className={outputValueClassName}>{r.out}</span>
+              {r.note ? <span className={outputNoteClassName}>{r.note}</span> : null}
             </div>
           </div>
         ))}
@@ -150,9 +160,8 @@ function Section({ title, intro, rows }: { title: string; intro: string; rows: R
 
 export function ConditionsReference(): ReactNode {
   const total = SECTIONS.reduce((n, s) => n + s.rows.length, 0);
-  const wrap: CSSProperties = { display: "grid", gap: 24, fontFamily: sans, fontSize: 14, lineHeight: 1.5, maxWidth: 880 };
   const reference = (
-    <section style={wrap}>
+    <section className={referenceClassName}>
       {SECTIONS.map((s) => (
         <Section key={s.title} {...s} />
       ))}
@@ -164,9 +173,9 @@ export function ConditionsReference(): ReactNode {
       title="condition"
       intro={
         <>
-          The <code style={{ fontFamily: mono }}>@</code> condition axis: every selector, state, or environment relative to the classed element. Stack conditions with more <code style={{ fontFamily: mono }}>@</code>, negate with <code style={{ fontFamily: mono }}>@!</code>, and read{" "}
-          <code style={{ fontFamily: mono }}>&</code> as the styled element. TeaCSS selector conditions map to the matching model in{" "}
-          <a href="https://www.w3.org/TR/selectors-4/" target="_blank" rel="noreferrer" style={{ color: accent }}>
+          The <code className={introCodeClassName}>@</code> condition axis: every selector, state, or environment relative to the classed element. Stack conditions with more <code className={introCodeClassName}>@</code>, negate with <code className={introCodeClassName}>@!</code>, and read{" "}
+          <code className={introCodeClassName}>&</code> as the styled element. TeaCSS selector conditions map to the matching model in{" "}
+          <a href="https://www.w3.org/TR/selectors-4/" target="_blank" rel="noreferrer" className={introLinkClassName}>
             W3C Selectors Level 4
           </a>
           .
@@ -174,15 +183,20 @@ export function ConditionsReference(): ReactNode {
       }
       reference={reference}
     >
-      <DemoSection label="bg-color:red-500@hover@md" note="A condition follows the utility it modifies. Read this as: apply the background color only when the hover state and the @md breakpoint both match.">
-        <div style={{ border: `1px solid ${hairline}`, padding: 14, background: "color-mix(in oklab, currentColor 3%, transparent)" }}>
-          <code style={{ fontFamily: mono }}>bg-color:red-500@hover@md</code>
-        </div>
+      <DemoSection label="bg-color:red-500@hover@md" note="A condition follows the utility it modifies. The control becomes red only when hover and @md both match; focus-visible provides the equivalent keyboard interaction.">
+        <span hidden data-source="bg-color:red-500@focus-visible@md text-color:white@hover@md text-color:white@focus-visible@md" />
+        <button
+          type="button"
+          data-condition-live=""
+          className="bg-color:red-500@hover@md bg-color:red-500@focus-visible@md text-color:white@hover@md text-color:white@focus-visible@md appearance:none box-sizing:border min-h:[48px] p:[14px] border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_12%,transparent)] bg-color:[color-mix(in_oklab,currentColor_3%,transparent)] font-family:mono font-size:[13px] text-align:left cursor:pointer outline-offset:3 transition transition-property:colors"
+        >
+          bg-color:red-500@hover@md
+        </button>
       </DemoSection>
       <DemoSection label="@!disabled / @group-hover / @container-sm" note={`Open Token reference for ${total} condition forms across ${SECTIONS.length} groups, including negation, relation, media, breakpoint, and container conditions.`}>
-        <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+        <div className={conditionChipRowClassName}>
           {["@!disabled", "@group-hover", "@container-sm", "@supports(display:grid)", "@[.parent_&]"].map((token) => (
-            <code key={token} style={{ fontFamily: mono, fontSize: 12, color: accent, background: chipBg, padding: "3px 8px" }}>
+            <code key={token} className={conditionChipClassName}>
               {token}
             </code>
           ))}
