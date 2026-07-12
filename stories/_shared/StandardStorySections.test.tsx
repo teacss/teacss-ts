@@ -1,17 +1,21 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
 import { StandardGeneratedTokenReference, standardGeneratedReferenceRow } from "./StandardGeneratedSections";
-import { coreExampleGroupsCss } from "./StandardStorySections";
+import { CoreExampleGroups } from "./StandardStorySections";
 
 function tokenListCount(html: string) {
   return html.match(/class="[^"]*\brr-token-list\b[^"]*"/g)?.length;
 }
 
-describe("coreExampleGroupsCss", () => {
-  it("keeps the core sample area wider than the guidance column", () => {
-    const css = coreExampleGroupsCss("data-standard-example-row");
+describe("CoreExampleGroups", () => {
+  it("uses TeaCSS utilities for the responsive teaching layout", () => {
+    const html = renderToStaticMarkup(<CoreExampleGroups groups={[{ title: "Physical edges", note: "Compare each edge directly.", samples: ["sample"] }]} listAttribute="data-standard-example-list" renderSamples={() => <div>sample</div>} rowAttribute="data-standard-example-row" />);
 
-    expect(css.includes("grid-template-columns: minmax(168px, 0.55fr) minmax(300px, 1.45fr);")).toEqual(true);
+    expect(html.includes("<style")).toEqual(false);
+    expect(html.includes(" style=")).toEqual(false);
+    expect(html.includes("grid-columns:[minmax(168px,0.55fr)_minmax(300px,1.45fr)]")).toEqual(true);
+    expect(html.includes("grid-columns:[minmax(0,1fr)]@max-[760px]")).toEqual(true);
+    expect(html.includes("p-t:0@first")).toEqual(true);
   });
 });
 

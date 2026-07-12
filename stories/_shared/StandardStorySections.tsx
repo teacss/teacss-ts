@@ -34,9 +34,9 @@ type TokenReferenceGroupsProps = {
   title?: ReactNode;
 };
 
-const hairline = "color-mix(in oklab, currentColor 13%, transparent)";
 const examplesStackClassName = "d:grid gap:[18px]";
 const exampleListClassName = "d:grid gap:0";
+const exampleRowClassName = "d:grid grid-columns:[minmax(168px,0.55fr)_minmax(300px,1.45fr)] grid-columns:[minmax(0,1fr)]@max-[760px] gap:4x align-items:start p-y:[14px] p-t:0@first border-t-width:1 border-t-width:0@first border-t-style:dashed border-t-color:[color-mix(in_oklab,currentColor_13%,transparent)]";
 const exampleInfoClassName = "d:grid align-content:start gap:1x min-w:0";
 const exampleTitleClassName = "m:0 font-size:[12.5px] font-weight:7x";
 const exampleNoteClassName = "m:0 max-w:[58ch] font-size:[12.5px] line-height:[1.5] text-color:[color-mix(in_oklab,currentColor_55%,transparent)]";
@@ -44,30 +44,6 @@ const tokenReferenceTitleClassName = "m-t:0 m-x:0 m-b:2x font-family:mono font-s
 
 function dataAttribute(name: DataAttribute) {
   return { [name]: "" };
-}
-
-export function coreExampleGroupsCss(rowAttribute: DataAttribute) {
-  return `
-[${rowAttribute}] {
-  display: grid;
-  grid-template-columns: minmax(168px, 0.55fr) minmax(300px, 1.45fr);
-  gap: 16px;
-  align-items: start;
-  padding: 14px 0;
-  border-top: 1px dashed ${hairline};
-}
-
-[${rowAttribute}]:first-child {
-  border-top: 0;
-  padding-top: 0;
-}
-
-@media (max-width: 760px) {
-  [${rowAttribute}] {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-`;
 }
 
 export function tokenReferenceNaturalColumnsCss(scopeAttribute: DataAttribute, columns: number) {
@@ -90,7 +66,7 @@ export function CoreExampleGroups<TSample, TGroup extends CoreExampleGroup<TSamp
     <section className={examplesStackClassName} aria-label="Examples">
       <div className={exampleListClassName} {...dataAttribute(listAttribute)}>
         {groups.map((group, index) => (
-          <article key={typeof group.title === "string" || typeof group.title === "number" ? `${group.title}-${index}` : index} {...dataAttribute(rowAttribute)}>
+          <article key={typeof group.title === "string" || typeof group.title === "number" ? `${group.title}-${index}` : index} className={exampleRowClassName} {...dataAttribute(rowAttribute)}>
             <div className={exampleInfoClassName}>
               <h4 className={exampleTitleClassName}>{group.title}</h4>
               <p className={exampleNoteClassName}>{group.note}</p>
@@ -100,7 +76,6 @@ export function CoreExampleGroups<TSample, TGroup extends CoreExampleGroup<TSamp
         ))}
       </div>
       {sourceHint ? <span hidden data-source={sourceHint} /> : null}
-      <style>{coreExampleGroupsCss(rowAttribute)}</style>
     </section>
   );
 }

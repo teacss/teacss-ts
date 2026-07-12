@@ -4,7 +4,6 @@ import { w3cCssPropertyReferenceForTitle } from "./w3cCss";
 // Shared Storybook chrome is authored with TeaCSS utilities so the docs UI
 // follows the same preset-standard style system that it teaches.
 
-const hairline = "color-mix(in oklab, currentColor 10%, transparent)";
 const RuleReferenceContext = createContext<{ content: ReactNode; note?: ReactNode } | null>(null);
 const StoryLearningSupplementContext = createContext<ReactNode>(null);
 const StandardExamplesContext = createContext<{ suppressInlineReferences: boolean } | null>(null);
@@ -13,7 +12,8 @@ const canvasClassName = "d:grid gap:5x text-color:$color-foreground font-family:
 const headerClassName = "d:grid gap:1x p-b:4x border-b border-b-color:[color-mix(in_oklab,currentColor_10%,transparent)]";
 const titleClassName = "m:0 font-family:sans font-size:[16px] font-weight:6x letter-spacing:0 text-color:$color-foreground";
 const introClassName = "m:0 max-w:[67ch] font-size:[13.5px] line-height:[1.6] text-color:[color-mix(in_oklab,currentColor_55%,transparent)]";
-const sectionClassName = "d:grid gap:4x align-items:start min-w:0";
+const sectionClassName =
+  "d:grid grid-columns:[minmax(220px,0.8fr)_minmax(280px,1.2fr)] grid-columns:[minmax(0,1fr)]@max-[760px] gap:4x align-items:start min-w:0 p-t:[18px] p-t:0@first m-t:[18px] m-t:0@first border-t-width:1 border-t-width:0@first border-t-style:solid border-t-color:[color-mix(in_oklab,currentColor_10%,transparent)]";
 const sectionInfoClassName = "d:grid align-content:start gap:1x min-w:0";
 const sectionTitleClassName = "m:0 font-size:[12.5px] font-weight:7x";
 const sectionSampleClassName = "min-w:0";
@@ -24,20 +24,6 @@ const collapsibleSummaryClassName = "cursor:pointer text-color:$teacss-accent fo
 const collapsibleTitleClassName = "font-weight:7x";
 const collapsibleNoteClassName = "m-t:1x m-x:0 m-b:0 max-w:[72ch] text-color:[color-mix(in_oklab,var(--color-foreground,#18181b)_55%,transparent)] font-size:[12.5px] font-weight:normal line-height:[1.45]";
 const collapsibleBodyClassName = "p-t:2x";
-const collapsibleCss = `[data-collapsible-reference]:not([open]) [data-collapsible-body] {
-  display: none !important;
-}`;
-
-// Hairline divider between examples so each reads as a distinct block (the first
-// keeps no rule). `dc-*` names have no colon → ignored by the TeaCSS scanner.
-const sectionsCss = `.dc-sections { display: grid; }
-.dc-sections > * { padding-top: 18px; margin-top: 18px; border-top: 1px solid ${hairline}; }
-.dc-sections > *:first-child { padding-top: 0; margin-top: 0; border-top: 0; }
-[data-demo-section-row] { grid-template-columns: minmax(220px, 0.8fr) minmax(280px, 1.2fr); }
-@media (max-width: 760px) {
-  [data-demo-section-row] { grid-template-columns: minmax(0, 1fr); }
-}`;
-
 function suppressTokenReferenceForDemoCheck() {
   // The server-side demo checker validates generated references from tables.generated.json.
   return (globalThis as typeof globalThis & { __TEACSS_CHECK_DEMO_CLASSES_SUPPRESS_TOKEN_REFERENCE__?: boolean }).__TEACSS_CHECK_DEMO_CLASSES_SUPPRESS_TOKEN_REFERENCE__ === true;
@@ -71,7 +57,6 @@ export function DemoCanvas({ title, intro, examplesNote, children }: { title: Re
   const learningSupplement = useContext(StoryLearningSupplementContext);
   return (
     <section className={canvasClassName}>
-      <style>{sectionsCss}</style>
       <PropertyIntro title={title} intro={intro} />
       <CoreExamplesSection note={examplesNote} suppressInlineReferences={Boolean(ruleReferenceContent)}>
         {children}
@@ -131,18 +116,15 @@ export function TokenReferenceSection({ note = "Complete list of theme tokens, C
   if (examplesContext?.suppressInlineReferences) return null;
 
   return (
-    <>
-      <style>{collapsibleCss}</style>
-      <details data-collapsible-reference="" data-token-reference="collapsed">
-        <summary className={collapsibleSummaryClassName}>
-          <span className={collapsibleTitleClassName}>Token reference</span>
-          <p className={collapsibleNoteClassName}>{note}</p>
-        </summary>
-        <div className={collapsibleBodyClassName} data-collapsible-body="" data-token-reference-body="">
-          {children}
-        </div>
-      </details>
-    </>
+    <details data-collapsible-reference="" data-token-reference="collapsed">
+      <summary className={collapsibleSummaryClassName}>
+        <span className={collapsibleTitleClassName}>Token reference</span>
+        <p className={collapsibleNoteClassName}>{note}</p>
+      </summary>
+      <div className={collapsibleBodyClassName} data-collapsible-body="" data-token-reference-body="">
+        {children}
+      </div>
+    </details>
   );
 }
 
