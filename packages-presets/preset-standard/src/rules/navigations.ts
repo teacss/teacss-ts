@@ -3,6 +3,10 @@ import * as constants from "../constants";
 import { h, makeStaticRules } from "../helpers";
 import type { Theme } from "../types";
 
+function globalCssVar(property: string) {
+  return ([, value]: RegExpMatchArray) => ({ [property]: h.bracket.cssvar.global(value) });
+}
+
 /**
  * Navigation and reading-order utilities: `reading-flow`, `reading-order`,
  * spatial navigation, directional nav targets, and the screen-reader visibility
@@ -43,10 +47,10 @@ export const navigations: Rule<Theme>[] = [
       },
     },
   }),
-  [/^reading-flow:(.+)$/, ([, v]) => ({ "reading-flow": h.bracket.cssvar.global(v) }), { autocomplete: ["reading-flow:normal", "reading-flow:source-order", "reading-flow:grid-rows"] }],
+  [/^reading-flow:(.+)$/, globalCssVar("reading-flow"), { autocomplete: ["reading-flow:normal", "reading-flow:source-order", "reading-flow:grid-rows"] }],
   [/^reading-order:(.+)$/, ([, v]) => ({ "reading-order": h.bracket.cssvar.global.integer(v) }), { autocomplete: ["reading-order:<integer>"] }],
   [/^nav-(up|right|down|left):(.+)$/, ([, side, v]) => ({ [`nav-${side}`]: h.bracket.cssvar.global(v) }), { autocomplete: "nav-(up|right|down|left):[]" }],
-  [/^spatial-navigation-contain:(.+)$/, ([, v]) => ({ "spatial-navigation-contain": h.bracket.cssvar.global(v) }), { autocomplete: ["spatial-navigation-contain:auto", "spatial-navigation-contain:contain"] }],
-  [/^spatial-navigation-action:(.+)$/, ([, v]) => ({ "spatial-navigation-action": h.bracket.cssvar.global(v) }), { autocomplete: ["spatial-navigation-action:auto", "spatial-navigation-action:focus", "spatial-navigation-action:scroll"] }],
-  [/^spatial-navigation-function:(.+)$/, ([, v]) => ({ "spatial-navigation-function": h.bracket.cssvar.global(v) }), { autocomplete: ["spatial-navigation-function:normal", "spatial-navigation-function:grid"] }],
+  [/^spatial-navigation-contain:(.+)$/, globalCssVar("spatial-navigation-contain"), { autocomplete: ["spatial-navigation-contain:auto", "spatial-navigation-contain:contain"] }],
+  [/^spatial-navigation-action:(.+)$/, globalCssVar("spatial-navigation-action"), { autocomplete: ["spatial-navigation-action:auto", "spatial-navigation-action:focus", "spatial-navigation-action:scroll"] }],
+  [/^spatial-navigation-function:(.+)$/, globalCssVar("spatial-navigation-function"), { autocomplete: ["spatial-navigation-function:normal", "spatial-navigation-function:grid"] }],
 ];
