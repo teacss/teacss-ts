@@ -2,7 +2,7 @@ import type { CSSProperties, ReactNode } from "react";
 import { DemoSection } from "../_shared/DemoCanvas";
 import { LabeledSample } from "../_shared/DemoPrimitives";
 import { cascadeGuidance, type GeneratedVocabTable } from "../_shared/generatedGuidance";
-import { rulePreviewRow } from "../_shared/RuleTokenGallery";
+import { ruleFrameClassName, rulePreviewRow, rulePreviewRowClassName } from "../_shared/RuleTokenGallery";
 import { StandardGeneratedDemo } from "../_shared/StandardGeneratedSections";
 import tables from "../_vocab/tables.generated.json";
 
@@ -17,6 +17,11 @@ const box: CSSProperties = {
 };
 
 const demoRow: CSSProperties = { ...rulePreviewRow, gap: 12 };
+const demoRowClassName = `${rulePreviewRowClassName} gap:3x`;
+const transitionBoxClassName = "min-w:[128px] p-y:[10px] p-x:[14px] radius:[6px] cursor:pointer text-align:center";
+const behaviorTriggerClassName = `${ruleFrameClassName} group appearance:none box-sizing:border d:grid align-content:start gap:2x min-w:[176px] min-h:[112px] p:3x border-width:0 outline-offset:3 cursor:pointer font-family:inherit font-size:inherit line-height:inherit text-align:left text-color:inherit`;
+const behaviorHintClassName = "font-size:[12px] line-height:[1.4] text-color:[color-mix(in_oklab,currentColor_68%,transparent)]";
+const behaviorStateClassName = `${transitionBoxClassName} transition-property:all transition-duration:500 opacity:0@group-hover opacity:0@group-focus-within d:none@group-hover d:none@group-focus-within text-color:white bg-color:teal-700`;
 const viewFrame = { outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)", background: "color-mix(in oklab, currentColor 3%, transparent)", padding: 10 } as const;
 const viewMuted = "color-mix(in oklab, currentColor 58%, transparent)";
 const viewAccent = "#0f766e";
@@ -160,13 +165,15 @@ export function TransitionBehaviorDemo() {
       note="Discrete properties do not interpolate frame by frame; allow-discrete mainly controls when they flip during a timed state change."
       guidance={transitionBehaviorGuidance}
     >
-      <div style={demoRow}>
-        <div className="transition transition-duration:500 transition-behavior:normal d:none@hover text-color:white bg-color:teal-700" style={box}>
-          normal
-        </div>
-        <div className="transition transition-duration:500 transition-behavior:discrete d:none@hover text-color:white bg-color:teal-700" style={box}>
-          allow discrete
-        </div>
+      <div className={demoRowClassName}>
+        <button type="button" className={behaviorTriggerClassName} data-transition-trigger="" aria-label="normal transition behavior comparison">
+          <span className={behaviorHintClassName}>Hover or focus this persistent frame.</span>
+          <span className={`${behaviorStateClassName} transition-behavior:normal`}>normal snaps away</span>
+        </button>
+        <button type="button" className={behaviorTriggerClassName} data-transition-trigger="" aria-label="allow-discrete transition behavior comparison">
+          <span className={behaviorHintClassName}>Hover or focus this persistent frame.</span>
+          <span className={`${behaviorStateClassName} transition-behavior:discrete`}>allow-discrete can fade</span>
+        </button>
       </div>
     </GuidedTransitionDemo>
   );
