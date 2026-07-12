@@ -5,6 +5,7 @@ import { isGlobalKeywordValue, referenceRows, withAdditionalRows } from "../_sha
 import tables from "../_vocab/tables.generated.json";
 
 const gradientsTable = tables.gradients as GeneratedVocabTable;
+const maskEdgeBase = "mask-image:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);mask-composite:intersect;--T-mask-top:linear-gradient(to top, var(--T-mask-top-1-color) var(--T-mask-top-1-position), var(--T-mask-top-9-color) var(--T-mask-top-9-position));";
 
 const edgeNames: Record<string, string> = {
   b: "bottom edge",
@@ -50,6 +51,79 @@ function appendResidualGroups(groups: RuleReferenceGroup[], rows: readonly Gener
   if (globalRows.length) groups.push({ title: tokenReferenceTitles.globalKeywords, dataValue: "global-keywords", rows: referenceRows(globalRows) });
 }
 
+const supportedValueFormRows: readonly GeneratedGuidanceRow[] = [
+  { className: "mask-t-1-color:red-500", css: `${maskEdgeBase}--T-mask-top-1-color:var(--color-red-500);`, guidance: "Uses a theme palette color for a stop.", value: "red-500" },
+  { className: "mask-t-1-color:red-500/50", css: `${maskEdgeBase}--T-mask-top-1-color:color-mix(in oklab, var(--color-red-500) 50%, transparent);`, guidance: "Applies an opacity modifier to a theme color.", value: "red-500/50" },
+  { className: "mask-t-1-color:$edge", css: `${maskEdgeBase}--T-mask-top-1-color:var(--edge);`, guidance: "Reads a stop color from a CSS variable.", value: "$edge" },
+  { className: "mask-t-1-position:4", css: `${maskEdgeBase}--T-mask-top-1-position:calc(var(--spacing) * 4);`, guidance: "Uses the spacing scale for a stop position.", value: "4" },
+  { className: "mask-t-1-position:[2rem]", css: `${maskEdgeBase}--T-mask-top-1-position:2rem;`, guidance: "Uses an arbitrary length for a stop position.", value: "[2rem]" },
+  { className: "mask-t-1-position:$fade|80%", css: `${maskEdgeBase}--T-mask-top-1-position:var(--fade, 80%);`, guidance: "Reads a position from a CSS variable with an 80% fallback.", value: "$fade|80%" },
+];
+
+const anatomyCss = `
+[data-mask-edge-anatomy] {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 18px;
+  padding: 14px;
+  border: 1px solid color-mix(in oklab, currentColor 13%, transparent);
+  background: color-mix(in oklab, currentColor 3%, transparent);
+}
+[data-mask-edge-anatomy] h3,
+[data-mask-edge-anatomy] p,
+[data-mask-edge-anatomy] dl,
+[data-mask-edge-anatomy] dd {
+  margin: 0;
+}
+[data-mask-edge-anatomy] h3 {
+  font-size: 12.5px;
+}
+[data-mask-edge-anatomy] > code {
+  width: fit-content;
+  padding: 5px 8px;
+  border-radius: 5px;
+  background: color-mix(in oklab, currentColor 8%, transparent);
+  font-size: 12px;
+  font-weight: 700;
+}
+[data-mask-edge-anatomy] dl {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 7px 14px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+[data-mask-edge-anatomy] dt {
+  font-weight: 700;
+}
+[data-mask-edge-anatomy] dd {
+  color: color-mix(in oklab, currentColor 62%, transparent);
+}
+@media (max-width: 560px) {
+  [data-mask-edge-anatomy] dl { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  [data-mask-edge-anatomy] dd { margin-bottom: 7px; }
+}
+`;
+
+function MaskEdgeAnatomy() {
+  return (
+    <section data-mask-edge-anatomy="" aria-label="Mask edge token anatomy">
+      <h3>Token anatomy</h3>
+      <code>
+        mask-{"{direction}"}-{"{1|9}"}-{"{color|position}"}:value
+      </code>
+      <dl>
+        <dt>Direction map</dt>
+        <dd>t top · r right · b bottom · l left · x left + right · y top + bottom</dd>
+        <dt>Stop map</dt>
+        <dd>1 interior/first · 9 named edge/last (with the default black → transparent fade)</dd>
+        <dt>Field map</dt>
+        <dd>color controls alpha visibility · position moves that stop along the physical-edge gradient</dd>
+      </dl>
+    </section>
+  );
+}
+
 export function MaskEdgesTokenReference({ supportedFormRows = [] }: { supportedFormRows?: readonly GeneratedGuidanceRow[] }) {
   const generatedRows = rowsForGeneratedGuidance(gradientsTable, "mask-edges", (value, className) => maskEdgeGuidance("mask-edges", value, className));
   const rows = withAdditionalRows(generatedRows, supportedFormRows);
@@ -59,6 +133,12 @@ export function MaskEdgesTokenReference({ supportedFormRows = [] }: { supportedF
   const axisColorRows = semanticRows.filter((row) => /^mask-[xy]-[19]-color:/.test(row.className));
   const axisPositionRows = semanticRows.filter((row) => /^mask-[xy]-[19]-position:/.test(row.className));
   const groups: RuleReferenceGroup[] = [
+    {
+      title: "Supported value forms",
+      dataValue: "supported-value-forms",
+      rows: referenceRows(supportedValueFormRows),
+      adaptiveColumns: true,
+    },
     {
       title: "Single edges · t / r / b / l",
       dataValue: "single-edge-stops",
@@ -80,5 +160,11 @@ export function MaskEdgesTokenReference({ supportedFormRows = [] }: { supportedF
   ];
 
   appendResidualGroups(groups, rows, [...singleEdgeColorRows, ...singleEdgePositionRows, ...axisColorRows, ...axisPositionRows]);
-  return <TokenReferenceGroups anchorPrefix="gradients-mask-edges" groups={groups} />;
+  return (
+    <>
+      <style>{anatomyCss}</style>
+      <MaskEdgeAnatomy />
+      <TokenReferenceGroups anchorPrefix="gradients-mask-edges" groups={groups} />
+    </>
+  );
 }
