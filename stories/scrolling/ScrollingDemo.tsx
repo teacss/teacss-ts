@@ -2,10 +2,10 @@ import type { CSSProperties, ReactNode } from "react";
 import { DemoCanvasWithReference, DemoSection } from "../_shared/DemoCanvas";
 import { demoSampleGrid, LabeledSample, TokenLabel } from "../_shared/DemoPrimitives";
 import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable } from "../_shared/generatedGuidance";
-import { type RuleReferenceGroup, ruleFrameClassName, rulePreviewRow } from "../_shared/RuleTokenGallery";
+import { type RuleReferenceGroup, ruleFrameClassName, rulePreviewRow, rulePreviewRowClassName } from "../_shared/RuleTokenGallery";
 import { StandardGeneratedDemo } from "../_shared/StandardGeneratedSections";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
-import { BrowserGatedNote } from "../_shared/SupportNotes";
+import { BrowserGatedCssNote, BrowserGatedNote } from "../_shared/SupportNotes";
 import { globalKeywordValues, referenceRows, tokenValueFromClassName } from "../_shared/tokenReferenceRows";
 import tables from "../_vocab/tables.generated.json";
 
@@ -17,7 +17,12 @@ const snapCard = { ...card, minWidth: 104, height: 64 } as const;
 const scrollSample = { display: "grid", gap: 6, flex: "1 1 220px", minWidth: 0 } as const;
 const scrollSampleLabel = { margin: 0, fontSize: 12, color: "color-mix(in oklab, currentColor 58%, transparent)", overflowWrap: "anywhere", wordBreak: "break-word" } as const;
 const verticalScroller = { ...scroller, display: "grid", height: 170, overflowX: "hidden", overflowY: "auto", alignItems: "start" } as const;
-const scrollTimelineAxisScrollerClassName = `${ruleFrameClassName} box-sizing:border w:full max-w:[360px] min-w:0 h:[60px] p:2x overflow-x:auto`;
+const localScrollerClassName = `${ruleFrameClassName} box-sizing:border w:full max-w:[360px] min-w:0 p:2x`;
+const timelineAnimationTargetClassName =
+  "keyframes:spin animation-name:spin animation-duration:1000 animation-timing:linear animation-fill:both animation-timeline:--reveal animation-play:paused@motion-reduce d:grid place-items:center w:[56px] h:[56px] flex:[0_0_56px] radius:full bg-color:teal-700 text-color:white font-family:mono font-size:[22px] font-weight:7x";
+const timelineHintClassName = "m:0 text-color:[color-mix(in_oklab,currentColor_68%,transparent)] font-size:[12px] line-height:[1.45] overflow-wrap:anywhere";
+const verticalTimelineScrollerClassName = `${localScrollerClassName} h:[190px] overflow-x:hidden overflow-y:auto`;
+const overscrollAxisScrollerClassName = `${ruleFrameClassName} box-sizing:border w:full max-w:[220px] min-w:0 h:[100px] p:2x`;
 
 // Per-property demos: each renders above its property's reference list.
 
@@ -557,31 +562,38 @@ export function OverscrollBehaviorDemo() {
       groupReferenceRowsByCssProperty
       splitDemoSections
     >
-      <DemoSection label="Both axes" note="overscroll:* writes the overscroll-behavior shorthand for both physical axes.">
-        <div style={rulePreviewRow}>
-          <div className="overscroll:contain" style={{ ...box, height: 100, overflowY: "auto", width: 220 }}>
-            <div style={{ height: 260 }}>vertical chaining is contained at this edge</div>
-          </div>
-        </div>
+      <DemoSection label="Both axes" note="overscroll:* writes the overscroll-behavior shorthand for both physical axes. This nested example gives the browser a real parent scroller to chain to.">
+        <p className={timelineHintClassName}>Scroll the inner panel to its edge, then keep scrolling. overscroll:contain keeps that gesture from moving the outer scroller.</p>
+        <section data-overscroll-outer="" className={`${localScrollerClassName} h:[220px] overflow-y:auto d:grid gap:3x`} aria-label="Outer scroll container">
+          <div className="min-h:[120px] d:grid align-content:center p:2x bg-color:[color-mix(in_oklab,currentColor_5%,transparent)]">Outer content before the nested panel</div>
+          <section data-overscroll-inner="" className={`overscroll:contain ${ruleFrameClassName} box-sizing:border h:[120px] min-w:0 overflow-y:auto p:2x`} aria-label="Contained inner scroll container">
+            <div className="min-h:[320px] d:grid grid-rows:[auto_1fr_auto] gap:3x">
+              <strong>Inner scroll starts here</strong>
+              <span className="align-self:center">Keep scrolling inside this panel.</span>
+              <strong>Inner scroll ends here</strong>
+            </div>
+          </section>
+          <div className="min-h:[120px] d:grid align-content:center p:2x bg-color:[color-mix(in_oklab,currentColor_5%,transparent)]">Outer content after the nested panel</div>
+        </section>
       </DemoSection>
       <DemoSection label="Physical axes" note="overscroll-x/y:* target the physical horizontal and vertical overscroll properties.">
-        <div style={rulePreviewRow}>
-          <div className="overscroll-x:contain" style={{ ...box, height: 100, overflowX: "auto", width: 220, whiteSpace: "nowrap" }}>
-            <div style={{ width: 520 }}>physical horizontal chaining is contained</div>
-          </div>
-          <div className="overscroll-y:none" style={{ ...box, height: 100, overflowY: "auto", width: 220 }}>
-            <div style={{ height: 260 }}>physical vertical edge effects are blocked</div>
-          </div>
+        <div className={rulePreviewRowClassName}>
+          <section className={`overscroll-x:contain ${overscrollAxisScrollerClassName} overflow-x:auto white-space:nowrap`} aria-label="Physical horizontal overscroll example">
+            <div className="w:[520px]">physical horizontal chaining is contained</div>
+          </section>
+          <section className={`overscroll-y:none ${overscrollAxisScrollerClassName} overflow-y:auto`} aria-label="Physical vertical overscroll example">
+            <div className="min-h:[260px]">physical vertical edge effects are blocked</div>
+          </section>
         </div>
       </DemoSection>
       <DemoSection label="Logical axes" note="overscroll-a/c:* target the logical inline and block overscroll properties.">
-        <div style={rulePreviewRow}>
-          <div className="overscroll-a:contain" style={{ ...box, height: 100, overflowX: "auto", width: 220, whiteSpace: "nowrap" }}>
-            <div style={{ width: 520 }}>logical inline chaining is contained</div>
-          </div>
-          <div className="overscroll-c:none" style={{ ...box, height: 100, overflowY: "auto", width: 220 }}>
-            <div style={{ height: 260 }}>logical block edge effects are blocked</div>
-          </div>
+        <div className={rulePreviewRowClassName}>
+          <section className={`overscroll-a:contain ${overscrollAxisScrollerClassName} overflow-x:auto white-space:nowrap`} aria-label="Logical inline overscroll example">
+            <div className="w:[520px]">logical inline chaining is contained</div>
+          </section>
+          <section className={`overscroll-c:none ${overscrollAxisScrollerClassName} overflow-y:auto`} aria-label="Logical block overscroll example">
+            <div className="min-h:[260px]">logical block edge effects are blocked</div>
+          </section>
         </div>
       </DemoSection>
     </ScrollingCanvas>
@@ -810,14 +822,61 @@ export function ScrollInitialTargetDemo() {
   );
 }
 
+function NamedScrollTimelineScene() {
+  return (
+    <>
+      <p className={timelineHintClassName}>Scroll this local panel. The circular arrow stays visible and rotates from the --reveal timeline&apos;s real scroll progress.</p>
+      <section data-scroll-timeline-scroller="" className={`scroll-timeline-name:--reveal scroll-timeline-axis:block ${verticalTimelineScrollerClassName}`} aria-label="Named block-axis scroll timeline">
+        <span data-scroll-timeline-target="" aria-hidden="true" className={`${timelineAnimationTargetClassName} sticky i-t:2x`}>
+          ↻
+        </span>
+        <div className="min-h:[440px] d:grid grid-rows:3 gap:3x p-y:3x p-l:[72px]">
+          <span className={timelineHintClassName}>Start · 0% scroll progress</span>
+          <span className={timelineHintClassName}>Halfway · 50% scroll progress</span>
+          <span className={timelineHintClassName}>End · 100% scroll progress</span>
+        </div>
+      </section>
+      <BrowserGatedCssNote property="scroll-timeline-name" value="--reveal" effect="a guaranteed live named scroll-timeline animation" />
+    </>
+  );
+}
+
+function ViewTimelineScene({ subjectClassName, supportProperty, supportValue }: { subjectClassName: string; supportProperty: string; supportValue: string }) {
+  return (
+    <>
+      <p className={timelineHintClassName}>Scroll this local panel. The arrow rotates as its subject crosses the scrollport, so the named view timeline is the animation&apos;s actual progress source.</p>
+      <section data-view-timeline-scroller="" className={verticalTimelineScrollerClassName} aria-label="Local view-timeline scroller">
+        <div className="min-h:[150px] d:grid align-content:center">
+          <span className={timelineHintClassName}>Scroll down to bring the timeline subject into view ↓</span>
+        </div>
+        <div data-view-timeline-subject="" className={`${subjectClassName} ${ruleFrameClassName} d:flex flex-wrap:wrap align-items:center gap:3x min-w:0 p:3x bg-color:[color-mix(in_oklab,#0f766e_10%,transparent)]`}>
+          <span data-view-timeline-target="" aria-hidden="true" className={timelineAnimationTargetClassName}>
+            ↻
+          </span>
+          <strong className="flex:[1_1_150px] min-w:0 overflow-wrap:anywhere">View-timeline subject and animated target</strong>
+        </div>
+        <div className="min-h:[200px] d:grid align-content:end p-b:3x">
+          <span className={timelineHintClassName}>Keep scrolling to drive the subject through its full view range.</span>
+        </div>
+      </section>
+      <BrowserGatedCssNote property={supportProperty} value={supportValue} effect="a guaranteed live named view-timeline animation" />
+    </>
+  );
+}
+
 export function ScrollTimelineAxisDemo() {
   return (
     <ScrollingCanvas title="scroll-timeline-axis" intro="Picks which scroll axis a named scroll-timeline tracks." property="scroll-timeline-axis" label="scroll-timeline-axis:" note="Timeline axis values decide which scroll direction drives the scroll-progress timeline.">
-      <section data-scroll-timeline-axis-scroller="" className={`scroll-timeline-axis:inline ${scrollTimelineAxisScrollerClassName}`} aria-label="scroll-timeline-axis:inline local scroller">
-        <div data-scroll-timeline-axis-content="" className="w:[600px]">
-          scroll-timeline tracks the inline axis
+      <p className={timelineHintClassName}>Scroll sideways inside this panel. The sticky arrow rotates as inline-axis scroll progress changes.</p>
+      <section data-scroll-timeline-axis-scroller="" className={`scroll-timeline-name:--reveal scroll-timeline-axis:inline ${localScrollerClassName} h:[120px] overflow-x:auto overflow-y:hidden`} aria-label="scroll-timeline-axis:inline local scroller">
+        <div data-scroll-timeline-axis-content="" className="w:[600px] min-h:[96px] d:flex align-items:center gap:4x">
+          <span data-scroll-timeline-axis-target="" aria-hidden="true" className={`${timelineAnimationTargetClassName} sticky i-l:2x`}>
+            ↻
+          </span>
+          <span className={timelineHintClassName}>The --reveal timeline tracks this 600px inline range →</span>
         </div>
       </section>
+      <BrowserGatedCssNote property="scroll-timeline-axis" value="inline" effect="a guaranteed live inline-axis scroll-timeline animation" />
     </ScrollingCanvas>
   );
 }
@@ -825,9 +884,7 @@ export function ScrollTimelineAxisDemo() {
 export function ViewTimelineAxisDemo() {
   return (
     <ScrollingCanvas title="view-timeline-axis" intro="Picks which scroll axis a named view-timeline tracks as the element enters the viewport." property="view-timeline-axis" label="view-timeline-axis:" note="View timeline axis values decide which scroll direction measures the element crossing the viewport.">
-      <div className="view-timeline-axis:block" style={box}>
-        view-timeline tracks the block axis
-      </div>
+      <ViewTimelineScene subjectClassName="view-timeline-name:--reveal view-timeline-axis:block" supportProperty="view-timeline-axis" supportValue="block" />
     </ScrollingCanvas>
   );
 }
@@ -841,9 +898,7 @@ export function ScrollTimelineNameDemo() {
       label="scroll-timeline-name:"
       note="Timeline names are custom identifiers that animations can reference. The demo values use readable names instead of anonymous timelines."
     >
-      <div className="scroll-timeline-name:--reveal" style={{ ...box, height: 60, overflowY: "auto" }}>
-        <div style={{ height: 200 }}>names a --reveal scroll-timeline</div>
-      </div>
+      <NamedScrollTimelineScene />
     </ScrollingCanvas>
   );
 }
@@ -857,14 +912,20 @@ export function TimelineScopeDemo() {
       label="timeline-scope:"
       note="Use timeline-scope on a shared ancestor when an animation needs to reference a timeline defined by a sibling, cousin, or descendant. Timeline names are dashed identifiers such as --reveal."
     >
-      <div className="timeline-scope:--reveal" style={{ ...box, display: "grid", gap: 8 }}>
-        <div className="animation-timeline:--reveal" style={{ padding: 8, background: "color-mix(in oklab, currentColor 8%, transparent)" }}>
-          animation can look up --reveal inside this scope
-        </div>
-        <div className="scroll-timeline-name:--reveal" style={{ height: 56, overflowY: "auto", padding: 8, background: "color-mix(in oklab, currentColor 6%, transparent)" }}>
-          <div style={{ height: 140 }}>descendant declares the scroll timeline</div>
-        </div>
-      </div>
+      <section data-timeline-scope="" className={`timeline-scope:--reveal ${localScrollerClassName} d:grid gap:3x`}>
+        <p className={timelineHintClassName}>The animated target and the scroller are siblings. timeline-scope:--reveal makes the descendant source available to the target.</p>
+        <span data-timeline-scope-target="" aria-hidden="true" className={timelineAnimationTargetClassName}>
+          ↻
+        </span>
+        <section data-timeline-scope-scroller="" className={`scroll-timeline-name:--reveal scroll-timeline-axis:block ${ruleFrameClassName} box-sizing:border h:[140px] min-w:0 overflow-y:auto p:2x`} aria-label="Scoped named timeline source">
+          <div className="min-h:[360px] d:grid grid-rows:[auto_1fr_auto] gap:3x">
+            <strong>Scroll source starts here</strong>
+            <span className="align-self:center">Scroll this sibling panel to rotate the target above.</span>
+            <strong>Scroll source ends here</strong>
+          </div>
+        </section>
+      </section>
+      <BrowserGatedCssNote property="timeline-scope" value="--reveal" effect="a guaranteed sibling lookup for a named scroll timeline" />
     </ScrollingCanvas>
   );
 }
@@ -872,9 +933,7 @@ export function TimelineScopeDemo() {
 export function ViewTimelineNameDemo() {
   return (
     <ScrollingCanvas title="view-timeline-name" intro="Names a view-progress timeline driven by the element crossing the viewport." property="view-timeline-name" label="view-timeline-name:" note="View timeline names let animations reference the progress of this element entering and leaving the viewport.">
-      <div className="view-timeline-name:--reveal" style={box}>
-        names a --reveal view-timeline
-      </div>
+      <ViewTimelineScene subjectClassName="view-timeline-name:--reveal view-timeline-axis:block" supportProperty="view-timeline-name" supportValue="--reveal" />
     </ScrollingCanvas>
   );
 }
@@ -882,9 +941,7 @@ export function ViewTimelineNameDemo() {
 export function ViewTimelineInsetDemo() {
   return (
     <ScrollingCanvas title="view-timeline-inset" intro="Insets the view-timeline's scrollport so the element's range starts/ends short of the edges." property="view-timeline-inset" label="view-timeline-inset:" note="View timeline inset adjusts where the element's progress range starts and ends inside the scrollport.">
-      <div className="view-timeline-name:--reveal view-timeline-inset:[10%]" style={box}>
-        view-timeline inset by 10%
-      </div>
+      <ViewTimelineScene subjectClassName="view-timeline-name:--reveal view-timeline-axis:block view-timeline-inset:[10%]" supportProperty="view-timeline-inset" supportValue="10%" />
     </ScrollingCanvas>
   );
 }

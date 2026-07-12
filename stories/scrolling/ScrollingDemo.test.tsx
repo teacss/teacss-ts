@@ -1,6 +1,22 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { OverscrollBehaviorDemo, ScrollbarColorDemo, ScrollMarginDemo, ScrollMarkerGroupDemo, ScrollPaddingDemo, ScrollSnapAlignDemo, ScrollSnapStopDemo, ScrollSnapTypeDemo, ScrollTargetGroupDemo, ScrollTimelineAxisDemo } from "./ScrollingDemo";
+import {
+  OverscrollBehaviorDemo,
+  ScrollbarColorDemo,
+  ScrollMarginDemo,
+  ScrollMarkerGroupDemo,
+  ScrollPaddingDemo,
+  ScrollSnapAlignDemo,
+  ScrollSnapStopDemo,
+  ScrollSnapTypeDemo,
+  ScrollTargetGroupDemo,
+  ScrollTimelineAxisDemo,
+  ScrollTimelineNameDemo,
+  TimelineScopeDemo,
+  ViewTimelineAxisDemo,
+  ViewTimelineInsetDemo,
+  ViewTimelineNameDemo,
+} from "./ScrollingDemo";
 
 function hasStandaloneToken(html: string, token: string) {
   const escaped = token.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -9,6 +25,10 @@ function hasStandaloneToken(html: string, token: string) {
 
 function countOccurrences(source: string, needle: string) {
   return source.split(needle).length - 1;
+}
+
+function openingTag(html: string, tag: string, dataAttribute: string) {
+  return html.match(new RegExp(`<${tag}[^>]*${dataAttribute}=""[^>]*>`))?.[0] ?? "";
 }
 
 describe("ScrollbarColorDemo", () => {
@@ -105,6 +125,23 @@ describe("OverscrollBehaviorDemo", () => {
     expect(html.includes(">overscroll-behavior-inline</p>")).toEqual(true);
     expect(html.includes(">overscroll-behavior-block</p>")).toEqual(true);
   });
+
+  it("demonstrates chaining with independently scrollable nested containers", () => {
+    const html = renderToStaticMarkup(<OverscrollBehaviorDemo />);
+    const outer = openingTag(html, "section", "data-overscroll-outer");
+    const inner = openingTag(html, "section", "data-overscroll-inner");
+
+    expect(outer.includes("overflow-y:auto")).toEqual(true);
+    expect(outer.includes("h:[220px]")).toEqual(true);
+    expect(outer.includes('aria-label="Outer scroll container"')).toEqual(true);
+    expect(outer.includes("style=")).toEqual(false);
+    expect(inner.includes("overscroll:contain")).toEqual(true);
+    expect(inner.includes("overflow-y:auto")).toEqual(true);
+    expect(inner.includes("h:[120px]")).toEqual(true);
+    expect(inner.includes('aria-label="Contained inner scroll container"')).toEqual(true);
+    expect(inner.includes("style=")).toEqual(false);
+    expect(html.includes("Scroll the inner panel to its edge, then keep scrolling")).toEqual(true);
+  });
 });
 
 describe("scroll snap demos", () => {
@@ -171,12 +208,14 @@ describe("ScrollTargetGroupDemo", () => {
 });
 
 describe("ScrollTimelineAxisDemo", () => {
-  it("contains its 600px inline range in a constrained local scroller", () => {
+  it("connects its constrained inline scroller to a visible named-timeline animation", () => {
     const html = renderToStaticMarkup(<ScrollTimelineAxisDemo />);
-    const scroller = html.match(/<section[^>]*data-scroll-timeline-axis-scroller=""[^>]*>/)?.[0] ?? "";
-    const content = html.match(/<div[^>]*data-scroll-timeline-axis-content=""[^>]*>/)?.[0] ?? "";
+    const scroller = openingTag(html, "section", "data-scroll-timeline-axis-scroller");
+    const content = openingTag(html, "div", "data-scroll-timeline-axis-content");
+    const target = openingTag(html, "span", "data-scroll-timeline-axis-target");
 
     expect(scroller.includes("scroll-timeline-axis:inline")).toEqual(true);
+    expect(scroller.includes("scroll-timeline-name:--reveal")).toEqual(true);
     expect(scroller.includes("box-sizing:border")).toEqual(true);
     expect(scroller.includes("w:full")).toEqual(true);
     expect(scroller.includes("max-w:[360px]")).toEqual(true);
@@ -185,5 +224,92 @@ describe("ScrollTimelineAxisDemo", () => {
     expect(scroller.includes("style=")).toEqual(false);
     expect(content.includes("w:[600px]")).toEqual(true);
     expect(content.includes("style=")).toEqual(false);
+    expect(target.includes("keyframes:spin")).toEqual(true);
+    expect(target.includes("animation-name:spin")).toEqual(true);
+    expect(target.includes("animation-timeline:--reveal")).toEqual(true);
+    expect(target.includes("style=")).toEqual(false);
+    expect(html.includes("CSS.supports(&quot;scroll-timeline-axis&quot;, &quot;inline&quot;)")).toEqual(true);
+  });
+});
+
+describe("ScrollTimelineNameDemo", () => {
+  it("connects a named local block scroller to a visible animation target", () => {
+    const html = renderToStaticMarkup(<ScrollTimelineNameDemo />);
+    const scroller = openingTag(html, "section", "data-scroll-timeline-scroller");
+    const target = openingTag(html, "span", "data-scroll-timeline-target");
+
+    expect(scroller.includes("scroll-timeline-name:--reveal")).toEqual(true);
+    expect(scroller.includes("scroll-timeline-axis:block")).toEqual(true);
+    expect(scroller.includes("overflow-y:auto")).toEqual(true);
+    expect(scroller.includes('aria-label="Named block-axis scroll timeline"')).toEqual(true);
+    expect(scroller.includes("style=")).toEqual(false);
+    expect(target.includes("keyframes:spin")).toEqual(true);
+    expect(target.includes("animation-name:spin")).toEqual(true);
+    expect(target.includes("animation-duration:1000")).toEqual(true);
+    expect(target.includes("animation-timeline:--reveal")).toEqual(true);
+    expect(target.includes("style=")).toEqual(false);
+    expect(html.includes("CSS.supports(&quot;scroll-timeline-name&quot;, &quot;--reveal&quot;)")).toEqual(true);
+  });
+});
+
+describe("TimelineScopeDemo", () => {
+  it("uses timeline-scope to connect sibling source and animation target", () => {
+    const html = renderToStaticMarkup(<TimelineScopeDemo />);
+    const scope = openingTag(html, "section", "data-timeline-scope");
+    const target = openingTag(html, "span", "data-timeline-scope-target");
+    const scroller = openingTag(html, "section", "data-timeline-scope-scroller");
+
+    expect(scope.includes("timeline-scope:--reveal")).toEqual(true);
+    expect(scope.includes("style=")).toEqual(false);
+    expect(target.includes("animation-timeline:--reveal")).toEqual(true);
+    expect(target.includes("keyframes:spin")).toEqual(true);
+    expect(target.includes("style=")).toEqual(false);
+    expect(scroller.includes("scroll-timeline-name:--reveal")).toEqual(true);
+    expect(scroller.includes("overflow-y:auto")).toEqual(true);
+    expect(scroller.includes("style=")).toEqual(false);
+    expect(html.includes("The animated target and the scroller are siblings")).toEqual(true);
+    expect(html.includes("CSS.supports(&quot;timeline-scope&quot;, &quot;--reveal&quot;)")).toEqual(true);
+  });
+});
+
+describe("view timeline demos", () => {
+  it("connects view-timeline-name to an animated subject in a local scroller", () => {
+    const html = renderToStaticMarkup(<ViewTimelineNameDemo />);
+    const scroller = openingTag(html, "section", "data-view-timeline-scroller");
+    const subject = openingTag(html, "div", "data-view-timeline-subject");
+    const target = openingTag(html, "span", "data-view-timeline-target");
+
+    expect(scroller.includes("overflow-y:auto")).toEqual(true);
+    expect(scroller.includes("h:[190px]")).toEqual(true);
+    expect(scroller.includes('aria-label="Local view-timeline scroller"')).toEqual(true);
+    expect(subject.includes("view-timeline-name:--reveal")).toEqual(true);
+    expect(subject.includes("view-timeline-axis:block")).toEqual(true);
+    expect(subject.includes("style=")).toEqual(false);
+    expect(target.includes("animation-timeline:--reveal")).toEqual(true);
+    expect(target.includes("animation-name:spin")).toEqual(true);
+    expect(target.includes("style=")).toEqual(false);
+    expect(html.includes("CSS.supports(&quot;view-timeline-name&quot;, &quot;--reveal&quot;)")).toEqual(true);
+  });
+
+  it("connects view-timeline-axis to the same real block-axis animation", () => {
+    const html = renderToStaticMarkup(<ViewTimelineAxisDemo />);
+    const subject = openingTag(html, "div", "data-view-timeline-subject");
+    const target = openingTag(html, "span", "data-view-timeline-target");
+
+    expect(subject.includes("view-timeline-name:--reveal")).toEqual(true);
+    expect(subject.includes("view-timeline-axis:block")).toEqual(true);
+    expect(target.includes("animation-timeline:--reveal")).toEqual(true);
+    expect(html.includes("CSS.supports(&quot;view-timeline-axis&quot;, &quot;block&quot;)")).toEqual(true);
+  });
+
+  it("connects view-timeline-inset to the same real view-progress animation", () => {
+    const html = renderToStaticMarkup(<ViewTimelineInsetDemo />);
+    const subject = openingTag(html, "div", "data-view-timeline-subject");
+    const target = openingTag(html, "span", "data-view-timeline-target");
+
+    expect(subject.includes("view-timeline-name:--reveal")).toEqual(true);
+    expect(subject.includes("view-timeline-inset:[10%]")).toEqual(true);
+    expect(target.includes("animation-timeline:--reveal")).toEqual(true);
+    expect(html.includes("CSS.supports(&quot;view-timeline-inset&quot;, &quot;10%&quot;)")).toEqual(true);
   });
 });
