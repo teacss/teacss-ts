@@ -14,9 +14,13 @@ const PROPERTY_MAP: Record<string, string> = {
 };
 const DEFAULT_TRANSITION = "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, translate, scale, rotate, filter, backdrop-filter";
 
+function transitionDeclarations(property: string) {
+  return { "transition-property": property, "transition-timing-function": "ease", "transition-duration": "150ms" };
+}
+
 export const transitions: Rule<Theme>[] = [
   // bare `transition` → animate the common property set.
-  ["transition", { "transition-property": DEFAULT_TRANSITION, "transition-timing-function": "ease", "transition-duration": "150ms" }],
+  ["transition", transitionDeclarations(DEFAULT_TRANSITION)],
   // transition-behavior
   ...makeStaticRules("transition-behavior", constants.transitionBehaviorValues, { valueMap: { discrete: "allow-discrete" } }),
   ...makeStaticRules("view-transition-group", constants.viewTransitionGroupValues),
@@ -25,8 +29,8 @@ export const transitions: Rule<Theme>[] = [
   [
     /^transition:(.+)$/,
     ([, v]) => {
-      const p = PROPERTY_MAP[v] ?? h.bracket.cssvar.global(v);
-      if (p != null) return { "transition-property": p, "transition-timing-function": "ease", "transition-duration": "150ms" };
+      const property = PROPERTY_MAP[v] ?? h.bracket.cssvar.global(v);
+      if (property != null) return transitionDeclarations(property);
     },
     { autocomplete: ["transition:(none|all|colors|opacity|shadow|transform)"] },
   ],
