@@ -32,11 +32,7 @@ type MaskEdgeStopIndex = (typeof MASK_EDGE_STOP_INDEXES)[number];
 type MaskEdge = (typeof MASK_EDGES)[number];
 type PhysicalEdge = (typeof PHYSICAL_EDGES)[number];
 type ResolvedMaskStop = readonly [field: "color" | "position", value: string];
-
-interface MaskEdgeDefinition {
-  directions: readonly PhysicalEdge[];
-  properties: CSSValueInput[];
-}
+type ComponentResolver = (value: string) => string | undefined;
 
 const allGradientProps: CSSValueInput[] = makeGradientProperties();
 const MASK_EDGE_BASE_IMAGE: CSSObject = {
@@ -55,30 +51,13 @@ function createMaskEdgeStopProperties(prefix: string): CSSValueInput[] {
 
 const MASK_EDGE_LAYER_PROPERTIES = PHYSICAL_EDGES.map((direction) => defineProperty(`--T-mask-${direction}`, { initialValue: MASK_NEUTRAL_LAYER }));
 const MASK_EDGE_STOP_PROPERTIES = Object.fromEntries(PHYSICAL_EDGES.map((direction) => [direction, createMaskEdgeStopProperties(`--T-mask-${direction}`)])) as Record<PhysicalEdge, CSSValueInput[]>;
-const MASK_EDGE_DEFINITIONS = Object.fromEntries(
-  MASK_EDGES.map((edge) => {
-    const directions = MASK_EDGE_DIRECTIONS[edge];
-    return [edge, { directions, properties: [...directions.flatMap((direction) => MASK_EDGE_STOP_PROPERTIES[direction]), ...MASK_EDGE_LAYER_PROPERTIES] }];
-  }),
-) as unknown as Record<MaskEdge, MaskEdgeDefinition>;
 const MASK_EDGE_IMAGE = Object.fromEntries(PHYSICAL_EDGES.map((direction) => [direction, `linear-gradient(to ${MASK_EDGE_CSS_DIRECTIONS[direction]}, var(--T-mask-${direction}-1-color) var(--T-mask-${direction}-1-position), var(--T-mask-${direction}-9-color) var(--T-mask-${direction}-9-position))`])) as Record<
   PhysicalEdge,
   string
 >;
 
-function resolveInferredMaskEdgeStop(value: string, theme: Theme): ResolvedMaskStop | undefined {
-  const syntax = resolveMaskInferredStopSyntax(value);
-  if (syntax == null) return;
-  const [field, resolvedValue] = syntax;
-  if (field === "color") {
-    const color = resolveStopColor(value, theme);
-    return color == null ? undefined : ["color", color];
-  }
-  return resolvedValue == null ? undefined : ["position", resolvedValue];
-}
-
-function resolveExplicitMaskEdgeStop(field: MaskStopField, value: string, theme: Theme): ResolvedMaskStop | undefined {
-  const syntax = resolveMaskExplicitStopSyntax(field, value);
+function resolveMaskEdgeStop(value: string, theme: Theme, field?: MaskStopField): ResolvedMaskStop | undefined {
+  const syntax = field == null ? resolveMaskInferredStopSyntax(value) : resolveMaskExplicitStopSyntax(field, value);
   if (syntax == null) return;
   const [resolvedField, resolvedValue] = syntax;
   if (resolvedField === "color") {
@@ -89,16 +68,16 @@ function resolveExplicitMaskEdgeStop(field: MaskStopField, value: string, theme:
 }
 
 function maskEdgeStop(edge: MaskEdge, index: MaskEdgeStopIndex, value: string, theme: Theme, field?: MaskStopField): (CSSValueInput | string)[] | undefined {
-  const resolved = field == null ? resolveInferredMaskEdgeStop(value, theme) : resolveExplicitMaskEdgeStop(field, value, theme);
+  const resolved = resolveMaskEdgeStop(value, theme, field);
   if (resolved == null) return;
   const [resolvedField, resolvedValue] = resolved;
-  const definition = MASK_EDGE_DEFINITIONS[edge];
+  const directions = MASK_EDGE_DIRECTIONS[edge];
   const css: CSSObject = { ...MASK_EDGE_BASE_IMAGE };
-  for (const direction of definition.directions) {
+  for (const direction of directions) {
     css[`--T-mask-${direction}`] = MASK_EDGE_IMAGE[direction];
     css[`--T-mask-${direction}-${index}-${resolvedField}`] = resolvedValue;
   }
-  return [css, ...definition.properties];
+  return [css, ...directions.flatMap((direction) => MASK_EDGE_STOP_PROPERTIES[direction]), ...MASK_EDGE_LAYER_PROPERTIES];
 }
 
 const indexedEdgeStop: DynamicMatcher<Theme> = ([, edge, index, field, value], { theme }) => maskEdgeStop(edge as MaskEdge, index as MaskEdgeStopIndex, value, theme, field as MaskStopField);
@@ -245,7 +224,7 @@ function primitiveDeclaration(property: string, value: string): CSSValueInput {
 
 function surfaceGradient(surface: GradientSurface, type: GradientType): (CSSValueInput | string)[] {
   if (surface === "mask") return generatedMaskSource(type as MaskGradientType);
-  const css: CSSObject = surface === "bg" ? { "background-image": gradientValue(surface, type) } : surface === "border" ? { "border-image-source": gradientValue(surface, type) } : { "mask-image": gradientValue(surface, type) };
+  const css: CSSObject = surface === "bg" ? { "background-image": gradientValue(surface, type) } : { "border-image-source": gradientValue(surface, type) };
 
   const out: (CSSValueInput | string)[] = [css];
   if (surface === "border") out.push(primitiveDeclaration("border-image-slice", "1"));
@@ -257,6 +236,13 @@ function maskFamilyComponentRule(family: MaskGradientType, name: string, value: 
   return [{ [maskFamilyName(family, name)]: value }, ...allGradientProps];
 }
 
+function maskFamilyComponentMatcher(family: MaskGradientType, name: string, resolve: ComponentResolver): DynamicMatcher<Theme> {
+  return ([, value]) => {
+    const resolved = resolve(value);
+    return resolved == null ? undefined : maskFamilyComponentRule(family, name, resolved);
+  };
+}
+
 function scopedProperty(scope: string | undefined, name: string): string | undefined {
   if (scope != null && !SURFACES.includes(scope as GradientSurface)) return;
   return scope == null ? globalName(name) : scopedName(scope as GradientSurface, name);
@@ -266,6 +252,21 @@ function componentRule(scope: string | undefined, name: string, value: string): 
   const property = scopedProperty(scope, name);
   if (property == null) return;
   return [{ [property]: value }, ...allGradientProps];
+}
+
+function componentMatcher(name: string, resolve: ComponentResolver): DynamicMatcher<Theme> {
+  return ([, scope, value]) => {
+    const resolved = resolve(value);
+    return resolved == null ? undefined : componentRule(scope, name, resolved);
+  };
+}
+
+function scopedGradientAutocomplete(values: readonly string[]): string[] {
+  return ["", "bg-", "border-", "mask-"].flatMap((prefix) => values.map((value) => `${prefix}g-${value}`));
+}
+
+function scopedComponentAutocomplete(name: string, values: readonly string[]): string[] {
+  return scopedGradientAutocomplete(values.map((value) => `${name}:${value}`));
 }
 
 function resolveStopPosition(kind: StopPositionKind, value: string): string | undefined {
@@ -372,54 +373,12 @@ export const gradients: Rule<Theme>[] = [
   ...GRADIENT_TYPES.map((type) => [`border-g:${type}`, surfaceGradient("border", type)] as Rule<Theme>),
   ...MASK_GRADIENT_TYPES.map((type) => [`mask-g:${type}`, surfaceGradient("mask", type)] as Rule<Theme>),
 
-  [
-    /^mask-g-linear-to:(.+)$/,
-    (([, value]: string[]) => {
-      const resolved = resolveGradientSideComponent(value);
-      return resolved == null ? undefined : maskFamilyComponentRule("linear", "linear", resolved);
-    }) as never,
-    { autocomplete: ["mask-g-linear-to:(top|right|bottom|left|top-left|top-right|bottom-left|bottom-right)", "mask-g-linear-to:$to"] },
-  ],
-  [
-    /^mask-g-linear-angle:(.+)$/,
-    (([, value]: string[]) => {
-      const resolved = resolveGradientAngleValue(value);
-      return resolved == null ? undefined : maskFamilyComponentRule("linear", "linear", resolved);
-    }) as never,
-    { autocomplete: ["mask-g-linear-angle:<angle>", "mask-g-linear-angle:$angle"] },
-  ],
-  [
-    /^mask-g-radial-shape:(.+)$/,
-    (([, value]: string[]) => {
-      const resolved = resolveGradientShapeComponent(value);
-      return resolved == null ? undefined : maskFamilyComponentRule("radial", "shape", resolved);
-    }) as never,
-    { autocomplete: ["mask-g-radial-shape:(circle|ellipse|closest-side|closest-corner|farthest-side|farthest-corner)", "mask-g-radial-shape:[]", "mask-g-radial-shape:$shape"] },
-  ],
-  [
-    /^mask-g-radial-at:(.+)$/,
-    (([, value]: string[]) => {
-      const resolved = resolveGradientAtComponent(value);
-      return resolved == null ? undefined : maskFamilyComponentRule("radial", "at", resolved);
-    }) as never,
-    { autocomplete: ["mask-g-radial-at:(center|top|right|bottom|left|top-left|top-right|bottom-left|bottom-right)", "mask-g-radial-at:[]", "mask-g-radial-at:$at"] },
-  ],
-  [
-    /^mask-g-conic-from:(.+)$/,
-    (([, value]: string[]) => {
-      const resolved = resolveGradientFromComponent(value);
-      return resolved == null ? undefined : maskFamilyComponentRule("conic", "conic", resolved);
-    }) as never,
-    { autocomplete: ["mask-g-conic-from:<angle>", "mask-g-conic-from:$from"] },
-  ],
-  [
-    /^mask-g-conic-pivot:(.+)$/,
-    (([, value]: string[]) => {
-      const resolved = resolveGradientAtComponent(value);
-      return resolved == null ? undefined : maskFamilyComponentRule("conic", "pivot", resolved);
-    }) as never,
-    { autocomplete: ["mask-g-conic-pivot:(center|top|right|bottom|left|top-left|top-right|bottom-left|bottom-right)", "mask-g-conic-pivot:[]", "mask-g-conic-pivot:$pivot"] },
-  ],
+  [/^mask-g-linear-to:(.+)$/, maskFamilyComponentMatcher("linear", "linear", resolveGradientSideComponent) as never, { autocomplete: ["mask-g-linear-to:(top|right|bottom|left|top-left|top-right|bottom-left|bottom-right)", "mask-g-linear-to:$to"] }],
+  [/^mask-g-linear-angle:(.+)$/, maskFamilyComponentMatcher("linear", "linear", resolveGradientAngleValue) as never, { autocomplete: ["mask-g-linear-angle:<angle>", "mask-g-linear-angle:$angle"] }],
+  [/^mask-g-radial-shape:(.+)$/, maskFamilyComponentMatcher("radial", "shape", resolveGradientShapeComponent) as never, { autocomplete: ["mask-g-radial-shape:(circle|ellipse|closest-side|closest-corner|farthest-side|farthest-corner)", "mask-g-radial-shape:[]", "mask-g-radial-shape:$shape"] }],
+  [/^mask-g-radial-at:(.+)$/, maskFamilyComponentMatcher("radial", "at", resolveGradientAtComponent) as never, { autocomplete: ["mask-g-radial-at:(center|top|right|bottom|left|top-left|top-right|bottom-left|bottom-right)", "mask-g-radial-at:[]", "mask-g-radial-at:$at"] }],
+  [/^mask-g-conic-from:(.+)$/, maskFamilyComponentMatcher("conic", "conic", resolveGradientFromComponent) as never, { autocomplete: ["mask-g-conic-from:<angle>", "mask-g-conic-from:$from"] }],
+  [/^mask-g-conic-pivot:(.+)$/, maskFamilyComponentMatcher("conic", "pivot", resolveGradientAtComponent) as never, { autocomplete: ["mask-g-conic-pivot:(center|top|right|bottom|left|top-left|top-right|bottom-left|bottom-right)", "mask-g-conic-pivot:[]", "mask-g-conic-pivot:$pivot"] }],
   [
     /^mask-g-(linear|radial|conic)-in:(.+)$/,
     (([, family, value]: string[]) => {
@@ -445,163 +404,25 @@ export const gradients: Rule<Theme>[] = [
     },
   ],
 
-  [
-    /^(?:(bg|border|mask)-)?g-to:(.+)$/,
-    (([, scope, value]: string[]) => {
-      const resolved = resolveGradientSideComponent(value);
-      return resolved == null ? undefined : componentRule(scope, "linear", resolved);
-    }) as never,
-    {
-      autocomplete: [
-        "g-to:(top|right|bottom|left|top-left|top-right|bottom-left|bottom-right)",
-        "g-to:$to",
-        "bg-g-to:(top|right|bottom|left|top-left|top-right|bottom-left|bottom-right)",
-        "bg-g-to:$to",
-        "border-g-to:(top|right|bottom|left|top-left|top-right|bottom-left|bottom-right)",
-        "border-g-to:$to",
-        "mask-g-to:(top|right|bottom|left|top-left|top-right|bottom-left|bottom-right)",
-        "mask-g-to:$to",
-      ],
-    },
-  ],
-  [
-    /^(?:(bg|border|mask)-)?g-angle:(.+)$/,
-    (([, scope, value]: string[]) => {
-      const resolved = resolveGradientAngleValue(value);
-      return resolved == null ? undefined : componentRule(scope, "linear", resolved);
-    }) as never,
-    { autocomplete: ["g-angle:<angle>", "g-angle:$angle", "bg-g-angle:<angle>", "bg-g-angle:$angle", "border-g-angle:<angle>", "border-g-angle:$angle", "mask-g-angle:<angle>", "mask-g-angle:$angle"] },
-  ],
-  [
-    /^(?:(bg|border|mask)-)?g-from:(.+)$/,
-    (([, scope, value]: string[]) => {
-      const resolved = resolveGradientFromComponent(value);
-      return resolved == null ? undefined : componentRule(scope, "conic", resolved);
-    }) as never,
-    { autocomplete: ["g-from:<angle>", "g-from:$from", "bg-g-from:<angle>", "bg-g-from:$from", "border-g-from:<angle>", "border-g-from:$from", "mask-g-from:<angle>", "mask-g-from:$from"] },
-  ],
-  [
-    /^(?:(bg|border|mask)-)?g-at:(.+)$/,
-    (([, scope, value]: string[]) => {
-      const resolved = resolveGradientAtComponent(value);
-      return resolved == null ? undefined : componentRule(scope, "at", resolved);
-    }) as never,
-    {
-      autocomplete: [
-        "g-at:(center|top|right|bottom|left|top-left|top-right|bottom-left|bottom-right)",
-        "g-at:[]",
-        "g-at:$at",
-        "bg-g-at:(center|top|right|bottom|left|top-left|top-right|bottom-left|bottom-right)",
-        "bg-g-at:[]",
-        "bg-g-at:$at",
-        "border-g-at:(center|top|right|bottom|left|top-left|top-right|bottom-left|bottom-right)",
-        "border-g-at:[]",
-        "border-g-at:$at",
-        "mask-g-at:(center|top|right|bottom|left|top-left|top-right|bottom-left|bottom-right)",
-        "mask-g-at:[]",
-        "mask-g-at:$at",
-      ],
-    },
-  ],
-  [
-    /^(?:(bg|border|mask)-)?g-pivot:(.+)$/,
-    (([, scope, value]: string[]) => {
-      const resolved = resolveGradientAtComponent(value);
-      return resolved == null ? undefined : componentRule(scope, "pivot", resolved);
-    }) as never,
-    {
-      autocomplete: [
-        "g-pivot:(center|top|right|bottom|left|top-left|top-right|bottom-left|bottom-right)",
-        "g-pivot:[]",
-        "g-pivot:$pivot",
-        "bg-g-pivot:(center|top|right|bottom|left|top-left|top-right|bottom-left|bottom-right)",
-        "bg-g-pivot:[]",
-        "bg-g-pivot:$pivot",
-        "border-g-pivot:(center|top|right|bottom|left|top-left|top-right|bottom-left|bottom-right)",
-        "border-g-pivot:[]",
-        "border-g-pivot:$pivot",
-        "mask-g-pivot:(center|top|right|bottom|left|top-left|top-right|bottom-left|bottom-right)",
-        "mask-g-pivot:[]",
-        "mask-g-pivot:$pivot",
-      ],
-    },
-  ],
-  [
-    /^(?:(bg|border|mask)-)?g-shape:(.+)$/,
-    (([, scope, value]: string[]) => {
-      const resolved = resolveGradientShapeComponent(value);
-      return resolved == null ? undefined : componentRule(scope, "shape", resolved);
-    }) as never,
-    {
-      autocomplete: [
-        "g-shape:(circle|ellipse|closest-side|closest-corner|farthest-side|farthest-corner)",
-        "g-shape:[]",
-        "g-shape:$shape",
-        "bg-g-shape:(circle|ellipse|closest-side|closest-corner|farthest-side|farthest-corner)",
-        "bg-g-shape:[]",
-        "bg-g-shape:$shape",
-        "border-g-shape:(circle|ellipse|closest-side|closest-corner|farthest-side|farthest-corner)",
-        "border-g-shape:[]",
-        "border-g-shape:$shape",
-        "mask-g-shape:(circle|ellipse|closest-side|closest-corner|farthest-side|farthest-corner)",
-        "mask-g-shape:[]",
-        "mask-g-shape:$shape",
-      ],
-    },
-  ],
-  [
-    /^(?:(bg|border|mask)-)?g-in:(.+)$/,
-    (([, scope, value]: string[]) => {
-      const resolved = resolveGradientInComponent(value);
-      return resolved == null ? undefined : componentRule(scope, "in", resolved);
-    }) as never,
-    {
-      autocomplete: [
-        "g-in:(oklab|oklch|srgb|hsl)",
-        "g-in:(oklch-longer|hsl-shorter)",
-        "g-in:$in",
-        "bg-g-in:(oklab|oklch|srgb|hsl)",
-        "bg-g-in:(oklch-longer|hsl-shorter)",
-        "bg-g-in:$in",
-        "border-g-in:(oklab|oklch|srgb|hsl)",
-        "border-g-in:(oklch-longer|hsl-shorter)",
-        "border-g-in:$in",
-        "mask-g-in:(oklab|oklch|srgb|hsl)",
-        "mask-g-in:(oklch-longer|hsl-shorter)",
-        "mask-g-in:$in",
-      ],
-    },
-  ],
+  [/^(?:(bg|border|mask)-)?g-to:(.+)$/, componentMatcher("linear", resolveGradientSideComponent) as never, { autocomplete: scopedComponentAutocomplete("to", ["(top|right|bottom|left|top-left|top-right|bottom-left|bottom-right)", "$to"]) }],
+  [/^(?:(bg|border|mask)-)?g-angle:(.+)$/, componentMatcher("linear", resolveGradientAngleValue) as never, { autocomplete: scopedComponentAutocomplete("angle", ["<angle>", "$angle"]) }],
+  [/^(?:(bg|border|mask)-)?g-from:(.+)$/, componentMatcher("conic", resolveGradientFromComponent) as never, { autocomplete: scopedComponentAutocomplete("from", ["<angle>", "$from"]) }],
+  [/^(?:(bg|border|mask)-)?g-at:(.+)$/, componentMatcher("at", resolveGradientAtComponent) as never, { autocomplete: scopedComponentAutocomplete("at", ["(center|top|right|bottom|left|top-left|top-right|bottom-left|bottom-right)", "[]", "$at"]) }],
+  [/^(?:(bg|border|mask)-)?g-pivot:(.+)$/, componentMatcher("pivot", resolveGradientAtComponent) as never, { autocomplete: scopedComponentAutocomplete("pivot", ["(center|top|right|bottom|left|top-left|top-right|bottom-left|bottom-right)", "[]", "$pivot"]) }],
+  [/^(?:(bg|border|mask)-)?g-shape:(.+)$/, componentMatcher("shape", resolveGradientShapeComponent) as never, { autocomplete: scopedComponentAutocomplete("shape", ["(circle|ellipse|closest-side|closest-corner|farthest-side|farthest-corner)", "[]", "$shape"]) }],
+  [/^(?:(bg|border|mask)-)?g-in:(.+)$/, componentMatcher("in", resolveGradientInComponent) as never, { autocomplete: scopedComponentAutocomplete("in", ["(oklab|oklch|srgb|hsl)", "(oklch-longer|hsl-shorter)", "$in"]) }],
   [
     /^(?:(bg|border|mask)-)?g-([1-9])(?:-(color|position|angle))?:(.+)$/,
     stopRule as never,
     {
-      autocomplete: [
-        `g-${STOP_INDEX_AUTOCOMPLETE}-color:$colors`,
-        `g-${STOP_INDEX_AUTOCOMPLETE}-position:(0%|50%|100%|24px)`,
-        `g-${STOP_INDEX_AUTOCOMPLETE}-position:[]`,
-        `g-${STOP_INDEX_AUTOCOMPLETE}-angle:(0%|50%|100%|0deg|180deg|360deg)`,
-        `g-${STOP_INDEX_AUTOCOMPLETE}-angle:[]`,
-        `g-${STOP_INDEX_AUTOCOMPLETE}:none`,
-        `bg-g-${STOP_INDEX_AUTOCOMPLETE}-color:$colors`,
-        `bg-g-${STOP_INDEX_AUTOCOMPLETE}-position:(0%|50%|100%|24px)`,
-        `bg-g-${STOP_INDEX_AUTOCOMPLETE}-position:[]`,
-        `bg-g-${STOP_INDEX_AUTOCOMPLETE}-angle:(0%|50%|100%|0deg|180deg|360deg)`,
-        `bg-g-${STOP_INDEX_AUTOCOMPLETE}-angle:[]`,
-        `bg-g-${STOP_INDEX_AUTOCOMPLETE}:none`,
-        `border-g-${STOP_INDEX_AUTOCOMPLETE}-color:$colors`,
-        `border-g-${STOP_INDEX_AUTOCOMPLETE}-position:(0%|50%|100%|24px)`,
-        `border-g-${STOP_INDEX_AUTOCOMPLETE}-position:[]`,
-        `border-g-${STOP_INDEX_AUTOCOMPLETE}-angle:(0%|50%|100%|0deg|180deg|360deg)`,
-        `border-g-${STOP_INDEX_AUTOCOMPLETE}-angle:[]`,
-        `border-g-${STOP_INDEX_AUTOCOMPLETE}:none`,
-        `mask-g-${STOP_INDEX_AUTOCOMPLETE}-color:$colors`,
-        `mask-g-${STOP_INDEX_AUTOCOMPLETE}-position:(0%|50%|100%|24px)`,
-        `mask-g-${STOP_INDEX_AUTOCOMPLETE}-position:[]`,
-        `mask-g-${STOP_INDEX_AUTOCOMPLETE}-angle:(0%|50%|100%|0deg|180deg|360deg)`,
-        `mask-g-${STOP_INDEX_AUTOCOMPLETE}-angle:[]`,
-        `mask-g-${STOP_INDEX_AUTOCOMPLETE}:none`,
-      ],
+      autocomplete: scopedGradientAutocomplete([
+        `${STOP_INDEX_AUTOCOMPLETE}-color:$colors`,
+        `${STOP_INDEX_AUTOCOMPLETE}-position:(0%|50%|100%|24px)`,
+        `${STOP_INDEX_AUTOCOMPLETE}-position:[]`,
+        `${STOP_INDEX_AUTOCOMPLETE}-angle:(0%|50%|100%|0deg|180deg|360deg)`,
+        `${STOP_INDEX_AUTOCOMPLETE}-angle:[]`,
+        `${STOP_INDEX_AUTOCOMPLETE}:none`,
+      ]),
     },
   ],
 ];
