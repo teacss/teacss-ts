@@ -6,7 +6,7 @@ import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable, r
 import { groupPaletteRows } from "../_shared/PaletteReference";
 import type { RuleReferenceGroup, RuleReferenceSubgroup } from "../_shared/RuleTokenGallery";
 import { StandardGeneratedDemo, StandardGeneratedTokenReference, standardGeneratedReferenceRow } from "../_shared/StandardGeneratedSections";
-import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceNaturalColumnsCss, tokenReferenceTitles } from "../_shared/StandardStorySections";
+import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
 import { BrowserGatedCssNote } from "../_shared/SupportNotes";
 import { globalKeywordValues, isGlobalKeywordValue, referenceRows, tokenValueFromClassName, withAdditionalRows } from "../_shared/tokenReferenceRows";
 import tables from "../_vocab/tables.generated.json";
@@ -717,9 +717,6 @@ const borderColorSupportedFormRows: GeneratedGuidanceRow[] = [
   borderColorInputRow("border-u-color", "border-block-start-color", "$value", "var(--value)", "Reads a logical block-start border color from a value-side CSS variable."),
 ];
 const borderColorGlobalKeywordRows: GeneratedGuidanceRow[] = globalKeywordValues.map((value) => borderColorInputRow("border-color", "border-color", value, value, cascadeGuidance("border-color", value)));
-const borderColorReferenceScope = "data-bordercolor-token-reference";
-const borderColorReferenceCss = tokenReferenceNaturalColumnsCss(borderColorReferenceScope, 6);
-
 function BorderColorTokenReference() {
   const groups: RuleReferenceGroup[] = [
     ...borderColorPaletteGroups.palettes.map((group) => ({
@@ -746,7 +743,7 @@ function BorderColorTokenReference() {
     },
   ];
 
-  return <TokenReferenceGroups anchorPrefix="border-color" css={borderColorReferenceCss} groupDataAttribute="data-family" groups={groups} scopeAttribute={borderColorReferenceScope} title={tokenReferenceTitles.themeTokens} />;
+  return <TokenReferenceGroups anchorPrefix="border-color" groupDataAttribute="data-family" groups={groups} title={tokenReferenceTitles.themeTokens} />;
 }
 
 const borderColorExampleBaseClassName = "border border-width:4 border-style:solid";
@@ -1159,9 +1156,6 @@ const outlineColorSupportedRows = [
   outlineColorReferenceRow("$value|black", "var(--value, black)", "Reads a CSS variable and falls back to black when the variable is unset."),
 ];
 const outlineColorGlobalRows = globalKeywordValues.map((value) => outlineColorReferenceRow(value, value, cascadeGuidance("outline-color", value)));
-const outlineColorReferenceScope = "data-outlinecolor-token-reference";
-const outlineColorReferenceCss = tokenReferenceNaturalColumnsCss(outlineColorReferenceScope, 6);
-
 function OutlineColorTokenReference() {
   const groups: RuleReferenceGroup[] = [
     ...outlineColorPaletteGroups.palettes.map((group) => ({
@@ -1188,7 +1182,7 @@ function OutlineColorTokenReference() {
     },
   ];
 
-  return <TokenReferenceGroups anchorPrefix="outline-color" css={outlineColorReferenceCss} groupDataAttribute="data-family" groups={groups} scopeAttribute={outlineColorReferenceScope} title={tokenReferenceTitles.themeTokens} />;
+  return <TokenReferenceGroups anchorPrefix="outline-color" groupDataAttribute="data-family" groups={groups} title={tokenReferenceTitles.themeTokens} />;
 }
 
 function outlineOffsetReferenceRow(value: string, cssValue: string, guidance: ReactNode) {

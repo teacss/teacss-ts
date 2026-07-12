@@ -5,7 +5,7 @@ import { demoSampleGrid, LabeledSample } from "../_shared/DemoPrimitives";
 import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
 import { groupPaletteRows } from "../_shared/PaletteReference";
 import { type RuleReferenceGroup } from "../_shared/RuleTokenGallery";
-import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceNaturalColumnsCss, tokenReferenceTitles } from "../_shared/StandardStorySections";
+import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
 import { globalKeywordValues, isGlobalKeywordValue, referenceRows, tokenValueFromClassName, withAdditionalRows } from "../_shared/tokenReferenceRows";
 import tables from "../_vocab/tables.generated.json";
 
@@ -165,9 +165,6 @@ const backgroundColorSourceHint = "bg-color:black bg-color:white";
 
 const backgroundColorExamplesNote = "Each example focuses on one authoring form: theme palette colors, opacity, CSS variables, raw CSS colors, arbitrary values, and special color behavior.";
 const backgroundColorReferenceNote = "Complete list of theme palette tokens, CSS color keywords, TeaCSS-supported input forms, and global keywords. Open when you need the full generated surface.";
-const backgroundColorReferenceScope = "data-bgcolor-token-reference";
-const backgroundColorReferenceCss = tokenReferenceNaturalColumnsCss(backgroundColorReferenceScope, 6);
-
 function BackgroundColorTokenReference() {
   const groups: RuleReferenceGroup[] = [
     ...backgroundColorPaletteGroups.palettes.map((group) => ({
@@ -194,7 +191,7 @@ function BackgroundColorTokenReference() {
     },
   ];
 
-  return <TokenReferenceGroups anchorPrefix="bg-color" css={backgroundColorReferenceCss} groupDataAttribute="data-family" groups={groups} scopeAttribute={backgroundColorReferenceScope} title={tokenReferenceTitles.themeTokens} />;
+  return <TokenReferenceGroups anchorPrefix="bg-color" groupDataAttribute="data-family" groups={groups} title={tokenReferenceTitles.themeTokens} />;
 }
 
 function BackgroundColorExamplesSection() {

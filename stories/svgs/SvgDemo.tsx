@@ -6,7 +6,7 @@ import { demoFrame, demoSampleGrid, LabeledSample } from "../_shared/DemoPrimiti
 import { type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
 import { groupPaletteRows } from "../_shared/PaletteReference";
 import type { RuleReferenceGroup } from "../_shared/RuleTokenGallery";
-import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceNaturalColumnsCss, tokenReferenceTitles } from "../_shared/StandardStorySections";
+import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
 import { BrowserGatedCssNote } from "../_shared/SupportNotes";
 import { globalKeywordValues, isGlobalKeywordValue, referenceRows, tokenValueFromClassName, withAdditionalRows } from "../_shared/tokenReferenceRows";
 import tables from "../_vocab/tables.generated.json";
@@ -130,7 +130,6 @@ function SvgColorTokenReference({ property, rows, target }: { property: SvgColor
     svgColorReferenceRow(property, "[#abc]/30", "color-mix(in oklab, #abc 30%, transparent)", `Applies TeaCSS opacity syntax to a bracketed arbitrary color for SVG ${target}.`),
   ];
   const globalKeywordRows: GeneratedGuidanceRow[] = globalKeywordValues.map((value) => svgColorReferenceRow(property, value, value, `Uses the CSS-wide ${value} keyword for SVG ${target}.`));
-  const scopeAttribute = `data-svg${dataKey(property)}-token-reference` as `data-${string}`;
   const groups: RuleReferenceGroup[] = [
     ...paletteGroups.palettes.map((group) => ({
       title: group.family,
@@ -156,7 +155,7 @@ function SvgColorTokenReference({ property, rows, target }: { property: SvgColor
     },
   ];
 
-  return <TokenReferenceGroups anchorPrefix={`svg-${property}`} css={tokenReferenceNaturalColumnsCss(scopeAttribute, 6)} groupDataAttribute="data-family" groups={groups} scopeAttribute={scopeAttribute} title={tokenReferenceTitles.themeTokens} />;
+  return <TokenReferenceGroups anchorPrefix={`svg-${property}`} groupDataAttribute="data-family" groups={groups} title={tokenReferenceTitles.themeTokens} />;
 }
 
 function svgReferenceGuidance(property: string, value: string) {

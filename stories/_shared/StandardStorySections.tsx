@@ -46,21 +46,6 @@ function dataAttribute(name: DataAttribute) {
   return { [name]: "" };
 }
 
-export function tokenReferenceNaturalColumnsCss(scopeAttribute: DataAttribute, columns: number) {
-  return `
-[${scopeAttribute}] .rr-token-list[data-token-columns] {
-  grid-template-columns: repeat(${columns}, max-content);
-}
-
-[${scopeAttribute}] .rr-token-list[data-token-columns] .rg-token {
-  max-width: none !important;
-  overflow-wrap: normal !important;
-  white-space: nowrap;
-  word-break: normal !important;
-}
-`;
-}
-
 export function CoreExampleGroups<TSample, TGroup extends CoreExampleGroup<TSample> = CoreExampleGroup<TSample>>({ groups, listAttribute, renderSamples, rowAttribute, sourceHint }: CoreExampleGroupsProps<TSample, TGroup>) {
   return (
     <section className={examplesStackClassName} aria-label="Examples">

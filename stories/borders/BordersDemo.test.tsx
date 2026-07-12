@@ -135,7 +135,7 @@ describe("Border demos", () => {
   it("formats border-color token reference like background-color while keeping directional forms", () => {
     const html = renderToStaticMarkup(<BorderColorDemo />);
 
-    expect(html.includes('data-bordercolor-token-reference=""')).toEqual(true);
+    expect(html.includes('data-bordercolor-token-reference=""')).toEqual(false);
     expect(html.includes('data-family="gray"')).toEqual(true);
     expect(html.includes('data-family="red"')).toEqual(true);
     expect(html.includes('data-token-columns="6"')).toEqual(true);
@@ -263,7 +263,7 @@ describe("Outline demos", () => {
   it("formats outline-color token reference like background-color", () => {
     const html = renderToStaticMarkup(<OutlineColorDemo />);
 
-    expect(html.includes('data-outlinecolor-token-reference=""')).toEqual(true);
+    expect(html.includes('data-outlinecolor-token-reference=""')).toEqual(false);
     expect(html.includes('data-family="gray"')).toEqual(true);
     expect(html.includes('data-family="red"')).toEqual(true);
     expect(html.includes('data-token-columns="6"')).toEqual(true);

@@ -6,7 +6,7 @@ import { type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGu
 import { groupPaletteRows } from "../_shared/PaletteReference";
 import { type RuleReferenceGroup, ruleFrame } from "../_shared/RuleTokenGallery";
 import { standardGeneratedReferenceRow } from "../_shared/StandardGeneratedSections";
-import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceNaturalColumnsCss, tokenReferenceTitles } from "../_shared/StandardStorySections";
+import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
 import { globalKeywordValues, isGlobalKeywordValue, referenceRows, rowsByValue, withAdditionalRows } from "../_shared/tokenReferenceRows";
 import tables from "../_vocab/tables.generated.json";
 
@@ -281,7 +281,6 @@ function FilterColorTokenReference({ property, rows }: { property: "flood-color"
     filterColorInputRow(property, "[#abc]/30", "color-mix(in oklab, #abc 30%, transparent)", `Applies TeaCSS opacity syntax to a bracketed arbitrary color for ${property}.`),
   ];
   const globalKeywordRows = globalKeywordValues.map((value) => filterColorInputRow(property, value, value, cascadeGuidance(property, value)));
-  const scopeAttribute = `data-${property.replace("-", "")}-token-reference` as `data-${string}`;
   const groups: RuleReferenceGroup[] = [
     ...paletteGroups.palettes.map((group) => ({
       title: group.family,
@@ -307,7 +306,7 @@ function FilterColorTokenReference({ property, rows }: { property: "flood-color"
     },
   ];
 
-  return <TokenReferenceGroups anchorPrefix={property} css={tokenReferenceNaturalColumnsCss(scopeAttribute, 6)} groupDataAttribute="data-family" groups={groups} scopeAttribute={scopeAttribute} title={tokenReferenceTitles.themeTokens} />;
+  return <TokenReferenceGroups anchorPrefix={property} groupDataAttribute="data-family" groups={groups} title={tokenReferenceTitles.themeTokens} />;
 }
 
 function floodOpacityGuidance(value: string) {
