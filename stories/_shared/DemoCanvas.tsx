@@ -21,7 +21,7 @@ const noteClassName = "m:0 font-size:[12.5px] line-height:[1.5] text-color:[colo
 const referenceLinkClassName = "text-color:$teacss-accent";
 const collapsibleSummaryClassName = "cursor:pointer text-color:$teacss-accent font-size:[13px] font-weight:7x outline-offset:3";
 const collapsibleTitleClassName = "font-weight:7x";
-const collapsibleNoteClassName = "m-t:1x m-x:0 m-b:0 max-w:[72ch] text-color:[color-mix(in_oklab,var(--color-foreground,#18181b)_55%,transparent)] font-size:[12.5px] font-weight:normal line-height:[1.45]";
+const collapsibleNoteClassName = "d:block m-t:1x m-x:0 m-b:0 max-w:[72ch] text-color:[color-mix(in_oklab,var(--color-foreground,#18181b)_55%,transparent)] font-size:[12.5px] font-weight:normal line-height:[1.45]";
 const collapsibleBodyClassName = "p-t:2x";
 function suppressTokenReferenceForDemoCheck() {
   // The server-side demo checker validates generated references from tables.generated.json.
@@ -91,7 +91,7 @@ export function CoreExamplesSection({ note = "Representative authored examples f
     <details open data-collapsible-reference="" data-examples-reference="open">
       <summary className={collapsibleSummaryClassName}>
         <span className={collapsibleTitleClassName}>Core examples</span>
-        <p className={collapsibleNoteClassName}>{note}</p>
+        <span className={collapsibleNoteClassName}>{note}</span>
       </summary>
       <div className={collapsibleBodyClassName} data-collapsible-body="" data-examples-reference-body="">
         <StandardExamplesContext.Provider value={{ suppressInlineReferences }}>
@@ -112,7 +112,7 @@ export function TokenReferenceSection({ note = "Complete list of theme tokens, C
     <details data-collapsible-reference="" data-token-reference="collapsed">
       <summary className={collapsibleSummaryClassName}>
         <span className={collapsibleTitleClassName}>Token reference</span>
-        <p className={collapsibleNoteClassName}>{note}</p>
+        <span className={collapsibleNoteClassName}>{note}</span>
       </summary>
       <div className={collapsibleBodyClassName} data-collapsible-body="" data-token-reference-body="">
         {children}

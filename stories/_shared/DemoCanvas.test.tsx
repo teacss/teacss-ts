@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { DemoCanvas, DemoSection } from "./DemoCanvas";
+import { DemoCanvas, DemoCanvasWithReference, DemoSection } from "./DemoCanvas";
 
 describe("DemoCanvas", () => {
   it("uses TeaCSS utilities for shared layout without injected styles", () => {
@@ -15,5 +15,20 @@ describe("DemoCanvas", () => {
     expect(html.includes("grid-columns:[minmax(220px,0.8fr)_minmax(280px,1.2fr)]")).toEqual(true);
     expect(html.includes("grid-columns:[minmax(0,1fr)]@max-[760px]")).toEqual(true);
     expect(html.includes("border-t-width:0@first")).toEqual(true);
+  });
+
+  it("keeps collapsible summaries valid phrasing content", () => {
+    const html = renderToStaticMarkup(
+      <DemoCanvasWithReference title="padding" intro="Learn padding." examplesNote="Compare the core examples." reference={<div>reference</div>} referenceNote="Look up every token.">
+        <DemoSection label="p:4">sample</DemoSection>
+      </DemoCanvasWithReference>,
+    );
+    const summaries = html.match(/<summary[\s\S]*?<\/summary>/g);
+
+    expect(summaries?.length).toEqual(2);
+    expect(summaries?.[0]?.includes("<p")).toEqual(false);
+    expect(summaries?.[1]?.includes("<p")).toEqual(false);
+    expect(summaries?.[0]?.includes("Compare the core examples.")).toEqual(true);
+    expect(summaries?.[1]?.includes("Look up every token.")).toEqual(true);
   });
 });
