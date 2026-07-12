@@ -1,8 +1,8 @@
-import type { CSSProperties, ReactNode } from "react";
+import type { ReactNode } from "react";
 import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
-import { demoSampleGrid as exampleGrid } from "../_shared/DemoPrimitives";
+import { demoSampleGridClassName } from "../_shared/DemoPrimitives";
 import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
-import { type RuleReferenceGroup, ruleFrame, ruleMono } from "../_shared/RuleTokenGallery";
+import { type RuleReferenceGroup, ruleFrameClassName } from "../_shared/RuleTokenGallery";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
 import { BrowserGatedCssNote } from "../_shared/SupportNotes";
 import { isGlobalKeywordValue, referenceRows } from "../_shared/tokenReferenceRows";
@@ -12,13 +12,13 @@ type FontSampleRow = {
   className: string;
   sample: ReactNode;
   sampleClassName?: string;
-  style?: CSSProperties;
 };
 
 const fontsTable = tables.fonts as GeneratedVocabTable;
-const frame: CSSProperties = { ...ruleFrame, padding: 8, margin: 0 };
-const sampleStyle: CSSProperties = { ...frame, minWidth: 180, boxSizing: "border-box" };
-const numericSample: CSSProperties = { fontFamily: "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" };
+const fontSampleClassName = `${ruleFrameClassName} box-sizing:border min-w:[180px] max-w:full m:0 p:2x`;
+const fontSampleTokenClassName = "d:block m-b:1x text-color:teal-700 font-family:mono font-size:[12px] overflow-wrap:anywhere word-break:break-word";
+const fontCapabilityNoteClassName = "m-t:2x m-x:0 m-b:0 max-w:[680px] font-size:[13px] line-height:[1.5] text-color:[color-mix(in_oklab,currentColor_72%,transparent)]";
+const numericComparisonClassName = "d:inline-grid gap:[2px] min-w:[8ch] text-align:right font-family:serif font-size:[22px] line-height:[1.15]";
 
 function fontSizeGuidance(value: string) {
   if (/^[1-9]x$/.test(value)) return `Uses TeaCSS type scale step ${value}; larger steps create stronger text hierarchy.`;
@@ -198,10 +198,27 @@ function fontPaletteGuidance(value: string) {
   return "Uses a CSS variable for a palette keyword, named palette, or palette-mix() value.";
 }
 
+function FontCapabilityNote({ children }: { children: ReactNode }) {
+  return (
+    <p data-support="font-gated" className={fontCapabilityNoteClassName}>
+      Font-gated result: {children} A valid computed value can still leave the glyphs unchanged.
+    </p>
+  );
+}
+
+function NumericComparison() {
+  return (
+    <span data-numeric-comparison="" className={numericComparisonClassName}>
+      <span>1,111.11</span>
+      <span>8,888.88</span>
+    </span>
+  );
+}
+
 function FontSample({ row }: { row: FontSampleRow }) {
   return (
-    <p data-font-sample={row.className} className={row.sampleClassName ?? row.className} style={{ ...sampleStyle, ...row.style }}>
-      <code style={{ display: "block", marginBottom: 4, color: "#0f766e", fontFamily: ruleMono, fontSize: 12 }}>{row.className}</code>
+    <p data-font-sample={row.className} className={`${row.sampleClassName ?? row.className} ${fontSampleClassName}`}>
+      <code className={fontSampleTokenClassName}>{row.className}</code>
       {row.sample}
     </p>
   );
@@ -274,7 +291,7 @@ function FontExamplesSection({ label, note, samples }: { label: string; note: Re
       groups={groups}
       listAttribute="data-fonts-example-list"
       renderSamples={(group) => (
-        <div style={exampleGrid}>
+        <div className={demoSampleGridClassName}>
           {group.samples.map((row) => (
             <FontSample key={row.className} row={row} />
           ))}
@@ -349,7 +366,7 @@ export function FontStretchDemo() {
 
 export function FontVariantNumericDemo() {
   const samples: FontSampleRow[] = [
-    { className: "font-variant-numeric:tabular-nums", sample: "1234567890", style: numericSample },
+    { className: "font-variant-numeric:tabular-nums", sampleClassName: "font-variant-numeric:tabular-nums font-family:serif", sample: <NumericComparison /> },
     { className: "font-variant-numeric:oldstyle-nums", sample: "0123456789" },
     { className: "font-variant-numeric:slashed-zero", sample: "0 vs O" },
     { className: "font-variant-numeric:diagonal-fractions", sample: "1/2 3/4" },
@@ -377,9 +394,9 @@ export function FontSmoothingDemo() {
 
 export function FontFeatureSettingsDemo() {
   const samples: FontSampleRow[] = [
-    { className: 'font-feature:["liga"_1]', sample: "office film ligatures" },
-    { className: 'font-feature:["smcp"]', sample: "small caps feature" },
-    { className: 'font-feature:["tnum"]', sample: "1234567890", style: numericSample },
+    { className: 'font-feature:["liga"_1]', sampleClassName: 'font-feature:["liga"_1] font-family:serif font-size:[24px]', sample: "office affine ffi fi fl" },
+    { className: 'font-feature:["smcp"]', sampleClassName: 'font-feature:["smcp"] font-family:serif font-size:[24px]', sample: "Small caps feature" },
+    { className: 'font-feature:["tnum"]', sampleClassName: 'font-feature:["tnum"] font-family:serif', sample: <NumericComparison /> },
   ];
   return (
     <FontGuidedDemo
@@ -390,7 +407,9 @@ export function FontFeatureSettingsDemo() {
       note="Prefer higher-level font-variant utilities when they exist; use feature tags for precise OpenType control."
       guidance={fontFeatureGuidance}
       samples={samples}
-    />
+    >
+      <FontCapabilityNote>The active font must contain the requested liga, smcp, or tnum feature; CSS syntax support alone does not provide those glyphs.</FontCapabilityNote>
+    </FontGuidedDemo>
   );
 }
 
@@ -573,10 +592,10 @@ export function FontVariantEmojiDemo() {
 
 export function FontVariationSettingsDemo() {
   const samples: FontSampleRow[] = [
-    { className: "font-variation:normal", sample: "normal axes" },
-    { className: 'font-variation:["wght"_300]', sample: "variable weight 300" },
-    { className: 'font-variation:["wght"_700]', sample: "variable weight 700" },
-    { className: 'font-variation:["opsz"_48]', sample: "optical size 48" },
+    { className: "font-variation:normal", sampleClassName: "font-variation:normal font-family:sans font-size:[24px]", sample: "normal axes" },
+    { className: 'font-variation:["wght"_300]', sampleClassName: 'font-variation:["wght"_300] font-family:sans font-size:[24px]', sample: "variable weight 300" },
+    { className: 'font-variation:["wght"_700]', sampleClassName: 'font-variation:["wght"_700] font-family:sans font-size:[24px]', sample: "variable weight 700" },
+    { className: 'font-variation:["opsz"_48]', sampleClassName: 'font-variation:["opsz"_48] font-family:sans font-size:[24px]', sample: "optical size 48" },
   ];
   return (
     <FontGuidedDemo
@@ -587,23 +606,25 @@ export function FontVariationSettingsDemo() {
       note="Prefer higher-level size, weight, or stretch classes when they express the same intent."
       guidance={fontVariationGuidance}
       samples={samples}
-    />
+    >
+      <FontCapabilityNote>The active font must be variable and expose the requested wght or opsz axis; an unsupported axis is ignored by that font.</FontCapabilityNote>
+    </FontGuidedDemo>
   );
 }
 
 export function FontKerningDemo() {
   const samples: FontSampleRow[] = [
-    { className: "font-kerning:auto", sample: "AVATAR To Wave", style: { fontSize: 28 } },
-    { className: "font-kerning:none", sample: "AVATAR To Wave", style: { fontSize: 28 } },
-    { className: "font-kerning:normal", sample: "AVATAR To Wave", style: { fontSize: 28 } },
+    { className: "font-kerning:auto", sample: "AVATAR To Wave", sampleClassName: "font-kerning:auto font-family:serif font-size:[28px]" },
+    { className: "font-kerning:none", sample: "AVATAR To Wave", sampleClassName: "font-kerning:none font-family:serif font-size:[28px]" },
+    { className: "font-kerning:normal", sample: "AVATAR To Wave", sampleClassName: "font-kerning:normal font-family:serif font-size:[28px]" },
   ];
   return <FontGuidedDemo title="font-kerning" intro="Font kerning controls whether the font's kerning pairs are applied." property="font-kerning" label="font-kerning:" note="Kerning differences are easiest to see in large text with pairs such as AV or To." guidance={fontKerningGuidance} samples={samples} />;
 }
 
 export function FontOpticalSizingDemo() {
   const samples: FontSampleRow[] = [
-    { className: "font-optical-sizing:auto", sample: "Optical sizing auto", style: { fontSize: 32 } },
-    { className: "font-optical-sizing:none", sample: "Optical sizing none", style: { fontSize: 32 } },
+    { className: "font-optical-sizing:auto", sample: "Optical sizing auto", sampleClassName: "font-optical-sizing:auto font-family:serif font-size:[32px]" },
+    { className: "font-optical-sizing:none", sample: "Optical sizing none", sampleClassName: "font-optical-sizing:none font-family:serif font-size:[32px]" },
   ];
   return (
     <FontGuidedDemo title="font-optical-sizing" intro="Font optical sizing controls whether a variable font adapts to the rendered size." property="font-optical-sizing" label="font-optical-sizing:" note="The effect depends on fonts with an optical-size axis." guidance={fontOpticalSizingGuidance} samples={samples} />
@@ -612,9 +633,9 @@ export function FontOpticalSizingDemo() {
 
 export function FontSizeAdjustDemo() {
   const samples: FontSampleRow[] = [
-    { className: "font-size-adjust:none", sample: "unadjusted fallback", style: { fontFamily: "Times, serif" } },
-    { className: "font-size-adjust:0.5", sample: "x-height held at 0.5", style: { fontFamily: "Times, serif" } },
-    { className: "font-size-adjust:from-font", sample: "metric from font", style: { fontFamily: "Times, serif" } },
+    { className: "font-size-adjust:none", sample: "unadjusted fallback", sampleClassName: "font-size-adjust:none font-family:serif" },
+    { className: "font-size-adjust:0.5", sample: "x-height held at 0.5", sampleClassName: "font-size-adjust:0.5 font-family:serif" },
+    { className: "font-size-adjust:from-font", sample: "metric from font", sampleClassName: "font-size-adjust:from-font font-family:serif" },
   ];
   return (
     <FontGuidedDemo
