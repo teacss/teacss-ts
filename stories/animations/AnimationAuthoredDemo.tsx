@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
 import { LabeledSample } from "../_shared/DemoPrimitives";
 import { BrowserGatedCssNote } from "../_shared/SupportNotes";
-import { type AnimationDemoRow, type AnimationExampleGroup, AnimationStoryCanvas, animationGlobalKeywordRows, animationReferenceRow, animationRows } from "./animationGuidance";
+import { type AnimationDemoRow, type AnimationExampleGroup, AnimationReplayGroup, AnimationStoryCanvas, animationGlobalKeywordRows, animationReferenceRow, animationRows, animationSampleReplayKey } from "./animationGuidance";
 
 const frame = { outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)", background: "color-mix(in oklab, currentColor 3%, transparent)", padding: 10 } as const;
 const muted = "color-mix(in oklab, currentColor 58%, transparent)";
@@ -100,18 +100,26 @@ export function KeyframesDemo() {
       title: "Theme keyframes",
       note: "Use keyframes:<name> to emit a reusable @keyframes block, then pair it with animation-name and timing longhands when you need manual composition.",
       samples: [
-        <MotionStage key="spin" className="keyframes:spin" label="named keyframes">
-          <MotionBox className="keyframes:spin animation-name:spin animation-duration:1000 animation-timing:linear animation-iteration:infinite">spin</MotionBox>
-        </MotionStage>,
-        <MotionStage key="pulse" className="keyframes:pulse" label="opacity pulse">
-          <MotionBox className="keyframes:pulse animation-name:pulse animation-duration:1000 animation-iteration:infinite">pulse</MotionBox>
-        </MotionStage>,
-        <MotionStage key="slide" className="keyframes:slide-in-up" label="entrance motion">
-          <MotionBox className="keyframes:slide-in-up animation-name:slide-in-up animation-duration:700 animation-fill:both">slide</MotionBox>
-        </MotionStage>,
-        <MotionStage key="fade" className="keyframes:fade-in" label="fade motion">
-          <MotionBox className="keyframes:fade-in animation-name:fade-in animation-duration:700 animation-fill:both">fade</MotionBox>
-        </MotionStage>,
+        <AnimationReplayGroup key="keyframes-replay" replayableCount={2}>
+          {(replayRun) => [
+            <MotionStage key="spin" className="keyframes:spin" label="named keyframes">
+              <MotionBox className="keyframes:spin animation-name:spin animation-duration:1000 animation-timing:linear animation-iteration:infinite animation-play:paused@motion-reduce">spin</MotionBox>
+            </MotionStage>,
+            <MotionStage key="pulse" className="keyframes:pulse" label="opacity pulse">
+              <MotionBox className="keyframes:pulse animation-name:pulse animation-duration:1000 animation-iteration:infinite animation-play:paused@motion-reduce">pulse</MotionBox>
+            </MotionStage>,
+            <MotionStage key="slide" className="keyframes:slide-in-up" label="entrance motion">
+              <MotionBox key={animationSampleReplayKey("keyframes:slide-in-up", true, replayRun)} className="keyframes:slide-in-up animation-name:slide-in-up animation-duration:700 animation-fill:both animation-play:paused@motion-reduce">
+                slide
+              </MotionBox>
+            </MotionStage>,
+            <MotionStage key="fade" className="keyframes:fade-in" label="fade motion">
+              <MotionBox key={animationSampleReplayKey("keyframes:fade-in", true, replayRun)} className="keyframes:fade-in animation-name:fade-in animation-duration:700 animation-fill:both animation-play:paused@motion-reduce">
+                fade
+              </MotionBox>
+            </MotionStage>,
+          ]}
+        </AnimationReplayGroup>,
       ],
     },
   ];

@@ -1,31 +1,11 @@
-import type { CSSProperties, ReactNode } from "react";
+import type { ReactNode } from "react";
 import { LabeledSample } from "../_shared/DemoPrimitives";
-import { type AnimationDemoRow, type AnimationExampleGroup, AnimationStoryCanvas, animationGlobalKeywordRows, animationReferenceRow, animationRows } from "./animationGuidance";
+import { type AnimationDemoRow, type AnimationExampleGroup, AnimationReplayGroup, AnimationStoryCanvas, animationGlobalKeywordRows, animationReferenceRow, animationRows, animationSampleReplayKey } from "./animationGuidance";
 
 export { AnimationRangeDemo, AnimationRangeEndDemo, AnimationRangeStartDemo, AnimationTimelineDemo } from "./AnimationAuthoredDemo";
 
-const box: CSSProperties = {
-  width: 56,
-  height: 56,
-  display: "grid",
-  placeItems: "center",
-  color: "#fff",
-  background: "#0f766e",
-  borderRadius: 8,
-  fontFamily: "ui-monospace, monospace",
-  fontSize: 12,
-  fontWeight: 700,
-};
-
-const stage: CSSProperties = {
-  display: "grid",
-  placeItems: "center",
-  minHeight: 92,
-  minWidth: 132,
-  outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)",
-  background: "color-mix(in oklab, currentColor 3%, transparent)",
-  overflow: "hidden",
-};
+const animationStageClassName = "d:grid place-items:center min-h:[92px] min-w:[132px] outline outline-width:1 outline-color:[color-mix(in_oklab,currentColor_13%,transparent)] bg-color:[color-mix(in_oklab,currentColor_3%,transparent)] overflow:hidden";
+const animationBoxClassName = "d:grid place-items:center w:[56px] h:[56px] text-color:white bg-color:teal-700 radius:2x font-family:mono font-size:[12px] font-weight:7x animation-play:paused@motion-reduce";
 
 const sampleText = (className: string) => {
   const colonIndex = className.indexOf(":");
@@ -62,20 +42,29 @@ const animationIterationSupportedRows = [
 const animationCompositionSupportedRows = [animationReferenceRow("animation-composition:$value", "animation-composition:var(--value);", "Reads animation-composition from a value-side CSS variable.")] as const;
 
 function AnimationSamples({ rows }: { rows: readonly AnimationDemoRow[] }) {
+  const previewRows = rows.filter((row) => row.preview);
+  const replayableCount = previewRows.filter((row) => row.replayable).length;
+
   return (
-    <>
-      {rows
-        .filter((row) => row.preview)
-        .map((row) => (
+    <AnimationReplayGroup replayableCount={replayableCount}>
+      {(replayRun) =>
+        previewRows.map((row) => (
           <LabeledSample key={row.className} label={row.className}>
-            <div style={{ ...stage, ...row.sampleStyle }}>
-              <div className={row.sampleClassName ?? row.className} style={box}>
+            <div className={animationStageClassName} style={row.sampleStyle}>
+              <div
+                key={animationSampleReplayKey(row.className, Boolean(row.replayable), replayRun)}
+                className={`${row.sampleClassName ?? row.className} ${animationBoxClassName}`}
+                data-animation-replayable={row.replayable ? "" : undefined}
+                data-animation-replay-stable={row.replayable ? undefined : ""}
+                data-animation-run={row.replayable ? replayRun : undefined}
+              >
                 {row.sampleLabel ?? sampleText(row.className)}
               </div>
             </div>
           </LabeledSample>
-        ))}
-    </>
+        ))
+      }
+    </AnimationReplayGroup>
   );
 }
 
@@ -143,8 +132,8 @@ export function AnimationDemo() {
     { className: "animation:ping", guidance: "Scales outward and fades, useful for attention rings or live indicators.", sampleLabel: "ping" },
     { className: "animation:pulse", guidance: "Fades opacity in and out for subtle loading or attention states.", sampleLabel: "pulse" },
     { className: "animation:bounce", guidance: "Moves up and down repeatedly; useful when the motion itself should call attention.", sampleLabel: "bounce" },
-    { className: "animation:flash", guidance: "Flashes opacity on and off once, a stronger attention-seeking motion.", sampleLabel: "flash" },
-    { className: "animation:heart-beat", guidance: "Uses a named keyframes preset with a custom duration and easing from the theme.", sampleLabel: "heart" },
+    { className: "animation:flash", guidance: "Flashes opacity on and off once, a stronger attention-seeking motion.", replayable: true, sampleLabel: "flash" },
+    { className: "animation:heart-beat", guidance: "Uses a named keyframes preset with a custom duration and easing from the theme.", replayable: true, sampleLabel: "heart" },
   ]);
   return (
     <AnimationGuidedDemo
@@ -212,12 +201,12 @@ export function AnimationDurationDemo() {
 
 export function AnimationDelayDemo() {
   const rows = animationRows("animation-delay", [
-    { className: "animation-delay:0", sampleClassName: "animation:flash animation-delay:0 animation-duration:1000", guidance: "The baseline: the first animation cycle starts immediately.", sampleLabel: "0" },
-    { className: "animation-delay:200", sampleClassName: "animation:flash animation-delay:200 animation-duration:1000", guidance: "A tiny stagger for sequencing small UI pieces.", sampleLabel: "200" },
-    { className: "animation-delay:300", sampleClassName: "animation:flash animation-delay:300 animation-duration:1000", guidance: "A short but noticeable wait before the first cycle starts.", sampleLabel: "300" },
-    { className: "animation-delay:500", sampleClassName: "animation:flash animation-delay:500 animation-duration:1000", guidance: "Half a second; useful when staged motion should clearly follow earlier content.", sampleLabel: "500" },
-    { className: "animation-delay:700", sampleClassName: "animation:flash animation-delay:700 animation-duration:1000", guidance: "A slower stagger for choreographed sequences.", sampleLabel: "700" },
-    { className: "animation-delay:1000", sampleClassName: "animation:flash animation-delay:1000 animation-duration:1000", guidance: "Waits a full second before the first cycle; use sparingly.", sampleLabel: "1000" },
+    { className: "animation-delay:0", sampleClassName: "animation:flash animation-delay:0 animation-duration:1000", guidance: "The baseline: the first animation cycle starts immediately.", replayable: true, sampleLabel: "0" },
+    { className: "animation-delay:200", sampleClassName: "animation:flash animation-delay:200 animation-duration:1000", guidance: "A tiny stagger for sequencing small UI pieces.", replayable: true, sampleLabel: "200" },
+    { className: "animation-delay:300", sampleClassName: "animation:flash animation-delay:300 animation-duration:1000", guidance: "A short but noticeable wait before the first cycle starts.", replayable: true, sampleLabel: "300" },
+    { className: "animation-delay:500", sampleClassName: "animation:flash animation-delay:500 animation-duration:1000", guidance: "Half a second; useful when staged motion should clearly follow earlier content.", replayable: true, sampleLabel: "500" },
+    { className: "animation-delay:700", sampleClassName: "animation:flash animation-delay:700 animation-duration:1000", guidance: "A slower stagger for choreographed sequences.", replayable: true, sampleLabel: "700" },
+    { className: "animation-delay:1000", sampleClassName: "animation:flash animation-delay:1000 animation-duration:1000", guidance: "Waits a full second before the first cycle; use sparingly.", replayable: true, sampleLabel: "1000" },
   ]);
   return (
     <AnimationGuidedDemo
@@ -260,9 +249,9 @@ export function AnimationDirectionDemo() {
 export function AnimationIterationCountDemo() {
   const rows = animationRows("animation-iteration-count", [
     { className: "animation-iteration:infinite", sampleClassName: "animation:ping animation-iteration:infinite", guidance: "Loops forever until another class or state stops it.", sampleLabel: "inf" },
-    { className: "animation-iteration:1", sampleClassName: "animation:ping animation-iteration:1", guidance: "Runs once, then stops after the final cycle.", sampleLabel: "1" },
-    { className: "animation-iteration:2", sampleClassName: "animation:ping animation-iteration:2", guidance: "Runs twice; useful for a bounded attention cue.", sampleLabel: "2" },
-    { className: "animation-iteration:3", sampleClassName: "animation:ping animation-iteration:3", guidance: "Runs three cycles, then stops.", sampleLabel: "3" },
+    { className: "animation-iteration:1", sampleClassName: "animation:ping animation-iteration:1", guidance: "Runs once, then stops after the final cycle.", replayable: true, sampleLabel: "1" },
+    { className: "animation-iteration:2", sampleClassName: "animation:ping animation-iteration:2", guidance: "Runs twice; useful for a bounded attention cue.", replayable: true, sampleLabel: "2" },
+    { className: "animation-iteration:3", sampleClassName: "animation:ping animation-iteration:3", guidance: "Runs three cycles, then stops.", replayable: true, sampleLabel: "3" },
   ]);
   return (
     <AnimationGuidedDemo
@@ -302,10 +291,10 @@ export function AnimationPlayStateDemo() {
 
 export function AnimationFillModeDemo() {
   const rows = animationRows("animation-fill-mode", [
-    { className: "animation-fill:none", sampleClassName: "keyframes:fade-in animation-name:fade-in animation-duration:1000 animation-iteration:1 animation-fill:none", guidance: "The element does not keep keyframe styles before or after playback.", sampleLabel: "none" },
-    { className: "animation-fill:forwards", sampleClassName: "keyframes:fade-in animation-name:fade-in animation-duration:1000 animation-iteration:1 animation-fill:forwards", guidance: "After the animation ends, the final keyframe styles remain applied.", sampleLabel: "forward" },
-    { className: "animation-fill:backwards", sampleClassName: "keyframes:fade-in animation-name:fade-in animation-duration:1000 animation-delay:500 animation-fill:backwards", guidance: "Before the animation starts, the first keyframe styles apply during the delay.", sampleLabel: "back" },
-    { className: "animation-fill:both", sampleClassName: "keyframes:fade-in animation-name:fade-in animation-duration:1000 animation-delay:500 animation-fill:both", guidance: "Combines backwards before playback and forwards after playback.", sampleLabel: "both" },
+    { className: "animation-fill:none", sampleClassName: "keyframes:fade-in animation-name:fade-in animation-duration:1000 animation-iteration:1 animation-fill:none", guidance: "The element does not keep keyframe styles before or after playback.", replayable: true, sampleLabel: "none" },
+    { className: "animation-fill:forwards", sampleClassName: "keyframes:fade-in animation-name:fade-in animation-duration:1000 animation-iteration:1 animation-fill:forwards", guidance: "After the animation ends, the final keyframe styles remain applied.", replayable: true, sampleLabel: "forward" },
+    { className: "animation-fill:backwards", sampleClassName: "keyframes:fade-in animation-name:fade-in animation-duration:1000 animation-delay:500 animation-fill:backwards", guidance: "Before the animation starts, the first keyframe styles apply during the delay.", replayable: true, sampleLabel: "back" },
+    { className: "animation-fill:both", sampleClassName: "keyframes:fade-in animation-name:fade-in animation-duration:1000 animation-delay:500 animation-fill:both", guidance: "Combines backwards before playback and forwards after playback.", replayable: true, sampleLabel: "both" },
   ]);
   return (
     <AnimationGuidedDemo
