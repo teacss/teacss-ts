@@ -22,10 +22,11 @@ function hasTwoTopLevelValues(value: string) {
     }
   }
 
-  return count + Number(inValue) === 2;
+  if (inValue) count++;
+  return count === 2;
 }
 
-const scrollbarColor = ([, value]: RegExpMatchArray, { theme }: RuleContext<Theme>) => {
+function scrollbarColor([, value]: RegExpMatchArray, { theme }: RuleContext<Theme>) {
   if (value === "auto" || h.global(value) != null) return { "scrollbar-color": value };
 
   const cssVar = h.cssvar(value);
@@ -35,15 +36,15 @@ const scrollbarColor = ([, value]: RegExpMatchArray, { theme }: RuleContext<Them
   const color = resolveStopColor(value, theme);
   if (color == null || !hasTwoTopLevelValues(color)) return undefined;
   return { "scrollbar-color": color };
-};
+}
 
-const scrollbarHalf =
-  (part: "thumb" | "track") =>
-  ([, value]: RegExpMatchArray, { theme }: RuleContext<Theme>) => {
+function scrollbarHalf(part: "thumb" | "track") {
+  return ([, value]: RegExpMatchArray, { theme }: RuleContext<Theme>) => {
     const color = resolveStopColor(value, theme);
     if (color == null) return undefined;
     return { [`--T-scrollbar-${part}`]: color, "scrollbar-color": SCROLLBAR_COLOR_COMPOSITE };
   };
+}
 
 export const scrollbars: Rule<Theme>[] = [
   ...makeStaticRules("scrollbar-width", ["auto", "thin", "none", ...globalKeywords]),
