@@ -142,7 +142,7 @@ describe("Gradient assembly demos", () => {
   it("renders the fixed-family mask-gradient page after border-gradient", () => {
     const html = renderToStaticMarkup(<MaskGradientDemo />);
 
-    expect(countOccurrences(html, 'data-mask-gradient-example-row=""')).toEqual(3);
+    expect(countOccurrences(html, 'data-mask-gradient-example-row=""')).toEqual(7);
     expect(html.includes(">mask-gradient</h2>")).toEqual(true);
     expect(html.includes('data-reference-group="mask-gradient-types"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="fixed-family-gradient-types"')).toEqual(true);
@@ -179,6 +179,24 @@ describe("Gradient assembly demos", () => {
     expect(html.includes("mask-g-conic-pivot:center")).toEqual(true);
     expect(html.includes("mask-g-linear-5-position:50%")).toEqual(true);
     expect(html.includes("mask-g-conic-5-angle:180deg")).toEqual(true);
+    expect(html.includes("Single family activators")).toEqual(true);
+    expect(html.includes("Family combinations")).toEqual(true);
+    expect(html.includes("Shared g-* fallback")).toEqual(true);
+    expect(html.includes("Mask-surface overrides")).toEqual(true);
+    expect(html.includes("Family component overrides")).toEqual(true);
+    expect(html.includes("Family stop overrides")).toEqual(true);
+    expect(html.includes("Activation and source boundaries")).toEqual(true);
+    expect(html.includes("mask-g:radial mask-g:conic")).toEqual(true);
+    expect(html.includes("g-to:$to|[to_right]")).toEqual(true);
+    expect(html.includes("mask-g-angle:$angle|45deg")).toEqual(true);
+    expect(html.includes("mask-g-linear-3-color:black")).toEqual(true);
+    expect(html.includes("mask-g-linear-2-position:12.5%")).toEqual(true);
+    expect(html.includes("mask-g-linear-9-position:100%")).toEqual(true);
+    expect(html.includes("mask-g-radial-6-position:60%")).toEqual(true);
+    expect(html.includes("mask-g-conic-2-angle:45deg")).toEqual(true);
+    expect(html.includes("mask-g-conic-7-angle:270deg")).toEqual(true);
+    expect(html.includes("mask-g-conic-8-angle:315deg")).toEqual(true);
+    expect(html.includes("mask-image:[radial-gradient(circle,black,transparent)]")).toEqual(true);
     expect(html.includes('data-token="mask-g:repeating-linear"')).toEqual(false);
     expect(html.includes("mask-g-linear-0-color:")).toEqual(false);
   });

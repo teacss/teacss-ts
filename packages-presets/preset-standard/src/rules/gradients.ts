@@ -47,7 +47,7 @@ function makeGradientProperties(): CSSValueInput[] {
     }
   }
 
-  return [...names].map((name) => defineProperty(name)).concat(MASK_GRADIENT_TYPES.map((family) => defineProperty(`--T-g-mask-${family}-layer`, { initialValue: MASK_NEUTRAL_LAYER })));
+  return [...names].map((name) => defineProperty(name)).concat(MASK_GRADIENT_TYPES.map((family) => defineProperty(`--T-g-mask-${family}`, { initialValue: MASK_NEUTRAL_LAYER })));
 }
 
 function kindOf(type: GradientType): GradientKind {
@@ -57,6 +57,8 @@ function kindOf(type: GradientType): GradientKind {
 }
 
 function scopedName(scope: GradientSurface, name: string): string {
+  if (scope === "mask" && name === "linear") return "--T-g-mask-linear-direction";
+  if (scope === "mask" && name === "conic") return "--T-g-mask-conic-start";
   return `--T-g-${scope}-${name}`;
 }
 
@@ -141,9 +143,9 @@ function maskFamilyGradientValue(family: MaskGradientType): string {
 
 function generatedMaskSource(family: MaskGradientType): (CSSValueInput | string)[] {
   const css: CSSObject = {
-    "mask-image": MASK_GRADIENT_TYPES.map((type) => `var(--T-g-mask-${type}-layer,${MASK_NEUTRAL_LAYER})`).join(", "),
+    "mask-image": MASK_GRADIENT_TYPES.map((type) => `var(--T-g-mask-${type},${MASK_NEUTRAL_LAYER})`).join(", "),
     "mask-composite": "intersect",
-    [`--T-g-mask-${family}-layer`]: maskFamilyGradientValue(family),
+    [`--T-g-mask-${family}`]: maskFamilyGradientValue(family),
   };
   return [css, ...allGradientProps];
 }

@@ -2,7 +2,7 @@
 
 Status: accepted and implemented in v00.60.
 
-`mask-g:linear`, `mask-g:radial`, and `mask-g:conic` share one fixed `linear → radial → conic` mask-image stack. Each activator writes only its family layer, inactive slots use an opaque neutral gradient, and the three slots intersect through `mask-composite:intersect`.
+`mask-g:linear`, `mask-g:radial`, and `mask-g:conic` share one fixed `linear → radial → conic` mask-image stack. Each activator writes only its family variable (`--T-g-mask-linear`, `--T-g-mask-radial`, or `--T-g-mask-conic`), inactive slots use an opaque neutral gradient, and the three slots intersect through `mask-composite:intersect`.
 
 Family-local components and stops use `mask-g-linear-*`, `mask-g-radial-*`, and `mask-g-conic-*`. Their value fallback order is family → mask surface → shared → default. Linear/radial stops expose color and position; conic stops expose color and angle; indexes are `1…9` and a family-local `none` disables one stop.
 

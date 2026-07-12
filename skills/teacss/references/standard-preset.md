@@ -40,13 +40,14 @@ context-dependent guessing.
 
 ## Generated Gradients
 
-Use `bg-g:*`, `border-g:*`, or `mask-g:*` to select a single generated gradient for that surface. Gradient state has one shared layer and three surface override layers:
+Use `bg-g:*` or `border-g:*` to select one generated gradient for that surface. Use additive `mask-g:*` activators to enable one or more families in the fixed mask stack. Gradient state has shared, surface, and mask-family scopes:
 
 ```txt
 g-*          shared by background, border, and mask
 bg-g-*       background override
 border-g-*   border override
 mask-g-*     mask override
+mask-g-<family>-*  mask family override
 ```
 
 The colon immediately after `g` selects a type (`mask-g:linear`); a dash after `g` starts a surface override (`mask-g-angle:45deg` or `mask-g-5:none`). Background and border accept linear, radial, conic, and their repeating variants. Mask accepts only linear, radial, and conic.
