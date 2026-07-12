@@ -1,6 +1,6 @@
 import { Children, Fragment, isValidElement, type ReactNode } from "react";
 import { DemoCanvasWithReference, DemoSection } from "../_shared/DemoCanvas";
-import { demoChip, demoFrame } from "../_shared/DemoPrimitives";
+import { demoChip, demoFrame, demoFrameClassName } from "../_shared/DemoPrimitives";
 import { cascadeGuidance, type GeneratedVocabTable } from "../_shared/generatedGuidance";
 import { rulePreviewRow } from "../_shared/RuleTokenGallery";
 import { StandardGeneratedTokenReference, standardGeneratedRows } from "../_shared/StandardGeneratedSections";
@@ -10,6 +10,10 @@ import tables from "../_vocab/tables.generated.json";
 
 const frame = demoFrame;
 const chip = { ...demoChip, padding: "6px 10px", background: "#fff" } as const;
+const accentComparisonClassName = "d:grid gap:2x";
+const accentGroupClassName = `${demoFrameClassName} d:flex flex-wrap:wrap gap:[10px_16px] align-items:center min-w:0 m:0 border-width:0`;
+const accentLegendClassName = "p:0 m-b:1x font-family:mono font-size:[12.5px] font-weight:7x text-color:$teacss-accent";
+const accentControlClassName = "d:inline-flex gap:[6px] align-items:center min-w:0";
 export const adjustmentsTable = { ...tables.adjustments, ...tables.navigations } as GeneratedVocabTable;
 const adjustmentExamplesCss = `
 [data-adjustment-example-samples] {
@@ -369,27 +373,27 @@ export function CursorDemo() {
 export function AccentColorDemo() {
   return (
     <InteractivityCanvas title="accent-color" intro="Tints native form controls without restyling them from scratch." property="accent-color" label="accent-color:" note="Accent color accepts TeaCSS palette values plus transparent, currentColor, black, and white. It affects native form controls that expose an accent.">
-      <div style={{ display: "grid", gap: 8 }}>
-        <div style={{ ...frame, display: "flex", gap: 16, alignItems: "center" }}>
-          <span style={{ minWidth: 92, fontFamily: "ui-monospace, monospace", color: "#0f766e" }}>teal-500</span>
-          <label style={{ display: "flex", gap: 6, alignItems: "center" }}>
+      <div className={accentComparisonClassName}>
+        <fieldset className={accentGroupClassName} data-accent-group="teal-500">
+          <legend className={accentLegendClassName}>accent-color:teal-500</legend>
+          <label className={accentControlClassName}>
             <input className="accent-color:teal-500" type="checkbox" defaultChecked /> checkbox
           </label>
-          <label style={{ display: "flex", gap: 6, alignItems: "center" }}>
+          <label className={accentControlClassName}>
             <input className="accent-color:teal-500" type="radio" defaultChecked /> radio
           </label>
           <input className="accent-color:teal-500" type="range" defaultValue={60} />
-        </div>
-        <div style={{ ...frame, display: "flex", gap: 16, alignItems: "center" }}>
-          <span style={{ minWidth: 92, fontFamily: "ui-monospace, monospace", color: "#0f766e" }}>teal-500</span>
-          <label style={{ display: "flex", gap: 6, alignItems: "center" }}>
-            <input className="accent-color:teal-500" type="checkbox" defaultChecked /> checkbox
+        </fieldset>
+        <fieldset className={accentGroupClassName} data-accent-group="pink-500">
+          <legend className={accentLegendClassName}>accent-color:pink-500</legend>
+          <label className={accentControlClassName}>
+            <input className="accent-color:pink-500" type="checkbox" defaultChecked /> checkbox
           </label>
-          <label style={{ display: "flex", gap: 6, alignItems: "center" }}>
-            <input className="accent-color:teal-500" type="radio" defaultChecked /> radio
+          <label className={accentControlClassName}>
+            <input className="accent-color:pink-500" type="radio" defaultChecked /> radio
           </label>
-          <input className="accent-color:teal-500" type="range" defaultValue={40} />
-        </div>
+          <input className="accent-color:pink-500" type="range" defaultValue={40} />
+        </fieldset>
       </div>
     </InteractivityCanvas>
   );
