@@ -16,6 +16,4 @@ The current v0 language and status overview lives in [`docs/proposals/v00-teacss
 
 ## Active specs
 
-- [`v00.56-mask-stop-explicit-fields.md`](v00.56-mask-stop-explicit-fields.md) — Accepted / P1：expand/migrate 已实施；edge 与 typed mask gradient 使用固定索引和显式字段，typed alias 已 contract，edge alias gate 仍待单独批准。
-- [`v00.57-unified-gradient-stop-indexes.md`](v00.57-unified-gradient-stop-indexes.md) — Accepted / P1：统一通用 gradient、typed mask 与 edge mask 的 `1…9` 数字语义，并执行冲突数字索引的 breaking migration。
-- [`v00.58-typed-mask-setup-and-slot-arguments.md`](v00.58-typed-mask-setup-and-slot-arguments.md) — Accepted / P1：为 typed mask 增加显式 `to / shape / from` setup 与非空 `mask-*:[…]` 完整单槽参数，并 contract typed stop aliases。
+There are currently no active specs.
