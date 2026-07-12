@@ -1,4 +1,4 @@
-import type { Rule, RuleContext } from "@teacss/core";
+import type { DynamicRule, Rule, RuleContext, RuleMeta } from "@teacss/core";
 import * as constants from "../constants";
 import { h, makeStaticRules, resolveThemeVariable, wordBreakMap } from "../helpers";
 import type { Theme } from "../types";
@@ -8,6 +8,10 @@ function nonNegativeLength(value: string): string | undefined {
   if (arbitrary != null) return arbitrary;
   if (value.startsWith("-") || value.includes("%")) return;
   return h.rem(value);
+}
+
+function globalValueRule(matcher: RegExp, property: string, autocomplete: NonNullable<RuleMeta["autocomplete"]>): DynamicRule<Theme> {
+  return [matcher, ([, value]) => ({ [property]: h.bracket.cssvar.global(value) }), { autocomplete }];
 }
 
 export const typography: Rule<Theme>[] = [
@@ -74,13 +78,13 @@ export const typography: Rule<Theme>[] = [
   [/^line-height:(.+)$/, ([, s], { theme }: RuleContext<Theme>) => ({ "line-height": s === "none" ? "1" : s === "normal" ? "normal" : (resolveThemeVariable(theme, "lineHeight", s) ?? h.bracket.cssvar.global.number.rem(s)) }), { autocomplete: "line-height:$line-height" }],
   // initial-letter: W3C `normal | <number> [<integer>]?`. `normal` direct; bare number passes through; `[2_1]` → `2 1` (size + sink); `$var`/globals.
   [/^initial-letter:(.+)$/, ([, s]) => ({ "initial-letter": s === "normal" ? "normal" : (h.bracket.cssvar.global.number(s) ?? s) }), { autocomplete: ["initial-letter:normal", "initial-letter:<num>", "initial-letter:[2_1]"] }],
-  [/^line-grid:(.+)$/, ([, s]) => ({ "line-grid": h.bracket.cssvar.global(s) }), { autocomplete: ["line-grid:match-parent", "line-grid:create", "line-grid:[]"] }],
-  [/^line-snap:(.+)$/, ([, s]) => ({ "line-snap": h.bracket.cssvar.global(s) }), { autocomplete: ["line-snap:none", "line-snap:baseline", "line-snap:contain", "line-snap:[]"] }],
-  [/^box-snap:(.+)$/, ([, s]) => ({ "box-snap": h.bracket.cssvar.global(s) }), { autocomplete: ["box-snap:none", "box-snap:block-start", "box-snap:first-baseline", "box-snap:[]"] }],
+  globalValueRule(/^line-grid:(.+)$/, "line-grid", ["line-grid:match-parent", "line-grid:create", "line-grid:[]"]),
+  globalValueRule(/^line-snap:(.+)$/, "line-snap", ["line-snap:none", "line-snap:baseline", "line-snap:contain", "line-snap:[]"]),
+  globalValueRule(/^box-snap:(.+)$/, "box-snap", ["box-snap:none", "box-snap:block-start", "box-snap:first-baseline", "box-snap:[]"]),
   [/^block-step-size:(.+)$/, ([, s]) => ({ "block-step-size": nonNegativeLength(s) }), { autocomplete: ["block-step-size:none", "block-step-size:6", "block-step-size:[]"] }],
-  [/^block-step-insert:(.+)$/, ([, s]) => ({ "block-step-insert": h.bracket.cssvar.global(s) }), { autocomplete: ["block-step-insert:margin-box", "block-step-insert:padding-box", "block-step-insert:content-box"] }],
-  [/^block-step-align:(.+)$/, ([, s]) => ({ "block-step-align": h.bracket.cssvar.global(s) }), { autocomplete: ["block-step-align:auto", "block-step-align:center", "block-step-align:start", "block-step-align:end"] }],
-  [/^block-step-round:(.+)$/, ([, s]) => ({ "block-step-round": h.bracket.cssvar.global(s) }), { autocomplete: ["block-step-round:up", "block-step-round:down", "block-step-round:nearest"] }],
+  globalValueRule(/^block-step-insert:(.+)$/, "block-step-insert", ["block-step-insert:margin-box", "block-step-insert:padding-box", "block-step-insert:content-box"]),
+  globalValueRule(/^block-step-align:(.+)$/, "block-step-align", ["block-step-align:auto", "block-step-align:center", "block-step-align:start", "block-step-align:end"]),
+  globalValueRule(/^block-step-round:(.+)$/, "block-step-round", ["block-step-round:up", "block-step-round:down", "block-step-round:nearest"]),
   [/^block-step:(.+)$/, ([, s]) => ({ "block-step": nonNegativeLength(s) }), { autocomplete: ["block-step:none", "block-step:6", "block-step:[24px_padding-box_start_nearest]"] }],
   [/^line-height-step:(.+)$/, ([, s]) => ({ "line-height-step": nonNegativeLength(s) }), { autocomplete: ["line-height-step:0", "line-height-step:6", "line-height-step:[]"] }],
 
@@ -91,43 +95,43 @@ export const typography: Rule<Theme>[] = [
   [/^word-spacing:(.+)$/, ([, s], { theme }: RuleContext<Theme>) => ({ "word-spacing": s === "normal" ? "normal" : (resolveThemeVariable(theme, "wordSpacing", s) ?? h.bracket.cssvar.spacing.global.rem(s)) }), { autocomplete: "word-spacing:$word-spacing" }],
   // line-padding: CSS Text L4 `<length>` for line start/end padding; bare numbers become px.
   [/^line-padding:(.+)$/, ([, s]) => ({ "line-padding": h.bracket.cssvar.global.px(s) }), { autocomplete: "line-padding:<num>" }],
-  [/^word-break:(.+)$/, ([, s]) => ({ "word-break": h.bracket.cssvar.global(s) }), { autocomplete: "word-break:[]" }],
-  [/^line-break:(.+)$/, ([, s]) => ({ "line-break": h.bracket.cssvar.global(s) }), { autocomplete: ["line-break:(auto|loose|normal|strict|anywhere)"] }],
-  [/^white-space:(.+)$/, ([, s]) => ({ "white-space": h.bracket.cssvar.global(s) }), { autocomplete: "white-space:[]" }],
-  [/^white-space-collapse:(.+)$/, ([, s]) => ({ "white-space-collapse": h.bracket.cssvar.global(s) }), { autocomplete: ["white-space-collapse:(collapse|discard|preserve|preserve-breaks|preserve-spaces|break-spaces)"] }],
-  [/^white-space-trim:(.+)$/, ([, s]) => ({ "white-space-trim": h.bracket.cssvar.global(s) }), { autocomplete: ["white-space-trim:(none|discard-before|discard-after|discard-inner)", "white-space-trim:[]"] }],
+  globalValueRule(/^word-break:(.+)$/, "word-break", "word-break:[]"),
+  globalValueRule(/^line-break:(.+)$/, "line-break", ["line-break:(auto|loose|normal|strict|anywhere)"]),
+  globalValueRule(/^white-space:(.+)$/, "white-space", "white-space:[]"),
+  globalValueRule(/^white-space-collapse:(.+)$/, "white-space-collapse", ["white-space-collapse:(collapse|discard|preserve|preserve-breaks|preserve-spaces|break-spaces)"]),
+  globalValueRule(/^white-space-trim:(.+)$/, "white-space-trim", ["white-space-trim:(none|discard-before|discard-after|discard-inner)", "white-space-trim:[]"]),
   [/^vertical-align:(.+)$/, ([, s]) => ({ "vertical-align": h.bracket.cssvar.global.rem(s) }), { autocomplete: "vertical-align:[]" }],
-  [/^dominant-baseline:(.+)$/, ([, s]) => ({ "dominant-baseline": h.bracket.cssvar.global(s) }), { autocomplete: ["dominant-baseline:(auto|alphabetic|ideographic|central|mathematical|hanging)"] }],
-  [/^baseline-source:(.+)$/, ([, s]) => ({ "baseline-source": h.bracket.cssvar.global(s) }), { autocomplete: ["baseline-source:(auto|first|last)"] }],
-  [/^alignment-baseline:(.+)$/, ([, s]) => ({ "alignment-baseline": h.bracket.cssvar.global(s) }), { autocomplete: ["alignment-baseline:(baseline|alphabetic|ideographic|middle|central|mathematical)", "alignment-baseline:[]"] }],
+  globalValueRule(/^dominant-baseline:(.+)$/, "dominant-baseline", ["dominant-baseline:(auto|alphabetic|ideographic|central|mathematical|hanging)"]),
+  globalValueRule(/^baseline-source:(.+)$/, "baseline-source", ["baseline-source:(auto|first|last)"]),
+  globalValueRule(/^alignment-baseline:(.+)$/, "alignment-baseline", ["alignment-baseline:(baseline|alphabetic|ideographic|middle|central|mathematical)", "alignment-baseline:[]"]),
   [/^baseline-shift:(.+)$/, ([, s]) => ({ "baseline-shift": h.bracket.cssvar.global.rem(s) }), { autocomplete: ["baseline-shift:(sub|super|top|center|bottom)", "baseline-shift:[]"] }],
-  [/^line-fit-edge:(.+)$/, ([, s]) => ({ "line-fit-edge": h.bracket.cssvar.global(s) }), { autocomplete: ["line-fit-edge:(leading|text|ideographic|ideographic-ink)", "line-fit-edge:[cap_alphabetic]"] }],
-  [/^text-box-trim:(.+)$/, ([, s]) => ({ "text-box-trim": h.bracket.cssvar.global(s) }), { autocomplete: ["text-box-trim:(none|trim-start|trim-end|trim-both)"] }],
-  [/^text-box-edge:(.+)$/, ([, s]) => ({ "text-box-edge": h.bracket.cssvar.global(s) }), { autocomplete: ["text-box-edge:(auto|text|ideographic|ideographic-ink)", "text-box-edge:[cap_alphabetic]"] }],
-  [/^inline-sizing:(.+)$/, ([, s]) => ({ "inline-sizing": h.bracket.cssvar.global(s) }), { autocomplete: ["inline-sizing:(normal|stretch)"] }],
-  [/^initial-letter-align:(.+)$/, ([, s]) => ({ "initial-letter-align": h.bracket.cssvar.global(s) }), { autocomplete: ["initial-letter-align:(alphabetic|ideographic|hanging|leading|border-box)", "initial-letter-align:[border-box_ideographic]"] }],
+  globalValueRule(/^line-fit-edge:(.+)$/, "line-fit-edge", ["line-fit-edge:(leading|text|ideographic|ideographic-ink)", "line-fit-edge:[cap_alphabetic]"]),
+  globalValueRule(/^text-box-trim:(.+)$/, "text-box-trim", ["text-box-trim:(none|trim-start|trim-end|trim-both)"]),
+  globalValueRule(/^text-box-edge:(.+)$/, "text-box-edge", ["text-box-edge:(auto|text|ideographic|ideographic-ink)", "text-box-edge:[cap_alphabetic]"]),
+  globalValueRule(/^inline-sizing:(.+)$/, "inline-sizing", ["inline-sizing:(normal|stretch)"]),
+  globalValueRule(/^initial-letter-align:(.+)$/, "initial-letter-align", ["initial-letter-align:(alphabetic|ideographic|hanging|leading|border-box)", "initial-letter-align:[border-box_ideographic]"]),
   [/^initial-letter-wrap:(.+)$/, ([, s]) => ({ "initial-letter-wrap": h.bracket.cssvar.global.rem(s) }), { autocomplete: ["initial-letter-wrap:(none|first|all|grid)", "initial-letter-wrap:[]"] }],
-  [/^writing-mode:(.+)$/, ([, s]) => ({ "writing-mode": h.bracket.cssvar.global(s) }), { autocomplete: "writing-mode:[]" }],
-  [/^text-combine-upright:(.+)$/, ([, s]) => ({ "text-combine-upright": h.bracket.cssvar.global(s) }), { autocomplete: ["text-combine-upright:(none|all)", "text-combine-upright:[digits_2]"] }],
-  [/^direction:(.+)$/, ([, v]) => ({ direction: h.bracket.cssvar.global(v) }), { autocomplete: "direction:[]" }],
-  [/^unicode-bidi:(.+)$/, ([, s]) => ({ "unicode-bidi": h.bracket.cssvar.global(s) }), { autocomplete: ["unicode-bidi:(normal|embed|isolate|bidi-override|isolate-override|plaintext)"] }],
-  [/^hyphens:(.+)$/, ([, s]) => ({ hyphens: h.bracket.cssvar.global(s) }), { autocomplete: "hyphens:[]" }],
+  globalValueRule(/^writing-mode:(.+)$/, "writing-mode", "writing-mode:[]"),
+  globalValueRule(/^text-combine-upright:(.+)$/, "text-combine-upright", ["text-combine-upright:(none|all)", "text-combine-upright:[digits_2]"]),
+  globalValueRule(/^direction:(.+)$/, "direction", "direction:[]"),
+  globalValueRule(/^unicode-bidi:(.+)$/, "unicode-bidi", ["unicode-bidi:(normal|embed|isolate|bidi-override|isolate-override|plaintext)"]),
+  globalValueRule(/^hyphens:(.+)$/, "hyphens", "hyphens:[]"),
   // hyphenate-character: `hyphenate-character:` — W3C `auto | <string>`. `auto` direct; otherwise `[…]`/`$var`/globals. CSS string values need quotes which `[…]` cannot emit (same limit as `font-feature`), so a custom hyphen glyph must come through a `$var`.
   [/^hyphenate-character:(.+)$/, ([, s]) => ({ "hyphenate-character": s === "auto" ? "auto" : h.bracket.cssvar.global(s) }), { autocomplete: ["hyphenate-character:auto"] }],
   // hyphenate limit properties: zone takes a length-percentage; chars/lines use positive integer grammar.
   [/^hyphenate-limit-zone:(.+)$/, ([, s]) => ({ "hyphenate-limit-zone": h.bracket.cssvar.global.px(s) }), { autocomplete: "hyphenate-limit-zone:<num>" }],
   [/^hyphenate-limit-chars:(.+)$/, ([, s]) => ({ "hyphenate-limit-chars": s === "auto" ? "auto" : h.bracket.cssvar.global.positiveInteger(s) }), { autocomplete: ["hyphenate-limit-chars:auto", "hyphenate-limit-chars:<num>", "hyphenate-limit-chars:[]"] }],
   [/^hyphenate-limit-lines:(.+)$/, ([, s]) => ({ "hyphenate-limit-lines": s === "no-limit" ? "no-limit" : h.bracket.cssvar.global.positiveInteger(s) }), { autocomplete: ["hyphenate-limit-lines:no-limit", "hyphenate-limit-lines:<num>"] }],
-  [/^hyphenate-limit-last:(.+)$/, ([, s]) => ({ "hyphenate-limit-last": h.bracket.cssvar.global(s) }), { autocomplete: ["hyphenate-limit-last:(none|always|column|page|spread)"] }],
+  globalValueRule(/^hyphenate-limit-last:(.+)$/, "hyphenate-limit-last", ["hyphenate-limit-last:(none|always|column|page|spread)"]),
   // tab-size: `tab-size:`. W3C `<number> | <length>` + globals; bare number → unitless integer, length passthrough; `[…]`/`$var`/globals.
   [/^tab-size:(.+)$/, ([, s]) => ({ "tab-size": h.bracket.cssvar.global.number.rem(s) }), { autocomplete: "tab-size:<num>" }],
-  [/^overflow-wrap:(.+)$/, ([, s]) => ({ "overflow-wrap": h.bracket.cssvar.global(s) }), { autocomplete: "overflow-wrap:[]" }],
-  [/^word-space-transform:(.+)$/, ([, s]) => ({ "word-space-transform": h.bracket.cssvar.global(s) }), { autocomplete: ["word-space-transform:(none|space|ideographic-space|auto-phrase)", "word-space-transform:[]"] }],
-  [/^wrap-before:(.+)$/, ([, s]) => ({ "wrap-before": h.bracket.cssvar.global(s) }), { autocomplete: ["wrap-before:(auto|avoid|avoid-line|avoid-flex|line|flex)", "wrap-before:[]"] }],
-  [/^wrap-after:(.+)$/, ([, s]) => ({ "wrap-after": h.bracket.cssvar.global(s) }), { autocomplete: ["wrap-after:(auto|avoid|avoid-line|avoid-flex|line|flex)", "wrap-after:[]"] }],
-  [/^wrap-inside:(.+)$/, ([, s]) => ({ "wrap-inside": h.bracket.cssvar.global(s) }), { autocomplete: ["wrap-inside:(auto|avoid)", "wrap-inside:[]"] }],
-  [/^ruby-position:(.+)$/, ([, s]) => ({ "ruby-position": h.bracket.cssvar.global(s) }), { autocomplete: ["ruby-position:(alternate|over|under|inter-character)", "ruby-position:[]"] }],
-  [/^ruby-merge:(.+)$/, ([, s]) => ({ "ruby-merge": h.bracket.cssvar.global(s) }), { autocomplete: ["ruby-merge:(separate|merge|auto)"] }],
-  [/^ruby-align:(.+)$/, ([, s]) => ({ "ruby-align": h.bracket.cssvar.global(s) }), { autocomplete: ["ruby-align:(start|center|space-between|space-around)"] }],
-  [/^ruby-overhang:(.+)$/, ([, s]) => ({ "ruby-overhang": h.bracket.cssvar.global(s) }), { autocomplete: ["ruby-overhang:(auto|none)"] }],
+  globalValueRule(/^overflow-wrap:(.+)$/, "overflow-wrap", "overflow-wrap:[]"),
+  globalValueRule(/^word-space-transform:(.+)$/, "word-space-transform", ["word-space-transform:(none|space|ideographic-space|auto-phrase)", "word-space-transform:[]"]),
+  globalValueRule(/^wrap-before:(.+)$/, "wrap-before", ["wrap-before:(auto|avoid|avoid-line|avoid-flex|line|flex)", "wrap-before:[]"]),
+  globalValueRule(/^wrap-after:(.+)$/, "wrap-after", ["wrap-after:(auto|avoid|avoid-line|avoid-flex|line|flex)", "wrap-after:[]"]),
+  globalValueRule(/^wrap-inside:(.+)$/, "wrap-inside", ["wrap-inside:(auto|avoid)", "wrap-inside:[]"]),
+  globalValueRule(/^ruby-position:(.+)$/, "ruby-position", ["ruby-position:(alternate|over|under|inter-character)", "ruby-position:[]"]),
+  globalValueRule(/^ruby-merge:(.+)$/, "ruby-merge", ["ruby-merge:(separate|merge|auto)"]),
+  globalValueRule(/^ruby-align:(.+)$/, "ruby-align", ["ruby-align:(start|center|space-between|space-around)"]),
+  globalValueRule(/^ruby-overhang:(.+)$/, "ruby-overhang", ["ruby-overhang:(auto|none)"]),
 ];

@@ -1,4 +1,4 @@
-import type { Rule, RuleContext } from "@teacss/core";
+import type { DynamicRule, Rule, RuleContext, RuleMeta } from "@teacss/core";
 import * as constants from "../constants";
 import { h, makeStaticRules, resolveThemeVariable } from "../helpers";
 import type { Theme } from "../types";
@@ -26,6 +26,10 @@ function resolveFontPalette(value: string): string | undefined {
     if (body.startsWith("--")) return body.replace(/(^|[^\\])_/g, "$1 ").replace(/\\_/g, "_");
   }
   return h.bracket.cssvar.global(value);
+}
+
+function globalValueRule(matcher: RegExp, property: string, autocomplete: NonNullable<RuleMeta["autocomplete"]>): DynamicRule<Theme> {
+  return [matcher, ([, value]) => ({ [property]: h.bracket.cssvar.global(value) }), { autocomplete }];
 }
 
 export const fonts: Rule<Theme>[] = [
@@ -63,12 +67,12 @@ export const fonts: Rule<Theme>[] = [
   ...makeStaticRules("font-variant-emoji", constants.fontVariantEmojiValues),
   // `font-stretch:` — keyword (normal / *-condensed / *-expanded), `<percentage>` via `[75%]`, else var/global. (删 fsr)
   [/^font-stretch:(.+)$/, ([, s]) => ({ "font-stretch": fontStretchKeywordSet.has(s) ? s : h.bracket.cssvar.global(s) }), { autocomplete: ["font-stretch:(normal|condensed|expanded|semi-condensed|semi-expanded|ultra-condensed|ultra-expanded)"] }],
-  [/^font-variant-numeric:(.+)$/, ([, s]) => ({ "font-variant-numeric": h.bracket.cssvar.global(s) }), { autocomplete: ["font-variant-numeric:[lining-nums_tabular-nums]"] }],
-  [/^font-variant-caps:(.+)$/, ([, s]) => ({ "font-variant-caps": h.bracket.cssvar.global(s) }), { autocomplete: ["font-variant-caps:(normal|small-caps|all-small-caps|petite-caps|all-petite-caps|unicase|titling-caps)"] }],
-  [/^font-variant-ligatures:(.+)$/, ([, s]) => ({ "font-variant-ligatures": h.bracket.cssvar.global(s) }), { autocomplete: ["font-variant-ligatures:(normal|none|common-ligatures|no-common-ligatures|discretionary-ligatures|historical-ligatures|contextual)", "font-variant-ligatures:[common-ligatures_no-contextual]"] }],
-  [/^font-variant-east-asian:(.+)$/, ([, s]) => ({ "font-variant-east-asian": h.bracket.cssvar.global(s) }), { autocomplete: ["font-variant-east-asian:(normal|jis78|jis83|jis90|jis04|simplified|traditional|full-width|proportional-width|ruby)", "font-variant-east-asian:[jis83_full-width]"] }],
-  [/^font-variant-alternates:(.+)$/, ([, s]) => ({ "font-variant-alternates": h.bracket.cssvar.global(s) }), { autocomplete: ["font-variant-alternates:(normal|historical-forms)", "font-variant-alternates:[styleset(my-set)]"] }],
-  [/^font-variant-position:(.+)$/, ([, s]) => ({ "font-variant-position": h.bracket.cssvar.global(s) }), { autocomplete: ["font-variant-position:(normal|sub|super)"] }],
+  globalValueRule(/^font-variant-numeric:(.+)$/, "font-variant-numeric", ["font-variant-numeric:[lining-nums_tabular-nums]"]),
+  globalValueRule(/^font-variant-caps:(.+)$/, "font-variant-caps", ["font-variant-caps:(normal|small-caps|all-small-caps|petite-caps|all-petite-caps|unicase|titling-caps)"]),
+  globalValueRule(/^font-variant-ligatures:(.+)$/, "font-variant-ligatures", ["font-variant-ligatures:(normal|none|common-ligatures|no-common-ligatures|discretionary-ligatures|historical-ligatures|contextual)", "font-variant-ligatures:[common-ligatures_no-contextual]"]),
+  globalValueRule(/^font-variant-east-asian:(.+)$/, "font-variant-east-asian", ["font-variant-east-asian:(normal|jis78|jis83|jis90|jis04|simplified|traditional|full-width|proportional-width|ruby)", "font-variant-east-asian:[jis83_full-width]"]),
+  globalValueRule(/^font-variant-alternates:(.+)$/, "font-variant-alternates", ["font-variant-alternates:(normal|historical-forms)", "font-variant-alternates:[styleset(my-set)]"]),
+  globalValueRule(/^font-variant-position:(.+)$/, "font-variant-position", ["font-variant-position:(normal|sub|super)"]),
   // `font-size:` — theme font-size key, W3C size keyword, else raw length. (删 fsz)
   [/^font-size:(.+)$/, ([, s], { theme }: RuleContext<Theme>) => ({ "font-size": resolveThemeVariable(theme, "fontSize", s) ?? (fontSizeKeywordSet.has(s) ? s : h.bracket.cssvar.global.rem(s)) }), { autocomplete: ["font-size:$font-size", "font-size:(small|medium|large|larger|smaller)"] }],
   // `font-weight:` — theme weight key, W3C keyword, else number/arbitrary/var/global. (删 fwt)
@@ -85,16 +89,16 @@ export const fonts: Rule<Theme>[] = [
   [/^font-feature:(.+)$/, ([, s]) => ({ "font-feature-settings": s === "normal" ? "normal" : h.bracket.cssvar.global(s) }), { autocomplete: ["font-feature:normal", "font-feature:[]"] }],
   // `font-synthesis:` — keyword (none | weight | style | small-caps | position), combinations via `[weight_style]`. (删 fsn)
   [/^font-synthesis:(.+)$/, ([, s]) => ({ "font-synthesis": fontSynthesisKeywordSet.has(s) ? s : h.bracket.cssvar.global(s) }), { autocomplete: ["font-synthesis:(none|weight|style|small-caps|position)"] }],
-  [/^font-synthesis-weight:(.+)$/, ([, s]) => ({ "font-synthesis-weight": h.bracket.cssvar.global(s) }), { autocomplete: ["font-synthesis-weight:(auto|none)"] }],
-  [/^font-synthesis-style:(.+)$/, ([, s]) => ({ "font-synthesis-style": h.bracket.cssvar.global(s) }), { autocomplete: ["font-synthesis-style:(auto|none|oblique-only)"] }],
-  [/^font-synthesis-small-caps:(.+)$/, ([, s]) => ({ "font-synthesis-small-caps": h.bracket.cssvar.global(s) }), { autocomplete: ["font-synthesis-small-caps:(auto|none)"] }],
-  [/^font-kerning:(.+)$/, ([, s]) => ({ "font-kerning": h.bracket.cssvar.global(s) }), { autocomplete: ["font-kerning:(auto|normal|none)"] }],
-  [/^font-optical-sizing:(.+)$/, ([, s]) => ({ "font-optical-sizing": h.bracket.cssvar.global(s) }), { autocomplete: ["font-optical-sizing:(auto|none)"] }],
+  globalValueRule(/^font-synthesis-weight:(.+)$/, "font-synthesis-weight", ["font-synthesis-weight:(auto|none)"]),
+  globalValueRule(/^font-synthesis-style:(.+)$/, "font-synthesis-style", ["font-synthesis-style:(auto|none|oblique-only)"]),
+  globalValueRule(/^font-synthesis-small-caps:(.+)$/, "font-synthesis-small-caps", ["font-synthesis-small-caps:(auto|none)"]),
+  globalValueRule(/^font-kerning:(.+)$/, "font-kerning", ["font-kerning:(auto|normal|none)"]),
+  globalValueRule(/^font-optical-sizing:(.+)$/, "font-optical-sizing", ["font-optical-sizing:(auto|none)"]),
   // `font-variation:` prefix → `font-variation-settings` (output keeps the full W3C name) — `normal`, or axis-tag list via `["wght"_700]`; `$var`/global. Mirrors `font-feature:`.
   [/^font-variation:(.+)$/, ([, s]) => ({ "font-variation-settings": s === "normal" ? "normal" : h.bracket.cssvar.global(s) }), { autocomplete: ["font-variation:normal", "font-variation:[wght_700]"] }],
   // `font-size-adjust:` — `none | <number> | [<metric> <number>|from-font]`; none/global direct, number passes through, metric pairs via `[ex-height_0.5]`; `$var`. (`from-font` keyword passes through.)
   [/^font-size-adjust:(.+)$/, ([, s]) => ({ "font-size-adjust": h.bracket.cssvar.none.global(s) ?? s }), { autocomplete: ["font-size-adjust:none", "font-size-adjust:<num>", "font-size-adjust:[ex-height_0.5]"] }],
-  [/^font-language-override:(.+)$/, ([, s]) => ({ "font-language-override": h.bracket.cssvar.global(s) }), { autocomplete: ["font-language-override:normal", 'font-language-override:["SRB"]'] }],
+  globalValueRule(/^font-language-override:(.+)$/, "font-language-override", ["font-language-override:normal", 'font-language-override:["SRB"]']),
   [/^font-palette:(.+)$/, ([, s]) => ({ "font-palette": resolveFontPalette(s) }), { autocomplete: ["font-palette:(normal|light|dark)", "font-palette:[--name]", "font-palette:[palette-mix(in_oklab,normal_40%,dark)]"] }],
-  [/^font-variant-emoji:(.+)$/, ([, s]) => ({ "font-variant-emoji": h.bracket.cssvar.global(s) }), { autocomplete: ["font-variant-emoji:(normal|text|emoji|unicode)"] }],
+  globalValueRule(/^font-variant-emoji:(.+)$/, "font-variant-emoji", ["font-variant-emoji:(normal|text|emoji|unicode)"]),
 ];
