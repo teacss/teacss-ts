@@ -170,7 +170,7 @@ const radiusGuidanceRows = rowsForGeneratedGuidance(bordersTable, "border-radius
 const borderRadiusExampleBaseClassName = "border-width:2 border-style:solid border-color:teal-500";
 const borderRadiusExamplesNote = "Each example focuses on one radius authoring form: all corners, physical side shorthands, logical side shorthands, physical corners, logical corners, and supported value forms.";
 const borderRadiusReferenceNote = "Complete list of theme radius tokens, supported TeaCSS forms, directional radius prefixes, emitted corner properties, and global keywords. Open when you need the full generated surface.";
-const borderRadiusSourceHint = "radius:[10px_20px]";
+const borderRadiusSourceHint = "radius:[10px_20px/16px_32px]";
 
 function radiusCssProperty(className: string) {
   const token = className.slice(0, className.indexOf(":"));
