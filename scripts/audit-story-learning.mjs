@@ -94,7 +94,7 @@ function pageDescription(html) {
 }
 
 function learningDescription(html) {
-  const guideLead = html.match(/<p\b[^>]*class="[^"]*guide-lead[^"]*"[^>]*>([\s\S]*?)<\/p>/)?.[1];
+  const guideLead = html.match(/<p\b[^>]*data-learning-lead=""[^>]*>([\s\S]*?)<\/p>/)?.[1] ?? html.match(/<p\b[^>]*class="[^"]*guide-lead[^"]*"[^>]*>([\s\S]*?)<\/p>/)?.[1];
   if (guideLead) return textContent(guideLead.replace(/<a\b[^>]*>[\s\S]*?<\/a>/g, ""));
   return pageDescription(html);
 }
@@ -159,16 +159,16 @@ export function inspectRenderedCompanionStory({ displayName, html, profile, mini
   }
 
   if (profile === "guide") {
-    const sectionCount = (html.match(/class="guide-step"/g) ?? []).length;
-    const codeSampleCount = (html.match(/class="guide-code"/g) ?? []).length;
+    const sectionCount = (html.match(/data-learning-step=""/g) ?? []).length;
+    const codeSampleCount = (html.match(/data-learning-code=""/g) ?? []).length;
     if (sectionCount < minimumSections) issues.push("beginner guide steps are incomplete");
     if (codeSampleCount < minimumCodeSamples) issues.push("beginner code examples are incomplete");
   }
 
   if (profile === "coverage") {
-    if (!html.includes('class="w3c-index"') || !html.includes('class="w3c-matrix"')) issues.push("coverage navigation or matrix is missing");
+    if (!html.includes('data-coverage-index=""') || !html.includes('data-coverage-matrix=""')) issues.push("coverage navigation or matrix is missing");
     if (!["Supported", "Planned", "Not provided", "Pending"].every((label) => html.includes(label))) issues.push("coverage status legend is incomplete");
-    const propertyLinks = [...html.matchAll(/<a\b[^>]*class="[^"]*w3c-property-link[^"]*"[^>]*>/g)].map((match) => match[0].match(/href="([^"]+)"/)?.[1] ?? "");
+    const propertyLinks = [...html.matchAll(/<a\b[^>]*data-coverage-property-link=""[^>]*>/g)].map((match) => match[0].match(/href="([^"]+)"/)?.[1] ?? "");
     const isOfficialCssSpec = (href) => href.startsWith("https://www.w3.org/") || href.startsWith("https://drafts.csswg.org/");
     if (!propertyLinks.length || propertyLinks.some((href) => !isOfficialCssSpec(href))) issues.push("coverage property links are incomplete");
   }

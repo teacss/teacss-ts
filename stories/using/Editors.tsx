@@ -1,22 +1,20 @@
 // concept/editors - editor setup and language tooling overview.
 
-import { GuideCard, GuideCode, GuidePage, GuideStep, GuideW3cLink, minimalCssEntryExample, packageEntryExample } from "../_shared/GuideDocs";
+import { GuideCard, GuideCode, GuideGrid, GuideHeader, GuideLead, GuideList, GuidePage, GuideParagraph, GuideStep, GuideTable, GuideW3cLink, minimalCssEntryExample, packageEntryExample } from "../_shared/GuideDocs";
 
 export function Editors() {
   return (
     <GuidePage>
-      <header className="guide-header">
-        <p className="guide-eyebrow">concept / editors</p>
-        <h1 className="guide-title">editors</h1>
-        <p className="guide-lead">
+      <GuideHeader eyebrow="concept / editors" title="editors">
+        <GuideLead>
           TeaCSS editor support reads the same CSS entry as the build pipeline. That means completions, hover previews, color swatches, references, and token highlighting are based on the utilities your project can actually generate. Its declaration-aware highlighting follows the token model defined by{" "}
           <GuideW3cLink href="https://www.w3.org/TR/css-syntax-3/">W3C CSS Syntax</GuideW3cLink>.
-        </p>
-      </header>
+        </GuideLead>
+      </GuideHeader>
 
-      <GuideStep n={1} title="Enable TeaCSS language support">
-        <p className="guide-p">Use the TeaCSS VS Code extension when it is available in your workspace or distributed by your team. The extension bundles the language server and engine, so your app does not need local editor-only dependencies.</p>
-        <div className="guide-grid">
+      <GuideStep n={1} title="Enable TeaCSS language support" first>
+        <GuideParagraph>Use the TeaCSS VS Code extension when it is available in your workspace or distributed by your team. The extension bundles the language server and engine, so your app does not need local editor-only dependencies.</GuideParagraph>
+        <GuideGrid>
           <GuideCard title="Completion">Suggested tokens come from your configured presets and source files, not from a static Tailwind-style list.</GuideCard>
           <GuideCard title="Hover preview">
             Hover a token such as <code>p:4</code> or <code>bg-color:red-500@hover</code> to see the CSS it emits.
@@ -24,24 +22,24 @@ export function Editors() {
           <GuideCard title="Token coloring">
             The editor colors property, value, <code>@</code> condition, <code>!</code>, <code>$</code>, and bracket parts separately.
           </GuideCard>
-        </div>
+        </GuideGrid>
       </GuideStep>
 
       <GuideStep n={2} title="Keep the CSS entry discoverable">
-        <p className="guide-p">
+        <GuideParagraph>
           Editor intelligence starts from <code>index.css</code> or <code>src/index.css</code>, matching the build setup. Keep the same required directives in that file:
-        </p>
+        </GuideParagraph>
         <GuideCode>{minimalCssEntryExample}</GuideCode>
-        <p className="guide-p">
+        <GuideParagraph>
           If your CSS entry lives elsewhere, use the same explicit <code>package.json</code> entry as the build pipeline:
-        </p>
+        </GuideParagraph>
         <GuideCode>{packageEntryExample}</GuideCode>
       </GuideStep>
 
       <GuideStep n={3} title="Tune editor behavior">
-        <p className="guide-p">The VS Code extension exposes focused settings for syntax coloring, completion matching, color previews, rem-to-px hints, and workspace roots.</p>
+        <GuideParagraph>The VS Code extension exposes focused settings for syntax coloring, completion matching, color previews, rem-to-px hints, and workspace roots.</GuideParagraph>
         <GuideCode>{`{\n  "teacss.syntaxHighlight": true,\n  "teacss.colorPreview": false,\n  "teacss.autocomplete.matchType": "prefix",\n  "teacss.root": null\n}`}</GuideCode>
-        <table className="guide-table">
+        <GuideTable>
           <thead>
             <tr>
               <th>Setting</th>
@@ -78,11 +76,11 @@ export function Editors() {
               <td>Show px equivalents for rem-based spacing and size output in hovers.</td>
             </tr>
           </tbody>
-        </table>
+        </GuideTable>
       </GuideStep>
 
       <GuideStep n={4} title="Troubleshoot empty completions">
-        <ul className="guide-list">
+        <GuideList>
           <li>
             Confirm the CSS entry includes <code>@preset</code>, at least one <code>@source</code>, and <code>@teacss</code>.
           </li>
@@ -98,7 +96,7 @@ export function Editors() {
           <li>
             Remember that TeaCSS uses colon syntax: type <code>p:4</code>, not <code>p-4</code>.
           </li>
-        </ul>
+        </GuideList>
       </GuideStep>
     </GuidePage>
   );
