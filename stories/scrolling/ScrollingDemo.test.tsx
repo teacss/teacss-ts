@@ -31,6 +31,20 @@ function openingTag(html: string, tag: string, dataAttribute: string) {
   return html.match(new RegExp(`<${tag}[^>]*${dataAttribute}=""[^>]*>`))?.[0] ?? "";
 }
 
+describe("ScrollingDemo styling", () => {
+  it("keeps ordinary layout in TeaCSS classes and reserves inline style for the CSS variable sample", async () => {
+    const source = await Bun.file(new URL("./ScrollingDemo.tsx", import.meta.url)).text();
+    const html = renderToStaticMarkup(<ScrollbarColorDemo />);
+
+    expect(countOccurrences(source, " style=")).toEqual(1);
+    expect(source.includes("style={sample.customProperties}")).toEqual(true);
+    expect(source.includes("style={{")).toEqual(false);
+    expect(countOccurrences(html, 'style="')).toEqual(1);
+    expect(html.includes('data-inline-style-boundary="css-variable"')).toEqual(true);
+    expect(html.includes("--scrollbar:#0f766e #ccfbf1")).toEqual(true);
+  });
+});
+
 describe("ScrollbarColorDemo", () => {
   it("documents only complete scrollbar-color values", () => {
     const html = renderToStaticMarkup(<ScrollbarColorDemo />);

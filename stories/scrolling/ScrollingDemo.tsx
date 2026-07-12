@@ -1,22 +1,31 @@
 import type { CSSProperties, ReactNode } from "react";
 import { DemoCanvasWithReference, DemoSection } from "../_shared/DemoCanvas";
-import { demoSampleGrid, LabeledSample, TokenLabel } from "../_shared/DemoPrimitives";
+import { demoSampleGridClassName, LabeledSample, TokenLabel } from "../_shared/DemoPrimitives";
 import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable } from "../_shared/generatedGuidance";
-import { type RuleReferenceGroup, ruleFrameClassName, rulePreviewRow, rulePreviewRowClassName } from "../_shared/RuleTokenGallery";
+import { type RuleReferenceGroup, ruleFrameClassName, rulePreviewRowClassName } from "../_shared/RuleTokenGallery";
 import { StandardGeneratedDemo } from "../_shared/StandardGeneratedSections";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
 import { BrowserGatedCssNote, BrowserGatedNote } from "../_shared/SupportNotes";
 import { globalKeywordValues, referenceRows, tokenValueFromClassName } from "../_shared/tokenReferenceRows";
 import tables from "../_vocab/tables.generated.json";
 
-const scroller = { display: "flex", gap: 12, overflowX: "auto", padding: 8, outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)", width: "100%", maxWidth: 360, minWidth: 0, boxSizing: "border-box" } as const;
-const card = { minWidth: 120, height: 80, display: "grid", placeItems: "center", color: "#fff", background: "#0f766e" } as const;
-const box = { padding: 8, outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)" } as const;
 const scrollingTable = { ...tables.scrolling, ...tables.scrollbars } as GeneratedVocabTable;
-const snapCard = { ...card, minWidth: 104, height: 64 } as const;
-const scrollSample = { display: "grid", gap: 6, flex: "1 1 220px", minWidth: 0 } as const;
-const scrollSampleLabel = { margin: 0, fontSize: 12, color: "color-mix(in oklab, currentColor 58%, transparent)", overflowWrap: "anywhere", wordBreak: "break-word" } as const;
-const verticalScroller = { ...scroller, display: "grid", height: 170, overflowX: "hidden", overflowY: "auto", alignItems: "start" } as const;
+const scrollFrameClassName = "gap:3x p:2x outline outline-width:1 outline-color:[color-mix(in_oklab,currentColor_13%,transparent)] w:full max-w:[360px] min-w:0 box-sizing:border";
+const horizontalScrollerClassName = `d:flex overflow-x:auto ${scrollFrameClassName}`;
+const verticalScrollerClassName = `d:grid h:[170px] overflow-x:hidden overflow-y:auto align-items:start ${scrollFrameClassName}`;
+const compactVerticalScrollerClassName = `d:grid h:[120px] overflow-x:hidden overflow-y:auto align-items:start ${scrollFrameClassName}`;
+const scrollCardClassName = "min-w:[120px] h:[80px] d:grid place-items:center text-color:#fff bg-color:#0f766e";
+const snapCardClassName = "min-w:[104px] h:[64px] d:grid place-items:center text-color:#fff bg-color:#0f766e";
+const scrollBoxClassName = "p:2x outline outline-width:1 outline-color:[color-mix(in_oklab,currentColor_13%,transparent)]";
+const scrollSampleClassName = "d:grid gap:[6px] flex:[1_1_220px] min-w:0";
+const scrollSampleLabelClassName = "m:0 font-size:[12px] text-color:[color-mix(in_oklab,currentColor_58%,transparent)] overflow-wrap:anywhere word-break:break-word";
+const scrollbarSampleClassName = `${scrollBoxClassName} box-sizing:border max-w:full h:[80px] overflow-y:auto`;
+const scrollablePlatformSampleClassName = `${scrollbarSampleClassName} w:[220px]`;
+const scrollablePlatformContentClassName = "h:[200px]";
+const scrollbarColorSampleClassName = `${scrollBoxClassName} box-sizing:border w:[220px] max-w:full h:[92px] overflow-y:auto`;
+const scrollbarColorContentClassName = "min-h:[190px] d:grid align-content:start gap:2x";
+const scrollbarMutedTextClassName = "text-color:[color-mix(in_oklab,currentColor_58%,transparent)]";
+const scrollingLinkClassName = "text-color:#0f766e";
 const localScrollerClassName = `${ruleFrameClassName} box-sizing:border w:full max-w:[360px] min-w:0 p:2x`;
 const timelineAnimationTargetClassName =
   "keyframes:spin animation-name:spin animation-duration:1000 animation-timing:linear animation-fill:both animation-timeline:--reveal animation-play:paused@motion-reduce d:grid place-items:center w:[56px] h:[56px] flex:[0_0_56px] radius:full bg-color:teal-700 text-color:white font-family:mono font-size:[22px] font-weight:7x";
@@ -179,8 +188,8 @@ function PlatformScrollbarNote({ property }: { property: string }) {
 type ScrollbarColorSample = {
   className: string;
   children?: ReactNode;
+  customProperties?: CSSProperties & { "--scrollbar": string };
   sampleClassName?: string;
-  style?: CSSProperties;
 };
 
 const scrollbarColorProperty = "scrollbar-color";
@@ -230,24 +239,24 @@ function ScrollbarColorTokenReference() {
   return <TokenReferenceGroups anchorPrefix="scrollbar-color" groupDataAttribute="data-family" groups={groups} scopeAttribute={scrollbarColorReferenceScope} title="Token reference" />;
 }
 
-function scrollbarColorSample(className: string, children?: ReactNode, style?: CSSProperties): ScrollbarColorSample {
+function scrollbarColorSample(className: string, children?: ReactNode, customProperties?: CSSProperties & { "--scrollbar": string }): ScrollbarColorSample {
   return {
     children: children ?? tokenValueFromClassName(className),
     className,
-    style,
+    customProperties,
   };
 }
 
 function ScrollbarColorSamples({ samples }: { samples: readonly ScrollbarColorSample[] }) {
   return (
-    <div style={demoSampleGrid}>
+    <div className={demoSampleGridClassName}>
       {samples.map((sample) => (
         <LabeledSample key={sample.className} label={sample.className}>
-          <div data-example-mode="platform-dependent" className={sample.sampleClassName ?? sample.className} style={{ ...box, height: 92, width: 220, overflowY: "auto", ...sample.style }}>
-            <div style={{ minHeight: 190, display: "grid", alignContent: "start", gap: 8 }}>
-              <strong style={{ fontSize: 12.5 }}>{sample.children}</strong>
-              <span style={{ color: "color-mix(in oklab, currentColor 58%, transparent)" }}>scrollable content</span>
-              <span style={{ color: "color-mix(in oklab, currentColor 58%, transparent)" }}>thumb preview</span>
+          <div data-example-mode="platform-dependent" data-inline-style-boundary={sample.customProperties ? "css-variable" : undefined} className={`${scrollbarColorSampleClassName} ${sample.sampleClassName ?? sample.className}`} style={sample.customProperties}>
+            <div className={scrollbarColorContentClassName}>
+              <strong className="font-size:[12.5px]">{sample.children}</strong>
+              <span className={scrollbarMutedTextClassName}>scrollable content</span>
+              <span className={scrollbarMutedTextClassName}>thumb preview</span>
             </div>
           </div>
         </LabeledSample>
@@ -259,7 +268,7 @@ function ScrollbarColorSamples({ samples }: { samples: readonly ScrollbarColorSa
 const scrollbarColorSamples = {
   arbitrary: scrollbarColorSample("scrollbar-color:[lab(50%_40_59.5)_transparent]", "arbitrary"),
   complete: scrollbarColorSample("scrollbar-color:[#0f766e_#ccfbf1]", "thumb + track"),
-  variable: scrollbarColorSample("scrollbar-color:$scrollbar|auto", "var fallback", { "--scrollbar": "#0f766e #ccfbf1" } as CSSProperties),
+  variable: scrollbarColorSample("scrollbar-color:$scrollbar|auto", "var fallback", { "--scrollbar": "#0f766e #ccfbf1" }),
 } as const;
 
 const scrollbarColorExampleGroups: readonly CoreExampleGroup<ScrollbarColorSample>[] = [
@@ -296,17 +305,17 @@ export function ScrollSnapTypeDemo() {
       splitDemoSections
     >
       <DemoSection label="Axis keywords" note="Axis-only values define which scroll direction is eligible for snapping.">
-        <div style={rulePreviewRow}>
-          <section className="scroll-snap-type:x" style={scroller} aria-label="scroll-snap-type:x horizontal scroller">
+        <div className={rulePreviewRowClassName}>
+          <section className={`scroll-snap-type:x ${horizontalScrollerClassName}`} aria-label="scroll-snap-type:x horizontal scroller">
             {["one", "two", "three", "four", "five"].map((t) => (
-              <div key={t} className="scroll-snap-align:start" style={card}>
+              <div key={t} className={`scroll-snap-align:start ${scrollCardClassName}`}>
                 {t}
               </div>
             ))}
           </section>
-          <section className="scroll-snap-type:y" style={{ ...scroller, display: "grid", height: 120, overflowX: "hidden", overflowY: "auto" }} aria-label="scroll-snap-type:y vertical scroller">
+          <section className={`scroll-snap-type:y ${compactVerticalScrollerClassName}`} aria-label="scroll-snap-type:y vertical scroller">
             {["top", "mid", "end"].map((t) => (
-              <div key={t} className="scroll-snap-align:start" style={card}>
+              <div key={t} className={`scroll-snap-align:start ${scrollCardClassName}`}>
                 {t}
               </div>
             ))}
@@ -314,17 +323,17 @@ export function ScrollSnapTypeDemo() {
         </div>
       </DemoSection>
       <DemoSection label="Strict snapping" note="Mandatory and proximity values combine the axis with how strongly the scroll should settle on snap points.">
-        <div style={rulePreviewRow}>
-          <section className="scroll-snap-type:x-mandatory" style={scroller} aria-label="scroll-snap-type:x-mandatory horizontal scroller">
+        <div className={rulePreviewRowClassName}>
+          <section className={`scroll-snap-type:x-mandatory ${horizontalScrollerClassName}`} aria-label="scroll-snap-type:x-mandatory horizontal scroller">
             {["one", "two", "three", "four", "five"].map((t) => (
-              <div key={t} className="scroll-snap-align:start" style={card}>
+              <div key={t} className={`scroll-snap-align:start ${scrollCardClassName}`}>
                 {t}
               </div>
             ))}
           </section>
-          <section className="scroll-snap-type:y-proximity" style={{ ...scroller, display: "grid", height: 120, overflowX: "hidden", overflowY: "auto" }} aria-label="scroll-snap-type:y-proximity vertical scroller">
+          <section className={`scroll-snap-type:y-proximity ${compactVerticalScrollerClassName}`} aria-label="scroll-snap-type:y-proximity vertical scroller">
             {["top", "mid", "end"].map((t) => (
-              <div key={t} className="scroll-snap-align:start" style={card}>
+              <div key={t} className={`scroll-snap-align:start ${scrollCardClassName}`}>
                 {t}
               </div>
             ))}
@@ -332,10 +341,10 @@ export function ScrollSnapTypeDemo() {
         </div>
       </DemoSection>
       <DemoSection label="Supported value forms" note="Bracket and variable forms pass through when the snap type needs to be composed outside the keyword set.">
-        <div style={rulePreviewRow}>
-          <section className="scroll-snap-type:[x_mandatory]" style={scroller} aria-label="scroll-snap-type arbitrary horizontal scroller">
+        <div className={rulePreviewRowClassName}>
+          <section className={`scroll-snap-type:[x_mandatory] ${horizontalScrollerClassName}`} aria-label="scroll-snap-type arbitrary horizontal scroller">
             {["one", "two", "three"].map((t) => (
-              <div key={t} className="scroll-snap-align:start" style={card}>
+              <div key={t} className={`scroll-snap-align:start ${scrollCardClassName}`}>
                 {t}
               </div>
             ))}
@@ -358,18 +367,18 @@ export function ScrollSnapAlignDemo() {
       splitDemoSections
     >
       <DemoSection label="Start alignment" note="start aligns the snap child's start edge with the scroll container's snap viewport.">
-        <div className="scroll-snap-type:x-mandatory" style={scroller}>
+        <div className={`scroll-snap-type:x-mandatory ${horizontalScrollerClassName}`}>
           {["one", "two", "three", "four", "five"].map((t) => (
-            <div key={t} className="scroll-snap-align:start" style={card}>
+            <div key={t} className={`scroll-snap-align:start ${scrollCardClassName}`}>
               {t}
             </div>
           ))}
         </div>
       </DemoSection>
       <DemoSection label="Center alignment" note="center pulls each snap child into the middle of the snap viewport.">
-        <div className="scroll-snap-type:x-mandatory" style={scroller}>
+        <div className={`scroll-snap-type:x-mandatory ${horizontalScrollerClassName}`}>
           {["a", "b", "c", "d", "e"].map((t) => (
-            <div key={t} className="scroll-snap-align:center" style={card}>
+            <div key={t} className={`scroll-snap-align:center ${scrollCardClassName}`}>
               {t}
             </div>
           ))}
@@ -383,13 +392,13 @@ function ScrollPaddingSample({ className, vertical = false }: { className: strin
   const items = vertical ? ["top", "mid", "end"] : ["one", "two", "three"];
   const snapTypeClassName = vertical ? "scroll-snap-type:y-mandatory" : "scroll-snap-type:x-mandatory";
   return (
-    <div style={scrollSample}>
-      <p style={scrollSampleLabel}>
+    <div className={scrollSampleClassName}>
+      <p className={scrollSampleLabelClassName}>
         <TokenLabel>{className}</TokenLabel>
       </p>
-      <section data-scroll-padding-sample={className} data-scroll-padding-target="" className={`${snapTypeClassName} ${className}`} style={vertical ? verticalScroller : scroller} aria-label={className}>
+      <section data-scroll-padding-sample={className} data-scroll-padding-target="" className={`${snapTypeClassName} ${className} ${vertical ? verticalScrollerClassName : horizontalScrollerClassName}`} aria-label={className}>
         {items.map((item) => (
-          <div key={item} className="scroll-snap-align:start" style={snapCard}>
+          <div key={item} className={`scroll-snap-align:start ${snapCardClassName}`}>
             {item}
           </div>
         ))}
@@ -402,13 +411,13 @@ function ScrollMarginSample({ className, vertical = false }: { className: string
   const items = vertical ? ["top", "target", "end"] : ["one", "target", "three"];
   const snapTypeClassName = vertical ? "scroll-snap-type:y-mandatory" : "scroll-snap-type:x-mandatory";
   return (
-    <div style={scrollSample}>
-      <p style={scrollSampleLabel}>
+    <div className={scrollSampleClassName}>
+      <p className={scrollSampleLabelClassName}>
         <TokenLabel>{className}</TokenLabel>
       </p>
-      <section data-scroll-margin-sample={className} className={snapTypeClassName} style={vertical ? verticalScroller : scroller} aria-label={className}>
+      <section data-scroll-margin-sample={className} className={`${snapTypeClassName} ${vertical ? verticalScrollerClassName : horizontalScrollerClassName}`} aria-label={className}>
         {items.map((item, index) => (
-          <div key={item} data-scroll-margin-target={index === 1 ? className : undefined} className={index === 1 ? `scroll-snap-align:start ${className}` : "scroll-snap-align:start"} style={snapCard}>
+          <div key={item} data-scroll-margin-target={index === 1 ? className : undefined} className={`${index === 1 ? `scroll-snap-align:start ${className}` : "scroll-snap-align:start"} ${snapCardClassName}`}>
             {item}
           </div>
         ))}
@@ -419,13 +428,13 @@ function ScrollMarginSample({ className, vertical = false }: { className: string
 
 function ScrollMarkerGroupSample({ className, items = ["one", "two", "three"] }: { className: string; items?: readonly string[] }) {
   return (
-    <div style={scrollSample}>
-      <p style={scrollSampleLabel}>
+    <div className={scrollSampleClassName}>
+      <p className={scrollSampleLabelClassName}>
         <TokenLabel>{className}</TokenLabel>
       </p>
-      <section className={className} style={scroller} aria-label={className}>
+      <section className={`${className} ${horizontalScrollerClassName}`} aria-label={className}>
         {items.map((item) => (
-          <div key={item} style={card}>
+          <div key={item} className={scrollCardClassName}>
             {item}
           </div>
         ))}
@@ -436,13 +445,13 @@ function ScrollMarkerGroupSample({ className, items = ["one", "two", "three"] }:
 
 function ScrollTargetGroupSample({ className, items = ["target a", "target b"] }: { className: string; items?: readonly string[] }) {
   return (
-    <div style={scrollSample}>
-      <p style={scrollSampleLabel}>
+    <div className={scrollSampleClassName}>
+      <p className={scrollSampleLabelClassName}>
         <TokenLabel>{className}</TokenLabel>
       </p>
-      <nav className={className} aria-label={className} style={{ ...box, display: "flex", gap: 8, flexWrap: "wrap" }}>
+      <nav className={`${className} ${scrollBoxClassName} d:flex gap:2x flex-wrap:wrap`} aria-label={className}>
         {items.map((item, index) => (
-          <a key={item} href={`#target-${index}`} style={{ color: "#0f766e" }}>
+          <a key={item} href={`#target-${index}`} className={scrollingLinkClassName}>
             {item}
           </a>
         ))}
@@ -463,13 +472,13 @@ export function ScrollPaddingDemo() {
       splitDemoSections
     >
       <DemoSection label="All sides" note="scroll-p:* moves every snap edge inward from the scroll container.">
-        <div style={rulePreviewRow}>
+        <div className={rulePreviewRowClassName}>
           <ScrollPaddingSample className="scroll-p:4x" />
           <ScrollPaddingSample className="scroll-p:8x" />
         </div>
       </DemoSection>
       <DemoSection label="Axis pairs" note="scroll-p-x/y:* write physical left/right and top/bottom pairs; scroll-p-a/c:* write logical inline/block axes.">
-        <div style={rulePreviewRow}>
+        <div className={rulePreviewRowClassName}>
           <ScrollPaddingSample className="scroll-p-x:4x" />
           <ScrollPaddingSample className="scroll-p-y:4x" vertical />
           <ScrollPaddingSample className="scroll-p-a:4x" />
@@ -477,19 +486,19 @@ export function ScrollPaddingDemo() {
         </div>
       </DemoSection>
       <DemoSection label="Logical edges" note="s/e target inline-start/end, and u/n target block-start/end.">
-        <div style={rulePreviewRow}>
+        <div className={rulePreviewRowClassName}>
           <ScrollPaddingSample className="scroll-p-s:4x" />
           <ScrollPaddingSample className="scroll-p-u:4x" vertical />
         </div>
       </DemoSection>
       <DemoSection label="Physical edges" note="Physical sides stay explicit for top, right, bottom, and left.">
-        <div style={rulePreviewRow}>
+        <div className={rulePreviewRowClassName}>
           <ScrollPaddingSample className="scroll-p-t:4x" vertical />
           <ScrollPaddingSample className="scroll-p-l:4x" />
         </div>
       </DemoSection>
       <DemoSection label="Supported value forms" note="Numeric scale values, zero, and bracketed lengths all resolve through the spacing value handler.">
-        <div style={rulePreviewRow}>
+        <div className={rulePreviewRowClassName}>
           <ScrollPaddingSample className="scroll-p:0" />
           <ScrollPaddingSample className="scroll-p:[24px]" />
         </div>
@@ -502,13 +511,13 @@ export function ScrollMarginDemo() {
   return (
     <ScrollingCanvas title="scroll-margin" intro="Offsets a snap child's snap area from the container start." property="scroll-margin" label="scroll-m:" note="Scroll margin is directional margin for the target's snap area; it belongs on the snapped child." groupReferenceRowsByCssProperty splitDemoSections>
       <DemoSection label="All sides" note="scroll-m:* expands the target snap area on every side.">
-        <div style={rulePreviewRow}>
+        <div className={rulePreviewRowClassName}>
           <ScrollMarginSample className="scroll-m:4x" />
           <ScrollMarginSample className="scroll-m:8x" />
         </div>
       </DemoSection>
       <DemoSection label="Axis pairs" note="scroll-m-x/y:* write physical left/right and top/bottom pairs; scroll-m-a/c:* write logical inline/block axes.">
-        <div style={rulePreviewRow}>
+        <div className={rulePreviewRowClassName}>
           <ScrollMarginSample className="scroll-m-x:4x" />
           <ScrollMarginSample className="scroll-m-y:4x" vertical />
           <ScrollMarginSample className="scroll-m-a:4x" />
@@ -516,19 +525,19 @@ export function ScrollMarginDemo() {
         </div>
       </DemoSection>
       <DemoSection label="Logical edges" note="s/e target inline-start/end, and u/n target block-start/end.">
-        <div style={rulePreviewRow}>
+        <div className={rulePreviewRowClassName}>
           <ScrollMarginSample className="scroll-m-s:4x" />
           <ScrollMarginSample className="scroll-m-u:4x" vertical />
         </div>
       </DemoSection>
       <DemoSection label="Physical edges" note="Physical sides stay explicit for top, right, bottom, and left.">
-        <div style={rulePreviewRow}>
+        <div className={rulePreviewRowClassName}>
           <ScrollMarginSample className="scroll-m-t:4x" vertical />
           <ScrollMarginSample className="scroll-m-l:4x" />
         </div>
       </DemoSection>
       <DemoSection label="Supported value forms" note="Numeric scale values, zero, negative values, auto, and bracketed lengths all resolve through the spacing value handler.">
-        <div style={rulePreviewRow}>
+        <div className={rulePreviewRowClassName}>
           <ScrollMarginSample className="scroll-m:0" />
           <ScrollMarginSample className="scroll-m:[24px]" />
         </div>
@@ -540,11 +549,11 @@ export function ScrollMarginDemo() {
 export function ScrollBehaviorDemo() {
   return (
     <ScrollingCanvas title="scroll-behavior" intro="Makes programmatic and anchor scrolling animate smoothly instead of jumping." property="scroll-behavior" label="scroll:" note="Scroll behavior affects anchor jumps and scripted scrolling inside the element.">
-      <div className="scroll:smooth" style={{ ...box, height: 100, overflowY: "auto" }}>
-        <a href="#scroll-bottom" style={{ color: "#0f766e" }}>
+      <div className={`scroll:smooth ${scrollBoxClassName} h:[100px] overflow-y:auto`}>
+        <a href="#scroll-bottom" className={scrollingLinkClassName}>
           jump to bottom ↓
         </a>
-        <div style={{ height: 220 }} />
+        <div className="h:[220px]" />
         <div id="scroll-bottom">↑ smoothly scrolled here</div>
       </div>
     </ScrollingCanvas>
@@ -603,15 +612,15 @@ export function OverscrollBehaviorDemo() {
 export function ScrollbarWidthDemo() {
   return (
     <ScrollingCanvas title="scrollbar-width" intro="Selects a thin scrollbar, hides it, or keeps the default width." property="scrollbar-width" label="scrollbar-width:" note="Scrollbar width utilities choose the default width, a thinner scrollbar, or a hidden scrollbar while preserving scrolling.">
-      <div style={rulePreviewRow}>
-        <div data-example-mode="platform-dependent" className="scrollbar-width:auto" style={{ ...box, height: 80, overflowY: "auto", width: 220 }}>
-          <div style={{ height: 200 }}>auto scrollbar</div>
+      <div className={rulePreviewRowClassName}>
+        <div data-example-mode="platform-dependent" className={`scrollbar-width:auto ${scrollablePlatformSampleClassName}`}>
+          <div className={scrollablePlatformContentClassName}>auto scrollbar</div>
         </div>
-        <div data-example-mode="platform-dependent" className="scrollbar-width:thin" style={{ ...box, height: 80, overflowY: "auto", width: 220 }}>
-          <div style={{ height: 200 }}>thin scrollbar</div>
+        <div data-example-mode="platform-dependent" className={`scrollbar-width:thin ${scrollablePlatformSampleClassName}`}>
+          <div className={scrollablePlatformContentClassName}>thin scrollbar</div>
         </div>
-        <div data-example-mode="platform-dependent" className="scrollbar-width:none" style={{ ...box, height: 80, overflowY: "auto", width: 220 }}>
-          <div style={{ height: 200 }}>hidden scrollbar, still scrolls</div>
+        <div data-example-mode="platform-dependent" className={`scrollbar-width:none ${scrollablePlatformSampleClassName}`}>
+          <div className={scrollablePlatformContentClassName}>hidden scrollbar, still scrolls</div>
         </div>
       </div>
       <PlatformScrollbarNote property="scrollbar-width" />
@@ -637,12 +646,12 @@ export function ScrollbarThumbDemo() {
       label="scrollbar-thumb:"
       note="Thumb utilities set the moving scrollbar part; compose with scrollbar-track:* when the groove needs its own color."
     >
-      <div style={{ display: "grid", gap: 8 }}>
-        <div className="scrollbar-thumb:teal-500" style={{ ...box, height: 80, overflowY: "auto" }}>
-          <div style={{ height: 200 }}>teal thumb, transparent track</div>
+      <div className="d:grid gap:2x">
+        <div className={`scrollbar-thumb:teal-500 ${scrollbarSampleClassName}`}>
+          <div className={scrollablePlatformContentClassName}>teal thumb, transparent track</div>
         </div>
-        <div className="scrollbar-thumb:teal-500 scrollbar-track:teal-100" style={{ ...box, height: 80, overflowY: "auto" }}>
-          <div style={{ height: 200 }}>thumb + track together</div>
+        <div className={`scrollbar-thumb:teal-500 scrollbar-track:teal-100 ${scrollbarSampleClassName}`}>
+          <div className={scrollablePlatformContentClassName}>thumb + track together</div>
         </div>
       </div>
     </ScrollingCanvas>
@@ -658,8 +667,8 @@ export function ScrollbarTrackDemo() {
       label="scrollbar-track:"
       note="Track utilities set the scrollbar groove behind the thumb; compose with scrollbar-thumb:* for a complete two-color scrollbar."
     >
-      <div className="scrollbar-thumb:jade-600 scrollbar-track:jade-100" style={{ ...box, height: 80, overflowY: "auto" }}>
-        <div style={{ height: 200 }}>jade thumb on a pale track</div>
+      <div className={`scrollbar-thumb:jade-600 scrollbar-track:jade-100 ${scrollbarSampleClassName}`}>
+        <div className={scrollablePlatformContentClassName}>jade thumb on a pale track</div>
       </div>
     </ScrollingCanvas>
   );
@@ -668,15 +677,15 @@ export function ScrollbarTrackDemo() {
 export function ScrollbarGutterDemo() {
   return (
     <ScrollingCanvas title="scrollbar-gutter" intro="Reserves space for the scrollbar so content doesn't shift when it appears." property="scrollbar-gutter" label="scrollbar-gutter:" note="Use stable gutters when layout shift from appearing scrollbars would be distracting; both-edges emits stable both-edges.">
-      <div style={rulePreviewRow}>
-        <div data-example-mode="platform-dependent" className="scrollbar-gutter:auto" style={{ ...box, height: 80, overflowY: "auto", width: 220 }}>
-          <div style={{ height: 200 }}>auto gutter</div>
+      <div className={rulePreviewRowClassName}>
+        <div data-example-mode="platform-dependent" className={`scrollbar-gutter:auto ${scrollablePlatformSampleClassName}`}>
+          <div className={scrollablePlatformContentClassName}>auto gutter</div>
         </div>
-        <div data-example-mode="platform-dependent" className="scrollbar-gutter:stable" style={{ ...box, height: 80, overflowY: "auto", width: 220 }}>
-          <div style={{ height: 200 }}>stable gutter</div>
+        <div data-example-mode="platform-dependent" className={`scrollbar-gutter:stable ${scrollablePlatformSampleClassName}`}>
+          <div className={scrollablePlatformContentClassName}>stable gutter</div>
         </div>
-        <div data-example-mode="platform-dependent" className="scrollbar-gutter:both-edges" style={{ ...box, height: 80, overflowY: "auto", width: 220 }}>
-          <div style={{ height: 200 }}>stable both-edges</div>
+        <div data-example-mode="platform-dependent" className={`scrollbar-gutter:both-edges ${scrollablePlatformSampleClassName}`}>
+          <div className={scrollablePlatformContentClassName}>stable both-edges</div>
         </div>
       </div>
       <PlatformScrollbarNote property="scrollbar-gutter" />
@@ -700,18 +709,18 @@ export function ScrollSnapStopDemo() {
       splitDemoSections
     >
       <DemoSection label="Normal stop" note="normal allows momentum scrolling to pass over snap points.">
-        <div className="scroll-snap-type:x-mandatory" style={scroller}>
+        <div className={`scroll-snap-type:x-mandatory ${horizontalScrollerClassName}`}>
           {["one", "two", "three", "four", "five"].map((t) => (
-            <div key={t} className="scroll-snap-align:start scroll-snap-stop:normal" style={card}>
+            <div key={t} className={`scroll-snap-align:start scroll-snap-stop:normal ${scrollCardClassName}`}>
               {t}
             </div>
           ))}
         </div>
       </DemoSection>
       <DemoSection label="Forced stop" note="always forces the scroll to land on that snap child before moving on.">
-        <div className="scroll-snap-type:x-mandatory" style={scroller}>
+        <div className={`scroll-snap-type:x-mandatory ${horizontalScrollerClassName}`}>
           {["one", "two", "three", "four", "five"].map((t) => (
-            <div key={t} className="scroll-snap-align:start scroll-snap-stop:always" style={card}>
+            <div key={t} className={`scroll-snap-align:start scroll-snap-stop:always ${scrollCardClassName}`}>
               {t}
             </div>
           ))}
@@ -733,13 +742,13 @@ export function ScrollMarkerGroupDemo() {
       splitDemoSections
     >
       <DemoSection label="Disabled marker group" note="Use none when the scroll container should not request generated marker controls.">
-        <div style={rulePreviewRow}>
+        <div className={rulePreviewRowClassName}>
           <ScrollMarkerGroupSample className="scroll-marker-group:none" />
         </div>
       </DemoSection>
 
       <DemoSection label="Generated marker groups" note="before and after choose placement; links and tabs request a marker presentation style where supported.">
-        <div style={rulePreviewRow}>
+        <div className={rulePreviewRowClassName}>
           <ScrollMarkerGroupSample className="scroll-marker-group:before" items={["intro", "setup", "done"]} />
           <ScrollMarkerGroupSample className="scroll-marker-group:after" items={["start", "middle", "end"]} />
           <ScrollMarkerGroupSample className="scroll-marker-group:links" items={["docs", "api", "demo"]} />
@@ -748,7 +757,7 @@ export function ScrollMarkerGroupDemo() {
       </DemoSection>
 
       <DemoSection label="Supported value forms" note="Bracket syntax keeps combined keywords in one token, and CSS variables pass through for component-level configuration.">
-        <div style={rulePreviewRow}>
+        <div className={rulePreviewRowClassName}>
           <ScrollMarkerGroupSample className="scroll-marker-group:[before_tabs]" items={["plan", "build", "ship"]} />
           <ScrollMarkerGroupSample className="scroll-marker-group:$group" items={["var", "driven", "group"]} />
         </div>
@@ -770,19 +779,19 @@ export function ScrollTargetGroupDemo() {
       splitDemoSections
     >
       <DemoSection label="Browser grouping" note="auto lets the browser include this subtree in scroll target grouping where the draft feature is supported.">
-        <div style={rulePreviewRow}>
+        <div className={rulePreviewRowClassName}>
           <ScrollTargetGroupSample className="scroll-target-group:auto" />
         </div>
       </DemoSection>
 
       <DemoSection label="Opt out" note="none removes a subtree from scroll target grouping when descendants should not participate.">
-        <div style={rulePreviewRow}>
+        <div className={rulePreviewRowClassName}>
           <ScrollTargetGroupSample className="scroll-target-group:none" items={["plain a", "plain b"]} />
         </div>
       </DemoSection>
 
       <DemoSection label="Supported value forms" note="CSS variables pass through for component-level configuration.">
-        <div style={rulePreviewRow}>
+        <div className={rulePreviewRowClassName}>
           <ScrollTargetGroupSample className="scroll-target-group:$group" items={["var a", "var b"]} />
         </div>
       </DemoSection>
@@ -794,12 +803,12 @@ export function ScrollTargetGroupDemo() {
 export function ScrollStartTargetDemo() {
   return (
     <ScrollingCanvas title="scroll-start-target" intro="Marks the child that a scroll container should start scrolled to on first layout." property="scroll-start-target" label="scroll-start-target:" note="The FPWD name uses auto to mark a starting target. Put it on the child, not the scroll container.">
-      <p data-support="browser-gated" style={{ margin: 0, maxWidth: 620 }}>
+      <p data-support="browser-gated" className="m:0 max-w:[620px]">
         Browser-gated FPWD reference: CSS.supports(&quot;scroll-start-target&quot;, &quot;auto&quot;) may be false, so this static row verifies emitted classes and fallback behavior instead of claiming a guaranteed first-layout scroll offset.
       </p>
-      <section className="scroll-snap-type:x-mandatory" style={scroller} aria-label="scroll-start-target:auto carousel">
+      <section className={`scroll-snap-type:x-mandatory ${horizontalScrollerClassName}`} aria-label="scroll-start-target:auto carousel">
         {["intro", "setup", "start", "details"].map((item) => (
-          <div key={item} className={item === "start" ? "scroll-snap-align:start scroll-start-target:auto" : "scroll-snap-align:start scroll-start-target:none"} style={card}>
+          <div key={item} className={`${item === "start" ? "scroll-snap-align:start scroll-start-target:auto" : "scroll-snap-align:start scroll-start-target:none"} ${scrollCardClassName}`}>
             {item}
           </div>
         ))}
@@ -811,9 +820,9 @@ export function ScrollStartTargetDemo() {
 export function ScrollInitialTargetDemo() {
   return (
     <ScrollingCanvas title="scroll-initial-target" intro="Marks the child that the nearest scroll container should initially scroll to." property="scroll-initial-target" label="scroll-initial-target:" note="The current Editor's Draft name uses nearest to mark the initial target for its nearest scroll container.">
-      <section className="scroll-snap-type:x-mandatory" style={scroller} aria-label="scroll-initial-target:nearest carousel">
+      <section className={`scroll-snap-type:x-mandatory ${horizontalScrollerClassName}`} aria-label="scroll-initial-target:nearest carousel">
         {["one", "two", "origin", "four"].map((item) => (
-          <div key={item} className={item === "origin" ? "scroll-snap-align:start scroll-initial-target:nearest" : "scroll-snap-align:start scroll-initial-target:none"} style={card}>
+          <div key={item} className={`${item === "origin" ? "scroll-snap-align:start scroll-initial-target:nearest" : "scroll-snap-align:start scroll-initial-target:none"} ${scrollCardClassName}`}>
             {item}
           </div>
         ))}
