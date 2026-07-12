@@ -9,7 +9,7 @@ import type { Theme } from "../types";
  * footnotes.
  */
 
-function resolveColumnWidth(value: string, theme: Theme): string | number | undefined {
+function resolveColumnLength(value: string, theme: Theme): string | number | undefined {
   const escaped = h.bracket.cssvar.global(value);
   if (escaped != null) return escaped;
   const container = resolveThemeVariable(theme, "container", value);
@@ -49,8 +49,8 @@ export const publishing: Rule<Theme>[] = [
     { autocomplete: ["columns:auto", "columns:$container", "columns:<num>"] },
   ],
   [/^column-count:(.+)$/, ([, v]) => ({ "column-count": h.bracket.cssvar.global.positiveInteger(v) }), { autocomplete: ["column-count:auto", "column-count:<integer>"] }],
-  [/^column-height:(.+)$/, ([, v], { theme }) => ({ "column-height": resolveColumnWidth(v, theme) }), { autocomplete: ["column-height:auto", "column-height:<length>"] }],
-  [/^column-width:(.+)$/, ([, v], { theme }) => ({ "column-width": resolveColumnWidth(v, theme) }), { autocomplete: ["column-width:auto", "column-width:<length>"] }],
+  [/^column-height:(.+)$/, ([, v], { theme }) => ({ "column-height": resolveColumnLength(v, theme) }), { autocomplete: ["column-height:auto", "column-height:<length>"] }],
+  [/^column-width:(.+)$/, ([, v], { theme }) => ({ "column-width": resolveColumnLength(v, theme) }), { autocomplete: ["column-width:auto", "column-width:<length>"] }],
   [/^column-fill:(.+)$/, ([, v]) => ({ "column-fill": h.bracket.cssvar.global(v) }), { autocomplete: ["column-fill:balance", "column-fill:auto"] }],
   [/^column-wrap:(.+)$/, ([, v]) => ({ "column-wrap": h.bracket.cssvar.global(v) }), { autocomplete: ["column-wrap:auto", "column-wrap:nowrap", "column-wrap:wrap"] }],
   [/^column-span:(.+)$/, ([, v]) => ({ "column-span": h.bracket.cssvar.global(v) }), { autocomplete: "column-span:[]" }],

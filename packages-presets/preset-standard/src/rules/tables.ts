@@ -1,4 +1,4 @@
-import type { CSSObject, Rule, RuleContext } from "@teacss/core";
+import type { CSSObject, DynamicMatcher, Rule } from "@teacss/core";
 import * as constants from "../constants";
 import { h, makeStaticRules, resolveThemeVariable } from "../helpers";
 import type { Theme } from "../types";
@@ -8,9 +8,24 @@ import type { Theme } from "../types";
  * border-spacing (bsp, spacing scale + x/y axes), table-layout, caption-side,
  * empty-cells.
  */
-function bspValue(theme: Theme, s: string): string | number | undefined {
-  return resolveThemeVariable(theme, "spacing", s) ?? h.bracket.cssvar.global.spacing.auto.fraction.rem(s);
+function resolveBorderSpacingValue(theme: Theme, value: string): string | number | undefined {
+  return resolveThemeVariable(theme, "spacing", value) ?? h.bracket.cssvar.global.spacing.auto.fraction.rem(value);
 }
+
+function borderSpacingDeclarations(value: string | number, axis?: string): CSSObject {
+  if (axis != null) return { [`--T-bsp-${axis}`]: value, "border-spacing": "var(--T-bsp-x, 0) var(--T-bsp-y, 0)" };
+  return { "--T-bsp-x": value, "--T-bsp-y": value, "border-spacing": "var(--T-bsp-x, 0) var(--T-bsp-y, 0)" };
+}
+
+const borderSpacingAxis: DynamicMatcher<Theme> = ([, axis, size], { theme }) => {
+  const value = resolveBorderSpacingValue(theme, size);
+  return value == null ? undefined : borderSpacingDeclarations(value, axis);
+};
+
+const borderSpacing: DynamicMatcher<Theme> = ([, size], { theme }) => {
+  const value = resolveBorderSpacingValue(theme, size);
+  return value == null ? undefined : borderSpacingDeclarations(value);
+};
 
 export const tables: Rule<Theme>[] = [
   // Enum properties: keyword/global statics + a dynamic fallback for arbitrary `[…]` / `$var`.
@@ -31,22 +46,6 @@ export const tables: Rule<Theme>[] = [
   [/^cells-empty:(.+)$/, ([, s]) => ({ "empty-cells": h.bracket.cssvar.global(s) }), { autocomplete: "cells-empty:[]" }],
 
   // border-spacing / bsp (spacing scale, x/y axes)
-  [
-    /^border-spacing-([xy]):(.+)$/,
-    (([, d, s]: string[], { theme }: RuleContext<Theme>): CSSObject | undefined => {
-      const v = bspValue(theme, s);
-      if (v == null) return;
-      return { [`--T-bsp-${d}`]: v, "border-spacing": "var(--T-bsp-x, 0) var(--T-bsp-y, 0)" };
-    }) as never,
-    { autocomplete: ["border-spacing-(x|y):$spacing"] },
-  ],
-  [
-    /^border-spacing:(.+)$/,
-    (([, s]: string[], { theme }: RuleContext<Theme>): CSSObject | undefined => {
-      const v = bspValue(theme, s);
-      if (v == null) return;
-      return { "--T-bsp-x": v, "--T-bsp-y": v, "border-spacing": "var(--T-bsp-x, 0) var(--T-bsp-y, 0)" };
-    }) as never,
-    { autocomplete: ["border-spacing:$spacing"] },
-  ],
+  [/^border-spacing-([xy]):(.+)$/, borderSpacingAxis, { autocomplete: ["border-spacing-(x|y):$spacing"] }],
+  [/^border-spacing:(.+)$/, borderSpacing, { autocomplete: ["border-spacing:$spacing"] }],
 ];
