@@ -1,9 +1,12 @@
-import type { CSSProperties, ReactNode } from "react";
+import { type CSSProperties, type ReactNode, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { DemoSection } from "../_shared/DemoCanvas";
 import { LabeledSample } from "../_shared/DemoPrimitives";
 import { cascadeGuidance, type GeneratedVocabTable } from "../_shared/generatedGuidance";
 import { ruleFrameClassName, rulePreviewRow, rulePreviewRowClassName } from "../_shared/RuleTokenGallery";
 import { StandardGeneratedDemo } from "../_shared/StandardGeneratedSections";
+import { BrowserGatedCssNote } from "../_shared/SupportNotes";
+import { startViewTransition, type ViewTransitionHost } from "../_shared/viewTransitions";
 import tables from "../_vocab/tables.generated.json";
 
 const transitionTable = tables.transitions as GeneratedVocabTable;
@@ -22,10 +25,18 @@ const transitionBoxClassName = "min-w:[128px] p-y:[10px] p-x:[14px] radius:[6px]
 const behaviorTriggerClassName = `${ruleFrameClassName} group appearance:none box-sizing:border d:grid align-content:start gap:2x min-w:[176px] min-h:[112px] p:3x border-width:0 outline-offset:3 cursor:pointer font-family:inherit font-size:inherit line-height:inherit text-align:left text-color:inherit`;
 const behaviorHintClassName = "font-size:[12px] line-height:[1.4] text-color:[color-mix(in_oklab,currentColor_68%,transparent)]";
 const behaviorStateClassName = `${transitionBoxClassName} transition-property:all transition-duration:500 opacity:0@group-hover opacity:0@group-focus-within d:none@group-hover d:none@group-focus-within text-color:white bg-color:teal-700`;
-const viewFrame = { outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)", background: "color-mix(in oklab, currentColor 3%, transparent)", padding: 10 } as const;
-const viewMuted = "color-mix(in oklab, currentColor 58%, transparent)";
-const viewAccent = "#0f766e";
-const viewSoft = "color-mix(in oklab, #0f766e 15%, transparent)";
+const viewPanelClassName = `${ruleFrameClassName} box-sizing:border d:grid align-content:start gap:2x w:full max-w:[360px] min-h:[150px] p:[10px] overflow:hidden`;
+const viewPanelStackClassName = "d:grid gap:2x min-w:0 max-w:full";
+const viewDetailClassName = "font-size:[12px] line-height:[1.45] text-color:[color-mix(in_oklab,currentColor_62%,transparent)]";
+const viewControlRowClassName = "d:flex flex-wrap:wrap align-items:center gap:2x max-w:[360px]";
+const viewButtonClassName =
+  "appearance:none min-h:[38px] p-y:[7px] p-x:[11px] border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_22%,transparent)] border-color:teal-700@hover radius:2x bg-color:[color-mix(in_oklab,currentColor_5%,transparent)] bg-color:[color-mix(in_oklab,#0f766e_12%,transparent)]@hover text-color:inherit font-family:inherit font-size:[12px] font-weight:7x cursor:pointer outline-offset:3";
+const viewStatusClassName = "m:0 flex:[1_1_180px] font-size:[11.5px] line-height:[1.45] text-color:[color-mix(in_oklab,currentColor_62%,transparent)]";
+const miniPageClassName = "d:grid grid-columns:[80px_minmax(0,1fr)] grid-columns:[64px_minmax(0,1fr)]@max-[480px] gap:2x align-items:stretch min-w:0";
+const miniPageRailClassName = "min-h:[62px] radius:1x";
+const miniPageLinesClassName = "d:grid align-content:center gap:[5px] min-w:0";
+const miniPageLineClassName = "d:block h:[8px] radius:full";
+const groupChildClassName = "d:grid place-items:center min-h:[62px] p:2x radius:2x bg-color:[color-mix(in_oklab,#0f766e_14%,transparent)] outline outline-width:1 outline-color:[color-mix(in_oklab,#0f766e_48%,transparent)] font-size:[12px] font-weight:7x text-align:center";
 
 function transitionGuidance() {
   return "Use for common interactive UI where color, opacity, shadow, and transform state change should animate instead of snapping.";
@@ -76,19 +87,19 @@ function viewTransitionGuidance(property: string, value: string) {
   const cascade = cascadeGuidance(property, value);
   if (cascade) return cascade;
   if (property === "view-transition-scope") {
-    if (value === "none") return "Excludes the subtree from View Transition capture.";
-    if (value === "all") return "Lets the subtree participate in the page View Transition capture.";
+    if (value === "none") return "Creates no scope boundary, so descendant transition names remain in the surrounding transition scope.";
+    if (value === "all") return "Creates a subtree scope that isolates descendant transition names from names outside that boundary.";
   }
   if (property === "view-transition-group") {
-    if (value === "normal") return "Uses the default View Transition grouping behavior.";
-    if (value === "contain") return "Keeps descendants grouped inside this captured boundary.";
-    if (value === "nearest") return "Groups with the nearest eligible View Transition ancestor.";
-    return `Names a shared View Transition group as ${value}.`;
+    if (value === "normal") return "Adds no explicit parent, so this named capture stays in the default flat transition tree.";
+    if (value === "contain") return "Makes this named capture a container for independently named descendant groups.";
+    if (value === "nearest") return "Nests this named capture under its nearest independently captured ancestor.";
+    return `Nests this named capture under an ancestor whose view-transition-name is ${value}.`;
   }
   if (property === "view-transition-class") {
     if (value === "none") return "Adds no class to the generated View Transition pseudo-elements.";
-    if (value.startsWith("[")) return "Uses bracket syntax for one or more exact transition classes.";
-    return `Adds ${value} as a View Transition class.`;
+    if (value.startsWith("[")) return "Uses bracket syntax for exact transition classes after view-transition-name makes the element capturable.";
+    return `Adds ${value} as a pseudo-element styling hook after view-transition-name makes the element capturable.`;
   }
   return `Sets ${property} to ${value}.`;
 }
@@ -271,26 +282,64 @@ export function TransitionDelayDemo() {
   );
 }
 
-function ViewTransitionPanel({ className, title, detail, children, style }: { className: string; title: ReactNode; detail: ReactNode; children?: ReactNode; style?: CSSProperties }) {
+type ViewTransitionApi = "document" | "element";
+type ViewTransitionRunState = "fallback" | "native" | "ready";
+
+function ViewTransitionPanel({ api = "document", captureKind, children, className, detail, label, parentCapture = false, title }: { api?: ViewTransitionApi; captureKind: string; children: (active: boolean) => ReactNode; className: string; detail: ReactNode; label: string; parentCapture?: boolean; title: ReactNode }) {
+  const panelRef = useRef<HTMLElement>(null);
+  const [active, setActive] = useState(false);
+  const [runState, setRunState] = useState<ViewTransitionRunState>("ready");
+  const apiCall = api === "element" ? "element.startViewTransition()" : "document.startViewTransition()";
+
+  const toggle = () => {
+    const host = (api === "element" ? panelRef.current : typeof document === "undefined" ? null : document) as unknown as ViewTransitionHost | null;
+    const expectedState: ViewTransitionRunState = typeof host?.startViewTransition === "function" ? "native" : "fallback";
+    const mode = startViewTransition(host, () => {
+      flushSync(() => {
+        setActive((current) => !current);
+        setRunState(expectedState);
+      });
+    });
+
+    if (mode === "fallback" && expectedState === "native") {
+      flushSync(() => setRunState("fallback"));
+    }
+  };
+
+  const status = runState === "ready" ? `Ready: this button requests ${apiCall}.` : runState === "native" ? `Last update used ${apiCall}.` : `${apiCall} is unavailable or was rejected; the state still changed without transition animation.`;
+
   return (
-    <LabeledSample label={className}>
-      <section className={className} style={{ ...viewFrame, width: 300, minHeight: 132, display: "grid", gap: 8, alignContent: "start", ...style }}>
-        <strong>{title}</strong>
-        <span style={{ color: viewMuted, fontSize: 12 }}>{detail}</span>
-        {children}
-      </section>
+    <LabeledSample label={label} className="min-w:0 max-w:full">
+      <div className={viewPanelStackClassName}>
+        <section ref={panelRef} className={`${className} ${viewPanelClassName}`} data-view-transition-capture={captureKind} data-view-transition-parent={parentCapture ? "" : undefined} data-view-transition-state={active ? "expanded" : "compact"}>
+          <strong>{title}</strong>
+          <span className={viewDetailClassName}>{detail}</span>
+          {children(active)}
+        </section>
+        <div className={viewControlRowClassName}>
+          <button type="button" className={viewButtonClassName} data-view-transition-trigger="" aria-pressed={active} onClick={toggle}>
+            {active ? "Show compact state" : "Show expanded state"}
+          </button>
+          <p className={viewStatusClassName} data-view-transition-api={runState} aria-live="polite">
+            {status}
+          </p>
+        </div>
+      </div>
     </LabeledSample>
   );
 }
 
-function MiniPage({ active = false }: { active?: boolean }) {
+function MiniPage({ active }: { active: boolean }) {
+  const railPositionClassName = active ? "grid-column:[2/3] grid-row:[1/2] bg-color:teal-700" : "grid-column:[1/2] grid-row:[1/2] bg-color:[color-mix(in_oklab,currentColor_9%,transparent)]";
+  const linesPositionClassName = active ? "grid-column:[1/2] grid-row:[1/2]" : "grid-column:[2/3] grid-row:[1/2]";
+
   return (
-    <div style={{ display: "grid", gridTemplateColumns: "80px 1fr", gap: 8, alignItems: "stretch" }}>
-      <div style={{ background: active ? viewAccent : "color-mix(in oklab, currentColor 9%, transparent)", minHeight: 58 }} />
-      <div style={{ display: "grid", gap: 5 }}>
-        <span style={{ height: 8, background: active ? viewAccent : "color-mix(in oklab, currentColor 16%, transparent)" }} />
-        <span style={{ height: 8, width: "70%", background: "color-mix(in oklab, currentColor 12%, transparent)" }} />
-        <span style={{ height: 8, width: "52%", background: "color-mix(in oklab, currentColor 10%, transparent)" }} />
+    <div className={miniPageClassName} aria-hidden="true">
+      <div className={`${railPositionClassName} ${miniPageRailClassName}`} />
+      <div className={`${linesPositionClassName} ${miniPageLinesClassName}`}>
+        <span className={`${miniPageLineClassName} ${active ? "bg-color:teal-700" : "bg-color:[color-mix(in_oklab,currentColor_16%,transparent)]"}`} />
+        <span className={`${miniPageLineClassName} w:3/4 bg-color:[color-mix(in_oklab,currentColor_12%,transparent)]`} />
+        <span className={`${miniPageLineClassName} w:1/2 bg-color:[color-mix(in_oklab,currentColor_10%,transparent)]`} />
       </div>
     </div>
   );
@@ -299,19 +348,20 @@ function MiniPage({ active = false }: { active?: boolean }) {
 export function ViewTransitionScopeDemo() {
   return (
     <ViewTransitionDemo
-      intro="Limits which subtree contributes to a View Transition capture."
-      note="Use scope tokens on a subtree boundary when only part of the page should participate in a transition capture."
+      intro="Creates or omits a subtree boundary for View Transition name discovery."
+      note="view-transition-scope isolates descendant names; the JavaScript API still starts the transition and performs the underlying state change."
       property="view-transition-scope"
       referenceNote="CSS keywords and global keywords for view-transition-scope."
     >
-      <DemoSection label="view-transition-scope:none" note="Keeps this subtree out of the View Transition capture.">
-        <ViewTransitionPanel className="view-transition-scope:none" title="local update only" detail="no transition capture">
-          <MiniPage />
+      <BrowserGatedCssNote property="view-transition-scope" value="all" effect="isolated subtree name discovery and element-scoped transition behavior" />
+      <DemoSection label="view-transition-scope:none" note="Creates no new boundary. The named panel remains in the document transition's surrounding name scope.">
+        <ViewTransitionPanel captureKind="scope" className="view-transition-scope:none view-transition-name:scope-none-panel" label="view-transition-scope:none" title="document-scoped names" detail="The button starts a document transition; none does not opt this panel out of capture.">
+          {(active) => <MiniPage active={active} />}
         </ViewTransitionPanel>
       </DemoSection>
-      <DemoSection label="view-transition-scope:all" note="Lets the page shell participate in the shared transition capture.">
-        <ViewTransitionPanel className="view-transition-scope:all" title="captures the page shell" detail="full transition scope">
-          <MiniPage active />
+      <DemoSection label="view-transition-scope:all" note="Establishes a subtree scope. When supported, the control starts the transition on that element instead of the whole document.">
+        <ViewTransitionPanel api="element" captureKind="scope" className="view-transition-scope:all view-transition-name:scope-all-panel" label="view-transition-scope:all" title="isolated subtree names" detail="The element API captures this panel and its descendants as an isolated transition root.">
+          {(active) => <MiniPage active={active} />}
         </ViewTransitionPanel>
       </DemoSection>
     </ViewTransitionDemo>
@@ -320,24 +370,51 @@ export function ViewTransitionScopeDemo() {
 
 export function ViewTransitionGroupDemo() {
   return (
-    <ViewTransitionDemo intro="Controls how an element participates in View Transition grouping." note="Use grouping tokens to keep captured elements together or name related transition groups." property="view-transition-group" referenceNote="CSS keywords, named groups, and global keywords for view-transition-group.">
-      <DemoSection label="view-transition-group:normal" note="Uses the default grouping behavior for the captured element.">
-        <ViewTransitionPanel className="view-transition-group:normal" title="normal group" detail="default transition group">
-          <MiniPage />
+    <ViewTransitionDemo
+      intro="Builds parent-child relationships between independently named View Transition captures."
+      note="view-transition-group only affects elements that already have view-transition-name; use it to preserve clipping, transforms, or shared movement in the generated transition tree."
+      property="view-transition-group"
+      referenceNote="CSS keywords, named ancestor groups, and global keywords for view-transition-group."
+    >
+      <BrowserGatedCssNote property="view-transition-group" value="contain" effect="nested generated View Transition pseudo-element groups" />
+      <DemoSection label="view-transition-group:normal" note="The parent and child are both captured, but normal adds no nesting container, so the generated groups stay flat.">
+        <ViewTransitionPanel captureKind="group" className="view-transition-name:group-normal-parent view-transition-group:normal" label="view-transition-group:normal" parentCapture title="flat capture tree" detail="Both names are real captures; normal does not make the parent group contain the child group.">
+          {(active) => (
+            <div data-view-transition-child="" className={`view-transition-name:group-normal-child ${groupChildClassName} ${active ? "justify-self:end w:2/3 bg-color:[color-mix(in_oklab,#db2777_18%,transparent)]" : "justify-self:start w:1/2"}`}>
+              named child
+            </div>
+          )}
         </ViewTransitionPanel>
       </DemoSection>
-      <DemoSection label="view-transition-group:contain" note="Keeps a component transition grouped inside its own captured boundary.">
-        <ViewTransitionPanel className="view-transition-group:contain" title="contained card group" detail="card animates as one unit" style={{ background: viewSoft }}>
-          <MiniPage active />
+      <DemoSection label="view-transition-group:contain" note="contain turns this named parent capture into a container for independently named descendants.">
+        <ViewTransitionPanel
+          captureKind="group"
+          className="view-transition-name:group-contain-parent view-transition-group:contain"
+          label="view-transition-group:contain"
+          parentCapture
+          title="nested capture tree"
+          detail="The child's generated group nests under this parent's generated group when the browser supports View Transitions Level 2."
+        >
+          {(active) => (
+            <div data-view-transition-child="" className={`view-transition-name:group-contain-child ${groupChildClassName} ${active ? "justify-self:end w:2/3 bg-color:[color-mix(in_oklab,#db2777_18%,transparent)]" : "justify-self:start w:1/2"}`}>
+              contained child
+            </div>
+          )}
         </ViewTransitionPanel>
       </DemoSection>
-      <DemoSection label="view-transition-group:gallery" note="Names a shared group for related gallery items.">
-        <ViewTransitionPanel className="view-transition-group:gallery" title="gallery group" detail="related cards transition together">
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 6 }}>
-            <span style={{ height: 42, background: viewAccent }} />
-            <span style={{ height: 42, background: viewSoft, outline: `1px solid ${viewAccent}` }} />
-            <span style={{ height: 42, background: viewSoft, outline: `1px solid ${viewAccent}` }} />
-          </div>
+      <DemoSection label="view-transition-group:gallery" note="A custom identifier points each named child group at the captured ancestor whose view-transition-name is gallery.">
+        <ViewTransitionPanel captureKind="group" className="view-transition-name:gallery" label="view-transition-group:gallery" parentCapture title="named ancestor group" detail="Each card owns a unique capture name and explicitly chooses the gallery ancestor as its generated parent group.">
+          {(active) => (
+            <div className="d:grid grid-columns:[repeat(3,minmax(0,1fr))] gap:[6px] min-w:0">
+              <span data-view-transition-child="" className={`view-transition-name:gallery-card view-transition-group:gallery ${groupChildClassName} ${active ? "order:last bg-color:teal-700 text-color:white" : "order:first"}`}>
+                A
+              </span>
+              <span className={`view-transition-name:gallery-card-two view-transition-group:gallery ${groupChildClassName} ${active ? "order:first" : "order:none"}`}>B</span>
+              <span className="view-transition-name:gallery-card-three view-transition-group:gallery order:none d:grid place-items:center min-h:[62px] p:2x radius:2x bg-color:[color-mix(in_oklab,#0f766e_14%,transparent)] outline outline-width:1 outline-color:[color-mix(in_oklab,#0f766e_48%,transparent)] font-size:[12px] font-weight:7x text-align:center">
+                C
+              </span>
+            </div>
+          )}
         </ViewTransitionPanel>
       </DemoSection>
     </ViewTransitionDemo>
@@ -348,23 +425,30 @@ export function ViewTransitionClassDemo() {
   return (
     <ViewTransitionDemo
       intro="Assigns one or more classes to generated View Transition pseudo-elements."
-      note="Use class tokens when generated View Transition pseudo-elements need shared styling hooks."
+      note="view-transition-class does not capture an element by itself. Pair it with view-transition-name, then target the class from generated View Transition pseudo-element selectors."
       property="view-transition-class"
       referenceNote="CSS keywords and TeaCSS-supported class name forms for view-transition-class."
     >
+      <BrowserGatedCssNote property="view-transition-class" value="card" effect="class-qualified generated View Transition pseudo-element selectors" />
       <DemoSection label="view-transition-class:none" note="Does not add an extra transition class to the generated pseudo-elements.">
-        <ViewTransitionPanel className="view-transition-class:none" title="unclassified transition" detail="default pseudo-element styling">
-          <MiniPage />
+        <ViewTransitionPanel captureKind="class" className="view-transition-class:none view-transition-name:class-none-card" label="view-transition-class:none" title="named, unclassified capture" detail="view-transition-name creates the capture; none adds no reusable pseudo-element selector hook.">
+          {(active) => <MiniPage active={active} />}
         </ViewTransitionPanel>
       </DemoSection>
       <DemoSection label="view-transition-class:card" note="Adds a card transition class for shared pseudo-element styling.">
-        <ViewTransitionPanel className="view-transition-class:card" title="card transition class" detail="shared card animation style">
-          <MiniPage active />
+        <ViewTransitionPanel captureKind="class" className="view-transition-class:card view-transition-name:class-card" label="view-transition-class:card" title="named capture + card hook" detail="The real API transition runs; *.card pseudo-element selectors can style this capture alongside other card names.">
+          {(active) => <MiniPage active={active} />}
         </ViewTransitionPanel>
       </DemoSection>
       <DemoSection label="view-transition-class:[card_featured]" note="Adds multiple classes so a featured card can receive more specific transition styling.">
-        <ViewTransitionPanel className="view-transition-class:[card_featured]" title="featured transition class" detail="card + featured classes">
-          <div style={{ padding: 10, background: viewAccent, color: "#fff", fontWeight: 700 }}>featured card</div>
+        <ViewTransitionPanel
+          captureKind="class"
+          className="view-transition-class:[card_featured] view-transition-name:class-featured-card"
+          label="view-transition-class:[card_featured]"
+          title="named capture + two hooks"
+          detail="Bracket syntax emits card featured so broad and specific pseudo-element selectors can share the same capture."
+        >
+          {(active) => <div className={`d:grid place-items:center min-h:[68px] p:[10px] font-weight:7x ${active ? "bg-color:pink-600 text-color:white" : "bg-color:teal-700 text-color:white"}`}>featured card</div>}
         </ViewTransitionPanel>
       </DemoSection>
     </ViewTransitionDemo>

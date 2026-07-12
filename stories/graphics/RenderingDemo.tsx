@@ -1,4 +1,5 @@
-import type { CSSProperties, ReactNode } from "react";
+import { type CSSProperties, type ReactNode, useState } from "react";
+import { flushSync } from "react-dom";
 import { cssWideGuidanceRows } from "../_shared/cssWideKeywords";
 import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
 import { LabeledSample, demoSampleGrid as sampleGrid } from "../_shared/DemoPrimitives";
@@ -8,6 +9,7 @@ import { StandardGeneratedDemo } from "../_shared/StandardGeneratedSections";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
 import { BrowserGatedCssNote } from "../_shared/SupportNotes";
 import { referenceRows, rowsByTokenValue } from "../_shared/tokenReferenceRows";
+import { startViewTransition, type ViewTransitionHost } from "../_shared/viewTransitions";
 import tables from "../_vocab/tables.generated.json";
 import { interactivityGuidance } from "../adjustments/InteractivityDemo";
 
@@ -27,6 +29,14 @@ const dynamicRangePanelClassName = "p:3x border border-width:1 border-color:[col
 const dynamicRangeLabelClassName = "d:block m-b:[6px]";
 const dynamicRangeCaptionClassName = "font-size:[13px] line-height:[1.35]";
 const dynamicRangeCodeClassName = "d:block p-y:2x p-x:[10px] white-space:normal bg-color:gray-100 text-color:gray-900 border border-width:1 border-color:gray-300";
+const viewTransitionSampleStackClassName = "d:grid gap:2x min-w:0 max-w:[360px]";
+const viewTransitionStageClassName = "box-sizing:border d:grid align-items:center min-h:[112px] w:full p:3x overflow:hidden outline outline-width:1 outline-color:[color-mix(in_oklab,currentColor_13%,transparent)] bg-color:[color-mix(in_oklab,currentColor_3%,transparent)]";
+const viewTransitionSubjectClassName = "box-sizing:border d:grid align-content:center gap:1x min-h:[68px] p-y:2x p-x:3x radius:2x outline outline-width:1 outline-color:[color-mix(in_oklab,#0f766e_48%,transparent)]";
+const viewTransitionDetailClassName = "font-size:[11.5px] line-height:[1.4] text-color:[color-mix(in_oklab,currentColor_68%,transparent)]";
+const viewTransitionControlClassName = "d:flex flex-wrap:wrap align-items:center gap:2x";
+const viewTransitionButtonClassName =
+  "appearance:none min-h:[38px] p-y:[7px] p-x:[11px] border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_22%,transparent)] border-color:teal-700@hover radius:2x bg-color:[color-mix(in_oklab,currentColor_5%,transparent)] bg-color:[color-mix(in_oklab,#0f766e_12%,transparent)]@hover text-color:inherit font-family:inherit font-size:[12px] font-weight:7x cursor:pointer outline-offset:3";
+const viewTransitionStatusClassName = "m:0 flex:[1_1_170px] font-size:[11.5px] line-height:[1.45] text-color:[color-mix(in_oklab,currentColor_62%,transparent)]";
 
 // A 2x2 checker upscaled, so image-rendering differences are visible.
 const tinyChecker = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='2' height='2'%3E%3Crect width='1' height='1' fill='%237c3aed'/%3E%3Crect x='1' y='1' width='1' height='1' fill='%237c3aed'/%3E%3C/svg%3E\")";
@@ -533,37 +543,68 @@ export function ImageResolutionDemo() {
   );
 }
 
+function ViewTransitionNameSample({ className, detail, label }: { className: string; detail: ReactNode; label: string }) {
+  const [active, setActive] = useState(false);
+  const [runState, setRunState] = useState<"fallback" | "native" | "ready">("ready");
+
+  const toggle = () => {
+    const host = (typeof document === "undefined" ? null : document) as unknown as ViewTransitionHost | null;
+    const expectedState = typeof host?.startViewTransition === "function" ? "native" : "fallback";
+    const mode = startViewTransition(host, () => {
+      flushSync(() => {
+        setActive((current) => !current);
+        setRunState(expectedState);
+      });
+    });
+
+    if (mode === "fallback" && expectedState === "native") {
+      flushSync(() => setRunState("fallback"));
+    }
+  };
+
+  const status = runState === "ready" ? "Ready: this button requests document.startViewTransition()." : runState === "native" ? "Last update used document.startViewTransition()." : "document.startViewTransition() is unavailable or was rejected; the state still changed without transition animation.";
+
+  return (
+    <LabeledSample label={label} className="flex:[1_1_300px] min-w:0 max-w:full">
+      <div className={viewTransitionSampleStackClassName}>
+        <div className={viewTransitionStageClassName}>
+          <div className={`${className} ${viewTransitionSubjectClassName} ${active ? "justify-self:end w:2/3 bg-color:pink-100 text-color:pink-900" : "justify-self:start w:1/2 bg-color:teal-100 text-color:teal-900"}`} data-view-transition-name-sample="" data-view-transition-state={active ? "expanded" : "compact"}>
+            <strong>{active ? "new state" : "old state"}</strong>
+            <span className={viewTransitionDetailClassName}>{detail}</span>
+          </div>
+        </div>
+        <div className={viewTransitionControlClassName}>
+          <button type="button" className={viewTransitionButtonClassName} data-view-transition-trigger="" aria-pressed={active} onClick={toggle}>
+            {active ? "Restore old state" : "Show new state"}
+          </button>
+          <p className={viewTransitionStatusClassName} data-view-transition-api={runState} aria-live="polite">
+            {status}
+          </p>
+        </div>
+      </div>
+    </LabeledSample>
+  );
+}
+
 export function ViewTransitionNameDemo() {
   const rows: RenderingRow[] = [
     {
       className: "view-transition-name:none",
       guidance: "Opts the element out of having its own named view transition group.",
       css: "view-transition-name:none;",
-      sample: (
-        <KeywordSample key="none" label="none" className="view-transition-name:none">
-          untagged
-        </KeywordSample>
-      ),
+      sample: <ViewTransitionNameSample key="none" label="none" className="view-transition-name:none" detail="none leaves the subject inside the root capture instead of creating an independent group." />,
     },
     {
       className: "view-transition-name:header",
       guidance: "Names the element as the header transition group for the View Transitions API.",
       css: "view-transition-name:header;",
-      sample: (
-        <KeywordSample key="header" label="header" className="view-transition-name:header">
-          tagged: header
-        </KeywordSample>
-      ),
+      sample: <ViewTransitionNameSample key="header" label="header" className="view-transition-name:header" detail="header gives this moving subject its own old and new captures." />,
     },
     {
       className: "view-transition-name:[a]",
       guidance: "Uses an arbitrary custom identifier when the transition name should come from a local convention.",
       css: "view-transition-name:a;",
-      sample: (
-        <KeywordSample key="arbitrary" label="[a]" className="view-transition-name:[a]">
-          tagged: a
-        </KeywordSample>
-      ),
+      sample: <ViewTransitionNameSample key="arbitrary" label="[a]" className="view-transition-name:[a]" detail="Bracket syntax emits the custom identifier a for an independent capture." />,
     },
   ];
   return (
@@ -583,7 +624,7 @@ export function ViewTransitionNameDemo() {
           },
           {
             title: "Supported forms",
-            note: "This is a marker for transitions between document states, so the static demo shows the named element rather than an animation.",
+            note: "Each control calls the real same-document View Transitions API. A named subject moves as its own capture; none leaves it inside the root capture.",
             samples: rowsByTokenValue(rows, ["header", "[a]"]),
           },
         ]}
