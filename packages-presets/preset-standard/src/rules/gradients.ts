@@ -12,15 +12,16 @@ const STOP_INDEX_AUTOCOMPLETE = "(1|2|3|4|5|6|7|8|9)";
 const MASK_NEUTRAL_LAYER = "linear-gradient(#fff, #fff)";
 const MASK_EDGE_STOP_INDEXES = ["1", "9"] as const;
 const MASK_EDGES = ["x", "y", "t", "b", "l", "r"] as const;
-const PHYSICAL_EDGES = ["top", "right", "bottom", "left"] as const;
+const PHYSICAL_EDGES = ["t", "r", "b", "l"] as const;
 const MASK_EDGE_DIRECTIONS = {
-  x: ["left", "right"],
-  y: ["top", "bottom"],
-  t: ["top"],
-  b: ["bottom"],
-  l: ["left"],
-  r: ["right"],
+  x: ["l", "r"],
+  y: ["t", "b"],
+  t: ["t"],
+  b: ["b"],
+  l: ["l"],
+  r: ["r"],
 } as const;
+const MASK_EDGE_CSS_DIRECTIONS: Record<PhysicalEdge, string> = { t: "top", r: "right", b: "bottom", l: "left" };
 
 type GradientType = (typeof GRADIENT_TYPES)[number];
 type GradientKind = "linear" | "radial" | "conic";
@@ -39,7 +40,7 @@ interface MaskEdgeDefinition {
 
 const allGradientProps: CSSValueInput[] = makeGradientProperties();
 const MASK_EDGE_BASE_IMAGE: CSSObject = {
-  "mask-image": "var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top)",
+  "mask-image": "var(--T-mask-l), var(--T-mask-r), var(--T-mask-b), var(--T-mask-t)",
   "mask-composite": "intersect",
 };
 const MASK_EDGE_STOP_INITIAL_POSITIONS: Record<MaskEdgeStopIndex, string> = { "1": "0%", "9": "100%" };
@@ -60,7 +61,10 @@ const MASK_EDGE_DEFINITIONS = Object.fromEntries(
     return [edge, { directions, properties: [...directions.flatMap((direction) => MASK_EDGE_STOP_PROPERTIES[direction]), ...MASK_EDGE_LAYER_PROPERTIES] }];
   }),
 ) as unknown as Record<MaskEdge, MaskEdgeDefinition>;
-const MASK_EDGE_IMAGE = Object.fromEntries(PHYSICAL_EDGES.map((direction) => [direction, `linear-gradient(to ${direction}, var(--T-mask-${direction}-1-color) var(--T-mask-${direction}-1-position), var(--T-mask-${direction}-9-color) var(--T-mask-${direction}-9-position))`])) as Record<PhysicalEdge, string>;
+const MASK_EDGE_IMAGE = Object.fromEntries(PHYSICAL_EDGES.map((direction) => [direction, `linear-gradient(to ${MASK_EDGE_CSS_DIRECTIONS[direction]}, var(--T-mask-${direction}-1-color) var(--T-mask-${direction}-1-position), var(--T-mask-${direction}-9-color) var(--T-mask-${direction}-9-position))`])) as Record<
+  PhysicalEdge,
+  string
+>;
 
 function resolveInferredMaskEdgeStop(value: string, theme: Theme): ResolvedMaskStop | undefined {
   const syntax = resolveMaskInferredStopSyntax(value);

@@ -13,6 +13,8 @@ mask-x-1-color:black mask-x-9-color:transparent
 
 Each explicit edge field activates the affected physical gradient. `x` mirrors the field to left and right; `y` mirrors it to top and bottom. The fixed source order is left → right → bottom → top and the layers intersect.
 
+Internal edge variables use the same compact physical codes as the utilities: `--T-mask-l/r/b/t` for layers and `--T-mask-<l|r|b|t>-<1|9>-<color|position>` for their stop fields.
+
 Edge `from / to` aliases still map to `1 / 9` as hidden compatibility entries. Public docs, autocomplete, Storybook, and generated vocabulary expose only the indexed fields.
 
 The former typed mask gradient families are removed. Use generated family tokens for structured gradients or `mask-image:[…]` for a complete custom mask image.

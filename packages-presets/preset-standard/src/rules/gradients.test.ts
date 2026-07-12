@@ -1,11 +1,11 @@
 import { describe, expect, it } from "bun:test";
 import { assertMatched, assertMerge, assertPrimitives, assertRule, assertUtilities, tester } from "../../tests/testers";
 
-const MASK_EDGE_BASE = "mask-image:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);mask-composite:intersect;";
-const MASK_EDGE_TOP = "--T-mask-top:linear-gradient(to top, var(--T-mask-top-1-color) var(--T-mask-top-1-position), var(--T-mask-top-9-color) var(--T-mask-top-9-position));";
-const MASK_EDGE_RIGHT = "--T-mask-right:linear-gradient(to right, var(--T-mask-right-1-color) var(--T-mask-right-1-position), var(--T-mask-right-9-color) var(--T-mask-right-9-position));";
-const MASK_EDGE_BOTTOM = "--T-mask-bottom:linear-gradient(to bottom, var(--T-mask-bottom-1-color) var(--T-mask-bottom-1-position), var(--T-mask-bottom-9-color) var(--T-mask-bottom-9-position));";
-const MASK_EDGE_LEFT = "--T-mask-left:linear-gradient(to left, var(--T-mask-left-1-color) var(--T-mask-left-1-position), var(--T-mask-left-9-color) var(--T-mask-left-9-position));";
+const MASK_EDGE_BASE = "mask-image:var(--T-mask-l), var(--T-mask-r), var(--T-mask-b), var(--T-mask-t);mask-composite:intersect;";
+const MASK_EDGE_TOP = "--T-mask-t:linear-gradient(to top, var(--T-mask-t-1-color) var(--T-mask-t-1-position), var(--T-mask-t-9-color) var(--T-mask-t-9-position));";
+const MASK_EDGE_RIGHT = "--T-mask-r:linear-gradient(to right, var(--T-mask-r-1-color) var(--T-mask-r-1-position), var(--T-mask-r-9-color) var(--T-mask-r-9-position));";
+const MASK_EDGE_BOTTOM = "--T-mask-b:linear-gradient(to bottom, var(--T-mask-b-1-color) var(--T-mask-b-1-position), var(--T-mask-b-9-color) var(--T-mask-b-9-position));";
+const MASK_EDGE_LEFT = "--T-mask-l:linear-gradient(to left, var(--T-mask-l-1-color) var(--T-mask-l-1-position), var(--T-mask-l-9-color) var(--T-mask-l-9-position));";
 
 const bgLinearHead = "var(--T-g-bg-linear,var(--T-g-linear,)) var(--T-g-bg-in,var(--T-g-in,in oklab))";
 const bgRadialHead = "var(--T-g-bg-shape,var(--T-g-shape,)) var(--T-g-bg-at,var(--T-g-at,)) var(--T-g-bg-in,var(--T-g-in,in oklab))";
@@ -61,24 +61,24 @@ function generatedMaskImage(family: "linear" | "radial" | "conic", head: string)
 }
 
 describe("mask edge compatibility aliases", () => {
-  assertRule("mask-t-from:50%", `.mask-t-from\\:50\\%{${MASK_EDGE_BASE}${MASK_EDGE_TOP}--T-mask-top-1-position:50%;}`);
-  assertRule("mask-t-from:red-800", `.mask-t-from\\:red-800{${MASK_EDGE_BASE}${MASK_EDGE_TOP}--T-mask-top-1-color:var(--color-red-800);}`);
-  assertRule("mask-r-to:red-800", `.mask-r-to\\:red-800{${MASK_EDGE_BASE}${MASK_EDGE_RIGHT}--T-mask-right-9-color:var(--color-red-800);}`);
-  assertRule("mask-b-to:red-800/50", `.mask-b-to\\:red-800\\/50{${MASK_EDGE_BASE}${MASK_EDGE_BOTTOM}--T-mask-bottom-9-color:color-mix(in oklab, var(--color-red-800) 50%, transparent);}`);
-  assertRule("mask-l-from:4", `.mask-l-from\\:4{${MASK_EDGE_BASE}${MASK_EDGE_LEFT}--T-mask-left-1-position:calc(var(--spacing) * 4);}`);
-  assertRule("mask-x-from:20%", `.mask-x-from\\:20\\%{${MASK_EDGE_BASE}${MASK_EDGE_LEFT}--T-mask-left-1-position:20%;${MASK_EDGE_RIGHT}--T-mask-right-1-position:20%;}`);
-  assertRule("mask-y-to:30%", `.mask-y-to\\:30\\%{${MASK_EDGE_BASE}${MASK_EDGE_TOP}--T-mask-top-9-position:30%;${MASK_EDGE_BOTTOM}--T-mask-bottom-9-position:30%;}`);
+  assertRule("mask-t-from:50%", `.mask-t-from\\:50\\%{${MASK_EDGE_BASE}${MASK_EDGE_TOP}--T-mask-t-1-position:50%;}`);
+  assertRule("mask-t-from:red-800", `.mask-t-from\\:red-800{${MASK_EDGE_BASE}${MASK_EDGE_TOP}--T-mask-t-1-color:var(--color-red-800);}`);
+  assertRule("mask-r-to:red-800", `.mask-r-to\\:red-800{${MASK_EDGE_BASE}${MASK_EDGE_RIGHT}--T-mask-r-9-color:var(--color-red-800);}`);
+  assertRule("mask-b-to:red-800/50", `.mask-b-to\\:red-800\\/50{${MASK_EDGE_BASE}${MASK_EDGE_BOTTOM}--T-mask-b-9-color:color-mix(in oklab, var(--color-red-800) 50%, transparent);}`);
+  assertRule("mask-l-from:4", `.mask-l-from\\:4{${MASK_EDGE_BASE}${MASK_EDGE_LEFT}--T-mask-l-1-position:calc(var(--spacing) * 4);}`);
+  assertRule("mask-x-from:20%", `.mask-x-from\\:20\\%{${MASK_EDGE_BASE}${MASK_EDGE_LEFT}--T-mask-l-1-position:20%;${MASK_EDGE_RIGHT}--T-mask-r-1-position:20%;}`);
+  assertRule("mask-y-to:30%", `.mask-y-to\\:30\\%{${MASK_EDGE_BASE}${MASK_EDGE_TOP}--T-mask-t-9-position:30%;${MASK_EDGE_BOTTOM}--T-mask-b-9-position:30%;}`);
   assertRule("mask-x-via:red", "");
   assertRule("mask-a-from:20%", "");
 });
 
 describe("mask edge indexed explicit stops", () => {
-  assertRule("mask-t-1-color:red-800", `.mask-t-1-color\\:red-800{${MASK_EDGE_BASE}${MASK_EDGE_TOP}--T-mask-top-1-color:var(--color-red-800);}`);
-  assertRule("mask-t-1-position:20%", `.mask-t-1-position\\:20\\%{${MASK_EDGE_BASE}${MASK_EDGE_TOP}--T-mask-top-1-position:20%;}`);
-  assertRule("mask-t-9-color:transparent", `.mask-t-9-color\\:transparent{${MASK_EDGE_BASE}${MASK_EDGE_TOP}--T-mask-top-9-color:transparent;}`);
-  assertRule("mask-t-9-position:$fade|80%", `.mask-t-9-position\\:\\$fade\\|80\\%{${MASK_EDGE_BASE}${MASK_EDGE_TOP}--T-mask-top-9-position:var(--fade, 80%);}`);
-  assertRule("mask-x-1-color:black", `.mask-x-1-color\\:black{${MASK_EDGE_BASE}${MASK_EDGE_LEFT}--T-mask-left-1-color:black;${MASK_EDGE_RIGHT}--T-mask-right-1-color:black;}`);
-  assertRule("mask-y-9-position:85%", `.mask-y-9-position\\:85\\%{${MASK_EDGE_BASE}${MASK_EDGE_TOP}--T-mask-top-9-position:85%;${MASK_EDGE_BOTTOM}--T-mask-bottom-9-position:85%;}`);
+  assertRule("mask-t-1-color:red-800", `.mask-t-1-color\\:red-800{${MASK_EDGE_BASE}${MASK_EDGE_TOP}--T-mask-t-1-color:var(--color-red-800);}`);
+  assertRule("mask-t-1-position:20%", `.mask-t-1-position\\:20\\%{${MASK_EDGE_BASE}${MASK_EDGE_TOP}--T-mask-t-1-position:20%;}`);
+  assertRule("mask-t-9-color:transparent", `.mask-t-9-color\\:transparent{${MASK_EDGE_BASE}${MASK_EDGE_TOP}--T-mask-t-9-color:transparent;}`);
+  assertRule("mask-t-9-position:$fade|80%", `.mask-t-9-position\\:\\$fade\\|80\\%{${MASK_EDGE_BASE}${MASK_EDGE_TOP}--T-mask-t-9-position:var(--fade, 80%);}`);
+  assertRule("mask-x-1-color:black", `.mask-x-1-color\\:black{${MASK_EDGE_BASE}${MASK_EDGE_LEFT}--T-mask-l-1-color:black;${MASK_EDGE_RIGHT}--T-mask-r-1-color:black;}`);
+  assertRule("mask-y-9-position:85%", `.mask-y-9-position\\:85\\%{${MASK_EDGE_BASE}${MASK_EDGE_TOP}--T-mask-t-9-position:85%;${MASK_EDGE_BOTTOM}--T-mask-b-9-position:85%;}`);
   assertMatched("mask-t-0-color:black", []);
   assertMatched("mask-t-5-color:black", []);
   assertMatched("mask-t-1-angle:0deg", []);
@@ -87,10 +87,14 @@ describe("mask edge indexed explicit stops", () => {
 describe("mask edge custom property registrations", () => {
   it("registers only the two edge stop indexes", async () => {
     const css = (await tester.properties("mask-t-9-position:80%")) ?? "";
-    expect(css.includes('@property --T-mask-top-1-position{syntax:"<length-percentage>";inherits:false;initial-value:0%;}')).toEqual(true);
-    expect(css.includes('@property --T-mask-top-9-position{syntax:"<length-percentage>";inherits:false;initial-value:100%;}')).toEqual(true);
-    expect(css.includes('@property --T-mask-top-1-color{syntax:"<color>";inherits:false;initial-value:black;}')).toEqual(true);
-    expect(css.includes('@property --T-mask-top-9-color{syntax:"<color>";inherits:false;initial-value:transparent;}')).toEqual(true);
+    expect(css.includes('@property --T-mask-t-1-position{syntax:"<length-percentage>";inherits:false;initial-value:0%;}')).toEqual(true);
+    expect(css.includes('@property --T-mask-t-9-position{syntax:"<length-percentage>";inherits:false;initial-value:100%;}')).toEqual(true);
+    expect(css.includes('@property --T-mask-t-1-color{syntax:"<color>";inherits:false;initial-value:black;}')).toEqual(true);
+    expect(css.includes('@property --T-mask-t-9-color{syntax:"<color>";inherits:false;initial-value:transparent;}')).toEqual(true);
+    expect(css.includes("--T-mask-top")).toEqual(false);
+    expect(css.includes("--T-mask-right")).toEqual(false);
+    expect(css.includes("--T-mask-bottom")).toEqual(false);
+    expect(css.includes("--T-mask-left")).toEqual(false);
     expect(css.includes("--T-mask-linear")).toEqual(false);
     expect(css.includes("--T-mask-radial")).toEqual(false);
     expect(css.includes("--T-mask-conic")).toEqual(false);

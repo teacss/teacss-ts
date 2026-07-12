@@ -5,7 +5,7 @@ import { isGlobalKeywordValue, referenceRows, withAdditionalRows } from "../_sha
 import tables from "../_vocab/tables.generated.json";
 
 const gradientsTable = tables.gradients as GeneratedVocabTable;
-const maskEdgeBase = "mask-image:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);mask-composite:intersect;--T-mask-top:linear-gradient(to top, var(--T-mask-top-1-color) var(--T-mask-top-1-position), var(--T-mask-top-9-color) var(--T-mask-top-9-position));";
+const maskEdgeBase = "mask-image:var(--T-mask-l), var(--T-mask-r), var(--T-mask-b), var(--T-mask-t);mask-composite:intersect;--T-mask-t:linear-gradient(to top, var(--T-mask-t-1-color) var(--T-mask-t-1-position), var(--T-mask-t-9-color) var(--T-mask-t-9-position));";
 
 const edgeNames: Record<string, string> = {
   b: "bottom edge",
@@ -52,12 +52,12 @@ function appendResidualGroups(groups: RuleReferenceGroup[], rows: readonly Gener
 }
 
 const supportedValueFormRows: readonly GeneratedGuidanceRow[] = [
-  { className: "mask-t-1-color:red-500", css: `${maskEdgeBase}--T-mask-top-1-color:var(--color-red-500);`, guidance: "Uses a theme palette color for a stop.", value: "red-500" },
-  { className: "mask-t-1-color:red-500/50", css: `${maskEdgeBase}--T-mask-top-1-color:color-mix(in oklab, var(--color-red-500) 50%, transparent);`, guidance: "Applies an opacity modifier to a theme color.", value: "red-500/50" },
-  { className: "mask-t-1-color:$edge", css: `${maskEdgeBase}--T-mask-top-1-color:var(--edge);`, guidance: "Reads a stop color from a CSS variable.", value: "$edge" },
-  { className: "mask-t-1-position:4", css: `${maskEdgeBase}--T-mask-top-1-position:calc(var(--spacing) * 4);`, guidance: "Uses the spacing scale for a stop position.", value: "4" },
-  { className: "mask-t-1-position:[2rem]", css: `${maskEdgeBase}--T-mask-top-1-position:2rem;`, guidance: "Uses an arbitrary length for a stop position.", value: "[2rem]" },
-  { className: "mask-t-1-position:$fade|80%", css: `${maskEdgeBase}--T-mask-top-1-position:var(--fade, 80%);`, guidance: "Reads a position from a CSS variable with an 80% fallback.", value: "$fade|80%" },
+  { className: "mask-t-1-color:red-500", css: `${maskEdgeBase}--T-mask-t-1-color:var(--color-red-500);`, guidance: "Uses a theme palette color for a stop.", value: "red-500" },
+  { className: "mask-t-1-color:red-500/50", css: `${maskEdgeBase}--T-mask-t-1-color:color-mix(in oklab, var(--color-red-500) 50%, transparent);`, guidance: "Applies an opacity modifier to a theme color.", value: "red-500/50" },
+  { className: "mask-t-1-color:$edge", css: `${maskEdgeBase}--T-mask-t-1-color:var(--edge);`, guidance: "Reads a stop color from a CSS variable.", value: "$edge" },
+  { className: "mask-t-1-position:4", css: `${maskEdgeBase}--T-mask-t-1-position:calc(var(--spacing) * 4);`, guidance: "Uses the spacing scale for a stop position.", value: "4" },
+  { className: "mask-t-1-position:[2rem]", css: `${maskEdgeBase}--T-mask-t-1-position:2rem;`, guidance: "Uses an arbitrary length for a stop position.", value: "[2rem]" },
+  { className: "mask-t-1-position:$fade|80%", css: `${maskEdgeBase}--T-mask-t-1-position:var(--fade, 80%);`, guidance: "Reads a position from a CSS variable with an 80% fallback.", value: "$fade|80%" },
 ];
 
 const anatomyCss = `
