@@ -7,6 +7,10 @@ function resolveOverflowClipMargin(value: string): string | number | undefined {
   return h.bracket.cssvar.global.px(value) ?? value;
 }
 
+function bracketCssVar(property: string) {
+  return ([, value]: RegExpMatchArray) => ({ [property]: h.bracket.cssvar(value) });
+}
+
 export const overflows: Rule<Theme>[] = [
   ...makeStaticRules("overflow", constants.overflowValues),
   ...makeStaticRules("overflow-x", constants.overflowValues),
@@ -19,11 +23,11 @@ export const overflows: Rule<Theme>[] = [
   ...makeStaticRules("text-overflow", constants.textOverflowValues),
 
   ["text-overflow:truncate", { overflow: "hidden", "text-overflow": "ellipsis", "white-space": "nowrap" }],
-  [/^overflow:(.+)$/, ([, v]) => ({ overflow: h.bracket.cssvar(v) }), { autocomplete: "overflow:[]" }],
-  [/^overflow-x:(.+)$/, ([, v]) => ({ "overflow-x": h.bracket.cssvar(v) }), { autocomplete: "overflow-x:[]" }],
-  [/^overflow-y:(.+)$/, ([, v]) => ({ "overflow-y": h.bracket.cssvar(v) }), { autocomplete: "overflow-y:[]" }],
-  [/^overflow-a:(.+)$/, ([, v]) => ({ "overflow-inline": h.bracket.cssvar(v) }), { autocomplete: "overflow-a:[]" }],
-  [/^overflow-c:(.+)$/, ([, v]) => ({ "overflow-block": h.bracket.cssvar(v) }), { autocomplete: "overflow-c:[]" }],
+  [/^overflow:(.+)$/, bracketCssVar("overflow"), { autocomplete: "overflow:[]" }],
+  [/^overflow-x:(.+)$/, bracketCssVar("overflow-x"), { autocomplete: "overflow-x:[]" }],
+  [/^overflow-y:(.+)$/, bracketCssVar("overflow-y"), { autocomplete: "overflow-y:[]" }],
+  [/^overflow-a:(.+)$/, bracketCssVar("overflow-inline"), { autocomplete: "overflow-a:[]" }],
+  [/^overflow-c:(.+)$/, bracketCssVar("overflow-block"), { autocomplete: "overflow-c:[]" }],
   [/^overflow-anchor:(.+)$/, ([, v]) => ({ "overflow-anchor": h.bracket.cssvar.global(v) }), { autocomplete: "overflow-anchor:[]" }],
   [/^overflow-m(?:-(x|y|a|c|s|e|u|n|t|r|b|l))?:(.+)$/, directionSize("overflow-clip-margin", resolveOverflowClipMargin), { autocomplete: ["overflow-m:<num>", "overflow-m-(x|y|a|c|s|e|u|n|t|r|b|l):<num>"] }],
   [/^text-overflow:(.+)$/, ([, s]) => ({ "text-overflow": h.bracket.cssvar.global(s) }), { autocomplete: "text-overflow:[]" }],
