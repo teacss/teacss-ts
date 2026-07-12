@@ -139,13 +139,13 @@ describe("Gradient assembly demos", () => {
     expect(html.includes('aria-label="border-from:')).toEqual(false);
   });
 
-  it("renders the single-layer mask-gradient page after border-gradient", () => {
+  it("renders the fixed-family mask-gradient page after border-gradient", () => {
     const html = renderToStaticMarkup(<MaskGradientDemo />);
 
     expect(countOccurrences(html, 'data-mask-gradient-example-row=""')).toEqual(3);
     expect(html.includes(">mask-gradient</h2>")).toEqual(true);
     expect(html.includes('data-reference-group="mask-gradient-types"')).toEqual(true);
-    expect(html.includes('data-reference-subgroup="single-layer-gradient-types"')).toEqual(true);
+    expect(html.includes('data-reference-subgroup="fixed-family-gradient-types"')).toEqual(true);
     expect(html.includes('data-reference-group="mask-component-overrides"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="mask-linear-to"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="mask-linear-angle"')).toEqual(true);
@@ -154,11 +154,17 @@ describe("Gradient assembly demos", () => {
     expect(html.includes('data-reference-subgroup="mask-conic-pivot"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="mask-conic-start-angle"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="mask-color-interpolation"')).toEqual(true);
+    expect(html.includes('data-reference-subgroup="mask-linear-family-components"')).toEqual(true);
+    expect(html.includes('data-reference-subgroup="mask-radial-family-components"')).toEqual(true);
+    expect(html.includes('data-reference-subgroup="mask-conic-family-components"')).toEqual(true);
     expect(html.includes('data-reference-group="mask-indexed-stop-overrides"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="mask-stop-color"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="mask-linear-radial-stop-position"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="mask-conic-stop-angle"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="mask-stop-disable"')).toEqual(true);
+    expect(html.includes('data-reference-subgroup="mask-linear-family-stops"')).toEqual(true);
+    expect(html.includes('data-reference-subgroup="mask-radial-family-stops"')).toEqual(true);
+    expect(html.includes('data-reference-subgroup="mask-conic-family-stops"')).toEqual(true);
     expect(html.includes('data-token="mask-g:linear"')).toEqual(true);
     expect(html.includes('data-token="mask-g:radial"')).toEqual(true);
     expect(html.includes('data-token="mask-g:conic"')).toEqual(true);
@@ -166,12 +172,13 @@ describe("Gradient assembly demos", () => {
     expect(html.includes('data-token="mask-g-angle:45deg"')).toEqual(true);
     expect(html.includes('data-token="mask-g-pivot:top-right"')).toEqual(true);
     expect(html.includes('data-token="mask-g-5:none"')).toEqual(true);
-    expect(html.includes("mask-g:radial g-shape:circle g-at:center")).toEqual(true);
-    expect(html.includes("mask-g:linear g-to:right mask-g-to:left")).toEqual(true);
-    expect(html.includes("mask-g:conic g-from:0deg mask-g-from:45deg g-pivot:center mask-g-pivot:top-right")).toEqual(true);
-    expect(html.includes("mask-g:linear g-angle:0deg mask-g-angle:45deg g-in:oklab mask-g-in:oklch-longer")).toEqual(true);
-    expect(html.includes("g-5-position:50% mask-g-5-position:100%")).toEqual(true);
-    expect(html.includes("g-5-angle:0deg mask-g-5-angle:180deg")).toEqual(true);
+    expect(html.includes("mask-g:linear mask-g:radial mask-g:conic")).toEqual(true);
+    expect(html.includes("mask-g:linear mask-g:radial mask-g-linear-to:right")).toEqual(true);
+    expect(html.includes("mask-g-linear-angle:45deg")).toEqual(true);
+    expect(html.includes("mask-g-radial-at:center")).toEqual(true);
+    expect(html.includes("mask-g-conic-pivot:center")).toEqual(true);
+    expect(html.includes("mask-g-linear-5-position:50%")).toEqual(true);
+    expect(html.includes("mask-g-conic-5-angle:180deg")).toEqual(true);
     expect(html.includes('data-token="mask-g:repeating-linear"')).toEqual(false);
     expect(html.includes("mask-linear-0-color:")).toEqual(false);
   });

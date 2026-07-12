@@ -83,12 +83,30 @@ function generatedGradientGroup(token: MergerTokenView): string[] | null {
 
   if (prefix === "bg-g" && value != null && generatedGradientTypes.has(value)) return ["background-image", atom("bg", "gradient", "source"), atom("bg", "gradient", "type")];
   if (prefix === "border-g" && value != null && generatedGradientTypes.has(value)) return ["border-image-source", atom("border", "gradient", "source"), atom("border", "gradient", "type")];
-  if (prefix === "mask-g" && value != null && gradientKinds.has(value)) return ["mask-image", atom("mask", "single-gradient", "source"), atom("mask", "single-gradient", "type")];
+  if (prefix === "mask-g" && value != null && gradientKinds.has(value)) return ["mask-image", "mask-composite", atom("mask", "generated-gradient", "source"), atom("mask", "generated-gradient", value)];
 
   return null;
 }
 
 function gradientComponentGroup(token: MergerTokenView): string[] | null {
+  const familyComponent = token.prefix.match(/^mask-g-(linear|radial|conic)-(to|angle|shape|at|from|pivot|in)$/);
+  if (familyComponent) {
+    const [, family, rawName] = familyComponent;
+    const name = rawName === "to" || rawName === "angle" ? "linear" : rawName === "from" ? "conic" : rawName;
+    const valid = (family === "linear" && (name === "linear" || name === "in")) || (family === "radial" && (name === "shape" || name === "at" || name === "in")) || (family === "conic" && (name === "conic" || name === "pivot" || name === "in"));
+    return valid ? [atom("g", "mask", family, name)] : null;
+  }
+
+  const familyStop = token.prefix.match(/^mask-g-(linear|radial|conic)-([1-9])(?:-(color|position|angle))?$/);
+  if (familyStop) {
+    if (token.value == null || token.value.length === 0) return null;
+    const [, family, index, field] = familyStop;
+    const validField = field === "color" || ((family === "linear" || family === "radial") && field === "position") || (family === "conic" && field === "angle");
+    if (field == null && token.value !== "none") return null;
+    if (field != null && (token.value === "none" || !validField)) return null;
+    return [atom("g", "mask", family, "stop", index, "active"), atom("g", "mask", family, "stop", index, field ?? "none")];
+  }
+
   const component = token.prefix.match(/^(?:(bg|border|mask)-)?g-(to|angle|from|at|pivot|shape|in)$/);
   if (component) {
     const scope = component[1] ?? "global";
@@ -148,7 +166,7 @@ function imageInfo(token: MergerTokenView): ImageInfo | null {
   if (prefix === "border-image" || prefix === "border-image-source") return { namespace: "border", kind: "image", generic: true };
   if (prefix === "border-g" && token.value != null && generatedGradientTypes.has(token.value)) return { namespace: "border", kind: "gradient" };
   if (prefix === "mask-image") return { namespace: "mask", kind: "image", generic: true };
-  if (prefix === "mask-g" && token.value != null && gradientKinds.has(token.value)) return { namespace: "mask", kind: "single-gradient" };
+  if (prefix === "mask-g" && token.value != null && gradientKinds.has(token.value)) return { namespace: "mask", kind: "generated-gradient", family: token.value };
   if (prefix.startsWith("mask-")) {
     const parts = prefix.split("-");
     const kind = parts[1];
@@ -165,6 +183,17 @@ function imageInfo(token: MergerTokenView): ImageInfo | null {
 }
 
 function gradientStopInfo(token: MergerTokenView): GradientStopInfo | null {
+  const familyStop = token.prefix.match(/^mask-g-(linear|radial|conic)-([1-9])(?:-(color|position|angle))?$/);
+  if (familyStop) {
+    if (token.value == null || token.value.length === 0) return null;
+    const [, family, index, field] = familyStop;
+    const validField = field === "color" || ((family === "linear" || family === "radial") && field === "position") || (family === "conic" && field === "angle");
+    const none = field == null && token.value === "none";
+    if (!none && !validField) return null;
+    if (field != null && token.value === "none") return null;
+    return { scope: `mask-${family}`, index, none };
+  }
+
   const stop = token.prefix.match(/^(?:(bg|border|mask)-)?g-([1-9])(?:-(color|position|angle))?$/);
   if (!stop) return null;
   if (token.value == null || token.value.length === 0) return null;
@@ -199,6 +228,7 @@ function resolveImage(earlier: MergerTokenView, later: MergerTokenView, fallback
       return "earlier";
     }
   }
+  if (a.kind === "generated-gradient" && b.kind === "generated-gradient" && a.family !== b.family) return "none";
   return fallback === "none" ? "none" : null;
 }
 

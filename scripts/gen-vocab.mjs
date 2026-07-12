@@ -15,6 +15,7 @@ import { declsOf } from "../stories/_vocab/declsOf.ts";
 
 const OUT = "stories/_vocab/tables.generated.json";
 const DOC_OUT = "docs/knowledge/vocabulary.md";
+const MAX_UTILITY_DECLARATIONS_LENGTH = 2000;
 const check = process.argv.includes("--check");
 
 // Reduce the generated CSS to the utility's own declarations: take the last
@@ -39,10 +40,9 @@ for (const [category, groups] of Object.entries(categories)) {
         seen.add(cls);
         const { css } = await gen.generate(cls, { preflights: false });
         const decls = declsOf(css);
-        // A real utility's declarations are short; a multi-KB result means the
-        // token pulled in a preflight/palette dump (e.g. bare global keywords),
-        // not a utility — drop it.
-        if (decls && decls.length <= 1000) rows.push({ class: cls, css: decls });
+        // Generated mask family activators legitimately carry a fixed three-slot
+        // declaration. Larger results still indicate a preflight/palette dump.
+        if (decls && decls.length <= MAX_UTILITY_DECLARATIONS_LENGTH) rows.push({ class: cls, css: decls });
         else dropped.push(cls);
       }
     }

@@ -8,10 +8,12 @@ const MASK_GRADIENT_TYPES = ["linear", "radial", "conic"] as const;
 const SURFACES = ["bg", "border", "mask"] as const;
 const STOP_INDEXES = [1, 2, 3, 4, 5, 6, 7, 8, 9] as const;
 const STOP_INDEX_AUTOCOMPLETE = "(1|2|3|4|5|6|7|8|9)";
+const MASK_NEUTRAL_LAYER = "linear-gradient(#fff, #fff)";
 
 type GradientType = (typeof GRADIENT_TYPES)[number];
 type GradientKind = "linear" | "radial" | "conic";
 type GradientSurface = (typeof SURFACES)[number];
+type MaskGradientType = (typeof MASK_GRADIENT_TYPES)[number];
 type StopPositionKind = "position" | "angle";
 
 const allGradientProps: CSSValueInput[] = makeGradientProperties();
@@ -35,7 +37,17 @@ function makeGradientProperties(): CSSValueInput[] {
     }
   }
 
-  return [...names].map((name) => defineProperty(name));
+  for (const family of MASK_GRADIENT_TYPES) {
+    const components = family === "linear" ? ["linear", "in"] : family === "radial" ? ["shape", "at", "in"] : ["conic", "pivot", "in"];
+    for (const component of components) add(`--T-g-mask-${family}-${component}`);
+
+    const kind = family === "conic" ? "angle" : "position";
+    for (const index of STOP_INDEXES) {
+      for (const name of [`${index}-color`, `${index}-at-${kind}`, `${index}-${kind}`]) add(`--T-g-mask-${family}-${name}`);
+    }
+  }
+
+  return [...names].map((name) => defineProperty(name)).concat(MASK_GRADIENT_TYPES.map((family) => defineProperty(`--T-g-mask-${family}-layer`, { initialValue: MASK_NEUTRAL_LAYER })));
 }
 
 function kindOf(type: GradientType): GradientKind {
@@ -52,8 +64,16 @@ function globalName(name: string): string {
   return `--T-g-${name}`;
 }
 
+function maskFamilyName(family: MaskGradientType, name: string): string {
+  return `--T-g-mask-${family}-${name}`;
+}
+
 function scopedVar(scope: GradientSurface, name: string, global: string, fallback = ""): string {
   return `var(${scopedName(scope, name)},var(${globalName(global)},${fallback}))`;
+}
+
+function maskFamilyVar(family: MaskGradientType, name: string, surface: string, global: string, fallback = ""): string {
+  return `var(${maskFamilyName(family, name)},var(${scopedName("mask", surface)},var(${globalName(global)},${fallback})))`;
 }
 
 function stopDefaultPosition(index: number): string {
@@ -95,6 +115,39 @@ function gradientValue(scope: GradientSurface, type: GradientType): string {
   return `${type}-gradient(${gradientHead(scope, type)}${stopFragments(scope, stopKind)})`;
 }
 
+function maskFamilyHead(family: MaskGradientType): string {
+  const interpolation = maskFamilyVar(family, "in", "in", "in", "in oklab");
+  if (family === "linear") return `${maskFamilyVar(family, "linear", "linear", "linear")} ${interpolation}`;
+  if (family === "radial") return `${maskFamilyVar(family, "shape", "shape", "shape")} ${maskFamilyVar(family, "at", "at", "at")} ${interpolation}`;
+  return `${maskFamilyVar(family, "conic", "conic", "conic")} ${maskFamilyVar(family, "pivot", "pivot", "pivot")} ${interpolation}`;
+}
+
+function maskFamilyStop(family: MaskGradientType, index: number, kind: StopPositionKind): string {
+  const color = maskFamilyVar(family, `${index}-color`, `${index}-color`, `${index}-color`, "transparent");
+  const at = maskFamilyVar(family, `${index}-at-${kind}`, `${index}-at-${kind}`, `${index}-at-${kind}`, stopDefaultPosition(index));
+  return `${color} ${at}`;
+}
+
+function maskFamilyStopFragment(family: MaskGradientType, index: number, kind: StopPositionKind): string {
+  const fallback = index === 1 || index === 9 ? `, ${maskFamilyStop(family, index, kind)}` : "";
+  return maskFamilyVar(family, `${index}-${kind}`, `${index}-${kind}`, `${index}-${kind}`, fallback);
+}
+
+function maskFamilyGradientValue(family: MaskGradientType): string {
+  const kind: StopPositionKind = family === "conic" ? "angle" : "position";
+  const stops = STOP_INDEXES.map((index) => maskFamilyStopFragment(family, index, kind)).join("");
+  return `${family}-gradient(${maskFamilyHead(family)}${stops})`;
+}
+
+function generatedMaskSource(family: MaskGradientType): (CSSValueInput | string)[] {
+  const css: CSSObject = {
+    "mask-image": MASK_GRADIENT_TYPES.map((type) => `var(--T-g-mask-${type}-layer,${MASK_NEUTRAL_LAYER})`).join(", "),
+    "mask-composite": "intersect",
+    [`--T-g-mask-${family}-layer`]: maskFamilyGradientValue(family),
+  };
+  return [css, ...allGradientProps];
+}
+
 function primitiveDeclaration(property: string, value: string): CSSValueInput {
   return {
     [symbols.layer]: LAYER_PRIMITIVES,
@@ -103,12 +156,17 @@ function primitiveDeclaration(property: string, value: string): CSSValueInput {
 }
 
 function surfaceGradient(surface: GradientSurface, type: GradientType): (CSSValueInput | string)[] {
+  if (surface === "mask") return generatedMaskSource(type as MaskGradientType);
   const css: CSSObject = surface === "bg" ? { "background-image": gradientValue(surface, type) } : surface === "border" ? { "border-image-source": gradientValue(surface, type) } : { "mask-image": gradientValue(surface, type) };
 
   const out: (CSSValueInput | string)[] = [css];
   if (surface === "border") out.push(primitiveDeclaration("border-image-slice", "1"));
   out.push(...allGradientProps);
   return out;
+}
+
+function maskFamilyComponentRule(family: MaskGradientType, name: string, value: string): (CSSValueInput | string)[] {
+  return [{ [maskFamilyName(family, name)]: value }, ...allGradientProps];
 }
 
 function scopedProperty(scope: string | undefined, name: string): string | undefined {
@@ -189,10 +247,113 @@ function stopRule([, rawScope, rawIndex, field, value]: string[], { theme }: Rul
   return [css, ...allGradientProps];
 }
 
+function authoredMaskFamilyStopFragment(family: MaskGradientType, index: number, kind: StopPositionKind): string {
+  return `, ${maskFamilyStop(family, index, kind)}`;
+}
+
+function maskFamilyStopRule([, rawFamily, rawIndex, field, value]: string[], { theme }: RuleContext<Theme>): (CSSValueInput | string)[] | undefined {
+  const family = rawFamily as MaskGradientType;
+  const index = Number(rawIndex);
+  const kind: StopPositionKind = family === "conic" ? "angle" : "position";
+  if (!STOP_INDEXES.includes(index as (typeof STOP_INDEXES)[number])) return;
+
+  if (field == null) {
+    if (value !== "none") return;
+    return [{ [maskFamilyName(family, `${index}-${kind}`)]: " " }, ...allGradientProps];
+  }
+  if (value === "none" || (field !== "color" && field !== kind)) return;
+
+  const css: CSSObject = {};
+  if (field === "color") {
+    const color = resolveStopColor(value, theme);
+    if (color == null) return;
+    css[maskFamilyName(family, `${index}-color`)] = color;
+  } else {
+    const position = resolveStopPosition(kind, value);
+    if (position == null) return;
+    css[maskFamilyName(family, `${index}-at-${kind}`)] = position;
+  }
+  css[maskFamilyName(family, `${index}-${kind}`)] = authoredMaskFamilyStopFragment(family, index, kind);
+  return [css, ...allGradientProps];
+}
+
 export const gradients: Rule<Theme>[] = [
   ...GRADIENT_TYPES.map((type) => [`bg-g:${type}`, surfaceGradient("bg", type)] as Rule<Theme>),
   ...GRADIENT_TYPES.map((type) => [`border-g:${type}`, surfaceGradient("border", type)] as Rule<Theme>),
   ...MASK_GRADIENT_TYPES.map((type) => [`mask-g:${type}`, surfaceGradient("mask", type)] as Rule<Theme>),
+
+  [
+    /^mask-g-linear-to:(.+)$/,
+    (([, value]: string[]) => {
+      const resolved = resolveGradientSideComponent(value);
+      return resolved == null ? undefined : maskFamilyComponentRule("linear", "linear", resolved);
+    }) as never,
+    { autocomplete: ["mask-g-linear-to:(top|right|bottom|left|top-left|top-right|bottom-left|bottom-right)", "mask-g-linear-to:$to"] },
+  ],
+  [
+    /^mask-g-linear-angle:(.+)$/,
+    (([, value]: string[]) => {
+      const resolved = resolveGradientAngleValue(value);
+      return resolved == null ? undefined : maskFamilyComponentRule("linear", "linear", resolved);
+    }) as never,
+    { autocomplete: ["mask-g-linear-angle:<angle>", "mask-g-linear-angle:$angle"] },
+  ],
+  [
+    /^mask-g-radial-shape:(.+)$/,
+    (([, value]: string[]) => {
+      const resolved = resolveGradientShapeComponent(value);
+      return resolved == null ? undefined : maskFamilyComponentRule("radial", "shape", resolved);
+    }) as never,
+    { autocomplete: ["mask-g-radial-shape:(circle|ellipse|closest-side|closest-corner|farthest-side|farthest-corner)", "mask-g-radial-shape:[]", "mask-g-radial-shape:$shape"] },
+  ],
+  [
+    /^mask-g-radial-at:(.+)$/,
+    (([, value]: string[]) => {
+      const resolved = resolveGradientAtComponent(value);
+      return resolved == null ? undefined : maskFamilyComponentRule("radial", "at", resolved);
+    }) as never,
+    { autocomplete: ["mask-g-radial-at:(center|top|right|bottom|left|top-left|top-right|bottom-left|bottom-right)", "mask-g-radial-at:[]", "mask-g-radial-at:$at"] },
+  ],
+  [
+    /^mask-g-conic-from:(.+)$/,
+    (([, value]: string[]) => {
+      const resolved = resolveGradientFromComponent(value);
+      return resolved == null ? undefined : maskFamilyComponentRule("conic", "conic", resolved);
+    }) as never,
+    { autocomplete: ["mask-g-conic-from:<angle>", "mask-g-conic-from:$from"] },
+  ],
+  [
+    /^mask-g-conic-pivot:(.+)$/,
+    (([, value]: string[]) => {
+      const resolved = resolveGradientAtComponent(value);
+      return resolved == null ? undefined : maskFamilyComponentRule("conic", "pivot", resolved);
+    }) as never,
+    { autocomplete: ["mask-g-conic-pivot:(center|top|right|bottom|left|top-left|top-right|bottom-left|bottom-right)", "mask-g-conic-pivot:[]", "mask-g-conic-pivot:$pivot"] },
+  ],
+  [
+    /^mask-g-(linear|radial|conic)-in:(.+)$/,
+    (([, family, value]: string[]) => {
+      const resolved = resolveGradientInComponent(value);
+      return resolved == null ? undefined : maskFamilyComponentRule(family as MaskGradientType, "in", resolved);
+    }) as never,
+    { autocomplete: ["mask-g-(linear|radial|conic)-in:(oklab|oklch|srgb|hsl)", "mask-g-(linear|radial|conic)-in:(oklch-longer|hsl-shorter)", "mask-g-(linear|radial|conic)-in:$in"] },
+  ],
+  [
+    /^mask-g-(linear|radial|conic)-([1-9])(?:-(color|position|angle))?:(.+)$/,
+    maskFamilyStopRule as never,
+    {
+      autocomplete: [
+        `mask-g-(linear|radial)-${STOP_INDEX_AUTOCOMPLETE}-color:$colors`,
+        `mask-g-(linear|radial)-${STOP_INDEX_AUTOCOMPLETE}-position:(0%|50%|100%|24px)`,
+        `mask-g-(linear|radial)-${STOP_INDEX_AUTOCOMPLETE}-position:[]`,
+        `mask-g-(linear|radial)-${STOP_INDEX_AUTOCOMPLETE}:none`,
+        `mask-g-conic-${STOP_INDEX_AUTOCOMPLETE}-color:$colors`,
+        `mask-g-conic-${STOP_INDEX_AUTOCOMPLETE}-angle:(0%|50%|100%|0deg|180deg|360deg)`,
+        `mask-g-conic-${STOP_INDEX_AUTOCOMPLETE}-angle:[]`,
+        `mask-g-conic-${STOP_INDEX_AUTOCOMPLETE}:none`,
+      ],
+    },
+  ],
 
   [
     /^(?:(bg|border|mask)-)?g-to:(.+)$/,
