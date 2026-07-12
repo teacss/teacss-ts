@@ -3,29 +3,40 @@ import { DemoSection } from "../_shared/DemoCanvas";
 import { LabeledSample } from "../_shared/DemoPrimitives";
 import { cascadeGuidance, type GeneratedVocabTable } from "../_shared/generatedGuidance";
 import { StandardGeneratedDemo, type StandardGeneratedExampleGroup, type StandardGeneratedExampleGroupInput, standardGeneratedReferenceRow } from "../_shared/StandardGeneratedSections";
-import { BrowserGatedCssNote } from "../_shared/SupportNotes";
+import { BrowserGatedCssNote, BrowserGatedNote } from "../_shared/SupportNotes";
 import tables from "../_vocab/tables.generated.json";
 
-const frame = { outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)", background: "color-mix(in oklab, currentColor 3%, transparent)", padding: 10 } as const;
-const box = { background: "#0f766e", color: "#fff", padding: "6px 10px" } as const;
 const articleText = "TeaCSS documents long-form layouts with stable, explicit utilities so generated articles, manuals, and paged output stay predictable across templates.";
 const publishingTable = tables.publishing as GeneratedVocabTable;
-const articleCardStyle: CSSProperties = {
-  breakInside: "avoid",
-  margin: "0 0 8px",
-  padding: "6px 7px",
-  border: "1px solid color-mix(in oklab, currentColor 12%, transparent)",
-  borderRadius: 4,
-  background: "color-mix(in oklab, currentColor 5%, transparent)",
-};
-const articleKickerStyle: CSSProperties = {
-  display: "block",
-  marginBottom: 2,
-  color: "#0f766e",
-  fontSize: 11,
-  fontWeight: 700,
-  letterSpacing: 0,
-  textTransform: "uppercase",
+const frameClassName = "outline outline-width:1 outline-color:[color-mix(in_oklab,currentColor_13%,transparent)] bg-color:[color-mix(in_oklab,currentColor_3%,transparent)] p:[10px]";
+const articleCardClassName = "break-inside:avoid m-t:0 m-x:0 m-b:2x p-y:[6px] p-x:[7px] border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_12%,transparent)] radius:1x bg-color:[color-mix(in_oklab,currentColor_5%,transparent)]";
+const articleKickerClassName = "d:block m-b:[2px] text-color:[#0f766e] font-size:[11px] font-weight:7x letter-spacing:0 text-transform:uppercase";
+const multiColumnBaseClassName = `${frameClassName} box-sizing:border-box max-w:full min-w:0 gap-column:4x rule-column:[1px_solid_color-mix(in_oklab,currentColor_16%,transparent)] line-height:[1.42]`;
+const fallbackCardClassName = `${frameClassName} box-sizing:border-box d:grid align-content:start gap:2x w:full max-w:[360px] min-w:0 m:0`;
+const fallbackEyebrowClassName = "m:0 text-color:[#0f766e] font-size:[11px] font-weight:7x text-transform:uppercase letter-spacing:[0.04em]";
+const fallbackTitleClassName = "m:0 font-size:[15px] line-height:[1.3] overflow-wrap:anywhere";
+const fallbackTextClassName = "m:0 font-size:[12px] line-height:[1.5] text-color:[color-mix(in_oklab,currentColor_72%,transparent)] overflow-wrap:anywhere";
+const fallbackContentClassName = "m:0 p:2x border-l-width:3 border-l-style:solid border-l-color:[#0f766e] bg-color:[color-mix(in_oklab,#0f766e_8%,transparent)] font-size:[13px] line-height:[1.5] overflow-wrap:anywhere";
+
+const multiColumnSizeClassNames = {
+  narrow: "w:full max-w:[180px]",
+  medium: "w:full max-w:[300px]",
+  standard: "w:full max-w:[340px]",
+  wide: "w:full max-w:[360px]",
+} as const;
+
+const multiColumnHeightClassNames = {
+  auto: "",
+  short: "h:[150px]",
+  tall: "h:[180px]",
+} as const;
+
+type MultiColumnSize = keyof typeof multiColumnSizeClassNames;
+type MultiColumnHeight = keyof typeof multiColumnHeightClassNames;
+
+const multiColumnDensityClassNames = {
+  normal: "",
+  dense: "gap-column:2x font-size:[10px] line-height:[1.25]",
 };
 
 function publishingGuidance(property: string, value: string) {
@@ -104,7 +115,7 @@ const publishingExampleGroupTitles: Record<string, readonly ReactNode[]> = {
   "column-fill": ["Column fill keywords", "Dynamic column fill", "Cascade keywords"],
   "column-span": ["Column span keywords", "Dynamic column span", "Cascade keywords"],
   "column-width": ["Automatic column width", "Generated column widths", "Dynamic column width", "Cascade keywords"],
-  "column-wrap": ["Column overflow direction", "Cascade keywords"],
+  "column-wrap": ["Automatic overflow direction", "Column overflow direction", "Cascade keywords"],
   "m-trim": ["No margin trimming", "Axis trims", "Edge trims", "Dynamic trim set", "Cascade keywords"],
 };
 
@@ -240,53 +251,53 @@ const columnFillExtraReferenceRows = [
 
 const columnSpanExtraReferenceRows = [standardGeneratedReferenceRow("column-span:[all]", "column-span:all;", "Uses bracket syntax for an explicit column-span keyword."), standardGeneratedReferenceRow("column-span:$span", "column-span:var(--span);", "Reads the span behavior from a value-side CSS variable.")];
 
-function MultiColumnBlock({ className, children, style }: { className: string; children?: ReactNode; style?: CSSProperties }) {
+function MultiColumnBlock({ className, children, variables, size = "standard", height = "auto", density = "normal" }: { className: string; children?: ReactNode; variables?: CSSProperties; size?: MultiColumnSize; height?: MultiColumnHeight; density?: keyof typeof multiColumnDensityClassNames }) {
   return (
     <LabeledSample label={className}>
-      <div data-multicol-scroll="" className="min-w:0 max-w:full overflow-x:auto">
-        <div className={`${className} box-sizing:border-box w:[340px] max-w:full`} data-multicol-card={className} style={{ ...frame, columnGap: 16, columnRule: "1px solid color-mix(in oklab, currentColor 16%, transparent)", lineHeight: 1.42, ...style }}>
+      <section data-multicol-scroll="" className="min-w:0 max-w:full overflow-x:auto overscroll-x:contain scrollbar-width:thin" aria-label={`Local preview for ${className}; scroll horizontally if columns overflow`}>
+        <div className={`${className} ${multiColumnBaseClassName} ${multiColumnSizeClassNames[size]} ${multiColumnHeightClassNames[height]} ${multiColumnDensityClassNames[density]}`} data-multicol-card={className} style={variables}>
           {children ?? (
             <>
-              <p style={articleCardStyle}>
-                <strong style={articleKickerStyle}>Lead</strong>
+              <p className={articleCardClassName}>
+                <strong className={articleKickerClassName}>Lead</strong>
                 Main article copy starts here.
               </p>
-              <p style={articleCardStyle}>
-                <strong style={articleKickerStyle}>Body</strong>
+              <p className={articleCardClassName}>
+                <strong className={articleKickerClassName}>Body</strong>
                 Supporting paragraphs flow into the next column.
               </p>
-              <p style={articleCardStyle}>
-                <strong style={articleKickerStyle}>Aside</strong>
+              <p className={articleCardClassName}>
+                <strong className={articleKickerClassName}>Aside</strong>
                 Short blocks make the column count visible.
               </p>
-              <p style={articleCardStyle}>
-                <strong style={articleKickerStyle}>End</strong>
+              <p className={articleCardClassName}>
+                <strong className={articleKickerClassName}>End</strong>
                 The final block shows where the flow lands.
               </p>
             </>
           )}
         </div>
-      </div>
+      </section>
     </LabeledSample>
   );
 }
 
-function ColumnFillBlock({ className, label, style }: { className: string; label: string; style?: CSSProperties }) {
+function ColumnFillBlock({ className, label, variables }: { className: string; label: string; variables?: CSSProperties }) {
   return (
     <LabeledSample label={className}>
-      <div className={className} style={{ ...frame, width: 300, minHeight: 132, columnCount: 3, columnGap: 12, lineHeight: 1.35, ...style }}>
-        <strong style={{ display: "block", marginBottom: 6 }}>{label}</strong>
+      <div className={`${className} ${frameClassName} box-sizing:border-box w:full max-w:[300px] min-h:[132px] columns:3 gap-column:3x line-height:[1.35]`} style={variables}>
+        <strong className="d:block m-b:[6px]">{label}</strong>
         alpha beta gamma delta epsilon zeta eta theta iota kappa lambda mu
       </div>
     </LabeledSample>
   );
 }
 
-function ColumnSpanBlock({ className, label, style }: { className: string; label: string; style?: CSSProperties }) {
+function ColumnSpanBlock({ className, label, variables }: { className: string; label: string; variables?: CSSProperties }) {
   return (
     <LabeledSample label={className}>
-      <div className="columns:3" style={{ ...frame, width: 340, columnGap: 14, lineHeight: 1.35 }}>
-        <h3 className={className} style={{ ...box, margin: "0 0 8px", ...style }}>
+      <div className={`columns:3 ${frameClassName} box-sizing:border-box w:full max-w:[340px] min-w:0 gap-column:[14px] line-height:[1.35]`}>
+        <h3 className={`${className} m-t:0 m-x:0 m-b:2x p-y:[6px] p-x:[10px] bg-color:[#0f766e] text-color:white`} style={variables}>
           {label}
         </h3>
         {articleText}
@@ -298,116 +309,83 @@ function ColumnSpanBlock({ className, label, style }: { className: string; label
 function BoxDecorationInlineSample({ className, children }: { className: string; children: ReactNode }) {
   return (
     <LabeledSample label={className}>
-      <div style={{ ...frame, width: 180 }}>
-        <span className={className} style={{ ...box, lineHeight: 2.2 }}>
-          {children}
-        </span>
+      <div className={`${frameClassName} box-sizing:border-box w:full max-w:[180px] min-w:0`}>
+        <span className={`${className} p-y:[6px] p-x:[10px] bg-color:[#0f766e] text-color:white line-height:[2.2]`}>{children}</span>
       </div>
     </LabeledSample>
   );
 }
 
-function PageSheet({ className, label, children, style }: { className: string; label: string; children: ReactNode; style?: CSSProperties }) {
+function PageFallback({ className, label, children }: { className: string; label: string; children: ReactNode }) {
   return (
     <LabeledSample label={className}>
-      <section data-page-sheet={className} className={className} style={{ ...frame, width: 188, minHeight: 214, padding: 12, background: "#fff", color: "#111827", boxShadow: "0 0 0 1px rgb(17 24 39 / 0.12), 0 12px 30px rgb(15 23 42 / 0.12)", ...style }}>
-        <div style={{ display: "flex", justifyContent: "space-between", borderBottom: "1px solid #d1d5db", paddingBottom: 6, marginBottom: 10, fontSize: 11, textTransform: "uppercase" }}>
-          <span>{label}</span>
-          <span>@page</span>
-        </div>
-        <div style={{ display: "grid", gap: 8, fontSize: 12, lineHeight: 1.35 }}>
+      <article data-page-fallback={className} data-example-mode="ordinary-flow-fallback" className={`${className} ${fallbackCardClassName}`}>
+        <p className={fallbackEyebrowClassName}>Screen fallback · {label}</p>
+        <div data-page-content="" className={`${fallbackContentClassName} d:grid gap:1x`}>
           {children}
-          <div style={{ display: "flex", justifyContent: "space-between", border: "1px solid #bae6fd", background: "#f0f9ff", color: "#075985", padding: "5px 6px", fontSize: 11 }}>
-            <span>header</span>
-            <span>page furniture</span>
-          </div>
-          <div style={{ height: 54, border: "1px dashed #9ca3af", background: "repeating-linear-gradient(0deg, #f3f4f6 0 5px, #fff 5px 10px)" }} />
         </div>
+        <p className={fallbackTextClassName}>Screen fallback: this article remains in ordinary flow. Named @page selection appears only in paged or print output.</p>
+      </article>
+    </LabeledSample>
+  );
+}
+
+function FragmentationFallback({ className, title, detail }: { className: string; title: string; detail: string }) {
+  const property = className.startsWith("orphans") ? "orphans" : "widows";
+  return (
+    <LabeledSample label={className}>
+      <section data-fragmentation-fallback={className} data-fragmentation-property={property} data-example-mode="ordinary-flow-fallback" className={fallbackCardClassName}>
+        <p className={fallbackEyebrowClassName}>Ordinary-flow paragraph</p>
+        <strong className={fallbackTitleClassName}>{title}</strong>
+        <p className={`${className} ${fallbackContentClassName}`}>
+          {articleText} {detail}
+        </p>
+        <p className={fallbackTextClassName}>The real {className} class is on the paragraph. This continuous screen preview does not force a page or column break.</p>
       </section>
     </LabeledSample>
   );
 }
 
-function LineKeepBlock({ className, title, detail, beforeLines, afterLines }: { className: string; title: string; detail: string; beforeLines: number; afterLines: number }) {
-  const keepSide = className.startsWith("orphans") ? "before" : "after";
+function RunningFallback({ className, title, detail }: { className: string; title: string; detail: ReactNode }) {
   return (
     <LabeledSample label={className}>
-      <section data-line-keep-card={className} data-line-keep-side={keepSide} style={{ ...frame, width: 360, display: "grid", gridTemplateColumns: "1fr auto 1fr", gap: 8, alignItems: "stretch" }}>
-        <div data-line-panel="before" style={{ border: keepSide === "before" ? "2px solid #14b8a6" : "1px solid color-mix(in oklab, currentColor 12%, transparent)", padding: 8, minHeight: 120 }}>
-          <strong style={{ fontSize: 12 }}>{title}</strong>
-          <div style={{ display: "grid", gap: 4, marginTop: 8 }}>
-            {Array.from({ length: beforeLines }, (_, index) => (
-              <span key={index} style={{ height: 7, background: "color-mix(in oklab, #0f766e 55%, transparent)" }} />
-            ))}
-          </div>
-        </div>
-        <div data-fragment-break="" style={{ display: "grid", placeItems: "center", borderInline: "1px dashed #94a3b8", padding: "0 4px", color: "#64748b", fontSize: 11, writingMode: "vertical-rl" }}>
-          fragment break
-        </div>
-        <div data-line-panel="after" style={{ border: keepSide === "after" ? "2px solid #14b8a6" : "1px dashed color-mix(in oklab, currentColor 18%, transparent)", padding: 8, minHeight: 120 }}>
-          <p className={className} style={{ margin: 0, fontSize: 12, lineHeight: 1.4 }}>
-            {detail}
-          </p>
-          <div style={{ display: "grid", gap: 4, marginTop: 8 }}>
-            {Array.from({ length: afterLines }, (_, index) => (
-              <span key={index} style={{ height: 7, background: "color-mix(in oklab, currentColor 16%, transparent)" }} />
-            ))}
-          </div>
-        </div>
+      <article data-running-fallback={className} data-example-mode="ordinary-flow-fallback" className={fallbackCardClassName}>
+        <p className={fallbackEyebrowClassName}>Ordinary document flow</p>
+        <h3 className={`${className} ${fallbackTitleClassName}`}>{title}</h3>
+        <p className={fallbackContentClassName}>{detail}</p>
+        <p className={fallbackTextClassName}>Screen fallback: this remains a normal heading. A compatible paged-media formatter can capture it as a running source.</p>
+      </article>
+    </LabeledSample>
+  );
+}
+
+function BookmarkFallback({ className, title, detail, variables }: { className: string; title: string; detail: ReactNode; variables?: CSSProperties }) {
+  return (
+    <LabeledSample label={className}>
+      <section data-bookmark-fallback={className} data-example-mode="ordinary-flow-fallback" className={fallbackCardClassName}>
+        <p className={fallbackEyebrowClassName}>Semantic heading fallback</p>
+        <h3 className={`${className} ${fallbackTitleClassName}`} style={variables}>
+          {title}
+        </h3>
+        <p className={fallbackContentClassName}>{detail}</p>
+        <p className={fallbackTextClassName}>Screen fallback: this remains a semantic heading. A compatible document formatter can use the real class when generating bookmarks.</p>
       </section>
     </LabeledSample>
   );
 }
 
-function PagedMediaCard({ className, title, detail, style }: { className: string; title: string; detail: ReactNode; style?: CSSProperties }) {
+function FootnoteFallback({ className, title, detail }: { className: string; title: string; detail: ReactNode }) {
   return (
     <LabeledSample label={className}>
-      <section data-publishing-card={className} data-example-mode="paged-output-diagram" className={className} style={{ ...frame, margin: 0, width: 224, minHeight: 132, display: "grid", gap: 8, alignContent: "start", background: "#fff", color: "#111827", ...style }}>
-        <div style={{ display: "flex", justifyContent: "space-between", borderBottom: "1px solid #d1d5db", paddingBottom: 5, color: "#475569", fontSize: 11 }}>
-          <span>content source</span>
-          <span>page furniture</span>
-        </div>
-        <strong>{title}</strong>
-        <span style={{ fontSize: 12, lineHeight: 1.35 }}>{detail}</span>
-        <div style={{ display: "grid", gap: 4 }}>
-          <span style={{ height: 6, background: "#ccfbf1" }} />
-          <span style={{ height: 6, width: "78%", background: "#ccfbf1" }} />
-          <span style={{ height: 6, width: "58%", background: "#ccfbf1" }} />
-        </div>
-      </section>
-    </LabeledSample>
-  );
-}
-
-function BookmarkCard({ className, title, detail, level = 1, style }: { className: string; title: string; detail: ReactNode; level?: number; style?: CSSProperties }) {
-  const indent = level > 0 ? (level - 1) * 16 : 0;
-  return (
-    <LabeledSample label={className}>
-      <section data-bookmark-card={className} data-outline-level={String(level)} className={className} style={{ ...frame, width: 250, display: "grid", gap: 8, background: "#fff", color: "#111827", ...style }}>
-        <div style={{ display: "flex", justifyContent: "space-between", color: "#475569", fontSize: 11 }}>
-          <span>PDF outline</span>
-          <span>generated label</span>
-        </div>
-        <div style={{ display: "grid", gap: 6, border: "1px solid #dbeafe", background: "#eff6ff", padding: 8 }}>
-          <span style={{ marginLeft: indent, padding: "5px 7px", borderLeft: level > 0 ? "3px solid #0f766e" : "3px solid #94a3b8", background: "#fff", fontWeight: 700 }}>{title}</span>
-          <span style={{ marginLeft: indent + 10, color: "#475569", fontSize: 12 }}>{detail}</span>
-        </div>
-      </section>
-    </LabeledSample>
-  );
-}
-
-function FootnoteCard({ className, title, detail, area }: { className: string; title: string; detail: ReactNode; area: "display" | "policy" }) {
-  return (
-    <LabeledSample label={className}>
-      <section data-footnote-card={className} data-footnote-area={area} className={className} style={{ ...frame, width: 260, display: "grid", gap: 8, background: "#fff", color: "#111827" }}>
-        <div style={{ border: "1px solid #d1d5db", padding: 8, fontSize: 12, lineHeight: 1.35 }}>
-          Body copy with a footnote call<sup style={{ color: "#0f766e", fontWeight: 700 }}>1</sup> in the paragraph.
-        </div>
-        <div style={{ borderTop: "2px solid #0f766e", paddingTop: 7, display: "grid", gap: 5, fontSize: 12 }}>
+      <section data-footnote-fallback={className} data-example-mode="ordinary-flow-fallback" className={fallbackCardClassName}>
+        <p className={fallbackContentClassName}>
+          Body copy with a footnote call<sup className="text-color:[#0f766e] font-weight:7x">1</sup> in the paragraph.
+        </p>
+        <aside className={`${className} d:grid gap:1x border-t-width:2 border-t-style:solid border-t-color:[#0f766e] p-t:[7px] font-size:[12px]`} aria-label={title}>
           <strong>{title}</strong>
           <span>{detail}</span>
-        </div>
+        </aside>
+        <p className={fallbackTextClassName}>Ordinary screen fallback: the note stays as a semantic aside in document flow. A compatible paged formatter can move and keep the real footnote.</p>
       </section>
     </LabeledSample>
   );
@@ -464,7 +442,7 @@ export function ColumnCountDemo() {
             },
             {
               key: "variable",
-              node: <MultiColumnBlock className="column-count:$cols" style={{ "--cols": "3" } as CSSProperties} />,
+              node: <MultiColumnBlock className="column-count:$cols" variables={{ "--cols": "3" } as CSSProperties} />,
             },
           ],
         },
@@ -515,7 +493,7 @@ export function ColumnWidthDemo() {
           samples: [
             {
               key: "auto",
-              node: <MultiColumnBlock className="column-width:auto column-count:3" style={{ width: 340 }} />,
+              node: <MultiColumnBlock className="column-width:auto column-count:3" />,
             },
           ],
         },
@@ -525,14 +503,14 @@ export function ColumnWidthDemo() {
             {
               key: "number",
               node: (
-                <MultiColumnBlock className="column-width:12" style={{ width: 180, columnGap: 8, fontSize: 10, lineHeight: 1.25 }}>
+                <MultiColumnBlock className="column-width:12" size="narrow" density="dense">
                   a b c d e f g h i j k l
                 </MultiColumnBlock>
               ),
             },
             {
               key: "container",
-              node: <MultiColumnBlock className="column-width:1c" style={{ width: 340 }} />,
+              node: <MultiColumnBlock className="column-width:1c" />,
             },
           ],
         },
@@ -542,14 +520,14 @@ export function ColumnWidthDemo() {
             {
               key: "bracket",
               node: (
-                <MultiColumnBlock className="column-width:[20ch]" style={{ width: 360 }}>
+                <MultiColumnBlock className="column-width:[20ch]" size="wide">
                   <strong>preferred measure</strong> {articleText}
                 </MultiColumnBlock>
               ),
             },
             {
               key: "variable",
-              node: <MultiColumnBlock className="column-width:$measure" style={{ "--measure": "18ch", width: 360 } as CSSProperties} />,
+              node: <MultiColumnBlock className="column-width:$measure" size="wide" variables={{ "--measure": "18ch" } as CSSProperties} />,
             },
           ],
         },
@@ -558,30 +536,30 @@ export function ColumnWidthDemo() {
           samples: [
             {
               key: "inherit",
-              node: <MultiColumnBlock className="column-width:inherit" style={{ width: 340 }} />,
+              node: <MultiColumnBlock className="column-width:inherit" />,
             },
             {
               key: "initial",
-              node: <MultiColumnBlock className="column-width:initial" style={{ width: 340 }} />,
+              node: <MultiColumnBlock className="column-width:initial" />,
             },
             {
               key: "revert",
-              node: <MultiColumnBlock className="column-width:revert" style={{ width: 340 }} />,
+              node: <MultiColumnBlock className="column-width:revert" />,
             },
             {
               key: "revert-layer",
-              node: <MultiColumnBlock className="column-width:revert-layer" style={{ width: 340 }} />,
+              node: <MultiColumnBlock className="column-width:revert-layer" />,
             },
             {
               key: "unset",
-              node: <MultiColumnBlock className="column-width:unset" style={{ width: 340 }} />,
+              node: <MultiColumnBlock className="column-width:unset" />,
             },
           ],
         },
       ])}
     >
       <DemoSection label="column-width:12" note="Creates narrow columns when the container has room.">
-        <MultiColumnBlock className="column-width:12" style={{ width: 300 }} />
+        <MultiColumnBlock className="column-width:12" size="medium" />
       </DemoSection>
     </PublishingCanvas>
   );
@@ -597,36 +575,46 @@ export function ColumnHeightDemo() {
       exampleGroups={publishingExampleGroups("column-height", [
         {
           note: "column-height:auto leaves row sizing to the available multicol container.",
-          samples: [{ key: "auto", node: <MultiColumnBlock className="column-height:auto column-count:3" style={{ height: 150 }} /> }],
+          samples: [
+            {
+              key: "auto",
+              node: (
+                <>
+                  <MultiColumnBlock className="column-height:auto column-count:3" height="short" />
+                  <BrowserGatedCssNote property="column-height" value="12px" effect="guaranteed Multicol 2 row sizing; the fixed-height fallback only contains the preview and does not prove column-height support" />
+                </>
+              ),
+            },
+          ],
         },
         {
           note: "Generated examples cover a bare pixel number and the theme container scale.",
           samples: [
-            { key: "number", node: <MultiColumnBlock className="column-height:12 column-count:3" style={{ height: 150 }} /> },
-            { key: "container", node: <MultiColumnBlock className="column-height:1c column-count:3" style={{ height: 180 }} /> },
+            { key: "number", node: <MultiColumnBlock className="column-height:12 column-count:3" height="short" /> },
+            { key: "container", node: <MultiColumnBlock className="column-height:1c column-count:3" height="tall" /> },
           ],
         },
         {
           note: "Bracket syntax and value-side variables cover exact row heights outside the generated list.",
           samples: [
-            { key: "bracket", node: <MultiColumnBlock className="column-height:[20ch] column-count:3" style={{ height: 180 }} /> },
-            { key: "variable", node: <MultiColumnBlock className="column-height:$height column-count:3" style={{ "--height": "18ch", height: 180 } as CSSProperties} /> },
+            { key: "bracket", node: <MultiColumnBlock className="column-height:[20ch] column-count:3" height="tall" /> },
+            { key: "variable", node: <MultiColumnBlock className="column-height:$height column-count:3" height="tall" variables={{ "--height": "18ch" } as CSSProperties} /> },
           ],
         },
         {
           note: "Cascade keywords keep the column-height property explicit while resetting or inheriting row sizing.",
           samples: [
-            { key: "inherit", node: <MultiColumnBlock className="column-height:inherit column-count:3" style={{ height: 150 }} /> },
-            { key: "initial", node: <MultiColumnBlock className="column-height:initial column-count:3" style={{ height: 150 }} /> },
-            { key: "revert", node: <MultiColumnBlock className="column-height:revert column-count:3" style={{ height: 150 }} /> },
-            { key: "revert-layer", node: <MultiColumnBlock className="column-height:revert-layer column-count:3" style={{ height: 150 }} /> },
-            { key: "unset", node: <MultiColumnBlock className="column-height:unset column-count:3" style={{ height: 150 }} /> },
+            { key: "inherit", node: <MultiColumnBlock className="column-height:inherit column-count:3" height="short" /> },
+            { key: "initial", node: <MultiColumnBlock className="column-height:initial column-count:3" height="short" /> },
+            { key: "revert", node: <MultiColumnBlock className="column-height:revert column-count:3" height="short" /> },
+            { key: "revert-layer", node: <MultiColumnBlock className="column-height:revert-layer column-count:3" height="short" /> },
+            { key: "unset", node: <MultiColumnBlock className="column-height:unset column-count:3" height="short" /> },
           ],
         },
       ])}
     >
       <DemoSection label="column-height:12" note="Keeps each wrapped column row at a compact, explicit block height.">
-        <MultiColumnBlock className="column-height:12 column-count:3" style={{ height: 150 }} />
+        <MultiColumnBlock className="column-height:12 column-count:3" height="short" />
       </DemoSection>
     </PublishingCanvas>
   );
@@ -642,30 +630,38 @@ export function ColumnWrapDemo() {
       exampleGroups={publishingExampleGroups("column-wrap", [
         {
           note: "auto leaves the overflow direction to the browser.",
-          samples: [{ key: "auto", node: <MultiColumnBlock className="column-wrap:auto column-height:12 column-count:3" style={{ height: 150 }} /> }],
+          samples: [{ key: "auto", node: <MultiColumnBlock className="column-wrap:auto column-height:12 column-count:3" height="short" /> }],
         },
         {
           note: "nowrap keeps overflow columns in the inline direction; wrap creates new rows in the block direction.",
           samples: [
-            { key: "nowrap", node: <MultiColumnBlock className="column-wrap:nowrap column-height:12 column-count:3" style={{ height: 150 }} /> },
-            { key: "wrap", node: <MultiColumnBlock className="column-wrap:wrap column-height:12 column-count:3" style={{ height: 150 }} /> },
-            { key: "variable", node: <MultiColumnBlock className="column-wrap:$wrap column-height:12 column-count:3" style={{ "--wrap": "wrap", height: 150 } as CSSProperties} /> },
+            { key: "nowrap", node: <MultiColumnBlock className="column-wrap:nowrap column-height:12 column-count:3" height="short" /> },
+            {
+              key: "wrap",
+              node: (
+                <>
+                  <MultiColumnBlock className="column-wrap:wrap column-height:12 column-count:3" height="short" />
+                  <BrowserGatedCssNote property="column-wrap" value="wrap" effect="guaranteed Multicol 2 row wrapping; the local scroller contains inline overflow without pretending that columns wrapped" />
+                </>
+              ),
+            },
+            { key: "variable", node: <MultiColumnBlock className="column-wrap:$wrap column-height:12 column-count:3" height="short" variables={{ "--wrap": "wrap" } as CSSProperties} /> },
           ],
         },
         {
           note: "Cascade keywords keep the overflow direction explicit while restoring inherited or initial behavior.",
           samples: [
-            { key: "inherit", node: <MultiColumnBlock className="column-wrap:inherit column-height:12 column-count:3" style={{ height: 150 }} /> },
-            { key: "initial", node: <MultiColumnBlock className="column-wrap:initial column-height:12 column-count:3" style={{ height: 150 }} /> },
-            { key: "revert", node: <MultiColumnBlock className="column-wrap:revert column-height:12 column-count:3" style={{ height: 150 }} /> },
-            { key: "revert-layer", node: <MultiColumnBlock className="column-wrap:revert-layer column-height:12 column-count:3" style={{ height: 150 }} /> },
-            { key: "unset", node: <MultiColumnBlock className="column-wrap:unset column-height:12 column-count:3" style={{ height: 150 }} /> },
+            { key: "inherit", node: <MultiColumnBlock className="column-wrap:inherit column-height:12 column-count:3" height="short" /> },
+            { key: "initial", node: <MultiColumnBlock className="column-wrap:initial column-height:12 column-count:3" height="short" /> },
+            { key: "revert", node: <MultiColumnBlock className="column-wrap:revert column-height:12 column-count:3" height="short" /> },
+            { key: "revert-layer", node: <MultiColumnBlock className="column-wrap:revert-layer column-height:12 column-count:3" height="short" /> },
+            { key: "unset", node: <MultiColumnBlock className="column-wrap:unset column-height:12 column-count:3" height="short" /> },
           ],
         },
       ])}
     >
       <DemoSection label="column-wrap:wrap" note="Moves overflow columns into a new block-direction row when the current row is full.">
-        <MultiColumnBlock className="column-wrap:wrap column-height:12 column-count:3" style={{ height: 150 }} />
+        <MultiColumnBlock className="column-wrap:wrap column-height:12 column-count:3" height="short" />
       </DemoSection>
     </PublishingCanvas>
   );
@@ -692,7 +688,12 @@ export function ColumnFillDemo() {
             },
             {
               key: "balance-all",
-              node: <ColumnFillBlock className="column-fill:balance-all" label="balanced all fragments" />,
+              node: (
+                <>
+                  <ColumnFillBlock className="column-fill:balance-all" label="balanced all fragments" />
+                  <BrowserGatedCssNote property="column-fill" value="balance-all" effect="guaranteed balancing across every fragmented or paged column set" />
+                </>
+              ),
             },
           ],
         },
@@ -705,7 +706,7 @@ export function ColumnFillDemo() {
             },
             {
               key: "variable",
-              node: <ColumnFillBlock className="column-fill:$fill" label="variable fill" style={{ "--fill": "balance" } as CSSProperties} />,
+              node: <ColumnFillBlock className="column-fill:$fill" label="variable fill" variables={{ "--fill": "balance" } as CSSProperties} />,
             },
           ],
         },
@@ -773,7 +774,7 @@ export function ColumnSpanPublishingDemo() {
             },
             {
               key: "variable",
-              node: <ColumnSpanBlock className="column-span:$span" label="variable span" style={{ "--span": "all" } as CSSProperties} />,
+              node: <ColumnSpanBlock className="column-span:$span" label="variable span" variables={{ "--span": "all" } as CSSProperties} />,
             },
           ],
         },
@@ -814,24 +815,25 @@ export function ColumnSpanPublishingDemo() {
 export function PagePublishingDemo() {
   return (
     <PublishingCanvas title="page" intro="Assigns an element to a named page type in paged media and print output.">
-      <DemoSection label="page:auto" note="Follows the surrounding paged-media context.">
-        <PageSheet className="page:auto" label="default">
+      <DemoSection label="page:auto" note="Follows the surrounding paged-media context; the screen fallback remains an ordinary article.">
+        <PageFallback className="page:auto" label="default page intent">
           <strong>auto page</strong>
-          <span>Uses the default @page rule.</span>
-        </PageSheet>
+          <span>Authored intent: use the default @page rule when a formatter paginates this article.</span>
+        </PageFallback>
       </DemoSection>
-      <DemoSection label="page:invoice" note="Targets an @page invoice rule for generated documents.">
-        <PageSheet className="page:invoice" label="invoice">
+      <DemoSection label="page:invoice" note="Targets an @page invoice rule in generated documents; no invoice sheet is simulated on screen.">
+        <PageFallback className="page:invoice" label="invoice page intent">
           <strong>named page</strong>
-          <span>Uses invoice margins and headers.</span>
-        </PageSheet>
+          <span>Authored intent: select invoice margins and headers in compatible paged output.</span>
+        </PageFallback>
       </DemoSection>
-      <DemoSection label="page:appendix" note="Targets a separate appendix page template.">
-        <PageSheet className="page:appendix" label="appendix">
+      <DemoSection label="page:appendix" note="Targets an appendix page template in paged output; the browser still shows normal document flow.">
+        <PageFallback className="page:appendix" label="appendix page intent">
           <strong>named page</strong>
-          <span>Switches to appendix page furniture.</span>
-        </PageSheet>
+          <span>Authored intent: switch to the appendix @page rule when pagination is available.</span>
+        </PageFallback>
       </DemoSection>
+      <BrowserGatedNote>Browser-gated paged-media behavior: these examples apply the real page:* classes to ordinary articles. Named @page selection appears only in paged or print output, so the screen fallbacks intentionally keep the same layout.</BrowserGatedNote>
     </PublishingCanvas>
   );
 }
@@ -840,11 +842,12 @@ export function OrphansDemo() {
   return (
     <PublishingCanvas title="orphans" intro="Sets the minimum number of lines that must remain before a page or column break.">
       <DemoSection label="orphans:2" note="Keeps at least two lines before the break when possible.">
-        <LineKeepBlock className="orphans:2" title="keeps lines before break" detail="The last fragment needs enough lines before it can break." beforeLines={2} afterLines={3} />
+        <FragmentationFallback className="orphans:2" title="Two-line orphan constraint" detail="A fragmenting formatter should keep at least two lines before a break when possible." />
       </DemoSection>
       <DemoSection label="orphans:3" note="Requires a stronger keep before the fragment break.">
-        <LineKeepBlock className="orphans:3" title="keeps lines before break" detail="Three lines must stay in the earlier fragment." beforeLines={3} afterLines={2} />
+        <FragmentationFallback className="orphans:3" title="Three-line orphan constraint" detail="A fragmenting formatter should keep at least three lines before a break when possible." />
       </DemoSection>
+      <BrowserGatedNote>Fragmentation-only behavior: the real orphans classes are applied to prose, but this continuous screen preview does not force a page or column break. Verify the line constraint in print preview, multicol fragmentation, or a paged-media formatter.</BrowserGatedNote>
     </PublishingCanvas>
   );
 }
@@ -853,11 +856,12 @@ export function WidowsDemo() {
   return (
     <PublishingCanvas title="widows" intro="Sets the minimum number of lines that must remain after a page or column break.">
       <DemoSection label="widows:2" note="Keeps at least two lines after the break when possible.">
-        <LineKeepBlock className="widows:2" title="keeps lines after break" detail="The next fragment starts with enough lines to read." beforeLines={3} afterLines={2} />
+        <FragmentationFallback className="widows:2" title="Two-line widow constraint" detail="A fragmenting formatter should start the next fragment with at least two lines when possible." />
       </DemoSection>
       <DemoSection label="widows:3" note="Requires a stronger keep after the fragment break.">
-        <LineKeepBlock className="widows:3" title="keeps lines after break" detail="Three lines must start the next fragment." beforeLines={2} afterLines={3} />
+        <FragmentationFallback className="widows:3" title="Three-line widow constraint" detail="A fragmenting formatter should start the next fragment with at least three lines when possible." />
       </DemoSection>
+      <BrowserGatedNote>Fragmentation-only behavior: the real widows classes are applied to prose, but this continuous screen preview does not force a page or column break. Verify the line constraint in print preview, multicol fragmentation, or a paged-media formatter.</BrowserGatedNote>
     </PublishingCanvas>
   );
 }
@@ -923,13 +927,13 @@ export function RunningPublishingDemo() {
   return (
     <PublishingCanvas title="running" intro="Names an element as the source for a running header or footer in paged media.">
       <DemoSection label="running:none" note="Leaves a heading as normal content rather than capturing it for page furniture.">
-        <PagedMediaCard className="running:none" title="Normal heading" detail="Not captured for page headers or footers." />
+        <RunningFallback className="running:none" title="Normal heading" detail="Authored intent: keep this heading in ordinary content instead of capturing it." />
       </DemoSection>
       <DemoSection label="running:chapter" note="Captures this heading as the chapter source for running headers.">
-        <PagedMediaCard className="running:chapter" title="Chapter source" detail="running header source" />
+        <RunningFallback className="running:chapter" title="Chapter source" detail="Authored intent: expose this heading as the chapter running source in paged output." />
       </DemoSection>
       <DemoSection label="running:--folio" note="Uses a custom identifier for a footer or folio source.">
-        <PagedMediaCard className="running:--folio" title="Folio source" detail="Custom running footer source." />
+        <RunningFallback className="running:--folio" title="Folio source" detail="Authored intent: expose this heading under the custom --folio source name." />
       </DemoSection>
       <BrowserGatedCssNote property="position" value="running(chapter)" effect="live paged-media margin box rendering" />
     </PublishingCanvas>
@@ -940,13 +944,13 @@ export function BookmarkLevelPublishingDemo() {
   return (
     <PublishingCanvas title="bookmark-level" intro="Creates generated document or PDF bookmarks and chooses their outline depth.">
       <DemoSection label="bookmark-level:none" note="Keeps a heading out of the generated bookmark outline.">
-        <BookmarkCard className="bookmark-level:none" title="Preface label" detail="Not included in the outline." level={0} />
+        <BookmarkFallback className="bookmark-level:none" title="Preface heading" detail="Authored intent: do not create a generated bookmark for this heading." />
       </DemoSection>
       <DemoSection label="bookmark-level:1" note="Creates a top-level bookmark.">
-        <BookmarkCard className="bookmark-level:1" title="1. Chapter" detail="Top-level PDF bookmark." level={1} />
+        <BookmarkFallback className="bookmark-level:1" title="1. Chapter" detail="Authored intent: generate a level 1 bookmark in a compatible document formatter." />
       </DemoSection>
       <DemoSection label="bookmark-level:2" note="Creates a nested bookmark below the level 1 chapter.">
-        <BookmarkCard className="bookmark-level:2" title="1.1 Section" detail="Nested under the chapter bookmark." level={2} />
+        <BookmarkFallback className="bookmark-level:2" title="1.1 Section" detail="Authored intent: generate a level 2 bookmark without drawing a fake outline here." />
       </DemoSection>
       <BrowserGatedCssNote property="bookmark-level" value="1" effect="live PDF outline generation" />
     </PublishingCanvas>
@@ -957,14 +961,15 @@ export function BookmarkLabelPublishingDemo() {
   return (
     <PublishingCanvas title="bookmark-label" intro="Chooses the label text used by a generated document or PDF bookmark.">
       <DemoSection label="bookmark-label:[content(text)]" note="Uses the element's visible text as the bookmark label.">
-        <BookmarkCard className="bookmark-label:[content(text)]" title="Visible title" detail="Generated label comes from content(text)." />
+        <BookmarkFallback className="bookmark-label:[content(text)]" title="Visible title" detail="Authored recipe: the generated bookmark label comes from content(text)." />
       </DemoSection>
       <DemoSection label="bookmark-label:[attr(title)]" note="Uses an attribute value as the generated bookmark label.">
-        <BookmarkCard className="bookmark-label:[attr(title)]" title="Attribute title" detail="Generated label comes from attr(title)." />
+        <BookmarkFallback className="bookmark-label:[attr(title)]" title="Attribute title" detail="Authored recipe: the generated bookmark label comes from attr(title)." />
       </DemoSection>
       <DemoSection label="bookmark-label:$label" note="Reads the label recipe from a CSS variable.">
-        <BookmarkCard className="bookmark-label:$label" title="Template label" detail="Generated label comes from a variable recipe." style={{ ["--label" as string]: "content(text)" }} />
+        <BookmarkFallback className="bookmark-label:$label" title="Template label" detail="Authored recipe: the generated label reads the --label variable." variables={{ ["--label" as string]: "content(text)" }} />
       </DemoSection>
+      <BrowserGatedNote>Generated bookmark labels are not exposed in this screen preview. The real classes remain on semantic headings for compatible PDF or document formatters.</BrowserGatedNote>
       <BrowserGatedCssNote property="bookmark-label" value="content(text)" effect="live PDF outline label generation" />
     </PublishingCanvas>
   );
@@ -974,13 +979,13 @@ export function BookmarkStatePublishingDemo() {
   return (
     <PublishingCanvas title="bookmark-state" intro="Chooses whether generated document or PDF bookmarks start expanded or collapsed.">
       <DemoSection label="bookmark-state:open" note="Starts a short outline branch expanded for scanning.">
-        <BookmarkCard className="bookmark-state:open" title="Expanded chapter" detail="Children are visible in the outline." />
+        <BookmarkFallback className="bookmark-state:open" title="Expanded chapter intent" detail="Authored intent: start this generated bookmark branch open." />
       </DemoSection>
       <DemoSection label="bookmark-state:closed" note="Starts a long outline branch collapsed.">
-        <BookmarkCard className="bookmark-state:closed" title="Collapsed appendix" detail="Nested children start hidden." />
+        <BookmarkFallback className="bookmark-state:closed" title="Collapsed appendix intent" detail="Authored intent: start this generated bookmark branch closed." />
       </DemoSection>
       <DemoSection label="bookmark-state:$state" note="Reads the open or closed state from a CSS variable.">
-        <BookmarkCard className="bookmark-state:$state" title="Template state" detail="Variable-driven outline state." style={{ ["--state" as string]: "closed" }} />
+        <BookmarkFallback className="bookmark-state:$state" title="Template state" detail="Authored intent: read the generated outline state from --state." variables={{ ["--state" as string]: "closed" }} />
       </DemoSection>
       <BrowserGatedCssNote property="bookmark-state" value="open" effect="live PDF outline state generation" />
     </PublishingCanvas>
@@ -991,13 +996,13 @@ export function FootnoteDisplayPublishingDemo() {
   return (
     <PublishingCanvas title="footnote-display" intro="Chooses how footnotes are laid out in the footnote area of paged media.">
       <DemoSection label="footnote-display:block" note="Each footnote starts as its own block.">
-        <FootnoteCard className="footnote-display:block" title="Block note" detail="Each footnote starts as its own block in the footnote area." area="display" />
+        <FootnoteFallback className="footnote-display:block" title="Block note intent" detail="A compatible paged formatter lays each footnote out as its own block." />
       </DemoSection>
       <DemoSection label="footnote-display:inline" note="Short notes can sit on the same line.">
-        <FootnoteCard className="footnote-display:inline" title="Inline note" detail="Short notes can share one line when the formatter has room." area="display" />
+        <FootnoteFallback className="footnote-display:inline" title="Inline note intent" detail="A compatible paged formatter can place short footnotes on the same line." />
       </DemoSection>
       <DemoSection label="footnote-display:compact" note="The formatter may use inline layout when notes fit and block layout when they do not.">
-        <FootnoteCard className="footnote-display:compact" title="Compact note" detail="Inline when it fits, block when it needs room." area="display" />
+        <FootnoteFallback className="footnote-display:compact" title="Compact note intent" detail="A compatible formatter chooses inline or block footnote layout based on available room." />
       </DemoSection>
       <BrowserGatedCssNote property="footnote-display" value="block" effect="live paged-media footnote layout" />
     </PublishingCanvas>
@@ -1008,13 +1013,13 @@ export function FootnotePolicyPublishingDemo() {
   return (
     <PublishingCanvas title="footnote-policy" intro="Controls how footnote calls and footnote content stay together across page breaks.">
       <DemoSection label="footnote-policy:auto" note="Lets the formatter decide how much of the note must stay with the reference.">
-        <FootnoteCard className="footnote-policy:auto" title="Flexible keep" detail="The formatter decides how strongly the note stays with the call." area="policy" />
+        <FootnoteFallback className="footnote-policy:auto" title="Flexible keep intent" detail="A compatible formatter decides how strongly the note stays with its call." />
       </DemoSection>
       <DemoSection label="footnote-policy:line" note="Keeps at least the first footnote line with its reference.">
-        <FootnoteCard className="footnote-policy:line" title="First line keep" detail="The first footnote line stays near the reference call." area="policy" />
+        <FootnoteFallback className="footnote-policy:line" title="First-line keep intent" detail="A compatible formatter keeps at least the first footnote line with its call." />
       </DemoSection>
       <DemoSection label="footnote-policy:block" note="Tries to keep the whole footnote block with its reference.">
-        <FootnoteCard className="footnote-policy:block" title="Whole note keep" detail="The full note block stays nearby when possible." area="policy" />
+        <FootnoteFallback className="footnote-policy:block" title="Whole-note keep intent" detail="A compatible formatter keeps the full footnote block with its call when possible." />
       </DemoSection>
       <BrowserGatedCssNote property="footnote-policy" value="line" effect="live paged-media footnote keep behavior" />
     </PublishingCanvas>
