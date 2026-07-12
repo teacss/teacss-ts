@@ -1,15 +1,18 @@
-import type { CSSProperties, ReactNode } from "react";
+import type { ReactNode } from "react";
 import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
-import { LabeledSample, demoSampleGrid as sampleGrid } from "../_shared/DemoPrimitives";
+import { demoSampleGridClassName, LabeledSample } from "../_shared/DemoPrimitives";
 import { cascadeGuidance, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
-import type { RuleReferenceGroup } from "../_shared/RuleTokenGallery";
+import { type RuleReferenceGroup, ruleFrameClassName } from "../_shared/RuleTokenGallery";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
+import { BrowserGatedNote } from "../_shared/SupportNotes";
 import { referenceRows, rowsByValue } from "../_shared/tokenReferenceRows";
 import tables from "../_vocab/tables.generated.json";
 
 const a11yTable = { ...tables.adjustments, ...tables.navigations } as GeneratedVocabTable;
-const buttonStyle: CSSProperties = { justifySelf: "start", padding: "10px 14px", border: "1px solid color-mix(in oklab, currentColor 18%, transparent)", background: "color-mix(in oklab, currentColor 5%, transparent)", color: "inherit", font: "inherit" };
-const sampleFrame: CSSProperties = { outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)", background: "color-mix(in oklab, currentColor 3%, transparent)", padding: 12, margin: 0, lineHeight: 1.6 };
+const buttonClassName =
+  "appearance:none justify-self:start p-y:[10px] p-x:[14px] border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_18%,transparent)] bg-color:[color-mix(in_oklab,currentColor_5%,transparent)] text-color:inherit font-family:inherit font-size:inherit line-height:inherit cursor:pointer outline-offset:3";
+const sampleFrameClassName = `${ruleFrameClassName} m:0 p:3x line-height:[1.6]`;
+const forcedColorSampleClassName = "box-sizing:border min-w:0 p:3x text-color:white bg-image:[linear-gradient(135deg,#0f766e,#ec4899)] border-width:2 border-style:solid border-color:transparent";
 
 type A11yExampleGroup = CoreExampleGroup<ReactNode>;
 
@@ -30,7 +33,7 @@ function rowsForA11y(property: string, guidance: (value: string, className: stri
 }
 
 function A11yCoreExamples({ groups }: { groups: readonly A11yExampleGroup[] }) {
-  return <CoreExampleGroups groups={groups} listAttribute="data-a11y-example-list" renderSamples={(group) => <div style={sampleGrid}>{group.samples}</div>} rowAttribute="data-a11y-example-row" />;
+  return <CoreExampleGroups groups={groups} listAttribute="data-a11y-example-list" renderSamples={(group) => <div className={demoSampleGridClassName}>{group.samples}</div>} rowAttribute="data-a11y-example-row" />;
 }
 
 function ScreenReaderTokenReference() {
@@ -71,13 +74,13 @@ export function ScreenReaderDemo() {
       note: "Use sr:only for accessible labels or hidden context that should remain available to assistive technology.",
       samples: [
         <LabeledSample key="published" label="sr:only">
-          <p style={sampleFrame}>
+          <p className={sampleFrameClassName}>
             <span className="sr:only">Screen reader only: </span>
             <strong>Published</strong>
           </p>
         </LabeledSample>,
         <LabeledSample key="profile" label="sr:only">
-          <button type="button" style={buttonStyle}>
+          <button type="button" className={buttonClassName}>
             <span className="sr:only">Open account settings: </span>
             Edit profile
           </button>
@@ -89,9 +92,7 @@ export function ScreenReaderDemo() {
       note: "Use sr:visible after sr:only to return content to the normal visual flow, such as focus-revealed skip links.",
       samples: [
         <LabeledSample key="visible" label="sr:only sr:visible">
-          <p className="sr:only sr:visible" style={sampleFrame}>
-            sr:visible resets sr:only, so this line stays visible.
-          </p>
+          <p className={`sr:only sr:visible ${sampleFrameClassName}`}>sr:visible resets sr:only, so this line stays visible.</p>
         </LabeledSample>,
       ],
     },
@@ -115,7 +116,7 @@ export function ForcedColorAdjustDemo() {
     <DemoCanvasWithReference
       title="forced-color-adjust"
       intro="Forced color adjust controls whether high-contrast or forced-colors modes may override authored colors."
-      examplesNote="Core forced-color-adjust form: use authored colors only when forced-colors overrides would break the control."
+      examplesNote="Core forced-color-adjust forms: allow system forced colors by default, or preserve authored colors only when overrides would break meaning."
       reference={<ForcedColorAdjustTokenReference />}
       referenceNote="CSS keywords and global keywords for forced-color-adjust."
     >
@@ -123,11 +124,17 @@ export function ForcedColorAdjustDemo() {
         groups={[
           {
             title: "forced-color-adjust",
-            note: "Use this sparingly; forced-colors overrides usually improve accessibility for users who enabled them.",
+            note: "Use none sparingly; forced-colors overrides usually improve accessibility for users who enabled them.",
             samples: [
+              <BrowserGatedNote key="support">Environment-gated comparison: In ordinary color mode both cards keep their authored colors. Enable forced-colors emulation or a system high-contrast mode to observe auto being adjusted while none stays authored.</BrowserGatedNote>,
+              <LabeledSample key="auto" label="forced-color-adjust:auto">
+                <div data-forced-color-sample="auto" className={`forced-color-adjust:auto ${forcedColorSampleClassName}`}>
+                  auto lets forced-colors mode substitute system colors
+                </div>
+              </LabeledSample>,
               <LabeledSample key="none" label="forced-color-adjust:none">
-                <div className="forced-color-adjust:none" style={{ padding: 12, color: "#fff", background: "linear-gradient(135deg,#0f766e,#ec4899)" }}>
-                  keeps this gradient when forced-colors overrides are disabled
+                <div data-forced-color-sample="none" className={`forced-color-adjust:none ${forcedColorSampleClassName}`}>
+                  none keeps this authored gradient in forced-colors mode
                 </div>
               </LabeledSample>,
             ],
