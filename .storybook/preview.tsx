@@ -41,7 +41,6 @@ const preview: Preview = {
             "spacing",
             "sizing",
             "layouts",
-            "anchors",
             "flexbox",
             "grids",
             "alignments",
