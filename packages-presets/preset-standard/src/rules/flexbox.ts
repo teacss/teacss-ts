@@ -18,6 +18,10 @@ function basisKeyword(value: string): string | undefined {
   return undefined;
 }
 
+function resolveFlexBasis(theme: Theme | undefined, value: string): string | number | undefined {
+  return resolveThemeVariable(theme, "container", value) ?? resolveThemeVariable(theme, "spacing", value) ?? basisKeyword(value) ?? h.bracket.cssvar.global.auto.full.spacing.fraction.rem(value);
+}
+
 export const flexbox: Rule<Theme>[] = [
   // ── flex shorthand ───────────────────────────────────────────────────────
   ["flex:1", { flex: "1 1 0%" }],
@@ -36,16 +40,12 @@ export const flexbox: Rule<Theme>[] = [
   // flex:<number> / flex:[…] / flex:$x
   [/^flex:(.+)$/, ([, d]) => ({ flex: h.bracket.cssvar.global.number(d) }), { autocomplete: ["flex:1", "flex:auto", "flex:none", "flex:<num>"] }],
 
-  // ── flex-basis (`flex-basis:` / `basis:`) ──────────────────────────────────
-  [
-    /^flex-basis:(.+)$/,
-    ([, d], { theme }) => ({ "flex-basis": resolveThemeVariable(theme, "container", d) ?? resolveThemeVariable(theme, "spacing", d) ?? basisKeyword(d) ?? h.bracket.cssvar.global.auto.full.spacing.fraction.rem(d) }),
-    { autocomplete: ["flex-basis:$container", "flex-basis:<num>", "flex-basis:(auto|full|content|min|max|fit|stretch)"] },
-  ],
+  // ── flex-basis ─────────────────────────────────────────────────────────────
+  [/^flex-basis:(.+)$/, ([, value], { theme }) => ({ "flex-basis": resolveFlexBasis(theme, value) }), { autocomplete: ["flex-basis:$container", "flex-basis:<num>", "flex-basis:(auto|full|content|min|max|fit|stretch)"] }],
 
-  // ── flex-grow (`flex-grow:` / `grow:`) ─────────────────────────────────────
+  // ── flex-grow ──────────────────────────────────────────────────────────────
   [/^flex-grow:(.+)$/, ([, d]) => ({ "flex-grow": h.bracket.cssvar.global.number(d) }), { autocomplete: ["flex-grow:<num>"] }],
-  // ── flex-shrink (`flex-shrink:` / `shrink:`) ──────────────────────────────
+  // ── flex-shrink ────────────────────────────────────────────────────────────
   [/^flex-shrink:(.+)$/, ([, d]) => ({ "flex-shrink": h.bracket.cssvar.global.number(d) }), { autocomplete: ["flex-shrink:<num>"] }],
   [/^order:(.+)$/, ([, v]) => ({ order: h.bracket.cssvar.global.number(v) }), { autocomplete: ["order:<num>", "order:first", "order:last", "order:none"] }],
 ];
