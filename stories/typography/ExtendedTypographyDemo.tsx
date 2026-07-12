@@ -7,9 +7,9 @@ export function TextAlignAllDemo() {
       intro="Sets alignment for every line, including lines that normal text-align-last behavior may treat specially."
       note="Use this when all lines in a block should share one alignment model: logical, physical, centered, justified, or inherited."
       samples={[
-        { label: "text-align-all:start", className: "text-align-all:start", children: "Start follows writing direction across every line.", style: { width: 240 } },
-        { label: "text-align-all:center", className: "text-align-all:center", children: "Every line is centered inside the measure.", style: { width: 240 } },
-        { label: "text-align-all:justify", className: "text-align-all:justify", children: "Justified copy spreads words across the full line measure.", style: { width: 240 } },
+        { label: "text-align-all:start", className: "text-align-all:start", children: "Start follows writing direction across every line.", layoutClassName: "w:[240px]" },
+        { label: "text-align-all:center", className: "text-align-all:center", children: "Every line is centered inside the measure.", layoutClassName: "w:[240px]" },
+        { label: "text-align-all:justify", className: "text-align-all:justify", children: "Justified copy spreads words across the full line measure.", layoutClassName: "w:[240px]" },
       ]}
       supportNote='Browser-gated reference: CSS.supports("text-align-all", "center") may be false, so examples keep emitted tokens visible even when rendering falls back.'
     />
@@ -23,9 +23,9 @@ export function TextGroupAlignDemo() {
       intro="Aligns text as a group when the CSS Text group alignment model is available."
       note="Use none to disable group alignment, or side/center keywords when grouped inline content needs a shared edge."
       samples={[
-        { label: "text-group-align:none", className: "text-group-align:none", children: "No group alignment is requested.", style: { width: 240 } },
-        { label: "text-group-align:start", className: "text-group-align:start", children: "Group content aligns to the logical start side.", style: { width: 240 } },
-        { label: "text-group-align:center", className: "text-group-align:center", children: "Group content aligns around the center.", style: { width: 240 } },
+        { label: "text-group-align:none", className: "text-group-align:none", children: "No group alignment is requested.", layoutClassName: "w:[240px]" },
+        { label: "text-group-align:start", className: "text-group-align:start", children: "Group content aligns to the logical start side.", layoutClassName: "w:[240px]" },
+        { label: "text-group-align:center", className: "text-group-align:center", children: "Group content aligns around the center.", layoutClassName: "w:[240px]" },
       ]}
       supportNote='Browser-gated reference: CSS.supports("text-group-align", "center") may be false in current browsers.'
     />
@@ -39,9 +39,9 @@ export function WhiteSpaceTrimDemo() {
       intro="Trims whitespace before, after, or inside preserved white-space runs."
       note="Use discard-before/after for edge whitespace, discard-inner for internal preserved whitespace, and bracket syntax to combine trims."
       samples={[
-        { label: "white-space-trim:none", className: "white-space:pre-wrap white-space-trim:none", children: "  leading and trailing spaces stay visible  ", style: { width: 260 } },
-        { label: "white-space-trim:discard-before", className: "white-space:pre-wrap white-space-trim:discard-before", children: "  leading spaces are trim candidates", style: { width: 260 } },
-        { label: "white-space-trim:[discard-before_discard-after]", className: "white-space:pre-wrap white-space-trim:[discard-before_discard-after]", children: "  both edges can trim  ", style: { width: 260 } },
+        { label: "white-space-trim:none", className: "white-space:pre-wrap white-space-trim:none", children: "  leading and trailing spaces stay visible  ", layoutClassName: "w:[260px]" },
+        { label: "white-space-trim:discard-before", className: "white-space:pre-wrap white-space-trim:discard-before", children: "  leading spaces are trim candidates", layoutClassName: "w:[260px]" },
+        { label: "white-space-trim:[discard-before_discard-after]", className: "white-space:pre-wrap white-space-trim:[discard-before_discard-after]", children: "  both edges can trim  ", layoutClassName: "w:[260px]" },
       ]}
       supportNote='Browser-gated reference: CSS.supports("white-space-trim", "discard-before") may be false; the examples document authored syntax and emitted CSS.'
     />
@@ -55,9 +55,9 @@ export function WrapBeforeDemo() {
       intro="Requests a soft wrap or avoids wrapping immediately before an inline box."
       note="Use avoid values to keep a boundary together, or line/flex values when a boundary should encourage wrapping."
       samples={[
-        { label: "wrap-before:auto", className: "wrap-before:auto", children: "The browser chooses wrapping before this phrase.", style: { width: 230 } },
-        { label: "wrap-before:avoid", className: "wrap-before:avoid", children: "Avoid a wrap before this phrase.", style: { width: 230 } },
-        { label: "wrap-before:line", className: "wrap-before:line", children: "Request a line wrap before this phrase.", style: { width: 230 } },
+        { label: "wrap-before:auto", className: "wrap-before:auto", children: "The browser chooses wrapping before this phrase.", layoutClassName: "w:[230px]" },
+        { label: "wrap-before:avoid", className: "wrap-before:avoid", children: "Avoid a wrap before this phrase.", layoutClassName: "w:[230px]" },
+        { label: "wrap-before:line", className: "wrap-before:line", children: "Request a line wrap before this phrase.", layoutClassName: "w:[230px]" },
       ]}
       supportNote='Browser-gated reference: CSS.supports("wrap-before", "avoid") may be false in current browsers.'
     />
@@ -71,9 +71,9 @@ export function WrapAfterDemo() {
       intro="Requests a soft wrap or avoids wrapping immediately after an inline box."
       note="Use avoid values to keep content together after this point, or line/flex values when a following wrap should be encouraged."
       samples={[
-        { label: "wrap-after:auto", className: "wrap-after:auto", children: "The browser chooses wrapping after this phrase.", style: { width: 230 } },
-        { label: "wrap-after:avoid", className: "wrap-after:avoid", children: "Avoid a wrap after this phrase.", style: { width: 230 } },
-        { label: "wrap-after:line", className: "wrap-after:line", children: "Request a line wrap after this phrase.", style: { width: 230 } },
+        { label: "wrap-after:auto", className: "wrap-after:auto", children: "The browser chooses wrapping after this phrase.", layoutClassName: "w:[230px]" },
+        { label: "wrap-after:avoid", className: "wrap-after:avoid", children: "Avoid a wrap after this phrase.", layoutClassName: "w:[230px]" },
+        { label: "wrap-after:line", className: "wrap-after:line", children: "Request a line wrap after this phrase.", layoutClassName: "w:[230px]" },
       ]}
       supportNote='Browser-gated reference: CSS.supports("wrap-after", "avoid") may be false in current browsers.'
     />
@@ -87,8 +87,8 @@ export function WrapInsideDemo() {
       intro="Controls whether wrapping is allowed inside a selected inline region."
       note="Use avoid when a term, label, or short phrase should stay together if possible."
       samples={[
-        { label: "wrap-inside:auto", className: "wrap-inside:auto", children: "The browser can wrap inside this phrase.", style: { width: 220 } },
-        { label: "wrap-inside:avoid", className: "wrap-inside:avoid", children: "Try to keep this phrase together.", style: { width: 220 } },
+        { label: "wrap-inside:auto", className: "wrap-inside:auto", children: "The browser can wrap inside this phrase.", layoutClassName: "w:[220px]" },
+        { label: "wrap-inside:avoid", className: "wrap-inside:avoid", children: "Try to keep this phrase together.", layoutClassName: "w:[220px]" },
       ]}
       supportNote='Browser-gated reference: CSS.supports("wrap-inside", "avoid") may be false in current browsers.'
     />
@@ -102,9 +102,9 @@ export function TextAutospaceDemo() {
       intro="Controls automatic spacing inserted between scripts, ideographs, numbers, and punctuation."
       note="Use auto/normal for browser defaults, no-autospace to disable, or precise ideograph/punctuation categories for CJK typography."
       samples={[
-        { label: "text-autospace:auto", className: "text-autospace:auto", children: "漢字ABC123、punctuation", style: { width: 260 } },
-        { label: "text-autospace:no-autospace", className: "text-autospace:no-autospace", children: "漢字ABC123、punctuation", style: { width: 260 } },
-        { label: "text-autospace:[ideograph-alpha_ideograph-numeric_replace]", className: "text-autospace:[ideograph-alpha_ideograph-numeric_replace]", children: "漢字ABC123", style: { width: 260 } },
+        { label: "text-autospace:auto", className: "text-autospace:auto", children: "漢字ABC123、punctuation", layoutClassName: "w:[260px]" },
+        { label: "text-autospace:no-autospace", className: "text-autospace:no-autospace", children: "漢字ABC123、punctuation", layoutClassName: "w:[260px]" },
+        { label: "text-autospace:[ideograph-alpha_ideograph-numeric_replace]", className: "text-autospace:[ideograph-alpha_ideograph-numeric_replace]", children: "漢字ABC123", layoutClassName: "w:[260px]" },
       ]}
       supportNote='Browser-gated reference: CSS.supports("text-autospace", "auto") may be false depending on engine.'
     />
@@ -118,9 +118,9 @@ export function TextSpacingDemo() {
       intro="Shorthand for CJK text spacing and trimming behavior."
       note="Use normal/auto for defaults, trim-* for punctuation spacing, and ideograph-* values when Latin or numeric runs meet ideographs."
       samples={[
-        { label: "text-spacing:normal", className: "text-spacing:normal", children: "「漢字」ABC123、かな", style: { width: 260 } },
-        { label: "text-spacing:trim-both", className: "text-spacing:trim-both", children: "「漢字」ABC123、かな", style: { width: 260 } },
-        { label: "text-spacing:[trim-both_ideograph-alpha]", className: "text-spacing:[trim-both_ideograph-alpha]", children: "「漢字」ABC", style: { width: 260 } },
+        { label: "text-spacing:normal", className: "text-spacing:normal", children: "「漢字」ABC123、かな", layoutClassName: "w:[260px]" },
+        { label: "text-spacing:trim-both", className: "text-spacing:trim-both", children: "「漢字」ABC123、かな", layoutClassName: "w:[260px]" },
+        { label: "text-spacing:[trim-both_ideograph-alpha]", className: "text-spacing:[trim-both_ideograph-alpha]", children: "「漢字」ABC", layoutClassName: "w:[260px]" },
       ]}
       supportNote='Browser-gated reference: CSS.supports("text-spacing", "normal") may be false in current browsers.'
     />
@@ -134,9 +134,9 @@ export function TextSpacingTrimDemo() {
       intro="Controls trimming around punctuation and spaces in CJK text spacing."
       note="Use space-* values to preserve spacing and trim-* values to compress punctuation edges."
       samples={[
-        { label: "text-spacing-trim:space-all", className: "text-spacing-trim:space-all", children: "「漢字」 punctuation spacing", style: { width: 260 } },
-        { label: "text-spacing-trim:trim-start", className: "text-spacing-trim:trim-start", children: "「漢字」 punctuation spacing", style: { width: 260 } },
-        { label: "text-spacing-trim:trim-both", className: "text-spacing-trim:trim-both", children: "「漢字」 punctuation spacing", style: { width: 260 } },
+        { label: "text-spacing-trim:space-all", className: "text-spacing-trim:space-all", children: "「漢字」 punctuation spacing", layoutClassName: "w:[260px]" },
+        { label: "text-spacing-trim:trim-start", className: "text-spacing-trim:trim-start", children: "「漢字」 punctuation spacing", layoutClassName: "w:[260px]" },
+        { label: "text-spacing-trim:trim-both", className: "text-spacing-trim:trim-both", children: "「漢字」 punctuation spacing", layoutClassName: "w:[260px]" },
       ]}
       supportNote='Browser-gated reference: CSS.supports("text-spacing-trim", "trim-both") may be false in current browsers.'
     />
@@ -150,9 +150,9 @@ export function WordSpaceTransformDemo() {
       intro="Transforms word spaces into script-aware spacing forms."
       note="Use space for normal spaces, ideographic-space for CJK spacing, and auto-phrase when phrase-aware spacing is available."
       samples={[
-        { label: "word-space-transform:none", className: "word-space-transform:none", children: "word spacing sample", style: { width: 240 } },
-        { label: "word-space-transform:ideographic-space", className: "word-space-transform:ideographic-space", children: "漢字 word spacing", style: { width: 240 } },
-        { label: "word-space-transform:[ideographic-space_auto-phrase]", className: "word-space-transform:[ideographic-space_auto-phrase]", children: "漢字 phrase spacing", style: { width: 240 } },
+        { label: "word-space-transform:none", className: "word-space-transform:none", children: "word spacing sample", layoutClassName: "w:[240px]" },
+        { label: "word-space-transform:ideographic-space", className: "word-space-transform:ideographic-space", children: "漢字 word spacing", layoutClassName: "w:[240px]" },
+        { label: "word-space-transform:[ideographic-space_auto-phrase]", className: "word-space-transform:[ideographic-space_auto-phrase]", children: "漢字 phrase spacing", layoutClassName: "w:[240px]" },
       ]}
       supportNote='Browser-gated reference: CSS.supports("word-space-transform", "ideographic-space") may be false in current browsers.'
     />
@@ -166,9 +166,9 @@ export function HyphenateLimitZoneDemo() {
       intro="Sets the ragged-edge zone where hyphenation is allowed to improve line fit."
       note="Use numbers, percentages, lengths, arbitrary values, or CSS variables depending on how tightly the column should hyphenate."
       samples={[
-        { label: "hyphenate-limit-zone:0", className: "hyphens:auto hyphenate-limit-zone:0", children: longWord, style: { width: 150 } },
-        { label: "hyphenate-limit-zone:25%", className: "hyphens:auto hyphenate-limit-zone:25%", children: longWord, style: { width: 150 } },
-        { label: "hyphenate-limit-zone:[4em]", className: "hyphens:auto hyphenate-limit-zone:[4em]", children: longWord, style: { width: 150 } },
+        { label: "hyphenate-limit-zone:0", className: "hyphens:auto hyphenate-limit-zone:0", children: longWord, layoutClassName: "w:[150px]" },
+        { label: "hyphenate-limit-zone:25%", className: "hyphens:auto hyphenate-limit-zone:25%", children: longWord, layoutClassName: "w:[150px]" },
+        { label: "hyphenate-limit-zone:[4em]", className: "hyphens:auto hyphenate-limit-zone:[4em]", children: longWord, layoutClassName: "w:[150px]" },
       ]}
     />
   );
@@ -181,9 +181,9 @@ export function HyphenateLimitCharsDemo() {
       intro="Controls the minimum word length and before/after fragments allowed for hyphenation."
       note="Use auto for browser defaults, a single number for minimum word length, or bracket syntax for full before/after control."
       samples={[
-        { label: "hyphenate-limit-chars:auto", className: "hyphens:auto hyphenate-limit-chars:auto", children: longWord, style: { width: 150 } },
-        { label: "hyphenate-limit-chars:6", className: "hyphens:auto hyphenate-limit-chars:6", children: longWord, style: { width: 150 } },
-        { label: "hyphenate-limit-chars:[auto_3_4]", className: "hyphens:auto hyphenate-limit-chars:[auto_3_4]", children: longWord, style: { width: 150 } },
+        { label: "hyphenate-limit-chars:auto", className: "hyphens:auto hyphenate-limit-chars:auto", children: longWord, layoutClassName: "w:[150px]" },
+        { label: "hyphenate-limit-chars:6", className: "hyphens:auto hyphenate-limit-chars:6", children: longWord, layoutClassName: "w:[150px]" },
+        { label: "hyphenate-limit-chars:[auto_3_4]", className: "hyphens:auto hyphenate-limit-chars:[auto_3_4]", children: longWord, layoutClassName: "w:[150px]" },
       ]}
     />
   );
@@ -196,8 +196,8 @@ export function HyphenateLimitLinesDemo() {
       intro="Limits how many consecutive lines may end with hyphenation."
       note="Use no-limit when consecutive hyphenation is acceptable, or a small number when the text should avoid a ladder of hyphens."
       samples={[
-        { label: "hyphenate-limit-lines:no-limit", className: "hyphens:auto hyphenate-limit-lines:no-limit", children: `${longWord} ${longWord}`, style: { width: 150 } },
-        { label: "hyphenate-limit-lines:2", className: "hyphens:auto hyphenate-limit-lines:2", children: `${longWord} ${longWord}`, style: { width: 150 } },
+        { label: "hyphenate-limit-lines:no-limit", className: "hyphens:auto hyphenate-limit-lines:no-limit", children: `${longWord} ${longWord}`, layoutClassName: "w:[150px]" },
+        { label: "hyphenate-limit-lines:2", className: "hyphens:auto hyphenate-limit-lines:2", children: `${longWord} ${longWord}`, layoutClassName: "w:[150px]" },
       ]}
     />
   );
@@ -210,9 +210,9 @@ export function HyphenateLimitLastDemo() {
       intro="Controls whether the last line before a column, page, or spread break can hyphenate."
       note="Use none to avoid last-line hyphenation or scope the limit to columns, pages, or spreads."
       samples={[
-        { label: "hyphenate-limit-last:none", className: "hyphens:auto hyphenate-limit-last:none", children: `${longWord} ${longWord}`, style: { width: 150 } },
-        { label: "hyphenate-limit-last:column", className: "hyphens:auto hyphenate-limit-last:column", children: `${longWord} ${longWord}`, style: { width: 150 } },
-        { label: "hyphenate-limit-last:spread", className: "hyphens:auto hyphenate-limit-last:spread", children: `${longWord} ${longWord}`, style: { width: 150 } },
+        { label: "hyphenate-limit-last:none", className: "hyphens:auto hyphenate-limit-last:none", children: `${longWord} ${longWord}`, layoutClassName: "w:[150px]" },
+        { label: "hyphenate-limit-last:column", className: "hyphens:auto hyphenate-limit-last:column", children: `${longWord} ${longWord}`, layoutClassName: "w:[150px]" },
+        { label: "hyphenate-limit-last:spread", className: "hyphens:auto hyphenate-limit-last:spread", children: `${longWord} ${longWord}`, layoutClassName: "w:[150px]" },
       ]}
     />
   );
@@ -225,9 +225,9 @@ export function LinePaddingDemo() {
       intro="Adds inline padding at line edges for line layout systems that support it."
       note="Use numbers, lengths, arbitrary values, or variables when line edge breathing room should be explicit."
       samples={[
-        { label: "line-padding:0", className: "line-padding:0", children: "No extra line-edge padding.", style: { width: 220 } },
-        { label: "line-padding:2", className: "line-padding:2", children: "Small line-edge padding.", style: { width: 220 } },
-        { label: "line-padding:0.5em", className: "line-padding:0.5em", children: "Font-relative line padding.", style: { width: 220 } },
+        { label: "line-padding:0", className: "line-padding:0", children: "No extra line-edge padding.", layoutClassName: "w:[220px]" },
+        { label: "line-padding:2", className: "line-padding:2", children: "Small line-edge padding.", layoutClassName: "w:[220px]" },
+        { label: "line-padding:0.5em", className: "line-padding:0.5em", children: "Font-relative line padding.", layoutClassName: "w:[220px]" },
       ]}
       supportNote='Browser-gated reference: CSS.supports("line-padding", "0.5em") may be false in current browsers.'
     />
@@ -241,9 +241,9 @@ export function UnicodeBidiDemo() {
       intro="Controls bidirectional text isolation and override behavior together with direction."
       note="Use isolate for embedded bidirectional runs, plaintext for user-generated text, and override values only when the glyph order must be forced."
       samples={[
-        { label: "unicode-bidi:normal", className: "unicode-bidi:normal", children: "ABC אבג 123", style: { width: 240 } },
-        { label: "unicode-bidi:isolate direction:rtl", className: "unicode-bidi:isolate direction:rtl", children: "ABC אבג 123", style: { width: 240 } },
-        { label: "unicode-bidi:plaintext", className: "unicode-bidi:plaintext", children: "ABC אבג 123", style: { width: 240 } },
+        { label: "unicode-bidi:normal", className: "unicode-bidi:normal", children: "ABC אבג 123", layoutClassName: "w:[240px]" },
+        { label: "unicode-bidi:isolate direction:rtl", className: "unicode-bidi:isolate direction:rtl", children: "ABC אבג 123", layoutClassName: "w:[240px]" },
+        { label: "unicode-bidi:plaintext", className: "unicode-bidi:plaintext", children: "ABC אבג 123", layoutClassName: "w:[240px]" },
       ]}
     />
   );

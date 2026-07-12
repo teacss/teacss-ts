@@ -1,8 +1,8 @@
-import type { CSSProperties, ReactNode } from "react";
+import type { ReactNode } from "react";
 import { DemoCanvasWithReference, DemoSection } from "../_shared/DemoCanvas";
-import { demoFrameClassName, demoSampleGrid, LabeledSample } from "../_shared/DemoPrimitives";
+import { demoFrameClassName, demoSampleGridClassName, LabeledSample } from "../_shared/DemoPrimitives";
 import { type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
-import { type RuleReferenceGroup, ruleFrame, ruleMono } from "../_shared/RuleTokenGallery";
+import type { RuleReferenceGroup } from "../_shared/RuleTokenGallery";
 import { StandardGeneratedDemo } from "../_shared/StandardGeneratedSections";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
 import { isGlobalKeywordValue, referenceRows } from "../_shared/tokenReferenceRows";
@@ -15,9 +15,15 @@ type TypographyExampleSample = {
 };
 
 const typographyTable = { ...tables.typography, ...tables.overflows } as GeneratedVocabTable;
-const frame: CSSProperties = { ...ruleFrame, background: "color-mix(in oklab, currentColor 3%, transparent)", padding: 10, margin: 0, maxWidth: 380 };
-const supportNote: CSSProperties = { margin: "10px 0 0", maxWidth: 680, fontSize: 13, lineHeight: 1.5, color: "color-mix(in oklab, currentColor 72%, transparent)" };
-const chip: CSSProperties = { background: "#0f766e", color: "#fff", padding: "5px 8px", display: "inline-block" };
+const typographyFrameClassName = `${demoFrameClassName} box-sizing:border-box m:0`;
+const supportNoteClassName = "m-t:[10px] m-x:0 m-b:0 max-w:[680px] font-size:[13px] line-height:[1.5] text-color:[color-mix(in_oklab,currentColor_72%,transparent)]";
+const chipClassName = "d:inline-block bg-color:[#0f766e] text-color:white p-y:[5px] p-x:2x";
+const inlineComparisonClassName = `${typographyFrameClassName} w:[380px] max-w:full font-size:[22px]`;
+const inlineComparisonChipClassName = `${chipClassName} font-size:[12px]`;
+const rhythmBlockClassName = "border-width:1 border-style:solid border-color:current p:[6px]";
+const initialLetterClassName = "font-weight:7x p-r:[6px]";
+const wrappedInitialLetterClassName = "font-weight:7x p-r:2x";
+const gridRhythmClassName = `${typographyFrameClassName} bg-image:[linear-gradient(to_bottom,transparent_23px,color-mix(in_oklab,currentColor_24%,transparent)_24px)] bg-size:[100%_24px] min-h:[104px]`;
 const textBlock = "A paragraph of running text long enough to wrap onto several lines so spacing, wrapping, and clipping behavior is easy to compare.";
 export const longWord = "supercalifragilisticexpialidocious";
 const cjkLineBreakText = "「約物」や、句読点。禁則処理を比較します。";
@@ -344,9 +350,11 @@ function TypographyExamplesSection({ note, title, children }: { note: ReactNode;
       groups={groups}
       listAttribute="data-typography-example-list"
       renderSamples={(group) => (
-        <div style={{ display: "grid", gap: 12 }}>
+        <div className="d:grid gap:3x">
           {group.samples.map((sample) => (
-            <div key={sample.key}>{sample.node}</div>
+            <div key={sample.key} className="min-w:0 max-w:full">
+              {sample.node}
+            </div>
           ))}
         </div>
       )}
@@ -371,12 +379,15 @@ function GuidedTypographyDemo({ title, intro, note, rows, children }: { title: s
   );
 }
 
-function TextSample({ label, className, children, style }: { label: string; className: string; children: ReactNode; style?: CSSProperties }) {
+function TextSample({ label, className, children, layoutClassName }: { label: string; className: string; children: ReactNode; layoutClassName?: string }) {
+  const resolvedLayoutClassName = layoutClassName ?? "";
+  const widthClassName = resolvedLayoutClassName.split(/\s+/).some((token) => token.startsWith("w:")) ? "" : "w:[380px]";
+  const responsiveMaxWidthClassName = resolvedLayoutClassName.includes("max-w:") ? "" : "max-w:full";
+  const sampleLayoutClassName = [widthClassName, resolvedLayoutClassName, responsiveMaxWidthClassName].filter(Boolean).join(" ");
+
   return (
-    <LabeledSample label={label} className="min-w:0 max-w:full overflow-x:auto">
-      <p className={className} style={{ ...frame, ...style }}>
-        {children}
-      </p>
+    <LabeledSample label={label} className="min-w:0 max-w:full overflow-x:auto grid-columns:[minmax(0,1fr)]">
+      <p className={`${className} ${sampleLayoutClassName} ${typographyFrameClassName}`}>{children}</p>
     </LabeledSample>
   );
 }
@@ -393,7 +404,7 @@ function LineClampSample({ label, className, children }: { label: string; classN
 
 function BrowserGatedNote({ children }: { children: ReactNode }) {
   return (
-    <p data-support="browser-gated" style={supportNote}>
+    <p data-support="browser-gated" className={supportNoteClassName}>
       {children}
     </p>
   );
@@ -407,21 +418,10 @@ function BrowserGatedCssNote({ property, value, effect }: { property: string; va
   );
 }
 
-function GridRhythmSample({ label, className, children, style }: { label: string; className: string; children: ReactNode; style?: CSSProperties }) {
+function GridRhythmSample({ label, className, children, layoutClassName }: { label: string; className: string; children: ReactNode; layoutClassName?: string }) {
   return (
-    <LabeledSample label={label}>
-      <div
-        className={className}
-        style={{
-          ...frame,
-          backgroundImage: "linear-gradient(to bottom, transparent 23px, color-mix(in oklab, currentColor 24%, transparent) 24px)",
-          backgroundSize: "100% 24px",
-          minHeight: 104,
-          ...style,
-        }}
-      >
-        {children}
-      </div>
+    <LabeledSample label={label} className="min-w:0 max-w:full overflow-x:auto grid-columns:[minmax(0,1fr)]">
+      <div className={`${className} ${layoutClassName ?? "w:[380px]"} ${gridRhythmClassName} max-w:full`}>{children}</div>
     </LabeledSample>
   );
 }
@@ -430,20 +430,20 @@ export function WhiteSpaceDemo() {
   const rows = rowsFor("white-space", whiteSpaceGuidance);
   return (
     <GuidedTypographyDemo title="white-space" intro="Controls how spaces, newlines, and wrapping work together." note="Use white-space when the authored text's spaces and line breaks should matter." rows={rows}>
-      <div style={demoSampleGrid}>
+      <div className={demoSampleGridClassName}>
         <TextSample label="white-space:normal" className="white-space:normal">
           {"normal    collapses   spaces\nand wraps as needed"}
         </TextSample>
-        <TextSample label="white-space:nowrap" className="white-space:nowrap overflow:hidden" style={{ width: 180 }}>
+        <TextSample label="white-space:nowrap" className="white-space:nowrap overflow:hidden" layoutClassName="w:[180px]">
           this single line will not wrap onto a second line
         </TextSample>
         <TextSample label="white-space:pre" className="white-space:pre overflow:auto">
           {"pre    keeps     spaces\nand explicit line breaks"}
         </TextSample>
-        <TextSample label="white-space:pre-wrap" className="white-space:pre-wrap" style={{ width: 180 }}>
+        <TextSample label="white-space:pre-wrap" className="white-space:pre-wrap" layoutClassName="w:[180px]">
           {"pre-wrap    keeps     spaces\nbut still wraps long text"}
         </TextSample>
-        <TextSample label="white-space:break-spaces" className="white-space:break-spaces" style={{ width: 180 }}>
+        <TextSample label="white-space:break-spaces" className="white-space:break-spaces" layoutClassName="w:[180px]">
           {"spaces    stay    visible     and can wrap"}
         </TextSample>
       </div>
@@ -455,7 +455,7 @@ export function WhiteSpaceCollapseDemo() {
   const rows = rowsFor("white-space-collapse", whiteSpaceCollapseGuidance);
   return (
     <GuidedTypographyDemo title="white-space-collapse" intro="Controls the collapse longhand behind white-space." note="Use it when wrapping behavior and whitespace preservation need to be reasoned about separately." rows={rows}>
-      <div style={demoSampleGrid}>
+      <div className={demoSampleGridClassName}>
         <TextSample label="white-space-collapse:collapse" className="white-space-collapse:collapse">
           {"spaces    and\nnewlines   collapse"}
         </TextSample>
@@ -465,7 +465,7 @@ export function WhiteSpaceCollapseDemo() {
         <TextSample label="white-space-collapse:preserve-breaks" className="white-space-collapse:preserve-breaks">
           {"breaks\nstay, spaces    collapse"}
         </TextSample>
-        <TextSample label="white-space-collapse:break-spaces" className="white-space-collapse:break-spaces" style={{ width: 180 }}>
+        <TextSample label="white-space-collapse:break-spaces" className="white-space-collapse:break-spaces" layoutClassName="w:[180px]">
           {"wide     space runs can wrap"}
         </TextSample>
       </div>
@@ -477,17 +477,17 @@ export function WordBreakDemo() {
   const rows = rowsFor("word-break", wordBreakGuidance);
   return (
     <GuidedTypographyDemo title="word-break" intro="Controls where lines may break inside words." note="Use word-break for language-level word breaking; use overflow-wrap for emergency breaks around long tokens." rows={rows}>
-      <div style={demoSampleGrid}>
-        <TextSample label="word-break:normal" className="word-break:normal" style={{ width: 132 }}>
+      <div className={demoSampleGridClassName}>
+        <TextSample label="word-break:normal" className="word-break:normal" layoutClassName="w:[132px]">
           {longWord}
         </TextSample>
-        <TextSample label="word-break:break-all" className="word-break:break-all" style={{ width: 132 }}>
+        <TextSample label="word-break:break-all" className="word-break:break-all" layoutClassName="w:[132px]">
           {longWord}
         </TextSample>
-        <TextSample label="word-break:keep-all" className="word-break:keep-all" style={{ width: 132 }}>
+        <TextSample label="word-break:keep-all" className="word-break:keep-all" layoutClassName="w:[132px]">
           keep-all 한국어 텍스트 줄바꿈
         </TextSample>
-        <TextSample label="word-break:auto-phrase" className="word-break:auto-phrase" style={{ width: 160 }}>
+        <TextSample label="word-break:auto-phrase" className="word-break:auto-phrase" layoutClassName="w:[160px]">
           phrase-aware line breaking
         </TextSample>
       </div>
@@ -499,18 +499,18 @@ export function LineBreakDemo() {
   const rows = rowsFor("line-break", lineBreakGuidance);
   return (
     <GuidedTypographyDemo title="line-break" intro="Controls how strict line breaking is, especially around CJK punctuation." note="Line-break differences are easiest to see in narrow CJK text, punctuation-heavy text, and vertical writing modes." rows={rows}>
-      <div style={demoSampleGrid}>
-        <TextSample label="line-break:loose" className="line-break:loose" style={{ width: 112 }}>
+      <div className={demoSampleGridClassName}>
+        <TextSample label="line-break:loose" className="line-break:loose" layoutClassName="w:[112px]">
           {cjkLineBreakText}
         </TextSample>
-        <TextSample label="line-break:strict" className="line-break:strict" style={{ width: 112 }}>
+        <TextSample label="line-break:strict" className="line-break:strict" layoutClassName="w:[112px]">
           {cjkLineBreakText}
         </TextSample>
-        <TextSample label="line-break:anywhere" className="line-break:anywhere" style={{ width: 112 }}>
+        <TextSample label="line-break:anywhere" className="line-break:anywhere" layoutClassName="w:[112px]">
           {longWord} can break anywhere
         </TextSample>
       </div>
-      <p data-support="comparison-context" style={supportNote}>
+      <p data-support="comparison-context" className={supportNoteClassName}>
         Comparison context: loose and strict use identical punctuation-heavy CJK copy in the same narrow box; similar line fragments can still happen depending on font metrics and browser line-breaking data.
       </p>
     </GuidedTypographyDemo>
@@ -521,26 +521,26 @@ export function OverflowWrapDemo() {
   const rows = rowsFor("overflow-wrap", overflowWrapGuidance);
   return (
     <GuidedTypographyDemo title="overflow-wrap" intro="Lets long words break when they would otherwise overflow the box." note="This is usually the safest fix for long URLs, hashes, file names, and user-generated words." rows={rows}>
-      <div style={demoSampleGrid}>
-        <TextSample label="overflow-wrap:normal" className="overflow-wrap:normal w:[132px] max-w:full">
+      <div className={demoSampleGridClassName}>
+        <TextSample label="overflow-wrap:normal" className="overflow-wrap:normal" layoutClassName="w:[132px]">
           {longWord}
         </TextSample>
-        <TextSample label="overflow-wrap:break-word" className="overflow-wrap:break-word w:[132px] max-w:full">
+        <TextSample label="overflow-wrap:break-word" className="overflow-wrap:break-word" layoutClassName="w:[132px]">
           {longWord}
         </TextSample>
-        <TextSample label="overflow-wrap:anywhere" className="overflow-wrap:anywhere w:[132px] max-w:full">
+        <TextSample label="overflow-wrap:anywhere" className="overflow-wrap:anywhere" layoutClassName="w:[132px]">
           {longWord}
         </TextSample>
       </div>
       <div data-min-content-comparison="overflow-wrap" className="d:grid grid-columns:[repeat(2,minmax(0,1fr))] grid-columns:[minmax(0,1fr)]@max-[480px] gap:3x align-items:start min-w:0 max-w:full">
-        <TextSample label="overflow-wrap:break-word min-content" className="overflow-wrap:break-word w:min max-w:[160px]">
+        <TextSample label="overflow-wrap:break-word min-content" className="overflow-wrap:break-word" layoutClassName="w:min max-w:[160px]">
           {longWord}
         </TextSample>
-        <TextSample label="overflow-wrap:anywhere min-content" className="overflow-wrap:anywhere w:min max-w:[160px]">
+        <TextSample label="overflow-wrap:anywhere min-content" className="overflow-wrap:anywhere" layoutClassName="w:min max-w:[160px]">
           {longWord}
         </TextSample>
       </div>
-      <p data-support="comparison-context" style={supportNote}>
+      <p data-support="comparison-context" className={supportNoteClassName}>
         Min-content reference: anywhere contributes emergency break opportunities to intrinsic sizing, while break-word only breaks after overflow would otherwise occur.
       </p>
     </GuidedTypographyDemo>
@@ -551,14 +551,14 @@ export function HyphensDemo() {
   const rows = rowsFor("hyphens", hyphensGuidance);
   return (
     <GuidedTypographyDemo title="hyphens" intro="Controls whether the browser may insert hyphenation breaks." note="Hyphenation needs a language, so these samples set lang=en." rows={rows}>
-      <div style={demoSampleGrid}>
-        <TextSample label="hyphens:none" className="hyphens:none" style={{ width: 110, textAlign: "justify" }}>
+      <div className={demoSampleGridClassName}>
+        <TextSample label="hyphens:none" className="hyphens:none" layoutClassName="w:[110px] text-align:justify">
           <span lang="en">An incomprehensibly extraordinary demonstration.</span>
         </TextSample>
-        <TextSample label="hyphens:manual" className="hyphens:manual" style={{ width: 110, textAlign: "justify" }}>
+        <TextSample label="hyphens:manual" className="hyphens:manual" layoutClassName="w:[110px] text-align:justify">
           <span lang="en">A manu&shy;ally hyphen&shy;ated example.</span>
         </TextSample>
-        <TextSample label="hyphens:auto" className="hyphens:auto" style={{ width: 110, textAlign: "justify" }}>
+        <TextSample label="hyphens:auto" className="hyphens:auto" layoutClassName="w:[110px] text-align:justify">
           <span lang="en">An incomprehensibly extraordinary demonstration.</span>
         </TextSample>
       </div>
@@ -570,8 +570,8 @@ export function HyphenateCharacterDemo() {
   const rows = rowsFor("hyphenate-character", hyphenateCharacterGuidance);
   return (
     <GuidedTypographyDemo title="hyphenate-character" intro="Chooses the visible glyph used at a hyphenation break." note="Custom characters are best expressed through CSS variables so quotes and locale-specific glyphs remain in CSS." rows={rows}>
-      <div style={demoSampleGrid}>
-        <TextSample label="hyphenate-character:auto" className="hyphens:auto hyphenate-character:auto" style={{ width: 110, textAlign: "justify" }}>
+      <div className={demoSampleGridClassName}>
+        <TextSample label="hyphenate-character:auto" className="hyphens:auto hyphenate-character:auto" layoutClassName="w:[110px] text-align:justify">
           <span lang="en">hyphenation demonstration</span>
         </TextSample>
       </div>
@@ -583,26 +583,18 @@ export function TabSizeDemo() {
   const rows = rowsFor("tab-size", tabSizeGuidance);
   return (
     <GuidedTypographyDemo title="tab-size" intro="Sets how many character columns a tab occupies in preformatted text." note="Tab size only matters when tabs are preserved, usually inside preformatted code or data." rows={rows}>
-      <div style={demoSampleGrid}>
+      <div className={demoSampleGridClassName}>
         <LabeledSample label="tab-size:1">
-          <pre className="tab-size:1" style={{ ...frame, fontFamily: ruleMono }}>
-            {"name\tvalue\nfoo\tbar"}
-          </pre>
+          <pre className={`tab-size:1 ${typographyFrameClassName} w:[380px] max-w:full font-family:mono overflow-x:auto`}>{"name\tvalue\nfoo\tbar"}</pre>
         </LabeledSample>
         <LabeledSample label="tab-size:2">
-          <pre className="tab-size:2" style={{ ...frame, fontFamily: ruleMono }}>
-            {"name\tvalue\nfoo\tbar"}
-          </pre>
+          <pre className={`tab-size:2 ${typographyFrameClassName} w:[380px] max-w:full font-family:mono overflow-x:auto`}>{"name\tvalue\nfoo\tbar"}</pre>
         </LabeledSample>
         <LabeledSample label="tab-size:4">
-          <pre className="tab-size:4" style={{ ...frame, fontFamily: ruleMono }}>
-            {"name\tvalue\nfoo\tbar"}
-          </pre>
+          <pre className={`tab-size:4 ${typographyFrameClassName} w:[380px] max-w:full font-family:mono overflow-x:auto`}>{"name\tvalue\nfoo\tbar"}</pre>
         </LabeledSample>
         <LabeledSample label="tab-size:8">
-          <pre className="tab-size:8" style={{ ...frame, fontFamily: ruleMono }}>
-            {"name\tvalue\nfoo\tbar"}
-          </pre>
+          <pre className={`tab-size:8 ${typographyFrameClassName} w:[380px] max-w:full font-family:mono overflow-x:auto`}>{"name\tvalue\nfoo\tbar"}</pre>
         </LabeledSample>
       </div>
     </GuidedTypographyDemo>
@@ -613,7 +605,7 @@ export function LetterSpacingDemo() {
   const rows = rowsFor("letter-spacing", letterSpacingGuidance);
   return (
     <GuidedTypographyDemo title="letter-spacing" intro="Controls space between individual letters." note="Theme letter-spacing steps are explicit scale choices: some are neutral or tighter, not guaranteed extra tracking." rows={rows}>
-      <div style={demoSampleGrid}>
+      <div className={demoSampleGridClassName}>
         <TextSample label="letter-spacing:normal" className="letter-spacing:normal">
           TRACKING SAMPLE
         </TextSample>
@@ -640,7 +632,7 @@ export function WordSpacingDemo() {
       note="Theme word-spacing steps can tighten, stay neutral, or loosen; use explicit arbitrary values when the direction must be guaranteed."
       rows={rows}
     >
-      <div style={demoSampleGrid}>
+      <div className={demoSampleGridClassName}>
         <TextSample label="word-spacing:1x" className="word-spacing:1x">
           word spacing sample text
         </TextSample>
@@ -659,17 +651,17 @@ export function LineHeightDemo() {
   const rows = rowsFor("line-height", lineHeightGuidance);
   return (
     <GuidedTypographyDemo title="line-height" intro="Controls leading: the distance from one text baseline to the next." note="Use line-height to make wrapped copy readable before reaching for margins between lines." rows={rows}>
-      <div style={demoSampleGrid}>
-        <TextSample label="line-height:none" className="line-height:none" style={{ width: 240 }}>
+      <div className={demoSampleGridClassName}>
+        <TextSample label="line-height:none" className="line-height:none" layoutClassName="w:[240px]">
           {textBlock}
         </TextSample>
-        <TextSample label="line-height:3x" className="line-height:3x" style={{ width: 240 }}>
+        <TextSample label="line-height:3x" className="line-height:3x" layoutClassName="w:[240px]">
           {textBlock}
         </TextSample>
-        <TextSample label="line-height:6x" className="line-height:6x" style={{ width: 240 }}>
+        <TextSample label="line-height:6x" className="line-height:6x" layoutClassName="w:[240px]">
           {textBlock}
         </TextSample>
-        <TextSample label="line-height:9x" className="line-height:9x" style={{ width: 240 }}>
+        <TextSample label="line-height:9x" className="line-height:9x" layoutClassName="w:[240px]">
           {textBlock}
         </TextSample>
       </div>
@@ -693,7 +685,7 @@ export function LineClampDemo() {
       title="line-clamp"
     >
       <DemoSection label="No clamp" note="none removes line clamping so the text can grow to its natural height.">
-        <div style={demoSampleGrid}>
+        <div className={demoSampleGridClassName}>
           <LineClampSample label="line-clamp:none" className="line-clamp:none">
             {textBlock} {textBlock}
           </LineClampSample>
@@ -701,7 +693,7 @@ export function LineClampDemo() {
       </DemoSection>
 
       <DemoSection label="Multi-line clamps" note="Numeric values keep a preview to a fixed number of visible lines.">
-        <div style={demoSampleGrid}>
+        <div className={demoSampleGridClassName}>
           <LineClampSample label="line-clamp:1" className="line-clamp:1">
             {textBlock} {textBlock}
           </LineClampSample>
@@ -712,7 +704,7 @@ export function LineClampDemo() {
       </DemoSection>
 
       <DemoSection label="Single-line shortcut" note="text-overflow:truncate is the one-line overflow shortcut; use it when the desired clamp is exactly one inline line.">
-        <div style={demoSampleGrid}>
+        <div className={demoSampleGridClassName}>
           <LineClampSample label="text-overflow:truncate" className="text-overflow:truncate">
             this single line gets truncated with an ellipsis when it runs out of horizontal room
           </LineClampSample>
@@ -727,7 +719,7 @@ export function LineGridDemo() {
   return (
     <GuidedTypographyDemo title="line-grid" intro="Defines where a baseline grid comes from for the block's descendants." note="Line-grid creates the rhythm source; line-snap and box-snap decide which boxes align to that rhythm." rows={rows}>
       <BrowserGatedCssNote property="line-grid" value="create" effect="a guaranteed live baseline-grid source" />
-      <div style={demoSampleGrid}>
+      <div className={demoSampleGridClassName}>
         <GridRhythmSample label="line-grid:match-parent" className="line-grid:match-parent line-height:4x">
           <p>match-parent follows the surrounding baseline rhythm.</p>
           <p>Descendant lines stay on the inherited grid.</p>
@@ -746,7 +738,7 @@ export function LineSnapDemo() {
   return (
     <GuidedTypographyDemo title="line-snap" intro="Controls whether line boxes snap to a line grid." note="Line-snap is inherited, so setting it on a text container can align all directly contained line boxes." rows={rows}>
       <BrowserGatedCssNote property="line-snap" value="baseline" effect="guaranteed live line snapping" />
-      <div style={demoSampleGrid}>
+      <div className={demoSampleGridClassName}>
         <GridRhythmSample label="line-snap:none" className="line-grid:create line-snap:none line-height:3x">
           <p>normal line stacking</p>
           <p>does not seek grid lines</p>
@@ -769,26 +761,18 @@ export function BoxSnapDemo() {
   return (
     <GuidedTypographyDemo title="box-snap" intro="Controls how block boxes align to a baseline grid." note="Use box-snap for replaced blocks, side notes, tables, or callouts that should keep vertical rhythm with surrounding text." rows={rows}>
       <BrowserGatedCssNote property="box-snap" value="block-start" effect="guaranteed live block snapping" />
-      <div style={demoSampleGrid}>
+      <div className={demoSampleGridClassName}>
         <GridRhythmSample label="box-snap:none" className="line-grid:create line-height:3x">
-          <section className="box-snap:none" style={{ border: "1px solid currentColor", padding: 6 }}>
-            no block snapping
-          </section>
+          <section className={`box-snap:none ${rhythmBlockClassName}`}>no block snapping</section>
         </GridRhythmSample>
         <GridRhythmSample label="box-snap:block-start" className="line-grid:create line-height:3x">
-          <section className="box-snap:block-start" style={{ border: "1px solid currentColor", padding: 6 }}>
-            start edge snaps
-          </section>
+          <section className={`box-snap:block-start ${rhythmBlockClassName}`}>start edge snaps</section>
         </GridRhythmSample>
         <GridRhythmSample label="box-snap:center" className="line-grid:create line-height:3x">
-          <section className="box-snap:center" style={{ border: "1px solid currentColor", padding: 6 }}>
-            block is centered on rhythm
-          </section>
+          <section className={`box-snap:center ${rhythmBlockClassName}`}>block is centered on rhythm</section>
         </GridRhythmSample>
         <GridRhythmSample label="box-snap:first-baseline" className="line-grid:create line-height:3x">
-          <section className="box-snap:first-baseline" style={{ border: "1px solid currentColor", padding: 6 }}>
-            first baseline aligns
-          </section>
+          <section className={`box-snap:first-baseline ${rhythmBlockClassName}`}>first baseline aligns</section>
         </GridRhythmSample>
       </div>
     </GuidedTypographyDemo>
@@ -800,7 +784,7 @@ export function BlockStepSizeDemo() {
   return (
     <GuidedTypographyDemo title="block-step-size" intro="Sets the step unit used to round a block's outer height." note="Use it on block-level interruptions that should land back on a vertical rhythm after their content." rows={rows}>
       <BrowserGatedCssNote property="block-step-size" value="24px" effect="guaranteed live block-height rounding" />
-      <div style={demoSampleGrid}>
+      <div className={demoSampleGridClassName}>
         <GridRhythmSample label="block-step-size:none" className="block-step-size:none line-height:4x">
           <p>natural block height</p>
           <p>does not force a rhythm step</p>
@@ -823,15 +807,15 @@ export function BlockStepInsertDemo() {
   return (
     <GuidedTypographyDemo title="block-step-insert" intro="Chooses where block-step adjustment space is inserted." note="The same rhythm step can feel different depending on whether the extra space behaves like margin, padding, or content height." rows={rows}>
       <BrowserGatedCssNote property="block-step-insert" value="margin-box" effect="guaranteed live block-step insertion" />
-      <div style={demoSampleGrid}>
+      <div className={demoSampleGridClassName}>
         <GridRhythmSample label="block-step-insert:margin-box" className="block-step-size:6 block-step-insert:margin-box">
-          <section style={{ border: "1px solid currentColor", padding: 6 }}>extra space outside the border</section>
+          <section className={rhythmBlockClassName}>extra space outside the border</section>
         </GridRhythmSample>
         <GridRhythmSample label="block-step-insert:padding-box" className="block-step-size:6 block-step-insert:padding-box">
-          <section style={{ border: "1px solid currentColor", padding: 6 }}>extra space inside the border</section>
+          <section className={rhythmBlockClassName}>extra space inside the border</section>
         </GridRhythmSample>
         <GridRhythmSample label="block-step-insert:content-box" className="block-step-size:6 block-step-insert:content-box">
-          <section style={{ border: "1px solid currentColor", padding: 6 }}>content box absorbs the step</section>
+          <section className={rhythmBlockClassName}>content box absorbs the step</section>
         </GridRhythmSample>
       </div>
     </GuidedTypographyDemo>
@@ -843,15 +827,15 @@ export function BlockStepAlignDemo() {
   return (
     <GuidedTypographyDemo title="block-step-align" intro="Chooses which side receives extra block rhythm space." note="Start and end are logical sides, so they follow the writing mode rather than fixed physical top or bottom." rows={rows}>
       <BrowserGatedCssNote property="block-step-align" value="center" effect="guaranteed live block-step alignment" />
-      <div style={demoSampleGrid}>
+      <div className={demoSampleGridClassName}>
         <GridRhythmSample label="block-step-align:start" className="block-step-size:6 block-step-align:start">
-          <section style={{ border: "1px solid currentColor", padding: 6 }}>space lands after the block</section>
+          <section className={rhythmBlockClassName}>space lands after the block</section>
         </GridRhythmSample>
         <GridRhythmSample label="block-step-align:center" className="block-step-size:6 block-step-align:center">
-          <section style={{ border: "1px solid currentColor", padding: 6 }}>space splits around the block</section>
+          <section className={rhythmBlockClassName}>space splits around the block</section>
         </GridRhythmSample>
         <GridRhythmSample label="block-step-align:end" className="block-step-size:6 block-step-align:end">
-          <section style={{ border: "1px solid currentColor", padding: 6 }}>space lands before the block</section>
+          <section className={rhythmBlockClassName}>space lands before the block</section>
         </GridRhythmSample>
       </div>
     </GuidedTypographyDemo>
@@ -863,15 +847,15 @@ export function BlockStepRoundDemo() {
   return (
     <GuidedTypographyDemo title="block-step-round" intro="Chooses how a block rounds to the nearest rhythm step." note="Most layouts use up to avoid clipping; down and nearest are explicit when the design can tolerate shrinking." rows={rows}>
       <BrowserGatedCssNote property="block-step-round" value="nearest" effect="guaranteed live block-step rounding" />
-      <div style={demoSampleGrid}>
+      <div className={demoSampleGridClassName}>
         <GridRhythmSample label="block-step-round:up" className="block-step-size:6 block-step-round:up">
-          <section style={{ border: "1px solid currentColor", padding: 6 }}>grow to the next step</section>
+          <section className={rhythmBlockClassName}>grow to the next step</section>
         </GridRhythmSample>
         <GridRhythmSample label="block-step-round:down" className="block-step-size:6 block-step-round:down">
-          <section style={{ border: "1px solid currentColor", padding: 6 }}>shrink to a step</section>
+          <section className={rhythmBlockClassName}>shrink to a step</section>
         </GridRhythmSample>
         <GridRhythmSample label="block-step-round:nearest" className="block-step-size:6 block-step-round:nearest">
-          <section style={{ border: "1px solid currentColor", padding: 6 }}>choose the closest step</section>
+          <section className={rhythmBlockClassName}>choose the closest step</section>
         </GridRhythmSample>
       </div>
     </GuidedTypographyDemo>
@@ -883,15 +867,15 @@ export function BlockStepDemo() {
   return (
     <GuidedTypographyDemo title="block-step" intro="Sets block rhythm size, insertion, alignment, and rounding as a shorthand." note="Use bracket values when more than one longhand belongs in the same block-step declaration." rows={rows}>
       <BrowserGatedCssNote property="block-step" value="24px padding-box start nearest" effect="guaranteed live block-rhythm shorthand behavior" />
-      <div style={demoSampleGrid}>
+      <div className={demoSampleGridClassName}>
         <GridRhythmSample label="block-step:none" className="block-step:none">
-          <section style={{ border: "1px solid currentColor", padding: 6 }}>natural interruption</section>
+          <section className={rhythmBlockClassName}>natural interruption</section>
         </GridRhythmSample>
         <GridRhythmSample label="block-step:6" className="block-step:6">
-          <section style={{ border: "1px solid currentColor", padding: 6 }}>step-sized interruption</section>
+          <section className={rhythmBlockClassName}>step-sized interruption</section>
         </GridRhythmSample>
         <GridRhythmSample label="block-step:[24px_padding-box_start_nearest]" className="block-step:[24px_padding-box_start_nearest]">
-          <section style={{ border: "1px solid currentColor", padding: 6 }}>combined shorthand</section>
+          <section className={rhythmBlockClassName}>combined shorthand</section>
         </GridRhythmSample>
       </div>
     </GuidedTypographyDemo>
@@ -903,14 +887,14 @@ export function LineHeightStepDemo() {
   return (
     <GuidedTypographyDemo title="line-height-step" intro="Rounds line boxes up to a fixed vertical rhythm step." note="This is the line-box side of CSS Rhythm; block-step handles block interruptions around the text." rows={rows}>
       <BrowserGatedCssNote property="line-height-step" value="24px" effect="guaranteed live line-box step rounding" />
-      <div style={demoSampleGrid}>
-        <GridRhythmSample label="line-height-step:0" className="line-height-step:0 line-height:3x" style={{ width: 240 }}>
+      <div className={demoSampleGridClassName}>
+        <GridRhythmSample label="line-height-step:0" className="line-height-step:0 line-height:3x" layoutClassName="w:[240px]">
           <p>{textBlock}</p>
         </GridRhythmSample>
-        <GridRhythmSample label="line-height-step:6" className="line-height-step:6 line-height:3x" style={{ width: 240 }}>
+        <GridRhythmSample label="line-height-step:6" className="line-height-step:6 line-height:3x" layoutClassName="w:[240px]">
           <p>{textBlock}</p>
         </GridRhythmSample>
-        <GridRhythmSample label="line-height-step:24px" className="line-height-step:24px line-height:3x" style={{ width: 240 }}>
+        <GridRhythmSample label="line-height-step:24px" className="line-height-step:24px line-height:3x" layoutClassName="w:[240px]">
           <p>{textBlock}</p>
         </GridRhythmSample>
       </div>
@@ -923,23 +907,19 @@ export function InitialLetterDemo() {
   return (
     <GuidedTypographyDemo title="initial-letter" intro="Creates a large first letter, also known as a drop cap." note="Initial-letter works best on the first letter of real body copy, not as a decorative floating box." rows={rows}>
       <BrowserGatedNote>Browser-gated reference: CSS.supports("initial-letter", "2") may vary by engine and the live drop-cap effect depends on a valid first formatted letter context, so these rows show the real classes without promising identical geometry everywhere.</BrowserGatedNote>
-      <div style={demoSampleGrid}>
-        <TextSample label="initial-letter:normal" className="initial-letter:normal" style={{ width: 280 }}>
+      <div className={demoSampleGridClassName}>
+        <TextSample label="initial-letter:normal" className="initial-letter:normal" layoutClassName="w:[280px]">
           This paragraph starts normally.
         </TextSample>
         <LabeledSample label="initial-letter:2">
-          <p style={{ ...frame, width: 280 }}>
-            <span className="initial-letter:2" style={{ fontWeight: 700, paddingRight: 6 }}>
-              T
-            </span>
+          <p className={`${typographyFrameClassName} w:[280px] max-w:full`}>
+            <span className={`initial-letter:2 ${initialLetterClassName}`}>T</span>
             his paragraph opens with a two-line drop cap.
           </p>
         </LabeledSample>
         <LabeledSample label="initial-letter:[2_1]">
-          <p style={{ ...frame, width: 280 }}>
-            <span className="initial-letter:[2_1]" style={{ fontWeight: 700, paddingRight: 6 }}>
-              O
-            </span>
+          <p className={`${typographyFrameClassName} w:[280px] max-w:full`}>
+            <span className={`initial-letter:[2_1] ${initialLetterClassName}`}>O</span>
             nce size and sink are both set, the cap aligns to the first line.
           </p>
         </LabeledSample>
@@ -952,77 +932,45 @@ export function VerticalAlignDemo() {
   const rows = rowsFor("vertical-align", verticalAlignGuidance);
   return (
     <GuidedTypographyDemo title="vertical-align" intro="Aligns inline content against the surrounding line box." note="Vertical-align affects inline, inline-block, and table-cell layout; it does not align normal block children." rows={rows}>
-      <div style={demoSampleGrid}>
+      <div className={demoSampleGridClassName}>
         <LabeledSample label="vertical-align:baseline">
-          <p style={{ ...frame, fontSize: 22 }}>
-            base{" "}
-            <span className="vertical-align:baseline" style={{ ...chip, fontSize: 12 }}>
-              baseline
-            </span>{" "}
-            base
+          <p className={inlineComparisonClassName}>
+            base <span className={`vertical-align:baseline ${inlineComparisonChipClassName}`}>baseline</span> base
           </p>
         </LabeledSample>
         <LabeledSample label="vertical-align:sub">
-          <p style={{ ...frame, fontSize: 22 }}>
-            base{" "}
-            <span className="vertical-align:sub" style={{ ...chip, fontSize: 12 }}>
-              sub
-            </span>{" "}
-            base
+          <p className={inlineComparisonClassName}>
+            base <span className={`vertical-align:sub ${inlineComparisonChipClassName}`}>sub</span> base
           </p>
         </LabeledSample>
         <LabeledSample label="vertical-align:super">
-          <p style={{ ...frame, fontSize: 22 }}>
-            base{" "}
-            <span className="vertical-align:super" style={{ ...chip, fontSize: 12 }}>
-              super
-            </span>{" "}
-            base
+          <p className={inlineComparisonClassName}>
+            base <span className={`vertical-align:super ${inlineComparisonChipClassName}`}>super</span> base
           </p>
         </LabeledSample>
         <LabeledSample label="vertical-align:text-top">
-          <p style={{ ...frame, fontSize: 22 }}>
-            base{" "}
-            <span className="vertical-align:text-top" style={{ ...chip, fontSize: 12 }}>
-              text-top
-            </span>{" "}
-            base
+          <p className={inlineComparisonClassName}>
+            base <span className={`vertical-align:text-top ${inlineComparisonChipClassName}`}>text-top</span> base
           </p>
         </LabeledSample>
         <LabeledSample label="vertical-align:text-bottom">
-          <p style={{ ...frame, fontSize: 22 }}>
-            base{" "}
-            <span className="vertical-align:text-bottom" style={{ ...chip, fontSize: 12 }}>
-              text-bottom
-            </span>{" "}
-            base
+          <p className={inlineComparisonClassName}>
+            base <span className={`vertical-align:text-bottom ${inlineComparisonChipClassName}`}>text-bottom</span> base
           </p>
         </LabeledSample>
         <LabeledSample label="vertical-align:middle">
-          <p style={{ ...frame, fontSize: 22 }}>
-            base{" "}
-            <span className="vertical-align:middle" style={{ ...chip, fontSize: 12 }}>
-              middle
-            </span>{" "}
-            base
+          <p className={inlineComparisonClassName}>
+            base <span className={`vertical-align:middle ${inlineComparisonChipClassName}`}>middle</span> base
           </p>
         </LabeledSample>
         <LabeledSample label="vertical-align:top">
-          <p style={{ ...frame, fontSize: 22 }}>
-            base{" "}
-            <span className="vertical-align:top" style={{ ...chip, fontSize: 12 }}>
-              top
-            </span>{" "}
-            base
+          <p className={inlineComparisonClassName}>
+            base <span className={`vertical-align:top ${inlineComparisonChipClassName}`}>top</span> base
           </p>
         </LabeledSample>
         <LabeledSample label="vertical-align:bottom">
-          <p style={{ ...frame, fontSize: 22 }}>
-            base{" "}
-            <span className="vertical-align:bottom" style={{ ...chip, fontSize: 12 }}>
-              bottom
-            </span>{" "}
-            base
+          <p className={inlineComparisonClassName}>
+            base <span className={`vertical-align:bottom ${inlineComparisonChipClassName}`}>bottom</span> base
           </p>
         </LabeledSample>
       </div>
@@ -1033,12 +981,12 @@ export function VerticalAlignDemo() {
 function SvgBaselineSample({ label, className, children }: { label: string; className: string; children: ReactNode }) {
   return (
     <LabeledSample label={label}>
-      <svg viewBox="0 0 260 86" role="img" aria-label={label} style={{ ...frame, width: 260, height: 86, display: "block" }}>
+      <svg viewBox="0 0 260 86" role="img" aria-label={label} className={`${typographyFrameClassName} d:block w:[260px] h:[86px] max-w:full`}>
         <line x1="14" x2="246" y1="48" y2="48" stroke="currentColor" strokeOpacity={0.35} strokeDasharray="4 4" />
-        <text x="22" y="48" style={{ fontSize: 12, fill: "currentColor", opacity: 0.7 }}>
+        <text x="22" y="48" className="font-size:[12px] fill-color:current opacity:70">
           baseline
         </text>
-        <text className={className} x="118" y="48" style={{ fontSize: 28, fill: "currentColor", fontWeight: 700 }}>
+        <text className={`${className} font-size:[28px] fill-color:current font-weight:7x`} x="118" y="48">
           {children}
         </text>
       </svg>
@@ -1050,7 +998,7 @@ export function DominantBaselineDemo() {
   const rows = rowsFor("dominant-baseline", dominantBaselineGuidance);
   return (
     <GuidedTypographyDemo title="dominant-baseline" intro="Chooses the baseline table used to align inline and SVG text." note="Dominant baseline is easiest to inspect in SVG text and mixed-script typography." rows={rows}>
-      <div style={demoSampleGrid}>
+      <div className={demoSampleGridClassName}>
         <SvgBaselineSample label="dominant-baseline:auto" className="dominant-baseline:auto">
           Auto
         </SvgBaselineSample>
@@ -1069,7 +1017,7 @@ export function BaselineSourceDemo() {
   const rows = rowsFor("baseline-source", baselineSourceGuidance);
   return (
     <GuidedTypographyDemo title="baseline-source" intro="Chooses whether baseline alignment reads from the first or last baseline set." note="Baseline source matters most for multi-line inline boxes and layout engines that expose several baselines." rows={rows}>
-      <div style={demoSampleGrid}>
+      <div className={demoSampleGridClassName}>
         <TextSample label="baseline-source:auto" className="baseline-source:auto">
           Auto baseline source follows the formatting context.
         </TextSample>
@@ -1088,7 +1036,7 @@ export function AlignmentBaselineDemo() {
   const rows = rowsFor("alignment-baseline", alignmentBaselineGuidance);
   return (
     <GuidedTypographyDemo title="alignment-baseline" intro="Chooses which baseline of this inline box aligns to its context." note="Use alignment-baseline when vertical-align's shorthand value needs to be split into explicit longhands." rows={rows}>
-      <div style={demoSampleGrid}>
+      <div className={demoSampleGridClassName}>
         <SvgBaselineSample label="alignment-baseline:baseline" className="alignment-baseline:baseline">
           Base
         </SvgBaselineSample>
@@ -1107,31 +1055,20 @@ export function BaselineShiftDemo() {
   const rows = rowsFor("baseline-shift", baselineShiftGuidance);
   return (
     <GuidedTypographyDemo title="baseline-shift" intro="Offsets inline content after its baseline has been aligned." note="Baseline-shift covers subscript, superscript, line-relative positions, and exact length or percentage offsets." rows={rows}>
-      <div style={demoSampleGrid}>
+      <div className={demoSampleGridClassName}>
         <LabeledSample label="baseline-shift:sub">
-          <p style={{ ...frame, fontSize: 22 }}>
-            H
-            <span className="baseline-shift:sub" style={{ ...chip, fontSize: 12 }}>
-              2
-            </span>
-            O
+          <p className={inlineComparisonClassName}>
+            H<span className={`baseline-shift:sub ${inlineComparisonChipClassName}`}>2</span>O
           </p>
         </LabeledSample>
         <LabeledSample label="baseline-shift:super">
-          <p style={{ ...frame, fontSize: 22 }}>
-            x
-            <span className="baseline-shift:super" style={{ ...chip, fontSize: 12 }}>
-              2
-            </span>
+          <p className={inlineComparisonClassName}>
+            x<span className={`baseline-shift:super ${inlineComparisonChipClassName}`}>2</span>
           </p>
         </LabeledSample>
         <LabeledSample label="baseline-shift:10px">
-          <p style={{ ...frame, fontSize: 22 }}>
-            base{" "}
-            <span className="baseline-shift:10px" style={{ ...chip, fontSize: 12 }}>
-              10px
-            </span>{" "}
-            base
+          <p className={inlineComparisonClassName}>
+            base <span className={`baseline-shift:10px ${inlineComparisonChipClassName}`}>10px</span> base
           </p>
         </LabeledSample>
       </div>
@@ -1144,14 +1081,14 @@ export function LineFitEdgeDemo() {
   return (
     <GuidedTypographyDemo title="line-fit-edge" intro="Chooses which font metrics contribute to inline box height." note="Text-edge values make line-box sizing explicit instead of relying only on font ascent and descent." rows={rows}>
       <BrowserGatedCssNote property="line-fit-edge" value="text" effect="guaranteed live inline metric changes" />
-      <div style={demoSampleGrid}>
-        <TextSample label="line-fit-edge:leading" className="line-fit-edge:leading" style={{ border: "1px solid currentColor" }}>
+      <div className={demoSampleGridClassName}>
+        <TextSample label="line-fit-edge:leading" className="line-fit-edge:leading" layoutClassName="border-width:1 border-style:solid border-color:current">
           leading keeps normal line gap metrics
         </TextSample>
-        <TextSample label="line-fit-edge:text" className="line-fit-edge:text" style={{ border: "1px solid currentColor" }}>
+        <TextSample label="line-fit-edge:text" className="line-fit-edge:text" layoutClassName="border-width:1 border-style:solid border-color:current">
           text measures against text over and under edges
         </TextSample>
-        <TextSample label="line-fit-edge:[cap_alphabetic]" className="line-fit-edge:[cap_alphabetic]" style={{ border: "1px solid currentColor" }}>
+        <TextSample label="line-fit-edge:[cap_alphabetic]" className="line-fit-edge:[cap_alphabetic]" layoutClassName="border-width:1 border-style:solid border-color:current">
           cap to alphabetic uses exact over and under metrics
         </TextSample>
       </div>
@@ -1163,14 +1100,14 @@ export function TextBoxTrimDemo() {
   const rows = rowsFor("text-box-trim", textBoxTrimGuidance);
   return (
     <GuidedTypographyDemo title="text-box-trim" intro="Trims leading space from the start or end of a text box." note="Pair text-box-trim with text-box-edge when box edges need to hug the visible text metrics." rows={rows}>
-      <div style={demoSampleGrid}>
-        <TextSample label="text-box-trim:none" className="text-box-trim:none" style={{ border: "1px solid currentColor" }}>
+      <div className={demoSampleGridClassName}>
+        <TextSample label="text-box-trim:none" className="text-box-trim:none" layoutClassName="border-width:1 border-style:solid border-color:current">
           Leading remains part of the box.
         </TextSample>
-        <TextSample label="text-box-trim:trim-start" className="text-box-trim:trim-start" style={{ border: "1px solid currentColor" }}>
+        <TextSample label="text-box-trim:trim-start" className="text-box-trim:trim-start" layoutClassName="border-width:1 border-style:solid border-color:current">
           Start leading may be trimmed.
         </TextSample>
-        <TextSample label="text-box-trim:trim-both" className="text-box-trim:trim-both" style={{ border: "1px solid currentColor" }}>
+        <TextSample label="text-box-trim:trim-both" className="text-box-trim:trim-both" layoutClassName="border-width:1 border-style:solid border-color:current">
           Both block edges may trim leading.
         </TextSample>
       </div>
@@ -1182,14 +1119,14 @@ export function TextBoxEdgeDemo() {
   const rows = rowsFor("text-box-edge", textBoxEdgeGuidance);
   return (
     <GuidedTypographyDemo title="text-box-edge" intro="Chooses the font metric used when text-box trimming runs." note="The current W3C grammar uses bracket values for two-part text-edge pairs such as cap alphabetic." rows={rows}>
-      <div style={demoSampleGrid}>
-        <TextSample label="text-box-edge:auto" className="text-box-edge:auto text-box-trim:trim-both" style={{ border: "1px solid currentColor" }}>
+      <div className={demoSampleGridClassName}>
+        <TextSample label="text-box-edge:auto" className="text-box-edge:auto text-box-trim:trim-both" layoutClassName="border-width:1 border-style:solid border-color:current">
           auto follows line-fit-edge.
         </TextSample>
-        <TextSample label="text-box-edge:text" className="text-box-edge:text text-box-trim:trim-both" style={{ border: "1px solid currentColor" }}>
+        <TextSample label="text-box-edge:text" className="text-box-edge:text text-box-trim:trim-both" layoutClassName="border-width:1 border-style:solid border-color:current">
           text uses text over and under metrics.
         </TextSample>
-        <TextSample label="text-box-edge:[cap_alphabetic]" className="text-box-edge:[cap_alphabetic] text-box-trim:trim-both" style={{ border: "1px solid currentColor" }}>
+        <TextSample label="text-box-edge:[cap_alphabetic]" className="text-box-edge:[cap_alphabetic] text-box-trim:trim-both" layoutClassName="border-width:1 border-style:solid border-color:current">
           cap alphabetic sets exact over and under metrics.
         </TextSample>
       </div>
@@ -1202,11 +1139,11 @@ export function InlineSizingDemo() {
   return (
     <GuidedTypographyDemo title="inline-sizing" intro="Chooses how an inline box contributes to line height." note="Inline sizing is a draft control for whether the inline box keeps normal metrics or stretches to the line box." rows={rows}>
       <BrowserGatedCssNote property="inline-sizing" value="stretch" effect="a guaranteed live inline sizing effect" />
-      <div style={demoSampleGrid}>
-        <TextSample label="inline-sizing:normal" className="inline-sizing:normal" style={{ border: "1px solid currentColor" }}>
+      <div className={demoSampleGridClassName}>
+        <TextSample label="inline-sizing:normal" className="inline-sizing:normal" layoutClassName="border-width:1 border-style:solid border-color:current">
           normal inline sizing follows text metrics
         </TextSample>
-        <TextSample label="inline-sizing:stretch" className="inline-sizing:stretch" style={{ border: "1px solid currentColor" }}>
+        <TextSample label="inline-sizing:stretch" className="inline-sizing:stretch" layoutClassName="border-width:1 border-style:solid border-color:current">
           stretch inline sizing fills the line box
         </TextSample>
       </div>
@@ -1219,28 +1156,22 @@ export function InitialLetterAlignDemo() {
   return (
     <GuidedTypographyDemo title="initial-letter-align" intro="Chooses the metrics used to align a CSS initial letter." note="Different scripts need different over and under alignment points, so this longhand keeps that decision explicit." rows={rows}>
       <BrowserGatedCssNote property="initial-letter-align" value="alphabetic" effect="guaranteed live initial-letter alignment" />
-      <div style={demoSampleGrid}>
+      <div className={demoSampleGridClassName}>
         <LabeledSample label="initial-letter-align:alphabetic">
-          <p style={{ ...frame, width: 280 }}>
-            <span className="initial-letter:2 initial-letter-align:alphabetic" style={{ fontWeight: 700, paddingRight: 6 }}>
-              A
-            </span>
+          <p className={`${typographyFrameClassName} w:[280px] max-w:full`}>
+            <span className={`initial-letter:2 initial-letter-align:alphabetic ${initialLetterClassName}`}>A</span>
             lphabetic alignment fits Latin drop caps.
           </p>
         </LabeledSample>
         <LabeledSample label="initial-letter-align:ideographic">
-          <p style={{ ...frame, width: 280 }}>
-            <span className="initial-letter:2 initial-letter-align:ideographic" style={{ fontWeight: 700, paddingRight: 6 }}>
-              字
-            </span>
+          <p className={`${typographyFrameClassName} w:[280px] max-w:full`}>
+            <span className={`initial-letter:2 initial-letter-align:ideographic ${initialLetterClassName}`}>字</span>
             ideographic alignment fits CJK initial letters.
           </p>
         </LabeledSample>
         <LabeledSample label="initial-letter-align:border-box">
-          <p style={{ ...frame, width: 280 }}>
-            <span className="initial-letter:2 initial-letter-align:border-box" style={{ border: "1px solid currentColor", fontWeight: 700, paddingRight: 6 }}>
-              B
-            </span>
+          <p className={`${typographyFrameClassName} w:[280px] max-w:full`}>
+            <span className={`initial-letter:2 initial-letter-align:border-box ${initialLetterClassName} border-width:1 border-style:solid border-color:current`}>B</span>
             order-box alignment uses box edges.
           </p>
         </LabeledSample>
@@ -1254,29 +1185,22 @@ export function InitialLetterWrapDemo() {
   return (
     <GuidedTypographyDemo title="initial-letter-wrap" intro="Controls how lines wrap beside an initial-letter box." note="This W3C feature is marked at-risk, but the longhand is useful for teaching the drop-cap exclusion model." rows={rows}>
       <BrowserGatedCssNote property="initial-letter-wrap" value="all" effect="guaranteed live initial-letter contour wrapping" />
-      <div style={demoSampleGrid}>
+      <div className={demoSampleGridClassName}>
         <LabeledSample label="initial-letter-wrap:none">
-          <p style={{ ...frame, width: 290 }}>
-            <span className="initial-letter:3 initial-letter-wrap:none" style={{ fontWeight: 700, paddingRight: 8 }}>
-              A
-            </span>
+          <p className={`${typographyFrameClassName} w:[290px] max-w:full`}>
+            <span className={`initial-letter:3 initial-letter-wrap:none ${wrappedInitialLetterClassName}`}>A</span>
             rectangular exclusion keeps the following lines aligned to the margin edge.
           </p>
         </LabeledSample>
         <LabeledSample label="initial-letter-wrap:all">
-          <p style={{ ...frame, width: 290 }}>
-            <span className="initial-letter:3 initial-letter-wrap:all" style={{ fontWeight: 700, paddingRight: 8 }}>
-              A
-            </span>
+          <p className={`${typographyFrameClassName} w:[290px] max-w:full`}>
+            <span className={`initial-letter:3 initial-letter-wrap:all ${wrappedInitialLetterClassName}`}>A</span>
             contour wrapping lets every impacted line approach the glyph outline.
           </p>
         </LabeledSample>
         <LabeledSample label="initial-letter-wrap:-40%">
-          <p style={{ ...frame, width: 290 }}>
-            <span className="initial-letter:3 initial-letter-wrap:-40%" style={{ fontWeight: 700, paddingRight: 8 }}>
-              V
-            </span>
-            a percentage offset can tune the contour fallback around a particular glyph.
+          <p className={`${typographyFrameClassName} w:[290px] max-w:full`}>
+            <span className={`initial-letter:3 initial-letter-wrap:-40% ${wrappedInitialLetterClassName}`}>V</span>a percentage offset can tune the contour fallback around a particular glyph.
           </p>
         </LabeledSample>
       </div>
@@ -1288,15 +1212,15 @@ export function DirectionDemo() {
   const rows = rowsFor("direction", directionGuidance);
   return (
     <GuidedTypographyDemo title="direction" intro="Sets the base inline direction for text and inline ordering." note="Use semantic dir attributes when possible; use the utility when the layout surface itself needs an explicit direction." rows={rows}>
-      <div style={demoSampleGrid}>
+      <div className={demoSampleGridClassName}>
         <LabeledSample label="direction:ltr">
-          <div className="direction:ltr" style={frame}>
-            <span style={chip}>1</span> <span style={chip}>2</span> <span style={chip}>3</span>
+          <div className={`direction:ltr ${typographyFrameClassName} w:[380px] max-w:full`}>
+            <span className={chipClassName}>1</span> <span className={chipClassName}>2</span> <span className={chipClassName}>3</span>
           </div>
         </LabeledSample>
         <LabeledSample label="direction:rtl">
-          <div className="direction:rtl" style={frame}>
-            <span style={chip}>1</span> <span style={chip}>2</span> <span style={chip}>3</span>
+          <div className={`direction:rtl ${typographyFrameClassName} w:[380px] max-w:full`}>
+            <span className={chipClassName}>1</span> <span className={chipClassName}>2</span> <span className={chipClassName}>3</span>
           </div>
         </LabeledSample>
       </div>
@@ -1308,17 +1232,17 @@ export function WritingModeDemo() {
   const rows = rowsFor("writing-mode", writingModeGuidance);
   return (
     <GuidedTypographyDemo title="writing-mode" intro="Changes whether text lines flow horizontally, vertically, or sideways." note="Writing mode changes block and inline axes, so spacing and alignment utilities may feel rotated too." rows={rows}>
-      <div style={demoSampleGrid}>
+      <div className={demoSampleGridClassName}>
         <TextSample label="writing-mode:horizontal-tb" className="writing-mode:horizontal-tb">
           horizontal text
         </TextSample>
-        <TextSample label="writing-mode:vertical-rl" className="writing-mode:vertical-rl" style={{ height: 140 }}>
+        <TextSample label="writing-mode:vertical-rl" className="writing-mode:vertical-rl" layoutClassName="h:[140px]">
           vertical text right-to-left
         </TextSample>
-        <TextSample label="writing-mode:vertical-lr" className="writing-mode:vertical-lr" style={{ height: 140 }}>
+        <TextSample label="writing-mode:vertical-lr" className="writing-mode:vertical-lr" layoutClassName="h:[140px]">
           vertical text left-to-right
         </TextSample>
-        <TextSample label="writing-mode:sideways-rl" className="writing-mode:sideways-rl" style={{ height: 140 }}>
+        <TextSample label="writing-mode:sideways-rl" className="writing-mode:sideways-rl" layoutClassName="h:[140px]">
           sideways text
         </TextSample>
       </div>
@@ -1330,11 +1254,11 @@ export function TextCombineUprightDemo() {
   const rows = rowsFor("text-combine-upright", textCombineGuidance);
   return (
     <GuidedTypographyDemo title="text-combine-upright" intro="Combines a short run into one upright glyph slot inside vertical text." note="This is useful for dates, numbers, and short Latin runs in Japanese-style vertical text." rows={rows}>
-      <div style={demoSampleGrid}>
-        <TextSample label="text-combine-upright:none" className="writing-mode:vertical-rl text-combine-upright:none" style={{ height: 140 }}>
+      <div className={demoSampleGridClassName}>
+        <TextSample label="text-combine-upright:none" className="writing-mode:vertical-rl text-combine-upright:none" layoutClassName="h:[140px]">
           令和25年
         </TextSample>
-        <TextSample label="text-combine-upright:all" className="writing-mode:vertical-rl" style={{ height: 140 }}>
+        <TextSample label="text-combine-upright:all" className="writing-mode:vertical-rl" layoutClassName="h:[140px]">
           令和<span className="text-combine-upright:all">25</span>年
         </TextSample>
       </div>
@@ -1354,7 +1278,7 @@ type SimpleTypographySample = {
   label: string;
   className: string;
   children: ReactNode;
-  style?: CSSProperties;
+  layoutClassName?: string;
 };
 
 export function SimpleTypographyDemo({ property, intro, note, samples, supportNote }: { property: string; intro: ReactNode; note: ReactNode; samples: readonly SimpleTypographySample[]; supportNote?: ReactNode }) {
@@ -1362,9 +1286,9 @@ export function SimpleTypographyDemo({ property, intro, note, samples, supportNo
   return (
     <GuidedTypographyDemo title={property} intro={intro} note={note} rows={rows}>
       {supportNote ? <BrowserGatedNote>{supportNote}</BrowserGatedNote> : null}
-      <div style={demoSampleGrid}>
+      <div className={demoSampleGridClassName}>
         {samples.map((sample) => (
-          <TextSample key={sample.label} label={sample.label} className={sample.className} style={sample.style}>
+          <TextSample key={sample.label} label={sample.label} className={sample.className} layoutClassName={sample.layoutClassName}>
             {sample.children}
           </TextSample>
         ))}
