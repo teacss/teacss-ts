@@ -1,11 +1,16 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { FlexBasisDemo, FlexDirectionDemo, FlexGrowDemo, FlexShrinkDemo, FlexWrapDemo, GapDemo, OrderDemo } from "./FlexboxDemo";
+import { FlexBasisDemo, FlexDemo, FlexDirectionDemo, FlexGrowDemo, FlexShrinkDemo, FlexWrapDemo, GapDemo, OrderDemo } from "./FlexboxDemo";
 
 describe("FlexDirectionDemo", () => {
   it("organizes examples across implemented flex-direction forms", () => {
     const html = renderToStaticMarkup(<FlexDirectionDemo />);
 
+    expect(html.includes('style="')).toEqual(false);
+    expect(html.includes('data-flex-direction-sample="flex-direction:row"')).toEqual(true);
+    expect(html.includes('data-flex-direction-sample="flex-direction:column-reverse"')).toEqual(true);
+    expect(html.includes("box-sizing:border-box min-w:0 max-w:full")).toEqual(true);
+    expect(html.includes("gap:[8px] overflow:auto")).toEqual(true);
     expect(html.includes("Inline axis")).toEqual(true);
     expect(html.includes("Block axis")).toEqual(true);
     expect(html.includes("flex-direction:row")).toEqual(true);
@@ -26,6 +31,9 @@ describe("OrderDemo", () => {
   it("organizes examples across order shortcuts, values, dynamic forms, and globals", () => {
     const html = renderToStaticMarkup(<OrderDemo />);
 
+    expect(html.includes('style="width')).toEqual(false);
+    expect(html.includes('style="flex')).toEqual(false);
+    expect(html.includes('data-order-sample="order:-2 order:0 order:1 order:2"')).toEqual(true);
     expect(html.includes("Semantic shortcuts")).toEqual(true);
     expect(html.includes("Numeric values")).toEqual(true);
     expect(html.includes("Dynamic values")).toEqual(true);
@@ -44,6 +52,8 @@ describe("OrderDemo", () => {
     expect(html.includes("order:revert")).toEqual(true);
     expect(html.includes("order:revert-layer")).toEqual(true);
     expect(html.includes("order:unset")).toEqual(true);
+    expect(html.includes('style="--x:-1"')).toEqual(true);
+    expect(html.includes("do not guarantee visual differences")).toEqual(true);
   });
 });
 
@@ -51,6 +61,8 @@ describe("FlexShrinkDemo", () => {
   it("organizes examples across flex-shrink values, dynamic forms, and globals", () => {
     const html = renderToStaticMarkup(<FlexShrinkDemo />);
 
+    expect(html.includes('style="width')).toEqual(false);
+    expect(html.includes('style="flex')).toEqual(false);
     expect(html.includes("Default shrinking")).toEqual(true);
     expect(html.includes("No shrinking")).toEqual(true);
     expect(html.includes("Dynamic values")).toEqual(true);
@@ -65,6 +77,13 @@ describe("FlexShrinkDemo", () => {
     expect(html.includes("flex-shrink:revert")).toEqual(true);
     expect(html.includes("flex-shrink:revert-layer")).toEqual(true);
     expect(html.includes("flex-shrink:unset")).toEqual(true);
+    expect(html.includes("w:[190px] min-w:0")).toEqual(true);
+    expect(html.includes("w:[min(100%,220px)]")).toEqual(true);
+    expect(html.includes('style="--var:2"')).toEqual(true);
+    expect(html.includes('style="--x:0"')).toEqual(true);
+    expect(html.includes('data-flex-shrink-sample="flex-shrink:1"')).toEqual(true);
+    expect(html.includes('data-flex-shrink-sample="flex-shrink:0"')).toEqual(true);
+    expect(html.includes("do not guarantee visual differences")).toEqual(true);
   });
 });
 
@@ -72,6 +91,8 @@ describe("FlexGrowDemo", () => {
   it("organizes examples across flex-grow values, dynamic forms, and globals", () => {
     const html = renderToStaticMarkup(<FlexGrowDemo />);
 
+    expect(html.includes('style="width')).toEqual(false);
+    expect(html.includes('style="flex')).toEqual(false);
     expect(html.includes("No growth")).toEqual(true);
     expect(html.includes("Free-space growth")).toEqual(true);
     expect(html.includes("Dynamic values")).toEqual(true);
@@ -86,6 +107,11 @@ describe("FlexGrowDemo", () => {
     expect(html.includes("flex-grow:revert")).toEqual(true);
     expect(html.includes("flex-grow:revert-layer")).toEqual(true);
     expect(html.includes("flex-grow:unset")).toEqual(true);
+    expect(html.includes('style="--var:2"')).toEqual(true);
+    expect(html.includes('style="--x:1"')).toEqual(true);
+    expect(html.includes('data-flex-grow-sample="flex-grow:1 / flex-grow:2"')).toEqual(true);
+    expect(html.includes("w:[min(100%,520px)] flex-wrap:wrap")).toEqual(true);
+    expect(html.includes("do not guarantee visual differences")).toEqual(true);
   });
 });
 
@@ -93,6 +119,8 @@ describe("FlexBasisDemo", () => {
   it("organizes examples across flex-basis keywords, tokens, values, dynamic forms, and globals", () => {
     const html = renderToStaticMarkup(<FlexBasisDemo />);
 
+    expect(html.includes('style="width')).toEqual(false);
+    expect(html.includes('style="flex')).toEqual(false);
     expect(html.includes("CSS keywords")).toEqual(true);
     expect(html.includes("Container tokens")).toEqual(true);
     expect(html.includes("Spacing and fractions")).toEqual(true);
@@ -118,6 +146,11 @@ describe("FlexBasisDemo", () => {
     expect(html.includes("flex-basis:revert")).toEqual(true);
     expect(html.includes("flex-basis:revert-layer")).toEqual(true);
     expect(html.includes("flex-basis:unset")).toEqual(true);
+    expect(html.includes("w:[min(100%,760px)]")).toEqual(true);
+    expect(html.includes('style="--x:7rem"')).toEqual(true);
+    expect(html.includes('data-flex-basis-sample="flex-basis:[10rem]"')).toEqual(true);
+    expect(html.includes('data-flex-basis-sample="flex-basis:$x"')).toEqual(true);
+    expect(html.includes("do not guarantee visual differences")).toEqual(true);
   });
 });
 
@@ -125,6 +158,12 @@ describe("FlexWrapDemo", () => {
   it("organizes examples around flex-wrap:* only", () => {
     const html = renderToStaticMarkup(<FlexWrapDemo />);
 
+    expect(html.includes('style="')).toEqual(false);
+    expect(html.includes('data-flex-wrap-sample="flex-wrap:nowrap"')).toEqual(true);
+    expect(html.includes('data-flex-wrap-sample="flex-wrap:wrap-reverse"')).toEqual(true);
+    expect(html.includes("box-sizing:border-box min-w:0 max-w:full")).toEqual(true);
+    expect(html.includes("align-content:start overflow:hidden")).toEqual(true);
+    expect(html.includes("flex-shrink:0 min-w:[48px]")).toEqual(true);
     expect(html.includes("No wrapping")).toEqual(true);
     expect(html.includes("Wrapping")).toEqual(true);
     expect(html.includes("Reverse wrapping")).toEqual(true);
@@ -137,10 +176,26 @@ describe("FlexWrapDemo", () => {
   });
 });
 
+describe("FlexDemo", () => {
+  it("keeps shorthand comparisons constrained while reserving inline style for the live variable", () => {
+    const html = renderToStaticMarkup(<FlexDemo />);
+
+    expect(html.includes('style="outline')).toEqual(false);
+    expect(html.includes('style="background')).toEqual(false);
+    expect(html.includes('style="padding')).toEqual(false);
+    expect(html.includes('style="--x:0 0 9rem"')).toEqual(true);
+    expect(html.includes("box-sizing:border-box min-w:0 max-w:full overflow:hidden")).toEqual(true);
+    expect(html.includes("flex:1")).toEqual(true);
+    expect(html.includes("flex:2")).toEqual(true);
+  });
+});
+
 describe("GapDemo", () => {
   it("organizes examples around the broad gap property", () => {
     const html = renderToStaticMarkup(<GapDemo />);
 
+    expect(html.includes('style="width')).toEqual(false);
+    expect(html.includes('style="display')).toEqual(false);
     expect(html.includes("Uniform gap")).toEqual(true);
     expect(html.includes("Column gap")).toEqual(false);
     expect(html.includes("Row gap")).toEqual(false);
@@ -166,5 +221,7 @@ describe("GapDemo", () => {
     expect(html.includes('data-reference-subgroup="row-gap"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="gap-column"')).toEqual(false);
     expect(html.includes('data-reference-subgroup="gap-row"')).toEqual(false);
+    expect(html.includes('style="--x:18px"')).toEqual(true);
+    expect(html.includes("do not guarantee visual differences")).toEqual(true);
   });
 });

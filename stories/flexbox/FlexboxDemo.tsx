@@ -1,22 +1,26 @@
 import type { CSSProperties, ReactNode } from "react";
 import { cssWideGuidanceRows, cssWideKeywords } from "../_shared/cssWideKeywords";
 import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
-import { demoSampleLabelClassName, demoCompactFrame as frame, demoCompactFrameClassName as frameClassName, TokenLabel } from "../_shared/DemoPrimitives";
+import { demoSampleLabelClassName, demoCompactFrameClassName as frameClassName, TokenLabel } from "../_shared/DemoPrimitives";
 import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
 import type { RuleReferenceGroup, RuleReferenceSubgroup } from "../_shared/RuleTokenGallery";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
 import { referenceRows, rowsByValue, tokenValueFromClassName, withAdditionalRows } from "../_shared/tokenReferenceRows";
 import tables from "../_vocab/tables.generated.json";
 
-const boxClassName = "d:inline-block bg-color:teal-700 text-color:white p-y:[6px] p-x:[10px] min-w:[18px] text-align:center";
+const boxSurfaceClassName = "box-sizing:border-box bg-color:teal-700 text-color:white p-y:[6px] p-x:[10px] text-align:center";
+const boxClassName = `d:inline-block min-w:[18px] ${boxSurfaceClassName}`;
 const flexboxTable = tables.flexbox as GeneratedVocabTable;
 const guttersTable = tables.gutters as GeneratedVocabTable;
-const flexboxSampleStackClassName = "d:grid gap:[10px] min-w:0";
-const flexboxSamplesClassName = "d:flex flex-wrap:wrap gap:[10px] align-items:start";
-const flexDirectionSampleClassName = "d:grid gap:[6px] flex:[1_1_260px] min-w:0";
-const flexWideSampleClassName = "d:grid gap:[6px] flex:[1_1_300px] min-w:0";
-const flexExtraWideSampleClassName = "d:grid gap:[6px] flex:[1_1_320px] min-w:0";
+const flexboxSampleStackClassName = "d:grid gap:[10px] min-w:0 max-w:full";
+const flexboxSamplesClassName = "d:flex flex-wrap:wrap gap:[10px] align-items:start min-w:0 max-w:full";
+const flexDirectionSampleClassName = "d:grid gap:[6px] flex:[1_1_260px] min-w:0 max-w:full";
+const flexWideSampleClassName = "d:grid gap:[6px] flex:[1_1_300px] min-w:0 max-w:full";
+const flexExtraWideSampleClassName = "d:grid gap:[6px] flex:[1_1_320px] min-w:0 max-w:full";
 const flexBasisReadableTokenClassName = "flex-shrink:0 min-w:[124px] white-space:nowrap";
+const flexboxFrameClassName = `${frameClassName} box-sizing:border-box min-w:0 max-w:full`;
+const flexDemoFrameClassName = `d:flex gap:2x ${flexboxFrameClassName} overflow:hidden`;
+const cascadeExampleCaveat = "These rows demonstrate authored cascade forms; they do not guarantee visual differences. Without an ancestor or layer value, several may compute alike.";
 const gapThemeValues = ["1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x"] as const;
 const gapValues = ["0", "normal", ...gapThemeValues] as const;
 const gapGlobalValues = ["inherit", "initial", "revert", "revert-layer", "unset"] as const;
@@ -325,11 +329,11 @@ function FlexboxCanvas({ children, examplesNote, intro, reference, referenceNote
 }
 
 // A run of numbered boxes — the items being laid out.
-function Boxes({ n = 3 }: { n?: number }) {
+function Boxes({ className, n = 3 }: { className?: string; n?: number }) {
   return (
     <>
       {Array.from({ length: n }, (_, i) => (
-        <span key={i} className={boxClassName}>
+        <span key={i} className={className ? `${className} ${boxSurfaceClassName}` : boxClassName}>
           {i + 1}
         </span>
       ))}
@@ -337,24 +341,20 @@ function Boxes({ n = 3 }: { n?: number }) {
   );
 }
 
-function DemoBox({ children, className, style }: { children: ReactNode; className?: string; style?: CSSProperties }) {
-  return (
-    <span className={className ? `${boxClassName} ${className}` : boxClassName} style={style}>
-      {children}
-    </span>
-  );
+function DemoBox({ children, className }: { children: ReactNode; className?: string }) {
+  return <span className={className ? `d:inline-block ${className} ${boxSurfaceClassName}` : `d:inline-block ${boxSurfaceClassName}`}>{children}</span>;
 }
 
-const gapCardGridClassName = "d:grid grid-columns:[repeat(auto-fit,minmax(210px,1fr))] gap:[10px] min-w:0";
-const gapCardClassName = "d:grid gap:[6px] min-w:0";
-const gapFlexPreviewClassName = `${frameClassName} min-h:[62px] flex-wrap:wrap align-items:center overflow:hidden`;
-const gapGridPreviewClassName = `${frameClassName} min-h:[96px] align-items:center overflow:hidden`;
+const gapCardGridClassName = "d:grid grid-columns:[repeat(auto-fit,minmax(min(100%,210px),1fr))] gap:[10px] min-w:0 max-w:full";
+const gapCardClassName = "d:grid gap:[6px] min-w:0 max-w:full";
+const gapFlexPreviewClassName = `${flexboxFrameClassName} min-h:[62px] flex-wrap:wrap align-items:center overflow:hidden`;
+const gapGridPreviewClassName = `${flexboxFrameClassName} min-h:[96px] align-items:center overflow:hidden`;
 
-function GapPreviewCard({ className, label, mode = "flex", style }: { className: string; label: string; mode?: "flex" | "grid"; style?: CSSProperties }) {
+function GapPreviewCard({ className, label, mode = "flex", variables }: { className: string; label: string; mode?: "flex" | "grid"; variables?: CSSProperties }) {
   return (
     <div className={gapCardClassName}>
       <p className={demoSampleLabelClassName}>{label}</p>
-      <div className={`${className} ${mode === "grid" ? gapGridPreviewClassName : gapFlexPreviewClassName}`} style={style}>
+      <div className={`${className} ${mode === "grid" ? gapGridPreviewClassName : gapFlexPreviewClassName}`} style={variables}>
         <Boxes n={mode === "grid" ? 6 : 4} />
       </div>
     </div>
@@ -367,7 +367,7 @@ function FlexDirectionSample({ className, label, vertical = false }: { className
       <p className={demoSampleLabelClassName}>
         <TokenLabel>{label}</TokenLabel>
       </p>
-      <div className={`${className} ${frameClassName} ${vertical ? "min-h:[128px] align-items:stretch" : "min-h:[78px] align-items:center"} gap:[8px]`}>
+      <div className={`${className} ${flexboxFrameClassName} ${vertical ? "min-h:[128px] align-items:stretch" : "min-h:[78px] align-items:center"} gap:[8px] overflow:auto`} data-flex-direction-sample={label}>
         <Boxes />
       </div>
     </div>
@@ -380,59 +380,59 @@ function FlexWrapSample({ className, label }: { className: string; label: string
       <p className={demoSampleLabelClassName}>
         <TokenLabel>{label}</TokenLabel>
       </p>
-      <div className={`${className} ${frameClassName} w:[min(100%,220px)] min-h:[96px] align-content:start overflow:hidden`}>
-        <Boxes n={5} />
+      <div className={`${className} ${flexboxFrameClassName} w:[min(100%,220px)] min-h:[96px] align-content:start overflow:hidden`} data-flex-wrap-sample={label}>
+        <Boxes n={5} className="d:inline-block flex-shrink:0 min-w:[48px]" />
       </div>
     </div>
   );
 }
 
-function OrderSample({ children, label, style }: { children: ReactNode; label: string; style?: CSSProperties }) {
+function OrderSample({ children, label, variables }: { children: ReactNode; label: string; variables?: CSSProperties }) {
   return (
     <div className={flexWideSampleClassName}>
       <p className={demoSampleLabelClassName}>
         <TokenLabel>{label}</TokenLabel>
       </p>
-      <div className={`d:flex gap:2x ${frameClassName} min-h:[78px] align-items:center flex-wrap:wrap`} style={style}>
+      <div className={`d:flex gap:2x ${flexboxFrameClassName} min-h:[78px] align-items:center flex-wrap:wrap overflow:hidden`} data-order-sample={label} style={variables}>
         {children}
       </div>
     </div>
   );
 }
 
-function FlexBasisSample({ children, label, style }: { children: ReactNode; label: string; style?: CSSProperties }) {
+function FlexBasisSample({ children, label, layoutClassName = "w:[min(100%,360px)]", variables }: { children: ReactNode; label: string; layoutClassName?: string; variables?: CSSProperties }) {
   return (
     <div className={flexExtraWideSampleClassName}>
       <p className={demoSampleLabelClassName}>
         <TokenLabel>{label}</TokenLabel>
       </p>
-      <div className={`d:flex flex-wrap:wrap gap:2x ${frameClassName} w:[min(100%,360px)] min-h:[78px] align-items:center overflow:hidden`} style={style}>
+      <div className={`d:flex flex-wrap:wrap gap:2x ${flexboxFrameClassName} ${layoutClassName} min-h:[78px] align-items:center overflow:auto`} data-flex-basis-sample={label} style={variables}>
         {children}
       </div>
     </div>
   );
 }
 
-function FlexGrowSample({ children, label, style }: { children: ReactNode; label: string; style?: CSSProperties }) {
+function FlexGrowSample({ children, label, layoutClassName = "w:[min(100%,340px)]", variables }: { children: ReactNode; label: string; layoutClassName?: string; variables?: CSSProperties }) {
   return (
     <div className={flexExtraWideSampleClassName}>
       <p className={demoSampleLabelClassName}>
         <TokenLabel>{label}</TokenLabel>
       </p>
-      <div className={`d:flex gap:2x ${frameClassName} w:[min(100%,340px)] min-h:[78px] align-items:center overflow:hidden`} style={style}>
+      <div className={`d:flex gap:2x ${flexboxFrameClassName} ${layoutClassName} min-h:[78px] align-items:center overflow:hidden`} data-flex-grow-sample={label} style={variables}>
         {children}
       </div>
     </div>
   );
 }
 
-function FlexShrinkSample({ children, label, style }: { children: ReactNode; label: string; style?: CSSProperties }) {
+function FlexShrinkSample({ children, label, layoutClassName = "w:[min(100%,220px)]", variables }: { children: ReactNode; label: string; layoutClassName?: string; variables?: CSSProperties }) {
   return (
     <div className={flexWideSampleClassName}>
       <p className={demoSampleLabelClassName}>
         <TokenLabel>{label}</TokenLabel>
       </p>
-      <div className={`d:flex gap:2x ${frameClassName} w:[min(100%,270px)] min-h:[78px] align-items:center overflow:hidden`} style={style}>
+      <div className={`d:flex gap:2x ${flexboxFrameClassName} ${layoutClassName} min-h:[78px] align-items:center overflow:hidden`} data-flex-shrink-sample={label} style={variables}>
         {children}
       </div>
     </div>
@@ -544,15 +544,15 @@ export function FlexDemo() {
             title: "CSS keywords",
             note: "none, initial, and auto are the predictable named shorthand states.",
             samples: [
-              <div key="none" className="d:flex gap:2x" style={frame}>
+              <div key="none" className={flexDemoFrameClassName} data-flex-sample="flex:none">
                 <DemoBox className="flex:none">none</DemoBox>
                 <DemoBox className="flex:none">none</DemoBox>
               </div>,
-              <div key="initial" className="d:flex gap:2x" style={frame}>
+              <div key="initial" className={flexDemoFrameClassName} data-flex-sample="flex:initial">
                 <DemoBox className="flex:initial">initial</DemoBox>
                 <DemoBox className="flex:initial">initial</DemoBox>
               </div>,
-              <div key="auto" className="d:flex gap:2x" style={frame}>
+              <div key="auto" className={flexDemoFrameClassName} data-flex-sample="flex:auto">
                 <DemoBox className="flex:auto">auto</DemoBox>
                 <DemoBox className="flex:auto">auto</DemoBox>
               </div>,
@@ -562,11 +562,11 @@ export function FlexDemo() {
             title: "Supported forms",
             note: "Numeric values, bracket syntax, and CSS variables cover authored flex shorthand values.",
             samples: [
-              <div key="numeric" className="d:flex gap:2x" style={frame}>
+              <div key="numeric" className={flexDemoFrameClassName} data-flex-sample="flex:1 / flex:2">
                 <DemoBox className="flex:1">flex:1</DemoBox>
                 <DemoBox className="flex:2">flex:2</DemoBox>
               </div>,
-              <div key="dynamic" className="d:flex gap:2x" style={{ ...frame, "--x": "0 0 9rem" } as CSSProperties}>
+              <div key="dynamic" className={flexDemoFrameClassName} data-flex-sample="flex:[2_2_0%] / flex:$x" style={{ "--x": "0 0 9rem" } as CSSProperties}>
                 <DemoBox className="flex:[2_2_0%]">flex:[2_2_0%]</DemoBox>
                 <DemoBox className="flex:$x">flex:$x</DemoBox>
               </div>,
@@ -617,7 +617,7 @@ export function FlexBasisDemo() {
                   <DemoBox className="flex-basis:auto">flex-basis:auto</DemoBox>
                   <DemoBox>rest</DemoBox>
                 </FlexBasisSample>
-                <FlexBasisSample label="intrinsic basis keywords" style={{ width: "min(100%, 560px)" }}>
+                <FlexBasisSample label="intrinsic basis keywords" layoutClassName="w:[min(100%,560px)]">
                   <DemoBox className={`flex-basis:content ${flexBasisReadableTokenClassName}`}>flex-basis:content</DemoBox>
                   <DemoBox className={`flex-basis:min ${flexBasisReadableTokenClassName}`}>flex-basis:min</DemoBox>
                   <DemoBox className={`flex-basis:max ${flexBasisReadableTokenClassName}`}>flex-basis:max</DemoBox>
@@ -632,9 +632,9 @@ export function FlexBasisDemo() {
             note: "Container scale values make basis choices predictable across components that share the same sizing scale.",
             samples: [
               <div key="container-scale" className={flexboxSamplesClassName}>
-                <FlexBasisSample label="flex-basis:1c through flex-basis:9c" style={{ width: "min(100%, 760px)" }}>
+                <FlexBasisSample label="flex-basis:1c through flex-basis:9c" layoutClassName="w:[min(100%,760px)]">
                   {containerValues.map((value) => (
-                    <DemoBox key={value} className={`flex-basis:${value}`} style={{ flexShrink: 0 }}>
+                    <DemoBox key={value} className={`flex-basis:${value} flex-shrink:0`}>
                       flex-basis:{value}
                     </DemoBox>
                   ))}
@@ -651,7 +651,7 @@ export function FlexBasisDemo() {
                   <DemoBox className="flex-basis:full">flex-basis:full</DemoBox>
                   <DemoBox>rest</DemoBox>
                 </FlexBasisSample>
-                <FlexBasisSample label="spacing-scale basis values" style={{ width: "min(100%, 560px)" }}>
+                <FlexBasisSample label="spacing-scale basis values" layoutClassName="w:[min(100%,560px)]">
                   <DemoBox className={`flex-basis:px ${flexBasisReadableTokenClassName}`}>flex-basis:px</DemoBox>
                   <DemoBox className={`flex-basis:1x ${flexBasisReadableTokenClassName}`}>flex-basis:1x</DemoBox>
                   <DemoBox className={`flex-basis:2 ${flexBasisReadableTokenClassName}`}>flex-basis:2</DemoBox>
@@ -665,11 +665,11 @@ export function FlexBasisDemo() {
             note: "Bracket syntax and value-side variables cover authored values that should stay explicit in markup.",
             samples: [
               <div key="dynamic" className={flexboxSamplesClassName}>
-                <FlexBasisSample label="flex-basis:[10rem]" style={{ "--x": "7rem" } as CSSProperties}>
+                <FlexBasisSample label="flex-basis:[10rem]">
                   <DemoBox className="flex-basis:[10rem]">flex-basis:[10rem]</DemoBox>
                   <DemoBox>rest</DemoBox>
                 </FlexBasisSample>
-                <FlexBasisSample label="flex-basis:$x" style={{ "--x": "7rem" } as CSSProperties}>
+                <FlexBasisSample label="flex-basis:$x" variables={{ "--x": "7rem" } as CSSProperties}>
                   <DemoBox className="flex-basis:$x">flex-basis:$x</DemoBox>
                   <DemoBox>rest</DemoBox>
                 </FlexBasisSample>
@@ -678,10 +678,10 @@ export function FlexBasisDemo() {
           },
           {
             title: "Global keywords",
-            note: "Global cascade keywords are available when basis behavior should inherit, reset, or roll back through the cascade.",
+            note: `Global cascade keywords are available when basis behavior should inherit, reset, or roll back through the cascade. ${cascadeExampleCaveat}`,
             samples: [
               <div key="globals" className={flexboxSamplesClassName}>
-                <FlexBasisSample label="flex-basis global keywords" style={{ width: "min(100%, 560px)" }}>
+                <FlexBasisSample label="flex-basis global keywords" layoutClassName="w:[min(100%,560px)]">
                   <DemoBox className="flex-basis:inherit">flex-basis:inherit</DemoBox>
                   <DemoBox className="flex-basis:initial">flex-basis:initial</DemoBox>
                   <DemoBox className="flex-basis:revert">flex-basis:revert</DemoBox>
@@ -732,9 +732,9 @@ export function FlexGrowDemo() {
             samples: [
               <div key="free-space" className={flexboxSamplesClassName}>
                 <FlexGrowSample label="flex-grow:1">
-                  <DemoBox style={{ flexGrow: 0 }}>fixed</DemoBox>
+                  <DemoBox className="flex-grow:0">fixed</DemoBox>
                   <DemoBox className="flex-grow:1">flex-grow:1</DemoBox>
-                  <DemoBox style={{ flexGrow: 0 }}>fixed</DemoBox>
+                  <DemoBox className="flex-grow:0">fixed</DemoBox>
                 </FlexGrowSample>
                 <FlexGrowSample label="flex-grow:1 / flex-grow:2">
                   <DemoBox className="flex-grow:1">flex-grow:1</DemoBox>
@@ -748,23 +748,23 @@ export function FlexGrowDemo() {
             note: "Bracket syntax and value-side variables keep custom grow factors explicit when component data supplies them.",
             samples: [
               <div key="dynamic" className={flexboxSamplesClassName}>
-                <FlexGrowSample label="flex-grow:[--var]" style={{ "--var": "2" } as CSSProperties}>
+                <FlexGrowSample label="flex-grow:[--var]" variables={{ "--var": "2" } as CSSProperties}>
                   <DemoBox className="flex-grow:[--var]">flex-grow:[--var]</DemoBox>
-                  <DemoBox style={{ flexGrow: 1 }}>other</DemoBox>
+                  <DemoBox className="flex-grow:1">other</DemoBox>
                 </FlexGrowSample>
-                <FlexGrowSample label="flex-grow:$x" style={{ "--x": "1" } as CSSProperties}>
+                <FlexGrowSample label="flex-grow:$x" variables={{ "--x": "1" } as CSSProperties}>
                   <DemoBox className="flex-grow:$x">flex-grow:$x</DemoBox>
-                  <DemoBox style={{ flexGrow: 0 }}>fixed</DemoBox>
+                  <DemoBox className="flex-grow:0">fixed</DemoBox>
                 </FlexGrowSample>
               </div>,
             ],
           },
           {
             title: "Global keywords",
-            note: "Global cascade keywords are available when grow behavior should inherit, reset, or roll back through the cascade.",
+            note: `Global cascade keywords are available when grow behavior should inherit, reset, or roll back through the cascade. ${cascadeExampleCaveat}`,
             samples: [
               <div key="globals" className={flexboxSamplesClassName}>
-                <FlexGrowSample label="flex-grow global keywords" style={{ width: "min(100%, 520px)", flexWrap: "wrap" }}>
+                <FlexGrowSample label="flex-grow global keywords" layoutClassName="w:[min(100%,520px)] flex-wrap:wrap">
                   <DemoBox className="flex-grow:inherit">flex-grow:inherit</DemoBox>
                   <DemoBox className="flex-grow:initial">flex-grow:initial</DemoBox>
                   <DemoBox className="flex-grow:revert">flex-grow:revert</DemoBox>
@@ -799,10 +799,8 @@ export function FlexShrinkDemo() {
             samples: [
               <div key="default" className={flexboxSamplesClassName}>
                 <FlexShrinkSample label="flex-shrink:1">
-                  <DemoBox className="flex-shrink:1" style={{ width: 190, minWidth: 0 }}>
-                    flex-shrink:1
-                  </DemoBox>
-                  <DemoBox style={{ flexShrink: 0 }}>other</DemoBox>
+                  <DemoBox className="flex-shrink:1 w:[190px] min-w:0">flex-shrink:1</DemoBox>
+                  <DemoBox className="flex-shrink:0">other</DemoBox>
                 </FlexShrinkSample>
               </div>,
             ],
@@ -813,10 +811,8 @@ export function FlexShrinkDemo() {
             samples: [
               <div key="no-shrink" className={flexboxSamplesClassName}>
                 <FlexShrinkSample label="flex-shrink:0">
-                  <DemoBox className="flex-shrink:0" style={{ width: 190 }}>
-                    flex-shrink:0
-                  </DemoBox>
-                  <DemoBox style={{ flexShrink: 0 }}>other</DemoBox>
+                  <DemoBox className="flex-shrink:0 w:[190px]">flex-shrink:0</DemoBox>
+                  <DemoBox className="flex-shrink:0">other</DemoBox>
                 </FlexShrinkSample>
               </div>,
             ],
@@ -826,27 +822,23 @@ export function FlexShrinkDemo() {
             note: "Bracket syntax and value-side variables keep custom shrink factors explicit when component data supplies them.",
             samples: [
               <div key="dynamic" className={flexboxSamplesClassName}>
-                <FlexShrinkSample label="flex-shrink:[--var]" style={{ "--var": "2" } as CSSProperties}>
-                  <DemoBox className="flex-shrink:[--var]" style={{ width: 190, minWidth: 0 }}>
-                    flex-shrink:[--var]
-                  </DemoBox>
-                  <DemoBox style={{ flexShrink: 0 }}>other</DemoBox>
+                <FlexShrinkSample label="flex-shrink:[--var]" variables={{ "--var": "2" } as CSSProperties}>
+                  <DemoBox className="flex-shrink:[--var] w:[190px] min-w:0">flex-shrink:[--var]</DemoBox>
+                  <DemoBox className="flex-shrink:0">other</DemoBox>
                 </FlexShrinkSample>
-                <FlexShrinkSample label="flex-shrink:$x" style={{ "--x": "0" } as CSSProperties}>
-                  <DemoBox className="flex-shrink:$x" style={{ width: 190 }}>
-                    flex-shrink:$x
-                  </DemoBox>
-                  <DemoBox style={{ flexShrink: 0 }}>other</DemoBox>
+                <FlexShrinkSample label="flex-shrink:$x" variables={{ "--x": "0" } as CSSProperties}>
+                  <DemoBox className="flex-shrink:$x w:[190px]">flex-shrink:$x</DemoBox>
+                  <DemoBox className="flex-shrink:0">other</DemoBox>
                 </FlexShrinkSample>
               </div>,
             ],
           },
           {
             title: "Global keywords",
-            note: "Global cascade keywords are available when shrink behavior should inherit, reset, or roll back through the cascade.",
+            note: `Global cascade keywords are available when shrink behavior should inherit, reset, or roll back through the cascade. ${cascadeExampleCaveat}`,
             samples: [
               <div key="globals" className={flexboxSamplesClassName}>
-                <FlexShrinkSample label="flex-shrink global keywords" style={{ width: "min(100%, 520px)" }}>
+                <FlexShrinkSample label="flex-shrink global keywords" layoutClassName="w:[min(100%,520px)] flex-wrap:wrap">
                   <DemoBox className="flex-shrink:inherit">flex-shrink:inherit</DemoBox>
                   <DemoBox className="flex-shrink:initial">flex-shrink:initial</DemoBox>
                   <DemoBox className="flex-shrink:revert">flex-shrink:revert</DemoBox>
@@ -929,7 +921,7 @@ export function OrderDemo() {
                   <DemoBox className="order:[3]">order:[3]</DemoBox>
                   <DemoBox>DOM 3</DemoBox>
                 </OrderSample>
-                <OrderSample label="order:$x" style={{ "--x": "-1" } as CSSProperties}>
+                <OrderSample label="order:$x" variables={{ "--x": "-1" } as CSSProperties}>
                   <DemoBox>DOM 1</DemoBox>
                   <DemoBox className="order:$x">order:$x</DemoBox>
                   <DemoBox>DOM 3</DemoBox>
@@ -939,7 +931,7 @@ export function OrderDemo() {
           },
           {
             title: "Global keywords",
-            note: "Global cascade keywords let order inherit, reset, or roll back through the cascade without changing the DOM.",
+            note: `Global cascade keywords let order inherit, reset, or roll back through the cascade without changing the DOM. ${cascadeExampleCaveat}`,
             samples: [
               <div key="globals" className={flexboxSamplesClassName}>
                 <OrderSample label="order global keywords">
@@ -984,7 +976,7 @@ function GapPreviewCards({ property, values }: { property: GapProperty; values: 
   return (
     <div className={gapCardGridClassName}>
       {values.map((value) => (
-        <GapPreviewCard key={`${property}:${value}`} label={`${property}:${value}`} className={gapPreviewClassName(property, value)} mode={mode} style={value === "$x" ? ({ "--x": "18px" } as CSSProperties) : undefined} />
+        <GapPreviewCard key={`${property}:${value}`} label={`${property}:${value}`} className={gapPreviewClassName(property, value)} mode={mode} variables={value === "$x" ? ({ "--x": "18px" } as CSSProperties) : undefined} />
       ))}
     </div>
   );
@@ -1015,7 +1007,7 @@ export function GapDemo() {
           },
           {
             title: "Global keywords",
-            note: "Cascade keywords let gap utilities inherit, reset, or roll back through the cascade.",
+            note: `Cascade keywords let gap utilities inherit, reset, or roll back through the cascade. ${cascadeExampleCaveat}`,
             samples: [<GapPreviewCards key="globals-gap" property="gap" values={gapGlobalValues} />],
           },
         ]}
