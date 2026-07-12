@@ -14,12 +14,14 @@ import type { Theme } from "../types";
  * transitions.
  */
 /** Resolve a theme animation name → its shorthand, @keyframes block, and extra declarations. */
-function resolveAnimation(a: Theme["animation"], name: string) {
-  const body = a?.keyframes?.[name];
+function resolveAnimation(animation: Theme["animation"], name: string) {
+  if (animation == null) return undefined;
+  const body = animation.keyframes?.[name];
   if (body == null) return undefined;
+  const { durations, timingFns, iterations, properties } = animation;
   // `<name> <duration> <timing> <iteration-count>`. Duration defaults to `1s` (so it actually runs); timing/iterations omitted if unset.
-  const shorthand = [name, a?.durations?.[name] ?? "1s", a?.timingFns?.[name], a?.iterations?.[name]].filter(Boolean).join(" ");
-  return { shorthand, keyframes: `@keyframes ${name}${body}`, extra: a?.properties?.[name] as Record<string, string> | undefined };
+  const shorthand = [name, durations?.[name] ?? "1s", timingFns?.[name], iterations?.[name]].filter(Boolean).join(" ");
+  return { shorthand, keyframes: `@keyframes ${name}${body}`, extra: properties?.[name] as Record<string, string> | undefined };
 }
 
 export const animations: Rule<Theme>[] = [
@@ -43,10 +45,10 @@ export const animations: Rule<Theme>[] = [
       const raw = h.bracket.cssvar(v);
       if (raw != null) return { animation: raw };
       // bare → theme keyframe name → shorthand + on-demand @keyframes.
-      const r = resolveAnimation(theme.animation, v);
-      if (!r) return;
+      const resolved = resolveAnimation(theme.animation, v);
+      if (!resolved) return;
       // the trailing raw string is emitted verbatim (a sibling @keyframes block), keyed to this token.
-      return [{ animation: r.shorthand, ...r.extra }, r.keyframes];
+      return [{ animation: resolved.shorthand, ...resolved.extra }, resolved.keyframes];
     },
     { autocomplete: "animation:$animation.keyframes" },
   ],
