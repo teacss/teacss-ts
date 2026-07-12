@@ -1,17 +1,17 @@
-import type { CSSObject, CSSValueInput, Rule } from "@teacss/core";
+import type { DynamicMatcher, Rule } from "@teacss/core";
 import * as constants from "../constants";
 import { defineProperty, h, makeStaticRules, placementMap } from "../helpers";
 import type { Theme } from "../types";
 
 /** Resolve a translate length: number → spacing scale, `full` → 100%, else raw. */
-function translateValue(b: string): string | number | undefined {
-  if (b === "full") return "100%";
-  const n = h.number(b);
-  if (n != null) return `calc(var(--spacing) * ${n})`;
-  return h.bracket.cssvar.global.none.fraction.rem(b);
+function translateValue(value: string): string | number | undefined {
+  if (value === "full") return "100%";
+  const number = h.number(value);
+  if (number != null) return `calc(var(--spacing) * ${number})`;
+  return h.bracket.cssvar.global.none.fraction.rem(value);
 }
 
-function splitTopLevelWhitespace(value: string): string[] {
+function splitTranslateComponents(value: string): string[] | undefined {
   const parts: string[] = [];
   let current = "";
   let depth = 0;
@@ -49,6 +49,8 @@ function splitTopLevelWhitespace(value: string): string[] {
       continue;
     }
 
+    if (char === "," && depth === 0) return;
+
     if (/\s/.test(char) && depth === 0) {
       if (current) {
         parts.push(current);
@@ -62,32 +64,6 @@ function splitTopLevelWhitespace(value: string): string[] {
 
   if (current) parts.push(current);
   return parts;
-}
-
-function hasTopLevelComma(value: string): boolean {
-  let depth = 0;
-  let quote: string | undefined;
-
-  for (let index = 0; index < value.length; index++) {
-    const char = value[index];
-
-    if (quote) {
-      if (char === "\\") index++;
-      else if (char === quote) quote = undefined;
-      continue;
-    }
-
-    if (char === "'" || char === '"') {
-      quote = char;
-      continue;
-    }
-
-    if (char === "(") depth++;
-    else if (char === ")") depth = Math.max(0, depth - 1);
-    else if (char === "," && depth === 0) return true;
-  }
-
-  return false;
 }
 
 // translate is composed from per-axis vars so `translate-x` / `-y` / `-z` stack
@@ -108,6 +84,54 @@ const scaleProps = ["--T-scale-x", "--T-scale-y", "--T-scale-z"].map((v) => defi
 // `rotate:<angle>` stays on the `rotate` property.
 const TRANSFORM_CSS = "var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew-x,) var(--T-skew-y,)";
 const transformProps = ["--T-rotate-x", "--T-rotate-y", "--T-rotate-z", "--T-skew-x", "--T-skew-y"].map((v) => defineProperty(v));
+
+const translateMatcher: DynamicMatcher<Theme> = ([, axis, value]) => {
+  // `none` and global keywords are single-valued — set the property directly (var() can't carry them).
+  if (value === "none") return { translate: "none" };
+  const resolved = translateValue(value);
+  if (resolved == null) return;
+  if (typeof resolved === "string" && h.global(resolved) != null) return { translate: resolved };
+
+  const parts = typeof resolved === "string" ? splitTranslateComponents(resolved) : [];
+  if (parts == null || (axis && parts.length > 1)) return;
+  if (!axis && parts.length > 1) {
+    if (parts.length > 3) return;
+    const vars = { "--T-translate-x": parts[0], "--T-translate-y": parts[1], ...(parts[2] ? { "--T-translate-z": parts[2] } : {}) };
+    return [{ ...vars, translate: TRANSLATE_CSS }, ...translateProps];
+  }
+
+  // axis-less `translate:` sets both x and y; otherwise just the named axis. Unset axes fall back to 0.
+  const vars = axis ? { [`--T-translate-${axis}`]: resolved } : { "--T-translate-x": resolved, "--T-translate-y": resolved };
+  return [{ ...vars, translate: TRANSLATE_CSS }, ...translateProps];
+};
+
+const rotateMatcher: DynamicMatcher<Theme> = ([, axis, value]) => {
+  if (!axis && value === "none") return { rotate: "none" };
+  const resolved = h.bracket.cssvar.global.degree(value);
+  if (resolved == null) return;
+  // global keywords can't sit inside a function/var() — apply to the composed property directly.
+  if (typeof resolved === "string" && h.global(resolved) != null) return axis ? { transform: resolved } : { rotate: resolved };
+  if (!axis) return { rotate: resolved };
+  return [{ [`--T-rotate-${axis}`]: `rotate${axis.toUpperCase()}(${resolved})`, transform: TRANSFORM_CSS }, ...transformProps];
+};
+
+const scaleMatcher: DynamicMatcher<Theme> = ([, axis, value]) => {
+  // `none` and global keywords are single-valued — set the property directly (var() can't carry them).
+  if (value === "none") return { scale: "none" };
+  const resolved = h.bracket.cssvar.global.none.fraction.percent(value);
+  if (resolved == null) return;
+  if (typeof resolved === "string" && h.global(resolved) != null) return { scale: resolved };
+  // axis-less `scale:` sets both x and y; otherwise just the named axis. Unset axes fall back to 1.
+  const vars = axis ? { [`--T-scale-${axis}`]: resolved } : { "--T-scale-x": resolved, "--T-scale-y": resolved };
+  return [{ ...vars, scale: SCALE_CSS }, ...scaleProps];
+};
+
+const skewMatcher: DynamicMatcher<Theme> = ([, axis, value]) => {
+  const resolved = h.bracket.cssvar.degree(value);
+  if (resolved == null) return;
+  const vars = axis ? { [`--T-skew-${axis}`]: `skew${axis.toUpperCase()}(${resolved})` } : { "--T-skew-x": `skewX(${resolved})`, "--T-skew-y": `skewY(${resolved})` };
+  return [{ ...vars, transform: TRANSFORM_CSS }, ...transformProps];
+};
 
 export const transforms: Rule<Theme>[] = [
   // backface-visibility: `backface-visibility:` (full) + `backface-vis:` (abbrev). W3C `visible | hidden`; `[…]`/`$var`/globals via fallback.
@@ -133,73 +157,18 @@ export const transforms: Rule<Theme>[] = [
   [/^transform-origin:(.+)$/, ([, s]) => ({ "transform-origin": h.bracket.cssvar.global(s) }), { autocomplete: "transform-origin:[]" }],
 
   // translate (individual property) — composed from per-axis vars so axes stack.
-  [
-    /^translate(?:-([xyz]))?:(.+)$/,
-    (([, axis, b]: string[]): (CSSObject | CSSValueInput)[] | CSSObject | undefined => {
-      // `none` and global keywords are single-valued — set the property directly (var() can't carry them).
-      if (b === "none") return { translate: "none" };
-      const v = translateValue(b);
-      if (v == null) return;
-      if (typeof v === "string" && h.global(v) != null) return { translate: v };
-      if (typeof v === "string" && hasTopLevelComma(v)) return;
-      const parts = typeof v === "string" ? splitTopLevelWhitespace(v) : [];
-      if (axis && parts.length > 1) return;
-      if (!axis && parts.length > 1) {
-        if (parts.length > 3) return;
-        const vars = { "--T-translate-x": parts[0], "--T-translate-y": parts[1], ...(parts[2] ? { "--T-translate-z": parts[2] } : {}) };
-        return [{ ...vars, translate: TRANSLATE_CSS }, ...translateProps];
-      }
-      // axis-less `translate:` sets both x and y; otherwise just the named axis. Unset axes fall back to 0.
-      const vars = axis ? { [`--T-translate-${axis}`]: v } : { "--T-translate-x": v, "--T-translate-y": v };
-      return [{ ...vars, translate: TRANSLATE_CSS }, ...translateProps];
-    }) as never,
-    { autocomplete: ["translate:<num>", "translate-(x|y|z):<num>"] },
-  ],
+  [/^translate(?:-([xyz]))?:(.+)$/, translateMatcher, { autocomplete: ["translate:<num>", "translate-(x|y|z):<num>"] }],
 
   // rotate: plain `rotate:<angle>` uses the `rotate` property (2D); `rotate-x/-y/-z`
   // compose through the shared `transform` chain so they stack with each other and skew.
-  [
-    /^rotate(?:-([xyz]))?:(.+)$/,
-    (([, axis, b]: string[]): (CSSObject | CSSValueInput)[] | CSSObject | undefined => {
-      if (!axis && b === "none") return { rotate: "none" };
-      const v = h.bracket.cssvar.global.degree(b);
-      if (v == null) return;
-      // global keywords can't sit inside a function/var() — apply to the composed property directly.
-      if (typeof v === "string" && h.global(v) != null) return axis ? { transform: v } : { rotate: v };
-      if (!axis) return { rotate: v };
-      return [{ [`--T-rotate-${axis}`]: `rotate${axis.toUpperCase()}(${v})`, transform: TRANSFORM_CSS }, ...transformProps];
-    }) as never,
-    { autocomplete: ["rotate:<degree>", "rotate-(x|y|z):<degree>"] },
-  ],
+  [/^rotate(?:-([xyz]))?:(.+)$/, rotateMatcher, { autocomplete: ["rotate:<degree>", "rotate-(x|y|z):<degree>"] }],
 
   // scale (individual property) — composed from per-axis vars so axes stack.
-  [
-    /^scale(?:-([xyz]))?:(.+)$/,
-    (([, axis, b]: string[]): (CSSObject | CSSValueInput)[] | CSSObject | undefined => {
-      // `none` and global keywords are single-valued — set the property directly (var() can't carry them).
-      if (b === "none") return { scale: "none" };
-      const v = h.bracket.cssvar.global.none.fraction.percent(b);
-      if (v == null) return;
-      if (typeof v === "string" && h.global(v) != null) return { scale: v };
-      // axis-less `scale:` sets both x and y; otherwise just the named axis. Unset axes fall back to 1.
-      const vars = axis ? { [`--T-scale-${axis}`]: v } : { "--T-scale-x": v, "--T-scale-y": v };
-      return [{ ...vars, scale: SCALE_CSS }, ...scaleProps];
-    }) as never,
-    { autocomplete: ["scale:<num>", "scale-(x|y|z):<num>"] },
-  ],
+  [/^scale(?:-([xyz]))?:(.+)$/, scaleMatcher, { autocomplete: ["scale:<num>", "scale-(x|y|z):<num>"] }],
 
   // skew (transform property) — composes through the shared transform chain with rotate.
   // axis-less `skew:` sets both x and y (each its own skewX()/skewY()); `skew-x`/`-y` set one.
-  [
-    /^skew(?:-([xy]))?:(.+)$/,
-    (([, axis, b]: string[]): (CSSObject | CSSValueInput)[] | undefined => {
-      const v = h.bracket.cssvar.degree(b);
-      if (v == null) return;
-      const vars = axis ? { [`--T-skew-${axis}`]: `skew${axis.toUpperCase()}(${v})` } : { "--T-skew-x": `skewX(${v})`, "--T-skew-y": `skewY(${v})` };
-      return [{ ...vars, transform: TRANSFORM_CSS }, ...transformProps];
-    }) as never,
-    { autocomplete: ["skew:<degree>", "skew-(x|y):<degree>"] },
-  ],
+  [/^skew(?:-([xy]))?:(.+)$/, skewMatcher, { autocomplete: ["skew:<degree>", "skew-(x|y):<degree>"] }],
   [/^transform:(.+)$/, ([, s]) => ({ transform: h.bracket.cssvar.global(s) }), { autocomplete: "transform:[]" }],
   [/^zoom:(.+)$/, ([, v]) => ({ zoom: h.bracket.cssvar.global.percent(v) }), { autocomplete: "zoom:<percent>" }],
 ];
