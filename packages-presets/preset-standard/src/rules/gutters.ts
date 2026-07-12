@@ -8,8 +8,8 @@ function spacingScale(theme: Theme, size: string): string | number | undefined {
   return resolveThemeVariable(theme, "spacing", size) ?? h.bracket.cssvar.spacing.global.rem(size);
 }
 
-function insetValue(theme: Theme, value: string, allowPair: boolean): string | number | undefined {
-  if (!allowPair && value.startsWith("[") && value.includes("_")) return undefined;
+function insetEndpointValue(theme: Theme, value: string): string | number | undefined {
+  if (value.startsWith("[") && value.includes("_")) return;
   return spacingScale(theme, value);
 }
 
@@ -31,8 +31,8 @@ const insetEndpointDefinitions = [
   ["rule-row-inset-end", "row-rule-inset-end", /^rule-row-inset-end:(.+)$/],
 ] as const;
 
-function insetEndpointRules(token: string, property: string, matcher: RegExp, allowPair = false): Rule<Theme>[] {
-  return [...makeStaticRules(token, constants.gapRuleInsetValues, { property }), [matcher, (([, v]: string[], { theme }: RuleContext<Theme>) => ({ [property]: insetValue(theme, v, allowPair) })) as never, { autocomplete: `${token}:<num>` }]];
+function insetComponentRules(token: string, property: string, matcher: RegExp, resolveValue: typeof spacingScale): Rule<Theme>[] {
+  return [...makeStaticRules(token, constants.gapRuleInsetValues, { property }), [matcher, (([, value]: string[], { theme }: RuleContext<Theme>) => ({ [property]: resolveValue(theme, value) })) as never, { autocomplete: `${token}:<num>` }]];
 }
 
 /**
@@ -80,8 +80,8 @@ export const gutters: Rule<Theme>[] = [
   [/^rule-column-inset:(.+)$/, (([, v]: string[], { theme }: RuleContext<Theme>) => ({ "column-rule-inset": spacingScale(theme, v) })) as never, { autocomplete: "rule-column-inset:<num>" }],
   [/^rule-row-inset:(.+)$/, (([, v]: string[], { theme }: RuleContext<Theme>) => ({ "row-rule-inset": spacingScale(theme, v) })) as never, { autocomplete: "rule-row-inset:<num>" }],
 
-  ...insetShorthandDefinitions.flatMap(([token, property, matcher]) => insetEndpointRules(token, property, matcher, true)),
-  ...insetEndpointDefinitions.flatMap(([token, property, matcher]) => insetEndpointRules(token, property, matcher)),
+  ...insetShorthandDefinitions.flatMap(([token, property, matcher]) => insetComponentRules(token, property, matcher, spacingScale)),
+  ...insetEndpointDefinitions.flatMap(([token, property, matcher]) => insetComponentRules(token, property, matcher, insetEndpointValue)),
 
   [/^rule-vis:(.+)$/, ([, v]) => ({ "rule-visibility-items": h.bracket.cssvar(v) }), { autocomplete: "rule-vis:[]" }],
   [/^rule-column-vis:(.+)$/, ([, v]) => ({ "column-rule-visibility-items": h.bracket.cssvar(v) }), { autocomplete: "rule-column-vis:[]" }],
