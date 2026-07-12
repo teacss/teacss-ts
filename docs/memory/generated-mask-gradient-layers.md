@@ -8,4 +8,4 @@ Family-local components and stops use `mask-g-linear-*`, `mask-g-radial-*`, and 
 
 Different mask families coexist. Repeating generated mask gradients are not provided. Background and border generated gradients remain single-layer and last-token-wins.
 
-The duplicate typed families are removed without aliases. Use `mask-image:[…]` when a full custom CSS mask image is required. Directional `mask-t/r/b/l/x/y-*` edge masks remain a separate feature.
+The duplicate typed families are removed without aliases. Use `mask-image:[…]` when a full custom CSS mask image is required. Directional `mask-t/r/b/l/x/y-*` edge masks remain a separate feature within the gradients group.

@@ -4,6 +4,8 @@ Status: accepted and implemented.
 
 Directional edge masks use `mask-<t|r|b|l|x|y>-<1|9>-<color|position>:<value>`. Stop `1` is the first endpoint and stop `9` is the last endpoint. No edge middle stop, angle field, or logical-direction alias is provided.
 
+The rules, tests, generated vocabulary, and Storybook page belong to the gradients group. Standard CSS mask properties such as `mask-image:*` remain in the masking group.
+
 ```txt
 mask-t-1-color:black mask-t-1-position:20% mask-t-9-color:transparent mask-t-9-position:80%
 mask-x-1-color:black mask-x-9-color:transparent

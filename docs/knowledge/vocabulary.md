@@ -1051,6 +1051,21 @@ Group order:
 | `mask-g-to:top-right` | `--T-g-mask-linear-direction:to top right;` |
 | … | Storybook 展示剩余 811 条生成示例 |
 
+### mask-edges
+
+| 名称 | 结果 |
+|---|---|
+| `mask-t-1-color:black` | `mask-image:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);mask-composite:intersect;--T-mask-top:linear-gradient(to top, var(--T-mask-top-1-color) var(--T-mask-top-1-position), var(--T-mask-top-9-color) var(--T-mask-top-9-position));--T-mask-top-1-color:black;` |
+| `mask-t-1-color:transparent` | `mask-image:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);mask-composite:intersect;--T-mask-top:linear-gradient(to top, var(--T-mask-top-1-color) var(--T-mask-top-1-position), var(--T-mask-top-9-color) var(--T-mask-top-9-position));--T-mask-top-1-color:transparent;` |
+| `mask-t-9-color:black` | `mask-image:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);mask-composite:intersect;--T-mask-top:linear-gradient(to top, var(--T-mask-top-1-color) var(--T-mask-top-1-position), var(--T-mask-top-9-color) var(--T-mask-top-9-position));--T-mask-top-9-color:black;` |
+| `mask-t-9-color:transparent` | `mask-image:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);mask-composite:intersect;--T-mask-top:linear-gradient(to top, var(--T-mask-top-1-color) var(--T-mask-top-1-position), var(--T-mask-top-9-color) var(--T-mask-top-9-position));--T-mask-top-9-color:transparent;` |
+| `mask-b-1-color:black` | `mask-image:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);mask-composite:intersect;--T-mask-bottom:linear-gradient(to bottom, var(--T-mask-bottom-1-color) var(--T-mask-bottom-1-position), var(--T-mask-bottom-9-color) var(--T-mask-bottom-9-position));--T-mask-bottom-1-color:black;` |
+| `mask-b-1-color:transparent` | `mask-image:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);mask-composite:intersect;--T-mask-bottom:linear-gradient(to bottom, var(--T-mask-bottom-1-color) var(--T-mask-bottom-1-position), var(--T-mask-bottom-9-color) var(--T-mask-bottom-9-position));--T-mask-bottom-1-color:transparent;` |
+| `mask-b-9-color:black` | `mask-image:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);mask-composite:intersect;--T-mask-bottom:linear-gradient(to bottom, var(--T-mask-bottom-1-color) var(--T-mask-bottom-1-position), var(--T-mask-bottom-9-color) var(--T-mask-bottom-9-position));--T-mask-bottom-9-color:black;` |
+| `mask-b-9-color:transparent` | `mask-image:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);mask-composite:intersect;--T-mask-bottom:linear-gradient(to bottom, var(--T-mask-bottom-1-color) var(--T-mask-bottom-1-position), var(--T-mask-bottom-9-color) var(--T-mask-bottom-9-position));--T-mask-bottom-9-color:transparent;` |
+| `mask-l-1-color:black` | `mask-image:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);mask-composite:intersect;--T-mask-left:linear-gradient(to left, var(--T-mask-left-1-color) var(--T-mask-left-1-position), var(--T-mask-left-9-color) var(--T-mask-left-9-position));--T-mask-left-1-color:black;` |
+| … | Storybook 展示剩余 51 条生成示例 |
+
 ## backgrounds
 
 ### background-color
@@ -1255,21 +1270,6 @@ Group order:
 |---|---|
 | `mask-type:luminance` | `mask-type:luminance;` |
 | `mask-type:alpha` | `mask-type:alpha;` |
-
-### mask-edges
-
-| 名称 | 结果 |
-|---|---|
-| `mask-t-1-color:black` | `mask-image:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);mask-composite:intersect;--T-mask-top:linear-gradient(to top, var(--T-mask-top-1-color) var(--T-mask-top-1-position), var(--T-mask-top-9-color) var(--T-mask-top-9-position));--T-mask-top-1-color:black;` |
-| `mask-t-1-color:transparent` | `mask-image:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);mask-composite:intersect;--T-mask-top:linear-gradient(to top, var(--T-mask-top-1-color) var(--T-mask-top-1-position), var(--T-mask-top-9-color) var(--T-mask-top-9-position));--T-mask-top-1-color:transparent;` |
-| `mask-t-9-color:black` | `mask-image:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);mask-composite:intersect;--T-mask-top:linear-gradient(to top, var(--T-mask-top-1-color) var(--T-mask-top-1-position), var(--T-mask-top-9-color) var(--T-mask-top-9-position));--T-mask-top-9-color:black;` |
-| `mask-t-9-color:transparent` | `mask-image:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);mask-composite:intersect;--T-mask-top:linear-gradient(to top, var(--T-mask-top-1-color) var(--T-mask-top-1-position), var(--T-mask-top-9-color) var(--T-mask-top-9-position));--T-mask-top-9-color:transparent;` |
-| `mask-b-1-color:black` | `mask-image:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);mask-composite:intersect;--T-mask-bottom:linear-gradient(to bottom, var(--T-mask-bottom-1-color) var(--T-mask-bottom-1-position), var(--T-mask-bottom-9-color) var(--T-mask-bottom-9-position));--T-mask-bottom-1-color:black;` |
-| `mask-b-1-color:transparent` | `mask-image:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);mask-composite:intersect;--T-mask-bottom:linear-gradient(to bottom, var(--T-mask-bottom-1-color) var(--T-mask-bottom-1-position), var(--T-mask-bottom-9-color) var(--T-mask-bottom-9-position));--T-mask-bottom-1-color:transparent;` |
-| `mask-b-9-color:black` | `mask-image:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);mask-composite:intersect;--T-mask-bottom:linear-gradient(to bottom, var(--T-mask-bottom-1-color) var(--T-mask-bottom-1-position), var(--T-mask-bottom-9-color) var(--T-mask-bottom-9-position));--T-mask-bottom-9-color:black;` |
-| `mask-b-9-color:transparent` | `mask-image:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);mask-composite:intersect;--T-mask-bottom:linear-gradient(to bottom, var(--T-mask-bottom-1-color) var(--T-mask-bottom-1-position), var(--T-mask-bottom-9-color) var(--T-mask-bottom-9-position));--T-mask-bottom-9-color:transparent;` |
-| `mask-l-1-color:black` | `mask-image:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);mask-composite:intersect;--T-mask-left:linear-gradient(to left, var(--T-mask-left-1-color) var(--T-mask-left-1-position), var(--T-mask-left-9-color) var(--T-mask-left-9-position));--T-mask-left-1-color:black;` |
-| … | Storybook 展示剩余 51 条生成示例 |
 
 ## borders
 

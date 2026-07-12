@@ -1,6 +1,7 @@
-import { type CSSObject, type CSSValueInput, LAYER_PRIMITIVES, type Rule, type RuleContext, symbols } from "@teacss/core";
+import { type CSSObject, type CSSValueInput, type DynamicMatcher, LAYER_PRIMITIVES, type Rule, type RuleContext, symbols } from "@teacss/core";
 import { angleRE, defineProperty, h, lengthRE, percentRE } from "@teacss/rule-helpers";
 import { resolveGradientAngleValue, resolveGradientAtComponent, resolveGradientFromComponent, resolveGradientInComponent, resolveGradientShapeComponent, resolveGradientSideComponent, resolveStopColor } from "../helpers";
+import { type MaskStopField, resolveMaskExplicitStopSyntax, resolveMaskInferredStopSyntax } from "../helpers/mask";
 import type { Theme } from "../types";
 
 const GRADIENT_TYPES = ["linear", "radial", "conic", "repeating-linear", "repeating-radial", "repeating-conic"] as const;
@@ -9,14 +10,95 @@ const SURFACES = ["bg", "border", "mask"] as const;
 const STOP_INDEXES = [1, 2, 3, 4, 5, 6, 7, 8, 9] as const;
 const STOP_INDEX_AUTOCOMPLETE = "(1|2|3|4|5|6|7|8|9)";
 const MASK_NEUTRAL_LAYER = "linear-gradient(#fff, #fff)";
+const MASK_EDGE_STOP_INDEXES = ["1", "9"] as const;
+const MASK_EDGES = ["x", "y", "t", "b", "l", "r"] as const;
+const PHYSICAL_EDGES = ["top", "right", "bottom", "left"] as const;
+const MASK_EDGE_DIRECTIONS = {
+  x: ["left", "right"],
+  y: ["top", "bottom"],
+  t: ["top"],
+  b: ["bottom"],
+  l: ["left"],
+  r: ["right"],
+} as const;
 
 type GradientType = (typeof GRADIENT_TYPES)[number];
 type GradientKind = "linear" | "radial" | "conic";
 type GradientSurface = (typeof SURFACES)[number];
 type MaskGradientType = (typeof MASK_GRADIENT_TYPES)[number];
 type StopPositionKind = "position" | "angle";
+type MaskEdgeStopIndex = (typeof MASK_EDGE_STOP_INDEXES)[number];
+type MaskEdge = (typeof MASK_EDGES)[number];
+type PhysicalEdge = (typeof PHYSICAL_EDGES)[number];
+type ResolvedMaskStop = readonly [field: "color" | "position", value: string];
+
+interface MaskEdgeDefinition {
+  directions: readonly PhysicalEdge[];
+  properties: CSSValueInput[];
+}
 
 const allGradientProps: CSSValueInput[] = makeGradientProperties();
+const MASK_EDGE_BASE_IMAGE: CSSObject = {
+  "mask-image": "var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top)",
+  "mask-composite": "intersect",
+};
+const MASK_EDGE_STOP_INITIAL_POSITIONS: Record<MaskEdgeStopIndex, string> = { "1": "0%", "9": "100%" };
+
+function createMaskEdgeStopProperties(prefix: string): CSSValueInput[] {
+  return MASK_EDGE_STOP_INDEXES.flatMap((index) => {
+    const position = defineProperty(`${prefix}-${index}-position`, { syntax: "<length-percentage>", initialValue: MASK_EDGE_STOP_INITIAL_POSITIONS[index] });
+    const color = defineProperty(`${prefix}-${index}-color`, { syntax: "<color>", initialValue: index === "1" ? "black" : "transparent" });
+    return [position, color];
+  });
+}
+
+const MASK_EDGE_LAYER_PROPERTIES = PHYSICAL_EDGES.map((direction) => defineProperty(`--T-mask-${direction}`, { initialValue: MASK_NEUTRAL_LAYER }));
+const MASK_EDGE_STOP_PROPERTIES = Object.fromEntries(PHYSICAL_EDGES.map((direction) => [direction, createMaskEdgeStopProperties(`--T-mask-${direction}`)])) as Record<PhysicalEdge, CSSValueInput[]>;
+const MASK_EDGE_DEFINITIONS = Object.fromEntries(
+  MASK_EDGES.map((edge) => {
+    const directions = MASK_EDGE_DIRECTIONS[edge];
+    return [edge, { directions, properties: [...directions.flatMap((direction) => MASK_EDGE_STOP_PROPERTIES[direction]), ...MASK_EDGE_LAYER_PROPERTIES] }];
+  }),
+) as unknown as Record<MaskEdge, MaskEdgeDefinition>;
+const MASK_EDGE_IMAGE = Object.fromEntries(PHYSICAL_EDGES.map((direction) => [direction, `linear-gradient(to ${direction}, var(--T-mask-${direction}-1-color) var(--T-mask-${direction}-1-position), var(--T-mask-${direction}-9-color) var(--T-mask-${direction}-9-position))`])) as Record<PhysicalEdge, string>;
+
+function resolveInferredMaskEdgeStop(value: string, theme: Theme): ResolvedMaskStop | undefined {
+  const syntax = resolveMaskInferredStopSyntax(value);
+  if (syntax == null) return;
+  const [field, resolvedValue] = syntax;
+  if (field === "color") {
+    const color = resolveStopColor(value, theme);
+    return color == null ? undefined : ["color", color];
+  }
+  return resolvedValue == null ? undefined : ["position", resolvedValue];
+}
+
+function resolveExplicitMaskEdgeStop(field: MaskStopField, value: string, theme: Theme): ResolvedMaskStop | undefined {
+  const syntax = resolveMaskExplicitStopSyntax(field, value);
+  if (syntax == null) return;
+  const [resolvedField, resolvedValue] = syntax;
+  if (resolvedField === "color") {
+    const color = resolveStopColor(value, theme);
+    return color == null ? undefined : ["color", color];
+  }
+  return resolvedValue == null ? undefined : ["position", resolvedValue];
+}
+
+function maskEdgeStop(edge: MaskEdge, index: MaskEdgeStopIndex, value: string, theme: Theme, field?: MaskStopField): (CSSValueInput | string)[] | undefined {
+  const resolved = field == null ? resolveInferredMaskEdgeStop(value, theme) : resolveExplicitMaskEdgeStop(field, value, theme);
+  if (resolved == null) return;
+  const [resolvedField, resolvedValue] = resolved;
+  const definition = MASK_EDGE_DEFINITIONS[edge];
+  const css: CSSObject = { ...MASK_EDGE_BASE_IMAGE };
+  for (const direction of definition.directions) {
+    css[`--T-mask-${direction}`] = MASK_EDGE_IMAGE[direction];
+    css[`--T-mask-${direction}-${index}-${resolvedField}`] = resolvedValue;
+  }
+  return [css, ...definition.properties];
+}
+
+const indexedEdgeStop: DynamicMatcher<Theme> = ([, edge, index, field, value], { theme }) => maskEdgeStop(edge as MaskEdge, index as MaskEdgeStopIndex, value, theme, field as MaskStopField);
+const legacyEdgeStop: DynamicMatcher<Theme> = ([, edge, endpoint, value], { theme }) => maskEdgeStop(edge as MaskEdge, endpoint === "from" ? "1" : "9", value, theme);
 
 function makeGradientProperties(): CSSValueInput[] {
   const names = new Set<string>();
@@ -280,6 +362,8 @@ function maskFamilyStopRule([, rawFamily, rawIndex, field, value]: string[], { t
 }
 
 export const gradients: Rule<Theme>[] = [
+  [/^mask-(x|y|t|b|l|r)-([19])-(color|position):(.+)$/, indexedEdgeStop, { autocomplete: ["mask-(x|y|t|b|l|r)-(1|9)-color:$colors", "mask-(x|y|t|b|l|r)-(1|9)-position:(0%|50%|100%|24px)", "mask-(x|y|t|b|l|r)-(1|9)-position:[]"] }],
+  [/^mask-(x|y|t|b|l|r)-(from|to):(.+)$/, legacyEdgeStop],
   ...GRADIENT_TYPES.map((type) => [`bg-g:${type}`, surfaceGradient("bg", type)] as Rule<Theme>),
   ...GRADIENT_TYPES.map((type) => [`border-g:${type}`, surfaceGradient("border", type)] as Rule<Theme>),
   ...MASK_GRADIENT_TYPES.map((type) => [`mask-g:${type}`, surfaceGradient("mask", type)] as Rule<Theme>),

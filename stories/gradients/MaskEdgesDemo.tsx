@@ -1,7 +1,8 @@
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
-import { LabeledSample } from "../_shared/DemoPrimitives";
-import { MaskCoreExamples, MaskEdgesTokenReference, type MaskExampleGroup, maskReferenceRow } from "./maskingGuidance";
+import { demoSampleGrid, LabeledSample } from "../_shared/DemoPrimitives";
+import { type CoreExampleGroup, CoreExampleGroups } from "../_shared/StandardStorySections";
+import { MaskEdgesTokenReference } from "./maskEdgesGuidance";
 
 const filled = { width: 280, height: 88, background: "linear-gradient(135deg,#0f766e,#ec4899)" } as const;
 const edgeSourceHint =
@@ -12,6 +13,17 @@ type MaskSampleProps = {
   label?: string;
   style?: CSSProperties;
 };
+
+type MaskExampleGroup = CoreExampleGroup<ReactNode>;
+
+function maskReferenceRow(className: string, css: string, guidance: ReactNode) {
+  const colonIndex = className.indexOf(":");
+  return { className, css, guidance, value: colonIndex === -1 ? className : className.slice(colonIndex + 1) };
+}
+
+function MaskCoreExamples({ groups, sourceHint }: { groups: readonly MaskExampleGroup[]; sourceHint?: string }) {
+  return <CoreExampleGroups groups={groups} listAttribute="data-mask-example-list" renderSamples={(group) => <div style={demoSampleGrid}>{group.samples}</div>} rowAttribute="data-mask-example-row" sourceHint={sourceHint} />;
+}
 
 function MaskSample({ className, label = className, style }: MaskSampleProps) {
   return (

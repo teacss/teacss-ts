@@ -80,8 +80,9 @@ describe("audit-standard-stories", () => {
     expect(stories[0]).toEqual({ category: "gradients", property: "background-gradient", demo: "BackgroundGradientDemo" });
     expect(stories[1]).toEqual({ category: "gradients", property: "border-gradient", demo: "BorderGradientDemo" });
     expect(stories[2]).toEqual({ category: "gradients", property: "mask-gradient", demo: "MaskGradientDemo" });
+    expect(stories[3]).toEqual({ category: "gradients", property: "mask-edges", demo: "MaskEdgesDemo" });
     expect(storySource.indexOf("export const BorderGradient: Story")).toBeLessThan(storySource.indexOf("export const MaskGradient: Story"));
-    expect(stories.length).toEqual(3);
+    expect(stories.length).toEqual(4);
   });
 
   it("merges gap and rule axis variants into their parent Storybook pages", () => {

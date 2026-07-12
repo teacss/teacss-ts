@@ -6,7 +6,8 @@ import type { Theme } from "../types";
 /**
  * Compositing utilities (CSS Compositing & Blending): isolation, mix-blend-mode,
  * background-blend-mode and opacity. (Shadows / rings live in shadows.ts; mask
- * static properties and the mask gradient engine in masking.ts.)
+ * static properties live in masking.ts; generated gradients and edge masks live
+ * in gradients.ts.)
  */
 export const compositing: Rule<Theme>[] = [
   // ── isolation ────────────────────────────────────────────────────────────────

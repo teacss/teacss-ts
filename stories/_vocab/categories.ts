@@ -270,6 +270,12 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "mask-gradient", prefixes: gradientStopColorPrefixes.map((prefix) => `mask-g-conic-${prefix.slice(2)}`), values: gradientStopColorValues },
     { property: "mask-gradient", prefixes: gradientStopAnglePrefixes.map((prefix) => `mask-g-conic-${prefix.slice(2)}`), values: gradientStopAngleValues },
     { property: "mask-gradient", prefixes: gradientStopPrefixes.map((prefix) => `mask-g-conic-${prefix.slice(2)}`), values: ["none"] },
+    { property: "mask-edges", prefixes: ["mask-t-1-color", "mask-t-9-color", "mask-b-1-color", "mask-b-9-color", "mask-l-1-color", "mask-l-9-color", "mask-r-1-color", "mask-r-9-color", "mask-x-1-color", "mask-x-9-color", "mask-y-1-color", "mask-y-9-color"], values: ["black", "transparent"] },
+    {
+      property: "mask-edges",
+      prefixes: ["mask-t-1-position", "mask-t-9-position", "mask-b-1-position", "mask-b-9-position", "mask-l-1-position", "mask-l-9-position", "mask-r-1-position", "mask-r-9-position", "mask-x-1-position", "mask-x-9-position", "mask-y-1-position", "mask-y-9-position"],
+      values: ["0%", "50%", "100%"],
+    },
   ],
 
   backgrounds: [
@@ -294,12 +300,6 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "mask-mode", prefixes: ["mask-mode"], values: c.maskModeValues },
     { property: "mask-composite", prefixes: ["mask-composite"], values: c.maskCompositeValues },
     { property: "mask-type", prefixes: ["mask-type"], values: c.maskTypeValues },
-    { property: "mask-edges", prefixes: ["mask-t-1-color", "mask-t-9-color", "mask-b-1-color", "mask-b-9-color", "mask-l-1-color", "mask-l-9-color", "mask-r-1-color", "mask-r-9-color", "mask-x-1-color", "mask-x-9-color", "mask-y-1-color", "mask-y-9-color"], values: ["black", "transparent"] },
-    {
-      property: "mask-edges",
-      prefixes: ["mask-t-1-position", "mask-t-9-position", "mask-b-1-position", "mask-b-9-position", "mask-l-1-position", "mask-l-9-position", "mask-r-1-position", "mask-r-9-position", "mask-x-1-position", "mask-x-9-position", "mask-y-1-position", "mask-y-9-position"],
-      values: ["0%", "50%", "100%"],
-    },
   ],
 
   borders: [

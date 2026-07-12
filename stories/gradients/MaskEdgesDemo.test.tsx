@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { MaskEdgesDemo } from "./MaskGradientsDemo";
+import { MaskEdgesDemo } from "./MaskEdgesDemo";
 
 function fragmentBetween(html: string, startMarker: string, endMarker: string) {
   const start = html.indexOf(startMarker);
