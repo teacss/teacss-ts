@@ -1,4 +1,4 @@
-import type { Rule } from "@teacss/core";
+import type { DynamicRule, Rule, RuleMeta } from "@teacss/core";
 import * as constants from "../constants";
 import { h, makeStaticRules } from "../helpers";
 import type { Theme } from "../types";
@@ -7,7 +7,9 @@ const decibelRe = /^[+-]?(?:\d+(?:\.\d+)?|\.\d+)dB$/i;
 const frequencyRe = /^[+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:Hz|kHz)$/i;
 const semitoneRe = /^[+-]?(?:\d+(?:\.\d+)?|\.\d+)st$/i;
 const signedPercentRe = /^[+-]?(?:\d+(?:\.\d+)?|\.\d+)%$/;
-const nonNegativePercentLikeRe = /^(?:\+?(?:\d+(?:\.\d+)?|\.\d+)%?|\d+(?:\.\d+)?)$/;
+const nonNegativePercentLikeRe = /^\+?(?:\d+(?:\.\d+)?|\.\d+)%?$/;
+
+type SpeechValueResolver = (value: string) => string | number | undefined;
 
 function arbitraryCssVarGlobal(value: string) {
   return h.bracket.cssvar.global(value);
@@ -48,6 +50,10 @@ function voiceRate(value: string) {
   return value.endsWith("%") ? value : `${value}%`;
 }
 
+function speechValueRule(matcher: RegExp, property: string, resolve: SpeechValueResolver, autocomplete: NonNullable<RuleMeta["autocomplete"]>): DynamicRule<Theme> {
+  return [matcher, ([, value]) => ({ [property]: resolve(value) }), { autocomplete }];
+}
+
 export const speech: Rule<Theme>[] = [
   // Aural box model: pause is outside cue, cue is outside rest.
   ...makeStaticRules("pause-before", constants.speechBoundaryValues),
@@ -73,22 +79,22 @@ export const speech: Rule<Theme>[] = [
   ...makeStaticRules("voice-rate", constants.voiceRateValues),
   ...makeStaticRules("voice-stress", constants.voiceStressValues),
   ...makeStaticRules("voice-volume", constants.voiceVolumeValues),
-  [/^pause-before:(.+)$/, ([, v]) => ({ "pause-before": nonNegativeTime(v) }), { autocomplete: ["pause-before:<ms>", "pause-before:(none|weak|medium|strong)", "pause-before:[]"] }],
-  [/^pause-after:(.+)$/, ([, v]) => ({ "pause-after": nonNegativeTime(v) }), { autocomplete: ["pause-after:<ms>", "pause-after:(none|weak|medium|strong)", "pause-after:[]"] }],
-  [/^pause:(.+)$/, ([, v]) => ({ pause: nonNegativeTime(v) }), { autocomplete: ["pause:<ms>", "pause:(none|weak|medium|strong)", "pause:[30ms_40ms]"] }],
-  [/^rest-before:(.+)$/, ([, v]) => ({ "rest-before": nonNegativeTime(v) }), { autocomplete: ["rest-before:<ms>", "rest-before:(none|weak|medium|strong)", "rest-before:[]"] }],
-  [/^rest-after:(.+)$/, ([, v]) => ({ "rest-after": nonNegativeTime(v) }), { autocomplete: ["rest-after:<ms>", "rest-after:(none|weak|medium|strong)", "rest-after:[]"] }],
-  [/^rest:(.+)$/, ([, v]) => ({ rest: nonNegativeTime(v) }), { autocomplete: ["rest:<ms>", "rest:(none|weak|medium|strong)", "rest:[80ms_120ms]"] }],
-  [/^cue-before:(.+)$/, ([, v]) => ({ "cue-before": cueValue(v) }), { autocomplete: ["cue-before:none", "cue-before:[url(#chime)_-3dB]"] }],
-  [/^cue-after:(.+)$/, ([, v]) => ({ "cue-after": cueValue(v) }), { autocomplete: ["cue-after:none", "cue-after:[url(#chime)]"] }],
-  [/^cue:(.+)$/, ([, v]) => ({ cue: cueValue(v) }), { autocomplete: ["cue:none", "cue:[url(#chime)_none]"] }],
-  [/^speak:(.+)$/, ([, v]) => ({ speak: arbitraryCssVarGlobal(v) }), { autocomplete: ["speak:(auto|never|always)"] }],
-  [/^voice-balance:(.+)$/, ([, v]) => ({ "voice-balance": voiceBalance(v) }), { autocomplete: ["voice-balance:(left|center|right)", "voice-balance:<num>"] }],
-  [/^voice-duration:(.+)$/, ([, v]) => ({ "voice-duration": nonNegativeTime(v) }), { autocomplete: ["voice-duration:auto", "voice-duration:<ms>"] }],
-  [/^voice-family:(.+)$/, ([, v]) => ({ "voice-family": arbitraryCssVarGlobal(v) }), { autocomplete: ["voice-family:(male|female|neutral|preserve)", "voice-family:[announcer,_old_male]"] }],
-  [/^voice-pitch:(.+)$/, ([, v]) => ({ "voice-pitch": signedAcousticValue(v) }), { autocomplete: ["voice-pitch:(x-low|low|medium|high|x-high)", "voice-pitch:+2st", "voice-pitch:[200Hz_absolute]"] }],
-  [/^voice-range:(.+)$/, ([, v]) => ({ "voice-range": signedAcousticValue(v) }), { autocomplete: ["voice-range:(x-low|low|medium|high|x-high)", "voice-range:50%"] }],
-  [/^voice-rate:(.+)$/, ([, v]) => ({ "voice-rate": voiceRate(v) }), { autocomplete: ["voice-rate:(normal|slow|fast)", "voice-rate:<percent>", "voice-rate:[fast_120%]"] }],
-  [/^voice-stress:(.+)$/, ([, v]) => ({ "voice-stress": arbitraryCssVarGlobal(v) }), { autocomplete: ["voice-stress:(normal|strong|moderate|none|reduced)"] }],
-  [/^voice-volume:(.+)$/, ([, v]) => ({ "voice-volume": signedDecibelValue(v) }), { autocomplete: ["voice-volume:(silent|soft|medium|loud)", "voice-volume:-6dB", "voice-volume:[soft_-3dB]"] }],
+  speechValueRule(/^pause-before:(.+)$/, "pause-before", nonNegativeTime, ["pause-before:<ms>", "pause-before:(none|weak|medium|strong)", "pause-before:[]"]),
+  speechValueRule(/^pause-after:(.+)$/, "pause-after", nonNegativeTime, ["pause-after:<ms>", "pause-after:(none|weak|medium|strong)", "pause-after:[]"]),
+  speechValueRule(/^pause:(.+)$/, "pause", nonNegativeTime, ["pause:<ms>", "pause:(none|weak|medium|strong)", "pause:[30ms_40ms]"]),
+  speechValueRule(/^rest-before:(.+)$/, "rest-before", nonNegativeTime, ["rest-before:<ms>", "rest-before:(none|weak|medium|strong)", "rest-before:[]"]),
+  speechValueRule(/^rest-after:(.+)$/, "rest-after", nonNegativeTime, ["rest-after:<ms>", "rest-after:(none|weak|medium|strong)", "rest-after:[]"]),
+  speechValueRule(/^rest:(.+)$/, "rest", nonNegativeTime, ["rest:<ms>", "rest:(none|weak|medium|strong)", "rest:[80ms_120ms]"]),
+  speechValueRule(/^cue-before:(.+)$/, "cue-before", cueValue, ["cue-before:none", "cue-before:[url(#chime)_-3dB]"]),
+  speechValueRule(/^cue-after:(.+)$/, "cue-after", cueValue, ["cue-after:none", "cue-after:[url(#chime)]"]),
+  speechValueRule(/^cue:(.+)$/, "cue", cueValue, ["cue:none", "cue:[url(#chime)_none]"]),
+  speechValueRule(/^speak:(.+)$/, "speak", arbitraryCssVarGlobal, ["speak:(auto|never|always)"]),
+  speechValueRule(/^voice-balance:(.+)$/, "voice-balance", voiceBalance, ["voice-balance:(left|center|right)", "voice-balance:<num>"]),
+  speechValueRule(/^voice-duration:(.+)$/, "voice-duration", nonNegativeTime, ["voice-duration:auto", "voice-duration:<ms>"]),
+  speechValueRule(/^voice-family:(.+)$/, "voice-family", arbitraryCssVarGlobal, ["voice-family:(male|female|neutral|preserve)", "voice-family:[announcer,_old_male]"]),
+  speechValueRule(/^voice-pitch:(.+)$/, "voice-pitch", signedAcousticValue, ["voice-pitch:(x-low|low|medium|high|x-high)", "voice-pitch:+2st", "voice-pitch:[200Hz_absolute]"]),
+  speechValueRule(/^voice-range:(.+)$/, "voice-range", signedAcousticValue, ["voice-range:(x-low|low|medium|high|x-high)", "voice-range:50%"]),
+  speechValueRule(/^voice-rate:(.+)$/, "voice-rate", voiceRate, ["voice-rate:(normal|slow|fast)", "voice-rate:<percent>", "voice-rate:[fast_120%]"]),
+  speechValueRule(/^voice-stress:(.+)$/, "voice-stress", arbitraryCssVarGlobal, ["voice-stress:(normal|strong|moderate|none|reduced)"]),
+  speechValueRule(/^voice-volume:(.+)$/, "voice-volume", signedDecibelValue, ["voice-volume:(silent|soft|medium|loud)", "voice-volume:-6dB", "voice-volume:[soft_-3dB]"]),
 ];
