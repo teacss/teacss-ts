@@ -32,7 +32,7 @@ context-dependent guessing.
 | flexbox/grids/gutters | `flex-direction:row`, `flex:1`, `gap:4`, `gap-column:2`, `gap-row:4`, `rule-inset-junction:2`, `rule-row-inset-junction:[10%]`, `grid-columns:3`, `grid-area:[a]` |
 | alignments | `justify-content:center`, `align-items:center`, `place-self:end` |
 | fonts/typography/decorations/contents | `text:sm`, `font-weight:bold`, `text-color:red-800`, `underline`, `content:[attr(data-label)]` |
-| gradients | `bg-g:linear`, `border-g:conic`, `mask-g:radial`, `g-to:right`, `g-angle:45deg`, `g-pivot:center`, `g-in:oklab`, `g-1-color:teal-500`, `mask-linear-to:right`, `mask-radial-shape:circle`, `mask-conic-from:45deg`, `mask-linear:[45deg,black,transparent]` |
+| gradients | `bg-g:linear`, `border-g:conic`, `mask-g:radial`, `g-to:right`, `g-angle:45deg`, `g-pivot:center`, `g-in:oklab`, `g-1-color:teal-500`, `mask-g-linear-to:right`, `mask-g-radial-shape:circle`, `mask-g-conic-from:45deg` |
 | backgrounds/borders | `bg-color:red-500`, `bg-image:[url(/x.png)]`, `radius:2x`, `radius-ss:2x`, `corner-t:[12px_bevel]`, `corner-se:[12px_bevel]`, `border-s-width:2`, `border-color:red-500` |
 | shadows/graphics/svgs/filters/transforms | `box-shadow:md`, `will-change:transform`, `fill-color:red-500`, `blur:sm`, `scale:110` |
 | transitions/motions/animations | `transition:colors`, `duration:200`, `view-transition-name:card`, `animation:spin` |
@@ -73,52 +73,23 @@ mask-g:linear g-1-color:black mask-g-5-position:50% mask-g-5:none g-9-color:tran
 
 The surface-prefixed form overrides the matching shared component only for that surface. Indexed stop fields use `*-color:*`, `*-position:<length-percentage>`, `*-angle:<angle-percentage>`, and `*:none`. `position` serves linear/radial gradients; `angle` serves conic gradients. Percentage and CSS-variable positions stay in the explicitly named field. Generated gradients accept indexes 1 through 9. Indexes 1 and 9 are active by default at 0% and 100%; indexes 2 through 8 activate when a field is authored. Index 5 is the 50% middle anchor, while the other intermediate indexes keep their tens-percentage defaults. Default stop colors are transparent on every surface, so a visible mask should explicitly author opaque and transparent colors.
 
-Each `mask-g:*` token produces one `mask-image` layer. Multiple mask types are last-token-wins, and `mask-g:*` does not write `mask-composite`. The existing `mask-linear` / `mask-radial` / `mask-conic` multi-slot engine remains separate; mixing it with `mask-g:*` selects the later source family. Repeating `mask-g:*` types and future `mask-g-linear` / `mask-g-radial` / `mask-g-conic` multi-layer entries are not supported.
+Generated masks use a fixed linear → radial → conic layer stack. `mask-g:linear`, `mask-g:radial`, and `mask-g:conic` activate only their matching family layer; different families coexist and intersect through `mask-composite:intersect`. Family components and stops use `mask-g-linear-*`, `mask-g-radial-*`, and `mask-g-conic-*`, with fallback through mask-surface, shared, then default state. Repeating mask gradients are not supported. Background and border generated gradients remain single-layer and last-token-wins.
 
 The old `g-to:<angle>`, `g-space:*`, `*-offset:*`, `mask-gradient:*`, and slash-scoped spellings such as `g-to/bg:*` and `g-5/border:none` are not supported.
 
-## Multi-slot Mask Gradients
+## Mask Gradient Layers and Edges
 
-The separate `mask-linear`, `mask-radial`, and `mask-conic` engine has one fixed slot for each type, always ordered linear, radial, then conic. Use a bare token for the default setup, or use an explicitly named setup component:
-
-```txt
-mask-linear mask-linear-1-color:black mask-linear-9-color:transparent
-mask-linear-to:right mask-linear-1-color:black mask-linear-9-color:transparent
-mask-linear-to:$direction|[to_right] mask-linear-1-color:black mask-linear-9-color:transparent
-
-mask-radial-shape:circle mask-radial-at:center mask-radial-1-color:black mask-radial-5-color:transparent mask-radial-5-position:50% mask-radial-9-color:black
-mask-radial-shape:$shape|[circle_100px] mask-radial-at:top-right mask-radial-1-color:black mask-radial-9-color:transparent
-
-mask-conic-from:45deg mask-conic-at:center mask-conic-1-color:black mask-conic-5-color:transparent mask-conic-5-angle:180deg mask-conic-9-color:black
-mask-conic-from:$start|[45deg] mask-conic-1-color:black mask-conic-9-color:transparent
-```
-
-`mask-linear-to:` accepts a side/corner, angle, arbitrary value, or CSS variable containing the complete CSS direction fragment. Literal `right` becomes `to right`; a variable or fallback contains `to right` or `45deg`. `mask-radial-shape:` owns the complete shape/size fragment, such as `circle`, `closest-side`, or `[ellipse_100px_50px]`; it never contains `at` or `in`, and there is no separate `mask-radial-size:`. `mask-conic-from:` accepts a start angle, not a color-stop value. The `to`, `shape`, and `from` setup components activate their slot with the default endpoint stops.
-
-`mask-radial-at:*` and `mask-conic-at:*` configure the center of structured assembly but do not activate a slot by themselves. Indexed stop fields do activate their family. Linear and radial use `color` / `position`; conic uses `color` / `angle`. For all three families, `1` is the first endpoint, `5` is the optional middle stop, and `9` is the last endpoint. A two-stop mask uses `1` and `9`; index `5` activates only when one of its fields is authored. Do not use other indexes, `none`, or `position` for conic stop locations.
-
-When component tokens are too restrictive, supply the complete argument list for exactly one typed slot with a non-empty bracket value. Omit the outer CSS function name; TeaCSS adds it:
+Use family-local generated tokens when more than one mask gradient family is active:
 
 ```txt
-mask-linear:[70deg,transparent_10%,black,transparent_80%]
-mask-radial:[circle_at_center,black_0%,transparent_100%]
-mask-conic:[from_45deg_at_center,black_0deg,transparent_1turn]
+mask-g:linear mask-g-linear-to:right mask-g-linear-1-color:black mask-g-linear-9-color:transparent
+mask-g:radial mask-g-radial-shape:circle mask-g-radial-at:center mask-g-radial-1-color:black mask-g-radial-9-color:transparent
+mask-g:conic mask-g-conic-from:45deg mask-g-conic-pivot:center mask-g-conic-1-color:black mask-g-conic-9-color:transparent
 ```
 
-This is the only complete-slot custom form. Plain `mask-linear:45deg`, `mask-radial:circle`, and `mask-conic:45deg`, variable argument forms such as `mask-radial:$args`, and empty brackets do not match. A bracket value owns the complete source for its family and does not read that family's setup or indexed stops. Do not mix structured tokens and complete arguments for the same family: important wins, otherwise the later source wins. Different typed families coexist. Linear complete arguments and directional edge masks share the linear source and conflict by the same rule.
+Linear and radial stops use `color` / `position`; conic stops use `color` / `angle`. All indexes 1 through 9 are available, and `mask-g-<family>-N:none` disables one family-local stop. For a custom complete mask image, use `mask-image:[…]` with the CSS gradient function included.
 
-The former typed `from` / `via` / `to` stop spellings are not supported. Use indexed explicit stop fields instead. In particular, `mask-linear-to:` now only means direction/angle setup, and `mask-conic-from:` now only means start-angle setup:
-
-```txt
-mask-linear-9-color:transparent
-mask-linear-9-position:80%
-mask-radial-5-color:black
-mask-radial-5-position:50%
-mask-conic-1-color:black
-mask-conic-1-angle:30%
-```
-
-Directional edge masks use a smaller binary stop family:
+Directional edge masks are a separate binary stop family:
 
 ```txt
 mask-t-1-color:black mask-t-1-position:20% mask-t-9-color:transparent mask-t-9-position:80%

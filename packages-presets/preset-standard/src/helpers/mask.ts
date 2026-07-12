@@ -1,8 +1,6 @@
 import { h } from "@teacss/rule-helpers";
-import { resolveGradientAngleValue, resolveGradientShapeComponent, resolveGradientToComponent, resolvePosition } from "./gradient";
-import { classifyMaskExplicitStop, classifyMaskInferredStop, isMaskGradientPlacement, isMaskGradientSetup, isMaskGradientSlot, type MaskStopField } from "./mask-syntax";
+import { classifyMaskExplicitStop, classifyMaskInferredStop, type MaskStopField } from "./mask-syntax";
 
-type MaskGradient = "linear" | "radial" | "conic";
 type ResolvedMaskStopField = "color" | "position";
 type MaskStopSyntax = readonly [field: ResolvedMaskStopField, value?: string];
 
@@ -15,24 +13,6 @@ function isNonEmpty(value: string | undefined): boolean {
 function resolveNumericPosition(value: string): string | undefined {
   const number = h.fraction.number(value);
   return number == null ? undefined : `calc(var(--spacing) * ${number})`;
-}
-
-export function resolveMaskGradientSlot(value: string): string | undefined {
-  if (!isMaskGradientSlot(value)) return;
-  return h.bracket(value);
-}
-
-export function resolveMaskGradientSetup(kind: MaskGradient, value: string): string | undefined {
-  if (!isMaskGradientSetup(kind, value)) return;
-  if (kind === "linear") return resolveMaskGradientSlot(value) ?? resolveGradientToComponent(value);
-  if (kind === "radial") return resolveGradientShapeComponent(value);
-  return resolveGradientAngleValue(value);
-}
-
-export function resolveMaskGradientPlacement(value: string): string | undefined {
-  if (!isMaskGradientPlacement(value)) return;
-  const position = h.bracket.cssvar(value) ?? resolvePosition(value);
-  return isNonEmpty(position) ? position : undefined;
 }
 
 export function resolveMaskExplicitStopSyntax(field: MaskStopField, value: string): MaskStopSyntax | undefined {

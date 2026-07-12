@@ -137,6 +137,6 @@ mask-g-at:center   -> mask-g-pivot:center
 ## 不受影响的边界
 
 - `g-<index>-angle:*` 继续表示 conic color stop angle，不是 linear direction。
-- Typed mask 的 `mask-linear-*`、`mask-radial-*`、`mask-conic-*` 保持原合同。
+- Generated mask 使用固定 linear → radial → conic family layers；旧 typed mask families 已删除且不保留 alias。
 - `bg-g:*`、`border-g:*`、`mask-g:*` type selector 保持不变。
-- Generated mask gradient 仍是单层 last-wins；本决定不引入多层 assembly。
+- Background 与 border generated gradient 仍是单层 last-wins；mask generated gradient 的多层 assembly 由后续 v00.60 决定实现。

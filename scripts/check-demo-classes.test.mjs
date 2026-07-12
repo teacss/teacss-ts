@@ -32,11 +32,11 @@ describe("check-demo-classes script", () => {
     expect(source).toContain("__TEACSS_CHECK_DEMO_CLASSES_SUPPRESS_TOKEN_REFERENCE__");
   });
 
-  it("keeps conic stop registrations in the downstream CSS guard", () => {
+  it("keeps generated conic stop registrations in the downstream CSS guard", () => {
     const source = readFileSync("scripts/check-demo-classes.mjs", "utf8");
 
-    expect(source.includes("@property --T-mask-conic-1-position")).toEqual(true);
-    expect(source.includes("@property --T-mask-conic-5-position")).toEqual(true);
-    expect(source.includes("@property --T-mask-conic-9-position")).toEqual(true);
+    expect(source.includes("@property --T-g-1-at-angle")).toEqual(true);
+    expect(source.includes("@property --T-g-5-at-angle")).toEqual(true);
+    expect(source.includes("@property --T-g-9-at-angle")).toEqual(true);
   });
 });

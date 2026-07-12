@@ -575,8 +575,8 @@ border-g-at:left
 bg-g-pivot:top-left
 border-g-pivot:left
 
-mask-radial-at:top
-mask-conic-at:bottom-right
+mask-g-radial-at:top
+mask-g-conic-pivot:bottom-right
 
 bg-position:top-left
 mask-position:bottom-right
@@ -600,7 +600,7 @@ g-to:r
 border-g-to:br
 bg-g-at:tl
 bg-g-pivot:tl
-mask-radial-at:t
+mask-g-radial-at:t
 bg-position:ss
 object-position:t
 transform-origin:r

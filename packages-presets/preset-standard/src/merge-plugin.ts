@@ -1,5 +1,5 @@
 import type { MergerPlugin, MergerTokenView, ResolveVerdict } from "@teacss/core/merge";
-import { classifyMaskExplicitStop, classifyMaskInferredStop, isMaskGradientPlacement, isMaskGradientSetup, isMaskGradientSlot, type MaskStopField } from "./helpers/mask-syntax";
+import { classifyMaskExplicitStop, classifyMaskInferredStop } from "./helpers/mask-syntax";
 
 const gradientKinds = new Set(["linear", "radial", "conic"]);
 const generatedGradientTypes = new Set(["linear", "radial", "conic", "repeating-linear", "repeating-radial", "repeating-conic"]);
@@ -21,7 +21,6 @@ interface ImageInfo {
   kind: string;
   generic?: boolean;
   family?: string;
-  source?: "structured" | "custom";
 }
 
 interface GradientStopInfo {
@@ -32,13 +31,6 @@ interface GradientStopInfo {
 
 function atom(namespace: string, ...parts: string[]): string {
   return `standard:${namespace}:${parts.join(":")}`;
-}
-
-function isTypedMaskSetup(kind: string, component: string | undefined, value: string | undefined): boolean {
-  if (value == null || value.length === 0) return false;
-  const expectedComponent = kind === "linear" ? "to" : kind === "radial" ? "shape" : kind === "conic" ? "from" : undefined;
-  if (expectedComponent == null || component !== expectedComponent) return false;
-  return isMaskGradientSetup(kind as "linear" | "radial" | "conic", value);
 }
 
 interface MaskStopGroupInfo {
@@ -53,15 +45,6 @@ function maskStopGroupInfo(token: MergerTokenView): MaskStopGroupInfo | null {
   if (parts[0] !== "mask") return null;
   const kind = parts[1];
   if (token.value == null || token.value.length === 0) return null;
-
-  if (gradientKinds.has(kind)) {
-    if (parts.length === 4 && /^[159]$/.test(parts[2])) {
-      const field = parts[3];
-      const validField = (kind === "conic" && (field === "color" || field === "angle")) || (kind !== "conic" && (field === "color" || field === "position"));
-      if (validField && classifyMaskExplicitStop(field as MaskStopField, token.value) != null) return { kind, index: parts[2], field };
-    }
-    return null;
-  }
 
   const sides = maskEdgeSides[kind];
   if (!sides) return null;
@@ -127,8 +110,7 @@ function gradientComponentGroup(token: MergerTokenView): string[] | null {
 }
 
 function maskGroup(token: MergerTokenView): string[] | null {
-  const parts = token.prefix.split("-");
-  if (parts[0] !== "mask") return null;
+  if (!token.prefix.startsWith("mask-")) return null;
   if (token.prefix === "mask-image") return ["mask-image"];
   if (token.prefix === "mask-composite") return ["mask-composite"];
 
@@ -136,24 +118,7 @@ function maskGroup(token: MergerTokenView): string[] | null {
   if (stop != null) {
     const groups = ["mask-image", "mask-composite"];
     if (stop.sides) groups.push(...stop.sides.map((side) => atom("mask", "edge", side, stop.index, stop.field)));
-    else groups.push(atom("mask", stop.kind, stop.index, stop.field));
     return groups;
-  }
-
-  const kind = parts[1];
-  if (gradientKinds.has(kind)) {
-    const custom = parts.length === 2 && token.value != null && isMaskGradientSlot(token.value);
-    if (custom) return ["mask-image", "mask-composite", atom("mask", kind, "source", "custom")];
-
-    if (parts.length === 2 && token.value == null) {
-      const group = ["mask-image", "mask-composite", atom("mask", kind)];
-      group.push(atom("mask", kind, kind === "radial" ? "shape" : "position"));
-      return group;
-    }
-
-    if (parts.length === 3 && isTypedMaskSetup(kind, parts[2], token.value)) return ["mask-image", "mask-composite", atom("mask", kind), atom("mask", kind, kind === "radial" ? "shape" : "position")];
-
-    if ((kind === "radial" || kind === "conic") && parts.length === 3 && parts[2] === "at" && token.value != null && isMaskGradientPlacement(token.value)) return [atom("mask", kind, "at")];
   }
 
   return null;
@@ -167,18 +132,7 @@ function imageInfo(token: MergerTokenView): ImageInfo | null {
   if (prefix === "border-g" && token.value != null && generatedGradientTypes.has(token.value)) return { namespace: "border", kind: "gradient" };
   if (prefix === "mask-image") return { namespace: "mask", kind: "image", generic: true };
   if (prefix === "mask-g" && token.value != null && gradientKinds.has(token.value)) return { namespace: "mask", kind: "generated-gradient", family: token.value };
-  if (prefix.startsWith("mask-")) {
-    const parts = prefix.split("-");
-    const kind = parts[1];
-    const custom = gradientKinds.has(kind) && parts.length === 2 && token.value != null && isMaskGradientSlot(token.value);
-    const bareGradient = gradientKinds.has(kind) && parts.length === 2 && token.value == null;
-    const gradientSetup = gradientKinds.has(kind) && parts.length === 3 && isTypedMaskSetup(kind, parts[2], token.value);
-    const stop = maskStopGroupInfo(token);
-    if (custom) return { namespace: "mask", kind: "multi-gradient", family: kind, source: "custom" };
-    if (bareGradient || gradientSetup || stop != null) {
-      return { namespace: "mask", kind: "multi-gradient", family: stop?.kind === "edge" ? "linear" : kind, source: "structured" };
-    }
-  }
+  if (prefix.startsWith("mask-") && maskStopGroupInfo(token)?.kind === "edge") return { namespace: "mask", kind: "edge-gradient" };
   return null;
 }
 
@@ -220,13 +174,6 @@ function resolveImage(earlier: MergerTokenView, later: MergerTokenView, fallback
   if (a.kind !== b.kind) {
     if (earlier.important !== later.important) return earlier.important ? "later" : "earlier";
     return "earlier";
-  }
-  if (a.kind === "multi-gradient" && b.kind === "multi-gradient") {
-    if (a.family !== b.family) return "none";
-    if (a.source !== b.source) {
-      if (earlier.important !== later.important) return earlier.important ? "later" : "earlier";
-      return "earlier";
-    }
   }
   if (a.kind === "generated-gradient" && b.kind === "generated-gradient" && a.family !== b.family) return "none";
   return fallback === "none" ? "none" : null;

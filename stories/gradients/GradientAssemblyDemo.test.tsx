@@ -180,7 +180,7 @@ describe("Gradient assembly demos", () => {
     expect(html.includes("mask-g-linear-5-position:50%")).toEqual(true);
     expect(html.includes("mask-g-conic-5-angle:180deg")).toEqual(true);
     expect(html.includes('data-token="mask-g:repeating-linear"')).toEqual(false);
-    expect(html.includes("mask-linear-0-color:")).toEqual(false);
+    expect(html.includes("mask-g-linear-0-color:")).toEqual(false);
   });
 
   it("uses opaque contrasting stops for the border repeating radial example", () => {
