@@ -1,4 +1,4 @@
-import type { CSSValueInput, CSSValues, Rule, RuleContext } from "@teacss/core";
+import type { CSSValueInput, DynamicMatcher, Rule } from "@teacss/core";
 import * as constants from "../constants";
 import { defineProperty, h, makeStaticRules } from "../helpers";
 import type { Theme } from "../types";
@@ -17,36 +17,57 @@ const backdropKeys = ["backdrop-blur", "backdrop-brightness", "backdrop-contrast
 const backdropProps = backdropKeys.map((i) => defineProperty(`--T-${i}`));
 const backdropCSS = backdropKeys.map((i) => `var(--T-${i},)`).join(" ");
 const percentDefaultFilterNames = ["grayscale", "invert", "sepia"] as const;
+type FilterSurface = "filter" | "backdrop";
 
-function percentWithDefault(str?: string) {
-  const v = h.bracket.cssvar(str || "");
-  if (v != null) return v;
-  const p = str ? h.percent(str) : "100%";
-  if (p != null && Number.parseFloat(p.slice(0, -1)) <= 100) return p;
+function percentWithDefault(value?: string) {
+  const arbitrary = h.bracket.cssvar(value || "");
+  if (arbitrary != null) return arbitrary;
+  const percentage = value ? h.percent(value) : "100%";
+  if (percentage != null && Number.parseFloat(percentage.slice(0, -1)) <= 100) return percentage;
 }
 
-/** Build a sub-filter rule: writes `--T-[backdrop-]<name>` and the composite filter. */
-function toFilter(name: string, resolve: (s: string, theme: Theme) => string | undefined) {
-  return ([, b, s]: string[], { theme }: RuleContext<Theme>): CSSValues | (CSSValueInput | string)[] | undefined => {
-    const value = resolve(s, theme) ?? (s === "none" ? "0" : "");
+/** Write a sub-filter variable and replay the corresponding composite filter chain. */
+function composedFilterValue(variable: string, value: string, surface: FilterSurface): CSSValueInput[] {
+  if (surface === "backdrop") return [{ [variable]: value, "-webkit-backdrop-filter": backdropCSS, "backdrop-filter": backdropCSS }, ...backdropProps];
+  return [{ [variable]: value, filter: filterCSS }, ...filterProps];
+}
+
+function filterFunctionValue(name: string, value: string, surface: FilterSurface): CSSValueInput[] {
+  return composedFilterValue(`--T-${surface === "backdrop" ? "backdrop-" : ""}${name}`, `${name}(${value})`, surface);
+}
+
+function filterMatcher(name: string, resolve: (value: string, theme: Theme) => string | undefined): DynamicMatcher<Theme> {
+  return ([, backdrop, input], { theme }) => {
+    const value = resolve(input, theme) ?? (input === "none" ? "0" : "");
     if (value === "") return;
-    if (b) return [{ [`--T-${b}${name}`]: `${name}(${value})`, "-webkit-backdrop-filter": backdropCSS, "backdrop-filter": backdropCSS }, ...backdropProps];
-    return [{ [`--T-${name}`]: `${name}(${value})`, filter: filterCSS }, ...filterProps];
+    return filterFunctionValue(name, value, backdrop ? "backdrop" : "filter");
   };
 }
 
-function percentDefaultFilterValue(name: (typeof percentDefaultFilterNames)[number], backdrop = false): (CSSValueInput | string)[] {
-  if (backdrop) return [{ [`--T-backdrop-${name}`]: `${name}(100%)`, "-webkit-backdrop-filter": backdropCSS, "backdrop-filter": backdropCSS }, ...backdropProps];
-  return [{ [`--T-${name}`]: `${name}(100%)`, filter: filterCSS }, ...filterProps];
+function percentDefaultFilterValue(name: (typeof percentDefaultFilterNames)[number], surface: FilterSurface = "filter"): CSSValueInput[] {
+  return filterFunctionValue(name, "100%", surface);
 }
 
 function percentDefaultFilterRules(name: (typeof percentDefaultFilterNames)[number]): Rule<Theme>[] {
   return [
     [name, percentDefaultFilterValue(name)],
     [`filter-${name}`, percentDefaultFilterValue(name)],
-    [`backdrop-${name}`, percentDefaultFilterValue(name, true)],
+    [`backdrop-${name}`, percentDefaultFilterValue(name, "backdrop")],
   ];
 }
+
+const dropShadowMatcher: DynamicMatcher<Theme> = ([, input], { theme }) => {
+  let value: string | undefined;
+  // themed key → reference the `--drop-shadow-<key>` var emitted by the preflight.
+  if (theme.dropShadow?.[input] != null) value = `var(--drop-shadow-${input})`;
+  else if (input === "none") value = "";
+  else {
+    const arbitrary = h.bracket.cssvar(input);
+    if (arbitrary != null) value = `drop-shadow(${arbitrary})`;
+  }
+  if (value == null) return;
+  return composedFilterValue("--T-drop-shadow", value, "filter");
+};
 
 export const filters: Rule<Theme>[] = [
   ...percentDefaultFilterNames.flatMap(percentDefaultFilterRules),
@@ -56,33 +77,18 @@ export const filters: Rule<Theme>[] = [
   // base composite + reset keywords
   ["filter", { filter: filterCSS }],
   ["backdrop-filter", { "-webkit-backdrop-filter": backdropCSS, "backdrop-filter": backdropCSS }],
-  [/^(?:(backdrop-)|filter-)?blur:(.+)$/, toFilter("blur", (s, theme) => (s && theme.blur?.[s] != null ? `var(--blur-${s})` : h.bracket.cssvar.px(s))) as never, { autocomplete: ["blur:$blur", "backdrop-blur:$blur"] }],
-  [/^(?:(backdrop-)|filter-)?brightness:(.+)$/, toFilter("brightness", (s) => h.bracket.cssvar.percent(s)) as never, { autocomplete: ["brightness:<percent>"] }],
-  [/^(?:(backdrop-)|filter-)?contrast:(.+)$/, toFilter("contrast", (s) => h.bracket.cssvar.percent(s)) as never, { autocomplete: ["contrast:<percent>"] }],
-  [/^(?:(backdrop-)|filter-)?grayscale:(.+)$/, toFilter("grayscale", percentWithDefault) as never, { autocomplete: ["grayscale", "grayscale:<percent>"] }],
-  [/^(?:(backdrop-)|filter-)?hue-rotate:(.+)$/, toFilter("hue-rotate", (s) => h.bracket.cssvar.degree(s)) as never, { autocomplete: ["hue-rotate:<degree>"] }],
-  [/^(?:(backdrop-)|filter-)?invert:(.+)$/, toFilter("invert", percentWithDefault) as never, { autocomplete: ["invert", "invert:<percent>"] }],
-  [/^(backdrop-)opacity:(.+)$/, toFilter("opacity", (s) => h.bracket.cssvar.percent(s)) as never, { autocomplete: ["backdrop-opacity:<percent>"] }],
-  [/^(?:(backdrop-)|filter-)?saturate:(.+)$/, toFilter("saturate", (s) => h.bracket.cssvar.percent(s)) as never, { autocomplete: ["saturate:<percent>"] }],
-  [/^(?:(backdrop-)|filter-)?sepia:(.+)$/, toFilter("sepia", percentWithDefault) as never, { autocomplete: ["sepia", "sepia:<percent>"] }],
+  [/^(?:(backdrop-)|filter-)?blur:(.+)$/, filterMatcher("blur", (value, theme) => (value && theme.blur?.[value] != null ? `var(--blur-${value})` : h.bracket.cssvar.px(value))), { autocomplete: ["blur:$blur", "backdrop-blur:$blur"] }],
+  [/^(?:(backdrop-)|filter-)?brightness:(.+)$/, filterMatcher("brightness", (value) => h.bracket.cssvar.percent(value)), { autocomplete: ["brightness:<percent>"] }],
+  [/^(?:(backdrop-)|filter-)?contrast:(.+)$/, filterMatcher("contrast", (value) => h.bracket.cssvar.percent(value)), { autocomplete: ["contrast:<percent>"] }],
+  [/^(?:(backdrop-)|filter-)?grayscale:(.+)$/, filterMatcher("grayscale", percentWithDefault), { autocomplete: ["grayscale", "grayscale:<percent>"] }],
+  [/^(?:(backdrop-)|filter-)?hue-rotate:(.+)$/, filterMatcher("hue-rotate", (value) => h.bracket.cssvar.degree(value)), { autocomplete: ["hue-rotate:<degree>"] }],
+  [/^(?:(backdrop-)|filter-)?invert:(.+)$/, filterMatcher("invert", percentWithDefault), { autocomplete: ["invert", "invert:<percent>"] }],
+  [/^(backdrop-)opacity:(.+)$/, filterMatcher("opacity", (value) => h.bracket.cssvar.percent(value)), { autocomplete: ["backdrop-opacity:<percent>"] }],
+  [/^(?:(backdrop-)|filter-)?saturate:(.+)$/, filterMatcher("saturate", (value) => h.bracket.cssvar.percent(value)), { autocomplete: ["saturate:<percent>"] }],
+  [/^(?:(backdrop-)|filter-)?sepia:(.+)$/, filterMatcher("sepia", percentWithDefault), { autocomplete: ["sepia", "sepia:<percent>"] }],
 
   // drop-shadow (filter only): theme scale (joined drop-shadow() layers) or arbitrary.
-  [
-    /^(?:filter-)?drop-shadow:(.+)$/,
-    (([, s]: string[], { theme }: RuleContext<Theme>): (CSSValueInput | string)[] | undefined => {
-      let value: string | undefined;
-      // themed key → reference the `--drop-shadow-<key>` var emitted by the preflight.
-      if (theme.dropShadow?.[s] != null) value = `var(--drop-shadow-${s})`;
-      else if (s === "none") value = "";
-      else {
-        const arb = h.bracket.cssvar(s);
-        if (arb != null) value = `drop-shadow(${arb})`;
-      }
-      if (value == null) return;
-      return [{ "--T-drop-shadow": value, filter: filterCSS }, ...filterProps];
-    }) as never,
-    { autocomplete: ["drop-shadow", "drop-shadow:$dropShadow"] },
-  ],
+  [/^(?:filter-)?drop-shadow:(.+)$/, dropShadowMatcher, { autocomplete: ["drop-shadow", "drop-shadow:$dropShadow"] }],
 
   // arbitrary composite
   [/^filter:(.+)$/, ([, s]) => ({ filter: h.bracket.cssvar(s) })],
