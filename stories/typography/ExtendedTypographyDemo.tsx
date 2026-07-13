@@ -1,4 +1,7 @@
-import { longWord, SimpleTypographyDemo } from "./TypographyDemo";
+import { SimpleTypographyDemo } from "./TypographyDemo";
+
+const hyphenationComparisonText = "Extraordinary communication demonstrates automatic hyphenation in narrow editorial columns.";
+const hyphenateLastComparisonText = `${hyphenationComparisonText} ${hyphenationComparisonText}`;
 
 export function TextAlignAllDemo() {
   return (
@@ -11,7 +14,7 @@ export function TextAlignAllDemo() {
         { label: "text-align-all:center", className: "text-align-all:center", children: "Every line is centered inside the measure.", layoutClassName: "w:[240px]" },
         { label: "text-align-all:justify", className: "text-align-all:justify", children: "Justified copy spreads words across the full line measure.", layoutClassName: "w:[240px]" },
       ]}
-      supportNote='Browser-gated reference: CSS.supports("text-align-all", "center") may be false, so examples keep emitted tokens visible even when rendering falls back.'
+      supportNote={{ value: "center", effect: "identical all-line alignment in every engine" }}
     />
   );
 }
@@ -27,7 +30,7 @@ export function TextGroupAlignDemo() {
         { label: "text-group-align:start", className: "text-group-align:start", children: "Group content aligns to the logical start side.", layoutClassName: "w:[240px]" },
         { label: "text-group-align:center", className: "text-group-align:center", children: "Group content aligns around the center.", layoutClassName: "w:[240px]" },
       ]}
-      supportNote='Browser-gated reference: CSS.supports("text-group-align", "center") may be false in current browsers.'
+      supportNote={{ value: "center", effect: "a guaranteed grouped-line alignment" }}
     />
   );
 }
@@ -43,7 +46,7 @@ export function WhiteSpaceTrimDemo() {
         { label: "white-space-trim:discard-before", className: "white-space:pre-wrap white-space-trim:discard-before", children: "  leading spaces are trim candidates", layoutClassName: "w:[260px]" },
         { label: "white-space-trim:[discard-before_discard-after]", className: "white-space:pre-wrap white-space-trim:[discard-before_discard-after]", children: "  both edges can trim  ", layoutClassName: "w:[260px]" },
       ]}
-      supportNote='Browser-gated reference: CSS.supports("white-space-trim", "discard-before") may be false; the examples document authored syntax and emitted CSS.'
+      supportNote={{ value: "discard-before", effect: "guaranteed live white-space trimming" }}
     />
   );
 }
@@ -55,11 +58,11 @@ export function WrapBeforeDemo() {
       intro="Requests a soft wrap or avoids wrapping immediately before an inline box."
       note="Use avoid values to keep a boundary together, or line/flex values when a boundary should encourage wrapping."
       samples={[
-        { label: "wrap-before:auto", className: "wrap-before:auto", children: "The browser chooses wrapping before this phrase.", layoutClassName: "w:[230px]" },
-        { label: "wrap-before:avoid", className: "wrap-before:avoid", children: "Avoid a wrap before this phrase.", layoutClassName: "w:[230px]" },
-        { label: "wrap-before:line", className: "wrap-before:line", children: "Request a line wrap before this phrase.", layoutClassName: "w:[230px]" },
+        { label: "wrap-before:auto", className: "wrap-before:auto", children: "target phrase", layoutClassName: "w:[230px]", target: "inline", before: "before boundary ", after: " after boundary" },
+        { label: "wrap-before:avoid", className: "wrap-before:avoid", children: "target phrase", layoutClassName: "w:[230px]", target: "inline", before: "before boundary ", after: " after boundary" },
+        { label: "wrap-before:line", className: "wrap-before:line", children: "target phrase", layoutClassName: "w:[230px]", target: "inline", before: "before boundary ", after: " after boundary" },
       ]}
-      supportNote='Browser-gated reference: CSS.supports("wrap-before", "avoid") may be false in current browsers.'
+      supportNote={{ value: "avoid", effect: "a guaranteed wrap-before boundary" }}
     />
   );
 }
@@ -71,11 +74,11 @@ export function WrapAfterDemo() {
       intro="Requests a soft wrap or avoids wrapping immediately after an inline box."
       note="Use avoid values to keep content together after this point, or line/flex values when a following wrap should be encouraged."
       samples={[
-        { label: "wrap-after:auto", className: "wrap-after:auto", children: "The browser chooses wrapping after this phrase.", layoutClassName: "w:[230px]" },
-        { label: "wrap-after:avoid", className: "wrap-after:avoid", children: "Avoid a wrap after this phrase.", layoutClassName: "w:[230px]" },
-        { label: "wrap-after:line", className: "wrap-after:line", children: "Request a line wrap after this phrase.", layoutClassName: "w:[230px]" },
+        { label: "wrap-after:auto", className: "wrap-after:auto", children: "target phrase", layoutClassName: "w:[230px]", target: "inline", before: "before boundary ", after: " after boundary" },
+        { label: "wrap-after:avoid", className: "wrap-after:avoid", children: "target phrase", layoutClassName: "w:[230px]", target: "inline", before: "before boundary ", after: " after boundary" },
+        { label: "wrap-after:line", className: "wrap-after:line", children: "target phrase", layoutClassName: "w:[230px]", target: "inline", before: "before boundary ", after: " after boundary" },
       ]}
-      supportNote='Browser-gated reference: CSS.supports("wrap-after", "avoid") may be false in current browsers.'
+      supportNote={{ value: "avoid", effect: "a guaranteed wrap-after boundary" }}
     />
   );
 }
@@ -87,10 +90,10 @@ export function WrapInsideDemo() {
       intro="Controls whether wrapping is allowed inside a selected inline region."
       note="Use avoid when a term, label, or short phrase should stay together if possible."
       samples={[
-        { label: "wrap-inside:auto", className: "wrap-inside:auto", children: "The browser can wrap inside this phrase.", layoutClassName: "w:[220px]" },
-        { label: "wrap-inside:avoid", className: "wrap-inside:avoid", children: "Try to keep this phrase together.", layoutClassName: "w:[220px]" },
+        { label: "wrap-inside:auto", className: "wrap-inside:auto", children: "target phrase may wrap", layoutClassName: "w:[220px]", target: "inline", before: "before boundary ", after: " after boundary" },
+        { label: "wrap-inside:avoid", className: "wrap-inside:avoid", children: "target phrase may wrap", layoutClassName: "w:[220px]", target: "inline", before: "before boundary ", after: " after boundary" },
       ]}
-      supportNote='Browser-gated reference: CSS.supports("wrap-inside", "avoid") may be false in current browsers.'
+      supportNote={{ value: "avoid", effect: "a guaranteed inline wrap-inside boundary" }}
     />
   );
 }
@@ -102,11 +105,11 @@ export function TextAutospaceDemo() {
       intro="Controls automatic spacing inserted between scripts, ideographs, numbers, and punctuation."
       note="Use auto/normal for browser defaults, no-autospace to disable, or precise ideograph/punctuation categories for CJK typography."
       samples={[
-        { label: "text-autospace:auto", className: "text-autospace:auto", children: "漢字ABC123、punctuation", layoutClassName: "w:[260px]" },
-        { label: "text-autospace:no-autospace", className: "text-autospace:no-autospace", children: "漢字ABC123、punctuation", layoutClassName: "w:[260px]" },
-        { label: "text-autospace:[ideograph-alpha_ideograph-numeric_replace]", className: "text-autospace:[ideograph-alpha_ideograph-numeric_replace]", children: "漢字ABC123", layoutClassName: "w:[260px]" },
+        { label: "text-autospace:auto", className: "text-autospace:auto", children: "漢字ABC123、句読点", layoutClassName: "w:[260px]", lang: "ja" },
+        { label: "text-autospace:no-autospace", className: "text-autospace:no-autospace", children: "漢字ABC123、句読点", layoutClassName: "w:[260px]", lang: "ja" },
+        { label: "text-autospace:[ideograph-alpha_ideograph-numeric_replace]", className: "text-autospace:[ideograph-alpha_ideograph-numeric_replace]", children: "漢字ABC123", layoutClassName: "w:[260px]", lang: "ja" },
       ]}
-      supportNote='Browser-gated reference: CSS.supports("text-autospace", "auto") may be false depending on engine.'
+      supportNote={{ value: "auto", effect: "guaranteed automatic script spacing" }}
     />
   );
 }
@@ -118,11 +121,11 @@ export function TextSpacingDemo() {
       intro="Shorthand for CJK text spacing and trimming behavior."
       note="Use normal/auto for defaults, trim-* for punctuation spacing, and ideograph-* values when Latin or numeric runs meet ideographs."
       samples={[
-        { label: "text-spacing:normal", className: "text-spacing:normal", children: "「漢字」ABC123、かな", layoutClassName: "w:[260px]" },
-        { label: "text-spacing:trim-both", className: "text-spacing:trim-both", children: "「漢字」ABC123、かな", layoutClassName: "w:[260px]" },
-        { label: "text-spacing:[trim-both_ideograph-alpha]", className: "text-spacing:[trim-both_ideograph-alpha]", children: "「漢字」ABC", layoutClassName: "w:[260px]" },
+        { label: "text-spacing:normal", className: "text-spacing:normal", children: "「漢字」ABC123、かな", layoutClassName: "w:[260px]", lang: "ja" },
+        { label: "text-spacing:trim-both", className: "text-spacing:trim-both", children: "「漢字」ABC123、かな", layoutClassName: "w:[260px]", lang: "ja" },
+        { label: "text-spacing:[trim-both_ideograph-alpha]", className: "text-spacing:[trim-both_ideograph-alpha]", children: "「漢字」ABC", layoutClassName: "w:[260px]", lang: "ja" },
       ]}
-      supportNote='Browser-gated reference: CSS.supports("text-spacing", "normal") may be false in current browsers.'
+      supportNote={{ value: "normal", effect: "guaranteed CJK shorthand spacing" }}
     />
   );
 }
@@ -134,11 +137,11 @@ export function TextSpacingTrimDemo() {
       intro="Controls trimming around punctuation and spaces in CJK text spacing."
       note="Use space-* values to preserve spacing and trim-* values to compress punctuation edges."
       samples={[
-        { label: "text-spacing-trim:space-all", className: "text-spacing-trim:space-all", children: "「漢字」 punctuation spacing", layoutClassName: "w:[260px]" },
-        { label: "text-spacing-trim:trim-start", className: "text-spacing-trim:trim-start", children: "「漢字」 punctuation spacing", layoutClassName: "w:[260px]" },
-        { label: "text-spacing-trim:trim-both", className: "text-spacing-trim:trim-both", children: "「漢字」 punctuation spacing", layoutClassName: "w:[260px]" },
+        { label: "text-spacing-trim:space-all", className: "text-spacing-trim:space-all", children: "「漢字」、句読点の間隔。", layoutClassName: "w:[260px]", lang: "ja" },
+        { label: "text-spacing-trim:trim-start", className: "text-spacing-trim:trim-start", children: "「漢字」、句読点の間隔。", layoutClassName: "w:[260px]", lang: "ja" },
+        { label: "text-spacing-trim:trim-both", className: "text-spacing-trim:trim-both", children: "「漢字」、句読点の間隔。", layoutClassName: "w:[260px]", lang: "ja" },
       ]}
-      supportNote='Browser-gated reference: CSS.supports("text-spacing-trim", "trim-both") may be false in current browsers.'
+      supportNote={{ value: "trim-both", effect: "guaranteed CJK punctuation trimming" }}
     />
   );
 }
@@ -150,11 +153,11 @@ export function WordSpaceTransformDemo() {
       intro="Transforms word spaces into script-aware spacing forms."
       note="Use space for normal spaces, ideographic-space for CJK spacing, and auto-phrase when phrase-aware spacing is available."
       samples={[
-        { label: "word-space-transform:none", className: "word-space-transform:none", children: "word spacing sample", layoutClassName: "w:[240px]" },
-        { label: "word-space-transform:ideographic-space", className: "word-space-transform:ideographic-space", children: "漢字 word spacing", layoutClassName: "w:[240px]" },
-        { label: "word-space-transform:[ideographic-space_auto-phrase]", className: "word-space-transform:[ideographic-space_auto-phrase]", children: "漢字 phrase spacing", layoutClassName: "w:[240px]" },
+        { label: "word-space-transform:none", className: "word-space-transform:none", children: "漢字 語句 間隔", layoutClassName: "w:[240px]", lang: "ja" },
+        { label: "word-space-transform:ideographic-space", className: "word-space-transform:ideographic-space", children: "漢字 語句 間隔", layoutClassName: "w:[240px]", lang: "ja" },
+        { label: "word-space-transform:[ideographic-space_auto-phrase]", className: "word-space-transform:[ideographic-space_auto-phrase]", children: "漢字 語句 間隔", layoutClassName: "w:[240px]", lang: "ja" },
       ]}
-      supportNote='Browser-gated reference: CSS.supports("word-space-transform", "ideographic-space") may be false in current browsers.'
+      supportNote={{ value: "ideographic-space", effect: "guaranteed script-aware word-space transformation" }}
     />
   );
 }
@@ -166,10 +169,11 @@ export function HyphenateLimitZoneDemo() {
       intro="Sets the ragged-edge zone where hyphenation is allowed to improve line fit."
       note="Use numbers, percentages, lengths, arbitrary values, or CSS variables depending on how tightly the column should hyphenate."
       samples={[
-        { label: "hyphenate-limit-zone:0", className: "hyphens:auto hyphenate-limit-zone:0", children: longWord, layoutClassName: "w:[150px]" },
-        { label: "hyphenate-limit-zone:25%", className: "hyphens:auto hyphenate-limit-zone:25%", children: longWord, layoutClassName: "w:[150px]" },
-        { label: "hyphenate-limit-zone:[4em]", className: "hyphens:auto hyphenate-limit-zone:[4em]", children: longWord, layoutClassName: "w:[150px]" },
+        { label: "hyphenate-limit-zone:0", className: "hyphens:auto hyphenate-limit-zone:0", children: hyphenationComparisonText, layoutClassName: "w:[150px]", lang: "en" },
+        { label: "hyphenate-limit-zone:25%", className: "hyphens:auto hyphenate-limit-zone:25%", children: hyphenationComparisonText, layoutClassName: "w:[150px]", lang: "en" },
+        { label: "hyphenate-limit-zone:[4em]", className: "hyphens:auto hyphenate-limit-zone:[4em]", children: hyphenationComparisonText, layoutClassName: "w:[150px]", lang: "en" },
       ]}
+      supportNote={{ value: "25%", effect: "guaranteed ragged-edge hyphenation limits" }}
     />
   );
 }
@@ -181,9 +185,9 @@ export function HyphenateLimitCharsDemo() {
       intro="Controls the minimum word length and before/after fragments allowed for hyphenation."
       note="Use auto for browser defaults, a single number for minimum word length, or bracket syntax for full before/after control."
       samples={[
-        { label: "hyphenate-limit-chars:auto", className: "hyphens:auto hyphenate-limit-chars:auto", children: longWord, layoutClassName: "w:[150px]" },
-        { label: "hyphenate-limit-chars:6", className: "hyphens:auto hyphenate-limit-chars:6", children: longWord, layoutClassName: "w:[150px]" },
-        { label: "hyphenate-limit-chars:[auto_3_4]", className: "hyphens:auto hyphenate-limit-chars:[auto_3_4]", children: longWord, layoutClassName: "w:[150px]" },
+        { label: "hyphenate-limit-chars:auto", className: "hyphens:auto hyphenate-limit-chars:auto", children: hyphenationComparisonText, layoutClassName: "w:[150px]", lang: "en" },
+        { label: "hyphenate-limit-chars:6", className: "hyphens:auto hyphenate-limit-chars:6", children: hyphenationComparisonText, layoutClassName: "w:[150px]", lang: "en" },
+        { label: "hyphenate-limit-chars:[auto_3_4]", className: "hyphens:auto hyphenate-limit-chars:[auto_3_4]", children: hyphenationComparisonText, layoutClassName: "w:[150px]", lang: "en" },
       ]}
     />
   );
@@ -196,9 +200,10 @@ export function HyphenateLimitLinesDemo() {
       intro="Limits how many consecutive lines may end with hyphenation."
       note="Use no-limit when consecutive hyphenation is acceptable, or a small number when the text should avoid a ladder of hyphens."
       samples={[
-        { label: "hyphenate-limit-lines:no-limit", className: "hyphens:auto hyphenate-limit-lines:no-limit", children: `${longWord} ${longWord}`, layoutClassName: "w:[150px]" },
-        { label: "hyphenate-limit-lines:2", className: "hyphens:auto hyphenate-limit-lines:2", children: `${longWord} ${longWord}`, layoutClassName: "w:[150px]" },
+        { label: "hyphenate-limit-lines:no-limit", className: "hyphens:auto hyphenate-limit-lines:no-limit", children: hyphenationComparisonText, layoutClassName: "w:[150px]", lang: "en" },
+        { label: "hyphenate-limit-lines:2", className: "hyphens:auto hyphenate-limit-lines:2", children: hyphenationComparisonText, layoutClassName: "w:[150px]", lang: "en" },
       ]}
+      supportNote={{ value: "2", effect: "guaranteed consecutive-line hyphenation limits" }}
     />
   );
 }
@@ -207,13 +212,14 @@ export function HyphenateLimitLastDemo() {
   return (
     <SimpleTypographyDemo
       property="hyphenate-limit-last"
-      intro="Controls whether the last line before a column, page, or spread break can hyphenate."
-      note="Use none to avoid last-line hyphenation or scope the limit to columns, pages, or spreads."
+      intro="Controls whether text may hyphenate on the last line of an element or fragmentation boundary."
+      note="none imposes no restriction; always protects the element's last full line and every internal column, page, or spread boundary; column protects column, page, and spread boundaries; page protects page and spread; spread protects spread only."
       samples={[
-        { label: "hyphenate-limit-last:none", className: "hyphens:auto hyphenate-limit-last:none", children: `${longWord} ${longWord}`, layoutClassName: "w:[150px]" },
-        { label: "hyphenate-limit-last:column", className: "hyphens:auto hyphenate-limit-last:column", children: `${longWord} ${longWord}`, layoutClassName: "w:[150px]" },
-        { label: "hyphenate-limit-last:spread", className: "hyphens:auto hyphenate-limit-last:spread", children: `${longWord} ${longWord}`, layoutClassName: "w:[150px]" },
+        { label: "hyphenate-limit-last:none", className: "hyphens:auto hyphenate-limit-last:none", children: hyphenateLastComparisonText, layoutClassName: "w:[300px] columns:2 gap-column:3x", lang: "en" },
+        { label: "hyphenate-limit-last:always", className: "hyphens:auto hyphenate-limit-last:always", children: hyphenateLastComparisonText, layoutClassName: "w:[300px] columns:2 gap-column:3x", lang: "en" },
+        { label: "hyphenate-limit-last:column", className: "hyphens:auto hyphenate-limit-last:column", children: hyphenateLastComparisonText, layoutClassName: "w:[300px] columns:2 gap-column:3x", lang: "en" },
       ]}
+      supportNote={{ value: "always", effect: "guaranteed last-line hyphenation limits" }}
     />
   );
 }
@@ -225,11 +231,11 @@ export function LinePaddingDemo() {
       intro="Adds inline padding at line edges for line layout systems that support it."
       note="Use numbers, lengths, arbitrary values, or variables when line edge breathing room should be explicit."
       samples={[
-        { label: "line-padding:0", className: "line-padding:0", children: "No extra line-edge padding.", layoutClassName: "w:[220px]" },
-        { label: "line-padding:2", className: "line-padding:2", children: "Small line-edge padding.", layoutClassName: "w:[220px]" },
-        { label: "line-padding:0.5em", className: "line-padding:0.5em", children: "Font-relative line padding.", layoutClassName: "w:[220px]" },
+        { label: "line-padding:0", className: "line-padding:0", children: "inline padding target", layoutClassName: "w:[220px]", lang: "en", target: "inline", before: "before [", after: "] after" },
+        { label: "line-padding:2", className: "line-padding:2", children: "inline padding target", layoutClassName: "w:[220px]", lang: "en", target: "inline", before: "before [", after: "] after" },
+        { label: "line-padding:0.5em", className: "line-padding:0.5em", children: "inline padding target", layoutClassName: "w:[220px]", lang: "en", target: "inline", before: "before [", after: "] after" },
       ]}
-      supportNote='Browser-gated reference: CSS.supports("line-padding", "0.5em") may be false in current browsers.'
+      supportNote={{ value: "0.5em", effect: "guaranteed line-edge padding" }}
     />
   );
 }
@@ -241,9 +247,9 @@ export function UnicodeBidiDemo() {
       intro="Controls bidirectional text isolation and override behavior together with direction."
       note="Use isolate for embedded bidirectional runs, plaintext for user-generated text, and override values only when the glyph order must be forced."
       samples={[
-        { label: "unicode-bidi:normal", className: "unicode-bidi:normal", children: "ABC אבג 123", layoutClassName: "w:[240px]" },
-        { label: "unicode-bidi:isolate direction:rtl", className: "unicode-bidi:isolate direction:rtl", children: "ABC אבג 123", layoutClassName: "w:[240px]" },
-        { label: "unicode-bidi:plaintext", className: "unicode-bidi:plaintext", children: "ABC אבג 123", layoutClassName: "w:[240px]" },
+        { label: "unicode-bidi:normal", className: "unicode-bidi:normal", children: "אבג 123", layoutClassName: "w:[240px]", lang: "he", target: "inline", before: "LTR before [", after: "] LTR after" },
+        { label: "unicode-bidi:isolate direction:rtl", className: "unicode-bidi:isolate direction:rtl", children: "אבג 123", layoutClassName: "w:[240px]", lang: "he", target: "inline", before: "LTR before [", after: "] LTR after" },
+        { label: "unicode-bidi:plaintext", className: "unicode-bidi:plaintext", children: "אבג 123", layoutClassName: "w:[240px]", lang: "he", target: "inline", before: "LTR before [", after: "] LTR after" },
       ]}
     />
   );
@@ -254,36 +260,43 @@ export function RubyPositionDemo() {
     <SimpleTypographyDemo
       property="ruby-position"
       intro="Places ruby annotations over, under, or between base text."
-      note="Use over/under for common annotation placement, inter-character for vertical East Asian layouts, and bracket syntax for combined alternation."
+      note="Use over/under for common annotation placement and bracket syntax for combined alternation. The alternate under sample has two nested annotation levels: the first starts under and the next alternates over."
       samples={[
         {
           label: "ruby-position:over",
           className: "ruby-position:over",
+          lang: "ja",
           children: (
             <ruby>
-              漢<rt>kan</rt>
+              漢<rt>かん</rt>
             </ruby>
           ),
         },
         {
           label: "ruby-position:under",
           className: "ruby-position:under",
+          lang: "ja",
           children: (
             <ruby>
-              漢<rt>kan</rt>
+              漢<rt>かん</rt>
             </ruby>
           ),
         },
         {
           label: "ruby-position:[alternate_under]",
           className: "ruby-position:[alternate_under]",
+          lang: "ja",
           children: (
             <ruby>
-              漢<rt>kan</rt>
+              <ruby>
+                漢<rt>かん</rt>
+              </ruby>
+              <rt>文字</rt>
             </ruby>
           ),
         },
       ]}
+      supportNote={{ value: "alternate under", effect: "guaranteed first-level under placement and alternation of additional annotation levels" }}
     />
   );
 }
@@ -298,27 +311,30 @@ export function RubyAlignDemo() {
         {
           label: "ruby-align:start",
           className: "ruby-align:start",
+          lang: "ja",
           children: (
             <ruby>
-              東京<rt>Tokyo</rt>
+              東京<rt>とうきょう</rt>
             </ruby>
           ),
         },
         {
           label: "ruby-align:center",
           className: "ruby-align:center",
+          lang: "ja",
           children: (
             <ruby>
-              東京<rt>Tokyo</rt>
+              東京<rt>とうきょう</rt>
             </ruby>
           ),
         },
         {
           label: "ruby-align:space-between",
           className: "ruby-align:space-between",
+          lang: "ja",
           children: (
             <ruby>
-              東京<rt>Tokyo</rt>
+              東京<rt>とうきょう</rt>
             </ruby>
           ),
         },
@@ -337,32 +353,35 @@ export function RubyMergeDemo() {
         {
           label: "ruby-merge:separate",
           className: "ruby-merge:separate",
+          lang: "ja",
           children: (
             <ruby>
-              東京<rt>とう</rt>都<rt>きょう</rt>
+              東<rt>とう</rt>京<rt>きょう</rt>
             </ruby>
           ),
         },
         {
           label: "ruby-merge:merge",
           className: "ruby-merge:merge",
+          lang: "ja",
           children: (
             <ruby>
-              東京<rt>とう</rt>都<rt>きょう</rt>
+              東<rt>とう</rt>京<rt>きょう</rt>
             </ruby>
           ),
         },
         {
           label: "ruby-merge:auto",
           className: "ruby-merge:auto",
+          lang: "ja",
           children: (
             <ruby>
-              東京<rt>とう</rt>都<rt>きょう</rt>
+              東<rt>とう</rt>京<rt>きょう</rt>
             </ruby>
           ),
         },
       ]}
-      supportNote='Browser-gated reference: CSS.supports("ruby-merge", "merge") may be false in current browsers.'
+      supportNote={{ value: "merge", effect: "guaranteed merged ruby annotation spacing" }}
     />
   );
 }
@@ -372,28 +391,38 @@ export function RubyOverhangDemo() {
     <SimpleTypographyDemo
       property="ruby-overhang"
       intro="Controls whether ruby annotations may overhang adjacent text."
-      note="Use auto for browser-managed overhang, none when annotations must stay within their base."
+      note="Use auto for browser-managed overhang; none prevents annotations from extending into adjacent text."
       samples={[
         {
           label: "ruby-overhang:auto",
           className: "ruby-overhang:auto",
+          lang: "ja",
           children: (
-            <ruby>
-              漢字<rt>kanji</rt>
-            </ruby>
+            <>
+              前の文字
+              <ruby>
+                漢字<rt>かんじ</rt>
+              </ruby>
+              後の文字
+            </>
           ),
         },
         {
           label: "ruby-overhang:none",
           className: "ruby-overhang:none",
+          lang: "ja",
           children: (
-            <ruby>
-              漢字<rt>kanji</rt>
-            </ruby>
+            <>
+              前の文字
+              <ruby>
+                漢字<rt>かんじ</rt>
+              </ruby>
+              後の文字
+            </>
           ),
         },
       ]}
-      supportNote='Browser-gated reference: CSS.supports("ruby-overhang", "auto") may be false in current browsers.'
+      supportNote={{ value: "auto", effect: "guaranteed annotation overhang into neighboring text" }}
     />
   );
 }

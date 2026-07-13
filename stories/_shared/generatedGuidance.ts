@@ -20,6 +20,14 @@ export function cascadeGuidance(property: string, value: string) {
   return "";
 }
 
+export function supportedValueGuidance(property: string, value: string) {
+  const cascade = cascadeGuidance(property, value);
+  if (cascade) return cascade;
+  if (value.startsWith("$")) return `Reads ${property} from a CSS variable.`;
+  if (value.startsWith("[")) return `Uses an explicit CSS value for ${property}; bracket syntax preserves spaces and combined keywords.`;
+  return "";
+}
+
 export function rowsForGeneratedGuidance(table: GeneratedVocabTable, property: string, guidance: (value: string, className: string) => ReactNode): GeneratedGuidanceRow[] {
   return (table[property] ?? []).map((row) => {
     const value = tokenValue(row.class);

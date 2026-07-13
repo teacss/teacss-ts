@@ -88,7 +88,7 @@ TeaCSS spacing 的 family + edge token 一律带 hyphen:`p-t:`、`p-r:`、`m-b:`
 | `italic` / `not-italic` | `italic` / `not-italic` |
 | `antialiased` / `subpixel-antialiased` | 同名关键字 |
 | `tracking-wide` / `tracking-[.1em]` | `letter-spacing:[.025em]` / `letter-spacing:[.1em]` |
-| `leading-tight` / `leading-[1.4]` | `line-height:tight` / `line-height:[1.4]` |
+| `leading-tight` / `leading-[1.4]` | `line-height:[1.25]` / `line-height:[1.4]` |
 | `line-clamp-3` / `line-clamp-none` | `line-clamp:3` / `line-clamp:none` |
 | `text-left` `text-center` `text-justify` | `text-left` `text-center` `text-justify`(关键字) |
 | `text-red-500` `text-[#333]` | `text-color:red-500` `text-color:[#333]` |
@@ -183,9 +183,9 @@ TeaCSS spacing 的 family + edge token 一律带 hyphen:`p-t:`、`p-r:`、`m-b:`
 | `rotate-45` `-rotate-12` | `rotate:45` `rotate:-12` |
 | `translate-x-4` `-translate-y-1/2` | `translate-x:4` `translate-y:-1/2` |
 | `skew-x-6` | `skew-x:6` |
-| `transform-gpu` `transform-none` | `transform:gpu` `transform:none` |
-| `origin-center` `origin-top-left` | `origin:center` `origin:top-left` |
-| `perspective-near` `perspective-[800px]` | `perspective:near` `perspective:[800px]` |
+| `transform-gpu` `transform-none` | `transform:[translateZ(0)]`(仅单独使用时近似;无可组合专用别名) `transform:none` |
+| `origin-center` `origin-top-left` | `transform-origin:center` `transform-origin:top-left` |
+| `perspective-near` `perspective-[800px]` | `perspective:300` `perspective:[800px]` |
 | `backface-hidden` `transform-3d` | `backface-vis:hidden` `transform-style:3d` |
 
 ## Interactivity

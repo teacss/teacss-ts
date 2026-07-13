@@ -1,7 +1,30 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { HyphenateLimitZoneDemo, TextAlignAllDemo } from "./ExtendedTypographyDemo";
-import { DominantBaselineDemo, LineFitEdgeDemo, LineGridDemo, VerticalAlignDemo, WhiteSpaceDemo } from "./TypographyDemo";
+import { HyphenateLimitLastDemo, HyphenateLimitZoneDemo, LinePaddingDemo, RubyAlignDemo, RubyMergeDemo, RubyOverhangDemo, RubyPositionDemo, TextAlignAllDemo, TextAutospaceDemo, TextSpacingTrimDemo, UnicodeBidiDemo, WordSpaceTransformDemo, WrapAfterDemo, WrapBeforeDemo, WrapInsideDemo } from "./ExtendedTypographyDemo";
+import {
+  BaselineSourceDemo,
+  BlockStepAlignDemo,
+  BlockStepInsertDemo,
+  BlockStepRoundDemo,
+  BlockStepSizeDemo,
+  DominantBaselineDemo,
+  InitialLetterAlignDemo,
+  InlineSizingDemo,
+  LetterSpacingDemo,
+  LineBreakDemo,
+  LineFitEdgeDemo,
+  LineGridDemo,
+  LineHeightDemo,
+  LineHeightStepDemo,
+  TabSizeDemo,
+  TextBoxEdgeDemo,
+  TextBoxTrimDemo,
+  VerticalAlignDemo,
+  WhiteSpaceCollapseDemo,
+  WhiteSpaceDemo,
+  WordBreakDemo,
+  WordSpacingDemo,
+} from "./TypographyDemo";
 
 describe("typography demos", () => {
   it("styles text measures and sample layout with TeaCSS classes", () => {
@@ -13,12 +36,49 @@ describe("typography demos", () => {
     expect(html.includes('class="min-w:0 max-w:full"><div class="d:flex flex-wrap:wrap')).toEqual(true);
   });
 
+  it("describes supported value forms before property keyword guidance", () => {
+    const whiteSpaceHtml = renderToStaticMarkup(<WhiteSpaceDemo />);
+    const whiteSpaceCollapseHtml = renderToStaticMarkup(<WhiteSpaceCollapseDemo />);
+    const wordBreakHtml = renderToStaticMarkup(<WordBreakDemo />);
+    const tabSizeHtml = renderToStaticMarkup(<TabSizeDemo />);
+    const letterSpacingHtml = renderToStaticMarkup(<LetterSpacingDemo />);
+    const wordSpacingHtml = renderToStaticMarkup(<WordSpacingDemo />);
+    const lineHeightHtml = renderToStaticMarkup(<LineHeightDemo />);
+    const verticalAlignHtml = renderToStaticMarkup(<VerticalAlignDemo />);
+
+    expect(whiteSpaceHtml.includes("Uses an explicit CSS value for white-space")).toEqual(true);
+    expect(whiteSpaceHtml.includes("Reads white-space from a CSS variable")).toEqual(true);
+    expect(whiteSpaceHtml.includes("Uses the parent element&#x27;s white-space value")).toEqual(true);
+    expect(whiteSpaceCollapseHtml.includes("Removes the authored whitespace")).toEqual(true);
+    expect(wordBreakHtml.includes("Reads word-break from a CSS variable")).toEqual(true);
+    expect(tabSizeHtml.includes("Sets each tab to an explicit 4px length")).toEqual(true);
+    expect(letterSpacingHtml.includes("letter-spacing theme token 2x")).toEqual(true);
+    expect(letterSpacingHtml.includes("base spacing value by 1 for letter spacing")).toEqual(true);
+    expect(letterSpacingHtml.includes("explicit CSS value 0.1em")).toEqual(true);
+    expect(wordSpacingHtml.includes("explicit CSS value 50%")).toEqual(true);
+    expect(lineHeightHtml.includes("unitless CSS line-height 1.5")).toEqual(true);
+    expect(lineHeightHtml.includes("explicit CSS value 24px")).toEqual(true);
+    expect(verticalAlignHtml.includes("explicit CSS value -0.2em")).toEqual(true);
+  });
+
   it("styles rhythm samples with inspectable TeaCSS background utilities", () => {
     const html = renderToStaticMarkup(<LineGridDemo />);
 
     expect(html.includes('style="')).toEqual(false);
     expect(html.includes("bg-image:[linear-gradient(to_bottom,transparent_23px,color-mix(in_oklab,currentColor_24%,transparent)_24px)]")).toEqual(true);
     expect(html.includes("bg-size:[100%_24px]")).toEqual(true);
+    expect(html.includes('data-line-grid-source="create" class="line-grid:create"')).toEqual(true);
+    expect(html.indexOf('data-line-grid-source="create"') < html.indexOf("line-grid:match-parent line-height:4x")).toEqual(true);
+  });
+
+  it("applies block-step controls to the visible bordered block", () => {
+    const insertHtml = renderToStaticMarkup(<BlockStepInsertDemo />);
+    const alignHtml = renderToStaticMarkup(<BlockStepAlignDemo />);
+    const roundHtml = renderToStaticMarkup(<BlockStepRoundDemo />);
+
+    expect(insertHtml.includes('data-block-step-target="block-step-insert:margin-box" class="block-step-size:6 block-step-insert:margin-box border-width:1')).toEqual(true);
+    expect(alignHtml.includes('data-block-step-target="block-step-align:center" class="block-step-size:6 block-step-align:center border-width:1')).toEqual(true);
+    expect(roundHtml.includes('data-block-step-target="block-step-round:nearest" class="block-step-size:6 block-step-round:nearest border-width:1')).toEqual(true);
   });
 
   it("keeps baseline target properties free from inline typography overrides", () => {
@@ -31,11 +91,11 @@ describe("typography demos", () => {
     expect(svgBaselineHtml.includes("dominant-baseline:central font-size:[28px] fill-color:current font-weight:7x")).toEqual(true);
   });
 
-  it("keeps the default measure when a sample only adds static decoration", () => {
+  it("uses a fixed inline metric surface for line-fit-edge", () => {
     const html = renderToStaticMarkup(<LineFitEdgeDemo />);
 
     expect(html.includes('style="')).toEqual(false);
-    expect(html.includes("line-fit-edge:leading w:[380px] border-width:1 border-style:solid border-color:current max-w:full")).toEqual(true);
+    expect(html.includes('data-inline-metric-target="line-fit-edge:leading" class="line-fit-edge:leading d:inline')).toEqual(true);
   });
 
   it("renders extended typography widths as responsive TeaCSS utilities", () => {
@@ -46,5 +106,135 @@ describe("typography demos", () => {
     expect(alignmentHtml.includes("text-align-all:center w:[240px]")).toEqual(true);
     expect(hyphenationHtml.includes('style="')).toEqual(false);
     expect(hyphenationHtml.includes("hyphenate-limit-zone:25% w:[150px]")).toEqual(true);
+  });
+
+  it("renders shared browser notes and a CSS support result for each labeled sample", () => {
+    const lineGridHtml = renderToStaticMarkup(<LineGridDemo />);
+    const alignmentHtml = renderToStaticMarkup(<TextAlignAllDemo />);
+
+    expect(lineGridHtml.includes('role="note" data-support="browser-gated"')).toEqual(true);
+    expect(lineGridHtml.includes('data-support-property="line-grid" data-support-value="create"')).toEqual(true);
+    expect(alignmentHtml.includes('role="note" data-support="browser-gated"')).toEqual(true);
+    expect(alignmentHtml.includes('data-support-property="text-align-all" data-support-value="center"')).toEqual(true);
+  });
+
+  it("puts baseline-source on a multiline inline-block inside a baseline context", () => {
+    const html = renderToStaticMarkup(<BaselineSourceDemo />);
+
+    expect(html.includes('data-baseline-source-context="baseline-source:first"')).toEqual(true);
+    expect(html.includes('data-baseline-source-target="baseline-source:first" class="baseline-source:first d:inline-block')).toEqual(true);
+    expect(html.includes('data-support-property="baseline-source" data-support-value="first"')).toEqual(true);
+  });
+
+  it("keeps text metric targets free from frame padding and uses a visible inline sizing target", () => {
+    const trimHtml = renderToStaticMarkup(<TextBoxTrimDemo />);
+    const edgeHtml = renderToStaticMarkup(<TextBoxEdgeDemo />);
+    const inlineSizingHtml = renderToStaticMarkup(<InlineSizingDemo />);
+    const trimTarget = trimHtml.match(/<p data-text-metric-target="text-box-trim:trim-start"[^>]*>/)?.[0];
+    const edgeTarget = edgeHtml.match(/<p data-text-metric-target="text-box-edge:text"[^>]*>/)?.[0];
+
+    expect(trimTarget?.includes("p:3x")).toEqual(false);
+    expect(trimTarget?.includes("border-width:")).toEqual(false);
+    expect(trimTarget?.includes("data-support")).toEqual(false);
+    expect(edgeTarget?.includes("p:3x")).toEqual(false);
+    expect(edgeTarget?.includes("border-width:")).toEqual(false);
+    expect(edgeTarget?.includes("data-support")).toEqual(false);
+    expect(inlineSizingHtml.includes('data-inline-sizing-target="inline-sizing:stretch" class="inline-sizing:stretch d:inline')).toEqual(true);
+  });
+
+  it("uses identical fixed-font metric samples and explains TeaCSS rhythm conversions", () => {
+    const lineFitHtml = renderToStaticMarkup(<LineFitEdgeDemo />);
+    const blockStepHtml = renderToStaticMarkup(<BlockStepSizeDemo />);
+    const lineHeightStepHtml = renderToStaticMarkup(<LineHeightStepDemo />);
+
+    expect(lineFitHtml.split("Ágypq").length - 1).toEqual(3);
+    expect(lineFitHtml.includes("font-family:sans font-size:[32px] line-height:[48px]")).toEqual(true);
+    expect(blockStepHtml.includes("block-step-size:6 rounds the outer height to a 1.5rem rhythm step")).toEqual(true);
+    expect(blockStepHtml.includes("there is no positive step interval for block-height rounding")).toEqual(true);
+    expect(lineHeightStepHtml.includes("line-height-step:6 rounds each line box to a 1.5rem rhythm step")).toEqual(true);
+  });
+
+  it("adds explicit language context to language-sensitive line breaking", () => {
+    const wordBreakHtml = renderToStaticMarkup(<WordBreakDemo />);
+    const lineBreakHtml = renderToStaticMarkup(<LineBreakDemo />);
+    const hyphenationHtml = renderToStaticMarkup(<HyphenateLimitZoneDemo />);
+    const initialLetterHtml = renderToStaticMarkup(<InitialLetterAlignDemo />);
+
+    expect(wordBreakHtml.includes('lang="ko"')).toEqual(true);
+    expect(/<p class="word-break:keep-all[^"]*" lang="ko">/.test(wordBreakHtml)).toEqual(true);
+    expect(wordBreakHtml.includes("한국어 문장의 줄바꿈을 유지합니다")).toEqual(true);
+    expect(wordBreakHtml.includes('lang="ja"')).toEqual(true);
+    expect(lineBreakHtml.includes('lang="ja"')).toEqual(true);
+    expect(hyphenationHtml.includes('lang="en"')).toEqual(true);
+    expect(initialLetterHtml.includes("形に合わせて和文の頭文字を配置します")).toEqual(true);
+  });
+
+  it("keeps Japanese typography samples in Japanese language context", () => {
+    const autospaceHtml = renderToStaticMarkup(<TextAutospaceDemo />);
+    const spacingTrimHtml = renderToStaticMarkup(<TextSpacingTrimDemo />);
+    const wordSpaceHtml = renderToStaticMarkup(<WordSpaceTransformDemo />);
+    const rubyAlignHtml = renderToStaticMarkup(<RubyAlignDemo />);
+
+    expect(autospaceHtml.includes("漢字ABC123、句読点")).toEqual(true);
+    expect(autospaceHtml.includes("漢字ABC123、punctuation")).toEqual(false);
+    expect(spacingTrimHtml.includes("「漢字」、句読点の間隔。")).toEqual(true);
+    expect(wordSpaceHtml.includes("漢字 語句 間隔")).toEqual(true);
+    expect(wordSpaceHtml.includes("漢字 word spacing")).toEqual(false);
+    expect(rubyAlignHtml.includes("東京<rt>とうきょう</rt>")).toEqual(true);
+    expect(rubyAlignHtml.includes("<rt>Tokyo</rt>")).toEqual(false);
+  });
+
+  it("puts wrap controls on inline targets with surrounding boundary text", () => {
+    const beforeHtml = renderToStaticMarkup(<WrapBeforeDemo />);
+    const afterHtml = renderToStaticMarkup(<WrapAfterDemo />);
+    const insideHtml = renderToStaticMarkup(<WrapInsideDemo />);
+
+    expect(beforeHtml.includes('data-inline-typography-target="wrap-before:avoid" class="wrap-before:avoid"')).toEqual(true);
+    expect(beforeHtml.includes('data-inline-typography-context="wrap-before:avoid"')).toEqual(true);
+    expect(afterHtml.includes('data-inline-typography-target="wrap-after:avoid" class="wrap-after:avoid"')).toEqual(true);
+    expect(insideHtml.includes('data-inline-typography-target="wrap-inside:avoid" class="wrap-inside:avoid"')).toEqual(true);
+  });
+
+  it("puts line-padding on an inline target with visible edge context", () => {
+    const html = renderToStaticMarkup(<LinePaddingDemo />);
+
+    expect(html.includes('data-inline-typography-context="line-padding:0.5em"')).toEqual(true);
+    expect(html.includes('data-inline-typography-target="line-padding:0.5em" class="line-padding:0.5em" lang="en"')).toEqual(true);
+    expect(html.includes("before [<span")).toEqual(true);
+    expect(html.includes("</span>] after")).toEqual(true);
+  });
+
+  it("teaches the correct last-line hyphenation semantics with live support metadata", () => {
+    const html = renderToStaticMarkup(<HyphenateLimitLastDemo />);
+
+    expect(html.includes("none imposes no restriction")).toEqual(true);
+    expect(html.includes("always protects the element&#x27;s last full line and every internal column, page, or spread boundary")).toEqual(true);
+    expect(html.includes("column protects column, page, and spread boundaries; page protects page and spread; spread protects spread only")).toEqual(true);
+    expect(html.includes("hyphenate-limit-last:always")).toEqual(true);
+    expect(html.includes("hyphenate-limit-last:column w:[300px] columns:2 gap-column:3x")).toEqual(true);
+    expect(html.includes('data-support-property="hyphenate-limit-last" data-support-value="always"')).toEqual(true);
+    expect(html.includes('lang="en"')).toEqual(true);
+  });
+
+  it("gives bidi and ruby controls the surrounding structure they need", () => {
+    const bidiHtml = renderToStaticMarkup(<UnicodeBidiDemo />);
+    const mergeHtml = renderToStaticMarkup(<RubyMergeDemo />);
+    const overhangHtml = renderToStaticMarkup(<RubyOverhangDemo />);
+    const positionHtml = renderToStaticMarkup(<RubyPositionDemo />);
+    const bidiContext = bidiHtml.match(/<p data-inline-typography-context="unicode-bidi:isolate direction:rtl"[^>]*>/)?.[0];
+    const bidiTarget = bidiHtml.match(/<span data-inline-typography-target="unicode-bidi:isolate direction:rtl"[^>]*>/)?.[0];
+
+    expect(bidiHtml.includes('data-inline-typography-context="unicode-bidi:isolate direction:rtl"')).toEqual(true);
+    expect(bidiHtml.includes('data-inline-typography-target="unicode-bidi:isolate direction:rtl" class="unicode-bidi:isolate direction:rtl"')).toEqual(true);
+    expect(bidiContext?.includes('lang="he"')).toEqual(false);
+    expect(bidiTarget?.includes('lang="he"')).toEqual(true);
+    expect(mergeHtml.includes('lang="ja"')).toEqual(true);
+    expect(mergeHtml.includes("東<rt>とう</rt>京<rt>きょう</rt>")).toEqual(true);
+    expect(overhangHtml.includes("前の文字<ruby>漢字<rt>かんじ</rt></ruby>後の文字")).toEqual(true);
+    expect(overhangHtml.includes("prevents annotations from extending into adjacent text")).toEqual(true);
+    expect(positionHtml.includes("漢<rt>かん</rt>")).toEqual(true);
+    expect(positionHtml.includes("two nested annotation levels")).toEqual(true);
+    expect(positionHtml.includes("<ruby><ruby>漢<rt>かん</rt></ruby><rt>文字</rt></ruby>")).toEqual(true);
+    expect(positionHtml.includes('data-support-property="ruby-position" data-support-value="alternate under"')).toEqual(true);
   });
 });

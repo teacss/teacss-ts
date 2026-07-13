@@ -1,12 +1,13 @@
 import type { ReactNode } from "react";
 import { DemoSection } from "../_shared/DemoCanvas";
 import { demoCompactFrameClassName, demoSampleGridClassName, LabeledSample } from "../_shared/DemoPrimitives";
-import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable } from "../_shared/generatedGuidance";
+import { type GeneratedGuidanceRow, type GeneratedVocabTable, supportedValueGuidance } from "../_shared/generatedGuidance";
 import { StandardGeneratedDemo } from "../_shared/StandardGeneratedSections";
+import { BrowserGatedCssNote, CssSupportStatus } from "../_shared/SupportNotes";
 import tables from "../_vocab/tables.generated.json";
 
 const textFrameClassName = `${demoCompactFrameClassName} box-sizing:border-box m:0`;
-const supportNoteClassName = "m-t:2x m-x:0 m-b:0 max-w:[640px] font-size:[13px] line-height:[1.5] text-color:[color-mix(in_oklab,currentColor_72%,transparent)]";
+const sampleSupportClassName = "d:flex flex-wrap:wrap gap:1x m-b:1x";
 const textTable = { ...tables.typography, ...tables.overflows, ...tables.decorations } as GeneratedVocabTable;
 
 type TextSample = {
@@ -16,21 +17,35 @@ type TextSample = {
   layoutClassName?: string;
   contextClassName?: string;
   dir?: "ltr" | "rtl";
+  lang?: string;
+  support?: {
+    property: string;
+    value: string;
+  };
 };
+
+function SampleSupport({ property, value }: { property: string; value: string }) {
+  return (
+    <span className={sampleSupportClassName}>
+      <CssSupportStatus property={property} value={value} />
+    </span>
+  );
+}
 
 function TextSamples({ samples }: { samples: readonly TextSample[] }) {
   return (
     <div className={demoSampleGridClassName}>
       {samples.map((sample) => (
         <LabeledSample key={sample.className} label={sample.className} className="min-w:0 max-w:full overflow-x:auto grid-columns:[minmax(0,1fr)]">
+          {sample.support ? <SampleSupport property={sample.support.property} value={sample.support.value} /> : null}
           {sample.contextClassName ? (
             <div className={sample.contextClassName}>
-              <p className={`${sample.sampleClassName ?? sample.className} ${sample.layoutClassName ?? "w:[260px] max-w:full"} ${textFrameClassName}`} data-text-sample={sample.className} dir={sample.dir}>
+              <p className={`${sample.sampleClassName ?? sample.className} ${sample.layoutClassName ?? "w:[260px] max-w:full"} ${textFrameClassName}`} data-text-sample={sample.className} dir={sample.dir} lang={sample.lang}>
                 {sample.children}
               </p>
             </div>
           ) : (
-            <p className={`${sample.sampleClassName ?? sample.className} ${sample.layoutClassName ?? "w:[260px] max-w:full"} ${textFrameClassName}`} data-text-sample={sample.className} dir={sample.dir}>
+            <p className={`${sample.sampleClassName ?? sample.className} ${sample.layoutClassName ?? "w:[260px] max-w:full"} ${textFrameClassName}`} data-text-sample={sample.className} dir={sample.dir} lang={sample.lang}>
               {sample.children}
             </p>
           )}
@@ -48,8 +63,8 @@ function colorGuidance(target: string, value: string) {
 }
 
 function textGuidance(property: string, value: string, className: string): ReactNode {
-  const cascade = cascadeGuidance(property, value);
-  if (cascade) return cascade;
+  const supportedValue = supportedValueGuidance(property, value);
+  if (supportedValue) return supportedValue;
 
   if (property === "text-align") {
     if (value === "left" || value === "center" || value === "right") return `Aligns inline text to the ${value} side of the box.`;
@@ -65,6 +80,7 @@ function textGuidance(property: string, value: string, className: string): React
   }
   if (property === "text-indent") {
     if (value === "px") return "Uses TeaCSS's 1px text-indent shortcut to move the first line inward.";
+    if (value === "1/2") return "Converts the TeaCSS fraction 1/2 to a 50% first-line indent.";
     if (/^-?\d+(\.\d+)?$/.test(value)) return `Uses TeaCSS's quarter-rem spacing step, so ${className} moves the first line by ${Number(value) / 4}rem.`;
     return `Sets the first-line indent to ${value}.`;
   }
@@ -234,14 +250,6 @@ function TextCanvas({
   );
 }
 
-function BrowserGatedNote({ children }: { children: ReactNode }) {
-  return (
-    <p className={supportNoteClassName} data-support="browser-gated">
-      {children}
-    </p>
-  );
-}
-
 const wrapComparisonText = "A well-composed heading needs enough words to wrap into several readable lines without leaving a lonely final word.";
 const overflowReferenceProps = {
   exampleTitleForSection: (label: string) => label,
@@ -276,8 +284,8 @@ const textAlignSamples = [
   { className: "text-align:justify", children: "Justified text spreads words so full lines reach both sides.", layoutClassName: "w:[220px] max-w:full" },
   { className: "text-align:start", children: "In RTL text, start is the right edge", dir: "rtl" },
   { className: "text-align:end", children: "In RTL text, end is the left edge", dir: "rtl" },
-  { className: "text-align:match-parent", children: "This child resolves the parent's right alignment", contextClassName: "text-align:right" },
-  { className: "text-align:justify-all", children: "Justifies every line when supported", layoutClassName: "w:[220px] max-w:full" },
+  { className: "text-align:match-parent", children: "This child resolves the parent's right alignment", contextClassName: "text-align:right", support: { property: "text-align", value: "match-parent" } },
+  { className: "text-align:justify-all", children: "Justifies every line when supported", layoutClassName: "w:[220px] max-w:full", support: { property: "text-align", value: "justify-all" } },
 ] as const;
 
 const textTransformSamples = [
@@ -286,8 +294,8 @@ const textTransformSamples = [
   { className: "text-transform:lowercase", children: "LOWERCASE ME" },
   { className: "text-transform:capitalize", children: "capitalize each word" },
   { className: "text-transform:normalcase", children: "Alias for none" },
-  { className: "text-transform:full-width", children: "Latin 123 kana" },
-  { className: "text-transform:full-size-kana", children: "ぁぃぅぇぉ" },
+  { className: "text-transform:full-width", children: "日本語ABC123", lang: "ja", support: { property: "text-transform", value: "full-width" } },
+  { className: "text-transform:full-size-kana", children: "ぁぃぅぇぉ", lang: "ja", support: { property: "text-transform", value: "full-size-kana" } },
 ] as const;
 
 const textWrapSamples = [
@@ -300,12 +308,12 @@ const textWrapSamples = [
 
 type TextDemoSample = TextSample;
 
-function DecorationPropertyDemo({ title, intro, note, samples, supportNote }: { title: string; intro: ReactNode; note: ReactNode; samples: readonly TextDemoSample[]; supportNote?: ReactNode }) {
+function DecorationPropertyDemo({ title, intro, note, samples, supportValue }: { title: string; intro: ReactNode; note: ReactNode; samples: readonly TextDemoSample[]; supportValue?: string }) {
   return (
     <TextCanvas title={title} intro={intro} property={title} label={`${title}:`} note={note}>
       <DemoSection label={`${title}:`} note={note}>
         <TextSamples samples={samples} />
-        {supportNote ? <BrowserGatedNote>{supportNote}</BrowserGatedNote> : null}
+        {supportValue ? <BrowserGatedCssNote property={title} value={supportValue} /> : null}
       </DemoSection>
     </TextCanvas>
   );
@@ -325,7 +333,7 @@ export function TextAlignDemo() {
     >
       <DemoSection label="text-align:" note="left/center/right pick physical edges; start/end follow writing direction; justify spreads words so full lines touch both sides.">
         <TextSamples samples={textAlignSamples} />
-        <BrowserGatedNote>Browser-gated reference: CSS.supports("text-align", "justify-all") may be false, so unsupported browsers compute a fallback instead of proving every-line justification visually.</BrowserGatedNote>
+        <BrowserGatedCssNote property="text-align" value="justify-all" effect="guaranteed every-line justification" />
       </DemoSection>
     </TextCanvas>
   );
@@ -336,7 +344,7 @@ export function TextTransformDemo() {
     <TextCanvas title="text-transform" intro="Changes the case of the rendered text without altering the source." property="text-transform" label="text-transform:" note="Use these values for visual casing only; the DOM text stays exactly as authored.">
       <DemoSection label="text-transform:" note="Use this for visual casing only: the DOM text stays the same, while the browser changes how it is painted.">
         <TextSamples samples={textTransformSamples} />
-        <BrowserGatedNote>Browser-gated reference: CSS.supports("text-transform", "full-width") and CSS.supports("text-transform", "full-size-kana") may be false, so those rows keep the real classes visible while documenting fallback behavior.</BrowserGatedNote>
+        <BrowserGatedCssNote property="text-transform" value="full-size-kana" effect="a guaranteed live kana transformation" />
       </DemoSection>
     </TextCanvas>
   );
@@ -393,11 +401,11 @@ export function TextOverflowDemo() {
 export function TextColorDemo() {
   return (
     <TextCanvas title="text-color" intro="Sets the text fill — any palette token works; see the Colors story for the full scale." property="text-color" label="text-color:" note="Use palette colors for text color; currentColor keeps icon/text systems inheritable.">
-      <DemoSection label="text-color:red-500" note="A palette token as the text color.">
-        <p className={`text-color:red-500 ${textFrameClassName}`}>red text</p>
+      <DemoSection label="text-color:red-900" note="A darker palette step keeps ordinary text readable on this light preview background.">
+        <p className={`text-color:red-900 ${textFrameClassName}`}>red text</p>
       </DemoSection>
-      <DemoSection label="text-color:green-600" note="Any palette token works as a text color.">
-        <p className={`text-color:green-600 ${textFrameClassName}`}>green text</p>
+      <DemoSection label="text-color:green-900" note="Choose a palette step with enough contrast for the text size and background.">
+        <p className={`text-color:green-900 ${textFrameClassName}`}>green text</p>
       </DemoSection>
       <DemoSection label="text-color:current" note="Inherits the surrounding currentColor.">
         <p className={`text-color:current ${textFrameClassName}`}>current color text</p>
@@ -481,6 +489,7 @@ export function TextDecorationSkipBoxDemo() {
         {
           className: "decoration-skip-box:all",
           sampleClassName: "decoration-line:underline decoration-skip-box:all",
+          support: { property: "text-decoration-skip-box", value: "all" },
           children: (
             <>
               decoration crosses <span className="d:inline-block p-x:1x bg-color:[color-mix(in_oklab,currentColor_12%,transparent)]">atomic box</span> after
@@ -490,6 +499,7 @@ export function TextDecorationSkipBoxDemo() {
         {
           className: "decoration-skip-box:none",
           sampleClassName: "decoration-line:underline decoration-skip-box:none",
+          support: { property: "text-decoration-skip-box", value: "none" },
           children: (
             <>
               decoration crosses <span className="d:inline-block p-x:1x bg-color:[color-mix(in_oklab,currentColor_12%,transparent)]">atomic box</span> after
@@ -497,7 +507,7 @@ export function TextDecorationSkipBoxDemo() {
           ),
         },
       ]}
-      supportNote={'Browser-gated reference: CSS.supports("text-decoration-skip-box", "all") may be false. The examples keep the real property classes and an actual inline atomic box visible without simulating a result.'}
+      supportValue="all"
     />
   );
 }
@@ -509,10 +519,10 @@ export function TextDecorationSkipInsetDemo() {
       intro="Controls inset-related skipping behavior for text decoration lines."
       note="Use auto for browser-selected behavior or none to disable inset skipping."
       samples={[
-        { className: "decoration-skip-inset:auto", sampleClassName: "decoration-line:underline decoration-skip-inset:auto", children: "auto inset skip" },
-        { className: "decoration-skip-inset:none", sampleClassName: "decoration-line:underline decoration-skip-inset:none", children: "no inset skip" },
+        { className: "decoration-skip-inset:auto", sampleClassName: "decoration-line:underline decoration-skip-inset:auto", children: "auto inset skip", support: { property: "text-decoration-skip-inset", value: "auto" } },
+        { className: "decoration-skip-inset:none", sampleClassName: "decoration-line:underline decoration-skip-inset:none", children: "no inset skip", support: { property: "text-decoration-skip-inset", value: "none" } },
       ]}
-      supportNote="Browser-gated reference: text-decoration-skip-inset is draft-oriented; emitted CSS remains the source of truth."
+      supportValue="auto"
     />
   );
 }
@@ -524,11 +534,16 @@ export function TextDecorationSkipSelfDemo() {
       intro="Controls whether decoration lines crossing this element should skip this element's own underline, overline, or line-through area."
       note="Use skip-* values for targeted self-skipping, no-skip to draw through, or bracket syntax to combine skip categories."
       samples={[
-        { className: "decoration-skip-self:auto", sampleClassName: "decoration-line:underline decoration-skip-self:auto", children: "auto" },
-        { className: "decoration-skip-self:skip-underline", sampleClassName: "decoration-line:underline decoration-skip-self:skip-underline", children: "skip underline" },
-        { className: "decoration-skip-self:[skip-underline_skip-overline]", sampleClassName: "decoration-line:underline decoration-skip-self:[skip-underline_skip-overline]", children: "combined" },
+        { className: "decoration-skip-self:auto", sampleClassName: "decoration-line:underline decoration-skip-self:auto", children: "auto", support: { property: "text-decoration-skip-self", value: "auto" } },
+        { className: "decoration-skip-self:skip-underline", sampleClassName: "decoration-line:underline decoration-skip-self:skip-underline", children: "skip underline", support: { property: "text-decoration-skip-self", value: "skip-underline" } },
+        {
+          className: "decoration-skip-self:[skip-underline_skip-overline]",
+          sampleClassName: "decoration-line:underline decoration-skip-self:[skip-underline_skip-overline]",
+          children: "combined",
+          support: { property: "text-decoration-skip-self", value: "skip-underline skip-overline" },
+        },
       ]}
-      supportNote="Browser-gated reference: self-skipping is not a common production CSS surface yet; examples keep the generated tokens learnable."
+      supportValue="skip-underline"
     />
   );
 }
@@ -540,11 +555,16 @@ export function TextDecorationSkipSpacesDemo() {
       intro="Controls whether decoration lines draw through spaces at the start, end, or across the full text run."
       note="Use all to skip spaces throughout the run, start/end for edge spaces, and bracket syntax to combine start and end."
       samples={[
-        { className: "decoration-skip-spaces:none", sampleClassName: "decoration-line:underline decoration-skip-spaces:none white-space:pre", children: " spaces stay decorated " },
-        { className: "decoration-skip-spaces:all", sampleClassName: "decoration-line:underline decoration-skip-spaces:all white-space:pre", children: " spaces may skip " },
-        { className: "decoration-skip-spaces:[start_end]", sampleClassName: "decoration-line:underline decoration-skip-spaces:[start_end] white-space:pre", children: " edge spaces " },
+        { className: "decoration-skip-spaces:none", sampleClassName: "decoration-line:underline decoration-skip-spaces:none white-space:pre", children: " spaces stay decorated ", support: { property: "text-decoration-skip-spaces", value: "none" } },
+        { className: "decoration-skip-spaces:all", sampleClassName: "decoration-line:underline decoration-skip-spaces:all white-space:pre", children: " spaces may skip ", support: { property: "text-decoration-skip-spaces", value: "all" } },
+        {
+          className: "decoration-skip-spaces:[start_end]",
+          sampleClassName: "decoration-line:underline decoration-skip-spaces:[start_end] white-space:pre",
+          children: " edge spaces ",
+          support: { property: "text-decoration-skip-spaces", value: "start end" },
+        },
       ]}
-      supportNote="Browser-gated reference: space skipping support varies; inspect the token CSS for exact emitted declarations."
+      supportValue="all"
     />
   );
 }
@@ -556,11 +576,18 @@ export function TextUnderlinePositionDemo() {
       intro="Places the underline relative to the text baseline or vertical writing side."
       note="Use under for readable underlines beneath complex scripts, and left/right for vertical writing modes."
       samples={[
-        { className: "underline-position:auto", sampleClassName: "decoration-line:underline underline-position:auto", children: "auto underline" },
-        { className: "underline-position:under", sampleClassName: "decoration-line:underline underline-position:under", children: "under text" },
-        { className: "underline-position:[under_left]", sampleClassName: "decoration-line:underline underline-position:[under_left]", children: "vertical underline beside 縦書き", layoutClassName: "writing-mode:vertical-rl h:[140px]" },
+        { className: "underline-position:auto", sampleClassName: "decoration-line:underline underline-position:auto", children: "auto underline", support: { property: "text-underline-position", value: "auto" } },
+        { className: "underline-position:under", sampleClassName: "decoration-line:underline underline-position:under", children: "under text", support: { property: "text-underline-position", value: "under" } },
+        {
+          className: "underline-position:[under_left]",
+          sampleClassName: "decoration-line:underline underline-position:[under_left]",
+          children: "縦書きの下線位置",
+          layoutClassName: "writing-mode:vertical-rl h:[140px]",
+          lang: "ja",
+          support: { property: "text-underline-position", value: "under left" },
+        },
       ]}
-      supportNote="Browser-gated reference: combined underline-position keywords have uneven support. The vertical writing context keeps the real class visible without drawing a substitute underline."
+      supportValue="under left"
     />
   );
 }
@@ -607,11 +634,24 @@ export function TextOrientationDemo() {
   return (
     <TextCanvas title="text-orientation" intro="Sets how characters sit within a vertical writing mode." property="text-orientation" label="text-orientation:" note="These values only become visible in a vertical writing mode such as vertical-rl.">
       <DemoSection label="text-orientation:mixed" note="Rotates Latin glyphs sideways, keeps CJK upright (the default).">
-        <p className={`text-orientation:mixed writing-mode:vertical-rl h:[140px] ${textFrameClassName}`}>mixed 縦書き text</p>
+        <SampleSupport property="text-orientation" value="mixed" />
+        <p lang="ja" className={`text-orientation:mixed writing-mode:vertical-rl h:[140px] ${textFrameClassName}`}>
+          縦書きABC123
+        </p>
       </DemoSection>
       <DemoSection label="text-orientation:upright" note="Holds every glyph upright in a vertical-rl flow.">
-        <p className={`text-orientation:upright writing-mode:vertical-rl h:[140px] ${textFrameClassName}`}>upright text</p>
+        <SampleSupport property="text-orientation" value="upright" />
+        <p lang="ja" className={`text-orientation:upright writing-mode:vertical-rl h:[140px] ${textFrameClassName}`}>
+          縦書きABC123
+        </p>
       </DemoSection>
+      <DemoSection label="text-orientation:use-glyph-orientation" note="Uses the legacy SVG glyph-orientation properties where a browser still implements this value.">
+        <SampleSupport property="text-orientation" value="use-glyph-orientation" />
+        <p lang="ja" className={`text-orientation:use-glyph-orientation writing-mode:vertical-rl h:[140px] ${textFrameClassName}`}>
+          縦書きABC123
+        </p>
+      </DemoSection>
+      <BrowserGatedCssNote property="text-orientation" value="use-glyph-orientation" effect="a guaranteed legacy glyph-orientation result" />
     </TextCanvas>
   );
 }
@@ -684,11 +724,16 @@ export function TextEmphasisSkipDemo() {
       intro="Controls which characters should not receive emphasis marks."
       note="Use spaces, punctuation, symbols, and narrow to keep emphasis marks away from categories that would clutter the line."
       samples={[
-        { className: "emphasis-skip:spaces", sampleClassName: "emphasis-style:dot emphasis-skip:spaces", children: "marks skip spaces" },
-        { className: "emphasis-skip:punctuation", sampleClassName: "emphasis-style:dot emphasis-skip:punctuation", children: "marks, skip punctuation." },
-        { className: "emphasis-skip:[spaces_punctuation]", sampleClassName: "emphasis-style:dot emphasis-skip:[spaces_punctuation]", children: "combined skip, here." },
+        { className: "emphasis-skip:spaces", sampleClassName: "emphasis-style:dot emphasis-skip:spaces", children: "marks skip spaces", support: { property: "text-emphasis-skip", value: "spaces" } },
+        { className: "emphasis-skip:punctuation", sampleClassName: "emphasis-style:dot emphasis-skip:punctuation", children: "marks, skip punctuation.", support: { property: "text-emphasis-skip", value: "punctuation" } },
+        {
+          className: "emphasis-skip:[spaces_punctuation]",
+          sampleClassName: "emphasis-style:dot emphasis-skip:[spaces_punctuation]",
+          children: "combined skip, here.",
+          support: { property: "text-emphasis-skip", value: "spaces punctuation" },
+        },
       ]}
-      supportNote="Browser-gated reference: emphasis skip behavior depends on CSS Text support, but the token surface remains explicit."
+      supportValue="spaces"
     />
   );
 }
@@ -739,7 +784,7 @@ export function TextStrokeColorDemo() {
   return (
     <TextCanvas title="text-stroke-color" intro="Tints the outline drawn around each glyph." property="text-stroke-color" label="text-stroke-color:" note="Stroke color affects the glyph outline; pair it with a non-zero text-stroke-width.">
       <DemoSection label="text-stroke-color:teal-500" note="A palette token colors the glyph outline.">
-        <p className={`text-stroke-width:2 text-stroke-color:teal-500 font-size:[40px] font-weight:[800] ${textFrameClassName}`}>VIOLET</p>
+        <p className={`text-stroke-width:2 text-stroke-color:teal-500 font-size:[40px] font-weight:[800] ${textFrameClassName}`}>TEAL</p>
       </DemoSection>
       <DemoSection label="text-stroke-color:red-500" note="Any palette token works.">
         <p className={`text-stroke-width:2 text-stroke-color:red-500 font-size:[40px] font-weight:[800] ${textFrameClassName}`}>RED</p>
@@ -762,10 +807,14 @@ export function TextJustifyDemo() {
   return (
     <TextCanvas title="text-justify" intro="Selects the justification algorithm used when text-align:justify is in effect." property="text-justify" label="text-justify:" note="This only matters when text-align:justify is active; otherwise there is no extra line filling to tune.">
       <DemoSection label="text-justify:inter-word" note="Distributes extra space between words (default for Latin text).">
-        <p className={`text-align:justify text-justify:inter-word w:[220px] max-w:full ${textFrameClassName}`}>Justified copy spreads the spaces between words to fill each line.</p>
+        <p lang="en" className={`text-align:justify text-justify:inter-word w:[220px] max-w:full ${textFrameClassName}`}>
+          Justified copy spreads the spaces between words to fill each line.
+        </p>
       </DemoSection>
       <DemoSection label="text-justify:none" note="Disables justification spacing entirely.">
-        <p className={`text-align:justify text-justify:none w:[220px] max-w:full ${textFrameClassName}`}>Justified copy spreads the spaces between words to fill each line.</p>
+        <p lang="en" className={`text-align:justify text-justify:none w:[220px] max-w:full ${textFrameClassName}`}>
+          Justified copy spreads the spaces between words to fill each line.
+        </p>
       </DemoSection>
     </TextCanvas>
   );
@@ -801,12 +850,14 @@ export function TextWrapStyleDemo() {
   return (
     <TextCanvas title="text-wrap-style" intro="How wrapping balances line lengths — balance evens ragged lines, pretty improves the last few." property="text-wrap-style" label="text-wrap-style:" note="This is the quality half of text-wrap; it only matters when wrapping is allowed.">
       <DemoSection label="text-wrap-style:balance" note="Evens out the length of each wrapped line (best for short headings).">
+        <SampleSupport property="text-wrap-style" value="balance" />
         <p className={`text-wrap-style:balance w:[260px] max-w:full ${textFrameClassName}`}>{wrapComparisonText}</p>
       </DemoSection>
       <DemoSection label="text-wrap-style:pretty" note="Tunes the last lines to avoid orphans in longer copy.">
+        <SampleSupport property="text-wrap-style" value="pretty" />
         <p className={`text-wrap-style:pretty w:[260px] max-w:full ${textFrameClassName}`}>{wrapComparisonText}</p>
       </DemoSection>
-      <BrowserGatedNote>Browser-gated reference: CSS.supports("text-wrap-style", "pretty") may vary by browser. These previews keep the real classes visible and rely on computed CSS instead of simulating balanced line breaks.</BrowserGatedNote>
+      <BrowserGatedCssNote property="text-wrap-style" value="pretty" effect="identical wrapping quality across browsers" />
     </TextCanvas>
   );
 }

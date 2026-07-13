@@ -2746,6 +2746,8 @@ Group order:
 | `text-align:end` | `text-align:end;` |
 | `text-align:match-parent` | `text-align:match-parent;` |
 | `text-align:justify-all` | `text-align:justify-all;` |
+| `text-align:[center]` | `text-align:center;` |
+| … | Storybook 展示剩余 6 条生成示例 |
 
 ### text-align-last
 
@@ -2760,7 +2762,7 @@ Group order:
 | `text-align-last:justify` | `text-align-last:justify;` |
 | `text-align-last:inherit` | `text-align-last:inherit;` |
 | `text-align-last:initial` | `text-align-last:initial;` |
-| … | Storybook 展示剩余 3 条生成示例 |
+| … | Storybook 展示剩余 5 条生成示例 |
 
 ### text-align-all
 
@@ -2775,7 +2777,7 @@ Group order:
 | `text-align-all:match-parent` | `text-align-all:match-parent;` |
 | `text-align-all:inherit` | `text-align-all:inherit;` |
 | `text-align-all:initial` | `text-align-all:initial;` |
-| … | Storybook 展示剩余 3 条生成示例 |
+| … | Storybook 展示剩余 5 条生成示例 |
 
 ### text-group-align
 
@@ -2790,7 +2792,7 @@ Group order:
 | `text-group-align:inherit` | `text-group-align:inherit;` |
 | `text-group-align:initial` | `text-group-align:initial;` |
 | `text-group-align:revert` | `text-group-align:revert;` |
-| … | Storybook 展示剩余 2 条生成示例 |
+| … | Storybook 展示剩余 4 条生成示例 |
 
 ### text-justify
 
@@ -2805,18 +2807,29 @@ Group order:
 | `text-justify:revert` | `text-justify:revert;` |
 | `text-justify:revert-layer` | `text-justify:revert-layer;` |
 | `text-justify:unset` | `text-justify:unset;` |
+| … | Storybook 展示剩余 2 条生成示例 |
 
 ### text-indent
 
 | 名称 | 结果 |
 |---|---|
 | `text-indent:px` | `text-indent:1px;` |
+| `text-indent:2` | `text-indent:0.5rem;` |
+| `text-indent:8` | `text-indent:2rem;` |
+| `text-indent:16` | `text-indent:4rem;` |
+| `text-indent:50%` | `text-indent:50%;` |
+| `text-indent:1/2` | `text-indent:50%;` |
+| `text-indent:[2em]` | `text-indent:2em;` |
+| `text-indent:[2em_hanging]` | `text-indent:2em hanging;` |
+| `text-indent:[2em_each-line]` | `text-indent:2em each-line;` |
+| … | Storybook 展示剩余 6 条生成示例 |
 
 ### line-height
 
 | 名称 | 结果 |
 |---|---|
 | `line-height:none` | `line-height:1;` |
+| `line-height:normal` | `line-height:normal;` |
 | `line-height:1x` | `line-height:var(--line-height-1x);` |
 | `line-height:2x` | `line-height:var(--line-height-2x);` |
 | `line-height:3x` | `line-height:var(--line-height-3x);` |
@@ -2824,8 +2837,7 @@ Group order:
 | `line-height:5x` | `line-height:var(--line-height-5x);` |
 | `line-height:6x` | `line-height:var(--line-height-6x);` |
 | `line-height:7x` | `line-height:var(--line-height-7x);` |
-| `line-height:8x` | `line-height:var(--line-height-8x);` |
-| … | Storybook 展示剩余 1 条生成示例 |
+| … | Storybook 展示剩余 12 条生成示例 |
 
 ### initial-letter
 
@@ -2836,6 +2848,11 @@ Group order:
 | `initial-letter:2` | `initial-letter:2;` |
 | `initial-letter:3` | `initial-letter:3;` |
 | `initial-letter:[2_1]` | `initial-letter:2 1;` |
+| `initial-letter:$initialLetter` | `initial-letter:var(--initialLetter);` |
+| `initial-letter:inherit` | `initial-letter:inherit;` |
+| `initial-letter:initial` | `initial-letter:initial;` |
+| `initial-letter:revert` | `initial-letter:revert;` |
+| … | Storybook 展示剩余 2 条生成示例 |
 
 ### initial-letter-align
 
@@ -2850,7 +2867,7 @@ Group order:
 | `initial-letter-align:initial` | `initial-letter-align:initial;` |
 | `initial-letter-align:revert` | `initial-letter-align:revert;` |
 | `initial-letter-align:revert-layer` | `initial-letter-align:revert-layer;` |
-| … | Storybook 展示剩余 2 条生成示例 |
+| … | Storybook 展示剩余 3 条生成示例 |
 
 ### initial-letter-wrap
 
@@ -2865,7 +2882,7 @@ Group order:
 | `initial-letter-wrap:revert` | `initial-letter-wrap:revert;` |
 | `initial-letter-wrap:revert-layer` | `initial-letter-wrap:revert-layer;` |
 | `initial-letter-wrap:unset` | `initial-letter-wrap:unset;` |
-| … | Storybook 展示剩余 2 条生成示例 |
+| … | Storybook 展示剩余 3 条生成示例 |
 
 ### text-box-trim
 
@@ -2880,6 +2897,7 @@ Group order:
 | `text-box-trim:revert` | `text-box-trim:revert;` |
 | `text-box-trim:revert-layer` | `text-box-trim:revert-layer;` |
 | `text-box-trim:unset` | `text-box-trim:unset;` |
+| … | Storybook 展示剩余 2 条生成示例 |
 
 ### text-box-edge
 
@@ -2894,7 +2912,7 @@ Group order:
 | `text-box-edge:revert` | `text-box-edge:revert;` |
 | `text-box-edge:revert-layer` | `text-box-edge:revert-layer;` |
 | `text-box-edge:unset` | `text-box-edge:unset;` |
-| … | Storybook 展示剩余 1 条生成示例 |
+| … | Storybook 展示剩余 2 条生成示例 |
 
 ### text-wrap
 
@@ -2905,6 +2923,11 @@ Group order:
 | `text-wrap:balance` | `text-wrap:balance;` |
 | `text-wrap:pretty` | `text-wrap:pretty;` |
 | `text-wrap:stable` | `text-wrap:stable;` |
+| `text-wrap:[balance]` | `text-wrap:balance;` |
+| `text-wrap:$wrap` | `text-wrap:var(--wrap);` |
+| `text-wrap:inherit` | `text-wrap:inherit;` |
+| `text-wrap:initial` | `text-wrap:initial;` |
+| … | Storybook 展示剩余 3 条生成示例 |
 
 ### text-wrap-mode
 
@@ -2917,6 +2940,8 @@ Group order:
 | `text-wrap-mode:revert` | `text-wrap-mode:revert;` |
 | `text-wrap-mode:revert-layer` | `text-wrap-mode:revert-layer;` |
 | `text-wrap-mode:unset` | `text-wrap-mode:unset;` |
+| `text-wrap-mode:[nowrap]` | `text-wrap-mode:nowrap;` |
+| `text-wrap-mode:$wrapMode` | `text-wrap-mode:var(--wrapMode);` |
 
 ### text-wrap-style
 
@@ -2931,6 +2956,7 @@ Group order:
 | `text-wrap-style:revert` | `text-wrap-style:revert;` |
 | `text-wrap-style:revert-layer` | `text-wrap-style:revert-layer;` |
 | `text-wrap-style:unset` | `text-wrap-style:unset;` |
+| … | Storybook 展示剩余 2 条生成示例 |
 
 ### white-space
 
@@ -2942,6 +2968,10 @@ Group order:
 | `white-space:pre-line` | `white-space:pre-line;` |
 | `white-space:pre-wrap` | `white-space:pre-wrap;` |
 | `white-space:break-spaces` | `white-space:break-spaces;` |
+| `white-space:[pre]` | `white-space:pre;` |
+| `white-space:$whiteSpace` | `white-space:var(--whiteSpace);` |
+| `white-space:inherit` | `white-space:inherit;` |
+| … | Storybook 展示剩余 4 条生成示例 |
 
 ### white-space-collapse
 
@@ -2956,7 +2986,7 @@ Group order:
 | `white-space-collapse:inherit` | `white-space-collapse:inherit;` |
 | `white-space-collapse:initial` | `white-space-collapse:initial;` |
 | `white-space-collapse:revert` | `white-space-collapse:revert;` |
-| … | Storybook 展示剩余 2 条生成示例 |
+| … | Storybook 展示剩余 4 条生成示例 |
 
 ### white-space-trim
 
@@ -2971,7 +3001,7 @@ Group order:
 | `white-space-trim:revert` | `white-space-trim:revert;` |
 | `white-space-trim:revert-layer` | `white-space-trim:revert-layer;` |
 | `white-space-trim:unset` | `white-space-trim:unset;` |
-| … | Storybook 展示剩余 1 条生成示例 |
+| … | Storybook 展示剩余 2 条生成示例 |
 
 ### wrap-before
 
@@ -2986,7 +3016,7 @@ Group order:
 | `wrap-before:inherit` | `wrap-before:inherit;` |
 | `wrap-before:initial` | `wrap-before:initial;` |
 | `wrap-before:revert` | `wrap-before:revert;` |
-| … | Storybook 展示剩余 3 条生成示例 |
+| … | Storybook 展示剩余 4 条生成示例 |
 
 ### wrap-after
 
@@ -3001,7 +3031,7 @@ Group order:
 | `wrap-after:inherit` | `wrap-after:inherit;` |
 | `wrap-after:initial` | `wrap-after:initial;` |
 | `wrap-after:revert` | `wrap-after:revert;` |
-| … | Storybook 展示剩余 3 条生成示例 |
+| … | Storybook 展示剩余 4 条生成示例 |
 
 ### wrap-inside
 
@@ -3014,6 +3044,8 @@ Group order:
 | `wrap-inside:revert` | `wrap-inside:revert;` |
 | `wrap-inside:revert-layer` | `wrap-inside:revert-layer;` |
 | `wrap-inside:unset` | `wrap-inside:unset;` |
+| `wrap-inside:[avoid]` | `wrap-inside:avoid;` |
+| `wrap-inside:$wrapInside` | `wrap-inside:var(--wrapInside);` |
 
 ### line-break
 
@@ -3028,7 +3060,7 @@ Group order:
 | `line-break:initial` | `line-break:initial;` |
 | `line-break:revert` | `line-break:revert;` |
 | `line-break:revert-layer` | `line-break:revert-layer;` |
-| … | Storybook 展示剩余 1 条生成示例 |
+| … | Storybook 展示剩余 3 条生成示例 |
 
 ### overflow-wrap
 
@@ -3038,6 +3070,12 @@ Group order:
 | `overflow-wrap:break-word` | `overflow-wrap:break-word;` |
 | `overflow-wrap:anywhere` | `overflow-wrap:anywhere;` |
 | `overflow-wrap:break` | `overflow-wrap:break-word;` |
+| `overflow-wrap:[anywhere]` | `overflow-wrap:anywhere;` |
+| `overflow-wrap:$overflowWrap` | `overflow-wrap:var(--overflowWrap);` |
+| `overflow-wrap:inherit` | `overflow-wrap:inherit;` |
+| `overflow-wrap:initial` | `overflow-wrap:initial;` |
+| `overflow-wrap:revert` | `overflow-wrap:revert;` |
+| … | Storybook 展示剩余 2 条生成示例 |
 
 ### word-break
 
@@ -3050,6 +3088,9 @@ Group order:
 | `word-break:auto-phrase` | `word-break:auto-phrase;` |
 | `word-break:all` | `word-break:break-all;` |
 | `word-break:keep` | `word-break:keep-all;` |
+| `word-break:[break-all]` | `word-break:break-all;` |
+| `word-break:$wordBreak` | `word-break:var(--wordBreak);` |
+| … | Storybook 展示剩余 5 条生成示例 |
 
 ### text-color
 
@@ -3077,6 +3118,9 @@ Group order:
 | `text-transform:normalcase` | `text-transform:none;` |
 | `text-transform:full-width` | `text-transform:full-width;` |
 | `text-transform:full-size-kana` | `text-transform:full-size-kana;` |
+| `text-transform:[uppercase_full-width]` | `text-transform:uppercase full-width;` |
+| `text-transform:$transform` | `text-transform:var(--transform);` |
+| … | Storybook 展示剩余 5 条生成示例 |
 
 ### text-autospace
 
@@ -3091,7 +3135,7 @@ Group order:
 | `text-autospace:insert` | `text-autospace:insert;` |
 | `text-autospace:replace` | `text-autospace:replace;` |
 | `text-autospace:inherit` | `text-autospace:inherit;` |
-| … | Storybook 展示剩余 5 条生成示例 |
+| … | Storybook 展示剩余 6 条生成示例 |
 
 ### text-spacing
 
@@ -3106,7 +3150,7 @@ Group order:
 | `text-spacing:trim-both` | `text-spacing:trim-both;` |
 | `text-spacing:trim-all` | `text-spacing:trim-all;` |
 | `text-spacing:no-autospace` | `text-spacing:no-autospace;` |
-| … | Storybook 展示剩余 11 条生成示例 |
+| … | Storybook 展示剩余 12 条生成示例 |
 
 ### text-spacing-trim
 
@@ -3121,7 +3165,7 @@ Group order:
 | `text-spacing-trim:auto` | `text-spacing-trim:auto;` |
 | `text-spacing-trim:inherit` | `text-spacing-trim:inherit;` |
 | `text-spacing-trim:initial` | `text-spacing-trim:initial;` |
-| … | Storybook 展示剩余 3 条生成示例 |
+| … | Storybook 展示剩余 5 条生成示例 |
 
 ### letter-spacing
 
@@ -3136,7 +3180,7 @@ Group order:
 | `letter-spacing:7x` | `letter-spacing:var(--letter-spacing-7x);` |
 | `letter-spacing:8x` | `letter-spacing:var(--letter-spacing-8x);` |
 | `letter-spacing:9x` | `letter-spacing:var(--letter-spacing-9x);` |
-| … | Storybook 展示剩余 1 条生成示例 |
+| … | Storybook 展示剩余 12 条生成示例 |
 
 ### word-spacing
 
@@ -3151,6 +3195,7 @@ Group order:
 | `word-spacing:7x` | `word-spacing:var(--word-spacing-7x);` |
 | `word-spacing:8x` | `word-spacing:var(--word-spacing-8x);` |
 | `word-spacing:9x` | `word-spacing:var(--word-spacing-9x);` |
+| … | Storybook 展示剩余 13 条生成示例 |
 
 ### word-space-transform
 
@@ -3165,7 +3210,7 @@ Group order:
 | `word-space-transform:revert` | `word-space-transform:revert;` |
 | `word-space-transform:revert-layer` | `word-space-transform:revert-layer;` |
 | `word-space-transform:unset` | `word-space-transform:unset;` |
-| … | Storybook 展示剩余 1 条生成示例 |
+| … | Storybook 展示剩余 2 条生成示例 |
 
 ### tab-size
 
@@ -3176,6 +3221,11 @@ Group order:
 | `tab-size:2` | `tab-size:2;` |
 | `tab-size:4` | `tab-size:4;` |
 | `tab-size:8` | `tab-size:8;` |
+| `tab-size:4px` | `tab-size:4px;` |
+| `tab-size:2em` | `tab-size:2em;` |
+| `tab-size:[4]` | `tab-size:4;` |
+| `tab-size:$tabSize` | `tab-size:var(--tabSize);` |
+| … | Storybook 展示剩余 5 条生成示例 |
 
 ### hyphens
 
@@ -3184,6 +3234,13 @@ Group order:
 | `hyphens:none` | `hyphens:none;` |
 | `hyphens:manual` | `hyphens:manual;` |
 | `hyphens:auto` | `hyphens:auto;` |
+| `hyphens:[manual]` | `hyphens:manual;` |
+| `hyphens:$hyphens` | `hyphens:var(--hyphens);` |
+| `hyphens:inherit` | `hyphens:inherit;` |
+| `hyphens:initial` | `hyphens:initial;` |
+| `hyphens:revert` | `hyphens:revert;` |
+| `hyphens:revert-layer` | `hyphens:revert-layer;` |
+| … | Storybook 展示剩余 1 条生成示例 |
 
 ### hyphenate-character
 
@@ -3191,6 +3248,11 @@ Group order:
 |---|---|
 | `hyphenate-character:auto` | `hyphenate-character:auto;` |
 | `hyphenate-character:$hy` | `hyphenate-character:var(--hy);` |
+| `hyphenate-character:inherit` | `hyphenate-character:inherit;` |
+| `hyphenate-character:initial` | `hyphenate-character:initial;` |
+| `hyphenate-character:revert` | `hyphenate-character:revert;` |
+| `hyphenate-character:revert-layer` | `hyphenate-character:revert-layer;` |
+| `hyphenate-character:unset` | `hyphenate-character:unset;` |
 
 ### hyphenate-limit-zone
 
@@ -3200,7 +3262,12 @@ Group order:
 | `hyphenate-limit-zone:2` | `hyphenate-limit-zone:2px;` |
 | `hyphenate-limit-zone:25%` | `hyphenate-limit-zone:25%;` |
 | `hyphenate-limit-zone:[4em]` | `hyphenate-limit-zone:4em;` |
-| `hyphenate-limit-zone:$x` | `hyphenate-limit-zone:var(--x);` |
+| `hyphenate-limit-zone:$zone` | `hyphenate-limit-zone:var(--zone);` |
+| `hyphenate-limit-zone:inherit` | `hyphenate-limit-zone:inherit;` |
+| `hyphenate-limit-zone:initial` | `hyphenate-limit-zone:initial;` |
+| `hyphenate-limit-zone:revert` | `hyphenate-limit-zone:revert;` |
+| `hyphenate-limit-zone:revert-layer` | `hyphenate-limit-zone:revert-layer;` |
+| … | Storybook 展示剩余 1 条生成示例 |
 
 ### hyphenate-limit-chars
 
@@ -3210,7 +3277,12 @@ Group order:
 | `hyphenate-limit-chars:2` | `hyphenate-limit-chars:2;` |
 | `hyphenate-limit-chars:6` | `hyphenate-limit-chars:6;` |
 | `hyphenate-limit-chars:[auto_3_4]` | `hyphenate-limit-chars:auto 3 4;` |
-| `hyphenate-limit-chars:$x` | `hyphenate-limit-chars:var(--x);` |
+| `hyphenate-limit-chars:$chars` | `hyphenate-limit-chars:var(--chars);` |
+| `hyphenate-limit-chars:inherit` | `hyphenate-limit-chars:inherit;` |
+| `hyphenate-limit-chars:initial` | `hyphenate-limit-chars:initial;` |
+| `hyphenate-limit-chars:revert` | `hyphenate-limit-chars:revert;` |
+| `hyphenate-limit-chars:revert-layer` | `hyphenate-limit-chars:revert-layer;` |
+| … | Storybook 展示剩余 1 条生成示例 |
 
 ### hyphenate-limit-lines
 
@@ -3219,7 +3291,12 @@ Group order:
 | `hyphenate-limit-lines:no-limit` | `hyphenate-limit-lines:no-limit;` |
 | `hyphenate-limit-lines:1` | `hyphenate-limit-lines:1;` |
 | `hyphenate-limit-lines:2` | `hyphenate-limit-lines:2;` |
-| `hyphenate-limit-lines:$x` | `hyphenate-limit-lines:var(--x);` |
+| `hyphenate-limit-lines:$lines` | `hyphenate-limit-lines:var(--lines);` |
+| `hyphenate-limit-lines:inherit` | `hyphenate-limit-lines:inherit;` |
+| `hyphenate-limit-lines:initial` | `hyphenate-limit-lines:initial;` |
+| `hyphenate-limit-lines:revert` | `hyphenate-limit-lines:revert;` |
+| `hyphenate-limit-lines:revert-layer` | `hyphenate-limit-lines:revert-layer;` |
+| `hyphenate-limit-lines:unset` | `hyphenate-limit-lines:unset;` |
 
 ### hyphenate-limit-last
 
@@ -3234,7 +3311,7 @@ Group order:
 | `hyphenate-limit-last:initial` | `hyphenate-limit-last:initial;` |
 | `hyphenate-limit-last:revert` | `hyphenate-limit-last:revert;` |
 | `hyphenate-limit-last:revert-layer` | `hyphenate-limit-last:revert-layer;` |
-| … | Storybook 展示剩余 1 条生成示例 |
+| … | Storybook 展示剩余 3 条生成示例 |
 
 ### vertical-align
 
@@ -3248,6 +3325,8 @@ Group order:
 | `vertical-align:middle` | `vertical-align:middle;` |
 | `vertical-align:top` | `vertical-align:top;` |
 | `vertical-align:bottom` | `vertical-align:bottom;` |
+| `vertical-align:10px` | `vertical-align:10px;` |
+| … | Storybook 展示剩余 9 条生成示例 |
 
 ### line-grid
 
@@ -3260,6 +3339,8 @@ Group order:
 | `line-grid:revert` | `line-grid:revert;` |
 | `line-grid:revert-layer` | `line-grid:revert-layer;` |
 | `line-grid:unset` | `line-grid:unset;` |
+| `line-grid:[create]` | `line-grid:create;` |
+| `line-grid:$grid` | `line-grid:var(--grid);` |
 
 ### line-snap
 
@@ -3273,6 +3354,8 @@ Group order:
 | `line-snap:revert` | `line-snap:revert;` |
 | `line-snap:revert-layer` | `line-snap:revert-layer;` |
 | `line-snap:unset` | `line-snap:unset;` |
+| `line-snap:[baseline]` | `line-snap:baseline;` |
+| … | Storybook 展示剩余 1 条生成示例 |
 
 ### line-fit-edge
 
@@ -3287,7 +3370,7 @@ Group order:
 | `line-fit-edge:revert` | `line-fit-edge:revert;` |
 | `line-fit-edge:revert-layer` | `line-fit-edge:revert-layer;` |
 | `line-fit-edge:unset` | `line-fit-edge:unset;` |
-| … | Storybook 展示剩余 1 条生成示例 |
+| … | Storybook 展示剩余 2 条生成示例 |
 
 ### line-padding
 
@@ -3297,7 +3380,12 @@ Group order:
 | `line-padding:2` | `line-padding:2px;` |
 | `line-padding:0.5em` | `line-padding:0.5em;` |
 | `line-padding:[0.5em]` | `line-padding:0.5em;` |
-| `line-padding:$x` | `line-padding:var(--x);` |
+| `line-padding:$linePadding` | `line-padding:var(--linePadding);` |
+| `line-padding:inherit` | `line-padding:inherit;` |
+| `line-padding:initial` | `line-padding:initial;` |
+| `line-padding:revert` | `line-padding:revert;` |
+| `line-padding:revert-layer` | `line-padding:revert-layer;` |
+| … | Storybook 展示剩余 1 条生成示例 |
 
 ### line-height-step
 
@@ -3327,7 +3415,7 @@ Group order:
 | `box-snap:inherit` | `box-snap:inherit;` |
 | `box-snap:initial` | `box-snap:initial;` |
 | `box-snap:revert` | `box-snap:revert;` |
-| … | Storybook 展示剩余 2 条生成示例 |
+| … | Storybook 展示剩余 4 条生成示例 |
 
 ### baseline-source
 
@@ -3341,6 +3429,8 @@ Group order:
 | `baseline-source:revert` | `baseline-source:revert;` |
 | `baseline-source:revert-layer` | `baseline-source:revert-layer;` |
 | `baseline-source:unset` | `baseline-source:unset;` |
+| `baseline-source:[first]` | `baseline-source:first;` |
+| … | Storybook 展示剩余 1 条生成示例 |
 
 ### baseline-shift
 
@@ -3355,7 +3445,7 @@ Group order:
 | `baseline-shift:initial` | `baseline-shift:initial;` |
 | `baseline-shift:revert` | `baseline-shift:revert;` |
 | `baseline-shift:revert-layer` | `baseline-shift:revert-layer;` |
-| … | Storybook 展示剩余 4 条生成示例 |
+| … | Storybook 展示剩余 6 条生成示例 |
 
 ### dominant-baseline
 
@@ -3370,7 +3460,7 @@ Group order:
 | `dominant-baseline:mathematical` | `dominant-baseline:mathematical;` |
 | `dominant-baseline:hanging` | `dominant-baseline:hanging;` |
 | `dominant-baseline:text-top` | `dominant-baseline:text-top;` |
-| … | Storybook 展示剩余 5 条生成示例 |
+| … | Storybook 展示剩余 7 条生成示例 |
 
 ### alignment-baseline
 
@@ -3385,7 +3475,7 @@ Group order:
 | `alignment-baseline:mathematical` | `alignment-baseline:mathematical;` |
 | `alignment-baseline:text-top` | `alignment-baseline:text-top;` |
 | `alignment-baseline:inherit` | `alignment-baseline:inherit;` |
-| … | Storybook 展示剩余 5 条生成示例 |
+| … | Storybook 展示剩余 6 条生成示例 |
 
 ### block-step
 
@@ -3429,6 +3519,8 @@ Group order:
 | `block-step-insert:revert` | `block-step-insert:revert;` |
 | `block-step-insert:revert-layer` | `block-step-insert:revert-layer;` |
 | `block-step-insert:unset` | `block-step-insert:unset;` |
+| `block-step-insert:[padding-box]` | `block-step-insert:padding-box;` |
+| … | Storybook 展示剩余 1 条生成示例 |
 
 ### block-step-align
 
@@ -3443,6 +3535,7 @@ Group order:
 | `block-step-align:revert` | `block-step-align:revert;` |
 | `block-step-align:revert-layer` | `block-step-align:revert-layer;` |
 | `block-step-align:unset` | `block-step-align:unset;` |
+| … | Storybook 展示剩余 2 条生成示例 |
 
 ### block-step-round
 
@@ -3456,6 +3549,8 @@ Group order:
 | `block-step-round:revert` | `block-step-round:revert;` |
 | `block-step-round:revert-layer` | `block-step-round:revert-layer;` |
 | `block-step-round:unset` | `block-step-round:unset;` |
+| `block-step-round:[nearest]` | `block-step-round:nearest;` |
+| … | Storybook 展示剩余 1 条生成示例 |
 
 ### inline-sizing
 
@@ -3468,6 +3563,8 @@ Group order:
 | `inline-sizing:revert` | `inline-sizing:revert;` |
 | `inline-sizing:revert-layer` | `inline-sizing:revert-layer;` |
 | `inline-sizing:unset` | `inline-sizing:unset;` |
+| `inline-sizing:[stretch]` | `inline-sizing:stretch;` |
+| `inline-sizing:$inlineSizing` | `inline-sizing:var(--inlineSizing);` |
 
 ### writing-mode
 
@@ -3478,6 +3575,11 @@ Group order:
 | `writing-mode:vertical-lr` | `writing-mode:vertical-lr;` |
 | `writing-mode:sideways-rl` | `writing-mode:sideways-rl;` |
 | `writing-mode:sideways-lr` | `writing-mode:sideways-lr;` |
+| `writing-mode:[vertical-rl]` | `writing-mode:vertical-rl;` |
+| `writing-mode:$writingMode` | `writing-mode:var(--writingMode);` |
+| `writing-mode:inherit` | `writing-mode:inherit;` |
+| `writing-mode:initial` | `writing-mode:initial;` |
+| … | Storybook 展示剩余 3 条生成示例 |
 
 ### direction
 
@@ -3490,6 +3592,8 @@ Group order:
 | `direction:revert` | `direction:revert;` |
 | `direction:revert-layer` | `direction:revert-layer;` |
 | `direction:unset` | `direction:unset;` |
+| `direction:[rtl]` | `direction:rtl;` |
+| `direction:$direction` | `direction:var(--direction);` |
 
 ### unicode-bidi
 
@@ -3504,7 +3608,7 @@ Group order:
 | `unicode-bidi:inherit` | `unicode-bidi:inherit;` |
 | `unicode-bidi:initial` | `unicode-bidi:initial;` |
 | `unicode-bidi:revert` | `unicode-bidi:revert;` |
-| … | Storybook 展示剩余 2 条生成示例 |
+| … | Storybook 展示剩余 4 条生成示例 |
 
 ### text-orientation
 
@@ -3515,6 +3619,11 @@ Group order:
 | `text-orientation:sideways` | `text-orientation:sideways;` |
 | `text-orientation:sideways-right` | `text-orientation:sideways-right;` |
 | `text-orientation:use-glyph-orientation` | `text-orientation:use-glyph-orientation;` |
+| `text-orientation:[upright]` | `text-orientation:upright;` |
+| `text-orientation:$orientation` | `text-orientation:var(--orientation);` |
+| `text-orientation:inherit` | `text-orientation:inherit;` |
+| `text-orientation:initial` | `text-orientation:initial;` |
+| … | Storybook 展示剩余 3 条生成示例 |
 
 ### text-combine-upright
 
@@ -3527,6 +3636,8 @@ Group order:
 | `text-combine-upright:revert` | `text-combine-upright:revert;` |
 | `text-combine-upright:revert-layer` | `text-combine-upright:revert-layer;` |
 | `text-combine-upright:unset` | `text-combine-upright:unset;` |
+| `text-combine-upright:[digits_2]` | `text-combine-upright:digits 2;` |
+| `text-combine-upright:$combine` | `text-combine-upright:var(--combine);` |
 
 ### ruby-position
 
@@ -3541,7 +3652,7 @@ Group order:
 | `ruby-position:revert` | `ruby-position:revert;` |
 | `ruby-position:revert-layer` | `ruby-position:revert-layer;` |
 | `ruby-position:unset` | `ruby-position:unset;` |
-| … | Storybook 展示剩余 1 条生成示例 |
+| … | Storybook 展示剩余 2 条生成示例 |
 
 ### ruby-align
 
@@ -3556,6 +3667,7 @@ Group order:
 | `ruby-align:revert` | `ruby-align:revert;` |
 | `ruby-align:revert-layer` | `ruby-align:revert-layer;` |
 | `ruby-align:unset` | `ruby-align:unset;` |
+| … | Storybook 展示剩余 2 条生成示例 |
 
 ### ruby-merge
 
@@ -3569,6 +3681,8 @@ Group order:
 | `ruby-merge:revert` | `ruby-merge:revert;` |
 | `ruby-merge:revert-layer` | `ruby-merge:revert-layer;` |
 | `ruby-merge:unset` | `ruby-merge:unset;` |
+| `ruby-merge:[merge]` | `ruby-merge:merge;` |
+| … | Storybook 展示剩余 1 条生成示例 |
 
 ### ruby-overhang
 
@@ -3581,6 +3695,8 @@ Group order:
 | `ruby-overhang:revert` | `ruby-overhang:revert;` |
 | `ruby-overhang:revert-layer` | `ruby-overhang:revert-layer;` |
 | `ruby-overhang:unset` | `ruby-overhang:unset;` |
+| `ruby-overhang:[auto]` | `ruby-overhang:auto;` |
+| `ruby-overhang:$overhang` | `ruby-overhang:var(--overhang);` |
 
 ## decorations
 
@@ -5356,6 +5472,15 @@ Group order:
 | 名称 | 结果 |
 |---|---|
 | `perspective:none` | `perspective:none;` |
+| `perspective:0` | `perspective:0px;` |
+| `perspective:800` | `perspective:800px;` |
+| `perspective:1.5` | `perspective:1.5px;` |
+| `perspective:800px` | `perspective:800px;` |
+| `perspective:2rem` | `perspective:2rem;` |
+| `perspective:[800px]` | `perspective:800px;` |
+| `perspective:[calc(100px_+_1rem)]` | `perspective:calc(100px + 1rem);` |
+| `perspective:$perspective` | `perspective:var(--perspective);` |
+| … | Storybook 展示剩余 5 条生成示例 |
 
 ### perspective-origin
 

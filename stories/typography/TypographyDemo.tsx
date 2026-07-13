@@ -1,10 +1,11 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { DemoCanvasWithReference, DemoSection } from "../_shared/DemoCanvas";
-import { demoFrameClassName, demoSampleGridClassName, LabeledSample } from "../_shared/DemoPrimitives";
-import { type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
+import { LabeledSample as BaseLabeledSample, demoFrameClassName, demoSampleGridClassName } from "../_shared/DemoPrimitives";
+import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance, supportedValueGuidance } from "../_shared/generatedGuidance";
 import type { RuleReferenceGroup } from "../_shared/RuleTokenGallery";
 import { StandardGeneratedDemo } from "../_shared/StandardGeneratedSections";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
+import { BrowserGatedCssNote, CssSupportStatus } from "../_shared/SupportNotes";
 import { isGlobalKeywordValue, referenceRows } from "../_shared/tokenReferenceRows";
 import tables from "../_vocab/tables.generated.json";
 
@@ -28,17 +29,34 @@ const textBlock = "A paragraph of running text long enough to wrap onto several 
 export const longWord = "supercalifragilisticexpialidocious";
 const cjkLineBreakText = "「約物」や、句読点。禁則処理を比較します。";
 
-function rowsFor(property: string, guidance: (value: string, className: string) => ReactNode): TypographyRow[] {
-  return rowsForGeneratedGuidance(typographyTable, property, guidance);
+function supportForLabel(label: ReactNode) {
+  if (typeof label !== "string") return null;
+  const className = label.split(/\s+/)[0];
+  const separator = className.indexOf(":");
+  if (separator < 1) return null;
+  const property = className.slice(0, separator);
+  const row = typographyTable[property]?.find((candidate) => candidate.class === className);
+  const declaration = row?.css.split(";").find((candidate) => candidate.startsWith(`${property}:`));
+  if (!declaration) return null;
+  return { property, value: declaration.slice(property.length + 1) };
 }
 
-function cascadeGuidance(property: string, value: string) {
-  if (value === "inherit") return `Uses the parent element's ${property} value.`;
-  if (value === "initial") return `Resets ${property} to the CSS initial value.`;
-  if (value === "revert") return `Reverts ${property} to the previous cascade origin.`;
-  if (value === "revert-layer") return `Reverts ${property} to the previous cascade layer.`;
-  if (value === "unset") return `Acts like inherit for inherited properties and initial for non-inherited ones.`;
-  return "";
+function LabeledSample({ label, children, className, style }: { label: ReactNode; children: ReactNode; className?: string; style?: CSSProperties }) {
+  const support = supportForLabel(label);
+  return (
+    <BaseLabeledSample label={label} className={className} style={style}>
+      {support ? (
+        <span data-typography-sample-support={label} className="d:flex flex-wrap:wrap gap:1x">
+          <CssSupportStatus property={support.property} value={support.value} />
+        </span>
+      ) : null}
+      {children}
+    </BaseLabeledSample>
+  );
+}
+
+function rowsFor(property: string, guidance: (value: string, className: string) => ReactNode): TypographyRow[] {
+  return rowsForGeneratedGuidance(typographyTable, property, (value, className) => supportedValueGuidance(property, value) || guidance(value, className));
 }
 
 function whiteSpaceGuidance(value: string) {
@@ -52,6 +70,7 @@ function whiteSpaceGuidance(value: string) {
 
 function whiteSpaceCollapseGuidance(value: string) {
   if (value === "collapse") return "Turns repeated spaces and line breaks into normal collapsed whitespace.";
+  if (value === "discard") return "Removes the authored whitespace instead of preserving or collapsing it.";
   if (value === "preserve") return "Keeps spaces and line breaks as authored.";
   if (value === "preserve-breaks") return "Keeps line breaks but still collapses repeated spaces.";
   if (value === "preserve-spaces") return "Keeps spaces while converting tabs and line breaks to spaces.";
@@ -95,21 +114,30 @@ function hyphenateCharacterGuidance(value: string) {
 
 function tabSizeGuidance(value: string) {
   if (value === "0") return "Makes tab characters occupy no visible advance.";
+  if (/^-?\d+(\.\d+)?[a-z]+$/i.test(value)) return `Sets each tab to an explicit ${value} length in preformatted text.`;
   return `Renders each tab as ${value} character column${value === "1" ? "" : "s"} in preformatted text.`;
 }
 
 function letterSpacingGuidance(value: string) {
   if (value === "normal") return "Uses the font's natural letter spacing.";
-  return `Uses TeaCSS letter-spacing scale step ${value}; the theme decides whether that step is loose, neutral, or tight.`;
+  if (/^\d+x$/.test(value)) return `Uses TeaCSS letter-spacing theme token ${value}; the theme decides whether it is loose, neutral, or tight.`;
+  if (/^-?\d+(\.\d+)?$/.test(value)) return `Multiplies TeaCSS's base spacing value by ${value} for letter spacing.`;
+  return `Sets the additional space between letters to the explicit CSS value ${value}.`;
 }
 
 function wordSpacingGuidance(value: string) {
-  return `Uses TeaCSS word-spacing scale step ${value}; lower steps can tighten and upper steps can loosen depending on the theme.`;
+  if (value === "normal") return "Uses the font's normal word spacing.";
+  if (/^\d+x$/.test(value)) return `Uses TeaCSS word-spacing theme token ${value}; the theme decides whether it tightens or loosens the text.`;
+  if (/^-?\d+(\.\d+)?$/.test(value)) return `Multiplies TeaCSS's base spacing value by ${value} for word spacing.`;
+  return `Sets the additional space between words to the explicit CSS value ${value}.`;
 }
 
 function lineHeightGuidance(value: string) {
   if (value === "none") return "Uses a tight line-height of 1 for compact single-line UI text.";
-  return `Uses TeaCSS line-height step ${value} to control leading between wrapped lines.`;
+  if (value === "normal") return "Uses the browser and font's normal line height.";
+  if (/^\d+x$/.test(value)) return `Uses TeaCSS line-height theme token ${value} to control leading between wrapped lines.`;
+  if (/^-?\d+(\.\d+)?$/.test(value)) return `Uses the unitless CSS line-height ${value}, relative to the element's font size.`;
+  return `Sets line height to the explicit CSS value ${value}.`;
 }
 
 function lineClampGuidance(value: string, className: string) {
@@ -143,7 +171,9 @@ function boxSnapGuidance(value: string) {
 
 function blockStepSizeGuidance(value: string) {
   if (value === "none") return "Lets the block keep its natural outer height and restart rhythm afterward.";
+  if (value === "0") return "Uses a valid zero length, so there is no positive step interval for block-height rounding.";
   if (value.startsWith("[")) return "Uses an exact CSS length expression as the block rhythm step.";
+  if (/^\d+(\.\d+)?$/.test(value)) return `block-step-size:${value} rounds the outer height to a ${Number(value) / 4}rem rhythm step.`;
   return `Rounds the block's outer height to a multiple of ${value}.`;
 }
 
@@ -181,6 +211,7 @@ function blockStepGuidance(value: string) {
 function lineHeightStepGuidance(value: string) {
   if (value === "0") return "Disables line-height stepping so lines use their normal line-height.";
   if (value.startsWith("[")) return "Uses an exact CSS length expression as the line box step.";
+  if (/^\d+(\.\d+)?$/.test(value)) return `line-height-step:${value} rounds each line box to a ${Number(value) / 4}rem rhythm step.`;
   return `Rounds each line box to a ${value} vertical rhythm step.`;
 }
 
@@ -195,6 +226,7 @@ function verticalAlignGuidance(value: string) {
   if (value === "sub") return "Lowers the inline box to subscript position.";
   if (value === "super") return "Raises the inline box to superscript position.";
   if (value === "text-top" || value === "text-bottom") return `Aligns to the ${value.replace("-", " ")} edge of the parent text.`;
+  if (/^-?\d+(\.\d+)?(?:[a-z]+|%)$/i.test(value)) return `Offsets the inline box from its baseline by the explicit CSS value ${value}.`;
   return `Aligns the inline box to the line box's ${value} reference.`;
 }
 
@@ -379,7 +411,7 @@ function GuidedTypographyDemo({ title, intro, note, rows, children }: { title: s
   );
 }
 
-function TextSample({ label, className, children, layoutClassName }: { label: string; className: string; children: ReactNode; layoutClassName?: string }) {
+function TextSample({ label, className, children, layoutClassName, lang, target = "block", before, after }: { label: string; className: string; children: ReactNode; layoutClassName?: string; lang?: string; target?: "block" | "inline"; before?: ReactNode; after?: ReactNode }) {
   const resolvedLayoutClassName = layoutClassName ?? "";
   const widthClassName = resolvedLayoutClassName.split(/\s+/).some((token) => token.startsWith("w:")) ? "" : "w:[380px]";
   const responsiveMaxWidthClassName = resolvedLayoutClassName.includes("max-w:") ? "" : "max-w:full";
@@ -387,7 +419,19 @@ function TextSample({ label, className, children, layoutClassName }: { label: st
 
   return (
     <LabeledSample label={label} className="min-w:0 max-w:full overflow-x:auto grid-columns:[minmax(0,1fr)]">
-      <p className={`${className} ${sampleLayoutClassName} ${typographyFrameClassName}`}>{children}</p>
+      {target === "inline" ? (
+        <p data-inline-typography-context={label} className={`${sampleLayoutClassName} ${typographyFrameClassName}`}>
+          {before}
+          <span data-inline-typography-target={label} className={className} lang={lang}>
+            {children}
+          </span>
+          {after}
+        </p>
+      ) : (
+        <p className={`${className} ${sampleLayoutClassName} ${typographyFrameClassName}`} lang={lang}>
+          {children}
+        </p>
+      )}
     </LabeledSample>
   );
 }
@@ -402,26 +446,75 @@ function LineClampSample({ label, className, children }: { label: string; classN
   );
 }
 
-function BrowserGatedNote({ children }: { children: ReactNode }) {
-  return (
-    <p data-support="browser-gated" className={supportNoteClassName}>
-      {children}
-    </p>
-  );
-}
-
-function BrowserGatedCssNote({ property, value, effect }: { property: string; value: string; effect: string }) {
-  return (
-    <BrowserGatedNote>
-      Browser-gated draft reference: CSS.supports("{property}", "{value}") may be false in current browsers, so these cards keep the real TeaCSS classes inspectable instead of promising {effect}.
-    </BrowserGatedNote>
-  );
-}
-
 function GridRhythmSample({ label, className, children, layoutClassName }: { label: string; className: string; children: ReactNode; layoutClassName?: string }) {
   return (
     <LabeledSample label={label} className="min-w:0 max-w:full overflow-x:auto grid-columns:[minmax(0,1fr)]">
       <div className={`${className} ${layoutClassName ?? "w:[380px]"} ${gridRhythmClassName} max-w:full`}>{children}</div>
+    </LabeledSample>
+  );
+}
+
+function BlockStepSample({ label, className, children }: { label: string; className: string; children: ReactNode }) {
+  return (
+    <GridRhythmSample label={label} className="line-grid:create">
+      <section data-block-step-target={label} className={`${className} ${rhythmBlockClassName}`}>
+        {children}
+      </section>
+    </GridRhythmSample>
+  );
+}
+
+function BaselineSourceSample({ label, className }: { label: string; className: string }) {
+  return (
+    <LabeledSample label={label} className="min-w:0 max-w:full overflow-x:auto grid-columns:[minmax(0,1fr)]">
+      <p data-baseline-source-context={label} className={`${typographyFrameClassName} w:[380px] max-w:full font-family:sans font-size:[18px] line-height:[24px]`}>
+        baseline reference
+        <span data-baseline-source-target={label} className={`${className} d:inline-block w:[140px] m-x:1x vertical-align:baseline bg-color:[color-mix(in_oklab,currentColor_8%,transparent)]`}>
+          <span className="d:block">first line</span>
+          <span className="d:block">last line</span>
+        </span>
+        baseline reference
+      </p>
+    </LabeledSample>
+  );
+}
+
+function InlineMetricSample({ label, className }: { label: string; className: string }) {
+  return (
+    <LabeledSample label={label} className="min-w:0 max-w:full overflow-x:auto grid-columns:[minmax(0,1fr)]">
+      <p className={`${typographyFrameClassName} w:[380px] max-w:full font-family:sans font-size:[32px] line-height:[48px]`}>
+        line
+        <span data-inline-metric-target={label} className={`${className} d:inline bg-color:[color-mix(in_oklab,currentColor_10%,transparent)] outline outline-width:1 outline-color:current font-family:sans font-size:[32px] line-height:[48px]`}>
+          Ágypq
+        </span>
+        line
+      </p>
+    </LabeledSample>
+  );
+}
+
+function TextMetricBlockSample({ label, className }: { label: string; className: string }) {
+  return (
+    <LabeledSample label={label} className="min-w:0 max-w:full overflow-x:auto grid-columns:[minmax(0,1fr)]">
+      <div data-text-metric-frame={label} className={`${typographyFrameClassName} w:[380px] max-w:full`}>
+        <p data-text-metric-target={label} className={`${className} m:0 w:full max-w:full bg-color:[color-mix(in_oklab,currentColor_10%,transparent)] outline outline-width:1 outline-color:current font-family:sans font-size:[32px] line-height:[48px]`}>
+          Ágypq typography metrics
+        </p>
+      </div>
+    </LabeledSample>
+  );
+}
+
+function InlineSizingSample({ label, className }: { label: string; className: string }) {
+  return (
+    <LabeledSample label={label} className="min-w:0 max-w:full overflow-x:auto grid-columns:[minmax(0,1fr)]">
+      <p className={`${typographyFrameClassName} w:[380px] max-w:full font-family:sans font-size:[32px] line-height:[64px]`}>
+        line
+        <span data-inline-sizing-target={label} className={`${className} d:inline bg-color:[color-mix(in_oklab,currentColor_16%,transparent)] outline outline-width:1 outline-color:current font-family:sans font-size:[32px]`}>
+          Ágypq
+        </span>
+        line
+      </p>
     </LabeledSample>
   );
 }
@@ -478,17 +571,17 @@ export function WordBreakDemo() {
   return (
     <GuidedTypographyDemo title="word-break" intro="Controls where lines may break inside words." note="Use word-break for language-level word breaking; use overflow-wrap for emergency breaks around long tokens." rows={rows}>
       <div className={demoSampleGridClassName}>
-        <TextSample label="word-break:normal" className="word-break:normal" layoutClassName="w:[132px]">
+        <TextSample label="word-break:normal" className="word-break:normal" layoutClassName="w:[132px]" lang="en">
           {longWord}
         </TextSample>
-        <TextSample label="word-break:break-all" className="word-break:break-all" layoutClassName="w:[132px]">
+        <TextSample label="word-break:break-all" className="word-break:break-all" layoutClassName="w:[132px]" lang="en">
           {longWord}
         </TextSample>
-        <TextSample label="word-break:keep-all" className="word-break:keep-all" layoutClassName="w:[132px]">
-          keep-all 한국어 텍스트 줄바꿈
+        <TextSample label="word-break:keep-all" className="word-break:keep-all" layoutClassName="w:[132px]" lang="ko">
+          한국어 문장의 줄바꿈을 유지합니다
         </TextSample>
-        <TextSample label="word-break:auto-phrase" className="word-break:auto-phrase" layoutClassName="w:[160px]">
-          phrase-aware line breaking
+        <TextSample label="word-break:auto-phrase" className="word-break:auto-phrase" layoutClassName="w:[160px]" lang="ja">
+          東京大学で国際交流を学びます
         </TextSample>
       </div>
     </GuidedTypographyDemo>
@@ -500,14 +593,14 @@ export function LineBreakDemo() {
   return (
     <GuidedTypographyDemo title="line-break" intro="Controls how strict line breaking is, especially around CJK punctuation." note="Line-break differences are easiest to see in narrow CJK text, punctuation-heavy text, and vertical writing modes." rows={rows}>
       <div className={demoSampleGridClassName}>
-        <TextSample label="line-break:loose" className="line-break:loose" layoutClassName="w:[112px]">
+        <TextSample label="line-break:loose" className="line-break:loose" layoutClassName="w:[112px]" lang="ja">
           {cjkLineBreakText}
         </TextSample>
-        <TextSample label="line-break:strict" className="line-break:strict" layoutClassName="w:[112px]">
+        <TextSample label="line-break:strict" className="line-break:strict" layoutClassName="w:[112px]" lang="ja">
           {cjkLineBreakText}
         </TextSample>
-        <TextSample label="line-break:anywhere" className="line-break:anywhere" layoutClassName="w:[112px]">
-          {longWord} can break anywhere
+        <TextSample label="line-break:anywhere" className="line-break:anywhere" layoutClassName="w:[112px]" lang="ja">
+          {cjkLineBreakText}
         </TextSample>
       </div>
       <p data-support="comparison-context" className={supportNoteClassName}>
@@ -552,14 +645,14 @@ export function HyphensDemo() {
   return (
     <GuidedTypographyDemo title="hyphens" intro="Controls whether the browser may insert hyphenation breaks." note="Hyphenation needs a language, so these samples set lang=en." rows={rows}>
       <div className={demoSampleGridClassName}>
-        <TextSample label="hyphens:none" className="hyphens:none" layoutClassName="w:[110px] text-align:justify">
-          <span lang="en">An incomprehensibly extraordinary demonstration.</span>
+        <TextSample label="hyphens:none" className="hyphens:none" layoutClassName="w:[110px] text-align:justify" lang="en">
+          An incomprehensibly extraordinary demonstration.
         </TextSample>
-        <TextSample label="hyphens:manual" className="hyphens:manual" layoutClassName="w:[110px] text-align:justify">
-          <span lang="en">A manu&shy;ally hyphen&shy;ated example.</span>
+        <TextSample label="hyphens:manual" className="hyphens:manual" layoutClassName="w:[110px] text-align:justify" lang="en">
+          A manu&shy;ally hyphen&shy;ated example.
         </TextSample>
-        <TextSample label="hyphens:auto" className="hyphens:auto" layoutClassName="w:[110px] text-align:justify">
-          <span lang="en">An incomprehensibly extraordinary demonstration.</span>
+        <TextSample label="hyphens:auto" className="hyphens:auto" layoutClassName="w:[110px] text-align:justify" lang="en">
+          An incomprehensibly extraordinary demonstration.
         </TextSample>
       </div>
     </GuidedTypographyDemo>
@@ -571,8 +664,8 @@ export function HyphenateCharacterDemo() {
   return (
     <GuidedTypographyDemo title="hyphenate-character" intro="Chooses the visible glyph used at a hyphenation break." note="Custom characters are best expressed through CSS variables so quotes and locale-specific glyphs remain in CSS." rows={rows}>
       <div className={demoSampleGridClassName}>
-        <TextSample label="hyphenate-character:auto" className="hyphens:auto hyphenate-character:auto" layoutClassName="w:[110px] text-align:justify">
-          <span lang="en">hyphenation demonstration</span>
+        <TextSample label="hyphenate-character:auto" className="hyphens:auto hyphenate-character:auto" layoutClassName="w:[110px] text-align:justify" lang="en">
+          extraordinary hyphenation demonstration
         </TextSample>
       </div>
     </GuidedTypographyDemo>
@@ -720,10 +813,12 @@ export function LineGridDemo() {
     <GuidedTypographyDemo title="line-grid" intro="Defines where a baseline grid comes from for the block's descendants." note="Line-grid creates the rhythm source; line-snap and box-snap decide which boxes align to that rhythm." rows={rows}>
       <BrowserGatedCssNote property="line-grid" value="create" effect="a guaranteed live baseline-grid source" />
       <div className={demoSampleGridClassName}>
-        <GridRhythmSample label="line-grid:match-parent" className="line-grid:match-parent line-height:4x">
-          <p>match-parent follows the surrounding baseline rhythm.</p>
-          <p>Descendant lines stay on the inherited grid.</p>
-        </GridRhythmSample>
+        <div data-line-grid-source="create" className="line-grid:create">
+          <GridRhythmSample label="line-grid:match-parent" className="line-grid:match-parent line-height:4x">
+            <p>match-parent follows the surrounding baseline rhythm.</p>
+            <p>Descendant lines stay on the inherited grid.</p>
+          </GridRhythmSample>
+        </div>
         <GridRhythmSample label="line-grid:create" className="line-grid:create line-height:4x">
           <p>create starts a new rhythm from this block.</p>
           <p>Use it when a section needs its own grid.</p>
@@ -808,15 +903,15 @@ export function BlockStepInsertDemo() {
     <GuidedTypographyDemo title="block-step-insert" intro="Chooses where block-step adjustment space is inserted." note="The same rhythm step can feel different depending on whether the extra space behaves like margin, padding, or content height." rows={rows}>
       <BrowserGatedCssNote property="block-step-insert" value="margin-box" effect="guaranteed live block-step insertion" />
       <div className={demoSampleGridClassName}>
-        <GridRhythmSample label="block-step-insert:margin-box" className="block-step-size:6 block-step-insert:margin-box">
-          <section className={rhythmBlockClassName}>extra space outside the border</section>
-        </GridRhythmSample>
-        <GridRhythmSample label="block-step-insert:padding-box" className="block-step-size:6 block-step-insert:padding-box">
-          <section className={rhythmBlockClassName}>extra space inside the border</section>
-        </GridRhythmSample>
-        <GridRhythmSample label="block-step-insert:content-box" className="block-step-size:6 block-step-insert:content-box">
-          <section className={rhythmBlockClassName}>content box absorbs the step</section>
-        </GridRhythmSample>
+        <BlockStepSample label="block-step-insert:margin-box" className="block-step-size:6 block-step-insert:margin-box">
+          extra space outside the border
+        </BlockStepSample>
+        <BlockStepSample label="block-step-insert:padding-box" className="block-step-size:6 block-step-insert:padding-box">
+          extra space inside the border
+        </BlockStepSample>
+        <BlockStepSample label="block-step-insert:content-box" className="block-step-size:6 block-step-insert:content-box">
+          content box absorbs the step
+        </BlockStepSample>
       </div>
     </GuidedTypographyDemo>
   );
@@ -828,15 +923,15 @@ export function BlockStepAlignDemo() {
     <GuidedTypographyDemo title="block-step-align" intro="Chooses which side receives extra block rhythm space." note="Start and end are logical sides, so they follow the writing mode rather than fixed physical top or bottom." rows={rows}>
       <BrowserGatedCssNote property="block-step-align" value="center" effect="guaranteed live block-step alignment" />
       <div className={demoSampleGridClassName}>
-        <GridRhythmSample label="block-step-align:start" className="block-step-size:6 block-step-align:start">
-          <section className={rhythmBlockClassName}>space lands after the block</section>
-        </GridRhythmSample>
-        <GridRhythmSample label="block-step-align:center" className="block-step-size:6 block-step-align:center">
-          <section className={rhythmBlockClassName}>space splits around the block</section>
-        </GridRhythmSample>
-        <GridRhythmSample label="block-step-align:end" className="block-step-size:6 block-step-align:end">
-          <section className={rhythmBlockClassName}>space lands before the block</section>
-        </GridRhythmSample>
+        <BlockStepSample label="block-step-align:start" className="block-step-size:6 block-step-align:start">
+          space lands after the block
+        </BlockStepSample>
+        <BlockStepSample label="block-step-align:center" className="block-step-size:6 block-step-align:center">
+          space splits around the block
+        </BlockStepSample>
+        <BlockStepSample label="block-step-align:end" className="block-step-size:6 block-step-align:end">
+          space lands before the block
+        </BlockStepSample>
       </div>
     </GuidedTypographyDemo>
   );
@@ -848,15 +943,15 @@ export function BlockStepRoundDemo() {
     <GuidedTypographyDemo title="block-step-round" intro="Chooses how a block rounds to the nearest rhythm step." note="Most layouts use up to avoid clipping; down and nearest are explicit when the design can tolerate shrinking." rows={rows}>
       <BrowserGatedCssNote property="block-step-round" value="nearest" effect="guaranteed live block-step rounding" />
       <div className={demoSampleGridClassName}>
-        <GridRhythmSample label="block-step-round:up" className="block-step-size:6 block-step-round:up">
-          <section className={rhythmBlockClassName}>grow to the next step</section>
-        </GridRhythmSample>
-        <GridRhythmSample label="block-step-round:down" className="block-step-size:6 block-step-round:down">
-          <section className={rhythmBlockClassName}>shrink to a step</section>
-        </GridRhythmSample>
-        <GridRhythmSample label="block-step-round:nearest" className="block-step-size:6 block-step-round:nearest">
-          <section className={rhythmBlockClassName}>choose the closest step</section>
-        </GridRhythmSample>
+        <BlockStepSample label="block-step-round:up" className="block-step-size:6 block-step-round:up">
+          grow to the next step
+        </BlockStepSample>
+        <BlockStepSample label="block-step-round:down" className="block-step-size:6 block-step-round:down">
+          shrink to a step
+        </BlockStepSample>
+        <BlockStepSample label="block-step-round:nearest" className="block-step-size:6 block-step-round:nearest">
+          choose the closest step
+        </BlockStepSample>
       </div>
     </GuidedTypographyDemo>
   );
@@ -906,7 +1001,7 @@ export function InitialLetterDemo() {
   const rows = rowsFor("initial-letter", initialLetterGuidance);
   return (
     <GuidedTypographyDemo title="initial-letter" intro="Creates a large first letter, also known as a drop cap." note="Initial-letter works best on the first letter of real body copy, not as a decorative floating box." rows={rows}>
-      <BrowserGatedNote>Browser-gated reference: CSS.supports("initial-letter", "2") may vary by engine and the live drop-cap effect depends on a valid first formatted letter context, so these rows show the real classes without promising identical geometry everywhere.</BrowserGatedNote>
+      <BrowserGatedCssNote property="initial-letter" value="2" effect="identical drop-cap geometry across engines" />
       <div className={demoSampleGridClassName}>
         <TextSample label="initial-letter:normal" className="initial-letter:normal" layoutClassName="w:[280px]">
           This paragraph starts normally.
@@ -1017,16 +1112,11 @@ export function BaselineSourceDemo() {
   const rows = rowsFor("baseline-source", baselineSourceGuidance);
   return (
     <GuidedTypographyDemo title="baseline-source" intro="Chooses whether baseline alignment reads from the first or last baseline set." note="Baseline source matters most for multi-line inline boxes and layout engines that expose several baselines." rows={rows}>
+      <BrowserGatedCssNote property="baseline-source" value="first" effect="a guaranteed first-versus-last inline-block baseline difference" />
       <div className={demoSampleGridClassName}>
-        <TextSample label="baseline-source:auto" className="baseline-source:auto">
-          Auto baseline source follows the formatting context.
-        </TextSample>
-        <TextSample label="baseline-source:first" className="baseline-source:first">
-          First baseline source aligns from the first baseline set.
-        </TextSample>
-        <TextSample label="baseline-source:last" className="baseline-source:last">
-          Last baseline source aligns from the last baseline set.
-        </TextSample>
+        <BaselineSourceSample label="baseline-source:auto" className="baseline-source:auto" />
+        <BaselineSourceSample label="baseline-source:first" className="baseline-source:first" />
+        <BaselineSourceSample label="baseline-source:last" className="baseline-source:last" />
       </div>
     </GuidedTypographyDemo>
   );
@@ -1082,15 +1172,9 @@ export function LineFitEdgeDemo() {
     <GuidedTypographyDemo title="line-fit-edge" intro="Chooses which font metrics contribute to inline box height." note="Text-edge values make line-box sizing explicit instead of relying only on font ascent and descent." rows={rows}>
       <BrowserGatedCssNote property="line-fit-edge" value="text" effect="guaranteed live inline metric changes" />
       <div className={demoSampleGridClassName}>
-        <TextSample label="line-fit-edge:leading" className="line-fit-edge:leading" layoutClassName="border-width:1 border-style:solid border-color:current">
-          leading keeps normal line gap metrics
-        </TextSample>
-        <TextSample label="line-fit-edge:text" className="line-fit-edge:text" layoutClassName="border-width:1 border-style:solid border-color:current">
-          text measures against text over and under edges
-        </TextSample>
-        <TextSample label="line-fit-edge:[cap_alphabetic]" className="line-fit-edge:[cap_alphabetic]" layoutClassName="border-width:1 border-style:solid border-color:current">
-          cap to alphabetic uses exact over and under metrics
-        </TextSample>
+        <InlineMetricSample label="line-fit-edge:leading" className="line-fit-edge:leading" />
+        <InlineMetricSample label="line-fit-edge:text" className="line-fit-edge:text" />
+        <InlineMetricSample label="line-fit-edge:[cap_alphabetic]" className="line-fit-edge:[cap_alphabetic]" />
       </div>
     </GuidedTypographyDemo>
   );
@@ -1100,16 +1184,11 @@ export function TextBoxTrimDemo() {
   const rows = rowsFor("text-box-trim", textBoxTrimGuidance);
   return (
     <GuidedTypographyDemo title="text-box-trim" intro="Trims leading space from the start or end of a text box." note="Pair text-box-trim with text-box-edge when box edges need to hug the visible text metrics." rows={rows}>
+      <BrowserGatedCssNote property="text-box-trim" value="trim-both" effect="identical live leading trimming in every engine" />
       <div className={demoSampleGridClassName}>
-        <TextSample label="text-box-trim:none" className="text-box-trim:none" layoutClassName="border-width:1 border-style:solid border-color:current">
-          Leading remains part of the box.
-        </TextSample>
-        <TextSample label="text-box-trim:trim-start" className="text-box-trim:trim-start" layoutClassName="border-width:1 border-style:solid border-color:current">
-          Start leading may be trimmed.
-        </TextSample>
-        <TextSample label="text-box-trim:trim-both" className="text-box-trim:trim-both" layoutClassName="border-width:1 border-style:solid border-color:current">
-          Both block edges may trim leading.
-        </TextSample>
+        <TextMetricBlockSample label="text-box-trim:none" className="text-box-trim:none" />
+        <TextMetricBlockSample label="text-box-trim:trim-start" className="text-box-trim:trim-start" />
+        <TextMetricBlockSample label="text-box-trim:trim-both" className="text-box-trim:trim-both" />
       </div>
     </GuidedTypographyDemo>
   );
@@ -1119,16 +1198,11 @@ export function TextBoxEdgeDemo() {
   const rows = rowsFor("text-box-edge", textBoxEdgeGuidance);
   return (
     <GuidedTypographyDemo title="text-box-edge" intro="Chooses the font metric used when text-box trimming runs." note="The current W3C grammar uses bracket values for two-part text-edge pairs such as cap alphabetic." rows={rows}>
+      <BrowserGatedCssNote property="text-box-edge" value="cap alphabetic" effect="identical live metric-edge trimming in every engine" />
       <div className={demoSampleGridClassName}>
-        <TextSample label="text-box-edge:auto" className="text-box-edge:auto text-box-trim:trim-both" layoutClassName="border-width:1 border-style:solid border-color:current">
-          auto follows line-fit-edge.
-        </TextSample>
-        <TextSample label="text-box-edge:text" className="text-box-edge:text text-box-trim:trim-both" layoutClassName="border-width:1 border-style:solid border-color:current">
-          text uses text over and under metrics.
-        </TextSample>
-        <TextSample label="text-box-edge:[cap_alphabetic]" className="text-box-edge:[cap_alphabetic] text-box-trim:trim-both" layoutClassName="border-width:1 border-style:solid border-color:current">
-          cap alphabetic sets exact over and under metrics.
-        </TextSample>
+        <TextMetricBlockSample label="text-box-edge:auto" className="text-box-edge:auto text-box-trim:trim-both" />
+        <TextMetricBlockSample label="text-box-edge:text" className="text-box-edge:text text-box-trim:trim-both" />
+        <TextMetricBlockSample label="text-box-edge:[cap_alphabetic]" className="text-box-edge:[cap_alphabetic] text-box-trim:trim-both" />
       </div>
     </GuidedTypographyDemo>
   );
@@ -1140,12 +1214,8 @@ export function InlineSizingDemo() {
     <GuidedTypographyDemo title="inline-sizing" intro="Chooses how an inline box contributes to line height." note="Inline sizing is a draft control for whether the inline box keeps normal metrics or stretches to the line box." rows={rows}>
       <BrowserGatedCssNote property="inline-sizing" value="stretch" effect="a guaranteed live inline sizing effect" />
       <div className={demoSampleGridClassName}>
-        <TextSample label="inline-sizing:normal" className="inline-sizing:normal" layoutClassName="border-width:1 border-style:solid border-color:current">
-          normal inline sizing follows text metrics
-        </TextSample>
-        <TextSample label="inline-sizing:stretch" className="inline-sizing:stretch" layoutClassName="border-width:1 border-style:solid border-color:current">
-          stretch inline sizing fills the line box
-        </TextSample>
+        <InlineSizingSample label="inline-sizing:normal" className="inline-sizing:normal" />
+        <InlineSizingSample label="inline-sizing:stretch" className="inline-sizing:stretch" />
       </div>
     </GuidedTypographyDemo>
   );
@@ -1164,9 +1234,9 @@ export function InitialLetterAlignDemo() {
           </p>
         </LabeledSample>
         <LabeledSample label="initial-letter-align:ideographic">
-          <p className={`${typographyFrameClassName} w:[280px] max-w:full`}>
+          <p className={`${typographyFrameClassName} w:[280px] max-w:full`} lang="ja">
             <span className={`initial-letter:2 initial-letter-align:ideographic ${initialLetterClassName}`}>字</span>
-            ideographic alignment fits CJK initial letters.
+            形に合わせて和文の頭文字を配置します。
           </p>
         </LabeledSample>
         <LabeledSample label="initial-letter-align:border-box">
@@ -1236,11 +1306,11 @@ export function WritingModeDemo() {
         <TextSample label="writing-mode:horizontal-tb" className="writing-mode:horizontal-tb">
           horizontal text
         </TextSample>
-        <TextSample label="writing-mode:vertical-rl" className="writing-mode:vertical-rl" layoutClassName="h:[140px]">
-          vertical text right-to-left
+        <TextSample label="writing-mode:vertical-rl" className="writing-mode:vertical-rl" layoutClassName="h:[140px]" lang="ja">
+          縦書きは右から左へ進みます
         </TextSample>
-        <TextSample label="writing-mode:vertical-lr" className="writing-mode:vertical-lr" layoutClassName="h:[140px]">
-          vertical text left-to-right
+        <TextSample label="writing-mode:vertical-lr" className="writing-mode:vertical-lr" layoutClassName="h:[140px]" lang="ja">
+          縦書きは左から右へ進みます
         </TextSample>
         <TextSample label="writing-mode:sideways-rl" className="writing-mode:sideways-rl" layoutClassName="h:[140px]">
           sideways text
@@ -1255,10 +1325,10 @@ export function TextCombineUprightDemo() {
   return (
     <GuidedTypographyDemo title="text-combine-upright" intro="Combines a short run into one upright glyph slot inside vertical text." note="This is useful for dates, numbers, and short Latin runs in Japanese-style vertical text." rows={rows}>
       <div className={demoSampleGridClassName}>
-        <TextSample label="text-combine-upright:none" className="writing-mode:vertical-rl text-combine-upright:none" layoutClassName="h:[140px]">
+        <TextSample label="text-combine-upright:none" className="writing-mode:vertical-rl text-combine-upright:none" layoutClassName="h:[140px]" lang="ja">
           令和25年
         </TextSample>
-        <TextSample label="text-combine-upright:all" className="writing-mode:vertical-rl" layoutClassName="h:[140px]">
+        <TextSample label="text-combine-upright:all" className="writing-mode:vertical-rl" layoutClassName="h:[140px]" lang="ja">
           令和<span className="text-combine-upright:all">25</span>年
         </TextSample>
       </div>
@@ -1267,10 +1337,8 @@ export function TextCombineUprightDemo() {
 }
 
 function genericTypographyGuidance(property: string, value: string) {
-  const cascade = cascadeGuidance(property, value);
-  if (cascade) return cascade;
-  if (value.startsWith("[")) return `Uses an explicit CSS value for ${property}; bracket syntax preserves spaces and combined keywords.`;
-  if (value.startsWith("$")) return `Reads ${property} from a CSS variable.`;
+  const supportedValue = supportedValueGuidance(property, value);
+  if (supportedValue) return supportedValue;
   return `Sets ${property} to ${value.replaceAll("-", " ")}.`;
 }
 
@@ -1279,16 +1347,20 @@ type SimpleTypographySample = {
   className: string;
   children: ReactNode;
   layoutClassName?: string;
+  lang?: string;
+  target?: "block" | "inline";
+  before?: ReactNode;
+  after?: ReactNode;
 };
 
-export function SimpleTypographyDemo({ property, intro, note, samples, supportNote }: { property: string; intro: ReactNode; note: ReactNode; samples: readonly SimpleTypographySample[]; supportNote?: ReactNode }) {
+export function SimpleTypographyDemo({ property, intro, note, samples, supportNote }: { property: string; intro: ReactNode; note: ReactNode; samples: readonly SimpleTypographySample[]; supportNote?: { value: string; effect?: ReactNode } }) {
   const rows = rowsFor(property, (value) => genericTypographyGuidance(property, value));
   return (
     <GuidedTypographyDemo title={property} intro={intro} note={note} rows={rows}>
-      {supportNote ? <BrowserGatedNote>{supportNote}</BrowserGatedNote> : null}
+      {supportNote ? <BrowserGatedCssNote property={property} value={supportNote.value} effect={supportNote.effect} /> : null}
       <div className={demoSampleGridClassName}>
         {samples.map((sample) => (
-          <TextSample key={sample.label} label={sample.label} className={sample.className} layoutClassName={sample.layoutClassName}>
+          <TextSample key={sample.label} label={sample.label} className={sample.className} layoutClassName={sample.layoutClassName} lang={sample.lang} target={sample.target} before={sample.before} after={sample.after}>
             {sample.children}
           </TextSample>
         ))}

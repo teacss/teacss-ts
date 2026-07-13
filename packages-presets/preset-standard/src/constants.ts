@@ -74,7 +74,7 @@ export const gridAreaValues = ["auto"] as const;
 export const gridTemplateRowsColumnsValues = ["none", "subgrid", "stretch", ...arabicnumKeywords] as const;
 export const gridColRowStartAndEnd = ["auto", "span-full", ...arabicnumKeywords] as const;
 export const gridColRowStartOrEnd = ["auto", ...arabicnumKeywords] as const;
-export const gridAutoRowsColumnsValues = ["auto", "min", "max", "fr", ...containerKeywords] as const;
+export const gridAutoRowsColumnsValues = ["auto", "min", "max", "fr"] as const;
 export const gridAutoFlowValues = ["row", "column", "dense", "row-dense", "column-dense", ...globalKeywords] as const;
 export const itemDirectionValues = ["auto", "row", "column", "row-reverse", "column-reverse", ...globalKeywords] as const;
 export const itemWrapValues = ["auto", "nowrap", "wrap", "normal", "reverse", "wrap-reverse", ...globalKeywords] as const;
@@ -140,15 +140,15 @@ export const textColorValues = ["transparent", "current", "black", "white"] as c
 export const textOrientationValues = ["mixed", "upright", "sideways", "sideways-right", "use-glyph-orientation"] as const;
 export const textTransformValues = ["none", "uppercase", "lowercase", "capitalize", "normalcase", "full-width", "full-size-kana"] as const;
 export const textOverflowValues = ["clip", "ellipsis"] as const;
-export const textIndentValues = ["px", "1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x"] as const;
+export const textIndentValues = ["px", "2", "8", "16", "50%", "1/2", "[2em]", "[2em_hanging]", "[2em_each-line]", "$indent", ...globalKeywords] as const;
 export const decorationLineValues = ["underline", "overline", "strikeline", "blink", "none"] as const;
 export const decorationStyleValues = ["solid", "double", "dotted", "dashed", "wavy"] as const;
 export const decorationThicknessValues = ["auto", "from-font"] as const;
 export const underlineOffsetValues = ["auto"] as const;
 export const underlinePositionValues = ["auto", "under", "left", "right"] as const;
-export const letterSpacingValues = ["1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x", "packed", "snugly", "narrow", "normal", "spaced", "looser", "widest"] as const;
+export const letterSpacingValues = ["1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x", "normal", "0.1em", "2px", "-0.05em", "1", "[0.1em]", "$letterSpacing", ...globalKeywords] as const;
 export const leadingTrimValues = ["normal", "start", "end", "both"] as const;
-export const lineHeightValues = ["none", "1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x", "tight", "dense", "basic", "loose", "spacy", "roomy"] as const;
+export const lineHeightValues = ["none", "normal", "1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x", "1.5", "24px", "50%", "[1.4]", "$lineHeight", ...globalKeywords] as const;
 export const lineClampValues = ["none", "1", "2", "3", "4", "5", "6", "7", "8", "9"] as const;
 export const lineGridValues = ["match-parent", "create", ...globalKeywords] as const;
 export const lineSnapValues = ["none", "baseline", "contain", ...globalKeywords] as const;
@@ -272,16 +272,16 @@ export const imageResolutionValues = ["from-image", "1dppx", "2dppx", "96dpi", "
 
 // filter
 export const filterValues = ["none", ...globalKeywords] as const;
-export const blurValues = ["none", "1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x"] as const;
+export const blurValues = ["none", "1x", "2x", "3x", "4x", "5x", "6x"] as const;
 export const dropShadowValues = ["none", "1x", "2x", "3x", "4x", "5x"] as const;
 export const animationValues = ["none", "spin", "ping", "pulse", "bounce"] as const;
 
 // transforms
 export const backfaceVisibilityValues = ["visible", "hidden", ...globalKeywords] as const;
-export const perspectiveValues = ["dramatic", "near", "normal", "midrange", "distant", "none"] as const;
+export const perspectiveValues = ["none", "0", "800", "1.5", "800px", "2rem", "[800px]", "[calc(100px_+_1rem)]", "$perspective", ...globalKeywords] as const;
 export const transformOriginValues = [...placementKeywords, ...globalKeywords] as const;
 export const transformStyleValues = ["flat", "3d"] as const;
-export const transformValues = ["none", "gpu", "cpu"] as const;
+export const transformValues = ["none"] as const;
 export const transformBoxValues = ["border", "content", "fill", "stroke", "view"] as const;
 export const rotateValues = ["none", "0", "45", "90", "180", "270", "360", "-45", "-90", "-180", "-270", "-360"] as const;
 export const scaleValues = ["none"] as const;

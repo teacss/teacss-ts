@@ -1,6 +1,23 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { TextAlignDemo, TextDecorationSkipBoxDemo, TextDecorationSkipInkDemo, TextDecorationSkipSpacesDemo, TextEmphasisSkipDemo, TextIndentDemo, TextOverflowDemo, TextTransformDemo, TextUnderlinePositionDemo, TextWrapDemo, TextWrapModeDemo, TextWrapStyleDemo } from "./TextDemo";
+import {
+  TextAlignDemo,
+  TextColorDemo,
+  TextDecorationSkipBoxDemo,
+  TextDecorationSkipInkDemo,
+  TextDecorationSkipSpacesDemo,
+  TextEmphasisSkipDemo,
+  TextIndentDemo,
+  TextJustifyDemo,
+  TextOrientationDemo,
+  TextOverflowDemo,
+  TextStrokeColorDemo,
+  TextTransformDemo,
+  TextUnderlinePositionDemo,
+  TextWrapDemo,
+  TextWrapModeDemo,
+  TextWrapStyleDemo,
+} from "./TextDemo";
 
 describe("text demos", () => {
   it("uses real direction and parent contexts for text alignment", () => {
@@ -14,6 +31,13 @@ describe("text demos", () => {
     expect(html.includes('class="text-align:right"><p class="text-align:match-parent')).toEqual(true);
     expect(html.includes("text-align:justify w:[220px] max-w:full")).toEqual(true);
     expect(html.includes('data-support="browser-gated"')).toEqual(true);
+    expect(html.includes('role="note"')).toEqual(true);
+    expect(html.includes('data-support-status="browser-gated"')).toEqual(true);
+    expect(html.includes('data-support-property="text-align" data-support-value="match-parent"')).toEqual(true);
+    expect(html.includes('data-support-property="text-align" data-support-value="justify-all"')).toEqual(true);
+    expect(html.indexOf('data-support-value="justify-all"') < html.indexOf('data-text-sample="text-align:justify-all"')).toEqual(true);
+    expect(html.includes("Uses an explicit CSS value for text-align")).toEqual(true);
+    expect(html.includes("Reads text-align from a CSS variable")).toEqual(true);
   });
 
   it("contains nowrap and overflow examples inside responsive local measures", () => {
@@ -41,11 +65,15 @@ describe("text demos", () => {
     expect(indentHtml.includes('style="')).toEqual(false);
     expect(indentHtml.includes("text-indent:8 w:[280px] max-w:full")).toEqual(true);
     expect(indentHtml.includes("2rem first-line indent")).toEqual(true);
+    expect(indentHtml.includes("Converts the TeaCSS fraction 1/2 to a 50% first-line indent")).toEqual(true);
     expect(indentHtml.includes("two character widths")).toEqual(false);
     expect(skipBoxHtml.includes('style="')).toEqual(false);
     expect(skipBoxHtml.includes("d:inline-block p-x:1x bg-color:[color-mix(in_oklab,currentColor_12%,transparent)]")).toEqual(true);
     expect(skipBoxHtml.includes("decoration-skip-box:all")).toEqual(true);
     expect(skipBoxHtml.includes('data-support="browser-gated"')).toEqual(true);
+    expect(skipBoxHtml.includes('role="note"')).toEqual(true);
+    expect(skipBoxHtml.includes('data-support-property="text-decoration-skip-box" data-support-value="all"')).toEqual(true);
+    expect(skipBoxHtml.includes('data-support-property="text-decoration-skip-box" data-support-value="none"')).toEqual(true);
     expect(skipInkHtml.includes("decoration-skip-ink:auto")).toEqual(true);
     expect(skipSpacesHtml.includes("decoration-skip-spaces:[start_end]")).toEqual(true);
     expect(skipSpacesHtml.includes("white-space:pre")).toEqual(true);
@@ -61,9 +89,50 @@ describe("text demos", () => {
 
     expect(transformHtml.includes('style="')).toEqual(false);
     expect(transformHtml.includes('data-support="browser-gated"')).toEqual(true);
+    expect(transformHtml.includes('data-support-property="text-transform" data-support-value="full-width"')).toEqual(true);
+    expect(transformHtml.includes('data-support-property="text-transform" data-support-value="full-size-kana"')).toEqual(true);
+    expect(/<p[^>]*data-text-sample="text-transform:full-width"[^>]*lang="ja"/.test(transformHtml)).toEqual(true);
+    expect(/<p[^>]*data-text-sample="text-transform:full-size-kana"[^>]*lang="ja"/.test(transformHtml)).toEqual(true);
+    expect(transformHtml.includes("日本語ABC123")).toEqual(true);
+    expect(transformHtml.includes("Latin 123 kana")).toEqual(false);
+    expect(transformHtml.indexOf('data-support-value="full-size-kana"') < transformHtml.indexOf('data-text-sample="text-transform:full-size-kana"')).toEqual(true);
+    expect(transformHtml.includes("Uses an explicit CSS value for text-transform")).toEqual(true);
+    expect(transformHtml.includes("Reads text-transform from a CSS variable")).toEqual(true);
     expect(underlineHtml.includes('style="')).toEqual(false);
     expect(underlineHtml.includes("underline-position:[under_left] writing-mode:vertical-rl h:[140px]")).toEqual(true);
+    expect(underlineHtml.includes('lang="ja"')).toEqual(true);
+    expect(underlineHtml.includes("縦書きの下線位置")).toEqual(true);
     expect(wrapStyleHtml.includes('style="')).toEqual(false);
     expect(wrapStyleHtml.includes('data-support="browser-gated"')).toEqual(true);
+    expect(wrapStyleHtml.includes('data-support-property="text-wrap-style" data-support-value="pretty"')).toEqual(true);
+    expect(wrapStyleHtml.includes("Reads text-wrap-style from a CSS variable")).toEqual(true);
+  });
+
+  it("labels browser-dependent text orientation samples with their language and exact support value", () => {
+    const html = renderToStaticMarkup(<TextOrientationDemo />);
+    const justifyHtml = renderToStaticMarkup(<TextJustifyDemo />);
+
+    expect(html.includes("text-orientation:use-glyph-orientation")).toEqual(true);
+    expect(html.includes('data-support-property="text-orientation" data-support-value="mixed"')).toEqual(true);
+    expect(html.includes('data-support-property="text-orientation" data-support-value="upright"')).toEqual(true);
+    expect(html.includes('data-support-property="text-orientation" data-support-value="use-glyph-orientation"')).toEqual(true);
+    expect(html.includes('lang="ja"')).toEqual(true);
+    expect(html.split("縦書きABC123").length - 1).toEqual(3);
+    expect(html.includes("mixed 縦書き text")).toEqual(false);
+    expect(html.includes('role="note"')).toEqual(true);
+    expect(justifyHtml.includes('lang="en" class="text-align:justify text-justify:inter-word')).toEqual(true);
+  });
+
+  it("uses accessible light-background text colors and accurate stroke sample copy", () => {
+    const colorHtml = renderToStaticMarkup(<TextColorDemo />);
+    const strokeHtml = renderToStaticMarkup(<TextStrokeColorDemo />);
+
+    expect(colorHtml.includes('class="text-color:red-900 ')).toEqual(true);
+    expect(colorHtml.includes('class="text-color:green-900 ')).toEqual(true);
+    expect(colorHtml.includes('class="text-color:red-500 ')).toEqual(false);
+    expect(colorHtml.includes('class="text-color:green-600 ')).toEqual(false);
+    expect(strokeHtml.includes("text-stroke-color:teal-500")).toEqual(true);
+    expect(strokeHtml.includes(">TEAL<")).toEqual(true);
+    expect(strokeHtml.includes(">VIOLET<")).toEqual(false);
   });
 });

@@ -23,7 +23,8 @@ const check = process.argv.includes("--check");
 
 const gen = await createGenerator({ presets: [presetStandard()] });
 const out = {};
-const dropped = [];
+const emptyTokens = [];
+const overlongTokens = [];
 
 for (const [category, groups] of Object.entries(categories)) {
   // Per category: one page (array) per `property`. Groups sharing a property
@@ -42,12 +43,21 @@ for (const [category, groups] of Object.entries(categories)) {
         const decls = declsOf(css);
         // Generated mask family activators legitimately carry a fixed three-slot
         // declaration. Larger results still indicate a preflight/palette dump.
-        if (decls && decls.length <= MAX_UTILITY_DECLARATIONS_LENGTH) rows.push({ class: cls, css: decls });
-        else dropped.push(cls);
+        if (!decls) emptyTokens.push(cls);
+        else if (decls.length > MAX_UTILITY_DECLARATIONS_LENGTH) overlongTokens.push({ token: cls, length: decls.length });
+        else rows.push({ class: cls, css: decls });
       }
     }
   }
   out[category] = pages;
+}
+
+if (emptyTokens.length || overlongTokens.length) {
+  const failures = [];
+  if (emptyTokens.length) failures.push(`✖ ${emptyTokens.length} authored ${emptyTokens.length === 1 ? "token" : "tokens"} generated empty CSS:\n${emptyTokens.map((token) => `  - ${token}`).join("\n")}`);
+  if (overlongTokens.length) failures.push(`✖ ${overlongTokens.length} authored ${overlongTokens.length === 1 ? "token" : "tokens"} exceeded the ${MAX_UTILITY_DECLARATIONS_LENGTH}-character declaration limit:\n${overlongTokens.map(({ token, length }) => `  - ${token} (${length} characters)`).join("\n")}`);
+  console.error(failures.join("\n"));
+  process.exit(1);
 }
 
 const serialized = `${JSON.stringify(out, null, 2)}\n`;
@@ -72,7 +82,6 @@ if (check) {
 const pageCount = Object.values(out).reduce((n, pages) => n + Object.keys(pages).length, 0);
 const total = Object.values(out).reduce((n, pages) => n + Object.values(pages).reduce((m, r) => m + r.length, 0), 0);
 console.log(`gen:vocab${check ? " --check" : ""} — ${Object.keys(out).length} categories, ${pageCount} property pages, ${total} rows -> ${OUT}, ${DOC_OUT}`);
-if (dropped.length) console.log(`  dropped ${dropped.length} empty-CSS tokens: ${dropped.slice(0, 20).join(", ")}${dropped.length > 20 ? " …" : ""}`);
 
 function renderVocabularyMarkdown(data, categoryDefinitions) {
   const categoryNames = Object.keys(categoryDefinitions);

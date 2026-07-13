@@ -1,7 +1,7 @@
 import { describe } from "bun:test";
 import { assertMerge, assertRule } from "../../tests/testers";
 
-describe("line-height (line-height / line-h)", () => {
+describe("line-height (full name only)", () => {
   assertRule("line-height:none", ".line-height\\:none{line-height:1;}");
   assertRule("line-height:normal", ".line-height\\:normal{line-height:normal;}");
   assertRule("line-height:1x", ".line-height\\:1x{line-height:var(--line-height-1x);}");
@@ -107,7 +107,7 @@ describe("CSS Rhythm properties", () => {
   assertMerge(["line-height-step:0", "line-height-step:6"], "line-height-step:6");
 });
 
-describe("letter-spacing (letter-spacing / lsp)", () => {
+describe("letter-spacing (full name only)", () => {
   assertRule("letter-spacing:normal", ".letter-spacing\\:normal{letter-spacing:normal;}");
   assertRule("letter-spacing:1x", ".letter-spacing\\:1x{letter-spacing:var(--letter-spacing-1x);}");
   assertRule("letter-spacing:9x", ".letter-spacing\\:9x{letter-spacing:var(--letter-spacing-9x);}");
@@ -123,7 +123,7 @@ describe("letter-spacing (letter-spacing / lsp)", () => {
   assertRule("tracking:normal", "");
 });
 
-describe("word-spacing (word-spacing / wsp)", () => {
+describe("word-spacing (full name only)", () => {
   assertRule("word-spacing:normal", ".word-spacing\\:normal{word-spacing:normal;}");
   assertRule("word-spacing:1x", ".word-spacing\\:1x{word-spacing:var(--word-spacing-1x);}");
   assertRule("wsp:normal", "");
@@ -183,7 +183,7 @@ describe("white-space (full name only — no abbrev)", () => {
   assertMerge(["white-space-collapse:preserve@hover", "white-space:nowrap@hover"], "white-space:nowrap@hover");
 });
 
-describe("vertical-align (vertical-align / align)", () => {
+describe("vertical-align (full name only)", () => {
   assertRule("vertical-align:baseline", ".vertical-align\\:baseline{vertical-align:baseline;}");
   assertRule("vertical-align:sub", ".vertical-align\\:sub{vertical-align:sub;}");
   assertRule("vertical-align:super", ".vertical-align\\:super{vertical-align:super;}");
@@ -297,7 +297,7 @@ describe("hyphens (full name only — no abbrev)", () => {
   assertRule("hyphens:inherit", ".hyphens\\:inherit{hyphens:inherit;}");
 });
 
-describe("tab-size (tab-size / tab)", () => {
+describe("tab-size (full name only)", () => {
   assertRule("tab-size:4", ".tab-size\\:4{tab-size:4;}");
   assertRule("tab-size:0", ".tab-size\\:0{tab-size:0;}");
   assertRule("tab-size:4px", ".tab-size\\:4px{tab-size:4px;}");
