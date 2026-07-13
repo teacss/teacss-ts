@@ -3,6 +3,7 @@ import { classifyMaskExplicitStop, classifyMaskInferredStop } from "./helpers/ma
 
 const generatedGradientTypes = new Set(["linear", "radial", "conic", "repeating-linear", "repeating-radial", "repeating-conic"]);
 const gradientKinds = new Set(["linear", "radial", "conic"]);
+const transformFunctionPrefixes = new Set(["rotate-x", "rotate-y", "rotate-z", "skew", "skew-x", "skew-y"]);
 const legacyEdgeStopIndexes = new Map([
   ["from", "1"],
   ["to", "9"],
@@ -198,6 +199,16 @@ function resolveGradientStop(earlier: MergerTokenView, later: MergerTokenView): 
   return "earlier";
 }
 
+function resolveRawTransform(earlier: MergerTokenView, later: MergerTokenView): ResolveVerdict | null {
+  const earlierIsRaw = earlier.prefix === "transform";
+  const laterIsRaw = later.prefix === "transform";
+  const earlierIsFunction = transformFunctionPrefixes.has(earlier.prefix);
+  const laterIsFunction = transformFunctionPrefixes.has(later.prefix);
+  if (!(earlierIsRaw && laterIsFunction) && !(earlierIsFunction && laterIsRaw)) return null;
+  if (earlier.important !== later.important) return earlier.important ? "later" : "earlier";
+  return "earlier";
+}
+
 export const standardMergePlugin: MergerPlugin = {
   name: "@teacss/preset-standard/merge",
   group(token) {
@@ -209,6 +220,8 @@ export const standardMergePlugin: MergerPlugin = {
     return null;
   },
   resolve(earlier, later, ctx) {
+    const transform = resolveRawTransform(earlier, later);
+    if (transform != null) return transform;
     const stop = resolveGradientStop(earlier, later);
     if (stop != null) return stop;
     return resolveImage(earlier, later, ctx.defaultDrop);

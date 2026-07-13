@@ -121,7 +121,8 @@ const textWrapAtoms = ["text-wrap-mode", "text-wrap-style"];
 const whiteSpaceAtoms = ["white-space-collapse", "text-wrap-mode", "white-space-trim"];
 const screenReaderAtoms = ["position", "width", "height", ...spacingAtoms("padding"), ...spacingAtoms("margin"), ...overflowAtoms, "clip", ...whiteSpaceAtoms, ...sideAtoms("border-width", directionConflictMap[""])];
 const transitionAtoms = ["transition-property", "transition-timing-function", "transition-duration"];
-const animationAtoms = ["animation-name", "animation-duration", "animation-timing-function", "animation-delay", "animation-iteration-count", "animation-direction", "animation-fill-mode", "animation-play-state"];
+const animationAtoms = ["animation-name", "animation-duration", "animation-timing-function", "animation-delay", "animation-iteration-count", "animation-direction", "animation-fill-mode", "animation-play-state", "animation-timeline", "animation-range-start", "animation-range-end"];
+const transformFunctionAtoms = ["transform", "transform-rotate-x", "transform-rotate-y", "transform-rotate-z", "transform-skew-x", "transform-skew-y"];
 const positionTryAtoms = ["position-try-order", "position-try-fallbacks"];
 const textSpacingAtoms = ["text-spacing-trim", "text-autospace"];
 const verticalAlignAtoms = ["baseline-source", "alignment-baseline", "baseline-shift"];
@@ -428,9 +429,13 @@ const overlaps: Overlaps = {
   "scale-x": ["scale-x"],
   "scale-y": ["scale-y"],
   "scale-z": ["scale-z"],
-  skew: ["skew-x", "skew-y"],
-  "skew-x": ["skew-x"],
-  "skew-y": ["skew-y"],
+  transform: transformFunctionAtoms,
+  "rotate-x": ["transform-rotate-x"],
+  "rotate-y": ["transform-rotate-y"],
+  "rotate-z": ["transform-rotate-z"],
+  skew: ["transform-skew-x", "transform-skew-y"],
+  "skew-x": ["transform-skew-x"],
+  "skew-y": ["transform-skew-y"],
 
   transition: transitionAtoms,
   "transition-property": ["transition-property"],
@@ -446,6 +451,7 @@ const overlaps: Overlaps = {
   "animation-direction": ["animation-direction"],
   "animation-fill": ["animation-fill-mode"],
   "animation-play": ["animation-play-state"],
+  "animation-timeline": ["animation-timeline"],
   "animation-range": ["animation-range-start", "animation-range-end"],
   "animation-range-start": ["animation-range-start"],
   "animation-range-end": ["animation-range-end"],

@@ -198,6 +198,7 @@ function overlapProbe(prefix: string): string {
     "box-shadow-position": "box-shadow-position:outset",
     "ring-width": "ring-width:1",
     "inset-ring-width": "inset-ring-width:1",
+    transform: "transform:[scale(1.1)]",
     translate: "translate:1",
     "translate-x": "translate-x:1",
     "translate-y": "translate-y:1",
@@ -206,6 +207,9 @@ function overlapProbe(prefix: string): string {
     "scale-x": "scale-x:50",
     "scale-y": "scale-y:50",
     "scale-z": "scale-z:50",
+    "rotate-x": "rotate-x:45",
+    "rotate-y": "rotate-y:45",
+    "rotate-z": "rotate-z:45",
     skew: "skew:6",
     "skew-x": "skew-x:6",
     "skew-y": "skew-y:6",
@@ -223,6 +227,7 @@ function overlapProbe(prefix: string): string {
     "animation-direction": "animation-direction:normal",
     "animation-fill": "animation-fill:both",
     "animation-play": "animation-play:running",
+    "animation-timeline": "animation-timeline:auto",
     "animation-range": "animation-range:normal",
     "animation-range-start": "animation-range-start:normal",
     "animation-range-end": "animation-range-end:normal",
@@ -398,6 +403,12 @@ describe("standard conflict table", () => {
     expect(conflicts.overlaps.ps).toBeUndefined();
     expect(conflicts.overlaps["border-is"]).toBeUndefined();
     expect(conflicts.overlaps.transition).toEqual(["transition-property", "transition-timing-function", "transition-duration"]);
+    expect(conflicts.overlaps.animation).toEqual(["animation-name", "animation-duration", "animation-timing-function", "animation-delay", "animation-iteration-count", "animation-direction", "animation-fill-mode", "animation-play-state", "animation-timeline", "animation-range-start", "animation-range-end"]);
+    expect(conflicts.overlaps["animation-timeline"]).toEqual(["animation-timeline"]);
+    expect(conflicts.overlaps.transform).toEqual(["transform", "transform-rotate-x", "transform-rotate-y", "transform-rotate-z", "transform-skew-x", "transform-skew-y"]);
+    expect(conflicts.overlaps["rotate-x"]).toEqual(["transform-rotate-x"]);
+    expect(conflicts.overlaps["rotate-y"]).toEqual(["transform-rotate-y"]);
+    expect(conflicts.overlaps["rotate-z"]).toEqual(["transform-rotate-z"]);
     expect(conflicts.overlaps.columns).toEqual(["column-width", "column-count"]);
     expect(conflicts.overlaps["font-stretch"]).toEqual(["font-stretch"]);
     expect(conflicts.overlaps["item-track"]).toEqual(["item-direction"]);
@@ -488,6 +499,20 @@ describe("pre-bound cn (preset-standard/merge)", () => {
     expect(cn("d:flex", "d:none")).toBe("d:none");
     expect(cn("border-box", "box-sizing:content")).toBe("box-sizing:content");
     expect(cn("{p:4;m:2}@hover", "p:8@hover")).toBe("m:2@hover p:8@hover");
+  });
+
+  it("models the current animation shorthand timeline and range resets", () => {
+    expect(cn("animation-timeline:[view()]", "animation:fade-in")).toBe("animation:fade-in");
+    expect(cn("animation-range:[entry]", "animation:fade-in")).toBe("animation:fade-in");
+    expect(cn("animation:fade-in", "animation-timeline:[view()]")).toBe("animation:fade-in animation-timeline:[view()]");
+    expect(cn("animation:fade-in", "animation-range:[entry]")).toBe("animation:fade-in animation-range:[entry]");
+  });
+
+  it("keeps transform-function components composable while raw transform remains last-token-wins", () => {
+    expect(cn("rotate-x:45", "rotate-y:45", "skew-x:6")).toBe("rotate-x:45 rotate-y:45 skew-x:6");
+    expect(cn("rotate-x:45", "transform:[scale(1.1)]")).toBe("transform:[scale(1.1)]");
+    expect(cn("transform:[scale(1.1)]", "rotate-x:45")).toBe("rotate-x:45");
+    expect(cn("skew:6", "transform:[scale(1.1)]")).toBe("transform:[scale(1.1)]");
   });
 });
 
