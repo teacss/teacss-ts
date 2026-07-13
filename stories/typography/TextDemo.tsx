@@ -1,10 +1,11 @@
 import type { ReactNode } from "react";
 import { DemoSection } from "../_shared/DemoCanvas";
-import { demoCompactFrameClassName, demoSampleGridClassName, LabeledSample } from "../_shared/DemoPrimitives";
+import { demoCompactFrameClassName, demoSampleGridClassName, LabeledSample, TokenLabel } from "../_shared/DemoPrimitives";
 import { type GeneratedGuidanceRow, type GeneratedVocabTable, supportedValueGuidance } from "../_shared/generatedGuidance";
-import { StandardGeneratedDemo } from "../_shared/StandardGeneratedSections";
+import { StandardGeneratedDemo, standardGeneratedRows } from "../_shared/StandardGeneratedSections";
 import { BrowserGatedCssNote, CssSupportStatus } from "../_shared/SupportNotes";
 import tables from "../_vocab/tables.generated.json";
+import { completeTypographyExampleGroups, isSupportedTypographyForm, typographyExampleSourceHint } from "./TypographyExamples";
 
 const textFrameClassName = `${demoCompactFrameClassName} box-sizing:border-box m:0`;
 const sampleSupportClassName = "d:flex flex-wrap:wrap gap:1x m-b:1x";
@@ -32,11 +33,11 @@ function SampleSupport({ property, value }: { property: string; value: string })
   );
 }
 
-function TextSamples({ samples }: { samples: readonly TextSample[] }) {
+function TextSamples({ codeLabels = false, samples }: { codeLabels?: boolean; samples: readonly TextSample[] }) {
   return (
     <div className={demoSampleGridClassName}>
       {samples.map((sample) => (
-        <LabeledSample key={sample.className} label={sample.className} className="min-w:0 max-w:full overflow-x:auto grid-columns:[minmax(0,1fr)]">
+        <LabeledSample key={sample.className} label={codeLabels ? <TokenLabel>{sample.className}</TokenLabel> : sample.className} className="min-w:0 max-w:full overflow-x:auto grid-columns:[minmax(0,1fr)]">
           {sample.support ? <SampleSupport property={sample.support.property} value={sample.support.value} /> : null}
           {sample.contextClassName ? (
             <div className={sample.contextClassName}>
@@ -200,18 +201,7 @@ function textGuidance(property: string, value: string, className: string): React
   return `Sets ${property} to ${value}.`;
 }
 
-function TextCanvas({
-  title,
-  intro,
-  property,
-  label,
-  note,
-  children,
-  exampleTitleForSection,
-  groupReferenceRowsByCssProperty,
-  isSupportedForm,
-  referenceGroupDataAttribute,
-}: {
+type TextCanvasProps = {
   title: string;
   intro: ReactNode;
   property: string;
@@ -222,19 +212,36 @@ function TextCanvas({
   groupReferenceRowsByCssProperty?: boolean;
   isSupportedForm?: (row: GeneratedGuidanceRow) => boolean;
   referenceGroupDataAttribute?: `data-${string}`;
-}) {
+  typographyStandard?: boolean;
+};
+
+function TextCanvas(props: TextCanvasProps) {
+  const { title, intro, property, label, note, children, exampleTitleForSection, groupReferenceRowsByCssProperty, isSupportedForm, referenceGroupDataAttribute, typographyStandard = false } = props;
+  const guidance = (value: string, className: string) => textGuidance(property, value, className);
+  const rows = typographyStandard ? standardGeneratedRows(textTable, property, guidance) : [];
+  const resolvedSupportedForm = isSupportedForm ?? (typographyStandard ? isSupportedTypographyForm : undefined);
+  const exampleGroups = typographyStandard ? completeTypographyExampleGroups({ children, completeThemeTokens: property !== "text-color", note, rows }) : undefined;
+  const examplesNote = typographyStandard ? (property === "text-color" ? "Representative theme tokens and CSS color keywords are shown here; the complete palette and keyword surface remains in Token reference." : "Every CSS keyword is shown, followed by representative supported forms when available.") : undefined;
+  const referenceNote = typographyStandard ? (property === "text-color" ? "Theme palette tokens, CSS color keywords, TeaCSS-supported forms, and global keywords for text-color." : `Theme tokens when available, CSS keywords, TeaCSS-supported forms, and global keywords for ${property}.`) : undefined;
+
   return (
     <StandardGeneratedDemo
       anchorPrefix={`text-${property}`}
+      exampleGroups={exampleGroups}
+      examplesNote={examplesNote}
       exampleTitleForSection={exampleTitleForSection}
       groupReferenceRowsByCssProperty={groupReferenceRowsByCssProperty}
-      guidance={(value, className) => textGuidance(property, value, className)}
+      guidance={guidance}
       intro={intro}
-      isSupportedForm={isSupportedForm}
+      isSupportedForm={resolvedSupportedForm}
       label={label}
+      listAttribute={typographyStandard ? "data-typography-example-list" : undefined}
       note={note}
       property={property}
       referenceGroupDataAttribute={referenceGroupDataAttribute}
+      referenceNote={referenceNote}
+      rowAttribute={typographyStandard ? "data-typography-example-row" : undefined}
+      sourceHint={typographyStandard ? typographyExampleSourceHint : undefined}
       splitDemoSections
       table={textTable}
       title={title}
@@ -242,6 +249,10 @@ function TextCanvas({
       {children}
     </StandardGeneratedDemo>
   );
+}
+
+function TypographyTextCanvas(props: Omit<TextCanvasProps, "typographyStandard">) {
+  return <TextCanvas {...props} typographyStandard />;
 }
 
 const wrapComparisonText = "A well-composed heading needs enough words to wrap into several readable lines without leaving a lonely final word.";
@@ -318,7 +329,7 @@ function DecorationPropertyDemo({ title, intro, note, samples, supportValue }: {
 
 export function TextAlignDemo() {
   return (
-    <TextCanvas
+    <TypographyTextCanvas
       title="text-align"
       intro="Aligns inline content inside its line box. Use `text-align:*` for physical edges, writing-direction-aware start/end alignment, centering, or full-line justification."
       property="text-align"
@@ -329,24 +340,24 @@ export function TextAlignDemo() {
         <TextSamples samples={textAlignSamples} />
         <BrowserGatedCssNote property="text-align" value="justify-all" effect="guaranteed every-line justification" />
       </DemoSection>
-    </TextCanvas>
+    </TypographyTextCanvas>
   );
 }
 
 export function TextTransformDemo() {
   return (
-    <TextCanvas title="text-transform" intro="Changes the case of the rendered text without altering the source." property="text-transform" label="text-transform:" note="Use these values for visual casing only; the DOM text stays exactly as authored.">
+    <TypographyTextCanvas title="text-transform" intro="Changes the case of the rendered text without altering the source." property="text-transform" label="text-transform:" note="Use these values for visual casing only; the DOM text stays exactly as authored.">
       <DemoSection label="text-transform:" note="Use this for visual casing only: the DOM text stays the same, while the browser changes how it is painted.">
         <TextSamples samples={textTransformSamples} />
         <BrowserGatedCssNote property="text-transform" value="full-size-kana" effect="a guaranteed live kana transformation" />
       </DemoSection>
-    </TextCanvas>
+    </TypographyTextCanvas>
   );
 }
 
 export function TextWrapDemo() {
   return (
-    <TextCanvas
+    <TypographyTextCanvas
       title="text-wrap"
       intro="Controls whether and how text wraps across lines. Use `text-wrap:wrap` or `text-wrap:nowrap` for the basic mode, then balance, pretty, or stable when line-break quality matters."
       property="text-wrap"
@@ -356,7 +367,7 @@ export function TextWrapDemo() {
       <DemoSection label="text-wrap:" note="wrap/nowrap decide whether soft line breaks are allowed; balance, pretty, and stable tune the quality of those breaks.">
         <TextSamples samples={textWrapSamples} />
       </DemoSection>
-    </TextCanvas>
+    </TypographyTextCanvas>
   );
 }
 
@@ -394,7 +405,7 @@ export function TextOverflowDemo() {
 
 export function TextColorDemo() {
   return (
-    <TextCanvas title="text-color" intro="Sets the text fill — any palette token works; see the Colors story for the full scale." property="text-color" label="text-color:" note="Use palette colors for text color; currentColor keeps icon/text systems inheritable.">
+    <TypographyTextCanvas title="text-color" intro="Sets the text fill — any palette token works; see the Colors story for the full scale." property="text-color" label="text-color:" note="Use palette colors for text color; currentColor keeps icon/text systems inheritable.">
       <DemoSection label="text-color:red-900" note="A darker palette step keeps ordinary text readable on this light preview background.">
         <p className={`text-color:red-900 ${textFrameClassName}`}>red text</p>
       </DemoSection>
@@ -404,7 +415,7 @@ export function TextColorDemo() {
       <DemoSection label="text-color:current" note="Inherits the surrounding currentColor.">
         <p className={`text-color:current ${textFrameClassName}`}>current color text</p>
       </DemoSection>
-    </TextCanvas>
+    </TypographyTextCanvas>
   );
 }
 
@@ -588,7 +599,7 @@ export function TextUnderlinePositionDemo() {
 
 export function TextIndentDemo() {
   return (
-    <TextCanvas
+    <TypographyTextCanvas
       title="text-indent"
       intro="Moves only the first formatted line of a block inward or outward. Use `text-indent:*` for paragraph indentation; use margin or padding when the entire block should move."
       property="text-indent"
@@ -601,7 +612,7 @@ export function TextIndentDemo() {
       <DemoSection label="text-indent:16" note="A deeper 4rem first-line indent using the same TeaCSS spacing step.">
         <p className={`text-indent:16 w:[280px] max-w:full ${textFrameClassName}`}>The first line of this paragraph is indented while the following lines start flush at the edge.</p>
       </DemoSection>
-    </TextCanvas>
+    </TypographyTextCanvas>
   );
 }
 
@@ -626,7 +637,7 @@ export function TextEmphasisStyleDemo() {
 
 export function TextOrientationDemo() {
   return (
-    <TextCanvas title="text-orientation" intro="Sets how characters sit within a vertical writing mode." property="text-orientation" label="text-orientation:" note="These values only become visible in a vertical writing mode such as vertical-rl.">
+    <TypographyTextCanvas title="text-orientation" intro="Sets how characters sit within a vertical writing mode." property="text-orientation" label="text-orientation:" note="These values only become visible in a vertical writing mode such as vertical-rl.">
       <DemoSection label="text-orientation:mixed" note="Rotates Latin glyphs sideways, keeps CJK upright (the default).">
         <SampleSupport property="text-orientation" value="mixed" />
         <p lang="ja" className={`text-orientation:mixed writing-mode:vertical-rl h:[140px] ${textFrameClassName}`}>
@@ -646,13 +657,13 @@ export function TextOrientationDemo() {
         </p>
       </DemoSection>
       <BrowserGatedCssNote property="text-orientation" value="use-glyph-orientation" effect="a guaranteed legacy glyph-orientation result" />
-    </TextCanvas>
+    </TypographyTextCanvas>
   );
 }
 
 export function TextAlignLastDemo() {
   return (
-    <TextCanvas title="text-align-last" intro="Aligns the final line of a justified block." property="text-align-last" label="text-align-last:" note="Use this with multi-line text when the final line needs a different alignment than the earlier lines.">
+    <TypographyTextCanvas title="text-align-last" intro="Aligns the final line of a justified block." property="text-align-last" label="text-align-last:" note="Use this with multi-line text when the final line needs a different alignment than the earlier lines.">
       <DemoSection label="text-align-last:left" note="Leaves the last line at the start edge (the default).">
         <p className={`text-align-last:left text-align:justify w:[240px] max-w:full ${textFrameClassName}`}>This justified paragraph spreads its lines, but the last line stays at the left edge.</p>
       </DemoSection>
@@ -662,7 +673,7 @@ export function TextAlignLastDemo() {
       <DemoSection label="text-align-last:justify" note="Stretches even the last line to both edges.">
         <p className={`text-align-last:justify text-align:justify w:[240px] max-w:full ${textFrameClassName}`}>This justified paragraph spreads its lines, and the last line is justified too.</p>
       </DemoSection>
-    </TextCanvas>
+    </TypographyTextCanvas>
   );
 }
 
@@ -798,7 +809,7 @@ export function TextStrokeDemo() {
 
 export function TextJustifyDemo() {
   return (
-    <TextCanvas title="text-justify" intro="Selects the justification algorithm used when text-align:justify is in effect." property="text-justify" label="text-justify:" note="This only matters when text-align:justify is active; otherwise there is no extra line filling to tune.">
+    <TypographyTextCanvas title="text-justify" intro="Selects the justification algorithm used when text-align:justify is in effect." property="text-justify" label="text-justify:" note="This only matters when text-align:justify is active; otherwise there is no extra line filling to tune.">
       <DemoSection label="text-justify:inter-word" note="Distributes extra space between words (default for Latin text).">
         <p lang="en" className={`text-align:justify text-justify:inter-word w:[220px] max-w:full ${textFrameClassName}`}>
           Justified copy spreads the spaces between words to fill each line.
@@ -809,7 +820,7 @@ export function TextJustifyDemo() {
           Justified copy spreads the spaces between words to fill each line.
         </p>
       </DemoSection>
-    </TextCanvas>
+    </TypographyTextCanvas>
   );
 }
 
@@ -828,20 +839,20 @@ export function TextDecorationSkipInkDemo() {
 
 export function TextWrapModeDemo() {
   return (
-    <TextCanvas title="text-wrap-mode" intro="Whether lines may wrap at soft break opportunities — wrap (yes) or nowrap (no)." property="text-wrap-mode" label="text-wrap-mode:" note="This is the mode half of text-wrap; it answers whether soft wrapping is allowed at all.">
+    <TypographyTextCanvas title="text-wrap-mode" intro="Whether lines may wrap at soft break opportunities — wrap (yes) or nowrap (no)." property="text-wrap-mode" label="text-wrap-mode:" note="This is the mode half of text-wrap; it answers whether soft wrapping is allowed at all.">
       <DemoSection label="text-wrap-mode:wrap" note="Soft wrapping enabled — text breaks onto new lines.">
         <p className={`text-wrap-mode:wrap w:[200px] max-w:full ${textFrameClassName}`}>This sentence wraps onto multiple lines inside its box.</p>
       </DemoSection>
       <DemoSection label="text-wrap-mode:nowrap" note="Wrapping is disabled; the local preview clips the long line so it cannot overflow the page.">
         <p className={`text-wrap-mode:nowrap overflow:hidden text-overflow:clip w:[200px] max-w:full ${textFrameClassName}`}>This sentence stays on a single line regardless of width.</p>
       </DemoSection>
-    </TextCanvas>
+    </TypographyTextCanvas>
   );
 }
 
 export function TextWrapStyleDemo() {
   return (
-    <TextCanvas title="text-wrap-style" intro="How wrapping balances line lengths — balance evens ragged lines, pretty improves the last few." property="text-wrap-style" label="text-wrap-style:" note="This is the quality half of text-wrap; it only matters when wrapping is allowed.">
+    <TypographyTextCanvas title="text-wrap-style" intro="How wrapping balances line lengths — balance evens ragged lines, pretty improves the last few." property="text-wrap-style" label="text-wrap-style:" note="This is the quality half of text-wrap; it only matters when wrapping is allowed.">
       <DemoSection label="text-wrap-style:balance" note="Evens out the length of each wrapped line (best for short headings).">
         <SampleSupport property="text-wrap-style" value="balance" />
         <p className={`text-wrap-style:balance w:[260px] max-w:full ${textFrameClassName}`}>{wrapComparisonText}</p>
@@ -851,6 +862,6 @@ export function TextWrapStyleDemo() {
         <p className={`text-wrap-style:pretty w:[260px] max-w:full ${textFrameClassName}`}>{wrapComparisonText}</p>
       </DemoSection>
       <BrowserGatedCssNote property="text-wrap-style" value="pretty" effect="identical wrapping quality across browsers" />
-    </TextCanvas>
+    </TypographyTextCanvas>
   );
 }

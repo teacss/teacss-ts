@@ -17,6 +17,7 @@ import {
   LineGridDemo,
   LineHeightDemo,
   LineHeightStepDemo,
+  OverflowWrapDemo,
   TabSizeDemo,
   TextBoxEdgeDemo,
   TextBoxTrimDemo,
@@ -26,8 +27,102 @@ import {
   WordBreakDemo,
   WordSpacingDemo,
 } from "./TypographyDemo";
+import { isSupportedTypographyForm, isThemeTypographyRow } from "./TypographyExamples";
+
+function coreExamples(html: string) {
+  return html.slice(0, html.indexOf('data-token-reference="collapsed"'));
+}
+
+function countOccurrences(source: string, needle: string) {
+  return source.split(needle).length - 1;
+}
 
 describe("typography demos", () => {
+  it("groups complete keyword examples with the same taxonomy as fonts", () => {
+    const html = coreExamples(renderToStaticMarkup(<WhiteSpaceDemo />));
+
+    expect(countOccurrences(html, 'data-typography-example-row=""')).toEqual(1);
+    expect(html.includes(">CSS keywords</h4>")).toEqual(true);
+    expect(html.includes(">white-space</h4>")).toEqual(false);
+    expect(html.includes('data-typography-core-token="white-space:normal"')).toEqual(true);
+    expect(html.includes('data-typography-core-token="white-space:nowrap"')).toEqual(true);
+    expect(html.includes('data-typography-core-token="white-space:pre"')).toEqual(true);
+    expect(html.includes('data-typography-core-token="white-space:pre-line"')).toEqual(true);
+    expect(html.includes('data-typography-core-token="white-space:pre-wrap"')).toEqual(true);
+    expect(html.includes('data-typography-core-token="white-space:break-spaces"')).toEqual(true);
+  });
+
+  it("lists every line-height theme token before every CSS keyword", () => {
+    const html = coreExamples(renderToStaticMarkup(<LineHeightDemo />));
+
+    expect(countOccurrences(html, 'data-typography-example-row=""')).toEqual(2);
+    expect(html.indexOf(">Theme tokens</h4>") < html.indexOf(">CSS keywords</h4>")).toEqual(true);
+    expect(html.includes('data-typography-core-token="line-height:1x"')).toEqual(true);
+    expect(html.includes('data-typography-core-token="line-height:2x"')).toEqual(true);
+    expect(html.includes('data-typography-core-token="line-height:3x"')).toEqual(true);
+    expect(html.includes('data-typography-core-token="line-height:4x"')).toEqual(true);
+    expect(html.includes('data-typography-core-token="line-height:5x"')).toEqual(true);
+    expect(html.includes('data-typography-core-token="line-height:6x"')).toEqual(true);
+    expect(html.includes('data-typography-core-token="line-height:7x"')).toEqual(true);
+    expect(html.includes('data-typography-core-token="line-height:8x"')).toEqual(true);
+    expect(html.includes('data-typography-core-token="line-height:9x"')).toEqual(true);
+    expect(html.includes('data-typography-core-token="line-height:none"')).toEqual(true);
+    expect(html.includes('data-typography-core-token="line-height:normal"')).toEqual(true);
+  });
+
+  it("orders the complete token reference with the same taxonomy as fonts", () => {
+    const html = renderToStaticMarkup(<LineHeightDemo />);
+    const themeIndex = html.indexOf('data-reference-group="theme-tokens"');
+    const keywordIndex = html.indexOf('data-reference-group="css-keywords"');
+    const supportedIndex = html.indexOf('data-reference-group="supported-forms"');
+    const globalIndex = html.indexOf('data-reference-group="global-keywords"');
+
+    expect(themeIndex < keywordIndex).toEqual(true);
+    expect(keywordIndex < supportedIndex).toEqual(true);
+    expect(supportedIndex < globalIndex).toEqual(true);
+    expect(html.includes("line-height:1x")).toEqual(true);
+    expect(html.includes("line-height:normal")).toEqual(true);
+    expect(html.includes("line-height:$lineHeight")).toEqual(true);
+    expect(html.includes("line-height:inherit")).toEqual(true);
+  });
+
+  it("completes extended typography keywords through the shared wrapper", () => {
+    const html = coreExamples(renderToStaticMarkup(<TextAlignAllDemo />));
+
+    expect(countOccurrences(html, 'data-typography-example-row=""')).toEqual(1);
+    expect(html.includes(">CSS keywords</h4>")).toEqual(true);
+    expect(html.includes('data-typography-core-token="text-align-all:start"')).toEqual(true);
+    expect(html.includes('data-typography-core-token="text-align-all:end"')).toEqual(true);
+    expect(html.includes('data-typography-core-token="text-align-all:left"')).toEqual(true);
+    expect(html.includes('data-typography-core-token="text-align-all:right"')).toEqual(true);
+    expect(html.includes('data-typography-core-token="text-align-all:center"')).toEqual(true);
+    expect(html.includes('data-typography-core-token="text-align-all:justify"')).toEqual(true);
+    expect(html.includes('data-typography-core-token="text-align-all:match-parent"')).toEqual(true);
+  });
+
+  it("classifies the bare block-step default as a supported form", () => {
+    const html = renderToStaticMarkup(<BlockStepDemo />);
+    const examples = coreExamples(html);
+
+    expect(examples.includes(">Supported forms</h4>")).toEqual(true);
+    expect(examples.includes(">CSS keywords</h4>")).toEqual(false);
+    expect(examples.includes('data-typography-core-token="block-step"')).toEqual(true);
+    expect(html.includes('data-reference-group="supported-forms"')).toEqual(true);
+    expect(html.includes('data-reference-group="css-keywords"')).toEqual(false);
+  });
+
+  it("keeps palette opacity modifiers in supported forms only", () => {
+    const row = {
+      className: "text-color:red-500/50",
+      css: "color: color-mix(in srgb, var(--color-red-500) 50%, transparent);",
+      guidance: null,
+      value: "red-500/50",
+    };
+
+    expect(isThemeTypographyRow(row)).toEqual(false);
+    expect(isSupportedTypographyForm(row)).toEqual(true);
+  });
+
   it("styles text measures and sample layout with TeaCSS classes", () => {
     const html = renderToStaticMarkup(<WhiteSpaceDemo />);
 
@@ -180,6 +275,21 @@ describe("typography demos", () => {
     expect(lineBreakHtml.includes('lang="ja"')).toEqual(true);
     expect(hyphenationHtml.includes('lang="en"')).toEqual(true);
     expect(initialLetterHtml.includes("形に合わせて和文の頭文字を配置します")).toEqual(true);
+  });
+
+  it("preserves authored comparison context while grouping core examples", () => {
+    const lineBreakHtml = coreExamples(renderToStaticMarkup(<LineBreakDemo />));
+    const overflowWrapHtml = coreExamples(renderToStaticMarkup(<OverflowWrapDemo />));
+    const comparisonStart = overflowWrapHtml.indexOf('data-min-content-comparison="overflow-wrap"');
+    const comparisonEnd = overflowWrapHtml.indexOf('data-support="comparison-context"', comparisonStart);
+    const minContentComparison = overflowWrapHtml.slice(comparisonStart, comparisonEnd);
+
+    expect(countOccurrences(lineBreakHtml, 'data-support="comparison-context"')).toEqual(1);
+    expect(lineBreakHtml.includes("Comparison context: loose and strict use identical punctuation-heavy CJK copy")).toEqual(true);
+    expect(countOccurrences(overflowWrapHtml, 'data-min-content-comparison="overflow-wrap"')).toEqual(1);
+    expect(countOccurrences(overflowWrapHtml, 'data-support="comparison-context"')).toEqual(1);
+    expect(minContentComparison.includes("overflow-wrap:break-word min-content")).toEqual(true);
+    expect(minContentComparison.includes("overflow-wrap:anywhere min-content")).toEqual(true);
   });
 
   it("keeps Japanese typography samples in Japanese language context", () => {

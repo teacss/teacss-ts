@@ -24,7 +24,78 @@ import {
   TextWrapStyleDemo,
 } from "./TextDemo";
 
+function coreExamples(html: string) {
+  return html.slice(0, html.indexOf('data-token-reference="collapsed"'));
+}
+
+function countOccurrences(source: string, needle: string) {
+  return source.split(needle).length - 1;
+}
+
 describe("text demos", () => {
+  it("uses the fonts taxonomy for typography core examples", () => {
+    const html = coreExamples(renderToStaticMarkup(<TextAlignDemo />));
+
+    expect(countOccurrences(html, 'data-typography-example-row=""')).toEqual(1);
+    expect(html.includes(">CSS keywords</h4>")).toEqual(true);
+    expect(html.includes(">text-align</h4>")).toEqual(false);
+    expect(html.includes(">text-align:</code>")).toEqual(false);
+    expect(html.includes('data-typography-core-token="text-align:left"')).toEqual(true);
+    expect(html.includes('data-typography-core-token="text-align:center"')).toEqual(true);
+    expect(html.includes('data-typography-core-token="text-align:right"')).toEqual(true);
+    expect(html.includes('data-typography-core-token="text-align:justify"')).toEqual(true);
+    expect(html.includes('data-typography-core-token="text-align:start"')).toEqual(true);
+    expect(html.includes('data-typography-core-token="text-align:end"')).toEqual(true);
+    expect(html.includes('data-typography-core-token="text-align:match-parent"')).toEqual(true);
+    expect(html.includes('data-typography-core-token="text-align:justify-all"')).toEqual(true);
+  });
+
+  it("preserves authored section notes without restoring property headings", () => {
+    const textAlignHtml = coreExamples(renderToStaticMarkup(<TextAlignDemo />));
+    const textTransformHtml = coreExamples(renderToStaticMarkup(<TextTransformDemo />));
+    const textWrapHtml = coreExamples(renderToStaticMarkup(<TextWrapDemo />));
+
+    expect(countOccurrences(textAlignHtml, "justify spreads words so full lines touch both sides")).toEqual(1);
+    expect(countOccurrences(textTransformHtml, "Use this for visual casing only: the DOM text stays the same")).toEqual(1);
+    expect(countOccurrences(textWrapHtml, "wrap/nowrap decide whether soft line breaks are allowed")).toEqual(1);
+    expect(textAlignHtml.includes(">text-align:</code>")).toEqual(false);
+    expect(textTransformHtml.includes(">text-transform:</code>")).toEqual(false);
+    expect(textWrapHtml.includes(">text-wrap:</code>")).toEqual(false);
+  });
+
+  it("keeps text-color core examples representative while documenting the full reference taxonomy", () => {
+    const fullHtml = renderToStaticMarkup(<TextColorDemo />);
+    const html = coreExamples(fullHtml);
+    const cssKeywordIndex = fullHtml.indexOf('data-reference-group="css-color-keywords"');
+    const supportedIndex = fullHtml.indexOf('data-reference-group="supported-forms"');
+    const globalIndex = fullHtml.indexOf('data-reference-group="global-keywords"');
+    const cssKeywordReference = fullHtml.slice(cssKeywordIndex, supportedIndex);
+    const supportedReference = fullHtml.slice(supportedIndex, globalIndex);
+
+    expect(html.includes(">Theme tokens</h4>")).toEqual(true);
+    expect(html.includes(">CSS keywords</h4>")).toEqual(true);
+    expect(html.includes('data-typography-core-token="text-color:red-900"')).toEqual(true);
+    expect(html.includes('data-typography-core-token="text-color:green-900"')).toEqual(true);
+    expect(html.includes('data-typography-core-token="text-color:current"')).toEqual(true);
+    expect(html.includes("data-demo-section-row")).toEqual(false);
+    expect(countOccurrences(html, 'data-typography-core-token="text-color:')).toEqual(6);
+    expect(fullHtml.includes("Representative theme tokens and CSS color keywords are shown here; the complete palette and keyword surface remains in Token reference.")).toEqual(true);
+    expect(fullHtml.includes("Theme palette tokens, CSS color keywords, TeaCSS-supported forms, and global keywords for text-color.")).toEqual(true);
+    expect(fullHtml.includes('data-reference-group="red"')).toEqual(true);
+    expect(fullHtml.includes('data-reference-group="css-color-keywords"')).toEqual(true);
+    expect(fullHtml.includes('data-reference-group="supported-forms"')).toEqual(true);
+    expect(fullHtml.includes('data-reference-group="global-keywords"')).toEqual(true);
+    expect(cssKeywordReference.includes("text-color:red-500/50")).toEqual(false);
+    expect(supportedReference.includes("text-color:red-500/50")).toEqual(true);
+  });
+
+  it("classifies the text-indent px shortcut as a supported form", () => {
+    const html = renderToStaticMarkup(<TextIndentDemo />);
+
+    expect(html.includes('data-reference-group="supported-forms"')).toEqual(true);
+    expect(html.indexOf('data-reference-group="supported-forms"') < html.indexOf("text-indent:px")).toEqual(true);
+  });
+
   it("uses real direction and parent contexts for text alignment", () => {
     const html = renderToStaticMarkup(<TextAlignDemo />);
 

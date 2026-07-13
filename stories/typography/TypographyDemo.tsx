@@ -1,19 +1,16 @@
 import type { CSSProperties, ReactNode } from "react";
 import { DemoCanvasWithReference, DemoSection } from "../_shared/DemoCanvas";
-import { LabeledSample as BaseLabeledSample, demoFrameClassName, demoSampleGridClassName } from "../_shared/DemoPrimitives";
+import { LabeledSample as BaseLabeledSample, demoFrameClassName, demoSampleGridClassName, TokenLabel } from "../_shared/DemoPrimitives";
 import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance, supportedValueGuidance } from "../_shared/generatedGuidance";
 import type { RuleReferenceGroup } from "../_shared/RuleTokenGallery";
 import { StandardGeneratedDemo } from "../_shared/StandardGeneratedSections";
-import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
+import { CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
 import { BrowserGatedCssNote, CssSupportStatus } from "../_shared/SupportNotes";
 import { isGlobalKeywordValue, referenceRows } from "../_shared/tokenReferenceRows";
 import tables from "../_vocab/tables.generated.json";
+import { completeTypographyExampleGroups, isSupportedTypographyForm, isThemeTypographyRow, typographyExampleSourceHint } from "./TypographyExamples";
 
 type TypographyRow = GeneratedGuidanceRow;
-type TypographyExampleSample = {
-  key: string;
-  node: ReactNode;
-};
 
 const typographyTable = { ...tables.typography, ...tables.overflows } as GeneratedVocabTable;
 const typographyFrameClassName = `${demoFrameClassName} box-sizing:border-box m:0`;
@@ -44,7 +41,7 @@ function supportForLabel(label: ReactNode) {
 function LabeledSample({ label, children, className, style }: { label: ReactNode; children: ReactNode; className?: string; style?: CSSProperties }) {
   const support = supportForLabel(label);
   return (
-    <BaseLabeledSample label={label} className={className} style={style}>
+    <BaseLabeledSample label={typeof label === "string" ? <TokenLabel>{label}</TokenLabel> : label} className={className} style={style}>
       {support ? (
         <span data-typography-sample-support={label} className="d:flex flex-wrap:wrap gap:1x">
           <CssSupportStatus property={support.property} value={support.value} />
@@ -312,16 +309,6 @@ function textCombineGuidance(value: string) {
   return cascadeGuidance("text-combine-upright", value);
 }
 
-function isThemeTypographyRow(row: TypographyRow) {
-  return !row.value.startsWith("$") && /var\(--(?:line-height|letter-spacing|word-spacing)-/.test(row.css ?? "");
-}
-
-function isSupportedTypographyForm(row: TypographyRow) {
-  if (row.value.startsWith("$") || row.value.startsWith("[")) return true;
-  if (/^-?\d/.test(row.value) && !/^\d+x$/.test(row.value)) return true;
-  return false;
-}
-
 function TypographyTokenReference({ rows, title }: { rows: readonly TypographyRow[]; title: string }) {
   const themeRows = rows.filter((row) => isThemeTypographyRow(row));
   const supportedRows = rows.filter((row) => isSupportedTypographyForm(row));
@@ -364,14 +351,8 @@ function TypographyTokenReference({ rows, title }: { rows: readonly TypographyRo
   return <TokenReferenceGroups anchorPrefix={`typography-${title}`} groups={groups} />;
 }
 
-function TypographyExamplesSection({ note, title, children }: { note: ReactNode; title: string; children: ReactNode }) {
-  const groups: readonly CoreExampleGroup<TypographyExampleSample>[] = [
-    {
-      title,
-      note,
-      samples: [{ key: "examples", node: children }],
-    },
-  ];
+function TypographyExamplesSection({ note, rows, children }: { note: ReactNode; rows: readonly TypographyRow[]; children: ReactNode }) {
+  const groups = completeTypographyExampleGroups({ children, note, rows });
 
   return (
     <CoreExampleGroups
@@ -387,6 +368,7 @@ function TypographyExamplesSection({ note, title, children }: { note: ReactNode;
         </div>
       )}
       rowAttribute="data-typography-example-row"
+      sourceHint={typographyExampleSourceHint}
     />
   );
 }
@@ -396,11 +378,11 @@ function GuidedTypographyDemo({ title, intro, note, rows, children }: { title: s
     <DemoCanvasWithReference
       title={title}
       intro={intro}
-      examplesNote="Representative authored examples for the main TeaCSS forms on this page. Each sample applies the real class being taught."
+      examplesNote={rows.some((row) => isThemeTypographyRow(row)) ? "Every configured theme token is shown first, followed by every CSS keyword and representative supported forms when available." : "Every CSS keyword is shown, followed by representative supported forms when available."}
       reference={<TypographyTokenReference rows={rows} title={title} />}
       referenceNote={`Theme tokens when available, CSS keywords, TeaCSS-supported forms, and global keywords for ${title}.`}
     >
-      <TypographyExamplesSection title={title} note={note}>
+      <TypographyExamplesSection note={note} rows={rows}>
         {children}
       </TypographyExamplesSection>
     </DemoCanvasWithReference>
