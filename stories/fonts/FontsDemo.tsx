@@ -293,6 +293,12 @@ function isSupportedFontForm(row: GeneratedGuidanceRow) {
   return false;
 }
 
+function cssKeywordFontSamples(property: string, sample: (row: GeneratedGuidanceRow) => ReactNode): readonly FontSampleRow[] {
+  return rowsForGeneratedGuidance(fontsTable, property, () => null)
+    .filter((row) => !isThemeFontRow(row) && !isSupportedFontForm(row) && !isGlobalKeywordValue(row.value))
+    .map((row) => ({ className: row.className, sample: sample(row) }));
+}
+
 function FontTokenReference({ property, guidance, title }: { property: string; guidance: (value: string, className: string) => ReactNode; title: string }) {
   const rows = withAdditionalRows(rowsForGeneratedGuidance(fontsTable, property, guidance), additionalFontSupportedRows[property]);
   const themeRows = rows.filter((row) => isThemeFontRow(row));
@@ -389,7 +395,7 @@ function FontGuidedDemo({
     <DemoCanvasWithReference
       title={title}
       intro={intro}
-      examplesNote={groups ? "Every configured theme token is shown first, followed by representative CSS keyword forms." : "Representative authored examples for the main TeaCSS forms on this page. Each sample applies the real class being taught."}
+      examplesNote={groups ? "Every configured theme token is shown first, followed by every CSS keyword form." : "Representative authored examples for the main TeaCSS forms on this page. Each sample applies the real class being taught."}
       reference={<FontTokenReference property={property} guidance={guidance} title={title} />}
       referenceNote={`Theme tokens when available, CSS keywords, TeaCSS-supported forms, and global keywords for ${title}.`}
     >
@@ -408,14 +414,8 @@ export function FontSizeDemo() {
     },
     {
       title: tokenReferenceTitles.cssKeywords,
-      note: "Representative absolute and parent-relative CSS font-size keywords.",
-      samples: [
-        { className: "font-size:small", sample: "small keyword" },
-        { className: "font-size:medium", sample: "medium keyword" },
-        { className: "font-size:large", sample: "large keyword" },
-        { className: "font-size:smaller", sample: "smaller than parent" },
-        { className: "font-size:larger", sample: "larger than parent" },
-      ],
+      note: "All absolute-size and parent-relative CSS font-size keywords.",
+      samples: cssKeywordFontSamples("font-size", (row) => `${row.value} keyword`),
     },
   ];
   return (
@@ -427,7 +427,7 @@ export function FontSizeDemo() {
       note="Pick a scale step or keyword that matches the text role, then let layout handle surrounding space."
       guidance={fontSizeGuidance}
       groups={groups}
-      sourceHint="font-size:1x font-size:2x font-size:3x font-size:4x font-size:5x font-size:6x font-size:7x font-size:8x font-size:9x"
+      sourceHint="font-size:1x font-size:2x font-size:3x font-size:4x font-size:5x font-size:6x font-size:7x font-size:8x font-size:9x font-size:xx-small font-size:x-small font-size:small font-size:medium font-size:large font-size:x-large font-size:xx-large font-size:xxx-large font-size:larger font-size:smaller"
     />
   );
 }
@@ -441,13 +441,8 @@ export function FontWeightDemo() {
     },
     {
       title: tokenReferenceTitles.cssKeywords,
-      note: "CSS absolute and parent-relative font-weight keywords.",
-      samples: [
-        { className: "font-weight:normal", sample: "normal text" },
-        { className: "font-weight:bold", sample: "bold text" },
-        { className: "font-weight:lighter", sample: "lighter than parent" },
-        { className: "font-weight:bolder", sample: "bolder than parent" },
-      ],
+      note: "All absolute and parent-relative CSS font-weight keywords.",
+      samples: cssKeywordFontSamples("font-weight", (row) => `${row.value} text`),
     },
   ];
   return (
@@ -459,7 +454,7 @@ export function FontWeightDemo() {
       note="Use weight to establish hierarchy without changing the text size."
       guidance={fontWeightGuidance}
       groups={groups}
-      sourceHint="font-weight:1x font-weight:2x font-weight:3x font-weight:4x font-weight:5x font-weight:6x font-weight:7x font-weight:8x font-weight:9x"
+      sourceHint="font-weight:1x font-weight:2x font-weight:3x font-weight:4x font-weight:5x font-weight:6x font-weight:7x font-weight:8x font-weight:9x font-weight:normal font-weight:bold font-weight:bolder font-weight:lighter"
     />
   );
 }
@@ -473,12 +468,8 @@ export function FontFamilyDemo() {
     },
     {
       title: tokenReferenceTitles.cssKeywords,
-      note: "Representative CSS generic and UI font-family keywords.",
-      samples: [
-        { className: "font-family:serif", sample: "generic serif text" },
-        { className: "font-family:system-ui", sample: "system UI text" },
-        { className: "font-family:ui-monospace", sample: "UI monospace text" },
-      ],
+      note: "All CSS generic and UI font-family keywords.",
+      samples: cssKeywordFontSamples("font-family", (row) => `${row.value} family`),
     },
   ];
   return (
@@ -490,7 +481,7 @@ export function FontFamilyDemo() {
       note="Choose the stack by content role, not decoration alone."
       guidance={fontFamilyGuidance}
       groups={groups}
-      sourceHint="font-family:sans font-family:classic font-family:mono"
+      sourceHint="font-family:sans font-family:classic font-family:mono font-family:serif font-family:sans-serif font-family:monospace font-family:cursive font-family:fantasy font-family:system-ui font-family:ui-serif font-family:ui-sans-serif font-family:ui-monospace font-family:ui-rounded font-family:emoji font-family:math font-family:fangsong"
     />
   );
 }

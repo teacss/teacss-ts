@@ -43,6 +43,16 @@ describe("font theme token examples", () => {
     expect(html.includes('data-font-sample="font-size:7x"')).toEqual(true);
     expect(html.includes('data-font-sample="font-size:8x"')).toEqual(true);
     expect(html.includes('data-font-sample="font-size:9x"')).toEqual(true);
+    expect(html.includes('data-font-sample="font-size:xx-small"')).toEqual(true);
+    expect(html.includes('data-font-sample="font-size:x-small"')).toEqual(true);
+    expect(html.includes('data-font-sample="font-size:small"')).toEqual(true);
+    expect(html.includes('data-font-sample="font-size:medium"')).toEqual(true);
+    expect(html.includes('data-font-sample="font-size:large"')).toEqual(true);
+    expect(html.includes('data-font-sample="font-size:x-large"')).toEqual(true);
+    expect(html.includes('data-font-sample="font-size:xx-large"')).toEqual(true);
+    expect(html.includes('data-font-sample="font-size:xxx-large"')).toEqual(true);
+    expect(html.includes('data-font-sample="font-size:larger"')).toEqual(true);
+    expect(html.includes('data-font-sample="font-size:smaller"')).toEqual(true);
   });
 
   it("lists every font-weight theme token", () => {
@@ -58,6 +68,10 @@ describe("font theme token examples", () => {
     expect(html.includes('data-font-sample="font-weight:7x"')).toEqual(true);
     expect(html.includes('data-font-sample="font-weight:8x"')).toEqual(true);
     expect(html.includes('data-font-sample="font-weight:9x"')).toEqual(true);
+    expect(html.includes('data-font-sample="font-weight:normal"')).toEqual(true);
+    expect(html.includes('data-font-sample="font-weight:bold"')).toEqual(true);
+    expect(html.includes('data-font-sample="font-weight:lighter"')).toEqual(true);
+    expect(html.includes('data-font-sample="font-weight:bolder"')).toEqual(true);
   });
 
   it("lists every configured font-family theme token", () => {
@@ -67,6 +81,19 @@ describe("font theme token examples", () => {
     expect(html.includes('data-font-sample="font-family:sans"')).toEqual(true);
     expect(html.includes('data-font-sample="font-family:classic"')).toEqual(true);
     expect(html.includes('data-font-sample="font-family:mono"')).toEqual(true);
+    expect(html.includes('data-font-sample="font-family:serif"')).toEqual(true);
+    expect(html.includes('data-font-sample="font-family:sans-serif"')).toEqual(true);
+    expect(html.includes('data-font-sample="font-family:monospace"')).toEqual(true);
+    expect(html.includes('data-font-sample="font-family:cursive"')).toEqual(true);
+    expect(html.includes('data-font-sample="font-family:fantasy"')).toEqual(true);
+    expect(html.includes('data-font-sample="font-family:system-ui"')).toEqual(true);
+    expect(html.includes('data-font-sample="font-family:ui-serif"')).toEqual(true);
+    expect(html.includes('data-font-sample="font-family:ui-sans-serif"')).toEqual(true);
+    expect(html.includes('data-font-sample="font-family:ui-monospace"')).toEqual(true);
+    expect(html.includes('data-font-sample="font-family:ui-rounded"')).toEqual(true);
+    expect(html.includes('data-font-sample="font-family:emoji"')).toEqual(true);
+    expect(html.includes('data-font-sample="font-family:math"')).toEqual(true);
+    expect(html.includes('data-font-sample="font-family:fangsong"')).toEqual(true);
   });
 });
 
