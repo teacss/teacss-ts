@@ -1,6 +1,27 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { FontFamilyDemo, FontFeatureSettingsDemo, FontKerningDemo, FontOpticalSizingDemo, FontSizeAdjustDemo, FontSizeDemo, FontVariantNumericDemo, FontVariationSettingsDemo, FontWeightDemo } from "./FontsDemo";
+import {
+  FontFamilyDemo,
+  FontFeatureSettingsDemo,
+  FontKerningDemo,
+  FontLanguageOverrideDemo,
+  FontOpticalSizingDemo,
+  FontPaletteDemo,
+  FontSizeAdjustDemo,
+  FontSizeDemo,
+  FontStretchDemo,
+  FontStyleDemo,
+  FontSynthesisDemo,
+  FontSynthesisStyleDemo,
+  FontSynthesisWeightDemo,
+  FontVariantCapsDemo,
+  FontVariantEastAsianDemo,
+  FontVariantEmojiDemo,
+  FontVariantLigaturesDemo,
+  FontVariantNumericDemo,
+  FontVariationSettingsDemo,
+  FontWeightDemo,
+} from "./FontsDemo";
 
 function countOccurrences(source: string, needle: string) {
   return source.split(needle).length - 1;
@@ -46,6 +67,77 @@ describe("font theme token examples", () => {
     expect(html.includes('data-font-sample="font-family:sans"')).toEqual(true);
     expect(html.includes('data-font-sample="font-family:classic"')).toEqual(true);
     expect(html.includes('data-font-sample="font-family:mono"')).toEqual(true);
+  });
+});
+
+describe("font supported-form references", () => {
+  it("lists every supported font-size and font-weight authoring form", () => {
+    const sizeHtml = renderToStaticMarkup(<FontSizeDemo />);
+    const weightHtml = renderToStaticMarkup(<FontWeightDemo />);
+
+    expect(sizeHtml.includes('data-reference-group="supported-forms"')).toEqual(true);
+    expect(sizeHtml.includes("font-size:20px")).toEqual(true);
+    expect(sizeHtml.includes("font-size:2rem")).toEqual(true);
+    expect(sizeHtml.includes("font-size:1.5em")).toEqual(true);
+    expect(sizeHtml.includes("font-size:50%")).toEqual(true);
+    expect(sizeHtml.includes("font-size:[20px]")).toEqual(true);
+    expect(sizeHtml.includes("font-size:$size")).toEqual(true);
+    expect(weightHtml.includes("font-weight:600")).toEqual(true);
+    expect(weightHtml.includes("font-weight:[350]")).toEqual(true);
+    expect(weightHtml.includes("font-weight:$weight")).toEqual(true);
+  });
+
+  it("lists arbitrary and variable forms for family, style, stretch, and OpenType controls", () => {
+    const familyHtml = renderToStaticMarkup(<FontFamilyDemo />);
+    const styleHtml = renderToStaticMarkup(<FontStyleDemo />);
+    const stretchHtml = renderToStaticMarkup(<FontStretchDemo />);
+    const numericHtml = renderToStaticMarkup(<FontVariantNumericDemo />);
+    const ligatureHtml = renderToStaticMarkup(<FontVariantLigaturesDemo />);
+    const eastAsianHtml = renderToStaticMarkup(<FontVariantEastAsianDemo />);
+
+    expect(familyHtml.includes("font-family:[Inter]")).toEqual(true);
+    expect(familyHtml.includes("font-family:$family")).toEqual(true);
+    expect(styleHtml.includes("font-style:[oblique_14deg]")).toEqual(true);
+    expect(styleHtml.includes("font-style:$style")).toEqual(true);
+    expect(stretchHtml.includes("font-stretch:[75%]")).toEqual(true);
+    expect(stretchHtml.includes("font-stretch:$stretch")).toEqual(true);
+    expect(numericHtml.includes("font-variant-numeric:[lining-nums_tabular-nums]")).toEqual(true);
+    expect(numericHtml.includes("font-variant-numeric:$numeric")).toEqual(true);
+    expect(ligatureHtml.includes("font-variant-ligatures:[common-ligatures_no-contextual]")).toEqual(true);
+    expect(eastAsianHtml.includes("font-variant-east-asian:[jis83_full-width]")).toEqual(true);
+  });
+
+  it("lists variable forms for synthesis, feature, variation, and remaining dynamic font rules", () => {
+    const html = [
+      <FontSynthesisDemo key="synthesis" />,
+      <FontSynthesisWeightDemo key="synthesis-weight" />,
+      <FontSynthesisStyleDemo key="synthesis-style" />,
+      <FontKerningDemo key="kerning" />,
+      <FontOpticalSizingDemo key="optical" />,
+      <FontFeatureSettingsDemo key="feature" />,
+      <FontVariationSettingsDemo key="variation" />,
+      <FontSizeAdjustDemo key="adjust" />,
+      <FontVariantCapsDemo key="caps" />,
+      <FontVariantEmojiDemo key="emoji" />,
+      <FontLanguageOverrideDemo key="language" />,
+      <FontPaletteDemo key="palette" />,
+    ]
+      .map((demo) => renderToStaticMarkup(demo))
+      .join("");
+
+    expect(html.includes("font-synthesis:[weight_style]")).toEqual(true);
+    expect(html.includes("font-synthesis:$synthesis")).toEqual(true);
+    expect(html.includes("font-synthesis-weight:$synthesisWeight")).toEqual(true);
+    expect(html.includes("font-synthesis-style:$synthesisStyle")).toEqual(true);
+    expect(html.includes("font-kerning:$kerning")).toEqual(true);
+    expect(html.includes("font-optical-sizing:$opticalSizing")).toEqual(true);
+    expect(html.includes("font-feature:$features")).toEqual(true);
+    expect(html.includes("font-variation:$axes")).toEqual(true);
+    expect(html.includes("font-size-adjust:$adjust")).toEqual(true);
+    expect(html.includes("font-variant-caps:$caps")).toEqual(true);
+    expect(html.includes("font-variant-emoji:$emoji")).toEqual(true);
+    expect(html.includes("font-language-override:[&quot;SRB&quot;]")).toEqual(true);
+    expect(html.includes("font-palette:[palette-mix(in_oklab,normal_40%,dark)]")).toEqual(true);
   });
 });
 

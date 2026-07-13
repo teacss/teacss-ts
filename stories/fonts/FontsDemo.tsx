@@ -5,7 +5,7 @@ import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable, r
 import { type RuleReferenceGroup, ruleFrameClassName } from "../_shared/RuleTokenGallery";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
 import { BrowserGatedCssNote } from "../_shared/SupportNotes";
-import { isGlobalKeywordValue, referenceRows } from "../_shared/tokenReferenceRows";
+import { isGlobalKeywordValue, referenceRows, tokenValueFromClassName, withAdditionalRows } from "../_shared/tokenReferenceRows";
 import tables from "../_vocab/tables.generated.json";
 
 type FontSampleRow = {
@@ -234,6 +234,59 @@ function themeFontSamples(property: string, sample: (row: GeneratedGuidanceRow) 
     .map((row) => ({ className: row.className, sample: sample(row) }));
 }
 
+function supportedFontRow(className: string, css: string, guidance: ReactNode): GeneratedGuidanceRow {
+  return {
+    className,
+    css,
+    guidance,
+    value: tokenValueFromClassName(className),
+  };
+}
+
+const additionalFontSupportedRows: Record<string, readonly GeneratedGuidanceRow[]> = {
+  "font-family": [supportedFontRow("font-family:[Inter]", "font-family:Inter;", "Uses bracket syntax for an exact font family name."), supportedFontRow("font-family:$family", "font-family:var(--family);", "Reads the font family from a CSS variable.")],
+  "font-size": [
+    supportedFontRow("font-size:20px", "font-size:20px;", "Uses a direct pixel font size."),
+    supportedFontRow("font-size:2rem", "font-size:2rem;", "Uses a root-relative font size."),
+    supportedFontRow("font-size:1.5em", "font-size:1.5em;", "Uses a parent-relative font size."),
+    supportedFontRow("font-size:50%", "font-size:50%;", "Uses a percentage of the parent font size."),
+    supportedFontRow("font-size:[20px]", "font-size:20px;", "Uses bracket syntax for an exact font-size value."),
+    supportedFontRow("font-size:$size", "font-size:var(--size);", "Reads font size from a CSS variable."),
+  ],
+  "font-weight": [
+    supportedFontRow("font-weight:600", "font-weight:600;", "Uses a direct numeric font weight."),
+    supportedFontRow("font-weight:[350]", "font-weight:350;", "Uses bracket syntax for an exact variable-font weight."),
+    supportedFontRow("font-weight:$weight", "font-weight:var(--weight);", "Reads font weight from a CSS variable."),
+  ],
+  "font-style": [supportedFontRow("font-style:[oblique_14deg]", "font-style:oblique 14deg;", "Uses an exact oblique angle."), supportedFontRow("font-style:$style", "font-style:var(--style);", "Reads font style from a CSS variable.")],
+  "font-stretch": [supportedFontRow("font-stretch:[75%]", "font-stretch:75%;", "Uses an exact percentage width face."), supportedFontRow("font-stretch:$stretch", "font-stretch:var(--stretch);", "Reads font stretch from a CSS variable.")],
+  "font-kerning": [supportedFontRow("font-kerning:[auto]", "font-kerning:auto;", "Uses bracket syntax for an exact kerning value."), supportedFontRow("font-kerning:$kerning", "font-kerning:var(--kerning);", "Reads kerning behavior from a CSS variable.")],
+  "font-optical-sizing": [supportedFontRow("font-optical-sizing:[none]", "font-optical-sizing:none;", "Uses bracket syntax for an exact optical-sizing value."), supportedFontRow("font-optical-sizing:$opticalSizing", "font-optical-sizing:var(--opticalSizing);", "Reads optical sizing from a CSS variable.")],
+  "font-feature-settings": [supportedFontRow("font-feature:$features", "font-feature-settings:var(--features);", "Reads the OpenType feature list from a CSS variable.")],
+  "font-variation-settings": [supportedFontRow("font-variation:$axes", "font-variation-settings:var(--axes);", "Reads variable-font axis settings from a CSS variable.")],
+  "font-variant-numeric": [
+    supportedFontRow("font-variant-numeric:[lining-nums_tabular-nums]", "font-variant-numeric:lining-nums tabular-nums;", "Combines multiple numeric OpenType features."),
+    supportedFontRow("font-variant-numeric:$numeric", "font-variant-numeric:var(--numeric);", "Reads numeric variant features from a CSS variable."),
+  ],
+  "font-variant-caps": [supportedFontRow("font-variant-caps:[all-small-caps]", "font-variant-caps:all-small-caps;", "Uses bracket syntax for an exact caps variant."), supportedFontRow("font-variant-caps:$caps", "font-variant-caps:var(--caps);", "Reads the caps variant from a CSS variable.")],
+  "font-variant-ligatures": [
+    supportedFontRow("font-variant-ligatures:[common-ligatures_no-contextual]", "font-variant-ligatures:common-ligatures no-contextual;", "Combines multiple ligature controls."),
+    supportedFontRow("font-variant-ligatures:$ligatures", "font-variant-ligatures:var(--ligatures);", "Reads ligature controls from a CSS variable."),
+  ],
+  "font-variant-east-asian": [
+    supportedFontRow("font-variant-east-asian:[jis83_full-width]", "font-variant-east-asian:jis83 full-width;", "Combines an East Asian glyph standard and width form."),
+    supportedFontRow("font-variant-east-asian:$eastAsian", "font-variant-east-asian:var(--eastAsian);", "Reads East Asian font variants from a CSS variable."),
+  ],
+  "font-variant-alternates": [supportedFontRow("font-variant-alternates:$alternates", "font-variant-alternates:var(--alternates);", "Reads alternate glyph functions from a CSS variable.")],
+  "font-variant-position": [supportedFontRow("font-variant-position:[sub]", "font-variant-position:sub;", "Uses bracket syntax for an exact position variant."), supportedFontRow("font-variant-position:$position", "font-variant-position:var(--position);", "Reads the position variant from a CSS variable.")],
+  "font-variant-emoji": [supportedFontRow("font-variant-emoji:$emoji", "font-variant-emoji:var(--emoji);", "Reads emoji presentation from a CSS variable.")],
+  "font-synthesis": [supportedFontRow("font-synthesis:[weight_style]", "font-synthesis:weight style;", "Combines multiple allowed font synthesis modes."), supportedFontRow("font-synthesis:$synthesis", "font-synthesis:var(--synthesis);", "Reads synthesis modes from a CSS variable.")],
+  "font-synthesis-weight": [supportedFontRow("font-synthesis-weight:$synthesisWeight", "font-synthesis-weight:var(--synthesisWeight);", "Reads weight synthesis behavior from a CSS variable.")],
+  "font-synthesis-style": [supportedFontRow("font-synthesis-style:$synthesisStyle", "font-synthesis-style:var(--synthesisStyle);", "Reads style synthesis behavior from a CSS variable.")],
+  "font-synthesis-small-caps": [supportedFontRow("font-synthesis-small-caps:$synthesisSmallCaps", "font-synthesis-small-caps:var(--synthesisSmallCaps);", "Reads small-caps synthesis behavior from a CSS variable.")],
+  "font-size-adjust": [supportedFontRow("font-size-adjust:$adjust", "font-size-adjust:var(--adjust);", "Reads font-size adjustment from a CSS variable.")],
+};
+
 function isSupportedFontForm(row: GeneratedGuidanceRow) {
   if (row.value.startsWith("$") || row.value.startsWith("[")) return true;
   if (/^-?\d/.test(row.value) && !/^\d+x$/.test(row.value)) return true;
@@ -241,7 +294,7 @@ function isSupportedFontForm(row: GeneratedGuidanceRow) {
 }
 
 function FontTokenReference({ property, guidance, title }: { property: string; guidance: (value: string, className: string) => ReactNode; title: string }) {
-  const rows = rowsForGeneratedGuidance(fontsTable, property, guidance);
+  const rows = withAdditionalRows(rowsForGeneratedGuidance(fontsTable, property, guidance), additionalFontSupportedRows[property]);
   const themeRows = rows.filter((row) => isThemeFontRow(row));
   const supportedRows = rows.filter((row) => isSupportedFontForm(row));
   const globalRows = rows.filter((row) => isGlobalKeywordValue(row.value));
