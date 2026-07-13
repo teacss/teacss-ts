@@ -1474,18 +1474,48 @@ export function BorderImageSliceDemo() {
 }
 
 export function BorderImageWidthDemo() {
-  return (
-    <BorderCanvas title="border-image-width" intro="Sets the width of the painted border-image band." property="border-image-width" label="border-image-width:" note="This controls the painted border-image band, which can be different from the element's normal border-width.">
-      <DemoSection label="border-image-width:1" note="A scale-based band width.">
-        <div className="border-image-width:1" style={{ ...box, borderWidth: 8, borderStyle: "solid", borderImageSource: imgSource, borderImageSlice: 1 }}>
-          width 1
+  const sampleStyle = {
+    ...box,
+    boxSizing: "border-box",
+    display: "grid",
+    placeItems: "center",
+    width: 220,
+    height: 104,
+    borderWidth: 8,
+    borderStyle: "solid",
+    borderImageSource: imgSource,
+    borderImageSlice: 1,
+  } as const;
+
+  function WidthSample({ className, children }: { className: string; children: ReactNode }) {
+    return (
+      <div style={{ display: "inline-grid", gap: 10, justifyItems: "center", padding: 20, background: "color-mix(in oklab, currentColor 4%, transparent)", borderRadius: 8 }}>
+        <div style={{ position: "relative" }}>
+          <div className={className} style={sampleStyle} data-border-image-width-box="">
+            {children}
+          </div>
+          <div aria-hidden="true" style={{ position: "absolute", inset: 0, border: "1px dashed currentColor", opacity: 0.7, pointerEvents: "none" }} />
         </div>
+        <span style={{ fontSize: 12, opacity: 0.7 }}>Dashed line = same border box · color = painted band</span>
+      </div>
+    );
+  }
+
+  return (
+    <BorderCanvas
+      title="border-image-width"
+      intro="Sets the width of the painted border-image band."
+      property="border-image-width"
+      label="border-image-width:"
+      note="Compare the colored band inside the same dashed border box. Border-image width changes the paint, not the element's layout size."
+      exampleTitleForSection={(label) => label}
+    >
+      <DemoSection label="border-image-width:1" note="A unitless 1 multiplies the 8px border width, producing an 8px painted band.">
+        <WidthSample className="border-image-width:1">1 × 8px border = 8px band</WidthSample>
       </DemoSection>
 
-      <DemoSection label="border-image-width:[10px]" note="An explicit pixel band, wider than the border itself.">
-        <div className="border-image-width:[10px]" style={{ ...box, borderWidth: 8, borderStyle: "solid", borderImageSource: imgSource, borderImageSlice: 1 }}>
-          10px band
-        </div>
+      <DemoSection label="border-image-width:[18px]" note="An explicit 18px band paints farther inward while the outer border box stays unchanged.">
+        <WidthSample className="border-image-width:[18px]">18px painted band</WidthSample>
       </DemoSection>
     </BorderCanvas>
   );
