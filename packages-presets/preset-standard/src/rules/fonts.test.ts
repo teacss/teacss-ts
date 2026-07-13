@@ -22,6 +22,9 @@ describe("font-size (font-size / fsz)", () => {
   assertRule("font-size:50%", ".font-size\\:50\\%{font-size:50%;}");
 
   assertRule("font-size:[20px]", ".font-size\\:\\[20px\\]{font-size:20px;}");
+  assertRule("font-size:-1", "");
+  assertRule("font-size:[-1px]", "");
+  assertRule("font-size:[10px_20px]", "");
 
   assertRule("font-size:xx-small", ".font-size\\:xx-small{font-size:xx-small;}");
   assertRule("font-size:x-small", ".font-size\\:x-small{font-size:x-small;}");
@@ -39,6 +42,7 @@ describe("font-size (font-size / fsz)", () => {
   assertRule("font-size:revert", ".font-size\\:revert{font-size:revert;}");
   assertRule("font-size:revert-layer", ".font-size\\:revert-layer{font-size:revert-layer;}");
   assertRule("font-size:unset", ".font-size\\:unset{font-size:unset;}");
+  assertMerge(["font-size:20px", "font-size:-1"], "font-size:20px font-size:-1");
 });
 
 describe("font-weight (font-weight / fwt)", () => {
@@ -56,6 +60,10 @@ describe("font-weight (font-weight / fwt)", () => {
   assertRule("font-weight:600", ".font-weight\\:600{font-weight:600;}");
   assertRule("font-weight:[350]", ".font-weight\\:\\[350\\]{font-weight:350;}");
   assertRule("font-weight:$x", ".font-weight\\:\\$x{font-weight:var(--x);}");
+  assertRule("font-weight:0", "");
+  assertRule("font-weight:1001", "");
+  assertRule("font-weight:[-1]", "");
+  assertRule("font-weight:[1001]", "");
 
   assertRule("font-weight:thin", "");
 
@@ -64,6 +72,7 @@ describe("font-weight (font-weight / fwt)", () => {
   assertRule("font-weight:revert", ".font-weight\\:revert{font-weight:revert;}");
   assertRule("font-weight:revert-layer", ".font-weight\\:revert-layer{font-weight:revert-layer;}");
   assertRule("font-weight:unset", ".font-weight\\:unset{font-weight:unset;}");
+  assertMerge(["font-weight:600", "font-weight:1001"], "font-weight:600 font-weight:1001");
 });
 
 describe("font-family (font-family / ffm)", () => {
@@ -104,6 +113,8 @@ describe("font-style (font-style / fsy)", () => {
   assertRule("font-style:italic", ".font-style\\:italic{font-style:italic;}");
   assertRule("font-style:oblique", ".font-style\\:oblique{font-style:oblique;}");
   assertRule("font-style:[oblique_14deg]", ".font-style\\:\\[oblique_14deg\\]{font-style:oblique 14deg;}");
+  assertRule("font-style:[oblique_91deg]", "");
+  assertRule("font-style:[14deg]", "");
   assertRule("font-style:$x", ".font-style\\:\\$x{font-style:var(--x);}");
 
   assertRule("font-style:inherit", ".font-style\\:inherit{font-style:inherit;}");
@@ -111,6 +122,7 @@ describe("font-style (font-style / fsy)", () => {
   assertRule("font-style:revert", ".font-style\\:revert{font-style:revert;}");
   assertRule("font-style:revert-layer", ".font-style\\:revert-layer{font-style:revert-layer;}");
   assertRule("font-style:unset", ".font-style\\:unset{font-style:unset;}");
+  assertMerge(["font-style:italic", "font-style:[14deg]"], "font-style:italic font-style:[14deg]");
 });
 
 describe("font-stretch (font-stretch / fsr)", () => {
@@ -126,6 +138,8 @@ describe("font-stretch (font-stretch / fsr)", () => {
   assertRule("font-stretch:extra-expanded", ".font-stretch\\:extra-expanded{font-stretch:extra-expanded;}");
   assertRule("font-stretch:ultra-expanded", ".font-stretch\\:ultra-expanded{font-stretch:ultra-expanded;}");
   assertRule("font-stretch:[75%]", ".font-stretch\\:\\[75\\%\\]{font-stretch:75%;}");
+  assertRule("font-stretch:[-1%]", "");
+  assertRule("font-stretch:[75%_100%]", "");
   assertRule("font-stretch:$x", ".font-stretch\\:\\$x{font-stretch:var(--x);}");
   assertRule("font-stretch:inherit", ".font-stretch\\:inherit{font-stretch:inherit;}");
   assertRule("font-stretch:unset", ".font-stretch\\:unset{font-stretch:unset;}");
@@ -353,12 +367,20 @@ describe("font-size-adjust", () => {
   assertRule("font-size-adjust:0.5", ".font-size-adjust\\:0\\.5{font-size-adjust:0.5;}");
   assertRule("font-size-adjust:from-font", ".font-size-adjust\\:from-font{font-size-adjust:from-font;}");
   assertRule("font-size-adjust:[ex-height_0.5]", ".font-size-adjust\\:\\[ex-height_0\\.5\\]{font-size-adjust:ex-height 0.5;}");
+  assertRule("font-size-adjust:[ex-height_from-font]", ".font-size-adjust\\:\\[ex-height_from-font\\]{font-size-adjust:ex-height from-font;}");
   assertRule("font-size-adjust:$x", ".font-size-adjust\\:\\$x{font-size-adjust:var(--x);}");
   assertRule("font-size-adjust:inherit", ".font-size-adjust\\:inherit{font-size-adjust:inherit;}");
   assertRule("font-size-adjust:initial", ".font-size-adjust\\:initial{font-size-adjust:initial;}");
   assertRule("font-size-adjust:revert", ".font-size-adjust\\:revert{font-size-adjust:revert;}");
   assertRule("font-size-adjust:revert-layer", ".font-size-adjust\\:revert-layer{font-size-adjust:revert-layer;}");
   assertRule("font-size-adjust:unset", ".font-size-adjust\\:unset{font-size-adjust:unset;}");
+  assertRule("font-size-adjust:-0.5", "");
+  assertRule("font-size-adjust:foo", "");
+  assertRule("font-size-adjust:[ex-height_-0.5]", "");
+  assertRule("font-size-adjust:[foo_0.5]", "");
+  assertRule("font-size-adjust:[foo_from-font]", "");
+  assertRule("font-size-adjust:[0.5_0.6]", "");
+  assertMerge(["font-size-adjust:0.5", "font-size-adjust:foo"], "font-size-adjust:0.5 font-size-adjust:foo");
 });
 
 describe("font palette, language override, and emoji variant", () => {
@@ -376,6 +398,8 @@ describe("font palette, language override, and emoji variant", () => {
   assertRule("font-palette:$palette", ".font-palette\\:\\$palette{font-palette:var(--palette);}");
   assertRule("font-palette:inherit", ".font-palette\\:inherit{font-palette:inherit;}");
   assertRule("font-palette:brand", "");
+  assertRule("font-palette:[foo]", "");
+  assertRule("font-palette:[--brand_foo]", "");
 
   assertRule("font-variant-emoji:normal", ".font-variant-emoji\\:normal{font-variant-emoji:normal;}");
   assertRule("font-variant-emoji:text", ".font-variant-emoji\\:text{font-variant-emoji:text;}");
@@ -386,6 +410,7 @@ describe("font palette, language override, and emoji variant", () => {
   assertRule("font-variant-emoji:color", "");
 
   assertMerge(["font-palette:light", "font-palette:dark"], "font-palette:dark");
+  assertMerge(["font-palette:light", "font-palette:[foo]"], "font-palette:light font-palette:[foo]");
   assertMerge(["font-language-override:normal", 'font-language-override:["SRB"]'], 'font-language-override:["SRB"]');
   assertMerge(["font-variant-emoji:text", "font-variant-emoji:emoji"], "font-variant-emoji:emoji");
 });

@@ -6,6 +6,7 @@ import type { Theme } from "../types";
 const decibelRe = /^[+-]?(?:\d+(?:\.\d+)?|\.\d+)dB$/i;
 const frequencyRe = /^[+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:Hz|kHz)$/i;
 const semitoneRe = /^[+-]?(?:\d+(?:\.\d+)?|\.\d+)st$/i;
+const numberRe = /^[+-]?(?:\d+(?:\.\d+)?|\.\d+)$/;
 const signedPercentRe = /^[+-]?(?:\d+(?:\.\d+)?|\.\d+)%$/;
 const nonNegativePercentLikeRe = /^\+?(?:\d+(?:\.\d+)?|\.\d+)%?$/;
 
@@ -16,8 +17,12 @@ function arbitraryCssVarGlobal(value: string) {
 }
 
 function nonNegativeTime(value: string) {
+  const indirect = h.cssvar(value) ?? h.global(value);
+  if (indirect != null) return indirect;
+  const arbitrary = h.bracket(value);
+  if (arbitrary != null) return arbitrary.startsWith("-") ? undefined : h.time(arbitrary);
   if (value.startsWith("-")) return;
-  return arbitraryCssVarGlobal(value) ?? h.time(value);
+  return h.time(value);
 }
 
 function cueValue(value: string) {
@@ -25,10 +30,12 @@ function cueValue(value: string) {
 }
 
 function voiceBalance(value: string) {
-  const fallback = arbitraryCssVarGlobal(value);
-  if (fallback != null) return fallback;
-  const n = h.number(value);
-  return typeof n === "number" && n >= -100 && n <= 100 ? n : undefined;
+  const indirect = h.cssvar(value) ?? h.global(value);
+  if (indirect != null) return indirect;
+  const candidate = h.bracket(value) ?? value;
+  if (!numberRe.test(candidate)) return;
+  const balance = Number(candidate);
+  return balance >= -100 && balance <= 100 ? balance : undefined;
 }
 
 function signedAcousticValue(value: string) {

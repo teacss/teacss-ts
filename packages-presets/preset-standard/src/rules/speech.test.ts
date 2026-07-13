@@ -11,6 +11,7 @@ describe("css speech aural box properties", () => {
   assertRule("pause:inherit", "");
   assertRule("pause:strong", "");
   assertRule("pause-before:-1s", "");
+  assertRule("pause-before:[-1s]", "");
 
   assertRule("rest-before:x-weak", ".rest-before\\:x-weak{rest-before:x-weak;}");
   assertRule("rest-before:120", ".rest-before\\:120{rest-before:120ms;}");
@@ -37,12 +38,15 @@ describe("css speech speaking and voice properties", () => {
 
   assertRule("voice-balance:left", ".voice-balance\\:left{voice-balance:left;}");
   assertRule("voice-balance:-50", ".voice-balance\\:-50{voice-balance:-50;}");
+  assertRule("voice-balance:[-50]", ".voice-balance\\:\\[-50\\]{voice-balance:-50;}");
   assertRule("voice-balance:101", "");
+  assertRule("voice-balance:[101]", "");
 
   assertRule("voice-duration:auto", ".voice-duration\\:auto{voice-duration:auto;}");
   assertRule("voice-duration:500", ".voice-duration\\:500{voice-duration:500ms;}");
   assertRule("voice-duration:1.25s", ".voice-duration\\:1\\.25s{voice-duration:1.25s;}");
   assertRule("voice-duration:-1s", "");
+  assertRule("voice-duration:[-1s]", "");
 
   assertRule("voice-family:preserve", ".voice-family\\:preserve{voice-family:preserve;}");
   assertRule("voice-family:male", ".voice-family\\:male{voice-family:male;}");

@@ -1,14 +1,87 @@
 import type { DynamicRule, Rule, RuleContext, RuleMeta } from "@teacss/core";
 import * as constants from "../constants";
 import { h, makeShorthandRules, makeStaticRules, resolveThemeVariable, wordBreakMap } from "../helpers";
+import { cssNumberRe, inferNumericFunction, isCssLengthPercentageValue, isCssLengthValue, isNegativeNumericLiteral, splitTopLevelWhitespace } from "../helpers/css-value-syntax";
 import * as primitives from "../primitives";
 import type { Theme } from "../types";
 
 function nonNegativeLength(value: string): string | undefined {
   const arbitrary = h.bracket.cssvar.global(value);
-  if (arbitrary != null) return arbitrary;
+  if (arbitrary != null) {
+    if (h.global(arbitrary) != null || arbitrary.startsWith("var(")) return arbitrary;
+    return splitTopLevelWhitespace(arbitrary).length === 1 && isCssLengthValue(arbitrary) && !isNegativeNumericLiteral(arbitrary) ? arbitrary : undefined;
+  }
   if (value.startsWith("-") || value.includes("%")) return;
   return h.rem(value);
+}
+
+function resolveInitialLetter(value: string): string | undefined {
+  const indirect = h.cssvar(value) ?? h.global(value);
+  if (indirect != null) return indirect;
+  if (value === "normal") return value;
+  const candidate = h.bracket(value) ?? value;
+  const components = splitTopLevelWhitespace(candidate);
+  const size = (component: string) => cssNumberRe.test(component) && Number(component) >= 1;
+  const sink = (component: string) => /^[1-9]\d*$/.test(component);
+  if (components.length === 1) return size(components[0]) ? candidate : undefined;
+  if (components.length !== 2) return;
+  if (size(components[0]) && (sink(components[1]) || components[1] === "drop" || components[1] === "raise")) return candidate;
+  return (components[0] === "drop" || components[0] === "raise") && size(components[1]) ? candidate : undefined;
+}
+
+function resolveLineHeight(value: string, theme: Theme): string | number | undefined {
+  if (value === "none") return "1";
+  if (value === "normal") return value;
+  const themed = resolveThemeVariable(theme, "lineHeight", value);
+  if (themed != null) return themed;
+  const resolved = h.bracket.cssvar.global.number.rem(value);
+  if (resolved == null) return;
+  if (typeof resolved === "number") return resolved >= 0 ? resolved : undefined;
+  if (h.global(resolved) != null || resolved.startsWith("var(")) return resolved;
+  if (splitTopLevelWhitespace(resolved).length !== 1 || isNegativeNumericLiteral(resolved)) return;
+  if (cssNumberRe.test(resolved) || isCssLengthPercentageValue(resolved)) return resolved;
+  const type = inferNumericFunction(resolved, new Set(), false, true);
+  return type === "number" || type === "length" || type === "percentage" || type === "length-percentage" || type === "unknown" ? resolved : undefined;
+}
+
+function resolveInitialLetterWrap(value: string): string | number | undefined {
+  const resolved = h.bracket.cssvar.global.rem(value);
+  if (resolved == null || typeof resolved === "number") return resolved;
+  if (h.global(resolved) != null || resolved.startsWith("var(")) return resolved;
+  return splitTopLevelWhitespace(resolved).length === 1 && isCssLengthPercentageValue(resolved) ? resolved : undefined;
+}
+
+function resolveHyphenateLimitChars(value: string): string | undefined {
+  const indirect = h.cssvar(value) ?? h.global(value);
+  if (indirect != null) return indirect;
+  const candidate = h.bracket(value) ?? value;
+  const components = splitTopLevelWhitespace(candidate);
+  return components.length >= 1 && components.length <= 3 && components.every((component) => component === "auto" || /^[1-9]\d*$/.test(component)) ? candidate : undefined;
+}
+
+function resolvePositiveInteger(value: string, keyword?: string): string | undefined {
+  const indirect = h.cssvar(value) ?? h.global(value);
+  if (indirect != null || value === keyword) return indirect ?? value;
+  const candidate = h.bracket(value) ?? value;
+  return /^[1-9]\d*$/.test(candidate) ? candidate : undefined;
+}
+
+function resolveTextCombineUpright(value: string): string | undefined {
+  const indirect = h.cssvar(value) ?? h.global(value);
+  if (indirect != null) return indirect;
+  const candidate = h.bracket(value);
+  if (candidate == null) return;
+  const components = splitTopLevelWhitespace(candidate);
+  return components.length === 2 && components[0] === "digits" && /^[2-4]$/.test(components[1]) ? candidate : undefined;
+}
+
+function resolveTabSize(value: string): string | number | undefined {
+  const resolved = h.bracket.cssvar.global.number.rem(value);
+  if (resolved == null) return;
+  if (typeof resolved === "number") return resolved >= 0 ? resolved : undefined;
+  if (h.global(resolved) != null || resolved.startsWith("var(")) return resolved;
+  if (splitTopLevelWhitespace(resolved).length !== 1 || isNegativeNumericLiteral(resolved)) return;
+  return cssNumberRe.test(resolved) || isCssLengthValue(resolved) ? resolved : undefined;
 }
 
 function globalValueRule(matcher: RegExp, property: string, autocomplete: NonNullable<RuleMeta["autocomplete"]>): DynamicRule<Theme> {
@@ -78,9 +151,9 @@ export const typography: Rule<Theme>[] = [
   // ── line-height ─────────────────────────────────────────────────────────
   // `line-height:`. W3C: `normal | <number> | <length-percentage>` + globals.
   // theme key → var; `none` → `1`; `normal` → `normal`; bare number stays unitless; length/%/[…]/$var/global passthrough.
-  [/^line-height:(.+)$/, ([, s], { theme }: RuleContext<Theme>) => ({ "line-height": s === "none" ? "1" : s === "normal" ? "normal" : (resolveThemeVariable(theme, "lineHeight", s) ?? h.bracket.cssvar.global.number.rem(s)) }), { autocomplete: "line-height:$line-height" }],
+  [/^line-height:(.+)$/, ([, s], { theme }: RuleContext<Theme>) => ({ "line-height": resolveLineHeight(s, theme) }), { autocomplete: "line-height:$line-height" }],
   // initial-letter: W3C `normal | <number> [<integer>]?`. `normal` direct; bare number passes through; `[2_1]` → `2 1` (size + sink); `$var`/globals.
-  [/^initial-letter:(.+)$/, ([, s]) => ({ "initial-letter": s === "normal" ? "normal" : (h.bracket.cssvar.global.number(s) ?? s) }), { autocomplete: ["initial-letter:normal", "initial-letter:<num>", "initial-letter:[2_1]"] }],
+  [/^initial-letter:(.+)$/, ([, s]) => ({ "initial-letter": resolveInitialLetter(s) }), { autocomplete: ["initial-letter:normal", "initial-letter:<num>", "initial-letter:[2_1]"] }],
   globalValueRule(/^line-grid:(.+)$/, "line-grid", ["line-grid:match-parent", "line-grid:create", "line-grid:[]"]),
   globalValueRule(/^line-snap:(.+)$/, "line-snap", ["line-snap:none", "line-snap:baseline", "line-snap:contain", "line-snap:[]"]),
   globalValueRule(/^box-snap:(.+)$/, "box-snap", ["box-snap:none", "box-snap:block-start", "box-snap:first-baseline", "box-snap:[]"]),
@@ -113,9 +186,9 @@ export const typography: Rule<Theme>[] = [
   globalValueRule(/^text-box-edge:(.+)$/, "text-box-edge", ["text-box-edge:(auto|text|ideographic|ideographic-ink)", "text-box-edge:[cap_alphabetic]"]),
   globalValueRule(/^inline-sizing:(.+)$/, "inline-sizing", ["inline-sizing:(normal|stretch)"]),
   globalValueRule(/^initial-letter-align:(.+)$/, "initial-letter-align", ["initial-letter-align:(alphabetic|ideographic|hanging|leading|border-box)", "initial-letter-align:[border-box_ideographic]"]),
-  [/^initial-letter-wrap:(.+)$/, ([, s]) => ({ "initial-letter-wrap": h.bracket.cssvar.global.rem(s) }), { autocomplete: ["initial-letter-wrap:(none|first|all|grid)", "initial-letter-wrap:[]"] }],
+  [/^initial-letter-wrap:(.+)$/, ([, s]) => ({ "initial-letter-wrap": resolveInitialLetterWrap(s) }), { autocomplete: ["initial-letter-wrap:(none|first|all|grid)", "initial-letter-wrap:[]"] }],
   globalValueRule(/^writing-mode:(.+)$/, "writing-mode", "writing-mode:[]"),
-  globalValueRule(/^text-combine-upright:(.+)$/, "text-combine-upright", ["text-combine-upright:(none|all)", "text-combine-upright:[digits_2]"]),
+  [/^text-combine-upright:(.+)$/, ([, s]) => ({ "text-combine-upright": resolveTextCombineUpright(s) }), { autocomplete: ["text-combine-upright:(none|all)", "text-combine-upright:[digits_2]"] }],
   globalValueRule(/^direction:(.+)$/, "direction", "direction:[]"),
   globalValueRule(/^unicode-bidi:(.+)$/, "unicode-bidi", ["unicode-bidi:(normal|embed|isolate|bidi-override|isolate-override|plaintext)"]),
   globalValueRule(/^hyphens:(.+)$/, "hyphens", "hyphens:[]"),
@@ -123,11 +196,11 @@ export const typography: Rule<Theme>[] = [
   [/^hyphenate-character:(.+)$/, ([, s]) => ({ "hyphenate-character": s === "auto" ? "auto" : h.bracket.cssvar.global(s) }), { autocomplete: ["hyphenate-character:auto"] }],
   // hyphenate limit properties: zone takes a length-percentage; chars/lines use positive integer grammar.
   [/^hyphenate-limit-zone:(.+)$/, ([, s]) => ({ "hyphenate-limit-zone": h.bracket.cssvar.global.px(s) }), { autocomplete: "hyphenate-limit-zone:<num>" }],
-  [/^hyphenate-limit-chars:(.+)$/, ([, s]) => ({ "hyphenate-limit-chars": s === "auto" ? "auto" : h.bracket.cssvar.global.positiveInteger(s) }), { autocomplete: ["hyphenate-limit-chars:auto", "hyphenate-limit-chars:<num>", "hyphenate-limit-chars:[]"] }],
-  [/^hyphenate-limit-lines:(.+)$/, ([, s]) => ({ "hyphenate-limit-lines": s === "no-limit" ? "no-limit" : h.bracket.cssvar.global.positiveInteger(s) }), { autocomplete: ["hyphenate-limit-lines:no-limit", "hyphenate-limit-lines:<num>"] }],
+  [/^hyphenate-limit-chars:(.+)$/, ([, s]) => ({ "hyphenate-limit-chars": resolveHyphenateLimitChars(s) }), { autocomplete: ["hyphenate-limit-chars:auto", "hyphenate-limit-chars:<num>", "hyphenate-limit-chars:[]"] }],
+  [/^hyphenate-limit-lines:(.+)$/, ([, s]) => ({ "hyphenate-limit-lines": resolvePositiveInteger(s, "no-limit") }), { autocomplete: ["hyphenate-limit-lines:no-limit", "hyphenate-limit-lines:<num>"] }],
   globalValueRule(/^hyphenate-limit-last:(.+)$/, "hyphenate-limit-last", ["hyphenate-limit-last:(none|always|column|page|spread)"]),
   // tab-size: `tab-size:`. W3C `<number> | <length>` + globals; bare number → unitless integer, length passthrough; `[…]`/`$var`/globals.
-  [/^tab-size:(.+)$/, ([, s]) => ({ "tab-size": h.bracket.cssvar.global.number.rem(s) }), { autocomplete: "tab-size:<num>" }],
+  [/^tab-size:(.+)$/, ([, s]) => ({ "tab-size": resolveTabSize(s) }), { autocomplete: "tab-size:<num>" }],
   globalValueRule(/^overflow-wrap:(.+)$/, "overflow-wrap", "overflow-wrap:[]"),
   globalValueRule(/^word-space-transform:(.+)$/, "word-space-transform", ["word-space-transform:(none|space|ideographic-space|auto-phrase)", "word-space-transform:[]"]),
   globalValueRule(/^wrap-before:(.+)$/, "wrap-before", ["wrap-before:(auto|avoid|avoid-line|avoid-flex|line|flex)", "wrap-before:[]"]),

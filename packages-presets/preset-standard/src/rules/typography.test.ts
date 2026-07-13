@@ -11,6 +11,10 @@ describe("line-height (full name only)", () => {
   assertRule("line-height:[1.4]", ".line-height\\:\\[1\\.4\\]{line-height:1.4;}");
   assertRule("line-height:$x", ".line-height\\:\\$x{line-height:var(--x);}");
   assertRule("line-height:inherit", ".line-height\\:inherit{line-height:inherit;}");
+  assertRule("line-height:-1", "");
+  assertRule("line-height:[-1px]", "");
+  assertRule("line-height:[1_2]", "");
+  assertMerge(["line-height:1.5", "line-height:-1"], "line-height:1.5 line-height:-1");
   assertRule("line-h:none", "");
 });
 
@@ -57,6 +61,7 @@ describe("CSS Rhythm properties", () => {
   assertRule("block-step-size:$step", ".block-step-size\\:\\$step{block-step-size:var(--step);}");
   assertRule("block-step-size:inherit", ".block-step-size\\:inherit{block-step-size:inherit;}");
   assertRule("block-step-size:-4", "");
+  assertRule("block-step-size:[-4px]", "");
   assertRule("block-step-size:50%", "");
 
   assertRule("block-step-insert:margin-box", ".block-step-insert\\:margin-box{block-step-insert:margin-box;}");
@@ -101,6 +106,7 @@ describe("CSS Rhythm properties", () => {
   assertRule("line-height-step:inherit", ".line-height-step\\:inherit{line-height-step:inherit;}");
   assertRule("line-height-step:none", "");
   assertRule("line-height-step:-4", "");
+  assertRule("line-height-step:[-4px]", "");
   assertRule("line-height-step:50%", "");
 
   assertMerge(["block-step-size:none", "block-step-size:6"], "block-step-size:6");
@@ -283,6 +289,7 @@ describe("v00.52 CSS Inline 3 initial letter controls", () => {
   assertRule("initial-letter-wrap:-40%", ".initial-letter-wrap\\:-40\\%{initial-letter-wrap:-40%;}");
   assertRule("initial-letter-wrap:[0.1em]", ".initial-letter-wrap\\:\\[0\\.1em\\]{initial-letter-wrap:0.1em;}");
   assertRule("initial-letter-wrap:$x", ".initial-letter-wrap\\:\\$x{initial-letter-wrap:var(--x);}");
+  assertRule("initial-letter-wrap:[1px_2px]", "");
 });
 
 describe("writing-mode (full name only — no abbrev)", () => {
@@ -311,6 +318,8 @@ describe("tab-size (full name only)", () => {
   assertRule("tab-size:0", ".tab-size\\:0{tab-size:0;}");
   assertRule("tab-size:4px", ".tab-size\\:4px{tab-size:4px;}");
   assertRule("tab-size:2em", ".tab-size\\:2em{tab-size:2em;}");
+  assertRule("tab-size:-1", "");
+  assertRule("tab-size:[-1px]", "");
   assertRule("tab:4", "");
   assertRule("tab-size:inherit", ".tab-size\\:inherit{tab-size:inherit;}");
 });
@@ -411,8 +420,12 @@ describe("v00.52 hyphenate limit controls", () => {
   assertRule("hyphenate-limit-chars:auto", ".hyphenate-limit-chars\\:auto{hyphenate-limit-chars:auto;}");
   assertRule("hyphenate-limit-chars:6", ".hyphenate-limit-chars\\:6{hyphenate-limit-chars:6;}");
   assertRule("hyphenate-limit-chars:[auto_3_4]", ".hyphenate-limit-chars\\:\\[auto_3_4\\]{hyphenate-limit-chars:auto 3 4;}");
+  assertRule("hyphenate-limit-chars:[auto_0_4]", "");
+  assertRule("hyphenate-limit-chars:[auto_3_4_5]", "");
   assertRule("hyphenate-limit-lines:no-limit", ".hyphenate-limit-lines\\:no-limit{hyphenate-limit-lines:no-limit;}");
   assertRule("hyphenate-limit-lines:2", ".hyphenate-limit-lines\\:2{hyphenate-limit-lines:2;}");
+  assertRule("hyphenate-limit-lines:[0]", "");
+  assertRule("hyphenate-limit-lines:[2_3]", "");
   assertRule("hyphenate-limit-last:spread", ".hyphenate-limit-last\\:spread{hyphenate-limit-last:spread;}");
 
   assertRule("hyphenate-limit-chars:0", "");
@@ -428,6 +441,9 @@ describe("text-combine-upright", () => {
   assertRule("text-combine-upright:none", ".text-combine-upright\\:none{text-combine-upright:none;}");
   assertRule("text-combine-upright:all", ".text-combine-upright\\:all{text-combine-upright:all;}");
   assertRule("text-combine-upright:[digits_2]", ".text-combine-upright\\:\\[digits_2\\]{text-combine-upright:digits 2;}");
+  assertRule("text-combine-upright:[digits_1]", "");
+  assertRule("text-combine-upright:[digits_5]", "");
+  assertRule("text-combine-upright:[digits_2_3]", "");
   assertRule("text-combine-upright:inherit", ".text-combine-upright\\:inherit{text-combine-upright:inherit;}");
   assertRule("text-combine-upright:initial", ".text-combine-upright\\:initial{text-combine-upright:initial;}");
   assertRule("text-combine-upright:revert", ".text-combine-upright\\:revert{text-combine-upright:revert;}");
@@ -467,6 +483,12 @@ describe("initial-letter", () => {
   assertRule("initial-letter:revert", ".initial-letter\\:revert{initial-letter:revert;}");
   assertRule("initial-letter:revert-layer", ".initial-letter\\:revert-layer{initial-letter:revert-layer;}");
   assertRule("initial-letter:unset", ".initial-letter\\:unset{initial-letter:unset;}");
+  assertRule("initial-letter:0", "");
+  assertRule("initial-letter:0.5", "");
+  assertRule("initial-letter:[2_0]", "");
+  assertRule("initial-letter:[2_1.5]", "");
+  assertRule("initial-letter:foo", "");
+  assertMerge(["initial-letter:2", "initial-letter:0"], "initial-letter:2 initial-letter:0");
 });
 
 describe("properties not provided without Chromium support", () => {

@@ -1,5 +1,5 @@
 import type { MergerPlugin, MergerTokenView, ResolveVerdict } from "@teacss/merge";
-import { inferNumericFunction, isCssAngleOrZeroValue, isCssAngleValue, isCssColorValue, isCssLengthValue, isCssNumberOrPercentageValue, isCssWholeValueFunction, splitTopLevelWhitespace } from "./helpers/css-value-syntax";
+import { inferNumericFunction, isCssAngleOrZeroValue, isCssAngleValue, isCssColorValue, isCssLengthPercentageValue, isCssLengthValue, isCssNumberOrPercentageValue, isCssWholeValueFunction, splitTopLevelWhitespace } from "./helpers/css-value-syntax";
 import { isValidDropShadowArgument } from "./helpers/filter-syntax";
 import { classifyMaskExplicitStop, classifyMaskInferredStop } from "./helpers/mask-syntax";
 import { decodeArbitraryValue, isCssVariableToken, splitOpacityModifier } from "./helpers/merge-value-syntax";
@@ -35,6 +35,9 @@ const lineWidthValues = new Set(["thin", "medium", "thick"]);
 const overflowClipVisualBoxValues = new Set(["content-box", "padding-box", "border-box"]);
 const scrollbarGutterValues = new Set(["auto", "stable", "stable_both-edges"]);
 const scrollbarWidthValues = new Set(["auto", "thin", "none"]);
+const fontSizeAdjustMetrics = new Set(["cap-height", "ch-width", "ex-height", "ic-height", "ic-width"]);
+const fontStyleValues = new Set(["normal", "italic", "oblique"]);
+const fontPaletteValues = new Set(["normal", "light", "dark"]);
 const cssNumberRe = /^[+-]?(?:\d+|\d*\.\d+)(?:e[+-]?\d+)?$/i;
 const nonnegativeCssNumberRe = /^\+?(?:\d+|\d*\.\d+)(?:e[+-]?\d+)?$/i;
 const cssPercentageRe = /^[+-]?(?:\d+|\d*\.\d+)(?:e[+-]?\d+)?%$/i;
@@ -545,6 +548,83 @@ function isClearlyInvalidTimelineNameValue(value: string): boolean {
   });
 }
 
+function isClearlyInvalidFontSizeValue(value: string): boolean {
+  if (globalKeywords.has(value) || isCssVariableToken(value)) return false;
+  const arbitrary = decodeArbitraryValue(value);
+  if (arbitrary == null) return isDirectNegativeTokenValue(value);
+  return splitTopLevelWhitespace(arbitrary).length !== 1 || isDirectNegativeTokenValue(arbitrary) || !isCssLengthPercentageValue(arbitrary);
+}
+
+function isClearlyInvalidFontWeightValue(value: string): boolean {
+  if (globalKeywords.has(value) || isCssVariableToken(value)) return false;
+  const candidate = decodeArbitraryValue(value) ?? value;
+  if (!cssNumberRe.test(candidate)) return false;
+  const weight = Number(candidate);
+  return weight < 1 || weight > 1000;
+}
+
+function isClearlyInvalidFontSizeAdjustValue(value: string): boolean {
+  if (value === "none" || value === "from-font" || globalKeywords.has(value) || isCssVariableToken(value)) return false;
+  const components = splitTopLevelWhitespace(decodeArbitraryValue(value) ?? value);
+  const nonnegativeNumber = (component: string) => nonnegativeCssNumberRe.test(component);
+  if (components.length === 1) return !nonnegativeNumber(components[0]);
+  return components.length !== 2 || !fontSizeAdjustMetrics.has(components[0]) || (components[1] !== "from-font" && !nonnegativeNumber(components[1]));
+}
+
+function isFontStyleAngleWithinRange(value: string): boolean {
+  if (!isCssAngleValue(value)) return false;
+  const match = /^([+-]?(?:\d+|\d*\.\d+))(deg|grad|rad|turn)$/i.exec(value);
+  if (match == null) return true;
+  const amount = Number(match[1]);
+  const unit = match[2].toLowerCase();
+  const degrees = unit === "grad" ? amount * 0.9 : unit === "rad" ? (amount * 180) / Math.PI : unit === "turn" ? amount * 360 : amount;
+  return degrees >= -90 && degrees <= 90;
+}
+
+function isClearlyInvalidFontStyleValue(value: string): boolean {
+  if (fontStyleValues.has(value) || globalKeywords.has(value) || isCssVariableToken(value)) return false;
+  const arbitrary = decodeArbitraryValue(value);
+  if (arbitrary == null) return true;
+  const components = splitTopLevelWhitespace(arbitrary);
+  return components.length !== 2 || components[0] !== "oblique" || !isFontStyleAngleWithinRange(components[1]);
+}
+
+function isClearlyInvalidFontPaletteValue(value: string): boolean {
+  if (fontPaletteValues.has(value) || globalKeywords.has(value) || isCssVariableToken(value)) return false;
+  if (!value.startsWith("[") || !value.endsWith("]")) return true;
+  const arbitrary = decodedBracketValue(value);
+  return !/^--[-_A-Za-z0-9]+$/.test(arbitrary) && !(arbitrary.startsWith("palette-mix(") && arbitrary.endsWith(")"));
+}
+
+function isClearlyInvalidInitialLetterValue(value: string): boolean {
+  if (value === "normal" || globalKeywords.has(value) || isCssVariableToken(value)) return false;
+  const components = splitTopLevelWhitespace(decodeArbitraryValue(value) ?? value);
+  const size = (component: string) => cssNumberRe.test(component) && Number(component) >= 1;
+  const sink = (component: string) => /^[1-9]\d*$/.test(component);
+  if (components.length === 1) return !size(components[0]);
+  if (components.length !== 2) return true;
+  return !(size(components[0]) && (sink(components[1]) || components[1] === "drop" || components[1] === "raise")) && !((components[0] === "drop" || components[0] === "raise") && size(components[1]));
+}
+
+function isClearlyInvalidCounterValue(value: string): boolean {
+  if (value === "none" || globalKeywords.has(value) || isCssVariableToken(value)) return false;
+  const components = splitTopLevelWhitespace(decodeArbitraryValue(value) ?? value);
+  if (components.length === 0) return true;
+  let hasName = false;
+  let previousWasInteger = false;
+  for (const component of components) {
+    if (/^[+-]?\d+$/.test(component)) {
+      if (!hasName || previousWasInteger) return true;
+      previousWasInteger = true;
+      continue;
+    }
+    if (component === "none" || !/^(?:-?[_A-Za-z]|--[_A-Za-z])[-_A-Za-z0-9]*$/.test(component)) return true;
+    hasName = true;
+    previousWasInteger = false;
+  }
+  return false;
+}
+
 function isClearlyInvalidReviewedToken(token: MergerTokenView): boolean {
   const value = token.value;
   if (value == null) return false;
@@ -571,6 +651,48 @@ function isClearlyInvalidReviewedToken(token: MergerTokenView): boolean {
   if (token.prefix === "scroll-timeline-name" || token.prefix === "view-timeline-name") return isClearlyInvalidTimelineNameValue(value);
   if (token.prefix === "scrollbar-width") return !isCssVariableToken(value) && !globalKeywords.has(value) && !scrollbarWidthValues.has(decodedBracketValue(value));
   if (token.prefix === "scrollbar-gutter") return !isCssVariableToken(value) && !globalKeywords.has(value) && !scrollbarGutterValues.has(value) && decodedBracketValue(value) !== "stable both-edges";
+  if (token.prefix === "font-size") return isClearlyInvalidFontSizeValue(value);
+  if (token.prefix === "font-weight") return isClearlyInvalidFontWeightValue(value);
+  if (token.prefix === "font-stretch") {
+    const candidate = decodeArbitraryValue(value);
+    return candidate != null && (splitTopLevelWhitespace(candidate).length !== 1 || (cssPercentageRe.test(candidate) && Number.parseFloat(candidate) < 0));
+  }
+  if (token.prefix === "font-size-adjust") return isClearlyInvalidFontSizeAdjustValue(value);
+  if (token.prefix === "font-style") return isClearlyInvalidFontStyleValue(value);
+  if (token.prefix === "font-palette") return isClearlyInvalidFontPaletteValue(value);
+  if (token.prefix === "line-height") {
+    if (globalKeywords.has(value) || isCssVariableToken(value)) return false;
+    const arbitrary = decodeArbitraryValue(value);
+    return arbitrary == null ? isDirectNegativeTokenValue(value) : splitTopLevelWhitespace(arbitrary).length !== 1 || isDirectNegativeTokenValue(arbitrary);
+  }
+  if (token.prefix === "block-step-size" || token.prefix === "line-height-step" || token.prefix === "tab-size") return isDirectNegativeTokenValue(value);
+  if (token.prefix === "hyphenate-limit-chars") {
+    if (globalKeywords.has(value) || isCssVariableToken(value)) return false;
+    const components = splitTopLevelWhitespace(decodedBracketValue(value));
+    return components.length < 1 || components.length > 3 || components.some((component) => component !== "auto" && !/^[1-9]\d*$/.test(component));
+  }
+  if (token.prefix === "initial-letter") return isClearlyInvalidInitialLetterValue(value);
+  if (token.prefix === "hyphenate-limit-lines") return value !== "no-limit" && !globalKeywords.has(value) && !isCssVariableToken(value) && !/^[1-9]\d*$/.test(decodedBracketValue(value));
+  if (token.prefix === "initial-letter-wrap") {
+    const arbitrary = decodeArbitraryValue(value);
+    return arbitrary != null && (splitTopLevelWhitespace(arbitrary).length !== 1 || !isCssLengthPercentageValue(arbitrary));
+  }
+  if (token.prefix === "text-combine-upright") {
+    if (globalKeywords.has(value) || isCssVariableToken(value) || value === "none" || value === "all") return false;
+    return !/^digits [2-4]$/.test(decodedBracketValue(value));
+  }
+  if (token.prefix === "decoration-thickness" || token.prefix === "underline-offset") {
+    const arbitrary = decodeArbitraryValue(value);
+    const allowsLineWidth = token.prefix === "decoration-thickness";
+    return arbitrary != null && (splitTopLevelWhitespace(arbitrary).length !== 1 || (!(allowsLineWidth && lineWidthValues.has(arbitrary)) && !isCssLengthPercentageValue(arbitrary)));
+  }
+  if (token.prefix === "text-stroke-width") return value === "px" || (!lineWidthValues.has(value) && !globalKeywords.has(value) && !isValidFilterLengthValue(value));
+  if (token.prefix === "counter-reset" || token.prefix === "counter-increment" || token.prefix === "counter-set") return isClearlyInvalidCounterValue(value);
+  if (/^(?:pause|rest)-(?:before|after)$/.test(token.prefix) || token.prefix === "voice-duration") return isDirectNegativeTokenValue(value);
+  if (token.prefix === "voice-balance") {
+    const candidate = decodedBracketValue(value);
+    return cssNumberRe.test(candidate) && (Number(candidate) < -100 || Number(candidate) > 100);
+  }
 
   if (token.prefix === "offset-path") return value !== "none" && !coordinateBoxValues.has(value) && !isValidIndirectValue(value);
   if (token.prefix === "offset-distance") return !isValidMotionDistance(value);

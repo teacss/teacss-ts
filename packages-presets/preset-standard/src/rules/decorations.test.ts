@@ -186,6 +186,9 @@ describe("text-decoration-thickness (decoration-thickness / text-decoration-thic
   assertRule("decoration-thickness:[3px]", ".decoration-thickness\\:\\[3px\\]{text-decoration-thickness:3px;}");
   assertRule("decoration-thickness:$x", ".decoration-thickness\\:\\$x{text-decoration-thickness:var(--x);}");
   assertRule("decoration-thickness:inherit", ".decoration-thickness\\:inherit{text-decoration-thickness:inherit;}");
+  assertRule("decoration-thickness:[thin]", ".decoration-thickness\\:\\[thin\\]{text-decoration-thickness:thin;}");
+  assertRule("decoration-thickness:[1px_2px]", "");
+  assertMerge(["decoration-thickness:1", "decoration-thickness:[1px_2px]"], "decoration-thickness:1 decoration-thickness:[1px_2px]");
   assertRule("text-decoration-thickness:auto", "");
   assertRule("decoration:auto", "");
 });
@@ -225,6 +228,9 @@ describe("text-underline-offset (text-underline-offset / underline-offset)", () 
   assertRule("underline-offset:[3px]", ".underline-offset\\:\\[3px\\]{text-underline-offset:3px;}");
   assertRule("underline-offset:$x", ".underline-offset\\:\\$x{text-underline-offset:var(--x);}");
   assertRule("underline-offset:inherit", ".underline-offset\\:inherit{text-underline-offset:inherit;}");
+  assertRule("underline-offset:[thin]", "");
+  assertRule("underline-offset:[1px_2px]", "");
+  assertMerge(["underline-offset:1", "underline-offset:[thin]"], "underline-offset:1 underline-offset:[thin]");
   assertRule("text-underline-offset:auto", "");
 });
 
@@ -243,6 +249,9 @@ describe("text-stroke (bare shorthand + -webkit longhands)", () => {
   assertRule("text-stroke-width:[thin]", ".text-stroke-width\\:\\[thin\\]{-webkit-text-stroke-width:thin;}");
   assertRule("text-stroke-width:$x", ".text-stroke-width\\:\\$x{-webkit-text-stroke-width:var(--x);}");
   assertRule("text-stroke-width:inherit", ".text-stroke-width\\:inherit{-webkit-text-stroke-width:inherit;}");
+  assertRule("text-stroke-width:-1", "");
+  assertRule("text-stroke-width:[-1px]", "");
+  assertRule("text-stroke-width:[1px_2px]", "");
   assertRule("text-stroke-color:red-800", ".text-stroke-color\\:red-800{-webkit-text-stroke-color:var(--color-red-800);}");
   assertRule("text-stroke-color:current", ".text-stroke-color\\:current{-webkit-text-stroke-color:currentColor;}");
   assertRule("text-stroke-color:[#abc]", ".text-stroke-color\\:\\[\\#abc\\]{-webkit-text-stroke-color:#abc;}");
@@ -257,6 +266,7 @@ describe("text-stroke (bare shorthand + -webkit longhands)", () => {
   assertMerge(["text-stroke:[2px_red]!", "text-stroke-color:red-800"], "text-stroke:[2px_red]!");
   assertMerge(["text-stroke-color:red-800@hover", "text-stroke:[2px_red]@hover"], "text-stroke:[2px_red]@hover");
   assertMerge(["text-stroke-width:1", "text-stroke-width:2"], "text-stroke-width:2");
+  assertMerge(["text-stroke-width:1", "text-stroke-width:-1"], "text-stroke-width:1 text-stroke-width:-1");
   assertMerge(["text-stroke-color:red-800", "text-stroke-color:blue-800"], "text-stroke-color:blue-800");
   assertMerge(["text-stroke-width:1!", "text-stroke-width:2"], "text-stroke-width:1!");
   assertMerge(["text-stroke-width:1@hover", "text-stroke-width:2"], "text-stroke-width:1@hover text-stroke-width:2");

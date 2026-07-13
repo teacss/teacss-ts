@@ -1,11 +1,32 @@
 import type { DynamicRule, Rule, RuleMeta } from "@teacss/core";
 import * as constants from "../constants";
 import { colorHandler, h, makeShorthandRules, makeStaticRules } from "../helpers";
+import { isCssLengthPercentageValue, isCssLengthValue, isNegativeNumericLiteral, splitTopLevelWhitespace } from "../helpers/css-value-syntax";
 import * as primitives from "../primitives";
 import type { Theme } from "../types";
 
 const textColor = colorHandler("color");
 const decorationColor = colorHandler("text-decoration-color");
+const lineWidthValues = new Set(["thin", "medium", "thick"]);
+const decorationThicknessKeywords = new Set(["auto", "from-font"]);
+const underlineOffsetKeywords = new Set(["auto"]);
+
+function resolveTextStrokeWidth(value: string): string | number | undefined {
+  if (value === "px") return;
+  const resolved = h.bracket.cssvar.global.px(value);
+  if (resolved == null) return;
+  if (typeof resolved === "number" || h.global(resolved) != null) return typeof resolved === "number" && resolved < 0 ? undefined : resolved;
+  if (resolved.startsWith("var(") || lineWidthValues.has(resolved)) return resolved;
+  return splitTopLevelWhitespace(resolved).length === 1 && isCssLengthValue(resolved) && !isNegativeNumericLiteral(resolved) ? resolved : undefined;
+}
+
+function resolveDecorationLength(value: string, keywords: ReadonlySet<string>, allowLineWidth = false): string | number | undefined {
+  if (keywords.has(value)) return value;
+  const resolved = h.bracket.cssvar.global.px(value);
+  if (resolved == null || typeof resolved === "number") return resolved;
+  if (h.global(resolved) != null || resolved.startsWith("var(") || (allowLineWidth && lineWidthValues.has(resolved))) return resolved;
+  return splitTopLevelWhitespace(resolved).length === 1 && isCssLengthPercentageValue(resolved) ? resolved : undefined;
+}
 
 function globalValueRule(matcher: RegExp, property: string, autocomplete: NonNullable<RuleMeta["autocomplete"]>): DynamicRule<Theme> {
   return [matcher, ([, value]) => ({ [property]: h.bracket.cssvar.global(value) }), { autocomplete }];
@@ -81,9 +102,9 @@ export const decorations: Rule<Theme>[] = [
   globalValueRule(/^decoration-line:(.+)$/, "text-decoration-line", "decoration-line:[]"),
   globalValueRule(/^decoration-style:(.+)$/, "text-decoration-style", "decoration-style:[]"),
   [/^decoration-color:(.+)$/, decorationColor, { autocomplete: "decoration-color:$colors" }],
-  [/^decoration-thickness:(.+)$/, ([, b]) => ({ "text-decoration-thickness": b === "auto" || b === "from-font" ? b : h.bracket.cssvar.global.px(b) }), { autocomplete: ["decoration-thickness:<num>", "decoration-thickness:(auto|from-font)"] }],
+  [/^decoration-thickness:(.+)$/, ([, b]) => ({ "text-decoration-thickness": resolveDecorationLength(b, decorationThicknessKeywords, true) }), { autocomplete: ["decoration-thickness:<num>", "decoration-thickness:(auto|from-font)"] }],
   // text-underline-offset: `text-underline-offset:` (full) + `underline-offset:` (abbrev); auto | <length>(bare→px) | <percentage> | [...] | $var | globals.
-  [/^underline-offset:(.+)$/, ([, s]) => ({ "text-underline-offset": h.auto.bracket.cssvar.global.px(s) }), { autocomplete: "underline-offset:<num>" }],
+  [/^underline-offset:(.+)$/, ([, s]) => ({ "text-underline-offset": resolveDecorationLength(s, underlineOffsetKeywords) }), { autocomplete: "underline-offset:<num>" }],
   globalValueRule(/^underline-position:(.+)$/, "text-underline-position", ["underline-position:(auto|under|left|right)", "underline-position:[]"]),
   // CSS Text Decoration L4 pending longhands use the shared decoration-* utility family.
   globalValueRule(/^decoration-skip-box:(.+)$/, "text-decoration-skip-box", ["decoration-skip-box:(none|all)"]),
@@ -104,6 +125,6 @@ export const decorations: Rule<Theme>[] = [
   // The bare `text-stroke` primitive enables a 1px current-color glyph outline;
   // complete shorthand values use `[…]`/`$var`; focused longhands remain available for width and color overrides.
   globalValueRule(/^text-stroke:(.+)$/, "-webkit-text-stroke", "text-stroke:[]"),
-  [/^text-stroke-width:(.+)$/, ([, s]) => ({ "-webkit-text-stroke-width": s === "px" ? undefined : h.bracket.cssvar.global.px(s) }), { autocomplete: "text-stroke-width:<num>" }],
+  [/^text-stroke-width:(.+)$/, ([, s]) => ({ "-webkit-text-stroke-width": resolveTextStrokeWidth(s) }), { autocomplete: "text-stroke-width:<num>" }],
   [/^text-stroke-color:(.+)$/, colorHandler("-webkit-text-stroke-color"), { autocomplete: "text-stroke-color:$colors" }],
 ];

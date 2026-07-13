@@ -79,6 +79,12 @@ describe("counter-reset / counter-increment / counter-set", () => {
   assertRule("counter-reset:inherit", ".counter-reset\\:inherit{counter-reset:inherit;}");
   assertRule("counter-increment:[c_2]", ".counter-increment\\:\\[c_2\\]{counter-increment:c 2;}");
   assertRule("counter-set:[c_0]", ".counter-set\\:\\[c_0\\]{counter-set:c 0;}");
+  assertRule("counter-reset:[section_1_chapter_-2]", ".counter-reset\\:\\[section_1_chapter_-2\\]{counter-reset:section 1 chapter -2;}");
+  assertRule("counter-reset:123", "");
+  assertRule("counter-reset:[123_section]", "");
+  assertRule("counter-increment:[c_1_2]", "");
+  assertRule("counter-set:[none_1]", "");
+  assertMerge(["counter-reset:section", "counter-reset:123"], "counter-reset:section counter-reset:123");
 });
 
 describe("quotes", () => {

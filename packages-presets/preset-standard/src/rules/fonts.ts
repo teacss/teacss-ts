@@ -1,6 +1,7 @@
 import type { DynamicRule, Rule, RuleContext, RuleMeta } from "@teacss/core";
 import * as constants from "../constants";
 import { h, makeStaticRules, resolveThemeVariable } from "../helpers";
+import { cssNumberRe, cssPercentageRe, inferNumericFunction, isCssAngleValue, isCssLengthPercentageValue, isNegativeNumericLiteral, splitTopLevelWhitespace } from "../helpers/css-value-syntax";
 import type { Theme } from "../types";
 
 /**
@@ -18,13 +19,86 @@ const fontWeightKeywordSet = new Set<string>(constants.fontWeightKeywords);
 const fontFamilyKeywordSet = new Set<string>(constants.fontFamilyKeywords);
 const fontStyleKeywordSet = new Set<string>(constants.fontStyleValues);
 const fontStretchKeywordSet = new Set<string>(constants.fontStretchValues);
+const fontSizeAdjustMetrics = new Set(["cap-height", "ch-width", "ex-height", "ic-height", "ic-width"]);
+
+function resolveFontSize(value: string, theme: Theme): string | number | undefined {
+  const themed = resolveThemeVariable(theme, "fontSize", value);
+  if (themed != null) return themed;
+  if (fontSizeKeywordSet.has(value)) return value;
+  const resolved = h.bracket.cssvar.global.rem(value);
+  if (resolved == null) return;
+  if (typeof resolved === "number" || h.global(resolved) != null) return resolved;
+  return splitTopLevelWhitespace(resolved).length === 1 && isCssLengthPercentageValue(resolved) && !isNegativeNumericLiteral(resolved) ? resolved : undefined;
+}
+
+function resolveFontWeight(value: string, theme: Theme): string | number | undefined {
+  const themed = resolveThemeVariable(theme, "fontWeight", value);
+  if (themed != null) return themed;
+  if (fontWeightKeywordSet.has(value)) return value;
+  const resolved = h.bracket.global.number.cssvar(value);
+  if (resolved == null || typeof resolved === "number") return typeof resolved === "number" && resolved >= 1 && resolved <= 1000 ? resolved : undefined;
+  if (h.global(resolved) != null || resolved.startsWith("var(")) return resolved;
+  if (cssNumberRe.test(resolved)) {
+    const weight = Number(resolved);
+    return weight >= 1 && weight <= 1000 ? resolved : undefined;
+  }
+  const type = inferNumericFunction(resolved, new Set());
+  return type === "number" || type === "unknown" ? resolved : undefined;
+}
+
+function resolveFontStretch(value: string): string | undefined {
+  if (fontStretchKeywordSet.has(value)) return value;
+  const cssVar = h.cssvar(value);
+  if (cssVar != null) return cssVar;
+  const candidate = h.bracket(value) ?? h.global(value);
+  if (candidate == null || h.global(candidate) != null) return candidate;
+  if (splitTopLevelWhitespace(candidate).length !== 1) return;
+  if (cssPercentageRe.test(candidate)) return Number.parseFloat(candidate) >= 0 ? candidate : undefined;
+  const type = inferNumericFunction(candidate, new Set());
+  return type === "percentage" || type === "unknown" ? candidate : undefined;
+}
+
+function angleWithinObliqueRange(value: string): boolean {
+  if (!isCssAngleValue(value)) return false;
+  const match = /^([+-]?(?:\d+|\d*\.\d+))(deg|grad|rad|turn)$/i.exec(value);
+  if (match == null) return true;
+  const amount = Number(match[1]);
+  const unit = match[2].toLowerCase();
+  const degrees = unit === "grad" ? amount * 0.9 : unit === "rad" ? (amount * 180) / Math.PI : unit === "turn" ? amount * 360 : amount;
+  return degrees >= -90 && degrees <= 90;
+}
+
+function resolveFontStyle(value: string): string | undefined {
+  if (fontStyleKeywordSet.has(value)) return value;
+  const indirect = h.cssvar(value) ?? h.global(value);
+  if (indirect != null) return indirect;
+  const candidate = h.bracket(value);
+  if (candidate == null) return;
+  const components = splitTopLevelWhitespace(candidate);
+  return components.length === 2 && components[0] === "oblique" && angleWithinObliqueRange(components[1]) ? candidate : undefined;
+}
+
+function resolveFontSizeAdjust(value: string): string | undefined {
+  const indirect = h.cssvar(value) ?? h.global(value);
+  if (indirect != null) return indirect;
+  if (value === "none" || value === "from-font") return value;
+  const candidate = h.bracket(value) ?? value;
+  const components = splitTopLevelWhitespace(candidate);
+  const nonnegativeNumber = (component: string) => cssNumberRe.test(component) && Number(component) >= 0;
+  if (components.length === 1) return nonnegativeNumber(components[0]) ? candidate : undefined;
+  return components.length === 2 && fontSizeAdjustMetrics.has(components[0]) && (components[1] === "from-font" || nonnegativeNumber(components[1])) ? candidate : undefined;
+}
 
 function resolveFontPalette(value: string): string | undefined {
-  if (value.startsWith("[") && value.endsWith("]")) {
-    const body = value.slice(1, -1);
-    if (body.startsWith("--")) return body.replace(/(^|[^\\])_/g, "$1 ").replace(/\\_/g, "_");
-  }
-  return h.bracket.cssvar.global(value);
+  const indirect = h.cssvar(value) ?? h.global(value);
+  if (indirect != null) return indirect;
+  if (!value.startsWith("[") || !value.endsWith("]")) return;
+  const candidate = value
+    .slice(1, -1)
+    .replace(/(^|[^\\])_/g, "$1 ")
+    .replace(/\\_/g, "_");
+  if (/^--[-_A-Za-z0-9]+$/.test(candidate)) return candidate;
+  return candidate.startsWith("palette-mix(") && candidate.endsWith(")") ? candidate : undefined;
 }
 
 function globalValueRule(matcher: RegExp, property: string, autocomplete: NonNullable<RuleMeta["autocomplete"]>): DynamicRule<Theme> {
@@ -65,7 +139,7 @@ export const fonts: Rule<Theme>[] = [
   ...makeStaticRules("font-palette", constants.fontPaletteValues),
   ...makeStaticRules("font-variant-emoji", constants.fontVariantEmojiValues),
   // `font-stretch:` — keyword (normal / *-condensed / *-expanded), `<percentage>` via `[75%]`, else var/global. (删 fsr)
-  [/^font-stretch:(.+)$/, ([, s]) => ({ "font-stretch": fontStretchKeywordSet.has(s) ? s : h.bracket.cssvar.global(s) }), { autocomplete: ["font-stretch:(normal|condensed|expanded|semi-condensed|semi-expanded|ultra-condensed|ultra-expanded)"] }],
+  [/^font-stretch:(.+)$/, ([, s]) => ({ "font-stretch": resolveFontStretch(s) }), { autocomplete: ["font-stretch:(normal|condensed|expanded|semi-condensed|semi-expanded|ultra-condensed|ultra-expanded)"] }],
   globalValueRule(/^font-variant-numeric:(.+)$/, "font-variant-numeric", ["font-variant-numeric:[lining-nums_tabular-nums]"]),
   globalValueRule(/^font-variant-caps:(.+)$/, "font-variant-caps", ["font-variant-caps:(normal|small-caps|all-small-caps|petite-caps|all-petite-caps|unicase|titling-caps)"]),
   globalValueRule(/^font-variant-ligatures:(.+)$/, "font-variant-ligatures", ["font-variant-ligatures:(normal|none|common-ligatures|no-common-ligatures|discretionary-ligatures|historical-ligatures|contextual)", "font-variant-ligatures:[common-ligatures_no-contextual]"]),
@@ -73,9 +147,9 @@ export const fonts: Rule<Theme>[] = [
   globalValueRule(/^font-variant-alternates:(.+)$/, "font-variant-alternates", ["font-variant-alternates:(normal|historical-forms)", "font-variant-alternates:[styleset(my-set)]"]),
   globalValueRule(/^font-variant-position:(.+)$/, "font-variant-position", ["font-variant-position:(normal|sub|super)"]),
   // `font-size:` — theme font-size key, W3C size keyword, else raw length. (删 fsz)
-  [/^font-size:(.+)$/, ([, s], { theme }: RuleContext<Theme>) => ({ "font-size": resolveThemeVariable(theme, "fontSize", s) ?? (fontSizeKeywordSet.has(s) ? s : h.bracket.cssvar.global.rem(s)) }), { autocomplete: ["font-size:$font-size", "font-size:(small|medium|large|larger|smaller)"] }],
+  [/^font-size:(.+)$/, ([, s], { theme }: RuleContext<Theme>) => ({ "font-size": resolveFontSize(s, theme) }), { autocomplete: ["font-size:$font-size", "font-size:(small|medium|large|larger|smaller)"] }],
   // `font-weight:` — theme weight key, W3C keyword, else number/arbitrary/var/global. (删 fwt)
-  [/^font-weight:(.+)$/, ([, s], { theme }: RuleContext<Theme>) => ({ "font-weight": resolveThemeVariable(theme, "fontWeight", s) ?? (fontWeightKeywordSet.has(s) ? s : h.bracket.global.number.cssvar(s)) }), { autocomplete: ["font-weight:$font-weight", "font-weight:<num>", "font-weight:(normal|bold|bolder|lighter)"] }],
+  [/^font-weight:(.+)$/, ([, s], { theme }: RuleContext<Theme>) => ({ "font-weight": resolveFontWeight(s, theme) }), { autocomplete: ["font-weight:$font-weight", "font-weight:<num>", "font-weight:(normal|bold|bolder|lighter)"] }],
   // `font-family:` — theme family key, W3C generic-family keyword, else arbitrary/var/global. (删 ffm)
   [
     /^font-family:(.+)$/,
@@ -83,7 +157,7 @@ export const fonts: Rule<Theme>[] = [
     { autocomplete: ["font-family:$font-family", "font-family:(serif|sans-serif|monospace|system-ui)", "font-family:[<name>]"] },
   ],
   // `font-style:` — normal/italic/oblique keyword, `oblique <angle>` via arbitrary, else var/global. (删 fsy)
-  [/^font-style:(.+)$/, ([, s]) => ({ "font-style": fontStyleKeywordSet.has(s) ? s : h.bracket.cssvar.global(s) }), { autocomplete: ["font-style:(normal|italic|oblique)", "font-style:[oblique_<angle>]"] }],
+  [/^font-style:(.+)$/, ([, s]) => ({ "font-style": resolveFontStyle(s) }), { autocomplete: ["font-style:(normal|italic|oblique)", "font-style:[oblique_<angle>]"] }],
   // `font-feature:` prefix → `font-feature-settings` (output keeps the full W3C name) — `normal`, or feature-tag list via `["liga"_1]`; $var/global.
   [/^font-feature:(.+)$/, ([, s]) => ({ "font-feature-settings": s === "normal" ? "normal" : h.bracket.cssvar.global(s) }), { autocomplete: ["font-feature:normal", 'font-feature:["liga"_1]'] }],
   globalValueRule(/^font-synthesis-weight:(.+)$/, "font-synthesis-weight", ["font-synthesis-weight:(auto|none)"]),
@@ -94,7 +168,7 @@ export const fonts: Rule<Theme>[] = [
   // `font-variation:` prefix → `font-variation-settings` (output keeps the full W3C name) — `normal`, or axis-tag list via `["wght"_700]`; `$var`/global. Mirrors `font-feature:`.
   [/^font-variation:(.+)$/, ([, s]) => ({ "font-variation-settings": s === "normal" ? "normal" : h.bracket.cssvar.global(s) }), { autocomplete: ["font-variation:normal", 'font-variation:["wght"_700]'] }],
   // `font-size-adjust:` — `none | <number> | [<metric> <number>|from-font]`; none/global direct, number passes through, metric pairs via `[ex-height_0.5]`; `$var`. (`from-font` keyword passes through.)
-  [/^font-size-adjust:(.+)$/, ([, s]) => ({ "font-size-adjust": h.bracket.cssvar.none.global(s) ?? s }), { autocomplete: ["font-size-adjust:none", "font-size-adjust:<num>", "font-size-adjust:[ex-height_0.5]"] }],
+  [/^font-size-adjust:(.+)$/, ([, s]) => ({ "font-size-adjust": resolveFontSizeAdjust(s) }), { autocomplete: ["font-size-adjust:none", "font-size-adjust:<num>", "font-size-adjust:[ex-height_0.5]"] }],
   globalValueRule(/^font-language-override:(.+)$/, "font-language-override", ["font-language-override:normal", 'font-language-override:["SRB"]']),
   [/^font-palette:(.+)$/, ([, s]) => ({ "font-palette": resolveFontPalette(s) }), { autocomplete: ["font-palette:(normal|light|dark)", "font-palette:[--name]", "font-palette:[palette-mix(in_oklab,normal_40%,dark)]"] }],
   globalValueRule(/^font-variant-emoji:(.+)$/, "font-variant-emoji", ["font-variant-emoji:(normal|text|emoji|unicode)"]),
