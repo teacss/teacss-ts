@@ -12,7 +12,7 @@
 // concurrently. The internal graph is acyclic, so this is total and
 // self-ordering: adding a package or a dep never needs a manual layer edit.
 import { spawnSync } from "node:child_process";
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, utimesSync } from "node:fs";
 import { join } from "node:path";
 
 const GROUPS = ["packages-engine", "packages-presets", "packages-integrations"];
@@ -56,5 +56,12 @@ for (const [i, level] of levels.entries()) {
     process.exit(result.status ?? 1);
   }
 }
+
+// Package builds replace their dist directories. A running Storybook can see a
+// preset entry disappear during that window and keeps the failed CSS transform
+// until the source entry changes. Refresh the entry only after every package is
+// available again so the existing dev server rebuilds against complete output.
+const now = new Date();
+utimesSync("index.css", now, now);
 
 console.log("\n✓ all packages built in dependency order");

@@ -24,6 +24,8 @@ If you can't run verification, say so explicitly.
 
 `bun run docs:build` builds the Storybook site (`storybook-static/`); the deploy runs on Cloudflare Pages, configured in the dashboard, not this repo. A red Pages check that a local `docs:build` doesn't reproduce is a build-config issue, not a code regression.
 
+`bun run docs:start` first builds the workspace packages, then starts Storybook on port 3000. A successful root `bun run build` also refreshes the root CSS entry after every package `dist` is available again, so an already-running Storybook recovers from the temporary missing-output window without being restarted.
+
 ## Single source of agent rules
 
 `AGENTS.md` is the single source of agent rules; `CLAUDE.md` and other tool entry files stay thin pointers to it. Edit `AGENTS.md` to add or change rules.
