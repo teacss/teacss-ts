@@ -1,13 +1,16 @@
 import type { Rule } from "@teacss/core";
 import * as constants from "../constants";
 import { h, makeStaticRules } from "../helpers";
+import { isCssNumberOrPercentageValue } from "../helpers/css-value-syntax";
 import type { Theme } from "../types";
 
 const cssNumberRe = /^[+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?$/i;
 
 function alphaValue(value: string) {
-  const indirect = h.bracket.global.cssvar(value);
+  const indirect = h.global(value) ?? h.cssvar(value);
   if (indirect != null) return indirect;
+  const arbitrary = h.bracket(value);
+  if (arbitrary != null) return isCssNumberOrPercentageValue(arbitrary) ? arbitrary : undefined;
   if (cssNumberRe.test(value)) return /[.e]/i.test(value) ? value : `${value}%`;
   return h.alpha(value);
 }

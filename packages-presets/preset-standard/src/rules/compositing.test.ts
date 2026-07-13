@@ -15,6 +15,9 @@ describe("opacity (规范名,删 op)", () => {
   assertRule("opacity:1.5", ".opacity\\:1\\.5{opacity:1.5;}");
   assertRule("opacity:50%", ".opacity\\:50\\%{opacity:50%;}");
   assertRule("opacity:[0.5]", ".opacity\\:\\[0\\.5\\]{opacity:0.5;}");
+  assertRule("opacity:[calc(1_-_0.5)]", ".opacity\\:\\[calc\\(1_-_0\\.5\\)\\]{opacity:calc(1 - 0.5);}");
+  assertRule("opacity:[1px]", "");
+  assertRule("opacity:[1_2]", "");
   assertRule("opacity:$x", ".opacity\\:\\$x{opacity:var(--x);}");
   assertRule("opacity:inherit", ".opacity\\:inherit{opacity:inherit;}");
 
@@ -62,4 +65,5 @@ describe("merge behavior", () => {
   assertMerge(["isolation:isolate", "isolation:auto"], "isolation:auto");
   assertMerge(["bg-blend-mode:multiply", "bg-blend-mode:screen"], "bg-blend-mode:screen");
   assertMerge(["mix-blend-mode:multiply", "bg-blend-mode:screen", "opacity:50"], "mix-blend-mode:multiply bg-blend-mode:screen opacity:50");
+  assertMerge(["opacity:50", "opacity:[1px]"], "opacity:50 opacity:[1px]");
 });

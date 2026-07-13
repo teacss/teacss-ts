@@ -1,7 +1,8 @@
 import type { CSSObject, CSSValueInput, Rule, RuleContext } from "@teacss/core";
 import { globalKeywords } from "@teacss/rule-helpers";
 import * as constants from "../constants";
-import { h, makeStaticRules, resolveNonnegativeTime, resolveTimingFunction } from "../helpers";
+import { h, makeStaticRules, resolveNonnegativeTime, resolveTime, resolveTimingFunction } from "../helpers";
+import { cssNumberRe, inferNumericFunction, isCssLengthPercentageValue, splitTopLevelCommas, splitTopLevelWhitespace } from "../helpers/css-value-syntax";
 import type { Theme } from "../types";
 
 /**
@@ -40,10 +41,81 @@ function keyframesRule(name: string, body: string, symbols: RuleContext<Theme>["
 
 const animationRangeNames = ["normal", "cover", "contain", "entry", "exit", "entry-crossing", "exit-crossing", "scroll"] as const;
 const bareLengthPercentageRE = /^-?(?:\d+(?:\.\d+)?|\.\d+)(?:%|px|cm|mm|q|in|pc|pt|em|ex|cap|ch|ic|rem|rex|rcap|rch|ric|lh|rlh|vw|vh|vi|vb|vmin|vmax|svw|svh|svi|svb|svmin|svmax|lvw|lvh|lvi|lvb|lvmin|lvmax|dvw|dvh|dvi|dvb|dvmin|dvmax|cqw|cqh|cqi|cqb|cqmin|cqmax)$/i;
-const numberLiteralRE = /^[+-]?(?:\d+|\d*\.\d+)(?:e[+-]?\d+)?$/i;
+const animationDirectionValues = new Set(["normal", "reverse", "alternate", "alternate-reverse"]);
+const animationFillValues = new Set(["none", "forwards", "backwards", "both"]);
+const animationPlayValues = new Set(["paused", "running"]);
+const animationCompositionValues = new Set(["replace", "add", "accumulate"]);
 
-function resolveAnimationRange(value: string): string | undefined {
-  return h.bracket.cssvar.global(value) ?? (value === "0" || bareLengthPercentageRE.test(value) || (animationRangeNames as readonly string[]).includes(value) ? value : undefined);
+function resolveKeywordList(value: string, allowed: ReadonlySet<string>): string | undefined {
+  const indirect = h.cssvar(value) ?? h.global(value);
+  if (indirect != null) return indirect;
+  if (allowed.has(value)) return value;
+  const arbitrary = h.bracket(value);
+  if (arbitrary == null) return;
+  const items = splitTopLevelCommas(arbitrary);
+  return items.length > 0 && items.every((item) => allowed.has(item)) ? arbitrary : undefined;
+}
+
+function resolveAnimationIteration(value: string): string | undefined {
+  const indirect = h.cssvar(value) ?? h.global(value);
+  if (indirect != null) return indirect;
+  const candidate = h.bracket(value) ?? value;
+  const items = splitTopLevelCommas(candidate);
+  const valid =
+    items.length > 0 &&
+    items.every((item) => {
+      if (item === "infinite") return true;
+      if (cssNumberRe.test(item)) return Number(item) >= 0;
+      const type = inferNumericFunction(item, new Set());
+      return type === "number" || type === "unknown";
+    });
+  return valid ? candidate : undefined;
+}
+
+function resolveAnimationTimeline(value: string): string | undefined {
+  const indirect = h.cssvar(value) ?? h.global(value);
+  if (indirect != null) return indirect;
+  const candidate = h.bracket(value) ?? value;
+  const items = splitTopLevelCommas(candidate);
+  const valid = items.length > 0 && items.every((item) => item === "auto" || item === "none" || /^--[-_a-zA-Z][-_a-zA-Z0-9]*$/.test(item) || /^(?:scroll|view)\(.*\)$/.test(item));
+  return valid ? candidate : undefined;
+}
+
+function isCssString(value: string): boolean {
+  return /^(?:"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')$/.test(value);
+}
+
+function resolveAnimationName(value: string): string | undefined {
+  const indirect = h.cssvar(value) ?? h.global(value);
+  if (indirect != null) return indirect;
+  const arbitrary = h.bracket(value);
+  if (arbitrary == null) return value === "none" || h.customIdent(value) != null ? value : undefined;
+  const items = splitTopLevelCommas(arbitrary);
+  return items.length > 0 && items.every((item) => item === "none" || isCssString(item) || h.customIdent(item) != null) ? arbitrary : undefined;
+}
+
+function isAnimationRangeEndpoint(components: string[]): boolean {
+  if (components.length === 1) return (animationRangeNames as readonly string[]).includes(components[0]) || isCssLengthPercentageValue(components[0]);
+  return components.length === 2 && components[0] !== "normal" && (animationRangeNames as readonly string[]).includes(components[0]) && isCssLengthPercentageValue(components[1]);
+}
+
+function isAnimationRangeShorthandItem(value: string): boolean {
+  const components = splitTopLevelWhitespace(value);
+  if (components.length < 1 || components.length > 4) return false;
+  if (isAnimationRangeEndpoint(components)) return true;
+  return components.slice(1).some((_, index) => isAnimationRangeEndpoint(components.slice(0, index + 1)) && isAnimationRangeEndpoint(components.slice(index + 1)));
+}
+
+function resolveAnimationRange(value: string, shorthand = false): string | undefined {
+  const indirect = h.cssvar(value) ?? h.global(value);
+  if (indirect != null) return indirect;
+  const arbitrary = h.bracket(value);
+  if (arbitrary != null) {
+    const items = splitTopLevelCommas(arbitrary);
+    const valid = shorthand ? items.every(isAnimationRangeShorthandItem) : items.every((item) => isAnimationRangeEndpoint(splitTopLevelWhitespace(item)));
+    return items.length > 0 && valid ? arbitrary : undefined;
+  }
+  return value === "0" || bareLengthPercentageRE.test(value) || (animationRangeNames as readonly string[]).includes(value) ? value : undefined;
 }
 
 // `animation:<name>` is the primary shorthand rule, not a fallback. Keep it before
@@ -77,9 +149,9 @@ export const animations: Rule<Theme>[] = [
   ...makeStaticRules("animation-play", ["paused", "running", ...globalKeywords], { property: "animation-play-state" }),
   // animation-composition: `replace | add | accumulate`.
   ...makeStaticRules("animation-composition", constants.animationCompositionValues),
-  [/^animation-direction:(.+)$/, ([, v]) => ({ "animation-direction": h.bracket.cssvar.global(v) })],
-  [/^animation-fill:(.+)$/, ([, v]) => ({ "animation-fill-mode": h.bracket.cssvar.global(v) })],
-  [/^animation-play:(.+)$/, ([, v]) => ({ "animation-play-state": h.bracket.cssvar.global(v) })],
+  [/^animation-direction:(.+)$/, ([, v]) => ({ "animation-direction": resolveKeywordList(v, animationDirectionValues) })],
+  [/^animation-fill:(.+)$/, ([, v]) => ({ "animation-fill-mode": resolveKeywordList(v, animationFillValues) })],
+  [/^animation-play:(.+)$/, ([, v]) => ({ "animation-play-state": resolveKeywordList(v, animationPlayValues) })],
   // keyframes:<name> — emit ONLY the `@keyframes <name>{…}` block (no animation shorthand),
   // on-demand from the theme. Pairs with `animation-name:<name>` + the timing longhands when you
   // want to control the timing yourself but still have the named keyframes generated.
@@ -93,10 +165,10 @@ export const animations: Rule<Theme>[] = [
   ],
 
   // animation-name:<value> — the longhand naming which @keyframes to play (any custom-ident; `[…]`/$var).
-  [/^animation-name:(.+)$/, ([, v]) => ({ "animation-name": h.bracket.cssvar.none.global.customIdent(v) })],
+  [/^animation-name:(.+)$/, ([, v]) => ({ "animation-name": resolveAnimationName(v) })],
 
   [/^animation-duration:(.+)$/, ([, d]) => ({ "animation-duration": resolveNonnegativeTime(d, ["auto"]) }), { autocomplete: "animation-duration:<time>" }],
-  [/^animation-delay:(.+)$/, ([, d]) => ({ "animation-delay": h.bracket.cssvar.global.time(d) }), { autocomplete: "animation-delay:<time>" }],
+  [/^animation-delay:(.+)$/, ([, d]) => ({ "animation-delay": resolveTime(d) }), { autocomplete: "animation-delay:<time>" }],
   [
     /^animation-timing:(.+)$/,
     ([, d], { theme }: RuleContext<Theme>) => {
@@ -109,20 +181,16 @@ export const animations: Rule<Theme>[] = [
   [
     /^animation-iteration:(.+)$/,
     ([, d]) => {
-      const raw = h.bracket(d);
-      const indirect = h.cssvar.global(d);
-      const number = h.number(d);
-      const hasNegativeCount = raw?.split(",").some((item) => numberLiteralRE.test(item.trim()) && Number(item.trim()) < 0);
-      const v = raw != null ? (hasNegativeCount ? undefined : raw) : (indirect ?? (d === "infinite" || (number != null && Number(number) >= 0) ? d : undefined));
+      const v = resolveAnimationIteration(d);
       if (v != null) return { "animation-iteration-count": v };
     },
     { autocomplete: "animation-iteration:<num>" },
   ],
-  [/^animation-composition:(.+)$/, ([, s]) => ({ "animation-composition": h.bracket.cssvar.global(s) }), { autocomplete: "animation-composition:[]" }],
+  [/^animation-composition:(.+)$/, ([, s]) => ({ "animation-composition": resolveKeywordList(s, animationCompositionValues) }), { autocomplete: "animation-composition:[]" }],
   // animation-timeline: `auto | none | <dashed-ident> | scroll()/view()` (functions via `[…]`).
-  [/^animation-timeline:(.+)$/, ([, s]) => ({ "animation-timeline": h.bracket.cssvar.global(s) ?? (s === "auto" || s === "none" || /^--[-_a-zA-Z][-_a-zA-Z0-9]*$/.test(s) ? s : undefined) }), { autocomplete: ["animation-timeline:auto", "animation-timeline:[]"] }],
+  [/^animation-timeline:(.+)$/, ([, s]) => ({ "animation-timeline": resolveAnimationTimeline(s) }), { autocomplete: ["animation-timeline:auto", "animation-timeline:[]"] }],
   // animation-range (+ -start / -end): `normal | <length-percentage> | <range-name> <length-percentage>?` (combos via `[…]`).
-  [/^animation-range:(.+)$/, ([, s]) => ({ "animation-range": resolveAnimationRange(s) }), { autocomplete: "animation-range:[]" }],
+  [/^animation-range:(.+)$/, ([, s]) => ({ "animation-range": resolveAnimationRange(s, true) }), { autocomplete: "animation-range:[]" }],
   [/^animation-range-start:(.+)$/, ([, s]) => ({ "animation-range-start": resolveAnimationRange(s) }), { autocomplete: "animation-range-start:[]" }],
   [/^animation-range-end:(.+)$/, ([, s]) => ({ "animation-range-end": resolveAnimationRange(s) }), { autocomplete: "animation-range-end:[]" }],
 ];

@@ -1,6 +1,7 @@
 import type { DynamicMatcher, Rule } from "@teacss/core";
 import * as constants from "../constants";
 import { angleRE, defineProperty, h, lengthRE, makeStaticRules, numberWithUnitRE, placementMap } from "../helpers";
+import { isCssAngleOrZeroValue, isCssLengthPercentageValue, isCssLengthValue, isCssNumberOrPercentageValue, isNegativeNumericLiteral } from "../helpers/css-value-syntax";
 import type { Theme } from "../types";
 
 /** Resolve a TeaCSS translate scalar: number → spacing, fraction/full → percentage, else a length. */
@@ -23,11 +24,11 @@ function isLength(value: string, allowNegative = false, allowUnitlessZero = true
 }
 
 function isLengthFunction(value: string): boolean {
-  return !value.includes("%") && /^(?:calc|clamp|env|max|min|var)\(/.test(value);
+  return isCssLengthValue(value);
 }
 
 function isLengthPercentage(value: string): boolean {
-  return isLength(value, true) || /^-?(?:\d+(?:\.\d+)?|\.\d+)%$/.test(value) || /^(?:calc|clamp|env|max|min|var)\(/.test(value);
+  return isCssLengthPercentageValue(value);
 }
 
 function isTranslateZValue(value: string | number): boolean {
@@ -41,7 +42,7 @@ function perspectiveValue(value: string): string | undefined {
   if (indirect != null) return indirect;
 
   const arbitrary = h.bracket(value);
-  if (arbitrary != null) return isLength(arbitrary) || isLengthFunction(arbitrary) ? arbitrary : undefined;
+  if (arbitrary != null) return isCssLengthValue(arbitrary) && !isNegativeNumericLiteral(arbitrary) ? arbitrary : undefined;
 
   const number = h.number(value);
   if (number != null) return Number(number) >= 0 ? `${number}px` : undefined;
@@ -59,8 +60,7 @@ function zoomValue(value: string): string | undefined {
 
   const arbitrary = h.bracket(value);
   if (arbitrary != null) {
-    if (isNonNegativeZoom(arbitrary)) return arbitrary;
-    return /^(?:calc|clamp|max|min|var)\(/.test(arbitrary) ? arbitrary : undefined;
+    return isCssNumberOrPercentageValue(arbitrary) && !isNegativeNumericLiteral(arbitrary) ? arbitrary : undefined;
   }
 
   return isNonNegativeZoom(value) ? value : undefined;
@@ -124,11 +124,11 @@ function splitTranslateComponents(value: string): string[] | undefined {
 const scaleComponentRE = /^[+-]?(?:\d+|\d*\.\d+)(?:e[+-]?\d+)?%?$/i;
 
 function isScaleComponent(value: string): boolean {
-  return scaleComponentRE.test(value) || /^(?:calc|clamp|max|min|var)\(/.test(value);
+  return scaleComponentRE.test(value) || isCssNumberOrPercentageValue(value);
 }
 
 function isAngleValue(value: string): boolean {
-  return value === "0" || angleRE.test(value) || /^(?:calc|clamp|max|min|var)\(/.test(value);
+  return value === "0" || angleRE.test(value) || isCssAngleOrZeroValue(value);
 }
 
 function isRotateValue(value: string): boolean {

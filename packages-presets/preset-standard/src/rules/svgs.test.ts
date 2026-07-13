@@ -288,6 +288,7 @@ describe("fill-opacity / stroke-opacity", () => {
   assertRule("fill-opacity:-1e-1", ".fill-opacity\\:-1e-1{fill-opacity:-1e-1;}");
   assertRule("fill-opacity:50", ".fill-opacity\\:50{fill-opacity:50%;}");
   assertRule("fill-opacity:[var(--o)]", ".fill-opacity\\:\\[var\\(--o\\)\\]{fill-opacity:var(--o);}");
+  assertRule("fill-opacity:[1px]", "");
   assertRule("fill-opacity:$x", ".fill-opacity\\:\\$x{fill-opacity:var(--x);}");
   assertRule("stroke-opacity:0.25", ".stroke-opacity\\:0\\.25{stroke-opacity:0.25;}");
   assertRule("stroke-opacity:-.25", ".stroke-opacity\\:-\\.25{stroke-opacity:-.25;}");
@@ -295,6 +296,7 @@ describe("fill-opacity / stroke-opacity", () => {
   assertRule("stroke-opacity:+50", ".stroke-opacity\\:\\+50{stroke-opacity:+50%;}");
   assertRule("stroke-opacity:1e2", ".stroke-opacity\\:1e2{stroke-opacity:1e2;}");
   assertRule("stroke-opacity:75", ".stroke-opacity\\:75{stroke-opacity:75%;}");
+  assertRule("stroke-opacity:[1_2]", "");
 });
 
 describe("fill-rule / clip-rule / paint-order / stroke-miterlimit", () => {
@@ -320,6 +322,8 @@ describe("fill-rule / clip-rule / paint-order / stroke-miterlimit", () => {
   assertRule("stroke-miterlimit:[2.5]", ".stroke-miterlimit\\:\\[2\\.5\\]{stroke-miterlimit:2.5;}");
   assertRule("stroke-miterlimit:[.5]", "");
   assertRule("stroke-miterlimit:[var(--miterlimit)]", ".stroke-miterlimit\\:\\[var\\(--miterlimit\\)\\]{stroke-miterlimit:var(--miterlimit);}");
+  assertRule("stroke-miterlimit:[1%]", "");
+  assertRule("stroke-miterlimit:[foo]", "");
   assertRule("stroke-miterlimit:inherit", ".stroke-miterlimit\\:inherit{stroke-miterlimit:inherit;}");
 });
 
@@ -327,6 +331,7 @@ describe("SVG marker presentation attributes", () => {
   assertRule("svg-marker-start:none", ".svg-marker-start\\:none{marker-start:none;}");
   assertRule("svg-marker-start:url(#arrow-start)", ".svg-marker-start\\:url\\(\\#arrow-start\\){marker-start:url(#arrow-start);}");
   assertRule("svg-marker-start:[url(#arrow-start)]", ".svg-marker-start\\:\\[url\\(\\#arrow-start\\)\\]{marker-start:url(#arrow-start);}");
+  assertRule("svg-marker-start:[foo]", "");
   assertRule("svg-marker-start:$start-marker", ".svg-marker-start\\:\\$start-marker{marker-start:var(--start-marker);}");
   assertRule("svg-marker-start:inherit", ".svg-marker-start\\:inherit{marker-start:inherit;}");
   assertRule("svg-marker-start:arrow", "");
@@ -355,15 +360,19 @@ describe("merge behavior", () => {
   assertMerge(["stroke-width:1", "stroke-width:2"], "stroke-width:2");
   assertMerge(["stroke-dasharray:4", "stroke-dasharray:none"], "stroke-dasharray:none");
   assertMerge(["stroke-dashoffset:2", "stroke-dashoffset:[4px]"], "stroke-dashoffset:[4px]");
+  assertMerge(["stroke-dashoffset:2", "stroke-dashoffset:[foo]"], "stroke-dashoffset:2 stroke-dashoffset:[foo]");
   assertMerge(["stroke-linecap:butt", "stroke-linecap:round"], "stroke-linecap:round");
   assertMerge(["stroke-linejoin:miter", "stroke-linejoin:bevel"], "stroke-linejoin:bevel");
   assertMerge(["fill-opacity:50", "fill-opacity:75"], "fill-opacity:75");
+  assertMerge(["fill-opacity:50", "fill-opacity:[1px]"], "fill-opacity:50 fill-opacity:[1px]");
   assertMerge(["stroke-opacity:0.25", "stroke-opacity:75"], "stroke-opacity:75");
   assertMerge(["fill-rule:nonzero", "fill-rule:evenodd"], "fill-rule:evenodd");
   assertMerge(["clip-rule:evenodd", "clip-rule:nonzero"], "clip-rule:nonzero");
   assertMerge(["paint-order:normal", "paint-order:stroke"], "paint-order:stroke");
   assertMerge(["stroke-miterlimit:4", "stroke-miterlimit:[2.5]"], "stroke-miterlimit:[2.5]");
+  assertMerge(["stroke-miterlimit:4", "stroke-miterlimit:[foo]"], "stroke-miterlimit:4 stroke-miterlimit:[foo]");
   assertMerge(["svg-marker-start:none", "svg-marker-start:url(#arrow-start)"], "svg-marker-start:url(#arrow-start)");
+  assertMerge(["svg-marker-start:none", "svg-marker-start:[foo]"], "svg-marker-start:none svg-marker-start:[foo]");
   assertMerge(["svg-marker-mid:none", "svg-marker-mid:url(#dot)"], "svg-marker-mid:url(#dot)");
   assertMerge(["svg-marker-end:none", "svg-marker-end:url(#arrow-end)"], "svg-marker-end:url(#arrow-end)");
   assertMerge(["svg-marker-start:url(#arrow-start)", "svg-marker-end:url(#arrow-end)"], "svg-marker-start:url(#arrow-start) svg-marker-end:url(#arrow-end)");

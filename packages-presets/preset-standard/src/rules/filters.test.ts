@@ -386,6 +386,7 @@ describe("filter effects presentation attributes", () => {
   assertRule("flood-opacity:-10%", ".flood-opacity\\:-10\\%{flood-opacity:-10%;}");
   assertRule("flood-opacity:50", ".flood-opacity\\:50{flood-opacity:50%;}");
   assertRule("flood-opacity:[1]", ".flood-opacity\\:\\[1\\]{flood-opacity:1;}");
+  assertRule("flood-opacity:[1px]", "");
   assertRule("flood-opacity:$flood-opacity", ".flood-opacity\\:\\$flood-opacity{flood-opacity:var(--flood-opacity);}");
   assertRule("flood-opacity:inherit", ".flood-opacity\\:inherit{flood-opacity:inherit;}");
 
@@ -401,6 +402,7 @@ describe("filter effects presentation attributes", () => {
   assertMerge(["color-interpolation-filters:auto", "color-interpolation-filters:sRGB"], "color-interpolation-filters:sRGB");
   assertMerge(["flood-color:red-800", "flood-color:blue-800"], "flood-color:blue-800");
   assertMerge(["flood-opacity:0.5", "flood-opacity:75"], "flood-opacity:75");
+  assertMerge(["flood-opacity:0.5", "flood-opacity:[1px]"], "flood-opacity:0.5 flood-opacity:[1px]");
   assertMerge(["lighting-color:white", "lighting-color:amber-300"], "lighting-color:amber-300");
   assertMerge(["flood-color:red-800", "lighting-color:amber-300"], "flood-color:red-800 lighting-color:amber-300");
 });

@@ -1,5 +1,6 @@
 import type { Rule } from "@teacss/core";
 import { h, placementMap } from "../helpers";
+import { isCssAngleOrZeroValue, isCssLengthPercentageValue, splitTopLevelWhitespace } from "../helpers/css-value-syntax";
 import type { Theme } from "../types";
 
 const coordBoxes = new Set(["border-box", "padding-box", "content-box", "fill-box", "stroke-box", "view-box"]);
@@ -15,15 +16,24 @@ function offsetPathValue(value: string) {
 }
 
 function offsetRotateValue(value: string) {
-  const escaped = h.bracket.cssvar.global(value);
-  if (escaped != null) return escaped;
+  const indirect = h.cssvar(value) ?? h.global(value);
+  if (indirect != null) return indirect;
+  const arbitrary = h.bracket(value);
+  if (arbitrary != null) {
+    const components = splitTopLevelWhitespace(arbitrary);
+    const keywords = components.filter((component) => component === "auto" || component === "reverse");
+    const angles = components.filter(isCssAngleOrZeroValue);
+    return components.length >= 1 && components.length <= 2 && keywords.length <= 1 && angles.length <= 1 && keywords.length + angles.length === components.length ? arbitrary : undefined;
+  }
   if (value === "auto" || value === "reverse") return value;
   return h.degree(value);
 }
 
 function offsetDistanceValue(value: string) {
-  const escaped = h.bracket.cssvar.global(value);
-  if (escaped != null) return escaped;
+  const indirect = h.cssvar(value) ?? h.global(value);
+  if (indirect != null) return indirect;
+  const arbitrary = h.bracket(value);
+  if (arbitrary != null) return isCssLengthPercentageValue(arbitrary) ? arbitrary : undefined;
   if (/rpx$/i.test(value)) return undefined;
   const existing = h.rem(value);
   if (existing != null) return existing;

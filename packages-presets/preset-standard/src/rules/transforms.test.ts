@@ -27,6 +27,7 @@ describe("perspective", () => {
   assertRule("perspective:[-1px]", "");
   assertRule("perspective:[50%]", "");
   assertRule("perspective:[calc(100px_+_1rem)]", ".perspective\\:\\[calc\\(100px_\\+_1rem\\)\\]{perspective:calc(100px + 1rem);}");
+  assertRule("perspective:[calc(1deg)]", "");
   assertRule("perspective:$x", ".perspective\\:\\$x{perspective:var(--x);}");
 
   assertRule("perspective:inherit", ".perspective\\:inherit{perspective:inherit;}");
@@ -36,6 +37,7 @@ describe("perspective", () => {
   assertRule("perspective:unset", ".perspective\\:unset{perspective:unset;}");
 
   assertRule("perspective:foo", "");
+  assertMerge(["perspective:800", "perspective:[calc(1deg)]"], "perspective:800 perspective:[calc(1deg)]");
 });
 
 describe("perspective-origin", () => {
@@ -115,6 +117,7 @@ describe("translate", () => {
   assertRule("translate:[-px_2px]", "");
   assertRule("translate:[2px_3px_-px]", "");
   assertRule("translate:[calc(100%_-_1rem)_4px]", `.translate\\:\\[calc\\(100\\%_-_1rem\\)_4px\\]{--T-translate-x:calc(100% - 1rem);--T-translate-y:4px;translate:${TR};}`);
+  assertRule("translate:[calc(1deg)]", "");
   assertRule("translate:[8px,4px]", "");
   assertRule("translate-x:[8px_4px]", "");
   assertRule("translate-z:full", "");
@@ -157,6 +160,7 @@ describe("translate", () => {
   assertMerge(["translate-x:8", "translate:4!"], "translate:4!");
   assertMerge(["translate:4@hover", "translate-x:8"], "translate:4@hover translate-x:8");
   assertMerge(["translate-x:8@hover", "translate:4@hover"], "translate:4@hover");
+  assertMerge(["translate:4", "translate:[calc(1deg)]"], "translate:4 translate:[calc(1deg)]");
 });
 
 describe("rotate", () => {
@@ -168,6 +172,7 @@ describe("rotate", () => {
   assertRule("rotate:[x_45deg]", ".rotate\\:\\[x_45deg\\]{rotate:x 45deg;}");
   assertRule("rotate:[1_1_0_45deg]", ".rotate\\:\\[1_1_0_45deg\\]{rotate:1 1 0 45deg;}");
   assertRule("rotate:[1deg_2deg]", "");
+  assertRule("rotate:[calc(1px)]", "");
   assertRule("rotate:$x", ".rotate\\:\\$x{rotate:var(--x);}");
   assertRule("rotate:inherit", ".rotate\\:inherit{rotate:inherit;}");
   assertRule("rotate-x:90", `.rotate-x\\:90{--T-rotate-x:rotateX(90deg);transform:${TF};}`);
@@ -180,6 +185,7 @@ describe("rotate", () => {
   assertRule("rotate-y:initial", "");
   assertRule("rotate-z:unset", "");
   assertRule(["rotate-x:45", "rotate-y:30"], `.rotate-x\\:45{--T-rotate-x:rotateX(45deg);transform:${TF};}.rotate-y\\:30{--T-rotate-y:rotateY(30deg);transform:${TF};}`);
+  assertMerge(["rotate:45", "rotate:[calc(1px)]"], "rotate:45 rotate:[calc(1px)]");
 });
 
 describe("scale", () => {
@@ -191,6 +197,7 @@ describe("scale", () => {
   assertRule("scale:[1.5]", `.scale\\:\\[1\\.5\\]{--T-scale-x:1.5;--T-scale-y:1.5;scale:${SC};}`);
   assertRule("scale:[1_2]", `.scale\\:\\[1_2\\]{--T-scale-x:1;--T-scale-y:2;scale:${SC};}`);
   assertRule("scale:[1_2_3]", `.scale\\:\\[1_2_3\\]{--T-scale-x:1;--T-scale-y:2;--T-scale-z:3;scale:${SC};}`);
+  assertRule("scale:[calc(1px)]", "");
   assertRule("scale-x:[1.25]", `.scale-x\\:\\[1\\.25\\]{--T-scale-x:1.25;scale:${SC};}`);
   assertRule("scale-x:[1_2]", "");
   assertRule("scale:$x", ".scale\\:\\$x{scale:var(--x);}");
@@ -237,6 +244,7 @@ describe("scale", () => {
   assertMerge(["scale-y:75", "scale:50!"], "scale:50!");
   assertMerge(["scale:50@hover", "scale-y:75"], "scale:50@hover scale-y:75");
   assertMerge(["scale-y:75@hover", "scale:50@hover"], "scale:50@hover");
+  assertMerge(["scale:50", "scale:[calc(1px)]"], "scale:50 scale:[calc(1px)]");
 });
 
 describe("skew", () => {
@@ -244,6 +252,7 @@ describe("skew", () => {
   assertRule("skew:[0.5turn]", `.skew\\:\\[0\\.5turn\\]{--T-skew:skew(0.5turn);transform:${TF};}`);
   assertRule("skew:[1deg_2deg]", `.skew\\:\\[1deg_2deg\\]{--T-skew:skew(1deg, 2deg);transform:${TF};}`);
   assertRule("skew:[1deg_2deg_3deg]", "");
+  assertRule("skew:[calc(1px)]", "");
   assertRule("skew:$x", `.skew\\:\\$x{--T-skew:skew(var(--x));transform:${TF};}`);
   assertRule("skew-x:6", `.skew-x\\:6{--T-skew-x:skewX(6deg);transform:${TF};}`);
   assertRule("skew-y:12", `.skew-y\\:12{--T-skew-y:skewY(12deg);transform:${TF};}`);
@@ -263,6 +272,7 @@ describe("skew", () => {
   assertMerge(["skew-x:12", "skew:6!"], "skew-x:12 skew:6!");
   assertMerge(["skew:6@hover", "skew-x:12"], "skew:6@hover skew-x:12");
   assertMerge(["skew-x:12@hover", "skew:6@hover"], "skew-x:12@hover skew:6@hover");
+  assertMerge(["skew:6", "skew:[calc(1px)]"], "skew:6 skew:[calc(1px)]");
 });
 
 describe("transform-box", () => {
@@ -326,6 +336,8 @@ describe("zoom", () => {
   assertRule("zoom:revert-layer", ".zoom\\:revert-layer{zoom:revert-layer;}");
   assertRule("zoom:unset", ".zoom\\:unset{zoom:unset;}");
   assertRule("zoom:foo", "");
+  assertRule("zoom:[calc(1px)]", "");
+  assertMerge(["zoom:1", "zoom:[calc(1px)]"], "zoom:1 zoom:[calc(1px)]");
   assertRule("zoom-50", "");
 });
 

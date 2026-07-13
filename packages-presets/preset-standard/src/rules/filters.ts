@@ -40,8 +40,10 @@ export function filterAmount(value?: string) {
 }
 
 function alphaValue(value: string) {
-  const indirect = h.bracket.global.cssvar(value);
+  const indirect = h.global(value) ?? h.cssvar(value);
   if (indirect != null) return indirect;
+  const arbitrary = h.bracket(value);
+  if (arbitrary != null) return isCssNumberOrPercentageValue(arbitrary) ? arbitrary : undefined;
   if (cssNumberRe.test(value)) return /[.e]/i.test(value) ? value : `${value}%`;
   return h.alpha(value);
 }

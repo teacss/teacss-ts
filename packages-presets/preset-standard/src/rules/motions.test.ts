@@ -1,5 +1,5 @@
 import { describe } from "bun:test";
-import { assertRule } from "../../tests/testers";
+import { assertMerge, assertRule } from "../../tests/testers";
 
 describe("offset-path", () => {
   assertRule("offset-path:none", ".offset-path\\:none{offset-path:none;}");
@@ -30,10 +30,13 @@ describe("offset-distance", () => {
   assertRule("offset-distance:+.5", ".offset-distance\\:\\+\\.5{offset-distance:0.125rem;}");
   assertRule("offset-distance:1e2", ".offset-distance\\:1e2{offset-distance:25rem;}");
   assertRule("offset-distance:[10px]", ".offset-distance\\:\\[10px\\]{offset-distance:10px;}");
+  assertRule("offset-distance:[foo]", "");
+  assertRule("offset-distance:[10px_20px]", "");
   assertRule("offset-distance:$x", ".offset-distance\\:\\$x{offset-distance:var(--x);}");
   assertRule("offset-distance:inherit", ".offset-distance\\:inherit{offset-distance:inherit;}");
   assertRule("offset-distance:unset", ".offset-distance\\:unset{offset-distance:unset;}");
   assertRule("offset-distance:garbage", "");
+  assertMerge(["offset-distance:10", "offset-distance:[foo]"], "offset-distance:10 offset-distance:[foo]");
 });
 
 describe("offset-rotate", () => {
@@ -42,10 +45,14 @@ describe("offset-rotate", () => {
   assertRule("offset-rotate:90", ".offset-rotate\\:90{offset-rotate:90deg;}");
   assertRule("offset-rotate:90deg", ".offset-rotate\\:90deg{offset-rotate:90deg;}");
   assertRule("offset-rotate:[auto_90deg]", ".offset-rotate\\:\\[auto_90deg\\]{offset-rotate:auto 90deg;}");
+  assertRule("offset-rotate:[90deg_auto]", ".offset-rotate\\:\\[90deg_auto\\]{offset-rotate:90deg auto;}");
+  assertRule("offset-rotate:[auto_reverse]", "");
+  assertRule("offset-rotate:[foo]", "");
   assertRule("offset-rotate:$x", ".offset-rotate\\:\\$x{offset-rotate:var(--x);}");
   assertRule("offset-rotate:inherit", ".offset-rotate\\:inherit{offset-rotate:inherit;}");
   assertRule("offset-rotate:unset", ".offset-rotate\\:unset{offset-rotate:unset;}");
   assertRule("offset-rotate:garbage", "");
+  assertMerge(["offset-rotate:auto", "offset-rotate:[foo]"], "offset-rotate:auto offset-rotate:[foo]");
 });
 
 describe("offset-anchor", () => {

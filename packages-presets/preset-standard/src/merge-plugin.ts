@@ -4,6 +4,7 @@ import { isValidDropShadowArgument } from "./helpers/filter-syntax";
 import { classifyMaskExplicitStop, classifyMaskInferredStop } from "./helpers/mask-syntax";
 import { decodeArbitraryValue, isCssVariableToken, splitOpacityModifier } from "./helpers/merge-value-syntax";
 import { hasInvalidTextShadowRadius, isBoxShadowLengthValue, isBoxShadowOffsetValue, isBoxShadowPositionValue, isRingLengthValue } from "./helpers/shadow-syntax";
+import { isCssEasingValue, isCssTimeValue } from "./helpers/timing";
 
 const generatedGradientTypes = new Set(["linear", "radial", "conic", "repeating-linear", "repeating-radial", "repeating-conic"]);
 const gradientKinds = new Set(["linear", "radial", "conic"]);
@@ -38,6 +39,14 @@ const scrollbarWidthValues = new Set(["auto", "thin", "none"]);
 const fontSizeAdjustMetrics = new Set(["cap-height", "ch-width", "ex-height", "ic-height", "ic-width"]);
 const fontStyleValues = new Set(["normal", "italic", "oblique"]);
 const fontPaletteValues = new Set(["normal", "light", "dark"]);
+const transitionBehaviorValues = new Set(["normal", "allow-discrete"]);
+const animationDirectionValues = new Set(["normal", "reverse", "alternate", "alternate-reverse"]);
+const animationFillValues = new Set(["none", "forwards", "backwards", "both"]);
+const animationPlayValues = new Set(["paused", "running"]);
+const animationCompositionValues = new Set(["replace", "add", "accumulate"]);
+const animationRangeNames = new Set(["normal", "cover", "contain", "entry", "exit", "entry-crossing", "exit-crossing", "scroll"]);
+const transitionPropertyValues = new Set(["none", "all", "colors", "opacity", "shadow", "transform"]);
+const viewTransitionScopeValues = new Set(["none", "all"]);
 const cssNumberRe = /^[+-]?(?:\d+|\d*\.\d+)(?:e[+-]?\d+)?$/i;
 const nonnegativeCssNumberRe = /^\+?(?:\d+|\d*\.\d+)(?:e[+-]?\d+)?$/i;
 const cssPercentageRe = /^[+-]?(?:\d+|\d*\.\d+)(?:e[+-]?\d+)?%$/i;
@@ -392,7 +401,9 @@ function isClearlyInvalidEnumValue(value: string, allowed: ReadonlySet<string>, 
 }
 
 function isClearlyInvalidAlphaValue(value: string): boolean {
-  return !cssNumberRe.test(value) && !cssPercentageRe.test(value) && !isValidIndirectValue(value);
+  const arbitrary = decodeArbitraryValue(value);
+  if (arbitrary != null) return !isCssNumberOrPercentageValue(arbitrary);
+  return !cssNumberRe.test(value) && !cssPercentageRe.test(value) && !isCssVariableToken(value) && !globalKeywords.has(value);
 }
 
 function isClearlyInvalidChildSpacingValue(value: string): boolean {
@@ -438,7 +449,9 @@ function isClearlyInvalidSvgColorValue(value: string, allowList: boolean): boole
 }
 
 function isValidMotionDistance(value: string): boolean {
-  if (isValidIndirectValue(value)) return true;
+  const arbitrary = decodeArbitraryValue(value);
+  if (arbitrary != null) return isCssLengthPercentageValue(arbitrary);
+  if (isCssVariableToken(value) || globalKeywords.has(value)) return true;
   if (/rpx$/i.test(value)) return false;
   return motionLengthPercentageRe.test(value) || /^(?:px|[sld]?v[wh])$/i.test(value);
 }
@@ -596,6 +609,89 @@ function isClearlyInvalidFontPaletteValue(value: string): boolean {
   return !/^--[-_A-Za-z0-9]+$/.test(arbitrary) && !(arbitrary.startsWith("palette-mix(") && arbitrary.endsWith(")"));
 }
 
+function arbitraryComponents(value: string): string[] | undefined {
+  const arbitrary = decodeArbitraryValue(value);
+  if (arbitrary == null || splitTopLevelCommas(arbitrary).length !== 1) return;
+  return splitTopLevelWhitespace(arbitrary);
+}
+
+function isValidSignedFraction(value: string): boolean {
+  const parts = value.split("/");
+  return parts.length === 2 && cssNumberRe.test(parts[0]) && cssNumberRe.test(parts[1]) && Number(parts[1]) !== 0;
+}
+
+function isClearlyInvalidPerspectiveValue(value: string): boolean {
+  if (value === "none" || globalKeywords.has(value) || isCssVariableToken(value)) return false;
+  const arbitrary = decodeArbitraryValue(value);
+  if (arbitrary != null) return isDirectNegativeTokenValue(arbitrary) || !isCssLengthValue(arbitrary);
+  return !isValidFilterLengthValue(value);
+}
+
+function isClearlyInvalidTranslateValue(prefix: string, value: string): boolean {
+  const axis = prefix.match(/^translate-([xyz])$/)?.[1];
+  if (axis == null && (value === "none" || globalKeywords.has(value))) return false;
+  if (axis != null && globalKeywords.has(value)) return true;
+  if (isCssVariableToken(value)) return false;
+
+  const components = arbitraryComponents(value);
+  if (components != null) {
+    if (axis == null && components.length === 1 && (components[0] === "none" || globalKeywords.has(components[0]))) return false;
+    if (components.length < 1 || components.length > 3 || (axis != null && components.length !== 1)) return true;
+    if (!components.slice(0, 2).every(isCssLengthPercentageValue)) return true;
+    if (components[2] != null && !isCssLengthValue(components[2])) return true;
+    return axis === "z" && !isCssLengthValue(components[0]);
+  }
+  if (value.startsWith("[") || value.endsWith("]")) return true;
+  if (value === "full") return axis === "z";
+  return !cssNumberRe.test(value) && !cssLengthPercentageRe.test(value) && !isValidSignedFraction(value);
+}
+
+function isClearlyInvalidScaleValue(prefix: string, value: string): boolean {
+  const axis = prefix.match(/^scale-([xyz])$/)?.[1];
+  if (axis == null && (value === "none" || globalKeywords.has(value))) return false;
+  if (axis != null && globalKeywords.has(value)) return true;
+  if (isCssVariableToken(value)) return false;
+  const components = arbitraryComponents(value);
+  if (components != null) {
+    if (axis == null && components.length === 1 && (components[0] === "none" || globalKeywords.has(components[0]))) return false;
+    return components.length < 1 || components.length > 3 || (axis != null && components.length !== 1) || components.some((component) => !isCssNumberOrPercentageValue(component));
+  }
+  if (value.startsWith("[") || value.endsWith("]")) return true;
+  return !cssNumberRe.test(value) && !cssPercentageRe.test(value) && !isValidSignedFraction(value);
+}
+
+function isClearlyInvalidRotateValue(prefix: string, value: string): boolean {
+  const axis = prefix.match(/^rotate-([xyz])$/)?.[1];
+  if (axis == null && (value === "none" || globalKeywords.has(value))) return false;
+  if (axis != null && globalKeywords.has(value)) return true;
+  if (isCssVariableToken(value)) return false;
+  const components = arbitraryComponents(value);
+  if (components != null) {
+    if (axis != null) return components.length !== 1 || !isCssAngleOrZeroValue(components[0]);
+    if (components.length === 1) return !isCssAngleOrZeroValue(components[0]);
+    if (components.length === 2) return !/^(?:x|y|z)$/.test(components[0]) || !isCssAngleOrZeroValue(components[1]);
+    return components.length !== 4 || components.slice(0, 3).some((component) => !cssNumberRe.test(component)) || !isCssAngleOrZeroValue(components[3]);
+  }
+  if (value.startsWith("[") || value.endsWith("]")) return true;
+  return !cssNumberRe.test(value) && !cssAngleRe.test(value);
+}
+
+function isClearlyInvalidSkewValue(prefix: string, value: string): boolean {
+  if (isCssVariableToken(value)) return false;
+  const axis = prefix === "skew" ? undefined : prefix.slice(-1);
+  const components = arbitraryComponents(value);
+  if (components != null) return components.length < 1 || components.length > 2 || (axis != null && components.length !== 1) || components.some((component) => !isCssAngleOrZeroValue(component));
+  if (value.startsWith("[") || value.endsWith("]")) return true;
+  return !cssNumberRe.test(value) && !cssAngleRe.test(value);
+}
+
+function isClearlyInvalidZoomValue(value: string): boolean {
+  if (value === "normal" || value === "reset" || globalKeywords.has(value) || isCssVariableToken(value)) return false;
+  const arbitrary = decodeArbitraryValue(value);
+  const candidate = arbitrary ?? value;
+  return isDirectNegativeTokenValue(candidate) || !isCssNumberOrPercentageValue(candidate);
+}
+
 function isClearlyInvalidInitialLetterValue(value: string): boolean {
   if (value === "normal" || globalKeywords.has(value) || isCssVariableToken(value)) return false;
   const components = splitTopLevelWhitespace(decodeArbitraryValue(value) ?? value);
@@ -623,6 +719,106 @@ function isClearlyInvalidCounterValue(value: string): boolean {
     previousWasInteger = false;
   }
   return false;
+}
+
+function isNegativeTimeLiteral(value: string): boolean {
+  const match = value.match(/^([+-]?(?:\d+|\d*\.\d+)(?:e[+-]?\d+)?)(?:ms|s)?$/i);
+  return match != null && Number(match[1]) < 0;
+}
+
+function isClearlyInvalidTimeList(value: string, { allowAuto = false, nonnegative = false } = {}): boolean {
+  if (globalKeywords.has(value) || isCssVariableToken(value)) return false;
+  const arbitrary = decodeArbitraryValue(value);
+  const items = splitTopLevelCommas(arbitrary ?? value);
+  if (items.length === 0) return true;
+  return items.some((item) => {
+    if (allowAuto && item === "auto") return false;
+    const valid = arbitrary == null ? cssNumberRe.test(item) || isCssTimeValue(item) : isCssTimeValue(item);
+    return !valid || (nonnegative && isNegativeTimeLiteral(item));
+  });
+}
+
+function isClearlyInvalidKeywordList(value: string, allowed: ReadonlySet<string>): boolean {
+  if (globalKeywords.has(value) || isCssVariableToken(value)) return false;
+  const candidate = decodeArbitraryValue(value) ?? value;
+  const items = splitTopLevelCommas(candidate);
+  return items.length === 0 || items.some((item) => !allowed.has(item));
+}
+
+function isClearlyInvalidAnimationIteration(value: string): boolean {
+  if (globalKeywords.has(value) || isCssVariableToken(value)) return false;
+  const items = splitTopLevelCommas(decodeArbitraryValue(value) ?? value);
+  return (
+    items.length === 0 ||
+    items.some((item) => {
+      if (item === "infinite") return false;
+      if (cssNumberRe.test(item)) return Number(item) < 0;
+      const type = inferNumericFunction(item, new Set());
+      return type !== "number" && type !== "unknown";
+    })
+  );
+}
+
+function isClearlyInvalidAnimationTimeline(value: string): boolean {
+  if (globalKeywords.has(value) || isCssVariableToken(value)) return false;
+  const items = splitTopLevelCommas(decodeArbitraryValue(value) ?? value);
+  return items.length === 0 || items.some((item) => item !== "auto" && item !== "none" && !/^--[-_a-zA-Z][-_a-zA-Z0-9]*$/.test(item) && !/^(?:scroll|view)\(.*\)$/.test(item));
+}
+
+function isAnimationRangeEndpoint(components: string[]): boolean {
+  if (components.length === 1) return animationRangeNames.has(components[0]) || isCssLengthPercentageValue(components[0]);
+  return components.length === 2 && components[0] !== "normal" && animationRangeNames.has(components[0]) && isCssLengthPercentageValue(components[1]);
+}
+
+function isAnimationRangeShorthandItem(value: string): boolean {
+  const components = splitTopLevelWhitespace(value);
+  if (components.length < 1 || components.length > 4) return false;
+  if (isAnimationRangeEndpoint(components)) return true;
+  return components.slice(1).some((_, index) => isAnimationRangeEndpoint(components.slice(0, index + 1)) && isAnimationRangeEndpoint(components.slice(index + 1)));
+}
+
+function isClearlyInvalidAnimationRange(value: string, shorthand: boolean): boolean {
+  if (globalKeywords.has(value) || isCssVariableToken(value)) return false;
+  const arbitrary = decodeArbitraryValue(value);
+  const items = splitTopLevelCommas(arbitrary ?? value);
+  if (items.length === 0) return true;
+  return shorthand ? items.some((item) => !isAnimationRangeShorthandItem(item)) : items.some((item) => !isAnimationRangeEndpoint(splitTopLevelWhitespace(item)));
+}
+
+function isValidCustomIdent(value: string): boolean {
+  const keyword = value.toLowerCase();
+  return keyword !== "default" && !globalKeywords.has(keyword) && /^(?:-?[_A-Za-z]|--[_A-Za-z])[-_A-Za-z0-9]*$/.test(value);
+}
+
+function isClearlyInvalidTransitionProperty(value: string): boolean {
+  if (globalKeywords.has(value) || isCssVariableToken(value)) return false;
+  const arbitrary = decodeArbitraryValue(value);
+  if (arbitrary == null) return !transitionPropertyValues.has(value);
+  const items = splitTopLevelCommas(arbitrary);
+  if (items.length === 1 && (items[0] === "none" || globalKeywords.has(items[0]))) return false;
+  return items.length === 0 || items.some((item) => item !== "all" && (item === "none" || !isValidCustomIdent(item)));
+}
+
+function isCssString(value: string): boolean {
+  return /^(?:"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')$/.test(value);
+}
+
+function isClearlyInvalidAnimationName(value: string): boolean {
+  if (globalKeywords.has(value) || isCssVariableToken(value)) return false;
+  const items = splitTopLevelCommas(decodeArbitraryValue(value) ?? value);
+  return items.length === 0 || items.some((item) => item !== "none" && !isCssString(item) && !isValidCustomIdent(item));
+}
+
+function isClearlyInvalidSingleCustomIdent(value: string): boolean {
+  if (globalKeywords.has(value) || isCssVariableToken(value)) return false;
+  const candidate = decodeArbitraryValue(value) ?? value;
+  return splitTopLevelCommas(candidate).length !== 1 || splitTopLevelWhitespace(candidate).length !== 1 || !isValidCustomIdent(candidate);
+}
+
+function isClearlyInvalidCustomIdentSequence(value: string): boolean {
+  if (value === "none" || globalKeywords.has(value) || isCssVariableToken(value)) return false;
+  const items = splitTopLevelWhitespace(decodeArbitraryValue(value) ?? value);
+  return items.length === 0 || items.some((item) => item === "none" || !isValidCustomIdent(item));
 }
 
 function isClearlyInvalidReviewedToken(token: MergerTokenView): boolean {
@@ -694,9 +890,49 @@ function isClearlyInvalidReviewedToken(token: MergerTokenView): boolean {
     return cssNumberRe.test(candidate) && (Number(candidate) < -100 || Number(candidate) > 100);
   }
 
+  if (token.prefix === "transition-behavior") return isClearlyInvalidKeywordList(value, transitionBehaviorValues);
+  if (token.prefix === "transition-property") return isClearlyInvalidTransitionProperty(value);
+  if (token.prefix === "transition-duration") return isClearlyInvalidTimeList(value, { nonnegative: true });
+  if (token.prefix === "transition-delay" || token.prefix === "animation-delay") return isClearlyInvalidTimeList(value);
+  if (token.prefix === "animation-duration") return isClearlyInvalidTimeList(value, { allowAuto: true, nonnegative: true });
+  if (token.prefix === "transition-timing" || token.prefix === "animation-timing") {
+    const arbitrary = decodeArbitraryValue(value);
+    return arbitrary != null && !isCssEasingValue(arbitrary);
+  }
+  if (token.prefix === "animation-iteration") return isClearlyInvalidAnimationIteration(value);
+  if (token.prefix === "animation-direction") return isClearlyInvalidKeywordList(value, animationDirectionValues);
+  if (token.prefix === "animation-fill") return isClearlyInvalidKeywordList(value, animationFillValues);
+  if (token.prefix === "animation-play") return isClearlyInvalidKeywordList(value, animationPlayValues);
+  if (token.prefix === "animation-composition") return isClearlyInvalidKeywordList(value, animationCompositionValues);
+  if (token.prefix === "animation-timeline") return isClearlyInvalidAnimationTimeline(value);
+  if (token.prefix === "animation-range") return isClearlyInvalidAnimationRange(value, true);
+  if (token.prefix === "animation-range-start" || token.prefix === "animation-range-end") return isClearlyInvalidAnimationRange(value, false);
+  if (token.prefix === "animation-name") return isClearlyInvalidAnimationName(value);
+  if (token.prefix === "view-transition-name" || token.prefix === "view-transition-group") return isClearlyInvalidSingleCustomIdent(value);
+  if (token.prefix === "view-transition-class") return isClearlyInvalidCustomIdentSequence(value);
+  if (token.prefix === "view-transition-scope") {
+    if (globalKeywords.has(value) || isCssVariableToken(value)) return false;
+    return !viewTransitionScopeValues.has(decodeArbitraryValue(value) ?? value);
+  }
+
+  if (token.prefix === "perspective") return isClearlyInvalidPerspectiveValue(value);
+  if (/^translate(?:-[xyz])?$/.test(token.prefix)) return isClearlyInvalidTranslateValue(token.prefix, value);
+  if (/^scale(?:-[xyz])?$/.test(token.prefix)) return isClearlyInvalidScaleValue(token.prefix, value);
+  if (/^rotate(?:-[xyz])?$/.test(token.prefix)) return isClearlyInvalidRotateValue(token.prefix, value);
+  if (/^skew(?:-[xy])?$/.test(token.prefix)) return isClearlyInvalidSkewValue(token.prefix, value);
+  if (token.prefix === "zoom") return isClearlyInvalidZoomValue(value);
+
   if (token.prefix === "offset-path") return value !== "none" && !coordinateBoxValues.has(value) && !isValidIndirectValue(value);
   if (token.prefix === "offset-distance") return !isValidMotionDistance(value);
-  if (token.prefix === "offset-rotate") return value !== "auto" && value !== "reverse" && !cssNumberRe.test(value) && !cssAngleRe.test(value) && !isValidIndirectValue(value);
+  if (token.prefix === "offset-rotate") {
+    if (value === "auto" || value === "reverse" || cssNumberRe.test(value) || cssAngleRe.test(value) || isCssVariableToken(value) || globalKeywords.has(value)) return false;
+    const arbitrary = decodeArbitraryValue(value);
+    if (arbitrary == null) return true;
+    const components = splitTopLevelWhitespace(arbitrary);
+    const keywords = components.filter((component) => component === "auto" || component === "reverse");
+    const angles = components.filter(isCssAngleOrZeroValue);
+    return components.length < 1 || components.length > 2 || keywords.length > 1 || angles.length > 1 || keywords.length + angles.length !== components.length;
+  }
   if (token.prefix === "offset-anchor") return value !== "auto" && !placementValues.has(value) && !isValidIndirectValue(value);
   if (token.prefix === "offset-position") return value !== "normal" && value !== "auto" && !placementValues.has(value) && !isValidIndirectValue(value);
 
@@ -711,17 +947,29 @@ function isClearlyInvalidReviewedToken(token: MergerTokenView): boolean {
 
   if (token.prefix === "stroke-width") return isClearlyInvalidStrokeWidth(value);
   if (token.prefix === "stroke-dasharray") return isClearlyInvalidDasharray(value);
-  if (token.prefix === "stroke-dashoffset") return !cssNumberRe.test(value) && !cssLengthPercentageRe.test(value) && !isValidIndirectValue(value);
+  if (token.prefix === "stroke-dashoffset") {
+    const arbitrary = decodeArbitraryValue(value);
+    if (arbitrary != null) return !isCssLengthPercentageValue(arbitrary);
+    return !cssNumberRe.test(value) && !cssLengthPercentageRe.test(value) && !isCssVariableToken(value) && !globalKeywords.has(value);
+  }
   if (token.prefix === "stroke-miterlimit") {
     const arbitrary = decodeArbitraryValue(value);
-    if (arbitrary != null) return cssNumberRe.test(arbitrary) && Number(arbitrary) < 1;
+    if (arbitrary != null) {
+      if (cssNumberRe.test(arbitrary)) return Number(arbitrary) < 1;
+      const type = inferNumericFunction(arbitrary, new Set());
+      return type !== "number" && type !== "unknown";
+    }
     return !isCssVariableToken(value) && !globalKeywords.has(value) && (!nonnegativeCssNumberRe.test(value) || Number(value) < 1);
   }
   if (token.prefix === "stroke-linecap") return isClearlyInvalidEnumValue(value, new Set(["butt", "round", "square"]));
   if (token.prefix === "stroke-linejoin") return isClearlyInvalidEnumValue(value, new Set(["miter", "round", "bevel", "crop", "arcs", "fallback"]));
   if (token.prefix === "fill-rule" || token.prefix === "clip-rule") return isClearlyInvalidEnumValue(value, new Set(["nonzero", "evenodd"]));
   if (token.prefix === "paint-order") return isClearlyInvalidEnumValue(value, new Set(["normal", "fill", "stroke", "markers"]));
-  if (token.prefix === "svg-marker-start" || token.prefix === "svg-marker-mid" || token.prefix === "svg-marker-end") return value !== "none" && !/^url\(.+\)$/i.test(value) && !isValidIndirectValue(value);
+  if (token.prefix === "svg-marker-start" || token.prefix === "svg-marker-mid" || token.prefix === "svg-marker-end") {
+    if (value === "none" || isCssVariableToken(value) || globalKeywords.has(value)) return false;
+    const candidate = decodeArbitraryValue(value) ?? value;
+    return !/^url\(.+\)$/i.test(candidate);
+  }
 
   if (token.prefix === "aspect-ratio") {
     if (value === "auto" || value === "square" || value === "video" || isValidIndirectValue(value)) return false;

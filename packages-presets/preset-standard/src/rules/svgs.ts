@@ -9,6 +9,7 @@ import {
   isCssAngleOrZeroValue,
   isCssAngleValue,
   isCssColorValue,
+  isCssLengthPercentageValue,
   isCssLengthValue,
   isCssNumberOrPercentageValue,
   isCssWholeValueFunction,
@@ -63,7 +64,13 @@ function svgColorHandler(property: "fill-color" | "stroke-color"): DynamicMatche
   };
 }
 
-const markerValue = (value: string) => h.bracket.cssvar.global.url(value);
+const markerValue = (value: string) => {
+  const indirect = h.cssvar(value) ?? h.global(value);
+  if (indirect != null) return indirect;
+  if (value === "none") return value;
+  const arbitrary = h.bracket(value);
+  return h.url(arbitrary ?? value);
+};
 
 function isNonnegativeLengthPercentage(value: string): boolean {
   if (isCssWholeValueFunction(value, isNonnegativeLengthPercentage)) return true;
@@ -106,23 +113,31 @@ function nonnegativeDasharray(value: string) {
 }
 
 function strokeDashoffset(value: string) {
-  const escaped = h.bracket.cssvar.global(value);
-  if (escaped != null) return escaped;
+  const indirect = h.cssvar(value) ?? h.global(value);
+  if (indirect != null) return indirect;
+  const arbitrary = h.bracket(value);
+  if (arbitrary != null) return isCssLengthPercentageValue(arbitrary) ? arbitrary : undefined;
   if (cssNumberRe.test(value)) return `${value}px`;
   return cssLengthPercentageRe.test(value) ? value : undefined;
 }
 
 function strokeMiterlimit(value: string) {
   const arbitrary = h.bracket(value);
-  if (arbitrary != null) return cssNumberRe.test(arbitrary) && Number(arbitrary) < 1 ? undefined : arbitrary;
+  if (arbitrary != null) {
+    if (cssNumberRe.test(arbitrary)) return Number(arbitrary) >= 1 ? arbitrary : undefined;
+    const type = inferNumericFunction(arbitrary, new Set());
+    return type === "number" || type === "unknown" ? arbitrary : undefined;
+  }
   const escaped = h.cssvar.global(value);
   if (escaped != null) return escaped;
   return nonnegativeCssNumberRe.test(value) && Number(value) >= 1 ? value : undefined;
 }
 
 function svgOpacity(value: string) {
-  const escaped = h.bracket.global.cssvar(value);
-  if (escaped != null) return escaped;
+  const indirect = h.global(value) ?? h.cssvar(value);
+  if (indirect != null) return indirect;
+  const arbitrary = h.bracket(value);
+  if (arbitrary != null) return isCssNumberOrPercentageValue(arbitrary) ? arbitrary : undefined;
   if (cssPercentageRe.test(value)) return value;
   if (!cssNumberRe.test(value)) return undefined;
   return value.includes(".") || /e/i.test(value) ? value : `${value}%`;
