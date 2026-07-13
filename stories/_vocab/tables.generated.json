@@ -61996,6 +61996,14 @@
         "css": "text-decoration-line:blink;"
       },
       {
+        "class": "decoration-line:spelling-error",
+        "css": "text-decoration-line:spelling-error;"
+      },
+      {
+        "class": "decoration-line:grammar-error",
+        "css": "text-decoration-line:grammar-error;"
+      },
+      {
         "class": "decoration-line:none",
         "css": "text-decoration-line:none;"
       },
@@ -63768,44 +63776,6 @@
       {
         "class": "decoration-skip-box:$skip",
         "css": "text-decoration-skip-box:var(--skip);"
-      }
-    ],
-    "text-decoration-skip-inset": [
-      {
-        "class": "decoration-skip-inset:none",
-        "css": "text-decoration-skip-inset:none;"
-      },
-      {
-        "class": "decoration-skip-inset:auto",
-        "css": "text-decoration-skip-inset:auto;"
-      },
-      {
-        "class": "decoration-skip-inset:inherit",
-        "css": "text-decoration-skip-inset:inherit;"
-      },
-      {
-        "class": "decoration-skip-inset:initial",
-        "css": "text-decoration-skip-inset:initial;"
-      },
-      {
-        "class": "decoration-skip-inset:revert",
-        "css": "text-decoration-skip-inset:revert;"
-      },
-      {
-        "class": "decoration-skip-inset:revert-layer",
-        "css": "text-decoration-skip-inset:revert-layer;"
-      },
-      {
-        "class": "decoration-skip-inset:unset",
-        "css": "text-decoration-skip-inset:unset;"
-      },
-      {
-        "class": "decoration-skip-inset:[auto]",
-        "css": "text-decoration-skip-inset:auto;"
-      },
-      {
-        "class": "decoration-skip-inset:$skip",
-        "css": "text-decoration-skip-inset:var(--skip);"
       }
     ],
     "text-decoration-skip-self": [

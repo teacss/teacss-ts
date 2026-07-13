@@ -537,7 +537,6 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "text-decoration-thickness", prefixes: ["decoration-thickness"], values: [...c.decorationThicknessValues, "2", "4", "50%", "[3px]", "$thickness", ...c.globalKeywords] },
     { property: "text-decoration-skip-ink", prefixes: ["decoration-skip-ink"], values: [...c.textDecorationSkipInkValues, "[auto]", "$skip"] },
     { property: "text-decoration-skip-box", prefixes: ["decoration-skip-box"], values: [...c.textDecorationSkipBoxValues, "[all]", "$skip"] },
-    { property: "text-decoration-skip-inset", prefixes: ["decoration-skip-inset"], values: [...c.textDecorationSkipInsetValues, "[auto]", "$skip"] },
     { property: "text-decoration-skip-self", prefixes: ["decoration-skip-self"], values: [...c.textDecorationSkipSelfValues, "[skip-underline_skip-overline]", "$skip"] },
     { property: "text-decoration-skip-spaces", prefixes: ["decoration-skip-spaces"], values: [...c.textDecorationSkipSpacesValues, "[start_end]", "$skip"] },
     { property: "text-underline-offset", prefixes: ["underline-offset"], values: [...c.underlineOffsetValues, "2", "4", "50%", "[3px]", "$offset", ...c.globalKeywords] },

@@ -44,7 +44,7 @@ describe("W3C mask-border coverage", () => {
     expect(masking?.supported).toEqual(12);
     expect(masking?.planned).toEqual(0);
     expect(masking?.unsupported).toEqual(8);
-    expect(w3cPropertyCoverageSummary.supported).toEqual(597);
+    expect(w3cPropertyCoverageSummary.supported).toEqual(596);
     expect(w3cPropertyCoverageSummary.planned).toEqual(0);
     expect(w3cPropertyCoverageSummary.unsupported).toEqual(127);
   });
@@ -96,7 +96,7 @@ describe("W3C completed planned property coverage", () => {
     expect(row("css-text-decor-3", "text-emphasis-style")?.syntax).toEqual(["text-emphasis-style:"]);
     expect(row("css-text-decor-4", "text-decoration-skip-box")?.syntax).toEqual(["decoration-skip-box:"]);
     expect(row("css-text-decor-4", "text-decoration-skip-ink")?.syntax).toEqual(["decoration-skip-ink:"]);
-    expect(row("css-text-decor-4", "text-decoration-skip-inset")?.syntax).toEqual(["decoration-skip-inset:"]);
+    expect(row("css-text-decor-4", "text-decoration-skip-inset")).toEqual(undefined);
     expect(row("css-text-decor-4", "text-decoration-skip-self")?.syntax).toEqual(["decoration-skip-self:"]);
     expect(row("css-text-decor-4", "text-decoration-skip-spaces")?.syntax).toEqual(["decoration-skip-spaces:"]);
     expect(row("css-text-decor-4", "text-emphasis-skip")?.syntax).toEqual(["text-emphasis-skip:"]);
@@ -137,8 +137,8 @@ describe("W3C coverage statistics", () => {
       groups: 84,
       pending: 0,
       planned: 0,
-      supported: 597,
-      total: 724,
+      supported: 596,
+      total: 723,
       unsupported: 127,
     });
     expect(w3cPropertyCoverageGroups.reduce((sum, group) => sum + group.supported, 0)).toEqual(w3cPropertyCoverageSummary.supported);

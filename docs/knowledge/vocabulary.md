@@ -3706,12 +3706,12 @@ Group order:
 | `decoration-line:overline` | `text-decoration-line:overline;` |
 | `decoration-line:strikeline` | `text-decoration-line:line-through;` |
 | `decoration-line:blink` | `text-decoration-line:blink;` |
+| `decoration-line:spelling-error` | `text-decoration-line:spelling-error;` |
+| `decoration-line:grammar-error` | `text-decoration-line:grammar-error;` |
 | `decoration-line:none` | `text-decoration-line:none;` |
 | `decoration-line:[underline_overline]` | `text-decoration-line:underline overline;` |
 | `decoration-line:$line` | `text-decoration-line:var(--line);` |
-| `decoration-line:inherit` | `text-decoration-line:inherit;` |
-| `decoration-line:initial` | `text-decoration-line:initial;` |
-| … | Storybook 展示剩余 8 条生成示例 |
+| … | Storybook 展示剩余 10 条生成示例 |
 
 ### text-decoration-color
 
@@ -3786,20 +3786,6 @@ Group order:
 | `decoration-skip-box:unset` | `text-decoration-skip-box:unset;` |
 | `decoration-skip-box:[all]` | `text-decoration-skip-box:all;` |
 | `decoration-skip-box:$skip` | `text-decoration-skip-box:var(--skip);` |
-
-### text-decoration-skip-inset
-
-| 名称 | 结果 |
-|---|---|
-| `decoration-skip-inset:none` | `text-decoration-skip-inset:none;` |
-| `decoration-skip-inset:auto` | `text-decoration-skip-inset:auto;` |
-| `decoration-skip-inset:inherit` | `text-decoration-skip-inset:inherit;` |
-| `decoration-skip-inset:initial` | `text-decoration-skip-inset:initial;` |
-| `decoration-skip-inset:revert` | `text-decoration-skip-inset:revert;` |
-| `decoration-skip-inset:revert-layer` | `text-decoration-skip-inset:revert-layer;` |
-| `decoration-skip-inset:unset` | `text-decoration-skip-inset:unset;` |
-| `decoration-skip-inset:[auto]` | `text-decoration-skip-inset:auto;` |
-| `decoration-skip-inset:$skip` | `text-decoration-skip-inset:var(--skip);` |
 
 ### text-decoration-skip-self
 

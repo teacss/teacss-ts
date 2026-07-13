@@ -5,7 +5,6 @@ import {
   TextDecorationLineDemo,
   TextDecorationSkipBoxDemo,
   TextDecorationSkipInkDemo,
-  TextDecorationSkipInsetDemo,
   TextDecorationSkipSelfDemo,
   TextDecorationSkipSpacesDemo,
   TextDecorationStyleDemo,
@@ -20,7 +19,7 @@ import {
   TextStrokeWidthDemo,
   TextUnderlineOffsetDemo,
   TextUnderlinePositionDemo,
-} from "../typography/TextDemo";
+} from "./DecorationsDemo";
 
 const meta = {
   title: "standard/decorations",
@@ -35,7 +34,6 @@ export const TextDecorationStyle: Story = standardStory("decorations", "text-dec
 export const TextDecorationThickness: Story = standardStory("decorations", "text-decoration-thickness", TextDecorationThicknessDemo);
 export const TextDecorationSkipInk: Story = standardStory("decorations", "text-decoration-skip-ink", TextDecorationSkipInkDemo);
 export const TextDecorationSkipBox: Story = standardStory("decorations", "text-decoration-skip-box", TextDecorationSkipBoxDemo);
-export const TextDecorationSkipInset: Story = standardStory("decorations", "text-decoration-skip-inset", TextDecorationSkipInsetDemo);
 export const TextDecorationSkipSelf: Story = standardStory("decorations", "text-decoration-skip-self", TextDecorationSkipSelfDemo);
 export const TextDecorationSkipSpaces: Story = standardStory("decorations", "text-decoration-skip-spaces", TextDecorationSkipSpacesDemo);
 export const TextUnderlineOffset: Story = standardStory("decorations", "text-underline-offset", TextUnderlineOffsetDemo);

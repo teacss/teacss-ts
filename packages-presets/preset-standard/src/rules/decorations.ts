@@ -50,7 +50,6 @@ export const decorations: Rule<Theme>[] = [
   // text-underline-position: `underline-position:`; combinations such as `under left` use `[…]`.
   ...makeStaticRules("underline-position", constants.textUnderlinePositionValues, { property: "text-underline-position" }),
   ...makeStaticRules("decoration-skip-box", constants.textDecorationSkipBoxValues, { property: "text-decoration-skip-box" }),
-  ...makeStaticRules("decoration-skip-inset", constants.textDecorationSkipInsetValues, { property: "text-decoration-skip-inset" }),
   ...makeStaticRules("decoration-skip-self", constants.textDecorationSkipSelfValues, { property: "text-decoration-skip-self" }),
   ...makeStaticRules("decoration-skip-spaces", constants.textDecorationSkipSpacesValues, { property: "text-decoration-skip-spaces" }),
   // text-decoration-skip-ink: `decoration-skip-ink:` — `auto | none | all`; `[…]`/`$var`/globals via fallback.
@@ -91,7 +90,6 @@ export const decorations: Rule<Theme>[] = [
   globalValueRule(/^underline-position:(.+)$/, "text-underline-position", ["underline-position:(auto|under|left|right)", "underline-position:[]"]),
   // CSS Text Decoration L4 pending longhands use the shared decoration-* utility family.
   globalValueRule(/^decoration-skip-box:(.+)$/, "text-decoration-skip-box", ["decoration-skip-box:(none|all)"]),
-  globalValueRule(/^decoration-skip-inset:(.+)$/, "text-decoration-skip-inset", ["decoration-skip-inset:(none|auto)"]),
   globalValueRule(/^decoration-skip-self:(.+)$/, "text-decoration-skip-self", ["decoration-skip-self:(auto|skip-all|skip-underline|skip-overline|skip-line-through|no-skip)", "decoration-skip-self:[]"]),
   globalValueRule(/^decoration-skip-spaces:(.+)$/, "text-decoration-skip-spaces", ["decoration-skip-spaces:(none|all|start|end)", "decoration-skip-spaces:[]"]),
   globalValueRule(/^decoration-skip-ink:(.+)$/, "text-decoration-skip-ink", ["decoration-skip-ink:(auto|none|all)"]),

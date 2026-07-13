@@ -538,7 +538,10 @@ function semanticExplanationFor(decl: CssLearningDeclaration): string | null {
   if (decl.property === "footnote-policy") return `Keeps footnote references and notes together using the ${decl.value} policy.`;
   if (decl.property === "text-decoration-line") {
     if (decl.value === "none") return "Removes visible text decoration lines.";
-    return `Draws the ${decl.value} text decoration line.`;
+    if (decl.value === "blink") return "Requests the deprecated blink decoration; conforming browsers may keep it visually static.";
+    if (decl.value === "spelling-error" || decl.value === "grammar-error") return `Uses the browser's ${decl.value} decoration, whose rendering is user-agent defined.`;
+    if (decl.value === "underline" || decl.value === "overline") return `Draws an ${decl.value} text decoration line.`;
+    return `Draws a ${decl.value} text decoration line.`;
   }
   if (decl.property === "outline-offset") return `Offsets the outline by ${decl.value} from the border edge.`;
   if (decl.property === "-webkit-text-stroke-width") return `Draws text stroke with ${decl.value} width where supported.`;
@@ -684,9 +687,8 @@ function semanticExplanationFor(decl: CssLearningDeclaration): string | null {
   if (decl.property === "text-underline-position") return `Positions underline decoration with ${decl.value}.`;
   if (decl.property === "text-decoration-inset") return `Insets text decoration lines by ${decl.value}.`;
   if (decl.property === "text-decoration-skip") return `Applies text decoration skip behavior ${decl.value}.`;
-  if (decl.property === "text-decoration-skip-box") return `Controls text decoration box skipping with ${decl.value}.`;
-  if (decl.property === "text-decoration-skip-inset") return `Controls text decoration inset skipping with ${decl.value}.`;
-  if (decl.property === "text-decoration-skip-self") return `Controls self decoration skipping with ${decl.value}.`;
+  if (decl.property === "text-decoration-skip-box") return `Controls how an ancestor's decoration crosses this element's box with ${decl.value}.`;
+  if (decl.property === "text-decoration-skip-self") return `Controls whether an ancestor's decoration skips this element with ${decl.value}.`;
   if (decl.property === "text-decoration-skip-spaces") return `Controls whether decoration skips spaces with ${decl.value}.`;
   if (decl.property === "text-overflow") return `Shows clipped inline overflow with ${decl.value}.`;
   if (decl.property === "text-indent") return `Indents the first formatted line by ${decl.value}.`;

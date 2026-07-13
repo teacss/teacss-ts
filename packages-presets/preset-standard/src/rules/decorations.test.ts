@@ -135,6 +135,8 @@ describe("text-decoration-line (text-decoration-line / decoration-line)", () => 
   assertRule("decoration-line:overline", ".decoration-line\\:overline{text-decoration-line:overline;}");
   assertRule("decoration-line:strikeline", ".decoration-line\\:strikeline{text-decoration-line:line-through;}");
   assertRule("decoration-line:blink", ".decoration-line\\:blink{text-decoration-line:blink;}");
+  assertRule("decoration-line:spelling-error", ".decoration-line\\:spelling-error{text-decoration-line:spelling-error;}");
+  assertRule("decoration-line:grammar-error", ".decoration-line\\:grammar-error{text-decoration-line:grammar-error;}");
   assertRule("decoration-line:none", ".decoration-line\\:none{text-decoration-line:none;}");
   assertRule("decoration-line:[underline]", ".decoration-line\\:\\[underline\\]{text-decoration-line:underline;}");
   assertRule("decoration-line:$x", ".decoration-line\\:\\$x{text-decoration-line:var(--x);}");
@@ -196,7 +198,7 @@ describe("v00.52 text decoration level 3/4 controls", () => {
   assertRule("text-underline-position:auto", "");
 
   assertRule("decoration-skip-box:all", ".decoration-skip-box\\:all{text-decoration-skip-box:all;}");
-  assertRule("decoration-skip-inset:auto", ".decoration-skip-inset\\:auto{text-decoration-skip-inset:auto;}");
+  assertRule("decoration-skip-inset:auto", "");
   assertRule("decoration-skip-self:skip-all", ".decoration-skip-self\\:skip-all{text-decoration-skip-self:skip-all;}");
   assertRule("decoration-skip-self:[skip-underline_skip-overline]", ".decoration-skip-self\\:\\[skip-underline_skip-overline\\]{text-decoration-skip-self:skip-underline skip-overline;}");
   assertRule("decoration-skip-spaces:[start_end]", ".decoration-skip-spaces\\:\\[start_end\\]{text-decoration-skip-spaces:start end;}");
@@ -211,7 +213,6 @@ describe("v00.52 text decoration level 3/4 controls", () => {
 
   assertMerge(["underline-position:inherit", "underline-position:unset"], "underline-position:unset");
   assertMerge(["decoration-skip-box:inherit", "decoration-skip-box:unset"], "decoration-skip-box:unset");
-  assertMerge(["decoration-skip-inset:inherit", "decoration-skip-inset:unset"], "decoration-skip-inset:unset");
   assertMerge(["decoration-skip-self:inherit", "decoration-skip-self:unset"], "decoration-skip-self:unset");
   assertMerge(["decoration-skip-spaces:inherit", "decoration-skip-spaces:unset"], "decoration-skip-spaces:unset");
   assertMerge(["text-emphasis-skip:inherit", "text-emphasis-skip:unset"], "text-emphasis-skip:unset");

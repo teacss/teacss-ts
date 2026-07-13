@@ -22,4 +22,11 @@ describe("W3C Storybook property links", () => {
       url: "https://www.w3.org/TR/filter-effects-1/#propdef-filter",
     });
   });
+
+  it("uses the current CSS Text Decoration Level 4 editor draft", () => {
+    expect(w3cCssPropertyReferenceForTitle("text-decoration-line")?.url).toEqual("https://drafts.csswg.org/css-text-decor-4/#propdef-text-decoration-line");
+    expect(w3cCssPropertyReferenceForTitle("text-decoration-skip-box")?.url).toEqual("https://drafts.csswg.org/css-text-decor-4/#propdef-text-decoration-skip-box");
+    expect(w3cCssPropertyReferenceForTitle("text-decoration-skip-self")?.url).toEqual("https://drafts.csswg.org/css-text-decor-4/#propdef-text-decoration-skip-self");
+    expect(w3cCssPropertyReferenceForTitle("text-decoration-skip-spaces")?.url).toEqual("https://drafts.csswg.org/css-text-decor-4/#propdef-text-decoration-skip-spaces");
+  });
 });

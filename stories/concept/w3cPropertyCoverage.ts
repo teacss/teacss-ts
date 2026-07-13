@@ -22,11 +22,11 @@ export type W3cPropertyCoverageGroup = {
   readonly rows: readonly W3cPropertyCoverageRow[];
 };
 
-export const w3cPropertyCoverageSnapshotAt = "2026-07-10";
+export const w3cPropertyCoverageSnapshotAt = "2026-07-13";
 
 export const w3cPropertyCoverageSummary = {
-  "total": 724,
-  "supported": 597,
+  "total": 723,
+  "supported": 596,
   "planned": 0,
   "unsupported": 127,
   "pending": 0,
@@ -6281,13 +6281,13 @@ export const w3cPropertyCoverageGroups = [
       },
       {
         "property": "text-decoration-line",
-        "url": "https://www.w3.org/TR/css-text-decor-3/#propdef-text-decoration-line",
+        "url": "https://drafts.csswg.org/css-text-decor-4/#propdef-text-decoration-line",
         "teacss": "supported",
-        "w3cStatus": "CRD",
+        "w3cStatus": "ED",
         "syntax": [
           "decoration-line:"
         ],
-        "note": "Supported because `text-decoration-line` is a focused typography and writing-system control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `decoration-line:` because that is the established project vocabulary for this area; the coverage row keeps the W3C property visible so the alias remains auditable. It affects real text layout, international writing, or typographic polish, so Storybook can explain the CSS behavior with readable examples instead of hiding it behind a generic text helper. Its Candidate Recommendation status gives enough stability for default documentation while still leaving room for examples to clarify browser behavior."
+        "note": "Supported because `text-decoration-line` is a focused typography and writing-system control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `decoration-line:` because that is the established project vocabulary for this area; the coverage row keeps the W3C property visible so the alias remains auditable. It affects real text layout, international writing, or typographic polish, so Storybook can explain the CSS behavior with readable examples instead of hiding it behind a generic text helper. The current Editor's Draft defines the supported spelling-error and grammar-error values; Storybook labels their user-agent-defined rendering and the deprecated blink behavior explicitly."
       },
       {
         "property": "text-decoration-style",
@@ -6380,98 +6380,88 @@ export const w3cPropertyCoverageGroups = [
       },
       {
         "property": "text-decoration-skip",
-        "url": "https://www.w3.org/TR/css-text-decor-4/#propdef-text-decoration-skip",
+        "url": "https://drafts.csswg.org/css-text-decor-4/#propdef-text-decoration-skip",
         "teacss": "unsupported",
-        "w3cStatus": "WD",
+        "w3cStatus": "ED",
         "syntax": [],
         "note": "Not provided because Chrome previously supported only an older limited form of `text-decoration-skip` and later removed it. TeaCSS removed `text-decoration-skip:` rather than presenting obsolete browser behavior as support; use focused supported utilities such as `decoration-skip-ink:` where appropriate."
       },
       {
         "property": "text-decoration-skip-box",
-        "url": "https://www.w3.org/TR/css-text-decor-4/#propdef-text-decoration-skip-box",
+        "url": "https://drafts.csswg.org/css-text-decor-4/#propdef-text-decoration-skip-box",
         "teacss": "supported",
-        "w3cStatus": "WD",
+        "w3cStatus": "ED",
         "syntax": [
           "decoration-skip-box:"
         ],
-        "note": "Supported because `text-decoration-skip-box` is a focused typography and writing-system control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `decoration-skip-box:` because that is the established project vocabulary for this area; the coverage row keeps the W3C property visible so the mapping remains auditable. It affects real text layout, international writing, or typographic polish, so Storybook can explain the CSS behavior with readable examples instead of hiding it behind a generic text helper. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `text-decoration-skip-box` is a focused typography and writing-system control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `decoration-skip-box:` because that is the established project vocabulary for this area; the coverage row keeps the W3C property visible so the mapping remains auditable. The current Editor's Draft defines how an ancestor's decoration crosses the target element's margin, border, padding, and content boxes, which Storybook demonstrates in that ancestor context."
       },
       {
         "property": "text-decoration-skip-ink",
-        "url": "https://www.w3.org/TR/css-text-decor-4/#propdef-text-decoration-skip-ink",
+        "url": "https://drafts.csswg.org/css-text-decor-4/#propdef-text-decoration-skip-ink",
         "teacss": "supported",
-        "w3cStatus": "WD",
+        "w3cStatus": "ED",
         "syntax": [
           "decoration-skip-ink:"
         ],
-        "note": "Supported because `text-decoration-skip-ink` is a focused typography and writing-system control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `decoration-skip-ink:` because that is the established project vocabulary for this area; the coverage row keeps the W3C property visible so the mapping remains auditable. It affects real text layout, international writing, or typographic polish, so Storybook can explain the CSS behavior with readable examples instead of hiding it behind a generic text helper. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
-      },
-      {
-        "property": "text-decoration-skip-inset",
-        "url": "https://www.w3.org/TR/css-text-decor-4/#propdef-text-decoration-skip-inset",
-        "teacss": "supported",
-        "w3cStatus": "WD",
-        "syntax": [
-          "decoration-skip-inset:"
-        ],
-        "note": "Supported because `text-decoration-skip-inset` is a focused typography and writing-system control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `decoration-skip-inset:` because that is the established project vocabulary for this area; the coverage row keeps the W3C property visible so the mapping remains auditable. It affects real text layout, international writing, or typographic polish, so Storybook can explain the CSS behavior with readable examples instead of hiding it behind a generic text helper. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `text-decoration-skip-ink` is a focused typography and writing-system control with an implemented TeaCSS rule. TeaCSS exposes it as `decoration-skip-ink:` and links the current Editor's Draft so the alias and its browser-dependent rendering remain auditable."
       },
       {
         "property": "text-decoration-skip-self",
-        "url": "https://www.w3.org/TR/css-text-decor-4/#propdef-text-decoration-skip-self",
+        "url": "https://drafts.csswg.org/css-text-decor-4/#propdef-text-decoration-skip-self",
         "teacss": "supported",
-        "w3cStatus": "WD",
+        "w3cStatus": "ED",
         "syntax": [
           "decoration-skip-self:"
         ],
-        "note": "Supported because `text-decoration-skip-self` is a focused typography and writing-system control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `decoration-skip-self:` because that is the established project vocabulary for this area; the coverage row keeps the W3C property visible so the mapping remains auditable. It affects real text layout, international writing, or typographic polish, so Storybook can explain the CSS behavior with readable examples instead of hiding it behind a generic text helper. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `text-decoration-skip-self` is a focused typography and writing-system control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `decoration-skip-self:` because that is the established project vocabulary for this area; the coverage row keeps the W3C property visible so the mapping remains auditable. The current Editor's Draft applies it only to decoration lines propagated from an ancestor, which Storybook demonstrates without creating the decoration on the target itself."
       },
       {
         "property": "text-decoration-skip-spaces",
-        "url": "https://www.w3.org/TR/css-text-decor-4/#propdef-text-decoration-skip-spaces",
+        "url": "https://drafts.csswg.org/css-text-decor-4/#propdef-text-decoration-skip-spaces",
         "teacss": "supported",
-        "w3cStatus": "WD",
+        "w3cStatus": "ED",
         "syntax": [
           "decoration-skip-spaces:"
         ],
-        "note": "Supported because `text-decoration-skip-spaces` is a focused typography and writing-system control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `decoration-skip-spaces:` because that is the established project vocabulary for this area; the coverage row keeps the W3C property visible so the mapping remains auditable. It affects real text layout, international writing, or typographic polish, so Storybook can explain the CSS behavior with readable examples instead of hiding it behind a generic text helper. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `text-decoration-skip-spaces` is a focused typography and writing-system control with an implemented TeaCSS rule. TeaCSS exposes it as `decoration-skip-spaces:` and links the current Editor's Draft so its edge-space combinations remain auditable."
       },
       {
         "property": "text-decoration-thickness",
-        "url": "https://www.w3.org/TR/css-text-decor-4/#propdef-text-decoration-thickness",
+        "url": "https://drafts.csswg.org/css-text-decor-4/#propdef-text-decoration-thickness",
         "teacss": "supported",
-        "w3cStatus": "WD",
+        "w3cStatus": "ED",
         "syntax": [
           "decoration-thickness:"
         ],
-        "note": "Supported because `text-decoration-thickness` is a focused typography and writing-system control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `decoration-thickness:` because that is the established project vocabulary for this area; the coverage row keeps the W3C property visible so the alias remains auditable. It affects real text layout, international writing, or typographic polish, so Storybook can explain the CSS behavior with readable examples instead of hiding it behind a generic text helper. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `text-decoration-thickness` is a focused typography control with an implemented TeaCSS rule. TeaCSS exposes it as `decoration-thickness:` and links the current Editor's Draft so keyword and measured forms remain auditable."
       },
       {
         "property": "text-emphasis-skip",
-        "url": "https://www.w3.org/TR/css-text-decor-4/#propdef-text-emphasis-skip",
+        "url": "https://drafts.csswg.org/css-text-decor-4/#propdef-text-emphasis-skip",
         "teacss": "supported",
-        "w3cStatus": "WD",
+        "w3cStatus": "ED",
         "syntax": [
           "text-emphasis-skip:"
         ],
-        "note": "Supported because `text-emphasis-skip` is a focused typography and writing-system control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `text-emphasis-skip:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It affects real text layout, international writing, or typographic polish, so Storybook can explain the CSS behavior with readable examples instead of hiding it behind a generic text helper. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `text-emphasis-skip` is a focused writing-system control with an implemented TeaCSS rule. TeaCSS keeps the W3C spelling as `text-emphasis-skip:` and links the current Editor's Draft so the character categories remain auditable."
       },
       {
         "property": "text-underline-offset",
-        "url": "https://www.w3.org/TR/css-text-decor-4/#propdef-text-underline-offset",
+        "url": "https://drafts.csswg.org/css-text-decor-4/#propdef-text-underline-offset",
         "teacss": "supported",
-        "w3cStatus": "WD",
+        "w3cStatus": "ED",
         "syntax": [
           "underline-offset:"
         ],
-        "note": "Supported because `text-underline-offset` is a focused motion and timeline control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `underline-offset:` because that is the established project vocabulary for this area; the coverage row keeps the W3C property visible so the alias remains auditable. It belongs to the motion vocabulary authors compose deliberately, where a named atomic class is easier to audit than a bundled animation preset. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `text-underline-offset` is a focused typography control with an implemented TeaCSS rule. TeaCSS exposes it as `underline-offset:` and links the current Editor's Draft so keyword and measured forms remain auditable."
       }
     ],
-    "supported": 8,
+    "supported": 7,
     "planned": 0,
     "unsupported": 2,
     "pending": 0,
-    "total": 10
+    "total": 9
   },
   {
     "module": "css-transforms-1",

@@ -107,7 +107,7 @@ function coreExamplesHtml(html) {
 }
 
 function hasW3cLink(html) {
-  return /href="https:\/\/www\.w3\.org\//.test(html);
+  return /href="https:\/\/(?:www\.w3\.org|drafts\.csswg\.org)\//.test(html);
 }
 
 function hasExplainedCoreGroups(html) {

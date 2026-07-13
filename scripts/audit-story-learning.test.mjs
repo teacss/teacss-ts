@@ -24,6 +24,20 @@ describe("inspectRenderedStory", () => {
     ).toEqual([]);
   });
 
+  it("accepts an official CSSWG Editor's Draft link", () => {
+    expect(
+      inspectRenderedStory({
+        category: "decorations",
+        property: "text-decoration-line",
+        displayName: "display",
+        html: completeHtml.replace("https://www.w3.org/TR/css-display-3/#propdef-display", "https://drafts.csswg.org/css-text-decor-4/#propdef-text-decoration-line"),
+        hasDemo: true,
+        referenceValues: ["display:block"],
+        colorReference: false,
+      }),
+    ).toEqual([]);
+  });
+
   it("reports missing teaching structure", () => {
     expect(
       inspectRenderedStory({
@@ -122,11 +136,11 @@ describe("Storybook learning surface", () => {
     const audit = await createStoryLearningAudit();
 
     expect(audit.summary).toEqual({
-      pages: 485,
-      discoveredPages: 485,
-      propertyPages: 476,
+      pages: 484,
+      discoveredPages: 484,
+      propertyPages: 475,
       companionPages: 9,
-      passing: 485,
+      passing: 484,
       failing: 0,
       issueCounts: {},
     });

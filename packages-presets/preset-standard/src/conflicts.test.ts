@@ -165,7 +165,6 @@ function overlapProbe(prefix: string): string {
     "text-stroke-color": "text-stroke-color:red-800",
     "underline-position": "underline-position:auto",
     "decoration-skip-box": "decoration-skip-box:all",
-    "decoration-skip-inset": "decoration-skip-inset:auto",
     "decoration-skip-self": "decoration-skip-self:skip-all",
     "decoration-skip-spaces": "decoration-skip-spaces:all",
     "decoration-skip-ink": "decoration-skip-ink:auto",

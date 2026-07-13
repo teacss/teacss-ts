@@ -361,7 +361,6 @@ const overlaps: Overlaps = {
   "text-stroke-color": ["-webkit-text-stroke-color"],
   "underline-position": ["text-underline-position"],
   "decoration-skip-box": ["text-decoration-skip-box"],
-  "decoration-skip-inset": ["text-decoration-skip-inset"],
   "decoration-skip-self": ["text-decoration-skip-self"],
   "decoration-skip-spaces": ["text-decoration-skip-spaces"],
   "decoration-skip-ink": ["text-decoration-skip-ink"],
