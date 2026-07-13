@@ -263,15 +263,16 @@ async function generateSingle(options: ResolvedCliOptions, outFile: string, file
 
   await Promise.all(rewriter);
 
-  if (tokens.size > 0) {
-    const result = await ctx.generator.generate(tokens, {
-      preflights: options.preflights,
-      minify: options.minify,
-    });
+  // Generate even when extraction found no source token: transformed CSS may
+  // contain `@apply` declarations that reference preflight variables, and an
+  // empty input can still produce configured preflights/safelist utilities.
+  const result = await ctx.generator.generate(tokens, {
+    preflights: options.preflights,
+    minify: options.minify,
+  });
 
-    css.push(result.css);
-    matchedLen = result.matched.size;
-  }
+  if (result.css) css.push(result.css);
+  matchedLen = result.matched.size;
 
   const finalCss = css.join("\n");
 

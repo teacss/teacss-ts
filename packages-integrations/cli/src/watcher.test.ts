@@ -1,6 +1,10 @@
 import { expect, it } from "bun:test";
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { build } from "./index";
 import type { ResolvedCliOptions } from "./types";
-import { resolveWatchFiles, resolveWatchPatterns } from "./watcher";
+import { getWatcher, resolveWatchFiles, resolveWatchPatterns } from "./watcher";
 
 function options(entries: ResolvedCliOptions["entries"]): Pick<ResolvedCliOptions, "cwd" | "entries"> {
   return {
@@ -60,4 +64,34 @@ it("combines resolved watch roots with current source and config sources", () =>
   );
 
   expect(watched).toEqual(["/repo/src", "/repo/stories", "/repo/src/app.css", "/repo/index.css"]);
+});
+
+async function waitFor(check: () => boolean) {
+  for (let attempt = 0; attempt < 60; attempt++) {
+    if (check()) return;
+    await new Promise((resolve) => setTimeout(resolve, 50));
+  }
+  throw new Error("timed out waiting for CLI watch output");
+}
+
+it("retransforms the latest source in watch mode", async () => {
+  const root = mkdtempSync(join(tmpdir(), "teacss-cli-watch-"));
+  const source = join(root, "index.html");
+  const output = join(root, "tea.css");
+  writeFileSync(source, '<div class=":css: p:4"></div>\n');
+
+  try {
+    await build({ cwd: root, patterns: ["index.html"], outFile: output, watch: true, preset: "standard", preflights: false });
+    const watcher = await getWatcher();
+    try {
+      await waitFor(() => existsSync(output) && readFileSync(output, "utf8").includes("padding:"));
+      writeFileSync(source, '<div class=":css: m:2"></div>\n');
+      await waitFor(() => existsSync(output) && readFileSync(output, "utf8").includes("margin:"));
+      expect(readFileSync(output, "utf8")).not.toContain("padding:");
+    } finally {
+      await watcher.close();
+    }
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
 });

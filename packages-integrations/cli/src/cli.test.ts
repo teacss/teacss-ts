@@ -1,6 +1,6 @@
 import { afterEach, expect, it } from "bun:test";
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -57,4 +57,18 @@ it("`teacss <glob> --stdout --preset standard` generates CSS with no config", ()
 
   expect(res.status).toBe(0);
   expect(res.stdout).toContain("padding");
+});
+
+it("emits preflight variables when the only utility comes from @apply", () => {
+  const dir = mkdtempSync(join(tmpdir(), "teacss-cli-apply-"));
+  dirs.push(dir);
+  writeFileSync(join(dir, "input.css"), ".btn { @apply p:4; }\n");
+
+  const res = spawnSync("node", [bin, "input.css", "--out-file", "tea.css", "--preset", "standard"], { cwd: dir, encoding: "utf8" });
+
+  expect(res.status).toBe(0);
+  const css = readFileSync(join(dir, "tea.css"), "utf8");
+  expect(css).toContain("padding:");
+  expect(css).toContain("--spacing:");
+  expect(css).not.toContain("@apply");
 });
