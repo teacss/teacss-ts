@@ -32,7 +32,7 @@ context-dependent guessing.
 | flexbox/grids/gutters | `flex-direction:row`, `flex:1`, `gap:4`, `gap-column:2`, `gap-row:4`, `rule-inset-junction:2`, `rule-row-inset-junction:[10%]`, `grid-columns:3`, `grid-area:[a]` |
 | alignments | `justify-content:center`, `align-items:center`, `place-self:end` |
 | fonts/typography/decorations/contents | `text:sm`, `font-weight:bold`, `text-color:red-800`, `underline`, `content:[attr(data-label)]` |
-| gradients | `bg-g:linear`, `border-g:conic`, `mask-g:radial`, `g-to:right`, `g-angle:45deg`, `g-pivot:center`, `g-in:oklab`, `g-1-color:teal-500`, `mask-g-linear-to:right`, `mask-g-radial-shape:circle`, `mask-g-conic-from:45deg` |
+| gradients | `bg-g:linear`, `border-g:conic`, `mask-g:radial`, `mask-g-radial`, `g-to:right`, `g-angle:45deg`, `g-pivot:center`, `g-in:oklab`, `g-1-color:teal-500`, `mask-g-linear-to:right`, `mask-g-radial-shape:circle`, `mask-g-conic-from:45deg` |
 | backgrounds/borders | `bg-color:red-500`, `bg-image:[url(/x.png)]`, `radius:2x`, `radius-ss:2x`, `corner-t:[12px_bevel]`, `corner-se:[12px_bevel]`, `border-s-width:2`, `border-color:red-500` |
 | shadows/graphics/svgs/filters/transforms | `box-shadow:md`, `will-change:transform`, `fill-color:red-500`, `blur:sm`, `scale:110` |
 | transitions/motions/animations | `transition:colors`, `duration:200`, `view-transition-name:card`, `animation:spin` |
@@ -40,7 +40,7 @@ context-dependent guessing.
 
 ## Generated Gradients
 
-Use `bg-g:*` or `border-g:*` to select one generated gradient for that surface. Use additive `mask-g:*` activators to enable one or more families in the fixed mask stack. Gradient state has shared, surface, and mask-family scopes:
+Use `bg-g:*`, `border-g:*`, or `mask-g:*` to select one generated gradient for that surface. Use the additive `mask-g-linear`, `mask-g-radial`, and `mask-g-conic` activators to enable one or more families in the fixed mask stack. Gradient state has shared, surface, and mask-family scopes:
 
 ```txt
 g-*          shared by background, border, and mask
@@ -50,7 +50,7 @@ mask-g-*     mask override
 mask-g-<family>-*  mask family override
 ```
 
-The colon immediately after `g` selects a type (`mask-g:linear`); a dash after `g` starts a surface override (`mask-g-angle:45deg` or `mask-g-5:none`). Background and border accept linear, radial, conic, and their repeating variants. Mask accepts only linear, radial, and conic.
+The colon immediately after `g` selects one type (`bg-g:linear`, `mask-g:linear`); selectors for the same surface are last-token-wins. Mask family activators are bare keys (`mask-g-linear`), matching their `mask-g-linear-*`, `mask-g-radial-*`, and `mask-g-conic-*` family scopes, and different bare families coexist. The colon and bare mask forms are distinct behaviors, not aliases. A value-bearing dash form such as `mask-g-angle:45deg` or `mask-g-5:none` starts a mask-surface override. Background and border accept linear, radial, conic, and their repeating variants. Mask accepts only linear, radial, and conic.
 
 Examples:
 
@@ -65,16 +65,17 @@ border-g:conic g-from:$from|[from_45deg] g-pivot:$pivot|[at_center]
 bg-g:radial g-shape:$shape|[circle_closest-side]
 border-g:linear g-in:$in|[in_oklab]
 mask-g:linear g-to:right g-1-color:black g-9-color:transparent
-mask-g:radial g-shape:circle g-at:center mask-g-at:top-right
-mask-g:conic g-from:90deg g-pivot:center mask-g-pivot:top-right g-1-angle:0deg g-9-angle:360deg
-mask-g:linear g-1-color:black mask-g-5-position:50% mask-g-5:none g-9-color:transparent
+mask-g-linear g-to:right g-1-color:black g-9-color:transparent
+mask-g-radial g-shape:circle g-at:center mask-g-at:top-right
+mask-g-conic g-from:90deg g-pivot:center mask-g-pivot:top-right g-1-angle:0deg g-9-angle:360deg
+mask-g-linear g-1-color:black mask-g-5-position:50% mask-g-5:none g-9-color:transparent
 ```
 
 `g-to:` accepts only a linear side/corner direction and emits a complete `to ...` fragment. `g-angle:` accepts only a linear angle; both components own the same linear-direction state and later tokens win. `g-at:` sets only the radial center, while `g-pivot:` sets only the conic center; they own separate states and can coexist. Component variables contain complete CSS grammar fragments such as `to right`, `45deg`, `from 45deg`, `at center`, `circle closest-side`, or `in oklab`. Use bracket syntax for a multiword fallback, as shown above; incomplete explicit fallbacks do not match. `g-shape:` contains only the radial shape/size fragment — never `at`, position, or `in`. Literal `g-in:` values select the interpolation color space and may include a hue method, such as `g-in:oklch-longer`.
 
 The surface-prefixed form overrides the matching shared component only for that surface. Indexed stop fields use `*-color:*`, `*-position:<length-percentage>`, `*-angle:<angle-percentage>`, and `*:none`. `position` serves linear/radial gradients; `angle` serves conic gradients. Percentage and CSS-variable positions stay in the explicitly named field. Generated gradients accept indexes 1 through 9. Indexes 1 and 9 are active by default at 0% and 100%; indexes 2 through 8 activate when a field is authored. Index 5 is the 50% middle anchor, while the other intermediate indexes keep their tens-percentage defaults. Default stop colors are transparent on every surface, so a visible mask should explicitly author opaque and transparent colors.
 
-Generated masks use a fixed linear → radial → conic layer stack. `mask-g:linear`, `mask-g:radial`, and `mask-g:conic` activate only their matching family layer; different families coexist and intersect through `mask-composite:intersect`. Family components and stops use `mask-g-linear-*`, `mask-g-radial-*`, and `mask-g-conic-*`, with fallback through mask-surface, shared, then default state. Repeating mask gradients are not supported. Background and border generated gradients remain single-layer and last-token-wins.
+Bare generated masks use a fixed linear → radial → conic layer stack. `mask-g-linear`, `mask-g-radial`, and `mask-g-conic` activate only their matching family layer; different families coexist and intersect through `mask-composite:intersect`. Colon selectors `mask-g:linear`, `mask-g:radial`, and `mask-g:conic` instead generate one layer and are last-token-wins. Family components and stops use `mask-g-linear-*`, `mask-g-radial-*`, and `mask-g-conic-*`, with fallback through mask-surface, shared, then default state. Repeating mask gradients are not supported. Background and border generated gradients remain single-layer and last-token-wins.
 
 The old `g-to:<angle>`, `g-space:*`, `*-offset:*`, `mask-gradient:*`, and slash-scoped spellings such as `g-to/bg:*` and `g-5/border:none` are not supported.
 
@@ -83,9 +84,9 @@ The old `g-to:<angle>`, `g-space:*`, `*-offset:*`, `mask-gradient:*`, and slash-
 Use family-local generated tokens when more than one mask gradient family is active:
 
 ```txt
-mask-g:linear mask-g-linear-to:right mask-g-linear-1-color:black mask-g-linear-9-color:transparent
-mask-g:radial mask-g-radial-shape:circle mask-g-radial-at:center mask-g-radial-1-color:black mask-g-radial-9-color:transparent
-mask-g:conic mask-g-conic-from:45deg mask-g-conic-pivot:center mask-g-conic-1-color:black mask-g-conic-9-color:transparent
+mask-g-linear mask-g-linear-to:right mask-g-linear-1-color:black mask-g-linear-9-color:transparent
+mask-g-radial mask-g-radial-shape:circle mask-g-radial-at:center mask-g-radial-1-color:black mask-g-radial-9-color:transparent
+mask-g-conic mask-g-conic-from:45deg mask-g-conic-pivot:center mask-g-conic-1-color:black mask-g-conic-9-color:transparent
 ```
 
 Linear and radial stops use `color` / `position`; conic stops use `color` / `angle`. All indexes 1 through 9 are available, and `mask-g-<family>-N:none` disables one family-local stop. For a custom complete mask image, use `mask-image:[…]` with the CSS gradient function included.

@@ -1,8 +1,8 @@
 import type { MergerPlugin, MergerTokenView, ResolveVerdict } from "@teacss/merge";
 import { classifyMaskExplicitStop, classifyMaskInferredStop } from "./helpers/mask-syntax";
 
-const gradientKinds = new Set(["linear", "radial", "conic"]);
 const generatedGradientTypes = new Set(["linear", "radial", "conic", "repeating-linear", "repeating-radial", "repeating-conic"]);
+const gradientKinds = new Set(["linear", "radial", "conic"]);
 const legacyEdgeStopIndexes = new Map([
   ["from", "1"],
   ["to", "9"],
@@ -31,6 +31,11 @@ interface GradientStopInfo {
 
 function atom(namespace: string, ...parts: string[]): string {
   return `standard:${namespace}:${parts.join(":")}`;
+}
+
+function maskGradientFamily(token: MergerTokenView): string | null {
+  if (token.value != null) return null;
+  return token.prefix.match(/^mask-g-(linear|radial|conic)$/)?.[1] ?? null;
 }
 
 interface MaskStopGroupInfo {
@@ -66,7 +71,9 @@ function generatedGradientGroup(token: MergerTokenView): string[] | null {
 
   if (prefix === "bg-g" && value != null && generatedGradientTypes.has(value)) return ["background-image", atom("bg", "gradient", "source"), atom("bg", "gradient", "type")];
   if (prefix === "border-g" && value != null && generatedGradientTypes.has(value)) return ["border-image-source", atom("border", "gradient", "source"), atom("border", "gradient", "type")];
-  if (prefix === "mask-g" && value != null && gradientKinds.has(value)) return ["mask-image", "mask-composite", atom("mask", "generated-gradient", "source"), atom("mask", "generated-gradient", value)];
+  if (prefix === "mask-g" && value != null && gradientKinds.has(value)) return ["mask-image", atom("mask", "single-gradient", "source"), atom("mask", "single-gradient", "type")];
+  const maskFamily = maskGradientFamily(token);
+  if (maskFamily != null) return ["mask-image", "mask-composite", atom("mask", "generated-gradient", "source"), atom("mask", "generated-gradient", maskFamily)];
 
   return null;
 }
@@ -131,7 +138,9 @@ function imageInfo(token: MergerTokenView): ImageInfo | null {
   if (prefix === "border-image" || prefix === "border-image-source") return { namespace: "border", kind: "image", generic: true };
   if (prefix === "border-g" && token.value != null && generatedGradientTypes.has(token.value)) return { namespace: "border", kind: "gradient" };
   if (prefix === "mask-image") return { namespace: "mask", kind: "image", generic: true };
-  if (prefix === "mask-g" && token.value != null && gradientKinds.has(token.value)) return { namespace: "mask", kind: "generated-gradient", family: token.value };
+  if (prefix === "mask-g" && token.value != null && gradientKinds.has(token.value)) return { namespace: "mask", kind: "single-gradient" };
+  const maskFamily = maskGradientFamily(token);
+  if (maskFamily != null) return { namespace: "mask", kind: "generated-gradient", family: maskFamily };
   if (prefix.startsWith("mask-") && maskStopGroupInfo(token)?.kind === "edge") return { namespace: "mask", kind: "edge-gradient" };
   return null;
 }

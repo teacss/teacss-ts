@@ -62,6 +62,7 @@ const percentRamp = ["0", "5", "10", "20", "25", "30", "40", "50", "60", "70", "
 const animationNames = Object.keys(animation.keyframes);
 const gradientTypeValues = ["linear", "radial", "conic", "repeating-linear", "repeating-radial", "repeating-conic"] as const;
 const maskGradientTypeValues = ["linear", "radial", "conic"] as const;
+const maskGradientActivatorValues = ["mask-g-linear", "mask-g-radial", "mask-g-conic"] as const;
 const gradientToValues = ["top", "right", "bottom", "left", "top-left", "top-right", "bottom-left", "bottom-right"] as const;
 const gradientPlacementValues = ["center", "top", "right", "bottom", "left", "top-left", "top-right", "bottom-left", "bottom-right", "[50%_75%]"] as const;
 const gradientAtValues = [...gradientPlacementValues, "$at"] as const;
@@ -239,6 +240,7 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "border-gradient", prefixes: gradientStopPrefixes, values: ["none"] },
     { property: "border-gradient", prefixes: gradientStopPrefixes.map((prefix) => `border-${prefix}`), values: ["none"] },
     { property: "mask-gradient", prefixes: ["mask-g"], values: maskGradientTypeValues },
+    { property: "mask-gradient", bare: true, prefixes: [], values: maskGradientActivatorValues },
     { property: "mask-gradient", prefixes: ["g-to", "mask-g-to"], values: generatedGradientToValues },
     { property: "mask-gradient", prefixes: ["g-angle", "mask-g-angle"], values: generatedGradientAngleValues },
     { property: "mask-gradient", prefixes: ["g-from", "mask-g-from"], values: gradientFromValues },

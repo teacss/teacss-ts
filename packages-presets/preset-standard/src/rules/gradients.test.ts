@@ -31,6 +31,18 @@ const borderStop9 = "var(--T-g-border-9-position,var(--T-g-9-position,, var(--T-
 const borderConicStop1 = "var(--T-g-border-1-angle,var(--T-g-1-angle,, var(--T-g-border-1-color,var(--T-g-1-color,transparent)) var(--T-g-border-1-at-angle,var(--T-g-1-at-angle,0%))))";
 const borderConicStop9 = "var(--T-g-border-9-angle,var(--T-g-9-angle,, var(--T-g-border-9-color,var(--T-g-9-color,transparent)) var(--T-g-border-9-at-angle,var(--T-g-9-at-angle,100%))))";
 
+const maskLinearHead = "var(--T-g-mask-linear-direction,var(--T-g-linear,)) var(--T-g-mask-in,var(--T-g-in,in oklab))";
+const maskRadialHead = "var(--T-g-mask-shape,var(--T-g-shape,)) var(--T-g-mask-at,var(--T-g-at,)) var(--T-g-mask-in,var(--T-g-in,in oklab))";
+const maskConicHead = "var(--T-g-mask-conic-start,var(--T-g-conic,)) var(--T-g-mask-pivot,var(--T-g-pivot,)) var(--T-g-mask-in,var(--T-g-in,in oklab))";
+const maskMiddlePosition =
+  "var(--T-g-mask-2-position,var(--T-g-2-position,))var(--T-g-mask-3-position,var(--T-g-3-position,))var(--T-g-mask-4-position,var(--T-g-4-position,))var(--T-g-mask-5-position,var(--T-g-5-position,))var(--T-g-mask-6-position,var(--T-g-6-position,))var(--T-g-mask-7-position,var(--T-g-7-position,))var(--T-g-mask-8-position,var(--T-g-8-position,))";
+const maskMiddleAngle =
+  "var(--T-g-mask-2-angle,var(--T-g-2-angle,))var(--T-g-mask-3-angle,var(--T-g-3-angle,))var(--T-g-mask-4-angle,var(--T-g-4-angle,))var(--T-g-mask-5-angle,var(--T-g-5-angle,))var(--T-g-mask-6-angle,var(--T-g-6-angle,))var(--T-g-mask-7-angle,var(--T-g-7-angle,))var(--T-g-mask-8-angle,var(--T-g-8-angle,))";
+const maskStop1 = "var(--T-g-mask-1-position,var(--T-g-1-position,, var(--T-g-mask-1-color,var(--T-g-1-color,transparent)) var(--T-g-mask-1-at-position,var(--T-g-1-at-position,0%))))";
+const maskStop9 = "var(--T-g-mask-9-position,var(--T-g-9-position,, var(--T-g-mask-9-color,var(--T-g-9-color,transparent)) var(--T-g-mask-9-at-position,var(--T-g-9-at-position,100%))))";
+const maskConicStop1 = "var(--T-g-mask-1-angle,var(--T-g-1-angle,, var(--T-g-mask-1-color,var(--T-g-1-color,transparent)) var(--T-g-mask-1-at-angle,var(--T-g-1-at-angle,0%))))";
+const maskConicStop9 = "var(--T-g-mask-9-angle,var(--T-g-9-angle,, var(--T-g-mask-9-color,var(--T-g-9-color,transparent)) var(--T-g-mask-9-at-angle,var(--T-g-9-at-angle,100%))))";
+
 function bgImage(type: string, head: string, stop1 = bgStop1, stop9 = bgStop9) {
   const middle = type.endsWith("conic") ? bgMiddleAngle : bgMiddlePosition;
   return `background-image:${type}-gradient(${head}${stop1}${middle}${stop9});`;
@@ -39,6 +51,11 @@ function bgImage(type: string, head: string, stop1 = bgStop1, stop9 = bgStop9) {
 function borderImage(type: string, head: string, stop1 = borderStop1, stop9 = borderStop9) {
   const middle = type.endsWith("conic") ? borderMiddleAngle : borderMiddlePosition;
   return `border-image-source:${type}-gradient(${head}${stop1}${middle}${stop9});`;
+}
+
+function maskImage(type: string, head: string, stop1 = maskStop1, stop9 = maskStop9) {
+  const middle = type === "conic" ? maskMiddleAngle : maskMiddlePosition;
+  return `mask-image:${type}-gradient(${head}${stop1}${middle}${stop9});`;
 }
 
 function maskFamilyVar(family: string, name: string, fallback: string) {
@@ -127,22 +144,22 @@ describe("generated gradient surface tokens", () => {
   assertUtilities("border-g:repeating-radial", `.border-g\\:repeating-radial{${borderImage("repeating-radial", borderRadialHead)}}`);
   assertUtilities("border-g:repeating-conic", `.border-g\\:repeating-conic{${borderImage("repeating-conic", borderConicHead, borderConicStop1, borderConicStop9)}}`);
 
-  assertUtilities("mask-g:linear", `.mask-g\\:linear{${generatedMaskImage("linear", "var(--T-g-mask-linear-linear,var(--T-g-mask-linear-direction,var(--T-g-linear,))) var(--T-g-mask-linear-in,var(--T-g-mask-in,var(--T-g-in,in oklab)))")}}`);
-  assertUtilities("mask-g:radial", `.mask-g\\:radial{${generatedMaskImage("radial", "var(--T-g-mask-radial-shape,var(--T-g-mask-shape,var(--T-g-shape,))) var(--T-g-mask-radial-at,var(--T-g-mask-at,var(--T-g-at,))) var(--T-g-mask-radial-in,var(--T-g-mask-in,var(--T-g-in,in oklab)))")}}`);
-  assertUtilities("mask-g:conic", `.mask-g\\:conic{${generatedMaskImage("conic", "var(--T-g-mask-conic-conic,var(--T-g-mask-conic-start,var(--T-g-conic,))) var(--T-g-mask-conic-pivot,var(--T-g-mask-pivot,var(--T-g-pivot,))) var(--T-g-mask-conic-in,var(--T-g-mask-in,var(--T-g-in,in oklab)))")}}`);
+  assertUtilities("mask-g-linear", `.mask-g-linear{${generatedMaskImage("linear", "var(--T-g-mask-linear-linear,var(--T-g-mask-linear-direction,var(--T-g-linear,))) var(--T-g-mask-linear-in,var(--T-g-mask-in,var(--T-g-in,in oklab)))")}}`);
+  assertUtilities("mask-g-radial", `.mask-g-radial{${generatedMaskImage("radial", "var(--T-g-mask-radial-shape,var(--T-g-mask-shape,var(--T-g-shape,))) var(--T-g-mask-radial-at,var(--T-g-mask-at,var(--T-g-at,))) var(--T-g-mask-radial-in,var(--T-g-mask-in,var(--T-g-in,in oklab)))")}}`);
+  assertUtilities("mask-g-conic", `.mask-g-conic{${generatedMaskImage("conic", "var(--T-g-mask-conic-conic,var(--T-g-mask-conic-start,var(--T-g-conic,))) var(--T-g-mask-conic-pivot,var(--T-g-mask-pivot,var(--T-g-pivot,))) var(--T-g-mask-conic-in,var(--T-g-mask-in,var(--T-g-in,in oklab)))")}}`);
+  assertUtilities("mask-g:linear", `.mask-g\\:linear{${maskImage("linear", maskLinearHead)}}`);
+  assertUtilities("mask-g:radial", `.mask-g\\:radial{${maskImage("radial", maskRadialHead)}}`);
+  assertUtilities("mask-g:conic", `.mask-g\\:conic{${maskImage("conic", maskConicHead, maskConicStop1, maskConicStop9)}}`);
   assertMatched("mask-g:repeating-linear", []);
   assertMatched("mask-g:repeating-radial", []);
   assertMatched("mask-g:repeating-conic", []);
-  assertMatched("mask-g-linear", []);
-  assertMatched("mask-g-radial", []);
-  assertMatched("mask-g-conic", []);
 
   assertPrimitives("border-g:linear", ".border-g\\:linear{border-image-slice:1;}");
 });
 
 describe("generated mask gradient fixed family layers", () => {
   it("uses one fixed linear-radial-conic source for every mask activator", async () => {
-    const css = (await tester.rule(new Set(["mask-g:linear"]))) ?? "";
+    const css = (await tester.rule(new Set(["mask-g-linear"]))) ?? "";
 
     expect(css.includes("mask-image:var(--T-g-mask-linear,linear-gradient(#fff, #fff)), var(--T-g-mask-radial,linear-gradient(#fff, #fff)), var(--T-g-mask-conic,linear-gradient(#fff, #fff));mask-composite:intersect;")).toEqual(true);
     expect(css.includes("--T-g-mask-linear:linear-gradient(")).toEqual(true);
@@ -151,7 +168,7 @@ describe("generated mask gradient fixed family layers", () => {
   });
 
   it("keeps different generated mask families in the same fixed source", async () => {
-    const css = (await tester.rule(new Set(["mask-g:conic", "mask-g:linear", "mask-g:radial"]))) ?? "";
+    const css = (await tester.rule(new Set(["mask-g-conic", "mask-g-linear", "mask-g-radial"]))) ?? "";
 
     expect(css.includes("mask-image:var(--T-g-mask-linear,linear-gradient(#fff, #fff)), var(--T-g-mask-radial,linear-gradient(#fff, #fff)), var(--T-g-mask-conic,linear-gradient(#fff, #fff));mask-composite:intersect;")).toEqual(true);
     expect(css.includes("--T-g-mask-linear:linear-gradient(")).toEqual(true);
@@ -187,7 +204,7 @@ describe("generated mask gradient fixed family layers", () => {
   assertMatched("mask-g-conic-at:center", []);
 
   it("keeps family, mask-surface, and shared fallback state in order", async () => {
-    const css = await tester.css("mask-g:linear mask-g:radial g-1-color:gray-900 mask-g-1-color:black mask-g-radial-1-color:white");
+    const css = await tester.css("mask-g-linear mask-g-radial g-1-color:gray-900 mask-g-1-color:black mask-g-radial-1-color:white");
 
     expect(css.includes("var(--T-g-mask-linear-1-color,var(--T-g-mask-1-color,var(--T-g-1-color,transparent)))")).toEqual(true);
     expect(css.includes("var(--T-g-mask-radial-1-color,var(--T-g-mask-1-color,var(--T-g-1-color,transparent)))")).toEqual(true);
@@ -345,22 +362,27 @@ describe("generated gradient merge behavior", () => {
   assertMerge(["bg-image:none", "bg-g-0-color:red"], "bg-image:none bg-g-0-color:red");
   assertMerge(["bg-g-5:none", "bg-g-5-color:red-500"], "bg-g-5-color:red-500");
   assertMerge(["bg-g-5-color:red-500", "bg-g-5:none"], "bg-g-5:none");
-  assertMerge(["mask-g:linear", "mask-g:radial"], "mask-g:linear mask-g:radial");
-  assertMerge(["mask-g:conic", "mask-g:linear", "mask-g:radial"], "mask-g:conic mask-g:linear mask-g:radial");
-  assertMerge(["mask-g:linear", "mask-g:linear"], "mask-g:linear");
-  assertMerge(["mask-g:linear", "bg-g:radial"], "mask-g:linear bg-g:radial");
-  assertMerge(["mask-g:linear", "mask-image:none"], "mask-image:none");
-  assertMerge(["mask-image:none", "mask-g:linear"], "mask-g:linear");
-  assertMerge(["mask-g:linear", "mask-g:radial", "mask-image:none"], "mask-image:none");
-  assertMerge(["mask-image:none", "mask-g:linear", "mask-g:radial"], "mask-g:linear mask-g:radial");
-  assertMerge(["mask-g:linear", "mask-radial"], "mask-g:linear mask-radial");
-  assertMerge(["mask-radial", "mask-g:linear"], "mask-radial mask-g:linear");
-  assertMerge(["mask-g:linear", "mask-t-1-position:20%"], "mask-t-1-position:20%");
-  assertMerge(["mask-t-1-position:20%", "mask-g:linear"], "mask-g:linear");
-  assertMerge(["mask-g:linear", "mask-g:radial", "mask-t-1-position:20%"], "mask-t-1-position:20%");
-  assertMerge(["mask-t-1-position:20%", "mask-g:linear", "mask-g:radial"], "mask-g:linear mask-g:radial");
-  assertMerge(["mask-g:linear", "mask-composite:exclude"], "mask-g:linear mask-composite:exclude");
-  assertMerge(["mask-composite:exclude", "mask-g:linear"], "mask-g:linear");
+  assertMerge(["mask-g-linear", "mask-g-radial"], "mask-g-linear mask-g-radial");
+  assertMerge(["mask-g-conic", "mask-g-linear", "mask-g-radial"], "mask-g-conic mask-g-linear mask-g-radial");
+  assertMerge(["mask-g-linear", "mask-g-linear"], "mask-g-linear");
+  assertMerge(["mask-g-linear", "mask-g-linear-to:right"], "mask-g-linear mask-g-linear-to:right");
+  assertMerge(["mask-g:linear", "mask-g:radial"], "mask-g:radial");
+  assertMerge(["mask-g:conic", "mask-g:linear", "mask-g:radial"], "mask-g:radial");
+  assertMerge(["mask-g:linear", "mask-g-radial"], "mask-g-radial");
+  assertMerge(["mask-g-radial", "mask-g:linear"], "mask-g:linear");
+  assertMerge(["mask-g-linear", "bg-g:radial"], "mask-g-linear bg-g:radial");
+  assertMerge(["mask-g-linear", "mask-image:none"], "mask-image:none");
+  assertMerge(["mask-image:none", "mask-g-linear"], "mask-g-linear");
+  assertMerge(["mask-g-linear", "mask-g-radial", "mask-image:none"], "mask-image:none");
+  assertMerge(["mask-image:none", "mask-g-linear", "mask-g-radial"], "mask-g-linear mask-g-radial");
+  assertMerge(["mask-g-linear", "mask-radial"], "mask-g-linear mask-radial");
+  assertMerge(["mask-radial", "mask-g-linear"], "mask-radial mask-g-linear");
+  assertMerge(["mask-g-linear", "mask-t-1-position:20%"], "mask-t-1-position:20%");
+  assertMerge(["mask-t-1-position:20%", "mask-g-linear"], "mask-g-linear");
+  assertMerge(["mask-g-linear", "mask-g-radial", "mask-t-1-position:20%"], "mask-t-1-position:20%");
+  assertMerge(["mask-t-1-position:20%", "mask-g-linear", "mask-g-radial"], "mask-g-linear mask-g-radial");
+  assertMerge(["mask-g-linear", "mask-composite:exclude"], "mask-g-linear mask-composite:exclude");
+  assertMerge(["mask-composite:exclude", "mask-g-linear"], "mask-g-linear");
   assertMerge(["g-to:right", "mask-g-to:left"], "g-to:right mask-g-to:left");
   assertMerge(["mask-g-to:right", "mask-g-angle:45deg"], "mask-g-angle:45deg");
   assertMerge(["mask-g-linear-to:right", "mask-g-linear-angle:45deg"], "mask-g-linear-angle:45deg");
@@ -373,8 +395,8 @@ describe("generated gradient merge behavior", () => {
   assertMerge(["mask-g-linear-5-color:black!", "mask-g-linear-5-color:white"], "mask-g-linear-5-color:black!");
   assertMerge(["mask-g-linear-5-color:black@hover", "mask-g-linear-5-color:white@hover"], "mask-g-linear-5-color:white@hover");
   assertMerge(["mask-g-1-color:black", "mask-g-linear-1-color:white"], "mask-g-1-color:black mask-g-linear-1-color:white");
-  assertMerge(["mask-g:linear!", "mask-g:radial"], "mask-g:linear! mask-g:radial");
-  assertMerge(["mask-g:linear@hover", "mask-g:radial@hover"], "mask-g:linear@hover mask-g:radial@hover");
+  assertMerge(["mask-g-linear!", "mask-g-radial"], "mask-g-linear! mask-g-radial");
+  assertMerge(["mask-g-linear@hover", "mask-g-radial@hover"], "mask-g-linear@hover mask-g-radial@hover");
   assertMerge(["g-0-color:teal-500", "g-0:none"], "g-0-color:teal-500 g-0:none");
 });
 
@@ -461,7 +483,7 @@ describe("generated gradient component properties", () => {
   });
 
   it("keeps shared stop defaults consistent when mask only changes a position", async () => {
-    const css = await tester.css("mask-g:linear g-1-position:20%");
+    const css = await tester.css("mask-g-linear g-1-position:20%");
 
     expect(css).toContain("var(--T-g-mask-1-color,var(--T-g-1-color,transparent))");
     expect(css).not.toContain("black");

@@ -223,8 +223,7 @@ function primitiveDeclaration(property: string, value: string): CSSValueInput {
 }
 
 function surfaceGradient(surface: GradientSurface, type: GradientType): (CSSValueInput | string)[] {
-  if (surface === "mask") return generatedMaskSource(type as MaskGradientType);
-  const css: CSSObject = surface === "bg" ? { "background-image": gradientValue(surface, type) } : { "border-image-source": gradientValue(surface, type) };
+  const css: CSSObject = surface === "bg" ? { "background-image": gradientValue(surface, type) } : surface === "border" ? { "border-image-source": gradientValue(surface, type) } : { "mask-image": gradientValue(surface, type) };
 
   const out: (CSSValueInput | string)[] = [css];
   if (surface === "border") out.push(primitiveDeclaration("border-image-slice", "1"));
@@ -372,6 +371,7 @@ export const gradients: Rule<Theme>[] = [
   ...GRADIENT_TYPES.map((type) => [`bg-g:${type}`, surfaceGradient("bg", type)] as Rule<Theme>),
   ...GRADIENT_TYPES.map((type) => [`border-g:${type}`, surfaceGradient("border", type)] as Rule<Theme>),
   ...MASK_GRADIENT_TYPES.map((type) => [`mask-g:${type}`, surfaceGradient("mask", type)] as Rule<Theme>),
+  ...MASK_GRADIENT_TYPES.map((type) => [`mask-g-${type}`, generatedMaskSource(type)] as Rule<Theme>),
 
   [/^mask-g-linear-to:(.+)$/, maskFamilyComponentMatcher("linear", "linear", resolveGradientSideComponent) as never, { autocomplete: ["mask-g-linear-to:(top|right|bottom|left|top-left|top-right|bottom-left|bottom-right)", "mask-g-linear-to:$to"] }],
   [/^mask-g-linear-angle:(.+)$/, maskFamilyComponentMatcher("linear", "linear", resolveGradientAngleValue) as never, { autocomplete: ["mask-g-linear-angle:<angle>", "mask-g-linear-angle:$angle"] }],

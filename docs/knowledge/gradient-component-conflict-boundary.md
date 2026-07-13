@@ -91,10 +91,10 @@ Component 不隐式启用或切换 gradient type：
 ```txt
 bg-g:linear g-angle:45deg
 border-g:conic g-from:90deg g-pivot:center
-mask-g:radial g-shape:circle g-at:center
+mask-g-radial g-shape:circle g-at:center
 ```
 
-`bg-g:*`、`border-g:*`、`mask-g:*` 负责选择并启用 gradient type；`g-*` components 只配置对应 state。这样不会让一个 component token 意外改变 surface 当前使用的 gradient type。
+`bg-g:*`、`border-g:*` 和 `mask-g:*` 负责选择单个 gradient type；`mask-g-linear`、`mask-g-radial`、`mask-g-conic` 分别启用固定 mask stack 的 family。`g-*` components 只配置对应 state。这样不会让一个 component token 意外改变 surface 当前使用的 gradient type。
 
 ## 变量边界
 
@@ -112,7 +112,16 @@ g-in:$in|[in_oklab]
 
 无 fallback 的 CSS variable 无法在生成期证明运行时值正确，但 component 名称明确表达变量应提供的 domain。
 
-## Breaking migration
+## Mask selector 与 family activator
+
+Mask 的 colon selector 与 bare family activator 是两套并行语义：
+
+```txt
+mask-g:linear  # 单层 selector；相同 mask-g key，later token wins
+mask-g-linear  # 固定 stack 的 additive linear family activator
+```
+
+两种写法不是 compatibility alias，不能机械互换。不同 bare family activator 可同时存在；colon selector 之间按相同 key 合并；colon selector 与 bare activator 混用时，后面的 source owner 获胜。
 
 旧 linear angle spelling 直接替换：
 
@@ -137,6 +146,6 @@ mask-g-at:center   -> mask-g-pivot:center
 ## 不受影响的边界
 
 - `g-<index>-angle:*` 继续表示 conic color stop angle，不是 linear direction。
-- Generated mask 使用固定 linear → radial → conic family layers；旧 typed mask families 已删除且不保留 alias。
-- `bg-g:*`、`border-g:*`、`mask-g:*` type selector 保持不变。
-- Background 与 border generated gradient 仍是单层 last-wins；mask generated gradient 的多层 assembly 由后续 v00.60 决定实现。
+- Bare generated mask activator 使用固定 linear → radial → conic family layers；旧 typed mask families 已删除且不保留 alias。
+- `bg-g:*`、`border-g:*` type selector 保持不变；`mask-g:*` 同样提供单层 last-wins selector，bare mask activator 与 family key 对齐。
+- Background、border 与 colon mask generated gradient 都是单层 last-wins；bare mask family activator 提供 v00.60 的多层 assembly。

@@ -14,7 +14,7 @@ const directIntros: Record<string, string> = {
   "bookmark-state": "Chooses whether a generated document bookmark starts open or closed.",
   "border-width": "Sets the thickness of the border line.",
   "border-gradient": "Builds a generated border-image gradient from `border-g:*` and shared `g-*` component tokens.",
-  "mask-gradient": "Builds fixed linear, radial, and conic mask-image layers from additive `mask-g:*` activators, shared `g-*` state, and mask/family overrides.",
+  "mask-gradient": "Builds one mask-image layer from a `mask-g:<type>` selector, or fixed linear, radial, and conic layers from additive `mask-g-<family>` activators, shared `g-*` state, and mask/family overrides.",
   "border-radius": "Rounds border corners. Use radius: for every corner, radius-t:/radius-r:/radius-b:/radius-l: for two-corner side shorthands, and radius-tl:/radius-ss: style tokens for one corner.",
   "border-shape": "Replaces the normal rectangular border path with one or two CSS basic shapes. It is separate from border-radius and corner-shape.",
   "box-shadow": "Adds shadow layers around the element's border box, often for elevation or focus emphasis.",
