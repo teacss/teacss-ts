@@ -1,10 +1,11 @@
 import type { CSSProperties, ReactNode } from "react";
 import { DemoSection } from "../_shared/DemoCanvas";
 import { demoSampleGridClassName, LabeledSample } from "../_shared/DemoPrimitives";
-import { cascadeGuidance, type GeneratedVocabTable } from "../_shared/generatedGuidance";
+import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable } from "../_shared/generatedGuidance";
 import { ruleFrameClassName } from "../_shared/RuleTokenGallery";
 import { StandardGeneratedDemo } from "../_shared/StandardGeneratedSections";
-import { BrowserGatedCssNote, BrowserGatedNote } from "../_shared/SupportNotes";
+import { tokenReferenceTitles } from "../_shared/StandardStorySections";
+import { BrowserGatedCssNote } from "../_shared/SupportNotes";
 import tables from "../_vocab/tables.generated.json";
 
 const frameClassName = `${ruleFrameClassName} box-sizing:border max-w:[360px] p:2x`;
@@ -13,7 +14,8 @@ const compactListClassName = `${listBaseClassName} p-l:[18px]`;
 const counterListClassName = `${frameClassName} m:0 p-l:0 list-style-type:none min-w:[180px]`;
 const textSampleClassName = `${frameClassName} m:0 min-w:[180px]`;
 const pagedMediaClassName = `${textSampleClassName} d:grid gap:1x min-h:[92px]`;
-const listStyleImageUrlToken = ["list-style-image", "[url(checkmark.png)]"].join(":");
+const markerImageSource = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="#0f766e"/><path d="m5.5 10 3 3 6-7" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>')}`;
+const markerImageStyle = { ["--markerImage" as string]: `url("${markerImageSource}")` };
 const countersTable = tables.contents as GeneratedVocabTable;
 
 function MarkerListSample({ className, extraClassName, ordered = false, children }: { className: string; extraClassName?: string; ordered?: boolean; children?: ReactNode }) {
@@ -42,10 +44,10 @@ function BidiMarkerSideSample({ className }: { className: string }) {
   );
 }
 
-function ContentValueSample({ className, mode, children }: { className: string; mode?: string; children: ReactNode }) {
+function ContentValueSample({ className, dataLabel, children }: { className: string; dataLabel?: string; children: ReactNode }) {
   return (
     <LabeledSample label={className}>
-      <p data-example-mode={mode} className={`${className} ${textSampleClassName}`}>
+      <p className={`${className} ${textSampleClassName}`} data-label={dataLabel}>
         {children}
       </p>
     </LabeledSample>
@@ -160,16 +162,26 @@ function counterGuidance(property: string, value: string) {
   return `Sets ${property} to ${value}.`;
 }
 
-function CounterCanvas({ title, intro, property, label, note, children }: { title: string; intro: ReactNode; property: string; label: string; note: ReactNode; children: ReactNode }) {
+function isContentsSupportedForm(property: string, row: GeneratedGuidanceRow) {
+  if (row.value.startsWith("$") || row.value.startsWith("[") || /^-?\d/.test(row.value) || row.value.startsWith("url(")) return true;
+  if (property === "content" && row.value === "empty") return true;
+  if (property === "list-style-type" && row.value === "zero") return true;
+  return property.startsWith("counter-") && row.value === "section";
+}
+
+function CounterCanvas({ title, intro, property, note, children }: { title: string; intro: ReactNode; property: string; note: ReactNode; children: ReactNode }) {
   return (
     <StandardGeneratedDemo
       anchorPrefix={`counters-${property}`}
+      examplesNote="Every CSS keyword is shown, followed by representative TeaCSS-supported forms."
+      exampleTitleForSection={(sectionLabel) => sectionLabel}
       guidance={(value) => counterGuidance(property, value)}
       intro={intro}
-      label={label}
+      isSupportedForm={(row) => isContentsSupportedForm(property, row)}
       note={note}
       property={property}
       referenceNote={`CSS content/list/counter keywords, TeaCSS-supported forms, and global keywords for ${property}.`}
+      splitDemoSections
       table={countersTable}
       title={title}
     >
@@ -187,53 +199,59 @@ function PagedFormatterSupportNote({ property, value }: { property: string; valu
 
 export function ListStyleTypeDemo() {
   return (
-    <CounterCanvas
-      title="list-style-type"
-      intro="Sets the marker shown on list items: bullets, numbers, alphabets, or named numbering systems."
-      property="list-style-type"
-      label="list-style-type:"
-      note="Use bullets for unordered lists, numbering systems for ordered steps, and none when the marker is decorative or replaced by custom content."
-    >
-      <div className={demoSampleGridClassName}>
-        <MarkerListSample className="list-style-type:none">no marker</MarkerListSample>
-        <MarkerListSample className="list-style-type:disc" />
-        <MarkerListSample className="list-style-type:circle" />
-        <MarkerListSample className="list-style-type:square" />
-        <MarkerListSample className="list-style-type:decimal" ordered />
-        <MarkerListSample className="list-style-type:decimal-leading-zero" ordered />
-        <MarkerListSample className="list-style-type:lower-roman" ordered />
-        <MarkerListSample className="list-style-type:upper-roman" ordered />
-        <MarkerListSample className="list-style-type:lower-greek" ordered />
-        <MarkerListSample className="list-style-type:lower-latin" ordered />
-        <MarkerListSample className="list-style-type:upper-latin" ordered />
-        <MarkerListSample className="list-style-type:armenian" ordered />
-        <MarkerListSample className="list-style-type:georgian" ordered />
-        <MarkerListSample className="list-style-type:lower-alpha" ordered />
-        <MarkerListSample className="list-style-type:upper-alpha" ordered />
-        <MarkerListSample className="list-style-type:upper-greek" ordered />
-        <MarkerListSample className="list-style-type:zero" ordered />
-      </div>
+    <CounterCanvas title="list-style-type" intro="Sets the marker shown on list items: bullets, numbers, alphabets, or named numbering systems." property="list-style-type" note="Use bullets for unordered lists, numbering systems for ordered steps, and none when the marker is decorative or replaced by custom content.">
+      <DemoSection label={tokenReferenceTitles.cssKeywords} note="Every built-in marker keyword is shown on a real unordered or ordered list.">
+        <div className={demoSampleGridClassName}>
+          <MarkerListSample className="list-style-type:none">no marker</MarkerListSample>
+          <MarkerListSample className="list-style-type:disc" />
+          <MarkerListSample className="list-style-type:circle" />
+          <MarkerListSample className="list-style-type:square" />
+          <MarkerListSample className="list-style-type:decimal" ordered />
+          <MarkerListSample className="list-style-type:decimal-leading-zero" ordered />
+          <MarkerListSample className="list-style-type:lower-roman" ordered />
+          <MarkerListSample className="list-style-type:upper-roman" ordered />
+          <MarkerListSample className="list-style-type:lower-greek" ordered />
+          <MarkerListSample className="list-style-type:lower-latin" ordered />
+          <MarkerListSample className="list-style-type:upper-latin" ordered />
+          <MarkerListSample className="list-style-type:armenian" ordered />
+          <MarkerListSample className="list-style-type:georgian" ordered />
+          <MarkerListSample className="list-style-type:lower-alpha" ordered />
+          <MarkerListSample className="list-style-type:upper-alpha" ordered />
+          <MarkerListSample className="list-style-type:upper-greek" ordered />
+        </div>
+      </DemoSection>
+      <DemoSection label={tokenReferenceTitles.supportedForms} note="The TeaCSS zero alias and an arbitrary counter-style name demonstrate non-keyword authoring forms.">
+        <div className={demoSampleGridClassName}>
+          <MarkerListSample className="list-style-type:zero" ordered />
+          <MarkerListSample className="list-style-type:[katakana]" ordered />
+        </div>
+      </DemoSection>
     </CounterCanvas>
   );
 }
 
 export function ListStylePositionDemo() {
   return (
-    <CounterCanvas title="list-style-position" intro="Places the marker inside or outside the list item's content box." property="list-style-position" label="list-style-position:" note="outside keeps a clean text edge; inside makes the marker part of the first text line, which is useful for compact inline lists.">
-      <div className={demoSampleGridClassName}>
-        <LabeledSample label="list-style-position:outside">
-          <ul className={`list-style-position:outside list-style-type:disc ${listBaseClassName} p-l:6x`}>
-            <li>An item long enough to wrap so the hanging marker is clear.</li>
-            <li>outside marker two</li>
-          </ul>
-        </LabeledSample>
-        <LabeledSample label="list-style-position:inside">
-          <ul className={`list-style-position:inside list-style-type:disc ${listBaseClassName} p-l:2x`}>
-            <li>An item long enough to wrap so the inline marker is clear.</li>
-            <li>inside marker two</li>
-          </ul>
-        </LabeledSample>
-      </div>
+    <CounterCanvas title="list-style-position" intro="Places the marker inside or outside the list item's content box." property="list-style-position" note="outside keeps a clean text edge; inside makes the marker part of the first text line, which is useful for compact inline lists.">
+      <DemoSection label={tokenReferenceTitles.cssKeywords} note="The two CSS positions are compared with wrapping list-item text.">
+        <div className={demoSampleGridClassName}>
+          <LabeledSample label="list-style-position:outside">
+            <ul className={`list-style-position:outside list-style-type:disc ${listBaseClassName} p-l:6x`}>
+              <li>An item long enough to wrap so the hanging marker is clear.</li>
+              <li>outside marker two</li>
+            </ul>
+          </LabeledSample>
+          <LabeledSample label="list-style-position:inside">
+            <ul className={`list-style-position:inside list-style-type:disc ${listBaseClassName} p-l:2x`}>
+              <li>An item long enough to wrap so the inline marker is clear.</li>
+              <li>inside marker two</li>
+            </ul>
+          </LabeledSample>
+        </div>
+      </DemoSection>
+      <DemoSection label={tokenReferenceTitles.supportedForms} note="Bracket syntax preserves an explicit CSS list-style-position value.">
+        <MarkerListSample className="list-style-position:[inside]" extraClassName="list-style-type:disc" />
+      </DemoSection>
     </CounterCanvas>
   );
 }
@@ -244,19 +262,18 @@ export function MarkerSideDemo() {
       title="marker-side"
       intro="Chooses whether outside list markers follow each item direction or the parent list direction."
       property="marker-side"
-      label="list-marker-side:"
       note="Use marker-side with outside markers in mixed-direction lists: match-self lets each item decide its side, while match-parent keeps one shared gutter."
     >
-      <div className={demoSampleGridClassName}>
-        <BidiMarkerSideSample className="list-marker-side:match-self" />
-        <BidiMarkerSideSample className="list-marker-side:match-parent" />
-        <BidiMarkerSideSample className="list-marker-side:inherit" />
-        <BidiMarkerSideSample className="list-marker-side:initial" />
-        <BidiMarkerSideSample className="list-marker-side:revert" />
-        <BidiMarkerSideSample className="list-marker-side:revert-layer" />
-        <BidiMarkerSideSample className="list-marker-side:unset" />
-      </div>
-      <BrowserGatedCssNote property="marker-side" value="match-self" effect="a visible marker-side comparison" />
+      <DemoSection label={tokenReferenceTitles.cssKeywords} note="The two marker-side keywords are applied to mixed-direction list items.">
+        <div className={demoSampleGridClassName}>
+          <BidiMarkerSideSample className="list-marker-side:match-self" />
+          <BidiMarkerSideSample className="list-marker-side:match-parent" />
+        </div>
+      </DemoSection>
+      <DemoSection label={tokenReferenceTitles.supportedForms} note="Bracket syntax preserves an explicit marker-side value; variables and global keywords remain in Token reference.">
+        <BidiMarkerSideSample className="list-marker-side:[match-parent]" />
+        <BrowserGatedCssNote property="marker-side" value="match-self" effect="a visible marker-side comparison" />
+      </DemoSection>
     </CounterCanvas>
   );
 }
@@ -267,23 +284,25 @@ export function ContentDemo() {
       title="content"
       intro="Sets generated content, most often on ::before or ::after. Quote values cooperate with the quotes property; normal and none reset generated content."
       property="content"
-      label="content:"
-      note="The direct content:* samples document the generated values; the before/after samples show the common pseudo-element pattern where content becomes visible."
+      note="Each value is attached to ::before or ::after so the example uses the generated-content context the property is designed for."
     >
-      <div className={demoSampleGridClassName}>
-        <ContentValueSample className="content:normal">normal keeps the default generated content behavior</ContentValueSample>
-        <ContentValueSample className="content:none" mode="pseudo-element-reference">
-          none suppresses generated content on ::before or ::after; direct element computed values can fall back in browsers
-        </ContentValueSample>
-        <ContentValueSample className="content:open-quote">open-quote inserts the current opening quote on pseudo-elements</ContentValueSample>
-        <ContentValueSample className="content:close-quote">close-quote inserts the current closing quote on pseudo-elements</ContentValueSample>
-        <ContentValueSample className="content:no-open-quote">no-open-quote changes quote nesting without drawing a glyph</ContentValueSample>
-        <ContentValueSample className="content:no-close-quote">no-close-quote closes nesting without drawing a glyph</ContentValueSample>
-      </div>
-      <DemoSection label="before:content:['+_'] / after:content:['_ok']" note="In day-to-day UI code, content is usually attached to a pseudo-element so the generated glyph has a place to render.">
+      <DemoSection label={tokenReferenceTitles.cssKeywords} note="All CSS content keywords are applied on generated pseudo-elements; paired quote samples make nesting behavior visible where possible.">
         <div className={demoSampleGridClassName}>
-          <p className={`before:content:['+_'] ${textSampleClassName}`}>generated prefix</p>
-          <p className={`after:content:['_ok'] ${textSampleClassName}`}>generated suffix</p>
+          <ContentValueSample className="before:content:normal">normal leaves ::before at its default generated-content behavior</ContentValueSample>
+          <ContentValueSample className="before:content:none">none suppresses the ::before generated box</ContentValueSample>
+          <ContentValueSample className="before:content:open-quote">open-quote draws the current opening glyph</ContentValueSample>
+          <ContentValueSample className="before:content:open-quote after:content:close-quote">close-quote draws the paired closing glyph</ContentValueSample>
+          <ContentValueSample className="before:content:no-open-quote after:content:close-quote">no-open-quote advances nesting without drawing the opening glyph</ContentValueSample>
+          <ContentValueSample className="before:content:open-quote after:content:no-close-quote">no-close-quote closes nesting without drawing the closing glyph</ContentValueSample>
+        </div>
+      </DemoSection>
+      <DemoSection label={tokenReferenceTitles.supportedForms} note="TeaCSS supports the empty alias and bracketed strings or functions for generated pseudo-element content.">
+        <div className={demoSampleGridClassName}>
+          <ContentValueSample className="before:content:empty">empty creates an empty ::before box</ContentValueSample>
+          <ContentValueSample className="before:content:['+_']">generated prefix</ContentValueSample>
+          <ContentValueSample className="before:content:[attr(data-label)]" dataLabel="attribute prefix · ">
+            generated from data-label
+          </ContentValueSample>
         </div>
       </DemoSection>
     </CounterCanvas>
@@ -296,64 +315,87 @@ export function CounterIncrementDemo() {
       title="counter-increment"
       intro="Advances a named CSS counter on each element. Paired with counter-reset and content:counter(), it can number items without an ordered list."
       property="counter-increment"
-      label="counter-increment:"
       note="A plain name increments by 1, a name plus number increments by that amount, and none leaves the counter unchanged."
     >
-      <ul className={`counter-reset:[section] ${counterListClassName}`}>
-        <li className="counter-increment:[section] before:content:[counter(section)_'.'_]">increments section by one</li>
-        <li className="counter-increment:[section_2] before:content:[counter(section)_'.'_]">increments section by two</li>
-        <li className="counter-increment:none before:content:[counter(section)_'.'_]">does not advance the counter</li>
-      </ul>
+      <DemoSection label={tokenReferenceTitles.cssKeywords} note="none is shown after a normal increment so the unchanged counter value is visible.">
+        <LabeledSample label="counter-increment:none">
+          <ul className={`counter-reset:section ${counterListClassName}`}>
+            <li className="counter-increment:section before:content:[counter(section)_'.'_]">baseline increment</li>
+            <li className="counter-increment:none before:content:[counter(section)_'.'_]">keeps the current value</li>
+          </ul>
+        </LabeledSample>
+      </DemoSection>
+      <DemoSection label={tokenReferenceTitles.supportedForms} note="A bare counter name uses the default increment of 1; bracket syntax carries an explicit increment amount.">
+        <ul className={`counter-reset:section ${counterListClassName}`}>
+          <li className="counter-increment:section before:content:[counter(section)_'.'_]">increments section by one</li>
+          <li className="counter-increment:[section_2] before:content:[counter(section)_'.'_]">increments section by two</li>
+        </ul>
+      </DemoSection>
     </CounterCanvas>
   );
 }
 
 export function CounterResetDemo() {
   return (
-    <CounterCanvas title="counter-reset" intro="Creates or resets a named CSS counter on the element, establishing the scope its descendants count within." property="counter-reset" label="counter-reset:" note="Use reset on the container that owns the numbering scope; none opts out of creating a reset at that point.">
-      <div className={demoSampleGridClassName}>
-        <LabeledSample label="counter-reset:[section]">
-          <ul className={`counter-reset:[section] ${counterListClassName}`}>
-            <li className="counter-increment:[section] before:content:[counter(section)_'.'_]">starts at one</li>
-            <li className="counter-increment:[section] before:content:[counter(section)_'.'_]">then two</li>
-          </ul>
-        </LabeledSample>
-        <LabeledSample label="counter-reset:[section_0]">
-          <ul className={`counter-reset:[section_0] ${counterListClassName}`}>
-            <li className="counter-increment:[section] before:content:[counter(section)_'.'_]">explicit zero start</li>
-            <li className="counter-increment:[section] before:content:[counter(section)_'.'_]">then two</li>
-          </ul>
-        </LabeledSample>
+    <CounterCanvas title="counter-reset" intro="Creates or resets a named CSS counter on the element, establishing the scope its descendants count within." property="counter-reset" note="Use reset on the container that owns the numbering scope; none opts out of creating a reset at that point.">
+      <DemoSection label={tokenReferenceTitles.cssKeywords} note="none is nested inside an existing counter scope so continuing from the parent value is observable.">
         <LabeledSample label="counter-reset:none">
-          <ul className={`counter-reset:none ${counterListClassName}`}>
-            <li className="counter-increment:[section] before:content:[counter(section)_'.'_]">does not create a reset scope</li>
-          </ul>
+          <div className="counter-reset:[section_4]">
+            <ul className={`counter-reset:none ${counterListClassName}`}>
+              <li className="counter-increment:section before:content:[counter(section)_'.'_]">continues the parent scope at five</li>
+            </ul>
+          </div>
         </LabeledSample>
-      </div>
+      </DemoSection>
+      <DemoSection label={tokenReferenceTitles.supportedForms} note="A bare counter name starts at zero; bracket syntax provides a distinct non-zero starting value.">
+        <div className={demoSampleGridClassName}>
+          <LabeledSample label="counter-reset:section">
+            <ul className={`counter-reset:section ${counterListClassName}`}>
+              <li className="counter-increment:section before:content:[counter(section)_'.'_]">starts at one</li>
+              <li className="counter-increment:section before:content:[counter(section)_'.'_]">then two</li>
+            </ul>
+          </LabeledSample>
+          <LabeledSample label="counter-reset:[section_4]">
+            <ul className={`counter-reset:[section_4] ${counterListClassName}`}>
+              <li className="counter-increment:section before:content:[counter(section)_'.'_]">starts at five</li>
+              <li className="counter-increment:section before:content:[counter(section)_'.'_]">then six</li>
+            </ul>
+          </LabeledSample>
+        </div>
+      </DemoSection>
     </CounterCanvas>
   );
 }
 
 export function CounterSetDemo() {
   return (
-    <CounterCanvas title="counter-set" intro="Sets a named CSS counter to a specific value without creating a new nesting scope." property="counter-set" label="counter-set:" note="Use set when a sequence needs to jump to a known value; none leaves the current counter value alone.">
-      <div className={demoSampleGridClassName}>
-        <LabeledSample label="counter-set:[section]">
-          <ul className={`counter-set:[section] ${counterListClassName}`}>
-            <li className="counter-increment:[section] before:content:[counter(section)_'.'_]">sets section, then increments</li>
-          </ul>
-        </LabeledSample>
-        <LabeledSample label="counter-set:[section_1]">
-          <ul className={`counter-set:[section_1] ${counterListClassName}`}>
-            <li className="counter-increment:[section] before:content:[counter(section)_'.'_]">starts from two after increment</li>
-          </ul>
-        </LabeledSample>
+    <CounterCanvas title="counter-set" intro="Sets a named CSS counter to a specific value without creating a new nesting scope." property="counter-set" note="Use set when a sequence needs to jump to a known value; none leaves the current counter value alone.">
+      <DemoSection label={tokenReferenceTitles.cssKeywords} note="none is applied midway through an existing sequence so it visibly preserves the current counter before the next increment.">
         <LabeledSample label="counter-set:none">
-          <ul className={`counter-set:none ${counterListClassName}`}>
-            <li className="counter-increment:[section] before:content:[counter(section)_'.'_]">does not set the counter</li>
+          <ul className={`counter-reset:[section_4] ${counterListClassName}`} data-counter-set-scope="none">
+            <li className="counter-increment:section before:content:[counter(section)_'.'_]">existing counter reaches five</li>
+            <li className="counter-set:none counter-increment:section before:content:[counter(section)_'.'_]">none preserves five, then increment displays six</li>
           </ul>
         </LabeledSample>
-      </div>
+      </DemoSection>
+      <DemoSection label={tokenReferenceTitles.supportedForms} note="Both examples modify an ancestor-owned counter: the bare form sets zero, while bracket syntax jumps to nine.">
+        <div className={demoSampleGridClassName}>
+          <LabeledSample label="counter-set:section">
+            <div className="counter-reset:[section_4]" data-counter-set-scope="section">
+              <ul className={counterListClassName}>
+                <li className="counter-set:section counter-increment:section before:content:[counter(section)_'.'_]">sets zero, then increment displays one</li>
+              </ul>
+            </div>
+          </LabeledSample>
+          <LabeledSample label="counter-set:[section_9]">
+            <div className="counter-reset:[section_4]" data-counter-set-scope="section-9">
+              <ul className={counterListClassName}>
+                <li className="counter-set:[section_9] counter-increment:section before:content:[counter(section)_'.'_]">sets nine, then increment displays ten</li>
+              </ul>
+            </div>
+          </LabeledSample>
+        </div>
+      </DemoSection>
     </CounterCanvas>
   );
 }
@@ -364,35 +406,39 @@ export function ListImageDemo() {
       title="list-style-image"
       intro="Sets an image marker for list items. none clears the image marker; an arbitrary bracket value can hold a real image URL."
       property="list-style-image"
-      label="list-style-image:"
       note="Use an image marker only when the asset is meaningful and still readable if it fails to load; keep a regular list-style-type as a fallback."
     >
-      <div className={demoSampleGridClassName}>
+      <DemoSection label={tokenReferenceTitles.cssKeywords} note="none clears the image marker and exposes the ordinary list-style-type fallback.">
         <MarkerListSample className="list-style-image:none" extraClassName="list-style-type:disc">
           regular fallback marker
         </MarkerListSample>
-        <LabeledSample label={listStyleImageUrlToken}>
-          <ul data-example-mode="asset-placeholder" className={`list-style-image:none list-style-type:disc ${compactListClassName}`}>
-            <li>replace checkmark.png with a real asset path</li>
-            <li>keep list-style-type as the fallback marker</li>
+      </DemoSection>
+      <DemoSection label={tokenReferenceTitles.supportedForms} note="A CSS variable supplies a real embedded SVG marker while list-style-type remains the loading fallback.">
+        <LabeledSample label="list-style-image:$markerImage">
+          <ul data-list-style-image-sample="list-style-image:$markerImage" className={`list-style-image:$markerImage list-style-type:disc ${compactListClassName}`} style={markerImageStyle}>
+            <li>real checkmark image marker</li>
+            <li>disc remains the fallback marker</li>
           </ul>
         </LabeledSample>
-      </div>
-      <BrowserGatedNote>Asset placeholder reference: {listStyleImageUrlToken} is documented for emitted CSS, while the visible list keeps list-style-image:none until a project supplies a real asset path.</BrowserGatedNote>
+      </DemoSection>
     </CounterCanvas>
   );
 }
 
 export function StringSetDemo() {
   return (
-    <CounterCanvas title="string-set" intro="Captures text into named strings that paged media can reuse in running headers and footers." property="string-set" label="string-set:" note="Named strings are for paged output: a chapter heading can be captured once, then reused in a print header on later pages.">
-      <div className={demoSampleGridClassName}>
+    <CounterCanvas title="string-set" intro="Captures text into named strings that paged media can reuse in running headers and footers." property="string-set" note="Named strings are for paged output: a chapter heading can be captured once, then reused in a print header on later pages.">
+      <DemoSection label={tokenReferenceTitles.cssKeywords} note="none disables named-string capture for the element.">
         <PagedMediaSample className="string-set:none" title="No named string" detail="This heading is not captured for page furniture." />
-        <PagedMediaSample className="string-set:[heading_content(text)]" title="Chapter title" detail="Captures the text content into the heading string." />
-        <PagedMediaSample className="string-set:[chapter_'_'counter(chapter)]" title="Chapter counter" detail="Combines literal text and counter(chapter) for running headers." />
-        <PagedMediaSample className="string-set:$strings" title="Theme string recipe" detail="A variable can hold the capture recipe for a publishing system." style={{ ["--strings" as string]: "heading content(text)" }} />
-      </div>
-      <PagedFormatterSupportNote property="string-set" value="heading content(text)" />
+      </DemoSection>
+      <DemoSection label={tokenReferenceTitles.supportedForms} note="Bracketed content lists and a CSS variable carry the named-string capture recipe used by paged formatters.">
+        <div className={demoSampleGridClassName}>
+          <PagedMediaSample className="string-set:[heading_content(text)]" title="Chapter title" detail="Captures the text content into the heading string." />
+          <PagedMediaSample className="string-set:[chapter_'_'counter(chapter)]" title="Chapter counter" detail="Combines literal text and counter(chapter) for running headers." />
+          <PagedMediaSample className="string-set:$strings" title="Theme string recipe" detail="A variable can hold the capture recipe for a publishing system." style={{ ["--strings" as string]: "heading content(text)" }} />
+        </div>
+        <PagedFormatterSupportNote property="string-set" value="heading content(text)" />
+      </DemoSection>
     </CounterCanvas>
   );
 }
@@ -403,16 +449,19 @@ export function QuotesDemo() {
       title="quotes"
       intro="Chooses the glyphs used by content:open-quote and content:close-quote. none suppresses them, auto uses locale defaults, and a custom pair list comes through a CSS variable."
       property="quotes"
-      label="quotes:"
       note="The q element uses open/close quote content internally, so it is a compact way to compare quote glyph choices."
     >
-      <div className={demoSampleGridClassName}>
-        <QuoteSample className="quotes:auto">locale default quotes</QuoteSample>
-        <QuoteSample className="quotes:none">no quote glyphs</QuoteSample>
+      <DemoSection label={tokenReferenceTitles.cssKeywords} note="auto and none are compared on real q elements so the quote glyph difference is visible.">
+        <div className={demoSampleGridClassName}>
+          <QuoteSample className="quotes:auto">locale default quotes</QuoteSample>
+          <QuoteSample className="quotes:none">no quote glyphs</QuoteSample>
+        </div>
+      </DemoSection>
+      <DemoSection label={tokenReferenceTitles.supportedForms} note="A CSS variable provides the quoted string pair that TeaCSS bracket syntax cannot encode directly.">
         <QuoteSample className="quotes:$q" style={{ ["--q" as string]: '"[" "]"' }}>
           custom bracket quotes
         </QuoteSample>
-      </div>
+      </DemoSection>
     </CounterCanvas>
   );
 }
