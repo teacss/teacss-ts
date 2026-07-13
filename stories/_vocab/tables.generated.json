@@ -62034,26 +62034,6 @@
       {
         "class": "decoration-line:unset",
         "css": "text-decoration-line:unset;"
-      },
-      {
-        "class": "underline",
-        "css": "text-decoration-line:underline;"
-      },
-      {
-        "class": "overline",
-        "css": "text-decoration-line:overline;"
-      },
-      {
-        "class": "strikeline",
-        "css": "text-decoration-line:line-through;"
-      },
-      {
-        "class": "blinkline",
-        "css": "text-decoration-line:blink;"
-      },
-      {
-        "class": "noneline",
-        "css": "text-decoration-line:none;"
       }
     ],
     "text-decoration-color": [

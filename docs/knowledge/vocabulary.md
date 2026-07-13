@@ -3711,7 +3711,7 @@ Group order:
 | `decoration-line:none` | `text-decoration-line:none;` |
 | `decoration-line:[underline_overline]` | `text-decoration-line:underline overline;` |
 | `decoration-line:$line` | `text-decoration-line:var(--line);` |
-| … | Storybook 展示剩余 10 条生成示例 |
+| … | Storybook 展示剩余 5 条生成示例 |
 
 ### text-decoration-color
 

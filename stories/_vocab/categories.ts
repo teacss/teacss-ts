@@ -531,7 +531,6 @@ export const categories: Record<string, VocabGroup[]> = {
 
   decorations: [
     { property: "text-decoration-line", prefixes: ["decoration-line"], values: [...c.decorationLineValues, "[underline_overline]", "$line", ...c.globalKeywords] },
-    { property: "text-decoration-line", bare: true, prefixes: [], values: ["underline", "overline", "strikeline", "blinkline", "noneline"] },
     { property: "text-decoration-color", prefixes: ["decoration-color"], values: colorValues },
     { property: "text-decoration-style", prefixes: ["decoration-style"], values: [...c.decorationStyleValues, "[wavy]", "$style", ...c.globalKeywords] },
     { property: "text-decoration-thickness", prefixes: ["decoration-thickness"], values: [...c.decorationThicknessValues, "2", "4", "50%", "[3px]", "$thickness", ...c.globalKeywords] },

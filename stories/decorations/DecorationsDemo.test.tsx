@@ -99,8 +99,17 @@ describe("decoration demos", () => {
     expect(lineHtml.includes(">CSS keywords</h4>")).toEqual(true);
     expect(lineHtml.includes(">Supported forms</h4>")).toEqual(true);
     expect(lineHtml.includes(">decoration-line:underline</h4>")).toEqual(false);
+    expect(lineHtml.includes('data-decorations-core-token="decoration-line:strikeline"')).toEqual(true);
+    expect(lineHtml.indexOf('data-decorations-core-token="decoration-line:underline"') < lineHtml.indexOf(">Supported forms</h4>")).toEqual(true);
+    expect(lineHtml.indexOf(">Supported forms</h4>") < lineHtml.indexOf('data-decorations-core-token="decoration-line:strikeline"')).toEqual(true);
     expect(lineHtml.includes('data-decorations-core-token="decoration-line:spelling-error"')).toEqual(true);
     expect(lineHtml.includes('data-decorations-core-token="decoration-line:grammar-error"')).toEqual(true);
+    expect(lineHtml.includes('data-decorations-core-token="underline"')).toEqual(false);
+    expect(lineHtml.includes('data-decorations-core-token="overline"')).toEqual(false);
+    expect(lineHtml.includes('data-decorations-core-token="strikeline"')).toEqual(false);
+    expect(lineHtml.includes('data-decorations-core-token="blinkline"')).toEqual(false);
+    expect(lineHtml.includes('data-decorations-core-token="noneline"')).toEqual(false);
+    expect(lineHtml.includes("Bare shorthands")).toEqual(false);
     expect(lineHtml.includes("Draws an underline decoration line.")).toEqual(true);
     expect(lineHtml.includes("The deprecated blink value may remain visually static because conforming browsers may ignore the blinking effect.")).toEqual(true);
     expect(emphasisHtml.includes(">CSS keywords</h4>")).toEqual(false);

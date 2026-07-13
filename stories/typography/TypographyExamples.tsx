@@ -23,6 +23,7 @@ type CompleteTypographyExampleGroupsOptions = {
   completeThemeTokens?: boolean;
   dataPrefix?: "decorations" | "typography";
   generatedSampleLabel?: string;
+  isSupportedForm?: (row: GeneratedGuidanceRow) => boolean;
   note: ReactNode;
   renderGeneratedSample?: (row: GeneratedGuidanceRow) => ReactNode;
   rows: readonly GeneratedGuidanceRow[];
@@ -197,10 +198,19 @@ function groupedSamples(groupRows: readonly GeneratedGuidanceRow[], children: Re
   }));
 }
 
-export function completeTypographyExampleGroups({ children, completeThemeTokens = true, dataPrefix = "typography", generatedSampleLabel = "typography sample", note, renderGeneratedSample, rows }: CompleteTypographyExampleGroupsOptions): readonly StandardGeneratedExampleGroup[] {
+export function completeTypographyExampleGroups({
+  children,
+  completeThemeTokens = true,
+  dataPrefix = "typography",
+  generatedSampleLabel = "typography sample",
+  isSupportedForm = isSupportedTypographyForm,
+  note,
+  renderGeneratedSample,
+  rows,
+}: CompleteTypographyExampleGroupsOptions): readonly StandardGeneratedExampleGroup[] {
   const themeRows = rows.filter((row) => isThemeTypographyRow(row));
-  const cssKeywordRows = rows.filter((row) => !isThemeTypographyRow(row) && !isSupportedTypographyForm(row) && !isGlobalKeywordValue(row.value));
-  const supportedRows = rows.filter((row) => isSupportedTypographyForm(row) && filteredAuthoredTree(children, row.className, rows));
+  const cssKeywordRows = rows.filter((row) => !isThemeTypographyRow(row) && !isSupportedForm(row) && !isGlobalKeywordValue(row.value));
+  const supportedRows = rows.filter((row) => isSupportedForm(row) && filteredAuthoredTree(children, row.className, rows));
   const visibleThemeRows = completeThemeTokens ? themeRows : themeRows.filter((row) => filteredAuthoredTree(children, row.className, rows));
   const groups: StandardGeneratedExampleGroup[] = [];
 
@@ -223,7 +233,7 @@ export function completeTypographyExampleGroups({ children, completeThemeTokens 
   if (supportedRows.length) {
     groups.push({
       title: tokenReferenceTitles.supportedForms,
-      note: <>{cssKeywordRows.length ? null : note} Representative arbitrary, numeric, variable, or project-default forms authored for this page.</>,
+      note: <>{cssKeywordRows.length ? null : note} Representative arbitrary, numeric, variable, or TeaCSS-specific forms authored for this page.</>,
       samples: groupedSamples(supportedRows, children, rows, dataPrefix, generatedSampleLabel, renderGeneratedSample),
     });
   }

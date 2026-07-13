@@ -594,15 +594,6 @@
         ]
       },
       {
-        "text": "underline",
-        "segments": [
-          {
-            "text": "underline",
-            "role": "bare"
-          }
-        ]
-      },
-      {
         "text": "relative",
         "segments": [
           {

@@ -91,6 +91,7 @@ export function TextDemoCanvas(props: TextCanvasProps) {
         completeThemeTokens: !isColorProperty,
         dataPrefix,
         generatedSampleLabel,
+        isSupportedForm: resolvedSupportedForm,
         note,
         renderGeneratedSample,
         rows,

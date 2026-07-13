@@ -41,9 +41,8 @@ export const decorations: Rule<Theme>[] = [
   ...makeStaticRules("text-orientation", constants.textOrientationValues),
 
   // ── text decoration: `text-decoration-{line,style,color,thickness}:` (full) + `decoration-{line,style,color,thickness}:` (abbrev). No `decoration:` family overload (v00.01). ──
-  // `decoration-line:` prefix + bare `*line` family: underline / overline /
-  // strikeline (→ line-through) / blinkline (→ blink) / noneline (→ none).
-  ...makeStaticRules(["decoration-line", false], constants.decorationLineValues, { valueMap: { strikeline: "line-through" }, property: "text-decoration-line", bareExclude: ["none", "blink"] }),
+  // `decoration-line:` emits text-decoration-line; `strikeline` maps to the CSS `line-through` value.
+  ...makeStaticRules("decoration-line", constants.decorationLineValues, { valueMap: { strikeline: "line-through" }, property: "text-decoration-line" }),
   ...makeStaticRules("decoration-style", constants.decorationStyleValues, { property: "text-decoration-style" }),
   // text-decoration-thickness: `text-decoration-thickness:` (full) + `decoration-thickness:` (abbrev); enum (auto/from-font) + bare→px.
   ...makeStaticRules("decoration-thickness", constants.decorationThicknessValues, { property: "text-decoration-thickness" }),
@@ -63,8 +62,6 @@ export const decorations: Rule<Theme>[] = [
   // position: `over | under` (combos like `over right` via `[…]`).
   ...makeStaticRules("text-emphasis-position", constants.textEmphasisPositionValues),
   ...makeStaticRules("text-emphasis-skip", constants.textEmphasisSkipValues),
-  ["blinkline", { "text-decoration-line": "blink" }],
-  ["noneline", { "text-decoration-line": "none" }],
   globalValueRule(/^text-align:(.+)$/, "text-align", "text-align:[]"),
   globalValueRule(/^text-align-all:(.+)$/, "text-align-all", "text-align-all:[]"),
   globalValueRule(/^text-group-align:(.+)$/, "text-group-align", "text-group-align:[]"),

@@ -144,11 +144,11 @@ describe("text-decoration-line (text-decoration-line / decoration-line)", () => 
   assertRule("text-decoration-line:underline", "");
   assertRule("decoration:underline", "");
 
-  assertRule("underline", ".underline{text-decoration-line:underline;}");
-  assertRule("overline", ".overline{text-decoration-line:overline;}");
-  assertRule("strikeline", ".strikeline{text-decoration-line:line-through;}");
-  assertRule("blinkline", ".blinkline{text-decoration-line:blink;}");
-  assertRule("noneline", ".noneline{text-decoration-line:none;}");
+  assertRule("underline", "");
+  assertRule("overline", "");
+  assertRule("strikeline", "");
+  assertRule("blinkline", "");
+  assertRule("noneline", "");
   assertRule("blink", "");
   assertRule("none", "");
   assertRule("decoration-line:blinkline", "");

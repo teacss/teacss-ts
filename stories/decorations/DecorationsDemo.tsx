@@ -14,15 +14,14 @@ const decorationsTable = tables.decorations as GeneratedVocabTable;
 const decorationsExampleSourceHint =
   "decoration-line:underline decoration-line:overline decoration-line:strikeline decoration-line:blink decoration-line:spelling-error decoration-line:grammar-error decoration-line:none decoration-color:transparent decoration-color:current decoration-color:black decoration-color:white decoration-style:solid decoration-style:double decoration-style:dotted decoration-style:dashed decoration-style:wavy decoration-thickness:auto decoration-thickness:from-font decoration-skip-ink:auto decoration-skip-ink:none decoration-skip-ink:all decoration-skip-box:none decoration-skip-box:all decoration-skip-self:auto decoration-skip-self:skip-all decoration-skip-self:skip-underline decoration-skip-self:skip-overline decoration-skip-self:skip-line-through decoration-skip-self:no-skip decoration-skip-spaces:none decoration-skip-spaces:all decoration-skip-spaces:start decoration-skip-spaces:end underline-offset:auto underline-position:auto underline-position:under underline-position:left underline-position:right text-emphasis-style:none text-emphasis-style:filled text-emphasis-style:open text-emphasis-style:dot text-emphasis-style:circle text-emphasis-style:double-circle text-emphasis-style:triangle text-emphasis-style:sesame text-emphasis-color:transparent text-emphasis-color:current text-emphasis-color:black text-emphasis-color:white text-emphasis-position:over text-emphasis-position:under text-emphasis-skip:spaces text-emphasis-skip:punctuation text-emphasis-skip:symbols text-emphasis-skip:narrow text-stroke-width:0 text-stroke-width:1 text-stroke-width:2 text-stroke-width:3 text-stroke-width:4 text-stroke-width:5 text-stroke-width:6 text-stroke-width:7 text-stroke-width:8 text-stroke-width:9 text-stroke-color:transparent text-stroke-color:current text-stroke-color:black text-stroke-color:white";
 
-function decorationGuidance(property: string, value: string, className: string): ReactNode {
+function decorationGuidance(property: string, value: string): ReactNode {
   const supportedValue = supportedValueGuidance(property, value);
   if (supportedValue) return supportedValue;
 
   if (property === "text-decoration-line") {
     if (value === "strikeline") return "Draws a line through the text; TeaCSS maps this readable alias to line-through.";
-    if (className === "strikeline") return "Bare shorthand for a line-through decoration.";
-    if (className === "blinkline" || value === "blink") return "The deprecated blink value may remain visually static because conforming browsers may ignore the blinking effect.";
-    if (className === "noneline" || value === "none") return "Removes text decoration lines.";
+    if (value === "blink") return "The deprecated blink value may remain visually static because conforming browsers may ignore the blinking effect.";
+    if (value === "none") return "Removes text decoration lines.";
     if (value === "spelling-error") return "Uses the browser's spelling-error decoration, whose color and style are user-agent defined.";
     if (value === "grammar-error") return "Uses the browser's grammar-error decoration, whose color and style are user-agent defined.";
     if (value === "underline" || value === "overline") return `Draws an ${value} decoration line.`;
@@ -88,6 +87,10 @@ function decorationGuidance(property: string, value: string, className: string):
   return `Sets ${property} to ${value}.`;
 }
 
+function isDecorationLineSupportedForm(row: GeneratedGuidanceRow) {
+  return row.value === "strikeline" || row.value.startsWith("$") || row.value.startsWith("[");
+}
+
 function decorationGeneratedContext(property: string) {
   if ((property.startsWith("text-decoration-") && property !== "text-decoration-line") || property.startsWith("text-underline-")) return "decoration-line:underline";
   if (property === "text-emphasis-color" || property === "text-emphasis-position" || property === "text-emphasis-skip") return "text-emphasis-style:filled";
@@ -128,7 +131,8 @@ function DecorationTextCanvas(props: DecorationCanvasProps) {
     <TextDemoCanvas
       {...props}
       table={decorationsTable}
-      guidance={(value, className) => decorationGuidance(property, value, className)}
+      guidance={(value) => decorationGuidance(property, value)}
+      isSupportedForm={property === "text-decoration-line" ? isDecorationLineSupportedForm : undefined}
       sourceHint={decorationsExampleSourceHint}
       standard
       dataPrefix="decorations"
@@ -176,7 +180,13 @@ function AncestorDecorationSamples({ property, samples }: { property: "text-deco
 
 export function TextDecorationLineDemo() {
   return (
-    <DecorationTextCanvas title="text-decoration-line" intro="Adds decoration lines to the text — verbose or bare forms." property="text-decoration-line" label="decoration-line: / bare shorthands" note="Use prefixed utilities when teaching the CSS property; bare shorthands are compact markup aliases.">
+    <DecorationTextCanvas
+      title="text-decoration-line"
+      intro="Adds a CSS text-decoration-line through the explicit decoration-line: utility prefix."
+      property="text-decoration-line"
+      label="decoration-line:"
+      note="Use CSS keyword values through decoration-line:; strikeline is the TeaCSS value mapped to the standard line-through output."
+    >
       <DemoSection label="decoration-line:underline" note="Draws an underline decoration line.">
         <p className={`decoration-line:underline ${textFrameClassName}`}>underlined</p>
       </DemoSection>
@@ -194,11 +204,6 @@ export function TextDecorationLineDemo() {
       </DemoSection>
       <DemoSection label="decoration-line:blink" note="The deprecated blink value may remain visually static because conforming browsers may ignore the blinking effect.">
         <p className={`decoration-line:blink ${textFrameClassName}`}>deprecated blink decoration</p>
-      </DemoSection>
-      <DemoSection label="underline · strikeline" note="Bare shorthands — same effect without the property prefix.">
-        <p className={textFrameClassName}>
-          <span className="underline">underline</span> · <span className="strikeline">strikeline</span>
-        </p>
       </DemoSection>
     </DecorationTextCanvas>
   );

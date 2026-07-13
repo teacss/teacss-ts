@@ -104,6 +104,18 @@ describe("gen-vocab script", () => {
     expect(offsetClasses.includes("underline-offset:4")).toEqual(true);
   });
 
+  it("keeps strikeline as a prefixed value mapping without bare decoration-line utilities", () => {
+    const rows = tables.decorations["text-decoration-line"];
+    const classes = rows.map((row) => row.class);
+
+    expect(rows.find((row) => row.class === "decoration-line:strikeline")?.css).toEqual("text-decoration-line:line-through;");
+    expect(classes.includes("underline")).toEqual(false);
+    expect(classes.includes("overline")).toEqual(false);
+    expect(classes.includes("strikeline")).toEqual(false);
+    expect(classes.includes("blinkline")).toEqual(false);
+    expect(classes.includes("noneline")).toEqual(false);
+  });
+
   it("distinguishes empty CSS from declarations that exceed the size limit", () => {
     const root = fileURLToPath(new URL("..", import.meta.url));
     const tempDir = mkdtempSync(join(root, "scripts/.tmp-gen-vocab-"));

@@ -92,7 +92,7 @@ TeaCSS spacing 的 family + edge token 一律带 hyphen:`p-t:`、`p-r:`、`m-b:`
 | `line-clamp-3` / `line-clamp-none` | `line-clamp:3` / `line-clamp:none` |
 | `text-left` `text-center` `text-justify` | `text-left` `text-center` `text-justify`(关键字) |
 | `text-red-500` `text-[#333]` | `text-color:red-500` `text-color:[#333]` |
-| `underline` `line-through` `no-underline` `overline` | 同名关键字 |
+| `underline` `line-through` `no-underline` `overline` | `decoration-line:underline` `decoration-line:strikeline` `decoration-line:none` `decoration-line:overline` |
 | `decoration-red-500` / `decoration-2` / `decoration-wavy` | `decoration-color:red-500` / `decoration-thickness:2` / `decoration-style:wavy` |
 | `underline-offset-4` | `underline-offset:4` |
 | `uppercase` `lowercase` `capitalize` `normal-case` | 同名关键字 |
