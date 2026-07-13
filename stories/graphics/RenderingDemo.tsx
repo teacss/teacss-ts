@@ -1,9 +1,9 @@
-import { type ReactNode, useState } from "react";
+import { type ReactNode, useId, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { cssWideGuidanceRows } from "../_shared/cssWideKeywords";
 import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
 import { demoSampleGridClassName, LabeledSample } from "../_shared/DemoPrimitives";
-import type { GeneratedVocabTable } from "../_shared/generatedGuidance";
+import { type GeneratedVocabTable, rowsForGeneratedGuidance, supportedValueGuidance } from "../_shared/generatedGuidance";
 import { type RuleGuidanceRow, type RuleReferenceGroup, ruleFrameClassName } from "../_shared/RuleTokenGallery";
 import { StandardGeneratedDemo } from "../_shared/StandardGeneratedSections";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
@@ -25,6 +25,7 @@ const textFrameClassName = `${frameClassName} m:0 max-w:[220px]`;
 const imageBoxClassName = "w:[96px] h:[96px] bg-size:[100%_100%]";
 const imageResolutionFrameClassName = `${keywordFrameLayoutClassName} align-content:center bg-size:[32px_32px] min-h:[88px]`;
 const graphicsTable = tables.graphics as GeneratedVocabTable;
+const transitionsTable = tables.transitions as GeneratedVocabTable;
 const dynamicRangeFrameClassName = "d:grid gap:2x max-w:[620px] p:3x outline outline-width:1 outline-color:[color-mix(in_oklab,currentColor_13%,transparent)] bg-color:[color-mix(in_oklab,currentColor_3%,transparent)]";
 const dynamicRangeGridClassName = "d:grid grid-columns:[repeat(auto-fit,minmax(min(100%,150px),1fr))] gap:2x";
 const dynamicRangePanelClassName = "p:3x border border-width:1 border-color:[color-mix(in_oklab,currentColor_16%,transparent)]";
@@ -129,7 +130,7 @@ function RenderingCoreExamples({ children, groups }: { children?: ReactNode; gro
   );
 }
 
-function RenderingTokenReference({ anchorPrefix, rows, cssKeywordValues, supportedFormValues = [] }: { anchorPrefix: string; rows: readonly RenderingRow[]; cssKeywordValues: readonly string[]; supportedFormValues?: readonly string[] }) {
+function RenderingTokenReference({ anchorPrefix, rows, cssKeywordValues, supportedFormValues = [] }: { anchorPrefix: string; rows: readonly RuleGuidanceRow[]; cssKeywordValues: readonly string[]; supportedFormValues?: readonly string[] }) {
   const cssKeywordRows = rowsByTokenValue(rows, cssKeywordValues);
   const supportedFormRows = rowsByTokenValue(rows, supportedFormValues);
   const globalKeywordRows = rows.filter((row) => !cssKeywordRows.includes(row) && !supportedFormRows.includes(row));
@@ -532,37 +533,55 @@ export function ImageResolutionDemo() {
 
 function ViewTransitionNameSample({ className, detail, label }: { className: string; detail: ReactNode; label: string }) {
   const [active, setActive] = useState(false);
-  const [runState, setRunState] = useState<"fallback" | "native" | "ready">("ready");
+  const [runState, setRunState] = useState<"fallback" | "native" | "pending" | "ready">("ready");
+  const pendingRef = useRef(false);
+  const subjectId = useId();
 
   const toggle = () => {
+    if (pendingRef.current) return;
+    pendingRef.current = true;
     const host = (typeof document === "undefined" ? null : document) as unknown as ViewTransitionHost | null;
-    const expectedState = typeof host?.startViewTransition === "function" ? "native" : "fallback";
-    const mode = startViewTransition(host, () => {
-      flushSync(() => {
-        setActive((current) => !current);
-        setRunState(expectedState);
-      });
-    });
-
-    if (mode === "fallback" && expectedState === "native") {
-      flushSync(() => setRunState("fallback"));
-    }
+    setRunState("pending");
+    startViewTransition(
+      host,
+      () => {
+        flushSync(() => {
+          setActive((current) => !current);
+        });
+      },
+      (mode) => {
+        pendingRef.current = false;
+        setRunState(mode);
+      },
+    );
   };
 
-  const status = runState === "ready" ? "Ready: this button requests document.startViewTransition()." : runState === "native" ? "Last update used document.startViewTransition()." : "document.startViewTransition() is unavailable or was rejected; the state still changed without transition animation.";
+  const status =
+    runState === "ready"
+      ? "Ready: this button requests document.startViewTransition()."
+      : runState === "pending"
+        ? "Requested document.startViewTransition(); waiting for the transition to finish."
+        : runState === "native"
+          ? "The last document.startViewTransition() transition finished."
+          : "document.startViewTransition() is unavailable or was rejected; the state still changed without transition animation.";
 
   return (
     <LabeledSample label={label} className="flex:[1_1_300px] min-w:0 max-w:full">
       <div className={viewTransitionSampleStackClassName}>
         <div className={viewTransitionStageClassName}>
-          <div className={`${className} ${viewTransitionSubjectClassName} ${active ? "justify-self:end w:2/3 bg-color:pink-100 text-color:pink-900" : "justify-self:start w:1/2 bg-color:teal-100 text-color:teal-900"}`} data-view-transition-name-sample="" data-view-transition-state={active ? "expanded" : "compact"}>
+          <div
+            id={subjectId}
+            className={`${className} ${viewTransitionSubjectClassName} ${active ? "justify-self:end w:2/3 bg-color:pink-100 text-color:pink-900" : "justify-self:start w:1/2 bg-color:teal-100 text-color:teal-900"}`}
+            data-view-transition-name-sample=""
+            data-view-transition-state={active ? "expanded" : "compact"}
+          >
             <strong>{active ? "new state" : "old state"}</strong>
             <span className={viewTransitionDetailClassName}>{detail}</span>
           </div>
         </div>
         <div className={viewTransitionControlClassName}>
-          <button type="button" className={viewTransitionButtonClassName} data-view-transition-trigger="" aria-pressed={active} onClick={toggle}>
-            {active ? "Restore old state" : "Show new state"}
+          <button type="button" className={viewTransitionButtonClassName} data-view-transition-trigger="" aria-expanded={active} aria-controls={subjectId} disabled={runState === "pending"} onClick={toggle}>
+            Toggle view state
           </button>
           <p className={viewTransitionStatusClassName} data-view-transition-api={runState} aria-live="polite">
             {status}
@@ -582,6 +601,18 @@ export function ViewTransitionNameDemo() {
       sample: <ViewTransitionNameSample key="none" label="none" className="view-transition-name:none" detail="none leaves the subject inside the root capture instead of creating an independent group." />,
     },
     {
+      className: "view-transition-name:auto",
+      guidance: "Asks the browser to derive a unique transition name, using the element id when one is present.",
+      css: "view-transition-name:auto;",
+      sample: <ViewTransitionNameSample key="auto" label="auto" className="view-transition-name:auto" detail="auto derives a unique name from the element id when present, allowing matching ids to pair across documents." />,
+    },
+    {
+      className: "view-transition-name:match-element",
+      guidance: "Asks the browser to derive a unique transition name from element identity for a same-document transition.",
+      css: "view-transition-name:match-element;",
+      sample: <ViewTransitionNameSample key="match-element" label="match-element" className="view-transition-name:match-element" detail="match-element derives a unique name from element identity for same-document transitions." />,
+    },
+    {
       className: "view-transition-name:header",
       guidance: "Names the element as the header transition group for the View Transitions API.",
       css: "view-transition-name:header;",
@@ -594,20 +625,28 @@ export function ViewTransitionNameDemo() {
       sample: <ViewTransitionNameSample key="arbitrary" label="[a]" className="view-transition-name:[a]" detail="Bracket syntax emits the custom identifier a for an independent capture." />,
     },
   ];
+  const tokenRows = rowsForGeneratedGuidance(transitionsTable, "view-transition-name", (value) => {
+    if (value === "none") return "Opts the element out of having its own named view transition group.";
+    if (value === "auto") return "Asks the browser to derive a unique name, using the element id when one is present.";
+    if (value === "match-element") return "Asks the browser to derive a unique name from element identity for same-document transitions.";
+    if (value === "header") return "Uses the custom identifier header as the transition name.";
+    return supportedValueGuidance("view-transition-name", value);
+  });
+
   return (
     <DemoCanvasWithReference
       title="view-transition-name"
       intro="View transition name marks an element for independent View Transitions API animation."
-      examplesNote="Core view-transition-name examples: opting out and naming transition groups."
-      reference={<RenderingTokenReference anchorPrefix="rendering-view-transition-name" rows={rows} cssKeywordValues={["none"]} supportedFormValues={["header", "[a]"]} />}
-      referenceNote="CSS keywords and TeaCSS-supported custom-ident forms for view-transition-name."
+      examplesNote="Core view-transition-name examples: opting out, deriving names automatically, and naming transition groups explicitly."
+      reference={<RenderingTokenReference anchorPrefix="rendering-view-transition-name" rows={tokenRows} cssKeywordValues={["none", "auto", "match-element"]} supportedFormValues={["header", "[hero-card]", "$viewTransitionName"]} />}
+      referenceNote="Latest CSS keywords and TeaCSS-supported custom-ident, variable, and global forms for view-transition-name."
     >
       <RenderingCoreExamples
         groups={[
           {
             title: "CSS keywords",
-            note: "none opts an element out of having its own named view transition group.",
-            samples: rowsByTokenValue(rows, ["none"]),
+            note: "none opts out; auto can derive a stable name from an id; match-element derives an identity-based name for same-document transitions.",
+            samples: rowsByTokenValue(rows, ["none", "auto", "match-element"]),
           },
           {
             title: "Supported forms",

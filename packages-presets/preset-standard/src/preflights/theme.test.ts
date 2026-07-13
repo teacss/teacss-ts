@@ -58,9 +58,9 @@ describe("preflightTheme", () => {
   });
 
   it("emits the timing scale as --timing-<key> vars", async () => {
-    // `timing:ease-in` references var(--timing-ease-in); the preflight must define it.
-    const css = await getPreflightCSS({ preflight: true }, { timing: { "ease-in": "cubic-bezier(0.4, 0, 1, 1)", tooltip: "cubic-bezier(0.16, 1, 0.3, 1)" } });
-    expect(css).toBe(":where(:root){--timing-ease-in:cubic-bezier(0.4, 0, 1, 1);--timing-tooltip:cubic-bezier(0.16, 1, 0.3, 1);}");
+    // `timing:accelerate` references var(--timing-accelerate); the preflight must define it.
+    const css = await getPreflightCSS({ preflight: true }, { timing: { accelerate: "cubic-bezier(0.4, 0, 1, 1)", tooltip: "cubic-bezier(0.16, 1, 0.3, 1)" } });
+    expect(css).toEqual(":where(:root){--timing-accelerate:cubic-bezier(0.4, 0, 1, 1);--timing-tooltip:cubic-bezier(0.16, 1, 0.3, 1);}");
   });
 
   it("compiles a DEFAULT theme key to the bare --<group> variable", async () => {

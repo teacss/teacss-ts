@@ -2,6 +2,12 @@ import { escapeSelector } from "@teacss/core";
 import { globalKeywords } from "./constants";
 import { bracketTypeRe, numberRE, numberWithUnitRE, unitOnlyMap, unitOnlyRE } from "./regex";
 
+const cssNumberSource = String.raw`[+-]?(?:\d+|\d*\.\d+)(?:[eE][+-]?\d+)?`;
+const cssNumberRE = new RegExp(`^${cssNumberSource}$`);
+const cssPercentageRE = new RegExp(`^${cssNumberSource}%$`);
+const cssTimeRE = new RegExp(`^(${cssNumberSource})(s|ms)?$`, "i");
+const cssAngleRE = new RegExp(`^(${cssNumberSource})(deg|rad|grad|turn)?$`, "i");
+
 // Not all, but covers most high frequency attributes
 const cssProps = [
   // basic props
@@ -136,6 +142,8 @@ export function positiveInteger(str: string) {
 }
 
 export function customIdent(str: string) {
+  const keyword = str.toLowerCase();
+  if (keyword === "default" || (globalKeywords as readonly string[]).includes(keyword)) return;
   if (/^(?:-?[_A-Za-z]|--[_A-Za-z])[-_A-Za-z0-9]*$/.test(str)) return str;
 }
 
@@ -144,7 +152,7 @@ export function url(str: string) {
 }
 
 export function percent(str: string) {
-  if (str.endsWith("%")) return str;
+  if (cssPercentageRE.test(str)) return str;
   if (numberRE.test(str)) {
     const num = Number.parseFloat(str);
     if (!Number.isNaN(num)) return `${round(num)}%`;
@@ -160,9 +168,14 @@ export function alpha(str: string) {
 export function fraction(str: string) {
   if (!str) return;
   if (str === "full") return "100%";
-  const [left, right] = str.split("/");
-  const num = Number.parseFloat(left) / Number.parseFloat(right);
-  if (!Number.isNaN(num)) {
+  const parts = str.split("/");
+  if (parts.length !== 2) return;
+  const [left, right] = parts;
+  if (!cssNumberRE.test(left) || !cssNumberRE.test(right)) return;
+  const denominator = Number(right);
+  if (denominator === 0) return;
+  const num = Number(left) / denominator;
+  if (Number.isFinite(num)) {
     if (num === 0) return "0";
     return `${round(num * 100)}%`;
   }
@@ -265,22 +278,22 @@ export function cssvar(str: string) {
 }
 
 export function time(str: string) {
-  const match = str.match(/^(-?[0-9.]+)(s|ms)?$/i);
+  const match = str.match(cssTimeRE);
   if (!match) return;
   const [, n, unit] = match;
-  const num = Number.parseFloat(n);
-  if (!Number.isNaN(num)) {
+  const num = Number(n);
+  if (Number.isFinite(num)) {
     if (num === 0 && !unit) return "0s";
     return unit ? `${round(num)}${unit}` : `${round(num)}ms`;
   }
 }
 
 export function degree(str: string) {
-  const match = str.match(/^(-?[0-9.]+)(deg|rad|grad|turn)?$/i);
+  const match = str.match(cssAngleRE);
   if (!match) return;
   const [, n, unit] = match;
-  const num = Number.parseFloat(n);
-  if (!Number.isNaN(num)) {
+  const num = Number(n);
+  if (Number.isFinite(num)) {
     if (num === 0 && !unit) return "0";
     return unit ? `${round(num)}${unit}` : `${round(num)}deg`;
   }

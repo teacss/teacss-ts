@@ -1,7 +1,7 @@
 import type { CSSObject, Rule, RuleContext } from "@teacss/core";
 import { globalKeywords } from "@teacss/rule-helpers";
 import * as constants from "../constants";
-import { h, makeStaticRules, resolveTimingFunction } from "../helpers";
+import { h, makeStaticRules, resolveNonnegativeTime, resolveTimingFunction } from "../helpers";
 import type { Theme } from "../types";
 
 /**
@@ -24,34 +24,49 @@ function resolveAnimation(animation: Theme["animation"], name: string) {
   return { shorthand, keyframes: `@keyframes ${name}${body}`, extra: properties?.[name] as Record<string, string> | undefined };
 }
 
-export const animations: Rule<Theme>[] = [
-  ...makeStaticRules("animation-direction", ["normal", "reverse", "alternate", "alternate-reverse", ...globalKeywords]),
-  // canonical short names (drop trailing -mode/-state); property is the real CSS name.
-  ...makeStaticRules("animation-fill", ["none", "forwards", "backwards", "both", ...globalKeywords], { property: "animation-fill-mode" }),
-  ...makeStaticRules("animation-play", ["paused", "running", ...globalKeywords], { property: "animation-play-state" }),
+const animationRangeNames = ["normal", "cover", "contain", "entry", "exit", "entry-crossing", "exit-crossing", "scroll"] as const;
+const bareLengthPercentageRE = /^-?(?:\d+(?:\.\d+)?|\.\d+)(?:%|px|cm|mm|q|in|pc|pt|em|ex|cap|ch|ic|rem|rex|rcap|rch|ric|lh|rlh|vw|vh|vi|vb|vmin|vmax|svw|svh|svi|svb|svmin|svmax|lvw|lvh|lvi|lvb|lvmin|lvmax|dvw|dvh|dvi|dvb|dvmin|dvmax|cqw|cqh|cqi|cqb|cqmin|cqmax)$/i;
+const numberLiteralRE = /^[+-]?(?:\d+|\d*\.\d+)(?:e[+-]?\d+)?$/i;
 
-  // ── scroll-driven animations ─────────────────────────────────────────────────
-  // animation-composition: `replace | add | accumulate`.
-  ...makeStaticRules("animation-composition", constants.animationCompositionValues),
+function resolveAnimationRange(value: string): string | undefined {
+  return h.bracket.cssvar.global(value) ?? (value === "0" || bareLengthPercentageRE.test(value) || (animationRangeNames as readonly string[]).includes(value) ? value : undefined);
+}
+
+// `animation:<name>` is the primary shorthand rule, not a fallback. Keep it before
+// its longhand rules so explicit longhands are emitted later and remain effective.
+const animationShorthandRule: Rule<Theme> = [
+  /^animation:(.+)$/,
+  ([, v], { theme }: RuleContext<Theme>): (CSSObject | string)[] | CSSObject | undefined => {
+    if (v === "none") return { animation: "none" };
+    // `[…]` / `$var` → raw shorthand, verbatim (no theme expansion, no @keyframes).
+    const raw = h.bracket.cssvar(v);
+    if (raw != null) return { animation: raw };
+    // bare → theme keyframe name → shorthand + on-demand @keyframes.
+    const resolved = resolveAnimation(theme.animation, v);
+    if (!resolved) return;
+    // the trailing raw string is emitted verbatim (a sibling @keyframes block), keyed to this token.
+    return [{ animation: resolved.shorthand, ...resolved.extra }, resolved.keyframes];
+  },
+  { autocomplete: "animation:$animation.keyframes" },
+];
+
+export const animations: Rule<Theme>[] = [
+  animationShorthandRule,
   // animation:<name> — named theme animation → full shorthand (duration/timing/count from the theme)
   // + per-name extra declarations + on-demand @keyframes (emitted only for names used). `animation:none`
   // resets. `animation:[…]` / `animation:$var` are the raw shorthand escape hatch — verbatim, no theme
   // expansion or @keyframes (you supply timing & keyframes yourself) — consistent with `[…]` elsewhere.
-  [
-    /^animation:(.+)$/,
-    ([, v], { theme }: RuleContext<Theme>): (CSSObject | string)[] | CSSObject | undefined => {
-      if (v === "none") return { animation: "none" };
-      // `[…]` / `$var` → raw shorthand, verbatim (no theme expansion, no @keyframes).
-      const raw = h.bracket.cssvar(v);
-      if (raw != null) return { animation: raw };
-      // bare → theme keyframe name → shorthand + on-demand @keyframes.
-      const resolved = resolveAnimation(theme.animation, v);
-      if (!resolved) return;
-      // the trailing raw string is emitted verbatim (a sibling @keyframes block), keyed to this token.
-      return [{ animation: resolved.shorthand, ...resolved.extra }, resolved.keyframes];
-    },
-    { autocomplete: "animation:$animation.keyframes" },
-  ],
+  // Keep shorthand constituents after `animation:` in generated CSS so they
+  // remain effective when authors compose a preset with explicit longhands.
+  ...makeStaticRules("animation-direction", ["normal", "reverse", "alternate", "alternate-reverse", ...globalKeywords]),
+  // canonical short names (drop trailing -mode/-state); property is the real CSS name.
+  ...makeStaticRules("animation-fill", ["none", "forwards", "backwards", "both", ...globalKeywords], { property: "animation-fill-mode" }),
+  ...makeStaticRules("animation-play", ["paused", "running", ...globalKeywords], { property: "animation-play-state" }),
+  // animation-composition: `replace | add | accumulate`.
+  ...makeStaticRules("animation-composition", constants.animationCompositionValues),
+  [/^animation-direction:(.+)$/, ([, v]) => ({ "animation-direction": h.bracket.cssvar.global(v) })],
+  [/^animation-fill:(.+)$/, ([, v]) => ({ "animation-fill-mode": h.bracket.cssvar.global(v) })],
+  [/^animation-play:(.+)$/, ([, v]) => ({ "animation-play-state": h.bracket.cssvar.global(v) })],
   // keyframes:<name> — emit ONLY the `@keyframes <name>{…}` block (no animation shorthand),
   // on-demand from the theme. Pairs with `animation-name:<name>` + the timing longhands when you
   // want to control the timing yourself but still have the named keyframes generated.
@@ -65,9 +80,9 @@ export const animations: Rule<Theme>[] = [
   ],
 
   // animation-name:<value> — the longhand naming which @keyframes to play (any custom-ident; `[…]`/$var).
-  [/^animation-name:(.+)$/, ([, v]) => ({ "animation-name": h.bracket.cssvar(v) ?? v })],
+  [/^animation-name:(.+)$/, ([, v]) => ({ "animation-name": h.bracket.cssvar.none.global.customIdent(v) })],
 
-  [/^animation-duration:(.+)$/, ([, d]) => ({ "animation-duration": h.bracket.cssvar.global.time(d) }), { autocomplete: "animation-duration:<time>" }],
+  [/^animation-duration:(.+)$/, ([, d]) => ({ "animation-duration": resolveNonnegativeTime(d, ["auto"]) }), { autocomplete: "animation-duration:<time>" }],
   [/^animation-delay:(.+)$/, ([, d]) => ({ "animation-delay": h.bracket.cssvar.global.time(d) }), { autocomplete: "animation-delay:<time>" }],
   [
     /^animation-timing:(.+)$/,
@@ -81,16 +96,20 @@ export const animations: Rule<Theme>[] = [
   [
     /^animation-iteration:(.+)$/,
     ([, d]) => {
-      const v = h.bracket.cssvar.global(d) ?? (d === "infinite" || h.number(d) != null ? d : undefined);
+      const raw = h.bracket(d);
+      const indirect = h.cssvar.global(d);
+      const number = h.number(d);
+      const hasNegativeCount = raw?.split(",").some((item) => numberLiteralRE.test(item.trim()) && Number(item.trim()) < 0);
+      const v = raw != null ? (hasNegativeCount ? undefined : raw) : (indirect ?? (d === "infinite" || (number != null && Number(number) >= 0) ? d : undefined));
       if (v != null) return { "animation-iteration-count": v };
     },
     { autocomplete: "animation-iteration:<num>" },
   ],
   [/^animation-composition:(.+)$/, ([, s]) => ({ "animation-composition": h.bracket.cssvar.global(s) }), { autocomplete: "animation-composition:[]" }],
-  // animation-timeline: `auto | none | <dashed-ident> | scroll()/view()` (functions via `[…]`); idents pass through.
-  [/^animation-timeline:(.+)$/, ([, s]) => ({ "animation-timeline": h.bracket.cssvar.global(s) ?? s }), { autocomplete: ["animation-timeline:auto", "animation-timeline:[]"] }],
+  // animation-timeline: `auto | none | <dashed-ident> | scroll()/view()` (functions via `[…]`).
+  [/^animation-timeline:(.+)$/, ([, s]) => ({ "animation-timeline": h.bracket.cssvar.global(s) ?? (s === "auto" || s === "none" || /^--[-_a-zA-Z][-_a-zA-Z0-9]*$/.test(s) ? s : undefined) }), { autocomplete: ["animation-timeline:auto", "animation-timeline:[]"] }],
   // animation-range (+ -start / -end): `normal | <length-percentage> | <range-name> <length-percentage>?` (combos via `[…]`).
-  [/^animation-range:(.+)$/, ([, s]) => ({ "animation-range": h.bracket.cssvar.global(s) ?? s }), { autocomplete: "animation-range:[]" }],
-  [/^animation-range-start:(.+)$/, ([, s]) => ({ "animation-range-start": h.bracket.cssvar.global(s) ?? s }), { autocomplete: "animation-range-start:[]" }],
-  [/^animation-range-end:(.+)$/, ([, s]) => ({ "animation-range-end": h.bracket.cssvar.global(s) ?? s }), { autocomplete: "animation-range-end:[]" }],
+  [/^animation-range:(.+)$/, ([, s]) => ({ "animation-range": resolveAnimationRange(s) }), { autocomplete: "animation-range:[]" }],
+  [/^animation-range-start:(.+)$/, ([, s]) => ({ "animation-range-start": resolveAnimationRange(s) }), { autocomplete: "animation-range-start:[]" }],
+  [/^animation-range-end:(.+)$/, ([, s]) => ({ "animation-range-end": resolveAnimationRange(s) }), { autocomplete: "animation-range-end:[]" }],
 ];

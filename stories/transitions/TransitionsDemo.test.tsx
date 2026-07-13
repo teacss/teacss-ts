@@ -12,6 +12,7 @@ describe("TransitionBehaviorDemo", () => {
     expect(html.includes("d:none@group-focus-within")).toEqual(true);
     expect(html.includes("d:none@hover")).toEqual(false);
     expect(/<button[^>]*data-transition-trigger=""[^>]*style=/.test(html)).toEqual(false);
+    expect(html.includes("transition-behavior:allow-discrete")).toEqual(true);
   });
 });
 
@@ -19,11 +20,46 @@ describe("basic Transition demos", () => {
   it("uses keyboard-operable TeaCSS controls without inline presentation", () => {
     const html = [<TransitionDemo key="transition" />, <TransitionPropertyDemo key="property" />, <TransitionTimingFunctionDemo key="timing" />, <TransitionDurationDemo key="duration" />, <TransitionDelayDemo key="delay" />].map((demo) => renderToStaticMarkup(demo)).join("");
 
-    expect(html.match(/data-transition-sample=""/g)?.length).toEqual(24);
-    expect(html.match(/<button(?=[^>]*data-transition-sample="")(?=[^>]*type="button")[^>]*>/g)?.length).toEqual(24);
-    expect(html.includes("@focus-visible")).toEqual(true);
+    expect(html.match(/data-transition-sample=""/g)?.length).toEqual(28);
+    expect(html.match(/data-transition-comparison=""/g)?.length).toEqual(5);
+    expect(html.match(/data-transition-comparison-toggle=""/g)?.length).toEqual(5);
+    expect(html.match(/<button(?=[^>]*data-transition-sample="")(?=[^>]*aria-pressed="false")[^>]*>/g)?.length).toEqual(28);
+    expect(html.match(/data-transition-active-class=/g)?.length).toEqual(28);
+    expect(html.match(/>Toggle comparison<\/button>/g)?.length).toEqual(5);
+    expect(html.includes("Reset comparison")).toEqual(false);
+    expect(html.includes("@focus-visible")).toEqual(false);
     expect(html.includes("transition-duration:0@motion-reduce")).toEqual(true);
+    expect(html.includes("transition-delay:0@motion-reduce")).toEqual(true);
     expect(html.includes("style=")).toEqual(false);
+  });
+
+  it("describes transition as a TeaCSS preset instead of the complete CSS shorthand", () => {
+    const html = renderToStaticMarkup(<TransitionDemo />);
+
+    expect(html.includes("TeaCSS transition preset")).toEqual(true);
+    expect(html.includes("The transition shorthand")).toEqual(false);
+  });
+
+  it("gives active color states explicit priority over their base color", () => {
+    const transitionHtml = renderToStaticMarkup(<TransitionDemo />);
+    const propertyHtml = renderToStaticMarkup(<TransitionPropertyDemo />);
+
+    expect(transitionHtml.includes('data-transition-active-class="bg-color:green-600!"')).toEqual(true);
+    expect(propertyHtml.includes('data-transition-active-class="bg-color:pink-500!"')).toEqual(true);
+  });
+
+  it("describes timing keywords, theme curves, and indirect forms accurately", () => {
+    const html = renderToStaticMarkup(<TransitionTimingFunctionDemo />);
+
+    expect(html.includes("Jumps to the end state at the end of the duration.")).toEqual(true);
+    expect(html.includes("Uses the accelerating theme curve through --timing-accelerate.")).toEqual(true);
+    expect(html.includes("Uses an explicit CSS easing function from bracket syntax.")).toEqual(true);
+    expect(html.includes("Reads transition-timing-function from a value-side CSS variable.")).toEqual(true);
+    expect(html.includes('data-reference-group="theme-tokens"')).toEqual(true);
+    expect(html.includes("transition-timing:accelerate")).toEqual(true);
+    expect(html.includes("transition-timing:decelerate")).toEqual(true);
+    expect(html.includes("transition-timing:smooth")).toEqual(true);
+    expect(html.includes("transition-timing:tooltip")).toEqual(true);
   });
 });
 
@@ -38,6 +74,10 @@ describe("View Transition demos", () => {
     expect(html.includes("document.startViewTransition()")).toEqual(true);
     expect(html.includes("element.startViewTransition()")).toEqual(true);
     expect(html.includes('data-support="browser-gated"')).toEqual(true);
+    expect(html.match(/aria-expanded="false"/g)?.length).toEqual(2);
+    expect(html.match(/aria-controls=/g)?.length).toEqual(2);
+    expect(html.includes('aria-pressed="false"')).toEqual(false);
+    expect(html.match(/>Toggle panel state<\/button>/g)?.length).toEqual(2);
   });
 
   it("gives every transition class a capture name before presenting it as a styling hook", () => {

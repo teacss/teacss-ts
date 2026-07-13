@@ -278,9 +278,9 @@ export const animationValues = ["none", "spin", "ping", "pulse", "bounce"] as co
 export const backfaceVisibilityValues = ["visible", "hidden", ...globalKeywords] as const;
 export const perspectiveValues = ["none", "0", "800", "1.5", "800px", "2rem", "[800px]", "[calc(100px_+_1rem)]", "$perspective", ...globalKeywords] as const;
 export const transformOriginValues = [...placementKeywords, ...globalKeywords] as const;
-export const transformStyleValues = ["flat", "3d"] as const;
+export const transformStyleValues = ["flat", "3d", ...globalKeywords] as const;
 export const transformValues = ["none"] as const;
-export const transformBoxValues = ["border", "content", "fill", "stroke", "view"] as const;
+export const transformBoxValues = ["border", "content", "fill", "stroke", "view", ...globalKeywords] as const;
 export const rotateValues = ["none", "0", "45", "90", "180", "270", "360", "-45", "-90", "-180", "-270", "-360"] as const;
 export const scaleValues = ["none"] as const;
 export const translateValues = ["full"] as const;
@@ -288,14 +288,14 @@ export const translateValues = ["full"] as const;
 // transitions
 export const transitionPropertyValues = ["none", "all", "colors", "opacity", "shadow", "transform", ...globalKeywords] as const;
 export const transitionDurationValues = ["initial"] as const;
-export const transitionBehaviorValues = ["normal", "discrete", ...globalKeywords] as const;
+export const transitionBehaviorValues = ["normal", "allow-discrete", ...globalKeywords] as const;
 // Bare easing keywords accepted by `timing:` / `animation-timing:` (besides theme curves,
 // brackets, cssvars, and globals). Functions like `steps()` / `cubic-bezier()` use `[…]`.
 export const easingKeywords = ["linear", "ease", "ease-in", "ease-out", "ease-in-out", "step-start", "step-end"] as const;
 
 // interactivity
 // biome-ignore format: display-array-line-length: display array has many values
-export const appearanceValues = ["none", "auto", "base", "base-select", "textfield", "menulist-button", "button", "searchfield", "textarea", "push-button", "slider-horizontal", "checkbox", "radio", "square-button", "menulist", "listbox", "meter", "progress-bar", ...globalKeywords] as const;
+export const appearanceValues = ["none", "auto", "base", "base-select", "textfield", "menulist-button", "button", "searchfield", "textarea", "checkbox", "radio", "menulist", "listbox", "meter", "progress-bar", ...globalKeywords] as const;
 export const colorSchemeValues = ["normal", "dark", "light", "light-dark", "dark-light", "only-dark", "only-light", ...globalKeywords] as const;
 // biome-ignore format: display-array-line-length: display array has many values
 export const cursorValues = ["auto", "default", "none", "context-menu", "help", "pointer", "progress", "wait", "cell", "crosshair", "text", "vertical-text", "alias", "copy", "move", "no-drop", "not-allowed","grab", "grabbing", "all-scroll", "col-resize", "row-resize", "n-resize", "e-resize", "s-resize", "w-resize", "ne-resize", "nw-resize", "se-resize", "sw-resize", "ew-resize", "ns-resize", "nesw-resize", "nwse-resize", "zoom-in", "zoom-out", ...globalKeywords] as const;
@@ -310,7 +310,6 @@ export const scrollSnapStrictnessValues = ["proximity", "mandatory"] as const;
 export const scrollSnapTypeValues = ["none", "x", "y", "both", "block", "inline", "x-mandatory", "y-mandatory", "both-mandatory", "block-mandatory", "inline-mandatory", "x-proximity", "y-proximity", "both-proximity", "block-proximity", "inline-proximity", ...globalKeywords] as const;
 export const touchActionValues = ["auto", "none", "pan-x", "pan-y", "pan-left", "pan-right", "pan-up", "pan-down", "pinch-zoom", "manipulation", ...globalKeywords] as const;
 export const userSelectValues = ["auto", "text", "none", "contain", "all", ...globalKeywords] as const;
-export const userDragValues = ["auto", "element", "none", ...globalKeywords] as const;
 export const willChangeValues = ["auto", "scroll", "contents", "transform", ...globalKeywords] as const;
 export const containValues = ["none", "strict", "content", "size", "inline-size", "layout", "style", "paint", ...globalKeywords] as const;
 

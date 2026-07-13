@@ -169,9 +169,9 @@ TeaCSS spacing 的 family + edge token 一律带 hyphen:`p-t:`、`p-r:`、`m-b:`
 
 | Tailwind | TeaCSS |
 | --- | --- |
-| `transition` `transition-colors` `transition-none` | `transition:DEFAULT` `transition:colors` `transition:none` |
+| `transition` `transition-colors` `transition-none` | `transition` `transition:colors` `transition:none` |
 | `duration-200` `duration-[120ms]` | `transition-duration:200` `transition-duration:[120ms]` |
-| `ease-in-out` `ease-[...]` | `ease:in-out` `ease:[...]` |
+| `ease-in-out` `ease-[...]` | `transition-timing:ease-in-out` `transition-timing:[...]` |
 | `delay-150` | `transition-delay:150` |
 | `animate-spin` `animate-pulse` `animate-none` `animate-[...]` | `animation:spin` `animation:pulse` `animation:none`(裸名按需发 `@keyframes`)· `animation:[...]`(raw,逐字) |
 

@@ -5315,6 +5315,13 @@ Group order:
 | 名称 | 结果 |
 |---|---|
 | `transform:none` | `transform:none;` |
+| `transform:[translateX(6px)_rotate(12deg)_scale(1.1)]` | `transform:translateX(6px) rotate(12deg) scale(1.1);` |
+| `transform:$transform` | `transform:var(--transform);` |
+| `transform:inherit` | `transform:inherit;` |
+| `transform:initial` | `transform:initial;` |
+| `transform:revert` | `transform:revert;` |
+| `transform:revert-layer` | `transform:revert-layer;` |
+| `transform:unset` | `transform:unset;` |
 
 ### transform-origin
 
@@ -5329,7 +5336,7 @@ Group order:
 | `transform-origin:top-right` | `transform-origin:top right;` |
 | `transform-origin:bottom-left` | `transform-origin:bottom left;` |
 | `transform-origin:bottom-right` | `transform-origin:bottom right;` |
-| … | Storybook 展示剩余 5 条生成示例 |
+| … | Storybook 展示剩余 7 条生成示例 |
 
 ### transform-box
 
@@ -5340,6 +5347,11 @@ Group order:
 | `transform-box:fill` | `transform-box:fill-box;` |
 | `transform-box:stroke` | `transform-box:stroke-box;` |
 | `transform-box:view` | `transform-box:view-box;` |
+| `transform-box:inherit` | `transform-box:inherit;` |
+| `transform-box:initial` | `transform-box:initial;` |
+| `transform-box:revert` | `transform-box:revert;` |
+| `transform-box:revert-layer` | `transform-box:revert-layer;` |
+| … | Storybook 展示剩余 3 条生成示例 |
 
 ### transform-style
 
@@ -5347,12 +5359,28 @@ Group order:
 |---|---|
 | `transform-style:flat` | `transform-style:flat;` |
 | `transform-style:3d` | `transform-style:preserve-3d;` |
+| `transform-style:inherit` | `transform-style:inherit;` |
+| `transform-style:initial` | `transform-style:initial;` |
+| `transform-style:revert` | `transform-style:revert;` |
+| `transform-style:revert-layer` | `transform-style:revert-layer;` |
+| `transform-style:unset` | `transform-style:unset;` |
+| `transform-style:[preserve-3d]` | `transform-style:preserve-3d;` |
+| `transform-style:$transformStyle` | `transform-style:var(--transformStyle);` |
 
 ### translate
 
 | 名称 | 结果 |
 |---|---|
-| `translate:full` | `--T-translate-x:100%;--T-translate-y:100%;translate:var(--T-translate-x, 0) var(--T-translate-y, 0) var(--T-translate-z, 0);` |
+| `translate:full` | `--T-translate-x:100%;translate:var(--T-translate-x, 0) var(--T-translate-y, 0) var(--T-translate-z, 0);` |
+| `translate:none` | `translate:none;` |
+| `translate:1` | `--T-translate-x:calc(var(--spacing) * 1);translate:var(--T-translate-x, 0) var(--T-translate-y, 0) var(--T-translate-z, 0);` |
+| `translate:1/2` | `--T-translate-x:50%;translate:var(--T-translate-x, 0) var(--T-translate-y, 0) var(--T-translate-z, 0);` |
+| `translate:[8px_4px]` | `--T-translate-x:8px;--T-translate-y:4px;translate:var(--T-translate-x, 0) var(--T-translate-y, 0) var(--T-translate-z, 0);` |
+| `translate:[8px_4px_2px]` | `--T-translate-x:8px;--T-translate-y:4px;--T-translate-z:2px;translate:var(--T-translate-x, 0) var(--T-translate-y, 0) var(--T-translate-z, 0);` |
+| `translate:$translate` | `translate:var(--translate);` |
+| `translate:inherit` | `translate:inherit;` |
+| `translate:initial` | `translate:initial;` |
+| … | Storybook 展示剩余 3 条生成示例 |
 
 ### translate-x
 
@@ -5362,7 +5390,10 @@ Group order:
 | `translate-x:2` | `--T-translate-x:calc(var(--spacing) * 2);translate:var(--T-translate-x, 0) var(--T-translate-y, 0) var(--T-translate-z, 0);` |
 | `translate-x:4` | `--T-translate-x:calc(var(--spacing) * 4);translate:var(--T-translate-x, 0) var(--T-translate-y, 0) var(--T-translate-z, 0);` |
 | `translate-x:8` | `--T-translate-x:calc(var(--spacing) * 8);translate:var(--T-translate-x, 0) var(--T-translate-y, 0) var(--T-translate-z, 0);` |
+| `translate-x:1/2` | `--T-translate-x:50%;translate:var(--T-translate-x, 0) var(--T-translate-y, 0) var(--T-translate-z, 0);` |
 | `translate-x:full` | `--T-translate-x:100%;translate:var(--T-translate-x, 0) var(--T-translate-y, 0) var(--T-translate-z, 0);` |
+| `translate-x:[12px]` | `--T-translate-x:12px;translate:var(--T-translate-x, 0) var(--T-translate-y, 0) var(--T-translate-z, 0);` |
+| `translate-x:$translateX` | `--T-translate-x:var(--translateX);translate:var(--T-translate-x, 0) var(--T-translate-y, 0) var(--T-translate-z, 0);` |
 
 ### translate-y
 
@@ -5372,7 +5403,10 @@ Group order:
 | `translate-y:2` | `--T-translate-y:calc(var(--spacing) * 2);translate:var(--T-translate-x, 0) var(--T-translate-y, 0) var(--T-translate-z, 0);` |
 | `translate-y:4` | `--T-translate-y:calc(var(--spacing) * 4);translate:var(--T-translate-x, 0) var(--T-translate-y, 0) var(--T-translate-z, 0);` |
 | `translate-y:8` | `--T-translate-y:calc(var(--spacing) * 8);translate:var(--T-translate-x, 0) var(--T-translate-y, 0) var(--T-translate-z, 0);` |
+| `translate-y:1/2` | `--T-translate-y:50%;translate:var(--T-translate-x, 0) var(--T-translate-y, 0) var(--T-translate-z, 0);` |
 | `translate-y:full` | `--T-translate-y:100%;translate:var(--T-translate-x, 0) var(--T-translate-y, 0) var(--T-translate-z, 0);` |
+| `translate-y:[12px]` | `--T-translate-y:12px;translate:var(--T-translate-x, 0) var(--T-translate-y, 0) var(--T-translate-z, 0);` |
+| `translate-y:$translateY` | `--T-translate-y:var(--translateY);translate:var(--T-translate-x, 0) var(--T-translate-y, 0) var(--T-translate-z, 0);` |
 
 ### translate-z
 
@@ -5382,13 +5416,24 @@ Group order:
 | `translate-z:2` | `--T-translate-z:calc(var(--spacing) * 2);translate:var(--T-translate-x, 0) var(--T-translate-y, 0) var(--T-translate-z, 0);` |
 | `translate-z:4` | `--T-translate-z:calc(var(--spacing) * 4);translate:var(--T-translate-x, 0) var(--T-translate-y, 0) var(--T-translate-z, 0);` |
 | `translate-z:8` | `--T-translate-z:calc(var(--spacing) * 8);translate:var(--T-translate-x, 0) var(--T-translate-y, 0) var(--T-translate-z, 0);` |
-| `translate-z:full` | `--T-translate-z:100%;translate:var(--T-translate-x, 0) var(--T-translate-y, 0) var(--T-translate-z, 0);` |
+| `translate-z:[12px]` | `--T-translate-z:12px;translate:var(--T-translate-x, 0) var(--T-translate-y, 0) var(--T-translate-z, 0);` |
+| `translate-z:[-12px]` | `--T-translate-z:-12px;translate:var(--T-translate-x, 0) var(--T-translate-y, 0) var(--T-translate-z, 0);` |
+| `translate-z:$translateZ` | `--T-translate-z:var(--translateZ);translate:var(--T-translate-x, 0) var(--T-translate-y, 0) var(--T-translate-z, 0);` |
 
 ### scale
 
 | 名称 | 结果 |
 |---|---|
 | `scale:none` | `scale:none;` |
+| `scale:50` | `--T-scale-x:50%;--T-scale-y:50%;scale:var(--T-scale-x, 1) var(--T-scale-y, 1) var(--T-scale-z, 1);` |
+| `scale:100` | `--T-scale-x:100%;--T-scale-y:100%;scale:var(--T-scale-x, 1) var(--T-scale-y, 1) var(--T-scale-z, 1);` |
+| `scale:150` | `--T-scale-x:150%;--T-scale-y:150%;scale:var(--T-scale-x, 1) var(--T-scale-y, 1) var(--T-scale-z, 1);` |
+| `scale:1/2` | `--T-scale-x:50%;--T-scale-y:50%;scale:var(--T-scale-x, 1) var(--T-scale-y, 1) var(--T-scale-z, 1);` |
+| `scale:[1.25]` | `--T-scale-x:1.25;--T-scale-y:1.25;scale:var(--T-scale-x, 1) var(--T-scale-y, 1) var(--T-scale-z, 1);` |
+| `scale:[1.25_0.75]` | `--T-scale-x:1.25;--T-scale-y:0.75;scale:var(--T-scale-x, 1) var(--T-scale-y, 1) var(--T-scale-z, 1);` |
+| `scale:[1.25_0.75_1]` | `--T-scale-x:1.25;--T-scale-y:0.75;--T-scale-z:1;scale:var(--T-scale-x, 1) var(--T-scale-y, 1) var(--T-scale-z, 1);` |
+| `scale:$scale` | `scale:var(--scale);` |
+| … | Storybook 展示剩余 5 条生成示例 |
 
 ### scale-x
 
@@ -5400,6 +5445,9 @@ Group order:
 | `scale-x:100` | `--T-scale-x:100%;scale:var(--T-scale-x, 1) var(--T-scale-y, 1) var(--T-scale-z, 1);` |
 | `scale-x:110` | `--T-scale-x:110%;scale:var(--T-scale-x, 1) var(--T-scale-y, 1) var(--T-scale-z, 1);` |
 | `scale-x:125` | `--T-scale-x:125%;scale:var(--T-scale-x, 1) var(--T-scale-y, 1) var(--T-scale-z, 1);` |
+| `scale-x:1/2` | `--T-scale-x:50%;scale:var(--T-scale-x, 1) var(--T-scale-y, 1) var(--T-scale-z, 1);` |
+| `scale-x:[1.25]` | `--T-scale-x:1.25;scale:var(--T-scale-x, 1) var(--T-scale-y, 1) var(--T-scale-z, 1);` |
+| `scale-x:$scaleX` | `--T-scale-x:var(--scaleX);scale:var(--T-scale-x, 1) var(--T-scale-y, 1) var(--T-scale-z, 1);` |
 
 ### scale-y
 
@@ -5411,6 +5459,9 @@ Group order:
 | `scale-y:100` | `--T-scale-y:100%;scale:var(--T-scale-x, 1) var(--T-scale-y, 1) var(--T-scale-z, 1);` |
 | `scale-y:110` | `--T-scale-y:110%;scale:var(--T-scale-x, 1) var(--T-scale-y, 1) var(--T-scale-z, 1);` |
 | `scale-y:125` | `--T-scale-y:125%;scale:var(--T-scale-x, 1) var(--T-scale-y, 1) var(--T-scale-z, 1);` |
+| `scale-y:1/2` | `--T-scale-y:50%;scale:var(--T-scale-x, 1) var(--T-scale-y, 1) var(--T-scale-z, 1);` |
+| `scale-y:[1.25]` | `--T-scale-y:1.25;scale:var(--T-scale-x, 1) var(--T-scale-y, 1) var(--T-scale-z, 1);` |
+| `scale-y:$scaleY` | `--T-scale-y:var(--scaleY);scale:var(--T-scale-x, 1) var(--T-scale-y, 1) var(--T-scale-z, 1);` |
 
 ### scale-z
 
@@ -5422,6 +5473,9 @@ Group order:
 | `scale-z:100` | `--T-scale-z:100%;scale:var(--T-scale-x, 1) var(--T-scale-y, 1) var(--T-scale-z, 1);` |
 | `scale-z:110` | `--T-scale-z:110%;scale:var(--T-scale-x, 1) var(--T-scale-y, 1) var(--T-scale-z, 1);` |
 | `scale-z:125` | `--T-scale-z:125%;scale:var(--T-scale-x, 1) var(--T-scale-y, 1) var(--T-scale-z, 1);` |
+| `scale-z:1/2` | `--T-scale-z:50%;scale:var(--T-scale-x, 1) var(--T-scale-y, 1) var(--T-scale-z, 1);` |
+| `scale-z:[1.25]` | `--T-scale-z:1.25;scale:var(--T-scale-x, 1) var(--T-scale-y, 1) var(--T-scale-z, 1);` |
+| `scale-z:$scaleZ` | `--T-scale-z:var(--scaleZ);scale:var(--T-scale-x, 1) var(--T-scale-y, 1) var(--T-scale-z, 1);` |
 
 ### rotate
 
@@ -5436,61 +5490,73 @@ Group order:
 | `rotate:360` | `rotate:360deg;` |
 | `rotate:-45` | `rotate:-45deg;` |
 | `rotate:-90` | `rotate:-90deg;` |
-| … | Storybook 展示剩余 3 条生成示例 |
+| … | Storybook 展示剩余 11 条生成示例 |
 
 ### rotate-x
 
 | 名称 | 结果 |
 |---|---|
-| `rotate-x:45` | `--T-rotate-x:rotateX(45deg);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew-x,) var(--T-skew-y,);` |
-| `rotate-x:90` | `--T-rotate-x:rotateX(90deg);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew-x,) var(--T-skew-y,);` |
-| `rotate-x:180` | `--T-rotate-x:rotateX(180deg);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew-x,) var(--T-skew-y,);` |
-| `rotate-x:270` | `--T-rotate-x:rotateX(270deg);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew-x,) var(--T-skew-y,);` |
+| `rotate-x:45` | `--T-rotate-x:rotateX(45deg);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew,) var(--T-skew-x,) var(--T-skew-y,);` |
+| `rotate-x:90` | `--T-rotate-x:rotateX(90deg);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew,) var(--T-skew-x,) var(--T-skew-y,);` |
+| `rotate-x:180` | `--T-rotate-x:rotateX(180deg);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew,) var(--T-skew-x,) var(--T-skew-y,);` |
+| `rotate-x:270` | `--T-rotate-x:rotateX(270deg);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew,) var(--T-skew-x,) var(--T-skew-y,);` |
+| `rotate-x:[0.5turn]` | `--T-rotate-x:rotateX(0.5turn);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew,) var(--T-skew-x,) var(--T-skew-y,);` |
+| `rotate-x:$rotateX` | `--T-rotate-x:rotateX(var(--rotateX));transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew,) var(--T-skew-x,) var(--T-skew-y,);` |
 
 ### rotate-y
 
 | 名称 | 结果 |
 |---|---|
-| `rotate-y:45` | `--T-rotate-y:rotateY(45deg);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew-x,) var(--T-skew-y,);` |
-| `rotate-y:90` | `--T-rotate-y:rotateY(90deg);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew-x,) var(--T-skew-y,);` |
-| `rotate-y:180` | `--T-rotate-y:rotateY(180deg);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew-x,) var(--T-skew-y,);` |
-| `rotate-y:270` | `--T-rotate-y:rotateY(270deg);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew-x,) var(--T-skew-y,);` |
+| `rotate-y:45` | `--T-rotate-y:rotateY(45deg);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew,) var(--T-skew-x,) var(--T-skew-y,);` |
+| `rotate-y:90` | `--T-rotate-y:rotateY(90deg);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew,) var(--T-skew-x,) var(--T-skew-y,);` |
+| `rotate-y:180` | `--T-rotate-y:rotateY(180deg);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew,) var(--T-skew-x,) var(--T-skew-y,);` |
+| `rotate-y:270` | `--T-rotate-y:rotateY(270deg);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew,) var(--T-skew-x,) var(--T-skew-y,);` |
+| `rotate-y:[0.5turn]` | `--T-rotate-y:rotateY(0.5turn);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew,) var(--T-skew-x,) var(--T-skew-y,);` |
+| `rotate-y:$rotateY` | `--T-rotate-y:rotateY(var(--rotateY));transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew,) var(--T-skew-x,) var(--T-skew-y,);` |
 
 ### rotate-z
 
 | 名称 | 结果 |
 |---|---|
-| `rotate-z:45` | `--T-rotate-z:rotateZ(45deg);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew-x,) var(--T-skew-y,);` |
-| `rotate-z:90` | `--T-rotate-z:rotateZ(90deg);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew-x,) var(--T-skew-y,);` |
-| `rotate-z:180` | `--T-rotate-z:rotateZ(180deg);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew-x,) var(--T-skew-y,);` |
-| `rotate-z:270` | `--T-rotate-z:rotateZ(270deg);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew-x,) var(--T-skew-y,);` |
+| `rotate-z:45` | `--T-rotate-z:rotateZ(45deg);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew,) var(--T-skew-x,) var(--T-skew-y,);` |
+| `rotate-z:90` | `--T-rotate-z:rotateZ(90deg);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew,) var(--T-skew-x,) var(--T-skew-y,);` |
+| `rotate-z:180` | `--T-rotate-z:rotateZ(180deg);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew,) var(--T-skew-x,) var(--T-skew-y,);` |
+| `rotate-z:270` | `--T-rotate-z:rotateZ(270deg);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew,) var(--T-skew-x,) var(--T-skew-y,);` |
+| `rotate-z:[0.5turn]` | `--T-rotate-z:rotateZ(0.5turn);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew,) var(--T-skew-x,) var(--T-skew-y,);` |
+| `rotate-z:$rotateZ` | `--T-rotate-z:rotateZ(var(--rotateZ));transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew,) var(--T-skew-x,) var(--T-skew-y,);` |
 
 ### skew
 
 | 名称 | 结果 |
 |---|---|
-| `skew:3` | `--T-skew-x:skewX(3deg);--T-skew-y:skewY(3deg);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew-x,) var(--T-skew-y,);` |
-| `skew:6` | `--T-skew-x:skewX(6deg);--T-skew-y:skewY(6deg);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew-x,) var(--T-skew-y,);` |
-| `skew:12` | `--T-skew-x:skewX(12deg);--T-skew-y:skewY(12deg);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew-x,) var(--T-skew-y,);` |
-| `skew:45` | `--T-skew-x:skewX(45deg);--T-skew-y:skewY(45deg);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew-x,) var(--T-skew-y,);` |
+| `skew:3` | `--T-skew:skew(3deg);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew,) var(--T-skew-x,) var(--T-skew-y,);` |
+| `skew:6` | `--T-skew:skew(6deg);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew,) var(--T-skew-x,) var(--T-skew-y,);` |
+| `skew:12` | `--T-skew:skew(12deg);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew,) var(--T-skew-x,) var(--T-skew-y,);` |
+| `skew:45` | `--T-skew:skew(45deg);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew,) var(--T-skew-x,) var(--T-skew-y,);` |
+| `skew:[12deg_6deg]` | `--T-skew:skew(12deg, 6deg);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew,) var(--T-skew-x,) var(--T-skew-y,);` |
+| `skew:$skew` | `--T-skew:skew(var(--skew));transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew,) var(--T-skew-x,) var(--T-skew-y,);` |
 
 ### skew-x
 
 | 名称 | 结果 |
 |---|---|
-| `skew-x:3` | `--T-skew-x:skewX(3deg);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew-x,) var(--T-skew-y,);` |
-| `skew-x:6` | `--T-skew-x:skewX(6deg);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew-x,) var(--T-skew-y,);` |
-| `skew-x:12` | `--T-skew-x:skewX(12deg);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew-x,) var(--T-skew-y,);` |
-| `skew-x:45` | `--T-skew-x:skewX(45deg);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew-x,) var(--T-skew-y,);` |
+| `skew-x:3` | `--T-skew-x:skewX(3deg);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew,) var(--T-skew-x,) var(--T-skew-y,);` |
+| `skew-x:6` | `--T-skew-x:skewX(6deg);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew,) var(--T-skew-x,) var(--T-skew-y,);` |
+| `skew-x:12` | `--T-skew-x:skewX(12deg);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew,) var(--T-skew-x,) var(--T-skew-y,);` |
+| `skew-x:45` | `--T-skew-x:skewX(45deg);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew,) var(--T-skew-x,) var(--T-skew-y,);` |
+| `skew-x:[0.5turn]` | `--T-skew-x:skewX(0.5turn);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew,) var(--T-skew-x,) var(--T-skew-y,);` |
+| `skew-x:$skewX` | `--T-skew-x:skewX(var(--skewX));transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew,) var(--T-skew-x,) var(--T-skew-y,);` |
 
 ### skew-y
 
 | 名称 | 结果 |
 |---|---|
-| `skew-y:3` | `--T-skew-y:skewY(3deg);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew-x,) var(--T-skew-y,);` |
-| `skew-y:6` | `--T-skew-y:skewY(6deg);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew-x,) var(--T-skew-y,);` |
-| `skew-y:12` | `--T-skew-y:skewY(12deg);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew-x,) var(--T-skew-y,);` |
-| `skew-y:45` | `--T-skew-y:skewY(45deg);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew-x,) var(--T-skew-y,);` |
+| `skew-y:3` | `--T-skew-y:skewY(3deg);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew,) var(--T-skew-x,) var(--T-skew-y,);` |
+| `skew-y:6` | `--T-skew-y:skewY(6deg);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew,) var(--T-skew-x,) var(--T-skew-y,);` |
+| `skew-y:12` | `--T-skew-y:skewY(12deg);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew,) var(--T-skew-x,) var(--T-skew-y,);` |
+| `skew-y:45` | `--T-skew-y:skewY(45deg);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew,) var(--T-skew-x,) var(--T-skew-y,);` |
+| `skew-y:[0.5turn]` | `--T-skew-y:skewY(0.5turn);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew,) var(--T-skew-x,) var(--T-skew-y,);` |
+| `skew-y:$skewY` | `--T-skew-y:skewY(var(--skewY));transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew,) var(--T-skew-x,) var(--T-skew-y,);` |
 
 ### perspective
 
@@ -5520,7 +5586,7 @@ Group order:
 | `perspective-origin:top-right` | `perspective-origin:top right;` |
 | `perspective-origin:bottom-left` | `perspective-origin:bottom left;` |
 | `perspective-origin:bottom-right` | `perspective-origin:bottom right;` |
-| … | Storybook 展示剩余 5 条生成示例 |
+| … | Storybook 展示剩余 7 条生成示例 |
 
 ### backface-visibility
 
@@ -5533,15 +5599,23 @@ Group order:
 | `backface-vis:revert` | `backface-visibility:revert;` |
 | `backface-vis:revert-layer` | `backface-visibility:revert-layer;` |
 | `backface-vis:unset` | `backface-visibility:unset;` |
+| `backface-vis:[visible]` | `backface-visibility:visible;` |
+| `backface-vis:$backfaceVisibility` | `backface-visibility:var(--backfaceVisibility);` |
 
 ### zoom
 
 | 名称 | 结果 |
 |---|---|
-| `zoom:50` | `zoom:50%;` |
-| `zoom:100` | `zoom:100%;` |
-| `zoom:150` | `zoom:150%;` |
-| `zoom:200` | `zoom:200%;` |
+| `zoom:0.5` | `zoom:0.5;` |
+| `zoom:1` | `zoom:1;` |
+| `zoom:1.5` | `zoom:1.5;` |
+| `zoom:2` | `zoom:2;` |
+| `zoom:50%` | `zoom:50%;` |
+| `zoom:100%` | `zoom:100%;` |
+| `zoom:150%` | `zoom:150%;` |
+| `zoom:200%` | `zoom:200%;` |
+| `zoom:[calc(1_+_0.25)]` | `zoom:calc(1 + 0.25);` |
+| … | Storybook 展示剩余 6 条生成示例 |
 
 ## motions
 
@@ -5595,6 +5669,12 @@ Group order:
 | 名称 | 结果 |
 |---|---|
 | `transition` | `transition-property:color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, translate, scale, rotate, filter, backdrop-filter;transition-timing-function:ease;transition-duration:150ms;` |
+| `transition:none` | `transition-property:none;transition-timing-function:ease;transition-duration:150ms;` |
+| `transition:all` | `transition-property:all;transition-timing-function:ease;transition-duration:150ms;` |
+| `transition:colors` | `transition-property:color, background-color, border-color, outline-color, text-decoration-color, fill, stroke;transition-timing-function:ease;transition-duration:150ms;` |
+| `transition:opacity` | `transition-property:opacity;transition-timing-function:ease;transition-duration:150ms;` |
+| `transition:shadow` | `transition-property:box-shadow;transition-timing-function:ease;transition-duration:150ms;` |
+| `transition:transform` | `transition-property:transform, translate, scale, rotate;transition-timing-function:ease;transition-duration:150ms;` |
 
 ### transition-property
 
@@ -5609,12 +5689,13 @@ Group order:
 | `transition-property:inherit` | `transition-property:inherit;` |
 | `transition-property:initial` | `transition-property:initial;` |
 | `transition-property:revert` | `transition-property:revert;` |
-| … | Storybook 展示剩余 2 条生成示例 |
+| … | Storybook 展示剩余 4 条生成示例 |
 
 ### transition-duration
 
 | 名称 | 结果 |
 |---|---|
+| `transition-duration:0` | `transition-duration:0s;` |
 | `transition-duration:75` | `transition-duration:75ms;` |
 | `transition-duration:100` | `transition-duration:100ms;` |
 | `transition-duration:150` | `transition-duration:150ms;` |
@@ -5623,6 +5704,7 @@ Group order:
 | `transition-duration:500` | `transition-duration:500ms;` |
 | `transition-duration:700` | `transition-duration:700ms;` |
 | `transition-duration:1000` | `transition-duration:1000ms;` |
+| … | Storybook 展示剩余 7 条生成示例 |
 
 ### transition-timing-function
 
@@ -5630,16 +5712,21 @@ Group order:
 |---|---|
 | `transition-timing:linear` | `transition-timing-function:linear;` |
 | `transition-timing:ease` | `transition-timing-function:ease;` |
-| `transition-timing:ease-in` | `transition-timing-function:var(--timing-ease-in);` |
-| `transition-timing:ease-out` | `transition-timing-function:var(--timing-ease-out);` |
-| `transition-timing:ease-in-out` | `transition-timing-function:var(--timing-ease-in-out);` |
+| `transition-timing:ease-in` | `transition-timing-function:ease-in;` |
+| `transition-timing:ease-out` | `transition-timing-function:ease-out;` |
+| `transition-timing:ease-in-out` | `transition-timing-function:ease-in-out;` |
 | `transition-timing:step-start` | `transition-timing-function:step-start;` |
 | `transition-timing:step-end` | `transition-timing-function:step-end;` |
+| `transition-timing:accelerate` | `transition-timing-function:var(--timing-accelerate);` |
+| `transition-timing:decelerate` | `transition-timing-function:var(--timing-decelerate);` |
+| … | Storybook 展示剩余 10 条生成示例 |
 
 ### transition-delay
 
 | 名称 | 结果 |
 |---|---|
+| `transition-delay:0` | `transition-delay:0s;` |
+| `transition-delay:-75` | `transition-delay:-75ms;` |
 | `transition-delay:75` | `transition-delay:75ms;` |
 | `transition-delay:100` | `transition-delay:100ms;` |
 | `transition-delay:150` | `transition-delay:150ms;` |
@@ -5647,27 +5734,36 @@ Group order:
 | `transition-delay:300` | `transition-delay:300ms;` |
 | `transition-delay:500` | `transition-delay:500ms;` |
 | `transition-delay:700` | `transition-delay:700ms;` |
-| `transition-delay:1000` | `transition-delay:1000ms;` |
+| … | Storybook 展示剩余 8 条生成示例 |
 
 ### transition-behavior
 
 | 名称 | 结果 |
 |---|---|
 | `transition-behavior:normal` | `transition-behavior:normal;` |
-| `transition-behavior:discrete` | `transition-behavior:allow-discrete;` |
+| `transition-behavior:allow-discrete` | `transition-behavior:allow-discrete;` |
 | `transition-behavior:inherit` | `transition-behavior:inherit;` |
 | `transition-behavior:initial` | `transition-behavior:initial;` |
 | `transition-behavior:revert` | `transition-behavior:revert;` |
 | `transition-behavior:revert-layer` | `transition-behavior:revert-layer;` |
 | `transition-behavior:unset` | `transition-behavior:unset;` |
+| `transition-behavior:[normal,_allow-discrete]` | `transition-behavior:normal, allow-discrete;` |
+| `transition-behavior:$behavior` | `transition-behavior:var(--behavior);` |
 
 ### view-transition-name
 
 | 名称 | 结果 |
 |---|---|
 | `view-transition-name:none` | `view-transition-name:none;` |
+| `view-transition-name:auto` | `view-transition-name:auto;` |
+| `view-transition-name:match-element` | `view-transition-name:match-element;` |
 | `view-transition-name:header` | `view-transition-name:header;` |
-| `view-transition-name:[a]` | `view-transition-name:a;` |
+| `view-transition-name:[hero-card]` | `view-transition-name:hero-card;` |
+| `view-transition-name:$viewTransitionName` | `view-transition-name:var(--viewTransitionName);` |
+| `view-transition-name:inherit` | `view-transition-name:inherit;` |
+| `view-transition-name:initial` | `view-transition-name:initial;` |
+| `view-transition-name:revert` | `view-transition-name:revert;` |
+| … | Storybook 展示剩余 2 条生成示例 |
 
 ### view-transition-class
 
@@ -5676,6 +5772,12 @@ Group order:
 | `view-transition-class:none` | `view-transition-class:none;` |
 | `view-transition-class:card` | `view-transition-class:card;` |
 | `view-transition-class:[card_featured]` | `view-transition-class:card featured;` |
+| `view-transition-class:$viewTransitionClass` | `view-transition-class:var(--viewTransitionClass);` |
+| `view-transition-class:inherit` | `view-transition-class:inherit;` |
+| `view-transition-class:initial` | `view-transition-class:initial;` |
+| `view-transition-class:revert` | `view-transition-class:revert;` |
+| `view-transition-class:revert-layer` | `view-transition-class:revert-layer;` |
+| `view-transition-class:unset` | `view-transition-class:unset;` |
 
 ### view-transition-group
 
@@ -5690,6 +5792,7 @@ Group order:
 | `view-transition-group:revert-layer` | `view-transition-group:revert-layer;` |
 | `view-transition-group:unset` | `view-transition-group:unset;` |
 | `view-transition-group:gallery` | `view-transition-group:gallery;` |
+| … | Storybook 展示剩余 2 条生成示例 |
 
 ### view-transition-scope
 
@@ -5702,6 +5805,8 @@ Group order:
 | `view-transition-scope:revert` | `view-transition-scope:revert;` |
 | `view-transition-scope:revert-layer` | `view-transition-scope:revert-layer;` |
 | `view-transition-scope:unset` | `view-transition-scope:unset;` |
+| `view-transition-scope:[none]` | `view-transition-scope:none;` |
+| `view-transition-scope:$viewTransitionScope` | `view-transition-scope:var(--viewTransitionScope);` |
 
 ## animations
 
@@ -5718,21 +5823,21 @@ Group order:
 | `animation:flash` | `animation:flash 1s;` |
 | `animation:pulse-alt` | `animation:pulse-alt 1s ease-in-out infinite;` |
 | `animation:rubber-band` | `animation:rubber-band 1s;` |
-| … | Storybook 展示剩余 95 条生成示例 |
+| … | Storybook 展示剩余 97 条生成示例 |
 
 ### keyframes
 
 | 名称 | 结果 |
 |---|---|
-| `keyframes:pulse` | `opacity:.5}` |
-| `keyframes:bounce` | `transform:translateY(0);animation-timing-function:cubic-bezier(0,0,0.2,1)}` |
-| `keyframes:spin` | `transform:rotate(360deg)}` |
-| `keyframes:ping` | `transform:scale(2);opacity:0}` |
-| `keyframes:bounce-alt` | `transform:translate3d(0,-4px,0)}` |
-| `keyframes:flash` | `opacity:0}` |
-| `keyframes:pulse-alt` | `transform:scale3d(1,1,1)}` |
-| `keyframes:rubber-band` | `transform:scale3d(1,1,1)}` |
-| `keyframes:shake-x` | `transform:translate3d(10px,0,0)}` |
+| `keyframes:pulse` | `@keyframes pulse{0%, 100% {opacity:1} 50% {opacity:.5}}` |
+| `keyframes:bounce` | `@keyframes bounce{0%, 100% {transform:translateY(-25%);animation-timing-function:cubic-bezier(0.8,0,1,1)} 50% {transform:translateY(0);animation-timing-function:cubic-bezier(0,0,0.2,1)}}` |
+| `keyframes:spin` | `@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}` |
+| `keyframes:ping` | `@keyframes ping{0%{transform:scale(1);opacity:1}75%,100%{transform:scale(2);opacity:0}}` |
+| `keyframes:bounce-alt` | `@keyframes bounce-alt{from,20%,53%,80%,to{animation-timing-function:cubic-bezier(0.215,0.61,0.355,1);transform:translate3d(0,0,0)}40%,43%{animation-timing-function:cubic-bezier(0.755,0.05,0.855,0.06);transform:translate3d(0,-30px,0)}70%{animation-timing-function:cubic-bezier(0.755,0.05,0.855,0.06);transform:translate3d(0,-15px,0)}90%{transform:translate3d(0,-4px,0)}}` |
+| `keyframes:flash` | `@keyframes flash{from,50%,to{opacity:1}25%,75%{opacity:0}}` |
+| `keyframes:pulse-alt` | `@keyframes pulse-alt{from{transform:scale3d(1,1,1)}50%{transform:scale3d(1.05,1.05,1.05)}to{transform:scale3d(1,1,1)}}` |
+| `keyframes:rubber-band` | `@keyframes rubber-band{from{transform:scale3d(1,1,1)}30%{transform:scale3d(1.25,0.75,1)}40%{transform:scale3d(0.75,1.25,1)}50%{transform:scale3d(1.15,0.85,1)}65%{transform:scale3d(0.95,1.05,1)}75%{transform:scale3d(1.05,0.95,1)}to{transform:scale3d(1,1,1)}}` |
+| `keyframes:shake-x` | `@keyframes shake-x{from,to{transform:translate3d(0,0,0)}10%,30%,50%,70%,90%{transform:translate3d(-10px,0,0)}20%,40%,60%,80%{transform:translate3d(10px,0,0)}}` |
 | … | Storybook 展示剩余 94 条生成示例 |
 
 ### animation-name
@@ -5740,19 +5845,30 @@ Group order:
 | 名称 | 结果 |
 |---|---|
 | `animation-name:none` | `animation-name:none;` |
-| `animation-name:spin` | `animation-name:spin;` |
 | `animation-name:pulse` | `animation-name:pulse;` |
-| `animation-name:fade-in` | `animation-name:fade-in;` |
+| `animation-name:bounce` | `animation-name:bounce;` |
+| `animation-name:spin` | `animation-name:spin;` |
+| `animation-name:ping` | `animation-name:ping;` |
+| `animation-name:bounce-alt` | `animation-name:bounce-alt;` |
+| `animation-name:flash` | `animation-name:flash;` |
+| `animation-name:pulse-alt` | `animation-name:pulse-alt;` |
+| `animation-name:rubber-band` | `animation-name:rubber-band;` |
+| … | Storybook 展示剩余 103 条生成示例 |
 
 ### animation-duration
 
 | 名称 | 结果 |
 |---|---|
+| `animation-duration:auto` | `animation-duration:auto;` |
+| `animation-duration:0` | `animation-duration:0s;` |
 | `animation-duration:200` | `animation-duration:200ms;` |
 | `animation-duration:300` | `animation-duration:300ms;` |
 | `animation-duration:500` | `animation-duration:500ms;` |
 | `animation-duration:700` | `animation-duration:700ms;` |
 | `animation-duration:1000` | `animation-duration:1000ms;` |
+| `animation-duration:[2s]` | `animation-duration:2s;` |
+| `animation-duration:$duration` | `animation-duration:var(--duration);` |
+| … | Storybook 展示剩余 5 条生成示例 |
 
 ### animation-timing-function
 
@@ -5760,31 +5876,44 @@ Group order:
 |---|---|
 | `animation-timing:linear` | `animation-timing-function:linear;` |
 | `animation-timing:ease` | `animation-timing-function:ease;` |
-| `animation-timing:ease-in` | `animation-timing-function:var(--timing-ease-in);` |
-| `animation-timing:ease-out` | `animation-timing-function:var(--timing-ease-out);` |
-| `animation-timing:ease-in-out` | `animation-timing-function:var(--timing-ease-in-out);` |
+| `animation-timing:ease-in` | `animation-timing-function:ease-in;` |
+| `animation-timing:ease-out` | `animation-timing-function:ease-out;` |
+| `animation-timing:ease-in-out` | `animation-timing-function:ease-in-out;` |
 | `animation-timing:step-start` | `animation-timing-function:step-start;` |
 | `animation-timing:step-end` | `animation-timing-function:step-end;` |
+| `animation-timing:accelerate` | `animation-timing-function:var(--timing-accelerate);` |
+| `animation-timing:decelerate` | `animation-timing-function:var(--timing-decelerate);` |
+| … | Storybook 展示剩余 10 条生成示例 |
 
 ### animation-delay
 
 | 名称 | 结果 |
 |---|---|
 | `animation-delay:0` | `animation-delay:0s;` |
+| `animation-delay:-200` | `animation-delay:-200ms;` |
 | `animation-delay:200` | `animation-delay:200ms;` |
 | `animation-delay:300` | `animation-delay:300ms;` |
 | `animation-delay:500` | `animation-delay:500ms;` |
 | `animation-delay:700` | `animation-delay:700ms;` |
 | `animation-delay:1000` | `animation-delay:1000ms;` |
+| `animation-delay:[calc(1s_-_200ms)]` | `animation-delay:calc(1s - 200ms);` |
+| `animation-delay:$delay` | `animation-delay:var(--delay);` |
+| … | Storybook 展示剩余 5 条生成示例 |
 
 ### animation-iteration-count
 
 | 名称 | 结果 |
 |---|---|
 | `animation-iteration:infinite` | `animation-iteration-count:infinite;` |
+| `animation-iteration:0` | `animation-iteration-count:0;` |
 | `animation-iteration:1` | `animation-iteration-count:1;` |
 | `animation-iteration:2` | `animation-iteration-count:2;` |
+| `animation-iteration:2.5` | `animation-iteration-count:2.5;` |
 | `animation-iteration:3` | `animation-iteration-count:3;` |
+| `animation-iteration:[2,_infinite]` | `animation-iteration-count:2, infinite;` |
+| `animation-iteration:$iterations` | `animation-iteration-count:var(--iterations);` |
+| `animation-iteration:inherit` | `animation-iteration-count:inherit;` |
+| … | Storybook 展示剩余 4 条生成示例 |
 
 ### animation-direction
 
@@ -5794,6 +5923,12 @@ Group order:
 | `animation-direction:reverse` | `animation-direction:reverse;` |
 | `animation-direction:alternate` | `animation-direction:alternate;` |
 | `animation-direction:alternate-reverse` | `animation-direction:alternate-reverse;` |
+| `animation-direction:[normal,_reverse]` | `animation-direction:normal, reverse;` |
+| `animation-direction:$direction` | `animation-direction:var(--direction);` |
+| `animation-direction:inherit` | `animation-direction:inherit;` |
+| `animation-direction:initial` | `animation-direction:initial;` |
+| `animation-direction:revert` | `animation-direction:revert;` |
+| … | Storybook 展示剩余 2 条生成示例 |
 
 ### animation-fill-mode
 
@@ -5803,6 +5938,12 @@ Group order:
 | `animation-fill:forwards` | `animation-fill-mode:forwards;` |
 | `animation-fill:backwards` | `animation-fill-mode:backwards;` |
 | `animation-fill:both` | `animation-fill-mode:both;` |
+| `animation-fill:[none,_both]` | `animation-fill-mode:none, both;` |
+| `animation-fill:$fillMode` | `animation-fill-mode:var(--fillMode);` |
+| `animation-fill:inherit` | `animation-fill-mode:inherit;` |
+| `animation-fill:initial` | `animation-fill-mode:initial;` |
+| `animation-fill:revert` | `animation-fill-mode:revert;` |
+| … | Storybook 展示剩余 2 条生成示例 |
 
 ### animation-play-state
 
@@ -5810,6 +5951,13 @@ Group order:
 |---|---|
 | `animation-play:paused` | `animation-play-state:paused;` |
 | `animation-play:running` | `animation-play-state:running;` |
+| `animation-play:[running,_paused]` | `animation-play-state:running, paused;` |
+| `animation-play:$playState` | `animation-play-state:var(--playState);` |
+| `animation-play:inherit` | `animation-play-state:inherit;` |
+| `animation-play:initial` | `animation-play-state:initial;` |
+| `animation-play:revert` | `animation-play-state:revert;` |
+| `animation-play:revert-layer` | `animation-play-state:revert-layer;` |
+| `animation-play:unset` | `animation-play-state:unset;` |
 
 ### animation-composition
 
@@ -5823,6 +5971,8 @@ Group order:
 | `animation-composition:revert` | `animation-composition:revert;` |
 | `animation-composition:revert-layer` | `animation-composition:revert-layer;` |
 | `animation-composition:unset` | `animation-composition:unset;` |
+| `animation-composition:[replace,_add]` | `animation-composition:replace, add;` |
+| … | Storybook 展示剩余 1 条生成示例 |
 
 ### animation-timeline
 
@@ -5830,35 +5980,59 @@ Group order:
 |---|---|
 | `animation-timeline:auto` | `animation-timeline:auto;` |
 | `animation-timeline:none` | `animation-timeline:none;` |
+| `animation-timeline:--reveal` | `animation-timeline:--reveal;` |
 | `animation-timeline:[scroll()]` | `animation-timeline:scroll();` |
 | `animation-timeline:[view()]` | `animation-timeline:view();` |
+| `animation-timeline:$timeline` | `animation-timeline:var(--timeline);` |
+| `animation-timeline:inherit` | `animation-timeline:inherit;` |
+| `animation-timeline:initial` | `animation-timeline:initial;` |
+| `animation-timeline:revert` | `animation-timeline:revert;` |
+| … | Storybook 展示剩余 2 条生成示例 |
 
 ### animation-range
 
 | 名称 | 结果 |
 |---|---|
 | `animation-range:normal` | `animation-range:normal;` |
-| `animation-range:[cover]` | `animation-range:cover;` |
-| `animation-range:[entry]` | `animation-range:entry;` |
-| `animation-range:[exit]` | `animation-range:exit;` |
+| `animation-range:cover` | `animation-range:cover;` |
+| `animation-range:contain` | `animation-range:contain;` |
+| `animation-range:entry` | `animation-range:entry;` |
+| `animation-range:exit` | `animation-range:exit;` |
+| `animation-range:entry-crossing` | `animation-range:entry-crossing;` |
+| `animation-range:exit-crossing` | `animation-range:exit-crossing;` |
+| `animation-range:scroll` | `animation-range:scroll;` |
+| `animation-range:10%` | `animation-range:10%;` |
+| … | Storybook 展示剩余 7 条生成示例 |
 
 ### animation-range-start
 
 | 名称 | 结果 |
 |---|---|
 | `animation-range-start:normal` | `animation-range-start:normal;` |
-| `animation-range-start:[cover]` | `animation-range-start:cover;` |
-| `animation-range-start:[entry]` | `animation-range-start:entry;` |
-| `animation-range-start:[exit]` | `animation-range-start:exit;` |
+| `animation-range-start:cover` | `animation-range-start:cover;` |
+| `animation-range-start:contain` | `animation-range-start:contain;` |
+| `animation-range-start:entry` | `animation-range-start:entry;` |
+| `animation-range-start:exit` | `animation-range-start:exit;` |
+| `animation-range-start:entry-crossing` | `animation-range-start:entry-crossing;` |
+| `animation-range-start:exit-crossing` | `animation-range-start:exit-crossing;` |
+| `animation-range-start:scroll` | `animation-range-start:scroll;` |
+| `animation-range-start:10%` | `animation-range-start:10%;` |
+| … | Storybook 展示剩余 7 条生成示例 |
 
 ### animation-range-end
 
 | 名称 | 结果 |
 |---|---|
 | `animation-range-end:normal` | `animation-range-end:normal;` |
-| `animation-range-end:[cover]` | `animation-range-end:cover;` |
-| `animation-range-end:[entry]` | `animation-range-end:entry;` |
-| `animation-range-end:[exit]` | `animation-range-end:exit;` |
+| `animation-range-end:cover` | `animation-range-end:cover;` |
+| `animation-range-end:contain` | `animation-range-end:contain;` |
+| `animation-range-end:entry` | `animation-range-end:entry;` |
+| `animation-range-end:exit` | `animation-range-end:exit;` |
+| `animation-range-end:entry-crossing` | `animation-range-end:entry-crossing;` |
+| `animation-range-end:exit-crossing` | `animation-range-end:exit-crossing;` |
+| `animation-range-end:scroll` | `animation-range-end:scroll;` |
+| `animation-range-end:90%` | `animation-range-end:90%;` |
+| … | Storybook 展示剩余 7 条生成示例 |
 
 ## adjustments
 
@@ -5875,7 +6049,7 @@ Group order:
 | `cursor:progress` | `cursor:progress;` |
 | `cursor:wait` | `cursor:wait;` |
 | `cursor:cell` | `cursor:cell;` |
-| … | Storybook 展示剩余 32 条生成示例 |
+| … | Storybook 展示剩余 34 条生成示例 |
 
 ### pointer-events
 
@@ -5890,7 +6064,7 @@ Group order:
 | `pointer-events:painted` | `pointer-events:painted;` |
 | `pointer-events:fill` | `pointer-events:fill;` |
 | `pointer-events:stroke` | `pointer-events:stroke;` |
-| … | Storybook 展示剩余 7 条生成示例 |
+| … | Storybook 展示剩余 9 条生成示例 |
 
 ### user-select
 
@@ -5905,20 +6079,7 @@ Group order:
 | `user-select:initial` | `user-select:initial;` |
 | `user-select:revert` | `user-select:revert;` |
 | `user-select:revert-layer` | `user-select:revert-layer;` |
-| … | Storybook 展示剩余 1 条生成示例 |
-
-### user-drag
-
-| 名称 | 结果 |
-|---|---|
-| `user-drag:auto` | `user-drag:auto;` |
-| `user-drag:element` | `user-drag:element;` |
-| `user-drag:none` | `user-drag:none;` |
-| `user-drag:inherit` | `user-drag:inherit;` |
-| `user-drag:initial` | `user-drag:initial;` |
-| `user-drag:revert` | `user-drag:revert;` |
-| `user-drag:revert-layer` | `user-drag:revert-layer;` |
-| `user-drag:unset` | `user-drag:unset;` |
+| … | Storybook 展示剩余 3 条生成示例 |
 
 ### touch-action
 
@@ -5933,7 +6094,7 @@ Group order:
 | `touch-action:pan-up` | `touch-action:pan-up;` |
 | `touch-action:pan-down` | `touch-action:pan-down;` |
 | `touch-action:pinch-zoom` | `touch-action:pinch-zoom;` |
-| … | Storybook 展示剩余 6 条生成示例 |
+| … | Storybook 展示剩余 8 条生成示例 |
 
 ### resize
 
@@ -5948,7 +6109,7 @@ Group order:
 | `resize:inherit` | `resize:inherit;` |
 | `resize:initial` | `resize:initial;` |
 | `resize:revert` | `resize:revert;` |
-| … | Storybook 展示剩余 2 条生成示例 |
+| … | Storybook 展示剩余 4 条生成示例 |
 
 ### interactivity
 
@@ -5961,6 +6122,8 @@ Group order:
 | `interactivity:revert` | `interactivity:revert;` |
 | `interactivity:revert-layer` | `interactivity:revert-layer;` |
 | `interactivity:unset` | `interactivity:unset;` |
+| `interactivity:[inert]` | `interactivity:inert;` |
+| `interactivity:$interactivity` | `interactivity:var(--interactivity);` |
 
 ### interest-delay
 
@@ -5970,6 +6133,12 @@ Group order:
 | `interest-delay:100` | `interest-delay:100ms;` |
 | `interest-delay:200` | `interest-delay:200ms;` |
 | `interest-delay:[120ms_400ms]` | `interest-delay:120ms 400ms;` |
+| `interest-delay:$interestDelay` | `interest-delay:var(--interestDelay);` |
+| `interest-delay:inherit` | `interest-delay:inherit;` |
+| `interest-delay:initial` | `interest-delay:initial;` |
+| `interest-delay:revert` | `interest-delay:revert;` |
+| `interest-delay:revert-layer` | `interest-delay:revert-layer;` |
+| … | Storybook 展示剩余 1 条生成示例 |
 
 ### interest-delay-start
 
@@ -5978,6 +6147,13 @@ Group order:
 | `interest-delay-start:normal` | `interest-delay-start:normal;` |
 | `interest-delay-start:100` | `interest-delay-start:100ms;` |
 | `interest-delay-start:200` | `interest-delay-start:200ms;` |
+| `interest-delay-start:[0.4s]` | `interest-delay-start:0.4s;` |
+| `interest-delay-start:$interestDelayStart` | `interest-delay-start:var(--interestDelayStart);` |
+| `interest-delay-start:inherit` | `interest-delay-start:inherit;` |
+| `interest-delay-start:initial` | `interest-delay-start:initial;` |
+| `interest-delay-start:revert` | `interest-delay-start:revert;` |
+| `interest-delay-start:revert-layer` | `interest-delay-start:revert-layer;` |
+| … | Storybook 展示剩余 1 条生成示例 |
 
 ### interest-delay-end
 
@@ -5987,6 +6163,12 @@ Group order:
 | `interest-delay-end:100` | `interest-delay-end:100ms;` |
 | `interest-delay-end:200` | `interest-delay-end:200ms;` |
 | `interest-delay-end:[0.4s]` | `interest-delay-end:0.4s;` |
+| `interest-delay-end:$interestDelayEnd` | `interest-delay-end:var(--interestDelayEnd);` |
+| `interest-delay-end:inherit` | `interest-delay-end:inherit;` |
+| `interest-delay-end:initial` | `interest-delay-end:initial;` |
+| `interest-delay-end:revert` | `interest-delay-end:revert;` |
+| `interest-delay-end:revert-layer` | `interest-delay-end:revert-layer;` |
+| … | Storybook 展示剩余 1 条生成示例 |
 
 ### window-drag
 
@@ -5999,6 +6181,8 @@ Group order:
 | `window-drag:revert` | `window-drag:revert;` |
 | `window-drag:revert-layer` | `window-drag:revert-layer;` |
 | `window-drag:unset` | `window-drag:unset;` |
+| `window-drag:[move]` | `window-drag:move;` |
+| `window-drag:$windowDrag` | `window-drag:var(--windowDrag);` |
 
 ### appearance
 
@@ -6013,7 +6197,7 @@ Group order:
 | `appearance:button` | `appearance:button;` |
 | `appearance:searchfield` | `appearance:searchfield;` |
 | `appearance:textarea` | `appearance:textarea;` |
-| … | Storybook 展示剩余 14 条生成示例 |
+| … | Storybook 展示剩余 13 条生成示例 |
 
 ### field-sizing
 
@@ -6026,11 +6210,14 @@ Group order:
 | `field-sizing:revert` | `field-sizing:revert;` |
 | `field-sizing:revert-layer` | `field-sizing:revert-layer;` |
 | `field-sizing:unset` | `field-sizing:unset;` |
+| `field-sizing:[content]` | `field-sizing:content;` |
+| `field-sizing:$fieldSizing` | `field-sizing:var(--fieldSizing);` |
 
 ### accent-color
 
 | 名称 | 结果 |
 |---|---|
+| `accent-color:auto` | `accent-color:auto;` |
 | `accent-color:gray-100` | `accent-color:var(--color-gray-100);` |
 | `accent-color:gray-150` | `accent-color:var(--color-gray-150);` |
 | `accent-color:gray-200` | `accent-color:var(--color-gray-200);` |
@@ -6039,13 +6226,13 @@ Group order:
 | `accent-color:gray-500` | `accent-color:var(--color-gray-500);` |
 | `accent-color:gray-600` | `accent-color:var(--color-gray-600);` |
 | `accent-color:gray-700` | `accent-color:var(--color-gray-700);` |
-| `accent-color:gray-800` | `accent-color:var(--color-gray-800);` |
-| … | Storybook 展示剩余 376 条生成示例 |
+| … | Storybook 展示剩余 377 条生成示例 |
 
 ### caret-color
 
 | 名称 | 结果 |
 |---|---|
+| `caret-color:auto` | `caret-color:auto;` |
 | `caret-color:gray-100` | `caret-color:var(--color-gray-100);` |
 | `caret-color:gray-150` | `caret-color:var(--color-gray-150);` |
 | `caret-color:gray-200` | `caret-color:var(--color-gray-200);` |
@@ -6054,8 +6241,7 @@ Group order:
 | `caret-color:gray-500` | `caret-color:var(--color-gray-500);` |
 | `caret-color:gray-600` | `caret-color:var(--color-gray-600);` |
 | `caret-color:gray-700` | `caret-color:var(--color-gray-700);` |
-| `caret-color:gray-800` | `caret-color:var(--color-gray-800);` |
-| … | Storybook 展示剩余 376 条生成示例 |
+| … | Storybook 展示剩余 378 条生成示例 |
 
 ### caret-shape
 
@@ -6070,6 +6256,7 @@ Group order:
 | `caret-shape:revert` | `caret-shape:revert;` |
 | `caret-shape:revert-layer` | `caret-shape:revert-layer;` |
 | `caret-shape:unset` | `caret-shape:unset;` |
+| … | Storybook 展示剩余 2 条生成示例 |
 
 ### caret-animation
 
@@ -6082,6 +6269,8 @@ Group order:
 | `caret-animation:revert` | `caret-animation:revert;` |
 | `caret-animation:revert-layer` | `caret-animation:revert-layer;` |
 | `caret-animation:unset` | `caret-animation:unset;` |
+| `caret-animation:[manual]` | `caret-animation:manual;` |
+| `caret-animation:$caretAnimation` | `caret-animation:var(--caretAnimation);` |
 
 ### color-scheme
 
@@ -6096,7 +6285,7 @@ Group order:
 | `color-scheme:only-light` | `color-scheme:only light;` |
 | `color-scheme:inherit` | `color-scheme:inherit;` |
 | `color-scheme:initial` | `color-scheme:initial;` |
-| … | Storybook 展示剩余 3 条生成示例 |
+| … | Storybook 展示剩余 5 条生成示例 |
 
 ### forced-color-adjust
 
@@ -6110,6 +6299,8 @@ Group order:
 | `forced-color-adjust:revert` | `forced-color-adjust:revert;` |
 | `forced-color-adjust:revert-layer` | `forced-color-adjust:revert-layer;` |
 | `forced-color-adjust:unset` | `forced-color-adjust:unset;` |
+| `forced-color-adjust:[preserve-parent-color]` | `forced-color-adjust:preserve-parent-color;` |
+| … | Storybook 展示剩余 1 条生成示例 |
 
 ### print-color-adjust
 
@@ -6122,6 +6313,8 @@ Group order:
 | `print-color-adjust:revert` | `print-color-adjust:revert;` |
 | `print-color-adjust:revert-layer` | `print-color-adjust:revert-layer;` |
 | `print-color-adjust:unset` | `print-color-adjust:unset;` |
+| `print-color-adjust:[exact]` | `print-color-adjust:exact;` |
+| `print-color-adjust:$printColorAdjust` | `print-color-adjust:var(--printColorAdjust);` |
 
 ## navigations
 

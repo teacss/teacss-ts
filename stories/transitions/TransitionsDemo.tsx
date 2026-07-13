@@ -1,8 +1,9 @@
-import { type ReactNode, useRef, useState } from "react";
+import { createContext, type ReactNode, useContext, useId, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { DemoSection } from "../_shared/DemoCanvas";
 import { LabeledSample } from "../_shared/DemoPrimitives";
-import { cascadeGuidance, type GeneratedVocabTable } from "../_shared/generatedGuidance";
+import { cascadeGuidance, type GeneratedVocabTable, supportedValueGuidance } from "../_shared/generatedGuidance";
+import { motionTimingThemeValues } from "../_shared/motionTiming";
 import { ruleFrameClassName, rulePreviewRowClassName } from "../_shared/RuleTokenGallery";
 import { StandardGeneratedDemo } from "../_shared/StandardGeneratedSections";
 import { BrowserGatedCssNote } from "../_shared/SupportNotes";
@@ -10,9 +11,8 @@ import { startViewTransition, type ViewTransitionHost } from "../_shared/viewTra
 import tables from "../_vocab/tables.generated.json";
 
 const transitionTable = tables.transitions as GeneratedVocabTable;
-
 const demoRowClassName = `${rulePreviewRowClassName} gap:3x`;
-const transitionBoxClassName = "appearance:none box-sizing:border min-w:[128px] p-y:[10px] p-x:[14px] border-width:0 radius:[6px] cursor:pointer text-align:center font-family:inherit font-size:inherit line-height:inherit outline-offset:3 transition-duration:0@motion-reduce";
+const transitionBoxClassName = "appearance:none box-sizing:border min-w:[128px] p-y:[10px] p-x:[14px] border-width:0 radius:[6px] cursor:pointer text-align:center font-family:inherit font-size:inherit line-height:inherit outline-offset:3 transition-duration:0@motion-reduce transition-delay:0@motion-reduce";
 const behaviorTriggerClassName = `${ruleFrameClassName} group appearance:none box-sizing:border d:grid align-content:start gap:2x min-w:[176px] min-h:[112px] p:3x border-width:0 outline-offset:3 cursor:pointer font-family:inherit font-size:inherit line-height:inherit text-align:left text-color:inherit`;
 const behaviorHintClassName = "font-size:[12px] line-height:[1.4] text-color:[color-mix(in_oklab,currentColor_68%,transparent)]";
 const behaviorStateClassName = `${transitionBoxClassName} transition-property:all transition-duration:500 opacity:0@group-hover opacity:0@group-focus-within d:none@group-hover d:none@group-focus-within text-color:white bg-color:teal-700`;
@@ -45,21 +45,34 @@ function transitionPropertyGuidance(value: string) {
 
 function transitionBehaviorGuidance(value: string) {
   if (value === "normal") return "Default behavior; discrete properties such as display switch without a transition timeline.";
-  if (value === "discrete") return "Allows discrete properties such as display or overlay to align with the transition timing.";
+  if (value === "allow-discrete") return "Allows discrete properties such as display or overlay to align with the transition timing.";
   return cascadeGuidance("transition-behavior", value);
 }
 
 function transitionTimingGuidance(value: string) {
+  const supported = supportedValueGuidance("transition-timing-function", value);
+  if (supported) {
+    if (value.startsWith("[")) return "Uses an explicit CSS easing function from bracket syntax.";
+    if (value.startsWith("$")) return "Reads transition-timing-function from a value-side CSS variable.";
+    return supported;
+  }
   if (value === "linear") return "Moves at constant speed with no acceleration.";
   if (value === "ease") return "Uses the browser's default easing: quick start, soft ending.";
   if (value === "ease-in") return "Starts slowly and accelerates toward the end.";
   if (value === "ease-out") return "Starts quickly and decelerates toward the end.";
   if (value === "ease-in-out") return "Starts softly, speeds up, then settles softly.";
   if (value === "step-start") return "Jumps to the end state at the start of the duration.";
-  return "Jumps to the end state at the end of the duration.";
+  if (value === "step-end") return "Jumps to the end state at the end of the duration.";
+  if (value === "accelerate") return "Uses the accelerating theme curve through --timing-accelerate.";
+  if (value === "decelerate") return "Uses the decelerating theme curve through --timing-decelerate.";
+  if (value === "smooth") return "Uses the emphasized smooth theme curve through --timing-smooth.";
+  if (value === "tooltip") return "Uses the fast entrance theme curve through --timing-tooltip.";
+  return `Sets transition-timing-function to ${value}.`;
 }
 
 function transitionDurationGuidance(value: string) {
+  const supported = supportedValueGuidance("transition-duration", value);
+  if (supported) return supported;
   const ms = Number.parseInt(value, 10);
   if (ms <= 100) return `${value}ms is near-instant feedback for tiny UI responses.`;
   if (ms <= 200) return `${value}ms is a quick standard transition for common controls.`;
@@ -68,6 +81,8 @@ function transitionDurationGuidance(value: string) {
 }
 
 function transitionDelayGuidance(value: string) {
+  const supported = supportedValueGuidance("transition-delay", value);
+  if (supported) return supported;
   const ms = Number.parseInt(value, 10);
   if (ms <= 100) return `${value}ms is a tiny stagger that still feels immediate.`;
   if (ms <= 300) return `${value}ms creates an intentional pause before the state change animates.`;
@@ -95,10 +110,59 @@ function viewTransitionGuidance(property: string, value: string) {
   return `Sets ${property} to ${value}.`;
 }
 
-function GuidedTransitionDemo({ title, intro, property, label, note, guidance, children }: { title: string; intro: ReactNode; property: string; label: string; note: ReactNode; guidance: (value: string, className: string) => ReactNode; children: ReactNode }) {
+const TransitionComparisonContext = createContext<{ active: boolean; toggle: () => void } | null>(null);
+
+function TransitionComparison({ children }: { children: ReactNode }) {
+  const [active, setActive] = useState(false);
+  const toggle = () => setActive((current) => !current);
+
   return (
-    <StandardGeneratedDemo anchorPrefix={`transition-${title}`} guidance={guidance} intro={intro} label={label} note={note} property={property} referenceNote={`CSS transition keywords, TeaCSS-supported forms, and global keywords for ${property}.`} table={transitionTable} title={title}>
-      {children}
+    <div data-transition-comparison="" className="d:grid gap:2x">
+      <div>
+        <button type="button" data-transition-comparison-toggle="" className={viewButtonClassName} aria-pressed={active} onClick={toggle}>
+          Toggle comparison
+        </button>
+      </div>
+      <TransitionComparisonContext.Provider value={{ active, toggle }}>{children}</TransitionComparisonContext.Provider>
+    </div>
+  );
+}
+
+function GuidedTransitionDemo({
+  title,
+  intro,
+  property,
+  label,
+  note,
+  guidance,
+  children,
+  synchronized = true,
+  themeTokenValues,
+}: {
+  title: string;
+  intro: ReactNode;
+  property: string;
+  label: string;
+  note: ReactNode;
+  guidance: (value: string, className: string) => ReactNode;
+  children: ReactNode;
+  synchronized?: boolean;
+  themeTokenValues?: readonly string[];
+}) {
+  return (
+    <StandardGeneratedDemo
+      anchorPrefix={`transition-${title}`}
+      guidance={guidance}
+      intro={intro}
+      label={label}
+      note={note}
+      property={property}
+      referenceNote={`${themeTokenValues?.length ? "Theme timing tokens, " : ""}CSS transition keywords, TeaCSS-supported forms, and global keywords for ${property}.`}
+      table={transitionTable}
+      themeTokenValues={themeTokenValues}
+      title={title}
+    >
+      {synchronized ? <TransitionComparison>{children}</TransitionComparison> : children}
     </StandardGeneratedDemo>
   );
 }
@@ -111,9 +175,11 @@ function ViewTransitionDemo({ children, intro, note, property, referenceNote }: 
   );
 }
 
-function TransitionSampleButton({ children, className }: { children: ReactNode; className: string }) {
+function TransitionSampleButton({ activeClassName, children, className }: { activeClassName: string; children: ReactNode; className: string }) {
+  const comparison = useContext(TransitionComparisonContext);
+  const active = comparison?.active ?? false;
   return (
-    <button type="button" data-transition-sample="" className={`${className} ${transitionBoxClassName}`}>
+    <button type="button" data-transition-sample="" data-transition-active-class={activeClassName} aria-pressed={active} onClick={comparison?.toggle} className={`${className} ${active ? activeClassName : ""} ${transitionBoxClassName}`}>
       {children}
     </button>
   );
@@ -121,10 +187,21 @@ function TransitionSampleButton({ children, className }: { children: ReactNode; 
 
 export function TransitionDemo() {
   return (
-    <GuidedTransitionDemo title="transition" intro="The transition shorthand animates a state change with TeaCSS's common UI defaults." property="transition" label="transition" note="Put transition on the element whose hover, focus, active, or data-state styles will change." guidance={transitionGuidance}>
+    <GuidedTransitionDemo
+      title="transition"
+      intro="The TeaCSS transition preset animates a state change with a focused set of common UI defaults."
+      property="transition"
+      label="transition"
+      note="This preset sets transition-property, transition-timing-function, and transition-duration; it is not the complete CSS transition shorthand."
+      guidance={transitionGuidance}
+    >
       <div className={demoRowClassName}>
-        <TransitionSampleButton className="transition transition-duration:300 scale:110@hover scale:110@focus-visible text-color:white bg-color:teal-700">hover scale</TransitionSampleButton>
-        <TransitionSampleButton className="transition transition-property:colors transition-duration:300 bg-color:teal-700 bg-color:green-600@hover bg-color:green-600@focus-visible text-color:white">hover color</TransitionSampleButton>
+        <TransitionSampleButton activeClassName="scale:110" className="transition transition-duration:300 text-color:white bg-color:teal-700">
+          scale
+        </TransitionSampleButton>
+        <TransitionSampleButton activeClassName="bg-color:green-600!" className="transition transition-property:colors transition-duration:300 bg-color:teal-700 text-color:white">
+          color
+        </TransitionSampleButton>
       </div>
     </GuidedTransitionDemo>
   );
@@ -141,11 +218,21 @@ export function TransitionPropertyDemo() {
       guidance={transitionPropertyGuidance}
     >
       <div className={demoRowClassName}>
-        <TransitionSampleButton className="transition-property:none transition-duration:400 rotate:12@hover rotate:12@focus-visible text-color:white bg-color:teal-700">snaps</TransitionSampleButton>
-        <TransitionSampleButton className="transition-property:transform transition-duration:400 rotate:12@hover rotate:12@focus-visible text-color:white bg-color:teal-700">transform</TransitionSampleButton>
-        <TransitionSampleButton className="transition-property:colors transition-duration:400 bg-color:teal-700 bg-color:pink-500@hover bg-color:pink-500@focus-visible text-color:white">colors</TransitionSampleButton>
-        <TransitionSampleButton className="transition-property:opacity transition-duration:400 opacity:50@hover opacity:50@focus-visible text-color:white bg-color:teal-700">opacity</TransitionSampleButton>
-        <TransitionSampleButton className="transition-property:shadow transition-duration:400 box-shadow:4x@hover box-shadow:4x@focus-visible text-color:white bg-color:teal-700">shadow</TransitionSampleButton>
+        <TransitionSampleButton activeClassName="rotate:12" className="transition-property:none transition-duration:400 text-color:white bg-color:teal-700">
+          snaps
+        </TransitionSampleButton>
+        <TransitionSampleButton activeClassName="rotate:12" className="transition-property:transform transition-duration:400 text-color:white bg-color:teal-700">
+          transform
+        </TransitionSampleButton>
+        <TransitionSampleButton activeClassName="bg-color:pink-500!" className="transition-property:colors transition-duration:400 bg-color:teal-700 text-color:white">
+          colors
+        </TransitionSampleButton>
+        <TransitionSampleButton activeClassName="opacity:50" className="transition-property:opacity transition-duration:400 text-color:white bg-color:teal-700">
+          opacity
+        </TransitionSampleButton>
+        <TransitionSampleButton activeClassName="box-shadow:4x" className="transition-property:shadow transition-duration:400 text-color:white bg-color:teal-700">
+          shadow
+        </TransitionSampleButton>
       </div>
     </GuidedTransitionDemo>
   );
@@ -160,6 +247,7 @@ export function TransitionBehaviorDemo() {
       label="transition-behavior:"
       note="Discrete properties do not interpolate frame by frame; allow-discrete mainly controls when they flip during a timed state change."
       guidance={transitionBehaviorGuidance}
+      synchronized={false}
     >
       <div className={demoRowClassName}>
         <button type="button" className={behaviorTriggerClassName} data-transition-trigger="" aria-label="normal transition behavior comparison">
@@ -168,7 +256,7 @@ export function TransitionBehaviorDemo() {
         </button>
         <button type="button" className={behaviorTriggerClassName} data-transition-trigger="" aria-label="allow-discrete transition behavior comparison">
           <span className={behaviorHintClassName}>Hover or focus this persistent frame.</span>
-          <span className={`${behaviorStateClassName} transition-behavior:discrete`}>allow-discrete can fade</span>
+          <span className={`${behaviorStateClassName} transition-behavior:allow-discrete`}>allow-discrete can fade</span>
         </button>
       </div>
     </GuidedTransitionDemo>
@@ -184,15 +272,42 @@ export function TransitionTimingFunctionDemo() {
       label="transition-timing:"
       note="Every sample moves the same distance and duration; only the easing curve changes."
       guidance={transitionTimingGuidance}
+      themeTokenValues={motionTimingThemeValues}
     >
       <div className={demoRowClassName}>
-        <TransitionSampleButton className="transition transition-duration:700 transition-timing:linear translate:[18px_0]@hover translate:[18px_0]@focus-visible text-color:white bg-color:teal-700">linear</TransitionSampleButton>
-        <TransitionSampleButton className="transition transition-duration:700 transition-timing:ease translate:[18px_0]@hover translate:[18px_0]@focus-visible text-color:white bg-color:teal-700">ease</TransitionSampleButton>
-        <TransitionSampleButton className="transition transition-duration:700 transition-timing:ease-in translate:[18px_0]@hover translate:[18px_0]@focus-visible text-color:white bg-color:teal-700">ease-in</TransitionSampleButton>
-        <TransitionSampleButton className="transition transition-duration:700 transition-timing:ease-out translate:[18px_0]@hover translate:[18px_0]@focus-visible text-color:white bg-color:teal-700">ease-out</TransitionSampleButton>
-        <TransitionSampleButton className="transition transition-duration:700 transition-timing:ease-in-out translate:[18px_0]@hover translate:[18px_0]@focus-visible text-color:white bg-color:teal-700">ease-in-out</TransitionSampleButton>
-        <TransitionSampleButton className="transition transition-duration:700 transition-timing:step-start translate:[18px_0]@hover translate:[18px_0]@focus-visible text-color:white bg-color:teal-700">step-start</TransitionSampleButton>
-        <TransitionSampleButton className="transition transition-duration:700 transition-timing:step-end translate:[18px_0]@hover translate:[18px_0]@focus-visible text-color:white bg-color:teal-700">step-end</TransitionSampleButton>
+        <TransitionSampleButton activeClassName="translate:[18px_0]" className="transition transition-duration:700 transition-timing:linear text-color:white bg-color:teal-700">
+          linear
+        </TransitionSampleButton>
+        <TransitionSampleButton activeClassName="translate:[18px_0]" className="transition transition-duration:700 transition-timing:ease text-color:white bg-color:teal-700">
+          ease
+        </TransitionSampleButton>
+        <TransitionSampleButton activeClassName="translate:[18px_0]" className="transition transition-duration:700 transition-timing:ease-in text-color:white bg-color:teal-700">
+          ease-in
+        </TransitionSampleButton>
+        <TransitionSampleButton activeClassName="translate:[18px_0]" className="transition transition-duration:700 transition-timing:ease-out text-color:white bg-color:teal-700">
+          ease-out
+        </TransitionSampleButton>
+        <TransitionSampleButton activeClassName="translate:[18px_0]" className="transition transition-duration:700 transition-timing:ease-in-out text-color:white bg-color:teal-700">
+          ease-in-out
+        </TransitionSampleButton>
+        <TransitionSampleButton activeClassName="translate:[18px_0]" className="transition transition-duration:700 transition-timing:step-start text-color:white bg-color:teal-700">
+          step-start
+        </TransitionSampleButton>
+        <TransitionSampleButton activeClassName="translate:[18px_0]" className="transition transition-duration:700 transition-timing:step-end text-color:white bg-color:teal-700">
+          step-end
+        </TransitionSampleButton>
+        <TransitionSampleButton activeClassName="translate:[18px_0]" className="transition transition-duration:700 transition-timing:accelerate text-color:white bg-color:teal-700">
+          accelerate
+        </TransitionSampleButton>
+        <TransitionSampleButton activeClassName="translate:[18px_0]" className="transition transition-duration:700 transition-timing:decelerate text-color:white bg-color:teal-700">
+          decelerate
+        </TransitionSampleButton>
+        <TransitionSampleButton activeClassName="translate:[18px_0]" className="transition transition-duration:700 transition-timing:smooth text-color:white bg-color:teal-700">
+          smooth
+        </TransitionSampleButton>
+        <TransitionSampleButton activeClassName="translate:[18px_0]" className="transition transition-duration:700 transition-timing:tooltip text-color:white bg-color:teal-700">
+          tooltip
+        </TransitionSampleButton>
       </div>
     </GuidedTransitionDemo>
   );
@@ -209,11 +324,21 @@ export function TransitionDurationDemo() {
       guidance={transitionDurationGuidance}
     >
       <div className={demoRowClassName}>
-        <TransitionSampleButton className="transition transition-duration:75 opacity:50@hover opacity:50@focus-visible text-color:white bg-color:teal-700">75ms</TransitionSampleButton>
-        <TransitionSampleButton className="transition transition-duration:150 opacity:50@hover opacity:50@focus-visible text-color:white bg-color:teal-700">150ms</TransitionSampleButton>
-        <TransitionSampleButton className="transition transition-duration:300 opacity:50@hover opacity:50@focus-visible text-color:white bg-color:teal-700">300ms</TransitionSampleButton>
-        <TransitionSampleButton className="transition transition-duration:700 opacity:50@hover opacity:50@focus-visible text-color:white bg-color:teal-700">700ms</TransitionSampleButton>
-        <TransitionSampleButton className="transition transition-duration:1000 opacity:50@hover opacity:50@focus-visible text-color:white bg-color:teal-700">1000ms</TransitionSampleButton>
+        <TransitionSampleButton activeClassName="opacity:50" className="transition transition-duration:75 text-color:white bg-color:teal-700">
+          75ms
+        </TransitionSampleButton>
+        <TransitionSampleButton activeClassName="opacity:50" className="transition transition-duration:150 text-color:white bg-color:teal-700">
+          150ms
+        </TransitionSampleButton>
+        <TransitionSampleButton activeClassName="opacity:50" className="transition transition-duration:300 text-color:white bg-color:teal-700">
+          300ms
+        </TransitionSampleButton>
+        <TransitionSampleButton activeClassName="opacity:50" className="transition transition-duration:700 text-color:white bg-color:teal-700">
+          700ms
+        </TransitionSampleButton>
+        <TransitionSampleButton activeClassName="opacity:50" className="transition transition-duration:1000 text-color:white bg-color:teal-700">
+          1000ms
+        </TransitionSampleButton>
       </div>
     </GuidedTransitionDemo>
   );
@@ -223,53 +348,76 @@ export function TransitionDelayDemo() {
   return (
     <GuidedTransitionDemo title="transition-delay" intro="transition-delay waits before a transition starts." property="transition-delay" label="transition-delay:" note="Delay can create staggered motion, but too much delay makes controls feel unresponsive." guidance={transitionDelayGuidance}>
       <div className={demoRowClassName}>
-        <TransitionSampleButton className="transition transition-delay:75 transition-duration:300 opacity:50@hover opacity:50@focus-visible text-color:white bg-color:teal-700">delay 75</TransitionSampleButton>
-        <TransitionSampleButton className="transition transition-delay:150 transition-duration:300 opacity:50@hover opacity:50@focus-visible text-color:white bg-color:teal-700">delay 150</TransitionSampleButton>
-        <TransitionSampleButton className="transition transition-delay:300 transition-duration:300 opacity:50@hover opacity:50@focus-visible text-color:white bg-color:teal-700">delay 300</TransitionSampleButton>
-        <TransitionSampleButton className="transition transition-delay:700 transition-duration:300 opacity:50@hover opacity:50@focus-visible text-color:white bg-color:teal-700">delay 700</TransitionSampleButton>
-        <TransitionSampleButton className="transition transition-delay:1000 transition-duration:300 opacity:50@hover opacity:50@focus-visible text-color:white bg-color:teal-700">delay 1000</TransitionSampleButton>
+        <TransitionSampleButton activeClassName="opacity:50" className="transition transition-delay:75 transition-duration:300 text-color:white bg-color:teal-700">
+          delay 75
+        </TransitionSampleButton>
+        <TransitionSampleButton activeClassName="opacity:50" className="transition transition-delay:150 transition-duration:300 text-color:white bg-color:teal-700">
+          delay 150
+        </TransitionSampleButton>
+        <TransitionSampleButton activeClassName="opacity:50" className="transition transition-delay:300 transition-duration:300 text-color:white bg-color:teal-700">
+          delay 300
+        </TransitionSampleButton>
+        <TransitionSampleButton activeClassName="opacity:50" className="transition transition-delay:700 transition-duration:300 text-color:white bg-color:teal-700">
+          delay 700
+        </TransitionSampleButton>
+        <TransitionSampleButton activeClassName="opacity:50" className="transition transition-delay:1000 transition-duration:300 text-color:white bg-color:teal-700">
+          delay 1000
+        </TransitionSampleButton>
       </div>
     </GuidedTransitionDemo>
   );
 }
 
 type ViewTransitionApi = "document" | "element";
-type ViewTransitionRunState = "fallback" | "native" | "ready";
+type ViewTransitionRunState = "fallback" | "native" | "pending" | "ready";
 
 function ViewTransitionPanel({ api = "document", captureKind, children, className, detail, label, parentCapture = false, title }: { api?: ViewTransitionApi; captureKind: string; children: (active: boolean) => ReactNode; className: string; detail: ReactNode; label: string; parentCapture?: boolean; title: ReactNode }) {
   const panelRef = useRef<HTMLElement>(null);
+  const pendingRef = useRef(false);
+  const panelId = useId();
   const [active, setActive] = useState(false);
   const [runState, setRunState] = useState<ViewTransitionRunState>("ready");
   const apiCall = api === "element" ? "element.startViewTransition()" : "document.startViewTransition()";
 
   const toggle = () => {
+    if (pendingRef.current) return;
+    pendingRef.current = true;
     const host = (api === "element" ? panelRef.current : typeof document === "undefined" ? null : document) as unknown as ViewTransitionHost | null;
-    const expectedState: ViewTransitionRunState = typeof host?.startViewTransition === "function" ? "native" : "fallback";
-    const mode = startViewTransition(host, () => {
-      flushSync(() => {
-        setActive((current) => !current);
-        setRunState(expectedState);
-      });
-    });
-
-    if (mode === "fallback" && expectedState === "native") {
-      flushSync(() => setRunState("fallback"));
-    }
+    setRunState("pending");
+    startViewTransition(
+      host,
+      () => {
+        flushSync(() => {
+          setActive((current) => !current);
+        });
+      },
+      (mode) => {
+        pendingRef.current = false;
+        setRunState(mode);
+      },
+    );
   };
 
-  const status = runState === "ready" ? `Ready: this button requests ${apiCall}.` : runState === "native" ? `Last update used ${apiCall}.` : `${apiCall} is unavailable or was rejected; the state still changed without transition animation.`;
+  const status =
+    runState === "ready"
+      ? `Ready: this button requests ${apiCall}.`
+      : runState === "pending"
+        ? `Requested ${apiCall}; waiting for the transition to finish.`
+        : runState === "native"
+          ? `The last ${apiCall} transition finished.`
+          : `${apiCall} is unavailable or was rejected; the state still changed without transition animation.`;
 
   return (
     <LabeledSample label={label} className="min-w:0 max-w:full">
       <div className={viewPanelStackClassName}>
-        <section ref={panelRef} className={`${className} ${viewPanelClassName}`} data-view-transition-capture={captureKind} data-view-transition-parent={parentCapture ? "" : undefined} data-view-transition-state={active ? "expanded" : "compact"}>
+        <section id={panelId} ref={panelRef} className={`${className} ${viewPanelClassName}`} data-view-transition-capture={captureKind} data-view-transition-parent={parentCapture ? "" : undefined} data-view-transition-state={active ? "expanded" : "compact"}>
           <strong>{title}</strong>
           <span className={viewDetailClassName}>{detail}</span>
           {children(active)}
         </section>
         <div className={viewControlRowClassName}>
-          <button type="button" className={viewButtonClassName} data-view-transition-trigger="" aria-pressed={active} onClick={toggle}>
-            {active ? "Show compact state" : "Show expanded state"}
+          <button type="button" className={viewButtonClassName} data-view-transition-trigger="" aria-expanded={active} aria-controls={panelId} disabled={runState === "pending"} onClick={toggle}>
+            Toggle panel state
           </button>
           <p className={viewStatusClassName} data-view-transition-api={runState} aria-live="polite">
             {status}

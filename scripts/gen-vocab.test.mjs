@@ -141,6 +141,50 @@ describe("gen-vocab script", () => {
     expect(functionClasses.includes("spatial-navigation-function:grid")).toEqual(false);
   });
 
+  it("keeps the transition root limited to the default and named presets", () => {
+    expect(tables.transitions.transition.map((row) => row.class)).toEqual(["transition", "transition:none", "transition:all", "transition:colors", "transition:opacity", "transition:shadow", "transition:transform"]);
+  });
+
+  it("includes current animation range names and dynamic animation forms", () => {
+    expect(tables.animations["animation-range"].some((row) => row.class === "animation-range:scroll")).toEqual(true);
+    expect(tables.animations["animation-range-start"].some((row) => row.class === "animation-range-start:scroll")).toEqual(true);
+    expect(tables.animations["animation-range-end"].some((row) => row.class === "animation-range-end:scroll")).toEqual(true);
+    expect(tables.animations["animation-name"].some((row) => row.class === "animation-name:custom-animation")).toEqual(true);
+    expect(tables.animations["animation-name"].some((row) => row.class === "animation-name:[slide-in,_fade-out]")).toEqual(true);
+    expect(tables.animations["animation-name"].some((row) => row.class === "animation-name:$animationName")).toEqual(true);
+    expect(tables.animations["animation-name"].some((row) => row.class === "animation-name:inherit")).toEqual(true);
+    expect(tables.animations["animation-direction"].some((row) => row.class === "animation-direction:[normal,_reverse]")).toEqual(true);
+    expect(tables.animations["animation-direction"].some((row) => row.class === "animation-direction:$direction")).toEqual(true);
+    expect(tables.animations["animation-fill-mode"].some((row) => row.class === "animation-fill:[none,_both]")).toEqual(true);
+    expect(tables.animations["animation-fill-mode"].some((row) => row.class === "animation-fill:$fillMode")).toEqual(true);
+    expect(tables.animations["animation-play-state"].some((row) => row.class === "animation-play:[running,_paused]")).toEqual(true);
+    expect(tables.animations["animation-play-state"].some((row) => row.class === "animation-play:$playState")).toEqual(true);
+  });
+
+  it("includes current view-transition names and dynamic forms", () => {
+    expect(tables.transitions["view-transition-name"].some((row) => row.class === "view-transition-name:auto")).toEqual(true);
+    expect(tables.transitions["view-transition-name"].some((row) => row.class === "view-transition-name:match-element")).toEqual(true);
+    expect(tables.transitions["view-transition-name"].some((row) => row.class === "view-transition-name:header")).toEqual(true);
+    expect(tables.transitions["view-transition-name"].some((row) => row.class === "view-transition-name:[hero-card]")).toEqual(true);
+    expect(tables.transitions["view-transition-name"].some((row) => row.class === "view-transition-name:$viewTransitionName")).toEqual(true);
+    expect(tables.transitions["view-transition-name"].some((row) => row.class === "view-transition-name:inherit")).toEqual(true);
+    expect(tables.transitions["transition-behavior"].some((row) => row.class === "transition-behavior:[normal,_allow-discrete]")).toEqual(true);
+    expect(tables.transitions["transition-behavior"].some((row) => row.class === "transition-behavior:$behavior")).toEqual(true);
+  });
+
+  it("includes representative dynamic transform and adjustment forms", () => {
+    expect(tables.transforms["transform-box"].some((row) => row.class === "transform-box:[fill-box]")).toEqual(true);
+    expect(tables.transforms["transform-box"].some((row) => row.class === "transform-box:$transformBox")).toEqual(true);
+    expect(tables.transforms["transform-style"].some((row) => row.class === "transform-style:[preserve-3d]")).toEqual(true);
+    expect(tables.transforms["transform-style"].some((row) => row.class === "transform-style:$transformStyle")).toEqual(true);
+    expect(tables.transforms.skew.find((row) => row.class === "skew:6")?.css).toEqual("--T-skew:skew(6deg);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew,) var(--T-skew-x,) var(--T-skew-y,);");
+    expect(tables.transforms.skew.find((row) => row.class === "skew:[12deg_6deg]")?.css).toEqual("--T-skew:skew(12deg, 6deg);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew,) var(--T-skew-x,) var(--T-skew-y,);");
+    expect(tables.adjustments.cursor.some((row) => row.class === "cursor:[url(cursor.svg)_4_12,_pointer]")).toEqual(true);
+    expect(tables.adjustments.cursor.some((row) => row.class === "cursor:$cursor")).toEqual(true);
+    expect(tables.adjustments["interest-delay"].some((row) => row.class === "interest-delay:$interestDelay")).toEqual(true);
+    expect(tables.adjustments["interest-delay"].some((row) => row.class === "interest-delay:inherit")).toEqual(true);
+  });
+
   it("distinguishes empty CSS from declarations that exceed the size limit", () => {
     const root = fileURLToPath(new URL("..", import.meta.url));
     const tempDir = mkdtempSync(join(root, "scripts/.tmp-gen-vocab-"));

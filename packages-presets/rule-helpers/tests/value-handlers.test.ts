@@ -21,6 +21,10 @@ describe("value handlers (individual)", () => {
     expect(v.percent("50%")).toBe("50%");
     expect(v.fraction("1/2")).toBe("50%");
     expect(v.fraction("full")).toBe("100%");
+    expect(v.percent("garbage%")).toEqual(undefined);
+    expect(v.percent("1..2%")).toEqual(undefined);
+    expect(v.fraction("1/0")).toEqual(undefined);
+    expect(v.fraction("1/2/3")).toEqual(undefined);
   });
 
   it("alpha: decimals stay unitless while integer scale values become percentages", () => {
@@ -44,6 +48,11 @@ describe("value handlers (individual)", () => {
     expect(v.customIdent("invoice")).toEqual("invoice");
     expect(v.customIdent("-appendix")).toEqual("-appendix");
     expect(v.customIdent("--print-page")).toEqual("--print-page");
+    expect(v.customIdent("default")).toEqual(undefined);
+    expect(v.customIdent("DEFAULT")).toEqual(undefined);
+    expect(v.customIdent("Default")).toEqual(undefined);
+    expect(v.customIdent("inherit")).toEqual(undefined);
+    expect(v.customIdent("INHERIT")).toEqual(undefined);
     expect(v.customIdent("123")).toEqual(undefined);
     expect(v.customIdent("chapter()")).toEqual(undefined);
   });
@@ -76,6 +85,8 @@ describe("value handlers (individual)", () => {
     expect(v.degree("45")).toBe("45deg");
     expect(v.degree("1turn")).toBe("1turn");
     expect(v.degree("0")).toBe("0");
+    expect(v.time("1..2s")).toEqual(undefined);
+    expect(v.degree("1..2")).toEqual(undefined);
   });
 
   it("keyword handlers", () => {

@@ -30,6 +30,20 @@ describe("W3C timeline shorthand coverage", () => {
   });
 });
 
+describe("W3C transition shorthand coverage", () => {
+  it("does not count the TeaCSS transition preset as the complete CSS shorthand", () => {
+    const transitions = w3cPropertyCoverageGroups.find((group) => group.module === "css-transitions-1");
+    const transition = transitions?.rows.find((row) => row.property === "transition");
+
+    expect(transition?.teacss).toEqual("unsupported");
+    expect(transition?.syntax).toEqual([]);
+    expect(transition?.note.includes("same-named `transition` preset")).toEqual(true);
+    expect(transition?.note.includes("`transition-property`, `transition-timing-function`, and `transition-duration`")).toEqual(true);
+    expect(transitions?.supported).toEqual(4);
+    expect(transitions?.unsupported).toEqual(1);
+  });
+});
+
 describe("W3C mask-border coverage", () => {
   it("marks the removed mask-border family as Not provided", () => {
     const masking = w3cPropertyCoverageGroups.find((group) => group.module === "css-masking-1");
@@ -44,9 +58,9 @@ describe("W3C mask-border coverage", () => {
     expect(masking?.supported).toEqual(12);
     expect(masking?.planned).toEqual(0);
     expect(masking?.unsupported).toEqual(8);
-    expect(w3cPropertyCoverageSummary.supported).toEqual(593);
+    expect(w3cPropertyCoverageSummary.supported).toEqual(592);
     expect(w3cPropertyCoverageSummary.planned).toEqual(0);
-    expect(w3cPropertyCoverageSummary.unsupported).toEqual(130);
+    expect(w3cPropertyCoverageSummary.unsupported).toEqual(131);
   });
 });
 
@@ -113,6 +127,12 @@ describe("W3C completed planned property coverage", () => {
     expect(row("css-nav-1", "spatial-navigation-function")?.syntax).toEqual(["spatial-nav-function:"]);
   });
 
+  it("records the current CSS UI 4 caret and window-drag contracts", () => {
+    expect(row("css-ui-4", "caret")?.note.includes("`caret-color:`")).toEqual(true);
+    expect(row("css-ui-4", "window-drag")?.w3cStatus).toEqual("ED");
+    expect(row("css-ui-4", "window-drag")?.url).toEqual("https://drafts.csswg.org/css-ui-4/#propdef-window-drag");
+  });
+
   it("records speech boundary shorthands as not provided", () => {
     expect(row("css-speech-1", "pause")?.teacss).toEqual("unsupported");
     expect(row("css-speech-1", "pause")?.syntax).toEqual([]);
@@ -161,9 +181,9 @@ describe("W3C coverage statistics", () => {
       groups: 84,
       pending: 0,
       planned: 0,
-      supported: 593,
+      supported: 592,
       total: 723,
-      unsupported: 130,
+      unsupported: 131,
     });
     expect(w3cPropertyCoverageGroups.reduce((sum, group) => sum + group.supported, 0)).toEqual(w3cPropertyCoverageSummary.supported);
     expect(w3cPropertyCoverageGroups.reduce((sum, group) => sum + group.planned, 0)).toEqual(w3cPropertyCoverageSummary.planned);

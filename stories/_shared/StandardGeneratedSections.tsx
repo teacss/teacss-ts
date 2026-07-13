@@ -32,6 +32,7 @@ type StandardGeneratedTokenReferenceProps = {
   isSupportedForm?: (row: GeneratedGuidanceRow) => boolean;
   property?: string;
   rows: readonly GeneratedGuidanceRow[];
+  themeTokenValues?: readonly string[];
 };
 
 type StandardGeneratedDemoProps = {
@@ -56,6 +57,7 @@ type StandardGeneratedDemoProps = {
   sourceHint?: string;
   splitDemoSections?: boolean;
   table: GeneratedVocabTable;
+  themeTokenValues?: readonly string[];
   title: ReactNode;
 };
 
@@ -379,15 +381,25 @@ function StandardGeneratedColorTokenReference({ anchorPrefix, groupDataAttribute
   );
 }
 
-export function StandardGeneratedTokenReference({ anchorPrefix, cssKeywordTitle = tokenReferenceTitles.cssKeywords, extraRows, groupDataAttribute, groupRowsByCssProperty = false, isSupportedForm = defaultIsSupportedForm, property = "", rows }: StandardGeneratedTokenReferenceProps) {
+export function StandardGeneratedTokenReference({ anchorPrefix, cssKeywordTitle = tokenReferenceTitles.cssKeywords, extraRows, groupDataAttribute, groupRowsByCssProperty = false, isSupportedForm = defaultIsSupportedForm, property = "", rows, themeTokenValues = [] }: StandardGeneratedTokenReferenceProps) {
   const allRows = withAdditionalRows(rows, extraRows);
   const paletteRows = allRows.filter((row) => paletteReferenceRow(row));
   if (paletteRows.length >= 10) return <StandardGeneratedColorTokenReference anchorPrefix={anchorPrefix} groupDataAttribute={groupDataAttribute} isSupportedForm={isSupportedForm} rows={allRows} />;
 
-  const cssKeywordRows = allRows.filter((row) => !isSupportedForm(row) && !isGlobalKeywordValue(row.value));
-  const supportedRows = allRows.filter((row) => isSupportedForm(row));
+  const themeTokenValueSet = new Set(themeTokenValues);
+  const themeTokenRows = allRows.filter((row) => themeTokenValueSet.has(row.value));
+  const cssKeywordRows = allRows.filter((row) => !themeTokenValueSet.has(row.value) && !isSupportedForm(row) && !isGlobalKeywordValue(row.value));
+  const supportedRows = allRows.filter((row) => !themeTokenValueSet.has(row.value) && isSupportedForm(row));
   const globalRows = allRows.filter((row) => isGlobalKeywordValue(row.value));
   const groups: RuleReferenceGroup[] = [];
+
+  if (themeTokenRows.length) {
+    groups.push({
+      title: tokenReferenceTitles.themeTokens,
+      dataValue: "theme-tokens",
+      rows: referenceRows(themeTokenRows),
+    });
+  }
 
   if (cssKeywordRows.length) {
     const cssKeywordSections = groupRowsByCssProperty ? cssPropertyReferenceSections(cssKeywordRows) : (groupedPrefixReferenceSections(property, cssKeywordRows) ?? groupedCssKeywordSections(property, cssKeywordRows));
@@ -452,6 +464,7 @@ export function StandardGeneratedDemo({
   sourceHint,
   splitDemoSections,
   table,
+  themeTokenValues,
   title,
 }: StandardGeneratedDemoProps) {
   const rows = standardGeneratedRows(table, property, guidance);
@@ -498,7 +511,17 @@ export function StandardGeneratedDemo({
       intro={intro}
       examplesNote={examplesNote}
       reference={
-        <StandardGeneratedTokenReference anchorPrefix={anchorPrefix ?? property} cssKeywordTitle={cssKeywordTitle} extraRows={extraReferenceRows} groupDataAttribute={referenceGroupDataAttribute} groupRowsByCssProperty={groupReferenceRowsByCssProperty} isSupportedForm={isSupportedForm} property={property} rows={rows} />
+        <StandardGeneratedTokenReference
+          anchorPrefix={anchorPrefix ?? property}
+          cssKeywordTitle={cssKeywordTitle}
+          extraRows={extraReferenceRows}
+          groupDataAttribute={referenceGroupDataAttribute}
+          groupRowsByCssProperty={groupReferenceRowsByCssProperty}
+          isSupportedForm={isSupportedForm}
+          property={property}
+          rows={rows}
+          themeTokenValues={themeTokenValues}
+        />
       }
       referenceNote={referenceNote ?? `CSS keywords, TeaCSS-supported forms, and global keywords for ${property}.`}
     >

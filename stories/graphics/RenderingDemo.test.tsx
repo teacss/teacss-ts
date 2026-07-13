@@ -34,14 +34,25 @@ describe("ViewTransitionNameDemo", () => {
   it("uses real View Transition controls for both root and independently named captures", () => {
     const html = renderToStaticMarkup(<ViewTransitionNameDemo />);
 
-    expect(html.match(/data-view-transition-name-sample=""/g)?.length).toEqual(3);
-    expect(html.match(/data-view-transition-trigger=""/g)?.length).toEqual(3);
-    expect(html.match(/<button(?=[^>]*data-view-transition-trigger="")(?=[^>]*type="button")[^>]*>/g)?.length).toEqual(3);
+    expect(html.match(/data-view-transition-name-sample=""/g)?.length).toEqual(5);
+    expect(html.match(/data-view-transition-trigger=""/g)?.length).toEqual(5);
+    expect(html.match(/<button(?=[^>]*data-view-transition-trigger="")(?=[^>]*type="button")[^>]*>/g)?.length).toEqual(5);
     expect(html.includes("view-transition-name:none")).toEqual(true);
+    expect(html.includes("view-transition-name:auto")).toEqual(true);
+    expect(html.includes("view-transition-name:match-element")).toEqual(true);
     expect(html.includes("view-transition-name:header")).toEqual(true);
     expect(html.includes("view-transition-name:[a]")).toEqual(true);
+    expect(html.includes("auto derives a unique name from the element id when present")).toEqual(true);
+    expect(html.includes("match-element derives a unique name from element identity for same-document transitions")).toEqual(true);
+    expect(html.includes('data-token="view-transition-name:[hero-card]"')).toEqual(true);
+    expect(html.includes('data-token="view-transition-name:$viewTransitionName"')).toEqual(true);
+    expect(html.includes('data-token="view-transition-name:inherit"')).toEqual(true);
     expect(html.includes("document.startViewTransition()")).toEqual(true);
     expect(html.includes("none leaves the subject inside the root capture")).toEqual(true);
     expect(/data-view-transition-name-sample=""[^>]*style=/.test(html)).toEqual(false);
+    expect(html.match(/aria-expanded="false"/g)?.length).toEqual(5);
+    expect(html.match(/aria-controls=/g)?.length).toEqual(5);
+    expect(html.includes('aria-pressed="false"')).toEqual(false);
+    expect(html.match(/>Toggle view state<\/button>/g)?.length).toEqual(5);
   });
 });

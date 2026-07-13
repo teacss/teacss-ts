@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from "react";
+import type { ReactNode } from "react";
 import { LabeledSample } from "../_shared/DemoPrimitives";
 import { ruleFrameClassName } from "../_shared/RuleTokenGallery";
 import { BrowserGatedCssNote } from "../_shared/SupportNotes";
@@ -7,17 +7,11 @@ import { type AnimationDemoRow, type AnimationExampleGroup, AnimationReplayGroup
 const authoredFrameClassName = `${ruleFrameClassName} box-sizing:border p:[10px]`;
 const motionStageClassName = `${authoredFrameClassName} w:[220px] min-h:[126px] d:grid gap:2x align-content:center justify-items:center overflow:hidden`;
 const motionLabelClassName = "text-color:[color-mix(in_oklab,currentColor_58%,transparent)] font-size:[12px]";
-const motionBoxBaseClassName = "d:grid place-items:center text-color:white bg-color:teal-700 font-family:mono font-size:[12px] font-weight:7x animation-play:paused@motion-reduce";
+const motionBoxBaseClassName = "d:grid place-items:center text-color:white bg-color:teal-700 font-family:mono font-size:[12px] font-weight:7x animation-play:paused!@motion-reduce";
 const timelineSceneClassName = `${authoredFrameClassName} w:[300px] d:grid gap:[10px]`;
 const timelineHeaderClassName = "d:flex justify-content:between gap:2x";
-const timelineTrackClassName = "h:[12px] radius:full overflow:hidden bg-color:[color-mix(in_oklab,currentColor_9%,transparent)]";
-const timelineProgressClassName = "d:block w:$animation-progress h:full bg-color:teal-700";
-const timelinePreviewClassName = "min-h:[52px] d:grid place-items:center bg-color:[color-mix(in_oklab,#0f766e_16%,transparent)]";
-const rangeSceneClassName = `${authoredFrameClassName} w:[320px] d:grid gap:[10px]`;
-const rangeTrackClassName = "position:relative h:[72px] bg-image:[linear-gradient(90deg,color-mix(in_oklab,currentColor_6%,transparent),color-mix(in_oklab,currentColor_2%,transparent))] border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_12%,transparent)]";
-const rangeBarClassName = "position:absolute i-l:$animation-range-start i-r:[calc(100%_-_var(--animation-range-end))] i-t:[22px] h:[14px] radius:full bg-color:teal-700";
-const rangeStartClassName = "position:absolute i-l:$animation-range-start i-t:[44px] text-color:[color-mix(in_oklab,currentColor_58%,transparent)] font-size:[11px]";
-const rangeEndClassName = "position:absolute i-l:$animation-range-end i-t:[44px] text-color:[color-mix(in_oklab,currentColor_58%,transparent)] font-size:[11px]";
+const scrollViewportClassName = "h:[164px] overflow-y:auto overscroll-y:contain d:grid justify-items:center bg-color:[color-mix(in_oklab,#0f766e_8%,transparent)] outline outline-width:1 outline-color:[color-mix(in_oklab,currentColor_13%,transparent)]";
+const scrollSpacerClassName = "h:[112px] w:full d:grid place-items:center text-color:[color-mix(in_oklab,currentColor_48%,transparent)] font-size:[11px]";
 
 function MotionStage({ className, label, children }: { className: string; label: ReactNode; children: ReactNode }) {
   return (
@@ -30,42 +24,34 @@ function MotionStage({ className, label, children }: { className: string; label:
   );
 }
 
-function MotionBox({ children, className = "", compact = false }: { children: ReactNode; className?: string; compact?: boolean }) {
-  return <div className={`${className} ${motionBoxBaseClassName} ${compact ? "w:[42px] h:[42px]" : "w:[58px] h:[58px]"}`}>{children}</div>;
+function MotionBox({ children, className = "", compact = false, scrollTarget = false }: { children: ReactNode; className?: string; compact?: boolean; scrollTarget?: boolean }) {
+  return (
+    <div className={`${className} ${motionBoxBaseClassName} ${compact ? "w:[42px] h:[42px]" : "w:[58px] h:[58px]"}`} data-scroll-animation-target={scrollTarget ? "" : undefined}>
+      {children}
+    </div>
+  );
 }
 
-function TimelineScene({ className, title, progress, kind }: { className: string; title: string; progress: string; kind: string }) {
+function ScrollDrivenScene({ className, title, kind, progressSource = "scroll" }: { className: string; title: string; kind: string; progressSource?: "time" | "detached" | "scroll" }) {
+  const durationClassName = progressSource === "time" ? "animation-duration:1600 animation-direction:alternate animation-iteration:infinite" : progressSource === "detached" ? "animation-duration:1600" : "animation-duration:auto";
+  const instruction = progressSource === "time" ? "Time advances automatically; scrolling does not drive this target." : progressSource === "detached" ? "No timeline advances this target; scrolling does not change it." : "The target owns the timeline and range classes; scroll this frame to drive it.";
+
   return (
     <LabeledSample label={className}>
-      <div className={`${className} ${timelineSceneClassName}`} data-animation-dynamic="" style={{ "--animation-progress": progress } as CSSProperties}>
+      <div className={timelineSceneClassName}>
         <div className={timelineHeaderClassName}>
           <strong>{title}</strong>
           <span className={motionLabelClassName}>{kind}</span>
         </div>
-        <div className={timelineTrackClassName}>
-          <span className={timelineProgressClassName} />
-        </div>
-        <div className={timelinePreviewClassName}>
-          <MotionBox className="animation:fade-in" compact>
+        {/* biome-ignore lint/a11y/noNoninteractiveTabindex: this overflow region must be keyboard-scrollable. */}
+        <section className={scrollViewportClassName} tabIndex={0} aria-label={`${title}; scroll to inspect animation progress`}>
+          <span className={scrollSpacerClassName}>scroll down</span>
+          <MotionBox className={`keyframes:fade-in animation-name:fade-in ${durationClassName} ${className} animation-fill:both`} compact scrollTarget>
             fade
           </MotionBox>
-        </div>
-      </div>
-    </LabeledSample>
-  );
-}
-
-function RangeScene({ className, title, start = "20%", end = "78%", marker = "active range" }: { className: string; title: string; start?: string; end?: string; marker?: string }) {
-  return (
-    <LabeledSample label={className}>
-      <div className={`${className} ${rangeSceneClassName}`} data-animation-dynamic="" style={{ "--animation-range-start": start, "--animation-range-end": end } as CSSProperties}>
-        <strong>{title}</strong>
-        <div className={rangeTrackClassName}>
-          <span className={rangeBarClassName} />
-          <span className={rangeStartClassName}>start</span>
-          <span className={rangeEndClassName}>end</span>
-        </div>
-        <span className={motionLabelClassName}>{marker}</span>
+          <span className={scrollSpacerClassName}>scroll up</span>
+        </section>
+        <span className={motionLabelClassName}>{instruction}</span>
       </div>
     </LabeledSample>
   );
@@ -108,20 +94,20 @@ export function KeyframesDemo() {
       note: "Use keyframes:<name> to emit a reusable @keyframes block, then pair it with animation-name and timing longhands when you need manual composition.",
       samples: [
         <AnimationReplayGroup key="keyframes-replay" replayableCount={2}>
-          {(replayRun) => [
+          {(replayRun, paused) => [
             <MotionStage key="spin" className="keyframes:spin" label="named keyframes">
-              <MotionBox className="keyframes:spin animation-name:spin animation-duration:1000 animation-timing:linear animation-iteration:infinite animation-play:paused@motion-reduce">spin</MotionBox>
+              <MotionBox className={`keyframes:spin animation-name:spin animation-duration:1000 animation-timing:linear animation-iteration:infinite animation-play:paused!@motion-reduce ${paused ? "animation-play:paused!" : ""}`}>spin</MotionBox>
             </MotionStage>,
             <MotionStage key="pulse" className="keyframes:pulse" label="opacity pulse">
-              <MotionBox className="keyframes:pulse animation-name:pulse animation-duration:1000 animation-iteration:infinite animation-play:paused@motion-reduce">pulse</MotionBox>
+              <MotionBox className={`keyframes:pulse animation-name:pulse animation-duration:1000 animation-iteration:infinite animation-play:paused!@motion-reduce ${paused ? "animation-play:paused!" : ""}`}>pulse</MotionBox>
             </MotionStage>,
             <MotionStage key="slide" className="keyframes:slide-in-up" label="entrance motion">
-              <MotionBox key={animationSampleReplayKey("keyframes:slide-in-up", true, replayRun)} className="keyframes:slide-in-up animation-name:slide-in-up animation-duration:700 animation-fill:both animation-play:paused@motion-reduce">
+              <MotionBox key={animationSampleReplayKey("keyframes:slide-in-up", true, replayRun)} className={`keyframes:slide-in-up animation-name:slide-in-up animation-duration:700 animation-fill:both animation-play:paused!@motion-reduce ${paused ? "animation-play:paused!" : ""}`}>
                 slide
               </MotionBox>
             </MotionStage>,
             <MotionStage key="fade" className="keyframes:fade-in" label="fade motion">
-              <MotionBox key={animationSampleReplayKey("keyframes:fade-in", true, replayRun)} className="keyframes:fade-in animation-name:fade-in animation-duration:700 animation-fill:both animation-play:paused@motion-reduce">
+              <MotionBox key={animationSampleReplayKey("keyframes:fade-in", true, replayRun)} className={`keyframes:fade-in animation-name:fade-in animation-duration:700 animation-fill:both animation-play:paused!@motion-reduce ${paused ? "animation-play:paused!" : ""}`}>
                 fade
               </MotionBox>
             </MotionStage>,
@@ -155,17 +141,17 @@ export function AnimationTimelineDemo() {
     {
       title: "CSS keywords",
       note: "auto uses the default document time timeline. none detaches the animation from any progress source.",
-      samples: [<TimelineScene key="auto" className="animation:fade-in animation-timeline:auto" title="time timeline" progress="42%" kind="auto" />, <TimelineScene key="none" className="animation:fade-in animation-timeline:none" title="no active timeline" progress="0%" kind="none" />],
+      samples: [<ScrollDrivenScene key="auto" className="animation-timeline:auto" title="time timeline" kind="auto" progressSource="time" />, <ScrollDrivenScene key="none" className="animation-timeline:none" title="no active timeline" kind="none" progressSource="detached" />],
     },
     {
       title: "Supported forms",
       note: "Use bracket syntax for timeline functions such as scroll() and view().",
       samples: [
         <div key="scroll" className="d:grid gap:2x">
-          <TimelineScene className="animation:fade-in animation-timeline:[scroll()]" title="scroll progress" progress="64%" kind="scroll()" />
+          <ScrollDrivenScene className="animation-timeline:[scroll()]" title="scroll progress" kind="scroll()" />
           <BrowserGatedCssNote property="animation-timeline" value="scroll()" effect="guaranteed live scroll-driven animation support" />
         </div>,
-        <TimelineScene key="view" className="animation:fade-in animation-timeline:[view()]" title="view timeline" progress="72%" kind="view()" />,
+        <ScrollDrivenScene key="view" className="animation-timeline:[view()]" title="view timeline" kind="view()" />,
       ],
     },
   ];
@@ -188,23 +174,31 @@ export function AnimationTimelineDemo() {
 export function AnimationRangeDemo() {
   const rows = animationRows("animation-range", [
     { className: "animation-range:normal", guidance: "Uses the timeline's normal attachment range.", sampleLabel: "normal" },
-    { className: "animation-range:[cover]", guidance: "Maps playback while the target covers the timeline subject area.", sampleLabel: "cover" },
-    { className: "animation-range:[entry]", guidance: "Maps playback to the entry phase as the target comes into view.", sampleLabel: "entry" },
-    { className: "animation-range:[exit]", guidance: "Maps playback to the exit phase as the target leaves view.", sampleLabel: "exit" },
+    { className: "animation-range:cover", guidance: "Maps playback across the full view-progress range, from the subject first entering the visibility range until it fully exits.", sampleLabel: "cover" },
+    { className: "animation-range:contain", guidance: "Maps playback across the interval where the subject is fully contained by, or fully covers, the view-progress visibility range.", sampleLabel: "contain" },
+    { className: "animation-range:entry", guidance: "Maps playback to the entry phase as the target comes into view.", sampleLabel: "entry" },
+    { className: "animation-range:exit", guidance: "Maps playback to the exit phase as the target leaves view.", sampleLabel: "exit" },
+    { className: "animation-range:entry-crossing", guidance: "Maps playback across the entry-side crossing interval.", sampleLabel: "entry-x" },
+    { className: "animation-range:exit-crossing", guidance: "Maps playback across the exit-side crossing interval.", sampleLabel: "exit-x" },
+    { className: "animation-range:scroll", guidance: "Maps playback to the full scroll range of the scroll container underlying the view-progress timeline.", sampleLabel: "scroll" },
   ]);
   const groups: readonly AnimationExampleGroup[] = [
     {
       title: "CSS keyword",
       note: "normal uses the timeline's default attachment range.",
-      samples: [<RangeScene key="normal" className="animation:fade-in animation-timeline:[view()] animation-range:normal" title="normal range" marker="default attachment" />],
+      samples: [<ScrollDrivenScene key="normal" className="animation-timeline:[view()] animation-range:normal" title="normal range" kind="default attachment" />],
     },
     {
       title: "Supported forms",
-      note: "Use bracket syntax for named timeline ranges and explicit range offsets.",
+      note: "Standard named ranges use bare values. Use bracket syntax only when adding explicit offsets or complete start/end combinations.",
       samples: [
-        <RangeScene key="cover" className="animation:fade-in animation-timeline:[view()] animation-range:[cover]" title="cover phase" start="10%" end="88%" marker="cover phase" />,
-        <RangeScene key="entry" className="animation:fade-in animation-timeline:[view()] animation-range:[entry]" title="entry phase" start="8%" end="46%" marker="entry phase" />,
-        <RangeScene key="exit" className="animation:fade-in animation-timeline:[view()] animation-range:[exit]" title="exit phase" start="54%" end="92%" marker="exit phase" />,
+        <ScrollDrivenScene key="cover" className="animation-timeline:[view()] animation-range:cover" title="cover phase" kind="cover" />,
+        <ScrollDrivenScene key="contain" className="animation-timeline:[view()] animation-range:contain" title="contain phase" kind="contain" />,
+        <ScrollDrivenScene key="entry" className="animation-timeline:[view()] animation-range:entry" title="entry phase" kind="entry" />,
+        <ScrollDrivenScene key="exit" className="animation-timeline:[view()] animation-range:exit" title="exit phase" kind="exit" />,
+        <ScrollDrivenScene key="entry-crossing" className="animation-timeline:[view()] animation-range:entry-crossing" title="entry crossing" kind="entry-crossing" />,
+        <ScrollDrivenScene key="exit-crossing" className="animation-timeline:[view()] animation-range:exit-crossing" title="exit crossing" kind="exit-crossing" />,
+        <ScrollDrivenScene key="scroll" className="animation-timeline:[view()] animation-range:scroll" title="scroll-container range" kind="scroll" />,
       ],
     },
   ];
@@ -227,23 +221,33 @@ export function AnimationRangeDemo() {
 export function AnimationRangeStartDemo() {
   const rows = animationRows("animation-range-start", [
     { className: "animation-range-start:normal", guidance: "Uses the normal start boundary from the attached timeline.", sampleLabel: "normal" },
-    { className: "animation-range-start:[cover]", guidance: "Starts when the cover phase begins.", sampleLabel: "cover" },
-    { className: "animation-range-start:[entry]", guidance: "Starts playback during the target's entry phase.", sampleLabel: "entry" },
-    { className: "animation-range-start:[exit]", guidance: "Starts playback as the target begins to leave.", sampleLabel: "exit" },
+    { className: "animation-range-start:cover", guidance: "Starts when the subject first enters the view-progress visibility range.", sampleLabel: "cover" },
+    { className: "animation-range-start:contain", guidance: "Starts when the subject first becomes fully contained by, or fully covers, the view-progress visibility range.", sampleLabel: "contain" },
+    { className: "animation-range-start:entry", guidance: "Starts playback during the target's entry phase.", sampleLabel: "entry" },
+    { className: "animation-range-start:exit", guidance: "Starts playback as the target begins to leave.", sampleLabel: "exit" },
+    { className: "animation-range-start:entry-crossing", guidance: "Starts at the entry-side crossing boundary.", sampleLabel: "entry-x" },
+    { className: "animation-range-start:exit-crossing", guidance: "Starts at the exit-side crossing boundary.", sampleLabel: "exit-x" },
+    { className: "animation-range-start:scroll", guidance: "Starts at the startmost scroll position of the scroll container underlying the view-progress timeline.", sampleLabel: "scroll" },
+    { className: "animation-range-start:10%", guidance: "Starts at an explicit 10% timeline offset.", sampleLabel: "10%" },
   ]);
   const groups: readonly AnimationExampleGroup[] = [
     {
       title: "CSS keyword",
       note: "normal uses the start boundary from the attached timeline's default range.",
-      samples: [<RangeScene key="normal" className="animation:fade-in animation-timeline:[view()] animation-range-start:normal" title="normal start" start="18%" end="78%" marker="default start boundary" />],
+      samples: [<ScrollDrivenScene key="normal" className="animation-timeline:[view()] animation-range-start:normal" title="normal start" kind="default start" />],
     },
     {
       title: "Supported forms",
-      note: "Use bracket syntax when only the start boundary needs a named phase or offset.",
+      note: "Standard named boundaries use bare values. Use bracket syntax when adding an explicit offset.",
       samples: [
-        <RangeScene key="cover" className="animation:fade-in animation-timeline:[view()] animation-range-start:[cover]" title="cover start" start="10%" end="80%" marker="start boundary: cover" />,
-        <RangeScene key="entry" className="animation:fade-in animation-timeline:[view()] animation-range-start:[entry]" title="entry start" start="24%" end="84%" marker="start boundary: entry" />,
-        <RangeScene key="exit" className="animation:fade-in animation-timeline:[view()] animation-range-start:[exit]" title="exit start" start="58%" end="94%" marker="start boundary: exit" />,
+        <ScrollDrivenScene key="cover" className="animation-timeline:[view()] animation-range-start:cover" title="cover start" kind="cover" />,
+        <ScrollDrivenScene key="contain" className="animation-timeline:[view()] animation-range-start:contain" title="contain start" kind="contain" />,
+        <ScrollDrivenScene key="entry" className="animation-timeline:[view()] animation-range-start:entry" title="entry start" kind="entry" />,
+        <ScrollDrivenScene key="exit" className="animation-timeline:[view()] animation-range-start:exit" title="exit start" kind="exit" />,
+        <ScrollDrivenScene key="entry-crossing" className="animation-timeline:[view()] animation-range-start:entry-crossing" title="entry crossing start" kind="entry-crossing" />,
+        <ScrollDrivenScene key="exit-crossing" className="animation-timeline:[view()] animation-range-start:exit-crossing" title="exit crossing start" kind="exit-crossing" />,
+        <ScrollDrivenScene key="scroll" className="animation-timeline:[view()] animation-range-start:scroll" title="scroll-container start" kind="scroll" />,
+        <ScrollDrivenScene key="ten-percent" className="animation-timeline:[view()] animation-range-start:10%" title="10% start" kind="length-percentage" />,
       ],
     },
   ];
@@ -266,23 +270,31 @@ export function AnimationRangeStartDemo() {
 export function AnimationRangeEndDemo() {
   const rows = animationRows("animation-range-end", [
     { className: "animation-range-end:normal", guidance: "Uses the normal end boundary from the attached timeline.", sampleLabel: "normal" },
-    { className: "animation-range-end:[cover]", guidance: "Finishes at the cover boundary.", sampleLabel: "cover" },
-    { className: "animation-range-end:[entry]", guidance: "Finishes when the entry phase boundary is reached.", sampleLabel: "entry" },
-    { className: "animation-range-end:[exit]", guidance: "Finishes at the end of the exit phase.", sampleLabel: "exit" },
+    { className: "animation-range-end:cover", guidance: "Finishes when the subject fully exits the view-progress visibility range.", sampleLabel: "cover" },
+    { className: "animation-range-end:contain", guidance: "Finishes when the subject stops being fully contained by, or fully covering, the view-progress visibility range.", sampleLabel: "contain" },
+    { className: "animation-range-end:entry", guidance: "Finishes when the entry phase boundary is reached.", sampleLabel: "entry" },
+    { className: "animation-range-end:exit", guidance: "Finishes at the end of the exit phase.", sampleLabel: "exit" },
+    { className: "animation-range-end:entry-crossing", guidance: "Finishes at the entry-side crossing boundary.", sampleLabel: "entry-x" },
+    { className: "animation-range-end:exit-crossing", guidance: "Finishes at the exit-side crossing boundary.", sampleLabel: "exit-x" },
+    { className: "animation-range-end:scroll", guidance: "Finishes at the endmost scroll position of the scroll container underlying the view-progress timeline.", sampleLabel: "scroll" },
   ]);
   const groups: readonly AnimationExampleGroup[] = [
     {
       title: "CSS keyword",
       note: "normal uses the end boundary from the attached timeline's default range.",
-      samples: [<RangeScene key="normal" className="animation:fade-in animation-timeline:[view()] animation-range-end:normal" title="normal end" start="18%" end="78%" marker="default end boundary" />],
+      samples: [<ScrollDrivenScene key="normal" className="animation-timeline:[view()] animation-range-end:normal" title="normal end" kind="default end" />],
     },
     {
       title: "Supported forms",
-      note: "Use bracket syntax when only the end boundary needs a named phase or offset.",
+      note: "Standard named boundaries use bare values. Use bracket syntax when adding an explicit offset.",
       samples: [
-        <RangeScene key="cover" className="animation:fade-in animation-timeline:[view()] animation-range-end:[cover]" title="cover end" start="10%" end="82%" marker="end boundary: cover" />,
-        <RangeScene key="entry" className="animation:fade-in animation-timeline:[view()] animation-range-end:[entry]" title="entry end" start="12%" end="48%" marker="end boundary: entry" />,
-        <RangeScene key="exit" className="animation:fade-in animation-timeline:[view()] animation-range-end:[exit]" title="exit end" start="52%" end="94%" marker="end boundary: exit" />,
+        <ScrollDrivenScene key="cover" className="animation-timeline:[view()] animation-range-end:cover" title="cover end" kind="cover" />,
+        <ScrollDrivenScene key="contain" className="animation-timeline:[view()] animation-range-end:contain" title="contain end" kind="contain" />,
+        <ScrollDrivenScene key="entry" className="animation-timeline:[view()] animation-range-end:entry" title="entry end" kind="entry" />,
+        <ScrollDrivenScene key="exit" className="animation-timeline:[view()] animation-range-end:exit" title="exit end" kind="exit" />,
+        <ScrollDrivenScene key="entry-crossing" className="animation-timeline:[view()] animation-range-end:entry-crossing" title="entry crossing end" kind="entry-crossing" />,
+        <ScrollDrivenScene key="exit-crossing" className="animation-timeline:[view()] animation-range-end:exit-crossing" title="exit crossing end" kind="exit-crossing" />,
+        <ScrollDrivenScene key="scroll" className="animation-timeline:[view()] animation-range-end:scroll" title="scroll-container end" kind="scroll" />,
       ],
     },
   ];

@@ -1,14 +1,69 @@
 import type { DynamicMatcher, Rule } from "@teacss/core";
 import * as constants from "../constants";
-import { defineProperty, h, makeStaticRules, placementMap } from "../helpers";
+import { angleRE, defineProperty, h, lengthRE, makeStaticRules, numberWithUnitRE, placementMap } from "../helpers";
 import type { Theme } from "../types";
 
-/** Resolve a translate length: number → spacing scale, `full` → 100%, else raw. */
-function translateValue(value: string): string | number | undefined {
+/** Resolve a TeaCSS translate scalar: number → spacing, fraction/full → percentage, else a length. */
+function translateScalar(value: string): string | number | undefined {
   if (value === "full") return "100%";
   const number = h.number(value);
   if (number != null) return `calc(var(--spacing) * ${number})`;
-  return h.bracket.cssvar.global.none.fraction.rem(value);
+  return h.fraction.rem(value);
+}
+
+function isLength(value: string, allowNegative = false, allowUnitlessZero = true): boolean {
+  if (allowUnitlessZero && value === "0") return true;
+  if (lengthRE.test(value)) return allowNegative || Number.parseFloat(value) >= 0;
+
+  const match = value.match(numberWithUnitRE);
+  if (!match) return false;
+  const [, number, unit] = match;
+  const numericValue = Number(number);
+  return number.length > 0 && Number.isFinite(numericValue) && unit != null && unit !== "%" && (allowNegative || numericValue >= 0);
+}
+
+function isLengthFunction(value: string): boolean {
+  return !value.includes("%") && /^(?:calc|clamp|env|max|min|var)\(/.test(value);
+}
+
+function isLengthPercentage(value: string): boolean {
+  return isLength(value, true) || /^-?(?:\d+(?:\.\d+)?|\.\d+)%$/.test(value) || /^(?:calc|clamp|env|max|min|var)\(/.test(value);
+}
+
+function isTranslateZValue(value: string | number): boolean {
+  const stringValue = String(value);
+  if (stringValue === "none" || stringValue.includes("%")) return false;
+  return isLength(stringValue, true) || isLengthFunction(stringValue);
+}
+
+function perspectiveValue(value: string): string | undefined {
+  const indirect = h.cssvar.global(value);
+  if (indirect != null) return indirect;
+
+  const arbitrary = h.bracket(value);
+  if (arbitrary != null) return isLength(arbitrary) || isLengthFunction(arbitrary) ? arbitrary : undefined;
+
+  const number = h.number(value);
+  if (number != null) return Number(number) >= 0 ? `${number}px` : undefined;
+  return isLength(value) ? value : undefined;
+}
+
+function isNonNegativeZoom(value: string): boolean {
+  const match = value.match(/^(\d+(?:\.\d*)?|\.\d+)(%)?$/);
+  return match != null && Number(match[1]) >= 0;
+}
+
+function zoomValue(value: string): string | undefined {
+  const indirect = h.cssvar.global(value);
+  if (indirect != null) return indirect;
+
+  const arbitrary = h.bracket(value);
+  if (arbitrary != null) {
+    if (isNonNegativeZoom(arbitrary)) return arbitrary;
+    return /^(?:calc|clamp|max|min|var)\(/.test(arbitrary) ? arbitrary : undefined;
+  }
+
+  return isNonNegativeZoom(value) ? value : undefined;
 }
 
 function splitTranslateComponents(value: string): string[] | undefined {
@@ -66,6 +121,24 @@ function splitTranslateComponents(value: string): string[] | undefined {
   return parts;
 }
 
+const scaleComponentRE = /^[+-]?(?:\d+|\d*\.\d+)(?:e[+-]?\d+)?%?$/i;
+
+function isScaleComponent(value: string): boolean {
+  return scaleComponentRE.test(value) || /^(?:calc|clamp|max|min|var)\(/.test(value);
+}
+
+function isAngleValue(value: string): boolean {
+  return value === "0" || angleRE.test(value) || /^(?:calc|clamp|max|min|var)\(/.test(value);
+}
+
+function isRotateValue(value: string): boolean {
+  const parts = splitTranslateComponents(value);
+  if (parts == null) return false;
+  if (parts.length === 1) return isAngleValue(parts[0]);
+  if (parts.length === 2) return /^(?:x|y|z)$/.test(parts[0]) && isAngleValue(parts[1]);
+  return parts.length === 4 && parts.slice(0, 3).every((part) => /^[+-]?(?:\d+|\d*\.\d+)(?:e[+-]?\d+)?$/i.test(part)) && isAngleValue(parts[3]);
+}
+
 // translate is composed from per-axis vars so `translate-x` / `-y` / `-z` stack
 // instead of overwriting each other. The vars are
 // @property-registered (inherits: false) so a parent's axis never bleeds into a child;
@@ -78,30 +151,37 @@ const SCALE_CSS = "var(--T-scale-x, 1) var(--T-scale-y, 1) var(--T-scale-z, 1)";
 const scaleProps = ["--T-scale-x", "--T-scale-y", "--T-scale-z"].map((v) => defineProperty(v));
 
 // The CSS `rotate` property can hold only ONE axis rotation, so axis rotations
-// (`rotate-x/-y/-z`) and skews (`skew-x/-y`) compose through the `transform`
-// property instead — each writes its own function into a shared chain so they
-// stack (empty fallback drops unset slots, like the filter chain). Plain
-// `rotate:<angle>` stays on the `rotate` property.
-const TRANSFORM_CSS = "var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew-x,) var(--T-skew-y,)";
-const transformProps = ["--T-rotate-x", "--T-rotate-y", "--T-rotate-z", "--T-skew-x", "--T-skew-y"].map((v) => defineProperty(v));
+// (`rotate-x/-y/-z`) and skews (`skew`, `skew-x`, `skew-y`) compose through
+// the `transform` property instead — each writes its own function into a
+// shared chain so they stack (empty fallback drops unset slots, like the
+// filter chain). Plain `rotate:<angle>` stays on the `rotate` property.
+const TRANSFORM_CSS = "var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew,) var(--T-skew-x,) var(--T-skew-y,)";
+const transformProps = ["--T-rotate-x", "--T-rotate-y", "--T-rotate-z", "--T-skew", "--T-skew-x", "--T-skew-y"].map((v) => defineProperty(v));
 
 const translateMatcher: DynamicMatcher<Theme> = ([, axis, value]) => {
-  // `none` and global keywords are single-valued — set the property directly (var() can't carry them).
-  if (value === "none") return { translate: "none" };
-  const resolved = translateValue(value);
+  const global = h.global(value);
+  if (value === "none" || global != null) return axis ? undefined : { translate: global ?? "none" };
+
+  const arbitrary = h.bracket(value);
+  const variable = h.cssvar(value);
+  if (!axis && variable != null) return { translate: variable };
+  if (!axis && arbitrary != null && (h.global(arbitrary) != null || arbitrary === "none" || /^var\(/.test(arbitrary))) return { translate: arbitrary };
+
+  const resolved = arbitrary ?? variable ?? translateScalar(value);
   if (resolved == null) return;
-  if (typeof resolved === "string" && h.global(resolved) != null) return { translate: resolved };
+  const parts = splitTranslateComponents(String(resolved));
+  if (parts == null || parts.length === 0 || parts.length > 3 || (axis && parts.length !== 1)) return;
+  if (!parts.slice(0, 2).every(isLengthPercentage)) return;
+  if (parts[2] != null && !isTranslateZValue(parts[2])) return;
+  if (axis === "z" && !isTranslateZValue(parts[0])) return;
 
-  const parts = typeof resolved === "string" ? splitTranslateComponents(resolved) : [];
-  if (parts == null || (axis && parts.length > 1)) return;
-  if (!axis && parts.length > 1) {
-    if (parts.length > 3) return;
-    const vars = { "--T-translate-x": parts[0], "--T-translate-y": parts[1], ...(parts[2] ? { "--T-translate-z": parts[2] } : {}) };
-    return [{ ...vars, translate: TRANSLATE_CSS }, ...translateProps];
-  }
-
-  // axis-less `translate:` sets both x and y; otherwise just the named axis. Unset axes fall back to 0.
-  const vars = axis ? { [`--T-translate-${axis}`]: resolved } : { "--T-translate-x": resolved, "--T-translate-y": resolved };
+  const vars = axis
+    ? { [`--T-translate-${axis}`]: parts[0] }
+    : {
+        "--T-translate-x": parts[0],
+        ...(parts[1] ? { "--T-translate-y": parts[1] } : {}),
+        ...(parts[2] ? { "--T-translate-z": parts[2] } : {}),
+      };
   return [{ ...vars, translate: TRANSLATE_CSS }, ...translateProps];
 };
 
@@ -110,31 +190,47 @@ const rotateMatcher: DynamicMatcher<Theme> = ([, axis, value]) => {
   const resolved = h.bracket.cssvar.global.degree(value);
   if (resolved == null) return;
   // global keywords can't sit inside a function/var() — apply to the composed property directly.
-  if (typeof resolved === "string" && h.global(resolved) != null) return axis ? { transform: resolved } : { rotate: resolved };
-  if (!axis) return { rotate: resolved };
+  if (typeof resolved === "string" && h.global(resolved) != null) return axis ? undefined : { rotate: resolved };
+  if (!axis) return isRotateValue(String(resolved)) || /^var\(/.test(String(resolved)) ? { rotate: resolved } : undefined;
+  if (!isAngleValue(String(resolved))) return;
   return [{ [`--T-rotate-${axis}`]: `rotate${axis.toUpperCase()}(${resolved})`, transform: TRANSFORM_CSS }, ...transformProps];
 };
 
 const scaleMatcher: DynamicMatcher<Theme> = ([, axis, value]) => {
-  // `none` and global keywords are single-valued — set the property directly (var() can't carry them).
-  if (value === "none") return { scale: "none" };
-  const resolved = h.bracket.cssvar.global.none.fraction.percent(value);
+  const global = h.global(value);
+  if (value === "none" || global != null) return axis ? undefined : { scale: global ?? "none" };
+
+  const arbitrary = h.bracket(value);
+  const variable = h.cssvar(value);
+  if (!axis && variable != null) return { scale: variable };
+  if (!axis && arbitrary != null && (h.global(arbitrary) != null || arbitrary === "none" || /^var\(/.test(arbitrary))) return { scale: arbitrary };
+
+  const resolved = arbitrary ?? variable ?? h.fraction.percent(value);
   if (resolved == null) return;
-  if (typeof resolved === "string" && h.global(resolved) != null) return { scale: resolved };
-  // axis-less `scale:` sets both x and y; otherwise just the named axis. Unset axes fall back to 1.
-  const vars = axis ? { [`--T-scale-${axis}`]: resolved } : { "--T-scale-x": resolved, "--T-scale-y": resolved };
+  const parts = splitTranslateComponents(String(resolved));
+  if (parts == null || parts.length === 0 || parts.length > 3 || (axis && parts.length !== 1) || !parts.every(isScaleComponent)) return;
+
+  const vars = axis
+    ? { [`--T-scale-${axis}`]: parts[0] }
+    : {
+        "--T-scale-x": parts[0],
+        "--T-scale-y": parts[1] ?? parts[0],
+        ...(parts[2] ? { "--T-scale-z": parts[2] } : {}),
+      };
   return [{ ...vars, scale: SCALE_CSS }, ...scaleProps];
 };
 
 const skewMatcher: DynamicMatcher<Theme> = ([, axis, value]) => {
   const resolved = h.bracket.cssvar.degree(value);
   if (resolved == null) return;
-  const vars = axis ? { [`--T-skew-${axis}`]: `skew${axis.toUpperCase()}(${resolved})` } : { "--T-skew-x": `skewX(${resolved})`, "--T-skew-y": `skewY(${resolved})` };
+  const parts = splitTranslateComponents(String(resolved));
+  if (parts == null || parts.length === 0 || parts.length > 2 || (axis && parts.length !== 1) || !parts.every(isAngleValue)) return;
+  const vars = axis ? { [`--T-skew-${axis}`]: `skew${axis.toUpperCase()}(${parts[0]})` } : { "--T-skew": parts[1] == null ? `skew(${parts[0]})` : `skew(${parts[0]}, ${parts[1]})` };
   return [{ ...vars, transform: TRANSFORM_CSS }, ...transformProps];
 };
 
 export const transforms: Rule<Theme>[] = [
-  // backface-visibility: `backface-visibility:` (full) + `backface-vis:` (abbrev). W3C `visible | hidden`; `[…]`/`$var`/globals via fallback.
+  // backface-visibility uses the `backface-vis:` abbreviation. W3C `visible | hidden`; `[…]`/`$var`/globals via fallback.
   ...makeStaticRules("backface-vis", constants.backfaceVisibilityValues, { property: "backface-visibility" }),
 
   // perspective / perspective-origin
@@ -148,13 +244,12 @@ export const transforms: Rule<Theme>[] = [
   ...makeStaticRules("transform-box", constants.transformBoxValues, { valueMap: { border: "border-box", content: "content-box", fill: "fill-box", stroke: "stroke-box", view: "view-box" } }),
   ...makeStaticRules("transform-style", constants.transformStyleValues, { valueMap: { "3d": "preserve-3d" } }),
   ...makeStaticRules("transform", ["none"]),
-  // zoom: number/percent/normal/reset.
-  ["zoom:normal", { zoom: "normal" }],
-  ["zoom:reset", { zoom: "reset" }],
   [/^backface-vis:(.+)$/, ([, s]) => ({ "backface-visibility": h.bracket.cssvar.global(s) }), { autocomplete: "backface-vis:[]" }],
-  [/^perspective:(.+)$/, ([, s]) => ({ perspective: h.bracket.cssvar.global.px.numberWithUnit(s) }), { autocomplete: "perspective:<num>" }],
+  [/^perspective:(.+)$/, ([, s]) => ({ perspective: perspectiveValue(s) }), { autocomplete: "perspective:<num>" }],
   [/^perspective-origin:(.+)$/, ([, s]) => ({ "perspective-origin": h.bracket.cssvar.global(s) })],
   [/^transform-origin:(.+)$/, ([, s]) => ({ "transform-origin": h.bracket.cssvar.global(s) }), { autocomplete: "transform-origin:[]" }],
+  [/^transform-box:(.+)$/, ([, s]) => ({ "transform-box": h.bracket.cssvar.global(s) }), { autocomplete: "transform-box:[]" }],
+  [/^transform-style:(.+)$/, ([, s]) => ({ "transform-style": h.bracket.cssvar.global(s) }), { autocomplete: "transform-style:[]" }],
 
   // translate (individual property) — composed from per-axis vars so axes stack.
   [/^translate(?:-([xyz]))?:(.+)$/, translateMatcher, { autocomplete: ["translate:<num>", "translate-(x|y|z):<num>"] }],
@@ -167,8 +262,8 @@ export const transforms: Rule<Theme>[] = [
   [/^scale(?:-([xyz]))?:(.+)$/, scaleMatcher, { autocomplete: ["scale:<num>", "scale-(x|y|z):<num>"] }],
 
   // skew (transform property) — composes through the shared transform chain with rotate.
-  // axis-less `skew:` sets both x and y (each its own skewX()/skewY()); `skew-x`/`-y` set one.
+  // `skew:` preserves the CSS skew(ax, ay?) function; `skew-x`/`-y` add separate axis functions.
   [/^skew(?:-([xy]))?:(.+)$/, skewMatcher, { autocomplete: ["skew:<degree>", "skew-(x|y):<degree>"] }],
   [/^transform:(.+)$/, ([, s]) => ({ transform: h.bracket.cssvar.global(s) }), { autocomplete: "transform:[]" }],
-  [/^zoom:(.+)$/, ([, v]) => ({ zoom: h.bracket.cssvar.global.percent(v) }), { autocomplete: "zoom:<percent>" }],
+  [/^zoom:(.+)$/, ([, v]) => ({ zoom: zoomValue(v) }), { autocomplete: ["zoom:<num>", "zoom:<percent>"] }],
 ];

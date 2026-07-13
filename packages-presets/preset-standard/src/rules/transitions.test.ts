@@ -13,10 +13,10 @@ describe("transition", () => {
   assertRule("transition:shadow", `.transition\\:shadow{${T("box-shadow")}}`);
   assertRule("transition:transform", `.transition\\:transform{${T("transform, translate, scale, rotate")}}`);
   assertRule("transition:none", `.transition\\:none{${T("none")}}`);
-  assertRule("transition:[width]", `.transition\\:\\[width\\]{${T("width")}}`);
-  assertRule("transition:[opacity,transform]", `.transition\\:\\[opacity\\,transform\\]{${T("opacity,transform")}}`);
-  assertRule("transition:$x", `.transition\\:\\$x{${T("var(--x)")}}`);
-  assertRule("transition:inherit", `.transition\\:inherit{${T("inherit")}}`);
+  assertRule("transition:[width]", "");
+  assertRule("transition:[opacity,transform]", "");
+  assertRule("transition:$x", "");
+  assertRule("transition:inherit", "");
   assertRule("transition:foo", "");
 
   assertMerge(["transition", "transition-property:opacity"], "transition transition-property:opacity");
@@ -36,13 +36,15 @@ describe("transition", () => {
 
 describe("transition-behavior", () => {
   assertRule("transition-behavior:normal", ".transition-behavior\\:normal{transition-behavior:normal;}");
-  assertRule("transition-behavior:discrete", ".transition-behavior\\:discrete{transition-behavior:allow-discrete;}");
+  assertRule("transition-behavior:allow-discrete", ".transition-behavior\\:allow-discrete{transition-behavior:allow-discrete;}");
+  assertRule("transition-behavior:discrete", "");
   assertRule("transition-behavior:inherit", ".transition-behavior\\:inherit{transition-behavior:inherit;}");
   assertRule("transition-behavior:initial", ".transition-behavior\\:initial{transition-behavior:initial;}");
   assertRule("transition-behavior:revert", ".transition-behavior\\:revert{transition-behavior:revert;}");
   assertRule("transition-behavior:revert-layer", ".transition-behavior\\:revert-layer{transition-behavior:revert-layer;}");
   assertRule("transition-behavior:unset", ".transition-behavior\\:unset{transition-behavior:unset;}");
-  assertRule("transition-behavior:allow-discrete", "");
+  assertRule("transition-behavior:[normal,_allow-discrete]", ".transition-behavior\\:\\[normal\\,_allow-discrete\\]{transition-behavior:normal, allow-discrete;}");
+  assertRule("transition-behavior:$behavior", ".transition-behavior\\:\\$behavior{transition-behavior:var(--behavior);}");
 });
 
 describe("transition-property", () => {
@@ -73,6 +75,11 @@ describe("transition-duration", () => {
   assertRule("transition-duration:150", ".transition-duration\\:150{transition-duration:150ms;}");
   assertRule("transition-duration:300ms", ".transition-duration\\:300ms{transition-duration:300ms;}");
   assertRule("transition-duration:0", ".transition-duration\\:0{transition-duration:0s;}");
+  assertRule("transition-duration:-1", "");
+  assertRule("transition-duration:-100ms", "");
+  assertRule("transition-duration:1..2s", "");
+  assertRule("transition-duration:[-1s]", "");
+  assertRule("transition-duration:[1s,-2s]", "");
   assertRule("transition-duration:[2s]", ".transition-duration\\:\\[2s\\]{transition-duration:2s;}");
   assertRule("transition-duration:$x", ".transition-duration\\:\\$x{transition-duration:var(--x);}");
   assertRule("transition-duration:inherit", ".transition-duration\\:inherit{transition-duration:inherit;}");
@@ -88,6 +95,7 @@ describe("transition-duration", () => {
 describe("transition-delay", () => {
   assertRule("transition-delay:100", ".transition-delay\\:100{transition-delay:100ms;}");
   assertRule("transition-delay:0", ".transition-delay\\:0{transition-delay:0s;}");
+  assertRule("transition-delay:-100", ".transition-delay\\:-100{transition-delay:-100ms;}");
   assertRule("transition-delay:[0.5s]", ".transition-delay\\:\\[0\\.5s\\]{transition-delay:0.5s;}");
   assertRule("transition-delay:[200ms]", ".transition-delay\\:\\[200ms\\]{transition-delay:200ms;}");
   assertRule("transition-delay:$x", ".transition-delay\\:\\$x{transition-delay:var(--x);}");
@@ -102,7 +110,8 @@ describe("transition-delay", () => {
 });
 
 describe("transition-timing (transition-timing-function)", () => {
-  assertRule("transition-timing:ease-in", ".transition-timing\\:ease-in{transition-timing-function:var(--timing-ease-in);}");
+  assertRule("transition-timing:ease-in", ".transition-timing\\:ease-in{transition-timing-function:ease-in;}");
+  assertRule("transition-timing:accelerate", ".transition-timing\\:accelerate{transition-timing-function:var(--timing-accelerate);}");
   assertRule("transition-timing:tooltip", ".transition-timing\\:tooltip{transition-timing-function:var(--timing-tooltip);}");
   assertRule("transition-timing:linear", ".transition-timing\\:linear{transition-timing-function:linear;}");
   assertRule("transition-timing:step-start", ".transition-timing\\:step-start{transition-timing-function:step-start;}");
@@ -121,6 +130,8 @@ describe("transition-timing (transition-timing-function)", () => {
 
 describe("view-transition-name", () => {
   assertRule("view-transition-name:none", ".view-transition-name\\:none{view-transition-name:none;}");
+  assertRule("view-transition-name:auto", ".view-transition-name\\:auto{view-transition-name:auto;}");
+  assertRule("view-transition-name:match-element", ".view-transition-name\\:match-element{view-transition-name:match-element;}");
   assertRule("view-transition-name:header", ".view-transition-name\\:header{view-transition-name:header;}");
   assertRule("view-transition-name:[a]", ".view-transition-name\\:\\[a\\]{view-transition-name:a;}");
   assertRule("view-transition-name:$x", ".view-transition-name\\:\\$x{view-transition-name:var(--x);}");
@@ -129,6 +140,9 @@ describe("view-transition-name", () => {
   assertRule("view-transition-name:revert", ".view-transition-name\\:revert{view-transition-name:revert;}");
   assertRule("view-transition-name:revert-layer", ".view-transition-name\\:revert-layer{view-transition-name:revert-layer;}");
   assertRule("view-transition-name:unset", ".view-transition-name\\:unset{view-transition-name:unset;}");
+  assertRule("view-transition-name:1header", "");
+  assertRule("view-transition-name:header/card", "");
+  assertRule("view-transition-name:DEFAULT", "");
 
   assertMerge(["view-transition-name:none", "view-transition-name:header"], "view-transition-name:header");
 });
@@ -139,6 +153,10 @@ describe("view-transition-class / group / scope", () => {
   assertRule("view-transition-class:[card_featured]", ".view-transition-class\\:\\[card_featured\\]{view-transition-class:card featured;}");
   assertRule("view-transition-class:$class", ".view-transition-class\\:\\$class{view-transition-class:var(--class);}");
   assertRule("view-transition-class:inherit", ".view-transition-class\\:inherit{view-transition-class:inherit;}");
+  assertRule("view-transition-class:1card", "");
+  assertRule("view-transition-class:card/featured", "");
+  assertRule("view-transition-class:default", "");
+  assertRule("view-transition-class:Default", "");
 
   assertRule("view-transition-group:normal", ".view-transition-group\\:normal{view-transition-group:normal;}");
   assertRule("view-transition-group:contain", ".view-transition-group\\:contain{view-transition-group:contain;}");
@@ -146,6 +164,9 @@ describe("view-transition-class / group / scope", () => {
   assertRule("view-transition-group:gallery", ".view-transition-group\\:gallery{view-transition-group:gallery;}");
   assertRule("view-transition-group:$group", ".view-transition-group\\:\\$group{view-transition-group:var(--group);}");
   assertRule("view-transition-group:inherit", ".view-transition-group\\:inherit{view-transition-group:inherit;}");
+  assertRule("view-transition-group:1gallery", "");
+  assertRule("view-transition-group:gallery/card", "");
+  assertRule("view-transition-group:dEfAuLt", "");
 
   assertRule("view-transition-scope:none", ".view-transition-scope\\:none{view-transition-scope:none;}");
   assertRule("view-transition-scope:all", ".view-transition-scope\\:all{view-transition-scope:all;}");

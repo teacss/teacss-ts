@@ -1,11 +1,12 @@
 import type { ReactNode } from "react";
 import { LabeledSample } from "../_shared/DemoPrimitives";
+import { motionTimingThemeValues } from "../_shared/motionTiming";
 import { type AnimationDemoRow, type AnimationExampleGroup, AnimationReplayGroup, AnimationStoryCanvas, animationGlobalKeywordRows, animationReferenceRow, animationRows, animationSampleReplayKey } from "./animationGuidance";
 
 export { AnimationRangeDemo, AnimationRangeEndDemo, AnimationRangeStartDemo, AnimationTimelineDemo } from "./AnimationAuthoredDemo";
 
 const animationStageClassName = "d:grid place-items:center min-h:[92px] min-w:[132px] outline outline-width:1 outline-color:[color-mix(in_oklab,currentColor_13%,transparent)] bg-color:[color-mix(in_oklab,currentColor_3%,transparent)] overflow:hidden";
-const animationBoxClassName = "d:grid place-items:center w:[56px] h:[56px] text-color:white bg-color:teal-700 radius:2x font-family:mono font-size:[12px] font-weight:7x animation-play:paused@motion-reduce";
+const animationBoxClassName = "d:grid place-items:center w:[56px] h:[56px] text-color:white bg-color:teal-700 radius:2x font-family:mono font-size:[12px] font-weight:7x animation-play:paused!@motion-reduce";
 
 const sampleText = (className: string) => {
   const colonIndex = className.indexOf(":");
@@ -41,31 +42,29 @@ const animationIterationSupportedRows = [
 
 const animationCompositionSupportedRows = [animationReferenceRow("animation-composition:$value", "animation-composition:var(--value);", "Reads animation-composition from a value-side CSS variable.")] as const;
 
-function AnimationSamples({ rows }: { rows: readonly AnimationDemoRow[] }) {
+function AnimationSamples({ rows, playbackControls = true }: { rows: readonly AnimationDemoRow[]; playbackControls?: boolean }) {
   const previewRows = rows.filter((row) => row.preview);
   const replayableCount = previewRows.filter((row) => row.replayable).length;
+  const samples = (replayRun: number, paused: boolean) =>
+    previewRows.map((row) => (
+      <LabeledSample key={row.className} label={row.className}>
+        <div className={animationStageClassName}>
+          <div
+            key={animationSampleReplayKey(row.className, Boolean(row.replayable), replayRun)}
+            className={`${row.sampleClassName ?? row.className} ${animationBoxClassName} ${paused ? "animation-play:paused!" : ""}`}
+            data-animation-replayable={row.replayable ? "" : undefined}
+            data-animation-replay-stable={row.replayable ? undefined : ""}
+            data-animation-run={row.replayable ? replayRun : undefined}
+          >
+            {row.sampleLabel ?? sampleText(row.className)}
+          </div>
+        </div>
+      </LabeledSample>
+    ));
 
-  return (
-    <AnimationReplayGroup replayableCount={replayableCount}>
-      {(replayRun) =>
-        previewRows.map((row) => (
-          <LabeledSample key={row.className} label={row.className}>
-            <div className={animationStageClassName}>
-              <div
-                key={animationSampleReplayKey(row.className, Boolean(row.replayable), replayRun)}
-                className={`${row.sampleClassName ?? row.className} ${animationBoxClassName}`}
-                data-animation-replayable={row.replayable ? "" : undefined}
-                data-animation-replay-stable={row.replayable ? undefined : ""}
-                data-animation-run={row.replayable ? replayRun : undefined}
-              >
-                {row.sampleLabel ?? sampleText(row.className)}
-              </div>
-            </div>
-          </LabeledSample>
-        ))
-      }
-    </AnimationReplayGroup>
-  );
+  if (!playbackControls) return samples(0, false);
+
+  return <AnimationReplayGroup replayableCount={replayableCount}>{samples}</AnimationReplayGroup>;
 }
 
 function themeTokenValues(rows: readonly AnimationDemoRow[], exclude: readonly string[] = []) {
@@ -81,6 +80,7 @@ function AnimationGuidedDemo({
   groupTitle,
   intro,
   property,
+  playbackControls,
   referenceNote,
   rows,
   supportedFormRows,
@@ -94,6 +94,7 @@ function AnimationGuidedDemo({
   groupTitle: ReactNode;
   intro: ReactNode;
   property: string;
+  playbackControls?: boolean;
   referenceNote: ReactNode;
   rows: readonly AnimationDemoRow[];
   supportedFormRows?: readonly ReturnType<typeof animationReferenceRow>[];
@@ -104,7 +105,7 @@ function AnimationGuidedDemo({
     {
       title: groupTitle,
       note: groupNote,
-      samples: [<AnimationSamples key="samples" rows={rows} />],
+      samples: [<AnimationSamples key="samples" rows={rows} playbackControls={playbackControls} />],
     },
   ];
 
@@ -187,14 +188,13 @@ export function AnimationDurationDemo() {
     <AnimationGuidedDemo
       property="animation-duration"
       intro="animation-duration sets how long one animation cycle takes."
-      examplesNote="Core animation-duration forms: theme duration tokens, exact CSS time values, and value-side variables."
-      referenceNote="Theme duration tokens, TeaCSS-supported forms, and global keywords."
+      examplesNote="Core animation-duration forms: Bare millisecond values, auto, exact CSS time values, and value-side variables."
+      referenceNote="Bare millisecond values, TeaCSS-supported forms, and global keywords."
       rows={rows}
-      themeTokenValues={themeTokenValues(rows)}
       supportedFormRows={animationDurationSupportedRows}
       globalKeywordRows={animationGlobalKeywordRows("animation-duration", "animation-duration")}
-      groupTitle="Theme duration tokens"
-      groupNote="Bare numbers use the motion duration scale; animation-duration:500 emits a 500ms cycle."
+      groupTitle="Millisecond values"
+      groupNote="Bare numeric values emit milliseconds directly; animation-duration:500 emits a 500ms cycle."
     />
   );
 }
@@ -212,13 +212,12 @@ export function AnimationDelayDemo() {
     <AnimationGuidedDemo
       property="animation-delay"
       intro="animation-delay waits before the first animation cycle starts."
-      examplesNote="Core animation-delay forms: theme delay tokens, exact CSS time values, and value-side variables."
-      referenceNote="Theme delay tokens, TeaCSS-supported forms, and global keywords."
+      examplesNote="Core animation-delay forms: Bare millisecond values, exact CSS time values, and value-side variables."
+      referenceNote="Bare millisecond values, TeaCSS-supported forms, and global keywords."
       rows={rows}
-      themeTokenValues={themeTokenValues(rows)}
       supportedFormRows={animationDelaySupportedRows}
       globalKeywordRows={animationGlobalKeywordRows("animation-delay", "animation-delay")}
-      groupTitle="Theme delay tokens"
+      groupTitle="Millisecond values"
       groupNote="Delay affects the start of the first cycle; it does not slow the cycle itself."
     />
   );
@@ -226,10 +225,10 @@ export function AnimationDelayDemo() {
 
 export function AnimationDirectionDemo() {
   const rows = animationRows("animation-direction", [
-    { className: "animation-direction:normal", sampleClassName: "animation:spin animation-duration:1000 animation-direction:normal", guidance: "Each cycle plays from the first keyframe to the last.", sampleLabel: "normal" },
-    { className: "animation-direction:reverse", sampleClassName: "animation:spin animation-duration:1000 animation-direction:reverse", guidance: "Each cycle plays from the last keyframe back to the first.", sampleLabel: "reverse" },
-    { className: "animation-direction:alternate", sampleClassName: "animation:spin animation-duration:1000 animation-direction:alternate", guidance: "Odd cycles play forward, even cycles play backward.", sampleLabel: "alt" },
-    { className: "animation-direction:alternate-reverse", sampleClassName: "animation:spin animation-duration:1000 animation-direction:alternate-reverse", guidance: "Odd cycles play backward, even cycles play forward.", sampleLabel: "alt-rev" },
+    { className: "animation-direction:normal", sampleClassName: "keyframes:spin animation-name:spin animation-duration:1000 animation-timing:linear animation-iteration:infinite animation-direction:normal", guidance: "Each cycle plays from the first keyframe to the last.", sampleLabel: "normal" },
+    { className: "animation-direction:reverse", sampleClassName: "keyframes:spin animation-name:spin animation-duration:1000 animation-timing:linear animation-iteration:infinite animation-direction:reverse", guidance: "Each cycle plays from the last keyframe back to the first.", sampleLabel: "reverse" },
+    { className: "animation-direction:alternate", sampleClassName: "keyframes:spin animation-name:spin animation-duration:1000 animation-timing:linear animation-iteration:infinite animation-direction:alternate", guidance: "Odd cycles play forward, even cycles play backward.", sampleLabel: "alt" },
+    { className: "animation-direction:alternate-reverse", sampleClassName: "keyframes:spin animation-name:spin animation-duration:1000 animation-timing:linear animation-iteration:infinite animation-direction:alternate-reverse", guidance: "Odd cycles play backward, even cycles play forward.", sampleLabel: "alt-rev" },
   ]);
   return (
     <AnimationGuidedDemo
@@ -271,12 +270,13 @@ export function AnimationIterationCountDemo() {
 
 export function AnimationPlayStateDemo() {
   const rows = animationRows("animation-play-state", [
-    { className: "animation-play:paused", sampleClassName: "animation:spin animation-play:paused", guidance: "Loads the animation but freezes it at its current position.", sampleLabel: "paused" },
-    { className: "animation-play:running", sampleClassName: "animation:spin animation-play:running", guidance: "Lets the animation timeline advance normally.", sampleLabel: "run" },
+    { className: "animation-play:paused", sampleClassName: "keyframes:spin animation-name:spin animation-duration:1000 animation-timing:linear animation-iteration:infinite animation-play:paused", guidance: "Loads the animation but freezes it at its current position.", sampleLabel: "paused" },
+    { className: "animation-play:running", sampleClassName: "keyframes:spin animation-name:spin animation-duration:1000 animation-timing:linear animation-iteration:infinite animation-play:running", guidance: "Lets the animation timeline advance normally.", sampleLabel: "run" },
   ]);
   return (
     <AnimationGuidedDemo
       property="animation-play-state"
+      playbackControls={false}
       intro="animation-play-state switches an existing animation between paused and running."
       examplesNote="Core animation-play-state forms: paused and running."
       referenceNote="CSS keywords and global keywords for animation-play-state."
@@ -291,10 +291,10 @@ export function AnimationPlayStateDemo() {
 
 export function AnimationFillModeDemo() {
   const rows = animationRows("animation-fill-mode", [
-    { className: "animation-fill:none", sampleClassName: "keyframes:fade-in animation-name:fade-in animation-duration:1000 animation-iteration:1 animation-fill:none", guidance: "The element does not keep keyframe styles before or after playback.", replayable: true, sampleLabel: "none" },
-    { className: "animation-fill:forwards", sampleClassName: "keyframes:fade-in animation-name:fade-in animation-duration:1000 animation-iteration:1 animation-fill:forwards", guidance: "After the animation ends, the final keyframe styles remain applied.", replayable: true, sampleLabel: "forward" },
-    { className: "animation-fill:backwards", sampleClassName: "keyframes:fade-in animation-name:fade-in animation-duration:1000 animation-delay:500 animation-fill:backwards", guidance: "Before the animation starts, the first keyframe styles apply during the delay.", replayable: true, sampleLabel: "back" },
-    { className: "animation-fill:both", sampleClassName: "keyframes:fade-in animation-name:fade-in animation-duration:1000 animation-delay:500 animation-fill:both", guidance: "Combines backwards before playback and forwards after playback.", replayable: true, sampleLabel: "both" },
+    { className: "animation-fill:none", sampleClassName: "opacity:25 keyframes:fade-in animation-name:fade-in animation-duration:1000 animation-iteration:1 animation-fill:none", guidance: "Returns to the underlying 25% opacity after playback.", replayable: true, sampleLabel: "none" },
+    { className: "animation-fill:forwards", sampleClassName: "opacity:25 keyframes:fade-in animation-name:fade-in animation-duration:1000 animation-iteration:1 animation-fill:forwards", guidance: "Keeps the final fully opaque keyframe after playback.", replayable: true, sampleLabel: "forward" },
+    { className: "animation-fill:backwards", sampleClassName: "opacity:25 keyframes:fade-in animation-name:fade-in animation-duration:1000 animation-delay:500 animation-fill:backwards", guidance: "Uses the transparent first frame during the delay, then returns to 25% opacity.", replayable: true, sampleLabel: "back" },
+    { className: "animation-fill:both", sampleClassName: "opacity:25 keyframes:fade-in animation-name:fade-in animation-duration:1000 animation-delay:500 animation-fill:both", guidance: "Uses the first frame during the delay and keeps the fully opaque final frame.", replayable: true, sampleLabel: "both" },
   ]);
   return (
     <AnimationGuidedDemo
@@ -313,13 +313,53 @@ export function AnimationFillModeDemo() {
 
 export function AnimationTimingFunctionDemo() {
   const rows = animationRows("animation-timing-function", [
-    { className: "animation-timing:linear", sampleClassName: "animation:bounce animation-timing:linear animation-duration:1000", guidance: "Moves at constant speed between keyframes.", sampleLabel: "linear" },
-    { className: "animation-timing:ease", sampleClassName: "animation:bounce animation-timing:ease animation-duration:1000", guidance: "Uses the browser's default easing curve.", sampleLabel: "ease" },
-    { className: "animation-timing:ease-in", sampleClassName: "animation:bounce animation-timing:ease-in animation-duration:1000", guidance: "Starts slowly and accelerates into the motion.", sampleLabel: "in" },
-    { className: "animation-timing:ease-out", sampleClassName: "animation:bounce animation-timing:ease-out animation-duration:1000", guidance: "Starts quickly and slows as it finishes.", sampleLabel: "out" },
-    { className: "animation-timing:ease-in-out", sampleClassName: "animation:bounce animation-timing:ease-in-out animation-duration:1000", guidance: "Starts and ends gently, with more speed in the middle.", sampleLabel: "in-out" },
-    { className: "animation-timing:step-start", sampleClassName: "animation:bounce animation-timing:step-start animation-duration:1000", guidance: "Jumps at the start of each interval instead of interpolating smoothly.", sampleLabel: "start" },
-    { className: "animation-timing:step-end", sampleClassName: "animation:bounce animation-timing:step-end animation-duration:1000", guidance: "Jumps at the end of each interval.", sampleLabel: "end" },
+    { className: "animation-timing:linear", sampleClassName: "keyframes:slide-in-up animation-name:slide-in-up animation-timing:linear animation-duration:1400 animation-iteration:1 animation-fill:both", guidance: "Moves at constant speed between keyframes.", replayable: true, sampleLabel: "linear" },
+    { className: "animation-timing:ease", sampleClassName: "keyframes:slide-in-up animation-name:slide-in-up animation-timing:ease animation-duration:1400 animation-iteration:1 animation-fill:both", guidance: "Uses the browser's default easing curve.", replayable: true, sampleLabel: "ease" },
+    { className: "animation-timing:ease-in", sampleClassName: "keyframes:slide-in-up animation-name:slide-in-up animation-timing:ease-in animation-duration:1400 animation-iteration:1 animation-fill:both", guidance: "Starts slowly and accelerates into the motion.", replayable: true, sampleLabel: "in" },
+    { className: "animation-timing:ease-out", sampleClassName: "keyframes:slide-in-up animation-name:slide-in-up animation-timing:ease-out animation-duration:1400 animation-iteration:1 animation-fill:both", guidance: "Starts quickly and slows as it finishes.", replayable: true, sampleLabel: "out" },
+    {
+      className: "animation-timing:ease-in-out",
+      sampleClassName: "keyframes:slide-in-up animation-name:slide-in-up animation-timing:ease-in-out animation-duration:1400 animation-iteration:1 animation-fill:both",
+      guidance: "Starts and ends gently, with more speed in the middle.",
+      replayable: true,
+      sampleLabel: "in-out",
+    },
+    {
+      className: "animation-timing:step-start",
+      sampleClassName: "keyframes:slide-in-up animation-name:slide-in-up animation-timing:step-start animation-duration:1400 animation-iteration:1 animation-fill:both",
+      guidance: "Jumps at the start of each interval instead of interpolating smoothly.",
+      replayable: true,
+      sampleLabel: "start",
+    },
+    { className: "animation-timing:step-end", sampleClassName: "keyframes:slide-in-up animation-name:slide-in-up animation-timing:step-end animation-duration:1400 animation-iteration:1 animation-fill:both", guidance: "Jumps at the end of each interval.", replayable: true, sampleLabel: "end" },
+    {
+      className: "animation-timing:accelerate",
+      sampleClassName: "keyframes:slide-in-up animation-name:slide-in-up animation-timing:accelerate animation-duration:1400 animation-iteration:1 animation-fill:both",
+      guidance: "Uses the accelerating theme curve through --timing-accelerate.",
+      replayable: true,
+      sampleLabel: "accelerate",
+    },
+    {
+      className: "animation-timing:decelerate",
+      sampleClassName: "keyframes:slide-in-up animation-name:slide-in-up animation-timing:decelerate animation-duration:1400 animation-iteration:1 animation-fill:both",
+      guidance: "Uses the decelerating theme curve through --timing-decelerate.",
+      replayable: true,
+      sampleLabel: "decelerate",
+    },
+    {
+      className: "animation-timing:smooth",
+      sampleClassName: "keyframes:slide-in-up animation-name:slide-in-up animation-timing:smooth animation-duration:1400 animation-iteration:1 animation-fill:both",
+      guidance: "Uses the emphasized smooth theme curve through --timing-smooth.",
+      replayable: true,
+      sampleLabel: "smooth",
+    },
+    {
+      className: "animation-timing:tooltip",
+      sampleClassName: "keyframes:slide-in-up animation-name:slide-in-up animation-timing:tooltip animation-duration:1400 animation-iteration:1 animation-fill:both",
+      guidance: "Uses the fast entrance theme curve through --timing-tooltip.",
+      replayable: true,
+      sampleLabel: "tooltip",
+    },
   ]);
   return (
     <AnimationGuidedDemo
@@ -329,23 +369,40 @@ export function AnimationTimingFunctionDemo() {
       referenceNote="CSS keywords, TeaCSS-supported forms, and global keywords for animation-timing-function."
       rows={rows}
       cssKeywordValues={["linear", "ease", "ease-in", "ease-out", "ease-in-out", "step-start", "step-end"]}
+      themeTokenValues={motionTimingThemeValues}
       supportedFormRows={animationTimingSupportedRows}
       globalKeywordRows={animationGlobalKeywordRows("animation-timing", "animation-timing-function")}
-      groupTitle="CSS timing keywords"
-      groupNote="Every sample uses the same animation and duration; only the pacing curve changes."
+      groupTitle="CSS keywords and theme timing tokens"
+      groupNote="Every sample uses the same animation and duration; only the pacing curve changes. Theme tokens remain visible beside their CSS keyword counterparts."
     />
   );
 }
 
 export function AnimationCompositionDemo() {
   const rows = animationRows("animation-composition", [
-    { className: "animation-composition:replace", sampleClassName: "animation:spin animation-composition:replace", guidance: "The animated value replaces the element's underlying value.", sampleLabel: "replace" },
-    { className: "animation-composition:add", sampleClassName: "animation:spin animation-composition:add", guidance: "Adds the animated effect onto the underlying value when the property supports addition.", sampleLabel: "add" },
-    { className: "animation-composition:accumulate", sampleClassName: "animation:spin animation-composition:accumulate", guidance: "Accumulates repeated animated values instead of replacing them.", sampleLabel: "acc" },
+    {
+      className: "animation-composition:replace",
+      sampleClassName: "transform:[scale(.75)] keyframes:ping animation-name:ping animation-duration:1000 animation-delay:-500 animation-iteration:1 animation-fill:both animation-play:paused animation-composition:replace",
+      guidance: "At the fixed midpoint, the animated scale replaces the underlying 0.75 scale.",
+      sampleLabel: "replace",
+    },
+    {
+      className: "animation-composition:add",
+      sampleClassName: "transform:[scale(.75)] keyframes:ping animation-name:ping animation-duration:1000 animation-delay:-500 animation-iteration:1 animation-fill:both animation-play:paused animation-composition:add",
+      guidance: "At the same midpoint, the animated transform is added after the underlying scale.",
+      sampleLabel: "add",
+    },
+    {
+      className: "animation-composition:accumulate",
+      sampleClassName: "transform:[scale(.75)] keyframes:ping animation-name:ping animation-duration:1000 animation-delay:-500 animation-iteration:1 animation-fill:both animation-play:paused animation-composition:accumulate",
+      guidance: "At the same midpoint, transform parameters accumulate with the underlying scale.",
+      sampleLabel: "acc",
+    },
   ]);
   return (
     <AnimationGuidedDemo
       property="animation-composition"
+      playbackControls={false}
       intro="animation-composition controls how animated values combine with the element's underlying value."
       examplesNote="Core animation-composition forms: replace, add, accumulate, variables, and global keywords."
       referenceNote="CSS keywords, TeaCSS-supported forms, and global keywords for animation-composition."

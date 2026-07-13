@@ -1,24 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { standardStory } from "../_vocab/standardStory";
 import { ForcedColorAdjustDemo } from "../navigations/A11yDemo";
-import {
-  AppearanceDemo,
-  CaretAnimationDemo,
-  CaretShapeDemo,
-  CursorDemo,
-  FieldSizingDemo,
-  InteractivityControlDemo,
-  InterestDelayDemo,
-  InterestDelayEndDemo,
-  InterestDelayStartDemo,
-  PointerEventsDemo,
-  PrintColorAdjustDemo,
-  ResizeDemo,
-  TouchActionDemo,
-  UserDragDemo,
-  UserSelectDemo,
-  WindowDragDemo,
-} from "./InteractivityAuthoredDemo";
+import { AppearanceDemo, CaretAnimationDemo, CaretShapeDemo, CursorDemo, FieldSizingDemo, InteractivityControlDemo, InterestDelayDemo, InterestDelayEndDemo, InterestDelayStartDemo, PointerEventsDemo, PrintColorAdjustDemo, ResizeDemo, TouchActionDemo, UserSelectDemo, WindowDragDemo } from "./InteractivityAuthoredDemo";
 import { AccentColorDemo, CaretColorDemo, ColorSchemeDemo } from "./InteractivityDemo";
 
 const meta = {
@@ -31,7 +14,6 @@ type Story = StoryObj<typeof meta>;
 export const Cursor: Story = standardStory("adjustments", "cursor", CursorDemo);
 export const PointerEvents: Story = standardStory("adjustments", "pointer-events", PointerEventsDemo);
 export const UserSelect: Story = standardStory("adjustments", "user-select", UserSelectDemo);
-export const UserDrag: Story = standardStory("adjustments", "user-drag", UserDragDemo);
 export const TouchAction: Story = standardStory("adjustments", "touch-action", TouchActionDemo);
 export const Resize: Story = standardStory("adjustments", "resize", ResizeDemo);
 export const Interactivity: Story = standardStory("adjustments", "interactivity", InteractivityControlDemo);

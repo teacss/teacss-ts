@@ -2,6 +2,7 @@ import { type ReactNode, useState } from "react";
 import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
 import { demoSampleGridClassName } from "../_shared/DemoPrimitives";
 import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
+import { motionTimingThemeValues } from "../_shared/motionTiming";
 import type { RuleReferenceGroup } from "../_shared/RuleTokenGallery";
 import { standardGeneratedReferenceRow } from "../_shared/StandardGeneratedSections";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
@@ -23,10 +24,15 @@ const replayControlsClassName = "d:flex flex-wrap:wrap flex-basis:full align-ite
 const replayButtonClassName =
   "d:inline-flex align-items:center justify-content:center min-h:[36px] p-y:[7px] p-x:3x border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_22%,transparent)] border-color:teal-700@hover radius:2x bg-color:[color-mix(in_oklab,currentColor_5%,transparent)] bg-color:[color-mix(in_oklab,#0f766e_12%,transparent)]@hover text-color:inherit font-family:inherit font-size:[12px] font-weight:7x cursor:pointer outline-offset:3";
 const replayNoteClassName = "m:0 flex:1 min-w:[min(100%,22rem)] font-size:[12px] line-height:[1.45] text-color:[color-mix(in_oklab,currentColor_62%,transparent)]";
-
 function animationFallbackGuidance(property: string, value: string) {
   const cascade = cascadeGuidance(property, value);
   if (cascade) return cascade;
+  if (property === "animation-duration" && value === "auto") {
+    return "On a time-based timeline, auto behaves as 0s; on a scroll- or view-progress timeline, it fills the available attachment range.";
+  }
+  if (property === "animation-timing-function" && motionTimingThemeValues.includes(value as (typeof motionTimingThemeValues)[number])) {
+    return `Uses the ${value === "accelerate" ? "accelerating" : value === "decelerate" ? "decelerating" : value === "smooth" ? "emphasized smooth" : "fast entrance"} theme curve through --timing-${value}.`;
+  }
   return `Sets ${property} to ${value}.`;
 }
 
@@ -51,26 +57,38 @@ export function animationRows(property: string, rows: readonly AuthoredAnimation
   });
 }
 
-export function AnimationReplayGroup({ children, replayableCount }: { children: (replayRun: number) => ReactNode; replayableCount: number }) {
+export function AnimationReplayGroup({ children, replayableCount }: { children: (replayRun: number, paused: boolean) => ReactNode; replayableCount: number }) {
   const [replayRun, setReplayRun] = useState(0);
-
-  if (replayableCount === 0) return children(replayRun);
+  const [paused, setPaused] = useState(false);
 
   return (
     <>
       <fieldset className={replayControlsClassName} data-animation-replay-controls="">
-        <legend className="sr:only">Finite animation playback controls</legend>
-        <button className={replayButtonClassName} type="button" aria-label="Replay finite animations" onClick={() => setReplayRun((run) => run + 1)}>
-          Replay finite animations
+        <legend className="sr:only">Animation playback controls</legend>
+        <button className={replayButtonClassName} type="button" data-animation-motion-control="" aria-pressed={paused} onClick={() => setPaused((current) => !current)}>
+          Pause animations
         </button>
+        {replayableCount > 0 ? (
+          <button
+            className={replayButtonClassName}
+            type="button"
+            aria-label="Replay finite animations"
+            onClick={() => {
+              setPaused(false);
+              setReplayRun((run) => run + 1);
+            }}
+          >
+            Replay finite animations
+          </button>
+        ) : null}
         <p className={replayNoteClassName}>
-          Finite animations play once. Replay them to compare the start, delay, and ending states again. With <code>prefers-reduced-motion: reduce</code>, every preview stays paused while its TeaCSS classes remain inspectable.
+          Pause every moving preview at once. Finite animations play once and can replay from a shared start; replay also resumes a paused comparison. With <code>prefers-reduced-motion: reduce</code>, every preview stays paused while its TeaCSS classes remain inspectable.
         </p>
         <span className="sr:only" aria-live="polite" aria-atomic="true">
           {replayRun > 0 ? `Finite animations replayed. Run ${replayRun}.` : ""}
         </span>
       </fieldset>
-      {children(replayRun)}
+      {children(replayRun, paused)}
     </>
   );
 }

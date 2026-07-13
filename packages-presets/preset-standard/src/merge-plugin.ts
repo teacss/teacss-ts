@@ -4,6 +4,7 @@ import { classifyMaskExplicitStop, classifyMaskInferredStop } from "./helpers/ma
 const generatedGradientTypes = new Set(["linear", "radial", "conic", "repeating-linear", "repeating-radial", "repeating-conic"]);
 const gradientKinds = new Set(["linear", "radial", "conic"]);
 const transformFunctionPrefixes = new Set(["rotate-x", "rotate-y", "rotate-z", "skew", "skew-x", "skew-y"]);
+const globalKeywords = new Set(["inherit", "initial", "revert", "revert-layer", "unset"]);
 const legacyEdgeStopIndexes = new Map([
   ["from", "1"],
   ["to", "9"],
@@ -32,6 +33,73 @@ interface GradientStopInfo {
 
 function atom(namespace: string, ...parts: string[]): string {
   return `standard:${namespace}:${parts.join(":")}`;
+}
+
+function bracketComponentCount(value: string): number | null {
+  if (!value.startsWith("[") || !value.endsWith("]")) return null;
+  const body = value.slice(1, -1);
+  let count = 0;
+  let depth = 0;
+  let quote: string | undefined;
+  let hasContent = false;
+
+  for (let index = 0; index < body.length; index++) {
+    const char = body[index];
+    if (quote) {
+      hasContent = true;
+      if (char === "\\") index++;
+      else if (char === quote) quote = undefined;
+      continue;
+    }
+    if (char === '"' || char === "'") {
+      quote = char;
+      hasContent = true;
+      continue;
+    }
+    if (char === "(") {
+      depth++;
+      hasContent = true;
+      continue;
+    }
+    if (char === ")") {
+      depth = Math.max(0, depth - 1);
+      hasContent = true;
+      continue;
+    }
+    const separator = depth === 0 && (char === "_" || /\s/.test(char));
+    if (separator) {
+      if (hasContent) count++;
+      hasContent = false;
+      continue;
+    }
+    hasContent = true;
+  }
+
+  return count + (hasContent ? 1 : 0);
+}
+
+function directIndividualRoot(token: MergerTokenView): boolean {
+  const value = token.value;
+  if (value == null) return false;
+  if (value === "none" || globalKeywords.has(value) || value.startsWith("$")) return true;
+  if (!value.startsWith("[") || !value.endsWith("]")) return false;
+  const inner = value.slice(1, -1).trim();
+  return inner === "none" || globalKeywords.has(inner) || /^var\(/.test(inner);
+}
+
+function individualTransformGroup(token: MergerTokenView): string[] | null {
+  const axisMatch = token.prefix.match(/^(translate|scale)-([xyz])$/);
+  if (axisMatch) return [`${axisMatch[1]}-${axisMatch[2]}`];
+  if (token.prefix !== "translate" && token.prefix !== "scale") return null;
+
+  if (directIndividualRoot(token)) return [`${token.prefix}-x`, `${token.prefix}-y`, `${token.prefix}-z`];
+  const count = token.value == null ? null : bracketComponentCount(token.value);
+  if (token.prefix === "translate") {
+    if (count != null && count >= 3) return ["translate-x", "translate-y", "translate-z"];
+    if (count === 2) return ["translate-x", "translate-y"];
+    return ["translate-x"];
+  }
+  return count != null && count >= 3 ? ["scale-x", "scale-y", "scale-z"] : ["scale-x", "scale-y"];
 }
 
 function maskGradientFamily(token: MergerTokenView): string | null {
@@ -209,9 +277,24 @@ function resolveRawTransform(earlier: MergerTokenView, later: MergerTokenView): 
   return "earlier";
 }
 
+function resolveDirectIndividualTransform(earlier: MergerTokenView, later: MergerTokenView): ResolveVerdict | null {
+  const family = (token: MergerTokenView) => token.prefix.match(/^(translate|scale)(?:-[xyz])?$/)?.[1];
+  const earlierFamily = family(earlier);
+  const laterFamily = family(later);
+  if (earlierFamily == null || earlierFamily !== laterFamily) return null;
+  const earlierDirect = earlier.prefix === earlierFamily && directIndividualRoot(earlier);
+  const laterDirect = later.prefix === laterFamily && directIndividualRoot(later);
+  const oneDirectRoot = earlierDirect !== laterDirect;
+  if (!oneDirectRoot) return null;
+  if (earlier.important !== later.important) return earlier.important ? "later" : "earlier";
+  return "earlier";
+}
+
 export const standardMergePlugin: MergerPlugin = {
   name: "@teacss/preset-standard/merge",
   group(token) {
+    const individualTransform = individualTransformGroup(token);
+    if (individualTransform != null) return individualTransform;
     if (token.prefix === "text-overflow" && token.value === "truncate") return ["overflow-x", "overflow-y", "overflow-block", "overflow-inline", "text-overflow", "white-space-collapse", "text-wrap-mode", "white-space-trim"];
     const generatedGradient = generatedGradientGroup(token);
     if (generatedGradient != null) return generatedGradient;
@@ -220,6 +303,8 @@ export const standardMergePlugin: MergerPlugin = {
     return null;
   },
   resolve(earlier, later, ctx) {
+    const individualTransform = resolveDirectIndividualTransform(earlier, later);
+    if (individualTransform != null) return individualTransform;
     const transform = resolveRawTransform(earlier, later);
     if (transform != null) return transform;
     const stop = resolveGradientStop(earlier, later);

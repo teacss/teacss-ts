@@ -26,9 +26,9 @@ export const w3cPropertyCoverageSnapshotAt = "2026-07-13";
 
 export const w3cPropertyCoverageSummary = {
   "total": 723,
-  "supported": 593,
+  "supported": 592,
   "planned": 0,
-  "unsupported": 130,
+  "unsupported": 131,
   "pending": 0,
   "groups": 84
 } as const;
@@ -6583,12 +6583,10 @@ export const w3cPropertyCoverageGroups = [
       {
         "property": "transition",
         "url": "https://www.w3.org/TR/css-transitions-1/#propdef-transition",
-        "teacss": "supported",
+        "teacss": "unsupported",
         "w3cStatus": "WD",
-        "syntax": [
-          "transition"
-        ],
-        "note": "Supported because `transition` is a common CSS shorthand that authors use as one coherent motion and timeline control, not as an accidental bundle of unrelated declarations. TeaCSS exposes it as `transition` only where that authoring intent is clearer than forcing several separate classes; related longhands remain available when order or override control matters. It belongs to the motion vocabulary authors compose deliberately, where a named atomic class is easier to audit than a bundled animation preset. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "syntax": [],
+        "note": "Not provided because TeaCSS does not expose the complete CSS `transition` shorthand grammar. TeaCSS has a separate same-named `transition` preset, with bare and named forms such as `transition:colors`; those tokens emit only `transition-property`, `transition-timing-function`, and `transition-duration`, so they must not be counted as shorthand-property coverage. Use the individual transition longhands when exact CSS shorthand control is required."
       },
       {
         "property": "transition-delay",
@@ -6631,9 +6629,9 @@ export const w3cPropertyCoverageGroups = [
         "note": "Supported because `transition-timing-function` is a focused motion and timeline control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `transition-timing:` because that is the established project vocabulary for this area; the coverage row keeps the W3C property visible so the alias remains auditable. It belongs to the motion vocabulary authors compose deliberately, where a named atomic class is easier to audit than a bundled animation preset. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       }
     ],
-    "supported": 5,
+    "supported": 4,
     "planned": 0,
-    "unsupported": 0,
+    "unsupported": 1,
     "pending": 0,
     "total": 5
   },
@@ -6796,7 +6794,7 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "unsupported",
         "w3cStatus": "WD",
         "syntax": [],
-        "note": "Not provided because `caret` is a shorthand in `css-ui-4` whose expansion would hide multiple independent choices behind one class. TeaCSS favors atomic declarations that keep cascade order and generated CSS predictable, especially for model-authored code. Use `caret-animation:` and `caret-shape:` when the individual pieces are needed."
+        "note": "Not provided because `caret` is a shorthand in `css-ui-4` whose expansion would hide multiple independent choices behind one class. TeaCSS favors atomic declarations that keep cascade order and generated CSS predictable, especially for model-authored code. Use `caret-color:`, `caret-animation:`, and `caret-shape:` when the individual pieces are needed."
       },
       {
         "property": "caret-animation",
@@ -6926,7 +6924,7 @@ export const w3cPropertyCoverageGroups = [
         "syntax": [
           "window-drag:"
         ],
-        "note": "Supported because `window-drag` is a focused user-interface adjustment with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `window-drag:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It affects input, browser chrome, or interaction affordances directly, so a focused token is clearer than burying the behavior inside a component-specific recipe. The indexed W3C status is early; TeaCSS support here is limited to the documented rule and should not be read as a claim that the whole module is finalized."
+        "note": "Supported because the current CSS UI 4 Editor's Draft defines `window-drag: none | move` for installed application window regions. TeaCSS keeps the W3C spelling as `window-drag:` and Storybook browser-gates the behavior because ordinary browser tabs cannot demonstrate an installed-window move operation."
       }
     ],
     "supported": 15,

@@ -2,7 +2,7 @@
 
 TeaCSS shortens focused text-decoration controls where the decoration context remains unambiguous, while the text-emphasis and text-stroke families keep their complete utility spelling:
 
-- `decoration-line:` emits `text-decoration-line`; its `strikeline` value maps to the standard CSS `line-through` value. `underline`, `overline`, `strikeline`, `blinkline`, and `noneline` are not bare utilities.
+- `decoration-line:` emits `text-decoration-line`; its `strikeline` value maps to the standard CSS `line-through` value. `underline`, `overline`, and `strikeline` are not bare utilities.
 - `decoration-skip-ink:`, `decoration-skip-box:`, `decoration-skip-self:`, and `decoration-skip-spaces:` emit their matching `text-decoration-skip-*` CSS properties.
 - `underline-position:` emits `text-underline-position`.
 - Bare `text-emphasis` emits `text-emphasis: filled`, letting the writing mode choose the default mark shape.

@@ -264,6 +264,7 @@ function overlapProbe(prefix: string): string {
     "footnote-display": "footnote-display:block",
     "footnote-policy": "footnote-policy:auto",
     "image-resolution": "image-resolution:300dpi",
+    "animation-composition": "animation-composition:add",
     "view-transition-class": "view-transition-class:none",
     "view-transition-group": "view-transition-group:normal",
     "view-transition-scope": "view-transition-scope:none",
@@ -403,9 +404,23 @@ describe("standard conflict table", () => {
     expect(conflicts.overlaps.ps).toBeUndefined();
     expect(conflicts.overlaps["border-is"]).toBeUndefined();
     expect(conflicts.overlaps.transition).toEqual(["transition-property", "transition-timing-function", "transition-duration"]);
-    expect(conflicts.overlaps.animation).toEqual(["animation-name", "animation-duration", "animation-timing-function", "animation-delay", "animation-iteration-count", "animation-direction", "animation-fill-mode", "animation-play-state", "animation-timeline", "animation-range-start", "animation-range-end"]);
+    expect(conflicts.overlaps.animation).toEqual([
+      "animation-name",
+      "animation-duration",
+      "animation-timing-function",
+      "animation-delay",
+      "animation-iteration-count",
+      "animation-direction",
+      "animation-fill-mode",
+      "animation-play-state",
+      "animation-composition",
+      "animation-timeline",
+      "animation-range-start",
+      "animation-range-end",
+    ]);
+    expect(conflicts.overlaps["animation-composition"]).toEqual(["animation-composition"]);
     expect(conflicts.overlaps["animation-timeline"]).toEqual(["animation-timeline"]);
-    expect(conflicts.overlaps.transform).toEqual(["transform", "transform-rotate-x", "transform-rotate-y", "transform-rotate-z", "transform-skew-x", "transform-skew-y"]);
+    expect(conflicts.overlaps.transform).toEqual(["transform", "transform-rotate-x", "transform-rotate-y", "transform-rotate-z", "transform-skew", "transform-skew-x", "transform-skew-y"]);
     expect(conflicts.overlaps["rotate-x"]).toEqual(["transform-rotate-x"]);
     expect(conflicts.overlaps["rotate-y"]).toEqual(["transform-rotate-y"]);
     expect(conflicts.overlaps["rotate-z"]).toEqual(["transform-rotate-z"]);
@@ -510,6 +525,7 @@ describe("pre-bound cn (preset-standard/merge)", () => {
 
   it("keeps transform-function components composable while raw transform remains last-token-wins", () => {
     expect(cn("rotate-x:45", "rotate-y:45", "skew-x:6")).toBe("rotate-x:45 rotate-y:45 skew-x:6");
+    expect(cn("skew:6", "skew-x:6", "skew-y:6")).toBe("skew:6 skew-x:6 skew-y:6");
     expect(cn("rotate-x:45", "transform:[scale(1.1)]")).toBe("transform:[scale(1.1)]");
     expect(cn("transform:[scale(1.1)]", "rotate-x:45")).toBe("rotate-x:45");
     expect(cn("skew:6", "transform:[scale(1.1)]")).toBe("transform:[scale(1.1)]");

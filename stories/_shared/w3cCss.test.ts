@@ -7,9 +7,13 @@ describe("W3C Storybook property links", () => {
     expect(w3cCssPropertyReferenceForTitle("scroll-initial-target")?.url).toEqual("https://www.w3.org/TR/css-scroll-snap-2/#propdef-scroll-initial-target");
     expect(w3cCssPropertyReferenceForTitle("scroll-target-group")?.url).toEqual("https://www.w3.org/TR/css-overflow-5/#propdef-scroll-target-group");
     expect(w3cCssPropertyReferenceForTitle("field-sizing")?.url).toEqual("https://www.w3.org/TR/css-forms-1/#propdef-field-sizing");
-    expect(w3cCssPropertyReferenceForTitle("window-drag")?.url).toEqual("https://www.w3.org/TR/css-ui-4/#propdef-window-drag");
-    expect(w3cCssPropertyReferenceForTitle("view-transition-scope")?.url).toEqual("https://www.w3.org/TR/css-view-transitions-2/#propdef-view-transition-scope");
-    expect(w3cCssPropertyReferenceForTitle("zoom")?.url).toEqual("https://www.w3.org/TR/css-viewport-1/#propdef-zoom");
+  });
+
+  it("uses current editor drafts for evolving CSS UI, View Transitions, and Viewport properties", () => {
+    expect(w3cCssPropertyReferenceForTitle("caret-color")?.url).toEqual("https://drafts.csswg.org/css-ui-4/#propdef-caret-color");
+    expect(w3cCssPropertyReferenceForTitle("window-drag")?.url).toEqual("https://drafts.csswg.org/css-ui-4/#propdef-window-drag");
+    expect(w3cCssPropertyReferenceForTitle("view-transition-scope")?.url).toEqual("https://drafts.csswg.org/css-view-transitions-2/#propdef-view-transition-scope");
+    expect(w3cCssPropertyReferenceForTitle("zoom")?.url).toEqual("https://drafts.csswg.org/css-viewport/#propdef-zoom");
   });
 
   it("links backdrop composition utilities to the published filter value grammar", () => {

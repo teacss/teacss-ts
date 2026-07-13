@@ -602,7 +602,6 @@ function semanticExplanationFor(decl: CssLearningDeclaration): string | null {
   if (decl.property === "reading-order") return `Places the item in reading-order group ${decl.value}.`;
   if (decl.property === "pointer-events") return `Controls hit testing with the ${decl.value} pointer-events mode.`;
   if (decl.property === "touch-action") return `Allows touch behavior using ${decl.value}.`;
-  if (decl.property === "user-drag") return `Controls whether the element can be dragged by the user with ${decl.value}.`;
   if (decl.property === "marker-start") return `Draws the referenced SVG marker at the first vertex with ${decl.value}.`;
   if (decl.property === "marker-mid") return `Draws the referenced SVG marker at each middle vertex with ${decl.value}.`;
   if (decl.property === "marker-end") return `Draws the referenced SVG marker at the final vertex with ${decl.value}.`;

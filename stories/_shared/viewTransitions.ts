@@ -4,7 +4,9 @@ export interface ViewTransitionHost {
 
 export type ViewTransitionStartMode = "fallback" | "native";
 
-export function startViewTransition(host: ViewTransitionHost | null | undefined, update: () => void): ViewTransitionStartMode {
+type ViewTransitionResult = { ready?: PromiseLike<unknown>; finished?: PromiseLike<unknown> };
+
+export function startViewTransition(host: ViewTransitionHost | null | undefined, update: () => void, onSettled?: (mode: ViewTransitionStartMode) => void): ViewTransitionStartMode {
   let didUpdate = false;
   const updateOnce = () => {
     if (didUpdate) return;
@@ -14,7 +16,18 @@ export function startViewTransition(host: ViewTransitionHost | null | undefined,
 
   if (typeof host?.startViewTransition === "function") {
     try {
-      host.startViewTransition(updateOnce);
+      const result = host.startViewTransition(updateOnce) as ViewTransitionResult | undefined;
+      if (result?.ready && result.finished) {
+        void Promise.all([result.ready, result.finished]).then(
+          () => onSettled?.("native"),
+          () => {
+            updateOnce();
+            onSettled?.("fallback");
+          },
+        );
+      } else {
+        onSettled?.("native");
+      }
       return "native";
     } catch {
       // The state change remains useful when a browser rejects this transition root.
@@ -22,5 +35,6 @@ export function startViewTransition(host: ViewTransitionHost | null | undefined,
   }
 
   updateOnce();
+  onSettled?.("fallback");
   return "fallback";
 }
