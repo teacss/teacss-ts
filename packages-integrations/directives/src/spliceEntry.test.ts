@@ -21,6 +21,37 @@ describe("spliceEntry", () => {
     expect(out).toBe(`\nLAYERS`);
   });
 
+  test("directive text in comments, strings, and nested rules is left untouched", () => {
+    const input = `/* @preset "comment"; @teacss; */
+.example { content: '@source "nested"; @teacss;'; }
+@media (width > 40rem) { @custom { --spacing: 2rem; } @teacss; }
+@teacss;`;
+
+    expect(spliceEntry(input, "LAYERS")).toEqual(`/* @preset "comment"; @teacss; */
+.example { content: '@source "nested"; @teacss;'; }
+@media (width > 40rem) { @custom { --spacing: 2rem; } @teacss; }
+LAYERS`);
+  });
+
+  test("similarly named at-rules are left untouched", () => {
+    const input = `@preset-extra "x"; @source-map "x"; @custom-media --wide (width > 40rem); @teacss-other;`;
+    expect(spliceEntry(input, "LAYERS")).toEqual(input);
+  });
+
+  test("comments count as whitespace in the placeholder prelude", () => {
+    expect(spliceEntry(`@teacss /* placeholder */;`, "LAYERS")).toEqual("LAYERS");
+  });
+
+  test("balanced directive bodies and quoted semicolons are consumed exactly", () => {
+    const input = `@import url("data:text/css,.x{content:';'}");
+@custom { --image: url("data:image/svg+xml,<svg>{x}</svg>"); }
+@teacss;`;
+    expect(spliceEntry(input, "LAYERS")).toEqual(`@import url("data:text/css,.x{content:';'}");
+
+
+LAYERS`);
+  });
+
   test("native @import is hoisted to the top", () => {
     const out = spliceEntry(`@preset "x";\n@import "./reset.css";\n@teacss;`, `LAYERS`);
     expect(out.startsWith(`@import "./reset.css";`)).toBe(true);

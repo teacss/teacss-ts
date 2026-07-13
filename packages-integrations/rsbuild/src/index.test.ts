@@ -29,6 +29,29 @@ describe("@teacss/rsbuild plugin @apply transform", () => {
     expect(out).toContain("padding"); // generated utility spliced in
   });
 
+  it("does not treat strings, nested rules, or similarly named at-rules as the entry", async () => {
+    const run = harness(pluginTeacss(CONFIG));
+    const input = `.example { content: "@teacss;"; }\n@media (width > 40rem) { @teacss; }\n@teacss-other;`;
+    expect(text(await run(input, "/proj/index.css"))).toEqual(input);
+  });
+
+  it("ignores config-directive text in comments when choosing the entry path", async () => {
+    const run = harness(pluginTeacss({ ...CONFIG, contents: ['<div class="p:4" />'] }));
+    const out = text(await run('/* @preset "missing"; */\n@teacss;', "/proj/index.css"));
+    expect(out).toContain("padding");
+    expect(out).toContain('/* @preset "missing"; */');
+  });
+
+  it("handles stateful entry and apply filters consistently across files", async () => {
+    const runEntry = harness(pluginTeacss({ ...CONFIG, contents: ['<div class="p:4" />'], test: /index\.css$/g }));
+    expect(text(await runEntry("@teacss;", "/a/index.css"))).toContain("padding");
+    expect(text(await runEntry("@teacss;", "/b/index.css"))).toContain("padding");
+
+    const runApply = harness(pluginTeacss({ ...CONFIG, apply: { test: /\.css$/g } }));
+    expect(text(await runApply(".a{ @apply p:4; }", "/a.css"))).toContain("padding");
+    expect(text(await runApply(".b{ @apply p:4; }", "/b.css"))).toContain("padding");
+  });
+
   it("registers each @preset entry as a watch dependency", async () => {
     const dependencies: string[] = [];
     const root = join(import.meta.dir, "../../..");

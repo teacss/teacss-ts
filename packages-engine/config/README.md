@@ -24,8 +24,10 @@ const { config, sources } = await loadConfig(process.cwd());
 The recovery loader keeps the last valid config while files are temporarily
 invalid during watch mode.
 
-`parseEntry`, `scanCustomBlocks`, and `diagnoseCustom` expose the same
-CSS-entry parsing used by build and editor integrations.
+`parseEntry`, `scanTopLevelAtRules`, `scanCustomBlocks`, and `diagnoseCustom`
+expose the same structural CSS-entry parsing used by build and editor
+integrations. The scanners ignore directive-like text in comments, strings, and
+nested CSS.
 
 ## Status
 

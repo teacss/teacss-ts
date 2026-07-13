@@ -109,6 +109,10 @@ describe("parseEntry — @teacss", () => {
   test("similarly named at-rules do not match entry directives", () => {
     expect(parseEntry(`@preset-extra "x"; @source-map "x"; @custom_media { --c: x; } @teacss-other;`)).toEqual({ presets: [], sources: [], custom: [], hasTeacss: false });
   });
+  test("only an empty statement is an entry placeholder", () => {
+    expect(parseEntry(`@teacss utilities; @teacss { color: red; }`)).toEqual({ presets: [], sources: [], custom: [], hasTeacss: false });
+    expect(parseEntry(`@teacss /* comment */;`).hasTeacss).toEqual(true);
+  });
 });
 
 describe("parseEntry — ignores non-TeaCSS CSS", () => {

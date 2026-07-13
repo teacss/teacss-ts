@@ -28,6 +28,13 @@ export const DEFAULT_TARGETS: Targets = { safari: v(14), chrome: v(90), firefox:
 
 const DEFAULT_IGNORE = ["**/node_modules/**", "**/dist/**", "**/build/**", "**/storybook-static/**"];
 
+function matches(pattern: RegExp, value: string): boolean {
+  pattern.lastIndex = 0;
+  const matched = pattern.test(value);
+  pattern.lastIndex = 0;
+  return matched;
+}
+
 export interface TeacssGenerateOptions {
   /** Project root to scan + resolve config from. @default process.cwd() */
   cwd?: string;
@@ -210,9 +217,11 @@ export function pluginTeacss(options: TeacssPluginOptions = {}): RsbuildPlugin {
       // additionally gets its `@teacss` spliced with generated utilities.
       api.transform({ test: applyEnabled ? CSS_FILE_RE : test }, async ({ code, environment, addDependency, resourcePath }) => {
         const path = resourcePath || "";
-        // Entry = the configured entry file carrying a real `@teacss` directive
-        // (a directive boundary, not a `@teacss` substring in a comment/value).
-        const isEntry = test.test(path) && /(^|[\s;}])@teacss\b/.test(code);
+        const { parseEntry } = await import("@teacss/config");
+        const entry = matches(test, path) ? parseEntry(code) : undefined;
+        // Entry = the configured entry file carrying an exact, top-level
+        // `@teacss;` placeholder outside comments, strings, and nested CSS.
+        const isEntry = entry?.hasTeacss === true;
         // The entry is (re)processed whenever its config (the entry CSS) changes —
         // drop the memoized @apply generator so this and subsequent non-entry files
         // resolve tokens against the fresh config (avoids stale theme in watch/dev).
@@ -220,7 +229,7 @@ export function pluginTeacss(options: TeacssPluginOptions = {}): RsbuildPlugin {
 
         // Inline `@apply` (+ `@screen`/`theme()`/`icon()`) — every in-scope file,
         // plus the entry itself before its splice. Fast-bail keeps it cheap.
-        const working = applyEnabled && (isEntry || applyTest.test(path)) ? await applyDirectives(code, path, await getApplyGenerator()) : code;
+        const working = applyEnabled && (isEntry || matches(applyTest, path)) ? await applyDirectives(code, path, await getApplyGenerator()) : code;
 
         // Non-entry `.css`: done after the @apply pass.
         if (!isEntry) return working === code ? code : { code: working };
@@ -234,13 +243,14 @@ export function pluginTeacss(options: TeacssPluginOptions = {}): RsbuildPlugin {
 
         // Inline path when the entry carries config directives (@preset/@source/
         // @custom); otherwise resolve config via @teacss/config entry discovery.
-        if (/@(?:preset|source|custom)\b/.test(working)) {
+        if (entry && (entry.presets.length > 0 || entry.sources.length > 0 || entry.custom.length > 0)) {
           const base = dirname(resourcePath || `${generateOptions.cwd ?? process.cwd()}/index.css`);
           ({ css: replaced, files, matched: utilities, unknown, hasPreset } = await generateEntryCss(working, { base, readSources: makeReadSources(base, generateOptions.ignore) }));
           presetDependencies = await presetDependenciesFromEntry(working, base);
         } else {
           const out = await generate(generateOptions);
-          replaced = working.replace(/@teacss;?/g, out.css);
+          const { spliceEntry } = await import("@teacss/directives");
+          replaced = spliceEntry(working, out.css);
           utilities = out.utilities;
           files = out.files;
         }

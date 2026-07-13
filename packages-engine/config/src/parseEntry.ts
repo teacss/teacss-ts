@@ -1,4 +1,4 @@
-import { hasTopLevelDirective, scanCustomBlocks, scanQuotedDirectives } from "./scanCustom";
+import { scanCustomBlocks, scanQuotedDirectives, scanTopLevelAtRules } from "./scanCustom";
 
 export interface EntrySource {
   /** The glob pattern (with any leading `!` stripped). */
@@ -68,6 +68,7 @@ function stripComments(css: string): string {
  */
 export function parseEntry(css: string): EntryConfig {
   const clean = stripComments(css);
+  const topLevelAtRules = scanTopLevelAtRules(clean);
 
   const presets = scanQuotedDirectives(clean, "@preset")
     .map((spec) => spec.trim())
@@ -86,5 +87,6 @@ export function parseEntry(css: string): EntryConfig {
     declarations: declarations.map(({ property, value }) => ({ property, value })),
   }));
 
-  return { presets, sources, custom, hasTeacss: hasTopLevelDirective(clean, "@teacss") };
+  const hasTeacss = topLevelAtRules.some((rule) => rule.name === "teacss" && rule.prelude === "" && rule.terminator !== "block");
+  return { presets, sources, custom, hasTeacss };
 }

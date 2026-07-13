@@ -19,9 +19,21 @@ export interface ScannedCustomBlock {
   close: number;
 }
 
+export interface ScannedTopLevelAtRule {
+  /** At-rule name without the leading `@`. */
+  name: string;
+  /** Trimmed text between the name and its terminator/opening brace. */
+  prelude: string;
+  /** Full at-rule offsets in the original source (`end` is exclusive). */
+  start: number;
+  end: number;
+  terminator: ";" | "block" | "eof";
+}
+
 const CUSTOM = "@custom";
 const NAME_CHAR_RE = /[A-Za-z0-9-]/;
 const IDENT_CHAR_RE = /[\w-]/;
+const AT_RULE_NAME_CHAR_RE = /[\w-]/;
 
 function hasExactName(css: string, index: number, name: string): boolean {
   return css.startsWith(name, index) && !IDENT_CHAR_RE.test(css[index + name.length] ?? "");
@@ -39,6 +51,23 @@ function skipString(css: string, start: number, end: number): number {
     else if (css[i] === quote) return i + 1;
   }
   return end;
+}
+
+function cleanPrelude(css: string, start: number, end: number): string {
+  let out = "";
+  for (let i = start; i < end; i++) {
+    if (css[i] === "/" && css[i + 1] === "*") {
+      i = skipComment(css, i, end) - 1;
+      out += " ";
+    } else if (css[i] === '"' || css[i] === "'") {
+      const stringEnd = skipString(css, i, end);
+      out += css.slice(i, stringEnd);
+      i = stringEnd - 1;
+    } else {
+      out += css[i];
+    }
+  }
+  return out.trim();
 }
 
 function* topLevelIndices(css: string): Generator<number> {
@@ -96,6 +125,76 @@ function findClosingBrace(css: string, open: number): number {
     else if (css[i] === "}" && --depth === 0) return i;
   }
   return -1;
+}
+
+/** Scan complete top-level at-rules without matching text in comments, strings, or nested CSS. */
+export function scanTopLevelAtRules(css: string): ScannedTopLevelAtRule[] {
+  const rules: ScannedTopLevelAtRule[] = [];
+  let depth = 0;
+
+  for (let i = 0; i < css.length; i++) {
+    if (css[i] === "/" && css[i + 1] === "*") {
+      i = skipComment(css, i, css.length) - 1;
+      continue;
+    }
+    if (css[i] === '"' || css[i] === "'") {
+      i = skipString(css, i, css.length) - 1;
+      continue;
+    }
+    if (css[i] === "{") {
+      depth++;
+      continue;
+    }
+    if (css[i] === "}") {
+      depth = Math.max(0, depth - 1);
+      continue;
+    }
+    if (depth !== 0 || css[i] !== "@") continue;
+
+    const start = i;
+    let nameEnd = start + 1;
+    while (AT_RULE_NAME_CHAR_RE.test(css[nameEnd] ?? "")) nameEnd++;
+    if (nameEnd === start + 1) continue;
+
+    const name = css.slice(start + 1, nameEnd);
+    const closers: string[] = [];
+    let found = false;
+
+    for (let j = nameEnd; j < css.length; j++) {
+      const char = css[j];
+      if (char === "/" && css[j + 1] === "*") {
+        j = skipComment(css, j, css.length) - 1;
+      } else if (char === '"' || char === "'") {
+        j = skipString(css, j, css.length) - 1;
+      } else if (char === "(") {
+        closers.push(")");
+      } else if (char === "[") {
+        closers.push("]");
+      } else if (char === closers.at(-1)) {
+        closers.pop();
+      } else if (closers.length === 0 && char === ";") {
+        rules.push({ name, prelude: cleanPrelude(css, nameEnd, j), start, end: j + 1, terminator: ";" });
+        i = j;
+        found = true;
+        break;
+      } else if (closers.length === 0 && char === "{") {
+        const close = findClosingBrace(css, j);
+        if (close >= 0) {
+          rules.push({ name, prelude: cleanPrelude(css, nameEnd, j), start, end: close + 1, terminator: "block" });
+          i = close;
+          found = true;
+        }
+        break;
+      }
+    }
+
+    if (!found && css.slice(nameEnd).trim() === "") {
+      rules.push({ name, prelude: "", start, end: css.length, terminator: "eof" });
+      break;
+    }
+  }
+
+  return rules;
 }
 
 function findValueEnd(css: string, start: number, end: number): number {
