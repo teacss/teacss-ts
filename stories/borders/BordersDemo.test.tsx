@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { BorderColorDemo, BorderDemo, BorderImageOutsetDemo, BorderImageWidthDemo, BorderRadiusDemo, BorderStyleDemo, BorderWidthDemo, CornerDemo, CornerShapeDemo, OutlineColorDemo, OutlineDemo, OutlineOffsetDemo, OutlineStyleDemo, OutlineWidthDemo } from "./BordersDemo";
+import { BorderColorDemo, BorderDemo, BorderImageOutsetDemo, BorderImageSliceDemo, BorderImageWidthDemo, BorderRadiusDemo, BorderStyleDemo, BorderWidthDemo, CornerDemo, CornerShapeDemo, OutlineColorDemo, OutlineDemo, OutlineOffsetDemo, OutlineStyleDemo, OutlineWidthDemo } from "./BordersDemo";
 
 function countOccurrences(source: string, needle: string) {
   return source.split(needle).length - 1;
@@ -49,6 +49,16 @@ describe("BorderRadiusDemo", () => {
 });
 
 describe("Border demos", () => {
+  it("shows how border-image slice maps a nine-region source with and without fill", () => {
+    const html = renderToStaticMarkup(<BorderImageSliceDemo />);
+
+    expect(html.includes(">border-image-slice:30</h4>")).toEqual(true);
+    expect(html.includes(">border-image-slice:[30_fill]</h4>")).toEqual(true);
+    expect(countOccurrences(html, 'data-border-image-slice-box=""')).toEqual(2);
+    expect(html.includes("Center patch omitted")).toEqual(true);
+    expect(html.includes("Center patch painted by fill")).toEqual(true);
+  });
+
   it("compares border-image widths inside the same border box", () => {
     const html = renderToStaticMarkup(<BorderImageWidthDemo />);
 

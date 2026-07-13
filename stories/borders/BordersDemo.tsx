@@ -30,6 +30,8 @@ function Rows() {
 
 // A solid gradient source shared by the border-image demos.
 const imgSource = "linear-gradient(45deg,#0f766e,#ec4899)";
+const nineSliceSourceUrl = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="90" height="90" viewBox="0 0 90 90"><path fill="#0f766e" d="M0 0h30v30H0z"/><path fill="#14b8a6" d="M30 0h30v30H30z"/><path fill="#ec4899" d="M60 0h30v30H60z"/><path fill="#22d3ee" d="M0 30h30v30H0z"/><path fill="#fbbf24" d="M30 30h30v30H30z"/><path fill="#f472b6" d="M60 30h30v30H60z"/><path fill="#0891b2" d="M0 60h30v30H0z"/><path fill="#a78bfa" d="M30 60h30v30H30z"/><path fill="#7c3aed" d="M60 60h30v30H60z"/></svg>')}`;
+const nineSliceSource = `url("${nineSliceSourceUrl}")`;
 const borderStyleSamples = [
   { className: "border border-style:solid border-color:pink-500", value: "solid" },
   { className: "border border-style:dashed border-color:pink-500", value: "dashed" },
@@ -1456,18 +1458,57 @@ export function BorderImageSourceDemo() {
 }
 
 export function BorderImageSliceDemo() {
-  return (
-    <BorderCanvas title="border-image-slice" intro="Slices the source image into the nine border regions." property="border-image-slice" label="border-image-slice:" note="Slice divides the source into corners, edges, and an optional center. Without a slice, most border images will not appear.">
-      <DemoSection label="border-image-slice:1" note="Slices the source at the edges into corner and edge regions.">
-        <div className="border-image-slice:1" style={{ ...box, borderWidth: 8, borderStyle: "solid", borderImageSource: imgSource }}>
-          slice 1
+  const sampleStyle = {
+    ...box,
+    boxSizing: "border-box",
+    display: "grid",
+    placeItems: "center",
+    width: 240,
+    height: 126,
+    borderWidth: 18,
+    borderStyle: "solid",
+    borderImageSource: nineSliceSource,
+  } as const;
+
+  function SliceSample({ className, children, result }: { className: string; children: ReactNode; result: ReactNode }) {
+    return (
+      <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 20, padding: 20, background: "color-mix(in oklab, currentColor 4%, transparent)", borderRadius: 8 }}>
+        <div style={{ display: "grid", gap: 8, justifyItems: "center" }}>
+          <img src={nineSliceSourceUrl} alt="90 by 90 source split into nine colored regions" width={90} height={90} style={{ display: "block" }} />
+          <span style={{ fontSize: 12, opacity: 0.7 }}>90×90 source · cut at 30</span>
         </div>
+        <span aria-hidden="true" style={{ fontSize: 24, opacity: 0.5 }}>
+          →
+        </span>
+        <div style={{ display: "grid", gap: 8, justifyItems: "center" }}>
+          <div className={className} style={sampleStyle} data-border-image-slice-box="">
+            {children}
+          </div>
+          <span style={{ fontSize: 12, opacity: 0.7 }}>{result}</span>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <BorderCanvas
+      title="border-image-slice"
+      intro="Slices the source image into the nine border regions."
+      property="border-image-slice"
+      label="border-image-slice:"
+      note="The 90×90 source is cut 30 units from every edge into a 3×3 grid. The center slice is discarded unless fill is present."
+      exampleTitleForSection={(label) => label}
+    >
+      <DemoSection label="border-image-slice:30" note="Cuts the source into four corners, four edges, and a center. Without fill, only corners and edges paint.">
+        <SliceSample className="border-image-slice:30" result="Center patch omitted">
+          corners + edges
+        </SliceSample>
       </DemoSection>
 
       <DemoSection label="border-image-slice:[30_fill]" note="Slices 30 units in on every edge; fill also paints the center region.">
-        <div className="border-image-slice:[30_fill]" style={{ ...box, borderWidth: 8, borderStyle: "solid", borderImageSource: imgSource }}>
-          30 fill
-        </div>
+        <SliceSample className="border-image-slice:[30_fill]" result="Center patch painted by fill">
+          corners + edges + center
+        </SliceSample>
       </DemoSection>
     </BorderCanvas>
   );
