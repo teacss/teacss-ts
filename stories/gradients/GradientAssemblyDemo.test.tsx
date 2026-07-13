@@ -183,8 +183,11 @@ describe("Gradient assembly demos", () => {
     expect(html.includes("mask-g-linear-angle:45deg")).toEqual(true);
     expect(html.includes("mask-g-radial-at:center")).toEqual(true);
     expect(html.includes("mask-g-conic-pivot:center")).toEqual(true);
+    expect(html.includes("mask-g-radial-shape:$shape|[circle_farthest-side]")).toEqual(true);
     expect(html.includes("mask-g-radial-at:$at|[at_top_right]")).toEqual(true);
     expect(html.includes("mask-g-conic-pivot:$pivot|[at_top_right]")).toEqual(true);
+    expect(html.includes("mask-g-linear g-in:oklab mask-g-in:oklch-longer g-1-color:transparent mask-g-1-color:black g-9-color:black mask-g-9-color:transparent")).toEqual(true);
+    expect(html.includes("[circle_closest-side] g-at:center mask-g-radial-at:$at|[at_top_right]")).toEqual(false);
     expect(html.includes("[at_top-right]")).toEqual(false);
     expect(html.includes("mask-g-linear-5-position:50%")).toEqual(true);
     expect(html.includes("mask-g-conic-5-angle:180deg")).toEqual(true);
