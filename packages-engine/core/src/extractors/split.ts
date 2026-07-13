@@ -14,10 +14,10 @@ export const splitWithVariantGroupRE = /([\\:]?[\s"'`;<>]|:\(|\)"|\)\s)/g;
 // after, so a whole `key:[…]` token survives intact instead of being shredded at
 // the inner quote. (The `@teacss-skip-…` key is base36 — never a split boundary.)
 //
-// A real arbitrary value/selector is always single-line and bounded; the
-// `[^\]\n]{1,128}` region therefore won't swallow a multi-line `[`…`]` span of
-// prose (e.g. a doc/markdown file the scanner happens to read).
-const bracketRE = /\[[^\]\n]{1,128}\]/g;
+// Arbitrary values are single-line but may be long (for example inline data
+// URLs). Refuse newlines so a prose `[` cannot swallow a multi-line document,
+// without imposing a silent length limit on valid tokens.
+const bracketRE = /\[[^\]\n]+\]/g;
 const bracketSkipFlag = "@teacss-skip-bracket-";
 
 export function splitCode(code: string): string[] {

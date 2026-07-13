@@ -58,6 +58,12 @@ describe("splitCode — bracket regions survive the split", () => {
     expect(splitCode("w:[calc(100%_-_1rem)] grid-cols:[repeat(3,_1fr)]")).toEqual(["w:[calc(100%_-_1rem)]", "grid-cols:[repeat(3,_1fr)]"]);
   });
 
+  it("keeps long single-line arbitrary values whole", () => {
+    const value = `bg-image:[url(data:image/svg+xml,${"x".repeat(180)})]`;
+
+    expect(splitCode(`${value} p:4`)).toEqual([value, "p:4"]);
+  });
+
   it("keeps an arbitrary-selector bracket token whole", () => {
     expect(splitCode("[&>li]:p:4")).toEqual(["[&>li]:p:4"]);
   });
