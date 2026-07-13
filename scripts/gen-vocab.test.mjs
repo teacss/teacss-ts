@@ -116,6 +116,18 @@ describe("gen-vocab script", () => {
     expect(classes.includes("noneline")).toEqual(false);
   });
 
+  it("keeps speech boundary longhands without shorthand property pages", () => {
+    expect(tables.speech.pause).toEqual(undefined);
+    expect(tables.speech.rest).toEqual(undefined);
+    expect(tables.speech.cue).toEqual(undefined);
+    expect(tables.speech["pause-before"].some((row) => row.class === "pause-before:200")).toEqual(true);
+    expect(tables.speech["pause-after"].some((row) => row.class === "pause-after:200")).toEqual(true);
+    expect(tables.speech["rest-before"].some((row) => row.class === "rest-before:120")).toEqual(true);
+    expect(tables.speech["rest-after"].some((row) => row.class === "rest-after:120")).toEqual(true);
+    expect(tables.speech["cue-before"].some((row) => row.class === "cue-before:url(#chime)")).toEqual(true);
+    expect(tables.speech["cue-after"].some((row) => row.class === "cue-after:url(#chime)")).toEqual(true);
+  });
+
   it("distinguishes empty CSS from declarations that exceed the size limit", () => {
     const root = fileURLToPath(new URL("..", import.meta.url));
     const tempDir = mkdtempSync(join(root, "scripts/.tmp-gen-vocab-"));

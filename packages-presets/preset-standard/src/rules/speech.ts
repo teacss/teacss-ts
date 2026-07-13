@@ -58,15 +58,12 @@ export const speech: Rule<Theme>[] = [
   // Aural box model: pause is outside cue, cue is outside rest.
   ...makeStaticRules("pause-before", constants.speechBoundaryValues),
   ...makeStaticRules("pause-after", constants.speechBoundaryValues),
-  ...makeStaticRules("pause", constants.speechBoundaryValues),
 
   ...makeStaticRules("rest-before", constants.speechBoundaryValues),
   ...makeStaticRules("rest-after", constants.speechBoundaryValues),
-  ...makeStaticRules("rest", constants.speechBoundaryValues),
 
   ...makeStaticRules("cue-before", constants.cueValues),
   ...makeStaticRules("cue-after", constants.cueValues),
-  ...makeStaticRules("cue", constants.cueValues),
 
   // Speaking and voice controls.
   ...makeStaticRules("speak", constants.speakValues),
@@ -81,13 +78,10 @@ export const speech: Rule<Theme>[] = [
   ...makeStaticRules("voice-volume", constants.voiceVolumeValues),
   speechValueRule(/^pause-before:(.+)$/, "pause-before", nonNegativeTime, ["pause-before:<ms>", "pause-before:(none|weak|medium|strong)", "pause-before:[]"]),
   speechValueRule(/^pause-after:(.+)$/, "pause-after", nonNegativeTime, ["pause-after:<ms>", "pause-after:(none|weak|medium|strong)", "pause-after:[]"]),
-  speechValueRule(/^pause:(.+)$/, "pause", nonNegativeTime, ["pause:<ms>", "pause:(none|weak|medium|strong)", "pause:[30ms_40ms]"]),
   speechValueRule(/^rest-before:(.+)$/, "rest-before", nonNegativeTime, ["rest-before:<ms>", "rest-before:(none|weak|medium|strong)", "rest-before:[]"]),
   speechValueRule(/^rest-after:(.+)$/, "rest-after", nonNegativeTime, ["rest-after:<ms>", "rest-after:(none|weak|medium|strong)", "rest-after:[]"]),
-  speechValueRule(/^rest:(.+)$/, "rest", nonNegativeTime, ["rest:<ms>", "rest:(none|weak|medium|strong)", "rest:[80ms_120ms]"]),
   speechValueRule(/^cue-before:(.+)$/, "cue-before", cueValue, ["cue-before:none", "cue-before:[url(#chime)_-3dB]"]),
   speechValueRule(/^cue-after:(.+)$/, "cue-after", cueValue, ["cue-after:none", "cue-after:[url(#chime)]"]),
-  speechValueRule(/^cue:(.+)$/, "cue", cueValue, ["cue:none", "cue:[url(#chime)_none]"]),
   speechValueRule(/^speak:(.+)$/, "speak", arbitraryCssVarGlobal, ["speak:(auto|never|always)"]),
   speechValueRule(/^voice-balance:(.+)$/, "voice-balance", voiceBalance, ["voice-balance:(left|center|right)", "voice-balance:<num>"]),
   speechValueRule(/^voice-duration:(.+)$/, "voice-duration", nonNegativeTime, ["voice-duration:auto", "voice-duration:<ms>"]),

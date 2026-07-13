@@ -26,5 +26,6 @@ This folder stores durable project notes explicitly requested by the user or dis
 - [Chromium property review decisions](chromium-supported-properties-planned.md): records which multicol and gap-decoration properties are implemented or intentionally not provided.
 - [Font synthesis uses longhands only](font-synthesis-longhands-only.md): provides weight, style, and small-caps controls while intentionally omitting the resetting shorthand and unsupported position longhand.
 - [Decoration utility prefixes](decoration-utility-prefixes.md): decoration lines, skips, and underline position use focused prefixes; `strikeline` maps to `line-through`, while text emphasis and text stroke retain documented bare defaults.
+- [Speech boundaries use longhands only](speech-boundary-longhands-only.md): cue, rest, and pause expose explicit before/after utilities without aggregate shorthand classes.
 - [Block step uses a bare default](block-step-bare-default.md): bare `block-step` enables a `1lh` rhythm step; bracket/variable forms set the complete shorthand, while four longhands control individual components.
 - [Rule inset component boundary](rule-inset-component-boundary.md): cap/junction shorthands use full names and do not expose start/end subdivisions.

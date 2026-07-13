@@ -606,9 +606,9 @@ function semanticExplanationFor(decl: CssLearningDeclaration): string | null {
   if (decl.property === "marker-start") return `Draws the referenced SVG marker at the first vertex with ${decl.value}.`;
   if (decl.property === "marker-mid") return `Draws the referenced SVG marker at each middle vertex with ${decl.value}.`;
   if (decl.property === "marker-end") return `Draws the referenced SVG marker at the final vertex with ${decl.value}.`;
-  if (decl.property === "pause" || decl.property.startsWith("pause-")) return `Controls the outer aural pause boundary with ${decl.value}.`;
-  if (decl.property === "rest" || decl.property.startsWith("rest-")) return `Controls the inner aural rest boundary with ${decl.value}.`;
-  if (decl.property === "cue" || decl.property.startsWith("cue-")) return `Controls an aural audio cue with ${decl.value}.`;
+  if (decl.property.startsWith("pause-")) return `Controls the outer aural pause boundary with ${decl.value}.`;
+  if (decl.property.startsWith("rest-")) return `Controls the inner aural rest boundary with ${decl.value}.`;
+  if (decl.property.startsWith("cue-")) return `Controls an aural audio cue with ${decl.value}.`;
   if (decl.property === "speak") return `Controls whether the element is rendered aurally with ${decl.value}.`;
   if (decl.property === "speak-as") return `Controls speech pronunciation mode with ${decl.value}.`;
   if (decl.property.startsWith("voice-")) return `Controls ${humanizeProperty(decl.property)} for speech synthesis with ${decl.value}.`;

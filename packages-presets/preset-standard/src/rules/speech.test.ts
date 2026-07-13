@@ -6,24 +6,27 @@ describe("css speech aural box properties", () => {
   assertRule("pause-before:strong", ".pause-before\\:strong{pause-before:strong;}");
   assertRule("pause-before:250", ".pause-before\\:250{pause-before:250ms;}");
   assertRule("pause-after:1s", ".pause-after\\:1s{pause-after:1s;}");
-  assertRule("pause:[30ms_40ms]", ".pause\\:\\[30ms_40ms\\]{pause:30ms 40ms;}");
-  assertRule("pause:$boundary", ".pause\\:\\$boundary{pause:var(--boundary);}");
-  assertRule("pause:inherit", ".pause\\:inherit{pause:inherit;}");
+  assertRule("pause:[30ms_40ms]", "");
+  assertRule("pause:$boundary", "");
+  assertRule("pause:inherit", "");
+  assertRule("pause:strong", "");
   assertRule("pause-before:-1s", "");
 
   assertRule("rest-before:x-weak", ".rest-before\\:x-weak{rest-before:x-weak;}");
   assertRule("rest-before:120", ".rest-before\\:120{rest-before:120ms;}");
   assertRule("rest-after:x-strong", ".rest-after\\:x-strong{rest-after:x-strong;}");
-  assertRule("rest:[80ms_120ms]", ".rest\\:\\[80ms_120ms\\]{rest:80ms 120ms;}");
-  assertRule("rest:$space", ".rest\\:\\$space{rest:var(--space);}");
+  assertRule("rest:[80ms_120ms]", "");
+  assertRule("rest:$space", "");
+  assertRule("rest:none", "");
   assertRule("rest-after:-50", "");
 
   assertRule("cue-before:none", ".cue-before\\:none{cue-before:none;}");
   assertRule("cue-before:url(#chime)", ".cue-before\\:url\\(\\#chime\\){cue-before:url(#chime);}");
   assertRule("cue-before:[url(#chime)_-3dB]", ".cue-before\\:\\[url\\(\\#chime\\)_-3dB\\]{cue-before:url(#chime) -3dB;}");
   assertRule("cue-after:$end-cue", ".cue-after\\:\\$end-cue{cue-after:var(--end-cue);}");
-  assertRule("cue:[url(#chime)_none]", ".cue\\:\\[url\\(\\#chime\\)_none\\]{cue:url(#chime) none;}");
-  assertRule("cue:initial", ".cue\\:initial{cue:initial;}");
+  assertRule("cue:[url(#chime)_none]", "");
+  assertRule("cue:initial", "");
+  assertRule("cue:none", "");
 });
 
 describe("css speech speaking and voice properties", () => {
@@ -70,11 +73,10 @@ describe("css speech speaking and voice properties", () => {
 });
 
 describe("css speech merge behavior", () => {
-  assertMerge(["pause:100", "pause:200"], "pause:200");
-  assertMerge(["pause-before:100", "pause:200"], "pause:200");
-  assertMerge(["pause:200", "pause-before:100"], "pause:200 pause-before:100");
-  assertMerge(["rest:100", "rest-after:200"], "rest:100 rest-after:200");
-  assertMerge(["cue:none", "cue-before:url(#chime)"], "cue:none cue-before:url(#chime)");
+  assertMerge(["pause-before:100", "pause-before:200"], "pause-before:200");
+  assertMerge(["pause-before:100", "pause-after:200"], "pause-before:100 pause-after:200");
+  assertMerge(["rest-before:100", "rest-after:200"], "rest-before:100 rest-after:200");
+  assertMerge(["cue-before:none", "cue-after:url(#chime)"], "cue-before:none cue-after:url(#chime)");
   assertMerge(["speak:auto", "speak:never"], "speak:never");
   assertMerge(["voice-balance:left", "voice-balance:right"], "voice-balance:right");
   assertMerge(["voice-pitch:low", "voice-pitch:high"], "voice-pitch:high");

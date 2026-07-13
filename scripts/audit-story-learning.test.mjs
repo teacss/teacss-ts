@@ -136,11 +136,11 @@ describe("Storybook learning surface", () => {
     const audit = await createStoryLearningAudit();
 
     expect(audit.summary).toEqual({
-      pages: 484,
-      discoveredPages: 484,
-      propertyPages: 475,
+      pages: 481,
+      discoveredPages: 481,
+      propertyPages: 472,
       companionPages: 9,
-      passing: 484,
+      passing: 481,
       failing: 0,
       issueCounts: {},
     });

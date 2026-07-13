@@ -265,13 +265,10 @@ function overlapProbe(prefix: string): string {
     "svg-marker-start": "svg-marker-start:none",
     "svg-marker-mid": "svg-marker-mid:none",
     "svg-marker-end": "svg-marker-end:none",
-    pause: "pause:none",
     "pause-before": "pause-before:none",
     "pause-after": "pause-after:none",
-    rest: "rest:none",
     "rest-before": "rest-before:none",
     "rest-after": "rest-after:none",
-    cue: "cue:none",
     "cue-before": "cue-before:none",
     "cue-after": "cue-after:none",
     speak: "speak:auto",
@@ -409,7 +406,15 @@ describe("standard conflict table", () => {
     expect(conflicts.overlaps["position-try"]).toEqual(["position-try-order", "position-try-fallbacks"]);
     expect(conflicts.overlaps["position-try-order"]).toBeUndefined();
     expect(conflicts.overlaps["position-try-fallbacks"]).toBeUndefined();
-    expect(conflicts.overlaps.pause).toEqual(["pause-before", "pause-after"]);
+    expect("pause" in conflicts.overlaps).toEqual(false);
+    expect("rest" in conflicts.overlaps).toEqual(false);
+    expect("cue" in conflicts.overlaps).toEqual(false);
+    expect(conflicts.overlaps["pause-before"]).toEqual(["pause-before"]);
+    expect(conflicts.overlaps["pause-after"]).toEqual(["pause-after"]);
+    expect(conflicts.overlaps["rest-before"]).toEqual(["rest-before"]);
+    expect(conflicts.overlaps["rest-after"]).toEqual(["rest-after"]);
+    expect(conflicts.overlaps["cue-before"]).toEqual(["cue-before"]);
+    expect(conflicts.overlaps["cue-after"]).toEqual(["cue-after"]);
     expect(conflicts.overlaps["box-shadow-color"]).toEqual(["box-shadow-color"]);
     expect(conflicts.keywords["text-stroke"]).toBeUndefined();
     expect(conflicts.overlaps["text-stroke"]).toEqual(["-webkit-text-stroke-width", "-webkit-text-stroke-color"]);

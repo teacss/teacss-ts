@@ -26,9 +26,9 @@ export const w3cPropertyCoverageSnapshotAt = "2026-07-13";
 
 export const w3cPropertyCoverageSummary = {
   "total": 723,
-  "supported": 596,
+  "supported": 593,
   "planned": 0,
-  "unsupported": 127,
+  "unsupported": 130,
   "pending": 0,
   "groups": 84
 } as const;
@@ -5632,12 +5632,10 @@ export const w3cPropertyCoverageGroups = [
       {
         "property": "cue",
         "url": "https://www.w3.org/TR/css-speech-1/#propdef-cue",
-        "teacss": "supported",
+        "teacss": "unsupported",
         "w3cStatus": "CRD",
-        "syntax": [
-          "cue:"
-        ],
-        "note": "Supported because `cue` is a common CSS shorthand that authors use as one coherent speech and aural-output control, not as an accidental bundle of unrelated declarations. TeaCSS exposes it as `cue:` only where that authoring intent is clearer than forcing several separate classes; related longhands remain available when order or override control matters. It keeps aural CSS visible as a first-class accessibility surface, and the class can be taught as one declaration without inventing a TeaCSS-only abstraction. Its Candidate Recommendation status gives enough stability for default documentation while still leaving room for examples to clarify browser behavior."
+        "syntax": [],
+        "note": "Not provided because TeaCSS keeps aural cue boundaries explicit through `cue-before:` and `cue-after:`. Omitting the aggregate shorthand prevents one utility from resetting both sides and keeps override behavior predictable."
       },
       {
         "property": "cue-after",
@@ -5662,12 +5660,10 @@ export const w3cPropertyCoverageGroups = [
       {
         "property": "pause",
         "url": "https://www.w3.org/TR/css-speech-1/#propdef-pause",
-        "teacss": "supported",
+        "teacss": "unsupported",
         "w3cStatus": "CRD",
-        "syntax": [
-          "pause:"
-        ],
-        "note": "Supported because `pause` is a common CSS shorthand that authors use as one coherent speech and aural-output control, not as an accidental bundle of unrelated declarations. TeaCSS exposes it as `pause:` only where that authoring intent is clearer than forcing several separate classes; related longhands remain available when order or override control matters. It keeps aural CSS visible as a first-class accessibility surface, and the class can be taught as one declaration without inventing a TeaCSS-only abstraction. Its Candidate Recommendation status gives enough stability for default documentation while still leaving room for examples to clarify browser behavior."
+        "syntax": [],
+        "note": "Not provided because TeaCSS keeps outer aural pauses explicit through `pause-before:` and `pause-after:`. Omitting the aggregate shorthand prevents one utility from resetting both sides and keeps override behavior predictable."
       },
       {
         "property": "pause-after",
@@ -5692,12 +5688,10 @@ export const w3cPropertyCoverageGroups = [
       {
         "property": "rest",
         "url": "https://www.w3.org/TR/css-speech-1/#propdef-rest",
-        "teacss": "supported",
+        "teacss": "unsupported",
         "w3cStatus": "CRD",
-        "syntax": [
-          "rest:"
-        ],
-        "note": "Supported because `rest` is a common CSS shorthand that authors use as one coherent speech and aural-output control, not as an accidental bundle of unrelated declarations. TeaCSS exposes it as `rest:` only where that authoring intent is clearer than forcing several separate classes; related longhands remain available when order or override control matters. It keeps aural CSS visible as a first-class accessibility surface, and the class can be taught as one declaration without inventing a TeaCSS-only abstraction. Its Candidate Recommendation status gives enough stability for default documentation while still leaving room for examples to clarify browser behavior."
+        "syntax": [],
+        "note": "Not provided because TeaCSS keeps inner aural rests explicit through `rest-before:` and `rest-after:`. Omitting the aggregate shorthand prevents one utility from resetting both sides and keeps override behavior predictable."
       },
       {
         "property": "rest-after",
@@ -5818,9 +5812,9 @@ export const w3cPropertyCoverageGroups = [
         "note": "Supported because `voice-volume` is a focused speech and aural-output control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `voice-volume:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It keeps aural CSS visible as a first-class accessibility surface, and the class can be taught as one declaration without inventing a TeaCSS-only abstraction. Its Candidate Recommendation status gives enough stability for default documentation while still leaving room for examples to clarify browser behavior."
       }
     ],
-    "supported": 18,
+    "supported": 15,
     "planned": 0,
-    "unsupported": 1,
+    "unsupported": 4,
     "pending": 0,
     "total": 19
   },

@@ -163,9 +163,6 @@ const backdropComponentAtoms = {
   "backdrop-saturate": "backdrop-saturate",
   "backdrop-sepia": "backdrop-sepia",
 } as const;
-const pauseAtoms = ["pause-before", "pause-after"];
-const restAtoms = ["rest-before", "rest-after"];
-const cueAtoms = ["cue-before", "cue-after"];
 const ruleAxes = ["column", "row"] as const;
 const ruleShorthandFacets = ["width", "style", "color"] as const;
 const ruleLonghandFacetProperty = {
@@ -488,13 +485,10 @@ const overlaps: Overlaps = {
   "svg-marker-mid": ["marker-mid"],
   "svg-marker-end": ["marker-end"],
 
-  pause: pauseAtoms,
   "pause-before": ["pause-before"],
   "pause-after": ["pause-after"],
-  rest: restAtoms,
   "rest-before": ["rest-before"],
   "rest-after": ["rest-after"],
-  cue: cueAtoms,
   "cue-before": ["cue-before"],
   "cue-after": ["cue-after"],
   speak: ["speak"],

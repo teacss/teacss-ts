@@ -68208,60 +68208,6 @@
         "css": "voice-duration:1.25s;"
       }
     ],
-    "pause": [
-      {
-        "class": "pause:none",
-        "css": "pause:none;"
-      },
-      {
-        "class": "pause:x-weak",
-        "css": "pause:x-weak;"
-      },
-      {
-        "class": "pause:weak",
-        "css": "pause:weak;"
-      },
-      {
-        "class": "pause:medium",
-        "css": "pause:medium;"
-      },
-      {
-        "class": "pause:strong",
-        "css": "pause:strong;"
-      },
-      {
-        "class": "pause:x-strong",
-        "css": "pause:x-strong;"
-      },
-      {
-        "class": "pause:inherit",
-        "css": "pause:inherit;"
-      },
-      {
-        "class": "pause:initial",
-        "css": "pause:initial;"
-      },
-      {
-        "class": "pause:revert",
-        "css": "pause:revert;"
-      },
-      {
-        "class": "pause:revert-layer",
-        "css": "pause:revert-layer;"
-      },
-      {
-        "class": "pause:unset",
-        "css": "pause:unset;"
-      },
-      {
-        "class": "pause:200",
-        "css": "pause:200ms;"
-      },
-      {
-        "class": "pause:[30ms_40ms]",
-        "css": "pause:30ms 40ms;"
-      }
-    ],
     "pause-before": [
       {
         "class": "pause-before:none",
@@ -68370,60 +68316,6 @@
         "css": "pause-after:1s;"
       }
     ],
-    "rest": [
-      {
-        "class": "rest:none",
-        "css": "rest:none;"
-      },
-      {
-        "class": "rest:x-weak",
-        "css": "rest:x-weak;"
-      },
-      {
-        "class": "rest:weak",
-        "css": "rest:weak;"
-      },
-      {
-        "class": "rest:medium",
-        "css": "rest:medium;"
-      },
-      {
-        "class": "rest:strong",
-        "css": "rest:strong;"
-      },
-      {
-        "class": "rest:x-strong",
-        "css": "rest:x-strong;"
-      },
-      {
-        "class": "rest:inherit",
-        "css": "rest:inherit;"
-      },
-      {
-        "class": "rest:initial",
-        "css": "rest:initial;"
-      },
-      {
-        "class": "rest:revert",
-        "css": "rest:revert;"
-      },
-      {
-        "class": "rest:revert-layer",
-        "css": "rest:revert-layer;"
-      },
-      {
-        "class": "rest:unset",
-        "css": "rest:unset;"
-      },
-      {
-        "class": "rest:120",
-        "css": "rest:120ms;"
-      },
-      {
-        "class": "rest:[80ms_120ms]",
-        "css": "rest:80ms 120ms;"
-      }
-    ],
     "rest-before": [
       {
         "class": "rest-before:none",
@@ -68530,40 +68422,6 @@
       {
         "class": "rest-after:1s",
         "css": "rest-after:1s;"
-      }
-    ],
-    "cue": [
-      {
-        "class": "cue:none",
-        "css": "cue:none;"
-      },
-      {
-        "class": "cue:inherit",
-        "css": "cue:inherit;"
-      },
-      {
-        "class": "cue:initial",
-        "css": "cue:initial;"
-      },
-      {
-        "class": "cue:revert",
-        "css": "cue:revert;"
-      },
-      {
-        "class": "cue:revert-layer",
-        "css": "cue:revert-layer;"
-      },
-      {
-        "class": "cue:unset",
-        "css": "cue:unset;"
-      },
-      {
-        "class": "cue:[url(#chime)]",
-        "css": "cue:url(#chime);"
-      },
-      {
-        "class": "cue:[url(#chime)_none]",
-        "css": "cue:url(#chime) none;"
       }
     ],
     "cue-before": [

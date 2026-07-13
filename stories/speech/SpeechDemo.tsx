@@ -26,9 +26,9 @@ function speechGuidance(property: string, value: string) {
   if (cascade) return cascade;
   if (value.startsWith("$")) return `Reads ${property} from a CSS variable so an aural theme can tune speech output in one place.`;
   if (value.startsWith("[")) return `Uses an explicit CSS value for ${property}; underscores become spaces inside the emitted declaration.`;
-  if (property === "pause" || property.startsWith("pause-")) return `Sets the outer aural pause boundary to ${value}.`;
-  if (property === "rest" || property.startsWith("rest-")) return `Sets the inner aural rest boundary to ${value}.`;
-  if (property === "cue" || property.startsWith("cue-")) return `Sets an aural cue value to ${value}, usually an audio URL or none.`;
+  if (property.startsWith("pause-")) return `Sets the outer aural pause boundary to ${value}.`;
+  if (property.startsWith("rest-")) return `Sets the inner aural rest boundary to ${value}.`;
+  if (property.startsWith("cue-")) return `Sets an aural cue value to ${value}, usually an audio URL or none.`;
   if (property === "speak") return `Controls whether this element participates in aural rendering with ${value}.`;
   if (property === "speak-as") return `Pronounces content with the ${value} speech mode.`;
   if (property === "voice-rate") return `Adjusts speech synthesis speed with ${value}.`;
@@ -119,25 +119,6 @@ function AuralBoxDiagram() {
   );
 }
 
-function BoundarySamples() {
-  return (
-    <div className={sampleGridClassName}>
-      <div className={`pause:200 ${sampleCardClassName}`}>
-        <code className={pillClassName}>pause:200</code>
-        <p className={demoSampleLabelClassName}>A shorthand sets both outer pauses.</p>
-      </div>
-      <div className={`rest:120 ${sampleCardClassName}`}>
-        <code className={pillClassName}>rest:120</code>
-        <p className={demoSampleLabelClassName}>A shorthand sets both inner rests.</p>
-      </div>
-      <div className={`cue:[url(#chime)_none] ${sampleCardClassName}`}>
-        <code className={pillClassName}>cue:[url(#chime)_none]</code>
-        <p className={demoSampleLabelClassName}>A cue shorthand sets before and after audio cues.</p>
-      </div>
-    </div>
-  );
-}
-
 function VoiceSamples() {
   return (
     <div className={sampleGridClassName}>
@@ -190,17 +171,12 @@ function BoundaryDemo({ property, subject }: { property: string; subject: string
   const groups: readonly CoreExampleGroup<SpeechExampleSample>[] = [
     {
       title: "Aural box order",
-      note: "The aural box order is pause, cue, rest, spoken content, rest, cue, pause.",
+      note: "The aural box order uses explicit before and after longhands: pause, cue, rest, spoken content, rest, cue, pause.",
       samples: [{ key: "aural-order", node: <AuralBoxDiagram /> }],
-    },
-    {
-      title: "Boundary shorthands",
-      note: "Pause, rest, and cue shorthands set the outer and inner aural boundaries around spoken content.",
-      samples: [{ key: "boundary-samples", node: <BoundarySamples /> }],
     },
   ];
 
-  return <SpeechDemo property={property} intro={`${property} controls ${subject} in the CSS Speech aural box model.`} examplesNote="Each row shows where aural boundary utilities sit in the speech box model and how shorthands author before/after values together." groups={groups} />;
+  return <SpeechDemo property={property} intro={`${property} controls ${subject} in the CSS Speech aural box model.`} examplesNote="The six explicit before and after utilities show each aural boundary without a shorthand resetting its paired side." groups={groups} />;
 }
 
 function VoiceDemo({ property, subject }: { property: string; subject: string }) {
@@ -215,10 +191,6 @@ function VoiceDemo({ property, subject }: { property: string; subject: string })
   return <SpeechDemo property={property} intro={`${property} controls ${subject} for aural speech synthesis voice output.`} examplesNote="Each example combines speech synthesis controls so the emitted classes stay inspectable even when the browser has no visible effect." groups={groups} />;
 }
 
-export function PauseDemo() {
-  return <BoundaryDemo property="pause" subject="both outer pauses" />;
-}
-
 export function PauseBeforeDemo() {
   return <BoundaryDemo property="pause-before" subject="the outer pause before speech" />;
 }
@@ -227,20 +199,12 @@ export function PauseAfterDemo() {
   return <BoundaryDemo property="pause-after" subject="the outer pause after speech" />;
 }
 
-export function RestDemo() {
-  return <BoundaryDemo property="rest" subject="both inner rests" />;
-}
-
 export function RestBeforeDemo() {
   return <BoundaryDemo property="rest-before" subject="the inner rest before speech" />;
 }
 
 export function RestAfterDemo() {
   return <BoundaryDemo property="rest-after" subject="the inner rest after speech" />;
-}
-
-export function CueDemo() {
-  return <BoundaryDemo property="cue" subject="both audio cues" />;
 }
 
 export function CueBeforeDemo() {

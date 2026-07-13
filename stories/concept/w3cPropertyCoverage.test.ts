@@ -44,9 +44,9 @@ describe("W3C mask-border coverage", () => {
     expect(masking?.supported).toEqual(12);
     expect(masking?.planned).toEqual(0);
     expect(masking?.unsupported).toEqual(8);
-    expect(w3cPropertyCoverageSummary.supported).toEqual(596);
+    expect(w3cPropertyCoverageSummary.supported).toEqual(593);
     expect(w3cPropertyCoverageSummary.planned).toEqual(0);
-    expect(w3cPropertyCoverageSummary.unsupported).toEqual(127);
+    expect(w3cPropertyCoverageSummary.unsupported).toEqual(130);
   });
 });
 
@@ -106,6 +106,21 @@ describe("W3C completed planned property coverage", () => {
     expect(row("css-rhythm-1", "block-step")?.syntax).toEqual(["block-step", "block-step:"]);
     expect(row("css-rhythm-1", "block-step")?.note.includes("bare `block-step` primitive")).toEqual(true);
   });
+
+  it("records speech boundary shorthands as not provided", () => {
+    expect(row("css-speech-1", "pause")?.teacss).toEqual("unsupported");
+    expect(row("css-speech-1", "pause")?.syntax).toEqual([]);
+    expect(row("css-speech-1", "rest")?.teacss).toEqual("unsupported");
+    expect(row("css-speech-1", "rest")?.syntax).toEqual([]);
+    expect(row("css-speech-1", "cue")?.teacss).toEqual("unsupported");
+    expect(row("css-speech-1", "cue")?.syntax).toEqual([]);
+    expect(row("css-speech-1", "pause-before")?.syntax).toEqual(["pause-before:"]);
+    expect(row("css-speech-1", "pause-after")?.syntax).toEqual(["pause-after:"]);
+    expect(row("css-speech-1", "rest-before")?.syntax).toEqual(["rest-before:"]);
+    expect(row("css-speech-1", "rest-after")?.syntax).toEqual(["rest-after:"]);
+    expect(row("css-speech-1", "cue-before")?.syntax).toEqual(["cue-before:"]);
+    expect(row("css-speech-1", "cue-after")?.syntax).toEqual(["cue-after:"]);
+  });
 });
 
 describe("W3C coverage statistics", () => {
@@ -124,6 +139,7 @@ describe("W3C coverage statistics", () => {
     const anchors = w3cPropertyCoverageGroups.find((group) => group.module === "css-anchor-position-1");
     const gaps = w3cPropertyCoverageGroups.find((group) => group.module === "css-gaps-1");
     const multicol = w3cPropertyCoverageGroups.find((group) => group.module === "css-multicol-2");
+    const speech = w3cPropertyCoverageGroups.find((group) => group.module === "css-speech-1");
 
     expect(anchors?.supported).toEqual(10);
     expect(anchors?.unsupported).toEqual(0);
@@ -133,13 +149,15 @@ describe("W3C coverage statistics", () => {
     expect(multicol?.supported).toEqual(7);
     expect(multicol?.planned).toEqual(0);
     expect(multicol?.unsupported).toEqual(0);
+    expect(speech?.supported).toEqual(15);
+    expect(speech?.unsupported).toEqual(4);
     expect(w3cPropertyCoverageSummary).toEqual({
       groups: 84,
       pending: 0,
       planned: 0,
-      supported: 596,
+      supported: 593,
       total: 723,
-      unsupported: 127,
+      unsupported: 130,
     });
     expect(w3cPropertyCoverageGroups.reduce((sum, group) => sum + group.supported, 0)).toEqual(w3cPropertyCoverageSummary.supported);
     expect(w3cPropertyCoverageGroups.reduce((sum, group) => sum + group.planned, 0)).toEqual(w3cPropertyCoverageSummary.planned);

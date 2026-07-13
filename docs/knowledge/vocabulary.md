@@ -4237,21 +4237,6 @@ Group order:
 | `voice-duration:500` | `voice-duration:500ms;` |
 | `voice-duration:1.25s` | `voice-duration:1.25s;` |
 
-### pause
-
-| 名称 | 结果 |
-|---|---|
-| `pause:none` | `pause:none;` |
-| `pause:x-weak` | `pause:x-weak;` |
-| `pause:weak` | `pause:weak;` |
-| `pause:medium` | `pause:medium;` |
-| `pause:strong` | `pause:strong;` |
-| `pause:x-strong` | `pause:x-strong;` |
-| `pause:inherit` | `pause:inherit;` |
-| `pause:initial` | `pause:initial;` |
-| `pause:revert` | `pause:revert;` |
-| … | Storybook 展示剩余 4 条生成示例 |
-
 ### pause-before
 
 | 名称 | 结果 |
@@ -4280,21 +4265,6 @@ Group order:
 | `pause-after:inherit` | `pause-after:inherit;` |
 | `pause-after:initial` | `pause-after:initial;` |
 | `pause-after:revert` | `pause-after:revert;` |
-| … | Storybook 展示剩余 4 条生成示例 |
-
-### rest
-
-| 名称 | 结果 |
-|---|---|
-| `rest:none` | `rest:none;` |
-| `rest:x-weak` | `rest:x-weak;` |
-| `rest:weak` | `rest:weak;` |
-| `rest:medium` | `rest:medium;` |
-| `rest:strong` | `rest:strong;` |
-| `rest:x-strong` | `rest:x-strong;` |
-| `rest:inherit` | `rest:inherit;` |
-| `rest:initial` | `rest:initial;` |
-| `rest:revert` | `rest:revert;` |
 | … | Storybook 展示剩余 4 条生成示例 |
 
 ### rest-before
@@ -4326,19 +4296,6 @@ Group order:
 | `rest-after:initial` | `rest-after:initial;` |
 | `rest-after:revert` | `rest-after:revert;` |
 | … | Storybook 展示剩余 4 条生成示例 |
-
-### cue
-
-| 名称 | 结果 |
-|---|---|
-| `cue:none` | `cue:none;` |
-| `cue:inherit` | `cue:inherit;` |
-| `cue:initial` | `cue:initial;` |
-| `cue:revert` | `cue:revert;` |
-| `cue:revert-layer` | `cue:revert-layer;` |
-| `cue:unset` | `cue:unset;` |
-| `cue:[url(#chime)]` | `cue:url(#chime);` |
-| `cue:[url(#chime)_none]` | `cue:url(#chime) none;` |
 
 ### cue-before
 
