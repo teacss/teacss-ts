@@ -89,7 +89,7 @@ Group order:
 | `p:7x` | `padding:var(--spacing-7x);` |
 | `p:8x` | `padding:var(--spacing-8x);` |
 | `p:9x` | `padding:var(--spacing-9x);` |
-| … | Storybook 展示剩余 108 条生成示例 |
+| … | Storybook 展示剩余 231 条生成示例 |
 
 ### margin
 
@@ -151,7 +151,7 @@ Group order:
 | `w:5c` | `width:var(--container-5c);` |
 | `w:6c` | `width:var(--container-6c);` |
 | `w:7c` | `width:var(--container-7c);` |
-| … | Storybook 展示剩余 85 条生成示例 |
+| … | Storybook 展示剩余 131 条生成示例 |
 
 ### height
 
@@ -166,7 +166,7 @@ Group order:
 | `h:5c` | `height:var(--container-5c);` |
 | `h:6c` | `height:var(--container-6c);` |
 | `h:7c` | `height:var(--container-7c);` |
-| … | Storybook 展示剩余 85 条生成示例 |
+| … | Storybook 展示剩余 131 条生成示例 |
 
 ### inline-size
 
@@ -181,7 +181,7 @@ Group order:
 | `a-size:5c` | `inline-size:var(--container-5c);` |
 | `a-size:6c` | `inline-size:var(--container-6c);` |
 | `a-size:7c` | `inline-size:var(--container-7c);` |
-| … | Storybook 展示剩余 85 条生成示例 |
+| … | Storybook 展示剩余 131 条生成示例 |
 
 ### block-size
 
@@ -196,7 +196,7 @@ Group order:
 | `c-size:5c` | `block-size:var(--container-5c);` |
 | `c-size:6c` | `block-size:var(--container-6c);` |
 | `c-size:7c` | `block-size:var(--container-7c);` |
-| … | Storybook 展示剩余 85 条生成示例 |
+| … | Storybook 展示剩余 131 条生成示例 |
 
 ## layouts
 
@@ -213,7 +213,7 @@ Group order:
 | `d:flex` | `display:flex;` |
 | `d:grid` | `display:grid;` |
 | `d:table` | `display:table;` |
-| … | Storybook 展示剩余 18 条生成示例 |
+| … | Storybook 展示剩余 25 条生成示例 |
 
 ### visibility
 
@@ -297,6 +297,11 @@ Group order:
 | `z-index:10` | `z-index:10;` |
 | `z-index:100` | `z-index:100;` |
 | `z-index:-1` | `z-index:-1;` |
+| `z-index:5` | `z-index:5;` |
+| `z-index:-5` | `z-index:-5;` |
+| `z-index:[5]` | `z-index:5;` |
+| `z-index:$layer` | `z-index:var(--layer);` |
+| … | Storybook 展示剩余 5 条生成示例 |
 
 ### overlay
 
@@ -317,6 +322,13 @@ Group order:
 | `anchor-name:none` | `anchor-name:none;` |
 | `anchor-name:--anchor` | `anchor-name:--anchor;` |
 | `anchor-name:--tooltip` | `anchor-name:--tooltip;` |
+| `anchor-name:[--anchor,_--tooltip]` | `anchor-name:--anchor, --tooltip;` |
+| `anchor-name:$anchor` | `anchor-name:var(--anchor);` |
+| `anchor-name:inherit` | `anchor-name:inherit;` |
+| `anchor-name:initial` | `anchor-name:initial;` |
+| `anchor-name:revert` | `anchor-name:revert;` |
+| `anchor-name:revert-layer` | `anchor-name:revert-layer;` |
+| … | Storybook 展示剩余 1 条生成示例 |
 
 ### anchor-scope
 
@@ -326,44 +338,57 @@ Group order:
 | `anchor-scope:all` | `anchor-scope:all;` |
 | `anchor-scope:--anchor` | `anchor-scope:--anchor;` |
 | `anchor-scope:[--anchor,_--tooltip]` | `anchor-scope:--anchor, --tooltip;` |
+| `anchor-scope:$scope` | `anchor-scope:var(--scope);` |
+| `anchor-scope:inherit` | `anchor-scope:inherit;` |
+| `anchor-scope:initial` | `anchor-scope:initial;` |
+| `anchor-scope:revert` | `anchor-scope:revert;` |
+| `anchor-scope:revert-layer` | `anchor-scope:revert-layer;` |
+| … | Storybook 展示剩余 1 条生成示例 |
 
 ### position-anchor
 
 | 名称 | 结果 |
 |---|---|
+| `position-anchor:normal` | `position-anchor:normal;` |
+| `position-anchor:none` | `position-anchor:none;` |
 | `position-anchor:auto` | `position-anchor:auto;` |
+| `position-anchor:match-parent` | `position-anchor:match-parent;` |
 | `position-anchor:--anchor` | `position-anchor:--anchor;` |
 | `position-anchor:--tooltip` | `position-anchor:--tooltip;` |
+| `position-anchor:$anchor` | `position-anchor:var(--anchor);` |
+| `position-anchor:inherit` | `position-anchor:inherit;` |
+| `position-anchor:initial` | `position-anchor:initial;` |
+| … | Storybook 展示剩余 3 条生成示例 |
 
 ### position-area
 
 | 名称 | 结果 |
 |---|---|
+| `position-area:center` | `position-area:center;` |
 | `position-area:top` | `position-area:top;` |
 | `position-area:bottom` | `position-area:bottom;` |
 | `position-area:left` | `position-area:left;` |
 | `position-area:right` | `position-area:right;` |
-| `position-area:center` | `position-area:center;` |
-| `position-area:start` | `position-area:start;` |
-| `position-area:end` | `position-area:end;` |
-| `position-area:span-all` | `position-area:span-all;` |
-| `position-area:block-start` | `position-area:block-start;` |
-| … | Storybook 展示剩余 4 条生成示例 |
+| `position-area:span-top` | `position-area:span-top;` |
+| `position-area:span-bottom` | `position-area:span-bottom;` |
+| `position-area:span-left` | `position-area:span-left;` |
+| `position-area:span-right` | `position-area:span-right;` |
+| … | Storybook 展示剩余 50 条生成示例 |
 
 ### position-visibility
 
 | 名称 | 结果 |
 |---|---|
 | `position-vis:always` | `position-visibility:always;` |
-| `position-vis:anchors-valid` | `position-visibility:anchors-valid;` |
-| `position-vis:anchors-visible` | `position-visibility:anchors-visible;` |
+| `position-vis:anchor-valid` | `position-visibility:anchor-valid;` |
+| `position-vis:anchor-visible` | `position-visibility:anchor-visible;` |
 | `position-vis:no-overflow` | `position-visibility:no-overflow;` |
 | `position-vis:inherit` | `position-visibility:inherit;` |
 | `position-vis:initial` | `position-visibility:initial;` |
 | `position-vis:revert` | `position-visibility:revert;` |
 | `position-vis:revert-layer` | `position-visibility:revert-layer;` |
 | `position-vis:unset` | `position-visibility:unset;` |
-| … | Storybook 展示剩余 1 条生成示例 |
+| … | Storybook 展示剩余 2 条生成示例 |
 
 ### position-try
 
@@ -372,13 +397,13 @@ Group order:
 | `position-try:none` | `position-try:none;` |
 | `position-try:flip-block` | `position-try:flip-block;` |
 | `position-try:flip-inline` | `position-try:flip-inline;` |
+| `position-try:flip-start` | `position-try:flip-start;` |
+| `position-try:flip-x` | `position-try:flip-x;` |
+| `position-try:flip-y` | `position-try:flip-y;` |
+| `position-try:center` | `position-try:center;` |
 | `position-try:top` | `position-try:top;` |
-| `position-try:--fallback` | `position-try:--fallback;` |
-| `position-try:[most-height_flip-block]` | `position-try:most-height flip-block;` |
-| `position-try:[most-width_flip-inline,_--fallback]` | `position-try:most-width flip-inline, --fallback;` |
-| `position-try:$try` | `position-try:var(--try);` |
-| `position-try:normal` | `position-try:normal;` |
-| … | Storybook 展示剩余 9 条生成示例 |
+| `position-try:bottom` | `position-try:bottom;` |
+| … | Storybook 展示剩余 56 条生成示例 |
 
 ## flexbox
 
@@ -386,9 +411,16 @@ Group order:
 
 | 名称 | 结果 |
 |---|---|
+| `flex:1` | `flex:1 1 0%;` |
 | `flex:none` | `flex:none;` |
 | `flex:initial` | `flex:0 1 auto;` |
 | `flex:auto` | `flex:1 1 auto;` |
+| `flex:2` | `flex:2;` |
+| `flex:[2_2_0%]` | `flex:2 2 0%;` |
+| `flex:$flex` | `flex:var(--flex);` |
+| `flex:inherit` | `flex:inherit;` |
+| `flex:revert` | `flex:revert;` |
+| … | Storybook 展示剩余 2 条生成示例 |
 
 ### flex-direction
 
@@ -418,9 +450,9 @@ Group order:
 | `flex-basis:max` | `flex-basis:max-content;` |
 | `flex-basis:fit` | `flex-basis:fit-content;` |
 | `flex-basis:stretch` | `flex-basis:stretch;` |
+| `flex-basis:contain` | `flex-basis:contain;` |
 | `flex-basis:px` | `flex-basis:1px;` |
-| `flex-basis:1c` | `flex-basis:var(--container-1c);` |
-| … | Storybook 展示剩余 8 条生成示例 |
+| … | Storybook 展示剩余 28 条生成示例 |
 
 ### flex-grow
 
@@ -428,6 +460,14 @@ Group order:
 |---|---|
 | `flex-grow:0` | `flex-grow:0;` |
 | `flex-grow:1` | `flex-grow:1;` |
+| `flex-grow:2` | `flex-grow:2;` |
+| `flex-grow:[--factor]` | `flex-grow:var(--factor);` |
+| `flex-grow:$factor` | `flex-grow:var(--factor);` |
+| `flex-grow:inherit` | `flex-grow:inherit;` |
+| `flex-grow:initial` | `flex-grow:initial;` |
+| `flex-grow:revert` | `flex-grow:revert;` |
+| `flex-grow:revert-layer` | `flex-grow:revert-layer;` |
+| … | Storybook 展示剩余 1 条生成示例 |
 
 ### flex-shrink
 
@@ -435,6 +475,14 @@ Group order:
 |---|---|
 | `flex-shrink:0` | `flex-shrink:0;` |
 | `flex-shrink:1` | `flex-shrink:1;` |
+| `flex-shrink:2` | `flex-shrink:2;` |
+| `flex-shrink:[--factor]` | `flex-shrink:var(--factor);` |
+| `flex-shrink:$factor` | `flex-shrink:var(--factor);` |
+| `flex-shrink:inherit` | `flex-shrink:inherit;` |
+| `flex-shrink:initial` | `flex-shrink:initial;` |
+| `flex-shrink:revert` | `flex-shrink:revert;` |
+| `flex-shrink:revert-layer` | `flex-shrink:revert-layer;` |
+| … | Storybook 展示剩余 1 条生成示例 |
 
 ### order
 
@@ -443,6 +491,13 @@ Group order:
 | `order:first` | `order:calc(-infinity);` |
 | `order:last` | `order:calc(infinity);` |
 | `order:none` | `order:0;` |
+| `order:0` | `order:0;` |
+| `order:1` | `order:1;` |
+| `order:-2` | `order:-2;` |
+| `order:[3]` | `order:3;` |
+| `order:$order` | `order:var(--order);` |
+| `order:inherit` | `order:inherit;` |
+| … | Storybook 展示剩余 4 条生成示例 |
 
 ## grids
 
@@ -1081,13 +1136,20 @@ Group order:
 | `bg-color:gray-600` | `background-color:var(--color-gray-600);` |
 | `bg-color:gray-700` | `background-color:var(--color-gray-700);` |
 | `bg-color:gray-800` | `background-color:var(--color-gray-800);` |
-| … | Storybook 展示剩余 376 条生成示例 |
+| … | Storybook 展示剩余 382 条生成示例 |
 
 ### background-image
 
 | 名称 | 结果 |
 |---|---|
 | `bg-image:none` | `background-image:none;` |
+| `bg-image:[url(image.svg)]` | `background-image:url(image.svg);` |
+| `bg-image:$image` | `background-image:var(--image);` |
+| `bg-image:inherit` | `background-image:inherit;` |
+| `bg-image:initial` | `background-image:initial;` |
+| `bg-image:revert` | `background-image:revert;` |
+| `bg-image:revert-layer` | `background-image:revert-layer;` |
+| `bg-image:unset` | `background-image:unset;` |
 
 ### background-position
 
@@ -1102,7 +1164,7 @@ Group order:
 | `bg-position:top-right` | `background-position:top right;` |
 | `bg-position:bottom-left` | `background-position:bottom left;` |
 | `bg-position:bottom-right` | `background-position:bottom right;` |
-| … | Storybook 展示剩余 5 条生成示例 |
+| … | Storybook 展示剩余 9 条生成示例 |
 
 ### background-size
 
@@ -1112,6 +1174,12 @@ Group order:
 | `bg-size:cover` | `background-size:cover;` |
 | `bg-size:contain` | `background-size:contain;` |
 | `bg-size:full` | `background-size:100%;` |
+| `bg-size:50%` | `background-size:50%;` |
+| `bg-size:100px` | `background-size:100px;` |
+| `bg-size:[120px_60px]` | `background-size:120px 60px;` |
+| `bg-size:$size` | `background-size:var(--size);` |
+| `bg-size:inherit` | `background-size:inherit;` |
+| … | Storybook 展示剩余 4 条生成示例 |
 
 ### background-repeat
 
@@ -1126,7 +1194,7 @@ Group order:
 | `bg-repeat:both` | `background-repeat:repeat;` |
 | `bg-repeat:x` | `background-repeat:repeat-x;` |
 | `bg-repeat:y` | `background-repeat:repeat-y;` |
-| … | Storybook 展示剩余 1 条生成示例 |
+| … | Storybook 展示剩余 8 条生成示例 |
 
 ### background-attachment
 
@@ -1135,6 +1203,13 @@ Group order:
 | `bg-attachment:fixed` | `background-attachment:fixed;` |
 | `bg-attachment:local` | `background-attachment:local;` |
 | `bg-attachment:scroll` | `background-attachment:scroll;` |
+| `bg-attachment:[local]` | `background-attachment:local;` |
+| `bg-attachment:$attachment` | `background-attachment:var(--attachment);` |
+| `bg-attachment:inherit` | `background-attachment:inherit;` |
+| `bg-attachment:initial` | `background-attachment:initial;` |
+| `bg-attachment:revert` | `background-attachment:revert;` |
+| `bg-attachment:revert-layer` | `background-attachment:revert-layer;` |
+| … | Storybook 展示剩余 1 条生成示例 |
 
 ### background-origin
 
@@ -1146,6 +1221,10 @@ Group order:
 | `bg-origin:border` | `background-origin:border-box;` |
 | `bg-origin:padding` | `background-origin:padding-box;` |
 | `bg-origin:content` | `background-origin:content-box;` |
+| `bg-origin:[content-box]` | `background-origin:content-box;` |
+| `bg-origin:$origin` | `background-origin:var(--origin);` |
+| `bg-origin:inherit` | `background-origin:inherit;` |
+| … | Storybook 展示剩余 4 条生成示例 |
 
 ### background-clip
 
@@ -1158,6 +1237,9 @@ Group order:
 | `bg-clip:border` | `background-clip:border-box;` |
 | `bg-clip:padding` | `background-clip:padding-box;` |
 | `bg-clip:content` | `background-clip:content-box;` |
+| `bg-clip:[content-box]` | `background-clip:content-box;` |
+| `bg-clip:$clip` | `background-clip:var(--clip);` |
+| … | Storybook 展示剩余 5 条生成示例 |
 
 ## masking
 
@@ -1169,13 +1251,25 @@ Group order:
 | `clip-path:[circle(50%)]` | `clip-path:circle(50%);` |
 | `clip-path:[inset(10%)]` | `clip-path:inset(10%);` |
 | `clip-path:[polygon(0_0,100%_0,50%_100%)]` | `clip-path:polygon(0 0,100% 0,50% 100%);` |
+| `clip-path:$value` | `clip-path:var(--value);` |
 | `clip-path:inherit` | `clip-path:inherit;` |
+| `clip-path:initial` | `clip-path:initial;` |
+| `clip-path:revert` | `clip-path:revert;` |
+| `clip-path:revert-layer` | `clip-path:revert-layer;` |
+| … | Storybook 展示剩余 1 条生成示例 |
 
 ### mask-image
 
 | 名称 | 结果 |
 |---|---|
 | `mask-image:none` | `mask-image:none;` |
+| `mask-image:[url(mask.svg)]` | `mask-image:url(mask.svg);` |
+| `mask-image:$image` | `mask-image:var(--image);` |
+| `mask-image:inherit` | `mask-image:inherit;` |
+| `mask-image:initial` | `mask-image:initial;` |
+| `mask-image:revert` | `mask-image:revert;` |
+| `mask-image:revert-layer` | `mask-image:revert-layer;` |
+| `mask-image:unset` | `mask-image:unset;` |
 
 ### mask-position
 
@@ -1190,7 +1284,7 @@ Group order:
 | `mask-position:top-right` | `mask-position:top right;` |
 | `mask-position:bottom-left` | `mask-position:bottom left;` |
 | `mask-position:bottom-right` | `mask-position:bottom right;` |
-| … | Storybook 展示剩余 5 条生成示例 |
+| … | Storybook 展示剩余 9 条生成示例 |
 
 ### mask-size
 
@@ -1200,6 +1294,12 @@ Group order:
 | `mask-size:cover` | `mask-size:cover;` |
 | `mask-size:contain` | `mask-size:contain;` |
 | `mask-size:full` | `mask-size:100%;` |
+| `mask-size:50%` | `mask-size:50%;` |
+| `mask-size:100px` | `mask-size:100px;` |
+| `mask-size:[120px_60px]` | `mask-size:120px 60px;` |
+| `mask-size:$size` | `mask-size:var(--size);` |
+| `mask-size:inherit` | `mask-size:inherit;` |
+| … | Storybook 展示剩余 4 条生成示例 |
 
 ### mask-repeat
 
@@ -1214,7 +1314,7 @@ Group order:
 | `mask-repeat:both` | `mask-repeat:repeat;` |
 | `mask-repeat:x` | `mask-repeat:repeat-x;` |
 | `mask-repeat:y` | `mask-repeat:repeat-y;` |
-| … | Storybook 展示剩余 1 条生成示例 |
+| … | Storybook 展示剩余 8 条生成示例 |
 
 ### mask-origin
 
@@ -1229,7 +1329,7 @@ Group order:
 | `mask-origin:border` | `mask-origin:border-box;` |
 | `mask-origin:padding` | `mask-origin:padding-box;` |
 | `mask-origin:content` | `mask-origin:content-box;` |
-| … | Storybook 展示剩余 3 条生成示例 |
+| … | Storybook 展示剩余 10 条生成示例 |
 
 ### mask-clip
 
@@ -1244,7 +1344,7 @@ Group order:
 | `mask-clip:no-clip` | `mask-clip:no-clip;` |
 | `mask-clip:border` | `mask-clip:border-box;` |
 | `mask-clip:padding` | `mask-clip:padding-box;` |
-| … | Storybook 展示剩余 5 条生成示例 |
+| … | Storybook 展示剩余 12 条生成示例 |
 
 ### mask-mode
 
@@ -1254,6 +1354,12 @@ Group order:
 | `mask-mode:luminance` | `mask-mode:luminance;` |
 | `mask-mode:match-source` | `mask-mode:match-source;` |
 | `mask-mode:match` | `mask-mode:match-source;` |
+| `mask-mode:[alpha]` | `mask-mode:alpha;` |
+| `mask-mode:$mode` | `mask-mode:var(--mode);` |
+| `mask-mode:inherit` | `mask-mode:inherit;` |
+| `mask-mode:initial` | `mask-mode:initial;` |
+| `mask-mode:revert` | `mask-mode:revert;` |
+| … | Storybook 展示剩余 2 条生成示例 |
 
 ### mask-composite
 
@@ -1263,6 +1369,12 @@ Group order:
 | `mask-composite:subtract` | `mask-composite:subtract;` |
 | `mask-composite:intersect` | `mask-composite:intersect;` |
 | `mask-composite:exclude` | `mask-composite:exclude;` |
+| `mask-composite:[add,_exclude]` | `mask-composite:add, exclude;` |
+| `mask-composite:$composite` | `mask-composite:var(--composite);` |
+| `mask-composite:inherit` | `mask-composite:inherit;` |
+| `mask-composite:initial` | `mask-composite:initial;` |
+| `mask-composite:revert` | `mask-composite:revert;` |
+| … | Storybook 展示剩余 2 条生成示例 |
 
 ### mask-type
 
@@ -1270,6 +1382,13 @@ Group order:
 |---|---|
 | `mask-type:luminance` | `mask-type:luminance;` |
 | `mask-type:alpha` | `mask-type:alpha;` |
+| `mask-type:[alpha]` | `mask-type:alpha;` |
+| `mask-type:$type` | `mask-type:var(--type);` |
+| `mask-type:inherit` | `mask-type:inherit;` |
+| `mask-type:initial` | `mask-type:initial;` |
+| `mask-type:revert` | `mask-type:revert;` |
+| `mask-type:revert-layer` | `mask-type:revert-layer;` |
+| `mask-type:unset` | `mask-type:unset;` |
 
 ## borders
 
@@ -1301,7 +1420,7 @@ Group order:
 | `border-width:6` | `border-width:6px;` |
 | `border-width:7` | `border-width:7px;` |
 | `border-width:8` | `border-width:8px;` |
-| … | Storybook 展示剩余 121 条生成示例 |
+| … | Storybook 展示剩余 329 条生成示例 |
 
 ### border-style
 
@@ -1353,7 +1472,12 @@ Group order:
 |---|---|
 | `border-image:[url(star.png)_30_round]` | `border-image:url(star.png) 30 round;` |
 | `border-image:[linear-gradient(red,blue)_1]` | `border-image:linear-gradient(red,blue) 1;` |
+| `border-image:$image` | `border-image:var(--image);` |
 | `border-image:inherit` | `border-image:inherit;` |
+| `border-image:initial` | `border-image:initial;` |
+| `border-image:revert` | `border-image:revert;` |
+| `border-image:revert-layer` | `border-image:revert-layer;` |
+| `border-image:unset` | `border-image:unset;` |
 
 ### border-image-source
 
@@ -1362,7 +1486,12 @@ Group order:
 | `border-image-source:none` | `border-image-source:none;` |
 | `border-image-source:[url(star.png)]` | `border-image-source:url(star.png);` |
 | `border-image-source:[linear-gradient(red,blue)]` | `border-image-source:linear-gradient(red,blue);` |
+| `border-image-source:$source` | `border-image-source:var(--source);` |
 | `border-image-source:inherit` | `border-image-source:inherit;` |
+| `border-image-source:initial` | `border-image-source:initial;` |
+| `border-image-source:revert` | `border-image-source:revert;` |
+| `border-image-source:revert-layer` | `border-image-source:revert-layer;` |
+| `border-image-source:unset` | `border-image-source:unset;` |
 
 ### border-image-slice
 
@@ -1374,6 +1503,10 @@ Group order:
 | `border-image-slice:3` | `border-image-slice:3;` |
 | `border-image-slice:4` | `border-image-slice:4;` |
 | `border-image-slice:[30_fill]` | `border-image-slice:30 fill;` |
+| `border-image-slice:$slice` | `border-image-slice:var(--slice);` |
+| `border-image-slice:inherit` | `border-image-slice:inherit;` |
+| `border-image-slice:initial` | `border-image-slice:initial;` |
+| … | Storybook 展示剩余 3 条生成示例 |
 
 ### border-image-width
 
@@ -1385,6 +1518,10 @@ Group order:
 | `border-image-width:3` | `border-image-width:3;` |
 | `border-image-width:4` | `border-image-width:4;` |
 | `border-image-width:[10px]` | `border-image-width:10px;` |
+| `border-image-width:$width` | `border-image-width:var(--width);` |
+| `border-image-width:inherit` | `border-image-width:inherit;` |
+| `border-image-width:initial` | `border-image-width:initial;` |
+| … | Storybook 展示剩余 3 条生成示例 |
 
 ### border-image-outset
 
@@ -1396,6 +1533,10 @@ Group order:
 | `border-image-outset:3` | `border-image-outset:3;` |
 | `border-image-outset:4` | `border-image-outset:4;` |
 | `border-image-outset:[7px]` | `border-image-outset:7px;` |
+| `border-image-outset:$outset` | `border-image-outset:var(--outset);` |
+| `border-image-outset:inherit` | `border-image-outset:inherit;` |
+| `border-image-outset:initial` | `border-image-outset:initial;` |
+| … | Storybook 展示剩余 3 条生成示例 |
 
 ### border-repeat
 
@@ -1410,6 +1551,7 @@ Group order:
 | `border-repeat:revert` | `border-image-repeat:revert;` |
 | `border-repeat:revert-layer` | `border-image-repeat:revert-layer;` |
 | `border-repeat:unset` | `border-image-repeat:unset;` |
+| … | Storybook 展示剩余 2 条生成示例 |
 
 ### border-radius
 

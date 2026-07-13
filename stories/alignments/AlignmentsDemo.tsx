@@ -117,8 +117,8 @@ export function JustifyContentDemo() {
   return (
     <AlignmentCanvas
       property="justify-content"
-      intro="Distributes free space along the main (inline) axis of a flex/grid container."
-      note="Use justify-content on the container when the whole row or track group needs inline-axis packing."
+      intro="Distributes free space along the main axis in flex layout and the inline axis in grid layout."
+      note="Use justify-content when a flex line needs main-axis packing or a grid track group needs inline-axis packing."
       exampleGroups={[
         {
           title: "Packing modes",
@@ -271,12 +271,12 @@ export function AlignItemsDemo() {
   return (
     <AlignmentCanvas
       property="align-items"
-      intro="Aligns items along the cross (block) axis of a flex/grid container."
-      note="Use align-items on the container to set the default cross-axis alignment for every child."
+      intro="Aligns items along the cross axis in flex layout and the block axis in grid layout."
+      note="Use align-items on the container to set the default cross-axis alignment for flex items or block-axis alignment for grid items."
       exampleGroups={[
         {
           title: "Cross-axis placement",
-          note: "start, center, and end position every flex or grid item along the container's cross axis.",
+          note: "start, center, and end position flex items on the cross axis or grid items on the block axis.",
           samples: [
             {
               key: "cross-axis-placement",
@@ -412,12 +412,12 @@ export function AlignContentDemo() {
   return (
     <AlignmentCanvas
       property="align-content"
-      intro="Distributes free space between rows on the cross (block) axis; it only matters after content wraps onto multiple lines."
-      note="Use align-content on a multi-line container when wrapped rows or grid tracks need cross-axis distribution."
+      intro="Distributes extra space on the cross axis of a multi-line flex container or the block axis of a grid container."
+      note="Use align-content on multi-line flex containers and grid containers with extra block-axis space; grid tracks do not need to wrap for the property to matter."
       exampleGroups={[
         {
           title: "Wrapped-row packing",
-          note: "normal, start, center, and end choose where the whole set of wrapped rows sits on the block axis.",
+          note: "normal, start, center, and end pack wrapped flex lines on the cross axis; in grid layout they pack tracks on the block axis.",
           samples: [
             {
               key: "wrapped-row-packing",
@@ -450,7 +450,7 @@ export function AlignContentDemo() {
         },
         {
           title: "Distributed rows",
-          note: "between, around, and evenly distribute the remaining block-axis space between wrapped row lines.",
+          note: "between, around, and evenly distribute cross-axis space between wrapped flex lines or block-axis space between grid tracks.",
           samples: [
             {
               key: "distributed-rows",

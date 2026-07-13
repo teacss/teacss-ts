@@ -70,9 +70,17 @@ describe("padding spacing rules", () => {
   assertRule("p:[calc(1rem_+_2px)]", ".p\\:\\[calc\\(1rem_\\+_2px\\)\\]{padding:calc(1rem + 2px);}");
   assertRule("p:$value", ".p\\:\\$value{padding:var(--value);}");
   assertRule("p:$x|2px", ".p\\:\\$x\\|2px{padding:var(--x, 2px);}");
-  assertRule("p:auto", ".p\\:auto{padding:auto;}");
-  assertRule("p:-4", ".p\\:-4{padding:calc(var(--spacing) * -4);}");
-  assertRule("p:-1x", ".p\\:-1x{padding:calc(var(--spacing-1x) * -1);}");
+  assertRule("p:auto", "");
+  assertRule("p:-4", "");
+  assertRule("p:-1x", "");
+  assertRule("p:-10px", "");
+  assertRule("p:-1/2", "");
+  assertRule("p:1/-2", "");
+  assertRule("p:[-2px]", "");
+  assertRule("p:[calc(-2px)]", ".p\\:\\[calc\\(-2px\\)\\]{padding:calc(-2px);}");
+  assertRule("p:[2px_-4px]", "");
+  assertRule("p:[auto]", "");
+  assertRule("p:[INHERIT]", ".p\\:\\[INHERIT\\]{padding:INHERIT;}");
   assertRule("p:4!", ".p\\:4\\!{padding:calc(var(--spacing) * 4) !important;}");
   assertRule("p:$x,2px", "");
   assertRule("p:foo", "");
@@ -90,6 +98,8 @@ describe("padding spacing rules", () => {
   assertRule("p-r:4", ".p-r\\:4{padding-right:calc(var(--spacing) * 4);}");
   assertRule("p-b:4", ".p-b\\:4{padding-bottom:calc(var(--spacing) * 4);}");
   assertRule("p-l:4", ".p-l\\:4{padding-left:calc(var(--spacing) * 4);}");
+  assertRule("p-t:auto", "");
+  assertRule("p-a:-2", "");
 });
 
 describe("padding merge conflicts", () => {

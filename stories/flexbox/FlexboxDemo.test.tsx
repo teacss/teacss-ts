@@ -24,6 +24,13 @@ describe("FlexDirectionDemo", () => {
     expect(html.includes("flex-column-reverse")).toEqual(false);
     expect(html.includes("CSS keywords")).toEqual(true);
     expect(html.includes("Supported forms")).toEqual(false);
+    expect(html.includes('dir="rtl"')).toEqual(true);
+    expect(html.includes("writing-mode:vertical-rl")).toEqual(true);
+    expect(html.includes("DOM order, focus order, and screen-reader reading order do not change")).toEqual(true);
+    expect(html.includes('data-source="d:flex ')).toEqual(true);
+    expect(html.includes('data-source="flex ')).toEqual(false);
+    expect(html.includes(" d:grid grid-columns:3")).toEqual(true);
+    expect(html.includes(" grid grid-columns:3")).toEqual(false);
   });
 });
 
@@ -54,6 +61,7 @@ describe("OrderDemo", () => {
     expect(html.includes("order:unset")).toEqual(true);
     expect(html.includes('style="--x:-1"')).toEqual(true);
     expect(html.includes("do not guarantee visual differences")).toEqual(true);
+    expect(html.includes("DOM order, focus order, and screen-reader reading order do not change")).toEqual(true);
   });
 });
 
@@ -83,6 +91,9 @@ describe("FlexShrinkDemo", () => {
     expect(html.includes('style="--x:0"')).toEqual(true);
     expect(html.includes('data-flex-shrink-sample="flex-shrink:1"')).toEqual(true);
     expect(html.includes('data-flex-shrink-sample="flex-shrink:0"')).toEqual(true);
+    expect(html.includes("negative main-axis free space")).toEqual(true);
+    expect(html.includes("preferred main size")).toEqual(true);
+    expect(html.includes("preferred width")).toEqual(false);
     expect(html.includes("do not guarantee visual differences")).toEqual(true);
   });
 });
@@ -102,6 +113,7 @@ describe("FlexGrowDemo", () => {
     expect(html.includes("flex-grow:2")).toEqual(true);
     expect(html.includes("flex-grow:[--var]")).toEqual(true);
     expect(html.includes("flex-grow:$x")).toEqual(true);
+    expect(html.includes('data-token="flex-grow:$factor"')).toEqual(true);
     expect(html.includes("flex-grow:inherit")).toEqual(true);
     expect(html.includes("flex-grow:initial")).toEqual(true);
     expect(html.includes("flex-grow:revert")).toEqual(true);
@@ -111,6 +123,9 @@ describe("FlexGrowDemo", () => {
     expect(html.includes('style="--x:1"')).toEqual(true);
     expect(html.includes('data-flex-grow-sample="flex-grow:1 / flex-grow:2"')).toEqual(true);
     expect(html.includes("w:[min(100%,520px)] flex-wrap:wrap")).toEqual(true);
+    expect(html.includes("positive main-axis free space")).toEqual(true);
+    expect(html.includes("preferred main sizes")).toEqual(true);
+    expect(html.includes("leftover inline space")).toEqual(false);
     expect(html.includes("do not guarantee visual differences")).toEqual(true);
   });
 });
@@ -132,6 +147,7 @@ describe("FlexBasisDemo", () => {
     expect(html.includes("flex-basis:max")).toEqual(true);
     expect(html.includes("flex-basis:fit")).toEqual(true);
     expect(html.includes("flex-basis:stretch")).toEqual(true);
+    expect(html.includes('data-token="flex-basis:contain"')).toEqual(true);
     expect(html.includes("flex-basis:1c")).toEqual(true);
     expect(html.includes("flex-basis:9c")).toEqual(true);
     expect(html.includes("flex-basis:full")).toEqual(true);
@@ -139,8 +155,12 @@ describe("FlexBasisDemo", () => {
     expect(html.includes("flex-basis:1x")).toEqual(true);
     expect(html.includes("flex-basis:2")).toEqual(true);
     expect(html.includes("flex-basis:1/2")).toEqual(true);
+    expect(html.includes('<span class="syntax-number">50</span>%')).toEqual(true);
+    expect(html.includes("calc(var(--spacing) * 0.5)")).toEqual(false);
+    expect(html.includes("50% of the flex container&#x27;s inner main size")).toEqual(true);
     expect(html.includes("flex-basis:[10rem]")).toEqual(true);
     expect(html.includes("flex-basis:$x")).toEqual(true);
+    expect(html.includes('data-token="flex-basis:$basis"')).toEqual(true);
     expect(html.includes("flex-basis:inherit")).toEqual(true);
     expect(html.includes("flex-basis:initial")).toEqual(true);
     expect(html.includes("flex-basis:revert")).toEqual(true);

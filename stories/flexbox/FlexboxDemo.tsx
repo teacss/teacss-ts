@@ -5,7 +5,7 @@ import { demoSampleLabelClassName, demoCompactFrameClassName as frameClassName, 
 import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
 import type { RuleReferenceGroup, RuleReferenceSubgroup } from "../_shared/RuleTokenGallery";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
-import { referenceRows, rowsByValue, tokenValueFromClassName, withAdditionalRows } from "../_shared/tokenReferenceRows";
+import { referenceRows, rowsByValue, tokenValueFromClassName } from "../_shared/tokenReferenceRows";
 import tables from "../_vocab/tables.generated.json";
 
 const boxSurfaceClassName = "box-sizing:border-box bg-color:teal-700 text-color:white p-y:[6px] p-x:[10px] text-align:center";
@@ -29,11 +29,11 @@ const gapXSourceHint =
   "gap-column:0 gap-column:normal gap-column:1x gap-column:2x gap-column:3x gap-column:4x gap-column:5x gap-column:6x gap-column:7x gap-column:8x gap-column:9x gap-column:2 gap-column:[10px] gap-column:$x gap-column:inherit gap-column:initial gap-column:revert gap-column:revert-layer gap-column:unset";
 const gapYSourceHint = "gap-row:0 gap-row:normal gap-row:1x gap-row:2x gap-row:3x gap-row:4x gap-row:5x gap-row:6x gap-row:7x gap-row:8x gap-row:9x gap-row:2 gap-row:[10px] gap-row:$x gap-row:inherit gap-row:initial gap-row:revert gap-row:revert-layer gap-row:unset";
 const flexboxSourceHint = [
-  "flex flex-direction:row flex-direction:row-reverse flex-direction:column flex-direction:column-reverse flex-wrap:nowrap flex-wrap:wrap flex-wrap:wrap-reverse flex:none flex:initial flex:auto flex:1 flex:2 flex:[2_2_0%] flex:$x flex-basis:auto flex-basis:full flex-basis:content flex-basis:min flex-basis:max flex-basis:fit flex-basis:stretch flex-basis:px flex-basis:1x flex-basis:2 flex-basis:1/2 flex-basis:1c flex-basis:2c flex-basis:3c flex-basis:4c flex-basis:5c flex-basis:6c flex-basis:7c flex-basis:8c flex-basis:9c flex-basis:[10rem] flex-basis:$x flex-basis:inherit flex-basis:initial flex-basis:revert flex-basis:revert-layer flex-basis:unset flex-grow:0 flex-grow:1 flex-grow:2 flex-grow:[--var] flex-grow:$x flex-grow:inherit flex-grow:initial flex-grow:revert flex-grow:revert-layer flex-grow:unset flex-shrink:0 flex-shrink:1 flex-shrink:[--var] flex-shrink:$x flex-shrink:inherit flex-shrink:initial flex-shrink:revert flex-shrink:revert-layer flex-shrink:unset order:first order:last order:none order:0 order:1 order:2 order:-2 order:[3] order:$x order:inherit order:initial order:revert order:revert-layer order:unset",
+  "d:flex flex-direction:row flex-direction:row-reverse flex-direction:column flex-direction:column-reverse flex-wrap:nowrap flex-wrap:wrap flex-wrap:wrap-reverse flex:none flex:initial flex:auto flex:1 flex:2 flex:[2_2_0%] flex:$x flex-basis:auto flex-basis:full flex-basis:content flex-basis:min flex-basis:max flex-basis:fit flex-basis:stretch flex-basis:contain flex-basis:px flex-basis:1x flex-basis:2 flex-basis:1/2 flex-basis:1c flex-basis:2c flex-basis:3c flex-basis:4c flex-basis:5c flex-basis:6c flex-basis:7c flex-basis:8c flex-basis:9c flex-basis:[10rem] flex-basis:$x flex-basis:inherit flex-basis:initial flex-basis:revert flex-basis:revert-layer flex-basis:unset flex-grow:0 flex-grow:1 flex-grow:2 flex-grow:[--var] flex-grow:$x flex-grow:inherit flex-grow:initial flex-grow:revert flex-grow:revert-layer flex-grow:unset flex-shrink:0 flex-shrink:1 flex-shrink:[--var] flex-shrink:$x flex-shrink:inherit flex-shrink:initial flex-shrink:revert flex-shrink:revert-layer flex-shrink:unset order:first order:last order:none order:0 order:1 order:2 order:-2 order:[3] order:$x order:inherit order:initial order:revert order:revert-layer order:unset",
   gapSourceHint,
   gapXSourceHint,
   gapYSourceHint,
-  "grid grid-columns:3",
+  "d:grid grid-columns:3",
 ].join(" ");
 
 type FlexboxExampleGroup = CoreExampleGroup<ReactNode>;
@@ -78,10 +78,13 @@ function flexBasisGuidance(value: string) {
   if (value === "max") return "Uses max-content, preserving the content's preferred unwrapped size.";
   if (value === "fit") return "Uses fit-content, clamping the item between min-content and available space.";
   if (value === "stretch") return "Requests stretch sizing where the browser supports it.";
+  if (value === "contain") return "Uses the CSS contain sizing keyword where the browser supports it.";
   if (value === "px") return "Uses a one-pixel basis for tiny divider-like flex items.";
   if (/^\d+c$/.test(value)) return `Uses the ${value} container scale as the starting flex basis.`;
   if (/^\d+x$/.test(value)) return `Uses the ${value} spacing scale as the starting flex basis.`;
-  if (/^-?\d+(?:\/\d+)?$/.test(value)) return `Uses the numeric ${value} flex-basis form from the spacing scale.`;
+  if (value === "1/2") return "Uses 1/2 as 50% of the flex container's inner main size.";
+  if (/^\d+\/\d+$/.test(value)) return `Uses ${value} as a percentage fraction of the flex container's inner main size.`;
+  if (/^\d+(?:\.\d+)?$/.test(value)) return `Uses the numeric ${value} flex-basis form from the spacing scale.`;
   if (value.startsWith("[")) return "Uses bracket syntax for an exact flex-basis value.";
   if (value.startsWith("$")) return "Reads the flex-basis value from a value-side CSS variable.";
   return `Uses ${value} as the starting flex basis.`;
@@ -115,15 +118,15 @@ function flexboxGuidance(property: string, value: string, className: string) {
   }
   if (property === "flex-basis") return flexBasisGuidance(value);
   if (property === "flex-grow") {
-    if (value === "0") return "Leaves free space unused by this item.";
-    if (value === "1") return "Lets this item absorb free space on the flex line.";
-    if (/^\d+$/.test(value)) return `Lets this item absorb ${value} shares of free space.`;
+    if (value === "0") return "Leaves positive main-axis free space available to other items or the container.";
+    if (value === "1") return "Lets this item absorb one share of positive main-axis free space on the flex line.";
+    if (/^\d+$/.test(value)) return `Lets this item absorb ${value} shares of positive main-axis free space.`;
     if (value.startsWith("[")) return "Uses bracket syntax for a flex-grow variable or exact number.";
     if (value.startsWith("$")) return "Reads flex-grow from a value-side CSS variable.";
   }
   if (property === "flex-shrink") {
-    if (value === "1") return "Allows the item to shrink when the line is tight.";
-    if (value === "0" || value === "none") return "Prevents the item from shrinking below its basis.";
+    if (value === "1") return "Allows the item to shrink from its preferred main size when the flex line has negative main-axis free space.";
+    if (value === "0" || value === "none") return "Prevents shrink distribution from reducing the item's preferred main size.";
     if (value.startsWith("[")) return "Uses bracket syntax for a flex-shrink variable or exact number.";
     if (value.startsWith("$")) return "Reads flex-shrink from a value-side CSS variable.";
   }
@@ -163,31 +166,12 @@ function FlexboxCoreExamples({ groups, sourceHint = flexboxSourceHint }: { group
   return <CoreExampleGroups groups={groups} listAttribute="data-flexbox-example-list" renderSamples={(group) => <div className={flexboxSampleStackClassName}>{group.samples}</div>} rowAttribute="data-flexbox-example-row" sourceHint={sourceHint} />;
 }
 
-function FlexboxTokenReference({
-  anchorPrefix,
-  cssKeywordValues = [],
-  globalKeywordPrefixes = [],
-  rows,
-  supportedFormRows = [],
-  supportedFormValues = [],
-  themeTokenValues = [],
-}: {
-  anchorPrefix: string;
-  cssKeywordValues?: readonly string[];
-  globalKeywordPrefixes?: readonly { excludeValues?: readonly string[]; prefix: string; property: string }[];
-  rows: readonly FlexboxRow[];
-  supportedFormRows?: readonly FlexboxReferenceRow[];
-  supportedFormValues?: readonly string[];
-  themeTokenValues?: readonly string[];
-}) {
+function FlexboxTokenReference({ anchorPrefix, cssKeywordValues = [], rows, themeTokenValues = [] }: { anchorPrefix: string; cssKeywordValues?: readonly string[]; rows: readonly FlexboxRow[]; themeTokenValues?: readonly string[] }) {
   const themeTokenRows = rowsByValue(rows, themeTokenValues);
   const cssKeywordRows = rowsByValue(rows, cssKeywordValues);
   const generatedSupportedRows = rows.filter((row) => !themeTokenRows.includes(row) && !cssKeywordRows.includes(row) && !isGlobalKeywordValue(row.value));
-  const supportedRows = withAdditionalRows(
-    generatedSupportedRows.filter((row) => !supportedFormValues.length || supportedFormValues.includes(row.value)),
-    supportedFormRows,
-  );
-  const globalKeywordRows = [...rows.filter((row) => isGlobalKeywordValue(row.value)), ...globalKeywordPrefixes.flatMap(({ excludeValues, prefix, property }) => globalRows(prefix, property, excludeValues))];
+  const supportedRows = generatedSupportedRows;
+  const globalKeywordRows = rows.filter((row) => isGlobalKeywordValue(row.value));
   const groups: RuleReferenceGroup[] = [];
 
   if (themeTokenRows.length) {
@@ -361,13 +345,13 @@ function GapPreviewCard({ className, label, mode = "flex", variables }: { classN
   );
 }
 
-function FlexDirectionSample({ className, label, vertical = false }: { className: string; label: string; vertical?: boolean }) {
+function FlexDirectionSample({ className, dir, label, vertical = false }: { className: string; dir?: "ltr" | "rtl"; label: string; vertical?: boolean }) {
   return (
     <div className={flexDirectionSampleClassName}>
       <p className={demoSampleLabelClassName}>
         <TokenLabel>{label}</TokenLabel>
       </p>
-      <div className={`${className} ${flexboxFrameClassName} ${vertical ? "min-h:[128px] align-items:stretch" : "min-h:[78px] align-items:center"} gap:[8px] overflow:auto`} data-flex-direction-sample={label}>
+      <div dir={dir} className={`${className} ${flexboxFrameClassName} ${vertical ? "min-h:[128px] align-items:stretch" : "min-h:[78px] align-items:center"} gap:[8px] overflow:auto`} data-flex-direction-sample={label}>
         <Boxes />
       </div>
     </div>
@@ -453,7 +437,7 @@ export function FlexDirectionDemo() {
         groups={[
           {
             title: "Inline axis",
-            note: "row follows the inline axis in source order; row-reverse uses the same axis while reversing the visual flow.",
+            note: "row follows the inline axis in source order; row-reverse uses the same axis while reversing the visual flow. DOM order, focus order, and screen-reader reading order do not change, so do not use reversal to repair meaningful content order.",
             samples: [
               <div key="inline-axis" className={flexboxSamplesClassName}>
                 <FlexDirectionSample label="flex-direction:row" className="d:flex flex-direction:row gap:2x" />
@@ -468,6 +452,16 @@ export function FlexDirectionDemo() {
               <div key="block-axis" className={flexboxSamplesClassName}>
                 <FlexDirectionSample label="flex-direction:column" className="d:flex flex-direction:column gap:2x" vertical />
                 <FlexDirectionSample label="flex-direction:column-reverse" className="d:flex flex-direction:column-reverse gap:2x" vertical />
+              </div>,
+            ],
+          },
+          {
+            title: "Writing direction and mode",
+            note: "The row main axis follows the inline axis: RTL reverses its physical direction, while vertical-rl turns it vertical without changing the utility.",
+            samples: [
+              <div key="writing-context" className={flexboxSamplesClassName}>
+                <FlexDirectionSample dir="rtl" label="flex-direction:row / dir=rtl" className="d:flex flex-direction:row gap:2x" />
+                <FlexDirectionSample label="flex-direction:row / vertical-rl" className="writing-mode:vertical-rl d:flex flex-direction:row gap:2x" vertical />
               </div>,
             ],
           },
@@ -524,18 +518,12 @@ export function FlexWrapDemo() {
 
 export function FlexDemo() {
   const rows = rowsForFlexbox("flexbox", "flex");
-  const supportedFormRows = [
-    valueRow("flex", "flex", "1", "1 1 0%", "Uses the generated equal-share flex shorthand."),
-    valueRow("flex", "flex", "2", "2", "Uses a numeric flex shorthand; the browser expands the final grow/shrink/basis behavior."),
-    valueRow("flex", "flex", "[2_2_0%]", "2 2 0%", "Uses bracket syntax for exact CSS shorthand syntax."),
-    valueRow("flex", "flex", "$x", "var(--x)", "Reads the flex shorthand from a value-side CSS variable."),
-  ];
   return (
     <FlexboxCanvas
       title="flex"
       intro="The flex shorthand sets grow / shrink / basis at once."
       examplesNote="Core flex examples: CSS keywords, numeric shorthands, arbitrary values, and value-side variables."
-      reference={<FlexboxTokenReference anchorPrefix="flexbox-flex" cssKeywordValues={["none", "initial", "auto"]} globalKeywordPrefixes={[{ excludeValues: ["initial"], prefix: "flex", property: "flex" }]} rows={rows} supportedFormRows={supportedFormRows} />}
+      reference={<FlexboxTokenReference anchorPrefix="flexbox-flex" cssKeywordValues={["none", "initial", "auto"]} rows={rows} />}
       referenceNote="CSS keywords, TeaCSS-supported shorthand forms, and global keywords for flex."
     >
       <FlexboxCoreExamples
@@ -581,29 +569,13 @@ export function FlexDemo() {
 export function FlexBasisDemo() {
   const rows = rowsForFlexbox("flexbox", "flex-basis");
   const containerValues = ["1c", "2c", "3c", "4c", "5c", "6c", "7c", "8c", "9c"] as const;
-  const supportedFormRows = [
-    valueRow("flex-basis", "flex-basis", "1x", "var(--spacing-1x)", "Uses a spacing-scale value as the flex basis."),
-    valueRow("flex-basis", "flex-basis", "2", "calc(var(--spacing) * 2)", "Uses a numeric spacing multiple as the flex basis."),
-    valueRow("flex-basis", "flex-basis", "1/2", "calc(var(--spacing) * 0.5)", "Uses the fraction form supported by the flex-basis value handler."),
-    valueRow("flex-basis", "flex-basis", "[10rem]", "10rem", "Uses bracket syntax for an exact flex-basis length."),
-    valueRow("flex-basis", "flex-basis", "$x", "var(--x)", "Reads flex-basis from a value-side CSS variable."),
-  ];
+  const spacingValues = ["1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x"] as const;
   return (
     <FlexboxCanvas
       title="flex-basis"
       intro="Sets a flex item's initial main-size before grow or shrink is applied."
       examplesNote="Core flex-basis examples: CSS keywords, container tokens, spacing and fraction values, dynamic values, and global cascade keywords."
-      reference={
-        <FlexboxTokenReference
-          anchorPrefix="flexbox-flex-basis"
-          cssKeywordValues={["auto", "content", "min", "max", "fit", "stretch"]}
-          globalKeywordPrefixes={[{ prefix: "flex-basis", property: "flex-basis" }]}
-          rows={rows}
-          supportedFormRows={supportedFormRows}
-          supportedFormValues={["full", "px"]}
-          themeTokenValues={containerValues}
-        />
-      }
+      reference={<FlexboxTokenReference anchorPrefix="flexbox-flex-basis" cssKeywordValues={["auto", "content", "min", "max", "fit", "stretch", "contain"]} rows={rows} themeTokenValues={[...containerValues, ...spacingValues]} />}
       referenceNote="Theme tokens, CSS keywords, TeaCSS-supported forms, and global keywords for flex-basis."
     >
       <FlexboxCoreExamples
@@ -623,6 +595,7 @@ export function FlexBasisDemo() {
                   <DemoBox className={`flex-basis:max ${flexBasisReadableTokenClassName}`}>flex-basis:max</DemoBox>
                   <DemoBox className={`flex-basis:fit ${flexBasisReadableTokenClassName}`}>flex-basis:fit</DemoBox>
                   <DemoBox className="flex-basis:stretch">flex-basis:stretch</DemoBox>
+                  <DemoBox className="flex-basis:contain">flex-basis:contain</DemoBox>
                 </FlexBasisSample>
               </div>,
             ],
@@ -644,7 +617,7 @@ export function FlexBasisDemo() {
           },
           {
             title: "Spacing and fractions",
-            note: "full, px, spacing keys, numeric spacing multiples, and fractions all keep the initial main-size explicit.",
+            note: "full and fractional forms are percentages of the flex container's inner main size; px, spacing keys, and numeric values are lengths from the TeaCSS spacing system.",
             samples: [
               <div key="spacing-values" className={flexboxSamplesClassName}>
                 <FlexBasisSample label="flex-basis:full">
@@ -699,24 +672,19 @@ export function FlexBasisDemo() {
 
 export function FlexGrowDemo() {
   const rows = rowsForFlexbox("flexbox", "flex-grow");
-  const supportedFormRows = [
-    valueRow("flex-grow", "flex-grow", "2", "2", "Lets this item absorb two shares of free space."),
-    valueRow("flex-grow", "flex-grow", "[--var]", "var(--var)", "Uses bracket syntax for a custom-property flex-grow value."),
-    valueRow("flex-grow", "flex-grow", "$x", "var(--x)", "Reads flex-grow from a value-side CSS variable."),
-  ];
   return (
     <FlexboxCanvas
       title="flex-grow"
-      intro="Controls the share of free space an item absorbs."
+      intro="Controls the share of positive main-axis free space an item absorbs."
       examplesNote="Core flex-grow examples: no growth, free-space ratios, dynamic values, and global cascade keywords."
-      reference={<FlexboxTokenReference anchorPrefix="flexbox-flex-grow" globalKeywordPrefixes={[{ prefix: "flex-grow", property: "flex-grow" }]} rows={rows} supportedFormRows={supportedFormRows} supportedFormValues={["0", "1"]} />}
+      reference={<FlexboxTokenReference anchorPrefix="flexbox-flex-grow" rows={rows} />}
       referenceNote="Numeric values, TeaCSS-supported dynamic forms, and global keywords for flex-grow."
     >
       <FlexboxCoreExamples
         groups={[
           {
             title: "No growth",
-            note: "flex-grow:0 keeps the item at its content width and leaves remaining free space for other items or the container.",
+            note: "flex-grow:0 does not claim positive main-axis free space, leaving it for siblings with positive grow factors or the container.",
             samples: [
               <div key="no-growth" className={flexboxSamplesClassName}>
                 <FlexGrowSample label="flex-grow:0">
@@ -728,7 +696,7 @@ export function FlexGrowDemo() {
           },
           {
             title: "Free-space growth",
-            note: "Positive grow factors divide leftover inline space after fixed items keep their own width.",
+            note: "Positive grow factors divide positive main-axis free space after the items' preferred main sizes are considered.",
             samples: [
               <div key="free-space" className={flexboxSamplesClassName}>
                 <FlexGrowSample label="flex-grow:1">
@@ -782,20 +750,19 @@ export function FlexGrowDemo() {
 
 export function FlexShrinkDemo() {
   const rows = rowsForFlexbox("flexbox", "flex-shrink");
-  const supportedFormRows = [valueRow("flex-shrink", "flex-shrink", "[--var]", "var(--var)", "Uses bracket syntax for a custom-property flex-shrink value."), valueRow("flex-shrink", "flex-shrink", "$x", "var(--x)", "Reads flex-shrink from a value-side CSS variable.")];
   return (
     <FlexboxCanvas
       title="flex-shrink"
-      intro="Controls how much an item shrinks when space runs short."
+      intro="Controls how much an item gives up main-axis size when a flex line has negative free space."
       examplesNote="Core flex-shrink examples: default shrinking, no shrinking, dynamic values, and global cascade keywords."
-      reference={<FlexboxTokenReference anchorPrefix="flexbox-flex-shrink" globalKeywordPrefixes={[{ prefix: "flex-shrink", property: "flex-shrink" }]} rows={rows} supportedFormRows={supportedFormRows} supportedFormValues={["0", "1"]} />}
+      reference={<FlexboxTokenReference anchorPrefix="flexbox-flex-shrink" rows={rows} />}
       referenceNote="Numeric values, dynamic forms, and global keywords for flex-shrink."
     >
       <FlexboxCoreExamples
         groups={[
           {
             title: "Default shrinking",
-            note: "flex-shrink:1 lets the item compress when the flex line is tighter than its preferred width.",
+            note: "flex-shrink:1 lets the item shrink from its preferred main size when the flex line has negative main-axis free space.",
             samples: [
               <div key="default" className={flexboxSamplesClassName}>
                 <FlexShrinkSample label="flex-shrink:1">
@@ -807,7 +774,7 @@ export function FlexShrinkDemo() {
           },
           {
             title: "No shrinking",
-            note: "flex-shrink:0 keeps the item at its basis when the line gets tight.",
+            note: "flex-shrink:0 prevents shrink distribution from reducing the item's preferred main size when the line gets tight.",
             samples: [
               <div key="no-shrink" className={flexboxSamplesClassName}>
                 <FlexShrinkSample label="flex-shrink:0">
@@ -856,27 +823,19 @@ export function FlexShrinkDemo() {
 
 export function OrderDemo() {
   const rows = rowsForFlexbox("flexbox", "order");
-  const supportedFormRows = [
-    valueRow("order", "order", "0", "0", "Sets visual order back to zero."),
-    valueRow("order", "order", "1", "1", "Sets this item after lower-order siblings."),
-    valueRow("order", "order", "2", "2", "Sets this item after order:1 siblings."),
-    valueRow("order", "order", "-2", "-2", "Sets this item before zero-order siblings."),
-    valueRow("order", "order", "[3]", "3", "Uses bracket syntax for an exact order value."),
-    valueRow("order", "order", "$x", "var(--x)", "Reads order from a value-side CSS variable."),
-  ];
   return (
     <FlexboxCanvas
       title="order"
       intro="Reorders a flex item independent of its DOM position."
       examplesNote="Core order examples: semantic shortcuts, numeric ordering, dynamic values, and global cascade keywords."
-      reference={<FlexboxTokenReference anchorPrefix="flexbox-order" globalKeywordPrefixes={[{ prefix: "order", property: "order" }]} rows={rows} supportedFormRows={supportedFormRows} supportedFormValues={["first", "last", "none"]} />}
+      reference={<FlexboxTokenReference anchorPrefix="flexbox-order" rows={rows} />}
       referenceNote="TeaCSS order shortcuts, numeric forms, dynamic forms, and global keywords for order."
     >
       <FlexboxCoreExamples
         groups={[
           {
             title: "Semantic shortcuts",
-            note: "first and last move an item to the visual edge of the flex line without changing DOM order.",
+            note: "first and last move an item to the visual edge of the flex line. DOM order, focus order, and screen-reader reading order do not change, so use order only for presentational rearrangement.",
             samples: [
               <div key="semantic" className={flexboxSamplesClassName}>
                 <OrderSample label="order:first">

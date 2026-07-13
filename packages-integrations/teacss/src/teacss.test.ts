@@ -46,8 +46,8 @@ function emitDeclaration(fileName: string): string {
 
 describe("teacss meta-package", () => {
   it("the default entry is the runtime `cn` merger (engine-free)", () => {
-    expect(typeof cn).toBe("function");
-    expect(cn("p:4 flex", "p:8")).toBe("flex p:8"); // pre-bound to the standard table
+    expect(typeof cn).toEqual("function");
+    expect(cn("p:4 d:flex", "p:8")).toEqual("d:flex p:8"); // pre-bound to the standard table
   });
 
   it("declares the all-in-one `cn` export as the merger type", () => {
@@ -73,10 +73,10 @@ describe("teacss meta-package", () => {
   });
 
   it("teacss/preset-standard re-exports the standard preset + config API", () => {
-    expect(typeof presetStandard).toBe("function");
-    expect(typeof defineConfig).toBe("function");
-    expect(presetStandard().name).toBe("@teacss/preset-standard");
-    expect("conflicts" in standardPresetEntry).toBe(false);
+    expect(typeof presetStandard).toEqual("function");
+    expect(typeof defineConfig).toEqual("function");
+    expect(presetStandard().name).toEqual("@teacss/preset-standard");
+    expect("conflicts" in standardPresetEntry).toEqual(false);
   });
 
   it("generates CSS end-to-end through the engine + preset", async () => {
@@ -87,12 +87,12 @@ describe("teacss meta-package", () => {
   });
 
   it("teacss/vite re-exports the Vite plugin pair", () => {
-    expect(typeof pluginTeacss).toBe("function");
+    expect(typeof pluginTeacss).toEqual("function");
     const plugins = pluginTeacss({ presets: [presetStandard()] });
     expect(plugins.map((p) => p.name)).toEqual(["teacss", "teacss:api"]);
   });
 
   it("teacss/preset-icons re-exports presetIcons", () => {
-    expect(typeof presetIcons).toBe("function");
+    expect(typeof presetIcons).toEqual("function");
   });
 });

@@ -177,3 +177,27 @@ test("monokai preview covers descendant universal selector condition markers", a
     { text: "*", start: tokenStart + 18, type: "type", modifiers: ["selector", "teacss"] },
   ]);
 });
+
+test("monokai preview uses current preset-standard utility syntax", () => {
+  const filePath = join(import.meta.dir, "..", "examples", "monokai-preview.html");
+  const code = readFileSync(filePath, "utf8");
+
+  expect(code.includes('class="max-w:none"')).toEqual(true);
+  expect(code.includes('class="max-h:none"')).toEqual(true);
+  expect(code.includes('class="max-a-size:none"')).toEqual(true);
+  expect(code.includes('class="max-c-size:none"')).toEqual(true);
+  expect(code.includes('class="radius:none"')).toEqual(true);
+  expect(code.includes('class="{gap:2;d:flex}@container-sm"')).toEqual(true);
+  expect(code.includes('class="i:auto"')).toEqual(true);
+  expect(code.includes('class="animation:none"')).toEqual(true);
+  expect(code.includes("max-w:auto")).toEqual(false);
+  expect(code.includes("max-h:auto")).toEqual(false);
+  expect(code.includes("inline-size:auto")).toEqual(false);
+  expect(code.includes("block-size:auto")).toEqual(false);
+  expect(code.includes("{gap:2;flex}")).toEqual(false);
+  expect(code.includes('class="inset:auto"')).toEqual(false);
+  expect(code.includes('class="animate:none"')).toEqual(false);
+  expect(code.includes('class="scroll-timeline:none"')).toEqual(false);
+  expect(code.includes('class="view-timeline:none"')).toEqual(false);
+  expect(code.includes('class="relative border-box truncate italic"')).toEqual(false);
+});

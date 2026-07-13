@@ -558,7 +558,7 @@ const positionExampleGroups: readonly StandardGeneratedExampleGroup[] = [
   },
   {
     title: "Viewport and sticky layers",
-    note: "position:fixed pins to the viewport. position:sticky flows normally until the scroll container reaches the chosen inset.",
+    note: "position:fixed normally uses the viewport as its containing block; in this preview, the transformed ancestor establishes the fixed-position containing block instead. position:sticky flows normally until the scroll container reaches the chosen inset.",
     samples: [
       {
         key: "position-layered",
@@ -653,17 +653,6 @@ function ZIndexCascadeSample() {
   );
 }
 
-const zIndexExtraReferenceRows = [
-  standardGeneratedReferenceRow("z-index:5", "z-index:5;", "Uses any numeric stacking level through the z-index: dynamic form."),
-  standardGeneratedReferenceRow("z-index:[5]", "z-index:5;", "Uses bracket syntax for an exact z-index value."),
-  standardGeneratedReferenceRow("z-index:$layer", "z-index:var(--layer);", "Reads the stacking level from a CSS variable."),
-  standardGeneratedReferenceRow("z-index:inherit", "z-index:inherit;", "Inherits the z-index value from the parent."),
-  standardGeneratedReferenceRow("z-index:initial", "z-index:initial;", "Resets z-index to its initial value."),
-  standardGeneratedReferenceRow("z-index:revert", "z-index:revert;", "Reverts z-index to the previous cascade origin."),
-  standardGeneratedReferenceRow("z-index:revert-layer", "z-index:revert-layer;", "Reverts z-index within the current cascade layer."),
-  standardGeneratedReferenceRow("z-index:unset", "z-index:unset;", "Unsets z-index according to the normal cascade rules."),
-];
-
 const zIndexExampleGroups: readonly StandardGeneratedExampleGroup[] = [
   {
     title: "Stacking levels",
@@ -702,7 +691,7 @@ const zIndexExampleGroups: readonly StandardGeneratedExampleGroup[] = [
   },
   {
     title: "Authored values",
-    note: "z-index:<num> accepts numeric levels. Brackets preserve an exact value, and $ variables read the level from a CSS custom property.",
+    note: "z-index:<integer> accepts positive, zero, or negative integer stacking levels. Brackets preserve an exact integer, and $ variables read the level from a CSS custom property.",
     samples: [
       {
         key: "z-index-authored",
@@ -803,7 +792,7 @@ export function ZIndexDemo() {
       label="z-index:"
       note="z-index only compares boxes inside the same stacking context, so it works best with positioned or stacking-context elements."
       exampleGroups={zIndexExampleGroups}
-      extraReferenceRows={zIndexExtraReferenceRows}
+      sourceHint="z-index:inherit z-index:initial z-index:revert z-index:revert-layer z-index:unset"
     />
   );
 }

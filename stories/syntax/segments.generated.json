@@ -277,10 +277,10 @@
         ]
       },
       {
-        "text": "grid-cols:[1fr_2fr]",
+        "text": "grid-columns:[1fr_2fr]",
         "segments": [
           {
-            "text": "grid-cols",
+            "text": "grid-columns",
             "role": "property"
           },
           {
@@ -310,10 +310,10 @@
         ]
       },
       {
-        "text": "text:[var(--x)]",
+        "text": "font-size:[var(--x)]",
         "segments": [
           {
-            "text": "text",
+            "text": "font-size",
             "role": "property"
           },
           {
@@ -576,20 +576,36 @@
         ]
       },
       {
-        "text": "truncate",
+        "text": "text-overflow:truncate",
         "segments": [
           {
+            "text": "text-overflow",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
             "text": "truncate",
-            "role": "bare"
+            "role": "value"
           }
         ]
       },
       {
-        "text": "italic",
+        "text": "font-style:italic",
         "segments": [
           {
+            "text": "font-style",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
             "text": "italic",
-            "role": "bare"
+            "role": "value"
           }
         ]
       },

@@ -83,7 +83,7 @@
 
 ```css
 .btn {
-  @apply inline-flex p:4 radius:2x bg-color:red-500;
+  @apply d:inline-flex p:4 radius:2x bg-color:red-500;
 }
 ```
 
@@ -101,7 +101,7 @@
 ```tsx
 import { cn } from "teacss";
 
-<div className={cn("p:4 flex", props.className)} />;
+<div className={cn("p:4 d:flex", props.className)} />;
 ```
 
 核心原则是同属性 / 同条件后写覆盖先写;不同条件并存;`!important` 参与裁决。

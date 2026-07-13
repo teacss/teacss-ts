@@ -17,6 +17,19 @@ const check = process.argv.includes("--check");
 const theme = g.config?.theme ?? {};
 const classify = createSegmentClassifier(theme);
 
+const unsupportedTokens = [];
+for (const section of SECTIONS) {
+  for (const token of section.tokens) {
+    const generated = await g.generate(token, { preflights: false, minify: true });
+    if (!generated.css.trim()) unsupportedTokens.push(`${section.label}: ${token}`);
+  }
+}
+
+if (unsupportedTokens.length > 0) {
+  console.error(`✖ syntax examples must generate CSS:\n${unsupportedTokens.map((token) => `  - ${token}`).join("\n")}`);
+  process.exit(1);
+}
+
 // Map a token segment (type + modifier) to a stable color role. The story owns
 // the palette, so re-theming never needs a regenerate.
 function role(seg) {

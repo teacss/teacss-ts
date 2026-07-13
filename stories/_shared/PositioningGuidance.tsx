@@ -6,6 +6,10 @@ import { StandardGeneratedDemo, type StandardGeneratedExampleGroup } from "./Sta
 const positioningTable = { ...tables.layouts, ...tables.spacing } as GeneratedVocabTable;
 
 function displayGuidance(value: string) {
+  const cascade = cascadeGuidance("display", value);
+  if (cascade) return cascade;
+  if (value.startsWith("$")) return "Reads the display value from a CSS variable.";
+  if (value.startsWith("[")) return "Uses the exact bracketed CSS display value.";
   if (value === "block") return "Starts on a new line and fills the available inline size.";
   if (value === "inline") return "Flows inside text and does not accept normal width or height sizing.";
   if (value === "inline-block") return "Flows inline while still accepting width, height, padding, and margin like a small block.";
@@ -37,7 +41,7 @@ function positionGuidance(value: string, className: string) {
   if (value === "static") return `${prefix}uses normal document flow; inset and z-index do not position the element.`;
   if (value === "relative") return `${prefix}keeps the original space but lets inset offsets nudge the box and creates a positioning context for absolute children.`;
   if (value === "absolute") return `${prefix}removes the box from normal flow and positions it against the nearest positioned ancestor.`;
-  if (value === "fixed") return `${prefix}removes the box from normal flow and positions it against the viewport.`;
+  if (value === "fixed") return `${prefix}removes the box from normal flow and normally positions it against the viewport; a transformed ancestor can establish its fixed-position containing block instead.`;
   if (value === "sticky") return `${prefix}flows normally until the scroll container reaches the chosen inset, then sticks.`;
   return cascadeGuidance("position", value);
 }
@@ -72,7 +76,11 @@ function insetGuidance(value: string, className: string) {
 }
 
 function zIndexGuidance(value: string) {
+  const cascade = cascadeGuidance("z-index", value);
+  if (cascade) return cascade;
   if (value === "auto") return "Uses the browser's normal stacking order inside the current stacking context.";
+  if (value.startsWith("$")) return "Reads the stacking level from a CSS variable.";
+  if (value.startsWith("[")) return "Uses the exact bracketed integer stacking level.";
   if (value.startsWith("-")) return "Paints this positioned element behind siblings with auto or positive z-index in the same stacking context.";
   return `Paints this positioned element at stacking level ${value}; larger numbers appear on top within the same stacking context.`;
 }
@@ -97,37 +105,70 @@ function clearGuidance(value: string) {
 }
 
 function anchorNameGuidance(value: string) {
+  const cascade = cascadeGuidance("anchor-name", value);
+  if (cascade) return cascade;
   if (value === "none") return "Removes any anchor name from the element.";
+  if (value.startsWith("$")) return "Reads the anchor name or name list from a CSS variable.";
+  if (value.startsWith("[")) return "Registers the comma-separated dashed-ident anchor names authored inside the brackets.";
   return `Registers this element as CSS anchor ${value} so positioned elements can reference it.`;
 }
 
 function anchorScopeGuidance(value: string) {
+  const cascade = cascadeGuidance("anchor-scope", value);
+  if (cascade) return cascade;
   if (value === "none") return "Keeps anchor-name lookup at the default scope.";
   if (value === "all") return "Scopes all descendant anchor names to this subtree.";
+  if (value.startsWith("$")) return "Reads the scoped anchor name or name list from a CSS variable.";
   if (value.startsWith("[")) return "Scopes multiple named anchors at once; underscores become separators in the emitted CSS.";
   return `Scopes anchor lookup for ${value} to this subtree.`;
 }
 
 function positionAnchorGuidance(value: string) {
-  if (value === "auto") return "Uses the default anchor lookup behavior instead of binding to a specific anchor name.";
+  const cascade = cascadeGuidance("position-anchor", value);
+  if (cascade) return cascade;
+  if (value === "normal") return "Uses no default anchor when position-area is none; otherwise it behaves like auto.";
+  if (value === "none") return "Gives the positioned box no default anchor element.";
+  if (value === "auto") return "Uses the implicit anchor element when one exists.";
+  if (value === "match-parent") return "Reuses the parent's default anchor element when it is acceptable for this box.";
+  if (value.startsWith("$")) return "Reads the default anchor selection from a CSS variable.";
   return `Binds the positioned element to CSS anchor ${value}.`;
 }
 
 function positionAreaGuidance(value: string) {
+  const cascade = cascadeGuidance("position-area", value);
+  if (cascade) return cascade;
   if (value === "none") return "Leaves anchor positioning without a named area preference.";
+  if (value.startsWith("$")) return "Reads the position-area value from a CSS variable.";
   if (value.startsWith("[")) return "Uses an arbitrary anchor-position area pair; underscores become spaces in the emitted CSS.";
   if (value === "span-all") return "Lets the positioned element span the full anchor positioning grid.";
-  if (value.includes("-")) return `Targets the logical ${value} region of the anchor positioning grid.`;
+  if (value.includes("block") || value.includes("inline") || value === "start" || value === "end" || value === "self-start" || value === "self-end" || value === "span-start" || value === "span-end" || value === "span-self-start" || value === "span-self-end") {
+    return `Targets the logical ${value} region of the anchor positioning grid.`;
+  }
+  if (value.includes("x-") || value.includes("y-") || value.includes("top") || value.includes("right") || value.includes("bottom") || value.includes("left")) return `Targets the physical ${value} region of the anchor positioning grid.`;
   return `Targets the ${value} region of the anchor positioning grid.`;
 }
 
 function positionVisibilityGuidance(value: string) {
+  const cascade = cascadeGuidance("position-visibility", value);
+  if (cascade) return cascade;
   if (value === "always") return "Keeps the anchor-positioned element represented regardless of anchor validity, visibility, or overflow checks.";
-  if (value === "anchors-valid") return "Hides the positioned element when its anchor references cannot be resolved.";
-  if (value === "anchors-visible") return "Hides the positioned element when every referenced anchor is not visibly represented.";
-  if (value === "no-overflow") return "Hides the positioned element when its anchor positioning would overflow the relevant viewport or scrollport.";
-  if (value === "[anchors-valid_no-overflow]") return "Combines anchor validity and overflow checks; underscores become spaces in the emitted CSS.";
-  return cascadeGuidance("position-visibility", value);
+  if (value === "anchor-valid") return "Hides the positioned element when it references a default anchor box that cannot be resolved.";
+  if (value === "anchor-visible") return "Hides the positioned element when its default anchor box is invisible or clipped by intervening boxes.";
+  if (value === "no-overflow") return "Hides the positioned element when it still overflows its inset-modified containing block after position-try fallbacks.";
+  if (value === "[anchor-valid_no-overflow]") return "Combines anchor validity and overflow checks; underscores become spaces in the emitted CSS.";
+  if (value.startsWith("$")) return "Reads the conditional visibility checks from a CSS variable.";
+  return `Sets position-visibility to ${value}.`;
+}
+
+function positionTryGuidance(value: string) {
+  const cascade = cascadeGuidance("position-try", value);
+  if (cascade) return cascade;
+  if (value === "none") return "Clears the position fallback list and keeps the normal fallback order.";
+  if (value.startsWith("$")) return "Reads the complete position-try shorthand from a CSS variable.";
+  if (value.startsWith("--")) return `Uses the named @position-try rule ${value} as a fallback option.`;
+  if (value.startsWith("[")) return "Authors a complete shorthand with an optional fallback order followed by one or more fallback candidates.";
+  if (value.startsWith("flip-")) return `Tries the ${value} tactic when the base anchored position overflows.`;
+  return `Tries the ${value} position-area as a fallback when the base anchored position overflows.`;
 }
 
 function overlayGuidance(value: string) {
@@ -155,6 +196,7 @@ function positioningGuidance(property: string, value: string, className: string)
   if (property === "position-anchor") return positionAnchorGuidance(value);
   if (property === "position-area") return positionAreaGuidance(value);
   if (property === "position-visibility") return positionVisibilityGuidance(value);
+  if (property === "position-try") return positionTryGuidance(value);
   if (property === "overlay") return overlayGuidance(value);
   return `Sets ${property} to ${value}.`;
 }
@@ -168,6 +210,7 @@ export function PositioningCanvas({
   children,
   exampleGroups,
   extraReferenceRows,
+  sourceHint,
 }: {
   title: string;
   intro: ReactNode;
@@ -177,9 +220,22 @@ export function PositioningCanvas({
   children?: ReactNode;
   exampleGroups?: readonly StandardGeneratedExampleGroup[];
   extraReferenceRows?: readonly GeneratedGuidanceRow[];
+  sourceHint?: string;
 }) {
   return (
-    <StandardGeneratedDemo anchorPrefix={`positioning-${property}`} exampleGroups={exampleGroups} extraReferenceRows={extraReferenceRows} guidance={(value, className) => positioningGuidance(property, value, className)} intro={intro} label={label} note={note} property={property} table={positioningTable} title={title}>
+    <StandardGeneratedDemo
+      anchorPrefix={`positioning-${property}`}
+      exampleGroups={exampleGroups}
+      extraReferenceRows={extraReferenceRows}
+      guidance={(value, className) => positioningGuidance(property, value, className)}
+      intro={intro}
+      label={label}
+      note={note}
+      property={property}
+      sourceHint={sourceHint}
+      table={positioningTable}
+      title={title}
+    >
       {children}
     </StandardGeneratedDemo>
   );

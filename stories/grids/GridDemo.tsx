@@ -37,7 +37,7 @@ type GlobalKeywordPrefix = {
   property: string;
 };
 
-const gridTemplateCssKeywordValues = ["none", "subgrid", "stretch"] as const;
+const gridTemplateCssKeywordValues = ["none", "subgrid"] as const;
 const gridAutoFlowCssKeywordValues = ["row", "column", "dense", "row-dense", "column-dense"] as const;
 const gridAutoTrackCssKeywordValues = ["auto", "min", "max", "fr"] as const;
 const gridPlacementCssKeywordValues = ["auto"] as const;
@@ -53,7 +53,7 @@ function gridGuidance(property: string, value: string) {
     const axis = property === "grid-columns" ? "columns" : "rows";
     if (value === "none") return `Clears the explicit ${axis} template so the grid falls back to implicit tracks.`;
     if (value === "subgrid") return `Lets this grid reuse the parent grid's ${axis}, so nested content aligns with the outer layout.`;
-    if (value === "stretch") return `Lets the ${axis} stretch to fill the available space when the browser supports the value.`;
+    if (value === "stretch") return `TeaCSS convenience alias that emits minmax(0, 1fr) for one flexible ${axis.slice(0, -1)} track; stretch is not passed through as a CSS Grid keyword.`;
     return `Creates ${value} equal ${axis}; TeaCSS emits repeat(${value}, minmax(0, 1fr)).`;
   }
 
@@ -167,16 +167,16 @@ function titleCase(value: string) {
     .replace(/\b\w/g, (letter) => letter.toUpperCase());
 }
 
-function firstClassToken(label: string) {
-  return label.trim().split(/\s+/)[0] ?? "";
-}
-
-function firstTokenValue(label: string) {
-  return tokenValueFromClassName(firstClassToken(label));
+function tokenValueForProperty(label: string, property: string) {
+  const propertyToken = label
+    .trim()
+    .split(/\s+/)
+    .find((token) => token.startsWith(`${property}:`));
+  return tokenValueFromClassName(propertyToken ?? label.trim().split(/\s+/)[0] ?? "");
 }
 
 function gridExampleTitle(label: string, property: string): ReactNode {
-  const value = firstTokenValue(label);
+  const value = tokenValueForProperty(label, property);
 
   if (property === "grid-columns") {
     if (label.includes("through")) return "Column count scale";
@@ -478,7 +478,7 @@ function GridRowScalePreview() {
 
 function ColumnTrackPreview({ className, children, style }: { className: string; children: ReactNode; style?: CSSProperties }) {
   return (
-    <div className={`d:grid grid-auto-flow:column ${className} gap:2x ${implicitTrackFrameClassName} w:[360px]`} style={style}>
+    <div className={`d:grid grid-auto-flow:column ${className} gap:2x ${implicitTrackFrameClassName} box-sizing:border-box w:[min(100%,360px)]`} style={style}>
       {children}
     </div>
   );
@@ -524,7 +524,7 @@ export function GridColumnsDemo() {
         </div>
       </DemoSection>
       <DemoSection label="grid-columns:$tracks" note="A CSS variable can hold a full track list, so the grid can mix fixed columns with flexible space.">
-        <div className={`d:grid grid-columns:$tracks gap:2x ${frameClassName} w:[320px]`} style={{ "--tracks": "72px 1fr 48px" } as CSSProperties}>
+        <div className={`d:grid grid-columns:$tracks gap:2x ${frameClassName} box-sizing:border-box w:[min(100%,320px)]`} style={{ "--tracks": "72px 1fr 48px" } as CSSProperties}>
           <Boxes n={3} />
         </div>
       </DemoSection>
@@ -608,13 +608,18 @@ export function GridAutoFlowDemo() {
           <span className={boxClassName}>e</span>
         </div>
       </DemoSection>
-      <DemoSection label="grid-auto-flow:column-dense" note="Combines column flow with dense packing: column dense fills down columns first, then backfills earlier vertical gaps.">
-        <div className={`d:grid grid-rows:3 grid-auto-flow:column-dense gap:2x ${frameClassName} h:[150px]`}>
-          <span className={`grid-row-span:2 ${boxClassName} h:full`}>tall</span>
-          <span className={boxClassName}>b</span>
-          <span className={`grid-row-span:2 ${boxClassName} h:full`}>tall</span>
+      <DemoSection label="grid-auto-flow:column-dense" note="Two tall items leave the bottom of the first column open; column dense lets the later one-row item backfill that earlier vertical hole, so visual order differs from source order.">
+        <div data-dense-fixture="column-dense" className={`d:grid grid-rows:3 grid-auto-flow:column-dense gap:2x ${frameClassName} h:[150px]`}>
+          <span data-grid-item="column-tall-a" className={`grid-row-span:2 ${boxClassName} h:full`}>
+            tall a
+          </span>
+          <span data-grid-item="column-tall-b" className={`grid-row-span:2 ${boxClassName} h:full`}>
+            tall b
+          </span>
+          <span data-grid-item="column-later-single" className={boxClassName}>
+            fills first-column hole
+          </span>
           <span className={boxClassName}>d</span>
-          <span className={boxClassName}>e</span>
         </div>
       </DemoSection>
     </GridCanvas>
@@ -644,8 +649,8 @@ export function ItemDirectionDemo() {
       <DemoSection label="item-direction:row" note="The flow-oriented row value matches the usual left-to-right row-primary mental model.">
         <ItemFlowPreview className="item-direction:row" />
       </DemoSection>
-      <DemoSection label="item-direction:column-reverse" note="Reverse values keep the same axis but place items from the opposite end.">
-        <ItemFlowPreview className="item-direction:column-reverse" style={{ gridAutoFlow: "column" }}>
+      <DemoSection label="item-direction:column-reverse" note="Reverse values keep the same axis but place items from the opposite end when the draft property is supported. No fallback placement property is applied to this live target.">
+        <ItemFlowPreview className="item-direction:column-reverse">
           <Boxes n={5} />
         </ItemFlowPreview>
       </DemoSection>
@@ -703,7 +708,7 @@ export function ItemWrapDemo() {
         <ItemFlowPreview className="item-wrap:wrap" />
       </DemoSection>
       <DemoSection label="item-wrap:nowrap" note="Nowrap keeps adding implicit space in the primary placement axis instead of wrapping.">
-        <ItemFlowPreview className="item-wrap:nowrap" style={{ width: 360 }} />
+        <ItemFlowPreview className="item-wrap:nowrap box-sizing:border-box w:[min(100%,360px)]" />
       </DemoSection>
       <DemoSection label="item-wrap:[wrap_reverse]" note="Bracket values teach the grammar's two-keyword combinations without inventing extra dash aliases.">
         <ItemFlowPreview className="item-wrap:[wrap_reverse]">
@@ -823,13 +828,13 @@ export function GridAutoColumnsDemo() {
           <Boxes n={3} />
         </ColumnTrackPreview>
       </DemoSection>
-      <DemoSection label="grid-auto-columns:[200px]" note="Arbitrary values set a concrete implicit track size when the design needs an exact measurement.">
-        <ColumnTrackPreview className="grid-auto-columns:[200px]">
+      <DemoSection label="grid-auto-columns:[80px]" note="Arbitrary values set a concrete implicit track size when the design needs an exact measurement. This compact value keeps all three tracks visible on a narrow canvas.">
+        <ColumnTrackPreview className="grid-auto-columns:[80px]">
           <Boxes n={3} />
         </ColumnTrackPreview>
       </DemoSection>
       <DemoSection label="grid-auto-columns:[minmax(80px,_1fr)]" note="Here the explicit grid has two columns, but one item is placed in column 4. CSS creates implicit columns to reach it, and this token sizes those new columns.">
-        <div className={`d:grid grid-columns:2 grid-auto-columns:[minmax(80px,_1fr)] gap:2x ${implicitTrackFrameClassName} w:[360px]`}>
+        <div className={`d:grid grid-columns:2 grid-auto-columns:[minmax(80px,_1fr)] gap:2x ${implicitTrackFrameClassName} box-sizing:border-box w:[min(100%,360px)]`}>
           <span className={boxClassName}>a</span>
           <span className={boxClassName}>b</span>
           <span className={`grid-column:4 ${boxClassName}`}>item is placed in column 4</span>

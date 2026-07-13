@@ -160,7 +160,7 @@ describe("audit-standard-stories", () => {
     expect(audit.summary).toEqual({
       categories: 37,
       pages: 472,
-      tokens: 23824,
+      tokens: 24676,
       withDemo: 472,
       withoutDemo: 0,
       missingStories: 0,

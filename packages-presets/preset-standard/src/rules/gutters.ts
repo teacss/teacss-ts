@@ -38,7 +38,9 @@ function insetComponentRules(token: string, property: string, matcher: RegExp, r
 /**
  * CSS Gaps Level 1 gap and gap decoration utilities. Aggregate `rule*`
  * shorthands apply the same decoration value to both column and row rules.
- * Inset endpoint controls stay out of presetStandard until the draft settles.
+ * Nested component-endpoint controls (for example, cap-start or junction-end)
+ * stay out of presetStandard until the draft settles; whole-rule start/end and
+ * the cap/junction component shorthands remain explicit supported boundaries.
  */
 export const gutters: Rule<Theme>[] = [
   ...makeShorthandRules("rule", primitives.borderValue),

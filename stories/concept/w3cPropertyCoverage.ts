@@ -24,16 +24,9 @@ export type W3cPropertyCoverageGroup = {
 
 export const w3cPropertyCoverageSnapshotAt = "2026-07-13";
 
-export const w3cPropertyCoverageSummary = {
-  "total": 723,
-  "supported": 592,
-  "planned": 0,
-  "unsupported": 131,
-  "pending": 0,
-  "groups": 84
-} as const;
+type RawW3cPropertyCoverageGroup = Pick<W3cPropertyCoverageGroup, "module" | "rows">;
 
-export const w3cPropertyCoverageGroups = [
+const rawW3cPropertyCoverageGroups = [
   {
     "module": "2011",
     "rows": [
@@ -134,11 +127,6 @@ export const w3cPropertyCoverageGroups = [
         "note": "Not provided because `volume` belongs to the CSS 2 aural property set preserved in the 2011 recommendation, not to the modern speech property model TeaCSS documents. A REC label is not enough here: these names are largely historical, poorly aligned with current browser behavior, and easy for authors to mistake for dependable accessibility APIs. Keeping them out protects the preset from teaching a dead-end vocabulary."
       }
     ],
-    "supported": 0,
-    "planned": 0,
-    "unsupported": 12,
-    "pending": 0,
-    "total": 12
   },
   {
     "module": "compositing-2",
@@ -174,11 +162,6 @@ export const w3cPropertyCoverageGroups = [
         "note": "Supported because `mix-blend-mode` is a focused paint and visual-rendering control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `mix-blend-mode:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. The current Compositing Level 2 Editor's Draft defines the complete blend-mode surface documented by Storybook."
       }
     ],
-    "supported": 3,
-    "planned": 0,
-    "unsupported": 0,
-    "pending": 0,
-    "total": 3
   },
   {
     "module": "css-align-3",
@@ -254,11 +237,6 @@ export const w3cPropertyCoverageGroups = [
         "note": "Supported because `place-self` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `place-self:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It changes box geometry or placement in a way authors routinely combine with other utilities, so a direct TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       }
     ],
-    "supported": 7,
-    "planned": 0,
-    "unsupported": 0,
-    "pending": 0,
-    "total": 7
   },
   {
     "module": "css-anchor-position-1",
@@ -360,11 +338,6 @@ export const w3cPropertyCoverageGroups = [
         "note": "Supported because `position-visibility` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `position-vis:` because that is the established project vocabulary for this area; the coverage row keeps the W3C property visible so the alias remains auditable. It changes box geometry or placement in a way authors routinely combine with other utilities, so a direct TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       }
     ],
-    "supported": 10,
-    "planned": 0,
-    "unsupported": 0,
-    "pending": 0,
-    "total": 10
   },
   {
     "module": "css-animations-1",
@@ -450,11 +423,6 @@ export const w3cPropertyCoverageGroups = [
         "note": "Supported because `animation-timing-function` is a focused motion and timeline control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `animation-timing:` because that is the established project vocabulary for this area; the coverage row keeps the W3C property visible so the alias remains auditable. It belongs to the motion vocabulary authors compose deliberately, where a named atomic class is easier to audit than a bundled animation preset. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       }
     ],
-    "supported": 8,
-    "planned": 0,
-    "unsupported": 0,
-    "pending": 0,
-    "total": 8
   },
   {
     "module": "css-animations-2",
@@ -490,11 +458,6 @@ export const w3cPropertyCoverageGroups = [
         "note": "Supported because `animation-timeline` is a focused motion and timeline control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `animation-timeline:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It belongs to the motion vocabulary authors compose deliberately, where a named atomic class is easier to audit than a bundled animation preset. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       }
     ],
-    "supported": 3,
-    "planned": 0,
-    "unsupported": 0,
-    "pending": 0,
-    "total": 3
   },
   {
     "module": "css-backgrounds-4",
@@ -660,11 +623,6 @@ export const w3cPropertyCoverageGroups = [
         "note": "Not provided because `background-tbd` is placeholder material from the indexed draft rather than an author-facing CSS property. TeaCSS coverage should document classes that can emit meaningful CSS today, not reserve vocabulary for an unspecified future field."
       }
     ],
-    "supported": 10,
-    "planned": 0,
-    "unsupported": 8,
-    "pending": 0,
-    "total": 18
   },
   {
     "module": "css-borders-4",
@@ -1830,11 +1788,6 @@ export const w3cPropertyCoverageGroups = [
         "note": "Supported because `corner-top-shape` is a focused wrapping and exclusion-geometry control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it through `corner-t-shape:` while emitting `corner-top-shape`, so the coverage row keeps the W3C property visible without offering the full property name as an alias. It changes how content flows around a shape or boundary, which is visual but still layout-sensitive; a direct token makes that unusual behavior easier to inspect. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       }
     ],
-    "supported": 100,
-    "planned": 0,
-    "unsupported": 20,
-    "pending": 0,
-    "total": 120
   },
   {
     "module": "css-box-4",
@@ -1948,11 +1901,6 @@ export const w3cPropertyCoverageGroups = [
         "note": "Supported because `padding-top` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `p-t:` because that is the established project vocabulary for this area; the coverage row keeps the W3C property visible so the alias remains auditable. It changes box geometry or placement in a way authors routinely combine with other utilities, so a direct TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       }
     ],
-    "supported": 10,
-    "planned": 0,
-    "unsupported": 1,
-    "pending": 0,
-    "total": 11
   },
   {
     "module": "css-break-4",
@@ -2026,11 +1974,6 @@ export const w3cPropertyCoverageGroups = [
         "note": "Supported because `widows` is a focused document and publishing control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `widows:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It is useful for long-form, paged, or fragmented content where authors need each control to stay explicit because output depends heavily on the formatter. The indexed W3C status is early; TeaCSS support here is limited to the documented rule and should not be read as a claim that the whole module is finalized."
       }
     ],
-    "supported": 6,
-    "planned": 0,
-    "unsupported": 1,
-    "pending": 0,
-    "total": 7
   },
   {
     "module": "css-cascade-5",
@@ -2046,11 +1989,6 @@ export const w3cPropertyCoverageGroups = [
         "note": "Supported because `all` is a focused foundation-level cascade feature with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `all:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It shapes how other utilities resolve rather than adding decorative sugar, so explicit coverage makes the generated CSS model easier to reason about. Its Candidate Recommendation status gives enough stability for default documentation while still leaving room for examples to clarify browser behavior."
       }
     ],
-    "supported": 1,
-    "planned": 0,
-    "unsupported": 0,
-    "pending": 0,
-    "total": 1
   },
   {
     "module": "css-color-4",
@@ -2076,11 +2014,6 @@ export const w3cPropertyCoverageGroups = [
         "note": "Supported because `opacity` is a focused paint and visual-rendering control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `opacity:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. Its Candidate Recommendation status gives enough stability for default documentation while still leaving room for examples to clarify browser behavior."
       }
     ],
-    "supported": 2,
-    "planned": 0,
-    "unsupported": 0,
-    "pending": 0,
-    "total": 2
   },
   {
     "module": "css-color-adjust-1",
@@ -2124,11 +2057,6 @@ export const w3cPropertyCoverageGroups = [
         "note": "Supported because `print-color-adjust` is a focused user-interface adjustment with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `print-color-adjust:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It affects input, browser chrome, or interaction affordances directly, so a focused token is clearer than burying the behavior inside a component-specific recipe. Its Candidate Recommendation status gives enough stability for default documentation while still leaving room for examples to clarify browser behavior."
       }
     ],
-    "supported": 3,
-    "planned": 0,
-    "unsupported": 1,
-    "pending": 0,
-    "total": 4
   },
   {
     "module": "css-color-hdr-1",
@@ -2144,11 +2072,6 @@ export const w3cPropertyCoverageGroups = [
         "note": "Supported as an implemented CSS Color HDR draft property because TeaCSS keeps the W3C spelling `dynamic-range-limit:` and emits `dynamic-range-limit` directly. Storybook uses the same extended-range color for every comparison and explains that a visible difference requires an HDR display and HDR-capable rendering path; SDR output is not presented as proof of the property effect. The indexed W3C status is WD, so this surface remains explicitly capability-dependent."
       }
     ],
-    "supported": 1,
-    "planned": 0,
-    "unsupported": 0,
-    "pending": 0,
-    "total": 1
   },
   {
     "module": "css-conditional-5",
@@ -2182,11 +2105,6 @@ export const w3cPropertyCoverageGroups = [
         "note": "Supported because `container-type` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `container-type:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It changes box geometry or placement in a way authors routinely combine with other utilities, so a direct TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       }
     ],
-    "supported": 2,
-    "planned": 0,
-    "unsupported": 1,
-    "pending": 0,
-    "total": 3
   },
   {
     "module": "css-contain-1",
@@ -2202,11 +2120,6 @@ export const w3cPropertyCoverageGroups = [
         "note": "Supported because `contain` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `contain:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It changes box geometry or placement in a way authors routinely combine with other utilities, so a direct TeaCSS entry keeps cascade and layout intent readable. Its W3C status is mature, so the coverage note can focus on the TeaCSS authoring contract rather than warning about spec churn."
       }
     ],
-    "supported": 1,
-    "planned": 0,
-    "unsupported": 0,
-    "pending": 0,
-    "total": 1
   },
   {
     "module": "css-contain-2",
@@ -2222,11 +2135,6 @@ export const w3cPropertyCoverageGroups = [
         "note": "Supported because `content-visibility` is a focused document and publishing control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `content-vis:` because that is the established project vocabulary for this area; the coverage row keeps the W3C property visible so the alias remains auditable. It is useful for long-form, paged, or fragmented content where authors need each control to stay explicit because output depends heavily on the formatter. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       }
     ],
-    "supported": 1,
-    "planned": 0,
-    "unsupported": 0,
-    "pending": 0,
-    "total": 1
   },
   {
     "module": "css-content-3",
@@ -2292,11 +2200,6 @@ export const w3cPropertyCoverageGroups = [
         "note": "Supported because `string-set` is a focused document and publishing control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `string-set:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It is useful for long-form, paged, or fragmented content where authors need each control to stay explicit because output depends heavily on the formatter. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       }
     ],
-    "supported": 6,
-    "planned": 0,
-    "unsupported": 0,
-    "pending": 0,
-    "total": 6
   },
   {
     "module": "css-display-3",
@@ -2332,11 +2235,6 @@ export const w3cPropertyCoverageGroups = [
         "note": "Supported because `visibility` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `vis:` because that is the established project vocabulary for this area; the coverage row keeps the W3C property visible so the alias remains auditable. It changes box geometry or placement in a way authors routinely combine with other utilities, so a direct TeaCSS entry keeps cascade and layout intent readable. Its Candidate Recommendation status gives enough stability for default documentation while still leaving room for examples to clarify browser behavior."
       }
     ],
-    "supported": 3,
-    "planned": 0,
-    "unsupported": 0,
-    "pending": 0,
-    "total": 3
   },
   {
     "module": "css-display-4",
@@ -2362,11 +2260,6 @@ export const w3cPropertyCoverageGroups = [
         "note": "Supported because `reading-order` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `reading-order:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It changes box geometry or placement in a way authors routinely combine with other utilities, so a direct TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       }
     ],
-    "supported": 2,
-    "planned": 0,
-    "unsupported": 0,
-    "pending": 0,
-    "total": 2
   },
   {
     "module": "css-flexbox-1",
@@ -2407,7 +2300,7 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "unsupported",
         "w3cStatus": "CRD",
         "syntax": [],
-        "note": "Not provided because `flex-flow` is a shorthand in `css-flexbox-1` whose expansion would hide multiple independent choices behind one class. TeaCSS favors atomic declarations that keep cascade order and generated CSS predictable, especially for model-authored code. Use `flex:` when the individual pieces are needed."
+        "note": "Not provided because `flex-flow` is a shorthand in `css-flexbox-1` whose expansion would hide multiple independent choices behind one class. TeaCSS favors atomic declarations that keep cascade order and generated CSS predictable, especially for model-authored code. Use `flex-direction:` and `flex-wrap:` when the individual pieces are needed."
       },
       {
         "property": "flex-grow",
@@ -2440,11 +2333,6 @@ export const w3cPropertyCoverageGroups = [
         "note": "Supported because `flex-wrap` is a focused wrapping and exclusion-geometry control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `flex-wrap:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It changes how content flows around a shape or boundary, which is visual but still layout-sensitive; a direct token makes that unusual behavior easier to inspect. Its Candidate Recommendation status gives enough stability for default documentation while still leaving room for examples to clarify browser behavior."
       }
     ],
-    "supported": 6,
-    "planned": 0,
-    "unsupported": 1,
-    "pending": 0,
-    "total": 7
   },
   {
     "module": "css-fonts-3",
@@ -2460,11 +2348,6 @@ export const w3cPropertyCoverageGroups = [
         "note": "Supported because `font-stretch` is a focused typography and writing-system control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `font-stretch:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It affects real text layout, international writing, or typographic polish, so Storybook can explain the CSS behavior with readable examples instead of hiding it behind a generic text helper. Its W3C status is mature, so the coverage note can focus on the TeaCSS authoring contract rather than warning about spec churn."
       }
     ],
-    "supported": 1,
-    "planned": 0,
-    "unsupported": 0,
-    "pending": 0,
-    "total": 1
   },
   {
     "module": "css-fonts-4",
@@ -2720,11 +2603,6 @@ export const w3cPropertyCoverageGroups = [
         "note": "Not provided because current Chrome/Chromium does not support the standard `font-width` property. TeaCSS removed `font-width:` rather than presenting an emitted declaration as usable browser support; use the supported `font-stretch:` property where appropriate and reconsider `font-width:` when interoperable browser support exists."
       }
     ],
-    "supported": 21,
-    "planned": 0,
-    "unsupported": 5,
-    "pending": 0,
-    "total": 26
   },
   {
     "module": "css-forms-1",
@@ -2756,11 +2634,6 @@ export const w3cPropertyCoverageGroups = [
         "note": "Not provided because `slider-orientation` exposes form-control behavior that is still too browser- and user-agent-specific for a dependable atomic class. TeaCSS supports form-related properties when the emitted declaration has a clear cross-context teaching story; this one would mostly document an implementation experiment. At this early stage, publishing a token would turn a moving design hook into API surface before authors can reliably test it."
       }
     ],
-    "supported": 1,
-    "planned": 0,
-    "unsupported": 2,
-    "pending": 0,
-    "total": 3
   },
   {
     "module": "css-gaps-1",
@@ -3201,11 +3074,6 @@ export const w3cPropertyCoverageGroups = [
         "note": "Supported because `rule-width` is the aggregate width list for gap decorations and maps cleanly to TeaCSS pixel numbers, CSS width keywords, bracketed lists, variables, and global keywords. TeaCSS also provides `rule-column-width:` and `rule-row-width:` for axis-specific width control. The indexed W3C status is WD; TeaCSS includes it because the emitted declaration is direct and documented in Storybook."
       }
     ],
-    "supported": 37,
-    "planned": 0,
-    "unsupported": 8,
-    "pending": 0,
-    "total": 45
   },
   {
     "module": "css-gcpm-3",
@@ -3241,11 +3109,6 @@ export const w3cPropertyCoverageGroups = [
         "note": "Supported because `running` is a focused document and publishing control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `running:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It is useful for long-form, paged, or fragmented content where authors need each control to stay explicit because output depends heavily on the formatter. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       }
     ],
-    "supported": 3,
-    "planned": 0,
-    "unsupported": 0,
-    "pending": 0,
-    "total": 3
   },
   {
     "module": "css-grid-2",
@@ -3397,11 +3260,6 @@ export const w3cPropertyCoverageGroups = [
         "note": "Supported because `grid-template-rows` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `grid-rows:` because that is the established project vocabulary for this area; the coverage row keeps the W3C property visible so the alias remains auditable. It changes box geometry or placement in a way authors routinely combine with other utilities, so a direct TeaCSS entry keeps cascade and layout intent readable. Its Candidate Recommendation status gives enough stability for default documentation while still leaving room for examples to clarify browser behavior."
       }
     ],
-    "supported": 13,
-    "planned": 0,
-    "unsupported": 2,
-    "pending": 0,
-    "total": 15
   },
   {
     "module": "css-grid-3",
@@ -3473,11 +3331,6 @@ export const w3cPropertyCoverageGroups = [
         "note": "Supported because `item-wrap` is a focused wrapping and exclusion-geometry control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `item-wrap:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It changes how content flows around a shape or boundary, which is visual but still layout-sensitive; a direct token makes that unusual behavior easier to inspect. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       }
     ],
-    "supported": 5,
-    "planned": 0,
-    "unsupported": 2,
-    "pending": 0,
-    "total": 7
   },
   {
     "module": "css-image-animation-1",
@@ -3491,11 +3344,6 @@ export const w3cPropertyCoverageGroups = [
         "note": "Not provided because `image-animation` is early image-behavior work with no dependable Storybook demonstration path. A TeaCSS token should let authors inspect real emitted CSS and rendered behavior; here the platform contract is still too uncertain for that promise."
       }
     ],
-    "supported": 0,
-    "planned": 0,
-    "unsupported": 1,
-    "pending": 0,
-    "total": 1
   },
   {
     "module": "css-images-3",
@@ -3531,11 +3379,6 @@ export const w3cPropertyCoverageGroups = [
         "note": "Supported because `object-position` is a focused paint and visual-rendering control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `object-position:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. Its Candidate Recommendation status gives enough stability for default documentation while still leaving room for examples to clarify browser behavior."
       }
     ],
-    "supported": 3,
-    "planned": 0,
-    "unsupported": 0,
-    "pending": 0,
-    "total": 3
   },
   {
     "module": "css-images-4",
@@ -3561,11 +3404,6 @@ export const w3cPropertyCoverageGroups = [
         "note": "Supported because `object-fit` is a focused paint and visual-rendering control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `object-fit:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       }
     ],
-    "supported": 2,
-    "planned": 0,
-    "unsupported": 0,
-    "pending": 0,
-    "total": 2
   },
   {
     "module": "css-inline-3",
@@ -3709,11 +3547,6 @@ export const w3cPropertyCoverageGroups = [
         "note": "Supported because `vertical-align` is a focused typography and writing-system control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `vertical-align:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It affects real text layout, international writing, or typographic polish, so Storybook can explain the CSS behavior with readable examples instead of hiding it behind a generic text helper. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       }
     ],
-    "supported": 13,
-    "planned": 0,
-    "unsupported": 1,
-    "pending": 0,
-    "total": 14
   },
   {
     "module": "css-line-grid-1",
@@ -3749,11 +3582,6 @@ export const w3cPropertyCoverageGroups = [
         "note": "Supported because `line-snap` is a focused typography and writing-system control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `line-snap:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It affects real text layout, international writing, or typographic polish, so Storybook can explain the CSS behavior with readable examples instead of hiding it behind a generic text helper. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       }
     ],
-    "supported": 3,
-    "planned": 0,
-    "unsupported": 0,
-    "pending": 0,
-    "total": 3
   },
   {
     "module": "css-lists-3",
@@ -3837,11 +3665,6 @@ export const w3cPropertyCoverageGroups = [
         "note": "Supported because `marker-side` is a focused paint and visual-rendering control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `list-marker-side:` because that is the established project vocabulary for this area; the coverage row keeps the W3C property visible so the alias remains auditable. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       }
     ],
-    "supported": 7,
-    "planned": 0,
-    "unsupported": 1,
-    "pending": 0,
-    "total": 8
   },
   {
     "module": "css-logical-1",
@@ -4097,11 +3920,6 @@ export const w3cPropertyCoverageGroups = [
         "note": "Supported because `padding-inline-start` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it through `p-s:` using s for inline-start while emitting padding-inline-start. It changes box geometry or placement in a way authors routinely combine with other utilities, so the TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       }
     ],
-    "supported": 25,
-    "planned": 0,
-    "unsupported": 0,
-    "pending": 0,
-    "total": 25
   },
   {
     "module": "css-masking-1",
@@ -4291,11 +4109,6 @@ export const w3cPropertyCoverageGroups = [
         "note": "Supported because `mask-type` is a focused paint and visual-rendering control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `mask-type:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. Its Candidate Recommendation status gives enough stability for default documentation while still leaving room for examples to clarify browser behavior."
       }
     ],
-    "supported": 12,
-    "planned": 0,
-    "unsupported": 8,
-    "pending": 0,
-    "total": 20
   },
   {
     "module": "css-multicol-2",
@@ -4371,11 +4184,6 @@ export const w3cPropertyCoverageGroups = [
         "note": "Supported because `columns` is a common CSS shorthand that authors use as one coherent document and publishing control, not as an accidental bundle of unrelated declarations. TeaCSS exposes it as `columns:` only where that authoring intent is clearer than forcing several separate classes; related longhands remain available when order or override control matters. It is useful for long-form, paged, or fragmented content where authors need each control to stay explicit because output depends heavily on the formatter. The indexed W3C status is early; TeaCSS support here is limited to the documented rule and should not be read as a claim that the whole module is finalized."
       }
     ],
-    "supported": 7,
-    "planned": 0,
-    "unsupported": 0,
-    "pending": 0,
-    "total": 7
   },
   {
     "module": "css-nav-1",
@@ -4411,11 +4219,6 @@ export const w3cPropertyCoverageGroups = [
         "note": "Supported because `spatial-navigation-function` is a focused user-interface adjustment with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes the concise `spatial-nav-function:` prefix while emitting the standard `spatial-navigation-function` declaration, keeping related controls in the predictable `spatial-nav-*` family. It affects input, browser chrome, or interaction affordances directly, so a focused token is clearer than burying the behavior inside a component-specific recipe. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       }
     ],
-    "supported": 3,
-    "planned": 0,
-    "unsupported": 0,
-    "pending": 0,
-    "total": 3
   },
   {
     "module": "css-overflow-3",
@@ -4501,11 +4304,6 @@ export const w3cPropertyCoverageGroups = [
         "note": "Supported because `scrollbar-gutter` is a focused scrolling and overflow control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `scrollbar-gutter:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It changes containment, snapping, clamping, or scroll behavior directly, so TeaCSS benefits from a precise token that avoids guessing at the surrounding layout. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       }
     ],
-    "supported": 8,
-    "planned": 0,
-    "unsupported": 0,
-    "pending": 0,
-    "total": 8
   },
   {
     "module": "css-overflow-4",
@@ -4655,11 +4453,6 @@ export const w3cPropertyCoverageGroups = [
         "note": "Supported because `overflow-clip-margin-top` is a focused scrolling and overflow control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `overflow-m-t:` because that is the established project vocabulary for this area; the coverage row keeps the W3C property visible so the alias remains auditable. It changes containment, snapping, clamping, or scroll behavior directly, so TeaCSS benefits from a precise token that avoids guessing at the surrounding layout. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       }
     ],
-    "supported": 12,
-    "planned": 0,
-    "unsupported": 3,
-    "pending": 0,
-    "total": 15
   },
   {
     "module": "css-overflow-5",
@@ -4685,11 +4478,6 @@ export const w3cPropertyCoverageGroups = [
         "note": "Supported because `scroll-target-group` is a focused scrolling and overflow control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `scroll-target-group:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It changes containment, snapping, clamping, or scroll behavior directly, so TeaCSS benefits from a precise token that avoids guessing at the surrounding layout. The indexed W3C status is early; TeaCSS support here is limited to the documented rule and should not be read as a claim that the whole module is finalized."
       }
     ],
-    "supported": 2,
-    "planned": 0,
-    "unsupported": 0,
-    "pending": 0,
-    "total": 2
   },
   {
     "module": "css-overscroll-1",
@@ -4745,11 +4533,6 @@ export const w3cPropertyCoverageGroups = [
         "note": "Supported because `overscroll-behavior-y` is a focused scrolling and overflow control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `overscroll-y:`, keeping the axis token compact while still emitting the CSS overscroll-behavior-y property. It changes containment, snapping, clamping, or scroll behavior directly, so TeaCSS benefits from a precise token that avoids guessing at the surrounding layout. The indexed W3C status is early; TeaCSS support here is limited to the documented rule and should not be read as a claim that the whole module is finalized."
       }
     ],
-    "supported": 5,
-    "planned": 0,
-    "unsupported": 0,
-    "pending": 0,
-    "total": 5
   },
   {
     "module": "css-page-3",
@@ -4765,11 +4548,6 @@ export const w3cPropertyCoverageGroups = [
         "note": "Supported because `page` is a focused document and publishing control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `page:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It is useful for long-form, paged, or fragmented content where authors need each control to stay explicit because output depends heavily on the formatter. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       }
     ],
-    "supported": 1,
-    "planned": 0,
-    "unsupported": 0,
-    "pending": 0,
-    "total": 1
   },
   {
     "module": "css-page-floats-3",
@@ -4819,11 +4597,6 @@ export const w3cPropertyCoverageGroups = [
         "note": "Not provided because `float-reference` belongs to page-float behavior that depends on advanced paged-media layout engines rather than everyday browser layout. TeaCSS keeps `float:` and `clear:` for stable float behavior, but avoids promising a page-float contract that most authors cannot test in normal Storybook examples."
       }
     ],
-    "supported": 2,
-    "planned": 0,
-    "unsupported": 3,
-    "pending": 0,
-    "total": 5
   },
   {
     "module": "css-position-3",
@@ -4879,11 +4652,6 @@ export const w3cPropertyCoverageGroups = [
         "note": "Supported through the spacing-owned physical inset token `i-t:`. TeaCSS does not keep the direct `top:` property token because positioned physical edges must share the `i-*` family grammar; the emitted declaration remains `top`. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       }
     ],
-    "supported": 5,
-    "planned": 0,
-    "unsupported": 0,
-    "pending": 0,
-    "total": 5
   },
   {
     "module": "css-position-4",
@@ -4899,11 +4667,6 @@ export const w3cPropertyCoverageGroups = [
         "note": "Supported because `overlay` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `overlay:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It changes box geometry or placement in a way authors routinely combine with other utilities, so a direct TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       }
     ],
-    "supported": 1,
-    "planned": 0,
-    "unsupported": 0,
-    "pending": 0,
-    "total": 1
   },
   {
     "module": "css-regions-1",
@@ -4933,11 +4696,6 @@ export const w3cPropertyCoverageGroups = [
         "note": "Not provided because CSS Regions never became a dependable cross-browser layout primitive. `region-fragment` would teach authors to build around a model that modern layout has largely replaced with grid, flexbox, multicol, and fragmentation controls. TeaCSS keeps the row for auditability but does not turn it into public syntax."
       }
     ],
-    "supported": 0,
-    "planned": 0,
-    "unsupported": 3,
-    "pending": 0,
-    "total": 3
   },
   {
     "module": "css-rhythm-1",
@@ -5004,11 +4762,6 @@ export const w3cPropertyCoverageGroups = [
         "note": "Supported because `line-height-step` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `line-height-step:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It changes box geometry or placement in a way authors routinely combine with other utilities, so a direct TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       }
     ],
-    "supported": 6,
-    "planned": 0,
-    "unsupported": 0,
-    "pending": 0,
-    "total": 6
   },
   {
     "module": "css-round-display-1",
@@ -5034,11 +4787,6 @@ export const w3cPropertyCoverageGroups = [
         "note": "Supported because `shape-inside` is a focused wrapping and exclusion-geometry control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `shape-inside:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It changes how content flows around a shape or boundary, which is visual but still layout-sensitive; a direct token makes that unusual behavior easier to inspect. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       }
     ],
-    "supported": 2,
-    "planned": 0,
-    "unsupported": 0,
-    "pending": 0,
-    "total": 2
   },
   {
     "module": "css-ruby-1",
@@ -5084,11 +4832,6 @@ export const w3cPropertyCoverageGroups = [
         "note": "Supported because `ruby-position` is a focused typography and writing-system control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `ruby-position:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It affects real text layout, international writing, or typographic polish, so Storybook can explain the CSS behavior with readable examples instead of hiding it behind a generic text helper. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       }
     ],
-    "supported": 4,
-    "planned": 0,
-    "unsupported": 0,
-    "pending": 0,
-    "total": 4
   },
   {
     "module": "css-scroll-anchoring-1",
@@ -5104,11 +4847,6 @@ export const w3cPropertyCoverageGroups = [
         "note": "Supported because `overflow-anchor` is a focused scrolling and overflow control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `overflow-anchor:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It changes containment, snapping, clamping, or scroll behavior directly, so TeaCSS benefits from a precise token that avoids guessing at the surrounding layout. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       }
     ],
-    "supported": 1,
-    "planned": 0,
-    "unsupported": 0,
-    "pending": 0,
-    "total": 1
   },
   {
     "module": "css-scroll-snap-1",
@@ -5364,11 +5102,6 @@ export const w3cPropertyCoverageGroups = [
         "note": "Supported because `scroll-snap-type` is a focused scrolling and overflow control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps it as `scroll-snap-type:` so the class name matches the emitted CSS property and remains easy to audit in Token reference. It changes containment, snapping, clamping, or scroll behavior directly, so TeaCSS benefits from a precise token that avoids guessing at the surrounding layout. Its Candidate Recommendation status gives enough stability for default documentation while still leaving room for examples to clarify browser behavior."
       }
     ],
-    "supported": 25,
-    "planned": 0,
-    "unsupported": 0,
-    "pending": 0,
-    "total": 25
   },
   {
     "module": "css-scroll-snap-2",
@@ -5394,11 +5127,6 @@ export const w3cPropertyCoverageGroups = [
         "note": "Supported because `scroll-start-target` is a focused scrolling and overflow control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `scroll-start-target:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It changes containment, snapping, clamping, or scroll behavior directly, so TeaCSS benefits from a precise token that avoids guessing at the surrounding layout. The indexed W3C status is early; TeaCSS support here is limited to the documented rule and should not be read as a claim that the whole module is finalized."
       }
     ],
-    "supported": 2,
-    "planned": 0,
-    "unsupported": 0,
-    "pending": 0,
-    "total": 2
   },
   {
     "module": "css-scrollbars-1",
@@ -5424,11 +5152,6 @@ export const w3cPropertyCoverageGroups = [
         "note": "Supported because `scrollbar-width` is a focused scrolling and overflow control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `scrollbar-width:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It changes containment, snapping, clamping, or scroll behavior directly, so TeaCSS benefits from a precise token that avoids guessing at the surrounding layout. Its Candidate Recommendation status gives enough stability for default documentation while still leaving room for examples to clarify browser behavior."
       }
     ],
-    "supported": 2,
-    "planned": 0,
-    "unsupported": 0,
-    "pending": 0,
-    "total": 2
   },
   {
     "module": "css-shapes-1",
@@ -5464,11 +5187,6 @@ export const w3cPropertyCoverageGroups = [
         "note": "Supported because `shape-outside` is a focused wrapping and exclusion-geometry control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `shape-outside:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It changes how content flows around a shape or boundary, which is visual but still layout-sensitive; a direct token makes that unusual behavior easier to inspect. Its Candidate Recommendation status gives enough stability for default documentation while still leaving room for examples to clarify browser behavior."
       }
     ],
-    "supported": 3,
-    "planned": 0,
-    "unsupported": 0,
-    "pending": 0,
-    "total": 3
   },
   {
     "module": "css-sizing-3",
@@ -5534,11 +5252,6 @@ export const w3cPropertyCoverageGroups = [
         "note": "Supported because `width` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `w:` because that is the established project vocabulary for this area; the coverage row keeps the W3C property visible so the alias remains auditable. It changes box geometry or placement in a way authors routinely combine with other utilities, so a direct TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       }
     ],
-    "supported": 6,
-    "planned": 0,
-    "unsupported": 0,
-    "pending": 0,
-    "total": 6
   },
   {
     "module": "css-sizing-4",
@@ -5620,11 +5333,6 @@ export const w3cPropertyCoverageGroups = [
         "note": "Supported because `min-intrinsic-sizing` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `min-intrinsic-sizing:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It changes box geometry or placement in a way authors routinely combine with other utilities, so a direct TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       }
     ],
-    "supported": 6,
-    "planned": 0,
-    "unsupported": 2,
-    "pending": 0,
-    "total": 8
   },
   {
     "module": "css-speech-1",
@@ -5812,11 +5520,6 @@ export const w3cPropertyCoverageGroups = [
         "note": "Supported because `voice-volume` is a focused speech and aural-output control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `voice-volume:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It keeps aural CSS visible as a first-class accessibility surface, and the class can be taught as one declaration without inventing a TeaCSS-only abstraction. Its Candidate Recommendation status gives enough stability for default documentation while still leaving room for examples to clarify browser behavior."
       }
     ],
-    "supported": 15,
-    "planned": 0,
-    "unsupported": 4,
-    "pending": 0,
-    "total": 19
   },
   {
     "module": "css-tables-3",
@@ -5872,11 +5575,6 @@ export const w3cPropertyCoverageGroups = [
         "note": "Supported because `table-layout` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `table-layout:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It changes box geometry or placement in a way authors routinely combine with other utilities, so a direct TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       }
     ],
-    "supported": 5,
-    "planned": 0,
-    "unsupported": 0,
-    "pending": 0,
-    "total": 5
   },
   {
     "module": "css-template-3",
@@ -5898,11 +5596,6 @@ export const w3cPropertyCoverageGroups = [
         "note": "Not provided because `flow` comes from the old CSS Template Layout work rather than the modern grid and layout modules TeaCSS supports. Adding it would confuse the layout story with a superseded model, so the coverage page records the W3C entry without promoting it to preset syntax."
       }
     ],
-    "supported": 0,
-    "planned": 0,
-    "unsupported": 2,
-    "pending": 0,
-    "total": 2
   },
   {
     "module": "css-text-4",
@@ -6246,11 +5939,6 @@ export const w3cPropertyCoverageGroups = [
         "note": "Supported because `wrap-inside` is a focused typography and writing-system control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `wrap-inside:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It affects real text layout, international writing, or typographic polish, so Storybook can explain the CSS behavior with readable examples instead of hiding it behind a generic text helper. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       }
     ],
-    "supported": 33,
-    "planned": 0,
-    "unsupported": 1,
-    "pending": 0,
-    "total": 34
   },
   {
     "module": "css-text-decor-3",
@@ -6355,11 +6043,6 @@ export const w3cPropertyCoverageGroups = [
         "note": "Supported because `text-underline-position` is a focused typography and writing-system control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `underline-position:` because that is the established project vocabulary for this area; the coverage row keeps the W3C property visible so the mapping remains auditable. It affects real text layout, international writing, or typographic polish, so Storybook can explain the CSS behavior with readable examples instead of hiding it behind a generic text helper. Its Candidate Recommendation status gives enough stability for default documentation while still leaving room for examples to clarify browser behavior."
       }
     ],
-    "supported": 9,
-    "planned": 0,
-    "unsupported": 1,
-    "pending": 0,
-    "total": 10
   },
   {
     "module": "css-text-decor-4",
@@ -6451,11 +6134,6 @@ export const w3cPropertyCoverageGroups = [
         "note": "Supported because `text-underline-offset` is a focused typography control with an implemented TeaCSS rule. TeaCSS exposes it as `underline-offset:` and links the current Editor's Draft so keyword and measured forms remain auditable."
       }
     ],
-    "supported": 7,
-    "planned": 0,
-    "unsupported": 2,
-    "pending": 0,
-    "total": 9
   },
   {
     "module": "css-transforms-1",
@@ -6491,11 +6169,6 @@ export const w3cPropertyCoverageGroups = [
         "note": "Supported because `transform-origin` is a focused motion and timeline control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `transform-origin:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It belongs to the motion vocabulary authors compose deliberately, where a named atomic class is easier to audit than a bundled animation preset. Its Candidate Recommendation status gives enough stability for default documentation while still leaving room for examples to clarify browser behavior."
       }
     ],
-    "supported": 3,
-    "planned": 0,
-    "unsupported": 0,
-    "pending": 0,
-    "total": 3
   },
   {
     "module": "css-transforms-2",
@@ -6571,11 +6244,6 @@ export const w3cPropertyCoverageGroups = [
         "note": "Supported because `translate` is a focused motion and timeline control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `translate:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It belongs to the motion vocabulary authors compose deliberately, where a named atomic class is easier to audit than a bundled animation preset. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       }
     ],
-    "supported": 7,
-    "planned": 0,
-    "unsupported": 0,
-    "pending": 0,
-    "total": 7
   },
   {
     "module": "css-transitions-1",
@@ -6629,11 +6297,6 @@ export const w3cPropertyCoverageGroups = [
         "note": "Supported because `transition-timing-function` is a focused motion and timeline control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `transition-timing:` because that is the established project vocabulary for this area; the coverage row keeps the W3C property visible so the alias remains auditable. It belongs to the motion vocabulary authors compose deliberately, where a named atomic class is easier to audit than a bundled animation preset. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       }
     ],
-    "supported": 4,
-    "planned": 0,
-    "unsupported": 1,
-    "pending": 0,
-    "total": 5
   },
   {
     "module": "css-transitions-2",
@@ -6649,11 +6312,6 @@ export const w3cPropertyCoverageGroups = [
         "note": "Supported because `transition-behavior` is a focused motion and timeline control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `transition-behavior:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It belongs to the motion vocabulary authors compose deliberately, where a named atomic class is easier to audit than a bundled animation preset. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       }
     ],
-    "supported": 1,
-    "planned": 0,
-    "unsupported": 0,
-    "pending": 0,
-    "total": 1
   },
   {
     "module": "css-ui-3",
@@ -6759,11 +6417,6 @@ export const w3cPropertyCoverageGroups = [
         "note": "Supported because `text-overflow` is a focused scrolling and overflow control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `text-overflow:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It changes containment, snapping, clamping, or scroll behavior directly, so TeaCSS benefits from a precise token that avoids guessing at the surrounding layout. Its W3C status is mature, so the coverage note can focus on the TeaCSS authoring contract rather than warning about spec churn."
       }
     ],
-    "supported": 10,
-    "planned": 0,
-    "unsupported": 0,
-    "pending": 0,
-    "total": 10
   },
   {
     "module": "css-ui-4",
@@ -6927,11 +6580,6 @@ export const w3cPropertyCoverageGroups = [
         "note": "Supported because the current CSS UI 4 Editor's Draft defines `window-drag: none | move` for installed application window regions. TeaCSS keeps the W3C spelling as `window-drag:` and Storybook browser-gates the behavior because ordinary browser tabs cannot demonstrate an installed-window move operation."
       }
     ],
-    "supported": 15,
-    "planned": 0,
-    "unsupported": 1,
-    "pending": 0,
-    "total": 16
   },
   {
     "module": "css-values-5",
@@ -6947,11 +6595,6 @@ export const w3cPropertyCoverageGroups = [
         "note": "Supported because `interpolate-size` is a focused layout and positioning control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `interpolate-size:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It changes box geometry or placement in a way authors routinely combine with other utilities, so a direct TeaCSS entry keeps cascade and layout intent readable. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       }
     ],
-    "supported": 1,
-    "planned": 0,
-    "unsupported": 0,
-    "pending": 0,
-    "total": 1
   },
   {
     "module": "css-variables-1",
@@ -6967,11 +6610,6 @@ export const w3cPropertyCoverageGroups = [
         "note": "Supported because `--*` custom properties are the extension point that lets TeaCSS themes and runtime values stay explicit. The `$name:` / `$name:value` and `property:$name` forms separate variable definition from variable consumption, so a reader can predict whether a class writes a custom property or reads one. This is core syntax, not convenience sugar, which is why the coverage page treats it as a first-class feature."
       }
     ],
-    "supported": 1,
-    "planned": 0,
-    "unsupported": 0,
-    "pending": 0,
-    "total": 1
   },
   {
     "module": "css-view-transitions-1",
@@ -6987,11 +6625,6 @@ export const w3cPropertyCoverageGroups = [
         "note": "Supported because `view-transition-name` is an implemented motion control whose W3C spelling maps directly to `view-transition-name:`. Storybook uses the current CSS View Transitions Level 2 Editor's Draft because it adds the `auto` value beyond Level 1. That value is browser-gated in the examples, so the token and emitted declaration remain inspectable without claiming that every browser can generate its Level 2 name."
       }
     ],
-    "supported": 1,
-    "planned": 0,
-    "unsupported": 0,
-    "pending": 0,
-    "total": 1
   },
   {
     "module": "css-view-transitions-2",
@@ -7027,11 +6660,6 @@ export const w3cPropertyCoverageGroups = [
         "note": "Supported because `view-transition-scope` is a focused motion and timeline control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `view-transition-scope:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It belongs to the motion vocabulary authors compose deliberately, where a named atomic class is easier to audit than a bundled animation preset. The indexed W3C status is early; TeaCSS support here is limited to the documented rule and should not be read as a claim that the whole module is finalized."
       }
     ],
-    "supported": 3,
-    "planned": 0,
-    "unsupported": 0,
-    "pending": 0,
-    "total": 3
   },
   {
     "module": "css-viewport",
@@ -7047,11 +6675,6 @@ export const w3cPropertyCoverageGroups = [
         "note": "Supported with caution because `zoom` still appears in compatibility-oriented interfaces and legacy viewport work. TeaCSS documents it as the explicit `zoom:` property token rather than pretending it is a modern sizing primitive, which helps authors choose `transform:` or sizing utilities when those are the better fit. The coverage row keeps that tradeoff visible instead of hiding it in a silent compatibility bucket."
       }
     ],
-    "supported": 1,
-    "planned": 0,
-    "unsupported": 0,
-    "pending": 0,
-    "total": 1
   },
   {
     "module": "css-will-change-1",
@@ -7067,11 +6690,6 @@ export const w3cPropertyCoverageGroups = [
         "note": "Supported because `will-change` is a focused rendering and value-resolution control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `will-change:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It influences how the browser resolves or prepares rendering, so documenting the exact emitted declaration matters more than providing a decorative abstraction. Its Candidate Recommendation status gives enough stability for default documentation while still leaving room for examples to clarify browser behavior."
       }
     ],
-    "supported": 1,
-    "planned": 0,
-    "unsupported": 0,
-    "pending": 0,
-    "total": 1
   },
   {
     "module": "css-writing-modes-3",
@@ -7135,11 +6753,6 @@ export const w3cPropertyCoverageGroups = [
         "note": "Supported because `writing-mode` is a focused typography and writing-system control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `writing-mode:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It affects real text layout, international writing, or typographic polish, so Storybook can explain the CSS behavior with readable examples instead of hiding it behind a generic text helper. Its W3C status is mature, so the coverage note can focus on the TeaCSS authoring contract rather than warning about spec churn."
       }
     ],
-    "supported": 5,
-    "planned": 0,
-    "unsupported": 1,
-    "pending": 0,
-    "total": 6
   },
   {
     "module": "css2",
@@ -7187,11 +6800,6 @@ export const w3cPropertyCoverageGroups = [
         "note": "Supported because `z-index` is a focused CSS property control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `z-index:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It has a focused declaration shape that can be documented and tested without requiring TeaCSS to invent extra semantics around it. The indexed W3C status is early; TeaCSS support here is limited to the documented rule and should not be read as a claim that the whole module is finalized."
       }
     ],
-    "supported": 1,
-    "planned": 0,
-    "unsupported": 4,
-    "pending": 0,
-    "total": 5
   },
   {
     "module": "css3-exclusions",
@@ -7217,11 +6825,6 @@ export const w3cPropertyCoverageGroups = [
         "note": "Supported because `wrap-through` is a focused wrapping and exclusion-geometry control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `wrap-through:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It changes how content flows around a shape or boundary, which is visual but still layout-sensitive; a direct token makes that unusual behavior easier to inspect. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       }
     ],
-    "supported": 2,
-    "planned": 0,
-    "unsupported": 0,
-    "pending": 0,
-    "total": 2
   },
   {
     "module": "fill-stroke-3",
@@ -7473,11 +7076,6 @@ export const w3cPropertyCoverageGroups = [
         "note": "Supported because `stroke-width` is a focused paint and visual-rendering control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `stroke-width:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. The indexed W3C status is early; TeaCSS support here is limited to the documented rule and should not be read as a claim that the whole module is finalized."
       }
     ],
-    "supported": 11,
-    "planned": 0,
-    "unsupported": 17,
-    "pending": 0,
-    "total": 28
   },
   {
     "module": "filter-effects-1",
@@ -7533,11 +7131,6 @@ export const w3cPropertyCoverageGroups = [
         "note": "Supported because `lighting-color` is a focused paint and visual-rendering control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `lighting-color:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       }
     ],
-    "supported": 5,
-    "planned": 0,
-    "unsupported": 0,
-    "pending": 0,
-    "total": 5
   },
   {
     "module": "motion-1",
@@ -7601,11 +7194,6 @@ export const w3cPropertyCoverageGroups = [
         "note": "Supported as an implemented Motion Path Level 1 longhand. TeaCSS keeps the W3C spelling `offset-rotate:` so motion-path composition stays atomic and auditable. The current Editor's Draft is the reviewed source for this contract; Storybook documents the emitted declaration without treating the evolving draft as a bundled motion preset."
       }
     ],
-    "supported": 5,
-    "planned": 0,
-    "unsupported": 1,
-    "pending": 0,
-    "total": 6
   },
   {
     "module": "scroll-animations-1",
@@ -7717,11 +7305,6 @@ export const w3cPropertyCoverageGroups = [
         "note": "Supported because `view-timeline-name` is a focused motion and timeline control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `view-timeline-name:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It belongs to the motion vocabulary authors compose deliberately, where a named atomic class is easier to audit than a bundled animation preset. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       }
     ],
-    "supported": 9,
-    "planned": 0,
-    "unsupported": 2,
-    "pending": 0,
-    "total": 11
   },
   {
     "module": "svg-markers",
@@ -7797,11 +7380,6 @@ export const w3cPropertyCoverageGroups = [
         "note": "Supported because `marker-start` is a focused paint and visual-rendering control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `svg-marker-start:` because that is the established project vocabulary for this area; the coverage row keeps the W3C property visible so the alias remains auditable. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. The indexed W3C status is early; TeaCSS support here is limited to the documented rule and should not be read as a claim that the whole module is finalized."
       }
     ],
-    "supported": 3,
-    "planned": 0,
-    "unsupported": 5,
-    "pending": 0,
-    "total": 8
   },
   {
     "module": "svg-strokes",
@@ -7831,10 +7409,37 @@ export const w3cPropertyCoverageGroups = [
         "note": "Not provided because `stroke-dashcorner` is early SVG stroke-geometry work with too little interoperable behavior for a default TeaCSS token. TeaCSS keeps stable stroke paint, width, cap, join, dasharray, and dashoffset utilities, which cover the dependable SVG stroke surface authors can inspect today."
       }
     ],
-    "supported": 0,
-    "planned": 0,
-    "unsupported": 3,
-    "pending": 0,
-    "total": 3
   }
-] as const satisfies readonly W3cPropertyCoverageGroup[];
+] as const satisfies readonly RawW3cPropertyCoverageGroup[];
+
+function coverageCounts(rows: readonly W3cPropertyCoverageRow[]) {
+  return {
+    supported: rows.filter((row) => row.teacss === "supported").length,
+    planned: rows.filter((row) => row.teacss === "planned").length,
+    unsupported: rows.filter((row) => row.teacss === "unsupported").length,
+    pending: rows.filter((row) => row.teacss === "pending").length,
+    total: rows.length,
+  };
+}
+
+export const w3cPropertyCoverageGroups: readonly W3cPropertyCoverageGroup[] = rawW3cPropertyCoverageGroups.map((group) => ({
+  module: group.module,
+  rows: group.rows,
+  ...coverageCounts(group.rows),
+}));
+
+const summaryCounts = w3cPropertyCoverageGroups.reduce(
+  (summary, group) => ({
+    supported: summary.supported + group.supported,
+    planned: summary.planned + group.planned,
+    unsupported: summary.unsupported + group.unsupported,
+    pending: summary.pending + group.pending,
+    total: summary.total + group.total,
+  }),
+  { supported: 0, planned: 0, unsupported: 0, pending: 0, total: 0 },
+);
+
+export const w3cPropertyCoverageSummary = {
+  ...summaryCounts,
+  groups: w3cPropertyCoverageGroups.length,
+} as const;

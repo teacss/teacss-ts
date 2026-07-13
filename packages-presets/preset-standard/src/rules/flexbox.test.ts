@@ -1,5 +1,7 @@
-import { describe } from "bun:test";
+import { describe, expect, it } from "bun:test";
+import { createGenerator } from "@teacss/core";
 import { assertMerge, assertRule } from "../../tests/testers";
+import { presetStandard } from "../index";
 
 describe("flex shorthand", () => {
   assertRule("flex:1", ".flex\\:1{flex:1 1 0%;}");
@@ -7,11 +9,15 @@ describe("flex shorthand", () => {
   assertRule("flex:initial", ".flex\\:initial{flex:0 1 auto;}");
   assertRule("flex:none", ".flex\\:none{flex:none;}");
   assertRule("flex:2", ".flex\\:2{flex:2;}");
+  assertRule("flex:+2", ".flex\\:\\+2{flex:+2;}");
+  assertRule("flex:1e2", ".flex\\:1e2{flex:1e2;}");
   assertRule("flex:[4]", ".flex\\:\\[4\\]{flex:4;}");
 
   assertRule("flex:[2_2_0%]", ".flex\\:\\[2_2_0\\%\\]{flex:2 2 0%;}");
   assertRule("flex:$x", ".flex\\:\\$x{flex:var(--x);}");
   assertRule("flex:inherit", ".flex\\:inherit{flex:inherit;}");
+  assertRule("flex:-1", "");
+  assertRule("flex:[-1_1_auto]", "");
   assertRule("flex:foo", "");
 });
 
@@ -56,17 +62,25 @@ describe("flex-basis (flex-basis)", () => {
   assertRule("flex-basis:2", ".flex-basis\\:2{flex-basis:calc(var(--spacing) * 2);}");
   assertRule("flex-basis:auto", ".flex-basis\\:auto{flex-basis:auto;}");
   assertRule("flex-basis:full", ".flex-basis\\:full{flex-basis:100%;}");
-  assertRule("flex-basis:1/2", ".flex-basis\\:1\\/2{flex-basis:calc(var(--spacing) * 0.5);}");
+  assertRule("flex-basis:1/2", ".flex-basis\\:1\\/2{flex-basis:50%;}");
+  assertRule("flex-basis:2/3", ".flex-basis\\:2\\/3{flex-basis:66.6666666667%;}");
   assertRule("flex-basis:px", ".flex-basis\\:px{flex-basis:1px;}");
   assertRule("flex-basis:content", ".flex-basis\\:content{flex-basis:content;}");
   assertRule("flex-basis:min", ".flex-basis\\:min{flex-basis:min-content;}");
   assertRule("flex-basis:max", ".flex-basis\\:max{flex-basis:max-content;}");
   assertRule("flex-basis:fit", ".flex-basis\\:fit{flex-basis:fit-content;}");
   assertRule("flex-basis:stretch", ".flex-basis\\:stretch{flex-basis:stretch;}");
+  assertRule("flex-basis:contain", ".flex-basis\\:contain{flex-basis:contain;}");
   assertRule("flex-basis:$x", ".flex-basis\\:\\$x{flex-basis:var(--x);}");
   assertRule("flex-basis:[10px]", ".flex-basis\\:\\[10px\\]{flex-basis:10px;}");
   assertRule("flex-basis:inherit", ".flex-basis\\:inherit{flex-basis:inherit;}");
   assertRule("flex-basis:unset", ".flex-basis\\:unset{flex-basis:unset;}");
+  assertRule("flex-basis:-1", "");
+  assertRule("flex-basis:-10px", "");
+  assertRule("flex-basis:1/-2", "");
+  assertRule("flex-basis:[-2px]", "");
+  assertRule("flex-basis:[calc(-2px)]", ".flex-basis\\:\\[calc\\(-2px\\)\\]{flex-basis:calc(-2px);}");
+  assertRule("flex-basis:[NONE]", "");
 });
 
 describe("flex-grow (flex-grow)", () => {
@@ -75,10 +89,17 @@ describe("flex-grow (flex-grow)", () => {
   assertRule("flex-grow:0", ".flex-grow\\:0{flex-grow:0;}");
   assertRule("flex-grow:1", ".flex-grow\\:1{flex-grow:1;}");
   assertRule("flex-grow:2", ".flex-grow\\:2{flex-grow:2;}");
+  assertRule("flex-grow:+2", ".flex-grow\\:\\+2{flex-grow:+2;}");
+  assertRule("flex-grow:1e2", ".flex-grow\\:1e2{flex-grow:1e2;}");
+  assertRule("flex-grow:[1e2]", ".flex-grow\\:\\[1e2\\]{flex-grow:1e2;}");
   assertRule("flex-grow:[--var]", ".flex-grow\\:\\[--var\\]{flex-grow:var(--var);}");
   assertRule("flex-grow:$x", ".flex-grow\\:\\$x{flex-grow:var(--x);}");
   assertRule("flex-grow:inherit", ".flex-grow\\:inherit{flex-grow:inherit;}");
   assertRule("flex-grow:unset", ".flex-grow\\:unset{flex-grow:unset;}");
+  assertRule("flex-grow:-1", "");
+  assertRule("flex-grow:[-1]", "");
+  assertRule("flex-grow:[calc(-1)]", ".flex-grow\\:\\[calc\\(-1\\)\\]{flex-grow:calc(-1);}");
+  assertRule("flex-grow:[INHERIT]", ".flex-grow\\:\\[INHERIT\\]{flex-grow:INHERIT;}");
 });
 
 describe("flex-shrink (flex-shrink)", () => {
@@ -91,6 +112,9 @@ describe("flex-shrink (flex-shrink)", () => {
   assertRule("flex-shrink:$x", ".flex-shrink\\:\\$x{flex-shrink:var(--x);}");
   assertRule("flex-shrink:inherit", ".flex-shrink\\:inherit{flex-shrink:inherit;}");
   assertRule("flex-shrink:unset", ".flex-shrink\\:unset{flex-shrink:unset;}");
+  assertRule("flex-shrink:-1", "");
+  assertRule("flex-shrink:[-1]", "");
+  assertRule("flex-shrink:[UNSET]", ".flex-shrink\\:\\[UNSET\\]{flex-shrink:UNSET;}");
 });
 
 describe("order", () => {
@@ -102,8 +126,10 @@ describe("order", () => {
   assertRule("order:1", ".order\\:1{order:1;}");
   assertRule("order:2", ".order\\:2{order:2;}");
   assertRule("order:-2", ".order\\:-2{order:-2;}");
+  assertRule("order:+2", ".order\\:\\+2{order:+2;}");
 
   assertRule("order:[3]", ".order\\:\\[3\\]{order:3;}");
+  assertRule("order:[+2]", ".order\\:\\[\\+2\\]{order:+2;}");
   assertRule("order:$x", ".order\\:\\$x{order:var(--x);}");
 
   assertRule("order:inherit", ".order\\:inherit{order:inherit;}");
@@ -111,4 +137,26 @@ describe("order", () => {
   assertRule("order:revert", ".order\\:revert{order:revert;}");
   assertRule("order:revert-layer", ".order\\:revert-layer{order:revert-layer;}");
   assertRule("order:unset", ".order\\:unset{order:unset;}");
+  assertRule("order:1.5", "");
+  assertRule("order:[1.5]", "");
+  assertRule("order:[INHERIT]", ".order\\:\\[INHERIT\\]{order:INHERIT;}");
+});
+
+describe("flex-basis reserved value precedence", () => {
+  it("keeps grammar keywords stable when a custom container theme reuses their names", async () => {
+    const generator = await createGenerator({
+      presets: [presetStandard()],
+      theme: { container: { auto: "777px", none: "888px", contain: "999px", full: "1000px" } },
+    });
+
+    const automatic = await generator.generate("flex-basis:auto", { minify: true, preflights: false });
+    const none = await generator.generate("flex-basis:none", { minify: true, preflights: false });
+    const contained = await generator.generate("flex-basis:contain", { minify: true, preflights: false });
+    const full = await generator.generate("flex-basis:full", { minify: true, preflights: false });
+
+    expect(automatic.getLayer("utilities")).toEqual(".flex-basis\\:auto{flex-basis:auto;}");
+    expect(none.getLayer("utilities")).toEqual("");
+    expect(contained.getLayer("utilities")).toEqual(".flex-basis\\:contain{flex-basis:contain;}");
+    expect(full.getLayer("utilities")).toEqual(".flex-basis\\:full{flex-basis:100%;}");
+  });
 });

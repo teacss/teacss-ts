@@ -1,44 +1,56 @@
 import { cssNamedColors } from "@teacss/rule-helpers/constants";
 import type { CSSProperties, ReactNode } from "react";
 import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
-import { demoSampleGrid, LabeledSample } from "../_shared/DemoPrimitives";
+import { demoSampleGridClassName, LabeledSample } from "../_shared/DemoPrimitives";
 import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
 import { groupPaletteRows } from "../_shared/PaletteReference";
 import { type RuleReferenceGroup } from "../_shared/RuleTokenGallery";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
-import { globalKeywordValues, isGlobalKeywordValue, referenceRows, tokenValueFromClassName, withAdditionalRows } from "../_shared/tokenReferenceRows";
+import { isGlobalKeywordValue, referenceRows, rowsByValue, tokenValueFromClassName } from "../_shared/tokenReferenceRows";
 import tables from "../_vocab/tables.generated.json";
 
-const swatch = { width: 220, height: 64, display: "grid", placeItems: "center", color: "#fff", fontFamily: "ui-monospace, monospace" } as const;
+const swatchClassName = "box-sizing:border d:grid place-items:center font-family:mono";
 const backgroundsTable = tables.backgrounds as GeneratedVocabTable;
 
-// A small dotted source image, used to show how repeat / position / size / origin
-// reshape one tile. Transparent gaps let the box surface show through.
+type DynamicBackgroundAssetStyle = Pick<CSSProperties, "backgroundImage">;
+
+// A small dotted source image used to show repeat behavior. Transparent gaps
+// let the box surface show through.
 const dot = {
   backgroundImage: "radial-gradient(circle at center, #0f766e 0 6px, transparent 6px)",
-  backgroundSize: "28px 28px",
 } as const;
-// A single decorative tile (no repeat), used for position / size demos.
+// A decorative gradient used where intrinsic image dimensions are not the subject.
 const photo = { backgroundImage: "linear-gradient(135deg,#0f766e,#22d3ee,#facc15)" } as const;
-const dark = { backgroundColor: "#1e1b4b" } as const;
+const intrinsicBackgroundSourceUrl = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="120" height="60" viewBox="0 0 120 60" preserveAspectRatio="none"><rect width="120" height="60" fill="#0f172a"/><path fill="#14b8a6" d="M0 0h72v22H0z"/><path fill="#facc15" d="M0 22h38v38H0z"/><circle cx="94" cy="38" r="18" fill="#ec4899"/><path fill="#fff" d="m86 38 8-12 8 12-8 12z"/></svg>')}`;
+const intrinsicBackgroundImage = `url("${intrinsicBackgroundSourceUrl}")`;
+const intrinsicPhoto = { backgroundImage: intrinsicBackgroundImage } as const;
 
 type BackgroundSample = {
   className: string;
   sampleClassName?: string;
   children?: ReactNode;
-  style?: CSSProperties;
+  style?: DynamicBackgroundAssetStyle;
 };
 
-function BackgroundSamples({ samples, sampleStyle = swatch }: { samples: readonly BackgroundSample[]; sampleStyle?: CSSProperties }) {
+function BackgroundSamples({ samples, sampleSurfaceClassName, sampleStyle }: { samples: readonly BackgroundSample[]; sampleSurfaceClassName?: string; sampleStyle?: DynamicBackgroundAssetStyle }) {
   return (
-    <div style={demoSampleGrid}>
-      {samples.map((sample) => (
-        <LabeledSample key={sample.className} label={sample.className}>
-          <div className={sample.sampleClassName ?? sample.className} style={{ ...sampleStyle, ...sample.style }}>
-            {sample.children ?? tokenValueFromClassName(sample.className)}
-          </div>
-        </LabeledSample>
-      ))}
+    <div className={demoSampleGridClassName}>
+      {samples.map((sample) => {
+        const style = { ...sampleStyle, ...sample.style };
+        const intrinsicFixture = style.backgroundImage === intrinsicBackgroundImage;
+        return (
+          <LabeledSample key={sample.className} label={sample.className}>
+            <div
+              className={`${swatchClassName}${sampleSurfaceClassName ? ` ${sampleSurfaceClassName}` : ""} ${sample.sampleClassName ?? sample.className}`}
+              style={style.backgroundImage ? style : undefined}
+              data-dynamic-asset-style={style.backgroundImage ? "" : undefined}
+              data-background-fixture={intrinsicFixture ? "intrinsic-asymmetric" : undefined}
+            >
+              {sample.children ?? tokenValueFromClassName(sample.className)}
+            </div>
+          </LabeledSample>
+        );
+      })}
     </div>
   );
 }
@@ -46,53 +58,71 @@ function BackgroundSamples({ samples, sampleStyle = swatch }: { samples: readonl
 function backgroundGuidance(property: string, value: string, className: string) {
   const cascade = cascadeGuidance(property, value);
   if (cascade) return cascade;
+  if (value.startsWith("$")) {
+    const variableName = value.slice(1).split("|", 1)[0].split("/", 1)[0];
+    const fallbackGuidance = value.includes("|") ? " with the authored fallback" : "";
+    const opacityGuidance = value.includes("/") ? " and applies the authored opacity suffix" : "";
+    return `Reads ${property} from the ${variableName} CSS variable${fallbackGuidance}${opacityGuidance}.`;
+  }
+
+  const arbitraryEnd = value.startsWith("[") ? value.lastIndexOf("]") : -1;
+  const arbitraryValue = arbitraryEnd > 0 ? value.slice(1, arbitraryEnd).replaceAll("_", " ") : undefined;
+  const arbitrarySuffix = arbitraryEnd > 0 ? value.slice(arbitraryEnd + 1) : "";
+  const normalizedValue = arbitraryValue ?? value;
 
   if (property === "background-color") {
     if (value === "transparent") return "Makes the background transparent while the element keeps its layout box.";
     if (value === "current") return "Uses currentColor, so the background follows the element's text color.";
     if (value === "black" || value === "white") return `Uses literal ${value} for the background fill.`;
+    if (arbitraryValue != null) {
+      const opacityGuidance = arbitrarySuffix.startsWith("/") ? ` and applies the authored ${arbitrarySuffix.slice(1)}% opacity suffix` : "";
+      return `Uses the arbitrary CSS color ${arbitraryValue}${opacityGuidance} as the background fill.`;
+    }
+    if (value.includes("/")) return `Applies the authored opacity suffix to ${value.slice(0, value.lastIndexOf("/"))}.`;
     return `Uses the ${value} palette color as the solid background fill.`;
   }
 
-  if (property === "background-image") return "Clears the background image layer; background-color can still paint behind it.";
+  if (property === "background-image") return normalizedValue === "none" ? "Clears the background image layer; background-color can still paint behind it." : `Uses ${normalizedValue} as the background image.`;
 
   if (property === "background-repeat") {
-    if (value === "repeat" || value === "both") return "Tiles the image on both axes.";
-    if (value === "repeat-x" || value === "x") return "Repeats the image only across the horizontal axis.";
-    if (value === "repeat-y" || value === "y") return "Repeats the image only down the vertical axis.";
-    if (value === "no-repeat" || value === "none") return "Disables image tiling; the image is drawn once.";
-    if (value === "space") return "Repeats whole tiles and distributes leftover space between them.";
-    if (value === "round") return "Repeats tiles and scales them so they fit without clipping.";
+    if (normalizedValue.includes(" ")) return `Uses the two-axis background-repeat pattern ${normalizedValue}.`;
+    if (normalizedValue === "repeat" || normalizedValue === "both") return "Tiles the image on both axes.";
+    if (normalizedValue === "repeat-x" || normalizedValue === "x") return "Repeats the image only across the horizontal axis.";
+    if (normalizedValue === "repeat-y" || normalizedValue === "y") return "Repeats the image only down the vertical axis.";
+    if (normalizedValue === "no-repeat" || normalizedValue === "none") return "Disables image tiling; the image is drawn once.";
+    if (normalizedValue === "space") return "Repeats whole tiles and distributes leftover space between them.";
+    if (normalizedValue === "round") return "Repeats tiles and scales them so they fit without clipping.";
   }
 
   if (property === "background-position") {
-    if (value === "center") return "Centers the image inside the background positioning area.";
-    if (value.includes("-")) return `Anchors the image to the ${value.replace("-", " ")} corner.`;
-    return `Anchors the image to the ${value} side of the background positioning area.`;
+    if (normalizedValue === "center") return "Centers the image inside the background positioning area.";
+    if (normalizedValue.includes("-")) return `Anchors the image to the ${normalizedValue.replace("-", " ")} corner.`;
+    return `Places the image at ${normalizedValue} within the background positioning area.`;
   }
 
   if (property === "background-size") {
-    if (value === "auto") return "Keeps the image at its natural size.";
-    if (value === "cover") return "Scales the image until the box is covered; extra image area may be cropped.";
-    if (value === "contain") return "Scales the image so the whole image fits inside the box.";
-    if (value === "full") return "Stretches the image to 100% of both box axes.";
+    if (normalizedValue === "auto") return "Keeps the image at its natural size.";
+    if (normalizedValue === "cover") return "Scales the image until the box is covered; extra image area may be cropped.";
+    if (normalizedValue === "contain") return "Scales the image so the whole image fits inside the box.";
+    if (normalizedValue === "full") return "Emits the single CSS size 100%, making the image width fill the positioning area while height remains auto.";
+    return `Sizes the background image to ${normalizedValue}.`;
   }
 
   if (property === "background-clip") {
-    if (value === "text") return "Clips the background to the glyph shapes; pair it with transparent text color.";
-    const box = value.endsWith("-box") ? value : `${value}-box`;
+    if (normalizedValue === "text") return "Clips the background to the glyph shapes; pair it with transparent text color.";
+    const box = normalizedValue.endsWith("-box") ? normalizedValue : `${normalizedValue}-box`;
     return `Stops background painting at the ${box.replace("-", " ")} edge.`;
   }
 
   if (property === "background-origin") {
-    const box = value.endsWith("-box") ? value : `${value}-box`;
+    const box = normalizedValue.endsWith("-box") ? normalizedValue : `${normalizedValue}-box`;
     return `Positions the background image from the ${box.replace("-", " ")} edge.`;
   }
 
   if (property === "background-attachment") {
-    if (value === "fixed") return "Fixes the background to the viewport while the element scrolls over it.";
-    if (value === "local") return "Moves the background with the element's scrollable content.";
-    if (value === "scroll") return "Keeps the background attached to the element box as page content scrolls.";
+    if (normalizedValue === "fixed") return "Fixes the background to the viewport while the element scrolls over it.";
+    if (normalizedValue === "local") return "Moves the background with the element's scrollable content.";
+    if (normalizedValue === "scroll") return "Keeps the background attached to the element box as page content scrolls.";
   }
 
   return `Uses ${className} to set ${property} to ${value}.`;
@@ -110,12 +140,8 @@ const backgroundSizeGuidanceRows = rowsForGeneratedGuidance(backgroundsTable, "b
 const backgroundColorPaletteGroups = groupPaletteRows(backgroundColorGuidanceRows);
 const checkerboardBackground =
   "linear-gradient(45deg,var(--demo-checker-color,#e4e4e7) 25%,transparent 25%),linear-gradient(-45deg,var(--demo-checker-color,#e4e4e7) 25%,transparent 25%),linear-gradient(45deg,transparent 75%,var(--demo-checker-color,#e4e4e7) 75%),linear-gradient(-45deg,transparent 75%,var(--demo-checker-color,#e4e4e7) 75%)";
-const transparentSampleStyle: CSSProperties = {
-  color: "var(--demo-transparent-text,#18181b)",
-  textShadow: "var(--demo-transparent-text-shadow,none)",
+const transparentSampleStyle: DynamicBackgroundAssetStyle = {
   backgroundImage: checkerboardBackground,
-  backgroundPosition: "0 0,0 8px,8px -8px,-8px 0",
-  backgroundSize: "16px 16px",
 };
 
 function backgroundColorInputRow(value: string, cssValue: string, guidance: ReactNode): GeneratedGuidanceRow {
@@ -127,40 +153,16 @@ function backgroundColorInputRow(value: string, cssValue: string, guidance: Reac
   };
 }
 
-function backgroundInputRow(prefix: string, property: string, value: string, cssValue: string, guidance: ReactNode): GeneratedGuidanceRow {
-  return {
-    className: `${prefix}:${value}`,
-    css: `${property}:${cssValue};`,
-    guidance,
-    value,
-  };
-}
-
-function backgroundCssVariableFormRow(prefix: string, property: string) {
-  return backgroundInputRow(prefix, property, "$value", "var(--value)", `Reads a value-side CSS variable for ${property}.`);
-}
-
-const backgroundColorInputFormRows: GeneratedGuidanceRow[] = [
-  backgroundColorInputRow("#fff", "#fff", "Passes a raw hex color through unchanged."),
-  backgroundColorInputRow("rgb(0,0,0)", "rgb(0,0,0)", "Passes a raw CSS color function through unchanged."),
-  backgroundColorInputRow("[lab(50%_40_59.5)]", "lab(50% 40 59.5)", "Uses a bracketed arbitrary color; underscores become spaces inside the CSS value."),
-  backgroundColorInputRow("$value", "var(--value)", "Reads a value-side CSS variable without applying palette namespaces."),
-  backgroundColorInputRow("$value|white", "var(--value, white)", "Reads a CSS variable and falls back to white when the variable is unset."),
-  backgroundColorInputRow("$value|rgb(0,0,0)", "var(--value, rgb(0,0,0))", "Reads a CSS variable with a fallback that can be a complete CSS color function."),
-  backgroundColorInputRow("red-500/50", "color-mix(in oklab, var(--color-red-500) 50%, transparent)", "Applies TeaCSS opacity syntax to a palette color."),
-  backgroundColorInputRow("current/50", "color-mix(in oklab, currentColor 50%, transparent)", "Applies TeaCSS opacity syntax to currentColor."),
-  backgroundColorInputRow("$value/50", "color-mix(in oklab, var(--value) 50%, transparent)", "Applies TeaCSS opacity syntax to a CSS variable color."),
-  backgroundColorInputRow("[#abc]/30", "color-mix(in oklab, #abc 30%, transparent)", "Applies TeaCSS opacity syntax to a bracketed arbitrary color."),
-];
-
+const backgroundColorCssKeywordValues = new Set(["transparent", "current", "black", "white"]);
+const backgroundColorInputFormRows = backgroundColorPaletteGroups.special.filter((row) => !backgroundColorCssKeywordValues.has(row.value) && !isGlobalKeywordValue(row.value));
 const backgroundColorCssKeywordRows: GeneratedGuidanceRow[] = [
-  ...backgroundColorPaletteGroups.special,
+  ...backgroundColorPaletteGroups.special.filter((row) => backgroundColorCssKeywordValues.has(row.value)),
   ...Array.from(cssNamedColors)
-    .filter((value) => !backgroundColorPaletteGroups.special.some((row) => row.value === value))
+    .filter((value) => !backgroundColorCssKeywordValues.has(value))
     .map((value) => backgroundColorInputRow(value, value, `Passes the CSS ${value} color keyword through as a raw background-color value.`)),
 ];
 
-const backgroundColorGlobalKeywordRows: GeneratedGuidanceRow[] = globalKeywordValues.map((value) => backgroundColorInputRow(value, value, cascadeGuidance("background-color", value)));
+const backgroundColorGlobalKeywordRows = backgroundColorGuidanceRows.filter((row) => isGlobalKeywordValue(row.value));
 const backgroundColorSourceHint = "bg-color:black bg-color:white";
 
 const backgroundColorExamplesNote = "Each example focuses on one authoring form: theme palette colors, opacity, CSS variables, raw CSS colors, arbitrary values, and special color behavior.";
@@ -195,7 +197,7 @@ function BackgroundColorTokenReference() {
 }
 
 function BackgroundColorExamplesSection() {
-  return <CoreExampleGroups groups={backgroundColorExampleGroups} listAttribute="data-bgcolor-example-list" renderSamples={(group) => <BackgroundSamples samples={group.samples} />} rowAttribute="data-bgcolor-example-row" sourceHint={backgroundColorSourceHint} />;
+  return <CoreExampleGroups groups={backgroundColorExampleGroups} listAttribute="data-bgcolor-example-list" renderSamples={(group) => <BackgroundSamples samples={group.samples} sampleSurfaceClassName="w:[220px] h:[64px]" />} rowAttribute="data-bgcolor-example-row" sourceHint={backgroundColorSourceHint} />;
 }
 
 function BackgroundColorSection() {
@@ -203,26 +205,24 @@ function BackgroundColorSection() {
 }
 
 const backgroundColorSamples = [
-  { className: "bg-color:blue-500", sampleClassName: "bg-color:blue-500", children: "palette", style: { color: "var(--demo-on-palette-fill,#18181b)" } },
-  { className: "bg-color:teal-500", sampleClassName: "bg-color:teal-500", children: "palette", style: { color: "var(--demo-on-palette-fill,#18181b)" } },
-  { className: "bg-color:blue-500/50", sampleClassName: "bg-color:blue-500/50", children: "50% alpha", style: { color: "var(--demo-on-soft-fill,#1e1b4b)" } },
+  { className: "bg-color:blue-500", sampleClassName: "bg-color:blue-500 text-color:$demo-on-palette-fill|#18181b", children: "palette" },
+  { className: "bg-color:teal-500", sampleClassName: "bg-color:teal-500 text-color:$demo-on-palette-fill|#18181b", children: "palette" },
+  { className: "bg-color:blue-500/50", sampleClassName: "bg-color:blue-500/50 text-color:$demo-on-soft-fill|#1e1b4b", children: "50% alpha" },
   {
     className: "bg-color:$surface|white",
-    sampleClassName: "bg-color:$surface|white",
+    sampleClassName: "bg-color:$surface|white text-color:#18181b outline:[1px_solid_color-mix(in_oklab,currentColor_18%,transparent)]",
     children: "var fallback",
-    style: { color: "#18181b", outline: "1px solid color-mix(in oklab, currentColor 18%, transparent)" },
   },
   {
     className: "bg-color:transparent",
-    sampleClassName: "bg-color:transparent",
+    sampleClassName: "bg-color:transparent text-color:$demo-transparent-text|#18181b text-shadow:$demo-transparent-text-shadow|none bg-position:[0_0,_0_8px,_8px_-8px,_-8px_0] bg-size:[16px_16px]",
     children: "transparent",
     style: transparentSampleStyle,
   },
   {
     className: "bg-color:current",
-    sampleClassName: "bg-color:current",
-    children: <span style={{ color: "#fff" }}>currentColor</span>,
-    style: { color: "#0f766e" },
+    sampleClassName: "bg-color:current text-color:#0f766e",
+    children: <span className="text-color:white">currentColor</span>,
   },
 ] as const;
 
@@ -239,9 +239,8 @@ const backgroundColorExampleGroups: readonly CoreExampleGroup<BackgroundSample>[
       backgroundColorSamples[2],
       {
         className: "bg-color:[#abc]/30",
-        sampleClassName: "bg-color:[#abc]/30",
+        sampleClassName: "bg-color:[#abc]/30 text-color:$demo-on-soft-fill|#1e1b4b",
         children: "30% alpha",
-        style: { color: "var(--demo-on-soft-fill,#1e1b4b)" },
       },
     ],
   },
@@ -256,15 +255,13 @@ const backgroundColorExampleGroups: readonly CoreExampleGroup<BackgroundSample>[
     samples: [
       {
         className: "bg-color:red",
-        sampleClassName: "bg-color:red",
+        sampleClassName: "bg-color:red text-color:white",
         children: "named color",
-        style: { backgroundColor: "red" },
       },
       {
         className: "bg-color:rgb(0,0,0)",
-        sampleClassName: "bg-color:rgb(0,0,0)",
+        sampleClassName: "bg-color:rgb(0,0,0) text-color:white",
         children: "color fn",
-        style: { backgroundColor: "rgb(0,0,0)" },
       },
     ],
   },
@@ -274,9 +271,8 @@ const backgroundColorExampleGroups: readonly CoreExampleGroup<BackgroundSample>[
     samples: [
       {
         className: "bg-color:[lab(50%_40_59.5)]",
-        sampleClassName: "bg-color:[lab(50%_40_59.5)]",
+        sampleClassName: "bg-color:[lab(50%_40_59.5)] text-color:white",
         children: "arbitrary",
-        style: { color: "#fff" },
       },
     ],
   },
@@ -327,11 +323,8 @@ const backgroundRepeatExamplesNote = "Each example shows how the same source ima
 const backgroundRepeatReferenceNote = "CSS keywords, TeaCSS-supported forms, and global keywords for background-repeat.";
 const backgroundRepeatCssKeywordValues = new Set(["repeat", "repeat-x", "repeat-y", "no-repeat", "space", "round"]);
 const backgroundRepeatCssKeywordRows = backgroundRepeatGuidanceRows.filter((row) => backgroundRepeatCssKeywordValues.has(row.value));
-const backgroundRepeatSupportedFormRows: GeneratedGuidanceRow[] = withAdditionalRows(
-  backgroundRepeatGuidanceRows.filter((row) => !backgroundRepeatCssKeywordValues.has(row.value)),
-  [backgroundInputRow("bg-repeat", "background-repeat", "[repeat_space]", "repeat space", "Uses bracket syntax for a two-value background-repeat pattern."), backgroundCssVariableFormRow("bg-repeat", "background-repeat")],
-);
-const backgroundRepeatGlobalKeywordRows: GeneratedGuidanceRow[] = globalKeywordValues.map((value) => backgroundInputRow("bg-repeat", "background-repeat", value, value, cascadeGuidance("background-repeat", value)));
+const backgroundRepeatSupportedFormRows = backgroundRepeatGuidanceRows.filter((row) => !backgroundRepeatCssKeywordValues.has(row.value) && !isGlobalKeywordValue(row.value));
+const backgroundRepeatGlobalKeywordRows = backgroundRepeatGuidanceRows.filter((row) => isGlobalKeywordValue(row.value));
 
 function BackgroundRepeatTokenReference() {
   const groups: RuleReferenceGroup[] = [
@@ -355,8 +348,8 @@ function BackgroundRepeatTokenReference() {
   return <TokenReferenceGroups anchorPrefix="bg-repeat" groups={groups} />;
 }
 
-function BackgroundRepeatSection({ sampleStyle }: { sampleStyle: CSSProperties }) {
-  return <CoreExampleGroups groups={backgroundRepeatExampleGroups} listAttribute="data-bgrepeat-example-list" renderSamples={(group) => <BackgroundSamples samples={group.samples} sampleStyle={sampleStyle} />} rowAttribute="data-bgrepeat-example-row" />;
+function BackgroundRepeatSection({ sampleSurfaceClassName, sampleStyle }: { sampleSurfaceClassName: string; sampleStyle: DynamicBackgroundAssetStyle }) {
+  return <CoreExampleGroups groups={backgroundRepeatExampleGroups} listAttribute="data-bgrepeat-example-list" renderSamples={(group) => <BackgroundSamples samples={group.samples} sampleSurfaceClassName={sampleSurfaceClassName} sampleStyle={sampleStyle} />} rowAttribute="data-bgrepeat-example-row" />;
 }
 
 const backgroundPositionSamples = [
@@ -398,15 +391,7 @@ const backgroundPositionExamplesNote = "Each example anchors the same non-repeat
 const backgroundPositionReferenceNote = "CSS keywords, TeaCSS-supported forms, and global keywords for background-position.";
 const backgroundPositionCssKeywordValues = new Set(["top", "bottom", "left", "right", "center"]);
 const backgroundPositionCssKeywordRows = backgroundPositionGuidanceRows.filter((row) => backgroundPositionCssKeywordValues.has(row.value));
-const backgroundPositionSupportedFormRows: GeneratedGuidanceRow[] = withAdditionalRows(
-  backgroundPositionGuidanceRows.filter((row) => !backgroundPositionCssKeywordValues.has(row.value) && !isGlobalKeywordValue(row.value)),
-  [
-    backgroundInputRow("bg-position", "background-position", "50%", "50%", "Uses a percentage value for the background position."),
-    backgroundInputRow("bg-position", "background-position", "10px", "10px", "Uses a CSS length value for the background position."),
-    backgroundInputRow("bg-position", "background-position", "[10px_20px]", "10px 20px", "Uses bracket syntax for a two-axis background position."),
-    backgroundCssVariableFormRow("bg-position", "background-position"),
-  ],
-);
+const backgroundPositionSupportedFormRows = backgroundPositionGuidanceRows.filter((row) => !backgroundPositionCssKeywordValues.has(row.value) && !isGlobalKeywordValue(row.value));
 const backgroundPositionGlobalKeywordRows = backgroundPositionGuidanceRows.filter((row) => isGlobalKeywordValue(row.value));
 
 function BackgroundPositionTokenReference() {
@@ -431,8 +416,8 @@ function BackgroundPositionTokenReference() {
   return <TokenReferenceGroups anchorPrefix="bg-position" groups={groups} />;
 }
 
-function BackgroundPositionSection({ sampleStyle }: { sampleStyle: CSSProperties }) {
-  return <CoreExampleGroups groups={backgroundPositionExampleGroups} listAttribute="data-bgposition-example-list" renderSamples={(group) => <BackgroundSamples samples={group.samples} sampleStyle={sampleStyle} />} rowAttribute="data-bgposition-example-row" />;
+function BackgroundPositionSection({ sampleSurfaceClassName, sampleStyle }: { sampleSurfaceClassName: string; sampleStyle: DynamicBackgroundAssetStyle }) {
+  return <CoreExampleGroups groups={backgroundPositionExampleGroups} listAttribute="data-bgposition-example-list" renderSamples={(group) => <BackgroundSamples samples={group.samples} sampleSurfaceClassName={sampleSurfaceClassName} sampleStyle={sampleStyle} />} rowAttribute="data-bgposition-example-row" />;
 }
 
 const backgroundSizeSamples = [
@@ -440,6 +425,7 @@ const backgroundSizeSamples = [
   { className: "bg-size:cover", sampleClassName: "bg-size:cover" },
   { className: "bg-size:contain", sampleClassName: "bg-size:contain" },
   { className: "bg-size:full", sampleClassName: "bg-size:full" },
+  { className: "bg-size:[100%_100%]", sampleClassName: "bg-size:[100%_100%]" },
 ] as const;
 
 const backgroundSizeExampleGroups: readonly CoreExampleGroup<BackgroundSample>[] = [
@@ -449,26 +435,18 @@ const backgroundSizeExampleGroups: readonly CoreExampleGroup<BackgroundSample>[]
     samples: backgroundSizeSamples.slice(0, 3),
   },
   {
-    title: "Two-axis stretch",
-    note: "full is the TeaCSS value for stretching the background image to 100% of both box axes.",
+    title: "One axis versus two",
+    note: "full emits background-size:100%. The image width fills the positioning area while the omitted height stays auto and preserves the intrinsic ratio, so it can coincide visually with cover in this wide box. The two-value arbitrary sample stretches width and height independently for contrast.",
     samples: backgroundSizeSamples.slice(3),
   },
 ] as const;
 
-const backgroundSizeExamplesNote = "Each example shows one sizing mode for the same background image: intrinsic, fitted, or stretched.";
+const backgroundSizeExamplesNote = "Each example shows one sizing mode for the same intrinsic image: natural size, fitted size, or the TeaCSS single-value 100% alias.";
 const backgroundSizeReferenceNote = "CSS keywords, TeaCSS-supported forms, and global keywords for background-size.";
-const backgroundSizeCssKeywordRows = backgroundSizeGuidanceRows.filter((row) => row.value !== "full" && !isGlobalKeywordValue(row.value));
-const backgroundSizeSupportedFormRows: GeneratedGuidanceRow[] = withAdditionalRows(
-  backgroundSizeGuidanceRows.filter((row) => row.value === "full"),
-  [
-    backgroundInputRow("bg-size", "background-size", "50%", "50%", "Uses a percentage value for background-size."),
-    backgroundInputRow("bg-size", "background-size", "100px", "100px", "Uses a CSS length value for background-size."),
-    backgroundInputRow("bg-size", "background-size", "[200px]", "200px", "Uses bracket syntax for an arbitrary single-axis size."),
-    backgroundInputRow("bg-size", "background-size", "[50%_auto]", "50% auto", "Uses bracket syntax for a two-axis background-size value."),
-    backgroundCssVariableFormRow("bg-size", "background-size"),
-  ],
-);
-const backgroundSizeGlobalKeywordRows: GeneratedGuidanceRow[] = globalKeywordValues.map((value) => backgroundInputRow("bg-size", "background-size", value, value, cascadeGuidance("background-size", value)));
+const backgroundSizeCssKeywordValues = new Set(["auto", "cover", "contain"]);
+const backgroundSizeCssKeywordRows = backgroundSizeGuidanceRows.filter((row) => backgroundSizeCssKeywordValues.has(row.value));
+const backgroundSizeSupportedFormRows = backgroundSizeGuidanceRows.filter((row) => !backgroundSizeCssKeywordValues.has(row.value) && !isGlobalKeywordValue(row.value));
+const backgroundSizeGlobalKeywordRows = backgroundSizeGuidanceRows.filter((row) => isGlobalKeywordValue(row.value));
 
 function BackgroundSizeTokenReference() {
   const groups: RuleReferenceGroup[] = [
@@ -492,33 +470,24 @@ function BackgroundSizeTokenReference() {
   return <TokenReferenceGroups anchorPrefix="bg-size" groups={groups} />;
 }
 
-function BackgroundSizeSection({ sampleStyle }: { sampleStyle: CSSProperties }) {
-  return <CoreExampleGroups groups={backgroundSizeExampleGroups} listAttribute="data-bgsize-example-list" renderSamples={(group) => <BackgroundSamples samples={group.samples} sampleStyle={sampleStyle} />} rowAttribute="data-bgsize-example-row" />;
+function BackgroundSizeSection({ sampleSurfaceClassName, sampleStyle }: { sampleSurfaceClassName: string; sampleStyle: DynamicBackgroundAssetStyle }) {
+  return <CoreExampleGroups groups={backgroundSizeExampleGroups} listAttribute="data-bgsize-example-list" renderSamples={(group) => <BackgroundSamples samples={group.samples} sampleSurfaceClassName={sampleSurfaceClassName} sampleStyle={sampleStyle} />} rowAttribute="data-bgsize-example-row" />;
 }
 
+const backgroundClipBoxClassName = "w:[188px] h:[72px] p:[12px] border-width:[8px] border-style:dashed border-color:[rgba(255,255,255,0.5)] text-color:white";
 const backgroundClipSamples = [
-  { className: "bg-clip:border-box", sampleClassName: "bg-clip:border-box" },
-  { className: "bg-clip:padding-box", sampleClassName: "bg-clip:padding-box" },
-  { className: "bg-clip:content-box", sampleClassName: "bg-clip:content-box" },
-  { className: "bg-clip:border", sampleClassName: "bg-clip:border" },
-  { className: "bg-clip:padding", sampleClassName: "bg-clip:padding" },
-  { className: "bg-clip:content", sampleClassName: "bg-clip:content" },
+  { className: "bg-clip:border-box", sampleClassName: `bg-clip:border-box ${backgroundClipBoxClassName}` },
+  { className: "bg-clip:padding-box", sampleClassName: `bg-clip:padding-box ${backgroundClipBoxClassName}` },
+  { className: "bg-clip:content-box", sampleClassName: `bg-clip:content-box ${backgroundClipBoxClassName}` },
+  { className: "bg-clip:border", sampleClassName: `bg-clip:border ${backgroundClipBoxClassName}` },
+  { className: "bg-clip:padding", sampleClassName: `bg-clip:padding ${backgroundClipBoxClassName}` },
+  { className: "bg-clip:content", sampleClassName: `bg-clip:content ${backgroundClipBoxClassName}` },
   {
     className: "bg-clip:text",
-    sampleClassName: "bg-clip:text",
+    sampleClassName: "bg-clip:text w:[188px] h:[72px] p:0 border-width:0 text-color:transparent font-size:[46px] font-weight:800 line-height:1 bg-size:[100%_100%]",
     children: "text",
     style: {
-      width: 188,
-      height: 72,
-      padding: 0,
-      border: 0,
-      boxSizing: "border-box",
-      color: "transparent",
       backgroundImage: "linear-gradient(90deg,#0f766e,#ec4899)",
-      backgroundSize: "100% 100%",
-      fontSize: 46,
-      fontWeight: 800,
-      lineHeight: 1,
     },
   },
 ] as const;
@@ -545,11 +514,8 @@ const backgroundClipExamplesNote = "Each example shows where the background pain
 const backgroundClipReferenceNote = "CSS keywords, TeaCSS-supported forms, and global keywords for background-clip.";
 const backgroundClipCssKeywordValues = new Set(["border-box", "padding-box", "content-box", "text"]);
 const backgroundClipCssKeywordRows = backgroundClipGuidanceRows.filter((row) => backgroundClipCssKeywordValues.has(row.value));
-const backgroundClipSupportedFormRows: GeneratedGuidanceRow[] = withAdditionalRows(
-  backgroundClipGuidanceRows.filter((row) => !backgroundClipCssKeywordValues.has(row.value)),
-  [backgroundInputRow("bg-clip", "background-clip", "[text]", "text", "Uses bracket syntax for an arbitrary background-clip value."), backgroundCssVariableFormRow("bg-clip", "background-clip")],
-);
-const backgroundClipGlobalKeywordRows: GeneratedGuidanceRow[] = globalKeywordValues.map((value) => backgroundInputRow("bg-clip", "background-clip", value, value, cascadeGuidance("background-clip", value)));
+const backgroundClipSupportedFormRows = backgroundClipGuidanceRows.filter((row) => !backgroundClipCssKeywordValues.has(row.value) && !isGlobalKeywordValue(row.value));
+const backgroundClipGlobalKeywordRows = backgroundClipGuidanceRows.filter((row) => isGlobalKeywordValue(row.value));
 
 function BackgroundClipTokenReference() {
   const groups: RuleReferenceGroup[] = [
@@ -573,7 +539,7 @@ function BackgroundClipTokenReference() {
   return <TokenReferenceGroups anchorPrefix="bg-clip" groups={groups} />;
 }
 
-function BackgroundClipSection({ sampleStyle }: { sampleStyle: CSSProperties }) {
+function BackgroundClipSection({ sampleStyle }: { sampleStyle: DynamicBackgroundAssetStyle }) {
   return <CoreExampleGroups groups={backgroundClipExampleGroups} listAttribute="data-bgclip-example-list" renderSamples={(group) => <BackgroundSamples samples={group.samples} sampleStyle={sampleStyle} />} rowAttribute="data-bgclip-example-row" />;
 }
 
@@ -603,11 +569,8 @@ const backgroundOriginExamplesNote = "Each example shows which box edge the back
 const backgroundOriginReferenceNote = "CSS keywords, TeaCSS-supported forms, and global keywords for background-origin.";
 const backgroundOriginCssKeywordValues = new Set(["border-box", "padding-box", "content-box"]);
 const backgroundOriginCssKeywordRows = backgroundOriginGuidanceRows.filter((row) => backgroundOriginCssKeywordValues.has(row.value));
-const backgroundOriginSupportedFormRows: GeneratedGuidanceRow[] = withAdditionalRows(
-  backgroundOriginGuidanceRows.filter((row) => !backgroundOriginCssKeywordValues.has(row.value)),
-  [backgroundInputRow("bg-origin", "background-origin", "[content-box]", "content-box", "Uses bracket syntax for an arbitrary background-origin value."), backgroundCssVariableFormRow("bg-origin", "background-origin")],
-);
-const backgroundOriginGlobalKeywordRows: GeneratedGuidanceRow[] = globalKeywordValues.map((value) => backgroundInputRow("bg-origin", "background-origin", value, value, cascadeGuidance("background-origin", value)));
+const backgroundOriginSupportedFormRows = backgroundOriginGuidanceRows.filter((row) => !backgroundOriginCssKeywordValues.has(row.value) && !isGlobalKeywordValue(row.value));
+const backgroundOriginGlobalKeywordRows = backgroundOriginGuidanceRows.filter((row) => isGlobalKeywordValue(row.value));
 
 function BackgroundOriginTokenReference() {
   const groups: RuleReferenceGroup[] = [
@@ -631,8 +594,8 @@ function BackgroundOriginTokenReference() {
   return <TokenReferenceGroups anchorPrefix="bg-origin" groups={groups} />;
 }
 
-function BackgroundOriginSection({ sampleStyle }: { sampleStyle: CSSProperties }) {
-  return <CoreExampleGroups groups={backgroundOriginExampleGroups} listAttribute="data-bgorigin-example-list" renderSamples={(group) => <BackgroundSamples samples={group.samples} sampleStyle={sampleStyle} />} rowAttribute="data-bgorigin-example-row" />;
+function BackgroundOriginSection({ sampleSurfaceClassName, sampleStyle }: { sampleSurfaceClassName: string; sampleStyle: DynamicBackgroundAssetStyle }) {
+  return <CoreExampleGroups groups={backgroundOriginExampleGroups} listAttribute="data-bgorigin-example-list" renderSamples={(group) => <BackgroundSamples samples={group.samples} sampleSurfaceClassName={sampleSurfaceClassName} sampleStyle={sampleStyle} />} rowAttribute="data-bgorigin-example-row" />;
 }
 
 const backgroundImageSamples = [
@@ -656,20 +619,16 @@ const backgroundImageExampleGroups: readonly CoreExampleGroup<BackgroundSample>[
 
 const backgroundImageExamplesNote = "Each example keeps the image value on the value side of bg-image:, including bracketed CSS image functions and the none reset.";
 const backgroundImageReferenceNote = "CSS keywords, TeaCSS-supported forms, and global keywords for background-image.";
-const backgroundImageSupportedFormRows: GeneratedGuidanceRow[] = [
-  backgroundCssVariableFormRow("bg-image", "background-image"),
-  backgroundInputRow("bg-image", "background-image", "[url(x.png)]", "url(x.png)", "Uses bracket syntax for a complete CSS url() image value."),
-  backgroundInputRow("bg-image", "background-image", "[linear-gradient(135deg,#0f766e,#ec4899)]", "linear-gradient(135deg,#0f766e,#ec4899)", "Uses bracket syntax for a complete CSS image function."),
-  backgroundInputRow("bg-image", "background-image", "[radial-gradient(circle,#0f766e,#22d3ee)]", "radial-gradient(circle,#0f766e,#22d3ee)", "Uses bracket syntax for a complete CSS image function."),
-];
-const backgroundImageGlobalKeywordRows: GeneratedGuidanceRow[] = globalKeywordValues.map((value) => backgroundInputRow("bg-image", "background-image", value, value, cascadeGuidance("background-image", value)));
+const backgroundImageCssKeywordRows = rowsByValue(backgroundImageGuidanceRows, ["none"]);
+const backgroundImageSupportedFormRows = backgroundImageGuidanceRows.filter((row) => !backgroundImageCssKeywordRows.includes(row) && !isGlobalKeywordValue(row.value));
+const backgroundImageGlobalKeywordRows = backgroundImageGuidanceRows.filter((row) => isGlobalKeywordValue(row.value));
 
 function BackgroundImageTokenReference() {
   const groups: RuleReferenceGroup[] = [
     {
       title: tokenReferenceTitles.cssKeywords,
       dataValue: "css-keywords",
-      rows: referenceRows(backgroundImageGuidanceRows),
+      rows: referenceRows(backgroundImageCssKeywordRows),
     },
     {
       title: tokenReferenceTitles.supportedForms,
@@ -687,13 +646,13 @@ function BackgroundImageTokenReference() {
 }
 
 function BackgroundImageSection() {
-  return <CoreExampleGroups groups={backgroundImageExampleGroups} listAttribute="data-bgimage-example-list" renderSamples={(group) => <BackgroundSamples samples={group.samples} />} rowAttribute="data-bgimage-example-row" />;
+  return <CoreExampleGroups groups={backgroundImageExampleGroups} listAttribute="data-bgimage-example-list" renderSamples={(group) => <BackgroundSamples samples={group.samples} sampleSurfaceClassName="w:[220px] h:[64px] text-color:white" />} rowAttribute="data-bgimage-example-row" />;
 }
 
 const backgroundAttachmentSamples = [
-  { className: "bg-attachment:fixed", sampleClassName: "bg-attachment:fixed bg-repeat:no-repeat", children: <div style={{ height: 240, padding: 8 }}>fixed to viewport while the scroll box moves</div> },
-  { className: "bg-attachment:local", sampleClassName: "bg-attachment:local bg-repeat:no-repeat", children: <div style={{ height: 240, padding: 8 }}>local scrolls with the inner content</div> },
-  { className: "bg-attachment:scroll", sampleClassName: "bg-attachment:scroll bg-repeat:no-repeat", children: <div style={{ height: 240, padding: 8 }}>scroll stays fixed to this element</div> },
+  { className: "bg-attachment:fixed", sampleClassName: "bg-attachment:fixed bg-repeat:no-repeat", children: <div className="h:[240px] p:2x">fixed to viewport while the scroll box moves</div> },
+  { className: "bg-attachment:local", sampleClassName: "bg-attachment:local bg-repeat:no-repeat", children: <div className="h:[240px] p:2x">local scrolls with the inner content</div> },
+  { className: "bg-attachment:scroll", sampleClassName: "bg-attachment:scroll bg-repeat:no-repeat", children: <div className="h:[240px] p:2x">scroll stays fixed to this element</div> },
 ] as const;
 
 const backgroundAttachmentExampleGroups = [
@@ -716,15 +675,17 @@ const backgroundAttachmentExampleGroups = [
 
 const backgroundAttachmentExamplesNote = "Each example shows where the background image is anchored while the page or element scrolls.";
 const backgroundAttachmentReferenceNote = "CSS keywords, TeaCSS-supported forms, and global keywords for background-attachment.";
-const backgroundAttachmentSupportedFormRows: GeneratedGuidanceRow[] = [backgroundInputRow("bg-attachment", "background-attachment", "[fixed]", "fixed", "Uses bracket syntax for an arbitrary background-attachment value."), backgroundCssVariableFormRow("bg-attachment", "background-attachment")];
-const backgroundAttachmentGlobalKeywordRows: GeneratedGuidanceRow[] = globalKeywordValues.map((value) => backgroundInputRow("bg-attachment", "background-attachment", value, value, cascadeGuidance("background-attachment", value)));
+const backgroundAttachmentCssKeywordValues = new Set(["fixed", "local", "scroll"]);
+const backgroundAttachmentCssKeywordRows = backgroundAttachmentGuidanceRows.filter((row) => backgroundAttachmentCssKeywordValues.has(row.value));
+const backgroundAttachmentSupportedFormRows = backgroundAttachmentGuidanceRows.filter((row) => !backgroundAttachmentCssKeywordValues.has(row.value) && !isGlobalKeywordValue(row.value));
+const backgroundAttachmentGlobalKeywordRows = backgroundAttachmentGuidanceRows.filter((row) => isGlobalKeywordValue(row.value));
 
 function BackgroundAttachmentTokenReference() {
   const groups: RuleReferenceGroup[] = [
     {
       title: tokenReferenceTitles.cssKeywords,
       dataValue: "css-keywords",
-      rows: referenceRows(backgroundAttachmentGuidanceRows),
+      rows: referenceRows(backgroundAttachmentCssKeywordRows),
     },
     {
       title: tokenReferenceTitles.supportedForms,
@@ -741,8 +702,8 @@ function BackgroundAttachmentTokenReference() {
   return <TokenReferenceGroups anchorPrefix="bg-attachment" groups={groups} />;
 }
 
-function BackgroundAttachmentSection({ sampleStyle }: { sampleStyle: CSSProperties }) {
-  return <CoreExampleGroups groups={backgroundAttachmentExampleGroups} listAttribute="data-bgattachment-example-list" renderSamples={(group) => <BackgroundSamples samples={group.samples} sampleStyle={sampleStyle} />} rowAttribute="data-bgattachment-example-row" />;
+function BackgroundAttachmentSection({ sampleSurfaceClassName, sampleStyle }: { sampleSurfaceClassName: string; sampleStyle: DynamicBackgroundAssetStyle }) {
+  return <CoreExampleGroups groups={backgroundAttachmentExampleGroups} listAttribute="data-bgattachment-example-list" renderSamples={(group) => <BackgroundSamples samples={group.samples} sampleSurfaceClassName={sampleSurfaceClassName} sampleStyle={sampleStyle} />} rowAttribute="data-bgattachment-example-row" />;
 }
 
 // Per-property demos: each renders above its property's reference list,
@@ -763,49 +724,41 @@ export function BackgroundColorDemo() {
 }
 
 export function BackgroundRepeatDemo() {
-  const base = { ...swatch, ...dot, color: "#18181b", backgroundColor: "#f8fafc" } as const;
   return (
     <DemoCanvasWithReference title="background-repeat" intro="Controls how a single source image tiles across the box." examplesNote={backgroundRepeatExamplesNote} reference={<BackgroundRepeatTokenReference />} referenceNote={backgroundRepeatReferenceNote}>
-      <BackgroundRepeatSection sampleStyle={base} />
+      <BackgroundRepeatSection sampleSurfaceClassName="w:[220px] h:[64px] bg-size:[28px_28px] text-color:#18181b bg-color:#f8fafc" sampleStyle={dot} />
     </DemoCanvasWithReference>
   );
 }
 
 export function BackgroundPositionDemo() {
-  const base = { ...swatch, ...photo, backgroundRepeat: "no-repeat", backgroundSize: "72px auto" } as const;
   return (
     <DemoCanvasWithReference title="background-position" intro="Anchors a single (non-repeating) background image within the box." examplesNote={backgroundPositionExamplesNote} reference={<BackgroundPositionTokenReference />} referenceNote={backgroundPositionReferenceNote}>
-      <BackgroundPositionSection sampleStyle={base} />
+      <BackgroundPositionSection sampleSurfaceClassName="w:[220px] h:[64px] text-color:white bg-repeat:no-repeat bg-size:[96px_48px]" sampleStyle={intrinsicPhoto} />
     </DemoCanvasWithReference>
   );
 }
 
 export function BackgroundSizeDemo() {
-  const base = { ...swatch, ...dark, ...photo, backgroundRepeat: undefined } as const;
   return (
     <DemoCanvasWithReference title="background-size" intro="Scales the background image relative to the box." examplesNote={backgroundSizeExamplesNote} reference={<BackgroundSizeTokenReference />} referenceNote={backgroundSizeReferenceNote}>
-      <BackgroundSizeSection sampleStyle={base} />
+      <BackgroundSizeSection sampleSurfaceClassName="w:[220px] h:[64px] text-color:white bg-color:#1e1b4b bg-repeat:no-repeat bg-position:center" sampleStyle={intrinsicPhoto} />
     </DemoCanvasWithReference>
   );
 }
 
 export function BackgroundClipDemo() {
-  const fill = { ...photo, backgroundRepeat: "no-repeat" } as const;
   return (
     <DemoCanvasWithReference title="background-clip" intro="Limits how far the background paints toward the box edges." examplesNote={backgroundClipExamplesNote} reference={<BackgroundClipTokenReference />} referenceNote={backgroundClipReferenceNote}>
-      <BackgroundClipSection sampleStyle={{ ...swatch, ...fill, width: 188, height: 72, padding: 12, border: "8px dashed rgba(255,255,255,0.5)", boxSizing: "border-box" }} />
+      <BackgroundClipSection sampleStyle={photo} />
     </DemoCanvasWithReference>
   );
 }
 
 export function BackgroundOriginDemo() {
-  // A non-repeating image sized to one corner makes the positioning area visible.
-  // The same dashed border frames each box so the shift in origin reads clearly.
-  const frame = { ...swatch, width: 220, padding: 16, border: "8px dashed rgba(255,255,255,0.45)", backgroundClip: "border-box" } as const;
-  const tile = { ...photo, backgroundRepeat: "no-repeat", backgroundSize: "64px 64px" } as const;
   return (
     <DemoCanvasWithReference title="background-origin" intro="Sets which box edge the background image is positioned from." examplesNote={backgroundOriginExamplesNote} reference={<BackgroundOriginTokenReference />} referenceNote={backgroundOriginReferenceNote}>
-      <BackgroundOriginSection sampleStyle={{ ...frame, ...tile }} />
+      <BackgroundOriginSection sampleSurfaceClassName="w:[220px] h:[64px] text-color:white p:[16px] border-width:[8px] border-style:dashed border-color:[rgba(255,255,255,0.45)] bg-clip:border-box bg-repeat:no-repeat bg-size:[64px_64px]" sampleStyle={photo} />
     </DemoCanvasWithReference>
   );
 }
@@ -819,10 +772,9 @@ export function BackgroundImageDemo() {
 }
 
 export function BackgroundAttachmentDemo() {
-  const base = { ...swatch, ...photo, width: 260, height: 96, overflowY: "auto", backgroundSize: "260px auto" } as const;
   return (
     <DemoCanvasWithReference title="background-attachment" intro="Controls whether the background scrolls with content, with the element, or stays fixed." examplesNote={backgroundAttachmentExamplesNote} reference={<BackgroundAttachmentTokenReference />} referenceNote={backgroundAttachmentReferenceNote}>
-      <BackgroundAttachmentSection sampleStyle={base} />
+      <BackgroundAttachmentSection sampleSurfaceClassName="w:[260px] h:[96px] text-color:white overflow-y:auto bg-size:[260px_auto]" sampleStyle={photo} />
     </DemoCanvasWithReference>
   );
 }

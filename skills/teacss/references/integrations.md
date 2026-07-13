@@ -166,7 +166,7 @@ current dev server and is not a production dependency.
 ```ts
 import { cn } from "teacss";
 
-cn("p:4 flex", props.className);
+cn("p:4 d:flex", props.className);
 ```
 
 `cn` is a class merger. It preserves input order while dropping earlier tokens

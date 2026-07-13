@@ -11,6 +11,35 @@ describe("W3C display coverage", () => {
   });
 });
 
+describe("W3C coverage counter invariants", () => {
+  it("derives every group and top-level summary from row statuses", () => {
+    const totals = { supported: 0, planned: 0, unsupported: 0, pending: 0, total: 0 };
+
+    for (const group of w3cPropertyCoverageGroups) {
+      const supported = group.rows.filter((row) => row.teacss === "supported").length;
+      const planned = group.rows.filter((row) => row.teacss === "planned").length;
+      const unsupported = group.rows.filter((row) => row.teacss === "unsupported").length;
+      const pending = group.rows.filter((row) => row.teacss === "pending").length;
+
+      expect({ supported: group.supported, planned: group.planned, unsupported: group.unsupported, pending: group.pending, total: group.total }).toEqual({
+        supported,
+        planned,
+        unsupported,
+        pending,
+        total: group.rows.length,
+      });
+
+      totals.supported += supported;
+      totals.planned += planned;
+      totals.unsupported += unsupported;
+      totals.pending += pending;
+      totals.total += group.rows.length;
+    }
+
+    expect(w3cPropertyCoverageSummary).toEqual({ ...totals, groups: w3cPropertyCoverageGroups.length });
+  });
+});
+
 describe("current visual-effects specification links", () => {
   const groups: readonly W3cPropertyCoverageGroup[] = w3cPropertyCoverageGroups;
   const row = (property: string) => groups.flatMap((group) => group.rows).find((candidate) => candidate.property === property);
@@ -123,9 +152,9 @@ describe("W3C mask-border coverage", () => {
     expect(masking?.supported).toEqual(12);
     expect(masking?.planned).toEqual(0);
     expect(masking?.unsupported).toEqual(8);
-    expect(w3cPropertyCoverageSummary.supported).toEqual(592);
+    expect(w3cPropertyCoverageSummary.supported).toEqual(588);
     expect(w3cPropertyCoverageSummary.planned).toEqual(0);
-    expect(w3cPropertyCoverageSummary.unsupported).toEqual(131);
+    expect(w3cPropertyCoverageSummary.unsupported).toEqual(135);
   });
 });
 
@@ -214,6 +243,17 @@ describe("W3C completed planned property coverage", () => {
   });
 });
 
+describe("W3C flexbox coverage", () => {
+  it("routes the omitted flex-flow shorthand to its two longhands", () => {
+    const flexbox = w3cPropertyCoverageGroups.find((group) => group.module === "css-flexbox-1");
+    const flexFlow = flexbox?.rows.find((row) => row.property === "flex-flow");
+
+    expect(flexFlow?.teacss).toEqual("unsupported");
+    expect(flexFlow?.note.includes("`flex-direction:` and `flex-wrap:`")).toEqual(true);
+    expect(flexFlow?.note.includes("Use `flex:`")).toEqual(false);
+  });
+});
+
 describe("W3C coverage statistics", () => {
   it("records the font-synthesis shorthand as not provided", () => {
     const fonts = w3cPropertyCoverageGroups.find((group) => group.module === "css-fonts-4");
@@ -232,8 +272,8 @@ describe("W3C coverage statistics", () => {
     const multicol = w3cPropertyCoverageGroups.find((group) => group.module === "css-multicol-2");
     const speech = w3cPropertyCoverageGroups.find((group) => group.module === "css-speech-1");
 
-    expect(anchors?.supported).toEqual(10);
-    expect(anchors?.unsupported).toEqual(0);
+    expect(anchors?.supported).toEqual(8);
+    expect(anchors?.unsupported).toEqual(2);
     expect(gaps?.supported).toEqual(37);
     expect(gaps?.planned).toEqual(0);
     expect(gaps?.unsupported).toEqual(8);
@@ -246,9 +286,9 @@ describe("W3C coverage statistics", () => {
       groups: 84,
       pending: 0,
       planned: 0,
-      supported: 592,
+      supported: 588,
       total: 723,
-      unsupported: 131,
+      unsupported: 135,
     });
     expect(w3cPropertyCoverageGroups.reduce((sum, group) => sum + group.supported, 0)).toEqual(w3cPropertyCoverageSummary.supported);
     expect(w3cPropertyCoverageGroups.reduce((sum, group) => sum + group.planned, 0)).toEqual(w3cPropertyCoverageSummary.planned);

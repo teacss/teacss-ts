@@ -43,7 +43,7 @@ The basic shape of a TeaCSS class is:
 | Part | Role |
 | --- | --- |
 | `property:value` | A CSS-declaration-shaped utility, split on the first depth-0 `:`. |
-| `keyword` | A static utility with no `:`, such as `relative`, `border-box`, or `truncate`. |
+| `keyword` | A static utility with no `:`, such as `relative`, `border-box`, or `content-box`. |
 | `!` | An important marker after the value. |
 | `@cond` | The condition axis. Multiple conditions always mean AND. |
 | `()` / `[]` | Literal regions; their contents are not split by normal token syntax. |

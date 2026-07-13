@@ -2,11 +2,15 @@ import { Fragment, type ReactNode } from "react";
 import { type CssWideKeyword, cssWideKeywordGuidance, cssWideKeywords } from "../_shared/cssWideKeywords";
 import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
 import { demoSampleLabelClassName, LabeledSample, TokenLabel } from "../_shared/DemoPrimitives";
+import type { GeneratedVocabTable } from "../_shared/generatedGuidance";
 import { PositioningCanvas } from "../_shared/PositioningGuidance";
 import { type RuleGuidanceRow, type RuleReferenceGroup, type RuleReferenceSubgroup, type RuleTokenGroup, type RuleTokenRow, ruleFrameClassName } from "../_shared/RuleTokenGallery";
 import { type StandardGeneratedExampleGroup, standardGeneratedReferenceRow } from "../_shared/StandardGeneratedSections";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
 import { tokenGroupsByTokenValue, tokenValueFromClassName } from "../_shared/tokenReferenceRows";
+import tables from "../_vocab/tables.generated.json";
+
+const spacingTable = tables.spacing as GeneratedVocabTable;
 
 const innerClassName = "bg-color:[#0f766e] text-color:white p-y:1x p-x:2x";
 const previewSurfaceClassName = `${ruleFrameClassName} p:[14px] overflow:auto`;
@@ -24,26 +28,19 @@ const marginSampleTargetClassName = `${innerClassName} min-h:[32px] box-sizing:b
 const wrappingSamplesClassName = "d:flex flex-wrap:wrap gap:[10px] align-items:start min-w:0 max-w:full";
 const fourColumnSamplesClassName = "d:grid grid-columns:[repeat(4,minmax(0,1fr))] grid-columns:[repeat(auto-fit,minmax(min(100%,150px),1fr))]@max-[760px] gap:2x min-w:0 max-w:full";
 const containedSamplesClassName = "min-w:0 max-w:full";
-const paddingEdgeValues = ["1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x", "0", "$value", "[2px]"] as const;
 const marginValues = ["1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x", "0", "auto", "-1x", "-4", "-0.5", "$value", "[2px]", "$x|2px"] as const;
 const spaceThemeScaleValues = ["1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x"] as const;
 const spaceSupportedFormValues = ["$value", "[2px]", "reverse"] as const;
 const paddingThemeScaleValues = ["1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x"] as const;
-const paddingNumericScaleValues = ["0", "0.5", "1/2", "10"] as const;
-const paddingAbsoluteLengthValues = ["10px", "10pt", "10pc", "10in", "10cm", "10mm", "10rpx"] as const;
-const paddingFontRelativeLengthValues = ["10%", "10em", "10rem", "10ex", "10rex", "10ch", "10rch", "10cap", "10rcap", "10ic", "10ric", "10lh", "10rlh"] as const;
-const paddingViewportLengthValues = ["10vw", "10vh", "10vi", "10vb", "10vmin", "10vmax", "10svw", "10svh", "10svi", "10svb", "10svmin", "10svmax", "10lvw", "10lvh", "10lvi", "10lvb", "10lvmin", "10lvmax", "10dvw", "10dvh", "10dvi", "10dvb", "10dvmin", "10dvmax"] as const;
-const paddingContainerLengthValues = ["10cqw", "10cqh", "10cqi", "10cqb", "10cqmin", "10cqmax"] as const;
-const paddingVariableAndArbitraryValues = ["[--my-var]", "[2px]", "[2px_4px]", "[calc(1rem_+_2px)]", "$value", "$x|2px", "4!"] as const;
 const marginThemeScaleValues = ["1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x"] as const;
-const marginNumericScaleValues = paddingNumericScaleValues;
-const marginAbsoluteLengthValues = paddingAbsoluteLengthValues;
-const marginFontRelativeLengthValues = paddingFontRelativeLengthValues;
-const marginViewportLengthValues = paddingViewportLengthValues;
-const marginContainerLengthValues = paddingContainerLengthValues;
+const marginNumericScaleValues = ["0", "0.5", "1/2", "10"] as const;
+const marginAbsoluteLengthValues = ["10px", "10pt", "10pc", "10in", "10cm", "10mm", "10rpx"] as const;
+const marginFontRelativeLengthValues = ["10%", "10em", "10rem", "10ex", "10rex", "10ch", "10rch", "10cap", "10rcap", "10ic", "10ric", "10lh", "10rlh"] as const;
+const marginViewportLengthValues = ["10vw", "10vh", "10vi", "10vb", "10vmin", "10vmax", "10svw", "10svh", "10svi", "10svb", "10svmin", "10svmax", "10lvw", "10lvh", "10lvi", "10lvb", "10lvmin", "10lvmax", "10dvw", "10dvh", "10dvi", "10dvb", "10dvmin", "10dvmax"] as const;
+const marginContainerLengthValues = ["10cqw", "10cqh", "10cqi", "10cqb", "10cqmin", "10cqmax"] as const;
 const marginCssKeywordValues = ["auto"] as const;
 const marginNegativeValues = ["-1x", "-4", "-0.5"] as const;
-const marginVariableAndArbitraryValues = paddingVariableAndArbitraryValues;
+const marginVariableAndArbitraryValues = ["[--my-var]", "[2px]", "[2px_4px]", "[calc(1rem_+_2px)]", "$value", "$x|2px", "4!"] as const;
 const allSidesMarginReferenceValues = [
   ...marginThemeScaleValues,
   ...marginNumericScaleValues,
@@ -60,6 +57,12 @@ const physicalPaddingGroups = [
   { title: "p-r", prefix: "p-r", property: "padding-right" },
   { title: "p-b", prefix: "p-b", property: "padding-bottom" },
   { title: "p-l", prefix: "p-l", property: "padding-left" },
+] as const;
+const axisPaddingGroups = [
+  { title: "p-x", prefix: "p-x" },
+  { title: "p-y", prefix: "p-y" },
+  { title: "p-a", prefix: "p-a" },
+  { title: "p-c", prefix: "p-c" },
 ] as const;
 const logicalInlinePaddingGroups = [
   { title: "p-s", prefix: "p-s", property: "padding-inline-start" },
@@ -83,129 +86,6 @@ const logicalBlockMarginGroups = [
   { title: "m-u", prefix: "m-u", property: "margin-block-start" },
   { title: "m-n", prefix: "m-n", property: "margin-block-end" },
 ] as const;
-const allSidesPaddingRows = [
-  { className: "p:1x", css: "padding:var(--spacing-1x);" },
-  { className: "p:2x", css: "padding:var(--spacing-2x);" },
-  { className: "p:3x", css: "padding:var(--spacing-3x);" },
-  { className: "p:4x", css: "padding:var(--spacing-4x);" },
-  { className: "p:5x", css: "padding:var(--spacing-5x);" },
-  { className: "p:6x", css: "padding:var(--spacing-6x);" },
-  { className: "p:7x", css: "padding:var(--spacing-7x);" },
-  { className: "p:8x", css: "padding:var(--spacing-8x);" },
-  { className: "p:9x", css: "padding:var(--spacing-9x);" },
-  { className: "p:0", css: "padding:0;" },
-  { className: "p:0.5", css: "padding:calc(var(--spacing) * 0.5);" },
-  { className: "p:1/2", css: "padding:calc(var(--spacing) * 0.5);" },
-  { className: "p:10", css: "padding:calc(var(--spacing) * 10);" },
-  { className: "p:10px", css: "padding:10px;" },
-  { className: "p:10pt", css: "padding:10pt;" },
-  { className: "p:10pc", css: "padding:10pc;" },
-  { className: "p:10in", css: "padding:10in;" },
-  { className: "p:10cm", css: "padding:10cm;" },
-  { className: "p:10mm", css: "padding:10mm;" },
-  { className: "p:10rpx", css: "padding:10rpx;" },
-  { className: "p:10%", css: "padding:10%;" },
-  { className: "p:10em", css: "padding:10em;" },
-  { className: "p:10rem", css: "padding:10rem;" },
-  { className: "p:10ex", css: "padding:10ex;" },
-  { className: "p:10rex", css: "padding:10rex;" },
-  { className: "p:10ch", css: "padding:10ch;" },
-  { className: "p:10rch", css: "padding:10rch;" },
-  { className: "p:10cap", css: "padding:10cap;" },
-  { className: "p:10rcap", css: "padding:10rcap;" },
-  { className: "p:10ic", css: "padding:10ic;" },
-  { className: "p:10ric", css: "padding:10ric;" },
-  { className: "p:10lh", css: "padding:10lh;" },
-  { className: "p:10rlh", css: "padding:10rlh;" },
-  { className: "p:10vw", css: "padding:10vw;" },
-  { className: "p:10vh", css: "padding:10vh;" },
-  { className: "p:10vi", css: "padding:10vi;" },
-  { className: "p:10vb", css: "padding:10vb;" },
-  { className: "p:10vmin", css: "padding:10vmin;" },
-  { className: "p:10vmax", css: "padding:10vmax;" },
-  { className: "p:10svw", css: "padding:10svw;" },
-  { className: "p:10svh", css: "padding:10svh;" },
-  { className: "p:10svi", css: "padding:10svi;" },
-  { className: "p:10svb", css: "padding:10svb;" },
-  { className: "p:10svmin", css: "padding:10svmin;" },
-  { className: "p:10svmax", css: "padding:10svmax;" },
-  { className: "p:10lvw", css: "padding:10lvw;" },
-  { className: "p:10lvh", css: "padding:10lvh;" },
-  { className: "p:10lvi", css: "padding:10lvi;" },
-  { className: "p:10lvb", css: "padding:10lvb;" },
-  { className: "p:10lvmin", css: "padding:10lvmin;" },
-  { className: "p:10lvmax", css: "padding:10lvmax;" },
-  { className: "p:10dvw", css: "padding:10dvw;" },
-  { className: "p:10dvh", css: "padding:10dvh;" },
-  { className: "p:10dvi", css: "padding:10dvi;" },
-  { className: "p:10dvb", css: "padding:10dvb;" },
-  { className: "p:10dvmin", css: "padding:10dvmin;" },
-  { className: "p:10dvmax", css: "padding:10dvmax;" },
-  { className: "p:10cqw", css: "padding:10cqw;" },
-  { className: "p:10cqh", css: "padding:10cqh;" },
-  { className: "p:10cqi", css: "padding:10cqi;" },
-  { className: "p:10cqb", css: "padding:10cqb;" },
-  { className: "p:10cqmin", css: "padding:10cqmin;" },
-  { className: "p:10cqmax", css: "padding:10cqmax;" },
-  { className: "p:4!", css: "padding:calc(var(--spacing) * 4) !important;" },
-  { className: "p:[--my-var]", css: "padding:var(--my-var);" },
-  { className: "p:[2px]", css: "padding:2px;" },
-  { className: "p:[2px_4px]", css: "padding:2px 4px;" },
-  { className: "p:[calc(1rem_+_2px)]", css: "padding:calc(1rem + 2px);" },
-  { className: "p:$value", css: "padding:var(--value);" },
-  { className: "p:$x|2px", css: "padding:var(--x, 2px);" },
-] as const;
-const allSidesPaddingGroups: RuleTokenGroup[] = [
-  {
-    title: "padding",
-    rows: allSidesPaddingRows.map(({ className, css }): RuleTokenRow => ({ className, css })),
-  },
-];
-
-function remapPaddingRows(prefix: string, property: string): RuleTokenRow[] {
-  return allSidesPaddingRows.map(({ className, css }) => ({
-    className: `${prefix}:${className.slice(2)}`,
-    css: css.replace(/^padding:/, `${property}:`),
-  }));
-}
-
-function remapPaddingPairRows(prefix: string, properties: readonly [string, string]): RuleTokenRow[] {
-  return allSidesPaddingRows.map(({ className, css }) => {
-    const value = css.replace(/^padding:/, "").replace(/;$/, "");
-
-    return {
-      className: `${prefix}:${className.slice(2)}`,
-      css: `${properties[0]}:${value};${properties[1]}:${value};`,
-    };
-  });
-}
-
-const physicalAxisPaddingRichGroups: RuleTokenGroup[] = [
-  {
-    title: "p-x",
-    rows: remapPaddingPairRows("p-x", ["padding-left", "padding-right"]),
-  },
-  {
-    title: "p-y",
-    rows: remapPaddingPairRows("p-y", ["padding-top", "padding-bottom"]),
-  },
-  {
-    title: "p-a",
-    rows: remapPaddingRows("p-a", "padding-inline"),
-  },
-  {
-    title: "p-c",
-    rows: remapPaddingRows("p-c", "padding-block"),
-  },
-];
-
-function paddingEdgeCss(property: string, value: (typeof paddingEdgeValues)[number]) {
-  if (value === "0") return property + ":0;";
-  if (value === "$value") return property + ":var(--value);";
-  if (value === "[2px]") return property + ":2px;";
-  return property + ":var(--spacing-" + value + ");";
-}
-
 function marginCss(property: string, value: string) {
   const important = value.endsWith("!");
   const rawValue = important ? value.slice(0, -1) : value;
@@ -313,16 +193,6 @@ function remapMarginPairRows(prefix: string, properties: readonly [string, strin
       css: `${properties[0]}:${value};${properties[1]}:${value};`,
     };
   });
-}
-
-function paddingClassGroups(groups: readonly { title: string; prefix: string; property: string }[]): RuleTokenGroup[] {
-  return groups.map((group) => ({
-    title: group.title,
-    rows: paddingEdgeValues.map((value): RuleTokenRow => {
-      const className = `${group.prefix}:${value}`;
-      return { className, css: paddingEdgeCss(group.property, value) };
-    }),
-  }));
 }
 
 function PaddingToken({ className }: { className: string }) {
@@ -650,12 +520,12 @@ function PaddingExamplesSection() {
         ),
         spacingExample(
           "Supported value forms",
-          "Padding supports zero, exact CSS values, variables with fallbacks, and important declarations. Padding values stay non-negative.",
+          "Padding supports zero, numeric and fractional spacing values, exact CSS values, and variables with fallbacks. Padding values stay non-negative.",
           <>
             <PaddingSample className="p:0" id="form-zero" />
+            <PaddingSample className="p:1/2" id="form-fraction" />
             <PaddingSample className="p:[2px_4px]" id="form-arbitrary" />
-            <PaddingSample className="p:$x|2px" id="form-variable" />
-            <PaddingSample className="p:4!" id="form-important" />
+            <PaddingSample className="p:$padding|2px" id="form-variable" />
           </>,
           "four",
         ),
@@ -833,14 +703,20 @@ function spacingValueGuidance(value: string, target: string, kind: "padding" | "
   const place = kind === "padding" ? "inside the border" : "outside the border";
   const targetName = readableTarget(target);
 
+  if ((cssWideKeywords as readonly string[]).includes(raw)) return cssWideKeywordGuidance(targetName, raw as CssWideKeyword);
   if (/^\d+x$/.test(raw)) return `Uses TeaCSS spacing token ${raw} for ${targetName} ${place}.${emphasis}`;
   if (raw === "0") return `Removes ${targetName} ${place}.${emphasis}`;
   if (raw === "0.5" || raw === "1/2") return `Uses half of the base spacing unit for ${targetName} ${place}.${emphasis}`;
   if (/^\d+$/.test(raw)) return `Uses ${raw} times the base spacing unit for ${targetName} ${place}.${emphasis}`;
   if (raw === "auto") return `Lets the browser resolve ${targetName}; common for centering with inline-axis margins.`;
   if (raw.startsWith("-")) return `Uses a negative ${targetName} value, pulling the element closer to neighboring boxes.`;
-  if (raw === "$value") return `Reads ${targetName} from the CSS variable --value.${emphasis}`;
-  if (raw === "$x|2px") return `Reads ${targetName} from --x and falls back to 2px when the variable is unset.${emphasis}`;
+  if (raw.startsWith("$")) {
+    const separatorIndex = raw.indexOf("|");
+    const variableName = raw.slice(1, separatorIndex === -1 ? undefined : separatorIndex);
+    if (separatorIndex === -1) return `Reads ${targetName} from the CSS variable --${variableName}.${emphasis}`;
+    const fallback = raw.slice(separatorIndex + 1).replaceAll("_", " ");
+    return `Reads ${targetName} from --${variableName} and falls back to ${fallback} when the variable is unset.${emphasis}`;
+  }
   if (raw === "[--my-var]") return `Reads ${targetName} from the exact CSS custom property --my-var.${emphasis}`;
   if (raw.startsWith("[") && raw.endsWith("]")) return `Uses an exact CSS value for ${targetName}; underscores inside brackets become spaces.${emphasis}`;
   if (raw.endsWith("%")) return `Uses a CSS percentage for ${targetName}; spacing percentages resolve from the containing block.${emphasis}`;
@@ -908,12 +784,23 @@ function spaceReferenceRows(groups: readonly RuleTokenGroup[]) {
   return guidanceRowsForSpacingGroups(groups, "space");
 }
 
-const paddingAxisGroups = physicalAxisPaddingRichGroups;
-const paddingPhysicalGroups = paddingClassGroups(physicalPaddingGroups);
-const paddingLogicalInlineGroups = paddingClassGroups(logicalInlinePaddingGroups);
-const paddingLogicalBlockGroups = paddingClassGroups(logicalBlockPaddingGroups);
-const paddingReferenceGroups = [...allSidesPaddingGroups, ...paddingAxisGroups, ...paddingPhysicalGroups, ...paddingLogicalInlineGroups, ...paddingLogicalBlockGroups];
-const paddingSupportedFormValues = [...paddingNumericScaleValues, ...paddingAbsoluteLengthValues, ...paddingFontRelativeLengthValues, ...paddingViewportLengthValues, ...paddingContainerLengthValues, ...paddingVariableAndArbitraryValues] as const;
+function generatedPaddingGroups(definitions: readonly { title: string; prefix: string }[]): RuleTokenGroup[] {
+  const rows = spacingTable.padding ?? [];
+  return definitions.map((definition) => ({
+    title: definition.title,
+    rows: rows.filter((row) => row.class.startsWith(`${definition.prefix}:`)).map((row) => ({ className: row.class, css: row.css })),
+  }));
+}
+
+const paddingReferenceGroups = generatedPaddingGroups([{ title: "padding", prefix: "p" }, ...axisPaddingGroups, ...physicalPaddingGroups, ...logicalInlinePaddingGroups, ...logicalBlockPaddingGroups]);
+const paddingSupportedFormValues = [
+  ...new Set(
+    paddingReferenceGroups
+      .flatMap((group) => group.rows)
+      .map((row) => tokenValueFromClassName(row.className))
+      .filter((value) => !(paddingThemeScaleValues as readonly string[]).includes(value) && !(cssWideKeywords as readonly string[]).includes(value)),
+  ),
+];
 const paddingReferenceNote = "Complete list of theme spacing tokens, supported TeaCSS forms, directional prefixes, and global keywords. Open when you need the full generated surface.";
 
 function PaddingTokenReference() {
@@ -934,7 +821,7 @@ function PaddingTokenReference() {
       title: tokenReferenceTitles.globalKeywords,
       dataValue: "global-keywords",
       rows: [],
-      sections: spacingGlobalSections(paddingReferenceGroups),
+      sections: paddingReferenceSectionsForValues(paddingReferenceGroups, cssWideKeywords),
     },
   ];
 

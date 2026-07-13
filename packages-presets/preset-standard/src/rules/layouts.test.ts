@@ -95,6 +95,12 @@ describe("z-index", () => {
   assertRule("z-index:$x", ".z-index\\:\\$x{z-index:var(--x);}");
   assertRule("z-index:[5]", ".z-index\\:\\[5\\]{z-index:5;}");
   assertRule("z-index:inherit", ".z-index\\:inherit{z-index:inherit;}");
+  assertRule("z-index:1.5", "");
+  assertRule("z-index:[1.5]", "");
+  assertRule("z-index:+2", ".z-index\\:\\+2{z-index:+2;}");
+  assertRule("z-index:[+2]", ".z-index\\:\\[\\+2\\]{z-index:+2;}");
+  assertRule("z-index:[AUTO]", ".z-index\\:\\[AUTO\\]{z-index:AUTO;}");
+  assertRule("z-index:[UNSET]", ".z-index\\:\\[UNSET\\]{z-index:UNSET;}");
 
   assertMerge(["z-index:1", "z-index:10"], "z-index:10");
   assertMerge(["z-index:1!", "z-index:10"], "z-index:1!");
@@ -137,12 +143,16 @@ describe("overlay", () => {
 describe("anchor-name", () => {
   assertRule("anchor-name:none", ".anchor-name\\:none{anchor-name:none;}");
   assertRule("anchor-name:--btn", ".anchor-name\\:--btn{anchor-name:--btn;}");
+  assertRule("anchor-name:[--btn]", ".anchor-name\\:\\[--btn\\]{anchor-name:var(--btn);}");
+  assertRule("anchor-name:[--btn,_--menu]", ".anchor-name\\:\\[--btn\\,_--menu\\]{anchor-name:--btn, --menu;}");
+  assertRule("anchor-name:btn", "");
 });
 
 describe("anchor-scope", () => {
   assertRule("anchor-scope:none", ".anchor-scope\\:none{anchor-scope:none;}");
   assertRule("anchor-scope:all", ".anchor-scope\\:all{anchor-scope:all;}");
   assertRule("anchor-scope:--card", ".anchor-scope\\:--card{anchor-scope:--card;}");
+  assertRule("anchor-scope:[--card]", ".anchor-scope\\:\\[--card\\]{anchor-scope:--card;}");
   assertRule("anchor-scope:[--card,_--menu]", ".anchor-scope\\:\\[--card\\,_--menu\\]{anchor-scope:--card, --menu;}");
   assertRule("anchor-scope:$scope", ".anchor-scope\\:\\$scope{anchor-scope:var(--scope);}");
   assertRule("anchor-scope:inherit", ".anchor-scope\\:inherit{anchor-scope:inherit;}");
@@ -150,8 +160,13 @@ describe("anchor-scope", () => {
 });
 
 describe("position-anchor", () => {
+  assertRule("position-anchor:normal", ".position-anchor\\:normal{position-anchor:normal;}");
+  assertRule("position-anchor:none", ".position-anchor\\:none{position-anchor:none;}");
   assertRule("position-anchor:auto", ".position-anchor\\:auto{position-anchor:auto;}");
   assertRule("position-anchor:--btn", ".position-anchor\\:--btn{position-anchor:--btn;}");
+  assertRule("position-anchor:[--btn]", ".position-anchor\\:\\[--btn\\]{position-anchor:var(--btn);}");
+  assertRule("position-anchor:match-parent", ".position-anchor\\:match-parent{position-anchor:match-parent;}");
+  assertRule("position-anchor:btn", "");
 });
 
 describe("position-area", () => {
@@ -162,6 +177,10 @@ describe("position-area", () => {
   assertRule("position-area:span-all", ".position-area\\:span-all{position-area:span-all;}");
   assertRule("position-area:block-start", ".position-area\\:block-start{position-area:block-start;}");
   assertRule("position-area:inline-end", ".position-area\\:inline-end{position-area:inline-end;}");
+  assertRule("position-area:span-left", ".position-area\\:span-left{position-area:span-left;}");
+  assertRule("position-area:self-x-start", ".position-area\\:self-x-start{position-area:self-x-start;}");
+  assertRule("position-area:span-self-y-end", ".position-area\\:span-self-y-end{position-area:span-self-y-end;}");
+  assertRule("position-area:self-block-start", ".position-area\\:self-block-start{position-area:self-block-start;}");
   assertRule("position-area:$x", ".position-area\\:\\$x{position-area:var(--x);}");
   assertRule("position-area:inherit", ".position-area\\:inherit{position-area:inherit;}");
   assertRule("position-area:tpo", "");
@@ -169,8 +188,17 @@ describe("position-area", () => {
 
 describe("position-visibility", () => {
   assertRule("position-vis:always", ".position-vis\\:always{position-visibility:always;}");
-  assertRule("position-vis:anchors-visible", ".position-vis\\:anchors-visible{position-visibility:anchors-visible;}");
-  assertRule("position-vis:[anchors-valid_no-overflow]", ".position-vis\\:\\[anchors-valid_no-overflow\\]{position-visibility:anchors-valid no-overflow;}");
+  assertRule("position-vis:anchor-visible", ".position-vis\\:anchor-visible{position-visibility:anchor-visible;}");
+  assertRule("position-vis:[anchor-valid_no-overflow]", ".position-vis\\:\\[anchor-valid_no-overflow\\]{position-visibility:anchor-valid no-overflow;}");
+  assertRule("position-vis:[ANCHOR-VALID_NO-OVERFLOW]", ".position-vis\\:\\[ANCHOR-VALID_NO-OVERFLOW\\]{position-visibility:ANCHOR-VALID NO-OVERFLOW;}");
+  assertRule("position-vis:[ALWAYS]", ".position-vis\\:\\[ALWAYS\\]{position-visibility:ALWAYS;}");
+  assertRule("position-vis:[VAR(--vis)]", ".position-vis\\:\\[VAR\\(--vis\\)\\]{position-visibility:VAR(--vis);}");
+  assertRule("position-vis:anchors-valid", ".position-vis\\:anchors-valid{position-visibility:anchor-valid;}");
+  assertRule("position-vis:anchors-visible", ".position-vis\\:anchors-visible{position-visibility:anchor-visible;}");
+  assertRule("position-vis:[anchors-valid_no-overflow]", ".position-vis\\:\\[anchors-valid_no-overflow\\]{position-visibility:anchor-valid no-overflow;}");
+  assertRule("position-vis:[anchors-visible_no-overflow]", ".position-vis\\:\\[anchors-visible_no-overflow\\]{position-visibility:anchor-visible no-overflow;}");
+  assertRule("position-vis:[anchors-valid_anchor-valid]", "");
+  assertRule("position-vis:[anchor-valid_anchor-valid]", "");
   assertRule("position-vis:$vis", ".position-vis\\:\\$vis{position-visibility:var(--vis);}");
   assertRule("position-vis:inherit", ".position-vis\\:inherit{position-visibility:inherit;}");
   assertRule("position-vis:hidden", "");
@@ -191,7 +219,10 @@ describe("position-try", () => {
   assertRule("position-try:none", ".position-try\\:none{position-try:none;}");
   assertRule("position-try:flip-block", ".position-try\\:flip-block{position-try:flip-block;}");
   assertRule("position-try:top", ".position-try\\:top{position-try:top;}");
-  assertRule("position-try:most-height", ".position-try\\:most-height{position-try:most-height;}");
+  assertRule("position-try:most-height", "");
+  assertRule("position-try:[most-height]", "");
+  assertRule("position-try:[MOST-HEIGHT]", "");
+  assertRule("position-try:[most-height_]", "");
   assertRule("position-try:--menu", ".position-try\\:--menu{position-try:--menu;}");
   assertRule("position-try:[most-width_flip-inline,_--shift]", ".position-try\\:\\[most-width_flip-inline\\,_--shift\\]{position-try:most-width flip-inline, --shift;}");
   assertRule("position-try:$try", ".position-try\\:\\$try{position-try:var(--try);}");

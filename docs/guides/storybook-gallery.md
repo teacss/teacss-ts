@@ -29,13 +29,18 @@ stories/
 
 3. **Vocabulary mapping** in `stories/_vocab/categories.ts` — top-level keys must exactly match canonical group ids and order. Use one `VocabGroup` per rule/property page; reference value sets by import so enumeration follows the code (`bare: true` makes the token its own value, e.g. `border-box`):
    ```ts
+   const preferredSizingValues = [...c.sizingValues, "0", "1/2", "$size", ...c.globalKeywords];
+   const maximumSizingValues = [...c.sizingValues.filter((value) => value !== "auto"), "none", "0", "1/2", "$size", ...c.globalKeywords];
+
    sizing: [
-     { property: "width", prefixes: ["w"], values: c.sizingValues },
-     { property: "width", prefixes: ["min-w"], values: c.sizingValues },
-     { property: "width", prefixes: ["max-w"], values: [...c.sizingValues, "none"] },
-     { property: "height", prefixes: ["h"], values: c.sizingValues },
+     { property: "width", prefixes: ["w", "min-w"], values: preferredSizingValues },
+     { property: "width", prefixes: ["max-w"], values: maximumSizingValues },
+     { property: "height", prefixes: ["h", "min-h"], values: preferredSizingValues },
+     { property: "height", prefixes: ["max-h"], values: maximumSizingValues },
    ],
    ```
+
+   Keep value sets property-aware: preferred and minimum sizes accept `auto`, maximum sizes accept `none`, and generated rows should not rely on invalid tokens being silently dropped.
 
 4. **Generate**: `bun run gen:vocab` → `tables.generated.json`. Every property page must be non-empty; tokens that emit no CSS are dropped and logged. The `concept/syntax` page is generated separately with `bun run gen:syntax` → `stories/syntax/segments.generated.json`; the `concept/coverage` page is maintained directly in `stories/concept/w3cPropertyCoverage.ts`, which is the source of truth for TeaCSS W3C coverage. `bun run docs:build` refreshes generated Storybook files before building. When the W3C CSS property index changes, run `bun run gen:w3c-css` to refresh the local property→spec links used by `DemoCanvas`.
 

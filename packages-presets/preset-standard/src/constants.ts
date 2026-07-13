@@ -58,11 +58,11 @@ export const zIndexValues = ["auto", "1", "10", "100", "-1"] as const;
 
 // flexbox
 export const flexDirectionValues = ["row", "row-reverse", "column", "column-reverse"] as const;
-export const flexBasisValues = ["auto", "full", "content", "min", "max", "fit", "stretch", "px", ...containerKeywords] as const;
+export const flexBasisValues = ["auto", "full", "content", "min", "max", "fit", "stretch", "contain", "px", ...containerKeywords] as const;
 export const flexWrapValues = ["wrap", "nowrap", "wrap-reverse"] as const;
 export const flexShrinkValues = ["0", "1"] as const;
 export const flexGrowValues = ["0", "1"] as const;
-export const flexValues = ["none", "initial", "auto"] as const;
+export const flexValues = ["1", "none", "initial", "auto"] as const;
 export const orderValues = ["first", "last", "none"] as const;
 export const gapValues = ["0", "1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x"] as const;
 export const gapRuleBreakValues = ["normal", "none", "intersection", ...globalKeywords] as const;
@@ -93,7 +93,7 @@ export const placeSelfValues = ["auto", "center", "safe-center", "start", "end",
 export const paddingValues = ["0", "1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x"] as const;
 export const marginValues = ["auto", "0", "1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x", "-1x", "-2x", "-3x", "-4x", "-5x", "-6x", "-7x", "-8x", "-9x"] as const;
 export const insetValues = marginValues;
-export const sizingValues = ["auto", "full", ...containerKeywords, ...multiplerKeywords, "screen", "dvw", "dvh", "lvw", "lvh", "svw", "svh", "min", "max", "fit", "stretch"] as const;
+export const sizingValues = ["auto", "full", ...containerKeywords, ...multiplerKeywords, "screen", "dvw", "dvh", "lvw", "lvh", "svw", "svh", "min", "max", "fit", "stretch", "contain"] as const;
 
 // typography
 export const fontFamilyValues = ["sans", "classic", "mono"] as const;
@@ -353,7 +353,7 @@ export const pageValues = ["auto", ...globalKeywords] as const;
 export const overlayValues = ["auto", "none", ...globalKeywords] as const;
 export const anchorScopeValues = ["none", "all", ...globalKeywords] as const;
 export const positionTryOrderValues = ["normal", "most-width", "most-height", "most-block-size", "most-inline-size", ...globalKeywords] as const;
-export const positionVisibilityValues = ["always", "anchors-valid", "anchors-visible", "no-overflow", ...globalKeywords] as const;
+export const positionVisibilityValues = ["always", "anchor-valid", "anchor-visible", "no-overflow", ...globalKeywords] as const;
 export const minIntrinsicSizingValues = ["legacy", "zero-if-scroll", "zero-if-extrinsic", ...globalKeywords] as const;
 export const interpolateSizeValues = ["numeric-only", "allow-keywords", ...globalKeywords] as const;
 export const scrollMarkerGroupValues = ["none", "before", "after", "links", "tabs", ...globalKeywords] as const;
@@ -378,6 +378,10 @@ export const positionAreaValues = [
   "bottom",
   "left",
   "right",
+  "span-top",
+  "span-bottom",
+  "span-left",
+  "span-right",
   "start",
   "end",
   "self-start",
@@ -391,20 +395,36 @@ export const positionAreaValues = [
   "x-end",
   "span-x-start",
   "span-x-end",
+  "self-x-start",
+  "self-x-end",
+  "span-self-x-start",
+  "span-self-x-end",
   "y-start",
   "y-end",
   "span-y-start",
   "span-y-end",
+  "self-y-start",
+  "self-y-end",
+  "span-self-y-start",
+  "span-self-y-end",
   "block-start",
   "block-end",
   "span-block-start",
   "span-block-end",
+  "self-block-start",
+  "self-block-end",
+  "span-self-block-start",
+  "span-self-block-end",
   "inline-start",
   "inline-end",
   "span-inline-start",
   "span-inline-end",
+  "self-inline-start",
+  "self-inline-end",
+  "span-self-inline-start",
+  "span-self-inline-end",
 ] as const;
-export const positionTryValues = ["none", "flip-block", "flip-inline", "flip-start", "flip-x", "flip-y", ...positionAreaValues, "normal", "most-width", "most-height", "most-block-size", "most-inline-size", ...globalKeywords] as const;
+export const positionTryValues = ["none", "flip-block", "flip-inline", "flip-start", "flip-x", "flip-y", ...positionAreaValues, ...globalKeywords] as const;
 export const caretShapeValues = ["auto", "bar", "block", "underscore", ...globalKeywords] as const;
 export const printColorAdjustValues = ["economy", "exact", ...globalKeywords] as const;
 

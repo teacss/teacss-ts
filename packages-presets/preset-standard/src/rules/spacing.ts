@@ -1,5 +1,6 @@
 import type { CSSEntries, Rule, RuleContext } from "@teacss/core";
 import { defineProperty, directionMap, h, insetEdgeMap, notLastChildSelector, numberResolver, resolveSpacingValue, resolveThemeVariable } from "../helpers";
+import { inferNumericFunction, isNegativeNumericLiteral, nonnegativeCssLengthPercentageRe, nonnegativeCssNumberRe, normalizedCssIdentifier, splitTopLevelWhitespace } from "../helpers/css-value-syntax";
 import type { Theme } from "../types";
 
 type SpacingDirection = keyof typeof directionMap;
@@ -49,7 +50,7 @@ function createSpacingRule(matcher: RegExp, property: SpacingProperty, autocompl
   return [
     matcher,
     (([, matchedDirection, size]: string[], { theme }: RuleContext<Theme>): CSSEntries | undefined => {
-      const v = property === "inset" ? resolveInsetValue(size, theme) : resolveSpacingValue(size, theme);
+      const v = property === "inset" ? resolveInsetValue(size, theme) : property === "padding" ? resolvePaddingValue(size, theme) : resolveSpacingValue(size, theme);
       if (v == null) return;
       const direction = (matchedDirection || "") as SpacingDirection;
       if (property === "inset") {
@@ -59,6 +60,27 @@ function createSpacingRule(matcher: RegExp, property: SpacingProperty, autocompl
     }) as never,
     { autocomplete },
   ];
+}
+
+function isNonnegativePaddingComponent(value: string): boolean {
+  if (isNegativeNumericLiteral(value)) return false;
+  if (nonnegativeCssLengthPercentageRe.test(value)) return true;
+  if (nonnegativeCssNumberRe.test(value)) return Number(value) === 0;
+  const type = inferNumericFunction(value, new Set(), false, true);
+  return type === "length" || type === "percentage" || type === "length-percentage" || type === "unknown";
+}
+
+function resolvePaddingValue(size: string, theme: Theme): string | number | undefined {
+  const arbitrary = h.bracket(size);
+  if (arbitrary != null) {
+    if (h.global(normalizedCssIdentifier(arbitrary.trim())) != null) return arbitrary;
+    const components = splitTopLevelWhitespace(arbitrary);
+    return components.length >= 1 && components.length <= 4 && components.every(isNonnegativePaddingComponent) ? arbitrary : undefined;
+  }
+  if (size === "auto" || size === "a" || size.startsWith("-")) return;
+  const fraction = h.fraction(size);
+  if (typeof fraction === "string" && fraction.startsWith("-")) return;
+  return resolveSpacingValue(size, theme);
 }
 
 // Inset values mirror the spacing scale for integers/named keys, but fractions

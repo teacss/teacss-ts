@@ -1,5 +1,7 @@
-import { describe } from "bun:test";
+import { describe, expect, it } from "bun:test";
+import { createGenerator } from "@teacss/core";
 import { assertMerge, assertRule } from "../../tests/testers";
+import { presetStandard } from "../index";
 
 describe("width sizing rules", () => {
   assertRule("w:auto", ".w\\:auto{width:auto;}");
@@ -15,6 +17,7 @@ describe("width sizing rules", () => {
   assertRule("w:min", ".w\\:min{width:min-content;}");
   assertRule("w:fit", ".w\\:fit{width:fit-content;}");
   assertRule("w:stretch", ".w\\:stretch{width:stretch;}");
+  assertRule("w:contain", ".w\\:contain{width:contain;}");
   assertRule("w:[calc(100%_-_2rem)]", ".w\\:\\[calc\\(100\\%_-_2rem\\)\\]{width:calc(100% - 2rem);}");
   assertRule("w:$x|2px", ".w\\:\\$x\\|2px{width:var(--x, 2px);}");
   assertRule("w:inherit", ".w\\:inherit{width:inherit;}");
@@ -22,14 +25,30 @@ describe("width sizing rules", () => {
   assertRule("w:none", "");
   assertRule("w:$x,2px", "");
   assertRule("w:foo", "");
+  assertRule("w:-4", "");
+  assertRule("w:-10px", "");
+  assertRule("w:-1rem", "");
+  assertRule("w:-1%", "");
+  assertRule("w:-1/2", "");
+  assertRule("w:1/-2", "");
+  assertRule("w:[-2px]", "");
+  assertRule("w:[calc(-2px)]", ".w\\:\\[calc\\(-2px\\)\\]{width:calc(-2px);}");
+  assertRule("w:[NONE]", "");
 });
 
 describe("width clamp sizing rules", () => {
   assertRule("min-w:4", ".min-w\\:4{min-width:calc(var(--spacing) * 4);}");
+  assertRule("min-w:auto", ".min-w\\:auto{min-width:auto;}");
+  assertRule("min-w:contain", ".min-w\\:contain{min-width:contain;}");
   assertRule("min-w:none", "");
 
   assertRule("max-w:9c", ".max-w\\:9c{max-width:var(--container-9c);}");
   assertRule("max-w:none", ".max-w\\:none{max-width:none;}");
+  assertRule("max-w:contain", ".max-w\\:contain{max-width:contain;}");
+  assertRule("max-w:auto", "");
+  assertRule("max-w:[auto]", "");
+  assertRule("max-w:[AUTO]", "");
+  assertRule("max-w:-2", "");
 });
 
 describe("height sizing rules", () => {
@@ -41,6 +60,7 @@ describe("height sizing rules", () => {
   assertRule("min-h:1/2", ".min-h\\:1\\/2{min-height:50%;}");
   assertRule("min-h:none", "");
   assertRule("max-h:none", ".max-h\\:none{max-height:none;}");
+  assertRule("max-h:auto", "");
 });
 
 describe("logical inline-size rules", () => {
@@ -48,12 +68,14 @@ describe("logical inline-size rules", () => {
   assertRule("a-size:screen", ".a-size\\:screen{inline-size:100vw;}");
   assertRule("a-size:$x|2px", ".a-size\\:\\$x\\|2px{inline-size:var(--x, 2px);}");
   assertRule("a-size:4!", ".a-size\\:4\\!{inline-size:calc(var(--spacing) * 4) !important;}");
+  assertRule("a-size:contain", ".a-size\\:contain{inline-size:contain;}");
   assertRule("a-size:none", "");
 
   assertRule("min-a-size:4", ".min-a-size\\:4{min-inline-size:calc(var(--spacing) * 4);}");
   assertRule("min-a-size:none", "");
   assertRule("max-a-size:9c", ".max-a-size\\:9c{max-inline-size:var(--container-9c);}");
   assertRule("max-a-size:none", ".max-a-size\\:none{max-inline-size:none;}");
+  assertRule("max-a-size:auto", "");
 
   assertRule("x-size:4", "");
   assertRule("inline-size:4", "");
@@ -69,6 +91,8 @@ describe("logical block-size rules", () => {
   assertRule("min-c-size:none", "");
   assertRule("max-c-size:full", ".max-c-size\\:full{max-block-size:100%;}");
   assertRule("max-c-size:none", ".max-c-size\\:none{max-block-size:none;}");
+  assertRule("max-c-size:auto", "");
+  assertRule("max-c-size:contain", ".max-c-size\\:contain{max-block-size:contain;}");
 
   assertRule("y-size:4", "");
   assertRule("block-size:4", "");
@@ -94,4 +118,25 @@ describe("sizing merge behavior", () => {
   assertMerge(["a-size:4!", "a-size:8"], "a-size:4!");
   assertMerge(["a-size:4@hover", "a-size:8"], "a-size:4@hover a-size:8");
   assertMerge(["a-size:4@hover", "a-size:8@hover"], "a-size:8@hover");
+});
+
+describe("sizing reserved value precedence", () => {
+  it("does not let custom theme keys rewrite or re-enable grammar keywords", async () => {
+    const generator = await createGenerator({
+      presets: [presetStandard()],
+      theme: { container: { auto: "777px", none: "888px", contain: "999px", full: "1000px" } },
+    });
+
+    const maximumAuto = await generator.generate("max-w:auto", { minify: true, preflights: false });
+    const preferredNone = await generator.generate("w:none", { minify: true, preflights: false });
+    const contained = await generator.generate("w:contain", { minify: true, preflights: false });
+    const maximumContained = await generator.generate("max-w:contain", { minify: true, preflights: false });
+    const full = await generator.generate("w:full", { minify: true, preflights: false });
+
+    expect(maximumAuto.getLayer("utilities")).toEqual("");
+    expect(preferredNone.getLayer("utilities")).toEqual("");
+    expect(contained.getLayer("utilities")).toEqual(".w\\:contain{width:contain;}");
+    expect(maximumContained.getLayer("utilities")).toEqual(".max-w\\:contain{max-width:contain;}");
+    expect(full.getLayer("utilities")).toEqual(".w\\:full{width:100%;}");
+  });
 });

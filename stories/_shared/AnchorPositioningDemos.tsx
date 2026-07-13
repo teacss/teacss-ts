@@ -1,21 +1,16 @@
-import type { CSSProperties, ReactNode } from "react";
-import { demoCompactFrameClassName, demoCompactFrame as frame, TokenLabel } from "./DemoPrimitives";
+import type { ReactNode } from "react";
+import { demoCompactFrameClassName, TokenLabel } from "./DemoPrimitives";
 import { PositioningCanvas } from "./PositioningGuidance";
-import { type StandardGeneratedExampleGroup, standardGeneratedReferenceRow } from "./StandardGeneratedSections";
+import type { StandardGeneratedExampleGroup } from "./StandardGeneratedSections";
 import { BrowserGatedCssNote } from "./SupportNotes";
 
-const box = { background: "#0f766e", color: "#fff", padding: "6px 10px" } as const;
-const anchorSamples: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 10, alignItems: "flex-start" };
-const anchorSample: CSSProperties = { display: "grid", gap: 6, flex: "1 1 280px", minWidth: 0 };
+const anchorSamplesClassName = "d:flex flex-wrap:wrap gap:[10px] align-items:start min-w:0 max-w:full";
+const anchorSampleClassName = "d:grid gap:[6px] flex:[1_1_280px] min-w:0 max-w:full";
 const anchorSampleLabelClassName = "m:0 d:flex flex-wrap:wrap gap:1x align-items:center font-size:[12px] text-color:[color-mix(in_oklab,currentColor_58%,transparent)] overflow-wrap:anywhere word-break:break-word";
-const anchorSurface: CSSProperties = { ...frame, position: "relative", minHeight: 148, padding: 14, overflow: "hidden", boxSizing: "border-box", display: "grid", placeItems: "center" };
-const anchorTarget: CSSProperties = { ...box, minWidth: 116, minHeight: 34, display: "grid", placeItems: "center", textAlign: "center", boxSizing: "border-box" };
-const anchorCallout: CSSProperties = { ...box, position: "absolute", top: 14, left: 14, minWidth: 104, background: "#0ea5e9", boxShadow: "0 8px 18px rgb(15 23 42 / 0.16)", textAlign: "center" };
-const anchorMutedTarget: CSSProperties = { ...anchorTarget, background: "color-mix(in oklab, currentColor 18%, transparent)", color: "color-mix(in oklab, currentColor 58%, transparent)" };
-
-function anchorPosition(anchor: string, area = "top"): CSSProperties {
-  return { positionAnchor: anchor, positionArea: area } as CSSProperties;
-}
+const anchorSurfaceClassName = `${demoCompactFrameClassName} position:relative min-h:[148px] p:[14px] overflow:hidden box-sizing:border d:grid place-items:center`;
+const anchorTargetClassName = "bg-color:#0f766e text-color:#fff p-y:[6px] p-x:[10px] min-w:[116px] min-h:[34px] d:grid place-items:center text-align:center box-sizing:border";
+const anchorCalloutClassName = "position:absolute min-w:[104px] bg-color:#0ea5e9 text-color:#fff p-y:[6px] p-x:[10px] box-shadow:[0_8px_18px_rgb(15_23_42_/_0.16)] text-align:center box-sizing:border";
+const anchorMutedTargetClassName = `${anchorTargetClassName} bg-color:[color-mix(in_oklab,currentColor_18%,transparent)] text-color:[color-mix(in_oklab,currentColor_58%,transparent)]`;
 
 function AnchorToken({ className }: { className: string }) {
   return <TokenLabel>{className}</TokenLabel>;
@@ -31,15 +26,29 @@ function AnchorTokenRow({ tokens }: { tokens: readonly string[] }) {
   );
 }
 
-function AnchorNamePairSample({ anchor, calloutLabel, className, surfaceStyle, targetLabel, targetStyle, tokens = [className] }: { anchor: string; calloutLabel: ReactNode; className: string; surfaceStyle?: CSSProperties; targetLabel: ReactNode; targetStyle?: CSSProperties; tokens?: readonly string[] }) {
+function AnchorNamePairSample({
+  calloutClassName,
+  calloutLabel,
+  className,
+  surfaceClassName,
+  targetLabel,
+  targetClassName,
+  tokens = [className],
+}: {
+  calloutClassName: string;
+  calloutLabel: ReactNode;
+  className: string;
+  surfaceClassName?: string;
+  targetLabel: ReactNode;
+  targetClassName?: string;
+  tokens?: readonly string[];
+}) {
   return (
-    <div style={anchorSample}>
+    <div className={anchorSampleClassName}>
       <AnchorTokenRow tokens={tokens} />
-      <div style={{ ...anchorSurface, ...surfaceStyle }}>
-        <span className={className} style={{ ...anchorTarget, ...targetStyle }}>
-          {targetLabel}
-        </span>
-        <span style={{ ...anchorCallout, ...anchorPosition(anchor), transform: "translateY(-4px)" }}>{calloutLabel}</span>
+      <div className={surfaceClassName ? `${anchorSurfaceClassName} ${surfaceClassName}` : anchorSurfaceClassName}>
+        <span className={`${className} ${targetClassName ?? anchorTargetClassName}`}>{targetLabel}</span>
+        <span className={`${anchorCalloutClassName} ${calloutClassName}`}>{calloutLabel}</span>
       </div>
     </div>
   );
@@ -47,14 +56,12 @@ function AnchorNamePairSample({ anchor, calloutLabel, className, surfaceStyle, t
 
 function AnchorNameMultiSample() {
   return (
-    <div style={anchorSample}>
+    <div className={anchorSampleClassName}>
       <AnchorTokenRow tokens={["anchor-name:[--anchor,_--tooltip]"]} />
-      <div style={anchorSurface}>
-        <span className="anchor-name:[--anchor,_--tooltip]" style={{ ...anchorTarget, minWidth: 150 }}>
-          shared target
-        </span>
-        <span style={{ ...anchorCallout, ...anchorPosition("--anchor"), left: 16, background: "#0ea5e9" }}>--anchor</span>
-        <span style={{ ...anchorCallout, ...anchorPosition("--tooltip", "bottom"), top: "auto", bottom: 14, left: "auto", right: 14, background: "#14b8a6" }}>--tooltip</span>
+      <div className={anchorSurfaceClassName}>
+        <span className={`anchor-name:[--anchor,_--tooltip] ${anchorTargetClassName} min-w:[150px]`}>shared target</span>
+        <span className={`${anchorCalloutClassName} position-anchor:--anchor position-area:top i-t:[14px] i-l:[16px]`}>--anchor</span>
+        <span className={`${anchorCalloutClassName} position-anchor:--tooltip position-area:bottom i-b:[14px] i-r:[14px] bg-color:#14b8a6`}>--tooltip</span>
       </div>
     </div>
   );
@@ -62,13 +69,11 @@ function AnchorNameMultiSample() {
 
 function AnchorNameNoneSample() {
   return (
-    <div style={anchorSample}>
+    <div className={anchorSampleClassName}>
       <AnchorTokenRow tokens={["anchor-name:none"]} />
-      <div style={anchorSurface}>
-        <span className="anchor-name:none" style={anchorMutedTarget}>
-          not an anchor
-        </span>
-        <span style={{ ...anchorCallout, background: "#64748b", opacity: 0.72 }}>no target name</span>
+      <div className={anchorSurfaceClassName}>
+        <span className={`anchor-name:none ${anchorMutedTargetClassName}`}>not an anchor</span>
+        <span className={`${anchorCalloutClassName} i-t:[14px] i-l:[14px] bg-color:#64748b opacity:72`}>no target name</span>
       </div>
     </div>
   );
@@ -78,39 +83,18 @@ function AnchorNameGlobalKeywordsSample() {
   const tokens = ["anchor-name:inherit", "anchor-name:initial", "anchor-name:revert", "anchor-name:revert-layer", "anchor-name:unset"] as const;
 
   return (
-    <div style={anchorSample}>
+    <div className={anchorSampleClassName}>
       <AnchorTokenRow tokens={tokens} />
-      <div style={{ ...anchorSurface, minHeight: 104, display: "flex", flexWrap: "wrap", gap: 8, alignContent: "center", justifyContent: "flex-start" }}>
-        <span className="anchor-name:inherit" style={anchorTarget}>
-          inherit
-        </span>
-        <span className="anchor-name:initial" style={anchorTarget}>
-          initial
-        </span>
-        <span className="anchor-name:revert" style={anchorTarget}>
-          revert
-        </span>
-        <span className="anchor-name:revert-layer" style={anchorTarget}>
-          revert-layer
-        </span>
-        <span className="anchor-name:unset" style={anchorTarget}>
-          unset
-        </span>
+      <div className={`${anchorSurfaceClassName} min-h:[104px] d:flex flex-wrap:wrap gap:[8px] align-content:center justify-content:start`}>
+        <span className={`anchor-name:inherit ${anchorTargetClassName}`}>inherit</span>
+        <span className={`anchor-name:initial ${anchorTargetClassName}`}>initial</span>
+        <span className={`anchor-name:revert ${anchorTargetClassName}`}>revert</span>
+        <span className={`anchor-name:revert-layer ${anchorTargetClassName}`}>revert-layer</span>
+        <span className={`anchor-name:unset ${anchorTargetClassName}`}>unset</span>
       </div>
     </div>
   );
 }
-
-const anchorNameExtraReferenceRows = [
-  standardGeneratedReferenceRow("anchor-name:--menu", "anchor-name:--menu;", "Registers a custom dashed-ident anchor name."),
-  standardGeneratedReferenceRow("anchor-name:[--anchor,_--tooltip]", "anchor-name:--anchor, --tooltip;", "Uses bracket syntax for multiple anchor names."),
-  standardGeneratedReferenceRow("anchor-name:$anchor", "anchor-name:var(--anchor);", "Reads the anchor name from a CSS variable."),
-  standardGeneratedReferenceRow("anchor-name:inherit", "anchor-name:inherit;", "Inherits the anchor-name value."),
-  standardGeneratedReferenceRow("anchor-name:initial", "anchor-name:initial;", "Resets anchor-name to its initial value."),
-  standardGeneratedReferenceRow("anchor-name:revert", "anchor-name:revert;", "Reverts anchor-name through the cascade."),
-  standardGeneratedReferenceRow("anchor-name:revert-layer", "anchor-name:revert-layer;", "Reverts anchor-name through the current cascade layer."),
-  standardGeneratedReferenceRow("anchor-name:unset", "anchor-name:unset;", "Unsets anchor-name through inheritance rules."),
-];
 
 const anchorNameExampleGroups: readonly StandardGeneratedExampleGroup[] = [
   {
@@ -120,9 +104,9 @@ const anchorNameExampleGroups: readonly StandardGeneratedExampleGroup[] = [
       {
         key: "anchor-name-named",
         node: (
-          <div style={anchorSamples}>
-            <AnchorNamePairSample className="anchor-name:--anchor" anchor="--anchor" targetLabel="anchor" calloutLabel="position-anchor:--anchor" />
-            <AnchorNamePairSample className="anchor-name:--tooltip" anchor="--tooltip" targetLabel="tooltip anchor" calloutLabel="position-anchor:--tooltip" />
+          <div className={anchorSamplesClassName}>
+            <AnchorNamePairSample className="anchor-name:--anchor" calloutClassName="position-anchor:--anchor position-area:top i-t:[14px] i-l:[14px] translate-y:[-4px]" targetLabel="anchor" calloutLabel="position-anchor:--anchor" />
+            <AnchorNamePairSample className="anchor-name:--tooltip" calloutClassName="position-anchor:--tooltip position-area:top i-t:[14px] i-l:[14px] translate-y:[-4px]" targetLabel="tooltip anchor" calloutLabel="position-anchor:--tooltip" />
           </div>
         ),
       },
@@ -145,9 +129,9 @@ const anchorNameExampleGroups: readonly StandardGeneratedExampleGroup[] = [
       {
         key: "anchor-name-authored",
         node: (
-          <div style={anchorSamples}>
-            <AnchorNamePairSample className="anchor-name:--menu" anchor="--menu" targetLabel="menu anchor" calloutLabel="--menu" />
-            <AnchorNamePairSample className="anchor-name:$anchor" anchor="--menu" targetLabel="$anchor" calloutLabel="var(--anchor)" surfaceStyle={{ "--anchor": "--menu" } as CSSProperties} />
+          <div className={anchorSamplesClassName}>
+            <AnchorNamePairSample className="anchor-name:--menu" calloutClassName="position-anchor:--menu position-area:top i-t:[14px] i-l:[14px] translate-y:[-4px]" targetLabel="menu anchor" calloutLabel="--menu" />
+            <AnchorNamePairSample className="anchor-name:$anchor" calloutClassName="position-anchor:--menu position-area:top i-t:[14px] i-l:[14px] translate-y:[-4px]" targetLabel="$anchor" calloutLabel="var(--anchor)" surfaceClassName="$anchor:--menu" />
           </div>
         ),
       },
@@ -164,83 +148,57 @@ export function AnchorNameDemo() {
   return (
     <PositioningCanvas
       title="anchor-name"
-      intro="Names an element as a CSS anchor that other elements can be positioned against."
+      intro="Names an element as a CSS anchor using none or one or more dashed-ident names that other elements can be positioned against."
       property="anchor-name"
       label="anchor-name:"
-      note="Anchor names are setup utilities: they register an element as a target for CSS anchor positioning before position-anchor and position-area place related UI."
+      note="Anchor names are setup utilities: use none or one or more dashed-ident names, then let position-anchor and position-area place related UI."
       exampleGroups={anchorNameExampleGroups}
-      extraReferenceRows={anchorNameExtraReferenceRows}
     />
   );
 }
 
-const anchorScopeSurface: CSSProperties = { ...frame, minHeight: 148, padding: 12, overflow: "auto", boxSizing: "border-box", display: "grid", gap: 10 };
-const anchorScopeBoundary: CSSProperties = { border: "1px dashed color-mix(in oklab, currentColor 28%, transparent)", background: "color-mix(in oklab, currentColor 4%, transparent)", padding: 10, minHeight: 104, display: "grid", gap: 8, alignContent: "start" };
-const anchorScopeCaption: CSSProperties = { margin: 0, fontSize: 11.5, color: "color-mix(in oklab, currentColor 58%, transparent)" };
-const anchorScopeTargets: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center" };
-const anchorScopeTarget: CSSProperties = { ...anchorTarget, minWidth: 116, minHeight: 30 };
-const anchorScopeHint: CSSProperties = { margin: 0, fontSize: 11.5, color: "color-mix(in oklab, currentColor 62%, transparent)" };
+const anchorScopeSurfaceClassName = `${demoCompactFrameClassName} min-h:[148px] p:[12px] overflow:auto box-sizing:border d:grid gap:[10px]`;
+const anchorScopeBoundaryClassName = "border-width:1 border-style:dashed border-color:[color-mix(in_oklab,currentColor_28%,transparent)] bg-color:[color-mix(in_oklab,currentColor_4%,transparent)] p:[10px] min-h:[104px] d:grid gap:[8px] align-content:start";
+const anchorScopeCaptionClassName = "m:0 font-size:[11.5px] text-color:[color-mix(in_oklab,currentColor_58%,transparent)]";
+const anchorScopeTargetsClassName = "d:flex flex-wrap:wrap gap:[8px] align-items:center";
+const anchorScopeTargetClassName = `${anchorTargetClassName} min-w:[116px] min-h:[30px]`;
+const anchorScopeHintClassName = "m:0 font-size:[11.5px] text-color:[color-mix(in_oklab,currentColor_62%,transparent)]";
 
-function AnchorScopeBoundarySample({ children, className, hint, label, surfaceStyle, tokens = [className] }: { children: ReactNode; className: string; hint: ReactNode; label: ReactNode; surfaceStyle?: CSSProperties; tokens?: readonly string[] }) {
+function AnchorScopeBoundarySample({ children, className, hint, label, surfaceClassName, tokens = [className] }: { children: ReactNode; className: string; hint: ReactNode; label: ReactNode; surfaceClassName?: string; tokens?: readonly string[] }) {
   return (
-    <div style={anchorSample}>
+    <div className={anchorSampleClassName}>
       <AnchorTokenRow tokens={tokens} />
-      <div style={{ ...anchorScopeSurface, ...surfaceStyle }}>
-        <div className={className} style={anchorScopeBoundary}>
-          <p style={anchorScopeCaption}>{label}</p>
-          <div style={anchorScopeTargets}>{children}</div>
+      <div className={surfaceClassName ? `${anchorScopeSurfaceClassName} ${surfaceClassName}` : anchorScopeSurfaceClassName}>
+        <div className={`${className} ${anchorScopeBoundaryClassName}`}>
+          <p className={anchorScopeCaptionClassName}>{label}</p>
+          <div className={anchorScopeTargetsClassName}>{children}</div>
         </div>
-        <p style={anchorScopeHint}>{hint}</p>
+        <p className={anchorScopeHintClassName}>{hint}</p>
       </div>
     </div>
   );
 }
 
 function AnchorScopeTarget({ className, label, muted = false }: { className: string; label: ReactNode; muted?: boolean }) {
-  return (
-    <span className={className} style={muted ? { ...anchorScopeTarget, background: "#64748b" } : anchorScopeTarget}>
-      {label}
-    </span>
-  );
+  return <span className={`${className} ${anchorScopeTargetClassName}${muted ? " bg-color:#64748b" : ""}`}>{label}</span>;
 }
 
 function AnchorScopeGlobalKeywordsSample() {
   const tokens = ["anchor-scope:inherit", "anchor-scope:initial", "anchor-scope:revert", "anchor-scope:revert-layer", "anchor-scope:unset"] as const;
 
   return (
-    <div style={anchorSample}>
+    <div className={anchorSampleClassName}>
       <AnchorTokenRow tokens={tokens} />
-      <div style={{ ...anchorScopeSurface, minHeight: 108, display: "flex", flexWrap: "wrap", gap: 8, alignContent: "center", alignItems: "center" }}>
-        <span className="anchor-scope:inherit" style={anchorScopeTarget}>
-          inherit
-        </span>
-        <span className="anchor-scope:initial" style={anchorScopeTarget}>
-          initial
-        </span>
-        <span className="anchor-scope:revert" style={anchorScopeTarget}>
-          revert
-        </span>
-        <span className="anchor-scope:revert-layer" style={anchorScopeTarget}>
-          revert-layer
-        </span>
-        <span className="anchor-scope:unset" style={anchorScopeTarget}>
-          unset
-        </span>
+      <div className={`${anchorScopeSurfaceClassName} min-h:[108px] d:flex flex-wrap:wrap gap:[8px] align-content:center align-items:center`}>
+        <span className={`anchor-scope:inherit ${anchorScopeTargetClassName}`}>inherit</span>
+        <span className={`anchor-scope:initial ${anchorScopeTargetClassName}`}>initial</span>
+        <span className={`anchor-scope:revert ${anchorScopeTargetClassName}`}>revert</span>
+        <span className={`anchor-scope:revert-layer ${anchorScopeTargetClassName}`}>revert-layer</span>
+        <span className={`anchor-scope:unset ${anchorScopeTargetClassName}`}>unset</span>
       </div>
     </div>
   );
 }
-
-const anchorScopeExtraReferenceRows = [
-  standardGeneratedReferenceRow("anchor-scope:--menu", "anchor-scope:--menu;", "Scopes one custom dashed-ident anchor name to the current subtree."),
-  standardGeneratedReferenceRow("anchor-scope:[--anchor,_--tooltip]", "anchor-scope:--anchor, --tooltip;", "Uses bracket syntax for a comma-separated list of scoped anchor names."),
-  standardGeneratedReferenceRow("anchor-scope:$scope", "anchor-scope:var(--scope);", "Reads the scoped anchor name or list from a CSS variable."),
-  standardGeneratedReferenceRow("anchor-scope:inherit", "anchor-scope:inherit;", "Inherits the anchor-scope value."),
-  standardGeneratedReferenceRow("anchor-scope:initial", "anchor-scope:initial;", "Resets anchor-scope to its initial value."),
-  standardGeneratedReferenceRow("anchor-scope:revert", "anchor-scope:revert;", "Reverts anchor-scope through the cascade."),
-  standardGeneratedReferenceRow("anchor-scope:revert-layer", "anchor-scope:revert-layer;", "Reverts anchor-scope through the current cascade layer."),
-  standardGeneratedReferenceRow("anchor-scope:unset", "anchor-scope:unset;", "Unsets anchor-scope through inheritance rules."),
-];
 
 const anchorScopeExampleGroups: readonly StandardGeneratedExampleGroup[] = [
   {
@@ -309,11 +267,11 @@ const anchorScopeExampleGroups: readonly StandardGeneratedExampleGroup[] = [
       {
         key: "anchor-scope-authored",
         node: (
-          <div style={anchorSamples}>
+          <div className={anchorSamplesClassName}>
             <AnchorScopeBoundarySample className="anchor-scope:--menu" label="custom menu scope" hint="Use a component-specific dashed identifier when only that anchor name should be local.">
               <AnchorScopeTarget className="anchor-name:--menu" label="--menu" />
             </AnchorScopeBoundarySample>
-            <AnchorScopeBoundarySample className="anchor-scope:$scope" label="variable scope" hint="A CSS variable can provide the anchor name or list used by anchor-scope." surfaceStyle={{ "--scope": "--menu" } as CSSProperties}>
+            <AnchorScopeBoundarySample className="anchor-scope:$scope" label="variable scope" hint="A CSS variable can provide the anchor name or list used by anchor-scope." surfaceClassName="$scope:--menu">
               <AnchorScopeTarget className="anchor-name:--menu" label="var(--scope)" />
             </AnchorScopeBoundarySample>
           </div>
@@ -337,7 +295,6 @@ export function AnchorScopeDemo() {
       label="anchor-scope:"
       note="Use anchor scope on a component boundary when its internal anchor names should stay local to that subtree."
       exampleGroups={anchorScopeExampleGroups}
-      extraReferenceRows={anchorScopeExtraReferenceRows}
     />
   );
 }
@@ -353,10 +310,9 @@ const anchorReferenceSurfaceClassName = `${demoCompactFrameClassName} min-w:0 mi
 const anchorReferenceChipClassName = "min-w:0 max-w:full p-y:[6px] p-x:[9px] bg-color:[color-mix(in_oklab,currentColor_8%,transparent)] text-color:[color-mix(in_oklab,currentColor_72%,transparent)] font-family:mono font-size:[11.5px] overflow-wrap:anywhere word-break:break-word";
 const anchorReferenceNoteClassName = "m:0 font-size:[12px] line-height:[1.45] text-color:[color-mix(in_oklab,currentColor_62%,transparent)]";
 
-function AnchorStructureReference({ className, message, sourceHint, support, tokens }: { className?: string; message: ReactNode; sourceHint?: string; support?: ReactNode; tokens: readonly string[] }) {
+function AnchorStructureReference({ className, message, support, tokens }: { className?: string; message: ReactNode; support?: ReactNode; tokens: readonly string[] }) {
   return (
     <div className={anchorDemoSampleClassName} data-structural-fallback="">
-      {sourceHint ? <span hidden data-source={sourceHint} /> : null}
       <AnchorTokenRow tokens={tokens} />
       <div className={className ? `${anchorReferenceSurfaceClassName} ${className}` : anchorReferenceSurfaceClassName}>
         {tokens.map((token) => (
@@ -384,11 +340,11 @@ function PositionAnchorPairSample({ anchorClassName, anchorLabel, className, pan
   );
 }
 
-function PositionAnchorAutoSample() {
+function PositionAnchorKeywordSample() {
   return (
     <AnchorStructureReference
-      tokens={["position-anchor:auto"]}
-      message="auto needs an implicit anchor association supplied by the surrounding component; this card does not hand-place a panel and pretend that association exists."
+      tokens={["position-anchor:normal", "position-anchor:none", "position-anchor:auto", "position-anchor:match-parent"]}
+      message="normal uses no default anchor when position-area is none and otherwise behaves like auto; none removes the default anchor element; auto uses an implicit anchor when one exists; match-parent reuses the parent's default anchor element when acceptable. This card does not fabricate placements for setup-dependent values."
       support={<BrowserGatedCssNote property="position-anchor" value="auto" effect="an implicit anchor relationship without the required anchor() setup" />}
     />
   );
@@ -399,17 +355,6 @@ function PositionAnchorGlobalKeywordsSample() {
 
   return <AnchorStructureReference tokens={tokens} message="cascade keywords change how the anchor name is sourced; they are inspectable syntax here, not five fabricated placements." />;
 }
-
-const positionAnchorExtraReferenceRows = [
-  standardGeneratedReferenceRow("position-anchor:--menu", "position-anchor:--menu;", "Binds the positioned element to a custom dashed-ident anchor name."),
-  standardGeneratedReferenceRow("position-anchor:[--menu]", "position-anchor:var(--menu);", "Uses bracket syntax for an authored value; a bracketed custom property becomes var(--menu)."),
-  standardGeneratedReferenceRow("position-anchor:$anchor", "position-anchor:var(--anchor);", "Reads the anchor name from a CSS variable."),
-  standardGeneratedReferenceRow("position-anchor:inherit", "position-anchor:inherit;", "Inherits the position-anchor value."),
-  standardGeneratedReferenceRow("position-anchor:initial", "position-anchor:initial;", "Resets position-anchor to its initial value."),
-  standardGeneratedReferenceRow("position-anchor:revert", "position-anchor:revert;", "Reverts position-anchor through the cascade."),
-  standardGeneratedReferenceRow("position-anchor:revert-layer", "position-anchor:revert-layer;", "Reverts position-anchor through the current cascade layer."),
-  standardGeneratedReferenceRow("position-anchor:unset", "position-anchor:unset;", "Unsets position-anchor through inheritance rules."),
-];
 
 const positionAnchorExampleGroups: readonly StandardGeneratedExampleGroup[] = [
   {
@@ -428,20 +373,19 @@ const positionAnchorExampleGroups: readonly StandardGeneratedExampleGroup[] = [
     ],
   },
   {
-    title: "Auto anchor",
-    note: "position-anchor:auto uses the default anchor lookup behavior instead of binding to a named anchor.",
-    samples: [{ key: "position-anchor-auto", node: <PositionAnchorAutoSample /> }],
+    title: "Selection keywords",
+    note: "normal, none, auto, and match-parent cover the keyword forms; each depends on setup outside a standalone named-anchor comparison.",
+    samples: [{ key: "position-anchor-keywords", node: <PositionAnchorKeywordSample /> }],
   },
   {
     title: "Authored values",
-    note: "Custom dashed identifiers, bracket values, and CSS variables cover component-specific anchor names beyond the generated examples.",
+    note: "Custom dashed identifiers and CSS variables cover component-specific anchor names beyond the representative named examples.",
     samples: [
       {
         key: "position-anchor-authored",
         node: (
           <div className={anchorDemoGridClassName}>
             <PositionAnchorPairSample className="position-anchor:--menu" anchorClassName="anchor-name:--menu" anchorLabel="--menu" panelLabel="custom --menu" />
-            <PositionAnchorPairSample className="position-anchor:[--menu]" anchorClassName="anchor-name:--menu" anchorLabel="--menu" panelLabel="var(--menu)" surfaceClassName="$menu:--menu" />
             <PositionAnchorPairSample className="position-anchor:$anchor" anchorClassName="anchor-name:--menu" anchorLabel="--menu" panelLabel="var(--anchor)" surfaceClassName="$anchor:--menu" />
           </div>
         ),
@@ -463,8 +407,8 @@ export function PositionAnchorDemo() {
       property="position-anchor"
       label="position-anchor:"
       note="Position anchors connect a positioned element to a named anchor before position-area chooses where it sits."
+      sourceHint="position-anchor:normal position-anchor:none position-anchor:auto position-anchor:match-parent"
       exampleGroups={positionAnchorExampleGroups}
-      extraReferenceRows={positionAnchorExtraReferenceRows}
     />
   );
 }
@@ -473,9 +417,6 @@ const positionAreaGridClassName = "d:grid grid-columns:[repeat(auto-fit,minmax(m
 const positionAreaSurfaceClassName = `${demoCompactFrameClassName} position:relative anchor-scope:--anchor min-w:0 min-h:[164px] d:grid place-items:center overflow:hidden box-sizing:border`;
 const positionAreaAnchorClassName = `${anchorDemoTargetClassName} anchor-name:--anchor bg-color:#134e4a z-index:1`;
 const positionAreaPanelClassName = `${anchorDemoPanelLayoutClassName} min-w:[82px] max-w:[112px] min-h:[38px] bg-color:#14b8a6 text-color:#fff z-index:2`;
-const positionAreaSourceHint =
-  "position-area:center position-area:top position-area:bottom position-area:left position-area:right position-area:start position-area:end position-area:self-start position-area:self-end position-area:block-start position-area:block-end position-area:inline-start position-area:inline-end position-area:x-start position-area:x-end position-area:y-start position-area:y-end position-area:span-start position-area:span-end position-area:span-self-start position-area:span-self-end position-area:span-all position-area:span-x-start position-area:span-x-end position-area:span-y-start position-area:span-y-end position-area:span-block-start position-area:span-block-end position-area:span-inline-start position-area:span-inline-end position-area:[top_left] position-area:[bottom_right] position-area:none position-area:$area position-area:inherit position-area:initial position-area:revert position-area:revert-layer position-area:unset";
-
 function PositionAreaLiveSample({ token }: { token: string }) {
   return (
     <div className={positionAreaSurfaceClassName} data-anchor-demo="live" data-anchor-value={token}>
@@ -488,7 +429,6 @@ function PositionAreaLiveSample({ token }: { token: string }) {
 function PositionAreaLiveGrid({ className, tokens }: { className?: string; tokens: readonly string[] }) {
   return (
     <div className={className ? `${anchorDemoSampleClassName} ${className}` : anchorDemoSampleClassName}>
-      <span hidden data-source={positionAreaSourceHint} />
       <AnchorTokenRow tokens={tokens} />
       <div className={positionAreaGridClassName}>
         {tokens.map((token) => (
@@ -502,12 +442,38 @@ function PositionAreaLiveGrid({ className, tokens }: { className?: string; token
 function PositionAreaGlobalKeywordsSample() {
   const tokens = ["position-area:inherit", "position-area:initial", "position-area:revert", "position-area:revert-layer", "position-area:unset"] as const;
 
-  return <AnchorStructureReference tokens={tokens} sourceHint={positionAreaSourceHint} message="cascade keywords affect how the preferred area is sourced; this row does not hand-place five boxes and label them as live results." />;
+  return <AnchorStructureReference tokens={tokens} message="cascade keywords affect how the preferred area is sourced; this row does not hand-place five boxes and label them as live results." />;
 }
 
-const positionAreaPhysicalTokens = ["position-area:center", "position-area:top", "position-area:bottom", "position-area:left", "position-area:right"] as const;
-const positionAreaLogicalTokens = ["position-area:start", "position-area:end", "position-area:self-start", "position-area:self-end", "position-area:block-start", "position-area:block-end", "position-area:inline-start", "position-area:inline-end"] as const;
-const positionAreaAxisTokens = ["position-area:x-start", "position-area:x-end", "position-area:y-start", "position-area:y-end"] as const;
+const positionAreaPhysicalTokens = ["position-area:center", "position-area:top", "position-area:bottom", "position-area:left", "position-area:right", "position-area:span-top", "position-area:span-bottom", "position-area:span-left", "position-area:span-right"] as const;
+const positionAreaLogicalTokens = [
+  "position-area:start",
+  "position-area:end",
+  "position-area:self-start",
+  "position-area:self-end",
+  "position-area:block-start",
+  "position-area:block-end",
+  "position-area:self-block-start",
+  "position-area:self-block-end",
+  "position-area:inline-start",
+  "position-area:inline-end",
+  "position-area:self-inline-start",
+  "position-area:self-inline-end",
+] as const;
+const positionAreaAxisTokens = [
+  "position-area:x-start",
+  "position-area:x-end",
+  "position-area:self-x-start",
+  "position-area:self-x-end",
+  "position-area:span-self-x-start",
+  "position-area:span-self-x-end",
+  "position-area:y-start",
+  "position-area:y-end",
+  "position-area:self-y-start",
+  "position-area:self-y-end",
+  "position-area:span-self-y-start",
+  "position-area:span-self-y-end",
+] as const;
 const positionAreaSpanTokens = [
   "position-area:span-start",
   "position-area:span-end",
@@ -520,40 +486,15 @@ const positionAreaSpanTokens = [
   "position-area:span-y-end",
   "position-area:span-block-start",
   "position-area:span-block-end",
+  "position-area:span-self-block-start",
+  "position-area:span-self-block-end",
   "position-area:span-inline-start",
   "position-area:span-inline-end",
+  "position-area:span-self-inline-start",
+  "position-area:span-self-inline-end",
 ] as const;
 const positionAreaPairTokens = ["position-area:[top_left]", "position-area:[bottom_right]"] as const;
 const positionAreaAuthoredTokens = ["position-area:none", "position-area:$area"] as const;
-
-const positionAreaExtraReferenceRows = [
-  standardGeneratedReferenceRow("position-area:self-start", "position-area:self-start;", "Targets the self-start region of the anchor positioning grid."),
-  standardGeneratedReferenceRow("position-area:self-end", "position-area:self-end;", "Targets the self-end region of the anchor positioning grid."),
-  standardGeneratedReferenceRow("position-area:span-start", "position-area:span-start;", "Spans from the start side of the anchor positioning grid."),
-  standardGeneratedReferenceRow("position-area:span-end", "position-area:span-end;", "Spans from the end side of the anchor positioning grid."),
-  standardGeneratedReferenceRow("position-area:span-self-start", "position-area:span-self-start;", "Spans from the self-start side of the anchor positioning grid."),
-  standardGeneratedReferenceRow("position-area:span-self-end", "position-area:span-self-end;", "Spans from the self-end side of the anchor positioning grid."),
-  standardGeneratedReferenceRow("position-area:x-start", "position-area:x-start;", "Targets the x-axis start region."),
-  standardGeneratedReferenceRow("position-area:x-end", "position-area:x-end;", "Targets the x-axis end region."),
-  standardGeneratedReferenceRow("position-area:span-x-start", "position-area:span-x-start;", "Spans from the x-axis start region."),
-  standardGeneratedReferenceRow("position-area:span-x-end", "position-area:span-x-end;", "Spans from the x-axis end region."),
-  standardGeneratedReferenceRow("position-area:y-start", "position-area:y-start;", "Targets the y-axis start region."),
-  standardGeneratedReferenceRow("position-area:y-end", "position-area:y-end;", "Targets the y-axis end region."),
-  standardGeneratedReferenceRow("position-area:span-y-start", "position-area:span-y-start;", "Spans from the y-axis start region."),
-  standardGeneratedReferenceRow("position-area:span-y-end", "position-area:span-y-end;", "Spans from the y-axis end region."),
-  standardGeneratedReferenceRow("position-area:block-end", "position-area:block-end;", "Targets the logical block-end region."),
-  standardGeneratedReferenceRow("position-area:span-block-start", "position-area:span-block-start;", "Spans from the logical block-start region."),
-  standardGeneratedReferenceRow("position-area:span-block-end", "position-area:span-block-end;", "Spans from the logical block-end region."),
-  standardGeneratedReferenceRow("position-area:inline-start", "position-area:inline-start;", "Targets the logical inline-start region."),
-  standardGeneratedReferenceRow("position-area:span-inline-start", "position-area:span-inline-start;", "Spans from the logical inline-start region."),
-  standardGeneratedReferenceRow("position-area:span-inline-end", "position-area:span-inline-end;", "Spans from the logical inline-end region."),
-  standardGeneratedReferenceRow("position-area:$area", "position-area:var(--area);", "Reads the preferred anchor-position area from a CSS variable."),
-  standardGeneratedReferenceRow("position-area:inherit", "position-area:inherit;", "Inherits the position-area value."),
-  standardGeneratedReferenceRow("position-area:initial", "position-area:initial;", "Resets position-area to its initial value."),
-  standardGeneratedReferenceRow("position-area:revert", "position-area:revert;", "Reverts position-area through the cascade."),
-  standardGeneratedReferenceRow("position-area:revert-layer", "position-area:revert-layer;", "Reverts position-area through the current cascade layer."),
-  standardGeneratedReferenceRow("position-area:unset", "position-area:unset;", "Unsets position-area through inheritance rules."),
-];
 
 const positionAreaExampleGroups: readonly StandardGeneratedExampleGroup[] = [
   {
@@ -610,8 +551,8 @@ export function PositionAreaDemo() {
       property="position-area"
       label="position-area:"
       note="Position area chooses the preferred region around an anchor; arbitrary pairs use bracket syntax when the area needs two words."
+      sourceHint="position-area:[top_left] position-area:none position-area:inherit position-area:initial position-area:revert position-area:revert-layer position-area:unset"
       exampleGroups={positionAreaExampleGroups}
-      extraReferenceRows={positionAreaExtraReferenceRows}
     />
   );
 }
@@ -671,14 +612,9 @@ function PositionVisibilitySample({
 }
 
 const positionVisibilityGlobalTokens = ["position-vis:inherit", "position-vis:initial", "position-vis:revert", "position-vis:revert-layer", "position-vis:unset"] as const;
-const positionVisibilityGlobalSourceHint = "position-vis:inherit position-vis:initial position-vis:revert position-vis:revert-layer position-vis:unset";
-const positionVisibilityConditionalSourceHint = "position-vis:anchors-valid position-vis:anchors-visible position-vis:[anchors-valid_no-overflow]";
-
 function PositionVisibilityGlobalKeywordsSample() {
-  return <AnchorStructureReference tokens={positionVisibilityGlobalTokens} sourceHint={positionVisibilityGlobalSourceHint} message="cascade keywords change how a guard is sourced; they do not define five distinct anchor states to draw." />;
+  return <AnchorStructureReference tokens={positionVisibilityGlobalTokens} message="cascade keywords change how a guard is sourced; they do not define five distinct anchor states to draw." />;
 }
-
-const positionVisibilityExtraReferenceRows = [standardGeneratedReferenceRow("position-vis:$visibility", "position-visibility:var(--visibility);", "Reads the position-visibility guard from a CSS variable.")];
 
 const positionVisibilityExampleGroups: readonly StandardGeneratedExampleGroup[] = [
   {
@@ -686,23 +622,16 @@ const positionVisibilityExampleGroups: readonly StandardGeneratedExampleGroup[] 
     note: "always uses a real anchor-positioned panel. The conditional anchor-state guards stay explicit references when this compact static card cannot prove their required invalid, scrolled, or occluded state.",
     samples: [
       {
-        key: "position-visibility-anchors-valid-reference",
-        node: (
-          <AnchorStructureReference
-            tokens={["position-vis:anchors-valid"]}
-            sourceHint={positionVisibilityConditionalSourceHint}
-            message="current Chromium reports CSS.supports(&quot;position-visibility&quot;, &quot;anchors-valid&quot;) as false, so this card keeps the emitted class inspectable without claiming that a missing anchor was hidden live."
-            support={<BrowserGatedCssNote property="position-visibility" value="anchors-valid" effect="a live invalid-anchor suppression" />}
-          />
-        ),
+        key: "position-visibility-anchor-valid-reference",
+        node: <AnchorStructureReference tokens={["position-vis:anchor-valid"]} message="this compact card keeps the emitted class inspectable without fabricating a missing-anchor result." support={<BrowserGatedCssNote property="position-visibility" value="anchor-valid" effect="a live invalid-anchor suppression" />} />,
       },
       {
-        key: "position-visibility-anchors-visible-reference",
+        key: "position-visibility-anchor-visible-reference",
         node: (
           <AnchorStructureReference
-            tokens={["position-vis:anchors-visible"]}
-            message="anchors-visible needs a real scrolling or occlusion context. A visibility:hidden anchor would trigger separate anchor hiding behavior, so this card does not use that shortcut as fake proof."
-            support={<BrowserGatedCssNote property="position-visibility" value="anchors-visible" effect="a guaranteed scroll or occlusion suppression in this static card" />}
+            tokens={["position-vis:anchor-visible"]}
+            message="anchor-visible needs a real scrolling or occlusion context. A visibility:hidden anchor would trigger separate anchor hiding behavior, so this card does not use that shortcut as fake proof."
+            support={<BrowserGatedCssNote property="position-visibility" value="anchor-visible" effect="a guaranteed scroll or occlusion suppression in this static card" />}
           />
         ),
       },
@@ -725,7 +654,7 @@ const positionVisibilityExampleGroups: readonly StandardGeneratedExampleGroup[] 
   },
   {
     title: "Overflow guard",
-    note: "no-overflow suppresses an anchored panel when its chosen placement would exceed the relevant viewport or scrollport.",
+    note: "no-overflow suppresses an anchored panel when it still overflows its inset-modified containing block after position-try fallbacks.",
     samples: [
       {
         key: "position-visibility-overflow",
@@ -735,7 +664,7 @@ const positionVisibilityExampleGroups: readonly StandardGeneratedExampleGroup[] 
             anchorLabel="edge anchor"
             anchorState="edge"
             className="position-vis:no-overflow"
-            expectation="The right-side anchored panel exceeds the available position area, so the browser suppresses it."
+            expectation="The right-side anchored panel still overflows its inset-modified containing block, so the browser suppresses it."
             panelDetail="would overflow"
             panelTitle="guarded panel"
             positionAnchorClassName="position-anchor:--overflow-anchor"
@@ -752,9 +681,9 @@ const positionVisibilityExampleGroups: readonly StandardGeneratedExampleGroup[] 
         key: "position-visibility-combined",
         node: (
           <AnchorStructureReference
-            tokens={["position-vis:[anchors-valid_no-overflow]"]}
-            message="the combined value includes anchors-valid, which current Chromium does not accept; no hand-hidden panel stands in for that unsupported behavior."
-            support={<BrowserGatedCssNote property="position-visibility" value="anchors-valid no-overflow" effect="a live two-condition guard" />}
+            tokens={["position-vis:[anchor-valid_no-overflow]"]}
+            message="the combined value requires both anchor validity and overflow setup; no hand-hidden panel stands in for that environment-dependent behavior."
+            support={<BrowserGatedCssNote property="position-visibility" value="anchor-valid no-overflow" effect="a live two-condition guard" />}
           />
         ),
       },
@@ -793,12 +722,12 @@ export function PositionVisibilityDemo() {
   return (
     <PositioningCanvas
       title="position-visibility"
-      intro="Controls when an anchor-positioned element is hidden because its anchor is invalid, invisible, or overflowing."
+      intro="Controls when an anchor-positioned element is hidden because its default anchor is unresolved or invisible, or because the positioned box still overflows after fallback."
       property="position-visibility"
       label="position-vis:"
-      note="Position visibility guards anchor-positioned UI when anchors are missing, hidden, or would push the panel out of the available area."
+      note="Position visibility guards anchor-positioned UI when its default anchor cannot be resolved or is invisible, and when the positioned box still overflows its inset-modified containing block after position-try."
+      sourceHint="position-vis:anchor-valid position-vis:anchor-visible position-vis:[anchor-valid_no-overflow] position-vis:inherit position-vis:initial position-vis:revert position-vis:revert-layer position-vis:unset"
       exampleGroups={positionVisibilityExampleGroups}
-      extraReferenceRows={positionVisibilityExtraReferenceRows}
     />
   );
 }
@@ -865,22 +794,9 @@ function PositionTryLiveSample({
 }
 
 const positionTryGlobalTokens = ["position-try:inherit", "position-try:initial", "position-try:revert", "position-try:revert-layer", "position-try:unset"] as const;
-const positionTryGlobalSourceHint = "position-try:inherit position-try:initial position-try:revert position-try:revert-layer position-try:unset";
-
 function PositionTryGlobalKeywordsSample() {
-  return <AnchorStructureReference tokens={positionTryGlobalTokens} sourceHint={positionTryGlobalSourceHint} message="cascade keywords source the shorthand through inheritance or rollback; they are not separate fallback geometries to draw." />;
+  return <AnchorStructureReference tokens={positionTryGlobalTokens} message="cascade keywords source the shorthand through inheritance or rollback; they are not separate fallback geometries to draw." />;
 }
-
-const positionTryExtraReferenceRows = [
-  standardGeneratedReferenceRow("position-try:[most-height_flip-block]", "position-try:most-height flip-block;", "Sets the try order and fallback list together in the shorthand."),
-  standardGeneratedReferenceRow("position-try:--fallback", "position-try:--fallback;", "References a named @position-try option."),
-  standardGeneratedReferenceRow("position-try:$try", "position-try:var(--try);", "Reads the complete position-try shorthand value from a CSS variable."),
-  standardGeneratedReferenceRow("position-try:inherit", "position-try:inherit;", "Inherits both position-try subproperties."),
-  standardGeneratedReferenceRow("position-try:initial", "position-try:initial;", "Resets both position-try subproperties to their initial values."),
-  standardGeneratedReferenceRow("position-try:revert", "position-try:revert;", "Reverts both position-try subproperties through the cascade."),
-  standardGeneratedReferenceRow("position-try:revert-layer", "position-try:revert-layer;", "Reverts both position-try subproperties through the current cascade layer."),
-  standardGeneratedReferenceRow("position-try:unset", "position-try:unset;", "Unsets both position-try subproperties through inheritance rules."),
-];
 
 const positionTryExampleGroups: readonly StandardGeneratedExampleGroup[] = [
   {
@@ -963,12 +879,12 @@ export function PositionTryDemo() {
   return (
     <PositioningCanvas
       title="position-try"
-      intro="Sets anchor-position fallback order and fallback candidates with one shorthand."
+      intro="Sets anchor-position fallback order and fallback candidates with one shorthand; it requires at least one fallback candidate."
       property="position-try"
       label="position-try:"
-      note="The shorthand is useful when the try order and fallback list belong together as one anchor-positioning decision."
+      note="The shorthand requires at least one fallback candidate; an optional try order can precede that fallback list as one anchor-positioning decision."
+      sourceHint="position-try:--fallback position-try:inherit position-try:initial position-try:revert position-try:revert-layer position-try:unset"
       exampleGroups={positionTryExampleGroups}
-      extraReferenceRows={positionTryExtraReferenceRows}
     />
   );
 }

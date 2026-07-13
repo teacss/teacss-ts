@@ -28,6 +28,14 @@ describe("PaddingDemo", () => {
     expect(html.includes("min-h:[76px] d:grid align-items:center justify-items:start")).toEqual(true);
     expect(html.includes("grid-columns:[repeat(4,minmax(0,1fr))]")).toEqual(true);
     expect(html.includes("grid-columns:[repeat(auto-fit,minmax(min(100%,150px),1fr))]@max-[760px]")).toEqual(true);
+    expect(html.includes('data-token="p:$padding"')).toEqual(true);
+    expect(html.includes('data-token="p:$padding|2px"')).toEqual(true);
+    expect(html.includes("Reads padding from the CSS variable --padding.")).toEqual(true);
+    expect(html.includes("Reads padding from --padding and falls back to 2px when the variable is unset.")).toEqual(true);
+    expect(html.includes('data-token="p:10in"')).toEqual(false);
+    expect(html.includes('data-token="p:auto"')).toEqual(false);
+    expect(html.includes('data-token="p:-1x"')).toEqual(false);
+    expect(html.includes('data-token="p:[-2px]"')).toEqual(false);
   });
 });
 

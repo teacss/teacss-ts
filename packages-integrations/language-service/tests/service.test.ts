@@ -276,6 +276,25 @@ it("suggests completions for a partial token", async () => {
   expect(result?.items.length).toBeGreaterThan(0);
 });
 
+it("suggests current anchor-name and position-anchor values", async () => {
+  const { root, service } = await createWorkspace();
+  const anchorNameCode = '<div class="anchor-name:" />\n';
+  const anchorNameDoc = makeDoc(root, anchorNameCode);
+  const anchorNameOffset = anchorNameCode.indexOf("anchor-name:") + "anchor-name:".length;
+  const anchorNameResult = await service.getCompletions(anchorNameDoc, anchorNameDoc.positionAt(anchorNameOffset));
+
+  expect(anchorNameResult?.items.some((item) => item.label === "anchor-name:none")).toEqual(true);
+  expect(anchorNameResult?.items.some((item) => item.label === "anchor-name:--anchor")).toEqual(true);
+
+  const positionAnchorCode = '<div class="position-anchor:" />\n';
+  const positionAnchorDoc = makeDoc(root, positionAnchorCode);
+  const positionAnchorOffset = positionAnchorCode.indexOf("position-anchor:") + "position-anchor:".length;
+  const positionAnchorResult = await service.getCompletions(positionAnchorDoc, positionAnchorDoc.positionAt(positionAnchorOffset));
+
+  expect(positionAnchorResult?.items.some((item) => item.label === "position-anchor:auto")).toEqual(true);
+  expect(positionAnchorResult?.items.some((item) => item.label === "position-anchor:match-parent")).toEqual(true);
+});
+
 it("flags an unregistered @custom var in a CSS entry", async () => {
   const { root, service } = await createWorkspace();
   const doc = makeCssDoc(root, "@custom {\n  --color-brand-500: #0f766e;\n  --totally-random: 1;\n}\n@teacss;\n");

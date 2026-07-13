@@ -222,6 +222,12 @@ function parseCompleteFunction(value: string): { args: string; name: string } | 
   return { name: decodeCssIdentifier(value.slice(0, openIndex)).toLowerCase(), args: value.slice(openIndex + 1, -1).trim() };
 }
 
+/** True only for an explicit negative numeric literal; math functions keep CSS's computed-value clamping behavior. */
+export function isNegativeNumericLiteral(value: string): boolean {
+  const candidate = value.trim();
+  return (cssNumberRe.test(candidate) || cssLengthPercentageRe.test(candidate)) && Number.parseFloat(candidate) < 0;
+}
+
 function isValidSubstitutionFunction(name: string, args: string): boolean {
   const parts = splitTopLevelCommas(args);
   if (name === "var") return isCssDashedIdentifier(parts[0]);

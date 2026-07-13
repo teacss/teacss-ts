@@ -1,9 +1,34 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { BorderColorDemo, BorderDemo, BorderImageOutsetDemo, BorderImageSliceDemo, BorderImageSourceDemo, BorderImageWidthDemo, BorderRadiusDemo, BorderStyleDemo, BorderWidthDemo, CornerDemo, CornerShapeDemo, OutlineColorDemo, OutlineDemo, OutlineOffsetDemo, OutlineStyleDemo, OutlineWidthDemo } from "./BordersDemo";
+import {
+  BorderColorDemo,
+  BorderDemo,
+  BorderImageDemo,
+  BorderImageOutsetDemo,
+  BorderImageSliceDemo,
+  BorderImageSourceDemo,
+  BorderImageWidthDemo,
+  BorderRadiusDemo,
+  BorderRepeatDemo,
+  BorderStyleDemo,
+  BorderWidthDemo,
+  CornerDemo,
+  CornerShapeDemo,
+  OutlineColorDemo,
+  OutlineDemo,
+  OutlineOffsetDemo,
+  OutlineStyleDemo,
+  OutlineWidthDemo,
+} from "./BordersDemo";
 
 function countOccurrences(source: string, needle: string) {
   return source.split(needle).length - 1;
+}
+
+function explanationFor(html: string, token: string) {
+  const tokenIndex = html.indexOf(`data-token="${token}"`);
+  if (tokenIndex < 0) return "";
+  return html.slice(tokenIndex).match(/data-explain="([^"]*)"/)?.[1] ?? "";
 }
 
 describe("BorderRadiusDemo", () => {
@@ -86,6 +111,55 @@ describe("Border demos", () => {
     expect(html.includes("Dashed line = unchanged border box")).toEqual(true);
   });
 
+  it("explains cascade, variable fallback, variable, and bracket forms before keywords or scales", () => {
+    const colorHtml = renderToStaticMarkup(<BorderColorDemo />);
+    const radiusHtml = renderToStaticMarkup(<BorderRadiusDemo />);
+    const sourceHtml = renderToStaticMarkup(<BorderImageSourceDemo />);
+    const widthHtml = renderToStaticMarkup(<BorderImageWidthDemo />);
+    const outsetHtml = renderToStaticMarkup(<BorderImageOutsetDemo />);
+    const imageHtml = renderToStaticMarkup(<BorderImageDemo />);
+    const repeatHtml = renderToStaticMarkup(<BorderRepeatDemo />);
+
+    expect(explanationFor(colorHtml, "border-color:$color|white")).toEqual("Reads border color on all edges from the --color CSS variable with the authored fallback.");
+    expect(explanationFor(radiusHtml, "radius:$edgeRadius")).toEqual("Reads the radius on all corners from the --edgeRadius CSS variable.");
+    expect(explanationFor(radiusHtml, "radius:[10px_20px]")).toEqual("Uses the exact bracketed CSS value for the radius on all corners.");
+    expect(explanationFor(radiusHtml, "radius-t:[10px_20px/30px_40px]")).toEqual("Uses the exact bracketed CSS value for the radius on the top corner pair; slash syntax gives each owned corner separate horizontal and vertical radii.");
+    expect(explanationFor(sourceHtml, "border-image-source:$source")).toEqual("Reads border-image-source from the --source CSS variable.");
+    expect(explanationFor(sourceHtml, "border-image-source:[url(star.png)]")).toEqual("Uses the exact bracketed CSS image value for border-image-source.");
+    expect(explanationFor(sourceHtml, "border-image-source:initial")).toEqual("Resets border-image-source to the CSS initial value.");
+    expect(explanationFor(renderToStaticMarkup(<BorderImageSliceDemo />), "border-image-slice:[30_fill]")).toEqual("Uses the exact bracketed CSS value for border-image-slice and paints the center region with fill.");
+    expect(explanationFor(widthHtml, "border-image-width:$width")).toEqual("Reads border-image-width from the --width CSS variable.");
+    expect(explanationFor(widthHtml, "border-image-width:[10px]")).toEqual("Uses the exact bracketed CSS value for border-image-width.");
+    expect(explanationFor(outsetHtml, "border-image-outset:$outset")).toEqual("Reads border-image-outset from the --outset CSS variable.");
+    expect(explanationFor(outsetHtml, "border-image-outset:[7px]")).toEqual("Uses the exact bracketed CSS value for border-image-outset.");
+    expect(explanationFor(imageHtml, "border-image:$image")).toEqual("Reads border-image from the --image CSS variable.");
+    expect(explanationFor(imageHtml, "border-image:[url(star.png)_30_round]")).toEqual("Uses the exact bracketed CSS border-image shorthand, keeping its source, slice, width, outset, and repeat components together.");
+    expect(explanationFor(repeatHtml, "border-repeat:$repeat")).toEqual("Reads border-image-repeat from the --repeat CSS variable.");
+    expect(explanationFor(repeatHtml, "border-repeat:[stretch_round]")).toEqual("Uses the exact bracketed CSS value for border-image-repeat, including distinct horizontal and vertical modes.");
+  });
+
+  it("keeps border-image fixture geometry in TeaCSS classes and inline styles only for dynamic assets", () => {
+    const sourceHtml = renderToStaticMarkup(<BorderImageSourceDemo />);
+    const sliceHtml = renderToStaticMarkup(<BorderImageSliceDemo />);
+    const widthHtml = renderToStaticMarkup(<BorderImageWidthDemo />);
+    const outsetHtml = renderToStaticMarkup(<BorderImageOutsetDemo />);
+
+    expect(sourceHtml.includes("box-sizing:border-box d:grid place-items:center p-y:[10px] p-x:[14px]")).toEqual(true);
+    expect(sourceHtml.includes("w:[240px] h:[104px] border-width:14 border-style:solid")).toEqual(true);
+    expect(sourceHtml.includes("style=")).toEqual(false);
+    expect(widthHtml.includes("w:[220px] h:[104px] border-width:8 border-style:solid")).toEqual(true);
+    expect(widthHtml.includes("style=")).toEqual(false);
+    expect(outsetHtml.includes("w:[184px] h:[76px] border-width:8 border-style:solid")).toEqual(true);
+    expect(outsetHtml.includes("style=")).toEqual(false);
+    expect(sliceHtml.includes("w:[240px] h:[126px] border-width:18 border-style:solid")).toEqual(true);
+    expect(countOccurrences(sliceHtml, 'data-dynamic-asset-style=""')).toEqual(2);
+    expect(countOccurrences(sliceHtml, "border-image-source:url(&quot;data:image/svg+xml")).toEqual(2);
+    expect(`${sourceHtml}${sliceHtml}${widthHtml}${outsetHtml}`.includes("data-dynamic-geometry-style")).toEqual(false);
+    expect(`${sourceHtml}${sliceHtml}${widthHtml}${outsetHtml}`.includes("width:240px")).toEqual(false);
+    expect(`${sourceHtml}${sliceHtml}${widthHtml}${outsetHtml}`.includes("height:104px")).toEqual(false);
+    expect(`${sourceHtml}${sliceHtml}${widthHtml}${outsetHtml}`.includes("padding:10px 14px")).toEqual(false);
+  });
+
   it("organizes border core examples like outlines with concrete groups", () => {
     const html = renderToStaticMarkup(<BorderDemo />);
 
@@ -100,6 +174,24 @@ describe("Border demos", () => {
     expect(html.includes("border-a border-color:jade-500")).toEqual(true);
     expect(html.includes("border-s border-color:jade-500")).toEqual(true);
     expect(html.includes("border:[2px_solid_#0f766e]")).toEqual(true);
+    expect(html.includes("border-x/y target physical left/right and top/bottom pairs")).toEqual(true);
+    expect(html.includes("border-a/c target logical inline/block axes")).toEqual(true);
+  });
+
+  it("uses a discrete nine-slice source so border-image repeat modes remain comparable", () => {
+    const html = renderToStaticMarkup(<BorderRepeatDemo />);
+
+    expect(countOccurrences(html, 'data-border-repeat-fixture="discrete-nine-slice"')).toEqual(4);
+    expect(countOccurrences(html, 'data-dynamic-asset-style=""')).toEqual(4);
+    expect(html.includes("data:image/svg+xml")).toEqual(true);
+    expect(html.includes("repeating-linear-gradient")).toEqual(false);
+    expect(html.includes("border-repeat:stretch")).toEqual(true);
+    expect(html.includes("border-repeat:repeat")).toEqual(true);
+    expect(html.includes("border-repeat:round")).toEqual(true);
+    expect(html.includes("border-repeat:space")).toEqual(true);
+    expect(countOccurrences(html, 'data-token="border-repeat:[stretch_round]"')).toEqual(1);
+    expect(countOccurrences(html, 'data-token="border-repeat:$repeat"')).toEqual(1);
+    expect(html.includes("border-repeat:$value")).toEqual(false);
   });
 
   it("keeps border longhand examples visible with explicit border composition", () => {
@@ -131,6 +223,8 @@ describe("Border demos", () => {
     expect(html.includes("border-t-color:pink-500")).toEqual(true);
     expect(html.includes("border-a-color:teal-500")).toEqual(true);
     expect(html.includes("border-s-color:jade-500")).toEqual(true);
+    expect(countOccurrences(html, 'data-token="border-color:$color"')).toEqual(1);
+    expect(countOccurrences(html, 'data-token="border-color:inherit"')).toEqual(1);
   });
 
   it("labels border token reference subgroups by CSS property", () => {
@@ -154,6 +248,10 @@ describe("Border demos", () => {
     expect(widthHtml.includes('data-reference-subgroup="border-top-width"')).toEqual(true);
     expect(widthHtml.includes(">border-width</p>")).toEqual(true);
     expect(widthHtml.includes("border-width:[3px]")).toEqual(true);
+    expect(widthHtml.includes("border-width:1x")).toEqual(true);
+    expect(widthHtml.includes("border-width:$width")).toEqual(true);
+    expect(widthHtml.includes("border-width:$value")).toEqual(false);
+    expect(widthHtml.includes("Uses the 1x spacing theme token for border width on all edges.")).toEqual(true);
 
     expect(styleHtml.includes('data-reference-subgroup="border-style"')).toEqual(true);
     expect(styleHtml.includes('data-reference-subgroup="border-left-style + border-right-style"')).toEqual(true);
@@ -164,7 +262,7 @@ describe("Border demos", () => {
 
     expect(colorHtml.includes('data-reference-subgroup="border-color"')).toEqual(false);
     expect(colorHtml.includes(">border-color</p>")).toEqual(false);
-    expect(colorHtml.includes("border-color:red-800/50")).toEqual(true);
+    expect(colorHtml.includes("border-color:red-500/50")).toEqual(true);
 
     expect(`${borderHtml}${widthHtml}${styleHtml}${colorHtml}`.includes("--T-border-style")).toEqual(false);
   });
@@ -180,7 +278,8 @@ describe("Border demos", () => {
     expect(html.includes(">CSS color keywords</p>")).toEqual(true);
     expect(html.includes(">Supported forms</p>")).toEqual(true);
     expect(html.includes(">Global keywords</p>")).toEqual(true);
-    expect(html.includes("border-color:$value|rgb(0,0,0)")).toEqual(true);
+    expect(html.includes("border-color:$color|white")).toEqual(true);
+    expect(html.includes("border-color:$value")).toEqual(false);
     expect(html.includes("border-t-color:blue-800")).toEqual(true);
     expect(html.includes("border-a-color:pink-500")).toEqual(true);
     expect(html.includes("border-s-color:jade-500")).toEqual(true);
@@ -189,6 +288,15 @@ describe("Border demos", () => {
     expect(html.includes('data-token="border-a-color:transparent"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="border-top-color"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="border-inline-color"')).toEqual(true);
+  });
+
+  it("describes color global keywords for the property being documented", () => {
+    const borderHtml = renderToStaticMarkup(<BorderColorDemo />);
+    const outlineHtml = renderToStaticMarkup(<OutlineColorDemo />);
+
+    expect(borderHtml.includes("Uses the parent element&#x27;s border-color value.")).toEqual(true);
+    expect(outlineHtml.includes("Uses the parent element&#x27;s outline-color value.")).toEqual(true);
+    expect(`${borderHtml}${outlineHtml}`.includes("Uses the parent element&#x27;s color value.")).toEqual(false);
   });
 });
 
@@ -211,6 +319,10 @@ describe("Corner demos", () => {
     expect(html.includes("radius-t:[10px_26px] corner-t:[10px_26px_scoop_notch]")).toEqual(true);
     expect(html.includes("radius-ss:[14px] corner-ss:[14px_bevel]")).toEqual(true);
     expect(html.includes("radius:$cornerRadius corner:$corner")).toEqual(true);
+    expect(html.includes('data-support="browser-gated"')).toEqual(true);
+    expect(html.includes('data-support-property="corner"')).toEqual(true);
+    expect(html.includes('data-support-value="14px bevel"')).toEqual(true);
+    expect(html.includes("radius-only placeholder")).toEqual(true);
   });
 
   it("organizes corner-shape core examples like spacing with concrete groups", () => {
@@ -293,7 +405,11 @@ describe("Outline demos", () => {
 
     expect(colorHtml.includes('data-reference-subgroup="outline-color"')).toEqual(false);
     expect(colorHtml.includes(">outline-color</p>")).toEqual(false);
-    expect(colorHtml.includes("outline-color:red-800/50")).toEqual(true);
+    expect(colorHtml.includes("outline-color:red-500/50")).toEqual(true);
+    expect(colorHtml.includes("outline-color:$color|white")).toEqual(true);
+    expect(colorHtml.includes("outline-color:$value")).toEqual(false);
+    expect(countOccurrences(colorHtml, 'data-token="outline-color:$color"')).toEqual(1);
+    expect(countOccurrences(colorHtml, 'data-token="outline-color:inherit"')).toEqual(1);
 
     expect(offsetHtml.includes('data-reference-subgroup="outline-offset"')).toEqual(true);
     expect(offsetHtml.includes(">outline-offset</p>")).toEqual(true);

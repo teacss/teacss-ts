@@ -31,6 +31,8 @@ describe("JustifyContentDemo", () => {
     expect(html.includes("min-w:[84px]")).toEqual(true);
     expect(html.includes("overflow:auto")).toEqual(true);
     expect(html.includes("do not guarantee visual differences")).toEqual(true);
+    expect(html.includes("main axis in flex layout and the inline axis in grid layout")).toEqual(true);
+    expect(html.includes("main (inline) axis")).toEqual(false);
     expect(oversizedItem.includes("min-w:[18px]")).toEqual(false);
   });
 });
@@ -119,6 +121,8 @@ describe("AlignContentDemo", () => {
     expect(html.includes("font-size:[22px]")).toEqual(true);
     expect(html.includes("font-size:[13px]")).toEqual(true);
     expect(html.includes("do not guarantee visual differences")).toEqual(true);
+    expect(html.includes("cross axis of a multi-line flex container or the block axis of a grid container")).toEqual(true);
+    expect(html.includes("only matters after content wraps")).toEqual(false);
   });
 });
 
@@ -149,6 +153,8 @@ describe("AlignItemsDemo", () => {
     expect(html.includes("font-size:[13px] p-t:[14px]")).toEqual(true);
     expect(html.includes("d:grid place-items:center p-y:0")).toEqual(true);
     expect(html.includes("do not guarantee visual differences")).toEqual(true);
+    expect(html.includes("cross axis in flex layout and the block axis in grid layout")).toEqual(true);
+    expect(html.includes("cross (block) axis")).toEqual(false);
   });
 });
 

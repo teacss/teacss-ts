@@ -18,6 +18,16 @@ describe("RuleDemo", () => {
     expect(html.includes('data-reference-subgroup="column-rule"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="row-rule"')).toEqual(true);
     expect(html.includes('data-rule-axis="rule"')).toEqual(true);
+    expect(html.includes("bg-image:[linear-gradient(to_right,transparent_0_42px")).toEqual(true);
+    expect(html.includes("position:absolute i:[8px] pointer-events:none")).toEqual(true);
+    expect(html.includes("background-image:linear-gradient")).toEqual(false);
+    expect(html.includes('style="position:absolute;inset:8px;pointer-events:none"')).toEqual(false);
+    expect(html.includes('data-support="browser-gated"')).toEqual(true);
+    expect(html.includes("explanatory overlays, not browser-rendered CSS gap decorations")).toEqual(true);
+    expect(html.includes("Uses the parent element&#x27;s column-rule value.")).toEqual(true);
+    expect(html.includes("Uses the parent element&#x27;s row-rule value.")).toEqual(true);
+    expect(html.includes("Uses the parent element&#x27;s rule-column value.")).toEqual(false);
+    expect(html.includes("Uses the parent element&#x27;s rule-row value.")).toEqual(false);
   });
 });
 
@@ -34,6 +44,14 @@ describe("RuleBreakDemo", () => {
     expect(html.includes('data-reference-subgroup="column-rule-break"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="row-rule-break"')).toEqual(true);
     expect(html.includes('data-break-axis="rule"')).toEqual(true);
+    expect(countOccurrences(html, "Lets the browser choose where gap decoration segments break.")).toEqual(3);
+    expect(html.includes("Sets rule-break to normal.")).toEqual(false);
+    expect(html.includes("Sets rule-column-break to normal.")).toEqual(false);
+    expect(html.includes("Sets rule-row-break to normal.")).toEqual(false);
+    expect(html.includes("Uses the parent element&#x27;s column-rule-break value.")).toEqual(true);
+    expect(html.includes("grid-column:[1/3] grid-row:[1/2]")).toEqual(true);
+    expect(html.includes("grid-column:[1/2] grid-row:[2/4]")).toEqual(true);
+    expect(html.includes('style="grid-column')).toEqual(false);
   });
 });
 
@@ -50,6 +68,9 @@ describe("RuleInsetDemo", () => {
     expect(html.includes('data-reference-subgroup="column-rule-inset"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="row-rule-inset"')).toEqual(true);
     expect(html.includes('data-inset-overlay=""')).toEqual(true);
+    expect(countOccurrences(html, "Uses the 1x spacing theme token for the gap decoration inset.")).toEqual(3);
+    expect(html.includes("Sets rule-column-inset to 1x.")).toEqual(false);
+    expect(html.includes("Uses the parent element&#x27;s row-rule-inset value.")).toEqual(true);
   });
 });
 
@@ -63,11 +84,17 @@ describe("Rule inset component demos", () => {
     expect(cap.includes("rule-inset-cap:2")).toEqual(true);
     expect(cap.includes("rule-column-inset-cap:[10%]")).toEqual(true);
     expect(cap.includes("rule-row-inset-cap:$inset")).toEqual(true);
+    expect(cap.includes("one or two cap endpoint inset values")).toEqual(true);
     expect(junction.includes("rule-inset-junction:2")).toEqual(true);
     expect(junction.includes("rule-column-inset-junction:[10%]")).toEqual(true);
     expect(junction.includes("rule-row-inset-junction:$inset")).toEqual(true);
+    expect(junction.includes("one or two junction endpoint inset values")).toEqual(true);
     expect(start.includes("rule-inset-start:2")).toEqual(true);
     expect(end.includes("rule-inset-end:$inset")).toEqual(true);
+    expect(start.includes("Uses bracket syntax for one start endpoint inset length or percentage.")).toEqual(true);
+    expect(end.includes("Uses bracket syntax for one end endpoint inset length or percentage.")).toEqual(true);
+    expect(start.includes("cap and optional junction inset list")).toEqual(false);
+    expect(end.includes("cap and optional junction inset list")).toEqual(false);
     expect(cap.includes('data-gutter-example-list=""')).toEqual(true);
     expect(start.includes('data-gutter-example-list=""')).toEqual(true);
   });
@@ -87,6 +114,10 @@ describe("RuleVisibilityItemsDemo", () => {
     expect(html.includes('data-reference-subgroup="column-rule-visibility-items"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="row-rule-visibility-items"')).toEqual(true);
     expect(html.includes('data-visibility-axis="rule"')).toEqual(true);
+    expect(html.includes("Uses the parent element&#x27;s rule-visibility-items value.")).toEqual(true);
+    expect(html.includes("Uses the parent element&#x27;s column-rule-visibility-items value.")).toEqual(true);
+    expect(html.includes("Uses the parent element&#x27;s row-rule-visibility-items value.")).toEqual(true);
+    expect(html.includes("Uses the parent element&#x27;s rule-vis value.")).toEqual(false);
   });
 });
 
@@ -105,6 +136,9 @@ describe("RuleColorDemo", () => {
     expect(html.includes('data-color-axis="rule"')).toEqual(true);
     expect(html.includes(">Global keywords</p>")).toEqual(true);
     expect(html.includes("rule-color:inherit")).toEqual(true);
+    expect(countOccurrences(html, "Uses the red-800 palette color for the gap decoration.")).toEqual(3);
+    expect(html.includes("Sets rule-column-color to red-800.")).toEqual(false);
+    expect(html.includes("Uses the parent element&#x27;s column-rule-color value.")).toEqual(true);
   });
 });
 
@@ -133,6 +167,9 @@ describe("RuleStyleDemo", () => {
     expect(html.includes('data-reference-subgroup="column-rule-style"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="row-rule-style"')).toEqual(true);
     expect(html.includes('data-style-axis="rule"')).toEqual(true);
+    expect(countOccurrences(html, "Sets the gap decoration style to dashed.")).toEqual(3);
+    expect(html.includes("Sets rule-row-style to dashed.")).toEqual(false);
+    expect(html.includes("Uses the parent element&#x27;s row-rule-style value.")).toEqual(true);
   });
 });
 
@@ -150,5 +187,8 @@ describe("RuleWidthDemo", () => {
     expect(html.includes('data-reference-subgroup="column-rule-width"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="row-rule-width"')).toEqual(true);
     expect(html.includes('data-width-axis="rule"')).toEqual(true);
+    expect(countOccurrences(html, "Uses the CSS thin line width keyword.")).toEqual(3);
+    expect(html.includes("Sets rule-column-width to thin.")).toEqual(false);
+    expect(html.includes("Uses the parent element&#x27;s column-rule-width value.")).toEqual(true);
   });
 });

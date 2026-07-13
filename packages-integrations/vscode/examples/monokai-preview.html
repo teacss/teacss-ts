@@ -31,9 +31,9 @@
     <!-- property #afcef6 · operator ':' #f390b3 · number/value #d2a3ff -->
       <div class="p:4 m:2 bg-color:red-500 text-color:blue-600"></div>
     <!-- bare keyword (bare value) => class #bfa3e6 soft orchid (value's sibling) -->
-      <div class="relative border-box truncate italic"></div>
+      <div class="relative border-box"></div>
     <!-- named value => keyword #d2a3ff -->
-      <div class="text-align:center font-weight:bold position:absolute"></div>
+      <div class="text-align:center font-weight:bold font-style:italic position:absolute"></div>
     <!-- color value => enumMember #d2a3ff -->
       <div class="bg-color:red-500 text-color:#fff border-color:red bg-color:red-500/50"></div>
     <!-- arbitrary value: brackets + inner '_' => operator.bracket #c5b698 warm sand; content => string #d2a3ff -->
@@ -60,22 +60,19 @@
       <div class="m:1x"></div>  <!-- margin -->
       <div class="space-x:1x"></div>  <!-- space -->
 
-    <!-- sizing (15) -->
+    <!-- sizing (12) -->
       <div class="w:auto"></div>  <!-- width -->
       <div class="min-w:auto"></div>  <!-- min-width -->
-      <div class="max-w:auto"></div>  <!-- max-width -->
+      <div class="max-w:none"></div>  <!-- max-width -->
       <div class="h:auto"></div>  <!-- height -->
       <div class="min-h:auto"></div>  <!-- min-height -->
-      <div class="max-h:auto"></div>  <!-- max-height -->
-      <div class="square:auto"></div>  <!-- square -->
-      <div class="min-square:auto"></div>  <!-- min-square -->
-      <div class="max-square:auto"></div>  <!-- max-square -->
-      <div class="inline-size:auto"></div>  <!-- inline-size -->
-      <div class="block-size:auto"></div>  <!-- block-size -->
-      <div class="min-inline-size:auto"></div>  <!-- min-inline-size -->
-      <div class="max-inline-size:auto"></div>  <!-- max-inline-size -->
-      <div class="min-block-size:auto"></div>  <!-- min-block-size -->
-      <div class="max-block-size:auto"></div>  <!-- max-block-size -->
+      <div class="max-h:none"></div>  <!-- max-height -->
+      <div class="a-size:auto"></div>  <!-- inline-size -->
+      <div class="min-a-size:auto"></div>  <!-- min-inline-size -->
+      <div class="max-a-size:none"></div>  <!-- max-inline-size -->
+      <div class="c-size:auto"></div>  <!-- block-size -->
+      <div class="min-c-size:auto"></div>  <!-- min-block-size -->
+      <div class="max-c-size:none"></div>  <!-- max-block-size -->
 
     <!-- layouts / publishing (14) -->
       <div class="d:block"></div>  <!-- display -->
@@ -85,7 +82,7 @@
       <div class="vis:visible"></div>  <!-- visibility -->
       <div class="position:static"></div>  <!-- position -->
       <div class="static"></div>  <!-- position -->
-      <div class="inset:auto"></div>  <!-- inset -->
+      <div class="i:auto"></div>  <!-- inset -->
       <div class="z-index:auto"></div>  <!-- z-index -->
       <div class="float:left"></div>  <!-- float -->
       <div class="clear:left"></div>  <!-- clear -->
@@ -271,7 +268,7 @@
       <div class="border"></div>  <!-- border-width -->
       <div class="border-color:gray-100"></div>  <!-- border-color -->
       <div class="border-style:solid"></div>  <!-- border-style -->
-      <div class="border-radius:none"></div>  <!-- border-radius -->
+      <div class="radius:none"></div>  <!-- border-radius -->
       <div class="outline-width:1"></div>  <!-- outline-width -->
       <div class="outline"></div>  <!-- outline-width -->
       <div class="outline-style:auto"></div>  <!-- outline-style -->
@@ -372,7 +369,7 @@
       <div class="transition-delay:75"></div>  <!-- transition-delay -->
 
     <!-- animations (13) -->
-      <div class="animate:none"></div>  <!-- animation -->
+      <div class="animation:none"></div>  <!-- animation -->
       <div class="animation-timing:linear"></div>  <!-- animation-timing-function -->
       <div class="animation-direction:normal"></div>  <!-- animation-direction -->
       <div class="animation-fill:none"></div>  <!-- animation-fill-mode -->
@@ -424,7 +421,7 @@
       <div class="accent-color:gray-100"></div>  <!-- accent-color -->
       <div class="caret-color:gray-100"></div>  <!-- caret-color -->
 
-    <!-- scrolling / scrollbars (19) -->
+    <!-- scrolling / scrollbars (17) -->
       <div class="scroll:auto"></div>  <!-- scroll-behavior -->
       <div class="overscroll:auto"></div>  <!-- overscroll-behavior -->
       <div class="scroll-snap-type:none"></div>  <!-- scroll-snap-type -->
@@ -437,9 +434,7 @@
       <div class="scrollbar-track:gray-100"></div>  <!-- scrollbar-track -->
       <div class="scrollbar-gutter:auto"></div>  <!-- scrollbar-gutter -->
       <div class="scroll-timeline-name:none"></div>  <!-- scroll-timeline-name -->
-      <div class="scroll-timeline:none"></div>  <!-- scroll-timeline -->
       <div class="view-timeline-name:none"></div>  <!-- view-timeline-name -->
-      <div class="view-timeline:none"></div>  <!-- view-timeline -->
       <div class="view-timeline-inset:auto"></div>  <!-- view-timeline-inset -->
       <div class="scrollbar-width:auto"></div>  <!-- scrollbar-width -->
       <div class="scroll-m:1x"></div>  <!-- scroll-margin -->
@@ -651,7 +646,7 @@
       <div class="{p:4;text-color:red-500}@hover"></div>
       <div class="{p:4;bg-color:red-500}@md"></div>
       <div class="{p:4;bg-color:red-500}@dark@lg"></div>
-      <div class="{gap:2;flex}@container-sm"></div>
+      <div class="{gap:2;d:flex}@container-sm"></div>
       <div class="{m:$gap;bg-color:$surface}@hover@xl"></div>
   </body>
 </html>

@@ -10,7 +10,7 @@ conditions, values, grouping, theme variables, or directives.
 ```
 
 - `property:value` splits on the first depth-0 `:`.
-- `keyword` is a static bare utility such as `relative`, `border-box`, or `sr-only`.
+- `keyword` is a static bare utility such as `relative`, `border-box`, or `content-box`.
 - `!` immediately after the value marks generated declarations important.
 - `@cond` applies selectors, relations, media, supports, containers, modes, or
   other relative conditions.
@@ -76,7 +76,7 @@ class with the same name and output to the `shortcuts` layer.
 
 ```ts
 shortcuts: {
-  btn: "inline-flex align-items:center p:4 radius:2x",
+  btn: "d:inline-flex align-items:center p:4 radius:2x",
 }
 ```
 
@@ -112,7 +112,7 @@ In ordinary CSS rules, `@apply` inlines TeaCSS declarations:
 
 ```css
 .btn {
-  @apply inline-flex p:4 radius:2x bg-color:red-500;
+  @apply d:inline-flex p:4 radius:2x bg-color:red-500;
 }
 ```
 
@@ -134,7 +134,7 @@ such as `:css:` with a generated `css-*` class and register the utility body as 
 shortcut. Example input in supported source pipelines:
 
 ```html
-<div class=":css: flex p:4 bg-color:red-500"></div>
+<div class=":css: d:flex p:4 bg-color:red-500"></div>
 ```
 
 Before recommending `:css:`, verify the integration runs source transformers.

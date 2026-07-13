@@ -27,16 +27,16 @@ context-dependent guessing.
 | --- | --- |
 | variable | `$gap:1rem`, `$brand:#0f766e`, `$x:$y|1rem` |
 | spacing | `p:4`, `p-x:4`, `p-a:4`, `p-s:1x`, `m:auto`, `m:-4`, `m-a:auto`, `space-x:4`, `space-a:4`, `i-x:4`, `i-a:4`, `i-s:1x`, `i-t:4` |
-| sizing | `w:4`, `w:1/2`, `h:screen`, `a-size:full`, `min-c-size:4` |
-| layouts | `d:flex`, `d:none`, `box-sizing:border`, `float:left`, `z-index:10`, `anchor-name:--menu`, `position-try:flip-block` |
-| flexbox/grids/gutters | `flex-direction:row`, `flex:1`, `gap:4`, `gap-column:2`, `gap-row:4`, `rule-inset-junction:2`, `rule-row-inset-junction:[10%]`, `grid-columns:3`, `grid-area:[a]` |
+| sizing | `w:4`, `w:1/2`, `w:contain`, `h:screen`, `max-w:none`, `a-size:full`, `min-c-size:auto` |
+| layouts | `d:flex`, `d:none`, `box-sizing:border`, `float:left`, `z-index:10`, `anchor-name:--menu`, `position-anchor:--menu`, `position-vis:anchor-visible`, `position-try:flip-block` |
+| flexbox/grids/gutters | `flex-direction:row`, `flex:1`, `flex-basis:1/2`, `gap:4`, `gap-column:2`, `gap-row:4`, `rule-inset-junction:2`, `rule-row-inset-junction:[10%]`, `grid-columns:3`, `grid-area:[a]` |
 | alignments | `justify-content:center`, `align-items:center`, `place-self:end` |
-| fonts/typography/decorations/contents | `text:sm`, `font-weight:bold`, `text-color:red-800`, `block-step`, `block-step:[24px_padding-box_start_nearest]`, `block-step-size:6`, `decoration-line:underline`, `decoration-line:strikeline`, `decoration-skip-ink:auto`, `underline-position:under`, `text-emphasis`, `text-emphasis:[filled_red]`, `text-emphasis-skip:spaces`, `text-stroke`, `text-stroke:[2px_red]`, `text-stroke-width:2`, `text-stroke-color:red-500`, `content:[attr(data-label)]` |
+| fonts/typography/decorations/contents | `font-size:2x`, `line-height:2x`, `font-weight:bold`, `text-color:red-800`, `block-step`, `block-step:[24px_padding-box_start_nearest]`, `block-step-size:6`, `decoration-line:underline`, `decoration-line:strikeline`, `decoration-skip-ink:auto`, `underline-position:under`, `text-emphasis`, `text-emphasis:[filled_red]`, `text-emphasis-skip:spaces`, `text-stroke`, `text-stroke:[2px_red]`, `text-stroke-width:2`, `text-stroke-color:red-500`, `content:[attr(data-label)]` |
 | gradients | `bg-g:linear`, `border-g:conic`, `mask-g:radial`, `mask-g-radial`, `g-to:right`, `g-angle:45deg`, `g-pivot:center`, `g-in:oklab`, `g-1-color:teal-500`, `mask-g-linear-to:right`, `mask-g-radial-shape:circle`, `mask-g-conic-from:45deg` |
 | backgrounds/borders | `bg-color:red-500`, `bg-image:[url(/x.png)]`, `radius:2x`, `radius-ss:2x`, `corner-t:[12px_bevel]`, `corner-se:[12px_bevel]`, `border-s-width:2`, `border-color:red-500` |
 | shadows/graphics/svgs/filters/transforms | `box-shadow:3x`, `will-change:transform`, `fill-color:red-500`, `blur:2x`, `scale:110` |
 | transitions/motions/animations | `transition:colors`, `transition-duration:200`, `view-transition-name:card`, `animation:spin` |
-| scrolling/scrollbars/tables/adjustments/navigations | `scroll:smooth`, `overscroll:auto`, `scroll-m-s:4`, `scroll-p-s:4`, `scrollbar-width:thin`, `border-collapse`, `cursor:pointer`, `sr-only` |
+| scrolling/scrollbars/tables/adjustments/navigations | `scroll:smooth`, `overscroll:auto`, `scroll-m-s:4`, `scroll-p-s:4`, `scrollbar-width:thin`, `border-collapse`, `cursor:pointer`, `sr:only` |
 
 `fill-color:` and `stroke-color:` emit the current Fill and Stroke color
 longhands. They accept colors (and comma-separated color lists for
@@ -169,6 +169,37 @@ i:4 i-x:4 i-y:2 i-a:4 i-c:2 i-s:1x i-t:4
 w:4 w:1/2 w:full h:screen a-size:full c-size:screen
 ```
 
+Padding is nonnegative: `p:*`, its axis forms, and its edge forms reject
+`auto`, negative literals, and negative fractions. Margin and inset retain
+their own grammars, including supported `auto` and negative forms. Typed CSS
+math functions in arbitrary values remain available; CSS applies a property's
+nonnegative range restriction after evaluating the math expression.
+
+Preferred and minimum sizes accept `auto`; maximum sizes accept `none` instead.
+All size families reject definite negative literals and fractions. The
+intrinsic keyword `contain` passes through as CSS `contain`, and
+`flex-basis:1/2` emits `flex-basis: 50%` rather than multiplying the spacing
+scale.
+
+`flex:*`, `flex-grow:*`, and `flex-shrink:*` accept nonnegative numeric forms;
+definite negative numeric components are rejected. `order:*` and `z-index:*`
+accept integers (including signed integers), not decimal literals. CSS-wide
+keywords, CSS variables, and appropriately typed arbitrary math remain
+available where the underlying property grammar permits them.
+
+Anchor positioning uses current singular visibility keywords:
+`position-vis:anchor-valid`, `position-vis:anchor-visible`, and
+`position-vis:[anchor-valid_no-overflow]`. A `position-try` order such as
+`most-height` is not a complete shorthand by itself; pair it with a fallback in
+an arbitrary value, for example `position-try:[most-height_flip-block]`.
+Direct `anchor-name:*` names and named `position-anchor:*` values must be CSS
+dashed identifiers such as `--menu`. `position-anchor:*` also accepts
+`normal`, `none`, `auto`, and `match-parent`. The old plural
+`position-vis:anchors-valid` and `position-vis:anchors-visible` spellings remain
+hidden compatibility aliases that emit the current singular CSS values.
+Legacy plural components inside bracket combinations are canonicalized the same
+way. Use the singular forms in new code.
+
 Named spacing keys such as `1x` through `9x` and container keys such as `1c`
 through `9c` are common preset vocabulary, but support is rule-specific. When in
 doubt, prefer the explicit examples documented for that utility family.
@@ -221,11 +252,13 @@ directional property names such as `corner-top:`, `corner-inline-start:`, and
 Some static utilities are bare keywords:
 
 ```txt
-flex block grid hidden border-box content-box truncate sr-only
+static relative absolute fixed sticky border-box content-box
 ```
 
 Bare values should be reserved for highly predictable CSS keyword utilities.
 When a value could target multiple properties, use the explicit property prefix.
+Display and visibility therefore use `d:flex`, `d:block`, `d:grid`, and
+`vis:hidden`; the corresponding bare words are not standard-preset utilities.
 
 ## Tailwind Translation Pattern
 
@@ -236,8 +269,8 @@ p-4                 -> p:4
 -mt-2               -> m-t:-2
 bg-red-500          -> bg-color:red-500
 text-slate-950      -> text-color:slate-950
-hover:bg-red-600    -> bg-color:red-600@hover
-md:p-4              -> p:4@md
+hover:bg-red-600    -> bg-color:red-600@hover@media(hover:hover)
+md:p-4              -> p:4@min-[768px]
 w-[50%]             -> w:[50%]
 size-4              -> w:4 h:4
 ```

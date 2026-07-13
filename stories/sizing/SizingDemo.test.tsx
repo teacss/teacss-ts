@@ -28,7 +28,15 @@ describe("WidthDemo", () => {
     expect(html.includes(">Supported value forms</h4>")).toEqual(true);
     expect(html.includes('data-sizing-example-sample-layout="cards"')).toEqual(true);
     expect(html.includes("w:[120px]")).toEqual(true);
-    expect(html.includes("w:$value")).toEqual(true);
+    expect(html.includes("w:$size")).toEqual(true);
+    expect(html.includes("w:contain")).toEqual(true);
+    expect(html.includes("min-w:auto")).toEqual(true);
+    expect(html.includes("max-w:none")).toEqual(true);
+    expect(html.includes("max-w:auto")).toEqual(false);
+    expect(html.includes("corresponding containing-block dimension")).toEqual(true);
+    expect(html.includes("Sets width to the fixed pixel length 1px.")).toEqual(true);
+    expect(html.includes(' style="')).toEqual(false);
+    expect(html.includes("<style")).toEqual(false);
   });
 
   it("groups token references by concrete width property", () => {
@@ -51,7 +59,14 @@ describe("HeightDemo", () => {
     expect(html.includes(">Supported value forms</h4>")).toEqual(true);
     expect(html.includes('data-sizing-example-sample-layout="cards"')).toEqual(true);
     expect(html.includes("h:[72px]")).toEqual(true);
-    expect(html.includes("h:$value")).toEqual(true);
+    expect(html.includes("h:$size")).toEqual(true);
+    expect(html.includes("h:contain")).toEqual(true);
+    expect(html.includes("min-h:auto")).toEqual(true);
+    expect(html.includes("max-h:none")).toEqual(true);
+    expect(html.includes("max-h:auto")).toEqual(false);
+    expect(html.includes("Sets height to the fixed pixel length 1px.")).toEqual(true);
+    expect(html.includes(' style="')).toEqual(false);
+    expect(html.includes("<style")).toEqual(false);
   });
 
   it("groups token references by concrete height property", () => {
@@ -74,7 +89,15 @@ describe("InlineSizeDemo", () => {
     expect(html.includes(">Supported value forms</h4>")).toEqual(true);
     expect(html.includes('data-sizing-example-sample-layout="cards"')).toEqual(true);
     expect(html.includes("a-size:[120px]")).toEqual(true);
-    expect(html.includes("a-size:$value")).toEqual(true);
+    expect(html.includes("a-size:$size")).toEqual(true);
+    expect(html.includes('data-logical-axis="inline-horizontal"')).toEqual(true);
+    expect(html.includes('data-logical-axis="inline-vertical"')).toEqual(true);
+    expect(html.includes("writing-mode:vertical-rl")).toEqual(true);
+    expect(html.includes("c-size:[44px]")).toEqual(true);
+    expect(html.includes("white-space:normal overflow-wrap:anywhere word-break:break-word")).toEqual(true);
+    expect(html.includes("Sets inline size to the fixed pixel length 1px.")).toEqual(true);
+    expect(html.includes(' style="')).toEqual(false);
+    expect(html.includes("<style")).toEqual(false);
   });
 
   it("groups token references by concrete inline-size property", () => {
@@ -109,7 +132,14 @@ describe("BlockSizeDemo", () => {
     expect(html.includes(">Supported value forms</h4>")).toEqual(true);
     expect(html.includes('data-sizing-example-sample-layout="cards"')).toEqual(true);
     expect(html.includes("c-size:[72px]")).toEqual(true);
-    expect(html.includes("c-size:$value")).toEqual(true);
+    expect(html.includes("c-size:$size")).toEqual(true);
+    expect(html.includes('data-logical-axis="block-horizontal"')).toEqual(true);
+    expect(html.includes('data-logical-axis="block-vertical"')).toEqual(true);
+    expect(html.includes("writing-mode:vertical-rl")).toEqual(true);
+    expect(html.includes("a-size:[44px]")).toEqual(true);
+    expect(html.includes("Sets block size to the fixed pixel length 1px.")).toEqual(true);
+    expect(html.includes(' style="')).toEqual(false);
+    expect(html.includes("<style")).toEqual(false);
   });
 
   it("groups token references by concrete block-size property", () => {

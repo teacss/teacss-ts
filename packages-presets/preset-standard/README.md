@@ -20,7 +20,7 @@ bun add @teacss/preset-standard
 ```ts
 import { cn } from "@teacss/preset-standard/merge";
 
-cn("p:4 flex", "p:8"); // "flex p:8"
+cn("p:4 d:flex", "p:8"); // "d:flex p:8"
 ```
 
 ## Vocabulary

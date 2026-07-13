@@ -1,78 +1,46 @@
-import { type CSSProperties, Fragment, type ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 import { type CssWideKeyword, cssWideKeywordGuidance, cssWideKeywords } from "../_shared/cssWideKeywords";
 import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
-import { type RuleReferenceGroup, type RuleReferenceSubgroup, type RuleTokenGroup, type RuleTokenRow, ruleFrame, ruleMono } from "../_shared/RuleTokenGallery";
+import { type GeneratedVocabTable } from "../_shared/generatedGuidance";
+import { type RuleReferenceGroup, type RuleReferenceSubgroup, type RuleTokenGroup, ruleFrameClassName } from "../_shared/RuleTokenGallery";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
 import { tokenGroupsByTokenValue, tokenValueFromClassName } from "../_shared/tokenReferenceRows";
+import tables from "../_vocab/tables.generated.json";
 
-const previewLabel: CSSProperties = { fontFamily: ruleMono, fontSize: 12.5, color: "#0f766e", whiteSpace: "nowrap" };
-const sampleRow: CSSProperties = { display: "grid", gap: 10, alignItems: "center" };
-const sampleColumn: CSSProperties = { display: "grid", gap: 6, justifyItems: "center" };
-const horizontalRail: CSSProperties = { ...ruleFrame, minHeight: 38, padding: 6, display: "flex", alignItems: "center", overflow: "hidden", background: "color-mix(in oklab, currentColor 3%, transparent)" };
-const horizontalBar: CSSProperties = { display: "inline-grid", alignItems: "center", blockSize: 24, paddingInline: 4, background: "#0f766e", color: "#fff", fontFamily: ruleMono, fontSize: 10, lineHeight: 1, whiteSpace: "nowrap", boxSizing: "border-box", overflow: "hidden" };
-const verticalRail: CSSProperties = { ...ruleFrame, inlineSize: 74, blockSize: 136, padding: 6, display: "flex", alignItems: "flex-end", justifyContent: "center", overflow: "hidden", background: "color-mix(in oklab, currentColor 3%, transparent)" };
-const verticalBar: CSSProperties = { display: "block", inlineSize: 42, background: "#0f766e", boxSizing: "border-box", overflow: "hidden" };
-const clippedFill: CSSProperties = { backgroundImage: "repeating-linear-gradient(180deg, #0f766e 0 10px, #0d9488 10px 20px)" };
-const sizingExamplesCss = `
-[data-sizing-example-samples] {
-  min-width: 0;
-}
-
-[data-sizing-example-samples][data-sizing-example-sample-layout="cards"] {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-  gap: 8px;
-}
-`;
+const sizingTable = tables.sizing as GeneratedVocabTable;
+const previewLabelClassName = "max-w:full min-w:0 font-family:mono font-size:[12.5px] text-color:#0f766e text-align:center white-space:normal overflow-wrap:anywhere word-break:break-word";
+const sampleRowClassName = "d:grid gap:[10px] align-items:center min-w:0";
+const sampleColumnClassName = "d:grid gap:[6px] justify-items:center min-w:0";
+const horizontalRailClassName = `${ruleFrameClassName} min-h:[38px] p:[6px] d:flex align-items:center overflow:hidden bg-color:[color-mix(in_oklab,currentColor_3%,transparent)]`;
+const horizontalBarClassName = "d:inline-grid align-items:center c-size:[24px] p-a:[4px] bg-color:#0f766e text-color:#fff font-family:mono font-size:[10px] line-height:1 white-space:nowrap box-sizing:border overflow:hidden";
+const verticalRailClassName = `${ruleFrameClassName} a-size:[74px] c-size:[136px] p:[6px] d:flex align-items:end justify-content:center overflow:hidden bg-color:[color-mix(in_oklab,currentColor_3%,transparent)]`;
+const verticalBarClassName = "d:block a-size:[42px] bg-color:#0f766e box-sizing:border overflow:hidden";
+const clippedFillClassName = "bg-image:[repeating-linear-gradient(180deg,#0f766e_0_10px,#0d9488_10px_20px)]";
+const sizingCardsClassName = "d:grid grid-columns:[repeat(auto-fit,minmax(min(100%,170px),1fr))] gap:[8px] min-w:0";
+const logicalAxisSurfaceClassName = `${ruleFrameClassName} min-h:[118px] p:[12px] d:grid place-items:center overflow:hidden box-sizing:border`;
+const logicalAxisTargetClassName = "bg-color:#0f766e text-color:#fff d:grid place-items:center font-family:mono font-size:[10px] box-sizing:border";
 
 const sizeContainerScaleValues = ["1c", "2c", "3c", "4c", "5c", "6c", "7c", "8c", "9c"] as const;
 const sizeSpacingScaleValues = ["1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x"] as const;
 const sizeThemeValues = [...sizeContainerScaleValues, ...sizeSpacingScaleValues] as const;
-const sizeNumericLengthValues = ["0", "0.5", "1/2", "10", "10px"] as const;
-const sizeBaseCssKeywordValues = ["auto", "stretch"] as const;
+const sizeNumericLengthValues = ["0", "0.5", "4", "1/2", "px", "10px", "50%"] as const;
+const sizeBaseCssKeywordValues = ["auto", "stretch", "contain"] as const;
 const sizeMaxOnlyCssKeywordValues = ["none"] as const;
 const sizeCssKeywordValues = [...sizeBaseCssKeywordValues, ...sizeMaxOnlyCssKeywordValues] as const;
 const sizeAliasValues = ["full", "min", "max", "fit"] as const;
 const sizeViewportValues = ["screen", "dvw", "dvh", "lvw", "lvh", "svw", "svh"] as const;
-const sizeVariableAndArbitraryValues = ["$value", "[2px]", "$x|2px"] as const;
+const sizeVariableAndArbitraryValues = ["[calc(100%_-_2rem)]", "$size", "$size|2px"] as const;
 const sizeSupportedFormValues = [...sizeNumericLengthValues, ...sizeAliasValues, ...sizeViewportValues, ...sizeVariableAndArbitraryValues] as const;
-const sizeOtherValues = [...sizeNumericLengthValues, ...sizeBaseCssKeywordValues, ...sizeAliasValues, ...sizeViewportValues, ...sizeVariableAndArbitraryValues] as const;
-type SizeAxis = "w" | "h";
-type SizeValue = (typeof sizeThemeValues)[number] | (typeof sizeOtherValues)[number] | (typeof sizeMaxOnlyCssKeywordValues)[number] | CssWideKeyword;
-type SizeDeclaration = { property: string; axis: SizeAxis };
-
 function isCssWideKeyword(value: string): value is CssWideKeyword {
   return (cssWideKeywords as readonly string[]).includes(value);
 }
 
-function sizeValueCss(value: SizeValue, axis: SizeAxis) {
-  if (isCssWideKeyword(value)) return value;
-  if (/^\d+c$/.test(value)) return `var(--container-${value})`;
-  if (/^\d+x$/.test(value)) return `var(--spacing-${value})`;
-  if (value === "0" || value === "0.5" || value === "10") return `calc(var(--spacing) * ${value})`;
-  if (value === "1/2") return "50%";
-  if (value === "10px") return "10px";
-  if (value === "auto" || value === "stretch" || value === "none") return value;
-  if (value === "full") return "100%";
-  if (value === "screen") return axis === "w" ? "100vw" : "100vh";
-  if (value === "min" || value === "max" || value === "fit") return `${value}-content`;
-  if (value === "$value") return "var(--value)";
-  if (value === "$x|2px") return "var(--x, 2px)";
-  if (value === "[2px]") return "2px";
-  return `100${value}`;
-}
-
-function sizeRow(prefix: string, declarations: readonly SizeDeclaration[], value: SizeValue): RuleTokenRow {
-  return {
-    className: `${prefix}:${value}`,
-    css: declarations.map((declaration) => declaration.property + ":" + sizeValueCss(value, declaration.axis) + ";").join(""),
-  };
-}
-
-function sizeGroup(title: string, prefix: string, declarations: readonly SizeDeclaration[], allowNone = false): RuleTokenGroup {
-  const values: SizeValue[] = [...sizeThemeValues, ...sizeOtherValues, ...cssWideKeywords];
-  if (allowNone) values.push("none");
-  return { title, rows: values.map((value) => sizeRow(prefix, declarations, value)) };
+function sizeGroups(family: "width" | "height" | "inline-size" | "block-size", definitions: readonly { title: string; prefix: string }[]): RuleTokenGroup[] {
+  const rows = sizingTable[family] ?? [];
+  return definitions.map((definition) => ({
+    title: definition.title,
+    rows: rows.filter((row) => row.class.startsWith(`${definition.prefix}:`)).map((row) => ({ className: row.class, css: row.css })),
+  }));
 }
 
 function readableTarget(title: string) {
@@ -85,11 +53,12 @@ function sizeValueGuidance(value: string, target: string) {
   if (/^\d+x$/.test(value)) return `Sets ${target} from the spacing scale ${value}.`;
   if (value === "0") return `Sets ${target} to zero.`;
   if (value === "0.5") return `Sets ${target} to half of the base spacing unit.`;
-  if (value === "1/2") return `Sets ${target} to half of the containing block.`;
+  if (value === "1/2" || value === "50%") return `Sets ${target} to 50% of the corresponding containing-block dimension.`;
   if (/^\d+$/.test(value)) return `Sets ${target} to ${value} times the base spacing unit.`;
+  if (value === "px") return `Sets ${target} to the fixed pixel length 1px.`;
   if (/^\d+px$/.test(value)) return `Sets ${target} to the fixed pixel length ${value}.`;
   if (value === "auto") return `Lets the browser calculate ${target}.`;
-  if (value === "full") return `Sets ${target} to 100% of the available parent size.`;
+  if (value === "full") return `Sets ${target} to 100% of the corresponding containing-block dimension.`;
   if (value === "screen") return `Sets ${target} to the corresponding full viewport size.`;
   if (value === "dvw" || value === "dvh") return `Uses the dynamic viewport ${value.endsWith("w") ? "width" : "height"} unit, which follows browser UI changes.`;
   if (value === "lvw" || value === "lvh") return `Uses the large viewport ${value.endsWith("w") ? "width" : "height"} unit.`;
@@ -98,9 +67,10 @@ function sizeValueGuidance(value: string, target: string) {
   if (value === "max") return `Fits ${target} to the preferred unwrapped content size.`;
   if (value === "fit") return `Fits ${target} to content while respecting available space.`;
   if (value === "stretch") return `Stretches ${target} across the available space where supported.`;
-  if (value === "$value") return `Reads ${target} from the CSS variable --value.`;
-  if (value === "$x|2px") return `Reads ${target} from --x and falls back to 2px when the variable is unset.`;
-  if (value === "[2px]") return `Uses an arbitrary exact ${target} value of 2px.`;
+  if (value === "contain") return `Uses the CSS contain sizing keyword for ${target} where supported.`;
+  if (value === "$size") return `Reads ${target} from the CSS variable --size.`;
+  if (value === "$size|2px") return `Reads ${target} from --size and falls back to 2px when the variable is unset.`;
+  if (value.startsWith("[")) return `Uses an arbitrary exact ${target} value.`;
   if (value === "none") return `Removes the ${target} limit.`;
   return `Sets ${target} to ${value}.`;
 }
@@ -154,34 +124,47 @@ function sizingReferenceGroups(groups: readonly RuleTokenGroup[]): RuleReference
 }
 
 function PreviewLabel({ children }: { children: string }) {
-  return <code style={previewLabel}>{children}</code>;
+  return <code className={previewLabelClassName}>{children}</code>;
 }
 
 type HorizontalSizeSampleProps = {
-  baseStyle?: CSSProperties;
+  baseClassName?: string;
   className: string;
   label?: ReactNode;
 };
 
-function HorizontalSizeSample({ className, baseStyle, label = className }: HorizontalSizeSampleProps) {
+function HorizontalSizeSample({ className, baseClassName, label = className }: HorizontalSizeSampleProps) {
   return (
-    <div style={sampleRow}>
+    <div className={sampleRowClassName}>
       <PreviewLabel>{className}</PreviewLabel>
-      <div style={horizontalRail}>
-        <span className={className} style={{ ...horizontalBar, ...baseStyle }}>
-          {label}
-        </span>
+      <div className={horizontalRailClassName}>
+        <span className={`${className} ${horizontalBarClassName}${baseClassName ? ` ${baseClassName}` : ""}`}>{label}</span>
       </div>
     </div>
   );
 }
 
-function VerticalSizeSample({ className, baseStyle }: { className: string; baseStyle?: CSSProperties }) {
+function VerticalSizeSample({ className, baseClassName }: { className: string; baseClassName?: string }) {
   return (
-    <div style={sampleColumn}>
+    <div className={sampleColumnClassName}>
       <PreviewLabel>{className}</PreviewLabel>
-      <div style={verticalRail}>
-        <span className={className} style={{ ...verticalBar, ...baseStyle }} />
+      <div className={verticalRailClassName}>
+        <span className={`${className} ${verticalBarClassName}${baseClassName ? ` ${baseClassName}` : ""}`} />
+      </div>
+    </div>
+  );
+}
+
+function LogicalAxisSample({ axis, className, vertical = false }: { axis: "block" | "inline"; className: string; vertical?: boolean }) {
+  const context = vertical ? "vertical" : "horizontal";
+  const crossSizeClassName = axis === "inline" ? "c-size:[44px]" : "a-size:[44px]";
+  return (
+    <div className={sampleColumnClassName}>
+      <PreviewLabel>{`${className} / ${vertical ? "vertical-rl" : "horizontal-tb"}`}</PreviewLabel>
+      <div className={`${logicalAxisSurfaceClassName}${vertical ? " writing-mode:vertical-rl" : ""}`} data-logical-axis={`${axis}-${context}`}>
+        <span className={`${className} ${crossSizeClassName} ${logicalAxisTargetClassName}`}>
+          <span className="writing-mode:horizontal-tb">{axis}</span>
+        </span>
       </div>
     </div>
   );
@@ -197,21 +180,18 @@ function sizingExample(title: ReactNode, note: ReactNode, sample: ReactNode, sam
 
 function SizingExamplesSection({ groups }: { groups: readonly SizingExampleGroup[] }) {
   return (
-    <>
-      <CoreExampleGroups
-        groups={groups}
-        listAttribute="data-sizing-example-list"
-        renderSamples={(group) => (
-          <div data-sizing-example-samples="" {...(group.sampleLayout ? { "data-sizing-example-sample-layout": group.sampleLayout } : {})}>
-            {group.samples.map((sample, index) => (
-              <Fragment key={index}>{sample}</Fragment>
-            ))}
-          </div>
-        )}
-        rowAttribute="data-sizing-example-row"
-      />
-      <style>{sizingExamplesCss}</style>
-    </>
+    <CoreExampleGroups
+      groups={groups}
+      listAttribute="data-sizing-example-list"
+      renderSamples={(group) => (
+        <div className={group.sampleLayout === "cards" ? sizingCardsClassName : "min-w:0"} data-sizing-example-samples="" {...(group.sampleLayout ? { "data-sizing-example-sample-layout": group.sampleLayout } : {})}>
+          {group.samples.map((sample, index) => (
+            <Fragment key={index}>{sample}</Fragment>
+          ))}
+        </div>
+      )}
+      rowAttribute="data-sizing-example-row"
+    />
   );
 }
 
@@ -245,8 +225,8 @@ function WidthPreview() {
 function MinWidthPreview() {
   return (
     <>
-      <HorizontalSizeSample className="min-w:6x" baseStyle={{ width: 12 }} />
-      <HorizontalSizeSample className="min-w:9x" baseStyle={{ width: 12 }} />
+      <HorizontalSizeSample className="min-w:6x" baseClassName="w:[12px]" />
+      <HorizontalSizeSample className="min-w:9x" baseClassName="w:[12px]" />
     </>
   );
 }
@@ -254,8 +234,8 @@ function MinWidthPreview() {
 function MaxWidthPreview() {
   return (
     <>
-      <HorizontalSizeSample className="max-w:1c" baseStyle={{ width: "100%" }} />
-      <HorizontalSizeSample className="max-w:2c" baseStyle={{ width: "100%" }} />
+      <HorizontalSizeSample className="max-w:1c" baseClassName="w:full" />
+      <HorizontalSizeSample className="max-w:2c" baseClassName="w:full" />
     </>
   );
 }
@@ -266,7 +246,7 @@ function WidthValueFormsPreview() {
       <HorizontalSizeSample className="w:auto" label="auto" />
       <HorizontalSizeSample className="w:fit" label="fit-content" />
       <HorizontalSizeSample className="w:[120px]" label="120px" />
-      <HorizontalSizeSample className="w:$value" baseStyle={{ "--value": "9rem" } as CSSProperties} label="var(--value)" />
+      <HorizontalSizeSample className="w:$size" baseClassName="$size:9rem" label="var(--size)" />
     </>
   );
 }
@@ -285,8 +265,8 @@ function HeightPreview() {
 function MinHeightPreview() {
   return (
     <>
-      <VerticalSizeSample className="min-h:6x" baseStyle={{ height: 12 }} />
-      <VerticalSizeSample className="min-h:9x" baseStyle={{ height: 12 }} />
+      <VerticalSizeSample className="min-h:6x" baseClassName="h:[12px]" />
+      <VerticalSizeSample className="min-h:9x" baseClassName="h:[12px]" />
     </>
   );
 }
@@ -294,8 +274,8 @@ function MinHeightPreview() {
 function MaxHeightPreview() {
   return (
     <>
-      <VerticalSizeSample className="max-h:4x overflow:hidden" baseStyle={{ height: 112, ...clippedFill }} />
-      <VerticalSizeSample className="max-h:8x overflow:hidden" baseStyle={{ height: 112, ...clippedFill }} />
+      <VerticalSizeSample className="max-h:4x overflow:hidden" baseClassName={`h:[112px] ${clippedFillClassName}`} />
+      <VerticalSizeSample className="max-h:8x overflow:hidden" baseClassName={`h:[112px] ${clippedFillClassName}`} />
     </>
   );
 }
@@ -306,7 +286,7 @@ function HeightValueFormsPreview() {
       <VerticalSizeSample className="h:screen" />
       <VerticalSizeSample className="h:dvh" />
       <VerticalSizeSample className="h:[72px]" />
-      <VerticalSizeSample className="h:$value" baseStyle={{ "--value": "5rem" } as CSSProperties} />
+      <VerticalSizeSample className="h:$size" baseClassName="$size:5rem" />
     </>
   );
 }
@@ -318,6 +298,8 @@ function InlineSizePreview() {
       <HorizontalSizeSample className="a-size:9x" />
       <HorizontalSizeSample className="a-size:1/2" />
       <HorizontalSizeSample className="a-size:2c" />
+      <LogicalAxisSample axis="inline" className="a-size:[72px]" />
+      <LogicalAxisSample axis="inline" className="a-size:[72px]" vertical />
     </>
   );
 }
@@ -329,6 +311,8 @@ function BlockSizePreview() {
       <VerticalSizeSample className="c-size:6x" />
       <VerticalSizeSample className="c-size:8x" />
       <VerticalSizeSample className="c-size:1/2" />
+      <LogicalAxisSample axis="block" className="c-size:[72px]" />
+      <LogicalAxisSample axis="block" className="c-size:[72px]" vertical />
     </>
   );
 }
@@ -336,8 +320,8 @@ function BlockSizePreview() {
 function MinInlineSizePreview() {
   return (
     <>
-      <HorizontalSizeSample className="min-a-size:6x" baseStyle={{ inlineSize: 12 }} />
-      <HorizontalSizeSample className="min-a-size:9x" baseStyle={{ inlineSize: 12 }} />
+      <HorizontalSizeSample className="min-a-size:6x" baseClassName="a-size:[12px]" />
+      <HorizontalSizeSample className="min-a-size:9x" baseClassName="a-size:[12px]" />
     </>
   );
 }
@@ -345,8 +329,8 @@ function MinInlineSizePreview() {
 function MaxInlineSizePreview() {
   return (
     <>
-      <HorizontalSizeSample className="max-a-size:1c" baseStyle={{ inlineSize: "100%" }} />
-      <HorizontalSizeSample className="max-a-size:2c" baseStyle={{ inlineSize: "100%" }} />
+      <HorizontalSizeSample className="max-a-size:1c" baseClassName="a-size:full" />
+      <HorizontalSizeSample className="max-a-size:2c" baseClassName="a-size:full" />
     </>
   );
 }
@@ -357,7 +341,7 @@ function InlineSizeValueFormsPreview() {
       <HorizontalSizeSample className="a-size:auto" label="auto" />
       <HorizontalSizeSample className="a-size:fit" label="fit-content" />
       <HorizontalSizeSample className="a-size:[120px]" label="120px" />
-      <HorizontalSizeSample className="a-size:$value" baseStyle={{ "--value": "9rem" } as CSSProperties} label="var(--value)" />
+      <HorizontalSizeSample className="a-size:$size" baseClassName="$size:9rem" label="var(--size)" />
     </>
   );
 }
@@ -365,8 +349,8 @@ function InlineSizeValueFormsPreview() {
 function MinBlockSizePreview() {
   return (
     <>
-      <VerticalSizeSample className="min-c-size:6x" baseStyle={{ blockSize: 12 }} />
-      <VerticalSizeSample className="min-c-size:9x" baseStyle={{ blockSize: 12 }} />
+      <VerticalSizeSample className="min-c-size:6x" baseClassName="c-size:[12px]" />
+      <VerticalSizeSample className="min-c-size:9x" baseClassName="c-size:[12px]" />
     </>
   );
 }
@@ -374,8 +358,8 @@ function MinBlockSizePreview() {
 function MaxBlockSizePreview() {
   return (
     <>
-      <VerticalSizeSample className="max-c-size:4x overflow:hidden" baseStyle={{ blockSize: 112, ...clippedFill }} />
-      <VerticalSizeSample className="max-c-size:8x overflow:hidden" baseStyle={{ blockSize: 112, ...clippedFill }} />
+      <VerticalSizeSample className="max-c-size:4x overflow:hidden" baseClassName={`c-size:[112px] ${clippedFillClassName}`} />
+      <VerticalSizeSample className="max-c-size:8x overflow:hidden" baseClassName={`c-size:[112px] ${clippedFillClassName}`} />
     </>
   );
 }
@@ -386,15 +370,31 @@ function BlockSizeValueFormsPreview() {
       <VerticalSizeSample className="c-size:screen" />
       <VerticalSizeSample className="c-size:dvh" />
       <VerticalSizeSample className="c-size:[72px]" />
-      <VerticalSizeSample className="c-size:$value" baseStyle={{ "--value": "5rem" } as CSSProperties} />
+      <VerticalSizeSample className="c-size:$size" baseClassName="$size:5rem" />
     </>
   );
 }
 
-const widthGroups = [sizeGroup("width", "w", [{ property: "width", axis: "w" }]), sizeGroup("min-width", "min-w", [{ property: "min-width", axis: "w" }]), sizeGroup("max-width", "max-w", [{ property: "max-width", axis: "w" }], true)];
-const heightGroups = [sizeGroup("height", "h", [{ property: "height", axis: "h" }]), sizeGroup("min-height", "min-h", [{ property: "min-height", axis: "h" }]), sizeGroup("max-height", "max-h", [{ property: "max-height", axis: "h" }], true)];
-const inlineSizeGroups = [sizeGroup("inline-size", "a-size", [{ property: "inline-size", axis: "w" }]), sizeGroup("min-inline-size", "min-a-size", [{ property: "min-inline-size", axis: "w" }]), sizeGroup("max-inline-size", "max-a-size", [{ property: "max-inline-size", axis: "w" }], true)];
-const blockSizeGroups = [sizeGroup("block-size", "c-size", [{ property: "block-size", axis: "h" }]), sizeGroup("min-block-size", "min-c-size", [{ property: "min-block-size", axis: "h" }]), sizeGroup("max-block-size", "max-c-size", [{ property: "max-block-size", axis: "h" }], true)];
+const widthGroups = sizeGroups("width", [
+  { title: "width", prefix: "w" },
+  { title: "min-width", prefix: "min-w" },
+  { title: "max-width", prefix: "max-w" },
+]);
+const heightGroups = sizeGroups("height", [
+  { title: "height", prefix: "h" },
+  { title: "min-height", prefix: "min-h" },
+  { title: "max-height", prefix: "max-h" },
+]);
+const inlineSizeGroups = sizeGroups("inline-size", [
+  { title: "inline-size", prefix: "a-size" },
+  { title: "min-inline-size", prefix: "min-a-size" },
+  { title: "max-inline-size", prefix: "max-a-size" },
+]);
+const blockSizeGroups = sizeGroups("block-size", [
+  { title: "block-size", prefix: "c-size" },
+  { title: "min-block-size", prefix: "min-c-size" },
+  { title: "max-block-size", prefix: "max-c-size" },
+]);
 
 export function WidthDemo() {
   return (
