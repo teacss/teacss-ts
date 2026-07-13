@@ -51,7 +51,7 @@ export function BrowserGatedNote({ children }: { children: ReactNode }) {
 export function BrowserGatedCssNote({ property, value, effect = "a guaranteed live visual effect" }: { property: string; value: string; effect?: ReactNode }) {
   return (
     <BrowserGatedNote>
-      Browser-gated reference: CSS.supports("{property}", "{value}") may be false in current browsers, so these rows keep the real TeaCSS classes inspectable instead of promising {effect}.
+      <CssSupportStatus property={property} value={value} /> Browser-gated reference: CSS.supports("{property}", "{value}") may be false in current browsers, so these rows keep the real TeaCSS classes inspectable instead of promising {effect}.
     </BrowserGatedNote>
   );
 }

@@ -191,12 +191,16 @@ function overlapProbe(prefix: string): string {
     "divide-y-width": "divide-y-width:1",
     filter: "filter:none",
     "backdrop-filter": "backdrop-filter:none",
+    "box-shadow": "box-shadow:1x",
+    "inset-shadow": "inset-shadow:1x",
     "box-shadow-color": "box-shadow-color:red-800",
     "box-shadow-offset": "box-shadow-offset:1",
     "box-shadow-blur": "box-shadow-blur:1",
     "box-shadow-spread": "box-shadow-spread:1",
     "box-shadow-position": "box-shadow-position:outset",
     "ring-width": "ring-width:1",
+    ring: "ring",
+    "inset-ring": "inset-ring",
     "inset-ring-width": "inset-ring-width:1",
     transform: "transform:[scale(1.1)]",
     translate: "translate:1",
@@ -306,7 +310,7 @@ function overlapProbe(prefix: string): string {
   if (/^(?:filter-)?blur$|^backdrop-blur$/.test(prefix)) return `${prefix}:1`;
   if (/^(?:filter-)?(?:brightness|contrast|saturate)$|^backdrop-(?:brightness|contrast|saturate)$/.test(prefix)) return `${prefix}:50`;
   if (/^(?:filter-)?hue-rotate$|^backdrop-hue-rotate$/.test(prefix)) return `${prefix}:90`;
-  if (/^(?:filter-)?(?:grayscale|invert|sepia)$|^backdrop-(?:grayscale|invert|sepia|opacity)$/.test(prefix)) return `${prefix}:50`;
+  if (/^(?:filter-)?(?:grayscale|invert|opacity|sepia)$|^backdrop-(?:grayscale|invert|sepia|opacity)$/.test(prefix)) return `${prefix}:50`;
   if (/^(?:filter-)?drop-shadow$/.test(prefix)) return `${prefix}:2x`;
 
   throw new Error(`Missing overlap probe for ${prefix}`);
@@ -447,6 +451,12 @@ describe("standard conflict table", () => {
     expect(conflicts.overlaps["spatial-nav-contain"]).toEqual(["spatial-navigation-contain"]);
     expect(conflicts.overlaps["spatial-nav-action"]).toEqual(["spatial-navigation-action"]);
     expect(conflicts.overlaps["spatial-nav-function"]).toEqual(["spatial-navigation-function"]);
+    expect(conflicts.overlaps["box-shadow"]).toEqual(["box-shadow-color", "box-shadow-offset", "box-shadow-blur", "box-shadow-spread", "box-shadow-position"]);
+    expect(conflicts.overlaps["inset-shadow"]).toEqual(["box-shadow-color", "box-shadow-offset", "box-shadow-blur", "box-shadow-spread", "box-shadow-position"]);
+    expect(conflicts.overlaps.ring).toEqual(["ring-width", "box-shadow-color", "box-shadow-offset", "box-shadow-blur", "box-shadow-spread", "box-shadow-position"]);
+    expect(conflicts.overlaps["ring-width"]).toEqual(["ring-width", "box-shadow-color", "box-shadow-offset", "box-shadow-blur", "box-shadow-spread", "box-shadow-position"]);
+    expect(conflicts.overlaps["inset-ring"]).toEqual(["inset-ring-width", "box-shadow-color", "box-shadow-offset", "box-shadow-blur", "box-shadow-spread", "box-shadow-position"]);
+    expect(conflicts.overlaps["inset-ring-width"]).toEqual(["inset-ring-width", "box-shadow-color", "box-shadow-offset", "box-shadow-blur", "box-shadow-spread", "box-shadow-position"]);
     expect(conflicts.overlaps["box-shadow-color"]).toEqual(["box-shadow-color"]);
     expect(conflicts.keywords["text-stroke"]).toBeUndefined();
     expect(conflicts.overlaps["text-stroke"]).toEqual(["-webkit-text-stroke-width", "-webkit-text-stroke-color"]);
@@ -529,6 +539,213 @@ describe("pre-bound cn (preset-standard/merge)", () => {
     expect(cn("rotate-x:45", "transform:[scale(1.1)]")).toBe("transform:[scale(1.1)]");
     expect(cn("transform:[scale(1.1)]", "rotate-x:45")).toBe("rotate-x:45");
     expect(cn("skew:6", "transform:[scale(1.1)]")).toBe("transform:[scale(1.1)]");
+  });
+
+  it("models box-shadow as a shorthand for the five CSS Borders longhands", () => {
+    expect(cn("box-shadow-color:red-800", "box-shadow:1x")).toEqual("box-shadow:1x");
+    expect(cn("box-shadow-offset:2", "box-shadow:1x")).toEqual("box-shadow:1x");
+    expect(cn("box-shadow-blur:2", "box-shadow:1x")).toEqual("box-shadow:1x");
+    expect(cn("box-shadow-spread:2", "box-shadow:1x")).toEqual("box-shadow:1x");
+    expect(cn("box-shadow-position:inset", "box-shadow:1x")).toEqual("box-shadow:1x");
+    expect(cn("box-shadow:1x", "box-shadow-color:red-800")).toEqual("box-shadow:1x box-shadow-color:red-800");
+    expect(cn("box-shadow:1x", "box-shadow-offset:2")).toEqual("box-shadow:1x box-shadow-offset:2");
+    expect(cn("box-shadow:1x", "box-shadow-blur:2")).toEqual("box-shadow:1x box-shadow-blur:2");
+    expect(cn("box-shadow:1x", "box-shadow-spread:2")).toEqual("box-shadow:1x box-shadow-spread:2");
+    expect(cn("box-shadow:1x", "box-shadow-position:inset")).toEqual("box-shadow:1x box-shadow-position:inset");
+    expect(cn("box-shadow-color:red-800", "inset-shadow:1x")).toEqual("inset-shadow:1x");
+    expect(cn("inset-shadow:1x", "box-shadow-color:red-800")).toEqual("inset-shadow:1x box-shadow-color:red-800");
+    expect(cn("box-shadow-blur:4", "ring-width:2")).toEqual("ring-width:2");
+    expect(cn("ring-width:2", "box-shadow-blur:4")).toEqual("ring-width:2 box-shadow-blur:4");
+    expect(cn("box-shadow-position:inset", "inset-ring")).toEqual("inset-ring");
+    expect(cn("inset-ring", "box-shadow-position:inset")).toEqual("inset-ring box-shadow-position:inset");
+    expect(cn("box-shadow:1x", "box-shadow:card")).toEqual("box-shadow:card");
+    expect(cn("box-shadow:card", "box-shadow:1x")).toEqual("box-shadow:1x");
+    expect(cn("box-shadow-color:red-800", "box-shadow:card")).toEqual("box-shadow:card");
+    expect(cn("inset-shadow:1x", "inset-shadow:field")).toEqual("inset-shadow:field");
+    expect(cn("inset-shadow:field", "inset-shadow:1x")).toEqual("inset-shadow:1x");
+  });
+
+  it("keeps independent shadow composition layers while merging each layer family", () => {
+    expect(cn("box-shadow:1x", "inset-shadow:1x")).toEqual("box-shadow:1x inset-shadow:1x");
+    expect(cn("inset-shadow:1x", "box-shadow:1x")).toEqual("inset-shadow:1x box-shadow:1x");
+    expect(cn("box-shadow:1x", "ring")).toEqual("box-shadow:1x ring");
+    expect(cn("ring", "box-shadow:1x")).toEqual("ring box-shadow:1x");
+    expect(cn("inset-shadow:1x", "ring-width:2")).toEqual("inset-shadow:1x ring-width:2");
+    expect(cn("ring-width:2", "inset-shadow:1x")).toEqual("ring-width:2 inset-shadow:1x");
+    expect(cn("box-shadow:1x", "inset-shadow:1x", "ring-width:2", "inset-ring")).toEqual("box-shadow:1x inset-shadow:1x ring-width:2 inset-ring");
+    expect(cn("ring", "ring-width:2")).toEqual("ring-width:2");
+    expect(cn("inset-ring-width:2", "inset-ring")).toEqual("inset-ring");
+  });
+
+  it("treats CSS-wide shadow shorthands as whole-property resets", () => {
+    expect(cn("ring", "box-shadow:inherit")).toEqual("box-shadow:inherit");
+    expect(cn("box-shadow:inherit", "ring")).toEqual("ring");
+    expect(cn("inset-ring", "box-shadow:initial")).toEqual("box-shadow:initial");
+    expect(cn("box-shadow:revert", "inset-ring")).toEqual("inset-ring");
+    expect(cn("box-shadow:1x", "inset-shadow:revert-layer")).toEqual("inset-shadow:revert-layer");
+    expect(cn("inset-shadow:unset", "box-shadow:1x")).toEqual("box-shadow:1x");
+    expect(cn("ring!", "box-shadow:inherit")).toEqual("ring!");
+    expect(cn("ring", "box-shadow:inherit!")).toEqual("box-shadow:inherit!");
+    expect(cn("box-shadow:inherit!", "inset-shadow:1x!")).toEqual("inset-shadow:1x!");
+  });
+
+  it("does not let clearly invalid component values erase valid reset or longhand tokens", () => {
+    expect(cn("filter:none", "blur:-1")).toEqual("filter:none blur:-1");
+    expect(cn("filter:none", "brightness:none")).toEqual("filter:none brightness:none");
+    expect(cn("backdrop-filter:none", "backdrop-opacity:none")).toEqual("backdrop-filter:none backdrop-opacity:none");
+    expect(cn("filter:none", "brightness:bogus")).toEqual("filter:none brightness:bogus");
+    expect(cn("filter:none", "contrast:1px")).toEqual("filter:none contrast:1px");
+    expect(cn("filter:none", "grayscale:auto")).toEqual("filter:none grayscale:auto");
+    expect(cn("filter:none", "invert:inherit")).toEqual("filter:none invert:inherit");
+    expect(cn("filter:none", "filter-opacity:initial")).toEqual("filter:none filter-opacity:initial");
+    expect(cn("filter:none", "saturate:1deg")).toEqual("filter:none saturate:1deg");
+    expect(cn("filter:none", "sepia:unset")).toEqual("filter:none sepia:unset");
+    expect(cn("filter:none", "hue-rotate:auto")).toEqual("filter:none hue-rotate:auto");
+    expect(cn("backdrop-filter:none", "backdrop-brightness:bogus")).toEqual("backdrop-filter:none backdrop-brightness:bogus");
+    expect(cn("backdrop-filter:none", "backdrop-contrast:1px")).toEqual("backdrop-filter:none backdrop-contrast:1px");
+    expect(cn("backdrop-filter:none", "backdrop-grayscale:auto")).toEqual("backdrop-filter:none backdrop-grayscale:auto");
+    expect(cn("backdrop-filter:none", "backdrop-invert:revert")).toEqual("backdrop-filter:none backdrop-invert:revert");
+    expect(cn("backdrop-filter:none", "backdrop-opacity:inherit")).toEqual("backdrop-filter:none backdrop-opacity:inherit");
+    expect(cn("backdrop-filter:none", "backdrop-saturate:1deg")).toEqual("backdrop-filter:none backdrop-saturate:1deg");
+    expect(cn("backdrop-filter:none", "backdrop-sepia:unset")).toEqual("backdrop-filter:none backdrop-sepia:unset");
+    expect(cn("backdrop-filter:none", "backdrop-hue-rotate:50%")).toEqual("backdrop-filter:none backdrop-hue-rotate:50%");
+    expect(cn("blur:1", "filter:[]")).toEqual("blur:1 filter:[]");
+    expect(cn("filter:[]", "blur:1")).toEqual("filter:[] blur:1");
+    expect(cn("blur:1", "blur:[]")).toEqual("blur:1 blur:[]");
+    expect(cn("blur:[]", "blur:1")).toEqual("blur:[] blur:1");
+    expect(cn("blur:1", "filter:[ ]")).toEqual("blur:1 filter:[ ]");
+    expect(cn("filter:$", "blur:1")).toEqual("filter:$ blur:1");
+    expect(cn("box-shadow:1x", "box-shadow:[]")).toEqual("box-shadow:1x box-shadow:[]");
+    expect(cn("box-shadow:[]", "box-shadow:1x")).toEqual("box-shadow:[] box-shadow:1x");
+    expect(cn("ring-width:2", "ring-width:[]")).toEqual("ring-width:2 ring-width:[]");
+    expect(cn("ring-width:$", "ring-width:2")).toEqual("ring-width:$ ring-width:2");
+    expect(cn("ring-width:2", "ring-width:bogus")).toEqual("ring-width:2 ring-width:bogus");
+    expect(cn("inset-ring-width:2", "inset-ring-width:50%")).toEqual("inset-ring-width:2 inset-ring-width:50%");
+    expect(cn("ring-offset:2", "ring-offset:-2")).toEqual("ring-offset:2 ring-offset:-2");
+    expect(cn("box-shadow-blur:4", "box-shadow-blur:-1")).toEqual("box-shadow-blur:4 box-shadow-blur:-1");
+    expect(cn("box-shadow-offset:2", "box-shadow-offset:20%")).toEqual("box-shadow-offset:2 box-shadow-offset:20%");
+    expect(cn("box-shadow-spread:2", "box-shadow-spread:none")).toEqual("box-shadow-spread:2 box-shadow-spread:none");
+    expect(cn("box-shadow-position:inset", "box-shadow-position:auto")).toEqual("box-shadow-position:inset box-shadow-position:auto");
+    expect(cn("box-shadow-color:red-800", "box-shadow-color:none")).toEqual("box-shadow-color:red-800 box-shadow-color:none");
+    expect(cn("shadow-color:red-800", "shadow-color:none")).toEqual("shadow-color:red-800 shadow-color:none");
+    expect(cn("inset-shadow-color:red-800", "inset-shadow-color:none")).toEqual("inset-shadow-color:red-800 inset-shadow-color:none");
+    expect(cn("text-shadow-color:red-800", "text-shadow-color:none")).toEqual("text-shadow-color:red-800 text-shadow-color:none");
+    expect(cn("ring-color:red-800", "ring-color:none")).toEqual("ring-color:red-800 ring-color:none");
+    expect(cn("inset-ring-color:red-800", "inset-ring-color:none")).toEqual("inset-ring-color:red-800 inset-ring-color:none");
+    expect(cn("ring-offset-color:red-800", "ring-offset-color:none")).toEqual("ring-offset-color:red-800 ring-offset-color:none");
+    expect(cn("text-shadow:1x", "text-shadow:[0_1px_-2px_red]")).toEqual("text-shadow:1x text-shadow:[0_1px_-2px_red]");
+    expect(cn("blur:2x", "blur:custom-theme-key")).toEqual("blur:custom-theme-key");
+    expect(cn("box-shadow:1x", "box-shadow:custom-theme-key")).toEqual("box-shadow:custom-theme-key");
+  });
+
+  it("preserves clearly invalid motion and compositing values beside valid values", () => {
+    expect(cn("offset-path:none", "offset-path:garbage")).toEqual("offset-path:none offset-path:garbage");
+    expect(cn("offset-distance:4", "offset-distance:1rpx")).toEqual("offset-distance:4 offset-distance:1rpx");
+    expect(cn("offset-rotate:auto", "offset-rotate:garbage")).toEqual("offset-rotate:auto offset-rotate:garbage");
+    expect(cn("offset-anchor:auto", "offset-anchor:garbage")).toEqual("offset-anchor:auto offset-anchor:garbage");
+    expect(cn("offset-position:normal", "offset-position:garbage")).toEqual("offset-position:normal offset-position:garbage");
+    expect(cn("opacity:50", "opacity:bogus")).toEqual("opacity:50 opacity:bogus");
+    expect(cn("mix-blend-mode:multiply", "mix-blend-mode:plus-darker")).toEqual("mix-blend-mode:multiply mix-blend-mode:plus-darker");
+    expect(cn("bg-blend-mode:multiply", "bg-blend-mode:plus-darker")).toEqual("bg-blend-mode:multiply bg-blend-mode:plus-darker");
+    expect(cn("isolation:auto", "isolation:none")).toEqual("isolation:auto isolation:none");
+    expect(cn("isolation:auto", "isolation:[var(--mode)]")).toEqual("isolation:auto isolation:[var(--mode)]");
+    expect(cn("isolation:auto", "isolation:$mode")).toEqual("isolation:auto isolation:$mode");
+  });
+
+  it("preserves clearly invalid filter presentation values beside valid values", () => {
+    expect(cn("color-interpolation-filters:sRGB", "color-interpolation-filters:garbage")).toEqual("color-interpolation-filters:sRGB color-interpolation-filters:garbage");
+    expect(cn("flood-color:red-800", "flood-color:none")).toEqual("flood-color:red-800 flood-color:none");
+    expect(cn("flood-color:red-800", "flood-color:red/nope")).toEqual("flood-color:red-800 flood-color:red/nope");
+    expect(cn("flood-opacity:50", "flood-opacity:bogus")).toEqual("flood-opacity:50 flood-opacity:bogus");
+    expect(cn("lighting-color:red-800", "lighting-color:none")).toEqual("lighting-color:red-800 lighting-color:none");
+    expect(cn("lighting-color:red-800", "lighting-color:red/1000")).toEqual("lighting-color:red-800 lighting-color:red/1000");
+  });
+
+  it("preserves clearly invalid SVG values beside valid values", () => {
+    expect(cn("fill-color:red-800", "fill-color:none")).toEqual("fill-color:red-800 fill-color:none");
+    expect(cn("fill-color:red-800", "fill-color:[red,_blue]")).toEqual("fill-color:red-800 fill-color:[red,_blue]");
+    expect(cn("fill-color:red-800", "fill-color:[rgb(nope)]")).toEqual("fill-color:red-800 fill-color:[rgb(nope)]");
+    expect(cn("stroke-color:red-800", "stroke-color:none")).toEqual("stroke-color:red-800 stroke-color:none");
+    expect(cn("stroke-width:2", "stroke-width:-1")).toEqual("stroke-width:2 stroke-width:-1");
+    expect(cn("stroke-width:2", "stroke-width:hairline")).toEqual("stroke-width:2 stroke-width:hairline");
+    expect(cn("stroke-width:2", "stroke-width:[calc(2)]")).toEqual("stroke-width:2 stroke-width:[calc(2)]");
+    expect(cn("stroke-dasharray:4", "stroke-dasharray:-4")).toEqual("stroke-dasharray:4 stroke-dasharray:-4");
+    expect(cn("stroke-dasharray:4", "stroke-dasharray:[calc(2)]")).toEqual("stroke-dasharray:4 stroke-dasharray:[calc(2)]");
+    expect(cn("stroke-dashoffset:4", "stroke-dashoffset:bogus")).toEqual("stroke-dashoffset:4 stroke-dashoffset:bogus");
+    expect(cn("stroke-miterlimit:4", "stroke-miterlimit:.5")).toEqual("stroke-miterlimit:4 stroke-miterlimit:.5");
+    expect(cn("fill-opacity:50", "fill-opacity:bogus")).toEqual("fill-opacity:50 fill-opacity:bogus");
+    expect(cn("stroke-opacity:50", "stroke-opacity:bogus")).toEqual("stroke-opacity:50 stroke-opacity:bogus");
+    expect(cn("stroke-linecap:round", "stroke-linecap:auto")).toEqual("stroke-linecap:round stroke-linecap:auto");
+    expect(cn("stroke-linejoin:round", "stroke-linejoin:auto")).toEqual("stroke-linejoin:round stroke-linejoin:auto");
+    expect(cn("fill-rule:nonzero", "fill-rule:auto")).toEqual("fill-rule:nonzero fill-rule:auto");
+    expect(cn("clip-rule:evenodd", "clip-rule:auto")).toEqual("clip-rule:evenodd clip-rule:auto");
+    expect(cn("paint-order:normal", "paint-order:auto")).toEqual("paint-order:normal paint-order:auto");
+    expect(cn("svg-marker-start:none", "svg-marker-start:arrow")).toEqual("svg-marker-start:none svg-marker-start:arrow");
+    expect(cn("svg-marker-mid:none", "svg-marker-mid:dot")).toEqual("svg-marker-mid:none svg-marker-mid:dot");
+    expect(cn("svg-marker-end:none", "svg-marker-end:arrow")).toEqual("svg-marker-end:none svg-marker-end:arrow");
+  });
+
+  it("preserves clearly invalid graphics values beside valid values", () => {
+    expect(cn("aspect-ratio:square", "aspect-ratio:-1")).toEqual("aspect-ratio:square aspect-ratio:-1");
+    expect(cn("object-fit:cover", "object-fit:auto")).toEqual("object-fit:cover object-fit:auto");
+    expect(cn("object-position:center", "object-position:foo")).toEqual("object-position:center object-position:foo");
+    expect(cn("will-change:transform", "will-change:all")).toEqual("will-change:transform will-change:all");
+    expect(cn("text-rendering:auto", "text-rendering:none")).toEqual("text-rendering:auto text-rendering:none");
+    expect(cn("image-rendering:auto", "image-rendering:none")).toEqual("image-rendering:auto image-rendering:none");
+    expect(cn("image-orientation:none", "image-orientation:[90]")).toEqual("image-orientation:none image-orientation:[90]");
+    expect(cn("image-orientation:none", "image-orientation:[calc(1px)]")).toEqual("image-orientation:none image-orientation:[calc(1px)]");
+    expect(cn("image-resolution:300dpi", "image-resolution:foo")).toEqual("image-resolution:300dpi image-resolution:foo");
+    expect(cn("dynamic-range-limit:standard", "dynamic-range-limit:auto")).toEqual("dynamic-range-limit:standard dynamic-range-limit:auto");
+  });
+
+  it("preserves invalid shadow colors beside valid values", () => {
+    expect(cn("box-shadow-color:red-800", "box-shadow-color:none/50")).toEqual("box-shadow-color:red-800 box-shadow-color:none/50");
+    expect(cn("shadow-color:red-800", "shadow-color:none/50")).toEqual("shadow-color:red-800 shadow-color:none/50");
+    expect(cn("inset-shadow-color:red-800", "inset-shadow-color:none/50")).toEqual("inset-shadow-color:red-800 inset-shadow-color:none/50");
+    expect(cn("text-shadow-color:red-800", "text-shadow-color:none/50")).toEqual("text-shadow-color:red-800 text-shadow-color:none/50");
+    expect(cn("ring-color:red-800", "ring-color:none/50")).toEqual("ring-color:red-800 ring-color:none/50");
+    expect(cn("inset-ring-color:red-800", "inset-ring-color:none/50")).toEqual("inset-ring-color:red-800 inset-ring-color:none/50");
+    expect(cn("ring-offset-color:red-800", "ring-offset-color:none/50")).toEqual("ring-offset-color:red-800 ring-offset-color:none/50");
+    expect(cn("box-shadow-color:red-800", "box-shadow-color:red/nope")).toEqual("box-shadow-color:red-800 box-shadow-color:red/nope");
+    expect(cn("shadow-color:red-800", "shadow-color:red/nope")).toEqual("shadow-color:red-800 shadow-color:red/nope");
+    expect(cn("inset-shadow-color:red-800", "inset-shadow-color:red/nope")).toEqual("inset-shadow-color:red-800 inset-shadow-color:red/nope");
+    expect(cn("text-shadow-color:red-800", "text-shadow-color:red/nope")).toEqual("text-shadow-color:red-800 text-shadow-color:red/nope");
+    expect(cn("ring-color:red-800", "ring-color:red/nope")).toEqual("ring-color:red-800 ring-color:red/nope");
+    expect(cn("inset-ring-color:red-800", "inset-ring-color:red/nope")).toEqual("inset-ring-color:red-800 inset-ring-color:red/nope");
+    expect(cn("ring-offset-color:red-800", "ring-offset-color:red/nope")).toEqual("ring-offset-color:red-800 ring-offset-color:red/nope");
+  });
+
+  it("still merges valid current-draft arbitrary values on the reviewed surfaces", () => {
+    expect(cn("offset-path:none", "offset-path:[ray(45deg)]")).toEqual("offset-path:[ray(45deg)]");
+    expect(cn("opacity:50", "opacity:0.5")).toEqual("opacity:0.5");
+    expect(cn("stroke-width:2", "stroke-width:[calc(2px_+_10%)]")).toEqual("stroke-width:[calc(2px_+_10%)]");
+    expect(cn("stroke-dasharray:4", "stroke-dasharray:[calc(2px)]")).toEqual("stroke-dasharray:[calc(2px)]");
+    expect(cn("fill-color:red-800", "fill-color:[#abc]")).toEqual("fill-color:[#abc]");
+    expect(cn("fill-color:red-800", "fill-color:[color-layers(red,_blue)]")).toEqual("fill-color:[color-layers(red,_blue)]");
+    expect(cn("stroke-color:red-800", "stroke-color:[red,_blue]")).toEqual("stroke-color:[red,_blue]");
+    expect(cn("svg-marker-start:none", "svg-marker-start:url(#arrow)")).toEqual("svg-marker-start:url(#arrow)");
+    expect(cn("aspect-ratio:square", "aspect-ratio:[auto_4/3]")).toEqual("aspect-ratio:[auto_4/3]");
+    expect(cn("image-orientation:none", "image-orientation:[hypot(3deg,_4deg)]")).toEqual("image-orientation:[hypot(3deg,_4deg)]");
+    expect(cn("stroke-dasharray:4", "stroke-dasharray:[calc(1px_-_2px)_2px]")).toEqual("stroke-dasharray:[calc(1px_-_2px)_2px]");
+    expect(cn("image-resolution:from-image", "image-resolution:[from-image_300dpi]")).toEqual("image-resolution:[from-image_300dpi]");
+  });
+
+  it("keeps post-reset components when an important composer supersedes the reset", () => {
+    expect(cn("filter:none!", "brightness:50", "blur:2!")).toEqual("brightness:50 blur:2!");
+    expect(cn("filter:none!", "blur:2!", "brightness:50")).toEqual("blur:2! brightness:50");
+    expect(cn("brightness:50", "filter:none!", "blur:2!")).toEqual("blur:2!");
+    expect(cn("filter:none!", "brightness:50", "blur:2!", "filter:none!")).toEqual("filter:none!");
+    expect(cn("box-shadow:inherit!", "inset-shadow:1x", "ring!")).toEqual("inset-shadow:1x ring!");
+    expect(cn("box-shadow:inherit!", "ring!", "inset-shadow:1x")).toEqual("ring! inset-shadow:1x");
+    expect(cn("inset-shadow:1x", "box-shadow:inherit!", "ring!")).toEqual("ring!");
+    expect(cn("box-shadow:inherit!", "inset-shadow:1x", "ring!", "box-shadow:initial!")).toEqual("box-shadow:initial!");
+  });
+
+  it("keeps valid negative hue rotation and drop-shadow offsets in the filter conflict group", () => {
+    expect(cn("filter:none", "hue-rotate:-45")).toEqual("hue-rotate:-45");
+    expect(cn("hue-rotate:-45", "hue-rotate:90")).toEqual("hue-rotate:90");
+    expect(cn("filter:none", "drop-shadow:[-2px_0_red]")).toEqual("drop-shadow:[-2px_0_red]");
+    expect(cn("drop-shadow:[-2px_0_red]", "drop-shadow:2x")).toEqual("drop-shadow:2x");
   });
 });
 

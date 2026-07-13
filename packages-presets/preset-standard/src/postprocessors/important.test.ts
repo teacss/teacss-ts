@@ -33,4 +33,16 @@ describe("preset important option (force-all)", () => {
     // the token-level `!` suffix already produced !important; force-all must not double it.
     expect(await css("p:4!", true)).toBe(".p\\:4\\!{padding:calc(var(--spacing) * 4) !important;}");
   });
+
+  test("keeps generated keyframe bodies valid", async () => {
+    expect(await css("animation:spin", true)).toEqual("@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}.animation\\:spin{animation:spin 1s infinite !important;}");
+  });
+
+  test("keeps @property descriptors valid", async () => {
+    const out = await css("blur:2", true);
+
+    expect(out.includes('@property --T-blur{syntax:"*";inherits:false;}')).toEqual(true);
+    expect(out.includes('syntax:"*" !important')).toEqual(false);
+    expect(out.includes("--T-blur:blur(2px) !important")).toEqual(true);
+  });
 });

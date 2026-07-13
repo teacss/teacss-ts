@@ -1,10 +1,45 @@
 import type { MergerPlugin, MergerTokenView, ResolveVerdict } from "@teacss/merge";
+import { inferNumericFunction, isCssAngleOrZeroValue, isCssAngleValue, isCssColorValue, isCssLengthValue, isCssNumberOrPercentageValue, isCssWholeValueFunction, splitTopLevelWhitespace } from "./helpers/css-value-syntax";
+import { isValidDropShadowArgument } from "./helpers/filter-syntax";
 import { classifyMaskExplicitStop, classifyMaskInferredStop } from "./helpers/mask-syntax";
+import { decodeArbitraryValue, isCssVariableToken, splitOpacityModifier } from "./helpers/merge-value-syntax";
+import { hasInvalidTextShadowRadius, isBoxShadowLengthValue, isBoxShadowOffsetValue, isBoxShadowPositionValue, isRingLengthValue } from "./helpers/shadow-syntax";
 
 const generatedGradientTypes = new Set(["linear", "radial", "conic", "repeating-linear", "repeating-radial", "repeating-conic"]);
 const gradientKinds = new Set(["linear", "radial", "conic"]);
 const transformFunctionPrefixes = new Set(["rotate-x", "rotate-y", "rotate-z", "skew", "skew-x", "skew-y"]);
+const filterComponentPrefixes = new Set(["blur", "brightness", "contrast", "grayscale", "hue-rotate", "invert", "filter-opacity", "saturate", "sepia", "drop-shadow"]);
+const backdropFilterComponentPrefixes = new Set(["backdrop-blur", "backdrop-brightness", "backdrop-contrast", "backdrop-grayscale", "backdrop-hue-rotate", "backdrop-invert", "backdrop-opacity", "backdrop-saturate", "backdrop-sepia"]);
+const nonnegativeFilterComponentPrefixes = new Set(["blur", "brightness", "contrast", "grayscale", "invert", "filter-opacity", "saturate", "sepia", "backdrop-blur", "backdrop-brightness", "backdrop-contrast", "backdrop-grayscale", "backdrop-invert", "backdrop-opacity", "backdrop-saturate", "backdrop-sepia"]);
+const filterAmountPrefixes = new Set(["brightness", "contrast", "grayscale", "invert", "filter-opacity", "saturate", "sepia", "backdrop-brightness", "backdrop-contrast", "backdrop-grayscale", "backdrop-invert", "backdrop-opacity", "backdrop-saturate", "backdrop-sepia"]);
+const hueRotatePrefixes = new Set(["hue-rotate", "backdrop-hue-rotate"]);
+const shadowCompositionFamilies = new Map([
+  ["box-shadow", "shadow"],
+  ["inset-shadow", "inset-shadow"],
+  ["ring", "ring"],
+  ["ring-width", "ring"],
+  ["inset-ring", "inset-ring"],
+  ["inset-ring-width", "inset-ring"],
+]);
 const globalKeywords = new Set(["inherit", "initial", "revert", "revert-layer", "unset"]);
+const isolationValues = new Set(["auto", "isolate", ...globalKeywords]);
+const shadowColorPrefixes = new Set(["box-shadow-color", "inset-ring-color", "inset-shadow-color", "ring-color", "ring-offset-color", "shadow-color", "text-shadow-color"]);
+const boxShadowLonghandPrefixes = new Set(["box-shadow-blur", "box-shadow-color", "box-shadow-offset", "box-shadow-position", "box-shadow-spread"]);
+const placementValues = new Set(["top", "bottom", "left", "right", "center", "top-left", "top-right", "bottom-left", "bottom-right"]);
+const coordinateBoxValues = new Set(["border-box", "padding-box", "content-box", "fill-box", "stroke-box", "view-box"]);
+const blendModeValues = new Set(["normal", "multiply", "screen", "overlay", "darken", "lighten", "color-dodge", "color-burn", "hard-light", "soft-light", "difference", "exclusion", "hue", "saturation", "color", "luminosity", "plus-lighter"]);
+const objectFitValues = new Set(["contain", "cover", "fill", "none", "scale-down"]);
+const textRenderingValues = new Set(["auto", "optimizeSpeed", "optimizeLegibility", "geometricPrecision"]);
+const imageRenderingValues = new Set(["auto", "crisp-edges", "pixelated", "smooth", "high-quality"]);
+const lineWidthValues = new Set(["thin", "medium", "thick"]);
+const cssNumberRe = /^[+-]?(?:\d+|\d*\.\d+)(?:e[+-]?\d+)?$/i;
+const nonnegativeCssNumberRe = /^\+?(?:\d+|\d*\.\d+)(?:e[+-]?\d+)?$/i;
+const cssPercentageRe = /^[+-]?(?:\d+|\d*\.\d+)(?:e[+-]?\d+)?%$/i;
+const cssAngleRe = /^[+-]?(?:\d+|\d*\.\d+)(?:e[+-]?\d+)?(?:deg|grad|rad|turn)$/i;
+const cssLengthPercentageRe = /^[+-]?(?:\d+|\d*\.\d+)(?:e[+-]?\d+)?(?:%|px|pt|pc|in|cm|mm|q|r?(?:em|ex|cap|ch|ic|lh)|[sld]?v(?:w|h|i|b|min|max)|cq(?:w|h|i|b|min|max))$/i;
+const nonnegativeCssLengthPercentageRe = /^\+?(?:\d+|\d*\.\d+)(?:e[+-]?\d+)?(?:%|px|pt|pc|in|cm|mm|q|r?(?:em|ex|cap|ch|ic|lh)|[sld]?v(?:w|h|i|b|min|max)|cq(?:w|h|i|b|min|max))$/i;
+const motionLengthPercentageRe = /^[+-]?(?:\d+|\d*\.\d+)(?:e[+-]?\d+)?(?:px|pt|pc|q|%|r?(?:em|ex|lh|cap|ch|ic)|(?:[sld]?v|cq)(?:[whib]|min|max)|in|cm|mm)?$/i;
+const resolutionRe = /^\+?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?(?:dpi|dpcm|dppx|x)$/i;
 const legacyEdgeStopIndexes = new Map([
   ["from", "1"],
   ["to", "9"],
@@ -277,6 +312,323 @@ function resolveRawTransform(earlier: MergerTokenView, later: MergerTokenView): 
   return "earlier";
 }
 
+function resolveShadowComposition(earlier: MergerTokenView, later: MergerTokenView): ResolveVerdict | null {
+  const earlierFamily = shadowCompositionFamilies.get(earlier.prefix);
+  const laterFamily = shadowCompositionFamilies.get(later.prefix);
+  if (earlierFamily == null || laterFamily == null || earlierFamily === laterFamily) return null;
+  const earlierResetsProperty = (earlier.prefix === "box-shadow" || earlier.prefix === "inset-shadow") && earlier.value != null && globalKeywords.has(earlier.value);
+  const laterResetsProperty = (later.prefix === "box-shadow" || later.prefix === "inset-shadow") && later.value != null && globalKeywords.has(later.value);
+  if (earlierResetsProperty || laterResetsProperty) return earlier.important && !later.important ? "later" : "earlier";
+  return "none";
+}
+
+function filterSurface(token: MergerTokenView): "filter" | "backdrop-filter" | null {
+  if (token.prefix === "filter" || filterComponentPrefixes.has(token.prefix)) return "filter";
+  if (token.prefix === "backdrop-filter" || backdropFilterComponentPrefixes.has(token.prefix)) return "backdrop-filter";
+  return null;
+}
+
+function decodedBracketValue(value: string): string {
+  return value.startsWith("[") && value.endsWith("]") ? value.slice(1, -1).replaceAll("_", " ") : value;
+}
+
+function isDirectNegativeTokenValue(value: string): boolean {
+  return /^\s*-(?:\d|\.\d)/.test(decodedBracketValue(value));
+}
+
+function isValidFilterAmountValue(value: string): boolean {
+  const arbitrary = decodeArbitraryValue(value);
+  if (arbitrary != null) return !isDirectNegativeTokenValue(arbitrary) && isCssNumberOrPercentageValue(arbitrary);
+  if (value.startsWith("[") || value.endsWith("]")) return false;
+  if (isCssVariableToken(value)) return true;
+  if (value.startsWith("-")) return false;
+  return nonnegativeCssNumberRe.test(value) || /^\+?(?:\d+|\d*\.\d+)(?:e[+-]?\d+)?%$/i.test(value);
+}
+
+function isValidFilterLengthValue(value: string): boolean {
+  const arbitrary = decodeArbitraryValue(value);
+  if (arbitrary != null) return !isDirectNegativeTokenValue(arbitrary) && isCssLengthValue(arbitrary);
+  if (value.startsWith("[") || value.endsWith("]")) return false;
+  if (isCssVariableToken(value)) return true;
+  if (value.startsWith("-") || value.includes("%") || /rpx$/i.test(value)) return false;
+  return nonnegativeCssNumberRe.test(value) || nonnegativeCssLengthPercentageRe.test(value) || /^(?:px|[sld]?v[wh])$/i.test(value);
+}
+
+function isValidHueRotateValue(value: string): boolean {
+  const arbitrary = decodeArbitraryValue(value);
+  if (arbitrary != null) return isCssAngleOrZeroValue(arbitrary);
+  if (value.startsWith("[") || value.endsWith("]")) return false;
+  return isCssVariableToken(value) || cssNumberRe.test(value) || cssAngleRe.test(value);
+}
+
+function isClearlyMalformedIndirectValue(value: string): boolean {
+  if (value.startsWith("[")) {
+    const decoded = decodeArbitraryValue(value);
+    return decoded == null || decoded.trim().length === 0;
+  }
+  return value.startsWith("$") && !isCssVariableToken(value);
+}
+
+function isValidIndirectValue(value: string, { globals = true } = {}): boolean {
+  if (value.startsWith("[")) return decodeArbitraryValue(value) != null;
+  if (value.startsWith("$")) return isCssVariableToken(value);
+  return globals && globalKeywords.has(value);
+}
+
+function isClearlyInvalidEnumValue(value: string, allowed: ReadonlySet<string>, { globals = true } = {}): boolean {
+  return !allowed.has(value) && !isValidIndirectValue(value, { globals });
+}
+
+function isClearlyInvalidAlphaValue(value: string): boolean {
+  return !cssNumberRe.test(value) && !cssPercentageRe.test(value) && !isValidIndirectValue(value);
+}
+
+function isClearlyInvalidColorValue(value: string): boolean {
+  const [color, opacity] = splitOpacityModifier(value);
+  if (opacity != null && !/^\d{1,3}$/.test(opacity)) return true;
+  const decoded = decodeArbitraryValue(color) ?? color;
+  return splitTopLevelCommas(decoded).some((item) => !item || item.toLowerCase() === "none");
+}
+
+function isClearlyInvalidSvgColorValue(value: string, allowList: boolean): boolean {
+  const [color, opacity] = splitOpacityModifier(value);
+  if (opacity != null && !/^\d{1,3}$/.test(opacity)) return true;
+  if (globalKeywords.has(color) && opacity == null) return false;
+  if (isCssVariableToken(color)) return false;
+
+  const arbitrary = decodeArbitraryValue(color);
+  if (color.startsWith("[") && arbitrary == null) return true;
+  if (arbitrary != null && isCssWholeValueFunction(arbitrary, isCssColorValue)) return false;
+  const colors = splitTopLevelCommas(arbitrary ?? color);
+  if ((!allowList && colors.length !== 1) || (opacity != null && colors.length !== 1)) return true;
+  if (arbitrary != null) return colors.some((item) => !isCssColorValue(item));
+
+  return colors.some((item) => {
+    if (item === "current" || isCssColorValue(item)) return false;
+    return item.startsWith("#") || item.includes("(") || item.includes(")") || item.toLowerCase() === "none";
+  });
+}
+
+function isValidMotionDistance(value: string): boolean {
+  if (isValidIndirectValue(value)) return true;
+  if (/rpx$/i.test(value)) return false;
+  return motionLengthPercentageRe.test(value) || /^(?:px|[sld]?v[wh])$/i.test(value);
+}
+
+function isValidFraction(value: string): boolean {
+  const parts = value.split("/");
+  if (parts.length !== 2 || !cssNumberRe.test(parts[0]) || !cssNumberRe.test(parts[1])) return false;
+  const fraction = Number(parts[0]) / Number(parts[1]);
+  return Number.isFinite(fraction) && fraction >= 0;
+}
+
+function isValidLengthPercentageComponent(value: string): boolean {
+  if (cssNumberRe.test(value)) return Number(value) === 0;
+  if (nonnegativeCssLengthPercentageRe.test(value)) return true;
+  const type = inferNumericFunction(value, new Set(), false, true);
+  return type === "unknown" || type === "length" || type === "percentage" || type === "length-percentage";
+}
+
+function isClearlyInvalidStrokeWidth(value: string): boolean {
+  const arbitrary = decodeArbitraryValue(value);
+  if (arbitrary != null) {
+    if (globalKeywords.has(arbitrary)) return false;
+    if (isCssWholeValueFunction(arbitrary, isValidLengthPercentageComponent)) return false;
+    const widths = splitTopLevelCommas(arbitrary);
+    return widths.some((width) => !lineWidthValues.has(width) && !isValidLengthPercentageComponent(width));
+  }
+  if (value.startsWith("[") || value.endsWith("]")) return true;
+  if (isCssVariableToken(value) || globalKeywords.has(value)) return false;
+  if (lineWidthValues.has(value) || nonnegativeCssNumberRe.test(value) || nonnegativeCssLengthPercentageRe.test(value) || isValidFraction(value)) return false;
+  return true;
+}
+
+function isClearlyInvalidDasharray(value: string): boolean {
+  const arbitrary = decodeArbitraryValue(value);
+  if (arbitrary != null) {
+    if (isCssWholeValueFunction(arbitrary)) return false;
+    const components = splitTopLevelCommas(arbitrary).flatMap(splitTopLevelWhitespace);
+    return components.length === 0 || components.some((component) => !isValidLengthPercentageComponent(component));
+  }
+  if (value.startsWith("[") || value.endsWith("]")) return true;
+  if (value === "none" || isCssVariableToken(value) || globalKeywords.has(value)) return false;
+  return !nonnegativeCssNumberRe.test(value) && !nonnegativeCssLengthPercentageRe.test(value);
+}
+
+function isClearlyInvalidImageOrientation(value: string): boolean {
+  if (value === "from-image" || value === "none" || value === "flip" || globalKeywords.has(value) || isCssVariableToken(value)) return false;
+  const arbitrary = decodeArbitraryValue(value);
+  if (arbitrary == null) return true;
+  const normalized = arbitrary.trim();
+  const isOrientation = (candidate: string) => {
+    if (candidate === "flip" || isCssAngleValue(candidate)) return true;
+    const candidateAngle = candidate.startsWith("flip ") ? candidate.slice(5).trim() : candidate.endsWith(" flip") ? candidate.slice(0, -5).trim() : "";
+    return isCssAngleValue(candidateAngle);
+  };
+  if (isCssWholeValueFunction(normalized, isOrientation)) return false;
+  if (normalized === "flip" || isCssAngleValue(normalized)) return false;
+  const angle = normalized.startsWith("flip ") ? normalized.slice(5).trim() : normalized.endsWith(" flip") ? normalized.slice(0, -5).trim() : normalized;
+  return !isCssAngleValue(angle);
+}
+
+function isClearlyInvalidReviewedToken(token: MergerTokenView): boolean {
+  const value = token.value;
+  if (value == null) return false;
+  if (isClearlyMalformedIndirectValue(value)) return true;
+
+  if (token.prefix === "offset-path") return value !== "none" && !coordinateBoxValues.has(value) && !isValidIndirectValue(value);
+  if (token.prefix === "offset-distance") return !isValidMotionDistance(value);
+  if (token.prefix === "offset-rotate") return value !== "auto" && value !== "reverse" && !cssNumberRe.test(value) && !cssAngleRe.test(value) && !isValidIndirectValue(value);
+  if (token.prefix === "offset-anchor") return value !== "auto" && !placementValues.has(value) && !isValidIndirectValue(value);
+  if (token.prefix === "offset-position") return value !== "normal" && value !== "auto" && !placementValues.has(value) && !isValidIndirectValue(value);
+
+  if (token.prefix === "opacity" || token.prefix === "flood-opacity" || token.prefix === "fill-opacity" || token.prefix === "stroke-opacity") return isClearlyInvalidAlphaValue(value);
+  if (token.prefix === "mix-blend-mode" || token.prefix === "bg-blend-mode") return isClearlyInvalidEnumValue(value, blendModeValues);
+  if (token.prefix === "isolation") return !isolationValues.has(value);
+
+  if (token.prefix === "color-interpolation-filters") return isClearlyInvalidEnumValue(value, new Set(["auto", "sRGB", "linearRGB"]));
+  if (token.prefix === "flood-color" || token.prefix === "lighting-color") return isClearlyInvalidColorValue(value);
+  if (token.prefix === "fill-color") return isClearlyInvalidSvgColorValue(value, false);
+  if (token.prefix === "stroke-color") return isClearlyInvalidSvgColorValue(value, true);
+
+  if (token.prefix === "stroke-width") return isClearlyInvalidStrokeWidth(value);
+  if (token.prefix === "stroke-dasharray") return isClearlyInvalidDasharray(value);
+  if (token.prefix === "stroke-dashoffset") return !cssNumberRe.test(value) && !cssLengthPercentageRe.test(value) && !isValidIndirectValue(value);
+  if (token.prefix === "stroke-miterlimit") {
+    const arbitrary = decodeArbitraryValue(value);
+    if (arbitrary != null) return cssNumberRe.test(arbitrary) && Number(arbitrary) < 1;
+    return !isCssVariableToken(value) && !globalKeywords.has(value) && (!nonnegativeCssNumberRe.test(value) || Number(value) < 1);
+  }
+  if (token.prefix === "stroke-linecap") return isClearlyInvalidEnumValue(value, new Set(["butt", "round", "square"]));
+  if (token.prefix === "stroke-linejoin") return isClearlyInvalidEnumValue(value, new Set(["miter", "round", "bevel", "crop", "arcs", "fallback"]));
+  if (token.prefix === "fill-rule" || token.prefix === "clip-rule") return isClearlyInvalidEnumValue(value, new Set(["nonzero", "evenodd"]));
+  if (token.prefix === "paint-order") return isClearlyInvalidEnumValue(value, new Set(["normal", "fill", "stroke", "markers"]));
+  if (token.prefix === "svg-marker-start" || token.prefix === "svg-marker-mid" || token.prefix === "svg-marker-end") return value !== "none" && !/^url\(.+\)$/i.test(value) && !isValidIndirectValue(value);
+
+  if (token.prefix === "aspect-ratio") {
+    if (value === "auto" || value === "square" || value === "video" || isValidIndirectValue(value)) return false;
+    const parts = value.split("/");
+    return (parts.length !== 1 && parts.length !== 2) || parts.some((part) => !nonnegativeCssNumberRe.test(part));
+  }
+  if (token.prefix === "object-fit") return isClearlyInvalidEnumValue(value, objectFitValues);
+  if (token.prefix === "object-position") return isClearlyInvalidEnumValue(value, placementValues);
+  if (token.prefix === "will-change") {
+    if (isValidIndirectValue(value) || value === "auto" || value === "scroll-position" || value === "contents" || value === "transform") return false;
+    return ["all", "default", "none", "will-change"].includes(value.toLowerCase()) || !/^(?:-?[_A-Za-z]|--[_A-Za-z])[-_A-Za-z0-9]*$/.test(value);
+  }
+  if (token.prefix === "text-rendering") return isClearlyInvalidEnumValue(value, textRenderingValues);
+  if (token.prefix === "image-rendering") return isClearlyInvalidEnumValue(value, imageRenderingValues);
+  if (token.prefix === "image-orientation") return isClearlyInvalidImageOrientation(value);
+  if (token.prefix === "image-resolution") return !resolutionRe.test(value) && isClearlyInvalidEnumValue(value, new Set(["from-image"]));
+  if (token.prefix === "dynamic-range-limit") return isClearlyInvalidEnumValue(value, new Set(["standard", "no-limit", "constrained"]));
+  return false;
+}
+
+function isClearlyInvalidFilterToken(token: MergerTokenView): boolean {
+  const surface = filterSurface(token);
+  if (surface == null) return false;
+  const value = token.value;
+  if (value != null && isClearlyMalformedIndirectValue(value)) return true;
+
+  if (token.prefix === surface) {
+    return value != null && value !== "none" && !globalKeywords.has(value) && !value.startsWith("[") && !value.startsWith("$");
+  }
+  if (filterAmountPrefixes.has(token.prefix)) return value == null ? !percentDefaultFilterNames.has(token.prefix) : !isValidFilterAmountValue(value);
+  if (hueRotatePrefixes.has(token.prefix)) return value == null || !isValidHueRotateValue(value);
+  if (token.prefix === "blur" || token.prefix === "backdrop-blur") {
+    if (value == null) return true;
+    if (value === "none") return false;
+    if (isDirectNegativeTokenValue(value) || decodedBracketValue(value).includes("%")) return true;
+    if (value.startsWith("[") || value.startsWith("$") || isValidFilterLengthValue(value)) return !isValidFilterLengthValue(value);
+    return false;
+  }
+  if (token.prefix === "drop-shadow") {
+    if (value == null) return true;
+    if (value === "none" || isCssVariableToken(value)) return false;
+    if (!value.startsWith("[")) return false;
+    const argument = decodeArbitraryValue(value);
+    return argument == null || !isValidDropShadowArgument(argument);
+  }
+  if (value == null) return !percentDefaultFilterNames.has(token.prefix);
+  if (value === "none") return true;
+  if (nonnegativeFilterComponentPrefixes.has(token.prefix) && isDirectNegativeTokenValue(value)) return true;
+  return false;
+}
+
+const percentDefaultFilterNames = new Set(["grayscale", "invert", "sepia", "backdrop-grayscale", "backdrop-invert", "backdrop-sepia"]);
+
+function splitTopLevelCommas(value: string): string[] {
+  const parts: string[] = [];
+  let depth = 0;
+  let quote: string | undefined;
+  let start = 0;
+  for (let index = 0; index < value.length; index++) {
+    const char = value[index];
+    if (quote) {
+      if (char === "\\") index++;
+      else if (char === quote) quote = undefined;
+      continue;
+    }
+    if (char === '"' || char === "'") {
+      quote = char;
+      continue;
+    }
+    if (char === "\\") {
+      index++;
+      continue;
+    }
+    if (char === "(") depth++;
+    else if (char === ")") depth = Math.max(0, depth - 1);
+    else if (char === "," && depth === 0) {
+      parts.push(value.slice(start, index).trim());
+      start = index + 1;
+    }
+  }
+  parts.push(value.slice(start).trim());
+  return parts;
+}
+
+function isClearlyInvalidShadowToken(token: MergerTokenView): boolean {
+  const tracked = shadowCompositionFamilies.has(token.prefix) || shadowColorPrefixes.has(token.prefix) || boxShadowLonghandPrefixes.has(token.prefix) || token.prefix === "ring-offset" || token.prefix === "text-shadow";
+  if (!tracked) return false;
+  const value = token.value;
+  if (value != null && isClearlyMalformedIndirectValue(value)) return true;
+  if (shadowColorPrefixes.has(token.prefix)) {
+    if (value == null) return true;
+    const [color, opacity] = splitOpacityModifier(value);
+    if (opacity != null && !/^\d{1,3}$/.test(opacity)) return true;
+    const colors = splitTopLevelCommas(decodeArbitraryValue(color) ?? color);
+    if (colors.some((color) => !color || color.toLowerCase() === "none")) return true;
+    if (token.prefix !== "box-shadow-color" && colors.length > 1) return true;
+    if (opacity != null && colors.length > 1) return true;
+    return token.prefix === "box-shadow-color" && colors.length > 1 && colors.some((color) => globalKeywords.has(color.toLowerCase()));
+  }
+  if (token.prefix === "ring" || token.prefix === "inset-ring") return value != null;
+  if (token.prefix === "ring-width" || token.prefix === "inset-ring-width" || token.prefix === "ring-offset") return value == null || value === "px" || !isRingLengthValue(value);
+  if (token.prefix === "box-shadow-blur") return value == null || !isBoxShadowLengthValue(value, { allowNegative: false });
+  if (token.prefix === "box-shadow-offset") return value == null || !isBoxShadowOffsetValue(value);
+  if (token.prefix === "box-shadow-spread") return value == null || !isBoxShadowLengthValue(value);
+  if (token.prefix === "box-shadow-position") return value == null || !isBoxShadowPositionValue(value);
+  if (token.prefix === "text-shadow") {
+    if (value == null) return true;
+    const arbitrary = decodeArbitraryValue(value);
+    return arbitrary != null && hasInvalidTextShadowRadius(arbitrary);
+  }
+  return (token.prefix === "box-shadow" || token.prefix === "inset-shadow") && (value == null || value.length === 0);
+}
+
+function resolveRawFilter(earlier: MergerTokenView, later: MergerTokenView): ResolveVerdict | null {
+  const earlierSurface = filterSurface(earlier);
+  const laterSurface = filterSurface(later);
+  if (earlierSurface == null || earlierSurface !== laterSurface) return null;
+
+  const earlierIsRaw = earlier.prefix === earlierSurface;
+  const laterIsRaw = later.prefix === laterSurface;
+  if (earlierIsRaw === laterIsRaw) return null;
+  if (earlier.important !== later.important) return earlier.important ? "later" : "earlier";
+  return "earlier";
+}
+
 function resolveDirectIndividualTransform(earlier: MergerTokenView, later: MergerTokenView): ResolveVerdict | null {
   const family = (token: MergerTokenView) => token.prefix.match(/^(translate|scale)(?:-[xyz])?$/)?.[1];
   const earlierFamily = family(earlier);
@@ -290,9 +642,52 @@ function resolveDirectIndividualTransform(earlier: MergerTokenView, later: Merge
   return "earlier";
 }
 
+function tokenConditionKey(token: MergerTokenView): string {
+  return token.conditions.length > 0 ? [...token.conditions].sort().join(" ") : "";
+}
+
+function removeSupersededImportantResetBarriers(tokens: string[], viewToken: (raw: string) => MergerTokenView): string[] {
+  const views = tokens.map(viewToken);
+  const conditions = views.map(tokenConditionKey);
+  const dropped = new Set<number>();
+
+  for (let resetIndex = 0; resetIndex < views.length; resetIndex++) {
+    const reset = views[resetIndex];
+    if (!reset.important) continue;
+
+    const surface = filterSurface(reset);
+    const filterBarrier = surface != null && reset.prefix === surface && reset.value != null && !isClearlyInvalidFilterToken(reset);
+    const shadowBarrier = shadowCompositionFamilies.has(reset.prefix) && reset.value != null && globalKeywords.has(reset.value) && !isClearlyInvalidShadowToken(reset);
+    if (!filterBarrier && !shadowBarrier) continue;
+
+    const superseded = views.slice(resetIndex + 1).some((candidate, offset) => {
+      const candidateIndex = resetIndex + offset + 1;
+      if (!candidate.important || conditions[candidateIndex] !== conditions[resetIndex]) return false;
+      if (filterBarrier) {
+        if (filterSurface(candidate) !== surface || isClearlyInvalidFilterToken(candidate)) return false;
+        return candidate.prefix !== surface || candidate.value == null;
+      }
+      return shadowCompositionFamilies.has(candidate.prefix) && !isClearlyInvalidShadowToken(candidate) && !(candidate.value != null && globalKeywords.has(candidate.value));
+    });
+    if (!superseded) continue;
+
+    dropped.add(resetIndex);
+    for (let earlierIndex = 0; earlierIndex < resetIndex; earlierIndex++) {
+      const earlier = views[earlierIndex];
+      if (conditions[earlierIndex] !== conditions[resetIndex]) continue;
+      if (filterBarrier && filterSurface(earlier) === surface && !isClearlyInvalidFilterToken(earlier)) dropped.add(earlierIndex);
+      if (shadowBarrier && shadowCompositionFamilies.has(earlier.prefix) && !isClearlyInvalidShadowToken(earlier)) dropped.add(earlierIndex);
+    }
+  }
+
+  return tokens.filter((_, index) => !dropped.has(index));
+}
+
 export const standardMergePlugin: MergerPlugin = {
   name: "@teacss/preset-standard/merge",
+  tokens: (tokens, { viewToken }) => removeSupersededImportantResetBarriers(tokens, viewToken),
   group(token) {
+    if (isClearlyInvalidReviewedToken(token) || isClearlyInvalidFilterToken(token) || isClearlyInvalidShadowToken(token)) return [atom("invalid", token.raw)];
     const individualTransform = individualTransformGroup(token);
     if (individualTransform != null) return individualTransform;
     if (token.prefix === "text-overflow" && token.value === "truncate") return ["overflow-x", "overflow-y", "overflow-block", "overflow-inline", "text-overflow", "white-space-collapse", "text-wrap-mode", "white-space-trim"];
@@ -303,6 +698,10 @@ export const standardMergePlugin: MergerPlugin = {
     return null;
   },
   resolve(earlier, later, ctx) {
+    const shadowComposition = resolveShadowComposition(earlier, later);
+    if (shadowComposition != null) return shadowComposition;
+    const filter = resolveRawFilter(earlier, later);
+    if (filter != null) return filter;
     const individualTransform = resolveDirectIndividualTransform(earlier, later);
     if (individualTransform != null) return individualTransform;
     const transform = resolveRawTransform(earlier, later);

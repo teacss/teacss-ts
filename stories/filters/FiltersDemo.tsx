@@ -24,8 +24,11 @@ const shapeSwatchClassName = `${swatchClassName} clip-path:[polygon(50%_0,100%_1
 const backdropStageClassName = "position:relative w:[180px] h:[92px] overflow:hidden bg-image:[repeating-linear-gradient(45deg,#0f766e_0_12px,#ec4899_12px_24px,#fde047_24px_36px)]";
 const backdropPanelClassName = "position:absolute i:[14px] d:grid place-items:center text-color:white bg-color:[rgb(255_255_255_/_20%)] border border-width:1 border-color:[rgb(255_255_255_/_48%)] font-family:mono font-size:[12px] font-weight:6x text-align:center";
 const svgFilterBoxClassName = "d:block bg-color:slate-900";
-const filterSourceHint =
-  "blur:none blur:1x blur:2x blur:3x blur:4x blur:5x blur:6x brightness:0 brightness:5 brightness:10 brightness:20 brightness:25 brightness:30 brightness:40 brightness:50 brightness:60 brightness:70 brightness:75 brightness:80 brightness:90 brightness:95 brightness:100 contrast:0 contrast:5 contrast:10 contrast:20 contrast:25 contrast:30 contrast:40 contrast:50 contrast:60 contrast:70 contrast:75 contrast:80 contrast:90 contrast:95 contrast:100 drop-shadow:none drop-shadow:1x drop-shadow:2x drop-shadow:3x drop-shadow:4x drop-shadow:5x grayscale:0 grayscale:5 grayscale:10 grayscale:20 grayscale:25 grayscale:30 grayscale:40 grayscale:50 grayscale:60 grayscale:70 grayscale:75 grayscale:80 grayscale:90 grayscale:95 grayscale:100 hue-rotate:0 hue-rotate:45 hue-rotate:90 hue-rotate:180 hue-rotate:270 invert:0 invert:5 invert:10 invert:20 invert:25 invert:30 invert:40 invert:50 invert:60 invert:70 invert:75 invert:80 invert:90 invert:95 invert:100 saturate:0 saturate:5 saturate:10 saturate:20 saturate:25 saturate:30 saturate:40 saturate:50 saturate:60 saturate:70 saturate:75 saturate:80 saturate:90 saturate:95 saturate:100 sepia:0 sepia:5 sepia:10 sepia:20 sepia:25 sepia:30 sepia:40 sepia:50 sepia:60 sepia:70 sepia:75 sepia:80 sepia:90 sepia:95 sepia:100 filter:none filter:inherit filter:initial filter:revert filter:revert-layer filter:unset filter backdrop-blur:none backdrop-blur:1x backdrop-blur:2x backdrop-blur:3x backdrop-blur:4x backdrop-blur:5x backdrop-blur:6x backdrop-brightness:0 backdrop-brightness:5 backdrop-brightness:10 backdrop-brightness:20 backdrop-brightness:25 backdrop-brightness:30 backdrop-brightness:40 backdrop-brightness:50 backdrop-brightness:60 backdrop-brightness:70 backdrop-brightness:75 backdrop-brightness:80 backdrop-brightness:90 backdrop-brightness:95 backdrop-brightness:100 backdrop-contrast:0 backdrop-contrast:5 backdrop-contrast:10 backdrop-contrast:20 backdrop-contrast:25 backdrop-contrast:30 backdrop-contrast:40 backdrop-contrast:50 backdrop-contrast:60 backdrop-contrast:70 backdrop-contrast:75 backdrop-contrast:80 backdrop-contrast:90 backdrop-contrast:95 backdrop-contrast:100 backdrop-grayscale:0 backdrop-grayscale:5 backdrop-grayscale:10 backdrop-grayscale:20 backdrop-grayscale:25 backdrop-grayscale:30 backdrop-grayscale:40 backdrop-grayscale:50 backdrop-grayscale:60 backdrop-grayscale:70 backdrop-grayscale:75 backdrop-grayscale:80 backdrop-grayscale:90 backdrop-grayscale:95 backdrop-grayscale:100 backdrop-hue-rotate:0 backdrop-hue-rotate:45 backdrop-hue-rotate:90 backdrop-hue-rotate:180 backdrop-hue-rotate:270 backdrop-invert:0 backdrop-invert:5 backdrop-invert:10 backdrop-invert:20 backdrop-invert:25 backdrop-invert:30 backdrop-invert:40 backdrop-invert:50 backdrop-invert:60 backdrop-invert:70 backdrop-invert:75 backdrop-invert:80 backdrop-invert:90 backdrop-invert:95 backdrop-invert:100 backdrop-opacity:0 backdrop-opacity:5 backdrop-opacity:10 backdrop-opacity:20 backdrop-opacity:25 backdrop-opacity:30 backdrop-opacity:40 backdrop-opacity:50 backdrop-opacity:60 backdrop-opacity:70 backdrop-opacity:75 backdrop-opacity:80 backdrop-opacity:90 backdrop-opacity:95 backdrop-opacity:100 backdrop-saturate:0 backdrop-saturate:5 backdrop-saturate:10 backdrop-saturate:20 backdrop-saturate:25 backdrop-saturate:30 backdrop-saturate:40 backdrop-saturate:50 backdrop-saturate:60 backdrop-saturate:70 backdrop-saturate:75 backdrop-saturate:80 backdrop-saturate:90 backdrop-saturate:95 backdrop-saturate:100 backdrop-sepia:0 backdrop-sepia:5 backdrop-sepia:10 backdrop-sepia:20 backdrop-sepia:25 backdrop-sepia:30 backdrop-sepia:40 backdrop-sepia:50 backdrop-sepia:60 backdrop-sepia:70 backdrop-sepia:75 backdrop-sepia:80 backdrop-sepia:90 backdrop-sepia:95 backdrop-sepia:100 backdrop-filter:none backdrop-filter:inherit backdrop-filter:initial backdrop-filter:revert backdrop-filter:revert-layer backdrop-filter:unset backdrop-filter";
+const baseFilterSourceHint =
+  "blur:none blur:1x blur:2x blur:3x blur:4x blur:5x blur:6x brightness:0 brightness:5 brightness:10 brightness:20 brightness:25 brightness:30 brightness:40 brightness:50 brightness:60 brightness:70 brightness:75 brightness:80 brightness:90 brightness:95 brightness:100 brightness:125 brightness:150 brightness:200 contrast:0 contrast:5 contrast:10 contrast:20 contrast:25 contrast:30 contrast:40 contrast:50 contrast:60 contrast:70 contrast:75 contrast:80 contrast:90 contrast:95 contrast:100 contrast:125 contrast:150 contrast:200 drop-shadow:none drop-shadow:1x drop-shadow:2x drop-shadow:3x drop-shadow:4x drop-shadow:5x grayscale:0 grayscale:5 grayscale:10 grayscale:20 grayscale:25 grayscale:30 grayscale:40 grayscale:50 grayscale:60 grayscale:70 grayscale:75 grayscale:80 grayscale:90 grayscale:95 grayscale:100 grayscale:125 grayscale:150 grayscale:200 hue-rotate:0 hue-rotate:45 hue-rotate:90 hue-rotate:180 hue-rotate:270 invert:0 invert:5 invert:10 invert:20 invert:25 invert:30 invert:40 invert:50 invert:60 invert:70 invert:75 invert:80 invert:90 invert:95 invert:100 invert:125 invert:150 invert:200 saturate:0 saturate:5 saturate:10 saturate:20 saturate:25 saturate:30 saturate:40 saturate:50 saturate:60 saturate:70 saturate:75 saturate:80 saturate:90 saturate:95 saturate:100 saturate:125 saturate:150 saturate:200 sepia:0 sepia:5 sepia:10 sepia:20 sepia:25 sepia:30 sepia:40 sepia:50 sepia:60 sepia:70 sepia:75 sepia:80 sepia:90 sepia:95 sepia:100 sepia:125 sepia:150 sepia:200 filter:none filter:inherit filter:initial filter:revert filter:revert-layer filter:unset filter backdrop-blur:none backdrop-blur:1x backdrop-blur:2x backdrop-blur:3x backdrop-blur:4x backdrop-blur:5x backdrop-blur:6x backdrop-brightness:0 backdrop-brightness:5 backdrop-brightness:10 backdrop-brightness:20 backdrop-brightness:25 backdrop-brightness:30 backdrop-brightness:40 backdrop-brightness:50 backdrop-brightness:60 backdrop-brightness:70 backdrop-brightness:75 backdrop-brightness:80 backdrop-brightness:90 backdrop-brightness:95 backdrop-brightness:100 backdrop-brightness:125 backdrop-brightness:150 backdrop-brightness:200 backdrop-contrast:0 backdrop-contrast:5 backdrop-contrast:10 backdrop-contrast:20 backdrop-contrast:25 backdrop-contrast:30 backdrop-contrast:40 backdrop-contrast:50 backdrop-contrast:60 backdrop-contrast:70 backdrop-contrast:75 backdrop-contrast:80 backdrop-contrast:90 backdrop-contrast:95 backdrop-contrast:100 backdrop-contrast:125 backdrop-contrast:150 backdrop-contrast:200 backdrop-grayscale:0 backdrop-grayscale:5 backdrop-grayscale:10 backdrop-grayscale:20 backdrop-grayscale:25 backdrop-grayscale:30 backdrop-grayscale:40 backdrop-grayscale:50 backdrop-grayscale:60 backdrop-grayscale:70 backdrop-grayscale:75 backdrop-grayscale:80 backdrop-grayscale:90 backdrop-grayscale:95 backdrop-grayscale:100 backdrop-grayscale:125 backdrop-grayscale:150 backdrop-grayscale:200 backdrop-hue-rotate:0 backdrop-hue-rotate:45 backdrop-hue-rotate:90 backdrop-hue-rotate:180 backdrop-hue-rotate:270 backdrop-invert:0 backdrop-invert:5 backdrop-invert:10 backdrop-invert:20 backdrop-invert:25 backdrop-invert:30 backdrop-invert:40 backdrop-invert:50 backdrop-invert:60 backdrop-invert:70 backdrop-invert:75 backdrop-invert:80 backdrop-invert:90 backdrop-invert:95 backdrop-invert:100 backdrop-invert:125 backdrop-invert:150 backdrop-invert:200 backdrop-opacity:0 backdrop-opacity:5 backdrop-opacity:10 backdrop-opacity:20 backdrop-opacity:25 backdrop-opacity:30 backdrop-opacity:40 backdrop-opacity:50 backdrop-opacity:60 backdrop-opacity:70 backdrop-opacity:75 backdrop-opacity:80 backdrop-opacity:90 backdrop-opacity:95 backdrop-opacity:100 backdrop-opacity:125 backdrop-opacity:150 backdrop-opacity:200 backdrop-saturate:0 backdrop-saturate:5 backdrop-saturate:10 backdrop-saturate:20 backdrop-saturate:25 backdrop-saturate:30 backdrop-saturate:40 backdrop-saturate:50 backdrop-saturate:60 backdrop-saturate:70 backdrop-saturate:75 backdrop-saturate:80 backdrop-saturate:90 backdrop-saturate:95 backdrop-saturate:100 backdrop-saturate:125 backdrop-saturate:150 backdrop-saturate:200 backdrop-sepia:0 backdrop-sepia:5 backdrop-sepia:10 backdrop-sepia:20 backdrop-sepia:25 backdrop-sepia:30 backdrop-sepia:40 backdrop-sepia:50 backdrop-sepia:60 backdrop-sepia:70 backdrop-sepia:75 backdrop-sepia:80 backdrop-sepia:90 backdrop-sepia:95 backdrop-sepia:100 backdrop-sepia:125 backdrop-sepia:150 backdrop-sepia:200 backdrop-filter:none backdrop-filter:inherit backdrop-filter:initial backdrop-filter:revert backdrop-filter:revert-layer backdrop-filter:unset backdrop-filter";
+const filterOpacitySourceHint =
+  "filter-opacity:0 filter-opacity:5 filter-opacity:10 filter-opacity:20 filter-opacity:25 filter-opacity:30 filter-opacity:40 filter-opacity:50 filter-opacity:60 filter-opacity:70 filter-opacity:75 filter-opacity:80 filter-opacity:90 filter-opacity:95 filter-opacity:100 filter-opacity:125 filter-opacity:150 filter-opacity:200";
+const filterSourceHint = `${baseFilterSourceHint} ${filterOpacitySourceHint}`;
 
 const labelValue = (value: string) => {
   if (value === "filter" || value === "backdrop-filter") return "composed";
@@ -61,38 +64,50 @@ function blurGuidance(value: string, target: FilterTarget) {
 
 function percentGuidance(kind: "brightness" | "contrast" | "grayscale" | "invert" | "opacity" | "saturate" | "sepia", value: string, target: FilterTarget) {
   const subject = target === "foreground" ? "element" : "backdrop";
+  const property = target === "foreground" ? kind : `backdrop-${kind}`;
+  const cascade = cascadeGuidance(property, value);
+  if (cascade) return cascade;
+  const aboveFullStrength = Number(value) > 100;
   if (kind === "brightness") {
-    if (value === "0") return `Turns the ${subject} fully black.`;
-    if (value === "100") return `Keeps the ${subject}'s original brightness.`;
-    return `Darkens the ${subject} to ${value}% brightness; values above 100 are available through dynamic percentages.`;
+    if (value === "0") return `Multiplies the ${subject}'s RGB channels by zero, making it appear black.`;
+    if (value === "100") return `Leaves the ${subject}'s RGB channels unchanged.`;
+    if (aboveFullStrength) return `Applies a ${value}% linear multiplier to the ${subject}'s RGB channels, making it appear brighter.`;
+    return `Applies a ${value}% linear multiplier to the ${subject}'s RGB channels, making it appear darker.`;
   }
   if (kind === "contrast") {
     if (value === "0") return `Flattens the ${subject} to a single gray tone.`;
     if (value === "100") return `Keeps the ${subject}'s original contrast.`;
+    if (aboveFullStrength) return `Increases the ${subject}'s contrast to ${value}%.`;
     return `Reduces contrast to ${value}%, making busy details calmer.`;
   }
   if (kind === "grayscale") {
     if (value === "0") return `Keeps the ${subject} in full color.`;
     if (value === "100") return `Removes all color from the ${subject}.`;
+    if (aboveFullStrength) return "Values above 100% are valid, but the used grayscale amount is clamped to 100%.";
     return `Partially desaturates the ${subject}; ${value}% is a controlled step toward gray.`;
   }
   if (kind === "invert") {
     if (value === "0") return `Keeps the ${subject}'s original color channels.`;
     if (value === "100") return `Fully inverts the ${subject} like a photographic negative.`;
+    if (aboveFullStrength) return "Values above 100% are valid, but the used invert amount is clamped to 100%.";
     return `Partially inverts color channels, moving the ${subject} toward a mid-tone reversal.`;
   }
   if (kind === "opacity") {
-    if (value === "0") return `Removes the visual contribution of the backdrop filter while the panel stays present.`;
-    if (value === "100") return `Uses the full strength of the backdrop filter pipeline.`;
-    return `Runs the backdrop filter pipeline at ${value}% strength; pair it with blur or color filters so the change is visible.`;
+    const image = target === "foreground" ? "intermediate foreground-filter image" : "intermediate backdrop-filter image";
+    if (value === "0") return `Multiplies the ${image}'s alpha by zero at opacity()'s position; later filter functions consume that result.`;
+    if (value === "100") return `Preserves the ${image}'s alpha at opacity()'s position.`;
+    if (aboveFullStrength) return `Values above 100% are valid, but opacity() clamps its multiplier to 100% before later filter functions consume the result.`;
+    return `Multiplies the ${image}'s alpha to ${value}%; later filter functions consume that result, and blur or color-filter parameters do not change.`;
   }
   if (kind === "saturate") {
     if (value === "0") return `Removes all color intensity from the ${subject}.`;
     if (value === "100") return `Keeps the ${subject}'s original saturation.`;
-    return `Lowers color intensity to ${value}%; values above 100 can intentionally over-saturate.`;
+    if (aboveFullStrength) return `Increases the ${subject}'s color intensity to ${value}%.`;
+    return `Lowers the ${subject}'s color intensity to ${value}%.`;
   }
   if (value === "0") return `Leaves the ${subject} with no sepia cast.`;
   if (value === "100") return `Applies a full warm sepia treatment to the ${subject}.`;
+  if (aboveFullStrength) return "Values above 100% are valid, but the used sepia amount is clamped to 100%.";
   return `Adds a partial warm sepia tone to the ${subject}.`;
 }
 
@@ -111,15 +126,18 @@ function dropShadowGuidance(value: string) {
   return "The deepest generated drop-shadow step; keep enough surrounding space so it is not clipped.";
 }
 
+const filterResetGuidance = "In cn(), filter:none removes foreground filter components that come before it; a component that comes later starts the composed pipeline again.";
+const backdropFilterResetGuidance = "In cn(), backdrop-filter:none removes backdrop filter components that come before it; a component that comes later starts the composed pipeline again.";
+
 function filterKeywordGuidance(value: string) {
-  if (value === "filter") return "Enables TeaCSS's composed foreground filter pipeline so blur, brightness, contrast, and other sub-filter utilities can stack.";
-  if (value === "none") return "Clears every foreground filter and renders the element normally.";
+  if (value === "filter") return "Emits TeaCSS's composed foreground filter pipeline by itself; blur, brightness, contrast, and other sub-filter utilities also emit the pipeline as they add their component.";
+  if (value === "none") return filterResetGuidance;
   return cascadeGuidance("filter", value);
 }
 
 function backdropFilterKeywordGuidance(value: string) {
-  if (value === "backdrop-filter") return "Enables TeaCSS's composed backdrop-filter pipeline so backdrop-blur, backdrop-brightness, and sibling utilities can stack.";
-  if (value === "none") return "Clears every backdrop filter so the content behind the panel stays unchanged.";
+  if (value === "backdrop-filter") return "Emits TeaCSS's composed backdrop-filter pipeline by itself; backdrop-blur, backdrop-brightness, and sibling utilities also emit the pipeline as they add their component.";
+  if (value === "none") return backdropFilterResetGuidance;
   return cascadeGuidance("backdrop-filter", value);
 }
 
@@ -492,17 +510,22 @@ function BackdropKeywordSamples({ rows }: { rows: readonly FilterDemoRow[] }) {
 const filterReferenceNote = "Generated TeaCSS filter tokens, supported forms, and global keywords for this property.";
 const filterColorReferenceNote = "Theme color tokens, CSS color keywords, TeaCSS-supported color forms, and global keywords for this SVG filter color property.";
 const percentExampleValues = ["0", "50", "100"] as const;
+const amplifiedPercentExampleValues = ["0", "50", "100", "150"] as const;
 const hueExampleValues = ["0", "90", "180", "270"] as const;
 const blurThemeValues = ["1x", "2x", "3x", "4x", "5x", "6x"] as const;
 const blurExampleValues = ["none", "2x", "4x", "6x"] as const;
 const dropShadowThemeValues = ["1x", "2x", "3x", "4x", "5x"] as const;
 const dropShadowExampleValues = ["none", "1x", "3x", "5x"] as const;
 
-function PercentForegroundDemo({ property, kind, intro, note }: { property: string; kind: Exclude<Parameters<typeof percentGuidance>[0], "opacity">; intro: ReactNode; note: ReactNode }) {
+function percentExampleValuesFor(kind: Parameters<typeof percentGuidance>[0]) {
+  return kind === "brightness" || kind === "contrast" || kind === "saturate" ? amplifiedPercentExampleValues : percentExampleValues;
+}
+
+function PercentForegroundDemo({ property, kind, intro, note }: { property: string; kind: Parameters<typeof percentGuidance>[0]; intro: ReactNode; note: ReactNode }) {
   const rows = rowsFor(property, (value) => percentGuidance(kind, value, "foreground"));
   return (
     <DemoCanvasWithReference title={property} intro={intro} examplesNote={note} reference={<FilterTokenReference anchorPrefix={`filters-${property}`} rows={rows} />} referenceNote={filterReferenceNote}>
-      <FilterCoreExamples groups={[{ title: "Supported forms", note, samples: [<ForegroundSamples key="samples" rows={rowsByValue(rows, percentExampleValues)} />] }]} />
+      <FilterCoreExamples groups={[{ title: "Supported forms", note, samples: [<ForegroundSamples key="samples" rows={rowsByValue(rows, percentExampleValuesFor(kind))} />] }]} />
     </DemoCanvasWithReference>
   );
 }
@@ -511,7 +534,7 @@ function PercentBackdropDemo({ property, kind, intro, note }: { property: string
   const rows = rowsFor(property, (value) => percentGuidance(kind, value, "backdrop"));
   return (
     <DemoCanvasWithReference title={property} intro={intro} examplesNote={note} reference={<FilterTokenReference anchorPrefix={`filters-${property}`} rows={rows} />} referenceNote={filterReferenceNote}>
-      <FilterCoreExamples groups={[{ title: "Supported forms", note, samples: [<BackdropSamples key="samples" property={property} rows={rowsByValue(rows, percentExampleValues)} />] }]} />
+      <FilterCoreExamples groups={[{ title: "Supported forms", note, samples: [<BackdropSamples key="samples" property={property} rows={rowsByValue(rows, percentExampleValuesFor(kind))} />] }]} />
     </DemoCanvasWithReference>
   );
 }
@@ -532,7 +555,14 @@ export function BlurDemo() {
 }
 
 export function BrightnessDemo() {
-  return <PercentForegroundDemo property="brightness" kind="brightness" intro="Brightness scales luminance as a percentage." note="The generated reference ramp covers 0-100. Dynamic percentages like brightness:150 are still useful when an effect needs to brighten above the original." />;
+  return (
+    <PercentForegroundDemo
+      property="brightness"
+      kind="brightness"
+      intro="Brightness applies a linear multiplier to the rendered RGB channels, making the element appear darker or brighter."
+      note="The representative reference ramp extends through 200%; the 150% core sample multiplies each rendered RGB channel by 1.5."
+    />
+  );
 }
 
 export function ContrastDemo() {
@@ -560,6 +590,17 @@ export function SepiaDemo() {
 
 export function InvertDemo() {
   return <PercentForegroundDemo property="invert" kind="invert" intro="Invert flips color channels toward their opposite values." note="It is a strong treatment. Check contrast and readability after applying it to text or icons." />;
+}
+
+export function FilterOpacityDemo() {
+  return (
+    <PercentForegroundDemo
+      property="filter-opacity"
+      kind="opacity"
+      intro="Filter opacity adds opacity() at a fixed point in the composed foreground filter list, multiplying the intermediate image alpha before later filter functions consume it."
+      note="It does not interpolate blur or color-filter parameters. Use opacity: when the whole element and its composited result should share one element-level opacity."
+    />
+  );
 }
 
 export function HueRotateDemo() {
@@ -598,11 +639,11 @@ export function FilterDemo() {
     <DemoCanvasWithReference
       title="filter"
       intro="filter controls the final foreground filter pipeline."
-      examplesNote="Filters compose: sub-filter utilities write CSS variables, and the bare filter utility emits the composed pipeline."
+      examplesNote="Sub-filter utilities write CSS variables and emit the composed pipeline; cn() order decides whether filter:none or a later component wins."
       reference={<FilterTokenReference anchorPrefix="filters-filter" cssKeywordValues={["none"]} rows={rows} supportedFormRows={[filterArbitraryRow("filter"), filterVariableRow("filter")]} supportedFormValues={["filter"]} />}
       referenceNote={filterReferenceNote}
     >
-      <FilterCoreExamples groups={[{ title: "Pipeline controls", note: "filter enables the composed CSS variable pipeline, and filter:none clears every foreground filter.", samples: [<FilterKeywordSamples key="samples" rows={rowsByValue(rows, ["filter", "none"])} />] }]} />
+      <FilterCoreExamples groups={[{ title: "Pipeline controls", note: filterResetGuidance, samples: [<FilterKeywordSamples key="samples" rows={rowsByValue(rows, ["filter", "none"])} />] }]} />
     </DemoCanvasWithReference>
   );
 }
@@ -623,7 +664,7 @@ export function BackdropBlurDemo() {
 }
 
 export function BackdropBrightnessDemo() {
-  return <PercentBackdropDemo property="backdrop-brightness" kind="brightness" intro="Backdrop brightness changes the luminance of content behind the panel." note="Darkening the content behind a panel can improve foreground text contrast." />;
+  return <PercentBackdropDemo property="backdrop-brightness" kind="brightness" intro="Backdrop brightness applies a linear multiplier to the rendered RGB channels behind the panel, making that content appear darker or brighter." note="Darkening the content behind a panel can improve foreground text contrast." />;
 }
 
 export function BackdropContrastDemo() {
@@ -654,7 +695,14 @@ export function BackdropInvertDemo() {
 }
 
 export function BackdropOpacityDemo() {
-  return <PercentBackdropDemo property="backdrop-opacity" kind="opacity" intro="Backdrop opacity fades the strength of the backdrop-filter pipeline applied to content behind the panel." note="Backdrop opacity needs another backdrop filter to show a visible difference; these samples pair it with blur." />;
+  return (
+    <PercentBackdropDemo
+      property="backdrop-opacity"
+      kind="opacity"
+      intro="Backdrop opacity multiplies the intermediate backdrop-filter image alpha at opacity()'s position; later filter functions consume that result."
+      note="It does not interpolate blur or other backdrop-filter parameters; these samples pair opacity() with blur so the intermediate-alpha change remains inspectable."
+    />
+  );
 }
 
 export function BackdropSaturateDemo() {
@@ -671,11 +719,11 @@ export function BackdropFilterDemo() {
     <DemoCanvasWithReference
       title="backdrop-filter"
       intro="backdrop-filter controls the final pipeline for content behind an element."
-      examplesNote="backdrop-filter composes the generated backdrop-* utilities; arbitrary functions are available when a one-off filter function is clearer."
+      examplesNote="Backdrop component utilities emit the composed pipeline; cn() order decides whether backdrop-filter:none or a later component wins."
       reference={<FilterTokenReference anchorPrefix="filters-backdrop-filter" cssKeywordValues={["none"]} rows={rows} supportedFormRows={[filterArbitraryRow("backdrop-filter"), filterVariableRow("backdrop-filter")]} supportedFormValues={["backdrop-filter"]} />}
       referenceNote={filterReferenceNote}
     >
-      <FilterCoreExamples groups={[{ title: "Pipeline controls", note: "backdrop-filter enables the composed backdrop pipeline, and backdrop-filter:none clears it.", samples: [<BackdropKeywordSamples key="samples" rows={rowsByValue(rows, ["backdrop-filter", "none"])} />] }]} />
+      <FilterCoreExamples groups={[{ title: "Pipeline controls", note: backdropFilterResetGuidance, samples: [<BackdropKeywordSamples key="samples" rows={rowsByValue(rows, ["backdrop-filter", "none"])} />] }]} />
     </DemoCanvasWithReference>
   );
 }

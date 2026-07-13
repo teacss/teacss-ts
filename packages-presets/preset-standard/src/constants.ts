@@ -209,8 +209,8 @@ export const tabSizeValues = ["0", "1", "2", "4", "8"] as const;
 
 // backgrounds
 export const backgroundPositionValues = [...placementKeywords, ...globalKeywords] as const;
-// W3C `<blend-mode>` (16 modes). Globals via the dynamic fallback.
-export const backgroundBlendModeValues = ["normal", "multiply", "screen", "overlay", "darken", "lighten", "color-dodge", "color-burn", "hard-light", "soft-light", "difference", "exclusion", "hue", "saturation", "color", "luminosity"] as const;
+// W3C `<blend-mode>` (16 modes) + `plus-lighter`. Globals via the dynamic fallback.
+export const backgroundBlendModeValues = ["normal", "multiply", "screen", "overlay", "darken", "lighten", "color-dodge", "color-burn", "hard-light", "soft-light", "difference", "exclusion", "hue", "saturation", "color", "luminosity", "plus-lighter"] as const;
 // W3C `scroll | fixed | local`. Globals via the dynamic fallback.
 export const backgroundAttachmentValues = ["fixed", "local", "scroll"] as const;
 // W3C `border-box | padding-box | content-box | text`; `border`/`padding`/`content` are abbrevs (boxMap). Globals via the dynamic fallback.
@@ -245,8 +245,8 @@ export const emptyCellsValues = ["show", "hide", ...globalKeywords] as const;
 // effects
 export const boxShadowSizeValues = ["none", "1x", "2x", "3x", "4x", "5x", "6x"] as const;
 export const boxShadowPositionValues = ["outset", "inset", ...globalKeywords] as const;
-// W3C `<blend-mode>` (16) + `plus-darker` | `plus-lighter`. Globals via the dynamic fallback.
-export const mixBlendModeValues = ["normal", "multiply", "screen", "overlay", "darken", "lighten", "color-dodge", "color-burn", "hard-light", "soft-light", "difference", "exclusion", "hue", "saturation", "color", "luminosity", "plus-darker", "plus-lighter"] as const;
+// W3C `<blend-mode>` (16) + `plus-lighter`. Globals via the dynamic fallback.
+export const mixBlendModeValues = ["normal", "multiply", "screen", "overlay", "darken", "lighten", "color-dodge", "color-burn", "hard-light", "soft-light", "difference", "exclusion", "hue", "saturation", "color", "luminosity", "plus-lighter"] as const;
 // W3C `<geometry-box> | no-clip`; `border`/`padding`/`content`/`fill`/`stroke`/`view` are abbrevs (boxMap), `none`→`no-clip`. Globals via the dynamic fallback.
 export const maskClipValues = ["border-box", "padding-box", "content-box", "fill-box", "stroke-box", "view-box", "no-clip", "border", "padding", "content", "fill", "stroke", "view", "none"] as const;
 // W3C `add | subtract | intersect | exclude`. Globals via the dynamic fallback.
@@ -263,8 +263,8 @@ export const maskSizeValues = ["auto", "cover", "contain", "full"] as const;
 // W3C `luminance | alpha`. Globals via the dynamic fallback.
 export const maskTypeValues = ["luminance", "alpha"] as const;
 export const maskRadialShapeValues = ["circle", "ellipse", "closest-side", "closest-corner", "farthest-corner", "farthest-side"] as const;
-// image-orientation: W3C `from-image | none | [<angle>? flip?]`. Angle/flip via `[…]`; globals via the dynamic fallback.
-export const imageOrientationValues = ["from-image", "none", ...globalKeywords] as const;
+// CSS Images 3 keeps `flip` in `[ <angle> || flip ]`; angle/flip forms are deprecated and optional.
+export const imageOrientationValues = ["from-image", "none", "flip", ...globalKeywords] as const;
 // image-resolution: W3C `[ from-image || <resolution> ] && snap?`. Common single values direct; `snap` combinations use `[…]`.
 export const imageResolutionValues = ["from-image", "1dppx", "2dppx", "96dpi", "300dpi", ...globalKeywords] as const;
 
@@ -310,22 +310,23 @@ export const scrollSnapStrictnessValues = ["proximity", "mandatory"] as const;
 export const scrollSnapTypeValues = ["none", "x", "y", "both", "block", "inline", "x-mandatory", "y-mandatory", "both-mandatory", "block-mandatory", "inline-mandatory", "x-proximity", "y-proximity", "both-proximity", "block-proximity", "inline-proximity", ...globalKeywords] as const;
 export const touchActionValues = ["auto", "none", "pan-x", "pan-y", "pan-left", "pan-right", "pan-up", "pan-down", "pinch-zoom", "manipulation", ...globalKeywords] as const;
 export const userSelectValues = ["auto", "text", "none", "contain", "all", ...globalKeywords] as const;
-export const willChangeValues = ["auto", "scroll", "contents", "transform", ...globalKeywords] as const;
+export const willChangeValues = ["auto", "scroll-position", "contents", "transform", ...globalKeywords] as const;
 export const containValues = ["none", "strict", "content", "size", "inline-size", "layout", "style", "paint", ...globalKeywords] as const;
 
 // optimization
-export const textRenderingValues = ["auto", "optimizeSpeed", "speed", "optimizeLegibility", "legibility", "geometricPrecision", "precision", ...globalKeywords] as const;
+export const textRenderingValues = ["auto", "optimizeSpeed", "optimizeLegibility", "geometricPrecision", ...globalKeywords] as const;
 // No standard `font-smoothing` property exists, so global keywords are omitted —
 // they would emit a bogus `font-smoothing: inherit`. Only the two vendor-pair utilities.
 export const fontSmoothingValues = ["antialiased", "subpixel-antialiased"] as const;
 
 // svgs
-export const strokeWidthValues = ["1", "2", "3", "4", "5", "6", "7", "8", "9"] as const;
+export const strokeWidthValues = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "thin", "medium", "thick"] as const;
 export const strokeArrayValues = ["1", "2", "3", "4", "5", "6", "7", "8", "9"] as const;
 export const strokeOffsetValues = ["1", "2", "3", "4", "5", "6", "7", "8", "9"] as const;
 // W3C standard values only (no non-standard `auto`/`clip` aliases).
 export const strokeLinecapValues = ["butt", "round", "square", ...globalKeywords] as const;
-export const strokeLinejoinValues = ["miter", "round", "bevel", "arcs", "miter-clip", ...globalKeywords] as const;
+// Current Fill and Stroke 3 grammar: `[ crop | arcs | miter ] || [ bevel | round | fallback ]`.
+export const strokeLinejoinValues = ["miter", "round", "bevel", "crop", "arcs", "fallback", ...globalKeywords] as const;
 // fill-rule / clip-rule share the same value set; paint-order combos beyond these use `[…]`.
 export const fillRuleValues = ["nonzero", "evenodd", ...globalKeywords] as const;
 export const paintOrderValues = ["normal", "fill", "stroke", "markers", ...globalKeywords] as const;
@@ -421,6 +422,5 @@ export const voiceVolumeValues = ["silent", "x-soft", "soft", "medium", "loud", 
 
 // accessibility
 export const forcedColorAdjustValues = ["auto", "none", "preserve-parent-color", ...globalKeywords] as const;
-// `edge` is an alias for the standard `crisp-edges` (see optimization.ts valueMap).
-export const imageRenderingValues = ["auto", "edge", "crisp-edges", "pixelated", "smooth", "high-quality", ...globalKeywords] as const;
+export const imageRenderingValues = ["auto", "crisp-edges", "pixelated", "smooth", "high-quality", ...globalKeywords] as const;
 export const screenReadersValues = ["only", "visible"] as const;

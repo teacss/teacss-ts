@@ -1,0 +1,89 @@
+import { describe, expect, it } from "bun:test";
+import { createGenerator } from "@teacss/core";
+import { presetStandard } from "../index";
+
+async function generateOnDemandPreflight(tokens: string, theme?: object): Promise<string> {
+  const generator = await createGenerator({
+    presets: [presetStandard({ preflight: "on-demand" })],
+    ...(theme ? { theme } : {}),
+  });
+  const result = await generator.generate(tokens, { preflights: true, minify: true });
+  return result.getLayer("preflights") ?? "";
+}
+
+describe("on-demand theme preflight", () => {
+  it("emits only the theme variables referenced by filter and shadow utilities", async () => {
+    const css = await generateOnDemandPreflight("blur:2x drop-shadow:2x shadow-color:red-800");
+    const root = css.match(/:where\(:root\)\{([^}]*)\}/)?.[1] ?? "";
+
+    expect(root.includes("--blur-2x:0.5rem")).toEqual(true);
+    expect(root.includes("--drop-shadow-2x:drop-shadow(0 1px 2px rgb(0 0 0 / 0.15))")).toEqual(true);
+    expect(root.includes("--color-red-800:oklch(62.5% 0.193 22.983)")).toEqual(true);
+    expect(root.includes("--blur-1x:")).toEqual(false);
+    expect(root.includes("--drop-shadow-1x:")).toEqual(false);
+    expect(root.includes("--color-red-700:")).toEqual(false);
+  });
+
+  it("omits unreferenced mode variables", async () => {
+    const css = await generateOnDemandPreflight("", {
+      modes: {
+        $reset: true,
+        dark: { colors: { audit: { "500": "#111", "600": "#222" } } },
+      },
+    });
+
+    expect(css).toEqual("");
+  });
+
+  it("includes transitive dependencies from base and mode variable values", async () => {
+    const css = await generateOnDemandPreflight("text-color:$color-audit-background", {
+      colors: { audit: { "100": "#eee", "900": "#111" } },
+      semanticColors: { "audit-background": "var(--color-audit-100)" },
+      modes: {
+        $reset: true,
+        dark: {
+          colors: { audit: { "900": "#000" } },
+          semanticColors: { "audit-background": "var(--color-audit-900)" },
+        },
+      },
+    });
+    const root = css.match(/:where\(:root\)\{([^}]*)\}/)?.[1] ?? "";
+    const dark = css.match(/:where\(\.dark\)\{([^}]*)\}/)?.[1] ?? "";
+
+    expect(root.includes("--color-audit-100:#eee")).toEqual(true);
+    expect(root.includes("--color-audit-900:#111")).toEqual(true);
+    expect(root.includes("--color-audit-background:var(--color-audit-100)")).toEqual(true);
+    expect(dark.includes("--color-audit-900:#000")).toEqual(true);
+    expect(dark.includes("--color-audit-background:var(--color-audit-900)")).toEqual(true);
+  });
+
+  it("isolates references across repeated, cached, empty, and concurrent generations", async () => {
+    const generator = await createGenerator({
+      presets: [presetStandard({ preflight: "on-demand" })],
+      theme: { modes: { $reset: true }, preflightBase: { "--audit-a": "red", "--audit-b": "blue" } },
+    });
+
+    const first = await generator.generate("text-color:$audit-a", { preflights: true, minify: true, safelist: false });
+    const second = await generator.generate("text-color:$audit-b", { preflights: true, minify: true, safelist: false });
+    const cached = await generator.generate("text-color:$audit-a", { preflights: true, minify: true, safelist: false });
+    const empty = await generator.generate("", { preflights: true, minify: true, safelist: false });
+    const [parallelA, parallelB] = await Promise.all([generator.generate("text-color:$audit-a", { preflights: true, minify: true, safelist: false }), generator.generate("text-color:$audit-b", { preflights: true, minify: true, safelist: false })]);
+
+    expect(first.getLayer("preflights")).toEqual(":where(:root){--audit-a:red;}");
+    expect(second.getLayer("preflights")).toEqual(":where(:root){--audit-b:blue;}");
+    expect(cached.getLayer("preflights")).toEqual(":where(:root){--audit-a:red;}");
+    expect(empty.getLayer("preflights") ?? "").toEqual("");
+    expect(parallelA.getLayer("preflights")).toEqual(":where(:root){--audit-a:red;}");
+    expect(parallelB.getLayer("preflights")).toEqual(":where(:root){--audit-b:blue;}");
+  });
+
+  it("maps the configured output prefix back to canonical theme variables", async () => {
+    const generator = await createGenerator({
+      presets: [presetStandard({ preflight: "on-demand", variablePrefix: "my-" })],
+      theme: { modes: { $reset: true }, preflightBase: { "--T-brand": "red" } },
+    });
+    const result = await generator.generate("text-color:[var(--my-brand)]", { preflights: true, minify: true, safelist: false });
+
+    expect(result.getLayer("preflights")).toEqual(":where(:root){--my-brand:red;}");
+  });
+});

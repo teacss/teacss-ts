@@ -358,9 +358,16 @@ describe("remaining live layout demos", () => {
     const ratioHtml = renderToStaticMarkup(<AspectRatioDemo />);
 
     expect(fitHtml.includes('width="108" height="72"')).toEqual(true);
+    expect(fitHtml.includes("object-fit:[cover_scale-down]")).toEqual(true);
+    expect(fitHtml.includes('data-intrinsic-fixture="48x24"')).toEqual(true);
+    expect(fitHtml.includes('data-support-property="object-fit"')).toEqual(true);
+    expect(fitHtml.includes('data-support-value="cover scale-down"')).toEqual(true);
     expect(fitHtml.includes(" style=")).toEqual(false);
     expect(positionHtml.includes(" style=")).toEqual(false);
+    expect(positionHtml.includes("object-position:[25%_75%]")).toEqual(true);
     expect(ratioHtml.includes("aspect-ratio:square")).toEqual(true);
+    expect(ratioHtml.includes("aspect-ratio:[auto_16/9]")).toEqual(true);
+    expect(ratioHtml.includes('data-aspect-ratio-natural-source="240x120"')).toEqual(true);
     expect(ratioHtml.includes(" style=")).toEqual(false);
   });
 });

@@ -1,14 +1,14 @@
 /**
  * Shadow scales (#15). Each entry is a list of shadow layers (pure literal values)
- * joined into one `box-shadow` / `text-shadow`. When the `shadow` scale is emitted as
- * `--shadow-*` vars, each layer's trailing color is wrapped in `var(--T-shadow-color, <color>)`
- * (see preflights/theme.ts) so `shadow:<color>` recolors it — the data here stays color-agnostic.
+ * joined into one `box-shadow` / `text-shadow`. A themed shadow utility writes the layers on
+ * the target element and wraps each trailing color in its element-local color variable, so a
+ * matching `*-shadow-color:` utility can recolor it without root-level variable resolution.
  */
 
 export const boxShadow = {
   none: ["0 0 rgb(0 0 0 / 0)"],
   px: ["0 0 0 1px rgb(0 0 0 / 0.06)"],
-  "1x": ["0 1.5px 2px 0 rgb(0 0 0 / 0.06)", "0 1.5px 2px 0 rgb(0 0 0 / 0.06)"],
+  "1x": ["0 1.5px 2px 0 rgb(0 0 0 / 0.06)"],
   "2x": ["0 0 0 0.5px rgb(0 0 0 / 0.04)", "0 1px 1px 0 rgb(0 0 0 / 0.06)", "0 2px 1px -1px rgb(0 0 0 / 0.04)", "0 1px 3px 0 rgb(0 0 0 / 0.04)"],
   "3x": ["0 2px 3px -2px rgb(0 0 0 / 0.06)", "0 3px 12px -4px rgb(0 0 0 / 0.08)", "0 4px 16px -8px rgb(0 0 0 / 0.08)"],
   "4x": ["0 8px 40px rgb(0 0 0 / 0.04)", "0 12px 32px -16px rgb(0 0 0 / 0.06)"],

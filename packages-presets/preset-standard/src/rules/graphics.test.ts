@@ -5,9 +5,15 @@ describe("aspect-ratio", () => {
   assertRule("aspect:square", "");
 
   assertRule("aspect-ratio:16/9", ".aspect-ratio\\:16\\/9{aspect-ratio:16/9;}");
+  assertRule("aspect-ratio:0/1", ".aspect-ratio\\:0\\/1{aspect-ratio:0/1;}");
+  assertRule("aspect-ratio:auto", ".aspect-ratio\\:auto{aspect-ratio:auto;}");
   assertRule("aspect-ratio:square", ".aspect-ratio\\:square{aspect-ratio:1/1;}");
   assertRule("aspect-ratio:video", ".aspect-ratio\\:video{aspect-ratio:16/9;}");
+  assertRule("aspect-ratio:[auto_16/9]", ".aspect-ratio\\:\\[auto_16\\/9\\]{aspect-ratio:auto 16/9;}");
   assertRule("aspect-ratio:$x", ".aspect-ratio\\:\\$x{aspect-ratio:var(--x);}");
+  assertRule("aspect-ratio:inherit", ".aspect-ratio\\:inherit{aspect-ratio:inherit;}");
+  assertRule("aspect-ratio:garbage", "");
+  assertRule("aspect-ratio:-1/2", "");
 });
 
 describe("object-fit / object-position (no `object:` overload — v00.01)", () => {
@@ -16,6 +22,7 @@ describe("object-fit / object-position (no `object:` overload — v00.01)", () =
   assertRule("object-fit:fill", ".object-fit\\:fill{object-fit:fill;}");
   assertRule("object-fit:none", ".object-fit\\:none{object-fit:none;}");
   assertRule("object-fit:scale-down", ".object-fit\\:scale-down{object-fit:scale-down;}");
+  assertRule("object-fit:[cover_scale-down]", ".object-fit\\:\\[cover_scale-down\\]{object-fit:cover scale-down;}");
 
   assertRule("object-fit:inherit", ".object-fit\\:inherit{object-fit:inherit;}");
   assertRule("object-fit:initial", ".object-fit\\:initial{object-fit:initial;}");
@@ -51,13 +58,19 @@ describe("will-change", () => {
   assertRule("will-change:revert-layer", ".will-change\\:revert-layer{will-change:revert-layer;}");
   assertRule("will-change:unset", ".will-change\\:unset{will-change:unset;}");
   assertRule("will-change:auto", ".will-change\\:auto{will-change:auto;}");
-  assertRule("will-change:scroll", ".will-change\\:scroll{will-change:scroll-position;}");
+  assertRule("will-change:scroll", ".will-change\\:scroll{will-change:scroll;}");
   assertRule("will-change:contents", ".will-change\\:contents{will-change:contents;}");
   assertRule("will-change:transform", ".will-change\\:transform{will-change:transform;}");
 
   assertRule("will-change:scroll-position", ".will-change\\:scroll-position{will-change:scroll-position;}");
   assertRule("will-change:opacity", ".will-change\\:opacity{will-change:opacity;}");
   assertRule("will-change:top", ".will-change\\:top{will-change:top;}");
+  assertRule("will-change:default", "");
+  assertRule("will-change:none", "");
+  assertRule("will-change:will-change", "");
+  assertRule("will-change:None", "");
+  assertRule("will-change:ALL", "");
+  assertRule("will-change:Will-Change", "");
 
   assertRule("will-change:[transform,opacity]", ".will-change\\:\\[transform\\,opacity\\]{will-change:transform,opacity;}");
   assertRule("will-change:$x", ".will-change\\:\\$x{will-change:var(--x);}");
@@ -69,9 +82,9 @@ describe("text-rendering", () => {
   assertRule("text-rendering:optimizeLegibility", ".text-rendering\\:optimizeLegibility{text-rendering:optimizeLegibility;}");
   assertRule("text-rendering:geometricPrecision", ".text-rendering\\:geometricPrecision{text-rendering:geometricPrecision;}");
 
-  assertRule("text-rendering:speed", ".text-rendering\\:speed{text-rendering:optimizeSpeed;}");
-  assertRule("text-rendering:legibility", ".text-rendering\\:legibility{text-rendering:optimizeLegibility;}");
-  assertRule("text-rendering:precision", ".text-rendering\\:precision{text-rendering:geometricPrecision;}");
+  assertRule("text-rendering:speed", "");
+  assertRule("text-rendering:legibility", "");
+  assertRule("text-rendering:precision", "");
   assertRule("text-rendering:inherit", ".text-rendering\\:inherit{text-rendering:inherit;}");
 
   assertRule("text-rendering:$x", ".text-rendering\\:\\$x{text-rendering:var(--x);}");
@@ -80,7 +93,7 @@ describe("text-rendering", () => {
 describe("image-rendering", () => {
   assertRule("image-rendering:auto", ".image-rendering\\:auto{image-rendering:auto;}");
 
-  assertRule("image-rendering:edge", ".image-rendering\\:edge{image-rendering:crisp-edges;}");
+  assertRule("image-rendering:edge", "");
   assertRule("image-rendering:crisp-edges", ".image-rendering\\:crisp-edges{image-rendering:crisp-edges;}");
   assertRule("image-rendering:pixelated", ".image-rendering\\:pixelated{image-rendering:pixelated;}");
   assertRule("image-rendering:smooth", ".image-rendering\\:smooth{image-rendering:smooth;}");
@@ -94,9 +107,25 @@ describe("image-rendering", () => {
 describe("image-orientation", () => {
   assertRule("image-orientation:from-image", ".image-orientation\\:from-image{image-orientation:from-image;}");
   assertRule("image-orientation:none", ".image-orientation\\:none{image-orientation:none;}");
+  assertRule("image-orientation:flip", ".image-orientation\\:flip{image-orientation:flip;}");
   assertRule("image-orientation:[90deg]", ".image-orientation\\:\\[90deg\\]{image-orientation:90deg;}");
   assertRule("image-orientation:[flip]", ".image-orientation\\:\\[flip\\]{image-orientation:flip;}");
   assertRule("image-orientation:[90deg_flip]", ".image-orientation\\:\\[90deg_flip\\]{image-orientation:90deg flip;}");
+  assertRule("image-orientation:[flip_90deg]", ".image-orientation\\:\\[flip_90deg\\]{image-orientation:flip 90deg;}");
+  assertRule("image-orientation:[.25turn]", ".image-orientation\\:\\[\\.25turn\\]{image-orientation:.25turn;}");
+  assertRule("image-orientation:[calc(45deg_*_2)_flip]", ".image-orientation\\:\\[calc\\(45deg_\\*_2\\)_flip\\]{image-orientation:calc(45deg * 2) flip;}");
+  assertRule("image-orientation:[abs(-45deg)]", ".image-orientation\\:\\[abs\\(-45deg\\)\\]{image-orientation:abs(-45deg);}");
+  assertRule("image-orientation:[hypot(3deg,_4deg)]", ".image-orientation\\:\\[hypot\\(3deg\\,_4deg\\)\\]{image-orientation:hypot(3deg, 4deg);}");
+  assertRule("image-orientation:[attr(data-angle_deg)]", ".image-orientation\\:\\[attr\\(data-angle_deg\\)\\]{image-orientation:attr(data-angle deg);}");
+  assertRule("image-orientation:[attr(data-angle_type(<angle>))]", ".image-orientation\\:\\[attr\\(data-angle_type\\(\\<angle\\>\\)\\)\\]{image-orientation:attr(data-angle type(<angle>));}");
+  assertRule("image-orientation:[var(--manual-orientation)]", ".image-orientation\\:\\[var\\(--manual-orientation\\)\\]{image-orientation:var(--manual-orientation);}");
+  assertRule("image-orientation:[first-valid(90deg,_none)]", ".image-orientation\\:\\[first-valid\\(90deg\\,_none\\)\\]{image-orientation:first-valid(90deg, none);}");
+  assertRule("image-orientation:[90deg_none]", "");
+  assertRule("image-orientation:[90]", "");
+  assertRule("image-orientation:[90px]", "");
+  assertRule("image-orientation:[calc(1px)]", "");
+  assertRule("image-orientation:[attr(data-angle_px)]", "");
+  assertRule("image-orientation:[abs(-1px)]", "");
   assertRule("image-orientation:$x", ".image-orientation\\:\\$x{image-orientation:var(--x);}");
   assertRule("image-orientation:inherit", ".image-orientation\\:inherit{image-orientation:inherit;}");
   assertRule("image-orientation:initial", ".image-orientation\\:initial{image-orientation:initial;}");
@@ -111,6 +140,8 @@ describe("image-resolution", () => {
   assertRule("image-resolution:2dppx", ".image-resolution\\:2dppx{image-resolution:2dppx;}");
   assertRule("image-resolution:96dpi", ".image-resolution\\:96dpi{image-resolution:96dpi;}");
   assertRule("image-resolution:300dpi", ".image-resolution\\:300dpi{image-resolution:300dpi;}");
+  assertRule("image-resolution:+96dpi", ".image-resolution\\:\\+96dpi{image-resolution:+96dpi;}");
+  assertRule("image-resolution:1e2dpi", ".image-resolution\\:1e2dpi{image-resolution:1e2dpi;}");
   assertRule("image-resolution:118dpcm", ".image-resolution\\:118dpcm{image-resolution:118dpcm;}");
   assertRule("image-resolution:2x", ".image-resolution\\:2x{image-resolution:2x;}");
   assertRule("image-resolution:[from-image_300dpi]", ".image-resolution\\:\\[from-image_300dpi\\]{image-resolution:from-image 300dpi;}");
@@ -137,14 +168,14 @@ describe("dynamic-range-limit", () => {
 
 describe("merge behavior", () => {
   assertMerge(["will-change:auto", "will-change:transform"], "will-change:transform");
-  assertMerge(["text-rendering:auto", "text-rendering:legibility"], "text-rendering:legibility");
+  assertMerge(["text-rendering:auto", "text-rendering:optimizeLegibility"], "text-rendering:optimizeLegibility");
   assertMerge(["image-rendering:auto", "image-rendering:pixelated"], "image-rendering:pixelated");
-  assertMerge(["image-orientation:none", "image-orientation:[90deg]"], "image-orientation:[90deg]");
+  assertMerge(["image-orientation:none", "image-orientation:from-image"], "image-orientation:from-image");
   assertMerge(["image-resolution:from-image", "image-resolution:300dpi"], "image-resolution:300dpi");
   assertMerge(["dynamic-range-limit:standard", "dynamic-range-limit:constrained"], "dynamic-range-limit:constrained");
 
   assertMerge(["will-change:auto!", "will-change:transform"], "will-change:auto!");
   assertMerge(["will-change:auto@hover", "will-change:transform"], "will-change:auto@hover will-change:transform");
   assertMerge(["will-change:auto@hover", "will-change:transform@hover"], "will-change:transform@hover");
-  assertMerge(["will-change:transform", "text-rendering:legibility", "image-rendering:pixelated"], "will-change:transform text-rendering:legibility image-rendering:pixelated");
+  assertMerge(["will-change:transform", "text-rendering:optimizeLegibility", "image-rendering:pixelated"], "will-change:transform text-rendering:optimizeLegibility image-rendering:pixelated");
 });

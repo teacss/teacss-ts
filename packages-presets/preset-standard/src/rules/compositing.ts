@@ -1,7 +1,16 @@
 import type { Rule } from "@teacss/core";
 import * as constants from "../constants";
-import { colorHandler, h, makeStaticRules } from "../helpers";
+import { h, makeStaticRules } from "../helpers";
 import type { Theme } from "../types";
+
+const cssNumberRe = /^[+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?$/i;
+
+function alphaValue(value: string) {
+  const indirect = h.bracket.global.cssvar(value);
+  if (indirect != null) return indirect;
+  if (cssNumberRe.test(value)) return /[.e]/i.test(value) ? value : `${value}%`;
+  return h.alpha(value);
+}
 
 /**
  * Compositing utilities (CSS Compositing & Blending): isolation, mix-blend-mode,
@@ -18,15 +27,10 @@ export const compositing: Rule<Theme>[] = [
 
   // ── background-blend-mode ───────────────────────────────────────────────────
   ...makeStaticRules("bg-blend-mode", constants.backgroundBlendModeValues, { property: "background-blend-mode" }),
-  ...makeStaticRules("color-interpolation-filters", constants.colorInterpolationFiltersValues),
   [/^mix-blend-mode:(.+)$/, ([, s]) => ({ "mix-blend-mode": h.bracket.cssvar.global(s) }), { autocomplete: "mix-blend-mode:[]" }],
   [/^bg-blend-mode:(.+)$/, ([, s]) => ({ "background-blend-mode": h.bracket.cssvar.global(s) })],
 
   // ── opacity ────────────────────────────────────────────────────────────────
-  // W3C `<alpha-value>` = `<number> | <percentage>`. A bare decimal (`op:0.5`) is a number; a bare integer (`op:50`) is on the 0–100 percentage scale; `[…]`/`$var`/globals pass through.
-  [/^opacity:(.+)$/, ([, d]) => ({ opacity: h.bracket.global.alpha.cssvar(d) }), { autocomplete: ["opacity:<percent>"] }],
-  [/^color-interpolation-filters:(.+)$/, ([, s]) => ({ "color-interpolation-filters": h.bracket.cssvar.global(s) }), { autocomplete: ["color-interpolation-filters:auto", "color-interpolation-filters:sRGB", "color-interpolation-filters:linearRGB"] }],
-  [/^flood-color:(.+)$/, colorHandler("flood-color"), { autocomplete: "flood-color:$colors" }],
-  [/^flood-opacity:(.+)$/, ([, d]) => ({ "flood-opacity": h.bracket.global.alpha.cssvar(d) }), { autocomplete: "flood-opacity:<percent>" }],
-  [/^lighting-color:(.+)$/, colorHandler("lighting-color"), { autocomplete: "lighting-color:$colors" }],
+  // W3C `<alpha-value>` = `<number> | <percentage>`. A bare decimal/exponent is a number; a bare integer (`opacity:50`) is on the 0–100 percentage scale; `[…]`/`$var`/globals pass through.
+  [/^opacity:(.+)$/, ([, d]) => ({ opacity: alphaValue(d) }), { autocomplete: ["opacity:<percent>"] }],
 ];

@@ -111,7 +111,7 @@ export const animation = {
     "back-out-right": "{0%{opacity:1;transform:scale(1)}80%{opacity:0.7;transform:translateY(0px) scale(0.7)}100%{opacity:0.7;transform:translateX(2000px) scale(0.7)}}",
     "back-out-left": "{0%{opacity:1;transform:scale(1)}80%{opacity:0.7;transform:translateX(-2000px) scale(0.7)}100%{opacity:0.7;transform:translateY(-700px) scale(0.7)}}",
     spinner: "{from{opacity:0}to{opacity:0.25}}",
-    skeleton: "{from{background-color:var(--color-neutral-a03)}to{background-color:var(--color-neutral-a04)}}",
+    skeleton: "{from{background-color:var(--color-gray-200)}to{background-color:var(--color-gray-300)}}",
   },
   durations: {
     spin: "1s",

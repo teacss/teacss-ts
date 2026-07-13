@@ -49,7 +49,9 @@ Options:
 
 - `conflicts`: keyword and shorthand/longhand conflict footprints.
 - `overlap`: `"precise"` by default, or `"symmetric"` for last-intersection wins.
-- `plugins`: token, conflict-group, and pair-resolution hooks.
+- `plugins`: token, conflict-group, and pair-resolution hooks. Token hooks also
+  receive a `{ viewToken }` context for inspecting the merger's parsed token
+  shape without importing a parser.
 - `cache`: LRU settings, or `false` to disable caching.
 
 The package also exports the public merger, conflict, plugin, token-view, and

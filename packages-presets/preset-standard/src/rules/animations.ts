@@ -1,4 +1,4 @@
-import type { CSSObject, Rule, RuleContext } from "@teacss/core";
+import type { CSSObject, CSSValueInput, Rule, RuleContext } from "@teacss/core";
 import { globalKeywords } from "@teacss/rule-helpers";
 import * as constants from "../constants";
 import { h, makeStaticRules, resolveNonnegativeTime, resolveTimingFunction } from "../helpers";
@@ -21,7 +21,21 @@ function resolveAnimation(animation: Theme["animation"], name: string) {
   const { durations, timingFns, iterations, properties } = animation;
   // `<name> <duration> <timing> <iteration-count>`. Duration defaults to `1s` (so it actually runs); timing/iterations omitted if unset.
   const shorthand = [name, durations?.[name] ?? "1s", timingFns?.[name], iterations?.[name]].filter(Boolean).join(" ");
-  return { shorthand, keyframes: `@keyframes ${name}${body}`, extra: properties?.[name] as Record<string, string> | undefined };
+  return { shorthand, keyframes: body, extra: properties?.[name] as Record<string, string> | undefined };
+}
+
+/** Keep generated keyframes in the normal utility pipeline so postprocessors can inspect their body. */
+function keyframesRule(name: string, body: string, symbols: RuleContext<Theme>["symbols"]): CSSValueInput {
+  const trimmedBody = body.trim();
+  const contents = trimmedBody.startsWith("{") && trimmedBody.endsWith("}") ? trimmedBody.slice(1, -1) : trimmedBody;
+  return {
+    [symbols.variants]: () => [],
+    [symbols.selector]: () => `@keyframes ${name}`,
+    [symbols.sort]: -1,
+    [symbols.noMerge]: true,
+    [symbols.noScope]: true,
+    [symbols.body]: contents,
+  };
 }
 
 const animationRangeNames = ["normal", "cover", "contain", "entry", "exit", "entry-crossing", "exit-crossing", "scroll"] as const;
@@ -36,7 +50,7 @@ function resolveAnimationRange(value: string): string | undefined {
 // its longhand rules so explicit longhands are emitted later and remain effective.
 const animationShorthandRule: Rule<Theme> = [
   /^animation:(.+)$/,
-  ([, v], { theme }: RuleContext<Theme>): (CSSObject | string)[] | CSSObject | undefined => {
+  ([, v], { symbols, theme }: RuleContext<Theme>): CSSValueInput[] | CSSObject | undefined => {
     if (v === "none") return { animation: "none" };
     // `[…]` / `$var` → raw shorthand, verbatim (no theme expansion, no @keyframes).
     const raw = h.bracket.cssvar(v);
@@ -44,8 +58,7 @@ const animationShorthandRule: Rule<Theme> = [
     // bare → theme keyframe name → shorthand + on-demand @keyframes.
     const resolved = resolveAnimation(theme.animation, v);
     if (!resolved) return;
-    // the trailing raw string is emitted verbatim (a sibling @keyframes block), keyed to this token.
-    return [{ animation: resolved.shorthand, ...resolved.extra }, resolved.keyframes];
+    return [{ animation: resolved.shorthand, ...resolved.extra }, keyframesRule(v, resolved.keyframes, symbols)];
   },
   { autocomplete: "animation:$animation.keyframes" },
 ];
@@ -72,9 +85,9 @@ export const animations: Rule<Theme>[] = [
   // want to control the timing yourself but still have the named keyframes generated.
   [
     /^keyframes:(.+)$/,
-    ([, name], { theme }: RuleContext<Theme>): string | undefined => {
+    ([, name], { symbols, theme }: RuleContext<Theme>): CSSValueInput | undefined => {
       const body = theme.animation?.keyframes?.[name];
-      return body != null ? `@keyframes ${name}${body}` : undefined;
+      return body != null ? keyframesRule(name, body, symbols) : undefined;
     },
     { autocomplete: "keyframes:$animation.keyframes" },
   ],

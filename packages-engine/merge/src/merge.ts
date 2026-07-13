@@ -36,7 +36,7 @@ export type ResolveVerdict = "earlier" | "later" | "none";
 
 export interface MergerPlugin {
   name: string;
-  tokens?: (tokens: string[]) => string[];
+  tokens?: (tokens: string[], context: { viewToken(raw: string): MergerTokenView }) => string[];
   group?: (token: MergerTokenView) => string | string[] | null;
   resolve?: (earlier: MergerTokenView, later: MergerTokenView, context: { covers: boolean; defaultDrop: ResolveVerdict }) => ResolveVerdict | null;
 }
@@ -155,7 +155,7 @@ function decide(earlier: RankedToken, later: RankedToken, overlap: OverlapMode, 
 function mergeTokens(tokens: string[], conflicts: ConflictMeta | undefined, overlap: OverlapMode, plugins: MergerPlugin[]): string[] {
   let list = tokens;
   for (const plugin of plugins) {
-    if (plugin.tokens) list = plugin.tokens(list);
+    if (plugin.tokens) list = plugin.tokens(list, { viewToken });
   }
 
   const ranked: RankedToken[] = list.map((raw, index) => {

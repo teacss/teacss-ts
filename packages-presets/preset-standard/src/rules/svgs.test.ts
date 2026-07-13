@@ -1,75 +1,251 @@
 import { describe } from "bun:test";
 import { assertMerge, assertRule } from "../../tests/testers";
 
-describe("fill (<paint>: none / color / url / global)", () => {
-  assertRule("fill-color:none", ".fill-color\\:none{fill:none;}");
-  assertRule("fill-color:red-800", ".fill-color\\:red-800{fill:var(--color-red-800);}");
-  assertRule("fill-color:red", ".fill-color\\:red{fill:red;}");
-  assertRule("fill-color:transparent", ".fill-color\\:transparent{fill:transparent;}");
-  assertRule("fill-color:current", ".fill-color\\:current{fill:currentColor;}");
+describe("fill-color (current Fill and Stroke color longhand)", () => {
+  assertRule("fill-color:none", "");
+  assertRule("fill-color:red-800", ".fill-color\\:red-800{fill-color:var(--color-red-800);}");
+  assertRule("fill-color:red", ".fill-color\\:red{fill-color:red;}");
+  assertRule("fill-color:transparent", ".fill-color\\:transparent{fill-color:transparent;}");
+  assertRule("fill-color:current", ".fill-color\\:current{fill-color:currentColor;}");
 
-  assertRule("fill-color:#abc", ".fill-color\\:\\#abc{fill:#abc;}");
-  assertRule("fill-color:#abcd", ".fill-color\\:\\#abcd{fill:#abcd;}");
-  assertRule("fill-color:#aabbcc", ".fill-color\\:\\#aabbcc{fill:#aabbcc;}");
-  assertRule("fill-color:#aabbccdd", ".fill-color\\:\\#aabbccdd{fill:#aabbccdd;}");
+  assertRule("fill-color:#abc", ".fill-color\\:\\#abc{fill-color:#abc;}");
+  assertRule("fill-color:#abcd", ".fill-color\\:\\#abcd{fill-color:#abcd;}");
+  assertRule("fill-color:#aabbcc", ".fill-color\\:\\#aabbcc{fill-color:#aabbcc;}");
+  assertRule("fill-color:#aabbccdd", ".fill-color\\:\\#aabbccdd{fill-color:#aabbccdd;}");
+  assertRule("fill-color:#ggg", "");
+  assertRule("fill-color:#12", "");
 
-  assertRule("fill-color:#abc/50", ".fill-color\\:\\#abc\\/50{fill:color-mix(in oklab, #abc 50%, transparent);}");
+  assertRule("fill-color:#abc/50", ".fill-color\\:\\#abc\\/50{fill-color:color-mix(in oklab, #abc 50%, transparent);}");
 
-  assertRule("fill-color:rgb(0,0,0)", ".fill-color\\:rgb\\(0\\,0\\,0\\){fill:rgb(0,0,0);}");
+  assertRule("fill-color:rgb(0,0,0)", ".fill-color\\:rgb\\(0\\,0\\,0\\){fill-color:rgb(0,0,0);}");
+  assertRule("fill-color:[rgb(1%,2%,3%)]", ".fill-color\\:\\[rgb\\(1\\%\\,2\\%\\,3\\%\\)\\]{fill-color:rgb(1%,2%,3%);}");
+  assertRule("fill-color:[rgb(1,2,3,50%)]", ".fill-color\\:\\[rgb\\(1\\,2\\,3\\,50\\%\\)\\]{fill-color:rgb(1,2,3,50%);}");
+  assertRule("fill-color:[rgb(1,_2%,_3)]", "");
+  assertRule("fill-color:rgb()", "");
+  assertRule("fill-color:rgb(1,2,3", "");
+  assertRule("fill-color:rgb(nope)", "");
+  assertRule("fill-color:red/foo", "");
+  assertRule("fill-color:red/9999", "");
 
-  assertRule("fill-color:[#abc]", ".fill-color\\:\\[\\#abc\\]{fill:#abc;}");
-  assertRule("fill-color:$x", ".fill-color\\:\\$x{fill:var(--x);}");
-  assertRule("fill-color:red-800/50", ".fill-color\\:red-800\\/50{fill:color-mix(in oklab, var(--color-red-800) 50%, transparent);}");
+  assertRule("fill-color:[#abc]", ".fill-color\\:\\[\\#abc\\]{fill-color:#abc;}");
+  assertRule("fill-color:[var(--brand)]", ".fill-color\\:\\[var\\(--brand\\)\\]{fill-color:var(--brand);}");
+  assertRule("fill-color:[--theme-color()]", ".fill-color\\:\\[--theme-color\\(\\)\\]{fill-color:--theme-color();}");
+  assertRule("fill-color:[color-interpolate(50%,_0%:_red,_100%:_blue)]", ".fill-color\\:\\[color-interpolate\\(50\\%\\,_0\\%\\:_red\\,_100\\%\\:_blue\\)\\]{fill-color:color-interpolate(50%, 0%: red, 100%: blue);}");
+  assertRule("fill-color:[first-valid(red,_blue)]", ".fill-color\\:\\[first-valid\\(red\\,_blue\\)\\]{fill-color:first-valid(red, blue);}");
+  assertRule("fill-color:[random-item(--palette,_red,_blue)]", ".fill-color\\:\\[random-item\\(--palette\\,_red\\,_blue\\)\\]{fill-color:random-item(--palette, red, blue);}");
+  assertRule("fill-color:[var(--品牌)]", ".fill-color\\:\\[var\\(--品牌\\)\\]{fill-color:var(--品牌);}");
+  assertRule("fill-color:[var(--\\31_foo)]", ".fill-color\\:\\[var\\(--\\\\31_foo\\)\\]{fill-color:var(--\\31 foo);}");
+  assertRule("fill-color:[var(--brand,_red,_blue)]", ".fill-color\\:\\[var\\(--brand\\,_red\\,_blue\\)\\]{fill-color:var(--brand, red, blue);}");
+  assertRule("fill-color:[var(--brand,)]", ".fill-color\\:\\[var\\(--brand\\,\\)\\]{fill-color:var(--brand,);}");
+  assertRule("fill-color:[env(--brand)]", ".fill-color\\:\\[env\\(--brand\\)\\]{fill-color:env(--brand);}");
+  assertRule("fill-color:[env(foo,_red,_blue)]", ".fill-color\\:\\[env\\(foo\\,_red\\,_blue\\)\\]{fill-color:env(foo, red, blue);}");
+  assertRule("fill-color:[env(foo_+1)]", ".fill-color\\:\\[env\\(foo_\\+1\\)\\]{fill-color:env(foo +1);}");
+  assertRule("fill-color:[env(foo_-1)]", "");
+  assertRule("fill-color:[env(initial)]", "");
+  assertRule("fill-color:[env(-)]", "");
+  assertRule("fill-color:[color-mix(in_oklab,_red,_blue)]", ".fill-color\\:\\[color-mix\\(in_oklab\\,_red\\,_blue\\)\\]{fill-color:color-mix(in oklab, red, blue);}");
+  assertRule("fill-color:[color-mix(in_lab,_red,_blue)]", ".fill-color\\:\\[color-mix\\(in_lab\\,_red\\,_blue\\)\\]{fill-color:color-mix(in lab, red, blue);}");
+  assertRule("fill-color:[color-mix(40%_red,_blue)]", ".fill-color\\:\\[color-mix\\(40\\%_red\\,_blue\\)\\]{fill-color:color-mix(40% red, blue);}");
+  assertRule("fill-color:[color-mix(red,_60%_blue)]", ".fill-color\\:\\[color-mix\\(red\\,_60\\%_blue\\)\\]{fill-color:color-mix(red, 60% blue);}");
+  assertRule("fill-color:[color-mix(red_calc(20%_+_5%),_blue)]", ".fill-color\\:\\[color-mix\\(red_calc\\(20\\%_\\+_5\\%\\)\\,_blue\\)\\]{fill-color:color-mix(red calc(20% + 5%), blue);}");
+  assertRule("fill-color:[color-mix(red_calc(1),_blue)]", "");
+  assertRule("fill-color:[color-mix(red_calc(10deg),_blue)]", "");
+  assertRule("fill-color:[color-mix(red_var(nope),_blue)]", "");
+  assertRule("fill-color:[color-mix(red_env(-),_blue)]", "");
+  assertRule("fill-color:[color-mix(20%_red_40%,_blue)]", "");
+  assertRule("fill-color:[color-mix(in_banana,_red,_blue)]", "");
+  assertRule("fill-color:[color-mix(red_1,_blue_1)]", "");
+  assertRule("fill-color:[color-layers(red,_blue)]", ".fill-color\\:\\[color-layers\\(red\\,_blue\\)\\]{fill-color:color-layers(red, blue);}");
+  assertRule("fill-color:[color-layers(red)]", "");
+  assertRule("fill-color:[color-layers(unknown,_red,_blue)]", "");
+  assertRule("fill-color:[color-layers(plus-lighter,_red,_blue)]", "");
+  assertRule("fill-color:[color(display-p3_1_0_0)]", ".fill-color\\:\\[color\\(display-p3_1_0_0\\)\\]{fill-color:color(display-p3 1 0 0);}");
+  assertRule("fill-color:[color(--印刷_0_1_0)]", ".fill-color\\:\\[color\\(--印刷_0_1_0\\)\\]{fill-color:color(--印刷 0 1 0);}");
+  assertRule("fill-color:[color-mix(in_--印刷,_red,_blue)]", ".fill-color\\:\\[color-mix\\(in_--印刷\\,_red\\,_blue\\)\\]{fill-color:color-mix(in --印刷, red, blue);}");
+  assertRule("fill-color:[color-mix(\\69_n_--印刷,_red,_blue)]", ".fill-color\\:\\[color-mix\\(\\\\69_n_--印刷\\,_red\\,_blue\\)\\]{fill-color:color-mix(\\69 n --印刷, red, blue);}");
+  assertRule("fill-color:[color-mix(in_rec2100-pq,_red,_blue)]", "");
+  assertRule("fill-color:[color-mix(in_rec2100-hlg,_red,_blue)]", "");
+  assertRule("fill-color:[color-mix(in_rec2100-linear,_red,_blue)]", "");
+  assertRule("fill-color:[color-mix(in_ictcp,_red,_blue)]", "");
+  assertRule("fill-color:[color-mix(in_jzazbz,_red,_blue)]", "");
+  assertRule("fill-color:[color-mix(in_jzczhz,_red,_blue)]", "");
+  assertRule("fill-color:[color(from_red_srgb_r_g_b)]", ".fill-color\\:\\[color\\(from_red_srgb_r_g_b\\)\\]{fill-color:color(from red srgb r g b);}");
+  assertRule("fill-color:[rgb(f\\72_om_red_r_g_b)]", ".fill-color\\:\\[rgb\\(f\\\\72_om_red_r_g_b\\)\\]{fill-color:rgb(f\\72 om red r g b);}");
+  assertRule("fill-color:[rgb(from_red_\\r_g_b)]", ".fill-color\\:\\[rgb\\(from_red_\\\\r_g_b\\)\\]{fill-color:rgb(from red \\r g b);}");
+  assertRule("fill-color:[color(from_red_--印刷_c_m_y_k)]", ".fill-color\\:\\[color\\(from_red_--印刷_c_m_y_k\\)\\]{fill-color:color(from red --印刷 c m y k);}");
+  assertRule("fill-color:[color(from_red_srgb_x_y_z)]", "");
+  assertRule("fill-color:[color(from_red_display-p3_x_y_z)]", "");
+  assertRule("fill-color:[color(from_red_xyz_x_y_z)]", ".fill-color\\:\\[color\\(from_red_xyz_x_y_z\\)\\]{fill-color:color(from red xyz x y z);}");
+  assertRule("fill-color:[color(from_red_xyz_r_g_b)]", "");
+  assertRule("fill-color:[color(from_red_xyz-d65_r_g_b)]", "");
+  assertRule("fill-color:[color(lab_1_2_3)]", "");
+  assertRule("fill-color:[color(hsl_1_2_3)]", "");
+  assertRule("fill-color:[lab(1,2,3)]", "");
+  assertRule("fill-color:[hwb(1,2,3)]", "");
+  assertRule("fill-color:[hsl(50_40%_50%)]", ".fill-color\\:\\[hsl\\(50_40\\%_50\\%\\)\\]{fill-color:hsl(50 40% 50%);}");
+  assertRule("fill-color:[hsl(calc(1turn_/_2)_50%_50%)]", ".fill-color\\:\\[hsl\\(calc\\(1turn_\\/_2\\)_50\\%_50\\%\\)\\]{fill-color:hsl(calc(1turn / 2) 50% 50%);}");
+  assertRule("fill-color:[hsl(asin(1)_50%_50%)]", ".fill-color\\:\\[hsl\\(asin\\(1\\)_50\\%_50\\%\\)\\]{fill-color:hsl(asin(1) 50% 50%);}");
+  assertRule("fill-color:[hsl(acos(0)_50%_50%)]", ".fill-color\\:\\[hsl\\(acos\\(0\\)_50\\%_50\\%\\)\\]{fill-color:hsl(acos(0) 50% 50%);}");
+  assertRule("fill-color:[hsl(calc(1%)_50%_50%)]", "");
+  assertRule("fill-color:[hsl(atan2(1px,_1%)_50%_50%)]", "");
+  assertRule("fill-color:[hsl(0,1%,1%)]", ".fill-color\\:\\[hsl\\(0\\,1\\%\\,1\\%\\)\\]{fill-color:hsl(0,1%,1%);}");
+  assertRule("fill-color:[hsl(0,_1,_1)]", "");
+  assertRule("fill-color:[hsl(50%_40%_50%)]", "");
+  assertRule("fill-color:[hsl(50%,40%,50%)]", "");
+  assertRule("fill-color:[lch(50%_20_25)]", ".fill-color\\:\\[lch\\(50\\%_20_25\\)\\]{fill-color:lch(50% 20 25);}");
+  assertRule("fill-color:[lch(50%_20_25%)]", "");
+  assertRule("fill-color:[device-cmyk(0,0,0,1)]", ".fill-color\\:\\[device-cmyk\\(0\\,0\\,0\\,1\\)\\]{fill-color:device-cmyk(0,0,0,1);}");
+  assertRule("fill-color:[device-cmyk(0%,_0,_0,_0)]", "");
+  assertRule("fill-color:[device-cmyk(from_red_c_m_y_k)]", "");
+  assertRule("fill-color:[alpha(from_red_/_50%)]", ".fill-color\\:\\[alpha\\(from_red_\\/_50\\%\\)\\]{fill-color:alpha(from red / 50%);}");
+  assertRule("fill-color:[ictcp(50%_0_0)]", ".fill-color\\:\\[ictcp\\(50\\%_0_0\\)\\]{fill-color:ictcp(50% 0 0);}");
+  assertRule("fill-color:[jzazbz(from_red_j_a_b)]", ".fill-color\\:\\[jzazbz\\(from_red_j_a_b\\)\\]{fill-color:jzazbz(from red j a b);}");
+  assertRule("fill-color:[jzazbz(from_red_jz_az_bz)]", "");
+  assertRule("fill-color:[jzczhz(from_red_j_c_h)]", ".fill-color\\:\\[jzczhz\\(from_red_j_c_h\\)\\]{fill-color:jzczhz(from red j c h);}");
+  assertRule("fill-color:[jzczhz(from_red_jz_cz_hz)]", "");
+  assertRule("fill-color:[color-hdr(red_0,_blue_2)]", ".fill-color\\:\\[color-hdr\\(red_0\\,_blue_2\\)\\]{fill-color:color-hdr(red 0, blue 2);}");
+  assertRule("fill-color:[color-hdr(red,_blue)]", ".fill-color\\:\\[color-hdr\\(red\\,_blue\\)\\]{fill-color:color-hdr(red, blue);}");
+  assertRule("fill-color:[color-hdr(red_-0,_2_blue)]", ".fill-color\\:\\[color-hdr\\(red_-0\\,_2_blue\\)\\]{fill-color:color-hdr(red -0, 2 blue);}");
+  assertRule("fill-color:[color-hdr(var(--h1)_red,_blue_calc(1_+_1))]", ".fill-color\\:\\[color-hdr\\(var\\(--h1\\)_red\\,_blue_calc\\(1_\\+_1\\)\\)\\]{fill-color:color-hdr(var(--h1) red, blue calc(1 + 1));}");
+  assertRule("fill-color:[color-hdr(red_calc(1px),_blue_2)]", "");
+  assertRule("fill-color:[color-hdr(red_1,_blue_1)]", "");
+  assertRule("fill-color:[hdr-color(red_0,_blue_2)]", "");
+  assertRule("stroke-color:[color-layers(multiply,_red,_blue)]", ".stroke-color\\:\\[color-layers\\(multiply\\,_red\\,_blue\\)\\]{stroke-color:color-layers(multiply, red, blue);}");
+  assertRule("fill-color:$x", ".fill-color\\:\\$x{fill-color:var(--x);}");
+  assertRule("fill-color:red-800/50", ".fill-color\\:red-800\\/50{fill-color:color-mix(in oklab, var(--color-red-800) 50%, transparent);}");
 
-  assertRule("fill-color:[url(#g)]", ".fill-color\\:\\[url\\(\\#g\\)\\]{fill:url(#g);}");
-  assertRule("fill-color:[url(#g)_red]", ".fill-color\\:\\[url\\(\\#g\\)_red\\]{fill:url(#g) red;}");
+  assertRule("fill-color:[url(#g)]", "");
+  assertRule("fill-color:[url(#g)_red]", "");
 
-  assertRule("fill-color:context-fill", ".fill-color\\:context-fill{fill:context-fill;}");
-  assertRule("fill-color:context-stroke", ".fill-color\\:context-stroke{fill:context-stroke;}");
+  assertRule("fill-color:[currentColor]", ".fill-color\\:\\[currentColor\\]{fill-color:currentColor;}");
+  assertRule("fill-color:[r\\65_d]", ".fill-color\\:\\[r\\\\65_d\\]{fill-color:r\\65 d;}");
+  assertRule("fill-color:[r\\67_b(0_0_0)]", ".fill-color\\:\\[r\\\\67_b\\(0_0_0\\)\\]{fill-color:r\\67 b(0 0 0);}");
+  assertRule("fill-color:[current]", "");
+  assertRule("fill-color:[$x]", "");
+  assertRule("fill-color:[red-800]", "");
+  assertRule("fill-color:[color-mix(current,_red)]", "");
+  assertRule("fill-color:[color-mix($x,_red)]", "");
 
-  assertRule("fill-color:inherit", ".fill-color\\:inherit{fill:inherit;}");
+  assertRule("fill-color:[rgb(calc(10%_+_5%)_0_0)]", ".fill-color\\:\\[rgb\\(calc\\(10\\%_\\+_5\\%\\)_0_0\\)\\]{fill-color:rgb(calc(10% + 5%) 0 0);}");
+  assertRule("fill-color:[rgb(progress(50,_0,_100)_0_0)]", ".fill-color\\:\\[rgb\\(progress\\(50\\,_0\\,_100\\)_0_0\\)\\]{fill-color:rgb(progress(50, 0, 100) 0 0);}");
+  assertRule("fill-color:[rgb(clamp(none,_50%,_100%)_0_0)]", ".fill-color\\:\\[rgb\\(clamp\\(none\\,_50\\%\\,_100\\%\\)_0_0\\)\\]{fill-color:rgb(clamp(none, 50%, 100%) 0 0);}");
+  assertRule("fill-color:[rgb(clamp(0%,_50%,_none)_0_0)]", ".fill-color\\:\\[rgb\\(clamp\\(0\\%\\,_50\\%\\,_none\\)_0_0\\)\\]{fill-color:rgb(clamp(0%, 50%, none) 0 0);}");
+  assertRule("fill-color:[rgb(attr(data-r_number)_0_0)]", ".fill-color\\:\\[rgb\\(attr\\(data-r_number\\)_0_0\\)\\]{fill-color:rgb(attr(data-r number) 0 0);}");
+  assertRule("fill-color:[rgb(attr(data-r_type(<number>))_0_0)]", ".fill-color\\:\\[rgb\\(attr\\(data-r_type\\(\\<number\\>\\)\\)_0_0\\)\\]{fill-color:rgb(attr(data-r type(<number>)) 0 0);}");
+  assertRule("fill-color:[hsl(attr(data-h_deg)_50%_50%)]", ".fill-color\\:\\[hsl\\(attr\\(data-h_deg\\)_50\\%_50\\%\\)\\]{fill-color:hsl(attr(data-h deg) 50% 50%);}");
+  assertRule("fill-color:[rgb(calc(nope)_0_0)]", "");
+  assertRule("fill-color:[rgb(calc(1deg)_0_0)]", "");
+  assertRule("fill-color:[rgb(atan(1)_0_0)]", "");
+  assertRule("fill-color:[rgb(calc(1+1)_0_0)]", "");
+  assertRule("fill-color:[rgb(calc(1-1)_0_0)]", "");
+  assertRule("fill-color:[rgb(calc(1px_*_1px_/_1px_/_1px)_0_0)]", ".fill-color\\:\\[rgb\\(calc\\(1px_\\*_1px_\\/_1px_\\/_1px\\)_0_0\\)\\]{fill-color:rgb(calc(1px * 1px / 1px / 1px) 0 0);}");
+  assertRule("fill-color:[rgb(calc(-var(--r))_0_0)]", "");
+  assertRule("fill-color:[rgb(calc(-(1))_0_0)]", "");
+  assertRule("fill-color:[rgb(sign(calc(1px_+_1%))_0_0)]", "");
+  assertRule("fill-color:[rgb(attr(data-r_type(<angle>))_0_0)]", "");
+  assertRule("fill-color:[rgb(attr(data-r_<number>)_0_0)]", "");
+  assertRule("fill-color:[rgb(from_red_calc(l)_g_b)]", "");
+  assertRule("fill-color:[hsl(from_red_atan2(h,_1px)_s_l)]", "");
+
+  assertRule("fill-color:context-fill", "");
+  assertRule("fill-color:context-stroke", "");
+
+  assertRule("fill-color:inherit", ".fill-color\\:inherit{fill-color:inherit;}");
 });
 
-describe("stroke (paint only — no width overload, v00.01)", () => {
-  assertRule("stroke-color:none", ".stroke-color\\:none{stroke:none;}");
-  assertRule("stroke-color:blue-800", ".stroke-color\\:blue-800{stroke:var(--color-blue-800);}");
-  assertRule("stroke-color:red", ".stroke-color\\:red{stroke:red;}");
-  assertRule("stroke-color:transparent", ".stroke-color\\:transparent{stroke:transparent;}");
-  assertRule("stroke-color:current", ".stroke-color\\:current{stroke:currentColor;}");
-  assertRule("stroke-color:#abc", ".stroke-color\\:\\#abc{stroke:#abc;}");
-  assertRule("stroke-color:#abc/50", ".stroke-color\\:\\#abc\\/50{stroke:color-mix(in oklab, #abc 50%, transparent);}");
-  assertRule("stroke-color:blue-800/50", ".stroke-color\\:blue-800\\/50{stroke:color-mix(in oklab, var(--color-blue-800) 50%, transparent);}");
-  assertRule("stroke-color:rgb(0,0,0)", ".stroke-color\\:rgb\\(0\\,0\\,0\\){stroke:rgb(0,0,0);}");
-  assertRule("stroke-color:context-stroke", ".stroke-color\\:context-stroke{stroke:context-stroke;}");
-  assertRule("stroke-color:context-fill", ".stroke-color\\:context-fill{stroke:context-fill;}");
+describe("stroke-color (current Fill and Stroke color-list longhand)", () => {
+  assertRule("stroke-color:none", "");
+  assertRule("stroke-color:blue-800", ".stroke-color\\:blue-800{stroke-color:var(--color-blue-800);}");
+  assertRule("stroke-color:red", ".stroke-color\\:red{stroke-color:red;}");
+  assertRule("stroke-color:transparent", ".stroke-color\\:transparent{stroke-color:transparent;}");
+  assertRule("stroke-color:current", ".stroke-color\\:current{stroke-color:currentColor;}");
+  assertRule("stroke-color:#abc", ".stroke-color\\:\\#abc{stroke-color:#abc;}");
+  assertRule("stroke-color:#abc/50", ".stroke-color\\:\\#abc\\/50{stroke-color:color-mix(in oklab, #abc 50%, transparent);}");
+  assertRule("stroke-color:blue-800/50", ".stroke-color\\:blue-800\\/50{stroke-color:color-mix(in oklab, var(--color-blue-800) 50%, transparent);}");
+  assertRule("stroke-color:rgb(0,0,0)", ".stroke-color\\:rgb\\(0\\,0\\,0\\){stroke-color:rgb(0,0,0);}");
+  assertRule("stroke-color:rgb()", "");
+  assertRule("stroke-color:rgb(1,2,3", "");
+  assertRule("stroke-color:context-stroke", "");
+  assertRule("stroke-color:context-fill", "");
 
-  assertRule("stroke-color:[#abc]", ".stroke-color\\:\\[\\#abc\\]{stroke:#abc;}");
-  assertRule("stroke-color:[url(#g)]", ".stroke-color\\:\\[url\\(\\#g\\)\\]{stroke:url(#g);}");
-  assertRule("stroke-color:url(#g)", ".stroke-color\\:url\\(\\#g\\){stroke:url(#g);}");
-  assertRule("stroke-color:$x", ".stroke-color\\:\\$x{stroke:var(--x);}");
-  assertRule("stroke-color:inherit", ".stroke-color\\:inherit{stroke:inherit;}");
+  assertRule("stroke-color:[#abc]", ".stroke-color\\:\\[\\#abc\\]{stroke-color:#abc;}");
+  assertRule("stroke-color:[red,_blue]", ".stroke-color\\:\\[red\\,_blue\\]{stroke-color:red, blue;}");
+  assertRule("stroke-color:[red,_color-mix(in_oklab,_blue,_white)]", ".stroke-color\\:\\[red\\,_color-mix\\(in_oklab\\,_blue\\,_white\\)\\]{stroke-color:red, color-mix(in oklab, blue, white);}");
+  assertRule("stroke-color:[color-mix(25%_red,_blue)]", ".stroke-color\\:\\[color-mix\\(25\\%_red\\,_blue\\)\\]{stroke-color:color-mix(25% red, blue);}");
+  assertRule("stroke-color:[color(from_red_--print_c_m_y_k)]", ".stroke-color\\:\\[color\\(from_red_--print_c_m_y_k\\)\\]{stroke-color:color(from red --print c m y k);}");
+  assertRule("stroke-color:[color-hdr(red_var(--h1),_blue_2)]", ".stroke-color\\:\\[color-hdr\\(red_var\\(--h1\\)\\,_blue_2\\)\\]{stroke-color:color-hdr(red var(--h1), blue 2);}");
+  assertRule("stroke-color:[var(--brand,_red,_blue)]", ".stroke-color\\:\\[var\\(--brand\\,_red\\,_blue\\)\\]{stroke-color:var(--brand, red, blue);}");
+  assertRule("stroke-color:[red,_rgb(nope)]", "");
+  assertRule("stroke-color:[url(#g)]", "");
+  assertRule("stroke-color:url(#g)", "");
+  assertRule("stroke-color:$x", ".stroke-color\\:\\$x{stroke-color:var(--x);}");
+  assertRule("stroke-color:inherit", ".stroke-color\\:inherit{stroke-color:inherit;}");
 
   assertRule("stroke-color:2", "");
 });
 
-describe("stroke-width (explicit) / stroke-color (explicit paint escape)", () => {
-  assertRule("stroke-width:2", ".stroke-width\\:2{stroke-width:2;}");
+describe("stroke-width (explicit) / stroke-color (explicit color escape)", () => {
+  assertRule("stroke-width:2", ".stroke-width\\:2{stroke-width:2px;}");
+  assertRule("stroke-width:thin", ".stroke-width\\:thin{stroke-width:thin;}");
+  assertRule("stroke-width:medium", ".stroke-width\\:medium{stroke-width:medium;}");
+  assertRule("stroke-width:thick", ".stroke-width\\:thick{stroke-width:thick;}");
+  assertRule("stroke-width:hairline", "");
   assertRule("stroke-width:1/2", ".stroke-width\\:1\\/2{stroke-width:50%;}");
+  assertRule("stroke-width:+2", ".stroke-width\\:\\+2{stroke-width:+2px;}");
+  assertRule("stroke-width:1e2", ".stroke-width\\:1e2{stroke-width:1e2px;}");
+  assertRule("stroke-width:+.5", ".stroke-width\\:\\+\\.5{stroke-width:+.5px;}");
+  assertRule("stroke-width:1e-2", ".stroke-width\\:1e-2{stroke-width:1e-2px;}");
+  assertRule("stroke-width:1Q", ".stroke-width\\:1Q{stroke-width:1Q;}");
+  assertRule("stroke-width:1rpx", "");
   assertRule("stroke-width:[2px]", ".stroke-width\\:\\[2px\\]{stroke-width:2px;}");
+  assertRule("stroke-width:[thin,_2px,_10%]", ".stroke-width\\:\\[thin\\,_2px\\,_10\\%\\]{stroke-width:thin, 2px, 10%;}");
+  assertRule("stroke-width:[-2px]", "");
+  assertRule("stroke-width:[2px,_-1px]", "");
+  assertRule("stroke-width:[-10%]", "");
+  assertRule("stroke-width:[calc(var(--stroke-width))]", ".stroke-width\\:\\[calc\\(var\\(--stroke-width\\)\\)\\]{stroke-width:calc(var(--stroke-width));}");
+  assertRule("stroke-width:[calc(2px)]", ".stroke-width\\:\\[calc\\(2px\\)\\]{stroke-width:calc(2px);}");
+  assertRule("stroke-width:[calc(2px_+_10%)]", ".stroke-width\\:\\[calc\\(2px_\\+_10\\%\\)\\]{stroke-width:calc(2px + 10%);}");
+  assertRule("stroke-width:[calc-mix(1px,_2px)]", ".stroke-width\\:\\[calc-mix\\(1px\\,_2px\\)\\]{stroke-width:calc-mix(1px, 2px);}");
+  assertRule("stroke-width:[calc-mix(1px_20%,_2px_80%)]", ".stroke-width\\:\\[calc-mix\\(1px_20\\%\\,_2px_80\\%\\)\\]{stroke-width:calc-mix(1px 20%, 2px 80%);}");
+  assertRule("stroke-width:[calc-mix(1px,_2deg)]", "");
+  assertRule("stroke-width:[toggle(1px,_2px)]", ".stroke-width\\:\\[toggle\\(1px\\,_2px\\)\\]{stroke-width:toggle(1px, 2px);}");
+  assertRule("stroke-width:[calc-interpolate(50%,_0%:_1px,_100%:_2px)]", ".stroke-width\\:\\[calc-interpolate\\(50\\%\\,_0\\%\\:_1px\\,_100\\%\\:_2px\\)\\]{stroke-width:calc-interpolate(50%, 0%: 1px, 100%: 2px);}");
+  assertRule("stroke-width:[attr(data-w_px)]", ".stroke-width\\:\\[attr\\(data-w_px\\)\\]{stroke-width:attr(data-w px);}");
+  assertRule("stroke-width:[attr(data-w_type(<length>))]", ".stroke-width\\:\\[attr\\(data-w_type\\(\\<length\\>\\)\\)\\]{stroke-width:attr(data-w type(<length>));}");
+  assertRule("stroke-width:[calc(2)]", "");
   assertRule("stroke-width:$x", ".stroke-width\\:\\$x{stroke-width:var(--x);}");
-  assertRule("stroke-color:red-800", ".stroke-color\\:red-800{stroke:var(--color-red-800);}");
-  assertRule("stroke-color:$x", ".stroke-color\\:\\$x{stroke:var(--x);}");
-  assertRule("stroke-color:[#abc]", ".stroke-color\\:\\[\\#abc\\]{stroke:#abc;}");
-  assertRule("stroke-color:[url(#g)]", ".stroke-color\\:\\[url\\(\\#g\\)\\]{stroke:url(#g);}");
+  assertRule("stroke-width:-1", "");
+  assertRule("stroke-width:1/-2", "");
+  assertRule("stroke-color:red-800", ".stroke-color\\:red-800{stroke-color:var(--color-red-800);}");
+  assertRule("stroke-color:$x", ".stroke-color\\:\\$x{stroke-color:var(--x);}");
+  assertRule("stroke-color:[#abc]", ".stroke-color\\:\\[\\#abc\\]{stroke-color:#abc;}");
+  assertRule("stroke-color:[url(#g)]", "");
 });
 
 describe("stroke-dasharray / stroke-dashoffset (standard names)", () => {
-  assertRule("stroke-dasharray:4", ".stroke-dasharray\\:4{stroke-dasharray:4;}");
+  assertRule("stroke-dasharray:4", ".stroke-dasharray\\:4{stroke-dasharray:4px;}");
+  assertRule("stroke-dasharray:+4", ".stroke-dasharray\\:\\+4{stroke-dasharray:+4px;}");
+  assertRule("stroke-dasharray:1e2", ".stroke-dasharray\\:1e2{stroke-dasharray:1e2px;}");
+  assertRule("stroke-dasharray:+.5", ".stroke-dasharray\\:\\+\\.5{stroke-dasharray:+.5px;}");
+  assertRule("stroke-dasharray:1Q", ".stroke-dasharray\\:1Q{stroke-dasharray:1Q;}");
   assertRule("stroke-dasharray:none", ".stroke-dasharray\\:none{stroke-dasharray:none;}");
-  assertRule("stroke-dasharray:[4_2]", ".stroke-dasharray\\:\\[4_2\\]{stroke-dasharray:4 2;}");
+  assertRule("stroke-dasharray:[4px_2px]", ".stroke-dasharray\\:\\[4px_2px\\]{stroke-dasharray:4px 2px;}");
+  assertRule("stroke-dasharray:[4_2]", "");
+  assertRule("stroke-dasharray:[-4_2]", "");
+  assertRule("stroke-dasharray:[4_-2]", "");
+  assertRule("stroke-dasharray:[var(--dasharray)]", ".stroke-dasharray\\:\\[var\\(--dasharray\\)\\]{stroke-dasharray:var(--dasharray);}");
+  assertRule("stroke-dasharray:[calc(2px)]", ".stroke-dasharray\\:\\[calc\\(2px\\)\\]{stroke-dasharray:calc(2px);}");
+  assertRule("stroke-dasharray:[calc(2)]", "");
   assertRule("stroke-dasharray:$x", ".stroke-dasharray\\:\\$x{stroke-dasharray:var(--x);}");
+  assertRule("stroke-dasharray:-4", "");
 
   assertRule("stroke-dashoffset:2", ".stroke-dashoffset\\:2{stroke-dashoffset:2px;}");
+  assertRule("stroke-dashoffset:+2", ".stroke-dashoffset\\:\\+2{stroke-dashoffset:+2px;}");
+  assertRule("stroke-dashoffset:1e2", ".stroke-dashoffset\\:1e2{stroke-dashoffset:1e2px;}");
+  assertRule("stroke-dashoffset:+2px", ".stroke-dashoffset\\:\\+2px{stroke-dashoffset:+2px;}");
+  assertRule("stroke-dashoffset:1e2px", ".stroke-dashoffset\\:1e2px{stroke-dashoffset:1e2px;}");
+  assertRule("stroke-dashoffset:1Q", ".stroke-dashoffset\\:1Q{stroke-dashoffset:1Q;}");
+  assertRule("stroke-dashoffset:-2", ".stroke-dashoffset\\:-2{stroke-dashoffset:-2px;}");
   assertRule("stroke-dashoffset:[2px]", ".stroke-dashoffset\\:\\[2px\\]{stroke-dashoffset:2px;}");
   assertRule("stroke-dashoffset:$x", ".stroke-dashoffset\\:\\$x{stroke-dashoffset:var(--x);}");
 
@@ -85,8 +261,11 @@ describe("stroke-linecap / stroke-linejoin (standard names + values)", () => {
   assertRule("stroke-linecap:$x", ".stroke-linecap\\:\\$x{stroke-linecap:var(--x);}");
   assertRule("stroke-linejoin:miter", ".stroke-linejoin\\:miter{stroke-linejoin:miter;}");
   assertRule("stroke-linejoin:bevel", ".stroke-linejoin\\:bevel{stroke-linejoin:bevel;}");
-  assertRule("stroke-linejoin:miter-clip", ".stroke-linejoin\\:miter-clip{stroke-linejoin:miter-clip;}");
+  assertRule("stroke-linejoin:crop", ".stroke-linejoin\\:crop{stroke-linejoin:crop;}");
   assertRule("stroke-linejoin:arcs", ".stroke-linejoin\\:arcs{stroke-linejoin:arcs;}");
+  assertRule("stroke-linejoin:fallback", ".stroke-linejoin\\:fallback{stroke-linejoin:fallback;}");
+  assertRule("stroke-linejoin:[miter_round]", ".stroke-linejoin\\:\\[miter_round\\]{stroke-linejoin:miter round;}");
+  assertRule("stroke-linejoin:miter-clip", "");
   assertRule("stroke-linejoin:$x", ".stroke-linejoin\\:\\$x{stroke-linejoin:var(--x);}");
 
   assertRule("stroke-cap:round", "");
@@ -103,41 +282,19 @@ describe("W3C: global keywords", () => {
 
 describe("fill-opacity / stroke-opacity", () => {
   assertRule("fill-opacity:0.5", ".fill-opacity\\:0\\.5{fill-opacity:0.5;}");
+  assertRule("fill-opacity:+.5", ".fill-opacity\\:\\+\\.5{fill-opacity:+.5;}");
+  assertRule("fill-opacity:-.5", ".fill-opacity\\:-\\.5{fill-opacity:-.5;}");
+  assertRule("fill-opacity:1e-1", ".fill-opacity\\:1e-1{fill-opacity:1e-1;}");
+  assertRule("fill-opacity:-1e-1", ".fill-opacity\\:-1e-1{fill-opacity:-1e-1;}");
   assertRule("fill-opacity:50", ".fill-opacity\\:50{fill-opacity:50%;}");
   assertRule("fill-opacity:[var(--o)]", ".fill-opacity\\:\\[var\\(--o\\)\\]{fill-opacity:var(--o);}");
   assertRule("fill-opacity:$x", ".fill-opacity\\:\\$x{fill-opacity:var(--x);}");
   assertRule("stroke-opacity:0.25", ".stroke-opacity\\:0\\.25{stroke-opacity:0.25;}");
+  assertRule("stroke-opacity:-.25", ".stroke-opacity\\:-\\.25{stroke-opacity:-.25;}");
+  assertRule("stroke-opacity:-1e-1", ".stroke-opacity\\:-1e-1{stroke-opacity:-1e-1;}");
+  assertRule("stroke-opacity:+50", ".stroke-opacity\\:\\+50{stroke-opacity:+50%;}");
+  assertRule("stroke-opacity:1e2", ".stroke-opacity\\:1e2{stroke-opacity:1e2;}");
   assertRule("stroke-opacity:75", ".stroke-opacity\\:75{stroke-opacity:75%;}");
-});
-
-describe("filter effects presentation attributes", () => {
-  assertRule("color-interpolation-filters:auto", ".color-interpolation-filters\\:auto{color-interpolation-filters:auto;}");
-  assertRule("color-interpolation-filters:sRGB", ".color-interpolation-filters\\:sRGB{color-interpolation-filters:sRGB;}");
-  assertRule("color-interpolation-filters:linearRGB", ".color-interpolation-filters\\:linearRGB{color-interpolation-filters:linearRGB;}");
-  assertRule("color-interpolation-filters:inherit", ".color-interpolation-filters\\:inherit{color-interpolation-filters:inherit;}");
-  assertRule("color-interpolation-filters:$space", ".color-interpolation-filters\\:\\$space{color-interpolation-filters:var(--space);}");
-  assertRule("color-interpolation-filters:[linearRGB]", ".color-interpolation-filters\\:\\[linearRGB\\]{color-interpolation-filters:linearRGB;}");
-  assertRule("color-interpolation-filters:lab", "");
-
-  assertRule("flood-color:red-800", ".flood-color\\:red-800{flood-color:var(--color-red-800);}");
-  assertRule("flood-color:#38bdf8", ".flood-color\\:\\#38bdf8{flood-color:#38bdf8;}");
-  assertRule("flood-color:rgb(0,0,0)", ".flood-color\\:rgb\\(0\\,0\\,0\\){flood-color:rgb(0,0,0);}");
-  assertRule("flood-color:red-800/40", ".flood-color\\:red-800\\/40{flood-color:color-mix(in oklab, var(--color-red-800) 40%, transparent);}");
-  assertRule("flood-color:[oklch(70%_0.2_250)]", ".flood-color\\:\\[oklch\\(70\\%_0\\.2_250\\)\\]{flood-color:oklch(70% 0.2 250);}");
-  assertRule("flood-color:$flood", ".flood-color\\:\\$flood{flood-color:var(--flood);}");
-  assertRule("flood-color:inherit", ".flood-color\\:inherit{flood-color:inherit;}");
-
-  assertRule("flood-opacity:0.5", ".flood-opacity\\:0\\.5{flood-opacity:0.5;}");
-  assertRule("flood-opacity:50", ".flood-opacity\\:50{flood-opacity:50%;}");
-  assertRule("flood-opacity:[1]", ".flood-opacity\\:\\[1\\]{flood-opacity:1;}");
-  assertRule("flood-opacity:$flood-opacity", ".flood-opacity\\:\\$flood-opacity{flood-opacity:var(--flood-opacity);}");
-  assertRule("flood-opacity:inherit", ".flood-opacity\\:inherit{flood-opacity:inherit;}");
-
-  assertRule("lighting-color:white", ".lighting-color\\:white{lighting-color:white;}");
-  assertRule("lighting-color:amber-300", ".lighting-color\\:amber-300{lighting-color:var(--color-amber-300);}");
-  assertRule("lighting-color:#fff/70", ".lighting-color\\:\\#fff\\/70{lighting-color:color-mix(in oklab, #fff 70%, transparent);}");
-  assertRule("lighting-color:[color(display-p3_1_0.8_0.2)]", ".lighting-color\\:\\[color\\(display-p3_1_0\\.8_0\\.2\\)\\]{lighting-color:color(display-p3 1 0.8 0.2);}");
-  assertRule("lighting-color:$light", ".lighting-color\\:\\$light{lighting-color:var(--light);}");
 });
 
 describe("fill-rule / clip-rule / paint-order / stroke-miterlimit", () => {
@@ -155,7 +312,14 @@ describe("fill-rule / clip-rule / paint-order / stroke-miterlimit", () => {
   assertRule("paint-order:[stroke_fill]", ".paint-order\\:\\[stroke_fill\\]{paint-order:stroke fill;}");
 
   assertRule("stroke-miterlimit:4", ".stroke-miterlimit\\:4{stroke-miterlimit:4;}");
+  assertRule("stroke-miterlimit:1", ".stroke-miterlimit\\:1{stroke-miterlimit:1;}");
+  assertRule("stroke-miterlimit:+2", ".stroke-miterlimit\\:\\+2{stroke-miterlimit:+2;}");
+  assertRule("stroke-miterlimit:1e2", ".stroke-miterlimit\\:1e2{stroke-miterlimit:1e2;}");
+  assertRule("stroke-miterlimit:0.5", "");
+  assertRule("stroke-miterlimit:-1", "");
   assertRule("stroke-miterlimit:[2.5]", ".stroke-miterlimit\\:\\[2\\.5\\]{stroke-miterlimit:2.5;}");
+  assertRule("stroke-miterlimit:[.5]", "");
+  assertRule("stroke-miterlimit:[var(--miterlimit)]", ".stroke-miterlimit\\:\\[var\\(--miterlimit\\)\\]{stroke-miterlimit:var(--miterlimit);}");
   assertRule("stroke-miterlimit:inherit", ".stroke-miterlimit\\:inherit{stroke-miterlimit:inherit;}");
 });
 
@@ -195,11 +359,6 @@ describe("merge behavior", () => {
   assertMerge(["stroke-linejoin:miter", "stroke-linejoin:bevel"], "stroke-linejoin:bevel");
   assertMerge(["fill-opacity:50", "fill-opacity:75"], "fill-opacity:75");
   assertMerge(["stroke-opacity:0.25", "stroke-opacity:75"], "stroke-opacity:75");
-  assertMerge(["color-interpolation-filters:auto", "color-interpolation-filters:sRGB"], "color-interpolation-filters:sRGB");
-  assertMerge(["flood-color:red-800", "flood-color:blue-800"], "flood-color:blue-800");
-  assertMerge(["flood-opacity:0.5", "flood-opacity:75"], "flood-opacity:75");
-  assertMerge(["lighting-color:white", "lighting-color:amber-300"], "lighting-color:amber-300");
-  assertMerge(["flood-color:red-800", "lighting-color:amber-300"], "flood-color:red-800 lighting-color:amber-300");
   assertMerge(["fill-rule:nonzero", "fill-rule:evenodd"], "fill-rule:evenodd");
   assertMerge(["clip-rule:evenodd", "clip-rule:nonzero"], "clip-rule:nonzero");
   assertMerge(["paint-order:normal", "paint-order:stroke"], "paint-order:stroke");

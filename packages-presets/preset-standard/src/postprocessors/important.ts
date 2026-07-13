@@ -1,4 +1,4 @@
-import type { Postprocessor } from "@teacss/core";
+import { type Postprocessor, VirtualKey } from "@teacss/core";
 import type { PresetStandardOptions } from "../types";
 
 /**
@@ -15,8 +15,9 @@ export function postprocessImportant({ important }: PresetStandardOptions): Post
 
   return [
     (util) => {
+      if (util.selector.startsWith("@property ")) return;
       util.entries.forEach((entry) => {
-        if (entry[1] != null && !String(entry[1]).endsWith("!important")) entry[1] += " !important";
+        if (entry[0] !== VirtualKey && entry[1] != null && !String(entry[1]).endsWith("!important")) entry[1] += " !important";
       });
     },
   ];

@@ -4,6 +4,15 @@ import { assertMerge, assertRule } from "../../tests/testers";
 describe("opacity (规范名,删 op)", () => {
   assertRule("opacity:50", ".opacity\\:50{opacity:50%;}");
   assertRule("opacity:.5", ".opacity\\:\\.5{opacity:.5;}");
+  assertRule("opacity:+.5", ".opacity\\:\\+\\.5{opacity:+.5;}");
+  assertRule("opacity:1e-1", ".opacity\\:1e-1{opacity:1e-1;}");
+  assertRule("opacity:+50", ".opacity\\:\\+50{opacity:+50%;}");
+  assertRule("opacity:1e2", ".opacity\\:1e2{opacity:1e2;}");
+  assertRule("opacity:-.5", ".opacity\\:-\\.5{opacity:-.5;}");
+  assertRule("opacity:-1e-1", ".opacity\\:-1e-1{opacity:-1e-1;}");
+  assertRule("opacity:-50", ".opacity\\:-50{opacity:-50%;}");
+  assertRule("opacity:-10%", ".opacity\\:-10\\%{opacity:-10%;}");
+  assertRule("opacity:1.5", ".opacity\\:1\\.5{opacity:1.5;}");
   assertRule("opacity:50%", ".opacity\\:50\\%{opacity:50%;}");
   assertRule("opacity:[0.5]", ".opacity\\:\\[0\\.5\\]{opacity:0.5;}");
   assertRule("opacity:$x", ".opacity\\:\\$x{opacity:var(--x);}");
@@ -16,6 +25,7 @@ describe("mix-blend-mode", () => {
   assertRule("mix-blend-mode:multiply", ".mix-blend-mode\\:multiply{mix-blend-mode:multiply;}");
   assertRule("mix-blend-mode:normal", ".mix-blend-mode\\:normal{mix-blend-mode:normal;}");
   assertRule("mix-blend-mode:plus-lighter", ".mix-blend-mode\\:plus-lighter{mix-blend-mode:plus-lighter;}");
+  assertRule("mix-blend-mode:plus-darker", "");
 
   assertRule("mix-blend-mode:[multiply]", ".mix-blend-mode\\:\\[multiply\\]{mix-blend-mode:multiply;}");
   assertRule("mix-blend-mode:$x", ".mix-blend-mode\\:\\$x{mix-blend-mode:var(--x);}");
@@ -37,6 +47,7 @@ describe("background-blend-mode", () => {
   assertRule("bg-blend-mode:normal", ".bg-blend-mode\\:normal{background-blend-mode:normal;}");
   assertRule("bg-blend-mode:multiply", ".bg-blend-mode\\:multiply{background-blend-mode:multiply;}");
   assertRule("bg-blend-mode:luminosity", ".bg-blend-mode\\:luminosity{background-blend-mode:luminosity;}");
+  assertRule("bg-blend-mode:plus-lighter", ".bg-blend-mode\\:plus-lighter{background-blend-mode:plus-lighter;}");
 
   assertRule("bg-blend-mode:[multiply]", ".bg-blend-mode\\:\\[multiply\\]{background-blend-mode:multiply;}");
   assertRule("bg-blend-mode:$x", ".bg-blend-mode\\:\\$x{background-blend-mode:var(--x);}");

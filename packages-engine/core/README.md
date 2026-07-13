@@ -36,6 +36,14 @@ bun add @teacss/merge
 import { createMerger } from "@teacss/merge";
 ```
 
+## Preflight context
+
+Preset preflights receive the generator and theme through their `getCSS(context)`
+callback. `context.generated` additionally exposes the utilities produced by the
+current `generate()` call after postprocessing, including cache hits and excluding
+preflights. Demand-driven preflights can inspect this read-only list without
+sharing mutable state across generation calls.
+
 ## Status
 
 Pre-1.0. Public engine APIs may change before the stable release.

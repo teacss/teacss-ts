@@ -10,7 +10,9 @@ type ContextRow = GeneratedGuidanceRow;
 
 const contextTable = { ...tables.bases, ...tables.publishing, ...tables.wrapping, ...tables.graphics, ...tables.overflows } as GeneratedVocabTable;
 const alphaShapeMaskUrl = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' fill='black' fill-opacity='.12'/%3E%3Ccircle cx='56' cy='62' r='48' fill='black' fill-opacity='.52'/%3E%3Ccircle cx='76' cy='58' r='31' fill='black'/%3E%3C/svg%3E";
-const photo = "https://images.unsplash.com/photo-1518791841217-8f162f1e1131?w=320&q=70";
+const photo =
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='120' viewBox='0 0 240 120'%3E%3Crect width='120' height='60' fill='%23f59e0b'/%3E%3Crect x='120' width='120' height='60' fill='%230ea5e9'/%3E%3Crect y='60' width='120' height='60' fill='%2314b8a6'/%3E%3Crect x='120' y='60' width='120' height='60' fill='%237c3aed'/%3E%3Ccircle cx='24' cy='24' r='13' fill='white'/%3E%3Cpath d='M216 96l-18-10v20z' fill='white'/%3E%3C/svg%3E";
+const smallPhoto = photo.replace("width='240' height='120'", "width='48' height='24'");
 const sampleText = "one two three four five six seven eight nine ten eleven twelve thirteen fourteen";
 const frameClassName = "outline outline-width:1 outline-color:[color-mix(in_oklab,currentColor_13%,transparent)] bg-color:[color-mix(in_oklab,currentColor_3%,transparent)] p:2x";
 const boxClassName = "bg-color:[#0f766e] text-color:white p-y:[6px] p-x:[10px]";
@@ -88,17 +90,20 @@ function objectFitGuidance(value: string) {
   if (value === "contain") return "Fits the whole image inside the box while preserving aspect ratio.";
   if (value === "fill") return "Stretches the image to the box, even if that changes its aspect ratio.";
   if (value === "none") return "Keeps the image's intrinsic size inside the box.";
+  if (value === "[cover_scale-down]") return "Uses cover sizing, then prevents the image from being enlarged beyond its natural size.";
   return "Chooses none or contain, whichever produces the smaller rendered image.";
 }
 
 function objectPositionGuidance(value: string) {
   if (value === "center") return "Centers the replaced content inside its box.";
+  if (value === "[25%_75%]") return "Places the 25% point of the image at 25% horizontally and the 75% point at 75% vertically.";
   return `Anchors the replaced content to the ${value.replace("-", " ")} of the box.`;
 }
 
 function aspectRatioGuidance(value: string) {
   if (value === "auto") return "Uses the element's natural ratio, or no preferred ratio when it has none.";
   if (value === "square") return "Locks the box to a 1:1 ratio.";
+  if (value === "[auto_16/9]") return "Uses the natural ratio for replaced content and a 16:9 preferred ratio until that ratio is available.";
   return "Locks the box to a 16:9 video ratio.";
 }
 
@@ -229,10 +234,10 @@ function RoundDisplayShell({ className, children }: { className: string; childre
   );
 }
 
-function FigureImage({ className, caption }: { className: string; caption: string }) {
+function FigureImage({ className, caption, intrinsicFixture, src = photo }: { className: string; caption: string; intrinsicFixture?: string; src?: string }) {
   return (
     <figure className="m:0 text-align:center">
-      <img className={`${className} d:block w:[108px] h:[72px] bg-color:[color-mix(in_oklab,currentColor_6%,transparent)]`} src={photo} alt="" width="108" height="72" />
+      <img className={`${className} d:block w:[108px] h:[72px] bg-color:[color-mix(in_oklab,currentColor_6%,transparent)]`} src={src} alt="" width="108" height="72" data-intrinsic-fixture={intrinsicFixture} />
       <figcaption className="font-size:[11px] m-t:[3px]">{caption}</figcaption>
     </figure>
   );
@@ -1142,7 +1147,8 @@ export function OverflowClipMarginDemo() {
 export function ObjectFitDemo() {
   const rows = rowsFor("object-fit", objectFitGuidance);
   return (
-    <GuidedContextDemo title="object-fit" intro="Sizes replaced content, such as images or videos, inside a fixed box." note="Use cover for crop-to-fill thumbnails, contain when the whole image must stay visible, and fill only when distortion is acceptable." rows={rows}>
+    <GuidedContextDemo title="object-fit" intro="Sizes replaced content, such as images or videos, inside a fixed box." note="Use cover for crop-to-fill thumbnails, contain when the whole image must stay visible, and add scale-down when the chosen mode must not enlarge the source." rows={rows}>
+      <BrowserGatedCssNote property="object-fit" value="cover scale-down" effect="the current combined cover-without-upscaling behavior" />
       <div className={demoSampleGridClassName}>
         <LabeledSample label="object-fit:contain">
           <FigureImage className="object-fit:contain" caption="contain" />
@@ -1159,6 +1165,9 @@ export function ObjectFitDemo() {
         <LabeledSample label="object-fit:scale-down">
           <FigureImage className="object-fit:scale-down" caption="scale-down" />
         </LabeledSample>
+        <LabeledSample label="object-fit:[cover_scale-down]">
+          <FigureImage className="object-fit:[cover_scale-down]" caption="cover + scale-down (48×24 source)" src={smallPhoto} intrinsicFixture="48x24" />
+        </LabeledSample>
       </div>
     </GuidedContextDemo>
   );
@@ -1167,34 +1176,37 @@ export function ObjectFitDemo() {
 export function ObjectPositionDemo() {
   const rows = rowsFor("object-position", objectPositionGuidance);
   return (
-    <GuidedContextDemo title="object-position" intro="Moves replaced content inside its box after object-fit has sized it." note="Most useful with object-fit:cover, where part of the image is cropped and the focal area matters." rows={rows}>
+    <GuidedContextDemo title="object-position" intro="Moves replaced content inside its box after object-fit has sized it." note="These samples use an oversized local fixture with object-fit:none, so both axes crop and every position is visibly distinct without a network request." rows={rows}>
       <div className={demoSampleGridClassName}>
         <LabeledSample label="object-position:top">
-          <FigureImage className="object-fit:cover object-position:top" caption="top" />
+          <FigureImage className="object-fit:none object-position:top" caption="top" />
         </LabeledSample>
         <LabeledSample label="object-position:bottom">
-          <FigureImage className="object-fit:cover object-position:bottom" caption="bottom" />
+          <FigureImage className="object-fit:none object-position:bottom" caption="bottom" />
         </LabeledSample>
         <LabeledSample label="object-position:left">
-          <FigureImage className="object-fit:cover object-position:left" caption="left" />
+          <FigureImage className="object-fit:none object-position:left" caption="left" />
         </LabeledSample>
         <LabeledSample label="object-position:right">
-          <FigureImage className="object-fit:cover object-position:right" caption="right" />
+          <FigureImage className="object-fit:none object-position:right" caption="right" />
         </LabeledSample>
         <LabeledSample label="object-position:center">
-          <FigureImage className="object-fit:cover object-position:center" caption="center" />
+          <FigureImage className="object-fit:none object-position:center" caption="center" />
         </LabeledSample>
         <LabeledSample label="object-position:top-left">
-          <FigureImage className="object-fit:cover object-position:top-left" caption="top-left" />
+          <FigureImage className="object-fit:none object-position:top-left" caption="top-left" />
         </LabeledSample>
         <LabeledSample label="object-position:top-right">
-          <FigureImage className="object-fit:cover object-position:top-right" caption="top-right" />
+          <FigureImage className="object-fit:none object-position:top-right" caption="top-right" />
         </LabeledSample>
         <LabeledSample label="object-position:bottom-left">
-          <FigureImage className="object-fit:cover object-position:bottom-left" caption="bottom-left" />
+          <FigureImage className="object-fit:none object-position:bottom-left" caption="bottom-left" />
         </LabeledSample>
         <LabeledSample label="object-position:bottom-right">
-          <FigureImage className="object-fit:cover object-position:bottom-right" caption="bottom-right" />
+          <FigureImage className="object-fit:none object-position:bottom-right" caption="bottom-right" />
+        </LabeledSample>
+        <LabeledSample label="object-position:[25%_75%]">
+          <FigureImage className="object-fit:none object-position:[25%_75%]" caption="25% / 75%" />
         </LabeledSample>
       </div>
     </GuidedContextDemo>
@@ -1214,6 +1226,12 @@ export function AspectRatioDemo() {
         </LabeledSample>
         <LabeledSample label="aspect-ratio:video">
           <div className={`aspect-ratio:video ${boxClassName} w:[128px] d:grid place-items:center`}>16:9</div>
+        </LabeledSample>
+        <LabeledSample label="aspect-ratio:[auto_16/9]">
+          <figure className="m:0 text-align:center">
+            <img className="aspect-ratio:[auto_16/9] d:block w:[128px] h:auto object-fit:cover bg-color:[color-mix(in_oklab,currentColor_6%,transparent)]" src={photo} alt="" data-aspect-ratio-natural-source="240x120" />
+            <figcaption className="font-size:[11px] m-t:[3px]">16:9 fallback; natural 2:1 after load</figcaption>
+          </figure>
         </LabeledSample>
       </div>
     </GuidedContextDemo>

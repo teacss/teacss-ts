@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { w3cPropertyCoverageGroups, w3cPropertyCoverageSummary } from "./w3cPropertyCoverage";
+import { type W3cPropertyCoverageGroup, w3cPropertyCoverageGroups, w3cPropertyCoverageSummary } from "./w3cPropertyCoverage";
 
 describe("W3C display coverage", () => {
   it("uses the public d: prefix", () => {
@@ -8,6 +8,71 @@ describe("W3C display coverage", () => {
     expect(display?.syntax).toEqual(["d:"]);
     expect(display?.note.includes("`d:`")).toEqual(true);
     expect(display?.note.includes("`display:`")).toEqual(false);
+  });
+});
+
+describe("current visual-effects specification links", () => {
+  const groups: readonly W3cPropertyCoverageGroup[] = w3cPropertyCoverageGroups;
+  const row = (property: string) => groups.flatMap((group) => group.rows).find((candidate) => candidate.property === property);
+
+  it("points the reviewed compositing, shadow, and stroke rows at their current drafts", () => {
+    expect(w3cPropertyCoverageGroups.find((group) => group.module === "compositing-2")?.rows.map((candidate) => candidate.property)).toEqual(["background-blend-mode", "isolation", "mix-blend-mode"]);
+    expect(row("background-blend-mode")?.url).toEqual("https://drafts.csswg.org/compositing-2/#propdef-background-blend-mode");
+    expect(row("isolation")?.url).toEqual("https://drafts.csswg.org/compositing-2/#propdef-isolation");
+    expect(row("mix-blend-mode")?.url).toEqual("https://drafts.csswg.org/compositing-2/#propdef-mix-blend-mode");
+    expect(row("text-shadow")?.url).toEqual("https://drafts.csswg.org/css-text-decor-4/#propdef-text-shadow");
+    expect(row("stroke-linejoin")?.url).toEqual("https://drafts.csswg.org/fill-stroke/#propdef-stroke-linejoin");
+    expect(row("stroke-miterlimit")?.url).toEqual("https://drafts.csswg.org/fill-stroke/#propdef-stroke-miterlimit");
+    expect(row("stroke-width")?.url).toEqual("https://drafts.csswg.org/fill-stroke/#propdef-stroke-width");
+  });
+
+  it("uses current editor drafts for motion paths and the Level 2 view-transition name", () => {
+    expect(row("offset-anchor")?.url).toEqual("https://drafts.csswg.org/motion-1/#propdef-offset-anchor");
+    expect(row("offset-anchor")?.w3cStatus).toEqual("ED");
+    expect(row("offset-distance")?.url).toEqual("https://drafts.csswg.org/motion-1/#propdef-offset-distance");
+    expect(row("offset-distance")?.w3cStatus).toEqual("ED");
+    expect(row("offset-path")?.url).toEqual("https://drafts.csswg.org/motion-1/#propdef-offset-path");
+    expect(row("offset-path")?.w3cStatus).toEqual("ED");
+    expect(row("offset-position")?.url).toEqual("https://drafts.csswg.org/motion-1/#propdef-offset-position");
+    expect(row("offset-position")?.w3cStatus).toEqual("ED");
+    expect(row("offset-rotate")?.url).toEqual("https://drafts.csswg.org/motion-1/#propdef-offset-rotate");
+    expect(row("offset-rotate")?.w3cStatus).toEqual("ED");
+    expect(row("offset-rotate")?.note.includes("current Editor's Draft")).toEqual(true);
+
+    expect(row("view-transition-name")?.url).toEqual("https://drafts.csswg.org/css-view-transitions-2/#propdef-view-transition-name");
+    expect(row("view-transition-name")?.w3cStatus).toEqual("ED");
+    expect(row("view-transition-name")?.note.includes("Level 2 Editor's Draft")).toEqual(true);
+    expect(row("view-transition-name")?.note.includes("`auto`")).toEqual(true);
+    expect(row("view-transition-name")?.note.includes("browser-gated")).toEqual(true);
+  });
+
+  it("records the current optional image-orientation contract", () => {
+    expect(row("image-orientation")?.url).toEqual("https://drafts.csswg.org/css-images-3/#propdef-image-orientation");
+    expect(row("image-orientation")?.w3cStatus).toEqual("ED");
+    expect(row("image-orientation")?.note.includes("optional and at-risk")).toEqual(true);
+    expect(row("image-orientation")?.note.includes("angle and `flip`")).toEqual(true);
+    expect(row("image-orientation")?.note.includes("deprecated and optional")).toEqual(true);
+    expect(row("image-orientation")?.note.includes("content images")).toEqual(true);
+    expect(row("image-orientation")?.note.includes("decorative images continue to behave as `from-image`")).toEqual(true);
+    expect(row("image-orientation")?.note.includes("browser-gates")).toEqual(true);
+  });
+
+  it("limits unsupported Fill and Stroke rows to the remaining image-layer and geometry surface", () => {
+    expect(row("fill-break")?.note.includes("`fill-color:` and `stroke-color:` color-component longhands")).toEqual(true);
+    expect(row("fill-image")?.note.includes("remaining image-layer and geometry longhands")).toEqual(true);
+    expect(row("fill-origin")?.note.includes("remaining image-layer and geometry longhands")).toEqual(true);
+    expect(row("fill-position")?.note.includes("remaining image-layer and geometry longhands")).toEqual(true);
+    expect(row("fill-repeat")?.note.includes("remaining image-layer and geometry longhands")).toEqual(true);
+    expect(row("fill-size")?.note.includes("remaining image-layer and geometry longhands")).toEqual(true);
+    expect(row("stroke-align")?.note.includes("`fill-color:` and `stroke-color:` color-component longhands")).toEqual(true);
+    expect(row("stroke-break")?.note.includes("remaining image-layer and geometry longhands")).toEqual(true);
+    expect(row("stroke-dash-corner")?.note.includes("remaining image-layer and geometry longhands")).toEqual(true);
+    expect(row("stroke-dash-justify")?.note.includes("remaining image-layer and geometry longhands")).toEqual(true);
+    expect(row("stroke-image")?.note.includes("remaining image-layer and geometry longhands")).toEqual(true);
+    expect(row("stroke-origin")?.note.includes("remaining image-layer and geometry longhands")).toEqual(true);
+    expect(row("stroke-position")?.note.includes("remaining image-layer and geometry longhands")).toEqual(true);
+    expect(row("stroke-repeat")?.note.includes("remaining image-layer and geometry longhands")).toEqual(true);
+    expect(row("stroke-size")?.note.includes("remaining image-layer and geometry longhands")).toEqual(true);
   });
 });
 
@@ -193,6 +258,14 @@ describe("W3C coverage statistics", () => {
 });
 
 describe("W3C properties without current Chromium support", () => {
+  it("keeps retained draft visual properties honest about capability-dependent effects", () => {
+    const row = (module: string, property: string) => w3cPropertyCoverageGroups.find((group) => group.module === module)?.rows.find((candidate) => candidate.property === property);
+
+    expect(row("css-color-hdr-1", "dynamic-range-limit")?.note.includes("requires an HDR display and HDR-capable rendering path")).toEqual(true);
+    expect(row("css-images-4", "image-resolution")?.note.includes("checks `CSS.supports`")).toEqual(true);
+    expect(row("css-images-4", "image-resolution")?.note.includes("browser-gated")).toEqual(true);
+  });
+
   it("marks removed TeaCSS rules as Not provided", () => {
     const row = (module: string, property: string) => w3cPropertyCoverageGroups.find((group) => group.module === module)?.rows.find((candidate) => candidate.property === property);
 

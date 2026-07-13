@@ -60,6 +60,7 @@ const borderShapeValues = [...c.borderShapeValues, "[circle(50%)]", "[circle(50%
 
 // Opacity / filter percents are continuous; enumerate a finite representative ramp.
 const percentRamp = ["0", "5", "10", "20", "25", "30", "40", "50", "60", "70", "75", "80", "90", "95", "100"];
+const filterPercentRamp = [...percentRamp, "125", "150", "200"];
 const animationNames = Object.keys(animation.keyframes);
 const timingValues = [...c.easingKeywords, ...Object.keys(timing), "[cubic-bezier(.2,0,.1,1)]", "[steps(4,end)]", "$timing", ...c.globalKeywords] as const;
 const animationRangeNames = ["normal", "cover", "contain", "entry", "exit", "entry-crossing", "exit-crossing", "scroll"] as const;
@@ -588,13 +589,13 @@ export const categories: Record<string, VocabGroup[]> = {
 
   shadows: [
     { property: "shadow-color", prefixes: ["shadow-color"], values: colorValues },
-    { property: "box-shadow", prefixes: ["box-shadow"], values: c.boxShadowSizeValues },
+    { property: "box-shadow", prefixes: ["box-shadow"], values: [...c.boxShadowSizeValues, "px", "[0_6px_18px_#0003]", "$shadow", ...c.globalKeywords] },
     { property: "box-shadow-color", prefixes: ["box-shadow-color"], values: boxShadowColorValues },
     { property: "box-shadow-offset", prefixes: ["box-shadow-offset"], values: boxShadowOffsetValues },
     { property: "box-shadow-blur", prefixes: ["box-shadow-blur"], values: boxShadowBlurValues },
     { property: "box-shadow-spread", prefixes: ["box-shadow-spread"], values: boxShadowSpreadValues },
     { property: "box-shadow-position", prefixes: ["box-shadow-position"], values: boxShadowPositionValues },
-    { property: "inset-shadow", prefixes: ["inset-shadow"], values: ["none", "1x", "2x", "3x"] },
+    { property: "inset-shadow", prefixes: ["inset-shadow"], values: ["none", "px", "1x", "2x", "3x", "[inset_0_2px_4px_#0003]", "$insetShadow", ...c.globalKeywords] },
     { property: "inset-shadow-color", prefixes: ["inset-shadow-color"], values: colorValues },
     { property: "ring", bare: true, prefixes: [], values: ["ring"] },
     { property: "ring-width", prefixes: ["ring-width"], values: c.borderWidthValues },
@@ -604,16 +605,16 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "inset-ring", bare: true, prefixes: [], values: ["inset-ring"] },
     { property: "inset-ring-width", prefixes: ["inset-ring-width"], values: c.borderWidthValues },
     { property: "inset-ring-color", prefixes: ["inset-ring-color"], values: colorValues },
-    { property: "text-shadow", prefixes: ["text-shadow"], values: ["none", "1x", "2x", "3x", "4x", "5x"] },
+    { property: "text-shadow", prefixes: ["text-shadow"], values: ["none", "1x", "2x", "3x", "4x", "5x", "[0_1px_2px_#0003]", "[0_1px_2px_3px_red_inset]", "$textShadow", ...c.globalKeywords] },
     { property: "text-shadow-color", prefixes: ["text-shadow-color"], values: colorValues },
   ],
 
   graphics: [
-    { property: "aspect-ratio", prefixes: ["aspect-ratio"], values: c.aspectValues },
-    { property: "object-fit", prefixes: ["object-fit"], values: c.objectFitValues },
-    { property: "object-position", prefixes: ["object-position"], values: c.objectPositionValues },
+    { property: "aspect-ratio", prefixes: ["aspect-ratio"], values: [...c.aspectValues, "[auto_16/9]"] },
+    { property: "object-fit", prefixes: ["object-fit"], values: [...c.objectFitValues, "[cover_scale-down]"] },
+    { property: "object-position", prefixes: ["object-position"], values: [...c.objectPositionValues, "[25%_75%]"] },
     { property: "image-orientation", prefixes: ["image-orientation"], values: c.imageOrientationValues },
-    { property: "will-change", prefixes: ["will-change"], values: c.willChangeValues },
+    { property: "will-change", prefixes: ["will-change"], values: [...c.willChangeValues, "[transform,opacity]"] },
     { property: "dynamic-range-limit", prefixes: ["dynamic-range-limit"], values: [...c.dynamicRangeLimitValues, "[dynamic-range-limit-mix(standard_40%,no-limit_60%)]"] },
     { property: "text-rendering", prefixes: ["text-rendering"], values: c.textRenderingValues },
     { property: "image-rendering", prefixes: ["image-rendering"], values: c.imageRenderingValues },
@@ -624,13 +625,13 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "fill-color", prefixes: ["fill-color"], values: colorValues },
     { property: "fill-opacity", prefixes: ["fill-opacity"], values: percentRamp },
     { property: "fill-rule", prefixes: ["fill-rule"], values: c.fillRuleValues },
-    { property: "stroke-color", prefixes: ["stroke-color"], values: colorValues },
-    { property: "stroke-width", prefixes: ["stroke-width"], values: c.strokeWidthValues },
+    { property: "stroke-color", prefixes: ["stroke-color"], values: [...colorValues, "[red,_blue]"] },
+    { property: "stroke-width", prefixes: ["stroke-width"], values: ["0", ...c.strokeWidthValues, "1/2", "[2px]", "[thin,_2px,_10%]", "$strokeWidth", ...c.globalKeywords] },
     { property: "stroke-opacity", prefixes: ["stroke-opacity"], values: percentRamp },
-    { property: "stroke-dasharray", prefixes: ["stroke-dasharray"], values: c.strokeArrayValues },
-    { property: "stroke-dashoffset", prefixes: ["stroke-dashoffset"], values: c.strokeOffsetValues },
+    { property: "stroke-dasharray", prefixes: ["stroke-dasharray"], values: ["none", ...c.strokeArrayValues, "[4px_2px]", "$dasharray", ...c.globalKeywords] },
+    { property: "stroke-dashoffset", prefixes: ["stroke-dashoffset"], values: ["0", "-2", ...c.strokeOffsetValues, "[2px]", "$dashoffset", ...c.globalKeywords] },
     { property: "stroke-linecap", prefixes: ["stroke-linecap"], values: c.strokeLinecapValues },
-    { property: "stroke-linejoin", prefixes: ["stroke-linejoin"], values: c.strokeLinejoinValues },
+    { property: "stroke-linejoin", prefixes: ["stroke-linejoin"], values: [...c.strokeLinejoinValues, "[miter_round]"] },
     { property: "stroke-miterlimit", prefixes: ["stroke-miterlimit"], values: ["1", "2", "4", "10"] },
     { property: "clip-rule", prefixes: ["clip-rule"], values: c.fillRuleValues },
     { property: "paint-order", prefixes: ["paint-order"], values: c.paintOrderValues },
@@ -641,27 +642,32 @@ export const categories: Record<string, VocabGroup[]> = {
 
   filters: [
     { property: "blur", prefixes: ["blur"], values: c.blurValues },
-    { property: "brightness", prefixes: ["brightness"], values: percentRamp },
-    { property: "contrast", prefixes: ["contrast"], values: percentRamp },
-    { property: "grayscale", prefixes: ["grayscale"], values: percentRamp },
-    { property: "invert", prefixes: ["invert"], values: percentRamp },
-    { property: "saturate", prefixes: ["saturate"], values: percentRamp },
-    { property: "sepia", prefixes: ["sepia"], values: percentRamp },
+    { property: "brightness", prefixes: ["brightness"], values: filterPercentRamp },
+    { property: "contrast", prefixes: ["contrast"], values: filterPercentRamp },
+    { property: "grayscale", prefixes: ["grayscale"], values: filterPercentRamp },
+    { property: "invert", prefixes: ["invert"], values: filterPercentRamp },
+    { property: "filter-opacity", prefixes: ["filter-opacity"], values: filterPercentRamp },
+    { property: "saturate", prefixes: ["saturate"], values: filterPercentRamp },
+    { property: "sepia", prefixes: ["sepia"], values: filterPercentRamp },
     { property: "hue-rotate", prefixes: ["hue-rotate"], values: ["0", "45", "90", "180", "270"] },
     { property: "drop-shadow", prefixes: ["drop-shadow"], values: c.dropShadowValues },
     { property: "filter", prefixes: ["filter"], values: c.filterValues },
     { property: "filter", bare: true, prefixes: [], values: ["filter"] },
     { property: "backdrop-blur", prefixes: ["backdrop-blur"], values: c.blurValues },
-    { property: "backdrop-brightness", prefixes: ["backdrop-brightness"], values: percentRamp },
-    { property: "backdrop-contrast", prefixes: ["backdrop-contrast"], values: percentRamp },
-    { property: "backdrop-grayscale", prefixes: ["backdrop-grayscale"], values: percentRamp },
-    { property: "backdrop-invert", prefixes: ["backdrop-invert"], values: percentRamp },
-    { property: "backdrop-saturate", prefixes: ["backdrop-saturate"], values: percentRamp },
-    { property: "backdrop-sepia", prefixes: ["backdrop-sepia"], values: percentRamp },
+    { property: "backdrop-brightness", prefixes: ["backdrop-brightness"], values: filterPercentRamp },
+    { property: "backdrop-contrast", prefixes: ["backdrop-contrast"], values: filterPercentRamp },
+    { property: "backdrop-grayscale", prefixes: ["backdrop-grayscale"], values: filterPercentRamp },
+    { property: "backdrop-invert", prefixes: ["backdrop-invert"], values: filterPercentRamp },
+    { property: "backdrop-saturate", prefixes: ["backdrop-saturate"], values: filterPercentRamp },
+    { property: "backdrop-sepia", prefixes: ["backdrop-sepia"], values: filterPercentRamp },
     { property: "backdrop-hue-rotate", prefixes: ["backdrop-hue-rotate"], values: ["0", "45", "90", "180", "270"] },
-    { property: "backdrop-opacity", prefixes: ["backdrop-opacity"], values: percentRamp },
+    { property: "backdrop-opacity", prefixes: ["backdrop-opacity"], values: filterPercentRamp },
     { property: "backdrop-filter", prefixes: ["backdrop-filter"], values: c.filterValues },
     { property: "backdrop-filter", bare: true, prefixes: [], values: ["backdrop-filter"] },
+    { property: "color-interpolation-filters", prefixes: ["color-interpolation-filters"], values: c.colorInterpolationFiltersValues },
+    { property: "flood-color", prefixes: ["flood-color"], values: colorValues },
+    { property: "flood-opacity", prefixes: ["flood-opacity"], values: percentRamp },
+    { property: "lighting-color", prefixes: ["lighting-color"], values: colorValues },
   ],
 
   compositing: [
@@ -669,10 +675,6 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "mix-blend-mode", prefixes: ["mix-blend-mode"], values: c.mixBlendModeValues },
     { property: "background-blend-mode", prefixes: ["bg-blend-mode"], values: c.backgroundBlendModeValues },
     { property: "isolation", prefixes: ["isolation"], values: c.isolationValues },
-    { property: "color-interpolation-filters", prefixes: ["color-interpolation-filters"], values: c.colorInterpolationFiltersValues },
-    { property: "flood-color", prefixes: ["flood-color"], values: colorValues },
-    { property: "flood-opacity", prefixes: ["flood-opacity"], values: percentRamp },
-    { property: "lighting-color", prefixes: ["lighting-color"], values: colorValues },
   ],
 
   transforms: [
@@ -702,11 +704,11 @@ export const categories: Record<string, VocabGroup[]> = {
   ],
 
   motions: [
-    { property: "offset-path", prefixes: ["offset-path"], values: ["none", "[ray(45deg)]", "[circle(50%)]", "border-box"] },
+    { property: "offset-path", prefixes: ["offset-path"], values: ["none", "[ray(90deg_farthest-side)]", "[circle(32px_at_center)]", "border-box"] },
     { property: "offset-distance", prefixes: ["offset-distance"], values: ["0", "10", "50%", "100%"] },
-    { property: "offset-rotate", prefixes: ["offset-rotate"], values: ["auto", "reverse", "90deg", "[auto_90deg]"] },
-    { property: "offset-anchor", prefixes: ["offset-anchor"], values: ["auto", "center", "[top_left]"] },
-    { property: "offset-position", prefixes: ["offset-position"], values: ["normal", "auto", "[top_left]"] },
+    { property: "offset-rotate", prefixes: ["offset-rotate"], values: ["auto", "reverse", "90", "[auto_90deg]"] },
+    { property: "offset-anchor", prefixes: ["offset-anchor"], values: ["auto", "center", "top-left"] },
+    { property: "offset-position", prefixes: ["offset-position"], values: ["normal", "auto", "[16px_16px]"] },
   ],
 
   transitions: [

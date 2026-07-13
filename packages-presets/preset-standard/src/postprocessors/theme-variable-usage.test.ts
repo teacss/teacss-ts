@@ -1,0 +1,84 @@
+import { describe, expect, it } from "bun:test";
+import { createGenerator } from "@teacss/core";
+import { presetStandard } from "../index";
+import { extractCssVariableReferences } from "./theme-variable-usage";
+
+describe("on-demand theme variable usage", () => {
+  it("extracts internal, Unicode, escaped, and nested custom-property references", () => {
+    expect(extractCssVariableReferences("var(--T-phase,var(--色,var(--brand\\.tone,v\\61 r(--\\31 foo))))")).toEqual(["--T-phase", "--色", "--brand.tone", "--1foo"]);
+  });
+
+  it("ignores var-like text inside strings, comments, and other function names", () => {
+    expect(extractCssVariableReferences('"var(--string)" /* var(--comment) */ myvar(--function) var(--actual)')).toEqual(["--actual"]);
+  });
+
+  it("records theme variables referenced inside generated keyframes", async () => {
+    const generator = await createGenerator({
+      presets: [presetStandard({ preflight: "on-demand" })],
+      theme: {
+        modes: { $reset: true },
+        animation: { keyframes: { probe: "{from{color:var(--color-probe)}to{color:red}}" } },
+        preflightBase: { "--color-probe": "blue" },
+      },
+    });
+    const result = await generator.generate("animation:probe", { preflights: true, minify: true, safelist: false });
+
+    expect(result.getLayer("preflights")).toEqual(":where(:root){--color-probe:blue;}");
+  });
+
+  it("keeps referenced internal preflightBase variables", async () => {
+    const generator = await createGenerator({
+      presets: [presetStandard({ preflight: "on-demand", variablePrefix: "my-" })],
+      theme: { modes: { $reset: true }, preflightBase: { "--T-brand": "red" } },
+    });
+    const result = await generator.generate("text-color:[var(--T-brand)]", { preflights: true, minify: true, safelist: false });
+
+    expect(result.getLayer("preflights")).toEqual(":where(:root){--my-brand:red;}");
+    expect(result.getLayer("utilities")).toEqual(".text-color\\:\\[var\\(--T-brand\\)\\]{color:var(--my-brand);}");
+  });
+
+  it("preserves escaped internal variable names when rewriting the namespace", async () => {
+    const generator = await createGenerator({
+      presets: [presetStandard({ preflight: "on-demand", variablePrefix: "my-" })],
+      theme: { modes: { $reset: true }, preflightBase: { "--T-brand\\.tone": "red" } },
+    });
+    const result = await generator.generate("text-color:[var(--T-brand\\.tone)]", { preflights: true, minify: true, safelist: false });
+
+    expect(result.getLayer("preflights")).toEqual(":where(:root){--my-brand\\.tone:red;}");
+    expect(result.getLayer("utilities")).toEqual(".text-color\\:\\[var\\(--T-brand\\\\\\.tone\\)\\]{color:var(--my-brand\\.tone);}");
+  });
+
+  it("keeps referenced Unicode and escaped preflightBase variables", async () => {
+    const generator = await createGenerator({
+      presets: [presetStandard({ preflight: "on-demand" })],
+      theme: {
+        modes: { $reset: true },
+        preflightBase: { "--色": "red", "--brand\\.tone": "blue", "--\\31 foo": "green" },
+      },
+    });
+    const result = await generator.generate(["text-color:$色", "bg-color:$brand.tone", "border-color:[var(--\\31 foo)]"], { preflights: true, minify: true, safelist: false });
+
+    expect(result.getLayer("preflights")).toEqual(":where(:root){--色:red;--brand\\.tone:blue;--\\31 foo:green;}");
+  });
+
+  it("matches equivalent escaped references to canonical preflight keys", async () => {
+    const generator = await createGenerator({
+      presets: [presetStandard({ preflight: "on-demand" })],
+      theme: { modes: { $reset: true }, preflightBase: { "--color-probe": "red" } },
+    });
+    const result = await generator.generate(["text-color:[var(--\\63 olor-probe)]"], { preflights: true, minify: true, safelist: false });
+
+    expect(result.getLayer("preflights")).toEqual(":where(:root){--color-probe:red;}");
+  });
+
+  it("does not emit variables mentioned only as generated-content text", async () => {
+    const generator = await createGenerator({
+      presets: [presetStandard({ preflight: "on-demand" })],
+      theme: { modes: { $reset: true }, preflightBase: { "--literal": "red" } },
+    });
+    const result = await generator.generate("content:[quoted:var(--literal)]", { preflights: true, minify: true, safelist: false });
+
+    expect(result.getLayer("preflights") ?? "").toEqual("");
+    expect(result.getLayer("utilities")).toEqual('.content\\:\\[quoted\\:var\\(--literal\\)\\]{content:"var(--literal)";}');
+  });
+});

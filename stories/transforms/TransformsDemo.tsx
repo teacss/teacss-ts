@@ -5,7 +5,7 @@ import { StandardGeneratedDemo } from "../_shared/StandardGeneratedSections";
 import { tokenValueFromClassName } from "../_shared/tokenReferenceRows";
 import tables from "../_vocab/tables.generated.json";
 
-const transformsTable = { ...tables.transforms, ...tables.motions } as GeneratedVocabTable;
+const transformsTable = tables.transforms as GeneratedVocabTable;
 
 // Per-property demos: each renders above its property's reference list.
 // Transforms are statically visible, so each shows several representative
@@ -96,33 +96,11 @@ function transformGuidance(property: string, value: string) {
     if (value.endsWith("%")) return `Sets layout zoom to ${value}.`;
     return value === "1" ? "Keeps the element at its normal layout size." : `Sets layout zoom to a ${value} scale factor.`;
   }
-  if (property === "offset-path") {
-    if (value === "none") return "Clears the motion path.";
-    if (value === "border-box") return "Uses the border box as the motion path reference box.";
-    return `Uses ${value} as the motion path geometry.`;
-  }
-  if (property === "offset-distance") return `Places the element ${value} along its motion path.`;
-  if (property === "offset-rotate") {
-    if (value === "auto") return "Rotates the element to follow the path tangent.";
-    if (value === "reverse") return "Follows the path tangent, then flips the element 180 degrees.";
-    return `Uses ${value} as the path-following rotation.`;
-  }
-  if (property === "offset-anchor") {
-    if (value === "auto") return "Uses the transform-origin as the point attached to the path.";
-    return `Attaches the ${value} point of the element to the path.`;
-  }
-  if (property === "offset-position") {
-    if (value === "normal") return "Uses the normal starting position for an implicit path.";
-    if (value === "auto") return "Lets the browser derive the path starting position.";
-    return `Starts the implicit path from ${value}.`;
-  }
-
   return `Sets ${property} to ${value}.`;
 }
 
 function TransformCanvas({ property, intro, children }: { property: string; intro: ReactNode; children: ReactNode }) {
   const note = "Hover any token for usage and emitted CSS.";
-  const referenceFamily = property.startsWith("offset-") ? "motion-path" : "transform";
   return (
     <StandardGeneratedDemo
       anchorPrefix={`transforms-${property}`}
@@ -131,7 +109,7 @@ function TransformCanvas({ property, intro, children }: { property: string; intr
       label={`${property}:`}
       note={note}
       property={property}
-      referenceNote={`Representative CSS ${referenceFamily} values generated for ${property}; the examples above also show authored dynamic forms where useful.`}
+      referenceNote={`Representative CSS transform values generated for ${property}; the examples above also show authored dynamic forms where useful.`}
       splitDemoSections
       table={transformsTable}
       title={property}
@@ -616,103 +594,6 @@ export function TranslateZDemo() {
     <TransformCanvas property="translate-z" intro="Moves the element toward or away from the viewer along the z axis — needs perspective to read.">
       <DemoSection label="translate-z:" note="Pushing the box toward the viewer makes it appear larger at the closer z offset.">
         <TransformSampleGrid parentClassName="perspective:300 transform-style:3d" samples={[{ className: "translate-z:1" }, { className: "translate-z:2" }, { className: "translate-z:4" }, { className: "translate-z:8" }, { className: "translate-z:[12px]" }]} />
-      </DemoSection>
-    </TransformCanvas>
-  );
-}
-
-const motionStageClassName = `${transformStageBaseClassName} h:[120px]`;
-const motionCanvasClassName = "position:relative d:grid place-items:center w:[calc(100%_-_24px)] h:[calc(100%_-_36px)] m-t:[16px]";
-const motionDotClassName = "position:relative z-index:1 w:[16px] h:[16px] bg-color:#0f766e radius:full";
-const motionMarkerClassName = "position:relative z-index:1 w:[28px] h:[12px] bg-color:#0f766e";
-const motionGuideClassNames = {
-  box: "position:absolute w:[80px] h:[56px] border-width:1 border-style:dashed border-color:[color-mix(in_oklab,currentColor_24%,transparent)]",
-  circle: "position:absolute w:[64px] h:[64px] border-width:1 border-style:dashed border-color:[color-mix(in_oklab,currentColor_24%,transparent)] radius:full",
-  diagonal: "position:absolute w:[72%] h:[1px] bg-color:[color-mix(in_oklab,currentColor_20%,transparent)] rotate:-45",
-  horizontal: "position:absolute w:[72%] h:[1px] bg-color:[color-mix(in_oklab,currentColor_20%,transparent)]",
-  none: "d:none",
-} as const;
-
-function MotionPathSample({ className, guide = "horizontal", label, marker = false }: { className: string; guide?: keyof typeof motionGuideClassNames; label: string; marker?: boolean }) {
-  return (
-    <div className={motionStageClassName} data-motion-mode="static">
-      <p className={transformLabelClassName}>{label}</p>
-      <div className={motionCanvasClassName} data-motion-canvas="">
-        <span className={motionGuideClassNames[guide]} aria-hidden="true" />
-        <span className={`${marker ? motionMarkerClassName : motionDotClassName} ${className}`} data-motion-target="" />
-      </div>
-    </div>
-  );
-}
-
-export function OffsetPathDemo() {
-  return (
-    <TransformCanvas property="offset-path" intro="Defines the geometry a positioned element travels along (ray / shape / url / coord-box). path('…') needs a quoted string, so supply it via a $var.">
-      <DemoSection label="offset-path:" note="Stable markers sit halfway along each real path, so the comparison remains inspectable without continuous motion. none clears the path; border-box uses a coordinate-box path.">
-        <div className={transformRowClassName}>
-          <MotionPathSample className="offset-path:none" guide="none" label="offset-path:none" />
-          <MotionPathSample className="offset-path:[ray(45deg)] offset-distance:50%" guide="diagonal" label="ray(45deg) · 50%" />
-          <MotionPathSample className="offset-path:[circle(50%)] offset-distance:50%" guide="circle" label="circle(50%) · 50%" />
-          <MotionPathSample className="offset-path:border-box offset-distance:50%" guide="box" label="border-box · 50%" />
-        </div>
-      </DemoSection>
-    </TransformCanvas>
-  );
-}
-
-export function OffsetDistanceDemo() {
-  return (
-    <TransformCanvas property="offset-distance" intro="How far along the offset-path the element sits (length / percentage). Brackets preserve an exact authored length.">
-      <DemoSection label="offset-distance:" note="Each dot uses the same horizontal ray and changes only its distance along the path.">
-        <div className={transformRowClassName}>
-          <MotionPathSample className="offset-path:[ray(90deg)] offset-distance:0" label="offset-distance:0" />
-          <MotionPathSample className="offset-path:[ray(90deg)] offset-distance:[10px]" label="offset-distance:[10px]" />
-          <MotionPathSample className="offset-path:[ray(90deg)] offset-distance:50%" label="offset-distance:50%" />
-          <MotionPathSample className="offset-path:[ray(90deg)] offset-distance:100%" label="offset-distance:100%" />
-        </div>
-      </DemoSection>
-    </TransformCanvas>
-  );
-}
-
-export function OffsetRotateDemo() {
-  return (
-    <TransformCanvas property="offset-rotate" intro="The element's rotation as it follows the path: auto (tangent), reverse, a fixed angle, or auto plus an angle offset.">
-      <DemoSection label="offset-rotate:" note="Each marker sits halfway along the same ray. auto follows the tangent, reverse flips it, and angle values force or offset rotation.">
-        <div className={transformRowClassName}>
-          <MotionPathSample className="offset-path:[ray(90deg)] offset-distance:50% offset-rotate:auto" label="offset-rotate:auto" marker />
-          <MotionPathSample className="offset-path:[ray(90deg)] offset-distance:50% offset-rotate:reverse" label="offset-rotate:reverse" marker />
-          <MotionPathSample className="offset-path:[ray(90deg)] offset-distance:50% offset-rotate:90deg" label="offset-rotate:90deg" marker />
-          <MotionPathSample className="offset-path:[ray(90deg)] offset-distance:50% offset-rotate:[auto_90deg]" label="auto + 90deg" marker />
-        </div>
-      </DemoSection>
-    </TransformCanvas>
-  );
-}
-
-export function OffsetAnchorDemo() {
-  return (
-    <TransformCanvas property="offset-anchor" intro="Which point of the element is placed on the path: auto (the transform-origin) or an explicit position.">
-      <DemoSection label="offset-anchor:" note="All samples use the same path point; changing the anchor changes which point of the box sits on that path.">
-        <div className={transformRowClassName}>
-          <MotionPathSample className="offset-path:[ray(90deg)] offset-distance:50% offset-anchor:auto" label="offset-anchor:auto" />
-          <MotionPathSample className="offset-path:[ray(90deg)] offset-distance:50% offset-anchor:center" label="offset-anchor:center" />
-          <MotionPathSample className="offset-path:[ray(90deg)] offset-distance:50% offset-anchor:[top_left]" label="offset-anchor:top left" />
-        </div>
-      </DemoSection>
-    </TransformCanvas>
-  );
-}
-
-export function OffsetPositionDemo() {
-  return (
-    <TransformCanvas property="offset-position" intro="The starting position of a path that begins at the element itself (normal | auto | a position) — used when offset-path is a bare ray or shape without an origin.">
-      <DemoSection label="offset-position:" note="The same implicit ray starts from normal, auto, or an explicit top-left origin.">
-        <div className={transformRowClassName}>
-          <MotionPathSample className="offset-position:normal offset-path:[ray(90deg)] offset-distance:30%" label="offset-position:normal" />
-          <MotionPathSample className="offset-position:auto offset-path:[ray(90deg)] offset-distance:30%" label="offset-position:auto" />
-          <MotionPathSample className="offset-position:[top_left] offset-path:[ray(90deg)] offset-distance:30%" label="offset-position:top left" />
-        </div>
       </DemoSection>
     </TransformCanvas>
   );

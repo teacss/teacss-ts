@@ -1,5 +1,7 @@
-import { describe } from "bun:test";
+import { describe, expect, it } from "bun:test";
+import { createGenerator } from "@teacss/core";
 import { assertMerge, assertRule } from "../../tests/testers";
+import { presetStandard } from "../index";
 
 describe("animation (named theme animations, on-demand @keyframes)", () => {
   assertRule("animation:spin", "@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}.animation\\:spin{animation:spin 1s infinite;}");
@@ -12,6 +14,8 @@ describe("animation (named theme animations, on-demand @keyframes)", () => {
   );
 
   assertRule("animation:flash", "@keyframes flash{from,50%,to{opacity:1}25%,75%{opacity:0}}.animation\\:flash{animation:flash 1s;}");
+
+  assertRule("animation:skeleton", "@keyframes skeleton{from{background-color:var(--color-gray-200)}to{background-color:var(--color-gray-300)}}.animation\\:skeleton{animation:skeleton 1000ms ease-in-out infinite alternate-reverse;}");
 
   assertRule("animation:none", ".animation\\:none{animation:none;}");
 
@@ -46,7 +50,18 @@ describe("animation (named theme animations, on-demand @keyframes)", () => {
 describe("keyframes:<name> (standalone @keyframes, on-demand)", () => {
   assertRule("keyframes:spin", "@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}");
   assertRule("keyframes:flash", "@keyframes flash{from,50%,to{opacity:1}25%,75%{opacity:0}}");
+  assertRule("keyframes:skeleton", "@keyframes skeleton{from{background-color:var(--color-gray-200)}to{background-color:var(--color-gray-300)}}");
   assertRule("keyframes:bogus", "");
+
+  it("accepts a custom keyframe body with surrounding whitespace", async () => {
+    const generator = await createGenerator({
+      presets: [presetStandard({ preflight: false })],
+      theme: { animation: { keyframes: { probe: "  {from{opacity:0}to{opacity:1}}  " } } },
+    });
+    const css = (await generator.generate("keyframes:probe", { minify: true, preflights: false })).css;
+
+    expect(css).toEqual("@keyframes probe{from{opacity:0}to{opacity:1}}");
+  });
 });
 
 describe("animation-name", () => {

@@ -149,6 +149,7 @@ const filterComponentAtoms = {
   grayscale: "filter-grayscale",
   "hue-rotate": "filter-hue-rotate",
   invert: "filter-invert",
+  "filter-opacity": "filter-opacity",
   saturate: "filter-saturate",
   sepia: "filter-sepia",
   "drop-shadow": "filter-drop-shadow",
@@ -164,6 +165,9 @@ const backdropComponentAtoms = {
   "backdrop-saturate": "backdrop-saturate",
   "backdrop-sepia": "backdrop-sepia",
 } as const;
+const filterComponentAtomList = Object.values(filterComponentAtoms);
+const backdropComponentAtomList = Object.values(backdropComponentAtoms);
+const boxShadowLonghandAtoms = ["box-shadow-color", "box-shadow-offset", "box-shadow-blur", "box-shadow-spread", "box-shadow-position"];
 const ruleAxes = ["column", "row"] as const;
 const ruleShorthandFacets = ["width", "style", "color"] as const;
 const ruleLonghandFacetProperty = {
@@ -392,17 +396,18 @@ const overlaps: Overlaps = {
   "divide-x-width": ["divide-x-width"],
   "divide-y-width": ["divide-y-width"],
 
-  filter: ["filter"],
-  "backdrop-filter": ["backdrop-filter"],
-  ...aliases(filterComponentAtoms.blur, ["blur", "filter-blur"]),
-  ...aliases(filterComponentAtoms.brightness, ["brightness", "filter-brightness"]),
-  ...aliases(filterComponentAtoms.contrast, ["contrast", "filter-contrast"]),
-  ...aliases(filterComponentAtoms.grayscale, ["grayscale", "filter-grayscale"]),
-  ...aliases(filterComponentAtoms["hue-rotate"], ["hue-rotate", "filter-hue-rotate"]),
-  ...aliases(filterComponentAtoms.invert, ["invert", "filter-invert"]),
-  ...aliases(filterComponentAtoms.saturate, ["saturate", "filter-saturate"]),
-  ...aliases(filterComponentAtoms.sepia, ["sepia", "filter-sepia"]),
-  ...aliases(filterComponentAtoms["drop-shadow"], ["drop-shadow", "filter-drop-shadow"]),
+  filter: filterComponentAtomList,
+  "backdrop-filter": backdropComponentAtomList,
+  ...aliases(filterComponentAtoms.blur, ["blur"]),
+  ...aliases(filterComponentAtoms.brightness, ["brightness"]),
+  ...aliases(filterComponentAtoms.contrast, ["contrast"]),
+  ...aliases(filterComponentAtoms.grayscale, ["grayscale"]),
+  ...aliases(filterComponentAtoms["hue-rotate"], ["hue-rotate"]),
+  ...aliases(filterComponentAtoms.invert, ["invert"]),
+  ...aliases(filterComponentAtoms["filter-opacity"], ["filter-opacity"]),
+  ...aliases(filterComponentAtoms.saturate, ["saturate"]),
+  ...aliases(filterComponentAtoms.sepia, ["sepia"]),
+  ...aliases(filterComponentAtoms["drop-shadow"], ["drop-shadow"]),
   ...aliases(backdropComponentAtoms["backdrop-blur"], ["backdrop-blur"]),
   ...aliases(backdropComponentAtoms["backdrop-brightness"], ["backdrop-brightness"]),
   ...aliases(backdropComponentAtoms["backdrop-contrast"], ["backdrop-contrast"]),
@@ -413,13 +418,17 @@ const overlaps: Overlaps = {
   ...aliases(backdropComponentAtoms["backdrop-saturate"], ["backdrop-saturate"]),
   ...aliases(backdropComponentAtoms["backdrop-sepia"], ["backdrop-sepia"]),
 
+  "box-shadow": boxShadowLonghandAtoms,
+  "inset-shadow": boxShadowLonghandAtoms,
   "box-shadow-color": ["box-shadow-color"],
   "box-shadow-offset": ["box-shadow-offset"],
   "box-shadow-blur": ["box-shadow-blur"],
   "box-shadow-spread": ["box-shadow-spread"],
   "box-shadow-position": ["box-shadow-position"],
-  "ring-width": ["ring-width"],
-  "inset-ring-width": ["inset-ring-width"],
+  ring: ["ring-width", ...boxShadowLonghandAtoms],
+  "ring-width": ["ring-width", ...boxShadowLonghandAtoms],
+  "inset-ring": ["inset-ring-width", ...boxShadowLonghandAtoms],
+  "inset-ring-width": ["inset-ring-width", ...boxShadowLonghandAtoms],
 
   translate: ["translate-x", "translate-y"],
   "translate-x": ["translate-x"],
@@ -531,19 +540,16 @@ keyword("border-separate", "border-collapse");
 keyword("divide-x", "divide-x-width");
 keyword("divide-y", "divide-y-width");
 
-keyword("filter", "filter");
-keyword("backdrop-filter", "backdrop-filter");
+keyword("filter", filterComponentAtomList);
+keyword("backdrop-filter", backdropComponentAtomList);
 keyword("grayscale", filterComponentAtoms.grayscale);
-keyword("filter-grayscale", filterComponentAtoms.grayscale);
 keyword("invert", filterComponentAtoms.invert);
-keyword("filter-invert", filterComponentAtoms.invert);
 keyword("sepia", filterComponentAtoms.sepia);
-keyword("filter-sepia", filterComponentAtoms.sepia);
 keyword("backdrop-grayscale", backdropComponentAtoms["backdrop-grayscale"]);
 keyword("backdrop-invert", backdropComponentAtoms["backdrop-invert"]);
 keyword("backdrop-sepia", backdropComponentAtoms["backdrop-sepia"]);
-keyword("ring", "ring-width");
-keyword("inset-ring", "inset-ring-width");
+keyword("ring", ["ring-width", ...boxShadowLonghandAtoms]);
+keyword("inset-ring", ["inset-ring-width", ...boxShadowLonghandAtoms]);
 keyword("transition", transitionAtoms);
 
 export const conflicts: ConflictMeta = { keywords, overlaps };

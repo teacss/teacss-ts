@@ -31,7 +31,7 @@ describe("preflightTheme", () => {
     expect(css).toBe(":where(:root){--breakpoint-sm:640px;--container-content:72rem;--radius-md:6px;--spacing-sm:4px;}");
   });
 
-  it("emits shadow scales as joined vars; shadow/inset-shadow wrap each layer's color in its color var", async () => {
+  it("emits shadow scales as raw joined vars without resolving element-local color overrides at :root", async () => {
     const css = await getPreflightCSS(
       { preflight: true },
       {
@@ -40,8 +40,7 @@ describe("preflightTheme", () => {
         textShadow: { "1x": ["0 1px 0 rgb(0 0 0 / 0.15)"] },
       },
     );
-    // each scale's color wired to its own var: shadow → --T-shadow-color, inset → --T-inset-shadow-color, text → --T-text-shadow-color.
-    expect(css).toBe(":where(:root){--shadow-1x:0 1px 2px var(--T-shadow-color, rgb(0 0 0 / 0.1)),0 2px 4px var(--T-shadow-color, rgb(0 0 0 / 0.1));--inset-shadow-1x:inset 0 1px 2px var(--T-inset-shadow-color, rgb(0 0 0 / 0.1));--text-shadow-1x:0 1px 0 var(--T-text-shadow-color, rgb(0 0 0 / 0.15));}");
+    expect(css).toEqual(":where(:root){--shadow-1x:0 1px 2px rgb(0 0 0 / 0.1),0 2px 4px rgb(0 0 0 / 0.1);--inset-shadow-1x:inset 0 1px 2px rgb(0 0 0 / 0.1);--text-shadow-1x:0 1px 0 rgb(0 0 0 / 0.15);}");
   });
 
   it("emits the blur scale as --blur-<key> vars", async () => {
@@ -142,6 +141,19 @@ describe("preflightTheme", () => {
       },
     );
     expect(css).toBe(":where(:root){--my-color:green;}");
+  });
+
+  it("removes --T- prefix when variablePrefix is empty", async () => {
+    const css = await getPreflightCSS(
+      { preflight: true, variablePrefix: "" },
+      {
+        preflightBase: {
+          "--T-radius-factor": "1",
+          "--radius-1x": "calc(1rem * var(--T-radius-factor, 1))",
+        },
+      },
+    );
+    expect(css).toEqual(":where(:root){--radius-factor:1;--radius-1x:calc(1rem * var(--radius-factor, 1));}");
   });
 
   it("does not replace prefix when variablePrefix is the default T-", async () => {

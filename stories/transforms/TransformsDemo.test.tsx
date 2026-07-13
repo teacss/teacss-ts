@@ -1,28 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import {
-  BackfaceVisibilityDemo,
-  OffsetAnchorDemo,
-  OffsetDistanceDemo,
-  OffsetPathDemo,
-  OffsetPositionDemo,
-  OffsetRotateDemo,
-  PerspectiveDemo,
-  PerspectiveOriginDemo,
-  RotateDemo,
-  ScaleDemo,
-  ScaleZDemo,
-  SkewDemo,
-  TransformBoxDemo,
-  TransformDemo,
-  TransformOriginDemo,
-  TransformStyleDemo,
-  TranslateDemo,
-  TranslateXDemo,
-  TranslateYDemo,
-  TranslateZDemo,
-  ZoomDemo,
-} from "./TransformsDemo";
+import { BackfaceVisibilityDemo, PerspectiveDemo, PerspectiveOriginDemo, RotateDemo, ScaleDemo, ScaleZDemo, SkewDemo, TransformBoxDemo, TransformDemo, TransformOriginDemo, TransformStyleDemo, TranslateDemo, TranslateXDemo, TranslateYDemo, TranslateZDemo, ZoomDemo } from "./TransformsDemo";
 
 describe("TransformsDemo styling", () => {
   it("keeps ordinary story layout in TeaCSS classes", async () => {
@@ -182,35 +160,5 @@ describe("focused transform sample grids", () => {
     expect(html.includes("skew:[12deg_6deg]")).toEqual(true);
     expect(html.includes("omitted y angle defaults to 0")).toEqual(true);
     expect(html.includes("min(100%,240px)")).toEqual(true);
-  });
-});
-
-describe("OffsetPathDemo", () => {
-  it("uses stable real path positions without runtime style injection", () => {
-    const html = renderToStaticMarkup(<OffsetPathDemo />);
-
-    expect(html.includes('data-motion-mode="static"')).toEqual(true);
-    expect(html.includes('data-motion-canvas=""')).toEqual(true);
-    expect(html.includes("h:[calc(100%_-_36px)]")).toEqual(true);
-    expect(html.includes("rotate:-45")).toEqual(true);
-    expect(html.includes("offset-path:[ray(45deg)] offset-distance:50%")).toEqual(true);
-    expect(html.includes("offset-path:[circle(50%)] offset-distance:50%")).toEqual(true);
-    expect(html.includes("Token reference")).toEqual(true);
-    expect(html.includes("<style")).toEqual(false);
-    expect(html.includes("animation:")).toEqual(false);
-  });
-
-  it("uses a 90 degree ray for examples described as horizontal", () => {
-    const html = renderToStaticMarkup(
-      <>
-        <OffsetDistanceDemo />
-        <OffsetRotateDemo />
-        <OffsetAnchorDemo />
-        <OffsetPositionDemo />
-      </>,
-    );
-
-    expect(html.includes("offset-path:[ray(90deg)]")).toEqual(true);
-    expect(html.includes("offset-path:[ray(0deg)]")).toEqual(false);
   });
 });

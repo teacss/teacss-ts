@@ -9,11 +9,13 @@
 //      fails here — the consumer never installs devDeps, so their runtime or
 //      typecheck breaks.
 //   2. The package's `types` / `main` / `exports` targets must exist in `dist`.
+//   3. The standard preset's `/merge` export and its emitted relative chunks
+//      must stay browser-safe and must not pull in Core or Node builtins.
 //
 // Dependency-free; mirrors scripts/check-tests.mjs. Run AFTER `bun run build`.
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { builtinModules } from "node:module";
-import { join, relative } from "node:path";
+import { dirname, join, relative, resolve, sep } from "node:path";
 
 const GROUPS = ["packages-engine", "packages-presets", "packages-integrations"];
 // Node builtins + host runtime modules that package managers do not install.
@@ -21,7 +23,7 @@ const BUILTINS = new Set([...builtinModules, ...builtinModules.map((m) => `node:
 
 // Published files are generated ESM; cover static imports/exports, side-effect
 // imports, and literal dynamic imports used for lazy optional paths.
-const SPEC_RE_LIST = [/\b(?:import|export)\s+[^;]*?\s+from\s*["']([^"']+)["']/g, /\bimport\s*["']([^"']+)["']/g, /\bimport\s*\(\s*["'`]([^"'`]+)["'`]\s*\)/g];
+const SPEC_RE_LIST = [/\b(?:import|export)\s*(?![.(])[^;"']*?\bfrom\s*["']([^"']+)["']/g, /\bimport\s*["']([^"']+)["']/g, /\bimport\s*\(\s*["'`]([^"'`]+)["'`]\s*\)/g];
 
 /** Bare specifier → package name (handles `@scope/name` and `pkg/subpath`). */
 function pkgOf(spec) {
@@ -56,6 +58,39 @@ function importSpecifiers(code) {
   return specs;
 }
 
+function checkBrowserSafeMergeExport({ dist, manifest, root }, errors) {
+  if (manifest.name !== "@teacss/preset-standard") return;
+
+  const distRoot = resolve(dist);
+  const entries = exportTargets(manifest.exports?.["./merge"]).filter((target) => /\.[cm]?js$/.test(target));
+  const queue = entries.map((target) => ({ file: resolve(root, target), trace: [target] }));
+  const reported = new Set();
+  const visited = new Set();
+
+  while (queue.length > 0) {
+    const current = queue.shift();
+    if (current == null || visited.has(current.file) || !existsSync(current.file)) continue;
+    visited.add(current.file);
+
+    for (const spec of importSpecifiers(readFileSync(current.file, "utf8"))) {
+      const forbidden = spec === "@teacss/core" || spec.startsWith("@teacss/core/") || spec === "@teacss/rule-helpers" || spec.startsWith("node:");
+      if (forbidden) {
+        const key = `${current.file}\0${spec}`;
+        if (!reported.has(key)) {
+          reported.add(key);
+          errors.push(`${manifest.name}: ./merge reaches browser-unsafe import "${spec}" via ${current.trace.join(" -> ")}`);
+        }
+        continue;
+      }
+      if (!spec.startsWith(".")) continue;
+
+      const target = resolve(dirname(current.file), spec.split(/[?#]/, 1)[0]);
+      if (target !== distRoot && !target.startsWith(`${distRoot}${sep}`)) continue;
+      if (/\.[cm]?js$/.test(target)) queue.push({ file: target, trace: [...current.trace, `./${relative(root, target)}`] });
+    }
+  }
+}
+
 const errors = [];
 for (const group of GROUPS) {
   if (!existsSync(group)) continue;
@@ -84,6 +119,8 @@ for (const group of GROUPS) {
       if (t.endsWith("package.json")) continue;
       if (!existsSync(join(root, t))) errors.push(`${manifest.name}: exports/types target "${t}" does not exist`);
     }
+
+    checkBrowserSafeMergeExport({ dist, manifest, root }, errors);
   }
 }
 
@@ -92,4 +129,4 @@ if (errors.length) {
   for (const e of errors) console.error(`  - ${e}`);
   process.exit(1);
 }
-console.log("✓ packaging: every dist import is a declared dependency; exports/types targets exist");
+console.log("✓ packaging: dist imports are declared, exports/types targets exist, and browser runtime entries are safe");

@@ -12,6 +12,7 @@ import tables from "../_vocab/tables.generated.json";
 
 const boxLayoutClassName = "w:[140px] h:[56px] d:grid place-items:center";
 const boxClassName = `${boxLayoutClassName} bg-color:white text-color:zinc-900`;
+const elevatedShadowGridClassName = `${demoSampleGridClassName} gap-column:[72px] gap-row:[64px] p:[32px]`;
 // Rings draw outside the box, so give them margin to keep the ring off neighbors.
 const ringBoxClassName = `${boxClassName} m:[6px]`;
 // Inset shadows read best on a slightly recessed surface.
@@ -42,18 +43,19 @@ function shadowColorTarget(property: string) {
   return "";
 }
 
-function shadowColorGuidance(target: string, value: string) {
-  if (value.startsWith("[")) return `Sets a custom comma-separated color list for the ${target}.`;
-  if (value.startsWith("$")) return `Reads the ${target} color list from a CSS variable.`;
+function shadowColorGuidance(property: string, target: string, value: string) {
+  const isColorList = property === "box-shadow-color";
+  if (value.startsWith("[")) return isColorList ? `Sets a custom comma-separated color list for the ${target}.` : `Sets a custom color for the ${target}.`;
+  if (value.startsWith("$")) return isColorList ? `Reads the ${target} color list from a CSS variable.` : `Reads the ${target} color from a CSS variable.`;
   if (value === "transparent") return `Makes the ${target} transparent while keeping the layer available for composition.`;
   if (value === "current") return `Uses currentColor so the ${target} follows the element's text color.`;
   if (value === "black" || value === "white") return `Uses literal ${value} for the ${target}.`;
   return `Uses the ${value} palette color for the ${target}.`;
 }
 
-function ShadowSamples({ samples, surfaceClassName = boxClassName }: { samples: readonly ShadowSample[]; surfaceClassName?: string }) {
+function ShadowSamples({ gridClassName = demoSampleGridClassName, samples, surfaceClassName = boxClassName }: { gridClassName?: string; samples: readonly ShadowSample[]; surfaceClassName?: string }) {
   return (
-    <div className={demoSampleGridClassName}>
+    <div className={gridClassName}>
       {samples.map((sample) => (
         <LabeledSample key={sample.className} label={sample.className}>
           <div className={`${sample.sampleClassName ?? sample.className} ${sample.surfaceClassName ?? surfaceClassName}`}>{sample.children ?? tokenValueFromClassName(sample.className)}</div>
@@ -90,7 +92,7 @@ function ShadowColorTokenReference({ property, rows }: { property: string; rows:
   const target = shadowColorTarget(property);
   const grouped = groupPaletteRows(rows);
   const generatedSupportedRows = grouped.special.filter((row) => isSupportedShadowColorValue(row.value));
-  const specialColorRows = grouped.special.filter((row) => !isSupportedShadowColorValue(row.value));
+  const specialColorRows = grouped.special.filter((row) => !isSupportedShadowColorValue(row.value) && !isGlobalKeywordValue(row.value));
   const cssKeywordRows: GeneratedGuidanceRow[] = [
     ...specialColorRows,
     ...Array.from(cssNamedColors)
@@ -135,8 +137,8 @@ function ShadowColorTokenReference({ property, rows }: { property: string; rows:
   return <TokenReferenceGroups anchorPrefix={property} groupDataAttribute="data-family" groups={groups} title={tokenReferenceTitles.themeTokens} />;
 }
 
-function isThemeShadowRow(row: GeneratedGuidanceRow) {
-  return /^[1-9]x$/.test(row.value) && /var\(--(?:inset-)?shadow-|var\(--text-shadow-/.test(row.css ?? "");
+function isThemeShadowRow(property: string, row: GeneratedGuidanceRow) {
+  return (property === "box-shadow" || property === "inset-shadow" || property === "text-shadow") && /^(?:none|px|[1-9]x)$/.test(row.value);
 }
 
 function isSupportedShadowValue(row: GeneratedGuidanceRow) {
@@ -147,14 +149,66 @@ function isSupportedShadowValue(row: GeneratedGuidanceRow) {
   return false;
 }
 
+const composedBoxShadowCss = "box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);";
+// Theme layers keep their original color as a fallback, but resolve the override on the sample element.
+const outerShadowPxCss = "0 0 0 1px var(--T-shadow-color, rgb(0 0 0 / 0.06))";
+const outerShadow1xCss = "0 1.5px 2px 0 var(--T-shadow-color, rgb(0 0 0 / 0.06))";
+const insetShadowPxCss = "inset 0 0 0 1px var(--T-inset-shadow-color, rgb(0 0 0 / 0.06))";
+const insetShadow1xCss = "inset 0 1.5px 2px 0 var(--T-inset-shadow-color, rgb(0 0 0 / 0.06))";
+const textShadow2xCss = "0 1px 1px var(--T-text-shadow-color, rgb(0 0 0 / 0.2))";
+
+function shadowValueReferenceRow(property: string, value: string, css: string, guidance: ReactNode): GeneratedGuidanceRow {
+  return {
+    className: `${property}:${value}`,
+    css,
+    guidance,
+    value,
+  };
+}
+
+function shadowValueAdditionalRows(property: string): GeneratedGuidanceRow[] {
+  if (property === "box-shadow") {
+    return [
+      shadowValueReferenceRow(property, "px", `--T-shadow:${outerShadowPxCss};${composedBoxShadowCss}`, "Uses the subtle 1px perimeter shadow from the theme scale."),
+      shadowValueReferenceRow(property, "[0_1px_2px_red]", `--T-shadow:0 1px 2px red;${composedBoxShadowCss}`, "Uses a complete arbitrary outer-shadow layer."),
+      shadowValueReferenceRow(property, "$value", `--T-shadow:var(--value);${composedBoxShadowCss}`, "Reads a complete outer-shadow layer from a CSS variable."),
+      shadowValueReferenceRow(property, "1x/20", `--T-shadow:${outerShadow1xCss};${composedBoxShadowCss}--T-shadow-color:color-mix(in oklab, #000 20%, transparent);`, "Uses the 1x theme shadow with its default black color reduced to 20% opacity."),
+      ...globalKeywordValues.map((value) => shadowValueReferenceRow(property, value, `box-shadow:${value};`, cascadeGuidance("box-shadow", value))),
+    ];
+  }
+
+  if (property === "inset-shadow") {
+    return [
+      shadowValueReferenceRow(property, "px", `--T-inset-shadow:${insetShadowPxCss};${composedBoxShadowCss}`, "Uses the subtle 1px inset shadow from the theme scale."),
+      shadowValueReferenceRow(property, "[inset_0_2px_4px_red]", `--T-inset-shadow:inset 0 2px 4px red;${composedBoxShadowCss}`, "Uses a complete arbitrary inset-shadow layer."),
+      shadowValueReferenceRow(property, "$value", `--T-inset-shadow:var(--value);${composedBoxShadowCss}`, "Reads a complete inset-shadow layer from a CSS variable."),
+      shadowValueReferenceRow(property, "1x/20", `--T-inset-shadow:${insetShadow1xCss};${composedBoxShadowCss}--T-inset-shadow-color:color-mix(in oklab, #000 20%, transparent);`, "Uses the 1x inset theme shadow with its default black color reduced to 20% opacity."),
+      ...globalKeywordValues.map((value) => shadowValueReferenceRow(property, value, `box-shadow:${value};`, cascadeGuidance("box-shadow", value))),
+    ];
+  }
+
+  if (property === "text-shadow") {
+    return [
+      shadowValueReferenceRow(property, "[0_1px_2px_red]", "text-shadow:0 1px 2px red;", "Uses a complete arbitrary text-shadow layer."),
+      shadowValueReferenceRow(property, "[0_1px_2px_3px_red_inset]", "text-shadow:0 1px 2px 3px red inset;", "Uses the current spread distance and inset text-shadow form."),
+      shadowValueReferenceRow(property, "$value", "text-shadow:var(--value);", "Reads a complete text-shadow layer from a CSS variable."),
+      shadowValueReferenceRow(property, "2x/30", `text-shadow:${textShadow2xCss};--T-text-shadow-color:color-mix(in oklab, #000 30%, transparent);`, "Uses the 2x text-shadow theme token with its default black color reduced to 30% opacity."),
+      ...globalKeywordValues.map((value) => shadowValueReferenceRow(property, value, `text-shadow:${value};`, cascadeGuidance("text-shadow", value))),
+    ];
+  }
+
+  return [];
+}
+
 function ShadowTokenReference({ property }: { property: string }) {
-  const rows = rowsForGeneratedGuidance(shadowsTable, property, (value, className) => shadowGuidance(property, value, className));
+  const generatedRows = rowsForGeneratedGuidance(shadowsTable, property, (value, className) => shadowGuidance(property, value, className));
+  const rows = withAdditionalRows(generatedRows, shadowValueAdditionalRows(property));
   if (shadowColorTarget(property)) return <ShadowColorTokenReference property={property} rows={rows} />;
 
-  const themeRows = rows.filter((row) => isThemeShadowRow(row));
-  const supportedRows = rows.filter((row) => isSupportedShadowValue(row));
+  const themeRows = rows.filter((row) => isThemeShadowRow(property, row));
+  const supportedRows = rows.filter((row) => !isThemeShadowRow(property, row) && isSupportedShadowValue(row));
   const globalRows = rows.filter((row) => isGlobalKeywordValue(row.value));
-  const cssKeywordRows = rows.filter((row) => !isThemeShadowRow(row) && !isSupportedShadowValue(row) && !isGlobalKeywordValue(row.value));
+  const cssKeywordRows = rows.filter((row) => !isThemeShadowRow(property, row) && !isSupportedShadowValue(row) && !isGlobalKeywordValue(row.value));
   const groups: RuleReferenceGroup[] = [];
 
   if (themeRows.length) {
@@ -192,10 +246,10 @@ function ShadowTokenReference({ property }: { property: string }) {
   return <TokenReferenceGroups anchorPrefix={property} groups={groups} />;
 }
 
-function shadowSamplesNode(key: string, samples: readonly ShadowSample[], surfaceClassName?: string): ShadowExampleSample {
+function shadowSamplesNode(key: string, samples: readonly ShadowSample[], surfaceClassName?: string, gridClassName?: string): ShadowExampleSample {
   return {
     key,
-    node: <ShadowSamples samples={samples} surfaceClassName={surfaceClassName} />,
+    node: <ShadowSamples gridClassName={gridClassName} samples={samples} surfaceClassName={surfaceClassName} />,
   };
 }
 
@@ -217,7 +271,12 @@ function ShadowExamplesSection({ groups }: { groups: readonly CoreExampleGroup<S
 }
 
 function ShadowDemoCanvas({ title, intro, examplesNote, groups }: { title: string; intro: ReactNode; examplesNote: ReactNode; groups: readonly CoreExampleGroup<ShadowExampleSample>[] }) {
-  const referenceNote = shadowColorTarget(title) ? `Theme color tokens, CSS color keywords, TeaCSS-supported color forms, and global keywords for ${title}.` : `Theme tokens when available, CSS keywords, TeaCSS-supported forms, and global keywords for ${title}.`;
+  const isComposedShadowValue = title === "box-shadow" || title === "inset-shadow" || title === "text-shadow";
+  const referenceNote = shadowColorTarget(title)
+    ? `Theme color tokens, CSS color keywords, TeaCSS-supported color forms, and global keywords for ${title}.`
+    : isComposedShadowValue
+      ? `Theme tokens, TeaCSS-supported forms, and global keywords for ${title}.`
+      : `Theme tokens when available, CSS keywords, TeaCSS-supported forms, and global keywords for ${title}.`;
 
   return (
     <DemoCanvasWithReference title={title} intro={intro} examplesNote={examplesNote} reference={<ShadowTokenReference property={title} />} referenceNote={referenceNote}>
@@ -231,18 +290,33 @@ function shadowGuidance(property: string, value: string, className: string) {
   if (cascade) return cascade;
 
   const colorTarget = shadowColorTarget(property);
-  if (colorTarget) return shadowColorGuidance(colorTarget, value);
+  if (colorTarget) return shadowColorGuidance(property, colorTarget, value);
 
   if (property === "box-shadow") {
-    if (value === "none") return "Removes the outer box shadow layer.";
+    if (value === "none") return "Uses the theme's transparent none token to clear the outer shadow layer while preserving shadow composition.";
+    if (value === "px") return "Uses a sharp 1px perimeter shadow, suitable for a border-like edge rather than elevation.";
+    if (value.startsWith("[")) return "Uses a complete arbitrary outer-shadow layer instead of a theme step.";
+    if (value.startsWith("$")) return "Reads a complete outer-shadow layer from a CSS variable instead of a theme step.";
+    const opacity = value.match(/^([1-9]x)\/(\d{1,3})$/);
+    if (opacity) return `Uses elevation step ${opacity[1]} with its default black color reduced to ${opacity[2]}% opacity.`;
     return value === "6x" ? "Uses elevation step 6x, the strongest generated outer shadow." : `Uses elevation step ${value} for an outer shadow.`;
   }
   if (property === "inset-shadow") {
-    if (value === "none") return "Removes the inset shadow layer.";
+    if (value === "none") return "Uses the theme's transparent none token to clear the inset shadow layer while preserving shadow composition.";
+    if (value === "px") return "Uses a sharp 1px inset perimeter shadow to define the inside edge.";
+    if (value.startsWith("[")) return "Uses a complete arbitrary inset-shadow layer instead of a theme step.";
+    if (value.startsWith("$")) return "Reads a complete inset-shadow layer from a CSS variable instead of a theme step.";
+    const opacity = value.match(/^([1-9]x)\/(\d{1,3})$/);
+    if (opacity) return `Uses inset shadow step ${opacity[1]} with its default black color reduced to ${opacity[2]}% opacity.`;
     return `Uses inset shadow step ${value}, casting shade inside the box edge.`;
   }
   if (property === "text-shadow") {
-    if (value === "none") return "Removes the text shadow layer.";
+    if (value === "none") return "Uses the theme's transparent none token to clear the text-shadow layer.";
+    if (value === "px") return "Uses the theme's 1px text-shadow token.";
+    if (value.startsWith("[")) return "Uses a complete arbitrary text-shadow layer instead of a theme step.";
+    if (value.startsWith("$")) return "Reads a complete text-shadow layer from a CSS variable instead of a theme step.";
+    const opacity = value.match(/^([1-9]x)\/(\d{1,3})$/);
+    if (opacity) return `Uses text shadow step ${opacity[1]} with its default black color reduced to ${opacity[2]}% opacity.`;
     return `Uses text shadow step ${value}, casting shade behind glyphs.`;
   }
   if (property === "box-shadow-offset") {
@@ -335,6 +409,7 @@ const boxShadowPositionSamples = [
 
 const insetShadowSamples = [
   { className: "inset-shadow:none", sampleClassName: "inset-shadow:none" },
+  { className: "inset-shadow:px", sampleClassName: "inset-shadow:px" },
   { className: "inset-shadow:1x", sampleClassName: "inset-shadow:1x" },
   { className: "inset-shadow:2x", sampleClassName: "inset-shadow:2x" },
   { className: "inset-shadow:3x", sampleClassName: "inset-shadow:3x" },
@@ -347,6 +422,7 @@ const textShadowSamples = [
   { className: "text-shadow:3x", children: "3x" },
   { className: "text-shadow:4x", children: "4x" },
   { className: "text-shadow:5x", children: "5x" },
+  { className: "text-shadow:[0_1px_2px_3px_red_inset]", children: "inset" },
 ] as const;
 
 const ringWidthSamples = [
@@ -398,7 +474,7 @@ export function BoxShadowDemo() {
     {
       title: "box-shadow:",
       note: "Every generated elevation token is shown as a real box so the scale can be compared at a glance.",
-      samples: [shadowSamplesNode("box-shadow-scale", boxShadowSamples)],
+      samples: [shadowSamplesNode("box-shadow-scale", boxShadowSamples, undefined, elevatedShadowGridClassName)],
     },
     {
       title: "shadow color composition",
@@ -410,7 +486,7 @@ export function BoxShadowDemo() {
   return (
     <ShadowDemoCanvas
       title="box-shadow"
-      intro="Box shadows draw outside the box. The generated scale runs from none through 1x-6x, and larger steps make the element read as more elevated. Shadow layers compose, so a box-shadow can stack with a ring or inset shadow."
+      intro="The generated outer box-shadow scale draws outside the box. It runs from none through 1x-6x, and larger steps make the element read as more elevated. Shadow layers compose, so an outer box-shadow can stack with a ring or inset shadow."
       examplesNote="Each row shows the generated elevation scale or a composed color-shadow example."
       groups={groups}
     />
@@ -422,7 +498,7 @@ export function BoxShadowColorDemo() {
     {
       title: "box-shadow-color:",
       note: "Use this longhand when you are teaching or composing CSS Borders 4 shadow parts directly. Comma lists line up with the other box-shadow longhands.",
-      samples: [{ key: "support", node: <BrowserGatedCssNote property="box-shadow-color" value="red" effect="a guaranteed live CSS box-shadow longhand rendering" /> }, shadowSamplesNode("box-shadow-color-samples", boxShadowColorSamples)],
+      samples: [{ key: "support", node: <BrowserGatedCssNote property="box-shadow-color" value="red" effect="a live rendered effect in browsers that do not implement this longhand" /> }, shadowSamplesNode("box-shadow-color-samples", boxShadowColorSamples)],
     },
   ];
 
@@ -441,7 +517,7 @@ export function BoxShadowOffsetDemo() {
     {
       title: "box-shadow-offset:",
       note: "The offset longhand accepts none, one length, two lengths, or a comma-separated list of those layer entries.",
-      samples: [{ key: "support", node: <BrowserGatedCssNote property="box-shadow-offset" value="8px 8px" effect="a guaranteed live CSS box-shadow longhand rendering" /> }, shadowSamplesNode("box-shadow-offset-samples", boxShadowOffsetSamples)],
+      samples: [{ key: "support", node: <BrowserGatedCssNote property="box-shadow-offset" value="8px 8px" effect="a live rendered effect in browsers that do not implement this longhand" /> }, shadowSamplesNode("box-shadow-offset-samples", boxShadowOffsetSamples)],
     },
   ];
 
@@ -460,7 +536,7 @@ export function BoxShadowBlurDemo() {
     {
       title: "box-shadow-blur:",
       note: "Bare numbers become px. Negative bare values are rejected because CSS Borders 4 marks negative blur radii invalid.",
-      samples: [{ key: "support", node: <BrowserGatedCssNote property="box-shadow-blur" value="12px" effect="a guaranteed live CSS box-shadow longhand rendering" /> }, shadowSamplesNode("box-shadow-blur-samples", boxShadowBlurSamples)],
+      samples: [{ key: "support", node: <BrowserGatedCssNote property="box-shadow-blur" value="12px" effect="a live rendered effect in browsers that do not implement this longhand" /> }, shadowSamplesNode("box-shadow-blur-samples", boxShadowBlurSamples)],
     },
   ];
 
@@ -472,7 +548,7 @@ export function BoxShadowSpreadDemo() {
     {
       title: "box-shadow-spread:",
       note: "Spread can be negative, and comma-list arbitrary values let layered shadows use different spread distances.",
-      samples: [{ key: "support", node: <BrowserGatedCssNote property="box-shadow-spread" value="2px" effect="a guaranteed live CSS box-shadow longhand rendering" /> }, shadowSamplesNode("box-shadow-spread-samples", boxShadowSpreadSamples)],
+      samples: [{ key: "support", node: <BrowserGatedCssNote property="box-shadow-spread" value="2px" effect="a live rendered effect in browsers that do not implement this longhand" /> }, shadowSamplesNode("box-shadow-spread-samples", boxShadowSpreadSamples)],
     },
   ];
 
@@ -484,7 +560,7 @@ export function BoxShadowPositionDemo() {
     {
       title: "box-shadow-position:",
       note: "Use comma lists when one shadow stack mixes outer and inner layers.",
-      samples: [{ key: "support", node: <BrowserGatedCssNote property="box-shadow-position" value="inset" effect="a guaranteed live CSS box-shadow longhand rendering" /> }, shadowSamplesNode("box-shadow-position-samples", boxShadowPositionSamples, wellBoxClassName)],
+      samples: [{ key: "support", node: <BrowserGatedCssNote property="box-shadow-position" value="inset" effect="a live rendered effect in browsers that do not implement this longhand" /> }, shadowSamplesNode("box-shadow-position-samples", boxShadowPositionSamples, wellBoxClassName)],
     },
   ];
 
@@ -495,7 +571,7 @@ export function InsetShadowDemo() {
   const groups: readonly CoreExampleGroup<ShadowExampleSample>[] = [
     {
       title: "inset-shadow:",
-      note: "The full generated inset scale is shown here, including none for clearing the inset layer.",
+      note: "The full generated inset scale is shown here, including the 1px perimeter token and none for clearing the inset layer.",
       samples: [shadowSamplesNode("inset-shadow-samples", insetShadowSamples, wellBoxClassName)],
     },
   ];
@@ -509,12 +585,19 @@ export function TextShadowDemo() {
   const groups: readonly CoreExampleGroup<ShadowExampleSample>[] = [
     {
       title: "text-shadow:",
-      note: "Each token is shown on the same word weight so the glyph shadow strength is easy to compare.",
-      samples: [shadowSamplesNode("text-shadow-samples", textShadowSamples, textBoxClassName)],
+      note: "Each token is shown on the same word weight; the current draft also permits spread distance and inset shadows.",
+      samples: [{ key: "support", node: <BrowserGatedCssNote property="text-shadow" value="0 1px 2px 3px red inset" effect="a live inset glyph shadow with spread" /> }, shadowSamplesNode("text-shadow-samples", textShadowSamples, textBoxClassName)],
     },
   ];
 
-  return <ShadowDemoCanvas title="text-shadow" intro="Text shadow applies to text glyphs, not the element's rectangle. The generated scale runs from none through 1x-5x." examplesNote="Examples compare the text-shadow scale on the same glyph style." groups={groups} />;
+  return (
+    <ShadowDemoCanvas
+      title="text-shadow"
+      intro="Text shadow applies to text glyphs, not the element's rectangle. The current draft adds spread distance and inset forms to the established outer-shadow syntax."
+      examplesNote="Examples compare the generated scale and a current spread-plus-inset form on the same glyph style."
+      groups={groups}
+    />
+  );
 }
 
 export function RingDemo() {

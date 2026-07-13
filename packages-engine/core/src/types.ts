@@ -201,7 +201,10 @@ export interface BaseContext<Theme extends object = object> {
   theme: Theme;
 }
 
-export interface PreflightContext<Theme extends object = object> extends BaseContext<Theme> {}
+export interface PreflightContext<Theme extends object = object> extends BaseContext<Theme> {
+  /** Utilities produced for this generate() call after postprocessing, including cache hits and excluding preflights. */
+  generated?: readonly StringifiedUtil<Theme>[];
+}
 
 export interface SafeListContext<Theme extends object = object> extends BaseContext<Theme> {}
 

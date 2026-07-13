@@ -23,7 +23,7 @@ const keywordFrameLayoutClassName = `${frameClassName} box-sizing:border d:inlin
 const keywordFrameClassName = `${keywordFrameLayoutClassName} min-h:[56px]`;
 const textFrameClassName = `${frameClassName} m:0 max-w:[220px]`;
 const imageBoxClassName = "w:[96px] h:[96px] bg-size:[100%_100%]";
-const imageResolutionFrameClassName = `${keywordFrameLayoutClassName} align-content:center bg-size:[32px_32px] min-h:[88px]`;
+const imageResolutionFrameClassName = `${keywordFrameLayoutClassName} align-content:center min-h:[88px] bg-repeat:no-repeat bg-position:center`;
 const graphicsTable = tables.graphics as GeneratedVocabTable;
 const transitionsTable = tables.transitions as GeneratedVocabTable;
 const dynamicRangeFrameClassName = "d:grid gap:2x max-w:[620px] p:3x outline outline-width:1 outline-color:[color-mix(in_oklab,currentColor_13%,transparent)] bg-color:[color-mix(in_oklab,currentColor_3%,transparent)]";
@@ -41,8 +41,16 @@ const viewTransitionButtonClassName =
   "appearance:none min-h:[38px] p-y:[7px] p-x:[11px] border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_22%,transparent)] border-color:teal-700@hover radius:2x bg-color:[color-mix(in_oklab,currentColor_5%,transparent)] bg-color:[color-mix(in_oklab,#0f766e_12%,transparent)]@hover text-color:inherit font-family:inherit font-size:[12px] font-weight:7x cursor:pointer outline-offset:3";
 const viewTransitionStatusClassName = "m:0 flex:[1_1_170px] font-size:[11.5px] line-height:[1.45] text-color:[color-mix(in_oklab,currentColor_62%,transparent)]";
 
-// A 2x2 checker upscaled, so image-rendering differences are visible.
-const tinyChecker = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='2' height='2'%3E%3Crect width='1' height='1' fill='%237c3aed'/%3E%3Crect x='1' y='1' width='1' height='1' fill='%237c3aed'/%3E%3C/svg%3E\")";
+// A real 2×2 PNG checker, so interpolation examples exercise raster scaling
+// instead of silently falling back to vector rendering.
+const tinyCheckerData = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAYAAABytg0kAAAAFklEQVR4nGOosXr7/9cZ0f8MIALEAQBhNgr5KWkkkwAAAABJRU5ErkJggg==";
+// An asymmetric JPEG with EXIF Orientation=6 makes from-image and none observably different.
+const orientationRasterData =
+  "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4QAiRXhpZgAATU0AKgAAAAgAAQESAAMAAAABAAYAAAAAAAD/2wBDAAQDAwMDAgQDAwMEBAQFBgoGBgUFBgwICQcKDgwPDg4MDQ0PERYTDxAVEQ0NExoTFRcYGRkZDxIbHRsYHRYYGRj/2wBDAQQEBAYFBgsGBgsYEA0QGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBj/wAARCAAgADADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDzeitz+z7P/nj/AOPH/GvQ/hF4X8E6r4g1+58Y6NLqOmaXodxqbQQzSI5MTRkldrrk7SwAJxzXxtHA1K1SNOG70R+lYXx44fxNWNGNGsm+8YW/9OHkFdT8NP8Aktfg/wD7Ddl/6PSvVP8AhJv2Vf8Aomnij/wIf/5Lq1pnjj9mLR9bs9X074deKIbyznS5gl85m2SIwZWwbsg4IBwQRX1cOAM7jJN0T0cV4uZDVozpx57tNbR6r/EfX9FeEf8ADWXw6/6Avij/AMBoP/j1Y3h34+6Lr/7TVg+mw39ro2sadDpEqXsaK63SzSvC4CbyQTL5eMqP3hY8KK+njwvmXLOc6TiopvXrbp622+4/E3muFvFRmnd2Pm+vWPgHo/8AwkPirxToH2j7N/aPhq7s/P2b/L8x4k3bcjON2cZGfWvJ69s/Ze/5K9qX/YHl/wDR8Nfn+BnKGIhOO6dz8oyKKlj6Sfc1f+GP/wDqof8A5SP/ALfR/wAMf/8AVQ//ACkf/b6+n6K/R/8AXLOP+f3/AJLH/wCRP1P+xMF/J+L/AMz5g/4Y/wD+qh/+Uj/7fWX4f/Z4/sn9o3TNAvdQ/trR7Kyj1m9nez8pG/eukduVPmK25owSGI3IJMcivrOoltrZL2S8W3iW4kRYnmCAO6KWKqW6kAu5A7bm9TVx4yzRxnGrUvdNbRVm+uiT0/Ml5JhE4uEbWd93+rP/2Q==";
+// A larger raster lets image-resolution change natural image dimensions.
+const resolutionRasterData = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAYCAYAAACbU/80AAAASUlEQVR4nGO4o6b2n5b41xlRvJhh1AGjITAaAgMeAmKLvf4Tg2kFRh0wGgKjITDwIaCa/Po/NfFk41ck4VEHjIbAaAgwDHQ2BACQgzr5qW+LCAAAAABJRU5ErkJggg==";
+const resolutionRaster = 'url("' + resolutionRasterData + '")';
+const tinyChecker = `url("${tinyCheckerData}")`;
 
 function KeywordSample({ label, className, children }: { label: ReactNode; className?: string; children: ReactNode }) {
   return (
@@ -60,10 +68,18 @@ function ImageSample({ label, className }: { label: ReactNode; className: string
   );
 }
 
+function ContentImageSample({ label, className }: { label: ReactNode; className: string }) {
+  return (
+    <LabeledSample label={label}>
+      <img alt="" aria-hidden="true" className={`${className} ${imageBoxClassName}`} data-orientation-asset="exif-oriented-raster" height="96" src={orientationRasterData} width="96" />
+    </LabeledSample>
+  );
+}
+
 function ImageResolutionSample({ label, className, children }: { label: ReactNode; className: string; children: ReactNode }) {
   return (
     <LabeledSample label={label}>
-      <div className={`${className} ${imageResolutionFrameClassName}`} data-rendering-asset="" style={{ backgroundImage: tinyChecker }}>
+      <div className={`${className} ${imageResolutionFrameClassName}`} data-rendering-asset="" style={{ backgroundImage: resolutionRaster }}>
         {children}
       </div>
     </LabeledSample>
@@ -72,9 +88,9 @@ function ImageResolutionSample({ label, className, children }: { label: ReactNod
 
 export function DynamicRangeLimitDemo() {
   const panels = [
-    { token: "dynamic-range-limit:standard", label: "standard", caption: "Clamp highlights to reference white.", className: "bg-color:amber-100 text-color:amber-900" },
-    { token: "dynamic-range-limit:constrained", label: "constrained", caption: "Keep highlights moderated in mixed media.", className: "bg-color:teal-100 text-color:teal-900" },
-    { token: "dynamic-range-limit:no-limit", label: "no-limit", caption: "Allow the display's HDR headroom.", className: "bg-color:blue-100 text-color:blue-900" },
+    { token: "dynamic-range-limit:standard", label: "standard", caption: "Clamp highlights to reference white." },
+    { token: "dynamic-range-limit:constrained", label: "constrained", caption: "Keep highlights moderated in mixed media." },
+    { token: "dynamic-range-limit:no-limit", label: "no-limit", caption: "Allow the display's HDR headroom." },
   ] as const;
 
   return (
@@ -87,15 +103,20 @@ export function DynamicRangeLimitDemo() {
       table={graphicsTable}
       title="dynamic-range-limit"
     >
+      <BrowserGatedCssNote property="dynamic-range-limit" value="standard" effect="a visible HDR highlight-range difference" />
+      <BrowserGatedCssNote property="color" value="color(rec2100-linear 2.4 1.35 0.35)" effect="the authored HDR sample color" />
       <div className={dynamicRangeFrameClassName}>
         <div className={dynamicRangeGridClassName}>
           {panels.map((panel) => (
-            <div key={panel.token} className={`${panel.token} ${dynamicRangePanelClassName} ${panel.className}`}>
+            <div key={panel.token} className={`${panel.token} ${dynamicRangePanelClassName} bg-color:[color(rec2100-linear_2.4_1.35_0.35)] text-color:[color(display-p3_0.05_0.05_0.05)]`} data-dynamic-range-subject="">
               <strong className={dynamicRangeLabelClassName}>{panel.label}</strong>
               <span className={dynamicRangeCaptionClassName}>{panel.caption}</span>
             </div>
           ))}
         </div>
+        <p className={dynamicRangeCaptionClassName}>
+          All panels use the same HDR color in rec2100-linear, with channels above reference white. A visible difference requires support for both that color space and dynamic-range-limit, plus an HDR display and rendering path; on SDR, compare the emitted and computed values instead.
+        </p>
         <code className={`dynamic-range-limit:[dynamic-range-limit-mix(standard_40%,no-limit_60%)] ${dynamicRangeCodeClassName}`}>dynamic-range-limit: dynamic-range-limit-mix(standard 40%, no-limit 60%)</code>
       </div>
     </StandardGeneratedDemo>
@@ -172,12 +193,6 @@ export function ImageRenderingDemo() {
       sample: <ImageSample key="auto" label="auto" className="image-rendering:auto" />,
     },
     {
-      className: "image-rendering:edge",
-      guidance: "TeaCSS alias for crisp-edges; use when crisp pixel art should keep hard contrast.",
-      css: "image-rendering:crisp-edges;",
-      sample: <ImageSample key="edge" label="edge alias" className="image-rendering:edge" />,
-    },
-    {
       className: "image-rendering:crisp-edges",
       guidance: "Use the canonical crisp-edges value for sharp upscaled icons or pixel art where supported.",
       css: "image-rendering:crisp-edges;",
@@ -207,21 +222,18 @@ export function ImageRenderingDemo() {
     <DemoCanvasWithReference
       title="image-rendering"
       intro="Image rendering controls how the browser scales raster images."
-      examplesNote="Core image-rendering examples: browser default, TeaCSS alias, pixel art, and smooth interpolation."
-      reference={<RenderingTokenReference anchorPrefix="rendering-image-rendering" rows={rows} cssKeywordValues={["auto", "crisp-edges", "pixelated", "smooth", "high-quality"]} supportedFormValues={["edge"]} />}
-      referenceNote="CSS keywords, TeaCSS-supported aliases, and global keywords for image-rendering."
+      examplesNote="Core image-rendering examples use a real 2×2 PNG so interpolation remains visible when the browser supports each keyword."
+      reference={<RenderingTokenReference anchorPrefix="rendering-image-rendering" rows={rows} cssKeywordValues={["auto", "crisp-edges", "pixelated", "smooth", "high-quality"]} />}
+      referenceNote="Standard CSS keywords and global keywords for image-rendering."
     >
+      <BrowserGatedCssNote property="image-rendering" value="smooth" effect="a live smooth-interpolation rendering" />
+      <BrowserGatedCssNote property="image-rendering" value="high-quality" effect="a live high-quality interpolation rendering" />
       <RenderingCoreExamples
         groups={[
           {
             title: "CSS keywords",
             note: "Use this when scaled pixel art, icons, photos, or low-resolution images need a specific interpolation style.",
             samples: rowsByTokenValue(rows, ["auto", "crisp-edges", "pixelated", "smooth"]),
-          },
-          {
-            title: "TeaCSS aliases",
-            note: "edge maps to crisp-edges for shorter authoring when the intent is sharp pixel edges.",
-            samples: rowsByTokenValue(rows, ["edge"]),
           },
         ]}
       />
@@ -242,11 +254,11 @@ export function WillChangeDemo() {
       ),
     },
     {
-      className: "will-change:scroll",
-      guidance: "TeaCSS alias for scroll-position; use shortly before scroll position is expected to change.",
+      className: "will-change:scroll-position",
+      guidance: "Use shortly before scroll position is expected to change.",
       css: "will-change:scroll-position;",
       sample: (
-        <KeywordSample key="scroll" label="scroll" className="will-change:scroll">
+        <KeywordSample key="scroll-position" label="scroll-position" className="will-change:scroll-position">
           scroll position
         </KeywordSample>
       ),
@@ -267,7 +279,17 @@ export function WillChangeDemo() {
       css: "will-change:transform;",
       sample: (
         <KeywordSample key="transform" label="transform" className="will-change:transform">
-          promoted layer
+          transform hint
+        </KeywordSample>
+      ),
+    },
+    {
+      className: "will-change:[transform,opacity]",
+      guidance: "Hints that both transform and opacity will change soon; comma-separated features share one declaration.",
+      css: "will-change:transform,opacity;",
+      sample: (
+        <KeywordSample key="transform-opacity" label="transform + opacity" className="will-change:[transform,opacity]">
+          two features
         </KeywordSample>
       ),
     },
@@ -277,21 +299,21 @@ export function WillChangeDemo() {
     <DemoCanvasWithReference
       title="will-change"
       intro="Will-change hints which properties may animate or update soon."
-      examplesNote="Core will-change examples: default, common CSS keywords, and the TeaCSS scroll alias."
-      reference={<RenderingTokenReference anchorPrefix="rendering-will-change" rows={rows} cssKeywordValues={["auto", "contents", "transform"]} supportedFormValues={["scroll"]} />}
-      referenceNote="CSS keywords, TeaCSS-supported aliases, and global keywords for will-change."
+      examplesNote="Core will-change examples use the standard keywords plus single-property and comma-separated feature forms."
+      reference={<RenderingTokenReference anchorPrefix="rendering-will-change" rows={rows} cssKeywordValues={["auto", "scroll-position", "contents"]} supportedFormValues={["transform", "[transform,opacity]"]} />}
+      referenceNote="Standard CSS keywords, property-name forms, and global keywords for will-change."
     >
       <RenderingCoreExamples
         groups={[
           {
             title: "CSS keywords",
             note: "Use only for elements that are about to change; leaving it on permanently can waste memory.",
-            samples: rowsByTokenValue(rows, ["auto", "contents", "transform"]),
+            samples: rowsByTokenValue(rows, ["auto", "scroll-position", "contents"]),
           },
           {
-            title: "TeaCSS aliases",
-            note: "scroll maps to scroll-position for concise authoring around imminent scroll updates.",
-            samples: rowsByTokenValue(rows, ["scroll"]),
+            title: "Supported forms",
+            note: "Property names identify the features expected to change; use one comma-separated list when several features will change together.",
+            samples: rowsByTokenValue(rows, ["transform", "[transform,opacity]"]),
           },
         ]}
       />
@@ -314,22 +336,10 @@ export function TextRenderingDemo() {
       sample: <TextSample key="optimizeSpeed" label="optimizeSpeed" className="text-rendering:optimizeSpeed" />,
     },
     {
-      className: "text-rendering:speed",
-      guidance: "Aliases optimizeSpeed for a shorter TeaCSS value when speed is the intent.",
-      css: "text-rendering:optimizeSpeed;",
-      sample: <TextSample key="speed" label="speed alias" className="text-rendering:speed" />,
-    },
-    {
       className: "text-rendering:optimizeLegibility",
       guidance: "Requests legibility optimizations such as kerning and ligatures where the browser supports them.",
       css: "text-rendering:optimizeLegibility;",
       sample: <TextSample key="optimizeLegibility" label="optimizeLegibility" className="text-rendering:optimizeLegibility" />,
-    },
-    {
-      className: "text-rendering:legibility",
-      guidance: "Aliases optimizeLegibility for copy where readable typography matters more than paint speed.",
-      css: "text-rendering:optimizeLegibility;",
-      sample: <TextSample key="legibility" label="legibility alias" className="text-rendering:legibility" />,
     },
     {
       className: "text-rendering:geometricPrecision",
@@ -337,21 +347,15 @@ export function TextRenderingDemo() {
       css: "text-rendering:geometricPrecision;",
       sample: <TextSample key="geometricPrecision" label="geometricPrecision" className="text-rendering:geometricPrecision" />,
     },
-    {
-      className: "text-rendering:precision",
-      guidance: "Aliases geometricPrecision for places where exact glyph geometry is the intent.",
-      css: "text-rendering:geometricPrecision;",
-      sample: <TextSample key="precision" label="precision alias" className="text-rendering:precision" />,
-    },
     ...cssWideRenderingRows("text-rendering", "text-rendering"),
   ];
   return (
     <DemoCanvasWithReference
       title="text-rendering"
       intro="Text rendering hints whether to optimize for speed, legibility, or geometry."
-      examplesNote="Core text-rendering examples: canonical CSS keywords and shorter TeaCSS aliases."
-      reference={<RenderingTokenReference anchorPrefix="rendering-text-rendering" rows={rows} cssKeywordValues={["auto", "optimizeSpeed", "optimizeLegibility", "geometricPrecision"]} supportedFormValues={["speed", "legibility", "precision"]} />}
-      referenceNote="CSS keywords, TeaCSS-supported aliases, and global keywords for text-rendering."
+      examplesNote="Core text-rendering examples use only the canonical CSS keywords."
+      reference={<RenderingTokenReference anchorPrefix="rendering-text-rendering" rows={rows} cssKeywordValues={["auto", "optimizeSpeed", "optimizeLegibility", "geometricPrecision"]} />}
+      referenceNote="Standard CSS keywords and global keywords for text-rendering."
     >
       <RenderingCoreExamples
         groups={[
@@ -359,11 +363,6 @@ export function TextRenderingDemo() {
             title: "CSS keywords",
             note: "The visual effect is subtle and browser dependent, so use it as a rendering hint rather than a layout control.",
             samples: rowsByTokenValue(rows, ["auto", "optimizeSpeed", "optimizeLegibility", "geometricPrecision"]),
-          },
-          {
-            title: "TeaCSS aliases",
-            note: "Aliases map to the longer CSS keywords when the intent is speed, legibility, or geometric precision.",
-            samples: rowsByTokenValue(rows, ["speed", "legibility", "precision"]),
           },
         ]}
       />
@@ -377,42 +376,55 @@ export function ImageOrientationDemo() {
       className: "image-orientation:from-image",
       guidance: "Respects EXIF orientation metadata from the source image when such metadata exists.",
       css: "image-orientation:from-image;",
-      sample: <ImageSample key="from-image" label="from-image" className="image-orientation:from-image" />,
+      sample: <ContentImageSample key="from-image" label="from-image" className="image-orientation:from-image" />,
     },
     {
       className: "image-orientation:none",
-      guidance: "Ignores source image orientation metadata and renders from the encoded pixel data.",
+      guidance: "For content images, ignores source orientation metadata and renders from the encoded pixel data.",
       css: "image-orientation:none;",
-      sample: <ImageSample key="none" label="none" className="image-orientation:none" />,
+      sample: <ContentImageSample key="none" label="none" className="image-orientation:none" />,
     },
-    ...cssWideRenderingRows("image-orientation", "image-orientation"),
+    {
+      className: "image-orientation:flip",
+      guidance: "Uses the deprecated optional flip value to mirror a content image horizontally after a 0deg rotation.",
+      css: "image-orientation:flip;",
+      sample: <ContentImageSample key="flip" label="flip" className="image-orientation:flip" />,
+    },
+    {
+      className: "image-orientation:[90deg]",
+      guidance: "Uses the deprecated optional angle form to rotate a content image 90 degrees clockwise.",
+      css: "image-orientation:90deg;",
+      sample: <ContentImageSample key="90deg" label="[90deg]" className="image-orientation:[90deg]" />,
+    },
     {
       className: "image-orientation:[90deg_flip]",
-      guidance: "Applies a manual orientation value; underscores become spaces inside arbitrary values.",
+      guidance: "Uses the deprecated optional combined form to rotate a content image, then flip it horizontally.",
       css: "image-orientation:90deg flip;",
-      sample: <ImageSample key="manual" label="[90deg_flip]" className="image-orientation:[90deg_flip]" />,
+      sample: <ContentImageSample key="90deg-flip" label="[90deg_flip]" className="image-orientation:[90deg_flip]" />,
     },
+    ...cssWideRenderingRows("image-orientation", "image-orientation"),
   ];
   return (
     <DemoCanvasWithReference
       title="image-orientation"
-      intro="Image orientation controls whether an image honors source metadata or a manual rotation/flip."
-      examplesNote="Core image-orientation examples: source metadata, no metadata, and bracketed manual orientation."
-      reference={<RenderingTokenReference anchorPrefix="rendering-image-orientation" rows={rows} cssKeywordValues={["from-image", "none"]} supportedFormValues={["[90deg_flip]"]} />}
-      referenceNote="CSS keywords, TeaCSS-supported arbitrary forms, and global keywords for image-orientation."
+      intro="Image orientation corrects source-image orientation before layout; it is optional for implementations."
+      examplesNote="The EXIF-oriented content-image fixture makes metadata and manual orientation inspectable. Deprecated angle/flip values apply only to content images; decorative images keep from-image behavior."
+      reference={<RenderingTokenReference anchorPrefix="rendering-image-orientation" rows={rows} cssKeywordValues={["from-image", "none", "flip"]} supportedFormValues={["[90deg]", "[90deg_flip]"]} />}
+      referenceNote="Current CSS Images 3 values and global keywords. Angle/flip forms remain standardized but are deprecated and optional."
     >
-      <BrowserGatedCssNote property="image-orientation" value="90deg flip" effect="a guaranteed live manual rotation/flip rendering" />
+      <BrowserGatedCssNote property="image-orientation" value="none" effect="the live EXIF metadata override shown by this fixture" />
+      <BrowserGatedCssNote property="image-orientation" value="90deg flip" effect="the deprecated manual orientation shown by this fixture" />
       <RenderingCoreExamples
         groups={[
           {
-            title: "CSS keywords",
-            note: "The visible effect requires image orientation data or a source where rotation and flip are meaningful.",
+            title: "Metadata keywords",
+            note: "The fixture carries EXIF Orientation=6, so from-image honors its metadata while none exposes the encoded content-image orientation.",
             samples: rowsByTokenValue(rows, ["from-image", "none"]),
           },
           {
-            title: "Supported forms",
-            note: "Bracket syntax keeps a manual orientation fragment intact; underscores become spaces in the emitted CSS.",
-            samples: rowsByTokenValue(rows, ["[90deg_flip]"]),
+            title: "Deprecated manual orientation",
+            note: "Angle/flip values reproduce source-orientation corrections only where implemented. For new authored layout rotation or mirroring, use CSS transforms.",
+            samples: rowsByTokenValue(rows, ["flip", "[90deg]", "[90deg_flip]"]),
           },
         ]}
       />
@@ -434,7 +446,7 @@ export function ImageResolutionDemo() {
     },
     {
       className: "image-resolution:[from-image_snap]",
-      guidance: "Uses image metadata, then rounds that density so image pixels map cleanly to device pixels.",
+      guidance: "Uses image metadata, then requests the optional snap adjustment for the current display.",
       css: "image-resolution:from-image snap;",
       sample: (
         <ImageResolutionSample key="from-image-snap" label="[from-image_snap]" className="image-resolution:[from-image_snap]">
@@ -454,11 +466,11 @@ export function ImageResolutionDemo() {
     },
     {
       className: "image-resolution:2dppx",
-      guidance: "Treats the raster as a two-device-pixel-density image, useful for high-density screen assets.",
+      guidance: "Uses two image pixels per CSS px (192dpi), so natural CSS dimensions are half the source pixel dimensions.",
       css: "image-resolution:2dppx;",
       sample: (
         <ImageResolutionSample key="2dppx" label="2dppx" className="image-resolution:2dppx">
-          retina asset
+          2× source density
         </ImageResolutionSample>
       ),
     },
@@ -495,7 +507,7 @@ export function ImageResolutionDemo() {
     },
     {
       className: "image-resolution:[300dpi_snap]",
-      guidance: "Combines an explicit resolution with snap when the image should align to device pixels.",
+      guidance: "Combines an explicit resolution with a request for the optional snap adjustment.",
       css: "image-resolution:300dpi snap;",
       sample: (
         <ImageResolutionSample key="snap-fallback" label="[300dpi_snap]" className="image-resolution:[300dpi_snap]">
@@ -512,7 +524,8 @@ export function ImageResolutionDemo() {
       reference={<RenderingTokenReference anchorPrefix="rendering-image-resolution" rows={rows} cssKeywordValues={["from-image"]} supportedFormValues={["[from-image_snap]", "1dppx", "2dppx", "96dpi", "300dpi", "[from-image_300dpi]", "[300dpi_snap]"]} />}
       referenceNote="CSS keywords, TeaCSS-supported density forms, arbitrary forms, and global keywords for image-resolution."
     >
-      <BrowserGatedCssNote property="image-resolution" value="1dppx" effect="a guaranteed live raster density effect in current Chromium" />
+      <BrowserGatedCssNote property="image-resolution" value="1dppx" effect="a live raster density effect" />
+      <BrowserGatedCssNote property="image-resolution" value="300dpi snap" effect="the optional snapped-density behavior shown by the advanced sample" />
       <RenderingCoreExamples
         groups={[
           {
@@ -602,9 +615,9 @@ export function ViewTransitionNameDemo() {
     },
     {
       className: "view-transition-name:auto",
-      guidance: "Asks the browser to derive a unique transition name, using the element id when one is present.",
+      guidance: "When supported, asks the browser to derive a unique transition name, using the element id when one is present.",
       css: "view-transition-name:auto;",
-      sample: <ViewTransitionNameSample key="auto" label="auto" className="view-transition-name:auto" detail="auto derives a unique name from the element id when present, allowing matching ids to pair across documents." />,
+      sample: <ViewTransitionNameSample key="auto" label="auto" className="view-transition-name:auto" detail="When supported, auto derives a unique name from the element id, allowing matching ids to pair across documents." />,
     },
     {
       className: "view-transition-name:match-element",
@@ -627,7 +640,7 @@ export function ViewTransitionNameDemo() {
   ];
   const tokenRows = rowsForGeneratedGuidance(transitionsTable, "view-transition-name", (value) => {
     if (value === "none") return "Opts the element out of having its own named view transition group.";
-    if (value === "auto") return "Asks the browser to derive a unique name, using the element id when one is present.";
+    if (value === "auto") return "When supported, asks the browser to derive a unique name, using the element id when one is present.";
     if (value === "match-element") return "Asks the browser to derive a unique name from element identity for same-document transitions.";
     if (value === "header") return "Uses the custom identifier header as the transition name.";
     return supportedValueGuidance("view-transition-name", value);
@@ -641,11 +654,12 @@ export function ViewTransitionNameDemo() {
       reference={<RenderingTokenReference anchorPrefix="rendering-view-transition-name" rows={tokenRows} cssKeywordValues={["none", "auto", "match-element"]} supportedFormValues={["header", "[hero-card]", "$viewTransitionName"]} />}
       referenceNote="Latest CSS keywords and TeaCSS-supported custom-ident, variable, and global forms for view-transition-name."
     >
+      <BrowserGatedCssNote property="view-transition-name" value="auto" effect="automatic id-derived transition naming" />
       <RenderingCoreExamples
         groups={[
           {
             title: "CSS keywords",
-            note: "none opts out; auto can derive a stable name from an id; match-element derives an identity-based name for same-document transitions.",
+            note: "none opts out; where supported, auto derives a stable name from an id; match-element derives an identity-based name for same-document transitions.",
             samples: rowsByTokenValue(rows, ["none", "auto", "match-element"]),
           },
           {

@@ -4,6 +4,7 @@ import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
 import { demoSampleGridClassName, LabeledSample } from "../_shared/DemoPrimitives";
 import { type RuleGuidanceRow, type RuleReferenceGroup, ruleFrameClassName } from "../_shared/RuleTokenGallery";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
+import { BrowserGatedCssNote } from "../_shared/SupportNotes";
 import { referenceRows, rowsByTokenValue } from "../_shared/tokenReferenceRows";
 
 type CompositingRow = RuleGuidanceRow;
@@ -19,13 +20,13 @@ const isolationGroupClassName = "position:relative d:grid align-content:between 
 const isolationCaptionClassName = "position:relative max-w:[25ch] font-size:[11.5px] line-height:[1.35] font-weight:7x text-color:[#172554]";
 const isolationBlenderClassName = "mix-blend-mode:multiply justify-self:end d:grid place-items:center w:[112px] min-h:[48px] p:2x bg-color:cyan-400 text-color:[#172554] font-size:[12px] font-weight:7x text-align:center";
 const opacityValues = ["0", "5", "10", "20", "25", "30", "40", "50", "60", "70", "75", "80", "90", "95", "100"] as const;
-const blendModes = ["normal", "multiply", "screen", "overlay", "darken", "lighten", "color-dodge", "color-burn", "hard-light", "soft-light", "difference", "exclusion", "hue", "saturation", "color", "luminosity", "plus-darker", "plus-lighter"] as const;
-const backgroundBlendModes = blendModes.filter((mode) => mode !== "plus-darker" && mode !== "plus-lighter");
+const blendModes = ["normal", "multiply", "screen", "overlay", "darken", "lighten", "color-dodge", "color-burn", "hard-light", "soft-light", "difference", "exclusion", "hue", "saturation", "color", "luminosity", "plus-lighter"] as const;
+const backgroundBlendModes = blendModes;
 type BlendMode = (typeof blendModes)[number];
 const compositingSourceHint = [
   "opacity:0 opacity:5 opacity:10 opacity:20 opacity:25 opacity:30 opacity:40 opacity:50 opacity:60 opacity:70 opacity:75 opacity:80 opacity:90 opacity:95 opacity:100",
-  "mix-blend-mode:normal mix-blend-mode:multiply mix-blend-mode:screen mix-blend-mode:overlay mix-blend-mode:darken mix-blend-mode:lighten mix-blend-mode:color-dodge mix-blend-mode:color-burn mix-blend-mode:hard-light mix-blend-mode:soft-light mix-blend-mode:difference mix-blend-mode:exclusion mix-blend-mode:hue mix-blend-mode:saturation mix-blend-mode:color mix-blend-mode:luminosity mix-blend-mode:plus-darker mix-blend-mode:plus-lighter",
-  "bg-blend-mode:normal bg-blend-mode:multiply bg-blend-mode:screen bg-blend-mode:overlay bg-blend-mode:darken bg-blend-mode:lighten bg-blend-mode:color-dodge bg-blend-mode:color-burn bg-blend-mode:hard-light bg-blend-mode:soft-light bg-blend-mode:difference bg-blend-mode:exclusion bg-blend-mode:hue bg-blend-mode:saturation bg-blend-mode:color bg-blend-mode:luminosity",
+  "mix-blend-mode:normal mix-blend-mode:multiply mix-blend-mode:screen mix-blend-mode:overlay mix-blend-mode:darken mix-blend-mode:lighten mix-blend-mode:color-dodge mix-blend-mode:color-burn mix-blend-mode:hard-light mix-blend-mode:soft-light mix-blend-mode:difference mix-blend-mode:exclusion mix-blend-mode:hue mix-blend-mode:saturation mix-blend-mode:color mix-blend-mode:luminosity mix-blend-mode:plus-lighter",
+  "bg-blend-mode:normal bg-blend-mode:multiply bg-blend-mode:screen bg-blend-mode:overlay bg-blend-mode:darken bg-blend-mode:lighten bg-blend-mode:color-dodge bg-blend-mode:color-burn bg-blend-mode:hard-light bg-blend-mode:soft-light bg-blend-mode:difference bg-blend-mode:exclusion bg-blend-mode:hue bg-blend-mode:saturation bg-blend-mode:color bg-blend-mode:luminosity bg-blend-mode:plus-lighter",
 ].join(" ");
 function CompositingCoreExamples({ groups }: { groups: readonly CompositingExampleGroup[] }) {
   return <CoreExampleGroups groups={groups} listAttribute="data-compositing-example-list" renderSamples={(group) => <div className={demoSampleGridClassName}>{group.samples}</div>} rowAttribute="data-compositing-example-row" sourceHint={compositingSourceHint} />;
@@ -67,7 +68,7 @@ function supportedFormsTokenReference(anchorPrefix: string, rows: readonly Compo
 
 function opacityGuidance(value: (typeof opacityValues)[number]) {
   if (value === "0") return "Makes the whole element fully transparent while it still keeps its layout space.";
-  if (value === "100") return "Keeps the whole element fully opaque, the normal default for visible UI.";
+  if (value === "100") return "Adds no group transparency, preserving the authored alpha of the element and its descendants.";
   const amount = Number(value);
   if (amount <= 25) return `Use ${value}% opacity for very quiet overlays, disabled previews, or background-only hints.`;
   if (amount <= 60) return `Use ${value}% opacity when both the element and the backdrop should remain visible.`;
@@ -88,11 +89,10 @@ function blendGuidance(mode: BlendMode, target: "element" | "background") {
   if (mode === "soft-light") return "A gentler contrast blend than hard-light, closer to soft studio lighting.";
   if (mode === "difference") return "Subtracts channel values so overlap inverts into high-contrast colors.";
   if (mode === "exclusion") return "A lower-contrast cousin of difference for softer inversion effects.";
-  if (mode === "hue") return "A component mode: keeps backdrop lightness/saturation but uses the source hue.";
-  if (mode === "saturation") return "A component mode: keeps backdrop hue/lightness but uses the source saturation.";
-  if (mode === "color") return "A component mode: uses source hue and saturation while preserving backdrop lightness.";
-  if (mode === "luminosity") return "A component mode: keeps backdrop color but uses the source lightness.";
-  if (mode === "plus-darker") return "Darkens additive compositing results, useful for view-transition cross-fades.";
+  if (mode === "hue") return "A non-separable component mode: source hue with backdrop saturation and luminosity.";
+  if (mode === "saturation") return "A non-separable component mode: source saturation with backdrop hue and luminosity.";
+  if (mode === "color") return "A non-separable component mode: source hue and saturation with backdrop luminosity.";
+  if (mode === "luminosity") return "A non-separable component mode: source luminosity with backdrop hue and saturation.";
   return "Lightens additive compositing results, useful for avoiding dark flashes in cross-fades.";
 }
 
@@ -119,7 +119,7 @@ function MixBlendSample({ mode }: { mode: BlendMode }) {
   );
 }
 
-function BackgroundBlendSample({ mode }: { mode: Exclude<BlendMode, "plus-darker" | "plus-lighter"> }) {
+function BackgroundBlendSample({ mode }: { mode: BlendMode }) {
   return (
     <LabeledSample label={`bg-blend-mode:${mode}`}>
       <div data-compositing-subject={`bg-blend-mode:${mode}`} className={`bg-blend-mode:${mode} ${backgroundBlendSwatchClassName}`}>
@@ -151,7 +151,7 @@ export function OpacityDemo() {
     <DemoCanvasWithReference
       title="opacity"
       intro="Opacity controls how transparent the whole element is, including its descendants."
-      examplesNote="Core opacity examples: transparent, muted, blended, and fully opaque whole-element states."
+      examplesNote="Core opacity examples: transparent, muted, blended, and no-additional-group-transparency states."
       reference={supportedFormsTokenReference("compositing-opacity", rows)}
       referenceNote="TeaCSS-supported opacity percentage forms."
     >
@@ -187,8 +187,8 @@ export function MixBlendModeDemo() {
           },
           {
             title: "Component and additive modes",
-            note: "Component modes swap hue, saturation, color, or luminosity; plus modes are useful for view-transition cross-fades.",
-            samples: [<MixBlendSample key="color" mode="color" />, <MixBlendSample key="luminosity" mode="luminosity" />, <MixBlendSample key="plus-darker" mode="plus-darker" />, <MixBlendSample key="plus-lighter" mode="plus-lighter" />],
+            note: "Component modes swap hue, saturation, color, or luminosity; plus-lighter is useful for view-transition cross-fades.",
+            samples: [<MixBlendSample key="color" mode="color" />, <MixBlendSample key="luminosity" mode="luminosity" />, <MixBlendSample key="plus-lighter" mode="plus-lighter" />],
           },
         ]}
       />
@@ -228,17 +228,25 @@ export function BackgroundBlendModeDemo() {
   return (
     <DemoCanvasWithReference
       title="background-blend-mode"
-      intro="Background blend mode blends an element's own background layers with each other."
+      intro="Background blend mode blends each background image with the layers below it and, at the bottom, the element's background color."
       examplesNote="Core background-blend-mode examples: normal painting, darkening, lightening, and component blends."
       reference={cssKeywordTokenReference("compositing-background-blend-mode", rows, backgroundBlendModes)}
       referenceNote="CSS blend-mode keywords for background-blend-mode."
     >
+      <BrowserGatedCssNote property="background-blend-mode" value="plus-lighter" effect="the additive blend result in every browser" />
       <CompositingCoreExamples
         groups={[
           {
             title: "Layer blend modes",
             note: "Use this when the blend should happen within one element rather than between an element and its backdrop.",
-            samples: [<BackgroundBlendSample key="normal" mode="normal" />, <BackgroundBlendSample key="multiply" mode="multiply" />, <BackgroundBlendSample key="screen" mode="screen" />, <BackgroundBlendSample key="overlay" mode="overlay" />, <BackgroundBlendSample key="color" mode="color" />],
+            samples: [
+              <BackgroundBlendSample key="normal" mode="normal" />,
+              <BackgroundBlendSample key="multiply" mode="multiply" />,
+              <BackgroundBlendSample key="screen" mode="screen" />,
+              <BackgroundBlendSample key="overlay" mode="overlay" />,
+              <BackgroundBlendSample key="color" mode="color" />,
+              <BackgroundBlendSample key="plus-lighter" mode="plus-lighter" />,
+            ],
           },
         ]}
       />

@@ -141,37 +141,37 @@ export const w3cPropertyCoverageGroups = [
     "total": 12
   },
   {
-    "module": "compositing-1",
+    "module": "compositing-2",
     "rows": [
       {
         "property": "background-blend-mode",
-        "url": "https://www.w3.org/TR/compositing-1/#propdef-background-blend-mode",
+        "url": "https://drafts.csswg.org/compositing-2/#propdef-background-blend-mode",
         "teacss": "supported",
-        "w3cStatus": "CRD",
+        "w3cStatus": "ED",
         "syntax": [
           "bg-blend-mode:"
         ],
-        "note": "Supported because `background-blend-mode` is a focused paint and visual-rendering control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `bg-blend-mode:` because that is the established project vocabulary for this area; the coverage row keeps the W3C property visible so the alias remains auditable. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. Its Candidate Recommendation status gives enough stability for default documentation while still leaving room for examples to clarify browser behavior."
+        "note": "Supported because `background-blend-mode` is a focused paint and visual-rendering control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `bg-blend-mode:` because that is the established project vocabulary for this area; the coverage row keeps the W3C property visible so the alias remains auditable. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. The current Compositing Level 2 Editor's Draft defines the complete blend-mode surface documented by Storybook."
       },
       {
         "property": "isolation",
-        "url": "https://www.w3.org/TR/compositing-1/#propdef-isolation",
+        "url": "https://drafts.csswg.org/compositing-2/#propdef-isolation",
         "teacss": "supported",
-        "w3cStatus": "CRD",
+        "w3cStatus": "ED",
         "syntax": [
           "isolation:"
         ],
-        "note": "Supported because `isolation` is a focused paint and visual-rendering control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `isolation:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. Its Candidate Recommendation status gives enough stability for default documentation while still leaving room for examples to clarify browser behavior."
+        "note": "Supported because `isolation` is a focused paint and visual-rendering control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `isolation:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. The current Compositing Level 2 Editor's Draft is the reviewed source for its group-isolation behavior."
       },
       {
         "property": "mix-blend-mode",
-        "url": "https://www.w3.org/TR/compositing-1/#propdef-mix-blend-mode",
+        "url": "https://drafts.csswg.org/compositing-2/#propdef-mix-blend-mode",
         "teacss": "supported",
-        "w3cStatus": "CRD",
+        "w3cStatus": "ED",
         "syntax": [
           "mix-blend-mode:"
         ],
-        "note": "Supported because `mix-blend-mode` is a focused paint and visual-rendering control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `mix-blend-mode:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. Its Candidate Recommendation status gives enough stability for default documentation while still leaving room for examples to clarify browser behavior."
+        "note": "Supported because `mix-blend-mode` is a focused paint and visual-rendering control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `mix-blend-mode:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. The current Compositing Level 2 Editor's Draft defines the complete blend-mode surface documented by Storybook."
       }
     ],
     "supported": 3,
@@ -1447,7 +1447,7 @@ export const w3cPropertyCoverageGroups = [
         "syntax": [
           "box-shadow-blur:"
         ],
-        "note": "Supported because `box-shadow-blur` is a focused paint and visual-rendering control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `box-shadow-blur:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported as a spec-backed CSS Borders 4 shadow longhand because TeaCSS implements `box-shadow-blur:` and emits `box-shadow-blur` directly. Browser support is not assumed: Storybook keeps the token and declaration inspectable, checks `CSS.supports`, and marks the visual example browser-dependent instead of promising a live effect. The indexed W3C status is WD, so this surface remains explicitly browser-gated."
       },
       {
         "property": "box-shadow-color",
@@ -1457,7 +1457,7 @@ export const w3cPropertyCoverageGroups = [
         "syntax": [
           "box-shadow-color:"
         ],
-        "note": "Supported because `box-shadow-color` is a focused paint and visual-rendering control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `box-shadow-color:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported as a spec-backed CSS Borders 4 shadow longhand because TeaCSS implements `box-shadow-color:` and emits `box-shadow-color` directly. Browser support is not assumed: Storybook keeps the token and declaration inspectable, checks `CSS.supports`, and marks the visual example browser-dependent instead of promising a live effect. The indexed W3C status is WD, so this surface remains explicitly browser-gated."
       },
       {
         "property": "box-shadow-offset",
@@ -1467,7 +1467,7 @@ export const w3cPropertyCoverageGroups = [
         "syntax": [
           "box-shadow-offset:"
         ],
-        "note": "Supported because `box-shadow-offset` is a focused motion and timeline control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `box-shadow-offset:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It belongs to the motion vocabulary authors compose deliberately, where a named atomic class is easier to audit than a bundled animation preset. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported as a spec-backed CSS Borders 4 shadow-geometry longhand because TeaCSS implements `box-shadow-offset:` and emits `box-shadow-offset` directly; it controls paint geometry, not motion or timeline behavior. Browser support is not assumed: Storybook keeps the token and declaration inspectable, checks `CSS.supports`, and marks the visual example browser-dependent instead of promising a live effect. The indexed W3C status is WD, so this surface remains explicitly browser-gated."
       },
       {
         "property": "box-shadow-position",
@@ -1477,7 +1477,7 @@ export const w3cPropertyCoverageGroups = [
         "syntax": [
           "box-shadow-position:"
         ],
-        "note": "Supported because `box-shadow-position` is a focused paint and visual-rendering control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `box-shadow-position:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported as a spec-backed CSS Borders 4 shadow longhand because TeaCSS implements `box-shadow-position:` and emits `box-shadow-position` directly. Browser support is not assumed: Storybook keeps the token and declaration inspectable, checks `CSS.supports`, and marks the visual example browser-dependent instead of promising a live effect. The indexed W3C status is WD, so this surface remains explicitly browser-gated."
       },
       {
         "property": "box-shadow-spread",
@@ -1487,7 +1487,7 @@ export const w3cPropertyCoverageGroups = [
         "syntax": [
           "box-shadow-spread:"
         ],
-        "note": "Supported because `box-shadow-spread` is a focused paint and visual-rendering control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `box-shadow-spread:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported as a spec-backed CSS Borders 4 shadow longhand because TeaCSS implements `box-shadow-spread:` and emits `box-shadow-spread` directly. Browser support is not assumed: Storybook keeps the token and declaration inspectable, checks `CSS.supports`, and marks the visual example browser-dependent instead of promising a live effect. The indexed W3C status is WD, so this surface remains explicitly browser-gated."
       },
       {
         "property": "corner",
@@ -2141,7 +2141,7 @@ export const w3cPropertyCoverageGroups = [
         "syntax": [
           "dynamic-range-limit:"
         ],
-        "note": "Supported because `dynamic-range-limit` is a focused paint and visual-rendering control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `dynamic-range-limit:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported as an implemented CSS Color HDR draft property because TeaCSS keeps the W3C spelling `dynamic-range-limit:` and emits `dynamic-range-limit` directly. Storybook uses the same extended-range color for every comparison and explains that a visible difference requires an HDR display and HDR-capable rendering path; SDR output is not presented as proof of the property effect. The indexed W3C status is WD, so this surface remains explicitly capability-dependent."
       }
     ],
     "supported": 1,
@@ -3502,13 +3502,13 @@ export const w3cPropertyCoverageGroups = [
     "rows": [
       {
         "property": "image-orientation",
-        "url": "https://www.w3.org/TR/css-images-3/#propdef-image-orientation",
+        "url": "https://drafts.csswg.org/css-images-3/#propdef-image-orientation",
         "teacss": "supported",
-        "w3cStatus": "CRD",
+        "w3cStatus": "ED",
         "syntax": [
           "image-orientation:"
         ],
-        "note": "Supported because `image-orientation` is a focused paint and visual-rendering control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `image-orientation:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. Its Candidate Recommendation status gives enough stability for default documentation while still leaving room for examples to clarify browser behavior."
+        "note": "Supported against the current CSS Images Level 3 Editor's Draft, where the whole `image-orientation` property is optional and at-risk. TeaCSS keeps `image-orientation:` explicit and Storybook browser-gates the effect instead of assuming support. The angle and `flip` alternatives are additionally deprecated and optional to implement: they affect content images, while decorative images continue to behave as `from-image`. Authors should prefer transforms for ordinary layout rotation or mirroring."
       },
       {
         "property": "image-rendering",
@@ -3548,7 +3548,7 @@ export const w3cPropertyCoverageGroups = [
         "syntax": [
           "image-resolution:"
         ],
-        "note": "Supported because `image-resolution` is a focused paint and visual-rendering control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `image-resolution:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported as an implemented CSS Images 4 draft property because TeaCSS keeps the W3C spelling `image-resolution:` and emits `image-resolution` directly. Browser support is not assumed: Storybook uses a real raster fixture, checks `CSS.supports`, and keeps the token and declaration inspectable when the current browser cannot render a live density difference. The indexed W3C status is WD, so this surface remains explicitly browser-gated."
       },
       {
         "property": "object-fit",
@@ -6336,13 +6336,13 @@ export const w3cPropertyCoverageGroups = [
       },
       {
         "property": "text-shadow",
-        "url": "https://www.w3.org/TR/css-text-decor-3/#propdef-text-shadow",
+        "url": "https://drafts.csswg.org/css-text-decor-4/#propdef-text-shadow",
         "teacss": "supported",
-        "w3cStatus": "CRD",
+        "w3cStatus": "ED",
         "syntax": [
           "text-shadow:"
         ],
-        "note": "Supported because `text-shadow` is a focused typography and writing-system control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `text-shadow:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It affects real text layout, international writing, or typographic polish, so Storybook can explain the CSS behavior with readable examples instead of hiding it behind a generic text helper. Its Candidate Recommendation status gives enough stability for default documentation while still leaving room for examples to clarify browser behavior."
+        "note": "Supported because `text-shadow` is a focused typography and writing-system control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `text-shadow:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It affects real text layout, international writing, or typographic polish, so Storybook can explain the CSS behavior with readable examples instead of hiding it behind a generic text helper. The current Text Decoration Level 4 Editor's Draft is the source for the documented spread-distance and inset forms."
       },
       {
         "property": "text-underline-position",
@@ -6978,13 +6978,13 @@ export const w3cPropertyCoverageGroups = [
     "rows": [
       {
         "property": "view-transition-name",
-        "url": "https://www.w3.org/TR/css-view-transitions-1/#propdef-view-transition-name",
+        "url": "https://drafts.csswg.org/css-view-transitions-2/#propdef-view-transition-name",
         "teacss": "supported",
-        "w3cStatus": "CRD",
+        "w3cStatus": "ED",
         "syntax": [
           "view-transition-name:"
         ],
-        "note": "Supported because `view-transition-name` is a focused motion and timeline control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `view-transition-name:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It belongs to the motion vocabulary authors compose deliberately, where a named atomic class is easier to audit than a bundled animation preset. Its Candidate Recommendation status gives enough stability for default documentation while still leaving room for examples to clarify browser behavior."
+        "note": "Supported because `view-transition-name` is an implemented motion control whose W3C spelling maps directly to `view-transition-name:`. Storybook uses the current CSS View Transitions Level 2 Editor's Draft because it adds the `auto` value beyond Level 1. That value is browser-gated in the examples, so the token and emitted declaration remain inspectable without claiming that every browser can generate its Level 2 name."
       }
     ],
     "supported": 1,
@@ -7228,13 +7228,11 @@ export const w3cPropertyCoverageGroups = [
     "rows": [
       {
         "property": "fill",
-        "url": "https://www.w3.org/TR/fill-stroke-3/#propdef-fill",
-        "teacss": "supported",
+        "url": "https://drafts.csswg.org/fill-stroke/#propdef-fill",
+        "teacss": "unsupported",
         "w3cStatus": "FPWD",
-        "syntax": [
-          "fill-color:"
-        ],
-        "note": "Supported because `fill` is a focused paint and visual-rendering control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `fill-color:` because that is the established project vocabulary for this area; the coverage row keeps the W3C property visible so the alias remains auditable. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. The indexed W3C status is early; TeaCSS support here is limited to the documented rule and should not be read as a claim that the whole module is finalized."
+        "syntax": [],
+        "note": "Not provided because the current Fill and Stroke draft defines `fill` as a multi-property paint shorthand. TeaCSS exposes the focused `fill-color:` longhand instead, so using it does not reset fill images, origin, position, size, or repeat."
       },
       {
         "property": "fill-break",
@@ -7242,15 +7240,17 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "unsupported",
         "w3cStatus": "FPWD",
         "syntax": [],
-        "note": "Not provided because `fill-break` is from the early Fill and Stroke 3 paint-layer model, where image, origin, repeat, break, and stroke-geometry behavior still lacks a dependable browser contract. TeaCSS supports the stable SVG fill and stroke properties, but avoids publishing draft paint-layer longhands that cannot yet be taught with reliable examples. At this early stage, publishing a token would turn a moving design hook into API surface before authors can reliably test it."
+        "note": "Not provided because `fill-break` remains in the early Fill and Stroke image-layer or geometry surface without dependable interoperable behavior. TeaCSS does support the draft `fill-color:` and `stroke-color:` color-component longhands; this omission is limited to the remaining image-layer and geometry longhands, not the whole Fill and Stroke model. Publishing this token before its behavior is verifiable would create unreliable API surface."
       },
       {
         "property": "fill-color",
-        "url": "https://www.w3.org/TR/fill-stroke-3/#propdef-fill-color",
-        "teacss": "unsupported",
+        "url": "https://drafts.csswg.org/fill-stroke/#propdef-fill-color",
+        "teacss": "supported",
         "w3cStatus": "FPWD",
-        "syntax": [],
-        "note": "Not provided from Fill and Stroke 3 because TeaCSS already uses `fill-color:` as the stable public spelling for the SVG `fill` paint utility. Reusing that same token for the draft `fill-color` longhand would make the class ambiguous, so the existing SVG mapping remains the authoritative behavior."
+        "syntax": [
+          "fill-color:"
+        ],
+        "note": "Supported as the current Fill and Stroke `fill-color` longhand. TeaCSS accepts color values only and deliberately excludes legacy `fill` paint values such as `none`, `url()`, and `context-fill`, keeping the token aligned with the draft property grammar."
       },
       {
         "property": "fill-image",
@@ -7258,7 +7258,7 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "unsupported",
         "w3cStatus": "FPWD",
         "syntax": [],
-        "note": "Not provided because `fill-image` is from the early Fill and Stroke 3 paint-layer model, where image, origin, repeat, break, and stroke-geometry behavior still lacks a dependable browser contract. TeaCSS supports the stable SVG fill and stroke properties, but avoids publishing draft paint-layer longhands that cannot yet be taught with reliable examples. At this early stage, publishing a token would turn a moving design hook into API surface before authors can reliably test it."
+        "note": "Not provided because `fill-image` remains in the early Fill and Stroke image-layer or geometry surface without dependable interoperable behavior. TeaCSS does support the draft `fill-color:` and `stroke-color:` color-component longhands; this omission is limited to the remaining image-layer and geometry longhands, not the whole Fill and Stroke model. Publishing this token before its behavior is verifiable would create unreliable API surface."
       },
       {
         "property": "fill-opacity",
@@ -7276,7 +7276,7 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "unsupported",
         "w3cStatus": "FPWD",
         "syntax": [],
-        "note": "Not provided because `fill-origin` is from the early Fill and Stroke 3 paint-layer model, where image, origin, repeat, break, and stroke-geometry behavior still lacks a dependable browser contract. TeaCSS supports the stable SVG fill and stroke properties, but avoids publishing draft paint-layer longhands that cannot yet be taught with reliable examples. At this early stage, publishing a token would turn a moving design hook into API surface before authors can reliably test it."
+        "note": "Not provided because `fill-origin` remains in the early Fill and Stroke image-layer or geometry surface without dependable interoperable behavior. TeaCSS does support the draft `fill-color:` and `stroke-color:` color-component longhands; this omission is limited to the remaining image-layer and geometry longhands, not the whole Fill and Stroke model. Publishing this token before its behavior is verifiable would create unreliable API surface."
       },
       {
         "property": "fill-position",
@@ -7284,7 +7284,7 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "unsupported",
         "w3cStatus": "FPWD",
         "syntax": [],
-        "note": "Not provided because `fill-position` is from the early Fill and Stroke 3 paint-layer model, where image, origin, repeat, break, and stroke-geometry behavior still lacks a dependable browser contract. TeaCSS supports the stable SVG fill and stroke properties, but avoids publishing draft paint-layer longhands that cannot yet be taught with reliable examples. At this early stage, publishing a token would turn a moving design hook into API surface before authors can reliably test it."
+        "note": "Not provided because `fill-position` remains in the early Fill and Stroke image-layer or geometry surface without dependable interoperable behavior. TeaCSS does support the draft `fill-color:` and `stroke-color:` color-component longhands; this omission is limited to the remaining image-layer and geometry longhands, not the whole Fill and Stroke model. Publishing this token before its behavior is verifiable would create unreliable API surface."
       },
       {
         "property": "fill-repeat",
@@ -7292,7 +7292,7 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "unsupported",
         "w3cStatus": "FPWD",
         "syntax": [],
-        "note": "Not provided because `fill-repeat` is from the early Fill and Stroke 3 paint-layer model, where image, origin, repeat, break, and stroke-geometry behavior still lacks a dependable browser contract. TeaCSS supports the stable SVG fill and stroke properties, but avoids publishing draft paint-layer longhands that cannot yet be taught with reliable examples. At this early stage, publishing a token would turn a moving design hook into API surface before authors can reliably test it."
+        "note": "Not provided because `fill-repeat` remains in the early Fill and Stroke image-layer or geometry surface without dependable interoperable behavior. TeaCSS does support the draft `fill-color:` and `stroke-color:` color-component longhands; this omission is limited to the remaining image-layer and geometry longhands, not the whole Fill and Stroke model. Publishing this token before its behavior is verifiable would create unreliable API surface."
       },
       {
         "property": "fill-rule",
@@ -7310,17 +7310,15 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "unsupported",
         "w3cStatus": "FPWD",
         "syntax": [],
-        "note": "Not provided because `fill-size` is from the early Fill and Stroke 3 paint-layer model, where image, origin, repeat, break, and stroke-geometry behavior still lacks a dependable browser contract. TeaCSS supports the stable SVG fill and stroke properties, but avoids publishing draft paint-layer longhands that cannot yet be taught with reliable examples. At this early stage, publishing a token would turn a moving design hook into API surface before authors can reliably test it."
+        "note": "Not provided because `fill-size` remains in the early Fill and Stroke image-layer or geometry surface without dependable interoperable behavior. TeaCSS does support the draft `fill-color:` and `stroke-color:` color-component longhands; this omission is limited to the remaining image-layer and geometry longhands, not the whole Fill and Stroke model. Publishing this token before its behavior is verifiable would create unreliable API surface."
       },
       {
         "property": "stroke",
-        "url": "https://www.w3.org/TR/fill-stroke-3/#propdef-stroke",
-        "teacss": "supported",
+        "url": "https://drafts.csswg.org/fill-stroke/#propdef-stroke",
+        "teacss": "unsupported",
         "w3cStatus": "FPWD",
-        "syntax": [
-          "stroke-color:"
-        ],
-        "note": "Supported because `stroke` is a focused paint and visual-rendering control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `stroke-color:` because that is the established project vocabulary for this area; the coverage row keeps the W3C property visible so the alias remains auditable. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. The indexed W3C status is early; TeaCSS support here is limited to the documented rule and should not be read as a claim that the whole module is finalized."
+        "syntax": [],
+        "note": "Not provided because the current Fill and Stroke draft defines `stroke` as a multi-property paint shorthand. TeaCSS exposes focused stroke longhands so a color utility does not reset stroke images, geometry, dashes, or line joins."
       },
       {
         "property": "stroke-align",
@@ -7328,7 +7326,7 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "unsupported",
         "w3cStatus": "FPWD",
         "syntax": [],
-        "note": "Not provided because `stroke-align` is from the early Fill and Stroke 3 paint-layer model, where image, origin, repeat, break, and stroke-geometry behavior still lacks a dependable browser contract. TeaCSS supports the stable SVG fill and stroke properties, but avoids publishing draft paint-layer longhands that cannot yet be taught with reliable examples. At this early stage, publishing a token would turn a moving design hook into API surface before authors can reliably test it."
+        "note": "Not provided because `stroke-align` remains in the early Fill and Stroke image-layer or geometry surface without dependable interoperable behavior. TeaCSS does support the draft `fill-color:` and `stroke-color:` color-component longhands; this omission is limited to the remaining image-layer and geometry longhands, not the whole Fill and Stroke model. Publishing this token before its behavior is verifiable would create unreliable API surface."
       },
       {
         "property": "stroke-break",
@@ -7336,15 +7334,17 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "unsupported",
         "w3cStatus": "FPWD",
         "syntax": [],
-        "note": "Not provided because `stroke-break` is from the early Fill and Stroke 3 paint-layer model, where image, origin, repeat, break, and stroke-geometry behavior still lacks a dependable browser contract. TeaCSS supports the stable SVG fill and stroke properties, but avoids publishing draft paint-layer longhands that cannot yet be taught with reliable examples. At this early stage, publishing a token would turn a moving design hook into API surface before authors can reliably test it."
+        "note": "Not provided because `stroke-break` remains in the early Fill and Stroke image-layer or geometry surface without dependable interoperable behavior. TeaCSS does support the draft `fill-color:` and `stroke-color:` color-component longhands; this omission is limited to the remaining image-layer and geometry longhands, not the whole Fill and Stroke model. Publishing this token before its behavior is verifiable would create unreliable API surface."
       },
       {
         "property": "stroke-color",
-        "url": "https://www.w3.org/TR/fill-stroke-3/#propdef-stroke-color",
-        "teacss": "unsupported",
+        "url": "https://drafts.csswg.org/fill-stroke/#propdef-stroke-color",
+        "teacss": "supported",
         "w3cStatus": "FPWD",
-        "syntax": [],
-        "note": "Not provided from Fill and Stroke 3 because TeaCSS already uses `stroke-color:` as the stable public spelling for the SVG `stroke` paint utility. Treating the draft `stroke-color` longhand as a separate property would collide with established authoring vocabulary and make generated CSS harder to predict."
+        "syntax": [
+          "stroke-color:"
+        ],
+        "note": "Supported as the current Fill and Stroke `stroke-color` longhand, including comma-separated color lists. TeaCSS deliberately excludes legacy `stroke` paint values such as `none`, `url()`, and `context-stroke` from this color-only grammar."
       },
       {
         "property": "stroke-dash-corner",
@@ -7352,7 +7352,7 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "unsupported",
         "w3cStatus": "FPWD",
         "syntax": [],
-        "note": "Not provided because `stroke-dash-corner` is from the early Fill and Stroke 3 paint-layer model, where image, origin, repeat, break, and stroke-geometry behavior still lacks a dependable browser contract. TeaCSS supports the stable SVG fill and stroke properties, but avoids publishing draft paint-layer longhands that cannot yet be taught with reliable examples. At this early stage, publishing a token would turn a moving design hook into API surface before authors can reliably test it."
+        "note": "Not provided because `stroke-dash-corner` remains in the early Fill and Stroke image-layer or geometry surface without dependable interoperable behavior. TeaCSS does support the draft `fill-color:` and `stroke-color:` color-component longhands; this omission is limited to the remaining image-layer and geometry longhands, not the whole Fill and Stroke model. Publishing this token before its behavior is verifiable would create unreliable API surface."
       },
       {
         "property": "stroke-dash-justify",
@@ -7360,7 +7360,7 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "unsupported",
         "w3cStatus": "FPWD",
         "syntax": [],
-        "note": "Not provided because `stroke-dash-justify` is from the early Fill and Stroke 3 paint-layer model, where image, origin, repeat, break, and stroke-geometry behavior still lacks a dependable browser contract. TeaCSS supports the stable SVG fill and stroke properties, but avoids publishing draft paint-layer longhands that cannot yet be taught with reliable examples. At this early stage, publishing a token would turn a moving design hook into API surface before authors can reliably test it."
+        "note": "Not provided because `stroke-dash-justify` remains in the early Fill and Stroke image-layer or geometry surface without dependable interoperable behavior. TeaCSS does support the draft `fill-color:` and `stroke-color:` color-component longhands; this omission is limited to the remaining image-layer and geometry longhands, not the whole Fill and Stroke model. Publishing this token before its behavior is verifiable would create unreliable API surface."
       },
       {
         "property": "stroke-dasharray",
@@ -7388,7 +7388,7 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "unsupported",
         "w3cStatus": "FPWD",
         "syntax": [],
-        "note": "Not provided because `stroke-image` is from the early Fill and Stroke 3 paint-layer model, where image, origin, repeat, break, and stroke-geometry behavior still lacks a dependable browser contract. TeaCSS supports the stable SVG fill and stroke properties, but avoids publishing draft paint-layer longhands that cannot yet be taught with reliable examples. At this early stage, publishing a token would turn a moving design hook into API surface before authors can reliably test it."
+        "note": "Not provided because `stroke-image` remains in the early Fill and Stroke image-layer or geometry surface without dependable interoperable behavior. TeaCSS does support the draft `fill-color:` and `stroke-color:` color-component longhands; this omission is limited to the remaining image-layer and geometry longhands, not the whole Fill and Stroke model. Publishing this token before its behavior is verifiable would create unreliable API surface."
       },
       {
         "property": "stroke-linecap",
@@ -7402,7 +7402,7 @@ export const w3cPropertyCoverageGroups = [
       },
       {
         "property": "stroke-linejoin",
-        "url": "https://www.w3.org/TR/fill-stroke-3/#propdef-stroke-linejoin",
+        "url": "https://drafts.csswg.org/fill-stroke/#propdef-stroke-linejoin",
         "teacss": "supported",
         "w3cStatus": "FPWD",
         "syntax": [
@@ -7412,7 +7412,7 @@ export const w3cPropertyCoverageGroups = [
       },
       {
         "property": "stroke-miterlimit",
-        "url": "https://www.w3.org/TR/fill-stroke-3/#propdef-stroke-miterlimit",
+        "url": "https://drafts.csswg.org/fill-stroke/#propdef-stroke-miterlimit",
         "teacss": "supported",
         "w3cStatus": "FPWD",
         "syntax": [
@@ -7436,7 +7436,7 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "unsupported",
         "w3cStatus": "FPWD",
         "syntax": [],
-        "note": "Not provided because `stroke-origin` is from the early Fill and Stroke 3 paint-layer model, where image, origin, repeat, break, and stroke-geometry behavior still lacks a dependable browser contract. TeaCSS supports the stable SVG fill and stroke properties, but avoids publishing draft paint-layer longhands that cannot yet be taught with reliable examples. At this early stage, publishing a token would turn a moving design hook into API surface before authors can reliably test it."
+        "note": "Not provided because `stroke-origin` remains in the early Fill and Stroke image-layer or geometry surface without dependable interoperable behavior. TeaCSS does support the draft `fill-color:` and `stroke-color:` color-component longhands; this omission is limited to the remaining image-layer and geometry longhands, not the whole Fill and Stroke model. Publishing this token before its behavior is verifiable would create unreliable API surface."
       },
       {
         "property": "stroke-position",
@@ -7444,7 +7444,7 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "unsupported",
         "w3cStatus": "FPWD",
         "syntax": [],
-        "note": "Not provided because `stroke-position` is from the early Fill and Stroke 3 paint-layer model, where image, origin, repeat, break, and stroke-geometry behavior still lacks a dependable browser contract. TeaCSS supports the stable SVG fill and stroke properties, but avoids publishing draft paint-layer longhands that cannot yet be taught with reliable examples. At this early stage, publishing a token would turn a moving design hook into API surface before authors can reliably test it."
+        "note": "Not provided because `stroke-position` remains in the early Fill and Stroke image-layer or geometry surface without dependable interoperable behavior. TeaCSS does support the draft `fill-color:` and `stroke-color:` color-component longhands; this omission is limited to the remaining image-layer and geometry longhands, not the whole Fill and Stroke model. Publishing this token before its behavior is verifiable would create unreliable API surface."
       },
       {
         "property": "stroke-repeat",
@@ -7452,7 +7452,7 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "unsupported",
         "w3cStatus": "FPWD",
         "syntax": [],
-        "note": "Not provided because `stroke-repeat` is from the early Fill and Stroke 3 paint-layer model, where image, origin, repeat, break, and stroke-geometry behavior still lacks a dependable browser contract. TeaCSS supports the stable SVG fill and stroke properties, but avoids publishing draft paint-layer longhands that cannot yet be taught with reliable examples. At this early stage, publishing a token would turn a moving design hook into API surface before authors can reliably test it."
+        "note": "Not provided because `stroke-repeat` remains in the early Fill and Stroke image-layer or geometry surface without dependable interoperable behavior. TeaCSS does support the draft `fill-color:` and `stroke-color:` color-component longhands; this omission is limited to the remaining image-layer and geometry longhands, not the whole Fill and Stroke model. Publishing this token before its behavior is verifiable would create unreliable API surface."
       },
       {
         "property": "stroke-size",
@@ -7460,11 +7460,11 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "unsupported",
         "w3cStatus": "FPWD",
         "syntax": [],
-        "note": "Not provided because `stroke-size` is from the early Fill and Stroke 3 paint-layer model, where image, origin, repeat, break, and stroke-geometry behavior still lacks a dependable browser contract. TeaCSS supports the stable SVG fill and stroke properties, but avoids publishing draft paint-layer longhands that cannot yet be taught with reliable examples. At this early stage, publishing a token would turn a moving design hook into API surface before authors can reliably test it."
+        "note": "Not provided because `stroke-size` remains in the early Fill and Stroke image-layer or geometry surface without dependable interoperable behavior. TeaCSS does support the draft `fill-color:` and `stroke-color:` color-component longhands; this omission is limited to the remaining image-layer and geometry longhands, not the whole Fill and Stroke model. Publishing this token before its behavior is verifiable would create unreliable API surface."
       },
       {
         "property": "stroke-width",
-        "url": "https://www.w3.org/TR/fill-stroke-3/#propdef-stroke-width",
+        "url": "https://drafts.csswg.org/fill-stroke/#propdef-stroke-width",
         "teacss": "supported",
         "w3cStatus": "FPWD",
         "syntax": [
@@ -7552,53 +7552,53 @@ export const w3cPropertyCoverageGroups = [
       },
       {
         "property": "offset-anchor",
-        "url": "https://www.w3.org/TR/motion-1/#propdef-offset-anchor",
+        "url": "https://drafts.csswg.org/motion-1/#propdef-offset-anchor",
         "teacss": "supported",
-        "w3cStatus": "WD",
+        "w3cStatus": "ED",
         "syntax": [
           "offset-anchor:"
         ],
-        "note": "Supported because `offset-anchor` is a focused motion and timeline control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `offset-anchor:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It belongs to the motion vocabulary authors compose deliberately, where a named atomic class is easier to audit than a bundled animation preset. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported as an implemented Motion Path Level 1 longhand. TeaCSS keeps the W3C spelling `offset-anchor:` so motion-path composition stays atomic and auditable. The current Editor's Draft is the reviewed source for this contract; Storybook documents the emitted declaration without treating the evolving draft as a bundled motion preset."
       },
       {
         "property": "offset-distance",
-        "url": "https://www.w3.org/TR/motion-1/#propdef-offset-distance",
+        "url": "https://drafts.csswg.org/motion-1/#propdef-offset-distance",
         "teacss": "supported",
-        "w3cStatus": "WD",
+        "w3cStatus": "ED",
         "syntax": [
           "offset-distance:"
         ],
-        "note": "Supported because `offset-distance` is a focused motion and timeline control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `offset-distance:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It belongs to the motion vocabulary authors compose deliberately, where a named atomic class is easier to audit than a bundled animation preset. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported as an implemented Motion Path Level 1 longhand. TeaCSS keeps the W3C spelling `offset-distance:` so motion-path composition stays atomic and auditable. The current Editor's Draft is the reviewed source for this contract; Storybook documents the emitted declaration without treating the evolving draft as a bundled motion preset."
       },
       {
         "property": "offset-path",
-        "url": "https://www.w3.org/TR/motion-1/#propdef-offset-path",
+        "url": "https://drafts.csswg.org/motion-1/#propdef-offset-path",
         "teacss": "supported",
-        "w3cStatus": "WD",
+        "w3cStatus": "ED",
         "syntax": [
           "offset-path:"
         ],
-        "note": "Supported because `offset-path` is a focused motion and timeline control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `offset-path:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It belongs to the motion vocabulary authors compose deliberately, where a named atomic class is easier to audit than a bundled animation preset. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported as an implemented Motion Path Level 1 longhand. TeaCSS keeps the W3C spelling `offset-path:` so motion-path composition stays atomic and auditable. The current Editor's Draft is the reviewed source for this contract; Storybook documents the emitted declaration without treating the evolving draft as a bundled motion preset."
       },
       {
         "property": "offset-position",
-        "url": "https://www.w3.org/TR/motion-1/#propdef-offset-position",
+        "url": "https://drafts.csswg.org/motion-1/#propdef-offset-position",
         "teacss": "supported",
-        "w3cStatus": "WD",
+        "w3cStatus": "ED",
         "syntax": [
           "offset-position:"
         ],
-        "note": "Supported because `offset-position` is a focused motion and timeline control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `offset-position:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It belongs to the motion vocabulary authors compose deliberately, where a named atomic class is easier to audit than a bundled animation preset. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported as an implemented Motion Path Level 1 longhand. TeaCSS keeps the W3C spelling `offset-position:` so motion-path composition stays atomic and auditable. The current Editor's Draft is the reviewed source for this contract; Storybook documents the emitted declaration without treating the evolving draft as a bundled motion preset."
       },
       {
         "property": "offset-rotate",
-        "url": "https://www.w3.org/TR/motion-1/#propdef-offset-rotate",
+        "url": "https://drafts.csswg.org/motion-1/#propdef-offset-rotate",
         "teacss": "supported",
-        "w3cStatus": "WD",
+        "w3cStatus": "ED",
         "syntax": [
           "offset-rotate:"
         ],
-        "note": "Supported because `offset-rotate` is a focused motion and timeline control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `offset-rotate:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It belongs to the motion vocabulary authors compose deliberately, where a named atomic class is easier to audit than a bundled animation preset. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported as an implemented Motion Path Level 1 longhand. TeaCSS keeps the W3C spelling `offset-rotate:` so motion-path composition stays atomic and auditable. The current Editor's Draft is the reviewed source for this contract; Storybook documents the emitted declaration without treating the evolving draft as a bundled motion preset."
       }
     ],
     "supported": 5,

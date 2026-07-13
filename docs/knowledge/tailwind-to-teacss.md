@@ -138,10 +138,10 @@ TeaCSS spacing 的 family + edge token 一律带 hyphen:`p-t:`、`p-r:`、`m-b:`
 
 | Tailwind | TeaCSS |
 | --- | --- |
-| `shadow` `shadow-md` `shadow-none` `shadow-[...]` | `box-shadow:DEFAULT` `box-shadow:md` `box-shadow:none` `box-shadow:[...]` |
+| `shadow` `shadow-md` `shadow-none` `shadow-[...]` | `box-shadow:1x` `box-shadow:2x` `box-shadow:none` `box-shadow:[...]` |
 | `shadow-red-500/50` (彩色阴影) | `shadow-color:red-500/50` |
-| `inset-shadow-sm` / `ring` `ring-2` `ring-red-500` `ring-inset` | `inset-shadow:sm` / `ring` `ring-width:2` `ring-color:red-500` `inset-ring`(rule 协调变量) |
-| `text-shadow-sm`(v4.1) / `text-shadow-red-500`(彩色) | `text-shadow:sm` / `text-shadow-color:red-500` |
+| `inset-shadow-sm` / `ring` `ring-2` `ring-red-500` `ring-inset` | `inset-shadow:1x` / `ring` `ring-width:2` `ring-color:red-500` `inset-ring`(rule 协调变量) |
+| `text-shadow-sm`(v4.1) / `text-shadow-red-500`(彩色) | `text-shadow:1x` / `text-shadow-color:red-500` |
 | `opacity-50` `opacity-[.67]` | `opacity:50` `opacity:[.67]` |
 | `mix-blend-multiply` `bg-blend-overlay` | `mix-blend-mode:multiply` `bg-blend-mode:overlay` |
 | `mask-...`(v4.1) | `mask-*:...`(rule) |
@@ -150,11 +150,11 @@ TeaCSS spacing 的 family + edge token 一律带 hyphen:`p-t:`、`p-r:`、`m-b:`
 
 | Tailwind | TeaCSS |
 | --- | --- |
-| `blur` `blur-sm` `blur-[2px]` | `blur:DEFAULT` `blur:sm` `blur:[2px]`(→ filter,rule 协调) |
+| `blur` `blur-sm` `blur-[2px]` | `blur:2x` `blur:1x` `blur:[2px]`(→ filter,rule 协调) |
 | `brightness-50` `contrast-125` `saturate-150` | `brightness:50` `contrast:125` `saturate:150` |
 | `grayscale` `invert` `sepia` `hue-rotate-90` | `grayscale` `invert` `sepia` `hue-rotate:90` |
-| `drop-shadow-md` | `drop-shadow:md` |
-| `backdrop-blur-sm` `backdrop-brightness-50` | `backdrop-blur:sm` `backdrop-brightness:50` |
+| `drop-shadow-md` | `drop-shadow:2x` |
+| `backdrop-blur-sm` `backdrop-brightness-50` | `backdrop-blur:1x` `backdrop-brightness:50` |
 
 ## Tables
 
@@ -210,7 +210,7 @@ TeaCSS spacing 的 family + edge token 一律带 hyphen:`p-t:`、`p-r:`、`m-b:`
 
 | Tailwind | TeaCSS |
 | --- | --- |
-| `fill-red-500` `fill-none` | `fill-color:red-500` `fill-color:none` |
+| `fill-red-500` `fill-none` | `fill-color:red-500`; `fill-none` 无精确等价。仅需透明颜色、且不需要移除 `fill-image` 或改变 painted hit-testing 时，可用 `fill-color:transparent` |
 | `stroke-blue-500` `stroke-2` | `stroke-color:blue-500` `stroke-width:2` |
 
 ## Accessibility

@@ -173,6 +173,32 @@ describe("plugins", () => {
     expect(merge("a drop-me b")).toEqual("a b");
   });
 
+  it("exposes browser-safe parsed token views to tokens hooks", () => {
+    let seen: MergerTokenView | undefined;
+    const merge = createMerger({
+      plugins: [
+        {
+          name: "inspect-tokens",
+          tokens(tokens, { viewToken }) {
+            seen = viewToken(tokens[0]);
+            return tokens;
+          },
+        },
+      ],
+    });
+
+    expect(merge("filter:none!@hover")).toEqual("filter:none!@hover");
+    expect(seen).toEqual({
+      raw: "filter:none!@hover",
+      prefix: "filter",
+      body: "filter:none",
+      value: "none",
+      keyword: false,
+      conditions: ["hover"],
+      important: true,
+    });
+  });
+
   it("lets a group hook override conflict atoms", () => {
     const merge = createMerger({ plugins: [{ name: "data", group: (token) => (token.prefix.startsWith("data-") ? "data" : null) }] });
 

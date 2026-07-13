@@ -199,7 +199,7 @@ function bracketWithType(str: string, requiredType?: string) {
     // test/preset-attributify.test.ts > fixture5
     if (base === '=""') return;
 
-    if (base.startsWith("--")) base = `var(${base})`;
+    if (isBareDashedIdentifier(base)) base = `var(${base})`;
 
     let curly = 0;
     for (const i of base) {
@@ -239,6 +239,27 @@ function bracketWithType(str: string, requiredType?: string) {
           .replace(/--calc/g, () => vars.shift()!);
       });
   }
+}
+
+function isBareDashedIdentifier(value: string): boolean {
+  if (!value.startsWith("--") || value.length === 2) return false;
+
+  for (let index = 2; index < value.length; index++) {
+    const character = value[index];
+    if (character === "-" || character === "_" || /[a-z0-9]/i.test(character) || character.charCodeAt(0) >= 0x80) continue;
+    if (character !== "\\" || index + 1 >= value.length || /[\n\r\f]/.test(value[index + 1])) return false;
+
+    index++;
+    if (!/[0-9a-f]/i.test(value[index])) continue;
+    let digits = 1;
+    while (digits < 6 && /[0-9a-f]/i.test(value[index + 1] ?? "")) {
+      index++;
+      digits++;
+    }
+    if (/\s/.test(value[index + 1] ?? "")) index++;
+  }
+
+  return true;
 }
 
 export function spacing(str: string) {

@@ -4344,13 +4344,16 @@ Group order:
 
 | 名称 | 结果 |
 |---|---|
-| `box-shadow:none` | `--T-shadow:var(--shadow-none);box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
-| `box-shadow:1x` | `--T-shadow:var(--shadow-1x);box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
-| `box-shadow:2x` | `--T-shadow:var(--shadow-2x);box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
-| `box-shadow:3x` | `--T-shadow:var(--shadow-3x);box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
-| `box-shadow:4x` | `--T-shadow:var(--shadow-4x);box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
-| `box-shadow:5x` | `--T-shadow:var(--shadow-5x);box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
-| `box-shadow:6x` | `--T-shadow:var(--shadow-6x);box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
+| `box-shadow:none` | `--T-shadow:0 0 var(--T-shadow-color, rgb(0 0 0 / 0));box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
+| `box-shadow:1x` | `--T-shadow:0 1.5px 2px 0 var(--T-shadow-color, rgb(0 0 0 / 0.06));box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
+| `box-shadow:2x` | `--T-shadow:0 0 0 0.5px var(--T-shadow-color, rgb(0 0 0 / 0.04)),0 1px 1px 0 var(--T-shadow-color, rgb(0 0 0 / 0.06)),0 2px 1px -1px var(--T-shadow-color, rgb(0 0 0 / 0.04)),0 1px 3px 0 var(--T-shadow-color, rgb(0 0 0 / 0.04));box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
+| `box-shadow:3x` | `--T-shadow:0 2px 3px -2px var(--T-shadow-color, rgb(0 0 0 / 0.06)),0 3px 12px -4px var(--T-shadow-color, rgb(0 0 0 / 0.08)),0 4px 16px -8px var(--T-shadow-color, rgb(0 0 0 / 0.08));box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
+| `box-shadow:4x` | `--T-shadow:0 8px 40px var(--T-shadow-color, rgb(0 0 0 / 0.04)),0 12px 32px -16px var(--T-shadow-color, rgb(0 0 0 / 0.06));box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
+| `box-shadow:5x` | `--T-shadow:0 12px 60px var(--T-shadow-color, rgb(0 0 0 / 0.12)),0 12px 32px -16px var(--T-shadow-color, rgb(0 0 0 / 0.2));box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
+| `box-shadow:6x` | `--T-shadow:0 12px 60px var(--T-shadow-color, rgb(0 0 0 / 0.12)),0 16px 64px var(--T-shadow-color, rgb(0 0 0 / 0.06)),0 16px 36px -20px var(--T-shadow-color, rgb(0 0 0 / 0.28));box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
+| `box-shadow:px` | `--T-shadow:0 0 0 1px var(--T-shadow-color, rgb(0 0 0 / 0.06));box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
+| `box-shadow:[0_6px_18px_#0003]` | `--T-shadow:0 6px 18px #0003;box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
+| … | Storybook 展示剩余 6 条生成示例 |
 
 ### box-shadow-color
 
@@ -4430,10 +4433,16 @@ Group order:
 
 | 名称 | 结果 |
 |---|---|
-| `inset-shadow:none` | `--T-inset-shadow:var(--inset-shadow-none);box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
-| `inset-shadow:1x` | `--T-inset-shadow:var(--inset-shadow-1x);box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
-| `inset-shadow:2x` | `--T-inset-shadow:var(--inset-shadow-2x);box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
-| `inset-shadow:3x` | `--T-inset-shadow:var(--inset-shadow-3x);box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
+| `inset-shadow:none` | `--T-inset-shadow:inset 0 0 var(--T-inset-shadow-color, rgb(0 0 0 / 0));box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
+| `inset-shadow:px` | `--T-inset-shadow:inset 0 0 0 1px var(--T-inset-shadow-color, rgb(0 0 0 / 0.06));box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
+| `inset-shadow:1x` | `--T-inset-shadow:inset 0 1.5px 2px 0 var(--T-inset-shadow-color, rgb(0 0 0 / 0.06));box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
+| `inset-shadow:2x` | `--T-inset-shadow:inset 0 1px 1px 0 var(--T-inset-shadow-color, rgb(0 0 0 / 0.06)),inset 0 2px 1px -1px var(--T-inset-shadow-color, rgb(0 0 0 / 0.04));box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
+| `inset-shadow:3x` | `--T-inset-shadow:inset 0 2px 3px -2px var(--T-inset-shadow-color, rgb(0 0 0 / 0.06)),inset 0 3px 12px -4px var(--T-inset-shadow-color, rgb(0 0 0 / 0.08));box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
+| `inset-shadow:[inset_0_2px_4px_#0003]` | `--T-inset-shadow:inset 0 2px 4px #0003;box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
+| `inset-shadow:$insetShadow` | `--T-inset-shadow:var(--insetShadow);box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
+| `inset-shadow:inherit` | `box-shadow:inherit;` |
+| `inset-shadow:initial` | `box-shadow:initial;` |
+| … | Storybook 展示剩余 3 条生成示例 |
 
 ### inset-shadow-color
 
@@ -4556,12 +4565,16 @@ Group order:
 
 | 名称 | 结果 |
 |---|---|
-| `text-shadow:none` | `text-shadow:var(--text-shadow-none);` |
-| `text-shadow:1x` | `text-shadow:var(--text-shadow-1x);` |
-| `text-shadow:2x` | `text-shadow:var(--text-shadow-2x);` |
-| `text-shadow:3x` | `text-shadow:var(--text-shadow-3x);` |
-| `text-shadow:4x` | `text-shadow:var(--text-shadow-4x);` |
-| `text-shadow:5x` | `text-shadow:var(--text-shadow-5x);` |
+| `text-shadow:none` | `text-shadow:0 0 var(--T-text-shadow-color, rgb(0 0 0 / 0));` |
+| `text-shadow:1x` | `text-shadow:0 1px 0 var(--T-text-shadow-color, rgb(0 0 0 / 0.15));` |
+| `text-shadow:2x` | `text-shadow:0 1px 1px var(--T-text-shadow-color, rgb(0 0 0 / 0.2));` |
+| `text-shadow:3x` | `text-shadow:0 1px 0 var(--T-text-shadow-color, rgb(0 0 0 / 0.075)),0 1px 1px var(--T-text-shadow-color, rgb(0 0 0 / 0.075)),0 2px 2px var(--T-text-shadow-color, rgb(0 0 0 / 0.075));` |
+| `text-shadow:4x` | `text-shadow:0 1px 1px var(--T-text-shadow-color, rgb(0 0 0 / 0.1)),0 1px 2px var(--T-text-shadow-color, rgb(0 0 0 / 0.1)),0 2px 4px var(--T-text-shadow-color, rgb(0 0 0 / 0.1));` |
+| `text-shadow:5x` | `text-shadow:0 1px 2px var(--T-text-shadow-color, rgb(0 0 0 / 0.1)),0 3px 2px var(--T-text-shadow-color, rgb(0 0 0 / 0.1)),0 4px 8px var(--T-text-shadow-color, rgb(0 0 0 / 0.1));` |
+| `text-shadow:[0_1px_2px_#0003]` | `text-shadow:0 1px 2px #0003;` |
+| `text-shadow:[0_1px_2px_3px_red_inset]` | `text-shadow:0 1px 2px 3px red inset;` |
+| `text-shadow:$textShadow` | `text-shadow:var(--textShadow);` |
+| … | Storybook 展示剩余 5 条生成示例 |
 
 ### text-shadow-color
 
@@ -4587,6 +4600,7 @@ Group order:
 | `aspect-ratio:auto` | `aspect-ratio:auto;` |
 | `aspect-ratio:square` | `aspect-ratio:1/1;` |
 | `aspect-ratio:video` | `aspect-ratio:16/9;` |
+| `aspect-ratio:[auto_16/9]` | `aspect-ratio:auto 16/9;` |
 
 ### object-fit
 
@@ -4597,6 +4611,7 @@ Group order:
 | `object-fit:fill` | `object-fit:fill;` |
 | `object-fit:none` | `object-fit:none;` |
 | `object-fit:scale-down` | `object-fit:scale-down;` |
+| `object-fit:[cover_scale-down]` | `object-fit:cover scale-down;` |
 
 ### object-position
 
@@ -4611,6 +4626,7 @@ Group order:
 | `object-position:top-right` | `object-position:top right;` |
 | `object-position:bottom-left` | `object-position:bottom left;` |
 | `object-position:bottom-right` | `object-position:bottom right;` |
+| … | Storybook 展示剩余 1 条生成示例 |
 
 ### image-orientation
 
@@ -4618,6 +4634,7 @@ Group order:
 |---|---|
 | `image-orientation:from-image` | `image-orientation:from-image;` |
 | `image-orientation:none` | `image-orientation:none;` |
+| `image-orientation:flip` | `image-orientation:flip;` |
 | `image-orientation:inherit` | `image-orientation:inherit;` |
 | `image-orientation:initial` | `image-orientation:initial;` |
 | `image-orientation:revert` | `image-orientation:revert;` |
@@ -4629,7 +4646,7 @@ Group order:
 | 名称 | 结果 |
 |---|---|
 | `will-change:auto` | `will-change:auto;` |
-| `will-change:scroll` | `will-change:scroll-position;` |
+| `will-change:scroll-position` | `will-change:scroll-position;` |
 | `will-change:contents` | `will-change:contents;` |
 | `will-change:transform` | `will-change:transform;` |
 | `will-change:inherit` | `will-change:inherit;` |
@@ -4637,6 +4654,7 @@ Group order:
 | `will-change:revert` | `will-change:revert;` |
 | `will-change:revert-layer` | `will-change:revert-layer;` |
 | `will-change:unset` | `will-change:unset;` |
+| … | Storybook 展示剩余 1 条生成示例 |
 
 ### dynamic-range-limit
 
@@ -4658,21 +4676,19 @@ Group order:
 |---|---|
 | `text-rendering:auto` | `text-rendering:auto;` |
 | `text-rendering:optimizeSpeed` | `text-rendering:optimizeSpeed;` |
-| `text-rendering:speed` | `text-rendering:optimizeSpeed;` |
 | `text-rendering:optimizeLegibility` | `text-rendering:optimizeLegibility;` |
-| `text-rendering:legibility` | `text-rendering:optimizeLegibility;` |
 | `text-rendering:geometricPrecision` | `text-rendering:geometricPrecision;` |
-| `text-rendering:precision` | `text-rendering:geometricPrecision;` |
 | `text-rendering:inherit` | `text-rendering:inherit;` |
 | `text-rendering:initial` | `text-rendering:initial;` |
-| … | Storybook 展示剩余 3 条生成示例 |
+| `text-rendering:revert` | `text-rendering:revert;` |
+| `text-rendering:revert-layer` | `text-rendering:revert-layer;` |
+| `text-rendering:unset` | `text-rendering:unset;` |
 
 ### image-rendering
 
 | 名称 | 结果 |
 |---|---|
 | `image-rendering:auto` | `image-rendering:auto;` |
-| `image-rendering:edge` | `image-rendering:crisp-edges;` |
 | `image-rendering:crisp-edges` | `image-rendering:crisp-edges;` |
 | `image-rendering:pixelated` | `image-rendering:pixelated;` |
 | `image-rendering:smooth` | `image-rendering:smooth;` |
@@ -4680,7 +4696,8 @@ Group order:
 | `image-rendering:inherit` | `image-rendering:inherit;` |
 | `image-rendering:initial` | `image-rendering:initial;` |
 | `image-rendering:revert` | `image-rendering:revert;` |
-| … | Storybook 展示剩余 2 条生成示例 |
+| `image-rendering:revert-layer` | `image-rendering:revert-layer;` |
+| … | Storybook 展示剩余 1 条生成示例 |
 
 ### image-resolution
 
@@ -4703,15 +4720,15 @@ Group order:
 
 | 名称 | 结果 |
 |---|---|
-| `fill-color:gray-100` | `fill:var(--color-gray-100);` |
-| `fill-color:gray-150` | `fill:var(--color-gray-150);` |
-| `fill-color:gray-200` | `fill:var(--color-gray-200);` |
-| `fill-color:gray-300` | `fill:var(--color-gray-300);` |
-| `fill-color:gray-400` | `fill:var(--color-gray-400);` |
-| `fill-color:gray-500` | `fill:var(--color-gray-500);` |
-| `fill-color:gray-600` | `fill:var(--color-gray-600);` |
-| `fill-color:gray-700` | `fill:var(--color-gray-700);` |
-| `fill-color:gray-800` | `fill:var(--color-gray-800);` |
+| `fill-color:gray-100` | `fill-color:var(--color-gray-100);` |
+| `fill-color:gray-150` | `fill-color:var(--color-gray-150);` |
+| `fill-color:gray-200` | `fill-color:var(--color-gray-200);` |
+| `fill-color:gray-300` | `fill-color:var(--color-gray-300);` |
+| `fill-color:gray-400` | `fill-color:var(--color-gray-400);` |
+| `fill-color:gray-500` | `fill-color:var(--color-gray-500);` |
+| `fill-color:gray-600` | `fill-color:var(--color-gray-600);` |
+| `fill-color:gray-700` | `fill-color:var(--color-gray-700);` |
+| `fill-color:gray-800` | `fill-color:var(--color-gray-800);` |
 | … | Storybook 展示剩余 376 条生成示例 |
 
 ### fill-opacity
@@ -4745,30 +4762,31 @@ Group order:
 
 | 名称 | 结果 |
 |---|---|
-| `stroke-color:gray-100` | `stroke:var(--color-gray-100);` |
-| `stroke-color:gray-150` | `stroke:var(--color-gray-150);` |
-| `stroke-color:gray-200` | `stroke:var(--color-gray-200);` |
-| `stroke-color:gray-300` | `stroke:var(--color-gray-300);` |
-| `stroke-color:gray-400` | `stroke:var(--color-gray-400);` |
-| `stroke-color:gray-500` | `stroke:var(--color-gray-500);` |
-| `stroke-color:gray-600` | `stroke:var(--color-gray-600);` |
-| `stroke-color:gray-700` | `stroke:var(--color-gray-700);` |
-| `stroke-color:gray-800` | `stroke:var(--color-gray-800);` |
-| … | Storybook 展示剩余 376 条生成示例 |
+| `stroke-color:gray-100` | `stroke-color:var(--color-gray-100);` |
+| `stroke-color:gray-150` | `stroke-color:var(--color-gray-150);` |
+| `stroke-color:gray-200` | `stroke-color:var(--color-gray-200);` |
+| `stroke-color:gray-300` | `stroke-color:var(--color-gray-300);` |
+| `stroke-color:gray-400` | `stroke-color:var(--color-gray-400);` |
+| `stroke-color:gray-500` | `stroke-color:var(--color-gray-500);` |
+| `stroke-color:gray-600` | `stroke-color:var(--color-gray-600);` |
+| `stroke-color:gray-700` | `stroke-color:var(--color-gray-700);` |
+| `stroke-color:gray-800` | `stroke-color:var(--color-gray-800);` |
+| … | Storybook 展示剩余 377 条生成示例 |
 
 ### stroke-width
 
 | 名称 | 结果 |
 |---|---|
-| `stroke-width:1` | `stroke-width:1;` |
-| `stroke-width:2` | `stroke-width:2;` |
-| `stroke-width:3` | `stroke-width:3;` |
-| `stroke-width:4` | `stroke-width:4;` |
-| `stroke-width:5` | `stroke-width:5;` |
-| `stroke-width:6` | `stroke-width:6;` |
-| `stroke-width:7` | `stroke-width:7;` |
-| `stroke-width:8` | `stroke-width:8;` |
-| `stroke-width:9` | `stroke-width:9;` |
+| `stroke-width:0` | `stroke-width:0px;` |
+| `stroke-width:1` | `stroke-width:1px;` |
+| `stroke-width:2` | `stroke-width:2px;` |
+| `stroke-width:3` | `stroke-width:3px;` |
+| `stroke-width:4` | `stroke-width:4px;` |
+| `stroke-width:5` | `stroke-width:5px;` |
+| `stroke-width:6` | `stroke-width:6px;` |
+| `stroke-width:7` | `stroke-width:7px;` |
+| `stroke-width:8` | `stroke-width:8px;` |
+| … | Storybook 展示剩余 13 条生成示例 |
 
 ### stroke-opacity
 
@@ -4789,20 +4807,23 @@ Group order:
 
 | 名称 | 结果 |
 |---|---|
-| `stroke-dasharray:1` | `stroke-dasharray:1;` |
-| `stroke-dasharray:2` | `stroke-dasharray:2;` |
-| `stroke-dasharray:3` | `stroke-dasharray:3;` |
-| `stroke-dasharray:4` | `stroke-dasharray:4;` |
-| `stroke-dasharray:5` | `stroke-dasharray:5;` |
-| `stroke-dasharray:6` | `stroke-dasharray:6;` |
-| `stroke-dasharray:7` | `stroke-dasharray:7;` |
-| `stroke-dasharray:8` | `stroke-dasharray:8;` |
-| `stroke-dasharray:9` | `stroke-dasharray:9;` |
+| `stroke-dasharray:none` | `stroke-dasharray:none;` |
+| `stroke-dasharray:1` | `stroke-dasharray:1px;` |
+| `stroke-dasharray:2` | `stroke-dasharray:2px;` |
+| `stroke-dasharray:3` | `stroke-dasharray:3px;` |
+| `stroke-dasharray:4` | `stroke-dasharray:4px;` |
+| `stroke-dasharray:5` | `stroke-dasharray:5px;` |
+| `stroke-dasharray:6` | `stroke-dasharray:6px;` |
+| `stroke-dasharray:7` | `stroke-dasharray:7px;` |
+| `stroke-dasharray:8` | `stroke-dasharray:8px;` |
+| … | Storybook 展示剩余 8 条生成示例 |
 
 ### stroke-dashoffset
 
 | 名称 | 结果 |
 |---|---|
+| `stroke-dashoffset:0` | `stroke-dashoffset:0px;` |
+| `stroke-dashoffset:-2` | `stroke-dashoffset:-2px;` |
 | `stroke-dashoffset:1` | `stroke-dashoffset:1px;` |
 | `stroke-dashoffset:2` | `stroke-dashoffset:2px;` |
 | `stroke-dashoffset:3` | `stroke-dashoffset:3px;` |
@@ -4810,8 +4831,7 @@ Group order:
 | `stroke-dashoffset:5` | `stroke-dashoffset:5px;` |
 | `stroke-dashoffset:6` | `stroke-dashoffset:6px;` |
 | `stroke-dashoffset:7` | `stroke-dashoffset:7px;` |
-| `stroke-dashoffset:8` | `stroke-dashoffset:8px;` |
-| `stroke-dashoffset:9` | `stroke-dashoffset:9px;` |
+| … | Storybook 展示剩余 9 条生成示例 |
 
 ### stroke-linecap
 
@@ -4833,13 +4853,13 @@ Group order:
 | `stroke-linejoin:miter` | `stroke-linejoin:miter;` |
 | `stroke-linejoin:round` | `stroke-linejoin:round;` |
 | `stroke-linejoin:bevel` | `stroke-linejoin:bevel;` |
+| `stroke-linejoin:crop` | `stroke-linejoin:crop;` |
 | `stroke-linejoin:arcs` | `stroke-linejoin:arcs;` |
-| `stroke-linejoin:miter-clip` | `stroke-linejoin:miter-clip;` |
+| `stroke-linejoin:fallback` | `stroke-linejoin:fallback;` |
 | `stroke-linejoin:inherit` | `stroke-linejoin:inherit;` |
 | `stroke-linejoin:initial` | `stroke-linejoin:initial;` |
 | `stroke-linejoin:revert` | `stroke-linejoin:revert;` |
-| `stroke-linejoin:revert-layer` | `stroke-linejoin:revert-layer;` |
-| … | Storybook 展示剩余 1 条生成示例 |
+| … | Storybook 展示剩余 3 条生成示例 |
 
 ### stroke-miterlimit
 
@@ -4921,124 +4941,139 @@ Group order:
 
 | 名称 | 结果 |
 |---|---|
-| `blur:none` | `--T-blur:blur(0);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
-| `blur:1x` | `--T-blur:blur(var(--blur-1x));filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
-| `blur:2x` | `--T-blur:blur(var(--blur-2x));filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
-| `blur:3x` | `--T-blur:blur(var(--blur-3x));filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
-| `blur:4x` | `--T-blur:blur(var(--blur-4x));filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
-| `blur:5x` | `--T-blur:blur(var(--blur-5x));filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
-| `blur:6x` | `--T-blur:blur(var(--blur-6x));filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
+| `blur:none` | `--T-blur:blur(0);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-opacity,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
+| `blur:1x` | `--T-blur:blur(var(--blur-1x));filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-opacity,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
+| `blur:2x` | `--T-blur:blur(var(--blur-2x));filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-opacity,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
+| `blur:3x` | `--T-blur:blur(var(--blur-3x));filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-opacity,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
+| `blur:4x` | `--T-blur:blur(var(--blur-4x));filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-opacity,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
+| `blur:5x` | `--T-blur:blur(var(--blur-5x));filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-opacity,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
+| `blur:6x` | `--T-blur:blur(var(--blur-6x));filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-opacity,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
 
 ### brightness
 
 | 名称 | 结果 |
 |---|---|
-| `brightness:0` | `--T-brightness:brightness(0%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
-| `brightness:5` | `--T-brightness:brightness(5%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
-| `brightness:10` | `--T-brightness:brightness(10%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
-| `brightness:20` | `--T-brightness:brightness(20%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
-| `brightness:25` | `--T-brightness:brightness(25%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
-| `brightness:30` | `--T-brightness:brightness(30%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
-| `brightness:40` | `--T-brightness:brightness(40%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
-| `brightness:50` | `--T-brightness:brightness(50%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
-| `brightness:60` | `--T-brightness:brightness(60%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
-| … | Storybook 展示剩余 6 条生成示例 |
+| `brightness:0` | `--T-brightness:brightness(0%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-opacity,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
+| `brightness:5` | `--T-brightness:brightness(5%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-opacity,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
+| `brightness:10` | `--T-brightness:brightness(10%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-opacity,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
+| `brightness:20` | `--T-brightness:brightness(20%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-opacity,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
+| `brightness:25` | `--T-brightness:brightness(25%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-opacity,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
+| `brightness:30` | `--T-brightness:brightness(30%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-opacity,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
+| `brightness:40` | `--T-brightness:brightness(40%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-opacity,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
+| `brightness:50` | `--T-brightness:brightness(50%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-opacity,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
+| `brightness:60` | `--T-brightness:brightness(60%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-opacity,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
+| … | Storybook 展示剩余 9 条生成示例 |
 
 ### contrast
 
 | 名称 | 结果 |
 |---|---|
-| `contrast:0` | `--T-contrast:contrast(0%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
-| `contrast:5` | `--T-contrast:contrast(5%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
-| `contrast:10` | `--T-contrast:contrast(10%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
-| `contrast:20` | `--T-contrast:contrast(20%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
-| `contrast:25` | `--T-contrast:contrast(25%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
-| `contrast:30` | `--T-contrast:contrast(30%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
-| `contrast:40` | `--T-contrast:contrast(40%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
-| `contrast:50` | `--T-contrast:contrast(50%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
-| `contrast:60` | `--T-contrast:contrast(60%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
-| … | Storybook 展示剩余 6 条生成示例 |
+| `contrast:0` | `--T-contrast:contrast(0%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-opacity,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
+| `contrast:5` | `--T-contrast:contrast(5%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-opacity,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
+| `contrast:10` | `--T-contrast:contrast(10%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-opacity,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
+| `contrast:20` | `--T-contrast:contrast(20%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-opacity,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
+| `contrast:25` | `--T-contrast:contrast(25%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-opacity,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
+| `contrast:30` | `--T-contrast:contrast(30%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-opacity,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
+| `contrast:40` | `--T-contrast:contrast(40%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-opacity,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
+| `contrast:50` | `--T-contrast:contrast(50%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-opacity,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
+| `contrast:60` | `--T-contrast:contrast(60%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-opacity,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
+| … | Storybook 展示剩余 9 条生成示例 |
 
 ### grayscale
 
 | 名称 | 结果 |
 |---|---|
-| `grayscale:0` | `--T-grayscale:grayscale(0%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
-| `grayscale:5` | `--T-grayscale:grayscale(5%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
-| `grayscale:10` | `--T-grayscale:grayscale(10%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
-| `grayscale:20` | `--T-grayscale:grayscale(20%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
-| `grayscale:25` | `--T-grayscale:grayscale(25%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
-| `grayscale:30` | `--T-grayscale:grayscale(30%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
-| `grayscale:40` | `--T-grayscale:grayscale(40%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
-| `grayscale:50` | `--T-grayscale:grayscale(50%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
-| `grayscale:60` | `--T-grayscale:grayscale(60%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
-| … | Storybook 展示剩余 6 条生成示例 |
+| `grayscale:0` | `--T-grayscale:grayscale(0%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-opacity,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
+| `grayscale:5` | `--T-grayscale:grayscale(5%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-opacity,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
+| `grayscale:10` | `--T-grayscale:grayscale(10%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-opacity,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
+| `grayscale:20` | `--T-grayscale:grayscale(20%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-opacity,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
+| `grayscale:25` | `--T-grayscale:grayscale(25%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-opacity,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
+| `grayscale:30` | `--T-grayscale:grayscale(30%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-opacity,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
+| `grayscale:40` | `--T-grayscale:grayscale(40%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-opacity,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
+| `grayscale:50` | `--T-grayscale:grayscale(50%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-opacity,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
+| `grayscale:60` | `--T-grayscale:grayscale(60%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-opacity,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
+| … | Storybook 展示剩余 9 条生成示例 |
 
 ### invert
 
 | 名称 | 结果 |
 |---|---|
-| `invert:0` | `--T-invert:invert(0%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
-| `invert:5` | `--T-invert:invert(5%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
-| `invert:10` | `--T-invert:invert(10%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
-| `invert:20` | `--T-invert:invert(20%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
-| `invert:25` | `--T-invert:invert(25%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
-| `invert:30` | `--T-invert:invert(30%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
-| `invert:40` | `--T-invert:invert(40%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
-| `invert:50` | `--T-invert:invert(50%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
-| `invert:60` | `--T-invert:invert(60%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
-| … | Storybook 展示剩余 6 条生成示例 |
+| `invert:0` | `--T-invert:invert(0%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-opacity,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
+| `invert:5` | `--T-invert:invert(5%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-opacity,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
+| `invert:10` | `--T-invert:invert(10%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-opacity,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
+| `invert:20` | `--T-invert:invert(20%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-opacity,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
+| `invert:25` | `--T-invert:invert(25%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-opacity,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
+| `invert:30` | `--T-invert:invert(30%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-opacity,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
+| `invert:40` | `--T-invert:invert(40%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-opacity,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
+| `invert:50` | `--T-invert:invert(50%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-opacity,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
+| `invert:60` | `--T-invert:invert(60%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-opacity,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
+| … | Storybook 展示剩余 9 条生成示例 |
+
+### filter-opacity
+
+| 名称 | 结果 |
+|---|---|
+| `filter-opacity:0` | `--T-opacity:opacity(0%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-opacity,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
+| `filter-opacity:5` | `--T-opacity:opacity(5%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-opacity,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
+| `filter-opacity:10` | `--T-opacity:opacity(10%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-opacity,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
+| `filter-opacity:20` | `--T-opacity:opacity(20%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-opacity,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
+| `filter-opacity:25` | `--T-opacity:opacity(25%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-opacity,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
+| `filter-opacity:30` | `--T-opacity:opacity(30%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-opacity,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
+| `filter-opacity:40` | `--T-opacity:opacity(40%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-opacity,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
+| `filter-opacity:50` | `--T-opacity:opacity(50%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-opacity,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
+| `filter-opacity:60` | `--T-opacity:opacity(60%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-opacity,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
+| … | Storybook 展示剩余 9 条生成示例 |
 
 ### saturate
 
 | 名称 | 结果 |
 |---|---|
-| `saturate:0` | `--T-saturate:saturate(0%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
-| `saturate:5` | `--T-saturate:saturate(5%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
-| `saturate:10` | `--T-saturate:saturate(10%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
-| `saturate:20` | `--T-saturate:saturate(20%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
-| `saturate:25` | `--T-saturate:saturate(25%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
-| `saturate:30` | `--T-saturate:saturate(30%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
-| `saturate:40` | `--T-saturate:saturate(40%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
-| `saturate:50` | `--T-saturate:saturate(50%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
-| `saturate:60` | `--T-saturate:saturate(60%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
-| … | Storybook 展示剩余 6 条生成示例 |
+| `saturate:0` | `--T-saturate:saturate(0%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-opacity,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
+| `saturate:5` | `--T-saturate:saturate(5%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-opacity,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
+| `saturate:10` | `--T-saturate:saturate(10%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-opacity,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
+| `saturate:20` | `--T-saturate:saturate(20%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-opacity,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
+| `saturate:25` | `--T-saturate:saturate(25%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-opacity,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
+| `saturate:30` | `--T-saturate:saturate(30%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-opacity,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
+| `saturate:40` | `--T-saturate:saturate(40%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-opacity,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
+| `saturate:50` | `--T-saturate:saturate(50%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-opacity,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
+| `saturate:60` | `--T-saturate:saturate(60%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-opacity,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
+| … | Storybook 展示剩余 9 条生成示例 |
 
 ### sepia
 
 | 名称 | 结果 |
 |---|---|
-| `sepia:0` | `--T-sepia:sepia(0%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
-| `sepia:5` | `--T-sepia:sepia(5%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
-| `sepia:10` | `--T-sepia:sepia(10%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
-| `sepia:20` | `--T-sepia:sepia(20%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
-| `sepia:25` | `--T-sepia:sepia(25%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
-| `sepia:30` | `--T-sepia:sepia(30%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
-| `sepia:40` | `--T-sepia:sepia(40%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
-| `sepia:50` | `--T-sepia:sepia(50%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
-| `sepia:60` | `--T-sepia:sepia(60%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
-| … | Storybook 展示剩余 6 条生成示例 |
+| `sepia:0` | `--T-sepia:sepia(0%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-opacity,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
+| `sepia:5` | `--T-sepia:sepia(5%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-opacity,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
+| `sepia:10` | `--T-sepia:sepia(10%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-opacity,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
+| `sepia:20` | `--T-sepia:sepia(20%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-opacity,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
+| `sepia:25` | `--T-sepia:sepia(25%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-opacity,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
+| `sepia:30` | `--T-sepia:sepia(30%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-opacity,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
+| `sepia:40` | `--T-sepia:sepia(40%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-opacity,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
+| `sepia:50` | `--T-sepia:sepia(50%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-opacity,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
+| `sepia:60` | `--T-sepia:sepia(60%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-opacity,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
+| … | Storybook 展示剩余 9 条生成示例 |
 
 ### hue-rotate
 
 | 名称 | 结果 |
 |---|---|
-| `hue-rotate:0` | `--T-hue-rotate:hue-rotate(0);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
-| `hue-rotate:45` | `--T-hue-rotate:hue-rotate(45deg);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
-| `hue-rotate:90` | `--T-hue-rotate:hue-rotate(90deg);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
-| `hue-rotate:180` | `--T-hue-rotate:hue-rotate(180deg);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
-| `hue-rotate:270` | `--T-hue-rotate:hue-rotate(270deg);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
+| `hue-rotate:0` | `--T-hue-rotate:hue-rotate(0);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-opacity,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
+| `hue-rotate:45` | `--T-hue-rotate:hue-rotate(45deg);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-opacity,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
+| `hue-rotate:90` | `--T-hue-rotate:hue-rotate(90deg);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-opacity,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
+| `hue-rotate:180` | `--T-hue-rotate:hue-rotate(180deg);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-opacity,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
+| `hue-rotate:270` | `--T-hue-rotate:hue-rotate(270deg);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-opacity,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
 
 ### drop-shadow
 
 | 名称 | 结果 |
 |---|---|
-| `drop-shadow:none` | `--T-drop-shadow:;filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
-| `drop-shadow:1x` | `--T-drop-shadow:var(--drop-shadow-1x);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
-| `drop-shadow:2x` | `--T-drop-shadow:var(--drop-shadow-2x);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
-| `drop-shadow:3x` | `--T-drop-shadow:var(--drop-shadow-3x);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
-| `drop-shadow:4x` | `--T-drop-shadow:var(--drop-shadow-4x);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
-| `drop-shadow:5x` | `--T-drop-shadow:var(--drop-shadow-5x);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
+| `drop-shadow:none` | `--T-drop-shadow:;filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-opacity,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
+| `drop-shadow:1x` | `--T-drop-shadow:var(--drop-shadow-1x);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-opacity,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
+| `drop-shadow:2x` | `--T-drop-shadow:var(--drop-shadow-2x);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-opacity,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
+| `drop-shadow:3x` | `--T-drop-shadow:var(--drop-shadow-3x);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-opacity,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
+| `drop-shadow:4x` | `--T-drop-shadow:var(--drop-shadow-4x);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-opacity,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
+| `drop-shadow:5x` | `--T-drop-shadow:var(--drop-shadow-5x);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-opacity,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
 
 ### filter
 
@@ -5050,7 +5085,7 @@ Group order:
 | `filter:revert` | `filter:revert;` |
 | `filter:revert-layer` | `filter:revert-layer;` |
 | `filter:unset` | `filter:unset;` |
-| `filter` | `filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
+| `filter` | `filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-opacity,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
 
 ### backdrop-blur
 
@@ -5077,7 +5112,7 @@ Group order:
 | `backdrop-brightness:40` | `--T-backdrop-brightness:brightness(40%);-webkit-backdrop-filter:var(--T-backdrop-blur,) var(--T-backdrop-brightness,) var(--T-backdrop-contrast,) var(--T-backdrop-grayscale,) var(--T-backdrop-hue-rotate,) var(--T-backdrop-invert,) var(--T-backdrop-opacity,) var(--T-backdrop-saturate,) var(--T-backdrop-sepia,);backdrop-filter:var(--T-backdrop-blur,) var(--T-backdrop-brightness,) var(--T-backdrop-contrast,) var(--T-backdrop-grayscale,) var(--T-backdrop-hue-rotate,) var(--T-backdrop-invert,) var(--T-backdrop-opacity,) var(--T-backdrop-saturate,) var(--T-backdrop-sepia,);` |
 | `backdrop-brightness:50` | `--T-backdrop-brightness:brightness(50%);-webkit-backdrop-filter:var(--T-backdrop-blur,) var(--T-backdrop-brightness,) var(--T-backdrop-contrast,) var(--T-backdrop-grayscale,) var(--T-backdrop-hue-rotate,) var(--T-backdrop-invert,) var(--T-backdrop-opacity,) var(--T-backdrop-saturate,) var(--T-backdrop-sepia,);backdrop-filter:var(--T-backdrop-blur,) var(--T-backdrop-brightness,) var(--T-backdrop-contrast,) var(--T-backdrop-grayscale,) var(--T-backdrop-hue-rotate,) var(--T-backdrop-invert,) var(--T-backdrop-opacity,) var(--T-backdrop-saturate,) var(--T-backdrop-sepia,);` |
 | `backdrop-brightness:60` | `--T-backdrop-brightness:brightness(60%);-webkit-backdrop-filter:var(--T-backdrop-blur,) var(--T-backdrop-brightness,) var(--T-backdrop-contrast,) var(--T-backdrop-grayscale,) var(--T-backdrop-hue-rotate,) var(--T-backdrop-invert,) var(--T-backdrop-opacity,) var(--T-backdrop-saturate,) var(--T-backdrop-sepia,);backdrop-filter:var(--T-backdrop-blur,) var(--T-backdrop-brightness,) var(--T-backdrop-contrast,) var(--T-backdrop-grayscale,) var(--T-backdrop-hue-rotate,) var(--T-backdrop-invert,) var(--T-backdrop-opacity,) var(--T-backdrop-saturate,) var(--T-backdrop-sepia,);` |
-| … | Storybook 展示剩余 6 条生成示例 |
+| … | Storybook 展示剩余 9 条生成示例 |
 
 ### backdrop-contrast
 
@@ -5092,7 +5127,7 @@ Group order:
 | `backdrop-contrast:40` | `--T-backdrop-contrast:contrast(40%);-webkit-backdrop-filter:var(--T-backdrop-blur,) var(--T-backdrop-brightness,) var(--T-backdrop-contrast,) var(--T-backdrop-grayscale,) var(--T-backdrop-hue-rotate,) var(--T-backdrop-invert,) var(--T-backdrop-opacity,) var(--T-backdrop-saturate,) var(--T-backdrop-sepia,);backdrop-filter:var(--T-backdrop-blur,) var(--T-backdrop-brightness,) var(--T-backdrop-contrast,) var(--T-backdrop-grayscale,) var(--T-backdrop-hue-rotate,) var(--T-backdrop-invert,) var(--T-backdrop-opacity,) var(--T-backdrop-saturate,) var(--T-backdrop-sepia,);` |
 | `backdrop-contrast:50` | `--T-backdrop-contrast:contrast(50%);-webkit-backdrop-filter:var(--T-backdrop-blur,) var(--T-backdrop-brightness,) var(--T-backdrop-contrast,) var(--T-backdrop-grayscale,) var(--T-backdrop-hue-rotate,) var(--T-backdrop-invert,) var(--T-backdrop-opacity,) var(--T-backdrop-saturate,) var(--T-backdrop-sepia,);backdrop-filter:var(--T-backdrop-blur,) var(--T-backdrop-brightness,) var(--T-backdrop-contrast,) var(--T-backdrop-grayscale,) var(--T-backdrop-hue-rotate,) var(--T-backdrop-invert,) var(--T-backdrop-opacity,) var(--T-backdrop-saturate,) var(--T-backdrop-sepia,);` |
 | `backdrop-contrast:60` | `--T-backdrop-contrast:contrast(60%);-webkit-backdrop-filter:var(--T-backdrop-blur,) var(--T-backdrop-brightness,) var(--T-backdrop-contrast,) var(--T-backdrop-grayscale,) var(--T-backdrop-hue-rotate,) var(--T-backdrop-invert,) var(--T-backdrop-opacity,) var(--T-backdrop-saturate,) var(--T-backdrop-sepia,);backdrop-filter:var(--T-backdrop-blur,) var(--T-backdrop-brightness,) var(--T-backdrop-contrast,) var(--T-backdrop-grayscale,) var(--T-backdrop-hue-rotate,) var(--T-backdrop-invert,) var(--T-backdrop-opacity,) var(--T-backdrop-saturate,) var(--T-backdrop-sepia,);` |
-| … | Storybook 展示剩余 6 条生成示例 |
+| … | Storybook 展示剩余 9 条生成示例 |
 
 ### backdrop-grayscale
 
@@ -5107,7 +5142,7 @@ Group order:
 | `backdrop-grayscale:40` | `--T-backdrop-grayscale:grayscale(40%);-webkit-backdrop-filter:var(--T-backdrop-blur,) var(--T-backdrop-brightness,) var(--T-backdrop-contrast,) var(--T-backdrop-grayscale,) var(--T-backdrop-hue-rotate,) var(--T-backdrop-invert,) var(--T-backdrop-opacity,) var(--T-backdrop-saturate,) var(--T-backdrop-sepia,);backdrop-filter:var(--T-backdrop-blur,) var(--T-backdrop-brightness,) var(--T-backdrop-contrast,) var(--T-backdrop-grayscale,) var(--T-backdrop-hue-rotate,) var(--T-backdrop-invert,) var(--T-backdrop-opacity,) var(--T-backdrop-saturate,) var(--T-backdrop-sepia,);` |
 | `backdrop-grayscale:50` | `--T-backdrop-grayscale:grayscale(50%);-webkit-backdrop-filter:var(--T-backdrop-blur,) var(--T-backdrop-brightness,) var(--T-backdrop-contrast,) var(--T-backdrop-grayscale,) var(--T-backdrop-hue-rotate,) var(--T-backdrop-invert,) var(--T-backdrop-opacity,) var(--T-backdrop-saturate,) var(--T-backdrop-sepia,);backdrop-filter:var(--T-backdrop-blur,) var(--T-backdrop-brightness,) var(--T-backdrop-contrast,) var(--T-backdrop-grayscale,) var(--T-backdrop-hue-rotate,) var(--T-backdrop-invert,) var(--T-backdrop-opacity,) var(--T-backdrop-saturate,) var(--T-backdrop-sepia,);` |
 | `backdrop-grayscale:60` | `--T-backdrop-grayscale:grayscale(60%);-webkit-backdrop-filter:var(--T-backdrop-blur,) var(--T-backdrop-brightness,) var(--T-backdrop-contrast,) var(--T-backdrop-grayscale,) var(--T-backdrop-hue-rotate,) var(--T-backdrop-invert,) var(--T-backdrop-opacity,) var(--T-backdrop-saturate,) var(--T-backdrop-sepia,);backdrop-filter:var(--T-backdrop-blur,) var(--T-backdrop-brightness,) var(--T-backdrop-contrast,) var(--T-backdrop-grayscale,) var(--T-backdrop-hue-rotate,) var(--T-backdrop-invert,) var(--T-backdrop-opacity,) var(--T-backdrop-saturate,) var(--T-backdrop-sepia,);` |
-| … | Storybook 展示剩余 6 条生成示例 |
+| … | Storybook 展示剩余 9 条生成示例 |
 
 ### backdrop-invert
 
@@ -5122,7 +5157,7 @@ Group order:
 | `backdrop-invert:40` | `--T-backdrop-invert:invert(40%);-webkit-backdrop-filter:var(--T-backdrop-blur,) var(--T-backdrop-brightness,) var(--T-backdrop-contrast,) var(--T-backdrop-grayscale,) var(--T-backdrop-hue-rotate,) var(--T-backdrop-invert,) var(--T-backdrop-opacity,) var(--T-backdrop-saturate,) var(--T-backdrop-sepia,);backdrop-filter:var(--T-backdrop-blur,) var(--T-backdrop-brightness,) var(--T-backdrop-contrast,) var(--T-backdrop-grayscale,) var(--T-backdrop-hue-rotate,) var(--T-backdrop-invert,) var(--T-backdrop-opacity,) var(--T-backdrop-saturate,) var(--T-backdrop-sepia,);` |
 | `backdrop-invert:50` | `--T-backdrop-invert:invert(50%);-webkit-backdrop-filter:var(--T-backdrop-blur,) var(--T-backdrop-brightness,) var(--T-backdrop-contrast,) var(--T-backdrop-grayscale,) var(--T-backdrop-hue-rotate,) var(--T-backdrop-invert,) var(--T-backdrop-opacity,) var(--T-backdrop-saturate,) var(--T-backdrop-sepia,);backdrop-filter:var(--T-backdrop-blur,) var(--T-backdrop-brightness,) var(--T-backdrop-contrast,) var(--T-backdrop-grayscale,) var(--T-backdrop-hue-rotate,) var(--T-backdrop-invert,) var(--T-backdrop-opacity,) var(--T-backdrop-saturate,) var(--T-backdrop-sepia,);` |
 | `backdrop-invert:60` | `--T-backdrop-invert:invert(60%);-webkit-backdrop-filter:var(--T-backdrop-blur,) var(--T-backdrop-brightness,) var(--T-backdrop-contrast,) var(--T-backdrop-grayscale,) var(--T-backdrop-hue-rotate,) var(--T-backdrop-invert,) var(--T-backdrop-opacity,) var(--T-backdrop-saturate,) var(--T-backdrop-sepia,);backdrop-filter:var(--T-backdrop-blur,) var(--T-backdrop-brightness,) var(--T-backdrop-contrast,) var(--T-backdrop-grayscale,) var(--T-backdrop-hue-rotate,) var(--T-backdrop-invert,) var(--T-backdrop-opacity,) var(--T-backdrop-saturate,) var(--T-backdrop-sepia,);` |
-| … | Storybook 展示剩余 6 条生成示例 |
+| … | Storybook 展示剩余 9 条生成示例 |
 
 ### backdrop-saturate
 
@@ -5137,7 +5172,7 @@ Group order:
 | `backdrop-saturate:40` | `--T-backdrop-saturate:saturate(40%);-webkit-backdrop-filter:var(--T-backdrop-blur,) var(--T-backdrop-brightness,) var(--T-backdrop-contrast,) var(--T-backdrop-grayscale,) var(--T-backdrop-hue-rotate,) var(--T-backdrop-invert,) var(--T-backdrop-opacity,) var(--T-backdrop-saturate,) var(--T-backdrop-sepia,);backdrop-filter:var(--T-backdrop-blur,) var(--T-backdrop-brightness,) var(--T-backdrop-contrast,) var(--T-backdrop-grayscale,) var(--T-backdrop-hue-rotate,) var(--T-backdrop-invert,) var(--T-backdrop-opacity,) var(--T-backdrop-saturate,) var(--T-backdrop-sepia,);` |
 | `backdrop-saturate:50` | `--T-backdrop-saturate:saturate(50%);-webkit-backdrop-filter:var(--T-backdrop-blur,) var(--T-backdrop-brightness,) var(--T-backdrop-contrast,) var(--T-backdrop-grayscale,) var(--T-backdrop-hue-rotate,) var(--T-backdrop-invert,) var(--T-backdrop-opacity,) var(--T-backdrop-saturate,) var(--T-backdrop-sepia,);backdrop-filter:var(--T-backdrop-blur,) var(--T-backdrop-brightness,) var(--T-backdrop-contrast,) var(--T-backdrop-grayscale,) var(--T-backdrop-hue-rotate,) var(--T-backdrop-invert,) var(--T-backdrop-opacity,) var(--T-backdrop-saturate,) var(--T-backdrop-sepia,);` |
 | `backdrop-saturate:60` | `--T-backdrop-saturate:saturate(60%);-webkit-backdrop-filter:var(--T-backdrop-blur,) var(--T-backdrop-brightness,) var(--T-backdrop-contrast,) var(--T-backdrop-grayscale,) var(--T-backdrop-hue-rotate,) var(--T-backdrop-invert,) var(--T-backdrop-opacity,) var(--T-backdrop-saturate,) var(--T-backdrop-sepia,);backdrop-filter:var(--T-backdrop-blur,) var(--T-backdrop-brightness,) var(--T-backdrop-contrast,) var(--T-backdrop-grayscale,) var(--T-backdrop-hue-rotate,) var(--T-backdrop-invert,) var(--T-backdrop-opacity,) var(--T-backdrop-saturate,) var(--T-backdrop-sepia,);` |
-| … | Storybook 展示剩余 6 条生成示例 |
+| … | Storybook 展示剩余 9 条生成示例 |
 
 ### backdrop-sepia
 
@@ -5152,7 +5187,7 @@ Group order:
 | `backdrop-sepia:40` | `--T-backdrop-sepia:sepia(40%);-webkit-backdrop-filter:var(--T-backdrop-blur,) var(--T-backdrop-brightness,) var(--T-backdrop-contrast,) var(--T-backdrop-grayscale,) var(--T-backdrop-hue-rotate,) var(--T-backdrop-invert,) var(--T-backdrop-opacity,) var(--T-backdrop-saturate,) var(--T-backdrop-sepia,);backdrop-filter:var(--T-backdrop-blur,) var(--T-backdrop-brightness,) var(--T-backdrop-contrast,) var(--T-backdrop-grayscale,) var(--T-backdrop-hue-rotate,) var(--T-backdrop-invert,) var(--T-backdrop-opacity,) var(--T-backdrop-saturate,) var(--T-backdrop-sepia,);` |
 | `backdrop-sepia:50` | `--T-backdrop-sepia:sepia(50%);-webkit-backdrop-filter:var(--T-backdrop-blur,) var(--T-backdrop-brightness,) var(--T-backdrop-contrast,) var(--T-backdrop-grayscale,) var(--T-backdrop-hue-rotate,) var(--T-backdrop-invert,) var(--T-backdrop-opacity,) var(--T-backdrop-saturate,) var(--T-backdrop-sepia,);backdrop-filter:var(--T-backdrop-blur,) var(--T-backdrop-brightness,) var(--T-backdrop-contrast,) var(--T-backdrop-grayscale,) var(--T-backdrop-hue-rotate,) var(--T-backdrop-invert,) var(--T-backdrop-opacity,) var(--T-backdrop-saturate,) var(--T-backdrop-sepia,);` |
 | `backdrop-sepia:60` | `--T-backdrop-sepia:sepia(60%);-webkit-backdrop-filter:var(--T-backdrop-blur,) var(--T-backdrop-brightness,) var(--T-backdrop-contrast,) var(--T-backdrop-grayscale,) var(--T-backdrop-hue-rotate,) var(--T-backdrop-invert,) var(--T-backdrop-opacity,) var(--T-backdrop-saturate,) var(--T-backdrop-sepia,);backdrop-filter:var(--T-backdrop-blur,) var(--T-backdrop-brightness,) var(--T-backdrop-contrast,) var(--T-backdrop-grayscale,) var(--T-backdrop-hue-rotate,) var(--T-backdrop-invert,) var(--T-backdrop-opacity,) var(--T-backdrop-saturate,) var(--T-backdrop-sepia,);` |
-| … | Storybook 展示剩余 6 条生成示例 |
+| … | Storybook 展示剩余 9 条生成示例 |
 
 ### backdrop-hue-rotate
 
@@ -5177,7 +5212,7 @@ Group order:
 | `backdrop-opacity:40` | `--T-backdrop-opacity:opacity(40%);-webkit-backdrop-filter:var(--T-backdrop-blur,) var(--T-backdrop-brightness,) var(--T-backdrop-contrast,) var(--T-backdrop-grayscale,) var(--T-backdrop-hue-rotate,) var(--T-backdrop-invert,) var(--T-backdrop-opacity,) var(--T-backdrop-saturate,) var(--T-backdrop-sepia,);backdrop-filter:var(--T-backdrop-blur,) var(--T-backdrop-brightness,) var(--T-backdrop-contrast,) var(--T-backdrop-grayscale,) var(--T-backdrop-hue-rotate,) var(--T-backdrop-invert,) var(--T-backdrop-opacity,) var(--T-backdrop-saturate,) var(--T-backdrop-sepia,);` |
 | `backdrop-opacity:50` | `--T-backdrop-opacity:opacity(50%);-webkit-backdrop-filter:var(--T-backdrop-blur,) var(--T-backdrop-brightness,) var(--T-backdrop-contrast,) var(--T-backdrop-grayscale,) var(--T-backdrop-hue-rotate,) var(--T-backdrop-invert,) var(--T-backdrop-opacity,) var(--T-backdrop-saturate,) var(--T-backdrop-sepia,);backdrop-filter:var(--T-backdrop-blur,) var(--T-backdrop-brightness,) var(--T-backdrop-contrast,) var(--T-backdrop-grayscale,) var(--T-backdrop-hue-rotate,) var(--T-backdrop-invert,) var(--T-backdrop-opacity,) var(--T-backdrop-saturate,) var(--T-backdrop-sepia,);` |
 | `backdrop-opacity:60` | `--T-backdrop-opacity:opacity(60%);-webkit-backdrop-filter:var(--T-backdrop-blur,) var(--T-backdrop-brightness,) var(--T-backdrop-contrast,) var(--T-backdrop-grayscale,) var(--T-backdrop-hue-rotate,) var(--T-backdrop-invert,) var(--T-backdrop-opacity,) var(--T-backdrop-saturate,) var(--T-backdrop-sepia,);backdrop-filter:var(--T-backdrop-blur,) var(--T-backdrop-brightness,) var(--T-backdrop-contrast,) var(--T-backdrop-grayscale,) var(--T-backdrop-hue-rotate,) var(--T-backdrop-invert,) var(--T-backdrop-opacity,) var(--T-backdrop-saturate,) var(--T-backdrop-sepia,);` |
-| … | Storybook 展示剩余 6 条生成示例 |
+| … | Storybook 展示剩余 9 条生成示例 |
 
 ### backdrop-filter
 
@@ -5190,65 +5225,6 @@ Group order:
 | `backdrop-filter:revert-layer` | `backdrop-filter:revert-layer;` |
 | `backdrop-filter:unset` | `backdrop-filter:unset;` |
 | `backdrop-filter` | `-webkit-backdrop-filter:var(--T-backdrop-blur,) var(--T-backdrop-brightness,) var(--T-backdrop-contrast,) var(--T-backdrop-grayscale,) var(--T-backdrop-hue-rotate,) var(--T-backdrop-invert,) var(--T-backdrop-opacity,) var(--T-backdrop-saturate,) var(--T-backdrop-sepia,);backdrop-filter:var(--T-backdrop-blur,) var(--T-backdrop-brightness,) var(--T-backdrop-contrast,) var(--T-backdrop-grayscale,) var(--T-backdrop-hue-rotate,) var(--T-backdrop-invert,) var(--T-backdrop-opacity,) var(--T-backdrop-saturate,) var(--T-backdrop-sepia,);` |
-
-## compositing
-
-### opacity
-
-| 名称 | 结果 |
-|---|---|
-| `opacity:0` | `opacity:0%;` |
-| `opacity:5` | `opacity:5%;` |
-| `opacity:10` | `opacity:10%;` |
-| `opacity:20` | `opacity:20%;` |
-| `opacity:25` | `opacity:25%;` |
-| `opacity:30` | `opacity:30%;` |
-| `opacity:40` | `opacity:40%;` |
-| `opacity:50` | `opacity:50%;` |
-| `opacity:60` | `opacity:60%;` |
-| … | Storybook 展示剩余 6 条生成示例 |
-
-### mix-blend-mode
-
-| 名称 | 结果 |
-|---|---|
-| `mix-blend-mode:normal` | `mix-blend-mode:normal;` |
-| `mix-blend-mode:multiply` | `mix-blend-mode:multiply;` |
-| `mix-blend-mode:screen` | `mix-blend-mode:screen;` |
-| `mix-blend-mode:overlay` | `mix-blend-mode:overlay;` |
-| `mix-blend-mode:darken` | `mix-blend-mode:darken;` |
-| `mix-blend-mode:lighten` | `mix-blend-mode:lighten;` |
-| `mix-blend-mode:color-dodge` | `mix-blend-mode:color-dodge;` |
-| `mix-blend-mode:color-burn` | `mix-blend-mode:color-burn;` |
-| `mix-blend-mode:hard-light` | `mix-blend-mode:hard-light;` |
-| … | Storybook 展示剩余 9 条生成示例 |
-
-### background-blend-mode
-
-| 名称 | 结果 |
-|---|---|
-| `bg-blend-mode:normal` | `background-blend-mode:normal;` |
-| `bg-blend-mode:multiply` | `background-blend-mode:multiply;` |
-| `bg-blend-mode:screen` | `background-blend-mode:screen;` |
-| `bg-blend-mode:overlay` | `background-blend-mode:overlay;` |
-| `bg-blend-mode:darken` | `background-blend-mode:darken;` |
-| `bg-blend-mode:lighten` | `background-blend-mode:lighten;` |
-| `bg-blend-mode:color-dodge` | `background-blend-mode:color-dodge;` |
-| `bg-blend-mode:color-burn` | `background-blend-mode:color-burn;` |
-| `bg-blend-mode:hard-light` | `background-blend-mode:hard-light;` |
-| … | Storybook 展示剩余 7 条生成示例 |
-
-### isolation
-
-| 名称 | 结果 |
-|---|---|
-| `isolation:auto` | `isolation:auto;` |
-| `isolation:isolate` | `isolation:isolate;` |
-| `isolation:inherit` | `isolation:inherit;` |
-| `isolation:initial` | `isolation:initial;` |
-| `isolation:revert` | `isolation:revert;` |
-| `isolation:revert-layer` | `isolation:revert-layer;` |
-| `isolation:unset` | `isolation:unset;` |
 
 ### color-interpolation-filters
 
@@ -5307,6 +5283,65 @@ Group order:
 | `lighting-color:gray-700` | `lighting-color:var(--color-gray-700);` |
 | `lighting-color:gray-800` | `lighting-color:var(--color-gray-800);` |
 | … | Storybook 展示剩余 376 条生成示例 |
+
+## compositing
+
+### opacity
+
+| 名称 | 结果 |
+|---|---|
+| `opacity:0` | `opacity:0%;` |
+| `opacity:5` | `opacity:5%;` |
+| `opacity:10` | `opacity:10%;` |
+| `opacity:20` | `opacity:20%;` |
+| `opacity:25` | `opacity:25%;` |
+| `opacity:30` | `opacity:30%;` |
+| `opacity:40` | `opacity:40%;` |
+| `opacity:50` | `opacity:50%;` |
+| `opacity:60` | `opacity:60%;` |
+| … | Storybook 展示剩余 6 条生成示例 |
+
+### mix-blend-mode
+
+| 名称 | 结果 |
+|---|---|
+| `mix-blend-mode:normal` | `mix-blend-mode:normal;` |
+| `mix-blend-mode:multiply` | `mix-blend-mode:multiply;` |
+| `mix-blend-mode:screen` | `mix-blend-mode:screen;` |
+| `mix-blend-mode:overlay` | `mix-blend-mode:overlay;` |
+| `mix-blend-mode:darken` | `mix-blend-mode:darken;` |
+| `mix-blend-mode:lighten` | `mix-blend-mode:lighten;` |
+| `mix-blend-mode:color-dodge` | `mix-blend-mode:color-dodge;` |
+| `mix-blend-mode:color-burn` | `mix-blend-mode:color-burn;` |
+| `mix-blend-mode:hard-light` | `mix-blend-mode:hard-light;` |
+| … | Storybook 展示剩余 8 条生成示例 |
+
+### background-blend-mode
+
+| 名称 | 结果 |
+|---|---|
+| `bg-blend-mode:normal` | `background-blend-mode:normal;` |
+| `bg-blend-mode:multiply` | `background-blend-mode:multiply;` |
+| `bg-blend-mode:screen` | `background-blend-mode:screen;` |
+| `bg-blend-mode:overlay` | `background-blend-mode:overlay;` |
+| `bg-blend-mode:darken` | `background-blend-mode:darken;` |
+| `bg-blend-mode:lighten` | `background-blend-mode:lighten;` |
+| `bg-blend-mode:color-dodge` | `background-blend-mode:color-dodge;` |
+| `bg-blend-mode:color-burn` | `background-blend-mode:color-burn;` |
+| `bg-blend-mode:hard-light` | `background-blend-mode:hard-light;` |
+| … | Storybook 展示剩余 8 条生成示例 |
+
+### isolation
+
+| 名称 | 结果 |
+|---|---|
+| `isolation:auto` | `isolation:auto;` |
+| `isolation:isolate` | `isolation:isolate;` |
+| `isolation:inherit` | `isolation:inherit;` |
+| `isolation:initial` | `isolation:initial;` |
+| `isolation:revert` | `isolation:revert;` |
+| `isolation:revert-layer` | `isolation:revert-layer;` |
+| `isolation:unset` | `isolation:unset;` |
 
 ## transforms
 
@@ -5624,8 +5659,8 @@ Group order:
 | 名称 | 结果 |
 |---|---|
 | `offset-path:none` | `offset-path:none;` |
-| `offset-path:[ray(45deg)]` | `offset-path:ray(45deg);` |
-| `offset-path:[circle(50%)]` | `offset-path:circle(50%);` |
+| `offset-path:[ray(90deg_farthest-side)]` | `offset-path:ray(90deg farthest-side);` |
+| `offset-path:[circle(32px_at_center)]` | `offset-path:circle(32px at center);` |
 | `offset-path:border-box` | `offset-path:border-box;` |
 
 ### offset-distance
@@ -5643,7 +5678,7 @@ Group order:
 |---|---|
 | `offset-rotate:auto` | `offset-rotate:auto;` |
 | `offset-rotate:reverse` | `offset-rotate:reverse;` |
-| `offset-rotate:90deg` | `offset-rotate:90deg;` |
+| `offset-rotate:90` | `offset-rotate:90deg;` |
 | `offset-rotate:[auto_90deg]` | `offset-rotate:auto 90deg;` |
 
 ### offset-anchor
@@ -5652,7 +5687,7 @@ Group order:
 |---|---|
 | `offset-anchor:auto` | `offset-anchor:auto;` |
 | `offset-anchor:center` | `offset-anchor:center;` |
-| `offset-anchor:[top_left]` | `offset-anchor:top left;` |
+| `offset-anchor:top-left` | `offset-anchor:top left;` |
 
 ### offset-position
 
@@ -5660,7 +5695,7 @@ Group order:
 |---|---|
 | `offset-position:normal` | `offset-position:normal;` |
 | `offset-position:auto` | `offset-position:auto;` |
-| `offset-position:[top_left]` | `offset-position:top left;` |
+| `offset-position:[16px_16px]` | `offset-position:16px 16px;` |
 
 ## transitions
 

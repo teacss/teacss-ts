@@ -309,6 +309,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
 
       const preflightContext: PreflightContext<Theme> = {
         generator: this,
+        generated: Array.from(sheet.values()).flat(),
         theme: this.config.theme,
       };
 
