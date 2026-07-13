@@ -246,8 +246,8 @@ function maskSurfaceOverrideSamples(): GradientSample[] {
 function maskFamilyComponentSamples(): GradientSample[] {
   return [
     { className: "mask-g-linear g-to:right mask-g-to:left mask-g-linear-angle:45deg mask-g-linear-in:oklab mask-g-1-color:black mask-g-9-color:transparent", children: "linear family wins" },
-    { className: "mask-g-radial g-shape:ellipse mask-g-shape:closest-side mask-g-radial-shape:$shape|[circle_closest-side] g-at:center mask-g-radial-at:$at|[at_top-right] mask-g-radial-in:oklch-longer mask-g-1-color:black mask-g-9-color:transparent", children: "radial family wins" },
-    { className: "mask-g-conic g-from:0deg mask-g-from:30deg mask-g-conic-from:$from|[from_45deg] g-pivot:center mask-g-conic-pivot:$pivot|[at_top-right] mask-g-conic-in:srgb mask-g-1-color:black mask-g-1-angle:0deg mask-g-9-color:transparent mask-g-9-angle:360deg", children: "conic family wins" },
+    { className: "mask-g-radial g-shape:ellipse mask-g-shape:closest-side mask-g-radial-shape:$shape|[circle_closest-side] g-at:center mask-g-radial-at:$at|[at_top_right] mask-g-radial-in:oklch-longer mask-g-1-color:black mask-g-9-color:transparent", children: "radial family wins" },
+    { className: "mask-g-conic g-from:0deg mask-g-from:30deg mask-g-conic-from:$from|[from_45deg] g-pivot:center mask-g-conic-pivot:$pivot|[at_top_right] mask-g-conic-in:srgb mask-g-1-color:black mask-g-1-angle:0deg mask-g-9-color:transparent mask-g-9-angle:360deg", children: "conic family wins" },
     {
       className: "mask-g-linear mask-g-radial mask-g-conic mask-g-linear-angle:30deg mask-g-radial-shape:circle mask-g-radial-at:center mask-g-conic-from:60deg mask-g-conic-pivot:center mask-g-linear-in:oklab mask-g-radial-in:oklch-longer mask-g-conic-in:srgb mask-g-1-color:black mask-g-9-color:transparent",
       children: "independent family components",
