@@ -22,6 +22,7 @@ describe("basic Transition demos", () => {
     expect(html.match(/data-transition-sample=""/g)?.length).toEqual(24);
     expect(html.match(/<button(?=[^>]*data-transition-sample="")(?=[^>]*type="button")[^>]*>/g)?.length).toEqual(24);
     expect(html.includes("@focus-visible")).toEqual(true);
+    expect(html.includes("transition-duration:0@motion-reduce")).toEqual(true);
     expect(html.includes("style=")).toEqual(false);
   });
 });

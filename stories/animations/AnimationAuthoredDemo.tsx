@@ -1,45 +1,52 @@
 import type { CSSProperties, ReactNode } from "react";
 import { LabeledSample } from "../_shared/DemoPrimitives";
+import { ruleFrameClassName } from "../_shared/RuleTokenGallery";
 import { BrowserGatedCssNote } from "../_shared/SupportNotes";
 import { type AnimationDemoRow, type AnimationExampleGroup, AnimationReplayGroup, AnimationStoryCanvas, animationGlobalKeywordRows, animationReferenceRow, animationRows, animationSampleReplayKey } from "./animationGuidance";
 
-const frame = { outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)", background: "color-mix(in oklab, currentColor 3%, transparent)", padding: 10 } as const;
-const muted = "color-mix(in oklab, currentColor 58%, transparent)";
-const accent = "#0f766e";
-const accentSoft = "color-mix(in oklab, #0f766e 16%, transparent)";
+const authoredFrameClassName = `${ruleFrameClassName} box-sizing:border p:[10px]`;
+const motionStageClassName = `${authoredFrameClassName} w:[220px] min-h:[126px] d:grid gap:2x align-content:center justify-items:center overflow:hidden`;
+const motionLabelClassName = "text-color:[color-mix(in_oklab,currentColor_58%,transparent)] font-size:[12px]";
+const motionBoxBaseClassName = "d:grid place-items:center text-color:white bg-color:teal-700 font-family:mono font-size:[12px] font-weight:7x animation-play:paused@motion-reduce";
+const timelineSceneClassName = `${authoredFrameClassName} w:[300px] d:grid gap:[10px]`;
+const timelineHeaderClassName = "d:flex justify-content:between gap:2x";
+const timelineTrackClassName = "h:[12px] radius:full overflow:hidden bg-color:[color-mix(in_oklab,currentColor_9%,transparent)]";
+const timelineProgressClassName = "d:block w:$animation-progress h:full bg-color:teal-700";
+const timelinePreviewClassName = "min-h:[52px] d:grid place-items:center bg-color:[color-mix(in_oklab,#0f766e_16%,transparent)]";
+const rangeSceneClassName = `${authoredFrameClassName} w:[320px] d:grid gap:[10px]`;
+const rangeTrackClassName = "position:relative h:[72px] bg-image:[linear-gradient(90deg,color-mix(in_oklab,currentColor_6%,transparent),color-mix(in_oklab,currentColor_2%,transparent))] border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_12%,transparent)]";
+const rangeBarClassName = "position:absolute i-l:$animation-range-start i-r:[calc(100%_-_var(--animation-range-end))] i-t:[22px] h:[14px] radius:full bg-color:teal-700";
+const rangeStartClassName = "position:absolute i-l:$animation-range-start i-t:[44px] text-color:[color-mix(in_oklab,currentColor_58%,transparent)] font-size:[11px]";
+const rangeEndClassName = "position:absolute i-l:$animation-range-end i-t:[44px] text-color:[color-mix(in_oklab,currentColor_58%,transparent)] font-size:[11px]";
 
-function MotionStage({ className, label, children, style }: { className: string; label: ReactNode; children: ReactNode; style?: CSSProperties }) {
+function MotionStage({ className, label, children }: { className: string; label: ReactNode; children: ReactNode }) {
   return (
     <LabeledSample label={className}>
-      <div className={className} style={{ ...frame, width: 220, minHeight: 126, display: "grid", gap: 8, alignContent: "center", justifyItems: "center", overflow: "hidden", ...style }}>
+      <div className={`${className} ${motionStageClassName}`}>
         {children}
-        <span style={{ color: muted, fontSize: 12 }}>{label}</span>
+        <span className={motionLabelClassName}>{label}</span>
       </div>
     </LabeledSample>
   );
 }
 
-function MotionBox({ children, className = "", style }: { children: ReactNode; className?: string; style?: CSSProperties }) {
-  return (
-    <div className={className} style={{ width: 58, height: 58, display: "grid", placeItems: "center", background: accent, color: "#fff", fontFamily: "ui-monospace, monospace", fontSize: 12, fontWeight: 700, ...style }}>
-      {children}
-    </div>
-  );
+function MotionBox({ children, className = "", compact = false }: { children: ReactNode; className?: string; compact?: boolean }) {
+  return <div className={`${className} ${motionBoxBaseClassName} ${compact ? "w:[42px] h:[42px]" : "w:[58px] h:[58px]"}`}>{children}</div>;
 }
 
 function TimelineScene({ className, title, progress, kind }: { className: string; title: string; progress: string; kind: string }) {
   return (
     <LabeledSample label={className}>
-      <div className={className} style={{ ...frame, width: 300, display: "grid", gap: 10 }}>
-        <div style={{ display: "flex", justifyContent: "space-between", gap: 8 }}>
+      <div className={`${className} ${timelineSceneClassName}`} data-animation-dynamic="" style={{ "--animation-progress": progress } as CSSProperties}>
+        <div className={timelineHeaderClassName}>
           <strong>{title}</strong>
-          <span style={{ color: muted, fontSize: 12 }}>{kind}</span>
+          <span className={motionLabelClassName}>{kind}</span>
         </div>
-        <div style={{ height: 12, borderRadius: 999, background: "color-mix(in oklab, currentColor 9%, transparent)", overflow: "hidden" }}>
-          <span style={{ display: "block", width: progress, height: "100%", background: accent }} />
+        <div className={timelineTrackClassName}>
+          <span className={timelineProgressClassName} />
         </div>
-        <div style={{ minHeight: 52, display: "grid", placeItems: "center", background: accentSoft }}>
-          <MotionBox className="animation:fade-in" style={{ width: 42, height: 42 }}>
+        <div className={timelinePreviewClassName}>
+          <MotionBox className="animation:fade-in" compact>
             fade
           </MotionBox>
         </div>
@@ -51,14 +58,14 @@ function TimelineScene({ className, title, progress, kind }: { className: string
 function RangeScene({ className, title, start = "20%", end = "78%", marker = "active range" }: { className: string; title: string; start?: string; end?: string; marker?: string }) {
   return (
     <LabeledSample label={className}>
-      <div className={className} style={{ ...frame, width: 320, display: "grid", gap: 10 }}>
+      <div className={`${className} ${rangeSceneClassName}`} data-animation-dynamic="" style={{ "--animation-range-start": start, "--animation-range-end": end } as CSSProperties}>
         <strong>{title}</strong>
-        <div style={{ position: "relative", height: 72, background: "linear-gradient(90deg, color-mix(in oklab, currentColor 6%, transparent), color-mix(in oklab, currentColor 2%, transparent))", border: "1px solid color-mix(in oklab, currentColor 12%, transparent)" }}>
-          <span style={{ position: "absolute", left: start, right: `calc(100% - ${end})`, top: 22, height: 14, borderRadius: 999, background: accent }} />
-          <span style={{ position: "absolute", left: start, top: 44, color: muted, fontSize: 11 }}>start</span>
-          <span style={{ position: "absolute", left: end, top: 44, color: muted, fontSize: 11 }}>end</span>
+        <div className={rangeTrackClassName}>
+          <span className={rangeBarClassName} />
+          <span className={rangeStartClassName}>start</span>
+          <span className={rangeEndClassName}>end</span>
         </div>
-        <span style={{ color: muted, fontSize: 12 }}>{marker}</span>
+        <span className={motionLabelClassName}>{marker}</span>
       </div>
     </LabeledSample>
   );
@@ -154,7 +161,7 @@ export function AnimationTimelineDemo() {
       title: "Supported forms",
       note: "Use bracket syntax for timeline functions such as scroll() and view().",
       samples: [
-        <div key="scroll" style={{ display: "grid", gap: 8 }}>
+        <div key="scroll" className="d:grid gap:2x">
           <TimelineScene className="animation:fade-in animation-timeline:[scroll()]" title="scroll progress" progress="64%" kind="scroll()" />
           <BrowserGatedCssNote property="animation-timeline" value="scroll()" effect="guaranteed live scroll-driven animation support" />
         </div>,

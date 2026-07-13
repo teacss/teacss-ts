@@ -1,7 +1,7 @@
 import { cssNamedColors } from "@teacss/rule-helpers/constants";
-import type { CSSProperties, ReactNode } from "react";
+import type { ReactNode } from "react";
 import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
-import { demoSampleGrid, LabeledSample } from "../_shared/DemoPrimitives";
+import { demoSampleGridClassName, LabeledSample } from "../_shared/DemoPrimitives";
 import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
 import { groupPaletteRows } from "../_shared/PaletteReference";
 import type { RuleReferenceGroup } from "../_shared/RuleTokenGallery";
@@ -10,19 +10,20 @@ import { BrowserGatedCssNote, BrowserGatedNote } from "../_shared/SupportNotes";
 import { globalKeywordValues, isGlobalKeywordValue, referenceRows, tokenValueFromClassName, withAdditionalRows } from "../_shared/tokenReferenceRows";
 import tables from "../_vocab/tables.generated.json";
 
-const box = { width: 140, height: 56, display: "grid", placeItems: "center", background: "#fff", color: "#18181b" } as const;
+const boxLayoutClassName = "w:[140px] h:[56px] d:grid place-items:center";
+const boxClassName = `${boxLayoutClassName} bg-color:white text-color:zinc-900`;
 // Rings draw outside the box, so give them margin to keep the ring off neighbors.
-const ringBox = { ...box, margin: 6 } as const;
+const ringBoxClassName = `${boxClassName} m:[6px]`;
 // Inset shadows read best on a slightly recessed surface.
-const wellBox = { ...box, background: "#f4f4f5" } as const;
-const textBox = { minWidth: 116, minHeight: 56, display: "grid", placeItems: "center", fontSize: 28, fontWeight: 800, color: "#0f766e" } as const;
+const wellBoxClassName = `${boxLayoutClassName} bg-color:zinc-100 text-color:zinc-900`;
+const textBoxClassName = "min-w:[116px] min-h:[56px] d:grid place-items:center font-size:[28px] font-weight:800 text-color:teal-700";
 const shadowsTable = tables.shadows as GeneratedVocabTable;
 
 type ShadowSample = {
   className: string;
   sampleClassName?: string;
   children?: ReactNode;
-  style?: CSSProperties;
+  surfaceClassName?: string;
 };
 
 type ShadowExampleSample = {
@@ -50,14 +51,12 @@ function shadowColorGuidance(target: string, value: string) {
   return `Uses the ${value} palette color for the ${target}.`;
 }
 
-function ShadowSamples({ samples, sampleStyle = box }: { samples: readonly ShadowSample[]; sampleStyle?: CSSProperties }) {
+function ShadowSamples({ samples, surfaceClassName = boxClassName }: { samples: readonly ShadowSample[]; surfaceClassName?: string }) {
   return (
-    <div style={demoSampleGrid}>
+    <div className={demoSampleGridClassName}>
       {samples.map((sample) => (
         <LabeledSample key={sample.className} label={sample.className}>
-          <div className={sample.sampleClassName ?? sample.className} style={{ ...sampleStyle, ...sample.style }}>
-            {sample.children ?? tokenValueFromClassName(sample.className)}
-          </div>
+          <div className={`${sample.sampleClassName ?? sample.className} ${sample.surfaceClassName ?? surfaceClassName}`}>{sample.children ?? tokenValueFromClassName(sample.className)}</div>
         </LabeledSample>
       ))}
     </div>
@@ -193,10 +192,10 @@ function ShadowTokenReference({ property }: { property: string }) {
   return <TokenReferenceGroups anchorPrefix={property} groups={groups} />;
 }
 
-function shadowSamplesNode(key: string, samples: readonly ShadowSample[], sampleStyle?: CSSProperties): ShadowExampleSample {
+function shadowSamplesNode(key: string, samples: readonly ShadowSample[], surfaceClassName?: string): ShadowExampleSample {
   return {
     key,
-    node: <ShadowSamples samples={samples} sampleStyle={sampleStyle} />,
+    node: <ShadowSamples samples={samples} surfaceClassName={surfaceClassName} />,
   };
 }
 
@@ -206,7 +205,7 @@ function ShadowExamplesSection({ groups }: { groups: readonly CoreExampleGroup<S
       groups={groups}
       listAttribute="data-shadows-example-list"
       renderSamples={(group) => (
-        <div style={{ display: "grid", gap: 12 }}>
+        <div className="d:grid gap:3x">
           {group.samples.map((sample) => (
             <div key={sample.key}>{sample.node}</div>
           ))}
@@ -485,7 +484,7 @@ export function BoxShadowPositionDemo() {
     {
       title: "box-shadow-position:",
       note: "Use comma lists when one shadow stack mixes outer and inner layers.",
-      samples: [{ key: "support", node: <BrowserGatedCssNote property="box-shadow-position" value="inset" effect="a guaranteed live CSS box-shadow longhand rendering" /> }, shadowSamplesNode("box-shadow-position-samples", boxShadowPositionSamples, wellBox)],
+      samples: [{ key: "support", node: <BrowserGatedCssNote property="box-shadow-position" value="inset" effect="a guaranteed live CSS box-shadow longhand rendering" /> }, shadowSamplesNode("box-shadow-position-samples", boxShadowPositionSamples, wellBoxClassName)],
     },
   ];
 
@@ -497,7 +496,7 @@ export function InsetShadowDemo() {
     {
       title: "inset-shadow:",
       note: "The full generated inset scale is shown here, including none for clearing the inset layer.",
-      samples: [shadowSamplesNode("inset-shadow-samples", insetShadowSamples, wellBox)],
+      samples: [shadowSamplesNode("inset-shadow-samples", insetShadowSamples, wellBoxClassName)],
     },
   ];
 
@@ -511,7 +510,7 @@ export function TextShadowDemo() {
     {
       title: "text-shadow:",
       note: "Each token is shown on the same word weight so the glyph shadow strength is easy to compare.",
-      samples: [shadowSamplesNode("text-shadow-samples", textShadowSamples, textBox)],
+      samples: [shadowSamplesNode("text-shadow-samples", textShadowSamples, textBoxClassName)],
     },
   ];
 
@@ -529,9 +528,9 @@ export function RingDemo() {
           [
             { className: "ring", children: "ring" },
             { className: "ring ring-color:teal-500", children: "color" },
-            { className: "ring ring-color:teal-500 ring-offset:2 ring-offset-color:white", children: "offset", style: { margin: 14 } },
+            { className: "ring ring-color:teal-500 ring-offset:2 ring-offset-color:white", children: "offset", surfaceClassName: `${boxClassName} m:[14px]` },
           ],
-          ringBox,
+          ringBoxClassName,
         ),
       ],
     },
@@ -545,7 +544,7 @@ export function RingWidthDemo() {
     {
       title: "ring / ring-width:",
       note: "Bare ring applies the default 1px outside ring. The samples pair each width with ring-color so the outside ring remains visible, including the zero-width reset.",
-      samples: [shadowSamplesNode("ring-width-samples", ringWidthSamples, ringBox)],
+      samples: [shadowSamplesNode("ring-width-samples", ringWidthSamples, ringBoxClassName)],
     },
   ];
 
@@ -559,7 +558,7 @@ export function InsetRingWidthDemo() {
     {
       title: "inset-ring / inset-ring-width:",
       note: "The samples pair each width with inset-ring-color so the inside ring remains visible.",
-      samples: [shadowSamplesNode("inset-ring-width-samples", insetRingWidthSamples, box)],
+      samples: [shadowSamplesNode("inset-ring-width-samples", insetRingWidthSamples, boxClassName)],
     },
   ];
 
@@ -591,7 +590,7 @@ export function RingOffsetDemo() {
     {
       title: "ring-offset:",
       note: "Each sample keeps the same ring width and color so only the offset gap changes across the generated scale.",
-      samples: [shadowSamplesNode("ring-offset-samples", ringOffsetSamples, { ...ringBox, margin: 14 })],
+      samples: [shadowSamplesNode("ring-offset-samples", ringOffsetSamples, `${boxClassName} m:[14px]`)],
     },
   ];
 
@@ -609,9 +608,9 @@ export function RingColorDemo() {
           [
             { className: "ring-color:teal-500", sampleClassName: "ring-width:2 ring-color:teal-500", children: "teal" },
             { className: "ring-color:sky-500", sampleClassName: "ring-width:2 ring-color:sky-500", children: "sky" },
-            { className: "box-shadow:4x", sampleClassName: "box-shadow:4x ring-width:2 ring-color:teal-500", children: "shadow + ring", style: { margin: 10 } },
+            { className: "box-shadow:4x", sampleClassName: "box-shadow:4x ring-width:2 ring-color:teal-500", children: "shadow + ring", surfaceClassName: `${boxClassName} m:[10px]` },
           ],
-          ringBox,
+          ringBoxClassName,
         ),
       ],
     },
@@ -651,7 +650,7 @@ export function InsetShadowColorDemo() {
             { className: "inset-shadow-color:teal-500", sampleClassName: "inset-shadow:3x inset-shadow-color:teal-500", children: "teal" },
             { className: "inset-shadow-color:pink-500", sampleClassName: "inset-shadow:3x inset-shadow-color:pink-500", children: "pink" },
           ],
-          wellBox,
+          wellBoxClassName,
         ),
       ],
     },
@@ -673,7 +672,7 @@ export function TextShadowColorDemo() {
             { className: "text-shadow-color:pink-500", sampleClassName: "text-shadow:4x text-shadow-color:pink-500", children: "pink" },
             { className: "text-shadow-color:teal-500", sampleClassName: "text-shadow:4x text-shadow-color:teal-500", children: "teal" },
           ],
-          textBox,
+          textBoxClassName,
         ),
       ],
     },
@@ -711,7 +710,7 @@ export function RingOffsetColorDemo() {
             { className: "ring-offset-color:amber-400", sampleClassName: "ring-width:2 ring-color:jade-500 ring-offset:3 ring-offset-color:amber-400", children: "amber gap" },
             { className: "ring-offset-color:sky-300", sampleClassName: "ring-width:2 ring-color:jade-500 ring-offset:3 ring-offset-color:sky-300", children: "sky gap" },
           ],
-          { ...ringBox, margin: 10 },
+          `${boxClassName} m:[10px]`,
         ),
       ],
     },

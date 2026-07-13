@@ -1,5 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
+import { ColorInterpolationFiltersDemo, FloodColorDemo, FloodOpacityDemo, LightingColorDemo } from "../filters/FiltersDemo";
 import { BackgroundBlendModeDemo, IsolationDemo, MixBlendModeDemo, OpacityDemo } from "./CompositingDemo";
 
 describe("Compositing demos", () => {
@@ -19,8 +20,19 @@ describe("Compositing demos", () => {
   });
 
   it("uses TeaCSS classes instead of inline layout and paint styles", () => {
-    const html = [<OpacityDemo key="opacity" />, <MixBlendModeDemo key="mix" />, <BackgroundBlendModeDemo key="background" />, <IsolationDemo key="isolation" />].map((demo) => renderToStaticMarkup(demo)).join("");
+    const html =
+      renderToStaticMarkup(<OpacityDemo />) +
+      renderToStaticMarkup(<MixBlendModeDemo />) +
+      renderToStaticMarkup(<BackgroundBlendModeDemo />) +
+      renderToStaticMarkup(<IsolationDemo />) +
+      renderToStaticMarkup(<ColorInterpolationFiltersDemo />) +
+      renderToStaticMarkup(<FloodColorDemo />) +
+      renderToStaticMarkup(<FloodOpacityDemo />) +
+      renderToStaticMarkup(<LightingColorDemo />);
 
     expect(html.includes("style=")).toEqual(false);
+    expect(html.includes("<feFlood")).toEqual(true);
+    expect(html.includes("<feDiffuseLighting")).toEqual(true);
+    expect(html.includes("color-interpolation-filters:linearRGB")).toEqual(true);
   });
 });

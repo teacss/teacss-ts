@@ -1,4 +1,4 @@
-import { type CSSProperties, type ReactNode, useState } from "react";
+import { type ReactNode, useState } from "react";
 import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
 import { demoSampleGridClassName } from "../_shared/DemoPrimitives";
 import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
@@ -13,7 +13,6 @@ export type AnimationDemoRow = GeneratedGuidanceRow & {
   replayable?: boolean;
   sampleClassName?: string;
   sampleLabel?: ReactNode;
-  sampleStyle?: CSSProperties;
 };
 
 export type AuthoredAnimationRow = Omit<AnimationDemoRow, "css" | "value">;
@@ -48,7 +47,6 @@ export function animationRows(property: string, rows: readonly AuthoredAnimation
       replayable: authored?.replayable,
       sampleClassName: authored?.sampleClassName,
       sampleLabel: authored?.sampleLabel,
-      sampleStyle: authored?.sampleStyle,
     };
   });
 }

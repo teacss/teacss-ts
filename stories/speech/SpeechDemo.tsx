@@ -1,6 +1,6 @@
-import type { CSSProperties, ReactNode } from "react";
+import type { ReactNode } from "react";
 import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
-import { demoChip, demoFrame, demoFrameClassName } from "../_shared/DemoPrimitives";
+import { demoFrameClassName, demoSampleLabelClassName } from "../_shared/DemoPrimitives";
 import { cascadeGuidance, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
 import type { RuleReferenceGroup } from "../_shared/RuleTokenGallery";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
@@ -9,10 +9,9 @@ import tables from "../_vocab/tables.generated.json";
 
 const speechTable = tables.speech as GeneratedVocabTable;
 
-const sampleGrid: CSSProperties = { display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(150px,1fr))", gap: 10 };
-const sampleCard: CSSProperties = { ...demoFrame, display: "grid", gap: 8, alignContent: "start", minHeight: 90 };
-const pill: CSSProperties = { ...demoChip, background: "color-mix(in oklab, currentColor 7%, transparent)", outline: "1px solid color-mix(in oklab, currentColor 14%, transparent)" };
-const miniLabel: CSSProperties = { margin: 0, color: "color-mix(in oklab, currentColor 58%, transparent)", fontSize: 12 };
+const sampleGridClassName = "d:grid grid-columns:[repeat(auto-fit,minmax(150px,1fr))] gap:[10px]";
+const sampleCardClassName = `${demoFrameClassName} d:grid gap:2x align-content:start min-h:[90px]`;
+const pillClassName = "d:inline-block radius:[6px] p-x:[10px] p-y:2x bg-color:[color-mix(in_oklab,currentColor_7%,transparent)] outline outline-width:1 outline-color:[color-mix(in_oklab,currentColor_14%,transparent)]";
 const auralRailClassName = `${demoFrameClassName} box-sizing:border d:grid grid-columns:[repeat(7,minmax(88px,1fr))] gap:2x w:full max-w:full min-w:0 overflow-x:auto`;
 const auralCellClassName = "d:grid place-items:center min-h:[58px] radius:2x p-x:[10px] p-y:2x text-align:center font-size:[12px] bg-color:[color-mix(in_oklab,currentColor_7%,transparent)] outline outline-width:1 outline-color:[color-mix(in_oklab,currentColor_14%,transparent)]";
 const examplesStackClassName = "d:grid gap:3x min-w:0";
@@ -122,18 +121,18 @@ function AuralBoxDiagram() {
 
 function BoundarySamples() {
   return (
-    <div style={sampleGrid}>
-      <div className="pause:200" style={sampleCard}>
-        <code style={pill}>pause:200</code>
-        <p style={miniLabel}>A shorthand sets both outer pauses.</p>
+    <div className={sampleGridClassName}>
+      <div className={`pause:200 ${sampleCardClassName}`}>
+        <code className={pillClassName}>pause:200</code>
+        <p className={demoSampleLabelClassName}>A shorthand sets both outer pauses.</p>
       </div>
-      <div className="rest:120" style={sampleCard}>
-        <code style={pill}>rest:120</code>
-        <p style={miniLabel}>A shorthand sets both inner rests.</p>
+      <div className={`rest:120 ${sampleCardClassName}`}>
+        <code className={pillClassName}>rest:120</code>
+        <p className={demoSampleLabelClassName}>A shorthand sets both inner rests.</p>
       </div>
-      <div className="cue:[url(#chime)_none]" style={sampleCard}>
-        <code style={pill}>cue:[url(#chime)_none]</code>
-        <p style={miniLabel}>A cue shorthand sets before and after audio cues.</p>
+      <div className={`cue:[url(#chime)_none] ${sampleCardClassName}`}>
+        <code className={pillClassName}>cue:[url(#chime)_none]</code>
+        <p className={demoSampleLabelClassName}>A cue shorthand sets before and after audio cues.</p>
       </div>
     </div>
   );
@@ -141,18 +140,18 @@ function BoundarySamples() {
 
 function VoiceSamples() {
   return (
-    <div style={sampleGrid}>
-      <div className="voice-family:male voice-rate:fast voice-volume:loud" style={sampleCard}>
-        <code style={pill}>voice-family:male voice-rate:fast voice-volume:loud</code>
-        <p style={miniLabel}>voice family, speed, and loudness</p>
+    <div className={sampleGridClassName}>
+      <div className={`voice-family:male voice-rate:fast voice-volume:loud ${sampleCardClassName}`}>
+        <code className={pillClassName}>voice-family:male voice-rate:fast voice-volume:loud</code>
+        <p className={demoSampleLabelClassName}>voice family, speed, and loudness</p>
       </div>
-      <div className="voice-pitch:high voice-range:low voice-stress:moderate" style={sampleCard}>
-        <code style={pill}>voice-pitch:high voice-range:low voice-stress:moderate</code>
-        <p style={miniLabel}>pitch, range, and stress</p>
+      <div className={`voice-pitch:high voice-range:low voice-stress:moderate ${sampleCardClassName}`}>
+        <code className={pillClassName}>voice-pitch:high voice-range:low voice-stress:moderate</code>
+        <p className={demoSampleLabelClassName}>pitch, range, and stress</p>
       </div>
-      <div className="voice-balance:leftwards voice-duration:500" style={sampleCard}>
-        <code style={pill}>voice-balance:leftwards voice-duration:500</code>
-        <p style={miniLabel}>stereo balance and target duration</p>
+      <div className={`voice-balance:leftwards voice-duration:500 ${sampleCardClassName}`}>
+        <code className={pillClassName}>voice-balance:leftwards voice-duration:500</code>
+        <p className={demoSampleLabelClassName}>stereo balance and target duration</p>
       </div>
     </div>
   );
@@ -160,18 +159,18 @@ function VoiceSamples() {
 
 function SpeakSamples() {
   return (
-    <div style={sampleGrid}>
-      <div className="speak:auto" style={sampleCard}>
-        <code style={pill}>speak:auto</code>
-        <p style={miniLabel}>Aural rendering sample for speech output.</p>
+    <div className={sampleGridClassName}>
+      <div className={`speak:auto ${sampleCardClassName}`}>
+        <code className={pillClassName}>speak:auto</code>
+        <p className={demoSampleLabelClassName}>Aural rendering sample for speech output.</p>
       </div>
-      <div className="speak:never" style={sampleCard}>
-        <code style={pill}>speak:never</code>
-        <p style={miniLabel}>Aural rendering sample for speech output.</p>
+      <div className={`speak:never ${sampleCardClassName}`}>
+        <code className={pillClassName}>speak:never</code>
+        <p className={demoSampleLabelClassName}>Aural rendering sample for speech output.</p>
       </div>
-      <div className="speak:always" style={sampleCard}>
-        <code style={pill}>speak:always</code>
-        <p style={miniLabel}>Aural rendering sample for speech output.</p>
+      <div className={`speak:always ${sampleCardClassName}`}>
+        <code className={pillClassName}>speak:always</code>
+        <p className={demoSampleLabelClassName}>Aural rendering sample for speech output.</p>
       </div>
     </div>
   );

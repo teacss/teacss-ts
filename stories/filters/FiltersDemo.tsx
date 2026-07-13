@@ -1,10 +1,10 @@
 import { cssNamedColors } from "@teacss/rule-helpers/constants";
-import type { CSSProperties, ReactNode } from "react";
+import type { ReactNode } from "react";
 import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
-import { demoSampleGrid, LabeledSample } from "../_shared/DemoPrimitives";
+import { demoSampleGridClassName, LabeledSample } from "../_shared/DemoPrimitives";
 import { type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
 import { groupPaletteRows } from "../_shared/PaletteReference";
-import { type RuleReferenceGroup, ruleFrame } from "../_shared/RuleTokenGallery";
+import { type RuleReferenceGroup, ruleFrameClassName } from "../_shared/RuleTokenGallery";
 import { standardGeneratedReferenceRow } from "../_shared/StandardGeneratedSections";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
 import { globalKeywordValues, isGlobalKeywordValue, referenceRows, rowsByValue, withAdditionalRows } from "../_shared/tokenReferenceRows";
@@ -17,45 +17,13 @@ type FilterExampleGroup = CoreExampleGroup<ReactNode>;
 const filterTable = tables.filters as GeneratedVocabTable;
 const generatedTables = tables as Record<string, GeneratedVocabTable>;
 const mono = "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace";
-const swatch: CSSProperties = {
-  width: 132,
-  minHeight: 64,
-  display: "grid",
-  placeItems: "center",
-  color: "#fff",
-  background: "linear-gradient(135deg,#0f766e,#ec4899)",
-  fontFamily: mono,
-  fontSize: 12,
-  textAlign: "center",
-};
-const tonal: CSSProperties = {
-  ...swatch,
-  background: "linear-gradient(135deg,#1e1b4b 0%,#0f766e 35%,#ec4899 65%,#fde047 100%)",
-};
-const shapeSwatch: CSSProperties = {
-  ...swatch,
-  clipPath: "polygon(50% 0,100% 100%,0 100%)",
-};
-const backdropStage: CSSProperties = {
-  position: "relative",
-  width: 180,
-  height: 92,
-  overflow: "hidden",
-  background: "repeating-linear-gradient(45deg,#0f766e 0 12px,#ec4899 12px 24px,#fde047 24px 36px)",
-};
-const backdropPanel: CSSProperties = {
-  position: "absolute",
-  inset: 14,
-  display: "grid",
-  placeItems: "center",
-  color: "#fff",
-  background: "rgb(255 255 255 / 20%)",
-  border: "1px solid rgb(255 255 255 / 48%)",
-  fontFamily: mono,
-  fontSize: 12,
-  fontWeight: 600,
-  textAlign: "center",
-};
+const swatchLayoutClassName = "w:[132px] min-h:[64px] d:grid place-items:center text-color:white font-family:mono font-size:[12px] text-align:center";
+const swatchClassName = `${swatchLayoutClassName} bg-image:[linear-gradient(135deg,#0f766e,#ec4899)]`;
+const tonalSwatchClassName = `${swatchLayoutClassName} bg-image:[linear-gradient(135deg,#1e1b4b_0%,#0f766e_35%,#ec4899_65%,#fde047_100%)]`;
+const shapeSwatchClassName = `${swatchClassName} clip-path:[polygon(50%_0,100%_100%,0_100%)]`;
+const backdropStageClassName = "position:relative w:[180px] h:[92px] overflow:hidden bg-image:[repeating-linear-gradient(45deg,#0f766e_0_12px,#ec4899_12px_24px,#fde047_24px_36px)]";
+const backdropPanelClassName = "position:absolute i:[14px] d:grid place-items:center text-color:white bg-color:[rgb(255_255_255_/_20%)] border border-width:1 border-color:[rgb(255_255_255_/_48%)] font-family:mono font-size:[12px] font-weight:6x text-align:center";
+const svgFilterBoxClassName = "d:block bg-color:slate-900";
 const filterSourceHint =
   "blur:none blur:1x blur:2x blur:3x blur:4x blur:5x blur:6x brightness:0 brightness:5 brightness:10 brightness:20 brightness:25 brightness:30 brightness:40 brightness:50 brightness:60 brightness:70 brightness:75 brightness:80 brightness:90 brightness:95 brightness:100 contrast:0 contrast:5 contrast:10 contrast:20 contrast:25 contrast:30 contrast:40 contrast:50 contrast:60 contrast:70 contrast:75 contrast:80 contrast:90 contrast:95 contrast:100 drop-shadow:none drop-shadow:1x drop-shadow:2x drop-shadow:3x drop-shadow:4x drop-shadow:5x grayscale:0 grayscale:5 grayscale:10 grayscale:20 grayscale:25 grayscale:30 grayscale:40 grayscale:50 grayscale:60 grayscale:70 grayscale:75 grayscale:80 grayscale:90 grayscale:95 grayscale:100 hue-rotate:0 hue-rotate:45 hue-rotate:90 hue-rotate:180 hue-rotate:270 invert:0 invert:5 invert:10 invert:20 invert:25 invert:30 invert:40 invert:50 invert:60 invert:70 invert:75 invert:80 invert:90 invert:95 invert:100 saturate:0 saturate:5 saturate:10 saturate:20 saturate:25 saturate:30 saturate:40 saturate:50 saturate:60 saturate:70 saturate:75 saturate:80 saturate:90 saturate:95 saturate:100 sepia:0 sepia:5 sepia:10 sepia:20 sepia:25 sepia:30 sepia:40 sepia:50 sepia:60 sepia:70 sepia:75 sepia:80 sepia:90 sepia:95 sepia:100 filter:none filter:inherit filter:initial filter:revert filter:revert-layer filter:unset filter backdrop-blur:none backdrop-blur:1x backdrop-blur:2x backdrop-blur:3x backdrop-blur:4x backdrop-blur:5x backdrop-blur:6x backdrop-brightness:0 backdrop-brightness:5 backdrop-brightness:10 backdrop-brightness:20 backdrop-brightness:25 backdrop-brightness:30 backdrop-brightness:40 backdrop-brightness:50 backdrop-brightness:60 backdrop-brightness:70 backdrop-brightness:75 backdrop-brightness:80 backdrop-brightness:90 backdrop-brightness:95 backdrop-brightness:100 backdrop-contrast:0 backdrop-contrast:5 backdrop-contrast:10 backdrop-contrast:20 backdrop-contrast:25 backdrop-contrast:30 backdrop-contrast:40 backdrop-contrast:50 backdrop-contrast:60 backdrop-contrast:70 backdrop-contrast:75 backdrop-contrast:80 backdrop-contrast:90 backdrop-contrast:95 backdrop-contrast:100 backdrop-grayscale:0 backdrop-grayscale:5 backdrop-grayscale:10 backdrop-grayscale:20 backdrop-grayscale:25 backdrop-grayscale:30 backdrop-grayscale:40 backdrop-grayscale:50 backdrop-grayscale:60 backdrop-grayscale:70 backdrop-grayscale:75 backdrop-grayscale:80 backdrop-grayscale:90 backdrop-grayscale:95 backdrop-grayscale:100 backdrop-hue-rotate:0 backdrop-hue-rotate:45 backdrop-hue-rotate:90 backdrop-hue-rotate:180 backdrop-hue-rotate:270 backdrop-invert:0 backdrop-invert:5 backdrop-invert:10 backdrop-invert:20 backdrop-invert:25 backdrop-invert:30 backdrop-invert:40 backdrop-invert:50 backdrop-invert:60 backdrop-invert:70 backdrop-invert:75 backdrop-invert:80 backdrop-invert:90 backdrop-invert:95 backdrop-invert:100 backdrop-opacity:0 backdrop-opacity:5 backdrop-opacity:10 backdrop-opacity:20 backdrop-opacity:25 backdrop-opacity:30 backdrop-opacity:40 backdrop-opacity:50 backdrop-opacity:60 backdrop-opacity:70 backdrop-opacity:75 backdrop-opacity:80 backdrop-opacity:90 backdrop-opacity:95 backdrop-opacity:100 backdrop-saturate:0 backdrop-saturate:5 backdrop-saturate:10 backdrop-saturate:20 backdrop-saturate:25 backdrop-saturate:30 backdrop-saturate:40 backdrop-saturate:50 backdrop-saturate:60 backdrop-saturate:70 backdrop-saturate:75 backdrop-saturate:80 backdrop-saturate:90 backdrop-saturate:95 backdrop-saturate:100 backdrop-sepia:0 backdrop-sepia:5 backdrop-sepia:10 backdrop-sepia:20 backdrop-sepia:25 backdrop-sepia:30 backdrop-sepia:40 backdrop-sepia:50 backdrop-sepia:60 backdrop-sepia:70 backdrop-sepia:75 backdrop-sepia:80 backdrop-sepia:90 backdrop-sepia:95 backdrop-sepia:100 backdrop-filter:none backdrop-filter:inherit backdrop-filter:initial backdrop-filter:revert backdrop-filter:revert-layer backdrop-filter:unset backdrop-filter";
 
@@ -238,7 +206,7 @@ function safeSvgId(prefix: string, value: string) {
 
 function svgFilterBox(children: ReactNode): ReactNode {
   return (
-    <svg viewBox="0 0 132 72" width="132" height="72" role="img" aria-label="SVG filter primitive preview" style={{ display: "block", background: "#0f172a" }}>
+    <svg viewBox="0 0 132 72" width="132" height="72" role="img" aria-label="SVG filter primitive preview" className={svgFilterBoxClassName}>
       {children}
     </svg>
   );
@@ -400,14 +368,12 @@ function ColorInterpolationPreview({ className, value }: { className: string; va
   );
 }
 
-function ForegroundSamples({ rows, baseStyle = tonal }: { rows: readonly FilterDemoRow[]; baseStyle?: CSSProperties }) {
+function ForegroundSamples({ rows, baseClassName = tonalSwatchClassName }: { rows: readonly FilterDemoRow[]; baseClassName?: string }) {
   return (
-    <div style={demoSampleGrid}>
+    <div className={demoSampleGridClassName}>
       {rows.map((row) => (
         <LabeledSample key={row.className} label={row.className}>
-          <div className={row.className} style={baseStyle}>
-            {labelValue(row.value)}
-          </div>
+          <div className={`${row.className} ${baseClassName}`}>{labelValue(row.value)}</div>
         </LabeledSample>
       ))}
     </div>
@@ -422,7 +388,7 @@ const colorInterpolationFilterSamples = [
 
 function ColorInterpolationFiltersSamples() {
   return (
-    <div style={demoSampleGrid}>
+    <div className={demoSampleGridClassName}>
       {colorInterpolationFilterSamples.map((sample) => (
         <ColorInterpolationPreview key={sample.className} className={sample.className} value={sample.value} />
       ))}
@@ -432,7 +398,7 @@ function ColorInterpolationFiltersSamples() {
 
 function FloodColorSamples() {
   return (
-    <div style={demoSampleGrid}>
+    <div className={demoSampleGridClassName}>
       <FloodPreview className="flood-color:sky-500" label="sky" />
       <FloodPreview className="flood-color:amber-400" label="amber" />
       <FloodPreview className="flood-color:transparent" label="clear" />
@@ -450,7 +416,7 @@ const floodOpacitySamples = [
 
 function FloodOpacitySamples() {
   return (
-    <div style={demoSampleGrid}>
+    <div className={demoSampleGridClassName}>
       {floodOpacitySamples.map((row) => (
         <FloodPreview key={row.className} className={row.className} label={row.label} />
       ))}
@@ -460,7 +426,7 @@ function FloodOpacitySamples() {
 
 function LightingColorSamples() {
   return (
-    <div style={demoSampleGrid}>
+    <div className={demoSampleGridClassName}>
       <LightingPreview className="lighting-color:white" label="white" />
       <LightingPreview className="lighting-color:amber-300" label="amber" />
       <LightingPreview className="lighting-color:sky-300" label="sky" />
@@ -470,18 +436,14 @@ function LightingColorSamples() {
 
 function FilterKeywordSamples({ rows }: { rows: readonly FilterDemoRow[] }) {
   return (
-    <div style={demoSampleGrid}>
+    <div className={demoSampleGridClassName}>
       {rows.map((row) => (
         <LabeledSample key={row.className} label={row.className}>
-          <div className={row.value === "filter" ? "filter blur:3x brightness:150 saturate:150" : row.className} style={swatch}>
-            {labelValue(row.value)}
-          </div>
+          <div className={`${row.value === "filter" ? "filter blur:3x brightness:150 saturate:150" : row.className} ${swatchClassName}`}>{labelValue(row.value)}</div>
         </LabeledSample>
       ))}
       <LabeledSample label="brightness:150 contrast:200 saturate:150">
-        <div className="brightness:150 contrast:200 saturate:150" style={tonal}>
-          stacked
-        </div>
+        <div className={`brightness:150 contrast:200 saturate:150 ${tonalSwatchClassName}`}>stacked</div>
       </LabeledSample>
     </div>
   );
@@ -491,10 +453,8 @@ function BackdropSample({ row, property }: { row: FilterDemoRow; property: strin
   const sampleClassName = property === "backdrop-opacity" ? `backdrop-blur:4x ${row.className}` : row.className;
   return (
     <LabeledSample label={row.className}>
-      <div style={backdropStage}>
-        <div className={sampleClassName} style={backdropPanel}>
-          {labelValue(row.value)}
-        </div>
+      <div className={backdropStageClassName}>
+        <div className={`${sampleClassName} ${backdropPanelClassName}`}>{labelValue(row.value)}</div>
       </div>
     </LabeledSample>
   );
@@ -502,7 +462,7 @@ function BackdropSample({ row, property }: { row: FilterDemoRow; property: strin
 
 function BackdropSamples({ property, rows }: { property: string; rows: readonly FilterDemoRow[] }) {
   return (
-    <div style={demoSampleGrid}>
+    <div className={demoSampleGridClassName}>
       {rows.map((row) => (
         <BackdropSample key={row.className} row={row} property={property} />
       ))}
@@ -512,21 +472,17 @@ function BackdropSamples({ property, rows }: { property: string; rows: readonly 
 
 function BackdropKeywordSamples({ rows }: { rows: readonly FilterDemoRow[] }) {
   return (
-    <div style={demoSampleGrid}>
+    <div className={demoSampleGridClassName}>
       {rows.map((row) => (
         <LabeledSample key={row.className} label={row.className}>
-          <div style={backdropStage}>
-            <div className={row.value === "backdrop-filter" ? "backdrop-filter backdrop-blur:4x backdrop-saturate:150" : row.className} style={backdropPanel}>
-              {labelValue(row.value)}
-            </div>
+          <div className={backdropStageClassName}>
+            <div className={`${row.value === "backdrop-filter" ? "backdrop-filter backdrop-blur:4x backdrop-saturate:150" : row.className} ${backdropPanelClassName}`}>{labelValue(row.value)}</div>
           </div>
         </LabeledSample>
       ))}
       <LabeledSample label="backdrop-filter:[blur(4px)]">
-        <div style={{ ...backdropStage, ...ruleFrame }}>
-          <div className="backdrop-filter:[blur(4px)]" style={backdropPanel}>
-            arbitrary
-          </div>
+        <div className={`${backdropStageClassName} ${ruleFrameClassName}`}>
+          <div className={`backdrop-filter:[blur(4px)] ${backdropPanelClassName}`}>arbitrary</div>
         </div>
       </LabeledSample>
     </div>
@@ -570,7 +526,7 @@ export function BlurDemo() {
       reference={<FilterTokenReference anchorPrefix="filters-blur" rows={rows} themeTokenValues={blurThemeValues} />}
       referenceNote={filterReferenceNote}
     >
-      <FilterCoreExamples groups={[{ title: "Theme blur tokens", note: "blur:<step> uses the generated blur scale; blur:none clears the foreground blur.", samples: [<ForegroundSamples key="samples" rows={rowsByValue(rows, blurExampleValues)} baseStyle={swatch} />] }]} />
+      <FilterCoreExamples groups={[{ title: "Theme blur tokens", note: "blur:<step> uses the generated blur scale; blur:none clears the foreground blur.", samples: [<ForegroundSamples key="samples" rows={rowsByValue(rows, blurExampleValues)} baseClassName={swatchClassName} />] }]} />
     </DemoCanvasWithReference>
   );
 }
@@ -616,7 +572,7 @@ export function HueRotateDemo() {
       reference={<FilterTokenReference anchorPrefix="filters-hue-rotate" rows={rows} />}
       referenceNote={filterReferenceNote}
     >
-      <FilterCoreExamples groups={[{ title: "Angle steps", note: "Unitless values resolve to degrees and move the element's colors around the hue wheel.", samples: [<ForegroundSamples key="samples" rows={rowsByValue(rows, hueExampleValues)} baseStyle={swatch} />] }]} />
+      <FilterCoreExamples groups={[{ title: "Angle steps", note: "Unitless values resolve to degrees and move the element's colors around the hue wheel.", samples: [<ForegroundSamples key="samples" rows={rowsByValue(rows, hueExampleValues)} baseClassName={swatchClassName} />] }]} />
     </DemoCanvasWithReference>
   );
 }
@@ -631,7 +587,7 @@ export function DropShadowDemo() {
       reference={<FilterTokenReference anchorPrefix="filters-drop-shadow" rows={rows} themeTokenValues={dropShadowThemeValues} />}
       referenceNote={filterReferenceNote}
     >
-      <FilterCoreExamples groups={[{ title: "Theme shadow tokens", note: "drop-shadow:<step> follows the element alpha mask, while drop-shadow:none clears the effect.", samples: [<ForegroundSamples key="samples" rows={rowsByValue(rows, dropShadowExampleValues)} baseStyle={shapeSwatch} />] }]} />
+      <FilterCoreExamples groups={[{ title: "Theme shadow tokens", note: "drop-shadow:<step> follows the element alpha mask, while drop-shadow:none clears the effect.", samples: [<ForegroundSamples key="samples" rows={rowsByValue(rows, dropShadowExampleValues)} baseClassName={shapeSwatchClassName} />] }]} />
     </DemoCanvasWithReference>
   );
 }

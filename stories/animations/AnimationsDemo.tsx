@@ -50,7 +50,7 @@ function AnimationSamples({ rows }: { rows: readonly AnimationDemoRow[] }) {
       {(replayRun) =>
         previewRows.map((row) => (
           <LabeledSample key={row.className} label={row.className}>
-            <div className={animationStageClassName} style={row.sampleStyle}>
+            <div className={animationStageClassName}>
               <div
                 key={animationSampleReplayKey(row.className, Boolean(row.replayable), replayRun)}
                 className={`${row.sampleClassName ?? row.className} ${animationBoxClassName}`}

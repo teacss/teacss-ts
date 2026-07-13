@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { PauseDemo } from "./SpeechDemo";
+import { PauseDemo, SpeakDemo, VoiceFamilyDemo } from "./SpeechDemo";
 
 describe("Speech boundary demos", () => {
   it("keeps the seven-column aural rail inside a local horizontal scroller", () => {
@@ -16,5 +16,13 @@ describe("Speech boundary demos", () => {
     expect(rail.includes("overflow-x:auto")).toEqual(true);
     expect(rail.includes("style=")).toEqual(false);
     expect(html.includes('data-speech-example-sample="" class="min-w:0"')).toEqual(true);
+  });
+
+  it("uses TeaCSS classes for ordinary speech presentation", () => {
+    const html = renderToStaticMarkup(<PauseDemo />) + renderToStaticMarkup(<SpeakDemo />) + renderToStaticMarkup(<VoiceFamilyDemo />);
+
+    expect(html.includes(" style=")).toEqual(false);
+    expect(html.includes("grid-columns:[repeat(auto-fit,minmax(150px,1fr))]")).toEqual(true);
+    expect(html.includes("bg-color:[color-mix(in_oklab,currentColor_7%,transparent)]")).toEqual(true);
   });
 });

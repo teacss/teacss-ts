@@ -1,7 +1,7 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { KeyframesDemo } from "./AnimationAuthoredDemo";
-import { AnimationDelayDemo, AnimationFillModeDemo, AnimationIterationCountDemo } from "./AnimationsDemo";
+import { AnimationRangeDemo, AnimationRangeEndDemo, AnimationRangeStartDemo, AnimationTimelineDemo, KeyframesDemo } from "./AnimationAuthoredDemo";
+import { AnimationCompositionDemo, AnimationDelayDemo, AnimationDemo, AnimationDirectionDemo, AnimationDurationDemo, AnimationFillModeDemo, AnimationIterationCountDemo, AnimationNameDemo, AnimationPlayStateDemo, AnimationTimingFunctionDemo } from "./AnimationsDemo";
 import { animationSampleReplayKey } from "./animationGuidance";
 
 describe("finite animation replay", () => {
@@ -42,5 +42,28 @@ describe("finite animation replay", () => {
     expect(html.includes("Replay finite animations")).toEqual(true);
     expect(html.includes("keyframes:slide-in-up animation-name:slide-in-up animation-duration:700 animation-fill:both animation-play:paused@motion-reduce")).toEqual(true);
     expect(html.includes("keyframes:spin animation-name:spin animation-duration:1000 animation-timing:linear animation-iteration:infinite animation-play:paused@motion-reduce")).toEqual(true);
+  });
+
+  it("keeps static animation presentation in classes and inline styles limited to runtime CSS variables", () => {
+    const generatedHtml =
+      renderToStaticMarkup(<AnimationDemo />) +
+      renderToStaticMarkup(<AnimationNameDemo />) +
+      renderToStaticMarkup(<AnimationDurationDemo />) +
+      renderToStaticMarkup(<AnimationDelayDemo />) +
+      renderToStaticMarkup(<AnimationDirectionDemo />) +
+      renderToStaticMarkup(<AnimationIterationCountDemo />) +
+      renderToStaticMarkup(<AnimationPlayStateDemo />) +
+      renderToStaticMarkup(<AnimationFillModeDemo />) +
+      renderToStaticMarkup(<AnimationTimingFunctionDemo />) +
+      renderToStaticMarkup(<AnimationCompositionDemo />);
+    const authoredHtml = renderToStaticMarkup(<KeyframesDemo />) + renderToStaticMarkup(<AnimationTimelineDemo />) + renderToStaticMarkup(<AnimationRangeDemo />) + renderToStaticMarkup(<AnimationRangeStartDemo />) + renderToStaticMarkup(<AnimationRangeEndDemo />);
+
+    expect(generatedHtml.includes(" style=")).toEqual(false);
+    expect(authoredHtml.match(/ style=/g)?.length).toEqual(authoredHtml.match(/data-animation-dynamic=""/g)?.length);
+    expect(authoredHtml.includes("width:220px")).toEqual(false);
+    expect(authoredHtml.includes("background:linear-gradient")).toEqual(false);
+    expect(authoredHtml.includes("--animation-progress:")).toEqual(true);
+    expect(authoredHtml.includes("--animation-range-start:")).toEqual(true);
+    expect(authoredHtml.includes("animation-play:paused@motion-reduce")).toEqual(true);
   });
 });

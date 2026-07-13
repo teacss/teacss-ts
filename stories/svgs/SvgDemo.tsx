@@ -1,11 +1,11 @@
 import { cssNamedColors } from "@teacss/rule-helpers/constants";
-import type { CSSProperties, ReactNode } from "react";
+import type { ReactNode } from "react";
 import { type CssWideKeyword, cssWideKeywordGuidance } from "../_shared/cssWideKeywords";
 import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
-import { demoFrame, demoSampleGrid, LabeledSample } from "../_shared/DemoPrimitives";
+import { demoSampleGridClassName, LabeledSample } from "../_shared/DemoPrimitives";
 import { type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
 import { groupPaletteRows } from "../_shared/PaletteReference";
-import type { RuleReferenceGroup } from "../_shared/RuleTokenGallery";
+import { type RuleReferenceGroup, ruleFrameClassName } from "../_shared/RuleTokenGallery";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
 import { BrowserGatedCssNote } from "../_shared/SupportNotes";
 import { globalKeywordValues, isGlobalKeywordValue, referenceRows, tokenValueFromClassName, withAdditionalRows } from "../_shared/tokenReferenceRows";
@@ -27,8 +27,8 @@ type SvgColorProperty = "fill-color" | "stroke-color";
 type SvgColorTarget = "fill" | "stroke";
 
 const svgTable = tables.svgs as GeneratedVocabTable;
-const svgViewport: CSSProperties = { display: "block", width: 92, height: 92, overflow: "visible" };
-const sampleSurface: CSSProperties = { ...demoFrame, width: 116, minHeight: 112, padding: 10, display: "grid", placeItems: "center" };
+const svgViewportClassName = "d:block w:[92px] h:[92px] overflow:visible";
+const sampleSurfaceClassName = `${ruleFrameClassName} box-sizing:border w:[116px] min-h:[112px] d:grid place-items:center p:[10px]`;
 const openLine = "M16 46 L76 46";
 const cornerPath = "M16 72 L46 16 L76 72";
 const nestedPath = "M46 8 L82 78 L10 78 Z M46 34 L64 66 L28 66 Z";
@@ -71,13 +71,13 @@ const strokeDasharrayClasses = ["stroke-dasharray:1", "stroke-dasharray:2", "str
 const strokeDashoffsetClasses = ["stroke-dashoffset:1", "stroke-dashoffset:2", "stroke-dashoffset:3", "stroke-dashoffset:4", "stroke-dashoffset:5", "stroke-dashoffset:6", "stroke-dashoffset:7", "stroke-dashoffset:8", "stroke-dashoffset:9"] as const;
 const strokeLinecapWideClasses = ["stroke-linecap:inherit", "stroke-linecap:initial", "stroke-linecap:revert", "stroke-linecap:revert-layer", "stroke-linecap:unset"] as const;
 const strokeLinejoinWideClasses = ["stroke-linejoin:inherit", "stroke-linejoin:initial", "stroke-linejoin:revert", "stroke-linejoin:revert-layer", "stroke-linejoin:unset"] as const;
-function SvgFrame({ children, style }: { children: ReactNode; style?: CSSProperties }) {
-  return <div style={{ ...sampleSurface, ...style }}>{children}</div>;
+function SvgFrame({ children, className }: { children: ReactNode; className?: string }) {
+  return <div className={`${sampleSurfaceClassName} ${className ?? ""}`}>{children}</div>;
 }
 
 function SvgSamples({ rows }: { rows: readonly SvgDemoRow[] }) {
   return (
-    <div style={demoSampleGrid}>
+    <div className={demoSampleGridClassName}>
       {rows.map((row) => (
         <LabeledSample key={row.className} label={row.className}>
           {row.sample}
@@ -264,7 +264,7 @@ function SvgExamplesSection({ children, label, note, rows, title }: { children?:
         {
           key: title,
           node: (
-            <div style={{ display: "grid", gap: 12 }}>
+            <div className="d:grid gap:3x">
               {children}
               <SvgSamples rows={rows} />
             </div>
@@ -340,10 +340,10 @@ function opacityGuidance(target: "fill" | "stroke", value: string) {
   return `Sets the ${target} opacity to ${value}%.`;
 }
 
-function CircleSample({ className, color, stroke = "#312e81", strokeWidth = 0 }: { className: string; color?: string; stroke?: string; strokeWidth?: number }) {
+function CircleSample({ className, surfaceClassName, stroke = "#312e81", strokeWidth = 0 }: { className: string; surfaceClassName?: string; stroke?: string; strokeWidth?: number }) {
   return (
-    <SvgFrame style={color ? { color } : undefined}>
-      <svg style={svgViewport} viewBox="0 0 92 92" aria-hidden="true">
+    <SvgFrame className={surfaceClassName}>
+      <svg className={svgViewportClassName} viewBox="0 0 92 92" aria-hidden="true">
         <circle className={className} cx="46" cy="46" r="30" stroke={strokeWidth ? stroke : undefined} strokeWidth={strokeWidth || undefined} />
       </svg>
     </SvgFrame>
@@ -353,7 +353,7 @@ function CircleSample({ className, color, stroke = "#312e81", strokeWidth = 0 }:
 function StrokeCircleSample({ className }: { className: string }) {
   return (
     <SvgFrame>
-      <svg style={svgViewport} viewBox="0 0 92 92" aria-hidden="true">
+      <svg className={svgViewportClassName} viewBox="0 0 92 92" aria-hidden="true">
         <circle className={className} cx="46" cy="46" r="29" fill="transparent" />
       </svg>
     </SvgFrame>
@@ -363,7 +363,7 @@ function StrokeCircleSample({ className }: { className: string }) {
 function LineSample({ className, markerId }: { className: string; markerId?: string }) {
   return (
     <SvgFrame>
-      <svg style={svgViewport} viewBox="0 0 92 92" aria-hidden="true">
+      <svg className={svgViewportClassName} viewBox="0 0 92 92" aria-hidden="true">
         {markerId ? (
           <defs>
             <marker id={markerId} markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
@@ -396,7 +396,7 @@ function MarkerDefs() {
 function MarkerPathSample({ className }: { className: string }) {
   return (
     <SvgFrame>
-      <svg style={svgViewport} viewBox="0 0 92 92" aria-hidden="true">
+      <svg className={svgViewportClassName} viewBox="0 0 92 92" aria-hidden="true">
         <MarkerDefs />
         <path className={`fill-color:transparent stroke-color:slate-800 stroke-width:5 stroke-linejoin:round ${className}`} d="M12 72 L32 24 L54 58 L78 18" />
       </svg>
@@ -407,7 +407,7 @@ function MarkerPathSample({ className }: { className: string }) {
 function CornerSample({ className }: { className: string }) {
   return (
     <SvgFrame>
-      <svg style={svgViewport} viewBox="0 0 92 92" aria-hidden="true">
+      <svg className={svgViewportClassName} viewBox="0 0 92 92" aria-hidden="true">
         <path className={className} d={cornerPath} fill="transparent" />
       </svg>
     </SvgFrame>
@@ -419,7 +419,7 @@ function NestedPathSample({ className, clip = false }: { className: string; clip
     const id = `svg-clip-${className.replace(/[^a-z0-9-]/gi, "-")}`;
     return (
       <SvgFrame>
-        <svg style={svgViewport} viewBox="0 0 92 92" aria-hidden="true">
+        <svg className={svgViewportClassName} viewBox="0 0 92 92" aria-hidden="true">
           <defs>
             <clipPath id={id}>
               <path className={className} d={nestedPath} />
@@ -433,7 +433,7 @@ function NestedPathSample({ className, clip = false }: { className: string; clip
 
   return (
     <SvgFrame>
-      <svg style={svgViewport} viewBox="0 0 92 92" aria-hidden="true">
+      <svg className={svgViewportClassName} viewBox="0 0 92 92" aria-hidden="true">
         <path className={className} d={nestedPath} />
       </svg>
     </SvgFrame>
@@ -522,7 +522,7 @@ export function FillDemo() {
       className: "fill-color:current",
       css: "fill:currentColor;",
       guidance: "Uses currentColor so icons inherit the surrounding text color.",
-      sample: <CircleSample className="fill-color:current" color="#0f766e" />,
+      sample: <CircleSample className="fill-color:current" surfaceClassName="text-color:[#0f766e]" />,
     },
   ];
   return <SvgColorGuidedDemo title="fill-color" intro="Fill sets the paint used for the inside of an SVG shape." label="fill-color:" note="Use fill for closed shapes and icons. It does not affect the outline paint; that is stroke-color." property="fill-color" target="fill" rows={rows} />;
@@ -554,8 +554,8 @@ export function StrokeDemo() {
       css: "stroke:currentColor;",
       guidance: "Uses currentColor so inline SVG outlines follow text color.",
       sample: (
-        <SvgFrame style={{ color: "#be123c" }}>
-          <svg style={svgViewport} viewBox="0 0 92 92" aria-hidden="true">
+        <SvgFrame className="text-color:[#be123c]">
+          <svg className={svgViewportClassName} viewBox="0 0 92 92" aria-hidden="true">
             <circle className="stroke-color:current stroke-width:5 fill-color:transparent" cx="46" cy="46" r="29" />
           </svg>
         </SvgFrame>

@@ -91,8 +91,13 @@ export function ScreenReaderDemo() {
       title: "Visible reset",
       note: "Use sr:visible after sr:only to return content to the normal visual flow, such as focus-revealed skip links.",
       samples: [
-        <LabeledSample key="visible" label="sr:only sr:visible">
-          <p className={`sr:only sr:visible ${sampleFrameClassName}`}>sr:visible resets sr:only, so this line stays visible.</p>
+        <LabeledSample key="visible" label="sr:only sr:visible@focus">
+          <a href="#screen-reader-demo-target" className={`sr:only sr:visible@focus ${buttonClassName}`}>
+            Skip to example target
+          </a>
+          <p id="screen-reader-demo-target" tabIndex={-1} className={sampleFrameClassName}>
+            Focused skip links use sr:visible to re-enter the visual layout.
+          </p>
         </LabeledSample>,
       ],
     },

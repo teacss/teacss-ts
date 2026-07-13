@@ -1,89 +1,99 @@
-import type { CSSProperties, ReactNode } from "react";
+import type { ReactNode } from "react";
 import { DemoSection } from "../_shared/DemoCanvas";
 import { LabeledSample } from "../_shared/DemoPrimitives";
 import { BrowserGatedCssNote } from "../_shared/SupportNotes";
 import { AdjustmentGeneratedCanvas } from "./InteractivityDemo";
 
-const frame = { outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)", background: "color-mix(in oklab, currentColor 3%, transparent)", padding: 10 } as const;
-const muted = "color-mix(in oklab, currentColor 58%, transparent)";
-const accent = "#0f766e";
-const accentSoft = "color-mix(in oklab, #0f766e 15%, transparent)";
-const dangerSoft = "color-mix(in oklab, #dc2626 12%, transparent)";
-const row = { display: "flex", flexWrap: "wrap", gap: 10, alignItems: "stretch" } as const;
-const chip = { border: "1px solid color-mix(in oklab, currentColor 14%, transparent)", background: "Canvas", color: "CanvasText", padding: "8px 10px", font: "inherit", fontSize: 12, fontWeight: 650 } as const;
+const outlineClassName = "outline outline-width:1 outline-color:[color-mix(in_oklab,currentColor_13%,transparent)]";
+const frameClassName = `${outlineClassName} box-sizing:border p:[10px] bg-color:[color-mix(in_oklab,currentColor_3%,transparent)]`;
+const mutedTextClassName = "text-color:[color-mix(in_oklab,currentColor_58%,transparent)] font-size:[12px]";
+const rowClassName = "d:flex flex-wrap:wrap gap:[10px] align-items:stretch min-w:0";
+const surfaceClassName = `${frameClassName} min-w:[190px] d:grid gap:2x align-content:start`;
+const controlButtonClassName = "appearance:none border-width:1 border-style:solid p-y:2x p-x:[10px] font-family:inherit font-size:[12px] font-weight:[650] line-height:inherit";
+const primaryControlClassName = `${controlButtonClassName} border-color:teal-700 bg-color:teal-700 text-color:white`;
+const neutralControlClassName = `${controlButtonClassName} border-color:[color-mix(in_oklab,currentColor_14%,transparent)] bg-color:Canvas text-color:CanvasText`;
+const disabledControlClassName = `${controlButtonClassName} border-color:[color-mix(in_oklab,currentColor_12%,transparent)] bg-color:[color-mix(in_oklab,currentColor_8%,transparent)] text-color:[color-mix(in_oklab,currentColor_58%,transparent)]`;
+const editableFrameClassName = `${frameClassName} d:grid gap:[7px] min-w:[220px]`;
+const editableInputClassName = "box-sizing:border min-w:0 border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_16%,transparent)] p-y:2x p-x:[10px] font-family:inherit font-size:inherit font-weight:inherit line-height:inherit";
+const gesturePadClassName = `${frameClassName} w:[180px] min-h:[124px] d:grid gap:2x place-items:center`;
+const gestureLineBaseClassName = "d:block radius:full";
+const resizeBoxClassName = `${frameClassName} box-sizing:border w:[190px] h:[74px] min-w:[120px] min-h:[54px] font-family:inherit font-size:inherit font-weight:inherit line-height:inherit`;
+const caretPreviewClassName = `${frameClassName} w:[210px] d:grid gap:2x`;
+const caretFieldClassName = "d:flex gap:1x align-items:center border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_14%,transparent)] p-y:2x p-x:[10px] bg-color:Canvas";
+const caretBarClassName = "d:block w:[2px] h:[18px] bg-color:teal-700";
+const printSheetClassName = `${outlineClassName} box-sizing:border p:[10px] w:[210px] min-h:[128px] d:grid gap:2x`;
 
-function Surface({ className, title, detail, children, style }: { className: string; title: ReactNode; detail: ReactNode; children?: ReactNode; style?: CSSProperties }) {
+function Surface({ className, title, detail, children, sizeClassName = "" }: { className: string; title: ReactNode; detail: ReactNode; children?: ReactNode; sizeClassName?: string }) {
   return (
     <LabeledSample label={className}>
-      <section className={className} style={{ ...frame, minWidth: 190, display: "grid", gap: 8, alignContent: "start", ...style }}>
+      <section className={`${className} ${surfaceClassName} ${sizeClassName}`}>
         <strong>{title}</strong>
-        <span style={{ color: muted, fontSize: 12 }}>{detail}</span>
+        <span className={mutedTextClassName}>{detail}</span>
         {children}
       </section>
     </LabeledSample>
   );
 }
 
-function ControlButton({ className, children, disabled = false, style }: { className: string; children: ReactNode; disabled?: boolean; style?: CSSProperties }) {
+function ControlButton({ className, children, disabled = false, tone = "primary" }: { className: string; children: ReactNode; disabled?: boolean; tone?: "primary" | "neutral" }) {
   return (
-    <button className={className} type="button" disabled={disabled} style={{ ...chip, background: disabled ? "color-mix(in oklab, currentColor 8%, transparent)" : accent, color: disabled ? muted : "#fff", borderColor: disabled ? "color-mix(in oklab, currentColor 12%, transparent)" : accent, ...style }}>
+    <button className={`${className} ${disabled ? disabledControlClassName : tone === "neutral" ? neutralControlClassName : primaryControlClassName}`} type="button" disabled={disabled}>
       {children}
     </button>
   );
 }
 
-function EditableField({ className, label, value, style }: { className: string; label: string; value: string; style?: CSSProperties }) {
+function EditableField({ className, label, value, sizeClassName = "" }: { className: string; label: string; value: string; sizeClassName?: string }) {
   return (
     <LabeledSample label={className}>
-      <label style={{ ...frame, display: "grid", gap: 7, minWidth: 220, ...style }}>
-        <span style={{ fontSize: 12, color: muted }}>{label}</span>
-        <input className={className} defaultValue={value} style={{ border: "1px solid color-mix(in oklab, currentColor 16%, transparent)", padding: "8px 10px", font: "inherit", minWidth: 0 }} />
+      <label className={`${editableFrameClassName} ${sizeClassName}`}>
+        <span className={mutedTextClassName}>{label}</span>
+        <input className={`${className} ${editableInputClassName}`} defaultValue={value} />
       </label>
     </LabeledSample>
   );
 }
 
 function GesturePad({ className, title, axis }: { className: string; title: string; axis: "free" | "x" | "y" | "locked" }) {
-  const lineStyle: CSSProperties = axis === "x" ? { width: 92, height: 8 } : axis === "y" ? { width: 8, height: 58 } : axis === "locked" ? { width: 64, height: 64, transform: "rotate(45deg)" } : { width: 76, height: 42, transform: "rotate(-12deg)" };
+  const lineClassName =
+    axis === "x"
+      ? "w:[92px] h:2x"
+      : axis === "y"
+        ? "w:2x h:[58px]"
+        : axis === "locked"
+          ? "w:[64px] h:[64px] rotate:45 bg-color:[color-mix(in_oklab,#dc2626_12%,transparent)] outline outline-width:1 outline-color:red-600"
+          : "w:[76px] h:[42px] rotate:-12 bg-color:[color-mix(in_oklab,#0f766e_15%,transparent)] outline outline-width:1 outline-color:teal-700";
+  const lineToneClassName = axis === "locked" || axis === "free" ? "" : "bg-color:[color-mix(in_oklab,#0f766e_15%,transparent)] outline outline-width:1 outline-color:teal-700";
 
   return (
     <LabeledSample label={className}>
-      <div className={className} style={{ ...frame, width: 180, minHeight: 124, display: "grid", gap: 8, placeItems: "center" }}>
+      <div className={`${className} ${gesturePadClassName}`}>
         <strong>{title}</strong>
-        <span style={{ ...lineStyle, display: "block", borderRadius: 999, background: axis === "locked" ? dangerSoft : accentSoft, outline: `1px solid ${axis === "locked" ? "#dc2626" : accent}` }} />
+        <span className={`${gestureLineBaseClassName} ${lineClassName} ${lineToneClassName}`} />
       </div>
     </LabeledSample>
   );
 }
 
-function ResizeBox({ className, label, style }: { className: string; label: string; style?: CSSProperties }) {
+function ResizeBox({ className, label }: { className: string; label: string }) {
   return (
     <LabeledSample label={className}>
-      <textarea className={className} defaultValue={label} style={{ ...frame, width: 190, height: 74, minWidth: 120, minHeight: 54, font: "inherit", ...style }} />
+      <textarea className={`${className} ${resizeBoxClassName}`} defaultValue={label} />
     </LabeledSample>
   );
 }
 
 function CaretPreview({ className, label, caret }: { className: string; label: string; caret: "bar" | "block" | "underscore" | "blink" | "manual" }) {
-  const caretStyle: CSSProperties =
-    caret === "block"
-      ? { width: 13, height: 18, background: accent }
-      : caret === "underscore"
-        ? { width: 16, height: 3, background: accent, alignSelf: "end" }
-        : caret === "manual"
-          ? { width: 2, height: 18, background: accent, opacity: 1 }
-          : caret === "blink"
-            ? { width: 2, height: 18, background: accent, opacity: 0.45 }
-            : { width: 2, height: 18, background: accent };
+  const caretClassName = caret === "block" ? "d:block w:[13px] h:[18px] bg-color:teal-700" : caret === "underscore" ? "d:block w:[16px] h:[3px] align-self:end bg-color:teal-700" : caret === "blink" ? `${caretBarClassName} opacity:45` : caretBarClassName;
 
   return (
     <LabeledSample label={className}>
-      <div className={className} style={{ ...frame, width: 210, display: "grid", gap: 8 }}>
+      <div className={`${className} ${caretPreviewClassName}`}>
         <strong>{label}</strong>
-        <div style={{ display: "flex", gap: 4, alignItems: "center", border: "1px solid color-mix(in oklab, currentColor 14%, transparent)", padding: "8px 10px", background: "Canvas" }}>
+        <div className={caretFieldClassName}>
           <span>edit</span>
-          <span style={caretStyle} />
-          <span style={{ color: muted }}>text</span>
+          <span className={caretClassName} />
+          <span className="text-color:[color-mix(in_oklab,currentColor_58%,transparent)]">text</span>
         </div>
       </div>
     </LabeledSample>
@@ -93,10 +103,10 @@ function CaretPreview({ className, label, caret }: { className: string; label: s
 function PrintSheet({ className, title, exact = false }: { className: string; title: string; exact?: boolean }) {
   return (
     <LabeledSample label={className}>
-      <section className={className} style={{ ...frame, width: 210, minHeight: 128, display: "grid", gap: 8, background: exact ? "#0f766e" : "Canvas", color: exact ? "#fff" : "CanvasText" }}>
+      <section className={`${className} ${printSheetClassName} ${exact ? "bg-color:teal-700 text-color:white" : "bg-color:Canvas text-color:CanvasText"}`}>
         <strong>{title}</strong>
-        <span style={{ fontSize: 12, color: exact ? "rgb(255 255 255 / 0.82)" : muted }}>{exact ? "brand-critical colors remain meaningful in print" : "decorative color may be simplified by the browser"}</span>
-        <div style={{ height: 22, background: exact ? "rgb(255 255 255 / 0.28)" : "color-mix(in oklab, currentColor 9%, transparent)" }} />
+        <span className={`font-size:[12px] ${exact ? "text-color:[rgb(255_255_255_/_0.82)]" : "text-color:[color-mix(in_oklab,currentColor_58%,transparent)]"}`}>{exact ? "brand-critical colors remain meaningful in print" : "decorative color may be simplified by the browser"}</span>
+        <div className={`h:[22px] ${exact ? "bg-color:[rgb(255_255_255_/_0.28)]" : "bg-color:[color-mix(in_oklab,currentColor_9%,transparent)]"}`} />
       </section>
     </LabeledSample>
   );
@@ -114,25 +124,25 @@ export function CursorDemo() {
   return (
     <AuthoredInteractivityCanvas title="cursor" intro="Sets the mouse cursor shown when hovering the element.">
       <DemoSection label="cursor:pointer" note="Signals that a target performs a click action.">
-        <div style={row}>
+        <div className={rowClassName}>
           <ControlButton className="cursor:pointer">click action</ControlButton>
           <ControlButton className="cursor:not-allowed" disabled>
             unavailable action
           </ControlButton>
-          <ControlButton className="cursor:grab" style={{ background: "Canvas", color: "CanvasText" }}>
+          <ControlButton className="cursor:grab" tone="neutral">
             draggable handle
           </ControlButton>
-          <ControlButton className="cursor:text" style={{ background: "Canvas", color: "CanvasText" }}>
+          <ControlButton className="cursor:text" tone="neutral">
             editable text
           </ControlButton>
         </div>
       </DemoSection>
       <DemoSection label="cursor:col-resize" note="Resize cursors communicate the axis before the user drags a splitter.">
-        <Surface className="cursor:col-resize" title="column edge" detail="drag horizontally" style={{ width: 260 }}>
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 8px 1fr", gap: 8, alignItems: "stretch" }}>
-            <span style={{ minHeight: 56, background: "color-mix(in oklab, currentColor 7%, transparent)" }} />
-            <span style={{ background: accent }} />
-            <span style={{ minHeight: 56, background: "color-mix(in oklab, currentColor 7%, transparent)" }} />
+        <Surface className="cursor:col-resize" title="column edge" detail="drag horizontally" sizeClassName="w:[260px]">
+          <div className="d:grid grid-columns:[1fr_8px_1fr] gap:2x align-items:stretch">
+            <span className="min-h:[56px] bg-color:[color-mix(in_oklab,currentColor_7%,transparent)]" />
+            <span className="bg-color:teal-700" />
+            <span className="min-h:[56px] bg-color:[color-mix(in_oklab,currentColor_7%,transparent)]" />
           </div>
         </Surface>
       </DemoSection>
@@ -150,21 +160,19 @@ export function PointerEventsDemo() {
       </DemoSection>
       <DemoSection label="pointer-events:none" note="The overlay is visually present, but the click passes through to the control below.">
         <LabeledSample label="pointer-events:none">
-          <div style={{ ...frame, position: "relative", width: 300, minHeight: 116, display: "grid", placeItems: "center" }}>
-            <button type="button" style={{ ...chip, background: accent, color: "#fff" }}>
+          <div className={`${frameClassName} position:relative w:[300px] min-h:[116px] d:grid place-items:center`}>
+            <button type="button" className={primaryControlClassName}>
               underlying action
             </button>
-            <div className="pointer-events:none" style={{ position: "absolute", inset: 18, display: "grid", placeItems: "center", background: "rgb(15 118 110 / 0.15)", border: `1px dashed ${accent}`, color: accent, fontWeight: 650 }}>
-              click passes through
-            </div>
+            <div className="pointer-events:none position:absolute i:[18px] d:grid place-items:center bg-color:[rgb(15_118_110_/_0.15)] border-width:1 border-style:dashed border-color:teal-700 text-color:teal-700 font-weight:[650]">click passes through</div>
           </div>
         </LabeledSample>
       </DemoSection>
       <DemoSection label="pointer-events:stroke" note="SVG can target painted geometry such as a stroke instead of the whole box.">
         <LabeledSample label="pointer-events:stroke">
-          <svg className="pointer-events:stroke" aria-label="SVG stroke click target" viewBox="0 0 140 72" style={{ ...frame, width: 210, height: 108 }}>
+          <svg className={`pointer-events:stroke ${frameClassName} w:[210px] h:[108px]`} aria-label="SVG stroke click target" viewBox="0 0 140 72">
             <title>SVG stroke click target</title>
-            <circle cx="70" cy="36" r="23" fill="transparent" stroke={accent} strokeWidth="16" />
+            <circle cx="70" cy="36" r="23" fill="transparent" stroke="#0f766e" strokeWidth="16" />
             <text x="70" y="41" textAnchor="middle" fontSize="12" fill="currentColor">
               stroke hit area
             </text>
@@ -266,7 +274,7 @@ export function InteractivityControlDemo() {
         </Surface>
       </DemoSection>
       <DemoSection label="interactivity:inert" note="The subtree is represented but not available for interaction.">
-        <Surface className="interactivity:inert" title="inactive panel" detail="disabled while a modal task is active" style={{ opacity: 0.62 }}>
+        <Surface className="interactivity:inert" title="inactive panel" detail="disabled while a modal task is active" sizeClassName="opacity:62">
           <ControlButton className="interactivity:inert" disabled>
             blocked action
           </ControlButton>
@@ -323,11 +331,11 @@ export function WindowDragDemo() {
   return (
     <AuthoredInteractivityCanvas title="window-drag" intro="Marks regions that can drag an app window in supporting environments.">
       <DemoSection label="window-drag:move" note="A custom title bar can become the drag region.">
-        <Surface className="window-drag:move" title="drag region" detail="move the app window" style={{ width: 320 }}>
-          <div style={{ display: "flex", gap: 6 }}>
-            <span style={{ width: 10, height: 10, borderRadius: 999, background: "#ef4444" }} />
-            <span style={{ width: 10, height: 10, borderRadius: 999, background: "#f59e0b" }} />
-            <span style={{ width: 10, height: 10, borderRadius: 999, background: "#22c55e" }} />
+        <Surface className="window-drag:move" title="drag region" detail="move the app window" sizeClassName="w:[320px]">
+          <div className="d:flex gap:[6px]">
+            <span className="w:[10px] h:[10px] radius:full bg-color:red-500" />
+            <span className="w:[10px] h:[10px] radius:full bg-color:amber-500" />
+            <span className="w:[10px] h:[10px] radius:full bg-color:green-500" />
           </div>
         </Surface>
       </DemoSection>
@@ -345,14 +353,14 @@ export function AppearanceDemo() {
     <AuthoredInteractivityCanvas title="appearance" intro="Chooses native control chrome or removes it for custom styling.">
       <DemoSection label="appearance:auto" note="Uses the platform's normal native control rendering.">
         <LabeledSample label="appearance:auto">
-          <select className="appearance:auto" defaultValue="native" style={{ ...frame, width: 220 }}>
+          <select className={`appearance:auto ${frameClassName} w:[220px]`} defaultValue="native">
             <option value="native">native select</option>
           </select>
         </LabeledSample>
       </DemoSection>
       <DemoSection label="appearance:none" note="Removes native chrome so the control can match a custom system.">
         <LabeledSample label="appearance:none">
-          <select className="appearance:none" defaultValue="custom" style={{ ...frame, width: 220, border: `2px solid ${accent}`, borderRadius: 0 }}>
+          <select className={`appearance:none ${frameClassName} w:[220px] border-width:2 border-style:solid border-color:teal-700 radius:0`} defaultValue="custom">
             <option value="custom">custom select</option>
           </select>
         </LabeledSample>
@@ -362,7 +370,7 @@ export function AppearanceDemo() {
       </DemoSection>
       <DemoSection label="appearance:checkbox" note="Native checkbox styling remains available when the semantic control is still useful.">
         <LabeledSample label="appearance:checkbox">
-          <label style={{ ...frame, display: "flex", gap: 8, alignItems: "center", width: 220 }}>
+          <label className={`${frameClassName} d:flex gap:2x align-items:center w:[220px]`}>
             <input className="appearance:checkbox" type="checkbox" defaultChecked /> native checkbox
           </label>
         </LabeledSample>
@@ -375,7 +383,7 @@ export function FieldSizingDemo() {
   return (
     <AuthoredInteractivityCanvas title="field-sizing" intro="Lets a form control stay fixed or size itself from its content.">
       <DemoSection label="field-sizing:fixed" note="Keeps the declared width even when the value is short.">
-        <EditableField className="field-sizing:fixed" label="fixed control" value="fixed width control" style={{ width: 260 }} />
+        <EditableField className="field-sizing:fixed" label="fixed control" value="fixed width control" sizeClassName="w:[260px]" />
       </DemoSection>
       <DemoSection label="field-sizing:content" note="Lets supported controls fit their own value.">
         <EditableField className="field-sizing:content" label="content-sized control" value="content-sized control" />

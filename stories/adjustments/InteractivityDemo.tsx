@@ -2,7 +2,7 @@ import { Children, Fragment, isValidElement, type ReactNode } from "react";
 import { DemoCanvasWithReference, DemoSection } from "../_shared/DemoCanvas";
 import { demoChip, demoFrame, demoFrameClassName } from "../_shared/DemoPrimitives";
 import { cascadeGuidance, type GeneratedVocabTable } from "../_shared/generatedGuidance";
-import { rulePreviewRow } from "../_shared/RuleTokenGallery";
+import { rulePreviewRow, rulePreviewRowClassName } from "../_shared/RuleTokenGallery";
 import { StandardGeneratedTokenReference, standardGeneratedRows } from "../_shared/StandardGeneratedSections";
 import { type CoreExampleGroup, CoreExampleGroups } from "../_shared/StandardStorySections";
 import { BrowserGatedCssNote } from "../_shared/SupportNotes";
@@ -14,18 +14,12 @@ const accentComparisonClassName = "d:grid gap:2x";
 const accentGroupClassName = `${demoFrameClassName} d:flex flex-wrap:wrap gap:[10px_16px] align-items:center min-w:0 m:0 border-width:0`;
 const accentLegendClassName = "p:0 m-b:1x font-family:mono font-size:[12.5px] font-weight:7x text-color:$teacss-accent";
 const accentControlClassName = "d:inline-flex gap:[6px] align-items:center min-w:0";
+const adjustmentExampleSamplesClassName = "d:grid gap:3x min-w:0 min-w:0@>*";
+const caretColorInputClassName = `${demoFrameClassName} box-sizing:border w:[240px] max-w:full`;
+const colorSchemePanelClassName = "box-sizing:border outline outline-width:1 outline-color:[color-mix(in_oklab,currentColor_13%,transparent)] p:3x";
+const colorSchemeDefaultPanelClassName = `${colorSchemePanelClassName} bg-color:[color-mix(in_oklab,currentColor_3%,transparent)]`;
+const colorSchemeInputClassName = "box-sizing:border w:[180px] max-w:full";
 export const adjustmentsTable = { ...tables.adjustments, ...tables.navigations } as GeneratedVocabTable;
-const adjustmentExamplesCss = `
-[data-adjustment-example-samples] {
-  display: grid;
-  gap: 12px;
-  min-width: 0;
-}
-
-[data-adjustment-example-samples] > * {
-  min-width: 0;
-}
-`;
 
 type AdjustmentExampleGroup = CoreExampleGroup<ReactNode>;
 type AdjustmentDemoSectionProps = {
@@ -254,12 +248,16 @@ function adjustmentExampleGroupsFromChildren(children: ReactNode, fallbackTitle:
 function AdjustmentCoreExamples({ groups, leading }: { groups: readonly AdjustmentExampleGroup[]; leading?: readonly ReactNode[] }) {
   return (
     <>
-      {leading?.length ? <div data-adjustment-example-samples="">{leading}</div> : null}
+      {leading?.length ? (
+        <div data-adjustment-example-samples="" className={adjustmentExampleSamplesClassName}>
+          {leading}
+        </div>
+      ) : null}
       <CoreExampleGroups
         groups={groups}
         listAttribute="data-adjustment-example-list"
         renderSamples={(group) => (
-          <div data-adjustment-example-samples="">
+          <div data-adjustment-example-samples="" className={adjustmentExampleSamplesClassName}>
             {group.samples.map((sample, index) => (
               <Fragment key={index}>{sample}</Fragment>
             ))}
@@ -267,7 +265,6 @@ function AdjustmentCoreExamples({ groups, leading }: { groups: readonly Adjustme
         )}
         rowAttribute="data-adjustment-example-row"
       />
-      <style>{adjustmentExamplesCss}</style>
     </>
   );
 }
@@ -402,7 +399,7 @@ export function AccentColorDemo() {
 export function CaretColorDemo() {
   return (
     <InteractivityCanvas title="caret-color" intro="Colors the text-insertion caret in editable fields." property="caret-color" label="caret-color:" note="Caret color accepts the TeaCSS palette plus transparent, currentColor, black, and white. Click into the field to see the representative color.">
-      <input className="caret-color:pink-500" defaultValue="click to see the caret" style={{ ...frame, width: 240 }} />
+      <input className={`caret-color:pink-500 ${caretColorInputClassName}`} defaultValue="click to see the caret" />
     </InteractivityCanvas>
   );
 }
@@ -523,15 +520,15 @@ export function TouchActionDemo() {
 export function ColorSchemeDemo() {
   return (
     <InteractivityCanvas title="color-scheme" intro="Opts a subtree into the browser's light or dark UI for native widgets." property="color-scheme" label="color-scheme:" note="Color scheme affects browser-rendered native widgets such as inputs, selects, scrollbars, and form control internals.">
-      <div style={rulePreviewRow}>
-        <div className="color-scheme:light" style={{ ...frame, background: "#fff", color: "#18181b" }}>
-          <input defaultValue="light native widgets" style={{ width: 180 }} />
+      <div className={rulePreviewRowClassName}>
+        <div className={`color-scheme:light ${colorSchemePanelClassName} bg-color:white text-color:zinc-900`}>
+          <input className={colorSchemeInputClassName} defaultValue="light native widgets" />
         </div>
-        <div className="color-scheme:dark" style={{ ...frame, background: "#27272a", color: "#fafafa" }}>
-          <input defaultValue="dark native widgets" style={{ width: 180 }} />
+        <div className={`color-scheme:dark ${colorSchemePanelClassName} bg-color:zinc-800 text-color:zinc-50`}>
+          <input className={colorSchemeInputClassName} defaultValue="dark native widgets" />
         </div>
-        <div className="color-scheme:light-dark" style={{ ...frame }}>
-          <input defaultValue="light dark support" style={{ width: 180 }} />
+        <div className={`color-scheme:light-dark ${colorSchemeDefaultPanelClassName}`}>
+          <input className={colorSchemeInputClassName} defaultValue="light dark support" />
         </div>
       </div>
     </InteractivityCanvas>

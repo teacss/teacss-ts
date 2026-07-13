@@ -1,6 +1,20 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { DynamicRangeLimitDemo, ViewTransitionNameDemo } from "./RenderingDemo";
+import { DynamicRangeLimitDemo, ImageRenderingDemo, ImageResolutionDemo, TextRenderingDemo, ViewTransitionNameDemo, WillChangeDemo } from "./RenderingDemo";
+
+describe("Rendering demo presentation", () => {
+  it("keeps only sample asset data inline", () => {
+    const html = renderToStaticMarkup(<ImageRenderingDemo />) + renderToStaticMarkup(<ImageResolutionDemo />) + renderToStaticMarkup(<TextRenderingDemo />) + renderToStaticMarkup(<WillChangeDemo />);
+    const inlineStyleCount = html.match(/ style=/g)?.length ?? 0;
+    const assetStyleCount = html.match(/data-rendering-asset=""/g)?.length ?? 0;
+
+    expect(inlineStyleCount).toEqual(assetStyleCount);
+    expect(assetStyleCount > 0).toEqual(true);
+    expect(html.includes("display:inline-grid")).toEqual(false);
+    expect(html.includes("display:grid;gap:12px")).toEqual(false);
+    expect(html.includes("bg-size:[100%_100%]")).toEqual(true);
+  });
+});
 
 describe("DynamicRangeLimitDemo", () => {
   it("keeps authored HDR comparisons and every directly named value in Token reference", () => {

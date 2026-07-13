@@ -1,10 +1,10 @@
-import { type CSSProperties, type ReactNode, useState } from "react";
+import { type ReactNode, useState } from "react";
 import { flushSync } from "react-dom";
 import { cssWideGuidanceRows } from "../_shared/cssWideKeywords";
 import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
-import { LabeledSample, demoSampleGrid as sampleGrid } from "../_shared/DemoPrimitives";
+import { demoSampleGridClassName, LabeledSample } from "../_shared/DemoPrimitives";
 import type { GeneratedVocabTable } from "../_shared/generatedGuidance";
-import { type RuleGuidanceRow, type RuleReferenceGroup, ruleFrame } from "../_shared/RuleTokenGallery";
+import { type RuleGuidanceRow, type RuleReferenceGroup, ruleFrameClassName } from "../_shared/RuleTokenGallery";
 import { StandardGeneratedDemo } from "../_shared/StandardGeneratedSections";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
 import { BrowserGatedCssNote } from "../_shared/SupportNotes";
@@ -18,10 +18,12 @@ type RenderingRow = RuleGuidanceRow & {
 };
 type RenderingExampleGroup = CoreExampleGroup<RenderingRow>;
 
-const frame: CSSProperties = { ...ruleFrame, padding: 12 };
-const keywordFrame: CSSProperties = { ...frame, display: "inline-grid", placeItems: "center", minWidth: 128, minHeight: 56, boxSizing: "border-box" };
-const textFrame: CSSProperties = { ...frame, margin: 0, maxWidth: 220 };
-const imageBox: CSSProperties = { width: 96, height: 96, backgroundSize: "100% 100%" };
+const frameClassName = `${ruleFrameClassName} p:3x`;
+const keywordFrameLayoutClassName = `${frameClassName} box-sizing:border d:inline-grid place-items:center min-w:[128px]`;
+const keywordFrameClassName = `${keywordFrameLayoutClassName} min-h:[56px]`;
+const textFrameClassName = `${frameClassName} m:0 max-w:[220px]`;
+const imageBoxClassName = "w:[96px] h:[96px] bg-size:[100%_100%]";
+const imageResolutionFrameClassName = `${keywordFrameLayoutClassName} align-content:center bg-size:[32px_32px] min-h:[88px]`;
 const graphicsTable = tables.graphics as GeneratedVocabTable;
 const dynamicRangeFrameClassName = "d:grid gap:2x max-w:[620px] p:3x outline outline-width:1 outline-color:[color-mix(in_oklab,currentColor_13%,transparent)] bg-color:[color-mix(in_oklab,currentColor_3%,transparent)]";
 const dynamicRangeGridClassName = "d:grid grid-columns:[repeat(auto-fit,minmax(min(100%,150px),1fr))] gap:2x";
@@ -41,20 +43,18 @@ const viewTransitionStatusClassName = "m:0 flex:[1_1_170px] font-size:[11.5px] l
 // A 2x2 checker upscaled, so image-rendering differences are visible.
 const tinyChecker = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='2' height='2'%3E%3Crect width='1' height='1' fill='%237c3aed'/%3E%3Crect x='1' y='1' width='1' height='1' fill='%237c3aed'/%3E%3C/svg%3E\")";
 
-function KeywordSample({ label, className, children, style }: { label: ReactNode; className?: string; children: ReactNode; style?: CSSProperties }) {
+function KeywordSample({ label, className, children }: { label: ReactNode; className?: string; children: ReactNode }) {
   return (
     <LabeledSample label={label}>
-      <div className={className} style={{ ...keywordFrame, ...style }}>
-        {children}
-      </div>
+      <div className={`${className ?? ""} ${keywordFrameClassName}`}>{children}</div>
     </LabeledSample>
   );
 }
 
-function ImageSample({ label, className, style }: { label: ReactNode; className: string; style?: CSSProperties }) {
+function ImageSample({ label, className }: { label: ReactNode; className: string }) {
   return (
     <LabeledSample label={label}>
-      <div className={className} style={{ ...imageBox, backgroundImage: tinyChecker, ...style }} />
+      <div className={`${className} ${imageBoxClassName}`} data-rendering-asset="" style={{ backgroundImage: tinyChecker }} />
     </LabeledSample>
   );
 }
@@ -62,18 +62,7 @@ function ImageSample({ label, className, style }: { label: ReactNode; className:
 function ImageResolutionSample({ label, className, children }: { label: ReactNode; className: string; children: ReactNode }) {
   return (
     <LabeledSample label={label}>
-      <div
-        className={className}
-        style={
-          {
-            ...keywordFrame,
-            alignContent: "center",
-            backgroundImage: tinyChecker,
-            backgroundSize: "32px 32px",
-            minHeight: 88,
-          } as unknown as CSSProperties
-        }
-      >
+      <div className={`${className} ${imageResolutionFrameClassName}`} data-rendering-asset="" style={{ backgroundImage: tinyChecker }}>
         {children}
       </div>
     </LabeledSample>
@@ -115,9 +104,7 @@ export function DynamicRangeLimitDemo() {
 function TextSample({ label, className }: { label: ReactNode; className: string }) {
   return (
     <LabeledSample label={label}>
-      <p className={className} style={textFrame}>
-        Affluent typography - fi fl ffi
-      </p>
+      <p className={`${className} ${textFrameClassName}`}>Affluent typography - fi fl ffi</p>
     </LabeledSample>
   );
 }
@@ -137,7 +124,7 @@ function RenderingCoreExamples({ children, groups }: { children?: ReactNode; gro
   return (
     <>
       {children}
-      <CoreExampleGroups groups={groups} listAttribute="data-rendering-example-list" renderSamples={(group) => <div style={sampleGrid}>{group.samples.map((row) => row.sample)}</div>} rowAttribute="data-rendering-example-row" />
+      <CoreExampleGroups groups={groups} listAttribute="data-rendering-example-list" renderSamples={(group) => <div className={demoSampleGridClassName}>{group.samples.map((row) => row.sample)}</div>} rowAttribute="data-rendering-example-row" />
     </>
   );
 }
