@@ -555,16 +555,16 @@ export const categories: Record<string, VocabGroup[]> = {
   ],
 
   contents: [
-    { property: "content", prefixes: ["content"], values: c.contentValues },
-    { property: "quotes", prefixes: ["quotes"], values: ["none", "auto", "$q"] },
-    { property: "string-set", prefixes: ["string-set"], values: ["none", "[heading_content(text)]", "[chapter_'_'counter(chapter)]", "$strings"] },
-    { property: "list-style-type", prefixes: ["list-style-type"], values: c.listStyleTypeValues },
-    { property: "list-style-position", prefixes: ["list-style-position"], values: c.listStylePositionValues },
-    { property: "list-style-image", prefixes: ["list-style-image"], values: ["[url(checkmark.png)]", "none"] },
-    { property: "marker-side", prefixes: ["list-marker-side"], values: c.markerSideValues },
-    { property: "counter-increment", prefixes: ["counter-increment"], values: ["[section]", "[section_2]", "none"] },
-    { property: "counter-reset", prefixes: ["counter-reset"], values: ["[section]", "[section_0]", "none"] },
-    { property: "counter-set", prefixes: ["counter-set"], values: ["[section]", "[section_1]", "none"] },
+    { property: "content", prefixes: ["content"], values: [...c.contentValues, "empty", "[attr(data-label)]", "$content", ...c.globalKeywords] },
+    { property: "quotes", prefixes: ["quotes"], values: [...c.quotesValues, "$q"] },
+    { property: "string-set", prefixes: ["string-set"], values: [...c.stringSetValues, "[heading_content(text)]", "[chapter_'_'counter(chapter)]", "$strings"] },
+    { property: "list-style-type", prefixes: ["list-style-type"], values: [...c.listStyleTypeValues, "[katakana]", "$listStyleType", ...c.globalKeywords] },
+    { property: "list-style-position", prefixes: ["list-style-position"], values: [...c.listStylePositionValues, "[inside]", "$listStylePosition", ...c.globalKeywords] },
+    { property: "list-style-image", prefixes: ["list-style-image"], values: ["none", "[url(checkmark.png)]", "$markerImage", ...c.globalKeywords] },
+    { property: "marker-side", prefixes: ["list-marker-side"], values: [...c.markerSideValues, "[match-parent]", "$markerSide"] },
+    { property: "counter-increment", prefixes: ["counter-increment"], values: ["none", "section", "[section_2]", "$counterIncrement", ...c.globalKeywords] },
+    { property: "counter-reset", prefixes: ["counter-reset"], values: ["none", "section", "[section_4]", "$counterReset", ...c.globalKeywords] },
+    { property: "counter-set", prefixes: ["counter-set"], values: ["none", "section", "[section_9]", "$counterSet", ...c.globalKeywords] },
   ],
 
   speech: [

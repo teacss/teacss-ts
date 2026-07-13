@@ -3988,6 +3988,10 @@ Group order:
 | `content:close-quote` | `content:close-quote;` |
 | `content:no-open-quote` | `content:no-open-quote;` |
 | `content:no-close-quote` | `content:no-close-quote;` |
+| `content:empty` | `content:"";` |
+| `content:[attr(data-label)]` | `content:attr(data-label);` |
+| `content:$content` | `content:var(--content);` |
+| … | Storybook 展示剩余 5 条生成示例 |
 
 ### quotes
 
@@ -3995,6 +3999,11 @@ Group order:
 |---|---|
 | `quotes:none` | `quotes:none;` |
 | `quotes:auto` | `quotes:auto;` |
+| `quotes:inherit` | `quotes:inherit;` |
+| `quotes:initial` | `quotes:initial;` |
+| `quotes:revert` | `quotes:revert;` |
+| `quotes:revert-layer` | `quotes:revert-layer;` |
+| `quotes:unset` | `quotes:unset;` |
 | `quotes:$q` | `quotes:var(--q);` |
 
 ### string-set
@@ -4002,6 +4011,11 @@ Group order:
 | 名称 | 结果 |
 |---|---|
 | `string-set:none` | `string-set:none;` |
+| `string-set:inherit` | `string-set:inherit;` |
+| `string-set:initial` | `string-set:initial;` |
+| `string-set:revert` | `string-set:revert;` |
+| `string-set:revert-layer` | `string-set:revert-layer;` |
+| `string-set:unset` | `string-set:unset;` |
 | `string-set:[heading_content(text)]` | `string-set:heading content(text);` |
 | `string-set:[chapter_'_'counter(chapter)]` | `string-set:chapter ' 'counter(chapter);` |
 | `string-set:$strings` | `string-set:var(--strings);` |
@@ -4019,7 +4033,7 @@ Group order:
 | `list-style-type:lower-roman` | `list-style-type:lower-roman;` |
 | `list-style-type:upper-roman` | `list-style-type:upper-roman;` |
 | `list-style-type:lower-greek` | `list-style-type:lower-greek;` |
-| … | Storybook 展示剩余 8 条生成示例 |
+| … | Storybook 展示剩余 15 条生成示例 |
 
 ### list-style-position
 
@@ -4027,13 +4041,26 @@ Group order:
 |---|---|
 | `list-style-position:inside` | `list-style-position:inside;` |
 | `list-style-position:outside` | `list-style-position:outside;` |
+| `list-style-position:[inside]` | `list-style-position:inside;` |
+| `list-style-position:$listStylePosition` | `list-style-position:var(--listStylePosition);` |
+| `list-style-position:inherit` | `list-style-position:inherit;` |
+| `list-style-position:initial` | `list-style-position:initial;` |
+| `list-style-position:revert` | `list-style-position:revert;` |
+| `list-style-position:revert-layer` | `list-style-position:revert-layer;` |
+| `list-style-position:unset` | `list-style-position:unset;` |
 
 ### list-style-image
 
 | 名称 | 结果 |
 |---|---|
-| `list-style-image:[url(checkmark.png)]` | `list-style-image:url(checkmark.png);` |
 | `list-style-image:none` | `list-style-image:none;` |
+| `list-style-image:[url(checkmark.png)]` | `list-style-image:url(checkmark.png);` |
+| `list-style-image:$markerImage` | `list-style-image:var(--markerImage);` |
+| `list-style-image:inherit` | `list-style-image:inherit;` |
+| `list-style-image:initial` | `list-style-image:initial;` |
+| `list-style-image:revert` | `list-style-image:revert;` |
+| `list-style-image:revert-layer` | `list-style-image:revert-layer;` |
+| `list-style-image:unset` | `list-style-image:unset;` |
 
 ### marker-side
 
@@ -4046,30 +4073,50 @@ Group order:
 | `list-marker-side:revert` | `marker-side:revert;` |
 | `list-marker-side:revert-layer` | `marker-side:revert-layer;` |
 | `list-marker-side:unset` | `marker-side:unset;` |
+| `list-marker-side:[match-parent]` | `marker-side:match-parent;` |
+| `list-marker-side:$markerSide` | `marker-side:var(--markerSide);` |
 
 ### counter-increment
 
 | 名称 | 结果 |
 |---|---|
-| `counter-increment:[section]` | `counter-increment:section;` |
-| `counter-increment:[section_2]` | `counter-increment:section 2;` |
 | `counter-increment:none` | `counter-increment:none;` |
+| `counter-increment:section` | `counter-increment:section;` |
+| `counter-increment:[section_2]` | `counter-increment:section 2;` |
+| `counter-increment:$counterIncrement` | `counter-increment:var(--counterIncrement);` |
+| `counter-increment:inherit` | `counter-increment:inherit;` |
+| `counter-increment:initial` | `counter-increment:initial;` |
+| `counter-increment:revert` | `counter-increment:revert;` |
+| `counter-increment:revert-layer` | `counter-increment:revert-layer;` |
+| `counter-increment:unset` | `counter-increment:unset;` |
 
 ### counter-reset
 
 | 名称 | 结果 |
 |---|---|
-| `counter-reset:[section]` | `counter-reset:section;` |
-| `counter-reset:[section_0]` | `counter-reset:section 0;` |
 | `counter-reset:none` | `counter-reset:none;` |
+| `counter-reset:section` | `counter-reset:section;` |
+| `counter-reset:[section_4]` | `counter-reset:section 4;` |
+| `counter-reset:$counterReset` | `counter-reset:var(--counterReset);` |
+| `counter-reset:inherit` | `counter-reset:inherit;` |
+| `counter-reset:initial` | `counter-reset:initial;` |
+| `counter-reset:revert` | `counter-reset:revert;` |
+| `counter-reset:revert-layer` | `counter-reset:revert-layer;` |
+| `counter-reset:unset` | `counter-reset:unset;` |
 
 ### counter-set
 
 | 名称 | 结果 |
 |---|---|
-| `counter-set:[section]` | `counter-set:section;` |
-| `counter-set:[section_1]` | `counter-set:section 1;` |
 | `counter-set:none` | `counter-set:none;` |
+| `counter-set:section` | `counter-set:section;` |
+| `counter-set:[section_9]` | `counter-set:section 9;` |
+| `counter-set:$counterSet` | `counter-set:var(--counterSet);` |
+| `counter-set:inherit` | `counter-set:inherit;` |
+| `counter-set:initial` | `counter-set:initial;` |
+| `counter-set:revert` | `counter-set:revert;` |
+| `counter-set:revert-layer` | `counter-set:revert-layer;` |
+| `counter-set:unset` | `counter-set:unset;` |
 
 ## speech
 

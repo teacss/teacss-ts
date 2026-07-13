@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
 import { DemoSection } from "../_shared/DemoCanvas";
 import { demoSampleGridClassName, LabeledSample } from "../_shared/DemoPrimitives";
-import type { GeneratedVocabTable } from "../_shared/generatedGuidance";
+import { cascadeGuidance, type GeneratedVocabTable } from "../_shared/generatedGuidance";
 import { ruleFrameClassName } from "../_shared/RuleTokenGallery";
 import { StandardGeneratedDemo } from "../_shared/StandardGeneratedSections";
 import { BrowserGatedCssNote, BrowserGatedNote } from "../_shared/SupportNotes";
@@ -74,7 +74,12 @@ function PagedMediaSample({ className, title, detail, style }: { className: stri
 }
 
 function counterGuidance(property: string, value: string) {
+  const cascade = cascadeGuidance(property, value);
+  if (cascade) return cascade;
+  if (value.startsWith("$")) return `Reads ${property} from a CSS variable.`;
+
   if (property === "list-style-type") {
+    if (value === "[katakana]") return "Uses bracket syntax for the katakana counter style.";
     if (value === "none") return "Removes the marker entirely; use this when custom content or layout replaces the list marker.";
     if (value === "disc") return "Uses the browser's solid bullet marker for unordered lists.";
     if (value === "circle") return "Uses a hollow bullet marker for unordered lists.";
@@ -88,15 +93,18 @@ function counterGuidance(property: string, value: string) {
     if (value === "lower-latin" || value === "lower-alpha") return "Uses lowercase Latin letter markers such as a, b, c.";
     if (value === "upper-latin" || value === "upper-alpha") return "Uses uppercase Latin letter markers such as A, B, C.";
     if (value === "armenian") return "Uses the Armenian numbering system where the browser supports it.";
-    return "Uses the Georgian numbering system where the browser supports it.";
+    if (value === "georgian") return "Uses the Georgian numbering system where the browser supports it.";
+    return `Uses the explicit ${value} counter style.`;
   }
 
   if (property === "list-style-position") {
+    if (value === "[inside]") return "Uses bracket syntax for an explicit inside marker position.";
     if (value === "inside") return "Places the marker inside the first line box, so wrapped text starts under the marker.";
     return "Places the marker outside the content box, keeping wrapped text aligned to a clean text edge.";
   }
 
   if (property === "marker-side") {
+    if (value === "[match-parent]") return "Uses bracket syntax for an explicit match-parent marker-side value.";
     if (value === "match-self") return "Positions each outside marker using that list item's own text direction.";
     if (value === "match-parent") return "Positions outside markers using the parent list direction so mixed-direction items share one gutter.";
     return `Uses ${value} as the marker-side direction source.`;
@@ -115,17 +123,19 @@ function counterGuidance(property: string, value: string) {
 
   if (property === "counter-reset") {
     if (value === "none") return "Does not create or reset a counter scope on this element.";
-    if (value === "[section_0]") return "Creates or resets the section counter to an explicit starting value of 0.";
+    if (value === "[section_4]") return "Creates or resets the section counter to 4, so the next ordinary increment displays 5.";
     return "Creates or resets the section counter to the default starting value.";
   }
 
   if (property === "counter-set") {
     if (value === "none") return "Leaves the existing counter value alone.";
-    if (value === "[section_1]") return "Sets the section counter to 1 without creating a new counter scope.";
+    if (value === "[section_9]") return "Sets the section counter to 9, so the next ordinary increment displays 10.";
     return "Sets the section counter to the default value without creating a new counter scope.";
   }
 
   if (property === "content") {
+    if (value === "empty") return "Creates an empty generated-content box on a pseudo-element.";
+    if (value === "[attr(data-label)]") return "Reads generated content from the element's data-label attribute.";
     if (value === "normal") return "Leaves generated content at its normal browser behavior.";
     if (value === "none") return "Suppresses generated content, so the pseudo-element produces nothing.";
     if (value === "open-quote") return "Draws the current opening quote glyph and increases quote nesting.";
