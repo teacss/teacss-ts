@@ -61328,84 +61328,8 @@
     ],
     "block-step": [
       {
-        "class": "block-step:none",
-        "css": "block-step:none;"
-      },
-      {
-        "class": "block-step:margin-box",
-        "css": "block-step:margin-box;"
-      },
-      {
-        "class": "block-step:padding-box",
-        "css": "block-step:padding-box;"
-      },
-      {
-        "class": "block-step:content-box",
-        "css": "block-step:content-box;"
-      },
-      {
-        "class": "block-step:auto",
-        "css": "block-step:auto;"
-      },
-      {
-        "class": "block-step:center",
-        "css": "block-step:center;"
-      },
-      {
-        "class": "block-step:start",
-        "css": "block-step:start;"
-      },
-      {
-        "class": "block-step:end",
-        "css": "block-step:end;"
-      },
-      {
-        "class": "block-step:up",
-        "css": "block-step:up;"
-      },
-      {
-        "class": "block-step:down",
-        "css": "block-step:down;"
-      },
-      {
-        "class": "block-step:nearest",
-        "css": "block-step:nearest;"
-      },
-      {
-        "class": "block-step:inherit",
-        "css": "block-step:inherit;"
-      },
-      {
-        "class": "block-step:initial",
-        "css": "block-step:initial;"
-      },
-      {
-        "class": "block-step:revert",
-        "css": "block-step:revert;"
-      },
-      {
-        "class": "block-step:revert-layer",
-        "css": "block-step:revert-layer;"
-      },
-      {
-        "class": "block-step:unset",
-        "css": "block-step:unset;"
-      },
-      {
-        "class": "block-step:6",
-        "css": "block-step:1.5rem;"
-      },
-      {
-        "class": "block-step:24px",
-        "css": "block-step:24px;"
-      },
-      {
-        "class": "block-step:[24px_padding-box_start_nearest]",
-        "css": "block-step:24px padding-box start nearest;"
-      },
-      {
-        "class": "block-step:$step",
-        "css": "block-step:var(--step);"
+        "class": "block-step",
+        "css": "block-step:1lh;"
       }
     ],
     "block-step-size": [

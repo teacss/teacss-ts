@@ -1,5 +1,5 @@
 import { describe } from "bun:test";
-import { assertMerge, assertRule } from "../../tests/testers";
+import { assertMatched, assertMerge, assertPrimitives, assertRule, assertUtilities } from "../../tests/testers";
 
 describe("line-height (full name only)", () => {
   assertRule("line-height:none", ".line-height\\:none{line-height:1;}");
@@ -47,6 +47,9 @@ describe("CSS Line Grid properties", () => {
 });
 
 describe("CSS Rhythm properties", () => {
+  assertPrimitives("block-step", ".block-step{block-step:1lh;}");
+  assertUtilities("block-step", "");
+
   assertRule("block-step-size:none", ".block-step-size\\:none{block-step-size:none;}");
   assertRule("block-step-size:6", ".block-step-size\\:6{block-step-size:1.5rem;}");
   assertRule("block-step-size:24px", ".block-step-size\\:24px{block-step-size:24px;}");
@@ -76,17 +79,19 @@ describe("CSS Rhythm properties", () => {
   assertRule("block-step-round:$round", ".block-step-round\\:\\$round{block-step-round:var(--round);}");
   assertRule("block-step-round:center", "");
 
-  assertRule("block-step:none", ".block-step\\:none{block-step:none;}");
-  assertRule("block-step:6", ".block-step\\:6{block-step:1.5rem;}");
-  assertRule("block-step:24px", ".block-step\\:24px{block-step:24px;}");
-  assertRule("block-step:padding-box", ".block-step\\:padding-box{block-step:padding-box;}");
-  assertRule("block-step:start", ".block-step\\:start{block-step:start;}");
-  assertRule("block-step:nearest", ".block-step\\:nearest{block-step:nearest;}");
-  assertRule("block-step:[24px_padding-box_start_nearest]", ".block-step\\:\\[24px_padding-box_start_nearest\\]{block-step:24px padding-box start nearest;}");
-  assertRule("block-step:$step", ".block-step\\:\\$step{block-step:var(--step);}");
-  assertRule("block-step:inherit", ".block-step\\:inherit{block-step:inherit;}");
+  assertRule("block-step:none", "");
+  assertRule("block-step:6", "");
+  assertRule("block-step:24px", "");
+  assertRule("block-step:padding-box", "");
+  assertRule("block-step:start", "");
+  assertRule("block-step:nearest", "");
+  assertRule("block-step:[24px_padding-box_start_nearest]", "");
+  assertRule("block-step:$step", "");
+  assertRule("block-step:inherit", "");
   assertRule("block-step:-4", "");
   assertRule("block-step:50%", "");
+  assertMatched("block-step:none", []);
+  assertMatched("block-step:[24px_padding-box_start_nearest]", []);
 
   assertRule("line-height-step:0", ".line-height-step\\:0{line-height-step:0;}");
   assertRule("line-height-step:6", ".line-height-step\\:6{line-height-step:1.5rem;}");
@@ -102,8 +107,8 @@ describe("CSS Rhythm properties", () => {
   assertMerge(["block-step-insert:margin-box", "block-step-insert:padding-box"], "block-step-insert:padding-box");
   assertMerge(["block-step-align:start", "block-step-align:end"], "block-step-align:end");
   assertMerge(["block-step-round:up", "block-step-round:nearest"], "block-step-round:nearest");
-  assertMerge(["block-step:6", "block-step-size:24px"], "block-step:6 block-step-size:24px");
-  assertMerge(["block-step-size:24px", "block-step:6"], "block-step:6");
+  assertMerge(["block-step", "block-step-size:24px", "block-step-insert:padding-box", "block-step-align:start", "block-step-round:nearest"], "block-step block-step-size:24px block-step-insert:padding-box block-step-align:start block-step-round:nearest");
+  assertMerge(["block-step-size:24px", "block-step-insert:padding-box", "block-step-align:start", "block-step-round:nearest", "block-step"], "block-step-size:24px block-step-insert:padding-box block-step-align:start block-step-round:nearest block-step");
   assertMerge(["line-height-step:0", "line-height-step:6"], "line-height-step:6");
 });
 

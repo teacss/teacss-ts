@@ -318,7 +318,6 @@ const overlaps: Overlaps = {
   "line-grid": ["line-grid"],
   "line-snap": ["line-snap"],
   "box-snap": ["box-snap"],
-  "block-step": ["block-step-size", "block-step-insert", "block-step-align", "block-step-round"],
   "block-step-size": ["block-step-size"],
   "block-step-insert": ["block-step-insert"],
   "block-step-align": ["block-step-align"],

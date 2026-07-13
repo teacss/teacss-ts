@@ -3481,16 +3481,7 @@ Group order:
 
 | 名称 | 结果 |
 |---|---|
-| `block-step:none` | `block-step:none;` |
-| `block-step:margin-box` | `block-step:margin-box;` |
-| `block-step:padding-box` | `block-step:padding-box;` |
-| `block-step:content-box` | `block-step:content-box;` |
-| `block-step:auto` | `block-step:auto;` |
-| `block-step:center` | `block-step:center;` |
-| `block-step:start` | `block-step:start;` |
-| `block-step:end` | `block-step:end;` |
-| `block-step:up` | `block-step:up;` |
-| … | Storybook 展示剩余 11 条生成示例 |
+| `block-step` | `block-step:1lh;` |
 
 ### block-step-size
 

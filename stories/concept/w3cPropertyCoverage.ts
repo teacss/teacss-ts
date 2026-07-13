@@ -4948,9 +4948,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "block-step:"
+          "block-step"
         ],
-        "note": "Supported because `block-step` is a focused CSS property control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `block-step:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It has a focused declaration shape that can be documented and tested without requiring TeaCSS to invent extra semantics around it. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `block-step` is a coherent CSS shorthand for one block-rhythm control, not an accidental bundle of unrelated declarations. TeaCSS exposes a bare `block-step` primitive with the `1lh` project default; related longhands remain available when size, insertion, alignment, or rounding needs to cascade independently, while value-bearing `block-step:*` forms are not provided. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "block-step-align",

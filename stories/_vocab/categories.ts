@@ -511,7 +511,7 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "baseline-shift", prefixes: ["baseline-shift"], values: [...c.baselineShiftValues, "10px", "-0.2em", "50%", "[10px]", "$baselineShift"] },
     { property: "dominant-baseline", prefixes: ["dominant-baseline"], values: [...c.dominantBaselineValues, "[central]", "$dominantBaseline"] },
     { property: "alignment-baseline", prefixes: ["alignment-baseline"], values: [...c.alignmentBaselineValues, "[text-before-edge]", "$alignmentBaseline"] },
-    { property: "block-step", prefixes: ["block-step"], values: [...c.blockStepValues, "6", "24px", "[24px_padding-box_start_nearest]", "$step"] },
+    { property: "block-step", bare: true, prefixes: [], values: ["block-step"] },
     { property: "block-step-size", prefixes: ["block-step-size"], values: [...c.blockStepSizeValues, "0", "6", "24px", "[calc(1lh+4px)]", "$step"] },
     { property: "block-step-insert", prefixes: ["block-step-insert"], values: [...c.blockStepInsertValues, "[padding-box]", "$insert"] },
     { property: "block-step-align", prefixes: ["block-step-align"], values: [...c.blockStepAlignValues, "[center]", "$align"] },

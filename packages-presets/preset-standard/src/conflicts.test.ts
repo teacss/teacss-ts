@@ -123,7 +123,6 @@ function overlapProbe(prefix: string): string {
     "line-grid": "line-grid:create",
     "line-snap": "line-snap:baseline",
     "box-snap": "box-snap:center",
-    "block-step": "block-step:6",
     "block-step-size": "block-step-size:6",
     "block-step-insert": "block-step-insert:padding-box",
     "block-step-align": "block-step-align:center",
@@ -422,6 +421,12 @@ describe("standard conflict table", () => {
     expect(conflicts.overlaps["text-emphasis-color"]).toEqual(["text-emphasis-color"]);
     expect(conflicts.overlaps["text-emphasis-position"]).toEqual(["text-emphasis-position"]);
     expect(conflicts.overlaps["text-emphasis-skip"]).toEqual(["text-emphasis-skip"]);
+    expect(conflicts.keywords["block-step"]).toBeUndefined();
+    expect(conflicts.overlaps["block-step"]).toBeUndefined();
+    expect(conflicts.overlaps["block-step-size"]).toEqual(["block-step-size"]);
+    expect(conflicts.overlaps["block-step-insert"]).toEqual(["block-step-insert"]);
+    expect(conflicts.overlaps["block-step-align"]).toEqual(["block-step-align"]);
+    expect(conflicts.overlaps["block-step-round"]).toEqual(["block-step-round"]);
     expect(conflicts.overlaps.radius).toEqual(["border-top-left-radius", "border-top-right-radius", "border-bottom-right-radius", "border-bottom-left-radius", "border-start-start-radius", "border-start-end-radius", "border-end-start-radius", "border-end-end-radius"]);
     expect(conflicts.overlaps["radius-u"]).toEqual(["border-start-start-radius", "border-start-end-radius"]);
     expect(conflicts.overlaps["radius-n"]).toEqual(["border-end-start-radius", "border-end-end-radius"]);

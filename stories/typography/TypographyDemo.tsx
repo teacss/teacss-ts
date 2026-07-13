@@ -200,12 +200,8 @@ function blockStepRoundGuidance(value: string) {
 }
 
 function blockStepGuidance(value: string) {
-  if (value === "none") return "Resets block rhythm adjustment for this interruption.";
-  if (value.startsWith("[")) return "Sets size, insertion, alignment, and rounding in one exact shorthand value.";
-  if (["margin-box", "padding-box", "content-box"].includes(value)) return blockStepInsertGuidance(value);
-  if (["auto", "center", "start", "end"].includes(value)) return blockStepAlignGuidance(value);
-  if (["up", "down", "nearest"].includes(value)) return blockStepRoundGuidance(value);
-  return blockStepSizeGuidance(value);
+  if (value === "block-step") return "Applies the TeaCSS project default 1lh block rhythm step, matching one computed line height.";
+  return "";
 }
 
 function lineHeightStepGuidance(value: string) {
@@ -960,18 +956,12 @@ export function BlockStepRoundDemo() {
 export function BlockStepDemo() {
   const rows = rowsFor("block-step", blockStepGuidance);
   return (
-    <GuidedTypographyDemo title="block-step" intro="Sets block rhythm size, insertion, alignment, and rounding as a shorthand." note="Use bracket values when more than one longhand belongs in the same block-step declaration." rows={rows}>
-      <BrowserGatedCssNote property="block-step" value="24px padding-box start nearest" effect="guaranteed live block-rhythm shorthand behavior" />
+    <GuidedTypographyDemo title="block-step" intro="The bare class enables the project default one-line-height block rhythm." note="The bare class emits block-step:1lh. Compose the focused block-step longhands when one part needs to change." rows={rows}>
+      <BrowserGatedCssNote property="block-step" value="1lh" effect="guaranteed live one-line-height block rhythm" />
       <div className={demoSampleGridClassName}>
-        <GridRhythmSample label="block-step:none" className="block-step:none">
-          <section className={rhythmBlockClassName}>natural interruption</section>
-        </GridRhythmSample>
-        <GridRhythmSample label="block-step:6" className="block-step:6">
-          <section className={rhythmBlockClassName}>step-sized interruption</section>
-        </GridRhythmSample>
-        <GridRhythmSample label="block-step:[24px_padding-box_start_nearest]" className="block-step:[24px_padding-box_start_nearest]">
-          <section className={rhythmBlockClassName}>combined shorthand</section>
-        </GridRhythmSample>
+        <BlockStepSample label="block-step" className="block-step">
+          TeaCSS project default one-line-height rhythm step
+        </BlockStepSample>
       </div>
     </GuidedTypographyDemo>
   );

@@ -78,12 +78,16 @@ inline-size: -> a-size:
 block-size: -> c-size:
 
 inline-sizing: stays inline-sizing:
-block-step: stays block-step:
+block-step stays block-step (bare utility)
 block-step-size: stays block-step-size:
 block-step-insert: stays block-step-insert:
 block-step-align: stays block-step-align:
 block-step-round: stays block-step-round:
 ```
+
+`block-step` 的 bare 形式是 shorthand API 决策，不是方向 alias。它输出
+`block-step: 1lh`。需要单独控制时使用四个 `block-step-*:` longhand，不提供
+任何 value-bearing `block-step:*` utility。
 
 ## Spacing
 

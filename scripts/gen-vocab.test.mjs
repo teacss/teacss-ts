@@ -49,11 +49,17 @@ describe("gen-vocab script", () => {
     expect(canonicalRepresentatives.filter((token) => !tokens.has(token))).toEqual([]);
   });
 
-  it("includes representative supported forms and all five global keywords on every typography page", () => {
+  it("keeps the bare block-step page limited to its primitive", () => {
+    expect(tables.typography["block-step"]).toEqual([{ class: "block-step", css: "block-step:1lh;" }]);
+  });
+
+  it("includes representative supported forms and all five global keywords on every value-bearing typography page", () => {
     const pagesWithoutSupportedForms = [];
     const pagesMissingGlobalKeywords = [];
+    const bareProperties = new Set(categories.typography.filter((group) => group.bare).map((group) => group.property));
 
     for (const [property, rows] of Object.entries(tables.typography)) {
+      if (bareProperties.has(property)) continue;
       const values = rows.map((row) => row.class.slice(row.class.indexOf(":") + 1));
       const missingGlobalKeywords = globalKeywords.filter((keyword) => !values.includes(keyword));
       if (!values.some((value) => value.startsWith("$") || value.startsWith("[") || (/^-?\d/.test(value) && !/^\d+x$/.test(value)))) pagesWithoutSupportedForms.push(property);

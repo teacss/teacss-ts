@@ -1,6 +1,7 @@
 import type { DynamicRule, Rule, RuleContext, RuleMeta } from "@teacss/core";
 import * as constants from "../constants";
-import { h, makeStaticRules, resolveThemeVariable, wordBreakMap } from "../helpers";
+import { h, makeShorthandRules, makeStaticRules, resolveThemeVariable, wordBreakMap } from "../helpers";
+import * as primitives from "../primitives";
 import type { Theme } from "../types";
 
 function nonNegativeLength(value: string): string | undefined {
@@ -15,16 +16,18 @@ function globalValueRule(matcher: RegExp, property: string, autocomplete: NonNul
 }
 
 export const typography: Rule<Theme>[] = [
+  ...makeShorthandRules("block-step", primitives.blockStepValue),
+
   // CSS Line Grid L1 controls. These draft properties define a baseline grid and opt lines/blocks into snapping.
   ...makeStaticRules("line-grid", constants.lineGridValues),
   ...makeStaticRules("line-snap", constants.lineSnapValues),
   ...makeStaticRules("box-snap", constants.boxSnapValues),
-  // CSS Rhythm L1 block/line step controls. Length values are non-negative; shorthand combinations use bracket syntax.
+  // CSS Rhythm L1 block/line step controls. The bare shorthand enables a one-line-height step;
+  // focused longhands keep non-negative lengths and individual rhythm controls explicit.
   ...makeStaticRules("block-step-size", constants.blockStepSizeValues),
   ...makeStaticRules("block-step-insert", constants.blockStepInsertValues),
   ...makeStaticRules("block-step-align", constants.blockStepAlignValues),
   ...makeStaticRules("block-step-round", constants.blockStepRoundValues),
-  ...makeStaticRules("block-step", constants.blockStepValues),
   // word-break: full W3C keywords + `all`/`keep` abbrevs; dynamic fallback for `[…]`/`$var`/globals.
   ...makeStaticRules("word-break", constants.wordBreakValues, { valueMap: wordBreakMap }),
   // line-break: `line-break:` — W3C `auto | loose | normal | strict | anywhere`; `[…]`/`$var`/globals via fallback.
@@ -85,7 +88,6 @@ export const typography: Rule<Theme>[] = [
   globalValueRule(/^block-step-insert:(.+)$/, "block-step-insert", ["block-step-insert:margin-box", "block-step-insert:padding-box", "block-step-insert:content-box"]),
   globalValueRule(/^block-step-align:(.+)$/, "block-step-align", ["block-step-align:auto", "block-step-align:center", "block-step-align:start", "block-step-align:end"]),
   globalValueRule(/^block-step-round:(.+)$/, "block-step-round", ["block-step-round:up", "block-step-round:down", "block-step-round:nearest"]),
-  [/^block-step:(.+)$/, ([, s]) => ({ "block-step": nonNegativeLength(s) }), { autocomplete: ["block-step:none", "block-step:6", "block-step:[24px_padding-box_start_nearest]"] }],
   [/^line-height-step:(.+)$/, ([, s]) => ({ "line-height-step": nonNegativeLength(s) }), { autocomplete: ["line-height-step:0", "line-height-step:6", "line-height-step:[]"] }],
 
   // ── spacing / wrapping / misc ─────────────────────────────────────────────

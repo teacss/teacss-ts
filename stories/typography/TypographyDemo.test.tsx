@@ -4,6 +4,7 @@ import { HyphenateLimitLastDemo, HyphenateLimitZoneDemo, LinePaddingDemo, RubyAl
 import {
   BaselineSourceDemo,
   BlockStepAlignDemo,
+  BlockStepDemo,
   BlockStepInsertDemo,
   BlockStepRoundDemo,
   BlockStepSizeDemo,
@@ -79,6 +80,18 @@ describe("typography demos", () => {
     expect(insertHtml.includes('data-block-step-target="block-step-insert:margin-box" class="block-step-size:6 block-step-insert:margin-box border-width:1')).toEqual(true);
     expect(alignHtml.includes('data-block-step-target="block-step-align:center" class="block-step-size:6 block-step-align:center border-width:1')).toEqual(true);
     expect(roundHtml.includes('data-block-step-target="block-step-round:nearest" class="block-step-size:6 block-step-round:nearest border-width:1')).toEqual(true);
+  });
+
+  it("uses the bare block-step default without teaching removed shorthand values", () => {
+    const html = renderToStaticMarkup(<BlockStepDemo />);
+
+    expect(html.includes('data-block-step-target="block-step" class="block-step border-width:1')).toEqual(true);
+    expect(html.includes("The bare class emits block-step:1lh.")).toEqual(true);
+    expect(html.includes("Applies the TeaCSS project default 1lh block rhythm step, matching one computed line height.")).toEqual(true);
+    expect(html.includes("CSS.supports(&quot;block-step&quot;, &quot;1lh&quot;)")).toEqual(true);
+    expect(html.includes("block-step:none")).toEqual(false);
+    expect(html.includes("block-step:6")).toEqual(false);
+    expect(html.includes("block-step:[24px_padding-box_start_nearest]")).toEqual(false);
   });
 
   it("keeps baseline target properties free from inline typography overrides", () => {

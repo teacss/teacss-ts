@@ -31,7 +31,7 @@ context-dependent guessing.
 | layouts | `d:flex`, `d:none`, `box-sizing:border`, `float:left`, `z-index:10`, `anchor-name:--menu`, `position-try:flip-block` |
 | flexbox/grids/gutters | `flex-direction:row`, `flex:1`, `gap:4`, `gap-column:2`, `gap-row:4`, `rule-inset-junction:2`, `rule-row-inset-junction:[10%]`, `grid-columns:3`, `grid-area:[a]` |
 | alignments | `justify-content:center`, `align-items:center`, `place-self:end` |
-| fonts/typography/decorations/contents | `text:sm`, `font-weight:bold`, `text-color:red-800`, `underline`, `decoration-skip-ink:auto`, `underline-position:under`, `text-emphasis`, `text-emphasis-skip:spaces`, `text-stroke`, `text-stroke-width:2`, `text-stroke-color:red-500`, `content:[attr(data-label)]` |
+| fonts/typography/decorations/contents | `text:sm`, `font-weight:bold`, `text-color:red-800`, `block-step`, `block-step-size:6`, `underline`, `decoration-skip-ink:auto`, `underline-position:under`, `text-emphasis`, `text-emphasis-skip:spaces`, `text-stroke`, `text-stroke-width:2`, `text-stroke-color:red-500`, `content:[attr(data-label)]` |
 | gradients | `bg-g:linear`, `border-g:conic`, `mask-g:radial`, `mask-g-radial`, `g-to:right`, `g-angle:45deg`, `g-pivot:center`, `g-in:oklab`, `g-1-color:teal-500`, `mask-g-linear-to:right`, `mask-g-radial-shape:circle`, `mask-g-conic-from:45deg` |
 | backgrounds/borders | `bg-color:red-500`, `bg-image:[url(/x.png)]`, `radius:2x`, `radius-ss:2x`, `corner-t:[12px_bevel]`, `corner-se:[12px_bevel]`, `border-s-width:2`, `border-color:red-500` |
 | shadows/graphics/svgs/filters/transforms | `box-shadow:md`, `will-change:transform`, `fill-color:red-500`, `blur:sm`, `scale:110` |
@@ -41,6 +41,40 @@ context-dependent guessing.
 Bare `text-stroke` emits `-webkit-text-stroke: 1px`; its color follows
 `currentColor`. Use `text-stroke-width:` and `text-stroke-color:` for explicit
 components. The value-bearing `text-stroke:*` form is not provided.
+
+Bare `block-step` emits the TeaCSS project default `block-step: 1lh`; the CSS
+initial size component is `none`. Use `block-step-size:`,
+`block-step-insert:`, `block-step-align:`, and `block-step-round:` for explicit
+components; value-bearing `block-step:*` is not provided. For an intent-focused
+migration that deliberately preserves the other components already in the
+cascade, move a single old component to its matching longhand:
+
+```txt
+block-step:none                               -> block-step-size:none
+block-step:6                                  -> block-step-size:6
+block-step:padding-box                        -> block-step-insert:padding-box
+block-step:start                              -> block-step-align:start
+block-step:nearest                            -> block-step-round:nearest
+block-step:[24px_padding-box_start_nearest]   -> block-step-size:24px block-step-insert:padding-box block-step-align:start block-step-round:nearest
+```
+
+Those single-longhand replacements are not cascade-equivalent to the old
+shorthand, which resets omitted components. For exact preservation, expand all
+four longhands using the component initials: size `none`, insert `margin-box`,
+align `auto`, and round `up`:
+
+```txt
+block-step:none          -> block-step-size:none block-step-insert:margin-box block-step-align:auto block-step-round:up
+block-step:6             -> block-step-size:6 block-step-insert:margin-box block-step-align:auto block-step-round:up
+block-step:padding-box   -> block-step-size:none block-step-insert:padding-box block-step-align:auto block-step-round:up
+block-step:start         -> block-step-size:none block-step-insert:margin-box block-step-align:start block-step-round:up
+block-step:nearest       -> block-step-size:none block-step-insert:margin-box block-step-align:auto block-step-round:nearest
+```
+
+For `inherit`, `initial`, `revert`, `revert-layer`, or `unset`, assign the same
+keyword to all four longhands. A complete shorthand variable such as
+`block-step:$step` has no direct exact migration; split it into component
+variables or apply the shorthand outside TeaCSS.
 
 ## Generated Gradients
 

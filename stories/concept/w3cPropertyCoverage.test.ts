@@ -101,6 +101,11 @@ describe("W3C completed planned property coverage", () => {
     expect(row("css-text-decor-4", "text-decoration-skip-spaces")?.syntax).toEqual(["decoration-skip-spaces:"]);
     expect(row("css-text-decor-4", "text-emphasis-skip")?.syntax).toEqual(["text-emphasis-skip:"]);
   });
+
+  it("records the bare block-step primitive", () => {
+    expect(row("css-rhythm-1", "block-step")?.syntax).toEqual(["block-step"]);
+    expect(row("css-rhythm-1", "block-step")?.note.includes("bare `block-step` primitive")).toEqual(true);
+  });
 });
 
 describe("W3C coverage statistics", () => {
