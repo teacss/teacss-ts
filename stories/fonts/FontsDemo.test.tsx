@@ -14,11 +14,13 @@ import {
   FontSynthesisSmallCapsDemo,
   FontSynthesisStyleDemo,
   FontSynthesisWeightDemo,
+  FontVariantAlternatesDemo,
   FontVariantCapsDemo,
   FontVariantEastAsianDemo,
   FontVariantEmojiDemo,
   FontVariantLigaturesDemo,
   FontVariantNumericDemo,
+  FontVariantPositionDemo,
   FontVariationSettingsDemo,
   FontWeightDemo,
 } from "./FontsDemo";
@@ -145,7 +147,9 @@ describe("font supported-form references", () => {
     expect(numericHtml.includes("font-variant-numeric:[lining-nums_tabular-nums]")).toEqual(true);
     expect(numericHtml.includes("font-variant-numeric:$numeric")).toEqual(true);
     expect(ligatureHtml.includes("font-variant-ligatures:[common-ligatures_no-contextual]")).toEqual(true);
+    expect(ligatureHtml.includes("font-variant-ligatures:$ligatures")).toEqual(true);
     expect(eastAsianHtml.includes("font-variant-east-asian:[jis83_full-width]")).toEqual(true);
+    expect(eastAsianHtml.includes("font-variant-east-asian:$eastAsian")).toEqual(true);
   });
 
   it("lists variable forms for synthesis longhands, feature, variation, and remaining dynamic font rules", () => {
@@ -159,6 +163,8 @@ describe("font supported-form references", () => {
       <FontVariationSettingsDemo key="variation" />,
       <FontSizeAdjustDemo key="adjust" />,
       <FontVariantCapsDemo key="caps" />,
+      <FontVariantAlternatesDemo key="alternates" />,
+      <FontVariantPositionDemo key="position" />,
       <FontVariantEmojiDemo key="emoji" />,
       <FontLanguageOverrideDemo key="language" />,
       <FontPaletteDemo key="palette" />,
@@ -170,11 +176,17 @@ describe("font supported-form references", () => {
     expect(html.includes("font-synthesis-style:$synthesisStyle")).toEqual(true);
     expect(html.includes("font-synthesis-small-caps:$synthesisSmallCaps")).toEqual(true);
     expect(html.includes("font-kerning:$kerning")).toEqual(true);
+    expect(html.includes("font-kerning:[auto]")).toEqual(true);
     expect(html.includes("font-optical-sizing:$opticalSizing")).toEqual(true);
+    expect(html.includes("font-optical-sizing:[none]")).toEqual(true);
     expect(html.includes("font-feature:$features")).toEqual(true);
     expect(html.includes("font-variation:$axes")).toEqual(true);
     expect(html.includes("font-size-adjust:$adjust")).toEqual(true);
     expect(html.includes("font-variant-caps:$caps")).toEqual(true);
+    expect(html.includes("font-variant-caps:[all-small-caps]")).toEqual(true);
+    expect(html.includes("font-variant-alternates:$alternates")).toEqual(true);
+    expect(html.includes("font-variant-position:[sub]")).toEqual(true);
+    expect(html.includes("font-variant-position:$position")).toEqual(true);
     expect(html.includes("font-variant-emoji:$emoji")).toEqual(true);
     expect(html.includes("font-language-override:[&quot;SRB&quot;]")).toEqual(true);
     expect(html.includes("font-palette:[palette-mix(in_oklab,normal_40%,dark)]")).toEqual(true);
@@ -208,6 +220,25 @@ describe("font settings examples", () => {
     expect(variationHtml.includes('data-support="font-gated"')).toEqual(true);
     expect(featureHtml.includes("A valid computed value can still leave the glyphs unchanged")).toEqual(true);
     expect(variationHtml.includes("A valid computed value can still leave the glyphs unchanged")).toEqual(true);
+  });
+
+  it("uses bundled test fonts and explicit support status for advanced font behavior", () => {
+    const synthesisHtml = [<FontSynthesisWeightDemo key="weight" />, <FontSynthesisStyleDemo key="style" />, <FontSynthesisSmallCapsDemo key="small-caps" />].map((demo) => renderToStaticMarkup(demo)).join("");
+    const emojiHtml = renderToStaticMarkup(<FontVariantEmojiDemo />);
+    const languageHtml = renderToStaticMarkup(<FontLanguageOverrideDemo />);
+    const paletteHtml = renderToStaticMarkup(<FontPaletteDemo />);
+
+    expect(synthesisHtml.includes("teacss-font-fixture-synthesis")).toEqual(true);
+    expect(synthesisHtml.includes('data-support-status="font-fixture"')).toEqual(true);
+    expect(synthesisHtml.includes('data-support-property="font-synthesis-style"')).toEqual(true);
+    expect(synthesisHtml.includes('data-support-value="oblique-only"')).toEqual(true);
+    expect(emojiHtml.includes("teacss-font-fixture-emoji")).toEqual(true);
+    expect(emojiHtml.includes("ℹ 🫨")).toEqual(true);
+    expect(languageHtml.includes("teacss-font-fixture-srb")).toEqual(true);
+    expect(languageHtml.includes('lang="ru"')).toEqual(true);
+    expect(languageHtml.includes("бгдпт")).toEqual(true);
+    expect(paletteHtml.includes("teacss-font-fixture-palette-glyph")).toEqual(true);
+    expect(paletteHtml.includes('data-support-property="font-palette"')).toEqual(true);
   });
 
   it("uses a proportional font for the tabular-number comparison", () => {

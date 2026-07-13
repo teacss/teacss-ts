@@ -1,0 +1,64 @@
+/* Deterministic, compact Storybook-only faces for advanced font-property examples. */
+@font-face {
+  font-family: "TeaCSS Synthesis Test";
+  src: url("./fixtures/NotoSans-Synthesis-subset.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "TeaCSS SRB Test";
+  src: url("./fixtures/NotoSans-Italic-SRB-subset.ttf") format("truetype");
+  font-style: italic;
+  font-weight: 400;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "TeaCSS Mono Emoji Test";
+  src: url("./fixtures/NotoEmoji-Regular_subset.ttf") format("truetype");
+  font-display: block;
+}
+
+@font-face {
+  font-family: "TeaCSS Color Emoji Test";
+  src: url("./fixtures/NotoColorEmoji-Regular_subset.ttf") format("truetype");
+  font-display: block;
+}
+
+@font-face {
+  font-family: "TeaCSS COLR Palette Test";
+  src: url("./fixtures/COLR-palettes-test-font.ttf") format("truetype");
+  font-display: block;
+}
+
+@font-palette-values --brand {
+  /* biome-ignore lint/a11y/useGenericFontNames: this descriptor must target the exact bundled color-font family. */
+  font-family: "TeaCSS COLR Palette Test";
+  override-colors:
+    3 #0f766e,
+    7 #f59e0b;
+}
+
+.teacss-font-fixture-synthesis {
+  font-family: "TeaCSS Synthesis Test", sans-serif;
+  font-size: 28px;
+}
+
+.teacss-font-fixture-srb {
+  font-family: "TeaCSS SRB Test", sans-serif;
+  font-size: 32px;
+  font-style: italic;
+}
+
+.teacss-font-fixture-emoji {
+  font-family: "TeaCSS Color Emoji Test", "TeaCSS Mono Emoji Test", sans-serif;
+  font-size: 32px;
+}
+
+.teacss-font-fixture-palette-glyph {
+  font-family: "TeaCSS COLR Palette Test", sans-serif;
+  font-size: 48px;
+  line-height: 1;
+}

@@ -2436,7 +2436,7 @@ Group order:
 | `font-family:cursive` | `font-family:cursive;` |
 | `font-family:fantasy` | `font-family:fantasy;` |
 | `font-family:system-ui` | `font-family:system-ui;` |
-| … | Storybook 展示剩余 7 条生成示例 |
+| … | Storybook 展示剩余 9 条生成示例 |
 
 ### font-size
 
@@ -2451,7 +2451,7 @@ Group order:
 | `font-size:7x` | `font-size:var(--font-size-7x);` |
 | `font-size:8x` | `font-size:var(--font-size-8x);` |
 | `font-size:9x` | `font-size:var(--font-size-9x);` |
-| … | Storybook 展示剩余 10 条生成示例 |
+| … | Storybook 展示剩余 16 条生成示例 |
 
 ### font-size-adjust
 
@@ -2462,6 +2462,7 @@ Group order:
 | `font-size-adjust:0.6` | `font-size-adjust:0.6;` |
 | `font-size-adjust:from-font` | `font-size-adjust:from-font;` |
 | `font-size-adjust:[ex-height_0.5]` | `font-size-adjust:ex-height 0.5;` |
+| `font-size-adjust:$adjust` | `font-size-adjust:var(--adjust);` |
 
 ### font-weight
 
@@ -2476,7 +2477,7 @@ Group order:
 | `font-weight:7x` | `font-weight:var(--font-weight-7x);` |
 | `font-weight:8x` | `font-weight:var(--font-weight-8x);` |
 | `font-weight:9x` | `font-weight:var(--font-weight-9x);` |
-| … | Storybook 展示剩余 4 条生成示例 |
+| … | Storybook 展示剩余 7 条生成示例 |
 
 ### font-style
 
@@ -2485,6 +2486,8 @@ Group order:
 | `font-style:normal` | `font-style:normal;` |
 | `font-style:italic` | `font-style:italic;` |
 | `font-style:oblique` | `font-style:oblique;` |
+| `font-style:[oblique_14deg]` | `font-style:oblique 14deg;` |
+| `font-style:$style` | `font-style:var(--style);` |
 
 ### font-stretch
 
@@ -2499,7 +2502,7 @@ Group order:
 | `font-stretch:expanded` | `font-stretch:expanded;` |
 | `font-stretch:extra-expanded` | `font-stretch:extra-expanded;` |
 | `font-stretch:ultra-expanded` | `font-stretch:ultra-expanded;` |
-| … | Storybook 展示剩余 5 条生成示例 |
+| … | Storybook 展示剩余 7 条生成示例 |
 
 ### font-smoothing
 
@@ -2520,6 +2523,8 @@ Group order:
 | `font-kerning:revert` | `font-kerning:revert;` |
 | `font-kerning:revert-layer` | `font-kerning:revert-layer;` |
 | `font-kerning:unset` | `font-kerning:unset;` |
+| `font-kerning:[auto]` | `font-kerning:auto;` |
+| … | Storybook 展示剩余 1 条生成示例 |
 
 ### font-optical-sizing
 
@@ -2532,6 +2537,8 @@ Group order:
 | `font-optical-sizing:revert` | `font-optical-sizing:revert;` |
 | `font-optical-sizing:revert-layer` | `font-optical-sizing:revert-layer;` |
 | `font-optical-sizing:unset` | `font-optical-sizing:unset;` |
+| `font-optical-sizing:[none]` | `font-optical-sizing:none;` |
+| `font-optical-sizing:$opticalSizing` | `font-optical-sizing:var(--opticalSizing);` |
 
 ### font-feature-settings
 
@@ -2541,6 +2548,7 @@ Group order:
 | `font-feature:["liga"_1]` | `font-feature-settings:"liga" 1;` |
 | `font-feature:["smcp"]` | `font-feature-settings:"smcp";` |
 | `font-feature:["tnum"]` | `font-feature-settings:"tnum";` |
+| `font-feature:$features` | `font-feature-settings:var(--features);` |
 
 ### font-variation-settings
 
@@ -2550,6 +2558,7 @@ Group order:
 | `font-variation:["wght"_700]` | `font-variation-settings:"wght" 700;` |
 | `font-variation:["wght"_300]` | `font-variation-settings:"wght" 300;` |
 | `font-variation:["opsz"_48]` | `font-variation-settings:"opsz" 48;` |
+| `font-variation:$axes` | `font-variation-settings:var(--axes);` |
 
 ### font-variant-numeric
 
@@ -2564,7 +2573,7 @@ Group order:
 | `font-variant-numeric:tabular-nums` | `font-variant-numeric:tabular-nums;` |
 | `font-variant-numeric:diagonal-fractions` | `font-variant-numeric:diagonal-fractions;` |
 | `font-variant-numeric:stacked-fractions` | `font-variant-numeric:stacked-fractions;` |
-| … | Storybook 展示剩余 5 条生成示例 |
+| … | Storybook 展示剩余 7 条生成示例 |
 
 ### font-variant-caps
 
@@ -2579,7 +2588,7 @@ Group order:
 | `font-variant-caps:titling-caps` | `font-variant-caps:titling-caps;` |
 | `font-variant-caps:inherit` | `font-variant-caps:inherit;` |
 | `font-variant-caps:initial` | `font-variant-caps:initial;` |
-| … | Storybook 展示剩余 3 条生成示例 |
+| … | Storybook 展示剩余 5 条生成示例 |
 
 ### font-variant-ligatures
 
@@ -2594,7 +2603,7 @@ Group order:
 | `font-variant-ligatures:historical-ligatures` | `font-variant-ligatures:historical-ligatures;` |
 | `font-variant-ligatures:no-historical-ligatures` | `font-variant-ligatures:no-historical-ligatures;` |
 | `font-variant-ligatures:contextual` | `font-variant-ligatures:contextual;` |
-| … | Storybook 展示剩余 6 条生成示例 |
+| … | Storybook 展示剩余 8 条生成示例 |
 
 ### font-variant-east-asian
 
@@ -2609,7 +2618,7 @@ Group order:
 | `font-variant-east-asian:traditional` | `font-variant-east-asian:traditional;` |
 | `font-variant-east-asian:full-width` | `font-variant-east-asian:full-width;` |
 | `font-variant-east-asian:proportional-width` | `font-variant-east-asian:proportional-width;` |
-| … | Storybook 展示剩余 6 条生成示例 |
+| … | Storybook 展示剩余 8 条生成示例 |
 
 ### font-variant-alternates
 
@@ -2623,6 +2632,7 @@ Group order:
 | `font-variant-alternates:revert-layer` | `font-variant-alternates:revert-layer;` |
 | `font-variant-alternates:unset` | `font-variant-alternates:unset;` |
 | `font-variant-alternates:[styleset(my-set)]` | `font-variant-alternates:styleset(my-set);` |
+| `font-variant-alternates:$alternates` | `font-variant-alternates:var(--alternates);` |
 
 ### font-variant-position
 
@@ -2636,6 +2646,8 @@ Group order:
 | `font-variant-position:revert` | `font-variant-position:revert;` |
 | `font-variant-position:revert-layer` | `font-variant-position:revert-layer;` |
 | `font-variant-position:unset` | `font-variant-position:unset;` |
+| `font-variant-position:[sub]` | `font-variant-position:sub;` |
+| … | Storybook 展示剩余 1 条生成示例 |
 
 ### font-variant-emoji
 
@@ -2650,6 +2662,7 @@ Group order:
 | `font-variant-emoji:revert` | `font-variant-emoji:revert;` |
 | `font-variant-emoji:revert-layer` | `font-variant-emoji:revert-layer;` |
 | `font-variant-emoji:unset` | `font-variant-emoji:unset;` |
+| … | Storybook 展示剩余 1 条生成示例 |
 
 ### font-synthesis-weight
 
@@ -2662,6 +2675,7 @@ Group order:
 | `font-synthesis-weight:revert` | `font-synthesis-weight:revert;` |
 | `font-synthesis-weight:revert-layer` | `font-synthesis-weight:revert-layer;` |
 | `font-synthesis-weight:unset` | `font-synthesis-weight:unset;` |
+| `font-synthesis-weight:$synthesisWeight` | `font-synthesis-weight:var(--synthesisWeight);` |
 
 ### font-synthesis-style
 
@@ -2675,6 +2689,7 @@ Group order:
 | `font-synthesis-style:revert` | `font-synthesis-style:revert;` |
 | `font-synthesis-style:revert-layer` | `font-synthesis-style:revert-layer;` |
 | `font-synthesis-style:unset` | `font-synthesis-style:unset;` |
+| `font-synthesis-style:$synthesisStyle` | `font-synthesis-style:var(--synthesisStyle);` |
 
 ### font-synthesis-small-caps
 
@@ -2687,6 +2702,7 @@ Group order:
 | `font-synthesis-small-caps:revert` | `font-synthesis-small-caps:revert;` |
 | `font-synthesis-small-caps:revert-layer` | `font-synthesis-small-caps:revert-layer;` |
 | `font-synthesis-small-caps:unset` | `font-synthesis-small-caps:unset;` |
+| `font-synthesis-small-caps:$synthesisSmallCaps` | `font-synthesis-small-caps:var(--synthesisSmallCaps);` |
 
 ### font-language-override
 

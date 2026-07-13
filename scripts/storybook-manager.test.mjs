@@ -11,6 +11,16 @@ describe("Storybook manager config", () => {
 });
 
 describe("Storybook preview config", () => {
+  it("ships bundled font licenses with the static Storybook artifact", () => {
+    const mainSource = readFileSync(".storybook/main.ts", "utf8");
+    const buildSource = readFileSync("scripts/build-docs.mjs", "utf8");
+
+    expect(mainSource).toContain('../stories/fonts/fixtures/licenses", to: "/font-fixture-licenses"');
+    expect(buildSource).toContain("storybook-static/font-fixture-licenses/NotoSans-OFL.txt");
+    expect(buildSource).toContain("storybook-static/font-fixture-licenses/NotoEmoji-OFL.txt");
+    expect(buildSource).toContain("storybook-static/font-fixture-licenses/WPT-LICENSE.md");
+  });
+
   it("places visual surface groups immediately before containments in the standard sidebar", () => {
     const source = readFileSync(".storybook/preview.tsx", "utf8");
 

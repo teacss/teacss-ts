@@ -24,7 +24,7 @@ import { createChunkMatcher } from "./chunk-matcher.mjs";
 // A complete build needs BOTH the manager (index.html) and the preview
 // (iframe.html) — iframe.html is written last, so requiring it guarantees we
 // never ship a truncated deploy where stories render blank.
-const REQUIRED = ["storybook-static/index.html", "storybook-static/iframe.html"];
+const REQUIRED = ["storybook-static/index.html", "storybook-static/iframe.html", "storybook-static/font-fixture-licenses/NotoSans-OFL.txt", "storybook-static/font-fixture-licenses/NotoEmoji-OFL.txt", "storybook-static/font-fixture-licenses/WPT-LICENSE.md"];
 const complete = () => REQUIRED.every((f) => existsSync(f));
 const DONE = "build completed successfully";
 

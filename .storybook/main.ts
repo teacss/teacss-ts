@@ -76,6 +76,8 @@ const legacyStoryRedirectScript = `
 const config: StorybookConfig = {
   stories: ["../stories/**/*.stories.@(js|jsx|mjs|ts|tsx)"],
 
+  staticDirs: [{ from: "../stories/fonts/fixtures/licenses", to: "/font-fixture-licenses" }],
+
   addons: ["@storybook/addon-themes"],
 
   experimental_indexers: experimentalIndexers,

@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { standardStory } from "../_vocab/standardStory";
+import "./fontFixtures.css";
 import {
   FontFamilyDemo,
   FontFeatureSettingsDemo,

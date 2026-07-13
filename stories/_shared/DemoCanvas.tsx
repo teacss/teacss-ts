@@ -90,7 +90,10 @@ export function CoreExamplesSection({ note = "Representative authored examples f
   return (
     <details open data-collapsible-reference="" data-examples-reference="open">
       <summary className={collapsibleSummaryClassName}>
-        <span className={collapsibleTitleClassName}>Core examples</span>
+        {/* biome-ignore lint/a11y/useSemanticElements: a native h3 cannot share this summary with the sibling note content. */}
+        <span role="heading" aria-level={3} className={collapsibleTitleClassName}>
+          Core examples
+        </span>
         <span className={collapsibleNoteClassName}>{note}</span>
       </summary>
       <div className={collapsibleBodyClassName} data-collapsible-body="" data-examples-reference-body="">
@@ -111,7 +114,10 @@ export function TokenReferenceSection({ note = "Complete list of theme tokens, C
   return (
     <details data-collapsible-reference="" data-token-reference="collapsed">
       <summary className={collapsibleSummaryClassName}>
-        <span className={collapsibleTitleClassName}>Token reference</span>
+        {/* biome-ignore lint/a11y/useSemanticElements: a native h3 cannot share this summary with the sibling note content. */}
+        <span role="heading" aria-level={3} className={collapsibleTitleClassName}>
+          Token reference
+        </span>
         <span className={collapsibleNoteClassName}>{note}</span>
       </summary>
       <div className={collapsibleBodyClassName} data-collapsible-body="" data-token-reference-body="">

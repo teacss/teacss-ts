@@ -4,23 +4,26 @@ import { demoSampleGridClassName } from "../_shared/DemoPrimitives";
 import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
 import { type RuleReferenceGroup, ruleFrameClassName } from "../_shared/RuleTokenGallery";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
-import { BrowserGatedCssNote } from "../_shared/SupportNotes";
-import { isGlobalKeywordValue, referenceRows, tokenValueFromClassName, withAdditionalRows } from "../_shared/tokenReferenceRows";
+import { BrowserGatedCssNote, CssSupportStatus, FontFixtureStatus, FontGatedNote } from "../_shared/SupportNotes";
+import { isGlobalKeywordValue, referenceRows, tokenValueFromClassName } from "../_shared/tokenReferenceRows";
 import tables from "../_vocab/tables.generated.json";
 
 type FontSampleRow = {
   className: string;
+  fixtureClass?: string;
+  lang?: string;
   sample: ReactNode;
   sampleClassName?: string;
+  support?: ReactNode;
 };
 
 const fontsTable = tables.fonts as GeneratedVocabTable;
 const fontSampleClassName = `${ruleFrameClassName} box-sizing:border min-w:[180px] max-w:full m:0 p:2x`;
 const fontSampleTokenClassName = "d:block m-b:1x text-color:teal-700 font-family:mono font-size:[12px] overflow-wrap:anywhere word-break:break-word";
-const fontCapabilityNoteClassName = "m-t:2x m-x:0 m-b:0 max-w:[680px] font-size:[13px] line-height:[1.5] text-color:[color-mix(in_oklab,currentColor_72%,transparent)]";
+const fontSampleStatusListClassName = "d:flex flex-wrap:wrap gap:1x m-b:1x";
 const numericComparisonClassName = "d:inline-grid gap:[2px] min-w:[8ch] text-align:right font-family:serif font-size:[22px] line-height:[1.15]";
 const generatedFontCssKeywordSourceHint =
-  "font-feature:normal font-stretch:ultra-condensed font-stretch:extra-condensed font-stretch:semi-condensed font-stretch:semi-expanded font-stretch:extra-expanded font-stretch:ultra-expanded font-variant-caps:normal font-variant-caps:petite-caps font-variant-caps:all-petite-caps font-variant-caps:unicase font-variant-east-asian:normal font-variant-east-asian:jis78 font-variant-east-asian:jis90 font-variant-east-asian:jis04 font-variant-east-asian:simplified font-variant-east-asian:proportional-width font-variant-emoji:normal font-variant-ligatures:normal font-variant-ligatures:no-common-ligatures font-variant-ligatures:discretionary-ligatures font-variant-ligatures:no-discretionary-ligatures font-variant-ligatures:historical-ligatures font-variant-ligatures:no-historical-ligatures font-variant-ligatures:contextual font-variant-numeric:normal-nums font-variant-numeric:ordinal-nums font-variant-numeric:proportional-nums font-variant-numeric:stacked-fractions";
+  "font-feature:normal font-stretch:ultra-condensed font-stretch:extra-condensed font-stretch:semi-condensed font-stretch:semi-expanded font-stretch:extra-expanded font-stretch:ultra-expanded font-variant-caps:normal font-variant-caps:petite-caps font-variant-caps:all-petite-caps font-variant-caps:unicase font-variant-east-asian:normal font-variant-east-asian:jis78 font-variant-east-asian:jis83 font-variant-east-asian:jis90 font-variant-east-asian:jis04 font-variant-east-asian:simplified font-variant-east-asian:proportional-width font-variant-emoji:normal font-variant-ligatures:normal font-variant-ligatures:no-common-ligatures font-variant-ligatures:discretionary-ligatures font-variant-ligatures:no-discretionary-ligatures font-variant-ligatures:historical-ligatures font-variant-ligatures:no-historical-ligatures font-variant-ligatures:contextual font-variant-numeric:normal-nums font-variant-numeric:ordinal-nums font-variant-numeric:lining-nums font-variant-numeric:proportional-nums font-variant-numeric:stacked-fractions";
 
 function fontSizeGuidance(value: string) {
   if (/^[1-9]x$/.test(value)) return `Uses TeaCSS type scale step ${value}; larger steps create stronger text hierarchy.`;
@@ -194,10 +197,15 @@ function fontPaletteGuidance(value: string) {
 }
 
 function FontCapabilityNote({ children }: { children: ReactNode }) {
+  return <FontGatedNote>Font-gated result: {children} A valid computed value can still leave the glyphs unchanged.</FontGatedNote>;
+}
+
+function FixtureSupport({ property, value }: { property: string; value: string }) {
   return (
-    <p data-support="font-gated" className={fontCapabilityNoteClassName}>
-      Font-gated result: {children} A valid computed value can still leave the glyphs unchanged.
-    </p>
+    <>
+      <CssSupportStatus property={property} value={value} />
+      <FontFixtureStatus />
+    </>
   );
 }
 
@@ -212,8 +220,9 @@ function NumericComparison() {
 
 function FontSample({ row }: { row: FontSampleRow }) {
   return (
-    <p data-font-sample={row.className} className={`${row.sampleClassName ?? row.className} ${fontSampleClassName}`}>
+    <p lang={row.lang} data-font-sample={row.className} className={`${row.fixtureClass ?? ""} ${row.sampleClassName ?? row.className} ${fontSampleClassName}`}>
       <code className={fontSampleTokenClassName}>{row.className}</code>
+      {row.support ? <span className={fontSampleStatusListClassName}>{row.support}</span> : null}
       {row.sample}
     </p>
   );
@@ -229,56 +238,44 @@ function themeFontSamples(property: string, sample: (row: GeneratedGuidanceRow) 
     .map((row) => ({ className: row.className, sample: sample(row) }));
 }
 
-function supportedFontRow(className: string, css: string, guidance: ReactNode): GeneratedGuidanceRow {
-  return {
-    className,
-    css,
-    guidance,
-    value: tokenValueFromClassName(className),
-  };
-}
-
-const additionalFontSupportedRows: Record<string, readonly GeneratedGuidanceRow[]> = {
-  "font-family": [supportedFontRow("font-family:[Inter]", "font-family:Inter;", "Uses bracket syntax for an exact font family name."), supportedFontRow("font-family:$family", "font-family:var(--family);", "Reads the font family from a CSS variable.")],
-  "font-size": [
-    supportedFontRow("font-size:20px", "font-size:20px;", "Uses a direct pixel font size."),
-    supportedFontRow("font-size:2rem", "font-size:2rem;", "Uses a root-relative font size."),
-    supportedFontRow("font-size:1.5em", "font-size:1.5em;", "Uses a parent-relative font size."),
-    supportedFontRow("font-size:50%", "font-size:50%;", "Uses a percentage of the parent font size."),
-    supportedFontRow("font-size:[20px]", "font-size:20px;", "Uses bracket syntax for an exact font-size value."),
-    supportedFontRow("font-size:$size", "font-size:var(--size);", "Reads font size from a CSS variable."),
-  ],
-  "font-weight": [
-    supportedFontRow("font-weight:600", "font-weight:600;", "Uses a direct numeric font weight."),
-    supportedFontRow("font-weight:[350]", "font-weight:350;", "Uses bracket syntax for an exact variable-font weight."),
-    supportedFontRow("font-weight:$weight", "font-weight:var(--weight);", "Reads font weight from a CSS variable."),
-  ],
-  "font-style": [supportedFontRow("font-style:[oblique_14deg]", "font-style:oblique 14deg;", "Uses an exact oblique angle."), supportedFontRow("font-style:$style", "font-style:var(--style);", "Reads font style from a CSS variable.")],
-  "font-stretch": [supportedFontRow("font-stretch:[75%]", "font-stretch:75%;", "Uses an exact percentage width face."), supportedFontRow("font-stretch:$stretch", "font-stretch:var(--stretch);", "Reads font stretch from a CSS variable.")],
-  "font-kerning": [supportedFontRow("font-kerning:[auto]", "font-kerning:auto;", "Uses bracket syntax for an exact kerning value."), supportedFontRow("font-kerning:$kerning", "font-kerning:var(--kerning);", "Reads kerning behavior from a CSS variable.")],
-  "font-optical-sizing": [supportedFontRow("font-optical-sizing:[none]", "font-optical-sizing:none;", "Uses bracket syntax for an exact optical-sizing value."), supportedFontRow("font-optical-sizing:$opticalSizing", "font-optical-sizing:var(--opticalSizing);", "Reads optical sizing from a CSS variable.")],
-  "font-feature-settings": [supportedFontRow("font-feature:$features", "font-feature-settings:var(--features);", "Reads the OpenType feature list from a CSS variable.")],
-  "font-variation-settings": [supportedFontRow("font-variation:$axes", "font-variation-settings:var(--axes);", "Reads variable-font axis settings from a CSS variable.")],
-  "font-variant-numeric": [
-    supportedFontRow("font-variant-numeric:[lining-nums_tabular-nums]", "font-variant-numeric:lining-nums tabular-nums;", "Combines multiple numeric OpenType features."),
-    supportedFontRow("font-variant-numeric:$numeric", "font-variant-numeric:var(--numeric);", "Reads numeric variant features from a CSS variable."),
-  ],
-  "font-variant-caps": [supportedFontRow("font-variant-caps:[all-small-caps]", "font-variant-caps:all-small-caps;", "Uses bracket syntax for an exact caps variant."), supportedFontRow("font-variant-caps:$caps", "font-variant-caps:var(--caps);", "Reads the caps variant from a CSS variable.")],
-  "font-variant-ligatures": [
-    supportedFontRow("font-variant-ligatures:[common-ligatures_no-contextual]", "font-variant-ligatures:common-ligatures no-contextual;", "Combines multiple ligature controls."),
-    supportedFontRow("font-variant-ligatures:$ligatures", "font-variant-ligatures:var(--ligatures);", "Reads ligature controls from a CSS variable."),
-  ],
-  "font-variant-east-asian": [
-    supportedFontRow("font-variant-east-asian:[jis83_full-width]", "font-variant-east-asian:jis83 full-width;", "Combines an East Asian glyph standard and width form."),
-    supportedFontRow("font-variant-east-asian:$eastAsian", "font-variant-east-asian:var(--eastAsian);", "Reads East Asian font variants from a CSS variable."),
-  ],
-  "font-variant-alternates": [supportedFontRow("font-variant-alternates:$alternates", "font-variant-alternates:var(--alternates);", "Reads alternate glyph functions from a CSS variable.")],
-  "font-variant-position": [supportedFontRow("font-variant-position:[sub]", "font-variant-position:sub;", "Uses bracket syntax for an exact position variant."), supportedFontRow("font-variant-position:$position", "font-variant-position:var(--position);", "Reads the position variant from a CSS variable.")],
-  "font-variant-emoji": [supportedFontRow("font-variant-emoji:$emoji", "font-variant-emoji:var(--emoji);", "Reads emoji presentation from a CSS variable.")],
-  "font-synthesis-weight": [supportedFontRow("font-synthesis-weight:$synthesisWeight", "font-synthesis-weight:var(--synthesisWeight);", "Reads weight synthesis behavior from a CSS variable.")],
-  "font-synthesis-style": [supportedFontRow("font-synthesis-style:$synthesisStyle", "font-synthesis-style:var(--synthesisStyle);", "Reads style synthesis behavior from a CSS variable.")],
-  "font-synthesis-small-caps": [supportedFontRow("font-synthesis-small-caps:$synthesisSmallCaps", "font-synthesis-small-caps:var(--synthesisSmallCaps);", "Reads small-caps synthesis behavior from a CSS variable.")],
-  "font-size-adjust": [supportedFontRow("font-size-adjust:$adjust", "font-size-adjust:var(--adjust);", "Reads font-size adjustment from a CSS variable.")],
+const supportedFontGuidance: Record<string, ReactNode> = {
+  "font-family:[Inter]": "Uses bracket syntax for an exact font family name.",
+  "font-family:$family": "Reads the font family from a CSS variable.",
+  "font-size:20px": "Uses a direct pixel font size.",
+  "font-size:2rem": "Uses a root-relative font size.",
+  "font-size:1.5em": "Uses a parent-relative font size.",
+  "font-size:50%": "Uses a percentage of the parent font size.",
+  "font-size:[20px]": "Uses bracket syntax for an exact font-size value.",
+  "font-size:$size": "Reads font size from a CSS variable.",
+  "font-weight:600": "Uses a direct numeric font weight.",
+  "font-weight:[350]": "Uses bracket syntax for an exact variable-font weight.",
+  "font-weight:$weight": "Reads font weight from a CSS variable.",
+  "font-style:[oblique_14deg]": "Uses an exact oblique angle.",
+  "font-style:$style": "Reads font style from a CSS variable.",
+  "font-stretch:[75%]": "Uses an exact percentage width face.",
+  "font-stretch:$stretch": "Reads font stretch from a CSS variable.",
+  "font-kerning:[auto]": "Uses bracket syntax for an exact kerning value.",
+  "font-kerning:$kerning": "Reads kerning behavior from a CSS variable.",
+  "font-optical-sizing:[none]": "Uses bracket syntax for an exact optical-sizing value.",
+  "font-optical-sizing:$opticalSizing": "Reads optical sizing from a CSS variable.",
+  "font-feature:$features": "Reads the OpenType feature list from a CSS variable.",
+  "font-variation:$axes": "Reads variable-font axis settings from a CSS variable.",
+  "font-variant-numeric:[lining-nums_tabular-nums]": "Combines multiple numeric OpenType features.",
+  "font-variant-numeric:$numeric": "Reads numeric variant features from a CSS variable.",
+  "font-variant-caps:[all-small-caps]": "Uses bracket syntax for an exact caps variant.",
+  "font-variant-caps:$caps": "Reads the caps variant from a CSS variable.",
+  "font-variant-ligatures:[common-ligatures_no-contextual]": "Combines multiple ligature controls.",
+  "font-variant-ligatures:$ligatures": "Reads ligature controls from a CSS variable.",
+  "font-variant-east-asian:[jis83_full-width]": "Combines an East Asian glyph standard and width form.",
+  "font-variant-east-asian:$eastAsian": "Reads East Asian font variants from a CSS variable.",
+  "font-variant-alternates:$alternates": "Reads alternate glyph functions from a CSS variable.",
+  "font-variant-position:[sub]": "Uses bracket syntax for an exact position variant.",
+  "font-variant-position:$position": "Reads the position variant from a CSS variable.",
+  "font-variant-emoji:$emoji": "Reads emoji presentation from a CSS variable.",
+  "font-synthesis-weight:$synthesisWeight": "Reads weight synthesis behavior from a CSS variable.",
+  "font-synthesis-style:$synthesisStyle": "Reads style synthesis behavior from a CSS variable.",
+  "font-synthesis-small-caps:$synthesisSmallCaps": "Reads small-caps synthesis behavior from a CSS variable.",
+  "font-size-adjust:$adjust": "Reads font-size adjustment from a CSS variable.",
 };
 
 function isSupportedFontValue(value: string) {
@@ -323,7 +320,7 @@ function completeFontExampleGroups(property: string, note: ReactNode, samples: r
 }
 
 function FontTokenReference({ property, guidance, title }: { property: string; guidance: (value: string, className: string) => ReactNode; title: string }) {
-  const rows = withAdditionalRows(rowsForGeneratedGuidance(fontsTable, property, guidance), additionalFontSupportedRows[property]);
+  const rows = rowsForGeneratedGuidance(fontsTable, property, (value, className) => supportedFontGuidance[className] ?? guidance(value, className));
   const themeRows = rows.filter((row) => isThemeFontRow(row));
   const supportedRows = rows.filter((row) => isSupportedFontForm(row));
   const globalRows = rows.filter((row) => isGlobalKeywordValue(row.value));
@@ -580,8 +577,20 @@ export function FontFeatureSettingsDemo() {
 
 export function FontSynthesisWeightDemo() {
   const samples: FontSampleRow[] = [
-    { className: "font-synthesis-weight:auto", sample: "synthetic bold may be used", sampleClassName: "font-synthesis-weight:auto font-weight:700" },
-    { className: "font-synthesis-weight:none", sample: "synthetic bold is blocked", sampleClassName: "font-synthesis-weight:none font-weight:700" },
+    {
+      className: "font-synthesis-weight:auto",
+      fixtureClass: "teacss-font-fixture-synthesis",
+      sample: "Synthesis sample",
+      sampleClassName: "font-synthesis-weight:auto font-weight:700",
+      support: <FixtureSupport property="font-synthesis-weight" value="auto" />,
+    },
+    {
+      className: "font-synthesis-weight:none",
+      fixtureClass: "teacss-font-fixture-synthesis",
+      sample: "Synthesis sample",
+      sampleClassName: "font-synthesis-weight:none font-weight:700",
+      support: <FixtureSupport property="font-synthesis-weight" value="none" />,
+    },
   ];
   return (
     <FontGuidedDemo
@@ -589,7 +598,7 @@ export function FontSynthesisWeightDemo() {
       intro="Font synthesis weight controls only synthetic bold face creation."
       property="font-synthesis-weight"
       label="font-synthesis-weight:"
-      note="Use the longhand when bold synthesis should differ from italic or small-caps synthesis."
+      note="A bundled regular-only test face makes the auto and none behavior directly comparable."
       guidance={(value) => fontSynthesisLonghandGuidance("font-synthesis-weight", value)}
       samples={samples}
     />
@@ -598,9 +607,27 @@ export function FontSynthesisWeightDemo() {
 
 export function FontSynthesisStyleDemo() {
   const samples: FontSampleRow[] = [
-    { className: "font-synthesis-style:auto", sample: "synthetic italic or oblique may be used", sampleClassName: "font-synthesis-style:auto font-style:italic" },
-    { className: "font-synthesis-style:oblique-only", sample: "only synthetic oblique may be used", sampleClassName: "font-synthesis-style:oblique-only font-style:oblique" },
-    { className: "font-synthesis-style:none", sample: "synthetic slanting is blocked", sampleClassName: "font-synthesis-style:none font-style:italic" },
+    {
+      className: "font-synthesis-style:auto",
+      fixtureClass: "teacss-font-fixture-synthesis",
+      sample: "Synthesis sample",
+      sampleClassName: "font-synthesis-style:auto font-style:italic",
+      support: <FixtureSupport property="font-synthesis-style" value="auto" />,
+    },
+    {
+      className: "font-synthesis-style:oblique-only",
+      fixtureClass: "teacss-font-fixture-synthesis",
+      sample: "Synthesis sample",
+      sampleClassName: "font-synthesis-style:oblique-only font-style:oblique",
+      support: <FixtureSupport property="font-synthesis-style" value="oblique-only" />,
+    },
+    {
+      className: "font-synthesis-style:none",
+      fixtureClass: "teacss-font-fixture-synthesis",
+      sample: "Synthesis sample",
+      sampleClassName: "font-synthesis-style:none font-style:italic",
+      support: <FixtureSupport property="font-synthesis-style" value="none" />,
+    },
   ];
   return (
     <FontGuidedDemo
@@ -608,7 +635,7 @@ export function FontSynthesisStyleDemo() {
       intro="Font synthesis style controls whether the browser may fake italic or oblique faces."
       property="font-synthesis-style"
       label="font-synthesis-style:"
-      note="Use oblique-only when fake oblique is acceptable but fake italic is not."
+      note="A bundled upright-only test face makes synthetic slanting visible when the current browser supports each value."
       guidance={(value) => fontSynthesisLonghandGuidance("font-synthesis-style", value)}
       samples={samples}
     >
@@ -619,8 +646,20 @@ export function FontSynthesisStyleDemo() {
 
 export function FontSynthesisSmallCapsDemo() {
   const samples: FontSampleRow[] = [
-    { className: "font-synthesis-small-caps:auto", sample: "small caps may be synthesized", sampleClassName: "font-synthesis-small-caps:auto font-variant-caps:small-caps" },
-    { className: "font-synthesis-small-caps:none", sample: "synthetic small caps are blocked", sampleClassName: "font-synthesis-small-caps:none font-variant-caps:small-caps" },
+    {
+      className: "font-synthesis-small-caps:auto",
+      fixtureClass: "teacss-font-fixture-synthesis",
+      sample: "Synthesis sample",
+      sampleClassName: "font-synthesis-small-caps:auto font-variant-caps:small-caps",
+      support: <FixtureSupport property="font-synthesis-small-caps" value="auto" />,
+    },
+    {
+      className: "font-synthesis-small-caps:none",
+      fixtureClass: "teacss-font-fixture-synthesis",
+      sample: "Synthesis sample",
+      sampleClassName: "font-synthesis-small-caps:none font-variant-caps:small-caps",
+      support: <FixtureSupport property="font-synthesis-small-caps" value="none" />,
+    },
   ];
   return (
     <FontGuidedDemo
@@ -628,7 +667,7 @@ export function FontSynthesisSmallCapsDemo() {
       intro="Font synthesis small caps controls whether missing small-cap glyphs may be faked."
       property="font-synthesis-small-caps"
       label="font-synthesis-small-caps:"
-      note="Use it when true small-cap typography matters."
+      note="The bundled test face has no small-cap glyphs, so auto and none expose synthesis behavior instead of a real smcp feature."
       guidance={(value) => fontSynthesisLonghandGuidance("font-synthesis-small-caps", value)}
       samples={samples}
     />
@@ -722,9 +761,9 @@ export function FontVariantPositionDemo() {
 
 export function FontVariantEmojiDemo() {
   const samples: FontSampleRow[] = [
-    { className: "font-variant-emoji:text", sample: "text presentation: * # 0 1" },
-    { className: "font-variant-emoji:emoji", sample: "emoji presentation: * # 0 1" },
-    { className: "font-variant-emoji:unicode", sample: "unicode presentation defaults" },
+    { className: "font-variant-emoji:text", fixtureClass: "teacss-font-fixture-emoji", sample: "ℹ 🫨", sampleClassName: "font-variant-emoji:text", support: <FixtureSupport property="font-variant-emoji" value="text" /> },
+    { className: "font-variant-emoji:emoji", fixtureClass: "teacss-font-fixture-emoji", sample: "ℹ 🫨", sampleClassName: "font-variant-emoji:emoji", support: <FixtureSupport property="font-variant-emoji" value="emoji" /> },
+    { className: "font-variant-emoji:unicode", fixtureClass: "teacss-font-fixture-emoji", sample: "ℹ 🫨", sampleClassName: "font-variant-emoji:unicode", support: <FixtureSupport property="font-variant-emoji" value="unicode" /> },
   ];
   return (
     <FontGuidedDemo
@@ -732,7 +771,7 @@ export function FontVariantEmojiDemo() {
       intro="Font variant emoji chooses text, emoji, or Unicode-default presentation for emoji-capable code points."
       property="font-variant-emoji"
       label="font-variant-emoji:"
-      note="Use it when symbols should stay monochrome text or become colorful emoji consistently."
+      note="Bundled monochrome and color emoji subsets cover a text-default and an emoji-default code point, so each presentation mode can be compared directly."
       guidance={fontVariantEmojiGuidance}
       samples={samples}
     />
@@ -801,8 +840,22 @@ export function FontSizeAdjustDemo() {
 
 export function FontLanguageOverrideDemo() {
   const samples: FontSampleRow[] = [
-    { className: "font-language-override:normal", sample: "language follows the element" },
-    { className: 'font-language-override:["SRB"]', sample: "OpenType language system SRB" },
+    {
+      className: "font-language-override:normal",
+      fixtureClass: "teacss-font-fixture-srb",
+      lang: "ru",
+      sample: "бгдпт",
+      sampleClassName: "font-language-override:normal",
+      support: <FixtureSupport property="font-language-override" value="normal" />,
+    },
+    {
+      className: 'font-language-override:["SRB"]',
+      fixtureClass: "teacss-font-fixture-srb",
+      lang: "ru",
+      sample: "бгдпт",
+      sampleClassName: 'font-language-override:["SRB"]',
+      support: <FixtureSupport property="font-language-override" value='"SRB"' />,
+    },
   ];
   return (
     <FontGuidedDemo
@@ -810,7 +863,7 @@ export function FontLanguageOverrideDemo() {
       intro="Font language override changes which OpenType language system a font uses for glyph substitution."
       property="font-language-override"
       label="font-language-override:"
-      note="Use it only when the document language is correct but the chosen font needs a different supported language-system tag."
+      note="Both rows are Russian-language italic text; the bundled font exposes distinct Serbian locl forms when SRB overrides that language."
       guidance={fontLanguageOverrideGuidance}
       samples={samples}
     />
@@ -819,10 +872,10 @@ export function FontLanguageOverrideDemo() {
 
 export function FontPaletteDemo() {
   const samples: FontSampleRow[] = [
-    { className: "font-palette:normal", sample: "default color-font palette" },
-    { className: "font-palette:light", sample: "palette for light backgrounds" },
-    { className: "font-palette:dark", sample: "palette for dark backgrounds" },
-    { className: "font-palette:[--brand]", sample: "named brand palette" },
+    { className: "font-palette:normal", fixtureClass: "teacss-font-fixture-palette-glyph", sample: "A", sampleClassName: "font-palette:normal", support: <FixtureSupport property="font-palette" value="normal" /> },
+    { className: "font-palette:light", fixtureClass: "teacss-font-fixture-palette-glyph", sample: "A", sampleClassName: "font-palette:light", support: <FixtureSupport property="font-palette" value="light" /> },
+    { className: "font-palette:dark", fixtureClass: "teacss-font-fixture-palette-glyph", sample: "A", sampleClassName: "font-palette:dark", support: <FixtureSupport property="font-palette" value="dark" /> },
+    { className: "font-palette:[--brand]", fixtureClass: "teacss-font-fixture-palette-glyph", sample: "A", sampleClassName: "font-palette:[--brand]", support: <FixtureSupport property="font-palette" value="--brand" /> },
   ];
-  return <FontGuidedDemo title="font-palette" intro="Font palette selects a color palette from a color font." property="font-palette" label="font-palette:" note="The visible result depends on using a color font that exposes palettes." guidance={fontPaletteGuidance} samples={samples} />;
+  return <FontGuidedDemo title="font-palette" intro="Font palette selects a color palette from a color font." property="font-palette" label="font-palette:" note="A bundled COLR test font exposes default, light, dark, and named palettes for a direct comparison." guidance={fontPaletteGuidance} samples={samples} />;
 }
