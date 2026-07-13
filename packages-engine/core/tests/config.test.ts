@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { resolveConfig } from "@teacss/core";
+import { type Preset, type Rule, resolveConfig } from "@teacss/core";
 
 describe("resolveConfig content", () => {
   it("keeps filesystem and inline content when pipeline extraction is disabled", async () => {
@@ -49,5 +49,25 @@ describe("resolveConfig content", () => {
       filesystem: ["preset/**/*", "src/**/*"],
       inline: ["preset-token", "user-token"],
     });
+  });
+});
+
+describe("resolveConfig input isolation", () => {
+  it("does not write indexes or preset metadata into caller-owned rules", async () => {
+    const rule: Rule = ["token", { color: "red" }];
+    const preset: Preset = { name: "isolated", prefix: "x-", layer: "components", rules: [rule] };
+
+    const config = await resolveConfig({ presets: [preset] });
+
+    expect(rule).toEqual(["token", { color: "red" }]);
+    expect(config.rules[0][2]).toEqual({ prefix: ["x-"], layer: "components", __index: 0 });
+  });
+
+  it("reads only own autocomplete shorthand keys", async () => {
+    const shorthands = Object.assign(Object.create({ inherited: "bad" }), { own: "good" });
+
+    const config = await resolveConfig({ autocomplete: { shorthands } });
+
+    expect(config.autocomplete.shorthands).toEqual({ own: "good" });
   });
 });

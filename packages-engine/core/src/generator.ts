@@ -529,9 +529,9 @@ class TeacssGeneratorInternal<Theme extends object = object> {
             entries,
             selector: selector || input.selector,
             parent: parents[0] || input.parent,
-            parentOrder: parents[1] || input.parentOrder,
+            parentOrder: parents[1] ?? input.parentOrder,
             layer: v.layer || input.layer,
-            sort: v.sort || input.sort,
+            sort: v.sort ?? input.sort,
           },
           previous,
         );
@@ -934,16 +934,25 @@ class TeacssGeneratorInternal<Theme extends object = object> {
   }
 
   isBlocked(raw: string): boolean {
-    return !raw || this.config.blocklist.map((e) => (Array.isArray(e) ? e[0] : e)).some((e) => (typeof e === "function" ? e(raw) : isString(e) ? e === raw : e.test(raw)));
+    return !raw || this.config.blocklist.map((e) => (Array.isArray(e) ? e[0] : e)).some((e) => this.matchesBlocklist(e, raw));
   }
 
   getBlocked(raw: string): [BlocklistValue, BlocklistMeta | undefined] | undefined {
     const rule = this.config.blocklist.find((e) => {
       const v = Array.isArray(e) ? e[0] : e;
-      return typeof v === "function" ? v(raw) : isString(v) ? v === raw : v.test(raw);
+      return this.matchesBlocklist(v, raw);
     });
 
     return rule ? (Array.isArray(rule) ? rule : [rule, undefined]) : undefined;
+  }
+
+  private matchesBlocklist(value: BlocklistValue, raw: string): boolean {
+    if (typeof value === "function") return !!value(raw);
+    if (isString(value)) return value === raw;
+    value.lastIndex = 0;
+    const matched = value.test(raw);
+    value.lastIndex = 0;
+    return matched;
   }
 }
 
@@ -964,7 +973,10 @@ export async function createGenerator<Theme extends object = object>(config?: Us
 
 export const regexScopePlaceholder = /\s\$\$\s+/g;
 export function hasScopePlaceholder(css: string) {
-  return regexScopePlaceholder.test(css);
+  regexScopePlaceholder.lastIndex = 0;
+  const matched = regexScopePlaceholder.test(css);
+  regexScopePlaceholder.lastIndex = 0;
+  return matched;
 }
 
 function applyScope(css: string, scope?: string) {

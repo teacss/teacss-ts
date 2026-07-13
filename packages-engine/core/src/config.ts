@@ -10,6 +10,12 @@ export function resolveShortcuts<Theme extends object = object>(shortcuts: UserS
   });
 }
 
+function cloneEntry<T extends Rule<any> | Shortcut<any>>(entry: T): T {
+  const cloned: unknown[] = [entry[0], entry[1]];
+  if (entry[2] !== undefined) cloned[2] = { ...entry[2] };
+  return cloned as unknown as T;
+}
+
 const __RESOLVED = "_tea_resolved";
 
 /**
@@ -26,8 +32,9 @@ export async function resolvePreset<Theme extends object = object>(presetInput: 
     enumerable: false,
   });
 
-  const shortcuts = preset.shortcuts ? resolveShortcuts(preset.shortcuts) : undefined;
+  const shortcuts = preset.shortcuts ? resolveShortcuts(preset.shortcuts).map(cloneEntry) : undefined;
   preset.shortcuts = shortcuts as any;
+  preset.rules = preset.rules?.map(cloneEntry);
 
   if (preset.prefix || preset.layer) {
     const apply = (i: Rule<Theme> | Shortcut) => {
@@ -125,7 +132,7 @@ export async function resolveConfig<Theme extends object = object>(userConfig: U
 
   extractors.sort((a, b) => (a.order || 0) - (b.order || 0));
 
-  const rules = getMerged("rules");
+  const rules = getMerged("rules").map(cloneEntry);
   const rulesSize = rules.length;
   const rulesStaticMap: ResolvedConfig<Theme>["rulesStaticMap"] = {};
   const rulesDynamic: ResolvedConfig<Theme>["rulesDynamic"] = [];
@@ -230,7 +237,7 @@ function mergeThemes<Theme extends object = object>(themes: (Theme | undefined)[
 function mergeAutocompleteShorthands(shorthands: Record<string, string | string[]>[]) {
   return shorthands.reduce<Record<string, string>>((a, b) => {
     const rs: Record<string, string> = {};
-    for (const key in b) {
+    for (const key of Object.keys(b)) {
       const value = b[key];
       if (Array.isArray(value)) rs[key] = `(${value.join("|")})`;
       else rs[key] = value;
