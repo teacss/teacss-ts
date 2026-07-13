@@ -1434,24 +1434,60 @@ export function OutlineDemo() {
 }
 
 export function BorderImageSourceDemo() {
+  const sampleStyle = {
+    ...box,
+    boxSizing: "border-box",
+    display: "grid",
+    placeItems: "center",
+    width: 240,
+    height: 104,
+    borderWidth: 14,
+    borderStyle: "solid",
+    borderColor: "#64748b",
+    borderImageSlice: 1,
+  } as const;
+
+  function SourceSample({ className, source, children }: { className: string; source: "gradient" | "none"; children: ReactNode }) {
+    const previewStyle = source === "gradient" ? { background: "linear-gradient(red, blue)" } : { border: "1px dashed currentColor", background: "color-mix(in oklab, currentColor 3%, transparent)" };
+
+    return (
+      <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 20, padding: 20, background: "color-mix(in oklab, currentColor 4%, transparent)", borderRadius: 8 }}>
+        <div style={{ display: "grid", gap: 8, justifyItems: "center" }}>
+          <div style={{ display: "grid", placeItems: "center", width: 120, height: 64, borderRadius: 4, ...previewStyle }}>{source === "none" ? "none" : null}</div>
+          <span style={{ fontSize: 12, opacity: 0.7 }}>border-image-source</span>
+        </div>
+        <span aria-hidden="true" style={{ fontSize: 24, opacity: 0.5 }}>
+          →
+        </span>
+        <div style={{ display: "grid", gap: 8, justifyItems: "center" }}>
+          <div className={className} style={sampleStyle} data-border-image-source-box="">
+            {children}
+          </div>
+          <span style={{ fontSize: 12, opacity: 0.7 }}>Same border box · slice:1</span>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <BorderCanvas
       title="border-image-source"
       intro="Picks the image (or gradient) used to paint the border."
       property="border-image-source"
       label="border-image-source:"
-      note="The source can be none, inherited, or a bracketed CSS image such as url(...) or linear-gradient(...). A slice value is needed before it paints."
+      note="Both samples keep the same border box and slice value. Only border-image-source changes: an image paints the border, while none leaves the ordinary border color."
+      exampleTitleForSection={(label) => label}
     >
-      <DemoSection label="border-image-source:[linear-gradient(red,blue)]" note="A gradient becomes the border-image source; pair with slice/width to paint it.">
-        <div className="border-image-source:[linear-gradient(red,blue)]" style={{ ...box, borderWidth: 8, borderStyle: "solid", borderImageSlice: 1 }}>
-          gradient border
-        </div>
+      <DemoSection label="border-image-source:[linear-gradient(red,blue)]" note="The gradient preview becomes the painted border because border-image-slice is already set to 1.">
+        <SourceSample className="border-image-source:[linear-gradient(red,blue)]" source="gradient">
+          gradient source paints border
+        </SourceSample>
       </DemoSection>
 
-      <DemoSection label="border-image-source:none" note="Clears the source, falling back to the plain border color.">
-        <div className="border-image-source:none" style={{ ...box, borderWidth: 8, borderStyle: "solid", borderColor: "#0f766e" }}>
-          no image
-        </div>
+      <DemoSection label="border-image-source:none" note="With no border image, the same box shows its ordinary solid border-color instead.">
+        <SourceSample className="border-image-source:none" source="none">
+          ordinary border-color remains
+        </SourceSample>
       </DemoSection>
     </BorderCanvas>
   );

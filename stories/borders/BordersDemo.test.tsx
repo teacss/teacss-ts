@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { BorderColorDemo, BorderDemo, BorderImageOutsetDemo, BorderImageSliceDemo, BorderImageWidthDemo, BorderRadiusDemo, BorderStyleDemo, BorderWidthDemo, CornerDemo, CornerShapeDemo, OutlineColorDemo, OutlineDemo, OutlineOffsetDemo, OutlineStyleDemo, OutlineWidthDemo } from "./BordersDemo";
+import { BorderColorDemo, BorderDemo, BorderImageOutsetDemo, BorderImageSliceDemo, BorderImageSourceDemo, BorderImageWidthDemo, BorderRadiusDemo, BorderStyleDemo, BorderWidthDemo, CornerDemo, CornerShapeDemo, OutlineColorDemo, OutlineDemo, OutlineOffsetDemo, OutlineStyleDemo, OutlineWidthDemo } from "./BordersDemo";
 
 function countOccurrences(source: string, needle: string) {
   return source.split(needle).length - 1;
@@ -49,6 +49,15 @@ describe("BorderRadiusDemo", () => {
 });
 
 describe("Border demos", () => {
+  it("compares border-image sources with identical border composition", () => {
+    const html = renderToStaticMarkup(<BorderImageSourceDemo />);
+
+    expect(html.includes(">border-image-source:[linear-gradient(red,blue)]</h4>")).toEqual(true);
+    expect(html.includes(">border-image-source:none</h4>")).toEqual(true);
+    expect(countOccurrences(html, 'data-border-image-source-box=""')).toEqual(2);
+    expect(countOccurrences(html, "Same border box · slice:1")).toEqual(2);
+  });
+
   it("shows how border-image slice maps a nine-region source with and without fill", () => {
     const html = renderToStaticMarkup(<BorderImageSliceDemo />);
 
