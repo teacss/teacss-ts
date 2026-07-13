@@ -97,4 +97,4 @@ Syntax, configuration, package boundaries, and public APIs may change before the
 
 ## License
 
-MIT. See [LICENSE](./LICENSE).
+MIT. See [LICENSE](../../LICENSE).
