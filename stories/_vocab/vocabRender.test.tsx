@@ -28,13 +28,15 @@ describe("propRender", () => {
     expect(html.includes("gap-row:1x")).toEqual(true);
   });
 
-  it("keeps authored font-synthesis comparisons separate from complete reference coverage", () => {
+  it("keeps authored font-synthesis comparisons while core lists every keyword", () => {
     const FontSynthesisStory = propRender("fonts", "font-synthesis", FontSynthesisDemo);
     const html = renderToStaticMarkup(<FontSynthesisStory />);
 
     expect(html.includes('data-font-sample="font-synthesis:none"')).toEqual(true);
     expect(html.includes('data-font-sample="font-synthesis:weight"')).toEqual(true);
-    expect(html.includes('data-font-sample="font-synthesis:style"')).toEqual(false);
+    expect(html.includes('data-font-sample="font-synthesis:style"')).toEqual(true);
+    expect(html.includes('data-font-sample="font-synthesis:small-caps"')).toEqual(true);
+    expect(html.includes('data-font-sample="font-synthesis:position"')).toEqual(true);
     expect(html.includes('data-token="font-synthesis:style"')).toEqual(true);
     expect(html.includes('data-token="font-synthesis:small-caps"')).toEqual(true);
     expect(html.includes('data-token="font-synthesis:position"')).toEqual(true);

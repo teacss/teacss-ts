@@ -19,6 +19,8 @@ const fontSampleClassName = `${ruleFrameClassName} box-sizing:border min-w:[180p
 const fontSampleTokenClassName = "d:block m-b:1x text-color:teal-700 font-family:mono font-size:[12px] overflow-wrap:anywhere word-break:break-word";
 const fontCapabilityNoteClassName = "m-t:2x m-x:0 m-b:0 max-w:[680px] font-size:[13px] line-height:[1.5] text-color:[color-mix(in_oklab,currentColor_72%,transparent)]";
 const numericComparisonClassName = "d:inline-grid gap:[2px] min-w:[8ch] text-align:right font-family:serif font-size:[22px] line-height:[1.15]";
+const generatedFontCssKeywordSourceHint =
+  "font-feature:normal font-stretch:ultra-condensed font-stretch:extra-condensed font-stretch:semi-condensed font-stretch:semi-expanded font-stretch:extra-expanded font-stretch:ultra-expanded font-synthesis:style font-synthesis:small-caps font-synthesis:position font-variant-caps:normal font-variant-caps:petite-caps font-variant-caps:all-petite-caps font-variant-caps:unicase font-variant-east-asian:normal font-variant-east-asian:jis78 font-variant-east-asian:jis90 font-variant-east-asian:jis04 font-variant-east-asian:simplified font-variant-east-asian:proportional-width font-variant-emoji:normal font-variant-ligatures:normal font-variant-ligatures:no-common-ligatures font-variant-ligatures:discretionary-ligatures font-variant-ligatures:no-discretionary-ligatures font-variant-ligatures:historical-ligatures font-variant-ligatures:no-historical-ligatures font-variant-ligatures:contextual font-variant-numeric:normal-nums font-variant-numeric:ordinal-nums font-variant-numeric:proportional-nums font-variant-numeric:stacked-fractions";
 
 function fontSizeGuidance(value: string) {
   if (/^[1-9]x$/.test(value)) return `Uses TeaCSS type scale step ${value}; larger steps create stronger text hierarchy.`;
@@ -287,16 +289,45 @@ const additionalFontSupportedRows: Record<string, readonly GeneratedGuidanceRow[
   "font-size-adjust": [supportedFontRow("font-size-adjust:$adjust", "font-size-adjust:var(--adjust);", "Reads font-size adjustment from a CSS variable.")],
 };
 
-function isSupportedFontForm(row: GeneratedGuidanceRow) {
-  if (row.value.startsWith("$") || row.value.startsWith("[")) return true;
-  if (/^-?\d/.test(row.value) && !/^\d+x$/.test(row.value)) return true;
+function isSupportedFontValue(value: string) {
+  if (value.startsWith("$") || value.startsWith("[")) return true;
+  if (/^-?\d/.test(value) && !/^\d+x$/.test(value)) return true;
   return false;
+}
+
+function isSupportedFontForm(row: GeneratedGuidanceRow) {
+  return isSupportedFontValue(row.value);
 }
 
 function cssKeywordFontSamples(property: string, sample: (row: GeneratedGuidanceRow) => ReactNode): readonly FontSampleRow[] {
   return rowsForGeneratedGuidance(fontsTable, property, () => null)
     .filter((row) => !isThemeFontRow(row) && !isSupportedFontForm(row) && !isGlobalKeywordValue(row.value))
     .map((row) => ({ className: row.className, sample: sample(row) }));
+}
+
+function completeFontExampleGroups(property: string, note: ReactNode, samples: readonly FontSampleRow[]): readonly CoreExampleGroup<FontSampleRow>[] {
+  const authoredSamples = new Map(samples.map((sample) => [sample.className, sample]));
+  const cssKeywordSamples = cssKeywordFontSamples(property, (row) => `${row.value.replaceAll("-", " ")} text`).map((sample) => authoredSamples.get(sample.className) ?? sample);
+  const supportedSamples = samples.filter((sample) => isSupportedFontValue(tokenValueFromClassName(sample.className)));
+  const groups: CoreExampleGroup<FontSampleRow>[] = [];
+
+  if (cssKeywordSamples.length) {
+    groups.push({
+      title: tokenReferenceTitles.cssKeywords,
+      note,
+      samples: cssKeywordSamples,
+    });
+  }
+
+  if (supportedSamples.length) {
+    groups.push({
+      title: tokenReferenceTitles.supportedForms,
+      note: "Representative arbitrary, numeric, or variable forms authored for this page.",
+      samples: supportedSamples,
+    });
+  }
+
+  return groups;
 }
 
 function FontTokenReference({ property, guidance, title }: { property: string; guidance: (value: string, className: string) => ReactNode; title: string }) {
@@ -391,15 +422,17 @@ function FontGuidedDemo({
   sourceHint?: string;
   children?: ReactNode;
 }) {
+  const resolvedGroups = groups ?? completeFontExampleGroups(property, note, samples ?? []);
+
   return (
     <DemoCanvasWithReference
       title={title}
       intro={intro}
-      examplesNote={groups ? "Every configured theme token is shown first, followed by every CSS keyword form." : "Representative authored examples for the main TeaCSS forms on this page. Each sample applies the real class being taught."}
+      examplesNote={groups ? "Every configured theme token is shown first, followed by every CSS keyword form." : "Every CSS keyword is shown, followed by representative supported forms when available."}
       reference={<FontTokenReference property={property} guidance={guidance} title={title} />}
       referenceNote={`Theme tokens when available, CSS keywords, TeaCSS-supported forms, and global keywords for ${title}.`}
     >
-      <FontExamplesSection label={label} note={note} samples={samples} groups={groups} sourceHint={sourceHint} />
+      <FontExamplesSection label={label} note={note} samples={samples} groups={resolvedGroups} sourceHint={sourceHint ?? generatedFontCssKeywordSourceHint} />
       {children}
     </DemoCanvasWithReference>
   );

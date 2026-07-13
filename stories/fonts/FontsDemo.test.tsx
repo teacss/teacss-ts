@@ -28,6 +28,20 @@ function countOccurrences(source: string, needle: string) {
 }
 
 describe("font theme token examples", () => {
+  it("lists every font-stretch CSS keyword", () => {
+    const html = renderToStaticMarkup(<FontStretchDemo />);
+
+    expect(html.includes('data-font-sample="font-stretch:normal"')).toEqual(true);
+    expect(html.includes('data-font-sample="font-stretch:ultra-condensed"')).toEqual(true);
+    expect(html.includes('data-font-sample="font-stretch:extra-condensed"')).toEqual(true);
+    expect(html.includes('data-font-sample="font-stretch:condensed"')).toEqual(true);
+    expect(html.includes('data-font-sample="font-stretch:semi-condensed"')).toEqual(true);
+    expect(html.includes('data-font-sample="font-stretch:semi-expanded"')).toEqual(true);
+    expect(html.includes('data-font-sample="font-stretch:expanded"')).toEqual(true);
+    expect(html.includes('data-font-sample="font-stretch:extra-expanded"')).toEqual(true);
+    expect(html.includes('data-font-sample="font-stretch:ultra-expanded"')).toEqual(true);
+  });
+
   it("lists every font-size theme token before representative CSS keywords", () => {
     const html = renderToStaticMarkup(<FontSizeDemo />);
 
