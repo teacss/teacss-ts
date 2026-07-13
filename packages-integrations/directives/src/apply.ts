@@ -111,7 +111,7 @@ export async function parseApply({ code, generator, applyVariable, options, file
         newSelector.includes(".\\-")
           ? className
               .split(",")
-              .map((e) => newSelector.replace(/.\\-/g, e.trim()))
+              .map((e) => newSelector.replace(/\.\\-/g, e.trim()))
               .join(",")
           : newSelector
       }{${body}}`;
@@ -143,5 +143,5 @@ function removeQuotes(value: string) {
 }
 
 function removeComments(value: string) {
-  return value.replace(/(\/\*(?:.|\n)*?\*\/)|(\/\/.*)/g, "");
+  return value.replace(/\/\*[\s\S]*?\*\//g, "");
 }

@@ -19,6 +19,16 @@ it("expands @apply into the utilities' declarations", async () => {
   expect(out).not.toContain("@apply");
 });
 
+it("preserves URL slashes inside an arbitrary @apply value", async () => {
+  const generator = await createGenerator({ presets: [presetStandard()] });
+  const code = new MagicString(".btn{ @apply bg-image:[url(https://example.com/a.png)]; }");
+
+  await transformDirectives(code, generator, {}, "test.css");
+
+  expect(code.toString()).toContain("background-image:url(https://example.com/a.png)");
+  expect(code.toString()).not.toContain("@apply");
+});
+
 it("expands a conditioned @apply token into a host-scoped pseudo rule", async () => {
   const generator = await createGenerator({ presets: [presetStandard()] });
   const code = new MagicString(".btn{ @apply p:4@hover; }");

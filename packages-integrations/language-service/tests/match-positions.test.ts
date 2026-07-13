@@ -3,37 +3,46 @@ import { getMatchedPositions, getPlainClassMatchedPositionsForPug } from "../src
 
 describe("getMatchedPositions", () => {
   it("locates plain class names in markup", () => {
-    const code = `<div class="p-4 mt-2"></div>`;
-    expect(getMatchedPositions(code, ["p-4", "mt-2"])).toEqual([
-      [12, 15, "p-4"],
-      [16, 20, "mt-2"],
+    const code = `<div class="p:4 m:2"></div>`;
+    expect(getMatchedPositions(code, ["p:4", "m:2"])).toEqual([
+      [12, 15, "p:4"],
+      [16, 19, "m:2"],
     ]);
   });
 
   it("reports every occurrence and stays sorted by start offset", () => {
-    const code = `<div class="p-4 mt-2 p-4"></div>`;
-    expect(getMatchedPositions(code, ["p-4", "mt-2"])).toEqual([
-      [12, 15, "p-4"],
-      [16, 20, "mt-2"],
-      [21, 24, "p-4"],
+    const code = `<div class="p:4 m:2 p:4"></div>`;
+    expect(getMatchedPositions(code, ["p:4", "m:2"])).toEqual([
+      [12, 15, "p:4"],
+      [16, 19, "m:2"],
+      [20, 23, "p:4"],
     ]);
   });
 
   it("ignores classes that are not in the matched set", () => {
-    const code = `<div class="p-4 unknown"></div>`;
-    expect(getMatchedPositions(code, ["p-4"])).toEqual([[12, 15, "p-4"]]);
+    const code = `<div class="p:4 unknown"></div>`;
+    expect(getMatchedPositions(code, ["p:4"])).toEqual([[12, 15, "p:4"]]);
   });
 
   it("restricts results to includeRegex ranges", () => {
-    const code = `p-4 <keep>p-4</keep> p-4`;
-    const result = getMatchedPositions(code, ["p-4"], [], { includeRegex: [/<keep>.*?<\/keep>/g] });
-    expect(result).toEqual([[10, 13, "p-4"]]);
+    const code = `p:4 <keep>p:4</keep> p:4`;
+    const result = getMatchedPositions(code, ["p:4"], [], { includeRegex: [/<keep>.*?<\/keep>/g] });
+    expect(result).toEqual([[10, 13, "p:4"]]);
   });
 
   it("blanks out excludeRegex ranges before matching", () => {
-    const code = `p-4 <skip>p-4</skip>`;
-    const result = getMatchedPositions(code, ["p-4"], [], { excludeRegex: [/<skip>.*?<\/skip>/g] });
-    expect(result).toEqual([[0, 3, "p-4"]]);
+    const code = `p:4 <skip>p:4</skip>`;
+    const result = getMatchedPositions(code, ["p:4"], [], { excludeRegex: [/<skip>.*?<\/skip>/g] });
+    expect(result).toEqual([[0, 3, "p:4"]]);
+  });
+
+  it("accepts non-global include and exclude regexes", () => {
+    const code = `p:4 <keep>m:2</keep> <skip>p:4</skip>`;
+    expect(getMatchedPositions(code, ["p:4", "m:2"], [], { includeRegex: [/<keep>.*?<\/keep>/] })).toEqual([[10, 13, "m:2"]]);
+    expect(getMatchedPositions(code, ["p:4", "m:2"], [], { excludeRegex: [/<skip>.*?<\/skip>/] })).toEqual([
+      [0, 3, "p:4"],
+      [10, 13, "m:2"],
+    ]);
   });
 
   it("blanks out excludeRanges before matching", () => {
@@ -43,9 +52,15 @@ describe("getMatchedPositions", () => {
   });
 
   it("appends extra annotations", () => {
-    const code = `<div class="p-4"></div>`;
-    const result = getMatchedPositions(code, ["p-4"], [{ offset: 0, length: 4, className: "extra" }]);
+    const code = `<div class="p:4"></div>`;
+    const result = getMatchedPositions(code, ["p:4"], [{ offset: 0, length: 4, className: "extra" }]);
     expect(result).toContainEqual([0, 4, "extra"]);
+  });
+
+  it("keeps attributify values inside their own quoted attribute", () => {
+    const code = `<div p="4" x="8" p = '6 8'></div>`;
+    const expected = code.lastIndexOf("8");
+    expect(getMatchedPositions(code, ['[p="8"]'])).toEqual([[expected, expected + 1, '[p="8"]']]);
   });
 
   it("does not treat JSX expression braces around string utilities as a variant group", () => {
@@ -87,6 +102,20 @@ describe("getMatchedPositions", () => {
     ]);
   });
 
+  it("keeps highlighting long quoted arbitrary values", () => {
+    const token = `content:['${"a".repeat(200)}']`;
+    const code = `<div class="${token}"></div>`;
+    const start = code.indexOf(token);
+    expect(getMatchedPositions(code, [token])).toEqual([[start, start + token.length, token]]);
+  });
+
+  it("does not return duplicate ranges for literal fallback tokens", () => {
+    const token = "bg-image:[url(example.png)]";
+    const code = `<div class="${token}"></div>`;
+    const start = code.indexOf(token);
+    expect(getMatchedPositions(code, [token])).toEqual([[start, start + token.length, token]]);
+  });
+
   it("keeps highlighting TeaCSS variant groups with function values", () => {
     const code = '<div class="{w:calc(100%-1rem);p:4}@md" />';
     const group = "{w:calc(100%-1rem);p:4}@md";
@@ -98,11 +127,16 @@ describe("getMatchedPositions", () => {
 
 describe("getPlainClassMatchedPositionsForPug", () => {
   it("matches a class following a pug element dot", () => {
-    expect(getPlainClassMatchedPositionsForPug("div.p-4", new Set(["p-4"]), 0)).toEqual([[4, 7, "p-4"]]);
+    expect(getPlainClassMatchedPositionsForPug("div.flex", new Set(["flex"]), 0)).toEqual([[4, 8, "flex"]]);
   });
 
   it("offsets positions by the provided start", () => {
-    expect(getPlainClassMatchedPositionsForPug("div.p-4", new Set(["p-4"]), 10)).toEqual([[14, 17, "p-4"]]);
+    expect(getPlainClassMatchedPositionsForPug("div.flex", new Set(["flex"]), 10)).toEqual([[14, 18, "flex"]]);
+  });
+
+  it("requires a literal dot and a class boundary", () => {
+    expect(getPlainClassMatchedPositionsForPug("divXflex", new Set(["flex"]), 0)).toEqual([]);
+    expect(getPlainClassMatchedPositionsForPug("div.flexible", new Set(["flex"]), 0)).toEqual([]);
   });
 
   it("matches variant classes only on an exact token", () => {

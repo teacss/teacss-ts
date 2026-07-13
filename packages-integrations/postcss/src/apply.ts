@@ -81,7 +81,7 @@ export async function parseApply(root: Root, generator: TeacssGenerator, directi
               newSelector.includes(".\\-")
                 ? className
                     .split(",")
-                    .map((selector) => newSelector.replace(/.\\-/g, selector.trim()))
+                    .map((selector) => newSelector.replace(/\.\\-/g, selector.trim()))
                     .join(",")
                 : newSelector
             }{${body}}`;

@@ -200,7 +200,7 @@ describe("@apply conformance: @teacss/directives vs @teacss/postcss", () => {
       .process(css, { from: "input.css" })
       .then((r) => r.css);
 
-  for (const input of [".btn{ @apply p:4 bg-color:red-500; }", ".btn{ @apply m:2@hover; }", ".btn{ @apply p:4 bg-color:red-500@hover radius:2x; }", ".btn{ @apply space-x:2x; }", ".btn{ @apply space-x:reverse; }"]) {
+  for (const input of [".btn{ @apply p:4 bg-color:red-500; }", ".btn{ @apply m:2@hover; }", ".btn{ @apply p:4 bg-color:red-500@hover radius:2x; }", ".btn{ @apply space-x:2x; }", ".btn{ @apply space-x:reverse; }", ".btn{ @apply bg-image:[url(https://example.com/a.png)]; }"]) {
     it(`agrees on: ${input}`, async () => {
       const [a, b] = await Promise.all([viaDirectives(input), viaPostcss(input)]);
       expect(stripEmpty(norm(b))).toBe(stripEmpty(norm(a)));

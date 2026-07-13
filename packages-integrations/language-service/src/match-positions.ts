@@ -37,7 +37,7 @@ export function getPlainClassMatchedPositionsForPug(codeSplit: string, matchedPl
     if (plainClassName.includes(":")) {
       if (plainClassName === codeSplit) result.push([start, start + plainClassName.length, plainClassName]);
     } else {
-      const regex = new RegExp(`.(${plainClassName})[.#=s(]|.(${plainClassName})$`);
+      const regex = new RegExp(`\\.(${escapeRegExp(plainClassName)})(?=[.#=\\s(]|$)`);
       const match = regex.exec(codeSplit);
       if (match) {
         // keep [.] not include -> .p1 will only show underline on [p1]
@@ -51,6 +51,38 @@ export function getPlainClassMatchedPositionsForPug(codeSplit: string, matchedPl
   });
 
   return result;
+}
+
+function matchAll(regex: RegExp, code: string): IterableIterator<RegExpMatchArray> {
+  const flags = regex.flags.includes("g") ? regex.flags : `${regex.flags}g`;
+  return code.matchAll(new RegExp(regex.source, flags));
+}
+
+function findClosingQuote(code: string, open: number, quote: string): number {
+  for (let i = open + 1; i < code.length; i++) {
+    if (code[i] === "\\") i++;
+    else if (code[i] === quote) return i;
+  }
+  return -1;
+}
+
+function findAttributifyValuePositions(code: string, name: string, value: string): number[] {
+  if (!value) return [];
+
+  const positions: number[] = [];
+  const attribute = new RegExp(`(^|[^\\w:-])${escapeRegExp(name)}\\s*=\\s*(['"])`, "g");
+  for (const match of code.matchAll(attribute)) {
+    const open = match.index! + match[0].length - 1;
+    const close = findClosingQuote(code, open, match[2]);
+    if (close < 0) continue;
+
+    for (let index = code.indexOf(value, open + 1); index >= 0 && index + value.length <= close; index = code.indexOf(value, index + value.length)) {
+      const before = index === open + 1 || /\s/.test(code[index - 1]);
+      const after = index + value.length === close || /\s/.test(code[index + value.length]);
+      if (before && after) positions.push(index);
+    }
+  }
+  return positions;
 }
 
 export interface GetMatchedPositionsOptions {
@@ -167,16 +199,17 @@ export function getMatchedPositions(code: string, matched: string[], extraAnnota
 
   if (options.excludeRegex) {
     for (const regex of options.excludeRegex) {
-      for (const match of code.matchAll(regex)) {
+      for (const match of matchAll(regex, code)) {
         const content = match[0];
-        code = code.slice(0, match.index) + " ".repeat(content.length) + code.slice(match.index + content.length);
+        const index = match.index!;
+        code = code.slice(0, index) + " ".repeat(content.length) + code.slice(index + content.length);
       }
     }
   }
 
   if (options.includeRegex) {
     for (const regex of options.includeRegex) {
-      for (const match of code.matchAll(regex)) includeRanges.push([match.index!, match.index! + match[0].length]);
+      for (const match of matchAll(regex, code)) includeRanges.push([match.index!, match.index! + match[0].length]);
     }
   } else {
     includeRanges.push([0, code.length]);
@@ -185,10 +218,10 @@ export function getMatchedPositions(code: string, matched: string[], extraAnnota
   Array.from(matched).forEach((v) => {
     const match = isAttributifySelector(v);
     if (!match) {
-      highlightLessGreaterThanSign(v);
+      highlightSpecialSyntax(v);
       plain.add(v);
     } else if (!match[2]) {
-      highlightLessGreaterThanSign(match[1]);
+      highlightSpecialSyntax(match[1]);
       plain.add(match[1]);
     } else {
       attributify.push(match);
@@ -199,12 +232,14 @@ export function getMatchedPositions(code: string, matched: string[], extraAnnota
   // `> <` combinators or `()` at-rule conditions (e.g. `@media(min-width:600px)`).
   // The split discards their boundary punctuation, so the whole-token match never
   // lands — scan the source for the literal token instead.
-  function highlightLessGreaterThanSign(str: string) {
-    if (/[><()]/.test(str)) {
+  function highlightSpecialSyntax(str: string) {
+    if (/[><()]|\[\\?['"`]/.test(str)) {
       for (const match of code.matchAll(new RegExp(escapeRegExp(str), "g"))) {
         const start = match.index!;
         const end = start + match[0].length;
-        result.push([start, end, match[0]]);
+        const before = start === 0 || /[\s'"`;<>]/.test(code[start - 1]);
+        const after = end === code.length || /[\s'"`;<>]/.test(code[end]);
+        if (before && after) result.push([start, end, match[0]]);
       }
     }
   }
@@ -241,17 +276,10 @@ export function getMatchedPositions(code: string, matched: string[], extraAnnota
 
   // attributify values
   attributify.forEach(([, name, value]) => {
-    const regex = new RegExp(`(${escapeRegExp(name)}=)(['"])[^\\2]*?${escapeRegExp(value)}[^\\2]*?\\2`, "g");
-    Array.from(code.matchAll(regex)).forEach((match) => {
-      const escaped = match[1];
-      const body = match[0].slice(escaped.length);
-      let bodyIndex = body.match(`[\\b\\s'"]${escapeRegExp(value)}[\\b\\s'"]`)?.index ?? -1;
-      if (/[\s'"]/.test(body[bodyIndex] ?? "")) bodyIndex++;
-      if (bodyIndex < 0) return;
-      const start = match.index! + escaped.length + bodyIndex;
+    for (const start of findAttributifyValuePositions(code, name, value)) {
       const end = start + value.length;
       result.push([start, end, `[${name}="${value}"]`]);
-    });
+    }
   });
 
   // Variant groups `{decl;decl}[!](@cond)*`: the generator expands these, so the
@@ -272,10 +300,17 @@ export function getMatchedPositions(code: string, matched: string[], extraAnnota
 
   result.push(...extraAnnotations.map((i) => [i.offset, i.offset + i.length, i.className] as const));
 
+  const seen = new Set<string>();
   return result
     .filter(([start, end]) => {
       if (includeRanges.some(([s, e]) => start >= s && end <= e)) return true;
       return false;
+    })
+    .filter(([start, end, text]) => {
+      const key = `${start}:${end}:${text}`;
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
     })
     .sort((a, b) => a[0] - b[0]);
 }
