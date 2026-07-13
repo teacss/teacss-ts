@@ -44,6 +44,13 @@ it("discovers src/index.css too; no entry → empty config", async () => {
   expect((await loadConfig(empty, empty)).sources).toEqual([]);
 });
 
+it("does not discover a convention file with @teacss text only inside CSS content", () => {
+  const dir = tempDir();
+  writeFileSync(join(dir, "index.css"), `.example { content: "@teacss;"; }\n`);
+
+  expect(findEntry(dir)).toEqual(undefined);
+});
+
 it("package.json entry overrides convention entries", () => {
   const dir = tempDir();
   writeFileSync(join(dir, "package.json"), JSON.stringify({ teacss: { entry: "custom.css" } }));
@@ -106,4 +113,23 @@ it("recovery loader returns the last good config when resolution throws", async 
   writeFileSync(join(dir, "index.css"), '@preset "./missing-preset.ts";\n@teacss;\n');
   const recovered = await load(dir, dir);
   expect((recovered.config as any).theme?.colors?.brand?.["500"]).toBe("#abcabc");
+});
+
+it("recovery loader never returns config from a different root", async () => {
+  const goodDir = tempDir();
+  writeFileSync(join(goodDir, "index.css"), '@preset "@teacss/preset-standard";\n@custom { --color-brand-500: #abcabc }\n@teacss;\n');
+
+  const brokenDir = tempDir();
+  writeFileSync(join(brokenDir, "index.css"), '@preset "./missing-preset.ts";\n@teacss;\n');
+
+  const load = createRecoveryConfigLoader();
+  await load(goodDir, goodDir);
+
+  let rejected = false;
+  try {
+    await load(brokenDir, brokenDir);
+  } catch {
+    rejected = true;
+  }
+  expect(rejected).toEqual(true);
 });

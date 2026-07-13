@@ -13,6 +13,16 @@ describe("defaults", () => {
 
     expect(ctx.generator.config.envMode).toBe("build");
   });
+
+  it("tracks an explicit reload through the ready promise", async () => {
+    const ctx = createContext();
+    await ctx.ready;
+
+    const reload = ctx.reloadConfig();
+
+    expect(Object.is(ctx.ready, reload)).toEqual(true);
+    await reload;
+  });
 });
 
 describe("applyTransformers", () => {

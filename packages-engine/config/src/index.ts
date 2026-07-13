@@ -3,6 +3,7 @@ import { dirname, join, resolve } from "node:path";
 import process from "node:process";
 import type { UserConfig, UserConfigDefaults } from "@teacss/core";
 import { consola } from "consola";
+import { parseEntry } from "./parseEntry";
 import { resolveEntryConfig } from "./resolveEntryConfig";
 
 // Entry-config resolution primitives (css-tree-free) — config owns these so every
@@ -26,7 +27,7 @@ const ENTRY_CANDIDATES = ["index.css", "src/index.css"];
 
 function hasTeacssDirective(file: string): boolean {
   try {
-    return /@teacss\b/.test(fs.readFileSync(file, "utf8"));
+    return parseEntry(fs.readFileSync(file, "utf8")).hasTeacss;
   } catch {
     return false;
   }
@@ -94,16 +95,20 @@ export async function loadConfig<U extends UserConfig>(cwd = process.cwd(), conf
  * useful in dev where the entry CSS may be momentarily broken between edits.
  */
 export function createRecoveryConfigLoader<U extends UserConfig>() {
-  let lastResolved: LoadConfigResult<U> | undefined;
+  const lastResolved = new Map<string, LoadConfigResult<U>>();
+  let lastInline: LoadConfigResult<U> | undefined;
   return async (cwd = process.cwd(), configOrPath: string | U = cwd, legacySources: LoadConfigSource[] = [], defaults: UserConfigDefaults = {}) => {
+    const target = typeof configOrPath === "string" ? resolve(cwd, configOrPath) : undefined;
     try {
       const result = await loadConfig<U>(cwd, configOrPath, legacySources, defaults);
-      lastResolved = result;
+      if (target) lastResolved.set(target, result);
+      else lastInline = result;
       return result;
     } catch (e) {
-      if (lastResolved) {
+      const recovered = target ? lastResolved.get(target) : lastInline;
+      if (recovered) {
         consola.error("[@teacss/config] Error resolving config from the CSS entry:", e);
-        return lastResolved;
+        return recovered;
       }
       throw e;
     }

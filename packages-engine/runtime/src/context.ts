@@ -29,18 +29,25 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
 
   const loadConfig = createRecoveryConfigLoader<Config>();
 
-  let ready = reloadConfig();
+  let reloadVersion = 0;
+  let reloadQueue: Promise<void> = Promise.resolve();
+  let ready: Promise<LoadConfigResult<Config>>;
+  ready = scheduleReload();
 
-  async function reloadConfig() {
+  async function runReload(version: number, requestRoot: string) {
     await _generator;
-    const result = await loadConfig(root, configOrPath, extraConfigSources, defaults);
+    const result = await loadConfig(requestRoot, configOrPath, extraConfigSources, defaults);
+    if (version !== reloadVersion) return result;
+
     resolveConfigResult(result);
     deprecationCheck(result.config);
 
+    await generator.setConfig(result.config);
+    if (version !== reloadVersion) return result;
+
     rawConfig = result.config;
     configFileList = result.sources;
-    await generator.setConfig(rawConfig);
-    rollupFilter = rawConfig.content?.pipeline === false ? () => false : createFilter(rawConfig.content?.pipeline?.include || defaultPipelineInclude, rawConfig.content?.pipeline?.exclude || defaultPipelineExclude, { resolve: typeof configOrPath === "string" ? configOrPath : root });
+    rollupFilter = rawConfig.content?.pipeline === false ? () => false : createFilter(rawConfig.content?.pipeline?.include || defaultPipelineInclude, rawConfig.content?.pipeline?.exclude || defaultPipelineExclude, { resolve: typeof configOrPath === "string" ? configOrPath : requestRoot });
     moduleTokens.clear();
     tokens.clear();
     await Promise.all(
@@ -50,6 +57,8 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
         moduleTokens.set(id, next);
       }),
     );
+    if (version !== reloadVersion) return result;
+
     rebuildTokens();
     invalidate();
     dispatchReload();
@@ -57,10 +66,26 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
     return result;
   }
 
+  function scheduleReload() {
+    const version = ++reloadVersion;
+    const requestRoot = root;
+    const request = reloadQueue.then(() => runReload(version, requestRoot));
+    reloadQueue = request.then(
+      () => {},
+      () => {},
+    );
+    ready = request;
+    return request;
+  }
+
+  function reloadConfig() {
+    return scheduleReload();
+  }
+
   async function updateRoot(newRoot: string) {
     if (newRoot !== root) {
       root = newRoot;
-      ready = reloadConfig();
+      reloadConfig();
     }
     return await ready;
   }
