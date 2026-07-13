@@ -1,0 +1,191 @@
+export interface ScannedCustomDeclaration {
+  property: string;
+  value: string;
+  start: number;
+  end: number;
+}
+
+export interface ScannedCustomBlock {
+  mode?: string;
+  declarations: ScannedCustomDeclaration[];
+}
+
+const CUSTOM = "@custom";
+const NAME_CHAR_RE = /[A-Za-z0-9-]/;
+const IDENT_CHAR_RE = /[\w-]/;
+
+function hasExactName(css: string, index: number, name: string): boolean {
+  return css.startsWith(name, index) && !IDENT_CHAR_RE.test(css[index + name.length] ?? "");
+}
+
+function skipComment(css: string, start: number, end: number): number {
+  const close = css.indexOf("*/", start + 2);
+  return close < 0 || close >= end ? end : close + 2;
+}
+
+function skipString(css: string, start: number, end: number): number {
+  const quote = css[start];
+  for (let i = start + 1; i < end; i++) {
+    if (css[i] === "\\") i++;
+    else if (css[i] === quote) return i + 1;
+  }
+  return end;
+}
+
+function* topLevelIndices(css: string): Generator<number> {
+  let depth = 0;
+  for (let i = 0; i < css.length; i++) {
+    if (css[i] === "/" && css[i + 1] === "*") i = skipComment(css, i, css.length) - 1;
+    else if (css[i] === '"' || css[i] === "'") i = skipString(css, i, css.length) - 1;
+    else if (css[i] === "{") depth++;
+    else if (css[i] === "}") depth = Math.max(0, depth - 1);
+    else if (depth === 0) yield i;
+  }
+}
+
+/** Return string values from exact, top-level at-rules such as `@preset "…"`. */
+export function scanQuotedDirectives(css: string, directive: string): string[] {
+  const values: string[] = [];
+  for (const index of topLevelIndices(css)) {
+    if (!hasExactName(css, index, directive) || !/\s/.test(css[index + directive.length] ?? "")) continue;
+
+    let start = index + directive.length;
+    while (/\s/.test(css[start] ?? "")) start++;
+    const quote = css[start];
+    if (quote !== '"' && quote !== "'") continue;
+    const end = skipString(css, start, css.length);
+    if (end <= start + 1 || css[end - 1] !== quote) continue;
+    values.push(css.slice(start + 1, end - 1));
+  }
+  return values;
+}
+
+/** Whether an exact at-rule name occurs at the top level outside strings/comments. */
+export function hasTopLevelDirective(css: string, directive: string): boolean {
+  for (const index of topLevelIndices(css)) {
+    if (hasExactName(css, index, directive)) return true;
+  }
+  return false;
+}
+
+function findOpeningBrace(css: string, start: number): number {
+  for (let i = start; i < css.length; i++) {
+    if (css[i] === "/" && css[i + 1] === "*") i = skipComment(css, i, css.length) - 1;
+    else if (css[i] === '"' || css[i] === "'") i = skipString(css, i, css.length) - 1;
+    else if (css[i] === "{") return i;
+    else if (css[i] === ";" || css[i] === "}") return -1;
+  }
+  return -1;
+}
+
+function findClosingBrace(css: string, open: number): number {
+  let depth = 1;
+  for (let i = open + 1; i < css.length; i++) {
+    if (css[i] === "/" && css[i + 1] === "*") i = skipComment(css, i, css.length) - 1;
+    else if (css[i] === '"' || css[i] === "'") i = skipString(css, i, css.length) - 1;
+    else if (css[i] === "{") depth++;
+    else if (css[i] === "}" && --depth === 0) return i;
+  }
+  return -1;
+}
+
+function findValueEnd(css: string, start: number, end: number): number {
+  const closers: string[] = [];
+  for (let i = start; i < end; i++) {
+    const char = css[i];
+    if (char === "/" && css[i + 1] === "*") i = skipComment(css, i, end) - 1;
+    else if (char === '"' || char === "'") i = skipString(css, i, end) - 1;
+    else if (char === "(") closers.push(")");
+    else if (char === "[") closers.push("]");
+    else if (char === "{") closers.push("}");
+    else if (char === closers.at(-1)) closers.pop();
+    else if (char === ";" && closers.length === 0) return i;
+  }
+  return end;
+}
+
+function scanDeclarations(css: string, start: number, end: number): ScannedCustomDeclaration[] {
+  const declarations: ScannedCustomDeclaration[] = [];
+
+  for (let i = start; i < end; ) {
+    while (i < end) {
+      if (/\s/.test(css[i])) i++;
+      else if (css[i] === "/" && css[i + 1] === "*") i = skipComment(css, i, end);
+      else break;
+    }
+
+    const valueEnd = findValueEnd(css, i, end);
+    if (css[i] !== "-" || css[i + 1] !== "-") {
+      i = valueEnd + 1;
+      continue;
+    }
+
+    let propertyEnd = i + 2;
+    while (propertyEnd < end && NAME_CHAR_RE.test(css[propertyEnd])) propertyEnd++;
+    if (propertyEnd === i + 2) {
+      i = valueEnd + 1;
+      continue;
+    }
+
+    let colon = propertyEnd;
+    while (colon < end) {
+      if (/\s/.test(css[colon])) colon++;
+      else if (css[colon] === "/" && css[colon + 1] === "*") colon = skipComment(css, colon, end);
+      else break;
+    }
+    if (css[colon] !== ":") {
+      i = valueEnd + 1;
+      continue;
+    }
+
+    const valueStart = colon + 1;
+    declarations.push({
+      property: css.slice(i, propertyEnd),
+      value: css.slice(valueStart, valueEnd).trim(),
+      start: i,
+      end: propertyEnd,
+    });
+    i = valueEnd + 1;
+  }
+
+  return declarations;
+}
+
+/** Scan top-level `@custom` blocks without treating strings, comments, or nested CSS as directives. */
+export function scanCustomBlocks(css: string): ScannedCustomBlock[] {
+  const blocks: ScannedCustomBlock[] = [];
+  let depth = 0;
+
+  for (let i = 0; i < css.length; i++) {
+    if (css[i] === "/" && css[i + 1] === "*") {
+      i = skipComment(css, i, css.length) - 1;
+      continue;
+    }
+    if (css[i] === '"' || css[i] === "'") {
+      i = skipString(css, i, css.length) - 1;
+      continue;
+    }
+    if (css[i] === "{") {
+      depth++;
+      continue;
+    }
+    if (css[i] === "}") {
+      depth = Math.max(0, depth - 1);
+      continue;
+    }
+    if (depth !== 0 || !hasExactName(css, i, CUSTOM)) continue;
+
+    const open = findOpeningBrace(css, i + CUSTOM.length);
+    if (open < 0) continue;
+    const close = findClosingBrace(css, open);
+    if (close < 0) continue;
+
+    blocks.push({
+      mode: css.slice(i + CUSTOM.length, open).trim() || undefined,
+      declarations: scanDeclarations(css, open + 1, close),
+    });
+    i = close;
+  }
+
+  return blocks;
+}

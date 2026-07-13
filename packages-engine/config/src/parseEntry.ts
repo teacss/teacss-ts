@@ -1,3 +1,5 @@
+import { hasTopLevelDirective, scanCustomBlocks, scanQuotedDirectives } from "./scanCustom";
+
 export interface EntrySource {
   /** The glob pattern (with any leading `!` stripped). */
   glob: string;
@@ -29,14 +31,6 @@ export interface EntryConfig {
   hasTeacss: boolean;
 }
 
-const PRESET_RE = /@preset\s+(['"])([^'"]*)\1/g;
-const SOURCE_RE = /@source\s+(['"])([^'"]*)\1/g;
-// `(?![\w-])` so `@custom` doesn't match `@custom-media`.
-// Custom-property values never contain `{`/`}`, so `[^}]*` safely captures the
-// block body without a CSS parser.
-const CUSTOM_RE = /@custom(?![\w-])([^{]*)\{([^}]*)\}/g;
-const DECL_RE = /(--[A-Za-z0-9-]+)\s*:\s*([^;]*)/g;
-
 /**
  * Replace `/* … *\/` comments with a space, but never inside a string — so a
  * `@preset`/`@source` mentioned in a comment is dropped, while a glob like
@@ -66,8 +60,8 @@ function stripComments(css: string): string {
 }
 
 /**
- * Parse the TeaCSS entry directives out of an entry CSS file. Pure, css-tree-free
- * (regex-based — the entry directives are simple). Comments are stripped first so
+ * Parse the TeaCSS entry directives out of an entry CSS file. Pure and css-tree-free.
+ * Comments are stripped first so
  * a `@preset`/`@source` mentioned in a comment isn't picked up. Native `@import`
  * and other CSS are ignored. Resolving the returned data (loading presets,
  * scanning sources, registering `@custom`) lives in the config/integration layer.
@@ -75,26 +69,22 @@ function stripComments(css: string): string {
 export function parseEntry(css: string): EntryConfig {
   const clean = stripComments(css);
 
-  const presets: string[] = [];
-  for (const m of clean.matchAll(PRESET_RE)) {
-    const spec = m[2].trim();
-    if (spec) presets.push(spec);
-  }
+  const presets = scanQuotedDirectives(clean, "@preset")
+    .map((spec) => spec.trim())
+    .filter(Boolean);
 
   const sources: EntrySource[] = [];
-  for (const m of clean.matchAll(SOURCE_RE)) {
-    let glob = m[2].trim();
+  for (const source of scanQuotedDirectives(clean, "@source")) {
+    let glob = source.trim();
     const exclude = glob.startsWith("!");
     if (exclude) glob = glob.slice(1);
     if (glob) sources.push({ glob, exclude });
   }
 
-  const custom: EntryCustomBlock[] = [];
-  for (const m of clean.matchAll(CUSTOM_RE)) {
-    const declarations: EntryCustomDecl[] = [];
-    for (const d of m[2].matchAll(DECL_RE)) declarations.push({ property: d[1], value: d[2].trim() });
-    custom.push({ mode: m[1].trim() || undefined, declarations });
-  }
+  const custom: EntryCustomBlock[] = scanCustomBlocks(clean).map(({ mode, declarations }) => ({
+    mode,
+    declarations: declarations.map(({ property, value }) => ({ property, value })),
+  }));
 
-  return { presets, sources, custom, hasTeacss: /@teacss\b/.test(clean) };
+  return { presets, sources, custom, hasTeacss: hasTopLevelDirective(clean, "@teacss") };
 }

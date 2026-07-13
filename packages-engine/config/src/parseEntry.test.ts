@@ -15,6 +15,10 @@ describe("parseEntry — @preset", () => {
   test("no @preset → empty", () => {
     expect(parseEntry(`@teacss;`).presets).toEqual([]);
   });
+  test("text inside strings and nested CSS rules is ignored", () => {
+    const out = parseEntry(`.example { content: '@preset "nested"'; }\n"@preset \\"quoted\\"";\n@preset "root";`);
+    expect(out.presets).toEqual(["root"]);
+  });
 });
 
 describe("parseEntry — @source", () => {
@@ -30,6 +34,10 @@ describe("parseEntry — @source", () => {
       { glob: "./a/**", exclude: false },
       { glob: "./a/skip/**", exclude: true },
     ]);
+  });
+  test("text inside strings and nested CSS rules is ignored", () => {
+    const out = parseEntry(`.example { content: '@source "nested"'; }\n"@source \\"quoted\\"";\n@source "./root/**";`);
+    expect(out.sources).toEqual([{ glob: "./root/**", exclude: false }]);
   });
 });
 
@@ -64,6 +72,28 @@ describe("parseEntry — @custom", () => {
   test("empty block → no declarations", () => {
     expect(parseEntry(`@custom {}`).custom).toEqual([{ mode: undefined, declarations: [] }]);
   });
+  test("balanced blocks, strings, and semicolons stay inside declaration values", () => {
+    const out = parseEntry(`@custom {
+  --font-family-display: "Tea; Serif";
+  --image-logo: url("data:image/svg+xml;utf8,<svg>{tea}</svg>");
+  --spacing: calc((1rem + 2px));
+}`);
+    expect(out.custom[0].declarations).toEqual([
+      { property: "--font-family-display", value: `"Tea; Serif"` },
+      { property: "--image-logo", value: `url("data:image/svg+xml;utf8,<svg>{tea}</svg>")` },
+      { property: "--spacing", value: "calc((1rem + 2px))" },
+    ]);
+  });
+  test("@custom text inside strings and nested CSS rules is ignored", () => {
+    const out = parseEntry(`.example { content: "@custom { --spacing: 1rem; }"; }
+@media (width > 40rem) { @custom { --spacing: 2rem; } }
+@custom { --spacing: 0.25rem; }`);
+    expect(out.custom).toEqual([{ mode: undefined, declarations: [{ property: "--spacing", value: "0.25rem" }] }]);
+  });
+  test("custom-property text inside another declaration value is not registered", () => {
+    const out = parseEntry(`@custom { color: var(--not-a-declaration: red); --spacing: 0.25rem; }`);
+    expect(out.custom[0].declarations).toEqual([{ property: "--spacing", value: "0.25rem" }]);
+  });
 });
 
 describe("parseEntry — @teacss", () => {
@@ -72,6 +102,12 @@ describe("parseEntry — @teacss", () => {
   });
   test("absent", () => {
     expect(parseEntry(`@custom { --c: #fff; }`).hasTeacss).toBe(false);
+  });
+  test("text inside strings and nested CSS rules is ignored", () => {
+    expect(parseEntry(`.example { content: "@teacss;"; }\n"@teacss;"`).hasTeacss).toEqual(false);
+  });
+  test("similarly named at-rules do not match entry directives", () => {
+    expect(parseEntry(`@preset-extra "x"; @source-map "x"; @custom_media { --c: x; } @teacss-other;`)).toEqual({ presets: [], sources: [], custom: [], hasTeacss: false });
   });
 });
 

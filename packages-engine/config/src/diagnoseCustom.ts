@@ -1,4 +1,5 @@
 import { buildNamespaces, classifyCustomVar } from "./customToTheme";
+import { scanCustomBlocks } from "./scanCustom";
 
 export interface CustomDiagnostic {
   /** The custom-property name, e.g. `--colour-brand-500`. */
@@ -16,13 +17,6 @@ function messageFor(property: string, reason: CustomDiagnostic["reason"]): strin
   return reason === "unknown-prefix" ? `@custom var "${property}" matches no theme namespace — not registered (emitted as a plain :root var).` : `@custom var "${property}" has an illegal color step — palette steps are ${PALETTE_STEPS}.`;
 }
 
-// `@custom` / `@custom <mode>` blocks. The negative lookahead avoids matching
-// `@custom-media` / `@custom-selector`. Custom-property values never contain `}`,
-// so `[^}]*` safely captures the block body without a CSS parser — keeping this
-// (and thus the LSP) free of css-tree, which doesn't bundle cleanly.
-const BLOCK_RE = /@custom(?![\w-])[^{]*\{([^}]*)\}/g;
-const DECL_RE = /(--[A-Za-z0-9-]+)\s*:/g;
-
 /**
  * Position-aware `@custom` diagnostics: for every `--x` declaration inside a
  * `@custom {}` block that won't register (unknown namespace prefix, or an
@@ -37,17 +31,13 @@ export function diagnoseCustom(css: string, themeKeys: string[]): CustomDiagnost
   const namespaces = buildNamespaces(themeKeys);
   const out: CustomDiagnostic[] = [];
 
-  for (const block of css.matchAll(BLOCK_RE)) {
-    const body = block[1];
-    const bodyStart = (block.index ?? 0) + block[0].indexOf("{") + 1;
-
-    for (const decl of body.matchAll(DECL_RE)) {
-      const property = decl[1];
+  for (const block of scanCustomBlocks(css)) {
+    for (const decl of block.declarations) {
+      const { property, start, end } = decl;
       const c = classifyCustomVar(property.slice(2), namespaces);
       if (c.ok) continue;
 
-      const start = bodyStart + (decl.index ?? 0);
-      out.push({ property, start, end: start + property.length, reason: c.reason, message: messageFor(property, c.reason) });
+      out.push({ property, start, end, reason: c.reason, message: messageFor(property, c.reason) });
     }
   }
 

@@ -41,6 +41,30 @@ describe("diagnoseCustom", () => {
     expect(diagnoseCustom(`:root { --totally-random: 1; }\n.foo { color: red }`, KEYS)).toEqual([]);
   });
 
+  test("commented and nested @custom text is ignored", () => {
+    const css = `/* @custom { --commented-out: 1; } */
+.example { content: "@custom { --inside-string: 1; }"; }
+@media (width > 40rem) { @custom { --inside-media: 1; } }
+@custom { --spacing: 0.25rem; }`;
+    expect(diagnoseCustom(css, KEYS)).toEqual([]);
+  });
+
+  test("continues after balanced braces and semicolons in a value", () => {
+    const css = `@custom {
+  --font-family-display: "Tea; Serif";
+  --spacing: var(--fallback, { compact: 1; });
+  --unknown-after-value: 1;
+}`;
+    const out = diagnoseCustom(css, KEYS);
+    expect(out.map((diagnostic) => diagnostic.property)).toEqual(["--unknown-after-value"]);
+    expect(css.slice(out[0].start, out[0].end)).toEqual("--unknown-after-value");
+  });
+
+  test("does not diagnose custom-property text inside another declaration value", () => {
+    const css = `@custom { color: var(--not-a-declaration: red); --spacing: 0.25rem; }`;
+    expect(diagnoseCustom(css, KEYS)).toEqual([]);
+  });
+
   test("malformed input → no throw, empty", () => {
     expect(diagnoseCustom(`@@@ not css {{{`, KEYS)).toEqual([]);
   });
