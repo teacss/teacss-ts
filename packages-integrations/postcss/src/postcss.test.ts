@@ -120,9 +120,44 @@ it("drops cached target state when a file no longer contains TeaCSS syntax", asy
   expect(first.css).toContain("#abcdef");
   expect(first.messages.some((message) => message.type === "dependency")).toBe(true);
 
+  const commentOnly = await processor.process("/* theme('colors.brand') */\n.x{ color: red; }", { from: file });
+  expect(commentOnly.css).toBe("/* theme('colors.brand') */\n.x{ color: red; }");
+  expect(commentOnly.messages.some((message) => message.type === "dependency")).toBe(false);
+
   const second = await processor.process(".x{ color: red; }", { from: file });
   expect(second.css).toBe(".x{ color: red; }");
   expect(second.messages.some((message) => message.type === "dependency")).toBe(false);
+});
+
+it("drops utilities from source files that disappear between entry builds", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "teacss-postcss-delete-"));
+  dirs.push(dir);
+  const source = join(dir, "content.html");
+  writeFileSync(source, '<div class="p:8"></div>\n');
+  const processor = postcss([
+    pluginTeacss({
+      cwd: dir,
+      configOrPath: { presets: [presetStandard()], content: { filesystem: ["*.html"] } } as any,
+    }),
+  ]);
+
+  const first = await processor.process("@teacss;", { from: join(dir, "input.css") });
+  expect(first.css).toContain(".p\\:8");
+
+  rmSync(source);
+  const second = await processor.process("@teacss;", { from: join(dir, "input.css") });
+  expect(second.css).not.toContain(".p\\:8");
+});
+
+it("isolates utility collection across concurrent transforms", async () => {
+  const processor = postcss([
+    pluginTeacss({
+      configOrPath: { presets: [presetStandard()], content: { inline: ["p:4"], filesystem: [] } } as any,
+    }),
+  ]);
+
+  const outputs = await Promise.all(Array.from({ length: 8 }, (_, index) => processor.process("@teacss;", { from: `input-${index}.css` })));
+  expect(outputs.every((result) => result.css.includes(".p\\:4"))).toEqual(true);
 });
 
 it("scans the filesystem for utilities and injects them at @teacss", async () => {

@@ -35,15 +35,12 @@ export function createPlugin(options: TeacssPostcssPluginOptions) {
 
   const fileMap = new Map();
   const fileClassMap = new Map();
-  const classes = new Set<string>();
-  const targetCache = new Set<string>();
   const loadConfig = createRecoveryConfigLoader();
   const config = loadConfig(cwd, configOrPath);
 
   let generator: TeacssGenerator;
-  let promises: Promise<void>[] = [];
   let last_config_mtime = 0;
-  const targetRE = new RegExp(Object.values(directiveMap).join("|"));
+  const directiveNames = new Set(Object.values(directiveMap));
 
   return async function plugin(root: Root, result: Result) {
     const from = result.opts.from?.split("?")[0];
@@ -51,35 +48,25 @@ export function createPlugin(options: TeacssPostcssPluginOptions) {
     if (!from) return;
 
     const source = root.toString();
-    let isTarget = targetCache.has(from);
-    const isScanTarget = source.includes(`@${directiveMap.teacss}`);
+    const mayContainDirective = [...directiveNames].some((name) => source.includes(`@${name}`));
+    const mayContainFunction = hasThemeFn(source) || hasIconFn(source);
+    let isTarget = false;
+    let isScanTarget = false;
 
-    if (targetRE.test(source) || hasThemeFn(source) || hasIconFn(source)) {
-      if (!isTarget) {
-        root.walkAtRules((rule) => {
-          if (rule.name === directiveMap.teacss || rule.name === directiveMap.apply || rule.name === directiveMap.screen) {
-            isTarget = true;
-          }
+    if (mayContainDirective) {
+      root.walkAtRules((rule) => {
+        if (rule.name === directiveMap.teacss) isScanTarget = true;
+        if (directiveNames.has(rule.name)) isTarget = true;
+      });
+    }
 
-          if (isTarget) return false;
-        });
-
-        if (!isTarget) {
-          root.walkDecls((decl) => {
-            if (hasThemeFn(decl.value) || hasIconFn(decl.value)) {
-              isTarget = true;
-              return false;
-            }
-          });
+    if (!isTarget && mayContainFunction) {
+      root.walkDecls((decl) => {
+        if (hasThemeFn(decl.value) || hasIconFn(decl.value)) {
+          isTarget = true;
+          return false;
         }
-
-        if (isTarget) {
-          targetCache.add(from);
-        }
-      }
-    } else if (targetCache.has(from)) {
-      targetCache.delete(from);
-      isTarget = false;
+      });
     }
 
     if (!isTarget) return;
@@ -92,6 +79,8 @@ export function createPlugin(options: TeacssPostcssPluginOptions) {
         const config_mtime = (await stat(cfg.sources[0])).mtimeMs;
         if (config_mtime > last_config_mtime) {
           generator = await createGenerator((await loadConfig(cwd, configOrPath)).config);
+          fileMap.clear();
+          fileClassMap.clear();
           last_config_mtime = config_mtime;
         }
       }
@@ -110,10 +99,22 @@ export function createPlugin(options: TeacssPostcssPluginOptions) {
       expandDirectories: false,
     });
 
+    if (isScanTarget) {
+      const activeFiles = new Set(entries);
+      for (const file of fileMap.keys()) {
+        if (!activeFiles.has(file)) fileMap.delete(file);
+      }
+      for (const file of fileClassMap.keys()) {
+        if (!activeFiles.has(file)) fileClassMap.delete(file);
+      }
+    }
+
     await parseApply(root, generator, directiveMap.apply);
     await parseTheme(root, generator);
     await parseScreen(root, generator, directiveMap.screen);
 
+    const classes = new Set<string>();
+    let promises: Promise<void>[] = [];
     promises.push(
       ...plainContent.map(async (c, idx) => {
         if (typeof c === "function") c = await c();
