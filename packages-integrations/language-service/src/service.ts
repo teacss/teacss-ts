@@ -1,6 +1,6 @@
 import type { TeacssAutocomplete } from "@teacss/autocomplete";
 import { createAutocomplete } from "@teacss/autocomplete";
-import { diagnoseCustom } from "@teacss/config";
+import { diagnoseCustom, type ScannedCustomBlock, scanCustomBlocks } from "@teacss/config";
 import type { SuggestResult, TeacssGenerator, TeacssPluginContext, UserConfig } from "@teacss/core";
 import { INCLUDE_COMMENT_IDE, isCssId } from "@teacss/core";
 import type { TextDocument } from "vscode-languageserver-textdocument";
@@ -37,9 +37,6 @@ const modifierBit = new Map(tokenModifiers.map((modifier, i) => [modifier, 1 << 
 const teacssBit = modifierBit.get(TEACSS_MODIFIER) ?? 0;
 
 const numericValueRE = /^-?(?:\d+\.?\d*|\.\d+)[a-z%]*$/i;
-const customBlockRE = /@custom(?![\w-])[^{}]*\{([^}]*)\}/g;
-const customDeclRE = /(--[A-Za-z0-9-]+)(\s*:\s*)([^;}]*)/g;
-
 // One classifier per generator; rebuilt automatically when the config reloads
 // (a reload produces a fresh generator instance).
 const classifierCache = new WeakMap<TeacssGenerator, SegmentClassifier>();
@@ -99,38 +96,26 @@ function customValueType(value: string, classify: SegmentClassifier): TokenSegme
   return "string";
 }
 
-function isCustomBlockGroup(code: string, start: number, end: number) {
-  if (code[start] !== "{" || code[end - 1] !== "}") return false;
-  return /@custom(?![\w-])[^{}]*$/.test(code.slice(Math.max(0, start - 120), start));
+function isCustomBlockGroup(blocks: ScannedCustomBlock[], start: number, end: number) {
+  return blocks.some((block) => block.open === start && block.close === end - 1);
 }
 
-function getCustomSemanticTokens(doc: TextDocument, code: string, classify: SegmentClassifier) {
+function getCustomSemanticTokens(doc: TextDocument, classify: SegmentClassifier, blocks: ScannedCustomBlock[]) {
   const tokens: { line: number; char: number; length: number; type: number; modifiers: number }[] = [];
 
-  for (const block of code.matchAll(customBlockRE)) {
-    const body = block[1];
-    const bodyStart = (block.index ?? 0) + block[0].indexOf("{") + 1;
-    tokens.push(tokenAt(doc, bodyStart - 1, 1, "operator", teacssBit | (modifierBit.get("group") ?? 0)));
+  for (const block of blocks) {
+    tokens.push(tokenAt(doc, block.open, 1, "operator", teacssBit | (modifierBit.get("group") ?? 0)));
 
-    for (const decl of body.matchAll(customDeclRE)) {
-      const property = decl[1];
-      const separator = decl[2];
-      const rawValue = decl[3];
-      const declStart = bodyStart + (decl.index ?? 0);
-      const propertyNameStart = declStart + 2;
-      const colonStart = declStart + property.length + separator.indexOf(":");
-      const valueLeadingSpace = rawValue.length - rawValue.trimStart().length;
-      const value = rawValue.trim();
-      const valueStart = declStart + property.length + separator.length + valueLeadingSpace;
+    for (const decl of block.declarations) {
+      const { property, start, colon, value, valueStart } = decl;
 
-      tokens.push(tokenAt(doc, declStart, 2, "operator", teacssBit | (modifierBit.get("variable") ?? 0)));
-      tokens.push(tokenAt(doc, propertyNameStart, property.length - 2, "property"));
-      tokens.push(tokenAt(doc, colonStart, 1, "operator"));
+      tokens.push(tokenAt(doc, start, 2, "operator", teacssBit | (modifierBit.get("variable") ?? 0)));
+      tokens.push(tokenAt(doc, start + 2, property.length - 2, "property"));
+      tokens.push(tokenAt(doc, colon, 1, "operator"));
       if (value) tokens.push(tokenAt(doc, valueStart, value.length, customValueType(value, classify)));
     }
 
-    const closeOffset = (block.index ?? 0) + block[0].length - 1;
-    tokens.push(tokenAt(doc, closeOffset, 1, "operator", teacssBit | (modifierBit.get("group") ?? 0)));
+    tokens.push(tokenAt(doc, block.close, 1, "operator", teacssBit | (modifierBit.get("group") ?? 0)));
   }
 
   return tokens;
@@ -242,9 +227,10 @@ export class TeacssLanguageService {
       const classify = getClassifier(ctx.generator);
       const tokens: { line: number; char: number; length: number; type: number; modifiers: number }[] = [];
       const segmentCache = new Map<string, ReturnType<typeof getTokenSegments>>();
+      const customBlocks = isCssId(id) ? scanCustomBlocks(code) : [];
 
       for (const [start, end] of positions) {
-        if (isCssId(id) && isCustomBlockGroup(code, start, end)) continue;
+        if (isCustomBlockGroup(customBlocks, start, end)) continue;
 
         // Decompose the original source slice so segment offsets always align
         // with the document, even for attributify/arbitrary tokens.
@@ -265,7 +251,7 @@ export class TeacssLanguageService {
         }
       }
 
-      if (isCssId(id)) tokens.push(...getCustomSemanticTokens(doc, code, classify));
+      if (customBlocks.length) tokens.push(...getCustomSemanticTokens(doc, classify, customBlocks));
 
       const result = encodeSemanticTokens(tokens);
       this.semanticTokensCache.set(id, { code, generator: ctx.generator, strictAnnotationMatch, result });

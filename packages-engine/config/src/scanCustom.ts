@@ -1,13 +1,22 @@
 export interface ScannedCustomDeclaration {
   property: string;
   value: string;
+  /** Property-name offsets in the original source (`end` is exclusive). */
   start: number;
   end: number;
+  /** Offset of the declaration's `:` separator. */
+  colon: number;
+  /** Trimmed value offsets in the original source (`valueEnd` is exclusive). */
+  valueStart: number;
+  valueEnd: number;
 }
 
 export interface ScannedCustomBlock {
   mode?: string;
   declarations: ScannedCustomDeclaration[];
+  /** Offsets of the block's opening and closing braces. */
+  open: number;
+  close: number;
 }
 
 const CUSTOM = "@custom";
@@ -139,11 +148,18 @@ function scanDeclarations(css: string, start: number, end: number): ScannedCusto
     }
 
     const valueStart = colon + 1;
+    const rawValue = css.slice(valueStart, valueEnd);
+    const value = rawValue.trim();
+    const trimmedStart = valueStart + rawValue.length - rawValue.trimStart().length;
+    const trimmedEnd = trimmedStart + value.length;
     declarations.push({
       property: css.slice(i, propertyEnd),
-      value: css.slice(valueStart, valueEnd).trim(),
+      value,
       start: i,
       end: propertyEnd,
+      colon,
+      valueStart: trimmedStart,
+      valueEnd: trimmedEnd,
     });
     i = valueEnd + 1;
   }
@@ -183,6 +199,8 @@ export function scanCustomBlocks(css: string): ScannedCustomBlock[] {
     blocks.push({
       mode: css.slice(i + CUSTOM.length, open).trim() || undefined,
       declarations: scanDeclarations(css, open + 1, close),
+      open,
+      close,
     });
     i = close;
   }

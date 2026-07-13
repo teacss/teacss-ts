@@ -13,6 +13,7 @@ export * from "./diagnoseCustom";
 export * from "./parseEntry";
 export * from "./resolveEntryConfig";
 export * from "./resolvePresets";
+export * from "./scanCustom";
 
 /** Legacy parameter shape, kept for call-site compatibility — ignored. */
 export type LoadConfigSource = unknown;

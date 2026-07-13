@@ -104,6 +104,29 @@ it("colors @custom declarations with TeaCSS semantic token roles", async () => {
   expect(segments.some((segment) => segment.text.includes("\n  --color-brand-500"))).toBe(false);
 });
 
+it("colors structural @custom blocks without matching comments, strings, or nested CSS", async () => {
+  const { root, service } = await createWorkspace();
+  const doc = makeCssDoc(
+    root,
+    `/* @custom { --commented-out: 1; } */
+.example { content: "@custom { --inside-string: 1; }"; }
+@media (width > 40rem) { @custom { --inside-media: 1; } }
+@custom {
+  --font-family-display: "Tea; Serif";
+  --spacing: var(--fallback, { compact: 1; });
+}`,
+  );
+
+  const segments = await semanticSegments(service, doc);
+  expect(segments.some((segment) => segment.text.includes("commented-out"))).toEqual(false);
+  expect(segments.some((segment) => segment.text.includes("inside-string"))).toEqual(false);
+  expect(segments.some((segment) => segment.text.includes("inside-media"))).toEqual(false);
+  expect(segments).toContainEqual({ text: "font-family-display", type: "property", modifiers: ["teacss"] });
+  expect(segments).toContainEqual({ text: `"Tea; Serif"`, type: "string", modifiers: ["teacss"] });
+  expect(segments).toContainEqual({ text: "spacing", type: "property", modifiers: ["teacss"] });
+  expect(segments).toContainEqual({ text: "var(--fallback, { compact: 1; })", type: "string", modifiers: ["teacss"] });
+});
+
 it("colors only TeaCSS utilities inside TSX class helper expressions", async () => {
   const { root, service } = await createWorkspace();
   const code = 'const node = <p className={cn("m-t:1 text-color:slate-850", expanded && "text-color:white")} />;\n';
