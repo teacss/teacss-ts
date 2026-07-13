@@ -1,5 +1,5 @@
 import { describe } from "bun:test";
-import { assertMerge, assertRule } from "../../tests/testers";
+import { assertMerge, assertPrimitives, assertRule, assertUtilities } from "../../tests/testers";
 
 describe("text-align (text-align)", () => {
   assertRule("text-align:left", ".text-align\\:left{text-align:left;}");
@@ -205,16 +205,16 @@ describe("v00.52 text decoration level 3/4 controls", () => {
   assertRule("text-decoration-skip-self:skip-all", "");
   assertRule("text-decoration-skip-spaces:all", "");
 
-  assertRule("emphasis-skip:spaces", ".emphasis-skip\\:spaces{text-emphasis-skip:spaces;}");
-  assertRule("emphasis-skip:[spaces_punctuation]", ".emphasis-skip\\:\\[spaces_punctuation\\]{text-emphasis-skip:spaces punctuation;}");
-  assertRule("text-emphasis-skip:spaces", "");
+  assertRule("text-emphasis-skip:spaces", ".text-emphasis-skip\\:spaces{text-emphasis-skip:spaces;}");
+  assertRule("text-emphasis-skip:[spaces_punctuation]", ".text-emphasis-skip\\:\\[spaces_punctuation\\]{text-emphasis-skip:spaces punctuation;}");
+  assertRule("emphasis-skip:spaces", "");
 
   assertMerge(["underline-position:inherit", "underline-position:unset"], "underline-position:unset");
   assertMerge(["decoration-skip-box:inherit", "decoration-skip-box:unset"], "decoration-skip-box:unset");
   assertMerge(["decoration-skip-inset:inherit", "decoration-skip-inset:unset"], "decoration-skip-inset:unset");
   assertMerge(["decoration-skip-self:inherit", "decoration-skip-self:unset"], "decoration-skip-self:unset");
   assertMerge(["decoration-skip-spaces:inherit", "decoration-skip-spaces:unset"], "decoration-skip-spaces:unset");
-  assertMerge(["emphasis-skip:inherit", "emphasis-skip:unset"], "emphasis-skip:unset");
+  assertMerge(["text-emphasis-skip:inherit", "text-emphasis-skip:unset"], "text-emphasis-skip:unset");
 });
 
 describe("text-underline-offset (text-underline-offset / underline-offset)", () => {
@@ -267,33 +267,35 @@ describe("text-align-last", () => {
   assertRule("text-align-last:foo", "");
 });
 
-describe("text-emphasis (style / color / position + shorthand)", () => {
-  assertRule("emphasis-style:filled", ".emphasis-style\\:filled{text-emphasis-style:filled;}");
-  assertRule("emphasis-style:sesame", ".emphasis-style\\:sesame{text-emphasis-style:sesame;}");
-  assertRule("emphasis-style:[filled_dot]", ".emphasis-style\\:\\[filled_dot\\]{text-emphasis-style:filled dot;}");
-  assertRule("emphasis-style:foo", "");
-  assertRule("emphasis-color:red-500", ".emphasis-color\\:red-500{text-emphasis-color:var(--color-red-500);}");
-  assertRule("emphasis-position:over", ".emphasis-position\\:over{text-emphasis-position:over;}");
-  assertRule("emphasis-position:[over_right]", ".emphasis-position\\:\\[over_right\\]{text-emphasis-position:over right;}");
-  assertRule("text-emphasis:none", ".text-emphasis\\:none{text-emphasis:none;}");
-  assertRule("text-emphasis:[filled_red]", ".text-emphasis\\:\\[filled_red\\]{text-emphasis:filled red;}");
+describe("text-emphasis (bare shorthand + longhands)", () => {
+  assertPrimitives("text-emphasis", ".text-emphasis{text-emphasis:filled;}");
+  assertUtilities("text-emphasis", "");
+  assertRule("text-emphasis-style:filled", ".text-emphasis-style\\:filled{text-emphasis-style:filled;}");
+  assertRule("text-emphasis-style:sesame", ".text-emphasis-style\\:sesame{text-emphasis-style:sesame;}");
+  assertRule("text-emphasis-style:[filled_dot]", ".text-emphasis-style\\:\\[filled_dot\\]{text-emphasis-style:filled dot;}");
+  assertRule("text-emphasis-style:foo", "");
+  assertRule("text-emphasis-color:red-500", ".text-emphasis-color\\:red-500{text-emphasis-color:var(--color-red-500);}");
+  assertRule("text-emphasis-position:over", ".text-emphasis-position\\:over{text-emphasis-position:over;}");
+  assertRule("text-emphasis-position:[over_right]", ".text-emphasis-position\\:\\[over_right\\]{text-emphasis-position:over right;}");
+  assertRule("text-emphasis:none", "");
+  assertRule("text-emphasis:[filled_red]", "");
+  assertRule("text-emphasis:$value", "");
+  assertRule("text-emphasis:inherit", "");
   assertRule("emphasis:none", "");
-  assertRule("text-emphasis-style:filled", "");
-  assertRule("text-emphasis-color:red-500", "");
-  assertRule("text-emphasis-position:over", "");
+  assertRule("emphasis-style:filled", "");
+  assertRule("emphasis-color:red-500", "");
+  assertRule("emphasis-position:over", "");
 
-  assertMerge(["text-emphasis:none", "emphasis-style:dot"], "text-emphasis:none emphasis-style:dot");
-  assertMerge(["emphasis-style:dot", "text-emphasis:none"], "text-emphasis:none");
-  assertMerge(["text-emphasis:none", "emphasis-color:red-800"], "text-emphasis:none emphasis-color:red-800");
-  assertMerge(["emphasis-color:red-800", "text-emphasis:none"], "text-emphasis:none");
-  assertMerge(["text-emphasis:none", "text-emphasis:[filled_red]"], "text-emphasis:[filled_red]");
-  assertMerge(["emphasis-style:dot", "emphasis-style:sesame"], "emphasis-style:sesame");
-  assertMerge(["emphasis-color:red-500", "emphasis-color:blue-800"], "emphasis-color:blue-800");
-  assertMerge(["text-emphasis:none", "emphasis-position:over"], "text-emphasis:none emphasis-position:over");
-  assertMerge(["text-emphasis:none!", "emphasis-color:red-800"], "text-emphasis:none!");
-  assertMerge(["emphasis-color:red-800", "text-emphasis:none!"], "text-emphasis:none!");
-  assertMerge(["text-emphasis:none@hover", "emphasis-color:red-800"], "text-emphasis:none@hover emphasis-color:red-800");
-  assertMerge(["emphasis-color:red-800@hover", "text-emphasis:none@hover"], "text-emphasis:none@hover");
+  assertMerge(["text-emphasis", "text-emphasis-style:dot"], "text-emphasis text-emphasis-style:dot");
+  assertMerge(["text-emphasis-style:dot", "text-emphasis"], "text-emphasis-style:dot text-emphasis");
+  assertMerge(["text-emphasis", "text-emphasis-color:red-800"], "text-emphasis text-emphasis-color:red-800");
+  assertMerge(["text-emphasis-color:red-800", "text-emphasis"], "text-emphasis-color:red-800 text-emphasis");
+  assertMerge(["text-emphasis-style:dot", "text-emphasis-style:sesame"], "text-emphasis-style:sesame");
+  assertMerge(["text-emphasis-color:red-500", "text-emphasis-color:blue-800"], "text-emphasis-color:blue-800");
+  assertMerge(["text-emphasis", "text-emphasis-position:over"], "text-emphasis text-emphasis-position:over");
+  assertMerge(["text-emphasis-style:dot!", "text-emphasis-style:sesame"], "text-emphasis-style:dot!");
+  assertMerge(["text-emphasis-style:dot@hover", "text-emphasis-style:sesame"], "text-emphasis-style:dot@hover text-emphasis-style:sesame");
+  assertMerge(["text-emphasis-style:dot@hover", "text-emphasis-style:sesame@hover"], "text-emphasis-style:sesame@hover");
 });
 
 describe("text-justify", () => {

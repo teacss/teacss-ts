@@ -169,11 +169,10 @@ function overlapProbe(prefix: string): string {
     "decoration-skip-self": "decoration-skip-self:skip-all",
     "decoration-skip-spaces": "decoration-skip-spaces:all",
     "decoration-skip-ink": "decoration-skip-ink:auto",
-    "text-emphasis": "text-emphasis:none",
-    "emphasis-style": "emphasis-style:dot",
-    "emphasis-color": "emphasis-color:red-800",
-    "emphasis-position": "emphasis-position:over",
-    "emphasis-skip": "emphasis-skip:spaces",
+    "text-emphasis-style": "text-emphasis-style:dot",
+    "text-emphasis-color": "text-emphasis-color:red-800",
+    "text-emphasis-position": "text-emphasis-position:over",
+    "text-emphasis-skip": "text-emphasis-skip:spaces",
     outline: "outline:[1px_solid_red]",
     "outline-width": "outline-width:1",
     "outline-style": "outline-style:solid",
@@ -414,6 +413,12 @@ describe("standard conflict table", () => {
     expect(conflicts.overlaps["box-shadow-color"]).toEqual(["box-shadow-color"]);
     expect(conflicts.keywords.outline).toBeUndefined();
     expect(conflicts.overlaps.outline).toEqual(["outline-width", "outline-style", "outline-color"]);
+    expect(conflicts.keywords["text-emphasis"]).toBeUndefined();
+    expect(conflicts.overlaps["text-emphasis"]).toBeUndefined();
+    expect(conflicts.overlaps["text-emphasis-style"]).toEqual(["text-emphasis-style"]);
+    expect(conflicts.overlaps["text-emphasis-color"]).toEqual(["text-emphasis-color"]);
+    expect(conflicts.overlaps["text-emphasis-position"]).toEqual(["text-emphasis-position"]);
+    expect(conflicts.overlaps["text-emphasis-skip"]).toEqual(["text-emphasis-skip"]);
     expect(conflicts.overlaps.radius).toEqual(["border-top-left-radius", "border-top-right-radius", "border-bottom-right-radius", "border-bottom-left-radius", "border-start-start-radius", "border-start-end-radius", "border-end-start-radius", "border-end-end-radius"]);
     expect(conflicts.overlaps["radius-u"]).toEqual(["border-start-start-radius", "border-start-end-radius"]);
     expect(conflicts.overlaps["radius-n"]).toEqual(["border-end-start-radius", "border-end-end-radius"]);

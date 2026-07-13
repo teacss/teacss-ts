@@ -3839,66 +3839,63 @@ Group order:
 
 | 名称 | 结果 |
 |---|---|
-| `text-emphasis:none` | `text-emphasis:none;` |
-| `text-emphasis:[filled_red]` | `text-emphasis:filled red;` |
-| `text-emphasis:[open_dot]` | `text-emphasis:open dot;` |
-| `text-emphasis:inherit` | `text-emphasis:inherit;` |
+| `text-emphasis` | `text-emphasis:filled;` |
 
 ### text-emphasis-style
 
 | 名称 | 结果 |
 |---|---|
-| `emphasis-style:none` | `text-emphasis-style:none;` |
-| `emphasis-style:filled` | `text-emphasis-style:filled;` |
-| `emphasis-style:open` | `text-emphasis-style:open;` |
-| `emphasis-style:dot` | `text-emphasis-style:dot;` |
-| `emphasis-style:circle` | `text-emphasis-style:circle;` |
-| `emphasis-style:double-circle` | `text-emphasis-style:double-circle;` |
-| `emphasis-style:triangle` | `text-emphasis-style:triangle;` |
-| `emphasis-style:sesame` | `text-emphasis-style:sesame;` |
-| `emphasis-style:inherit` | `text-emphasis-style:inherit;` |
+| `text-emphasis-style:none` | `text-emphasis-style:none;` |
+| `text-emphasis-style:filled` | `text-emphasis-style:filled;` |
+| `text-emphasis-style:open` | `text-emphasis-style:open;` |
+| `text-emphasis-style:dot` | `text-emphasis-style:dot;` |
+| `text-emphasis-style:circle` | `text-emphasis-style:circle;` |
+| `text-emphasis-style:double-circle` | `text-emphasis-style:double-circle;` |
+| `text-emphasis-style:triangle` | `text-emphasis-style:triangle;` |
+| `text-emphasis-style:sesame` | `text-emphasis-style:sesame;` |
+| `text-emphasis-style:inherit` | `text-emphasis-style:inherit;` |
 | … | Storybook 展示剩余 4 条生成示例 |
 
 ### text-emphasis-color
 
 | 名称 | 结果 |
 |---|---|
-| `emphasis-color:gray-100` | `text-emphasis-color:var(--color-gray-100);` |
-| `emphasis-color:gray-150` | `text-emphasis-color:var(--color-gray-150);` |
-| `emphasis-color:gray-200` | `text-emphasis-color:var(--color-gray-200);` |
-| `emphasis-color:gray-300` | `text-emphasis-color:var(--color-gray-300);` |
-| `emphasis-color:gray-400` | `text-emphasis-color:var(--color-gray-400);` |
-| `emphasis-color:gray-500` | `text-emphasis-color:var(--color-gray-500);` |
-| `emphasis-color:gray-600` | `text-emphasis-color:var(--color-gray-600);` |
-| `emphasis-color:gray-700` | `text-emphasis-color:var(--color-gray-700);` |
-| `emphasis-color:gray-800` | `text-emphasis-color:var(--color-gray-800);` |
+| `text-emphasis-color:gray-100` | `text-emphasis-color:var(--color-gray-100);` |
+| `text-emphasis-color:gray-150` | `text-emphasis-color:var(--color-gray-150);` |
+| `text-emphasis-color:gray-200` | `text-emphasis-color:var(--color-gray-200);` |
+| `text-emphasis-color:gray-300` | `text-emphasis-color:var(--color-gray-300);` |
+| `text-emphasis-color:gray-400` | `text-emphasis-color:var(--color-gray-400);` |
+| `text-emphasis-color:gray-500` | `text-emphasis-color:var(--color-gray-500);` |
+| `text-emphasis-color:gray-600` | `text-emphasis-color:var(--color-gray-600);` |
+| `text-emphasis-color:gray-700` | `text-emphasis-color:var(--color-gray-700);` |
+| `text-emphasis-color:gray-800` | `text-emphasis-color:var(--color-gray-800);` |
 | … | Storybook 展示剩余 376 条生成示例 |
 
 ### text-emphasis-position
 
 | 名称 | 结果 |
 |---|---|
-| `emphasis-position:over` | `text-emphasis-position:over;` |
-| `emphasis-position:under` | `text-emphasis-position:under;` |
-| `emphasis-position:inherit` | `text-emphasis-position:inherit;` |
-| `emphasis-position:initial` | `text-emphasis-position:initial;` |
-| `emphasis-position:revert` | `text-emphasis-position:revert;` |
-| `emphasis-position:revert-layer` | `text-emphasis-position:revert-layer;` |
-| `emphasis-position:unset` | `text-emphasis-position:unset;` |
+| `text-emphasis-position:over` | `text-emphasis-position:over;` |
+| `text-emphasis-position:under` | `text-emphasis-position:under;` |
+| `text-emphasis-position:inherit` | `text-emphasis-position:inherit;` |
+| `text-emphasis-position:initial` | `text-emphasis-position:initial;` |
+| `text-emphasis-position:revert` | `text-emphasis-position:revert;` |
+| `text-emphasis-position:revert-layer` | `text-emphasis-position:revert-layer;` |
+| `text-emphasis-position:unset` | `text-emphasis-position:unset;` |
 
 ### text-emphasis-skip
 
 | 名称 | 结果 |
 |---|---|
-| `emphasis-skip:spaces` | `text-emphasis-skip:spaces;` |
-| `emphasis-skip:punctuation` | `text-emphasis-skip:punctuation;` |
-| `emphasis-skip:symbols` | `text-emphasis-skip:symbols;` |
-| `emphasis-skip:narrow` | `text-emphasis-skip:narrow;` |
-| `emphasis-skip:inherit` | `text-emphasis-skip:inherit;` |
-| `emphasis-skip:initial` | `text-emphasis-skip:initial;` |
-| `emphasis-skip:revert` | `text-emphasis-skip:revert;` |
-| `emphasis-skip:revert-layer` | `text-emphasis-skip:revert-layer;` |
-| `emphasis-skip:unset` | `text-emphasis-skip:unset;` |
+| `text-emphasis-skip:spaces` | `text-emphasis-skip:spaces;` |
+| `text-emphasis-skip:punctuation` | `text-emphasis-skip:punctuation;` |
+| `text-emphasis-skip:symbols` | `text-emphasis-skip:symbols;` |
+| `text-emphasis-skip:narrow` | `text-emphasis-skip:narrow;` |
+| `text-emphasis-skip:inherit` | `text-emphasis-skip:inherit;` |
+| `text-emphasis-skip:initial` | `text-emphasis-skip:initial;` |
+| `text-emphasis-skip:revert` | `text-emphasis-skip:revert;` |
+| `text-emphasis-skip:revert-layer` | `text-emphasis-skip:revert-layer;` |
+| `text-emphasis-skip:unset` | `text-emphasis-skip:unset;` |
 | … | Storybook 展示剩余 1 条生成示例 |
 
 ### text-stroke

@@ -88,14 +88,18 @@ describe("W3C completed planned property coverage", () => {
     expect(row("css-gaps-1", "row-rule-inset-junction-end")?.syntax).toEqual([]);
   });
 
-  it("records the abbreviated text decoration utility prefixes", () => {
+  it("records decoration aliases and the full text-emphasis utility family", () => {
     expect(row("css-text-decor-3", "text-underline-position")?.syntax).toEqual(["underline-position:"]);
+    expect(row("css-text-decor-3", "text-emphasis")?.syntax).toEqual(["text-emphasis"]);
+    expect(row("css-text-decor-3", "text-emphasis-color")?.syntax).toEqual(["text-emphasis-color:"]);
+    expect(row("css-text-decor-3", "text-emphasis-position")?.syntax).toEqual(["text-emphasis-position:"]);
+    expect(row("css-text-decor-3", "text-emphasis-style")?.syntax).toEqual(["text-emphasis-style:"]);
     expect(row("css-text-decor-4", "text-decoration-skip-box")?.syntax).toEqual(["decoration-skip-box:"]);
     expect(row("css-text-decor-4", "text-decoration-skip-ink")?.syntax).toEqual(["decoration-skip-ink:"]);
     expect(row("css-text-decor-4", "text-decoration-skip-inset")?.syntax).toEqual(["decoration-skip-inset:"]);
     expect(row("css-text-decor-4", "text-decoration-skip-self")?.syntax).toEqual(["decoration-skip-self:"]);
     expect(row("css-text-decor-4", "text-decoration-skip-spaces")?.syntax).toEqual(["decoration-skip-spaces:"]);
-    expect(row("css-text-decor-4", "text-emphasis-skip")?.syntax).toEqual(["emphasis-skip:"]);
+    expect(row("css-text-decor-4", "text-emphasis-skip")?.syntax).toEqual(["text-emphasis-skip:"]);
   });
 });
 

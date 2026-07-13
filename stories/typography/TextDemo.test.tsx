@@ -6,7 +6,11 @@ import {
   TextDecorationSkipBoxDemo,
   TextDecorationSkipInkDemo,
   TextDecorationSkipSpacesDemo,
+  TextEmphasisColorDemo,
+  TextEmphasisDemo,
+  TextEmphasisPositionDemo,
   TextEmphasisSkipDemo,
+  TextEmphasisStyleDemo,
   TextIndentDemo,
   TextJustifyDemo,
   TextOrientationDemo,
@@ -79,7 +83,26 @@ describe("text demos", () => {
     expect(skipSpacesHtml.includes("white-space:pre")).toEqual(true);
     expect(skipSpacesHtml.includes('data-support="browser-gated"')).toEqual(true);
     expect(underlinePositionHtml.includes("underline-position:[under_left]")).toEqual(true);
-    expect(emphasisSkipHtml.includes("emphasis-skip:[spaces_punctuation]")).toEqual(true);
+    expect(emphasisSkipHtml.includes("text-emphasis-skip:[spaces_punctuation]")).toEqual(true);
+  });
+
+  it("uses the bare text-emphasis default and full longhand prefixes", () => {
+    const emphasisHtml = renderToStaticMarkup(<TextEmphasisDemo />);
+    const styleHtml = renderToStaticMarkup(<TextEmphasisStyleDemo />);
+    const colorHtml = renderToStaticMarkup(<TextEmphasisColorDemo />);
+    const positionHtml = renderToStaticMarkup(<TextEmphasisPositionDemo />);
+    const skipHtml = renderToStaticMarkup(<TextEmphasisSkipDemo />);
+    const allHtml = `${emphasisHtml}${styleHtml}${colorHtml}${positionHtml}${skipHtml}`;
+
+    expect(emphasisHtml.includes('lang="ja" class="text-emphasis ')).toEqual(true);
+    expect(emphasisHtml.includes("Applies the default filled emphasis marks")).toEqual(true);
+    expect((emphasisHtml.match(/Applies the default filled emphasis marks/g) ?? []).length).toEqual(2);
+    expect(styleHtml.includes("text-emphasis-style:filled text-emphasis-color:red-500")).toEqual(true);
+    expect(colorHtml.includes("text-emphasis-style:filled text-emphasis-color:red-500")).toEqual(true);
+    expect(positionHtml.includes("text-emphasis-style:filled text-emphasis-color:red-500 text-emphasis-position:over")).toEqual(true);
+    expect(skipHtml.includes("text-emphasis-style:dot text-emphasis-skip:spaces")).toEqual(true);
+    expect(allHtml.includes("text-emphasis:")).toEqual(false);
+    expect(/[>"'\s]emphasis-(?:style|color|position|skip):/.test(allHtml)).toEqual(false);
   });
 
   it("uses TeaCSS layout contexts while retaining browser-gated advanced values", () => {

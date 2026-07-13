@@ -188,9 +188,7 @@ function textGuidance(property: string, value: string, className: string): React
   }
   if (property === "text-emphasis-color") return colorGuidance("emphasis marks", value);
   if (property === "text-emphasis") {
-    if (value === "none") return "Clears the full text-emphasis shorthand.";
-    if (value.startsWith("[")) return "Uses an explicit shorthand value for emphasis mark shape and color.";
-    return "Uses the inherited text-emphasis shorthand.";
+    return value === "text-emphasis" ? "Applies the default filled emphasis marks using the current text color." : `Applies the text-emphasis value ${value}.`;
   }
   if (property === "text-stroke-width") {
     if (value === "px") return "Uses the default px text-stroke-width shortcut.";
@@ -613,18 +611,18 @@ export function TextIndentDemo() {
 
 export function TextEmphasisStyleDemo() {
   return (
-    <TextCanvas title="text-emphasis-style" intro="Draws emphasis marks alongside each character — common in East Asian typography." property="text-emphasis-style" label="emphasis-style:" note="Choose fill/open and a mark shape; pair with emphasis-color when the marks need their own color.">
-      <DemoSection label="emphasis-style:filled" note="A solid filled mark over each character.">
-        <p className={`emphasis-style:filled emphasis-color:red-500 ${textFrameClassName}`}>filled marks</p>
+    <TextCanvas title="text-emphasis-style" intro="Draws emphasis marks alongside each character — common in East Asian typography." property="text-emphasis-style" label="text-emphasis-style:" note="Choose fill/open and a mark shape; pair with text-emphasis-color when the marks need their own color.">
+      <DemoSection label="text-emphasis-style:filled" note="A solid filled mark over each character.">
+        <p className={`text-emphasis-style:filled text-emphasis-color:red-500 ${textFrameClassName}`}>filled marks</p>
       </DemoSection>
-      <DemoSection label="emphasis-style:open" note="A hollow mark over each character.">
-        <p className={`emphasis-style:open emphasis-color:red-500 ${textFrameClassName}`}>open marks</p>
+      <DemoSection label="text-emphasis-style:open" note="A hollow mark over each character.">
+        <p className={`text-emphasis-style:open text-emphasis-color:red-500 ${textFrameClassName}`}>open marks</p>
       </DemoSection>
-      <DemoSection label="emphasis-style:circle" note="A circle-shaped mark over each character.">
-        <p className={`emphasis-style:circle emphasis-color:red-500 ${textFrameClassName}`}>circle marks</p>
+      <DemoSection label="text-emphasis-style:circle" note="A circle-shaped mark over each character.">
+        <p className={`text-emphasis-style:circle text-emphasis-color:red-500 ${textFrameClassName}`}>circle marks</p>
       </DemoSection>
-      <DemoSection label="emphasis-style:sesame" note="A sesame-dot mark over each character.">
-        <p className={`emphasis-style:sesame emphasis-color:red-500 ${textFrameClassName}`}>sesame marks</p>
+      <DemoSection label="text-emphasis-style:sesame" note="A sesame-dot mark over each character.">
+        <p className={`text-emphasis-style:sesame text-emphasis-color:red-500 ${textFrameClassName}`}>sesame marks</p>
       </DemoSection>
     </TextCanvas>
   );
@@ -706,12 +704,12 @@ export function TextDecorationThicknessDemo() {
 
 export function TextEmphasisPositionDemo() {
   return (
-    <TextCanvas title="text-emphasis-position" intro="Sets which side of the text the emphasis marks sit on." property="text-emphasis-position" label="emphasis-position:" note="Position is relative to the text flow, so vertical writing modes may place marks differently.">
-      <DemoSection label="emphasis-position:over" note="Places the emphasis marks above the text (the default).">
-        <p className={`emphasis-style:filled emphasis-color:red-500 emphasis-position:over ${textFrameClassName}`}>marks above</p>
+    <TextCanvas title="text-emphasis-position" intro="Sets which side of the text the emphasis marks sit on." property="text-emphasis-position" label="text-emphasis-position:" note="Position is relative to the text flow, so vertical writing modes may place marks differently.">
+      <DemoSection label="text-emphasis-position:over" note="Places the emphasis marks above the text (the default).">
+        <p className={`text-emphasis-style:filled text-emphasis-color:red-500 text-emphasis-position:over ${textFrameClassName}`}>marks above</p>
       </DemoSection>
-      <DemoSection label="emphasis-position:under" note="Places the emphasis marks below the text.">
-        <p className={`emphasis-style:filled emphasis-color:red-500 emphasis-position:under ${textFrameClassName}`}>marks below</p>
+      <DemoSection label="text-emphasis-position:under" note="Places the emphasis marks below the text.">
+        <p className={`text-emphasis-style:filled text-emphasis-color:red-500 text-emphasis-position:under ${textFrameClassName}`}>marks below</p>
       </DemoSection>
     </TextCanvas>
   );
@@ -724,11 +722,11 @@ export function TextEmphasisSkipDemo() {
       intro="Controls which characters should not receive emphasis marks."
       note="Use spaces, punctuation, symbols, and narrow to keep emphasis marks away from categories that would clutter the line."
       samples={[
-        { className: "emphasis-skip:spaces", sampleClassName: "emphasis-style:dot emphasis-skip:spaces", children: "marks skip spaces", support: { property: "text-emphasis-skip", value: "spaces" } },
-        { className: "emphasis-skip:punctuation", sampleClassName: "emphasis-style:dot emphasis-skip:punctuation", children: "marks, skip punctuation.", support: { property: "text-emphasis-skip", value: "punctuation" } },
+        { className: "text-emphasis-skip:spaces", sampleClassName: "text-emphasis-style:dot text-emphasis-skip:spaces", children: "marks skip spaces", support: { property: "text-emphasis-skip", value: "spaces" } },
+        { className: "text-emphasis-skip:punctuation", sampleClassName: "text-emphasis-style:dot text-emphasis-skip:punctuation", children: "marks, skip punctuation.", support: { property: "text-emphasis-skip", value: "punctuation" } },
         {
-          className: "emphasis-skip:[spaces_punctuation]",
-          sampleClassName: "emphasis-style:dot emphasis-skip:[spaces_punctuation]",
+          className: "text-emphasis-skip:[spaces_punctuation]",
+          sampleClassName: "text-emphasis-style:dot text-emphasis-skip:[spaces_punctuation]",
           children: "combined skip, here.",
           support: { property: "text-emphasis-skip", value: "spaces punctuation" },
         },
@@ -740,12 +738,12 @@ export function TextEmphasisSkipDemo() {
 
 export function TextEmphasisColorDemo() {
   return (
-    <TextCanvas title="text-emphasis-color" intro="Tints the emphasis marks independently of the text color." property="text-emphasis-color" label="emphasis-color:" note="Use emphasis color when the annotation marks need to stand apart from the text color.">
-      <DemoSection label="emphasis-color:red-500" note="A palette token colors the marks.">
-        <p className={`emphasis-style:filled emphasis-color:red-500 ${textFrameClassName}`}>red marks</p>
+    <TextCanvas title="text-emphasis-color" intro="Tints the emphasis marks independently of the text color." property="text-emphasis-color" label="text-emphasis-color:" note="Use emphasis color when the annotation marks need to stand apart from the text color.">
+      <DemoSection label="text-emphasis-color:red-500" note="A palette token colors the marks.">
+        <p className={`text-emphasis-style:filled text-emphasis-color:red-500 ${textFrameClassName}`}>red marks</p>
       </DemoSection>
-      <DemoSection label="emphasis-color:blue-500" note="Any palette token works.">
-        <p className={`emphasis-style:filled emphasis-color:blue-500 ${textFrameClassName}`}>blue marks</p>
+      <DemoSection label="text-emphasis-color:blue-500" note="Any palette token works.">
+        <p className={`text-emphasis-style:filled text-emphasis-color:blue-500 ${textFrameClassName}`}>blue marks</p>
       </DemoSection>
     </TextCanvas>
   );
@@ -753,12 +751,11 @@ export function TextEmphasisColorDemo() {
 
 export function TextEmphasisDemo() {
   return (
-    <TextCanvas title="text-emphasis" intro="The shorthand for emphasis mark fill, shape, and color in one prefix." property="text-emphasis" label="text-emphasis:" note="The shorthand sets emphasis mark style and color together; narrow utilities can override each part.">
-      <DemoSection label="text-emphasis:[filled_red]" note="A filled red mark.">
-        <p className={`text-emphasis:[filled_red] ${textFrameClassName}`}>filled red</p>
-      </DemoSection>
-      <DemoSection label="text-emphasis:[open_dot]" note="An open dot mark.">
-        <p className={`text-emphasis:[open_dot] ${textFrameClassName}`}>open dot</p>
+    <TextCanvas title="text-emphasis" intro="The bare class turns on the project default emphasis marks." property="text-emphasis" label="text-emphasis" note="Use the bare class for the default filled marks, then compose full text-emphasis longhands when a specific style, color, position, or skip behavior is needed.">
+      <DemoSection label="text-emphasis" note="Applies the default filled emphasis marks using the current text color.">
+        <p lang="ja" className={`text-emphasis ${textFrameClassName}`}>
+          既定の強調表示
+        </p>
       </DemoSection>
     </TextCanvas>
   );

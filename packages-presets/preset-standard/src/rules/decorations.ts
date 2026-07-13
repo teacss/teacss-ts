@@ -1,6 +1,7 @@
 import type { DynamicRule, Rule, RuleMeta } from "@teacss/core";
 import * as constants from "../constants";
-import { colorHandler, h, makeStaticRules } from "../helpers";
+import { colorHandler, h, makeShorthandRules, makeStaticRules } from "../helpers";
+import * as primitives from "../primitives";
 import type { Theme } from "../types";
 
 const textColor = colorHandler("color");
@@ -11,6 +12,8 @@ function globalValueRule(matcher: RegExp, property: string, autocomplete: NonNul
 }
 
 export const decorations: Rule<Theme>[] = [
+  ...makeShorthandRules("text-emphasis", primitives.textEmphasisValue),
+
   // ── text-* longhands — each maps 1:1 to its property (no `text:` overload, v00.01) ──────────────
   // text-align: `text-align:` (the full prefix takes enums + globals/arbitrary).
   ...makeStaticRules("text-align", constants.textAlignValues),
@@ -52,14 +55,14 @@ export const decorations: Rule<Theme>[] = [
   // text-decoration-skip-ink: `decoration-skip-ink:` — `auto | none | all`; `[…]`/`$var`/globals via fallback.
   ...makeStaticRules("decoration-skip-ink", constants.textDecorationSkipInkValues, { property: "text-decoration-skip-ink" }),
 
-  // ── text-emphasis (style / color / position + shorthand) ─────────────────────
-  // Longhands keep their established short prefixes; shorthand uses the full
-  // `text-emphasis:` prefix to avoid hiding that it writes a text-* property.
+  // ── text-emphasis longhands ───────────────────────────────────────────────────
+  // The bare `text-emphasis` primitive enables the writing-mode-aware default;
+  // focused longhands use their full CSS property names.
   // style keywords static; combos (`filled dot`) / strings via `[…]`. color reuses colorHandler.
-  ...makeStaticRules("emphasis-style", constants.textEmphasisStyleValues, { property: "text-emphasis-style" }),
+  ...makeStaticRules("text-emphasis-style", constants.textEmphasisStyleValues),
   // position: `over | under` (combos like `over right` via `[…]`).
-  ...makeStaticRules("emphasis-position", constants.textEmphasisPositionValues, { property: "text-emphasis-position" }),
-  ...makeStaticRules("emphasis-skip", constants.textEmphasisSkipValues, { property: "text-emphasis-skip" }),
+  ...makeStaticRules("text-emphasis-position", constants.textEmphasisPositionValues),
+  ...makeStaticRules("text-emphasis-skip", constants.textEmphasisSkipValues),
   ["blinkline", { "text-decoration-line": "blink" }],
   ["noneline", { "text-decoration-line": "none" }],
   globalValueRule(/^text-align:(.+)$/, "text-align", "text-align:[]"),
@@ -98,10 +101,8 @@ export const decorations: Rule<Theme>[] = [
   [/^text-stroke-color:(.+)$/, colorHandler("-webkit-text-stroke-color"), { autocomplete: "text-stroke-color:$colors" }],
   // shorthand: `text-stroke:` → `-webkit-text-stroke` (bare number → px width; `[2px_red]` for width+color; `$var`/globals).
   [/^text-stroke:(.+)$/, ([, s]) => ({ "-webkit-text-stroke": h.bracket.cssvar.global.px(s) }), { autocomplete: "text-stroke:<num>" }],
-  globalValueRule(/^emphasis-style:(.+)$/, "text-emphasis-style", "emphasis-style:[]"),
-  [/^emphasis-color:(.+)$/, colorHandler("text-emphasis-color"), { autocomplete: "emphasis-color:$colors" }],
-  globalValueRule(/^emphasis-position:(.+)$/, "text-emphasis-position", "emphasis-position:[]"),
-  globalValueRule(/^emphasis-skip:(.+)$/, "text-emphasis-skip", ["emphasis-skip:(spaces|punctuation|symbols|narrow)", "emphasis-skip:[]"]),
-  // shorthand: `none` + `[filled_red]`-style combos + `$var`/globals.
-  [/^text-emphasis:(.+)$/, ([, s]) => ({ "text-emphasis": h.bracket.cssvar.none.global(s) }), { autocomplete: ["text-emphasis:none", "text-emphasis:[]"] }],
+  globalValueRule(/^text-emphasis-style:(.+)$/, "text-emphasis-style", "text-emphasis-style:[]"),
+  [/^text-emphasis-color:(.+)$/, colorHandler("text-emphasis-color"), { autocomplete: "text-emphasis-color:$colors" }],
+  globalValueRule(/^text-emphasis-position:(.+)$/, "text-emphasis-position", "text-emphasis-position:[]"),
+  globalValueRule(/^text-emphasis-skip:(.+)$/, "text-emphasis-skip", ["text-emphasis-skip:(spaces|punctuation|symbols|narrow)", "text-emphasis-skip:[]"]),
 ];
