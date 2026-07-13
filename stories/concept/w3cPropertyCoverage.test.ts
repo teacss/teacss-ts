@@ -87,6 +87,16 @@ describe("W3C completed planned property coverage", () => {
     expect(row("css-gaps-1", "rule-inset-junction")?.syntax).toEqual(["rule-inset-junction:"]);
     expect(row("css-gaps-1", "row-rule-inset-junction-end")?.syntax).toEqual([]);
   });
+
+  it("records the abbreviated text decoration utility prefixes", () => {
+    expect(row("css-text-decor-3", "text-underline-position")?.syntax).toEqual(["underline-position:"]);
+    expect(row("css-text-decor-4", "text-decoration-skip-box")?.syntax).toEqual(["decoration-skip-box:"]);
+    expect(row("css-text-decor-4", "text-decoration-skip-ink")?.syntax).toEqual(["decoration-skip-ink:"]);
+    expect(row("css-text-decor-4", "text-decoration-skip-inset")?.syntax).toEqual(["decoration-skip-inset:"]);
+    expect(row("css-text-decor-4", "text-decoration-skip-self")?.syntax).toEqual(["decoration-skip-self:"]);
+    expect(row("css-text-decor-4", "text-decoration-skip-spaces")?.syntax).toEqual(["decoration-skip-spaces:"]);
+    expect(row("css-text-decor-4", "text-emphasis-skip")?.syntax).toEqual(["emphasis-skip:"]);
+  });
 });
 
 describe("W3C coverage statistics", () => {

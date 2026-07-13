@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { TextAlignDemo, TextDecorationSkipBoxDemo, TextDecorationSkipSpacesDemo, TextIndentDemo, TextOverflowDemo, TextTransformDemo, TextUnderlinePositionDemo, TextWrapDemo, TextWrapModeDemo, TextWrapStyleDemo } from "./TextDemo";
+import { TextAlignDemo, TextDecorationSkipBoxDemo, TextDecorationSkipInkDemo, TextDecorationSkipSpacesDemo, TextEmphasisSkipDemo, TextIndentDemo, TextOverflowDemo, TextTransformDemo, TextUnderlinePositionDemo, TextWrapDemo, TextWrapModeDemo, TextWrapStyleDemo } from "./TextDemo";
 
 describe("text demos", () => {
   it("uses real direction and parent contexts for text alignment", () => {
@@ -33,7 +33,10 @@ describe("text demos", () => {
   it("keeps indentation and draft decoration teaching honest", () => {
     const indentHtml = renderToStaticMarkup(<TextIndentDemo />);
     const skipBoxHtml = renderToStaticMarkup(<TextDecorationSkipBoxDemo />);
+    const skipInkHtml = renderToStaticMarkup(<TextDecorationSkipInkDemo />);
     const skipSpacesHtml = renderToStaticMarkup(<TextDecorationSkipSpacesDemo />);
+    const underlinePositionHtml = renderToStaticMarkup(<TextUnderlinePositionDemo />);
+    const emphasisSkipHtml = renderToStaticMarkup(<TextEmphasisSkipDemo />);
 
     expect(indentHtml.includes('style="')).toEqual(false);
     expect(indentHtml.includes("text-indent:8 w:[280px] max-w:full")).toEqual(true);
@@ -41,9 +44,14 @@ describe("text demos", () => {
     expect(indentHtml.includes("two character widths")).toEqual(false);
     expect(skipBoxHtml.includes('style="')).toEqual(false);
     expect(skipBoxHtml.includes("d:inline-block p-x:1x bg-color:[color-mix(in_oklab,currentColor_12%,transparent)]")).toEqual(true);
+    expect(skipBoxHtml.includes("decoration-skip-box:all")).toEqual(true);
     expect(skipBoxHtml.includes('data-support="browser-gated"')).toEqual(true);
+    expect(skipInkHtml.includes("decoration-skip-ink:auto")).toEqual(true);
+    expect(skipSpacesHtml.includes("decoration-skip-spaces:[start_end]")).toEqual(true);
     expect(skipSpacesHtml.includes("white-space:pre")).toEqual(true);
     expect(skipSpacesHtml.includes('data-support="browser-gated"')).toEqual(true);
+    expect(underlinePositionHtml.includes("underline-position:[under_left]")).toEqual(true);
+    expect(emphasisSkipHtml.includes("emphasis-skip:[spaces_punctuation]")).toEqual(true);
   });
 
   it("uses TeaCSS layout contexts while retaining browser-gated advanced values", () => {
@@ -54,7 +62,7 @@ describe("text demos", () => {
     expect(transformHtml.includes('style="')).toEqual(false);
     expect(transformHtml.includes('data-support="browser-gated"')).toEqual(true);
     expect(underlineHtml.includes('style="')).toEqual(false);
-    expect(underlineHtml.includes("text-underline-position:[under_left] writing-mode:vertical-rl h:[140px]")).toEqual(true);
+    expect(underlineHtml.includes("underline-position:[under_left] writing-mode:vertical-rl h:[140px]")).toEqual(true);
     expect(wrapStyleHtml.includes('style="')).toEqual(false);
     expect(wrapStyleHtml.includes('data-support="browser-gated"')).toEqual(true);
   });

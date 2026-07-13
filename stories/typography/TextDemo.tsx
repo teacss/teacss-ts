@@ -479,8 +479,8 @@ export function TextDecorationSkipBoxDemo() {
       note="Use all when decorations should jump over inline boxes, or none when the line should pass through."
       samples={[
         {
-          className: "text-decoration-skip-box:all",
-          sampleClassName: "decoration-line:underline text-decoration-skip-box:all",
+          className: "decoration-skip-box:all",
+          sampleClassName: "decoration-line:underline decoration-skip-box:all",
           children: (
             <>
               decoration crosses <span className="d:inline-block p-x:1x bg-color:[color-mix(in_oklab,currentColor_12%,transparent)]">atomic box</span> after
@@ -488,8 +488,8 @@ export function TextDecorationSkipBoxDemo() {
           ),
         },
         {
-          className: "text-decoration-skip-box:none",
-          sampleClassName: "decoration-line:underline text-decoration-skip-box:none",
+          className: "decoration-skip-box:none",
+          sampleClassName: "decoration-line:underline decoration-skip-box:none",
           children: (
             <>
               decoration crosses <span className="d:inline-block p-x:1x bg-color:[color-mix(in_oklab,currentColor_12%,transparent)]">atomic box</span> after
@@ -509,8 +509,8 @@ export function TextDecorationSkipInsetDemo() {
       intro="Controls inset-related skipping behavior for text decoration lines."
       note="Use auto for browser-selected behavior or none to disable inset skipping."
       samples={[
-        { className: "text-decoration-skip-inset:auto", sampleClassName: "decoration-line:underline text-decoration-skip-inset:auto", children: "auto inset skip" },
-        { className: "text-decoration-skip-inset:none", sampleClassName: "decoration-line:underline text-decoration-skip-inset:none", children: "no inset skip" },
+        { className: "decoration-skip-inset:auto", sampleClassName: "decoration-line:underline decoration-skip-inset:auto", children: "auto inset skip" },
+        { className: "decoration-skip-inset:none", sampleClassName: "decoration-line:underline decoration-skip-inset:none", children: "no inset skip" },
       ]}
       supportNote="Browser-gated reference: text-decoration-skip-inset is draft-oriented; emitted CSS remains the source of truth."
     />
@@ -524,9 +524,9 @@ export function TextDecorationSkipSelfDemo() {
       intro="Controls whether decoration lines crossing this element should skip this element's own underline, overline, or line-through area."
       note="Use skip-* values for targeted self-skipping, no-skip to draw through, or bracket syntax to combine skip categories."
       samples={[
-        { className: "text-decoration-skip-self:auto", sampleClassName: "decoration-line:underline text-decoration-skip-self:auto", children: "auto" },
-        { className: "text-decoration-skip-self:skip-underline", sampleClassName: "decoration-line:underline text-decoration-skip-self:skip-underline", children: "skip underline" },
-        { className: "text-decoration-skip-self:[skip-underline_skip-overline]", sampleClassName: "decoration-line:underline text-decoration-skip-self:[skip-underline_skip-overline]", children: "combined" },
+        { className: "decoration-skip-self:auto", sampleClassName: "decoration-line:underline decoration-skip-self:auto", children: "auto" },
+        { className: "decoration-skip-self:skip-underline", sampleClassName: "decoration-line:underline decoration-skip-self:skip-underline", children: "skip underline" },
+        { className: "decoration-skip-self:[skip-underline_skip-overline]", sampleClassName: "decoration-line:underline decoration-skip-self:[skip-underline_skip-overline]", children: "combined" },
       ]}
       supportNote="Browser-gated reference: self-skipping is not a common production CSS surface yet; examples keep the generated tokens learnable."
     />
@@ -540,9 +540,9 @@ export function TextDecorationSkipSpacesDemo() {
       intro="Controls whether decoration lines draw through spaces at the start, end, or across the full text run."
       note="Use all to skip spaces throughout the run, start/end for edge spaces, and bracket syntax to combine start and end."
       samples={[
-        { className: "text-decoration-skip-spaces:none", sampleClassName: "decoration-line:underline text-decoration-skip-spaces:none white-space:pre", children: " spaces stay decorated " },
-        { className: "text-decoration-skip-spaces:all", sampleClassName: "decoration-line:underline text-decoration-skip-spaces:all white-space:pre", children: " spaces may skip " },
-        { className: "text-decoration-skip-spaces:[start_end]", sampleClassName: "decoration-line:underline text-decoration-skip-spaces:[start_end] white-space:pre", children: " edge spaces " },
+        { className: "decoration-skip-spaces:none", sampleClassName: "decoration-line:underline decoration-skip-spaces:none white-space:pre", children: " spaces stay decorated " },
+        { className: "decoration-skip-spaces:all", sampleClassName: "decoration-line:underline decoration-skip-spaces:all white-space:pre", children: " spaces may skip " },
+        { className: "decoration-skip-spaces:[start_end]", sampleClassName: "decoration-line:underline decoration-skip-spaces:[start_end] white-space:pre", children: " edge spaces " },
       ]}
       supportNote="Browser-gated reference: space skipping support varies; inspect the token CSS for exact emitted declarations."
     />
@@ -556,9 +556,9 @@ export function TextUnderlinePositionDemo() {
       intro="Places the underline relative to the text baseline or vertical writing side."
       note="Use under for readable underlines beneath complex scripts, and left/right for vertical writing modes."
       samples={[
-        { className: "text-underline-position:auto", sampleClassName: "decoration-line:underline text-underline-position:auto", children: "auto underline" },
-        { className: "text-underline-position:under", sampleClassName: "decoration-line:underline text-underline-position:under", children: "under text" },
-        { className: "text-underline-position:[under_left]", sampleClassName: "decoration-line:underline text-underline-position:[under_left]", children: "vertical underline beside 縦書き", layoutClassName: "writing-mode:vertical-rl h:[140px]" },
+        { className: "underline-position:auto", sampleClassName: "decoration-line:underline underline-position:auto", children: "auto underline" },
+        { className: "underline-position:under", sampleClassName: "decoration-line:underline underline-position:under", children: "under text" },
+        { className: "underline-position:[under_left]", sampleClassName: "decoration-line:underline underline-position:[under_left]", children: "vertical underline beside 縦書き", layoutClassName: "writing-mode:vertical-rl h:[140px]" },
       ]}
       supportNote="Browser-gated reference: combined underline-position keywords have uneven support. The vertical writing context keeps the real class visible without drawing a substitute underline."
     />
@@ -684,9 +684,9 @@ export function TextEmphasisSkipDemo() {
       intro="Controls which characters should not receive emphasis marks."
       note="Use spaces, punctuation, symbols, and narrow to keep emphasis marks away from categories that would clutter the line."
       samples={[
-        { className: "text-emphasis-skip:spaces", sampleClassName: "emphasis-style:dot text-emphasis-skip:spaces", children: "marks skip spaces" },
-        { className: "text-emphasis-skip:punctuation", sampleClassName: "emphasis-style:dot text-emphasis-skip:punctuation", children: "marks, skip punctuation." },
-        { className: "text-emphasis-skip:[spaces_punctuation]", sampleClassName: "emphasis-style:dot text-emphasis-skip:[spaces_punctuation]", children: "combined skip, here." },
+        { className: "emphasis-skip:spaces", sampleClassName: "emphasis-style:dot emphasis-skip:spaces", children: "marks skip spaces" },
+        { className: "emphasis-skip:punctuation", sampleClassName: "emphasis-style:dot emphasis-skip:punctuation", children: "marks, skip punctuation." },
+        { className: "emphasis-skip:[spaces_punctuation]", sampleClassName: "emphasis-style:dot emphasis-skip:[spaces_punctuation]", children: "combined skip, here." },
       ]}
       supportNote="Browser-gated reference: emphasis skip behavior depends on CSS Text support, but the token surface remains explicit."
     />
@@ -773,12 +773,12 @@ export function TextJustifyDemo() {
 
 export function TextDecorationSkipInkDemo() {
   return (
-    <TextCanvas title="text-decoration-skip-ink" intro="Whether underlines/overlines skip over the glyph descenders they cross." property="text-decoration-skip-ink" label="text-decoration-skip-ink:" note="Use skip ink to keep underlined text readable around descenders like g, j, p, and y.">
-      <DemoSection label="text-decoration-skip-ink:auto" note="The underline lifts around descenders like g, j, p, y.">
-        <p className={`decoration-line:underline text-decoration-skip-ink:auto font-size:[24px] ${textFrameClassName}`}>jumping greyhounds</p>
+    <TextCanvas title="text-decoration-skip-ink" intro="Whether underlines/overlines skip over the glyph descenders they cross." property="text-decoration-skip-ink" label="decoration-skip-ink:" note="Use skip ink to keep underlined text readable around descenders like g, j, p, and y.">
+      <DemoSection label="decoration-skip-ink:auto" note="The underline lifts around descenders like g, j, p, y.">
+        <p className={`decoration-line:underline decoration-skip-ink:auto font-size:[24px] ${textFrameClassName}`}>jumping greyhounds</p>
       </DemoSection>
-      <DemoSection label="text-decoration-skip-ink:none" note="The underline runs straight through every descender.">
-        <p className={`decoration-line:underline text-decoration-skip-ink:none font-size:[24px] ${textFrameClassName}`}>jumping greyhounds</p>
+      <DemoSection label="decoration-skip-ink:none" note="The underline runs straight through every descender.">
+        <p className={`decoration-line:underline decoration-skip-ink:none font-size:[24px] ${textFrameClassName}`}>jumping greyhounds</p>
       </DemoSection>
     </TextCanvas>
   );

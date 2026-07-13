@@ -43,14 +43,14 @@ export const decorations: Rule<Theme>[] = [
   ...makeStaticRules("decoration-style", constants.decorationStyleValues, { property: "text-decoration-style" }),
   // text-decoration-thickness: `text-decoration-thickness:` (full) + `decoration-thickness:` (abbrev); enum (auto/from-font) + bare→px.
   ...makeStaticRules("decoration-thickness", constants.decorationThicknessValues, { property: "text-decoration-thickness" }),
-  // text-underline-position: full W3C property; combinations such as `under left` use `[…]`.
-  ...makeStaticRules("text-underline-position", constants.textUnderlinePositionValues),
-  ...makeStaticRules("text-decoration-skip-box", constants.textDecorationSkipBoxValues),
-  ...makeStaticRules("text-decoration-skip-inset", constants.textDecorationSkipInsetValues),
-  ...makeStaticRules("text-decoration-skip-self", constants.textDecorationSkipSelfValues),
-  ...makeStaticRules("text-decoration-skip-spaces", constants.textDecorationSkipSpacesValues),
-  // text-decoration-skip-ink: `text-decoration-skip-ink:` — `auto | none | all`; `[…]`/`$var`/globals via fallback.
-  ...makeStaticRules("text-decoration-skip-ink", constants.textDecorationSkipInkValues),
+  // text-underline-position: `underline-position:`; combinations such as `under left` use `[…]`.
+  ...makeStaticRules("underline-position", constants.textUnderlinePositionValues, { property: "text-underline-position" }),
+  ...makeStaticRules("decoration-skip-box", constants.textDecorationSkipBoxValues, { property: "text-decoration-skip-box" }),
+  ...makeStaticRules("decoration-skip-inset", constants.textDecorationSkipInsetValues, { property: "text-decoration-skip-inset" }),
+  ...makeStaticRules("decoration-skip-self", constants.textDecorationSkipSelfValues, { property: "text-decoration-skip-self" }),
+  ...makeStaticRules("decoration-skip-spaces", constants.textDecorationSkipSpacesValues, { property: "text-decoration-skip-spaces" }),
+  // text-decoration-skip-ink: `decoration-skip-ink:` — `auto | none | all`; `[…]`/`$var`/globals via fallback.
+  ...makeStaticRules("decoration-skip-ink", constants.textDecorationSkipInkValues, { property: "text-decoration-skip-ink" }),
 
   // ── text-emphasis (style / color / position + shorthand) ─────────────────────
   // Longhands keep their established short prefixes; shorthand uses the full
@@ -59,7 +59,7 @@ export const decorations: Rule<Theme>[] = [
   ...makeStaticRules("emphasis-style", constants.textEmphasisStyleValues, { property: "text-emphasis-style" }),
   // position: `over | under` (combos like `over right` via `[…]`).
   ...makeStaticRules("emphasis-position", constants.textEmphasisPositionValues, { property: "text-emphasis-position" }),
-  ...makeStaticRules("text-emphasis-skip", constants.textEmphasisSkipValues),
+  ...makeStaticRules("emphasis-skip", constants.textEmphasisSkipValues, { property: "text-emphasis-skip" }),
   ["blinkline", { "text-decoration-line": "blink" }],
   ["noneline", { "text-decoration-line": "none" }],
   globalValueRule(/^text-align:(.+)$/, "text-align", "text-align:[]"),
@@ -84,13 +84,13 @@ export const decorations: Rule<Theme>[] = [
   [/^decoration-thickness:(.+)$/, ([, b]) => ({ "text-decoration-thickness": b === "auto" || b === "from-font" ? b : h.bracket.cssvar.global.px(b) }), { autocomplete: ["decoration-thickness:<num>", "decoration-thickness:(auto|from-font)"] }],
   // text-underline-offset: `text-underline-offset:` (full) + `underline-offset:` (abbrev); auto | <length>(bare→px) | <percentage> | [...] | $var | globals.
   [/^underline-offset:(.+)$/, ([, s]) => ({ "text-underline-offset": h.auto.bracket.cssvar.global.px(s) }), { autocomplete: "underline-offset:<num>" }],
-  globalValueRule(/^text-underline-position:(.+)$/, "text-underline-position", ["text-underline-position:(auto|under|left|right)", "text-underline-position:[]"]),
-  // CSS Text Decoration L4 pending longhands/shorthands. Full property prefixes only.
-  globalValueRule(/^text-decoration-skip-box:(.+)$/, "text-decoration-skip-box", ["text-decoration-skip-box:(none|all)"]),
-  globalValueRule(/^text-decoration-skip-inset:(.+)$/, "text-decoration-skip-inset", ["text-decoration-skip-inset:(none|auto)"]),
-  globalValueRule(/^text-decoration-skip-self:(.+)$/, "text-decoration-skip-self", ["text-decoration-skip-self:(auto|skip-all|skip-underline|skip-overline|skip-line-through|no-skip)", "text-decoration-skip-self:[]"]),
-  globalValueRule(/^text-decoration-skip-spaces:(.+)$/, "text-decoration-skip-spaces", ["text-decoration-skip-spaces:(none|all|start|end)", "text-decoration-skip-spaces:[]"]),
-  globalValueRule(/^text-decoration-skip-ink:(.+)$/, "text-decoration-skip-ink", ["text-decoration-skip-ink:(auto|none|all)"]),
+  globalValueRule(/^underline-position:(.+)$/, "text-underline-position", ["underline-position:(auto|under|left|right)", "underline-position:[]"]),
+  // CSS Text Decoration L4 pending longhands use the shared decoration-* utility family.
+  globalValueRule(/^decoration-skip-box:(.+)$/, "text-decoration-skip-box", ["decoration-skip-box:(none|all)"]),
+  globalValueRule(/^decoration-skip-inset:(.+)$/, "text-decoration-skip-inset", ["decoration-skip-inset:(none|auto)"]),
+  globalValueRule(/^decoration-skip-self:(.+)$/, "text-decoration-skip-self", ["decoration-skip-self:(auto|skip-all|skip-underline|skip-overline|skip-line-through|no-skip)", "decoration-skip-self:[]"]),
+  globalValueRule(/^decoration-skip-spaces:(.+)$/, "text-decoration-skip-spaces", ["decoration-skip-spaces:(none|all|start|end)", "decoration-skip-spaces:[]"]),
+  globalValueRule(/^decoration-skip-ink:(.+)$/, "text-decoration-skip-ink", ["decoration-skip-ink:(auto|none|all)"]),
 
   // ── text-stroke (non-standard `-webkit-text-stroke-*`) ───────────────────────
   // longhands: `text-stroke-width:` (bare→px) and `text-stroke-color:` (color grammar).
@@ -101,7 +101,7 @@ export const decorations: Rule<Theme>[] = [
   globalValueRule(/^emphasis-style:(.+)$/, "text-emphasis-style", "emphasis-style:[]"),
   [/^emphasis-color:(.+)$/, colorHandler("text-emphasis-color"), { autocomplete: "emphasis-color:$colors" }],
   globalValueRule(/^emphasis-position:(.+)$/, "text-emphasis-position", "emphasis-position:[]"),
-  globalValueRule(/^text-emphasis-skip:(.+)$/, "text-emphasis-skip", ["text-emphasis-skip:(spaces|punctuation|symbols|narrow)", "text-emphasis-skip:[]"]),
+  globalValueRule(/^emphasis-skip:(.+)$/, "text-emphasis-skip", ["emphasis-skip:(spaces|punctuation|symbols|narrow)", "emphasis-skip:[]"]),
   // shorthand: `none` + `[filled_red]`-style combos + `$var`/globals.
   [/^text-emphasis:(.+)$/, ([, s]) => ({ "text-emphasis": h.bracket.cssvar.none.global(s) }), { autocomplete: ["text-emphasis:none", "text-emphasis:[]"] }],
 ];

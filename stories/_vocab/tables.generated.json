@@ -62724,187 +62724,187 @@
     ],
     "text-decoration-skip-ink": [
       {
-        "class": "text-decoration-skip-ink:auto",
+        "class": "decoration-skip-ink:auto",
         "css": "text-decoration-skip-ink:auto;"
       },
       {
-        "class": "text-decoration-skip-ink:none",
+        "class": "decoration-skip-ink:none",
         "css": "text-decoration-skip-ink:none;"
       },
       {
-        "class": "text-decoration-skip-ink:all",
+        "class": "decoration-skip-ink:all",
         "css": "text-decoration-skip-ink:all;"
       },
       {
-        "class": "text-decoration-skip-ink:inherit",
+        "class": "decoration-skip-ink:inherit",
         "css": "text-decoration-skip-ink:inherit;"
       },
       {
-        "class": "text-decoration-skip-ink:initial",
+        "class": "decoration-skip-ink:initial",
         "css": "text-decoration-skip-ink:initial;"
       },
       {
-        "class": "text-decoration-skip-ink:revert",
+        "class": "decoration-skip-ink:revert",
         "css": "text-decoration-skip-ink:revert;"
       },
       {
-        "class": "text-decoration-skip-ink:revert-layer",
+        "class": "decoration-skip-ink:revert-layer",
         "css": "text-decoration-skip-ink:revert-layer;"
       },
       {
-        "class": "text-decoration-skip-ink:unset",
+        "class": "decoration-skip-ink:unset",
         "css": "text-decoration-skip-ink:unset;"
       }
     ],
     "text-decoration-skip-box": [
       {
-        "class": "text-decoration-skip-box:none",
+        "class": "decoration-skip-box:none",
         "css": "text-decoration-skip-box:none;"
       },
       {
-        "class": "text-decoration-skip-box:all",
+        "class": "decoration-skip-box:all",
         "css": "text-decoration-skip-box:all;"
       },
       {
-        "class": "text-decoration-skip-box:inherit",
+        "class": "decoration-skip-box:inherit",
         "css": "text-decoration-skip-box:inherit;"
       },
       {
-        "class": "text-decoration-skip-box:initial",
+        "class": "decoration-skip-box:initial",
         "css": "text-decoration-skip-box:initial;"
       },
       {
-        "class": "text-decoration-skip-box:revert",
+        "class": "decoration-skip-box:revert",
         "css": "text-decoration-skip-box:revert;"
       },
       {
-        "class": "text-decoration-skip-box:revert-layer",
+        "class": "decoration-skip-box:revert-layer",
         "css": "text-decoration-skip-box:revert-layer;"
       },
       {
-        "class": "text-decoration-skip-box:unset",
+        "class": "decoration-skip-box:unset",
         "css": "text-decoration-skip-box:unset;"
       }
     ],
     "text-decoration-skip-inset": [
       {
-        "class": "text-decoration-skip-inset:none",
+        "class": "decoration-skip-inset:none",
         "css": "text-decoration-skip-inset:none;"
       },
       {
-        "class": "text-decoration-skip-inset:auto",
+        "class": "decoration-skip-inset:auto",
         "css": "text-decoration-skip-inset:auto;"
       },
       {
-        "class": "text-decoration-skip-inset:inherit",
+        "class": "decoration-skip-inset:inherit",
         "css": "text-decoration-skip-inset:inherit;"
       },
       {
-        "class": "text-decoration-skip-inset:initial",
+        "class": "decoration-skip-inset:initial",
         "css": "text-decoration-skip-inset:initial;"
       },
       {
-        "class": "text-decoration-skip-inset:revert",
+        "class": "decoration-skip-inset:revert",
         "css": "text-decoration-skip-inset:revert;"
       },
       {
-        "class": "text-decoration-skip-inset:revert-layer",
+        "class": "decoration-skip-inset:revert-layer",
         "css": "text-decoration-skip-inset:revert-layer;"
       },
       {
-        "class": "text-decoration-skip-inset:unset",
+        "class": "decoration-skip-inset:unset",
         "css": "text-decoration-skip-inset:unset;"
       }
     ],
     "text-decoration-skip-self": [
       {
-        "class": "text-decoration-skip-self:auto",
+        "class": "decoration-skip-self:auto",
         "css": "text-decoration-skip-self:auto;"
       },
       {
-        "class": "text-decoration-skip-self:skip-all",
+        "class": "decoration-skip-self:skip-all",
         "css": "text-decoration-skip-self:skip-all;"
       },
       {
-        "class": "text-decoration-skip-self:skip-underline",
+        "class": "decoration-skip-self:skip-underline",
         "css": "text-decoration-skip-self:skip-underline;"
       },
       {
-        "class": "text-decoration-skip-self:skip-overline",
+        "class": "decoration-skip-self:skip-overline",
         "css": "text-decoration-skip-self:skip-overline;"
       },
       {
-        "class": "text-decoration-skip-self:skip-line-through",
+        "class": "decoration-skip-self:skip-line-through",
         "css": "text-decoration-skip-self:skip-line-through;"
       },
       {
-        "class": "text-decoration-skip-self:no-skip",
+        "class": "decoration-skip-self:no-skip",
         "css": "text-decoration-skip-self:no-skip;"
       },
       {
-        "class": "text-decoration-skip-self:inherit",
+        "class": "decoration-skip-self:inherit",
         "css": "text-decoration-skip-self:inherit;"
       },
       {
-        "class": "text-decoration-skip-self:initial",
+        "class": "decoration-skip-self:initial",
         "css": "text-decoration-skip-self:initial;"
       },
       {
-        "class": "text-decoration-skip-self:revert",
+        "class": "decoration-skip-self:revert",
         "css": "text-decoration-skip-self:revert;"
       },
       {
-        "class": "text-decoration-skip-self:revert-layer",
+        "class": "decoration-skip-self:revert-layer",
         "css": "text-decoration-skip-self:revert-layer;"
       },
       {
-        "class": "text-decoration-skip-self:unset",
+        "class": "decoration-skip-self:unset",
         "css": "text-decoration-skip-self:unset;"
       },
       {
-        "class": "text-decoration-skip-self:[skip-underline_skip-overline]",
+        "class": "decoration-skip-self:[skip-underline_skip-overline]",
         "css": "text-decoration-skip-self:skip-underline skip-overline;"
       }
     ],
     "text-decoration-skip-spaces": [
       {
-        "class": "text-decoration-skip-spaces:none",
+        "class": "decoration-skip-spaces:none",
         "css": "text-decoration-skip-spaces:none;"
       },
       {
-        "class": "text-decoration-skip-spaces:all",
+        "class": "decoration-skip-spaces:all",
         "css": "text-decoration-skip-spaces:all;"
       },
       {
-        "class": "text-decoration-skip-spaces:start",
+        "class": "decoration-skip-spaces:start",
         "css": "text-decoration-skip-spaces:start;"
       },
       {
-        "class": "text-decoration-skip-spaces:end",
+        "class": "decoration-skip-spaces:end",
         "css": "text-decoration-skip-spaces:end;"
       },
       {
-        "class": "text-decoration-skip-spaces:inherit",
+        "class": "decoration-skip-spaces:inherit",
         "css": "text-decoration-skip-spaces:inherit;"
       },
       {
-        "class": "text-decoration-skip-spaces:initial",
+        "class": "decoration-skip-spaces:initial",
         "css": "text-decoration-skip-spaces:initial;"
       },
       {
-        "class": "text-decoration-skip-spaces:revert",
+        "class": "decoration-skip-spaces:revert",
         "css": "text-decoration-skip-spaces:revert;"
       },
       {
-        "class": "text-decoration-skip-spaces:revert-layer",
+        "class": "decoration-skip-spaces:revert-layer",
         "css": "text-decoration-skip-spaces:revert-layer;"
       },
       {
-        "class": "text-decoration-skip-spaces:unset",
+        "class": "decoration-skip-spaces:unset",
         "css": "text-decoration-skip-spaces:unset;"
       },
       {
-        "class": "text-decoration-skip-spaces:[start_end]",
+        "class": "decoration-skip-spaces:[start_end]",
         "css": "text-decoration-skip-spaces:start end;"
       }
     ],
@@ -62916,43 +62916,43 @@
     ],
     "text-underline-position": [
       {
-        "class": "text-underline-position:auto",
+        "class": "underline-position:auto",
         "css": "text-underline-position:auto;"
       },
       {
-        "class": "text-underline-position:under",
+        "class": "underline-position:under",
         "css": "text-underline-position:under;"
       },
       {
-        "class": "text-underline-position:left",
+        "class": "underline-position:left",
         "css": "text-underline-position:left;"
       },
       {
-        "class": "text-underline-position:right",
+        "class": "underline-position:right",
         "css": "text-underline-position:right;"
       },
       {
-        "class": "text-underline-position:inherit",
+        "class": "underline-position:inherit",
         "css": "text-underline-position:inherit;"
       },
       {
-        "class": "text-underline-position:initial",
+        "class": "underline-position:initial",
         "css": "text-underline-position:initial;"
       },
       {
-        "class": "text-underline-position:revert",
+        "class": "underline-position:revert",
         "css": "text-underline-position:revert;"
       },
       {
-        "class": "text-underline-position:revert-layer",
+        "class": "underline-position:revert-layer",
         "css": "text-underline-position:revert-layer;"
       },
       {
-        "class": "text-underline-position:unset",
+        "class": "underline-position:unset",
         "css": "text-underline-position:unset;"
       },
       {
-        "class": "text-underline-position:[under_left]",
+        "class": "underline-position:[under_left]",
         "css": "text-underline-position:under left;"
       }
     ],
@@ -64602,43 +64602,43 @@
     ],
     "text-emphasis-skip": [
       {
-        "class": "text-emphasis-skip:spaces",
+        "class": "emphasis-skip:spaces",
         "css": "text-emphasis-skip:spaces;"
       },
       {
-        "class": "text-emphasis-skip:punctuation",
+        "class": "emphasis-skip:punctuation",
         "css": "text-emphasis-skip:punctuation;"
       },
       {
-        "class": "text-emphasis-skip:symbols",
+        "class": "emphasis-skip:symbols",
         "css": "text-emphasis-skip:symbols;"
       },
       {
-        "class": "text-emphasis-skip:narrow",
+        "class": "emphasis-skip:narrow",
         "css": "text-emphasis-skip:narrow;"
       },
       {
-        "class": "text-emphasis-skip:inherit",
+        "class": "emphasis-skip:inherit",
         "css": "text-emphasis-skip:inherit;"
       },
       {
-        "class": "text-emphasis-skip:initial",
+        "class": "emphasis-skip:initial",
         "css": "text-emphasis-skip:initial;"
       },
       {
-        "class": "text-emphasis-skip:revert",
+        "class": "emphasis-skip:revert",
         "css": "text-emphasis-skip:revert;"
       },
       {
-        "class": "text-emphasis-skip:revert-layer",
+        "class": "emphasis-skip:revert-layer",
         "css": "text-emphasis-skip:revert-layer;"
       },
       {
-        "class": "text-emphasis-skip:unset",
+        "class": "emphasis-skip:unset",
         "css": "text-emphasis-skip:unset;"
       },
       {
-        "class": "text-emphasis-skip:[spaces_punctuation]",
+        "class": "emphasis-skip:[spaces_punctuation]",
         "css": "text-emphasis-skip:spaces punctuation;"
       }
     ],

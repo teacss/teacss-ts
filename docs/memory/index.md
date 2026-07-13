@@ -25,4 +25,5 @@ This folder stores durable project notes explicitly requested by the user or dis
 - [Chromium-unsupported properties are not provided](chromium-unsupported-properties-not-provided.md): utilities for explicitly unsupported or removed Chrome properties are excluded until interoperable browser support exists.
 - [Chromium property review decisions](chromium-supported-properties-planned.md): records which multicol and gap-decoration properties are implemented or intentionally not provided.
 - [Font synthesis uses longhands only](font-synthesis-longhands-only.md): provides weight, style, and small-caps controls while intentionally omitting the resetting shorthand and unsupported position longhand.
+- [Decoration utility prefixes omit `text-`](decoration-utility-prefixes.md): text decoration skip, underline position, and emphasis skip use the canonical `decoration-*`, `underline-*`, and `emphasis-*` TeaCSS families while emitting standard `text-*` CSS properties.
 - [Rule inset component boundary](rule-inset-component-boundary.md): cap/junction shorthands use full names and do not expose start/end subdivisions.

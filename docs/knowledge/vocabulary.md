@@ -3635,67 +3635,67 @@ Group order:
 
 | 名称 | 结果 |
 |---|---|
-| `text-decoration-skip-ink:auto` | `text-decoration-skip-ink:auto;` |
-| `text-decoration-skip-ink:none` | `text-decoration-skip-ink:none;` |
-| `text-decoration-skip-ink:all` | `text-decoration-skip-ink:all;` |
-| `text-decoration-skip-ink:inherit` | `text-decoration-skip-ink:inherit;` |
-| `text-decoration-skip-ink:initial` | `text-decoration-skip-ink:initial;` |
-| `text-decoration-skip-ink:revert` | `text-decoration-skip-ink:revert;` |
-| `text-decoration-skip-ink:revert-layer` | `text-decoration-skip-ink:revert-layer;` |
-| `text-decoration-skip-ink:unset` | `text-decoration-skip-ink:unset;` |
+| `decoration-skip-ink:auto` | `text-decoration-skip-ink:auto;` |
+| `decoration-skip-ink:none` | `text-decoration-skip-ink:none;` |
+| `decoration-skip-ink:all` | `text-decoration-skip-ink:all;` |
+| `decoration-skip-ink:inherit` | `text-decoration-skip-ink:inherit;` |
+| `decoration-skip-ink:initial` | `text-decoration-skip-ink:initial;` |
+| `decoration-skip-ink:revert` | `text-decoration-skip-ink:revert;` |
+| `decoration-skip-ink:revert-layer` | `text-decoration-skip-ink:revert-layer;` |
+| `decoration-skip-ink:unset` | `text-decoration-skip-ink:unset;` |
 
 ### text-decoration-skip-box
 
 | 名称 | 结果 |
 |---|---|
-| `text-decoration-skip-box:none` | `text-decoration-skip-box:none;` |
-| `text-decoration-skip-box:all` | `text-decoration-skip-box:all;` |
-| `text-decoration-skip-box:inherit` | `text-decoration-skip-box:inherit;` |
-| `text-decoration-skip-box:initial` | `text-decoration-skip-box:initial;` |
-| `text-decoration-skip-box:revert` | `text-decoration-skip-box:revert;` |
-| `text-decoration-skip-box:revert-layer` | `text-decoration-skip-box:revert-layer;` |
-| `text-decoration-skip-box:unset` | `text-decoration-skip-box:unset;` |
+| `decoration-skip-box:none` | `text-decoration-skip-box:none;` |
+| `decoration-skip-box:all` | `text-decoration-skip-box:all;` |
+| `decoration-skip-box:inherit` | `text-decoration-skip-box:inherit;` |
+| `decoration-skip-box:initial` | `text-decoration-skip-box:initial;` |
+| `decoration-skip-box:revert` | `text-decoration-skip-box:revert;` |
+| `decoration-skip-box:revert-layer` | `text-decoration-skip-box:revert-layer;` |
+| `decoration-skip-box:unset` | `text-decoration-skip-box:unset;` |
 
 ### text-decoration-skip-inset
 
 | 名称 | 结果 |
 |---|---|
-| `text-decoration-skip-inset:none` | `text-decoration-skip-inset:none;` |
-| `text-decoration-skip-inset:auto` | `text-decoration-skip-inset:auto;` |
-| `text-decoration-skip-inset:inherit` | `text-decoration-skip-inset:inherit;` |
-| `text-decoration-skip-inset:initial` | `text-decoration-skip-inset:initial;` |
-| `text-decoration-skip-inset:revert` | `text-decoration-skip-inset:revert;` |
-| `text-decoration-skip-inset:revert-layer` | `text-decoration-skip-inset:revert-layer;` |
-| `text-decoration-skip-inset:unset` | `text-decoration-skip-inset:unset;` |
+| `decoration-skip-inset:none` | `text-decoration-skip-inset:none;` |
+| `decoration-skip-inset:auto` | `text-decoration-skip-inset:auto;` |
+| `decoration-skip-inset:inherit` | `text-decoration-skip-inset:inherit;` |
+| `decoration-skip-inset:initial` | `text-decoration-skip-inset:initial;` |
+| `decoration-skip-inset:revert` | `text-decoration-skip-inset:revert;` |
+| `decoration-skip-inset:revert-layer` | `text-decoration-skip-inset:revert-layer;` |
+| `decoration-skip-inset:unset` | `text-decoration-skip-inset:unset;` |
 
 ### text-decoration-skip-self
 
 | 名称 | 结果 |
 |---|---|
-| `text-decoration-skip-self:auto` | `text-decoration-skip-self:auto;` |
-| `text-decoration-skip-self:skip-all` | `text-decoration-skip-self:skip-all;` |
-| `text-decoration-skip-self:skip-underline` | `text-decoration-skip-self:skip-underline;` |
-| `text-decoration-skip-self:skip-overline` | `text-decoration-skip-self:skip-overline;` |
-| `text-decoration-skip-self:skip-line-through` | `text-decoration-skip-self:skip-line-through;` |
-| `text-decoration-skip-self:no-skip` | `text-decoration-skip-self:no-skip;` |
-| `text-decoration-skip-self:inherit` | `text-decoration-skip-self:inherit;` |
-| `text-decoration-skip-self:initial` | `text-decoration-skip-self:initial;` |
-| `text-decoration-skip-self:revert` | `text-decoration-skip-self:revert;` |
+| `decoration-skip-self:auto` | `text-decoration-skip-self:auto;` |
+| `decoration-skip-self:skip-all` | `text-decoration-skip-self:skip-all;` |
+| `decoration-skip-self:skip-underline` | `text-decoration-skip-self:skip-underline;` |
+| `decoration-skip-self:skip-overline` | `text-decoration-skip-self:skip-overline;` |
+| `decoration-skip-self:skip-line-through` | `text-decoration-skip-self:skip-line-through;` |
+| `decoration-skip-self:no-skip` | `text-decoration-skip-self:no-skip;` |
+| `decoration-skip-self:inherit` | `text-decoration-skip-self:inherit;` |
+| `decoration-skip-self:initial` | `text-decoration-skip-self:initial;` |
+| `decoration-skip-self:revert` | `text-decoration-skip-self:revert;` |
 | … | Storybook 展示剩余 3 条生成示例 |
 
 ### text-decoration-skip-spaces
 
 | 名称 | 结果 |
 |---|---|
-| `text-decoration-skip-spaces:none` | `text-decoration-skip-spaces:none;` |
-| `text-decoration-skip-spaces:all` | `text-decoration-skip-spaces:all;` |
-| `text-decoration-skip-spaces:start` | `text-decoration-skip-spaces:start;` |
-| `text-decoration-skip-spaces:end` | `text-decoration-skip-spaces:end;` |
-| `text-decoration-skip-spaces:inherit` | `text-decoration-skip-spaces:inherit;` |
-| `text-decoration-skip-spaces:initial` | `text-decoration-skip-spaces:initial;` |
-| `text-decoration-skip-spaces:revert` | `text-decoration-skip-spaces:revert;` |
-| `text-decoration-skip-spaces:revert-layer` | `text-decoration-skip-spaces:revert-layer;` |
-| `text-decoration-skip-spaces:unset` | `text-decoration-skip-spaces:unset;` |
+| `decoration-skip-spaces:none` | `text-decoration-skip-spaces:none;` |
+| `decoration-skip-spaces:all` | `text-decoration-skip-spaces:all;` |
+| `decoration-skip-spaces:start` | `text-decoration-skip-spaces:start;` |
+| `decoration-skip-spaces:end` | `text-decoration-skip-spaces:end;` |
+| `decoration-skip-spaces:inherit` | `text-decoration-skip-spaces:inherit;` |
+| `decoration-skip-spaces:initial` | `text-decoration-skip-spaces:initial;` |
+| `decoration-skip-spaces:revert` | `text-decoration-skip-spaces:revert;` |
+| `decoration-skip-spaces:revert-layer` | `text-decoration-skip-spaces:revert-layer;` |
+| `decoration-skip-spaces:unset` | `text-decoration-skip-spaces:unset;` |
 | … | Storybook 展示剩余 1 条生成示例 |
 
 ### text-underline-offset
@@ -3708,15 +3708,15 @@ Group order:
 
 | 名称 | 结果 |
 |---|---|
-| `text-underline-position:auto` | `text-underline-position:auto;` |
-| `text-underline-position:under` | `text-underline-position:under;` |
-| `text-underline-position:left` | `text-underline-position:left;` |
-| `text-underline-position:right` | `text-underline-position:right;` |
-| `text-underline-position:inherit` | `text-underline-position:inherit;` |
-| `text-underline-position:initial` | `text-underline-position:initial;` |
-| `text-underline-position:revert` | `text-underline-position:revert;` |
-| `text-underline-position:revert-layer` | `text-underline-position:revert-layer;` |
-| `text-underline-position:unset` | `text-underline-position:unset;` |
+| `underline-position:auto` | `text-underline-position:auto;` |
+| `underline-position:under` | `text-underline-position:under;` |
+| `underline-position:left` | `text-underline-position:left;` |
+| `underline-position:right` | `text-underline-position:right;` |
+| `underline-position:inherit` | `text-underline-position:inherit;` |
+| `underline-position:initial` | `text-underline-position:initial;` |
+| `underline-position:revert` | `text-underline-position:revert;` |
+| `underline-position:revert-layer` | `text-underline-position:revert-layer;` |
+| `underline-position:unset` | `text-underline-position:unset;` |
 | … | Storybook 展示剩余 1 条生成示例 |
 
 ### text-emphasis
@@ -3774,15 +3774,15 @@ Group order:
 
 | 名称 | 结果 |
 |---|---|
-| `text-emphasis-skip:spaces` | `text-emphasis-skip:spaces;` |
-| `text-emphasis-skip:punctuation` | `text-emphasis-skip:punctuation;` |
-| `text-emphasis-skip:symbols` | `text-emphasis-skip:symbols;` |
-| `text-emphasis-skip:narrow` | `text-emphasis-skip:narrow;` |
-| `text-emphasis-skip:inherit` | `text-emphasis-skip:inherit;` |
-| `text-emphasis-skip:initial` | `text-emphasis-skip:initial;` |
-| `text-emphasis-skip:revert` | `text-emphasis-skip:revert;` |
-| `text-emphasis-skip:revert-layer` | `text-emphasis-skip:revert-layer;` |
-| `text-emphasis-skip:unset` | `text-emphasis-skip:unset;` |
+| `emphasis-skip:spaces` | `text-emphasis-skip:spaces;` |
+| `emphasis-skip:punctuation` | `text-emphasis-skip:punctuation;` |
+| `emphasis-skip:symbols` | `text-emphasis-skip:symbols;` |
+| `emphasis-skip:narrow` | `text-emphasis-skip:narrow;` |
+| `emphasis-skip:inherit` | `text-emphasis-skip:inherit;` |
+| `emphasis-skip:initial` | `text-emphasis-skip:initial;` |
+| `emphasis-skip:revert` | `text-emphasis-skip:revert;` |
+| `emphasis-skip:revert-layer` | `text-emphasis-skip:revert-layer;` |
+| `emphasis-skip:unset` | `text-emphasis-skip:unset;` |
 | … | Storybook 展示剩余 1 条生成示例 |
 
 ### text-stroke
