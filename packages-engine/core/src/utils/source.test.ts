@@ -87,6 +87,16 @@ describe("transformSkipCode / restoreSkipCode", () => {
 
     expect(restoreSkipCode(transformed, map)).toEqual(code);
   });
+
+  it("replaces the matched occurrence instead of earlier identical text", () => {
+    const code = "@skip(a) target:@skip(a)";
+    const map = new Map<string, string>();
+
+    const transformed = transformSkipCode(code, map, /(?<=target:)@skip\([^)]*\)/g, "TEA_SKIP_");
+
+    expect(transformed.startsWith("@skip(a) target:TEA_SKIP_")).toEqual(true);
+    expect(restoreSkipCode(transformed, map)).toEqual(code);
+  });
 });
 
 describe("replaceAsync", () => {

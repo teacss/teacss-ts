@@ -35,6 +35,16 @@ describe("splitCode — `{decl;decl}@cond` groups still expand", () => {
 });
 
 describe("splitCode — bracket regions survive the split", () => {
+  it("does not mask JavaScript arrays that contain class tokens", () => {
+    expect(tokens('const classes = ["grid-columns:5", "grid-columns:6"]')).toEqual(expect.arrayContaining(["grid-columns:5", "grid-columns:6"]));
+  });
+
+  it("masks the matched bracket occurrence when the same text appears earlier", () => {
+    const code = `const example = "[chapter_'_'counter(chapter)]"; className="string-set:[chapter_'_'counter(chapter)]"`;
+
+    expect(tokens(code)).toContain("string-set:[chapter_'_'counter(chapter)]");
+  });
+
   it("keeps a quoted empty `content:['']` whole (was shredded at the inner quotes)", () => {
     const t = tokens("<div class=\"content:[''] flex\">");
     expect(t).toContain("content:['']");
