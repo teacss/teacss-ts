@@ -243,7 +243,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
 
     const names = new Set<string>([raw]);
     for (const [name, utils] of this.cache.entries()) {
-      if (utils && sameStringifiedUtilBodies(utils, target)) names.add(name);
+      if (utils && !name.endsWith(" -") && sameStringifiedUtilBodies(utils, target)) names.add(name);
     }
     return [...names];
   }

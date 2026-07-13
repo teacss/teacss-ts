@@ -176,6 +176,15 @@ describe("autocomplete-parse", () => {
           "text-magenta",
           "text-md",
         ]
-      `);
+    `);
+  });
+
+  it("does not resolve inherited shorthand or theme keys", () => {
+    const inheritedShorthand = parseAutocomplete("x-<toString>");
+    expect(inheritedShorthand.errors.map((error) => error.message)).toEqual(["Unknown template shorthand: <toString>"]);
+
+    const values = Object.assign(Object.create({ inherited: { bad: "bad" } }), { own: { good: "good" } });
+    const parsed = parseAutocomplete("x-$values", { values });
+    expect(parsed.suggest("x-", "fuzzy")?.includes("x-inherited-bad")).toEqual(false);
   });
 });

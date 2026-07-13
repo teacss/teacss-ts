@@ -11,6 +11,7 @@ test("reports cached equivalent tokens without exposing parse cache tuples", asy
   });
 
   await generator.generate(["alias-a", "alias-b", "other"], { preflights: false });
+  await generator.parseToken("alias-a", "-");
 
   expect(generator.getCachedEquivalentTokens("alias-a").sort()).toEqual(["alias-a", "alias-b"]);
   expect(generator.getCachedEquivalentTokens("other")).toEqual(["other"]);

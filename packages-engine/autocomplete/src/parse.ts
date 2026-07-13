@@ -50,7 +50,7 @@ export function parseAutocomplete(template: string, theme: any = {}, extraShorth
   };
 
   template = template.replace(/<(\w+)>/g, (match, key, _, raw) => {
-    if (!newShorthands[key]) {
+    if (!Object.hasOwn(newShorthands, key)) {
       errors.push(new AutocompleteParseError(`Unknown template shorthand: <${key}>`, raw));
       return match;
     }
@@ -80,7 +80,7 @@ export function parseAutocomplete(template: string, theme: any = {}, extraShorth
           type: "theme",
           objects: m[1].split("|").map((i) => {
             return i.split(".").reduce((v, k) => {
-              if (!k || !v[k]) {
+              if (!k || v == null || typeof v !== "object" || !Object.hasOwn(v, k) || !v[k]) {
                 errors.push(new AutocompleteParseError(`Invalid theme key: ${k}`, m.input));
                 return {};
               }
@@ -211,7 +211,7 @@ function getValuesFromPartTemplate(part: AutocompleteTemplatePart): string[] {
   if (part.type === "theme") {
     return part.objects.flatMap((i) => {
       const keys = Object.keys(i).filter((i) => i && i[0] !== "_");
-      for (const key in i) {
+      for (const key of Object.keys(i)) {
         const value = i[key];
         if (value === null || value === undefined) continue;
         if (typeof value === "object" && !Array.isArray(value)) {

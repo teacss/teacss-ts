@@ -66,7 +66,7 @@ export function createAutocomplete(generator: TeacssGenerator, options: Autocomp
           // autocomplete will need to reverse it which is not possible
           if (idx === -1) idx = 0;
           const variantPrefix = input.slice(0, idx);
-          const variantSuffix = input.slice(idx + input.length);
+          const variantSuffix = input.slice(idx + processed.length);
 
           const result = processSuggestions(await Promise.all([suggestSelf(processed), suggestStatic(processed), suggestInstanceCache(processed), suggestFromTemplates(processed)]), variantPrefix, variantSuffix);
           return result;
@@ -137,7 +137,10 @@ export function createAutocomplete(generator: TeacssGenerator, options: Autocomp
 
   async function suggestInstanceCache(input: string) {
     const keys = Array.from(generator.cache.entries());
-    return keys.filter((i) => i[1] && i[0].startsWith(input)).map((i) => i[0]);
+    return keys
+      .filter((i) => i[1])
+      .map(([key]) => key.replace(/ -$/, ""))
+      .filter((key) => key.startsWith(input));
   }
 
   async function suggestFromTemplates(input: string) {
