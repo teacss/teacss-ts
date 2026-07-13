@@ -43,6 +43,13 @@ describe("Mask demos", () => {
     expect(html.includes("Keeps only the overlap between the current source layer and destination layers below")).toEqual(true);
   });
 
+  it("uses a visible luminance source when comparing mask modes", () => {
+    const html = renderToStaticMarkup(<MaskModeDemo />);
+
+    expect(html.includes("mask-image:[radial-gradient(circle_at_center,white_0_28%,gray_29%_45%,transparent_55%)]")).toEqual(true);
+    expect(html.includes("luminance fades the gray ring")).toEqual(true);
+  });
+
   it("uses a non-square intrinsic SVG fixture for mask position and size", () => {
     const positionHtml = renderToStaticMarkup(<MaskPositionDemo />);
     const sizeHtml = renderToStaticMarkup(<MaskSizeDemo />);

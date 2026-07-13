@@ -6,6 +6,7 @@ import { MaskCoreExamples, type MaskExampleGroup, MaskTokenReference } from "./m
 const maskSampleClassName = "box-sizing:border w:[140px] h:[140px] bg-image:[linear-gradient(135deg,#0f766e,#ec4899)]";
 const maskBoxModelClassName = "p:6x border-width:8 border-style:dashed border-color:[rgba(255,255,255,0.55)]";
 const tile = "mask-image:[radial-gradient(circle_at_center,black_45%,transparent_55%)]";
+const maskModeTile = "mask-image:[radial-gradient(circle_at_center,white_0_28%,gray_29%_45%,transparent_55%)]";
 const solidMask = "mask-image:[linear-gradient(black,black)] mask-size:full mask-repeat:no-repeat";
 const intrinsicMaskSourceUrl = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="120" height="60" viewBox="0 0 120 60" preserveAspectRatio="none"><path fill="white" d="M4 4h68v20H40v32H4z"/><circle cx="96" cy="40" r="16" fill="white"/></svg>')}`;
 const intrinsicMaskAssetStyle = { maskImage: `url("${intrinsicMaskSourceUrl}")` } as CSSProperties;
@@ -153,13 +154,13 @@ export function MaskModeDemo() {
       groups={[
         {
           title: "CSS keywords",
-          note: "Use alpha or luminance explicitly, or match-source when the source should decide.",
-          samples: [<StaticMaskSample key="luminance" className={`mask-mode:luminance ${tile}`} label={`mask-mode:luminance ${tile}`} />, <StaticMaskSample key="alpha" className={`mask-mode:alpha ${tile}`} label={`mask-mode:alpha ${tile}`} />],
+          note: "The shared white-and-gray source keeps both rings opaque under alpha; luminance fades the gray ring according to brightness.",
+          samples: [<StaticMaskSample key="luminance" className={`mask-mode:luminance ${maskModeTile}`} label={`mask-mode:luminance ${maskModeTile}`} />, <StaticMaskSample key="alpha" className={`mask-mode:alpha ${maskModeTile}`} label={`mask-mode:alpha ${maskModeTile}`} />],
         },
         {
           title: "TeaCSS alias",
           note: "match is the shorter TeaCSS form for match-source.",
-          samples: [<StaticMaskSample key="match" className={`mask-mode:match ${tile}`} label={`mask-mode:match ${tile}`} />],
+          samples: [<StaticMaskSample key="match" className={`mask-mode:match ${maskModeTile}`} label={`mask-mode:match ${maskModeTile}`} />],
         },
       ]}
     />
