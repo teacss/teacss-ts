@@ -4,6 +4,13 @@ import type { SourceCodeTransformerEnforce, TeacssPluginContext } from "@teacss/
 import { IGNORE_COMMENT, restoreSkipCode, SKIP_COMMENT_RE, transformSkipCode } from "@teacss/core";
 import MagicString from "magic-string";
 
+function composeSourceMaps(maps: EncodedSourceMap[], original: string): EncodedSourceMap {
+  return remapping([...maps].reverse(), (_, context) => {
+    context.content = original;
+    return null;
+  }) as EncodedSourceMap;
+}
+
 export async function applyTransformers(ctx: TeacssPluginContext, original: string, id: string, enforce: SourceCodeTransformerEnforce = "default") {
   if (original.includes(IGNORE_COMMENT)) return;
 
@@ -33,10 +40,7 @@ export async function applyTransformers(ctx: TeacssPluginContext, original: stri
     // ctx.affectedModules.add(id)
     return {
       code,
-      map: remapping(maps, (_, ctx) => {
-        ctx.content = code;
-        return null;
-      }) as any,
+      map: composeSourceMaps(maps, original),
     };
   }
 }
@@ -45,13 +49,15 @@ export async function applyTransformers(ctx: TeacssPluginContext, original: stri
 export async function applyTransformerPipeline(ctx: TeacssPluginContext, original: string, id: string) {
   let code = original;
   let result: Awaited<ReturnType<typeof applyTransformers>>;
+  const maps: EncodedSourceMap[] = [];
 
   for (const enforce of ["pre", "default", "post"] as const) {
     const next = await applyTransformers(ctx, code, id, enforce);
     if (!next) continue;
     code = next.code;
+    maps.push(next.map);
     result = next;
   }
 
-  return result;
+  return result ? { ...result, map: composeSourceMaps(maps, original) } : undefined;
 }

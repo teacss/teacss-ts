@@ -29,6 +29,15 @@ describe("applyTransformers", () => {
     expect(res?.code).toBe("a{}/*x*/");
   });
 
+  it("composes multiple transformer maps back to the original source", async () => {
+    const ctx = ctxWith([{ transform: (s: any) => s.remove(0, 1) }, { transform: (s: any) => s.prepend("X") }]);
+    const res = await applyTransformers(ctx, "abc", "a.ts");
+
+    expect(res?.code).toEqual("Xbc");
+    expect(res?.map.mappings).toEqual("CAAC,CAAC");
+    expect(res?.map.sourcesContent).toEqual(["abc"]);
+  });
+
   it("skips transformers whose enforce phase does not match", async () => {
     const ctx = ctxWith([{ enforce: "pre", transform: (s: any) => s.append("X") }]);
     expect(await applyTransformers(ctx, "a", "a.ts", "default")).toBeUndefined();
@@ -42,6 +51,19 @@ describe("applyTransformers", () => {
     ]);
     const res = await applyTransformerPipeline(ctx, "a", "a.ts");
     expect(res?.code).toBe("aPDS");
+  });
+
+  it("composes pre, default, and post maps back to the pipeline input", async () => {
+    const ctx = ctxWith([
+      { enforce: "pre", transform: (s: any) => s.remove(0, 1) },
+      { enforce: "default", transform: (s: any) => s.prepend("X") },
+      { enforce: "post", transform: (s: any) => s.append("Y") },
+    ]);
+    const res = await applyTransformerPipeline(ctx, "abc", "a.ts");
+
+    expect(res?.code).toEqual("XbcY");
+    expect(res?.map.mappings).toEqual("CAAC,CAAC");
+    expect(res?.map.sourcesContent).toEqual(["abc"]);
   });
 
   it("returns undefined when the three-phase pipeline makes no change", async () => {
