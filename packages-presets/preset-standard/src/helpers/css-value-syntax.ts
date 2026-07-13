@@ -708,6 +708,14 @@ export function isCssLengthValue(value: string): boolean {
   return type === "length" || type === "unknown";
 }
 
+/** True for a single CSS length-percentage, unitless zero, or a substitution whose type is resolved later. */
+export function isCssLengthPercentageValue(value: string): boolean {
+  if (cssNumberRe.test(value)) return Number(value) === 0;
+  if (cssLengthPercentageRe.test(value)) return true;
+  const type = inferNumericFunction(value, new Set(), false, true);
+  return type === "length" || type === "percentage" || type === "length-percentage" || type === "unknown";
+}
+
 function isNumericComponent(value: string, allowedIdents: ReadonlySet<string> = new Set(), allowAngle = false, allowNone = true, allowAnyIdentifier = false): boolean {
   const lower = normalizedCssIdentifier(value);
   if ((allowNone && lower === "none") || allowedIdents.has(lower) || cssNumberRe.test(value) || cssPercentageRe.test(value) || (allowAngle && cssAngleRe.test(value))) return true;

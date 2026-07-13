@@ -32,6 +32,9 @@ const objectFitValues = new Set(["contain", "cover", "fill", "none", "scale-down
 const textRenderingValues = new Set(["auto", "optimizeSpeed", "optimizeLegibility", "geometricPrecision"]);
 const imageRenderingValues = new Set(["auto", "crisp-edges", "pixelated", "smooth", "high-quality"]);
 const lineWidthValues = new Set(["thin", "medium", "thick"]);
+const overflowClipVisualBoxValues = new Set(["content-box", "padding-box", "border-box"]);
+const scrollbarGutterValues = new Set(["auto", "stable", "stable_both-edges"]);
+const scrollbarWidthValues = new Set(["auto", "thin", "none"]);
 const cssNumberRe = /^[+-]?(?:\d+|\d*\.\d+)(?:e[+-]?\d+)?$/i;
 const nonnegativeCssNumberRe = /^\+?(?:\d+|\d*\.\d+)(?:e[+-]?\d+)?$/i;
 const cssPercentageRe = /^[+-]?(?:\d+|\d*\.\d+)(?:e[+-]?\d+)?%$/i;
@@ -493,6 +496,55 @@ function isClearlyInvalidImageOrientation(value: string): boolean {
   return !isCssAngleValue(angle);
 }
 
+function isClearlyInvalidContainIntrinsicValue(value: string): boolean {
+  if (isValidIndirectValue(value)) {
+    const arbitrary = decodeArbitraryValue(value);
+    if (arbitrary == null) return false;
+    const components = splitTopLevelWhitespace(arbitrary);
+    const validSize = (component: string) => component === "none" || (isCssLengthValue(component) && !isDirectNegativeTokenValue(component));
+    return components.length === 1 ? !validSize(components[0]) : components.length !== 2 || components[0] !== "auto" || !validSize(components[1]);
+  }
+  return isDirectNegativeTokenValue(value) || /rpx$/i.test(value);
+}
+
+function isClearlyInvalidBorderSpacingValue(value: string): boolean {
+  if (globalKeywords.has(value) || isCssVariableToken(value)) return false;
+  if (value === "auto" || isDirectNegativeTokenValue(value)) return true;
+  const arbitrary = decodeArbitraryValue(value);
+  if (arbitrary == null) return value.startsWith("[") || value.endsWith("]");
+  const components = splitTopLevelWhitespace(arbitrary);
+  return components.length < 1 || components.length > 2 || components.some((component) => !isCssLengthValue(component) || isDirectNegativeTokenValue(component));
+}
+
+function isClearlyInvalidOverflowClipMarginValue(value: string): boolean {
+  if (isCssVariableToken(value) || globalKeywords.has(value)) return false;
+  const decoded = decodeArbitraryValue(value) ?? value;
+  const components = splitTopLevelWhitespace(decoded);
+  const visualBoxes = components.filter((component) => overflowClipVisualBoxValues.has(component));
+  const lengths = components.filter((component) => isCssLengthValue(component) || cssNumberRe.test(component));
+  return components.length < 1 || components.length > 2 || visualBoxes.length > 1 || lengths.length > 1 || visualBoxes.length + lengths.length !== components.length;
+}
+
+function isClearlyInvalidShapeMarginValue(value: string): boolean {
+  if (isCssVariableToken(value) || globalKeywords.has(value)) return false;
+  const decoded = decodeArbitraryValue(value) ?? value;
+  const components = splitTopLevelWhitespace(decoded);
+  if (components.length !== 1 || isDirectNegativeTokenValue(decoded)) return true;
+  if (cssLengthPercentageRe.test(decoded)) return false;
+  if (cssNumberRe.test(decoded)) return false;
+  const type = inferNumericFunction(decoded, new Set(), false, true);
+  return type !== "length" && type !== "percentage" && type !== "length-percentage" && type !== "unknown";
+}
+
+function isClearlyInvalidTimelineNameValue(value: string): boolean {
+  if (value === "none" || globalKeywords.has(value) || isCssVariableToken(value)) return false;
+  const decoded = decodeArbitraryValue(value) ?? value;
+  return decoded.split(",").some((part) => {
+    const names = splitTopLevelWhitespace(part.trim());
+    return names.length !== 1 || !names[0].startsWith("--") || names[0].length <= 2;
+  });
+}
+
 function isClearlyInvalidReviewedToken(token: MergerTokenView): boolean {
   const value = token.value;
   if (value == null) return false;
@@ -501,6 +553,24 @@ function isClearlyInvalidReviewedToken(token: MergerTokenView): boolean {
   if (/^space-(?:x|y|a|c)$/.test(token.prefix)) return isClearlyInvalidChildSpacingValue(value);
   if (token.prefix === "outline-width") return value === "px" || (!lineWidthValues.has(value) && !globalKeywords.has(value) && !isValidFilterLengthValue(value));
   if (token.prefix === "divide-x-width" || token.prefix === "divide-y-width") return value === "px" || (!globalKeywords.has(value) && !isValidFilterLengthValue(value));
+  if (/^contain-intrinsic-(?:w|h|a-size|c-size)$/.test(token.prefix)) return isClearlyInvalidContainIntrinsicValue(value);
+  if (token.prefix === "container-name") {
+    if (value === "none" || globalKeywords.has(value) || isCssVariableToken(value)) return false;
+    const names = splitTopLevelWhitespace(decodedBracketValue(value));
+    return names.length === 0 || names.some((name) => name === "default" || name === "none" || !/^(?:-?[_A-Za-z]|--[_A-Za-z])[-_A-Za-z0-9]*$/.test(name));
+  }
+  if (token.prefix === "border-spacing" || token.prefix === "border-spacing-x" || token.prefix === "border-spacing-y") return isClearlyInvalidBorderSpacingValue(value);
+  if (token.prefix === "columns") return cssNumberRe.test(value) && !/^[1-9]\d*$/.test(value);
+  if (token.prefix === "column-count") return value !== "auto" && !globalKeywords.has(value) && !isCssVariableToken(value) && !/^[1-9]\d*$/.test(decodedBracketValue(value));
+  if (token.prefix === "column-height" || token.prefix === "column-width") return value !== "auto" && !globalKeywords.has(value) && !isValidFilterLengthValue(value);
+  if (/^overflow-m(?:-(?:x|y|a|c|s|e|u|n|t|r|b|l))?$/.test(token.prefix)) return isClearlyInvalidOverflowClipMarginValue(value);
+  if (token.prefix === "line-clamp") return value !== "none" && !isCssVariableToken(value) && !/^[1-9]\d*$/.test(decodedBracketValue(value));
+  if (token.prefix === "shape-margin") return isClearlyInvalidShapeMarginValue(value);
+  if (token.prefix === "shape-image-threshold") return !isCssVariableToken(value) && !globalKeywords.has(value) && !isCssNumberOrPercentageValue(decodedBracketValue(value));
+  if (/^scroll-p(?:-(?:x|y|a|c|s|e|u|n|t|r|b|l))?$/.test(token.prefix)) return isDirectNegativeTokenValue(value);
+  if (token.prefix === "scroll-timeline-name" || token.prefix === "view-timeline-name") return isClearlyInvalidTimelineNameValue(value);
+  if (token.prefix === "scrollbar-width") return !isCssVariableToken(value) && !globalKeywords.has(value) && !scrollbarWidthValues.has(decodedBracketValue(value));
+  if (token.prefix === "scrollbar-gutter") return !isCssVariableToken(value) && !globalKeywords.has(value) && !scrollbarGutterValues.has(value) && decodedBracketValue(value) !== "stable both-edges";
 
   if (token.prefix === "offset-path") return value !== "none" && !coordinateBoxValues.has(value) && !isValidIndirectValue(value);
   if (token.prefix === "offset-distance") return !isValidMotionDistance(value);

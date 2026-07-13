@@ -50,6 +50,11 @@ describe("overflow-anchor / overflow-m", () => {
   assertRule("overflow-m:5", ".overflow-m\\:5{overflow-clip-margin:5px;}");
   assertRule("overflow-m:content-box", ".overflow-m\\:content-box{overflow-clip-margin:content-box;}");
   assertRule("overflow-m:[10px]", ".overflow-m\\:\\[10px\\]{overflow-clip-margin:10px;}");
+  assertRule("overflow-m:-5", ".overflow-m\\:-5{overflow-clip-margin:-5px;}");
+  assertRule("overflow-m:[content-box_10px]", ".overflow-m\\:\\[content-box_10px\\]{overflow-clip-margin:content-box 10px;}");
+  assertRule("overflow-m:foo", "");
+  assertRule("overflow-m:2rpx", "");
+  assertRule("overflow-m:[1px_2px]", "");
   assertRule("overflow-m-x:5", ".overflow-m-x\\:5{overflow-clip-margin-left:5px;overflow-clip-margin-right:5px;}");
   assertRule("overflow-m-y:2", ".overflow-m-y\\:2{overflow-clip-margin-top:2px;overflow-clip-margin-bottom:2px;}");
   assertRule("overflow-m-a:5", ".overflow-m-a\\:5{overflow-clip-margin-inline:5px;}");
@@ -72,6 +77,7 @@ describe("overflow-anchor / overflow-m", () => {
   assertMerge(["overflow-m-l:8", "overflow-m-x:4"], "overflow-m-x:4");
   assertMerge(["overflow-m-a:4", "overflow-m-e:8"], "overflow-m-a:4 overflow-m-e:8");
   assertMerge(["overflow-m-e:8", "overflow-m-a:4"], "overflow-m-a:4");
+  assertMerge(["overflow-m:4", "overflow-m:foo"], "overflow-m:4 overflow-m:foo");
 });
 
 describe("text-overflow", () => {
@@ -109,6 +115,10 @@ describe("line-clamp", () => {
   assertRule("line-clamp:[5]", ".line-clamp\\:\\[5\\]{-webkit-line-clamp:5;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;}");
   assertRule("line-clamp:$x", ".line-clamp\\:\\$x{-webkit-line-clamp:var(--x);overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;}");
   assertRule("line-clamp:$x|3", ".line-clamp\\:\\$x\\|3{-webkit-line-clamp:var(--x, 3);overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;}");
+  assertRule("line-clamp:0", "");
+  assertRule("line-clamp:[0]", "");
+  assertRule("line-clamp:[foo]", "");
+  assertMerge(["line-clamp:3", "line-clamp:0"], "line-clamp:3 line-clamp:0");
 
   assertMerge(["line-clamp:2", "overflow:visible"], "line-clamp:2 overflow:visible");
   assertMerge(["overflow:visible", "line-clamp:2"], "line-clamp:2");

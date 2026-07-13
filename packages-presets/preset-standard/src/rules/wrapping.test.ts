@@ -47,6 +47,11 @@ describe("shape-margin", () => {
   assertRule("shape-margin:revert", ".shape-margin\\:revert{shape-margin:revert;}");
   assertRule("shape-margin:revert-layer", ".shape-margin\\:revert-layer{shape-margin:revert-layer;}");
   assertRule("shape-margin:unset", ".shape-margin\\:unset{shape-margin:unset;}");
+  assertRule("shape-margin:-1", "");
+  assertRule("shape-margin:[-2px]", "");
+  assertRule("shape-margin:[2px_3px]", "");
+  assertRule("shape-margin:auto", "");
+  assertMerge(["shape-margin:8", "shape-margin:-1"], "shape-margin:8 shape-margin:-1");
 });
 
 describe("shape-image-threshold", () => {
@@ -61,6 +66,10 @@ describe("shape-image-threshold", () => {
   assertRule("shape-image-threshold:revert", ".shape-image-threshold\\:revert{shape-image-threshold:revert;}");
   assertRule("shape-image-threshold:revert-layer", ".shape-image-threshold\\:revert-layer{shape-image-threshold:revert-layer;}");
   assertRule("shape-image-threshold:unset", ".shape-image-threshold\\:unset{shape-image-threshold:unset;}");
+  assertRule("shape-image-threshold:foo", "");
+  assertRule("shape-image-threshold:[red]", "");
+  assertRule("shape-image-threshold:[0.5_0.8]", "");
+  assertMerge(["shape-image-threshold:0.5", "shape-image-threshold:foo"], "shape-image-threshold:0.5 shape-image-threshold:foo");
 });
 
 describe("border-boundary", () => {

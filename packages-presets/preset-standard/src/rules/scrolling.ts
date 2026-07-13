@@ -1,6 +1,7 @@
-import type { Rule } from "@teacss/core";
+import type { Rule, RuleContext } from "@teacss/core";
 import * as constants from "../constants";
-import { directionSize, h, makeStaticRules } from "../helpers";
+import { directionSize, h, makeStaticRules, resolveSpacingValue } from "../helpers";
+import { isNegativeNumericLiteral } from "../helpers/css-value-syntax";
 import type { Theme } from "../types";
 
 /**
@@ -20,8 +21,9 @@ import type { Theme } from "../types";
  */
 
 function dashedIdentList(value: string): string | undefined {
+  let candidate = value;
   if (value.startsWith("[") && value.endsWith("]")) {
-    return value
+    candidate = value
       .slice(1, -1)
       .replace(/(^|[^\\])_/g, "$1 ")
       .replace(/\\_/g, "_");
@@ -29,12 +31,18 @@ function dashedIdentList(value: string): string | undefined {
   const cssVar = h.cssvar(value);
   if (cssVar != null) return cssVar;
   if (value === "none" || h.global(value) != null) return value;
-  const parts = value.split(",");
-  return parts.every((part) => part.startsWith("--") && part.length > 2) ? value : undefined;
+  const parts = candidate.split(",").map((part) => part.trim());
+  return parts.every((part) => part.startsWith("--") && h.customIdent(part) != null) ? parts.join(",") : undefined;
 }
 
 function bracketCssVar(property: string) {
   return ([, value]: RegExpMatchArray) => ({ [property]: h.bracket.cssvar(value) });
+}
+
+function resolveScrollPaddingValue(value: string, { theme }: RuleContext<Theme>): string | number | undefined {
+  const arbitrary = h.bracket(value);
+  if (isNegativeNumericLiteral(arbitrary ?? value)) return;
+  return resolveSpacingValue(value, theme);
 }
 
 // `x-mandatory` → `x mandatory` (axis-strictness combos only; leaves single
@@ -67,7 +75,7 @@ export const scrolling: Rule<Theme>[] = [
 
   // scroll-margin / scroll-padding: spacing-scale, direction-suffixed, mirroring p/m.
   [/^scroll-m(?:-(x|y|a|c|s|e|u|n|t|r|b|l))?:(.+)$/, directionSize("scroll-margin"), { autocomplete: ["scroll-m:<multiplier>", "scroll-m-(x|y|a|c|s|e|u|n|t|r|b|l):<multiplier>", "scroll-m:<num>"] }],
-  [/^scroll-p(?:-(x|y|a|c|s|e|u|n|t|r|b|l))?:(.+)$/, directionSize("scroll-padding"), { autocomplete: ["scroll-p:<multiplier>", "scroll-p-(x|y|a|c|s|e|u|n|t|r|b|l):<multiplier>", "scroll-p:<num>"] }],
+  [/^scroll-p(?:-(x|y|a|c|s|e|u|n|t|r|b|l))?:(.+)$/, directionSize("scroll-padding", resolveScrollPaddingValue), { autocomplete: ["scroll-p:<multiplier>", "scroll-p-(x|y|a|c|s|e|u|n|t|r|b|l):<multiplier>", "scroll-p:<num>"] }],
 
   // Dynamic arbitrary-value / css-var fallbacks (static enums above win first; globals come from the enums).
   [/^scroll:(.+)$/, bracketCssVar("scroll-behavior"), { autocomplete: "scroll:[]" }],
@@ -81,8 +89,8 @@ export const scrolling: Rule<Theme>[] = [
   [/^scroll-snap-stop:(.+)$/, bracketCssVar("scroll-snap-stop"), { autocomplete: "scroll-snap-stop:[]" }],
   // ── scroll-driven-animation timelines (definition side) ──────────────────────
   // *-timeline-name: `none | <dashed-ident>` (ident passthrough); *-timeline-axis: `block | inline | x | y`.
-  [/^scroll-timeline-name:(.+)$/, ([, v]) => ({ "scroll-timeline-name": h.bracket.cssvar.none.global(v) ?? v }), { autocomplete: ["scroll-timeline-name:none", "scroll-timeline-name:[]"] }],
-  [/^view-timeline-name:(.+)$/, ([, v]) => ({ "view-timeline-name": h.bracket.cssvar.none.global(v) ?? v }), { autocomplete: ["view-timeline-name:none", "view-timeline-name:[]"] }],
+  [/^scroll-timeline-name:(.+)$/, ([, v]) => ({ "scroll-timeline-name": dashedIdentList(v) }), { autocomplete: ["scroll-timeline-name:none", "scroll-timeline-name:[]"] }],
+  [/^view-timeline-name:(.+)$/, ([, v]) => ({ "view-timeline-name": dashedIdentList(v) }), { autocomplete: ["view-timeline-name:none", "view-timeline-name:[]"] }],
   [/^timeline-scope:(.+)$/, ([, v]) => ({ "timeline-scope": dashedIdentList(v) }), { autocomplete: ["timeline-scope:none", "timeline-scope:--reveal", "timeline-scope:[--reveal,--page]"] }],
   [/^scroll-timeline-axis:(.+)$/, ([, v]) => ({ "scroll-timeline-axis": h.bracket.cssvar.global(v) }), { autocomplete: "scroll-timeline-axis:[]" }],
   [/^view-timeline-axis:(.+)$/, ([, v]) => ({ "view-timeline-axis": h.bracket.cssvar.global(v) }), { autocomplete: "view-timeline-axis:[]" }],

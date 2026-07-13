@@ -13,6 +13,10 @@ describe("container-type / container-name (container-query definition)", () => {
   assertRule("container-name:[a_b]", ".container-name\\:\\[a_b\\]{container-name:a b;}");
   assertRule("container-name:$x", ".container-name\\:\\$x{container-name:var(--x);}");
   assertRule("container-name:inherit", ".container-name\\:inherit{container-name:inherit;}");
+  assertRule("container-name:123", "");
+  assertRule("container-name:[sidebar_123]", "");
+  assertRule("container-name:default", "");
+  assertMerge(["container-name:sidebar", "container-name:123"], "container-name:sidebar container-name:123");
 });
 
 describe("content-visibility (content-visibility / content-vis)", () => {
@@ -77,6 +81,10 @@ describe("contain-intrinsic-w / -h / -a-size / -c-size", () => {
   assertRule("contain-intrinsic-w:[auto_300px]", ".contain-intrinsic-w\\:\\[auto_300px\\]{contain-intrinsic-width:auto 300px;}");
   assertRule("contain-intrinsic-w:$x", ".contain-intrinsic-w\\:\\$x{contain-intrinsic-width:var(--x);}");
   assertRule("contain-intrinsic-w:inherit", ".contain-intrinsic-w\\:inherit{contain-intrinsic-width:inherit;}");
+  assertRule("contain-intrinsic-w:-1", "");
+  assertRule("contain-intrinsic-w:[-1px]", "");
+  assertRule("contain-intrinsic-w:[auto_-1px]", "");
+  assertRule("contain-intrinsic-w:[1px_2px]", "");
 
   assertRule("contain-intrinsic-h:none", ".contain-intrinsic-h\\:none{contain-intrinsic-height:none;}");
   assertRule("contain-intrinsic-h:1c", ".contain-intrinsic-h\\:1c{contain-intrinsic-height:var(--container-1c);}");
@@ -107,6 +115,7 @@ describe("contain-intrinsic-w / -h / -a-size / -c-size", () => {
   assertRule("contain-intrinsic-inline-size:50", "");
 
   assertMerge(["contain-intrinsic-w:4", "contain-intrinsic-w:8"], "contain-intrinsic-w:8");
+  assertMerge(["contain-intrinsic-w:4", "contain-intrinsic-w:-1"], "contain-intrinsic-w:4 contain-intrinsic-w:-1");
   assertMerge(["contain-intrinsic-h:4", "contain-intrinsic-h:8"], "contain-intrinsic-h:8");
   assertMerge(["contain-intrinsic-a-size:4", "contain-intrinsic-a-size:8"], "contain-intrinsic-a-size:8");
   assertMerge(["contain-intrinsic-c-size:4", "contain-intrinsic-c-size:8"], "contain-intrinsic-c-size:8");

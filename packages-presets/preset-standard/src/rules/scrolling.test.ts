@@ -157,6 +157,8 @@ describe("scroll-padding", () => {
   assertRule("scroll-p:1/2", ".scroll-p\\:1\\/2{scroll-padding:calc(var(--spacing) * 0.5);}");
   assertRule("scroll-p:[10px]", ".scroll-p\\:\\[10px\\]{scroll-padding:10px;}");
   assertRule("scroll-p:$x", ".scroll-p\\:\\$x{scroll-padding:var(--x);}");
+  assertRule("scroll-p:-4", "");
+  assertRule("scroll-p:[-10px]", "");
   assertRule("scroll-px:4", "");
   assertRule("scroll-ps:4", "");
 
@@ -167,6 +169,7 @@ describe("scroll-padding", () => {
   assertMerge(["scroll-p:4", "scroll-p-e:8"], "scroll-p:4 scroll-p-e:8");
   assertMerge(["scroll-p-e:8", "scroll-p:4"], "scroll-p:4");
   assertMerge(["scroll-p:4", "scroll-p:8"], "scroll-p:8");
+  assertMerge(["scroll-p:4", "scroll-p:-4"], "scroll-p:4 scroll-p:-4");
   assertMerge(["scroll-p:4!", "scroll-p:8"], "scroll-p:4!");
   assertMerge(["scroll-p:4@hover", "scroll-p:8"], "scroll-p:4@hover scroll-p:8");
   assertMerge(["scroll-p:4@hover", "scroll-p:8@hover"], "scroll-p:8@hover");
@@ -229,7 +232,13 @@ describe("W3C: scrollbar global keywords", () => {
 describe("scroll-timeline / view-timeline (definition side)", () => {
   assertRule("scroll-timeline-name:none", ".scroll-timeline-name\\:none{scroll-timeline-name:none;}");
   assertRule("scroll-timeline-name:--t", ".scroll-timeline-name\\:--t{scroll-timeline-name:--t;}");
+  assertRule("scroll-timeline-name:--t,--page", ".scroll-timeline-name\\:--t\\,--page{scroll-timeline-name:--t,--page;}");
+  assertRule("scroll-timeline-name:main", "");
+  assertRule("scroll-timeline-name:[main]", "");
+  assertRule("scroll-timeline-name:[--t_--page]", "");
   assertRule("view-timeline-name:--v", ".view-timeline-name\\:--v{view-timeline-name:--v;}");
+  assertRule("view-timeline-name:main", "");
+  assertRule("view-timeline-name:[main]", "");
   assertRule("timeline-scope:none", ".timeline-scope\\:none{timeline-scope:none;}");
   assertRule("timeline-scope:--reveal", ".timeline-scope\\:--reveal{timeline-scope:--reveal;}");
   assertRule("timeline-scope:--reveal,--page", ".timeline-scope\\:--reveal\\,--page{timeline-scope:--reveal,--page;}");
@@ -247,6 +256,7 @@ describe("scroll-timeline / view-timeline (definition side)", () => {
   assertRule("view-timeline:--v", "");
 
   assertMerge(["scroll-timeline-name:--reveal", "scroll-timeline-name:--page"], "scroll-timeline-name:--page");
+  assertMerge(["scroll-timeline-name:--reveal", "scroll-timeline-name:[--page_--section]"], "scroll-timeline-name:--reveal scroll-timeline-name:[--page_--section]");
   assertMerge(["scroll-timeline-axis:block", "scroll-timeline-axis:inline"], "scroll-timeline-axis:inline");
   assertMerge(["timeline-scope:--reveal", "timeline-scope:--page"], "timeline-scope:--page");
   assertMerge(["view-timeline-name:--reveal", "view-timeline-name:--page"], "view-timeline-name:--page");

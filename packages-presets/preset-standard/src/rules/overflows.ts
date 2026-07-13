@@ -1,14 +1,30 @@
 import type { Rule } from "@teacss/core";
 import * as constants from "../constants";
 import { directionSize, h, makeStaticRules } from "../helpers";
+import { isCssLengthValue, splitTopLevelWhitespace } from "../helpers/css-value-syntax";
 import type { Theme } from "../types";
 
+const overflowClipVisualBoxes = new Set(["content-box", "padding-box", "border-box"]);
+
 function resolveOverflowClipMargin(value: string): string | number | undefined {
-  return h.bracket.cssvar.global.px(value) ?? value;
+  const resolved = h.bracket.cssvar.global.px(value) ?? (overflowClipVisualBoxes.has(value) ? value : undefined);
+  if (resolved == null) return;
+  if (typeof resolved === "number" || h.global(resolved) != null) return resolved;
+  const components = splitTopLevelWhitespace(resolved);
+  const visualBoxes = components.filter((component) => overflowClipVisualBoxes.has(component));
+  const lengths = components.filter(isCssLengthValue);
+  return components.length >= 1 && components.length <= 2 && visualBoxes.length <= 1 && lengths.length <= 1 && visualBoxes.length + lengths.length === components.length ? resolved : undefined;
 }
 
 function bracketCssVar(property: string) {
   return ([, value]: RegExpMatchArray) => ({ [property]: h.bracket.cssvar(value) });
+}
+
+function resolveLineClamp(value: string): string | undefined {
+  const cssVar = h.cssvar(value);
+  if (cssVar != null) return cssVar;
+  const candidate = h.bracket(value) ?? value;
+  return /^[1-9]\d*$/.test(candidate) ? candidate : undefined;
 }
 
 export const overflows: Rule<Theme>[] = [
@@ -32,5 +48,12 @@ export const overflows: Rule<Theme>[] = [
   [/^overflow-m(?:-(x|y|a|c|s|e|u|n|t|r|b|l))?:(.+)$/, directionSize("overflow-clip-margin", resolveOverflowClipMargin), { autocomplete: ["overflow-m:<num>", "overflow-m-(x|y|a|c|s|e|u|n|t|r|b|l):<num>"] }],
   [/^text-overflow:(.+)$/, ([, s]) => ({ "text-overflow": h.bracket.cssvar.global(s) }), { autocomplete: "text-overflow:[]" }],
   [/^line-clamp:none$/, () => ({ "-webkit-line-clamp": "unset", overflow: "visible", display: "block", "-webkit-box-orient": "horizontal" })],
-  [/^line-clamp:(\d+|\[.+?\]|\$[\w-]+(?:\|.+)?)$/, ([, v]) => ({ "-webkit-line-clamp": h.bracket.cssvar(v) ?? v, overflow: "hidden", display: "-webkit-box", "-webkit-box-orient": "vertical" }), { autocomplete: "line-clamp:<num>" }],
+  [
+    /^line-clamp:(\d+|\[.+?\]|\$[\w-]+(?:\|.+)?)$/,
+    ([, v]) => {
+      const value = resolveLineClamp(v);
+      return value == null ? undefined : { "-webkit-line-clamp": value, overflow: "hidden", display: "-webkit-box", "-webkit-box-orient": "vertical" };
+    },
+    { autocomplete: "line-clamp:<num>" },
+  ],
 ];

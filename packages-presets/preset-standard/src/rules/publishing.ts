@@ -1,6 +1,7 @@
 import type { Rule } from "@teacss/core";
 import * as constants from "../constants";
 import { h, makeStaticRules, resolveThemeVariable } from "../helpers";
+import { isCssLengthValue, isNegativeNumericLiteral, splitTopLevelWhitespace } from "../helpers/css-value-syntax";
 import type { Theme } from "../types";
 
 /**
@@ -11,11 +12,45 @@ import type { Theme } from "../types";
 
 function resolveColumnLength(value: string, theme: Theme): string | number | undefined {
   const escaped = h.bracket.cssvar.global(value);
-  if (escaped != null) return escaped;
+  if (escaped != null) {
+    if (h.global(escaped) != null || escaped === "auto") return escaped;
+    return splitTopLevelWhitespace(escaped).length === 1 && isCssLengthValue(escaped) && !isNegativeNumericLiteral(escaped) ? escaped : undefined;
+  }
   const container = resolveThemeVariable(theme, "container", value);
   if (container != null) return container;
   if (value.startsWith("-")) return;
   return h.bracket.cssvar.global.px(value);
+}
+
+function resolveColumnsValue(value: string, theme: Theme): string | number | undefined {
+  const container = resolveThemeVariable(theme, "container", value);
+  if (container != null) return container;
+  const global = h.global(value);
+  if (global != null || value === "auto") return global ?? value;
+  const cssVar = h.cssvar(value);
+  if (cssVar != null) return cssVar;
+  const count = h.positiveInteger(value);
+  if (count != null) return count;
+  const arbitrary = h.bracket(value);
+  if (arbitrary == null) return;
+
+  const components = splitTopLevelWhitespace(arbitrary);
+  if (components.length === 1) {
+    const component = components[0];
+    if (component === "auto" || h.positiveInteger(component) != null || (isCssLengthValue(component) && !isNegativeNumericLiteral(component))) return arbitrary;
+    return;
+  }
+  if (components.length !== 2) return;
+  const counts = components.filter((component) => h.positiveInteger(component) != null);
+  const widths = components.filter((component) => component === "auto" || (isCssLengthValue(component) && !isNegativeNumericLiteral(component)));
+  return counts.length === 1 && widths.length === 1 ? arbitrary : undefined;
+}
+
+function resolvePositiveInteger(value: string): string | undefined {
+  const indirect = h.cssvar(value) ?? h.global(value);
+  if (indirect != null) return indirect;
+  const candidate = h.bracket(value) ?? value;
+  return /^[1-9]\d*$/.test(candidate) ? candidate : undefined;
 }
 
 export const publishing: Rule<Theme>[] = [
@@ -43,12 +78,12 @@ export const publishing: Rule<Theme>[] = [
   [
     /^columns:(.+)$/,
     ([, v], { theme }) => {
-      const value = resolveThemeVariable(theme, "container", v) ?? h.bracket.cssvar.global.auto.number(v);
+      const value = resolveColumnsValue(v, theme);
       return value == null ? undefined : { columns: value };
     },
     { autocomplete: ["columns:auto", "columns:$container", "columns:<num>"] },
   ],
-  [/^column-count:(.+)$/, ([, v]) => ({ "column-count": h.bracket.cssvar.global.positiveInteger(v) }), { autocomplete: ["column-count:auto", "column-count:<integer>"] }],
+  [/^column-count:(.+)$/, ([, v]) => ({ "column-count": resolvePositiveInteger(v) }), { autocomplete: ["column-count:auto", "column-count:<integer>"] }],
   [/^column-height:(.+)$/, ([, v], { theme }) => ({ "column-height": resolveColumnLength(v, theme) }), { autocomplete: ["column-height:auto", "column-height:<length>"] }],
   [/^column-width:(.+)$/, ([, v], { theme }) => ({ "column-width": resolveColumnLength(v, theme) }), { autocomplete: ["column-width:auto", "column-width:<length>"] }],
   [/^column-fill:(.+)$/, ([, v]) => ({ "column-fill": h.bracket.cssvar.global(v) }), { autocomplete: ["column-fill:balance", "column-fill:auto"] }],
