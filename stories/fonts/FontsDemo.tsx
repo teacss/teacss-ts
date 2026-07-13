@@ -228,6 +228,12 @@ function isThemeFontRow(row: GeneratedGuidanceRow) {
   return !row.value.startsWith("$") && /var\(--font-(family|size|weight)-/.test(row.css ?? "");
 }
 
+function themeFontSamples(property: string, sample: (row: GeneratedGuidanceRow) => ReactNode): readonly FontSampleRow[] {
+  return rowsForGeneratedGuidance(fontsTable, property, () => null)
+    .filter((row) => isThemeFontRow(row))
+    .map((row) => ({ className: row.className, sample: sample(row) }));
+}
+
 function isSupportedFontForm(row: GeneratedGuidanceRow) {
   if (row.value.startsWith("$") || row.value.startsWith("[")) return true;
   if (/^-?\d/.test(row.value) && !/^\d+x$/.test(row.value)) return true;
@@ -277,8 +283,8 @@ function FontTokenReference({ property, guidance, title }: { property: string; g
   return <TokenReferenceGroups anchorPrefix={`fonts-${title}`} groups={groups} />;
 }
 
-function FontExamplesSection({ label, note, samples }: { label: string; note: ReactNode; samples: readonly FontSampleRow[] }) {
-  const groups: readonly CoreExampleGroup<FontSampleRow>[] = [
+function FontExamplesSection({ label, note, samples = [], groups, sourceHint }: { label: string; note: ReactNode; samples?: readonly FontSampleRow[]; groups?: readonly CoreExampleGroup<FontSampleRow>[]; sourceHint?: string }) {
+  const exampleGroups: readonly CoreExampleGroup<FontSampleRow>[] = groups ?? [
     {
       title: label,
       note,
@@ -288,7 +294,7 @@ function FontExamplesSection({ label, note, samples }: { label: string; note: Re
 
   return (
     <CoreExampleGroups
-      groups={groups}
+      groups={exampleGroups}
       listAttribute="data-fonts-example-list"
       renderSamples={(group) => (
         <div className={demoSampleGridClassName}>
@@ -298,52 +304,142 @@ function FontExamplesSection({ label, note, samples }: { label: string; note: Re
         </div>
       )}
       rowAttribute="data-fonts-example-row"
+      sourceHint={sourceHint}
     />
   );
 }
 
-function FontGuidedDemo({ title, intro, property, label, note, guidance, samples, children }: { title: string; intro: ReactNode; property: string; label: string; note: ReactNode; guidance: (value: string, className: string) => ReactNode; samples: readonly FontSampleRow[]; children?: ReactNode }) {
+function FontGuidedDemo({
+  title,
+  intro,
+  property,
+  label,
+  note,
+  guidance,
+  samples,
+  groups,
+  sourceHint,
+  children,
+}: {
+  title: string;
+  intro: ReactNode;
+  property: string;
+  label: string;
+  note: ReactNode;
+  guidance: (value: string, className: string) => ReactNode;
+  samples?: readonly FontSampleRow[];
+  groups?: readonly CoreExampleGroup<FontSampleRow>[];
+  sourceHint?: string;
+  children?: ReactNode;
+}) {
   return (
     <DemoCanvasWithReference
       title={title}
       intro={intro}
-      examplesNote="Representative authored examples for the main TeaCSS forms on this page. Each sample applies the real class being taught."
+      examplesNote={groups ? "Every configured theme token is shown first, followed by representative CSS keyword forms." : "Representative authored examples for the main TeaCSS forms on this page. Each sample applies the real class being taught."}
       reference={<FontTokenReference property={property} guidance={guidance} title={title} />}
       referenceNote={`Theme tokens when available, CSS keywords, TeaCSS-supported forms, and global keywords for ${title}.`}
     >
-      <FontExamplesSection label={label} note={note} samples={samples} />
+      <FontExamplesSection label={label} note={note} samples={samples} groups={groups} sourceHint={sourceHint} />
       {children}
     </DemoCanvasWithReference>
   );
 }
 
 export function FontSizeDemo() {
-  const samples: FontSampleRow[] = [
-    { className: "font-size:1x", sample: "tiny text" },
-    { className: "font-size:3x", sample: "body text" },
-    { className: "font-size:6x", sample: "heading text" },
-    { className: "font-size:9x", sample: "display" },
+  const groups: readonly CoreExampleGroup<FontSampleRow>[] = [
+    {
+      title: tokenReferenceTitles.themeTokens,
+      note: "All configured TeaCSS type-scale tokens, shown in ascending order.",
+      samples: themeFontSamples("font-size", (row) => `Type scale ${row.value}`),
+    },
+    {
+      title: tokenReferenceTitles.cssKeywords,
+      note: "Representative absolute and parent-relative CSS font-size keywords.",
+      samples: [
+        { className: "font-size:small", sample: "small keyword" },
+        { className: "font-size:medium", sample: "medium keyword" },
+        { className: "font-size:large", sample: "large keyword" },
+        { className: "font-size:smaller", sample: "smaller than parent" },
+        { className: "font-size:larger", sample: "larger than parent" },
+      ],
+    },
   ];
-  return <FontGuidedDemo title="font-size" intro="Font size steps through the type scale and CSS keyword sizes." property="font-size" label="font-size:" note="Pick a scale step or keyword that matches the text role, then let layout handle surrounding space." guidance={fontSizeGuidance} samples={samples} />;
+  return (
+    <FontGuidedDemo
+      title="font-size"
+      intro="Font size steps through the type scale and CSS keyword sizes."
+      property="font-size"
+      label="font-size:"
+      note="Pick a scale step or keyword that matches the text role, then let layout handle surrounding space."
+      guidance={fontSizeGuidance}
+      groups={groups}
+      sourceHint="font-size:1x font-size:2x font-size:3x font-size:4x font-size:5x font-size:6x font-size:7x font-size:8x font-size:9x"
+    />
+  );
 }
 
 export function FontWeightDemo() {
-  const samples: FontSampleRow[] = [
-    { className: "font-weight:1x", sample: "thin text" },
-    { className: "font-weight:normal", sample: "normal text" },
-    { className: "font-weight:bold", sample: "bold text" },
-    { className: "font-weight:9x", sample: "black text" },
+  const groups: readonly CoreExampleGroup<FontSampleRow>[] = [
+    {
+      title: tokenReferenceTitles.themeTokens,
+      note: "All configured TeaCSS weight tokens, from the lightest step to the strongest.",
+      samples: themeFontSamples("font-weight", (row) => `Weight scale ${row.value}`),
+    },
+    {
+      title: tokenReferenceTitles.cssKeywords,
+      note: "CSS absolute and parent-relative font-weight keywords.",
+      samples: [
+        { className: "font-weight:normal", sample: "normal text" },
+        { className: "font-weight:bold", sample: "bold text" },
+        { className: "font-weight:lighter", sample: "lighter than parent" },
+        { className: "font-weight:bolder", sample: "bolder than parent" },
+      ],
+    },
   ];
-  return <FontGuidedDemo title="font-weight" intro="Font weight controls glyph stroke weight." property="font-weight" label="font-weight:" note="Use weight to establish hierarchy without changing the text size." guidance={fontWeightGuidance} samples={samples} />;
+  return (
+    <FontGuidedDemo
+      title="font-weight"
+      intro="Font weight controls glyph stroke weight."
+      property="font-weight"
+      label="font-weight:"
+      note="Use weight to establish hierarchy without changing the text size."
+      guidance={fontWeightGuidance}
+      groups={groups}
+      sourceHint="font-weight:1x font-weight:2x font-weight:3x font-weight:4x font-weight:5x font-weight:6x font-weight:7x font-weight:8x font-weight:9x"
+    />
+  );
 }
 
 export function FontFamilyDemo() {
-  const samples: FontSampleRow[] = [
-    { className: "font-family:sans", sample: "sans-serif text" },
-    { className: "font-family:serif", sample: "serif text" },
-    { className: "font-family:mono", sample: "monospaced text" },
+  const groups: readonly CoreExampleGroup<FontSampleRow>[] = [
+    {
+      title: tokenReferenceTitles.themeTokens,
+      note: "All configured TeaCSS font-family stacks.",
+      samples: themeFontSamples("font-family", (row) => `${row.value} theme stack`),
+    },
+    {
+      title: tokenReferenceTitles.cssKeywords,
+      note: "Representative CSS generic and UI font-family keywords.",
+      samples: [
+        { className: "font-family:serif", sample: "generic serif text" },
+        { className: "font-family:system-ui", sample: "system UI text" },
+        { className: "font-family:ui-monospace", sample: "UI monospace text" },
+      ],
+    },
   ];
-  return <FontGuidedDemo title="font-family" intro="Font family switches between configured stacks and CSS generic fallback families." property="font-family" label="font-family:" note="Choose the stack by content role, not decoration alone." guidance={fontFamilyGuidance} samples={samples} />;
+  return (
+    <FontGuidedDemo
+      title="font-family"
+      intro="Font family switches between configured stacks and CSS generic fallback families."
+      property="font-family"
+      label="font-family:"
+      note="Choose the stack by content role, not decoration alone."
+      guidance={fontFamilyGuidance}
+      groups={groups}
+      sourceHint="font-family:sans font-family:classic font-family:mono"
+    />
+  );
 }
 
 export function FontStyleDemo() {

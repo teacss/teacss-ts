@@ -1,6 +1,53 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { FontFeatureSettingsDemo, FontKerningDemo, FontOpticalSizingDemo, FontSizeAdjustDemo, FontVariantNumericDemo, FontVariationSettingsDemo } from "./FontsDemo";
+import { FontFamilyDemo, FontFeatureSettingsDemo, FontKerningDemo, FontOpticalSizingDemo, FontSizeAdjustDemo, FontSizeDemo, FontVariantNumericDemo, FontVariationSettingsDemo, FontWeightDemo } from "./FontsDemo";
+
+function countOccurrences(source: string, needle: string) {
+  return source.split(needle).length - 1;
+}
+
+describe("font theme token examples", () => {
+  it("lists every font-size theme token before representative CSS keywords", () => {
+    const html = renderToStaticMarkup(<FontSizeDemo />);
+
+    expect(countOccurrences(html, 'data-fonts-example-row=""')).toEqual(2);
+    expect(html.includes(">Theme tokens</h4>")).toEqual(true);
+    expect(html.includes(">CSS keywords</h4>")).toEqual(true);
+    expect(html.includes('data-font-sample="font-size:1x"')).toEqual(true);
+    expect(html.includes('data-font-sample="font-size:2x"')).toEqual(true);
+    expect(html.includes('data-font-sample="font-size:3x"')).toEqual(true);
+    expect(html.includes('data-font-sample="font-size:4x"')).toEqual(true);
+    expect(html.includes('data-font-sample="font-size:5x"')).toEqual(true);
+    expect(html.includes('data-font-sample="font-size:6x"')).toEqual(true);
+    expect(html.includes('data-font-sample="font-size:7x"')).toEqual(true);
+    expect(html.includes('data-font-sample="font-size:8x"')).toEqual(true);
+    expect(html.includes('data-font-sample="font-size:9x"')).toEqual(true);
+  });
+
+  it("lists every font-weight theme token", () => {
+    const html = renderToStaticMarkup(<FontWeightDemo />);
+
+    expect(countOccurrences(html, 'data-fonts-example-row=""')).toEqual(2);
+    expect(html.includes('data-font-sample="font-weight:1x"')).toEqual(true);
+    expect(html.includes('data-font-sample="font-weight:2x"')).toEqual(true);
+    expect(html.includes('data-font-sample="font-weight:3x"')).toEqual(true);
+    expect(html.includes('data-font-sample="font-weight:4x"')).toEqual(true);
+    expect(html.includes('data-font-sample="font-weight:5x"')).toEqual(true);
+    expect(html.includes('data-font-sample="font-weight:6x"')).toEqual(true);
+    expect(html.includes('data-font-sample="font-weight:7x"')).toEqual(true);
+    expect(html.includes('data-font-sample="font-weight:8x"')).toEqual(true);
+    expect(html.includes('data-font-sample="font-weight:9x"')).toEqual(true);
+  });
+
+  it("lists every configured font-family theme token", () => {
+    const html = renderToStaticMarkup(<FontFamilyDemo />);
+
+    expect(countOccurrences(html, 'data-fonts-example-row=""')).toEqual(2);
+    expect(html.includes('data-font-sample="font-family:sans"')).toEqual(true);
+    expect(html.includes('data-font-sample="font-family:classic"')).toEqual(true);
+    expect(html.includes('data-font-sample="font-family:mono"')).toEqual(true);
+  });
+});
 
 describe("font settings examples", () => {
   it("uses quoted OpenType feature tags", () => {
