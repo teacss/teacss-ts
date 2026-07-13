@@ -49,8 +49,17 @@ describe("gen-vocab script", () => {
     expect(canonicalRepresentatives.filter((token) => !tokens.has(token))).toEqual([]);
   });
 
-  it("keeps the bare block-step page limited to its primitive", () => {
-    expect(tables.typography["block-step"]).toEqual([{ class: "block-step", css: "block-step:1lh;" }]);
+  it("keeps the block-step default, complete shorthand forms, and globals in the generated reference", () => {
+    expect(tables.typography["block-step"]).toEqual([
+      { class: "block-step", css: "block-step:1lh;" },
+      { class: "block-step:[24px_padding-box_start_nearest]", css: "block-step:24px padding-box start nearest;" },
+      { class: "block-step:$value", css: "block-step:var(--value);" },
+      { class: "block-step:inherit", css: "block-step:inherit;" },
+      { class: "block-step:initial", css: "block-step:initial;" },
+      { class: "block-step:revert", css: "block-step:revert;" },
+      { class: "block-step:revert-layer", css: "block-step:revert-layer;" },
+      { class: "block-step:unset", css: "block-step:unset;" },
+    ]);
   });
 
   it("includes representative supported forms and all five global keywords on every value-bearing typography page", () => {

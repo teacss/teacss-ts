@@ -85,13 +85,13 @@ describe("CSS Rhythm properties", () => {
   assertRule("block-step:padding-box", "");
   assertRule("block-step:start", "");
   assertRule("block-step:nearest", "");
-  assertRule("block-step:[24px_padding-box_start_nearest]", "");
-  assertRule("block-step:$step", "");
-  assertRule("block-step:inherit", "");
+  assertRule("block-step:[24px_padding-box_start_nearest]", ".block-step\\:\\[24px_padding-box_start_nearest\\]{block-step:24px padding-box start nearest;}");
+  assertRule("block-step:$value", ".block-step\\:\\$value{block-step:var(--value);}");
+  assertRule("block-step:inherit", ".block-step\\:inherit{block-step:inherit;}");
   assertRule("block-step:-4", "");
   assertRule("block-step:50%", "");
   assertMatched("block-step:none", []);
-  assertMatched("block-step:[24px_padding-box_start_nearest]", []);
+  assertMatched("block-step:[24px_padding-box_start_nearest]", ["block-step:[24px_padding-box_start_nearest]"]);
 
   assertRule("line-height-step:0", ".line-height-step\\:0{line-height-step:0;}");
   assertRule("line-height-step:6", ".line-height-step\\:6{line-height-step:1.5rem;}");
@@ -109,6 +109,10 @@ describe("CSS Rhythm properties", () => {
   assertMerge(["block-step-round:up", "block-step-round:nearest"], "block-step-round:nearest");
   assertMerge(["block-step", "block-step-size:24px", "block-step-insert:padding-box", "block-step-align:start", "block-step-round:nearest"], "block-step block-step-size:24px block-step-insert:padding-box block-step-align:start block-step-round:nearest");
   assertMerge(["block-step-size:24px", "block-step-insert:padding-box", "block-step-align:start", "block-step-round:nearest", "block-step"], "block-step-size:24px block-step-insert:padding-box block-step-align:start block-step-round:nearest block-step");
+  assertMerge(["block-step:[24px_padding-box_start_nearest]", "block-step-size:24px"], "block-step:[24px_padding-box_start_nearest] block-step-size:24px");
+  assertMerge(["block-step-size:24px", "block-step:[24px_padding-box_start_nearest]"], "block-step:[24px_padding-box_start_nearest]");
+  assertMerge(["block-step:[24px_padding-box_start_nearest]!", "block-step-align:start"], "block-step:[24px_padding-box_start_nearest]!");
+  assertMerge(["block-step-round:nearest@hover", "block-step:[24px_padding-box_start_nearest]@hover"], "block-step:[24px_padding-box_start_nearest]@hover");
   assertMerge(["line-height-step:0", "line-height-step:6"], "line-height-step:6");
 });
 

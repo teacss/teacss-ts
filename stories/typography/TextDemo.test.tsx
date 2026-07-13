@@ -158,8 +158,9 @@ describe("text demos", () => {
     expect(emphasisSkipHtml.includes("text-emphasis-skip:[spaces_punctuation]")).toEqual(true);
   });
 
-  it("uses the bare text-emphasis default and full longhand prefixes", () => {
+  it("uses the bare text-emphasis default, complete shorthand forms, and full longhand prefixes", () => {
     const emphasisHtml = renderToStaticMarkup(<TextEmphasisDemo />);
+    const emphasisExamples = coreExamples(emphasisHtml);
     const styleHtml = renderToStaticMarkup(<TextEmphasisStyleDemo />);
     const colorHtml = renderToStaticMarkup(<TextEmphasisColorDemo />);
     const positionHtml = renderToStaticMarkup(<TextEmphasisPositionDemo />);
@@ -167,21 +168,26 @@ describe("text demos", () => {
     const allHtml = `${emphasisHtml}${styleHtml}${colorHtml}${positionHtml}${skipHtml}`;
 
     expect(emphasisHtml.includes('lang="ja" class="text-emphasis ')).toEqual(true);
+    expect(emphasisExamples.includes("text-emphasis:[filled_red]")).toEqual(true);
+    expect(emphasisExamples.includes("text-emphasis:$value")).toEqual(true);
+    expect(emphasisHtml.includes("text-emphasis:inherit")).toEqual(true);
     expect(emphasisHtml.includes("Applies the default filled emphasis marks")).toEqual(true);
     expect((emphasisHtml.match(/Applies the default filled emphasis marks/g) ?? []).length).toEqual(2);
     expect(styleHtml.includes("text-emphasis-style:filled text-emphasis-color:red-500")).toEqual(true);
     expect(colorHtml.includes("text-emphasis-style:filled text-emphasis-color:red-500")).toEqual(true);
     expect(positionHtml.includes("text-emphasis-style:filled text-emphasis-color:red-500 text-emphasis-position:over")).toEqual(true);
     expect(skipHtml.includes("text-emphasis-style:dot text-emphasis-skip:spaces")).toEqual(true);
-    expect(allHtml.includes("text-emphasis:")).toEqual(false);
     expect(/[>"'\s]emphasis-(?:style|color|position|skip):/.test(allHtml)).toEqual(false);
   });
 
-  it("uses the bare text-stroke default", () => {
+  it("uses the bare text-stroke default and complete shorthand forms", () => {
     const html = renderToStaticMarkup(<TextStrokeDemo />);
+    const examples = coreExamples(html);
 
     expect(html.includes('class="text-stroke font-size:[40px]')).toEqual(true);
-    expect(html.includes("text-stroke:")).toEqual(false);
+    expect(examples.includes("text-stroke:[2px_red]")).toEqual(true);
+    expect(examples.includes("text-stroke:$value")).toEqual(true);
+    expect(html.includes("text-stroke:inherit")).toEqual(true);
     expect((html.match(/Applies the default 1px glyph outline using the current text color\./g) ?? []).length).toEqual(2);
   });
 

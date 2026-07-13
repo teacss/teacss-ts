@@ -86,8 +86,8 @@ block-step-round: stays block-step-round:
 ```
 
 `block-step` 的 bare 形式是 shorthand API 决策，不是方向 alias。它输出
-`block-step: 1lh`。需要单独控制时使用四个 `block-step-*:` longhand，不提供
-任何 value-bearing `block-step:*` utility。
+`block-step: 1lh`。完整 shorthand 使用 `block-step:[…]` 或
+`block-step:$value`；需要单独控制时使用四个 `block-step-*:` longhand。
 
 ## Spacing
 

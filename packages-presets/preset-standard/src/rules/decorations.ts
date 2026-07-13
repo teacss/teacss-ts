@@ -96,13 +96,19 @@ export const decorations: Rule<Theme>[] = [
   globalValueRule(/^decoration-skip-spaces:(.+)$/, "text-decoration-skip-spaces", ["decoration-skip-spaces:(none|all|start|end)", "decoration-skip-spaces:[]"]),
   globalValueRule(/^decoration-skip-ink:(.+)$/, "text-decoration-skip-ink", ["decoration-skip-ink:(auto|none|all)"]),
 
-  // ── text-stroke longhands (non-standard `-webkit-text-stroke-*`) ─────────────
-  // The bare `text-stroke` primitive enables a 1px current-color glyph outline;
-  // focused longhands remain available for width and color overrides.
-  [/^text-stroke-width:(.+)$/, ([, s]) => ({ "-webkit-text-stroke-width": s === "px" ? undefined : h.bracket.cssvar.global.px(s) }), { autocomplete: "text-stroke-width:<num>" }],
-  [/^text-stroke-color:(.+)$/, colorHandler("-webkit-text-stroke-color"), { autocomplete: "text-stroke-color:$colors" }],
+  // ── text-emphasis shorthand and longhands ────────────────────────────────
+  // Complete shorthand values use `[…]`/`$var`; focused longhands remain available
+  // when one component needs to cascade independently.
+  globalValueRule(/^text-emphasis:(.+)$/, "text-emphasis", "text-emphasis:[]"),
   globalValueRule(/^text-emphasis-style:(.+)$/, "text-emphasis-style", "text-emphasis-style:[]"),
   [/^text-emphasis-color:(.+)$/, colorHandler("text-emphasis-color"), { autocomplete: "text-emphasis-color:$colors" }],
   globalValueRule(/^text-emphasis-position:(.+)$/, "text-emphasis-position", "text-emphasis-position:[]"),
   globalValueRule(/^text-emphasis-skip:(.+)$/, "text-emphasis-skip", ["text-emphasis-skip:(spaces|punctuation|symbols|narrow)", "text-emphasis-skip:[]"]),
+
+  // ── text-stroke shorthand and longhands (non-standard `-webkit-*`) ─────────
+  // The bare `text-stroke` primitive enables a 1px current-color glyph outline;
+  // complete shorthand values use `[…]`/`$var`; focused longhands remain available for width and color overrides.
+  globalValueRule(/^text-stroke:(.+)$/, "-webkit-text-stroke", "text-stroke:[]"),
+  [/^text-stroke-width:(.+)$/, ([, s]) => ({ "-webkit-text-stroke-width": s === "px" ? undefined : h.bracket.cssvar.global.px(s) }), { autocomplete: "text-stroke-width:<num>" }],
+  [/^text-stroke-color:(.+)$/, colorHandler("-webkit-text-stroke-color"), { autocomplete: "text-stroke-color:$colors" }],
 ];

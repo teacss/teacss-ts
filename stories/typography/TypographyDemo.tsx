@@ -198,7 +198,7 @@ function blockStepRoundGuidance(value: string) {
 
 function blockStepGuidance(value: string) {
   if (value === "block-step") return "Applies the TeaCSS project default 1lh block rhythm step, matching one computed line height.";
-  return "";
+  return supportedValueGuidance("block-step", value);
 }
 
 function lineHeightStepGuidance(value: string) {
@@ -432,10 +432,10 @@ function GridRhythmSample({ label, className, children, layoutClassName }: { lab
   );
 }
 
-function BlockStepSample({ label, className, children }: { label: string; className: string; children: ReactNode }) {
+function BlockStepSample({ label, className, children, style }: { label: string; className: string; children: ReactNode; style?: CSSProperties }) {
   return (
     <GridRhythmSample label={label} className="line-grid:create">
-      <section data-block-step-target={label} className={`${className} ${rhythmBlockClassName}`}>
+      <section data-block-step-target={label} className={`${className} ${rhythmBlockClassName}`} style={style}>
         {children}
       </section>
     </GridRhythmSample>
@@ -938,11 +938,22 @@ export function BlockStepRoundDemo() {
 export function BlockStepDemo() {
   const rows = rowsFor("block-step", blockStepGuidance);
   return (
-    <GuidedTypographyDemo title="block-step" intro="The bare class enables the project default one-line-height block rhythm." note="The bare class emits block-step:1lh. Compose the focused block-step longhands when one part needs to change." rows={rows}>
+    <GuidedTypographyDemo
+      title="block-step"
+      intro="Use the bare class for the project default, or pass a complete block-step shorthand through brackets or a CSS variable."
+      note="The bare class emits block-step:1lh. Use `:[…]` or `:$value` for a complete shorthand, and focused longhands when one part needs to cascade independently."
+      rows={rows}
+    >
       <BrowserGatedCssNote property="block-step" value="1lh" effect="guaranteed live one-line-height block rhythm" />
       <div className={demoSampleGridClassName}>
         <BlockStepSample label="block-step" className="block-step">
           TeaCSS project default one-line-height rhythm step
+        </BlockStepSample>
+        <BlockStepSample label="block-step:[24px_padding-box_start_nearest]" className="block-step:[24px_padding-box_start_nearest]">
+          explicit size, insertion box, alignment, and rounding
+        </BlockStepSample>
+        <BlockStepSample label="block-step:$value" className="block-step:$value" style={{ "--value": "24px padding-box start nearest" } as CSSProperties}>
+          complete block rhythm shorthand from --value
         </BlockStepSample>
       </div>
     </GuidedTypographyDemo>

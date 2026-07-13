@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { DemoSection } from "../_shared/DemoCanvas";
 import { demoCompactFrameClassName, demoSampleGridClassName, LabeledSample, TokenLabel } from "../_shared/DemoPrimitives";
 import { type GeneratedGuidanceRow, type GeneratedVocabTable, supportedValueGuidance } from "../_shared/generatedGuidance";
@@ -189,14 +189,18 @@ function textGuidance(property: string, value: string, className: string): React
   }
   if (property === "text-emphasis-color") return colorGuidance("emphasis marks", value);
   if (property === "text-emphasis") {
-    return value === "text-emphasis" ? "Applies the default filled emphasis marks using the current text color." : `Applies the text-emphasis value ${value}.`;
+    if (value === "text-emphasis") return "Applies the default filled emphasis marks using the current text color.";
+    return supportedValueGuidance("text-emphasis", value);
   }
   if (property === "text-stroke-width") {
     if (value === "px") return "Uses the default px text-stroke-width shortcut.";
     return value === "0" ? "Removes the glyph outline width." : `Sets the glyph outline width to ${value}px.`;
   }
   if (property === "text-stroke-color") return colorGuidance("glyph outline", value);
-  if (property === "text-stroke") return "Applies the default 1px glyph outline using the current text color.";
+  if (property === "text-stroke") {
+    if (value === "text-stroke") return "Applies the default 1px glyph outline using the current text color.";
+    return supportedValueGuidance("text-stroke", value);
+  }
 
   return `Sets ${property} to ${value}.`;
 }
@@ -758,10 +762,26 @@ export function TextEmphasisColorDemo() {
 
 export function TextEmphasisDemo() {
   return (
-    <TextCanvas title="text-emphasis" intro="The bare class turns on the project default emphasis marks." property="text-emphasis" label="text-emphasis" note="Use the bare class for the default filled marks, then compose full text-emphasis longhands when a specific style, color, position, or skip behavior is needed.">
+    <TextCanvas
+      title="text-emphasis"
+      intro="Use the bare class for the project default, or pass a complete text-emphasis shorthand through brackets or a CSS variable."
+      property="text-emphasis"
+      label="text-emphasis"
+      note="Use the bare class for default filled marks, `:[…]` or `:$value` for a complete shorthand, and longhands when one component needs to cascade independently."
+    >
       <DemoSection label="text-emphasis" note="Applies the default filled emphasis marks using the current text color.">
         <p lang="ja" className={`text-emphasis ${textFrameClassName}`}>
           既定の強調表示
+        </p>
+      </DemoSection>
+      <DemoSection label="text-emphasis:[filled_red]" note="Sets the complete emphasis style and color explicitly in one bracket value.">
+        <p lang="ja" className={`text-emphasis:[filled_red] ${textFrameClassName}`}>
+          赤い強調表示
+        </p>
+      </DemoSection>
+      <DemoSection label="text-emphasis:$value" note="Reads the complete text-emphasis shorthand from --value.">
+        <p lang="ja" className={`text-emphasis:$value ${textFrameClassName}`} style={{ "--value": "open sesame #0f766e" } as CSSProperties}>
+          変数の強調表示
         </p>
       </DemoSection>
     </TextCanvas>
@@ -799,9 +819,23 @@ export function TextStrokeColorDemo() {
 
 export function TextStrokeDemo() {
   return (
-    <TextCanvas title="text-stroke" intro="The bare class applies the project default glyph outline." property="text-stroke" label="text-stroke" note="Use the bare class for the default 1px current-color outline, then compose text-stroke-width or text-stroke-color when one part needs to change.">
+    <TextCanvas
+      title="text-stroke"
+      intro="Use the bare class for the project default, or pass a complete text-stroke shorthand through brackets or a CSS variable."
+      property="text-stroke"
+      label="text-stroke"
+      note="Use the bare class for the default 1px current-color outline, `:[…]` or `:$value` for a complete shorthand, and longhands when width or color needs to cascade independently."
+    >
       <DemoSection label="text-stroke" note="Applies the default 1px glyph outline using the current text color.">
         <p className={`text-stroke font-size:[40px] font-weight:[800] ${textFrameClassName}`}>STROKE</p>
+      </DemoSection>
+      <DemoSection label="text-stroke:[2px_red]" note="Sets the complete stroke width and color explicitly in one bracket value.">
+        <p className={`text-stroke:[2px_red] font-size:[40px] font-weight:[800] ${textFrameClassName}`}>BRACKET</p>
+      </DemoSection>
+      <DemoSection label="text-stroke:$value" note="Reads the complete glyph stroke from --value.">
+        <p className={`text-stroke:$value font-size:[40px] font-weight:[800] ${textFrameClassName}`} style={{ "--value": "2px #0f766e" } as CSSProperties}>
+          VARIABLE
+        </p>
       </DemoSection>
     </TextCanvas>
   );

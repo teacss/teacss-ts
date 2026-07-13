@@ -84,6 +84,7 @@ export const typography: Rule<Theme>[] = [
   globalValueRule(/^line-grid:(.+)$/, "line-grid", ["line-grid:match-parent", "line-grid:create", "line-grid:[]"]),
   globalValueRule(/^line-snap:(.+)$/, "line-snap", ["line-snap:none", "line-snap:baseline", "line-snap:contain", "line-snap:[]"]),
   globalValueRule(/^box-snap:(.+)$/, "box-snap", ["box-snap:none", "box-snap:block-start", "box-snap:first-baseline", "box-snap:[]"]),
+  globalValueRule(/^block-step:(.+)$/, "block-step", "block-step:[]"),
   [/^block-step-size:(.+)$/, ([, s]) => ({ "block-step-size": nonNegativeLength(s) }), { autocomplete: ["block-step-size:none", "block-step-size:6", "block-step-size:[]"] }],
   globalValueRule(/^block-step-insert:(.+)$/, "block-step-insert", ["block-step-insert:margin-box", "block-step-insert:padding-box", "block-step-insert:content-box"]),
   globalValueRule(/^block-step-align:(.+)$/, "block-step-align", ["block-step-align:auto", "block-step-align:center", "block-step-align:start", "block-step-align:end"]),

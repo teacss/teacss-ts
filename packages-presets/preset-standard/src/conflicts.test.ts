@@ -123,6 +123,7 @@ function overlapProbe(prefix: string): string {
     "line-grid": "line-grid:create",
     "line-snap": "line-snap:baseline",
     "box-snap": "box-snap:center",
+    "block-step": "block-step:[24px_padding-box_start_nearest]",
     "block-step-size": "block-step-size:6",
     "block-step-insert": "block-step-insert:padding-box",
     "block-step-align": "block-step-align:center",
@@ -159,6 +160,7 @@ function overlapProbe(prefix: string): string {
     "font-synthesis-style": "font-synthesis-style:auto",
     "font-synthesis-small-caps": "font-synthesis-small-caps:auto",
     "font-variant-emoji": "font-variant-emoji:emoji",
+    "text-stroke": "text-stroke:[2px_red]",
     "text-stroke-width": "text-stroke-width:1",
     "text-stroke-color": "text-stroke-color:red-800",
     "underline-position": "underline-position:auto",
@@ -167,6 +169,7 @@ function overlapProbe(prefix: string): string {
     "decoration-skip-self": "decoration-skip-self:skip-all",
     "decoration-skip-spaces": "decoration-skip-spaces:all",
     "decoration-skip-ink": "decoration-skip-ink:auto",
+    "text-emphasis": "text-emphasis:[filled_red]",
     "text-emphasis-style": "text-emphasis-style:dot",
     "text-emphasis-color": "text-emphasis-color:red-800",
     "text-emphasis-position": "text-emphasis-position:over",
@@ -410,19 +413,19 @@ describe("standard conflict table", () => {
     expect(conflicts.overlaps.pause).toEqual(["pause-before", "pause-after"]);
     expect(conflicts.overlaps["box-shadow-color"]).toEqual(["box-shadow-color"]);
     expect(conflicts.keywords["text-stroke"]).toBeUndefined();
-    expect(conflicts.overlaps["text-stroke"]).toBeUndefined();
+    expect(conflicts.overlaps["text-stroke"]).toEqual(["-webkit-text-stroke-width", "-webkit-text-stroke-color"]);
     expect(conflicts.overlaps["text-stroke-width"]).toEqual(["-webkit-text-stroke-width"]);
     expect(conflicts.overlaps["text-stroke-color"]).toEqual(["-webkit-text-stroke-color"]);
     expect(conflicts.keywords.outline).toBeUndefined();
     expect(conflicts.overlaps.outline).toEqual(["outline-width", "outline-style", "outline-color"]);
     expect(conflicts.keywords["text-emphasis"]).toBeUndefined();
-    expect(conflicts.overlaps["text-emphasis"]).toBeUndefined();
+    expect(conflicts.overlaps["text-emphasis"]).toEqual(["text-emphasis-style", "text-emphasis-color"]);
     expect(conflicts.overlaps["text-emphasis-style"]).toEqual(["text-emphasis-style"]);
     expect(conflicts.overlaps["text-emphasis-color"]).toEqual(["text-emphasis-color"]);
     expect(conflicts.overlaps["text-emphasis-position"]).toEqual(["text-emphasis-position"]);
     expect(conflicts.overlaps["text-emphasis-skip"]).toEqual(["text-emphasis-skip"]);
     expect(conflicts.keywords["block-step"]).toBeUndefined();
-    expect(conflicts.overlaps["block-step"]).toBeUndefined();
+    expect(conflicts.overlaps["block-step"]).toEqual(["block-step-size", "block-step-insert", "block-step-align", "block-step-round"]);
     expect(conflicts.overlaps["block-step-size"]).toEqual(["block-step-size"]);
     expect(conflicts.overlaps["block-step-insert"]).toEqual(["block-step-insert"]);
     expect(conflicts.overlaps["block-step-align"]).toEqual(["block-step-align"]);

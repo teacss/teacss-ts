@@ -4948,9 +4948,10 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "block-step"
+          "block-step",
+          "block-step:"
         ],
-        "note": "Supported because `block-step` is a coherent CSS shorthand for one block-rhythm control, not an accidental bundle of unrelated declarations. TeaCSS exposes a bare `block-step` primitive with the `1lh` project default; related longhands remain available when size, insertion, alignment, or rounding needs to cascade independently, while value-bearing `block-step:*` forms are not provided. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `block-step` is a coherent CSS shorthand for one block-rhythm control, not an accidental bundle of unrelated declarations. TeaCSS exposes a bare `block-step` primitive with the `1lh` project default, plus bracket and CSS-variable forms for complete shorthand values; related longhands remain available when size, insertion, alignment, or rounding needs to cascade independently. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "block-step-align",
@@ -6304,9 +6305,10 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "CRD",
         "syntax": [
-          "text-emphasis"
+          "text-emphasis",
+          "text-emphasis:"
         ],
-        "note": "Supported because `text-emphasis` is a common CSS shorthand that authors use as one coherent typography and writing-system control, not as an accidental bundle of unrelated declarations. TeaCSS exposes a bare `text-emphasis` primitive with the `filled` default; related longhands remain available when order or override control matters. It affects real text layout, international writing, or typographic polish, so Storybook can explain the CSS behavior with readable examples instead of hiding it behind a generic text helper. Its Candidate Recommendation status gives enough stability for default documentation while still leaving room for examples to clarify browser behavior."
+        "note": "Supported because `text-emphasis` is a common CSS shorthand that authors use as one coherent typography and writing-system control, not as an accidental bundle of unrelated declarations. TeaCSS exposes a bare `text-emphasis` primitive with the `filled` default, plus bracket and CSS-variable forms for complete shorthand values; related longhands remain available when order or override control matters. It affects real text layout, international writing, or typographic polish, so Storybook can explain the CSS behavior with readable examples instead of hiding it behind a generic text helper. Its Candidate Recommendation status gives enough stability for default documentation while still leaving room for examples to clarify browser behavior."
       },
       {
         "property": "text-emphasis-color",

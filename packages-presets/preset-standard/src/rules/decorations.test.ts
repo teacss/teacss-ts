@@ -233,9 +233,9 @@ describe("text-stroke (bare shorthand + -webkit longhands)", () => {
   assertRule("text-stroke:0", "");
   assertRule("text-stroke:2", "");
   assertRule("text-stroke:2px", "");
-  assertRule("text-stroke:[2px_red]", "");
-  assertRule("text-stroke:$x", "");
-  assertRule("text-stroke:inherit", "");
+  assertRule("text-stroke:[2px_red]", ".text-stroke\\:\\[2px_red\\]{-webkit-text-stroke:2px red;}");
+  assertRule("text-stroke:$value", ".text-stroke\\:\\$value{-webkit-text-stroke:var(--value);}");
+  assertRule("text-stroke:inherit", ".text-stroke\\:inherit{-webkit-text-stroke:inherit;}");
   assertRule("text-stroke-width:1", ".text-stroke-width\\:1{-webkit-text-stroke-width:1px;}");
   assertRule("text-stroke-width:px", "");
   assertRule("text-stroke-width:2", ".text-stroke-width\\:2{-webkit-text-stroke-width:2px;}");
@@ -251,6 +251,10 @@ describe("text-stroke (bare shorthand + -webkit longhands)", () => {
   assertMerge(["text-stroke-width:4", "text-stroke"], "text-stroke-width:4 text-stroke");
   assertMerge(["text-stroke", "text-stroke-color:red-800"], "text-stroke text-stroke-color:red-800");
   assertMerge(["text-stroke-color:red-800", "text-stroke"], "text-stroke-color:red-800 text-stroke");
+  assertMerge(["text-stroke:[2px_red]", "text-stroke-width:4"], "text-stroke:[2px_red] text-stroke-width:4");
+  assertMerge(["text-stroke-width:4", "text-stroke:[2px_red]"], "text-stroke:[2px_red]");
+  assertMerge(["text-stroke:[2px_red]!", "text-stroke-color:red-800"], "text-stroke:[2px_red]!");
+  assertMerge(["text-stroke-color:red-800@hover", "text-stroke:[2px_red]@hover"], "text-stroke:[2px_red]@hover");
   assertMerge(["text-stroke-width:1", "text-stroke-width:2"], "text-stroke-width:2");
   assertMerge(["text-stroke-color:red-800", "text-stroke-color:blue-800"], "text-stroke-color:blue-800");
   assertMerge(["text-stroke-width:1!", "text-stroke-width:2"], "text-stroke-width:1!");
@@ -278,9 +282,9 @@ describe("text-emphasis (bare shorthand + longhands)", () => {
   assertRule("text-emphasis-position:over", ".text-emphasis-position\\:over{text-emphasis-position:over;}");
   assertRule("text-emphasis-position:[over_right]", ".text-emphasis-position\\:\\[over_right\\]{text-emphasis-position:over right;}");
   assertRule("text-emphasis:none", "");
-  assertRule("text-emphasis:[filled_red]", "");
-  assertRule("text-emphasis:$value", "");
-  assertRule("text-emphasis:inherit", "");
+  assertRule("text-emphasis:[filled_red]", ".text-emphasis\\:\\[filled_red\\]{text-emphasis:filled red;}");
+  assertRule("text-emphasis:$value", ".text-emphasis\\:\\$value{text-emphasis:var(--value);}");
+  assertRule("text-emphasis:inherit", ".text-emphasis\\:inherit{text-emphasis:inherit;}");
   assertRule("emphasis:none", "");
   assertRule("emphasis-style:filled", "");
   assertRule("emphasis-color:red-500", "");
@@ -290,6 +294,10 @@ describe("text-emphasis (bare shorthand + longhands)", () => {
   assertMerge(["text-emphasis-style:dot", "text-emphasis"], "text-emphasis-style:dot text-emphasis");
   assertMerge(["text-emphasis", "text-emphasis-color:red-800"], "text-emphasis text-emphasis-color:red-800");
   assertMerge(["text-emphasis-color:red-800", "text-emphasis"], "text-emphasis-color:red-800 text-emphasis");
+  assertMerge(["text-emphasis:[filled_red]", "text-emphasis-style:dot"], "text-emphasis:[filled_red] text-emphasis-style:dot");
+  assertMerge(["text-emphasis-style:dot", "text-emphasis:[filled_red]"], "text-emphasis:[filled_red]");
+  assertMerge(["text-emphasis:[filled_red]!", "text-emphasis-color:red-800"], "text-emphasis:[filled_red]!");
+  assertMerge(["text-emphasis-color:red-800@hover", "text-emphasis:[filled_red]@hover"], "text-emphasis:[filled_red]@hover");
   assertMerge(["text-emphasis-style:dot", "text-emphasis-style:sesame"], "text-emphasis-style:sesame");
   assertMerge(["text-emphasis-color:red-500", "text-emphasis-color:blue-800"], "text-emphasis-color:blue-800");
   assertMerge(["text-emphasis", "text-emphasis-position:over"], "text-emphasis text-emphasis-position:over");

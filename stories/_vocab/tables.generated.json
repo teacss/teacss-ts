@@ -61330,6 +61330,34 @@
       {
         "class": "block-step",
         "css": "block-step:1lh;"
+      },
+      {
+        "class": "block-step:[24px_padding-box_start_nearest]",
+        "css": "block-step:24px padding-box start nearest;"
+      },
+      {
+        "class": "block-step:$value",
+        "css": "block-step:var(--value);"
+      },
+      {
+        "class": "block-step:inherit",
+        "css": "block-step:inherit;"
+      },
+      {
+        "class": "block-step:initial",
+        "css": "block-step:initial;"
+      },
+      {
+        "class": "block-step:revert",
+        "css": "block-step:revert;"
+      },
+      {
+        "class": "block-step:revert-layer",
+        "css": "block-step:revert-layer;"
+      },
+      {
+        "class": "block-step:unset",
+        "css": "block-step:unset;"
       }
     ],
     "block-step-size": [
@@ -63804,6 +63832,34 @@
       {
         "class": "text-emphasis",
         "css": "text-emphasis:filled;"
+      },
+      {
+        "class": "text-emphasis:[filled_red]",
+        "css": "text-emphasis:filled red;"
+      },
+      {
+        "class": "text-emphasis:$value",
+        "css": "text-emphasis:var(--value);"
+      },
+      {
+        "class": "text-emphasis:inherit",
+        "css": "text-emphasis:inherit;"
+      },
+      {
+        "class": "text-emphasis:initial",
+        "css": "text-emphasis:initial;"
+      },
+      {
+        "class": "text-emphasis:revert",
+        "css": "text-emphasis:revert;"
+      },
+      {
+        "class": "text-emphasis:revert-layer",
+        "css": "text-emphasis:revert-layer;"
+      },
+      {
+        "class": "text-emphasis:unset",
+        "css": "text-emphasis:unset;"
       }
     ],
     "text-emphasis-style": [
@@ -65478,6 +65534,34 @@
       {
         "class": "text-stroke",
         "css": "-webkit-text-stroke:1px;"
+      },
+      {
+        "class": "text-stroke:[2px_red]",
+        "css": "-webkit-text-stroke:2px red;"
+      },
+      {
+        "class": "text-stroke:$value",
+        "css": "-webkit-text-stroke:var(--value);"
+      },
+      {
+        "class": "text-stroke:inherit",
+        "css": "-webkit-text-stroke:inherit;"
+      },
+      {
+        "class": "text-stroke:initial",
+        "css": "-webkit-text-stroke:initial;"
+      },
+      {
+        "class": "text-stroke:revert",
+        "css": "-webkit-text-stroke:revert;"
+      },
+      {
+        "class": "text-stroke:revert-layer",
+        "css": "-webkit-text-stroke:revert-layer;"
+      },
+      {
+        "class": "text-stroke:unset",
+        "css": "-webkit-text-stroke:unset;"
       }
     ],
     "text-stroke-width": [

@@ -3482,6 +3482,13 @@ Group order:
 | 名称 | 结果 |
 |---|---|
 | `block-step` | `block-step:1lh;` |
+| `block-step:[24px_padding-box_start_nearest]` | `block-step:24px padding-box start nearest;` |
+| `block-step:$value` | `block-step:var(--value);` |
+| `block-step:inherit` | `block-step:inherit;` |
+| `block-step:initial` | `block-step:initial;` |
+| `block-step:revert` | `block-step:revert;` |
+| `block-step:revert-layer` | `block-step:revert-layer;` |
+| `block-step:unset` | `block-step:unset;` |
 
 ### block-step-size
 
@@ -3831,6 +3838,13 @@ Group order:
 | 名称 | 结果 |
 |---|---|
 | `text-emphasis` | `text-emphasis:filled;` |
+| `text-emphasis:[filled_red]` | `text-emphasis:filled red;` |
+| `text-emphasis:$value` | `text-emphasis:var(--value);` |
+| `text-emphasis:inherit` | `text-emphasis:inherit;` |
+| `text-emphasis:initial` | `text-emphasis:initial;` |
+| `text-emphasis:revert` | `text-emphasis:revert;` |
+| `text-emphasis:revert-layer` | `text-emphasis:revert-layer;` |
+| `text-emphasis:unset` | `text-emphasis:unset;` |
 
 ### text-emphasis-style
 
@@ -3894,6 +3908,13 @@ Group order:
 | 名称 | 结果 |
 |---|---|
 | `text-stroke` | `-webkit-text-stroke:1px;` |
+| `text-stroke:[2px_red]` | `-webkit-text-stroke:2px red;` |
+| `text-stroke:$value` | `-webkit-text-stroke:var(--value);` |
+| `text-stroke:inherit` | `-webkit-text-stroke:inherit;` |
+| `text-stroke:initial` | `-webkit-text-stroke:initial;` |
+| `text-stroke:revert` | `-webkit-text-stroke:revert;` |
+| `text-stroke:revert-layer` | `-webkit-text-stroke:revert-layer;` |
+| `text-stroke:unset` | `-webkit-text-stroke:unset;` |
 
 ### text-stroke-width
 

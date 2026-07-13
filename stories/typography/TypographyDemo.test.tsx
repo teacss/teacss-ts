@@ -100,15 +100,18 @@ describe("typography demos", () => {
     expect(html.includes('data-typography-core-token="text-align-all:match-parent"')).toEqual(true);
   });
 
-  it("classifies the bare block-step default as a supported form", () => {
+  it("classifies the block-step default and complete shorthand values as supported forms", () => {
     const html = renderToStaticMarkup(<BlockStepDemo />);
     const examples = coreExamples(html);
 
     expect(examples.includes(">Supported forms</h4>")).toEqual(true);
     expect(examples.includes(">CSS keywords</h4>")).toEqual(false);
     expect(examples.includes('data-typography-core-token="block-step"')).toEqual(true);
+    expect(examples.includes('data-typography-core-token="block-step:[24px_padding-box_start_nearest]"')).toEqual(true);
+    expect(examples.includes('data-typography-core-token="block-step:$value"')).toEqual(true);
     expect(html.includes('data-reference-group="supported-forms"')).toEqual(true);
     expect(html.includes('data-reference-group="css-keywords"')).toEqual(false);
+    expect(html.includes('data-reference-group="global-keywords"')).toEqual(true);
   });
 
   it("keeps palette opacity modifiers in supported forms only", () => {
@@ -177,7 +180,7 @@ describe("typography demos", () => {
     expect(roundHtml.includes('data-block-step-target="block-step-round:nearest" class="block-step-size:6 block-step-round:nearest border-width:1')).toEqual(true);
   });
 
-  it("uses the bare block-step default without teaching removed shorthand values", () => {
+  it("teaches the block-step default and complete shorthand value forms", () => {
     const html = renderToStaticMarkup(<BlockStepDemo />);
 
     expect(html.includes('data-block-step-target="block-step" class="block-step border-width:1')).toEqual(true);
@@ -186,7 +189,8 @@ describe("typography demos", () => {
     expect(html.includes("CSS.supports(&quot;block-step&quot;, &quot;1lh&quot;)")).toEqual(true);
     expect(html.includes("block-step:none")).toEqual(false);
     expect(html.includes("block-step:6")).toEqual(false);
-    expect(html.includes("block-step:[24px_padding-box_start_nearest]")).toEqual(false);
+    expect(html.includes('data-block-step-target="block-step:[24px_padding-box_start_nearest]" class="block-step:[24px_padding-box_start_nearest] border-width:1')).toEqual(true);
+    expect(html.includes('data-block-step-target="block-step:$value" class="block-step:$value border-width:1')).toEqual(true);
   });
 
   it("keeps baseline target properties free from inline typography overrides", () => {
