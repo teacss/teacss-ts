@@ -12,8 +12,10 @@ describe("reading-flow", () => {
   assertRule("reading-flow:$flow", ".reading-flow\\:\\$flow{reading-flow:var(--flow);}");
   assertRule("reading-flow:inherit", ".reading-flow\\:inherit{reading-flow:inherit;}");
   assertRule("reading-flow:visual", "");
+  assertRule("reading-flow:[visual]", "");
 
   assertMerge(["reading-flow:normal", "reading-flow:grid-rows"], "reading-flow:grid-rows");
+  assertMerge(["reading-flow:normal", "reading-flow:[visual]"], "reading-flow:normal reading-flow:[visual]");
 });
 
 describe("reading-order", () => {
@@ -24,8 +26,14 @@ describe("reading-order", () => {
   assertRule("reading-order:inherit", ".reading-order\\:inherit{reading-order:inherit;}");
   assertRule("reading-order:1.5", "");
   assertRule("reading-order:first", "");
+  assertRule("reading-order:[2]", ".reading-order\\:\\[2\\]{reading-order:2;}");
+  assertRule("reading-order:[calc(1_+_1)]", ".reading-order\\:\\[calc\\(1_\\+_1\\)\\]{reading-order:calc(1 + 1);}");
+  assertRule("reading-order:[1.5]", "");
+  assertRule("reading-order:[1_2]", "");
 
   assertMerge(["reading-order:0", "reading-order:-1"], "reading-order:-1");
+  assertMerge(["reading-order:0", "reading-order:[calc(1_+_1)]"], "reading-order:[calc(1_+_1)]");
+  assertMerge(["reading-order:0", "reading-order:[1.5]"], "reading-order:0 reading-order:[1.5]");
 });
 
 describe("directional navigation", () => {
@@ -33,9 +41,15 @@ describe("directional navigation", () => {
   assertRule("nav-right:[#next_current]", ".nav-right\\:\\[\\#next_current\\]{nav-right:#next current;}");
   assertRule("nav-down:$target", ".nav-down\\:\\$target{nav-down:var(--target);}");
   assertRule("nav-left:inherit", ".nav-left\\:inherit{nav-left:inherit;}");
+  assertRule("nav-up:[#next_root]", ".nav-up\\:\\[\\#next_root\\]{nav-up:#next root;}");
+  assertRule('nav-down:[#next_"sidebar"]', '.nav-down\\:\\[\\#next_\\"sidebar\\"\\]{nav-down:#next "sidebar";}');
   assertRule("nav-up:next", "");
+  assertRule("nav-up:[#next_current_root]", "");
+  assertRule("nav-up:[#next_sidebar]", "");
+  assertRule("nav-up:[next_current]", "");
 
   assertMerge(["nav-up:auto", "nav-up:[#next]"], "nav-up:[#next]");
+  assertMerge(["nav-up:auto", "nav-up:[#next_current_root]"], "nav-up:auto nav-up:[#next_current_root]");
 });
 
 describe("spatial navigation", () => {
@@ -44,6 +58,7 @@ describe("spatial navigation", () => {
   assertRule("spatial-nav-contain:$mode", ".spatial-nav-contain\\:\\$mode{spatial-navigation-contain:var(--mode);}");
   assertRule("spatial-nav-contain:inherit", ".spatial-nav-contain\\:inherit{spatial-navigation-contain:inherit;}");
   assertRule("spatial-nav-contain:none", "");
+  assertRule("spatial-nav-contain:[none]", "");
 
   assertRule("spatial-nav-action:auto", ".spatial-nav-action\\:auto{spatial-navigation-action:auto;}");
   assertRule("spatial-nav-action:focus", ".spatial-nav-action\\:focus{spatial-navigation-action:focus;}");
@@ -51,12 +66,14 @@ describe("spatial navigation", () => {
   assertRule("spatial-nav-action:$action", ".spatial-nav-action\\:\\$action{spatial-navigation-action:var(--action);}");
   assertRule("spatial-nav-action:inherit", ".spatial-nav-action\\:inherit{spatial-navigation-action:inherit;}");
   assertRule("spatial-nav-action:contain", "");
+  assertRule("spatial-nav-action:[contain]", "");
 
   assertRule("spatial-nav-function:normal", ".spatial-nav-function\\:normal{spatial-navigation-function:normal;}");
   assertRule("spatial-nav-function:grid", ".spatial-nav-function\\:grid{spatial-navigation-function:grid;}");
   assertRule("spatial-nav-function:$algorithm", ".spatial-nav-function\\:\\$algorithm{spatial-navigation-function:var(--algorithm);}");
   assertRule("spatial-nav-function:inherit", ".spatial-nav-function\\:inherit{spatial-navigation-function:inherit;}");
   assertRule("spatial-nav-function:focus", "");
+  assertRule("spatial-nav-function:[focus]", "");
 
   assertRule("spatial-navigation-contain:auto", "");
   assertRule("spatial-navigation-action:auto", "");
@@ -65,6 +82,7 @@ describe("spatial navigation", () => {
   assertMerge(["spatial-nav-contain:auto", "spatial-nav-contain:contain"], "spatial-nav-contain:contain");
   assertMerge(["spatial-nav-action:auto", "spatial-nav-action:focus"], "spatial-nav-action:focus");
   assertMerge(["spatial-nav-function:normal", "spatial-nav-function:grid"], "spatial-nav-function:grid");
+  assertMerge(["spatial-nav-action:auto", "spatial-nav-action:[contain]"], "spatial-nav-action:auto spatial-nav-action:[contain]");
 });
 
 describe("screen-reader", () => {

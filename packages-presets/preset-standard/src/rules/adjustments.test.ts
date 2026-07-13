@@ -12,8 +12,12 @@ describe("appearance", () => {
   assertRule("appearance:slider-horizontal", "");
   assertRule("appearance:square-button", "");
 
-  assertRule("appearance:[foo]", ".appearance\\:\\[foo\\]{appearance:foo;}");
+  assertRule("appearance:[base-select]", ".appearance\\:\\[base-select\\]{appearance:base-select;}");
+  assertRule("appearance:[foo]", "");
   assertRule("appearance:$x", ".appearance\\:\\$x{appearance:var(--x);}");
+
+  assertMerge(["appearance:none", "appearance:[foo]"], "appearance:none appearance:[foo]");
+  assertMerge(["appearance:none", "appearance:[inherit]"], "appearance:[inherit]");
 });
 
 describe("accent-color", () => {
@@ -24,11 +28,14 @@ describe("accent-color", () => {
   assertRule("accent-color:auto", ".accent-color\\:auto{accent-color:auto;}");
   assertRule("accent-color:current", ".accent-color\\:current{accent-color:currentColor;}");
   assertRule("accent-color:[#abc]", ".accent-color\\:\\[\\#abc\\]{accent-color:#abc;}");
+  assertRule("accent-color:[foo]", "");
   assertRule("accent-color:$x", ".accent-color\\:\\$x{accent-color:var(--x);}");
   assertRule("accent-color:blue-800/50", ".accent-color\\:blue-800\\/50{accent-color:color-mix(in oklab, var(--color-blue-800) 50%, transparent);}");
   assertRule("accent-color:blue-800!", ".accent-color\\:blue-800\\!{accent-color:var(--color-blue-800) !important;}");
 
   assertRule("accent-color:red-13", "");
+
+  assertMerge(["accent-color:blue-800", "accent-color:[foo]"], "accent-color:blue-800 accent-color:[foo]");
 });
 
 describe("caret-color", () => {
@@ -40,11 +47,16 @@ describe("caret-color", () => {
   assertRule("caret-color:current", ".caret-color\\:current{caret-color:currentColor;}");
   assertRule("caret-color:[#abc]", ".caret-color\\:\\[\\#abc\\]{caret-color:#abc;}");
   assertRule("caret-color:[black_white]", ".caret-color\\:\\[black_white\\]{caret-color:black white;}");
+  assertRule("caret-color:[black_auto]", ".caret-color\\:\\[black_auto\\]{caret-color:black auto;}");
+  assertRule("caret-color:[auto_black]", "");
+  assertRule("caret-color:[foo]", "");
   assertRule("caret-color:$x", ".caret-color\\:\\$x{caret-color:var(--x);}");
   assertRule("caret-color:blue-800/50", ".caret-color\\:blue-800\\/50{caret-color:color-mix(in oklab, var(--color-blue-800) 50%, transparent);}");
   assertRule("caret-color:red-800!", ".caret-color\\:red-800\\!{caret-color:var(--color-red-800) !important;}");
 
   assertRule("caret-color:red-20", "");
+
+  assertMerge(["caret-color:blue-800", "caret-color:[foo]"], "caret-color:blue-800 caret-color:[foo]");
 });
 
 describe("color-scheme", () => {
@@ -57,6 +69,11 @@ describe("color-scheme", () => {
   assertRule("scheme:dark", "");
 
   assertRule("color-scheme:[only_dark]", ".color-scheme\\:\\[only_dark\\]{color-scheme:only dark;}");
+  assertRule("color-scheme:[light_brand_only]", ".color-scheme\\:\\[light_brand_only\\]{color-scheme:light brand only;}");
+  assertRule("color-scheme:[normal_dark]", "");
+  assertRule("color-scheme:[only]", "");
+  assertRule("color-scheme:[light_foo()]", "");
+  assertRule("color-scheme:brand", "");
   assertRule("color-scheme:$x", ".color-scheme\\:\\$x{color-scheme:var(--x);}");
 });
 
@@ -68,8 +85,14 @@ describe("cursor", () => {
   assertRule("cursor:nwse-resize", ".cursor\\:nwse-resize{cursor:nwse-resize;}");
   assertRule("cursor:zoom-out", ".cursor\\:zoom-out{cursor:zoom-out;}");
 
-  assertRule("cursor:[url(hand.cur)]", ".cursor\\:\\[url\\(hand\\.cur\\)\\]{cursor:url(hand.cur);}");
+  assertRule("cursor:[url(hand.cur),_pointer]", ".cursor\\:\\[url\\(hand\\.cur\\)\\,_pointer\\]{cursor:url(hand.cur), pointer;}");
+  assertRule("cursor:[url(hand.cur)_4_12,_pointer]", ".cursor\\:\\[url\\(hand\\.cur\\)_4_12\\,_pointer\\]{cursor:url(hand.cur) 4 12, pointer;}");
+  assertRule("cursor:[url(hand.cur)]", "");
+  assertRule("cursor:[url(hand.cur)_4,_pointer]", "");
+  assertRule("cursor:[url(hand.cur),_foo]", "");
   assertRule("cursor:$x", ".cursor\\:\\$x{cursor:var(--x);}");
+
+  assertMerge(["cursor:pointer", "cursor:[url(hand.cur)]"], "cursor:pointer cursor:[url(hand.cur)]");
 });
 
 describe("field-sizing", () => {
@@ -78,6 +101,7 @@ describe("field-sizing", () => {
   assertRule("field-sizing:content", ".field-sizing\\:content{field-sizing:content;}");
 
   assertRule("field-sizing:$x", ".field-sizing\\:\\$x{field-sizing:var(--x);}");
+  assertRule("field-sizing:[foo]", "");
 });
 
 describe("pointer-events", () => {
@@ -88,6 +112,7 @@ describe("pointer-events", () => {
   assertRule("pointer-events:bounding-box", ".pointer-events\\:bounding-box{pointer-events:bounding-box;}");
 
   assertRule("pointer-events:$x", ".pointer-events\\:\\$x{pointer-events:var(--x);}");
+  assertRule("pointer-events:[foo]", "");
 });
 
 describe("resize", () => {
@@ -99,6 +124,7 @@ describe("resize", () => {
   assertRule("resize:x", "");
 
   assertRule("resize:$x", ".resize\\:\\$x{resize:var(--x);}");
+  assertRule("resize:[foo]", "");
 });
 
 describe("touch-action", () => {
@@ -111,7 +137,13 @@ describe("touch-action", () => {
   assertRule("touch-action:manipulation", ".touch-action\\:manipulation{touch-action:manipulation;}");
 
   assertRule("touch-action:[pan-x_pan-y]", ".touch-action\\:\\[pan-x_pan-y\\]{touch-action:pan-x pan-y;}");
+  assertRule("touch-action:[pan-left_pan-up_pinch-zoom]", ".touch-action\\:\\[pan-left_pan-up_pinch-zoom\\]{touch-action:pan-left pan-up pinch-zoom;}");
+  assertRule("touch-action:[pan-left_pan-right]", "");
+  assertRule("touch-action:[auto_pinch-zoom]", "");
+  assertRule("touch-action:[pan-x_foo]", "");
   assertRule("touch-action:$x", ".touch-action\\:\\$x{touch-action:var(--x);}");
+
+  assertMerge(["touch-action:pan-x", "touch-action:[pan-left_pan-right]"], "touch-action:pan-x touch-action:[pan-left_pan-right]");
 });
 
 describe("user-select", () => {
@@ -122,6 +154,7 @@ describe("user-select", () => {
   assertRule("user-select:all", ".user-select\\:all{user-select:all;}");
 
   assertRule("user-select:$x", ".user-select\\:\\$x{user-select:var(--x);}");
+  assertRule("user-select:[foo]", "");
 });
 
 describe("user-drag", () => {
@@ -138,9 +171,11 @@ describe("caret-shape / print-color-adjust", () => {
   assertRule("caret-shape:underscore", ".caret-shape\\:underscore{caret-shape:underscore;}");
   assertRule("caret-shape:$x", ".caret-shape\\:\\$x{caret-shape:var(--x);}");
   assertRule("caret-shape:foo", "");
+  assertRule("caret-shape:[foo]", "");
   assertRule("print-color-adjust:exact", ".print-color-adjust\\:exact{print-color-adjust:exact;}");
   assertRule("print-color-adjust:economy", ".print-color-adjust\\:economy{print-color-adjust:economy;}");
   assertRule("print-color-adjust:foo", "");
+  assertRule("print-color-adjust:[foo]", "");
 
   assertRule("caret:red-500", "");
 });
@@ -153,6 +188,7 @@ describe("forced-color-adjust", () => {
   assertRule("forced-color-adjust:auto!", ".forced-color-adjust\\:auto\\!{forced-color-adjust:auto !important;}");
   assertRule("forced-color-adjust:$mode", ".forced-color-adjust\\:\\$mode{forced-color-adjust:var(--mode);}");
   assertRule("forced-color-adjust:[preserve-parent-color]", ".forced-color-adjust\\:\\[preserve-parent-color\\]{forced-color-adjust:preserve-parent-color;}");
+  assertRule("forced-color-adjust:[foo]", "");
   assertMerge(["forced-color-adjust:auto", "forced-color-adjust:none"], "forced-color-adjust:none");
   assertMerge(["forced-color-adjust:auto!", "forced-color-adjust:none"], "forced-color-adjust:auto!");
   assertMerge(["forced-color-adjust:auto@hover", "forced-color-adjust:none"], "forced-color-adjust:auto@hover forced-color-adjust:none");
@@ -166,12 +202,14 @@ describe("v00.52 UI interaction properties", () => {
   assertRule("caret-animation:$mode", ".caret-animation\\:\\$mode{caret-animation:var(--mode);}");
   assertRule("caret-animation:inherit", ".caret-animation\\:inherit{caret-animation:inherit;}");
   assertRule("caret-animation:none", "");
+  assertRule("caret-animation:[foo]", "");
 
   assertRule("interactivity:auto", ".interactivity\\:auto{interactivity:auto;}");
   assertRule("interactivity:inert", ".interactivity\\:inert{interactivity:inert;}");
   assertRule("interactivity:$state", ".interactivity\\:\\$state{interactivity:var(--state);}");
   assertRule("interactivity:inherit", ".interactivity\\:inherit{interactivity:inherit;}");
   assertRule("interactivity:none", "");
+  assertRule("interactivity:[foo]", "");
 
   assertRule("interest-delay:200", ".interest-delay\\:200{interest-delay:200ms;}");
   assertRule("interest-delay:normal", ".interest-delay\\:normal{interest-delay:normal;}");
@@ -179,10 +217,14 @@ describe("v00.52 UI interaction properties", () => {
   assertRule("interest-delay:$delay", ".interest-delay\\:\\$delay{interest-delay:var(--delay);}");
   assertRule("interest-delay:inherit", ".interest-delay\\:inherit{interest-delay:inherit;}");
   assertRule("interest-delay:fast", "");
+  assertRule("interest-delay:[normal_400ms]", ".interest-delay\\:\\[normal_400ms\\]{interest-delay:normal 400ms;}");
+  assertRule("interest-delay:[foo]", "");
+  assertRule("interest-delay:[100ms_200ms_300ms]", "");
 
   assertRule("interest-delay-start:150", ".interest-delay-start\\:150{interest-delay-start:150ms;}");
   assertRule("interest-delay-start:normal", ".interest-delay-start\\:normal{interest-delay-start:normal;}");
   assertRule("interest-delay-start:$delay", ".interest-delay-start\\:\\$delay{interest-delay-start:var(--delay);}");
+  assertRule("interest-delay-start:[100ms_200ms]", "");
   assertRule("interest-delay-end:[0.4s]", ".interest-delay-end\\:\\[0\\.4s\\]{interest-delay-end:0.4s;}");
   assertRule("interest-delay-end:normal", ".interest-delay-end\\:normal{interest-delay-end:normal;}");
   assertRule("interest-delay-end:inherit", ".interest-delay-end\\:inherit{interest-delay-end:inherit;}");
@@ -192,6 +234,10 @@ describe("v00.52 UI interaction properties", () => {
   assertRule("window-drag:$drag", ".window-drag\\:\\$drag{window-drag:var(--drag);}");
   assertRule("window-drag:inherit", ".window-drag\\:inherit{window-drag:inherit;}");
   assertRule("window-drag:auto", "");
+  assertRule("window-drag:[auto]", "");
+
+  assertMerge(["interest-delay:100", "interest-delay:[foo]"], "interest-delay:100 interest-delay:[foo]");
+  assertMerge(["interest-delay-start:100", "interest-delay-start:[100ms_200ms]"], "interest-delay-start:100 interest-delay-start:[100ms_200ms]");
 });
 
 describe("merge behavior", () => {

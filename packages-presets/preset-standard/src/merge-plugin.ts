@@ -47,6 +47,60 @@ const animationCompositionValues = new Set(["replace", "add", "accumulate"]);
 const animationRangeNames = new Set(["normal", "cover", "contain", "entry", "exit", "entry-crossing", "exit-crossing", "scroll"]);
 const transitionPropertyValues = new Set(["none", "all", "colors", "opacity", "shadow", "transform"]);
 const viewTransitionScopeValues = new Set(["none", "all"]);
+const appearanceValues = new Set(["none", "auto", "base", "base-select", "textfield", "menulist-button", "button", "searchfield", "textarea", "checkbox", "radio", "menulist", "listbox", "meter", "progress-bar"]);
+const colorSchemeValues = new Set(["normal", "dark", "light", "light-dark", "dark-light", "only-dark", "only-light"]);
+const cursorValues = new Set([
+  "auto",
+  "default",
+  "none",
+  "context-menu",
+  "help",
+  "pointer",
+  "progress",
+  "wait",
+  "cell",
+  "crosshair",
+  "text",
+  "vertical-text",
+  "alias",
+  "copy",
+  "move",
+  "no-drop",
+  "not-allowed",
+  "grab",
+  "grabbing",
+  "all-scroll",
+  "col-resize",
+  "row-resize",
+  "n-resize",
+  "e-resize",
+  "s-resize",
+  "w-resize",
+  "ne-resize",
+  "nw-resize",
+  "se-resize",
+  "sw-resize",
+  "ew-resize",
+  "ns-resize",
+  "nesw-resize",
+  "nwse-resize",
+  "zoom-in",
+  "zoom-out",
+]);
+const fieldSizingValues = new Set(["fixed", "content"]);
+const pointerEventsValues = new Set(["auto", "none", "visiblePainted", "visibleFill", "visibleStroke", "visible", "painted", "fill", "stroke", "all", "bounding-box"]);
+const resizeValues = new Set(["none", "both", "horizontal", "vertical", "block", "inline"]);
+const userSelectValues = new Set(["auto", "text", "none", "contain", "all"]);
+const caretAnimationValues = new Set(["auto", "manual"]);
+const interactivityValues = new Set(["auto", "inert"]);
+const windowDragValues = new Set(["none", "move"]);
+const forcedColorAdjustValues = new Set(["auto", "none", "preserve-parent-color"]);
+const caretShapeValues = new Set(["auto", "bar", "block", "underscore"]);
+const printColorAdjustValues = new Set(["economy", "exact"]);
+const readingFlowValues = new Set(["normal", "source-order", "flex-visual", "flex-flow", "grid-rows", "grid-columns", "grid-order"]);
+const spatialNavigationContainValues = new Set(["auto", "contain"]);
+const spatialNavigationActionValues = new Set(["auto", "focus", "scroll"]);
+const spatialNavigationFunctionValues = new Set(["normal", "grid"]);
 const cssNumberRe = /^[+-]?(?:\d+|\d*\.\d+)(?:e[+-]?\d+)?$/i;
 const nonnegativeCssNumberRe = /^\+?(?:\d+|\d*\.\d+)(?:e[+-]?\d+)?$/i;
 const cssPercentageRe = /^[+-]?(?:\d+|\d*\.\d+)(?:e[+-]?\d+)?%$/i;
@@ -821,6 +875,93 @@ function isClearlyInvalidCustomIdentSequence(value: string): boolean {
   return items.length === 0 || items.some((item) => item === "none" || !isValidCustomIdent(item));
 }
 
+function isClearlyInvalidSingleKeywordValue(value: string, allowed: ReadonlySet<string>): boolean {
+  if (globalKeywords.has(value) || isCssVariableToken(value)) return false;
+  const candidate = decodeArbitraryValue(value) ?? value;
+  return !globalKeywords.has(candidate) && !allowed.has(candidate);
+}
+
+function isClearlyInvalidAccentColor(value: string): boolean {
+  const [color, opacity] = splitOpacityModifier(value);
+  if (opacity != null && !/^\d{1,3}$/.test(opacity)) return true;
+  const arbitrary = decodeArbitraryValue(color);
+  if (arbitrary == null) return false;
+  return !globalKeywords.has(arbitrary) && (splitTopLevelWhitespace(arbitrary).length !== 1 || !isCssColorValue(arbitrary));
+}
+
+function isClearlyInvalidCaretColor(value: string): boolean {
+  const [color, opacity] = splitOpacityModifier(value);
+  if (opacity != null && !/^\d{1,3}$/.test(opacity)) return true;
+  const arbitrary = decodeArbitraryValue(color);
+  if (arbitrary == null || globalKeywords.has(arbitrary)) return false;
+  const components = splitTopLevelWhitespace(arbitrary);
+  const first = components[0];
+  const second = components[1];
+  return components.length > 2 || first == null || !isCssColorValue(first) || (second != null && second !== "auto" && !isCssColorValue(second));
+}
+
+function isClearlyInvalidColorScheme(value: string): boolean {
+  if (globalKeywords.has(value) || isCssVariableToken(value)) return false;
+  const arbitrary = decodeArbitraryValue(value);
+  if (arbitrary == null) return !colorSchemeValues.has(value);
+  if (arbitrary === "normal") return false;
+  const components = splitTopLevelWhitespace(arbitrary);
+  if (components.length === 0 || components.filter((component) => component === "only").length > 1) return true;
+  const schemes = components.filter((component) => component !== "only");
+  return schemes.length === 0 || schemes.some((component) => component !== "light" && component !== "dark" && (component === "normal" || !isValidCustomIdent(component)));
+}
+
+function isValidCursorNumber(value: string): boolean {
+  if (cssNumberRe.test(value)) return true;
+  const type = inferNumericFunction(value, new Set());
+  return type === "number" || type === "unknown";
+}
+
+function isValidCursorImage(value: string): boolean {
+  const components = splitTopLevelWhitespace(value);
+  return (components.length === 1 || components.length === 3) && /^(?:url|url-set)\(.+\)$/i.test(components[0]) && components.slice(1).every(isValidCursorNumber);
+}
+
+function isClearlyInvalidCursor(value: string): boolean {
+  if (globalKeywords.has(value) || isCssVariableToken(value)) return false;
+  const arbitrary = decodeArbitraryValue(value);
+  if (arbitrary == null) return !cursorValues.has(value);
+  const items = splitTopLevelCommas(arbitrary);
+  const fallback = items.at(-1);
+  return fallback == null || !cursorValues.has(fallback) || items.slice(0, -1).some((item) => !isValidCursorImage(item));
+}
+
+function isClearlyInvalidTouchAction(value: string): boolean {
+  if (globalKeywords.has(value) || isCssVariableToken(value)) return false;
+  const candidate = decodeArbitraryValue(value) ?? value;
+  if (candidate === "auto" || candidate === "none" || candidate === "manipulation") return false;
+  const components = splitTopLevelWhitespace(candidate);
+  const horizontal = new Set(["pan-x", "pan-left", "pan-right"]);
+  const vertical = new Set(["pan-y", "pan-up", "pan-down"]);
+  const horizontalCount = components.filter((component) => horizontal.has(component)).length;
+  const verticalCount = components.filter((component) => vertical.has(component)).length;
+  return components.length === 0 || components.some((component) => !horizontal.has(component) && !vertical.has(component) && component !== "pinch-zoom") || horizontalCount > 1 || verticalCount > 1 || new Set(components).size !== components.length;
+}
+
+function isClearlyInvalidInterestDelay(value: string, shorthand: boolean): boolean {
+  if (globalKeywords.has(value) || isCssVariableToken(value)) return false;
+  const arbitrary = decodeArbitraryValue(value);
+  if (arbitrary == null) return value !== "normal" && !cssNumberRe.test(value) && !isCssTimeValue(value);
+  const components = splitTopLevelWhitespace(arbitrary);
+  const expected = shorthand ? components.length >= 1 && components.length <= 2 : components.length === 1;
+  return !expected || components.some((component) => component !== "normal" && !isCssTimeValue(component));
+}
+
+function isClearlyInvalidNavigationTarget(value: string): boolean {
+  if (value === "auto" || globalKeywords.has(value) || isCssVariableToken(value)) return false;
+  const arbitrary = decodeArbitraryValue(value);
+  if (arbitrary == null) return true;
+  const components = splitTopLevelWhitespace(arbitrary);
+  if (components.length < 1 || components.length > 2 || !/^#(?:-?[_A-Za-z]|--)[-_A-Za-z0-9]*$/.test(components[0])) return true;
+  const target = components[1];
+  return target != null && target !== "current" && target !== "root" && !isCssString(target);
+}
+
 function isClearlyInvalidReviewedToken(token: MergerTokenView): boolean {
   const value = token.value;
   if (value == null) return false;
@@ -889,6 +1030,38 @@ function isClearlyInvalidReviewedToken(token: MergerTokenView): boolean {
     const candidate = decodedBracketValue(value);
     return cssNumberRe.test(candidate) && (Number(candidate) < -100 || Number(candidate) > 100);
   }
+
+  if (token.prefix === "appearance") return isClearlyInvalidSingleKeywordValue(value, appearanceValues);
+  if (token.prefix === "accent-color") return isClearlyInvalidAccentColor(value);
+  if (token.prefix === "caret-color") return isClearlyInvalidCaretColor(value);
+  if (token.prefix === "color-scheme") return isClearlyInvalidColorScheme(value);
+  if (token.prefix === "cursor") return isClearlyInvalidCursor(value);
+  if (token.prefix === "field-sizing") return isClearlyInvalidSingleKeywordValue(value, fieldSizingValues);
+  if (token.prefix === "pointer-events") return isClearlyInvalidSingleKeywordValue(value, pointerEventsValues);
+  if (token.prefix === "resize") return isClearlyInvalidSingleKeywordValue(value, resizeValues);
+  if (token.prefix === "touch-action") return isClearlyInvalidTouchAction(value);
+  if (token.prefix === "user-select") return isClearlyInvalidSingleKeywordValue(value, userSelectValues);
+  if (token.prefix === "caret-animation") return isClearlyInvalidSingleKeywordValue(value, caretAnimationValues);
+  if (token.prefix === "interactivity") return isClearlyInvalidSingleKeywordValue(value, interactivityValues);
+  if (token.prefix === "interest-delay") return isClearlyInvalidInterestDelay(value, true);
+  if (token.prefix === "interest-delay-start" || token.prefix === "interest-delay-end") return isClearlyInvalidInterestDelay(value, false);
+  if (token.prefix === "window-drag") return isClearlyInvalidSingleKeywordValue(value, windowDragValues);
+  if (token.prefix === "forced-color-adjust") return isClearlyInvalidSingleKeywordValue(value, forcedColorAdjustValues);
+  if (token.prefix === "caret-shape") return isClearlyInvalidSingleKeywordValue(value, caretShapeValues);
+  if (token.prefix === "print-color-adjust") return isClearlyInvalidSingleKeywordValue(value, printColorAdjustValues);
+  if (token.prefix === "reading-flow") return isClearlyInvalidSingleKeywordValue(value, readingFlowValues);
+  if (token.prefix === "reading-order") {
+    if (globalKeywords.has(value) || isCssVariableToken(value)) return false;
+    const arbitrary = decodeArbitraryValue(value);
+    if (arbitrary == null) return !/^[+-]?\d+$/.test(value);
+    if (/^[+-]?\d+$/.test(arbitrary)) return false;
+    const type = inferNumericFunction(arbitrary, new Set());
+    return type !== "number" && type !== "unknown";
+  }
+  if (/^nav-(?:up|right|down|left)$/.test(token.prefix)) return isClearlyInvalidNavigationTarget(value);
+  if (token.prefix === "spatial-nav-contain") return isClearlyInvalidSingleKeywordValue(value, spatialNavigationContainValues);
+  if (token.prefix === "spatial-nav-action") return isClearlyInvalidSingleKeywordValue(value, spatialNavigationActionValues);
+  if (token.prefix === "spatial-nav-function") return isClearlyInvalidSingleKeywordValue(value, spatialNavigationFunctionValues);
 
   if (token.prefix === "transition-behavior") return isClearlyInvalidKeywordList(value, transitionBehaviorValues);
   if (token.prefix === "transition-property") return isClearlyInvalidTransitionProperty(value);
