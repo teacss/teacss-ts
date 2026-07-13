@@ -499,6 +499,8 @@ function isClearlyInvalidReviewedToken(token: MergerTokenView): boolean {
   if (isClearlyMalformedIndirectValue(value)) return true;
 
   if (/^space-(?:x|y|a|c)$/.test(token.prefix)) return isClearlyInvalidChildSpacingValue(value);
+  if (token.prefix === "outline-width") return value === "px" || (!lineWidthValues.has(value) && !globalKeywords.has(value) && !isValidFilterLengthValue(value));
+  if (token.prefix === "divide-x-width" || token.prefix === "divide-y-width") return value === "px" || (!globalKeywords.has(value) && !isValidFilterLengthValue(value));
 
   if (token.prefix === "offset-path") return value !== "none" && !coordinateBoxValues.has(value) && !isValidIndirectValue(value);
   if (token.prefix === "offset-distance") return !isValidMotionDistance(value);

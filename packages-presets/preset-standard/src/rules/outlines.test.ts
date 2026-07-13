@@ -25,6 +25,10 @@ describe("outline-width / -offset / -color / -style longhands", () => {
   assertRule("outline-width:[3px]", ".outline-width\\:\\[3px\\]{outline-width:3px;}");
   assertRule("outline-width:$x", ".outline-width\\:\\$x{outline-width:var(--x);}");
   assertRule("outline-width:inherit", ".outline-width\\:inherit{outline-width:inherit;}");
+  assertRule("outline-width:-1", "");
+  assertRule("outline-width:2rpx", "");
+  assertRule("outline-width:[-1px]", "");
+  assertRule("outline-width:[1px_2px]", "");
   assertRule("outline-offset:1", ".outline-offset\\:1{outline-offset:1px;}");
   assertRule("outline-offset:px", "");
   assertRule("outline-offset:2", ".outline-offset\\:2{outline-offset:2px;}");
@@ -44,4 +48,6 @@ describe("outline-width / -offset / -color / -style longhands", () => {
   assertMerge(["outline-color:red-800", "outline-color:blue-800"], "outline-color:blue-800");
   assertMerge(["outline-width:1!", "outline-width:2"], "outline-width:1!");
   assertMerge(["outline-style:solid@hover", "outline-style:dashed"], "outline-style:solid@hover outline-style:dashed");
+  assertMerge(["outline-width:1", "outline-width:-2"], "outline-width:1 outline-width:-2");
+  assertMerge(["outline-width:[-2px]", "outline-width:1"], "outline-width:[-2px] outline-width:1");
 });

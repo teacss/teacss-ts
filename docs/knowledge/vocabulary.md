@@ -1672,45 +1672,45 @@ Group order:
 
 | 名称 | 结果 |
 |---|---|
-| `divide-x-width:0` | `border-left-width:0px;border-right-width:0px;` |
-| `divide-x-width:1` | `border-left-width:1px;border-right-width:1px;` |
-| `divide-x-width:2` | `border-left-width:2px;border-right-width:2px;` |
-| `divide-x-width:3` | `border-left-width:3px;border-right-width:3px;` |
-| `divide-x-width:4` | `border-left-width:4px;border-right-width:4px;` |
-| `divide-x-width:5` | `border-left-width:5px;border-right-width:5px;` |
-| `divide-x-width:6` | `border-left-width:6px;border-right-width:6px;` |
-| `divide-x-width:7` | `border-left-width:7px;border-right-width:7px;` |
-| `divide-x-width:8` | `border-left-width:8px;border-right-width:8px;` |
+| `divide-x-width:0` | `--T-divide-x-width:0px;border-inline-end-width:var(--T-divide-x-width);border-block-end-width:var(--T-divide-y-width);border-inline-end-style:var(--T-divide-style);border-block-end-style:var(--T-divide-style);border-inline-end-color:var(--T-divide-color);border-block-end-color:var(--T-divide-color);` |
+| `divide-x-width:1` | `--T-divide-x-width:1px;border-inline-end-width:var(--T-divide-x-width);border-block-end-width:var(--T-divide-y-width);border-inline-end-style:var(--T-divide-style);border-block-end-style:var(--T-divide-style);border-inline-end-color:var(--T-divide-color);border-block-end-color:var(--T-divide-color);` |
+| `divide-x-width:2` | `--T-divide-x-width:2px;border-inline-end-width:var(--T-divide-x-width);border-block-end-width:var(--T-divide-y-width);border-inline-end-style:var(--T-divide-style);border-block-end-style:var(--T-divide-style);border-inline-end-color:var(--T-divide-color);border-block-end-color:var(--T-divide-color);` |
+| `divide-x-width:3` | `--T-divide-x-width:3px;border-inline-end-width:var(--T-divide-x-width);border-block-end-width:var(--T-divide-y-width);border-inline-end-style:var(--T-divide-style);border-block-end-style:var(--T-divide-style);border-inline-end-color:var(--T-divide-color);border-block-end-color:var(--T-divide-color);` |
+| `divide-x-width:4` | `--T-divide-x-width:4px;border-inline-end-width:var(--T-divide-x-width);border-block-end-width:var(--T-divide-y-width);border-inline-end-style:var(--T-divide-style);border-block-end-style:var(--T-divide-style);border-inline-end-color:var(--T-divide-color);border-block-end-color:var(--T-divide-color);` |
+| `divide-x-width:5` | `--T-divide-x-width:5px;border-inline-end-width:var(--T-divide-x-width);border-block-end-width:var(--T-divide-y-width);border-inline-end-style:var(--T-divide-style);border-block-end-style:var(--T-divide-style);border-inline-end-color:var(--T-divide-color);border-block-end-color:var(--T-divide-color);` |
+| `divide-x-width:6` | `--T-divide-x-width:6px;border-inline-end-width:var(--T-divide-x-width);border-block-end-width:var(--T-divide-y-width);border-inline-end-style:var(--T-divide-style);border-block-end-style:var(--T-divide-style);border-inline-end-color:var(--T-divide-color);border-block-end-color:var(--T-divide-color);` |
+| `divide-x-width:7` | `--T-divide-x-width:7px;border-inline-end-width:var(--T-divide-x-width);border-block-end-width:var(--T-divide-y-width);border-inline-end-style:var(--T-divide-style);border-block-end-style:var(--T-divide-style);border-inline-end-color:var(--T-divide-color);border-block-end-color:var(--T-divide-color);` |
+| `divide-x-width:8` | `--T-divide-x-width:8px;border-inline-end-width:var(--T-divide-x-width);border-block-end-width:var(--T-divide-y-width);border-inline-end-style:var(--T-divide-style);border-block-end-style:var(--T-divide-style);border-inline-end-color:var(--T-divide-color);border-block-end-color:var(--T-divide-color);` |
 | … | Storybook 展示剩余 11 条生成示例 |
 
 ### divide-style
 
 | 名称 | 结果 |
 |---|---|
-| `divide-style:solid` | `border-style:solid;` |
-| `divide-style:dashed` | `border-style:dashed;` |
-| `divide-style:dotted` | `border-style:dotted;` |
-| `divide-style:double` | `border-style:double;` |
-| `divide-style:groove` | `border-style:groove;` |
-| `divide-style:ridge` | `border-style:ridge;` |
-| `divide-style:inset` | `border-style:inset;` |
-| `divide-style:outset` | `border-style:outset;` |
-| `divide-style:hidden` | `border-style:hidden;` |
+| `divide-style:solid` | `--T-divide-style:solid;border-inline-end-width:var(--T-divide-x-width);border-block-end-width:var(--T-divide-y-width);border-inline-end-style:var(--T-divide-style);border-block-end-style:var(--T-divide-style);border-inline-end-color:var(--T-divide-color);border-block-end-color:var(--T-divide-color);` |
+| `divide-style:dashed` | `--T-divide-style:dashed;border-inline-end-width:var(--T-divide-x-width);border-block-end-width:var(--T-divide-y-width);border-inline-end-style:var(--T-divide-style);border-block-end-style:var(--T-divide-style);border-inline-end-color:var(--T-divide-color);border-block-end-color:var(--T-divide-color);` |
+| `divide-style:dotted` | `--T-divide-style:dotted;border-inline-end-width:var(--T-divide-x-width);border-block-end-width:var(--T-divide-y-width);border-inline-end-style:var(--T-divide-style);border-block-end-style:var(--T-divide-style);border-inline-end-color:var(--T-divide-color);border-block-end-color:var(--T-divide-color);` |
+| `divide-style:double` | `--T-divide-style:double;border-inline-end-width:var(--T-divide-x-width);border-block-end-width:var(--T-divide-y-width);border-inline-end-style:var(--T-divide-style);border-block-end-style:var(--T-divide-style);border-inline-end-color:var(--T-divide-color);border-block-end-color:var(--T-divide-color);` |
+| `divide-style:groove` | `--T-divide-style:groove;border-inline-end-width:var(--T-divide-x-width);border-block-end-width:var(--T-divide-y-width);border-inline-end-style:var(--T-divide-style);border-block-end-style:var(--T-divide-style);border-inline-end-color:var(--T-divide-color);border-block-end-color:var(--T-divide-color);` |
+| `divide-style:ridge` | `--T-divide-style:ridge;border-inline-end-width:var(--T-divide-x-width);border-block-end-width:var(--T-divide-y-width);border-inline-end-style:var(--T-divide-style);border-block-end-style:var(--T-divide-style);border-inline-end-color:var(--T-divide-color);border-block-end-color:var(--T-divide-color);` |
+| `divide-style:inset` | `--T-divide-style:inset;border-inline-end-width:var(--T-divide-x-width);border-block-end-width:var(--T-divide-y-width);border-inline-end-style:var(--T-divide-style);border-block-end-style:var(--T-divide-style);border-inline-end-color:var(--T-divide-color);border-block-end-color:var(--T-divide-color);` |
+| `divide-style:outset` | `--T-divide-style:outset;border-inline-end-width:var(--T-divide-x-width);border-block-end-width:var(--T-divide-y-width);border-inline-end-style:var(--T-divide-style);border-block-end-style:var(--T-divide-style);border-inline-end-color:var(--T-divide-color);border-block-end-color:var(--T-divide-color);` |
+| `divide-style:hidden` | `--T-divide-style:hidden;border-inline-end-width:var(--T-divide-x-width);border-block-end-width:var(--T-divide-y-width);border-inline-end-style:var(--T-divide-style);border-block-end-style:var(--T-divide-style);border-inline-end-color:var(--T-divide-color);border-block-end-color:var(--T-divide-color);` |
 | … | Storybook 展示剩余 6 条生成示例 |
 
 ### divide-color
 
 | 名称 | 结果 |
 |---|---|
-| `divide-color:gray-100` | `border-color:var(--color-gray-100);` |
-| `divide-color:gray-150` | `border-color:var(--color-gray-150);` |
-| `divide-color:gray-200` | `border-color:var(--color-gray-200);` |
-| `divide-color:gray-300` | `border-color:var(--color-gray-300);` |
-| `divide-color:gray-400` | `border-color:var(--color-gray-400);` |
-| `divide-color:gray-500` | `border-color:var(--color-gray-500);` |
-| `divide-color:gray-600` | `border-color:var(--color-gray-600);` |
-| `divide-color:gray-700` | `border-color:var(--color-gray-700);` |
-| `divide-color:gray-800` | `border-color:var(--color-gray-800);` |
+| `divide-color:gray-100` | `--T-divide-color:var(--color-gray-100);border-inline-end-width:var(--T-divide-x-width);border-block-end-width:var(--T-divide-y-width);border-inline-end-style:var(--T-divide-style);border-block-end-style:var(--T-divide-style);border-inline-end-color:var(--T-divide-color);border-block-end-color:var(--T-divide-color);` |
+| `divide-color:gray-150` | `--T-divide-color:var(--color-gray-150);border-inline-end-width:var(--T-divide-x-width);border-block-end-width:var(--T-divide-y-width);border-inline-end-style:var(--T-divide-style);border-block-end-style:var(--T-divide-style);border-inline-end-color:var(--T-divide-color);border-block-end-color:var(--T-divide-color);` |
+| `divide-color:gray-200` | `--T-divide-color:var(--color-gray-200);border-inline-end-width:var(--T-divide-x-width);border-block-end-width:var(--T-divide-y-width);border-inline-end-style:var(--T-divide-style);border-block-end-style:var(--T-divide-style);border-inline-end-color:var(--T-divide-color);border-block-end-color:var(--T-divide-color);` |
+| `divide-color:gray-300` | `--T-divide-color:var(--color-gray-300);border-inline-end-width:var(--T-divide-x-width);border-block-end-width:var(--T-divide-y-width);border-inline-end-style:var(--T-divide-style);border-block-end-style:var(--T-divide-style);border-inline-end-color:var(--T-divide-color);border-block-end-color:var(--T-divide-color);` |
+| `divide-color:gray-400` | `--T-divide-color:var(--color-gray-400);border-inline-end-width:var(--T-divide-x-width);border-block-end-width:var(--T-divide-y-width);border-inline-end-style:var(--T-divide-style);border-block-end-style:var(--T-divide-style);border-inline-end-color:var(--T-divide-color);border-block-end-color:var(--T-divide-color);` |
+| `divide-color:gray-500` | `--T-divide-color:var(--color-gray-500);border-inline-end-width:var(--T-divide-x-width);border-block-end-width:var(--T-divide-y-width);border-inline-end-style:var(--T-divide-style);border-block-end-style:var(--T-divide-style);border-inline-end-color:var(--T-divide-color);border-block-end-color:var(--T-divide-color);` |
+| `divide-color:gray-600` | `--T-divide-color:var(--color-gray-600);border-inline-end-width:var(--T-divide-x-width);border-block-end-width:var(--T-divide-y-width);border-inline-end-style:var(--T-divide-style);border-block-end-style:var(--T-divide-style);border-inline-end-color:var(--T-divide-color);border-block-end-color:var(--T-divide-color);` |
+| `divide-color:gray-700` | `--T-divide-color:var(--color-gray-700);border-inline-end-width:var(--T-divide-x-width);border-block-end-width:var(--T-divide-y-width);border-inline-end-style:var(--T-divide-style);border-block-end-style:var(--T-divide-style);border-inline-end-color:var(--T-divide-color);border-block-end-color:var(--T-divide-color);` |
+| `divide-color:gray-800` | `--T-divide-color:var(--color-gray-800);border-inline-end-width:var(--T-divide-x-width);border-block-end-width:var(--T-divide-y-width);border-inline-end-style:var(--T-divide-style);border-block-end-style:var(--T-divide-style);border-inline-end-color:var(--T-divide-color);border-block-end-color:var(--T-divide-color);` |
 | … | Storybook 展示剩余 376 条生成示例 |
 
 ## containments

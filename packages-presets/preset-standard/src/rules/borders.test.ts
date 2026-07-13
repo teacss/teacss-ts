@@ -301,9 +301,11 @@ describe("CSS Borders 4 corner shape, corner, and border-shape", () => {
   assertMerge(["border-shape:none", "border-shape:[circle(50%)]"], "border-shape:[circle(50%)]");
 });
 
+const DIVIDE_COMPOSITION = "border-inline-end-width:var(--T-divide-x-width);border-block-end-width:var(--T-divide-y-width);border-inline-end-style:var(--T-divide-style);border-block-end-style:var(--T-divide-style);border-inline-end-color:var(--T-divide-color);border-block-end-color:var(--T-divide-color);";
+
 describe("divide-x / divide-y: bare 1px only — no value overload (v00.01)", () => {
-  assertRule("divide-x", ":where(.divide-x>:not(:last-child)){border-left-width:1px;border-right-width:1px;}");
-  assertRule("divide-y", ":where(.divide-y>:not(:last-child)){border-top-width:1px;border-bottom-width:1px;}");
+  assertRule("divide-x", `:where(.divide-x>:not(:last-child)){--T-divide-x-width:1px;${DIVIDE_COMPOSITION}}`);
+  assertRule("divide-y", `:where(.divide-y>:not(:last-child)){--T-divide-y-width:1px;${DIVIDE_COMPOSITION}}`);
   assertRule("divide-x:2", "");
 
   assertMerge(["divide-x", "divide-x-width:2"], "divide-x-width:2");
@@ -315,18 +317,18 @@ describe("divide-x / divide-y: bare 1px only — no value overload (v00.01)", ()
   assertMerge(["divide-x-width:2@hover", "divide-x@hover"], "divide-x@hover");
 });
 
-describe("divide escapes: axis width + all-edges color / style", () => {
+describe("divide escapes: composable axis width + shared color / style", () => {
   assertRule("divide-x-width:px", "");
-  assertRule("divide-x-width:2", ":where(.divide-x-width\\:2>:not(:last-child)){border-left-width:2px;border-right-width:2px;}");
-  assertRule("divide-x-width:[3px]", ":where(.divide-x-width\\:\\[3px\\]>:not(:last-child)){border-left-width:3px;border-right-width:3px;}");
-  assertRule("divide-x-width:$x", ":where(.divide-x-width\\:\\$x>:not(:last-child)){border-left-width:var(--x);border-right-width:var(--x);}");
-  assertRule("divide-y-width:1", ":where(.divide-y-width\\:1>:not(:last-child)){border-top-width:1px;border-bottom-width:1px;}");
-  assertRule("divide-x-width:0", ":where(.divide-x-width\\:0>:not(:last-child)){border-left-width:0px;border-right-width:0px;}");
-  assertRule("divide-color:red-800", ":where(.divide-color\\:red-800>:not(:last-child)){border-color:var(--color-red-800);}");
-  assertRule("divide-color:current", ":where(.divide-color\\:current>:not(:last-child)){border-color:currentColor;}");
-  assertRule("divide-color:$x", ":where(.divide-color\\:\\$x>:not(:last-child)){border-color:var(--x);}");
-  assertRule("divide-style:dashed", ":where(.divide-style\\:dashed>:not(:last-child)){border-style:dashed;}");
-  assertRule("divide-style:dotted", ":where(.divide-style\\:dotted>:not(:last-child)){border-style:dotted;}");
+  assertRule("divide-x-width:2", `:where(.divide-x-width\\:2>:not(:last-child)){--T-divide-x-width:2px;${DIVIDE_COMPOSITION}}`);
+  assertRule("divide-x-width:[3px]", `:where(.divide-x-width\\:\\[3px\\]>:not(:last-child)){--T-divide-x-width:3px;${DIVIDE_COMPOSITION}}`);
+  assertRule("divide-x-width:$x", `:where(.divide-x-width\\:\\$x>:not(:last-child)){--T-divide-x-width:var(--x);${DIVIDE_COMPOSITION}}`);
+  assertRule("divide-y-width:1", `:where(.divide-y-width\\:1>:not(:last-child)){--T-divide-y-width:1px;${DIVIDE_COMPOSITION}}`);
+  assertRule("divide-x-width:0", `:where(.divide-x-width\\:0>:not(:last-child)){--T-divide-x-width:0px;${DIVIDE_COMPOSITION}}`);
+  assertRule("divide-color:red-800", `:where(.divide-color\\:red-800>:not(:last-child)){--T-divide-color:var(--color-red-800);${DIVIDE_COMPOSITION}}`);
+  assertRule("divide-color:current", `:where(.divide-color\\:current>:not(:last-child)){--T-divide-color:currentColor;${DIVIDE_COMPOSITION}}`);
+  assertRule("divide-color:$x", `:where(.divide-color\\:\\$x>:not(:last-child)){--T-divide-color:var(--x);${DIVIDE_COMPOSITION}}`);
+  assertRule("divide-style:dashed", `:where(.divide-style\\:dashed>:not(:last-child)){--T-divide-style:dashed;${DIVIDE_COMPOSITION}}`);
+  assertRule("divide-style:dotted", `:where(.divide-style\\:dotted>:not(:last-child)){--T-divide-style:dotted;${DIVIDE_COMPOSITION}}`);
 
   assertMerge(["divide-x-width:1", "divide-x-width:2"], "divide-x-width:2");
   assertMerge(["divide-y-width:1", "divide-y-width:2"], "divide-y-width:2");
