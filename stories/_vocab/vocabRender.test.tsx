@@ -1,6 +1,5 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { FontSynthesisDemo } from "../fonts/FontsDemo";
 import { directReferenceRows, propRender } from "./vocabRender";
 
 describe("propRender", () => {
@@ -26,22 +25,5 @@ describe("propRender", () => {
     expect(html.includes("gap:1x")).toEqual(true);
     expect(html.includes("gap-column:1x")).toEqual(true);
     expect(html.includes("gap-row:1x")).toEqual(true);
-  });
-
-  it("keeps authored font-synthesis comparisons while core lists every keyword", () => {
-    const FontSynthesisStory = propRender("fonts", "font-synthesis", FontSynthesisDemo);
-    const html = renderToStaticMarkup(<FontSynthesisStory />);
-
-    expect(html.includes('data-font-sample="font-synthesis:none"')).toEqual(true);
-    expect(html.includes('data-font-sample="font-synthesis:weight"')).toEqual(true);
-    expect(html.includes('data-font-sample="font-synthesis:style"')).toEqual(true);
-    expect(html.includes('data-font-sample="font-synthesis:small-caps"')).toEqual(true);
-    expect(html.includes('data-font-sample="font-synthesis:position"')).toEqual(true);
-    expect(html.includes('data-token="font-synthesis:style"')).toEqual(true);
-    expect(html.includes('data-token="font-synthesis:small-caps"')).toEqual(true);
-    expect(html.includes('data-token="font-synthesis:position"')).toEqual(true);
-    expect(html.includes('data-token="font-synthesis:inherit"')).toEqual(true);
-    expect(html.includes("Complete value cases")).toEqual(false);
-    expect(html.includes("data-exhaustive-value")).toEqual(false);
   });
 });

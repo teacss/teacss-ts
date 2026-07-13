@@ -12,7 +12,6 @@ import {
   FontSmoothingDemo,
   FontStretchDemo,
   FontStyleDemo,
-  FontSynthesisDemo,
   FontSynthesisSmallCapsDemo,
   FontSynthesisStyleDemo,
   FontSynthesisWeightDemo,
@@ -52,7 +51,6 @@ export const FontVariantEastAsian: Story = standardStory("fonts", "font-variant-
 export const FontVariantAlternates: Story = standardStory("fonts", "font-variant-alternates", FontVariantAlternatesDemo);
 export const FontVariantPosition: Story = standardStory("fonts", "font-variant-position", FontVariantPositionDemo);
 export const FontVariantEmoji: Story = standardStory("fonts", "font-variant-emoji", FontVariantEmojiDemo);
-export const FontSynthesis: Story = standardStory("fonts", "font-synthesis", FontSynthesisDemo);
 export const FontSynthesisWeight: Story = standardStory("fonts", "font-synthesis-weight", FontSynthesisWeightDemo);
 export const FontSynthesisStyle: Story = standardStory("fonts", "font-synthesis-style", FontSynthesisStyleDemo);
 export const FontSynthesisSmallCaps: Story = standardStory("fonts", "font-synthesis-small-caps", FontSynthesisSmallCapsDemo);

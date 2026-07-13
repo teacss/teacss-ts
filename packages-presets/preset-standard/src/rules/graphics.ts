@@ -6,7 +6,7 @@ import type { Theme } from "../types";
 /**
  * Rendering utilities: hints that tune how the engine renders rather than what it
  * renders — `will-change`, `text-rendering`, `image-rendering`. (`font-smoothing` /
- * `font-synthesis` are font-rendering controls and live in `fonts.ts`; `contain` /
+ * `font-synthesis-*` are font-rendering controls and live in `fonts.ts`; `contain` /
  * `content-visibility` live in `containment.ts`.)
  *
  * The enums carry a dynamic `[…]` / `$x` fallback, with static enums winning

@@ -9,7 +9,7 @@ import type { Theme } from "../types";
  * style/family/weight/size and shadowed W3C keywords).
  *
  * Theme scales consumed: font-family, font-weight, font-size (CSS vars emitted
- * by the theme preflight). `font-smoothing` / `font-synthesis` are font-rendering
+ * by the theme preflight). `font-smoothing` / `font-synthesis-*` are font-rendering
  * controls and live here too.
  */
 // W3C keyword sets that pass through verbatim; combinations / percentages go via arbitrary `[…]`.
@@ -18,7 +18,6 @@ const fontWeightKeywordSet = new Set<string>(constants.fontWeightKeywords);
 const fontFamilyKeywordSet = new Set<string>(constants.fontFamilyKeywords);
 const fontStyleKeywordSet = new Set<string>(constants.fontStyleValues);
 const fontStretchKeywordSet = new Set<string>(constants.fontStretchValues);
-const fontSynthesisKeywordSet = new Set<string>(constants.fontSynthesisValues);
 
 function resolveFontPalette(value: string): string | undefined {
   if (value.startsWith("[") && value.endsWith("]")) {
@@ -87,8 +86,6 @@ export const fonts: Rule<Theme>[] = [
   [/^font-style:(.+)$/, ([, s]) => ({ "font-style": fontStyleKeywordSet.has(s) ? s : h.bracket.cssvar.global(s) }), { autocomplete: ["font-style:(normal|italic|oblique)", "font-style:[oblique_<angle>]"] }],
   // `font-feature:` prefix → `font-feature-settings` (output keeps the full W3C name) — `normal`, or feature-tag list via `["liga"_1]`; $var/global.
   [/^font-feature:(.+)$/, ([, s]) => ({ "font-feature-settings": s === "normal" ? "normal" : h.bracket.cssvar.global(s) }), { autocomplete: ["font-feature:normal", 'font-feature:["liga"_1]'] }],
-  // `font-synthesis:` — keyword (none | weight | style | small-caps | position), combinations via `[weight_style]`. (删 fsn)
-  [/^font-synthesis:(.+)$/, ([, s]) => ({ "font-synthesis": fontSynthesisKeywordSet.has(s) ? s : h.bracket.cssvar.global(s) }), { autocomplete: ["font-synthesis:(none|weight|style|small-caps|position)"] }],
   globalValueRule(/^font-synthesis-weight:(.+)$/, "font-synthesis-weight", ["font-synthesis-weight:(auto|none)"]),
   globalValueRule(/^font-synthesis-style:(.+)$/, "font-synthesis-style", ["font-synthesis-style:(auto|none|oblique-only)"]),
   globalValueRule(/^font-synthesis-small-caps:(.+)$/, "font-synthesis-small-caps", ["font-synthesis-small-caps:(auto|none)"]),

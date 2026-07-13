@@ -20,7 +20,7 @@ const fontSampleTokenClassName = "d:block m-b:1x text-color:teal-700 font-family
 const fontCapabilityNoteClassName = "m-t:2x m-x:0 m-b:0 max-w:[680px] font-size:[13px] line-height:[1.5] text-color:[color-mix(in_oklab,currentColor_72%,transparent)]";
 const numericComparisonClassName = "d:inline-grid gap:[2px] min-w:[8ch] text-align:right font-family:serif font-size:[22px] line-height:[1.15]";
 const generatedFontCssKeywordSourceHint =
-  "font-feature:normal font-stretch:ultra-condensed font-stretch:extra-condensed font-stretch:semi-condensed font-stretch:semi-expanded font-stretch:extra-expanded font-stretch:ultra-expanded font-synthesis:style font-synthesis:small-caps font-synthesis:position font-variant-caps:normal font-variant-caps:petite-caps font-variant-caps:all-petite-caps font-variant-caps:unicase font-variant-east-asian:normal font-variant-east-asian:jis78 font-variant-east-asian:jis90 font-variant-east-asian:jis04 font-variant-east-asian:simplified font-variant-east-asian:proportional-width font-variant-emoji:normal font-variant-ligatures:normal font-variant-ligatures:no-common-ligatures font-variant-ligatures:discretionary-ligatures font-variant-ligatures:no-discretionary-ligatures font-variant-ligatures:historical-ligatures font-variant-ligatures:no-historical-ligatures font-variant-ligatures:contextual font-variant-numeric:normal-nums font-variant-numeric:ordinal-nums font-variant-numeric:proportional-nums font-variant-numeric:stacked-fractions";
+  "font-feature:normal font-stretch:ultra-condensed font-stretch:extra-condensed font-stretch:semi-condensed font-stretch:semi-expanded font-stretch:extra-expanded font-stretch:ultra-expanded font-variant-caps:normal font-variant-caps:petite-caps font-variant-caps:all-petite-caps font-variant-caps:unicase font-variant-east-asian:normal font-variant-east-asian:jis78 font-variant-east-asian:jis90 font-variant-east-asian:jis04 font-variant-east-asian:simplified font-variant-east-asian:proportional-width font-variant-emoji:normal font-variant-ligatures:normal font-variant-ligatures:no-common-ligatures font-variant-ligatures:discretionary-ligatures font-variant-ligatures:no-discretionary-ligatures font-variant-ligatures:historical-ligatures font-variant-ligatures:no-historical-ligatures font-variant-ligatures:contextual font-variant-numeric:normal-nums font-variant-numeric:ordinal-nums font-variant-numeric:proportional-nums font-variant-numeric:stacked-fractions";
 
 function fontSizeGuidance(value: string) {
   if (/^[1-9]x$/.test(value)) return `Uses TeaCSS type scale step ${value}; larger steps create stronger text hierarchy.`;
@@ -129,13 +129,6 @@ function fontVariantEmojiGuidance(value: string) {
 function fontSmoothingGuidance(value: string) {
   if (value === "antialiased") return "Requests lighter grayscale font smoothing on platforms that support it.";
   return "Requests the platform default subpixel antialiasing behavior where supported.";
-}
-
-function fontSynthesisGuidance(value: string) {
-  const cascade = cascadeGuidance("font-synthesis", value);
-  if (cascade) return cascade;
-  if (value === "none") return "Prevents the browser from faking missing bold, italic, small-caps, subscript, or superscript faces.";
-  return `Allows the browser to synthesize missing ${value} faces when the real font face is unavailable.`;
 }
 
 function fontSynthesisLonghandGuidance(property: string, value: string) {
@@ -282,7 +275,6 @@ const additionalFontSupportedRows: Record<string, readonly GeneratedGuidanceRow[
   "font-variant-alternates": [supportedFontRow("font-variant-alternates:$alternates", "font-variant-alternates:var(--alternates);", "Reads alternate glyph functions from a CSS variable.")],
   "font-variant-position": [supportedFontRow("font-variant-position:[sub]", "font-variant-position:sub;", "Uses bracket syntax for an exact position variant."), supportedFontRow("font-variant-position:$position", "font-variant-position:var(--position);", "Reads the position variant from a CSS variable.")],
   "font-variant-emoji": [supportedFontRow("font-variant-emoji:$emoji", "font-variant-emoji:var(--emoji);", "Reads emoji presentation from a CSS variable.")],
-  "font-synthesis": [supportedFontRow("font-synthesis:[weight_style]", "font-synthesis:weight style;", "Combines multiple allowed font synthesis modes."), supportedFontRow("font-synthesis:$synthesis", "font-synthesis:var(--synthesis);", "Reads synthesis modes from a CSS variable.")],
   "font-synthesis-weight": [supportedFontRow("font-synthesis-weight:$synthesisWeight", "font-synthesis-weight:var(--synthesisWeight);", "Reads weight synthesis behavior from a CSS variable.")],
   "font-synthesis-style": [supportedFontRow("font-synthesis-style:$synthesisStyle", "font-synthesis-style:var(--synthesisStyle);", "Reads style synthesis behavior from a CSS variable.")],
   "font-synthesis-small-caps": [supportedFontRow("font-synthesis-small-caps:$synthesisSmallCaps", "font-synthesis-small-caps:var(--synthesisSmallCaps);", "Reads small-caps synthesis behavior from a CSS variable.")],
@@ -584,22 +576,6 @@ export function FontFeatureSettingsDemo() {
       <FontCapabilityNote>The active font must contain the requested liga, smcp, or tnum feature; CSS syntax support alone does not provide those glyphs.</FontCapabilityNote>
     </FontGuidedDemo>
   );
-}
-
-export function FontSynthesisDemo() {
-  const samples: FontSampleRow[] = [
-    {
-      className: "font-synthesis:none",
-      sampleClassName: "font-synthesis:none font-weight:700 font-style:italic",
-      sample: "no synthesized bold or italic",
-    },
-    {
-      className: "font-synthesis:weight",
-      sampleClassName: "font-synthesis:weight font-weight:700 font-style:italic",
-      sample: "synthesized weight only",
-    },
-  ];
-  return <FontGuidedDemo title="font-synthesis" intro="Font synthesis controls whether the browser may fake missing font faces." property="font-synthesis" label="font-synthesis:" note="Use it to prevent low-quality faux faces when type fidelity matters." guidance={fontSynthesisGuidance} samples={samples} />;
 }
 
 export function FontSynthesisWeightDemo() {

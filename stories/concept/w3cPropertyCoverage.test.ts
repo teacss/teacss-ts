@@ -44,9 +44,9 @@ describe("W3C mask-border coverage", () => {
     expect(masking?.supported).toEqual(12);
     expect(masking?.planned).toEqual(0);
     expect(masking?.unsupported).toEqual(8);
-    expect(w3cPropertyCoverageSummary.supported).toEqual(598);
+    expect(w3cPropertyCoverageSummary.supported).toEqual(597);
     expect(w3cPropertyCoverageSummary.planned).toEqual(0);
-    expect(w3cPropertyCoverageSummary.unsupported).toEqual(126);
+    expect(w3cPropertyCoverageSummary.unsupported).toEqual(127);
   });
 });
 
@@ -90,15 +90,15 @@ describe("W3C completed planned property coverage", () => {
 });
 
 describe("W3C coverage statistics", () => {
-  it("recognizes the existing font-synthesis implementation", () => {
+  it("records the font-synthesis shorthand as not provided", () => {
     const fonts = w3cPropertyCoverageGroups.find((group) => group.module === "css-fonts-4");
     const fontSynthesis = fonts?.rows.find((row) => row.property === "font-synthesis");
 
-    expect(fontSynthesis?.teacss).toEqual("supported");
-    expect(fontSynthesis?.syntax).toEqual(["font-synthesis:"]);
-    expect(fonts?.supported).toEqual(22);
+    expect(fontSynthesis?.teacss).toEqual("unsupported");
+    expect(fontSynthesis?.syntax).toEqual([]);
+    expect(fonts?.supported).toEqual(21);
     expect(fonts?.planned).toEqual(0);
-    expect(fonts?.unsupported).toEqual(4);
+    expect(fonts?.unsupported).toEqual(5);
   });
 
   it("keeps touched group counters and the summary exact", () => {
@@ -118,9 +118,9 @@ describe("W3C coverage statistics", () => {
       groups: 84,
       pending: 0,
       planned: 0,
-      supported: 598,
+      supported: 597,
       total: 724,
-      unsupported: 126,
+      unsupported: 127,
     });
     expect(w3cPropertyCoverageGroups.reduce((sum, group) => sum + group.supported, 0)).toEqual(w3cPropertyCoverageSummary.supported);
     expect(w3cPropertyCoverageGroups.reduce((sum, group) => sum + group.planned, 0)).toEqual(w3cPropertyCoverageSummary.planned);

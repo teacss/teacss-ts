@@ -2651,21 +2651,6 @@ Group order:
 | `font-variant-emoji:revert-layer` | `font-variant-emoji:revert-layer;` |
 | `font-variant-emoji:unset` | `font-variant-emoji:unset;` |
 
-### font-synthesis
-
-| 名称 | 结果 |
-|---|---|
-| `font-synthesis:weight` | `font-synthesis:weight;` |
-| `font-synthesis:style` | `font-synthesis:style;` |
-| `font-synthesis:small-caps` | `font-synthesis:small-caps;` |
-| `font-synthesis:position` | `font-synthesis:position;` |
-| `font-synthesis:none` | `font-synthesis:none;` |
-| `font-synthesis:inherit` | `font-synthesis:inherit;` |
-| `font-synthesis:initial` | `font-synthesis:initial;` |
-| `font-synthesis:revert` | `font-synthesis:revert;` |
-| `font-synthesis:revert-layer` | `font-synthesis:revert-layer;` |
-| … | Storybook 展示剩余 1 条生成示例 |
-
 ### font-synthesis-weight
 
 | 名称 | 结果 |

@@ -191,17 +191,17 @@ describe("font-smoothing (font-smoothing / fsm)", () => {
   assertRule("font-smoothing:inherit", "");
 });
 
-describe("font-synthesis (font-synthesis / fsn)", () => {
+describe("font-synthesis shorthand is not provided", () => {
   assertRule("fsn:none", "");
-  assertRule("font-synthesis:none", ".font-synthesis\\:none{font-synthesis:none;}");
-  assertRule("font-synthesis:weight", ".font-synthesis\\:weight{font-synthesis:weight;}");
-  assertRule("font-synthesis:style", ".font-synthesis\\:style{font-synthesis:style;}");
-  assertRule("font-synthesis:small-caps", ".font-synthesis\\:small-caps{font-synthesis:small-caps;}");
-  assertRule("font-synthesis:position", ".font-synthesis\\:position{font-synthesis:position;}");
-  assertRule("font-synthesis:[weight_style]", ".font-synthesis\\:\\[weight_style\\]{font-synthesis:weight style;}");
-  assertRule("font-synthesis:$x", ".font-synthesis\\:\\$x{font-synthesis:var(--x);}");
-  assertRule("font-synthesis:inherit", ".font-synthesis\\:inherit{font-synthesis:inherit;}");
-  assertRule("font-synthesis:unset", ".font-synthesis\\:unset{font-synthesis:unset;}");
+  assertRule("font-synthesis:none", "");
+  assertRule("font-synthesis:weight", "");
+  assertRule("font-synthesis:style", "");
+  assertRule("font-synthesis:small-caps", "");
+  assertRule("font-synthesis:position", "");
+  assertRule("font-synthesis:[weight_style]", "");
+  assertRule("font-synthesis:$x", "");
+  assertRule("font-synthesis:inherit", "");
+  assertRule("font-synthesis:unset", "");
 });
 
 describe("font-synthesis longhands", () => {

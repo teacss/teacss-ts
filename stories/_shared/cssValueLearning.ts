@@ -638,7 +638,6 @@ function semanticExplanationFor(decl: CssLearningDeclaration): string | null {
   if (decl.property === "font-palette") return `Selects the color-font palette value ${decl.value}.`;
   if (decl.property.startsWith("font-synthesis-")) return `Controls synthetic ${decl.property.slice("font-synthesis-".length).replace("-", " ")} font behavior with ${decl.value}.`;
   if (decl.property.startsWith("font-variant-")) return `Controls ${humanizeProperty(decl.property)} with ${decl.value}.`;
-  if (decl.property === "font-synthesis") return `Allows synthetic font features with ${decl.value}.`;
   if (decl.property === "font-kerning") return `Controls kerning behavior with ${decl.value}.`;
   if (decl.property === "font-optical-sizing") return `Controls optical font sizing with ${decl.value}.`;
   if (decl.property === "font-size-adjust") return `Preserves apparent text size using ${decl.value}.`;

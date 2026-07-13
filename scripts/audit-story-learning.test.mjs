@@ -28,11 +28,11 @@ describe("inspectRenderedStory", () => {
     expect(
       inspectRenderedStory({
         category: "fonts",
-        property: "font-synthesis",
-        displayName: "font-synthesis",
+        property: "font-synthesis-weight",
+        displayName: "font-synthesis-weight",
         html: "<h2>wrong title</h2>",
         hasDemo: false,
-        referenceValues: ["font-synthesis:none", "font-synthesis:weight"],
+        referenceValues: ["font-synthesis-weight:auto", "font-synthesis-weight:none"],
         colorReference: false,
       }),
     ).toEqual(["title does not match the Storybook sidebar name", "description is missing or too short", "W3C property link is missing", "Core examples section is missing", "Token reference section is missing", "authored demo is missing"]);
@@ -122,11 +122,11 @@ describe("Storybook learning surface", () => {
     const audit = await createStoryLearningAudit();
 
     expect(audit.summary).toEqual({
-      pages: 486,
-      discoveredPages: 486,
-      propertyPages: 477,
+      pages: 485,
+      discoveredPages: 485,
+      propertyPages: 476,
       companionPages: 9,
-      passing: 486,
+      passing: 485,
       failing: 0,
       issueCounts: {},
     });

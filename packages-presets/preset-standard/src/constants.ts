@@ -108,7 +108,6 @@ export const fontSizeKeywords = ["xx-small", "x-small", "small", "medium", "larg
 export const fontStyleValues = ["normal", "italic", "oblique"] as const;
 export const fontStretchValues = ["normal", "ultra-condensed", "extra-condensed", "condensed", "semi-condensed", "semi-expanded", "expanded", "extra-expanded", "ultra-expanded", ...globalKeywords] as const;
 export const fontNumericValues = ["normal-nums", "ordinal-nums", "slashed-zero", "lining-nums", "oldstyle-nums", "proportional-nums", "tabular-nums", "diagonal-fractions", "stacked-fractions", ...globalKeywords] as const;
-export const fontSynthesisValues = ["weight", "style", "small-caps", "position", "none", ...globalKeywords] as const;
 export const fontSynthesisBooleanValues = ["auto", "none", ...globalKeywords] as const;
 export const fontSynthesisStyleValues = ["auto", "none", "oblique-only", ...globalKeywords] as const;
 export const fontKerningValues = ["auto", "normal", "none", ...globalKeywords] as const;

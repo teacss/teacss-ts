@@ -24,4 +24,5 @@ This folder stores durable project notes explicitly requested by the user or dis
 - [Mask Border Not Provided](mask-border-not-provided.md): mask-border utilities are not provided because Chromium lacks standard property support.
 - [Chromium-unsupported properties are not provided](chromium-unsupported-properties-not-provided.md): utilities for explicitly unsupported or removed Chrome properties are excluded until interoperable browser support exists.
 - [Chromium property review decisions](chromium-supported-properties-planned.md): records which multicol and gap-decoration properties are implemented or intentionally not provided.
+- [Font synthesis uses longhands only](font-synthesis-longhands-only.md): provides weight, style, and small-caps controls while intentionally omitting the resetting shorthand and unsupported position longhand.
 - [Rule inset component boundary](rule-inset-component-boundary.md): cap/junction shorthands use full names and do not expose start/end subdivisions.

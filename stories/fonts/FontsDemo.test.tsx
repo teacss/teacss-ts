@@ -11,7 +11,7 @@ import {
   FontSizeDemo,
   FontStretchDemo,
   FontStyleDemo,
-  FontSynthesisDemo,
+  FontSynthesisSmallCapsDemo,
   FontSynthesisStyleDemo,
   FontSynthesisWeightDemo,
   FontVariantCapsDemo,
@@ -148,11 +148,11 @@ describe("font supported-form references", () => {
     expect(eastAsianHtml.includes("font-variant-east-asian:[jis83_full-width]")).toEqual(true);
   });
 
-  it("lists variable forms for synthesis, feature, variation, and remaining dynamic font rules", () => {
+  it("lists variable forms for synthesis longhands, feature, variation, and remaining dynamic font rules", () => {
     const html = [
-      <FontSynthesisDemo key="synthesis" />,
       <FontSynthesisWeightDemo key="synthesis-weight" />,
       <FontSynthesisStyleDemo key="synthesis-style" />,
+      <FontSynthesisSmallCapsDemo key="synthesis-small-caps" />,
       <FontKerningDemo key="kerning" />,
       <FontOpticalSizingDemo key="optical" />,
       <FontFeatureSettingsDemo key="feature" />,
@@ -166,10 +166,9 @@ describe("font supported-form references", () => {
       .map((demo) => renderToStaticMarkup(demo))
       .join("");
 
-    expect(html.includes("font-synthesis:[weight_style]")).toEqual(true);
-    expect(html.includes("font-synthesis:$synthesis")).toEqual(true);
     expect(html.includes("font-synthesis-weight:$synthesisWeight")).toEqual(true);
     expect(html.includes("font-synthesis-style:$synthesisStyle")).toEqual(true);
+    expect(html.includes("font-synthesis-small-caps:$synthesisSmallCaps")).toEqual(true);
     expect(html.includes("font-kerning:$kerning")).toEqual(true);
     expect(html.includes("font-optical-sizing:$opticalSizing")).toEqual(true);
     expect(html.includes("font-feature:$features")).toEqual(true);

@@ -56850,48 +56850,6 @@
         "css": "font-variant-emoji:unset;"
       }
     ],
-    "font-synthesis": [
-      {
-        "class": "font-synthesis:weight",
-        "css": "font-synthesis:weight;"
-      },
-      {
-        "class": "font-synthesis:style",
-        "css": "font-synthesis:style;"
-      },
-      {
-        "class": "font-synthesis:small-caps",
-        "css": "font-synthesis:small-caps;"
-      },
-      {
-        "class": "font-synthesis:position",
-        "css": "font-synthesis:position;"
-      },
-      {
-        "class": "font-synthesis:none",
-        "css": "font-synthesis:none;"
-      },
-      {
-        "class": "font-synthesis:inherit",
-        "css": "font-synthesis:inherit;"
-      },
-      {
-        "class": "font-synthesis:initial",
-        "css": "font-synthesis:initial;"
-      },
-      {
-        "class": "font-synthesis:revert",
-        "css": "font-synthesis:revert;"
-      },
-      {
-        "class": "font-synthesis:revert-layer",
-        "css": "font-synthesis:revert-layer;"
-      },
-      {
-        "class": "font-synthesis:unset",
-        "css": "font-synthesis:unset;"
-      }
-    ],
     "font-synthesis-weight": [
       {
         "class": "font-synthesis-weight:auto",

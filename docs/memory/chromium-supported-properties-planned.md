@@ -8,6 +8,6 @@ The 22 properties previously tracked as Planned have been reviewed against the T
 
 TeaCSS publishes `column-height:` and `column-wrap:` directly. Gap-decoration properties use axis-aware tokens such as `rule-column-inset-cap:`, `rule-row-inset-junction:`, and the generic `rule-inset-start:`. Cap and junction shorthands accept the CSS pair form but do not expose their start/end subdivisions. The existing aggregate `rule-inset:`, `rule-column-inset:`, and `rule-row-inset:` surfaces remain supported.
 
-`font-synthesis` is not part of this backlog: TeaCSS already implements `font-synthesis:`, so Coverage records it as `Supported`. The separate Chromium-unsupported `font-synthesis-position` property remains `Not provided`.
+`font-synthesis` is not part of this browser-support backlog. TeaCSS intentionally does not provide the shorthand; it provides the independently predictable `font-synthesis-weight:`, `font-synthesis-style:`, and `font-synthesis-small-caps:` longhands instead. The Chromium-unsupported `font-synthesis-position:` longhand remains `Not provided`.
 
 Browser evidence: [Chrome 145 multicol wrapping](https://developer.chrome.com/blog/multicol-wrapping) and [Chrome 149 gap decorations](https://developer.chrome.com/blog/gap-decorations-stable).

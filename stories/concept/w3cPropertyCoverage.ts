@@ -26,9 +26,9 @@ export const w3cPropertyCoverageSnapshotAt = "2026-07-10";
 
 export const w3cPropertyCoverageSummary = {
   "total": 724,
-  "supported": 598,
+  "supported": 597,
   "planned": 0,
-  "unsupported": 126,
+  "unsupported": 127,
   "pending": 0,
   "groups": 84
 } as const;
@@ -2570,12 +2570,10 @@ export const w3cPropertyCoverageGroups = [
       {
         "property": "font-synthesis",
         "url": "https://www.w3.org/TR/css-fonts-4/#propdef-font-synthesis",
-        "teacss": "supported",
+        "teacss": "unsupported",
         "w3cStatus": "WD",
-        "syntax": [
-          "font-synthesis:"
-        ],
-        "note": "Supported through the existing `font-synthesis:` rule for the implemented keyword, arbitrary, variable, and global forms. Coverage reflects the current tested rule and Storybook surface; the separate `font-synthesis-position` property remains Not provided because Chromium does not support it."
+        "syntax": [],
+        "note": "Not provided because `font-synthesis` is a shorthand whose allow-list values reset every omitted synthesis component to `none`. TeaCSS keeps the independently predictable `font-synthesis-weight:`, `font-synthesis-style:`, and `font-synthesis-small-caps:` longhands instead; the separate `font-synthesis-position:` longhand remains Not provided because Chromium does not support it."
       },
       {
         "property": "font-synthesis-position",
@@ -2722,9 +2720,9 @@ export const w3cPropertyCoverageGroups = [
         "note": "Not provided because current Chrome/Chromium does not support the standard `font-width` property. TeaCSS removed `font-width:` rather than presenting an emitted declaration as usable browser support; use the supported `font-stretch:` property where appropriate and reconsider `font-width:` when interoperable browser support exists."
       }
     ],
-    "supported": 22,
+    "supported": 21,
     "planned": 0,
-    "unsupported": 4,
+    "unsupported": 5,
     "pending": 0,
     "total": 26
   },

@@ -453,7 +453,6 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "font-variant-alternates", prefixes: ["font-variant-alternates"], values: [...c.fontVariantAlternatesValues, "[styleset(my-set)]"] },
     { property: "font-variant-position", prefixes: ["font-variant-position"], values: c.fontVariantPositionValues },
     { property: "font-variant-emoji", prefixes: ["font-variant-emoji"], values: c.fontVariantEmojiValues },
-    { property: "font-synthesis", prefixes: ["font-synthesis"], values: c.fontSynthesisValues },
     { property: "font-synthesis-weight", prefixes: ["font-synthesis-weight"], values: c.fontSynthesisBooleanValues },
     { property: "font-synthesis-style", prefixes: ["font-synthesis-style"], values: c.fontSynthesisStyleValues },
     { property: "font-synthesis-small-caps", prefixes: ["font-synthesis-small-caps"], values: c.fontSynthesisBooleanValues },
