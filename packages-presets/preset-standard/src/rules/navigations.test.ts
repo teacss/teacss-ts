@@ -39,28 +39,32 @@ describe("directional navigation", () => {
 });
 
 describe("spatial navigation", () => {
-  assertRule("spatial-navigation-contain:auto", ".spatial-navigation-contain\\:auto{spatial-navigation-contain:auto;}");
-  assertRule("spatial-navigation-contain:contain", ".spatial-navigation-contain\\:contain{spatial-navigation-contain:contain;}");
-  assertRule("spatial-navigation-contain:$mode", ".spatial-navigation-contain\\:\\$mode{spatial-navigation-contain:var(--mode);}");
-  assertRule("spatial-navigation-contain:inherit", ".spatial-navigation-contain\\:inherit{spatial-navigation-contain:inherit;}");
-  assertRule("spatial-navigation-contain:none", "");
+  assertRule("spatial-nav-contain:auto", ".spatial-nav-contain\\:auto{spatial-navigation-contain:auto;}");
+  assertRule("spatial-nav-contain:contain", ".spatial-nav-contain\\:contain{spatial-navigation-contain:contain;}");
+  assertRule("spatial-nav-contain:$mode", ".spatial-nav-contain\\:\\$mode{spatial-navigation-contain:var(--mode);}");
+  assertRule("spatial-nav-contain:inherit", ".spatial-nav-contain\\:inherit{spatial-navigation-contain:inherit;}");
+  assertRule("spatial-nav-contain:none", "");
 
-  assertRule("spatial-navigation-action:auto", ".spatial-navigation-action\\:auto{spatial-navigation-action:auto;}");
-  assertRule("spatial-navigation-action:focus", ".spatial-navigation-action\\:focus{spatial-navigation-action:focus;}");
-  assertRule("spatial-navigation-action:scroll", ".spatial-navigation-action\\:scroll{spatial-navigation-action:scroll;}");
-  assertRule("spatial-navigation-action:$action", ".spatial-navigation-action\\:\\$action{spatial-navigation-action:var(--action);}");
-  assertRule("spatial-navigation-action:inherit", ".spatial-navigation-action\\:inherit{spatial-navigation-action:inherit;}");
-  assertRule("spatial-navigation-action:contain", "");
+  assertRule("spatial-nav-action:auto", ".spatial-nav-action\\:auto{spatial-navigation-action:auto;}");
+  assertRule("spatial-nav-action:focus", ".spatial-nav-action\\:focus{spatial-navigation-action:focus;}");
+  assertRule("spatial-nav-action:scroll", ".spatial-nav-action\\:scroll{spatial-navigation-action:scroll;}");
+  assertRule("spatial-nav-action:$action", ".spatial-nav-action\\:\\$action{spatial-navigation-action:var(--action);}");
+  assertRule("spatial-nav-action:inherit", ".spatial-nav-action\\:inherit{spatial-navigation-action:inherit;}");
+  assertRule("spatial-nav-action:contain", "");
 
-  assertRule("spatial-navigation-function:normal", ".spatial-navigation-function\\:normal{spatial-navigation-function:normal;}");
-  assertRule("spatial-navigation-function:grid", ".spatial-navigation-function\\:grid{spatial-navigation-function:grid;}");
-  assertRule("spatial-navigation-function:$algorithm", ".spatial-navigation-function\\:\\$algorithm{spatial-navigation-function:var(--algorithm);}");
-  assertRule("spatial-navigation-function:inherit", ".spatial-navigation-function\\:inherit{spatial-navigation-function:inherit;}");
-  assertRule("spatial-navigation-function:focus", "");
+  assertRule("spatial-nav-function:normal", ".spatial-nav-function\\:normal{spatial-navigation-function:normal;}");
+  assertRule("spatial-nav-function:grid", ".spatial-nav-function\\:grid{spatial-navigation-function:grid;}");
+  assertRule("spatial-nav-function:$algorithm", ".spatial-nav-function\\:\\$algorithm{spatial-navigation-function:var(--algorithm);}");
+  assertRule("spatial-nav-function:inherit", ".spatial-nav-function\\:inherit{spatial-navigation-function:inherit;}");
+  assertRule("spatial-nav-function:focus", "");
 
-  assertMerge(["spatial-navigation-contain:auto", "spatial-navigation-contain:contain"], "spatial-navigation-contain:contain");
-  assertMerge(["spatial-navigation-action:auto", "spatial-navigation-action:focus"], "spatial-navigation-action:focus");
-  assertMerge(["spatial-navigation-function:normal", "spatial-navigation-function:grid"], "spatial-navigation-function:grid");
+  assertRule("spatial-navigation-contain:auto", "");
+  assertRule("spatial-navigation-action:auto", "");
+  assertRule("spatial-navigation-function:normal", "");
+
+  assertMerge(["spatial-nav-contain:auto", "spatial-nav-contain:contain"], "spatial-nav-contain:contain");
+  assertMerge(["spatial-nav-action:auto", "spatial-nav-action:focus"], "spatial-nav-action:focus");
+  assertMerge(["spatial-nav-function:normal", "spatial-nav-function:grid"], "spatial-nav-function:grid");
 });
 
 describe("screen-reader", () => {

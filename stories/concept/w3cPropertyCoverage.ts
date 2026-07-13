@@ -4386,9 +4386,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "spatial-navigation-action:"
+          "spatial-nav-action:"
         ],
-        "note": "Supported because `spatial-navigation-action` is a focused user-interface adjustment with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `spatial-navigation-action:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It affects input, browser chrome, or interaction affordances directly, so a focused token is clearer than burying the behavior inside a component-specific recipe. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `spatial-navigation-action` is a focused user-interface adjustment with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes the concise `spatial-nav-action:` prefix while emitting the standard `spatial-navigation-action` declaration, keeping related controls in the predictable `spatial-nav-*` family. It affects input, browser chrome, or interaction affordances directly, so a focused token is clearer than burying the behavior inside a component-specific recipe. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "spatial-navigation-contain",
@@ -4396,9 +4396,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "spatial-navigation-contain:"
+          "spatial-nav-contain:"
         ],
-        "note": "Supported because `spatial-navigation-contain` is a focused user-interface adjustment with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `spatial-navigation-contain:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It affects input, browser chrome, or interaction affordances directly, so a focused token is clearer than burying the behavior inside a component-specific recipe. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `spatial-navigation-contain` is a focused user-interface adjustment with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes the concise `spatial-nav-contain:` prefix while emitting the standard `spatial-navigation-contain` declaration, keeping related controls in the predictable `spatial-nav-*` family. It affects input, browser chrome, or interaction affordances directly, so a focused token is clearer than burying the behavior inside a component-specific recipe. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "spatial-navigation-function",
@@ -4406,9 +4406,9 @@ export const w3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "spatial-navigation-function:"
+          "spatial-nav-function:"
         ],
-        "note": "Supported because `spatial-navigation-function` is a focused user-interface adjustment with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `spatial-navigation-function:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It affects input, browser chrome, or interaction affordances directly, so a focused token is clearer than burying the behavior inside a component-specific recipe. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `spatial-navigation-function` is a focused user-interface adjustment with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes the concise `spatial-nav-function:` prefix while emitting the standard `spatial-navigation-function` declaration, keeping related controls in the predictable `spatial-nav-*` family. It affects input, browser chrome, or interaction affordances directly, so a focused token is clearer than burying the behavior inside a component-specific recipe. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       }
     ],
     "supported": 3,

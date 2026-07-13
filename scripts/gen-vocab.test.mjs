@@ -128,6 +128,19 @@ describe("gen-vocab script", () => {
     expect(tables.speech["cue-after"].some((row) => row.class === "cue-after:url(#chime)")).toEqual(true);
   });
 
+  it("uses concise spatial navigation utility prefixes", () => {
+    const containClasses = tables.navigations["spatial-navigation-contain"].map((row) => row.class);
+    const actionClasses = tables.navigations["spatial-navigation-action"].map((row) => row.class);
+    const functionClasses = tables.navigations["spatial-navigation-function"].map((row) => row.class);
+
+    expect(containClasses.includes("spatial-nav-contain:contain")).toEqual(true);
+    expect(actionClasses.includes("spatial-nav-action:focus")).toEqual(true);
+    expect(functionClasses.includes("spatial-nav-function:grid")).toEqual(true);
+    expect(containClasses.includes("spatial-navigation-contain:contain")).toEqual(false);
+    expect(actionClasses.includes("spatial-navigation-action:focus")).toEqual(false);
+    expect(functionClasses.includes("spatial-navigation-function:grid")).toEqual(false);
+  });
+
   it("distinguishes empty CSS from declarations that exceed the size limit", () => {
     const root = fileURLToPath(new URL("..", import.meta.url));
     const tempDir = mkdtempSync(join(root, "scripts/.tmp-gen-vocab-"));

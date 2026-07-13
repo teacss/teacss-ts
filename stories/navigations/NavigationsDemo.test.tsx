@@ -80,4 +80,18 @@ describe("navigation layouts", () => {
     expect(actionHtml.includes('data-support="browser-gated"')).toEqual(true);
     expect(functionHtml.includes('data-support="browser-gated"')).toEqual(true);
   });
+
+  it("uses the spatial-nav utility prefixes while keeping standard CSS property pages", () => {
+    const html = renderToStaticMarkup(<SpatialNavigationContainDemo />) + renderToStaticMarkup(<SpatialNavigationActionDemo />) + renderToStaticMarkup(<SpatialNavigationFunctionDemo />);
+
+    expect(html.includes("spatial-nav-contain:contain")).toEqual(true);
+    expect(html.includes("spatial-nav-action:focus")).toEqual(true);
+    expect(html.includes("spatial-nav-function:grid")).toEqual(true);
+    expect(html.includes("spatial-navigation-contain:auto")).toEqual(false);
+    expect(html.includes("spatial-navigation-action:auto")).toEqual(false);
+    expect(html.includes("spatial-navigation-function:normal")).toEqual(false);
+    expect(html.includes("spatial-navigation-contain")).toEqual(true);
+    expect(html.includes("spatial-navigation-action")).toEqual(true);
+    expect(html.includes("spatial-navigation-function")).toEqual(true);
+  });
 });

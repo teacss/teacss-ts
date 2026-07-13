@@ -614,13 +614,13 @@ export function SpatialNavigationContainDemo() {
       title="spatial-navigation-contain"
       intro="Creates a boundary for directional focus navigation."
       property="spatial-navigation-contain"
-      label="spatial-navigation-contain:"
+      label="spatial-nav-contain:"
       note="Use contain when a related grid, menu, or remote-control surface should search its own focusable items before jumping to surrounding controls."
     >
       <BrowserGatedCssNote property="spatial-navigation-contain" value="contain" effect="guaranteed live directional focus containment" />
       <div style={rulePreviewRow}>
-        <SpatialNavGrid className="spatial-navigation-contain:auto" label="auto" caption="Uses default container discovery." />
-        <SpatialNavGrid className="spatial-navigation-contain:contain" label="contain" caption="Keeps directional focus local first." />
+        <SpatialNavGrid className="spatial-nav-contain:auto" label="auto" caption="Uses default container discovery." />
+        <SpatialNavGrid className="spatial-nav-contain:contain" label="contain" caption="Keeps directional focus local first." />
       </div>
     </InteractivityCanvas>
   );
@@ -632,12 +632,12 @@ export function SpatialNavigationActionDemo() {
       title="spatial-navigation-action"
       intro="Chooses whether directional navigation moves focus or scrolls a scroll container."
       property="spatial-navigation-action"
-      label="spatial-navigation-action:"
+      label="spatial-nav-action:"
       note="Set action on a scroll container when a direction key should consistently favor focus movement, scrolling, or the browser default."
     >
       <BrowserGatedCssNote property="spatial-navigation-action" value="focus" effect="guaranteed live keyboard directional navigation behavior" />
       <div style={rulePreviewRow}>
-        <div className="spatial-navigation-action:auto" style={{ ...frame, display: "grid", gap: 8, maxHeight: 120, overflowY: "auto", minWidth: 180 }}>
+        <div className="spatial-nav-action:auto" style={{ ...frame, display: "grid", gap: 8, maxHeight: 120, overflowY: "auto", minWidth: 180 }}>
           <strong>auto</strong>
           <span>browser chooses focus or scroll</span>
           <button type="button" style={chip}>
@@ -647,7 +647,7 @@ export function SpatialNavigationActionDemo() {
             second item
           </button>
         </div>
-        <div className="spatial-navigation-action:focus" style={{ ...frame, display: "grid", gap: 8, maxHeight: 120, overflowY: "auto", minWidth: 180 }}>
+        <div className="spatial-nav-action:focus" style={{ ...frame, display: "grid", gap: 8, maxHeight: 120, overflowY: "auto", minWidth: 180 }}>
           <strong>focus</strong>
           <span>move to the next focus target</span>
           <button type="button" style={chip}>
@@ -657,7 +657,7 @@ export function SpatialNavigationActionDemo() {
             aligned item
           </button>
         </div>
-        <div className="spatial-navigation-action:scroll" style={{ ...frame, display: "grid", gap: 8, maxHeight: 120, overflowY: "auto", minWidth: 180 }}>
+        <div className="spatial-nav-action:scroll" style={{ ...frame, display: "grid", gap: 8, maxHeight: 120, overflowY: "auto", minWidth: 180 }}>
           <strong>scroll</strong>
           <span>scroll container first</span>
           <div style={{ height: 88, display: "grid", alignContent: "end" }}>
@@ -677,13 +677,13 @@ export function SpatialNavigationFunctionDemo() {
       title="spatial-navigation-function"
       intro="Chooses the algorithm used to pick the next directional focus target."
       property="spatial-navigation-function"
-      label="spatial-navigation-function:"
+      label="spatial-nav-function:"
       note="Use normal for distance-based selection, or grid when aligned rows and columns should be favored by directional focus navigation."
     >
       <BrowserGatedCssNote property="spatial-navigation-function" value="grid" effect="a guaranteed live spatial-navigation algorithm change" />
       <div style={rulePreviewRow}>
-        <SpatialNavGrid className="spatial-navigation-function:normal" label="normal" caption="Nearest candidate wins by distance." activeIndex={1} />
-        <SpatialNavGrid className="spatial-navigation-function:grid" label="grid" caption="Grid-oriented movement favors alignment." activeIndex={3} />
+        <SpatialNavGrid className="spatial-nav-function:normal" label="normal" caption="Nearest candidate wins by distance." activeIndex={1} />
+        <SpatialNavGrid className="spatial-nav-function:grid" label="grid" caption="Grid-oriented movement favors alignment." activeIndex={3} />
       </div>
     </InteractivityCanvas>
   );

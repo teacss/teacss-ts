@@ -439,7 +439,7 @@ export function SpatialNavigationContainDemo() {
             {
               title: "CSS keywords",
               note: "Use Tab to inspect every control. A supporting spatial-navigation implementation may use the container when an arrow key is pressed.",
-              samples: [<SpatialGrid key="auto" className="spatial-navigation-contain:auto" title="default candidate search" caption="container structure" />, <SpatialGrid key="contain" className="spatial-navigation-contain:contain" title="local candidate boundary" caption="container structure" />],
+              samples: [<SpatialGrid key="auto" className="spatial-nav-contain:auto" title="default candidate search" caption="container structure" />, <SpatialGrid key="contain" className="spatial-nav-contain:contain" title="local candidate boundary" caption="container structure" />],
             },
           ]}
         />
@@ -465,9 +465,9 @@ export function SpatialNavigationActionDemo() {
               title: "CSS keywords",
               note: "Focus the real controls with Tab and scroll the overflow sample normally; arrow-key arbitration remains browser-gated.",
               samples: [
-                <SpatialActionPanel key="auto" className="spatial-navigation-action:auto" title="automatic action" caption="browser chooses" />,
-                <SpatialActionPanel key="focus" className="spatial-navigation-action:focus" title="focus intent" caption="author requests focus" />,
-                <SpatialActionPanel key="scroll" className="spatial-navigation-action:scroll" title="scroll intent" caption="real overflow region" scroll />,
+                <SpatialActionPanel key="auto" className="spatial-nav-action:auto" title="automatic action" caption="browser chooses" />,
+                <SpatialActionPanel key="focus" className="spatial-nav-action:focus" title="focus intent" caption="author requests focus" />,
+                <SpatialActionPanel key="scroll" className="spatial-nav-action:scroll" title="scroll intent" caption="real overflow region" scroll />,
               ],
             },
           ]}
@@ -493,7 +493,7 @@ export function SpatialNavigationFunctionDemo() {
             {
               title: "CSS keywords",
               note: "Use the real controls to inspect DOM and geometry. A supporting browser, not this static story, decides the next candidate.",
-              samples: [<SpatialFunctionMap key="normal" className="spatial-navigation-function:normal" title="general geometry" caption="normal intent" />, <SpatialFunctionMap key="grid" className="spatial-navigation-function:grid" title="aligned geometry" caption="grid intent" aligned />],
+              samples: [<SpatialFunctionMap key="normal" className="spatial-nav-function:normal" title="general geometry" caption="normal intent" />, <SpatialFunctionMap key="grid" className="spatial-nav-function:grid" title="aligned geometry" caption="grid intent" aligned />],
             },
           ]}
         />

@@ -247,9 +247,9 @@ function overlapProbe(prefix: string): string {
     "nav-down": "nav-down:auto",
     "nav-left": "nav-left:auto",
     "window-drag": "window-drag:none",
-    "spatial-navigation-contain": "spatial-navigation-contain:auto",
-    "spatial-navigation-action": "spatial-navigation-action:auto",
-    "spatial-navigation-function": "spatial-navigation-function:normal",
+    "spatial-nav-contain": "spatial-nav-contain:auto",
+    "spatial-nav-action": "spatial-nav-action:auto",
+    "spatial-nav-function": "spatial-nav-function:normal",
     "dynamic-range-limit": "dynamic-range-limit:standard",
     "string-set": "string-set:none",
     "bookmark-level": "bookmark-level:1",
@@ -415,6 +415,12 @@ describe("standard conflict table", () => {
     expect(conflicts.overlaps["rest-after"]).toEqual(["rest-after"]);
     expect(conflicts.overlaps["cue-before"]).toEqual(["cue-before"]);
     expect(conflicts.overlaps["cue-after"]).toEqual(["cue-after"]);
+    expect("spatial-navigation-contain" in conflicts.overlaps).toEqual(false);
+    expect("spatial-navigation-action" in conflicts.overlaps).toEqual(false);
+    expect("spatial-navigation-function" in conflicts.overlaps).toEqual(false);
+    expect(conflicts.overlaps["spatial-nav-contain"]).toEqual(["spatial-navigation-contain"]);
+    expect(conflicts.overlaps["spatial-nav-action"]).toEqual(["spatial-navigation-action"]);
+    expect(conflicts.overlaps["spatial-nav-function"]).toEqual(["spatial-navigation-function"]);
     expect(conflicts.overlaps["box-shadow-color"]).toEqual(["box-shadow-color"]);
     expect(conflicts.keywords["text-stroke"]).toBeUndefined();
     expect(conflicts.overlaps["text-stroke"]).toEqual(["-webkit-text-stroke-width", "-webkit-text-stroke-color"]);

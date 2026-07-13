@@ -768,8 +768,8 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "nav-right", prefixes: ["nav-right"], values: ["auto", "[#next_current]"] },
     { property: "nav-down", prefixes: ["nav-down"], values: ["auto", "[#next_current]"] },
     { property: "nav-left", prefixes: ["nav-left"], values: ["auto", "[#next_current]"] },
-    { property: "spatial-navigation-contain", prefixes: ["spatial-navigation-contain"], values: c.spatialNavigationContainValues },
-    { property: "spatial-navigation-action", prefixes: ["spatial-navigation-action"], values: c.spatialNavigationActionValues },
-    { property: "spatial-navigation-function", prefixes: ["spatial-navigation-function"], values: c.spatialNavigationFunctionValues },
+    { property: "spatial-navigation-contain", prefixes: ["spatial-nav-contain"], values: c.spatialNavigationContainValues },
+    { property: "spatial-navigation-action", prefixes: ["spatial-nav-action"], values: c.spatialNavigationActionValues },
+    { property: "spatial-navigation-function", prefixes: ["spatial-nav-function"], values: c.spatialNavigationFunctionValues },
   ],
 };

@@ -94124,95 +94124,95 @@
     ],
     "spatial-navigation-contain": [
       {
-        "class": "spatial-navigation-contain:auto",
+        "class": "spatial-nav-contain:auto",
         "css": "spatial-navigation-contain:auto;"
       },
       {
-        "class": "spatial-navigation-contain:contain",
+        "class": "spatial-nav-contain:contain",
         "css": "spatial-navigation-contain:contain;"
       },
       {
-        "class": "spatial-navigation-contain:inherit",
+        "class": "spatial-nav-contain:inherit",
         "css": "spatial-navigation-contain:inherit;"
       },
       {
-        "class": "spatial-navigation-contain:initial",
+        "class": "spatial-nav-contain:initial",
         "css": "spatial-navigation-contain:initial;"
       },
       {
-        "class": "spatial-navigation-contain:revert",
+        "class": "spatial-nav-contain:revert",
         "css": "spatial-navigation-contain:revert;"
       },
       {
-        "class": "spatial-navigation-contain:revert-layer",
+        "class": "spatial-nav-contain:revert-layer",
         "css": "spatial-navigation-contain:revert-layer;"
       },
       {
-        "class": "spatial-navigation-contain:unset",
+        "class": "spatial-nav-contain:unset",
         "css": "spatial-navigation-contain:unset;"
       }
     ],
     "spatial-navigation-action": [
       {
-        "class": "spatial-navigation-action:auto",
+        "class": "spatial-nav-action:auto",
         "css": "spatial-navigation-action:auto;"
       },
       {
-        "class": "spatial-navigation-action:focus",
+        "class": "spatial-nav-action:focus",
         "css": "spatial-navigation-action:focus;"
       },
       {
-        "class": "spatial-navigation-action:scroll",
+        "class": "spatial-nav-action:scroll",
         "css": "spatial-navigation-action:scroll;"
       },
       {
-        "class": "spatial-navigation-action:inherit",
+        "class": "spatial-nav-action:inherit",
         "css": "spatial-navigation-action:inherit;"
       },
       {
-        "class": "spatial-navigation-action:initial",
+        "class": "spatial-nav-action:initial",
         "css": "spatial-navigation-action:initial;"
       },
       {
-        "class": "spatial-navigation-action:revert",
+        "class": "spatial-nav-action:revert",
         "css": "spatial-navigation-action:revert;"
       },
       {
-        "class": "spatial-navigation-action:revert-layer",
+        "class": "spatial-nav-action:revert-layer",
         "css": "spatial-navigation-action:revert-layer;"
       },
       {
-        "class": "spatial-navigation-action:unset",
+        "class": "spatial-nav-action:unset",
         "css": "spatial-navigation-action:unset;"
       }
     ],
     "spatial-navigation-function": [
       {
-        "class": "spatial-navigation-function:normal",
+        "class": "spatial-nav-function:normal",
         "css": "spatial-navigation-function:normal;"
       },
       {
-        "class": "spatial-navigation-function:grid",
+        "class": "spatial-nav-function:grid",
         "css": "spatial-navigation-function:grid;"
       },
       {
-        "class": "spatial-navigation-function:inherit",
+        "class": "spatial-nav-function:inherit",
         "css": "spatial-navigation-function:inherit;"
       },
       {
-        "class": "spatial-navigation-function:initial",
+        "class": "spatial-nav-function:initial",
         "css": "spatial-navigation-function:initial;"
       },
       {
-        "class": "spatial-navigation-function:revert",
+        "class": "spatial-nav-function:revert",
         "css": "spatial-navigation-function:revert;"
       },
       {
-        "class": "spatial-navigation-function:revert-layer",
+        "class": "spatial-nav-function:revert-layer",
         "css": "spatial-navigation-function:revert-layer;"
       },
       {
-        "class": "spatial-navigation-function:unset",
+        "class": "spatial-nav-function:unset",
         "css": "spatial-navigation-function:unset;"
       }
     ]

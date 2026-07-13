@@ -107,6 +107,12 @@ describe("W3C completed planned property coverage", () => {
     expect(row("css-rhythm-1", "block-step")?.note.includes("bare `block-step` primitive")).toEqual(true);
   });
 
+  it("records the concise spatial navigation utility prefixes", () => {
+    expect(row("css-nav-1", "spatial-navigation-contain")?.syntax).toEqual(["spatial-nav-contain:"]);
+    expect(row("css-nav-1", "spatial-navigation-action")?.syntax).toEqual(["spatial-nav-action:"]);
+    expect(row("css-nav-1", "spatial-navigation-function")?.syntax).toEqual(["spatial-nav-function:"]);
+  });
+
   it("records speech boundary shorthands as not provided", () => {
     expect(row("css-speech-1", "pause")?.teacss).toEqual("unsupported");
     expect(row("css-speech-1", "pause")?.syntax).toEqual([]);

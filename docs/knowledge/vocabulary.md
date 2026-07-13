@@ -6189,35 +6189,35 @@ Group order:
 
 | 名称 | 结果 |
 |---|---|
-| `spatial-navigation-contain:auto` | `spatial-navigation-contain:auto;` |
-| `spatial-navigation-contain:contain` | `spatial-navigation-contain:contain;` |
-| `spatial-navigation-contain:inherit` | `spatial-navigation-contain:inherit;` |
-| `spatial-navigation-contain:initial` | `spatial-navigation-contain:initial;` |
-| `spatial-navigation-contain:revert` | `spatial-navigation-contain:revert;` |
-| `spatial-navigation-contain:revert-layer` | `spatial-navigation-contain:revert-layer;` |
-| `spatial-navigation-contain:unset` | `spatial-navigation-contain:unset;` |
+| `spatial-nav-contain:auto` | `spatial-navigation-contain:auto;` |
+| `spatial-nav-contain:contain` | `spatial-navigation-contain:contain;` |
+| `spatial-nav-contain:inherit` | `spatial-navigation-contain:inherit;` |
+| `spatial-nav-contain:initial` | `spatial-navigation-contain:initial;` |
+| `spatial-nav-contain:revert` | `spatial-navigation-contain:revert;` |
+| `spatial-nav-contain:revert-layer` | `spatial-navigation-contain:revert-layer;` |
+| `spatial-nav-contain:unset` | `spatial-navigation-contain:unset;` |
 
 ### spatial-navigation-action
 
 | 名称 | 结果 |
 |---|---|
-| `spatial-navigation-action:auto` | `spatial-navigation-action:auto;` |
-| `spatial-navigation-action:focus` | `spatial-navigation-action:focus;` |
-| `spatial-navigation-action:scroll` | `spatial-navigation-action:scroll;` |
-| `spatial-navigation-action:inherit` | `spatial-navigation-action:inherit;` |
-| `spatial-navigation-action:initial` | `spatial-navigation-action:initial;` |
-| `spatial-navigation-action:revert` | `spatial-navigation-action:revert;` |
-| `spatial-navigation-action:revert-layer` | `spatial-navigation-action:revert-layer;` |
-| `spatial-navigation-action:unset` | `spatial-navigation-action:unset;` |
+| `spatial-nav-action:auto` | `spatial-navigation-action:auto;` |
+| `spatial-nav-action:focus` | `spatial-navigation-action:focus;` |
+| `spatial-nav-action:scroll` | `spatial-navigation-action:scroll;` |
+| `spatial-nav-action:inherit` | `spatial-navigation-action:inherit;` |
+| `spatial-nav-action:initial` | `spatial-navigation-action:initial;` |
+| `spatial-nav-action:revert` | `spatial-navigation-action:revert;` |
+| `spatial-nav-action:revert-layer` | `spatial-navigation-action:revert-layer;` |
+| `spatial-nav-action:unset` | `spatial-navigation-action:unset;` |
 
 ### spatial-navigation-function
 
 | 名称 | 结果 |
 |---|---|
-| `spatial-navigation-function:normal` | `spatial-navigation-function:normal;` |
-| `spatial-navigation-function:grid` | `spatial-navigation-function:grid;` |
-| `spatial-navigation-function:inherit` | `spatial-navigation-function:inherit;` |
-| `spatial-navigation-function:initial` | `spatial-navigation-function:initial;` |
-| `spatial-navigation-function:revert` | `spatial-navigation-function:revert;` |
-| `spatial-navigation-function:revert-layer` | `spatial-navigation-function:revert-layer;` |
-| `spatial-navigation-function:unset` | `spatial-navigation-function:unset;` |
+| `spatial-nav-function:normal` | `spatial-navigation-function:normal;` |
+| `spatial-nav-function:grid` | `spatial-navigation-function:grid;` |
+| `spatial-nav-function:inherit` | `spatial-navigation-function:inherit;` |
+| `spatial-nav-function:initial` | `spatial-navigation-function:initial;` |
+| `spatial-nav-function:revert` | `spatial-navigation-function:revert;` |
+| `spatial-nav-function:revert-layer` | `spatial-navigation-function:revert-layer;` |
+| `spatial-nav-function:unset` | `spatial-navigation-function:unset;` |
