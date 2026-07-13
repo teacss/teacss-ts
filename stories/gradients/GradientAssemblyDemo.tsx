@@ -236,7 +236,7 @@ function maskSurfaceOverrideSamples(): GradientSample[] {
   return [
     { className: "mask-g-linear g-to:right mask-g-to:left g-1-color:black mask-g-9-color:transparent", children: "mask linear direction" },
     { className: "mask-g-linear g-angle:0deg mask-g-angle:$angle|45deg g-1-color:black mask-g-9-color:transparent", children: "mask linear angle" },
-    { className: "mask-g-radial g-shape:ellipse mask-g-shape:[circle_closest-side] g-at:center mask-g-at:top-right g-1-color:black mask-g-9-color:transparent", children: "mask radial geometry" },
+    { className: "mask-g-radial g-shape:ellipse mask-g-shape:[circle_farthest-side] g-at:center mask-g-at:top-right g-1-color:black mask-g-9-color:transparent", children: "mask radial geometry" },
     { className: "mask-g-conic g-from:0deg mask-g-from:45deg g-pivot:center mask-g-pivot:top-right g-1-color:black g-1-angle:0deg mask-g-9-color:transparent mask-g-9-angle:360deg", children: "mask conic geometry" },
     { className: "mask-g-linear g-in:oklab mask-g-in:oklch-longer g-1-color:transparent mask-g-1-color:black g-9-color:black mask-g-9-color:transparent", children: "mask interpolation / colors" },
     { className: "mask-g-conic g-5-color:black g-5-angle:90deg mask-g-5-angle:180deg mask-g-5:none g-1-color:black g-9-color:transparent", children: "mask stop disable" },
