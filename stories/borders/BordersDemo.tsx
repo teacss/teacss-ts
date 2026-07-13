@@ -577,9 +577,9 @@ function borderGuidance(property: string, value: string, className: string) {
   return `Sets ${property} to ${value}.`;
 }
 
-function BorderCanvas({ title, intro, property, label, note, children }: { title: string; intro: ReactNode; property: string; label: ReactNode; note: ReactNode; children: ReactNode }) {
+function BorderCanvas({ title, intro, property, label, note, exampleTitleForSection, children }: { title: string; intro: ReactNode; property: string; label: ReactNode; note: ReactNode; exampleTitleForSection?: (label: string, index: number) => ReactNode; children: ReactNode }) {
   return (
-    <StandardGeneratedDemo anchorPrefix={`borders-${property}`} guidance={(value, className) => borderGuidance(property, value, className)} intro={intro} label={label} note={note} property={property} splitDemoSections table={bordersTable} title={title}>
+    <StandardGeneratedDemo anchorPrefix={`borders-${property}`} exampleTitleForSection={exampleTitleForSection} guidance={(value, className) => borderGuidance(property, value, className)} intro={intro} label={label} note={note} property={property} splitDemoSections table={bordersTable} title={title}>
       {children}
     </StandardGeneratedDemo>
   );
@@ -1492,12 +1492,48 @@ export function BorderImageWidthDemo() {
 }
 
 export function BorderImageOutsetDemo() {
-  return (
-    <BorderCanvas title="border-image-outset" intro="Pushes the border-image outward past the border box." property="border-image-outset" label="border-image-outset:" note="Outset expands only the painted border image. The element's layout size stays the same.">
-      <DemoSection label="border-image-outset:[7px]" note="Extends the border-image beyond the border edge.">
-        <div className="border-image-outset:[7px]" style={{ ...box, margin: 8, borderWidth: 8, borderStyle: "solid", borderImageSource: imgSource, borderImageSlice: 1 }}>
-          outset image
+  const sampleStyle = {
+    ...box,
+    boxSizing: "border-box",
+    display: "grid",
+    placeItems: "center",
+    width: 184,
+    height: 76,
+    borderWidth: 8,
+    borderStyle: "solid",
+    borderImageSource: imgSource,
+    borderImageSlice: 1,
+  } as const;
+
+  function OutsetSample({ className, children }: { className: string; children: ReactNode }) {
+    return (
+      <div style={{ display: "inline-grid", gap: 10, justifyItems: "center", padding: 24, background: "color-mix(in oklab, currentColor 4%, transparent)", borderRadius: 8 }}>
+        <div style={{ position: "relative" }}>
+          <div className={className} style={sampleStyle} data-border-image-outset-box="">
+            {children}
+          </div>
+          <div aria-hidden="true" style={{ position: "absolute", inset: 0, border: "1px dashed currentColor", opacity: 0.7, pointerEvents: "none" }} />
         </div>
+        <span style={{ fontSize: 12, opacity: 0.7 }}>Dashed line = unchanged border box</span>
+      </div>
+    );
+  }
+
+  return (
+    <BorderCanvas
+      title="border-image-outset"
+      intro="Pushes the border-image outward past the border box."
+      property="border-image-outset"
+      label="border-image-outset:"
+      note="Compare the dashed border box in both samples: outset changes only where the border image is painted, not the element's layout size."
+      exampleTitleForSection={(label) => label}
+    >
+      <DemoSection label="border-image-outset:0" note="Baseline: the border image is painted up to the element's border box.">
+        <OutsetSample className="border-image-outset:0">0 · at border box</OutsetSample>
+      </DemoSection>
+
+      <DemoSection label="border-image-outset:[7px]" note="The same-size border box, with its border image painted 7px farther outward.">
+        <OutsetSample className="border-image-outset:[7px]">7px · outside border box</OutsetSample>
       </DemoSection>
     </BorderCanvas>
   );

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { BorderColorDemo, BorderDemo, BorderRadiusDemo, BorderStyleDemo, BorderWidthDemo, CornerDemo, CornerShapeDemo, OutlineColorDemo, OutlineDemo, OutlineOffsetDemo, OutlineStyleDemo, OutlineWidthDemo } from "./BordersDemo";
+import { BorderColorDemo, BorderDemo, BorderImageOutsetDemo, BorderRadiusDemo, BorderStyleDemo, BorderWidthDemo, CornerDemo, CornerShapeDemo, OutlineColorDemo, OutlineDemo, OutlineOffsetDemo, OutlineStyleDemo, OutlineWidthDemo } from "./BordersDemo";
 
 function countOccurrences(source: string, needle: string) {
   return source.split(needle).length - 1;
@@ -49,6 +49,15 @@ describe("BorderRadiusDemo", () => {
 });
 
 describe("Border demos", () => {
+  it("compares border-image outset against the unchanged border box", () => {
+    const html = renderToStaticMarkup(<BorderImageOutsetDemo />);
+
+    expect(html.includes(">border-image-outset:0</h4>")).toEqual(true);
+    expect(html.includes(">border-image-outset:[7px]</h4>")).toEqual(true);
+    expect(countOccurrences(html, 'data-border-image-outset-box=""')).toEqual(2);
+    expect(html.includes("Dashed line = unchanged border box")).toEqual(true);
+  });
+
   it("organizes border core examples like outlines with concrete groups", () => {
     const html = renderToStaticMarkup(<BorderDemo />);
 
