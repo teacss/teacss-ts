@@ -79,6 +79,31 @@ describe("gen-vocab script", () => {
     expect(pagesMissingGlobalKeywords).toEqual([]);
   });
 
+  it("includes representative supported forms and all five global keywords on every decorations page", () => {
+    const pagesWithoutSupportedForms = [];
+    const pagesMissingGlobalKeywords = [];
+
+    for (const [property, rows] of Object.entries(tables.decorations)) {
+      const values = rows.map((row) => (row.class.includes(":") ? row.class.slice(row.class.indexOf(":") + 1) : row.class));
+      const missingGlobalKeywords = globalKeywords.filter((keyword) => !values.includes(keyword));
+      if (!values.some((value) => value.startsWith("$") || value.startsWith("[") || (/^-?\d/.test(value) && !/^\d+x$/.test(value)))) pagesWithoutSupportedForms.push(property);
+      if (missingGlobalKeywords.length) pagesMissingGlobalKeywords.push(`${property}: ${missingGlobalKeywords.join(", ")}`);
+    }
+
+    expect(pagesWithoutSupportedForms).toEqual([]);
+    expect(pagesMissingGlobalKeywords).toEqual([]);
+  });
+
+  it("keeps authored decoration measurements in the generated reference", () => {
+    const thicknessClasses = tables.decorations["text-decoration-thickness"].map((row) => row.class);
+    const offsetClasses = tables.decorations["text-underline-offset"].map((row) => row.class);
+
+    expect(thicknessClasses.includes("decoration-thickness:2")).toEqual(true);
+    expect(thicknessClasses.includes("decoration-thickness:4")).toEqual(true);
+    expect(offsetClasses.includes("underline-offset:2")).toEqual(true);
+    expect(offsetClasses.includes("underline-offset:4")).toEqual(true);
+  });
+
   it("distinguishes empty CSS from declarations that exceed the size limit", () => {
     const root = fileURLToPath(new URL("..", import.meta.url));
     const tempDir = mkdtempSync(join(root, "scripts/.tmp-gen-vocab-"));

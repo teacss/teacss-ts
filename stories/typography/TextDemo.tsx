@@ -5,7 +5,7 @@ import { type GeneratedGuidanceRow, type GeneratedVocabTable, supportedValueGuid
 import { StandardGeneratedDemo, standardGeneratedRows } from "../_shared/StandardGeneratedSections";
 import { BrowserGatedCssNote, CssSupportStatus } from "../_shared/SupportNotes";
 import tables from "../_vocab/tables.generated.json";
-import { completeTypographyExampleGroups, isSupportedTypographyForm, typographyExampleSourceHint } from "./TypographyExamples";
+import { completeTypographyExampleGroups, decorationsExampleSourceHint, isSupportedTypographyForm, typographyExampleSourceHint } from "./TypographyExamples";
 
 const textFrameClassName = `${demoCompactFrameClassName} box-sizing:border-box m:0`;
 const sampleSupportClassName = "d:flex flex-wrap:wrap gap:1x m-b:1x";
@@ -216,17 +216,49 @@ type TextCanvasProps = {
   groupReferenceRowsByCssProperty?: boolean;
   isSupportedForm?: (row: GeneratedGuidanceRow) => boolean;
   referenceGroupDataAttribute?: `data-${string}`;
+  decorationsStandard?: boolean;
   typographyStandard?: boolean;
 };
 
+function decorationGeneratedContext(property: string) {
+  if ((property.startsWith("text-decoration-") && property !== "text-decoration-line") || property.startsWith("text-underline-")) return "decoration-line:underline";
+  if (property === "text-emphasis-color" || property === "text-emphasis-position" || property === "text-emphasis-skip") return "text-emphasis-style:filled";
+  if (property === "text-stroke-color") return "text-stroke-width:2";
+  return "";
+}
+
+function GeneratedDecorationSample({ property, row }: { property: string; row: GeneratedGuidanceRow }) {
+  const emphasis = property.startsWith("text-emphasis");
+  return (
+    <LabeledSample label={<TokenLabel>{row.className}</TokenLabel>} className="min-w:0 max-w:full overflow-x:auto grid-columns:[minmax(0,1fr)]">
+      <p data-decorations-generated-sample={row.className} className={`${row.className} ${decorationGeneratedContext(property)} w:[380px] max-w:full ${textFrameClassName}`} lang={emphasis ? "ja" : undefined}>
+        {emphasis ? "日本語の装飾例" : "Decoration sample with glyph descenders"}
+      </p>
+    </LabeledSample>
+  );
+}
+
 function TextCanvas(props: TextCanvasProps) {
-  const { title, intro, property, label, note, children, exampleTitleForSection, groupReferenceRowsByCssProperty, isSupportedForm, referenceGroupDataAttribute, typographyStandard = false } = props;
+  const { title, intro, property, label, note, children, exampleTitleForSection, groupReferenceRowsByCssProperty, isSupportedForm, referenceGroupDataAttribute, decorationsStandard = false, typographyStandard = false } = props;
+  const standard = decorationsStandard || typographyStandard;
+  const dataPrefix = decorationsStandard ? "decorations" : "typography";
   const guidance = (value: string, className: string) => textGuidance(property, value, className);
-  const rows = typographyStandard ? standardGeneratedRows(textTable, property, guidance) : [];
-  const resolvedSupportedForm = isSupportedForm ?? (typographyStandard ? isSupportedTypographyForm : undefined);
-  const exampleGroups = typographyStandard ? completeTypographyExampleGroups({ children, completeThemeTokens: property !== "text-color", note, rows }) : undefined;
-  const examplesNote = typographyStandard ? (property === "text-color" ? "Representative theme tokens and CSS color keywords are shown here; the complete palette and keyword surface remains in Token reference." : "Every CSS keyword is shown, followed by representative supported forms when available.") : undefined;
-  const referenceNote = typographyStandard ? (property === "text-color" ? "Theme palette tokens, CSS color keywords, TeaCSS-supported forms, and global keywords for text-color." : `Theme tokens when available, CSS keywords, TeaCSS-supported forms, and global keywords for ${property}.`) : undefined;
+  const rows = standard ? standardGeneratedRows(textTable, property, guidance) : [];
+  const resolvedSupportedForm = isSupportedForm ?? (standard ? isSupportedTypographyForm : undefined);
+  const isColorProperty = property.endsWith("-color");
+  const exampleGroups = standard
+    ? completeTypographyExampleGroups({
+        children,
+        completeThemeTokens: !isColorProperty,
+        dataPrefix,
+        generatedSampleLabel: decorationsStandard ? "decoration sample" : "typography sample",
+        note,
+        renderGeneratedSample: decorationsStandard ? (row) => <GeneratedDecorationSample property={property} row={row} /> : undefined,
+        rows,
+      })
+    : undefined;
+  const examplesNote = standard ? (isColorProperty ? "Representative theme tokens and CSS color keywords are shown here; the complete palette and keyword surface remains in Token reference." : "Every CSS keyword is shown, followed by representative supported forms when available.") : undefined;
+  const referenceNote = standard ? (isColorProperty ? `Theme palette tokens, CSS color keywords, TeaCSS-supported forms, and global keywords for ${property}.` : `Theme tokens when available, CSS keywords, TeaCSS-supported forms, and global keywords for ${property}.`) : undefined;
 
   return (
     <StandardGeneratedDemo
@@ -239,13 +271,13 @@ function TextCanvas(props: TextCanvasProps) {
       intro={intro}
       isSupportedForm={resolvedSupportedForm}
       label={label}
-      listAttribute={typographyStandard ? "data-typography-example-list" : undefined}
+      listAttribute={standard ? (`data-${dataPrefix}-example-list` as `data-${string}`) : undefined}
       note={note}
       property={property}
       referenceGroupDataAttribute={referenceGroupDataAttribute}
       referenceNote={referenceNote}
-      rowAttribute={typographyStandard ? "data-typography-example-row" : undefined}
-      sourceHint={typographyStandard ? typographyExampleSourceHint : undefined}
+      rowAttribute={standard ? (`data-${dataPrefix}-example-row` as `data-${string}`) : undefined}
+      sourceHint={decorationsStandard ? decorationsExampleSourceHint : typographyStandard ? typographyExampleSourceHint : undefined}
       splitDemoSections
       table={textTable}
       title={title}
@@ -257,6 +289,10 @@ function TextCanvas(props: TextCanvasProps) {
 
 function TypographyTextCanvas(props: Omit<TextCanvasProps, "typographyStandard">) {
   return <TextCanvas {...props} typographyStandard />;
+}
+
+function DecorationTextCanvas(props: Omit<TextCanvasProps, "decorationsStandard">) {
+  return <TextCanvas {...props} decorationsStandard />;
 }
 
 const wrapComparisonText = "A well-composed heading needs enough words to wrap into several readable lines without leaving a lonely final word.";
@@ -319,12 +355,12 @@ type TextDemoSample = TextSample;
 
 function DecorationPropertyDemo({ title, intro, note, samples, supportValue }: { title: string; intro: ReactNode; note: ReactNode; samples: readonly TextDemoSample[]; supportValue?: string }) {
   return (
-    <TextCanvas title={title} intro={intro} property={title} label={`${title}:`} note={note}>
+    <DecorationTextCanvas title={title} intro={intro} property={title} label={`${title}:`} note={note}>
       <DemoSection label={`${title}:`} note={note}>
         <TextSamples samples={samples} />
         {supportValue ? <BrowserGatedCssNote property={title} value={supportValue} /> : null}
       </DemoSection>
-    </TextCanvas>
+    </DecorationTextCanvas>
   );
 }
 
@@ -425,7 +461,7 @@ export function TextColorDemo() {
 
 export function TextDecorationLineDemo() {
   return (
-    <TextCanvas title="text-decoration-line" intro="Adds decoration lines to the text — verbose or bare forms." property="text-decoration-line" label="decoration-line: / bare shorthands" note="Use prefixed utilities when teaching the CSS property; bare shorthands are compact markup aliases.">
+    <DecorationTextCanvas title="text-decoration-line" intro="Adds decoration lines to the text — verbose or bare forms." property="text-decoration-line" label="decoration-line: / bare shorthands" note="Use prefixed utilities when teaching the CSS property; bare shorthands are compact markup aliases.">
       <DemoSection label="decoration-line:underline" note="Adds a line under the text.">
         <p className={`decoration-line:underline ${textFrameClassName}`}>underlined</p>
       </DemoSection>
@@ -440,13 +476,13 @@ export function TextDecorationLineDemo() {
           <span className="underline">underline</span> · <span className="strikeline">strikeline</span>
         </p>
       </DemoSection>
-    </TextCanvas>
+    </DecorationTextCanvas>
   );
 }
 
 export function TextDecorationStyleDemo() {
   return (
-    <TextCanvas
+    <DecorationTextCanvas
       title="text-decoration-style"
       intro="Changes how an existing underline, overline, or line-through is drawn. Use `decoration-style:*` after choosing a decoration line; it does not create the line by itself."
       property="text-decoration-style"
@@ -468,13 +504,13 @@ export function TextDecorationStyleDemo() {
       <DemoSection label="decoration-style:double" note="A double line.">
         <p className={`decoration-line:underline decoration-style:double ${textFrameClassName}`}>double underline</p>
       </DemoSection>
-    </TextCanvas>
+    </DecorationTextCanvas>
   );
 }
 
 export function TextUnderlineOffsetDemo() {
   return (
-    <TextCanvas title="text-underline-offset" intro="Distances the underline from the baseline." property="text-underline-offset" label="underline-offset:" note="Offset only matters when an underline is present; use it to keep links readable around descenders.">
+    <DecorationTextCanvas title="text-underline-offset" intro="Distances the underline from the baseline." property="text-underline-offset" label="underline-offset:" note="Offset only matters when an underline is present; use it to keep links readable around descenders.">
       <DemoSection label="underline-offset:auto" note="Lets the browser pick the offset (the default).">
         <p className={`decoration-line:underline underline-offset:auto ${textFrameClassName}`}>auto offset underline</p>
       </DemoSection>
@@ -484,7 +520,7 @@ export function TextUnderlineOffsetDemo() {
       <DemoSection label="underline-offset:4" note="A larger gap below the baseline.">
         <p className={`decoration-line:underline underline-offset:4 ${textFrameClassName}`}>4px offset underline</p>
       </DemoSection>
-    </TextCanvas>
+    </DecorationTextCanvas>
   );
 }
 
@@ -622,20 +658,28 @@ export function TextIndentDemo() {
 
 export function TextEmphasisStyleDemo() {
   return (
-    <TextCanvas title="text-emphasis-style" intro="Draws emphasis marks alongside each character — common in East Asian typography." property="text-emphasis-style" label="text-emphasis-style:" note="Choose fill/open and a mark shape; pair with text-emphasis-color when the marks need their own color.">
+    <DecorationTextCanvas title="text-emphasis-style" intro="Draws emphasis marks alongside each character — common in East Asian typography." property="text-emphasis-style" label="text-emphasis-style:" note="Choose fill/open and a mark shape; pair with text-emphasis-color when the marks need their own color.">
       <DemoSection label="text-emphasis-style:filled" note="A solid filled mark over each character.">
-        <p className={`text-emphasis-style:filled text-emphasis-color:red-500 ${textFrameClassName}`}>filled marks</p>
+        <p lang="ja" className={`text-emphasis-style:filled text-emphasis-color:red-500 ${textFrameClassName}`}>
+          日本語の強調表示
+        </p>
       </DemoSection>
       <DemoSection label="text-emphasis-style:open" note="A hollow mark over each character.">
-        <p className={`text-emphasis-style:open text-emphasis-color:red-500 ${textFrameClassName}`}>open marks</p>
+        <p lang="ja" className={`text-emphasis-style:open text-emphasis-color:red-500 ${textFrameClassName}`}>
+          日本語の強調表示
+        </p>
       </DemoSection>
       <DemoSection label="text-emphasis-style:circle" note="A circle-shaped mark over each character.">
-        <p className={`text-emphasis-style:circle text-emphasis-color:red-500 ${textFrameClassName}`}>circle marks</p>
+        <p lang="ja" className={`text-emphasis-style:circle text-emphasis-color:red-500 ${textFrameClassName}`}>
+          日本語の強調表示
+        </p>
       </DemoSection>
       <DemoSection label="text-emphasis-style:sesame" note="A sesame-dot mark over each character.">
-        <p className={`text-emphasis-style:sesame text-emphasis-color:red-500 ${textFrameClassName}`}>sesame marks</p>
+        <p lang="ja" className={`text-emphasis-style:sesame text-emphasis-color:red-500 ${textFrameClassName}`}>
+          日本語の強調表示
+        </p>
       </DemoSection>
-    </TextCanvas>
+    </DecorationTextCanvas>
   );
 }
 
@@ -683,7 +727,7 @@ export function TextAlignLastDemo() {
 
 export function TextDecorationColorDemo() {
   return (
-    <TextCanvas title="text-decoration-color" intro="Tints the decoration line independently of the text color." property="text-decoration-color" label="decoration-color:" note="Decoration color affects underline, overline, and line-through color, not the glyph fill.">
+    <DecorationTextCanvas title="text-decoration-color" intro="Tints the decoration line independently of the text color." property="text-decoration-color" label="decoration-color:" note="Decoration color affects underline, overline, and line-through color, not the glyph fill.">
       <DemoSection label="decoration-color:teal-500" note="A palette token colors the underline.">
         <p className={`decoration-line:underline decoration-color:teal-500 ${textFrameClassName}`}>teal underline</p>
       </DemoSection>
@@ -693,13 +737,13 @@ export function TextDecorationColorDemo() {
       <DemoSection label="decoration-color:current" note="Falls back to the text's currentColor.">
         <p className={`decoration-line:underline decoration-color:current ${textFrameClassName}`}>current-color underline</p>
       </DemoSection>
-    </TextCanvas>
+    </DecorationTextCanvas>
   );
 }
 
 export function TextDecorationThicknessDemo() {
   return (
-    <TextCanvas title="text-decoration-thickness" intro="Sets how thick the decoration line is drawn." property="text-decoration-thickness" label="decoration-thickness:" note="Thickness affects decoration lines only; it does not change the text glyph weight.">
+    <DecorationTextCanvas title="text-decoration-thickness" intro="Sets how thick the decoration line is drawn." property="text-decoration-thickness" label="decoration-thickness:" note="Thickness affects decoration lines only; it does not change the text glyph weight.">
       <DemoSection label="decoration-thickness:from-font" note="Takes the underline thickness from the font metrics.">
         <p className={`decoration-line:underline decoration-thickness:from-font ${textFrameClassName}`}>from-font underline</p>
       </DemoSection>
@@ -709,20 +753,29 @@ export function TextDecorationThicknessDemo() {
       <DemoSection label="decoration-thickness:4" note="A heavier 4px line.">
         <p className={`decoration-line:underline decoration-thickness:4 ${textFrameClassName}`}>4px underline</p>
       </DemoSection>
-    </TextCanvas>
+    </DecorationTextCanvas>
   );
 }
 
 export function TextEmphasisPositionDemo() {
   return (
-    <TextCanvas title="text-emphasis-position" intro="Sets which side of the text the emphasis marks sit on." property="text-emphasis-position" label="text-emphasis-position:" note="Position is relative to the text flow, so vertical writing modes may place marks differently.">
+    <DecorationTextCanvas title="text-emphasis-position" intro="Sets which side of the text the emphasis marks sit on." property="text-emphasis-position" label="text-emphasis-position:" note="Position is relative to the text flow, so vertical writing modes may place marks differently.">
       <DemoSection label="text-emphasis-position:over" note="Places the emphasis marks above the text (the default).">
-        <p className={`text-emphasis-style:filled text-emphasis-color:red-500 text-emphasis-position:over ${textFrameClassName}`}>marks above</p>
+        <p lang="ja" className={`text-emphasis-style:filled text-emphasis-color:red-500 text-emphasis-position:over ${textFrameClassName}`}>
+          強調位置の比較
+        </p>
       </DemoSection>
       <DemoSection label="text-emphasis-position:under" note="Places the emphasis marks below the text.">
-        <p className={`text-emphasis-style:filled text-emphasis-color:red-500 text-emphasis-position:under ${textFrameClassName}`}>marks below</p>
+        <p lang="ja" className={`text-emphasis-style:filled text-emphasis-color:red-500 text-emphasis-position:under ${textFrameClassName}`}>
+          強調位置の比較
+        </p>
       </DemoSection>
-    </TextCanvas>
+      <DemoSection label="text-emphasis-position:[over_right]" note="Combines the flow-relative over position with the right side in vertical writing.">
+        <p lang="ja" className={`text-emphasis-style:filled text-emphasis-color:red-500 text-emphasis-position:[over_right] writing-mode:vertical-rl h:[140px] ${textFrameClassName}`}>
+          縦書きの強調位置
+        </p>
+      </DemoSection>
+    </DecorationTextCanvas>
   );
 }
 
@@ -733,12 +786,13 @@ export function TextEmphasisSkipDemo() {
       intro="Controls which characters should not receive emphasis marks."
       note="Use spaces, punctuation, symbols, and narrow to keep emphasis marks away from categories that would clutter the line."
       samples={[
-        { className: "text-emphasis-skip:spaces", sampleClassName: "text-emphasis-style:dot text-emphasis-skip:spaces", children: "marks skip spaces", support: { property: "text-emphasis-skip", value: "spaces" } },
-        { className: "text-emphasis-skip:punctuation", sampleClassName: "text-emphasis-style:dot text-emphasis-skip:punctuation", children: "marks, skip punctuation.", support: { property: "text-emphasis-skip", value: "punctuation" } },
+        { className: "text-emphasis-skip:spaces", sampleClassName: "text-emphasis-style:dot text-emphasis-skip:spaces", children: "強調 空白 の比較", lang: "ja", support: { property: "text-emphasis-skip", value: "spaces" } },
+        { className: "text-emphasis-skip:punctuation", sampleClassName: "text-emphasis-style:dot text-emphasis-skip:punctuation", children: "強調、句読点。の比較", lang: "ja", support: { property: "text-emphasis-skip", value: "punctuation" } },
         {
           className: "text-emphasis-skip:[spaces_punctuation]",
           sampleClassName: "text-emphasis-style:dot text-emphasis-skip:[spaces_punctuation]",
-          children: "combined skip, here.",
+          children: "空白 と、句読点。の比較",
+          lang: "ja",
           support: { property: "text-emphasis-skip", value: "spaces punctuation" },
         },
       ]}
@@ -749,20 +803,24 @@ export function TextEmphasisSkipDemo() {
 
 export function TextEmphasisColorDemo() {
   return (
-    <TextCanvas title="text-emphasis-color" intro="Tints the emphasis marks independently of the text color." property="text-emphasis-color" label="text-emphasis-color:" note="Use emphasis color when the annotation marks need to stand apart from the text color.">
+    <DecorationTextCanvas title="text-emphasis-color" intro="Tints the emphasis marks independently of the text color." property="text-emphasis-color" label="text-emphasis-color:" note="Use emphasis color when the annotation marks need to stand apart from the text color.">
       <DemoSection label="text-emphasis-color:red-500" note="A palette token colors the marks.">
-        <p className={`text-emphasis-style:filled text-emphasis-color:red-500 ${textFrameClassName}`}>red marks</p>
+        <p lang="ja" className={`text-emphasis-style:filled text-emphasis-color:red-500 ${textFrameClassName}`}>
+          赤い強調表示
+        </p>
       </DemoSection>
       <DemoSection label="text-emphasis-color:blue-500" note="Any palette token works.">
-        <p className={`text-emphasis-style:filled text-emphasis-color:blue-500 ${textFrameClassName}`}>blue marks</p>
+        <p lang="ja" className={`text-emphasis-style:filled text-emphasis-color:blue-500 ${textFrameClassName}`}>
+          青い強調表示
+        </p>
       </DemoSection>
-    </TextCanvas>
+    </DecorationTextCanvas>
   );
 }
 
 export function TextEmphasisDemo() {
   return (
-    <TextCanvas
+    <DecorationTextCanvas
       title="text-emphasis"
       intro="Use the bare class for the project default, or pass a complete text-emphasis shorthand through brackets or a CSS variable."
       property="text-emphasis"
@@ -784,13 +842,19 @@ export function TextEmphasisDemo() {
           変数の強調表示
         </p>
       </DemoSection>
-    </TextCanvas>
+    </DecorationTextCanvas>
   );
 }
 
 export function TextStrokeWidthDemo() {
   return (
-    <TextCanvas title="text-stroke-width" intro="Sets how thick the outline drawn around each glyph is." property="text-stroke-width" label="text-stroke-width:" note="Stroke width outlines glyphs; keep it small unless the text is large display type.">
+    <DecorationTextCanvas
+      title="text-stroke-width"
+      intro="Sets how thick the outline drawn around each glyph is. This non-standard utility emits the WebKit-prefixed `-webkit-text-stroke-width` property."
+      property="text-stroke-width"
+      label="text-stroke-width:"
+      note="Stroke width outlines glyphs; keep it small unless the text is large display type."
+    >
       <DemoSection label="text-stroke-width:1" note="A thin 1px glyph outline.">
         <p className={`text-stroke-width:1 text-stroke-color:teal-500 font-size:[40px] font-weight:[800] ${textFrameClassName}`}>THIN</p>
       </DemoSection>
@@ -800,28 +864,34 @@ export function TextStrokeWidthDemo() {
       <DemoSection label="text-stroke-width:4" note="A heavy 4px glyph outline.">
         <p className={`text-stroke-width:4 text-stroke-color:teal-500 font-size:[40px] font-weight:[800] ${textFrameClassName}`}>HEAVY</p>
       </DemoSection>
-    </TextCanvas>
+    </DecorationTextCanvas>
   );
 }
 
 export function TextStrokeColorDemo() {
   return (
-    <TextCanvas title="text-stroke-color" intro="Tints the outline drawn around each glyph." property="text-stroke-color" label="text-stroke-color:" note="Stroke color affects the glyph outline; pair it with a non-zero text-stroke-width.">
+    <DecorationTextCanvas
+      title="text-stroke-color"
+      intro="Tints the outline drawn around each glyph. This non-standard utility emits the WebKit-prefixed `-webkit-text-stroke-color` property."
+      property="text-stroke-color"
+      label="text-stroke-color:"
+      note="Stroke color affects the glyph outline; pair it with a non-zero text-stroke-width."
+    >
       <DemoSection label="text-stroke-color:teal-500" note="A palette token colors the glyph outline.">
         <p className={`text-stroke-width:2 text-stroke-color:teal-500 font-size:[40px] font-weight:[800] ${textFrameClassName}`}>TEAL</p>
       </DemoSection>
       <DemoSection label="text-stroke-color:red-500" note="Any palette token works.">
         <p className={`text-stroke-width:2 text-stroke-color:red-500 font-size:[40px] font-weight:[800] ${textFrameClassName}`}>RED</p>
       </DemoSection>
-    </TextCanvas>
+    </DecorationTextCanvas>
   );
 }
 
 export function TextStrokeDemo() {
   return (
-    <TextCanvas
+    <DecorationTextCanvas
       title="text-stroke"
-      intro="Use the bare class for the project default, or pass a complete text-stroke shorthand through brackets or a CSS variable."
+      intro="Use the bare class for the project default, or pass a complete text-stroke shorthand through brackets or a CSS variable. This non-standard utility emits the WebKit-prefixed `-webkit-text-stroke` property."
       property="text-stroke"
       label="text-stroke"
       note="Use the bare class for the default 1px current-color outline, `:[…]` or `:$value` for a complete shorthand, and longhands when width or color needs to cascade independently."
@@ -837,7 +907,7 @@ export function TextStrokeDemo() {
           VARIABLE
         </p>
       </DemoSection>
-    </TextCanvas>
+    </DecorationTextCanvas>
   );
 }
 
@@ -860,14 +930,14 @@ export function TextJustifyDemo() {
 
 export function TextDecorationSkipInkDemo() {
   return (
-    <TextCanvas title="text-decoration-skip-ink" intro="Whether underlines/overlines skip over the glyph descenders they cross." property="text-decoration-skip-ink" label="decoration-skip-ink:" note="Use skip ink to keep underlined text readable around descenders like g, j, p, and y.">
+    <DecorationTextCanvas title="text-decoration-skip-ink" intro="Whether underlines/overlines skip over the glyph descenders they cross." property="text-decoration-skip-ink" label="decoration-skip-ink:" note="Use skip ink to keep underlined text readable around descenders like g, j, p, and y.">
       <DemoSection label="decoration-skip-ink:auto" note="The underline lifts around descenders like g, j, p, y.">
         <p className={`decoration-line:underline decoration-skip-ink:auto font-size:[24px] ${textFrameClassName}`}>jumping greyhounds</p>
       </DemoSection>
       <DemoSection label="decoration-skip-ink:none" note="The underline runs straight through every descender.">
         <p className={`decoration-line:underline decoration-skip-ink:none font-size:[24px] ${textFrameClassName}`}>jumping greyhounds</p>
       </DemoSection>
-    </TextCanvas>
+    </DecorationTextCanvas>
   );
 }
 

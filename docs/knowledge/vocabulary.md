@@ -3707,11 +3707,11 @@ Group order:
 | `decoration-line:strikeline` | `text-decoration-line:line-through;` |
 | `decoration-line:blink` | `text-decoration-line:blink;` |
 | `decoration-line:none` | `text-decoration-line:none;` |
-| `underline` | `text-decoration-line:underline;` |
-| `overline` | `text-decoration-line:overline;` |
-| `strikeline` | `text-decoration-line:line-through;` |
-| `blinkline` | `text-decoration-line:blink;` |
-| … | Storybook 展示剩余 1 条生成示例 |
+| `decoration-line:[underline_overline]` | `text-decoration-line:underline overline;` |
+| `decoration-line:$line` | `text-decoration-line:var(--line);` |
+| `decoration-line:inherit` | `text-decoration-line:inherit;` |
+| `decoration-line:initial` | `text-decoration-line:initial;` |
+| … | Storybook 展示剩余 8 条生成示例 |
 
 ### text-decoration-color
 
@@ -3737,6 +3737,11 @@ Group order:
 | `decoration-style:dotted` | `text-decoration-style:dotted;` |
 | `decoration-style:dashed` | `text-decoration-style:dashed;` |
 | `decoration-style:wavy` | `text-decoration-style:wavy;` |
+| `decoration-style:[wavy]` | `text-decoration-style:wavy;` |
+| `decoration-style:$style` | `text-decoration-style:var(--style);` |
+| `decoration-style:inherit` | `text-decoration-style:inherit;` |
+| `decoration-style:initial` | `text-decoration-style:initial;` |
+| … | Storybook 展示剩余 3 条生成示例 |
 
 ### text-decoration-thickness
 
@@ -3744,6 +3749,14 @@ Group order:
 |---|---|
 | `decoration-thickness:auto` | `text-decoration-thickness:auto;` |
 | `decoration-thickness:from-font` | `text-decoration-thickness:from-font;` |
+| `decoration-thickness:2` | `text-decoration-thickness:2px;` |
+| `decoration-thickness:4` | `text-decoration-thickness:4px;` |
+| `decoration-thickness:50%` | `text-decoration-thickness:50%;` |
+| `decoration-thickness:[3px]` | `text-decoration-thickness:3px;` |
+| `decoration-thickness:$thickness` | `text-decoration-thickness:var(--thickness);` |
+| `decoration-thickness:inherit` | `text-decoration-thickness:inherit;` |
+| `decoration-thickness:initial` | `text-decoration-thickness:initial;` |
+| … | Storybook 展示剩余 3 条生成示例 |
 
 ### text-decoration-skip-ink
 
@@ -3757,6 +3770,8 @@ Group order:
 | `decoration-skip-ink:revert` | `text-decoration-skip-ink:revert;` |
 | `decoration-skip-ink:revert-layer` | `text-decoration-skip-ink:revert-layer;` |
 | `decoration-skip-ink:unset` | `text-decoration-skip-ink:unset;` |
+| `decoration-skip-ink:[auto]` | `text-decoration-skip-ink:auto;` |
+| … | Storybook 展示剩余 1 条生成示例 |
 
 ### text-decoration-skip-box
 
@@ -3769,6 +3784,8 @@ Group order:
 | `decoration-skip-box:revert` | `text-decoration-skip-box:revert;` |
 | `decoration-skip-box:revert-layer` | `text-decoration-skip-box:revert-layer;` |
 | `decoration-skip-box:unset` | `text-decoration-skip-box:unset;` |
+| `decoration-skip-box:[all]` | `text-decoration-skip-box:all;` |
+| `decoration-skip-box:$skip` | `text-decoration-skip-box:var(--skip);` |
 
 ### text-decoration-skip-inset
 
@@ -3781,6 +3798,8 @@ Group order:
 | `decoration-skip-inset:revert` | `text-decoration-skip-inset:revert;` |
 | `decoration-skip-inset:revert-layer` | `text-decoration-skip-inset:revert-layer;` |
 | `decoration-skip-inset:unset` | `text-decoration-skip-inset:unset;` |
+| `decoration-skip-inset:[auto]` | `text-decoration-skip-inset:auto;` |
+| `decoration-skip-inset:$skip` | `text-decoration-skip-inset:var(--skip);` |
 
 ### text-decoration-skip-self
 
@@ -3795,7 +3814,7 @@ Group order:
 | `decoration-skip-self:inherit` | `text-decoration-skip-self:inherit;` |
 | `decoration-skip-self:initial` | `text-decoration-skip-self:initial;` |
 | `decoration-skip-self:revert` | `text-decoration-skip-self:revert;` |
-| … | Storybook 展示剩余 3 条生成示例 |
+| … | Storybook 展示剩余 4 条生成示例 |
 
 ### text-decoration-skip-spaces
 
@@ -3810,13 +3829,22 @@ Group order:
 | `decoration-skip-spaces:revert` | `text-decoration-skip-spaces:revert;` |
 | `decoration-skip-spaces:revert-layer` | `text-decoration-skip-spaces:revert-layer;` |
 | `decoration-skip-spaces:unset` | `text-decoration-skip-spaces:unset;` |
-| … | Storybook 展示剩余 1 条生成示例 |
+| … | Storybook 展示剩余 2 条生成示例 |
 
 ### text-underline-offset
 
 | 名称 | 结果 |
 |---|---|
 | `underline-offset:auto` | `text-underline-offset:auto;` |
+| `underline-offset:2` | `text-underline-offset:2px;` |
+| `underline-offset:4` | `text-underline-offset:4px;` |
+| `underline-offset:50%` | `text-underline-offset:50%;` |
+| `underline-offset:[3px]` | `text-underline-offset:3px;` |
+| `underline-offset:$offset` | `text-underline-offset:var(--offset);` |
+| `underline-offset:inherit` | `text-underline-offset:inherit;` |
+| `underline-offset:initial` | `text-underline-offset:initial;` |
+| `underline-offset:revert` | `text-underline-offset:revert;` |
+| … | Storybook 展示剩余 2 条生成示例 |
 
 ### text-underline-position
 
@@ -3831,7 +3859,7 @@ Group order:
 | `underline-position:revert` | `text-underline-position:revert;` |
 | `underline-position:revert-layer` | `text-underline-position:revert-layer;` |
 | `underline-position:unset` | `text-underline-position:unset;` |
-| … | Storybook 展示剩余 1 条生成示例 |
+| … | Storybook 展示剩余 2 条生成示例 |
 
 ### text-emphasis
 
@@ -3859,7 +3887,7 @@ Group order:
 | `text-emphasis-style:triangle` | `text-emphasis-style:triangle;` |
 | `text-emphasis-style:sesame` | `text-emphasis-style:sesame;` |
 | `text-emphasis-style:inherit` | `text-emphasis-style:inherit;` |
-| … | Storybook 展示剩余 4 条生成示例 |
+| … | Storybook 展示剩余 6 条生成示例 |
 
 ### text-emphasis-color
 
@@ -3887,6 +3915,8 @@ Group order:
 | `text-emphasis-position:revert` | `text-emphasis-position:revert;` |
 | `text-emphasis-position:revert-layer` | `text-emphasis-position:revert-layer;` |
 | `text-emphasis-position:unset` | `text-emphasis-position:unset;` |
+| `text-emphasis-position:[over_right]` | `text-emphasis-position:over right;` |
+| `text-emphasis-position:$position` | `text-emphasis-position:var(--position);` |
 
 ### text-emphasis-skip
 
@@ -3901,7 +3931,7 @@ Group order:
 | `text-emphasis-skip:revert` | `text-emphasis-skip:revert;` |
 | `text-emphasis-skip:revert-layer` | `text-emphasis-skip:revert-layer;` |
 | `text-emphasis-skip:unset` | `text-emphasis-skip:unset;` |
-| … | Storybook 展示剩余 1 条生成示例 |
+| … | Storybook 展示剩余 2 条生成示例 |
 
 ### text-stroke
 
@@ -3929,7 +3959,7 @@ Group order:
 | `text-stroke-width:6` | `-webkit-text-stroke-width:6px;` |
 | `text-stroke-width:7` | `-webkit-text-stroke-width:7px;` |
 | `text-stroke-width:8` | `-webkit-text-stroke-width:8px;` |
-| … | Storybook 展示剩余 1 条生成示例 |
+| … | Storybook 展示剩余 8 条生成示例 |
 
 ### text-stroke-color
 

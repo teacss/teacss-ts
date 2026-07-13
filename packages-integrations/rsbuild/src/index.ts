@@ -9,7 +9,8 @@
 // runtime, where they resolve. Type-only imports below are erased, so they never
 // hit jiti.
 import { readFile } from "node:fs/promises";
-import { dirname } from "node:path";
+import { createRequire } from "node:module";
+import { dirname, isAbsolute, resolve } from "node:path";
 import process from "node:process";
 import type { Minify, RsbuildPlugin } from "@rsbuild/core";
 import type { TeacssGenerator, UserConfig } from "@teacss/core";
@@ -97,6 +98,16 @@ export function makeReadSources(base: string, ignore: string[] = DEFAULT_IGNORE)
     const sources = await Promise.all(files.map((file) => readFile(file, "utf8").catch(() => "")));
     return { files, sources };
   };
+}
+
+async function presetDependenciesFromEntry(entryCss: string, base: string): Promise<string[]> {
+  const { parseEntry } = await import("@teacss/config");
+  const require = createRequire(resolve(base, "_"));
+
+  return parseEntry(entryCss).presets.map((specifier) => {
+    if (specifier.startsWith(".") || isAbsolute(specifier)) return resolve(base, specifier);
+    return require.resolve(specifier);
+  });
 }
 
 export interface GenerateEntryCssOptions {
@@ -219,12 +230,14 @@ export function pluginTeacss(options: TeacssPluginOptions = {}): RsbuildPlugin {
         let files: string[];
         let unknown: string[] = [];
         let hasPreset = true;
+        let presetDependencies: string[] = [];
 
         // Inline path when the entry carries config directives (@preset/@source/
         // @custom); otherwise resolve config via @teacss/config entry discovery.
         if (/@(?:preset|source|custom)\b/.test(working)) {
           const base = dirname(resourcePath || `${generateOptions.cwd ?? process.cwd()}/index.css`);
           ({ css: replaced, files, matched: utilities, unknown, hasPreset } = await generateEntryCss(working, { base, readSources: makeReadSources(base, generateOptions.ignore) }));
+          presetDependencies = await presetDependenciesFromEntry(working, base);
         } else {
           const out = await generate(generateOptions);
           replaced = working.replace(/@teacss;?/g, out.css);
@@ -242,6 +255,9 @@ export function pluginTeacss(options: TeacssPluginOptions = {}): RsbuildPlugin {
 
         // Watch the scanned content — editing any of it re-runs this transform.
         for (const file of files) addDependency(file);
+        // Presets are loaded outside Rspack's module graph. Register their entry
+        // files explicitly so a package rebuild also regenerates the entry CSS.
+        for (const file of presetDependencies) addDependency(file);
 
         const isProd = (environment.config.mode ?? process.env.NODE_ENV) === "production";
 

@@ -1,4 +1,9 @@
 import { describe, expect, test } from "bun:test";
+import { spawnSync } from "node:child_process";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { pathToFileURL } from "node:url";
 import { resolvePresets } from "./resolvePresets";
 
 const here = import.meta.dir;
@@ -25,5 +30,32 @@ describe("resolvePresets", () => {
 
   test("missing default export → throws a clear error", async () => {
     expect(resolvePresets(["./__fixtures__/no-such-preset.ts"], here)).rejects.toThrow();
+  });
+
+  test("reloads a preset entry after the file changes", () => {
+    const directory = mkdtempSync(join(tmpdir(), "teacss-preset-reload-"));
+    const presetFile = join(directory, "preset.mjs");
+
+    try {
+      writeFileSync(presetFile, 'export default () => ({ name: "first" });\n');
+      const moduleUrl = pathToFileURL(join(here, "resolvePresets.ts")).href;
+      const script = `
+        import { utimesSync, writeFileSync } from "node:fs";
+        import { resolvePresets } from ${JSON.stringify(moduleUrl)};
+        const presetFile = ${JSON.stringify(presetFile)};
+        const directory = ${JSON.stringify(directory)};
+        const [first] = await resolvePresets([presetFile], directory);
+        writeFileSync(presetFile, 'export default () => ({ name: "second" });\\n');
+        const changedAt = new Date(Date.now() + 10_000);
+        utimesSync(presetFile, changedAt, changedAt);
+        const [second] = await resolvePresets([presetFile], directory);
+        if (first.name !== "first" || second.name !== "second") process.exit(1);
+      `;
+      const result = spawnSync("node", ["--experimental-strip-types", "--input-type=module", "--eval", script], { encoding: "utf8" });
+
+      expect(result.status).toBe(0);
+    } finally {
+      rmSync(directory, { recursive: true, force: true });
+    }
   });
 });

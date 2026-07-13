@@ -1,14 +1,15 @@
 import { describe, expect, it } from "bun:test";
+import { join } from "node:path";
 import { presetStandard } from "@teacss/preset-standard";
 import { generate, generateEntryCss, optimize, pluginTeacss, resolveMinify, transformCss } from "./index";
 
 const CONFIG = { config: { presets: [presetStandard()] } };
 
 /** Capture the single `api.transform` handler so it can be invoked directly. */
-function harness(plugin: ReturnType<typeof pluginTeacss>) {
-  let handler!: (d: { code: string; resourcePath: string; environment: any; addDependency: () => void }) => Promise<string | { code: string }>;
+function harness(plugin: ReturnType<typeof pluginTeacss>, addDependency: (file: string) => void = () => {}) {
+  let handler!: (d: { code: string; resourcePath: string; environment: any; addDependency: (file: string) => void }) => Promise<string | { code: string }>;
   plugin.setup({ transform: (_opts: unknown, fn: typeof handler) => (handler = fn), logger: { warn() {}, info() {} } } as any);
-  return (code: string, resourcePath: string) => handler({ code, resourcePath, environment: { config: { mode: "development", output: {} } }, addDependency() {} });
+  return (code: string, resourcePath: string) => handler({ code, resourcePath, environment: { config: { mode: "development", output: {} } }, addDependency });
 }
 const text = (r: string | { code: string }) => (typeof r === "string" ? r : r.code);
 
@@ -26,6 +27,16 @@ describe("@teacss/rsbuild plugin @apply transform", () => {
     const out = text(await run("@teacss;", "/proj/index.css"));
     expect(out).not.toContain("@teacss;");
     expect(out).toContain("padding"); // generated utility spliced in
+  });
+
+  it("registers each @preset entry as a watch dependency", async () => {
+    const dependencies: string[] = [];
+    const root = join(import.meta.dir, "../../..");
+    const run = harness(pluginTeacss(), (file) => dependencies.push(file));
+
+    await run('@preset "@teacss/preset-standard";\n@teacss;', join(root, "index.css"));
+
+    expect(dependencies.some((file) => /packages-presets\/preset-standard\/(?:dist\/index\.js|src\/index\.ts)$/.test(file))).toEqual(true);
   });
 });
 

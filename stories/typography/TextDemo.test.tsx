@@ -3,9 +3,11 @@ import { renderToStaticMarkup } from "react-dom/server";
 import {
   TextAlignDemo,
   TextColorDemo,
+  TextDecorationLineDemo,
   TextDecorationSkipBoxDemo,
   TextDecorationSkipInkDemo,
   TextDecorationSkipSpacesDemo,
+  TextDecorationThicknessDemo,
   TextEmphasisColorDemo,
   TextEmphasisDemo,
   TextEmphasisPositionDemo,
@@ -17,7 +19,9 @@ import {
   TextOverflowDemo,
   TextStrokeColorDemo,
   TextStrokeDemo,
+  TextStrokeWidthDemo,
   TextTransformDemo,
+  TextUnderlineOffsetDemo,
   TextUnderlinePositionDemo,
   TextWrapDemo,
   TextWrapModeDemo,
@@ -189,6 +193,74 @@ describe("text demos", () => {
     expect(examples.includes("text-stroke:$value")).toEqual(true);
     expect(html.includes("text-stroke:inherit")).toEqual(true);
     expect((html.match(/Applies the default 1px glyph outline using the current text color\./g) ?? []).length).toEqual(2);
+  });
+
+  it("uses the fonts taxonomy for decorations core examples", () => {
+    const lineHtml = coreExamples(renderToStaticMarkup(<TextDecorationLineDemo />));
+    const emphasisHtml = coreExamples(renderToStaticMarkup(<TextEmphasisDemo />));
+    const strokeHtml = coreExamples(renderToStaticMarkup(<TextStrokeDemo />));
+
+    expect(lineHtml.includes('data-decorations-example-row=""')).toEqual(true);
+    expect(lineHtml.includes(">CSS keywords</h4>")).toEqual(true);
+    expect(lineHtml.includes(">Supported forms</h4>")).toEqual(true);
+    expect(lineHtml.includes(">decoration-line:underline</h4>")).toEqual(false);
+    expect(emphasisHtml.includes(">CSS keywords</h4>")).toEqual(false);
+    expect(emphasisHtml.includes(">Supported forms</h4>")).toEqual(true);
+    expect(emphasisHtml.indexOf(">Supported forms</h4>") < emphasisHtml.indexOf('data-decorations-core-token="text-emphasis"')).toEqual(true);
+    expect(strokeHtml.indexOf(">Supported forms</h4>") < strokeHtml.indexOf('data-decorations-core-token="text-stroke"')).toEqual(true);
+  });
+
+  it("keeps every authored decoration measurement in Core examples and Token reference", () => {
+    const thicknessHtml = renderToStaticMarkup(<TextDecorationThicknessDemo />);
+    const offsetHtml = renderToStaticMarkup(<TextUnderlineOffsetDemo />);
+    const thicknessCore = coreExamples(thicknessHtml);
+    const offsetCore = coreExamples(offsetHtml);
+    const thicknessReference = thicknessHtml.slice(thicknessHtml.indexOf('data-token-reference="collapsed"'));
+    const offsetReference = offsetHtml.slice(offsetHtml.indexOf('data-token-reference="collapsed"'));
+
+    expect(thicknessCore.includes('data-decorations-core-token="decoration-thickness:2"')).toEqual(true);
+    expect(thicknessCore.includes('data-decorations-core-token="decoration-thickness:4"')).toEqual(true);
+    expect(thicknessReference.includes("decoration-thickness:2")).toEqual(true);
+    expect(thicknessReference.includes("decoration-thickness:4")).toEqual(true);
+    expect(offsetCore.includes('data-decorations-core-token="underline-offset:2"')).toEqual(true);
+    expect(offsetCore.includes('data-decorations-core-token="underline-offset:4"')).toEqual(true);
+    expect(offsetReference.includes("underline-offset:2")).toEqual(true);
+    expect(offsetReference.includes("underline-offset:4")).toEqual(true);
+  });
+
+  it("teaches emphasis with Japanese text and a real vertical position comparison", () => {
+    const styleHtml = coreExamples(renderToStaticMarkup(<TextEmphasisStyleDemo />));
+    const colorHtml = coreExamples(renderToStaticMarkup(<TextEmphasisColorDemo />));
+    const positionHtml = coreExamples(renderToStaticMarkup(<TextEmphasisPositionDemo />));
+    const skipHtml = coreExamples(renderToStaticMarkup(<TextEmphasisSkipDemo />));
+
+    expect(styleHtml.includes('lang="ja"')).toEqual(true);
+    expect(colorHtml.includes('lang="ja"')).toEqual(true);
+    expect(positionHtml.includes('lang="ja"')).toEqual(true);
+    expect(positionHtml.includes("writing-mode:vertical-rl")).toEqual(true);
+    expect(positionHtml.includes("text-emphasis-position:[over_right]")).toEqual(true);
+    expect(skipHtml.includes('lang="ja"')).toEqual(true);
+    expect(styleHtml.includes('data-decorations-generated-sample="text-emphasis-style:none"')).toEqual(true);
+  });
+
+  it("gives generated decoration keyword samples the context needed to show their effect", () => {
+    const skipSpacesHtml = coreExamples(renderToStaticMarkup(<TextDecorationSkipSpacesDemo />));
+
+    expect(/data-decorations-generated-sample="decoration-skip-spaces:start"[^>]*class="[^"]*decoration-line:underline/.test(skipSpacesHtml)).toEqual(true);
+    expect(/data-decorations-generated-sample="decoration-skip-spaces:end"[^>]*class="[^"]*decoration-line:underline/.test(skipSpacesHtml)).toEqual(true);
+  });
+
+  it("labels every text-stroke page as a non-standard WebKit-prefixed surface", () => {
+    const shorthandHtml = renderToStaticMarkup(<TextStrokeDemo />);
+    const widthHtml = renderToStaticMarkup(<TextStrokeWidthDemo />);
+    const colorHtml = renderToStaticMarkup(<TextStrokeColorDemo />);
+
+    expect(shorthandHtml.includes("non-standard")).toEqual(true);
+    expect(shorthandHtml.includes("-webkit-text-stroke")).toEqual(true);
+    expect(widthHtml.includes("non-standard")).toEqual(true);
+    expect(widthHtml.includes("-webkit-text-stroke-width")).toEqual(true);
+    expect(colorHtml.includes("non-standard")).toEqual(true);
+    expect(colorHtml.includes("-webkit-text-stroke-color")).toEqual(true);
   });
 
   it("uses TeaCSS layout contexts while retaining browser-gated advanced values", () => {

@@ -1,17 +1,26 @@
+import { stat } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { isAbsolute, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import type { Preset } from "@teacss/core";
 
-/** Resolve a `@preset` specifier to an importable file URL, relative to `base`. */
+/** Resolve a `@preset` specifier to an absolute entry file, relative to `base`. */
 function resolveSpecifier(spec: string, base: string): string {
   // Relative / absolute path → resolve against the entry-file directory.
   if (spec.startsWith(".") || isAbsolute(spec)) {
-    return pathToFileURL(resolve(base, spec)).href;
+    return resolve(base, spec);
   }
   // Bare package name → standard Node resolution from `base`.
   const require = createRequire(resolve(base, "_"));
-  return pathToFileURL(require.resolve(spec)).href;
+  return require.resolve(spec);
+}
+
+async function versionedImportUrl(spec: string, base: string): Promise<string> {
+  const file = resolveSpecifier(spec, base);
+  const url = pathToFileURL(file);
+  const metadata = await stat(file);
+  url.searchParams.set("mtime", String(metadata.mtimeMs));
+  return url.href;
 }
 
 /**
@@ -27,7 +36,9 @@ function resolveSpecifier(spec: string, base: string): string {
 export async function resolvePresets<Theme extends object = object>(specifiers: string[], base: string): Promise<Preset<Theme>[]> {
   const presets: Preset<Theme>[] = [];
   for (const spec of specifiers) {
-    const mod = (await import(resolveSpecifier(spec, base))) as { default?: unknown };
+    // The mtime query keeps repeat resolutions cacheable while ensuring a
+    // rebuilt preset entry is re-imported during watch/dev regeneration.
+    const mod = (await import(await versionedImportUrl(spec, base))) as { default?: unknown };
     const exp = mod.default;
     if (exp == null) throw new Error(`@preset "${spec}" has no default export (expected a Preset or preset factory)`);
     const preset = (typeof exp === "function" ? await exp() : exp) as Preset<Theme>;
