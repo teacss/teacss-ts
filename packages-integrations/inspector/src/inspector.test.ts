@@ -93,6 +93,7 @@ it("createInspectorApi routes /, /overview, /repl, /module; 404 + host/size guar
   // Dev-only hardening: non-loopback Host rejected; oversized REPL input rejected.
   expect((await call("/", { host: "evil.com" })).status).toBe(403);
   expect((await call("/", { host: "localhost:5173" })).status).toBe(200);
+  expect((await call("/", { host: "[::1]:5173" })).status).toBe(200);
   expect((await call(`/repl?token=${"x".repeat(50_001)}`)).status).toBe(413);
 });
 

@@ -23,6 +23,16 @@ describe("defaults", () => {
     expect(Object.is(ctx.ready, reload)).toEqual(true);
     await reload;
   });
+
+  it("matches custom virtual module prefixes literally", async () => {
+    const ctx = createContext({ virtualModulePrefix: "tea+dev" });
+    await ctx.ready;
+    const { RESOLVED_ID_RE, RESOLVED_ID_WITH_QUERY_RE } = await ctx.getVMPRegexes();
+
+    expect(RESOLVED_ID_RE.test("/tea+dev.css")).toEqual(true);
+    expect(RESOLVED_ID_WITH_QUERY_RE.test("/tea+dev.css?inline")).toEqual(true);
+    expect(RESOLVED_ID_RE.test("/teaaaaadev.css")).toEqual(false);
+  });
 });
 
 describe("applyTransformers", () => {

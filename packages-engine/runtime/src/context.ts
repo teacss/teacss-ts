@@ -2,7 +2,7 @@ import process from "node:process";
 import type { LoadConfigResult, LoadConfigSource } from "@teacss/config";
 import { createRecoveryConfigLoader } from "@teacss/config";
 import type { TeacssGenerator, TeacssPluginContext, UserConfig, UserConfigDefaults } from "@teacss/core";
-import { BetterMap, CSS_PLACEHOLDER, createGenerator, IGNORE_COMMENT, INCLUDE_COMMENT, SKIP_COMMENT_RE } from "@teacss/core";
+import { BetterMap, CSS_PLACEHOLDER, createGenerator, escapeRegExp, IGNORE_COMMENT, INCLUDE_COMMENT, SKIP_COMMENT_RE } from "@teacss/core";
 import { createFilter } from "unplugin-utils";
 import { defaultPipelineExclude, defaultPipelineInclude } from "./defaults";
 import { deprecationCheck } from "./deprecation";
@@ -155,8 +155,9 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
 
     if (vmpCache.has(prefix)) return vmpCache.get(prefix)!;
 
-    const RESOLVED_ID_WITH_QUERY_RE = new RegExp(`[/\\\\]${prefix}(_.*?)?\\.css(\\?.*)?$`);
-    const RESOLVED_ID_RE = new RegExp(`[/\\\\]${prefix}(?:_(.*?))?.css$`);
+    const escapedPrefix = escapeRegExp(prefix);
+    const RESOLVED_ID_WITH_QUERY_RE = new RegExp(`[/\\\\]${escapedPrefix}(_.*?)?\\.css(\\?.*)?$`);
+    const RESOLVED_ID_RE = new RegExp(`[/\\\\]${escapedPrefix}(?:_(.*?))?.css$`);
     const regexes = {
       prefix,
       RESOLVED_ID_WITH_QUERY_RE,

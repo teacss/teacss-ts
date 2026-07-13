@@ -55,6 +55,7 @@ it("serves the injected entry via the teacss:astro plugin", async () => {
 
   expect(await inject.resolveId.call({ resolve: () => {} }, "teacss-astro")).toBe("teacss-astro");
   expect(inject.load("teacss-astro")).toContain('import "virtual:teacss.css"');
+  expect(inject.load("/project/not-teacss-astro")).toBeUndefined();
 });
 
 it("loads the CSS entry by default when no inline TeaCSS config is passed", async () => {

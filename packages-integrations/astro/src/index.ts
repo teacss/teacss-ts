@@ -44,7 +44,7 @@ function AstroInjectPlugin(injects: string[]): Plugin {
       if (id === INJECT_ID) return id;
     },
     load(id) {
-      if (id.endsWith(INJECT_ID)) return injects.join("\n");
+      if (id === INJECT_ID) return injects.join("\n");
     },
   };
 }

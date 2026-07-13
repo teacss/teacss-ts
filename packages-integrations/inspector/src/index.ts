@@ -41,6 +41,16 @@ const tokenView = (modules: Map<string, ModuleEntry>): ModuleTokens => new Map([
 const LOOPBACK_HOSTS = new Set(["localhost", "127.0.0.1", "[::1]", "::1"]);
 const MAX_REPL_INPUT = 50_000;
 
+function hostnameFromHeader(header: string): string {
+  if (header.startsWith("[")) {
+    const close = header.indexOf("]");
+    return (close >= 0 ? header.slice(0, close + 1) : header).toLowerCase();
+  }
+  const firstColon = header.indexOf(":");
+  const lastColon = header.lastIndexOf(":");
+  return (firstColon >= 0 && firstColon === lastColon ? header.slice(0, firstColon) : header).toLowerCase();
+}
+
 function configSummary(generator: TeacssGenerator): ConfigSummary {
   const config = generator.config as unknown as {
     presets: { name?: string }[];
@@ -88,7 +98,7 @@ export function createInspectorApi(ctx: TeacssPluginContext, store: InspectorSto
 
     // DNS-rebinding guard (mirrors Vite's own posture): only loopback hosts may
     // read source/CSS. An absent Host header (tests, HTTP/1.0) is allowed.
-    const host = (req.headers.host ?? "").split(":")[0];
+    const host = hostnameFromHeader(req.headers.host ?? "");
     if (host && !LOOPBACK_HOSTS.has(host)) return send({ error: "forbidden host" }, 403);
 
     try {
