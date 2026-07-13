@@ -16,6 +16,7 @@ import {
   TextOrientationDemo,
   TextOverflowDemo,
   TextStrokeColorDemo,
+  TextStrokeDemo,
   TextTransformDemo,
   TextUnderlinePositionDemo,
   TextWrapDemo,
@@ -103,6 +104,14 @@ describe("text demos", () => {
     expect(skipHtml.includes("text-emphasis-style:dot text-emphasis-skip:spaces")).toEqual(true);
     expect(allHtml.includes("text-emphasis:")).toEqual(false);
     expect(/[>"'\s]emphasis-(?:style|color|position|skip):/.test(allHtml)).toEqual(false);
+  });
+
+  it("uses the bare text-stroke default", () => {
+    const html = renderToStaticMarkup(<TextStrokeDemo />);
+
+    expect(html.includes('class="text-stroke font-size:[40px]')).toEqual(true);
+    expect(html.includes("text-stroke:")).toEqual(false);
+    expect((html.match(/Applies the default 1px glyph outline using the current text color\./g) ?? []).length).toEqual(2);
   });
 
   it("uses TeaCSS layout contexts while retaining browser-gated advanced values", () => {

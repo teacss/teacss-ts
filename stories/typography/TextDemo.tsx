@@ -195,11 +195,7 @@ function textGuidance(property: string, value: string, className: string): React
     return value === "0" ? "Removes the glyph outline width." : `Sets the glyph outline width to ${value}px.`;
   }
   if (property === "text-stroke-color") return colorGuidance("glyph outline", value);
-  if (property === "text-stroke") {
-    if (value.startsWith("[")) return "Uses an explicit shorthand value for glyph outline width and color.";
-    if (value === "inherit") return "Inherits the full glyph outline shorthand from the parent.";
-    return value === "0" ? "Removes the glyph outline." : `Sets the glyph outline shorthand to ${value}px.`;
-  }
+  if (property === "text-stroke") return "Applies the default 1px glyph outline using the current text color.";
 
   return `Sets ${property} to ${value}.`;
 }
@@ -792,9 +788,9 @@ export function TextStrokeColorDemo() {
 
 export function TextStrokeDemo() {
   return (
-    <TextCanvas title="text-stroke" intro="The shorthand for the glyph outline width and color." property="text-stroke" label="text-stroke:" note="Use the shorthand when width and color belong together; use longhands when one part changes independently.">
-      <DemoSection label="text-stroke:[2px_red]" note="A 2px red glyph outline in one shorthand.">
-        <p className={`text-stroke:[2px_red] font-size:[40px] font-weight:[800] ${textFrameClassName}`}>STROKE</p>
+    <TextCanvas title="text-stroke" intro="The bare class applies the project default glyph outline." property="text-stroke" label="text-stroke" note="Use the bare class for the default 1px current-color outline, then compose text-stroke-width or text-stroke-color when one part needs to change.">
+      <DemoSection label="text-stroke" note="Applies the default 1px glyph outline using the current text color.">
+        <p className={`text-stroke font-size:[40px] font-weight:[800] ${textFrameClassName}`}>STROKE</p>
       </DemoSection>
     </TextCanvas>
   );

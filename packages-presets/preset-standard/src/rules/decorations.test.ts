@@ -227,13 +227,15 @@ describe("text-underline-offset (text-underline-offset / underline-offset)", () 
   assertRule("text-underline-offset:auto", "");
 });
 
-describe("text-stroke (-webkit-text-stroke / -width / -color)", () => {
-  assertRule("text-stroke:2", ".text-stroke\\:2{-webkit-text-stroke:2px;}");
-  assertRule("text-stroke:2px", ".text-stroke\\:2px{-webkit-text-stroke:2px;}");
-  assertRule("text-stroke:[2px_red]", ".text-stroke\\:\\[2px_red\\]{-webkit-text-stroke:2px red;}");
-  assertRule("text-stroke:$x", ".text-stroke\\:\\$x{-webkit-text-stroke:var(--x);}");
-  assertRule("text-stroke:inherit", ".text-stroke\\:inherit{-webkit-text-stroke:inherit;}");
-  assertRule("text-stroke:red", "");
+describe("text-stroke (bare shorthand + -webkit longhands)", () => {
+  assertPrimitives("text-stroke", ".text-stroke{-webkit-text-stroke:1px;}");
+  assertUtilities("text-stroke", "");
+  assertRule("text-stroke:0", "");
+  assertRule("text-stroke:2", "");
+  assertRule("text-stroke:2px", "");
+  assertRule("text-stroke:[2px_red]", "");
+  assertRule("text-stroke:$x", "");
+  assertRule("text-stroke:inherit", "");
   assertRule("text-stroke-width:1", ".text-stroke-width\\:1{-webkit-text-stroke-width:1px;}");
   assertRule("text-stroke-width:px", "");
   assertRule("text-stroke-width:2", ".text-stroke-width\\:2{-webkit-text-stroke-width:2px;}");
@@ -245,17 +247,15 @@ describe("text-stroke (-webkit-text-stroke / -width / -color)", () => {
   assertRule("text-stroke-color:[#abc]", ".text-stroke-color\\:\\[\\#abc\\]{-webkit-text-stroke-color:#abc;}");
   assertRule("text-stroke-color:inherit", ".text-stroke-color\\:inherit{-webkit-text-stroke-color:inherit;}");
 
-  assertMerge(["text-stroke:1", "text-stroke-width:4"], "text-stroke:1 text-stroke-width:4");
-  assertMerge(["text-stroke-width:4", "text-stroke:1"], "text-stroke:1");
-  assertMerge(["text-stroke:1", "text-stroke-color:red-800"], "text-stroke:1 text-stroke-color:red-800");
-  assertMerge(["text-stroke-color:red-800", "text-stroke:1"], "text-stroke:1");
-  assertMerge(["text-stroke:1", "text-stroke:2"], "text-stroke:2");
+  assertMerge(["text-stroke", "text-stroke-width:4"], "text-stroke text-stroke-width:4");
+  assertMerge(["text-stroke-width:4", "text-stroke"], "text-stroke-width:4 text-stroke");
+  assertMerge(["text-stroke", "text-stroke-color:red-800"], "text-stroke text-stroke-color:red-800");
+  assertMerge(["text-stroke-color:red-800", "text-stroke"], "text-stroke-color:red-800 text-stroke");
   assertMerge(["text-stroke-width:1", "text-stroke-width:2"], "text-stroke-width:2");
   assertMerge(["text-stroke-color:red-800", "text-stroke-color:blue-800"], "text-stroke-color:blue-800");
-  assertMerge(["text-stroke:1!", "text-stroke-color:red-800"], "text-stroke:1!");
-  assertMerge(["text-stroke-color:red-800", "text-stroke:1!"], "text-stroke:1!");
-  assertMerge(["text-stroke:1@hover", "text-stroke-color:red-800"], "text-stroke:1@hover text-stroke-color:red-800");
-  assertMerge(["text-stroke-color:red-800@hover", "text-stroke:1@hover"], "text-stroke:1@hover");
+  assertMerge(["text-stroke-width:1!", "text-stroke-width:2"], "text-stroke-width:1!");
+  assertMerge(["text-stroke-width:1@hover", "text-stroke-width:2"], "text-stroke-width:1@hover text-stroke-width:2");
+  assertMerge(["text-stroke-width:1@hover", "text-stroke-width:2@hover"], "text-stroke-width:2@hover");
 });
 
 describe("text-align-last", () => {

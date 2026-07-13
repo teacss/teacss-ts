@@ -356,7 +356,6 @@ const overlaps: Overlaps = {
   ...aliases("font-variant-east-asian", ["font-variant-east-asian"]),
   ...aliases("font-variant-alternates", ["font-variant-alternates"]),
   ...aliases("font-variant-position", ["font-variant-position"]),
-  "text-stroke": ["-webkit-text-stroke-width", "-webkit-text-stroke-color"],
   "text-stroke-width": ["-webkit-text-stroke-width"],
   "text-stroke-color": ["-webkit-text-stroke-color"],
   "underline-position": ["text-underline-position"],

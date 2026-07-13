@@ -3902,11 +3902,7 @@ Group order:
 
 | 名称 | 结果 |
 |---|---|
-| `text-stroke:0` | `-webkit-text-stroke:0px;` |
-| `text-stroke:1` | `-webkit-text-stroke:1px;` |
-| `text-stroke:2` | `-webkit-text-stroke:2px;` |
-| `text-stroke:[2px_red]` | `-webkit-text-stroke:2px red;` |
-| `text-stroke:inherit` | `-webkit-text-stroke:inherit;` |
+| `text-stroke` | `-webkit-text-stroke:1px;` |
 
 ### text-stroke-width
 

@@ -546,7 +546,7 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "text-emphasis-color", prefixes: ["text-emphasis-color"], values: colorValues },
     { property: "text-emphasis-position", prefixes: ["text-emphasis-position"], values: c.textEmphasisPositionValues },
     { property: "text-emphasis-skip", prefixes: ["text-emphasis-skip"], values: [...c.textEmphasisSkipValues, "[spaces_punctuation]"] },
-    { property: "text-stroke", prefixes: ["text-stroke"], values: ["0", "1", "2", "[2px_red]", "inherit"] },
+    { property: "text-stroke", bare: true, prefixes: [], values: ["text-stroke"] },
     { property: "text-stroke-width", prefixes: ["text-stroke-width"], values: c.borderWidthValues },
     { property: "text-stroke-color", prefixes: ["text-stroke-color"], values: colorValues },
   ],

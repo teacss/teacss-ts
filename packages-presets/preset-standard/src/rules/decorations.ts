@@ -13,6 +13,7 @@ function globalValueRule(matcher: RegExp, property: string, autocomplete: NonNul
 
 export const decorations: Rule<Theme>[] = [
   ...makeShorthandRules("text-emphasis", primitives.textEmphasisValue),
+  ...makeShorthandRules("text-stroke", primitives.textStrokeValue, { property: "-webkit-text-stroke" }),
 
   // ── text-* longhands — each maps 1:1 to its property (no `text:` overload, v00.01) ──────────────
   // text-align: `text-align:` (the full prefix takes enums + globals/arbitrary).
@@ -95,12 +96,11 @@ export const decorations: Rule<Theme>[] = [
   globalValueRule(/^decoration-skip-spaces:(.+)$/, "text-decoration-skip-spaces", ["decoration-skip-spaces:(none|all|start|end)", "decoration-skip-spaces:[]"]),
   globalValueRule(/^decoration-skip-ink:(.+)$/, "text-decoration-skip-ink", ["decoration-skip-ink:(auto|none|all)"]),
 
-  // ── text-stroke (non-standard `-webkit-text-stroke-*`) ───────────────────────
-  // longhands: `text-stroke-width:` (bare→px) and `text-stroke-color:` (color grammar).
+  // ── text-stroke longhands (non-standard `-webkit-text-stroke-*`) ─────────────
+  // The bare `text-stroke` primitive enables a 1px current-color glyph outline;
+  // focused longhands remain available for width and color overrides.
   [/^text-stroke-width:(.+)$/, ([, s]) => ({ "-webkit-text-stroke-width": s === "px" ? undefined : h.bracket.cssvar.global.px(s) }), { autocomplete: "text-stroke-width:<num>" }],
   [/^text-stroke-color:(.+)$/, colorHandler("-webkit-text-stroke-color"), { autocomplete: "text-stroke-color:$colors" }],
-  // shorthand: `text-stroke:` → `-webkit-text-stroke` (bare number → px width; `[2px_red]` for width+color; `$var`/globals).
-  [/^text-stroke:(.+)$/, ([, s]) => ({ "-webkit-text-stroke": h.bracket.cssvar.global.px(s) }), { autocomplete: "text-stroke:<num>" }],
   globalValueRule(/^text-emphasis-style:(.+)$/, "text-emphasis-style", "text-emphasis-style:[]"),
   [/^text-emphasis-color:(.+)$/, colorHandler("text-emphasis-color"), { autocomplete: "text-emphasis-color:$colors" }],
   globalValueRule(/^text-emphasis-position:(.+)$/, "text-emphasis-position", "text-emphasis-position:[]"),

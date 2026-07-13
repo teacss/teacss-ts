@@ -65552,24 +65552,8 @@
     ],
     "text-stroke": [
       {
-        "class": "text-stroke:0",
-        "css": "-webkit-text-stroke:0px;"
-      },
-      {
-        "class": "text-stroke:1",
+        "class": "text-stroke",
         "css": "-webkit-text-stroke:1px;"
-      },
-      {
-        "class": "text-stroke:2",
-        "css": "-webkit-text-stroke:2px;"
-      },
-      {
-        "class": "text-stroke:[2px_red]",
-        "css": "-webkit-text-stroke:2px red;"
-      },
-      {
-        "class": "text-stroke:inherit",
-        "css": "-webkit-text-stroke:inherit;"
       }
     ],
     "text-stroke-width": [

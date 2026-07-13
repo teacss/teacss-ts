@@ -160,7 +160,6 @@ function overlapProbe(prefix: string): string {
     "font-synthesis-style": "font-synthesis-style:auto",
     "font-synthesis-small-caps": "font-synthesis-small-caps:auto",
     "font-variant-emoji": "font-variant-emoji:emoji",
-    "text-stroke": "text-stroke:1",
     "text-stroke-width": "text-stroke-width:1",
     "text-stroke-color": "text-stroke-color:red-800",
     "underline-position": "underline-position:auto",
@@ -411,6 +410,10 @@ describe("standard conflict table", () => {
     expect(conflicts.overlaps["position-try-fallbacks"]).toBeUndefined();
     expect(conflicts.overlaps.pause).toEqual(["pause-before", "pause-after"]);
     expect(conflicts.overlaps["box-shadow-color"]).toEqual(["box-shadow-color"]);
+    expect(conflicts.keywords["text-stroke"]).toBeUndefined();
+    expect(conflicts.overlaps["text-stroke"]).toBeUndefined();
+    expect(conflicts.overlaps["text-stroke-width"]).toEqual(["-webkit-text-stroke-width"]);
+    expect(conflicts.overlaps["text-stroke-color"]).toEqual(["-webkit-text-stroke-color"]);
     expect(conflicts.keywords.outline).toBeUndefined();
     expect(conflicts.overlaps.outline).toEqual(["outline-width", "outline-style", "outline-color"]);
     expect(conflicts.keywords["text-emphasis"]).toBeUndefined();
