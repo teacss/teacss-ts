@@ -137,6 +137,12 @@ function individualTransformGroup(token: MergerTokenView): string[] | null {
   return count != null && count >= 3 ? ["scale-x", "scale-y", "scale-z"] : ["scale-x", "scale-y"];
 }
 
+function childSpacingGroup(token: MergerTokenView): string[] | null {
+  const axis = token.prefix.match(/^space-(x|y|a|c)$/)?.[1];
+  if (axis == null || token.value == null) return null;
+  return [atom("space", axis, token.value === "reverse" ? "reverse" : "value")];
+}
+
 function maskGradientFamily(token: MergerTokenView): string | null {
   if (token.value != null) return null;
   return token.prefix.match(/^mask-g-(linear|radial|conic)$/)?.[1] ?? null;
@@ -383,6 +389,22 @@ function isClearlyInvalidAlphaValue(value: string): boolean {
   return !cssNumberRe.test(value) && !cssPercentageRe.test(value) && !isValidIndirectValue(value);
 }
 
+function isClearlyInvalidChildSpacingValue(value: string): boolean {
+  if (value === "reverse") return false;
+  const arbitrary = decodeArbitraryValue(value);
+  if (arbitrary != null) {
+    const components = splitTopLevelWhitespace(arbitrary);
+    if (components.length !== 1) return true;
+    const component = components[0];
+    if (cssLengthPercentageRe.test(component)) return false;
+    if (cssNumberRe.test(component)) return Number(component) !== 0;
+    const type = inferNumericFunction(component, new Set(), false, true);
+    return type !== "length" && type !== "percentage" && type !== "length-percentage" && type !== "unknown";
+  }
+  if (value.startsWith("[") || value.endsWith("]")) return true;
+  return value === "auto" || globalKeywords.has(value);
+}
+
 function isClearlyInvalidColorValue(value: string): boolean {
   const [color, opacity] = splitOpacityModifier(value);
   if (opacity != null && !/^\d{1,3}$/.test(opacity)) return true;
@@ -475,6 +497,8 @@ function isClearlyInvalidReviewedToken(token: MergerTokenView): boolean {
   const value = token.value;
   if (value == null) return false;
   if (isClearlyMalformedIndirectValue(value)) return true;
+
+  if (/^space-(?:x|y|a|c)$/.test(token.prefix)) return isClearlyInvalidChildSpacingValue(value);
 
   if (token.prefix === "offset-path") return value !== "none" && !coordinateBoxValues.has(value) && !isValidIndirectValue(value);
   if (token.prefix === "offset-distance") return !isValidMotionDistance(value);
@@ -688,6 +712,8 @@ export const standardMergePlugin: MergerPlugin = {
   tokens: (tokens, { viewToken }) => removeSupersededImportantResetBarriers(tokens, viewToken),
   group(token) {
     if (isClearlyInvalidReviewedToken(token) || isClearlyInvalidFilterToken(token) || isClearlyInvalidShadowToken(token)) return [atom("invalid", token.raw)];
+    const childSpacing = childSpacingGroup(token);
+    if (childSpacing != null) return childSpacing;
     const individualTransform = individualTransformGroup(token);
     if (individualTransform != null) return individualTransform;
     if (token.prefix === "text-overflow" && token.value === "truncate") return ["overflow-x", "overflow-y", "overflow-block", "overflow-inline", "text-overflow", "white-space-collapse", "text-wrap-mode", "white-space-trim"];

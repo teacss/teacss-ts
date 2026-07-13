@@ -1,6 +1,6 @@
 import type { CSSEntries, Rule, RuleContext } from "@teacss/core";
 import { defineProperty, directionMap, h, insetEdgeMap, notLastChildSelector, numberResolver, resolveSpacingValue, resolveThemeVariable } from "../helpers";
-import { inferNumericFunction, isNegativeNumericLiteral, nonnegativeCssLengthPercentageRe, nonnegativeCssNumberRe, normalizedCssIdentifier, splitTopLevelWhitespace } from "../helpers/css-value-syntax";
+import { cssLengthPercentageRe, cssNumberRe, inferNumericFunction, isNegativeNumericLiteral, nonnegativeCssLengthPercentageRe, nonnegativeCssNumberRe, normalizedCssIdentifier, splitTopLevelWhitespace } from "../helpers/css-value-syntax";
 import type { Theme } from "../types";
 
 type SpacingDirection = keyof typeof directionMap;
@@ -13,6 +13,13 @@ const spaceDirectionMap = {
   c: { directions: ["-block-start", "-block-end"], reverseProperty: "--T-space-c-reverse" },
 } as const;
 type SpaceAxis = keyof typeof spaceDirectionMap;
+
+function isSpaceLengthPercentage(value: string): boolean {
+  if (cssLengthPercentageRe.test(value)) return true;
+  if (cssNumberRe.test(value)) return Number(value) === 0;
+  const type = inferNumericFunction(value, new Set(), false, true);
+  return type === "length" || type === "percentage" || type === "length-percentage" || type === "unknown";
+}
 
 function* handlerSpace([, direction, size]: string[], { theme, symbols }: RuleContext<Theme>) {
   const { directions, reverseProperty } = spaceDirectionMap[direction as SpaceAxis];
@@ -33,7 +40,17 @@ function* handlerSpace([, direction, size]: string[], { theme, symbols }: RuleCo
   }
   // No `.auto`: the value is always wrapped in `calc(… * reverse)`, and
   // `calc(auto * …)` is invalid CSS — so `space-*:auto` must not resolve.
-  value ??= resolveThemeVariable(theme, "spacing", size) ?? h.bracket.cssvar.spacing.fraction.rem(size);
+  value ??= resolveThemeVariable(theme, "spacing", size);
+  if (value == null) {
+    const arbitrary = h.bracket(size);
+    if (arbitrary != null) {
+      const components = splitTopLevelWhitespace(arbitrary);
+      if (components.length !== 1 || !isSpaceLengthPercentage(components[0])) return;
+      value = arbitrary;
+    } else {
+      value = h.cssvar.spacing.fraction.rem(size);
+    }
+  }
   if (value == null) return;
 
   yield {

@@ -294,6 +294,10 @@ describe("space rules", () => {
   assertProperties("space-a:1x", '@property --T-space-a-reverse{syntax:"*";inherits:false;initial-value:0;}');
   assertRule("space-x:0.5", ":where(.space-x\\:0\\.5>:not(:last-child)){--T-space-x-reverse:0;margin-left: calc(calc(var(--spacing) * 0.5) * var(--T-space-x-reverse));margin-right: calc(calc(var(--spacing) * 0.5) * calc(1 - var(--T-space-x-reverse)));}");
   assertRule("space-y:[12px]", ":where(.space-y\\:\\[12px\\]>:not(:last-child)){--T-space-y-reverse:0;margin-top: calc(12px * var(--T-space-y-reverse));margin-bottom: calc(12px * calc(1 - var(--T-space-y-reverse)));}");
+  assertRule("space-x:[red]", "");
+  assertRule("space-x:[auto]", "");
+  assertRule("space-x:[inherit]", "");
+  assertRule("space-x:[2px_4px]", "");
   assertRule("space-x:reverse", ":where(.space-x\\:reverse>:not(:last-child)){--T-space-x-reverse:1;}");
   assertProperties("space-x:reverse", '@property --T-space-x-reverse{syntax:"*";inherits:false;initial-value:0;}');
   assertRule("space-y:reverse", ":where(.space-y\\:reverse>:not(:last-child)){--T-space-y-reverse:1;}");
@@ -302,4 +306,12 @@ describe("space rules", () => {
   assertRule("space-y:-1x", ":where(.space-y\\:-1x>:not(:last-child)){--T-space-y-reverse:0;margin-top: calc(calc(var(--spacing-1x) * -1) * var(--T-space-y-reverse));margin-bottom: calc(calc(var(--spacing-1x) * -1) * calc(1 - var(--T-space-y-reverse)));}");
   assertRule("space-x:auto", "");
   assertRule("space-s:1x", "");
+
+  assertMerge(["space-x:4", "space-x:reverse"], "space-x:4 space-x:reverse");
+  assertMerge(["space-x:reverse", "space-x:4"], "space-x:reverse space-x:4");
+  assertMerge(["space-a:4@hover", "space-a:reverse@hover"], "space-a:4@hover space-a:reverse@hover");
+  assertMerge(["space-x:4", "space-x:[red]"], "space-x:4 space-x:[red]");
+  assertMerge(["space-x:[inherit]", "space-x:4"], "space-x:[inherit] space-x:4");
+  assertMerge(["space-x:4", "space-x:auto"], "space-x:4 space-x:auto");
+  assertMerge(["space-x:4", "space-x:[2px]"], "space-x:[2px]");
 });
