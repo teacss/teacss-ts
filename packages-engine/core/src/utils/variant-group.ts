@@ -95,7 +95,7 @@ export function parseVariantGroup(str: string | MagicStringLike, separators = ["
 export function collapseVariantGroup(str: string, prefixes: string[]): string {
   const collection = new Map<string, string[]>();
 
-  const sortedPrefix = prefixes.sort((a, b) => b.length - a.length);
+  const sortedPrefix = [...prefixes].sort((a, b) => b.length - a.length);
 
   return str
     .split(/\s+/g)

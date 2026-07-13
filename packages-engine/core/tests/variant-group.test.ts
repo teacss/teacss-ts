@@ -76,4 +76,12 @@ describe("collapse-variant-group", () => {
     expect(collapseVariantGroup("a:b:c a:c:b", [])).toEqual("a:b:c a:c:b");
     expect(collapseVariantGroup("hello a:b a:c middle c:a:b c:d a:d", ["a:", "c:"])).toEqual("hello a:(b c d) middle c:(a:b d)");
   });
+
+  it("does not reorder the caller's prefix list", () => {
+    const prefixes = ["a:", "long:"];
+
+    collapseVariantGroup("a:b long:c", prefixes);
+
+    expect(prefixes).toEqual(["a:", "long:"]);
+  });
 });

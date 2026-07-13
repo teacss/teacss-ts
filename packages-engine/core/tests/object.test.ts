@@ -134,6 +134,14 @@ describe("clone", () => {
     expect(clone(5)).toBe(5);
     expect(clone("x")).toBe("x");
   });
+
+  it("copies only own enumerable properties", () => {
+    const src = Object.assign(Object.create({ inherited: { value: 1 } }), { own: { value: 2 } });
+    const out = clone(src);
+
+    expect(Object.keys(out)).toEqual(["own"]);
+    expect(out.own).toEqual({ value: 2 });
+  });
 });
 
 describe("isStaticRule / isStaticShortcut", () => {

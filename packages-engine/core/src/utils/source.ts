@@ -24,7 +24,12 @@ export function transformSkipCode(code: string, map: Map<string, string>, SKIP_R
   for (const item of Array.from(code.matchAll(SKIP_RULES_RE))) {
     if (item != null) {
       const matched = item[0];
-      const withHashKey = `${keyFlag}${hash(matched)}`;
+      let salt = 0;
+      let withHashKey: string;
+      do {
+        withHashKey = `${keyFlag}${hash(salt ? `${matched}:${salt}` : matched)}`;
+        salt++;
+      } while (map.has(withHashKey) || code.includes(withHashKey));
       map.set(withHashKey, matched);
       code = code.replace(matched, withHashKey);
     }
@@ -34,7 +39,7 @@ export function transformSkipCode(code: string, map: Map<string, string>, SKIP_R
 }
 
 export function restoreSkipCode(code: string, map: Map<string, string>) {
-  for (const [withHashKey, matched] of map.entries()) code = code.replaceAll(withHashKey, matched);
+  for (const [withHashKey, matched] of [...map.entries()].sort(([left], [right]) => right.length - left.length)) code = code.replaceAll(withHashKey, matched);
 
   return code;
 }

@@ -51,6 +51,12 @@ describe("clsx input", () => {
     expect(cn()).toEqual("");
     expect(cn("flex")).toEqual("flex");
   });
+
+  it("reads only own keys from class dictionaries", () => {
+    const dictionary = Object.assign(Object.create({ inherited: true }), { own: true });
+
+    expect(cn(dictionary)).toEqual("own");
+  });
 });
 
 describe("semantic merge — precise (default)", () => {

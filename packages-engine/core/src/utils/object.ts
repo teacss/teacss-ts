@@ -118,7 +118,7 @@ export function clone<T>(val: T): T {
 
   if (Object.prototype.toString.call(val) === "[object Object]") {
     out = {}; // null
-    for (k in val) {
+    for (k of Object.keys(val as object)) {
       if (k === "__proto__") {
         Object.defineProperty(out, k, {
           value: clone((val as any)[k]),

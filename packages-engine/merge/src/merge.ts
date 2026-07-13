@@ -74,7 +74,7 @@ function resolveValue(input: ClassValue): string {
   if (Array.isArray(input)) return toClassString(input);
   if (typeof input === "object") {
     let value = "";
-    for (const key in input) {
+    for (const key of Object.keys(input)) {
       if (input[key]) value += (value && " ") + key;
     }
     return value;

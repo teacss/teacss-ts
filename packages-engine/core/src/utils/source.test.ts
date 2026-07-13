@@ -63,6 +63,30 @@ describe("transformSkipCode / restoreSkipCode", () => {
     expect(transformed).toBe(code);
     expect(map.size).toBe(0);
   });
+
+  it("round-trips distinct skipped values that share a hash", () => {
+    const first = "@skip(1jp9hx8-dqr)";
+    const second = "@skip(cvrmgl-13sm)";
+    expect(hash(first)).toEqual(hash(second));
+
+    const code = `${first} ${second}`;
+    const map = new Map<string, string>();
+    const transformed = transformSkipCode(code, map, /@skip\([^)]*\)/g, "TEA_SKIP_");
+
+    expect(map.size).toEqual(2);
+    expect(restoreSkipCode(transformed, map)).toEqual(code);
+  });
+
+  it("does not reuse placeholder text that already exists in the source", () => {
+    const skipped = "@skip(a)";
+    const placeholder = `TEA_SKIP_${hash(skipped)}`;
+    const code = `${placeholder} ${skipped}`;
+    const map = new Map<string, string>();
+
+    const transformed = transformSkipCode(code, map, /@skip\([^)]*\)/g, "TEA_SKIP_");
+
+    expect(restoreSkipCode(transformed, map)).toEqual(code);
+  });
 });
 
 describe("replaceAsync", () => {
