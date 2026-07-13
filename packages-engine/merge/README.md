@@ -3,9 +3,10 @@
 **Semantic class merging for TeaCSS.**
 
 This package joins clsx-style class inputs and removes earlier TeaCSS tokens
-that are overridden by later tokens under the same conditions. The algorithm is
-independent of CSS generation and ships with no runtime dependencies: callers
-provide vocabulary-specific conflict metadata and optional merger plugins.
+that are overridden by later tokens under the same condition sequence. The
+algorithm is independent of CSS generation and ships with no runtime
+dependencies: callers provide vocabulary-specific conflict metadata and optional
+merger plugins.
 
 ## Usage
 

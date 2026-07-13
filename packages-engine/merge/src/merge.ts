@@ -5,9 +5,10 @@
  * (`ConflictMeta`) is supplied by the caller / preset. Reuses @teacss/core's pure
  * `parseClassToken` / `expandGroups` — no generator or rule engine is bundled.
  *
- * Merge rule: among tokens sharing a condition set, a token is dropped when a
- * later token "covers" its property footprint and wins the cascade (important
- * beats non-important regardless of order; otherwise the later token wins).
+ * Merge rule: among tokens sharing the same condition sequence, a token is
+ * dropped when a later token "covers" its property footprint and wins the
+ * cascade (important beats non-important regardless of order; otherwise the
+ * later token wins).
  * Overlap coverage defaults to asymmetric-precise (set containment).
  */
 import { expandGroups, parseClassToken } from "@teacss/core";
@@ -163,7 +164,7 @@ function mergeTokens(tokens: string[], conflicts: ConflictMeta | undefined, over
     return {
       raw,
       index,
-      conditionKey: token.conditions.length ? [...token.conditions].sort().join(" ") : "",
+      conditionKey: JSON.stringify(token.conditions),
       important: token.important,
       properties: propertiesOf(token, conflicts, plugins),
       view: token,

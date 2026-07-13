@@ -643,7 +643,7 @@ function resolveDirectIndividualTransform(earlier: MergerTokenView, later: Merge
 }
 
 function tokenConditionKey(token: MergerTokenView): string {
-  return token.conditions.length > 0 ? [...token.conditions].sort().join(" ") : "";
+  return JSON.stringify(token.conditions);
 }
 
 function removeSupersededImportantResetBarriers(tokens: string[], viewToken: (raw: string) => MergerTokenView): string[] {

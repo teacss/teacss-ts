@@ -76,8 +76,8 @@ describe("semantic merge — precise (default)", () => {
     expect(cn("p:4@hover", "p:8@hover")).toEqual("p:8@hover");
   });
 
-  it("treats condition sets as order-insensitive", () => {
-    expect(cn("p:4@hover@md", "p:8@md@hover")).toEqual("p:8@md@hover");
+  it("keeps reordered condition sequences separate", () => {
+    expect(cn("p:4@>li@+p", "p:8@+p@>li")).toEqual("p:4@>li@+p p:8@+p@>li");
   });
 
   it("uses the declaration prefix as the default conflict group", () => {

@@ -741,6 +741,10 @@ describe("pre-bound cn (preset-standard/merge)", () => {
     expect(cn("box-shadow:inherit!", "inset-shadow:1x", "ring!", "box-shadow:initial!")).toEqual("box-shadow:initial!");
   });
 
+  it("keeps important reset barriers under differently ordered conditions", () => {
+    expect(cn("filter:none!@>li@+p", "blur:2!@+p@>li")).toEqual("filter:none!@>li@+p blur:2!@+p@>li");
+  });
+
   it("keeps valid negative hue rotation and drop-shadow offsets in the filter conflict group", () => {
     expect(cn("filter:none", "hue-rotate:-45")).toEqual("hue-rotate:-45");
     expect(cn("hue-rotate:-45", "hue-rotate:90")).toEqual("hue-rotate:90");
