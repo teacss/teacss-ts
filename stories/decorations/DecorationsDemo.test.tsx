@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { renderToStaticMarkup } from "react-dom/server";
+import { renderDemo } from "../_shared/renderDemo.testUtils";
 import {
   TextDecorationLineDemo,
   TextDecorationSkipBoxDemo,
@@ -29,12 +29,12 @@ function countOccurrences(source: string, needle: string) {
 
 describe("decoration demos", () => {
   it("teaches draft decoration values in the CSS contexts where they apply", () => {
-    const skipBoxHtml = renderToStaticMarkup(<TextDecorationSkipBoxDemo />);
-    const skipInkHtml = renderToStaticMarkup(<TextDecorationSkipInkDemo />);
-    const skipSelfHtml = renderToStaticMarkup(<TextDecorationSkipSelfDemo />);
-    const skipSpacesHtml = renderToStaticMarkup(<TextDecorationSkipSpacesDemo />);
-    const underlinePositionHtml = renderToStaticMarkup(<TextUnderlinePositionDemo />);
-    const emphasisSkipHtml = renderToStaticMarkup(<TextEmphasisSkipDemo />);
+    const skipBoxHtml = renderDemo(TextDecorationSkipBoxDemo);
+    const skipInkHtml = renderDemo(TextDecorationSkipInkDemo);
+    const skipSelfHtml = renderDemo(TextDecorationSkipSelfDemo);
+    const skipSpacesHtml = renderDemo(TextDecorationSkipSpacesDemo);
+    const underlinePositionHtml = renderDemo(TextUnderlinePositionDemo);
+    const emphasisSkipHtml = renderDemo(TextEmphasisSkipDemo);
 
     expect(skipBoxHtml.includes('style="')).toEqual(false);
     expect(skipBoxHtml.includes("d:inline-block m-x:1x p-x:1x")).toEqual(true);
@@ -58,12 +58,12 @@ describe("decoration demos", () => {
   });
 
   it("uses complete text-emphasis shorthand forms and full longhand prefixes", () => {
-    const emphasisHtml = renderToStaticMarkup(<TextEmphasisDemo />);
+    const emphasisHtml = renderDemo(TextEmphasisDemo);
     const emphasisExamples = coreExamples(emphasisHtml);
-    const styleHtml = renderToStaticMarkup(<TextEmphasisStyleDemo />);
-    const colorHtml = renderToStaticMarkup(<TextEmphasisColorDemo />);
-    const positionHtml = renderToStaticMarkup(<TextEmphasisPositionDemo />);
-    const skipHtml = renderToStaticMarkup(<TextEmphasisSkipDemo />);
+    const styleHtml = renderDemo(TextEmphasisStyleDemo);
+    const colorHtml = renderDemo(TextEmphasisColorDemo);
+    const positionHtml = renderDemo(TextEmphasisPositionDemo);
+    const skipHtml = renderDemo(TextEmphasisSkipDemo);
     const allHtml = `${emphasisHtml}${styleHtml}${colorHtml}${positionHtml}${skipHtml}`;
 
     expect(emphasisHtml.includes('lang="ja" class="text-emphasis:filled ')).toEqual(true);
@@ -81,7 +81,7 @@ describe("decoration demos", () => {
   });
 
   it("uses only complete text-stroke shorthand forms", () => {
-    const html = renderToStaticMarkup(<TextStrokeDemo />);
+    const html = renderDemo(TextStrokeDemo);
     const examples = coreExamples(html);
 
     expect(html.includes('class="text-stroke:[1px_currentColor] font-size:[40px]')).toEqual(true);
@@ -93,9 +93,9 @@ describe("decoration demos", () => {
   });
 
   it("uses the fonts taxonomy for decorations core examples", () => {
-    const lineHtml = coreExamples(renderToStaticMarkup(<TextDecorationLineDemo />));
-    const emphasisHtml = coreExamples(renderToStaticMarkup(<TextEmphasisDemo />));
-    const strokeHtml = coreExamples(renderToStaticMarkup(<TextStrokeDemo />));
+    const lineHtml = coreExamples(renderDemo(TextDecorationLineDemo));
+    const emphasisHtml = coreExamples(renderDemo(TextEmphasisDemo));
+    const strokeHtml = coreExamples(renderDemo(TextStrokeDemo));
 
     expect(lineHtml.includes('data-decorations-example-row=""')).toEqual(true);
     expect(lineHtml.includes(">CSS keywords</h4>")).toEqual(true);
@@ -122,8 +122,8 @@ describe("decoration demos", () => {
   });
 
   it("keeps every authored decoration measurement in Core examples and Token reference", () => {
-    const thicknessHtml = renderToStaticMarkup(<TextDecorationThicknessDemo />);
-    const offsetHtml = renderToStaticMarkup(<TextUnderlineOffsetDemo />);
+    const thicknessHtml = renderDemo(TextDecorationThicknessDemo);
+    const offsetHtml = renderDemo(TextUnderlineOffsetDemo);
     const thicknessCore = coreExamples(thicknessHtml);
     const offsetCore = coreExamples(offsetHtml);
     const thicknessReference = thicknessHtml.slice(thicknessHtml.indexOf('data-token-reference="collapsed"'));
@@ -140,10 +140,10 @@ describe("decoration demos", () => {
   });
 
   it("teaches emphasis with Japanese text and a real vertical position comparison", () => {
-    const styleHtml = coreExamples(renderToStaticMarkup(<TextEmphasisStyleDemo />));
-    const colorHtml = coreExamples(renderToStaticMarkup(<TextEmphasisColorDemo />));
-    const positionHtml = coreExamples(renderToStaticMarkup(<TextEmphasisPositionDemo />));
-    const skipHtml = coreExamples(renderToStaticMarkup(<TextEmphasisSkipDemo />));
+    const styleHtml = coreExamples(renderDemo(TextEmphasisStyleDemo));
+    const colorHtml = coreExamples(renderDemo(TextEmphasisColorDemo));
+    const positionHtml = coreExamples(renderDemo(TextEmphasisPositionDemo));
+    const skipHtml = coreExamples(renderDemo(TextEmphasisSkipDemo));
 
     expect(styleHtml.includes('lang="ja"')).toEqual(true);
     expect(colorHtml.includes('lang="ja"')).toEqual(true);
@@ -155,16 +155,16 @@ describe("decoration demos", () => {
   });
 
   it("gives generated decoration keyword samples the context needed to show their effect", () => {
-    const skipSpacesHtml = coreExamples(renderToStaticMarkup(<TextDecorationSkipSpacesDemo />));
+    const skipSpacesHtml = coreExamples(renderDemo(TextDecorationSkipSpacesDemo));
 
     expect(/data-decorations-generated-sample="decoration-skip-spaces:start"[^>]*class="[^"]*decoration-line:underline/.test(skipSpacesHtml)).toEqual(true);
     expect(/data-decorations-generated-sample="decoration-skip-spaces:end"[^>]*class="[^"]*decoration-line:underline/.test(skipSpacesHtml)).toEqual(true);
   });
 
   it("labels every text-stroke page as a non-standard WebKit-prefixed surface", () => {
-    const shorthandHtml = renderToStaticMarkup(<TextStrokeDemo />);
-    const widthHtml = renderToStaticMarkup(<TextStrokeWidthDemo />);
-    const colorHtml = renderToStaticMarkup(<TextStrokeColorDemo />);
+    const shorthandHtml = renderDemo(TextStrokeDemo);
+    const widthHtml = renderDemo(TextStrokeWidthDemo);
+    const colorHtml = renderDemo(TextStrokeColorDemo);
 
     expect(shorthandHtml.includes("non-standard")).toEqual(true);
     expect(shorthandHtml.includes("-webkit-text-stroke")).toEqual(true);
@@ -175,7 +175,7 @@ describe("decoration demos", () => {
   });
 
   it("uses a vertical writing context for combined underline positions", () => {
-    const html = renderToStaticMarkup(<TextUnderlinePositionDemo />);
+    const html = renderDemo(TextUnderlinePositionDemo);
 
     expect(html.includes('style="')).toEqual(false);
     expect(html.includes("underline-position:[under_left] writing-mode:vertical-rl h:[140px]")).toEqual(true);
@@ -184,7 +184,7 @@ describe("decoration demos", () => {
   });
 
   it("uses accurate stroke sample copy", () => {
-    const html = renderToStaticMarkup(<TextStrokeColorDemo />);
+    const html = renderDemo(TextStrokeColorDemo);
 
     expect(html.includes("text-stroke-color:teal-500")).toEqual(true);
     expect(html.includes(">TEAL<")).toEqual(true);

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { renderToStaticMarkup } from "react-dom/server";
+import { renderDemo } from "../_shared/renderDemo.testUtils";
 import {
   OverscrollBehaviorDemo,
   ScrollbarColorDemo,
@@ -34,7 +34,7 @@ function openingTag(html: string, tag: string, dataAttribute: string) {
 describe("ScrollingDemo styling", () => {
   it("keeps ordinary layout in TeaCSS classes and reserves inline style for the CSS variable sample", async () => {
     const source = await Bun.file(new URL("./ScrollingDemo.tsx", import.meta.url)).text();
-    const html = renderToStaticMarkup(<ScrollbarColorDemo />);
+    const html = renderDemo(ScrollbarColorDemo);
 
     expect(countOccurrences(source, " style=")).toEqual(1);
     expect(source.includes("style={sample.customProperties}")).toEqual(true);
@@ -47,7 +47,7 @@ describe("ScrollingDemo styling", () => {
 
 describe("ScrollbarColorDemo", () => {
   it("documents only complete scrollbar-color values", () => {
-    const html = renderToStaticMarkup(<ScrollbarColorDemo />);
+    const html = renderDemo(ScrollbarColorDemo);
 
     expect(countOccurrences(html, 'data-scrollbarcolor-example-row=""')).toEqual(3);
     expect(html.includes(">CSS variable fallback</h4>")).toEqual(true);
@@ -76,7 +76,7 @@ describe("ScrollbarColorDemo", () => {
 
 describe("ScrollMarginDemo", () => {
   it("organizes examples and token references like spacing with separated direction suffixes", () => {
-    const html = renderToStaticMarkup(<ScrollMarginDemo />);
+    const html = renderDemo(ScrollMarginDemo);
 
     expect(html.includes(">All sides</h4>")).toEqual(true);
     expect(html.includes(">Axis pairs</h4>")).toEqual(true);
@@ -98,7 +98,7 @@ describe("ScrollMarginDemo", () => {
 
 describe("ScrollPaddingDemo", () => {
   it("organizes examples and token references like spacing with separated direction suffixes", () => {
-    const html = renderToStaticMarkup(<ScrollPaddingDemo />);
+    const html = renderDemo(ScrollPaddingDemo);
 
     expect(html.includes(">All sides</h4>")).toEqual(true);
     expect(html.includes(">Axis pairs</h4>")).toEqual(true);
@@ -120,7 +120,7 @@ describe("ScrollPaddingDemo", () => {
 
 describe("OverscrollBehaviorDemo", () => {
   it("organizes token references by overscroll CSS property and axis prefix", () => {
-    const html = renderToStaticMarkup(<OverscrollBehaviorDemo />);
+    const html = renderDemo(OverscrollBehaviorDemo);
 
     expect(html.includes("overscroll:contain")).toEqual(true);
     expect(html.includes("overscroll-x:contain")).toEqual(true);
@@ -141,7 +141,7 @@ describe("OverscrollBehaviorDemo", () => {
   });
 
   it("demonstrates chaining with independently scrollable nested containers", () => {
-    const html = renderToStaticMarkup(<OverscrollBehaviorDemo />);
+    const html = renderDemo(OverscrollBehaviorDemo);
     const outer = openingTag(html, "section", "data-overscroll-outer");
     const inner = openingTag(html, "section", "data-overscroll-inner");
 
@@ -160,9 +160,9 @@ describe("OverscrollBehaviorDemo", () => {
 
 describe("scroll snap demos", () => {
   it("uses full scroll-snap property tokens in core examples and token references", () => {
-    const typeHtml = renderToStaticMarkup(<ScrollSnapTypeDemo />);
-    const alignHtml = renderToStaticMarkup(<ScrollSnapAlignDemo />);
-    const stopHtml = renderToStaticMarkup(<ScrollSnapStopDemo />);
+    const typeHtml = renderDemo(ScrollSnapTypeDemo);
+    const alignHtml = renderDemo(ScrollSnapAlignDemo);
+    const stopHtml = renderDemo(ScrollSnapStopDemo);
 
     expect(typeHtml.includes(">Axis keywords</h4>")).toEqual(true);
     expect(typeHtml.includes(">Strict snapping</h4>")).toEqual(true);
@@ -189,7 +189,7 @@ describe("scroll snap demos", () => {
 
 describe("ScrollMarkerGroupDemo", () => {
   it("organizes examples and token references like padding with semantic groups", () => {
-    const html = renderToStaticMarkup(<ScrollMarkerGroupDemo />);
+    const html = renderDemo(ScrollMarkerGroupDemo);
 
     expect(html.includes(">Disabled marker group</h4>")).toEqual(true);
     expect(html.includes(">Generated marker groups</h4>")).toEqual(true);
@@ -208,7 +208,7 @@ describe("ScrollMarkerGroupDemo", () => {
 
 describe("ScrollTargetGroupDemo", () => {
   it("organizes examples and token references like padding with semantic groups", () => {
-    const html = renderToStaticMarkup(<ScrollTargetGroupDemo />);
+    const html = renderDemo(ScrollTargetGroupDemo);
 
     expect(html.includes(">Browser grouping</h4>")).toEqual(true);
     expect(html.includes(">Opt out</h4>")).toEqual(true);
@@ -223,7 +223,7 @@ describe("ScrollTargetGroupDemo", () => {
 
 describe("ScrollTimelineAxisDemo", () => {
   it("connects its constrained inline scroller to a visible named-timeline animation", () => {
-    const html = renderToStaticMarkup(<ScrollTimelineAxisDemo />);
+    const html = renderDemo(ScrollTimelineAxisDemo);
     const scroller = openingTag(html, "section", "data-scroll-timeline-axis-scroller");
     const content = openingTag(html, "div", "data-scroll-timeline-axis-content");
     const target = openingTag(html, "span", "data-scroll-timeline-axis-target");
@@ -248,7 +248,7 @@ describe("ScrollTimelineAxisDemo", () => {
 
 describe("ScrollTimelineNameDemo", () => {
   it("connects a named local block scroller to a visible animation target", () => {
-    const html = renderToStaticMarkup(<ScrollTimelineNameDemo />);
+    const html = renderDemo(ScrollTimelineNameDemo);
     const scroller = openingTag(html, "section", "data-scroll-timeline-scroller");
     const target = openingTag(html, "span", "data-scroll-timeline-target");
 
@@ -268,7 +268,7 @@ describe("ScrollTimelineNameDemo", () => {
 
 describe("TimelineScopeDemo", () => {
   it("uses timeline-scope to connect sibling source and animation target", () => {
-    const html = renderToStaticMarkup(<TimelineScopeDemo />);
+    const html = renderDemo(TimelineScopeDemo);
     const scope = openingTag(html, "section", "data-timeline-scope");
     const target = openingTag(html, "span", "data-timeline-scope-target");
     const scroller = openingTag(html, "section", "data-timeline-scope-scroller");
@@ -289,7 +289,7 @@ describe("TimelineScopeDemo", () => {
 
 describe("view timeline demos", () => {
   it("connects view-timeline-name to an animated subject in a local scroller", () => {
-    const html = renderToStaticMarkup(<ViewTimelineNameDemo />);
+    const html = renderDemo(ViewTimelineNameDemo);
     const scroller = openingTag(html, "section", "data-view-timeline-scroller");
     const subject = openingTag(html, "div", "data-view-timeline-subject");
     const target = openingTag(html, "span", "data-view-timeline-target");
@@ -308,7 +308,7 @@ describe("view timeline demos", () => {
   });
 
   it("connects view-timeline-axis to the same real block-axis animation", () => {
-    const html = renderToStaticMarkup(<ViewTimelineAxisDemo />);
+    const html = renderDemo(ViewTimelineAxisDemo);
     const subject = openingTag(html, "div", "data-view-timeline-subject");
     const target = openingTag(html, "span", "data-view-timeline-target");
 
@@ -320,7 +320,7 @@ describe("view timeline demos", () => {
   });
 
   it("connects view-timeline-inset to the same real view-progress animation", () => {
-    const html = renderToStaticMarkup(<ViewTimelineInsetDemo />);
+    const html = renderDemo(ViewTimelineInsetDemo);
     const subject = openingTag(html, "div", "data-view-timeline-subject");
     const target = openingTag(html, "span", "data-view-timeline-target");
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { renderToStaticMarkup } from "react-dom/server";
+import { renderDemo } from "../_shared/renderDemo.testUtils";
 import { BlockSizeDemo, HeightDemo, InlineSizeDemo, WidthDemo } from "./SizingDemo";
 
 function countOccurrences(source: string, needle: string) {
@@ -19,7 +19,7 @@ function expectNoDeprecatedLogicalSizingAliases(html: string) {
 
 describe("WidthDemo", () => {
   it("organizes examples by width use case with clear token samples", () => {
-    const html = renderToStaticMarkup(<WidthDemo />);
+    const html = renderDemo(WidthDemo);
 
     expect(countOccurrences(html, 'data-sizing-example-row=""')).toEqual(4);
     expect(html.includes(">Preferred width</h4>")).toEqual(true);
@@ -40,7 +40,7 @@ describe("WidthDemo", () => {
   });
 
   it("groups token references by concrete width property", () => {
-    const html = renderToStaticMarkup(<WidthDemo />);
+    const html = renderDemo(WidthDemo);
 
     expect(html.includes('data-reference-subgroup="width"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="min-width"')).toEqual(true);
@@ -50,7 +50,7 @@ describe("WidthDemo", () => {
 
 describe("HeightDemo", () => {
   it("organizes examples by height use case with clear token samples", () => {
-    const html = renderToStaticMarkup(<HeightDemo />);
+    const html = renderDemo(HeightDemo);
 
     expect(countOccurrences(html, 'data-sizing-example-row=""')).toEqual(4);
     expect(html.includes(">Preferred height</h4>")).toEqual(true);
@@ -70,7 +70,7 @@ describe("HeightDemo", () => {
   });
 
   it("groups token references by concrete height property", () => {
-    const html = renderToStaticMarkup(<HeightDemo />);
+    const html = renderDemo(HeightDemo);
 
     expect(html.includes('data-reference-subgroup="height"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="min-height"')).toEqual(true);
@@ -80,7 +80,7 @@ describe("HeightDemo", () => {
 
 describe("InlineSizeDemo", () => {
   it("organizes examples by inline-size use case with clear token samples", () => {
-    const html = renderToStaticMarkup(<InlineSizeDemo />);
+    const html = renderDemo(InlineSizeDemo);
 
     expect(countOccurrences(html, 'data-sizing-example-row=""')).toEqual(4);
     expect(html.includes(">Preferred inline size</h4>")).toEqual(true);
@@ -101,7 +101,7 @@ describe("InlineSizeDemo", () => {
   });
 
   it("groups token references by concrete inline-size property", () => {
-    const html = renderToStaticMarkup(<InlineSizeDemo />);
+    const html = renderDemo(InlineSizeDemo);
 
     expect(html.includes('data-reference-subgroup="inline-size"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="min-inline-size"')).toEqual(true);
@@ -109,7 +109,7 @@ describe("InlineSizeDemo", () => {
   });
 
   it("uses a-size logical tokens in examples and references", () => {
-    const html = renderToStaticMarkup(<InlineSizeDemo />);
+    const html = renderDemo(InlineSizeDemo);
 
     expect(html.includes("a-size:1c")).toEqual(true);
     expect(html.includes("a-size:2c")).toEqual(true);
@@ -123,7 +123,7 @@ describe("InlineSizeDemo", () => {
 
 describe("BlockSizeDemo", () => {
   it("organizes examples by block-size use case with clear token samples", () => {
-    const html = renderToStaticMarkup(<BlockSizeDemo />);
+    const html = renderDemo(BlockSizeDemo);
 
     expect(countOccurrences(html, 'data-sizing-example-row=""')).toEqual(4);
     expect(html.includes(">Preferred block size</h4>")).toEqual(true);
@@ -143,7 +143,7 @@ describe("BlockSizeDemo", () => {
   });
 
   it("groups token references by concrete block-size property", () => {
-    const html = renderToStaticMarkup(<BlockSizeDemo />);
+    const html = renderDemo(BlockSizeDemo);
 
     expect(html.includes('data-reference-subgroup="block-size"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="min-block-size"')).toEqual(true);
@@ -151,7 +151,7 @@ describe("BlockSizeDemo", () => {
   });
 
   it("uses c-size logical tokens in examples and references", () => {
-    const html = renderToStaticMarkup(<BlockSizeDemo />);
+    const html = renderDemo(BlockSizeDemo);
 
     expect(html.includes("c-size:4x")).toEqual(true);
     expect(html.includes("c-size:8x")).toEqual(true);

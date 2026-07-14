@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { renderToStaticMarkup } from "react-dom/server";
+import { renderDemo } from "../_shared/renderDemo.testUtils";
 import {
   BorderColorDemo,
   BorderDemo,
@@ -33,7 +33,7 @@ function explanationFor(html: string, token: string) {
 
 describe("BorderRadiusDemo", () => {
   it("organizes core examples like padding with concrete radius groups", () => {
-    const html = renderToStaticMarkup(<BorderRadiusDemo />);
+    const html = renderDemo(BorderRadiusDemo);
 
     expect(countOccurrences(html, 'data-borderradius-example-row=""')).toEqual(6);
     expect(html.includes(">All corners</h4>")).toEqual(true);
@@ -52,7 +52,7 @@ describe("BorderRadiusDemo", () => {
   });
 
   it("labels token reference subgroups by CSS property while preserving radius token prefix data", () => {
-    const html = renderToStaticMarkup(<BorderRadiusDemo />);
+    const html = renderDemo(BorderRadiusDemo);
 
     expect(html.includes('data-family="theme-tokens"')).toEqual(true);
     expect(html.includes('data-family="supported-forms"')).toEqual(true);
@@ -75,7 +75,7 @@ describe("BorderRadiusDemo", () => {
 
 describe("Border demos", () => {
   it("compares border-image sources with identical border composition", () => {
-    const html = renderToStaticMarkup(<BorderImageSourceDemo />);
+    const html = renderDemo(BorderImageSourceDemo);
 
     expect(html.includes(">border-image-source:[linear-gradient(red,blue)]</h4>")).toEqual(true);
     expect(html.includes(">border-image-source:none</h4>")).toEqual(true);
@@ -84,7 +84,7 @@ describe("Border demos", () => {
   });
 
   it("shows how border-image slice maps a nine-region source with and without fill", () => {
-    const html = renderToStaticMarkup(<BorderImageSliceDemo />);
+    const html = renderDemo(BorderImageSliceDemo);
 
     expect(html.includes(">border-image-slice:30</h4>")).toEqual(true);
     expect(html.includes(">border-image-slice:[30_fill]</h4>")).toEqual(true);
@@ -94,7 +94,7 @@ describe("Border demos", () => {
   });
 
   it("compares border-image widths inside the same border box", () => {
-    const html = renderToStaticMarkup(<BorderImageWidthDemo />);
+    const html = renderDemo(BorderImageWidthDemo);
 
     expect(html.includes(">border-image-width:1</h4>")).toEqual(true);
     expect(html.includes(">border-image-width:[18px]</h4>")).toEqual(true);
@@ -103,7 +103,7 @@ describe("Border demos", () => {
   });
 
   it("compares border-image outset against the unchanged border box", () => {
-    const html = renderToStaticMarkup(<BorderImageOutsetDemo />);
+    const html = renderDemo(BorderImageOutsetDemo);
 
     expect(html.includes(">border-image-outset:0</h4>")).toEqual(true);
     expect(html.includes(">border-image-outset:[7px]</h4>")).toEqual(true);
@@ -112,13 +112,13 @@ describe("Border demos", () => {
   });
 
   it("explains cascade, variable fallback, variable, and bracket forms before keywords or scales", () => {
-    const colorHtml = renderToStaticMarkup(<BorderColorDemo />);
-    const radiusHtml = renderToStaticMarkup(<BorderRadiusDemo />);
-    const sourceHtml = renderToStaticMarkup(<BorderImageSourceDemo />);
-    const widthHtml = renderToStaticMarkup(<BorderImageWidthDemo />);
-    const outsetHtml = renderToStaticMarkup(<BorderImageOutsetDemo />);
-    const imageHtml = renderToStaticMarkup(<BorderImageDemo />);
-    const repeatHtml = renderToStaticMarkup(<BorderRepeatDemo />);
+    const colorHtml = renderDemo(BorderColorDemo);
+    const radiusHtml = renderDemo(BorderRadiusDemo);
+    const sourceHtml = renderDemo(BorderImageSourceDemo);
+    const widthHtml = renderDemo(BorderImageWidthDemo);
+    const outsetHtml = renderDemo(BorderImageOutsetDemo);
+    const imageHtml = renderDemo(BorderImageDemo);
+    const repeatHtml = renderDemo(BorderRepeatDemo);
 
     expect(explanationFor(colorHtml, "border-color:$color|white")).toEqual("Reads border color on all edges from the --color CSS variable with the authored fallback.");
     expect(explanationFor(radiusHtml, "radius:$edgeRadius")).toEqual("Reads the radius on all corners from the --edgeRadius CSS variable.");
@@ -127,7 +127,7 @@ describe("Border demos", () => {
     expect(explanationFor(sourceHtml, "border-image-source:$source")).toEqual("Reads border-image-source from the --source CSS variable.");
     expect(explanationFor(sourceHtml, "border-image-source:[url(star.png)]")).toEqual("Uses the exact bracketed CSS image value for border-image-source.");
     expect(explanationFor(sourceHtml, "border-image-source:initial")).toEqual("Resets border-image-source to the CSS initial value.");
-    expect(explanationFor(renderToStaticMarkup(<BorderImageSliceDemo />), "border-image-slice:[30_fill]")).toEqual("Uses the exact bracketed CSS value for border-image-slice and paints the center region with fill.");
+    expect(explanationFor(renderDemo(BorderImageSliceDemo), "border-image-slice:[30_fill]")).toEqual("Uses the exact bracketed CSS value for border-image-slice and paints the center region with fill.");
     expect(explanationFor(widthHtml, "border-image-width:$width")).toEqual("Reads border-image-width from the --width CSS variable.");
     expect(explanationFor(widthHtml, "border-image-width:[10px]")).toEqual("Uses the exact bracketed CSS value for border-image-width.");
     expect(explanationFor(outsetHtml, "border-image-outset:$outset")).toEqual("Reads border-image-outset from the --outset CSS variable.");
@@ -139,10 +139,10 @@ describe("Border demos", () => {
   });
 
   it("keeps border-image fixture geometry in TeaCSS classes and inline styles only for dynamic assets", () => {
-    const sourceHtml = renderToStaticMarkup(<BorderImageSourceDemo />);
-    const sliceHtml = renderToStaticMarkup(<BorderImageSliceDemo />);
-    const widthHtml = renderToStaticMarkup(<BorderImageWidthDemo />);
-    const outsetHtml = renderToStaticMarkup(<BorderImageOutsetDemo />);
+    const sourceHtml = renderDemo(BorderImageSourceDemo);
+    const sliceHtml = renderDemo(BorderImageSliceDemo);
+    const widthHtml = renderDemo(BorderImageWidthDemo);
+    const outsetHtml = renderDemo(BorderImageOutsetDemo);
 
     expect(sourceHtml.includes("box-sizing:border-box d:grid place-items:center p-y:[10px] p-x:[14px]")).toEqual(true);
     expect(sourceHtml.includes("w:[240px] h:[104px] border-width:14 border-style:solid")).toEqual(true);
@@ -161,7 +161,7 @@ describe("Border demos", () => {
   });
 
   it("organizes border core examples like outlines with concrete groups", () => {
-    const html = renderToStaticMarkup(<BorderDemo />);
+    const html = renderDemo(BorderDemo);
 
     expect(countOccurrences(html, 'data-border-example-row=""')).toEqual(5);
     expect(html.includes(">Default border</h4>")).toEqual(true);
@@ -179,7 +179,7 @@ describe("Border demos", () => {
   });
 
   it("uses a discrete nine-slice source so border-image repeat modes remain comparable", () => {
-    const html = renderToStaticMarkup(<BorderRepeatDemo />);
+    const html = renderDemo(BorderRepeatDemo);
 
     expect(countOccurrences(html, 'data-border-repeat-fixture="discrete-nine-slice"')).toEqual(4);
     expect(countOccurrences(html, 'data-dynamic-asset-style=""')).toEqual(4);
@@ -195,9 +195,9 @@ describe("Border demos", () => {
   });
 
   it("keeps border longhand examples visible with explicit border composition", () => {
-    const widthHtml = renderToStaticMarkup(<BorderWidthDemo />);
-    const styleHtml = renderToStaticMarkup(<BorderStyleDemo />);
-    const colorHtml = renderToStaticMarkup(<BorderColorDemo />);
+    const widthHtml = renderDemo(BorderWidthDemo);
+    const styleHtml = renderDemo(BorderStyleDemo);
+    const colorHtml = renderDemo(BorderColorDemo);
 
     expect(widthHtml.includes("border border-width:1")).toEqual(true);
     expect(widthHtml.includes("border border-width:$lineWidth|3px")).toEqual(true);
@@ -207,7 +207,7 @@ describe("Border demos", () => {
   });
 
   it("organizes border-color core examples like background-color with directional border forms", () => {
-    const html = renderToStaticMarkup(<BorderColorDemo />);
+    const html = renderDemo(BorderColorDemo);
 
     expect(countOccurrences(html, 'data-bordercolor-example-row=""')).toEqual(7);
     expect(html.includes(">Theme palette</h4>")).toEqual(true);
@@ -228,10 +228,10 @@ describe("Border demos", () => {
   });
 
   it("labels border token reference subgroups by CSS property", () => {
-    const borderHtml = renderToStaticMarkup(<BorderDemo />);
-    const widthHtml = renderToStaticMarkup(<BorderWidthDemo />);
-    const styleHtml = renderToStaticMarkup(<BorderStyleDemo />);
-    const colorHtml = renderToStaticMarkup(<BorderColorDemo />);
+    const borderHtml = renderDemo(BorderDemo);
+    const widthHtml = renderDemo(BorderWidthDemo);
+    const styleHtml = renderDemo(BorderStyleDemo);
+    const colorHtml = renderDemo(BorderColorDemo);
 
     expect(borderHtml.includes('data-reference-subgroup="border"')).toEqual(true);
     expect(borderHtml.includes('data-reference-subgroup="border-left + border-right"')).toEqual(true);
@@ -268,7 +268,7 @@ describe("Border demos", () => {
   });
 
   it("formats border-color token reference like background-color while keeping directional forms", () => {
-    const html = renderToStaticMarkup(<BorderColorDemo />);
+    const html = renderDemo(BorderColorDemo);
 
     expect(html.includes('data-bordercolor-token-reference=""')).toEqual(false);
     expect(html.includes('data-family="gray"')).toEqual(true);
@@ -291,8 +291,8 @@ describe("Border demos", () => {
   });
 
   it("describes color global keywords for the property being documented", () => {
-    const borderHtml = renderToStaticMarkup(<BorderColorDemo />);
-    const outlineHtml = renderToStaticMarkup(<OutlineColorDemo />);
+    const borderHtml = renderDemo(BorderColorDemo);
+    const outlineHtml = renderDemo(OutlineColorDemo);
 
     expect(borderHtml.includes("Uses the parent element&#x27;s border-color value.")).toEqual(true);
     expect(outlineHtml.includes("Uses the parent element&#x27;s outline-color value.")).toEqual(true);
@@ -302,7 +302,7 @@ describe("Border demos", () => {
 
 describe("Corner demos", () => {
   it("organizes corner core examples like spacing with concrete groups", () => {
-    const html = renderToStaticMarkup(<CornerDemo />);
+    const html = renderDemo(CornerDemo);
 
     expect(countOccurrences(html, 'data-corner-example-row=""')).toEqual(6);
     expect(html.includes(">All corners</h4>")).toEqual(true);
@@ -326,7 +326,7 @@ describe("Corner demos", () => {
   });
 
   it("organizes corner-shape core examples like spacing with concrete groups", () => {
-    const html = renderToStaticMarkup(<CornerShapeDemo />);
+    const html = renderDemo(CornerShapeDemo);
 
     expect(countOccurrences(html, 'data-cornershape-example-row=""')).toEqual(6);
     expect(html.includes(">All corners</h4>")).toEqual(true);
@@ -341,8 +341,8 @@ describe("Corner demos", () => {
   });
 
   it("uses radius-style corner aliases in authored examples", () => {
-    const cornerHtml = renderToStaticMarkup(<CornerDemo />);
-    const shapeHtml = renderToStaticMarkup(<CornerShapeDemo />);
+    const cornerHtml = renderDemo(CornerDemo);
+    const shapeHtml = renderDemo(CornerShapeDemo);
 
     expect(cornerHtml.includes("corner-t:[10px_26px_scoop_notch]")).toEqual(true);
     expect(cornerHtml.includes("corner-top:[10px_26px_scoop_notch]")).toEqual(false);
@@ -355,7 +355,7 @@ describe("Corner demos", () => {
 
 describe("Outline demos", () => {
   it("organizes outline core examples like spacing with concrete groups", () => {
-    const html = renderToStaticMarkup(<OutlineDemo />);
+    const html = renderDemo(OutlineDemo);
 
     expect(countOccurrences(html, 'data-outline-example-row=""')).toEqual(4);
     expect(html.includes(">Default outline</h4>")).toEqual(true);
@@ -369,10 +369,10 @@ describe("Outline demos", () => {
   });
 
   it("keeps outline longhand examples visible with explicit outline composition", () => {
-    const widthHtml = renderToStaticMarkup(<OutlineWidthDemo />);
-    const styleHtml = renderToStaticMarkup(<OutlineStyleDemo />);
-    const colorHtml = renderToStaticMarkup(<OutlineColorDemo />);
-    const offsetHtml = renderToStaticMarkup(<OutlineOffsetDemo />);
+    const widthHtml = renderDemo(OutlineWidthDemo);
+    const styleHtml = renderDemo(OutlineStyleDemo);
+    const colorHtml = renderDemo(OutlineColorDemo);
+    const offsetHtml = renderDemo(OutlineOffsetDemo);
 
     expect(widthHtml.includes("outline outline-width:1")).toEqual(true);
     expect(widthHtml.includes("outline outline-width:$outlineWidth|3px")).toEqual(true);
@@ -383,11 +383,11 @@ describe("Outline demos", () => {
   });
 
   it("labels outline token reference subgroups by CSS property", () => {
-    const outlineHtml = renderToStaticMarkup(<OutlineDemo />);
-    const widthHtml = renderToStaticMarkup(<OutlineWidthDemo />);
-    const styleHtml = renderToStaticMarkup(<OutlineStyleDemo />);
-    const colorHtml = renderToStaticMarkup(<OutlineColorDemo />);
-    const offsetHtml = renderToStaticMarkup(<OutlineOffsetDemo />);
+    const outlineHtml = renderDemo(OutlineDemo);
+    const widthHtml = renderDemo(OutlineWidthDemo);
+    const styleHtml = renderDemo(OutlineStyleDemo);
+    const colorHtml = renderDemo(OutlineColorDemo);
+    const offsetHtml = renderDemo(OutlineOffsetDemo);
 
     expect(outlineHtml.includes('data-reference-subgroup="outline"')).toEqual(true);
     expect(outlineHtml.includes(">outline</p>")).toEqual(true);
@@ -419,7 +419,7 @@ describe("Outline demos", () => {
   });
 
   it("formats outline-color token reference like background-color", () => {
-    const html = renderToStaticMarkup(<OutlineColorDemo />);
+    const html = renderDemo(OutlineColorDemo);
 
     expect(html.includes('data-outlinecolor-token-reference=""')).toEqual(false);
     expect(html.includes('data-family="gray"')).toEqual(true);

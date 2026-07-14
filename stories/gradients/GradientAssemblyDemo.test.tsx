@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { renderToStaticMarkup } from "react-dom/server";
+import { renderDemo } from "../_shared/renderDemo.testUtils";
 import { BackgroundGradientDemo, BorderGradientDemo, CommonGradientDemo, MaskGradientDemo } from "./GradientAssemblyDemo";
 
 function countOccurrences(source: string, needle: string) {
@@ -8,7 +8,7 @@ function countOccurrences(source: string, needle: string) {
 
 describe("Gradient assembly demos", () => {
   it("renders shared gradient components and indexed stops in their own page", () => {
-    const html = renderToStaticMarkup(<CommonGradientDemo />);
+    const html = renderDemo(CommonGradientDemo);
 
     expect(countOccurrences(html, 'data-common-gradient-example-row=""')).toEqual(2);
     expect(html.includes(">common-gradient</h2>")).toEqual(true);
@@ -56,7 +56,7 @@ describe("Gradient assembly demos", () => {
   });
 
   it("renders the background-gradient page with canonical examples and token reference groups", () => {
-    const html = renderToStaticMarkup(<BackgroundGradientDemo />);
+    const html = renderDemo(BackgroundGradientDemo);
 
     expect(countOccurrences(html, 'data-background-gradient-example-row=""')).toEqual(3);
     expect(html.includes(">background-gradient</h2>")).toEqual(true);
@@ -98,16 +98,11 @@ describe("Gradient assembly demos", () => {
     expect(html.includes("g-5-position:50% bg-g-5-position:100%")).toEqual(true);
     expect(html.includes("g-5-angle:0deg bg-g-5-angle:180deg")).toEqual(true);
     expect(html.includes("bg-g:linear g-1-color:teal-500 g-5-color:amber-400 g-5-position:50% bg-g-5:none g-9-color:pink-600")).toEqual(true);
-  });
-
-  it("gives the transparent repeating radial example a contrasting base color", () => {
-    const html = renderToStaticMarkup(<BackgroundGradientDemo />);
-
     expect(html.includes("bg-g:repeating-radial bg-color:slate-950 g-shape:[circle_closest-side] g-at:[50%_75%] g-1-color:white g-9-color:transparent g-9-position:52%")).toEqual(true);
   });
 
   it("renders the border-gradient page with scoped overrides and slice-aware examples", () => {
-    const html = renderToStaticMarkup(<BorderGradientDemo />);
+    const html = renderDemo(BorderGradientDemo);
 
     expect(countOccurrences(html, 'data-border-gradient-example-row=""')).toEqual(3);
     expect(html.includes(">border-gradient</h2>")).toEqual(true);
@@ -137,10 +132,11 @@ describe("Gradient assembly demos", () => {
     expect(html.includes("border-g:linear g-angle:0deg border-g-angle:45deg g-in:oklab border-g-in:oklch-longer")).toEqual(true);
     expect(html.includes('data-token="border-linear"')).toEqual(false);
     expect(html.includes('aria-label="border-from:')).toEqual(false);
+    expect(html.includes("border-g:repeating-radial g-shape:[circle_closest-side] g-at:[50%_75%] g-1-color:white g-9-color:slate-950 g-9-position:52%")).toEqual(true);
   });
 
   it("renders the fixed-family mask-gradient page after border-gradient", () => {
-    const html = renderToStaticMarkup(<MaskGradientDemo />);
+    const html = renderDemo(MaskGradientDemo);
 
     expect(countOccurrences(html, 'data-mask-gradient-example-row=""')).toEqual(8);
     expect(html.includes(">mask-gradient</h2>")).toEqual(true);
@@ -214,11 +210,5 @@ describe("Gradient assembly demos", () => {
     expect(html.includes("mask-image:[radial-gradient(circle,black,transparent)]")).toEqual(true);
     expect(html.includes('data-token="mask-g:repeating-linear"')).toEqual(false);
     expect(html.includes("mask-g-linear-0-color:")).toEqual(false);
-  });
-
-  it("uses opaque contrasting stops for the border repeating radial example", () => {
-    const html = renderToStaticMarkup(<BorderGradientDemo />);
-
-    expect(html.includes("border-g:repeating-radial g-shape:[circle_closest-side] g-at:[50%_75%] g-1-color:white g-9-color:slate-950 g-9-position:52%")).toEqual(true);
   });
 });

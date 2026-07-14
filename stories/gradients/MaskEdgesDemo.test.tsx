@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { renderToStaticMarkup } from "react-dom/server";
+import { renderDemo } from "../_shared/renderDemo.testUtils";
 import { MaskEdgesDemo } from "./MaskEdgesDemo";
 
 function fragmentBetween(html: string, startMarker: string, endMarker: string) {
@@ -11,7 +11,7 @@ function fragmentBetween(html: string, startMarker: string, endMarker: string) {
 
 describe("Mask edge demo", () => {
   it("publishes binary indexed edge stops", () => {
-    const html = renderToStaticMarkup(<MaskEdgesDemo />);
+    const html = renderDemo(MaskEdgesDemo);
     expect(html.includes("mask-t-1-color:black")).toEqual(true);
     expect(html.includes("mask-x-9-position:80%")).toEqual(true);
     expect(html.includes("mask-y-9-color:black")).toEqual(true);
@@ -21,7 +21,7 @@ describe("Mask edge demo", () => {
   });
 
   it("explains edge directions, binary stops, and mirrored axis recipes", () => {
-    const html = renderToStaticMarkup(<MaskEdgesDemo />);
+    const html = renderDemo(MaskEdgesDemo);
     const axisCoreRow = fragmentBetween(html, "Mirror one field · x / y", "Move the fade band · 1 / 9");
     const axisColorReference = fragmentBetween(html, 'data-reference-subgroup="axis-edge-colors"', 'data-reference-subgroup="axis-edge-positions"');
     expect(html.includes("mask-edges is the Storybook family name, not a utility token")).toEqual(true);
@@ -40,7 +40,7 @@ describe("Mask edge demo", () => {
   });
 
   it("maps the token anatomy and representative value forms", () => {
-    const html = renderToStaticMarkup(<MaskEdgesDemo />);
+    const html = renderDemo(MaskEdgesDemo);
     expect(html.includes('data-mask-edge-anatomy=""')).toEqual(true);
     expect(html.includes("Direction map")).toEqual(true);
     expect(html.includes("t top · r right · b bottom · l left · x left + right · y top + bottom")).toEqual(true);

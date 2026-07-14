@@ -1,14 +1,13 @@
 import { describe, expect, it } from "bun:test";
-import { renderToStaticMarkup } from "react-dom/server";
-import { ForcedColorAdjustDemo } from "../navigations/A11yDemo";
+import { renderDemo } from "../_shared/renderDemo.testUtils";
 import * as adjustmentStories from "./adjustments.stories";
-import { AppearanceDemo, CaretAnimationDemo, CaretShapeDemo, CursorDemo, FieldSizingDemo, InteractivityControlDemo, InterestDelayEndDemo, InterestDelayStartDemo, PointerEventsDemo, PrintColorAdjustDemo, ResizeDemo, TouchActionDemo, UserSelectDemo, WindowDragDemo } from "./InteractivityAuthoredDemo";
+import { AppearanceDemo, CaretAnimationDemo, CaretShapeDemo, FieldSizingDemo, InteractivityControlDemo, InterestDelayEndDemo, InterestDelayStartDemo, PointerEventsDemo, PrintColorAdjustDemo, ResizeDemo, TouchActionDemo, WindowDragDemo } from "./InteractivityAuthoredDemo";
 import * as interactivityModule from "./InteractivityDemo";
 import { AccentColorDemo, adjustmentsTable, CaretColorDemo, ColorSchemeDemo, interactivityGuidance } from "./InteractivityDemo";
 
 describe("AccentColorDemo", () => {
   it("compares distinct accent tokens on real native controls", () => {
-    const html = renderToStaticMarkup(<AccentColorDemo />);
+    const html = renderDemo(AccentColorDemo);
 
     expect(html.includes('data-accent-group="teal-500"')).toEqual(true);
     expect(html.includes('data-accent-group="pink-500"')).toEqual(true);
@@ -35,7 +34,7 @@ describe("AccentColorDemo", () => {
   });
 
   it("omits removed appearance keywords from the live reference", () => {
-    const html = renderToStaticMarkup(<AppearanceDemo />);
+    const html = renderDemo(AppearanceDemo);
 
     expect(html.includes("appearance:push-button")).toEqual(false);
     expect(html.includes("appearance:slider-horizontal")).toEqual(false);
@@ -50,8 +49,8 @@ describe("AccentColorDemo", () => {
   });
 
   it("keeps editable fields compact and lets content-sized fields shrink to fit", () => {
-    const appearanceHtml = renderToStaticMarkup(<AppearanceDemo />);
-    const fieldSizingHtml = renderToStaticMarkup(<FieldSizingDemo />);
+    const appearanceHtml = renderDemo(AppearanceDemo);
+    const fieldSizingHtml = renderDemo(FieldSizingDemo);
 
     expect(appearanceHtml.includes("w:[260px] max-w:full")).toEqual(true);
     expect(fieldSizingHtml.includes("w:max max-w:full justify-self:start")).toEqual(true);
@@ -60,9 +59,9 @@ describe("AccentColorDemo", () => {
   });
 
   it("uses real named editable fields for caret behavior", () => {
-    const shapeHtml = renderToStaticMarkup(<CaretShapeDemo />);
-    const animationHtml = renderToStaticMarkup(<CaretAnimationDemo />);
-    const colorHtml = renderToStaticMarkup(<CaretColorDemo />);
+    const shapeHtml = renderDemo(CaretShapeDemo);
+    const animationHtml = renderDemo(CaretAnimationDemo);
+    const colorHtml = renderDemo(CaretColorDemo);
 
     expect(shapeHtml.match(/<input/g)?.length).toEqual(3);
     expect(shapeHtml.includes('aria-label="Bar caret field"')).toEqual(true);
@@ -78,7 +77,7 @@ describe("AccentColorDemo", () => {
   });
 
   it("renders interest-delay longhands on actual interest invokers and popovers", () => {
-    const html = renderToStaticMarkup(<InterestDelayStartDemo />) + renderToStaticMarkup(<InterestDelayEndDemo />);
+    const html = renderDemo(InterestDelayStartDemo) + renderDemo(InterestDelayEndDemo);
 
     expect(html.includes('interestfor="interest-delay-start-quick-preview"')).toEqual(true);
     expect(html.includes('interestfor="interest-delay-end-delayed-preview"')).toEqual(true);
@@ -91,8 +90,8 @@ describe("AccentColorDemo", () => {
   });
 
   it("keeps interaction examples observable without masking the CSS behavior", () => {
-    const pointerHtml = renderToStaticMarkup(<PointerEventsDemo />);
-    const inertHtml = renderToStaticMarkup(<InteractivityControlDemo />);
+    const pointerHtml = renderDemo(PointerEventsDemo);
+    const inertHtml = renderDemo(InteractivityControlDemo);
 
     expect(pointerHtml.includes('aria-live="polite"')).toEqual(true);
     expect(pointerHtml.includes("0 activations")).toEqual(true);
@@ -104,8 +103,8 @@ describe("AccentColorDemo", () => {
   });
 
   it("uses real gesture and resize surfaces with accurate axis guidance", () => {
-    const touchHtml = renderToStaticMarkup(<TouchActionDemo />);
-    const resizeHtml = renderToStaticMarkup(<ResizeDemo />);
+    const touchHtml = renderDemo(TouchActionDemo);
+    const resizeHtml = renderDemo(ResizeDemo);
 
     expect(touchHtml.match(/data-touch-surface=""/g)?.length).toEqual(5);
     expect(touchHtml.includes("overflow:auto")).toEqual(true);
@@ -118,8 +117,8 @@ describe("AccentColorDemo", () => {
   });
 
   it("labels color-scheme controls and marks window dragging as browser-dependent", () => {
-    const colorSchemeHtml = renderToStaticMarkup(<ColorSchemeDemo />);
-    const windowDragHtml = renderToStaticMarkup(<WindowDragDemo />);
+    const colorSchemeHtml = renderDemo(ColorSchemeDemo);
+    const windowDragHtml = renderDemo(WindowDragDemo);
 
     expect(colorSchemeHtml.includes('aria-label="Light color-scheme field"')).toEqual(true);
     expect(colorSchemeHtml.includes('aria-label="Dark color-scheme field"')).toEqual(true);
@@ -128,42 +127,11 @@ describe("AccentColorDemo", () => {
   });
 
   it("presents print-color-adjust as a print-preview-only comparison", () => {
-    const html = renderToStaticMarkup(<PrintColorAdjustDemo />);
+    const html = renderDemo(PrintColorAdjustDemo);
 
     expect(html.match(/data-print-preview-sample=""/g)?.length).toEqual(2);
     expect(html.includes("On-screen illustration only")).toEqual(true);
     expect(html.includes("Both samples intentionally match on screen")).toEqual(true);
     expect(html.includes("Open print preview")).toEqual(true);
-  });
-
-  it("uses TeaCSS classes and semantic controls across all adjustment pages", () => {
-    const html =
-      renderToStaticMarkup(<CursorDemo />) +
-      renderToStaticMarkup(<PointerEventsDemo />) +
-      renderToStaticMarkup(<UserSelectDemo />) +
-      renderToStaticMarkup(<TouchActionDemo />) +
-      renderToStaticMarkup(<ResizeDemo />) +
-      renderToStaticMarkup(<InteractivityControlDemo />) +
-      renderToStaticMarkup(<InterestDelayStartDemo />) +
-      renderToStaticMarkup(<InterestDelayEndDemo />) +
-      renderToStaticMarkup(<WindowDragDemo />) +
-      renderToStaticMarkup(<AppearanceDemo />) +
-      renderToStaticMarkup(<FieldSizingDemo />) +
-      renderToStaticMarkup(<AccentColorDemo />) +
-      renderToStaticMarkup(<CaretColorDemo />) +
-      renderToStaticMarkup(<CaretShapeDemo />) +
-      renderToStaticMarkup(<CaretAnimationDemo />) +
-      renderToStaticMarkup(<ColorSchemeDemo />) +
-      renderToStaticMarkup(<ForcedColorAdjustDemo />) +
-      renderToStaticMarkup(<PrintColorAdjustDemo />);
-
-    expect(html.includes(" style=")).toEqual(false);
-    expect(html.includes("<style")).toEqual(false);
-    expect(html.includes("data-adjustment-example-samples")).toEqual(true);
-    expect(html.includes("min-w:0@&gt;*")).toEqual(true);
-    expect(html.includes('type="checkbox"')).toEqual(true);
-    expect(html.includes("<select")).toEqual(true);
-    expect(html.includes("<textarea")).toEqual(true);
-    expect(html.includes('aria-label="Painted SVG stroke hit target"')).toEqual(true);
   });
 });

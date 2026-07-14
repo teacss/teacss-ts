@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { renderToStaticMarkup } from "react-dom/server";
+import { renderDemo } from "../_shared/renderDemo.testUtils";
 import { BackgroundAttachmentDemo, BackgroundClipDemo, BackgroundColorDemo, BackgroundImageDemo, BackgroundOriginDemo, BackgroundPositionDemo, BackgroundRepeatDemo, BackgroundSizeDemo } from "./BackgroundsDemo";
 
 function countOccurrences(source: string, needle: string) {
@@ -16,7 +16,7 @@ function countClassTokens(className: string, prefix: string) {
 
 describe("Background demos", () => {
   it("uses one non-square intrinsic SVG fixture for position comparisons", () => {
-    const html = renderToStaticMarkup(<BackgroundPositionDemo />);
+    const html = renderDemo(BackgroundPositionDemo);
 
     expect(countOccurrences(html, 'data-background-fixture="intrinsic-asymmetric"')).toEqual(14);
     expect(countOccurrences(html, 'data-dynamic-asset-style=""')).toEqual(14);
@@ -26,7 +26,7 @@ describe("Background demos", () => {
   });
 
   it("uses the same intrinsic SVG fixture for sizing keywords, full, and a two-value comparison", () => {
-    const html = renderToStaticMarkup(<BackgroundSizeDemo />);
+    const html = renderDemo(BackgroundSizeDemo);
 
     expect(countOccurrences(html, 'data-background-fixture="intrinsic-asymmetric"')).toEqual(5);
     expect(html.includes("bg-size:auto")).toEqual(true);
@@ -41,7 +41,7 @@ describe("Background demos", () => {
   });
 
   it("does not mask background-color utilities with duplicate inline colors", () => {
-    const html = renderToStaticMarkup(<BackgroundColorDemo />);
+    const html = renderDemo(BackgroundColorDemo);
 
     expect(/style="[^"]*background-color:red/.test(html)).toEqual(false);
     expect(/style="[^"]*background-color:rgb\(0,0,0\)/.test(html)).toEqual(false);
@@ -50,8 +50,8 @@ describe("Background demos", () => {
   });
 
   it("does not let shared swatch utilities override the property-specific sample", () => {
-    const colorHtml = renderToStaticMarkup(<BackgroundColorDemo />);
-    const clipHtml = renderToStaticMarkup(<BackgroundClipDemo />);
+    const colorHtml = renderDemo(BackgroundColorDemo);
+    const clipHtml = renderDemo(BackgroundClipDemo);
     const variableFallbackClassName = sampleClassNameFor(colorHtml, "bg-color:$surface|white");
     const currentColorClassName = sampleClassNameFor(colorHtml, "bg-color:current");
     const textClipClassName = sampleClassNameFor(clipHtml, "bg-clip:text");
@@ -66,7 +66,7 @@ describe("Background demos", () => {
   });
 
   it("lists every generated background-color input form exactly once", () => {
-    const html = renderToStaticMarkup(<BackgroundColorDemo />);
+    const html = renderDemo(BackgroundColorDemo);
 
     expect(countOccurrences(html, 'data-token="bg-color:rgb(0,0,0)"')).toEqual(1);
     expect(countOccurrences(html, 'data-token="bg-color:[lab(50%_40_59.5)]"')).toEqual(1);
@@ -80,7 +80,7 @@ describe("Background demos", () => {
   });
 
   it("authors static attachment sample content with TeaCSS classes", () => {
-    const html = renderToStaticMarkup(<BackgroundAttachmentDemo />);
+    const html = renderDemo(BackgroundAttachmentDemo);
 
     expect(countOccurrences(html, 'class="h:[240px] p:2x"')).toEqual(3);
     expect(html.includes("w:[260px] h:[96px] text-color:white overflow-y:auto bg-size:[260px_auto]")).toEqual(true);
@@ -88,9 +88,7 @@ describe("Background demos", () => {
   });
 
   it("keeps static sample presentation in TeaCSS classes and only dynamic image assets inline", () => {
-    const html = [<BackgroundColorDemo key="color" />, <BackgroundRepeatDemo key="repeat" />, <BackgroundPositionDemo key="position" />, <BackgroundSizeDemo key="size" />, <BackgroundClipDemo key="clip" />, <BackgroundOriginDemo key="origin" />, <BackgroundAttachmentDemo key="attachment" />]
-      .map((demo) => renderToStaticMarkup(demo))
-      .join("");
+    const html = [BackgroundColorDemo, BackgroundRepeatDemo, BackgroundPositionDemo, BackgroundSizeDemo, BackgroundClipDemo, BackgroundOriginDemo, BackgroundAttachmentDemo].map(renderDemo).join("");
     const inlineStyles = Array.from(html.matchAll(/ style="([^"]+)"/g), (match) => match[1]);
 
     expect(inlineStyles.length > 0).toEqual(true);
@@ -103,9 +101,7 @@ describe("Background demos", () => {
   });
 
   it("uses generated dynamic reference rows instead of hand-authored $value duplicates", () => {
-    const html = [<BackgroundRepeatDemo key="repeat" />, <BackgroundPositionDemo key="position" />, <BackgroundSizeDemo key="size" />, <BackgroundClipDemo key="clip" />, <BackgroundOriginDemo key="origin" />, <BackgroundImageDemo key="image" />, <BackgroundAttachmentDemo key="attachment" />]
-      .map((demo) => renderToStaticMarkup(demo))
-      .join("");
+    const html = [BackgroundRepeatDemo, BackgroundPositionDemo, BackgroundSizeDemo, BackgroundClipDemo, BackgroundOriginDemo, BackgroundImageDemo, BackgroundAttachmentDemo].map(renderDemo).join("");
 
     expect(html.includes("bg-repeat:$repeat")).toEqual(true);
     expect(html.includes("bg-position:$position")).toEqual(true);
@@ -119,7 +115,7 @@ describe("Background demos", () => {
   });
 
   it("keeps background-repeat aliases out of core examples", () => {
-    const html = renderToStaticMarkup(<BackgroundRepeatDemo />);
+    const html = renderDemo(BackgroundRepeatDemo);
     const examples = html.slice(0, html.indexOf('data-token-reference="collapsed"'));
 
     expect(examples.includes("bg-repeat:both")).toEqual(false);

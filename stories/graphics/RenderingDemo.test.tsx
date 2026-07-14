@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { renderToStaticMarkup } from "react-dom/server";
+import { renderDemo } from "../_shared/renderDemo.testUtils";
 import { DynamicRangeLimitDemo, ImageOrientationDemo, ImageRenderingDemo, ImageResolutionDemo, TextRenderingDemo, ViewTransitionNameDemo, WillChangeDemo } from "./RenderingDemo";
 
 function referenceGroup(html: string, group: string) {
@@ -11,7 +11,7 @@ function referenceGroup(html: string, group: string) {
 
 describe("Rendering demo presentation", () => {
   it("keeps only sample asset data inline", () => {
-    const html = renderToStaticMarkup(<ImageRenderingDemo />) + renderToStaticMarkup(<ImageResolutionDemo />) + renderToStaticMarkup(<TextRenderingDemo />) + renderToStaticMarkup(<WillChangeDemo />);
+    const html = renderDemo(ImageRenderingDemo) + renderDemo(ImageResolutionDemo) + renderDemo(TextRenderingDemo) + renderDemo(WillChangeDemo);
     const inlineStyleCount = html.match(/ style=/g)?.length ?? 0;
     const assetStyleCount = html.match(/data-rendering-asset=""/g)?.length ?? 0;
 
@@ -25,7 +25,7 @@ describe("Rendering demo presentation", () => {
 
 describe("DynamicRangeLimitDemo", () => {
   it("keeps authored HDR comparisons and every directly named value in Token reference", () => {
-    const html = renderToStaticMarkup(<DynamicRangeLimitDemo />);
+    const html = renderDemo(DynamicRangeLimitDemo);
 
     expect(html.includes('class="dynamic-range-limit:standard ')).toEqual(true);
     expect(html.includes('class="dynamic-range-limit:constrained ')).toEqual(true);
@@ -46,8 +46,8 @@ describe("DynamicRangeLimitDemo", () => {
 
 describe("canonical rendering values", () => {
   it("uses a real raster asset for image interpolation and resolution samples", () => {
-    const renderingHtml = renderToStaticMarkup(<ImageRenderingDemo />);
-    const resolutionHtml = renderToStaticMarkup(<ImageResolutionDemo />);
+    const renderingHtml = renderDemo(ImageRenderingDemo);
+    const resolutionHtml = renderDemo(ImageResolutionDemo);
 
     expect(renderingHtml.includes("data:image/png;base64,")).toEqual(true);
     expect(resolutionHtml.includes("data:image/png;base64,")).toEqual(true);
@@ -62,8 +62,8 @@ describe("canonical rendering values", () => {
   });
 
   it("keeps will-change and text-rendering on canonical CSS values", () => {
-    const willChangeHtml = renderToStaticMarkup(<WillChangeDemo />);
-    const textHtml = renderToStaticMarkup(<TextRenderingDemo />);
+    const willChangeHtml = renderDemo(WillChangeDemo);
+    const textHtml = renderDemo(TextRenderingDemo);
 
     expect(willChangeHtml.includes("will-change:scroll-position")).toEqual(true);
     expect(willChangeHtml.includes("will-change:[transform,opacity]")).toEqual(true);
@@ -81,7 +81,7 @@ describe("canonical rendering values", () => {
   });
 
   it("documents current image-orientation metadata and deprecated manual forms on content images", () => {
-    const html = renderToStaticMarkup(<ImageOrientationDemo />);
+    const html = renderDemo(ImageOrientationDemo);
 
     expect(html.match(/<img /g)?.length).toEqual(5);
     expect(html.includes("image-orientation:from-image")).toEqual(true);
@@ -99,7 +99,7 @@ describe("canonical rendering values", () => {
   });
 
   it("describes raster density direction and gates base and snap support separately", () => {
-    const html = renderToStaticMarkup(<ImageResolutionDemo />);
+    const html = renderDemo(ImageResolutionDemo);
 
     expect(html.includes("Uses two image pixels per CSS px (192dpi)")).toEqual(true);
     expect(html.includes("2× source density")).toEqual(true);
@@ -110,7 +110,7 @@ describe("canonical rendering values", () => {
 
 describe("ViewTransitionNameDemo", () => {
   it("uses real View Transition controls for both root and independently named captures", () => {
-    const html = renderToStaticMarkup(<ViewTransitionNameDemo />);
+    const html = renderDemo(ViewTransitionNameDemo);
 
     expect(html.match(/data-view-transition-name-sample=""/g)?.length).toEqual(5);
     expect(html.match(/data-view-transition-trigger=""/g)?.length).toEqual(5);

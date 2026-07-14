@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { renderToStaticMarkup } from "react-dom/server";
+import { renderDemo } from "../_shared/renderDemo.testUtils";
 import {
   FontFamilyDemo,
   FontFeatureSettingsDemo,
@@ -31,7 +31,7 @@ function countOccurrences(source: string, needle: string) {
 
 describe("font theme token examples", () => {
   it("lists every font-stretch CSS keyword", () => {
-    const html = renderToStaticMarkup(<FontStretchDemo />);
+    const html = renderDemo(FontStretchDemo);
 
     expect(html.includes('data-font-sample="font-stretch:normal"')).toEqual(true);
     expect(html.includes('data-font-sample="font-stretch:ultra-condensed"')).toEqual(true);
@@ -45,7 +45,7 @@ describe("font theme token examples", () => {
   });
 
   it("lists every font-size theme token before representative CSS keywords", () => {
-    const html = renderToStaticMarkup(<FontSizeDemo />);
+    const html = renderDemo(FontSizeDemo);
 
     expect(countOccurrences(html, 'data-fonts-example-row=""')).toEqual(2);
     expect(html.includes(">Theme tokens</h4>")).toEqual(true);
@@ -72,7 +72,7 @@ describe("font theme token examples", () => {
   });
 
   it("lists every font-weight theme token", () => {
-    const html = renderToStaticMarkup(<FontWeightDemo />);
+    const html = renderDemo(FontWeightDemo);
 
     expect(countOccurrences(html, 'data-fonts-example-row=""')).toEqual(2);
     expect(html.includes('data-font-sample="font-weight:1x"')).toEqual(true);
@@ -91,7 +91,7 @@ describe("font theme token examples", () => {
   });
 
   it("lists every configured font-family theme token", () => {
-    const html = renderToStaticMarkup(<FontFamilyDemo />);
+    const html = renderDemo(FontFamilyDemo);
 
     expect(countOccurrences(html, 'data-fonts-example-row=""')).toEqual(2);
     expect(html.includes('data-font-sample="font-family:sans"')).toEqual(true);
@@ -115,8 +115,8 @@ describe("font theme token examples", () => {
 
 describe("font supported-form references", () => {
   it("lists every supported font-size and font-weight authoring form", () => {
-    const sizeHtml = renderToStaticMarkup(<FontSizeDemo />);
-    const weightHtml = renderToStaticMarkup(<FontWeightDemo />);
+    const sizeHtml = renderDemo(FontSizeDemo);
+    const weightHtml = renderDemo(FontWeightDemo);
 
     expect(sizeHtml.includes('data-reference-group="supported-forms"')).toEqual(true);
     expect(sizeHtml.includes("font-size:20px")).toEqual(true);
@@ -131,12 +131,12 @@ describe("font supported-form references", () => {
   });
 
   it("lists arbitrary and variable forms for family, style, stretch, and OpenType controls", () => {
-    const familyHtml = renderToStaticMarkup(<FontFamilyDemo />);
-    const styleHtml = renderToStaticMarkup(<FontStyleDemo />);
-    const stretchHtml = renderToStaticMarkup(<FontStretchDemo />);
-    const numericHtml = renderToStaticMarkup(<FontVariantNumericDemo />);
-    const ligatureHtml = renderToStaticMarkup(<FontVariantLigaturesDemo />);
-    const eastAsianHtml = renderToStaticMarkup(<FontVariantEastAsianDemo />);
+    const familyHtml = renderDemo(FontFamilyDemo);
+    const styleHtml = renderDemo(FontStyleDemo);
+    const stretchHtml = renderDemo(FontStretchDemo);
+    const numericHtml = renderDemo(FontVariantNumericDemo);
+    const ligatureHtml = renderDemo(FontVariantLigaturesDemo);
+    const eastAsianHtml = renderDemo(FontVariantEastAsianDemo);
 
     expect(familyHtml.includes("font-family:[Inter]")).toEqual(true);
     expect(familyHtml.includes("font-family:$family")).toEqual(true);
@@ -154,22 +154,22 @@ describe("font supported-form references", () => {
 
   it("lists variable forms for synthesis longhands, feature, variation, and remaining dynamic font rules", () => {
     const html = [
-      <FontSynthesisWeightDemo key="synthesis-weight" />,
-      <FontSynthesisStyleDemo key="synthesis-style" />,
-      <FontSynthesisSmallCapsDemo key="synthesis-small-caps" />,
-      <FontKerningDemo key="kerning" />,
-      <FontOpticalSizingDemo key="optical" />,
-      <FontFeatureSettingsDemo key="feature" />,
-      <FontVariationSettingsDemo key="variation" />,
-      <FontSizeAdjustDemo key="adjust" />,
-      <FontVariantCapsDemo key="caps" />,
-      <FontVariantAlternatesDemo key="alternates" />,
-      <FontVariantPositionDemo key="position" />,
-      <FontVariantEmojiDemo key="emoji" />,
-      <FontLanguageOverrideDemo key="language" />,
-      <FontPaletteDemo key="palette" />,
+      FontSynthesisWeightDemo,
+      FontSynthesisStyleDemo,
+      FontSynthesisSmallCapsDemo,
+      FontKerningDemo,
+      FontOpticalSizingDemo,
+      FontFeatureSettingsDemo,
+      FontVariationSettingsDemo,
+      FontSizeAdjustDemo,
+      FontVariantCapsDemo,
+      FontVariantAlternatesDemo,
+      FontVariantPositionDemo,
+      FontVariantEmojiDemo,
+      FontLanguageOverrideDemo,
+      FontPaletteDemo,
     ]
-      .map((demo) => renderToStaticMarkup(demo))
+      .map(renderDemo)
       .join("");
 
     expect(html.includes("font-synthesis-weight:$synthesisWeight")).toEqual(true);
@@ -195,7 +195,7 @@ describe("font supported-form references", () => {
 
 describe("font settings examples", () => {
   it("uses quoted OpenType feature tags", () => {
-    const html = renderToStaticMarkup(<FontFeatureSettingsDemo />);
+    const html = renderDemo(FontFeatureSettingsDemo);
 
     expect(html.includes("font-feature:[&quot;liga&quot;_1]")).toEqual(true);
     expect(html.includes("font-feature:[&quot;smcp&quot;]")).toEqual(true);
@@ -204,7 +204,7 @@ describe("font settings examples", () => {
   });
 
   it("uses quoted variable-font axis tags", () => {
-    const html = renderToStaticMarkup(<FontVariationSettingsDemo />);
+    const html = renderDemo(FontVariationSettingsDemo);
 
     expect(html.includes("font-variation:[&quot;wght&quot;_300]")).toEqual(true);
     expect(html.includes("font-variation:[&quot;wght&quot;_700]")).toEqual(true);
@@ -213,8 +213,8 @@ describe("font settings examples", () => {
   });
 
   it("distinguishes valid CSS from font-provided OpenType capabilities", () => {
-    const featureHtml = renderToStaticMarkup(<FontFeatureSettingsDemo />);
-    const variationHtml = renderToStaticMarkup(<FontVariationSettingsDemo />);
+    const featureHtml = renderDemo(FontFeatureSettingsDemo);
+    const variationHtml = renderDemo(FontVariationSettingsDemo);
 
     expect(featureHtml.includes('data-support="font-gated"')).toEqual(true);
     expect(variationHtml.includes('data-support="font-gated"')).toEqual(true);
@@ -223,10 +223,10 @@ describe("font settings examples", () => {
   });
 
   it("uses bundled test fonts and explicit support status for advanced font behavior", () => {
-    const synthesisHtml = [<FontSynthesisWeightDemo key="weight" />, <FontSynthesisStyleDemo key="style" />, <FontSynthesisSmallCapsDemo key="small-caps" />].map((demo) => renderToStaticMarkup(demo)).join("");
-    const emojiHtml = renderToStaticMarkup(<FontVariantEmojiDemo />);
-    const languageHtml = renderToStaticMarkup(<FontLanguageOverrideDemo />);
-    const paletteHtml = renderToStaticMarkup(<FontPaletteDemo />);
+    const synthesisHtml = [FontSynthesisWeightDemo, FontSynthesisStyleDemo, FontSynthesisSmallCapsDemo].map(renderDemo).join("");
+    const emojiHtml = renderDemo(FontVariantEmojiDemo);
+    const languageHtml = renderDemo(FontLanguageOverrideDemo);
+    const paletteHtml = renderDemo(FontPaletteDemo);
 
     expect(synthesisHtml.includes("teacss-font-fixture-synthesis")).toEqual(true);
     expect(synthesisHtml.includes('data-support-status="font-fixture"')).toEqual(true);
@@ -242,7 +242,7 @@ describe("font settings examples", () => {
   });
 
   it("uses a proportional font for the tabular-number comparison", () => {
-    const html = renderToStaticMarkup(<FontVariantNumericDemo />);
+    const html = renderDemo(FontVariantNumericDemo);
 
     expect(html.includes('data-numeric-comparison=""')).toEqual(true);
     expect(html.includes("font-variant-numeric:tabular-nums font-family:serif")).toEqual(true);
@@ -250,7 +250,7 @@ describe("font settings examples", () => {
   });
 
   it("uses TeaCSS classes instead of inline sample styling", () => {
-    const html = [<FontFeatureSettingsDemo key="feature" />, <FontVariationSettingsDemo key="variation" />, <FontKerningDemo key="kerning" />, <FontOpticalSizingDemo key="optical" />, <FontSizeAdjustDemo key="adjust" />, <FontVariantNumericDemo key="numeric" />].map((demo) => renderToStaticMarkup(demo)).join("");
+    const html = [FontFeatureSettingsDemo, FontVariationSettingsDemo, FontKerningDemo, FontOpticalSizingDemo, FontSizeAdjustDemo, FontVariantNumericDemo].map(renderDemo).join("");
 
     expect(html.includes("style=")).toEqual(false);
   });

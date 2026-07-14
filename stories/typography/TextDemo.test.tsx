@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { renderToStaticMarkup } from "react-dom/server";
+import { renderDemo } from "../_shared/renderDemo.testUtils";
 import { TextAlignDemo, TextColorDemo, TextIndentDemo, TextJustifyDemo, TextOrientationDemo, TextOverflowDemo, TextTransformDemo, TextWrapDemo, TextWrapModeDemo, TextWrapStyleDemo } from "./TextDemo";
 
 function coreExamples(html: string) {
@@ -12,7 +12,7 @@ function countOccurrences(source: string, needle: string) {
 
 describe("text demos", () => {
   it("uses the fonts taxonomy for typography core examples", () => {
-    const html = coreExamples(renderToStaticMarkup(<TextAlignDemo />));
+    const html = coreExamples(renderDemo(TextAlignDemo));
 
     expect(countOccurrences(html, 'data-typography-example-row=""')).toEqual(1);
     expect(html.includes(">CSS keywords</h4>")).toEqual(true);
@@ -29,9 +29,9 @@ describe("text demos", () => {
   });
 
   it("preserves authored section notes without restoring property headings", () => {
-    const textAlignHtml = coreExamples(renderToStaticMarkup(<TextAlignDemo />));
-    const textTransformHtml = coreExamples(renderToStaticMarkup(<TextTransformDemo />));
-    const textWrapHtml = coreExamples(renderToStaticMarkup(<TextWrapDemo />));
+    const textAlignHtml = coreExamples(renderDemo(TextAlignDemo));
+    const textTransformHtml = coreExamples(renderDemo(TextTransformDemo));
+    const textWrapHtml = coreExamples(renderDemo(TextWrapDemo));
 
     expect(countOccurrences(textAlignHtml, "justify spreads words so full lines touch both sides")).toEqual(1);
     expect(countOccurrences(textTransformHtml, "Use this for visual casing only: the DOM text stays the same")).toEqual(1);
@@ -42,7 +42,7 @@ describe("text demos", () => {
   });
 
   it("keeps text-color core examples representative while documenting the full reference taxonomy", () => {
-    const fullHtml = renderToStaticMarkup(<TextColorDemo />);
+    const fullHtml = renderDemo(TextColorDemo);
     const html = coreExamples(fullHtml);
     const cssKeywordIndex = fullHtml.indexOf('data-reference-group="css-color-keywords"');
     const supportedIndex = fullHtml.indexOf('data-reference-group="supported-forms"');
@@ -68,14 +68,14 @@ describe("text demos", () => {
   });
 
   it("classifies the text-indent px shortcut as a supported form", () => {
-    const html = renderToStaticMarkup(<TextIndentDemo />);
+    const html = renderDemo(TextIndentDemo);
 
     expect(html.includes('data-reference-group="supported-forms"')).toEqual(true);
     expect(html.indexOf('data-reference-group="supported-forms"') < html.indexOf("text-indent:px")).toEqual(true);
   });
 
   it("uses real direction and parent contexts for text alignment", () => {
-    const html = renderToStaticMarkup(<TextAlignDemo />);
+    const html = renderDemo(TextAlignDemo);
 
     expect(html.includes('style="')).toEqual(false);
     expect(html.includes("<style")).toEqual(false);
@@ -95,9 +95,9 @@ describe("text demos", () => {
   });
 
   it("contains nowrap and overflow examples inside responsive local measures", () => {
-    const wrapHtml = renderToStaticMarkup(<TextWrapDemo />);
-    const overflowHtml = renderToStaticMarkup(<TextOverflowDemo />);
-    const modeHtml = renderToStaticMarkup(<TextWrapModeDemo />);
+    const wrapHtml = renderDemo(TextWrapDemo);
+    const overflowHtml = renderDemo(TextOverflowDemo);
+    const modeHtml = renderDemo(TextWrapModeDemo);
 
     expect(wrapHtml.includes('style="')).toEqual(false);
     expect(wrapHtml.includes("text-wrap:nowrap overflow:hidden text-overflow:clip w:[260px] max-w:full")).toEqual(true);
@@ -109,7 +109,7 @@ describe("text demos", () => {
   });
 
   it("keeps text indentation teaching honest", () => {
-    const html = renderToStaticMarkup(<TextIndentDemo />);
+    const html = renderDemo(TextIndentDemo);
 
     expect(html.includes('style="')).toEqual(false);
     expect(html.includes("text-indent:8 w:[280px] max-w:full")).toEqual(true);
@@ -119,8 +119,8 @@ describe("text demos", () => {
   });
 
   it("uses TeaCSS layout contexts while retaining browser-gated advanced values", () => {
-    const transformHtml = renderToStaticMarkup(<TextTransformDemo />);
-    const wrapStyleHtml = renderToStaticMarkup(<TextWrapStyleDemo />);
+    const transformHtml = renderDemo(TextTransformDemo);
+    const wrapStyleHtml = renderDemo(TextWrapStyleDemo);
 
     expect(transformHtml.includes('style="')).toEqual(false);
     expect(transformHtml.includes('data-support="browser-gated"')).toEqual(true);
@@ -140,8 +140,8 @@ describe("text demos", () => {
   });
 
   it("labels browser-dependent text orientation samples with their language and exact support value", () => {
-    const html = renderToStaticMarkup(<TextOrientationDemo />);
-    const justifyHtml = renderToStaticMarkup(<TextJustifyDemo />);
+    const html = renderDemo(TextOrientationDemo);
+    const justifyHtml = renderDemo(TextJustifyDemo);
 
     expect(html.includes("text-orientation:use-glyph-orientation")).toEqual(false);
     expect(html.includes('data-support-property="text-orientation" data-support-value="mixed"')).toEqual(true);
@@ -155,7 +155,7 @@ describe("text demos", () => {
   });
 
   it("uses accessible light-background text colors", () => {
-    const html = renderToStaticMarkup(<TextColorDemo />);
+    const html = renderDemo(TextColorDemo);
 
     expect(html.includes('class="text-color:red-900 ')).toEqual(true);
     expect(html.includes('class="text-color:green-900 ')).toEqual(true);

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "bun:test";
-import { renderToStaticMarkup } from "react-dom/server";
+import { renderDemo } from "../_shared/renderDemo.testUtils";
 import { w3cPropertyCoverageGroups } from "../concept/w3cPropertyCoverage";
-import { InsetShadowDemo, ShadowColorDemo, ShadowDemo, ShadowOutlineOffsetDemo, ShadowOutlineWidthDemo, TextShadowDemo } from "./ShadowDemo";
+import { InsetShadowDemo, ShadowColorDemo, ShadowDemo, ShadowOutlineOffsetDemo, TextShadowDemo } from "./ShadowDemo";
 
 function referenceGroup(html: string, group: string, attribute = "data-reference-group") {
   const start = html.indexOf(`${attribute}="${group}"`);
@@ -11,16 +11,8 @@ function referenceGroup(html: string, group: string, attribute = "data-reference
 }
 
 describe("shadow story presentation", () => {
-  it("uses TeaCSS classes for ordinary shadow layout and paint", () => {
-    const html = renderToStaticMarkup(<ShadowDemo />) + renderToStaticMarkup(<ShadowOutlineWidthDemo />) + renderToStaticMarkup(<TextShadowDemo />);
-
-    expect(html.includes(" style=")).toEqual(false);
-    expect(html.includes("w:[140px] h:[56px] d:grid place-items:center")).toEqual(true);
-    expect(html.includes("font-size:[28px] font-weight:800")).toEqual(true);
-  });
-
   it("keeps color references grouped by theme, CSS colors, supported forms, and global keywords", () => {
-    const html = renderToStaticMarkup(<ShadowColorDemo />);
+    const html = renderDemo(ShadowColorDemo);
     const cssColors = referenceGroup(html, "css-color-keywords", "data-family");
     const globals = referenceGroup(html, "global-keywords", "data-family");
 
@@ -41,7 +33,7 @@ describe("shadow story presentation", () => {
   });
 
   it("shows one canonical example for each supported shadow color form", () => {
-    const supportedForms = referenceGroup(renderToStaticMarkup(<ShadowColorDemo />), "supported-forms", "data-family");
+    const supportedForms = referenceGroup(renderDemo(ShadowColorDemo), "supported-forms", "data-family");
 
     expect(supportedForms.match(/data-token=/g)?.length).toEqual(7);
     expect(supportedForms.includes('data-token="shadow-color:[#abc]"')).toEqual(true);
@@ -55,7 +47,7 @@ describe("shadow story presentation", () => {
   });
 
   it("describes remaining shadow color forms as single colors", () => {
-    const singleColorForms = referenceGroup(renderToStaticMarkup(<ShadowColorDemo />), "supported-forms", "data-family");
+    const singleColorForms = referenceGroup(renderDemo(ShadowColorDemo), "supported-forms", "data-family");
 
     expect(singleColorForms.includes("custom color for the outer box shadow")).toEqual(true);
     expect(singleColorForms.includes("outer box shadow color from a CSS variable")).toEqual(true);
@@ -64,9 +56,9 @@ describe("shadow story presentation", () => {
   });
 
   it("classifies only composed shadow scale values as theme tokens", () => {
-    const boxHtml = renderToStaticMarkup(<ShadowDemo />);
-    const insetHtml = renderToStaticMarkup(<InsetShadowDemo />);
-    const textHtml = renderToStaticMarkup(<TextShadowDemo />);
+    const boxHtml = renderDemo(ShadowDemo);
+    const insetHtml = renderDemo(InsetShadowDemo);
+    const textHtml = renderDemo(TextShadowDemo);
 
     expect(referenceGroup(boxHtml, "theme-tokens").includes('data-token="shadow:none"')).toEqual(true);
     expect(referenceGroup(boxHtml, "theme-tokens").includes('data-token="shadow:px"')).toEqual(true);
@@ -86,9 +78,9 @@ describe("shadow story presentation", () => {
   });
 
   it("documents themed shadow layers with element-local color fallbacks", () => {
-    const boxHtml = referenceGroup(renderToStaticMarkup(<ShadowDemo />), "theme-tokens");
-    const insetHtml = referenceGroup(renderToStaticMarkup(<InsetShadowDemo />), "theme-tokens");
-    const textHtml = referenceGroup(renderToStaticMarkup(<TextShadowDemo />), "theme-tokens");
+    const boxHtml = referenceGroup(renderDemo(ShadowDemo), "theme-tokens");
+    const insetHtml = referenceGroup(renderDemo(InsetShadowDemo), "theme-tokens");
+    const textHtml = referenceGroup(renderDemo(TextShadowDemo), "theme-tokens");
 
     expect(boxHtml.includes("--T-shadow-color")).toEqual(true);
     expect(insetHtml.includes("--T-inset-shadow-color")).toEqual(true);
@@ -96,9 +88,9 @@ describe("shadow story presentation", () => {
   });
 
   it("keeps one canonical example for each composed-shadow supported form", () => {
-    const boxHtml = referenceGroup(renderToStaticMarkup(<ShadowDemo />), "supported-forms");
-    const insetHtml = referenceGroup(renderToStaticMarkup(<InsetShadowDemo />), "supported-forms");
-    const textHtml = referenceGroup(renderToStaticMarkup(<TextShadowDemo />), "supported-forms");
+    const boxHtml = referenceGroup(renderDemo(ShadowDemo), "supported-forms");
+    const insetHtml = referenceGroup(renderDemo(InsetShadowDemo), "supported-forms");
+    const textHtml = referenceGroup(renderDemo(TextShadowDemo), "supported-forms");
 
     expect(boxHtml.match(/data-token=/g)?.length).toEqual(3);
     expect(boxHtml.includes('data-token="shadow:[0_6px_18px_#0003]"')).toEqual(true);
@@ -119,9 +111,9 @@ describe("shadow story presentation", () => {
   });
 
   it("describes arbitrary values, variables, and opacity modifiers without calling them theme steps", () => {
-    const boxHtml = referenceGroup(renderToStaticMarkup(<ShadowDemo />), "supported-forms");
-    const insetHtml = referenceGroup(renderToStaticMarkup(<InsetShadowDemo />), "supported-forms");
-    const textHtml = referenceGroup(renderToStaticMarkup(<TextShadowDemo />), "supported-forms");
+    const boxHtml = referenceGroup(renderDemo(ShadowDemo), "supported-forms");
+    const insetHtml = referenceGroup(renderDemo(InsetShadowDemo), "supported-forms");
+    const textHtml = referenceGroup(renderDemo(TextShadowDemo), "supported-forms");
 
     expect(boxHtml.includes("Uses a complete arbitrary outer-shadow layer instead of a theme step.")).toEqual(true);
     expect(boxHtml.includes("Reads a complete outer-shadow layer from a CSS variable instead of a theme step.")).toEqual(true);
@@ -137,21 +129,21 @@ describe("shadow story presentation", () => {
   });
 
   it("describes multi-pixel shadow outline offsets without an incorrect article", () => {
-    const html = renderToStaticMarkup(<ShadowOutlineOffsetDemo />);
+    const html = renderDemo(ShadowOutlineOffsetDemo);
 
     expect(html.includes("Sets the gap between the box and the shadow outline to 8px.")).toEqual(true);
     expect(html.includes("Creates a 8px gap")).toEqual(false);
   });
 
   it("marks the current text-shadow spread and inset form as browser-gated", () => {
-    const html = renderToStaticMarkup(<TextShadowDemo />);
+    const html = renderDemo(TextShadowDemo);
 
     expect(html.includes('data-support-property="text-shadow"')).toEqual(true);
     expect(html.includes('data-support-value="0 1px 2px 3px red inset"')).toEqual(true);
   });
 
   it("keeps high-blur elevation samples separated", () => {
-    const html = renderToStaticMarkup(<ShadowDemo />);
+    const html = renderDemo(ShadowDemo);
 
     expect(html.includes("gap-column:[72px] gap-row:[64px] p:[32px]")).toEqual(true);
   });

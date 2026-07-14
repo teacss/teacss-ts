@@ -1,10 +1,10 @@
 import { describe, expect, it } from "bun:test";
-import { renderToStaticMarkup } from "react-dom/server";
+import { renderDemo } from "../_shared/renderDemo.testUtils";
 import { NavDownDemo, NavLeftDemo, NavRightDemo, NavUpDemo, ReadingFlowDemo, ReadingOrderDemo, SpatialNavigationActionDemo, SpatialNavigationContainDemo, SpatialNavigationFunctionDemo } from "./NavigationsDemo";
 
 describe("directional navigation teaching", () => {
   it("puts the nav property on a real current button and points at a real focusable target", () => {
-    const html = renderToStaticMarkup(<NavUpDemo />);
+    const html = renderDemo(NavUpDemo);
     const explicitCurrentButton = html.match(/<button class="nav-up:\[#next_current\][^"]+"[^>]*>current<\/button>/)?.[0] ?? "";
 
     expect(html.includes('<button class="nav-up:auto')).toEqual(true);
@@ -19,10 +19,10 @@ describe("directional navigation teaching", () => {
   });
 
   it("keeps every directional target and instruction concrete", () => {
-    const upHtml = renderToStaticMarkup(<NavUpDemo />);
-    const rightHtml = renderToStaticMarkup(<NavRightDemo />);
-    const downHtml = renderToStaticMarkup(<NavDownDemo />);
-    const leftHtml = renderToStaticMarkup(<NavLeftDemo />);
+    const upHtml = renderDemo(NavUpDemo);
+    const rightHtml = renderDemo(NavRightDemo);
+    const downHtml = renderDemo(NavDownDemo);
+    const leftHtml = renderDemo(NavLeftDemo);
 
     expect(upHtml.includes("Arrow Up")).toEqual(true);
     expect(rightHtml.includes("Arrow Right")).toEqual(true);
@@ -36,7 +36,7 @@ describe("directional navigation teaching", () => {
 
 describe("reading order teaching", () => {
   it("uses focusable DOM content and distinguishes real behavior from static structure", () => {
-    const html = renderToStaticMarkup(<ReadingFlowDemo />);
+    const html = renderDemo(ReadingFlowDemo);
 
     expect(html.includes('data-navigation-structure="reading-flow"')).toEqual(true);
     expect(html.includes('<button type="button"')).toEqual(true);
@@ -47,7 +47,7 @@ describe("reading order teaching", () => {
   });
 
   it("applies reading-order to a real button inside an explicit reading-flow context", () => {
-    const html = renderToStaticMarkup(<ReadingOrderDemo />);
+    const html = renderDemo(ReadingOrderDemo);
 
     expect(html.includes('class="reading-flow:source-order')).toEqual(true);
     expect(html.includes('<button type="button" class="reading-order:-1')).toEqual(true);
@@ -60,7 +60,7 @@ describe("reading order teaching", () => {
 
 describe("navigation layouts", () => {
   it("uses TeaCSS for ordinary layout and keeps narrow pages shrinkable", () => {
-    const html = [renderToStaticMarkup(<ReadingFlowDemo />), renderToStaticMarkup(<ReadingOrderDemo />), renderToStaticMarkup(<NavUpDemo />), renderToStaticMarkup(<SpatialNavigationContainDemo />), renderToStaticMarkup(<SpatialNavigationActionDemo />), renderToStaticMarkup(<SpatialNavigationFunctionDemo />)].join("");
+    const html = [renderDemo(ReadingFlowDemo), renderDemo(ReadingOrderDemo), renderDemo(NavUpDemo), renderDemo(SpatialNavigationContainDemo), renderDemo(SpatialNavigationActionDemo), renderDemo(SpatialNavigationFunctionDemo)].join("");
 
     expect(html.includes(" style=")).toEqual(false);
     expect(html.includes("min-w:0")).toEqual(true);
@@ -69,9 +69,9 @@ describe("navigation layouts", () => {
   });
 
   it("labels spatial-navigation previews as structure instead of simulated effects", () => {
-    const containHtml = renderToStaticMarkup(<SpatialNavigationContainDemo />);
-    const actionHtml = renderToStaticMarkup(<SpatialNavigationActionDemo />);
-    const functionHtml = renderToStaticMarkup(<SpatialNavigationFunctionDemo />);
+    const containHtml = renderDemo(SpatialNavigationContainDemo);
+    const actionHtml = renderDemo(SpatialNavigationActionDemo);
+    const functionHtml = renderDemo(SpatialNavigationFunctionDemo);
 
     expect(containHtml.includes("Static structure only")).toEqual(true);
     expect(actionHtml.includes("Static structure only")).toEqual(true);
@@ -82,7 +82,7 @@ describe("navigation layouts", () => {
   });
 
   it("uses the spatial-nav utility prefixes while keeping standard CSS property pages", () => {
-    const html = renderToStaticMarkup(<SpatialNavigationContainDemo />) + renderToStaticMarkup(<SpatialNavigationActionDemo />) + renderToStaticMarkup(<SpatialNavigationFunctionDemo />);
+    const html = renderDemo(SpatialNavigationContainDemo) + renderDemo(SpatialNavigationActionDemo) + renderDemo(SpatialNavigationFunctionDemo);
 
     expect(html.includes("spatial-nav-contain:contain")).toEqual(true);
     expect(html.includes("spatial-nav-action:focus")).toEqual(true);

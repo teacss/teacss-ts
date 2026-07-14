@@ -1,10 +1,10 @@
 import { describe, expect, it } from "bun:test";
-import { renderToStaticMarkup } from "react-dom/server";
+import { renderDemo } from "../_shared/renderDemo.testUtils";
 import { BackgroundBlendModeDemo, IsolationDemo, MixBlendModeDemo, OpacityDemo } from "./CompositingDemo";
 
 describe("Compositing demos", () => {
   it("teaches isolation inside a real descendant blending context", () => {
-    const html = renderToStaticMarkup(<IsolationDemo />);
+    const html = renderDemo(IsolationDemo);
 
     expect(html.match(/data-isolation-scene=""/g)?.length).toEqual(2);
     expect(html.match(/data-isolation-backdrop=""/g)?.length).toEqual(2);
@@ -19,13 +19,13 @@ describe("Compositing demos", () => {
   });
 
   it("uses TeaCSS classes instead of inline layout and paint styles", () => {
-    const html = renderToStaticMarkup(<OpacityDemo />) + renderToStaticMarkup(<MixBlendModeDemo />) + renderToStaticMarkup(<BackgroundBlendModeDemo />) + renderToStaticMarkup(<IsolationDemo />);
+    const html = renderDemo(OpacityDemo) + renderDemo(MixBlendModeDemo) + renderDemo(BackgroundBlendModeDemo) + renderDemo(IsolationDemo);
 
     expect(html.includes("style=")).toEqual(false);
   });
 
   it("teaches the supported additive blend mode without plus-darker", () => {
-    const html = renderToStaticMarkup(<MixBlendModeDemo />) + renderToStaticMarkup(<BackgroundBlendModeDemo />);
+    const html = renderDemo(MixBlendModeDemo) + renderDemo(BackgroundBlendModeDemo);
 
     expect(html.includes("mix-blend-mode:plus-lighter")).toEqual(true);
     expect(html.includes("bg-blend-mode:plus-lighter")).toEqual(true);
@@ -33,7 +33,7 @@ describe("Compositing demos", () => {
   });
 
   it("marks background plus-lighter as browser-gated while keeping the standard value inspectable", () => {
-    const html = renderToStaticMarkup(<BackgroundBlendModeDemo />);
+    const html = renderDemo(BackgroundBlendModeDemo);
 
     expect(html.includes('data-support-property="background-blend-mode"')).toEqual(true);
     expect(html.includes('data-support-value="plus-lighter"')).toEqual(true);
@@ -41,7 +41,7 @@ describe("Compositing demos", () => {
   });
 
   it("describes non-separable blend modes by source and backdrop components", () => {
-    const html = renderToStaticMarkup(<MixBlendModeDemo />);
+    const html = renderDemo(MixBlendModeDemo);
 
     expect(html.includes("source hue with backdrop saturation and luminosity")).toEqual(true);
     expect(html.includes("source saturation with backdrop hue and luminosity")).toEqual(true);
@@ -51,7 +51,7 @@ describe("Compositing demos", () => {
   });
 
   it("does not claim opacity 100 makes authored translucent content opaque", () => {
-    const html = renderToStaticMarkup(<OpacityDemo />);
+    const html = renderDemo(OpacityDemo);
 
     expect(html.includes("preserving the authored alpha of the element and its descendants")).toEqual(true);
     expect(html.includes("Keeps the whole element fully opaque")).toEqual(false);
@@ -59,7 +59,7 @@ describe("Compositing demos", () => {
   });
 
   it("includes the background color in background layer blending", () => {
-    const html = renderToStaticMarkup(<BackgroundBlendModeDemo />);
+    const html = renderDemo(BackgroundBlendModeDemo);
 
     expect(html.includes("with the layers below it and, at the bottom, the element&#x27;s background color")).toEqual(true);
   });

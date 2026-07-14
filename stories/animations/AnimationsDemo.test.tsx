@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
-import { renderToStaticMarkup } from "react-dom/server";
 import { animation } from "../../packages-presets/preset-standard/src/themes/animation";
+import { renderDemo } from "../_shared/renderDemo.testUtils";
 import { AnimationRangeEndDemo, AnimationRangeStartDemo, AnimationTimelineDemo } from "./AnimationAuthoredDemo";
 import { AnimationCompositionDemo, AnimationDelayDemo, AnimationDemo, AnimationDirectionDemo, AnimationDurationDemo, AnimationFillModeDemo, AnimationIterationCountDemo, AnimationNameDemo, AnimationPlayStateDemo, AnimationTimingFunctionDemo } from "./AnimationsDemo";
 import { animationThemeSourceTokens } from "./AnimationTheme.source";
@@ -8,7 +8,7 @@ import { animationSampleReplayKey } from "./animationGuidance";
 
 describe("finite animation replay", () => {
   it("renders every theme animation as a core example", () => {
-    const html = renderToStaticMarkup(<AnimationDemo />);
+    const html = renderDemo(AnimationDemo);
     const previewCount = html.match(/data-animation-replay(?:able|-stable)=""/g)?.length ?? 0;
 
     expect(previewCount).toEqual(Object.keys(animation.keyframes).length + 1);
@@ -22,7 +22,7 @@ describe("finite animation replay", () => {
   });
 
   it("gives continuously moving previews one shared pause and resume control", () => {
-    const html = renderToStaticMarkup(<AnimationDurationDemo />);
+    const html = renderDemo(AnimationDurationDemo);
 
     expect(html.includes('data-animation-motion-control=""')).toEqual(true);
     expect(html.includes('aria-label="Pause all animations"')).toEqual(false);
@@ -31,7 +31,7 @@ describe("finite animation replay", () => {
   });
 
   it("gives every animation-delay comparison one shared accessible replay control", () => {
-    const html = renderToStaticMarkup(<AnimationDelayDemo />);
+    const html = renderDemo(AnimationDelayDemo);
 
     expect(html.includes('type="button"')).toEqual(true);
     expect(html.includes('aria-label="Replay finite animations"')).toEqual(true);
@@ -44,8 +44,8 @@ describe("finite animation replay", () => {
   });
 
   it("describes bare millisecond values and auto duration without calling them theme tokens", () => {
-    const durationHtml = renderToStaticMarkup(<AnimationDurationDemo />);
-    const delayHtml = renderToStaticMarkup(<AnimationDelayDemo />);
+    const durationHtml = renderDemo(AnimationDurationDemo);
+    const delayHtml = renderDemo(AnimationDelayDemo);
 
     expect(durationHtml.includes("Bare millisecond values")).toEqual(true);
     expect(delayHtml.includes("Bare millisecond values")).toEqual(true);
@@ -55,7 +55,7 @@ describe("finite animation replay", () => {
   });
 
   it("makes every finite animation-fill-mode comparison replayable", () => {
-    const html = renderToStaticMarkup(<AnimationFillModeDemo />);
+    const html = renderDemo(AnimationFillModeDemo);
 
     expect(html.match(/data-animation-replayable=""/g)?.length).toEqual(4);
     expect(html.includes("Replay finite animations")).toEqual(true);
@@ -63,7 +63,7 @@ describe("finite animation replay", () => {
   });
 
   it("uses keyframes without local easing for timing comparisons", () => {
-    const html = renderToStaticMarkup(<AnimationTimingFunctionDemo />);
+    const html = renderDemo(AnimationTimingFunctionDemo);
 
     expect(html.includes("animation:bounce")).toEqual(false);
     expect(html.match(/animation:slide-in-up animation-name:slide-in-up animation-timing:/g)?.length).toEqual(11);
@@ -77,8 +77,8 @@ describe("finite animation replay", () => {
   });
 
   it("loads keyframes through animation while comparing direction and play-state longhands", () => {
-    const directionHtml = renderToStaticMarkup(<AnimationDirectionDemo />);
-    const playStateHtml = renderToStaticMarkup(<AnimationPlayStateDemo />);
+    const directionHtml = renderDemo(AnimationDirectionDemo);
+    const playStateHtml = renderDemo(AnimationPlayStateDemo);
 
     expect(directionHtml.match(/animation:spin animation-name:spin animation-duration:1000/g)?.length).toEqual(4);
     expect(playStateHtml.includes("animation:spin animation-name:spin animation-duration:1000")).toEqual(true);
@@ -86,7 +86,7 @@ describe("finite animation replay", () => {
   });
 
   it("documents animation-name as a reference to already-defined keyframes", () => {
-    const html = renderToStaticMarkup(<AnimationNameDemo />);
+    const html = renderDemo(AnimationNameDemo);
 
     expect(html.includes("animation-name only selects an already-defined @keyframes resource.")).toEqual(true);
     expect(html.match(/animation:(spin|pulse|fade-in) animation-name:/g)?.length).toEqual(3);
@@ -94,7 +94,7 @@ describe("finite animation replay", () => {
   });
 
   it("gives composition samples an underlying transform and a fixed comparison time", () => {
-    const html = renderToStaticMarkup(<AnimationCompositionDemo />);
+    const html = renderDemo(AnimationCompositionDemo);
 
     expect(html.match(/transform:\[scale\(\.75\)\]/g)?.length).toEqual(3);
     expect(html.match(/animation-delay:-500/g)?.length).toEqual(3);
@@ -103,7 +103,7 @@ describe("finite animation replay", () => {
   });
 
   it("does not put the infinite iteration example in the replay lifecycle", () => {
-    const html = renderToStaticMarkup(<AnimationIterationCountDemo />);
+    const html = renderDemo(AnimationIterationCountDemo);
 
     expect(html.match(/data-animation-replayable=""/g)?.length).toEqual(3);
     expect(html.match(/data-animation-replay-stable=""/g)?.length).toEqual(1);
@@ -115,24 +115,24 @@ describe("finite animation replay", () => {
 
   it("keeps static animation presentation in classes and inline styles limited to runtime CSS variables", () => {
     const generatedHtml =
-      renderToStaticMarkup(<AnimationDemo />) +
-      renderToStaticMarkup(<AnimationNameDemo />) +
-      renderToStaticMarkup(<AnimationDurationDemo />) +
-      renderToStaticMarkup(<AnimationDelayDemo />) +
-      renderToStaticMarkup(<AnimationDirectionDemo />) +
-      renderToStaticMarkup(<AnimationIterationCountDemo />) +
-      renderToStaticMarkup(<AnimationPlayStateDemo />) +
-      renderToStaticMarkup(<AnimationFillModeDemo />) +
-      renderToStaticMarkup(<AnimationTimingFunctionDemo />) +
-      renderToStaticMarkup(<AnimationCompositionDemo />);
-    const authoredHtml = renderToStaticMarkup(<AnimationTimelineDemo />) + renderToStaticMarkup(<AnimationRangeStartDemo />) + renderToStaticMarkup(<AnimationRangeEndDemo />);
+      renderDemo(AnimationDemo) +
+      renderDemo(AnimationNameDemo) +
+      renderDemo(AnimationDurationDemo) +
+      renderDemo(AnimationDelayDemo) +
+      renderDemo(AnimationDirectionDemo) +
+      renderDemo(AnimationIterationCountDemo) +
+      renderDemo(AnimationPlayStateDemo) +
+      renderDemo(AnimationFillModeDemo) +
+      renderDemo(AnimationTimingFunctionDemo) +
+      renderDemo(AnimationCompositionDemo);
+    const authoredHtml = renderDemo(AnimationTimelineDemo) + renderDemo(AnimationRangeStartDemo) + renderDemo(AnimationRangeEndDemo);
 
     expect(generatedHtml.includes(" style=")).toEqual(false);
     expect(authoredHtml.includes(" style=")).toEqual(false);
     expect(authoredHtml.includes("width:220px")).toEqual(false);
     expect(authoredHtml.includes("background:linear-gradient")).toEqual(false);
     expect(authoredHtml.match(/data-scroll-animation-target=""/g)?.length).toEqual(21);
-    const timelineHtml = renderToStaticMarkup(<AnimationTimelineDemo />);
+    const timelineHtml = renderDemo(AnimationTimelineDemo);
     expect(timelineHtml.includes("animation-duration:1600 animation-direction:alternate animation-iteration:infinite animation-timeline:auto")).toEqual(true);
     expect(timelineHtml.includes("animation-duration:1600 animation-timeline:none")).toEqual(true);
     expect(timelineHtml.includes("Time advances automatically; scrolling does not drive this target.")).toEqual(true);
@@ -143,7 +143,7 @@ describe("finite animation replay", () => {
   });
 
   it("uses standard named range endpoints as bare values", () => {
-    const html = renderToStaticMarkup(<AnimationRangeStartDemo />) + renderToStaticMarkup(<AnimationRangeEndDemo />);
+    const html = renderDemo(AnimationRangeStartDemo) + renderDemo(AnimationRangeEndDemo);
 
     expect(html.includes("animation-range:cover")).toEqual(false);
     expect(html.includes("animation-range-start:scroll")).toEqual(true);
