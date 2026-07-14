@@ -10,14 +10,10 @@ type Writeable<T> = { -readonly [P in keyof T]: T[P] };
 export async function handleApply(ctx: TransformerDirectivesContext, node: Rule) {
   const { code, generator, options, filename } = ctx;
 
-  await Promise.all(
-    node.block.children
-      .map(async (childNode) => {
-        if (childNode.type === "Raw") return transformDirectives(code, generator, options, filename, childNode.value, childNode.loc!.start.offset);
-        await parseApply(ctx, node, childNode);
-      })
-      .toArray(),
-  );
+  for (const childNode of node.block.children) {
+    if (childNode.type === "Raw") await transformDirectives(code, generator, options, filename, childNode.value, childNode.loc!.start.offset);
+    else await parseApply(ctx, node, childNode);
+  }
 }
 
 export async function parseApply({ code, generator, applyVariable, options, filename }: TransformerDirectivesContext, node: Rule, childNode: CssNode) {

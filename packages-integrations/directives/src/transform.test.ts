@@ -68,6 +68,24 @@ it("splits a mixed @apply: plain decls inline, conditioned token to a sibling ru
   expect(out).not.toContain("@apply");
 });
 
+it("preserves source order when conditioned @apply tokens resolve out of order", async () => {
+  const generator = await createGenerator({ presets: [presetStandard()] });
+  const parseToken = generator.parseToken.bind(generator);
+  (generator as any).parseToken = async (token: string, alias?: string) => {
+    if (token === "p:4@hover") await new Promise((resolve) => setTimeout(resolve, 30));
+    return parseToken(token, alias);
+  };
+  const code = new MagicString(".btn{ @apply p:4@hover; @apply p:8@hover; }");
+
+  await transformDirectives(code, generator, {}, "test.css");
+  const out = code.toString();
+  const first = out.indexOf("calc(var(--spacing) * 4)");
+  const second = out.indexOf("calc(var(--spacing) * 8)");
+
+  expect(first >= 0).toEqual(true);
+  expect(second > first).toEqual(true);
+});
+
 it("throws on an unresolved @apply token by default (throwOnMissing)", async () => {
   const generator = await createGenerator({ presets: [presetStandard()] });
   const code = new MagicString(".btn{ @apply p:4 not-a-real-token:x; }");
