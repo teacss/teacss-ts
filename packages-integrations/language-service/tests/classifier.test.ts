@@ -9,6 +9,8 @@ describe("createSegmentClassifier", () => {
     expect(classify.isColorValue?.("gray-700/50")).toBe(true);
     expect(classify.isColorValue?.("[#0f766e]")).toBe(true);
     expect(classify.isColorValue?.("oklch(60%_0.2_180)")).toBe(true);
+    expect(classify.isColorValue?.("hwb(180_20%_10%)")).toEqual(true);
+    expect(classify.isColorValue?.("device-cmyk(0_1_1_0)")).toEqual(true);
     expect(classify.isColorValue?.("blue-500")).toBe(false);
   });
 

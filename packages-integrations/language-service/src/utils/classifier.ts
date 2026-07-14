@@ -1,7 +1,7 @@
 import type { SegmentClassifier } from "./tokenSegments";
 
 const colorLiteralRE = /^#(?:[0-9a-f]{3,8})$/i;
-const colorFunctionRE = /^(?:rgb|rgba|hsl|hsla|oklch|oklab|lab|lch|color)\(/i;
+const colorFunctionRE = /^(?:rgb|rgba|hsl|hsla|hwb|oklch|oklab|lab|lch|device-cmyk|color)\(/i;
 const atRuleConditionRE = /^(?:media|supports|container)\b/;
 
 /** Build the preset-aware token classifier used by editor tooling and syntax generation. */

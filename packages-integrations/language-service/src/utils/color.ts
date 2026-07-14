@@ -1,14 +1,16 @@
 import { colordx, extend } from "@colordx/core";
+import cmyk from "@colordx/core/plugins/cmyk";
+import hwb from "@colordx/core/plugins/hwb";
 import lab from "@colordx/core/plugins/lab";
 import lch from "@colordx/core/plugins/lch";
 import names from "@colordx/core/plugins/names";
 import p3 from "@colordx/core/plugins/p3";
 import type { Color } from "vscode-languageserver-types";
 
-extend([lab, lch, names, p3]);
+extend([cmyk, hwb, lab, lch, names, p3]);
 
 const matchCssVarNameRE = /var\((?<cssVarName>--[^,|)]+)(?:,(?<fallback>[^)]+))?\)/g;
-const cssColorSource = String.raw`(?:#|0x)(?:[a-f0-9]{3}|[a-f0-9]{4}|[a-f0-9]{6}|[a-f0-9]{8})\b|(?:rgb|rgba|hsl|hsla|oklch|oklab|lab|lch|color)\([^)]*\)`;
+const cssColorSource = String.raw`(?:#|0x)(?:[a-f0-9]{3}|[a-f0-9]{4}|[a-f0-9]{6}|[a-f0-9]{8})\b|(?:rgb|rgba|hsl|hsla|hwb|oklch|oklab|lab|lch|device-cmyk|color)\([^)]*\)`;
 const cssColorRE = new RegExp(cssColorSource, "g");
 const varFnRE = /var\((--[^,|)]+)(?:,([^)]+))?\)/;
 // Matches any CSS property ended with `-color`, includes `color`, `fill`, `stroke`.
@@ -21,25 +23,29 @@ const colorMixWithWeightRE = new RegExp(
 );
 
 function getCssVariables(code: string) {
-  const regex = /(?<key>--[^\s:]+):(?<value>.+?)[!;]/g;
+  const regex = /(?:^|[;{])\s*(?<key>--[^\s:;{}]+)\s*:\s*(?<value>[^;{}]+)(?=;|})/gm;
   const cssVariables = new Map<string, string>();
   for (const match of code.matchAll(regex)) {
     const key = match.groups?.key;
-    if (key) cssVariables.set(key, match.groups?.value ?? "");
+    if (key) cssVariables.set(key, (match.groups?.value ?? "").trim().replace(/\s*!important\s*$/, ""));
   }
 
   return cssVariables;
 }
 
-function resolveVarToken(value: string, cssVars: Map<string, string>) {
+function resolveVarToken(value: string, cssVars: Map<string, string>): string | undefined {
   let nextValue = value.trim();
+  const seen = new Set<string>();
 
   while (nextValue.startsWith("var(")) {
     const varMatch = nextValue.match(varFnRE);
     if (!varMatch) break;
 
-    const varName = varMatch[1];
+    const varName = varMatch[1].trim();
     const fallback = varMatch[2]?.trim();
+    if (seen.has(varName)) return fallback;
+    seen.add(varName);
+
     const cssVarValue = cssVars.get(varName)?.trim();
     if (cssVarValue) {
       nextValue = cssVarValue;
@@ -58,12 +64,12 @@ function resolveCssVars(value: string, cssVars: Map<string, string>) {
   let output = value;
   for (const match of value.matchAll(matchCssVarNameRE)) {
     const matchedString = match[0];
-    const cssVarName = match.groups?.cssVarName;
+    const cssVarName = match.groups?.cssVarName?.trim();
     const fallback = match.groups?.fallback;
     if (!cssVarName) continue;
 
     const cssVarValue = cssVars.get(cssVarName);
-    if (cssVarValue) output = output.replaceAll(matchedString, resolveVarToken(cssVarValue, cssVars));
+    if (cssVarValue) output = output.replaceAll(matchedString, resolveVarToken(cssVarValue, cssVars) ?? fallback ?? "1");
     else if (fallback) output = output.replaceAll(matchedString, fallback);
   }
 

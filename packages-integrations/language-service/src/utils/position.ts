@@ -46,7 +46,7 @@ export function isVueWithPug(code: string, id: string): boolean {
   return id.endsWith(".vue") && pugTemplateRe.test(code);
 }
 
-export function isSubdir(parent: string, child: string) {
+export function isSubdir(parent: string, child: string): boolean {
   const relative = path.relative(parent, child);
-  return relative && !relative.startsWith("..") && !path.isAbsolute(relative);
+  return relative !== "" && relative !== ".." && !relative.startsWith(`..${path.sep}`) && !path.isAbsolute(relative);
 }
