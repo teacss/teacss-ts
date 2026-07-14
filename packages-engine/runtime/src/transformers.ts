@@ -32,7 +32,8 @@ export async function applyTransformers(ctx: TeacssPluginContext, original: stri
     if (s.hasChanged()) {
       code = restoreSkipCode(s.toString(), skipMap);
       maps.push(s.generateMap({ hires: true, source: id }) as EncodedSourceMap);
-      s = new MagicString(code);
+      skipMap.clear();
+      s = new MagicString(transformSkipCode(code, skipMap, SKIP_COMMENT_RE, "@teacss-skip-placeholder-"));
     }
   }
 

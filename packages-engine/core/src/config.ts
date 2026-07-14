@@ -3,6 +3,18 @@ import { extractorSplit } from "./extractors";
 import type { ContentOptions, DynamicRule, FilterPattern, Preset, PresetFactory, PresetFactoryAwaitable, PresetOrFactoryAwaitable, ResolvedConfig, Rule, Shortcut, ToArray, UserConfig, UserConfigDefaults, UserShortcuts } from "./types";
 import { clone, isStaticRule, mergeDeep, normalizeVariant, toArray, uniq, uniqueBy } from "./utils";
 
+function mergeDefinedConfig<Theme extends object>(defaults: UserConfigDefaults<Theme>, userConfig: UserConfig<Theme>): UserConfig<Theme> {
+  const merged = { ...defaults } as UserConfig<Theme>;
+  for (const key of Reflect.ownKeys(userConfig)) {
+    const descriptor = Object.getOwnPropertyDescriptor(userConfig, key);
+    if (!descriptor?.enumerable) continue;
+    const value = Reflect.get(userConfig, key);
+    if (value === undefined) continue;
+    Object.defineProperty(merged, key, { value, configurable: true, enumerable: true, writable: true });
+  }
+  return merged;
+}
+
 export function resolveShortcuts<Theme extends object = object>(shortcuts: UserShortcuts<Theme>): Shortcut<Theme>[] {
   return toArray(shortcuts).flatMap((s) => {
     if (Array.isArray(s)) return [s];
@@ -145,7 +157,7 @@ function mergeContentOptions(optionsArray: ContentOptions[]): ContentOptions {
 }
 
 export async function resolveConfig<Theme extends object = object>(userConfig: UserConfig<Theme> = {}, defaults: UserConfigDefaults<Theme> = {}): Promise<ResolvedConfig<Theme>> {
-  const config = { ...defaults, ...userConfig } as UserConfig<Theme>;
+  const config = mergeDefinedConfig(defaults, userConfig);
   const rawPresets = uniqueBy((await Promise.all((config.presets || []).flatMap(toArray).flatMap(resolvePresets))).flat(), (a, b) => a.name === b.name);
 
   const sortedPresets = [...rawPresets.filter((p) => p.enforce === "pre"), ...rawPresets.filter((p) => !p.enforce), ...rawPresets.filter((p) => p.enforce === "post")];

@@ -1,4 +1,5 @@
 import { describe, expect, it } from "bun:test";
+import type { UserConfig } from "@teacss/core";
 import { applyTransformerPipeline, applyTransformers, createContext, defaultFilesystemGlobs, defaultPipelineInclude } from "../src/index";
 
 describe("defaults", () => {
@@ -12,6 +13,14 @@ describe("defaults", () => {
     await ctx.ready;
 
     expect(ctx.generator.config.envMode).toBe("build");
+  });
+
+  it("does not let explicit undefined inline values clear caller defaults", async () => {
+    const ctx = createContext<UserConfig>({ envMode: undefined }, { envMode: "dev" });
+    await ctx.ready;
+
+    expect((await ctx.getConfig()).envMode).toEqual("dev");
+    expect(ctx.generator.config.envMode).toEqual("dev");
   });
 
   it("tracks an explicit reload through the ready promise", async () => {
@@ -42,6 +51,7 @@ describe("defaults", () => {
     expect(RESOLVED_ID_RE.test("/tea+dev.css")).toEqual(true);
     expect(RESOLVED_ID_WITH_QUERY_RE.test("/tea+dev.css?inline")).toEqual(true);
     expect(RESOLVED_ID_RE.test("/teaaaaadev.css")).toEqual(false);
+    expect(RESOLVED_ID_RE.test("/tea+devXcss")).toEqual(false);
   });
 
   it("keeps the latest tokens when module extractions finish out of order", async () => {
@@ -146,6 +156,23 @@ describe("applyTransformers", () => {
     expect(res?.code).toEqual("Xbc");
     expect(res?.map.mappings).toEqual("CAAC,CAAC");
     expect(res?.map.sourcesContent).toEqual(["abc"]);
+  });
+
+  it("keeps skipped regions masked across multiple transformers in one phase", async () => {
+    const original = "/* @teacss-skip-start */inside/* @teacss-skip-end */outside";
+    const ctx = ctxWith([
+      { transform: (s: any) => s.append("!") },
+      {
+        transform(s: any) {
+          const start = s.toString().indexOf("inside");
+          if (start >= 0) s.overwrite(start, start + "inside".length, "changed");
+        },
+      },
+    ]);
+
+    const res = await applyTransformers(ctx, original, "a.ts");
+
+    expect(res?.code).toEqual(`${original}!`);
   });
 
   it("skips transformers whose enforce phase does not match", async () => {

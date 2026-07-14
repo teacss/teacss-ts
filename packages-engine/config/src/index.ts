@@ -26,6 +26,18 @@ export interface LoadConfigResult<U> {
 
 const ENTRY_CANDIDATES = ["index.css", "src/index.css"];
 
+function mergeDefinedConfig<U extends UserConfig>(defaults: UserConfigDefaults, config: U): U {
+  const merged = { ...defaults } as U;
+  for (const key of Reflect.ownKeys(config)) {
+    const descriptor = Object.getOwnPropertyDescriptor(config, key);
+    if (!descriptor?.enumerable) continue;
+    const value = Reflect.get(config, key);
+    if (value === undefined) continue;
+    Object.defineProperty(merged, key, { value, configurable: true, enumerable: true, writable: true });
+  }
+  return merged;
+}
+
 function hasTeacssDirective(file: string): boolean {
   try {
     return parseEntry(fs.readFileSync(file, "utf8")).hasTeacss;
@@ -71,7 +83,7 @@ export function findEntry(root: string): string | undefined {
  */
 export async function loadConfig<U extends UserConfig>(cwd = process.cwd(), configOrPath: string | U = cwd, _legacySources: LoadConfigSource[] = [], defaults: UserConfigDefaults = {}): Promise<LoadConfigResult<U>> {
   if (typeof configOrPath !== "string") {
-    return { config: { ...defaults, ...configOrPath } as U, sources: [] };
+    return { config: mergeDefinedConfig(defaults, configOrPath), sources: [] };
   }
 
   const target = resolve(cwd, configOrPath);
@@ -80,7 +92,7 @@ export async function loadConfig<U extends UserConfig>(cwd = process.cwd(), conf
   if (!entry) return { config: { ...defaults } as U, sources: [] };
 
   const { config } = await resolveEntryConfig(fs.readFileSync(entry, "utf8"), dirname(entry));
-  const merged = { ...defaults, ...config } as U;
+  const merged = mergeDefinedConfig(defaults, config as U);
 
   // No implicit default preset: an entry that declares no `@preset` produces no
   // utilities. Honor a caller-supplied default (e.g. the editor's), else prompt

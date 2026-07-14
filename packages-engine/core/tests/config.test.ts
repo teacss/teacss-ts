@@ -55,10 +55,12 @@ describe("resolveConfig content", () => {
 describe("resolveConfig defaults", () => {
   it("keeps generator defaults when optional values are explicitly undefined", async () => {
     const config = await resolveConfig({ mergeSelectors: undefined, sortLayers: undefined, warn: undefined });
+    const inherited = await resolveConfig({ envMode: undefined }, { envMode: "dev" });
 
     expect(config.mergeSelectors).toEqual(true);
     expect(config.warn).toEqual(true);
     expect(config.sortLayers(["b", "a"])).toEqual(["b", "a"]);
+    expect(inherited.envMode).toEqual("dev");
   });
 });
 

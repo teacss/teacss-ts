@@ -196,7 +196,7 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
 
     const escapedPrefix = escapeRegExp(prefix);
     const RESOLVED_ID_WITH_QUERY_RE = new RegExp(`[/\\\\]${escapedPrefix}(_.*?)?\\.css(\\?.*)?$`);
-    const RESOLVED_ID_RE = new RegExp(`[/\\\\]${escapedPrefix}(?:_(.*?))?.css$`);
+    const RESOLVED_ID_RE = new RegExp(`[/\\\\]${escapedPrefix}(?:_(.*?))?\\.css$`);
     const regexes = {
       prefix,
       RESOLVED_ID_WITH_QUERY_RE,
