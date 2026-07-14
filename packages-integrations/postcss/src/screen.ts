@@ -3,8 +3,7 @@ import { calcMaxWidthBySize } from "@teacss/rule-helpers";
 import type { Root } from "postcss";
 
 export async function parseScreen(root: Root, generator: TeacssGenerator, directiveName: string) {
-  // @ts-expect-error types
-  root.walkAtRules(directiveName, async (rule) => {
+  root.walkAtRules(directiveName, (rule) => {
     let breakpointName = "";
     let prefix = "";
 
