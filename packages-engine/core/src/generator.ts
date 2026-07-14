@@ -113,6 +113,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
 
   /** Property-prefix dispatch index for `config.rulesDynamic`, rebuilt when the config changes. */
   private _dynamicIndex?: DynamicRuleIndex<Theme> & { config: ResolvedConfig<Theme> };
+  private _configVersion = 0;
   private get dynamicIndex() {
     if (this._dynamicIndex?.config !== this.config) {
       this._dynamicIndex = { config: this.config, ...buildDynamicIndex(this.config.rulesDynamic) };
@@ -136,13 +137,19 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     // No-op on a falsy config (HMR/reload convenience): keep the current config
     // rather than resetting to an empty one.
     if (!userConfig) return;
-    if (defaults) this.defaults = defaults;
+
+    const version = ++this._configVersion;
+    const nextDefaults = defaults ?? this.defaults;
+    const config = await resolveConfig(userConfig, nextDefaults);
+    if (version !== this._configVersion) return;
+
+    this.defaults = nextDefaults;
     this.userConfig = userConfig;
     this.blocked.clear();
     this.parentOrders.clear();
     this.activatedRules.clear();
     this.cache.clear();
-    this.config = await resolveConfig(userConfig, this.defaults);
+    this.config = config;
     this.events.emit("config", this.config);
   }
 
