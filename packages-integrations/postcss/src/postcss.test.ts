@@ -292,6 +292,29 @@ it("reloads a changed CSS entry config with an older timestamp", async () => {
   expect(second.css).not.toContain("#111111");
 });
 
+it("reloads when CSS entry priority changes", async () => {
+  const dir = repoTempDir("postcss-entry-priority-");
+  const primaryEntry = join(dir, "index.css");
+  const fallbackEntry = join(dir, "src", "index.css");
+  const from = join(dir, "input.css");
+  mkdirSync(join(dir, "src"), { recursive: true });
+  writeFileSync(join(dir, "content.html"), '<div class="bg-color:brand-500"></div>\n');
+  writeFileSync(fallbackEntry, '@preset "@teacss/preset-standard";\n@source "../content.html";\n@custom { --color-brand-500: #111111 }\n@teacss;\n');
+
+  const processor = postcss([pluginTeacss({ cwd: dir, configOrPath: dir })]);
+  expect((await processor.process("@teacss;", { from })).css.includes("#111111")).toEqual(true);
+
+  writeFileSync(primaryEntry, '@preset "@teacss/preset-standard";\n@source "./content.html";\n@custom { --color-brand-500: #222222 }\n@teacss;\n');
+  const primary = await processor.process("@teacss;", { from });
+  expect(primary.css.includes("#222222")).toEqual(true);
+  expect(primary.css.includes("#111111")).toEqual(false);
+
+  rmSync(primaryEntry);
+  const fallback = await processor.process("@teacss;", { from });
+  expect(fallback.css.includes("#111111")).toEqual(true);
+  expect(fallback.css.includes("#222222")).toEqual(false);
+});
+
 it("retries configuration after the initial CSS entry load fails", async () => {
   const dir = repoTempDir("postcss-initial-recovery-");
   const entry = join(dir, "index.css");

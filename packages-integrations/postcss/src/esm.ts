@@ -2,7 +2,7 @@
 
 import type { Stats } from "node:fs";
 import { readFile, stat } from "node:fs/promises";
-import { normalize } from "node:path";
+import { extname, join, normalize, resolve } from "node:path";
 import process from "node:process";
 import { createRecoveryConfigLoader } from "@teacss/config";
 import type { TeacssGenerator } from "@teacss/core";
@@ -36,6 +36,9 @@ async function readScannedFile(file: string): Promise<{ content: string; signatu
 
 export function createPlugin(options: TeacssPostcssPluginOptions) {
   const { cwd = process.cwd(), configOrPath } = options;
+  const configTarget = typeof configOrPath === "string" ? resolve(cwd, configOrPath) : cwd;
+  const hasInlineConfig = Boolean(configOrPath && typeof configOrPath === "object");
+  const hasExplicitEntry = typeof configOrPath === "string" && extname(configTarget).toLowerCase() === ".css";
   const inlineOptionContent = (options.content ?? []).map((content, idx) => {
     if (typeof content === "string") return content;
     const extension = content.extension.replace(/^\./, "") || "html";
@@ -60,6 +63,31 @@ export function createPlugin(options: TeacssPostcssPluginOptions) {
       throw error;
     });
     return config;
+  };
+
+  const getConfigSignature = async (activeSources: string[]) => {
+    if (hasInlineConfig) return "";
+
+    const files = new Set(activeSources);
+    if (hasExplicitEntry) files.add(configTarget);
+    else {
+      files.add(join(configTarget, "package.json"));
+      files.add(join(configTarget, "index.css"));
+      files.add(join(configTarget, "src", "index.css"));
+    }
+
+    return (
+      await Promise.all(
+        Array.from(files, async (file) => {
+          try {
+            return `${file}:${fileSignature(await stat(file))}`;
+          } catch (error) {
+            if ((error as NodeJS.ErrnoException).code === "ENOENT") return `${file}:missing`;
+            throw error;
+          }
+        }),
+      )
+    ).join("|");
   };
 
   let generator: TeacssGenerator;
@@ -97,19 +125,17 @@ export function createPlugin(options: TeacssPostcssPluginOptions) {
 
     try {
       const cfg = await getConfig();
+      const configSignature = await getConfigSignature(cfg.sources);
       if (!generator) {
         generator = await createGenerator(cfg.config);
-        if (cfg.sources.length) lastConfigSignature = fileSignature(await stat(cfg.sources[0]));
-      } else if (cfg.sources.length) {
-        const configSignature = fileSignature(await stat(cfg.sources[0]));
-        if (configSignature !== lastConfigSignature) {
-          const nextConfig = await loadConfig(cwd, configOrPath);
-          config = Promise.resolve(nextConfig);
-          generator = await createGenerator(nextConfig.config);
-          fileMap.clear();
-          fileClassMap.clear();
-          lastConfigSignature = configSignature;
-        }
+        lastConfigSignature = configSignature;
+      } else if (configSignature !== lastConfigSignature) {
+        const nextConfig = await loadConfig(cwd, configOrPath);
+        config = Promise.resolve(nextConfig);
+        generator = await createGenerator(nextConfig.config);
+        fileMap.clear();
+        fileClassMap.clear();
+        lastConfigSignature = await getConfigSignature(nextConfig.sources);
       }
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error);
