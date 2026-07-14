@@ -53,6 +53,6 @@ export const overflows: Rule<Theme>[] = [
       const value = resolveLineClamp(v);
       return value == null ? undefined : { "-webkit-line-clamp": value, overflow: "hidden", display: "-webkit-box", "-webkit-box-orient": "vertical" };
     },
-    { autocomplete: "line-clamp:<num>" },
+    { autocomplete: "line-clamp:<integer>" },
   ],
 ];

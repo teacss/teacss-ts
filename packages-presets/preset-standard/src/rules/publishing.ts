@@ -82,7 +82,7 @@ export const publishing: Rule<Theme>[] = [
       const value = resolveColumnsValue(v, theme);
       return value == null ? undefined : { columns: value };
     },
-    { autocomplete: ["columns:auto", "columns:$container", "columns:<num>"] },
+    { autocomplete: ["columns:auto", "columns:$container", "columns:<integer>"] },
   ],
   [/^column-count:(.+)$/, ([, v]) => ({ "column-count": resolvePositiveInteger(v) }), { autocomplete: ["column-count:auto", "column-count:<integer>"] }],
   [/^column-height:(.+)$/, ([, v], { theme }) => ({ "column-height": resolveColumnLength(v, theme) }), { autocomplete: ["column-height:auto", "column-height:<length>"] }],

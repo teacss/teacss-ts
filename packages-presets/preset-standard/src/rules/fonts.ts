@@ -149,7 +149,7 @@ export const fonts: Rule<Theme>[] = [
   // `font-size:` — theme font-size key, W3C size keyword, else raw length. (删 fsz)
   [/^font-size:(.+)$/, ([, s], { theme }: RuleContext<Theme>) => ({ "font-size": resolveFontSize(s, theme) }), { autocomplete: ["font-size:$fontSize", "font-size:(small|medium|large|larger|smaller)"] }],
   // `font-weight:` — theme weight key, W3C keyword, else number/arbitrary/var/global. (删 fwt)
-  [/^font-weight:(.+)$/, ([, s], { theme }: RuleContext<Theme>) => ({ "font-weight": resolveFontWeight(s, theme) }), { autocomplete: ["font-weight:$fontWeight", "font-weight:<num>", "font-weight:(normal|bold|bolder|lighter)"] }],
+  [/^font-weight:(.+)$/, ([, s], { theme }: RuleContext<Theme>) => ({ "font-weight": resolveFontWeight(s, theme) }), { autocomplete: ["font-weight:$fontWeight", "font-weight:<font-weight>", "font-weight:(normal|bold|bolder|lighter)"] }],
   // `font-family:` — theme family key, W3C generic-family keyword, else arbitrary/var/global. (删 ffm)
   [
     /^font-family:(.+)$/,
@@ -157,7 +157,7 @@ export const fonts: Rule<Theme>[] = [
     { autocomplete: ["font-family:$fontFamily", "font-family:(serif|sans-serif|monospace|system-ui)", "font-family:[<name>]"] },
   ],
   // `font-style:` — normal/italic/oblique keyword, `oblique <angle>` via arbitrary, else var/global. (删 fsy)
-  [/^font-style:(.+)$/, ([, s]) => ({ "font-style": resolveFontStyle(s) }), { autocomplete: ["font-style:(normal|italic|oblique)", "font-style:[oblique_<angle>]"] }],
+  [/^font-style:(.+)$/, ([, s]) => ({ "font-style": resolveFontStyle(s) }), { autocomplete: ["font-style:(normal|italic|oblique)", "font-style:[oblique_<oblique-angle>]"] }],
   // `font-feature:` prefix → `font-feature-settings` (output keeps the full W3C name) — `normal`, or feature-tag list via `["liga"_1]`; $var/global.
   [/^font-feature:(.+)$/, ([, s]) => ({ "font-feature-settings": s === "normal" ? "normal" : h.bracket.cssvar.global(s) }), { autocomplete: ["font-feature:normal", 'font-feature:["liga"_1]'] }],
   globalValueRule(/^font-synthesis-weight:(.+)$/, "font-synthesis-weight", ["font-synthesis-weight:(auto|none)"]),

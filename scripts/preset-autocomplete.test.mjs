@@ -33,4 +33,21 @@ describe("preset-standard autocomplete", () => {
 
     expect([...missingPrefixes].sort()).toEqual([]);
   });
+
+  it("keeps complete suggestions aligned with tokens that emit CSS", async () => {
+    const generator = await createGenerator({ presets: [presetStandard()] });
+    const autocomplete = createAutocomplete(generator);
+    const invalidSuggestions = [];
+
+    for (const token of await autocomplete.enumerate()) {
+      if (token.endsWith(":") || token.endsWith(":[]") || token.endsWith(":$") || token.includes("<")) continue;
+      const { css } = await generator.generate(token, { preflights: false });
+      if (css) continue;
+      const continuations = await autocomplete.suggest(`${token}-`);
+      if (continuations.some((suggestion) => suggestion.startsWith(`${token}-`))) continue;
+      invalidSuggestions.push(token);
+    }
+
+    expect(invalidSuggestions.sort()).toEqual([]);
+  });
 });

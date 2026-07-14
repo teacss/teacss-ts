@@ -70,4 +70,10 @@ describe("resolveConfig input isolation", () => {
 
     expect(config.autocomplete.shorthands).toEqual({ own: "good" });
   });
+
+  it("does not wrap a single autocomplete shorthand value as a group", async () => {
+    const config = await resolveConfig({ autocomplete: { shorthands: { single: ["one"], multiple: ["one", "two"] } } });
+
+    expect(config.autocomplete.shorthands).toEqual({ single: "one", multiple: "(one|two)" });
+  });
 });

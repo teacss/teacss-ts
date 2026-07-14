@@ -103,6 +103,10 @@ export function parseAutocomplete(template: string, theme: any = {}, extraShorth
       input,
       /\((.*?)\)/g,
       (m) => {
+        if (!m[1].includes("|")) {
+          parts.push({ type: "static", value: m[0] });
+          return;
+        }
         parts.push({
           type: "group",
           values: m[1].split("|"),
@@ -125,7 +129,7 @@ export function parseAutocomplete(template: string, theme: any = {}, extraShorth
       const part = tempParts.shift()!;
       if (part.type === "static") {
         const temp = part.value.replace(/-/g, "");
-        if (!rest.startsWith(temp) && !part.value.startsWith(rest)) return [""];
+        if (!rest.startsWith(temp) && !temp.startsWith(rest)) return [""];
         matched = matched.map((m) => m + part.value);
         rest = rest.slice(temp.length);
       } else if (part.type === "group") {

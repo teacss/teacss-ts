@@ -138,7 +138,7 @@ export const filters: Rule<Theme>[] = [
   [/^(backdrop-)?sepia:(.+)$/, filterMatcher("sepia", filterAmount), { autocomplete: ["sepia", "sepia:<percent>"] }],
 
   // drop-shadow (filter only): theme scale (joined drop-shadow() layers) or arbitrary.
-  [/^drop-shadow:(.+)$/, dropShadowMatcher, { autocomplete: ["drop-shadow", "drop-shadow:$dropShadow"] }],
+  [/^drop-shadow:(.+)$/, dropShadowMatcher, { autocomplete: ["drop-shadow:$dropShadow", "drop-shadow:[]"] }],
 
   // SVG filter presentation attributes belong to Filter Effects, not compositing.
   [/^color-interpolation-filters:(.+)$/, ([, s]) => ({ "color-interpolation-filters": h.bracket.cssvar.global(s) }), { autocomplete: ["color-interpolation-filters:auto", "color-interpolation-filters:sRGB", "color-interpolation-filters:linearRGB"] }],

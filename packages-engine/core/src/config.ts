@@ -239,7 +239,7 @@ function mergeAutocompleteShorthands(shorthands: Record<string, string | string[
     const rs: Record<string, string> = {};
     for (const key of Object.keys(b)) {
       const value = b[key];
-      if (Array.isArray(value)) rs[key] = `(${value.join("|")})`;
+      if (Array.isArray(value)) rs[key] = value.length === 1 ? (value[0] ?? "") : `(${value.join("|")})`;
       else rs[key] = value;
     }
     return {

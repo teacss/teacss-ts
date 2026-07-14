@@ -178,7 +178,7 @@ export const svgs: Rule<Theme>[] = [
   [/^stroke-dashoffset:(.+)$/, ([, s]) => ({ "stroke-dashoffset": strokeDashoffset(s) }), { autocomplete: "stroke-dashoffset:<num>" }],
   globalValueRule(/^stroke-linecap:(.+)$/, "stroke-linecap", "stroke-linecap:[]"),
   globalValueRule(/^stroke-linejoin:(.+)$/, "stroke-linejoin", "stroke-linejoin:[]"),
-  [/^stroke-miterlimit:(.+)$/, ([, s]) => ({ "stroke-miterlimit": strokeMiterlimit(s) }), { autocomplete: "stroke-miterlimit:<num>" }],
+  [/^stroke-miterlimit:(.+)$/, ([, s]) => ({ "stroke-miterlimit": strokeMiterlimit(s) }), { autocomplete: "stroke-miterlimit:<integer>" }],
 
   // fill-opacity / stroke-opacity — `<alpha-value>`: a bare decimal stays as-is, otherwise number → `%` (same as `opacity:`).
   [/^fill-opacity:(.+)$/, ([, d]) => ({ "fill-opacity": svgOpacity(d) }), { autocomplete: "fill-opacity:<percent>" }],

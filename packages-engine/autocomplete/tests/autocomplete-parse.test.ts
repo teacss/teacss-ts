@@ -7,6 +7,12 @@ describe("autocomplete-parse", () => {
 
     expect(parsed.errors.map((error) => error.message)).toEqual(["Unknown template shorthand: <missing-value>"]);
   });
+
+  it("keeps CSS function parentheses literal when they are not an alternative group", () => {
+    const parsed = parseAutocomplete("marker-start:url(#arrow)");
+
+    expect(parsed.suggest("marker-start:")).toEqual(["marker-start:url(#arrow)"]);
+  });
   it("works", () => {
     const parsed = parseAutocomplete("prefix-(border|b)-(solid|dashed|dotted|double|hidden|none)(-suffix|)");
     expect(parsed.parts).toMatchInlineSnapshot(`
