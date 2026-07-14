@@ -1,8 +1,7 @@
 import { type Rule, type RuleContext } from "@teacss/core";
 import * as constants from "../constants";
-import { colorHandler, h, makeShorthandRules, makeStaticRules, resolveThemeVariable } from "../helpers";
+import { colorHandler, h, makeStaticRules, resolveThemeVariable } from "../helpers";
 import { inferNumericFunction, isNegativeNumericLiteral, nonnegativeCssLengthPercentageRe, nonnegativeCssNumberRe, splitTopLevelWhitespace } from "../helpers/css-value-syntax";
-import * as primitives from "../primitives";
 import type { Theme } from "../types";
 
 function spacingScale(theme: Theme, size: string): string | number | undefined {
@@ -65,8 +64,6 @@ function insetComponentRules(token: string, property: string, matcher: RegExp, r
  * the cap/junction component shorthands remain explicit supported boundaries.
  */
 export const gutters: Rule<Theme>[] = [
-  ...makeShorthandRules("rule", primitives.borderValue),
-
   ...makeStaticRules("rule-break", constants.gapRuleBreakValues),
   ...makeStaticRules("rule-column-break", constants.gapRuleBreakValues, { property: "column-rule-break" }),
   ...makeStaticRules("rule-row-break", constants.gapRuleBreakValues, { property: "row-rule-break" }),

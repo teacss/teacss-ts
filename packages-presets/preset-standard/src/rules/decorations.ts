@@ -57,11 +57,11 @@ export const decorations: Rule<Theme>[] = [
   // text-orientation: `text-orientation:`.
   ...makeStaticRules("text-orientation", constants.textOrientationValues),
 
-  // ── text decoration: `text-decoration-{line,style,color,thickness}:` (full) + `decoration-{line,style,color,thickness}:` (abbrev). No `decoration:` family overload (v00.01). ──
+  // ── text decoration uses the focused `decoration-{line,style,color,thickness}:` prefixes. No `decoration:` family overload (v00.01). ──
   // `decoration-line:` emits text-decoration-line; `strikeline` maps to the CSS `line-through` value.
   ...makeStaticRules("decoration-line", constants.decorationLineValues, { valueMap: { strikeline: "line-through" }, property: "text-decoration-line" }),
   ...makeStaticRules("decoration-style", constants.decorationStyleValues, { property: "text-decoration-style" }),
-  // text-decoration-thickness: `text-decoration-thickness:` (full) + `decoration-thickness:` (abbrev); enum (auto/from-font) + bare→px.
+  // text-decoration-thickness: `decoration-thickness:`; enum (auto/from-font) + bare→px.
   ...makeStaticRules("decoration-thickness", constants.decorationThicknessValues, { property: "text-decoration-thickness" }),
   // text-underline-position: `underline-position:`; combinations such as `under left` use `[…]`.
   ...makeStaticRules("underline-position", constants.textUnderlinePositionValues, { property: "text-underline-position" }),
@@ -102,7 +102,7 @@ export const decorations: Rule<Theme>[] = [
   globalValueRule(/^decoration-style:(.+)$/, "text-decoration-style", "decoration-style:[]"),
   [/^decoration-color:(.+)$/, decorationColor, { autocomplete: "decoration-color:$colors" }],
   [/^decoration-thickness:(.+)$/, ([, b]) => ({ "text-decoration-thickness": resolveDecorationLength(b, decorationThicknessKeywords, true) }), { autocomplete: ["decoration-thickness:<num>", "decoration-thickness:(auto|from-font)"] }],
-  // text-underline-offset: `text-underline-offset:` (full) + `underline-offset:` (abbrev); auto | <length>(bare→px) | <percentage> | [...] | $var | globals.
+  // text-underline-offset: `underline-offset:`; auto | <length>(bare→px) | <percentage> | [...] | $var | globals.
   [/^underline-offset:(.+)$/, ([, s]) => ({ "text-underline-offset": resolveDecorationLength(s, underlineOffsetKeywords) }), { autocomplete: "underline-offset:<num>" }],
   globalValueRule(/^underline-position:(.+)$/, "text-underline-position", ["underline-position:(auto|under|left|right)", "underline-position:[]"]),
   // CSS Text Decoration L4 pending longhands use the shared decoration-* utility family.

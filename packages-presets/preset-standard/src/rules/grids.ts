@@ -9,7 +9,7 @@ import type { Theme } from "../types";
  * (and `-span` / `-start` / `-end`). (Flex lives in flexbox.ts; box-alignment in alignments.ts.)
  */
 
-// grid-template-columns/rows value: keywords + `<num>` repeat() sugar; track-lists via arbitrary `[…]`.
+// grid-columns/rows value: keywords + `<num>` repeat() sugar; track-lists via arbitrary `[…]`.
 function gridTemplateValue(v: string): string | number | undefined {
   if (v === "none" || v === "subgrid") return v;
   if (v === "stretch") return "minmax(0, 1fr)";
@@ -34,13 +34,13 @@ export const grids: Rule<Theme>[] = [
   ...makeStaticRules("item-pack", constants.itemPackValues, { valueMap: { "dense-balance": "dense balance" } }),
   // ── grid templates ─────────────────────────────────────────────────────────
   [
-    /^(grid-columns|grid-rows|grid-template-columns|grid-template-rows):(.+)$/,
+    /^(grid-columns|grid-rows):(.+)$/,
     ([, prefix, v]) => {
       const val = gridTemplateValue(v);
       if (val == null) return;
       return { [prefix.includes("col") ? "grid-template-columns" : "grid-template-rows"]: val };
     },
-    { autocomplete: ["(grid-columns|grid-rows):<num>", "(grid-columns|grid-rows):(none|subgrid|stretch)", "(grid-template-columns|grid-template-rows):<num>"] },
+    { autocomplete: ["(grid-columns|grid-rows):<num>", "(grid-columns|grid-rows):(none|subgrid|stretch)"] },
   ],
 
   // ── grid-column / grid-row ───────────────────────────────────────────────
@@ -48,8 +48,7 @@ export const grids: Rule<Theme>[] = [
     /^grid-(column|row)-span:(.+)$/,
     ([, c, s]) => {
       if (s === "full") return { [`grid-${c}`]: "1/-1" };
-      const v = h.bracket.number(s);
-      if (v != null) return { [`grid-${c}`]: `span ${v}/span ${v}` };
+      if (/^[1-9]\d*$/.test(s)) return { [`grid-${c}`]: `span ${s}/span ${s}` };
     },
     { autocomplete: ["(grid-column|grid-row)-span:<num>", "(grid-column|grid-row)-span:full"] },
   ],

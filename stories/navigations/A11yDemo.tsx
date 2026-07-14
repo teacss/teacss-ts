@@ -12,7 +12,7 @@ const a11yTable = { ...tables.adjustments, ...tables.navigations } as GeneratedV
 const buttonClassName =
   "appearance:none justify-self:start p-y:[10px] p-x:[14px] border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_18%,transparent)] bg-color:[color-mix(in_oklab,currentColor_5%,transparent)] text-color:inherit font-family:inherit font-size:inherit line-height:inherit cursor:pointer outline-offset:3";
 const sampleFrameClassName = `${ruleFrameClassName} m:0 p:3x line-height:[1.6]`;
-const forcedColorSampleClassName = "box-sizing:border min-w:0 p:3x text-color:white bg-image:[linear-gradient(135deg,#0f766e,#ec4899)] border-width:2 border-style:solid border-color:transparent";
+const forcedColorSampleClassName = "box-sizing:border-box min-w:0 p:3x text-color:white bg-image:[linear-gradient(135deg,#0f766e,#ec4899)] border-width:2 border-style:solid border-color:transparent";
 
 type A11yExampleGroup = CoreExampleGroup<ReactNode>;
 

@@ -197,7 +197,6 @@ function blockStepRoundGuidance(value: string) {
 }
 
 function blockStepGuidance(value: string) {
-  if (value === "block-step") return "Applies the TeaCSS project default 1lh block rhythm step, matching one computed line height.";
   return supportedValueGuidance("block-step", value);
 }
 
@@ -482,7 +481,7 @@ function InlineMetricSample({ label, className }: { label: string; className: st
     <LabeledSample label={label} className="min-w:0 max-w:full overflow-x:auto grid-columns:[minmax(0,1fr)]">
       <p className={`${typographyFrameClassName} w:[380px] max-w:full font-family:sans font-size:[32px] line-height:[48px]`}>
         line
-        <span data-inline-metric-target={label} className={`${className} d:inline bg-color:[color-mix(in_oklab,currentColor_10%,transparent)] outline outline-width:1 outline-color:current font-family:sans font-size:[32px] line-height:[48px]`}>
+        <span data-inline-metric-target={label} className={`${className} d:inline bg-color:[color-mix(in_oklab,currentColor_10%,transparent)] outline-style:solid outline-width:1 outline-color:current font-family:sans font-size:[32px] line-height:[48px]`}>
           Ágypq
         </span>
         line
@@ -495,7 +494,7 @@ function TextMetricBlockSample({ label, className }: { label: string; className:
   return (
     <LabeledSample label={label} className="min-w:0 max-w:full overflow-x:auto grid-columns:[minmax(0,1fr)]">
       <div data-text-metric-frame={label} className={`${typographyFrameClassName} w:[380px] max-w:full`}>
-        <p data-text-metric-target={label} className={`${className} m:0 w:full max-w:full bg-color:[color-mix(in_oklab,currentColor_10%,transparent)] outline outline-width:1 outline-color:current font-family:sans font-size:[32px] line-height:[48px]`}>
+        <p data-text-metric-target={label} className={`${className} m:0 w:full max-w:full bg-color:[color-mix(in_oklab,currentColor_10%,transparent)] outline-style:solid outline-width:1 outline-color:current font-family:sans font-size:[32px] line-height:[48px]`}>
           Ágypq typography metrics
         </p>
       </div>
@@ -508,7 +507,7 @@ function InlineSizingSample({ label, className }: { label: string; className: st
     <LabeledSample label={label} className="min-w:0 max-w:full overflow-x:auto grid-columns:[minmax(0,1fr)]">
       <p className={`${typographyFrameClassName} w:[380px] max-w:full font-family:sans font-size:[32px] line-height:[64px]`}>
         line
-        <span data-inline-sizing-target={label} className={`${className} d:inline bg-color:[color-mix(in_oklab,currentColor_16%,transparent)] outline outline-width:1 outline-color:current font-family:sans font-size:[32px]`}>
+        <span data-inline-sizing-target={label} className={`${className} d:inline bg-color:[color-mix(in_oklab,currentColor_16%,transparent)] outline-style:solid outline-width:1 outline-color:current font-family:sans font-size:[32px]`}>
           Ágypq
         </span>
         line
@@ -775,14 +774,6 @@ export function LineClampDemo() {
       table={typographyTable}
       title="line-clamp"
     >
-      <DemoSection label="No clamp" note="none removes line clamping so the text can grow to its natural height.">
-        <div className={demoSampleGridClassName}>
-          <LineClampSample label="line-clamp:none" className="line-clamp:none">
-            {textBlock} {textBlock}
-          </LineClampSample>
-        </div>
-      </DemoSection>
-
       <DemoSection label="Multi-line clamps" note="Numeric values keep a preview to a fixed number of visible lines.">
         <div className={demoSampleGridClassName}>
           <LineClampSample label="line-clamp:1" className="line-clamp:1">
@@ -958,17 +949,9 @@ export function BlockStepRoundDemo() {
 export function BlockStepDemo() {
   const rows = rowsFor("block-step", blockStepGuidance);
   return (
-    <GuidedTypographyDemo
-      title="block-step"
-      intro="Use the bare class for the project default, or pass a complete block-step shorthand through brackets or a CSS variable."
-      note="The bare class emits block-step:1lh. Use `:[…]` or `:$value` for a complete shorthand, and focused longhands when one part needs to cascade independently."
-      rows={rows}
-    >
-      <BrowserGatedCssNote property="block-step" value="1lh" effect="guaranteed live one-line-height block rhythm" />
+    <GuidedTypographyDemo title="block-step" intro="Pass a complete block-step shorthand through brackets or a CSS variable." note="Use `:[…]` or `:$value` for a complete shorthand, and focused longhands when one part needs to cascade independently." rows={rows}>
+      <BrowserGatedCssNote property="block-step" value="24px padding-box start nearest" effect="guaranteed live block rhythm" />
       <div className={demoSampleGridClassName}>
-        <BlockStepSample label="block-step" className="block-step">
-          TeaCSS project default one-line-height rhythm step
-        </BlockStepSample>
         <BlockStepSample label="block-step:[24px_padding-box_start_nearest]" className="block-step:[24px_padding-box_start_nearest]">
           explicit size, insertion box, alignment, and rounding
         </BlockStepSample>

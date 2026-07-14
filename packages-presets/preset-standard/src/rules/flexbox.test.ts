@@ -123,7 +123,7 @@ describe("flex-shrink (flex-shrink)", () => {
 describe("order", () => {
   assertRule("order:first", ".order\\:first{order:calc(-infinity);}");
   assertRule("order:last", ".order\\:last{order:calc(infinity);}");
-  assertRule("order:none", ".order\\:none{order:0;}");
+  assertRule("order:none", "");
 
   assertRule("order:0", ".order\\:0{order:0;}");
   assertRule("order:1", ".order\\:1{order:1;}");

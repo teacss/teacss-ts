@@ -21,7 +21,7 @@ type GuideSummaryItem = {
 };
 
 const inlineCodeClassName = "font-family:mono@_code font-size:[12px]@_code bg-color:[color-mix(in_oklab,currentColor_8%,transparent)]@_code p-y:[1px]@_code p-x:[5px]@_code white-space:nowrap@_code";
-const pageClassName = "box-sizing:border box-sizing:border@_* font-family:sans font-family:mono@_code text-color:$color-foreground line-height:[1.6]";
+const pageClassName = "box-sizing:border-box box-sizing:border-box@_* font-family:sans font-family:mono@_code text-color:$color-foreground line-height:[1.6]";
 const pageWidthClassNames = { default: "max-w:[1040px]", wide: "max-w:[1260px]" } as const;
 const headerClassName = "d:grid gap:3x p-t:0 p-x:0 p-b:[22px] border-b-width:1 border-b-style:solid border-b-color:[color-mix(in_oklab,currentColor_18%,transparent)]";
 const eyebrowClassName = "m:0 font-family:mono font-size:[12px] font-weight:[650] text-color:$teacss-accent";

@@ -78,16 +78,16 @@ inline-size: -> a-size:
 block-size: -> c-size:
 
 inline-sizing: stays inline-sizing:
-block-step stays block-step (bare utility)
+block-step: stays block-step:
 block-step-size: stays block-step-size:
 block-step-insert: stays block-step-insert:
 block-step-align: stays block-step-align:
 block-step-round: stays block-step-round:
 ```
 
-`block-step` 的 bare 形式是 shorthand API 决策，不是方向 alias。它输出
-`block-step: 1lh`。完整 shorthand 使用 `block-step:[…]` 或
-`block-step:$value`；需要单独控制时使用四个 `block-step-*:` longhand。
+`block-step` 是 shorthand API，不是方向 alias。它没有 bare 默认值；完整
+shorthand 使用 `block-step:[…]` 或 `block-step:$value`，需要单独控制时使用
+四个 `block-step-*:` longhand。
 
 ## Spacing
 
@@ -771,8 +771,8 @@ resize:vertical
 resize:block
 resize:inline
 
-float:start
-clear:end
+float:inline-start
+clear:inline-end
 caption-side:inline-start
 ruby-position:over
 text-align:start

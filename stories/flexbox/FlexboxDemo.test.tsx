@@ -47,7 +47,7 @@ describe("OrderDemo", () => {
     expect(html.includes("Global keywords")).toEqual(true);
     expect(html.includes("order:first")).toEqual(true);
     expect(html.includes("order:last")).toEqual(true);
-    expect(html.includes("order:none")).toEqual(true);
+    expect(html.includes("order:0")).toEqual(true);
     expect(html.includes("order:-2")).toEqual(true);
     expect(html.includes("order:0")).toEqual(true);
     expect(html.includes("order:1")).toEqual(true);

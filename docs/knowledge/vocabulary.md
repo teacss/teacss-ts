@@ -244,20 +244,17 @@ Group order:
 | `position:revert-layer` | `position:revert-layer;` |
 | … | Storybook 展示剩余 6 条生成示例 |
 
-### box-sizing · stable · direct
+### box-sizing
 
-| 名称 | 角色 | 结果 |
-|---|---|---|
-| `box-sizing:border` | canonical | `box-sizing:border-box;` |
-| `box-sizing:content` | canonical | `box-sizing:content-box;` |
-| `box-sizing:border-box` | alias | `box-sizing:border-box;` |
-| `box-sizing:content-box` | alias | `box-sizing:content-box;` |
-| `box-sizing:inherit` | canonical | `box-sizing:inherit;` |
-| `box-sizing:initial` | canonical | `box-sizing:initial;` |
-| `box-sizing:revert` | canonical | `box-sizing:revert;` |
-| `box-sizing:revert-layer` | canonical | `box-sizing:revert-layer;` |
-| `box-sizing:unset` | canonical | `box-sizing:unset;` |
-| … |  | Storybook 展示剩余 2 条生成示例 |
+| 名称 | 结果 |
+|---|---|
+| `box-sizing:border-box` | `box-sizing:border-box;` |
+| `box-sizing:content-box` | `box-sizing:content-box;` |
+| `box-sizing:inherit` | `box-sizing:inherit;` |
+| `box-sizing:initial` | `box-sizing:initial;` |
+| `box-sizing:revert` | `box-sizing:revert;` |
+| `box-sizing:revert-layer` | `box-sizing:revert-layer;` |
+| `box-sizing:unset` | `box-sizing:unset;` |
 
 ### float
 
@@ -265,14 +262,14 @@ Group order:
 |---|---|
 | `float:left` | `float:left;` |
 | `float:right` | `float:right;` |
-| `float:start` | `float:inline-start;` |
-| `float:end` | `float:inline-end;` |
 | `float:inline-start` | `float:inline-start;` |
 | `float:inline-end` | `float:inline-end;` |
 | `float:none` | `float:none;` |
 | `float:inherit` | `float:inherit;` |
 | `float:initial` | `float:initial;` |
-| … | Storybook 展示剩余 3 条生成示例 |
+| `float:revert` | `float:revert;` |
+| `float:revert-layer` | `float:revert-layer;` |
+| … | Storybook 展示剩余 1 条生成示例 |
 
 ### clear
 
@@ -281,13 +278,13 @@ Group order:
 | `clear:left` | `clear:left;` |
 | `clear:right` | `clear:right;` |
 | `clear:both` | `clear:both;` |
-| `clear:start` | `clear:inline-start;` |
-| `clear:end` | `clear:inline-end;` |
 | `clear:inline-start` | `clear:inline-start;` |
 | `clear:inline-end` | `clear:inline-end;` |
 | `clear:none` | `clear:none;` |
 | `clear:inherit` | `clear:inherit;` |
-| … | Storybook 展示剩余 4 条生成示例 |
+| `clear:initial` | `clear:initial;` |
+| `clear:revert` | `clear:revert;` |
+| … | Storybook 展示剩余 2 条生成示例 |
 
 ### z-index
 
@@ -501,14 +498,14 @@ Group order:
 |---|---|
 | `order:first` | `order:calc(-infinity);` |
 | `order:last` | `order:calc(infinity);` |
-| `order:none` | `order:0;` |
 | `order:0` | `order:0;` |
 | `order:1` | `order:1;` |
 | `order:-2` | `order:-2;` |
 | `order:[3]` | `order:3;` |
 | `order:$order` | `order:var(--order);` |
 | `order:inherit` | `order:inherit;` |
-| … | Storybook 展示剩余 4 条生成示例 |
+| `order:initial` | `order:initial;` |
+| … | Storybook 展示剩余 3 条生成示例 |
 
 ## grids
 
@@ -664,7 +661,9 @@ Group order:
 | `grid-row-end:auto` | `grid-row-end:auto;` |
 | `grid-row-end:[span_2]` | `grid-row-end:span 2;` |
 
-### item-direction
+### item-direction · experimental · direct
+
+> CSS Grid Level 3 item-flow controls have limited browser support.
 
 | 名称 | 结果 |
 |---|---|
@@ -679,7 +678,9 @@ Group order:
 | `item-direction:revert-layer` | `item-direction:revert-layer;` |
 | … | Storybook 展示剩余 1 条生成示例 |
 
-### item-track
+### item-track · experimental · direct
+
+> CSS Grid Level 3 item-flow controls have limited browser support.
 
 | 名称 | 结果 |
 |---|---|
@@ -694,7 +695,9 @@ Group order:
 | `item-track:revert-layer` | `item-track:revert-layer;` |
 | … | Storybook 展示剩余 1 条生成示例 |
 
-### item-wrap
+### item-wrap · experimental · direct
+
+> CSS Grid Level 3 item-flow controls have limited browser support.
 
 | 名称 | 结果 |
 |---|---|
@@ -709,7 +712,9 @@ Group order:
 | `item-wrap:revert` | `item-wrap:revert;` |
 | … | Storybook 展示剩余 3 条生成示例 |
 
-### item-cross
+### item-cross · experimental · direct
+
+> CSS Grid Level 3 item-flow controls have limited browser support.
 
 | 名称 | 结果 |
 |---|---|
@@ -724,7 +729,9 @@ Group order:
 | `item-cross:revert` | `item-cross:revert;` |
 | … | Storybook 展示剩余 3 条生成示例 |
 
-### item-pack
+### item-pack · experimental · direct
+
+> CSS Grid Level 3 item-flow controls have limited browser support.
 
 | 名称 | 结果 |
 |---|---|
@@ -751,9 +758,9 @@ Group order:
 | `justify-content:end` | `justify-content:flex-end;` |
 | `justify-content:safe-end` | `justify-content:safe flex-end;` |
 | `justify-content:normal` | `justify-content:normal;` |
-| `justify-content:between` | `justify-content:space-between;` |
-| `justify-content:around` | `justify-content:space-around;` |
-| `justify-content:evenly` | `justify-content:space-evenly;` |
+| `justify-content:space-between` | `justify-content:space-between;` |
+| `justify-content:space-around` | `justify-content:space-around;` |
+| `justify-content:space-evenly` | `justify-content:space-evenly;` |
 | … | Storybook 展示剩余 6 条生成示例 |
 
 ### justify-items
@@ -794,9 +801,9 @@ Group order:
 | `align-content:start` | `align-content:flex-start;` |
 | `align-content:end` | `align-content:flex-end;` |
 | `align-content:normal` | `align-content:normal;` |
-| `align-content:between` | `align-content:space-between;` |
-| `align-content:around` | `align-content:space-around;` |
-| `align-content:evenly` | `align-content:space-evenly;` |
+| `align-content:space-between` | `align-content:space-between;` |
+| `align-content:space-around` | `align-content:space-around;` |
+| `align-content:space-evenly` | `align-content:space-evenly;` |
 | `align-content:baseline` | `align-content:baseline;` |
 | `align-content:stretch` | `align-content:stretch;` |
 | … | Storybook 展示剩余 5 条生成示例 |
@@ -840,9 +847,9 @@ Group order:
 | `place-content:start` | `place-content:start;` |
 | `place-content:end` | `place-content:end;` |
 | `place-content:safe-end` | `place-content:safe end;` |
-| `place-content:between` | `place-content:space-between;` |
-| `place-content:around` | `place-content:space-around;` |
-| `place-content:evenly` | `place-content:space-evenly;` |
+| `place-content:space-between` | `place-content:space-between;` |
+| `place-content:space-around` | `place-content:space-around;` |
+| `place-content:space-evenly` | `place-content:space-evenly;` |
 | `place-content:stretch` | `place-content:stretch;` |
 | … | Storybook 展示剩余 5 条生成示例 |
 
@@ -893,11 +900,12 @@ Group order:
 | `gap:8x` | `gap:var(--spacing-8x);` |
 | … | Storybook 展示剩余 24 条生成示例 |
 
-### rule
+### rule · experimental · direct
+
+> CSS gap decorations are a draft feature with limited browser support.
 
 | 名称 | 结果 |
 |---|---|
-| `rule` | `rule:1px solid var(--color-border, #D9D9D9);` |
 | `rule:[2px_solid_red]` | `rule:2px solid red;` |
 | `rule:[thin_dashed_currentColor]` | `rule:thin dashed currentColor;` |
 | `rule:[repeat(2,_1px_solid_red,_3px_dotted_blue)]` | `rule:repeat(2, 1px solid red, 3px dotted blue);` |
@@ -906,9 +914,12 @@ Group order:
 | `rule:initial` | `rule:initial;` |
 | `rule:revert` | `rule:revert;` |
 | `rule:revert-layer` | `rule:revert-layer;` |
-| … | Storybook 展示剩余 19 条生成示例 |
+| `rule:unset` | `rule:unset;` |
+| … | Storybook 展示剩余 18 条生成示例 |
 
-### rule-break
+### rule-break · experimental · direct
+
+> CSS gap decorations are a draft feature with limited browser support.
 
 | 名称 | 结果 |
 |---|---|
@@ -923,7 +934,9 @@ Group order:
 | `rule-column-break:normal` | `column-rule-break:normal;` |
 | … | Storybook 展示剩余 15 条生成示例 |
 
-### rule-color
+### rule-color · experimental · direct
+
+> CSS gap decorations are a draft feature with limited browser support.
 
 | 名称 | 结果 |
 |---|---|
@@ -938,7 +951,9 @@ Group order:
 | `rule-color:gray-800` | `rule-color:var(--color-gray-800);` |
 | … | Storybook 展示剩余 1155 条生成示例 |
 
-### rule-inset
+### rule-inset · experimental · direct
+
+> CSS gap decorations are a draft feature with limited browser support.
 
 | 名称 | 结果 |
 |---|---|
@@ -953,7 +968,9 @@ Group order:
 | `rule-inset:overlap-join` | `rule-inset:overlap-join;` |
 | … | Storybook 展示剩余 33 条生成示例 |
 
-### rule-inset-cap
+### rule-inset-cap · experimental · direct
+
+> CSS gap decorations are a draft feature with limited browser support.
 
 | 名称 | 结果 |
 |---|---|
@@ -968,7 +985,9 @@ Group order:
 | `rule-inset-cap:overlap-join` | `rule-inset-cap:overlap-join;` |
 | … | Storybook 展示剩余 36 条生成示例 |
 
-### rule-inset-junction
+### rule-inset-junction · experimental · direct
+
+> CSS gap decorations are a draft feature with limited browser support.
 
 | 名称 | 结果 |
 |---|---|
@@ -983,7 +1002,9 @@ Group order:
 | `rule-inset-junction:overlap-join` | `rule-inset-junction:overlap-join;` |
 | … | Storybook 展示剩余 36 条生成示例 |
 
-### rule-inset-start
+### rule-inset-start · experimental · direct
+
+> CSS gap decorations are a draft feature with limited browser support.
 
 | 名称 | 结果 |
 |---|---|
@@ -998,7 +1019,9 @@ Group order:
 | `rule-inset-start:overlap-join` | `rule-inset-start:overlap-join;` |
 | … | Storybook 展示剩余 33 条生成示例 |
 
-### rule-inset-end
+### rule-inset-end · experimental · direct
+
+> CSS gap decorations are a draft feature with limited browser support.
 
 | 名称 | 结果 |
 |---|---|
@@ -1013,7 +1036,9 @@ Group order:
 | `rule-inset-end:overlap-join` | `rule-inset-end:overlap-join;` |
 | … | Storybook 展示剩余 33 条生成示例 |
 
-### rule-overlap
+### rule-overlap · experimental · direct
+
+> CSS gap decorations are a draft feature with limited browser support.
 
 | 名称 | 结果 |
 |---|---|
@@ -1025,7 +1050,9 @@ Group order:
 | `rule-overlap:revert-layer` | `rule-overlap:revert-layer;` |
 | `rule-overlap:unset` | `rule-overlap:unset;` |
 
-### rule-style
+### rule-style · experimental · direct
+
+> CSS gap decorations are a draft feature with limited browser support.
 
 | 名称 | 结果 |
 |---|---|
@@ -1040,7 +1067,9 @@ Group order:
 | `rule-style:hidden` | `rule-style:hidden;` |
 | … | Storybook 展示剩余 45 条生成示例 |
 
-### rule-visibility-items
+### rule-visibility-items · experimental · direct
+
+> CSS gap decorations are a draft feature with limited browser support.
 
 | 名称 | 结果 |
 |---|---|
@@ -1055,7 +1084,9 @@ Group order:
 | `rule-vis:unset` | `rule-visibility-items:unset;` |
 | … | Storybook 展示剩余 21 条生成示例 |
 
-### rule-width
+### rule-width · experimental · direct
+
+> CSS gap decorations are a draft feature with limited browser support.
 
 | 名称 | 结果 |
 |---|---|
@@ -1072,7 +1103,7 @@ Group order:
 
 ## gradients
 
-### background-gradient
+### background-gradient · stable · composer
 
 | 名称 | 结果 |
 |---|---|
@@ -1087,7 +1118,7 @@ Group order:
 | `g-to:bottom` | `--T-g-linear:to bottom;` |
 | … | Storybook 展示剩余 561 条生成示例 |
 
-### border-gradient
+### border-gradient · stable · composer
 
 | 名称 | 结果 |
 |---|---|
@@ -1102,7 +1133,7 @@ Group order:
 | `border-g-to:bottom` | `--T-g-border-linear:to bottom;` |
 | … | Storybook 展示剩余 279 条生成示例 |
 
-### mask-gradient
+### mask-gradient · stable · composer
 
 | 名称 | 结果 |
 |---|---|
@@ -1117,7 +1148,7 @@ Group order:
 | `mask-g-to:bottom` | `--T-g-mask-linear-direction:to bottom;` |
 | … | Storybook 展示剩余 814 条生成示例 |
 
-### mask-edges
+### mask-edges · stable · composer
 
 | 名称 | 结果 |
 |---|---|
@@ -1407,16 +1438,16 @@ Group order:
 
 | 名称 | 结果 |
 |---|---|
-| `border` | `border:1px solid var(--color-border, #D9D9D9);` |
-| `border-x` | `border-left:1px solid var(--color-border, #D9D9D9);border-right:1px solid var(--color-border, #D9D9D9);` |
-| `border-y` | `border-top:1px solid var(--color-border, #D9D9D9);border-bottom:1px solid var(--color-border, #D9D9D9);` |
-| `border-a` | `border-inline:1px solid var(--color-border, #D9D9D9);` |
-| `border-c` | `border-block:1px solid var(--color-border, #D9D9D9);` |
-| `border-t` | `border-top:1px solid var(--color-border, #D9D9D9);` |
-| `border-r` | `border-right:1px solid var(--color-border, #D9D9D9);` |
-| `border-b` | `border-bottom:1px solid var(--color-border, #D9D9D9);` |
-| `border-l` | `border-left:1px solid var(--color-border, #D9D9D9);` |
-| … | Storybook 展示剩余 95 条生成示例 |
+| `border:[1px_solid_red]` | `border:1px solid red;` |
+| `border:$border` | `border:var(--border);` |
+| `border:inherit` | `border:inherit;` |
+| `border:initial` | `border:initial;` |
+| `border:revert` | `border:revert;` |
+| `border:revert-layer` | `border:revert-layer;` |
+| `border:unset` | `border:unset;` |
+| `border-x:[1px_solid_red]` | `border-left:1px solid red;border-right:1px solid red;` |
+| `border-x:$border` | `border-left:var(--border);border-right:var(--border);` |
+| … | Storybook 展示剩余 82 条生成示例 |
 
 ### border-width
 
@@ -1463,7 +1494,9 @@ Group order:
 | `border-color:gray-800` | `border-color:var(--color-gray-800);` |
 | … | Storybook 展示剩余 4996 条生成示例 |
 
-### border-shape
+### border-shape · experimental · direct
+
+> CSS Borders Level 4 shape controls have limited browser support.
 
 | 名称 | 结果 |
 |---|---|
@@ -1594,7 +1627,9 @@ Group order:
 | `corner:round` | `corner:round;` |
 | … | Storybook 展示剩余 382 条生成示例 |
 
-### corner-shape
+### corner-shape · experimental · direct
+
+> CSS Borders Level 4 shape controls have limited browser support.
 
 | 名称 | 结果 |
 |---|---|
@@ -1615,7 +1650,6 @@ Group order:
 
 | 名称 | 结果 |
 |---|---|
-| `outline` | `outline:1px solid var(--color-border, #D9D9D9);` |
 | `outline:[2px_solid_red]` | `outline:2px solid red;` |
 | `outline:$outline` | `outline:var(--outline);` |
 | `outline:inherit` | `outline:inherit;` |
@@ -1686,7 +1720,7 @@ Group order:
 
 ## dividers
 
-### divide-width
+### divide-width · stable · composer
 
 | 名称 | 结果 |
 |---|---|
@@ -1701,7 +1735,7 @@ Group order:
 | `divide-x-width:8` | `--T-divide-x-width:8px;border-inline-end-width:var(--T-divide-x-width);border-block-end-width:var(--T-divide-y-width);border-inline-end-style:var(--T-divide-style);border-block-end-style:var(--T-divide-style);border-inline-end-color:var(--T-divide-color);border-block-end-color:var(--T-divide-color);` |
 | … | Storybook 展示剩余 11 条生成示例 |
 
-### divide-style
+### divide-style · stable · composer
 
 | 名称 | 结果 |
 |---|---|
@@ -1716,7 +1750,7 @@ Group order:
 | `divide-style:hidden` | `--T-divide-style:hidden;border-inline-end-width:var(--T-divide-x-width);border-block-end-width:var(--T-divide-y-width);border-inline-end-style:var(--T-divide-style);border-block-end-style:var(--T-divide-style);border-inline-end-color:var(--T-divide-color);border-block-end-color:var(--T-divide-color);` |
 | … | Storybook 展示剩余 6 条生成示例 |
 
-### divide-color
+### divide-color · stable · composer
 
 | 名称 | 结果 |
 |---|---|
@@ -1876,7 +1910,7 @@ Group order:
 | `border-collapse` | `border-collapse:collapse;` |
 | `border-separate` | `border-collapse:separate;` |
 
-### border-spacing
+### border-spacing · stable · composer
 
 | 名称 | 结果 |
 |---|---|
@@ -2061,7 +2095,9 @@ Group order:
 | `box-decoration-break:revert-layer` | `box-decoration-break:revert-layer;` |
 | `box-decoration-break:unset` | `box-decoration-break:unset;` |
 
-### page
+### page · advanced · direct
+
+> Paged-media behavior depends on print engines and document formatters; verify the target renderer.
 
 | 名称 | 结果 |
 |---|---|
@@ -2094,7 +2130,9 @@ Group order:
 | `widows:3` | `widows:3;` |
 | `widows:$lines` | `widows:var(--lines);` |
 
-### running
+### running · advanced · direct
+
+> Paged-media behavior depends on print engines and document formatters; verify the target renderer.
 
 | 名称 | 结果 |
 |---|---|
@@ -2103,7 +2141,9 @@ Group order:
 | `running:--folio` | `running:--folio;` |
 | `running:$name` | `running:var(--name);` |
 
-### bookmark-level
+### bookmark-level · advanced · direct
+
+> Paged-media behavior depends on print engines and document formatters; verify the target renderer.
 
 | 名称 | 结果 |
 |---|---|
@@ -2113,7 +2153,9 @@ Group order:
 | `bookmark-level:3` | `bookmark-level:3;` |
 | `bookmark-level:$level` | `bookmark-level:var(--level);` |
 
-### bookmark-label
+### bookmark-label · advanced · direct
+
+> Paged-media behavior depends on print engines and document formatters; verify the target renderer.
 
 | 名称 | 结果 |
 |---|---|
@@ -2121,7 +2163,9 @@ Group order:
 | `bookmark-label:[attr(title)]` | `bookmark-label:attr(title);` |
 | `bookmark-label:$label` | `bookmark-label:var(--label);` |
 
-### bookmark-state
+### bookmark-state · advanced · direct
+
+> Paged-media behavior depends on print engines and document formatters; verify the target renderer.
 
 | 名称 | 结果 |
 |---|---|
@@ -2129,7 +2173,9 @@ Group order:
 | `bookmark-state:closed` | `bookmark-state:closed;` |
 | `bookmark-state:$state` | `bookmark-state:var(--state);` |
 
-### footnote-display
+### footnote-display · advanced · direct
+
+> Paged-media behavior depends on print engines and document formatters; verify the target renderer.
 
 | 名称 | 结果 |
 |---|---|
@@ -2138,7 +2184,9 @@ Group order:
 | `footnote-display:compact` | `footnote-display:compact;` |
 | `footnote-display:$display` | `footnote-display:var(--display);` |
 
-### footnote-policy
+### footnote-policy · advanced · direct
+
+> Paged-media behavior depends on print engines and document formatters; verify the target renderer.
 
 | 名称 | 结果 |
 |---|---|
@@ -2278,7 +2326,7 @@ Group order:
 | `overflow-m-x:4` | `overflow-clip-margin-left:4px;overflow-clip-margin-right:4px;` |
 | … | Storybook 展示剩余 69 条生成示例 |
 
-### text-overflow
+### text-overflow · stable · mixed
 
 | 名称 | 结果 |
 |---|---|
@@ -2292,7 +2340,6 @@ Group order:
 
 | 名称 | 结果 |
 |---|---|
-| `line-clamp:none` | `-webkit-line-clamp:unset;overflow:visible;display:block;-webkit-box-orient:horizontal;` |
 | `line-clamp:1` | `-webkit-line-clamp:1;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;` |
 | `line-clamp:2` | `-webkit-line-clamp:2;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;` |
 | `line-clamp:3` | `-webkit-line-clamp:3;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;` |
@@ -2301,7 +2348,7 @@ Group order:
 | `line-clamp:6` | `-webkit-line-clamp:6;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;` |
 | `line-clamp:7` | `-webkit-line-clamp:7;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;` |
 | `line-clamp:8` | `-webkit-line-clamp:8;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;` |
-| … | Storybook 展示剩余 1 条生成示例 |
+| `line-clamp:9` | `-webkit-line-clamp:9;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;` |
 
 ## scrolling
 
@@ -2430,7 +2477,9 @@ Group order:
 | `scroll-target-group:revert-layer` | `scroll-target-group:revert-layer;` |
 | `scroll-target-group:unset` | `scroll-target-group:unset;` |
 
-### scroll-start-target
+### scroll-start-target · experimental · direct
+
+> Scroll-start target selection is a draft feature with limited browser support.
 
 | 名称 | 结果 |
 |---|---|
@@ -2442,7 +2491,9 @@ Group order:
 | `scroll-start-target:revert-layer` | `scroll-start-target:revert-layer;` |
 | `scroll-start-target:unset` | `scroll-start-target:unset;` |
 
-### scroll-initial-target
+### scroll-initial-target · experimental · direct
+
+> Scroll-start target selection is a draft feature with limited browser support.
 
 | 名称 | 结果 |
 |---|---|
@@ -2545,7 +2596,7 @@ Group order:
 | `scrollbar-color:revert-layer` | `scrollbar-color:revert-layer;` |
 | `scrollbar-color:unset` | `scrollbar-color:unset;` |
 
-### scrollbar-thumb
+### scrollbar-thumb · stable · composer
 
 | 名称 | 结果 |
 |---|---|
@@ -2560,7 +2611,7 @@ Group order:
 | `scrollbar-thumb:gray-800` | `--T-scrollbar-thumb:var(--color-gray-800);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);` |
 | … | Storybook 展示剩余 376 条生成示例 |
 
-### scrollbar-track
+### scrollbar-track · stable · composer
 
 | 名称 | 结果 |
 |---|---|
@@ -3652,7 +3703,6 @@ Group order:
 
 | 名称 | 结果 |
 |---|---|
-| `block-step` | `block-step:1lh;` |
 | `block-step:[24px_padding-box_start_nearest]` | `block-step:24px padding-box start nearest;` |
 | `block-step:$value` | `block-step:var(--value);` |
 | `block-step:inherit` | `block-step:inherit;` |
@@ -4079,7 +4129,9 @@ Group order:
 | `text-emphasis-position:[over_right]` | `text-emphasis-position:over right;` |
 | `text-emphasis-position:$position` | `text-emphasis-position:var(--position);` |
 
-### text-emphasis-skip
+### text-emphasis-skip · experimental · direct
+
+> text-emphasis-skip is a draft property with limited browser support.
 
 | 名称 | 结果 |
 |---|---|
@@ -4196,7 +4248,7 @@ Group order:
 | `list-style-type:lower-roman` | `list-style-type:lower-roman;` |
 | `list-style-type:upper-roman` | `list-style-type:upper-roman;` |
 | `list-style-type:lower-greek` | `list-style-type:lower-greek;` |
-| … | Storybook 展示剩余 15 条生成示例 |
+| … | Storybook 展示剩余 14 条生成示例 |
 
 ### list-style-position
 
@@ -4296,7 +4348,9 @@ Group order:
 | `speak:revert-layer` | `speak:revert-layer;` |
 | `speak:unset` | `speak:unset;` |
 
-### voice-family
+### voice-family · advanced · direct
+
+> CSS Speech support varies widely by browser and assistive technology.
 
 | 名称 | 结果 |
 |---|---|
@@ -4311,7 +4365,9 @@ Group order:
 | `voice-family:unset` | `voice-family:unset;` |
 | … | Storybook 展示剩余 2 条生成示例 |
 
-### voice-rate
+### voice-rate · advanced · direct
+
+> CSS Speech support varies widely by browser and assistive technology.
 
 | 名称 | 结果 |
 |---|---|
@@ -4326,7 +4382,9 @@ Group order:
 | `voice-rate:revert` | `voice-rate:revert;` |
 | … | Storybook 展示剩余 5 条生成示例 |
 
-### voice-pitch
+### voice-pitch · advanced · direct
+
+> CSS Speech support varies widely by browser and assistive technology.
 
 | 名称 | 结果 |
 |---|---|
@@ -4341,7 +4399,9 @@ Group order:
 | `voice-pitch:revert-layer` | `voice-pitch:revert-layer;` |
 | … | Storybook 展示剩余 4 条生成示例 |
 
-### voice-range
+### voice-range · advanced · direct
+
+> CSS Speech support varies widely by browser and assistive technology.
 
 | 名称 | 结果 |
 |---|---|
@@ -4356,7 +4416,9 @@ Group order:
 | `voice-range:revert-layer` | `voice-range:revert-layer;` |
 | … | Storybook 展示剩余 4 条生成示例 |
 
-### voice-volume
+### voice-volume · advanced · direct
+
+> CSS Speech support varies widely by browser and assistive technology.
 
 | 名称 | 结果 |
 |---|---|
@@ -4371,7 +4433,9 @@ Group order:
 | `voice-volume:revert` | `voice-volume:revert;` |
 | … | Storybook 展示剩余 5 条生成示例 |
 
-### voice-stress
+### voice-stress · advanced · direct
+
+> CSS Speech support varies widely by browser and assistive technology.
 
 | 名称 | 结果 |
 |---|---|
@@ -4386,7 +4450,9 @@ Group order:
 | `voice-stress:revert-layer` | `voice-stress:revert-layer;` |
 | … | Storybook 展示剩余 1 条生成示例 |
 
-### voice-balance
+### voice-balance · advanced · direct
+
+> CSS Speech support varies widely by browser and assistive technology.
 
 | 名称 | 结果 |
 |---|---|
@@ -4401,7 +4467,9 @@ Group order:
 | `voice-balance:revert-layer` | `voice-balance:revert-layer;` |
 | … | Storybook 展示剩余 4 条生成示例 |
 
-### voice-duration
+### voice-duration · advanced · direct
+
+> CSS Speech support varies widely by browser and assistive technology.
 
 | 名称 | 结果 |
 |---|---|
@@ -4502,7 +4570,7 @@ Group order:
 
 ## shadows
 
-### shadow
+### shadow · stable · composer
 
 | 名称 | 结果 |
 |---|---|
@@ -4517,7 +4585,7 @@ Group order:
 | `shadow:[0_6px_18px_#0003]` | `--T-shadow:0 6px 18px #0003;box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-shadow-outline-shadow, 0 0 #0000), var(--T-shadow-outline-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
 | … | Storybook 展示剩余 6 条生成示例 |
 
-### shadow-color
+### shadow-color · stable · composer
 
 | 名称 | 结果 |
 |---|---|
@@ -4532,7 +4600,7 @@ Group order:
 | `shadow-color:gray-800` | `--T-shadow-color:var(--color-gray-800);` |
 | … | Storybook 展示剩余 376 条生成示例 |
 
-### shadow-outline-width
+### shadow-outline-width · stable · composer
 
 | 名称 | 结果 |
 |---|---|
@@ -4547,7 +4615,7 @@ Group order:
 | `shadow-outline-width:8` | `--T-shadow-outline-shadow:0 0 0 var(--T-shadow-outline-offset-width, 0px) var(--T-shadow-outline-offset-color, #fff), 0 0 0 calc(8px + var(--T-shadow-outline-offset-width, 0px)) var(--T-shadow-outline-color, currentColor);box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-shadow-outline-shadow, 0 0 #0000), var(--T-shadow-outline-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
 | … | Storybook 展示剩余 1 条生成示例 |
 
-### shadow-outline-color
+### shadow-outline-color · stable · composer
 
 | 名称 | 结果 |
 |---|---|
@@ -4562,7 +4630,7 @@ Group order:
 | `shadow-outline-color:gray-800` | `--T-shadow-outline-color:var(--color-gray-800);` |
 | … | Storybook 展示剩余 376 条生成示例 |
 
-### shadow-outline-offset
+### shadow-outline-offset · stable · composer
 
 | 名称 | 结果 |
 |---|---|
@@ -4577,7 +4645,7 @@ Group order:
 | `shadow-outline-offset:8` | `--T-shadow-outline-offset-width:8px;` |
 | … | Storybook 展示剩余 1 条生成示例 |
 
-### shadow-outline-offset-color
+### shadow-outline-offset-color · stable · composer
 
 | 名称 | 结果 |
 |---|---|
@@ -4592,7 +4660,7 @@ Group order:
 | `shadow-outline-offset-color:gray-800` | `--T-shadow-outline-offset-color:var(--color-gray-800);` |
 | … | Storybook 展示剩余 376 条生成示例 |
 
-### inset-shadow
+### inset-shadow · stable · composer
 
 | 名称 | 结果 |
 |---|---|
@@ -4607,7 +4675,7 @@ Group order:
 | `inset-shadow:initial` | `box-shadow:initial;` |
 | … | Storybook 展示剩余 3 条生成示例 |
 
-### inset-shadow-color
+### inset-shadow-color · stable · composer
 
 | 名称 | 结果 |
 |---|---|
@@ -4622,7 +4690,7 @@ Group order:
 | `inset-shadow-color:gray-800` | `--T-inset-shadow-color:var(--color-gray-800);` |
 | … | Storybook 展示剩余 376 条生成示例 |
 
-### inset-shadow-outline-width
+### inset-shadow-outline-width · stable · composer
 
 | 名称 | 结果 |
 |---|---|
@@ -4637,7 +4705,7 @@ Group order:
 | `inset-shadow-outline-width:8` | `--T-inset-shadow-outline-shadow:inset 0 0 0 8px var(--T-inset-shadow-outline-color, currentColor);box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-shadow-outline-shadow, 0 0 #0000), var(--T-shadow-outline-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
 | … | Storybook 展示剩余 1 条生成示例 |
 
-### inset-shadow-outline-color
+### inset-shadow-outline-color · stable · composer
 
 | 名称 | 结果 |
 |---|---|
@@ -4652,7 +4720,7 @@ Group order:
 | `inset-shadow-outline-color:gray-800` | `--T-inset-shadow-outline-color:var(--color-gray-800);` |
 | … | Storybook 展示剩余 376 条生成示例 |
 
-### text-shadow
+### text-shadow · stable · composer
 
 | 名称 | 结果 |
 |---|---|
@@ -4667,7 +4735,7 @@ Group order:
 | `text-shadow:$textShadow` | `text-shadow:var(--textShadow);` |
 | … | Storybook 展示剩余 5 条生成示例 |
 
-### text-shadow-color
+### text-shadow-color · stable · composer
 
 | 名称 | 结果 |
 |---|---|
@@ -4809,7 +4877,9 @@ Group order:
 
 ## svgs
 
-### fill-color
+### fill-color · experimental · direct
+
+> CSS fill and stroke are interoperable on SVG; verify support before applying them to non-SVG HTML.
 
 | 名称 | 结果 |
 |---|---|
@@ -4851,7 +4921,9 @@ Group order:
 | `fill-rule:revert-layer` | `fill-rule:revert-layer;` |
 | `fill-rule:unset` | `fill-rule:unset;` |
 
-### stroke-color
+### stroke-color · experimental · direct
+
+> CSS fill and stroke are interoperable on SVG; verify support before applying them to non-SVG HTML.
 
 | 名称 | 结果 |
 |---|---|
@@ -5030,7 +5102,7 @@ Group order:
 
 ## filters
 
-### blur
+### blur · stable · composer
 
 | 名称 | 结果 |
 |---|---|
@@ -5042,7 +5114,7 @@ Group order:
 | `blur:5x` | `--T-blur:blur(var(--blur-5x));filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-opacity,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
 | `blur:6x` | `--T-blur:blur(var(--blur-6x));filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-opacity,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
 
-### brightness
+### brightness · stable · composer
 
 | 名称 | 结果 |
 |---|---|
@@ -5057,7 +5129,7 @@ Group order:
 | `brightness:60` | `--T-brightness:brightness(60%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-opacity,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
 | … | Storybook 展示剩余 9 条生成示例 |
 
-### contrast
+### contrast · stable · composer
 
 | 名称 | 结果 |
 |---|---|
@@ -5072,7 +5144,7 @@ Group order:
 | `contrast:60` | `--T-contrast:contrast(60%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-opacity,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
 | … | Storybook 展示剩余 9 条生成示例 |
 
-### grayscale
+### grayscale · stable · composer
 
 | 名称 | 结果 |
 |---|---|
@@ -5087,7 +5159,7 @@ Group order:
 | `grayscale:60` | `--T-grayscale:grayscale(60%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-opacity,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
 | … | Storybook 展示剩余 9 条生成示例 |
 
-### invert
+### invert · stable · composer
 
 | 名称 | 结果 |
 |---|---|
@@ -5102,7 +5174,7 @@ Group order:
 | `invert:60` | `--T-invert:invert(60%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-opacity,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
 | … | Storybook 展示剩余 9 条生成示例 |
 
-### filter-opacity
+### filter-opacity · stable · composer
 
 | 名称 | 结果 |
 |---|---|
@@ -5117,7 +5189,7 @@ Group order:
 | `filter-opacity:60` | `--T-opacity:opacity(60%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-opacity,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
 | … | Storybook 展示剩余 9 条生成示例 |
 
-### saturate
+### saturate · stable · composer
 
 | 名称 | 结果 |
 |---|---|
@@ -5132,7 +5204,7 @@ Group order:
 | `saturate:60` | `--T-saturate:saturate(60%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-opacity,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
 | … | Storybook 展示剩余 9 条生成示例 |
 
-### sepia
+### sepia · stable · composer
 
 | 名称 | 结果 |
 |---|---|
@@ -5147,7 +5219,7 @@ Group order:
 | `sepia:60` | `--T-sepia:sepia(60%);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-opacity,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
 | … | Storybook 展示剩余 9 条生成示例 |
 
-### hue-rotate
+### hue-rotate · stable · composer
 
 | 名称 | 结果 |
 |---|---|
@@ -5157,7 +5229,7 @@ Group order:
 | `hue-rotate:180` | `--T-hue-rotate:hue-rotate(180deg);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-opacity,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
 | `hue-rotate:270` | `--T-hue-rotate:hue-rotate(270deg);filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-opacity,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
 
-### drop-shadow
+### drop-shadow · stable · composer
 
 | 名称 | 结果 |
 |---|---|
@@ -5179,7 +5251,7 @@ Group order:
 | `filter:revert-layer` | `filter:revert-layer;` |
 | `filter:unset` | `filter:unset;` |
 
-### backdrop-blur
+### backdrop-blur · stable · composer
 
 | 名称 | 结果 |
 |---|---|
@@ -5191,7 +5263,7 @@ Group order:
 | `backdrop-blur:5x` | `--T-backdrop-blur:blur(var(--blur-5x));-webkit-backdrop-filter:var(--T-backdrop-blur,) var(--T-backdrop-brightness,) var(--T-backdrop-contrast,) var(--T-backdrop-grayscale,) var(--T-backdrop-hue-rotate,) var(--T-backdrop-invert,) var(--T-backdrop-opacity,) var(--T-backdrop-saturate,) var(--T-backdrop-sepia,);backdrop-filter:var(--T-backdrop-blur,) var(--T-backdrop-brightness,) var(--T-backdrop-contrast,) var(--T-backdrop-grayscale,) var(--T-backdrop-hue-rotate,) var(--T-backdrop-invert,) var(--T-backdrop-opacity,) var(--T-backdrop-saturate,) var(--T-backdrop-sepia,);` |
 | `backdrop-blur:6x` | `--T-backdrop-blur:blur(var(--blur-6x));-webkit-backdrop-filter:var(--T-backdrop-blur,) var(--T-backdrop-brightness,) var(--T-backdrop-contrast,) var(--T-backdrop-grayscale,) var(--T-backdrop-hue-rotate,) var(--T-backdrop-invert,) var(--T-backdrop-opacity,) var(--T-backdrop-saturate,) var(--T-backdrop-sepia,);backdrop-filter:var(--T-backdrop-blur,) var(--T-backdrop-brightness,) var(--T-backdrop-contrast,) var(--T-backdrop-grayscale,) var(--T-backdrop-hue-rotate,) var(--T-backdrop-invert,) var(--T-backdrop-opacity,) var(--T-backdrop-saturate,) var(--T-backdrop-sepia,);` |
 
-### backdrop-brightness
+### backdrop-brightness · stable · composer
 
 | 名称 | 结果 |
 |---|---|
@@ -5206,7 +5278,7 @@ Group order:
 | `backdrop-brightness:60` | `--T-backdrop-brightness:brightness(60%);-webkit-backdrop-filter:var(--T-backdrop-blur,) var(--T-backdrop-brightness,) var(--T-backdrop-contrast,) var(--T-backdrop-grayscale,) var(--T-backdrop-hue-rotate,) var(--T-backdrop-invert,) var(--T-backdrop-opacity,) var(--T-backdrop-saturate,) var(--T-backdrop-sepia,);backdrop-filter:var(--T-backdrop-blur,) var(--T-backdrop-brightness,) var(--T-backdrop-contrast,) var(--T-backdrop-grayscale,) var(--T-backdrop-hue-rotate,) var(--T-backdrop-invert,) var(--T-backdrop-opacity,) var(--T-backdrop-saturate,) var(--T-backdrop-sepia,);` |
 | … | Storybook 展示剩余 9 条生成示例 |
 
-### backdrop-contrast
+### backdrop-contrast · stable · composer
 
 | 名称 | 结果 |
 |---|---|
@@ -5221,7 +5293,7 @@ Group order:
 | `backdrop-contrast:60` | `--T-backdrop-contrast:contrast(60%);-webkit-backdrop-filter:var(--T-backdrop-blur,) var(--T-backdrop-brightness,) var(--T-backdrop-contrast,) var(--T-backdrop-grayscale,) var(--T-backdrop-hue-rotate,) var(--T-backdrop-invert,) var(--T-backdrop-opacity,) var(--T-backdrop-saturate,) var(--T-backdrop-sepia,);backdrop-filter:var(--T-backdrop-blur,) var(--T-backdrop-brightness,) var(--T-backdrop-contrast,) var(--T-backdrop-grayscale,) var(--T-backdrop-hue-rotate,) var(--T-backdrop-invert,) var(--T-backdrop-opacity,) var(--T-backdrop-saturate,) var(--T-backdrop-sepia,);` |
 | … | Storybook 展示剩余 9 条生成示例 |
 
-### backdrop-grayscale
+### backdrop-grayscale · stable · composer
 
 | 名称 | 结果 |
 |---|---|
@@ -5236,7 +5308,7 @@ Group order:
 | `backdrop-grayscale:60` | `--T-backdrop-grayscale:grayscale(60%);-webkit-backdrop-filter:var(--T-backdrop-blur,) var(--T-backdrop-brightness,) var(--T-backdrop-contrast,) var(--T-backdrop-grayscale,) var(--T-backdrop-hue-rotate,) var(--T-backdrop-invert,) var(--T-backdrop-opacity,) var(--T-backdrop-saturate,) var(--T-backdrop-sepia,);backdrop-filter:var(--T-backdrop-blur,) var(--T-backdrop-brightness,) var(--T-backdrop-contrast,) var(--T-backdrop-grayscale,) var(--T-backdrop-hue-rotate,) var(--T-backdrop-invert,) var(--T-backdrop-opacity,) var(--T-backdrop-saturate,) var(--T-backdrop-sepia,);` |
 | … | Storybook 展示剩余 9 条生成示例 |
 
-### backdrop-invert
+### backdrop-invert · stable · composer
 
 | 名称 | 结果 |
 |---|---|
@@ -5251,7 +5323,7 @@ Group order:
 | `backdrop-invert:60` | `--T-backdrop-invert:invert(60%);-webkit-backdrop-filter:var(--T-backdrop-blur,) var(--T-backdrop-brightness,) var(--T-backdrop-contrast,) var(--T-backdrop-grayscale,) var(--T-backdrop-hue-rotate,) var(--T-backdrop-invert,) var(--T-backdrop-opacity,) var(--T-backdrop-saturate,) var(--T-backdrop-sepia,);backdrop-filter:var(--T-backdrop-blur,) var(--T-backdrop-brightness,) var(--T-backdrop-contrast,) var(--T-backdrop-grayscale,) var(--T-backdrop-hue-rotate,) var(--T-backdrop-invert,) var(--T-backdrop-opacity,) var(--T-backdrop-saturate,) var(--T-backdrop-sepia,);` |
 | … | Storybook 展示剩余 9 条生成示例 |
 
-### backdrop-saturate
+### backdrop-saturate · stable · composer
 
 | 名称 | 结果 |
 |---|---|
@@ -5266,7 +5338,7 @@ Group order:
 | `backdrop-saturate:60` | `--T-backdrop-saturate:saturate(60%);-webkit-backdrop-filter:var(--T-backdrop-blur,) var(--T-backdrop-brightness,) var(--T-backdrop-contrast,) var(--T-backdrop-grayscale,) var(--T-backdrop-hue-rotate,) var(--T-backdrop-invert,) var(--T-backdrop-opacity,) var(--T-backdrop-saturate,) var(--T-backdrop-sepia,);backdrop-filter:var(--T-backdrop-blur,) var(--T-backdrop-brightness,) var(--T-backdrop-contrast,) var(--T-backdrop-grayscale,) var(--T-backdrop-hue-rotate,) var(--T-backdrop-invert,) var(--T-backdrop-opacity,) var(--T-backdrop-saturate,) var(--T-backdrop-sepia,);` |
 | … | Storybook 展示剩余 9 条生成示例 |
 
-### backdrop-sepia
+### backdrop-sepia · stable · composer
 
 | 名称 | 结果 |
 |---|---|
@@ -5281,7 +5353,7 @@ Group order:
 | `backdrop-sepia:60` | `--T-backdrop-sepia:sepia(60%);-webkit-backdrop-filter:var(--T-backdrop-blur,) var(--T-backdrop-brightness,) var(--T-backdrop-contrast,) var(--T-backdrop-grayscale,) var(--T-backdrop-hue-rotate,) var(--T-backdrop-invert,) var(--T-backdrop-opacity,) var(--T-backdrop-saturate,) var(--T-backdrop-sepia,);backdrop-filter:var(--T-backdrop-blur,) var(--T-backdrop-brightness,) var(--T-backdrop-contrast,) var(--T-backdrop-grayscale,) var(--T-backdrop-hue-rotate,) var(--T-backdrop-invert,) var(--T-backdrop-opacity,) var(--T-backdrop-saturate,) var(--T-backdrop-sepia,);` |
 | … | Storybook 展示剩余 9 条生成示例 |
 
-### backdrop-hue-rotate
+### backdrop-hue-rotate · stable · composer
 
 | 名称 | 结果 |
 |---|---|
@@ -5291,7 +5363,7 @@ Group order:
 | `backdrop-hue-rotate:180` | `--T-backdrop-hue-rotate:hue-rotate(180deg);-webkit-backdrop-filter:var(--T-backdrop-blur,) var(--T-backdrop-brightness,) var(--T-backdrop-contrast,) var(--T-backdrop-grayscale,) var(--T-backdrop-hue-rotate,) var(--T-backdrop-invert,) var(--T-backdrop-opacity,) var(--T-backdrop-saturate,) var(--T-backdrop-sepia,);backdrop-filter:var(--T-backdrop-blur,) var(--T-backdrop-brightness,) var(--T-backdrop-contrast,) var(--T-backdrop-grayscale,) var(--T-backdrop-hue-rotate,) var(--T-backdrop-invert,) var(--T-backdrop-opacity,) var(--T-backdrop-saturate,) var(--T-backdrop-sepia,);` |
 | `backdrop-hue-rotate:270` | `--T-backdrop-hue-rotate:hue-rotate(270deg);-webkit-backdrop-filter:var(--T-backdrop-blur,) var(--T-backdrop-brightness,) var(--T-backdrop-contrast,) var(--T-backdrop-grayscale,) var(--T-backdrop-hue-rotate,) var(--T-backdrop-invert,) var(--T-backdrop-opacity,) var(--T-backdrop-saturate,) var(--T-backdrop-sepia,);backdrop-filter:var(--T-backdrop-blur,) var(--T-backdrop-brightness,) var(--T-backdrop-contrast,) var(--T-backdrop-grayscale,) var(--T-backdrop-hue-rotate,) var(--T-backdrop-invert,) var(--T-backdrop-opacity,) var(--T-backdrop-saturate,) var(--T-backdrop-sepia,);` |
 
-### backdrop-opacity
+### backdrop-opacity · stable · composer
 
 | 名称 | 结果 |
 |---|---|
@@ -5468,11 +5540,11 @@ Group order:
 
 | 名称 | 结果 |
 |---|---|
-| `transform-box:border` | `transform-box:border-box;` |
-| `transform-box:content` | `transform-box:content-box;` |
-| `transform-box:fill` | `transform-box:fill-box;` |
-| `transform-box:stroke` | `transform-box:stroke-box;` |
-| `transform-box:view` | `transform-box:view-box;` |
+| `transform-box:border-box` | `transform-box:border-box;` |
+| `transform-box:content-box` | `transform-box:content-box;` |
+| `transform-box:fill-box` | `transform-box:fill-box;` |
+| `transform-box:stroke-box` | `transform-box:stroke-box;` |
+| `transform-box:view-box` | `transform-box:view-box;` |
 | `transform-box:inherit` | `transform-box:inherit;` |
 | `transform-box:initial` | `transform-box:initial;` |
 | `transform-box:revert` | `transform-box:revert;` |
@@ -5484,7 +5556,7 @@ Group order:
 | 名称 | 结果 |
 |---|---|
 | `transform-style:flat` | `transform-style:flat;` |
-| `transform-style:3d` | `transform-style:preserve-3d;` |
+| `transform-style:preserve-3d` | `transform-style:preserve-3d;` |
 | `transform-style:inherit` | `transform-style:inherit;` |
 | `transform-style:initial` | `transform-style:initial;` |
 | `transform-style:revert` | `transform-style:revert;` |
@@ -6254,7 +6326,9 @@ Group order:
 | `interest-delay-end:revert-layer` | `interest-delay-end:revert-layer;` |
 | … | Storybook 展示剩余 1 条生成示例 |
 
-### window-drag
+### window-drag · experimental · direct
+
+> window-drag is experimental and is not broadly supported by browsers.
 
 | 名称 | 结果 |
 |---|---|
@@ -6434,35 +6508,45 @@ Group order:
 | `reading-order:2` | `reading-order:2;` |
 | `reading-order:$order` | `reading-order:var(--order);` |
 
-### nav-up
+### nav-up · experimental · direct
+
+> CSS Spatial Navigation properties have limited browser support.
 
 | 名称 | 结果 |
 |---|---|
 | `nav-up:auto` | `nav-up:auto;` |
 | `nav-up:[#next_current]` | `nav-up:#next current;` |
 
-### nav-right
+### nav-right · experimental · direct
+
+> CSS Spatial Navigation properties have limited browser support.
 
 | 名称 | 结果 |
 |---|---|
 | `nav-right:auto` | `nav-right:auto;` |
 | `nav-right:[#next_current]` | `nav-right:#next current;` |
 
-### nav-down
+### nav-down · experimental · direct
+
+> CSS Spatial Navigation properties have limited browser support.
 
 | 名称 | 结果 |
 |---|---|
 | `nav-down:auto` | `nav-down:auto;` |
 | `nav-down:[#next_current]` | `nav-down:#next current;` |
 
-### nav-left
+### nav-left · experimental · direct
+
+> CSS Spatial Navigation properties have limited browser support.
 
 | 名称 | 结果 |
 |---|---|
 | `nav-left:auto` | `nav-left:auto;` |
 | `nav-left:[#next_current]` | `nav-left:#next current;` |
 
-### spatial-navigation-contain
+### spatial-navigation-contain · experimental · direct
+
+> CSS Spatial Navigation properties have limited browser support.
 
 | 名称 | 结果 |
 |---|---|
@@ -6474,7 +6558,9 @@ Group order:
 | `spatial-nav-contain:revert-layer` | `spatial-navigation-contain:revert-layer;` |
 | `spatial-nav-contain:unset` | `spatial-navigation-contain:unset;` |
 
-### spatial-navigation-action
+### spatial-navigation-action · experimental · direct
+
+> CSS Spatial Navigation properties have limited browser support.
 
 | 名称 | 结果 |
 |---|---|
@@ -6487,7 +6573,9 @@ Group order:
 | `spatial-nav-action:revert-layer` | `spatial-navigation-action:revert-layer;` |
 | `spatial-nav-action:unset` | `spatial-navigation-action:unset;` |
 
-### spatial-navigation-function
+### spatial-navigation-function · experimental · direct
+
+> CSS Spatial Navigation properties have limited browser support.
 
 | 名称 | 结果 |
 |---|---|

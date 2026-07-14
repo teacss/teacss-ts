@@ -1,7 +1,7 @@
 import { describe } from "bun:test";
 import { assertMerge, assertRule } from "../../tests/testers";
 
-describe("grid-template-columns (grid-columns / grid-template-columns)", () => {
+describe("grid-template-columns (grid-columns)", () => {
   assertRule("grid-columns:3", ".grid-columns\\:3{grid-template-columns:repeat(3,minmax(0,1fr));}");
   assertRule("grid-columns:none", ".grid-columns\\:none{grid-template-columns:none;}");
   assertRule("grid-columns:subgrid", ".grid-columns\\:subgrid{grid-template-columns:subgrid;}");
@@ -13,20 +13,9 @@ describe("grid-template-columns (grid-columns / grid-template-columns)", () => {
 
   assertRule("grid-cols:3", "");
 
-  assertRule("grid-template-columns:3", ".grid-template-columns\\:3{grid-template-columns:repeat(3,minmax(0,1fr));}");
-  assertRule("grid-template-columns:none", ".grid-template-columns\\:none{grid-template-columns:none;}");
-  assertRule("grid-template-columns:subgrid", ".grid-template-columns\\:subgrid{grid-template-columns:subgrid;}");
-  assertRule("grid-template-columns:stretch", ".grid-template-columns\\:stretch{grid-template-columns:minmax(0, 1fr);}");
-  assertRule("grid-template-columns:[--var]", ".grid-template-columns\\:\\[--var\\]{grid-template-columns:var(--var);}");
-  assertRule("grid-template-columns:inherit", ".grid-template-columns\\:inherit{grid-template-columns:inherit;}");
+  assertRule("grid-template-columns:3", "");
 
   assertMerge(["grid-columns:3", "grid-columns:4"], "grid-columns:4");
-  assertMerge(["grid-template-columns:3", "grid-template-columns:4"], "grid-template-columns:4");
-  assertMerge(["grid-columns:3", "grid-template-columns:2"], "grid-template-columns:2");
-  assertMerge(["grid-template-columns:2", "grid-columns:3"], "grid-columns:3");
-  assertMerge(["grid-columns:3!", "grid-template-columns:2"], "grid-columns:3!");
-  assertMerge(["grid-columns:3@hover", "grid-template-columns:2"], "grid-columns:3@hover grid-template-columns:2");
-  assertMerge(["grid-template-columns:2@hover", "grid-columns:3@hover"], "grid-columns:3@hover");
 });
 
 describe("grid-template-rows (grid-rows)", () => {
@@ -37,21 +26,11 @@ describe("grid-template-rows (grid-rows)", () => {
   assertRule("grid-rows:[--var]", ".grid-rows\\:\\[--var\\]{grid-template-rows:var(--var);}");
   assertRule("grid-rows:inherit", ".grid-rows\\:inherit{grid-template-rows:inherit;}");
 
-  assertRule("grid-template-rows:2", ".grid-template-rows\\:2{grid-template-rows:repeat(2,minmax(0,1fr));}");
-  assertRule("grid-template-rows:none", ".grid-template-rows\\:none{grid-template-rows:none;}");
-  assertRule("grid-template-rows:subgrid", ".grid-template-rows\\:subgrid{grid-template-rows:subgrid;}");
-  assertRule("grid-template-rows:$x", ".grid-template-rows\\:\\$x{grid-template-rows:var(--x);}");
-  assertRule("grid-template-rows:unset", ".grid-template-rows\\:unset{grid-template-rows:unset;}");
+  assertRule("grid-template-rows:2", "");
 
   assertRule("grid-template:none", "");
 
   assertMerge(["grid-rows:2", "grid-rows:3"], "grid-rows:3");
-  assertMerge(["grid-template-rows:2", "grid-template-rows:3"], "grid-template-rows:3");
-  assertMerge(["grid-rows:2", "grid-template-rows:3"], "grid-template-rows:3");
-  assertMerge(["grid-template-rows:3", "grid-rows:2"], "grid-rows:2");
-  assertMerge(["grid-rows:2!", "grid-template-rows:3"], "grid-rows:2!");
-  assertMerge(["grid-rows:2@hover", "grid-template-rows:3"], "grid-rows:2@hover grid-template-rows:3");
-  assertMerge(["grid-template-rows:3@hover", "grid-rows:2@hover"], "grid-rows:2@hover");
 });
 
 describe("grid-column", () => {
@@ -63,6 +42,8 @@ describe("grid-column", () => {
 
   assertRule("grid-column-span:2", ".grid-column-span\\:2{grid-column:span 2/span 2;}");
   assertRule("grid-column-span:full", ".grid-column-span\\:full{grid-column:1/-1;}");
+  assertRule("grid-column-span:0", "");
+  assertRule("grid-column-span:[inherit]", "");
 
   assertRule("grid-column-start:2", ".grid-column-start\\:2{grid-column-start:2;}");
   assertRule("grid-column-start:auto", ".grid-column-start\\:auto{grid-column-start:auto;}");
@@ -100,6 +81,8 @@ describe("grid-row (grid-row)", () => {
   assertRule("grid-row:inherit", ".grid-row\\:inherit{grid-row:inherit;}");
   assertRule("grid-row-span:2", ".grid-row-span\\:2{grid-row:span 2/span 2;}");
   assertRule("grid-row-span:full", ".grid-row-span\\:full{grid-row:1/-1;}");
+  assertRule("grid-row-span:0", "");
+  assertRule("grid-row-span:[inherit]", "");
   assertRule("grid-row-start:2", ".grid-row-start\\:2{grid-row-start:2;}");
   assertRule("grid-row-start:auto", ".grid-row-start\\:auto{grid-row-start:auto;}");
   assertRule("grid-row-start:[span_2]", ".grid-row-start\\:\\[span_2\\]{grid-row-start:span 2;}");

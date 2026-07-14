@@ -88,7 +88,6 @@ export const flexbox: Rule<Theme>[] = [
   // ── order ────────────────────────────────────────────────────────────────
   ["order:first", { order: "calc(-infinity)" }],
   ["order:last", { order: "calc(infinity)" }],
-  ["order:none", { order: "0" }],
   // flex:<number> normalizes; brackets and variables carry a complete shorthand.
   [/^flex:(.+)$/, ([, d]) => ({ flex: flexShorthandValue(d) }), { autocomplete: ["flex:1", "flex:auto", "flex:none", "flex:<num>", "flex:[]"] }],
 
@@ -99,5 +98,5 @@ export const flexbox: Rule<Theme>[] = [
   [/^flex-grow:(.+)$/, ([, d]) => ({ "flex-grow": nonnegativeNumber(d) }), { autocomplete: ["flex-grow:<num>"] }],
   // ── flex-shrink ────────────────────────────────────────────────────────────
   [/^flex-shrink:(.+)$/, ([, d]) => ({ "flex-shrink": nonnegativeNumber(d) }), { autocomplete: ["flex-shrink:<num>"] }],
-  [/^order:(.+)$/, ([, v]) => ({ order: integerValue(v) }), { autocomplete: ["order:<num>", "order:first", "order:last", "order:none"] }],
+  [/^order:(.+)$/, ([, v]) => ({ order: integerValue(v) }), { autocomplete: ["order:<num>", "order:first", "order:last"] }],
 ];

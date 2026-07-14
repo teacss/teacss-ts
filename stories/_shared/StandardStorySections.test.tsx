@@ -44,23 +44,15 @@ describe("StandardGeneratedTokenReference", () => {
     expect(html.includes(">Global keywords</p>")).toEqual(true);
   });
 
-  it("splits box-sizing keywords into prefixed and bare alias groups", () => {
-    const rows = [
-      standardGeneratedReferenceRow("box-sizing:border", "box-sizing:border-box;", "Uses border-box sizing."),
-      standardGeneratedReferenceRow("box-sizing:content", "box-sizing:content-box;", "Uses content-box sizing."),
-      { ...standardGeneratedReferenceRow("box-sizing:border-box", "box-sizing:border-box;", "Uses the full border-box keyword."), role: "alias" as const },
-      { ...standardGeneratedReferenceRow("box-sizing:content-box", "box-sizing:content-box;", "Uses the full content-box keyword."), role: "alias" as const },
-      { ...standardGeneratedReferenceRow("border-box", "box-sizing:border-box;", "Bare alias for border-box."), role: "alias" as const },
-      { ...standardGeneratedReferenceRow("content-box", "box-sizing:content-box;", "Bare alias for content-box."), role: "alias" as const },
-    ];
+  it("groups canonical box-sizing keywords under the property prefix", () => {
+    const rows = [standardGeneratedReferenceRow("box-sizing:border-box", "box-sizing:border-box;", "Uses border-box sizing."), standardGeneratedReferenceRow("box-sizing:content-box", "box-sizing:content-box;", "Uses content-box sizing.")];
 
     const html = renderToStaticMarkup(<StandardGeneratedTokenReference anchorPrefix="box-sizing-test" property="box-sizing" rows={rows} />);
 
     expect(html.includes('data-reference-group="css-keywords"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="box-sizing"')).toEqual(true);
-    expect(html.includes('data-reference-group="compatibility-aliases"')).toEqual(true);
-    expect(html.includes("Prefer box-sizing:border.")).toEqual(true);
-    expect(tokenListCount(html)).toEqual(2);
+    expect(html.includes('data-reference-group="compatibility-aliases"')).toEqual(false);
+    expect(tokenListCount(html)).toEqual(1);
   });
 
   it("groups clear keywords under the clear subgroup", () => {
@@ -68,8 +60,6 @@ describe("StandardGeneratedTokenReference", () => {
       standardGeneratedReferenceRow("clear:left", "clear:left;", "Clears left floats."),
       standardGeneratedReferenceRow("clear:right", "clear:right;", "Clears right floats."),
       standardGeneratedReferenceRow("clear:both", "clear:both;", "Clears both physical sides."),
-      standardGeneratedReferenceRow("clear:start", "clear:inline-start;", "Clears inline start."),
-      standardGeneratedReferenceRow("clear:end", "clear:inline-end;", "Clears inline end."),
       standardGeneratedReferenceRow("clear:inline-start", "clear:inline-start;", "Uses the CSS logical start keyword."),
       standardGeneratedReferenceRow("clear:inline-end", "clear:inline-end;", "Uses the CSS logical end keyword."),
       standardGeneratedReferenceRow("clear:none", "clear:none;", "Disables clearing."),
@@ -98,8 +88,8 @@ describe("StandardGeneratedTokenReference", () => {
     const rows = [
       standardGeneratedReferenceRow("float:left", "float:left;", "Floats left."),
       standardGeneratedReferenceRow("float:right", "float:right;", "Floats right."),
-      standardGeneratedReferenceRow("float:start", "float:inline-start;", "Floats to inline start."),
-      standardGeneratedReferenceRow("float:end", "float:inline-end;", "Floats to inline end."),
+      standardGeneratedReferenceRow("float:inline-start", "float:inline-start;", "Floats to inline start."),
+      standardGeneratedReferenceRow("float:inline-end", "float:inline-end;", "Floats to inline end."),
       standardGeneratedReferenceRow("float:inline-start", "float:inline-start;", "Uses the CSS logical start keyword."),
       standardGeneratedReferenceRow("float:inline-end", "float:inline-end;", "Uses the CSS logical end keyword."),
       standardGeneratedReferenceRow("float:none", "float:none;", "Disables floating."),

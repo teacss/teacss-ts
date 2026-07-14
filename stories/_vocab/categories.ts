@@ -19,12 +19,14 @@ export type VocabGroup = {
   prefixes: readonly string[];
   /** Every value to enumerate, e.g. spacing-scale keys or palette `name-NN`. */
   values: readonly string[];
-  /** When true, the token is the bare value itself (e.g. `border-box`), no prefix/colon. */
+  /** When true, the token is the bare value itself (e.g. `relative`), no prefix/colon. */
   bare?: boolean;
   /** Choice hierarchy shown in Storybook. Stable is the default. */
   tier?: "stable" | "advanced" | "experimental";
   /** How the utility relates to the CSS it emits. Direct is the default. */
   kind?: "direct" | "shorthand" | "recipe" | "composer";
+  /** Token-level overrides for pages that intentionally mix direct rules with recipes or composers. */
+  tokenKinds?: Readonly<Record<string, "direct" | "shorthand" | "recipe" | "composer">>;
   /** Duplicate public spellings retained for compatibility, expressed as complete class tokens. */
   aliases?: readonly string[];
   /** Concise browser-support warning shown for gated pages. */
@@ -66,6 +68,16 @@ const cornerShapeCoreValues = ["round", "scoop", "bevel", "notch", "square", "sq
 const cornerShapeValues = [...cornerShapeCoreValues, "[round_scoop]", "[superellipse(2)]", "$cornerShape", ...c.globalKeywords] as const;
 const cornerValues = [...c.borderRadiusValues, ...cornerShapeCoreValues, "[10px_bevel]", "[10px_20px_scoop_notch]", "[12px_superellipse(2)]", "$corner", ...c.globalKeywords] as const;
 const borderShapeValues = [...c.borderShapeValues, "[circle(50%)]", "[circle(50%)_padding-box,_inset(10%)_content-box]", "$borderShape"] as const;
+const gridItemFlowStatus = { tier: "experimental", browserGate: "CSS Grid Level 3 item-flow controls have limited browser support." } as const;
+const gapDecorationStatus = { tier: "experimental", browserGate: "CSS gap decorations are a draft feature with limited browser support." } as const;
+const borderShapeStatus = { tier: "experimental", browserGate: "CSS Borders Level 4 shape controls have limited browser support." } as const;
+const pagedMediaStatus = { tier: "advanced", browserGate: "Paged-media behavior depends on print engines and document formatters; verify the target renderer." } as const;
+const scrollTargetStatus = { tier: "experimental", browserGate: "Scroll-start target selection is a draft feature with limited browser support." } as const;
+const textEmphasisSkipStatus = { tier: "experimental", browserGate: "text-emphasis-skip is a draft property with limited browser support." } as const;
+const svgPaintStatus = { tier: "experimental", browserGate: "CSS fill and stroke are interoperable on SVG; verify support before applying them to non-SVG HTML." } as const;
+const speechStatus = { tier: "advanced", browserGate: "CSS Speech support varies widely by browser and assistive technology." } as const;
+const windowDragStatus = { tier: "experimental", browserGate: "window-drag is experimental and is not broadly supported by browsers." } as const;
+const spatialNavigationStatus = { tier: "experimental", browserGate: "CSS Spatial Navigation properties have limited browser support." } as const;
 
 // Opacity / filter percents are continuous; enumerate a finite representative ramp.
 const percentRamp = ["0", "5", "10", "20", "25", "30", "40", "50", "60", "70", "75", "80", "90", "95", "100"];
@@ -124,8 +136,7 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "visibility", prefixes: ["vis"], values: c.visibilityValues },
     { property: "position", prefixes: ["position"], values: c.positionValues },
     { property: "position", bare: true, prefixes: [], values: ["static", "fixed", "absolute", "relative", "sticky"] },
-    { property: "box-sizing", prefixes: ["box-sizing"], values: c.boxSizingValues, aliases: ["box-sizing:border-box", "box-sizing:content-box"] },
-    { property: "box-sizing", bare: true, prefixes: [], values: ["border-box", "content-box"], aliases: ["border-box", "content-box"] },
+    { property: "box-sizing", prefixes: ["box-sizing"], values: c.boxSizingValues },
     { property: "float", prefixes: ["float"], values: c.floatValues },
     { property: "clear", prefixes: ["clear"], values: c.clearValues },
     { property: "z-index", prefixes: ["z-index"], values: [...c.zIndexValues, "5", "-5", "[5]", "$layer", ...c.globalKeywords] },
@@ -164,11 +175,11 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "grid-row-span", prefixes: ["grid-row-span"], values: ["1", "2", "3", "full"] },
     { property: "grid-row-start", prefixes: ["grid-row-start"], values: ["1", "2", "-1", "auto", "[span_2]"] },
     { property: "grid-row-end", prefixes: ["grid-row-end"], values: ["1", "3", "-1", "auto", "[span_2]"] },
-    { property: "item-direction", prefixes: ["item-direction"], values: c.itemDirectionValues },
-    { property: "item-track", prefixes: ["item-track"], values: c.itemDirectionValues },
-    { property: "item-wrap", prefixes: ["item-wrap"], values: [...c.itemWrapValues, "[wrap_reverse]"] },
-    { property: "item-cross", prefixes: ["item-cross"], values: [...c.itemWrapValues, "[nowrap_reverse]"] },
-    { property: "item-pack", prefixes: ["item-pack"], values: [...c.itemPackValues, "[balance_dense]"] },
+    { property: "item-direction", prefixes: ["item-direction"], values: c.itemDirectionValues, ...gridItemFlowStatus },
+    { property: "item-track", prefixes: ["item-track"], values: c.itemDirectionValues, ...gridItemFlowStatus },
+    { property: "item-wrap", prefixes: ["item-wrap"], values: [...c.itemWrapValues, "[wrap_reverse]"], ...gridItemFlowStatus },
+    { property: "item-cross", prefixes: ["item-cross"], values: [...c.itemWrapValues, "[nowrap_reverse]"], ...gridItemFlowStatus },
+    { property: "item-pack", prefixes: ["item-pack"], values: [...c.itemPackValues, "[balance_dense]"], ...gridItemFlowStatus },
   ],
 
   alignments: [
@@ -187,37 +198,36 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "gap", prefixes: ["gap"], values: gapReferenceValues },
     { property: "gap", prefixes: ["gap-column"], values: gapReferenceValues },
     { property: "gap", prefixes: ["gap-row"], values: gapReferenceValues },
-    { property: "rule", bare: true, prefixes: [], values: ["rule"] },
-    { property: "rule", prefixes: ["rule"], values: gapRuleValues },
-    { property: "rule", prefixes: ["rule-column"], values: gapRuleValues },
-    { property: "rule", prefixes: ["rule-row"], values: gapRuleValues },
-    { property: "rule-break", prefixes: ["rule-break"], values: c.gapRuleBreakValues },
-    { property: "rule-break", prefixes: ["rule-column-break"], values: c.gapRuleBreakValues },
-    { property: "rule-break", prefixes: ["rule-row-break"], values: c.gapRuleBreakValues },
-    { property: "rule-color", prefixes: ["rule-color"], values: gapRuleColorValues },
-    { property: "rule-color", prefixes: ["rule-column-color"], values: gapRuleColorValues },
-    { property: "rule-color", prefixes: ["rule-row-color"], values: gapRuleColorValues },
-    { property: "rule-inset", prefixes: ["rule-inset"], values: gapRuleInsetValues },
-    { property: "rule-inset", prefixes: ["rule-column-inset"], values: gapRuleInsetValues },
-    { property: "rule-inset", prefixes: ["rule-row-inset"], values: gapRuleInsetValues },
-    { property: "rule-inset-cap", prefixes: ["rule-inset-cap", "rule-column-inset-cap", "rule-row-inset-cap"], values: gapRuleInsetShorthandValues },
-    { property: "rule-inset-junction", prefixes: ["rule-inset-junction", "rule-column-inset-junction", "rule-row-inset-junction"], values: gapRuleInsetShorthandValues },
-    { property: "rule-inset-start", prefixes: ["rule-inset-start", "rule-column-inset-start", "rule-row-inset-start"], values: gapRuleInsetEndpointValues },
-    { property: "rule-inset-end", prefixes: ["rule-inset-end", "rule-column-inset-end", "rule-row-inset-end"], values: gapRuleInsetEndpointValues },
-    { property: "rule-overlap", prefixes: ["rule-overlap"], values: c.ruleOverlapValues },
-    { property: "rule-style", prefixes: ["rule-style"], values: gapRuleStyleValues },
-    { property: "rule-style", prefixes: ["rule-column-style"], values: gapRuleStyleValues },
-    { property: "rule-style", prefixes: ["rule-row-style"], values: gapRuleStyleValues },
-    { property: "rule-visibility-items", prefixes: ["rule-vis"], values: gapRuleVisibilityItemsValues },
-    { property: "rule-visibility-items", prefixes: ["rule-column-vis"], values: gapRuleVisibilityItemsValues },
-    { property: "rule-visibility-items", prefixes: ["rule-row-vis"], values: gapRuleVisibilityItemsValues },
-    { property: "rule-width", prefixes: ["rule-width"], values: gapRuleWidthValues },
-    { property: "rule-width", prefixes: ["rule-column-width"], values: gapRuleWidthValues },
-    { property: "rule-width", prefixes: ["rule-row-width"], values: gapRuleWidthValues },
+    { property: "rule", prefixes: ["rule"], values: gapRuleValues, ...gapDecorationStatus },
+    { property: "rule", prefixes: ["rule-column"], values: gapRuleValues, ...gapDecorationStatus },
+    { property: "rule", prefixes: ["rule-row"], values: gapRuleValues, ...gapDecorationStatus },
+    { property: "rule-break", prefixes: ["rule-break"], values: c.gapRuleBreakValues, ...gapDecorationStatus },
+    { property: "rule-break", prefixes: ["rule-column-break"], values: c.gapRuleBreakValues, ...gapDecorationStatus },
+    { property: "rule-break", prefixes: ["rule-row-break"], values: c.gapRuleBreakValues, ...gapDecorationStatus },
+    { property: "rule-color", prefixes: ["rule-color"], values: gapRuleColorValues, ...gapDecorationStatus },
+    { property: "rule-color", prefixes: ["rule-column-color"], values: gapRuleColorValues, ...gapDecorationStatus },
+    { property: "rule-color", prefixes: ["rule-row-color"], values: gapRuleColorValues, ...gapDecorationStatus },
+    { property: "rule-inset", prefixes: ["rule-inset"], values: gapRuleInsetValues, ...gapDecorationStatus },
+    { property: "rule-inset", prefixes: ["rule-column-inset"], values: gapRuleInsetValues, ...gapDecorationStatus },
+    { property: "rule-inset", prefixes: ["rule-row-inset"], values: gapRuleInsetValues, ...gapDecorationStatus },
+    { property: "rule-inset-cap", prefixes: ["rule-inset-cap", "rule-column-inset-cap", "rule-row-inset-cap"], values: gapRuleInsetShorthandValues, ...gapDecorationStatus },
+    { property: "rule-inset-junction", prefixes: ["rule-inset-junction", "rule-column-inset-junction", "rule-row-inset-junction"], values: gapRuleInsetShorthandValues, ...gapDecorationStatus },
+    { property: "rule-inset-start", prefixes: ["rule-inset-start", "rule-column-inset-start", "rule-row-inset-start"], values: gapRuleInsetEndpointValues, ...gapDecorationStatus },
+    { property: "rule-inset-end", prefixes: ["rule-inset-end", "rule-column-inset-end", "rule-row-inset-end"], values: gapRuleInsetEndpointValues, ...gapDecorationStatus },
+    { property: "rule-overlap", prefixes: ["rule-overlap"], values: c.ruleOverlapValues, ...gapDecorationStatus },
+    { property: "rule-style", prefixes: ["rule-style"], values: gapRuleStyleValues, ...gapDecorationStatus },
+    { property: "rule-style", prefixes: ["rule-column-style"], values: gapRuleStyleValues, ...gapDecorationStatus },
+    { property: "rule-style", prefixes: ["rule-row-style"], values: gapRuleStyleValues, ...gapDecorationStatus },
+    { property: "rule-visibility-items", prefixes: ["rule-vis"], values: gapRuleVisibilityItemsValues, ...gapDecorationStatus },
+    { property: "rule-visibility-items", prefixes: ["rule-column-vis"], values: gapRuleVisibilityItemsValues, ...gapDecorationStatus },
+    { property: "rule-visibility-items", prefixes: ["rule-row-vis"], values: gapRuleVisibilityItemsValues, ...gapDecorationStatus },
+    { property: "rule-width", prefixes: ["rule-width"], values: gapRuleWidthValues, ...gapDecorationStatus },
+    { property: "rule-width", prefixes: ["rule-column-width"], values: gapRuleWidthValues, ...gapDecorationStatus },
+    { property: "rule-width", prefixes: ["rule-row-width"], values: gapRuleWidthValues, ...gapDecorationStatus },
   ],
 
   gradients: [
-    { property: "background-gradient", prefixes: ["bg-g"], values: gradientTypeValues },
+    { property: "background-gradient", prefixes: ["bg-g"], values: gradientTypeValues, kind: "composer" },
     { property: "background-gradient", prefixes: ["g-to", "bg-g-to"], values: generatedGradientToValues },
     { property: "background-gradient", prefixes: ["g-angle", "bg-g-angle"], values: generatedGradientAngleValues },
     { property: "background-gradient", prefixes: ["g-from", "bg-g-from"], values: gradientFromValues },
@@ -233,7 +243,7 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "background-gradient", prefixes: gradientStopAnglePrefixes.map((prefix) => `bg-${prefix}`), values: gradientStopAngleValues },
     { property: "background-gradient", prefixes: gradientStopPrefixes, values: ["none"] },
     { property: "background-gradient", prefixes: gradientStopPrefixes.map((prefix) => `bg-${prefix}`), values: ["none"] },
-    { property: "border-gradient", prefixes: ["border-g"], values: gradientTypeValues },
+    { property: "border-gradient", prefixes: ["border-g"], values: gradientTypeValues, kind: "composer" },
     { property: "border-gradient", prefixes: ["g-to", "border-g-to"], values: generatedGradientToValues },
     { property: "border-gradient", prefixes: ["g-angle", "border-g-angle"], values: generatedGradientAngleValues },
     { property: "border-gradient", prefixes: ["g-from", "border-g-from"], values: gradientFromValues },
@@ -249,7 +259,7 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "border-gradient", prefixes: gradientStopAnglePrefixes.map((prefix) => `border-${prefix}`), values: gradientStopAngleValues },
     { property: "border-gradient", prefixes: gradientStopPrefixes, values: ["none"] },
     { property: "border-gradient", prefixes: gradientStopPrefixes.map((prefix) => `border-${prefix}`), values: ["none"] },
-    { property: "mask-gradient", prefixes: ["mask-g"], values: maskGradientTypeValues },
+    { property: "mask-gradient", prefixes: ["mask-g"], values: maskGradientTypeValues, kind: "composer" },
     { property: "mask-gradient", bare: true, prefixes: [], values: maskGradientActivatorValues },
     { property: "mask-gradient", prefixes: ["g-to", "mask-g-to"], values: generatedGradientToValues },
     { property: "mask-gradient", prefixes: ["g-angle", "mask-g-angle"], values: generatedGradientAngleValues },
@@ -284,7 +294,7 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "mask-gradient", prefixes: gradientStopColorPrefixes.map((prefix) => `mask-g-conic-${prefix.slice(2)}`), values: gradientStopColorValues },
     { property: "mask-gradient", prefixes: gradientStopAnglePrefixes.map((prefix) => `mask-g-conic-${prefix.slice(2)}`), values: gradientStopAngleValues },
     { property: "mask-gradient", prefixes: gradientStopPrefixes.map((prefix) => `mask-g-conic-${prefix.slice(2)}`), values: ["none"] },
-    { property: "mask-edges", prefixes: ["mask-t-1-color", "mask-t-9-color", "mask-b-1-color", "mask-b-9-color", "mask-l-1-color", "mask-l-9-color", "mask-r-1-color", "mask-r-9-color", "mask-x-1-color", "mask-x-9-color", "mask-y-1-color", "mask-y-9-color"], values: ["black", "transparent"] },
+    { property: "mask-edges", prefixes: ["mask-t-1-color", "mask-t-9-color", "mask-b-1-color", "mask-b-9-color", "mask-l-1-color", "mask-l-9-color", "mask-r-1-color", "mask-r-9-color", "mask-x-1-color", "mask-x-9-color", "mask-y-1-color", "mask-y-9-color"], values: ["black", "transparent"], kind: "composer" },
     {
       property: "mask-edges",
       prefixes: ["mask-t-1-position", "mask-t-9-position", "mask-b-1-position", "mask-b-9-position", "mask-l-1-position", "mask-l-9-position", "mask-r-1-position", "mask-r-9-position", "mask-x-1-position", "mask-x-9-position", "mask-y-1-position", "mask-y-9-position"],
@@ -317,7 +327,6 @@ export const categories: Record<string, VocabGroup[]> = {
   ],
 
   borders: [
-    { property: "border", bare: true, prefixes: [], values: ["border", "border-x", "border-y", "border-a", "border-c", "border-t", "border-r", "border-b", "border-l", "border-s", "border-e", "border-u", "border-n"], kind: "shorthand" },
     {
       property: "border",
       prefixes: ["border", "border-x", "border-y", "border-a", "border-c", "border-t", "border-r", "border-b", "border-l", "border-s", "border-e", "border-u", "border-n"],
@@ -331,7 +340,7 @@ export const categories: Record<string, VocabGroup[]> = {
     },
     { property: "border-style", prefixes: ["border-style", "border-t-style", "border-r-style", "border-b-style", "border-l-style", "border-x-style", "border-y-style", "border-a-style", "border-c-style", "border-s-style", "border-e-style", "border-u-style", "border-n-style"], values: c.borderStyleValues },
     { property: "border-color", prefixes: ["border-color", "border-t-color", "border-r-color", "border-b-color", "border-l-color", "border-x-color", "border-y-color", "border-a-color", "border-c-color", "border-s-color", "border-e-color", "border-u-color", "border-n-color"], values: colorValues },
-    { property: "border-shape", prefixes: ["border-shape"], values: borderShapeValues },
+    { property: "border-shape", prefixes: ["border-shape"], values: borderShapeValues, ...borderShapeStatus },
     { property: "border-image", prefixes: ["border-image"], values: ["[url(star.png)_30_round]", "[linear-gradient(red,blue)_1]", "$image", ...c.globalKeywords] },
     { property: "border-image-source", prefixes: ["border-image-source"], values: ["none", "[url(star.png)]", "[linear-gradient(red,blue)]", "$source", ...c.globalKeywords] },
     { property: "border-image-slice", prefixes: ["border-image-slice"], values: ["0", "1", "2", "3", "4", "[30_fill]", "$slice", ...c.globalKeywords] },
@@ -342,11 +351,10 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "border-radius", prefixes: borderRadiusSidePrefixes, values: borderRadiusShorthandValues },
     { property: "border-radius", prefixes: borderRadiusCornerPrefixes, values: borderRadiusValues },
     { property: "corner", prefixes: cornerPrefixes, values: cornerValues },
-    { property: "corner-shape", prefixes: cornerShapePrefixes, values: cornerShapeValues },
+    { property: "corner-shape", prefixes: cornerShapePrefixes, values: cornerShapeValues, ...borderShapeStatus },
   ],
 
   outlines: [
-    { property: "outline", bare: true, prefixes: [], values: ["outline"], kind: "shorthand" },
     { property: "outline", prefixes: ["outline"], values: ["[2px_solid_red]", "$outline", ...c.globalKeywords], kind: "shorthand" },
     { property: "outline-width", prefixes: ["outline-width"], values: c.borderWidthValues },
     { property: "outline-style", prefixes: ["outline-style"], values: c.outlineStyleValues },
@@ -355,9 +363,9 @@ export const categories: Record<string, VocabGroup[]> = {
   ],
 
   dividers: [
-    { property: "divide-width", prefixes: ["divide-x-width", "divide-y-width"], values: c.borderWidthValues },
-    { property: "divide-style", prefixes: ["divide-style"], values: c.borderStyleValues },
-    { property: "divide-color", prefixes: ["divide-color"], values: colorValues },
+    { property: "divide-width", prefixes: ["divide-x-width", "divide-y-width"], values: c.borderWidthValues, kind: "composer" },
+    { property: "divide-style", prefixes: ["divide-style"], values: c.borderStyleValues, kind: "composer" },
+    { property: "divide-color", prefixes: ["divide-color"], values: colorValues, kind: "composer" },
   ],
 
   containments: [
@@ -377,7 +385,7 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "table-layout", prefixes: ["table-layout"], values: c.tableLayoutValues },
     { property: "border-collapse", prefixes: ["border-collapse"], values: c.borderCollapseValues },
     { property: "border-collapse", bare: true, prefixes: [], values: ["border-collapse", "border-separate"] },
-    { property: "border-spacing", prefixes: ["border-spacing", "border-spacing-x", "border-spacing-y"], values: spacingValues },
+    { property: "border-spacing", prefixes: ["border-spacing", "border-spacing-x", "border-spacing-y"], values: spacingValues, kind: "composer" },
     { property: "caption-side", prefixes: ["caption-side"], values: c.captionSideValues },
     { property: "empty-cells", prefixes: ["cells-empty"], values: c.emptyCellsValues },
   ],
@@ -394,15 +402,15 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "break-after", prefixes: ["break-after"], values: c.breakAfterValues },
     { property: "break-inside", prefixes: ["break-inside"], values: c.breakInsideValues },
     { property: "box-decoration-break", prefixes: ["box-decoration-break"], values: c.boxDecorationValues },
-    { property: "page", prefixes: ["page"], values: [...c.pageValues, "invoice", "appendix", "$page", "[narrow]"] },
+    { property: "page", prefixes: ["page"], values: [...c.pageValues, "invoice", "appendix", "$page", "[narrow]"], ...pagedMediaStatus },
     { property: "orphans", prefixes: ["orphans"], values: ["1", "2", "3", "$lines"] },
     { property: "widows", prefixes: ["widows"], values: ["1", "2", "3", "$lines"] },
-    { property: "running", prefixes: ["running"], values: ["none", "chapter", "--folio", "$name"] },
-    { property: "bookmark-level", prefixes: ["bookmark-level"], values: ["none", "1", "2", "3", "$level"] },
-    { property: "bookmark-label", prefixes: ["bookmark-label"], values: ["[content(text)]", "[attr(title)]", "$label"] },
-    { property: "bookmark-state", prefixes: ["bookmark-state"], values: ["open", "closed", "$state"] },
-    { property: "footnote-display", prefixes: ["footnote-display"], values: ["block", "inline", "compact", "$display"] },
-    { property: "footnote-policy", prefixes: ["footnote-policy"], values: ["auto", "line", "block", "$policy"] },
+    { property: "running", prefixes: ["running"], values: ["none", "chapter", "--folio", "$name"], ...pagedMediaStatus },
+    { property: "bookmark-level", prefixes: ["bookmark-level"], values: ["none", "1", "2", "3", "$level"], ...pagedMediaStatus },
+    { property: "bookmark-label", prefixes: ["bookmark-label"], values: ["[content(text)]", "[attr(title)]", "$label"], ...pagedMediaStatus },
+    { property: "bookmark-state", prefixes: ["bookmark-state"], values: ["open", "closed", "$state"], ...pagedMediaStatus },
+    { property: "footnote-display", prefixes: ["footnote-display"], values: ["block", "inline", "compact", "$display"], ...pagedMediaStatus },
+    { property: "footnote-policy", prefixes: ["footnote-policy"], values: ["auto", "line", "block", "$policy"], ...pagedMediaStatus },
   ],
 
   wrapping: [
@@ -423,7 +431,7 @@ export const categories: Record<string, VocabGroup[]> = {
       prefixes: ["overflow-m", "overflow-m-x", "overflow-m-y", "overflow-m-a", "overflow-m-c", "overflow-m-t", "overflow-m-r", "overflow-m-b", "overflow-m-l", "overflow-m-s", "overflow-m-e", "overflow-m-u", "overflow-m-n"],
       values: ["0", "2", "4", "content-box", "[1rem]", "[content-box_2px]"],
     },
-    { property: "text-overflow", prefixes: ["text-overflow"], values: [...c.textOverflowValues, "truncate"] },
+    { property: "text-overflow", prefixes: ["text-overflow"], values: [...c.textOverflowValues, "truncate"], tokenKinds: { "text-overflow:truncate": "recipe" } },
     { property: "line-clamp", prefixes: ["line-clamp"], values: c.lineClampValues, tier: "advanced", kind: "recipe", browserGate: "Uses the legacy WebKit clamp recipe; it is not the standard line-clamp shorthand." },
   ],
 
@@ -437,8 +445,8 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "scroll-snap-stop", prefixes: ["scroll-snap-stop"], values: c.scrollSnapStopValues },
     { property: "scroll-marker-group", prefixes: ["scroll-marker-group"], values: [...c.scrollMarkerGroupValues, "[before_tabs]"] },
     { property: "scroll-target-group", prefixes: ["scroll-target-group"], values: c.scrollTargetGroupValues },
-    { property: "scroll-start-target", prefixes: ["scroll-start-target"], values: c.scrollStartTargetValues },
-    { property: "scroll-initial-target", prefixes: ["scroll-initial-target"], values: c.scrollInitialTargetValues },
+    { property: "scroll-start-target", prefixes: ["scroll-start-target"], values: c.scrollStartTargetValues, ...scrollTargetStatus },
+    { property: "scroll-initial-target", prefixes: ["scroll-initial-target"], values: c.scrollInitialTargetValues, ...scrollTargetStatus },
     { property: "scroll-timeline-name", prefixes: ["scroll-timeline-name"], values: ["none", "--reveal", "--page"] },
     { property: "scroll-timeline-axis", prefixes: ["scroll-timeline-axis"], values: c.timelineAxisValues },
     { property: "view-timeline-name", prefixes: ["view-timeline-name"], values: ["none", "--reveal", "--page"] },
@@ -450,8 +458,8 @@ export const categories: Record<string, VocabGroup[]> = {
   scrollbars: [
     { property: "scrollbar-width", prefixes: ["scrollbar-width"], values: ["auto", "thin", "none"] },
     { property: "scrollbar-color", prefixes: ["scrollbar-color"], values: ["auto", "[red_blue]", "$value", ...c.globalKeywords] },
-    { property: "scrollbar-thumb", prefixes: ["scrollbar-thumb"], values: colorValues },
-    { property: "scrollbar-track", prefixes: ["scrollbar-track"], values: colorValues },
+    { property: "scrollbar-thumb", prefixes: ["scrollbar-thumb"], values: colorValues, kind: "composer" },
+    { property: "scrollbar-track", prefixes: ["scrollbar-track"], values: colorValues, kind: "composer" },
     { property: "scrollbar-gutter", prefixes: ["scrollbar-gutter"], values: ["auto", "stable", "both-edges"] },
   ],
 
@@ -532,7 +540,6 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "baseline-shift", prefixes: ["baseline-shift"], values: [...c.baselineShiftValues, "10px", "-0.2em", "50%", "[10px]", "$baselineShift"] },
     { property: "dominant-baseline", prefixes: ["dominant-baseline"], values: [...c.dominantBaselineValues, "[central]", "$dominantBaseline"] },
     { property: "alignment-baseline", prefixes: ["alignment-baseline"], values: [...c.alignmentBaselineValues, "[text-before-edge]", "$alignmentBaseline"] },
-    { property: "block-step", bare: true, prefixes: [], values: ["block-step"] },
     { property: "block-step", prefixes: ["block-step"], values: ["[24px_padding-box_start_nearest]", "$value", ...c.globalKeywords] },
     { property: "block-step-size", prefixes: ["block-step-size"], values: [...c.blockStepSizeValues, "0", "6", "24px", "[calc(1lh+4px)]", "$step"] },
     { property: "block-step-insert", prefixes: ["block-step-insert"], values: [...c.blockStepInsertValues, "[padding-box]", "$insert"] },
@@ -565,7 +572,7 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "text-emphasis-style", prefixes: ["text-emphasis-style"], values: [...c.textEmphasisStyleValues, "[filled_dot]", "$style"] },
     { property: "text-emphasis-color", prefixes: ["text-emphasis-color"], values: colorValues },
     { property: "text-emphasis-position", prefixes: ["text-emphasis-position"], values: [...c.textEmphasisPositionValues, "[over_right]", "$position"] },
-    { property: "text-emphasis-skip", prefixes: ["text-emphasis-skip"], values: [...c.textEmphasisSkipValues, "[spaces_punctuation]", "$skip"] },
+    { property: "text-emphasis-skip", prefixes: ["text-emphasis-skip"], values: [...c.textEmphasisSkipValues, "[spaces_punctuation]", "$skip"], ...textEmphasisSkipStatus },
     {
       property: "text-stroke",
       prefixes: ["text-stroke"],
@@ -593,14 +600,14 @@ export const categories: Record<string, VocabGroup[]> = {
 
   speech: [
     { property: "speak", prefixes: ["speak"], values: c.speakValues },
-    { property: "voice-family", prefixes: ["voice-family"], values: [...c.voiceFamilyValues, "[announcer]", "[announcer,_old_male]"] },
-    { property: "voice-rate", prefixes: ["voice-rate"], values: [...c.voiceRateValues, "80", "120", "[fast_120%]"] },
-    { property: "voice-pitch", prefixes: ["voice-pitch"], values: [...c.voicePitchRangeValues, "+2st", "50%", "[200Hz_absolute]"] },
-    { property: "voice-range", prefixes: ["voice-range"], values: [...c.voicePitchRangeValues, "+2st", "50%", "[200Hz_absolute]"] },
-    { property: "voice-volume", prefixes: ["voice-volume"], values: [...c.voiceVolumeValues, "-6dB", "+3dB", "[soft_-3dB]"] },
-    { property: "voice-stress", prefixes: ["voice-stress"], values: c.voiceStressValues },
-    { property: "voice-balance", prefixes: ["voice-balance"], values: [...c.voiceBalanceValues, "-50", "0", "50"] },
-    { property: "voice-duration", prefixes: ["voice-duration"], values: [...c.voiceDurationValues, "500", "1.25s"] },
+    { property: "voice-family", prefixes: ["voice-family"], values: [...c.voiceFamilyValues, "[announcer]", "[announcer,_old_male]"], ...speechStatus },
+    { property: "voice-rate", prefixes: ["voice-rate"], values: [...c.voiceRateValues, "80", "120", "[fast_120%]"], ...speechStatus },
+    { property: "voice-pitch", prefixes: ["voice-pitch"], values: [...c.voicePitchRangeValues, "+2st", "50%", "[200Hz_absolute]"], ...speechStatus },
+    { property: "voice-range", prefixes: ["voice-range"], values: [...c.voicePitchRangeValues, "+2st", "50%", "[200Hz_absolute]"], ...speechStatus },
+    { property: "voice-volume", prefixes: ["voice-volume"], values: [...c.voiceVolumeValues, "-6dB", "+3dB", "[soft_-3dB]"], ...speechStatus },
+    { property: "voice-stress", prefixes: ["voice-stress"], values: c.voiceStressValues, ...speechStatus },
+    { property: "voice-balance", prefixes: ["voice-balance"], values: [...c.voiceBalanceValues, "-50", "0", "50"], ...speechStatus },
+    { property: "voice-duration", prefixes: ["voice-duration"], values: [...c.voiceDurationValues, "500", "1.25s"], ...speechStatus },
     { property: "pause-before", prefixes: ["pause-before"], values: [...c.speechBoundaryValues, "200", "1s"] },
     { property: "pause-after", prefixes: ["pause-after"], values: [...c.speechBoundaryValues, "200", "1s"] },
     { property: "rest-before", prefixes: ["rest-before"], values: [...c.speechBoundaryValues, "120", "1s"] },
@@ -610,18 +617,18 @@ export const categories: Record<string, VocabGroup[]> = {
   ],
 
   shadows: [
-    { property: "shadow", prefixes: ["shadow"], values: [...c.boxShadowSizeValues, "px", "[0_6px_18px_#0003]", "$shadow", ...c.globalKeywords] },
-    { property: "shadow-color", prefixes: ["shadow-color"], values: colorValues },
-    { property: "shadow-outline-width", prefixes: ["shadow-outline-width"], values: c.borderWidthValues },
-    { property: "shadow-outline-color", prefixes: ["shadow-outline-color"], values: colorValues },
-    { property: "shadow-outline-offset", prefixes: ["shadow-outline-offset"], values: c.borderWidthValues },
-    { property: "shadow-outline-offset-color", prefixes: ["shadow-outline-offset-color"], values: colorValues },
-    { property: "inset-shadow", prefixes: ["inset-shadow"], values: ["none", "px", "1x", "2x", "3x", "[inset_0_2px_4px_#0003]", "$insetShadow", ...c.globalKeywords] },
-    { property: "inset-shadow-color", prefixes: ["inset-shadow-color"], values: colorValues },
-    { property: "inset-shadow-outline-width", prefixes: ["inset-shadow-outline-width"], values: c.borderWidthValues },
-    { property: "inset-shadow-outline-color", prefixes: ["inset-shadow-outline-color"], values: colorValues },
-    { property: "text-shadow", prefixes: ["text-shadow"], values: ["none", "1x", "2x", "3x", "4x", "5x", "[0_1px_2px_#0003]", "[0_1px_2px_3px_red_inset]", "$textShadow", ...c.globalKeywords] },
-    { property: "text-shadow-color", prefixes: ["text-shadow-color"], values: colorValues },
+    { property: "shadow", prefixes: ["shadow"], values: [...c.boxShadowSizeValues, "px", "[0_6px_18px_#0003]", "$shadow", ...c.globalKeywords], kind: "composer" },
+    { property: "shadow-color", prefixes: ["shadow-color"], values: colorValues, kind: "composer" },
+    { property: "shadow-outline-width", prefixes: ["shadow-outline-width"], values: c.borderWidthValues, kind: "composer" },
+    { property: "shadow-outline-color", prefixes: ["shadow-outline-color"], values: colorValues, kind: "composer" },
+    { property: "shadow-outline-offset", prefixes: ["shadow-outline-offset"], values: c.borderWidthValues, kind: "composer" },
+    { property: "shadow-outline-offset-color", prefixes: ["shadow-outline-offset-color"], values: colorValues, kind: "composer" },
+    { property: "inset-shadow", prefixes: ["inset-shadow"], values: ["none", "px", "1x", "2x", "3x", "[inset_0_2px_4px_#0003]", "$insetShadow", ...c.globalKeywords], kind: "composer" },
+    { property: "inset-shadow-color", prefixes: ["inset-shadow-color"], values: colorValues, kind: "composer" },
+    { property: "inset-shadow-outline-width", prefixes: ["inset-shadow-outline-width"], values: c.borderWidthValues, kind: "composer" },
+    { property: "inset-shadow-outline-color", prefixes: ["inset-shadow-outline-color"], values: colorValues, kind: "composer" },
+    { property: "text-shadow", prefixes: ["text-shadow"], values: ["none", "1x", "2x", "3x", "4x", "5x", "[0_1px_2px_#0003]", "[0_1px_2px_3px_red_inset]", "$textShadow", ...c.globalKeywords], kind: "composer" },
+    { property: "text-shadow-color", prefixes: ["text-shadow-color"], values: colorValues, kind: "composer" },
   ],
 
   graphics: [
@@ -637,10 +644,10 @@ export const categories: Record<string, VocabGroup[]> = {
   ],
 
   svgs: [
-    { property: "fill-color", prefixes: ["fill-color"], values: colorValues },
+    { property: "fill-color", prefixes: ["fill-color"], values: colorValues, ...svgPaintStatus },
     { property: "fill-opacity", prefixes: ["fill-opacity"], values: percentRamp },
     { property: "fill-rule", prefixes: ["fill-rule"], values: c.fillRuleValues },
-    { property: "stroke-color", prefixes: ["stroke-color"], values: [...colorValues, "[red,_blue]"] },
+    { property: "stroke-color", prefixes: ["stroke-color"], values: [...colorValues, "[red,_blue]"], ...svgPaintStatus },
     { property: "stroke-width", prefixes: ["stroke-width"], values: ["0", ...c.strokeWidthValues, "1/2", "[2px]", "[thin,_2px,_10%]", "$strokeWidth", ...c.globalKeywords] },
     { property: "stroke-opacity", prefixes: ["stroke-opacity"], values: percentRamp },
     { property: "stroke-dasharray", prefixes: ["stroke-dasharray"], values: ["none", ...c.strokeArrayValues, "[4px_2px]", "$dasharray", ...c.globalKeywords] },
@@ -656,26 +663,26 @@ export const categories: Record<string, VocabGroup[]> = {
   ],
 
   filters: [
-    { property: "blur", prefixes: ["blur"], values: c.blurValues },
-    { property: "brightness", prefixes: ["brightness"], values: filterPercentRamp },
-    { property: "contrast", prefixes: ["contrast"], values: filterPercentRamp },
-    { property: "grayscale", prefixes: ["grayscale"], values: filterPercentRamp },
-    { property: "invert", prefixes: ["invert"], values: filterPercentRamp },
-    { property: "filter-opacity", prefixes: ["filter-opacity"], values: filterPercentRamp },
-    { property: "saturate", prefixes: ["saturate"], values: filterPercentRamp },
-    { property: "sepia", prefixes: ["sepia"], values: filterPercentRamp },
-    { property: "hue-rotate", prefixes: ["hue-rotate"], values: ["0", "45", "90", "180", "270"] },
-    { property: "drop-shadow", prefixes: ["drop-shadow"], values: c.dropShadowValues },
+    { property: "blur", prefixes: ["blur"], values: c.blurValues, kind: "composer" },
+    { property: "brightness", prefixes: ["brightness"], values: filterPercentRamp, kind: "composer" },
+    { property: "contrast", prefixes: ["contrast"], values: filterPercentRamp, kind: "composer" },
+    { property: "grayscale", prefixes: ["grayscale"], values: filterPercentRamp, kind: "composer" },
+    { property: "invert", prefixes: ["invert"], values: filterPercentRamp, kind: "composer" },
+    { property: "filter-opacity", prefixes: ["filter-opacity"], values: filterPercentRamp, kind: "composer" },
+    { property: "saturate", prefixes: ["saturate"], values: filterPercentRamp, kind: "composer" },
+    { property: "sepia", prefixes: ["sepia"], values: filterPercentRamp, kind: "composer" },
+    { property: "hue-rotate", prefixes: ["hue-rotate"], values: ["0", "45", "90", "180", "270"], kind: "composer" },
+    { property: "drop-shadow", prefixes: ["drop-shadow"], values: c.dropShadowValues, kind: "composer" },
     { property: "filter", prefixes: ["filter"], values: c.filterValues },
-    { property: "backdrop-blur", prefixes: ["backdrop-blur"], values: c.blurValues },
-    { property: "backdrop-brightness", prefixes: ["backdrop-brightness"], values: filterPercentRamp },
-    { property: "backdrop-contrast", prefixes: ["backdrop-contrast"], values: filterPercentRamp },
-    { property: "backdrop-grayscale", prefixes: ["backdrop-grayscale"], values: filterPercentRamp },
-    { property: "backdrop-invert", prefixes: ["backdrop-invert"], values: filterPercentRamp },
-    { property: "backdrop-saturate", prefixes: ["backdrop-saturate"], values: filterPercentRamp },
-    { property: "backdrop-sepia", prefixes: ["backdrop-sepia"], values: filterPercentRamp },
-    { property: "backdrop-hue-rotate", prefixes: ["backdrop-hue-rotate"], values: ["0", "45", "90", "180", "270"] },
-    { property: "backdrop-opacity", prefixes: ["backdrop-opacity"], values: filterPercentRamp },
+    { property: "backdrop-blur", prefixes: ["backdrop-blur"], values: c.blurValues, kind: "composer" },
+    { property: "backdrop-brightness", prefixes: ["backdrop-brightness"], values: filterPercentRamp, kind: "composer" },
+    { property: "backdrop-contrast", prefixes: ["backdrop-contrast"], values: filterPercentRamp, kind: "composer" },
+    { property: "backdrop-grayscale", prefixes: ["backdrop-grayscale"], values: filterPercentRamp, kind: "composer" },
+    { property: "backdrop-invert", prefixes: ["backdrop-invert"], values: filterPercentRamp, kind: "composer" },
+    { property: "backdrop-saturate", prefixes: ["backdrop-saturate"], values: filterPercentRamp, kind: "composer" },
+    { property: "backdrop-sepia", prefixes: ["backdrop-sepia"], values: filterPercentRamp, kind: "composer" },
+    { property: "backdrop-hue-rotate", prefixes: ["backdrop-hue-rotate"], values: ["0", "45", "90", "180", "270"], kind: "composer" },
+    { property: "backdrop-opacity", prefixes: ["backdrop-opacity"], values: filterPercentRamp, kind: "composer" },
     { property: "backdrop-filter", prefixes: ["backdrop-filter"], values: c.filterValues },
     { property: "color-interpolation-filters", prefixes: ["color-interpolation-filters"], values: c.colorInterpolationFiltersValues },
     { property: "flood-color", prefixes: ["flood-color"], values: colorValues },
@@ -762,7 +769,7 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "interactivity", prefixes: ["interactivity"], values: [...c.interactivityValues, "[inert]", "$interactivity"] },
     { property: "interest-delay-start", prefixes: ["interest-delay-start"], values: ["normal", "100", "200", "[0.4s]", "$interestDelayStart", ...c.globalKeywords] },
     { property: "interest-delay-end", prefixes: ["interest-delay-end"], values: ["normal", "100", "200", "[0.4s]", "$interestDelayEnd", ...c.globalKeywords] },
-    { property: "window-drag", prefixes: ["window-drag"], values: [...c.windowDragValues, "[move]", "$windowDrag"] },
+    { property: "window-drag", prefixes: ["window-drag"], values: [...c.windowDragValues, "[move]", "$windowDrag"], ...windowDragStatus },
     { property: "appearance", prefixes: ["appearance"], values: [...c.appearanceValues, "[base-select]", "$appearance"] },
     { property: "field-sizing", prefixes: ["field-sizing"], values: [...c.fieldSizingValues, "[content]", "$fieldSizing"] },
     { property: "accent-color", prefixes: ["accent-color"], values: ["auto", ...colorValues] },
@@ -778,12 +785,12 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "screen-reader", prefixes: ["sr"], values: c.screenReadersValues, kind: "recipe" },
     { property: "reading-flow", prefixes: ["reading-flow"], values: c.readingFlowValues },
     { property: "reading-order", prefixes: ["reading-order"], values: ["-1", "0", "1", "2", "$order"] },
-    { property: "nav-up", prefixes: ["nav-up"], values: ["auto", "[#next_current]"] },
-    { property: "nav-right", prefixes: ["nav-right"], values: ["auto", "[#next_current]"] },
-    { property: "nav-down", prefixes: ["nav-down"], values: ["auto", "[#next_current]"] },
-    { property: "nav-left", prefixes: ["nav-left"], values: ["auto", "[#next_current]"] },
-    { property: "spatial-navigation-contain", prefixes: ["spatial-nav-contain"], values: c.spatialNavigationContainValues },
-    { property: "spatial-navigation-action", prefixes: ["spatial-nav-action"], values: c.spatialNavigationActionValues },
-    { property: "spatial-navigation-function", prefixes: ["spatial-nav-function"], values: c.spatialNavigationFunctionValues },
+    { property: "nav-up", prefixes: ["nav-up"], values: ["auto", "[#next_current]"], ...spatialNavigationStatus },
+    { property: "nav-right", prefixes: ["nav-right"], values: ["auto", "[#next_current]"], ...spatialNavigationStatus },
+    { property: "nav-down", prefixes: ["nav-down"], values: ["auto", "[#next_current]"], ...spatialNavigationStatus },
+    { property: "nav-left", prefixes: ["nav-left"], values: ["auto", "[#next_current]"], ...spatialNavigationStatus },
+    { property: "spatial-navigation-contain", prefixes: ["spatial-nav-contain"], values: c.spatialNavigationContainValues, ...spatialNavigationStatus },
+    { property: "spatial-navigation-action", prefixes: ["spatial-nav-action"], values: c.spatialNavigationActionValues, ...spatialNavigationStatus },
+    { property: "spatial-navigation-function", prefixes: ["spatial-nav-function"], values: c.spatialNavigationFunctionValues, ...spatialNavigationStatus },
   ],
 };

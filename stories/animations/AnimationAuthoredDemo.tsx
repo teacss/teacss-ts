@@ -4,12 +4,12 @@ import { ruleFrameClassName } from "../_shared/RuleTokenGallery";
 import { BrowserGatedCssNote } from "../_shared/SupportNotes";
 import { type AnimationExampleGroup, AnimationStoryCanvas, animationGlobalKeywordRows, animationReferenceRow, animationRows } from "./animationGuidance";
 
-const authoredFrameClassName = `${ruleFrameClassName} box-sizing:border p:[10px]`;
+const authoredFrameClassName = `${ruleFrameClassName} box-sizing:border-box p:[10px]`;
 const motionLabelClassName = "text-color:[color-mix(in_oklab,currentColor_58%,transparent)] font-size:[12px]";
 const motionBoxBaseClassName = "d:grid place-items:center text-color:white bg-color:teal-700 font-family:mono font-size:[12px] font-weight:7x animation-play:paused!@motion-reduce";
 const timelineSceneClassName = `${authoredFrameClassName} w:[300px] d:grid gap:[10px]`;
-const timelineHeaderClassName = "d:flex justify-content:between gap:2x";
-const scrollViewportClassName = "h:[164px] overflow-y:auto overscroll-y:contain d:grid justify-items:center bg-color:[color-mix(in_oklab,#0f766e_8%,transparent)] outline outline-width:1 outline-color:[color-mix(in_oklab,currentColor_13%,transparent)]";
+const timelineHeaderClassName = "d:flex justify-content:space-between gap:2x";
+const scrollViewportClassName = "h:[164px] overflow-y:auto overscroll-y:contain d:grid justify-items:center bg-color:[color-mix(in_oklab,#0f766e_8%,transparent)] outline-style:solid outline-width:1 outline-color:[color-mix(in_oklab,currentColor_13%,transparent)]";
 const scrollSpacerClassName = "h:[112px] w:full d:grid place-items:center text-color:[color-mix(in_oklab,currentColor_48%,transparent)] font-size:[11px]";
 
 function MotionBox({ children, className = "", compact = false, scrollTarget = false }: { children: ReactNode; className?: string; compact?: boolean; scrollTarget?: boolean }) {

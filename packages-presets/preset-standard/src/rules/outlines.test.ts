@@ -2,7 +2,7 @@ import { describe } from "bun:test";
 import { assertMerge, assertPrimitives, assertRule, assertUtilities } from "../../tests/testers";
 
 describe("outline", () => {
-  assertPrimitives("outline", ".outline{outline:1px solid var(--color-border, #D9D9D9);}");
+  assertPrimitives("outline", "");
   assertUtilities("outline", "");
   assertRule("outline:[2px_solid_red]", ".outline\\:\\[2px_solid_red\\]{outline:2px solid red;}");
   assertRule("outline:$x", ".outline\\:\\$x{outline:var(--x);}");
@@ -11,8 +11,6 @@ describe("outline", () => {
 
   assertMerge(["outline:[1px_solid_red]", "outline-width:2"], "outline:[1px_solid_red] outline-width:2");
   assertMerge(["outline-width:2", "outline:[1px_solid_red]"], "outline:[1px_solid_red]");
-  assertMerge(["outline", "outline-width:2"], "outline outline-width:2");
-  assertMerge(["outline-width:2", "outline"], "outline-width:2 outline");
   assertMerge(["outline:[1px_solid_red]!", "outline-color:red-800"], "outline:[1px_solid_red]!");
   assertMerge(["outline-color:red-800@hover", "outline:[1px_solid_red]@hover"], "outline:[1px_solid_red]@hover");
 });

@@ -57,10 +57,10 @@ directly to `shadow-outline-*` or `inset-shadow-outline-*`.
 | variable | `$gap:1rem`, `$brand:#0f766e`, `$x:$y|1rem` |
 | spacing | `p:4`, `p-x:4`, `p-a:4`, `p-s:1x`, `m:auto`, `m:-4`, `m-a:auto`, `space-x:4`, `space-a:4`, `i-x:4`, `i-a:4`, `i-s:1x`, `i-t:4` |
 | sizing | `w:4`, `w:1/2`, `w:contain`, `h:screen`, `max-w:none`, `a-size:full`, `min-c-size:auto` |
-| layouts | `d:flex`, `d:none`, `box-sizing:border`, `float:left`, `z-index:10`, `anchor-name:--menu`, `position-anchor:--menu`, `position-vis:anchor-visible`, `position-try:flip-block` |
+| layouts | `d:flex`, `d:none`, `box-sizing:border-box`, `float:left`, `z-index:10`, `anchor-name:--menu`, `position-anchor:--menu`, `position-vis:anchor-visible`, `position-try:flip-block` |
 | flexbox/grids/gutters | `flex-direction:row`, `flex:1`, `flex-basis:1/2`, `gap:4`, `gap-column:2`, `gap-row:4`, `rule-inset-junction:2`, `rule-row-inset-junction:[10%]`, `grid-columns:3`, `grid-area:[a]` |
 | alignments | `justify-content:center`, `align-items:center`, `place-self:end` |
-| fonts/typography/decorations/contents | `font-size:2x`, `line-height:2x`, `font-weight:bold`, `text-color:red-800`, `block-step`, `block-step:[24px_padding-box_start_nearest]`, `block-step-size:6`, `decoration-line:underline`, `decoration-line:strikeline`, `decoration-skip-ink:auto`, `underline-position:under`, `text-emphasis:filled`, `text-emphasis:[filled_red]`, `text-emphasis-skip:spaces`, `text-stroke:[2px_red]`, `text-stroke-width:2`, `text-stroke-color:red-500`, `content:[attr(data-label)]` |
+| fonts/typography/decorations/contents | `font-size:2x`, `line-height:2x`, `font-weight:bold`, `text-color:red-800`, `block-step:[24px_padding-box_start_nearest]`, `block-step-size:6`, `decoration-line:underline`, `decoration-line:strikeline`, `decoration-skip-ink:auto`, `underline-position:under`, `text-emphasis:filled`, `text-emphasis:[filled_red]`, `text-emphasis-skip:spaces`, `text-stroke:[2px_red]`, `text-stroke-width:2`, `text-stroke-color:red-500`, `content:[attr(data-label)]` |
 | gradients | `bg-g:linear`, `border-g:conic`, `mask-g:radial`, `mask-g-radial`, `g-to:right`, `g-angle:45deg`, `g-pivot:center`, `g-in:oklab`, `g-1-color:teal-500`, `mask-g-linear-to:right`, `mask-g-radial-shape:circle`, `mask-g-conic-from:45deg` |
 | backgrounds/borders | `bg-color:red-500`, `bg-image:[url(/x.png)]`, `radius:2x`, `radius-ss:2x`, `corner-t:[12px_bevel]`, `corner-se:[12px_bevel]`, `border-s-width:2`, `border-color:red-500` |
 | shadows/graphics/svgs/filters/transforms | `shadow:3x`, `inset-shadow:2x`, `inset-shadow-outline-width:2`, `will-change:transform`, `fill-color:red-500`, `blur:2x`, `scale:110` |
@@ -72,6 +72,12 @@ directly to `shadow-outline-*` or `inset-shadow-outline-*`.
 shorthand or `flex:$value` when a CSS variable stores the complete shorthand.
 Use `flex-grow:`, `flex-shrink:`, and `flex-basis:` when the components need to
 cascade independently.
+
+Border, outline, gap-rule, and block-step shorthands require explicit values.
+Use longhands or complete forms such as `border:[1px_solid_red]`,
+`outline:$focusRing`, `rule:[1px_solid_currentColor]`, and
+`block-step:[24px_padding-box_start_nearest]`. Bare shorthand defaults are not
+standard-preset utilities.
 
 Named `transition:` values such as `transition:colors` remain TeaCSS presets.
 Use `transition:[opacity_200ms_ease]` or `transition:$value` when the value is a
@@ -107,15 +113,13 @@ retain inherited text color. Use
 `text-emphasis:$value` for a complete value stored in a CSS variable, and the
 `text-emphasis-*:` longhands when one component must cascade independently.
 
-Bare `block-step` emits the TeaCSS project default `block-step: 1lh`; the CSS
-initial size component is `none`. Use
+There is no bare `block-step` utility. Use
 `block-step:[24px_padding-box_start_nearest]` for a complete explicit shorthand,
 `block-step:$value` for a complete value stored in a CSS variable, and
 `block-step-size:`, `block-step-insert:`, `block-step-align:`, or
 `block-step-round:` when one component must cascade independently.
 
 ```txt
-block-step                                   -> block-step: 1lh
 block-step:[24px_padding-box_start_nearest]  -> block-step: 24px padding-box start nearest
 block-step:$value                            -> block-step: var(--value)
 ```
@@ -163,7 +167,7 @@ The surface-prefixed form overrides the matching shared component only for that 
 
 Bare generated masks use a fixed linear → radial → conic layer stack. `mask-g-linear`, `mask-g-radial`, and `mask-g-conic` activate only their matching family layer; different families coexist and intersect through `mask-composite:intersect`. Colon selectors `mask-g:linear`, `mask-g:radial`, and `mask-g:conic` instead generate one layer and are last-token-wins. Family components and stops use `mask-g-linear-*`, `mask-g-radial-*`, and `mask-g-conic-*`, with fallback through mask-surface, shared, then default state. Repeating mask gradients are not supported. Background and border generated gradients remain single-layer and last-token-wins.
 
-The old `g-to:<angle>`, `g-space:*`, `*-offset:*`, `mask-gradient:*`, and slash-scoped spellings such as `g-to/bg:*` and `g-5/border:none` are not supported.
+The old `g-to:<angle>`, `g-space:*`, `*-offset:*`, `mask-gradient:*`, and slash-scoped spellings such as `g-to/bg:*` and `g-5/border:0` are not supported.
 
 ## Mask Gradient Layers and Edges
 
@@ -246,10 +250,8 @@ an arbitrary value, for example `position-try:[most-height_flip-block]`.
 Direct `anchor-name:*` names and named `position-anchor:*` values must be CSS
 dashed identifiers such as `--menu`. `position-anchor:*` also accepts
 `normal`, `none`, `auto`, and `match-parent`. The old plural
-`position-vis:anchors-valid` and `position-vis:anchors-visible` spellings remain
-hidden compatibility aliases that emit the current singular CSS values.
-Legacy plural components inside bracket combinations are canonicalized the same
-way. Use the singular forms in new code.
+`position-vis:anchors-valid` and `position-vis:anchors-visible` spellings, including
+plural components inside bracket combinations, are not compatibility aliases.
 
 Named spacing keys such as `1x` through `9x` and container keys such as `1c`
 through `9c` are common preset vocabulary, but support is rule-specific. When in
@@ -303,13 +305,15 @@ directional property names such as `corner-top:`, `corner-inline-start:`, and
 Some static utilities are bare keywords:
 
 ```txt
-static relative absolute fixed sticky border-box content-box
+static relative absolute fixed sticky
 ```
 
 Bare values should be reserved for highly predictable CSS keyword utilities.
 When a value could target multiple properties, use the explicit property prefix.
 Display and visibility therefore use `d:flex`, `d:block`, `d:grid`, and
-`vis:hidden`; the corresponding bare words are not standard-preset utilities.
+`vis:hidden`; box sizing uses `box-sizing:border-box` or
+`box-sizing:content-box`. The corresponding bare words are not standard-preset
+utilities.
 
 ## Tailwind Translation Pattern
 

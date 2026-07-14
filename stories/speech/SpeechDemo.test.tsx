@@ -9,7 +9,7 @@ describe("Speech boundary demos", () => {
 
     expect(rail.includes("d:grid")).toEqual(true);
     expect(rail.includes("grid-columns:[repeat(7,minmax(88px,1fr))]")).toEqual(true);
-    expect(rail.includes("box-sizing:border")).toEqual(true);
+    expect(rail.includes("box-sizing:border-box")).toEqual(true);
     expect(rail.includes("w:full")).toEqual(true);
     expect(rail.includes("max-w:full")).toEqual(true);
     expect(rail.includes("min-w:0")).toEqual(true);

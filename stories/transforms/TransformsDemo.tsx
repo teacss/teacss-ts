@@ -12,7 +12,7 @@ const transformsTable = tables.transforms as GeneratedVocabTable;
 // values side by side. Where it clarifies the effect, a dashed "ghost" marks
 // the element's original (untransformed) footprint behind the transformed box.
 
-const transformBoxLayoutClassName = "w:[80px] h:[56px] d:grid place-items:center text-color:#fff font-size:[12px] font-weight:[650] text-align:center box-sizing:border";
+const transformBoxLayoutClassName = "w:[80px] h:[56px] d:grid place-items:center text-color:#fff font-size:[12px] font-weight:[650] text-align:center box-sizing:border-box";
 const transformBoxClassName = `${transformBoxLayoutClassName} bg-color:#0f766e`;
 const transformStageBaseClassName = "position:relative d:grid place-items:center min-w:0 max-w:full outline:[1px_solid_color-mix(in_oklab,currentColor_13%,transparent)] bg-color:[color-mix(in_oklab,currentColor_3%,transparent)]";
 const transformStageHeightClassNames = { default: "h:[130px]", tall: "h:[180px]", vertical: "h:[190px]", origin: "h:[220px]" } as const;
@@ -169,8 +169,8 @@ function ScaleZSample({ className, label }: { className: string; label: string }
   return (
     <div className={`${transformStageBaseClassName} ${transformStageHeightClassNames.default} perspective:300`} data-transform-context="scale-z-depth">
       <p className={transformLabelClassName}>{label}</p>
-      <div className={`${depthSceneClassName} transform-style:3d rotate-y:45`} data-depth-rotator="">
-        <div className={`position:relative w:full h:full transform-style:3d ${className}`} data-depth-group="">
+      <div className={`${depthSceneClassName} transform-style:preserve-3d rotate-y:45`} data-depth-rotator="">
+        <div className={`position:relative w:full h:full transform-style:preserve-3d ${className}`} data-depth-group="">
           <div className={depthFrontClassName} data-depth-layer="front">
             front
           </div>
@@ -200,8 +200,8 @@ function TransformStyleDepthSample({ className, label }: { className: string; la
 }
 
 const transformBoxHtmlClassNames = {
-  border: "transform-box:border transform-origin:top-left rotate:18",
-  content: "transform-box:content transform-origin:top-left rotate:18",
+  border: "transform-box:border-box transform-origin:top-left rotate:18",
+  content: "transform-box:content-box transform-origin:top-left rotate:18",
 } as const;
 
 function TransformBoxHtmlSample({ value }: { value: keyof typeof transformBoxHtmlClassNames }) {
@@ -209,7 +209,7 @@ function TransformBoxHtmlSample({ value }: { value: keyof typeof transformBoxHtm
   return (
     <div className={`${transformStageBaseClassName} ${transformStageHeightClassNames.tall}`} data-transform-stage="">
       <p className={transformLabelClassName}>{className}</p>
-      <div className={`w:[72px] h:[44px] box-sizing:content p:2x border-width:8 border-style:solid border-color:#0ea5e9 bg-color:#0f766e text-color:#fff d:grid place-items:center font-size:[12px] ${className}`} data-transform-target="">
+      <div className={`w:[72px] h:[44px] box-sizing:content-box p:2x border-width:8 border-style:solid border-color:#0ea5e9 bg-color:#0f766e text-color:#fff d:grid place-items:center font-size:[12px] ${className}`} data-transform-target="">
         {value}
       </div>
     </div>
@@ -217,9 +217,9 @@ function TransformBoxHtmlSample({ value }: { value: keyof typeof transformBoxHtm
 }
 
 const transformBoxSvgClassNames = {
-  fill: "transform-box:fill transform-origin:top-left rotate:20",
-  stroke: "transform-box:stroke transform-origin:top-left rotate:20",
-  view: "transform-box:view transform-origin:top-left rotate:20",
+  fill: "transform-box:fill-box transform-origin:top-left rotate:20",
+  stroke: "transform-box:stroke-box transform-origin:top-left rotate:20",
+  view: "transform-box:view-box transform-origin:top-left rotate:20",
 } as const;
 
 function TransformBoxSvgSample({ value }: { value: keyof typeof transformBoxSvgClassNames }) {
@@ -403,13 +403,13 @@ export function ZoomDemo() {
 export function TransformBoxDemo() {
   return (
     <TransformCanvas property="transform-box" intro="transform-box chooses the reference box used by transform-origin and percentage-based transforms. HTML exposes border/content boxes; SVG adds fill, stroke, and viewport boxes.">
-      <DemoSection label="transform-box:border / content" note="The same bordered, padded HTML box rotates around the selected top-left reference corner.">
+      <DemoSection label="transform-box:border-box / content" note="The same bordered, padded HTML box rotates around the selected top-left reference corner.">
         <div className={transformRowClassName}>
           <TransformBoxHtmlSample value="border" />
           <TransformBoxHtmlSample value="content" />
         </div>
       </DemoSection>
-      <DemoSection label="transform-box:fill / stroke / view" note="Real SVG geometry makes the fill bounds, stroked bounds, and full viewBox reference frames observable.">
+      <DemoSection label="transform-box:fill-box / stroke / view" note="Real SVG geometry makes the fill bounds, stroked bounds, and full viewBox reference frames observable.">
         <div className={transformRowClassName}>
           <TransformBoxSvgSample value="fill" />
           <TransformBoxSvgSample value="stroke" />
@@ -422,10 +422,10 @@ export function TransformBoxDemo() {
 
 export function TransformStyleDemo() {
   return (
-    <TransformCanvas property="transform-style" intro="transform-style:3d keeps children in their own 3D space so depth reads through; flat collapses them onto the parent's plane.">
-      <DemoSection label="transform-style:3d vs flat (nested z layers)" note="Both tilted parents contain children at positive and negative z positions. preserve-3d keeps that separation; flat collapses it before the parent rotation.">
+    <TransformCanvas property="transform-style" intro="transform-style:preserve-3d keeps children in their own 3D space so depth reads through; flat collapses them onto the parent's plane.">
+      <DemoSection label="transform-style:preserve-3d vs flat (nested z layers)" note="Both tilted parents contain children at positive and negative z positions. preserve-3d keeps that separation; flat collapses it before the parent rotation.">
         <div className={transformRowClassName}>
-          <TransformStyleDepthSample className="transform-style:3d" label="transform-style:3d" />
+          <TransformStyleDepthSample className="transform-style:preserve-3d" label="transform-style:preserve-3d" />
           <TransformStyleDepthSample className="transform-style:flat" label="transform-style:flat" />
         </div>
       </DemoSection>
@@ -593,7 +593,7 @@ export function TranslateZDemo() {
   return (
     <TransformCanvas property="translate-z" intro="Moves the element toward or away from the viewer along the z axis — needs perspective to read.">
       <DemoSection label="translate-z:" note="Pushing the box toward the viewer makes it appear larger at the closer z offset.">
-        <TransformSampleGrid parentClassName="perspective:300 transform-style:3d" samples={[{ className: "translate-z:1" }, { className: "translate-z:2" }, { className: "translate-z:4" }, { className: "translate-z:8" }, { className: "translate-z:[12px]" }]} />
+        <TransformSampleGrid parentClassName="perspective:300 transform-style:preserve-3d" samples={[{ className: "translate-z:1" }, { className: "translate-z:2" }, { className: "translate-z:4" }, { className: "translate-z:8" }, { className: "translate-z:[12px]" }]} />
       </DemoSection>
     </TransformCanvas>
   );

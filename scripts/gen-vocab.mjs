@@ -19,6 +19,7 @@ const DOC_OUT = "docs/knowledge/vocabulary.md";
 const TYPOGRAPHY_SOURCE_OUT = "stories/typography/typographyExampleSource.generated.ts";
 const MAX_UTILITY_DECLARATIONS_LENGTH = 2000;
 const GLOBAL_KEYWORDS = new Set(["inherit", "initial", "revert", "revert-layer", "unset"]);
+const FORM_PROBE_VALUES = { arbitrary: "[inherit]", variable: "$__teacss_vocab_probe", global: "inherit" };
 const check = process.argv.includes("--check");
 
 // Reduce the generated CSS to the utility's own declarations: take the last
@@ -36,17 +37,29 @@ for (const [category, groups] of Object.entries(categories)) {
   // merge; a `seen` set dedupes tokens across the whole category.
   const pages = {};
   const pageMetadata = {};
+  const pageDefaultKinds = new Map();
+  for (const group of groups) {
+    if (group.kind != null && !pageDefaultKinds.has(group.property)) pageDefaultKinds.set(group.property, group.kind);
+  }
   const seen = new Set();
   for (const group of groups) {
     const rows = (pages[group.property] ??= []);
-    const pageState = (pageMetadata[group.property] ??= { tiers: new Set(), kinds: new Set(), aliases: new Set(), browserGates: new Set() });
+    const pageState = (pageMetadata[group.property] ??= { tiers: new Set(), declaredKinds: new Set(), kinds: new Set(), aliases: new Set(), browserGates: new Set(), prefixForms: {} });
     if (group.tier != null) pageState.tiers.add(group.tier);
-    if (group.kind != null) pageState.kinds.add(group.kind);
+    if (group.kind != null) pageState.declaredKinds.add(group.kind);
     if (group.browserGate != null) pageState.browserGates.add(group.browserGate);
     for (const alias of group.aliases ?? []) pageState.aliases.add(alias);
     const aliases = new Set(group.aliases ?? []);
     const prefixes = group.bare ? [""] : group.prefixes;
     for (const prefix of prefixes) {
+      const prefixForms = group.bare ? undefined : (pageState.prefixForms[prefix] ??= emptyForms());
+      if (!group.bare) {
+        for (const [form, value] of Object.entries(FORM_PROBE_VALUES)) {
+          if (prefixForms[form]) continue;
+          const { css } = await gen.generate(`${prefix}:${value}`, { preflights: false });
+          if (declsOf(css)) prefixForms[form] = true;
+        }
+      }
       for (const value of group.values) {
         const cls = group.bare ? value : `${prefix}:${value}`;
         if (seen.has(cls)) continue;
@@ -57,7 +70,13 @@ for (const [category, groups] of Object.entries(categories)) {
         // declaration. Larger results still indicate a preflight/palette dump.
         if (!decls) emptyTokens.push(cls);
         else if (decls.length > MAX_UTILITY_DECLARATIONS_LENGTH) overlongTokens.push({ token: cls, length: decls.length });
-        else rows.push({ class: cls, css: decls, ...(aliases.has(cls) ? { role: "alias" } : {}) });
+        else {
+          const defaultKind = group.kind ?? pageDefaultKinds.get(group.property) ?? "direct";
+          const kind = group.tokenKinds?.[cls] ?? defaultKind;
+          pageState.kinds.add(kind);
+          rows.push({ class: cls, css: decls, ...(aliases.has(cls) ? { role: "alias" } : {}), ...(group.tokenKinds?.[cls] == null ? {} : { kind }) });
+          if (prefixForms != null) markForm(prefixForms, value);
+        }
       }
     }
   }
@@ -116,7 +135,7 @@ function finalizePageMetadata(category, pages, pageMetadata, errors) {
   for (const [property, rows] of Object.entries(pages)) {
     const state = pageMetadata[property];
     if (state.tiers.size > 1) errors.push(`${category}/${property} declares conflicting tiers: ${[...state.tiers].join(", ")}`);
-    if (state.kinds.size > 1) errors.push(`${category}/${property} declares conflicting kinds: ${[...state.kinds].join(", ")}`);
+    if (state.declaredKinds.size > 1) errors.push(`${category}/${property} declares conflicting page kinds: ${[...state.declaredKinds].join(", ")}`);
     if (state.browserGates.size > 1) errors.push(`${category}/${property} declares conflicting browser gates`);
 
     const aliases = [...state.aliases];
@@ -130,15 +149,20 @@ function finalizePageMetadata(category, pages, pageMetadata, errors) {
     }
 
     const values = rows.map((row) => tokenValue(row.class));
+    const prefixForms = state.prefixForms;
+    const supportedPrefixForms = Object.values(prefixForms);
+    const kinds = [...state.kinds];
     result[property] = {
       tier: [...state.tiers][0] ?? "stable",
-      kind: [...state.kinds][0] ?? "direct",
+      kind: kinds.length > 1 ? "mixed" : (kinds[0] ?? "direct"),
+      kinds,
       aliases,
       forms: {
-        arbitrary: values.some((value) => value.startsWith("[")),
-        variable: values.some((value) => value.startsWith("$")),
-        global: values.some((value) => GLOBAL_KEYWORDS.has(value)),
+        arbitrary: supportedPrefixForms.some((forms) => forms.arbitrary) || values.some((value) => value.startsWith("[")),
+        variable: supportedPrefixForms.some((forms) => forms.variable) || values.some((value) => value.startsWith("$")),
+        global: supportedPrefixForms.some((forms) => forms.global) || values.some((value) => GLOBAL_KEYWORDS.has(value)),
       },
+      prefixForms,
       ...([...state.browserGates][0] == null ? {} : { browserGate: [...state.browserGates][0] }),
     };
   }
@@ -147,14 +171,17 @@ function finalizePageMetadata(category, pages, pageMetadata, errors) {
 
 function serializeMetadata(value) {
   const aliasArrays = [];
+  const kindArrays = [];
   const formatted = Object.fromEntries(
     Object.entries(value).map(([category, pages]) => [
       category,
       Object.fromEntries(
         Object.entries(pages).map(([property, page]) => {
           const placeholder = `__TEACSS_ALIASES_${aliasArrays.length}__`;
+          const kindsPlaceholder = `__TEACSS_KINDS_${kindArrays.length}__`;
           aliasArrays.push(page.aliases);
-          return [property, { ...page, aliases: placeholder }];
+          kindArrays.push(page.kinds);
+          return [property, { ...page, kinds: kindsPlaceholder, aliases: placeholder }];
         }),
       ),
     ]),
@@ -165,12 +192,26 @@ function serializeMetadata(value) {
     const aliasesJson = `[${aliases.map((alias) => JSON.stringify(alias)).join(", ")}]`;
     serialized = serialized.replace(JSON.stringify(`__TEACSS_ALIASES_${index}__`), aliasesJson);
   }
+  for (const [index, kinds] of kindArrays.entries()) {
+    const kindsJson = `[${kinds.map((kind) => JSON.stringify(kind)).join(", ")}]`;
+    serialized = serialized.replace(JSON.stringify(`__TEACSS_KINDS_${index}__`), kindsJson);
+  }
   return `${serialized}\n`;
 }
 
 function tokenValue(className) {
   const separator = className.indexOf(":");
   return separator < 0 ? className : className.slice(separator + 1);
+}
+
+function emptyForms() {
+  return { arbitrary: false, variable: false, global: false };
+}
+
+function markForm(forms, value) {
+  if (value.startsWith("[")) forms.arbitrary = true;
+  if (value.startsWith("$")) forms.variable = true;
+  if (GLOBAL_KEYWORDS.has(value)) forms.global = true;
 }
 
 function renderTypographyExampleSource(pages) {

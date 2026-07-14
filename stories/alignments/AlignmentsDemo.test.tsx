@@ -19,9 +19,9 @@ describe("JustifyContentDemo", () => {
     expect(html.includes("justify-content:safe-center")).toEqual(true);
     expect(html.includes("justify-content:end")).toEqual(true);
     expect(html.includes("justify-content:safe-end")).toEqual(true);
-    expect(html.includes("justify-content:between")).toEqual(true);
-    expect(html.includes("justify-content:around")).toEqual(true);
-    expect(html.includes("justify-content:evenly")).toEqual(true);
+    expect(html.includes("justify-content:space-between")).toEqual(true);
+    expect(html.includes("justify-content:space-around")).toEqual(true);
+    expect(html.includes("justify-content:space-evenly")).toEqual(true);
     expect(html.includes("justify-content:stretch")).toEqual(true);
     expect(html.includes("justify-content:inherit")).toEqual(true);
     expect(html.includes("justify-content:initial")).toEqual(true);
@@ -108,9 +108,9 @@ describe("AlignContentDemo", () => {
     expect(html.includes("align-content:start")).toEqual(true);
     expect(html.includes("align-content:center")).toEqual(true);
     expect(html.includes("align-content:end")).toEqual(true);
-    expect(html.includes("align-content:between")).toEqual(true);
-    expect(html.includes("align-content:around")).toEqual(true);
-    expect(html.includes("align-content:evenly")).toEqual(true);
+    expect(html.includes("align-content:space-between")).toEqual(true);
+    expect(html.includes("align-content:space-around")).toEqual(true);
+    expect(html.includes("align-content:space-evenly")).toEqual(true);
     expect(html.includes("align-content:baseline")).toEqual(true);
     expect(html.includes("align-content:stretch")).toEqual(true);
     expect(html.includes("align-content:inherit")).toEqual(true);
@@ -204,9 +204,9 @@ describe("PlaceContentDemo", () => {
     expect(html.includes("place-content:end")).toEqual(true);
     expect(html.includes("place-content:safe-center")).toEqual(true);
     expect(html.includes("place-content:safe-end")).toEqual(true);
-    expect(html.includes("place-content:between")).toEqual(true);
-    expect(html.includes("place-content:around")).toEqual(true);
-    expect(html.includes("place-content:evenly")).toEqual(true);
+    expect(html.includes("place-content:space-between")).toEqual(true);
+    expect(html.includes("place-content:space-around")).toEqual(true);
+    expect(html.includes("place-content:space-evenly")).toEqual(true);
     expect(html.includes("place-content:stretch")).toEqual(true);
     expect(html.includes("place-content:inherit")).toEqual(true);
     expect(html.includes("place-content:initial")).toEqual(true);

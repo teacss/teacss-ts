@@ -22,14 +22,11 @@ export const breakBeforeValues = ["auto", "avoid", "always", "all", "avoid-page"
 export const breakInsideValues = ["auto", "avoid", "avoid-page", "avoid-column", "avoid-region", ...globalKeywords] as const;
 export const breakAfterValues = ["auto", "avoid", "always", "all", "avoid-page", "page", "left", "right", "recto", "verso", "avoid-column", "column", "avoid-region", "region", ...globalKeywords] as const;
 export const boxDecorationValues = ["slice", "clone", ...globalKeywords] as const;
-// `border`/`content` are aliases; the canonical `border-box`/`content-box` pass through as-is.
-export const boxSizingValues = ["border", "content", "border-box", "content-box", ...globalKeywords] as const;
+export const boxSizingValues = ["border-box", "content-box", ...globalKeywords] as const;
 // biome-ignore format: display-array-line-length: display array has many values
 export const displayValues = ["block", "inline", "inline-block", "inline-flex", "inline-grid", "inline-table","flex", "grid", "table", "table-caption", "table-cell", "table-column", "table-column-group", "table-footer-group", "table-header-group", "table-row", "table-row-group", "flow", "flow-root", "ruby", "ruby-base", "ruby-text", "ruby-base-container", "ruby-text-container", "list-item", "contents", "none"] as const;
-// `start`/`end` are logical aliases; the literal `inline-start`/`inline-end` pass through.
-export const floatValues = ["left", "right", "start", "end", "inline-start", "inline-end", "none", ...globalKeywords] as const;
-// `start`/`end` are logical aliases; the literal `inline-start`/`inline-end` pass through.
-export const clearValues = ["left", "right", "both", "start", "end", "inline-start", "inline-end", "none", ...globalKeywords] as const;
+export const floatValues = ["left", "right", "inline-start", "inline-end", "none", ...globalKeywords] as const;
+export const clearValues = ["left", "right", "both", "inline-start", "inline-end", "none", ...globalKeywords] as const;
 export const isolationValues = ["auto", "isolate", ...globalKeywords] as const;
 export const allValues = [...globalKeywords] as const;
 export const columnCountValues = ["auto", ...globalKeywords] as const;
@@ -63,7 +60,7 @@ export const flexWrapValues = ["wrap", "nowrap", "wrap-reverse", ...globalKeywor
 export const flexShrinkValues = ["0", "1"] as const;
 export const flexGrowValues = ["0", "1"] as const;
 export const flexValues = ["1", "none", "initial", "auto"] as const;
-export const orderValues = ["first", "last", "none"] as const;
+export const orderValues = ["first", "last"] as const;
 export const gapValues = ["0", "1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x"] as const;
 export const gapRuleBreakValues = ["normal", "none", "intersection", ...globalKeywords] as const;
 export const ruleOverlapValues = ["row-over-column", "column-over-row", ...globalKeywords] as const;
@@ -79,13 +76,13 @@ export const gridAutoFlowValues = ["row", "column", "dense", "row-dense", "colum
 export const itemDirectionValues = ["auto", "row", "column", "row-reverse", "column-reverse", ...globalKeywords] as const;
 export const itemWrapValues = ["auto", "nowrap", "wrap", "normal", "reverse", "wrap-reverse", ...globalKeywords] as const;
 export const itemPackValues = ["normal", "dense", "balance", "dense-balance", ...globalKeywords] as const;
-export const justifyContentValues = ["center", "safe-center", "start", "end", "safe-end", "normal", "between", "around", "evenly", "stretch", ...globalKeywords] as const;
+export const justifyContentValues = ["center", "safe-center", "start", "end", "safe-end", "normal", "space-between", "space-around", "space-evenly", "stretch", ...globalKeywords] as const;
 export const justifyItemsValues = ["center", "safe-center", "start", "end", "safe-end", "normal", "stretch", ...globalKeywords] as const;
 export const justifySelfValues = ["auto", "center", "safe-center", "start", "end", "safe-end", "stretch", ...globalKeywords] as const;
-export const alignContentValues = ["center", "start", "end", "normal", "between", "around", "evenly", "baseline", "stretch", ...globalKeywords] as const;
+export const alignContentValues = ["center", "start", "end", "normal", "space-between", "space-around", "space-evenly", "baseline", "stretch", ...globalKeywords] as const;
 export const alignItemsValues = ["center", "safe-center", "start", "end", "safe-end", "baseline", "last", "stretch", ...globalKeywords] as const;
 export const alignSelfValues = ["auto", "center", "safe-center", "start", "end", "safe-end", "baseline", "last", "stretch", ...globalKeywords] as const;
-export const placeContentValues = ["center", "safe-center", "start", "end", "safe-end", "between", "around", "evenly", "stretch", ...globalKeywords] as const;
+export const placeContentValues = ["center", "safe-center", "start", "end", "safe-end", "space-between", "space-around", "space-evenly", "stretch", ...globalKeywords] as const;
 export const placeItemsValues = ["center", "safe-center", "start", "end", "safe-end", "baseline", "stretch", ...globalKeywords] as const;
 export const placeSelfValues = ["auto", "center", "safe-center", "start", "end", "safe-end", "stretch", ...globalKeywords] as const;
 
@@ -148,7 +145,7 @@ export const underlinePositionValues = ["auto", "under", "left", "right"] as con
 export const letterSpacingValues = ["1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x", "normal", "0.1em", "2px", "-0.05em", "1", "[0.1em]", "$letterSpacing", ...globalKeywords] as const;
 export const leadingTrimValues = ["normal", "start", "end", "both"] as const;
 export const lineHeightValues = ["none", "normal", "1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x", "1.5", "24px", "50%", "[1.4]", "$lineHeight", ...globalKeywords] as const;
-export const lineClampValues = ["none", "1", "2", "3", "4", "5", "6", "7", "8", "9"] as const;
+export const lineClampValues = ["1", "2", "3", "4", "5", "6", "7", "8", "9"] as const;
 export const lineGridValues = ["match-parent", "create", ...globalKeywords] as const;
 export const lineSnapValues = ["none", "baseline", "contain", ...globalKeywords] as const;
 export const boxSnapValues = ["none", "block-start", "block-end", "center", "first-baseline", "last-baseline", ...globalKeywords] as const;
@@ -157,7 +154,7 @@ export const blockStepInsertValues = ["margin-box", "padding-box", "content-box"
 export const blockStepAlignValues = ["auto", "center", "start", "end", ...globalKeywords] as const;
 export const blockStepRoundValues = ["up", "down", "nearest", ...globalKeywords] as const;
 // globals omitted from the static set on purpose: they route through the `list-style-type:` prefix's `.global` fallback.
-export const listStyleTypeValues = ["none", "disc", "circle", "square", "decimal", "decimal-leading-zero", "lower-roman", "upper-roman", "lower-greek", "lower-latin", "upper-latin", "armenian", "georgian", "lower-alpha", "upper-alpha", "upper-greek", "zero"] as const;
+export const listStyleTypeValues = ["none", "disc", "circle", "square", "decimal", "decimal-leading-zero", "lower-roman", "upper-roman", "lower-greek", "lower-latin", "upper-latin", "armenian", "georgian", "lower-alpha", "upper-alpha", "upper-greek"] as const;
 export const listStylePositionValues = ["inside", "outside"] as const;
 export const markerSideValues = ["match-self", "match-parent", ...globalKeywords] as const;
 // W3C `baseline | sub | super | text-top | text-bottom | middle | top | bottom`; `<length>`/`<percentage>`/globals handled by the dynamic fallback.
@@ -277,9 +274,9 @@ export const animationValues = ["none", "spin", "ping", "pulse", "bounce"] as co
 export const backfaceVisibilityValues = ["visible", "hidden", ...globalKeywords] as const;
 export const perspectiveValues = ["none", "0", "800", "1.5", "800px", "2rem", "[800px]", "[calc(100px_+_1rem)]", "$perspective", ...globalKeywords] as const;
 export const transformOriginValues = [...placementKeywords, ...globalKeywords] as const;
-export const transformStyleValues = ["flat", "3d", ...globalKeywords] as const;
+export const transformStyleValues = ["flat", "preserve-3d", ...globalKeywords] as const;
 export const transformValues = ["none"] as const;
-export const transformBoxValues = ["border", "content", "fill", "stroke", "view", ...globalKeywords] as const;
+export const transformBoxValues = ["border-box", "content-box", "fill-box", "stroke-box", "view-box", ...globalKeywords] as const;
 export const rotateValues = ["none", "0", "45", "90", "180", "270", "360", "-45", "-90", "-180", "-270", "-360"] as const;
 export const scaleValues = ["none"] as const;
 export const translateValues = ["full"] as const;

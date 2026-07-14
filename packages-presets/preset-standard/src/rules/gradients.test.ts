@@ -77,14 +77,11 @@ function generatedMaskImage(family: "linear" | "radial" | "conic", head: string)
   return `${source}--T-g-mask-${family}:${family}-gradient(${head}${stops});`;
 }
 
-describe("mask edge compatibility aliases", () => {
-  assertRule("mask-t-from:50%", `.mask-t-from\\:50\\%{${MASK_EDGE_BASE}${MASK_EDGE_TOP}--T-mask-t-1-position:50%;}`);
-  assertRule("mask-t-from:red-800", `.mask-t-from\\:red-800{${MASK_EDGE_BASE}${MASK_EDGE_TOP}--T-mask-t-1-color:var(--color-red-800);}`);
-  assertRule("mask-r-to:red-800", `.mask-r-to\\:red-800{${MASK_EDGE_BASE}${MASK_EDGE_RIGHT}--T-mask-r-9-color:var(--color-red-800);}`);
-  assertRule("mask-b-to:red-800/50", `.mask-b-to\\:red-800\\/50{${MASK_EDGE_BASE}${MASK_EDGE_BOTTOM}--T-mask-b-9-color:color-mix(in oklab, var(--color-red-800) 50%, transparent);}`);
-  assertRule("mask-l-from:4", `.mask-l-from\\:4{${MASK_EDGE_BASE}${MASK_EDGE_LEFT}--T-mask-l-1-position:calc(var(--spacing) * 4);}`);
-  assertRule("mask-x-from:20%", `.mask-x-from\\:20\\%{${MASK_EDGE_BASE}${MASK_EDGE_LEFT}--T-mask-l-1-position:20%;${MASK_EDGE_RIGHT}--T-mask-r-1-position:20%;}`);
-  assertRule("mask-y-to:30%", `.mask-y-to\\:30\\%{${MASK_EDGE_BASE}${MASK_EDGE_TOP}--T-mask-t-9-position:30%;${MASK_EDGE_BOTTOM}--T-mask-b-9-position:30%;}`);
+describe("removed mask edge endpoint aliases", () => {
+  assertRule("mask-t-from:50%", "");
+  assertRule("mask-r-to:red-800", "");
+  assertRule("mask-x-from:20%", "");
+  assertRule("mask-y-to:30%", "");
   assertRule("mask-x-via:red", "");
   assertRule("mask-a-from:20%", "");
 });
@@ -119,12 +116,6 @@ describe("mask edge custom property registrations", () => {
 });
 
 describe("mask edge merge behavior", () => {
-  assertMerge(["mask-t-from:red-800", "mask-t-from:blue-800"], "mask-t-from:blue-800");
-  assertMerge(["mask-x-to:red", "mask-x-to:blue"], "mask-x-to:blue");
-  assertMerge(["mask-x-from:red", "mask-l-from:blue"], "mask-x-from:red mask-l-from:blue");
-  assertMerge(["mask-l-from:red", "mask-x-from:blue"], "mask-x-from:blue");
-  assertMerge(["mask-t-from:red", "mask-t-1-color:blue"], "mask-t-1-color:blue");
-  assertMerge(["mask-t-from:1/2", "mask-t-1-position:20%"], "mask-t-1-position:20%");
   assertMerge(["mask-x-1-color:red", "mask-l-1-color:blue"], "mask-x-1-color:red mask-l-1-color:blue");
   assertMerge(["mask-l-1-color:red", "mask-x-1-color:blue"], "mask-x-1-color:blue");
 });

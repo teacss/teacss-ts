@@ -186,18 +186,18 @@ export function JustifyContentDemo() {
               key: "distributed-spacing",
               node: (
                 <div className={alignmentSamplesClassName}>
-                  <AlignmentSample label="justify-content:between">
-                    <div className={`d:flex justify-content:between gap:2x ${justifyContentFrameClassName}`}>
+                  <AlignmentSample label="justify-content:space-between">
+                    <div className={`d:flex justify-content:space-between gap:2x ${justifyContentFrameClassName}`}>
                       <Boxes />
                     </div>
                   </AlignmentSample>
-                  <AlignmentSample label="justify-content:around">
-                    <div className={`d:flex justify-content:around gap:2x ${justifyContentFrameClassName}`}>
+                  <AlignmentSample label="justify-content:space-around">
+                    <div className={`d:flex justify-content:space-around gap:2x ${justifyContentFrameClassName}`}>
                       <Boxes />
                     </div>
                   </AlignmentSample>
-                  <AlignmentSample label="justify-content:evenly">
-                    <div className={`d:flex justify-content:evenly gap:2x ${justifyContentFrameClassName}`}>
+                  <AlignmentSample label="justify-content:space-evenly">
+                    <div className={`d:flex justify-content:space-evenly gap:2x ${justifyContentFrameClassName}`}>
                       <Boxes />
                     </div>
                   </AlignmentSample>
@@ -456,18 +456,18 @@ export function AlignContentDemo() {
               key: "distributed-rows",
               node: (
                 <div className={alignmentSamplesClassName}>
-                  <AlignmentSample width="narrow" label="align-content:between">
-                    <div className={`d:flex flex-wrap:wrap gap:2x align-content:between ${alignContentFrameClassName}`}>
+                  <AlignmentSample width="narrow" label="align-content:space-between">
+                    <div className={`d:flex flex-wrap:wrap gap:2x align-content:space-between ${alignContentFrameClassName}`}>
                       <Boxes n={6} />
                     </div>
                   </AlignmentSample>
-                  <AlignmentSample width="narrow" label="align-content:around">
-                    <div className={`d:flex flex-wrap:wrap gap:2x align-content:around ${alignContentFrameClassName}`}>
+                  <AlignmentSample width="narrow" label="align-content:space-around">
+                    <div className={`d:flex flex-wrap:wrap gap:2x align-content:space-around ${alignContentFrameClassName}`}>
                       <Boxes n={6} />
                     </div>
                   </AlignmentSample>
-                  <AlignmentSample width="narrow" label="align-content:evenly">
-                    <div className={`d:flex flex-wrap:wrap gap:2x align-content:evenly ${alignContentFrameClassName}`}>
+                  <AlignmentSample width="narrow" label="align-content:space-evenly">
+                    <div className={`d:flex flex-wrap:wrap gap:2x align-content:space-evenly ${alignContentFrameClassName}`}>
                       <Boxes n={6} />
                     </div>
                   </AlignmentSample>
@@ -1054,18 +1054,18 @@ export function PlaceContentDemo() {
               key: "distributed-track-spacing",
               node: (
                 <div className={alignmentSamplesClassName}>
-                  <AlignmentSample label="place-content:between">
-                    <div className={`d:grid grid-columns:[auto_auto] gap:2x place-content:between ${placeContentFrameClassName}`}>
+                  <AlignmentSample label="place-content:space-between">
+                    <div className={`d:grid grid-columns:[auto_auto] gap:2x place-content:space-between ${placeContentFrameClassName}`}>
                       <Boxes n={4} />
                     </div>
                   </AlignmentSample>
-                  <AlignmentSample label="place-content:around">
-                    <div className={`d:grid grid-columns:[auto_auto] gap:2x place-content:around ${placeContentFrameClassName}`}>
+                  <AlignmentSample label="place-content:space-around">
+                    <div className={`d:grid grid-columns:[auto_auto] gap:2x place-content:space-around ${placeContentFrameClassName}`}>
                       <Boxes n={4} />
                     </div>
                   </AlignmentSample>
-                  <AlignmentSample label="place-content:evenly">
-                    <div className={`d:grid grid-columns:[auto_auto] gap:2x place-content:evenly ${placeContentFrameClassName}`}>
+                  <AlignmentSample label="place-content:space-evenly">
+                    <div className={`d:grid grid-columns:[auto_auto] gap:2x place-content:space-evenly ${placeContentFrameClassName}`}>
                       <Boxes n={4} />
                     </div>
                   </AlignmentSample>

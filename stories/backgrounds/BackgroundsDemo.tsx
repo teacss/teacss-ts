@@ -9,7 +9,7 @@ import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenRe
 import { isGlobalKeywordValue, referenceRows, rowsByValue, tokenValueFromClassName } from "../_shared/tokenReferenceRows";
 import tables from "../_vocab/tables.generated.json";
 
-const swatchClassName = "box-sizing:border d:grid place-items:center font-family:mono";
+const swatchClassName = "box-sizing:border-box d:grid place-items:center font-family:mono";
 const backgroundsTable = tables.backgrounds as GeneratedVocabTable;
 
 type DynamicBackgroundAssetStyle = Pick<CSSProperties, "backgroundImage">;

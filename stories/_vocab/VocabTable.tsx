@@ -7,7 +7,7 @@ import type { CSSProperties } from "react";
 import { HighlightedCode } from "../_shared/CodeHighlight";
 import { formatCss } from "./formatCss";
 
-export type VocabRow = { class: string; css: string; role?: "alias" };
+export type VocabRow = { class: string; css: string; role?: "alias"; kind?: "direct" | "shorthand" | "recipe" | "composer" };
 
 // Theme-aware via currentColor / --color-* so it adapts to light & dark. The
 // input class carries the one accent; the emitted rule shows on hover only.
@@ -47,7 +47,7 @@ const styles = `
 const anchorName = (name: string) => ({ anchorName: name }) as unknown as CSSProperties;
 const positionAnchor = (name: string) => ({ positionAnchor: name }) as unknown as CSSProperties;
 
-// A bare value sets its property with no prefix (e.g. `border-box`); a
+// A bare value sets its property with no prefix (e.g. `relative`); a
 // prefixed class carries a colon (`box-sizing:border-box`). Anchor names stay
 // unique by keying off each row's index in the original list.
 const isBare = (cls: string) => !cls.includes(":");

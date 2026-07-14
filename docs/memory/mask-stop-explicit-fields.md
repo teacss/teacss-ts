@@ -15,6 +15,6 @@ Each explicit edge field activates the affected physical gradient. `x` mirrors t
 
 Internal edge variables use the same compact physical codes as the utilities: `--T-mask-l/r/b/t` for layers and `--T-mask-<l|r|b|t>-<1|9>-<color|position>` for their stop fields.
 
-Edge `from / to` aliases still map to `1 / 9` as hidden compatibility entries. Public docs, autocomplete, Storybook, and generated vocabulary expose only the indexed fields.
+The former edge `from / to` aliases are removed without hidden compatibility entries. Public rules, merge metadata, autocomplete, Storybook, and generated vocabulary expose only the indexed fields.
 
 The former typed mask gradient families are removed. Use generated family tokens for structured gradients or `mask-image:[…]` for a complete custom mask image.

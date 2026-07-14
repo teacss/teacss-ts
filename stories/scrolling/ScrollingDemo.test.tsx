@@ -230,7 +230,7 @@ describe("ScrollTimelineAxisDemo", () => {
 
     expect(scroller.includes("scroll-timeline-axis:inline")).toEqual(true);
     expect(scroller.includes("scroll-timeline-name:--reveal")).toEqual(true);
-    expect(scroller.includes("box-sizing:border")).toEqual(true);
+    expect(scroller.includes("box-sizing:border-box")).toEqual(true);
     expect(scroller.includes("w:full")).toEqual(true);
     expect(scroller.includes("max-w:[360px]")).toEqual(true);
     expect(scroller.includes("min-w:0")).toEqual(true);

@@ -24,12 +24,11 @@ describe("BoxSizingDemo", () => {
   it("compares actual outer widths without inline geometry", () => {
     const html = renderToStaticMarkup(<BoxSizingDemo />);
 
-    expect(html.includes('data-box-sizing-target="box-sizing:border"')).toEqual(true);
-    expect(html.includes('data-box-sizing-target="box-sizing:content"')).toEqual(true);
-    expect(html.includes('data-box-sizing-target="box-sizing:border-box"')).toEqual(false);
+    expect(html.includes('data-box-sizing-target="box-sizing:border-box"')).toEqual(true);
+    expect(html.includes('data-box-sizing-target="box-sizing:content-box"')).toEqual(true);
+    expect(html.includes('data-box-sizing-target="box-sizing:border"')).toEqual(false);
     expect(html.includes('data-box-sizing-target="border-box"')).toEqual(false);
-    expect(html.includes("Compatibility aliases")).toEqual(true);
-    expect(html.includes("Prefer box-sizing:border.")).toEqual(true);
+    expect(html.includes("Compatibility aliases")).toEqual(false);
     expect(html.includes("w:[160px]")).toEqual(true);
     expect(html.includes("border-width:4")).toEqual(true);
     expect(html.includes(" style=")).toEqual(false);

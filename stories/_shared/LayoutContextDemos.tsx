@@ -14,7 +14,7 @@ const photo =
   "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='120' viewBox='0 0 240 120'%3E%3Crect width='120' height='60' fill='%23f59e0b'/%3E%3Crect x='120' width='120' height='60' fill='%230ea5e9'/%3E%3Crect y='60' width='120' height='60' fill='%2314b8a6'/%3E%3Crect x='120' y='60' width='120' height='60' fill='%237c3aed'/%3E%3Ccircle cx='24' cy='24' r='13' fill='white'/%3E%3Cpath d='M216 96l-18-10v20z' fill='white'/%3E%3C/svg%3E";
 const smallPhoto = photo.replace("width='240' height='120'", "width='48' height='24'");
 const sampleText = "one two three four five six seven eight nine ten eleven twelve thirteen fourteen";
-const frameClassName = "outline outline-width:1 outline-color:[color-mix(in_oklab,currentColor_13%,transparent)] bg-color:[color-mix(in_oklab,currentColor_3%,transparent)] p:2x";
+const frameClassName = "outline-style:solid outline-width:1 outline-color:[color-mix(in_oklab,currentColor_13%,transparent)] bg-color:[color-mix(in_oklab,currentColor_3%,transparent)] p:2x";
 const boxClassName = "bg-color:[#0f766e] text-color:white p-y:[6px] p-x:[10px]";
 const mutedTextClassName = "text-color:[#64748b] font-size:[12px] line-height:[1.35]";
 const lineClassName = "d:block h:[9px] bg-color:[color-mix(in_oklab,currentColor_13%,transparent)]";
@@ -664,7 +664,7 @@ function PageSheetSample({ className, label, children }: { className: string; la
   return (
     <LabeledSample label={className}>
       <article className={`${className} ${frameClassName} box-sizing:border-box max-w:full w:[240px] min-h:[164px] d:grid gap:2x align-content:start`} data-page-fallback={className} data-example-mode="ordinary-flow-fallback">
-        <div className="d:flex justify-content:between gap:2x p-b:[6px] border-b-width:1 border-b-style:solid border-b-color:[color-mix(in_oklab,currentColor_16%,transparent)] font-size:[11px] text-transform:uppercase">
+        <div className="d:flex justify-content:space-between gap:2x p-b:[6px] border-b-width:1 border-b-style:solid border-b-color:[color-mix(in_oklab,currentColor_16%,transparent)] font-size:[11px] text-transform:uppercase">
           <span>{label}</span>
           <span>screen flow</span>
         </div>
@@ -758,7 +758,7 @@ function ShapeImageThresholdSample({ className }: { className: string }) {
           Transparent pixels fall away; solid pixels push the wrap contour. Higher thresholds keep only stronger alpha areas.
         </p>
         <div className="clear:both h:2x" />
-        <div className="d:flex justify-content:between text-color:[#64748b] font-size:[11px]">
+        <div className="d:flex justify-content:space-between text-color:[#64748b] font-size:[11px]">
           <span>transparent pixels</span>
           <span>solid pixels</span>
         </div>

@@ -29,7 +29,7 @@ const catalogIntroClassName = "m-t:0 m-x:0 m-b:3x font-size:[12.5px] text-color:
 const legendClassName = "d:flex flex-wrap:wrap gap:[8px_14px] m-t:0 m-x:0 m-b:3x font-family:mono font-size:[11.5px]";
 const legendKeyClassName = "d:flex align-items:center gap:[7px] text-color:[color-mix(in_oklab,currentColor_60%,transparent)]";
 const legendSwatchClassName = "w:[11px] h:[11px] flex:none";
-const panelClassName = "box-sizing:border d:grid gap:1x min-w:0 max-w:full p-t:[2px] p-x:[18px] p-b:[14px] border-width:1 border-style:solid border-color:$syntax-panel-border bg-color:$syntax-panel-background";
+const panelClassName = "box-sizing:border-box d:grid gap:1x min-w:0 max-w:full p-t:[2px] p-x:[18px] p-b:[14px] border-width:1 border-style:solid border-color:$syntax-panel-border bg-color:$syntax-panel-background";
 const sectionClassName = "d:grid gap:[7px] min-w:0 p-y:[11px] border-t-width:1 border-t-style:solid border-t-color:$syntax-section-border";
 const firstSectionClassName = "d:grid gap:[7px] min-w:0 p-y:[11px] border-t-width:0";
 const sectionLabelClassName = "m:0 font-family:sans font-size:[12px] font-weight:[650] text-color:$syntax-label-color";
@@ -37,7 +37,7 @@ const sectionDescriptionClassName = "m:0 font-family:sans font-size:[11.5px] lin
 const sectionCountClassName = "text-color:$syntax-count-color";
 const tokenRowClassName = "d:flex flex-wrap:wrap gap:[6px_18px] min-w:0 max-w:full overflow-x:auto font-family:mono font-size:[12.5px] line-height:[1.5]";
 const tokenClassName = "white-space:nowrap";
-const previewClassName = `${SYNTAX_THEME_CLASS_NAME} box-sizing:border max-w:full overflow-x:auto border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_12%,transparent)] bg-color:$syntax-panel-background p:[14px] font-family:mono font-size:[14px]`;
+const previewClassName = `${SYNTAX_THEME_CLASS_NAME} box-sizing:border-box max-w:full overflow-x:auto border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_12%,transparent)] bg-color:$syntax-panel-background p:[14px] font-family:mono font-size:[14px]`;
 const w3cLinkClassName = "text-color:$teacss-accent decoration-thickness:1 underline-offset:2";
 
 const SECTION_DESCRIPTIONS: Record<string, string> = {

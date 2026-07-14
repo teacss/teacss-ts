@@ -98,7 +98,7 @@ describe("CSS Gaps decoration break controls", () => {
 });
 
 describe("CSS Gaps decoration rule shorthands", () => {
-  assertPrimitives("rule", ".rule{rule:1px solid var(--color-border, #D9D9D9);}");
+  assertPrimitives("rule", "");
   assertUtilities("rule", "");
   assertRule("rule:[2px_solid_red]", ".rule\\:\\[2px_solid_red\\]{rule:2px solid red;}");
   assertRule("rule:$rule", ".rule\\:\\$rule{rule:var(--rule);}");

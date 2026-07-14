@@ -5214,22 +5214,12 @@
     ],
     "box-sizing": [
       {
-        "class": "box-sizing:border",
+        "class": "box-sizing:border-box",
         "css": "box-sizing:border-box;"
       },
       {
-        "class": "box-sizing:content",
-        "css": "box-sizing:content-box;"
-      },
-      {
-        "class": "box-sizing:border-box",
-        "css": "box-sizing:border-box;",
-        "role": "alias"
-      },
-      {
         "class": "box-sizing:content-box",
-        "css": "box-sizing:content-box;",
-        "role": "alias"
+        "css": "box-sizing:content-box;"
       },
       {
         "class": "box-sizing:inherit",
@@ -5250,16 +5240,6 @@
       {
         "class": "box-sizing:unset",
         "css": "box-sizing:unset;"
-      },
-      {
-        "class": "border-box",
-        "css": "box-sizing:border-box;",
-        "role": "alias"
-      },
-      {
-        "class": "content-box",
-        "css": "box-sizing:content-box;",
-        "role": "alias"
       }
     ],
     "float": [
@@ -5270,14 +5250,6 @@
       {
         "class": "float:right",
         "css": "float:right;"
-      },
-      {
-        "class": "float:start",
-        "css": "float:inline-start;"
-      },
-      {
-        "class": "float:end",
-        "css": "float:inline-end;"
       },
       {
         "class": "float:inline-start",
@@ -5324,14 +5296,6 @@
       {
         "class": "clear:both",
         "css": "clear:both;"
-      },
-      {
-        "class": "clear:start",
-        "css": "clear:inline-start;"
-      },
-      {
-        "class": "clear:end",
-        "css": "clear:inline-end;"
       },
       {
         "class": "clear:inline-start",
@@ -6498,10 +6462,6 @@
         "css": "order:calc(infinity);"
       },
       {
-        "class": "order:none",
-        "css": "order:0;"
-      },
-      {
         "class": "order:0",
         "css": "order:0;"
       },
@@ -7152,15 +7112,15 @@
         "css": "justify-content:normal;"
       },
       {
-        "class": "justify-content:between",
+        "class": "justify-content:space-between",
         "css": "justify-content:space-between;"
       },
       {
-        "class": "justify-content:around",
+        "class": "justify-content:space-around",
         "css": "justify-content:space-around;"
       },
       {
-        "class": "justify-content:evenly",
+        "class": "justify-content:space-evenly",
         "css": "justify-content:space-evenly;"
       },
       {
@@ -7306,15 +7266,15 @@
         "css": "align-content:normal;"
       },
       {
-        "class": "align-content:between",
+        "class": "align-content:space-between",
         "css": "align-content:space-between;"
       },
       {
-        "class": "align-content:around",
+        "class": "align-content:space-around",
         "css": "align-content:space-around;"
       },
       {
-        "class": "align-content:evenly",
+        "class": "align-content:space-evenly",
         "css": "align-content:space-evenly;"
       },
       {
@@ -7480,15 +7440,15 @@
         "css": "place-content:safe end;"
       },
       {
-        "class": "place-content:between",
+        "class": "place-content:space-between",
         "css": "place-content:space-between;"
       },
       {
-        "class": "place-content:around",
+        "class": "place-content:space-around",
         "css": "place-content:space-around;"
       },
       {
-        "class": "place-content:evenly",
+        "class": "place-content:space-evenly",
         "css": "place-content:space-evenly;"
       },
       {
@@ -7753,10 +7713,6 @@
       }
     ],
     "rule": [
-      {
-        "class": "rule",
-        "css": "rule:1px solid var(--color-border, #D9D9D9);"
-      },
       {
         "class": "rule:[2px_solid_red]",
         "css": "rule:2px solid red;"
@@ -23529,58 +23485,6 @@
   },
   "borders": {
     "border": [
-      {
-        "class": "border",
-        "css": "border:1px solid var(--color-border, #D9D9D9);"
-      },
-      {
-        "class": "border-x",
-        "css": "border-left:1px solid var(--color-border, #D9D9D9);border-right:1px solid var(--color-border, #D9D9D9);"
-      },
-      {
-        "class": "border-y",
-        "css": "border-top:1px solid var(--color-border, #D9D9D9);border-bottom:1px solid var(--color-border, #D9D9D9);"
-      },
-      {
-        "class": "border-a",
-        "css": "border-inline:1px solid var(--color-border, #D9D9D9);"
-      },
-      {
-        "class": "border-c",
-        "css": "border-block:1px solid var(--color-border, #D9D9D9);"
-      },
-      {
-        "class": "border-t",
-        "css": "border-top:1px solid var(--color-border, #D9D9D9);"
-      },
-      {
-        "class": "border-r",
-        "css": "border-right:1px solid var(--color-border, #D9D9D9);"
-      },
-      {
-        "class": "border-b",
-        "css": "border-bottom:1px solid var(--color-border, #D9D9D9);"
-      },
-      {
-        "class": "border-l",
-        "css": "border-left:1px solid var(--color-border, #D9D9D9);"
-      },
-      {
-        "class": "border-s",
-        "css": "border-inline-start:1px solid var(--color-border, #D9D9D9);"
-      },
-      {
-        "class": "border-e",
-        "css": "border-inline-end:1px solid var(--color-border, #D9D9D9);"
-      },
-      {
-        "class": "border-u",
-        "css": "border-block-start:1px solid var(--color-border, #D9D9D9);"
-      },
-      {
-        "class": "border-n",
-        "css": "border-block-end:1px solid var(--color-border, #D9D9D9);"
-      },
       {
         "class": "border:[1px_solid_red]",
         "css": "border:1px solid red;"
@@ -49720,10 +49624,6 @@
   "outlines": {
     "outline": [
       {
-        "class": "outline",
-        "css": "outline:1px solid var(--color-border, #D9D9D9);"
-      },
-      {
         "class": "outline:[2px_solid_red]",
         "css": "outline:2px solid red;"
       },
@@ -55175,14 +55075,11 @@
       },
       {
         "class": "text-overflow:truncate",
-        "css": "overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"
+        "css": "overflow:hidden;text-overflow:ellipsis;white-space:nowrap;",
+        "kind": "recipe"
       }
     ],
     "line-clamp": [
-      {
-        "class": "line-clamp:none",
-        "css": "-webkit-line-clamp:unset;overflow:visible;display:block;-webkit-box-orient:horizontal;"
-      },
       {
         "class": "line-clamp:1",
         "css": "-webkit-line-clamp:1;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;"
@@ -65212,10 +65109,6 @@
     ],
     "block-step": [
       {
-        "class": "block-step",
-        "css": "block-step:1lh;"
-      },
-      {
         "class": "block-step:[24px_padding-box_start_nearest]",
         "css": "block-step:24px padding-box start nearest;"
       },
@@ -71434,10 +71327,6 @@
       {
         "class": "list-style-type:upper-greek",
         "css": "list-style-type:upper-greek;"
-      },
-      {
-        "class": "list-style-type:zero",
-        "css": "list-style-type:decimal-leading-zero;"
       },
       {
         "class": "list-style-type:[katakana]",
@@ -90774,23 +90663,23 @@
     ],
     "transform-box": [
       {
-        "class": "transform-box:border",
+        "class": "transform-box:border-box",
         "css": "transform-box:border-box;"
       },
       {
-        "class": "transform-box:content",
+        "class": "transform-box:content-box",
         "css": "transform-box:content-box;"
       },
       {
-        "class": "transform-box:fill",
+        "class": "transform-box:fill-box",
         "css": "transform-box:fill-box;"
       },
       {
-        "class": "transform-box:stroke",
+        "class": "transform-box:stroke-box",
         "css": "transform-box:stroke-box;"
       },
       {
-        "class": "transform-box:view",
+        "class": "transform-box:view-box",
         "css": "transform-box:view-box;"
       },
       {
@@ -90828,7 +90717,7 @@
         "css": "transform-style:flat;"
       },
       {
-        "class": "transform-style:3d",
+        "class": "transform-style:preserve-3d",
         "css": "transform-style:preserve-3d;"
       },
       {

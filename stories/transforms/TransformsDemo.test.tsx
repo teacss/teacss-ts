@@ -20,8 +20,8 @@ describe("ScaleZDemo", () => {
     expect(html.includes('data-transform-context="scale-z-depth"')).toEqual(true);
     expect(html.includes("perspective:300")).toEqual(true);
     expect(html.includes('data-depth-rotator=""')).toEqual(true);
-    expect(html.includes("transform-style:3d rotate-y:45")).toEqual(true);
-    expect(html.includes("transform-style:3d scale-z:50")).toEqual(true);
+    expect(html.includes("transform-style:preserve-3d rotate-y:45")).toEqual(true);
+    expect(html.includes("transform-style:preserve-3d scale-z:50")).toEqual(true);
     expect(html.includes('data-depth-layer="front"')).toEqual(true);
     expect(html.includes("translate-z:[28px]")).toEqual(true);
     expect(html.includes('data-depth-layer="back"')).toEqual(true);
@@ -34,7 +34,7 @@ describe("TransformStyleDemo", () => {
     const html = renderToStaticMarkup(<TransformStyleDemo />);
 
     expect(html.includes('data-transform-context="transform-style-depth"')).toEqual(true);
-    expect(html.includes("rotate-y:35 transform-style:3d")).toEqual(true);
+    expect(html.includes("rotate-y:35 transform-style:preserve-3d")).toEqual(true);
     expect(html.includes("rotate-y:35 transform-style:flat")).toEqual(true);
     expect(html.includes("translate-z:[36px]")).toEqual(true);
   });
@@ -49,7 +49,7 @@ describe("PerspectiveDemo", () => {
     expect(html.includes('data-perspective-stage="300"')).toEqual(true);
     expect(html.includes("rotate-y:45")).toEqual(true);
     expect(html.includes("with preserve-3d")).toEqual(false);
-    expect(html.includes("perspective:600 transform-style:3d")).toEqual(false);
+    expect(html.includes("perspective:600 transform-style:preserve-3d")).toEqual(false);
   });
 });
 
@@ -104,12 +104,12 @@ describe("TransformBoxDemo", () => {
     const html = renderToStaticMarkup(<TransformBoxDemo />);
 
     expect(html.includes('<svg role="img"')).toEqual(true);
-    expect(html.includes("transform-box:fill")).toEqual(true);
-    expect(html.includes("transform-box:stroke")).toEqual(true);
-    expect(html.includes("transform-box:view")).toEqual(true);
+    expect(html.includes("transform-box:fill-box")).toEqual(true);
+    expect(html.includes("transform-box:stroke-box")).toEqual(true);
+    expect(html.includes("transform-box:view-box")).toEqual(true);
     expect(html.includes('stroke-width="12"')).toEqual(true);
-    expect(html.includes("transform-box:border")).toEqual(true);
-    expect(html.includes("transform-box:content")).toEqual(true);
+    expect(html.includes("transform-box:border-box")).toEqual(true);
+    expect(html.includes("transform-box:content-box")).toEqual(true);
   });
 });
 

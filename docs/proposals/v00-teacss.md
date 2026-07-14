@@ -113,6 +113,12 @@ Inset shadow and inside shadow-outline families use the full `inset-shadow` spel
 
 The former abbreviated `i-shadow*` spellings are removed without compatibility aliases; migrate them directly to the corresponding `inset-shadow*` form. The earlier `inset-ring*`, `ring-*`, `i-ring-*`, `boxrim-*`, and `i-boxrim-*` spellings also remain removed: migrate outside width, color, offset, and offset-color forms to the corresponding `shadow-outline-*` form, and inside width and color forms to `inset-shadow-outline-*`. `Theme.iShadow` and `--i-shadow-*` are removed in favor of `Theme.insetShadow` and `--inset-shadow-*`.
 
+#### Accepted Explicit-value and Canonical-spelling Contract
+
+The standard preset exposes one predictable spelling for each value. CSS keywords stay complete: use `box-sizing:border-box`, `float:inline-start`, `justify-content:space-between`, `transform-box:fill-box`, and `transform-style:preserve-3d`. Hidden or convenience spellings such as `box-sizing:border`, `float:start`, `justify-content:between`, `transform-box:fill`, bare `border-box`, `grid-template-columns:*`, mask edge `from/to`, and plural position-visibility components are removed without compatibility aliases.
+
+Complete shorthands must carry a value. Bare `border`, directional `border-*`, `outline`, `rule`, and `block-step` utilities are absent; compose their longhands or use `[…]`, `$value`, or a CSS-wide keyword on the shorthand prefix. `line-clamp:none` is also absent because the clamp utility is a multi-declaration recipe and cannot safely restore an element's earlier display and overflow state. Remove the active clamp token instead.
+
 ## Minimal Language Surface
 
 The basic shape of a TeaCSS class is:
@@ -124,7 +130,7 @@ The basic shape of a TeaCSS class is:
 | Part | Role |
 | --- | --- |
 | `property:value` | A CSS-declaration-shaped utility, split on the first depth-0 `:`. |
-| `keyword` | A static utility with no `:`, such as `relative`, `border-box`, or `content-box`. |
+| `keyword` | A static utility with no `:`, such as `relative`, `absolute`, or `sticky`. |
 | `!` | An important marker after the value. |
 | `@cond` | The condition axis. Multiple conditions always mean AND. |
 | `()` / `[]` | Literal regions; their contents are not split by normal token syntax. |

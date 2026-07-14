@@ -1,7 +1,7 @@
 import type { MergerPlugin, MergerTokenView, ResolveVerdict } from "@teacss/merge";
 import { inferNumericFunction, isCssAngleOrZeroValue, isCssAngleValue, isCssColorValue, isCssLengthPercentageValue, isCssLengthValue, isCssNumberOrPercentageValue, isCssWholeValueFunction, splitTopLevelWhitespace } from "./helpers/css-value-syntax";
 import { isValidDropShadowArgument } from "./helpers/filter-syntax";
-import { classifyMaskExplicitStop, classifyMaskInferredStop } from "./helpers/mask-syntax";
+import { classifyMaskExplicitStop } from "./helpers/mask-syntax";
 import { decodeArbitraryValue, isCssVariableToken, splitOpacityModifier } from "./helpers/merge-value-syntax";
 import { hasInvalidTextShadowRadius, isNonnegativeLengthValue } from "./helpers/shadow-syntax";
 
@@ -108,10 +108,6 @@ const cssLengthPercentageRe = /^[+-]?(?:\d+|\d*\.\d+)(?:e[+-]?\d+)?(?:%|px|pt|pc
 const nonnegativeCssLengthPercentageRe = /^\+?(?:\d+|\d*\.\d+)(?:e[+-]?\d+)?(?:%|px|pt|pc|in|cm|mm|q|r?(?:em|ex|cap|ch|ic|lh)|[sld]?v(?:w|h|i|b|min|max)|cq(?:w|h|i|b|min|max))$/i;
 const motionLengthPercentageRe = /^[+-]?(?:\d+|\d*\.\d+)(?:e[+-]?\d+)?(?:px|pt|pc|q|%|r?(?:em|ex|lh|cap|ch|ic)|(?:[sld]?v|cq)(?:[whib]|min|max)|in|cm|mm)?$/i;
 const resolutionRe = /^\+?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?(?:dpi|dpcm|dppx|x)$/i;
-const legacyEdgeStopIndexes = new Map([
-  ["from", "1"],
-  ["to", "9"],
-]);
 const maskEdgeSides: Record<string, string[]> = {
   x: ["left", "right"],
   y: ["top", "bottom"],
@@ -231,11 +227,6 @@ function maskStopGroupInfo(token: MergerTokenView): MaskStopGroupInfo | null {
 
   const sides = maskEdgeSides[kind];
   if (!sides) return null;
-  const legacyIndex = legacyEdgeStopIndexes.get(parts[2]);
-  if (parts.length === 3 && legacyIndex != null) {
-    const field = classifyMaskInferredStop(token.value);
-    return field == null ? null : { kind: "edge", sides, index: legacyIndex, field };
-  }
   if (parts.length === 4 && /^[19]$/.test(parts[2]) && (parts[3] === "color" || parts[3] === "position") && classifyMaskExplicitStop(parts[3], token.value) != null) return { kind: "edge", sides, index: parts[2], field: parts[3] };
   return null;
 }

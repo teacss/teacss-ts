@@ -276,12 +276,16 @@ describe("skew", () => {
 });
 
 describe("transform-box", () => {
-  assertRule("transform-box:border", ".transform-box\\:border{transform-box:border-box;}");
-  assertRule("transform-box:content", ".transform-box\\:content{transform-box:content-box;}");
-  assertRule("transform-box:fill", ".transform-box\\:fill{transform-box:fill-box;}");
-  assertRule("transform-box:stroke", ".transform-box\\:stroke{transform-box:stroke-box;}");
-  assertRule("transform-box:view", ".transform-box\\:view{transform-box:view-box;}");
-  assertRule("transform-box:border-box", "");
+  assertRule("transform-box:border", "");
+  assertRule("transform-box:content", "");
+  assertRule("transform-box:fill", "");
+  assertRule("transform-box:stroke", "");
+  assertRule("transform-box:view", "");
+  assertRule("transform-box:border-box", ".transform-box\\:border-box{transform-box:border-box;}");
+  assertRule("transform-box:content-box", ".transform-box\\:content-box{transform-box:content-box;}");
+  assertRule("transform-box:fill-box", ".transform-box\\:fill-box{transform-box:fill-box;}");
+  assertRule("transform-box:stroke-box", ".transform-box\\:stroke-box{transform-box:stroke-box;}");
+  assertRule("transform-box:view-box", ".transform-box\\:view-box{transform-box:view-box;}");
   assertRule("transform-box:inherit", ".transform-box\\:inherit{transform-box:inherit;}");
   assertRule("transform-box:[border-box]", ".transform-box\\:\\[border-box\\]{transform-box:border-box;}");
   assertRule("transform-box:$box", ".transform-box\\:\\$box{transform-box:var(--box);}");
@@ -290,8 +294,8 @@ describe("transform-box", () => {
 
 describe("transform-style", () => {
   assertRule("transform-style:flat", ".transform-style\\:flat{transform-style:flat;}");
-  assertRule("transform-style:3d", ".transform-style\\:3d{transform-style:preserve-3d;}");
-  assertRule("transform-style:preserve-3d", "");
+  assertRule("transform-style:3d", "");
+  assertRule("transform-style:preserve-3d", ".transform-style\\:preserve-3d{transform-style:preserve-3d;}");
   assertRule("transform-style:inherit", ".transform-style\\:inherit{transform-style:inherit;}");
   assertRule("transform-style:[preserve-3d]", ".transform-style\\:\\[preserve-3d\\]{transform-style:preserve-3d;}");
   assertRule("transform-style:$style", ".transform-style\\:\\$style{transform-style:var(--style);}");

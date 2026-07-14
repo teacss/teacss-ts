@@ -1,42 +1,13 @@
 import { describe } from "bun:test";
 import { assertMerge, assertPrimitives, assertRule, assertUtilities } from "../../tests/testers";
 
-describe("border bare shorthand — full + every direction", () => {
-  assertPrimitives("border", ".border{border:1px solid var(--color-border, #D9D9D9);}");
+describe("border bare defaults removed", () => {
+  assertPrimitives("border", "");
   assertUtilities("border", "");
-
-  assertPrimitives("border-t", ".border-t{border-top:1px solid var(--color-border, #D9D9D9);}");
-  assertPrimitives("border-r", ".border-r{border-right:1px solid var(--color-border, #D9D9D9);}");
-  assertPrimitives("border-b", ".border-b{border-bottom:1px solid var(--color-border, #D9D9D9);}");
-  assertPrimitives("border-l", ".border-l{border-left:1px solid var(--color-border, #D9D9D9);}");
-
-  assertPrimitives("border-x", ".border-x{border-left:1px solid var(--color-border, #D9D9D9);border-right:1px solid var(--color-border, #D9D9D9);}");
-  assertPrimitives("border-y", ".border-y{border-top:1px solid var(--color-border, #D9D9D9);border-bottom:1px solid var(--color-border, #D9D9D9);}");
-  assertPrimitives("border-a", ".border-a{border-inline:1px solid var(--color-border, #D9D9D9);}");
-  assertPrimitives("border-c", ".border-c{border-block:1px solid var(--color-border, #D9D9D9);}");
-
-  assertPrimitives("border-s", ".border-s{border-inline-start:1px solid var(--color-border, #D9D9D9);}");
-  assertPrimitives("border-e", ".border-e{border-inline-end:1px solid var(--color-border, #D9D9D9);}");
-  assertPrimitives("border-u", ".border-u{border-block-start:1px solid var(--color-border, #D9D9D9);}");
-  assertPrimitives("border-n", ".border-n{border-block-end:1px solid var(--color-border, #D9D9D9);}");
+  assertPrimitives("border-x", "");
+  assertPrimitives("border-t", "");
+  assertPrimitives("border-l", "");
   assertPrimitives("border-d", "");
-
-  assertMerge(["border", "border-x-width:2"], "border border-x-width:2");
-  assertMerge(["border-x-width:2", "border"], "border-x-width:2 border");
-  assertMerge(["border", "border-t-width:2"], "border border-t-width:2");
-  assertMerge(["border-t-width:2", "border"], "border-t-width:2 border");
-  assertMerge(["border", "border-s-width:2"], "border border-s-width:2");
-  assertMerge(["border-s-width:2", "border"], "border-s-width:2 border");
-  assertMerge(["border", "border-width:2"], "border border-width:2");
-  assertMerge(["border-width:2", "border"], "border-width:2 border");
-  assertMerge(["border-t", "border-t-width:2"], "border-t border-t-width:2");
-  assertMerge(["border-t-width:2", "border-t"], "border-t-width:2 border-t");
-  assertMerge(["border!", "border-t-width:2"], "border! border-t-width:2");
-  assertMerge(["border-t-width:2", "border!"], "border-t-width:2 border!");
-  assertMerge(["border@hover", "border-t-width:2"], "border@hover border-t-width:2");
-  assertMerge(["border-t-width:2@hover", "border@hover"], "border-t-width:2@hover border@hover");
-  assertMerge(["border-style:dashed", "border"], "border-style:dashed border");
-  assertMerge(["border-t-color:red-800", "border"], "border-t-color:red-800 border");
 });
 
 describe("border: shorthand escape — only []/$var/global resolve (v00.01, no value overload)", () => {

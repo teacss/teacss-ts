@@ -3,7 +3,7 @@
 }
 
 .rsbuild-card {
-  @apply radius:4x border border-color:slate-500 bg-color:white p:6 shadow:2x;
+  @apply radius:4x border-width:1 border-style:solid border-color:slate-500 bg-color:white p:6 shadow:2x;
 }
 
 .rsbuild-button {

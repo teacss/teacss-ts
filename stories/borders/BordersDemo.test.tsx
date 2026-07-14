@@ -164,15 +164,15 @@ describe("Border demos", () => {
     const html = renderDemo(BorderDemo);
 
     expect(countOccurrences(html, 'data-border-example-row=""')).toEqual(5);
-    expect(html.includes(">Default border</h4>")).toEqual(true);
+    expect(html.includes(">Explicit border</h4>")).toEqual(true);
     expect(html.includes(">Axis pairs</h4>")).toEqual(true);
     expect(html.includes(">Physical sides</h4>")).toEqual(true);
     expect(html.includes(">Logical sides</h4>")).toEqual(true);
     expect(html.includes(">Supported value forms</h4>")).toEqual(true);
-    expect(html.includes("border border-color:current")).toEqual(true);
-    expect(html.includes("border-x border-color:teal-500")).toEqual(true);
-    expect(html.includes("border-a border-color:jade-500")).toEqual(true);
-    expect(html.includes("border-s border-color:jade-500")).toEqual(true);
+    expect(html.includes("border-width:1 border-style:solid border-color:current")).toEqual(true);
+    expect(html.includes("border-x-width:1 border-x-style:solid border-color:teal-500")).toEqual(true);
+    expect(html.includes("border-a-width:1 border-a-style:solid border-color:jade-500")).toEqual(true);
+    expect(html.includes("border-s-width:1 border-s-style:solid border-color:jade-500")).toEqual(true);
     expect(html.includes("border:[2px_solid_#0f766e]")).toEqual(true);
     expect(html.includes("border-x/y target physical left/right and top/bottom pairs")).toEqual(true);
     expect(html.includes("border-a/c target logical inline/block axes")).toEqual(true);
@@ -199,11 +199,11 @@ describe("Border demos", () => {
     const styleHtml = renderDemo(BorderStyleDemo);
     const colorHtml = renderDemo(BorderColorDemo);
 
-    expect(widthHtml.includes("border border-width:1")).toEqual(true);
-    expect(widthHtml.includes("border border-width:$lineWidth|3px")).toEqual(true);
-    expect(styleHtml.includes("border border-style:dashed border-color:pink-500")).toEqual(true);
-    expect(styleHtml.includes("border border-style:$lineStyle|dotted border-color:pink-500")).toEqual(true);
-    expect(colorHtml.includes("border border-width:4 border-style:solid border-color:$line|#0f766e")).toEqual(true);
+    expect(widthHtml.includes("border-width:1 border-style:solid border-color:border")).toEqual(true);
+    expect(widthHtml.includes("border-width:$lineWidth|3px border-style:solid border-color:border")).toEqual(true);
+    expect(styleHtml.includes("border-width:1 border-style:dashed border-color:pink-500")).toEqual(true);
+    expect(styleHtml.includes("border-width:1 border-style:$lineStyle|dotted border-color:pink-500")).toEqual(true);
+    expect(colorHtml.includes("border-width:4 border-style:solid border-color:$line|#0f766e")).toEqual(true);
   });
 
   it("organizes border-color core examples like background-color with directional border forms", () => {
@@ -239,8 +239,7 @@ describe("Border demos", () => {
     expect(borderHtml.includes('data-reference-subgroup="border-block-start"')).toEqual(true);
     expect(borderHtml.includes(">border</p>")).toEqual(true);
     expect(borderHtml.includes(">border-x</p>")).toEqual(false);
-    expect(borderHtml.includes("--color-border")).toEqual(true);
-    expect(borderHtml.includes("#D9D9D9")).toEqual(true);
+    expect(borderHtml.includes('data-token="border"')).toEqual(false);
 
     expect(widthHtml.includes('data-reference-subgroup="border-width"')).toEqual(true);
     expect(widthHtml.includes('data-reference-subgroup="border-left-width + border-right-width"')).toEqual(true);
@@ -358,13 +357,13 @@ describe("Outline demos", () => {
     const html = renderDemo(OutlineDemo);
 
     expect(countOccurrences(html, 'data-outline-example-row=""')).toEqual(4);
-    expect(html.includes(">Default outline</h4>")).toEqual(true);
+    expect(html.includes(">Explicit outline</h4>")).toEqual(true);
     expect(html.includes(">Longhand composition</h4>")).toEqual(true);
     expect(html.includes(">Offset outside the border</h4>")).toEqual(true);
     expect(html.includes(">Supported value forms</h4>")).toEqual(true);
-    expect(html.includes("outline outline-width:3 outline-color:teal-500")).toEqual(true);
-    expect(html.includes("outline outline-style:dashed outline-color:pink-500")).toEqual(true);
-    expect(html.includes("outline outline-offset:4")).toEqual(true);
+    expect(html.includes("outline-style:solid outline-width:3 outline-color:teal-500")).toEqual(true);
+    expect(html.includes("outline-width:1 outline-style:dashed outline-color:pink-500")).toEqual(true);
+    expect(html.includes("outline-offset:4")).toEqual(true);
     expect(html.includes("outline:[2px_solid_#0f766e]")).toEqual(true);
   });
 
@@ -374,12 +373,12 @@ describe("Outline demos", () => {
     const colorHtml = renderDemo(OutlineColorDemo);
     const offsetHtml = renderDemo(OutlineOffsetDemo);
 
-    expect(widthHtml.includes("outline outline-width:1")).toEqual(true);
-    expect(widthHtml.includes("outline outline-width:$outlineWidth|3px")).toEqual(true);
-    expect(styleHtml.includes("outline outline-style:dashed outline-color:pink-500")).toEqual(true);
-    expect(styleHtml.includes("outline outline-style:$lineStyle|dotted outline-color:pink-500")).toEqual(true);
-    expect(colorHtml.includes("outline outline-color:$ring|#0f766e")).toEqual(true);
-    expect(offsetHtml.includes("outline outline-offset:$offset|6px")).toEqual(true);
+    expect(widthHtml.includes("outline-style:solid outline-width:1")).toEqual(true);
+    expect(widthHtml.includes("outline-style:solid outline-width:$outlineWidth|3px")).toEqual(true);
+    expect(styleHtml.includes("outline-style:dashed outline-color:pink-500")).toEqual(true);
+    expect(styleHtml.includes("outline-style:$lineStyle|dotted outline-color:pink-500")).toEqual(true);
+    expect(colorHtml.includes("outline-color:$ring|#0f766e")).toEqual(true);
+    expect(offsetHtml.includes("outline-offset:$offset|6px")).toEqual(true);
   });
 
   it("labels outline token reference subgroups by CSS property", () => {
@@ -392,8 +391,7 @@ describe("Outline demos", () => {
     expect(outlineHtml.includes('data-reference-subgroup="outline"')).toEqual(true);
     expect(outlineHtml.includes(">outline</p>")).toEqual(true);
     expect(outlineHtml.includes(">outline:</p>")).toEqual(false);
-    expect(outlineHtml.includes("--color-border")).toEqual(true);
-    expect(outlineHtml.includes("#D9D9D9")).toEqual(true);
+    expect(outlineHtml.includes('data-token="outline"')).toEqual(false);
 
     expect(widthHtml.includes('data-reference-subgroup="outline-width"')).toEqual(true);
     expect(widthHtml.includes(">outline-width</p>")).toEqual(true);

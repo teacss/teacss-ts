@@ -251,8 +251,8 @@ const overlaps: Overlaps = {
   "align-self": ["align-self"],
   "justify-self": ["justify-self"],
 
-  ...aliases("grid-template-columns", ["grid-columns", "grid-template-columns"]),
-  ...aliases("grid-template-rows", ["grid-rows", "grid-template-rows"]),
+  ...aliases("grid-template-columns", ["grid-columns"]),
+  ...aliases("grid-template-rows", ["grid-rows"]),
   "grid-column": ["grid-column-start", "grid-column-end"],
   "grid-column-span": ["grid-column-start", "grid-column-end"],
   "grid-column-start": ["grid-column-start"],
@@ -526,9 +526,6 @@ function keyword(name: string, atoms: ConflictAtoms): void {
 }
 
 for (const value of positionKeywords) keyword(value, "position");
-
-keyword("border-box", "box-sizing");
-keyword("content-box", "box-sizing");
 
 keyword("border-collapse", "border-collapse");
 keyword("border-separate", "border-collapse");

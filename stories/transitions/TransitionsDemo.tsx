@@ -12,11 +12,11 @@ import tables from "../_vocab/tables.generated.json";
 
 const transitionTable = tables.transitions as GeneratedVocabTable;
 const demoRowClassName = `${rulePreviewRowClassName} gap:3x`;
-const transitionBoxClassName = "appearance:none box-sizing:border min-w:[128px] p-y:[10px] p-x:[14px] border-width:0 radius:[6px] cursor:pointer text-align:center font-family:inherit font-size:inherit line-height:inherit outline-offset:3 transition-duration:0@motion-reduce transition-delay:0@motion-reduce";
-const behaviorTriggerClassName = `${ruleFrameClassName} group appearance:none box-sizing:border d:grid align-content:start gap:2x min-w:[176px] min-h:[112px] p:3x border-width:0 outline-offset:3 cursor:pointer font-family:inherit font-size:inherit line-height:inherit text-align:left text-color:inherit`;
+const transitionBoxClassName = "appearance:none box-sizing:border-box min-w:[128px] p-y:[10px] p-x:[14px] border-width:0 radius:[6px] cursor:pointer text-align:center font-family:inherit font-size:inherit line-height:inherit outline-offset:3 transition-duration:0@motion-reduce transition-delay:0@motion-reduce";
+const behaviorTriggerClassName = `${ruleFrameClassName} group appearance:none box-sizing:border-box d:grid align-content:start gap:2x min-w:[176px] min-h:[112px] p:3x border-width:0 outline-offset:3 cursor:pointer font-family:inherit font-size:inherit line-height:inherit text-align:left text-color:inherit`;
 const behaviorHintClassName = "font-size:[12px] line-height:[1.4] text-color:[color-mix(in_oklab,currentColor_68%,transparent)]";
 const behaviorStateClassName = `${transitionBoxClassName} transition-property:all transition-duration:500 opacity:0@group-hover opacity:0@group-focus-within d:none@group-hover d:none@group-focus-within text-color:white bg-color:teal-700`;
-const viewPanelClassName = `${ruleFrameClassName} box-sizing:border d:grid align-content:start gap:2x w:full max-w:[360px] min-h:[150px] p:[10px] overflow:hidden`;
+const viewPanelClassName = `${ruleFrameClassName} box-sizing:border-box d:grid align-content:start gap:2x w:full max-w:[360px] min-h:[150px] p:[10px] overflow:hidden`;
 const viewPanelStackClassName = "d:grid gap:2x min-w:0 max-w:full";
 const viewDetailClassName = "font-size:[12px] line-height:[1.45] text-color:[color-mix(in_oklab,currentColor_62%,transparent)]";
 const viewControlRowClassName = "d:flex flex-wrap:wrap align-items:center gap:2x max-w:[360px]";
@@ -27,7 +27,7 @@ const miniPageClassName = "d:grid grid-columns:[80px_minmax(0,1fr)] grid-columns
 const miniPageRailClassName = "min-h:[62px] radius:1x";
 const miniPageLinesClassName = "d:grid align-content:center gap:[5px] min-w:0";
 const miniPageLineClassName = "d:block h:[8px] radius:full";
-const groupChildClassName = "d:grid place-items:center min-h:[62px] p:2x radius:2x bg-color:[color-mix(in_oklab,#0f766e_14%,transparent)] outline outline-width:1 outline-color:[color-mix(in_oklab,#0f766e_48%,transparent)] font-size:[12px] font-weight:7x text-align:center";
+const groupChildClassName = "d:grid place-items:center min-h:[62px] p:2x radius:2x bg-color:[color-mix(in_oklab,#0f766e_14%,transparent)] outline-style:solid outline-width:1 outline-color:[color-mix(in_oklab,#0f766e_48%,transparent)] font-size:[12px] font-weight:7x text-align:center";
 
 function transitionGuidance(value: string) {
   const supported = supportedValueGuidance("transition", value);
@@ -514,8 +514,8 @@ export function ViewTransitionGroupDemo() {
               <span data-view-transition-child="" className={`view-transition-name:gallery-card view-transition-group:gallery ${groupChildClassName} ${active ? "order:last bg-color:teal-700 text-color:white" : "order:first"}`}>
                 A
               </span>
-              <span className={`view-transition-name:gallery-card-two view-transition-group:gallery ${groupChildClassName} ${active ? "order:first" : "order:none"}`}>B</span>
-              <span className="view-transition-name:gallery-card-three view-transition-group:gallery order:none d:grid place-items:center min-h:[62px] p:2x radius:2x bg-color:[color-mix(in_oklab,#0f766e_14%,transparent)] outline outline-width:1 outline-color:[color-mix(in_oklab,#0f766e_48%,transparent)] font-size:[12px] font-weight:7x text-align:center">
+              <span className={`view-transition-name:gallery-card-two view-transition-group:gallery ${groupChildClassName} ${active ? "order:first" : "order:0"}`}>B</span>
+              <span className="view-transition-name:gallery-card-three view-transition-group:gallery order:0 d:grid place-items:center min-h:[62px] p:2x radius:2x bg-color:[color-mix(in_oklab,#0f766e_14%,transparent)] outline-style:solid outline-width:1 outline-color:[color-mix(in_oklab,#0f766e_48%,transparent)] font-size:[12px] font-weight:7x text-align:center">
                 C
               </span>
             </div>

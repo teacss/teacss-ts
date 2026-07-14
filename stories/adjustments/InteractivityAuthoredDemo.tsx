@@ -4,8 +4,8 @@ import { LabeledSample } from "../_shared/DemoPrimitives";
 import { BrowserGatedCssNote, BrowserGatedNote } from "../_shared/SupportNotes";
 import { AdjustmentGeneratedCanvas } from "./InteractivityDemo";
 
-const outlineClassName = "outline outline-width:1 outline-color:[color-mix(in_oklab,currentColor_13%,transparent)]";
-const frameClassName = `${outlineClassName} box-sizing:border p:[10px] bg-color:[color-mix(in_oklab,currentColor_3%,transparent)]`;
+const outlineClassName = "outline-style:solid outline-width:1 outline-color:[color-mix(in_oklab,currentColor_13%,transparent)]";
+const frameClassName = `${outlineClassName} box-sizing:border-box p:[10px] bg-color:[color-mix(in_oklab,currentColor_3%,transparent)]`;
 const mutedTextClassName = "text-color:[color-mix(in_oklab,currentColor_58%,transparent)] font-size:[12px]";
 const rowClassName = "d:flex flex-wrap:wrap gap:[10px] align-items:stretch min-w:0";
 const surfaceClassName = `${frameClassName} min-w:[190px] d:grid gap:2x align-content:start`;
@@ -14,15 +14,15 @@ const primaryControlClassName = `${controlButtonClassName} border-color:teal-700
 const neutralControlClassName = `${controlButtonClassName} border-color:[color-mix(in_oklab,currentColor_14%,transparent)] bg-color:Canvas text-color:CanvasText`;
 const disabledControlClassName = `${controlButtonClassName} border-color:[color-mix(in_oklab,currentColor_12%,transparent)] bg-color:[color-mix(in_oklab,currentColor_8%,transparent)] text-color:[color-mix(in_oklab,currentColor_58%,transparent)]`;
 const editableFrameClassName = `${frameClassName} d:grid gap:[7px] min-w:0`;
-const editableInputClassName = "box-sizing:border min-w:0 border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_16%,transparent)] p-y:2x p-x:[10px] font-family:inherit font-size:inherit font-weight:inherit line-height:inherit";
-const appearanceControlClassName = "box-sizing:border w:[220px] max-w:full font-family:inherit font-size:inherit line-height:inherit";
-const gesturePadClassName = `${frameClassName} box-sizing:border w:[210px] h:[132px] overflow:auto`;
-const gestureContentBaseClassName = "box-sizing:border d:grid gap:2x place-items:center p:3x bg-color:[color-mix(in_oklab,currentColor_3%,transparent)]";
+const editableInputClassName = "box-sizing:border-box min-w:0 border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_16%,transparent)] p-y:2x p-x:[10px] font-family:inherit font-size:inherit font-weight:inherit line-height:inherit";
+const appearanceControlClassName = "box-sizing:border-box w:[220px] max-w:full font-family:inherit font-size:inherit line-height:inherit";
+const gesturePadClassName = `${frameClassName} box-sizing:border-box w:[210px] h:[132px] overflow:auto`;
+const gestureContentBaseClassName = "box-sizing:border-box d:grid gap:2x place-items:center p:3x bg-color:[color-mix(in_oklab,currentColor_3%,transparent)]";
 const gestureLineBaseClassName = "d:block radius:full";
-const resizeBoxClassName = `${frameClassName} box-sizing:border w:[190px] h:[74px] min-w:[120px] min-h:[54px] font-family:inherit font-size:inherit font-weight:inherit line-height:inherit`;
+const resizeBoxClassName = `${frameClassName} box-sizing:border-box w:[190px] h:[74px] min-w:[120px] min-h:[54px] font-family:inherit font-size:inherit font-weight:inherit line-height:inherit`;
 const caretPreviewClassName = `${frameClassName} w:[210px] d:grid gap:2x`;
 const popoverClassName = `${frameClassName} m:0 max-w:[240px] bg-color:Canvas text-color:CanvasText`;
-const printSheetClassName = `${outlineClassName} box-sizing:border p:[10px] w:[210px] min-h:[128px] d:grid gap:2x`;
+const printSheetClassName = `${outlineClassName} box-sizing:border-box p:[10px] w:[210px] min-h:[128px] d:grid gap:2x`;
 
 function Surface({ className, title, detail, children, sizeClassName = "" }: { className: string; title: ReactNode; detail: ReactNode; children?: ReactNode; sizeClassName?: string }) {
   return (
@@ -62,9 +62,9 @@ function GesturePad({ className, title, axis }: { className: string; title: stri
       : axis === "y"
         ? "w:2x h:[58px]"
         : axis === "locked"
-          ? "w:[64px] h:[64px] rotate:45 bg-color:[color-mix(in_oklab,#dc2626_12%,transparent)] outline outline-width:1 outline-color:red-600"
-          : "w:[76px] h:[42px] rotate:-12 bg-color:[color-mix(in_oklab,#0f766e_15%,transparent)] outline outline-width:1 outline-color:teal-700";
-  const lineToneClassName = axis === "locked" || axis === "free" ? "" : "bg-color:[color-mix(in_oklab,#0f766e_15%,transparent)] outline outline-width:1 outline-color:teal-700";
+          ? "w:[64px] h:[64px] rotate:45 bg-color:[color-mix(in_oklab,#dc2626_12%,transparent)] outline-style:solid outline-width:1 outline-color:red-600"
+          : "w:[76px] h:[42px] rotate:-12 bg-color:[color-mix(in_oklab,#0f766e_15%,transparent)] outline-style:solid outline-width:1 outline-color:teal-700";
+  const lineToneClassName = axis === "locked" || axis === "free" ? "" : "bg-color:[color-mix(in_oklab,#0f766e_15%,transparent)] outline-style:solid outline-width:1 outline-color:teal-700";
   const contentSizeClassName = axis === "x" ? "min-w:[360px] min-h:[104px]" : axis === "y" ? "min-w:[180px] min-h:[280px]" : "min-w:[340px] min-h:[240px]";
 
   return (

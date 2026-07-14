@@ -101,13 +101,13 @@ describe("typography demos", () => {
     expect(html.includes('data-typography-core-token="text-align-all:match-parent"')).toEqual(true);
   });
 
-  it("classifies the block-step default and complete shorthand values as supported forms", () => {
+  it("classifies complete block-step shorthand values as supported forms", () => {
     const html = renderDemo(BlockStepDemo);
     const examples = coreExamples(html);
 
     expect(examples.includes(">Supported forms</h4>")).toEqual(true);
     expect(examples.includes(">CSS keywords</h4>")).toEqual(false);
-    expect(examples.includes('data-typography-core-token="block-step"')).toEqual(true);
+    expect(examples.includes('data-typography-core-token="block-step"')).toEqual(false);
     expect(examples.includes('data-typography-core-token="block-step:[24px_padding-box_start_nearest]"')).toEqual(true);
     expect(examples.includes('data-typography-core-token="block-step:$value"')).toEqual(true);
     expect(html.includes('data-reference-group="supported-forms"')).toEqual(true);
@@ -195,13 +195,12 @@ describe("typography demos", () => {
     expect(roundHtml.includes('data-block-step-target="block-step-round:nearest" class="block-step-size:6 block-step-round:nearest border-width:1')).toEqual(true);
   });
 
-  it("teaches the block-step default and complete shorthand value forms", () => {
+  it("teaches complete block-step shorthand value forms", () => {
     const html = renderDemo(BlockStepDemo);
 
-    expect(html.includes('data-block-step-target="block-step" class="block-step border-width:1')).toEqual(true);
-    expect(html.includes("The bare class emits block-step:1lh.")).toEqual(true);
-    expect(html.includes("Applies the TeaCSS project default 1lh block rhythm step, matching one computed line height.")).toEqual(true);
-    expect(html.includes("CSS.supports(&quot;block-step&quot;, &quot;1lh&quot;)")).toEqual(true);
+    expect(html.includes('data-block-step-target="block-step" class="block-step border-width:1')).toEqual(false);
+    expect(html.includes("The bare class emits block-step:1lh.")).toEqual(false);
+    expect(html.includes("CSS.supports(&quot;block-step&quot;, &quot;24px padding-box start nearest&quot;)")).toEqual(true);
     expect(html.includes("block-step:none")).toEqual(false);
     expect(html.includes("block-step:6")).toEqual(false);
     expect(html.includes('data-block-step-target="block-step:[24px_padding-box_start_nearest]" class="block-step:[24px_padding-box_start_nearest] border-width:1')).toEqual(true);

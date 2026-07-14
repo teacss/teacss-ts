@@ -1,8 +1,7 @@
-import { type CSSObject, LAYER_PRIMITIVES, type Rule, type RuleContext } from "@teacss/core";
+import { type CSSObject, type Rule, type RuleContext } from "@teacss/core";
 import * as constants from "../constants";
 import { applyColor, cornerMap, type DirectionKey, directionKeys, directionMap, h, isDirectionKey, makeStaticRules, radiusConflictKeys, radiusCornersForConflict, resolveThemeVariable } from "../helpers";
 import { cssPercentageRe, inferNumericFunction, isNegativeNumericLiteral, nonnegativeCssLengthPercentageRe, nonnegativeCssNumberRe, splitTopLevelWhitespace } from "../helpers/css-value-syntax";
-import * as primitives from "../primitives";
 import type { Theme } from "../types";
 
 type BorderComponent = "width" | "style";
@@ -79,10 +78,6 @@ function borderColorDeclaration(direction: string, value: string, { theme }: Rul
 
 function borderWidthValue(value: string): string {
   return `${value}px`;
-}
-
-function borderShorthandStaticRules(): Rule<Theme>[] {
-  return directionKeys.map((direction) => [`border${direction ? `-${direction}` : ""}`, propertiesDeclaration(borderPropertyPrefixes(direction), primitives.borderValue), { layer: LAYER_PRIMITIVES }]) as Rule<Theme>[];
 }
 
 function borderStaticRules(component: BorderComponent, values: readonly string[], valueFor: (value: string) => string | number = (value) => value): Rule<Theme>[] {
@@ -284,7 +279,6 @@ function resolveBorderImageRepeat(value: string): string | undefined {
 }
 
 export const borders: Rule<Theme>[] = [
-  ...borderShorthandStaticRules(),
   ...borderStaticRules("width", constants.borderWidthValues, borderWidthValue),
   ...borderStaticRules("style", constants.borderStyleValues),
   // `border-repeat:` (v00.03) — short prefix aligning with bg-repeat/mask-repeat; property stays border-image-repeat.

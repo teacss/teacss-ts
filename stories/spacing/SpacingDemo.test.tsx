@@ -24,7 +24,7 @@ describe("PaddingDemo", () => {
     expect(html.includes('style="')).toEqual(false);
     expect(html.includes("<style")).toEqual(false);
     expect(html.includes('data-padding-sample="p:2x"')).toEqual(true);
-    expect(html.includes("p:2x outline outline-width:1")).toEqual(true);
+    expect(html.includes("p:2x outline-style:solid outline-width:1")).toEqual(true);
     expect(html.includes("min-h:[76px] d:grid align-items:center justify-items:start")).toEqual(true);
     expect(html.includes("grid-columns:[repeat(4,minmax(0,1fr))]")).toEqual(true);
     expect(html.includes("grid-columns:[repeat(auto-fit,minmax(min(100%,150px),1fr))]@max-[760px]")).toEqual(true);

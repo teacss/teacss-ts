@@ -27,14 +27,13 @@ describe("propRender", () => {
     expect(html.includes("gap-row:1x")).toEqual(true);
   });
 
-  it("moves duplicate spellings into a compatibility alias section", () => {
+  it("keeps box-sizing on its single canonical spelling", () => {
     const BoxSizingStory = propRender("layouts", "box-sizing");
     const html = renderToStaticMarkup(<BoxSizingStory />);
 
-    expect(html.includes("Compatibility aliases")).toEqual(true);
-    expect(html.includes("Prefer box-sizing:border.")).toEqual(true);
-    expect(html.includes('data-example-token="box-sizing:border-box"')).toEqual(false);
-    expect(html.includes('data-example-token="box-sizing:border"')).toEqual(true);
+    expect(html.includes("Compatibility aliases")).toEqual(false);
+    expect(html.includes('data-example-token="box-sizing:border-box"')).toEqual(true);
+    expect(html.includes('data-example-token="box-sizing:border"')).toEqual(false);
   });
 
   it("shows the manifest choice tier and browser gate on each page", () => {

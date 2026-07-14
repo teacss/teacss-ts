@@ -8,7 +8,7 @@ import tables from "../_vocab/tables.generated.json";
 
 const articleText = "TeaCSS documents long-form layouts with stable, explicit utilities so generated articles, manuals, and paged output stay predictable across templates.";
 const publishingTable = tables.publishing as GeneratedVocabTable;
-const frameClassName = "outline outline-width:1 outline-color:[color-mix(in_oklab,currentColor_13%,transparent)] bg-color:[color-mix(in_oklab,currentColor_3%,transparent)] p:[10px]";
+const frameClassName = "outline-style:solid outline-width:1 outline-color:[color-mix(in_oklab,currentColor_13%,transparent)] bg-color:[color-mix(in_oklab,currentColor_3%,transparent)] p:[10px]";
 const articleCardClassName = "break-inside:avoid m-t:0 m-x:0 m-b:2x p-y:[6px] p-x:[7px] border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_12%,transparent)] radius:1x bg-color:[color-mix(in_oklab,currentColor_5%,transparent)]";
 const articleKickerClassName = "d:block m-b:[2px] text-color:[#0f766e] font-size:[11px] font-weight:7x letter-spacing:0 text-transform:uppercase";
 const multiColumnBaseClassName = `${frameClassName} box-sizing:border-box max-w:full min-w:0 gap-column:4x rule-column:[1px_solid_color-mix(in_oklab,currentColor_16%,transparent)] line-height:[1.42]`;

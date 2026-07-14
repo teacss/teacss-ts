@@ -10,28 +10,28 @@ import { globalKeywordValues, referenceRows, tokenValueFromClassName } from "../
 import tables from "../_vocab/tables.generated.json";
 
 const scrollingTable = { ...tables.scrolling, ...tables.scrollbars } as GeneratedVocabTable;
-const scrollFrameClassName = "gap:3x p:2x outline outline-width:1 outline-color:[color-mix(in_oklab,currentColor_13%,transparent)] w:full max-w:[360px] min-w:0 box-sizing:border";
+const scrollFrameClassName = "gap:3x p:2x outline-style:solid outline-width:1 outline-color:[color-mix(in_oklab,currentColor_13%,transparent)] w:full max-w:[360px] min-w:0 box-sizing:border-box";
 const horizontalScrollerClassName = `d:flex overflow-x:auto ${scrollFrameClassName}`;
 const verticalScrollerClassName = `d:grid h:[170px] overflow-x:hidden overflow-y:auto align-items:start ${scrollFrameClassName}`;
 const compactVerticalScrollerClassName = `d:grid h:[120px] overflow-x:hidden overflow-y:auto align-items:start ${scrollFrameClassName}`;
 const scrollCardClassName = "min-w:[120px] h:[80px] d:grid place-items:center text-color:#fff bg-color:#0f766e";
 const snapCardClassName = "min-w:[104px] h:[64px] d:grid place-items:center text-color:#fff bg-color:#0f766e";
-const scrollBoxClassName = "p:2x outline outline-width:1 outline-color:[color-mix(in_oklab,currentColor_13%,transparent)]";
+const scrollBoxClassName = "p:2x outline-style:solid outline-width:1 outline-color:[color-mix(in_oklab,currentColor_13%,transparent)]";
 const scrollSampleClassName = "d:grid gap:[6px] flex-grow:1 flex-shrink:1 flex-basis:[220px] min-w:0";
 const scrollSampleLabelClassName = "m:0 font-size:[12px] text-color:[color-mix(in_oklab,currentColor_58%,transparent)] overflow-wrap:anywhere word-break:break-word";
-const scrollbarSampleClassName = `${scrollBoxClassName} box-sizing:border max-w:full h:[80px] overflow-y:auto`;
+const scrollbarSampleClassName = `${scrollBoxClassName} box-sizing:border-box max-w:full h:[80px] overflow-y:auto`;
 const scrollablePlatformSampleClassName = `${scrollbarSampleClassName} w:[220px]`;
 const scrollablePlatformContentClassName = "h:[200px]";
-const scrollbarColorSampleClassName = `${scrollBoxClassName} box-sizing:border w:[220px] max-w:full h:[92px] overflow-y:auto`;
+const scrollbarColorSampleClassName = `${scrollBoxClassName} box-sizing:border-box w:[220px] max-w:full h:[92px] overflow-y:auto`;
 const scrollbarColorContentClassName = "min-h:[190px] d:grid align-content:start gap:2x";
 const scrollbarMutedTextClassName = "text-color:[color-mix(in_oklab,currentColor_58%,transparent)]";
 const scrollingLinkClassName = "text-color:#0f766e";
-const localScrollerClassName = `${ruleFrameClassName} box-sizing:border w:full max-w:[360px] min-w:0 p:2x`;
+const localScrollerClassName = `${ruleFrameClassName} box-sizing:border-box w:full max-w:[360px] min-w:0 p:2x`;
 const timelineAnimationTargetClassName =
   "animation:spin animation-name:spin animation-duration:1000 animation-timing:linear animation-fill:both animation-timeline:--reveal animation-play:paused@motion-reduce d:grid place-items:center w:[56px] h:[56px] flex-grow:0 flex-shrink:0 flex-basis:[56px] radius:full bg-color:teal-700 text-color:white font-family:mono font-size:[22px] font-weight:7x";
 const timelineHintClassName = "m:0 text-color:[color-mix(in_oklab,currentColor_68%,transparent)] font-size:[12px] line-height:[1.45] overflow-wrap:anywhere";
 const verticalTimelineScrollerClassName = `${localScrollerClassName} h:[190px] overflow-x:hidden overflow-y:auto`;
-const overscrollAxisScrollerClassName = `${ruleFrameClassName} box-sizing:border w:full max-w:[220px] min-w:0 h:[100px] p:2x`;
+const overscrollAxisScrollerClassName = `${ruleFrameClassName} box-sizing:border-box w:full max-w:[220px] min-w:0 h:[100px] p:2x`;
 
 // Per-property demos: each renders above its property's reference list.
 
@@ -575,7 +575,7 @@ export function OverscrollBehaviorDemo() {
         <p className={timelineHintClassName}>Scroll the inner panel to its edge, then keep scrolling. overscroll:contain keeps that gesture from moving the outer scroller.</p>
         <section data-overscroll-outer="" className={`${localScrollerClassName} h:[220px] overflow-y:auto d:grid gap:3x`} aria-label="Outer scroll container">
           <div className="min-h:[120px] d:grid align-content:center p:2x bg-color:[color-mix(in_oklab,currentColor_5%,transparent)]">Outer content before the nested panel</div>
-          <section data-overscroll-inner="" className={`overscroll:contain ${ruleFrameClassName} box-sizing:border h:[120px] min-w:0 overflow-y:auto p:2x`} aria-label="Contained inner scroll container">
+          <section data-overscroll-inner="" className={`overscroll:contain ${ruleFrameClassName} box-sizing:border-box h:[120px] min-w:0 overflow-y:auto p:2x`} aria-label="Contained inner scroll container">
             <div className="min-h:[320px] d:grid grid-rows:[auto_1fr_auto] gap:3x">
               <strong>Inner scroll starts here</strong>
               <span className="align-self:center">Keep scrolling inside this panel.</span>
@@ -926,7 +926,7 @@ export function TimelineScopeDemo() {
         <span data-timeline-scope-target="" aria-hidden="true" className={timelineAnimationTargetClassName}>
           ↻
         </span>
-        <section data-timeline-scope-scroller="" className={`scroll-timeline-name:--reveal scroll-timeline-axis:block ${ruleFrameClassName} box-sizing:border h:[140px] min-w:0 overflow-y:auto p:2x`} aria-label="Scoped named timeline source">
+        <section data-timeline-scope-scroller="" className={`scroll-timeline-name:--reveal scroll-timeline-axis:block ${ruleFrameClassName} box-sizing:border-box h:[140px] min-w:0 overflow-y:auto p:2x`} aria-label="Scoped named timeline source">
           <div className="min-h:[360px] d:grid grid-rows:[auto_1fr_auto] gap:3x">
             <strong>Scroll source starts here</strong>
             <span className="align-self:center">Scroll this sibling panel to rotate the target above.</span>

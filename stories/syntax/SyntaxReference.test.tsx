@@ -14,7 +14,7 @@ describe("SyntaxReference", () => {
     expect(html.includes("$syntax-property-color:#AFCEF6@dark")).toEqual(true);
     expect(html.includes("text-color:$syntax-property-color")).toEqual(true);
     expect(html.includes("bg-color:$syntax-property-color")).toEqual(true);
-    expect(html.includes("box-sizing:border max-w:full overflow-x:auto")).toEqual(true);
+    expect(html.includes("box-sizing:border-box max-w:full overflow-x:auto")).toEqual(true);
     expect(html.includes("min-w:0 max-w:full overflow-x:auto")).toEqual(true);
     expect(html.match(/data-syntax-section=""/g)?.length).toEqual(19);
     expect(html.match(/data-syntax-description=""/g)?.length).toEqual(19);

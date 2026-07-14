@@ -81,7 +81,6 @@ function maskEdgeStop(edge: MaskEdge, index: MaskEdgeStopIndex, value: string, t
 }
 
 const indexedEdgeStop: DynamicMatcher<Theme> = ([, edge, index, field, value], { theme }) => maskEdgeStop(edge as MaskEdge, index as MaskEdgeStopIndex, value, theme, field as MaskStopField);
-const legacyEdgeStop: DynamicMatcher<Theme> = ([, edge, endpoint, value], { theme }) => maskEdgeStop(edge as MaskEdge, endpoint === "from" ? "1" : "9", value, theme);
 
 function makeGradientProperties(): CSSValueInput[] {
   const names = new Set<string>();
@@ -367,7 +366,6 @@ function maskFamilyStopRule([, rawFamily, rawIndex, field, value]: string[], { t
 
 export const gradients: Rule<Theme>[] = [
   [/^mask-(x|y|t|b|l|r)-([19])-(color|position):(.+)$/, indexedEdgeStop, { autocomplete: ["mask-(x|y|t|b|l|r)-(1|9)-color:$colors", "mask-(x|y|t|b|l|r)-(1|9)-position:(0%|50%|100%|24px)", "mask-(x|y|t|b|l|r)-(1|9)-position:[]"] }],
-  [/^mask-(x|y|t|b|l|r)-(from|to):(.+)$/, legacyEdgeStop],
   ...GRADIENT_TYPES.map((type) => [`bg-g:${type}`, surfaceGradient("bg", type)] as Rule<Theme>),
   ...GRADIENT_TYPES.map((type) => [`border-g:${type}`, surfaceGradient("border", type)] as Rule<Theme>),
   ...MASK_GRADIENT_TYPES.map((type) => [`mask-g:${type}`, surfaceGradient("mask", type)] as Rule<Theme>),

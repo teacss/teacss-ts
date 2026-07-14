@@ -37,8 +37,8 @@ export const contents: Rule<Theme>[] = [
   //   Set position / type / image via their explicit `list-style-*:` prefixes.
   // list-style-position — W3C `inside | outside`.
   ...makeStaticRules("list-style-position", constants.listStylePositionValues),
-  // list-style-type — W3C `<counter-style> | <string> | none`; `zero`→`decimal-leading-zero`.
-  ...makeStaticRules("list-style-type", constants.listStyleTypeValues, { valueMap: { zero: "decimal-leading-zero" } }),
+  // list-style-type — W3C `<counter-style> | <string> | none`.
+  ...makeStaticRules("list-style-type", constants.listStyleTypeValues),
   // marker-side — W3C `match-self | match-parent`; `list-marker-side:` avoids the existing `marker-*` token family.
   ...makeStaticRules("list-marker-side", constants.markerSideValues, { property: "marker-side" }),
   // content: W3C keywords (normal/none/quote keywords) static; `empty`→`""`, `[…]` (string/image/counter/attr)/`$var`/globals via the dynamic rule.

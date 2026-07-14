@@ -1,8 +1,7 @@
 import type { DynamicRule, Rule, RuleContext, RuleMeta } from "@teacss/core";
 import * as constants from "../constants";
-import { h, makeShorthandRules, makeStaticRules, resolveThemeVariable, wordBreakMap } from "../helpers";
+import { h, makeStaticRules, resolveThemeVariable, wordBreakMap } from "../helpers";
 import { cssNumberRe, inferNumericFunction, isCssLengthPercentageValue, isCssLengthValue, isNegativeNumericLiteral, splitTopLevelWhitespace } from "../helpers/css-value-syntax";
-import * as primitives from "../primitives";
 import type { Theme } from "../types";
 
 function nonNegativeLength(value: string): string | undefined {
@@ -99,14 +98,12 @@ function globalValueRule(matcher: RegExp, property: string, autocomplete: NonNul
 }
 
 export const typography: Rule<Theme>[] = [
-  ...makeShorthandRules("block-step", primitives.blockStepValue),
-
   // CSS Line Grid L1 controls. These draft properties define a baseline grid and opt lines/blocks into snapping.
   ...makeStaticRules("line-grid", constants.lineGridValues),
   ...makeStaticRules("line-snap", constants.lineSnapValues),
   ...makeStaticRules("box-snap", constants.boxSnapValues),
-  // CSS Rhythm L1 block/line step controls. The bare shorthand enables a one-line-height step;
-  // focused longhands keep non-negative lengths and individual rhythm controls explicit.
+  // CSS Rhythm L1 block/line step controls. The complete shorthand is available
+  // through `block-step:[…]`; focused longhands keep individual controls explicit.
   ...makeStaticRules("block-step-size", constants.blockStepSizeValues),
   ...makeStaticRules("block-step-insert", constants.blockStepInsertValues),
   ...makeStaticRules("block-step-align", constants.blockStepAlignValues),

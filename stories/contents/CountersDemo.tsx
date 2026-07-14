@@ -8,7 +8,7 @@ import { tokenReferenceTitles } from "../_shared/StandardStorySections";
 import { BrowserGatedCssNote } from "../_shared/SupportNotes";
 import tables from "../_vocab/tables.generated.json";
 
-const frameClassName = `${ruleFrameClassName} box-sizing:border max-w:[360px] p:2x`;
+const frameClassName = `${ruleFrameClassName} box-sizing:border-box max-w:[360px] p:2x`;
 const listBaseClassName = `${frameClassName} m:0 min-w:[170px]`;
 const compactListClassName = `${listBaseClassName} p-l:[18px]`;
 const counterListClassName = `${frameClassName} m:0 p-l:0 list-style-type:none min-w:[180px]`;
@@ -222,7 +222,7 @@ export function ListStyleTypeDemo() {
       </DemoSection>
       <DemoSection label={tokenReferenceTitles.supportedForms} note="The TeaCSS zero alias and an arbitrary counter-style name demonstrate non-keyword authoring forms.">
         <div className={demoSampleGridClassName}>
-          <MarkerListSample className="list-style-type:zero" ordered />
+          <MarkerListSample className="list-style-type:decimal-leading-zero" ordered />
           <MarkerListSample className="list-style-type:[katakana]" ordered />
         </div>
       </DemoSection>

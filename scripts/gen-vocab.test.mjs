@@ -75,9 +75,8 @@ describe("gen-vocab script", () => {
     expect(canonicalRepresentatives.filter((token) => !tokens.has(token))).toEqual([]);
   });
 
-  it("keeps the block-step default, complete shorthand forms, and globals in the generated reference", () => {
+  it("keeps complete block-step shorthand forms and globals without a bare default", () => {
     expect(tables.typography["block-step"]).toEqual([
-      { class: "block-step", css: "block-step:1lh;" },
       { class: "block-step:[24px_padding-box_start_nearest]", css: "block-step:24px padding-box start nearest;" },
       { class: "block-step:$value", css: "block-step:var(--value);" },
       { class: "block-step:inherit", css: "block-step:inherit;" },
@@ -195,15 +194,17 @@ describe("gen-vocab script", () => {
   });
 
   it("includes complete border and outline shorthand escapes", () => {
+    expect(tables.borders.border.some((row) => row.class === "border")).toEqual(false);
     expect(tables.borders.border.some((row) => row.class === "border:[1px_solid_red]" && row.css === "border:1px solid red;")).toEqual(true);
     expect(tables.borders.border.some((row) => row.class === "border-x:$border")).toEqual(true);
     expect(tables.borders.border.some((row) => row.class === "border-t:inherit")).toEqual(true);
+    expect(tables.outlines.outline.some((row) => row.class === "outline")).toEqual(false);
     expect(tables.outlines.outline.some((row) => row.class === "outline:[2px_solid_red]" && row.css === "outline:2px solid red;")).toEqual(true);
     expect(tables.outlines.outline.some((row) => row.class === "outline:$outline")).toEqual(true);
     expect(tables.outlines.outline.some((row) => row.class === "outline:unset")).toEqual(true);
   });
 
-  it("declares choice hierarchy and compatibility aliases in the authored manifest", () => {
+  it("declares the authored choice hierarchy", () => {
     expect(groupFor("typography", "text-align")?.kind).toEqual("shorthand");
     expect(groupFor("typography", "text-align-last")?.tier).toEqual("advanced");
     expect(groupFor("typography", "text-wrap-mode")?.tier).toEqual("advanced");
@@ -215,15 +216,20 @@ describe("gen-vocab script", () => {
     expect(groupFor("decorations", "text-stroke")?.kind).toEqual("shorthand");
     expect(groupFor("decorations", "text-stroke")?.tier).toEqual("advanced");
     expect(groupFor("decorations", "text-stroke")?.browserGate).toEqual("Non-standard WebKit-prefixed shorthand; confirm browser support before production use.");
+    expect(groupFor("grids", "item-direction")?.tier).toEqual("experimental");
+    expect(groupFor("gutters", "rule")?.browserGate).toEqual("CSS gap decorations are a draft feature with limited browser support.");
+    expect(groupFor("scrolling", "scroll-start-target")?.tier).toEqual("experimental");
+    expect(groupFor("svgs", "fill-color")?.browserGate).toEqual("CSS fill and stroke are interoperable on SVG; verify support before applying them to non-SVG HTML.");
+    expect(groupFor("adjustments", "window-drag")?.tier).toEqual("experimental");
     expect(groupFor("animations", "animation")?.kind).toEqual("shorthand");
-    expect(groupFor("layouts", "box-sizing")?.aliases).toEqual(["box-sizing:border-box", "box-sizing:content-box"]);
-    expect(categories.layouts.find((group) => group.property === "box-sizing" && group.bare)?.aliases).toEqual(["border-box", "content-box"]);
+    expect(groupFor("layouts", "box-sizing")?.aliases).toEqual(undefined);
+    expect(categories.layouts.find((group) => group.property === "box-sizing" && group.bare)).toEqual(undefined);
   });
 
   it("marks duplicate spellings as aliases without demoting their canonical tokens", () => {
-    expect(tables.layouts["box-sizing"].find((row) => row.class === "box-sizing:border")?.role).toEqual(undefined);
-    expect(tables.layouts["box-sizing"].find((row) => row.class === "box-sizing:border-box")?.role).toEqual("alias");
-    expect(tables.layouts["box-sizing"].find((row) => row.class === "border-box")?.role).toEqual("alias");
+    expect(tables.layouts["box-sizing"].find((row) => row.class === "box-sizing:border-box")?.role).toEqual(undefined);
+    expect(tables.layouts["box-sizing"].find((row) => row.class === "box-sizing:border")).toEqual(undefined);
+    expect(tables.layouts["box-sizing"].find((row) => row.class === "border-box")).toEqual(undefined);
     expect(tables.backgrounds["background-repeat"].find((row) => row.class === "bg-repeat:repeat")?.role).toEqual(undefined);
     expect(tables.backgrounds["background-repeat"].find((row) => row.class === "bg-repeat:both")?.role).toEqual("alias");
     expect(tables.typography["overflow-wrap"].find((row) => row.class === "overflow-wrap:break")?.role).toEqual("alias");
@@ -253,8 +259,17 @@ describe("gen-vocab script", () => {
     expect(invalidRoles).toEqual([]);
     expect(metadata.typography["text-group-align"].tier).toEqual("experimental");
     expect(metadata.overflows["line-clamp"].kind).toEqual("recipe");
+    expect(metadata.overflows["text-overflow"].kind).toEqual("mixed");
+    expect(metadata.overflows["text-overflow"].kinds).toEqual(["direct", "recipe"]);
+    expect(tables.overflows["text-overflow"].find((row) => row.class === "text-overflow:truncate")?.kind).toEqual("recipe");
+    expect(metadata.gradients["background-gradient"].kind).toEqual("composer");
+    expect(metadata.filters.blur.kind).toEqual("composer");
+    expect(metadata.scrollbars["scrollbar-thumb"].kind).toEqual("composer");
     expect(metadata.borders.border.forms).toEqual({ arbitrary: true, variable: true, global: true });
-    expect(metadata.layouts["box-sizing"].aliases).toEqual(["box-sizing:border-box", "box-sizing:content-box", "border-box", "content-box"]);
+    expect(metadata.spacing.margin.forms).toEqual({ arbitrary: true, variable: true, global: true });
+    expect(metadata.spacing.margin.prefixForms.m).toEqual({ arbitrary: true, variable: true, global: true });
+    expect(metadata.grids["grid-columns"].forms).toEqual({ arbitrary: true, variable: true, global: true });
+    expect(metadata.layouts["box-sizing"].aliases).toEqual([]);
   });
 
   it("keeps filter roots limited to explicit value-bearing forms", () => {

@@ -27,7 +27,7 @@ describe("list-style-type", () => {
   assertRule("list-style-type:upper-alpha", ".list-style-type\\:upper-alpha{list-style-type:upper-alpha;}");
   assertRule("list-style-type:armenian", ".list-style-type\\:armenian{list-style-type:armenian;}");
   assertRule("list-style-type:georgian", ".list-style-type\\:georgian{list-style-type:georgian;}");
-  assertRule("list-style-type:zero", ".list-style-type\\:zero{list-style-type:decimal-leading-zero;}");
+  assertRule("list-style-type:zero", "");
 
   assertRule("list-style-type:[katakana]", ".list-style-type\\:\\[katakana\\]{list-style-type:katakana;}");
   assertRule("list-style-type:$x", ".list-style-type\\:\\$x{list-style-type:var(--x);}");

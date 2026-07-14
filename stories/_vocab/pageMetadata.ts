@@ -1,17 +1,19 @@
 import generatedMetadata from "./metadata.generated.json";
 
 export type VocabTier = "stable" | "advanced" | "experimental";
-export type VocabKind = "direct" | "shorthand" | "recipe" | "composer";
+export type VocabKind = "direct" | "shorthand" | "recipe" | "composer" | "mixed";
 
 export type VocabPageMetadata = {
   tier: VocabTier;
   kind: VocabKind;
+  kinds: Exclude<VocabKind, "mixed">[];
   aliases: string[];
   forms: {
     arbitrary: boolean;
     variable: boolean;
     global: boolean;
   };
+  prefixForms: Record<string, VocabPageMetadata["forms"]>;
   browserGate?: string;
 };
 
@@ -22,8 +24,10 @@ export function metadataFor(category: string, property: string): VocabPageMetada
     metadata[category]?.[property] ?? {
       tier: "stable",
       kind: "direct",
+      kinds: ["direct"],
       aliases: [],
       forms: { arbitrary: false, variable: false, global: false },
+      prefixForms: {},
     }
   );
 }

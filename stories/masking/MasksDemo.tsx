@@ -3,7 +3,7 @@ import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
 import { LabeledSample } from "../_shared/DemoPrimitives";
 import { MaskCoreExamples, type MaskExampleGroup, MaskTokenReference } from "./maskingGuidance";
 
-const maskSampleClassName = "box-sizing:border w:[140px] h:[140px] bg-image:[linear-gradient(135deg,#0f766e,#ec4899)]";
+const maskSampleClassName = "box-sizing:border-box w:[140px] h:[140px] bg-image:[linear-gradient(135deg,#0f766e,#ec4899)]";
 const maskBoxModelClassName = "p:6x border-width:8 border-style:dashed border-color:[rgba(255,255,255,0.55)]";
 const tile = "mask-image:[radial-gradient(circle_at_center,black_45%,transparent_55%)]";
 const maskModeTile = "mask-image:[radial-gradient(circle_at_center,white_0_28%,gray_29%_45%,transparent_55%)]";

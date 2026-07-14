@@ -241,8 +241,8 @@ export const transforms: Rule<Theme>[] = [
   ...makeStaticRules("transform-origin", constants.transformOriginValues, { valueMap: placementMap }),
 
   // transform-box / transform-style / transform shorthand
-  ...makeStaticRules("transform-box", constants.transformBoxValues, { valueMap: { border: "border-box", content: "content-box", fill: "fill-box", stroke: "stroke-box", view: "view-box" } }),
-  ...makeStaticRules("transform-style", constants.transformStyleValues, { valueMap: { "3d": "preserve-3d" } }),
+  ...makeStaticRules("transform-box", constants.transformBoxValues),
+  ...makeStaticRules("transform-style", constants.transformStyleValues),
   ...makeStaticRules("transform", ["none"]),
   [/^backface-vis:(.+)$/, ([, s]) => ({ "backface-visibility": h.bracket.cssvar.global(s) }), { autocomplete: "backface-vis:[]" }],
   [/^perspective:(.+)$/, ([, s]) => ({ perspective: perspectiveValue(s) }), { autocomplete: "perspective:<num>" }],

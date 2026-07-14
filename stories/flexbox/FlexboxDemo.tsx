@@ -29,7 +29,7 @@ const gapXSourceHint =
   "gap-column:0 gap-column:normal gap-column:1x gap-column:2x gap-column:3x gap-column:4x gap-column:5x gap-column:6x gap-column:7x gap-column:8x gap-column:9x gap-column:2 gap-column:[10px] gap-column:$x gap-column:inherit gap-column:initial gap-column:revert gap-column:revert-layer gap-column:unset";
 const gapYSourceHint = "gap-row:0 gap-row:normal gap-row:1x gap-row:2x gap-row:3x gap-row:4x gap-row:5x gap-row:6x gap-row:7x gap-row:8x gap-row:9x gap-row:2 gap-row:[10px] gap-row:$x gap-row:inherit gap-row:initial gap-row:revert gap-row:revert-layer gap-row:unset";
 const flexboxSourceHint = [
-  "d:flex flex-direction:row flex-direction:row-reverse flex-direction:column flex-direction:column-reverse flex-wrap:nowrap flex-wrap:wrap flex-wrap:wrap-reverse flex:none flex:initial flex:auto flex:1 flex:2 flex:[2_2_0%] flex:$x flex-basis:auto flex-basis:full flex-basis:content flex-basis:min flex-basis:max flex-basis:fit flex-basis:stretch flex-basis:contain flex-basis:px flex-basis:1x flex-basis:2 flex-basis:1/2 flex-basis:1c flex-basis:2c flex-basis:3c flex-basis:4c flex-basis:5c flex-basis:6c flex-basis:7c flex-basis:8c flex-basis:9c flex-basis:[10rem] flex-basis:$x flex-basis:inherit flex-basis:initial flex-basis:revert flex-basis:revert-layer flex-basis:unset flex-grow:0 flex-grow:1 flex-grow:2 flex-grow:[--var] flex-grow:$x flex-grow:inherit flex-grow:initial flex-grow:revert flex-grow:revert-layer flex-grow:unset flex-shrink:0 flex-shrink:1 flex-shrink:[--var] flex-shrink:$x flex-shrink:inherit flex-shrink:initial flex-shrink:revert flex-shrink:revert-layer flex-shrink:unset order:first order:last order:none order:0 order:1 order:2 order:-2 order:[3] order:$x order:inherit order:initial order:revert order:revert-layer order:unset",
+  "d:flex flex-direction:row flex-direction:row-reverse flex-direction:column flex-direction:column-reverse flex-wrap:nowrap flex-wrap:wrap flex-wrap:wrap-reverse flex:none flex:initial flex:auto flex:1 flex:2 flex:[2_2_0%] flex:$x flex-basis:auto flex-basis:full flex-basis:content flex-basis:min flex-basis:max flex-basis:fit flex-basis:stretch flex-basis:contain flex-basis:px flex-basis:1x flex-basis:2 flex-basis:1/2 flex-basis:1c flex-basis:2c flex-basis:3c flex-basis:4c flex-basis:5c flex-basis:6c flex-basis:7c flex-basis:8c flex-basis:9c flex-basis:[10rem] flex-basis:$x flex-basis:inherit flex-basis:initial flex-basis:revert flex-basis:revert-layer flex-basis:unset flex-grow:0 flex-grow:1 flex-grow:2 flex-grow:[--var] flex-grow:$x flex-grow:inherit flex-grow:initial flex-grow:revert flex-grow:revert-layer flex-grow:unset flex-shrink:0 flex-shrink:1 flex-shrink:[--var] flex-shrink:$x flex-shrink:inherit flex-shrink:initial flex-shrink:revert flex-shrink:revert-layer flex-shrink:unset order:first order:last order:0 order:0 order:1 order:2 order:-2 order:[3] order:$x order:inherit order:initial order:revert order:revert-layer order:unset",
   gapSourceHint,
   gapXSourceHint,
   gapYSourceHint,
@@ -857,7 +857,7 @@ export function OrderDemo() {
           },
           {
             title: "Numeric values",
-            note: "Numeric order changes visual order only. Lower numbers appear earlier, while order:none resets the item to zero.",
+            note: "Numeric order changes visual order only. Lower numbers appear earlier, while order:0 resets the item to zero.",
             samples: [
               <div key="numeric" className={flexboxSamplesClassName}>
                 <OrderSample label="order:-2 order:0 order:1 order:2">
@@ -866,8 +866,8 @@ export function OrderDemo() {
                   <DemoBox className="order:1">DOM 3 / order:1</DemoBox>
                   <DemoBox className="order:0">DOM 4 / order:0</DemoBox>
                 </OrderSample>
-                <OrderSample label="order:none">
-                  <DemoBox className="order:none">DOM 4 / order:none</DemoBox>
+                <OrderSample label="order:0">
+                  <DemoBox className="order:0">DOM 4 / order:0</DemoBox>
                   <DemoBox className="order:1">DOM 2 / order:1</DemoBox>
                   <DemoBox className="order:-2">DOM 3 / order:-2</DemoBox>
                 </OrderSample>

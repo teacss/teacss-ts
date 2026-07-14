@@ -10,7 +10,8 @@ describe("RuleDemo", () => {
   it("keeps broad rule examples while merging column and row references", () => {
     const html = renderToStaticMarkup(<RuleDemo />);
 
-    expect(countOccurrences(html, 'data-gutter-example-row=""')).toEqual(3);
+    expect(countOccurrences(html, 'data-gutter-example-row=""')).toEqual(2);
+    expect(html.includes('data-gutter-token="rule"')).toEqual(false);
     expect(html.includes("rule:[2px_solid_red]")).toEqual(true);
     expect(html.includes("rule:$rule")).toEqual(true);
     expect(html.includes("rule-column:[2px_solid_red]")).toEqual(true);

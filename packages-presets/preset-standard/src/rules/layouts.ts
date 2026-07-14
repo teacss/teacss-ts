@@ -41,10 +41,6 @@ function positionAnchorValue(value: string): string | undefined {
 }
 
 const positionVisibilityComponents = new Set(["anchor-valid", "anchor-visible", "no-overflow"]);
-const legacyPositionVisibilityComponents = new Map([
-  ["anchors-valid", "anchor-valid"],
-  ["anchors-visible", "anchor-visible"],
-]);
 function positionVisibilityValue(value: string): string | undefined {
   const arbitrary = h.bracket(value);
   if (arbitrary != null) {
@@ -52,9 +48,8 @@ function positionVisibilityValue(value: string): string | undefined {
     if (h.global(normalized) != null || /^var\(/i.test(arbitrary)) return arbitrary;
     if (normalized === "always") return arbitrary;
     const components = splitTopLevelWhitespace(arbitrary).map(normalizedCssIdentifier);
-    const canonicalComponents = components.map((component) => legacyPositionVisibilityComponents.get(component) ?? component);
-    if (canonicalComponents.length === 0 || new Set(canonicalComponents).size !== canonicalComponents.length || !canonicalComponents.every((component) => positionVisibilityComponents.has(component))) return;
-    return canonicalComponents.some((component, index) => component !== components[index]) ? canonicalComponents.join(" ") : arbitrary;
+    if (components.length === 0 || new Set(components).size !== components.length || !components.every((component) => positionVisibilityComponents.has(component))) return;
+    return arbitrary;
   }
   return h.cssvar.global(value);
 }
@@ -72,14 +67,11 @@ export const layouts: Rule<Theme>[] = [
   ["absolute", { position: "absolute" }],
   ["relative", { position: "relative" }],
   ["sticky", { position: "sticky" }],
-  ["border-box", { "box-sizing": "border-box" }],
-  ["content-box", { "box-sizing": "content-box" }],
-
-  ...makeStaticRules("box-sizing", constants.boxSizingValues, { valueMap: { border: "border-box", content: "content-box" } }),
+  ...makeStaticRules("box-sizing", constants.boxSizingValues),
   ...makeStaticRules("d", constants.displayValues, { property: "display" }),
   ...makeStaticRules("vis", constants.visibilityValues, { property: "visibility" }),
-  ...makeStaticRules("float", constants.floatValues, { valueMap: { start: "inline-start", end: "inline-end" } }),
-  ...makeStaticRules("clear", constants.clearValues, { valueMap: { start: "inline-start", end: "inline-end" } }),
+  ...makeStaticRules("float", constants.floatValues),
+  ...makeStaticRules("clear", constants.clearValues),
   ...makeStaticRules("position", constants.positionValues),
   ...makeStaticRules("z-index", constants.zIndexValues),
   ...makeStaticRules("overlay", constants.overlayValues),
@@ -88,9 +80,6 @@ export const layouts: Rule<Theme>[] = [
   ...makeStaticRules("position-try", constants.positionTryValues),
   ...makeStaticRules("position-vis", constants.positionVisibilityValues, { property: "position-visibility" }),
 
-  // CSS Anchor Positioning retains these plural spellings as legacy aliases.
-  // Keep them matchable without advertising them in current autocomplete or vocabulary tables.
-  [/^position-vis:anchors-(valid|visible)$/, ([, state]) => ({ "position-visibility": `anchor-${state}` })],
   [/^d:(.+)$/, ([, v]) => ({ display: h.bracket.cssvar.global(v) }), { autocomplete: ["d:[]"] }],
   [/^z-index:(.+)$/, ([, v]) => ({ "z-index": integerValue(v) }), { autocomplete: ["z-index:<num>"] }],
   [/^overlay:(.+)$/, ([, v]) => ({ overlay: h.bracket.cssvar.global(v) }), { autocomplete: ["overlay:auto", "overlay:none"] }],

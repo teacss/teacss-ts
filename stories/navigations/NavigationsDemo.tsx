@@ -8,11 +8,11 @@ import { BrowserGatedCssNote } from "../_shared/SupportNotes";
 import { isGlobalKeywordValue, referenceRows, rowsByValue } from "../_shared/tokenReferenceRows";
 import tables from "../_vocab/tables.generated.json";
 
-const frameClassName = "box-sizing:border min-w:0 max-w:full outline outline-width:1 outline-color:[color-mix(in_oklab,currentColor_13%,transparent)] bg-color:[color-mix(in_oklab,currentColor_3%,transparent)] p:[10px]";
+const frameClassName = "box-sizing:border-box min-w:0 max-w:full outline-style:solid outline-width:1 outline-color:[color-mix(in_oklab,currentColor_13%,transparent)] bg-color:[color-mix(in_oklab,currentColor_3%,transparent)] p:[10px]";
 const mutedTextClassName = "m:0 min-w:0 font-size:[12px] line-height:[1.45] text-color:[color-mix(in_oklab,currentColor_62%,transparent)]";
 const sampleStackClassName = "d:grid gap:2x min-w:0 max-w:full";
-const sampleHeaderClassName = "d:flex flex-wrap:wrap justify-content:between align-items:baseline gap:[4px_10px] min-w:0";
-const focusableButtonLayoutClassName = "box-sizing:border d:grid place-items:center gap:1x min-w:0 min-h:[44px] p:[7px] border-style:solid font-family:sans font-size:[12px] font-weight:[650] text-align:center cursor:pointer outline-offset:2";
+const sampleHeaderClassName = "d:flex flex-wrap:wrap justify-content:space-between align-items:baseline gap:[4px_10px] min-w:0";
+const focusableButtonLayoutClassName = "box-sizing:border-box d:grid place-items:center gap:1x min-w:0 min-h:[44px] p:[7px] border-style:solid font-family:sans font-size:[12px] font-weight:[650] text-align:center cursor:pointer outline-offset:2";
 const focusableCardClassName = `${focusableButtonLayoutClassName} border-width:1 border-color:[color-mix(in_oklab,currentColor_18%,transparent)] bg-color:Canvas text-color:CanvasText`;
 const explicitTargetClassName = `${focusableButtonLayoutClassName} border-width:2 border-color:[#0f766e] bg-color:Canvas text-color:CanvasText`;
 const currentButtonClassName = `${focusableButtonLayoutClassName} border-width:0 bg-color:[#0f766e] text-color:white`;

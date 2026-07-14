@@ -135,14 +135,14 @@ function BoxSizingSample({ className, label }: { className: string; label: strin
 const boxSizingExampleGroups: readonly StandardGeneratedExampleGroup[] = [
   {
     title: "TeaCSS shorthands",
-    note: "box-sizing:border emits border-box and keeps padding and border inside the declared width. box-sizing:content emits content-box and adds padding and border outside it.",
+    note: "box-sizing:border-box emits border-box and keeps padding and border inside the declared width. box-sizing:content-box emits content-box and adds padding and border outside it.",
     samples: [
       {
         key: "box-sizing-shorthands",
         node: (
           <div className={samplesClassName}>
-            <BoxSizingSample className="box-sizing:border" label="outer stays 160px" />
-            <BoxSizingSample className="box-sizing:content" label="outer grows" />
+            <BoxSizingSample className="box-sizing:border-box" label="outer stays 160px" />
+            <BoxSizingSample className="box-sizing:content-box" label="outer grows" />
           </div>
         ),
       },
@@ -212,14 +212,14 @@ const floatExampleGroups: readonly StandardGeneratedExampleGroup[] = [
   },
   {
     title: "Logical shorthands",
-    note: "float:start and float:end map to logical inline-start and inline-end, so the side follows the element direction.",
+    note: "float:inline-start and float:inline-end map to logical inline-start and inline-end, so the side follows the element direction.",
     samples: [
       {
         key: "float-logical-shorthands",
         node: (
           <div className={samplesClassName}>
-            <FloatWrapSample className="float:start" label="start" />
-            <FloatWrapSample className="float:end" dir="rtl" label="end" />
+            <FloatWrapSample className="float:inline-start" label="start" />
+            <FloatWrapSample className="float:inline-end" dir="rtl" label="end" />
           </div>
         ),
       },
@@ -314,14 +314,14 @@ const clearExampleGroups: readonly StandardGeneratedExampleGroup[] = [
   },
   {
     title: "Logical shorthands",
-    note: "clear:start and clear:end map to logical inline-start and inline-end, following the element direction.",
+    note: "clear:inline-start and clear:inline-end map to logical inline-start and inline-end, following the element direction.",
     samples: [
       {
         key: "clear-logical-shorthands",
         node: (
           <div className={samplesClassName}>
-            <ClearSample className="clear:start" floats={[{ className: "float:start", label: "start float" }]} label="clear:start" />
-            <ClearSample className="clear:end" dir="rtl" floats={[{ className: "float:end", label: "end float" }]} label="clear:end" />
+            <ClearSample className="clear:inline-start" floats={[{ className: "float:inline-start", label: "start float" }]} label="clear:inline-start" />
+            <ClearSample className="clear:inline-end" dir="rtl" floats={[{ className: "float:inline-end", label: "end float" }]} label="clear:inline-end" />
           </div>
         ),
       },
@@ -743,7 +743,7 @@ export function BoxSizingDemo() {
       intro="Decides whether width and height include padding and border. Prefer the explicit TeaCSS property form for predictable authoring."
       property="box-sizing"
       label="box-sizing:"
-      note="Use box-sizing:border or box-sizing:content in new code. Compatibility spellings remain listed separately in Token reference."
+      note="Use box-sizing:border-box or box-sizing:content-box in new code. Compatibility spellings remain listed separately in Token reference."
       exampleGroups={boxSizingExampleGroups}
     />
   );

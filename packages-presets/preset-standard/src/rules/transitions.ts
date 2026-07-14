@@ -88,12 +88,12 @@ export const transitions: Rule<Theme>[] = [
   // transition-property (full name only — no `property:` abbrev)
   [/^transition-property:(.+)$/, ([, v]) => ({ "transition-property": resolveTransitionProperty(v) }), { autocomplete: ["transition-property:(none|all|colors|opacity|shadow|transform)"] }],
 
-  // duration / delay (time handler, no theme scale) — full name + abbrev
+  // duration / delay (time handler, no theme scale) — full property prefixes only.
   [/^transition-duration:(.+)$/, ([, d]) => ({ "transition-duration": resolveNonnegativeTime(d) }), { autocomplete: "transition-duration:<time>" }],
   [/^transition-delay:(.+)$/, ([, d]) => ({ "transition-delay": resolveTime(d) }), { autocomplete: "transition-delay:<time>" }],
 
   // timing-function — theme easing curves → bracket/cssvar/global → whitelisted CSS keyword.
-  // A bare token that is none of these is rejected (no blind pass-through). Full name + `timing:` abbrev.
+  // A bare token that is none of these is rejected (no blind pass-through). The public prefix is `transition-timing:`.
   [
     /^transition-timing:(.+)$/,
     ([, d], { theme }: RuleContext<Theme>) => {

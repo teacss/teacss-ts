@@ -17,7 +17,7 @@ function App() {
           <code>virtual:teacss.css</code>, and the runtime merger from <code>teacss</code>.
         </p>
 
-        <div className={cn("m-t:5 radius:3x border border-color:slate-500 p:4", expanded && "bg-color:brand-500 text-color:white")}>
+        <div className={cn("m-t:5 radius:3x border-width:1 border-style:solid border-color:slate-500 p:4", expanded && "bg-color:brand-500 text-color:white")}>
           <p className="font-weight:7x">Runtime merge demo</p>
           <p className={cn("m-t:1 text-color:slate-850", expanded && "text-color:white")}>
             The <code>cn</code> call lets the later expanded state override the base color classes.

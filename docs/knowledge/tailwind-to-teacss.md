@@ -4,7 +4,7 @@
 
 ## 约定
 
-- **声明**:Tailwind 的 `prop-value` → TeaCSS `prop:value`;少量独立关键字(如 `relative`/`border-box`)两边同名。
+- **声明**:Tailwind 的 `prop-value` → TeaCSS `prop:value`;少量独立关键字(如 `relative`/`sticky`)两边同名。
 - **`<n>`**:间距/尺寸 scale,`p-4` → `p:4`(`4 = 1rem`,由 rule 启用 scale)。
 - **颜色**:TeaCSS 用 12 档语义编号 **`100…950`**(含半档 `150`/`850`)。号段与 Tailwind 的 `50–950` 大致对齐,常见值同号直译:`bg-red-500` → `bg-color:red-500`。但底层是另一条 ramp(不是 Tailwind 同一条曲线,且无 `50`、多 `150`/`850`),颜色值会有差异。透明度 `/n`:`bg-red-500/50` → `bg-color:red-500/50`。
 - **任意值**:`[...]` → `:[...]`(`w-[50%]` → `w:[50%]`,空格用 `_`)。
@@ -22,7 +22,7 @@
 | `aspect-square` / `aspect-video` / `aspect-[16/9]` | `aspect-ratio:square` / `aspect-ratio:video` / `aspect-ratio:16/9` |
 | `columns-3` / `columns-[10rem]` | `columns:3` / `columns:[10rem]` |
 | `break-after-page` / `break-before-column` / `break-inside-avoid` | `break-after:page` / `break-before:column` / `break-inside:avoid` |
-| `box-border` / `box-content` | `box-sizing:border` / `box-sizing:content`(或裸关键字 `border-box` / `content-box`) |
+| `box-border` / `box-content` | `box-sizing:border-box` / `box-sizing:content-box` |
 | `block` `inline` `inline-block` `flex` `inline-flex` `grid` `inline-grid` `contents` `table` `hidden` `flow-root` | `d:block` `d:inline` `d:inline-block` `d:flex` `d:inline-flex` `d:grid` `d:inline-grid` `d:contents` `d:table` `d:none` `d:flow-root` |
 | `float-left` / `float-right` / `float-none` | `float:left` / `float:right` / `float:none` |
 | `clear-both` | `clear:both` |
@@ -51,7 +51,7 @@
 | `grid-flow-row-dense` | `grid-auto-flow:row-dense` |
 | `auto-cols-fr` / `auto-rows-min` | `grid-auto-columns:fr` / `grid-auto-rows:min` |
 | `gap-4` / `gap-x-2` / `gap-y-6` | `gap:4` / `gap-column:2` / `gap-row:6` |
-| `justify-center` `justify-between` `justify-items-start` `justify-self-end` | `justify-content:center` `justify-content:between` `justify-items:start` `justify-self:end` |
+| `justify-center` `justify-between` `justify-items-start` `justify-self-end` | `justify-content:center` `justify-content:space-between` `justify-items:start` `justify-self:end` |
 | `items-center` `content-center` `self-start` | `align-items:center` `align-content:center` `align-self:start` |
 | `place-content-center` `place-items-center` `place-self-center` | `place-content:center` `place-items:center` `place-self:center` |
 
@@ -89,7 +89,7 @@ TeaCSS spacing 的 family + edge token 一律带 hyphen:`p-t:`、`p-r:`、`m-b:`
 | `antialiased` / `subpixel-antialiased` | `font-smoothing:antialiased` / `font-smoothing:subpixel-antialiased` |
 | `tracking-wide` / `tracking-[.1em]` | `letter-spacing:[.025em]` / `letter-spacing:[.1em]` |
 | `leading-tight` / `leading-[1.4]` | `line-height:[1.25]` / `line-height:[1.4]` |
-| `line-clamp-3` / `line-clamp-none` | `line-clamp:3` / `line-clamp:none` |
+| `line-clamp-3` / `line-clamp-none` | `line-clamp:3` / remove the active line-clamp recipe token |
 | `text-left` `text-center` `text-justify` | `text-align:left` `text-align:center` `text-align:justify` |
 | `text-red-500` `text-[#333]` | `text-color:red-500` `text-color:[#333]` |
 | `underline` `line-through` `no-underline` `overline` | `decoration-line:underline` `decoration-line:strikeline` `decoration-line:none` `decoration-line:overline` |
@@ -188,7 +188,7 @@ TeaCSS spacing 的 family + edge token 一律带 hyphen:`p-t:`、`p-r:`、`m-b:`
 | `transform-gpu` `transform-none` | `transform:[translateZ(0)]`(仅单独使用时近似;无可组合专用别名) `transform:none` |
 | `origin-center` `origin-top-left` | `transform-origin:center` `transform-origin:top-left` |
 | `perspective-near` `perspective-[800px]` | `perspective:300` `perspective:[800px]` |
-| `backface-hidden` `transform-3d` | `backface-vis:hidden` `transform-style:3d` |
+| `backface-hidden` `transform-3d` | `backface-vis:hidden` `transform-style:preserve-3d` |
 
 ## Interactivity
 

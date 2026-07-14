@@ -14,7 +14,7 @@ import tables from "../_vocab/tables.generated.json";
 const boxClassName = "d:inline-block p-y:[10px] p-x:[14px] bg-color:[color-mix(in_oklab,currentColor_3%,transparent)]";
 const borderImageBoxClassName = "box-sizing:border-box d:grid place-items:center p-y:[10px] p-x:[14px] bg-color:[color-mix(in_oklab,currentColor_3%,transparent)]";
 const borderImageGradientSourceClassName = "border-image-source:[linear-gradient(45deg,#0f766e,#ec4899)]";
-const outlineBoxClassName = "box-sizing:border min-w:[96px] m:[10px] text-align:center border:[1px_solid_color-mix(in_oklab,currentColor_18%,transparent)] radius:[6px]";
+const outlineBoxClassName = "box-sizing:border-box min-w:[96px] m:[10px] text-align:center border:[1px_solid_color-mix(in_oklab,currentColor_18%,transparent)] radius:[6px]";
 const surfaceClassName = "bg-color:[color-mix(in_oklab,currentColor_3%,transparent)]";
 const bordersTable = { ...tables.borders, ...tables.outlines, ...tables.dividers } as GeneratedVocabTable;
 
@@ -33,28 +33,28 @@ function Rows() {
 const nineSliceSourceUrl = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="90" height="90" viewBox="0 0 90 90"><path fill="#0f766e" d="M0 0h30v30H0z"/><path fill="#14b8a6" d="M30 0h30v30H30z"/><path fill="#ec4899" d="M60 0h30v30H60z"/><path fill="#22d3ee" d="M0 30h30v30H0z"/><path fill="#fbbf24" d="M30 30h30v30H30z"/><path fill="#f472b6" d="M60 30h30v30H60z"/><path fill="#0891b2" d="M0 60h30v30H0z"/><path fill="#a78bfa" d="M30 60h30v30H30z"/><path fill="#7c3aed" d="M60 60h30v30H60z"/></svg>')}`;
 const nineSliceSource = `url("${nineSliceSourceUrl}")`;
 const borderStyleSamples = [
-  { className: "border border-style:solid border-color:pink-500", value: "solid" },
-  { className: "border border-style:dashed border-color:pink-500", value: "dashed" },
-  { className: "border border-style:dotted border-color:pink-500", value: "dotted" },
-  { className: "border border-width:4 border-style:double border-color:pink-500", value: "double" },
-  { className: "border border-width:4 border-color:teal-500 border-style:groove", value: "groove" },
-  { className: "border border-width:4 border-color:teal-500 border-style:ridge", value: "ridge" },
-  { className: "border border-width:4 border-color:teal-500 border-style:inset", value: "inset" },
-  { className: "border border-width:4 border-color:teal-500 border-style:outset", value: "outset" },
-  { className: "border border-width:4 border-color:teal-500 border-style:hidden", value: "hidden" },
-  { className: "border border-width:4 border-color:teal-500 border-style:none", value: "none" },
+  { className: "border-width:1 border-style:solid border-color:pink-500", value: "solid" },
+  { className: "border-width:1 border-style:dashed border-color:pink-500", value: "dashed" },
+  { className: "border-width:1 border-style:dotted border-color:pink-500", value: "dotted" },
+  { className: "border-width:4 border-style:double border-color:pink-500", value: "double" },
+  { className: "border-width:4 border-color:teal-500 border-style:groove", value: "groove" },
+  { className: "border-width:4 border-color:teal-500 border-style:ridge", value: "ridge" },
+  { className: "border-width:4 border-color:teal-500 border-style:inset", value: "inset" },
+  { className: "border-width:4 border-color:teal-500 border-style:outset", value: "outset" },
+  { className: "border-width:4 border-color:teal-500 border-style:hidden", value: "hidden" },
+  { className: "border-width:4 border-color:teal-500 border-style:none", value: "none" },
 ] as const;
 const outlineStyleSamples = [
-  { className: "outline outline-style:auto outline-color:pink-500 outline-width:2", value: "auto" },
-  { className: "outline outline-style:solid outline-color:pink-500 outline-width:2", value: "solid" },
-  { className: "outline outline-style:dashed outline-color:pink-500 outline-width:2", value: "dashed" },
-  { className: "outline outline-style:dotted outline-color:pink-500 outline-width:2", value: "dotted" },
-  { className: "outline outline-style:double outline-color:pink-500 outline-width:4", value: "double" },
-  { className: "outline outline-style:groove outline-color:pink-500 outline-width:4", value: "groove" },
-  { className: "outline outline-style:ridge outline-color:pink-500 outline-width:4", value: "ridge" },
-  { className: "outline outline-style:inset outline-color:pink-500 outline-width:4", value: "inset" },
-  { className: "outline outline-style:outset outline-color:pink-500 outline-width:4", value: "outset" },
-  { className: "outline outline-style:none outline-color:pink-500 outline-width:2", value: "none" },
+  { className: "outline-style:auto outline-color:pink-500 outline-width:2", value: "auto" },
+  { className: "outline-style:solid outline-color:pink-500 outline-width:2", value: "solid" },
+  { className: "outline-style:dashed outline-color:pink-500 outline-width:2", value: "dashed" },
+  { className: "outline-style:dotted outline-color:pink-500 outline-width:2", value: "dotted" },
+  { className: "outline-style:double outline-color:pink-500 outline-width:4", value: "double" },
+  { className: "outline-style:groove outline-color:pink-500 outline-width:4", value: "groove" },
+  { className: "outline-style:ridge outline-color:pink-500 outline-width:4", value: "ridge" },
+  { className: "outline-style:inset outline-color:pink-500 outline-width:4", value: "inset" },
+  { className: "outline-style:outset outline-color:pink-500 outline-width:4", value: "outset" },
+  { className: "outline-style:none outline-color:pink-500 outline-width:2", value: "none" },
 ] as const;
 
 type BorderSample = {
@@ -147,18 +147,16 @@ function borderWidthGuidance(value: string, className: string) {
   const target = borderTarget(className, "-width");
   const supportedForm = supportedFormGuidance("border-width", value, `border width for ${target}`);
   if (supportedForm) return supportedForm;
-  if (!className.includes(":")) return `Bare shorthand: turns on a 1px solid border on ${target}.`;
   if (value === "0") return `Removes the visible border width from ${target}.`;
   if (value.endsWith("x")) return `Uses the ${value} spacing theme token for border width on ${target}.`;
   const width = value === "px" ? "1px" : `${value}px`;
-  return `Sets ${target} border width to ${width}; pair it with border or border-style so the line is visible.`;
+  return `Sets ${target} border width to ${width}; pair it with border-style so the line is visible.`;
 }
 
-function outlineWidthGuidance(value: string, className: string) {
-  if (!className.includes(":")) return "Bare shorthand: turns on a 1px solid outline around the element.";
+function outlineWidthGuidance(value: string) {
   if (value === "0") return "Removes the visible outline width.";
   const width = value === "px" ? "1px" : `${value}px`;
-  return `Sets the outline width to ${width}; pair it with outline or outline-style so the outline is visible.`;
+  return `Sets the outline width to ${width}; pair it with outline-style so the outline is visible.`;
 }
 
 function outlineOffsetGuidance(value: string) {
@@ -594,15 +592,15 @@ function borderRepeatGuidance(value: string) {
 }
 
 function borderGuidance(property: string, value: string, className: string) {
-  if (property === "border") return `Bare shorthand: turns on a 1px solid border on ${borderTarget(className, "-width")}.`;
+  if (property === "border") return supportedFormGuidance(property, value, "complete border shorthand");
   if (property === "border-width") return borderWidthGuidance(value, className);
   if (property === "border-color") return colorGuidance(property, `border color on ${borderTarget(className, "-color")}`, value);
   if (property === "border-radius") return borderRadiusGuidance(value, className);
   if (property === "corner-shape") return cornerShapeGuidance(value, className);
   if (property === "corner") return cornerShorthandGuidance(value, className);
   if (property === "border-shape") return borderShapeGuidance(value);
-  if (property === "outline") return "Bare shorthand: turns on a 1px solid outline around the element without changing layout size.";
-  if (property === "outline-width") return outlineWidthGuidance(value, className);
+  if (property === "outline") return supportedFormGuidance(property, value, "complete outline shorthand");
+  if (property === "outline-width") return outlineWidthGuidance(value);
   if (property === "outline-color") return colorGuidance(property, "outline color", value);
   if (property === "outline-offset") return outlineOffsetGuidance(value);
   if (property === "divide-width") return divideWidthGuidance(value, className);
@@ -766,7 +764,7 @@ function BorderColorTokenReference() {
   return <TokenReferenceGroups anchorPrefix="border-color" groupDataAttribute="data-family" groups={groups} title={tokenReferenceTitles.themeTokens} />;
 }
 
-const borderColorExampleBaseClassName = "border border-width:4 border-style:solid";
+const borderColorExampleBaseClassName = "border-width:4 border-style:solid";
 const borderColorSourceHint = "border-color:black border-color:white border-t-color:pink-500 border-a-color:teal-500";
 
 function borderColorSample(className: string, children?: ReactNode, sampleExtraClassName = ""): BorderSample {
@@ -868,7 +866,7 @@ function BorderRepeatTokenReference() {
 
 const borderRepeatSourceUrl = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="90" height="90" viewBox="0 0 90 90"><path fill="#0f766e" d="M0 0h30v30H0z"/><path fill="#0f172a" d="M30 0h30v30H30z"/><circle fill="#fff" cx="45" cy="15" r="6"/><path fill="#ec4899" d="M60 0h30v30H60z"/><path fill="#0f172a" d="M60 30h30v30H60z"/><path fill="#fff" d="m75 36 7 9-7 9-7-9z"/><path fill="#7c3aed" d="M60 60h30v30H60z"/><path fill="#0f172a" d="M30 60h30v30H30z"/><path fill="#fff" d="M36 69h18v12H36z"/><path fill="#0891b2" d="M0 60h30v30H0z"/><path fill="#0f172a" d="M0 30h30v30H0z"/><path fill="#fff" d="m6 45 9-7 9 7-9 7z"/></svg>')}`;
 const borderRepeatAssetStyle = { borderImageSource: `url("${borderRepeatSourceUrl}")` } as const;
-const borderRepeatFixtureClassName = "box-sizing:border w:[220px] h:[96px] d:grid place-items:center border-width:14 border-style:solid border-image-slice:30";
+const borderRepeatFixtureClassName = "box-sizing:border-box w:[220px] h:[96px] d:grid place-items:center border-width:14 border-style:solid border-image-slice:30";
 const borderRepeatSamples = [
   { className: "border-repeat:stretch", sampleClassName: "border-repeat:stretch", children: "stretch" },
   { className: "border-repeat:repeat", sampleClassName: "border-repeat:repeat", children: "repeat" },
@@ -912,24 +910,39 @@ function borderSample(className: string, children?: ReactNode, style?: CSSProper
 
 const borderExampleGroups: readonly CoreExampleGroup<BorderSample>[] = [
   {
-    title: "Default border",
-    note: "The bare border form turns on the project default: 1px solid var(--color-border) on every edge.",
-    samples: [borderSample("border", "default"), borderSample("border border-color:current", "current")],
+    title: "Explicit border",
+    note: "Width, style, and color are explicit, so the class states the complete visual result.",
+    samples: [borderSample("border-width:1 border-style:solid border-color:border", "theme border"), borderSample("border-width:1 border-style:solid border-color:current", "current")],
   },
   {
     title: "Axis pairs",
     note: "border-x/y target physical left/right and top/bottom pairs; border-a/c target logical inline/block axes.",
-    samples: [borderSample("border-x border-color:teal-500", "physical x"), borderSample("border-y border-color:blue-500", "physical y"), borderSample("border-a border-color:jade-500", "inline"), borderSample("border-c border-color:pink-500", "block")],
+    samples: [
+      borderSample("border-x-width:1 border-x-style:solid border-color:teal-500", "physical x"),
+      borderSample("border-y-width:1 border-y-style:solid border-color:blue-500", "physical y"),
+      borderSample("border-a-width:1 border-a-style:solid border-color:jade-500", "inline"),
+      borderSample("border-c-width:1 border-c-style:solid border-color:pink-500", "block"),
+    ],
   },
   {
     title: "Physical sides",
     note: "t, r, b, and l target physical top, right, bottom, and left edges for fixed-direction layouts.",
-    samples: [borderSample("border-t border-color:pink-500", "top"), borderSample("border-r border-color:pink-500", "right"), borderSample("border-b border-color:pink-500", "bottom"), borderSample("border-l border-color:pink-500", "left")],
+    samples: [
+      borderSample("border-t-width:1 border-t-style:solid border-color:pink-500", "top"),
+      borderSample("border-r-width:1 border-r-style:solid border-color:pink-500", "right"),
+      borderSample("border-b-width:1 border-b-style:solid border-color:pink-500", "bottom"),
+      borderSample("border-l-width:1 border-l-style:solid border-color:pink-500", "left"),
+    ],
   },
   {
     title: "Logical sides",
     note: "s, e, u, and n target inline-start, inline-end, block-start, and block-end edges.",
-    samples: [borderSample("border-s border-color:jade-500", "inline start"), borderSample("border-e border-color:jade-500", "inline end"), borderSample("border-u border-color:jade-500", "block start"), borderSample("border-n border-color:jade-500", "block end")],
+    samples: [
+      borderSample("border-s-width:1 border-s-style:solid border-color:jade-500", "inline start"),
+      borderSample("border-e-width:1 border-e-style:solid border-color:jade-500", "inline end"),
+      borderSample("border-u-width:1 border-u-style:solid border-color:jade-500", "block start"),
+      borderSample("border-n-width:1 border-n-style:solid border-color:jade-500", "block end"),
+    ],
   },
   {
     title: "Supported value forms",
@@ -937,28 +950,33 @@ const borderExampleGroups: readonly CoreExampleGroup<BorderSample>[] = [
     samples: [borderSample("border:[2px_solid_#0f766e]", "shorthand"), borderSample("border:$panelBorder|2px_solid_#0f766e", "fallback")],
   },
 ];
-const borderExamplesNote = "Each example focuses on one border authoring form: default border, axis pairs, physical sides, logical sides, and complete shorthand values.";
-const borderReferenceNote = "Bare border shorthands, complete border shorthand forms, directional border forms, and global keywords. Open when you need the full generated surface.";
+const borderExamplesNote = "Each example focuses on one explicit border authoring form: longhand composition, axis pairs, physical sides, logical sides, and complete shorthand values.";
+const borderReferenceNote = "Complete border shorthand forms, directional border forms, and global keywords. Open when you need the full generated surface.";
 
 function BorderExamplesSection() {
-  return <CoreExampleGroups groups={borderExampleGroups} listAttribute="data-border-example-list" renderSamples={(group) => <BorderSamples samples={group.samples} />} rowAttribute="data-border-example-row" sourceHint="border:[2px_solid_#0f766e] border-x border-a border-color:teal-500" />;
+  return <CoreExampleGroups groups={borderExampleGroups} listAttribute="data-border-example-list" renderSamples={(group) => <BorderSamples samples={group.samples} />} rowAttribute="data-border-example-row" sourceHint="border:[2px_solid_#0f766e] border-x-width:1 border-a-style:solid border-color:teal-500" />;
 }
 
 const borderWidthExampleGroups: readonly CoreExampleGroup<BorderSample>[] = [
   {
     title: "Scale widths",
-    note: "Numeric widths map to pixel values; combine them with bare border to keep the default style and color.",
-    samples: [borderSample("border border-width:1", "1px"), borderSample("border border-width:4", "4px")],
+    note: "Numeric widths map to pixel values; style and color remain explicit.",
+    samples: [borderSample("border-width:1 border-style:solid border-color:border", "1px"), borderSample("border-width:4 border-style:solid border-color:border", "4px")],
   },
   {
     title: "Directional widths",
-    note: "Physical and logical edge prefixes change one side or axis while the bare border keeps the remaining edges visible.",
-    samples: [borderSample("border border-t-width:3 border-color:blue-500", "top"), borderSample("border border-x-width:3 border-color:pink-500", "physical x"), borderSample("border border-a-width:3 border-color:teal-500", "inline"), borderSample("border border-u-width:3 border-color:jade-500", "block start")],
+    note: "Physical and logical edge prefixes change one side or axis while style and color remain explicit.",
+    samples: [
+      borderSample("border-t-width:3 border-t-style:solid border-color:blue-500", "top"),
+      borderSample("border-x-width:3 border-x-style:solid border-color:pink-500", "physical x"),
+      borderSample("border-a-width:3 border-a-style:solid border-color:teal-500", "inline"),
+      borderSample("border-u-width:3 border-u-style:solid border-color:jade-500", "block start"),
+    ],
   },
   {
     title: "Supported value forms",
     note: "Use bracket syntax or CSS variables with fallbacks when the width is not part of the numeric scale.",
-    samples: [borderSample("border border-width:[3px]", "3px"), borderSample("border border-width:$lineWidth|3px", "variable")],
+    samples: [borderSample("border-width:[3px] border-style:solid border-color:border", "3px"), borderSample("border-width:$lineWidth|3px border-style:solid border-color:border", "variable")],
   },
 ];
 const borderWidthExamplesNote = "Each example focuses on one border-width authoring form: numeric scale, directional width prefixes, and supported value forms.";
@@ -971,7 +989,7 @@ function BorderWidthExamplesSection() {
 const borderStyleExampleGroups: readonly CoreExampleGroup<BorderSample>[] = [
   {
     title: "Line style keywords",
-    note: "Border style uses the CSS line-style vocabulary. The bare border supplies width so each style can be inspected.",
+    note: "Border style uses the CSS line-style vocabulary. Each sample supplies an explicit width and color.",
     samples: borderStyleSamples.slice(0, 4).map((sample) => borderSample(sample.className, sample.value)),
   },
   {
@@ -982,7 +1000,7 @@ const borderStyleExampleGroups: readonly CoreExampleGroup<BorderSample>[] = [
   {
     title: "Supported value forms",
     note: "Use bracket syntax or a CSS variable when the border style value is authored outside the static keyword set.",
-    samples: [borderSample("border border-style:[dashed] border-color:pink-500", "bracket"), borderSample("border border-style:$lineStyle|dotted border-color:pink-500", "fallback")],
+    samples: [borderSample("border-width:1 border-style:[dashed] border-color:pink-500", "bracket"), borderSample("border-width:1 border-style:$lineStyle|dotted border-color:pink-500", "fallback")],
   },
 ];
 const borderStyleExamplesNote = "Each example focuses on one border-style authoring form: line keywords, dimensional keywords, and supported value forms.";
@@ -997,7 +1015,13 @@ function BorderStyleExamplesSection() {
 
 export function BorderDemo() {
   return (
-    <DemoCanvasWithReference title="border" intro="Bare border turns on a 1px solid border. Direction prefixes choose the full box, physical pairs, logical axes, physical sides, or logical sides." examplesNote={borderExamplesNote} reference={<BorderTokenReference />} referenceNote={borderReferenceNote}>
+    <DemoCanvasWithReference
+      title="border"
+      intro="Use explicit longhands or a complete bracket/variable shorthand. Direction prefixes choose the full box, physical pairs, logical axes, physical sides, or logical sides."
+      examplesNote={borderExamplesNote}
+      reference={<BorderTokenReference />}
+      referenceNote={borderReferenceNote}
+    >
       <BorderExamplesSection />
     </DemoCanvasWithReference>
   );
@@ -1005,7 +1029,7 @@ export function BorderDemo() {
 
 export function BorderWidthDemo() {
   return (
-    <DemoCanvasWithReference title="border-width" intro="Border width changes line thickness. Pair it with bare border when the example needs a visible default style and color." examplesNote={borderWidthExamplesNote} reference={<BorderWidthTokenReference />} referenceNote={borderWidthReferenceNote}>
+    <DemoCanvasWithReference title="border-width" intro="Border width changes line thickness. Pair it with explicit border-style and border-color values when the line must be visible." examplesNote={borderWidthExamplesNote} reference={<BorderWidthTokenReference />} referenceNote={borderWidthReferenceNote}>
       <BorderWidthExamplesSection />
     </DemoCanvasWithReference>
   );
@@ -1209,25 +1233,25 @@ function outlineSample(className: string, children?: ReactNode): BorderSample {
   return {
     children: children ?? tokenValueFromClassName(className),
     className,
-    sampleClassName: `${className} ${outlineBoxClassName}`,
+    sampleClassName: `outline-width:1 outline-style:solid outline-color:border ${className} ${outlineBoxClassName}`,
   };
 }
 
 const outlineExampleGroups: readonly CoreExampleGroup<BorderSample>[] = [
   {
-    title: "Default outline",
-    note: "The bare outline form turns on the project default: 1px solid var(--color-border), painted outside the border box.",
-    samples: [outlineSample("outline", "default"), outlineSample("outline outline-color:current", "current")],
+    title: "Explicit outline",
+    note: "Width, style, and color are explicit, so the class states the complete visual result.",
+    samples: [outlineSample("outline-width:1 outline-style:solid outline-color:border", "theme outline"), outlineSample("outline-width:1 outline-style:solid outline-color:current", "current")],
   },
   {
     title: "Longhand composition",
-    note: "Start with bare outline, then layer width, style, and color longhands when only one part needs to change.",
-    samples: [outlineSample("outline outline-width:3 outline-color:teal-500", "width + color"), outlineSample("outline outline-style:dashed outline-color:pink-500", "style + color")],
+    note: "Compose width, style, and color longhands when only one part needs to change.",
+    samples: [outlineSample("outline-style:solid outline-width:3 outline-color:teal-500", "width + color"), outlineSample("outline-width:1 outline-style:dashed outline-color:pink-500", "style + color")],
   },
   {
     title: "Offset outside the border",
     note: "outline-offset moves the painted ring away from the border edge without changing the element's layout size.",
-    samples: [outlineSample("outline outline-offset:0", "tight"), outlineSample("outline outline-offset:4", "4px gap")],
+    samples: [outlineSample("outline-offset:0", "tight"), outlineSample("outline-offset:4", "4px gap")],
   },
   {
     title: "Supported value forms",
@@ -1235,8 +1259,8 @@ const outlineExampleGroups: readonly CoreExampleGroup<BorderSample>[] = [
     samples: [outlineSample("outline:[2px_solid_#0f766e]", "shorthand"), outlineSample("outline:$focusOutline|2px_solid_#0f766e", "fallback")],
   },
 ];
-const outlineExamplesNote = "Each example focuses on one outline authoring form: default outline, longhand composition, offset spacing, and complete shorthand values.";
-const outlineReferenceNote = "Bare outline, complete outline shorthand forms, and global keywords. Open when you need the full generated surface.";
+const outlineExamplesNote = "Each example focuses on one explicit outline authoring form: longhand composition, offset spacing, and complete shorthand values.";
+const outlineReferenceNote = "Complete outline shorthand forms and global keywords. Open when you need the full generated surface.";
 
 function OutlineExamplesSection() {
   return <CoreExampleGroups groups={outlineExampleGroups} listAttribute="data-outline-example-list" renderSamples={(group) => <BorderSamples samples={group.samples} />} rowAttribute="data-outline-example-row" sourceHint="outline:[2px_solid_red] outline-color:teal-500 outline-offset:4" />;
@@ -1245,18 +1269,18 @@ function OutlineExamplesSection() {
 const outlineWidthExampleGroups: readonly CoreExampleGroup<BorderSample>[] = [
   {
     title: "Scale widths",
-    note: "Numeric widths map to pixel values; combine them with bare outline to keep the default style and color.",
-    samples: [outlineSample("outline outline-width:1", "1px"), outlineSample("outline outline-width:4", "4px")],
+    note: "Numeric widths map to pixel values; style and color remain explicit.",
+    samples: [outlineSample("outline-style:solid outline-width:1", "1px"), outlineSample("outline-style:solid outline-width:4", "4px")],
   },
   {
     title: "CSS keywords",
     note: "thin, medium, and thick pass through as CSS outline-width keywords.",
-    samples: [outlineSample("outline outline-width:thin", "thin"), outlineSample("outline outline-width:thick", "thick")],
+    samples: [outlineSample("outline-style:solid outline-width:thin", "thin"), outlineSample("outline-style:solid outline-width:thick", "thick")],
   },
   {
     title: "Supported value forms",
     note: "Use bracket syntax or CSS variables with fallbacks when the width is not part of the numeric scale.",
-    samples: [outlineSample("outline outline-width:[3px]", "3px"), outlineSample("outline outline-width:$outlineWidth|3px", "variable")],
+    samples: [outlineSample("outline-style:solid outline-width:[3px]", "3px"), outlineSample("outline-style:solid outline-width:$outlineWidth|3px", "variable")],
   },
 ];
 const outlineWidthExamplesNote = "Each example focuses on one outline-width authoring form: numeric scale, CSS keywords, and supported value forms.";
@@ -1280,7 +1304,7 @@ const outlineStyleExampleGroups: readonly CoreExampleGroup<BorderSample>[] = [
   {
     title: "Supported value forms",
     note: "Use bracket syntax or a CSS variable when the outline style value is authored outside the static keyword set.",
-    samples: [outlineSample("outline outline-style:[dashed] outline-color:pink-500 outline-width:2", "bracket"), outlineSample("outline outline-style:$lineStyle|dotted outline-color:pink-500 outline-width:2", "fallback")],
+    samples: [outlineSample("outline-style:[dashed] outline-color:pink-500 outline-width:2", "bracket"), outlineSample("outline-style:$lineStyle|dotted outline-color:pink-500 outline-width:2", "fallback")],
   },
 ];
 const outlineStyleExamplesNote = "Each example focuses on one outline-style authoring form: line keywords, dimensional keywords, and supported value forms.";
@@ -1294,17 +1318,17 @@ const outlineColorExampleGroups: readonly CoreExampleGroup<BorderSample>[] = [
   {
     title: "Theme palette",
     note: "Use palette tokens for stable outline colors that follow TeaCSS theme variables.",
-    samples: [outlineSample("outline outline-color:pink-500", "pink"), outlineSample("outline outline-color:teal-500", "teal")],
+    samples: [outlineSample("outline-color:pink-500", "pink"), outlineSample("outline-color:teal-500", "teal")],
   },
   {
     title: "Opacity and currentColor",
     note: "Add /NN for alpha, or use current when the outline should follow the element text color.",
-    samples: [outlineSample("outline outline-color:red-800/50 outline-width:3", "50% alpha"), outlineSample("outline outline-color:current", "current")],
+    samples: [outlineSample("outline-color:red-800/50 outline-width:3", "50% alpha"), outlineSample("outline-color:current", "current")],
   },
   {
     title: "Supported value forms",
     note: "Raw CSS color keywords, bracketed arbitrary colors, and value-side variables cover non-palette outline colors.",
-    samples: [outlineSample("outline outline-color:red", "named"), outlineSample("outline outline-color:[#abc]", "arbitrary"), outlineSample("outline outline-color:$ring|#0f766e", "fallback")],
+    samples: [outlineSample("outline-color:red", "named"), outlineSample("outline-color:[#abc]", "arbitrary"), outlineSample("outline-color:$ring|#0f766e", "fallback")],
   },
 ];
 const outlineColorExamplesNote = "Each example focuses on one outline-color authoring form: theme palette, opacity/currentColor, CSS keywords, arbitrary colors, and variables.";
@@ -1318,12 +1342,12 @@ const outlineOffsetExampleGroups: readonly CoreExampleGroup<BorderSample>[] = [
   {
     title: "Scale offsets",
     note: "Numeric offsets move the outline away from the border edge without changing the element layout box.",
-    samples: [outlineSample("outline outline-offset:0", "0"), outlineSample("outline outline-offset:2", "2px"), outlineSample("outline outline-offset:4", "4px")],
+    samples: [outlineSample("outline-offset:0", "0"), outlineSample("outline-offset:2", "2px"), outlineSample("outline-offset:4", "4px")],
   },
   {
     title: "Supported value forms",
     note: "Use bracket syntax or CSS variables with fallbacks when the offset is not part of the numeric scale.",
-    samples: [outlineSample("outline outline-offset:[10px]", "10px"), outlineSample("outline outline-offset:$offset|6px", "variable")],
+    samples: [outlineSample("outline-offset:[10px]", "10px"), outlineSample("outline-offset:$offset|6px", "variable")],
   },
 ];
 const outlineOffsetExamplesNote = "Each example focuses on one outline-offset authoring form: numeric scale and supported value forms.";
@@ -1429,7 +1453,7 @@ export function DivideColorDemo() {
 
 export function OutlineDemo() {
   return (
-    <DemoCanvasWithReference title="outline" intro="Bare outline turns on a 1px solid outline. Unlike border, outline draws outside the box and does not take layout space." examplesNote={outlineExamplesNote} reference={<OutlineTokenReference />} referenceNote={outlineReferenceNote}>
+    <DemoCanvasWithReference title="outline" intro="Use explicit longhands or a complete bracket/variable shorthand. Outline draws outside the box and does not take layout space." examplesNote={outlineExamplesNote} reference={<OutlineTokenReference />} referenceNote={outlineReferenceNote}>
       <OutlineExamplesSection />
     </DemoCanvasWithReference>
   );

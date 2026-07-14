@@ -19,7 +19,7 @@ function overlapProbe(prefix: string): string {
 
   const exact: Record<string, string> = {
     d: "d:block",
-    "box-sizing": "box-sizing:border",
+    "box-sizing": "box-sizing:border-box",
     position: "position:relative",
     vis: "vis:hidden",
     flex: "flex:1",
@@ -52,9 +52,7 @@ function overlapProbe(prefix: string): string {
     "rule-vis": "rule-vis:between",
     "rule-column-vis": "rule-column-vis:between",
     "rule-row-vis": "rule-row-vis:between",
-    "grid-template-columns": "grid-template-columns:3",
     "grid-rows": "grid-rows:2",
-    "grid-template-rows": "grid-template-rows:2",
     "grid-column": "grid-column:2",
     "grid-column-span": "grid-column-span:2",
     "grid-column-start": "grid-column-start:2",
@@ -538,7 +536,7 @@ describe("pre-bound cn (preset-standard/merge)", () => {
     expect(cn("p:4 d:flex", "p:8")).toBe("d:flex p:8");
     expect(cn("p:4", "p-x:8")).toBe("p:4 p-x:8");
     expect(cn("d:flex", "d:none")).toBe("d:none");
-    expect(cn("border-box", "box-sizing:content")).toBe("box-sizing:content");
+    expect(cn("box-sizing:border-box", "box-sizing:content-box")).toBe("box-sizing:content-box");
     expect(cn("{p:4;m:2}@hover", "p:8@hover")).toBe("m:2@hover p:8@hover");
   });
 

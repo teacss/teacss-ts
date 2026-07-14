@@ -44,23 +44,17 @@ describe("visibility", () => {
 });
 
 describe("box-sizing", () => {
-  assertRule("box-sizing:border", ".box-sizing\\:border{box-sizing:border-box;}");
-  assertRule("box-sizing:content", ".box-sizing\\:content{box-sizing:content-box;}");
+  assertRule("box-sizing:border", "");
+  assertRule("box-sizing:content", "");
   assertRule("box-sizing:border-box", ".box-sizing\\:border-box{box-sizing:border-box;}");
   assertRule("box-sizing:content-box", ".box-sizing\\:content-box{box-sizing:content-box;}");
   assertRule("box-sizing:inherit", ".box-sizing\\:inherit{box-sizing:inherit;}");
   assertRule("box-sizing:foo", "");
 
-  assertRule("border-box", ".border-box{box-sizing:border-box;}");
-  assertRule("content-box", ".content-box{box-sizing:content-box;}");
+  assertRule("border-box", "");
+  assertRule("content-box", "");
 
-  assertMerge(["box-sizing:border", "box-sizing:content"], "box-sizing:content");
-  assertMerge(["border-box", "content-box"], "content-box");
-  assertMerge(["border-box", "box-sizing:content"], "box-sizing:content");
-  assertMerge(["box-sizing:border", "content-box"], "content-box");
-  assertMerge(["border-box!", "content-box"], "border-box!");
-  assertMerge(["border-box@hover", "content-box"], "border-box@hover content-box");
-  assertMerge(["border-box@hover", "content-box@hover"], "content-box@hover");
+  assertMerge(["box-sizing:border-box", "box-sizing:content-box"], "box-sizing:content-box");
 });
 
 describe("position", () => {
@@ -112,8 +106,8 @@ describe("float", () => {
   assertRule("float:left", ".float\\:left{float:left;}");
   assertRule("float:right", ".float\\:right{float:right;}");
   assertRule("float:none", ".float\\:none{float:none;}");
-  assertRule("float:start", ".float\\:start{float:inline-start;}");
-  assertRule("float:end", ".float\\:end{float:inline-end;}");
+  assertRule("float:start", "");
+  assertRule("float:end", "");
   assertRule("float:inline-start", ".float\\:inline-start{float:inline-start;}");
   assertRule("float:inline-end", ".float\\:inline-end{float:inline-end;}");
   assertRule("float:inherit", ".float\\:inherit{float:inherit;}");
@@ -125,8 +119,8 @@ describe("clear", () => {
   assertRule("clear:left", ".clear\\:left{clear:left;}");
   assertRule("clear:right", ".clear\\:right{clear:right;}");
   assertRule("clear:none", ".clear\\:none{clear:none;}");
-  assertRule("clear:start", ".clear\\:start{clear:inline-start;}");
-  assertRule("clear:end", ".clear\\:end{clear:inline-end;}");
+  assertRule("clear:start", "");
+  assertRule("clear:end", "");
   assertRule("clear:inline-start", ".clear\\:inline-start{clear:inline-start;}");
   assertRule("clear:inline-end", ".clear\\:inline-end{clear:inline-end;}");
   assertRule("clear:inherit", ".clear\\:inherit{clear:inherit;}");
@@ -193,10 +187,10 @@ describe("position-visibility", () => {
   assertRule("position-vis:[ANCHOR-VALID_NO-OVERFLOW]", ".position-vis\\:\\[ANCHOR-VALID_NO-OVERFLOW\\]{position-visibility:ANCHOR-VALID NO-OVERFLOW;}");
   assertRule("position-vis:[ALWAYS]", ".position-vis\\:\\[ALWAYS\\]{position-visibility:ALWAYS;}");
   assertRule("position-vis:[VAR(--vis)]", ".position-vis\\:\\[VAR\\(--vis\\)\\]{position-visibility:VAR(--vis);}");
-  assertRule("position-vis:anchors-valid", ".position-vis\\:anchors-valid{position-visibility:anchor-valid;}");
-  assertRule("position-vis:anchors-visible", ".position-vis\\:anchors-visible{position-visibility:anchor-visible;}");
-  assertRule("position-vis:[anchors-valid_no-overflow]", ".position-vis\\:\\[anchors-valid_no-overflow\\]{position-visibility:anchor-valid no-overflow;}");
-  assertRule("position-vis:[anchors-visible_no-overflow]", ".position-vis\\:\\[anchors-visible_no-overflow\\]{position-visibility:anchor-visible no-overflow;}");
+  assertRule("position-vis:anchors-valid", "");
+  assertRule("position-vis:anchors-visible", "");
+  assertRule("position-vis:[anchors-valid_no-overflow]", "");
+  assertRule("position-vis:[anchors-visible_no-overflow]", "");
   assertRule("position-vis:[anchors-valid_anchor-valid]", "");
   assertRule("position-vis:[anchor-valid_anchor-valid]", "");
   assertRule("position-vis:$vis", ".position-vis\\:\\$vis{position-visibility:var(--vis);}");

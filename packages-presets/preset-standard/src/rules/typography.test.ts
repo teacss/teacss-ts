@@ -51,7 +51,7 @@ describe("CSS Line Grid properties", () => {
 });
 
 describe("CSS Rhythm properties", () => {
-  assertPrimitives("block-step", ".block-step{block-step:1lh;}");
+  assertPrimitives("block-step", "");
   assertUtilities("block-step", "");
 
   assertRule("block-step-size:none", ".block-step-size\\:none{block-step-size:none;}");
