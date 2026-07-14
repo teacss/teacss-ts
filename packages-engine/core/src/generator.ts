@@ -271,17 +271,20 @@ class TeacssGeneratorInternal<Theme extends object = object> {
   generate(input: string | Set<string> | CountableSet<string> | string[], options?: GenerateOptions<false>): Promise<GenerateResult<Set<string>>>;
   generate(input: string | Set<string> | CountableSet<string> | string[], options?: GenerateOptions<true>): Promise<GenerateResult<Map<string, ExtendedTokenInfo<Theme>>>>;
   async generate(input: string | Set<string> | CountableSet<string> | string[], options: GenerateOptions<boolean> = {}): Promise<GenerateResult<unknown>> {
+    const config = this.config;
+    const retry = () => (options.extendedInfo ? this.generate(input, options as GenerateOptions<true>) : this.generate(input, options as GenerateOptions<false>));
     const { id, scope, preflights = true, safelist = true, minify = false, extendedInfo = false } = options;
 
     const tokens: Set<string> | CountableSet<string> = isString(input) ? await this.applyExtractors(input, id, extendedInfo ? new CountableSet<string>() : new Set<string>()) : Array.isArray(input) ? new Set<string>(input) : isCountableSet(input) ? copyCountableSet(input) : new Set(input);
+    if (this.config !== config) return retry();
 
     if (safelist) {
       const safelistContext: SafeListContext<Theme> = {
         generator: this,
-        theme: this.config.theme,
+        theme: config.theme,
       };
 
-      this.config.safelist
+      config.safelist
         .flatMap((s) => (typeof s === "function" ? s(safelistContext) : s))
         .forEach((s) => {
           // We don't want to increment count if token is already in the set
@@ -323,6 +326,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     });
 
     await Promise.all(tokenPromises);
+    if (this.config !== config) return retry();
 
     await (async () => {
       if (!preflights) return;
@@ -330,11 +334,11 @@ class TeacssGeneratorInternal<Theme extends object = object> {
       const preflightContext: PreflightContext<Theme> = {
         generator: this,
         generated: Array.from(sheet.values()).flat(),
-        theme: this.config.theme,
+        theme: config.theme,
       };
 
       const preflightLayerSet = new Set<string>([]);
-      this.config.preflights.forEach(({ layer = LAYER_PREFLIGHTS }) => {
+      config.preflights.forEach(({ layer = LAYER_PREFLIGHTS }) => {
         layerSet.add(layer);
         preflightLayerSet.add(layer);
       });
@@ -342,18 +346,20 @@ class TeacssGeneratorInternal<Theme extends object = object> {
       preflightsMap = Object.fromEntries(
         await Promise.all(
           Array.from(preflightLayerSet).map(async (layer) => {
-            const preflights = await Promise.all(this.config.preflights.filter((i) => (i.layer || LAYER_PREFLIGHTS) === layer).map(async (i) => await i.getCSS(preflightContext)));
+            const preflights = await Promise.all(config.preflights.filter((i) => (i.layer || LAYER_PREFLIGHTS) === layer).map(async (i) => await i.getCSS(preflightContext)));
             const css = preflights.filter(Boolean).join(nl);
             return [layer, css];
           }),
         ),
       );
     })();
+    if (this.config !== config) return retry();
 
-    const sortLayers = (layers: string[]) => this.config.sortLayers(layers.sort((a, b) => (this.config.layers[a] ?? 0) - (this.config.layers[b] ?? 0) || a.localeCompare(b)));
+    const parentOrders = new Map(this.parentOrders);
+    const sortLayers = (layers: string[]) => config.sortLayers(layers.sort((a, b) => (config.layers[a] ?? 0) - (config.layers[b] ?? 0) || a.localeCompare(b)));
     const layers = sortLayers(Array.from(layerSet));
     const layerCache: Record<string, string> = {};
-    const outputCssLayers = this.config.outputToCssLayers;
+    const outputCssLayers = config.outputToCssLayers;
     const getLayerAlias = (layer: string) => {
       let alias: string | undefined | null = layer;
       if (typeof outputCssLayers === "object") {
@@ -366,7 +372,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
       if (layerCache[layer]) return layerCache[layer];
 
       let css = Array.from(sheet)
-        .sort((a, b) => compareParents(this.parentOrders, a[0] || "", b[0] || ""))
+        .sort((a, b) => compareParents(parentOrders, a[0] || "", b[0] || ""))
         .map(([parent, items]) => {
           const size = items.length;
           const sorted: PreparedRule[] = items
@@ -389,7 +395,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
           const ruleLines = sorted
             .reverse()
             .map(([selectorSortPair, body, noMerge], idx) => {
-              if (!noMerge && this.config.mergeSelectors) {
+              if (!noMerge && config.mergeSelectors) {
                 // search for rules that has exact same body, and merge them
                 for (let i = idx + 1; i < size; i++) {
                   const current = sorted[i];
@@ -446,7 +452,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
       if (outputCssLayers) {
         let layerNames = layers;
         if (typeof outputCssLayers === "object" && outputCssLayers.allLayers) {
-          layerNames = sortLayers(Object.keys(this.config.layers));
+          layerNames = sortLayers(Object.keys(config.layers));
         }
         if (layerNames.length > 0) css.unshift(`@layer ${layerNames.map(getLayerAlias).filter(notNull).join(", ")};`);
       }

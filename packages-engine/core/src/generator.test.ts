@@ -107,3 +107,80 @@ test("in-flight token parsing cannot restore results from an older config", asyn
   expect(generator.activatedRules.values().next().value?.[0]).toEqual("queued:state:value");
   expect(generator.parentOrders.size).toEqual(0);
 });
+
+test("generated results retain the config used to create them", async () => {
+  const firstRule: Rule = ["stable-a", { color: "red" }];
+  const secondRule: Rule = ["stable-b", { color: "red" }];
+  const generator = await createGenerator({ rules: [firstRule, secondRule] });
+  const expected = (await generator.generate(["stable-a", "stable-b"], { preflights: false })).css;
+  const delayed = await generator.generate(["stable-a", "stable-b"], { preflights: false });
+
+  await generator.setConfig({
+    mergeSelectors: false,
+    rules: [firstRule, secondRule],
+  });
+
+  expect(delayed.css).toEqual(expected);
+});
+
+test("generated results retain their resolved parent ordering", async () => {
+  const rule: Rule = ["stable", { color: "red" }];
+  const generator = await createGenerator({
+    rules: [rule],
+    variants: [
+      (matcher) =>
+        matcher.startsWith("first:")
+          ? {
+              matcher: matcher.slice("first:".length),
+              parent: ["@media z", 0],
+            }
+          : undefined,
+      (matcher) =>
+        matcher.startsWith("second:")
+          ? {
+              matcher: matcher.slice("second:".length),
+              parent: ["@media a", 1],
+            }
+          : undefined,
+    ],
+  });
+  const expected = (await generator.generate(["first:stable", "second:stable"], { preflights: false })).css;
+  const delayed = await generator.generate(["first:stable", "second:stable"], { preflights: false });
+
+  await generator.setConfig({ rules: [rule] });
+
+  expect(delayed.css).toEqual(expected);
+});
+
+test("generation retries when the config changes during an async phase", async () => {
+  let markStarted!: () => void;
+  let resume!: () => void;
+  const started = new Promise<void>((resolve) => {
+    markStarted = resolve;
+  });
+  const paused = new Promise<void>((resolve) => {
+    resume = resolve;
+  });
+  const generator = await createGenerator({
+    preflights: [
+      {
+        getCSS: async () => {
+          markStarted();
+          await paused;
+          return "";
+        },
+      },
+    ],
+    rules: [["changing", { color: "red" }]],
+  });
+
+  const pending = generator.generate(["changing"]);
+  await started;
+  await generator.setConfig({ rules: [["changing", { color: "blue" }]] });
+  resume();
+
+  const result = await pending;
+
+  expect(result.css.includes("color:blue;")).toEqual(true);
+  expect(result.css.includes("color:red;")).toEqual(false);
+});
