@@ -16,6 +16,27 @@ function cloneEntry<T extends Rule<any> | Shortcut<any>>(entry: T): T {
   return cloned as unknown as T;
 }
 
+function indexRules<Theme extends object>(rules: Rule<Theme>[]) {
+  const rulesStaticMap: ResolvedConfig<Theme>["rulesStaticMap"] = Object.create(null);
+  const rulesDynamic: DynamicRule<Theme>[] = [];
+
+  for (const [index, rule] of rules.entries()) {
+    const meta = rule[2] ?? (rule[2] = {});
+    meta.__index = index;
+
+    if (isStaticRule(rule)) {
+      const prefixes = toArray(meta.prefix ?? "");
+      prefixes.forEach((prefix) => {
+        rulesStaticMap[prefix + rule[0]] = rule;
+      });
+    } else {
+      rulesDynamic.unshift(rule);
+    }
+  }
+
+  return { rulesSize: rules.length, rulesDynamic, rulesStaticMap };
+}
+
 const resolvedPresets = new WeakSet<object>();
 
 /**
@@ -27,6 +48,9 @@ export async function resolvePreset<Theme extends object = object>(presetInput: 
   if (preset == null || typeof preset !== "object" || Array.isArray(preset)) {
     const received = preset === null ? "null" : Array.isArray(preset) ? "array" : typeof preset;
     throw new TypeError(`Invalid TeaCSS preset: expected an object, received ${received}.`);
+  }
+  if (typeof preset.name !== "string" || preset.name.trim() === "") {
+    throw new TypeError("Invalid TeaCSS preset: expected a non-empty string name.");
   }
 
   if (resolvedPresets.has(preset)) return preset;
@@ -121,7 +145,7 @@ function mergeContentOptions(optionsArray: ContentOptions[]): ContentOptions {
 }
 
 export async function resolveConfig<Theme extends object = object>(userConfig: UserConfig<Theme> = {}, defaults: UserConfigDefaults<Theme> = {}): Promise<ResolvedConfig<Theme>> {
-  const config = { ...defaults, ...userConfig } as UserConfigDefaults<Theme>;
+  const config = { ...defaults, ...userConfig } as UserConfig<Theme>;
   const rawPresets = uniqueBy((await Promise.all((config.presets || []).flatMap(toArray).flatMap(resolvePresets))).flat(), (a, b) => a.name === b.name);
 
   const sortedPresets = [...rawPresets.filter((p) => p.enforce === "pre"), ...rawPresets.filter((p) => !p.enforce), ...rawPresets.filter((p) => p.enforce === "post")];
@@ -143,24 +167,7 @@ export async function resolveConfig<Theme extends object = object>(userConfig: U
   extractors.sort((a, b) => (a.order || 0) - (b.order || 0));
 
   const rules = getMerged("rules").map(cloneEntry);
-  const rulesSize = rules.length;
-  const rulesStaticMap: ResolvedConfig<Theme>["rulesStaticMap"] = Object.create(null);
-  const rulesDynamic: ResolvedConfig<Theme>["rulesDynamic"] = [];
-
-  for (const [index, rule] of rules.entries()) {
-    const meta = rule[2] ?? (rule[2] = {});
-    meta.__index = index;
-
-    if (isStaticRule(rule)) {
-      // Put static rules into the map for faster lookup
-      const prefixes = toArray(meta.prefix ?? "");
-      prefixes.forEach((prefix) => {
-        rulesStaticMap[prefix + rule[0]] = rule;
-      });
-    } else {
-      (rulesDynamic as DynamicRule<Theme>[]).unshift(rule);
-    }
-  }
+  const { rulesSize, rulesStaticMap, rulesDynamic } = indexRules(rules);
 
   const autocomplete = {
     templates: uniq(sources.flatMap((p) => toArray(p.autocomplete?.templates))),
@@ -175,10 +182,10 @@ export async function resolveConfig<Theme extends object = object>(userConfig: U
   const content = mergeContentOptions(contents);
 
   const resolved: ResolvedConfig<Theme> = {
-    mergeSelectors: true,
-    warn: true,
-    sortLayers: (layers) => layers,
     ...config,
+    mergeSelectors: config.mergeSelectors ?? true,
+    warn: config.warn ?? true,
+    sortLayers: config.sortLayers ?? ((layers) => layers),
     blocklist: getMerged("blocklist"),
     presets: sortedPresets,
     envMode: config.envMode || "build",
@@ -208,7 +215,25 @@ export async function resolveConfig<Theme extends object = object>(userConfig: U
   const extendThemes = getMerged("extendTheme");
   for (const extendTheme of extendThemes) resolved.theme = extendTheme(resolved.theme, resolved) || resolved.theme;
 
-  for (const p of sources) p?.configResolved?.(resolved);
+  let hasConfigResolvedHooks = false;
+  for (const source of sources) {
+    const hook = source.configResolved;
+    if (hook == null) continue;
+    hasConfigResolvedHooks = true;
+    hook(resolved);
+  }
+
+  // `configResolved` is explicitly allowed to modify the resolved config. Rules
+  // have derived lookup tables, so refresh them after all hooks have run and clone
+  // the final entries to keep hook-owned tuples/meta isolated from internal indexes.
+  if (hasConfigResolvedHooks) {
+    const refreshedRules = resolved.rules.map(cloneEntry);
+    const refreshedIndex = indexRules(refreshedRules);
+    resolved.rules = refreshedRules;
+    resolved.rulesSize = refreshedIndex.rulesSize;
+    resolved.rulesStaticMap = refreshedIndex.rulesStaticMap;
+    resolved.rulesDynamic = refreshedIndex.rulesDynamic;
+  }
 
   return resolved;
 }

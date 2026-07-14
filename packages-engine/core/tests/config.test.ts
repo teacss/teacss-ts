@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { type Preset, type Rule, resolveConfig } from "@teacss/core";
+import { createGenerator, type Preset, type Rule, resolveConfig } from "@teacss/core";
 
 describe("resolveConfig content", () => {
   it("keeps filesystem and inline content when pipeline extraction is disabled", async () => {
@@ -52,6 +52,16 @@ describe("resolveConfig content", () => {
   });
 });
 
+describe("resolveConfig defaults", () => {
+  it("keeps generator defaults when optional values are explicitly undefined", async () => {
+    const config = await resolveConfig({ mergeSelectors: undefined, sortLayers: undefined, warn: undefined });
+
+    expect(config.mergeSelectors).toEqual(true);
+    expect(config.warn).toEqual(true);
+    expect(config.sortLayers(["b", "a"])).toEqual(["b", "a"]);
+  });
+});
+
 describe("resolveConfig input isolation", () => {
   it("does not write indexes or preset metadata into caller-owned rules", async () => {
     const rule: Rule = ["token", { color: "red" }];
@@ -98,5 +108,26 @@ describe("resolveConfig input isolation", () => {
     const config = await resolveConfig({ autocomplete: { shorthands: { single: ["one"], multiple: ["one", "two"] } } });
 
     expect(config.autocomplete.shorthands).toEqual({ single: "one", multiple: "(one|two)" });
+  });
+});
+
+describe("resolveConfig hooks", () => {
+  it("rebuilds rule lookups after configResolved replaces rules", async () => {
+    const replacementRules: Rule[] = [
+      ["after", { color: "blue" }],
+      [/^after:(.+)$/, ([, color]) => ({ color })],
+    ];
+    const generator = await createGenerator({
+      rules: [["before", { color: "red" }]],
+      configResolved(config) {
+        config.rules = replacementRules;
+      },
+    });
+
+    expect(await generator.parseToken("before")).toEqual(undefined);
+    expect((await generator.parseToken("after"))?.map((utility) => utility[2])).toEqual(["color:blue;"]);
+    expect((await generator.parseToken("after:green"))?.map((utility) => utility[2])).toEqual(["color:green;"]);
+    expect(generator.config.rulesSize).toEqual(2);
+    expect(replacementRules[0]).toEqual(["after", { color: "blue" }]);
   });
 });

@@ -37,7 +37,7 @@ it("async function presets", async () => {
   const uno = await createGenerator({
     presets: [
       async () => {
-        await new Promise((r) => setTimeout(r, 100));
+        await Promise.resolve();
         return {
           name: "foo",
           rules: [
@@ -56,7 +56,7 @@ it("async function presets with async nested presets", async () => {
   const uno = await createGenerator({
     presets: [
       async () => {
-        await new Promise((r) => setTimeout(r, 100));
+        await Promise.resolve();
         return {
           name: "foo",
           rules: [
@@ -65,7 +65,7 @@ it("async function presets with async nested presets", async () => {
           ],
           presets: [
             async () => {
-              await new Promise((r) => setTimeout(r, 100));
+              await Promise.resolve();
               return {
                 name: "bar",
                 rules: [["bar", { name: "bar3" }]],
@@ -98,6 +98,17 @@ it("reports a stable error when a preset factory resolves to a non-object", asyn
   }
 
   expect(message).toEqual("Invalid TeaCSS preset: expected an object, received null.");
+});
+
+it("reports a stable error when a preset has no name", async () => {
+  let message: string | undefined;
+  try {
+    await createGenerator({ presets: [{ rules: [["orphan", { color: "red" }]] } as never] });
+  } catch (error) {
+    message = error instanceof Error ? error.message : String(error);
+  }
+
+  expect(message).toEqual("Invalid TeaCSS preset: expected a non-empty string name.");
 });
 
 it("reports a circular nested preset instead of recursing forever", async () => {
