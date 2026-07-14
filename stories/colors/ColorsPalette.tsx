@@ -55,10 +55,10 @@ function textColorForStep(step: string) {
   return Number(step) >= 600 ? "#fff" : "#18181b";
 }
 
-function copyToken(text: string, onCopied: (text: string) => void) {
+export async function copyToken(text: string, onCopied: (text: string) => void, writeText: (text: string) => Promise<void> | void = (value) => navigator.clipboard?.writeText(value)) {
   onCopied(text);
   try {
-    navigator.clipboard?.writeText(text);
+    await writeText(text);
   } catch {}
 }
 
@@ -150,7 +150,7 @@ function PaletteGrid({ dark, tone, copiedToken, onCopied }: { dark: boolean; ton
                 const value = ramp[step] ?? "transparent";
                 const cls = `bg-color:${family}-${step}`;
                 return (
-                  <button key={`${family}-${step}`} type="button" title={`${cls} -> ${value}`} onClick={() => copyToken(cls, onCopied)} aria-label={`Copy ${cls}`} data-token={cls} style={{ ...swatch, background: value, color: textColorForStep(step) }}>
+                  <button key={`${family}-${step}`} type="button" title={`${cls} -> ${value}`} onClick={() => void copyToken(cls, onCopied)} aria-label={`Copy ${cls}`} data-token={cls} style={{ ...swatch, background: value, color: textColorForStep(step) }}>
                     {step}
                   </button>
                 );
