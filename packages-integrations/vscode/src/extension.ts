@@ -16,6 +16,11 @@ let syntaxHighlightDecorations: Disposable | undefined;
 let output: LogOutputChannel | undefined;
 let status: StatusBarItem | undefined;
 
+function disposeSyntaxHighlightDecorations(): void {
+  syntaxHighlightDecorations?.dispose();
+  syntaxHighlightDecorations = undefined;
+}
+
 export async function activate(context: ExtensionContext): Promise<void> {
   output = window.createOutputChannel("TeaCSS", { log: true });
   context.subscriptions.push(output);
@@ -25,27 +30,28 @@ export async function activate(context: ExtensionContext): Promise<void> {
   status.tooltip = "TeaCSS language server";
   status.show();
   context.subscriptions.push(status);
+  context.subscriptions.push({ dispose: disposeSyntaxHighlightDecorations });
 
   context.subscriptions.push(
     commands.registerCommand("teacss.reload", async () => {
       if (!client) return;
       output?.appendLine("Reloading TeaCSS configuration…");
       await client.sendRequest("teacss/reloadConfig");
-      syntaxHighlightDecorations?.dispose();
-      syntaxHighlightDecorations = activateSyntaxHighlightDecorations(context, client);
+      disposeSyntaxHighlightDecorations();
+      syntaxHighlightDecorations = activateSyntaxHighlightDecorations(client);
       window.showInformationMessage("TeaCSS: configuration reloaded");
     }),
     commands.registerCommand("teacss.restart", async () => {
       output?.appendLine("Restarting TeaCSS language server…");
       await stopClient();
-      await startClient(context);
+      await startClient();
     }),
   );
 
-  await startClient(context);
+  await startClient();
 }
 
-async function startClient(_context: ExtensionContext): Promise<void> {
+async function startClient(): Promise<void> {
   // The server is bundled next to this file as `dist/server.mjs`, so the packaged
   // extension is self-contained — nothing needs to be installed in the project.
   const serverModule = join(dirname(fileURLToPath(import.meta.url)), "server.mjs");
@@ -73,8 +79,8 @@ async function startClient(_context: ExtensionContext): Promise<void> {
 
   try {
     await client.start();
-    syntaxHighlightDecorations?.dispose();
-    syntaxHighlightDecorations = activateSyntaxHighlightDecorations(_context, client);
+    disposeSyntaxHighlightDecorations();
+    syntaxHighlightDecorations = activateSyntaxHighlightDecorations(client);
     if (status) {
       status.text = "$(check) TeaCSS";
       status.tooltip = "TeaCSS language server (running)";
@@ -91,8 +97,7 @@ async function startClient(_context: ExtensionContext): Promise<void> {
 }
 
 async function stopClient(): Promise<void> {
-  syntaxHighlightDecorations?.dispose();
-  syntaxHighlightDecorations = undefined;
+  disposeSyntaxHighlightDecorations();
   await client?.stop();
   client = undefined;
 }

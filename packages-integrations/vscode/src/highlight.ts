@@ -1,4 +1,4 @@
-import { ColorThemeKind, type Disposable, type ExtensionContext, Position, Range, type TextDocument, type TextEditor, type TextEditorDecorationType, window, workspace } from "vscode";
+import { ColorThemeKind, type Disposable, Position, Range, type TextDocument, type TextEditor, type TextEditorDecorationType, window, workspace } from "vscode";
 import type { LanguageClient } from "vscode-languageclient/node";
 
 const DOCUMENT_LANGUAGES = new Set(["html", "vue", "svelte", "astro", "javascript", "javascriptreact", "typescript", "typescriptreact", "jsx", "tsx", "php", "css", "postcss", "scss", "sass", "less", "markdown", "mdx"]);
@@ -226,7 +226,7 @@ function applySemanticTokens(editor: TextEditor, result: SemanticTokensResult | 
   appliedKeys.set(editor, new Set(ranges.keys()));
 }
 
-export function activateSyntaxHighlightDecorations(context: ExtensionContext, client: LanguageClient): Disposable {
+export function activateSyntaxHighlightDecorations(client: LanguageClient): Disposable {
   const timers = new Map<string, ReturnType<typeof setTimeout>>();
   const documentTokens = new Map<string, DocumentTokenCacheEntry>();
   const inFlightDocumentTokens = new Map<string, DocumentTokenRequest>();
@@ -371,6 +371,5 @@ export function activateSyntaxHighlightDecorations(context: ExtensionContext, cl
     },
   };
 
-  context.subscriptions.push(disposable);
   return disposable;
 }

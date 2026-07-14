@@ -3,6 +3,7 @@ import { expect, it, mock } from "bun:test";
 // extension.ts imports the editor-only `vscode` module and the language client;
 // mock both so we can unit-test the client wiring without a VS Code host.
 const registered: string[] = [];
+const commandHandlers = new Map<string, () => void | Promise<void>>();
 const visibleTextEditors: any[] = [];
 const decoratedColors = new Map<string, number>();
 let started = false;
@@ -52,9 +53,14 @@ mock.module("vscode", () => ({
   Range,
   StatusBarAlignment: { Right: 2 },
   commands: {
-    registerCommand: (id: string) => {
+    registerCommand: (id: string, handler: () => void | Promise<void>) => {
       registered.push(id);
-      return { dispose() {} };
+      commandHandlers.set(id, handler);
+      return {
+        dispose() {
+          if (commandHandlers.get(id) === handler) commandHandlers.delete(id);
+        },
+      };
     },
   },
   window: {
@@ -108,6 +114,7 @@ it("activate registers commands, starts the client, points at the bundled server
   const { activate } = await import("./extension");
   const subscriptions: Array<{ dispose(): void }> = [];
   registered.length = 0;
+  commandHandlers.clear();
   visibleTextEditors.length = 0;
   decoratedColors.clear();
   started = false;
@@ -164,6 +171,34 @@ it("activate registers commands, starts the client, points at the bundled server
   }
 });
 
+it("keeps extension-owned subscriptions stable across reload and restart", async () => {
+  const { __setSyntaxHighlightTimingsForTest } = await import("./highlight");
+  const { activate, deactivate } = await import("./extension");
+  const subscriptions: Array<{ dispose(): void }> = [];
+  registered.length = 0;
+  commandHandlers.clear();
+  visibleTextEditors.length = 0;
+  semanticRequests = 0;
+  semanticResponses = [{ data: [] }, { data: [] }];
+
+  __setSyntaxHighlightTimingsForTest({ debounceMs: 0, initialRefreshMs: 60_000 });
+  await deactivate();
+  try {
+    await activate({ subscriptions } as any);
+    const activatedSubscriptions = subscriptions.length;
+
+    await commandHandlers.get("teacss.reload")?.();
+    expect(subscriptions.length).toEqual(activatedSubscriptions);
+
+    await commandHandlers.get("teacss.restart")?.();
+    expect(subscriptions.length).toEqual(activatedSubscriptions);
+  } finally {
+    await deactivate();
+    for (const subscription of subscriptions) subscription.dispose();
+    __setSyntaxHighlightTimingsForTest({ debounceMs: 120, initialRefreshMs: 2500 });
+  }
+});
+
 it("maps condition and combinator operators to distinct TeaCSS palette scopes", async () => {
   const { __getPaletteKeyForTest } = await import("./highlight");
 
@@ -199,10 +234,8 @@ it("does not apply stale semantic tokens after a configuration refresh", async (
       return Promise.resolve({ data: [0, 0, 1, 2, 1 << 10] });
     },
   };
-  const subscriptions: Array<{ dispose(): void }> = [];
-
   __setSyntaxHighlightTimingsForTest({ debounceMs: 0, initialRefreshMs: 60_000 });
-  const disposable = activateSyntaxHighlightDecorations({ subscriptions } as any, client as any);
+  const disposable = activateSyntaxHighlightDecorations(client as any);
   try {
     await waitFor(() => requests === 1);
     configurationHandler?.({ affectsConfiguration: (section) => section === "teacss" });
