@@ -49,6 +49,10 @@ describe("diagnoseCustom", () => {
     expect(diagnoseCustom(css, KEYS)).toEqual([]);
   });
 
+  test("@custom-shaped text inside an at-rule prelude is ignored", () => {
+    expect(diagnoseCustom(`@supports selector(@custom dark) { --bogus: 1; }`, KEYS)).toEqual([]);
+  });
+
   test("continues after balanced braces and semicolons in a value", () => {
     const css = `@custom {
   --font-family-display: "Tea; Serif";

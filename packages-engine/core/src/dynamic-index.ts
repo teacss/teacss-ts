@@ -16,9 +16,13 @@ export interface DynamicRuleIndex<Theme extends object> {
 }
 
 const LITERAL_RE = /[a-zA-Z0-9_-]/;
+// Beyond this point the index costs more memory than the bounded lookup is worth;
+// returning `null` keeps matching exact by routing the rule through the fallback.
+const MAX_DYNAMIC_RULE_KEYS = 256;
 
 /** Cartesian append: every prefix in `a` concatenated with every suffix in `b`. */
-function cross(a: readonly string[], b: readonly string[]): string[] {
+function cross(a: readonly string[], b: readonly string[]): string[] | null {
+  if (b.length > 0 && a.length > MAX_DYNAMIC_RULE_KEYS / b.length) return null;
   const out: string[] = [];
   for (const x of a) for (const y of b) out.push(x + y);
   return out;
@@ -70,7 +74,9 @@ function parseSequence(src: string, i: number, stops: string): { combos: string[
     } else if (src[i] === "*" || src[i] === "+" || src[i] === "{") {
       return null; // repetition → unbounded, not enumerable
     }
-    combos = cross(combos, options);
+    const crossed = cross(combos, options);
+    if (!crossed) return null;
+    combos = crossed;
   }
   return { combos, end: i };
 }
@@ -85,6 +91,7 @@ function parseGroup(src: string, i: number): { combos: string[]; end: number } |
     const alt = parseSequence(src, i, "|)");
     if (!alt) return null;
     combos.push(...alt.combos);
+    if (combos.length > MAX_DYNAMIC_RULE_KEYS) return null;
     i = alt.end;
     if (src[i] === "|") {
       i++;
@@ -104,6 +111,7 @@ function parseClass(src: string, i: number): { combos: string[]; end: number } |
     const c = src[i];
     if (c === "\\" || c === "-") return null; // escapes / ranges → not a plain enumeration
     chars.push(c);
+    if (chars.length > MAX_DYNAMIC_RULE_KEYS) return null;
     i++;
   }
   if (src[i] !== "]") return null;

@@ -370,7 +370,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     };
 
     const getLayer = (layer: string = LAYER_UTILITIES) => {
-      if (layerCache[layer]) return layerCache[layer];
+      if (Object.hasOwn(layerCache, layer)) return layerCache[layer];
 
       let css = Array.from(sheet)
         .sort((a, b) => compareParents(parentOrders, a[0] || "", b[0] || ""))
@@ -455,7 +455,8 @@ class TeacssGeneratorInternal<Theme extends object = object> {
         if (typeof outputCssLayers === "object" && outputCssLayers.allLayers) {
           layerNames = sortLayers(Object.keys(config.layers));
         }
-        if (layerNames.length > 0) css.unshift(`@layer ${layerNames.map(getLayerAlias).filter(notNull).join(", ")};`);
+        const cssLayerNames = uniq(layerNames.map(getLayerAlias).filter(notNull));
+        if (cssLayerNames.length > 0) css.unshift(`@layer ${cssLayerNames.join(", ")};`);
       }
       return css.join(nl);
     };

@@ -32,12 +32,7 @@ export interface ScannedTopLevelAtRule {
 
 const CUSTOM = "@custom";
 const NAME_CHAR_RE = /[A-Za-z0-9-]/;
-const IDENT_CHAR_RE = /[\w-]/;
 const AT_RULE_NAME_CHAR_RE = /[\w-]/;
-
-function hasExactName(css: string, index: number, name: string): boolean {
-  return css.startsWith(name, index) && !IDENT_CHAR_RE.test(css[index + name.length] ?? "");
-}
 
 function skipComment(css: string, start: number, end: number): number {
   const close = css.indexOf("*/", start + 2);
@@ -70,40 +65,26 @@ function cleanPrelude(css: string, start: number, end: number): string {
   return out.trim();
 }
 
-function* topLevelIndices(css: string): Generator<number> {
-  let depth = 0;
-  for (let i = 0; i < css.length; i++) {
-    if (css[i] === "/" && css[i + 1] === "*") i = skipComment(css, i, css.length) - 1;
-    else if (css[i] === '"' || css[i] === "'") i = skipString(css, i, css.length) - 1;
-    else if (css[i] === "{") depth++;
-    else if (css[i] === "}") depth = Math.max(0, depth - 1);
-    else if (depth === 0) yield i;
-  }
-}
-
 /** Return string values from exact, top-level at-rules such as `@preset "…"`. */
 export function scanQuotedDirectives(css: string, directive: string): string[] {
   const values: string[] = [];
-  for (const index of topLevelIndices(css)) {
-    if (!hasExactName(css, index, directive) || !/\s/.test(css[index + directive.length] ?? "")) continue;
+  const expectedName = directive.startsWith("@") ? directive.slice(1) : directive;
+  for (const rule of scanTopLevelAtRules(css)) {
+    if (rule.name !== expectedName || rule.terminator !== ";") continue;
 
-    let start = index + directive.length;
-    while (/\s/.test(css[start] ?? "")) start++;
-    const quote = css[start];
+    const quote = rule.prelude[0];
     if (quote !== '"' && quote !== "'") continue;
-    const end = skipString(css, start, css.length);
-    if (end <= start + 1 || css[end - 1] !== quote) continue;
-    values.push(css.slice(start + 1, end - 1));
+    const end = skipString(rule.prelude, 0, rule.prelude.length);
+    if (end !== rule.prelude.length || end <= 1 || rule.prelude[end - 1] !== quote) continue;
+    values.push(rule.prelude.slice(1, end - 1));
   }
   return values;
 }
 
 /** Whether an exact at-rule name occurs at the top level outside strings/comments. */
 export function hasTopLevelDirective(css: string, directive: string): boolean {
-  for (const index of topLevelIndices(css)) {
-    if (hasExactName(css, index, directive)) return true;
-  }
-  return false;
+  const expectedName = directive.startsWith("@") ? directive.slice(1) : directive;
+  return scanTopLevelAtRules(css).some((rule) => rule.name === expectedName);
 }
 
 function findOpeningBrace(css: string, start: number): number {
@@ -269,39 +250,19 @@ function scanDeclarations(css: string, start: number, end: number): ScannedCusto
 /** Scan top-level `@custom` blocks without treating strings, comments, or nested CSS as directives. */
 export function scanCustomBlocks(css: string): ScannedCustomBlock[] {
   const blocks: ScannedCustomBlock[] = [];
-  let depth = 0;
+  for (const rule of scanTopLevelAtRules(css)) {
+    if (rule.name !== CUSTOM.slice(1) || rule.terminator !== "block") continue;
 
-  for (let i = 0; i < css.length; i++) {
-    if (css[i] === "/" && css[i + 1] === "*") {
-      i = skipComment(css, i, css.length) - 1;
-      continue;
-    }
-    if (css[i] === '"' || css[i] === "'") {
-      i = skipString(css, i, css.length) - 1;
-      continue;
-    }
-    if (css[i] === "{") {
-      depth++;
-      continue;
-    }
-    if (css[i] === "}") {
-      depth = Math.max(0, depth - 1);
-      continue;
-    }
-    if (depth !== 0 || !hasExactName(css, i, CUSTOM)) continue;
-
-    const open = findOpeningBrace(css, i + CUSTOM.length);
+    const open = findOpeningBrace(css, rule.start + CUSTOM.length);
     if (open < 0) continue;
-    const close = findClosingBrace(css, open);
-    if (close < 0) continue;
+    const close = rule.end - 1;
 
     blocks.push({
-      mode: css.slice(i + CUSTOM.length, open).trim() || undefined,
+      mode: rule.prelude || undefined,
       declarations: scanDeclarations(css, open + 1, close),
       open,
       close,
     });
-    i = close;
   }
 
   return blocks;

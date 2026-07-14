@@ -66,6 +66,16 @@ describe("layers (#17)", () => {
     expect(res.getLayer(LAYER_UTILITIES)).toContain(".df");
   });
 
+  it("setLayer can replace a populated layer with empty content", async () => {
+    const gen = await createGenerator({ rules: [["plain", { color: "red" }]] });
+    const result = await gen.generate("plain", { preflights: false, minify: true });
+
+    await result.setLayer(LAYER_UTILITIES, async () => "");
+
+    expect(result.getLayer(LAYER_UTILITIES)).toEqual("");
+    expect(result.css).toEqual("");
+  });
+
   it("outputToCssLayers wraps each layer in a native @layer block, in cascade order", async () => {
     const gen = await createGenerator({
       rules: [
@@ -81,6 +91,32 @@ describe("layers (#17)", () => {
     // blocks appear in ascending layer order (shortcuts -50 before utilities 0),
     // which establishes the native cascade precedence (utilities wins)
     expect(css.indexOf("@layer shortcuts")).toBeLessThan(css.indexOf("@layer utilities"));
+  });
+
+  it("omits the native layer prelude when every internal layer opts out", async () => {
+    const gen = await createGenerator({
+      rules: [["plain", { color: "red" }]],
+      outputToCssLayers: { cssLayerName: () => null },
+    });
+
+    const { css } = await gen.generate("plain", { preflights: false, minify: true });
+
+    expect(css).toEqual(".plain{color:red;}");
+  });
+
+  it("deduplicates native layer names shared by multiple internal layers", async () => {
+    const gen = await createGenerator({
+      rules: [
+        ["shortcut", { color: "red" }, { layer: LAYER_SHORTCUTS }],
+        ["utility", { color: "blue" }],
+      ],
+      outputToCssLayers: { cssLayerName: () => "shared" },
+    });
+
+    const { css } = await gen.generate("shortcut utility", { preflights: false, minify: true });
+
+    expect(css.startsWith("@layer shared;")).toEqual(true);
+    expect(css.includes("@layer shared, shared;")).toEqual(false);
   });
 
   it("without outputToCssLayers, no native @layer blocks are emitted", async () => {

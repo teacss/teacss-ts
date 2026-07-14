@@ -16,7 +16,7 @@ function cloneEntry<T extends Rule<any> | Shortcut<any>>(entry: T): T {
   return cloned as unknown as T;
 }
 
-const __RESOLVED = "_tea_resolved";
+const resolvedPresets = new WeakSet<object>();
 
 /**
  * Resolve a single preset, nested presets are ignored
@@ -29,13 +29,10 @@ export async function resolvePreset<Theme extends object = object>(presetInput: 
     throw new TypeError(`Invalid TeaCSS preset: expected an object, received ${received}.`);
   }
 
-  if (__RESOLVED in preset) return preset;
+  if (resolvedPresets.has(preset)) return preset;
 
   preset = { ...preset };
-  Object.defineProperty(preset, __RESOLVED, {
-    value: true,
-    enumerable: false,
-  });
+  resolvedPresets.add(preset);
 
   const shortcuts = preset.shortcuts ? resolveShortcuts(preset.shortcuts).map(cloneEntry) : undefined;
   preset.shortcuts = shortcuts as any;

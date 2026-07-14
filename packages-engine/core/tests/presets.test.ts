@@ -114,6 +114,34 @@ it("reports a circular nested preset instead of recursing forever", async () => 
   expect(message).toEqual("Circular TeaCSS preset reference detected.");
 });
 
+it("does not trust inherited internal preset markers", async () => {
+  const preset = Object.assign(Object.create({ _tea_resolved: true }), {
+    name: "inherited-marker",
+    prefix: "x-",
+    rules: [["probe", { color: "red" }]],
+  });
+  const generator = await createGenerator({ presets: [preset] });
+
+  expect((await generator.parseToken("x-probe"))?.map((utility) => utility[2])).toEqual(["color:red;"]);
+  expect(await generator.parseToken("probe")).toEqual(undefined);
+});
+
+it("does not trust own internal preset markers", async () => {
+  const generator = await createGenerator({
+    presets: [
+      {
+        name: "own-marker",
+        prefix: "x-",
+        rules: [["probe", { color: "red" }]],
+        _tea_resolved: true,
+      } as any,
+    ],
+  });
+
+  expect((await generator.parseToken("x-probe"))?.map((utility) => utility[2])).toEqual(["color:red;"]);
+  expect(await generator.parseToken("probe")).toEqual(undefined);
+});
+
 it("generate does not mutate a Set input when safelist entries are added", async () => {
   const uno = await createGenerator({
     safelist: ["foo"],

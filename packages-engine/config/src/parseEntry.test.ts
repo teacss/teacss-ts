@@ -19,6 +19,9 @@ describe("parseEntry — @preset", () => {
     const out = parseEntry(`.example { content: '@preset "nested"'; }\n"@preset \\"quoted\\"";\n@preset "root";`);
     expect(out.presets).toEqual(["root"]);
   });
+  test("directive-shaped text inside an at-rule prelude is ignored", () => {
+    expect(parseEntry(`@supports selector(@preset "nested") { color: red; }`).presets).toEqual([]);
+  });
 });
 
 describe("parseEntry — @source", () => {
@@ -38,6 +41,9 @@ describe("parseEntry — @source", () => {
   test("text inside strings and nested CSS rules is ignored", () => {
     const out = parseEntry(`.example { content: '@source "nested"'; }\n"@source \\"quoted\\"";\n@source "./root/**";`);
     expect(out.sources).toEqual([{ glob: "./root/**", exclude: false }]);
+  });
+  test("directive-shaped text inside an at-rule prelude is ignored", () => {
+    expect(parseEntry(`@supports selector(@source "./nested/**") { color: red; }`).sources).toEqual([]);
   });
 });
 
@@ -89,6 +95,9 @@ describe("parseEntry — @custom", () => {
 @media (width > 40rem) { @custom { --spacing: 2rem; } }
 @custom { --spacing: 0.25rem; }`);
     expect(out.custom).toEqual([{ mode: undefined, declarations: [{ property: "--spacing", value: "0.25rem" }] }]);
+  });
+  test("directive-shaped text inside an at-rule prelude is ignored", () => {
+    expect(parseEntry(`@supports selector(@custom dark) { --spacing: 9rem; }`).custom).toEqual([]);
   });
   test("custom-property text inside another declaration value is not registered", () => {
     const out = parseEntry(`@custom { color: var(--not-a-declaration: red); --spacing: 0.25rem; }`);

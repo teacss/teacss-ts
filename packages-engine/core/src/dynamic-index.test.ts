@@ -48,6 +48,7 @@ test("dynamicRuleKeys enumerates the literal prefix set, or returns null for the
   expect(keys("^\\$([\\w-]+):(.+)$")).toBeNull(); // variable `$…` prefix
   expect(keys("^w(\\d+):(.+)$")).toBeNull(); // `\d` in the prefix → not enumerable
   expect(keys("^a+:(.+)$")).toBeNull(); // repetition → unbounded
+  expect(keys(`^${"(a|b)".repeat(9)}:(.+)$`)).toBeNull(); // exponential prefix sets → safe fallback
   // meta.prefix rules stay in the fallback regardless of shape
   expect(dynamicRuleKeys([/^p:(.+)$/, () => ({}), { prefix: "x-" }])).toBeNull();
 });

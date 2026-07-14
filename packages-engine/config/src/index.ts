@@ -41,8 +41,9 @@ function entryOverride(root: string): string | undefined {
     const pkg = JSON.parse(fs.readFileSync(join(root, "package.json"), "utf8"));
     const entry = pkg?.teacss?.entry;
     return typeof entry === "string" ? entry : undefined;
-  } catch {
-    return undefined;
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === "ENOENT") return undefined;
+    throw error;
   }
 }
 

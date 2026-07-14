@@ -99,6 +99,21 @@ it("package.json entry overrides convention entries", () => {
   expect(findEntry(dir)).toBe(join(dir, "custom.css"));
 });
 
+it("surfaces a malformed package.json during entry discovery", () => {
+  const dir = tempDir();
+  writeFileSync(join(dir, "package.json"), "{");
+  writeFileSync(join(dir, "index.css"), "@teacss;\n");
+  let errorName: string | undefined;
+
+  try {
+    findEntry(dir);
+  } catch (error) {
+    errorName = error instanceof Error ? error.name : String(error);
+  }
+
+  expect(errorName).toEqual("SyntaxError");
+});
+
 it("discovers CSS entries in fixed convention order when no package override exists", () => {
   const dir = tempDir();
   mkdirSync(join(dir, "src"));
