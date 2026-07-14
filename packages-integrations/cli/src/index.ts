@@ -171,7 +171,11 @@ export async function build(_options: CliOptions) {
     const watchedFiles = resolveWatchFiles(options, sourceFiles, ctx.getConfigFileList());
 
     watcher.add(watchedFiles);
-    watcher.on("all", async (type, file) => {
+    watcher.on("all", (type, file) => {
+      void handleWatchEvent(type, file).catch(handleError);
+    });
+
+    async function handleWatchEvent(type: string, file: string) {
       const absolutePath = resolve(options.cwd, file);
       if (type === "addDir" || type === "unlinkDir") return;
       if (isOutputFile(options.cwd, fileCache.keys(), absolutePath)) return;
@@ -214,7 +218,7 @@ export async function build(_options: CliOptions) {
       }
 
       debouncedBuild();
-    });
+    }
   }
 }
 

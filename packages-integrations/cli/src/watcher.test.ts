@@ -1,7 +1,8 @@
-import { expect, it } from "bun:test";
+import { expect, it, spyOn } from "bun:test";
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { consola } from "consola";
 import { build } from "./index";
 import type { ResolvedCliOptions } from "./types";
 import { getWatcher, isOutputFile, resolveWatchFiles, resolveWatchPatterns } from "./watcher";
@@ -98,6 +99,32 @@ it("retransforms the latest source in watch mode", async () => {
       await watcher.close();
     }
   } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+it("reports rejected watch event work through the CLI error handler", async () => {
+  const root = mkdtempSync(join(tmpdir(), "teacss-cli-watch-error-"));
+  const source = join(root, "index.html");
+  const output = join(root, "tea.css");
+  const previousExitCode = process.exitCode;
+  const ignoreLog = Object.assign((..._arguments: unknown[]) => undefined, { raw: (..._arguments: unknown[]) => undefined });
+  const reportError = spyOn(consola, "error").mockImplementation(ignoreLog);
+  writeFileSync(source, '<div class="p:4"></div>\n');
+
+  try {
+    await build({ cwd: root, patterns: ["index.html"], outFile: output, watch: true, preset: "standard", preflights: false });
+    const watcher = await getWatcher();
+    try {
+      watcher.emit("all", "change", join(root, "missing.html"));
+      await waitFor(() => reportError.mock.calls.length > 0);
+      expect(reportError.mock.calls[0]?.[0] instanceof Error).toEqual(true);
+    } finally {
+      await watcher.close();
+    }
+  } finally {
+    reportError.mockRestore();
+    process.exitCode = previousExitCode ?? 0;
     rmSync(root, { recursive: true, force: true });
   }
 });
