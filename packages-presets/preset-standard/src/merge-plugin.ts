@@ -4,6 +4,7 @@ import { inferNumericFunction, isCssAngleOrZeroValue, isCssAngleValue, isCssColo
 import { isValidDropShadowArgument } from "./helpers/filter-syntax";
 import { classifyMaskExplicitStop } from "./helpers/mask-syntax";
 import { decodeArbitraryValue, isCssVariableToken, splitOpacityModifier } from "./helpers/merge-value-syntax";
+import { isValidOpacityModifier } from "./helpers/opacity";
 import { hasInvalidTextShadowRadius, isNonnegativeLengthValue } from "./helpers/shadow-syntax";
 
 const generatedGradientTypes = new Set(["linear", "radial", "conic", "repeating-linear", "repeating-radial", "repeating-conic"]);
@@ -442,7 +443,7 @@ function hasValidArbitraryColorOpacity(token: MergerTokenView): boolean {
   if (value == null || !acceptsColorOpacity) return false;
   const [color, opacity] = splitOpacityModifier(value);
   const decoded = decodeArbitraryValue(color);
-  return decoded != null && decoded.trim().length > 0 && opacity != null && /^\d{1,3}$/.test(opacity);
+  return decoded != null && decoded.trim().length > 0 && opacity != null && isValidOpacityModifier(opacity);
 }
 
 function isValidIndirectValue(value: string, { globals = true } = {}): boolean {
@@ -479,14 +480,14 @@ function isClearlyInvalidChildSpacingValue(value: string): boolean {
 
 function isClearlyInvalidColorValue(value: string): boolean {
   const [color, opacity] = splitOpacityModifier(value);
-  if (opacity != null && !/^\d{1,3}$/.test(opacity)) return true;
+  if (opacity != null && !isValidOpacityModifier(opacity)) return true;
   const decoded = decodeArbitraryValue(color) ?? color;
   return splitTopLevelCommas(decoded).some((item) => !item || item.toLowerCase() === "none");
 }
 
 function isClearlyInvalidSvgColorValue(value: string, allowList: boolean): boolean {
   const [color, opacity] = splitOpacityModifier(value);
-  if (opacity != null && !/^\d{1,3}$/.test(opacity)) return true;
+  if (opacity != null && !isValidOpacityModifier(opacity)) return true;
   if (globalKeywords.has(color) && opacity == null) return false;
   if (isCssVariableToken(color)) return false;
 
@@ -941,7 +942,7 @@ function isClearlyInvalidSingleKeywordValue(value: string, allowed: ReadonlySet<
 
 function isClearlyInvalidAccentColor(value: string): boolean {
   const [color, opacity] = splitOpacityModifier(value);
-  if (opacity != null && !/^\d{1,3}$/.test(opacity)) return true;
+  if (opacity != null && !isValidOpacityModifier(opacity)) return true;
   const arbitrary = decodeArbitraryValue(color);
   if (arbitrary == null) return false;
   return !globalKeywords.has(arbitrary) && (splitTopLevelWhitespace(arbitrary).length !== 1 || !isCssColorValue(arbitrary));
@@ -949,7 +950,7 @@ function isClearlyInvalidAccentColor(value: string): boolean {
 
 function isClearlyInvalidCaretColor(value: string): boolean {
   const [color, opacity] = splitOpacityModifier(value);
-  if (opacity != null && !/^\d{1,3}$/.test(opacity)) return true;
+  if (opacity != null && !isValidOpacityModifier(opacity)) return true;
   const arbitrary = decodeArbitraryValue(color);
   if (arbitrary == null || globalKeywords.has(arbitrary)) return false;
   const components = splitTopLevelWhitespace(arbitrary);
@@ -1209,6 +1210,7 @@ function isClearlyInvalidReviewedToken(token: MergerTokenView): boolean {
   if (token.prefix === "appearance") return isClearlyInvalidSingleKeywordValue(value, appearanceValues);
   if (token.prefix === "accent-color") return isClearlyInvalidAccentColor(value);
   if (token.prefix === "caret-color") return isClearlyInvalidCaretColor(value);
+  if (((token.prefix.endsWith("-color") && token.prefix !== "scrollbar-color") || token.prefix === "scrollbar-thumb" || token.prefix === "scrollbar-track") && token.prefix !== "fill-color" && token.prefix !== "stroke-color") return isClearlyInvalidColorValue(value);
   if (token.prefix === "color-scheme") return isClearlyInvalidColorScheme(value);
   if (token.prefix === "cursor") return isClearlyInvalidCursor(value);
   if (token.prefix === "field-sizing") return isClearlyInvalidSingleKeywordValue(value, fieldSizingValues);
@@ -1408,7 +1410,7 @@ function isClearlyInvalidShadowToken(token: MergerTokenView): boolean {
   if (shadowColorPrefixes.has(token.prefix)) {
     if (value == null) return true;
     const [color, opacity] = splitOpacityModifier(value);
-    if (opacity != null && !/^\d{1,3}$/.test(opacity)) return true;
+    if (opacity != null && !isValidOpacityModifier(opacity)) return true;
     const colors = splitTopLevelCommas(decodeArbitraryValue(color) ?? color);
     return colors.length !== 1 || colors.some((color) => !color || color.toLowerCase() === "none");
   }

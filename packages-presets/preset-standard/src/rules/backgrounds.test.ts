@@ -10,6 +10,9 @@ describe("background-color (bg-color)", () => {
   assertRule("bg-color:#fff", ".bg-color\\:\\#fff{background-color:#fff;}");
   assertRule("bg-color:[#abc]", ".bg-color\\:\\[\\#abc\\]{background-color:#abc;}");
   assertRule("bg-color:red-500/50", ".bg-color\\:red-500\\/50{background-color:color-mix(in oklab, var(--color-red-500) 50%, transparent);}");
+  assertRule("bg-color:red/100", ".bg-color\\:red\\/100{background-color:color-mix(in oklab, red 100%, transparent);}");
+  assertRule("bg-color:red/101", "");
+  assertRule("bg-color:red/nope", "");
   assertRule("bg-color:current/50", ".bg-color\\:current\\/50{background-color:color-mix(in oklab, currentColor 50%, transparent);}");
   assertRule("bg-color:$x", ".bg-color\\:\\$x{background-color:var(--x);}");
   assertRule("bg-color:$x|red", ".bg-color\\:\\$x\\|red{background-color:var(--x, red);}");
@@ -27,6 +30,7 @@ describe("background-color (bg-color)", () => {
   assertRule("bg-color:red-13", "");
 
   assertRule("background-color:red-500", "");
+  assertMerge(["bg-color:blue", "bg-color:red/101"], "bg-color:blue bg-color:red/101");
 });
 
 describe("background-position (bg-position)", () => {

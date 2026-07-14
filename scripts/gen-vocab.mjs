@@ -287,7 +287,7 @@ function renderVocabularyMarkdown(data, categoryDefinitions, pageMetadata) {
     "- 本文件列每页的代表性生成示例;完整逐值表以 Storybook `standard/<group>` 页面和 `stories/_vocab/tables.generated.json` 为准。",
     "- 所有 utility 仍支持条件和 important 管线;若 spec 批准 token 迁移或重命名,以对应 spec 的 public contract 为准。",
     "- `stable` 是默认选择;`advanced` 面向需要精确 longhand / composer 控制的场景;`experimental` 需要先确认浏览器支持。`alias` 仅保留兼容性,不作为新代码主选。",
-    "- 颜色值共用调色板 / 原始 CSS color / `$var` / `$var|fallback` / `/NN` 透明度语法,由各颜色属性自己的前缀承载。",
+    "- 颜色值共用调色板 / 原始 CSS color / `$var` / `$var|fallback` / `0…100` 整数 `/NN` 透明度语法,由各颜色属性自己的前缀承载;非数字或越界修饰符不生成 CSS。",
     "- `bases/reset` 承载 cascade-wide `all:*`;不再有独立 `all` group/page。",
     "",
     "Group order:",

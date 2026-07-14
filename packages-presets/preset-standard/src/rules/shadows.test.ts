@@ -102,11 +102,13 @@ describe("shadow: (outer-shadow value prefix) — themed key resolves locally so
       },
     });
     const shadow = await generator.generate("shadow:warm/20", { minify: true, preflights: false });
+    const invalidShadow = await generator.generate("shadow:warm/101", { minify: true, preflights: false });
     const shadowWithAlpha = await generator.generate("shadow:warmAlpha/20", { minify: true, preflights: false });
     const inset = await generator.generate("inset-shadow:warm/20", { minify: true, preflights: false });
     const text = await generator.generate("text-shadow:warm/20", { minify: true, preflights: false });
 
     expect(shadow.getLayer("utilities")).toEqual(`.shadow\\:warm\\/20{--T-shadow:0 1px 2px var(--T-shadow-color, red);${BOX}--T-shadow-color:color-mix(in oklab, red 20%, transparent);}`);
+    expect(invalidShadow.getLayer("utilities")).toEqual("");
     expect(shadowWithAlpha.getLayer("utilities")).toEqual(`.shadow\\:warmAlpha\\/20{--T-shadow:0 1px 2px var(--T-shadow-color, #f008);${BOX}--T-shadow-color:color-mix(in oklab, rgb(255 0 0 / 1) 20%, transparent);}`);
     expect(inset.getLayer("utilities")).toEqual(`.inset-shadow\\:warm\\/20{--T-inset-shadow:inset 0 1px 2px var(--T-inset-shadow-color, red);${BOX}--T-inset-shadow-color:color-mix(in oklab, red 20%, transparent);}`);
     expect(text.getLayer("utilities")).toEqual(".text-shadow\\:warm\\/20{text-shadow:0 1px 2px var(--T-text-shadow-color, red);--T-text-shadow-color:color-mix(in oklab, red 20%, transparent);}");
@@ -121,11 +123,13 @@ describe("shadow-color: (color escape)", () => {
   assertRule("shadow-color:none", "");
   assertRule("shadow-color:none/50", "");
   assertRule("shadow-color:red/nope", "");
+  assertRule("shadow-color:red/101", "");
   assertRule("shadow-color:[red,_blue]", "");
   assertRule(["shadow:2x", "shadow-color:red-800/50"], `.shadow\\:2x{--T-shadow:${SHADOW_2X};${BOX}}.shadow-color\\:red-800\\/50{--T-shadow-color:color-mix(in oklab, var(--color-red-800) 50%, transparent);}`);
 
   assertMerge(["shadow-color:red-800", "shadow-color:blue-800"], "shadow-color:blue-800");
   assertMerge(["shadow-color:red-800", "shadow-color:[#abc]/30"], "shadow-color:[#abc]/30");
+  assertMerge(["shadow-color:red-800", "shadow-color:red/101"], "shadow-color:red-800 shadow-color:red/101");
   assertMerge(["shadow:2x", "shadow-color:red-800/50"], "shadow:2x shadow-color:red-800/50");
 });
 

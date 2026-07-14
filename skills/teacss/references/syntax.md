@@ -23,7 +23,7 @@ conditions, values, grouping, theme variables, or directives.
   `calc(var(--spacing) * 4)`.
 - Negative values stay on the value side: `m:-4`.
 - Palette colors use semantic steps such as `red-500`, not `red-50`.
-- Color opacity uses `/NN`: `bg-color:red-500/50`.
+- Color opacity uses an integer `/NN` from `0` through `100`: `bg-color:red-500/50`. Invalid or out-of-range modifiers emit no CSS.
 - CSS variables use `$name`: `m:$gap`.
 - CSS variable fallbacks use `|`: `m:$gap|1rem`.
 - Arbitrary values use `[]`; inside brackets `_` becomes a space and `\_` is a

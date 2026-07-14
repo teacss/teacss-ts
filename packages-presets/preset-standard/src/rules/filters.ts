@@ -1,6 +1,6 @@
 import type { CSSValueInput, DynamicMatcher, Rule } from "@teacss/core";
 import * as constants from "../constants";
-import { colorHandler, defineProperty, h, makeStaticRules, splitOpacity } from "../helpers";
+import { colorHandler, defineProperty, h, isValidOpacityModifier, makeStaticRules, splitOpacity } from "../helpers";
 import { isCssAngleOrZeroValue, isCssLengthValue, isCssNumberOrPercentageValue } from "../helpers/css-value-syntax";
 import { isValidDropShadowArgument } from "../helpers/filter-syntax";
 import type { Theme } from "../types";
@@ -72,7 +72,7 @@ function filterColorHandler(property: string): DynamicMatcher<Theme> {
   const handleColor = colorHandler(property);
   return (match, context) => {
     const [color, opacity] = splitOpacity(match[1]);
-    if (opacity != null && !/^\d{1,3}$/.test(opacity)) return;
+    if (opacity != null && !isValidOpacityModifier(opacity)) return;
     if ((h.bracket(color) ?? color).toLowerCase() === "none") return;
     return handleColor(match, context);
   };

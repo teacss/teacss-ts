@@ -26,6 +26,7 @@ describe("fill-color (current Fill and Stroke color longhand)", () => {
   assertRule("fill-color:rgb(nope)", "");
   assertRule("fill-color:red/foo", "");
   assertRule("fill-color:red/9999", "");
+  assertRule("fill-color:red/101", "");
 
   assertRule("fill-color:[#abc]", ".fill-color\\:\\[\\#abc\\]{fill-color:#abc;}");
   assertRule("fill-color:[var(--brand)]", ".fill-color\\:\\[var\\(--brand\\)\\]{fill-color:var(--brand);}");

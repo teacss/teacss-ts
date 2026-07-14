@@ -203,7 +203,7 @@ Edge indexes are only `1` and `9`. Directions are the physical single edges `t/r
 - Raw CSS colors pass through when accepted by the rule:
   `text-color:red`, `text-color:transparent`, `text-color:#fff`.
 - `current` maps to `currentColor`.
-- `/NN` applies opacity through color mixing.
+- `/NN` applies integer opacity from `0` through `100` via color mixing; invalid or out-of-range modifiers emit no CSS.
 
 ```txt
 bg-color:red-500

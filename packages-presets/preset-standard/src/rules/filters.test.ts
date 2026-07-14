@@ -358,6 +358,7 @@ describe("filter effects presentation attributes", () => {
   assertRule("flood-color:#38bdf8", ".flood-color\\:\\#38bdf8{flood-color:#38bdf8;}");
   assertRule("flood-color:rgb(0,0,0)", ".flood-color\\:rgb\\(0\\,0\\,0\\){flood-color:rgb(0,0,0);}");
   assertRule("flood-color:red-800/40", ".flood-color\\:red-800\\/40{flood-color:color-mix(in oklab, var(--color-red-800) 40%, transparent);}");
+  assertRule("flood-color:red-800/101", "");
   assertRule("flood-color:[oklch(70%_0.2_250)]", ".flood-color\\:\\[oklch\\(70\\%_0\\.2_250\\)\\]{flood-color:oklch(70% 0.2 250);}");
   assertRule("flood-color:$flood", ".flood-color\\:\\$flood{flood-color:var(--flood);}");
   assertRule("flood-color:inherit", ".flood-color\\:inherit{flood-color:inherit;}");

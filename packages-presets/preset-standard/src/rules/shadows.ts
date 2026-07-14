@@ -1,6 +1,6 @@
 import type { CSSObject, CSSValueInput, DynamicMatcher, Rule, RuleContext } from "@teacss/core";
 import { colorToString, parseCssColor } from "@teacss/rule-helpers";
-import { applyOpacity, colorHandler, defineProperty, h, splitOpacity } from "../helpers";
+import { applyOpacity, colorHandler, defineProperty, h, isValidOpacityModifier, splitOpacity } from "../helpers";
 import { isCssColorValue } from "../helpers/css-value-syntax";
 import { hasInvalidTextShadowRadius, isNonnegativeLengthValue } from "../helpers/shadow-syntax";
 import type { Theme } from "../types";
@@ -91,7 +91,7 @@ function shadowColorHandler(property: string): DynamicMatcher<Theme> {
   const handleColor = colorHandler(property);
   return (match, context) => {
     const [color, opacity] = splitOpacity(match[1]);
-    if (opacity != null && !/^\d{1,3}$/.test(opacity)) return undefined;
+    if (opacity != null && !isValidOpacityModifier(opacity)) return undefined;
     const colors = splitTopLevelCommas(h.bracket(color) ?? color);
     if (colors.length !== 1 || colors.some((value) => !value || value.toLowerCase() === "none")) return undefined;
     return handleColor(match as RegExpMatchArray, context);
@@ -220,7 +220,8 @@ function shadowRule(scaleKey: "shadow" | "insetShadow" | "textShadow", property:
     // CSS-wide keywords keep one stable meaning even if a custom theme declares a colliding key.
     if (h.global(value) != null) return [{ [property]: value }, ...properties];
     // `shadow:<key>/<NN>` — themed size + opacity modifier: applies TeaCSS opacity mixing to the theme step's default color.
-    const opacity = value.match(/^(.+)\/(\d{1,3})$/);
+    const opacity = value.match(/^(.+)\/(.+)$/);
+    if (opacity && !isValidOpacityModifier(opacity[2])) return;
     if (opacity && scale?.[opacity[1]]) {
       const layers = scale[opacity[1]];
       const themed = themedShadowValue(layers, colorVar);

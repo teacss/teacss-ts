@@ -2,6 +2,7 @@ import type { RuleContext } from "@teacss/core";
 import { cssNamedColors } from "@teacss/rule-helpers";
 import type { Theme } from "../types";
 import { h } from "./index";
+import { isValidOpacityModifier } from "./opacity";
 
 export { cssNamedColors };
 
@@ -19,13 +20,14 @@ export { cssNamedColors };
  */
 export function resolveStopColor(val: string, theme: Theme): string | undefined {
   const [colorPart, opacity] = splitOpacity(val);
+  if (opacity != null && !isValidOpacityModifier(opacity)) return undefined;
   const resolved = resolveColor(colorPart, theme);
   return resolved != null ? applyOpacity(resolved, opacity) : undefined;
 }
 
 /** Apply an optional `/NN` opacity (number 0–100) to a color via `color-mix(in oklab, …)`; otherwise return the color unchanged. */
 export function applyOpacity(color: string, opacity?: string): string {
-  if (opacity != null && /^\d{1,3}$/.test(opacity)) return `color-mix(in oklab, ${color} ${Math.min(100, Number(opacity))}%, transparent)`;
+  if (opacity != null && isValidOpacityModifier(opacity)) return `color-mix(in oklab, ${color} ${Number(opacity)}%, transparent)`;
   return color;
 }
 
@@ -101,6 +103,7 @@ export function isDefiniteColor(value: string, theme: Theme): boolean {
 export function colorHandler(property: string) {
   return ([, value]: RegExpMatchArray, { theme }: RuleContext<Theme>) => {
     const [colorPart, opacity] = splitOpacity(value);
+    if (opacity != null && !isValidOpacityModifier(opacity)) return undefined;
     const resolved = resolveColor(colorPart, theme);
     // Invalid palette reference (e.g. `red-20`) — emit no declaration.
     if (resolved == null) return undefined;

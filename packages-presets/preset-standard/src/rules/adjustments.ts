@@ -1,6 +1,6 @@
 import type { Rule, RuleContext } from "@teacss/core";
 import * as constants from "../constants";
-import { colorHandler, h, hyphenToSpace, isCssTimeValue, makeStaticRules, splitOpacity } from "../helpers";
+import { colorHandler, h, hyphenToSpace, isCssTimeValue, isValidOpacityModifier, makeStaticRules, splitOpacity } from "../helpers";
 import { cssNumberRe, inferNumericFunction, isCssColorValue, splitTopLevelCommas, splitTopLevelWhitespace } from "../helpers/css-value-syntax";
 import type { Theme } from "../types";
 
@@ -89,7 +89,7 @@ function validatedColorHandler(property: "accent-color" | "caret-color") {
   return (match: RegExpMatchArray, context: RuleContext<Theme>) => {
     const [, value] = match;
     const [color, opacity] = splitOpacity(value);
-    if (opacity != null && !/^\d{1,3}$/.test(opacity)) return;
+    if (opacity != null && !isValidOpacityModifier(opacity)) return;
 
     const arbitrary = h.bracket(color);
     if (arbitrary != null) {

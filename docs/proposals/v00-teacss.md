@@ -141,7 +141,7 @@ Stable conventions:
 
 - `:` separates property and value.
 - Negative values live on the value side, such as `m:-4`.
-- `/NN` after a color means opacity.
+- `/NN` after a color means an integer opacity from `0` through `100`; other modifiers emit no CSS.
 - Value-side `$name` references a CSS variable, and `$name|fallback` adds a fallback.
 - Property-side `$name:value` defines a CSS variable.
 - Multi-values, arbitrary values, and arbitrary selectors go in `[]`; inside `[]`, `_` means a space and `\_` means a literal underscore.

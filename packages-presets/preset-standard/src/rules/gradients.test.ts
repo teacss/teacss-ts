@@ -88,6 +88,7 @@ describe("removed mask edge endpoint aliases", () => {
 
 describe("mask edge indexed explicit stops", () => {
   assertRule("mask-t-1-color:red-800", `.mask-t-1-color\\:red-800{${MASK_EDGE_BASE}${MASK_EDGE_TOP}--T-mask-t-1-color:var(--color-red-800);}`);
+  assertRule("mask-t-1-color:red/101", "");
   assertRule("mask-t-1-position:20%", `.mask-t-1-position\\:20\\%{${MASK_EDGE_BASE}${MASK_EDGE_TOP}--T-mask-t-1-position:20%;}`);
   assertRule("mask-t-9-color:transparent", `.mask-t-9-color\\:transparent{${MASK_EDGE_BASE}${MASK_EDGE_TOP}--T-mask-t-9-color:transparent;}`);
   assertRule("mask-t-9-position:$fade|80%", `.mask-t-9-position\\:\\$fade\\|80\\%{${MASK_EDGE_BASE}${MASK_EDGE_TOP}--T-mask-t-9-position:var(--fade, 80%);}`);

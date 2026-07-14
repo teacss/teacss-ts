@@ -5,5 +5,6 @@ export * from "./color";
 export { directionSize, numberResolver, resolveSpacingValue } from "./directionSize";
 export * from "./gradient";
 export * from "./mappings";
+export * from "./opacity";
 export * from "./resolveThemeVariable";
 export * from "./timing";

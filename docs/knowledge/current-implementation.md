@@ -66,7 +66,7 @@
 - scale 是否启用由具体 rule 决定。
 - 颜色 palette 使用 `100…950` 色阶。
 - 默认语义颜色包含 `background`、`foreground`、`border`、`emphasis`。
-- 颜色后 `/NN` 表示透明度。
+- 颜色后 `/NN` 表示 `0…100` 的整数透明度;非数字或越界修饰符不生成 CSS。
 - `$name` 是 value-side CSS var 引用,`$name|fallback` 是 CSS var fallback。
 - `$name:value` 是 property-side CSS var 定义。
 - `[]` 是任意值和多值逃生口。

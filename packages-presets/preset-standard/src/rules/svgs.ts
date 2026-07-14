@@ -1,6 +1,6 @@
 import type { DynamicMatcher, DynamicRule, Rule, RuleMeta } from "@teacss/core";
 import * as constants from "../constants";
-import { colorHandler, h, isDefiniteColor, makeStaticRules, splitOpacity } from "../helpers";
+import { colorHandler, h, isDefiniteColor, isValidOpacityModifier, makeStaticRules, splitOpacity } from "../helpers";
 import {
   cssLengthPercentageRe,
   cssNumberRe,
@@ -53,7 +53,7 @@ function svgColorHandler(property: "fill-color" | "stroke-color"): DynamicMatche
   const emitColor = colorHandler(property);
   return (match, context) => {
     const [colorPart, opacity] = splitOpacity(match[1]);
-    if (opacity != null && !/^\d{1,3}$/.test(opacity)) return undefined;
+    if (opacity != null && !isValidOpacityModifier(opacity)) return undefined;
     if (h.global(colorPart) != null && opacity == null) return emitColor(match, context);
     const arbitrary = h.bracket(colorPart);
     const raw = arbitrary ?? colorPart;

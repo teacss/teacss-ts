@@ -31,11 +31,13 @@ describe("accent-color", () => {
   assertRule("accent-color:[foo]", "");
   assertRule("accent-color:$x", ".accent-color\\:\\$x{accent-color:var(--x);}");
   assertRule("accent-color:blue-800/50", ".accent-color\\:blue-800\\/50{accent-color:color-mix(in oklab, var(--color-blue-800) 50%, transparent);}");
+  assertRule("accent-color:blue-800/101", "");
   assertRule("accent-color:blue-800!", ".accent-color\\:blue-800\\!{accent-color:var(--color-blue-800) !important;}");
 
   assertRule("accent-color:red-13", "");
 
   assertMerge(["accent-color:blue-800", "accent-color:[foo]"], "accent-color:blue-800 accent-color:[foo]");
+  assertMerge(["accent-color:blue-800", "accent-color:red/101"], "accent-color:blue-800 accent-color:red/101");
 });
 
 describe("caret-color", () => {
