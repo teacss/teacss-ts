@@ -11,7 +11,7 @@ export default defineConfig([
     entry: { extension: "src/extension.ts" },
     format: ["cjs"],
     platform: "node",
-    deps: { neverBundle: ["vscode"] },
+    deps: { neverBundle: ["vscode"], onlyBundle: false },
     sourcemap: true,
     clean: false,
     dts: false,
@@ -25,7 +25,7 @@ export default defineConfig([
     // Only `vscode` is external (provided by the host). Config now resolves from
     // the CSS entry, so the server bundle has no unconfig/jiti and no css-tree —
     // nothing with lazy-required data files that break once inlined.
-    deps: { neverBundle: ["vscode"] },
+    deps: { neverBundle: ["vscode"], onlyBundle: false },
     // The server entry is a side-effect-only import; the language-server package
     // declares `sideEffects: false`, so tree-shaking would drop it. Keep it off —
     // this is an application bundle, not a library.

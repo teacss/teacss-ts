@@ -8,6 +8,17 @@ describe("Storybook manager config", () => {
     expect(source).toContain("navSize");
     expect(/navSize:\s*220\b/.test(source)).toEqual(true);
   });
+
+  it("labels the built-in zoom popover for assistive technology", () => {
+    const manifest = JSON.parse(readFileSync("package.json", "utf8"));
+    const runtime = readFileSync("node_modules/storybook/dist/manager/runtime.js", "utf8");
+    const zoomStart = runtime.indexOf("Zoom2 = memo");
+    const zoomPopover = runtime.slice(zoomStart, zoomStart + 1_000);
+
+    expect(manifest.patchedDependencies?.["storybook@10.4.6"]).toEqual("patches/storybook@10.4.6.patch");
+    expect(zoomStart > -1).toEqual(true);
+    expect(zoomPopover).toContain('ariaLabel: "Change zoom level"');
+  });
 });
 
 describe("Storybook preview config", () => {

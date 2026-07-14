@@ -94,5 +94,8 @@
     "prettier": "^3.9.4",
     "tinyglobby": "^0.2.17",
     "unplugin-utils": "^0.3.2"
+  },
+  "patchedDependencies": {
+    "storybook@10.4.6": "patches/storybook@10.4.6.patch"
   }
 }
