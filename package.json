@@ -16,6 +16,7 @@
     "packages-integrations/*"
   ],
   "scripts": {
+    "audit:dependencies": "bun audit",
     "audit:learning": "bun run scripts/audit-story-learning.mjs",
     "audit:stories": "bun run scripts/audit-standard-stories.mjs",
     "bench": "bun run build && cd bench && bun install && bun run bench.mjs",
@@ -37,6 +38,11 @@
     "typecheck": "bunx tsc -p tsconfig.json --noEmit",
     "verify": "bun run lint:check && bun run typecheck && bun run build && bun run check:packaging && bun run check:examples && bun run test"
   },
+  "overrides": {
+    "@storybook/react": "10.5.0",
+    "esbuild": "0.28.1",
+    "storybook": "10.5.0"
+  },
   "devDependencies": {
     "@biomejs/biome": "2.5.2",
     "@devjskit/biome-config": "^0.2.2",
@@ -45,10 +51,10 @@
     "@rsbuild/core": "^2.1.4",
     "@rsbuild/plugin-react": "^2.1.0",
     "@rsbuild/plugin-svgr": "^2.0.5",
-    "@storybook/addon-links": "^10.4.6",
-    "@storybook/addon-themes": "^10.4.6",
-    "@storybook/cli": "^10.4.6",
-    "@storybook/react": "^10.4.6",
+    "@storybook/addon-links": "^10.5.0",
+    "@storybook/addon-themes": "^10.5.0",
+    "@storybook/cli": "^10.5.0",
+    "@storybook/react": "^10.5.0",
     "@teacss/preset-standard": "workspace:*",
     "@teacss/rsbuild": "workspace:*",
     "@types/react": "^19.2.17",
@@ -58,7 +64,7 @@
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
     "sort-package-json": "4.0.0",
-    "storybook": "^10.4.6",
+    "storybook": "^10.5.0",
     "storybook-react-rsbuild": "^3.3.4",
     "tinyglobby": "catalog:",
     "tsdown": "^0.22.3",
@@ -96,6 +102,6 @@
     "unplugin-utils": "^0.3.2"
   },
   "patchedDependencies": {
-    "storybook@10.4.6": "patches/storybook@10.4.6.patch"
+    "storybook@10.5.0": "patches/storybook@10.5.0.patch"
   }
 }
