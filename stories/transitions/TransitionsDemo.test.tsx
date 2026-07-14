@@ -38,10 +38,7 @@ describe("basic Transition demos", () => {
 
     expect(html.includes("transition:full applies TeaCSS&#x27;s complete common-property transition preset.")).toEqual(true);
     expect(html.includes("Bracket and variable values represent the complete CSS transition shorthand.")).toEqual(true);
-    expect(html.includes('data-token="transition:full"')).toEqual(true);
-    expect(html.includes('data-token="transition:[opacity_200ms_ease]"')).toEqual(true);
     expect(html.includes('data-transition-active-class="opacity:50"')).toEqual(true);
-    expect(html.includes('data-token="transition"')).toEqual(false);
   });
 
   it("gives active color states explicit priority over their base color", () => {
@@ -50,20 +47,6 @@ describe("basic Transition demos", () => {
 
     expect(transitionHtml.includes('data-transition-active-class="bg-color:green-600!"')).toEqual(true);
     expect(propertyHtml.includes('data-transition-active-class="bg-color:pink-500!"')).toEqual(true);
-  });
-
-  it("describes timing keywords, theme curves, and indirect forms accurately", () => {
-    const html = renderToStaticMarkup(<TransitionTimingFunctionDemo />);
-
-    expect(html.includes("Jumps to the end state at the end of the duration.")).toEqual(true);
-    expect(html.includes("Uses the accelerating theme curve through --timing-accelerate.")).toEqual(true);
-    expect(html.includes("Uses an explicit CSS easing function from bracket syntax.")).toEqual(true);
-    expect(html.includes("Reads transition-timing-function from a value-side CSS variable.")).toEqual(true);
-    expect(html.includes('data-reference-group="theme-tokens"')).toEqual(true);
-    expect(html.includes("transition-timing:accelerate")).toEqual(true);
-    expect(html.includes("transition-timing:decelerate")).toEqual(true);
-    expect(html.includes("transition-timing:smooth")).toEqual(true);
-    expect(html.includes("transition-timing:tooltip")).toEqual(true);
   });
 });
 

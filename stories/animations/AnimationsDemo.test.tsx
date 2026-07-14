@@ -51,7 +51,6 @@ describe("finite animation replay", () => {
     expect(delayHtml.includes("Bare millisecond values")).toEqual(true);
     expect(durationHtml.includes("Theme duration tokens")).toEqual(false);
     expect(delayHtml.includes("Theme delay tokens")).toEqual(false);
-    expect(durationHtml.includes("On a time-based timeline, auto behaves as 0s; on a scroll- or view-progress timeline, it fills the available attachment range.")).toEqual(true);
   });
 
   it("makes every finite animation-fill-mode comparison replayable", () => {
@@ -72,8 +71,6 @@ describe("finite animation replay", () => {
     expect(html.includes("animation-timing:decelerate")).toEqual(true);
     expect(html.includes("animation-timing:smooth")).toEqual(true);
     expect(html.includes("animation-timing:tooltip")).toEqual(true);
-    expect(html.includes('data-reference-group="theme-tokens"')).toEqual(true);
-    expect(html.includes("Uses the accelerating theme curve through --timing-accelerate.")).toEqual(true);
   });
 
   it("loads keyframes through animation while comparing direction and play-state longhands", () => {
@@ -149,8 +146,5 @@ describe("finite animation replay", () => {
     expect(html.includes("animation-range-start:scroll")).toEqual(true);
     expect(html.includes("animation-range-end:scroll")).toEqual(true);
     expect(html.includes("animation-range-start:10%")).toEqual(true);
-    expect(html.includes("fully contained by, or fully covers, the view-progress visibility range")).toEqual(true);
-    expect(html.includes("startmost scroll position of the scroll container underlying the view-progress timeline")).toEqual(true);
-    expect(html.includes("endmost scroll position of the scroll container underlying the view-progress timeline")).toEqual(true);
   });
 });

@@ -59,23 +59,11 @@ describe("ScrollbarColorDemo", () => {
     expect(html.includes("scrollbar-color:teal-500/50")).toEqual(false);
     expect(html.includes("scrollbar-color:rgb(0,0,0)")).toEqual(false);
     expect(html.includes("scrollbar-color:current")).toEqual(false);
-
-    expect(html.includes('data-scrollbarcolor-token-reference=""')).toEqual(true);
-    expect(html.includes('data-family="gray"')).toEqual(false);
-    expect(html.includes('data-family="red"')).toEqual(false);
-    expect(html.includes(">Token reference</h3>")).toEqual(true);
-    expect(html.includes(">CSS keywords</p>")).toEqual(true);
-    expect(html.includes(">Supported forms</p>")).toEqual(true);
-    expect(html.includes(">Global keywords</p>")).toEqual(true);
-    expect(html.includes("scrollbar-color:$value|auto")).toEqual(true);
-    expect(html.includes("scrollbar-color:[red_blue]")).toEqual(true);
-    expect(html.includes("scrollbar-color:auto")).toEqual(true);
-    expect(html.includes('data-reference-subgroup="scrollbar-color"')).toEqual(false);
   });
 });
 
 describe("ScrollMarginDemo", () => {
-  it("organizes examples and token references like spacing with separated direction suffixes", () => {
+  it("organizes examples like spacing with separated direction suffixes", () => {
     const html = renderDemo(ScrollMarginDemo);
 
     expect(html.includes(">All sides</h4>")).toEqual(true);
@@ -89,15 +77,11 @@ describe("ScrollMarginDemo", () => {
     expect(html.includes("scroll-m-t:4x")).toEqual(true);
     expect(html.includes("scroll-mx:4x")).toEqual(false);
     expect(html.includes("scroll-ms:4x")).toEqual(false);
-    expect(html.includes('data-reference-subgroup="scroll-m-x"')).toEqual(true);
-    expect(html.includes('data-reference-subgroup="scroll-m-a"')).toEqual(true);
-    expect(html.includes(">scroll-margin-left + scroll-margin-right</p>")).toEqual(true);
-    expect(html.includes(">scroll-margin-inline</p>")).toEqual(true);
   });
 });
 
 describe("ScrollPaddingDemo", () => {
-  it("organizes examples and token references like spacing with separated direction suffixes", () => {
+  it("organizes examples like spacing with separated direction suffixes", () => {
     const html = renderDemo(ScrollPaddingDemo);
 
     expect(html.includes(">All sides</h4>")).toEqual(true);
@@ -111,15 +95,11 @@ describe("ScrollPaddingDemo", () => {
     expect(html.includes("scroll-p-t:4x")).toEqual(true);
     expect(html.includes("scroll-px:4x")).toEqual(false);
     expect(html.includes("scroll-ps:4x")).toEqual(false);
-    expect(html.includes('data-reference-subgroup="scroll-p-x"')).toEqual(true);
-    expect(html.includes('data-reference-subgroup="scroll-p-a"')).toEqual(true);
-    expect(html.includes(">scroll-padding-left + scroll-padding-right</p>")).toEqual(true);
-    expect(html.includes(">scroll-padding-inline</p>")).toEqual(true);
   });
 });
 
 describe("OverscrollBehaviorDemo", () => {
-  it("organizes token references by overscroll CSS property and axis prefix", () => {
+  it("organizes overscroll examples by axis prefix", () => {
     const html = renderDemo(OverscrollBehaviorDemo);
 
     expect(html.includes("overscroll:contain")).toEqual(true);
@@ -128,16 +108,6 @@ describe("OverscrollBehaviorDemo", () => {
     expect(html.includes("overscroll-a:contain")).toEqual(true);
     expect(html.includes("overscroll-c:none")).toEqual(true);
     expect(html.includes("overscroll-behavior:contain")).toEqual(false);
-    expect(html.includes('data-reference-subgroup="overscroll"')).toEqual(true);
-    expect(html.includes('data-reference-subgroup="overscroll-x"')).toEqual(true);
-    expect(html.includes('data-reference-subgroup="overscroll-y"')).toEqual(true);
-    expect(html.includes('data-reference-subgroup="overscroll-a"')).toEqual(true);
-    expect(html.includes('data-reference-subgroup="overscroll-c"')).toEqual(true);
-    expect(html.includes(">overscroll-behavior</p>")).toEqual(true);
-    expect(html.includes(">overscroll-behavior-x</p>")).toEqual(true);
-    expect(html.includes(">overscroll-behavior-y</p>")).toEqual(true);
-    expect(html.includes(">overscroll-behavior-inline</p>")).toEqual(true);
-    expect(html.includes(">overscroll-behavior-block</p>")).toEqual(true);
   });
 
   it("demonstrates chaining with independently scrollable nested containers", () => {
@@ -159,7 +129,7 @@ describe("OverscrollBehaviorDemo", () => {
 });
 
 describe("scroll snap demos", () => {
-  it("uses full scroll-snap property tokens in core examples and token references", () => {
+  it("uses full scroll-snap property tokens in core examples", () => {
     const typeHtml = renderDemo(ScrollSnapTypeDemo);
     const alignHtml = renderDemo(ScrollSnapAlignDemo);
     const stopHtml = renderDemo(ScrollSnapStopDemo);
@@ -168,27 +138,21 @@ describe("scroll snap demos", () => {
     expect(typeHtml.includes(">Strict snapping</h4>")).toEqual(true);
     expect(typeHtml.includes("scroll-snap-type:x-mandatory")).toEqual(true);
     expect(hasStandaloneToken(typeHtml, "snap-type:x-mandatory")).toEqual(false);
-    expect(typeHtml.includes('data-reference-subgroup="scroll-snap-type"')).toEqual(true);
-    expect(typeHtml.includes(">scroll-snap-type</p>")).toEqual(true);
 
     expect(alignHtml.includes(">Start alignment</h4>")).toEqual(true);
     expect(alignHtml.includes(">Center alignment</h4>")).toEqual(true);
     expect(alignHtml.includes("scroll-snap-align:center")).toEqual(true);
     expect(hasStandaloneToken(alignHtml, "snap-align:center")).toEqual(false);
-    expect(alignHtml.includes('data-reference-subgroup="scroll-snap-align"')).toEqual(true);
-    expect(alignHtml.includes(">scroll-snap-align</p>")).toEqual(true);
 
     expect(stopHtml.includes(">Normal stop</h4>")).toEqual(true);
     expect(stopHtml.includes(">Forced stop</h4>")).toEqual(true);
     expect(stopHtml.includes("scroll-snap-stop:always")).toEqual(true);
     expect(hasStandaloneToken(stopHtml, "snap-stop:always")).toEqual(false);
-    expect(stopHtml.includes('data-reference-subgroup="scroll-snap-stop"')).toEqual(true);
-    expect(stopHtml.includes(">scroll-snap-stop</p>")).toEqual(true);
   });
 });
 
 describe("ScrollMarkerGroupDemo", () => {
-  it("organizes examples and token references like padding with semantic groups", () => {
+  it("organizes examples like padding with semantic groups", () => {
     const html = renderDemo(ScrollMarkerGroupDemo);
 
     expect(html.includes(">Disabled marker group</h4>")).toEqual(true);
@@ -201,13 +165,11 @@ describe("ScrollMarkerGroupDemo", () => {
     expect(html.includes("scroll-marker-group:tabs")).toEqual(true);
     expect(html.includes("scroll-marker-group:[before_tabs]")).toEqual(true);
     expect(html.includes("scroll-marker-group:$group")).toEqual(true);
-    expect(html.includes('data-reference-subgroup="scroll-marker-group"')).toEqual(true);
-    expect(html.includes(">scroll-marker-group</p>")).toEqual(true);
   });
 });
 
 describe("ScrollTargetGroupDemo", () => {
-  it("organizes examples and token references like padding with semantic groups", () => {
+  it("organizes examples like padding with semantic groups", () => {
     const html = renderDemo(ScrollTargetGroupDemo);
 
     expect(html.includes(">Browser grouping</h4>")).toEqual(true);
@@ -216,8 +178,6 @@ describe("ScrollTargetGroupDemo", () => {
     expect(html.includes("scroll-target-group:auto")).toEqual(true);
     expect(html.includes("scroll-target-group:none")).toEqual(true);
     expect(html.includes("scroll-target-group:$group")).toEqual(true);
-    expect(html.includes('data-reference-subgroup="scroll-target-group"')).toEqual(true);
-    expect(html.includes(">scroll-target-group</p>")).toEqual(true);
   });
 });
 

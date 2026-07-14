@@ -82,21 +82,6 @@ describe("representative transform values", () => {
     expect(html.includes("zoom:1.5")).toEqual(true);
     expect(source.includes('{ className: "translate-z:full" }')).toEqual(false);
   });
-
-  it("describes static, fractional, exact, and variable translate forms by their real semantics", () => {
-    const translateHtml = renderToStaticMarkup(<TranslateDemo />);
-    const translateZHtml = renderToStaticMarkup(<TranslateZDemo />);
-
-    expect(translateHtml.includes("Disables the individual translate property.")).toEqual(true);
-    expect(translateHtml.includes("Moves along the x axis by spacing step 1.")).toEqual(true);
-    expect(translateHtml.includes("Moves along the x axis by 50% of the element size.")).toEqual(true);
-    expect(translateHtml.includes("one to three components")).toEqual(true);
-    expect(translateHtml.includes("translate:[8px_4px_18px]")).toEqual(true);
-    expect(translateHtml.includes("Uses an explicit CSS value for translate; bracket syntax preserves spaces and combined keywords.")).toEqual(true);
-    expect(translateHtml.includes("Reads translate from a CSS variable.")).toEqual(true);
-    expect(translateZHtml.includes("Uses an explicit CSS value for translate-z; bracket syntax preserves spaces and combined keywords.")).toEqual(true);
-    expect(translateZHtml.includes("Reads translate-z from a CSS variable.")).toEqual(true);
-  });
 });
 
 describe("TransformBoxDemo", () => {

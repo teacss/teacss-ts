@@ -606,7 +606,7 @@ const rawW3cPropertyCoverageGroups = [
         "teacss": "unsupported",
         "w3cStatus": "FPWD",
         "syntax": [],
-        "note": "Not provided as a separate property because `background-repeat-x` is already covered by the practical TeaCSS intent `bg-repeat:x` and the corresponding CSS repeat keywords. A dedicated `background-repeat-x:` class would create two ways to express the same behavior while making override order harder to explain. The omission keeps the background-repeat model compact and predictable."
+        "note": "Not provided as a separate property because the standard background-repeat property already expresses this behavior through the canonical `bg-repeat:repeat-x` value. A dedicated `background-repeat-x:` class would create two ways to express the same behavior while making override order harder to explain. The omission keeps the background-repeat model compact and predictable."
       },
       {
         "property": "background-repeat-y",
@@ -614,7 +614,7 @@ const rawW3cPropertyCoverageGroups = [
         "teacss": "unsupported",
         "w3cStatus": "FPWD",
         "syntax": [],
-        "note": "Not provided as a separate property because `background-repeat-y` is already covered by the practical TeaCSS intent `bg-repeat:y` and the corresponding CSS repeat keywords. A dedicated `background-repeat-y:` class would create two ways to express the same behavior while making override order harder to explain. The omission keeps the background-repeat model compact and predictable."
+        "note": "Not provided as a separate property because the standard background-repeat property already expresses this behavior through the canonical `bg-repeat:repeat-y` value. A dedicated `background-repeat-y:` class would create two ways to express the same behavior while making override order harder to explain. The omission keeps the background-repeat model compact and predictable."
       },
       {
         "property": "background-size",

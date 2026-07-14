@@ -7,9 +7,8 @@ import { defaultSettings, semanticTokensLegend, TeacssLanguageService } from "@t
 const demoRoot = join(import.meta.dir, "..", "demo");
 const repoRoot = join(import.meta.dir, "..", "..", "..");
 
-const concretePaletteScopes = [
+const presetDemoPaletteScopes = [
   "property.teacss",
-  "class.teacss",
   "keyword.teacss",
   "number.teacss",
   "enumMember.teacss",
@@ -133,7 +132,7 @@ async function collectSegments(service: TeacssLanguageService, doc: ReturnType<t
   return segments;
 }
 
-test("demo color cases cover every concrete TeaCSS palette scope", async () => {
+test("demo color cases cover every active preset-standard palette scope", async () => {
   const service = new TeacssLanguageService({
     rootPath: demoRoot,
     logger: { log() {}, warn() {} },
@@ -150,7 +149,7 @@ test("demo color cases cover every concrete TeaCSS palette scope", async () => {
     for (const scope of await collectScopes(service, demoDoc(file, languageId))) scopes.add(scope);
   }
 
-  expect([...scopes].filter((scope) => concretePaletteScopes.includes(scope)).sort()).toEqual(concretePaletteScopes);
+  expect([...scopes].filter((scope) => presetDemoPaletteScopes.includes(scope)).sort()).toEqual(presetDemoPaletteScopes);
 });
 
 test("monokai preview covers descendant universal selector condition markers", async () => {

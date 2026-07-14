@@ -1,7 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { createGenerator } from "@teacss/core";
 import { conflicts } from "./conflicts";
-import { globalKeywords, positionValues } from "./constants";
 import { directionMap, radiusCornersForConflict } from "./helpers/mappings";
 import { presetStandard } from "./index";
 import { cn } from "./merge";
@@ -521,13 +520,12 @@ describe("standard conflict table", () => {
     }
   });
 
-  it("keeps the isolated position keywords synchronized with the standard values", () => {
-    const expected = positionValues.filter((value) => !(globalKeywords as readonly string[]).includes(value));
+  it("does not publish removed bare position keywords", () => {
     const actual = Object.entries(conflicts.keywords)
       .filter(([, atoms]) => atoms === "position")
       .map(([value]) => value);
 
-    expect(actual).toEqual(expected);
+    expect(actual).toEqual([]);
   });
 });
 

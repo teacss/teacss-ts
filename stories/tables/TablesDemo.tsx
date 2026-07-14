@@ -52,8 +52,6 @@ const borderCollapseRows = [
   { className: "border-collapse:collapse", guidance: "Merges adjacent table cell borders into one shared line.", css: "border-collapse:collapse;" },
   { className: "border-collapse:separate", guidance: "Keeps each cell's border separate, allowing border-spacing to create gutters.", css: "border-collapse:separate;" },
   ...cssWideGuidanceRows("border-collapse", "border-collapse"),
-  { className: "border-collapse", guidance: "Bare shorthand: collapses adjacent table cell borders.", css: "border-collapse:collapse;" },
-  { className: "border-separate", guidance: "Bare shorthand: keeps cell borders separate so spacing can show.", css: "border-collapse:separate;" },
 ] satisfies RuleGuidanceRow[];
 
 function borderSpacingCss(prefix: "border-spacing" | "border-spacing-x" | "border-spacing-y", value: (typeof spacingValues)[number]) {
@@ -118,7 +116,7 @@ function TableLayoutTokenReference() {
 }
 
 function BorderCollapseTokenReference() {
-  return keywordTokenReference("table-border-collapse", borderCollapseRows, ["collapse", "separate"], ["border-collapse", "border-separate"]);
+  return keywordTokenReference("table-border-collapse", borderCollapseRows, ["collapse", "separate"]);
 }
 
 function BorderSpacingTokenReference() {
@@ -204,9 +202,9 @@ export function BorderCollapseDemo() {
     <DemoCanvasWithReference
       title="border-collapse"
       intro="Controls whether adjacent table cell borders collapse into a shared line or stay separated."
-      examplesNote="Core table border-collapse forms: CSS keywords and TeaCSS bare shorthands."
+      examplesNote="Core table border-collapse forms use explicit CSS keyword values."
       reference={<BorderCollapseTokenReference />}
-      referenceNote="CSS keywords, TeaCSS-supported bare forms, and global keywords for border-collapse."
+      referenceNote="CSS keywords and global keywords for border-collapse."
     >
       <TableCoreExamples
         groups={[
@@ -223,26 +221,6 @@ export function BorderCollapseDemo() {
               </TableSample>,
               <TableSample key="separate" label="border-collapse:separate">
                 <table className="border-collapse:separate border-spacing:2x">
-                  <tbody>
-                    <ProduceRows />
-                  </tbody>
-                </table>
-              </TableSample>,
-            ],
-          },
-          {
-            title: "TeaCSS bare forms",
-            note: "The bare shorthands cover the two common table border modes while keeping the emitted CSS predictable.",
-            samples: [
-              <TableSample key="bare-collapse" label="border-collapse">
-                <table className="border-collapse">
-                  <tbody>
-                    <ProduceRows />
-                  </tbody>
-                </table>
-              </TableSample>,
-              <TableSample key="bare-separate" label="border-separate">
-                <table className="border-separate border-spacing:2x">
                   <tbody>
                     <ProduceRows />
                   </tbody>
@@ -273,14 +251,14 @@ export function BorderSpacingDemo() {
             note: "border-spacing only has an effect while the table uses separate borders.",
             samples: [
               <TableSample key="uniform-2x" label="border-spacing:2x">
-                <table className="border-separate border-spacing:2x">
+                <table className="border-collapse:separate border-spacing:2x">
                   <tbody>
                     <ProduceRows />
                   </tbody>
                 </table>
               </TableSample>,
               <TableSample key="uniform-4x" label="border-spacing:4x">
-                <table className="border-separate border-spacing:4x">
+                <table className="border-collapse:separate border-spacing:4x">
                   <tbody>
                     <ProduceRows />
                   </tbody>
@@ -293,7 +271,7 @@ export function BorderSpacingDemo() {
             note: "Combine x/y utilities when columns and rows need different rhythm.",
             samples: [
               <TableSample key="x4-y1" label="border-spacing-x:4x border-spacing-y:1x">
-                <table className="border-separate border-spacing-x:4x border-spacing-y:1x">
+                <table className="border-collapse:separate border-spacing-x:4x border-spacing-y:1x">
                   <tbody>
                     <ProduceRows />
                   </tbody>
@@ -323,7 +301,7 @@ export function TableLayoutDemo() {
             note: "Both tables have the same width; fixed layout ignores the long cell when assigning columns.",
             samples: [
               <TableSample key="fixed" label="table-layout:fixed">
-                <table className={`border-collapse table-layout:fixed ${tableWidthClassName}`}>
+                <table className={`border-collapse:collapse table-layout:fixed ${tableWidthClassName}`}>
                   <colgroup>
                     <col className={narrowColumnClassName} />
                     <col />
@@ -338,7 +316,7 @@ export function TableLayoutDemo() {
                 </table>
               </TableSample>,
               <TableSample key="auto" label="table-layout:auto">
-                <table className={`border-collapse table-layout:auto ${tableWidthClassName}`}>
+                <table className={`border-collapse:collapse table-layout:auto ${tableWidthClassName}`}>
                   <tbody>
                     <tr>
                       <td className={cellClassName}>A</td>
@@ -366,7 +344,7 @@ export function CaptionSideDemo() {
             note: "The caption element is identical; only caption-side changes where it is laid out.",
             samples: [
               <TableSample key="top" label="caption-side:top">
-                <table className="border-collapse caption-side:top">
+                <table className="border-collapse:collapse caption-side:top">
                   <caption className={captionClassName}>Produce</caption>
                   <tbody>
                     <ProduceRows />
@@ -374,7 +352,7 @@ export function CaptionSideDemo() {
                 </table>
               </TableSample>,
               <TableSample key="bottom" label="caption-side:bottom">
-                <table className="border-collapse caption-side:bottom">
+                <table className="border-collapse:collapse caption-side:bottom">
                   <caption className={captionClassName}>Produce</caption>
                   <tbody>
                     <ProduceRows />
@@ -388,7 +366,7 @@ export function CaptionSideDemo() {
             note: "Inline-side values follow the current writing mode when a browser supports them.",
             samples: [
               <TableSample key="inline-start" label="caption-side:inline-start">
-                <table className="border-collapse caption-side:inline-start">
+                <table className="border-collapse:collapse caption-side:inline-start">
                   <caption className={captionClassName}>Produce</caption>
                   <tbody>
                     <ProduceRows />
@@ -396,7 +374,7 @@ export function CaptionSideDemo() {
                 </table>
               </TableSample>,
               <TableSample key="inline-end" label="caption-side:inline-end">
-                <table className="border-collapse caption-side:inline-end">
+                <table className="border-collapse:collapse caption-side:inline-end">
                   <caption className={captionClassName}>Produce</caption>
                   <tbody>
                     <ProduceRows />
@@ -421,14 +399,14 @@ export function EmptyCellsDemo() {
             note: "The second row has an intentionally empty cell so the property has something to affect.",
             samples: [
               <TableSample key="show" label="cells-empty:show">
-                <table className="border-separate border-spacing:2x cells-empty:show">
+                <table className="border-collapse:separate border-spacing:2x cells-empty:show">
                   <tbody>
                     <GappyRows />
                   </tbody>
                 </table>
               </TableSample>,
               <TableSample key="hide" label="cells-empty:hide">
-                <table className="border-separate border-spacing:2x cells-empty:hide">
+                <table className="border-collapse:separate border-spacing:2x cells-empty:hide">
                   <tbody>
                     <GappyRows />
                   </tbody>

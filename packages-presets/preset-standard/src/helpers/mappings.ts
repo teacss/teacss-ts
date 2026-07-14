@@ -154,28 +154,3 @@ export const gridDirectionMap: Record<string, string> = {
   max: "max-content",
   fr: "minmax(0,1fr)",
 };
-
-export const wordBreakMap: Record<string, string> = {
-  all: "break-all",
-  keep: "keep-all",
-};
-
-export const repeatMap: Record<string, string> = {
-  x: "repeat-x",
-  y: "repeat-y",
-  no: "no-repeat",
-  none: "no-repeat",
-  both: "repeat",
-  round: "round",
-  space: "space",
-};
-
-export const boxMap: Record<string, string> = {
-  border: "border-box",
-  padding: "padding-box",
-  content: "content-box",
-  fill: "fill-box",
-  stroke: "stroke-box",
-  view: "view-box",
-  text: "text",
-};

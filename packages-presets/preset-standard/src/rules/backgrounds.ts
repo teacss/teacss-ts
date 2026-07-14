@@ -1,6 +1,6 @@
 import type { Rule } from "@teacss/core";
 import * as constants from "../constants";
-import { boxMap, colorHandler, h, makeStaticRules, placementMap, repeatMap } from "../helpers";
+import { colorHandler, h, makeStaticRules, placementMap } from "../helpers";
 import type { Theme } from "../types";
 
 const bgColor = colorHandler("background-color");
@@ -12,9 +12,9 @@ const bgColor = colorHandler("background-color");
 
 export const backgrounds: Rule<Theme>[] = [
   ...makeStaticRules("bg-position", constants.backgroundPositionValues, { property: "background-position", valueMap: placementMap }),
-  ...makeStaticRules("bg-origin", constants.backgroundOriginValues, { property: "background-origin", valueMap: boxMap }),
-  ...makeStaticRules("bg-repeat", constants.backgroundRepeatValues, { property: "background-repeat", valueMap: repeatMap }),
-  ...makeStaticRules("bg-clip", constants.backgroundClipValues, { property: "background-clip", valueMap: boxMap }),
+  ...makeStaticRules("bg-origin", constants.backgroundOriginValues, { property: "background-origin" }),
+  ...makeStaticRules("bg-repeat", constants.backgroundRepeatValues, { property: "background-repeat" }),
+  ...makeStaticRules("bg-clip", constants.backgroundClipValues, { property: "background-clip" }),
   ...makeStaticRules("bg-image", constants.backgroundImageValues, { property: "background-image" }),
   ...makeStaticRules("bg-attachment", constants.backgroundAttachmentValues, { property: "background-attachment" }),
   ...makeStaticRules("bg-size", constants.backgroundSizeValues, { property: "background-size", valueMap: { full: "100%" } }),

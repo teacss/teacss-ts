@@ -470,7 +470,7 @@ function PositionFixedSample({ className }: { className: string }) {
   return (
     <div className={positionSampleClassName}>
       <PositionTokenRow tokens={[className, "i-t:2x", "i-r:2x"]} />
-      <div className={`${positionSurfaceClassName} relative transform:[translateZ(0)] min-h:[96px] p:3x`} data-position-fixed-context="transformed-containing-block">
+      <div className={`${positionSurfaceClassName} position:relative transform:[translateZ(0)] min-h:[96px] p:3x`} data-position-fixed-context="transformed-containing-block">
         <span className="font-size:[11.5px] text-color:[color-mix(in_oklab,currentColor_55%,transparent)]">transformed containing block</span>
         <span className={`${className} i-t:2x i-r:2x z-index:10 ${boxClassName}`} data-position-fixed-target={className}>
           fixed
@@ -541,25 +541,10 @@ const positionExampleGroups: readonly StandardGeneratedExampleGroup[] = [
       },
     ],
   },
-  {
-    title: "Bare aliases",
-    note: "Bare position keywords emit the same CSS when the shorter class is easier to read in markup.",
-    samples: [
-      {
-        key: "position-bare",
-        node: (
-          <div className={samplesClassName}>
-            <PositionCornerSample containerClassName="relative" childClassName="absolute" />
-            <PositionStickySample className="sticky" />
-          </div>
-        ),
-      },
-    ],
-  },
 ];
 
 const zIndexSampleClassName = "d:grid gap:[6px] flex-grow:1 flex-shrink:1 flex-basis:[260px] min-w:0 max-w:full";
-const zIndexSurfaceClassName = `${demoCompactFrameClassName} min-h:[156px] p:3x overflow:hidden box-sizing:border-box relative isolation:isolate`;
+const zIndexSurfaceClassName = `${demoCompactFrameClassName} min-h:[156px] p:3x overflow:hidden box-sizing:border-box position:relative isolation:isolate`;
 const zIndexLayerClassName = `${boxClassName} min-w:[78px] text-align:center shadow:[0_10px_22px_rgb(15_23_42_/_0.18)] border-width:1 border-style:solid border-color:[rgb(255_255_255_/_0.24)]`;
 
 type ZIndexLayer = {
@@ -588,13 +573,13 @@ function ZIndexStackSample({ layers, variables }: { layers: readonly ZIndexLayer
     <div className={zIndexSampleClassName}>
       <ZIndexTokenRow tokens={layers.map((layer) => layer.className)} />
       <div className={zIndexSurfaceClassName} data-z-index-context="isolated" style={variables}>
-        <span className="absolute i-t:3x i-l:3x font-size:[11.5px] text-color:[color-mix(in_oklab,currentColor_55%,transparent)]">same stacking context</span>
-        <span aria-hidden="true" className="absolute i-t:[42px] i-r:[16px] i-b:[28px] i-l:[16px] border-width:1 border-style:dashed border-color:[color-mix(in_oklab,currentColor_22%,transparent)] bg-color:[color-mix(in_oklab,currentColor_4%,transparent)]" />
-        <span className={`absolute z-index:auto i-t:[54px] i-l:[20px] bg-color:[#64748b] ${zIndexLayerClassName}`} data-z-index-stack="z-index:auto">
+        <span className="position:absolute i-t:3x i-l:3x font-size:[11.5px] text-color:[color-mix(in_oklab,currentColor_55%,transparent)]">same stacking context</span>
+        <span aria-hidden="true" className="position:absolute i-t:[42px] i-r:[16px] i-b:[28px] i-l:[16px] border-width:1 border-style:dashed border-color:[color-mix(in_oklab,currentColor_22%,transparent)] bg-color:[color-mix(in_oklab,currentColor_4%,transparent)]" />
+        <span className={`position:absolute z-index:auto i-t:[54px] i-l:[20px] bg-color:[#64748b] ${zIndexLayerClassName}`} data-z-index-stack="z-index:auto">
           baseline
         </span>
         {layers.map((layer) => (
-          <span key={layer.className} className={`absolute ${layer.className} ${layer.positionClassName} ${layer.toneClassName} ${zIndexLayerClassName}`} data-z-index-stack={layer.className}>
+          <span key={layer.className} className={`position:absolute ${layer.className} ${layer.positionClassName} ${layer.toneClassName} ${zIndexLayerClassName}`} data-z-index-stack={layer.className}>
             {layer.label}
           </span>
         ))}

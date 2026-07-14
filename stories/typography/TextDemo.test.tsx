@@ -41,14 +41,9 @@ describe("text demos", () => {
     expect(textWrapHtml.includes(">text-wrap:</code>")).toEqual(false);
   });
 
-  it("keeps text-color core examples representative while documenting the full reference taxonomy", () => {
+  it("keeps text-color core examples representative", () => {
     const fullHtml = renderDemo(TextColorDemo);
     const html = coreExamples(fullHtml);
-    const cssKeywordIndex = fullHtml.indexOf('data-reference-group="css-color-keywords"');
-    const supportedIndex = fullHtml.indexOf('data-reference-group="supported-forms"');
-    const globalIndex = fullHtml.indexOf('data-reference-group="global-keywords"');
-    const cssKeywordReference = fullHtml.slice(cssKeywordIndex, supportedIndex);
-    const supportedReference = fullHtml.slice(supportedIndex, globalIndex);
 
     expect(html.includes(">Theme tokens</h4>")).toEqual(true);
     expect(html.includes(">CSS keywords</h4>")).toEqual(true);
@@ -59,19 +54,6 @@ describe("text demos", () => {
     expect(countOccurrences(html, 'data-typography-core-token="text-color:')).toEqual(6);
     expect(fullHtml.includes("Representative theme tokens and CSS color keywords are shown here; the complete palette and keyword surface remains in Token reference.")).toEqual(true);
     expect(fullHtml.includes("Theme palette tokens, CSS color keywords, TeaCSS-supported forms, and global keywords for text-color.")).toEqual(true);
-    expect(fullHtml.includes('data-reference-group="red"')).toEqual(true);
-    expect(fullHtml.includes('data-reference-group="css-color-keywords"')).toEqual(true);
-    expect(fullHtml.includes('data-reference-group="supported-forms"')).toEqual(true);
-    expect(fullHtml.includes('data-reference-group="global-keywords"')).toEqual(true);
-    expect(cssKeywordReference.includes("text-color:red-500/50")).toEqual(false);
-    expect(supportedReference.includes("text-color:red-500/50")).toEqual(true);
-  });
-
-  it("classifies the text-indent px shortcut as a supported form", () => {
-    const html = renderDemo(TextIndentDemo);
-
-    expect(html.includes('data-reference-group="supported-forms"')).toEqual(true);
-    expect(html.indexOf('data-reference-group="supported-forms"') < html.indexOf("text-indent:px")).toEqual(true);
   });
 
   it("uses real direction and parent contexts for text alignment", () => {
@@ -90,8 +72,6 @@ describe("text demos", () => {
     expect(html.includes('data-support-property="text-align" data-support-value="match-parent"')).toEqual(true);
     expect(html.includes('data-support-property="text-align" data-support-value="justify-all"')).toEqual(true);
     expect(html.indexOf('data-support-value="justify-all"') < html.indexOf('data-text-sample="text-align:justify-all"')).toEqual(true);
-    expect(html.includes("Uses an explicit CSS value for text-align")).toEqual(true);
-    expect(html.includes("Reads text-align from a CSS variable")).toEqual(true);
   });
 
   it("contains nowrap and overflow examples inside responsive local measures", () => {
@@ -114,7 +94,6 @@ describe("text demos", () => {
     expect(html.includes('style="')).toEqual(false);
     expect(html.includes("text-indent:8 w:[280px] max-w:full")).toEqual(true);
     expect(html.includes("2rem first-line indent")).toEqual(true);
-    expect(html.includes("Converts the TeaCSS fraction 1/2 to a 50% first-line indent")).toEqual(true);
     expect(html.includes("two character widths")).toEqual(false);
   });
 
@@ -131,12 +110,9 @@ describe("text demos", () => {
     expect(transformHtml.includes("日本語ABC123")).toEqual(true);
     expect(transformHtml.includes("Latin 123 kana")).toEqual(false);
     expect(transformHtml.indexOf('data-support-value="full-size-kana"') < transformHtml.indexOf('data-text-sample="text-transform:full-size-kana"')).toEqual(true);
-    expect(transformHtml.includes("Uses an explicit CSS value for text-transform")).toEqual(true);
-    expect(transformHtml.includes("Reads text-transform from a CSS variable")).toEqual(true);
     expect(wrapStyleHtml.includes('style="')).toEqual(false);
     expect(wrapStyleHtml.includes('data-support="browser-gated"')).toEqual(true);
     expect(wrapStyleHtml.includes('data-support-property="text-wrap-style" data-support-value="pretty"')).toEqual(true);
-    expect(wrapStyleHtml.includes("Reads text-wrap-style from a CSS variable")).toEqual(true);
   });
 
   it("labels browser-dependent text orientation samples with their language and exact support value", () => {

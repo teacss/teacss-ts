@@ -11,19 +11,13 @@ describe("GridColumnsDemo", () => {
     expect(html.includes("grid-columns:3")).toEqual(true);
   });
 
-  it("organizes core examples and token references like spacing", () => {
+  it("organizes core examples like spacing", () => {
     const html = renderDemo(GridColumnsDemo);
 
     expect(html.includes(">Column count scale</h4>")).toEqual(true);
     expect(html.includes(">Custom column tracks</h4>")).toEqual(true);
-    expect(html.includes('data-family="css-keywords"')).toEqual(true);
-    expect(html.includes('data-reference-subgroup="grid-columns"')).toEqual(true);
-    expect(html.includes(">grid-template-columns</p>")).toEqual(true);
-    expect(html.includes(">grid-columns</p>")).toEqual(false);
     expect(html.includes("grid-columns:3")).toEqual(true);
     expect(html.includes("grid-template-columns:3")).toEqual(false);
-    expect(html.includes("TeaCSS convenience alias that emits minmax(0, 1fr)")).toEqual(true);
-    expect(html.includes("when the browser supports the value")).toEqual(false);
   });
 
   it("keeps the custom-track fixture within a narrow story canvas", () => {
@@ -47,14 +41,11 @@ describe("GridRowsDemo", () => {
     expect(html.includes("grid-rows:3")).toEqual(true);
   });
 
-  it("uses semantic core example groups and CSS-property token subgroup titles", () => {
+  it("uses semantic core example groups", () => {
     const html = renderDemo(GridRowsDemo);
 
     expect(html.includes(">Row count scale</h4>")).toEqual(true);
     expect(html.includes(">Custom row tracks</h4>")).toEqual(true);
-    expect(html.includes('data-reference-subgroup="grid-rows"')).toEqual(true);
-    expect(html.includes(">grid-template-rows</p>")).toEqual(true);
-    expect(html.includes(">grid-rows</p>")).toEqual(false);
   });
 
   it("uses the CSS property name in Storybook navigation", () => {
@@ -70,14 +61,11 @@ describe("GridAreasDemo", () => {
     expect(html.includes("grid-areas:$layout")).toEqual(true);
   });
 
-  it("labels grid-areas token references by emitted CSS property", () => {
+  it("uses semantic grid-area example groups", () => {
     const html = renderDemo(GridAreasDemo);
 
     expect(html.includes(">Named area template</h4>")).toEqual(true);
     expect(html.includes(">Clear named template</h4>")).toEqual(true);
-    expect(html.includes('data-reference-subgroup="grid-areas"')).toEqual(true);
-    expect(html.includes(">grid-template-areas</p>")).toEqual(true);
-    expect(html.includes(">grid-areas</p>")).toEqual(false);
   });
 
   it("uses the CSS property name in Storybook navigation", () => {
@@ -86,14 +74,11 @@ describe("GridAreasDemo", () => {
 });
 
 describe("GridColumnSpanDemo", () => {
-  it("keeps span utilities visible while labeling the token reference by grid-column", () => {
+  it("keeps span utilities visible", () => {
     const html = renderDemo(GridColumnSpanDemo);
 
     expect(html.includes(">Span 2 columns</h4>")).toEqual(true);
     expect(html.includes(">Full column span</h4>")).toEqual(true);
-    expect(html.includes('data-reference-subgroup="grid-column-span"')).toEqual(true);
-    expect(html.includes(">grid-column</p>")).toEqual(true);
-    expect(html.includes(">grid-column-span</p>")).toEqual(false);
     expect(html.includes("grid-column-span:2")).toEqual(true);
   });
 });

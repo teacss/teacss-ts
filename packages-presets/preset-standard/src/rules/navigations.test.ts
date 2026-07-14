@@ -101,10 +101,10 @@ describe("screen-reader", () => {
   assertMerge(["sr:visible!", "sr:only!"], "sr:only!");
   assertMerge(["sr:only@hover", "sr:visible"], "sr:only@hover sr:visible");
   assertMerge(["sr:only@hover", "sr:visible@hover"], "sr:visible@hover");
-  assertMerge(["sr:only", "absolute", "w:4", "h:4", "p:4", "m:4", "overflow:auto", "white-space:normal", "border-width:2"], "sr:only absolute w:4 h:4 p:4 m:4 overflow:auto white-space:normal border-width:2");
-  assertMerge(["absolute", "w:4", "h:4", "p:4", "m:4", "overflow:auto", "white-space:normal", "border-width:2", "sr:only"], "sr:only");
-  assertMerge(["sr:visible", "relative", "w:4", "h:4", "p:4", "m:4", "overflow:hidden", "white-space:nowrap", "border-width:2"], "sr:visible relative w:4 h:4 p:4 m:4 overflow:hidden white-space:nowrap border-width:2");
-  assertMerge(["relative", "w:4", "h:4", "p:4", "m:4", "overflow:hidden", "white-space:nowrap", "border-width:2", "sr:visible"], "sr:visible");
+  assertMerge(["sr:only", "position:absolute", "w:4", "h:4", "p:4", "m:4", "overflow:auto", "white-space:normal", "border-width:2"], "sr:only position:absolute w:4 h:4 p:4 m:4 overflow:auto white-space:normal border-width:2");
+  assertMerge(["position:absolute", "w:4", "h:4", "p:4", "m:4", "overflow:auto", "white-space:normal", "border-width:2", "sr:only"], "sr:only");
+  assertMerge(["sr:visible", "position:relative", "w:4", "h:4", "p:4", "m:4", "overflow:hidden", "white-space:nowrap", "border-width:2"], "sr:visible position:relative w:4 h:4 p:4 m:4 overflow:hidden white-space:nowrap border-width:2");
+  assertMerge(["position:relative", "w:4", "h:4", "p:4", "m:4", "overflow:hidden", "white-space:nowrap", "border-width:2", "sr:visible"], "sr:visible");
   assertMerge(["w:4!", "sr:only"], "w:4! sr:only");
   assertMerge(["w:4", "sr:only!"], "sr:only!");
   assertMerge(["w:4@hover", "sr:only"], "w:4@hover sr:only");

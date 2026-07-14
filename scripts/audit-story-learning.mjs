@@ -212,7 +212,12 @@ function isPaletteReference(property, rows) {
 
 function renderStory(story) {
   const args = story.args ?? {};
-  return renderToStaticMarkup(story.render(args, { args, globals: {}, loaded: {}, parameters: {} }));
+  globalThis.__TEACSS_AUDIT_TOKEN_REFERENCE__ = true;
+  try {
+    return renderToStaticMarkup(story.render(args, { args, globals: {}, loaded: {}, parameters: {} }));
+  } finally {
+    delete globalThis.__TEACSS_AUDIT_TOKEN_REFERENCE__;
+  }
 }
 
 export async function createStoryLearningAudit({ root = process.cwd(), categoriesInput = categories, tablesInput = tables } = {}) {

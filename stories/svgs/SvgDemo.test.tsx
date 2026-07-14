@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { renderDemo } from "../_shared/renderDemo.testUtils";
-import { FillDemo, FillOpacityDemo, MarkerEndDemo, MarkerMidDemo, MarkerStartDemo, PaintOrderDemo, StrokeDasharrayDemo, StrokeDemo, StrokeLinejoinDemo, StrokeMiterlimitDemo, StrokeOpacityDemo, StrokeWidthDemo } from "./SvgDemo";
+import { FillDemo, MarkerEndDemo, MarkerMidDemo, MarkerStartDemo, PaintOrderDemo, StrokeDasharrayDemo, StrokeDemo, StrokeLinejoinDemo, StrokeMiterlimitDemo, StrokeWidthDemo } from "./SvgDemo";
 
 describe("SVG story presentation", () => {
   it("keeps real SVG markers and paint geometry in the authored examples", () => {
@@ -48,29 +48,19 @@ describe("SVG story presentation", () => {
     expect(html.includes("CSS.supports(&quot;stroke-linejoin&quot;, &quot;miter round&quot;)")).toEqual(true);
   });
 
-  it("teaches the current stroke-width keywords in examples and Token reference", () => {
+  it("teaches the current stroke-width keywords in examples", () => {
     const html = renderDemo(StrokeWidthDemo);
 
     expect(html.includes("stroke-width:thin")).toEqual(true);
     expect(html.includes("stroke-width:medium")).toEqual(true);
     expect(html.includes("stroke-width:thick")).toEqual(true);
     expect(html.includes("stroke-width:hairline")).toEqual(false);
-    expect(html.includes('data-token="stroke-width:thin"')).toEqual(true);
-    expect(html.includes('data-token="stroke-width:medium"')).toEqual(true);
-    expect(html.includes('data-token="stroke-width:thick"')).toEqual(true);
-    expect(html.includes('data-token="stroke-width:[thin,_2px,_10%]"')).toEqual(true);
   });
 
-  it("shows standards-valid lengths for numeric stroke width and dash patterns", () => {
-    const widthHtml = renderDemo(StrokeWidthDemo);
+  it("shows standards-valid lengths for dash patterns", () => {
     const dashHtml = renderDemo(StrokeDasharrayDemo);
 
-    expect(widthHtml.includes('<span class="syntax-number">1px</span>')).toEqual(true);
-    expect(widthHtml.includes('<span class="syntax-number">9px</span>')).toEqual(true);
-    expect(dashHtml.includes('<span class="syntax-number">1px</span>')).toEqual(true);
-    expect(dashHtml.includes('<span class="syntax-number">9px</span>')).toEqual(true);
     expect(dashHtml.includes("stroke-dasharray:[6px_4px]")).toEqual(true);
-    expect(widthHtml.includes("Unitless numbers use the SVG coordinate system")).toEqual(false);
   });
 
   it("explains that stroke-miterlimit applies to miter and arcs joins", () => {
@@ -85,21 +75,6 @@ describe("SVG story presentation", () => {
 
     expect(html.includes('data-support-property="fill-color"')).toEqual(true);
     expect(html.includes('data-support-property="stroke-color"')).toEqual(true);
-    expect(html.includes('<span class="syntax-property">fill-color</span>')).toEqual(true);
-    expect(html.includes('<span class="syntax-property">stroke-color</span>')).toEqual(true);
-    expect(html.includes("fill-color sets the color component of an SVG shape&#x27;s fill")).toEqual(true);
-    expect(html.includes("stroke-color sets the color component of an SVG path or shape&#x27;s stroke")).toEqual(true);
-    expect(html.includes("It does not set a paint server")).toEqual(true);
-    expect(html.includes("not a full paint server")).toEqual(true);
-  });
-
-  it("teaches opacity 100 as preserving existing paint alpha", () => {
-    const html = renderDemo(FillOpacityDemo) + renderDemo(StrokeOpacityDemo);
-
-    expect(html.includes("Preserves the fill paint&#x27;s existing alpha")).toEqual(true);
-    expect(html.includes("Preserves the stroke paint&#x27;s existing alpha")).toEqual(true);
-    expect(html.includes("makes the fill paint fully opaque")).toEqual(false);
-    expect(html.includes("makes the stroke paint fully opaque")).toEqual(false);
   });
 
   it("defines each reusable marker once per story", () => {

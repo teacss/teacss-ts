@@ -190,8 +190,8 @@
     },
     "space": {
       "tier": "stable",
-      "kind": "direct",
-      "kinds": ["direct"],
+      "kind": "composer",
+      "kinds": ["composer"],
       "aliases": [],
       "forms": {
         "arbitrary": false,
@@ -3701,7 +3701,7 @@
       "tier": "stable",
       "kind": "direct",
       "kinds": ["direct"],
-      "aliases": ["bg-repeat:both", "bg-repeat:x", "bg-repeat:y", "bg-repeat:none"],
+      "aliases": [],
       "forms": {
         "arbitrary": true,
         "variable": true,
@@ -7155,7 +7155,7 @@
       "tier": "stable",
       "kind": "direct",
       "kinds": ["direct"],
-      "aliases": ["overflow-wrap:break"],
+      "aliases": [],
       "forms": {
         "arbitrary": true,
         "variable": true,
@@ -7173,7 +7173,7 @@
       "tier": "stable",
       "kind": "direct",
       "kinds": ["direct"],
-      "aliases": ["word-break:all", "word-break:keep"],
+      "aliases": [],
       "forms": {
         "arbitrary": true,
         "variable": true,
@@ -7209,7 +7209,7 @@
       "tier": "stable",
       "kind": "direct",
       "kinds": ["direct"],
-      "aliases": ["text-transform:normalcase"],
+      "aliases": [],
       "forms": {
         "arbitrary": true,
         "variable": true,
@@ -8722,8 +8722,8 @@
   "shadows": {
     "shadow": {
       "tier": "stable",
-      "kind": "composer",
-      "kinds": ["composer"],
+      "kind": "mixed",
+      "kinds": ["composer", "direct"],
       "aliases": [],
       "forms": {
         "arbitrary": true,
@@ -8830,8 +8830,8 @@
     },
     "inset-shadow": {
       "tier": "stable",
-      "kind": "composer",
-      "kinds": ["composer"],
+      "kind": "mixed",
+      "kinds": ["composer", "direct"],
       "aliases": [],
       "forms": {
         "arbitrary": true,
@@ -8902,9 +8902,15 @@
     },
     "text-shadow": {
       "tier": "stable",
-      "kind": "composer",
-      "kinds": ["composer"],
+      "kind": "mixed",
+      "kinds": ["composer", "direct"],
       "aliases": [],
+      "tokenStatuses": {
+        "text-shadow:[0_1px_2px_3px_red_inset]": {
+          "tier": "experimental",
+          "browserGate": "CSS Text Decoration Level 4 spread and inset text shadows have limited browser support."
+        }
+      },
       "forms": {
         "arbitrary": true,
         "variable": true,
@@ -9995,8 +10001,8 @@
     },
     "translate": {
       "tier": "stable",
-      "kind": "direct",
-      "kinds": ["direct"],
+      "kind": "mixed",
+      "kinds": ["composer", "direct"],
       "aliases": [],
       "forms": {
         "arbitrary": true,
@@ -10067,8 +10073,8 @@
     },
     "scale": {
       "tier": "stable",
-      "kind": "direct",
-      "kinds": ["direct"],
+      "kind": "mixed",
+      "kinds": ["direct", "composer"],
       "aliases": [],
       "forms": {
         "arbitrary": true,
@@ -10211,8 +10217,8 @@
     },
     "skew": {
       "tier": "stable",
-      "kind": "direct",
-      "kinds": ["direct"],
+      "kind": "composer",
+      "kinds": ["composer"],
       "aliases": [],
       "forms": {
         "arbitrary": true,

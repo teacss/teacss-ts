@@ -42,8 +42,8 @@ export const decorations: Rule<Theme>[] = [
   ...makeStaticRules("text-align-last", constants.textAlignLastValues),
   // text-justify: `text-justify:` — `auto | none | inter-word | inter-character`; `[…]`/`$var`/globals via fallback.
   ...makeStaticRules("text-justify", constants.textJustifyValues),
-  // text-transform: `text-transform:` (`normalcase`→`none`).
-  ...makeStaticRules("text-transform", constants.textTransformValues, { valueMap: { normalcase: "none" } }),
+  // text-transform: `text-transform:`.
+  ...makeStaticRules("text-transform", constants.textTransformValues),
   // text-wrap: `text-wrap:`.
   ...makeStaticRules("text-wrap", constants.textWrapValues),
   // text-wrap-mode: `text-wrap-mode:` — `wrap | nowrap`; `[…]`/`$var`/globals via fallback. Distinct anchored prefix from `text-wrap:`.

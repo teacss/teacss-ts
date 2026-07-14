@@ -12,11 +12,4 @@ describe("ConditionsReference", () => {
     expect(html.includes("bg-color:red-500@focus-visible@md")).toEqual(true);
     expect(html.includes('data-source="bg-color:red-500@focus-visible@md text-color:white@hover@md text-color:white@focus-visible@md"')).toEqual(true);
   });
-
-  it("uses TeaCSS classes and a narrow-screen reference layout", () => {
-    const html = renderToStaticMarkup(<ConditionsReference />);
-
-    expect(html.includes("grid-columns:[minmax(0,1fr)]@max-[520px]")).toEqual(true);
-    expect(html.includes("style=")).toEqual(false);
-  });
 });

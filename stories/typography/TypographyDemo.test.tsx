@@ -11,22 +11,18 @@ import {
   DominantBaselineDemo,
   InitialLetterAlignDemo,
   InlineSizingDemo,
-  LetterSpacingDemo,
   LineBreakDemo,
   LineFitEdgeDemo,
   LineGridDemo,
   LineHeightDemo,
   LineHeightStepDemo,
   OverflowWrapDemo,
-  TabSizeDemo,
   TextBoxEdgeDemo,
   TextBoxTrimDemo,
   TextCombineUprightDemo,
   VerticalAlignDemo,
-  WhiteSpaceCollapseDemo,
   WhiteSpaceDemo,
   WordBreakDemo,
-  WordSpacingDemo,
 } from "./TypographyDemo";
 import { isSupportedTypographyForm, isThemeTypographyRow } from "./TypographyExamples";
 
@@ -71,22 +67,6 @@ describe("typography demos", () => {
     expect(html.includes('data-typography-core-token="line-height:normal"')).toEqual(true);
   });
 
-  it("orders the complete token reference with the same taxonomy as fonts", () => {
-    const html = renderDemo(LineHeightDemo);
-    const themeIndex = html.indexOf('data-reference-group="theme-tokens"');
-    const keywordIndex = html.indexOf('data-reference-group="css-keywords"');
-    const supportedIndex = html.indexOf('data-reference-group="supported-forms"');
-    const globalIndex = html.indexOf('data-reference-group="global-keywords"');
-
-    expect(themeIndex < keywordIndex).toEqual(true);
-    expect(keywordIndex < supportedIndex).toEqual(true);
-    expect(supportedIndex < globalIndex).toEqual(true);
-    expect(html.includes("line-height:1x")).toEqual(true);
-    expect(html.includes("line-height:normal")).toEqual(true);
-    expect(html.includes("line-height:$lineHeight")).toEqual(true);
-    expect(html.includes("line-height:inherit")).toEqual(true);
-  });
-
   it("completes extended typography keywords through the shared wrapper", () => {
     const html = coreExamples(renderDemo(TextAlignAllDemo));
 
@@ -110,9 +90,6 @@ describe("typography demos", () => {
     expect(examples.includes('data-typography-core-token="block-step"')).toEqual(false);
     expect(examples.includes('data-typography-core-token="block-step:[24px_padding-box_start_nearest]"')).toEqual(true);
     expect(examples.includes('data-typography-core-token="block-step:$value"')).toEqual(true);
-    expect(html.includes('data-reference-group="supported-forms"')).toEqual(true);
-    expect(html.includes('data-reference-group="css-keywords"')).toEqual(false);
-    expect(html.includes('data-reference-group="global-keywords"')).toEqual(true);
   });
 
   it("keeps palette opacity modifiers in supported forms only", () => {
@@ -136,32 +113,7 @@ describe("typography demos", () => {
     expect(html.includes('class="min-w:0 max-w:full"><div class="d:flex flex-wrap:wrap')).toEqual(true);
   });
 
-  it("describes supported value forms before property keyword guidance", () => {
-    const whiteSpaceHtml = renderDemo(WhiteSpaceDemo);
-    const whiteSpaceCollapseHtml = renderDemo(WhiteSpaceCollapseDemo);
-    const wordBreakHtml = renderDemo(WordBreakDemo);
-    const tabSizeHtml = renderDemo(TabSizeDemo);
-    const letterSpacingHtml = renderDemo(LetterSpacingDemo);
-    const wordSpacingHtml = renderDemo(WordSpacingDemo);
-    const lineHeightHtml = renderDemo(LineHeightDemo);
-    const verticalAlignHtml = renderDemo(VerticalAlignDemo);
-
-    expect(whiteSpaceHtml.includes("Uses an explicit CSS value for white-space")).toEqual(true);
-    expect(whiteSpaceHtml.includes("Reads white-space from a CSS variable")).toEqual(true);
-    expect(whiteSpaceHtml.includes("Uses the parent element&#x27;s white-space value")).toEqual(true);
-    expect(whiteSpaceCollapseHtml.includes("Removes the authored whitespace")).toEqual(true);
-    expect(wordBreakHtml.includes("Reads word-break from a CSS variable")).toEqual(true);
-    expect(tabSizeHtml.includes("Sets each tab to an explicit 4px length")).toEqual(true);
-    expect(letterSpacingHtml.includes("letter-spacing theme token 2x")).toEqual(true);
-    expect(letterSpacingHtml.includes("base spacing value by 1 for letter spacing")).toEqual(true);
-    expect(letterSpacingHtml.includes("explicit CSS value 0.1em")).toEqual(true);
-    expect(wordSpacingHtml.includes("explicit CSS value 50%")).toEqual(true);
-    expect(lineHeightHtml.includes("unitless CSS line-height 1.5")).toEqual(true);
-    expect(lineHeightHtml.includes("explicit CSS value 24px")).toEqual(true);
-    expect(verticalAlignHtml.includes("explicit CSS value -0.2em")).toEqual(true);
-  });
-
-  it("keeps legacy word-breaking spellings out of core examples", () => {
+  it("keeps removed word-breaking spellings out of the story", () => {
     const wordBreakHtml = renderDemo(WordBreakDemo);
     const overflowWrapHtml = renderDemo(OverflowWrapDemo);
     const wordBreakExamples = coreExamples(wordBreakHtml);
@@ -170,9 +122,9 @@ describe("typography demos", () => {
     expect(wordBreakExamples.includes('data-typography-core-token="word-break:all"')).toEqual(false);
     expect(wordBreakExamples.includes('data-typography-core-token="word-break:keep"')).toEqual(false);
     expect(overflowWrapExamples.includes('data-typography-core-token="overflow-wrap:break"')).toEqual(false);
-    expect(wordBreakHtml.includes("Compatibility aliases")).toEqual(true);
-    expect(wordBreakHtml.includes("Prefer word-break:break-all.")).toEqual(true);
-    expect(overflowWrapHtml.includes("Prefer overflow-wrap:break-word.")).toEqual(true);
+    expect(wordBreakHtml.includes("Compatibility aliases")).toEqual(false);
+    expect(wordBreakHtml.includes("Prefer word-break:break-all.")).toEqual(false);
+    expect(overflowWrapHtml.includes("Prefer overflow-wrap:break-word.")).toEqual(false);
   });
 
   it("styles rhythm samples with inspectable TeaCSS background utilities", () => {
@@ -275,9 +227,8 @@ describe("typography demos", () => {
 
     expect(lineFitHtml.split("Ágypq").length - 1).toEqual(3);
     expect(lineFitHtml.includes("font-family:sans font-size:[32px] line-height:[48px]")).toEqual(true);
-    expect(blockStepHtml.includes("block-step-size:6 rounds the outer height to a 1.5rem rhythm step")).toEqual(true);
-    expect(blockStepHtml.includes("there is no positive step interval for block-height rounding")).toEqual(true);
-    expect(lineHeightStepHtml.includes("line-height-step:6 rounds each line box to a 1.5rem rhythm step")).toEqual(true);
+    expect(blockStepHtml.includes("block-step-size:6 line-height:4x")).toEqual(true);
+    expect(lineHeightStepHtml.includes("line-height-step:6 line-height:3x")).toEqual(true);
   });
 
   it("adds explicit language context to language-sensitive line breaking", () => {

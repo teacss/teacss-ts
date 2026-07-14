@@ -1,10 +1,12 @@
-import { createContext, type ReactNode, useContext } from "react";
+import { createContext, type ReactNode, useContext, useState } from "react";
 import { w3cCssPropertyReferenceForTitle } from "./w3cCss";
 
 // Shared Storybook chrome is authored with TeaCSS utilities so the docs UI
 // follows the same preset-standard style system that it teaches.
 
-const RuleReferenceContext = createContext<{ content: ReactNode; note?: ReactNode } | null>(null);
+type RuleReferenceContent = ReactNode | (() => ReactNode);
+
+const RuleReferenceContext = createContext<{ content: RuleReferenceContent; note?: ReactNode } | null>(null);
 const StandardExamplesContext = createContext<{ suppressInlineReferences: boolean } | null>(null);
 
 const canvasClassName = "d:grid gap:5x text-color:$color-foreground font-family:sans font-size:[14px] line-height:[1.5]";
@@ -26,6 +28,10 @@ const collapsibleBodyClassName = "p-t:2x";
 function suppressTokenReferenceForDemoCheck() {
   // The server-side demo checker validates generated references from tables.generated.json.
   return (globalThis as typeof globalThis & { __TEACSS_CHECK_DEMO_CLASSES_SUPPRESS_TOKEN_REFERENCE__?: boolean }).__TEACSS_CHECK_DEMO_CLASSES_SUPPRESS_TOKEN_REFERENCE__ === true;
+}
+
+function forceTokenReferenceForLearningAudit() {
+  return (globalThis as typeof globalThis & { __TEACSS_AUDIT_TOKEN_REFERENCE__?: boolean }).__TEACSS_AUDIT_TOKEN_REFERENCE__ === true;
 }
 
 export function PropertyIntro({ title, intro }: { title: ReactNode; intro?: ReactNode }) {
@@ -64,11 +70,11 @@ export function DemoCanvas({ title, intro, examplesNote, children }: { title: Re
   );
 }
 
-export function RuleReferenceProvider({ reference, referenceNote, children }: { reference: ReactNode; referenceNote?: ReactNode; children: ReactNode }) {
+export function RuleReferenceProvider({ reference, referenceNote, children }: { reference: RuleReferenceContent; referenceNote?: ReactNode; children: ReactNode }) {
   return <RuleReferenceContext.Provider value={{ content: reference, note: referenceNote }}>{children}</RuleReferenceContext.Provider>;
 }
 
-export function DemoCanvasWithReference({ title, intro, examplesNote, reference, referenceNote, children }: { title: ReactNode; intro?: ReactNode; examplesNote?: ReactNode; reference: ReactNode; referenceNote?: ReactNode; children: ReactNode }) {
+export function DemoCanvasWithReference({ title, intro, examplesNote, reference, referenceNote, children }: { title: ReactNode; intro?: ReactNode; examplesNote?: ReactNode; reference: RuleReferenceContent; referenceNote?: ReactNode; children: ReactNode }) {
   return (
     <RuleReferenceProvider reference={reference} referenceNote={referenceNote}>
       <DemoCanvas title={title} intro={intro} examplesNote={examplesNote}>
@@ -105,14 +111,16 @@ export function CoreExamplesSection({ note = "Representative authored examples f
   );
 }
 
-export function TokenReferenceSection({ note = "Complete list of theme tokens, CSS keywords, supported forms, and global keywords when generated. Open when you need the generated surface.", children }: { note?: ReactNode; children: ReactNode }) {
+export function TokenReferenceSection({ note = "Complete list of theme tokens, CSS keywords, supported forms, and global keywords when generated. Open when you need the generated surface.", children }: { note?: ReactNode; children: RuleReferenceContent }) {
   const examplesContext = useContext(StandardExamplesContext);
+  const [expanded, setExpanded] = useState(false);
+  const renderReference = expanded || forceTokenReferenceForLearningAudit();
 
   if (suppressTokenReferenceForDemoCheck()) return null;
   if (examplesContext?.suppressInlineReferences) return null;
 
   return (
-    <details data-collapsible-reference="" data-token-reference="collapsed">
+    <details data-collapsible-reference="" data-token-reference={expanded ? "open" : "collapsed"} onToggle={(event) => setExpanded(event.currentTarget.open)}>
       <summary className={collapsibleSummaryClassName}>
         {/* biome-ignore lint/a11y/useSemanticElements: a native h3 cannot share this summary with the sibling note content. */}
         <span role="heading" aria-level={3} className={collapsibleTitleClassName}>
@@ -121,7 +129,7 @@ export function TokenReferenceSection({ note = "Complete list of theme tokens, C
         <span className={collapsibleNoteClassName}>{note}</span>
       </summary>
       <div className={collapsibleBodyClassName} data-collapsible-body="" data-token-reference-body="">
-        {children}
+        {renderReference ? (typeof children === "function" ? children() : children) : null}
       </div>
     </details>
   );

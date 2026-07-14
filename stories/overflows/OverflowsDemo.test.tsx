@@ -5,7 +5,7 @@ import { TextOverflowDemo } from "../typography/TextDemo";
 import { LineClampDemo, OverflowWrapDemo } from "../typography/TypographyDemo";
 
 describe("overflows demos", () => {
-  it("organizes overflow examples and token references like spacing", () => {
+  it("organizes overflow examples like spacing", () => {
     const html = renderToStaticMarkup(<OverflowDemo />);
 
     expect(html.includes(">Both-axis overflow</h4>")).toEqual(true);
@@ -13,9 +13,6 @@ describe("overflows demos", () => {
     expect(html.includes(">Vertical overflow with overflow-y</h4>")).toEqual(true);
     expect(html.includes('data-overflow-sample="overflow-x:auto"')).toEqual(true);
     expect(html.includes('data-overflow-axis="inline"')).toEqual(true);
-    expect(html.includes('data-family="css-keywords"')).toEqual(true);
-    expect(html.includes('data-reference-subgroup="overflow-x"')).toEqual(true);
-    expect(html.includes('data-reference-subgroup="overflow-y"')).toEqual(true);
   });
 
   it("organizes overflow-anchor examples around anchoring states", () => {
@@ -27,10 +24,9 @@ describe("overflows demos", () => {
     expect(html.includes('data-overflow-anchor-sample="overflow-anchor:auto"')).toEqual(true);
     expect(html.includes('data-overflow-anchor-state="auto"')).toEqual(true);
     expect(html.includes('data-overflow-anchor-state="none"')).toEqual(true);
-    expect(html.includes('data-family="css-keywords"')).toEqual(true);
   });
 
-  it("keeps overflow-clip-margin examples and references grouped by emitted property", () => {
+  it("keeps overflow-clip-margin examples grouped by emitted property", () => {
     const html = renderToStaticMarkup(<OverflowClipMarginDemo />);
 
     expect(html.includes(">Shorthand values</h4>")).toEqual(true);
@@ -39,10 +35,6 @@ describe("overflows demos", () => {
     expect(html.includes(">Physical edges</h4>")).toEqual(true);
     expect(html.includes('data-overflow-clip-margin-sample="overflow-m:4"')).toEqual(true);
     expect(html.includes('data-overflow-clip-margin-sample="overflow-m-a:4"')).toEqual(true);
-    expect(html.includes('data-reference-subgroup="overflow-m-x"')).toEqual(true);
-    expect(html.includes('data-reference-subgroup="overflow-m-a"')).toEqual(true);
-    expect(html.includes("overflow-clip-margin-left + overflow-clip-margin-right")).toEqual(true);
-    expect(html.includes("overflow-clip-margin-inline")).toEqual(true);
   });
 
   it("organizes text-overflow examples around visible inline clipping behavior", () => {
@@ -55,9 +47,6 @@ describe("overflows demos", () => {
     expect(html.includes('data-text-overflow-sample="text-overflow:clip"')).toEqual(true);
     expect(html.includes('data-text-overflow-sample="text-overflow:truncate"')).toEqual(true);
     expect(html.includes("text-truncate")).toEqual(false);
-    expect(html.includes('data-family="css-keywords"')).toEqual(true);
-    expect(html.includes('data-family="supported-forms"')).toEqual(true);
-    expect(html.includes('data-reference-subgroup="text-overflow"')).toEqual(true);
   });
 
   it("organizes line-clamp examples around clamped and one-line forms", () => {
@@ -70,8 +59,6 @@ describe("overflows demos", () => {
     expect(html.includes(">Single-line shortcut</h4>")).toEqual(true);
     expect(html.includes('data-line-clamp-sample="line-clamp:3"')).toEqual(true);
     expect(html.includes('data-line-clamp-sample="text-overflow:truncate"')).toEqual(true);
-    expect(html.includes('data-family="css-keywords"')).toEqual(false);
-    expect(html.includes('data-family="supported-forms"')).toEqual(true);
     expect(lineClampSample.includes("max-w:[250px]")).toEqual(true);
     expect(lineClampSample.includes("style=")).toEqual(false);
     expect(truncateSample.includes("style=")).toEqual(false);

@@ -66,20 +66,18 @@ describe("position", () => {
   assertRule("position:inherit", ".position\\:inherit{position:inherit;}");
   assertRule("position:foo", "");
 
-  assertRule("static", ".static{position:static;}");
-  assertRule("fixed", ".fixed{position:fixed;}");
-  assertRule("absolute", ".absolute{position:absolute;}");
-  assertRule("relative", ".relative{position:relative;}");
-  assertRule("sticky", ".sticky{position:sticky;}");
+  assertRule("static", "");
+  assertRule("fixed", "");
+  assertRule("absolute", "");
+  assertRule("relative", "");
+  assertRule("sticky", "");
 
   assertMerge(["position:static", "position:relative"], "position:relative");
-  assertMerge(["absolute", "relative"], "relative");
-  assertMerge(["position:static", "absolute"], "absolute");
-  assertMerge(["absolute", "position:relative"], "position:relative");
-  assertMerge(["absolute!", "relative"], "absolute!");
-  assertMerge(["absolute", "relative!"], "relative!");
-  assertMerge(["absolute@hover", "relative"], "absolute@hover relative");
-  assertMerge(["absolute@hover", "relative@hover"], "relative@hover");
+  assertMerge(["position:absolute", "position:relative"], "position:relative");
+  assertMerge(["position:absolute!", "position:relative"], "position:absolute!");
+  assertMerge(["position:absolute", "position:relative!"], "position:relative!");
+  assertMerge(["position:absolute@hover", "position:relative"], "position:absolute@hover position:relative");
+  assertMerge(["position:absolute@hover", "position:relative@hover"], "position:relative@hover");
 });
 
 describe("z-index", () => {

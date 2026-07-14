@@ -42,9 +42,6 @@ describe("ColumnsDemo", () => {
     expect(html.includes("columns:[14rem_2]")).toEqual(true);
     expect(html.includes("columns:$measure")).toEqual(true);
     expect(html.includes('data-columns-sample="columns:2"')).toEqual(true);
-    expect(html.includes('data-family="css-keywords"')).toEqual(true);
-    expect(html.includes('data-family="supported-forms"')).toEqual(true);
-    expect(html.includes('data-reference-subgroup="columns"')).toEqual(true);
     expect(html.includes('data-columns-scroll="" class="min-w:0 max-w:full overflow-x:auto overscroll-x:contain scrollbar-width:thin"')).toEqual(true);
     expect(html.includes('aria-label="Local columns preview for columns:3c; scroll horizontally if columns overflow"')).toEqual(true);
     expect(countOccurrences(html, " style=")).toEqual(1);
@@ -102,9 +99,6 @@ describe("BreakBeforeDemo", () => {
     expect(html.includes("CSS.supports(&quot;break-before&quot;, &quot;page&quot;)")).toEqual(true);
     expect(html.includes("CSS.supports(&quot;break-before&quot;, &quot;region&quot;)")).toEqual(true);
     expect(html.includes(" style=")).toEqual(false);
-    expect(html.includes('data-family="css-keywords"')).toEqual(true);
-    expect(html.includes('data-family="global-keywords"')).toEqual(true);
-    expect(html.includes('data-reference-subgroup="break-before"')).toEqual(true);
   });
 });
 
@@ -145,9 +139,6 @@ describe("BreakAfterDemo", () => {
     expect(html.includes("CSS.supports(&quot;break-after&quot;, &quot;page&quot;)")).toEqual(true);
     expect(html.includes("CSS.supports(&quot;break-after&quot;, &quot;region&quot;)")).toEqual(true);
     expect(html.includes(" style=")).toEqual(false);
-    expect(html.includes('data-family="css-keywords"')).toEqual(true);
-    expect(html.includes('data-family="global-keywords"')).toEqual(true);
-    expect(html.includes('data-reference-subgroup="break-after"')).toEqual(true);
   });
 });
 
@@ -179,9 +170,6 @@ describe("BreakInsideDemo", () => {
     expect(html.includes("CSS.supports(&quot;break-inside&quot;, &quot;avoid-page&quot;)")).toEqual(true);
     expect(html.includes("CSS.supports(&quot;break-inside&quot;, &quot;avoid-region&quot;)")).toEqual(true);
     expect(html.includes(" style=")).toEqual(false);
-    expect(html.includes('data-family="css-keywords"')).toEqual(true);
-    expect(html.includes('data-family="global-keywords"')).toEqual(true);
-    expect(html.includes('data-reference-subgroup="break-inside"')).toEqual(true);
   });
 });
 
@@ -205,8 +193,6 @@ describe("OverflowDemo", () => {
     expect(html.includes('data-overflow-sample="overflow-x:auto"')).toEqual(true);
     expect(html.includes('data-overflow-axis="inline"')).toEqual(true);
     expect(html.includes('data-overflow-axis="block"')).toEqual(true);
-    expect(html.includes('data-reference-subgroup="overflow-x"')).toEqual(true);
-    expect(html.includes('data-reference-subgroup="overflow-y"')).toEqual(true);
     expect(html.includes(" style=")).toEqual(false);
   });
 });

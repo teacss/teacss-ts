@@ -4,9 +4,6 @@ import { type DirectionConflictSide, type DirectionKey, directionConflictMap, di
 type Overlaps = Record<string, string[]>;
 type RadiusConflictKey = (typeof radiusConflictKeys)[number];
 
-// Keep the lightweight `/merge` entry independent from the full standard value vocabulary.
-const positionKeywords = ["static", "fixed", "absolute", "relative", "sticky"];
-
 function aliases(atom: string, prefixes: readonly string[]): Overlaps {
   const out: Overlaps = {};
   for (const prefix of prefixes) out[prefix] = [atom];
@@ -524,11 +521,6 @@ const keywords: Record<string, ConflictAtoms> = {};
 function keyword(name: string, atoms: ConflictAtoms): void {
   keywords[name] = atoms;
 }
-
-for (const value of positionKeywords) keyword(value, "position");
-
-keyword("border-collapse", "border-collapse");
-keyword("border-separate", "border-collapse");
 
 keyword("divide-x", "divide-x-width");
 keyword("divide-y", "divide-y-width");

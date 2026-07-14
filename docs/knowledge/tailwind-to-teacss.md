@@ -95,7 +95,7 @@ TeaCSS spacing 的 family + edge token 一律带 hyphen:`p-t:`、`p-r:`、`m-b:`
 | `underline` `line-through` `no-underline` `overline` | `decoration-line:underline` `decoration-line:strikeline` `decoration-line:none` `decoration-line:overline` |
 | `decoration-red-500` / `decoration-2` / `decoration-wavy` | `decoration-color:red-500` / `decoration-thickness:2` / `decoration-style:wavy` |
 | `underline-offset-4` | `underline-offset:4` |
-| `uppercase` `lowercase` `capitalize` `normal-case` | `text-transform:uppercase` `text-transform:lowercase` `text-transform:capitalize` `text-transform:normalcase` |
+| `uppercase` `lowercase` `capitalize` `normal-case` | `text-transform:uppercase` `text-transform:lowercase` `text-transform:capitalize` `text-transform:none` |
 | `truncate` / `text-ellipsis` / `text-clip` | `text-overflow:truncate`(多声明) / `text-overflow:ellipsis` / `text-overflow:clip` |
 | `text-wrap` `text-nowrap` `text-balance` `text-pretty` | `text-wrap:wrap` `text-wrap:nowrap` `text-wrap:balance` `text-wrap:pretty` |
 | `indent-4` | `text-indent:4` |
@@ -114,7 +114,7 @@ TeaCSS spacing 的 family + edge token 一律带 hyphen:`p-t:`、`p-r:`、`m-b:`
 | `bg-red-500` `bg-[#fff]` `bg-red-500/40` | `bg-color:red-500` `bg-color:[#fff]` `bg-color:red-500/40` |
 | `bg-transparent` `bg-current` `bg-white` | `bg-color:transparent` `bg-color:current` `bg-color:white`(裸名 = CSS 原值) |
 | `bg-fixed` `bg-local` `bg-scroll` | `bg-attachment:fixed` `bg-attachment:local` `bg-attachment:scroll` |
-| `bg-clip-text` `bg-clip-border` | `bg-clip:text` `bg-clip:border` |
+| `bg-clip-text` `bg-clip-border` | `bg-clip:text` `bg-clip:border-box` |
 | `bg-center` `bg-[center_top]` | `bg-position:center` `bg-position:[center_top]` |
 | `bg-no-repeat` `bg-repeat-x` | `bg-repeat:no-repeat` `bg-repeat:repeat-x` |
 | `bg-cover` `bg-contain` `bg-[length:200px]` | `bg-size:cover` `bg-size:contain` `bg-size:[200px]` |
@@ -162,7 +162,7 @@ TeaCSS spacing 的 family + edge token 一律带 hyphen:`p-t:`、`p-r:`、`m-b:`
 
 | Tailwind | TeaCSS |
 | --- | --- |
-| `border-collapse` / `border-separate` | `border-collapse` / `border-separate` |
+| `border-collapse` / `border-separate` | `border-collapse:collapse` / `border-collapse:separate` |
 | `border-spacing-2` | `border-spacing:2` |
 | `table-auto` / `table-fixed` | `table-layout:auto` / `table-layout:fixed` |
 | `caption-top` | `caption-side:top` |

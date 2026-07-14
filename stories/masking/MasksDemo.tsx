@@ -51,8 +51,8 @@ export function MaskClipDemo() {
     <MaskCanvas
       property="mask-clip"
       intro="Clip and origin boxes confine where the mask is painted within an element's box model."
-      examplesNote="Core mask-clip forms: CSS box keywords and shorter TeaCSS box aliases."
-      referenceNote="CSS keywords, TeaCSS-supported aliases, and global keywords for mask-clip."
+      examplesNote="Core mask-clip forms use the CSS geometry-box keywords."
+      referenceNote="CSS keywords, supported escape forms, and global keywords for mask-clip."
       cssKeywordValues={["border-box", "padding-box", "content-box", "fill-box", "stroke-box", "view-box", "no-clip"]}
       groups={[
         {
@@ -62,11 +62,6 @@ export function MaskClipDemo() {
             <StaticMaskSample key="border-box" className={`mask-clip:border-box mask-origin:border-box ${solidMask} ${maskBoxModelClassName}`} label="mask-clip:border-box mask-origin:border-box" />,
             <StaticMaskSample key="content-box" className={`mask-clip:content-box mask-origin:border-box ${solidMask} ${maskBoxModelClassName}`} label="mask-clip:content-box mask-origin:border-box" />,
           ],
-        },
-        {
-          title: "TeaCSS box alias",
-          note: "Use shorter aliases such as content when the intent matches the CSS *-box value.",
-          samples: [<StaticMaskSample key="content" className={`mask-clip:content mask-origin:border-box ${solidMask} ${maskBoxModelClassName}`} label="mask-clip:content mask-origin:border-box" />],
         },
       ]}
     />
@@ -78,7 +73,7 @@ export function MaskRepeatDemo() {
     <MaskCanvas
       property="mask-repeat"
       intro="Controls whether the mask image tiles across the box."
-      examplesNote="Core mask-repeat forms: CSS repeat keywords, TeaCSS aliases, and two-value repeat patterns."
+      examplesNote="Core mask-repeat forms use CSS repeat keywords and complete two-value patterns."
       referenceNote="CSS keywords, TeaCSS-supported forms, and global keywords for mask-repeat."
       cssKeywordValues={["repeat", "repeat-x", "repeat-y", "no-repeat", "space", "round"]}
       groups={[
@@ -147,20 +142,19 @@ export function MaskModeDemo() {
     <MaskCanvas
       property="mask-mode"
       intro="Selects whether the mask's alpha or luminance drives the cut."
-      examplesNote="Core mask-mode forms: alpha, luminance, source matching, and TeaCSS match alias."
+      examplesNote="Core mask-mode forms: alpha, luminance, and source matching."
       referenceNote="CSS keywords, TeaCSS-supported forms, and global keywords for mask-mode."
       cssKeywordValues={["alpha", "luminance", "match-source"]}
-      sourceHint="mask-mode:match"
+      sourceHint="mask-mode:match-source"
       groups={[
         {
           title: "CSS keywords",
           note: "The shared white-and-gray source keeps both rings opaque under alpha; luminance fades the gray ring according to brightness.",
-          samples: [<StaticMaskSample key="luminance" className={`mask-mode:luminance ${maskModeTile}`} label={`mask-mode:luminance ${maskModeTile}`} />, <StaticMaskSample key="alpha" className={`mask-mode:alpha ${maskModeTile}`} label={`mask-mode:alpha ${maskModeTile}`} />],
-        },
-        {
-          title: "TeaCSS alias",
-          note: "match is the shorter TeaCSS form for match-source.",
-          samples: [<StaticMaskSample key="match" className={`mask-mode:match ${maskModeTile}`} label={`mask-mode:match ${maskModeTile}`} />],
+          samples: [
+            <StaticMaskSample key="luminance" className={`mask-mode:luminance ${maskModeTile}`} label={`mask-mode:luminance ${maskModeTile}`} />,
+            <StaticMaskSample key="alpha" className={`mask-mode:alpha ${maskModeTile}`} label={`mask-mode:alpha ${maskModeTile}`} />,
+            <StaticMaskSample key="match-source" className={`mask-mode:match-source ${maskModeTile}`} label={`mask-mode:match-source ${maskModeTile}`} />,
+          ],
         },
       ]}
     />
@@ -304,8 +298,8 @@ export function MaskOriginDemo() {
     <MaskCanvas
       property="mask-origin"
       intro="Chooses which box the mask image is positioned against."
-      examplesNote="Core mask-origin forms: CSS box keywords and shorter TeaCSS box aliases."
-      referenceNote="CSS keywords, TeaCSS-supported aliases, and global keywords for mask-origin."
+      examplesNote="Core mask-origin forms use the CSS coordinate-box keywords."
+      referenceNote="CSS keywords, supported escape forms, and global keywords for mask-origin."
       cssKeywordValues={["border-box", "padding-box", "content-box", "fill-box", "stroke-box", "view-box"]}
       groups={[
         {
@@ -321,11 +315,6 @@ export function MaskOriginDemo() {
               fixture="intrinsic-asymmetric"
             />,
           ],
-        },
-        {
-          title: "TeaCSS box alias",
-          note: "Use shorter aliases such as content when the intent matches the CSS *-box value.",
-          samples: [<StaticMaskSample key="content" className={`mask-origin:content mask-clip:border-box mask-repeat:no-repeat mask-position:top-left mask-size:[72px_36px] ${maskBoxModelClassName}`} label="mask-origin:content mask-clip:border-box" assetStyle={intrinsicMaskAssetStyle} fixture="intrinsic-asymmetric" />],
         },
       ]}
     />

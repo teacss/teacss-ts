@@ -10,17 +10,11 @@ import {
   FontSizeAdjustDemo,
   FontSizeDemo,
   FontStretchDemo,
-  FontStyleDemo,
   FontSynthesisSmallCapsDemo,
   FontSynthesisStyleDemo,
   FontSynthesisWeightDemo,
-  FontVariantAlternatesDemo,
-  FontVariantCapsDemo,
-  FontVariantEastAsianDemo,
   FontVariantEmojiDemo,
-  FontVariantLigaturesDemo,
   FontVariantNumericDemo,
-  FontVariantPositionDemo,
   FontVariationSettingsDemo,
   FontWeightDemo,
 } from "./FontsDemo";
@@ -110,86 +104,6 @@ describe("font theme token examples", () => {
     expect(html.includes('data-font-sample="font-family:emoji"')).toEqual(true);
     expect(html.includes('data-font-sample="font-family:math"')).toEqual(true);
     expect(html.includes('data-font-sample="font-family:fangsong"')).toEqual(true);
-  });
-});
-
-describe("font supported-form references", () => {
-  it("lists every supported font-size and font-weight authoring form", () => {
-    const sizeHtml = renderDemo(FontSizeDemo);
-    const weightHtml = renderDemo(FontWeightDemo);
-
-    expect(sizeHtml.includes('data-reference-group="supported-forms"')).toEqual(true);
-    expect(sizeHtml.includes("font-size:20px")).toEqual(true);
-    expect(sizeHtml.includes("font-size:2rem")).toEqual(true);
-    expect(sizeHtml.includes("font-size:1.5em")).toEqual(true);
-    expect(sizeHtml.includes("font-size:50%")).toEqual(true);
-    expect(sizeHtml.includes("font-size:[20px]")).toEqual(true);
-    expect(sizeHtml.includes("font-size:$size")).toEqual(true);
-    expect(weightHtml.includes("font-weight:600")).toEqual(true);
-    expect(weightHtml.includes("font-weight:[350]")).toEqual(true);
-    expect(weightHtml.includes("font-weight:$weight")).toEqual(true);
-  });
-
-  it("lists arbitrary and variable forms for family, style, stretch, and OpenType controls", () => {
-    const familyHtml = renderDemo(FontFamilyDemo);
-    const styleHtml = renderDemo(FontStyleDemo);
-    const stretchHtml = renderDemo(FontStretchDemo);
-    const numericHtml = renderDemo(FontVariantNumericDemo);
-    const ligatureHtml = renderDemo(FontVariantLigaturesDemo);
-    const eastAsianHtml = renderDemo(FontVariantEastAsianDemo);
-
-    expect(familyHtml.includes("font-family:[Inter]")).toEqual(true);
-    expect(familyHtml.includes("font-family:$family")).toEqual(true);
-    expect(styleHtml.includes("font-style:[oblique_14deg]")).toEqual(true);
-    expect(styleHtml.includes("font-style:$style")).toEqual(true);
-    expect(stretchHtml.includes("font-stretch:[75%]")).toEqual(true);
-    expect(stretchHtml.includes("font-stretch:$stretch")).toEqual(true);
-    expect(numericHtml.includes("font-variant-numeric:[lining-nums_tabular-nums]")).toEqual(true);
-    expect(numericHtml.includes("font-variant-numeric:$numeric")).toEqual(true);
-    expect(ligatureHtml.includes("font-variant-ligatures:[common-ligatures_no-contextual]")).toEqual(true);
-    expect(ligatureHtml.includes("font-variant-ligatures:$ligatures")).toEqual(true);
-    expect(eastAsianHtml.includes("font-variant-east-asian:[jis83_full-width]")).toEqual(true);
-    expect(eastAsianHtml.includes("font-variant-east-asian:$eastAsian")).toEqual(true);
-  });
-
-  it("lists variable forms for synthesis longhands, feature, variation, and remaining dynamic font rules", () => {
-    const html = [
-      FontSynthesisWeightDemo,
-      FontSynthesisStyleDemo,
-      FontSynthesisSmallCapsDemo,
-      FontKerningDemo,
-      FontOpticalSizingDemo,
-      FontFeatureSettingsDemo,
-      FontVariationSettingsDemo,
-      FontSizeAdjustDemo,
-      FontVariantCapsDemo,
-      FontVariantAlternatesDemo,
-      FontVariantPositionDemo,
-      FontVariantEmojiDemo,
-      FontLanguageOverrideDemo,
-      FontPaletteDemo,
-    ]
-      .map(renderDemo)
-      .join("");
-
-    expect(html.includes("font-synthesis-weight:$synthesisWeight")).toEqual(true);
-    expect(html.includes("font-synthesis-style:$synthesisStyle")).toEqual(true);
-    expect(html.includes("font-synthesis-small-caps:$synthesisSmallCaps")).toEqual(true);
-    expect(html.includes("font-kerning:$kerning")).toEqual(true);
-    expect(html.includes("font-kerning:[auto]")).toEqual(true);
-    expect(html.includes("font-optical-sizing:$opticalSizing")).toEqual(true);
-    expect(html.includes("font-optical-sizing:[none]")).toEqual(true);
-    expect(html.includes("font-feature:$features")).toEqual(true);
-    expect(html.includes("font-variation:$axes")).toEqual(true);
-    expect(html.includes("font-size-adjust:$adjust")).toEqual(true);
-    expect(html.includes("font-variant-caps:$caps")).toEqual(true);
-    expect(html.includes("font-variant-caps:[all-small-caps]")).toEqual(true);
-    expect(html.includes("font-variant-alternates:$alternates")).toEqual(true);
-    expect(html.includes("font-variant-position:[sub]")).toEqual(true);
-    expect(html.includes("font-variant-position:$position")).toEqual(true);
-    expect(html.includes("font-variant-emoji:$emoji")).toEqual(true);
-    expect(html.includes("font-language-override:[&quot;SRB&quot;]")).toEqual(true);
-    expect(html.includes("font-palette:[palette-mix(in_oklab,normal_40%,dark)]")).toEqual(true);
   });
 });
 

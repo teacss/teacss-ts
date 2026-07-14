@@ -70,9 +70,6 @@ describe("decoration demos", () => {
     expect(emphasisHtml.includes('data-decorations-core-token="text-emphasis"')).toEqual(false);
     expect(emphasisExamples.includes("text-emphasis:[filled_red]")).toEqual(true);
     expect(emphasisExamples.includes("text-emphasis:$value")).toEqual(true);
-    expect(emphasisHtml.includes("text-emphasis:inherit")).toEqual(true);
-    expect(emphasisHtml.includes("Applies the default filled emphasis marks using --color-emphasis")).toEqual(true);
-    expect((emphasisHtml.match(/Applies the default filled emphasis marks using --color-emphasis/g) ?? []).length).toEqual(2);
     expect(styleHtml.includes("text-emphasis-style:filled text-emphasis-color:red-500")).toEqual(true);
     expect(colorHtml.includes("text-emphasis-style:filled text-emphasis-color:red-500")).toEqual(true);
     expect(positionHtml.includes("text-emphasis-style:filled text-emphasis-color:red-500 text-emphasis-position:over")).toEqual(true);
@@ -88,8 +85,6 @@ describe("decoration demos", () => {
     expect(html.includes('data-decorations-core-token="text-stroke"')).toEqual(false);
     expect(examples.includes("text-stroke:[2px_red]")).toEqual(true);
     expect(examples.includes("text-stroke:$value")).toEqual(true);
-    expect(html.includes("text-stroke:inherit")).toEqual(true);
-    expect((html.match(/Applies an explicit 1px glyph outline using the current text color\./g) ?? []).length).toEqual(1);
   });
 
   it("uses the fonts taxonomy for decorations core examples", () => {
@@ -121,22 +116,16 @@ describe("decoration demos", () => {
     expect(strokeHtml.indexOf(">Supported forms</h4>") < strokeHtml.indexOf('data-decorations-core-token="text-stroke:[1px_currentColor]"')).toEqual(true);
   });
 
-  it("keeps every authored decoration measurement in Core examples and Token reference", () => {
+  it("keeps every authored decoration measurement in Core examples", () => {
     const thicknessHtml = renderDemo(TextDecorationThicknessDemo);
     const offsetHtml = renderDemo(TextUnderlineOffsetDemo);
     const thicknessCore = coreExamples(thicknessHtml);
     const offsetCore = coreExamples(offsetHtml);
-    const thicknessReference = thicknessHtml.slice(thicknessHtml.indexOf('data-token-reference="collapsed"'));
-    const offsetReference = offsetHtml.slice(offsetHtml.indexOf('data-token-reference="collapsed"'));
 
     expect(thicknessCore.includes('data-decorations-core-token="decoration-thickness:2"')).toEqual(true);
     expect(thicknessCore.includes('data-decorations-core-token="decoration-thickness:4"')).toEqual(true);
-    expect(thicknessReference.includes("decoration-thickness:2")).toEqual(true);
-    expect(thicknessReference.includes("decoration-thickness:4")).toEqual(true);
     expect(offsetCore.includes('data-decorations-core-token="underline-offset:2"')).toEqual(true);
     expect(offsetCore.includes('data-decorations-core-token="underline-offset:4"')).toEqual(true);
-    expect(offsetReference.includes("underline-offset:2")).toEqual(true);
-    expect(offsetReference.includes("underline-offset:4")).toEqual(true);
   });
 
   it("teaches emphasis with Japanese text and a real vertical position comparison", () => {

@@ -1,6 +1,6 @@
 import type { DynamicRule, Rule, RuleContext, RuleMeta } from "@teacss/core";
 import * as constants from "../constants";
-import { h, makeStaticRules, resolveThemeVariable, wordBreakMap } from "../helpers";
+import { h, makeStaticRules, resolveThemeVariable } from "../helpers";
 import { cssNumberRe, inferNumericFunction, isCssLengthPercentageValue, isCssLengthValue, isNegativeNumericLiteral, splitTopLevelWhitespace } from "../helpers/css-value-syntax";
 import type { Theme } from "../types";
 
@@ -108,8 +108,8 @@ export const typography: Rule<Theme>[] = [
   ...makeStaticRules("block-step-insert", constants.blockStepInsertValues),
   ...makeStaticRules("block-step-align", constants.blockStepAlignValues),
   ...makeStaticRules("block-step-round", constants.blockStepRoundValues),
-  // word-break: full W3C keywords + `all`/`keep` abbrevs; dynamic fallback for `[…]`/`$var`/globals.
-  ...makeStaticRules("word-break", constants.wordBreakValues, { valueMap: wordBreakMap }),
+  // word-break: full W3C keywords; dynamic fallback for `[…]`/`$var`/globals.
+  ...makeStaticRules("word-break", constants.wordBreakValues),
   // line-break: `line-break:` — W3C `auto | loose | normal | strict | anywhere`; `[…]`/`$var`/globals via fallback.
   ...makeStaticRules("line-break", constants.lineBreakValues),
   // white-space: `white-space:` (full name only). W3C `normal | pre | nowrap | pre-wrap | pre-line | break-spaces`; `[…]`/`$var`/globals via fallback.
@@ -143,8 +143,8 @@ export const typography: Rule<Theme>[] = [
   // hyphens: `hyphens:` (full name only). W3C `none | manual | auto`; `[…]`/`$var`/globals via fallback.
   ...makeStaticRules("hyphens", constants.hyphensValues),
   ...makeStaticRules("hyphenate-limit-last", constants.hyphenateLimitLastValues),
-  // overflow-wrap: `overflow-wrap:` (full name only). W3C `normal | break-word | anywhere`; `break`→`break-word` value abbrev; `[…]`/`$var`/globals via fallback.
-  ...makeStaticRules("overflow-wrap", constants.overflowWrapValues, { valueMap: { break: "break-word" } }),
+  // overflow-wrap: `overflow-wrap:` (full name only). `[…]`/`$var`/globals via fallback.
+  ...makeStaticRules("overflow-wrap", constants.overflowWrapValues),
   // word-space-transform / wrap-before / wrap-after / wrap-inside: CSS Text L4 controls.
   ...makeStaticRules("word-space-transform", constants.wordSpaceTransformValues),
   ...makeStaticRules("wrap-before", constants.wrapBeforeAfterValues),

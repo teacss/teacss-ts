@@ -165,12 +165,12 @@ describe("line-padding", () => {
   assertMerge(["line-padding:inherit", "line-padding:unset"], "line-padding:unset");
 });
 
-describe("word-break (full keywords + all/keep abbrevs)", () => {
+describe("word-break", () => {
   assertRule("word-break:normal", ".word-break\\:normal{word-break:normal;}");
   assertRule("word-break:break-all", ".word-break\\:break-all{word-break:break-all;}");
-  assertRule("word-break:all", ".word-break\\:all{word-break:break-all;}");
+  assertRule("word-break:all", "");
   assertRule("word-break:keep-all", ".word-break\\:keep-all{word-break:keep-all;}");
-  assertRule("word-break:keep", ".word-break\\:keep{word-break:keep-all;}");
+  assertRule("word-break:keep", "");
   assertRule("word-break:break-word", ".word-break\\:break-word{word-break:break-word;}");
   assertRule("word-break:auto-phrase", ".word-break\\:auto-phrase{word-break:auto-phrase;}");
   assertRule("word-break:manual", ".word-break\\:manual{word-break:manual;}");
@@ -330,7 +330,7 @@ describe("tab-size (full name only)", () => {
 describe("overflow-wrap (full name only — no abbrev)", () => {
   assertRule("overflow-wrap:normal", ".overflow-wrap\\:normal{overflow-wrap:normal;}");
   assertRule("overflow-wrap:break-word", ".overflow-wrap\\:break-word{overflow-wrap:break-word;}");
-  assertRule("overflow-wrap:break", ".overflow-wrap\\:break{overflow-wrap:break-word;}");
+  assertRule("overflow-wrap:break", "");
   assertRule("overflow-wrap:anywhere", ".overflow-wrap\\:anywhere{overflow-wrap:anywhere;}");
   assertRule("overflow-wrap:[anywhere]", ".overflow-wrap\\:\\[anywhere\\]{overflow-wrap:anywhere;}");
   assertRule("overflow-wrap:$x", ".overflow-wrap\\:\\$x{overflow-wrap:var(--x);}");

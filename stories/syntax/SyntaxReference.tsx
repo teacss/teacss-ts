@@ -44,7 +44,7 @@ const SECTION_DESCRIPTIONS: Record<string, string> = {
   "Declarations & values": "The basic property:value shape, including theme values, fractions, and multi-part CSS values.",
   "Arbitrary values  [ ]": "Bracket syntax preserves a one-off CSS value while underscores stand in for spaces.",
   "Important & variables": "A trailing ! raises cascade priority; $ reads a named variable from the configured theme.",
-  "Display and bare-value utilities": "Display utilities and bare-value utilities share the same tokenizer roles; a bare utility omits the colon because its single value is part of the utility name.",
+  "Display and explicit-value utilities": "Display utilities and other explicit-value utilities share the same property, separator, and value tokenizer roles.",
   "Pseudo-classes": "Append a named state after @ to apply the declaration only while that pseudo-class matches.",
   "Pseudo-class functions  ( )": "Functional pseudo-classes put their argument in brackets so the full token stays class-safe.",
   "Element state": "Element-state conditions target built-in states such as open and inert.",

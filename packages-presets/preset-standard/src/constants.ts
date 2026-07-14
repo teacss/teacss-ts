@@ -39,8 +39,8 @@ export const columnWrapValues = ["auto", "nowrap", "wrap", ...globalKeywords] as
 export const objectFitValues = ["contain", "cover", "fill", "none", "scale-down"] as const;
 export const objectPositionValues = [...placementKeywords] as const;
 export const overflowValues = ["auto", "hidden", "clip", "visible", "scroll", "overlay", ...globalKeywords] as const;
-// W3C `normal | break-word | anywhere`; `break` is an abbrev for `break-word` (see valueMap). Globals handled by the dynamic fallback.
-export const overflowWrapValues = ["normal", "break-word", "anywhere", "break"] as const;
+// W3C `normal | break-word | anywhere`. Globals handled by the dynamic fallback.
+export const overflowWrapValues = ["normal", "break-word", "anywhere"] as const;
 export const overscrollBehaviorValues = ["auto", "contain", "none", ...globalKeywords] as const;
 export const positionValues = ["static", "fixed", "absolute", "relative", "sticky", ...globalKeywords] as const;
 export const readingFlowValues = ["normal", "source-order", "flex-visual", "flex-flow", "grid-rows", "grid-columns", "grid-order", ...globalKeywords] as const;
@@ -134,7 +134,7 @@ export const textDecorationSkipSpacesValues = ["none", "all", "start", "end", ..
 export const textEmphasisSkipValues = ["spaces", "punctuation", "symbols", "narrow", ...globalKeywords] as const;
 export const textColorValues = ["transparent", "current", "black", "white"] as const;
 export const textOrientationValues = ["mixed", "upright", "sideways", "sideways-right"] as const;
-export const textTransformValues = ["none", "uppercase", "lowercase", "capitalize", "normalcase", "full-width", "full-size-kana", "math-auto"] as const;
+export const textTransformValues = ["none", "uppercase", "lowercase", "capitalize", "full-width", "full-size-kana", "math-auto"] as const;
 export const textOverflowValues = ["clip", "ellipsis"] as const;
 export const textIndentValues = ["px", "2", "8", "16", "50%", "1/2", "[2em]", "[2em_hanging]", "[2em_each-line]", "$indent", ...globalKeywords] as const;
 export const decorationLineValues = ["underline", "overline", "strikeline", "blink", "spelling-error", "grammar-error", "none"] as const;
@@ -176,8 +176,8 @@ export const textCombineUprightValues = ["none", "all", "digits", ...globalKeywo
 export const whiteSpaceValues = ["normal", "nowrap", "pre", "pre-line", "pre-wrap", "break-spaces"] as const;
 export const whiteSpaceCollapseValues = ["collapse", "discard", "preserve", "preserve-breaks", "preserve-spaces", "break-spaces", ...globalKeywords] as const;
 export const whiteSpaceTrimValues = ["none", "discard-before", "discard-after", "discard-inner", ...globalKeywords] as const;
-// W3C `normal | break-all | keep-all | auto-phrase` + legacy `break-word`; `all`/`keep` are abbrevs (see wordBreakMap). Globals handled by the dynamic fallback.
-export const wordBreakValues = ["normal", "break-all", "keep-all", "break-word", "auto-phrase", "manual", "all", "keep"] as const;
+// W3C `normal | break-all | keep-all | auto-phrase` + legacy `break-word`. Globals handled by the dynamic fallback.
+export const wordBreakValues = ["normal", "break-all", "keep-all", "break-word", "auto-phrase", "manual"] as const;
 export const wordSpaceTransformValues = ["none", "space", "ideographic-space", "auto-phrase", ...globalKeywords] as const;
 export const lineBreakValues = ["auto", "loose", "normal", "strict", "anywhere", ...globalKeywords] as const;
 export const wrapBeforeAfterValues = ["auto", "avoid", "avoid-line", "avoid-flex", "line", "flex", ...globalKeywords] as const;
@@ -210,15 +210,15 @@ export const backgroundPositionValues = [...placementKeywords, ...globalKeywords
 export const backgroundBlendModeValues = ["normal", "multiply", "screen", "overlay", "darken", "lighten", "color-dodge", "color-burn", "hard-light", "soft-light", "difference", "exclusion", "hue", "saturation", "color", "luminosity", "plus-lighter"] as const;
 // W3C `scroll | fixed | local`. Globals via the dynamic fallback.
 export const backgroundAttachmentValues = ["fixed", "local", "scroll"] as const;
-// W3C `border-box | padding-box | content-box | text`; `border`/`padding`/`content` are abbrevs (boxMap). Globals via the dynamic fallback.
-export const backgroundClipValues = ["border-box", "padding-box", "content-box", "text", "border", "padding", "content"] as const;
+// W3C `border-box | padding-box | content-box | text`. Globals via the dynamic fallback.
+export const backgroundClipValues = ["border-box", "padding-box", "content-box", "text"] as const;
 // W3C `none | <image>`; images (url / gradient / image-set …) go through the dynamic rule as arbitrary `[…]`. Globals via the dynamic fallback.
 export const backgroundImageValues = ["none"] as const;
 export const backgroundColorValues = ["transparent", "current", "black", "white"] as const;
-// W3C `border-box | padding-box | content-box`; `border`/`padding`/`content` are abbrevs (boxMap). Globals via the dynamic fallback.
-export const backgroundOriginValues = ["border-box", "padding-box", "content-box", "border", "padding", "content"] as const;
-// W3C `repeat | repeat-x | repeat-y | space | round | no-repeat`; `both`/`x`/`y`/`none` are abbrevs (repeatMap). Globals via the dynamic fallback.
-export const backgroundRepeatValues = ["repeat", "repeat-x", "repeat-y", "no-repeat", "space", "round", "both", "x", "y", "none"] as const;
+// W3C `border-box | padding-box | content-box`. Globals via the dynamic fallback.
+export const backgroundOriginValues = ["border-box", "padding-box", "content-box"] as const;
+// W3C `repeat | repeat-x | repeat-y | space | round | no-repeat`. Globals via the dynamic fallback.
+export const backgroundRepeatValues = ["repeat", "repeat-x", "repeat-y", "no-repeat", "space", "round"] as const;
 // W3C `cover | contain | [ <length-percentage> | auto ]{1,2}`; `full`→`100%` (valueMap). <length-percentage>/globals via the dynamic fallback.
 export const backgroundSizeValues = ["auto", "cover", "contain", "full"] as const;
 
@@ -243,17 +243,17 @@ export const emptyCellsValues = ["show", "hide", ...globalKeywords] as const;
 export const boxShadowSizeValues = ["none", "1x", "2x", "3x", "4x", "5x", "6x"] as const;
 // W3C `<blend-mode>` (16) + `plus-lighter`. Globals via the dynamic fallback.
 export const mixBlendModeValues = ["normal", "multiply", "screen", "overlay", "darken", "lighten", "color-dodge", "color-burn", "hard-light", "soft-light", "difference", "exclusion", "hue", "saturation", "color", "luminosity", "plus-lighter"] as const;
-// W3C `<geometry-box> | no-clip`; `border`/`padding`/`content`/`fill`/`stroke`/`view` are abbrevs (boxMap), `none`→`no-clip`. Globals via the dynamic fallback.
-export const maskClipValues = ["border-box", "padding-box", "content-box", "fill-box", "stroke-box", "view-box", "no-clip", "border", "padding", "content", "fill", "stroke", "view", "none"] as const;
+// W3C `<geometry-box> | no-clip`. Globals via the dynamic fallback.
+export const maskClipValues = ["border-box", "padding-box", "content-box", "fill-box", "stroke-box", "view-box", "no-clip"] as const;
 // W3C `add | subtract | intersect | exclude`. Globals via the dynamic fallback.
 export const maskCompositeValues = ["add", "subtract", "intersect", "exclude"] as const;
 export const maskImageValues = ["none"] as const;
-// W3C `alpha | luminance | match-source`; `match`→`match-source`. Globals via the dynamic fallback.
-export const maskModeValues = ["alpha", "luminance", "match-source", "match"] as const;
-// W3C `<coord-box>`; `border`/`padding`/`content`/`fill`/`stroke`/`view` are abbrevs (boxMap). Globals via the dynamic fallback.
-export const maskOriginValues = ["border-box", "padding-box", "content-box", "fill-box", "stroke-box", "view-box", "border", "padding", "content", "fill", "stroke", "view"] as const;
-// W3C `repeat | repeat-x | repeat-y | space | round | no-repeat`; `both`/`x`/`y`/`none` are abbrevs (repeatMap). Globals via the dynamic fallback.
-export const maskRepeatValues = ["repeat", "repeat-x", "repeat-y", "no-repeat", "space", "round", "both", "x", "y", "none"] as const;
+// W3C `alpha | luminance | match-source`. Globals via the dynamic fallback.
+export const maskModeValues = ["alpha", "luminance", "match-source"] as const;
+// W3C `<coord-box>`. Globals via the dynamic fallback.
+export const maskOriginValues = ["border-box", "padding-box", "content-box", "fill-box", "stroke-box", "view-box"] as const;
+// W3C `repeat | repeat-x | repeat-y | space | round | no-repeat`. Globals via the dynamic fallback.
+export const maskRepeatValues = ["repeat", "repeat-x", "repeat-y", "no-repeat", "space", "round"] as const;
 // W3C `cover | contain | [ <length-percentage> | auto ]{1,2}`; `full`→`100%`. <length-percentage>/globals via the dynamic fallback.
 export const maskSizeValues = ["auto", "cover", "contain", "full"] as const;
 // W3C `luminance | alpha`. Globals via the dynamic fallback.

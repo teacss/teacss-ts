@@ -14,7 +14,7 @@ export function ColorCases() {
     <main className="d:flex flex-direction:column gap:4 p:4 bg-color:slate-950 text-color:slate-100">
       <section data-case="property operator number" className="p:4 m:-4 p-x:8 p-y:2 gap:4 w:full h:32 top:4 inset:0 z:10 opacity:50" />
 
-      <section data-case="layout utilities" className="d:flex d:block d:none relative d:grid d:inline-flex" />
+      <section data-case="layout utilities" className="d:flex d:block d:none d:grid d:inline-flex" />
 
       <section data-case="named keywords and CSS named colors" className="text-align:center font-weight:bold position:relative d:block overflow:hidden cursor:pointer bg-color:white text-color:black" />
 

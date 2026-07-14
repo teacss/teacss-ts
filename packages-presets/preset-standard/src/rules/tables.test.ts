@@ -5,8 +5,8 @@ describe("border-collapse", () => {
   assertRule("border-collapse:collapse", ".border-collapse\\:collapse{border-collapse:collapse;}");
   assertRule("border-collapse:separate", ".border-collapse\\:separate{border-collapse:separate;}");
 
-  assertRule("border-collapse", ".border-collapse{border-collapse:collapse;}");
-  assertRule("border-separate", ".border-separate{border-collapse:separate;}");
+  assertRule("border-collapse", "");
+  assertRule("border-separate", "");
 
   assertRule("border-collapse:[collapse]", ".border-collapse\\:\\[collapse\\]{border-collapse:collapse;}");
   assertRule("border-collapse:[separate]", ".border-collapse\\:\\[separate\\]{border-collapse:separate;}");
@@ -21,12 +21,9 @@ describe("border-collapse", () => {
   assertRule("border-collapse:foo", "");
 
   assertMerge(["border-collapse:collapse", "border-collapse:separate"], "border-collapse:separate");
-  assertMerge(["border-collapse", "border-separate"], "border-separate");
-  assertMerge(["border-collapse", "border-collapse:separate"], "border-collapse:separate");
-  assertMerge(["border-separate", "border-collapse:collapse"], "border-collapse:collapse");
-  assertMerge(["border-collapse!", "border-separate"], "border-collapse!");
-  assertMerge(["border-collapse@hover", "border-separate"], "border-collapse@hover border-separate");
-  assertMerge(["border-collapse@hover", "border-separate@hover"], "border-separate@hover");
+  assertMerge(["border-collapse:collapse!", "border-collapse:separate"], "border-collapse:collapse!");
+  assertMerge(["border-collapse:collapse@hover", "border-collapse:separate"], "border-collapse:collapse@hover border-collapse:separate");
+  assertMerge(["border-collapse:collapse@hover", "border-collapse:separate@hover"], "border-collapse:separate@hover");
 });
 
 describe("table-layout (full name only — no `table:` abbrev)", () => {

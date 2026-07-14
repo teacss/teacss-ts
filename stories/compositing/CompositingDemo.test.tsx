@@ -40,24 +40,6 @@ describe("Compositing demos", () => {
     expect(html.includes("bg-blend-mode:plus-lighter")).toEqual(true);
   });
 
-  it("describes non-separable blend modes by source and backdrop components", () => {
-    const html = renderDemo(MixBlendModeDemo);
-
-    expect(html.includes("source hue with backdrop saturation and luminosity")).toEqual(true);
-    expect(html.includes("source saturation with backdrop hue and luminosity")).toEqual(true);
-    expect(html.includes("source hue and saturation with backdrop luminosity")).toEqual(true);
-    expect(html.includes("source luminosity with backdrop hue and saturation")).toEqual(true);
-    expect(html.includes("backdrop lightness")).toEqual(false);
-  });
-
-  it("does not claim opacity 100 makes authored translucent content opaque", () => {
-    const html = renderDemo(OpacityDemo);
-
-    expect(html.includes("preserving the authored alpha of the element and its descendants")).toEqual(true);
-    expect(html.includes("Keeps the whole element fully opaque")).toEqual(false);
-    expect(html.includes("fully opaque whole-element states")).toEqual(false);
-  });
-
   it("includes the background color in background layer blending", () => {
     const html = renderDemo(BackgroundBlendModeDemo);
 

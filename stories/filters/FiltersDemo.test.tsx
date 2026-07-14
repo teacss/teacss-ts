@@ -3,14 +3,10 @@ import { renderDemo } from "../_shared/renderDemo.testUtils";
 import { BackdropBrightnessDemo, BackdropFilterDemo, BackdropOpacityDemo, BrightnessDemo, ContrastDemo, FilterDemo, FilterOpacityDemo, GrayscaleDemo, SaturateDemo } from "./FiltersDemo";
 
 describe("filter story presentation", () => {
-  it("documents the foreground opacity filter component independently from the opacity property", () => {
+  it("shows the foreground opacity filter component independently from the opacity property", () => {
     const html = renderDemo(FilterOpacityDemo);
 
     expect(html.includes("filter-opacity:50")).toEqual(true);
-    expect(html.includes('syntax-variable">--T-opacity</span>')).toEqual(true);
-    expect(html.includes("Multiplies the intermediate foreground-filter image&#x27;s alpha to 50%")).toEqual(true);
-    expect(html.includes("later filter functions consume that result")).toEqual(true);
-    expect(html.includes("does not interpolate blur or color-filter parameters")).toEqual(true);
     expect(html.includes("Runs the foreground filter pipeline at 50% strength")).toEqual(false);
   });
 
@@ -29,7 +25,7 @@ describe("filter story presentation", () => {
     expect(backdropFilterHtml.includes("The bare backdrop-filter token is not provided.")).toEqual(true);
   });
 
-  it("teaches percentages above 100 with the correct function-specific behavior", () => {
+  it("shows percentages above 100 on the relevant filter samples", () => {
     const brightnessHtml = renderDemo(BrightnessDemo);
     const contrastHtml = renderDemo(ContrastDemo);
     const saturateHtml = renderDemo(SaturateDemo);
@@ -41,10 +37,7 @@ describe("filter story presentation", () => {
     expect(contrastHtml.includes('class="contrast:150 w:[132px]')).toEqual(true);
     expect(saturateHtml.includes('class="saturate:150 w:[132px]')).toEqual(true);
     expect(backdropBrightnessHtml.includes('class="backdrop-brightness:150 position:absolute')).toEqual(true);
-    expect(brightnessHtml.includes("Applies a 150% linear multiplier to the element&#x27;s RGB channels, making it appear brighter.")).toEqual(true);
-    expect(contrastHtml.includes("Increases the element&#x27;s contrast to 150%.")).toEqual(true);
-    expect(saturateHtml.includes("Increases the element&#x27;s color intensity to 150%.")).toEqual(true);
-    expect(grayscaleHtml.includes("Values above 100% are valid, but the used grayscale amount is clamped to 100%.")).toEqual(true);
-    expect(backdropOpacityHtml.includes("opacity() clamps its multiplier to 100% before later filter functions consume the result")).toEqual(true);
+    expect(grayscaleHtml.includes("grayscale:150")).toEqual(true);
+    expect(backdropOpacityHtml.includes("backdrop-opacity:150")).toEqual(true);
   });
 });

@@ -27,7 +27,7 @@ describe("text-transform (text-transform)", () => {
   assertRule("text-transform:uppercase", ".text-transform\\:uppercase{text-transform:uppercase;}");
   assertRule("text-transform:lowercase", ".text-transform\\:lowercase{text-transform:lowercase;}");
   assertRule("text-transform:capitalize", ".text-transform\\:capitalize{text-transform:capitalize;}");
-  assertRule("text-transform:normalcase", ".text-transform\\:normalcase{text-transform:none;}");
+  assertRule("text-transform:normalcase", "");
   assertRule("text-transform:full-width", ".text-transform\\:full-width{text-transform:full-width;}");
   assertRule("text-transform:full-size-kana", ".text-transform\\:full-size-kana{text-transform:full-size-kana;}");
   assertRule("text-transform:math-auto", ".text-transform\\:math-auto{text-transform:math-auto;}");

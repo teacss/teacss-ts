@@ -62,11 +62,6 @@ function positionTryValue(value: string): string | undefined {
 }
 
 export const layouts: Rule<Theme>[] = [
-  ["static", { position: "static" }],
-  ["fixed", { position: "fixed" }],
-  ["absolute", { position: "absolute" }],
-  ["relative", { position: "relative" }],
-  ["sticky", { position: "sticky" }],
   ...makeStaticRules("box-sizing", constants.boxSizingValues),
   ...makeStaticRules("d", constants.displayValues, { property: "display" }),
   ...makeStaticRules("vis", constants.visibilityValues, { property: "visibility" }),

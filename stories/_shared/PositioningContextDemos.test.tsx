@@ -70,7 +70,6 @@ describe("PositionDemo", () => {
     expect(html.includes('data-position-corner-context="position:relative"')).toEqual(true);
     expect(html.includes('data-position-fixed-context="transformed-containing-block"')).toEqual(true);
     expect(html.includes("transform:[translateZ(0)]")).toEqual(true);
-    expect(html.includes("normally positions it against the viewport; a transformed ancestor can establish its fixed-position containing block instead.")).toEqual(true);
     expect(html.includes("the transformed ancestor establishes the fixed-position containing block instead")).toEqual(true);
     expect(html.includes('data-position-sticky-scroll="position:sticky"')).toEqual(true);
     expect(html.includes("overflow:auto")).toEqual(true);
@@ -103,12 +102,6 @@ describe("ZIndexDemo", () => {
     expect(html.includes('data-z-index-cascade="z-index:inherit"')).toEqual(true);
     expect(html.includes('data-example-mode="cascade-reference"')).toEqual(true);
     expect(countOccurrences(html, " style=")).toEqual(1);
-    expect(html.includes("integer stacking level")).toEqual(true);
-    expect(html.includes("any numeric stacking level")).toEqual(false);
-    expect(html.includes("Uses any integer stacking level through the z-index: dynamic form.")).toEqual(false);
-    expect(html.includes("Paints this positioned element at stacking level 5; larger numbers appear on top within the same stacking context.")).toEqual(true);
-    expect(html.includes("Reads the stacking level from a CSS variable.")).toEqual(true);
-    expect(html.includes("Uses the parent element&#x27;s z-index value.")).toEqual(true);
     expect(html.includes('data-source="z-index:inherit z-index:initial z-index:revert z-index:revert-layer z-index:unset"')).toEqual(true);
   });
 });
@@ -178,9 +171,6 @@ describe("AnchorNameDemo", () => {
     expect(html.includes("anchor-name:revert")).toEqual(true);
     expect(html.includes("anchor-name:revert-layer")).toEqual(true);
     expect(html.includes("anchor-name:unset")).toEqual(true);
-    expect(html.includes("none or one or more dashed-ident names")).toEqual(true);
-    expect(html.includes("Registers the comma-separated dashed-ident anchor names authored inside the brackets.")).toEqual(true);
-    expect(html.includes("Uses the parent element&#x27;s anchor-name value.")).toEqual(true);
     expect(html.includes(" style=")).toEqual(false);
   });
 });
@@ -237,7 +227,6 @@ describe("PositionAnchorDemo", () => {
     expect(html.includes('data-structural-fallback=""')).toEqual(true);
     expect(html.includes("Browser-gated reference")).toEqual(true);
     expect(html.includes('data-source="position-anchor:normal position-anchor:none position-anchor:auto position-anchor:match-parent"')).toEqual(true);
-    expect(html.includes("Reuses the parent&#x27;s default anchor element when it is acceptable for this box.")).toEqual(true);
     expect(html.includes("match-parent reuses the parent&#x27;s default anchor element when acceptable")).toEqual(true);
     expect(html.includes("copies the parent&#x27;s computed anchor")).toEqual(false);
     expect(html.includes("Copies the parent element&#x27;s computed position-anchor value.")).toEqual(false);
@@ -323,12 +312,6 @@ describe("PositionVisibilityDemo", () => {
     expect(html.includes("position-vis:anchor-visible")).toEqual(true);
     expect(html.includes("position-vis:no-overflow")).toEqual(true);
     expect(html.includes("position-vis:[anchor-valid_no-overflow]")).toEqual(true);
-    expect(html.includes("references a default anchor box that cannot be resolved")).toEqual(true);
-    expect(html.includes("default anchor box is invisible or clipped by intervening boxes")).toEqual(true);
-    expect(html.includes("default anchor is unresolved or invisible, or because the positioned box still overflows after fallback")).toEqual(true);
-    expect(html.includes("its anchor is invalid, invisible, or overflowing")).toEqual(false);
-    expect(html.includes("still overflows its inset-modified containing block after position-try fallbacks")).toEqual(true);
-    expect(html.includes("relevant viewport or scrollport")).toEqual(false);
     expect(html.includes("position-vis:anchors-valid")).toEqual(false);
     expect(html.includes("position-vis:anchors-visible")).toEqual(false);
     expect(html.includes("position-vis:$visibility")).toEqual(true);
@@ -375,8 +358,6 @@ describe("PositionTryDemo", () => {
     expect(html.includes('data-structural-fallback=""')).toEqual(true);
     expect(html.includes("Browser-gated reference")).toEqual(true);
     expect(html.includes('data-source="position-try:--fallback position-try:inherit position-try:initial')).toEqual(true);
-    expect(html.includes("Uses the named @position-try rule --fallback as a fallback option.")).toEqual(true);
-    expect(html.includes("Uses the parent element&#x27;s position-try value.")).toEqual(true);
     expect(html.includes(" style=")).toEqual(false);
   });
 });

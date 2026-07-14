@@ -722,20 +722,9 @@ overscroll-behavior-a:
 overscroll-behavior-c:
 ```
 
-## Repeat Value Aliases
+## Repeat Values
 
-`bg-repeat:x/y`、`mask-repeat:x/y` 保留现有 value-side 缩写,不要求改成只能写 CSS 原生 `repeat-x` / `repeat-y`。
-
-保留:
-
-```txt
-bg-repeat:x = background-repeat:repeat-x
-bg-repeat:y = background-repeat:repeat-y
-mask-repeat:x = mask-repeat:repeat-x
-mask-repeat:y = mask-repeat:repeat-y
-```
-
-CSS 原生值也继续可写:
+Repeat family 只保留 CSS 原生 value,不提供平行的 value-side 缩写。
 
 ```txt
 bg-repeat:repeat-x
@@ -744,7 +733,7 @@ mask-repeat:repeat-x
 mask-repeat:repeat-y
 ```
 
-Reason: 这是 repeat family 明确保留的现有 value-side convenience,不是把所有 CSS value side 都开放给方向码缩写。其他 value-side 方向缩写仍按 `Value-Heavy Families` 的默认规则处理。
+Reason: repeat 方向词是 CSS value grammar 的一部分。直接保留原生关键字能避免同一声明出现两套并行拼写。
 
 ## Value-Heavy Families
 
@@ -810,7 +799,7 @@ Reason: 这些 family 的方向词是 CSS value grammar 的一部分,或是 CSS 
 
 ## Migration Spec / Tests / Storybook Scope
 
-后续从这份讨论稿切到 `docs/specs/` 时,按目标态迁移,不设计兼容策略。旧 spelling 不保留 deprecation alias,不出现在 generated vocabulary、Storybook core examples 或 token reference 中;需要保留的例外必须在对应 family spec 里明写,例如 `bg-repeat:x/y` 和 `mask-repeat:x/y`。
+后续从这份讨论稿切到 `docs/specs/` 时,按目标态迁移,不设计兼容策略。旧 spelling 不保留 deprecation alias,不出现在 generated vocabulary、Storybook core examples 或 token reference 中;需要保留的例外必须在对应 family spec 里明写。
 
 每个 migration spec 应包含:
 
@@ -873,12 +862,12 @@ Reason: 这些 family 的方向词是 CSS value grammar 的一部分,或是 CSS 
    - Storybook:`stories/backgrounds` 只展示 `background-position`;其他 position-like 页面继续使用 `top-left` / `inline-start` 等 CSS 原生值。
 
 7. Value-heavy families and explicit value-side exceptions
-   - Target:timeline / snap / writing mode / direction / flex / grid flow / alignment / float / clear / caption / typography / resize 等 value-heavy families 全部保持 CSS 原生 value;`bg-repeat:x/y` 和 `mask-repeat:x/y` 是明确保留的 repeat-family 例外。
+   - Target:timeline / snap / writing mode / direction / flex / grid flow / alignment / float / clear / caption / typography / resize / repeat 等 value-heavy families 全部保持 CSS 原生 value。
    - Rule scope:`scrolling.ts`、`layouts.ts`、`flexbox.ts`、`grids.ts`、`alignments.ts`、`typography.ts`、`tables.ts`、`backgrounds.ts`、`masking.ts`、`adjustments.ts` 及其 tests。
    - Remove:`resize:x/y`、`scroll-snap-align:s/e`、`float:s`、`clear:e`、`caption-side:s`、`text-align:s`、`block-step-align:s` 等 value-side direction code。
-   - Tests:targeted rule tests 覆盖 `resize:horizontal/vertical/block/inline`、negative `resize:x/y`、positive `bg-repeat:x/y` / `mask-repeat:x/y`,以及每类 value-heavy family 至少一个 native CSS value regression。
+   - Tests:targeted rule tests 覆盖 `resize:horizontal/vertical/block/inline`、negative `resize:x/y`、negative `bg-repeat:x/y` / `mask-repeat:x/y`,以及每类 value-heavy family 至少一个 native CSS value regression。
    - Test cleanup:实现后删除多余测试案例,只保留每类 value-heavy family 的代表性 native-value regression 和明确保留 / 删除例外。
-   - Storybook:从 `stories/_vocab/categories.ts` 删除 value-side removed spellings,保留 repeat 例外;core examples 不再教学 `resize:x/y`,但保留 `bg-repeat:x/y`、`mask-repeat:x/y`。
+   - Storybook:从 `stories/_vocab/categories.ts` 删除 value-side removed spellings;core examples 不再教学 `resize:x/y`、`bg-repeat:x/y` 或 `mask-repeat:x/y`。
 
 Testing scope:
 

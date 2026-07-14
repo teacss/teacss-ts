@@ -45,8 +45,6 @@ describe("ColumnCountDemo", () => {
     expect(html.includes("column-count:revert")).toEqual(true);
     expect(html.includes("column-count:revert-layer")).toEqual(true);
     expect(html.includes("column-count:unset")).toEqual(true);
-    expect(html.includes('data-family="css-keywords"')).toEqual(true);
-    expect(html.includes('data-reference-subgroup="column-count"')).toEqual(true);
     expect(countOccurrences(html, " style=")).toEqual(1);
   });
 });
@@ -69,8 +67,6 @@ describe("ColumnWidthDemo", () => {
     expect(html.includes("column-width:revert")).toEqual(true);
     expect(html.includes("column-width:revert-layer")).toEqual(true);
     expect(html.includes("column-width:unset")).toEqual(true);
-    expect(html.includes('data-family="supported-forms"')).toEqual(true);
-    expect(html.includes('data-reference-subgroup="column-width"')).toEqual(true);
     expect(countOccurrences(html, " style=")).toEqual(1);
   });
 });
@@ -87,7 +83,6 @@ describe("ColumnHeightDemo", () => {
     expect(html.includes("column-height:[20ch]")).toEqual(true);
     expect(html.includes("column-height:$height")).toEqual(true);
     expect(html.includes("column-height:inherit")).toEqual(true);
-    expect(html.includes('data-reference-subgroup="column-height"')).toEqual(true);
     expect(html.includes('data-multicol-scroll="" class="min-w:0 max-w:full overflow-x:auto overscroll-x:contain scrollbar-width:thin"')).toEqual(true);
     expect(html.includes("CSS.supports(&quot;column-height&quot;, &quot;12px&quot;)")).toEqual(true);
     expect(html.includes("fixed-height fallback only contains the preview")).toEqual(true);
@@ -108,7 +103,6 @@ describe("ColumnWrapDemo", () => {
     expect(html.includes("column-wrap:wrap")).toEqual(true);
     expect(html.includes("column-wrap:$wrap")).toEqual(true);
     expect(html.includes("column-wrap:inherit")).toEqual(true);
-    expect(html.includes('data-reference-subgroup="column-wrap"')).toEqual(true);
     expect(html.includes('data-multicol-scroll="" class="min-w:0 max-w:full overflow-x:auto overscroll-x:contain scrollbar-width:thin"')).toEqual(true);
     expect(html.includes("overscroll-x:contain")).toEqual(true);
     expect(html.includes('aria-label="Local preview for column-wrap:nowrap column-height:12 column-count:3; scroll horizontally if columns overflow"')).toEqual(true);
@@ -137,7 +131,6 @@ describe("ColumnFillDemo", () => {
     expect(html.includes("column-fill:revert")).toEqual(true);
     expect(html.includes("column-fill:revert-layer")).toEqual(true);
     expect(html.includes("column-fill:unset")).toEqual(true);
-    expect(html.includes('data-reference-subgroup="column-fill"')).toEqual(true);
     expect(html.includes("CSS.supports(&quot;column-fill&quot;, &quot;balance-all&quot;)")).toEqual(true);
     expect(countOccurrences(html, " style=")).toEqual(1);
   });
@@ -160,7 +153,6 @@ describe("ColumnSpanPublishingDemo", () => {
     expect(html.includes("column-span:revert")).toEqual(true);
     expect(html.includes("column-span:revert-layer")).toEqual(true);
     expect(html.includes("column-span:unset")).toEqual(true);
-    expect(html.includes('data-reference-subgroup="column-span"')).toEqual(true);
     expect(countOccurrences(html, " style=")).toEqual(1);
   });
 });
@@ -179,10 +171,6 @@ describe("BoxDecorationBreakPublishingDemo", () => {
     expect(html.includes("box-decoration-break:revert")).toEqual(true);
     expect(html.includes("box-decoration-break:revert-layer")).toEqual(true);
     expect(html.includes("box-decoration-break:unset")).toEqual(true);
-    expect(html.includes('data-family="css-keywords"')).toEqual(true);
-    expect(html.includes('data-reference-subgroup="box-decoration-break"')).toEqual(true);
-    expect(html.includes(">box-decoration-break</p>")).toEqual(true);
-    expect(html.includes(">box-decoration</p>")).toEqual(false);
     expect(html.includes(" style=")).toEqual(false);
   });
 });
@@ -203,7 +191,6 @@ describe("PagePublishingDemo", () => {
     expect(html.includes("data-page-sheet")).toEqual(false);
     expect(html.includes("page furniture")).toEqual(false);
     expect(html.includes(" style=")).toEqual(false);
-    expect(html.includes('data-reference-subgroup="page"')).toEqual(true);
   });
 });
 
@@ -253,7 +240,6 @@ describe("RunningPublishingDemo", () => {
     expect(html.includes("data-publishing-card")).toEqual(false);
     expect(html.includes('data-example-mode="paged-output-diagram"')).toEqual(false);
     expect(html.includes(" style=")).toEqual(false);
-    expect(html.includes('data-reference-subgroup="running"')).toEqual(true);
   });
 });
 
@@ -270,7 +256,6 @@ describe("BookmarkLevelPublishingDemo", () => {
     expect(html.includes("<span>PDF outline</span>")).toEqual(false);
     expect(html.includes("data-outline-level")).toEqual(false);
     expect(html.includes(" style=")).toEqual(false);
-    expect(html.includes('data-reference-subgroup="bookmark-level"')).toEqual(true);
   });
 });
 
@@ -286,7 +271,6 @@ describe("BookmarkLabelPublishingDemo", () => {
     expect(html.includes("Generated bookmark labels are not exposed in this screen preview")).toEqual(true);
     expect(html.includes("<span>PDF outline</span>")).toEqual(false);
     expect(countOccurrences(html, " style=")).toEqual(1);
-    expect(html.includes('data-reference-subgroup="bookmark-label"')).toEqual(true);
   });
 });
 
@@ -301,12 +285,9 @@ describe("BookmarkStatePublishingDemo", () => {
     expect(html.includes("bookmark-state:open")).toEqual(true);
     expect(html.includes("bookmark-state:closed")).toEqual(true);
     expect(html.includes("bookmark-state:$state")).toEqual(true);
-    expect(html.includes('data-family="css-keywords"')).toEqual(true);
-    expect(html.includes('data-family="supported-forms"')).toEqual(true);
     expect(html.includes('data-bookmark-fallback="bookmark-state:open"')).toEqual(true);
     expect(html.includes("<span>PDF outline</span>")).toEqual(false);
     expect(countOccurrences(html, " style=")).toEqual(1);
-    expect(html.includes('data-reference-subgroup="bookmark-state"')).toEqual(true);
   });
 });
 
@@ -322,7 +303,6 @@ describe("FootnoteDisplayPublishingDemo", () => {
     expect(html.includes("Ordinary screen fallback")).toEqual(true);
     expect(html.includes("data-footnote-area")).toEqual(false);
     expect(html.includes(" style=")).toEqual(false);
-    expect(html.includes('data-reference-subgroup="footnote-display"')).toEqual(true);
   });
 });
 
@@ -338,6 +318,5 @@ describe("FootnotePolicyPublishingDemo", () => {
     expect(html.includes("Ordinary screen fallback")).toEqual(true);
     expect(html.includes("data-footnote-area")).toEqual(false);
     expect(html.includes(" style=")).toEqual(false);
-    expect(html.includes('data-reference-subgroup="footnote-policy"')).toEqual(true);
   });
 });

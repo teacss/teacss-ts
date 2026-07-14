@@ -836,7 +836,7 @@ function NamedScrollTimelineScene() {
     <>
       <p className={timelineHintClassName}>Scroll this local panel. The circular arrow stays visible and rotates from the --reveal timeline&apos;s real scroll progress.</p>
       <section data-scroll-timeline-scroller="" className={`scroll-timeline-name:--reveal scroll-timeline-axis:block ${verticalTimelineScrollerClassName}`} aria-label="Named block-axis scroll timeline">
-        <span data-scroll-timeline-target="" aria-hidden="true" className={`${timelineAnimationTargetClassName} sticky i-t:2x`}>
+        <span data-scroll-timeline-target="" aria-hidden="true" className={`${timelineAnimationTargetClassName} position:sticky i-t:2x`}>
           ↻
         </span>
         <div className="min-h:[440px] d:grid grid-rows:3 gap:3x p-y:3x p-l:[72px]">
@@ -879,7 +879,7 @@ export function ScrollTimelineAxisDemo() {
       <p className={timelineHintClassName}>Scroll sideways inside this panel. The sticky arrow rotates as inline-axis scroll progress changes.</p>
       <section data-scroll-timeline-axis-scroller="" className={`scroll-timeline-name:--reveal scroll-timeline-axis:inline ${localScrollerClassName} h:[120px] overflow-x:auto overflow-y:hidden`} aria-label="scroll-timeline-axis:inline local scroller">
         <div data-scroll-timeline-axis-content="" className="w:[600px] min-h:[96px] d:flex align-items:center gap:4x">
-          <span data-scroll-timeline-axis-target="" aria-hidden="true" className={`${timelineAnimationTargetClassName} sticky i-l:2x`}>
+          <span data-scroll-timeline-axis-target="" aria-hidden="true" className={`${timelineAnimationTargetClassName} position:sticky i-l:2x`}>
             ↻
           </span>
           <span className={timelineHintClassName}>The --reveal timeline tracks this 600px inline range →</span>

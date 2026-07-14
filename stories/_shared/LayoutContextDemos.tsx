@@ -329,8 +329,8 @@ function OverflowSample({ axis, children, className }: { axis: "both" | "inline"
   return (
     <LabeledSample label={className}>
       <div data-overflow-axis={axis} data-overflow-sample={className} className={`${frameClassName} ${sampleWidthClassName} max-w:full box-sizing:border-box d:grid gap:2x`}>
-        <div className={`${stageHeightClassName} relative`}>
-          <div className={`${className} ${targetHeightClassName} ${targetWidthClassName} relative bg-color:[color-mix(in_oklab,currentColor_4%,transparent)] border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_18%,transparent)]`}>
+        <div className={`${stageHeightClassName} position:relative`}>
+          <div className={`${className} ${targetHeightClassName} ${targetWidthClassName} position:relative bg-color:[color-mix(in_oklab,currentColor_4%,transparent)] border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_18%,transparent)]`}>
             <div className={`${contentHeightClassName} ${contentWidthClassName} box-sizing:border-box d:grid gap:[6px] p:2x`}>
               <span className="d:block h:[10px] w:[92%] bg-color:[#14b8a6]" />
               <span className={`d:block h:[10px] ${hasInlineOverflow ? "w:[84%]" : "w:[72%]"} bg-color:[#14b8a6]`} />
@@ -1054,7 +1054,7 @@ export function OverflowAnchorDemo() {
 
 function overflowClipMarginGuideClassNames(className: string): string[] {
   const direction = /^overflow-m(?:-(x|y|a|c|s|e|u|n|t|r|b|l))?:/.exec(className)?.[1] ?? "";
-  const base = "absolute bg-color:[#f59e0b] radius:[2px] opacity:85 pointer-events:none";
+  const base = "position:absolute bg-color:[#f59e0b] radius:[2px] opacity:85 pointer-events:none";
   const leftSide = `${base} i-t:[6px] i-b:[6px] i-l:[5px] w:[4px]`;
   const rightSide = `${base} i-t:[6px] i-b:[6px] i-r:[5px] w:[4px]`;
   const topSide = `${base} i-t:[5px] i-l:[6px] i-r:[6px] h:[4px]`;
@@ -1082,7 +1082,7 @@ function OverflowClipMarginSample({ className, children = "clipped glow" }: { cl
   const guides = overflowClipMarginGuideClassNames(className);
   return (
     <LabeledSample label={className}>
-      <div className={`overflow:clip ${className} ${frameClassName} box-sizing:border-box w:[150px] h:[74px] d:grid place-items:center relative`} data-overflow-clip-margin-sample={className}>
+      <div className={`overflow:clip ${className} ${frameClassName} box-sizing:border-box w:[150px] h:[74px] d:grid place-items:center position:relative`} data-overflow-clip-margin-sample={className}>
         {guides.map((guideClassName, index) => (
           <span aria-hidden key={`${className}-${index}`} data-overflow-clip-margin-guide={className} className={guideClassName} />
         ))}

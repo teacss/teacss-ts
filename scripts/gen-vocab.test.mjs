@@ -69,7 +69,7 @@ describe("gen-vocab script", () => {
   it("keeps canonical representatives and omits stale entries for every cleaned non-typography family", () => {
     const tokens = new Set(Object.keys(categories).flatMap(authoredTokens));
     const staleRepresentatives = ["grid-auto-columns:1c", "grid-auto-rows:1c", "inherit", "blur:7x", "perspective:near", "perspective:-100", "perspective:50%", "transform:gpu", "i-shadow:3x", "text-shadow:6x", "property:transform"];
-    const canonicalRepresentatives = ["grid-auto-columns:fr", "grid-auto-rows:fr", "relative", "blur:6x", "perspective:800", "transform:none", "inset-shadow:3x", "text-shadow:5x", "transition-property:transform"];
+    const canonicalRepresentatives = ["grid-auto-columns:fr", "grid-auto-rows:fr", "position:relative", "blur:6x", "perspective:800", "transform:none", "inset-shadow:3x", "text-shadow:5x", "transition-property:transform"];
 
     expect(staleRepresentatives.filter((token) => tokens.has(token))).toEqual([]);
     expect(canonicalRepresentatives.filter((token) => !tokens.has(token))).toEqual([]);
@@ -226,15 +226,40 @@ describe("gen-vocab script", () => {
     expect(categories.layouts.find((group) => group.property === "box-sizing" && group.bare)).toEqual(undefined);
   });
 
-  it("marks duplicate spellings as aliases without demoting their canonical tokens", () => {
+  it("keeps one canonical spelling and omits removed convenience aliases", () => {
     expect(tables.layouts["box-sizing"].find((row) => row.class === "box-sizing:border-box")?.role).toEqual(undefined);
     expect(tables.layouts["box-sizing"].find((row) => row.class === "box-sizing:border")).toEqual(undefined);
     expect(tables.layouts["box-sizing"].find((row) => row.class === "border-box")).toEqual(undefined);
     expect(tables.backgrounds["background-repeat"].find((row) => row.class === "bg-repeat:repeat")?.role).toEqual(undefined);
-    expect(tables.backgrounds["background-repeat"].find((row) => row.class === "bg-repeat:both")?.role).toEqual("alias");
-    expect(tables.typography["overflow-wrap"].find((row) => row.class === "overflow-wrap:break")?.role).toEqual("alias");
-    expect(tables.typography["word-break"].find((row) => row.class === "word-break:all")?.role).toEqual("alias");
-    expect(tables.typography["text-transform"].find((row) => row.class === "text-transform:normalcase")?.role).toEqual("alias");
+    expect(tables.backgrounds["background-repeat"].find((row) => row.class === "bg-repeat:both")).toEqual(undefined);
+    expect(tables.masking["mask-repeat"].find((row) => row.class === "mask-repeat:x")).toEqual(undefined);
+    expect(tables.typography["overflow-wrap"].find((row) => row.class === "overflow-wrap:break")).toEqual(undefined);
+    expect(tables.typography["word-break"].find((row) => row.class === "word-break:all")).toEqual(undefined);
+    expect(tables.typography["text-transform"].find((row) => row.class === "text-transform:normalcase")).toEqual(undefined);
+    expect(tables.layouts.position.find((row) => row.class === "relative")).toEqual(undefined);
+    expect(tables.tables["border-collapse"].find((row) => row.class === "border-collapse")).toEqual(undefined);
+  });
+
+  it("does not publish duplicate non-escape tokens with identical CSS", () => {
+    const duplicateGroups = [];
+
+    for (const [category, pages] of Object.entries(tables)) {
+      for (const [property, rows] of Object.entries(pages)) {
+        const byCss = new Map();
+        for (const row of rows) {
+          const value = row.class.includes(":") ? row.class.slice(row.class.indexOf(":") + 1) : row.class;
+          if (row.role === "alias" || value.startsWith("[") || value.startsWith("$")) continue;
+          const classes = byCss.get(row.css) ?? [];
+          classes.push(row.class);
+          byCss.set(row.css, classes);
+        }
+        for (const classes of byCss.values()) {
+          if (classes.length > 1) duplicateGroups.push(`${category}/${property}: ${classes.join(", ")}`);
+        }
+      }
+    }
+
+    expect(duplicateGroups).toEqual([]);
   });
 
   it("generates one validated metadata entry for every vocabulary page", () => {
@@ -265,6 +290,26 @@ describe("gen-vocab script", () => {
     expect(metadata.gradients["background-gradient"].kind).toEqual("composer");
     expect(metadata.filters.blur.kind).toEqual("composer");
     expect(metadata.scrollbars["scrollbar-thumb"].kind).toEqual("composer");
+    expect(metadata.spacing.space.kind).toEqual("composer");
+    expect(metadata.transforms.translate.kind).toEqual("mixed");
+    expect(metadata.transforms.scale.kind).toEqual("mixed");
+    expect(metadata.transforms.skew.kind).toEqual("composer");
+    expect(metadata.shadows.shadow.kind).toEqual("mixed");
+    expect(metadata.shadows["inset-shadow"].kind).toEqual("mixed");
+    expect(metadata.shadows["text-shadow"].kind).toEqual("mixed");
+    expect(tables.shadows["text-shadow"].find((row) => row.class === "text-shadow:[0_1px_2px_3px_red_inset]")).toEqual({
+      class: "text-shadow:[0_1px_2px_3px_red_inset]",
+      css: "text-shadow:0 1px 2px 3px red inset;",
+      kind: "direct",
+      tier: "experimental",
+      browserGate: "CSS Text Decoration Level 4 spread and inset text shadows have limited browser support.",
+    });
+    expect(metadata.shadows["text-shadow"].tokenStatuses).toEqual({
+      "text-shadow:[0_1px_2px_3px_red_inset]": {
+        tier: "experimental",
+        browserGate: "CSS Text Decoration Level 4 spread and inset text shadows have limited browser support.",
+      },
+    });
     expect(metadata.borders.border.forms).toEqual({ arbitrary: true, variable: true, global: true });
     expect(metadata.spacing.margin.forms).toEqual({ arbitrary: true, variable: true, global: true });
     expect(metadata.spacing.margin.prefixForms.m).toEqual({ arbitrary: true, variable: true, global: true });
@@ -342,6 +387,28 @@ describe("gen-vocab script", () => {
       expect(result.status).toEqual(1);
       expect(`${result.stdout}${result.stderr}`.includes("1 authored token generated empty CSS")).toEqual(true);
       expect(`${result.stdout}${result.stderr}`.includes("1 authored token exceeded the 1-character declaration limit")).toEqual(true);
+    } finally {
+      rmSync(tempDir, { recursive: true, force: true });
+    }
+  });
+
+  it("rejects duplicate non-escape canonical spellings", () => {
+    const root = fileURLToPath(new URL("..", import.meta.url));
+    const tempDir = mkdtempSync(join(root, "scripts/.tmp-gen-vocab-"));
+    const tempScript = join(tempDir, "gen-vocab-duplicate.mjs");
+    const categoriesUrl = pathToFileURL(join(root, "stories/_vocab/categories.ts")).href;
+    const declsUrl = pathToFileURL(join(root, "stories/_vocab/declsOf.ts")).href;
+    const source = readFileSync(join(root, "scripts/gen-vocab.mjs"), "utf8")
+      .replace('from "../stories/_vocab/categories.ts"', `from "${categoriesUrl}"`)
+      .replace('from "../stories/_vocab/declsOf.ts"', `from "${declsUrl}"`)
+      .replace('const OUT = "stories/_vocab/tables.generated.json";', 'for (const category of Object.keys(categories)) delete categories[category];\ncategories.invalid = [{ property: "duplicate", prefixes: ["w"], values: ["1/2", "50%"] }];\n\nconst OUT = "stories/_vocab/tables.generated.json";');
+    writeFileSync(tempScript, source);
+
+    try {
+      const result = spawnSync("bun", [tempScript, "--check"], { cwd: root, encoding: "utf8" });
+
+      expect(result.status).toEqual(1);
+      expect(`${result.stdout}${result.stderr}`.includes("publishes duplicate canonical tokens w:1/2 and w:50% with identical CSS")).toEqual(true);
     } finally {
       rmSync(tempDir, { recursive: true, force: true });
     }

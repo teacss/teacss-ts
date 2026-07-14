@@ -32,7 +32,7 @@ function textGuidance(property: string, value: string, className: string): React
     return `Sets the first-line indent to ${value}.`;
   }
   if (property === "text-transform") {
-    if (value === "none" || value === "normalcase") return "Keeps the rendered casing the same as the source text.";
+    if (value === "none") return "Keeps the rendered casing the same as the source text.";
     if (value === "uppercase" || value === "lowercase" || value === "capitalize") return `Visually renders text as ${value} without changing the DOM text.`;
     if (value === "full-width") return "Expands Latin letters and digits into full-width forms where supported.";
     return "Uses full-size kana forms where the font and language support them.";

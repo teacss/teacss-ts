@@ -8,6 +8,7 @@ export type VocabPageMetadata = {
   kind: VocabKind;
   kinds: Exclude<VocabKind, "mixed">[];
   aliases: string[];
+  tokenStatuses?: Record<string, { tier: VocabTier; browserGate?: string }>;
   forms: {
     arbitrary: boolean;
     variable: boolean;

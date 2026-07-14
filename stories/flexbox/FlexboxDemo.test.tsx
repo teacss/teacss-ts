@@ -113,7 +113,6 @@ describe("FlexGrowDemo", () => {
     expect(html.includes("flex-grow:2")).toEqual(true);
     expect(html.includes("flex-grow:[--var]")).toEqual(true);
     expect(html.includes("flex-grow:$x")).toEqual(true);
-    expect(html.includes('data-token="flex-grow:$factor"')).toEqual(true);
     expect(html.includes("flex-grow:inherit")).toEqual(true);
     expect(html.includes("flex-grow:initial")).toEqual(true);
     expect(html.includes("flex-grow:revert")).toEqual(true);
@@ -147,7 +146,6 @@ describe("FlexBasisDemo", () => {
     expect(html.includes("flex-basis:max")).toEqual(true);
     expect(html.includes("flex-basis:fit")).toEqual(true);
     expect(html.includes("flex-basis:stretch")).toEqual(true);
-    expect(html.includes('data-token="flex-basis:contain"')).toEqual(true);
     expect(html.includes("flex-basis:1c")).toEqual(true);
     expect(html.includes("flex-basis:9c")).toEqual(true);
     expect(html.includes("flex-basis:full")).toEqual(true);
@@ -155,12 +153,8 @@ describe("FlexBasisDemo", () => {
     expect(html.includes("flex-basis:1x")).toEqual(true);
     expect(html.includes("flex-basis:2")).toEqual(true);
     expect(html.includes("flex-basis:1/2")).toEqual(true);
-    expect(html.includes('<span class="syntax-number">50</span>%')).toEqual(true);
-    expect(html.includes("calc(var(--spacing) * 0.5)")).toEqual(false);
-    expect(html.includes("50% of the flex container&#x27;s inner main size")).toEqual(true);
     expect(html.includes("flex-basis:[10rem]")).toEqual(true);
     expect(html.includes("flex-basis:$x")).toEqual(true);
-    expect(html.includes('data-token="flex-basis:$basis"')).toEqual(true);
     expect(html.includes("flex-basis:inherit")).toEqual(true);
     expect(html.includes("flex-basis:initial")).toEqual(true);
     expect(html.includes("flex-basis:revert")).toEqual(true);
@@ -208,8 +202,6 @@ describe("FlexDemo", () => {
     expect(html.includes("flex:1")).toEqual(true);
     expect(html.includes("flex:2")).toEqual(true);
     expect(html.includes("Numeric values normalize to &lt;grow&gt; 1 0%. Brackets and variables carry a complete shorthand")).toEqual(true);
-    expect(html.includes("Uses 2 1 0%: grow factor 2, shrink factor 1, and a zero basis.")).toEqual(true);
-    expect(html.match(/data-token="flex:initial"/g)?.length).toEqual(1);
     expect(html.includes("flex:[2_2_0%]")).toEqual(true);
     expect(html.includes("flex:$x")).toEqual(true);
   });
@@ -238,14 +230,6 @@ describe("GapDemo", () => {
     expect(html.includes("gap:revert")).toEqual(true);
     expect(html.includes("gap:revert-layer")).toEqual(true);
     expect(html.includes("gap:unset")).toEqual(true);
-    expect(html.includes('data-token="gap-column:0"')).toEqual(true);
-    expect(html.includes('data-token="gap-row:0"')).toEqual(true);
-    expect(html.includes("data-reference-subgroup")).toEqual(true);
-    expect(html.includes('data-reference-subgroup="gap"')).toEqual(true);
-    expect(html.includes('data-reference-subgroup="column-gap"')).toEqual(true);
-    expect(html.includes('data-reference-subgroup="row-gap"')).toEqual(true);
-    expect(html.includes('data-reference-subgroup="gap-column"')).toEqual(false);
-    expect(html.includes('data-reference-subgroup="gap-row"')).toEqual(false);
     expect(html.includes('style="--x:18px"')).toEqual(true);
     expect(html.includes("do not guarantee visual differences")).toEqual(true);
   });

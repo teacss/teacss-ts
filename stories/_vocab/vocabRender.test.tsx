@@ -1,6 +1,8 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { directReferenceRows, propRender } from "./vocabRender";
+import tables from "./tables.generated.json";
+import type { VocabRow } from "./VocabTable";
+import { directReferenceRows, GeneratedTokenReference, propRender, referenceRowsWithoutDuplicateEscapes } from "./vocabRender";
 
 describe("propRender", () => {
   it("keeps canonical values in primary examples and excludes compatibility aliases", () => {
@@ -16,8 +18,8 @@ describe("propRender", () => {
   });
 
   it("groups merged gutter references by emitted CSS property", () => {
-    const GapStory = propRender("gutters", "gap");
-    const html = renderToStaticMarkup(<GapStory />);
+    const rows = tables.gutters.gap;
+    const html = renderToStaticMarkup(<GeneratedTokenReference category="gutters" property="gap" rows={rows} />);
 
     expect(html.includes('data-property="gap"')).toEqual(true);
     expect(html.includes('data-property="column-gap"')).toEqual(true);
@@ -25,6 +27,26 @@ describe("propRender", () => {
     expect(html.includes("gap:1x")).toEqual(true);
     expect(html.includes("gap-column:1x")).toEqual(true);
     expect(html.includes("gap-row:1x")).toEqual(true);
+  });
+
+  it("omits escape forms that merely repeat a first-class token", () => {
+    expect(
+      referenceRowsWithoutDuplicateEscapes([
+        { class: "text-align:center", css: "text-align:center;" },
+        { class: "text-align:[center]", css: "text-align:center;" },
+        { class: "text-align:[start_end]", css: "text-align:start end;" },
+        { class: "text-align:$align", css: "text-align:var(--align);" },
+      ]).map((row) => row.class),
+    ).toEqual(["text-align:center", "text-align:[start_end]", "text-align:$align"]);
+  });
+
+  it("does not render the generated token tree before the collapsed reference opens", () => {
+    const GapStory = propRender("gutters", "gap");
+    const html = renderToStaticMarkup(<GapStory />);
+
+    expect(html.includes('data-token-reference="collapsed"')).toEqual(true);
+    expect(html.includes('data-property="column-gap"')).toEqual(false);
+    expect(html.includes('data-token="gap-column:1x"')).toEqual(false);
   });
 
   it("keeps box-sizing on its single canonical spelling", () => {
@@ -46,5 +68,16 @@ describe("propRender", () => {
     expect(stableHtml.includes("shorthand")).toEqual(true);
     expect(experimentalHtml.includes('data-vocab-tier="experimental"')).toEqual(true);
     expect(experimentalHtml.includes("CSS Text Level 4 draft feature with limited browser support.")).toEqual(true);
+  });
+
+  it("surfaces token-level experimental support without demoting the whole page", () => {
+    const TextShadowStory = propRender("shadows", "text-shadow");
+    const html = renderToStaticMarkup(<TextShadowStory />);
+    const rowsWithoutInlineStatus = (tables.shadows["text-shadow"] as VocabRow[]).map(({ tier: _tier, browserGate: _browserGate, ...row }) => row);
+    const referenceHtml = renderToStaticMarkup(<GeneratedTokenReference category="shadows" property="text-shadow" rows={rowsWithoutInlineStatus} />);
+
+    expect(html.includes('data-vocab-tier="stable"')).toEqual(true);
+    expect(html.includes("1 experimental token is labeled in Token reference.")).toEqual(true);
+    expect(referenceHtml.includes("Experimental token. CSS Text Decoration Level 4 spread and inset text shadows have limited browser support.")).toEqual(true);
   });
 });

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { ClipPathDemo, MaskClipDemo, MaskCompositeDemo, MaskModeDemo, MaskOriginDemo, MaskPositionDemo, MaskSizeDemo, MaskTypeDemo } from "./MasksDemo";
+import { MaskClipDemo, MaskCompositeDemo, MaskModeDemo, MaskOriginDemo, MaskPositionDemo, MaskSizeDemo, MaskTypeDemo } from "./MasksDemo";
 
 function countOccurrences(source: string, needle: string) {
   return source.split(needle).length - 1;
@@ -31,7 +31,7 @@ describe("Mask demos", () => {
     expect(new Set(ids).size).toEqual(4);
   });
 
-  it("uses all four mask-composite operators with source/destination guidance", () => {
+  it("uses all four mask-composite operators", () => {
     const html = renderToStaticMarkup(<MaskCompositeDemo />);
 
     expect(countOccurrences(html, 'data-mask-composite-sample=""')).toEqual(4);
@@ -39,8 +39,6 @@ describe("Mask demos", () => {
     expect(html.includes("mask-composite:subtract")).toEqual(true);
     expect(html.includes("mask-composite:intersect")).toEqual(true);
     expect(html.includes("mask-composite:exclude")).toEqual(true);
-    expect(html.includes("Keeps the current source layer outside the destination layers below")).toEqual(true);
-    expect(html.includes("Keeps only the overlap between the current source layer and destination layers below")).toEqual(true);
   });
 
   it("uses a visible luminance source when comparing mask modes", () => {
@@ -75,26 +73,5 @@ describe("Mask demos", () => {
     expect(clipHtml.includes("mask-clip:content-box mask-origin:content-box")).toEqual(false);
     expect(originHtml.includes("mask-origin:content-box mask-clip:border-box")).toEqual(true);
     expect(originHtml.includes("mask-origin:content-box mask-clip:content-box")).toEqual(false);
-  });
-
-  it("uses generated bracket and variable rows for every masking property", () => {
-    const html = [<ClipPathDemo key="clip-path" />, <MaskClipDemo key="clip" />, <MaskOriginDemo key="origin" />, <MaskModeDemo key="mode" />, <MaskCompositeDemo key="composite" />, <MaskTypeDemo key="type" />].map((demo) => renderToStaticMarkup(demo)).join("");
-
-    expect(html.includes("clip-path:$value")).toEqual(true);
-    expect(html.includes("Reads clip-path from the value CSS variable.")).toEqual(true);
-    expect(html.includes("clip-path:initial")).toEqual(true);
-    expect(html.includes("clip-path:revert")).toEqual(true);
-    expect(html.includes("clip-path:revert-layer")).toEqual(true);
-    expect(html.includes("clip-path:unset")).toEqual(true);
-    expect(html.includes("mask-clip:[content-box]")).toEqual(true);
-    expect(html.includes("mask-clip:$clip")).toEqual(true);
-    expect(html.includes("mask-origin:[content-box]")).toEqual(true);
-    expect(html.includes("mask-origin:$origin")).toEqual(true);
-    expect(html.includes("mask-mode:[alpha]")).toEqual(true);
-    expect(html.includes("mask-mode:$mode")).toEqual(true);
-    expect(html.includes("mask-composite:[add,_exclude]")).toEqual(true);
-    expect(html.includes("mask-composite:$composite")).toEqual(true);
-    expect(html.includes("mask-type:[alpha]")).toEqual(true);
-    expect(html.includes("mask-type:$type")).toEqual(true);
   });
 });

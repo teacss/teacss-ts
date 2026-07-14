@@ -487,9 +487,6 @@ const backgroundClipSamples = [
   { className: "bg-clip:border-box", sampleClassName: `bg-clip:border-box ${backgroundClipBoxClassName}` },
   { className: "bg-clip:padding-box", sampleClassName: `bg-clip:padding-box ${backgroundClipBoxClassName}` },
   { className: "bg-clip:content-box", sampleClassName: `bg-clip:content-box ${backgroundClipBoxClassName}` },
-  { className: "bg-clip:border", sampleClassName: `bg-clip:border ${backgroundClipBoxClassName}` },
-  { className: "bg-clip:padding", sampleClassName: `bg-clip:padding ${backgroundClipBoxClassName}` },
-  { className: "bg-clip:content", sampleClassName: `bg-clip:content ${backgroundClipBoxClassName}` },
   {
     className: "bg-clip:text",
     sampleClassName: "bg-clip:text w:[188px] h:[72px] p:0 border-width:0 text-color:transparent font-size:[46px] font-weight:800 line-height:1 bg-size:[100%_100%]",
@@ -507,14 +504,9 @@ const backgroundClipExampleGroups = [
     samples: backgroundClipSamples.slice(0, 3),
   },
   {
-    title: "TeaCSS box aliases",
-    note: "border, padding, and content are shorter TeaCSS aliases for the matching CSS box keywords.",
-    samples: backgroundClipSamples.slice(3, 6),
-  },
-  {
     title: "Text clipping",
     note: "text clips the background to glyph shapes. Pair it with transparent text color so the image becomes the visible fill.",
-    samples: backgroundClipSamples.slice(6),
+    samples: backgroundClipSamples.slice(3),
   },
 ] as const satisfies readonly CoreExampleGroup<BackgroundSample>[];
 
@@ -555,9 +547,6 @@ const backgroundOriginSamples = [
   { className: "bg-origin:border-box", sampleClassName: "bg-origin:border-box" },
   { className: "bg-origin:padding-box", sampleClassName: "bg-origin:padding-box" },
   { className: "bg-origin:content-box", sampleClassName: "bg-origin:content-box" },
-  { className: "bg-origin:border", sampleClassName: "bg-origin:border" },
-  { className: "bg-origin:padding", sampleClassName: "bg-origin:padding" },
-  { className: "bg-origin:content", sampleClassName: "bg-origin:content" },
 ] as const;
 
 const backgroundOriginExampleGroups = [
@@ -565,11 +554,6 @@ const backgroundOriginExampleGroups = [
     title: "CSS box keywords",
     note: "The *-box values choose which box edge background-position measures from.",
     samples: backgroundOriginSamples.slice(0, 3),
-  },
-  {
-    title: "TeaCSS box aliases",
-    note: "border, padding, and content are aliases for the matching origin boxes, keeping authoring short while emitting the same CSS intent.",
-    samples: backgroundOriginSamples.slice(3),
   },
 ] as const satisfies readonly CoreExampleGroup<BackgroundSample>[];
 

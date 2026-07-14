@@ -44,11 +44,13 @@ for (const [category, groups] of Object.entries(categories)) {
   const seen = new Set();
   for (const group of groups) {
     const rows = (pages[group.property] ??= []);
-    const pageState = (pageMetadata[group.property] ??= { tiers: new Set(), declaredKinds: new Set(), kinds: new Set(), aliases: new Set(), browserGates: new Set(), prefixForms: {} });
+    const pageState = (pageMetadata[group.property] ??= { tiers: new Set(), declaredKinds: new Set(), kinds: new Set(), aliases: new Set(), browserGates: new Set(), tokenTiers: new Map(), tokenBrowserGates: new Map(), prefixForms: {} });
     if (group.tier != null) pageState.tiers.add(group.tier);
     if (group.kind != null) pageState.declaredKinds.add(group.kind);
     if (group.browserGate != null) pageState.browserGates.add(group.browserGate);
     for (const alias of group.aliases ?? []) pageState.aliases.add(alias);
+    for (const [token, tier] of Object.entries(group.tokenTiers ?? {})) pageState.tokenTiers.set(token, tier);
+    for (const [token, browserGate] of Object.entries(group.tokenBrowserGates ?? {})) pageState.tokenBrowserGates.set(token, browserGate);
     const aliases = new Set(group.aliases ?? []);
     const prefixes = group.bare ? [""] : group.prefixes;
     for (const prefix of prefixes) {
@@ -73,8 +75,10 @@ for (const [category, groups] of Object.entries(categories)) {
         else {
           const defaultKind = group.kind ?? pageDefaultKinds.get(group.property) ?? "direct";
           const kind = group.tokenKinds?.[cls] ?? defaultKind;
+          const tier = group.tokenTiers?.[cls];
+          const browserGate = group.tokenBrowserGates?.[cls];
           pageState.kinds.add(kind);
-          rows.push({ class: cls, css: decls, ...(aliases.has(cls) ? { role: "alias" } : {}), ...(group.tokenKinds?.[cls] == null ? {} : { kind }) });
+          rows.push({ class: cls, css: decls, ...(aliases.has(cls) ? { role: "alias" } : {}), ...(group.tokenKinds?.[cls] == null ? {} : { kind }), ...(tier == null ? {} : { tier }), ...(browserGate == null ? {} : { browserGate }) });
           if (prefixForms != null) markForm(prefixForms, value);
         }
       }
@@ -148,6 +152,27 @@ function finalizePageMetadata(category, pages, pageMetadata, errors) {
       else if (!canonicalCss.has(row.css)) errors.push(`${category}/${property} alias ${alias} has no canonical token with the same CSS`);
     }
 
+    const canonicalByCss = new Map();
+    for (const row of rows) {
+      if (row.role === "alias" || isEscapeToken(row.class)) continue;
+      const canonical = canonicalByCss.get(row.css);
+      if (canonical == null) canonicalByCss.set(row.css, row.class);
+      else errors.push(`${category}/${property} publishes duplicate canonical tokens ${canonical} and ${row.class} with identical CSS`);
+    }
+
+    const tokenStatuses = {};
+    const statusTokens = new Set([...state.tokenTiers.keys(), ...state.tokenBrowserGates.keys()]);
+    for (const token of statusTokens) {
+      if (!rowsByClass.has(token)) {
+        errors.push(`${category}/${property} declares token support metadata for missing token ${token}`);
+        continue;
+      }
+      const tier = state.tokenTiers.get(token);
+      const browserGate = state.tokenBrowserGates.get(token);
+      if (tier == null) errors.push(`${category}/${property} declares a browser gate for ${token} without a token tier`);
+      else tokenStatuses[token] = { tier, ...(browserGate == null ? {} : { browserGate }) };
+    }
+
     const values = rows.map((row) => tokenValue(row.class));
     const prefixForms = state.prefixForms;
     const supportedPrefixForms = Object.values(prefixForms);
@@ -157,6 +182,7 @@ function finalizePageMetadata(category, pages, pageMetadata, errors) {
       kind: kinds.length > 1 ? "mixed" : (kinds[0] ?? "direct"),
       kinds,
       aliases,
+      ...(Object.keys(tokenStatuses).length === 0 ? {} : { tokenStatuses }),
       forms: {
         arbitrary: supportedPrefixForms.some((forms) => forms.arbitrary) || values.some((value) => value.startsWith("[")),
         variable: supportedPrefixForms.some((forms) => forms.variable) || values.some((value) => value.startsWith("$")),
@@ -202,6 +228,11 @@ function serializeMetadata(value) {
 function tokenValue(className) {
   const separator = className.indexOf(":");
   return separator < 0 ? className : className.slice(separator + 1);
+}
+
+function isEscapeToken(className) {
+  const value = tokenValue(className);
+  return value.startsWith("[") || value.startsWith("$");
 }
 
 function emptyForms() {
@@ -262,9 +293,12 @@ function renderVocabularyMarkdown(data, categoryDefinitions, pageMetadata) {
     for (const pageName of pageNames) {
       const rows = data[category]?.[pageName] ?? [];
       const meta = pageMetadata[category]?.[pageName];
-      const isDefaultMeta = meta == null || (meta.tier === "stable" && meta.kind === "direct" && meta.aliases.length === 0 && meta.browserGate == null);
+      const isDefaultMeta = meta == null || (meta.tier === "stable" && meta.kind === "direct" && meta.aliases.length === 0 && meta.browserGate == null && Object.keys(meta.tokenStatuses ?? {}).length === 0);
       lines.push(`### ${pageName}${isDefaultMeta ? "" : ` · ${meta.tier} · ${meta.kind}`}`, "");
       if (meta?.browserGate) lines.push(`> ${meta.browserGate}`, "");
+      for (const [token, status] of Object.entries(meta?.tokenStatuses ?? {})) {
+        lines.push(`> Token-level support: \`${token}\` — ${status.tier}.${status.browserGate == null ? "" : ` ${status.browserGate}`}`, "");
+      }
       if (!rows.length) {
         lines.push("_No generated CSS rows._", "");
         continue;

@@ -68,9 +68,9 @@ describe("background-origin (bg-origin)", () => {
   assertRule("bg-origin:border-box", ".bg-origin\\:border-box{background-origin:border-box;}");
   assertRule("bg-origin:padding-box", ".bg-origin\\:padding-box{background-origin:padding-box;}");
   assertRule("bg-origin:content-box", ".bg-origin\\:content-box{background-origin:content-box;}");
-  assertRule("bg-origin:border", ".bg-origin\\:border{background-origin:border-box;}");
-  assertRule("bg-origin:padding", ".bg-origin\\:padding{background-origin:padding-box;}");
-  assertRule("bg-origin:content", ".bg-origin\\:content{background-origin:content-box;}");
+  assertRule("bg-origin:border", "");
+  assertRule("bg-origin:padding", "");
+  assertRule("bg-origin:content", "");
   assertRule("bg-origin:[content-box]", ".bg-origin\\:\\[content-box\\]{background-origin:content-box;}");
   assertRule("bg-origin:$x", ".bg-origin\\:\\$x{background-origin:var(--x);}");
   assertRule("bg-origin:inherit", ".bg-origin\\:inherit{background-origin:inherit;}");
@@ -81,9 +81,9 @@ describe("background-clip (bg-clip)", () => {
   assertRule("bg-clip:padding-box", ".bg-clip\\:padding-box{background-clip:padding-box;}");
   assertRule("bg-clip:content-box", ".bg-clip\\:content-box{background-clip:content-box;}");
   assertRule("bg-clip:text", ".bg-clip\\:text{background-clip:text;}");
-  assertRule("bg-clip:border", ".bg-clip\\:border{background-clip:border-box;}");
-  assertRule("bg-clip:padding", ".bg-clip\\:padding{background-clip:padding-box;}");
-  assertRule("bg-clip:content", ".bg-clip\\:content{background-clip:content-box;}");
+  assertRule("bg-clip:border", "");
+  assertRule("bg-clip:padding", "");
+  assertRule("bg-clip:content", "");
   assertRule("bg-clip:[text]", ".bg-clip\\:\\[text\\]{background-clip:text;}");
   assertRule("bg-clip:$x", ".bg-clip\\:\\$x{background-clip:var(--x);}");
   assertRule("bg-clip:inherit", ".bg-clip\\:inherit{background-clip:inherit;}");
@@ -97,10 +97,10 @@ describe("background-repeat (bg-repeat)", () => {
   assertRule("bg-repeat:space", ".bg-repeat\\:space{background-repeat:space;}");
   assertRule("bg-repeat:round", ".bg-repeat\\:round{background-repeat:round;}");
 
-  assertRule("bg-repeat:both", ".bg-repeat\\:both{background-repeat:repeat;}");
-  assertRule("bg-repeat:x", ".bg-repeat\\:x{background-repeat:repeat-x;}");
-  assertRule("bg-repeat:y", ".bg-repeat\\:y{background-repeat:repeat-y;}");
-  assertRule("bg-repeat:none", ".bg-repeat\\:none{background-repeat:no-repeat;}");
+  assertRule("bg-repeat:both", "");
+  assertRule("bg-repeat:x", "");
+  assertRule("bg-repeat:y", "");
+  assertRule("bg-repeat:none", "");
 
   assertRule("bg-repeat:[repeat_space]", ".bg-repeat\\:\\[repeat_space\\]{background-repeat:repeat space;}");
   assertRule("bg-repeat:$x", ".bg-repeat\\:\\$x{background-repeat:var(--x);}");
@@ -144,8 +144,8 @@ describe("background-size (bg-size)", () => {
 describe("merge behavior", () => {
   assertMerge(["bg-color:red-500", "bg-color:blue-500"], "bg-color:blue-500");
   assertMerge(["bg-position:center", "bg-position:top-left"], "bg-position:top-left");
-  assertMerge(["bg-origin:border", "bg-origin:content"], "bg-origin:content");
-  assertMerge(["bg-clip:border", "bg-clip:text"], "bg-clip:text");
+  assertMerge(["bg-origin:border-box", "bg-origin:content-box"], "bg-origin:content-box");
+  assertMerge(["bg-clip:border-box", "bg-clip:text"], "bg-clip:text");
   assertMerge(["bg-repeat:repeat", "bg-repeat:no-repeat"], "bg-repeat:no-repeat");
   assertMerge(["bg-image:none", "bg-image:[url(x.png)]"], "bg-image:[url(x.png)]");
   assertMerge(["bg-attachment:scroll", "bg-attachment:fixed"], "bg-attachment:fixed");

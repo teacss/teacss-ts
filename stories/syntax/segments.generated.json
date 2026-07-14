@@ -505,7 +505,7 @@
     ]
   },
   {
-    "label": "Display and bare-value utilities",
+    "label": "Display and explicit-value utilities",
     "tokens": [
       {
         "text": "d:flex",
@@ -610,11 +610,19 @@
         ]
       },
       {
-        "text": "relative",
+        "text": "position:relative",
         "segments": [
           {
+            "text": "position",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
             "text": "relative",
-            "role": "bare"
+            "role": "value"
           }
         ]
       }

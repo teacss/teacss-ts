@@ -1,4 +1,4 @@
-import type { ComponentType, CSSProperties, ReactNode } from "react";
+import type { ComponentType, CSSProperties } from "react";
 import { cssLearningDeclarations, explainCssDeclarations } from "../_shared/cssValueLearning";
 import { DemoCanvas, RuleReferenceProvider } from "../_shared/DemoCanvas";
 import { learningIntroForProperty } from "../_shared/propertyLearning";
@@ -43,10 +43,11 @@ function firstDeclaration(css: string) {
 }
 
 function referenceRow(row: VocabRow) {
+  const guidance = explainCssDeclarations(row.css);
   return {
     className: row.class,
     css: row.css,
-    guidance: explainCssDeclarations(row.css),
+    guidance: row.browserGate == null ? guidance : `${guidance} ${row.tier === "experimental" ? "Experimental token." : "Support note:"} ${row.browserGate}`,
   };
 }
 
@@ -104,6 +105,16 @@ function isGlobalKeywordRow(row: VocabRow) {
 function isVariableOrArbitraryRow(row: VocabRow) {
   const value = normalizedValue(tokenValue(row.class));
   return value.startsWith("$") || value.startsWith("[") || value.includes("|");
+}
+
+function tokenPrefix(className: string) {
+  const separator = className.indexOf(":");
+  return separator < 0 ? "" : className.slice(0, separator);
+}
+
+export function referenceRowsWithoutDuplicateEscapes(rows: readonly VocabRow[]) {
+  const firstClassCss = new Set(rows.filter((row) => !isVariableOrArbitraryRow(row)).map((row) => `${tokenPrefix(row.class)}\0${row.css}`));
+  return rows.filter((row) => !isVariableOrArbitraryRow(row) || !firstClassCss.has(`${tokenPrefix(row.class)}\0${row.css}`));
 }
 
 function isThemeTokenRow(row: VocabRow) {
@@ -280,35 +291,6 @@ function referenceProfileFor(property: string, rows: readonly VocabRow[]): Refer
   if (isColorReferencePage(property, rows)) return "color";
   if (isLengthReferencePage(property, rows)) return "length";
   return "semantic";
-}
-
-function formattedList(items: readonly string[]) {
-  if (items.length <= 1) return items[0] ?? "Tokens";
-  if (items.length === 2) return `${items[0]} and ${items[1]}`;
-  return `${items.slice(0, -1).join(", ")}, and ${items.at(-1)}`;
-}
-
-function referenceSummaryNoteFor(profile: ReferenceProfile, groups: readonly RuleReferenceGroup[]): ReactNode {
-  if (profile === "color") {
-    const labels: string[] = [];
-    if (groups.some((group) => !otherColorReferenceGroups.has(group.dataValue ?? ""))) labels.push("theme palette tokens");
-    if (groups.some((group) => group.dataValue === "css-color-keywords")) labels.push("CSS color keywords");
-    if (groups.some((group) => group.dataValue === "supported-forms")) labels.push("supported forms");
-    if (groups.some((group) => group.dataValue === "global-keywords")) labels.push("global keywords");
-    if (groups.some((group) => group.dataValue === "compatibility-aliases")) labels.push("compatibility aliases");
-    return `Complete list of ${formattedList(labels)}. Open when you need the generated surface.`;
-  }
-  if (profile === "length") {
-    const labels = groups.map((group) => {
-      if (group.dataValue === "theme-tokens") return "theme tokens";
-      if (group.dataValue === "css-keywords") return "supported keywords";
-      if (group.dataValue === "supported-forms") return "supported forms";
-      if (group.dataValue === "global-keywords") return "global keywords";
-      return group.title;
-    });
-    return `Complete list of ${formattedList(labels)}. Open when you need the generated surface.`;
-  }
-  return `Complete list of ${formattedList(groups.map((group) => group.title))} for this property. Open when you need the generated surface.`;
 }
 
 function semanticReferenceGroupsFor(rows: VocabRow[]): RuleReferenceGroup[] {
@@ -602,6 +584,7 @@ const tierTone: Record<VocabPageMetadata["tier"], { border: string; background: 
 function VocabPageStatus({ property, metadata }: { property: string; metadata: VocabPageMetadata }) {
   const tone = tierTone[metadata.tier];
   const tierGuidance = metadata.tier === "stable" ? "Recommended default surface." : metadata.tier === "advanced" ? "Use when the stable shorthand is not precise enough." : "Confirm browser support before production use.";
+  const experimentalTokenCount = Object.values(metadata.tokenStatuses ?? {}).filter((status) => status.tier === "experimental").length;
   return (
     <aside
       data-vocab-page={property}
@@ -613,6 +596,11 @@ function VocabPageStatus({ property, metadata }: { property: string; metadata: V
       <code>{metadata.kind === "mixed" ? `mixed (${metadata.kinds.join(" + ")})` : metadata.kind}</code>
       <span>{tierGuidance}</span>
       {metadata.browserGate ? <span>{metadata.browserGate}</span> : null}
+      {experimentalTokenCount > 0 ? (
+        <span>
+          {experimentalTokenCount} experimental {experimentalTokenCount === 1 ? "token is" : "tokens are"} labeled in Token reference.
+        </span>
+      ) : null}
       {metadata.aliases.length ? <span>{metadata.aliases.length} compatibility aliases are listed separately in Token reference.</span> : null}
     </aside>
   );
@@ -635,19 +623,12 @@ function compatibilityAliasGroup(aliasRows: readonly VocabRow[], canonicalRows: 
 
 export function propRender(category: string, property: string, Demo?: ComponentType) {
   const rows = rowsFor(category, property);
-  const canonicalRows = rows.filter((row) => row.role !== "alias");
-  const aliasRows = rows.filter((row) => row.role === "alias");
+  const canonicalRows = referenceRowsWithoutDuplicateEscapes(rows.filter((row) => row.role !== "alias"));
   const pageMetadata = metadataFor(category, property);
   const referenceProfile = referenceProfileFor(property, canonicalRows);
-  const groupByCssProperty = shouldGroupReferenceByCssProperty(category, property, canonicalRows);
-  const primaryReferenceGroups = groupByCssProperty ? cssPropertyReferenceGroupsFor(canonicalRows) : referenceGroupsFor(referenceProfile, canonicalRows);
-  const aliases = compatibilityAliasGroup(aliasRows, canonicalRows);
-  const referenceGroups = aliases == null ? primaryReferenceGroups : [...primaryReferenceGroups, aliases];
-  const anchorPrefix = anchorPrefixFor(category, property);
-  const tokenReference = rows.length > 0 ? groupByCssProperty ? <TokenReferenceGroups groups={referenceGroups} anchorPrefix={anchorPrefix} groupDataAttribute="data-property" /> : <TokenReferenceForProfile profile={referenceProfile} groups={referenceGroups} anchorPrefix={anchorPrefix} /> : null;
 
   return () => (
-    <RuleReferenceProvider reference={tokenReference} referenceNote={rows.length > 0 ? referenceSummaryNoteFor(referenceProfile, referenceGroups) : undefined}>
+    <RuleReferenceProvider reference={rows.length > 0 ? () => <GeneratedTokenReference category={category} property={property} rows={rows} /> : null}>
       <VocabPageStatus property={property} metadata={pageMetadata} />
       {Demo ? (
         <Demo />
@@ -658,4 +639,22 @@ export function propRender(category: string, property: string, Demo?: ComponentT
       )}
     </RuleReferenceProvider>
   );
+}
+
+export function GeneratedTokenReference({ category, property, rows }: { category: string; property: string; rows: readonly VocabRow[] }) {
+  const tokenStatuses = metadataFor(category, property).tokenStatuses ?? {};
+  const rowsWithStatuses = rows.map((row) => {
+    const status = tokenStatuses[row.class];
+    return status == null ? row : { ...row, ...status };
+  });
+  const canonicalRows = referenceRowsWithoutDuplicateEscapes(rowsWithStatuses.filter((row) => row.role !== "alias"));
+  const aliasRows = rowsWithStatuses.filter((row) => row.role === "alias");
+  const referenceProfile = referenceProfileFor(property, canonicalRows);
+  const groupByCssProperty = shouldGroupReferenceByCssProperty(category, property, canonicalRows);
+  const primaryReferenceGroups = groupByCssProperty ? cssPropertyReferenceGroupsFor(canonicalRows) : referenceGroupsFor(referenceProfile, canonicalRows);
+  const aliases = compatibilityAliasGroup(aliasRows, canonicalRows);
+  const referenceGroups = aliases == null ? primaryReferenceGroups : [...primaryReferenceGroups, aliases];
+  const anchorPrefix = anchorPrefixFor(category, property);
+
+  return groupByCssProperty ? <TokenReferenceGroups groups={referenceGroups} anchorPrefix={anchorPrefix} groupDataAttribute="data-property" /> : <TokenReferenceForProfile profile={referenceProfile} groups={referenceGroups} anchorPrefix={anchorPrefix} />;
 }

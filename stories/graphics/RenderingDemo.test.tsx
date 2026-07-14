@@ -2,13 +2,6 @@ import { describe, expect, it } from "bun:test";
 import { renderDemo } from "../_shared/renderDemo.testUtils";
 import { DynamicRangeLimitDemo, ImageOrientationDemo, ImageRenderingDemo, ImageResolutionDemo, TextRenderingDemo, ViewTransitionNameDemo, WillChangeDemo } from "./RenderingDemo";
 
-function referenceGroup(html: string, group: string) {
-  const start = html.indexOf(`data-reference-group="${group}"`);
-  if (start === -1) return "";
-  const end = html.indexOf("</fieldset>", start);
-  return html.slice(start, end);
-}
-
 describe("Rendering demo presentation", () => {
   it("keeps only sample asset data inline", () => {
     const html = renderDemo(ImageRenderingDemo) + renderDemo(ImageResolutionDemo) + renderDemo(TextRenderingDemo) + renderDemo(WillChangeDemo);
@@ -24,15 +17,12 @@ describe("Rendering demo presentation", () => {
 });
 
 describe("DynamicRangeLimitDemo", () => {
-  it("keeps authored HDR comparisons and every directly named value in Token reference", () => {
+  it("keeps authored HDR comparisons visible", () => {
     const html = renderDemo(DynamicRangeLimitDemo);
 
     expect(html.includes('class="dynamic-range-limit:standard ')).toEqual(true);
     expect(html.includes('class="dynamic-range-limit:constrained ')).toEqual(true);
     expect(html.includes('class="dynamic-range-limit:no-limit ')).toEqual(true);
-    expect(html.includes('data-token="dynamic-range-limit:standard"')).toEqual(true);
-    expect(html.includes('data-token="dynamic-range-limit:constrained"')).toEqual(true);
-    expect(html.includes('data-token="dynamic-range-limit:no-limit"')).toEqual(true);
     expect(html.match(/data-dynamic-range-subject=""/g)?.length).toEqual(3);
     expect(html.match(/bg-color:\[color\(rec2100-linear_2\.4_1\.35_0\.35\)\]/g)?.length).toEqual(3);
     expect(html.includes("All panels use the same HDR color in rec2100-linear, with channels above reference white.")).toEqual(true);
@@ -55,7 +45,6 @@ describe("canonical rendering values", () => {
     expect(resolutionHtml.includes("image/svg+xml")).toEqual(false);
     expect(renderingHtml.includes("image-rendering:edge")).toEqual(false);
     expect(renderingHtml.includes("image-rendering:smooth")).toEqual(true);
-    expect(renderingHtml.includes("image-rendering:high-quality")).toEqual(true);
     expect(resolutionHtml.includes("bg-size:[32px_32px]")).toEqual(false);
     expect(resolutionHtml.includes("bg-repeat:no-repeat")).toEqual(true);
     expect(resolutionHtml.includes("bg-position:center")).toEqual(true);
@@ -67,7 +56,6 @@ describe("canonical rendering values", () => {
 
     expect(willChangeHtml.includes("will-change:scroll-position")).toEqual(true);
     expect(willChangeHtml.includes("will-change:[transform,opacity]")).toEqual(true);
-    expect(referenceGroup(willChangeHtml, "supported-forms").includes('data-token="will-change:[transform,opacity]"')).toEqual(true);
     expect(willChangeHtml.includes("will-change:scroll<")).toEqual(false);
     expect(willChangeHtml.includes("transform hint")).toEqual(true);
     expect(willChangeHtml.includes("promoted layer")).toEqual(false);
@@ -98,11 +86,9 @@ describe("canonical rendering values", () => {
     expect(html.includes("RXhpZg")).toEqual(true);
   });
 
-  it("describes raster density direction and gates base and snap support separately", () => {
+  it("gates base and snap resolution support separately", () => {
     const html = renderDemo(ImageResolutionDemo);
 
-    expect(html.includes("Uses two image pixels per CSS px (192dpi)")).toEqual(true);
-    expect(html.includes("2× source density")).toEqual(true);
     expect(html.includes('data-support-value="1dppx"')).toEqual(true);
     expect(html.includes('data-support-value="300dpi snap"')).toEqual(true);
   });
@@ -122,9 +108,6 @@ describe("ViewTransitionNameDemo", () => {
     expect(html.includes("view-transition-name:[a]")).toEqual(true);
     expect(html.includes("auto derives a unique name from the element id, allowing matching ids to pair across documents")).toEqual(true);
     expect(html.includes("match-element derives a unique name from element identity for same-document transitions")).toEqual(true);
-    expect(html.includes('data-token="view-transition-name:[hero-card]"')).toEqual(true);
-    expect(html.includes('data-token="view-transition-name:$viewTransitionName"')).toEqual(true);
-    expect(html.includes('data-token="view-transition-name:inherit"')).toEqual(true);
     expect(html.includes("document.startViewTransition()")).toEqual(true);
     expect(html.includes("none leaves the subject inside the root capture")).toEqual(true);
     expect(html.includes('data-support-property="view-transition-name"')).toEqual(true);

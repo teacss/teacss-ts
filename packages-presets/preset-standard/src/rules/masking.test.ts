@@ -21,16 +21,25 @@ describe("removed typed mask gradient family", () => {
 describe("standard mask properties", () => {
   assertRule("clip-path:none", ".clip-path\\:none{clip-path:none;}");
   assertRule("clip-path:[circle(50%)]", ".clip-path\\:\\[circle\\(50\\%\\)\\]{clip-path:circle(50%);}");
-  assertRule("mask-clip:border", ".mask-clip\\:border{mask-clip:border-box;}");
-  assertRule("mask-origin:content", ".mask-origin\\:content{mask-origin:content-box;}");
-  assertRule("mask-repeat:none", ".mask-repeat\\:none{mask-repeat:no-repeat;}");
+  assertRule("mask-clip:border-box", ".mask-clip\\:border-box{mask-clip:border-box;}");
+  assertRule("mask-origin:content-box", ".mask-origin\\:content-box{mask-origin:content-box;}");
+  assertRule("mask-repeat:no-repeat", ".mask-repeat\\:no-repeat{mask-repeat:no-repeat;}");
   assertRule("mask-type:luminance", ".mask-type\\:luminance{mask-type:luminance;}");
-  assertRule("mask-mode:match", ".mask-mode\\:match{mask-mode:match-source;}");
+  assertRule("mask-mode:match-source", ".mask-mode\\:match-source{mask-mode:match-source;}");
   assertRule("mask-size:full", ".mask-size\\:full{mask-size:100%;}");
   assertRule("mask-position:top-left", ".mask-position\\:top-left{mask-position:top left;}");
   assertRule("mask-composite:intersect", ".mask-composite\\:intersect{mask-composite:intersect;}");
   assertRule("mask-image:none", ".mask-image\\:none{mask-image:none;}");
   assertRule("mask-image:[linear-gradient(red,blue)]", ".mask-image\\:\\[linear-gradient\\(red\\,blue\\)\\]{mask-image:linear-gradient(red,blue);}");
+
+  assertRule("mask-clip:border", "");
+  assertRule("mask-clip:none", "");
+  assertRule("mask-origin:content", "");
+  assertRule("mask-repeat:both", "");
+  assertRule("mask-repeat:x", "");
+  assertRule("mask-repeat:y", "");
+  assertRule("mask-repeat:none", "");
+  assertRule("mask-mode:match", "");
 });
 
 describe("merge behavior", () => {

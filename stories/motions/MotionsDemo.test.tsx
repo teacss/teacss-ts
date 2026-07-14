@@ -15,8 +15,6 @@ describe("motion path stories", () => {
     expect(distanceHtml.includes("offset-distance:[10px]")).toEqual(true);
     expect(rotateHtml.includes("offset-rotate:[auto_90deg]")).toEqual(true);
     expect(rotateHtml.includes("offset-rotate:[90deg]")).toEqual(true);
-    expect(rotateHtml.includes("as a fixed rotation in the offset transform; it does not follow the path tangent")).toEqual(true);
-    expect(rotateHtml.includes("as the path-following rotation")).toEqual(false);
     expect(pathHtml.includes("offset-path:[circle(32px_at_center)]")).toEqual(true);
     expect(rotateHtml.includes("clip-path:[polygon(")).toEqual(true);
     expect(anchorHtml.includes("offset-anchor:top-left")).toEqual(true);
@@ -26,10 +24,6 @@ describe("motion path stories", () => {
     expect(positionHtml.includes("i-l:[calc(50%_-_8px)] i-t:[calc(50%_-_8px)] w:[calc(50%_+_8px)]")).toEqual(true);
     expect(positionHtml.includes("i-l:[16px] i-t:[16px] w:[calc(100%_-_16px)]")).toEqual(true);
     expect(positionHtml.includes("i-l:[16px] i-t:[16px] w:[calc(100%_-_32px)]")).toEqual(false);
-    expect(positionHtml.includes("Does not establish an offset starting position")).toEqual(true);
-    expect(positionHtml.includes("Uses the element&#x27;s own top-left corner as the offset starting position")).toEqual(true);
-    expect(positionHtml.includes("normal leaves the path function to use its own default")).toEqual(true);
-    expect(positionHtml.includes("auto starts from the element&#x27;s pre-transform top-left corner")).toEqual(true);
     expect(pathHtml.includes("animation:")).toEqual(false);
     expect(distanceHtml.includes("animation:")).toEqual(false);
     expect(rotateHtml.includes("animation:")).toEqual(false);

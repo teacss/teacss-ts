@@ -14,6 +14,6 @@ describe("StandardGeneratedDemo", () => {
     );
 
     expect(html.includes('data-token-reference="collapsed"')).toEqual(true);
-    expect(html.includes('data-token="offset-path:none"')).toEqual(true);
+    expect(html.includes('data-token="offset-path:none"')).toEqual(false);
   });
 });
