@@ -12,6 +12,7 @@ import { registerReferences } from "./capabilities/references";
 import { registerSemanticTokens } from "./capabilities/semanticTokens";
 import { createConfigWatcherUpdater } from "./config-watcher";
 import { createDiagnosticPublisher } from "./diagnostic-publisher";
+import { readWorkspaceConfiguration } from "./workspace-configuration";
 
 const connection = createConnection(ProposedFeatures.all);
 const documents = new TextDocuments(TextDocument);
@@ -38,6 +39,7 @@ interface WorkspaceContextState {
 let settings: ServerSettings = { ...defaultSettings };
 let service: TeacssLanguageService | undefined;
 let hasWatchedFilesCapability = false;
+let hasConfigurationCapability = false;
 let serverInitialized = false;
 const configSourceWatchKind = WatchKind.Create | WatchKind.Change | WatchKind.Delete;
 const fallbackConfigSourceWatchers = [
@@ -158,6 +160,7 @@ function getService() {
 
 connection.onInitialize((params) => {
   hasWatchedFilesCapability = !!params.capabilities.workspace?.didChangeWatchedFiles?.dynamicRegistration;
+  hasConfigurationCapability = !!params.capabilities.workspace?.configuration;
   const initializationOptions = params.initializationOptions as WorkspaceInitializationOptions | undefined;
 
   const workspaceFolders = params.workspaceFolders;
@@ -194,9 +197,12 @@ connection.onInitialize((params) => {
 });
 
 connection.onInitialized(async () => {
-  try {
-    mergeSettings(await connection.workspace.getConfiguration("teacss"));
-  } catch {}
+  const initialSettings = await readWorkspaceConfiguration(
+    hasConfigurationCapability,
+    () => connection.workspace.getConfiguration("teacss"),
+    (error) => reportServerError("Failed to read workspace configuration", error),
+  );
+  if (initialSettings !== undefined) mergeSettings(initialSettings);
 
   if (service) {
     await service.ready;
