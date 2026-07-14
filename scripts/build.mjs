@@ -14,6 +14,7 @@
 import { spawnSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync, utimesSync } from "node:fs";
 import { join } from "node:path";
+import { createBuildLevels } from "./build-plan.mjs";
 
 const GROUPS = ["packages-engine", "packages-presets", "packages-integrations"];
 
@@ -32,19 +33,22 @@ for (const group of GROUPS) {
   }
 }
 
-// Kahn's algorithm: only consider edges to packages that exist in the workspace.
-const remaining = new Map([...pkgs].map(([name, p]) => [name, new Set([...p.teacssDeps].filter((d) => pkgs.has(d)))]));
-const levels = [];
-while (remaining.size) {
-  const ready = [...remaining].filter(([, deps]) => deps.size === 0).map(([name]) => name);
-  if (!ready.length) {
-    console.error(`✖ dependency cycle among: ${[...remaining.keys()].join(", ")}`);
+const targets = [];
+for (let index = 2; index < process.argv.length; index += 1) {
+  if (process.argv[index] !== "--to" || !process.argv[index + 1]) {
+    console.error("usage: node scripts/build.mjs [--to <workspace-package>]...");
     process.exit(1);
   }
-  ready.sort();
-  levels.push(ready);
-  for (const name of ready) remaining.delete(name);
-  for (const deps of remaining.values()) for (const name of ready) deps.delete(name);
+  targets.push(process.argv[index + 1]);
+  index += 1;
+}
+
+let levels;
+try {
+  levels = createBuildLevels(pkgs, targets);
+} catch (error) {
+  console.error(`✖ ${error.message}`);
+  process.exit(1);
 }
 
 for (const [i, level] of levels.entries()) {
@@ -64,4 +68,4 @@ for (const [i, level] of levels.entries()) {
 const now = new Date();
 utimesSync("index.css", now, now);
 
-console.log("\n✓ all packages built in dependency order");
+console.log(`\n✓ ${targets.length === 0 ? "all packages" : "target packages and dependencies"} built in dependency order`);

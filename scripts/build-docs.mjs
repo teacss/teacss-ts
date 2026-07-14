@@ -28,8 +28,10 @@ const REQUIRED = ["storybook-static/index.html", "storybook-static/iframe.html",
 const complete = () => REQUIRED.every((f) => existsSync(f));
 const DONE = "build completed successfully";
 
-// 1. Build workspace packages (needed for @teacss/* dist on a fresh clone).
-if (spawnSync("bun", ["run", "build"], { stdio: "inherit" }).status !== 0) process.exit(1);
+// 1. Build the Storybook integration and its workspace dependencies. The full
+// workspace includes editor packages that the docs never load and that are
+// intentionally left to the root build/verify pipeline.
+if (spawnSync(process.execPath, ["scripts/build.mjs", "--to", "@teacss/rsbuild"], { stdio: "inherit" }).status !== 0) process.exit(1);
 
 // 1b. Regenerate Storybook's generated reference data so the docs pages always
 // reflect current rules and editor tokenization. W3C coverage is maintained in

@@ -65,7 +65,7 @@ export async function main() {
     return 1;
   }
 
-  const buildExit = await run("bun", ["run", "build"]);
+  const buildExit = await run(process.execPath, ["scripts/build.mjs", "--to", "@teacss/rsbuild"]);
   if (buildExit !== 0) return buildExit;
 
   return run("bunx", ["storybook", "dev", "-h", HOST, "-p", String(PORT), "--no-version-updates"], {
