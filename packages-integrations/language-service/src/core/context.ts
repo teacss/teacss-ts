@@ -2,9 +2,8 @@ import { existsSync } from "node:fs";
 import { readdir } from "node:fs/promises";
 import path from "node:path";
 import { findEntry } from "@teacss/config";
-import type { TeacssPluginContext, UserConfig, UserConfigDefaults } from "@teacss/core";
+import type { TeacssPluginContext, UserConfig } from "@teacss/core";
 import { createNanoEvents, isCssId, notNull } from "@teacss/core";
-import { presetStandard } from "@teacss/preset-standard";
 import { createContext } from "@teacss/runtime";
 import { isSubdir } from "../utils/position";
 
@@ -31,9 +30,6 @@ export class ContextManager {
   private loadingContexts = new Map<string, Promise<UnoContext>>();
   private discoveredConfigs = new Set<string>();
   private yarnPnpSetupFailures = new Set<string>();
-  private readonly defaultConfig: UserConfigDefaults = {
-    presets: [presetStandard()],
-  };
 
   private workspaceRoots: string[];
 
@@ -177,7 +173,7 @@ export class ContextManager {
 
     if (!this.discoveredConfigs.has(dir)) this.log(`🛠 Resolving config for ${dir}`);
 
-    const context = createContext(dir, this.defaultConfig, [], (result) => {
+    const context = createContext(dir, {}, [], (result) => {
       result.config.details = true;
     });
 

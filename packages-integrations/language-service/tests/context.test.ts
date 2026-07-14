@@ -126,6 +126,17 @@ it("keeps config sources synchronized across multiple roots and unloads", async 
   expect(manager.configSources).toEqual([entryB]);
 });
 
+it("does not add an implicit preset to a CSS entry", async () => {
+  const root = await createTempWorkspace();
+  await writeFile(path.join(root, "index.css"), "@teacss;\n");
+
+  const manager = new ContextManager(root, logger);
+  await manager.ready;
+
+  expect(manager.contexts[0].generator.config.presets).toEqual([]);
+  expect(manager.contexts[0].generator.config.rulesSize).toEqual(0);
+});
+
 it("warns once when Yarn PnP setup fails across context reloads", async () => {
   const tempDir = await createTempWorkspace();
   const warnings: string[] = [];
