@@ -4512,65 +4512,6 @@ Group order:
 | `box-shadow-color:gray-800` | `box-shadow-color:var(--color-gray-800);` |
 | … | Storybook 展示剩余 377 条生成示例 |
 
-### box-shadow-offset
-
-| 名称 | 结果 |
-|---|---|
-| `box-shadow-offset:none` | `box-shadow-offset:none;` |
-| `box-shadow-offset:0` | `box-shadow-offset:0px;` |
-| `box-shadow-offset:1` | `box-shadow-offset:1px;` |
-| `box-shadow-offset:2` | `box-shadow-offset:2px;` |
-| `box-shadow-offset:-1` | `box-shadow-offset:-1px;` |
-| `box-shadow-offset:[2px_4px]` | `box-shadow-offset:2px 4px;` |
-| `box-shadow-offset:[2px_4px,_0_1px]` | `box-shadow-offset:2px 4px, 0 1px;` |
-| `box-shadow-offset:$shadowOffset` | `box-shadow-offset:var(--shadowOffset);` |
-| `box-shadow-offset:inherit` | `box-shadow-offset:inherit;` |
-| … | Storybook 展示剩余 4 条生成示例 |
-
-### box-shadow-blur
-
-| 名称 | 结果 |
-|---|---|
-| `box-shadow-blur:0` | `box-shadow-blur:0px;` |
-| `box-shadow-blur:1` | `box-shadow-blur:1px;` |
-| `box-shadow-blur:2` | `box-shadow-blur:2px;` |
-| `box-shadow-blur:4` | `box-shadow-blur:4px;` |
-| `box-shadow-blur:[4px,_8px]` | `box-shadow-blur:4px, 8px;` |
-| `box-shadow-blur:$shadowBlur` | `box-shadow-blur:var(--shadowBlur);` |
-| `box-shadow-blur:inherit` | `box-shadow-blur:inherit;` |
-| `box-shadow-blur:initial` | `box-shadow-blur:initial;` |
-| `box-shadow-blur:revert` | `box-shadow-blur:revert;` |
-| … | Storybook 展示剩余 2 条生成示例 |
-
-### box-shadow-spread
-
-| 名称 | 结果 |
-|---|---|
-| `box-shadow-spread:0` | `box-shadow-spread:0px;` |
-| `box-shadow-spread:1` | `box-shadow-spread:1px;` |
-| `box-shadow-spread:2` | `box-shadow-spread:2px;` |
-| `box-shadow-spread:-1` | `box-shadow-spread:-1px;` |
-| `box-shadow-spread:[2px,_-1px]` | `box-shadow-spread:2px, -1px;` |
-| `box-shadow-spread:$shadowSpread` | `box-shadow-spread:var(--shadowSpread);` |
-| `box-shadow-spread:inherit` | `box-shadow-spread:inherit;` |
-| `box-shadow-spread:initial` | `box-shadow-spread:initial;` |
-| `box-shadow-spread:revert` | `box-shadow-spread:revert;` |
-| … | Storybook 展示剩余 2 条生成示例 |
-
-### box-shadow-position
-
-| 名称 | 结果 |
-|---|---|
-| `box-shadow-position:outset` | `box-shadow-position:outset;` |
-| `box-shadow-position:inset` | `box-shadow-position:inset;` |
-| `box-shadow-position:inherit` | `box-shadow-position:inherit;` |
-| `box-shadow-position:initial` | `box-shadow-position:initial;` |
-| `box-shadow-position:revert` | `box-shadow-position:revert;` |
-| `box-shadow-position:revert-layer` | `box-shadow-position:revert-layer;` |
-| `box-shadow-position:unset` | `box-shadow-position:unset;` |
-| `box-shadow-position:[outset,_inset]` | `box-shadow-position:outset, inset;` |
-| `box-shadow-position:$shadowPosition` | `box-shadow-position:var(--shadowPosition);` |
-
 ### inset-shadow
 
 | 名称 | 结果 |

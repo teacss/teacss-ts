@@ -3,7 +3,7 @@ import { inferNumericFunction, isCssAngleOrZeroValue, isCssAngleValue, isCssColo
 import { isValidDropShadowArgument } from "./helpers/filter-syntax";
 import { classifyMaskExplicitStop, classifyMaskInferredStop } from "./helpers/mask-syntax";
 import { decodeArbitraryValue, isCssVariableToken, splitOpacityModifier } from "./helpers/merge-value-syntax";
-import { hasInvalidTextShadowRadius, isBoxShadowLengthValue, isBoxShadowOffsetValue, isBoxShadowPositionValue, isRingLengthValue } from "./helpers/shadow-syntax";
+import { hasInvalidTextShadowRadius, isRingLengthValue } from "./helpers/shadow-syntax";
 
 const generatedGradientTypes = new Set(["linear", "radial", "conic", "repeating-linear", "repeating-radial", "repeating-conic"]);
 const gradientKinds = new Set(["linear", "radial", "conic"]);
@@ -24,7 +24,6 @@ const shadowCompositionFamilies = new Map([
 const globalKeywords = new Set(["inherit", "initial", "revert", "revert-layer", "unset"]);
 const isolationValues = new Set(["auto", "isolate", ...globalKeywords]);
 const shadowColorPrefixes = new Set(["box-shadow-color", "inset-ring-color", "inset-shadow-color", "ring-color", "ring-offset-color", "shadow-color", "text-shadow-color"]);
-const boxShadowLonghandPrefixes = new Set(["box-shadow-blur", "box-shadow-color", "box-shadow-offset", "box-shadow-position", "box-shadow-spread"]);
 const placementValues = new Set(["top", "bottom", "left", "right", "center", "top-left", "top-right", "bottom-left", "bottom-right"]);
 const coordinateBoxValues = new Set(["border-box", "padding-box", "content-box", "fill-box", "stroke-box", "view-box"]);
 const blendModeValues = new Set(["normal", "multiply", "screen", "overlay", "darken", "lighten", "color-dodge", "color-burn", "hard-light", "soft-light", "difference", "exclusion", "hue", "saturation", "color", "luminosity", "plus-lighter"]);
@@ -1399,7 +1398,7 @@ function splitTopLevelCommas(value: string): string[] {
 }
 
 function isClearlyInvalidShadowToken(token: MergerTokenView): boolean {
-  const tracked = shadowCompositionFamilies.has(token.prefix) || shadowColorPrefixes.has(token.prefix) || boxShadowLonghandPrefixes.has(token.prefix) || token.prefix === "ring-offset" || token.prefix === "text-shadow";
+  const tracked = shadowCompositionFamilies.has(token.prefix) || shadowColorPrefixes.has(token.prefix) || token.prefix === "ring-offset" || token.prefix === "text-shadow";
   if (!tracked) return false;
   const value = token.value;
   if (value != null && isClearlyMalformedIndirectValue(value)) return true;
@@ -1415,10 +1414,6 @@ function isClearlyInvalidShadowToken(token: MergerTokenView): boolean {
   }
   if (token.prefix === "ring" || token.prefix === "inset-ring") return value != null;
   if (token.prefix === "ring-width" || token.prefix === "inset-ring-width" || token.prefix === "ring-offset") return value == null || value === "px" || !isRingLengthValue(value);
-  if (token.prefix === "box-shadow-blur") return value == null || !isBoxShadowLengthValue(value, { allowNegative: false });
-  if (token.prefix === "box-shadow-offset") return value == null || !isBoxShadowOffsetValue(value);
-  if (token.prefix === "box-shadow-spread") return value == null || !isBoxShadowLengthValue(value);
-  if (token.prefix === "box-shadow-position") return value == null || !isBoxShadowPositionValue(value);
   if (token.prefix === "text-shadow") {
     if (value == null) return true;
     const arbitrary = decodeArbitraryValue(value);

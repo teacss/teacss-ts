@@ -167,7 +167,7 @@ const backdropComponentAtoms = {
 } as const;
 const filterComponentAtomList = Object.values(filterComponentAtoms);
 const backdropComponentAtomList = Object.values(backdropComponentAtoms);
-const boxShadowLonghandAtoms = ["box-shadow-color", "box-shadow-offset", "box-shadow-blur", "box-shadow-spread", "box-shadow-position"];
+const boxShadowAtoms = ["box-shadow-value", "box-shadow-color"];
 const ruleAxes = ["column", "row"] as const;
 const ruleShorthandFacets = ["width", "style", "color"] as const;
 const ruleLonghandFacetProperty = {
@@ -418,17 +418,13 @@ const overlaps: Overlaps = {
   ...aliases(backdropComponentAtoms["backdrop-saturate"], ["backdrop-saturate"]),
   ...aliases(backdropComponentAtoms["backdrop-sepia"], ["backdrop-sepia"]),
 
-  "box-shadow": boxShadowLonghandAtoms,
-  "inset-shadow": boxShadowLonghandAtoms,
+  "box-shadow": boxShadowAtoms,
+  "inset-shadow": boxShadowAtoms,
   "box-shadow-color": ["box-shadow-color"],
-  "box-shadow-offset": ["box-shadow-offset"],
-  "box-shadow-blur": ["box-shadow-blur"],
-  "box-shadow-spread": ["box-shadow-spread"],
-  "box-shadow-position": ["box-shadow-position"],
-  ring: ["ring-width", ...boxShadowLonghandAtoms],
-  "ring-width": ["ring-width", ...boxShadowLonghandAtoms],
-  "inset-ring": ["inset-ring-width", ...boxShadowLonghandAtoms],
-  "inset-ring-width": ["inset-ring-width", ...boxShadowLonghandAtoms],
+  ring: ["ring-width", ...boxShadowAtoms],
+  "ring-width": ["ring-width", ...boxShadowAtoms],
+  "inset-ring": ["inset-ring-width", ...boxShadowAtoms],
+  "inset-ring-width": ["inset-ring-width", ...boxShadowAtoms],
 
   translate: ["translate-x", "translate-y"],
   "translate-x": ["translate-x"],
@@ -546,8 +542,8 @@ keyword("sepia", filterComponentAtoms.sepia);
 keyword("backdrop-grayscale", backdropComponentAtoms["backdrop-grayscale"]);
 keyword("backdrop-invert", backdropComponentAtoms["backdrop-invert"]);
 keyword("backdrop-sepia", backdropComponentAtoms["backdrop-sepia"]);
-keyword("ring", ["ring-width", ...boxShadowLonghandAtoms]);
-keyword("inset-ring", ["inset-ring-width", ...boxShadowLonghandAtoms]);
+keyword("ring", ["ring-width", ...boxShadowAtoms]);
+keyword("inset-ring", ["inset-ring-width", ...boxShadowAtoms]);
 keyword("transition", transitionAtoms);
 
 export const conflicts: ConflictMeta = { keywords, overlaps };

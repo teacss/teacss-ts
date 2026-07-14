@@ -1,5 +1,5 @@
 import { globalKeywords } from "@teacss/rule-helpers/constants";
-import { isCssLengthValue, isCssWholeValueFunction } from "./css-value-syntax";
+import { isCssLengthValue } from "./css-value-syntax";
 import { decodeArbitraryValue, isCssVariableToken } from "./merge-value-syntax";
 
 const cssLengthRe = /^([+-]?(?:\d+|\d*\.\d+)(?:e[+-]?\d+)?)(px|pt|pc|q|r?(?:em|ex|lh|cap|ch|ic)|(?:[sld]?v|cq)(?:[whib]|min|max)|in|cm|mm)?$/i;
@@ -39,21 +39,6 @@ function hasNegativeTopLevelNumber(value: string): boolean {
 function isDirectLength(value: string): boolean {
   if (/rpx$/i.test(value) || cssPercentageRe.test(value)) return false;
   return unitOnlyLengthRe.test(value) || cssLengthRe.test(value);
-}
-
-export function isBoxShadowLengthValue(value: string, { allowNegative = true } = {}): boolean {
-  const arbitrary = decodeArbitraryValue(value);
-  if (arbitrary != null) {
-    if (isCssWholeValueFunction(arbitrary)) return true;
-    const groups = splitTopLevelCommas(arbitrary);
-    const lengths = groups.flatMap(splitTopLevelWhitespace);
-    const validLengths = groups.length === 1 && globalKeywordSet.has(groups[0]) ? true : lengths.length > 0 && lengths.every((length) => isCssLengthValue(length));
-    return validLengths && (allowNegative || !hasNegativeTopLevelNumber(arbitrary));
-  }
-  if (value.startsWith("[") || value.endsWith("]")) return false;
-  if (isCssVariableToken(value) || globalKeywordSet.has(value)) return true;
-  if (!allowNegative && value.startsWith("-")) return false;
-  return isDirectLength(value);
 }
 
 export function isRingLengthValue(value: string): boolean {
@@ -136,13 +121,4 @@ export function hasInvalidTextShadowRadius(value: string): boolean {
     const lengths = splitTopLevelWhitespace(layer).filter((component) => cssLengthRe.test(component));
     return lengths.slice(2, 4).some((component) => Number(component.match(cssLengthRe)?.[1]) < 0);
   });
-}
-
-export function isBoxShadowOffsetValue(value: string): boolean {
-  return value === "none" || isBoxShadowLengthValue(value);
-}
-
-export function isBoxShadowPositionValue(value: string): boolean {
-  if (decodeArbitraryValue(value) != null || isCssVariableToken(value) || globalKeywordSet.has(value)) return true;
-  return value === "outset" || value === "inset";
 }

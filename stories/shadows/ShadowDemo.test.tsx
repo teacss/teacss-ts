@@ -1,7 +1,7 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
 import { w3cPropertyCoverageGroups } from "../concept/w3cPropertyCoverage";
-import { BoxShadowBlurDemo, BoxShadowColorDemo, BoxShadowDemo, BoxShadowOffsetDemo, BoxShadowPositionDemo, BoxShadowSpreadDemo, InsetShadowDemo, RingDemo, ShadowColorDemo, TextShadowDemo } from "./ShadowDemo";
+import { BoxShadowColorDemo, BoxShadowDemo, InsetShadowDemo, RingDemo, ShadowColorDemo, TextShadowDemo } from "./ShadowDemo";
 
 function referenceGroup(html: string, group: string, attribute = "data-reference-group") {
   const start = html.indexOf(`${attribute}="${group}"`);
@@ -12,7 +12,7 @@ function referenceGroup(html: string, group: string, attribute = "data-reference
 
 describe("shadow story presentation", () => {
   it("uses TeaCSS classes for ordinary shadow layout and paint", () => {
-    const html = renderToStaticMarkup(<BoxShadowDemo />) + renderToStaticMarkup(<BoxShadowPositionDemo />) + renderToStaticMarkup(<RingDemo />) + renderToStaticMarkup(<TextShadowDemo />);
+    const html = renderToStaticMarkup(<BoxShadowDemo />) + renderToStaticMarkup(<BoxShadowColorDemo />) + renderToStaticMarkup(<RingDemo />) + renderToStaticMarkup(<TextShadowDemo />);
 
     expect(html.includes(" style=")).toEqual(false);
     expect(html.includes("w:[140px] h:[56px] d:grid place-items:center")).toEqual(true);
@@ -78,7 +78,6 @@ describe("shadow story presentation", () => {
 
   it("classifies only composed shadow scale values as theme tokens", () => {
     const boxHtml = renderToStaticMarkup(<BoxShadowDemo />);
-    const offsetHtml = renderToStaticMarkup(<BoxShadowOffsetDemo />);
     const insetHtml = renderToStaticMarkup(<InsetShadowDemo />);
     const textHtml = renderToStaticMarkup(<TextShadowDemo />);
 
@@ -94,8 +93,6 @@ describe("shadow story presentation", () => {
     expect(referenceGroup(boxHtml, "global-keywords").includes('data-token="box-shadow:inherit"')).toEqual(true);
     expect(referenceGroup(insetHtml, "global-keywords").includes('data-token="inset-shadow:inherit"')).toEqual(true);
     expect(referenceGroup(textHtml, "global-keywords").includes('data-token="text-shadow:inherit"')).toEqual(true);
-    expect(referenceGroup(offsetHtml, "css-keywords").includes('data-token="box-shadow-offset:none"')).toEqual(true);
-    expect(referenceGroup(offsetHtml, "theme-tokens").includes('data-token="box-shadow-offset:none"')).toEqual(false);
     expect(boxHtml.includes('data-reference-group="css-keywords"')).toEqual(false);
     expect(insetHtml.includes('data-reference-group="css-keywords"')).toEqual(false);
     expect(textHtml.includes('data-reference-group="css-keywords"')).toEqual(false);
@@ -159,15 +156,12 @@ describe("shadow story presentation", () => {
     expect(html.includes('data-support-value="0 1px 2px 3px red inset"')).toEqual(true);
   });
 
-  it("keeps every CSS Borders 4 shadow longhand browser-gated", () => {
-    const html = renderToStaticMarkup(<BoxShadowColorDemo />) + renderToStaticMarkup(<BoxShadowOffsetDemo />) + renderToStaticMarkup(<BoxShadowBlurDemo />) + renderToStaticMarkup(<BoxShadowSpreadDemo />) + renderToStaticMarkup(<BoxShadowPositionDemo />);
+  it("keeps the retained CSS Borders 4 shadow-color longhand browser-gated", () => {
+    const html = renderToStaticMarkup(<BoxShadowColorDemo />);
 
-    expect(html.match(/data-support="browser-gated"/g)?.length).toEqual(5);
+    expect(html.match(/data-support="browser-gated"/g)?.length).toEqual(1);
     expect(html.includes("CSS.supports(&quot;box-shadow-color&quot;, &quot;red&quot;)")).toEqual(true);
-    expect(html.includes("CSS.supports(&quot;box-shadow-offset&quot;, &quot;8px 8px&quot;)")).toEqual(true);
-    expect(html.includes("CSS.supports(&quot;box-shadow-blur&quot;, &quot;12px&quot;)")).toEqual(true);
-    expect(html.includes("CSS.supports(&quot;box-shadow-spread&quot;, &quot;2px&quot;)")).toEqual(true);
-    expect(html.includes("CSS.supports(&quot;box-shadow-position&quot;, &quot;inset&quot;)")).toEqual(true);
+    expect(html.includes("box-shadow:[8px_8px_12px_0_black] box-shadow-color:red-800")).toEqual(true);
   });
 
   it("keeps high-blur elevation samples separated", () => {
@@ -176,7 +170,7 @@ describe("shadow story presentation", () => {
     expect(html.includes("gap-column:[72px] gap-row:[64px] p:[32px]")).toEqual(true);
   });
 
-  it("describes experimental shadow longhands as browser-dependent paint controls", () => {
+  it("describes removed draft geometry longhands as Planned", () => {
     const borders = w3cPropertyCoverageGroups.find((group) => group.module === "css-borders-4");
     const blur = borders?.rows.find((row) => row.property === "box-shadow-blur");
     const color = borders?.rows.find((row) => row.property === "box-shadow-color");
@@ -184,12 +178,12 @@ describe("shadow story presentation", () => {
     const position = borders?.rows.find((row) => row.property === "box-shadow-position");
     const spread = borders?.rows.find((row) => row.property === "box-shadow-spread");
 
-    expect(blur?.note.includes("CSS.supports")).toEqual(true);
+    expect(blur?.teacss).toEqual("planned");
     expect(color?.note.includes("CSS.supports")).toEqual(true);
-    expect(offset?.note.includes("CSS.supports")).toEqual(true);
-    expect(position?.note.includes("CSS.supports")).toEqual(true);
-    expect(spread?.note.includes("CSS.supports")).toEqual(true);
-    expect(offset?.note.includes("motion and timeline control")).toEqual(false);
-    expect(offset?.note.includes("paint geometry, not motion or timeline behavior")).toEqual(true);
+    expect(offset?.teacss).toEqual("planned");
+    expect(position?.teacss).toEqual("planned");
+    expect(spread?.teacss).toEqual("planned");
+    expect(offset?.syntax).toEqual([]);
+    expect(offset?.note.includes("Use a complete `box-shadow:` value today")).toEqual(true);
   });
 });

@@ -1400,12 +1400,10 @@ const rawW3cPropertyCoverageGroups = [
       {
         "property": "box-shadow-blur",
         "url": "https://www.w3.org/TR/css-borders-4/#propdef-box-shadow-blur",
-        "teacss": "supported",
+        "teacss": "planned",
         "w3cStatus": "WD",
-        "syntax": [
-          "box-shadow-blur:"
-        ],
-        "note": "Supported as a spec-backed CSS Borders 4 shadow longhand because TeaCSS implements `box-shadow-blur:` and emits `box-shadow-blur` directly. Browser support is not assumed: Storybook keeps the token and declaration inspectable, checks `CSS.supports`, and marks the visual example browser-dependent instead of promising a live effect. The indexed W3C status is WD, so this surface remains explicitly browser-gated."
+        "syntax": [],
+        "note": "Planned, but not implemented in the current preset. This CSS Borders 4 geometry longhand remains in a Working Draft without mature browser support, so TeaCSS removed the public `box-shadow-blur:` rule, vocabulary, and Storybook page instead of presenting a browser-gated draft as current standard syntax. Use a complete `box-shadow:` value today; reconsider this longhand when the specification and browser implementations mature."
       },
       {
         "property": "box-shadow-color",
@@ -1420,32 +1418,26 @@ const rawW3cPropertyCoverageGroups = [
       {
         "property": "box-shadow-offset",
         "url": "https://www.w3.org/TR/css-borders-4/#propdef-box-shadow-offset",
-        "teacss": "supported",
+        "teacss": "planned",
         "w3cStatus": "WD",
-        "syntax": [
-          "box-shadow-offset:"
-        ],
-        "note": "Supported as a spec-backed CSS Borders 4 shadow-geometry longhand because TeaCSS implements `box-shadow-offset:` and emits `box-shadow-offset` directly; it controls paint geometry, not motion or timeline behavior. Browser support is not assumed: Storybook keeps the token and declaration inspectable, checks `CSS.supports`, and marks the visual example browser-dependent instead of promising a live effect. The indexed W3C status is WD, so this surface remains explicitly browser-gated."
+        "syntax": [],
+        "note": "Planned, but not implemented in the current preset. This CSS Borders 4 geometry longhand remains in a Working Draft without mature browser support, so TeaCSS removed the public `box-shadow-offset:` rule, vocabulary, and Storybook page instead of presenting a browser-gated draft as current standard syntax. Use a complete `box-shadow:` value today; reconsider this longhand when the specification and browser implementations mature."
       },
       {
         "property": "box-shadow-position",
         "url": "https://www.w3.org/TR/css-borders-4/#propdef-box-shadow-position",
-        "teacss": "supported",
+        "teacss": "planned",
         "w3cStatus": "WD",
-        "syntax": [
-          "box-shadow-position:"
-        ],
-        "note": "Supported as a spec-backed CSS Borders 4 shadow longhand because TeaCSS implements `box-shadow-position:` and emits `box-shadow-position` directly. Browser support is not assumed: Storybook keeps the token and declaration inspectable, checks `CSS.supports`, and marks the visual example browser-dependent instead of promising a live effect. The indexed W3C status is WD, so this surface remains explicitly browser-gated."
+        "syntax": [],
+        "note": "Planned, but not implemented in the current preset. This CSS Borders 4 geometry longhand remains in a Working Draft without mature browser support, so TeaCSS removed the public `box-shadow-position:` rule, vocabulary, and Storybook page instead of presenting a browser-gated draft as current standard syntax. Keep `inset` or outer-shadow intent inside a complete `box-shadow:` value today; reconsider this longhand when the specification and browser implementations mature."
       },
       {
         "property": "box-shadow-spread",
         "url": "https://www.w3.org/TR/css-borders-4/#propdef-box-shadow-spread",
-        "teacss": "supported",
+        "teacss": "planned",
         "w3cStatus": "WD",
-        "syntax": [
-          "box-shadow-spread:"
-        ],
-        "note": "Supported as a spec-backed CSS Borders 4 shadow longhand because TeaCSS implements `box-shadow-spread:` and emits `box-shadow-spread` directly. Browser support is not assumed: Storybook keeps the token and declaration inspectable, checks `CSS.supports`, and marks the visual example browser-dependent instead of promising a live effect. The indexed W3C status is WD, so this surface remains explicitly browser-gated."
+        "syntax": [],
+        "note": "Planned, but not implemented in the current preset. This CSS Borders 4 geometry longhand remains in a Working Draft without mature browser support, so TeaCSS removed the public `box-shadow-spread:` rule, vocabulary, and Storybook page instead of presenting a browser-gated draft as current standard syntax. Use a complete `box-shadow:` value today; reconsider this longhand when the specification and browser implementations mature."
       },
       {
         "property": "corner",

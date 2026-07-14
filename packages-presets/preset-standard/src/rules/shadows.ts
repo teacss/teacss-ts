@@ -2,7 +2,7 @@ import type { CSSObject, CSSValueInput, DynamicMatcher, Rule, RuleContext } from
 import * as constants from "../constants";
 import { applyOpacity, colorHandler, defineProperty, h, splitOpacity } from "../helpers";
 import { isCssColorValue } from "../helpers/css-value-syntax";
-import { hasInvalidTextShadowRadius, isBoxShadowLengthValue, isBoxShadowOffsetValue, isBoxShadowPositionValue, isRingLengthValue } from "../helpers/shadow-syntax";
+import { hasInvalidTextShadowRadius, isRingLengthValue } from "../helpers/shadow-syntax";
 import type { Theme } from "../types";
 
 /**
@@ -39,13 +39,6 @@ function cssPx(value: string): string | number | undefined {
   if (!Number.isFinite(number)) return;
   const normalized = Number(number.toFixed(10));
   return match[2] ? `${normalized}${match[2]}` : `${normalized}px`;
-}
-
-export function boxShadowLength(value: string, { allowNegative = true } = {}): string | number | undefined {
-  if (!isBoxShadowLengthValue(value, { allowNegative })) return undefined;
-  const escaped = h.bracket.cssvar.global(value);
-  if (escaped != null) return escaped;
-  return cssPx(value);
 }
 
 export function ringLength(value: string): string | number | undefined {
@@ -148,26 +141,6 @@ function themedShadowValue(layers: string[], colorVar: string): string {
   return layers.map((layer) => wrapShadowColor(layer, colorVar)).join(",");
 }
 
-export function boxShadowOffset(value: string): string | number | undefined {
-  if (!isBoxShadowOffsetValue(value)) return undefined;
-  if (value === "none") return value;
-  return boxShadowLength(value);
-}
-
-export function boxShadowPosition(value: string): string | number | undefined {
-  if (!isBoxShadowPositionValue(value)) return undefined;
-  const escaped = h.bracket.cssvar.global(value);
-  if (escaped != null) return escaped;
-  return value;
-}
-
-function shadowLonghand(property: string, resolve: (value: string) => string | number | undefined): DynamicMatcher<Theme> {
-  return ([, value]) => {
-    const resolved = resolve(value);
-    return resolved == null ? undefined : { [property]: resolved };
-  };
-}
-
 function shadowDeclaration(property: string, layerVar: string | null, value: string | number): CSSObject {
   return layerVar ? { [layerVar]: value, "box-shadow": BOX_SHADOW } : { [property]: value };
 }
@@ -256,13 +229,9 @@ export const shadows: Rule<Theme>[] = [
   // longhands below, so a preserved later longhand wins the generated cascade.
   ...ringRules(),
 
-  // CSS Borders 4 drop-shadow longhands. These emit real CSS properties; `shadow-color:`
-  // remains the TeaCSS custom-property color for the composed theme shadow layer above.
+  // Retained CSS Borders 4 color longhand. The draft geometry longhands remain Planned;
+  // `shadow-color:` is the TeaCSS custom-property color for the composed theme layer above.
   [/^box-shadow-color:(.+)$/, shadowColorHandler("box-shadow-color", { allowList: true }), { autocomplete: "box-shadow-color:$colors" }],
-  [/^box-shadow-offset:(.+)$/, shadowLonghand("box-shadow-offset", boxShadowOffset), { autocomplete: ["box-shadow-offset:none", "box-shadow-offset:<length>", "box-shadow-offset:[]"] }],
-  [/^box-shadow-blur:(.+)$/, shadowLonghand("box-shadow-blur", (value) => boxShadowLength(value, { allowNegative: false })), { autocomplete: ["box-shadow-blur:<length>", "box-shadow-blur:[]"] }],
-  [/^box-shadow-spread:(.+)$/, shadowLonghand("box-shadow-spread", boxShadowLength), { autocomplete: ["box-shadow-spread:<length>", "box-shadow-spread:[]"] }],
-  [/^box-shadow-position:(.+)$/, shadowLonghand("box-shadow-position", boxShadowPosition), { autocomplete: ["box-shadow-position:(outset|inset)", "box-shadow-position:[]"] }],
 
   // ── text-shadow (own property, not composed; own --T-text-shadow-color) ────
   [/^text-shadow:(.+)$/, shadowRule("textShadow", "text-shadow", null, "--T-text-shadow-color"), { autocomplete: ["text-shadow:$text-shadow", "text-shadow:[]"] }],
