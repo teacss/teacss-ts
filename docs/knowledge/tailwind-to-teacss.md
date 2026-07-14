@@ -141,8 +141,8 @@ TeaCSS spacing 的 family + edge token 一律带 hyphen:`p-t:`、`p-r:`、`m-b:`
 | `shadow-sm` `shadow-md` `shadow-none` `shadow-[0_6px_18px_#0003]` | `shadow:[0_1px_3px_0_var(--T-shadow-color,_rgb(0_0_0/0.1)),_0_1px_2px_-1px_var(--T-shadow-color,_rgb(0_0_0/0.1))]` / `shadow:[0_4px_6px_-1px_var(--T-shadow-color,_rgb(0_0_0/0.1)),_0_2px_4px_-2px_var(--T-shadow-color,_rgb(0_0_0/0.1))]` / `shadow:none` / `shadow:[0_6px_18px_#0003]`；<code>shadow:</code> 会写入 TeaCSS 组合后的标准 <code>box-shadow</code> 声明，前两项保留 shadow color hook，仍可与下一行的颜色 token 组合；TeaCSS theme scale 与 Tailwind 分层值不一一对应 |
 | `shadow-red-500/50` (彩色阴影) | `shadow-color:red-500/50` |
 | `inset-shadow-sm` | `i-shadow:[inset_0_2px_4px_rgb(0_0_0/0.05)]`（TeaCSS theme scale没有同值项） |
-| `ring` `ring-2` `ring-red-500` | `ring` `ring-width:2` `ring-color:red-500` |
-| `ring ring-inset` / `ring-2 ring-inset` / `ring-red-500 ring-inset` | `i-ring` / `i-ring-width:2` / `i-ring i-ring-color:red-500`；Tailwind 的 inset modifier 不能单独迁成会立即绘制 1px ring 的 TeaCSS token |
+| `ring` `ring-2` `ring-red-500` | `ring-width:1` `ring-width:2` `ring-color:red-500` |
+| `ring ring-inset` / `ring-2 ring-inset` / `ring-red-500 ring-inset` | `i-ring-width:1` / `i-ring-width:2` / `i-ring-width:1 i-ring-color:red-500`；TeaCSS 不提供裸 ring 默认值，inset 组合需明确写出内环宽度 |
 | `text-shadow-sm`(v4.1) / `text-shadow-red-500`(彩色) | `text-shadow:3x` / `text-shadow-color:red-500` |
 | `opacity-50` `opacity-[.67]` | `opacity:50` `opacity:[.67]` |
 | `mix-blend-multiply` `bg-blend-overlay` | `mix-blend-mode:multiply` `bg-blend-mode:overlay` |

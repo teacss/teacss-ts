@@ -4527,12 +4527,6 @@ Group order:
 | `i-shadow-color:gray-800` | `--T-i-shadow-color:var(--color-gray-800);` |
 | … | Storybook 展示剩余 376 条生成示例 |
 
-### ring
-
-| 名称 | 结果 |
-|---|---|
-| `ring` | `--T-ring-shadow:0 0 0 var(--T-ring-offset-width, 0px) var(--T-ring-offset-color, #fff), 0 0 0 calc(1px + var(--T-ring-offset-width, 0px)) var(--T-ring-color, currentColor);box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
-
 ### ring-width
 
 | 名称 | 结果 |
@@ -4592,12 +4586,6 @@ Group order:
 | `ring-offset-color:gray-700` | `--T-ring-offset-color:var(--color-gray-700);` |
 | `ring-offset-color:gray-800` | `--T-ring-offset-color:var(--color-gray-800);` |
 | … | Storybook 展示剩余 376 条生成示例 |
-
-### i-ring
-
-| 名称 | 结果 |
-|---|---|
-| `i-ring` | `--T-i-ring-shadow:inset 0 0 0 1px var(--T-i-ring-color, currentColor);box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
 
 ### i-ring-width
 

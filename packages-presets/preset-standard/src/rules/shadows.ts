@@ -5,9 +5,9 @@ import { hasInvalidTextShadowRadius, isRingLengthValue } from "../helpers/shadow
 import type { Theme } from "../types";
 
 /**
- * Shadow & ring utilities: shadow / i-shadow / text-shadow + ring / i-ring.
+ * Shadow & ring utilities: shadow / i-shadow / text-shadow + ring-width / i-ring-width.
  *
- * shadow / i-shadow / ring / i-ring each write an independent layer var
+ * shadow / i-shadow / ring-width / i-ring-width each write an independent layer var
  * (--T-shadow / --T-i-shadow / --T-ring-shadow / --T-i-ring-shadow) composed into
  * one box-shadow, so they stack instead of overwriting. A themed key writes its layer list on
  * the element so the matching element-local color variable can recolor it. Scales come from
@@ -162,15 +162,12 @@ function ringWidth(layer: RingLayer): DynamicMatcher<Theme> {
   };
 }
 
-/** ring / i-ring (+ their length/color/offset rules) — each writes a layer var into the composed box-shadow. */
+/** Ring width/color/offset rules — each writes a layer var into the composed box-shadow. */
 function ringRules(): Rule<Theme>[] {
-  // Bare `ring` / `i-ring` → a 1px default ring (value-only keyword, kept). Width goes through the
-  // explicit `ring-width:` / `i-ring-width:` prefixes — the `ring:`/`i-ring:` colon form is removed
-  // (v00.01: one prefix per property), color through `ring-color:` / `i-ring-color:`.
+  // Width uses the explicit `ring-width:` / `i-ring-width:` prefixes; color uses
+  // `ring-color:` / `i-ring-color:`. Bare and value-bearing ring shorthands are not exposed.
   return [
-    ["ring", outerRingLayer("1px")],
     [/^ring-width:(.+)$/, ringWidth(outerRingLayer), { autocomplete: ["ring-width:<num>"] }],
-    ["i-ring", iRingLayer("1px")],
     [/^i-ring-width:(.+)$/, ringWidth(iRingLayer), { autocomplete: ["i-ring-width:<num>"] }],
     [/^ring-color:(.+)$/, shadowColorHandler("--T-ring-color"), { autocomplete: "ring-color:$colors" }],
     [/^i-ring-color:(.+)$/, shadowColorHandler("--T-i-ring-color"), { autocomplete: "i-ring-color:$colors" }],
@@ -223,7 +220,7 @@ export const shadows: Rule<Theme>[] = [
   [/^i-shadow:(.+)$/, shadowRule("iShadow", "box-shadow", "--T-i-shadow", "--T-i-shadow-color"), { autocomplete: ["i-shadow:$i-shadow", "i-shadow:[]"] }],
   [/^i-shadow-color:(.+)$/, shadowColorHandler("--T-i-shadow-color"), { autocomplete: "i-shadow-color:$colors" }],
 
-  // ── ring / i-ring / ring-offset (box-shadow composition) ─────────────────
+  // ── ring width/color/offset (box-shadow composition) ────────────────────
   ...ringRules(),
 
   // ── text-shadow (own property, not composed; own --T-text-shadow-color) ────

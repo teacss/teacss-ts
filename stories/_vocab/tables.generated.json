@@ -75098,12 +75098,6 @@
         "css": "--T-i-shadow-color:unset;"
       }
     ],
-    "ring": [
-      {
-        "class": "ring",
-        "css": "--T-ring-shadow:0 0 0 var(--T-ring-offset-width, 0px) var(--T-ring-offset-color, #fff), 0 0 0 calc(1px + var(--T-ring-offset-width, 0px)) var(--T-ring-color, currentColor);box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);"
-      }
-    ],
     "ring-width": [
       {
         "class": "ring-width:0",
@@ -78270,12 +78264,6 @@
       {
         "class": "ring-offset-color:unset",
         "css": "--T-ring-offset-color:unset;"
-      }
-    ],
-    "i-ring": [
-      {
-        "class": "i-ring",
-        "css": "--T-i-ring-shadow:inset 0 0 0 1px var(--T-i-ring-color, currentColor);box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);"
       }
     ],
     "i-ring-width": [

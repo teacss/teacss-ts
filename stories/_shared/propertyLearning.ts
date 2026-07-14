@@ -191,8 +191,6 @@ const directIntros: Record<string, string> = {
   "reading-order": "Moves a child within its parent's reading flow without changing visual layout.",
   resize: "Controls whether the user can resize an element and along which axis.",
   "ring-offset": "Adds space between a ring effect and the element by setting the ring offset width.",
-  ring: "Draws the default outside ring layer through TeaCSS's box-shadow stack.",
-  "i-ring": "Draws the default inside ring layer through TeaCSS's box-shadow stack.",
   "ruby-align": "Aligns ruby annotations against their base text.",
   "ruby-merge": "Controls whether adjacent ruby annotations stay separate or merge across bases.",
   "ruby-overhang": "Controls whether ruby annotation text may overhang adjacent base text.",

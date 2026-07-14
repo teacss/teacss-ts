@@ -29,12 +29,18 @@ standard `box-shadow:` spelling and its CSS Borders 4 longhands are reserved as
 Planned and are not current utilities.
 
 Use the established `i` mnemonic for inset shadow layers and rings:
-`i-shadow:`, `i-shadow-color:`, bare `i-ring`, `i-ring-width:`, and
-`i-ring-color:`. Their internal composition variables use the same spelling,
+`i-shadow:`, `i-shadow-color:`, `i-ring-width:`, and `i-ring-color:`. Their
+internal composition variables use the same spelling,
 including `--T-i-shadow`, `--T-i-shadow-color`, `--T-i-ring-shadow`, and
 `--T-i-ring-color`. Custom inset-shadow theme steps use `theme.iShadow` and the
 `--i-shadow-*` namespace. The former `inset-shadow*` and `inset-ring*`
 spellings are not compatibility aliases.
+
+Ring widths use only the explicit `ring-width:` and `i-ring-width:` forms.
+Bare `ring` and bare `i-ring` are not utilities; migrate their former 1px
+behavior to `ring-width:1` and `i-ring-width:1`. The value-bearing `ring:` and
+`i-ring:` shorthand forms are also absent. Colors remain separate through
+`ring-color:` and `i-ring-color:`.
 
 ## Major Utility Families
 

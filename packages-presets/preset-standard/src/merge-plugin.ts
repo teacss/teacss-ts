@@ -16,10 +16,8 @@ const hueRotatePrefixes = new Set(["hue-rotate", "backdrop-hue-rotate"]);
 const shadowCompositionFamilies = new Map([
   ["shadow", "shadow"],
   ["i-shadow", "i-shadow"],
-  ["ring", "ring"],
-  ["ring-width", "ring"],
-  ["i-ring", "i-ring"],
-  ["i-ring-width", "i-ring"],
+  ["ring-width", "ring-width"],
+  ["i-ring-width", "i-ring-width"],
 ]);
 const globalKeywords = new Set(["inherit", "initial", "revert", "revert-layer", "unset"]);
 const isolationValues = new Set(["auto", "isolate", ...globalKeywords]);
@@ -1409,7 +1407,6 @@ function isClearlyInvalidShadowToken(token: MergerTokenView): boolean {
     const colors = splitTopLevelCommas(decodeArbitraryValue(color) ?? color);
     return colors.length !== 1 || colors.some((color) => !color || color.toLowerCase() === "none");
   }
-  if (token.prefix === "ring" || token.prefix === "i-ring") return value != null;
   if (token.prefix === "ring-width" || token.prefix === "i-ring-width" || token.prefix === "ring-offset") return value == null || value === "px" || !isRingLengthValue(value);
   if (token.prefix === "text-shadow") {
     if (value == null) return true;

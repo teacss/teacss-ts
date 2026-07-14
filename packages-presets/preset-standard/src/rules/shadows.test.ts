@@ -177,16 +177,9 @@ describe("text-shadow-color: (new color prefix) → --T-text-shadow-color", () =
   assertMerge(["text-shadow:2x", "text-shadow-color:red-800/50"], "text-shadow:2x text-shadow-color:red-800/50");
 });
 
-describe("ring — bare 1px kept; ring: width form removed (v00.01, use ring-width:)", () => {
-  assertRule("ring", `.ring{--T-ring-shadow:${OFFSET}, 0 0 0 calc(1px + var(--T-ring-offset-width, 0px)) var(--T-ring-color, currentColor);${BOX}}`);
+describe("ring — bare form removed; use ring-width:", () => {
+  assertRule("ring", "");
   assertRule("ring:2", "");
-
-  assertMerge(["ring", "ring-width:2"], "ring-width:2");
-  assertMerge(["ring-width:2", "ring"], "ring");
-  assertMerge(["ring!", "ring-width:2"], "ring!");
-  assertMerge(["ring-width:2", "ring!"], "ring!");
-  assertMerge(["ring@hover", "ring-width:2"], "ring@hover ring-width:2");
-  assertMerge(["ring-width:2@hover", "ring@hover"], "ring@hover");
 });
 
 describe("ring-width (explicit ring width — handles [], $var)", () => {
@@ -211,8 +204,8 @@ describe("ring-width (explicit ring width — handles [], $var)", () => {
   assertMerge(["ring-width:1@hover", "ring-width:2@hover"], "ring-width:2@hover");
 });
 
-describe("i-ring — bare 1px kept; i-ring: removed (use i-ring-width:)", () => {
-  assertRule("i-ring", `.i-ring{--T-i-ring-shadow:inset 0 0 0 1px var(--T-i-ring-color, currentColor);${BOX}}`);
+describe("i-ring — bare form removed; use i-ring-width:", () => {
+  assertRule("i-ring", "");
   assertRule("i-ring:2", "");
   assertRule("i-ring-width:1", `.i-ring-width\\:1{--T-i-ring-shadow:inset 0 0 0 1px var(--T-i-ring-color, currentColor);${BOX}}`);
   assertRule("i-ring-width:+2px", `.i-ring-width\\:\\+2px{--T-i-ring-shadow:inset 0 0 0 2px var(--T-i-ring-color, currentColor);${BOX}}`);
@@ -228,13 +221,11 @@ describe("i-ring — bare 1px kept; i-ring: removed (use i-ring-width:)", () => 
   assertRule("i-ring-color:red/nope", "");
   assertRule("i-ring-color:[red,_blue]", "");
 
-  assertMerge(["i-ring", "i-ring-width:[3px]"], "i-ring-width:[3px]");
-  assertMerge(["i-ring-width:[3px]", "i-ring"], "i-ring");
   assertMerge(["i-ring-width:[3px]", "i-ring-width:$x"], "i-ring-width:$x");
   assertMerge(["i-ring-color:red-800", "i-ring-color:blue-800"], "i-ring-color:blue-800");
-  assertMerge(["i-ring!", "i-ring-width:[3px]"], "i-ring!");
-  assertMerge(["i-ring@hover", "i-ring-width:[3px]"], "i-ring@hover i-ring-width:[3px]");
-  assertMerge(["i-ring-width:[3px]@hover", "i-ring@hover"], "i-ring@hover");
+  assertMerge(["i-ring-width:2!", "i-ring-width:[3px]"], "i-ring-width:2!");
+  assertMerge(["i-ring-width:2@hover", "i-ring-width:[3px]"], "i-ring-width:2@hover i-ring-width:[3px]");
+  assertMerge(["i-ring-width:[3px]@hover", "i-ring-width:2@hover"], "i-ring-width:2@hover");
 });
 
 describe("ring-color — full color grammar (--T-ring-color)", () => {
@@ -287,7 +278,7 @@ describe("shadow/ring color vars are @property inherits:false (no bleed to child
     const inset = (await tester.properties("i-shadow:2x")) ?? "";
     const text = (await tester.properties("text-shadow:2x")) ?? "";
     const ring = (await tester.properties("ring-width:2")) ?? "";
-    const iRing = (await tester.properties("i-ring")) ?? "";
+    const iRing = (await tester.properties("i-ring-width:2")) ?? "";
     expect(shadow).toContain('@property --T-shadow-color{syntax:"*";inherits:false;}');
     expect(inset).toContain('@property --T-i-shadow-color{syntax:"*";inherits:false;}');
     expect(text).toContain('@property --T-text-shadow-color{syntax:"*";inherits:false;}');

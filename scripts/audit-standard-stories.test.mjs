@@ -163,7 +163,8 @@ describe("audit-standard-stories", () => {
     expect(properties.includes("shadow")).toEqual(true);
     expect(properties.includes("i-shadow")).toEqual(true);
     expect(properties.includes("i-shadow-color")).toEqual(true);
-    expect(properties.includes("i-ring")).toEqual(true);
+    expect(properties.includes("ring")).toEqual(false);
+    expect(properties.includes("i-ring")).toEqual(false);
     expect(properties.includes("i-ring-width")).toEqual(true);
     expect(properties.includes("i-ring-color")).toEqual(true);
     expect(properties.includes("inset-shadow")).toEqual(false);
@@ -179,7 +180,8 @@ describe("audit-standard-stories", () => {
     expect(stories.some((story) => story.property === "shadow")).toEqual(true);
     expect(stories.some((story) => story.property === "i-shadow")).toEqual(true);
     expect(stories.some((story) => story.property === "i-shadow-color")).toEqual(true);
-    expect(stories.some((story) => story.property === "i-ring")).toEqual(true);
+    expect(stories.some((story) => story.property === "ring")).toEqual(false);
+    expect(stories.some((story) => story.property === "i-ring")).toEqual(false);
     expect(stories.some((story) => story.property === "i-ring-width")).toEqual(true);
     expect(stories.some((story) => story.property === "i-ring-color")).toEqual(true);
     expect(stories.some((story) => story.property === "inset-shadow")).toEqual(false);
@@ -197,9 +199,9 @@ describe("audit-standard-stories", () => {
 
     expect(audit.summary).toEqual({
       categories: 37,
-      pages: 465,
-      tokens: 24219,
-      withDemo: 465,
+      pages: 463,
+      tokens: 24217,
+      withDemo: 463,
       withoutDemo: 0,
       missingStories: 0,
       extraStories: 0,
