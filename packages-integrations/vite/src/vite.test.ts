@@ -302,6 +302,58 @@ it("replays source transformers after the CSS configuration reloads", async () =
   expect(css.includes("display:flex")).toEqual(true);
 });
 
+it("invalidates Vite modules when configuration replay changes transformed code", async () => {
+  const configRoot = configTempDir("config-transform-output-");
+  const entry = join(configRoot, "index.css");
+  const id = join(configRoot, "app.tsx");
+  writeFileSync(entry, '@preset "@teacss/preset-standard";\n@teacss;\n');
+  let revision = 0;
+  const plugins = pluginTeacss(undefined, {
+    transformers: [
+      {
+        name: "config-sensitive-output-test",
+        idFilter: (moduleId) => moduleId.endsWith(".tsx"),
+        transform(code) {
+          code.appendLeft(code.original.length, `/* config-revision:${revision} */`);
+        },
+        onModuleRemoved(moduleId) {
+          if (moduleId === id) revision++;
+        },
+      },
+    ],
+  });
+  const main = plugins[0] as any;
+  const invalidated: object[] = [];
+  const messages: Array<{ type: string }> = [];
+  const moduleNode = { url: "/app.tsx" };
+
+  await main.configResolved({ command: "serve", root: configRoot });
+  main.configureServer({
+    moduleGraph: {
+      getModuleById(moduleId: string) {
+        return moduleId === id ? moduleNode : undefined;
+      },
+      invalidateModule(module: object) {
+        invalidated.push(module);
+      },
+    },
+    ws: {
+      send(message: { type: string }) {
+        messages.push(message);
+      },
+    },
+  });
+
+  const initial = await main.transform('<div class="p:4"></div>', id);
+  expect(initial.code.includes("config-revision:0")).toEqual(true);
+
+  writeFileSync(entry, '@preset "@teacss/preset-standard";\n@custom { --color-brand-500: #222222; }\n@teacss;\n');
+  await main.watchChange.call({ addWatchFile() {} }, entry, { event: "update" });
+
+  expect(invalidated).toEqual([moduleNode]);
+  expect(messages.some((message) => message.type === "full-reload")).toEqual(true);
+});
+
 it("finishes in-flight transforms before configuration replay", async () => {
   const configRoot = configTempDir("config-transform-pending-");
   const entry = join(configRoot, "index.css");

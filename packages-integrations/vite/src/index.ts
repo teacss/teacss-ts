@@ -52,6 +52,7 @@ export function pluginTeacss<Theme extends object>(configOrPath?: TeacssVitePlug
   const configSources = new Set<string>();
   const latestTransforms = new Map<string, object>();
   const moduleSources = new Map<string, string>();
+  const moduleOutputs = new Map<string, string>();
   const pendingTransforms = new Set<Promise<void>>();
   let configReplay: Promise<void> | undefined;
 
@@ -89,6 +90,18 @@ export function pluginTeacss<Theme extends object>(configOrPath?: TeacssVitePlug
     server.ws.send({ type: "update", updates: [{ type: "css-update", path: mod.url ?? resolvedEntry, acceptedPath: mod.url ?? resolvedEntry, timestamp: Date.now() }] });
   }
 
+  function invalidateChangedModules(ids: string[]) {
+    if (!server) return;
+    let invalidated = false;
+    for (const id of ids) {
+      const mod = server.moduleGraph.getModuleById(id);
+      if (!mod) continue;
+      server.moduleGraph.invalidateModule(mod);
+      invalidated = true;
+    }
+    if (invalidated) server.ws.send({ type: "full-reload" });
+  }
+
   function disposeServerBindings() {
     removeServerCloseListener?.();
     removeServerCloseListener = undefined;
@@ -104,10 +117,17 @@ export function pluginTeacss<Theme extends object>(configOrPath?: TeacssVitePlug
       const transformed = await applyTransformerPipeline(ctx, code, id);
       if (latestTransforms.get(id) !== request) return transformed ?? null;
       if (ctx.filter(code, id)) {
-        if (recordSource) moduleSources.set(id, code);
+        if (recordSource) {
+          moduleSources.set(id, code);
+          if (transformed) moduleOutputs.set(id, transformed.code);
+          else moduleOutputs.delete(id);
+        }
         await ctx.extract(transformed?.code ?? code, id);
       } else {
-        if (recordSource) moduleSources.delete(id);
+        if (recordSource) {
+          moduleSources.delete(id);
+          moduleOutputs.delete(id);
+        }
         if (ctx.modules.has(id)) await ctx.extract("", id);
       }
       return transformed ?? null;
@@ -141,7 +161,16 @@ export function pluginTeacss<Theme extends object>(configOrPath?: TeacssVitePlug
     await ctx.reloadConfig();
     recordConfigSources(ctx.root);
     await resolveEntryId();
-    for (const [id, code] of sources) await transformModule(code, id, false);
+    const changedModules: string[] = [];
+    for (const [id, code] of sources) {
+      const previous = moduleOutputs.get(id) ?? code;
+      const transformed = await transformModule(code, id, false);
+      const output = transformed?.code ?? code;
+      if (transformed) moduleOutputs.set(id, transformed.code);
+      else moduleOutputs.delete(id);
+      if (output !== previous) changedModules.push(id);
+    }
+    invalidateChangedModules(changedModules);
   }
 
   async function scheduleConfigReplay() {
@@ -259,6 +288,7 @@ export function pluginTeacss<Theme extends object>(configOrPath?: TeacssVitePlug
         for (const moduleId of deletedModuleIds) {
           latestTransforms.delete(moduleId);
           moduleSources.delete(moduleId);
+          moduleOutputs.delete(moduleId);
         }
         await Promise.all(Array.from(deletedModuleIds, (moduleId) => ctx.extract("", moduleId)));
         changed = true;
