@@ -27,6 +27,7 @@
   "dependencies": {
     "@colordx/core": "catalog:",
     "@teacss/config": "workspace:*",
+    "@teacss/core": "workspace:*",
     "@teacss/runtime": "workspace:*",
     "magic-string": "catalog:",
     "prettier": "catalog:",
@@ -35,7 +36,6 @@
   },
   "devDependencies": {
     "@teacss/autocomplete": "workspace:*",
-    "@teacss/core": "workspace:*",
     "@teacss/preset-standard": "workspace:*"
   },
   "engines": {

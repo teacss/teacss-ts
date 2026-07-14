@@ -6,6 +6,13 @@ export default defineConfig({
   },
   format: ["esm"],
   platform: "node",
+  deps: {
+    alwaysBundle: ["@teacss/core"],
+    onlyBundle: ["fzf", "lru-cache"],
+    dts: {
+      neverBundle: ["@teacss/autocomplete", "@teacss/config", "@teacss/core", "@teacss/preset-standard", "@teacss/runtime"],
+    },
+  },
   sourcemap: false,
   treeshake: true,
   exports: true,
