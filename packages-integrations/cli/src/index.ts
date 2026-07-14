@@ -7,13 +7,12 @@ import { applyTransformerPipeline, createContext } from "@teacss/runtime";
 import { cyan, dim, green, yellow } from "colorette";
 import { consola } from "consola";
 import { basename, dirname, normalize, relative, resolve } from "pathe";
-import { debounce } from "perfect-debounce";
 import { glob } from "tinyglobby";
 import { version } from "../package.json";
 import { debugDetailsTable } from "./debug";
 import { handleError, PrettyError } from "./errors";
 import type { CliOptions, FileEntryItem, ResolvedCliOptions } from "./types";
-import { getWatcher, isOutputFile, resolveWatchFiles } from "./watcher";
+import { createBuildScheduler, getWatcher, isOutputFile, resolveWatchFiles } from "./watcher";
 
 async function resolveOptions(options: CliOptions, userConfig: ResolvedConfig): Promise<ResolvedCliOptions> {
   const resolvedOptions = {
@@ -153,9 +152,7 @@ export async function build(_options: CliOptions) {
     return await generate(options);
   }
 
-  const debouncedBuild = debounce(async () => {
-    generate(options).catch(handleError);
-  }, 100);
+  const debouncedBuild = createBuildScheduler(() => generate(options), handleError);
 
   await startWatcher().catch(handleError);
 

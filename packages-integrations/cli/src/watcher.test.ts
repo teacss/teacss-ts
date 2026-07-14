@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { consola } from "consola";
 import { build } from "./index";
 import type { ResolvedCliOptions } from "./types";
-import { getWatcher, isOutputFile, resolveWatchFiles, resolveWatchPatterns } from "./watcher";
+import { createBuildScheduler, getWatcher, isOutputFile, resolveWatchFiles, resolveWatchPatterns } from "./watcher";
 
 function options(entries: ResolvedCliOptions["entries"]): Pick<ResolvedCliOptions, "cwd" | "entries"> {
   return {
@@ -71,6 +71,48 @@ it("recognizes relative output keys from absolute watcher event paths", () => {
   expect(isOutputFile("/repo", ["tea.css", "/repo/generated/docs.css"], "/repo/tea.css")).toEqual(true);
   expect(isOutputFile("/repo", ["tea.css", "/repo/generated/docs.css"], "/repo/generated/docs.css")).toEqual(true);
   expect(isOutputFile("/repo", ["tea.css", "/repo/generated/docs.css"], "/repo/src/app.css")).toEqual(false);
+});
+
+it("serializes a trailing build behind the current build", async () => {
+  let activeBuilds = 0;
+  let buildCalls = 0;
+  let maximumActiveBuilds = 0;
+  let markFirstStarted!: () => void;
+  let releaseFirst!: () => void;
+  let markSecondFinished!: () => void;
+  const firstStarted = new Promise<void>((resolve) => {
+    markFirstStarted = resolve;
+  });
+  const firstPaused = new Promise<void>((resolve) => {
+    releaseFirst = resolve;
+  });
+  const secondFinished = new Promise<void>((resolve) => {
+    markSecondFinished = resolve;
+  });
+  const schedule = createBuildScheduler(
+    async () => {
+      buildCalls++;
+      activeBuilds++;
+      maximumActiveBuilds = Math.max(maximumActiveBuilds, activeBuilds);
+      if (buildCalls === 1) {
+        markFirstStarted();
+        await firstPaused;
+      }
+      activeBuilds--;
+      if (buildCalls === 2) markSecondFinished();
+    },
+    () => undefined,
+    0,
+  );
+
+  void schedule();
+  await firstStarted;
+  void schedule();
+  releaseFirst();
+  await secondFinished;
+
+  expect(buildCalls).toEqual(2);
+  expect(maximumActiveBuilds).toEqual(1);
 });
 
 async function waitFor(check: () => boolean) {

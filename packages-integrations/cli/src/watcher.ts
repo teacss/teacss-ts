@@ -1,9 +1,14 @@
 import process from "node:process";
 import type { FSWatcher } from "chokidar";
 import { resolve } from "pathe";
+import { debounce } from "perfect-debounce";
 import type { ResolvedCliOptions } from "./types";
 
 let watcher: FSWatcher;
+
+export function createBuildScheduler(build: () => Promise<unknown>, onError: (error: unknown) => unknown, wait = 100) {
+  return debounce(() => build().catch(onError), wait);
+}
 
 export function resolveWatchPatterns(options: Pick<ResolvedCliOptions, "cwd" | "entries">) {
   const seen = new Set<string>();
