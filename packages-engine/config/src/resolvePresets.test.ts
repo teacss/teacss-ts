@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, rmSync, utimesSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -32,12 +32,14 @@ describe("resolvePresets", () => {
     expect(resolvePresets(["./__fixtures__/no-such-preset.ts"], here)).rejects.toThrow();
   });
 
-  test("reloads a preset entry after the file changes", () => {
+  test("reloads a preset entry when its timestamp is preserved", () => {
     const directory = mkdtempSync(join(tmpdir(), "teacss-preset-reload-"));
     const presetFile = join(directory, "preset.mjs");
+    const fixedTime = 1_700_000_000;
 
     try {
       writeFileSync(presetFile, 'export default () => ({ name: "first" });\n');
+      utimesSync(presetFile, fixedTime, fixedTime);
       const moduleUrl = pathToFileURL(join(here, "resolvePresets.ts")).href;
       const script = `
         import { utimesSync, writeFileSync } from "node:fs";
@@ -46,8 +48,7 @@ describe("resolvePresets", () => {
         const directory = ${JSON.stringify(directory)};
         const [first] = await resolvePresets([presetFile], directory);
         writeFileSync(presetFile, 'export default () => ({ name: "second" });\\n');
-        const changedAt = new Date(Date.now() + 10_000);
-        utimesSync(presetFile, changedAt, changedAt);
+        utimesSync(presetFile, ${fixedTime}, ${fixedTime});
         const [second] = await resolvePresets([presetFile], directory);
         if (first.name !== "first" || second.name !== "second") process.exit(1);
       `;

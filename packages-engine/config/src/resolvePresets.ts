@@ -19,7 +19,7 @@ async function versionedImportUrl(spec: string, base: string): Promise<string> {
   const file = resolveSpecifier(spec, base);
   const url = pathToFileURL(file);
   const metadata = await stat(file);
-  url.searchParams.set("mtime", String(metadata.mtimeMs));
+  url.searchParams.set("version", `${metadata.mtimeMs}:${metadata.ctimeMs}:${metadata.size}:${metadata.ino}`);
   return url.href;
 }
 
@@ -36,8 +36,8 @@ async function versionedImportUrl(spec: string, base: string): Promise<string> {
 export async function resolvePresets<Theme extends object = object>(specifiers: string[], base: string): Promise<Preset<Theme>[]> {
   const presets: Preset<Theme>[] = [];
   for (const spec of specifiers) {
-    // The mtime query keeps repeat resolutions cacheable while ensuring a
-    // rebuilt preset entry is re-imported during watch/dev regeneration.
+    // The file signature keeps repeat resolutions cacheable while ensuring a
+    // rebuilt or restored preset entry is re-imported during watch/dev regeneration.
     const mod = (await import(await versionedImportUrl(spec, base))) as { default?: unknown };
     const exp = mod.default;
     if (exp == null) throw new Error(`@preset "${spec}" has no default export (expected a Preset or preset factory)`);
