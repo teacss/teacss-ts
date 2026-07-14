@@ -191,7 +191,10 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
     try {
       await Promise.all(_tasks);
     } finally {
-      if (tasks[0] === _tasks[0]) tasks.splice(0, _tasks.length);
+      for (const task of _tasks) {
+        const index = tasks.indexOf(task);
+        if (index >= 0) tasks.splice(index, 1);
+      }
     }
   }
 

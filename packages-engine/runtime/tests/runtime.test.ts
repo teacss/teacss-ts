@@ -107,6 +107,32 @@ describe("defaults", () => {
     await expect(ctx.flushTasks()).resolves.toEqual(undefined);
   });
 
+  it("drains each task when flushes overlap", async () => {
+    const ctx = createContext();
+    await ctx.ready;
+    let resolveFirst!: () => void;
+    let resolveSecond!: () => void;
+    const firstTask = new Promise<void>((resolve) => {
+      resolveFirst = resolve;
+    });
+    const secondTask = new Promise<void>((resolve) => {
+      resolveSecond = resolve;
+    });
+
+    ctx.tasks.push(firstTask);
+    const firstFlush = ctx.flushTasks();
+    ctx.tasks.push(secondTask);
+    const secondFlush = ctx.flushTasks();
+
+    resolveFirst();
+    await firstFlush;
+    expect(ctx.tasks).toEqual([secondTask]);
+
+    resolveSecond();
+    await secondFlush;
+    expect(ctx.tasks).toEqual([]);
+  });
+
   it("matches custom virtual module prefixes literally", async () => {
     const ctx = createContext({ virtualModulePrefix: "tea+dev" });
     await ctx.ready;
