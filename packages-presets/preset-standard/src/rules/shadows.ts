@@ -1,5 +1,4 @@
 import type { CSSObject, CSSValueInput, DynamicMatcher, Rule, RuleContext } from "@teacss/core";
-import * as constants from "../constants";
 import { applyOpacity, colorHandler, defineProperty, h, splitOpacity } from "../helpers";
 import { isCssColorValue } from "../helpers/css-value-syntax";
 import { hasInvalidTextShadowRadius, isRingLengthValue } from "../helpers/shadow-syntax";
@@ -82,14 +81,13 @@ function splitTopLevelCommas(value: string): string[] {
 }
 
 /** Keep known non-color keywords from reaching a property whose grammar is strictly `<color>`. */
-function shadowColorHandler(property: string, { allowList = false } = {}): DynamicMatcher<Theme> {
+function shadowColorHandler(property: string): DynamicMatcher<Theme> {
   const handleColor = colorHandler(property);
   return (match, context) => {
     const [color, opacity] = splitOpacity(match[1]);
     if (opacity != null && !/^\d{1,3}$/.test(opacity)) return undefined;
     const colors = splitTopLevelCommas(h.bracket(color) ?? color);
-    if (colors.some((value) => !value || value.toLowerCase() === "none")) return undefined;
-    if (colors.length > 1 && (!allowList || opacity != null || colors.some((value) => (constants.globalKeywords as readonly string[]).includes(value.toLowerCase())))) return undefined;
+    if (colors.length !== 1 || colors.some((value) => !value || value.toLowerCase() === "none")) return undefined;
     return handleColor(match as RegExpMatchArray, context);
   };
 }
@@ -225,13 +223,7 @@ export const shadows: Rule<Theme>[] = [
   [/^inset-shadow-color:(.+)$/, shadowColorHandler("--T-inset-shadow-color"), { autocomplete: "inset-shadow-color:$colors" }],
 
   // ── ring / inset-ring / ring-offset (box-shadow composition) ───────────────
-  // Keep every rule that emits the box-shadow shorthand before the real CSS
-  // longhands below, so a preserved later longhand wins the generated cascade.
   ...ringRules(),
-
-  // Retained CSS Borders 4 color longhand. The draft geometry longhands remain Planned;
-  // `shadow-color:` is the TeaCSS custom-property color for the composed theme layer above.
-  [/^box-shadow-color:(.+)$/, shadowColorHandler("box-shadow-color", { allowList: true }), { autocomplete: "box-shadow-color:$colors" }],
 
   // ── text-shadow (own property, not composed; own --T-text-shadow-color) ────
   [/^text-shadow:(.+)$/, shadowRule("textShadow", "text-shadow", null, "--T-text-shadow-color"), { autocomplete: ["text-shadow:$text-shadow", "text-shadow:[]"] }],

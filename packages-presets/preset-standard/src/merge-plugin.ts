@@ -23,7 +23,7 @@ const shadowCompositionFamilies = new Map([
 ]);
 const globalKeywords = new Set(["inherit", "initial", "revert", "revert-layer", "unset"]);
 const isolationValues = new Set(["auto", "isolate", ...globalKeywords]);
-const shadowColorPrefixes = new Set(["box-shadow-color", "inset-ring-color", "inset-shadow-color", "ring-color", "ring-offset-color", "shadow-color", "text-shadow-color"]);
+const shadowColorPrefixes = new Set(["inset-ring-color", "inset-shadow-color", "ring-color", "ring-offset-color", "shadow-color", "text-shadow-color"]);
 const placementValues = new Set(["top", "bottom", "left", "right", "center", "top-left", "top-right", "bottom-left", "bottom-right"]);
 const coordinateBoxValues = new Set(["border-box", "padding-box", "content-box", "fill-box", "stroke-box", "view-box"]);
 const blendModeValues = new Set(["normal", "multiply", "screen", "overlay", "darken", "lighten", "color-dodge", "color-burn", "hard-light", "soft-light", "difference", "exclusion", "hue", "saturation", "color", "luminosity", "plus-lighter"]);
@@ -1407,10 +1407,7 @@ function isClearlyInvalidShadowToken(token: MergerTokenView): boolean {
     const [color, opacity] = splitOpacityModifier(value);
     if (opacity != null && !/^\d{1,3}$/.test(opacity)) return true;
     const colors = splitTopLevelCommas(decodeArbitraryValue(color) ?? color);
-    if (colors.some((color) => !color || color.toLowerCase() === "none")) return true;
-    if (token.prefix !== "box-shadow-color" && colors.length > 1) return true;
-    if (opacity != null && colors.length > 1) return true;
-    return token.prefix === "box-shadow-color" && colors.length > 1 && colors.some((color) => globalKeywords.has(color.toLowerCase()));
+    return colors.length !== 1 || colors.some((color) => !color || color.toLowerCase() === "none");
   }
   if (token.prefix === "ring" || token.prefix === "inset-ring") return value != null;
   if (token.prefix === "ring-width" || token.prefix === "inset-ring-width" || token.prefix === "ring-offset") return value == null || value === "px" || !isRingLengthValue(value);

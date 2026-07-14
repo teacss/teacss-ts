@@ -167,7 +167,7 @@ const backdropComponentAtoms = {
 } as const;
 const filterComponentAtomList = Object.values(filterComponentAtoms);
 const backdropComponentAtomList = Object.values(backdropComponentAtoms);
-const boxShadowAtoms = ["box-shadow-value", "box-shadow-color"];
+const boxShadowAtoms = ["box-shadow-value"];
 const ruleAxes = ["column", "row"] as const;
 const ruleShorthandFacets = ["width", "style", "color"] as const;
 const ruleLonghandFacetProperty = {
@@ -420,7 +420,6 @@ const overlaps: Overlaps = {
 
   "box-shadow": boxShadowAtoms,
   "inset-shadow": boxShadowAtoms,
-  "box-shadow-color": ["box-shadow-color"],
   ring: ["ring-width", ...boxShadowAtoms],
   "ring-width": ["ring-width", ...boxShadowAtoms],
   "inset-ring": ["inset-ring-width", ...boxShadowAtoms],

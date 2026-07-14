@@ -154,7 +154,7 @@ describe("audit-standard-stories", () => {
     expect(properties.includes("view-timeline-inset")).toEqual(true);
   });
 
-  it("keeps draft box-shadow geometry longhands out of the current story surface", () => {
+  it("keeps draft box-shadow longhands out of the current story surface", () => {
     const properties = uniqueProperties(categories.shadows);
     const stories = parseStandardStories(readFileSync(new URL("../stories/shadows/shadows.stories.tsx", import.meta.url), "utf8"));
 
@@ -162,11 +162,12 @@ describe("audit-standard-stories", () => {
     expect(properties.includes("box-shadow-blur")).toEqual(false);
     expect(properties.includes("box-shadow-spread")).toEqual(false);
     expect(properties.includes("box-shadow-position")).toEqual(false);
+    expect(properties.includes("box-shadow-color")).toEqual(false);
     expect(stories.some((story) => story.property === "box-shadow-offset")).toEqual(false);
     expect(stories.some((story) => story.property === "box-shadow-blur")).toEqual(false);
     expect(stories.some((story) => story.property === "box-shadow-spread")).toEqual(false);
     expect(stories.some((story) => story.property === "box-shadow-position")).toEqual(false);
-    expect(properties.includes("box-shadow-color")).toEqual(true);
+    expect(stories.some((story) => story.property === "box-shadow-color")).toEqual(false);
   });
 
   it("audits the current standard story surface", () => {
@@ -174,9 +175,9 @@ describe("audit-standard-stories", () => {
 
     expect(audit.summary).toEqual({
       categories: 37,
-      pages: 466,
-      tokens: 24605,
-      withDemo: 466,
+      pages: 465,
+      tokens: 24219,
+      withDemo: 465,
       withoutDemo: 0,
       missingStories: 0,
       extraStories: 0,

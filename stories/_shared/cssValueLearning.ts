@@ -416,11 +416,6 @@ function semanticExplanationFor(decl: CssLearningDeclaration): string | null {
   const token = designTokenExplanation(decl);
   if (token) return token;
 
-  if (decl.property === "box-shadow-color") {
-    if (decl.value.includes(",")) return "Sets the comma-separated color list for layered CSS box shadows.";
-    return `Sets CSS box-shadow layer color to ${decl.value}.`;
-  }
-
   const spacing = decl.value.match(/^var\(--spacing-([^)]+)\)$/);
   if (spacing) return `Applies the ${spacing[1]} spacing token to ${humanizeProperty(decl.property)}.`;
 

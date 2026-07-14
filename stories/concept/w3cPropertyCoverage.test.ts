@@ -156,8 +156,8 @@ describe("W3C mask-border coverage", () => {
     expect(masking?.supported).toEqual(12);
     expect(masking?.planned).toEqual(0);
     expect(masking?.unsupported).toEqual(8);
-    expect(w3cPropertyCoverageSummary.supported).toEqual(582);
-    expect(w3cPropertyCoverageSummary.planned).toEqual(4);
+    expect(w3cPropertyCoverageSummary.supported).toEqual(581);
+    expect(w3cPropertyCoverageSummary.planned).toEqual(5);
     expect(w3cPropertyCoverageSummary.unsupported).toEqual(137);
   });
 });
@@ -259,7 +259,7 @@ describe("W3C flexbox coverage", () => {
 });
 
 describe("W3C draft box-shadow longhand coverage", () => {
-  it("keeps geometry longhands in Planned without public TeaCSS syntax", () => {
+  it("keeps all draft longhands in Planned without public TeaCSS syntax", () => {
     const borders = w3cPropertyCoverageGroups.find((group) => group.module === "css-borders-4");
     const row = (property: string) => borders?.rows.find((candidate) => candidate.property === property);
 
@@ -271,8 +271,9 @@ describe("W3C draft box-shadow longhand coverage", () => {
     expect(row("box-shadow-spread")?.syntax).toEqual([]);
     expect(row("box-shadow-position")?.teacss).toEqual("planned");
     expect(row("box-shadow-position")?.syntax).toEqual([]);
-    expect(row("box-shadow-color")?.teacss).toEqual("supported");
-    expect(borders?.planned).toEqual(4);
+    expect(row("box-shadow-color")?.teacss).toEqual("planned");
+    expect(row("box-shadow-color")?.syntax).toEqual([]);
+    expect(borders?.planned).toEqual(5);
   });
 });
 
@@ -307,8 +308,8 @@ describe("W3C coverage statistics", () => {
     expect(w3cPropertyCoverageSummary).toEqual({
       groups: 84,
       pending: 0,
-      planned: 4,
-      supported: 582,
+      planned: 5,
+      supported: 581,
       total: 723,
       unsupported: 137,
     });

@@ -193,7 +193,6 @@ function overlapProbe(prefix: string): string {
     "backdrop-filter": "backdrop-filter:none",
     "box-shadow": "box-shadow:1x",
     "inset-shadow": "inset-shadow:1x",
-    "box-shadow-color": "box-shadow-color:red-800",
     "ring-width": "ring-width:1",
     ring: "ring",
     "inset-ring": "inset-ring",
@@ -446,13 +445,13 @@ describe("standard conflict table", () => {
     expect(conflicts.overlaps["spatial-nav-contain"]).toEqual(["spatial-navigation-contain"]);
     expect(conflicts.overlaps["spatial-nav-action"]).toEqual(["spatial-navigation-action"]);
     expect(conflicts.overlaps["spatial-nav-function"]).toEqual(["spatial-navigation-function"]);
-    expect(conflicts.overlaps["box-shadow"]).toEqual(["box-shadow-value", "box-shadow-color"]);
-    expect(conflicts.overlaps["inset-shadow"]).toEqual(["box-shadow-value", "box-shadow-color"]);
-    expect(conflicts.overlaps.ring).toEqual(["ring-width", "box-shadow-value", "box-shadow-color"]);
-    expect(conflicts.overlaps["ring-width"]).toEqual(["ring-width", "box-shadow-value", "box-shadow-color"]);
-    expect(conflicts.overlaps["inset-ring"]).toEqual(["inset-ring-width", "box-shadow-value", "box-shadow-color"]);
-    expect(conflicts.overlaps["inset-ring-width"]).toEqual(["inset-ring-width", "box-shadow-value", "box-shadow-color"]);
-    expect(conflicts.overlaps["box-shadow-color"]).toEqual(["box-shadow-color"]);
+    expect(conflicts.overlaps["box-shadow"]).toEqual(["box-shadow-value"]);
+    expect(conflicts.overlaps["inset-shadow"]).toEqual(["box-shadow-value"]);
+    expect(conflicts.overlaps.ring).toEqual(["ring-width", "box-shadow-value"]);
+    expect(conflicts.overlaps["ring-width"]).toEqual(["ring-width", "box-shadow-value"]);
+    expect(conflicts.overlaps["inset-ring"]).toEqual(["inset-ring-width", "box-shadow-value"]);
+    expect(conflicts.overlaps["inset-ring-width"]).toEqual(["inset-ring-width", "box-shadow-value"]);
+    expect(conflicts.overlaps["box-shadow-color"]).toBeUndefined();
     expect(conflicts.overlaps["box-shadow-offset"]).toBeUndefined();
     expect(conflicts.overlaps["box-shadow-blur"]).toBeUndefined();
     expect(conflicts.overlaps["box-shadow-spread"]).toBeUndefined();
@@ -540,14 +539,9 @@ describe("pre-bound cn (preset-standard/merge)", () => {
     expect(cn("skew:6", "transform:[scale(1.1)]")).toBe("transform:[scale(1.1)]");
   });
 
-  it("models box-shadow as a shorthand for the retained CSS Borders color longhand", () => {
-    expect(cn("box-shadow-color:red-800", "box-shadow:1x")).toEqual("box-shadow:1x");
-    expect(cn("box-shadow:1x", "box-shadow-color:red-800")).toEqual("box-shadow:1x box-shadow-color:red-800");
-    expect(cn("box-shadow-color:red-800", "inset-shadow:1x")).toEqual("inset-shadow:1x");
-    expect(cn("inset-shadow:1x", "box-shadow-color:red-800")).toEqual("inset-shadow:1x box-shadow-color:red-800");
+  it("merges complete shadow families without draft longhand footprints", () => {
     expect(cn("box-shadow:1x", "box-shadow:card")).toEqual("box-shadow:card");
     expect(cn("box-shadow:card", "box-shadow:1x")).toEqual("box-shadow:1x");
-    expect(cn("box-shadow-color:red-800", "box-shadow:card")).toEqual("box-shadow:card");
     expect(cn("inset-shadow:1x", "inset-shadow:field")).toEqual("inset-shadow:field");
     expect(cn("inset-shadow:field", "inset-shadow:1x")).toEqual("inset-shadow:1x");
   });
@@ -609,7 +603,6 @@ describe("pre-bound cn (preset-standard/merge)", () => {
     expect(cn("ring-width:2", "ring-width:bogus")).toEqual("ring-width:2 ring-width:bogus");
     expect(cn("inset-ring-width:2", "inset-ring-width:50%")).toEqual("inset-ring-width:2 inset-ring-width:50%");
     expect(cn("ring-offset:2", "ring-offset:-2")).toEqual("ring-offset:2 ring-offset:-2");
-    expect(cn("box-shadow-color:red-800", "box-shadow-color:none")).toEqual("box-shadow-color:red-800 box-shadow-color:none");
     expect(cn("shadow-color:red-800", "shadow-color:none")).toEqual("shadow-color:red-800 shadow-color:none");
     expect(cn("inset-shadow-color:red-800", "inset-shadow-color:none")).toEqual("inset-shadow-color:red-800 inset-shadow-color:none");
     expect(cn("text-shadow-color:red-800", "text-shadow-color:none")).toEqual("text-shadow-color:red-800 text-shadow-color:none");
@@ -682,14 +675,12 @@ describe("pre-bound cn (preset-standard/merge)", () => {
   });
 
   it("preserves invalid shadow colors beside valid values", () => {
-    expect(cn("box-shadow-color:red-800", "box-shadow-color:none/50")).toEqual("box-shadow-color:red-800 box-shadow-color:none/50");
     expect(cn("shadow-color:red-800", "shadow-color:none/50")).toEqual("shadow-color:red-800 shadow-color:none/50");
     expect(cn("inset-shadow-color:red-800", "inset-shadow-color:none/50")).toEqual("inset-shadow-color:red-800 inset-shadow-color:none/50");
     expect(cn("text-shadow-color:red-800", "text-shadow-color:none/50")).toEqual("text-shadow-color:red-800 text-shadow-color:none/50");
     expect(cn("ring-color:red-800", "ring-color:none/50")).toEqual("ring-color:red-800 ring-color:none/50");
     expect(cn("inset-ring-color:red-800", "inset-ring-color:none/50")).toEqual("inset-ring-color:red-800 inset-ring-color:none/50");
     expect(cn("ring-offset-color:red-800", "ring-offset-color:none/50")).toEqual("ring-offset-color:red-800 ring-offset-color:none/50");
-    expect(cn("box-shadow-color:red-800", "box-shadow-color:red/nope")).toEqual("box-shadow-color:red-800 box-shadow-color:red/nope");
     expect(cn("shadow-color:red-800", "shadow-color:red/nope")).toEqual("shadow-color:red-800 shadow-color:red/nope");
     expect(cn("inset-shadow-color:red-800", "inset-shadow-color:red/nope")).toEqual("inset-shadow-color:red-800 inset-shadow-color:red/nope");
     expect(cn("text-shadow-color:red-800", "text-shadow-color:red/nope")).toEqual("text-shadow-color:red-800 text-shadow-color:red/nope");

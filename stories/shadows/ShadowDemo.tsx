@@ -33,7 +33,6 @@ type ShadowExampleSample = {
 };
 
 function shadowColorTarget(property: string) {
-  if (property === "box-shadow-color") return "CSS box-shadow longhand";
   if (property === "shadow-color") return "outer box shadow";
   if (property === "inset-shadow-color") return "inset shadow";
   if (property === "text-shadow-color") return "glyph shadow";
@@ -43,13 +42,12 @@ function shadowColorTarget(property: string) {
   return "";
 }
 
-function shadowColorGuidance(property: string, target: string, value: string) {
-  const isColorList = property === "box-shadow-color";
-  if (value.startsWith("[")) return isColorList ? `Sets a custom comma-separated color list for the ${target}.` : `Sets a custom color for the ${target}.`;
+function shadowColorGuidance(target: string, value: string) {
+  if (value.startsWith("[")) return `Sets a custom color for the ${target}.`;
   if (value.startsWith("$")) {
     const fallback = value.split("|", 2)[1];
-    if (fallback) return isColorList ? `Reads the ${target} color list from a CSS variable with ${fallback} as the fallback.` : `Reads the ${target} color from a CSS variable with ${fallback} as the fallback.`;
-    return isColorList ? `Reads the ${target} color list from a CSS variable.` : `Reads the ${target} color from a CSS variable.`;
+    if (fallback) return `Reads the ${target} color from a CSS variable with ${fallback} as the fallback.`;
+    return `Reads the ${target} color from a CSS variable.`;
   }
   if (value === "transparent") return `Makes the ${target} transparent while keeping the layer available for composition.`;
   if (value === "current") return `Uses currentColor so the ${target} follows the element's text color.`;
@@ -70,7 +68,6 @@ function ShadowSamples({ gridClassName = demoSampleGridClassName, samples, surfa
 }
 
 function shadowColorVar(property: string) {
-  if (property === "box-shadow-color") return "";
   return `--T-${property}`;
 }
 
@@ -273,7 +270,7 @@ function shadowGuidance(property: string, value: string, className: string) {
   if (cascade) return cascade;
 
   const colorTarget = shadowColorTarget(property);
-  if (colorTarget) return shadowColorGuidance(property, colorTarget, value);
+  if (colorTarget) return shadowColorGuidance(colorTarget, value);
 
   if (property === "box-shadow") {
     if (value === "none") return "Uses the theme's transparent none token to clear the outer shadow layer while preserving shadow composition.";
@@ -329,12 +326,6 @@ function ShadowColorProofNote({ token }: { token: string }) {
 }
 
 const boxShadowSamples = [{ className: "box-shadow:none" }, { className: "box-shadow:1x" }, { className: "box-shadow:2x" }, { className: "box-shadow:3x" }, { className: "box-shadow:4x" }, { className: "box-shadow:5x" }, { className: "box-shadow:6x" }] as const;
-
-const boxShadowColorSamples = [
-  { className: "box-shadow-color:red-800", sampleClassName: "box-shadow:[8px_8px_12px_0_black] box-shadow-color:red-800", children: "red" },
-  { className: "box-shadow-color:blue-800", sampleClassName: "box-shadow:[8px_8px_12px_0_black] box-shadow-color:blue-800", children: "blue" },
-  { className: "box-shadow-color:[red,_blue]", sampleClassName: "box-shadow:[8px_8px_12px_0_black,_-8px_8px_12px_0_black] box-shadow-color:[red,_blue]", children: "layers" },
-] as const;
 
 const insetShadowSamples = [
   { className: "inset-shadow:none", sampleClassName: "inset-shadow:none" },
@@ -408,7 +399,7 @@ export function BoxShadowDemo() {
     {
       title: "shadow color composition",
       note: "A colored shadow uses shadow-color to tint the themed box-shadow layer.",
-      samples: [shadowSamplesNode("box-shadow-color-composition", [{ className: "box-shadow:4x shadow-color:teal-700", children: "tinted" }])],
+      samples: [shadowSamplesNode("themed-shadow-composition", [{ className: "box-shadow:4x shadow-color:teal-700", children: "tinted" }])],
     },
   ];
 
@@ -417,25 +408,6 @@ export function BoxShadowDemo() {
       title="box-shadow"
       intro="The generated outer box-shadow scale draws outside the box. It runs from none through 1x-6x, and larger steps make the element read as more elevated. Shadow layers compose, so an outer box-shadow can stack with a ring or inset shadow."
       examplesNote="Each row shows the generated elevation scale or a composed color-shadow example."
-      groups={groups}
-    />
-  );
-}
-
-export function BoxShadowColorDemo() {
-  const groups: readonly CoreExampleGroup<ShadowExampleSample>[] = [
-    {
-      title: "box-shadow-color:",
-      note: "Use this retained CSS Borders 4 color longhand with a complete box-shadow value that supplies the current shadow geometry and a visible fallback color.",
-      samples: [{ key: "support", node: <BrowserGatedCssNote property="box-shadow-color" value="red" effect="a live rendered effect in browsers that do not implement this longhand" /> }, shadowSamplesNode("box-shadow-color-samples", boxShadowColorSamples)],
-    },
-  ];
-
-  return (
-    <ShadowDemoCanvas
-      title="box-shadow-color"
-      intro="box-shadow-color is the real CSS longhand for the color list inside box-shadow. It is separate from TeaCSS shadow-color, which only tints the generated theme shadow layer."
-      examplesNote="Examples show color tokens, CSS color lists, and browser-gated box-shadow longhand behavior."
       groups={groups}
     />
   );

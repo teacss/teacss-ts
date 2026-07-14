@@ -1,7 +1,7 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
 import { w3cPropertyCoverageGroups } from "../concept/w3cPropertyCoverage";
-import { BoxShadowColorDemo, BoxShadowDemo, InsetShadowDemo, RingDemo, ShadowColorDemo, TextShadowDemo } from "./ShadowDemo";
+import { BoxShadowDemo, InsetShadowDemo, RingDemo, ShadowColorDemo, TextShadowDemo } from "./ShadowDemo";
 
 function referenceGroup(html: string, group: string, attribute = "data-reference-group") {
   const start = html.indexOf(`${attribute}="${group}"`);
@@ -12,7 +12,7 @@ function referenceGroup(html: string, group: string, attribute = "data-reference
 
 describe("shadow story presentation", () => {
   it("uses TeaCSS classes for ordinary shadow layout and paint", () => {
-    const html = renderToStaticMarkup(<BoxShadowDemo />) + renderToStaticMarkup(<BoxShadowColorDemo />) + renderToStaticMarkup(<RingDemo />) + renderToStaticMarkup(<TextShadowDemo />);
+    const html = renderToStaticMarkup(<BoxShadowDemo />) + renderToStaticMarkup(<RingDemo />) + renderToStaticMarkup(<TextShadowDemo />);
 
     expect(html.includes(" style=")).toEqual(false);
     expect(html.includes("w:[140px] h:[56px] d:grid place-items:center")).toEqual(true);
@@ -54,22 +54,9 @@ describe("shadow story presentation", () => {
     expect(supportedForms.includes("shadow-color:$value")).toEqual(false);
   });
 
-  it("keeps the box-shadow color-list reference distinct without a second variable alias", () => {
-    const supportedForms = referenceGroup(renderToStaticMarkup(<BoxShadowColorDemo />), "supported-forms", "data-family");
-
-    expect(supportedForms.match(/data-token=/g)?.length).toEqual(8);
-    expect(supportedForms.includes('data-token="box-shadow-color:[red,_blue]"')).toEqual(true);
-    expect(supportedForms.includes('data-token="box-shadow-color:$color"')).toEqual(true);
-    expect(supportedForms.includes("box-shadow-color:$shadowColors")).toEqual(false);
-  });
-
-  it("describes lists only for the real box-shadow color-list longhand", () => {
-    const listForms = referenceGroup(renderToStaticMarkup(<BoxShadowColorDemo />), "supported-forms", "data-family");
+  it("describes remaining shadow color forms as single colors", () => {
     const singleColorForms = referenceGroup(renderToStaticMarkup(<ShadowColorDemo />), "supported-forms", "data-family");
 
-    expect(listForms.includes("custom comma-separated color list")).toEqual(true);
-    expect(listForms.includes("color list from a CSS variable")).toEqual(true);
-    expect(listForms.includes("color list from a CSS variable with white as the fallback")).toEqual(true);
     expect(singleColorForms.includes("custom color for the outer box shadow")).toEqual(true);
     expect(singleColorForms.includes("outer box shadow color from a CSS variable")).toEqual(true);
     expect(singleColorForms.includes("outer box shadow color from a CSS variable with white as the fallback")).toEqual(true);
@@ -156,21 +143,13 @@ describe("shadow story presentation", () => {
     expect(html.includes('data-support-value="0 1px 2px 3px red inset"')).toEqual(true);
   });
 
-  it("keeps the retained CSS Borders 4 shadow-color longhand browser-gated", () => {
-    const html = renderToStaticMarkup(<BoxShadowColorDemo />);
-
-    expect(html.match(/data-support="browser-gated"/g)?.length).toEqual(1);
-    expect(html.includes("CSS.supports(&quot;box-shadow-color&quot;, &quot;red&quot;)")).toEqual(true);
-    expect(html.includes("box-shadow:[8px_8px_12px_0_black] box-shadow-color:red-800")).toEqual(true);
-  });
-
   it("keeps high-blur elevation samples separated", () => {
     const html = renderToStaticMarkup(<BoxShadowDemo />);
 
     expect(html.includes("gap-column:[72px] gap-row:[64px] p:[32px]")).toEqual(true);
   });
 
-  it("describes removed draft geometry longhands as Planned", () => {
+  it("describes all removed draft box-shadow longhands as Planned", () => {
     const borders = w3cPropertyCoverageGroups.find((group) => group.module === "css-borders-4");
     const blur = borders?.rows.find((row) => row.property === "box-shadow-blur");
     const color = borders?.rows.find((row) => row.property === "box-shadow-color");
@@ -179,11 +158,12 @@ describe("shadow story presentation", () => {
     const spread = borders?.rows.find((row) => row.property === "box-shadow-spread");
 
     expect(blur?.teacss).toEqual("planned");
-    expect(color?.note.includes("CSS.supports")).toEqual(true);
+    expect(color?.teacss).toEqual("planned");
     expect(offset?.teacss).toEqual("planned");
     expect(position?.teacss).toEqual("planned");
     expect(spread?.teacss).toEqual("planned");
     expect(offset?.syntax).toEqual([]);
+    expect(color?.syntax).toEqual([]);
     expect(offset?.note.includes("Use a complete `box-shadow:` value today")).toEqual(true);
   });
 });

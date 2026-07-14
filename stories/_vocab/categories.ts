@@ -46,7 +46,6 @@ const gapRuleInsetShorthandValues = [...gapRuleInsetEndpointValues, "[2px_4px]"]
 const gapRuleStyleValues = [...c.borderStyleValues, "[solid,_dashed]", "[repeat(auto,_solid,_dashed)]", "$ruleStyle"] as const;
 const gapRuleVisibilityItemsValues = [...c.gapRuleVisibilityItemsValues, "$visibility"] as const;
 const gapRuleWidthValues = [...c.gapRuleWidthValues, "1", "2", "[1px,_2px]", "[repeat(2,_1px,_3px)]", "$ruleWidth"] as const;
-const boxShadowColorValues = [...colorValues, "[red,_blue]"] as const;
 const borderRadiusSidePrefixes = ["radius-t", "radius-r", "radius-b", "radius-l", "radius-s", "radius-e", "radius-u", "radius-n"];
 const borderRadiusCornerPrefixes = ["radius-tl", "radius-tr", "radius-br", "radius-bl", "radius-ss", "radius-se", "radius-es", "radius-ee"];
 const borderRadiusValues = [...c.borderRadiusValues, "[10px_20px]", "$edgeRadius", "inherit"] as const;
@@ -593,7 +592,6 @@ export const categories: Record<string, VocabGroup[]> = {
   shadows: [
     { property: "shadow-color", prefixes: ["shadow-color"], values: colorValues },
     { property: "box-shadow", prefixes: ["box-shadow"], values: [...c.boxShadowSizeValues, "px", "[0_6px_18px_#0003]", "$shadow", ...c.globalKeywords] },
-    { property: "box-shadow-color", prefixes: ["box-shadow-color"], values: boxShadowColorValues },
     { property: "inset-shadow", prefixes: ["inset-shadow"], values: ["none", "px", "1x", "2x", "3x", "[inset_0_2px_4px_#0003]", "$insetShadow", ...c.globalKeywords] },
     { property: "inset-shadow-color", prefixes: ["inset-shadow-color"], values: colorValues },
     { property: "ring", bare: true, prefixes: [], values: ["ring"] },

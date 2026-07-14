@@ -1408,12 +1408,10 @@ const rawW3cPropertyCoverageGroups = [
       {
         "property": "box-shadow-color",
         "url": "https://www.w3.org/TR/css-borders-4/#propdef-box-shadow-color",
-        "teacss": "supported",
+        "teacss": "planned",
         "w3cStatus": "WD",
-        "syntax": [
-          "box-shadow-color:"
-        ],
-        "note": "Supported as a spec-backed CSS Borders 4 shadow longhand because TeaCSS implements `box-shadow-color:` and emits `box-shadow-color` directly. Browser support is not assumed: Storybook keeps the token and declaration inspectable, checks `CSS.supports`, and marks the visual example browser-dependent instead of promising a live effect. The indexed W3C status is WD, so this surface remains explicitly browser-gated."
+        "syntax": [],
+        "note": "Planned, but not implemented in the current preset. This CSS Borders 4 color longhand remains in a Working Draft without mature browser support, so TeaCSS removed the public `box-shadow-color:` rule, merge footprint, vocabulary, and Storybook page instead of presenting a browser-gated draft as current standard syntax. Use `shadow-color:` to recolor the generated or themed outer-shadow layer, or a complete `box-shadow:` value for literal and layered shadow colors. Reconsider this longhand when the specification and browser implementations mature."
       },
       {
         "property": "box-shadow-offset",

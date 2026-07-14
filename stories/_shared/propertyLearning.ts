@@ -18,7 +18,6 @@ const directIntros: Record<string, string> = {
   "border-radius": "Rounds border corners. Use radius: for every corner, radius-t:/radius-r:/radius-b:/radius-l: for two-corner side shorthands, and radius-tl:/radius-ss: style tokens for one corner.",
   "border-shape": "Replaces the normal rectangular border path with one or two CSS basic shapes. It is separate from border-radius and corner-shape.",
   "box-shadow": "Adds shadow layers around the element's border box, often for elevation or focus emphasis.",
-  "box-shadow-color": "Sets the color list for CSS box-shadow layers.",
   "box-decoration-break": "Controls whether borders, padding, backgrounds, and shadows are drawn as one continuous box or separately for each fragment when inline content wraps.",
   "box-sizing": "Chooses whether width and height include padding and border or measure only the content box.",
   "break-after": "Controls whether a page, column, or region break should happen after the element.",

@@ -94,26 +94,8 @@ describe("shadow-color: (color escape)", () => {
   assertMerge(["box-shadow:2x", "shadow-color:red-800/50"], "box-shadow:2x shadow-color:red-800/50");
 });
 
-describe("retained CSS Borders 4 box-shadow-color longhand", () => {
-  assertRule("box-shadow-color:red-800", ".box-shadow-color\\:red-800{box-shadow-color:var(--color-red-800);}");
-  assertRule("box-shadow-color:current", ".box-shadow-color\\:current{box-shadow-color:currentColor;}");
-  assertRule("box-shadow-color:[red,_blue]", ".box-shadow-color\\:\\[red\\,_blue\\]{box-shadow-color:red, blue;}");
-  assertRule("box-shadow-color:$shadow-colors", ".box-shadow-color\\:\\$shadow-colors{box-shadow-color:var(--shadow-colors);}");
-  assertRule("box-shadow-color:red-800/50", ".box-shadow-color\\:red-800\\/50{box-shadow-color:color-mix(in oklab, var(--color-red-800) 50%, transparent);}");
-  assertRule("box-shadow-color:none", "");
-  assertRule("box-shadow-color:red/nope", "");
-  assertRule("box-shadow-color:[none]", "");
-  assertRule("box-shadow-color:[none,_red]", "");
-  assertRule("box-shadow-color:[red,_none]", "");
-  assertRule("box-shadow-color:[inherit,_red]", "");
-  assertRule("box-shadow-color:[red,_blue]/50", "");
-  assertRule(["box-shadow-color:red-800", "shadow-color:blue-800"], ".shadow-color\\:blue-800{--T-shadow-color:var(--color-blue-800);}.box-shadow-color\\:red-800{box-shadow-color:var(--color-red-800);}");
-
-  assertMerge(["box-shadow-color:red-800", "box-shadow-color:blue-800"], "box-shadow-color:blue-800");
-  assertMerge(["box-shadow-color:red-800", "shadow-color:blue-800"], "box-shadow-color:red-800 shadow-color:blue-800");
-});
-
-describe("planned CSS Borders 4 box-shadow geometry longhands", () => {
+describe("planned CSS Borders 4 box-shadow longhands", () => {
+  assertRule("box-shadow-color:red-800", "");
   assertRule("box-shadow-offset:2", "");
   assertRule("box-shadow-blur:4", "");
   assertRule("box-shadow-spread:2", "");
@@ -285,7 +267,6 @@ describe("ring-offset (width) / ring-offset-color", () => {
 
 describe("box-shadow composition — layers stack, no overwrite", () => {
   assertRule(["box-shadow:2x", "ring-width:2", "inset-shadow:1x"], `.box-shadow\\:2x{--T-shadow:${SHADOW_2X};${BOX}}.inset-shadow\\:1x{--T-inset-shadow:${INSET_1X};${BOX}}.ring-width\\:2{--T-ring-shadow:${OFFSET}, 0 0 0 calc(2px + var(--T-ring-offset-width, 0px)) var(--T-ring-color, currentColor);${BOX}}`);
-  assertRule(["inset-shadow:1x", "box-shadow-color:red-800"], `.inset-shadow\\:1x{--T-inset-shadow:${INSET_1X};${BOX}}.box-shadow-color\\:red-800{box-shadow-color:var(--color-red-800);}`);
 });
 
 describe("shadow/ring color vars are @property inherits:false (no bleed to children)", () => {

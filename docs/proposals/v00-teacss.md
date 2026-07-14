@@ -81,11 +81,11 @@ The existing `animation:` implementation already provides complete shorthand esc
 
 `animation-range:` is not retained. Its start and end are independently addressable timeline state, so the public surface keeps `animation-range-start:` and `animation-range-end:` instead of allowing one shorthand token to reset both endpoints. The shorthand has been removed from the standard preset, generated vocabulary, and Storybook; existing complete ranges must be split into the two endpoint utilities.
 
-#### Planned CSS Borders 4 Box-shadow Geometry Longhands
+#### Planned CSS Borders 4 Box-shadow Longhands
 
-`box-shadow-offset:`, `box-shadow-blur:`, `box-shadow-spread:`, and `box-shadow-position:` are Planned rather than part of the current v0 surface. They remain draft CSS Borders 4 longhands without mature browser support, so TeaCSS does not expose them as browser-gated standard utilities. They have been removed from the standard preset, conflict metadata, generated vocabulary, and Storybook.
+`box-shadow-offset:`, `box-shadow-blur:`, `box-shadow-spread:`, `box-shadow-position:`, and `box-shadow-color:` are Planned rather than part of the current v0 surface. They remain draft CSS Borders 4 longhands without mature browser support, so TeaCSS does not expose them as browser-gated standard utilities. They have been removed from the standard preset, conflict metadata, generated vocabulary, and Storybook.
 
-Current code must express offset, blur, spread, and inset/outer position inside a complete `box-shadow:` value. `box-shadow-color:` remains a separate, explicitly browser-gated current longhand and is not changed by this decision. Reconsider the four Planned properties only after the specification and browser implementations mature enough for predictable output.
+Current code must express offset, blur, spread, inset/outer position, and literal or layered colors inside a complete `box-shadow:` value. `shadow-color:` remains available only for recoloring TeaCSS's generated or themed outer-shadow layer. Reconsider the five Planned properties only after the specification and browser implementations mature enough for predictable output.
 
 ## Minimal Language Surface
 

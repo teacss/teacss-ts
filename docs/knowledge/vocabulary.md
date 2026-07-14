@@ -4497,21 +4497,6 @@ Group order:
 | `box-shadow:[0_6px_18px_#0003]` | `--T-shadow:0 6px 18px #0003;box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
 | … | Storybook 展示剩余 6 条生成示例 |
 
-### box-shadow-color
-
-| 名称 | 结果 |
-|---|---|
-| `box-shadow-color:gray-100` | `box-shadow-color:var(--color-gray-100);` |
-| `box-shadow-color:gray-150` | `box-shadow-color:var(--color-gray-150);` |
-| `box-shadow-color:gray-200` | `box-shadow-color:var(--color-gray-200);` |
-| `box-shadow-color:gray-300` | `box-shadow-color:var(--color-gray-300);` |
-| `box-shadow-color:gray-400` | `box-shadow-color:var(--color-gray-400);` |
-| `box-shadow-color:gray-500` | `box-shadow-color:var(--color-gray-500);` |
-| `box-shadow-color:gray-600` | `box-shadow-color:var(--color-gray-600);` |
-| `box-shadow-color:gray-700` | `box-shadow-color:var(--color-gray-700);` |
-| `box-shadow-color:gray-800` | `box-shadow-color:var(--color-gray-800);` |
-| … | Storybook 展示剩余 377 条生成示例 |
-
 ### inset-shadow
 
 | 名称 | 结果 |
