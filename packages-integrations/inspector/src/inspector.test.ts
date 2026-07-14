@@ -184,3 +184,31 @@ it("does not restore an unlinked module after an in-flight extraction", async ()
 
   expect((await inspector.call("/")).body.modules).toEqual([]);
 });
+
+it("aggregates tokens from query submodules under their source module", async () => {
+  const generator = await createGenerator({ presets: [presetStandard()] });
+  (generator as any).applyExtractors = (code: string) => Promise.resolve(new Set(code === "template" ? ["p:4"] : ["d:flex"]));
+  const ctx = { ...fakeCtx(generator), filter: () => true, onInvalidate() {} } as TeacssPluginContext;
+  const inspector = await mountInspector(ctx);
+
+  await inspector.transform("template", "/a.vue?vue&type=template");
+  await inspector.transform("script", "/a.vue?vue&type=script");
+
+  expect((await inspector.call("/")).body.modules).toEqual(["/a.vue"]);
+  const overview = await inspector.call("/overview");
+  expect(overview.body.matched.map((item: { token: string }) => item.token).sort()).toEqual(["d:flex", "p:4"]);
+});
+
+it("keeps populated query submodules when another part becomes empty", async () => {
+  const generator = await createGenerator({ presets: [presetStandard()] });
+  (generator as any).applyExtractors = (code: string) => Promise.resolve(new Set(code === "template" ? ["p:4"] : []));
+  const ctx = { ...fakeCtx(generator), filter: () => true, onInvalidate() {} } as TeacssPluginContext;
+  const inspector = await mountInspector(ctx);
+
+  await inspector.transform("template", "/a.vue?vue&type=template");
+  await inspector.transform("empty", "/a.vue?vue&type=script");
+
+  expect((await inspector.call("/")).body.modules).toEqual(["/a.vue"]);
+  const overview = await inspector.call("/overview");
+  expect(overview.body.matched.map((item: { token: string }) => item.token)).toEqual(["p:4"]);
+});

@@ -35,6 +35,9 @@ export interface InspectorStore {
 /** Strip a Vite id's `?query` (e.g. `?v=hash`, `?inline`) for a stable key. */
 const cleanId = (id: string) => id.split("?")[0];
 
+/** Keep semantic submodule queries while removing Vite's transient cache key. */
+const modulePartId = (id: string) => id.replace(/([?&])(?:t|v)=[^&]+$/, "").replace(/\?$/, "");
+
 /** `id → tokens` view of the store, for the analyzer's module attribution. */
 const tokenView = (modules: Map<string, ModuleEntry>): ModuleTokens => new Map([...modules].map(([id, m]) => [id, m.tokens]));
 
@@ -151,6 +154,7 @@ export function createInspectorApi(ctx: TeacssPluginContext, store: InspectorSto
  */
 export function pluginInspector(): Plugin {
   const modules = new Map<string, ModuleEntry>();
+  const moduleParts = new Map<string, Map<string, ModuleEntry>>();
   const latestModuleTransforms = new Map<string, object>();
   let version = 0;
   const bump = () => {
@@ -158,6 +162,27 @@ export function pluginInspector(): Plugin {
   };
   const store: InspectorStore = { modules, version: () => version };
   let ctx: TeacssPluginContext | undefined;
+
+  function rebuildModule(key: string) {
+    const parts = moduleParts.get(key);
+    if (!parts?.size) {
+      moduleParts.delete(key);
+      modules.delete(key);
+      return;
+    }
+
+    const tokens = new Set<string>();
+    for (const part of parts.values()) for (const token of part.tokens) tokens.add(token);
+    const code = parts.get(key)?.code ?? [...parts.values()].map((part) => part.code).join("\n");
+    modules.set(key, { code, tokens });
+  }
+
+  function deleteModulePart(key: string, partId: string) {
+    const parts = moduleParts.get(key);
+    if (!parts?.delete(partId)) return false;
+    rebuildModule(key);
+    return true;
+  }
 
   return {
     name: "teacss:inspector",
@@ -173,11 +198,12 @@ export function pluginInspector(): Plugin {
     async transform(code, id) {
       if (!ctx) return null;
       const key = cleanId(id);
+      const partId = modulePartId(id);
       const request = {};
-      latestModuleTransforms.set(key, request);
+      latestModuleTransforms.set(partId, request);
       if (!ctx.filter(code, id)) {
-        latestModuleTransforms.delete(key);
-        if (modules.delete(key)) bump();
+        latestModuleTransforms.delete(partId);
+        if (deleteModulePart(key, partId)) bump();
         return null;
       }
       try {
@@ -185,15 +211,19 @@ export function pluginInspector(): Plugin {
         // Mirror the engine's extraction: strip `@teacss-skip` regions so the
         // inspector counts the same tokens the real stylesheet contains.
         const tokens = (await ctx.generator.applyExtractors(code.replace(SKIP_COMMENT_RE, ""), id, new Set<string>())) as Set<string>;
-        if (latestModuleTransforms.get(key) !== request) return null;
-        // Store under a query-free key (dedupes HMR `?v=` variants); drop the module
-        // when it no longer uses any token so the sidebar/overview don't go stale.
-        if (tokens.size) modules.set(key, { code, tokens });
-        else modules.delete(key);
-        bump();
+        if (latestModuleTransforms.get(partId) !== request) return null;
+        // Aggregate semantic query submodules under a single source-file entry.
+        // An empty part removes only its own contribution, not sibling parts.
+        if (tokens.size) {
+          let parts = moduleParts.get(key);
+          if (!parts) moduleParts.set(key, (parts = new Map()));
+          parts.set(partId, { code, tokens });
+          rebuildModule(key);
+          bump();
+        } else if (deleteModulePart(key, partId)) bump();
         return null;
       } finally {
-        if (latestModuleTransforms.get(key) === request) latestModuleTransforms.delete(key);
+        if (latestModuleTransforms.get(partId) === request) latestModuleTransforms.delete(partId);
       }
     },
 
@@ -203,8 +233,18 @@ export function pluginInspector(): Plugin {
       // Evict deleted/renamed files so they leave the sidebar and overview.
       server.watcher.on("unlink", (file) => {
         const key = cleanId(file);
-        latestModuleTransforms.delete(key);
-        if (modules.delete(key)) bump();
+        const partId = modulePartId(file);
+        if (partId !== key) {
+          latestModuleTransforms.delete(partId);
+          if (deleteModulePart(key, partId)) bump();
+          return;
+        }
+        for (const pendingId of latestModuleTransforms.keys()) {
+          if (cleanId(pendingId) === key) latestModuleTransforms.delete(pendingId);
+        }
+        const changed = moduleParts.delete(key) || modules.delete(key);
+        modules.delete(key);
+        if (changed) bump();
       });
       const clientDir = fileURLToPath(new URL("./client", import.meta.url));
       server.middlewares.use(`/${CLIENT_BASE}`, sirv(clientDir, { single: true, dev: true }));
