@@ -79,8 +79,18 @@ function copyCountableSet<T>(input: CountableSet<T>): CountableSet<T> {
   return copied;
 }
 
-function sameStringifiedUtilBodies<Theme extends object>(left: readonly StringifiedUtil<Theme>[], right: readonly StringifiedUtil<Theme>[]) {
-  return left.length === right.length && left.every((item, index) => item[2] === right[index][2]);
+function normalizedSelector(selector: string | undefined, raw: string) {
+  return selector?.replaceAll(toEscapedSelector(raw), "&");
+}
+
+function sameStringifiedUtils<Theme extends object>(left: readonly StringifiedUtil<Theme>[], leftRaw: string, right: readonly StringifiedUtil<Theme>[], rightRaw: string) {
+  return (
+    left.length === right.length &&
+    left.every((item, index) => {
+      const other = right[index];
+      return item[2] === other[2] && normalizedSelector(item[1], leftRaw) === normalizedSelector(other[1], rightRaw) && item[3] === other[3] && item[4]?.layer === other[4]?.layer && item[4]?.sort === other[4]?.sort && item[6] === other[6];
+    })
+  );
 }
 
 /**
@@ -262,7 +272,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
 
     const names = new Set<string>([raw]);
     for (const [name, utils] of this.cache.entries()) {
-      if (utils && !name.endsWith(" -") && sameStringifiedUtilBodies(utils, target)) names.add(name);
+      if (utils && !name.endsWith(" -") && sameStringifiedUtils(utils, name, target, raw)) names.add(name);
     }
     return [...names];
   }

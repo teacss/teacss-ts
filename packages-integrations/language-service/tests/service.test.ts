@@ -326,6 +326,18 @@ it("applies strict annotation matching to references", async () => {
   expect(references?.map((reference) => doc.offsetAt(reference.range.start))).toEqual([annotatedStart]);
 });
 
+it("does not treat conditioned tokens as equivalent references", async () => {
+  const { root, service } = await createWorkspace();
+  const code = '<div className="text-color:red text-color:red@hover text-color:red" />;\n';
+  const doc = makeDoc(root, code);
+  const first = code.indexOf("text-color:red");
+  const last = code.lastIndexOf("text-color:red");
+
+  const references = await service.getReferences(doc, doc.positionAt(first + 1));
+
+  expect(references?.map((reference) => doc.offsetAt(reference.range.start))).toEqual([first, last]);
+});
+
 it("refreshes autocomplete when the live match type changes", async () => {
   const settings: ServerSettings = { ...defaultSettings, autocompleteMatchType: "prefix" };
   const { root, service } = await createWorkspace(settings);

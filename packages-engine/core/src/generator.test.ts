@@ -9,9 +9,18 @@ test("reports cached equivalent tokens without exposing parse cache tuples", asy
       ["alias-b", { color: "red" }],
       ["other", { color: "blue" }],
     ],
+    variants: [
+      (matcher) =>
+        matcher.startsWith("hover:")
+          ? {
+              matcher: matcher.slice("hover:".length),
+              selector: (selector) => `${selector}:hover`,
+            }
+          : undefined,
+    ],
   });
 
-  await generator.generate(["alias-a", "alias-b", "other"], { preflights: false });
+  await generator.generate(["alias-a", "alias-b", "other", "hover:alias-a"], { preflights: false });
   await generator.parseToken("alias-a", "-");
 
   expect(generator.getCachedEquivalentTokens("alias-a").sort()).toEqual(["alias-a", "alias-b"]);
