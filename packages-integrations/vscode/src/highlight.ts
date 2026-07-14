@@ -35,12 +35,19 @@ interface SemanticTokensResult {
 
 interface DocumentTokenCacheEntry {
   version: number;
+  request: number;
   result: SemanticTokensResult;
 }
 
 interface DocumentTokenRequest {
   version: number;
-  promise: Promise<SemanticTokensResult>;
+  request: number;
+  promise: Promise<DocumentTokenResponse>;
+}
+
+interface DocumentTokenResponse {
+  request: number;
+  result: SemanticTokensResult;
 }
 
 interface SyntaxHighlightTimings {
@@ -223,38 +230,61 @@ export function activateSyntaxHighlightDecorations(context: ExtensionContext, cl
   const timers = new Map<string, ReturnType<typeof setTimeout>>();
   const documentTokens = new Map<string, DocumentTokenCacheEntry>();
   const inFlightDocumentTokens = new Map<string, DocumentTokenRequest>();
+  const latestDocumentRequests = new Map<string, number>();
   const appliedDecorationKeys = new Map<TextEditor, Set<PaletteKey>>();
   let decorationTypes = createDecorationTypes(activePalette());
+  let nextDocumentRequest = 0;
+  let disposed = false;
 
   const clearDocument = (document: TextDocument) => {
     const uri = document.uri.toString();
+    clearTimeout(timers.get(uri));
+    timers.delete(uri);
     documentTokens.delete(uri);
     inFlightDocumentTokens.delete(uri);
+    latestDocumentRequests.delete(uri);
   };
 
-  const requestDocumentTokens = (document: TextDocument) => {
+  const clearAllDocuments = () => {
+    for (const timer of timers.values()) clearTimeout(timer);
+    timers.clear();
+    documentTokens.clear();
+    inFlightDocumentTokens.clear();
+    latestDocumentRequests.clear();
+  };
+
+  const requestDocumentTokens = (document: TextDocument): DocumentTokenRequest => {
     const uri = document.uri.toString();
     const version = document.version;
     const cached = documentTokens.get(uri);
-    if (cached?.version === version) return Promise.resolve(cached.result);
+    if (cached?.version === version) {
+      return {
+        version,
+        request: cached.request,
+        promise: Promise.resolve({ request: cached.request, result: cached.result }),
+      };
+    }
 
     const pending = inFlightDocumentTokens.get(uri);
-    if (pending?.version === version) return pending.promise;
+    if (pending?.version === version) return pending;
 
+    const request = ++nextDocumentRequest;
+    latestDocumentRequests.set(uri, request);
     const promise = client
       .sendRequest<SemanticTokensResult>("textDocument/semanticTokens/full", {
         textDocument: { uri },
       })
       .then((result) => {
-        if (document.version === version) documentTokens.set(uri, { version, result });
-        return result;
+        if (!disposed && latestDocumentRequests.get(uri) === request && document.version === version) documentTokens.set(uri, { version, request, result });
+        return { request, result };
       })
       .finally(() => {
-        if (inFlightDocumentTokens.get(uri)?.version === version) inFlightDocumentTokens.delete(uri);
+        if (inFlightDocumentTokens.get(uri)?.request === request) inFlightDocumentTokens.delete(uri);
       });
 
-    inFlightDocumentTokens.set(uri, { version, promise });
-    return promise;
+    const tokenRequest = { version, request, promise };
+    inFlightDocumentTokens.set(uri, tokenRequest);
+    return tokenRequest;
   };
 
   const updateDocument = async (document: TextDocument) => {
@@ -268,11 +298,14 @@ export function activateSyntaxHighlightDecorations(context: ExtensionContext, cl
     }
 
     const version = document.version;
+    const uri = document.uri.toString();
+    const tokenRequest = requestDocumentTokens(document);
     try {
-      const result = await requestDocumentTokens(document);
-      if (document.version !== version) return;
-      for (const editor of editors) applySemanticTokens(editor, result, decorationTypes, appliedDecorationKeys);
+      const response = await tokenRequest.promise;
+      if (disposed || document.version !== version || latestDocumentRequests.get(uri) !== response.request) return;
+      for (const editor of editors) applySemanticTokens(editor, response.result, decorationTypes, appliedDecorationKeys);
     } catch {
+      if (disposed || document.version !== version || latestDocumentRequests.get(uri) !== tokenRequest.request) return;
       clearDocument(document);
       for (const editor of editors) clearEditor(editor, decorationTypes, appliedDecorationKeys);
     }
@@ -291,14 +324,15 @@ export function activateSyntaxHighlightDecorations(context: ExtensionContext, cl
   };
 
   const updateVisibleEditors = () => {
+    const visibleEditors = new Set(window.visibleTextEditors);
+    for (const editor of appliedDecorationKeys.keys()) {
+      if (!visibleEditors.has(editor)) appliedDecorationKeys.delete(editor);
+    }
     for (const editor of window.visibleTextEditors) scheduleDocument(editor.document);
   };
 
   const refreshVisibleEditors = (clearCache = false) => {
-    if (clearCache) {
-      documentTokens.clear();
-      inFlightDocumentTokens.clear();
-    }
+    if (clearCache) clearAllDocuments();
     updateVisibleEditors();
   };
 
@@ -313,10 +347,10 @@ export function activateSyntaxHighlightDecorations(context: ExtensionContext, cl
       clearDocument(event.document);
       scheduleDocument(event.document);
     }),
+    workspace.onDidCloseTextDocument(clearDocument),
     workspace.onDidChangeConfiguration((event) => {
       if (event.affectsConfiguration("teacss")) {
-        documentTokens.clear();
-        inFlightDocumentTokens.clear();
+        clearAllDocuments();
         updateVisibleEditors();
       }
     }),
@@ -325,16 +359,12 @@ export function activateSyntaxHighlightDecorations(context: ExtensionContext, cl
   updateVisibleEditors();
   const initialRefresh = setTimeout(() => refreshVisibleEditors(true), syntaxHighlightTimings.initialRefreshMs);
 
-  let disposed = false;
   const disposable = {
     dispose() {
       if (disposed) return;
       disposed = true;
       clearTimeout(initialRefresh);
-      for (const timer of timers.values()) clearTimeout(timer);
-      timers.clear();
-      documentTokens.clear();
-      inFlightDocumentTokens.clear();
+      clearAllDocuments();
       appliedDecorationKeys.clear();
       for (const subscription of subscriptions) subscription.dispose();
       disposeDecorationTypes(decorationTypes);

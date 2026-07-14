@@ -11,6 +11,17 @@ let decorationTypes = 0;
 let decorationApplications = 0;
 let semanticRequests = 0;
 let semanticResponses = [{ data: [] as number[] }];
+let configurationHandler: ((event: { affectsConfiguration(section: string): boolean }) => void) | undefined;
+
+function deferred<T>() {
+  let resolve!: (value: T) => void;
+  let reject!: (reason?: unknown) => void;
+  const promise = new Promise<T>((resolvePromise, rejectPromise) => {
+    resolve = resolvePromise;
+    reject = rejectPromise;
+  });
+  return { promise, resolve, reject };
+}
 
 async function waitFor(predicate: () => boolean, timeoutMs = 750) {
   const startedAt = Date.now();
@@ -61,7 +72,15 @@ mock.module("vscode", () => ({
   },
   workspace: {
     getConfiguration: () => ({ get: (_key: string, fallback: unknown) => fallback }),
-    onDidChangeConfiguration: () => ({ dispose() {} }),
+    onDidChangeConfiguration: (handler: typeof configurationHandler) => {
+      configurationHandler = handler;
+      return {
+        dispose() {
+          if (configurationHandler === handler) configurationHandler = undefined;
+        },
+      };
+    },
+    onDidCloseTextDocument: () => ({ dispose() {} }),
     onDidChangeTextDocument: () => ({ dispose() {} }),
     workspaceFolders: [],
   },
@@ -150,4 +169,64 @@ it("maps condition and combinator operators to distinct TeaCSS palette scopes", 
 
   expect(__getPaletteKeyForTest("operator", (1 << 9) | (1 << 10))).toBe("operator.condition.teacss");
   expect(__getPaletteKeyForTest("operator", (1 << 6) | (1 << 10))).toBe("operator.combinator.teacss");
+});
+
+it("does not apply stale semantic tokens after a configuration refresh", async () => {
+  const { __setSyntaxHighlightTimingsForTest, activateSyntaxHighlightDecorations } = await import("./highlight");
+  const firstResponse = deferred<{ data: number[] }>();
+  const thirdResponse = deferred<{ data: number[] }>();
+  const appliedColors: string[] = [];
+  const clearedColors: string[] = [];
+  let requests = 0;
+  const document = {
+    languageId: "typescriptreact",
+    uri: { scheme: "file", toString: () => "file:///demo/Stale.tsx" },
+    version: 1,
+  };
+  visibleTextEditors.length = 0;
+  visibleTextEditors.push({
+    document,
+    setDecorations(type: { color: string }, ranges: Range[]) {
+      if (ranges.length) appliedColors.push(type.color);
+      else clearedColors.push(type.color);
+    },
+  });
+  const client = {
+    sendRequest() {
+      requests++;
+      if (requests === 1) return firstResponse.promise;
+      if (requests === 3) return thirdResponse.promise;
+      return Promise.resolve({ data: [0, 0, 1, 2, 1 << 10] });
+    },
+  };
+  const subscriptions: Array<{ dispose(): void }> = [];
+
+  __setSyntaxHighlightTimingsForTest({ debounceMs: 0, initialRefreshMs: 60_000 });
+  const disposable = activateSyntaxHighlightDecorations({ subscriptions } as any, client as any);
+  try {
+    await waitFor(() => requests === 1);
+    configurationHandler?.({ affectsConfiguration: (section) => section === "teacss" });
+    await waitFor(() => requests === 2 && appliedColors.length === 1);
+
+    firstResponse.resolve({ data: [0, 0, 1, 0, 1 << 10] });
+    await firstResponse.promise;
+    await new Promise((resolve) => setTimeout(resolve, 20));
+
+    expect(appliedColors).toEqual(["#D2A3FF"]);
+
+    configurationHandler?.({ affectsConfiguration: (section) => section === "teacss" });
+    await waitFor(() => requests === 3);
+    configurationHandler?.({ affectsConfiguration: (section) => section === "teacss" });
+    await waitFor(() => requests === 4 && appliedColors.length === 2);
+
+    thirdResponse.reject(new Error("stale request failed"));
+    await thirdResponse.promise.catch(() => {});
+    await new Promise((resolve) => setTimeout(resolve, 20));
+
+    expect(clearedColors).toEqual([]);
+  } finally {
+    disposable.dispose();
+    __setSyntaxHighlightTimingsForTest({ debounceMs: 120, initialRefreshMs: 2500 });
+    visibleTextEditors.length = 0;
+  }
 });
