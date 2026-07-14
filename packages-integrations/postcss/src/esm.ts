@@ -1,5 +1,6 @@
 // ESM-entry, lazy loaded the actual the plugin entry.
 
+import type { Stats } from "node:fs";
 import { readFile, stat } from "node:fs/promises";
 import { normalize } from "node:path";
 import process from "node:process";
@@ -15,6 +16,10 @@ import { parseApply } from "./apply";
 import { parseScreen } from "./screen";
 import { parseTheme } from "./theme";
 import type { TeacssPostcssPluginOptions } from "./types";
+
+function fileSignature({ mtimeMs, ctimeMs, size, ino }: Stats) {
+  return `${mtimeMs}:${ctimeMs}:${size}:${ino}`;
+}
 
 export function createPlugin(options: TeacssPostcssPluginOptions) {
   const { cwd = process.cwd(), configOrPath } = options;
@@ -33,8 +38,8 @@ export function createPlugin(options: TeacssPostcssPluginOptions) {
     options.directiveMap || {},
   );
 
-  const fileMap = new Map();
-  const fileClassMap = new Map();
+  const fileMap = new Map<string, string>();
+  const fileClassMap = new Map<string, Set<string>>();
   const loadConfig = createRecoveryConfigLoader();
   let config: ReturnType<typeof loadConfig> | undefined;
 
@@ -47,7 +52,7 @@ export function createPlugin(options: TeacssPostcssPluginOptions) {
   };
 
   let generator: TeacssGenerator;
-  let last_config_mtime = 0;
+  let lastConfigSignature = "";
   const directiveNames = new Set(Object.values(directiveMap));
 
   return async function plugin(root: Root, result: Result) {
@@ -83,16 +88,16 @@ export function createPlugin(options: TeacssPostcssPluginOptions) {
       const cfg = await getConfig();
       if (!generator) {
         generator = await createGenerator(cfg.config);
-        if (cfg.sources.length) last_config_mtime = (await stat(cfg.sources[0])).mtimeMs;
+        if (cfg.sources.length) lastConfigSignature = fileSignature(await stat(cfg.sources[0]));
       } else if (cfg.sources.length) {
-        const config_mtime = (await stat(cfg.sources[0])).mtimeMs;
-        if (config_mtime > last_config_mtime) {
+        const configSignature = fileSignature(await stat(cfg.sources[0]));
+        if (configSignature !== lastConfigSignature) {
           const nextConfig = await loadConfig(cwd, configOrPath);
           config = Promise.resolve(nextConfig);
           generator = await createGenerator(nextConfig.config);
           fileMap.clear();
           fileClassMap.clear();
-          last_config_mtime = config_mtime;
+          lastConfigSignature = configSignature;
         }
       }
     } catch (error) {
@@ -152,11 +157,9 @@ export function createPlugin(options: TeacssPostcssPluginOptions) {
             parent: from,
           });
 
-          const { mtimeMs } = await stat(file);
+          const signature = fileSignature(await stat(file));
 
-          if (fileMap.has(file) && mtimeMs <= fileMap.get(file)) return;
-
-          fileMap.set(file, mtimeMs);
+          if (fileMap.get(file) === signature) return;
 
           const content = await readFile(file, "utf8");
           const { matched } = await generator.generate(content, {
@@ -164,6 +167,7 @@ export function createPlugin(options: TeacssPostcssPluginOptions) {
           });
 
           fileClassMap.set(file, matched);
+          fileMap.set(file, signature);
         }),
       );
       await Promise.all(promises);

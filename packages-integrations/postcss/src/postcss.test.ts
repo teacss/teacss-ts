@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from "bun:test";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, rmSync, statSync, utimesSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { createGenerator } from "@teacss/core";
@@ -160,6 +160,30 @@ it("drops utilities from source files that disappear between entry builds", asyn
   expect(second.css).not.toContain(".p\\:8");
 });
 
+it("rescans a changed source file with an older timestamp", async () => {
+  const dir = repoTempDir("postcss-source-replace-");
+  const source = join(dir, "content.html");
+  writeFileSync(source, '<div class="p:8"></div>\n');
+  const processor = postcss([
+    pluginTeacss({
+      cwd: dir,
+      configOrPath: { presets: [presetStandard()], content: { filesystem: ["*.html"] } } as any,
+    }),
+  ]);
+
+  const first = await processor.process("@teacss;", { from: join(dir, "input.css") });
+  expect(first.css).toContain(".p\\:8");
+
+  const initialMtime = statSync(source).mtimeMs;
+  writeFileSync(source, '<div class="m:4"></div>\n');
+  const olderTime = (initialMtime - 1000) / 1000;
+  utimesSync(source, olderTime, olderTime);
+
+  const second = await processor.process("@teacss;", { from: join(dir, "input.css") });
+  expect(second.css).toContain(".m\\:4");
+  expect(second.css).not.toContain(".p\\:8");
+});
+
 it("isolates utility collection across concurrent transforms", async () => {
   const processor = postcss([
     pluginTeacss({
@@ -207,7 +231,7 @@ it("extracts utilities from string PostCSS content entries", async () => {
   expect(result.css).not.toContain("@teacss");
 });
 
-it("reloads changed CSS entry config using the original cwd and config path", async () => {
+it("reloads a changed CSS entry config with an older timestamp", async () => {
   const dir = repoTempDir("postcss-reload-");
   const entry = join(dir, "index.css");
   writeFileSync(join(dir, "content.html"), '<div class="bg-color:brand-500"></div>\n');
@@ -218,8 +242,10 @@ it("reloads changed CSS entry config using the original cwd and config path", as
   const first = await processor.process("@teacss;", { from });
   expect(first.css).toContain("#111111");
 
-  await new Promise((resolve) => setTimeout(resolve, 10));
+  const initialMtime = statSync(entry).mtimeMs;
   writeFileSync(entry, '@preset "@teacss/preset-standard";\n@source "./content.html";\n@custom { --color-brand-500: #222222 }\n@teacss;\n');
+  const olderTime = (initialMtime - 1000) / 1000;
+  utimesSync(entry, olderTime, olderTime);
 
   const second = await processor.process("@teacss;", { from });
   expect(second.css).toContain("#222222");
