@@ -162,17 +162,17 @@ function shadowValueReferenceRow(property: string, value: string, css: string, g
 
 function shadowValueAdditionalRows(property: string): GeneratedGuidanceRow[] {
   if (property === "shadow") {
-    return [shadowValueReferenceRow(property, "1x/20", `--T-shadow:${outerShadow1xCss};${composedBoxShadowCss}--T-shadow-color:color-mix(in oklab, #000 20%, transparent);`, "Uses the 1x theme shadow with its default black color reduced to 20% opacity.")];
+    return [shadowValueReferenceRow(property, "1x/20", `--T-shadow:${outerShadow1xCss};${composedBoxShadowCss}--T-shadow-color:color-mix(in oklab, #000 20%, transparent);`, "Applies the TeaCSS 20% opacity mix to the default color of the 1x theme shadow.")];
   }
 
   if (property === "inset-shadow") {
-    return [shadowValueReferenceRow(property, "1x/20", `--T-inset-shadow:${insetShadow1xCss};${composedBoxShadowCss}--T-inset-shadow-color:color-mix(in oklab, #000 20%, transparent);`, "Uses the 1x inset theme shadow with its default black color reduced to 20% opacity.")];
+    return [shadowValueReferenceRow(property, "1x/20", `--T-inset-shadow:${insetShadow1xCss};${composedBoxShadowCss}--T-inset-shadow-color:color-mix(in oklab, #000 20%, transparent);`, "Applies the TeaCSS 20% opacity mix to the default color of the 1x inset theme shadow.")];
   }
 
   if (property === "text-shadow") {
     return [
       shadowValueReferenceRow(property, "[0_1px_2px_3px_red_inset]", "text-shadow:0 1px 2px 3px red inset;", "Uses the current spread distance and inset text-shadow form."),
-      shadowValueReferenceRow(property, "2x/30", `text-shadow:${textShadow2xCss};--T-text-shadow-color:color-mix(in oklab, #000 30%, transparent);`, "Uses the 2x text-shadow theme token with its default black color reduced to 30% opacity."),
+      shadowValueReferenceRow(property, "2x/30", `text-shadow:${textShadow2xCss};--T-text-shadow-color:color-mix(in oklab, #000 30%, transparent);`, "Applies the TeaCSS 30% opacity mix to the default color of the 2x text-shadow theme token."),
     ];
   }
 
@@ -277,7 +277,7 @@ function shadowGuidance(property: string, value: string) {
     if (value.startsWith("[")) return "Uses a complete arbitrary outer-shadow layer instead of a theme step.";
     if (value.startsWith("$")) return "Reads a complete outer-shadow layer from a CSS variable instead of a theme step.";
     const opacity = value.match(/^([1-9]x)\/(\d{1,3})$/);
-    if (opacity) return `Uses elevation step ${opacity[1]} with its default black color reduced to ${opacity[2]}% opacity.`;
+    if (opacity) return `Applies the TeaCSS ${opacity[2]}% opacity mix to the default color of elevation step ${opacity[1]}.`;
     return value === "6x" ? "Uses elevation step 6x, the strongest generated outer shadow." : `Uses elevation step ${value} for an outer shadow.`;
   }
   if (property === "inset-shadow") {
@@ -286,7 +286,7 @@ function shadowGuidance(property: string, value: string) {
     if (value.startsWith("[")) return "Uses a complete arbitrary inset-shadow layer instead of a theme step.";
     if (value.startsWith("$")) return "Reads a complete inset-shadow layer from a CSS variable instead of a theme step.";
     const opacity = value.match(/^([1-9]x)\/(\d{1,3})$/);
-    if (opacity) return `Uses inset shadow step ${opacity[1]} with its default black color reduced to ${opacity[2]}% opacity.`;
+    if (opacity) return `Applies the TeaCSS ${opacity[2]}% opacity mix to the default color of inset shadow step ${opacity[1]}.`;
     return `Uses inset shadow step ${value}, casting shade inside the box edge.`;
   }
   if (property === "text-shadow") {
@@ -295,7 +295,7 @@ function shadowGuidance(property: string, value: string) {
     if (value.startsWith("[")) return "Uses a complete arbitrary text-shadow layer instead of a theme step.";
     if (value.startsWith("$")) return "Reads a complete text-shadow layer from a CSS variable instead of a theme step.";
     const opacity = value.match(/^([1-9]x)\/(\d{1,3})$/);
-    if (opacity) return `Uses text shadow step ${opacity[1]} with its default black color reduced to ${opacity[2]}% opacity.`;
+    if (opacity) return `Applies the TeaCSS ${opacity[2]}% opacity mix to the default color of text shadow step ${opacity[1]}.`;
     return `Uses text shadow step ${value}, casting shade behind glyphs.`;
   }
   if (property === "shadow-outline-width") {
@@ -309,9 +309,8 @@ function shadowGuidance(property: string, value: string) {
     return `Draws an inside shadow outline ${value}px wide.`;
   }
   if (property === "shadow-outline-offset") {
-    if (value === "px") return "Creates a 1px gap between the box and the shadow outline.";
     if (value === "0") return "Removes the gap between the box and the shadow outline.";
-    return `Creates a ${value}px gap between the box and the shadow outline.`;
+    return `Sets the gap between the box and the shadow outline to ${value}px.`;
   }
   return `Sets ${property} to ${value}.`;
 }

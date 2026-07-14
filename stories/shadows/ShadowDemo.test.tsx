@@ -1,7 +1,7 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
 import { w3cPropertyCoverageGroups } from "../concept/w3cPropertyCoverage";
-import { InsetShadowDemo, ShadowColorDemo, ShadowDemo, ShadowOutlineWidthDemo, TextShadowDemo } from "./ShadowDemo";
+import { InsetShadowDemo, ShadowColorDemo, ShadowDemo, ShadowOutlineOffsetDemo, ShadowOutlineWidthDemo, TextShadowDemo } from "./ShadowDemo";
 
 function referenceGroup(html: string, group: string, attribute = "data-reference-group") {
   const start = html.indexOf(`${attribute}="${group}"`);
@@ -125,15 +125,22 @@ describe("shadow story presentation", () => {
 
     expect(boxHtml.includes("Uses a complete arbitrary outer-shadow layer instead of a theme step.")).toEqual(true);
     expect(boxHtml.includes("Reads a complete outer-shadow layer from a CSS variable instead of a theme step.")).toEqual(true);
-    expect(boxHtml.includes("Uses the 1x theme shadow with its default black color reduced to 20% opacity.")).toEqual(true);
+    expect(boxHtml.includes("Applies the TeaCSS 20% opacity mix to the default color of the 1x theme shadow.")).toEqual(true);
     expect(boxHtml.includes("Uses elevation step [0_6px_18px_#0003")).toEqual(false);
     expect(boxHtml.includes("Uses elevation step $shadow")).toEqual(false);
     expect(insetHtml.includes("Uses a complete arbitrary inset-shadow layer instead of a theme step.")).toEqual(true);
     expect(insetHtml.includes("Reads a complete inset-shadow layer from a CSS variable instead of a theme step.")).toEqual(true);
-    expect(insetHtml.includes("Uses the 1x inset theme shadow with its default black color reduced to 20% opacity.")).toEqual(true);
+    expect(insetHtml.includes("Applies the TeaCSS 20% opacity mix to the default color of the 1x inset theme shadow.")).toEqual(true);
     expect(textHtml.includes("Uses a complete arbitrary text-shadow layer instead of a theme step.")).toEqual(true);
     expect(textHtml.includes("Reads a complete text-shadow layer from a CSS variable instead of a theme step.")).toEqual(true);
-    expect(textHtml.includes("Uses the 2x text-shadow theme token with its default black color reduced to 30% opacity.")).toEqual(true);
+    expect(textHtml.includes("Applies the TeaCSS 30% opacity mix to the default color of the 2x text-shadow theme token.")).toEqual(true);
+  });
+
+  it("describes multi-pixel shadow outline offsets without an incorrect article", () => {
+    const html = renderToStaticMarkup(<ShadowOutlineOffsetDemo />);
+
+    expect(html.includes("Sets the gap between the box and the shadow outline to 8px.")).toEqual(true);
+    expect(html.includes("Creates a 8px gap")).toEqual(false);
   });
 
   it("marks the current text-shadow spread and inset form as browser-gated", () => {

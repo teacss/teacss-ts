@@ -73,6 +73,44 @@ describe("shadow: (outer-shadow value prefix) — themed key resolves locally so
     expect(trailingInset.getLayer("utilities")).toEqual(`.shadow\\:trailingInset{--T-shadow:0 1px 2px var(--T-shadow-color, red) inset;${BOX}}`);
     expect(variableLength.getLayer("utilities")).toEqual(`.shadow\\:variableLength{--T-shadow:var(--shadow-x) 0 2px var(--T-shadow-color, red);${BOX}}`);
   });
+
+  it("keeps CSS-wide keywords reserved when custom theme keys collide", async () => {
+    const generator = await createGenerator({
+      presets: [presetStandard()],
+      theme: {
+        shadow: { inherit: ["0 1px 2px red"] },
+        insetShadow: { initial: ["inset 0 1px 2px red"] },
+        textShadow: { unset: ["0 1px 2px red"] },
+      },
+    });
+    const shadow = await generator.generate("shadow:inherit", { minify: true, preflights: false });
+    const inset = await generator.generate("inset-shadow:initial", { minify: true, preflights: false });
+    const text = await generator.generate("text-shadow:unset", { minify: true, preflights: false });
+
+    expect(shadow.getLayer("utilities")).toEqual(".shadow\\:inherit{box-shadow:inherit;}");
+    expect(inset.getLayer("utilities")).toEqual(".inset-shadow\\:initial{box-shadow:initial;}");
+    expect(text.getLayer("utilities")).toEqual(".text-shadow\\:unset{text-shadow:unset;}");
+  });
+
+  it("preserves a custom theme step's default color in opacity modifiers", async () => {
+    const generator = await createGenerator({
+      presets: [presetStandard()],
+      theme: {
+        shadow: { warm: ["0 1px 2px red"], warmAlpha: ["0 1px 2px #f008"] },
+        insetShadow: { warm: ["inset 0 1px 2px red"] },
+        textShadow: { warm: ["0 1px 2px red"] },
+      },
+    });
+    const shadow = await generator.generate("shadow:warm/20", { minify: true, preflights: false });
+    const shadowWithAlpha = await generator.generate("shadow:warmAlpha/20", { minify: true, preflights: false });
+    const inset = await generator.generate("inset-shadow:warm/20", { minify: true, preflights: false });
+    const text = await generator.generate("text-shadow:warm/20", { minify: true, preflights: false });
+
+    expect(shadow.getLayer("utilities")).toEqual(`.shadow\\:warm\\/20{--T-shadow:0 1px 2px var(--T-shadow-color, red);${BOX}--T-shadow-color:color-mix(in oklab, red 20%, transparent);}`);
+    expect(shadowWithAlpha.getLayer("utilities")).toEqual(`.shadow\\:warmAlpha\\/20{--T-shadow:0 1px 2px var(--T-shadow-color, #f008);${BOX}--T-shadow-color:color-mix(in oklab, rgb(255 0 0 / 1) 20%, transparent);}`);
+    expect(inset.getLayer("utilities")).toEqual(`.inset-shadow\\:warm\\/20{--T-inset-shadow:inset 0 1px 2px var(--T-inset-shadow-color, red);${BOX}--T-inset-shadow-color:color-mix(in oklab, red 20%, transparent);}`);
+    expect(text.getLayer("utilities")).toEqual(".text-shadow\\:warm\\/20{text-shadow:0 1px 2px var(--T-text-shadow-color, red);--T-text-shadow-color:color-mix(in oklab, red 20%, transparent);}");
+  });
 });
 
 describe("shadow-color: (color escape)", () => {
@@ -310,7 +348,7 @@ describe("box-shadow composition — layers stack, no overwrite", () => {
   );
 });
 
-describe("shadow/shadow-outline color vars are @property inherits:false (no bleed to children)", () => {
+describe("shadow composition vars are @property inherits:false (no bleed to children)", () => {
   it("registers --T-shadow-color / --T-inset-shadow-color / --T-text-shadow-color / --T-shadow-outline-color with inherits:false", async () => {
     const shadow = (await tester.properties("shadow:2x")) ?? "";
     const inset = (await tester.properties("inset-shadow:2x")) ?? "";
@@ -322,5 +360,17 @@ describe("shadow/shadow-outline color vars are @property inherits:false (no blee
     expect(text).toContain('@property --T-text-shadow-color{syntax:"*";inherits:false;}');
     expect(shadowOutline).toContain('@property --T-shadow-outline-color{syntax:"*";inherits:false;}');
     expect(insetShadowOutline).toContain('@property --T-inset-shadow-outline-color{syntax:"*";inherits:false;}');
+  });
+
+  it("registers composed box-shadow layer vars with inherits:false", async () => {
+    const shadow = (await tester.properties("shadow:2x")) ?? "";
+    const inset = (await tester.properties("inset-shadow:2x")) ?? "";
+    const shadowOutline = (await tester.properties("shadow-outline-width:2")) ?? "";
+    const insetShadowOutline = (await tester.properties("inset-shadow-outline-width:2")) ?? "";
+
+    expect(shadow).toContain('@property --T-shadow{syntax:"*";inherits:false;}');
+    expect(inset).toContain('@property --T-inset-shadow{syntax:"*";inherits:false;}');
+    expect(shadowOutline).toContain('@property --T-shadow-outline-shadow{syntax:"*";inherits:false;}');
+    expect(insetShadowOutline).toContain('@property --T-inset-shadow-outline-shadow{syntax:"*";inherits:false;}');
   });
 });

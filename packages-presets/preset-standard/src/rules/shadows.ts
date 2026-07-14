@@ -1,4 +1,5 @@
 import type { CSSObject, CSSValueInput, DynamicMatcher, Rule, RuleContext } from "@teacss/core";
+import { colorToString, parseCssColor } from "@teacss/rule-helpers";
 import { applyOpacity, colorHandler, defineProperty, h, splitOpacity } from "../helpers";
 import { isCssColorValue } from "../helpers/css-value-syntax";
 import { hasInvalidTextShadowRadius, isNonnegativeLengthValue } from "../helpers/shadow-syntax";
@@ -24,8 +25,13 @@ const BOX_SHADOW = "var(--T-inset-shadow, 0 0 #0000), var(--T-inset-shadow-outli
 
 // outer shadow-outline: an optional offset gap (shadow-outline-offset) then the shadow-outline; width extends past the gap.
 const SHADOW_OUTLINE_OFFSET_SHADOW = "0 0 0 var(--T-shadow-outline-offset-width, 0px) var(--T-shadow-outline-offset-color, #fff)";
-const SHADOW_OUTLINE_PROPS: CSSValueInput[] = [defineProperty("--T-shadow-outline-color"), defineProperty("--T-shadow-outline-offset-width", { syntax: "<length>", initialValue: "0px" }), defineProperty("--T-shadow-outline-offset-color", { syntax: "<color>", initialValue: "#fff" })];
-const INSET_SHADOW_OUTLINE_PROPS: CSSValueInput[] = [defineProperty("--T-inset-shadow-outline-color")];
+const SHADOW_OUTLINE_PROPS: CSSValueInput[] = [
+  defineProperty("--T-shadow-outline-shadow"),
+  defineProperty("--T-shadow-outline-color"),
+  defineProperty("--T-shadow-outline-offset-width", { syntax: "<length>", initialValue: "0px" }),
+  defineProperty("--T-shadow-outline-offset-color", { syntax: "<color>", initialValue: "#fff" }),
+];
+const INSET_SHADOW_OUTLINE_PROPS: CSSValueInput[] = [defineProperty("--T-inset-shadow-outline-shadow"), defineProperty("--T-inset-shadow-outline-color")];
 const cssLengthRe = /^([+-]?(?:\d+|\d*\.\d+)(?:e[+-]?\d+)?)(px|pt|pc|q|r?(?:em|ex|lh|cap|ch|ic)|(?:[sld]?v|cq)(?:[whib]|min|max)|in|cm|mm)?$/i;
 
 function cssPx(value: string): string | number | undefined {
@@ -98,7 +104,7 @@ function isShadowColorComponent(value: string): boolean {
 }
 
 /** Defer a theme layer's optional color to the element where its color utility is defined. */
-function wrapShadowColor(layer: string, colorVar: string): string {
+function shadowComponents(layer: string): { end: number; start: number; value: string }[] {
   const trimmed = layer.trim();
   const components: { end: number; start: number; value: string }[] = [];
   let depth = 0;
@@ -128,7 +134,12 @@ function wrapShadowColor(layer: string, colorVar: string): string {
     }
   }
   if (tokenStart >= 0) components.push({ start: tokenStart, end: trimmed.length, value: trimmed.slice(tokenStart) });
+  return components;
+}
 
+function wrapShadowColor(layer: string, colorVar: string): string {
+  const trimmed = layer.trim();
+  const components = shadowComponents(trimmed);
   const color = components.find((component) => isShadowColorComponent(component.value));
   if (!color && components.some((component) => /^(?:env|var)\(/i.test(component.value))) return trimmed;
   if (!color) return `${trimmed} var(${colorVar}, currentColor)`;
@@ -138,6 +149,20 @@ function wrapShadowColor(layer: string, colorVar: string): string {
 function themedShadowValue(layers: string[] | string, colorVar: string): string {
   const values = typeof layers === "string" ? splitTopLevelCommas(layers) : layers;
   return values.map((layer) => wrapShadowColor(layer, colorVar)).join(",");
+}
+
+function opaqueShadowColor(value: string): string {
+  const parsed = parseCssColor(value);
+  if (parsed == null) return value;
+  if (parsed.type === "rgb" && parsed.components.every((component) => Number(component) === 0)) return "#000";
+  if (parsed.type === "rgb" && parsed.components.every((component) => Number(component) === 255)) return "#fff";
+  return colorToString(parsed, 1);
+}
+
+function themedShadowOpacityColor(layers: string[] | string, opacity: string): string {
+  const values = typeof layers === "string" ? splitTopLevelCommas(layers) : layers;
+  const color = shadowComponents(values[0] ?? "").find((component) => isShadowColorComponent(component.value))?.value ?? "currentColor";
+  return applyOpacity(opaqueShadowColor(color), opacity);
 }
 
 function shadowDeclaration(property: string, layerVar: string | null, value: string | number): CSSObject {
@@ -189,25 +214,27 @@ function shadowOutlineRules(): Rule<Theme>[] {
 // use the explicit `shadow-color:` / `inset-shadow-color:` / `text-shadow-color:` prefixes instead.
 function shadowRule(scaleKey: "shadow" | "insetShadow" | "textShadow", property: string, layerVar: string | null, colorVar: string): DynamicMatcher<Theme> {
   const colorProperty = defineProperty(colorVar);
+  const properties = layerVar == null ? [colorProperty] : [defineProperty(layerVar), colorProperty];
   return ([, value], { theme }: RuleContext<Theme>) => {
     const scale = theme[scaleKey] as Record<string, string[] | string> | undefined;
-    // `shadow:<key>/<NN>` — themed size + opacity modifier: dims the default (black) shadow to NN%.
+    // CSS-wide keywords keep one stable meaning even if a custom theme declares a colliding key.
+    if (h.global(value) != null) return [{ [property]: value }, ...properties];
+    // `shadow:<key>/<NN>` — themed size + opacity modifier: applies TeaCSS opacity mixing to the theme step's default color.
     const opacity = value.match(/^(.+)\/(\d{1,3})$/);
     if (opacity && scale?.[opacity[1]]) {
-      const themed = themedShadowValue(scale[opacity[1]], colorVar);
-      return [{ ...shadowDeclaration(property, layerVar, themed), [colorVar]: applyOpacity("#000", opacity[2]) }, colorProperty];
+      const layers = scale[opacity[1]];
+      const themed = themedShadowValue(layers, colorVar);
+      return [{ ...shadowDeclaration(property, layerVar, themed), [colorVar]: themedShadowOpacityColor(layers, opacity[2]) }, ...properties];
     }
 
-    if (scale?.[value]) return [shadowDeclaration(property, layerVar, themedShadowValue(scale[value], colorVar)), colorProperty];
-    // a CSS-wide keyword applies to the property itself, not through a layer var (var() can't carry `inherit` etc.)
-    if (h.global(value) != null) return [{ [property]: value }, colorProperty];
+    if (scale?.[value]) return [shadowDeclaration(property, layerVar, themedShadowValue(scale[value], colorVar)), ...properties];
 
     const arbitrary = h.bracket.cssvar(value);
     // a bare color no longer dispatches here (v00.01) — use the explicit *-color: prefix.
     if (arbitrary == null) return;
     if (scaleKey === "textShadow" && hasInvalidTextShadowRadius(arbitrary)) return;
     // shadow / inset-shadow reference their color var in the layers — register it (inherits: false) so it doesn't bleed to children.
-    return [shadowDeclaration(property, layerVar, arbitrary), colorProperty];
+    return [shadowDeclaration(property, layerVar, arbitrary), ...properties];
   };
 }
 

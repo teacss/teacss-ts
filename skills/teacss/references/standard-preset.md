@@ -37,6 +37,10 @@ composition variables use the same spelling, including `--T-inset-shadow`,
 `theme.insetShadow` and the `--inset-shadow-*` namespace. The former
 `i-shadow*` and `inset-ring*` spellings are not compatibility aliases.
 
+A shadow theme-step opacity modifier such as `shadow:2x/20` keeps the selected
+step's default color and applies TeaCSS's 20% opacity mix to it. The same
+behavior applies to `inset-shadow:` and `text-shadow:` theme steps.
+
 The box-shadow-based outline component uses only the explicit
 `shadow-outline-width:` and `inset-shadow-outline-width:` forms. Bare
 `shadow-outline` and bare `inset-shadow-outline` are not utilities. Colors remain
