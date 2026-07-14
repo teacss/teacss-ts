@@ -48,6 +48,7 @@ export function pluginTeacss<Theme extends object>(configOrPath?: TeacssVitePlug
   // Keep previously seen sources too, so deletion and recreation still trigger
   // a config reload while Vite is watching.
   const configSources = new Set<string>();
+  const latestTransforms = new Map<string, object>();
 
   function recordConfigSources(root?: string) {
     const activeSources = ctx.getConfigFileList().map(normalizePath);
@@ -145,16 +146,23 @@ export function pluginTeacss<Theme extends object>(configOrPath?: TeacssVitePlug
 
     async transform(code, id) {
       if (id === resolvedEntry) return null;
+      const request = {};
+      latestTransforms.set(id, request);
       // Run the source transformers in enforce order so `pre` transformers
       // (e.g. `transformerCompileClass`, which rewrites `:css: …` before
       // extraction) and `default` ones (e.g. `@apply` in `.css`) both fire. Each
       // phase threads its output forward; a given file is normally changed by at
       // most one phase, so the last phase's sourcemap maps back to the original.
-      const transformed = await applyTransformerPipeline(ctx, code, id);
-      if (ctx.filter(code, id)) {
-        await ctx.extract(transformed?.code ?? code, id);
-      } else if (ctx.modules.has(id)) await ctx.extract("", id);
-      return transformed ?? null;
+      try {
+        const transformed = await applyTransformerPipeline(ctx, code, id);
+        if (latestTransforms.get(id) !== request) return transformed ?? null;
+        if (ctx.filter(code, id)) {
+          await ctx.extract(transformed?.code ?? code, id);
+        } else if (ctx.modules.has(id)) await ctx.extract("", id);
+        return transformed ?? null;
+      } finally {
+        if (latestTransforms.get(id) === request) latestTransforms.delete(id);
+      }
     },
 
     async watchChange(id, change) {
@@ -169,11 +177,13 @@ export function pluginTeacss<Theme extends object>(configOrPath?: TeacssVitePlug
       }
 
       if (change.event === "delete") {
-        const deletedModuleIds = Array.from(ctx.modules.keys()).filter((moduleId) => moduleId === id || moduleId.startsWith(`${id}?`));
-        if (deletedModuleIds.length) {
-          await Promise.all(deletedModuleIds.map((moduleId) => ctx.extract("", moduleId)));
-          changed = true;
+        const deletedModuleIds = new Set([id]);
+        for (const moduleId of [...ctx.modules.keys(), ...latestTransforms.keys()]) {
+          if (moduleId === id || moduleId.startsWith(`${id}?`)) deletedModuleIds.add(moduleId);
         }
+        for (const moduleId of deletedModuleIds) latestTransforms.delete(moduleId);
+        await Promise.all(Array.from(deletedModuleIds, (moduleId) => ctx.extract("", moduleId)));
+        changed = true;
       }
 
       if (changed) invalidateEntry();

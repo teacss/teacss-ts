@@ -99,6 +99,82 @@ it("removes tokens when a served module becomes ignored", async () => {
   expect(css.includes(".p\\:4")).toEqual(false);
 });
 
+it("keeps the latest module when source transforms finish out of order", async () => {
+  let markStarted!: () => void;
+  let release!: () => void;
+  const started = new Promise<void>((resolve) => {
+    markStarted = resolve;
+  });
+  const pending = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  const plugins = pluginTeacss({
+    presets: [presetStandard()],
+    transformers: [
+      {
+        name: "delayed-transformer",
+        async transform(code) {
+          if (!code.original.includes("p:4")) return;
+          markStarted();
+          await pending;
+        },
+      },
+    ],
+  });
+  const main = plugins[0] as any;
+  const id = join(root, "out-of-order.tsx");
+
+  await main.configResolved({ command: "serve", root });
+  const resolved = await main.resolveId("virtual:teacss.css");
+  const stale = main.transform('<div class="p:4"></div>', id);
+  await started;
+
+  await main.transform('<div class="p:2"></div>', id);
+  release();
+  await stale;
+
+  const css = await main.load(resolved);
+  expect(css.includes(".p\\:2")).toEqual(true);
+  expect(css.includes(".p\\:4")).toEqual(false);
+});
+
+it("does not restore an in-flight module after it is deleted", async () => {
+  let markStarted!: () => void;
+  let release!: () => void;
+  const started = new Promise<void>((resolve) => {
+    markStarted = resolve;
+  });
+  const pending = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  const plugins = pluginTeacss({
+    presets: [presetStandard()],
+    transformers: [
+      {
+        name: "delayed-transformer",
+        async transform() {
+          markStarted();
+          await pending;
+        },
+      },
+    ],
+  });
+  const main = plugins[0] as any;
+  const id = join(root, "deleted-in-flight.tsx");
+
+  await main.configResolved({ command: "serve", root });
+  const resolved = await main.resolveId("virtual:teacss.css");
+  const stale = main.transform('<div class="p:4"></div>', id);
+  await started;
+
+  await main.watchChange(id, { event: "delete" });
+  release();
+  await stale;
+
+  const css = await main.load(resolved);
+  expect(css.includes(".p\\:4")).toEqual(false);
+});
+
 it("registers the CSS entry and entry-discovery topology as watched files", async () => {
   const configRoot = configTempDir("config-watch-");
   const entry = join(configRoot, "index.css");
