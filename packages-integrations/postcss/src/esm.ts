@@ -29,14 +29,12 @@ export function createPlugin(options: TeacssPostcssPluginOptions) {
     return { code: content.raw, id: `__postcss_content_${idx}.${extension}` };
   });
 
-  const directiveMap = Object.assign(
-    {
-      apply: "apply",
-      screen: "screen",
-      teacss: "teacss",
-    },
-    options.directiveMap || {},
-  );
+  const directiveMap = {
+    apply: "apply",
+    screen: "screen",
+    teacss: "teacss",
+    ...options.directiveMap,
+  };
 
   const fileMap = new Map<string, string>();
   const fileClassMap = new Map<string, Set<string>>();

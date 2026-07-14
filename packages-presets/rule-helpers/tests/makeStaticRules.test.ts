@@ -17,6 +17,14 @@ describe("propsToValueMap", () => {
     expect(map instanceof Map).toBe(true);
     expect(map.get("a")).toBe("a");
   });
+
+  it("keeps prototype-shaped values as own record keys", () => {
+    const record = propsToValueMap(["__proto__"]) as Record<string, unknown>;
+
+    expect(Object.getPrototypeOf(record)).toEqual(Object.prototype);
+    expect(Object.hasOwn(record, "__proto__")).toEqual(true);
+    expect(Reflect.get(record, "__proto__")).toEqual("__proto__");
+  });
 });
 
 describe("hyphenToSpace", () => {
@@ -71,6 +79,10 @@ describe("makeStaticRules", () => {
   it("maps values via a record and uses an object body as-is", () => {
     expect(makeStaticRules("x", ["a"], { valueMap: { a: "A" } })).toEqual([["x:a", { x: "A" }]]);
     expect(makeStaticRules("x", ["a"], { valueMap: { a: { color: "red" } } })).toEqual([["x:a", { color: "red" }]]);
+  });
+
+  it("does not read inherited value-map properties", () => {
+    expect(makeStaticRules("x", ["toString"], { valueMap: {} })).toEqual([["x:toString", { x: "toString" }]]);
   });
 
   it("maps values via a resolver function", () => {

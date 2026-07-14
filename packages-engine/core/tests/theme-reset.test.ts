@@ -33,3 +33,18 @@ it("mergeDeep $reset: strips the $reset marker recursively from the replacement"
 it("mergeDeep $reset: on the top-level patch replaces the whole object", () => {
   expect(mergeDeep<any>({ a: 1, b: 2 }, { $reset: true, c: 3 } as any)).toEqual({ c: 3 });
 });
+
+it("mergeDeep $reset: ignores an inherited reset marker", () => {
+  const descriptor = Object.getOwnPropertyDescriptor(Object.prototype, "$reset");
+  let result: Record<string, unknown>;
+
+  try {
+    Object.defineProperty(Object.prototype, "$reset", { value: true, configurable: true });
+    result = mergeDeep({ keep: true } as any, { add: true } as any);
+  } finally {
+    if (descriptor) Object.defineProperty(Object.prototype, "$reset", descriptor);
+    else delete (Object.prototype as any).$reset;
+  }
+
+  expect(result!).toEqual({ keep: true, add: true });
+});

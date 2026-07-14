@@ -108,6 +108,17 @@ describe("layers (#17)", () => {
     expect(css.indexOf(".e")).toBeLessThan(css.indexOf(".l"));
   });
 
+  it("supports a custom layer whose name overlaps an Object prototype key", async () => {
+    const gen = await createGenerator({
+      rules: [["special", { color: "red" }, { layer: "toString" }]],
+    });
+
+    const result = await gen.generate(new Set(["special"]), { preflights: false, minify: true });
+
+    expect(result.getLayer("toString")).toContain(".special{color:red;}");
+    expect(result.css).toContain(".special{color:red;}");
+  });
+
   it("!important is preserved in output (preset-independent sanity)", async () => {
     const gen = await createGenerator({
       rules: [["imp", { color: "red !important" }]],

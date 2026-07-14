@@ -36,6 +36,17 @@ it("resolves config from the index.css entry and merges defaults", async () => {
   expect(config.details).toBe(true); // defaults survive the merge
 });
 
+it("does not read inline config fields through an own __proto__ key", async () => {
+  const dir = tempDir();
+  const inline = Object.create(null);
+  Reflect.set(inline, "__proto__", { details: true });
+
+  const result = await loadConfig(dir, inline);
+
+  expect((result.config as any).details).toEqual(undefined);
+  expect(Object.getPrototypeOf(result.config)).toEqual(Object.prototype);
+});
+
 it("discovers src/index.css too; no entry → empty config", async () => {
   const reportWarning = spyOn(consola, "warn").mockImplementation(ignoreLog);
   const withSrc = tempDir();

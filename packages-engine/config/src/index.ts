@@ -70,7 +70,7 @@ export function findEntry(root: string): string | undefined {
  */
 export async function loadConfig<U extends UserConfig>(cwd = process.cwd(), configOrPath: string | U = cwd, _legacySources: LoadConfigSource[] = [], defaults: UserConfigDefaults = {}): Promise<LoadConfigResult<U>> {
   if (typeof configOrPath !== "string") {
-    return { config: Object.assign({}, defaults, configOrPath) as U, sources: [] };
+    return { config: { ...defaults, ...configOrPath } as U, sources: [] };
   }
 
   const target = resolve(cwd, configOrPath);
@@ -79,7 +79,7 @@ export async function loadConfig<U extends UserConfig>(cwd = process.cwd(), conf
   if (!entry) return { config: { ...defaults } as U, sources: [] };
 
   const { config } = await resolveEntryConfig(fs.readFileSync(entry, "utf8"), dirname(entry));
-  const merged = Object.assign({}, defaults, config) as U;
+  const merged = { ...defaults, ...config } as U;
 
   // No implicit default preset: an entry that declares no `@preset` produces no
   // utilities. Honor a caller-supplied default (e.g. the editor's), else prompt

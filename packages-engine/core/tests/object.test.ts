@@ -113,6 +113,10 @@ describe("isObject", () => {
     expect(isObject(0)).toEqual(false);
     expect(isObject(undefined)).toEqual(false);
     expect(isObject("x")).toBe(false);
+    expect(isObject(new Date())).toEqual(false);
+    expect(isObject(/value/)).toEqual(false);
+    expect(isObject(new Map())).toEqual(false);
+    expect(isObject(Object.create(null))).toEqual(true);
   });
 });
 

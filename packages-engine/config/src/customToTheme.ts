@@ -45,6 +45,24 @@ export function buildNamespaces(themeKeys: string[]): Namespace[] {
 
 export type CustomClassification = { ok: true; nsKey: string; twoLevel: boolean; rest: string; colorName?: string; step?: string } | { ok: false; reason: "unknown-prefix" | "illegal-color-step" };
 
+function setOwn(target: Record<string, any>, key: string, value: any): void {
+  Object.defineProperty(target, key, {
+    value,
+    configurable: true,
+    enumerable: true,
+    writable: true,
+  });
+}
+
+function recordAt(target: Record<string, any>, key: string): Record<string, any> {
+  const current = Object.hasOwn(target, key) ? target[key] : undefined;
+  if (current != null && typeof current === "object" && !Array.isArray(current)) return current;
+
+  const record: Record<string, any> = {};
+  setOwn(target, key, record);
+  return record;
+}
+
 /**
  * Classify a `@custom` var name (without the leading `--`) against the namespace
  * table: which theme key it registers into, or why it can't. Shared by the
@@ -92,7 +110,7 @@ export function customToTheme(blocks: EntryCustomBlock[], themeKeys: string[]): 
   const unknown: string[] = [];
 
   for (const block of blocks) {
-    const target = block.mode ? ((theme.modes ??= {})[block.mode] ??= {}) : theme;
+    const target = block.mode ? recordAt(recordAt(theme, "modes"), block.mode) : theme;
 
     for (const { property, value } of block.declarations) {
       const name = property.startsWith("--") ? property.slice(2) : property;
@@ -101,8 +119,9 @@ export function customToTheme(blocks: EntryCustomBlock[], themeKeys: string[]): 
         unknown.push(property);
         continue;
       }
-      if (c.twoLevel) ((target[c.nsKey] ??= {})[c.colorName!] ??= {})[c.step!] = value;
-      else (target[c.nsKey] ??= {})[c.rest || "DEFAULT"] = value;
+      const namespace = recordAt(target, c.nsKey);
+      if (c.twoLevel) setOwn(recordAt(namespace, c.colorName!), c.step!, value);
+      else setOwn(namespace, c.rest || "DEFAULT", value);
     }
   }
 

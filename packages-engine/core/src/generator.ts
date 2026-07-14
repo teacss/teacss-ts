@@ -356,9 +356,10 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     if (this.config !== config) return retry();
 
     const parentOrders = new Map(this.parentOrders);
-    const sortLayers = (layers: string[]) => config.sortLayers(layers.sort((a, b) => (config.layers[a] ?? 0) - (config.layers[b] ?? 0) || a.localeCompare(b)));
+    const layerOrder = (layer: string) => (Object.hasOwn(config.layers, layer) ? (config.layers[layer] ?? 0) : 0);
+    const sortLayers = (layers: string[]) => config.sortLayers(layers.sort((a, b) => layerOrder(a) - layerOrder(b) || a.localeCompare(b)));
     const layers = sortLayers(Array.from(layerSet));
-    const layerCache: Record<string, string> = {};
+    const layerCache: Record<string, string> = Object.create(null);
     const outputCssLayers = config.outputToCssLayers;
     const getLayerAlias = (layer: string) => {
       let alias: string | undefined | null = layer;

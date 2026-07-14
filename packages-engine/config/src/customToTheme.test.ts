@@ -50,6 +50,41 @@ describe("customToTheme — modes", () => {
       modes: { dark: { colors: { slate: { "500": "#94a3b8" } } } },
     });
   });
+
+  test("prototype-shaped mode and color names remain own theme keys", () => {
+    const colorStepDescriptor = Object.getOwnPropertyDescriptor(Object.prototype, "500");
+    const spacingDescriptor = Object.getOwnPropertyDescriptor(Object.prototype, "spacing");
+    let theme: Record<string, any>;
+    let pollutedColorStep = false;
+    let pollutedSpacing = false;
+
+    try {
+      delete (Object.prototype as any)["500"];
+      delete (Object.prototype as any).spacing;
+      theme = customToTheme(
+        [
+          { mode: undefined, declarations: [{ property: "--color-__proto__-500", value: "#123456" }] },
+          { mode: "__proto__", declarations: [{ property: "--spacing", value: "1rem" }] },
+        ],
+        KEYS,
+      ).theme;
+      pollutedColorStep = Object.hasOwn(Object.prototype, "500");
+      pollutedSpacing = Object.hasOwn(Object.prototype, "spacing");
+    } finally {
+      if (colorStepDescriptor) Object.defineProperty(Object.prototype, "500", colorStepDescriptor);
+      else delete (Object.prototype as any)["500"];
+      if (spacingDescriptor) Object.defineProperty(Object.prototype, "spacing", spacingDescriptor);
+      else delete (Object.prototype as any).spacing;
+    }
+
+    expect(pollutedColorStep).toEqual(false);
+    expect(pollutedSpacing).toEqual(false);
+    expect(Object.hasOwn(theme!, "colors")).toEqual(true);
+    expect(Object.hasOwn(theme!.colors, "__proto__")).toEqual(true);
+    expect(Reflect.get(theme!.colors, "__proto__")).toEqual({ "500": "#123456" });
+    expect(Object.hasOwn(theme!.modes, "__proto__")).toEqual(true);
+    expect(Reflect.get(theme!.modes, "__proto__")).toEqual({ spacing: { DEFAULT: "1rem" } });
+  });
 });
 
 describe("customToTheme — unknown / illegal (decision 11)", () => {

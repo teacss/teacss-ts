@@ -72,13 +72,22 @@ export declare class Emitter<Events extends EventsMap = DefaultEvents> {
  */
 export function createNanoEvents<Events extends EventsMap = DefaultEvents>(): Emitter<Events> {
   return {
-    events: {},
+    events: Object.create(null),
     emit(event, ...args) {
-      (this.events[event] || ([] as any)).forEach((i: any) => i(...args));
+      const listeners = Object.hasOwn(this.events, event) && Array.isArray(this.events[event]) ? this.events[event] : [];
+      listeners.forEach((i: any) => i(...args));
     },
     on(event, cb) {
-      (this.events[event] = this.events[event] || ([] as any)).push(cb);
-      return () => (this.events[event] = (this.events[event] || ([] as any)).filter((i: any) => i !== cb));
+      const existing = Object.hasOwn(this.events, event) ? this.events[event] : undefined;
+      const listeners = Array.isArray(existing) ? existing : [];
+      if (!Array.isArray(existing)) {
+        Object.defineProperty(this.events, event, { value: listeners, configurable: true, enumerable: true, writable: true });
+      }
+      listeners.push(cb);
+      return () => {
+        const current = Object.hasOwn(this.events, event) && Array.isArray(this.events[event]) ? this.events[event]! : [];
+        Object.defineProperty(this.events, event, { value: current.filter((i: any) => i !== cb), configurable: true, enumerable: true, writable: true });
+      };
     },
   };
 }

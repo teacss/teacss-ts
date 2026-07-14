@@ -63,12 +63,35 @@ describe("resolveConfig input isolation", () => {
     expect(config.rules[0][2]).toEqual({ prefix: ["x-"], layer: "components", __index: 0 });
   });
 
+  it("does not resolve config fields inherited through an own __proto__ key", async () => {
+    const input = Object.create(null);
+    Reflect.set(input, "__proto__", {
+      presets: [{ name: "inherited", rules: [["inherited", { color: "red" }]] }],
+    });
+
+    const config = await resolveConfig(input);
+
+    expect(config.presets).toEqual([]);
+    expect(config.rules).toEqual([]);
+    expect(Object.getPrototypeOf(config)).toEqual(Object.prototype);
+  });
+
   it("reads only own autocomplete shorthand keys", async () => {
     const shorthands = Object.assign(Object.create({ inherited: "bad" }), { own: "good" });
 
     const config = await resolveConfig({ autocomplete: { shorthands } });
 
     expect(config.autocomplete.shorthands).toEqual({ own: "good" });
+  });
+
+  it("keeps prototype-shaped autocomplete shorthand keys", async () => {
+    const shorthands = Object.create(null);
+    Reflect.set(shorthands, "__proto__", "proto-value");
+
+    const config = await resolveConfig({ autocomplete: { shorthands } });
+
+    expect(Object.hasOwn(config.autocomplete.shorthands, "__proto__")).toEqual(true);
+    expect(Reflect.get(config.autocomplete.shorthands, "__proto__")).toEqual("proto-value");
   });
 
   it("does not wrap a single autocomplete shorthand value as a group", async () => {

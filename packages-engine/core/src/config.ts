@@ -59,9 +59,17 @@ export async function resolvePreset<Theme extends object = object>(presetInput: 
  * Resolve presets with nested presets
  */
 export async function resolvePresets<Theme extends object = object>(preset: PresetOrFactoryAwaitable<Theme>): Promise<Preset<Theme>[]> {
+  return resolvePresetsWithin(preset, new Set());
+}
+
+async function resolvePresetsWithin<Theme extends object>(preset: PresetOrFactoryAwaitable<Theme>, ancestors: ReadonlySet<unknown>): Promise<Preset<Theme>[]> {
+  if (ancestors.has(preset)) throw new TypeError("Circular TeaCSS preset reference detected.");
+
+  const nextAncestors = new Set(ancestors);
+  nextAncestors.add(preset);
   const root = await resolvePreset(preset);
   if (!root.presets) return [root];
-  const nested = (await Promise.all((root.presets || []).flatMap(toArray).flatMap(resolvePresets))).flat();
+  const nested = (await Promise.all((root.presets || []).flatMap(toArray).map((child) => resolvePresetsWithin(child, nextAncestors)))).flat();
   return [root, ...nested];
 }
 
@@ -116,7 +124,7 @@ function mergeContentOptions(optionsArray: ContentOptions[]): ContentOptions {
 }
 
 export async function resolveConfig<Theme extends object = object>(userConfig: UserConfig<Theme> = {}, defaults: UserConfigDefaults<Theme> = {}): Promise<ResolvedConfig<Theme>> {
-  const config = Object.assign({}, defaults, userConfig) as UserConfigDefaults<Theme>;
+  const config = { ...defaults, ...userConfig } as UserConfigDefaults<Theme>;
   const rawPresets = uniqueBy((await Promise.all((config.presets || []).flatMap(toArray).flatMap(resolvePresets))).flat(), (a, b) => a.name === b.name);
 
   const sortedPresets = [...rawPresets.filter((p) => p.enforce === "pre"), ...rawPresets.filter((p) => !p.enforce), ...rawPresets.filter((p) => p.enforce === "post")];
@@ -124,7 +132,7 @@ export async function resolveConfig<Theme extends object = object>(userConfig: U
   const sources = [...sortedPresets, config];
   const sourcesReversed = [...sources].reverse();
 
-  const layers = Object.assign({}, DEFAULT_LAYERS, ...sources.map((i) => i.layers));
+  const layers = sources.reduce<Record<string, number>>((result, source) => ({ ...result, ...source.layers }), { ...DEFAULT_LAYERS });
 
   function getMerged<T extends "rules" | "blocklist" | "variants" | "extractors" | "shortcuts" | "preflights" | "preprocess" | "postprocess" | "extendTheme" | "safelist" | "separators" | "content" | "transformers">(key: T): ToArray<Required<UserConfig<Theme>>[T]> {
     return uniq(sources.flatMap((p) => toArray(p[key] || []) as any[])) as any;
@@ -139,7 +147,7 @@ export async function resolveConfig<Theme extends object = object>(userConfig: U
 
   const rules = getMerged("rules").map(cloneEntry);
   const rulesSize = rules.length;
-  const rulesStaticMap: ResolvedConfig<Theme>["rulesStaticMap"] = {};
+  const rulesStaticMap: ResolvedConfig<Theme>["rulesStaticMap"] = Object.create(null);
   const rulesDynamic: ResolvedConfig<Theme>["rulesDynamic"] = [];
 
   for (const [index, rule] of rules.entries()) {
@@ -241,7 +249,7 @@ function mergeThemes<Theme extends object = object>(themes: (Theme | undefined)[
 
 function mergeAutocompleteShorthands(shorthands: Record<string, string | string[]>[]) {
   return shorthands.reduce<Record<string, string>>((a, b) => {
-    const rs: Record<string, string> = {};
+    const rs: Record<string, string> = Object.create(null);
     for (const key of Object.keys(b)) {
       const value = b[key];
       if (Array.isArray(value)) rs[key] = value.length === 1 ? (value[0] ?? "") : `(${value.join("|")})`;

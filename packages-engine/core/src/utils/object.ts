@@ -37,7 +37,9 @@ export function entriesToCss(arr?: CSSEntries) {
 }
 
 export function isObject(item: any): item is Record<string, any> {
-  return item != null && typeof item === "object" && !Array.isArray(item);
+  if (item == null || typeof item !== "object" || Array.isArray(item)) return false;
+  const prototype = Object.getPrototypeOf(item);
+  return prototype === Object.prototype || prototype === null;
 }
 
 /**
@@ -47,6 +49,15 @@ export function isObject(item: any): item is Record<string, any> {
  * The marker is stripped from output.
  */
 export const RESET_KEY = "$reset";
+
+function setOwn(target: Record<PropertyKey, any>, key: PropertyKey, value: any): void {
+  Object.defineProperty(target, key, {
+    value,
+    configurable: true,
+    enumerable: true,
+    writable: true,
+  });
+}
 
 /**
  * Deep merge two objects.
@@ -61,12 +72,12 @@ export function mergeDeep<T>(original: T, patch: DeepPartial<T>, mergeArray = fa
   const p = patch as any;
 
   if (Array.isArray(p)) {
-    if (mergeArray && Array.isArray(p)) return [...o, ...p] as any;
+    if (mergeArray && Array.isArray(o)) return [...o, ...p] as any;
     else return [...p] as any;
   }
 
   // `$reset: true` on the patch → replace, don't merge. Strip the marker.
-  if (isObject(p) && p[RESET_KEY]) {
+  if (isObject(p) && Object.hasOwn(p, RESET_KEY) && p[RESET_KEY]) {
     const { [RESET_KEY]: _omit, ...rest } = p;
     return stripReset(rest) as any;
   }
@@ -76,14 +87,15 @@ export function mergeDeep<T>(original: T, patch: DeepPartial<T>, mergeArray = fa
     Object.keys(p).forEach((key) => {
       if (key === RESET_KEY) return;
       const pv = p[key];
+      const ov = Object.hasOwn(o, key) ? o[key] : undefined;
       // A nested value carrying its own `$reset` replaces rather than merges.
-      if (isObject(pv) && pv[RESET_KEY]) {
+      if (isObject(pv) && Object.hasOwn(pv, RESET_KEY) && pv[RESET_KEY]) {
         const { [RESET_KEY]: _omit, ...rest } = pv;
-        output[key] = stripReset(rest);
-      } else if ((isObject(o[key]) && isObject(pv)) || (Array.isArray(o[key]) && Array.isArray(pv))) {
-        output[key] = mergeDeep(o[key], pv, mergeArray);
+        setOwn(output, key, stripReset(rest));
+      } else if ((isObject(ov) && isObject(pv)) || (Array.isArray(ov) && Array.isArray(pv))) {
+        setOwn(output, key, mergeDeep(ov, pv, mergeArray));
       } else {
-        output[key] = pv;
+        setOwn(output, key, pv);
       }
     });
   }
@@ -97,7 +109,7 @@ function stripReset(value: any): any {
     const out: any = {};
     for (const key of Object.keys(value)) {
       if (key === RESET_KEY) continue;
-      out[key] = stripReset(value[key]);
+      setOwn(out, key, stripReset(value[key]));
     }
     return out;
   }

@@ -1,6 +1,21 @@
 import { expect, it } from "bun:test";
 import { createGenerator } from "@teacss/core";
 
+it("matches static rule names that overlap Object prototype keys", async () => {
+  const uno = await createGenerator({
+    rules: [
+      ["toString", { color: "red" }],
+      ["constructor", { color: "blue" }],
+      ["__proto__", { color: "green" }],
+    ],
+  });
+
+  expect((await uno.generate(new Set(["toString"]), { preflights: false })).css).toContain(".toString{color:red;}");
+  expect((await uno.generate(new Set(["constructor"]), { preflights: false })).css).toContain(".constructor{color:blue;}");
+  expect((await uno.generate(new Set(["__proto__"]), { preflights: false })).css).toContain(".__proto__{color:green;}");
+  expect((await uno.generate(new Set(["0"]), { preflights: false })).css).toEqual("");
+});
+
 it("rule-generator", async () => {
   const uno = await createGenerator({
     rules: [

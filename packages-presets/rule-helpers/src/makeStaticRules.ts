@@ -4,6 +4,15 @@ import { globalKeywords } from "./constants";
 /** Global keywords are never emitted as bare classes — their prefix-less form is meaningless for any property. */
 const bareGlobalKeywords = new Set<string>(globalKeywords);
 
+function setOwn(target: Record<string, unknown>, key: string, value: unknown): void {
+  Object.defineProperty(target, key, {
+    value,
+    configurable: true,
+    enumerable: true,
+    writable: true,
+  });
+}
+
 export type StaticRuleName = readonly string[];
 export type StaticRuleValue = string | number;
 export type StaticRuleProperty = string;
@@ -69,7 +78,7 @@ export function propsToValueMap(arr: readonly StaticRuleValue[], transform?: (ke
     if (ignoreSet?.has(key)) continue;
     if (dedupe && seen.has(key)) continue;
     seen.add(key);
-    record[key] = fn(key);
+    setOwn(record, key, fn(key));
   }
   return record;
 }
@@ -110,7 +119,7 @@ function toResolver(valueMap?: StaticRuleValueMap): (v: string) => StaticRuleVal
   if (typeof valueMap === "function") return valueMap;
   if (valueMap instanceof Map) return (v) => valueMap.get(v);
   const rec = valueMap as Readonly<Record<string, StaticRuleValueMapEntry>>;
-  return (v) => rec[v];
+  return (v) => (Object.hasOwn(rec, v) ? rec[v] : undefined);
 }
 
 /**

@@ -100,6 +100,20 @@ it("reports a stable error when a preset factory resolves to a non-object", asyn
   expect(message).toEqual("Invalid TeaCSS preset: expected an object, received null.");
 });
 
+it("reports a circular nested preset instead of recursing forever", async () => {
+  const circular: any = { name: "circular" };
+  circular.presets = [circular];
+
+  let message: string | undefined;
+  try {
+    await createGenerator({ presets: [circular] });
+  } catch (error) {
+    message = error instanceof Error ? error.message : String(error);
+  }
+
+  expect(message).toEqual("Circular TeaCSS preset reference detected.");
+});
+
 it("generate does not mutate a Set input when safelist entries are added", async () => {
   const uno = await createGenerator({
     safelist: ["foo"],
