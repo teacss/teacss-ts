@@ -40,14 +40,39 @@ describe("shadow story presentation", () => {
     expect(globals.includes('data-token="shadow-color:unset"')).toEqual(true);
   });
 
+  it("shows one canonical example for each supported shadow color form", () => {
+    const supportedForms = referenceGroup(renderToStaticMarkup(<ShadowColorDemo />), "supported-forms", "data-family");
+
+    expect(supportedForms.match(/data-token=/g)?.length).toEqual(7);
+    expect(supportedForms.includes('data-token="shadow-color:[#abc]"')).toEqual(true);
+    expect(supportedForms.includes('data-token="shadow-color:$color"')).toEqual(true);
+    expect(supportedForms.includes('data-token="shadow-color:$color|white"')).toEqual(true);
+    expect(supportedForms.includes('data-token="shadow-color:red-500/50"')).toEqual(true);
+    expect(supportedForms.includes('data-token="shadow-color:current/50"')).toEqual(true);
+    expect(supportedForms.includes('data-token="shadow-color:$color/50"')).toEqual(true);
+    expect(supportedForms.includes('data-token="shadow-color:[#abc]/30"')).toEqual(true);
+    expect(supportedForms.includes("shadow-color:$value")).toEqual(false);
+  });
+
+  it("keeps the box-shadow color-list reference distinct without a second variable alias", () => {
+    const supportedForms = referenceGroup(renderToStaticMarkup(<BoxShadowColorDemo />), "supported-forms", "data-family");
+
+    expect(supportedForms.match(/data-token=/g)?.length).toEqual(8);
+    expect(supportedForms.includes('data-token="box-shadow-color:[red,_blue]"')).toEqual(true);
+    expect(supportedForms.includes('data-token="box-shadow-color:$color"')).toEqual(true);
+    expect(supportedForms.includes("box-shadow-color:$shadowColors")).toEqual(false);
+  });
+
   it("describes lists only for the real box-shadow color-list longhand", () => {
     const listForms = referenceGroup(renderToStaticMarkup(<BoxShadowColorDemo />), "supported-forms", "data-family");
     const singleColorForms = referenceGroup(renderToStaticMarkup(<ShadowColorDemo />), "supported-forms", "data-family");
 
     expect(listForms.includes("custom comma-separated color list")).toEqual(true);
     expect(listForms.includes("color list from a CSS variable")).toEqual(true);
+    expect(listForms.includes("color list from a CSS variable with white as the fallback")).toEqual(true);
     expect(singleColorForms.includes("custom color for the outer box shadow")).toEqual(true);
     expect(singleColorForms.includes("outer box shadow color from a CSS variable")).toEqual(true);
+    expect(singleColorForms.includes("outer box shadow color from a CSS variable with white as the fallback")).toEqual(true);
     expect(singleColorForms.includes("color list")).toEqual(false);
   });
 
@@ -86,21 +111,27 @@ describe("shadow story presentation", () => {
     expect(textHtml.includes("--T-text-shadow-color")).toEqual(true);
   });
 
-  it("documents supported composed-shadow forms that are absent from generated vocabulary rows", () => {
+  it("keeps one canonical example for each composed-shadow supported form", () => {
     const boxHtml = referenceGroup(renderToStaticMarkup(<BoxShadowDemo />), "supported-forms");
     const insetHtml = referenceGroup(renderToStaticMarkup(<InsetShadowDemo />), "supported-forms");
     const textHtml = referenceGroup(renderToStaticMarkup(<TextShadowDemo />), "supported-forms");
 
-    expect(boxHtml.includes('data-token="box-shadow:[0_1px_2px_red]"')).toEqual(true);
-    expect(boxHtml.includes('data-token="box-shadow:$value"')).toEqual(true);
+    expect(boxHtml.match(/data-token=/g)?.length).toEqual(3);
+    expect(boxHtml.includes('data-token="box-shadow:[0_6px_18px_#0003]"')).toEqual(true);
+    expect(boxHtml.includes('data-token="box-shadow:$shadow"')).toEqual(true);
     expect(boxHtml.includes('data-token="box-shadow:1x/20"')).toEqual(true);
-    expect(insetHtml.includes('data-token="inset-shadow:[inset_0_2px_4px_red]"')).toEqual(true);
-    expect(insetHtml.includes('data-token="inset-shadow:$value"')).toEqual(true);
+    expect(boxHtml.includes("box-shadow:$value")).toEqual(false);
+    expect(insetHtml.match(/data-token=/g)?.length).toEqual(3);
+    expect(insetHtml.includes('data-token="inset-shadow:[inset_0_2px_4px_#0003]"')).toEqual(true);
+    expect(insetHtml.includes('data-token="inset-shadow:$insetShadow"')).toEqual(true);
     expect(insetHtml.includes('data-token="inset-shadow:1x/20"')).toEqual(true);
-    expect(textHtml.includes('data-token="text-shadow:[0_1px_2px_red]"')).toEqual(true);
+    expect(insetHtml.includes("inset-shadow:$value")).toEqual(false);
+    expect(textHtml.match(/data-token=/g)?.length).toEqual(4);
+    expect(textHtml.includes('data-token="text-shadow:[0_1px_2px_#0003]"')).toEqual(true);
     expect(textHtml.includes('data-token="text-shadow:[0_1px_2px_3px_red_inset]"')).toEqual(true);
-    expect(textHtml.includes('data-token="text-shadow:$value"')).toEqual(true);
+    expect(textHtml.includes('data-token="text-shadow:$textShadow"')).toEqual(true);
     expect(textHtml.includes('data-token="text-shadow:2x/30"')).toEqual(true);
+    expect(textHtml.includes("text-shadow:$value")).toEqual(false);
   });
 
   it("describes arbitrary values, variables, and opacity modifiers without calling them theme steps", () => {

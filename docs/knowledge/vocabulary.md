@@ -4510,7 +4510,7 @@ Group order:
 | `box-shadow-color:gray-600` | `box-shadow-color:var(--color-gray-600);` |
 | `box-shadow-color:gray-700` | `box-shadow-color:var(--color-gray-700);` |
 | `box-shadow-color:gray-800` | `box-shadow-color:var(--color-gray-800);` |
-| … | Storybook 展示剩余 378 条生成示例 |
+| … | Storybook 展示剩余 377 条生成示例 |
 
 ### box-shadow-offset
 

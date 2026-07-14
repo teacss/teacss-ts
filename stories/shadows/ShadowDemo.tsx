@@ -46,7 +46,11 @@ function shadowColorTarget(property: string) {
 function shadowColorGuidance(property: string, target: string, value: string) {
   const isColorList = property === "box-shadow-color";
   if (value.startsWith("[")) return isColorList ? `Sets a custom comma-separated color list for the ${target}.` : `Sets a custom color for the ${target}.`;
-  if (value.startsWith("$")) return isColorList ? `Reads the ${target} color list from a CSS variable.` : `Reads the ${target} color from a CSS variable.`;
+  if (value.startsWith("$")) {
+    const fallback = value.split("|", 2)[1];
+    if (fallback) return isColorList ? `Reads the ${target} color list from a CSS variable with ${fallback} as the fallback.` : `Reads the ${target} color from a CSS variable with ${fallback} as the fallback.`;
+    return isColorList ? `Reads the ${target} color list from a CSS variable.` : `Reads the ${target} color from a CSS variable.`;
+  }
   if (value === "transparent") return `Makes the ${target} transparent while keeping the layer available for composition.`;
   if (value === "current") return `Uses currentColor so the ${target} follows the element's text color.`;
   if (value === "black" || value === "white") return `Uses literal ${value} for the ${target}.`;
@@ -100,12 +104,8 @@ function ShadowColorTokenReference({ property, rows }: { property: string; rows:
       .map((value) => shadowColorInputRow(property, value, value, `Passes the CSS ${value} color keyword through as the ${target}.`)),
   ];
   const supportedRows: GeneratedGuidanceRow[] = withAdditionalRows(generatedSupportedRows, [
-    shadowColorInputRow(property, "[#abc]", "#abc", `Uses a bracketed arbitrary color for the ${target}.`),
-    shadowColorInputRow(property, "$value", "var(--value)", `Reads the ${target} from a value-side CSS variable.`),
-    shadowColorInputRow(property, "$value|black", "var(--value, black)", `Reads a CSS variable and falls back to black for the ${target}.`),
-    shadowColorInputRow(property, "red-500/50", "color-mix(in oklab, var(--color-red-500) 50%, transparent)", `Applies TeaCSS opacity syntax to a palette color for the ${target}.`),
     shadowColorInputRow(property, "current/50", "color-mix(in oklab, currentColor 50%, transparent)", `Applies TeaCSS opacity syntax to currentColor for the ${target}.`),
-    shadowColorInputRow(property, "$value/50", "color-mix(in oklab, var(--value) 50%, transparent)", `Applies TeaCSS opacity syntax to a CSS variable color for the ${target}.`),
+    shadowColorInputRow(property, "$color/50", "color-mix(in oklab, var(--color) 50%, transparent)", `Applies TeaCSS opacity syntax to a CSS variable color for the ${target}.`),
     shadowColorInputRow(property, "[#abc]/30", "color-mix(in oklab, #abc 30%, transparent)", `Applies TeaCSS opacity syntax to a bracketed arbitrary color for the ${target}.`),
   ]);
   const globalKeywordRows: GeneratedGuidanceRow[] = globalKeywordValues.map((value) => shadowColorInputRow(property, value, value, cascadeGuidance(property, value)));
@@ -151,9 +151,7 @@ function isSupportedShadowValue(row: GeneratedGuidanceRow) {
 
 const composedBoxShadowCss = "box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);";
 // Theme layers keep their original color as a fallback, but resolve the override on the sample element.
-const outerShadowPxCss = "0 0 0 1px var(--T-shadow-color, rgb(0 0 0 / 0.06))";
 const outerShadow1xCss = "0 1.5px 2px 0 var(--T-shadow-color, rgb(0 0 0 / 0.06))";
-const insetShadowPxCss = "inset 0 0 0 1px var(--T-inset-shadow-color, rgb(0 0 0 / 0.06))";
 const insetShadow1xCss = "inset 0 1.5px 2px 0 var(--T-inset-shadow-color, rgb(0 0 0 / 0.06))";
 const textShadow2xCss = "0 1px 1px var(--T-text-shadow-color, rgb(0 0 0 / 0.2))";
 
@@ -168,32 +166,17 @@ function shadowValueReferenceRow(property: string, value: string, css: string, g
 
 function shadowValueAdditionalRows(property: string): GeneratedGuidanceRow[] {
   if (property === "box-shadow") {
-    return [
-      shadowValueReferenceRow(property, "px", `--T-shadow:${outerShadowPxCss};${composedBoxShadowCss}`, "Uses the subtle 1px perimeter shadow from the theme scale."),
-      shadowValueReferenceRow(property, "[0_1px_2px_red]", `--T-shadow:0 1px 2px red;${composedBoxShadowCss}`, "Uses a complete arbitrary outer-shadow layer."),
-      shadowValueReferenceRow(property, "$value", `--T-shadow:var(--value);${composedBoxShadowCss}`, "Reads a complete outer-shadow layer from a CSS variable."),
-      shadowValueReferenceRow(property, "1x/20", `--T-shadow:${outerShadow1xCss};${composedBoxShadowCss}--T-shadow-color:color-mix(in oklab, #000 20%, transparent);`, "Uses the 1x theme shadow with its default black color reduced to 20% opacity."),
-      ...globalKeywordValues.map((value) => shadowValueReferenceRow(property, value, `box-shadow:${value};`, cascadeGuidance("box-shadow", value))),
-    ];
+    return [shadowValueReferenceRow(property, "1x/20", `--T-shadow:${outerShadow1xCss};${composedBoxShadowCss}--T-shadow-color:color-mix(in oklab, #000 20%, transparent);`, "Uses the 1x theme shadow with its default black color reduced to 20% opacity.")];
   }
 
   if (property === "inset-shadow") {
-    return [
-      shadowValueReferenceRow(property, "px", `--T-inset-shadow:${insetShadowPxCss};${composedBoxShadowCss}`, "Uses the subtle 1px inset shadow from the theme scale."),
-      shadowValueReferenceRow(property, "[inset_0_2px_4px_red]", `--T-inset-shadow:inset 0 2px 4px red;${composedBoxShadowCss}`, "Uses a complete arbitrary inset-shadow layer."),
-      shadowValueReferenceRow(property, "$value", `--T-inset-shadow:var(--value);${composedBoxShadowCss}`, "Reads a complete inset-shadow layer from a CSS variable."),
-      shadowValueReferenceRow(property, "1x/20", `--T-inset-shadow:${insetShadow1xCss};${composedBoxShadowCss}--T-inset-shadow-color:color-mix(in oklab, #000 20%, transparent);`, "Uses the 1x inset theme shadow with its default black color reduced to 20% opacity."),
-      ...globalKeywordValues.map((value) => shadowValueReferenceRow(property, value, `box-shadow:${value};`, cascadeGuidance("box-shadow", value))),
-    ];
+    return [shadowValueReferenceRow(property, "1x/20", `--T-inset-shadow:${insetShadow1xCss};${composedBoxShadowCss}--T-inset-shadow-color:color-mix(in oklab, #000 20%, transparent);`, "Uses the 1x inset theme shadow with its default black color reduced to 20% opacity.")];
   }
 
   if (property === "text-shadow") {
     return [
-      shadowValueReferenceRow(property, "[0_1px_2px_red]", "text-shadow:0 1px 2px red;", "Uses a complete arbitrary text-shadow layer."),
       shadowValueReferenceRow(property, "[0_1px_2px_3px_red_inset]", "text-shadow:0 1px 2px 3px red inset;", "Uses the current spread distance and inset text-shadow form."),
-      shadowValueReferenceRow(property, "$value", "text-shadow:var(--value);", "Reads a complete text-shadow layer from a CSS variable."),
       shadowValueReferenceRow(property, "2x/30", `text-shadow:${textShadow2xCss};--T-text-shadow-color:color-mix(in oklab, #000 30%, transparent);`, "Uses the 2x text-shadow theme token with its default black color reduced to 30% opacity."),
-      ...globalKeywordValues.map((value) => shadowValueReferenceRow(property, value, `text-shadow:${value};`, cascadeGuidance("text-shadow", value))),
     ];
   }
 

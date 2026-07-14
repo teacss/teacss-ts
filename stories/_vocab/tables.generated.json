@@ -75050,10 +75050,6 @@
       {
         "class": "box-shadow-color:[red,_blue]",
         "css": "box-shadow-color:red, blue;"
-      },
-      {
-        "class": "box-shadow-color:$shadowColors",
-        "css": "box-shadow-color:var(--shadowColors);"
       }
     ],
     "box-shadow-offset": [
