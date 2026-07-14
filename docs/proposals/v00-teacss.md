@@ -1,6 +1,6 @@
 # TeaCSS v0 - Core Record
 
-Status: Implemented / current v0 record.
+Status: Implemented core / accepted v0 direction; shorthand whitelist pending.
 
 TeaCSS is an **LLM-friendly atomic CSS toolkit**. v0 focuses on one thing: utility classes should read like CSS declarations so they are easy to read, generate, and validate.
 
@@ -31,6 +31,27 @@ This principle comes before convenience, terse habits, and similarity to other t
 - **Predictability over brevity.** A token should make the emitted CSS as inferable as possible.
 - **Clarity over cleverness.** Syntax may be a little longer, but it should not guess the property from the shape of the value.
 - **One model over exceptions.** State, responsive behavior, relations, target selectors, and at-rules all use the same `@` condition axis.
+
+### Vocabulary Shorthand Boundary
+
+Decision status: accepted direction; the exact core shorthand whitelist and repository-wide vocabulary alignment are not frozen yet.
+
+TeaCSS distinguishes two kinds of compression:
+
+- **Name abbreviations** shorten a utility prefix, such as `p:` instead of a full property-like name.
+- **Aggregate shorthands** set multiple independently addressable CSS properties or components with one utility.
+
+Both forms create exceptions that a model must memorize, so they follow the same default: expose one canonical, focused utility that maps predictably to one emitted CSS property or longhand. When independent longhands exist, TeaCSS does not add the aggregate shorthand merely because CSS defines one. Parallel short and full aliases are not provided.
+
+A name abbreviation or aggregate shorthand may be retained only on a small, explicit core whitelist when all of these are true:
+
+- It represents a frequent whole-state operation rather than an accidental bundle of independent choices.
+- The token makes its complete emitted declarations and reset footprint predictable.
+- Users normally change the grouped components together.
+- Conflict metadata, tests, generated vocabulary, and documentation model its ordering and override behavior.
+- Its convenience is substantial enough to justify a permanent language exception.
+
+If any of these conditions fail, the focused full-property or longhand utilities are the public surface. Existing standard-preset shorthands remain current implementation until they are reviewed; their presence is not precedent for adding new shorthands.
 
 ## Minimal Language Surface
 
@@ -135,7 +156,7 @@ See [`current-implementation.md`](../knowledge/current-implementation.md) for th
 
 ## Not Frozen Yet
 
-Before 1.0, these areas can still change: utility names that have not been published as stable contracts, new standard preset coverage, build integration options, CLI experience, Storybook teaching structure, and performance work.
+Before 1.0, these areas can still change: utility names that have not been published as stable contracts, the exact core shorthand whitelist and resulting vocabulary alignment, new standard preset coverage, build integration options, CLI experience, Storybook teaching structure, and performance work.
 
 Future behavior contracts live in [`docs/specs/`](../specs/). When there are no active specs, that directory keeps only its index.
 
