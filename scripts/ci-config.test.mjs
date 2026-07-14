@@ -11,8 +11,12 @@ describe("CI configuration", () => {
 
   it("builds the deployable Storybook artifact", () => {
     const source = readFileSync(".github/workflows/ci.yml", "utf8");
+    const docsJobStart = source.indexOf("\n  docs:\n");
+    const docsJob = source.slice(docsJobStart);
 
+    expect(docsJobStart > -1).toEqual(true);
     expect(source).toContain("bun run docs:build");
+    expect(docsJob.includes("needs: verify")).toEqual(false);
   });
 
   it("keeps dependency auditing in the shared verification gate", () => {

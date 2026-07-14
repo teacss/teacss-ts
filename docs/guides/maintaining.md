@@ -22,7 +22,7 @@ If you can't run verification, say so explicitly.
 
 ## Docs site (Cloudflare Pages)
 
-`bun run docs:build` builds the Storybook site (`storybook-static/`). CI runs it after `verify` so gallery-only failures are caught before merging; the deploy itself runs on Cloudflare Pages, configured in the dashboard, not this repo. A red Pages check that a local `docs:build` doesn't reproduce is a build-config issue, not a code regression.
+`bun run docs:build` builds the Storybook site (`storybook-static/`). CI runs it in parallel with `verify` so gallery-only failures are caught before merging without extending the critical path; the deploy itself runs on Cloudflare Pages, configured in the dashboard, not this repo. A red Pages check that a local `docs:build` doesn't reproduce is a build-config issue, not a code regression.
 
 `bun run docs:start` reuses a healthy TeaCSS Storybook already running on port 3000. If another service owns that port, the command exits without terminating it. When the port is free, the command first builds the workspace packages and then starts Storybook. A successful root `bun run build` also refreshes the root CSS entry after every package `dist` is available again, so an already-running Storybook recovers from the temporary missing-output window without being restarted.
 
