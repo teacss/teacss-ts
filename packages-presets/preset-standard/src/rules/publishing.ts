@@ -19,7 +19,8 @@ function resolveColumnLength(value: string, theme: Theme): string | number | und
   const container = resolveThemeVariable(theme, "container", value);
   if (container != null) return container;
   if (value.startsWith("-")) return;
-  return h.bracket.cssvar.global.px(value);
+  const direct = h.px(value);
+  return direct != null && isCssLengthValue(direct) ? direct : undefined;
 }
 
 function resolveColumnsValue(value: string, theme: Theme): string | number | undefined {
