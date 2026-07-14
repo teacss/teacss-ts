@@ -1,16 +1,58 @@
 import { describe, expect, it } from "bun:test";
 import { readFileSync } from "node:fs";
+import { isTeaCssStorybookIndex, probeDocsServer } from "./start-docs.mjs";
 
 describe("docs:start script", () => {
-  it("runs Storybook dev through bunx with localhost HMR", () => {
+  it("delegates startup without a destructive port-kill dependency", () => {
     const manifest = JSON.parse(readFileSync("package.json", "utf8"));
     const command = manifest.scripts["docs:start"];
 
-    expect(command.startsWith("bun run build && ")).toEqual(true);
-    expect(command).toContain("bunx storybook dev");
-    expect(command).toContain("-h localhost");
-    expect(command).not.toContain("bunx --bun storybook dev");
-    expect(command).not.toContain(" NODE_NO_WARNINGS=1 storybook dev");
+    expect(command).toEqual("node scripts/start-docs.mjs");
+    expect(manifest.devDependencies["@devjskit/kill-port"]).toEqual(undefined);
+  });
+
+  it("recognizes this repository's Storybook index", () => {
+    expect(
+      isTeaCssStorybookIndex({
+        v: 5,
+        entries: {
+          "standard-bases--reset": {
+            title: "standard/bases",
+            importPath: "./stories/bases/bases.stories.tsx",
+          },
+        },
+      }),
+    ).toEqual(true);
+    expect(isTeaCssStorybookIndex({ v: 5, entries: {} })).toEqual(false);
+  });
+
+  it("reuses TeaCSS Storybook and rejects unrelated port occupants", async () => {
+    const reusable = await probeDocsServer({
+      isPortOpen: async () => true,
+      fetchIndex: async () => ({
+        v: 5,
+        entries: {
+          "standard-bases--reset": {
+            title: "standard/bases",
+            importPath: "./stories/bases/bases.stories.tsx",
+          },
+        },
+      }),
+    });
+    const occupied = await probeDocsServer({
+      isPortOpen: async () => true,
+      fetchIndex: async () => ({ v: 5, entries: {} }),
+    });
+    const available = await probeDocsServer({
+      isPortOpen: async () => false,
+      fetchIndex: async () => {
+        throw new Error("must not fetch an unused port");
+      },
+    });
+
+    expect(reusable).toEqual("reusable");
+    expect(occupied).toEqual("occupied");
+    expect(available).toEqual("available");
   });
 
   it("refreshes the Storybook CSS entry after workspace packages finish rebuilding", () => {
