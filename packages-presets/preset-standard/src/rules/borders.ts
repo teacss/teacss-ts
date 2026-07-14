@@ -346,14 +346,14 @@ export const borders: Rule<Theme>[] = [
   // Direct W3C property prefixes. Multi-value shorthand syntax uses `[...]` so spaces
   // stay explicit in TeaCSS class tokens; single shape keywords and superellipse() pass directly.
   [/^border-shape:(.+)$/, ([, value]) => globalValueDeclaration("border-shape", value), { autocomplete: "border-shape:[circle(50%)]" }],
-  [/^corner-shape:(.+)$/, ([, value]) => propertyDeclaration("corner-shape", cornerShapeValue(value)), { autocomplete: ["corner-shape:[]", "corner-shape:$cornerShape"] }],
+  [/^corner-shape:(.+)$/, ([, value]) => propertyDeclaration("corner-shape", cornerShapeValue(value)), { autocomplete: ["corner-shape:[]", "corner-shape:<cssvar>"] }],
   [
     /^corner-(t|r|b|l|s|e|u|n)-shape:(.+)$/,
     (([, side, value]: string[]) => {
       const shape = cornerShapeValue(value);
       return cornerDeclaration(side, shape, "-shape");
     }) as never,
-    { autocomplete: "corner-(t|r|b|l|s|e|u|n)-shape:$cornerShape" },
+    { autocomplete: "corner-(t|r|b|l|s|e|u|n)-shape:<cssvar>" },
   ],
   [
     /^corner-(tl|tr|br|bl|ss|se|es|ee)-shape:(.+)$/,
@@ -361,7 +361,7 @@ export const borders: Rule<Theme>[] = [
       const shape = cornerShapeValue(value);
       return cornerDeclaration(corner, shape, "-shape");
     }) as never,
-    { autocomplete: "corner-(tl|tr|br|bl|ss|se|es|ee)-shape:$cornerShape" },
+    { autocomplete: "corner-(tl|tr|br|bl|ss|se|es|ee)-shape:<cssvar>" },
   ],
   [
     /^corner:(.+)$/,

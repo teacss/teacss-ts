@@ -158,7 +158,7 @@ export const typography: Rule<Theme>[] = [
   // ── line-height ─────────────────────────────────────────────────────────
   // `line-height:`. W3C: `normal | <number> | <length-percentage>` + globals.
   // theme key → var; `none` → `1`; `normal` → `normal`; bare number stays unitless; length/%/[…]/$var/global passthrough.
-  [/^line-height:(.+)$/, ([, s], { theme }: RuleContext<Theme>) => ({ "line-height": resolveLineHeight(s, theme) }), { autocomplete: "line-height:$line-height" }],
+  [/^line-height:(.+)$/, ([, s], { theme }: RuleContext<Theme>) => ({ "line-height": resolveLineHeight(s, theme) }), { autocomplete: "line-height:$lineHeight" }],
   // initial-letter: W3C `normal | <number> [<integer>]?`. `normal` direct; bare number passes through; `[2_1]` → `2 1` (size + sink); `$var`/globals.
   [/^initial-letter:(.+)$/, ([, s]) => ({ "initial-letter": resolveInitialLetter(s) }), { autocomplete: ["initial-letter:normal", "initial-letter:<num>", "initial-letter:[2_1]"] }],
   globalValueRule(/^line-grid:(.+)$/, "line-grid", ["line-grid:match-parent", "line-grid:create", "line-grid:[]"]),
@@ -173,9 +173,9 @@ export const typography: Rule<Theme>[] = [
 
   // ── spacing / wrapping / misc ─────────────────────────────────────────────
   // letter-spacing: `letter-spacing:`. W3C `normal | <length>` + globals; theme key → var; bare number → spacing-scale length; `[…]`/`$var` passthrough.
-  [/^letter-spacing:(.+)$/, ([, s], { theme }: RuleContext<Theme>) => ({ "letter-spacing": s === "normal" ? "normal" : (resolveThemeVariable(theme, "letterSpacing", s) ?? h.bracket.cssvar.spacing.global.rem(s)) }), { autocomplete: "letter-spacing:$letter-spacing" }],
+  [/^letter-spacing:(.+)$/, ([, s], { theme }: RuleContext<Theme>) => ({ "letter-spacing": s === "normal" ? "normal" : (resolveThemeVariable(theme, "letterSpacing", s) ?? h.bracket.cssvar.spacing.global.rem(s)) }), { autocomplete: "letter-spacing:$letterSpacing" }],
   // word-spacing: `word-spacing:`. W3C `normal | <length> | <percentage>` + globals; theme key → var; bare number → spacing-scale length; `[…]`/`$var` passthrough.
-  [/^word-spacing:(.+)$/, ([, s], { theme }: RuleContext<Theme>) => ({ "word-spacing": s === "normal" ? "normal" : (resolveThemeVariable(theme, "wordSpacing", s) ?? h.bracket.cssvar.spacing.global.rem(s)) }), { autocomplete: "word-spacing:$word-spacing" }],
+  [/^word-spacing:(.+)$/, ([, s], { theme }: RuleContext<Theme>) => ({ "word-spacing": s === "normal" ? "normal" : (resolveThemeVariable(theme, "wordSpacing", s) ?? h.bracket.cssvar.spacing.global.rem(s)) }), { autocomplete: "word-spacing:$wordSpacing" }],
   // line-padding: CSS Text L4 `<length>` for line start/end padding; bare numbers become px.
   [/^line-padding:(.+)$/, ([, s]) => ({ "line-padding": resolveLinePadding(s) }), { autocomplete: "line-padding:<num>" }],
   globalValueRule(/^word-break:(.+)$/, "word-break", "word-break:[]"),

@@ -2,6 +2,11 @@ import { describe, expect, it } from "bun:test";
 import { parseAutocomplete } from "@teacss/autocomplete";
 
 describe("autocomplete-parse", () => {
+  it("reports unknown hyphenated shorthand placeholders", () => {
+    const parsed = parseAutocomplete("sample:<missing-value>");
+
+    expect(parsed.errors.map((error) => error.message)).toEqual(["Unknown template shorthand: <missing-value>"]);
+  });
   it("works", () => {
     const parsed = parseAutocomplete("prefix-(border|b)-(solid|dashed|dotted|double|hidden|none)(-suffix|)");
     expect(parsed.parts).toMatchInlineSnapshot(`

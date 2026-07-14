@@ -49,7 +49,7 @@ export function parseAutocomplete(template: string, theme: any = {}, extraShorth
     ...extraShorthands,
   };
 
-  template = template.replace(/<(\w+)>/g, (match, key, _, raw) => {
+  template = template.replace(/<([\w-]+)>/g, (match, key, _, raw) => {
     if (!Object.hasOwn(newShorthands, key)) {
       errors.push(new AutocompleteParseError(`Unknown template shorthand: <${key}>`, raw));
       return match;

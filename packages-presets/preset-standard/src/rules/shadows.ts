@@ -245,13 +245,13 @@ export const shadows: Rule<Theme>[] = [
   // value; color goes through the explicit `shadow-color:` / `inset-shadow-color:` prefixes.
   [/^shadow:(.+)$/, shadowRule("shadow", "box-shadow", "--T-shadow", "--T-shadow-color"), { autocomplete: ["shadow:$shadow", "shadow:[]"] }],
   [/^shadow-color:(.+)$/, shadowColorHandler("--T-shadow-color"), { autocomplete: "shadow-color:$colors" }],
-  [/^inset-shadow:(.+)$/, shadowRule("insetShadow", "box-shadow", "--T-inset-shadow", "--T-inset-shadow-color"), { autocomplete: ["inset-shadow:$inset-shadow", "inset-shadow:[]"] }],
+  [/^inset-shadow:(.+)$/, shadowRule("insetShadow", "box-shadow", "--T-inset-shadow", "--T-inset-shadow-color"), { autocomplete: ["inset-shadow:$insetShadow", "inset-shadow:[]"] }],
   [/^inset-shadow-color:(.+)$/, shadowColorHandler("--T-inset-shadow-color"), { autocomplete: "inset-shadow-color:$colors" }],
 
   // ── shadow-outline width/color/offset (box-shadow composition) ────────────────────
   ...shadowOutlineRules(),
 
   // ── text-shadow (own property, not composed; own --T-text-shadow-color) ────
-  [/^text-shadow:(.+)$/, shadowRule("textShadow", "text-shadow", null, "--T-text-shadow-color"), { autocomplete: ["text-shadow:$text-shadow", "text-shadow:[]"] }],
+  [/^text-shadow:(.+)$/, shadowRule("textShadow", "text-shadow", null, "--T-text-shadow-color"), { autocomplete: ["text-shadow:$textShadow", "text-shadow:[]"] }],
   [/^text-shadow-color:(.+)$/, shadowColorHandler("--T-text-shadow-color"), { autocomplete: "text-shadow-color:$colors" }],
 ];

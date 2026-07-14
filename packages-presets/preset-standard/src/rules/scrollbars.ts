@@ -64,7 +64,7 @@ function scrollbarGutter(value: string): string | undefined {
 export const scrollbars: Rule<Theme>[] = [
   ...makeStaticRules("scrollbar-width", ["auto", "thin", "none", ...globalKeywords]),
   ...makeStaticRules("scrollbar-gutter", ["auto", "stable", ...globalKeywords]),
-  [/^scrollbar-color:(.+)$/, scrollbarColor, { autocomplete: ["scrollbar-color:auto", "scrollbar-color:[]", "scrollbar-color:$value"] }],
+  [/^scrollbar-color:(.+)$/, scrollbarColor, { autocomplete: ["scrollbar-color:auto", "scrollbar-color:[]", "scrollbar-color:<cssvar>"] }],
   [/^scrollbar-thumb:(.+)$/, scrollbarHalf("thumb"), { autocomplete: "scrollbar-thumb:$colors" }],
   [/^scrollbar-track:(.+)$/, scrollbarHalf("track"), { autocomplete: "scrollbar-track:$colors" }],
   [/^scrollbar-width:(.+)$/, ([, v]) => ({ "scrollbar-width": scrollbarWidth(v) }), { autocomplete: "scrollbar-width:[]" }],

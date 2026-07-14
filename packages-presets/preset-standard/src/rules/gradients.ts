@@ -371,19 +371,19 @@ export const gradients: Rule<Theme>[] = [
   ...MASK_GRADIENT_TYPES.map((type) => [`mask-g:${type}`, surfaceGradient("mask", type)] as Rule<Theme>),
   ...MASK_GRADIENT_TYPES.map((type) => [`mask-g-${type}`, generatedMaskSource(type)] as Rule<Theme>),
 
-  [/^mask-g-linear-to:(.+)$/, maskFamilyComponentMatcher("linear", "linear", resolveGradientSideComponent) as never, { autocomplete: ["mask-g-linear-to:(top|right|bottom|left|top-left|top-right|bottom-left|bottom-right)", "mask-g-linear-to:$to"] }],
-  [/^mask-g-linear-angle:(.+)$/, maskFamilyComponentMatcher("linear", "linear", resolveGradientAngleValue) as never, { autocomplete: ["mask-g-linear-angle:<angle>", "mask-g-linear-angle:$angle"] }],
-  [/^mask-g-radial-shape:(.+)$/, maskFamilyComponentMatcher("radial", "shape", resolveGradientShapeComponent) as never, { autocomplete: ["mask-g-radial-shape:(circle|ellipse|closest-side|closest-corner|farthest-side|farthest-corner)", "mask-g-radial-shape:[]", "mask-g-radial-shape:$shape"] }],
-  [/^mask-g-radial-at:(.+)$/, maskFamilyComponentMatcher("radial", "at", resolveGradientAtComponent) as never, { autocomplete: ["mask-g-radial-at:(center|top|right|bottom|left|top-left|top-right|bottom-left|bottom-right)", "mask-g-radial-at:[]", "mask-g-radial-at:$at"] }],
-  [/^mask-g-conic-from:(.+)$/, maskFamilyComponentMatcher("conic", "conic", resolveGradientFromComponent) as never, { autocomplete: ["mask-g-conic-from:<angle>", "mask-g-conic-from:$from"] }],
-  [/^mask-g-conic-pivot:(.+)$/, maskFamilyComponentMatcher("conic", "pivot", resolveGradientAtComponent) as never, { autocomplete: ["mask-g-conic-pivot:(center|top|right|bottom|left|top-left|top-right|bottom-left|bottom-right)", "mask-g-conic-pivot:[]", "mask-g-conic-pivot:$pivot"] }],
+  [/^mask-g-linear-to:(.+)$/, maskFamilyComponentMatcher("linear", "linear", resolveGradientSideComponent) as never, { autocomplete: ["mask-g-linear-to:(top|right|bottom|left|top-left|top-right|bottom-left|bottom-right)", "mask-g-linear-to:<cssvar>"] }],
+  [/^mask-g-linear-angle:(.+)$/, maskFamilyComponentMatcher("linear", "linear", resolveGradientAngleValue) as never, { autocomplete: ["mask-g-linear-angle:<angle>", "mask-g-linear-angle:<cssvar>"] }],
+  [/^mask-g-radial-shape:(.+)$/, maskFamilyComponentMatcher("radial", "shape", resolveGradientShapeComponent) as never, { autocomplete: ["mask-g-radial-shape:(circle|ellipse|closest-side|closest-corner|farthest-side|farthest-corner)", "mask-g-radial-shape:[]", "mask-g-radial-shape:<cssvar>"] }],
+  [/^mask-g-radial-at:(.+)$/, maskFamilyComponentMatcher("radial", "at", resolveGradientAtComponent) as never, { autocomplete: ["mask-g-radial-at:(center|top|right|bottom|left|top-left|top-right|bottom-left|bottom-right)", "mask-g-radial-at:[]", "mask-g-radial-at:<cssvar>"] }],
+  [/^mask-g-conic-from:(.+)$/, maskFamilyComponentMatcher("conic", "conic", resolveGradientFromComponent) as never, { autocomplete: ["mask-g-conic-from:<angle>", "mask-g-conic-from:<cssvar>"] }],
+  [/^mask-g-conic-pivot:(.+)$/, maskFamilyComponentMatcher("conic", "pivot", resolveGradientAtComponent) as never, { autocomplete: ["mask-g-conic-pivot:(center|top|right|bottom|left|top-left|top-right|bottom-left|bottom-right)", "mask-g-conic-pivot:[]", "mask-g-conic-pivot:<cssvar>"] }],
   [
     /^mask-g-(linear|radial|conic)-in:(.+)$/,
     (([, family, value]: string[]) => {
       const resolved = resolveGradientInComponent(value);
       return resolved == null ? undefined : maskFamilyComponentRule(family as MaskGradientType, "in", resolved);
     }) as never,
-    { autocomplete: ["mask-g-(linear|radial|conic)-in:(oklab|oklch|srgb|hsl)", "mask-g-(linear|radial|conic)-in:(oklch-longer|hsl-shorter)", "mask-g-(linear|radial|conic)-in:$in"] },
+    { autocomplete: ["mask-g-(linear|radial|conic)-in:(oklab|oklch|srgb|hsl)", "mask-g-(linear|radial|conic)-in:(oklch-longer|hsl-shorter)", "mask-g-(linear|radial|conic)-in:<cssvar>"] },
   ],
   [
     /^mask-g-(linear|radial|conic)-([1-9])(?:-(color|position|angle))?:(.+)$/,
@@ -402,13 +402,13 @@ export const gradients: Rule<Theme>[] = [
     },
   ],
 
-  [/^(?:(bg|border|mask)-)?g-to:(.+)$/, componentMatcher("linear", resolveGradientSideComponent) as never, { autocomplete: scopedComponentAutocomplete("to", ["(top|right|bottom|left|top-left|top-right|bottom-left|bottom-right)", "$to"]) }],
-  [/^(?:(bg|border|mask)-)?g-angle:(.+)$/, componentMatcher("linear", resolveGradientAngleValue) as never, { autocomplete: scopedComponentAutocomplete("angle", ["<angle>", "$angle"]) }],
-  [/^(?:(bg|border|mask)-)?g-from:(.+)$/, componentMatcher("conic", resolveGradientFromComponent) as never, { autocomplete: scopedComponentAutocomplete("from", ["<angle>", "$from"]) }],
-  [/^(?:(bg|border|mask)-)?g-at:(.+)$/, componentMatcher("at", resolveGradientAtComponent) as never, { autocomplete: scopedComponentAutocomplete("at", ["(center|top|right|bottom|left|top-left|top-right|bottom-left|bottom-right)", "[]", "$at"]) }],
-  [/^(?:(bg|border|mask)-)?g-pivot:(.+)$/, componentMatcher("pivot", resolveGradientAtComponent) as never, { autocomplete: scopedComponentAutocomplete("pivot", ["(center|top|right|bottom|left|top-left|top-right|bottom-left|bottom-right)", "[]", "$pivot"]) }],
-  [/^(?:(bg|border|mask)-)?g-shape:(.+)$/, componentMatcher("shape", resolveGradientShapeComponent) as never, { autocomplete: scopedComponentAutocomplete("shape", ["(circle|ellipse|closest-side|closest-corner|farthest-side|farthest-corner)", "[]", "$shape"]) }],
-  [/^(?:(bg|border|mask)-)?g-in:(.+)$/, componentMatcher("in", resolveGradientInComponent) as never, { autocomplete: scopedComponentAutocomplete("in", ["(oklab|oklch|srgb|hsl)", "(oklch-longer|hsl-shorter)", "$in"]) }],
+  [/^(?:(bg|border|mask)-)?g-to:(.+)$/, componentMatcher("linear", resolveGradientSideComponent) as never, { autocomplete: scopedComponentAutocomplete("to", ["(top|right|bottom|left|top-left|top-right|bottom-left|bottom-right)", "<cssvar>"]) }],
+  [/^(?:(bg|border|mask)-)?g-angle:(.+)$/, componentMatcher("linear", resolveGradientAngleValue) as never, { autocomplete: scopedComponentAutocomplete("angle", ["<angle>", "<cssvar>"]) }],
+  [/^(?:(bg|border|mask)-)?g-from:(.+)$/, componentMatcher("conic", resolveGradientFromComponent) as never, { autocomplete: scopedComponentAutocomplete("from", ["<angle>", "<cssvar>"]) }],
+  [/^(?:(bg|border|mask)-)?g-at:(.+)$/, componentMatcher("at", resolveGradientAtComponent) as never, { autocomplete: scopedComponentAutocomplete("at", ["(center|top|right|bottom|left|top-left|top-right|bottom-left|bottom-right)", "[]", "<cssvar>"]) }],
+  [/^(?:(bg|border|mask)-)?g-pivot:(.+)$/, componentMatcher("pivot", resolveGradientAtComponent) as never, { autocomplete: scopedComponentAutocomplete("pivot", ["(center|top|right|bottom|left|top-left|top-right|bottom-left|bottom-right)", "[]", "<cssvar>"]) }],
+  [/^(?:(bg|border|mask)-)?g-shape:(.+)$/, componentMatcher("shape", resolveGradientShapeComponent) as never, { autocomplete: scopedComponentAutocomplete("shape", ["(circle|ellipse|closest-side|closest-corner|farthest-side|farthest-corner)", "[]", "<cssvar>"]) }],
+  [/^(?:(bg|border|mask)-)?g-in:(.+)$/, componentMatcher("in", resolveGradientInComponent) as never, { autocomplete: scopedComponentAutocomplete("in", ["(oklab|oklch|srgb|hsl)", "(oklch-longer|hsl-shorter)", "<cssvar>"]) }],
   [
     /^(?:(bg|border|mask)-)?g-([1-9])(?:-(color|position|angle))?:(.+)$/,
     stopRule as never,

@@ -62,6 +62,6 @@ export const contents: Rule<Theme>[] = [
   [/^counter-increment:(.+)$/, ([, s]) => ({ "counter-increment": resolveCounterValue(s) }), { autocomplete: ["counter-increment:none", "counter-increment:[]"] }],
   [/^counter-set:(.+)$/, ([, s]) => ({ "counter-set": resolveCounterValue(s) }), { autocomplete: ["counter-set:none", "counter-set:[]"] }],
   [/^content:(.+)$/, ([, v]) => ({ content: h.bracket.none.empty.cssvar.global(v) }), { autocomplete: "content:[]" }],
-  [/^quotes:(.+)$/, ([, s]) => ({ quotes: h.bracket.cssvar.global(s) }), { autocomplete: ["quotes:none", "quotes:auto", "quotes:$q"] }],
-  [/^string-set:(.+)$/, ([, s]) => ({ "string-set": h.bracket.cssvar.global(s) }), { autocomplete: ["string-set:none", "string-set:[heading_content(text)]", "string-set:$strings"] }],
+  [/^quotes:(.+)$/, ([, s]) => ({ quotes: h.bracket.cssvar.global(s) }), { autocomplete: ["quotes:none", "quotes:auto", "quotes:<cssvar>"] }],
+  [/^string-set:(.+)$/, ([, s]) => ({ "string-set": h.bracket.cssvar.global(s) }), { autocomplete: ["string-set:none", "string-set:[heading_content(text)]", "string-set:<cssvar>"] }],
 ];
