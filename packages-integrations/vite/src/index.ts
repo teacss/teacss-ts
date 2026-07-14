@@ -1,9 +1,10 @@
+import { join, resolve } from "node:path";
 import process from "node:process";
 import type { TeacssPluginContext, UserConfigDefaults } from "@teacss/core";
 import { CSS_PLACEHOLDER } from "@teacss/core";
 import transformerDirectives from "@teacss/directives";
 import { applyTransformerPipeline, createContext } from "@teacss/runtime";
-import type { LightningCSSOptions, Plugin, ViteDevServer, UserConfig as ViteUserConfig } from "vite";
+import { type LightningCSSOptions, normalizePath, type Plugin, type ViteDevServer, type UserConfig as ViteUserConfig } from "vite";
 import type { TeacssVitePluginConfig } from "./types";
 
 export * from "./types";
@@ -48,8 +49,18 @@ export function pluginTeacss<Theme extends object>(configOrPath?: TeacssVitePlug
   // a config reload while Vite is watching.
   const configSources = new Set<string>();
 
-  function recordConfigSources() {
-    for (const file of ctx.getConfigFileList()) configSources.add(file);
+  function recordConfigSources(root?: string) {
+    const activeSources = ctx.getConfigFileList().map(normalizePath);
+    for (const file of activeSources) configSources.add(file);
+    if (!root || typeof engineConfig === "object") return;
+
+    const target = normalizePath(typeof engineConfig === "string" ? resolve(root, engineConfig) : root);
+    // A string that resolves directly to the active source is an explicit entry
+    // file. Otherwise it is a discovery root whose topology can change.
+    if (activeSources.includes(target)) return;
+    configSources.add(normalizePath(join(target, "package.json")));
+    configSources.add(normalizePath(join(target, "index.css")));
+    configSources.add(normalizePath(join(target, "src", "index.css")));
   }
 
   async function resolveEntryId() {
@@ -96,7 +107,7 @@ export function pluginTeacss<Theme extends object>(configOrPath?: TeacssVitePlug
     async configResolved(config) {
       isDev = config.command === "serve";
       await ctx.updateRoot(config.root);
-      recordConfigSources();
+      recordConfigSources(config.root);
       await resolveEntryId();
     },
 
@@ -149,9 +160,9 @@ export function pluginTeacss<Theme extends object>(configOrPath?: TeacssVitePlug
     async watchChange(id, change) {
       let changed = false;
 
-      if (configSources.has(id)) {
+      if (configSources.has(normalizePath(id))) {
         await ctx.reloadConfig();
-        recordConfigSources();
+        recordConfigSources(ctx.root);
         for (const file of configSources) this.addWatchFile(file);
         await resolveEntryId();
         changed = true;

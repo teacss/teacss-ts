@@ -1,6 +1,6 @@
 import process from "node:process";
 import type { FSWatcher } from "chokidar";
-import { resolve } from "pathe";
+import { normalize, resolve } from "pathe";
 import { debounce } from "perfect-debounce";
 import type { ResolvedCliOptions } from "./types";
 
@@ -36,6 +36,16 @@ export function resolveWatchFiles(options: Pick<ResolvedCliOptions, "cwd" | "ent
   }
 
   return files;
+}
+
+export function resolveConfigWatchFiles(cwd: string, configPath: string | undefined, activeSources: string[]) {
+  const sources = activeSources.map(normalize);
+  const target = normalize(resolve(cwd, configPath || "."));
+  // A target equal to the active source is an explicit CSS entry. Otherwise it
+  // is a discovery root whose package/convention candidates may change.
+  if (sources.includes(target)) return sources;
+
+  return Array.from(new Set([...sources, resolve(target, "package.json"), resolve(target, "index.css"), resolve(target, "src/index.css")]));
 }
 
 export function isOutputFile(cwd: string, outputFiles: Iterable<string>, file: string) {

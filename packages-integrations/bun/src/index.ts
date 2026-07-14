@@ -46,12 +46,15 @@ export function pluginTeacss(configOrPath?: UserConfig<object> | string, default
     // Inline `@apply` (+ `@screen` / `theme()` / `icon()`) in `.css` files.
     transformers: [...(defaults.transformers ?? []), transformerDirectives()],
   });
+  let setupRoot: string | undefined;
 
   return {
     name: "teacss",
     async setup(build) {
       const root = build.config.root ?? process.cwd();
-      await ctx.updateRoot(root);
+      if (setupRoot === root) await ctx.reloadConfig();
+      else await ctx.updateRoot(root);
+      setupRoot = root;
       await ctx.ready;
 
       // `virtual:teacss.css` / `teacss.css` → generated utilities.

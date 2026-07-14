@@ -78,6 +78,31 @@ describe("@teacss/bun plugin", () => {
     expect(css.includes(".source\\:matched")).toEqual(true);
   });
 
+  it("reloads CSS entry config when a plugin instance is reused", async () => {
+    const base = join(import.meta.dir, ".tmp");
+    mkdirSync(base, { recursive: true });
+    const configRoot = mkdtempSync(join(base, "config-reuse-"));
+    const entry = join(configRoot, "index.css");
+    writeFileSync(join(configRoot, "App.tsx"), 'export default () => <div class="bg-color:brand-500" />;');
+    writeFileSync(join(configRoot, "entry.ts"), 'import "virtual:teacss.css";\n');
+    writeFileSync(entry, '@preset "@teacss/preset-standard";\n@custom { --color-brand-500: #111111; }\n@teacss;\n');
+    const plugin = pluginTeacss();
+
+    try {
+      const first = await Bun.build({ entrypoints: [join(configRoot, "entry.ts")], root: configRoot, plugins: [plugin] });
+      expect((await cssFrom(first)).includes("#111")).toEqual(true);
+
+      writeFileSync(entry, '@preset "@teacss/preset-standard";\n@custom { --color-brand-500: #222222; }\n@teacss;\n');
+      const second = await Bun.build({ entrypoints: [join(configRoot, "entry.ts")], root: configRoot, plugins: [plugin] });
+      const css = await cssFrom(second);
+
+      expect(css.includes("#222")).toEqual(true);
+      expect(css.includes("#111")).toEqual(false);
+    } finally {
+      rmSync(configRoot, { recursive: true, force: true });
+    }
+  });
+
   it("reports unreadable scanned files instead of treating them as empty", async () => {
     const source = join(root, "blocked.tea");
     writeFileSync(source, '<div class="p:4" />\n');

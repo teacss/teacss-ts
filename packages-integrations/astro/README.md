@@ -17,6 +17,14 @@ export default defineConfig({
 ```
 
 Use `injectEntry: false` when you want to import `virtual:teacss.css` yourself.
+String values are complete module statements, not paths:
+
+```ts
+pluginTeacss({
+  injectEntry: 'import "./src/styles.css";',
+  injectExtra: ['import "./src/fonts.css";'],
+});
+```
 
 ## Status
 

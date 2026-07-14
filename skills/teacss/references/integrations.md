@@ -71,6 +71,8 @@ export default defineConfig({
 
 Astro registers the Vite plugin and injects the generated stylesheet. Use
 `injectEntry: false` only when importing `virtual:teacss.css` manually.
+When using a string for `injectEntry` or values in `injectExtra`, pass complete
+module statements such as `import "./src/styles.css";`, not bare paths.
 
 ## Rsbuild
 

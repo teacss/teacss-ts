@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { consola } from "consola";
 import { build } from "./index";
 import type { ResolvedCliOptions } from "./types";
-import { createBuildScheduler, getWatcher, isOutputFile, resolveWatchFiles, resolveWatchPatterns } from "./watcher";
+import { createBuildScheduler, getWatcher, isOutputFile, resolveConfigWatchFiles, resolveWatchFiles, resolveWatchPatterns } from "./watcher";
 
 function options(entries: ResolvedCliOptions["entries"]): Pick<ResolvedCliOptions, "cwd" | "entries"> {
   return {
@@ -65,6 +65,11 @@ it("combines resolved watch roots with current source and config sources", () =>
   );
 
   expect(watched).toEqual(["/repo/src", "/repo/stories", "/repo/src/app.css", "/repo/index.css"]);
+});
+
+it("includes files that can change CSS entry discovery", () => {
+  expect(resolveConfigWatchFiles("/repo", undefined, ["/repo/src/index.css"])).toEqual(["/repo/src/index.css", "/repo/package.json", "/repo/index.css"]);
+  expect(resolveConfigWatchFiles("/repo", "custom.css", ["/repo/custom.css"])).toEqual(["/repo/custom.css"]);
 });
 
 it("recognizes relative output keys from absolute watcher event paths", () => {
@@ -165,6 +170,36 @@ it("reloads a CSS configuration entry after it is deleted and recreated", async 
       await waitFor(() => existsSync(output) && !readFileSync(output, "utf8").includes("#111111"));
 
       writeFileSync(entry, '@preset "@teacss/preset-standard";\n@custom { --color-brand-500: #222222; }\n@teacss;\n');
+      await waitFor(() => existsSync(output) && readFileSync(output, "utf8").includes("#222222"));
+
+      expect(readFileSync(output, "utf8").includes("#111111")).toEqual(false);
+    } finally {
+      await watcher.close();
+    }
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+it("reloads when a higher-priority CSS entry is added", async () => {
+  const base = join(import.meta.dir, ".tmp");
+  mkdirSync(base, { recursive: true });
+  const root = mkdtempSync(join(base, "config-priority-"));
+  const source = join(root, "index.html");
+  const fallbackEntry = join(root, "src", "index.css");
+  const primaryEntry = join(root, "index.css");
+  const output = join(root, "tea.css");
+  mkdirSync(join(root, "src"), { recursive: true });
+  writeFileSync(source, '<div class="bg-color:brand-500"></div>\n');
+  writeFileSync(fallbackEntry, '@preset "@teacss/preset-standard";\n@custom { --color-brand-500: #111111; }\n@teacss;\n');
+
+  try {
+    await build({ cwd: root, patterns: ["index.html"], outFile: output, watch: true });
+    const watcher = await getWatcher();
+    try {
+      await waitFor(() => existsSync(output) && readFileSync(output, "utf8").includes("#111111"));
+
+      writeFileSync(primaryEntry, '@preset "@teacss/preset-standard";\n@custom { --color-brand-500: #222222; }\n@teacss;\n');
       await waitFor(() => existsSync(output) && readFileSync(output, "utf8").includes("#222222"));
 
       expect(readFileSync(output, "utf8").includes("#111111")).toEqual(false);

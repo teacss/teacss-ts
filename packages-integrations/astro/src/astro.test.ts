@@ -58,6 +58,16 @@ it("serves the injected entry via the teacss:astro plugin", async () => {
   expect(inject.load("/project/not-teacss-astro")).toBeUndefined();
 });
 
+it("uses string injection options as complete module statements", () => {
+  const integration = pluginTeacss({ injectEntry: 'import "./styles.css";', injectExtra: ['import "./fonts.css";'] });
+  let viteConfig: any;
+  integration.hooks["astro:config:setup"]!({ updateConfig: (c: any) => (viteConfig = c), injectScript: () => {} } as any);
+
+  const inject = viteConfig.vite.plugins.flat().find((plugin: any) => plugin.name === "teacss:astro");
+
+  expect(inject.load("teacss-astro")).toEqual('import "./styles.css";\nimport "./fonts.css";');
+});
+
 it("loads the CSS entry by default when no inline TeaCSS config is passed", async () => {
   const dir = tempRoot();
   writeFileSync(join(dir, "index.css"), '@preset "@teacss/preset-standard";\n@custom { --color-brand-500: #abcabc; }\n@teacss;\n');

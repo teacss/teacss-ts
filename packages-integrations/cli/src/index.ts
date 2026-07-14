@@ -12,7 +12,21 @@ import { version } from "../package.json";
 import { debugDetailsTable } from "./debug";
 import { handleError, PrettyError } from "./errors";
 import type { CliOptions, FileEntryItem, ResolvedCliOptions } from "./types";
-import { createBuildScheduler, getWatcher, isOutputFile, resolveWatchFiles } from "./watcher";
+import { createBuildScheduler, getWatcher, isOutputFile, resolveConfigWatchFiles, resolveWatchFiles } from "./watcher";
+
+async function applyFallbackPreset(ctx: ReturnType<typeof createContext>, preset: CliOptions["preset"]) {
+  if (ctx.getConfigFileList().length || !preset) return;
+
+  const defaultPresets = {
+    standard: async () => (await import("@teacss/preset-standard")).presetStandard(),
+  };
+
+  if (!Object.hasOwn(defaultPresets, preset)) throw new PrettyError(`Unknown preset "${preset}". Available preset: standard.`);
+  await ctx.generator.setConfig({
+    presets: [await defaultPresets[preset]()],
+    transformers: [transformerDirectives()],
+  });
+}
 
 async function resolveOptions(options: CliOptions, userConfig: ResolvedConfig): Promise<ResolvedCliOptions> {
   const resolvedOptions = {
@@ -55,21 +69,8 @@ export async function initializeConfig(options: CliOptions) {
   // Always register the directives transformer so `@apply` (+ `@screen`/`theme()`/
   // `icon()`) is inlined in `.css` — not only the no-config fallback path.
   const ctx = createContext<UserConfig>(configPath, { transformers: [transformerDirectives()] });
-  const configSources = (await ctx.updateRoot(cwd)).sources.map(normalize);
-
-  if (!configSources.length) {
-    const defaultPresets = {
-      standard: async () => (await import("@teacss/preset-standard")).presetStandard(),
-    };
-
-    if (preset) {
-      if (!Object.hasOwn(defaultPresets, preset)) throw new PrettyError(`Unknown preset "${preset}". Available preset: standard.`);
-      await ctx.generator.setConfig({
-        presets: [await defaultPresets[preset]()],
-        transformers: [transformerDirectives()],
-      });
-    }
-  }
+  await ctx.updateRoot(cwd);
+  await applyFallbackPreset(ctx, preset);
 
   return { ctx, config: ctx.generator.config };
 }
@@ -172,7 +173,7 @@ export async function build(_options: CliOptions) {
     const sourceFiles = Array.from(fileCache.values()).flatMap((files: FileEntryItem[]) => files.map((f) => f.id));
     // Retain previously seen config sources so a deleted entry is still
     // recognized when the watcher reports its recreation.
-    const configSources = new Set(ctx.getConfigFileList().map(normalize));
+    const configSources = new Set(resolveConfigWatchFiles(options.cwd, _options.config, ctx.getConfigFileList()));
     const watchedFiles = resolveWatchFiles(options, sourceFiles, Array.from(configSources));
 
     watcher.add(watchedFiles);
@@ -187,6 +188,7 @@ export async function build(_options: CliOptions) {
 
       if (configSources.has(absolutePath)) {
         await ctx.reloadConfig();
+        await applyFallbackPreset(ctx, _options.preset);
         const newOptions = await resolveOptions(_options, ctx.generator.config);
         Object.assign(options, newOptions);
         await parseEntries(options, fileCache);

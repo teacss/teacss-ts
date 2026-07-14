@@ -96,7 +96,7 @@ it("removes tokens when a served module becomes ignored", async () => {
   expect(css.includes(".p\\:4")).toEqual(false);
 });
 
-it("registers the CSS configuration entry as a watched file", async () => {
+it("registers the CSS entry and entry-discovery topology as watched files", async () => {
   const configRoot = configTempDir("config-watch-");
   const entry = join(configRoot, "index.css");
   writeFileSync(entry, '@preset "@teacss/preset-standard";\n@teacss;\n');
@@ -110,7 +110,29 @@ it("registers the CSS configuration entry as a watched file", async () => {
     },
   });
 
-  expect(watched).toEqual([entry]);
+  expect(watched).toEqual([entry, join(configRoot, "package.json"), join(configRoot, "src", "index.css")]);
+});
+
+it("reloads when a higher-priority CSS entry is added", async () => {
+  const configRoot = configTempDir("config-priority-");
+  const fallbackEntry = join(configRoot, "src", "index.css");
+  const primaryEntry = join(configRoot, "index.css");
+  mkdirSync(join(configRoot, "src"), { recursive: true });
+  writeFileSync(fallbackEntry, '@preset "@teacss/preset-standard";\n@custom { --color-brand-500: #111111; }\n@teacss;\n');
+  const main = pluginTeacss()[0] as any;
+  const id = join(configRoot, "app.tsx");
+
+  await main.configResolved({ command: "serve", root: configRoot });
+  const resolved = await main.resolveId("virtual:teacss.css");
+  await main.transform('<div class="bg-color:brand-500"></div>', id);
+  expect((await main.load(resolved)).includes("#111111")).toEqual(true);
+
+  writeFileSync(primaryEntry, '@preset "@teacss/preset-standard";\n@custom { --color-brand-500: #222222; }\n@teacss;\n');
+  await main.watchChange.call({ addWatchFile() {} }, primaryEntry, { event: "create" });
+
+  const css = await main.load(resolved);
+  expect(css.includes("#222222")).toEqual(true);
+  expect(css.includes("#111111")).toEqual(false);
 });
 
 it("reloads the CSS configuration entry when it changes", async () => {
