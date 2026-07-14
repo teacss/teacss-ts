@@ -154,15 +154,19 @@ describe("audit-standard-stories", () => {
     expect(properties.includes("view-timeline-inset")).toEqual(true);
   });
 
-  it("keeps draft box-shadow longhands out of the current story surface", () => {
+  it("keeps the standard box-shadow family Planned while exposing TeaCSS shadow", () => {
     const properties = uniqueProperties(categories.shadows);
     const stories = parseStandardStories(readFileSync(new URL("../stories/shadows/shadows.stories.tsx", import.meta.url), "utf8"));
 
+    expect(properties.includes("shadow")).toEqual(true);
+    expect(properties.includes("box-shadow")).toEqual(false);
     expect(properties.includes("box-shadow-offset")).toEqual(false);
     expect(properties.includes("box-shadow-blur")).toEqual(false);
     expect(properties.includes("box-shadow-spread")).toEqual(false);
     expect(properties.includes("box-shadow-position")).toEqual(false);
     expect(properties.includes("box-shadow-color")).toEqual(false);
+    expect(stories.some((story) => story.property === "shadow")).toEqual(true);
+    expect(stories.some((story) => story.property === "box-shadow")).toEqual(false);
     expect(stories.some((story) => story.property === "box-shadow-offset")).toEqual(false);
     expect(stories.some((story) => story.property === "box-shadow-blur")).toEqual(false);
     expect(stories.some((story) => story.property === "box-shadow-spread")).toEqual(false);

@@ -57,6 +57,7 @@ export const w3cCssPropertyAliases: Record<string, string | null> = {
   "scrollbar-track": "scrollbar-color",
   sepia: "filter",
   "shadow-color": "box-shadow",
+  shadow: "box-shadow",
   skew: "transform",
   "skew-x": "transform",
   "skew-y": "transform",

@@ -5,9 +5,9 @@ import { hasInvalidTextShadowRadius, isRingLengthValue } from "../helpers/shadow
 import type { Theme } from "../types";
 
 /**
- * Shadow & ring utilities: box-shadow / inset-shadow / text-shadow + ring / inset-ring.
+ * Shadow & ring utilities: shadow / inset-shadow / text-shadow + ring / inset-ring.
  *
- * box-shadow / inset-shadow / ring / inset-ring each write an independent layer var
+ * shadow / inset-shadow / ring / inset-ring each write an independent layer var
  * (--T-shadow / --T-inset-shadow / --T-ring-shadow / --T-inset-ring-shadow) composed into
  * one box-shadow, so they stack instead of overwriting. A themed key writes its layer list on
  * the element so the matching element-local color variable can recolor it. Scales come from
@@ -186,7 +186,7 @@ function ringRules(): Rule<Theme>[] {
   ];
 }
 
-// Value prefix (`box-shadow:` / `inset-shadow:` / `text-shadow:`) — themed key, arbitrary `[…]`, `$var`,
+// Value prefix (`shadow:` / `inset-shadow:` / `text-shadow:`) — themed key, arbitrary `[…]`, `$var`,
 // globals, and the `<key>/NN` opacity modifier. NOT a color: a bare color value returns nothing (v00.01) —
 // use the explicit `shadow-color:` / `inset-shadow-color:` / `text-shadow-color:` prefixes instead.
 function shadowRule(scaleKey: "shadow" | "insetShadow" | "textShadow", property: string, layerVar: string | null, colorVar: string): DynamicMatcher<Theme> {
@@ -214,10 +214,10 @@ function shadowRule(scaleKey: "shadow" | "insetShadow" | "textShadow", property:
 }
 
 export const shadows: Rule<Theme>[] = [
-  // ── box-shadow / inset-shadow (independent layer vars, composed) ───────────
-  // Value prefixes only (no `shadow:` abbrev, v00.01): `box-shadow:` / `inset-shadow:` take the shadow
+  // ── shadow / inset-shadow (independent layer vars, composed) ──────────────
+  // `shadow:` / `inset-shadow:` take the shadow
   // value; color goes through the explicit `shadow-color:` / `inset-shadow-color:` prefixes.
-  [/^box-shadow:(.+)$/, shadowRule("shadow", "box-shadow", "--T-shadow", "--T-shadow-color"), { autocomplete: ["box-shadow:$shadow", "box-shadow:[]"] }],
+  [/^shadow:(.+)$/, shadowRule("shadow", "box-shadow", "--T-shadow", "--T-shadow-color"), { autocomplete: ["shadow:$shadow", "shadow:[]"] }],
   [/^shadow-color:(.+)$/, shadowColorHandler("--T-shadow-color"), { autocomplete: "shadow-color:$colors" }],
   [/^inset-shadow:(.+)$/, shadowRule("insetShadow", "box-shadow", "--T-inset-shadow", "--T-inset-shadow-color"), { autocomplete: ["inset-shadow:$inset-shadow", "inset-shadow:[]"] }],
   [/^inset-shadow-color:(.+)$/, shadowColorHandler("--T-inset-shadow-color"), { autocomplete: "inset-shadow-color:$colors" }],

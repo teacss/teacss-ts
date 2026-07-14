@@ -9,7 +9,7 @@ const anchorSampleClassName = "d:grid gap:[6px] flex:[1_1_280px] min-w:0 max-w:f
 const anchorSampleLabelClassName = "m:0 d:flex flex-wrap:wrap gap:1x align-items:center font-size:[12px] text-color:[color-mix(in_oklab,currentColor_58%,transparent)] overflow-wrap:anywhere word-break:break-word";
 const anchorSurfaceClassName = `${demoCompactFrameClassName} position:relative min-h:[148px] p:[14px] overflow:hidden box-sizing:border d:grid place-items:center`;
 const anchorTargetClassName = "bg-color:#0f766e text-color:#fff p-y:[6px] p-x:[10px] min-w:[116px] min-h:[34px] d:grid place-items:center text-align:center box-sizing:border";
-const anchorCalloutClassName = "position:absolute min-w:[104px] bg-color:#0ea5e9 text-color:#fff p-y:[6px] p-x:[10px] box-shadow:[0_8px_18px_rgb(15_23_42_/_0.16)] text-align:center box-sizing:border";
+const anchorCalloutClassName = "position:absolute min-w:[104px] bg-color:#0ea5e9 text-color:#fff p-y:[6px] p-x:[10px] shadow:[0_8px_18px_rgb(15_23_42_/_0.16)] text-align:center box-sizing:border";
 const anchorMutedTargetClassName = `${anchorTargetClassName} bg-color:[color-mix(in_oklab,currentColor_18%,transparent)] text-color:[color-mix(in_oklab,currentColor_58%,transparent)]`;
 
 function AnchorToken({ className }: { className: string }) {
@@ -303,7 +303,7 @@ const anchorDemoGridClassName = "d:grid grid-columns:[repeat(auto-fit,minmax(min
 const anchorDemoSampleClassName = "d:grid gap:[6px] min-w:0 max-w:full";
 const anchorDemoSurfaceClassName = `${demoCompactFrameClassName} position:relative anchor-scope:all min-w:0 min-h:[164px] d:grid place-items:center overflow:hidden box-sizing:border`;
 const anchorDemoTargetClassName = "d:grid place-items:center min-w:[78px] min-h:[34px] p-y:[6px] p-x:[10px] bg-color:#0f766e text-color:#fff text-align:center box-sizing:border font-size:[12px] font-weight:[650]";
-const anchorDemoPanelLayoutClassName = "d:grid place-items:center p-y:[7px] p-x:[10px] text-align:center box-sizing:border font-size:[12px] font-weight:[650] box-shadow:[0_10px_22px_color-mix(in_oklab,black_16%,transparent)]";
+const anchorDemoPanelLayoutClassName = "d:grid place-items:center p-y:[7px] p-x:[10px] text-align:center box-sizing:border font-size:[12px] font-weight:[650] shadow:[0_10px_22px_color-mix(in_oklab,black_16%,transparent)]";
 const anchorDemoPanelClassName = `${anchorDemoPanelLayoutClassName} min-w:[104px] max-w:[142px] min-h:[38px] bg-color:#0ea5e9 text-color:#fff`;
 const anchorDemoGuideClassName = "position:absolute i-t:2x i-l:2x m:0 max-w:[calc(100%_-_16px)] font-size:[11.5px] line-height:[1.35] text-color:[color-mix(in_oklab,currentColor_58%,transparent)]";
 const anchorReferenceSurfaceClassName = `${demoCompactFrameClassName} min-w:0 min-h:[92px] d:flex flex-wrap:wrap gap:2x align-content:center align-items:center box-sizing:border`;

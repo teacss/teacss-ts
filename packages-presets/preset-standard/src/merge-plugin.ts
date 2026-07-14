@@ -14,7 +14,7 @@ const nonnegativeFilterComponentPrefixes = new Set(["blur", "brightness", "contr
 const filterAmountPrefixes = new Set(["brightness", "contrast", "grayscale", "invert", "filter-opacity", "saturate", "sepia", "backdrop-brightness", "backdrop-contrast", "backdrop-grayscale", "backdrop-invert", "backdrop-opacity", "backdrop-saturate", "backdrop-sepia"]);
 const hueRotatePrefixes = new Set(["hue-rotate", "backdrop-hue-rotate"]);
 const shadowCompositionFamilies = new Map([
-  ["box-shadow", "shadow"],
+  ["shadow", "shadow"],
   ["inset-shadow", "inset-shadow"],
   ["ring", "ring"],
   ["ring-width", "ring"],
@@ -392,8 +392,8 @@ function resolveShadowComposition(earlier: MergerTokenView, later: MergerTokenVi
   const earlierFamily = shadowCompositionFamilies.get(earlier.prefix);
   const laterFamily = shadowCompositionFamilies.get(later.prefix);
   if (earlierFamily == null || laterFamily == null || earlierFamily === laterFamily) return null;
-  const earlierResetsProperty = (earlier.prefix === "box-shadow" || earlier.prefix === "inset-shadow") && earlier.value != null && globalKeywords.has(earlier.value);
-  const laterResetsProperty = (later.prefix === "box-shadow" || later.prefix === "inset-shadow") && later.value != null && globalKeywords.has(later.value);
+  const earlierResetsProperty = (earlier.prefix === "shadow" || earlier.prefix === "inset-shadow") && earlier.value != null && globalKeywords.has(earlier.value);
+  const laterResetsProperty = (later.prefix === "shadow" || later.prefix === "inset-shadow") && later.value != null && globalKeywords.has(later.value);
   if (earlierResetsProperty || laterResetsProperty) return earlier.important && !later.important ? "later" : "earlier";
   return "none";
 }
@@ -1416,7 +1416,7 @@ function isClearlyInvalidShadowToken(token: MergerTokenView): boolean {
     const arbitrary = decodeArbitraryValue(value);
     return arbitrary != null && hasInvalidTextShadowRadius(arbitrary);
   }
-  return (token.prefix === "box-shadow" || token.prefix === "inset-shadow") && (value == null || value.length === 0);
+  return (token.prefix === "shadow" || token.prefix === "inset-shadow") && (value == null || value.length === 0);
 }
 
 function resolveRawFilter(earlier: MergerTokenView, later: MergerTokenView): ResolveVerdict | null {

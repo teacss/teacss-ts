@@ -680,7 +680,7 @@ function ShapeWrapSample({ className, children }: { className: string; children:
   const shapeKind = className.includes("[circle") ? "circle" : className.includes("border-box") ? "border-box" : "rectangle";
   const contourLabel = shapeKind === "circle" ? "circle float contour" : shapeKind === "border-box" ? "border-box float contour" : "rectangular float contour";
   const shapeClassName = shapeKind === "circle" ? "radius:full clip-path:[circle(50%)]" : "";
-  const marginClassName = hasMargin ? "m-e:[28px] box-shadow:[0_0_0_14px_color-mix(in_oklab,#14b8a6_22%,transparent)]" : "m-e:4x";
+  const marginClassName = hasMargin ? "m-e:[28px] shadow:[0_0_0_14px_color-mix(in_oklab,#14b8a6_22%,transparent)]" : "m-e:4x";
   return (
     <LabeledSample label={className}>
       <div data-shape-wrap-sample={className} className={`${frameClassName} max-w:[372px] min-h:[160px] line-height:[1.45]`}>
@@ -1086,7 +1086,7 @@ function OverflowClipMarginSample({ className, children = "clipped glow" }: { cl
         {guides.map((guideClassName, index) => (
           <span aria-hidden key={`${className}-${index}`} data-overflow-clip-margin-guide={className} className={guideClassName} />
         ))}
-        <div className="w:[116px] h:[24px] d:grid place-items:center bg-color:[#14b8a6] box-shadow:[0_0_0_12px_color-mix(in_oklab,#14b8a6_35%,transparent)] text-color:white font-size:[11px] font-weight:7x">{children}</div>
+        <div className="w:[116px] h:[24px] d:grid place-items:center bg-color:[#14b8a6] shadow:[0_0_0_12px_color-mix(in_oklab,#14b8a6_35%,transparent)] text-color:white font-size:[11px] font-weight:7x">{children}</div>
       </div>
     </LabeledSample>
   );

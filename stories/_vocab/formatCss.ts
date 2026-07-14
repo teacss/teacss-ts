@@ -1,4 +1,4 @@
-// CSS-escape a class token into a selector: `box-shadow:4x` → `.box-shadow\:4x`.
+// CSS-escape a class token into a selector: `shadow:4x` → `.shadow\:4x`.
 // Matches what the generator emits (every non `[A-Za-z0-9_-]` char is escaped).
 const toSelector = (cls: string) => `.${cls.replace(/[^\w-]/g, (ch) => `\\${ch}`)}`;
 

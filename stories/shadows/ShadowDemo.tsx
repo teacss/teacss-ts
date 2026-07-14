@@ -135,7 +135,7 @@ function ShadowColorTokenReference({ property, rows }: { property: string; rows:
 }
 
 function isThemeShadowRow(property: string, row: GeneratedGuidanceRow) {
-  return (property === "box-shadow" || property === "inset-shadow" || property === "text-shadow") && /^(?:none|px|[1-9]x)$/.test(row.value);
+  return (property === "shadow" || property === "inset-shadow" || property === "text-shadow") && /^(?:none|px|[1-9]x)$/.test(row.value);
 }
 
 function isSupportedShadowValue(row: GeneratedGuidanceRow) {
@@ -162,7 +162,7 @@ function shadowValueReferenceRow(property: string, value: string, css: string, g
 }
 
 function shadowValueAdditionalRows(property: string): GeneratedGuidanceRow[] {
-  if (property === "box-shadow") {
+  if (property === "shadow") {
     return [shadowValueReferenceRow(property, "1x/20", `--T-shadow:${outerShadow1xCss};${composedBoxShadowCss}--T-shadow-color:color-mix(in oklab, #000 20%, transparent);`, "Uses the 1x theme shadow with its default black color reduced to 20% opacity.")];
   }
 
@@ -251,7 +251,7 @@ function ShadowExamplesSection({ groups }: { groups: readonly CoreExampleGroup<S
 }
 
 function ShadowDemoCanvas({ title, intro, examplesNote, groups }: { title: string; intro: ReactNode; examplesNote: ReactNode; groups: readonly CoreExampleGroup<ShadowExampleSample>[] }) {
-  const isComposedShadowValue = title === "box-shadow" || title === "inset-shadow" || title === "text-shadow";
+  const isComposedShadowValue = title === "shadow" || title === "inset-shadow" || title === "text-shadow";
   const referenceNote = shadowColorTarget(title)
     ? `Theme color tokens, CSS color keywords, TeaCSS-supported color forms, and global keywords for ${title}.`
     : isComposedShadowValue
@@ -272,7 +272,7 @@ function shadowGuidance(property: string, value: string, className: string) {
   const colorTarget = shadowColorTarget(property);
   if (colorTarget) return shadowColorGuidance(colorTarget, value);
 
-  if (property === "box-shadow") {
+  if (property === "shadow") {
     if (value === "none") return "Uses the theme's transparent none token to clear the outer shadow layer while preserving shadow composition.";
     if (value === "px") return "Uses a sharp 1px perimeter shadow, suitable for a border-like edge rather than elevation.";
     if (value.startsWith("[")) return "Uses a complete arbitrary outer-shadow layer instead of a theme step.";
@@ -325,7 +325,7 @@ function ShadowColorProofNote({ token }: { token: string }) {
   return <BrowserGatedNote>Computed-style reference: {token} writes a TeaCSS custom property consumed by a generated shadow token; inspect the emitted CSS variables if the browser serializes the composed shadow with fallback colors.</BrowserGatedNote>;
 }
 
-const boxShadowSamples = [{ className: "box-shadow:none" }, { className: "box-shadow:1x" }, { className: "box-shadow:2x" }, { className: "box-shadow:3x" }, { className: "box-shadow:4x" }, { className: "box-shadow:5x" }, { className: "box-shadow:6x" }] as const;
+const shadowSamples = [{ className: "shadow:none" }, { className: "shadow:1x" }, { className: "shadow:2x" }, { className: "shadow:3x" }, { className: "shadow:4x" }, { className: "shadow:5x" }, { className: "shadow:6x" }] as const;
 
 const insetShadowSamples = [
   { className: "inset-shadow:none", sampleClassName: "inset-shadow:none" },
@@ -389,24 +389,24 @@ const ringOffsetSamples = [
 // Per-property demos: each renders above its property's reference list,
 // illustrating representative values along the scale.
 
-export function BoxShadowDemo() {
+export function ShadowDemo() {
   const groups: readonly CoreExampleGroup<ShadowExampleSample>[] = [
     {
-      title: "box-shadow:",
+      title: "shadow:",
       note: "Every generated elevation token is shown as a real box so the scale can be compared at a glance.",
-      samples: [shadowSamplesNode("box-shadow-scale", boxShadowSamples, undefined, elevatedShadowGridClassName)],
+      samples: [shadowSamplesNode("shadow-scale", shadowSamples, undefined, elevatedShadowGridClassName)],
     },
     {
       title: "shadow color composition",
-      note: "A colored shadow uses shadow-color to tint the themed box-shadow layer.",
-      samples: [shadowSamplesNode("themed-shadow-composition", [{ className: "box-shadow:4x shadow-color:teal-700", children: "tinted" }])],
+      note: "A colored shadow uses shadow-color to tint the themed outer-shadow layer.",
+      samples: [shadowSamplesNode("themed-shadow-composition", [{ className: "shadow:4x shadow-color:teal-700", children: "tinted" }])],
     },
   ];
 
   return (
     <ShadowDemoCanvas
-      title="box-shadow"
-      intro="The generated outer box-shadow scale draws outside the box. It runs from none through 1x-6x, and larger steps make the element read as more elevated. Shadow layers compose, so an outer box-shadow can stack with a ring or inset shadow."
+      title="shadow"
+      intro="shadow: sets TeaCSS's outer-shadow layer and emits it through the composed box-shadow stack. The generated scale runs from none through 1x-6x, and larger steps make the element read as more elevated. It can stack with a ring or inset shadow."
       examplesNote="Each row shows the generated elevation scale or a composed color-shadow example."
       groups={groups}
     />
@@ -537,7 +537,7 @@ export function RingColorDemo() {
           [
             { className: "ring-color:teal-500", sampleClassName: "ring-width:2 ring-color:teal-500", children: "teal" },
             { className: "ring-color:sky-500", sampleClassName: "ring-width:2 ring-color:sky-500", children: "sky" },
-            { className: "box-shadow:4x", sampleClassName: "box-shadow:4x ring-width:2 ring-color:teal-500", children: "shadow + ring", surfaceClassName: `${boxClassName} m:[10px]` },
+            { className: "shadow:4x", sampleClassName: "shadow:4x ring-width:2 ring-color:teal-500", children: "shadow + ring", surfaceClassName: `${boxClassName} m:[10px]` },
           ],
           ringBoxClassName,
         ),
@@ -552,18 +552,18 @@ export function ShadowColorDemo() {
   const groups: readonly CoreExampleGroup<ShadowExampleSample>[] = [
     {
       title: "shadow-color:",
-      note: "Use shadow-color with a box-shadow scale token; the color changes the shadow layer, not the box fill.",
+      note: "Use shadow-color with a shadow scale token; the color changes the outer-shadow layer, not the box fill.",
       samples: [
         { key: "proof", node: <ShadowColorProofNote token="shadow-color:*" /> },
         shadowSamplesNode("shadow-color-samples", [
-          { className: "shadow-color:teal-700", sampleClassName: "box-shadow:4x shadow-color:teal-700", children: "teal" },
-          { className: "shadow-color:sky-600", sampleClassName: "box-shadow:4x shadow-color:sky-600", children: "sky" },
+          { className: "shadow-color:teal-700", sampleClassName: "shadow:4x shadow-color:teal-700", children: "teal" },
+          { className: "shadow-color:sky-600", sampleClassName: "shadow:4x shadow-color:sky-600", children: "sky" },
         ]),
       ],
     },
   ];
 
-  return <ShadowDemoCanvas title="shadow-color" intro="shadow-color recolors the themed box-shadow layer." examplesNote="Examples show theme shadow color tokens applied to a generated box-shadow layer." groups={groups} />;
+  return <ShadowDemoCanvas title="shadow-color" intro="shadow-color recolors the themed outer-shadow layer created by shadow:." examplesNote="Examples show theme shadow color tokens applied to a generated outer-shadow layer." groups={groups} />;
 }
 
 export function InsetShadowColorDemo() {

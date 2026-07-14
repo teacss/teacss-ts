@@ -20,28 +20,24 @@ const TEXT_1X = "0 1px 0 var(--T-text-shadow-color, rgb(0 0 0 / 0.15))";
 const TEXT_2X = "0 1px 1px var(--T-text-shadow-color, rgb(0 0 0 / 0.2))";
 const TEXT_5X = "0 1px 2px var(--T-text-shadow-color, rgb(0 0 0 / 0.1)),0 3px 2px var(--T-text-shadow-color, rgb(0 0 0 / 0.1)),0 4px 8px var(--T-text-shadow-color, rgb(0 0 0 / 0.1))";
 
-describe("shadow: abbrev removed (v00.01) — use box-shadow: (value) / shadow-color: (color)", () => {
-  assertRule("shadow:1x", "");
-});
+describe("shadow: (outer-shadow value prefix) — themed key resolves locally so shadow-color can recolor it", () => {
+  assertRule("shadow:none", `.shadow\\:none{--T-shadow:${SHADOW_NONE};${BOX}}`);
+  assertRule("shadow:px", `.shadow\\:px{--T-shadow:${SHADOW_PX};${BOX}}`);
+  assertRule("shadow:1x", `.shadow\\:1x{--T-shadow:${SHADOW_1X};${BOX}}`);
+  assertRule("shadow:2x", `.shadow\\:2x{--T-shadow:${SHADOW_2X};${BOX}}`);
+  assertRule("shadow:6x", `.shadow\\:6x{--T-shadow:${SHADOW_6X};${BOX}}`);
+  assertRule("shadow:1x/20", `.shadow\\:1x\\/20{--T-shadow:${SHADOW_1X};${BOX}--T-shadow-color:color-mix(in oklab, #000 20%, transparent);}`);
+  assertRule("shadow:2x/50", `.shadow\\:2x\\/50{--T-shadow:${SHADOW_2X};${BOX}--T-shadow-color:color-mix(in oklab, #000 50%, transparent);}`);
+  assertRule("shadow:[0_1px_2px_red]", `.shadow\\:\\[0_1px_2px_red\\]{--T-shadow:0 1px 2px red;${BOX}}`);
+  assertRule("shadow:[--shadow()]", `.shadow\\:\\[--shadow\\(\\)\\]{--T-shadow:--shadow();${BOX}}`);
+  assertRule("shadow:$x", `.shadow\\:\\$x{--T-shadow:var(--x);${BOX}}`);
+  assertRule("shadow:inherit", ".shadow\\:inherit{box-shadow:inherit;}");
+  assertRule("shadow:red-800", "");
 
-describe("box-shadow: (value prefix) — themed key resolves locally so shadow-color can recolor it", () => {
-  assertRule("box-shadow:none", `.box-shadow\\:none{--T-shadow:${SHADOW_NONE};${BOX}}`);
-  assertRule("box-shadow:px", `.box-shadow\\:px{--T-shadow:${SHADOW_PX};${BOX}}`);
-  assertRule("box-shadow:1x", `.box-shadow\\:1x{--T-shadow:${SHADOW_1X};${BOX}}`);
-  assertRule("box-shadow:2x", `.box-shadow\\:2x{--T-shadow:${SHADOW_2X};${BOX}}`);
-  assertRule("box-shadow:6x", `.box-shadow\\:6x{--T-shadow:${SHADOW_6X};${BOX}}`);
-  assertRule("box-shadow:1x/20", `.box-shadow\\:1x\\/20{--T-shadow:${SHADOW_1X};${BOX}--T-shadow-color:color-mix(in oklab, #000 20%, transparent);}`);
-  assertRule("box-shadow:2x/50", `.box-shadow\\:2x\\/50{--T-shadow:${SHADOW_2X};${BOX}--T-shadow-color:color-mix(in oklab, #000 50%, transparent);}`);
-  assertRule("box-shadow:[0_1px_2px_red]", `.box-shadow\\:\\[0_1px_2px_red\\]{--T-shadow:0 1px 2px red;${BOX}}`);
-  assertRule("box-shadow:[--shadow()]", `.box-shadow\\:\\[--shadow\\(\\)\\]{--T-shadow:--shadow();${BOX}}`);
-  assertRule("box-shadow:$x", `.box-shadow\\:\\$x{--T-shadow:var(--x);${BOX}}`);
-  assertRule("box-shadow:inherit", ".box-shadow\\:inherit{box-shadow:inherit;}");
-  assertRule("box-shadow:red-800", "");
-
-  assertMerge(["box-shadow:1x", "box-shadow:2x"], "box-shadow:2x");
-  assertMerge(["box-shadow:1x!", "box-shadow:2x"], "box-shadow:1x!");
-  assertMerge(["box-shadow:1x@hover", "box-shadow:2x"], "box-shadow:1x@hover box-shadow:2x");
-  assertMerge(["box-shadow:1x@hover", "box-shadow:2x@hover"], "box-shadow:2x@hover");
+  assertMerge(["shadow:1x", "shadow:2x"], "shadow:2x");
+  assertMerge(["shadow:1x!", "shadow:2x"], "shadow:1x!");
+  assertMerge(["shadow:1x@hover", "shadow:2x"], "shadow:1x@hover shadow:2x");
+  assertMerge(["shadow:1x@hover", "shadow:2x@hover"], "shadow:2x@hover");
 
   it("wraps a nested trailing color and supplies currentColor when a custom theme layer omits color", async () => {
     const generator = await createGenerator({
@@ -59,23 +55,23 @@ describe("box-shadow: (value prefix) — themed key resolves locally so shadow-c
         },
       },
     });
-    const colorless = await generator.generate("box-shadow:colorless", { minify: true, preflights: false });
-    const colorHdr = await generator.generate("box-shadow:colorHdr", { minify: true, preflights: false });
-    const colorLayers = await generator.generate("box-shadow:colorLayers", { minify: true, preflights: false });
-    const hdr = await generator.generate("box-shadow:hdr", { minify: true, preflights: false });
-    const leading = await generator.generate("box-shadow:leading", { minify: true, preflights: false });
-    const nested = await generator.generate("box-shadow:nested", { minify: true, preflights: false });
-    const trailingInset = await generator.generate("box-shadow:trailingInset", { minify: true, preflights: false });
-    const variableLength = await generator.generate("box-shadow:variableLength", { minify: true, preflights: false });
+    const colorless = await generator.generate("shadow:colorless", { minify: true, preflights: false });
+    const colorHdr = await generator.generate("shadow:colorHdr", { minify: true, preflights: false });
+    const colorLayers = await generator.generate("shadow:colorLayers", { minify: true, preflights: false });
+    const hdr = await generator.generate("shadow:hdr", { minify: true, preflights: false });
+    const leading = await generator.generate("shadow:leading", { minify: true, preflights: false });
+    const nested = await generator.generate("shadow:nested", { minify: true, preflights: false });
+    const trailingInset = await generator.generate("shadow:trailingInset", { minify: true, preflights: false });
+    const variableLength = await generator.generate("shadow:variableLength", { minify: true, preflights: false });
 
-    expect(colorless.getLayer("utilities")).toEqual(`.box-shadow\\:colorless{--T-shadow:0 1px 2px var(--T-shadow-color, currentColor);${BOX}}`);
-    expect(colorHdr.getLayer("utilities")).toEqual(`.box-shadow\\:colorHdr{--T-shadow:0 1px 2px var(--T-shadow-color, color-hdr(color(rec2100-linear 0.9 1 0.8) 0, color(rec2100-linear 1.8 2 1.5) 2));${BOX}}`);
-    expect(colorLayers.getLayer("utilities")).toEqual(`.box-shadow\\:colorLayers{--T-shadow:0 1px 2px var(--T-shadow-color, color-layers(multiply, red, blue));${BOX}}`);
-    expect(hdr.getLayer("utilities")).toEqual(`.box-shadow\\:hdr{--T-shadow:0 1px 2px var(--T-shadow-color, ictcp(50% 0 0));${BOX}}`);
-    expect(leading.getLayer("utilities")).toEqual(`.box-shadow\\:leading{--T-shadow:var(--T-shadow-color, red) 0 1px 2px;${BOX}}`);
-    expect(nested.getLayer("utilities")).toEqual(`.box-shadow\\:nested{--T-shadow:0 1px 2px var(--T-shadow-color, color-mix(in oklab, rgb(0 0 0 / 50%) 40%, transparent));${BOX}}`);
-    expect(trailingInset.getLayer("utilities")).toEqual(`.box-shadow\\:trailingInset{--T-shadow:0 1px 2px var(--T-shadow-color, red) inset;${BOX}}`);
-    expect(variableLength.getLayer("utilities")).toEqual(`.box-shadow\\:variableLength{--T-shadow:var(--shadow-x) 0 2px var(--T-shadow-color, red);${BOX}}`);
+    expect(colorless.getLayer("utilities")).toEqual(`.shadow\\:colorless{--T-shadow:0 1px 2px var(--T-shadow-color, currentColor);${BOX}}`);
+    expect(colorHdr.getLayer("utilities")).toEqual(`.shadow\\:colorHdr{--T-shadow:0 1px 2px var(--T-shadow-color, color-hdr(color(rec2100-linear 0.9 1 0.8) 0, color(rec2100-linear 1.8 2 1.5) 2));${BOX}}`);
+    expect(colorLayers.getLayer("utilities")).toEqual(`.shadow\\:colorLayers{--T-shadow:0 1px 2px var(--T-shadow-color, color-layers(multiply, red, blue));${BOX}}`);
+    expect(hdr.getLayer("utilities")).toEqual(`.shadow\\:hdr{--T-shadow:0 1px 2px var(--T-shadow-color, ictcp(50% 0 0));${BOX}}`);
+    expect(leading.getLayer("utilities")).toEqual(`.shadow\\:leading{--T-shadow:var(--T-shadow-color, red) 0 1px 2px;${BOX}}`);
+    expect(nested.getLayer("utilities")).toEqual(`.shadow\\:nested{--T-shadow:0 1px 2px var(--T-shadow-color, color-mix(in oklab, rgb(0 0 0 / 50%) 40%, transparent));${BOX}}`);
+    expect(trailingInset.getLayer("utilities")).toEqual(`.shadow\\:trailingInset{--T-shadow:0 1px 2px var(--T-shadow-color, red) inset;${BOX}}`);
+    expect(variableLength.getLayer("utilities")).toEqual(`.shadow\\:variableLength{--T-shadow:var(--shadow-x) 0 2px var(--T-shadow-color, red);${BOX}}`);
   });
 });
 
@@ -88,13 +84,14 @@ describe("shadow-color: (color escape)", () => {
   assertRule("shadow-color:none/50", "");
   assertRule("shadow-color:red/nope", "");
   assertRule("shadow-color:[red,_blue]", "");
-  assertRule(["box-shadow:2x", "shadow-color:red-800/50"], `.box-shadow\\:2x{--T-shadow:${SHADOW_2X};${BOX}}.shadow-color\\:red-800\\/50{--T-shadow-color:color-mix(in oklab, var(--color-red-800) 50%, transparent);}`);
+  assertRule(["shadow:2x", "shadow-color:red-800/50"], `.shadow\\:2x{--T-shadow:${SHADOW_2X};${BOX}}.shadow-color\\:red-800\\/50{--T-shadow-color:color-mix(in oklab, var(--color-red-800) 50%, transparent);}`);
 
   assertMerge(["shadow-color:red-800", "shadow-color:blue-800"], "shadow-color:blue-800");
-  assertMerge(["box-shadow:2x", "shadow-color:red-800/50"], "box-shadow:2x shadow-color:red-800/50");
+  assertMerge(["shadow:2x", "shadow-color:red-800/50"], "shadow:2x shadow-color:red-800/50");
 });
 
-describe("planned CSS Borders 4 box-shadow longhands", () => {
+describe("planned CSS Borders 4 box-shadow shorthand and longhands", () => {
+  assertRule("box-shadow:1x", "");
   assertRule("box-shadow-color:red-800", "");
   assertRule("box-shadow-offset:2", "");
   assertRule("box-shadow-blur:4", "");
@@ -266,12 +263,12 @@ describe("ring-offset (width) / ring-offset-color", () => {
 });
 
 describe("box-shadow composition — layers stack, no overwrite", () => {
-  assertRule(["box-shadow:2x", "ring-width:2", "inset-shadow:1x"], `.box-shadow\\:2x{--T-shadow:${SHADOW_2X};${BOX}}.inset-shadow\\:1x{--T-inset-shadow:${INSET_1X};${BOX}}.ring-width\\:2{--T-ring-shadow:${OFFSET}, 0 0 0 calc(2px + var(--T-ring-offset-width, 0px)) var(--T-ring-color, currentColor);${BOX}}`);
+  assertRule(["shadow:2x", "ring-width:2", "inset-shadow:1x"], `.shadow\\:2x{--T-shadow:${SHADOW_2X};${BOX}}.inset-shadow\\:1x{--T-inset-shadow:${INSET_1X};${BOX}}.ring-width\\:2{--T-ring-shadow:${OFFSET}, 0 0 0 calc(2px + var(--T-ring-offset-width, 0px)) var(--T-ring-color, currentColor);${BOX}}`);
 });
 
 describe("shadow/ring color vars are @property inherits:false (no bleed to children)", () => {
   it("registers --T-shadow-color / --T-inset-shadow-color / --T-text-shadow-color / --T-ring-color with inherits:false", async () => {
-    const shadow = (await tester.properties("box-shadow:2x")) ?? "";
+    const shadow = (await tester.properties("shadow:2x")) ?? "";
     const inset = (await tester.properties("inset-shadow:2x")) ?? "";
     const text = (await tester.properties("text-shadow:2x")) ?? "";
     const ring = (await tester.properties("ring-width:2")) ?? "";

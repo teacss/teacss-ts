@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { standardStory } from "../_vocab/standardStory";
-import { BoxShadowDemo, InsetRingColorDemo, InsetRingDemo, InsetRingWidthDemo, InsetShadowColorDemo, InsetShadowDemo, RingColorDemo, RingDemo, RingOffsetColorDemo, RingOffsetDemo, RingWidthDemo, ShadowColorDemo, TextShadowColorDemo, TextShadowDemo } from "./ShadowDemo";
+import { InsetRingColorDemo, InsetRingDemo, InsetRingWidthDemo, InsetShadowColorDemo, InsetShadowDemo, RingColorDemo, RingDemo, RingOffsetColorDemo, RingOffsetDemo, RingWidthDemo, ShadowColorDemo, ShadowDemo, TextShadowColorDemo, TextShadowDemo } from "./ShadowDemo";
 
 const meta = {
   title: "standard/shadows",
@@ -10,7 +10,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const ShadowColor: Story = standardStory("shadows", "shadow-color", ShadowColorDemo);
-export const BoxShadow: Story = standardStory("shadows", "box-shadow", BoxShadowDemo);
+export const Shadow: Story = standardStory("shadows", "shadow", ShadowDemo);
 export const InsetShadow: Story = standardStory("shadows", "inset-shadow", InsetShadowDemo);
 export const InsetShadowColor: Story = standardStory("shadows", "inset-shadow-color", InsetShadowColorDemo);
 export const Ring: Story = standardStory("shadows", "ring", RingDemo);

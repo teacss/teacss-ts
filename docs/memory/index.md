@@ -31,4 +31,4 @@ This folder stores durable project notes explicitly requested by the user or dis
 - [Spatial navigation utility prefixes](spatial-navigation-prefixes.md): the three spatial navigation properties use the concise `spatial-nav-*` utility family without legacy aliases.
 - [Block step uses a bare default](block-step-bare-default.md): bare `block-step` enables a `1lh` rhythm step; bracket/variable forms set the complete shorthand, while four longhands control individual components.
 - [Rule inset component boundary](rule-inset-component-boundary.md): cap/junction shorthands use full names and do not expose start/end subdivisions.
-- [Draft box-shadow longhands are Planned](draft-box-shadow-longhands-planned.md): offset, blur, spread, position, and color stay out of the current preset until their specification and browser support mature.
+- [Box-shadow standard spellings are Planned](box-shadow-standard-spellings-planned.md): current outer shadows use `shadow:`; the `box-shadow:` shorthand and five CSS Borders 4 longhands stay together in Planned coverage.

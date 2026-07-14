@@ -133,7 +133,7 @@ function extremeCorpus() {
     ["bg-[#1da1f2]", "bg-color:[#1da1f2]"],
     ["bg-[oklch(0.7_0.15_180)]", "bg-color:[oklch(0.7_0.15_180)]"],
     ["text-[clamp(1rem,2vw,2rem)]", "font-size:[clamp(1rem,2vw,2rem)]"],
-    ["shadow-[0_4px_6px_rgba(0,0,0,0.1)]", "box-shadow:[0_4px_6px_rgba(0,0,0,0.1)]"],
+    ["shadow-[0_4px_6px_rgba(0,0,0,0.1)]", "shadow:[0_4px_6px_rgba(0,0,0,0.1)]"],
     ["min-w-[max(50%,300px)]", "min-w:[max(50%,300px)]"],
     ["leading-[1.618]", "line-height:[1.618]"],
     ["tracking-[0.05em]", "letter-spacing:[0.05em]"],

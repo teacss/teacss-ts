@@ -81,11 +81,11 @@ The existing `animation:` implementation already provides complete shorthand esc
 
 `animation-range:` is not retained. Its start and end are independently addressable timeline state, so the public surface keeps `animation-range-start:` and `animation-range-end:` instead of allowing one shorthand token to reset both endpoints. The shorthand has been removed from the standard preset, generated vocabulary, and Storybook; existing complete ranges must be split into the two endpoint utilities.
 
-#### Planned CSS Borders 4 Box-shadow Longhands
+#### Planned CSS Borders 4 Box-shadow Shorthand and Longhands
 
-`box-shadow-offset:`, `box-shadow-blur:`, `box-shadow-spread:`, `box-shadow-position:`, and `box-shadow-color:` are Planned rather than part of the current v0 surface. They remain draft CSS Borders 4 longhands without mature browser support, so TeaCSS does not expose them as browser-gated standard utilities. They have been removed from the standard preset, conflict metadata, generated vocabulary, and Storybook.
+The standard CSS spelling `box-shadow:` is reserved as Planned together with `box-shadow-offset:`, `box-shadow-blur:`, `box-shadow-spread:`, `box-shadow-position:`, and `box-shadow-color:`. The shorthand is mature CSS, while the five longhands remain draft CSS Borders 4 features without mature browser support; keeping all six standard spellings in one Planned family lets TeaCSS review their eventual relationship as one predictable surface. They are absent from the standard preset, conflict metadata, generated vocabulary, and current Storybook property groups.
 
-Current code must express offset, blur, spread, inset/outer position, and literal or layered colors inside a complete `box-shadow:` value. `shadow-color:` remains available only for recoloring TeaCSS's generated or themed outer-shadow layer. Reconsider the five Planned properties only after the specification and browser implementations mature enough for predictable output.
+Current outer shadows use `shadow:`. Theme steps such as `shadow:2x`, complete values such as `shadow:[0_6px_18px_#0003]`, variables such as `shadow:$value`, and CSS-wide keywords emit the composed standard `box-shadow` declaration. `shadow-color:` remains available only for recoloring TeaCSS's generated or themed outer-shadow layer. The former `box-shadow:` TeaCSS spelling has no compatibility alias; migrate it directly to `shadow:`. Reconsider the six Planned standard-property spellings together only when their public grammar and longhand support are predictable enough for the v0 contract.
 
 ## Minimal Language Surface
 

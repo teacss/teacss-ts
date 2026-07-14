@@ -230,7 +230,7 @@ export function TransitionPropertyDemo() {
         <TransitionSampleButton activeClassName="opacity:50" className="transition-property:opacity transition-duration:400 text-color:white bg-color:teal-700">
           opacity
         </TransitionSampleButton>
-        <TransitionSampleButton activeClassName="box-shadow:4x" className="transition-property:shadow transition-duration:400 text-color:white bg-color:teal-700">
+        <TransitionSampleButton activeClassName="shadow:4x" className="transition-property:shadow transition-duration:400 text-color:white bg-color:teal-700">
           shadow
         </TransitionSampleButton>
       </div>

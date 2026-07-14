@@ -138,7 +138,7 @@ TeaCSS spacing 的 family + edge token 一律带 hyphen:`p-t:`、`p-r:`、`m-b:`
 
 | Tailwind | TeaCSS |
 | --- | --- |
-| `shadow-sm` `shadow-md` `shadow-none` `shadow-[0_6px_18px_#0003]` | `box-shadow:[0_1px_3px_0_var(--T-shadow-color,_rgb(0_0_0/0.1)),_0_1px_2px_-1px_var(--T-shadow-color,_rgb(0_0_0/0.1))]` / `box-shadow:[0_4px_6px_-1px_var(--T-shadow-color,_rgb(0_0_0/0.1)),_0_2px_4px_-2px_var(--T-shadow-color,_rgb(0_0_0/0.1))]` / `box-shadow:none` / `box-shadow:[0_6px_18px_#0003]`；前两项保留 shadow color hook，仍可与下一行的颜色 token 组合；TeaCSS theme scale 与 Tailwind 分层值不一一对应 |
+| `shadow-sm` `shadow-md` `shadow-none` `shadow-[0_6px_18px_#0003]` | `shadow:[0_1px_3px_0_var(--T-shadow-color,_rgb(0_0_0/0.1)),_0_1px_2px_-1px_var(--T-shadow-color,_rgb(0_0_0/0.1))]` / `shadow:[0_4px_6px_-1px_var(--T-shadow-color,_rgb(0_0_0/0.1)),_0_2px_4px_-2px_var(--T-shadow-color,_rgb(0_0_0/0.1))]` / `shadow:none` / `shadow:[0_6px_18px_#0003]`；<code>shadow:</code> 会写入 TeaCSS 组合后的标准 <code>box-shadow</code> 声明，前两项保留 shadow color hook，仍可与下一行的颜色 token 组合；TeaCSS theme scale 与 Tailwind 分层值不一一对应 |
 | `shadow-red-500/50` (彩色阴影) | `shadow-color:red-500/50` |
 | `inset-shadow-sm` | `inset-shadow:[inset_0_2px_4px_rgb(0_0_0/0.05)]`（TeaCSS theme scale没有同值项） |
 | `ring` `ring-2` `ring-red-500` | `ring` `ring-width:2` `ring-color:red-500` |

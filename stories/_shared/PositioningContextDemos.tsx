@@ -590,7 +590,7 @@ const positionExampleGroups: readonly StandardGeneratedExampleGroup[] = [
 
 const zIndexSampleClassName = "d:grid gap:[6px] flex:[1_1_260px] min-w:0 max-w:full";
 const zIndexSurfaceClassName = `${demoCompactFrameClassName} min-h:[156px] p:3x overflow:hidden box-sizing:border-box relative isolation:isolate`;
-const zIndexLayerClassName = `${boxClassName} min-w:[78px] text-align:center box-shadow:[0_10px_22px_rgb(15_23_42_/_0.18)] border-width:1 border-style:solid border-color:[rgb(255_255_255_/_0.24)]`;
+const zIndexLayerClassName = `${boxClassName} min-w:[78px] text-align:center shadow:[0_10px_22px_rgb(15_23_42_/_0.18)] border-width:1 border-style:solid border-color:[rgb(255_255_255_/_0.24)]`;
 
 type ZIndexLayer = {
   className: string;
