@@ -5,7 +5,7 @@ import prettier from "prettier/standalone";
 
 const remUnitRE = /(-?[\d.]+)rem(\s+!important)?;/;
 const CSS_CACHE_LIMIT = 1000;
-const cssCache = new WeakMap<TeacssGenerator, Map<string, Promise<string>>>();
+const cssCache = new WeakMap<TeacssGenerator, { config: TeacssGenerator["config"]; values: Map<string, Promise<string>> }>();
 
 function cssCacheKey(utilName: string | string[], preflights: boolean) {
   return `${preflights ? "1" : "0"}:${toArray(utilName).join("\u0000")}`;
@@ -38,11 +38,12 @@ export function addRemToPxComment(str?: string, remToPixel = 16) {
 }
 
 export async function getCSS(generator: TeacssGenerator, utilName: string | string[], preflights = false) {
-  let generatorCache = cssCache.get(generator);
-  if (!generatorCache) {
-    generatorCache = new Map();
-    cssCache.set(generator, generatorCache);
+  let cache = cssCache.get(generator);
+  if (!cache || cache.config !== generator.config) {
+    cache = { config: generator.config, values: new Map() };
+    cssCache.set(generator, cache);
   }
+  const generatorCache = cache.values;
 
   const key = cssCacheKey(utilName, preflights);
   const cached = generatorCache.get(key);

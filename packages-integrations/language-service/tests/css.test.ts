@@ -31,3 +31,20 @@ it("coalesces in-flight generated CSS requests", async () => {
   expect(second).toBe(".m\\:2{margin:.5rem;}");
   expect(generateCalls).toBe(1);
 });
+
+it("does not reuse generated CSS after the generator config changes", async () => {
+  let generateCalls = 0;
+  const generator = {
+    config: { color: "red" },
+    async generate() {
+      generateCalls++;
+      return { css: `.state{color:${this.config.color};}` };
+    },
+  };
+
+  expect(await getCSS(generator as never, "state")).toEqual(".state{color:red;}");
+  generator.config = { color: "blue" };
+
+  expect(await getCSS(generator as never, "state")).toEqual(".state{color:blue;}");
+  expect(generateCalls).toEqual(2);
+});
