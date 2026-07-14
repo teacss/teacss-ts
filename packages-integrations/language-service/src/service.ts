@@ -330,58 +330,90 @@ export class TeacssLanguageService {
 
   /** Hover documentation (rendered CSS) for the token under `position`. */
   async getHover(doc: TextDocument, position: Position): Promise<Hover | null> {
-    if (isCssId(uriToFsPath(doc.uri))) return null;
-
-    const settings = this.getSettings();
-    const target = await this.resolveTargetContext(doc);
-    if (!target) return null;
-
-    const { ctx, id, code } = target;
-    const offset = doc.offsetAt(position);
-    const positions = await getMatchedPositionsFromDoc(ctx.generator, code, id, settings.strictAnnotationMatch);
-
-    const matched = positions.find(([start, end]) => offset >= start && offset <= end);
-    if (!matched) return null;
-
-    const remToPxRatio = settings.remToPxPreview ? settings.remToPxRatio : -1;
+    const feature = "hover";
 
     try {
+      if (isCssId(uriToFsPath(doc.uri))) {
+        this.clearFeatureFailure(feature, doc.uri);
+        return null;
+      }
+
+      const settings = this.getSettings();
+      const target = await this.resolveTargetContext(doc);
+      if (!target) {
+        this.clearFeatureFailure(feature, doc.uri);
+        return null;
+      }
+
+      const { ctx, id, code } = target;
+      const offset = doc.offsetAt(position);
+      const positions = await getMatchedPositionsFromDoc(ctx.generator, code, id, settings.strictAnnotationMatch);
+
+      const matched = positions.find(([start, end]) => offset >= start && offset <= end);
+      if (!matched) {
+        this.clearFeatureFailure(feature, doc.uri);
+        return null;
+      }
+
+      const remToPxRatio = settings.remToPxPreview ? settings.remToPxRatio : -1;
       const md = await getPrettiedMarkdown(ctx.generator, matched[2], remToPxRatio);
-      return {
+      const hover: Hover = {
         contents: { kind: "markdown", value: md },
         range: { start: doc.positionAt(matched[0]), end: doc.positionAt(matched[1]) },
       };
-    } catch {
+
+      this.clearFeatureFailure(feature, doc.uri);
+      return hover;
+    } catch (error) {
+      this.reportFeatureFailure(feature, doc.uri, error);
       return null;
     }
   }
 
   /** Document colors for every color-valued token (used for swatches). */
   async getDocumentColors(doc: TextDocument): Promise<ColorInformation[]> {
-    const settings = this.getSettings();
-    if (!settings.colorPreview) return [];
+    const feature = "document colors";
 
-    const target = await this.resolveTargetContext(doc);
-    if (!target) return [];
+    try {
+      const settings = this.getSettings();
+      if (!settings.colorPreview) {
+        this.clearFeatureFailure(feature, doc.uri);
+        return [];
+      }
 
-    const { ctx, id, code } = target;
-    const positions = await getMatchedPositionsFromDoc(ctx.generator, code, id, settings.strictAnnotationMatch);
+      const target = await this.resolveTargetContext(doc);
+      if (!target) {
+        this.clearFeatureFailure(feature, doc.uri);
+        return [];
+      }
 
-    const colors: ColorInformation[] = [];
-    for (const [start, end, className] of positions) {
-      try {
-        const css = await getCSS(ctx.generator, className);
-        const colorString = getColorString(css);
-        if (!colorString) continue;
+      const { ctx, id, code } = target;
+      const positions = await getMatchedPositionsFromDoc(ctx.generator, code, id, settings.strictAnnotationMatch);
 
-        const rgba = parseColorToRGBA(colorString);
-        if (!rgba) continue;
+      const colors: ColorInformation[] = [];
+      let hadFailure = false;
+      for (const [start, end, className] of positions) {
+        try {
+          const css = await getCSS(ctx.generator, className);
+          const colorString = getColorString(css);
+          if (!colorString) continue;
 
-        colors.push({ range: { start: doc.positionAt(start), end: doc.positionAt(end) }, color: rgba });
-      } catch {}
+          const rgba = parseColorToRGBA(colorString);
+          if (!rgba) continue;
+
+          colors.push({ range: { start: doc.positionAt(start), end: doc.positionAt(end) }, color: rgba });
+        } catch (error) {
+          hadFailure = true;
+          this.reportFeatureFailure(feature, doc.uri, error);
+        }
+      }
+
+      if (!hadFailure) this.clearFeatureFailure(feature, doc.uri);
+      return colors;
+    } catch (error) {
+      this.reportFeatureFailure(feature, doc.uri, error);
+      return [];
     }
-
-    return colors;
   }
 
   /** Presentation strings for a picked color (color picker commit). */
@@ -425,22 +457,39 @@ export class TeacssLanguageService {
 
   /** Completion list for the cursor `position`. */
   async getCompletions(doc: TextDocument, position: Position): Promise<CompletionList | null> {
-    const settings = this.getSettings();
-    const id = uriToFsPath(doc.uri);
-    if (!this.contextManager.isTarget(id)) return null;
-
-    const code = doc.getText();
-    if (!code) return null;
-
-    const ctx = await this.contextManager.resolveClosestContext(code, id);
-    if (!ctx) return null;
-
-    const offset = doc.offsetAt(position);
-    if (settings.autocompleteStrict && !shouldProvideAutocomplete(code, id, offset)) return null;
+    const feature = "completions";
 
     try {
+      const settings = this.getSettings();
+      const id = uriToFsPath(doc.uri);
+      if (!this.contextManager.isTarget(id)) {
+        this.clearFeatureFailure(feature, doc.uri);
+        return null;
+      }
+
+      const code = doc.getText();
+      if (!code) {
+        this.clearFeatureFailure(feature, doc.uri);
+        return null;
+      }
+
+      const ctx = await this.contextManager.resolveClosestContext(code, id);
+      if (!ctx) {
+        this.clearFeatureFailure(feature, doc.uri);
+        return null;
+      }
+
+      const offset = doc.offsetAt(position);
+      if (settings.autocompleteStrict && !shouldProvideAutocomplete(code, id, offset)) {
+        this.clearFeatureFailure(feature, doc.uri);
+        return null;
+      }
+
       const result = await this.getSuggestionResult({ ctx, code, id, offset, matchType: settings.autocompleteMatchType });
-      if (!result?.suggestions.length) return null;
+      if (!result?.suggestions.length) {
+        this.clearFeatureFailure(feature, doc.uri);
+        return null;
+      }
 
       const suggestions = result.suggestions.slice(0, settings.autocompleteMaxItems);
       const colorStrings = await mapLimit(suggestions, 32, async ([value]) => getColorString(await getCSS(ctx.generator, value)));
@@ -466,8 +515,10 @@ export class TeacssLanguageService {
         items.push(item);
       }
 
+      this.clearFeatureFailure(feature, doc.uri);
       return { isIncomplete: true, items };
-    } catch {
+    } catch (error) {
+      this.reportFeatureFailure(feature, doc.uri, error);
       return null;
     }
   }

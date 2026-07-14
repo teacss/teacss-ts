@@ -290,6 +290,25 @@ it("renders hover CSS for the token under the cursor", async () => {
   expect(String((hover?.contents as any).value)).toContain("background");
 });
 
+it("degrades hover and completion failures to logged empty results", async () => {
+  const warnings: string[] = [];
+  const { root, service } = await createWorkspace(defaultSettings, {
+    log: noop,
+    warn(message) {
+      warnings.push(message);
+    },
+  });
+  const document = makeDoc(root, '<div class="p:4" />\n');
+  document.offsetAt = () => {
+    throw new Error("offset failed");
+  };
+  const position = { line: 0, character: 14 };
+
+  expect(await service.getHover(document, position)).toEqual(null);
+  expect(await service.getCompletions(document, position)).toEqual(null);
+  expect(warnings).toEqual([`⚠️ Failed to provide hover for ${document.uri}: offset failed`, `⚠️ Failed to provide completions for ${document.uri}: offset failed`]);
+});
+
 it("does not render hover cards in CSS-family files", async () => {
   const { root, service } = await createWorkspace();
   const code = ".btn { @apply bg-color:red-500; }\n";
@@ -314,6 +333,27 @@ it("provides document colors only when color preview is enabled", async () => {
   const onColors = await on.service.getDocumentColors(makeDoc(on.root, code));
   expect(onColors.length).toBeGreaterThan(0);
   expect(onColors[0].color).toHaveProperty("red");
+});
+
+it("logs repeated document-color failures once", async () => {
+  const warnings: string[] = [];
+  const { root, service } = await createWorkspace(
+    { ...defaultSettings, colorPreview: true },
+    {
+      log: noop,
+      warn(message) {
+        warnings.push(message);
+      },
+    },
+  );
+  const document = makeDoc(root, '<div class="bg-color:#3b82f6" />\n');
+  document.positionAt = () => {
+    throw new Error("position failed");
+  };
+
+  expect(await service.getDocumentColors(document)).toEqual([]);
+  expect(await service.getDocumentColors(document)).toEqual([]);
+  expect(warnings).toEqual([`⚠️ Failed to provide document colors for ${document.uri}: position failed`]);
 });
 
 it("suggests completions for a partial token", async () => {
