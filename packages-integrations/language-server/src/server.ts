@@ -1,6 +1,4 @@
-import path from "node:path";
 import process from "node:process";
-import { pathToFileURL } from "node:url";
 import type { ServerSettings } from "@teacss/language-service";
 import { clearAllCache, clearDocumentCache, defaultSettings, resolveWorkspaceRoots, semanticTokensLegend, TeacssLanguageService, uriToFsPath } from "@teacss/language-service";
 import { createConnection, DidChangeWatchedFilesNotification, ProposedFeatures, TextDocumentSyncKind, TextDocuments, WatchKind } from "vscode-languageserver/node";
@@ -10,7 +8,7 @@ import { registerCompletion } from "./capabilities/completion";
 import { registerHover } from "./capabilities/hover";
 import { registerReferences } from "./capabilities/references";
 import { registerSemanticTokens } from "./capabilities/semanticTokens";
-import { createConfigWatcherUpdater } from "./config-watcher";
+import { createConfigSourceWatchers, createConfigWatcherUpdater } from "./config-watcher";
 import { createDiagnosticPublisher } from "./diagnostic-publisher";
 import { readWorkspaceConfiguration } from "./workspace-configuration";
 
@@ -104,17 +102,10 @@ function createService() {
 
 const configWatcherUpdater = createConfigWatcherUpdater(async () => {
   const sourceFiles = service?.contextManager.contexts.flatMap((ctx) => ctx.getConfigFileList()) ?? [];
+  const configRoots = Array.from(service?.contextManager.contextsMap.keys() ?? []);
 
   return connection.client.register(DidChangeWatchedFilesNotification.type, {
-    watchers: sourceFiles.length
-      ? sourceFiles.map((file) => ({
-          globPattern: {
-            baseUri: pathToFileURL(path.dirname(file)).href,
-            pattern: path.basename(file),
-          },
-          kind: configSourceWatchKind,
-        }))
-      : fallbackConfigSourceWatchers,
+    watchers: sourceFiles.length ? createConfigSourceWatchers(sourceFiles, configRoots, configSourceWatchKind) : fallbackConfigSourceWatchers,
   });
 });
 

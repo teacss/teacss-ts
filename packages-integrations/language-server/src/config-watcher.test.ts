@@ -1,5 +1,7 @@
 import { expect, it } from "bun:test";
-import { type ConfigWatcherDisposable, createConfigWatcherUpdater } from "./config-watcher";
+import path from "node:path";
+import { pathToFileURL } from "node:url";
+import { type ConfigWatcherDisposable, createConfigSourceWatchers, createConfigWatcherUpdater } from "./config-watcher";
 
 function deferred<T>() {
   let resolve!: (value: T) => void;
@@ -16,6 +18,17 @@ function disposable(name: string, disposed: string[]): ConfigWatcherDisposable {
     },
   };
 }
+
+it("watches active entries and entry-discovery topology without duplicates", () => {
+  const root = path.resolve("/workspace/app");
+  const entry = path.join(root, "index.css");
+
+  expect(createConfigSourceWatchers([entry], [root], 7)).toEqual([
+    { globPattern: { baseUri: pathToFileURL(root).href, pattern: "index.css" }, kind: 7 },
+    { globPattern: { baseUri: pathToFileURL(root).href, pattern: "package.json" }, kind: 7 },
+    { globPattern: { baseUri: pathToFileURL(root).href, pattern: "src/index.css" }, kind: 7 },
+  ]);
+});
 
 it("disposes a stale registration and keeps only the latest watcher active", async () => {
   const disposed: string[] = [];

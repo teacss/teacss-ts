@@ -1,9 +1,42 @@
+import path from "node:path";
+import { pathToFileURL } from "node:url";
+
 export interface ConfigWatcherDisposable {
   dispose(): void;
 }
 
 export interface ConfigWatcherUpdater {
   update(): Promise<void>;
+}
+
+export interface ConfigSourceWatcher {
+  globPattern: {
+    baseUri: string;
+    pattern: string;
+  };
+  kind: number;
+}
+
+/**
+ * Watch both the active entry and the files that can change entry discovery.
+ * Without the topology files, adding a package override or a higher-priority
+ * `index.css` leaves the language server attached to the old entry.
+ */
+export function createConfigSourceWatchers(sourceFiles: readonly string[], configRoots: readonly string[], kind: number): ConfigSourceWatcher[] {
+  const watchers = new Map<string, ConfigSourceWatcher>();
+  const add = (base: string, pattern: string) => {
+    const globPattern = { baseUri: pathToFileURL(base).href, pattern };
+    watchers.set(`${globPattern.baseUri}\0${pattern}`, { globPattern, kind });
+  };
+
+  for (const file of sourceFiles) add(path.dirname(file), path.basename(file));
+  for (const root of configRoots) {
+    add(root, "package.json");
+    add(root, "index.css");
+    add(root, "src/index.css");
+  }
+
+  return Array.from(watchers.values());
 }
 
 export function createConfigWatcherUpdater(register: () => Promise<ConfigWatcherDisposable>): ConfigWatcherUpdater {

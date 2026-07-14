@@ -147,7 +147,7 @@ export class TeacssLanguageService {
   readonly contextManager: ContextManager;
   private readonly getSettings: () => ServerSettings;
   private readonly logger: ContextLogger;
-  private readonly autoCompletes = new Map<TeacssPluginContext, TeacssAutocomplete>();
+  private readonly autoCompletes = new Map<TeacssPluginContext, { matchType: "prefix" | "fuzzy"; autocomplete: TeacssAutocomplete }>();
   private readonly semanticTokensCache = new Map<string, { code: string; generator: TeacssGenerator; strictAnnotationMatch: boolean; result: SemanticTokens }>();
   private readonly featureFailures = new Map<string, string>();
 
@@ -197,10 +197,10 @@ export class TeacssLanguageService {
 
   private getAutocomplete(ctx: TeacssPluginContext, matchType: "prefix" | "fuzzy") {
     const cached = this.autoCompletes.get(ctx);
-    if (cached) return cached;
+    if (cached?.matchType === matchType) return cached.autocomplete;
 
     const autocomplete = createAutocomplete(ctx.generator, { matchType, throwErrors: false });
-    this.autoCompletes.set(ctx, autocomplete);
+    this.autoCompletes.set(ctx, { matchType, autocomplete });
     return autocomplete;
   }
 
@@ -440,12 +440,13 @@ export class TeacssLanguageService {
 
   /** All references to the token under `position` (incl. alias matches). */
   async getReferences(doc: TextDocument, position: Position): Promise<Location[] | null> {
+    const settings = this.getSettings();
     const id = uriToFsPath(doc.uri);
     const code = doc.getText();
     const ctx = await this.contextManager.resolveClosestContext(code, id);
     if (!ctx?.filter(code, id)) return null;
 
-    const positions = await getMatchedPositionsFromDoc(ctx.generator, code, id);
+    const positions = await getMatchedPositionsFromDoc(ctx.generator, code, id, settings.strictAnnotationMatch);
     const offset = doc.offsetAt(position);
     const matched = positions.find((i) => i[0] <= offset && offset < i[1]);
 

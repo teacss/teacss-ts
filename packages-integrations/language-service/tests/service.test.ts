@@ -3,7 +3,7 @@ import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { TextDocument } from "vscode-languageserver-textdocument";
 import { DiagnosticSeverity } from "vscode-languageserver-types";
-import { type ContextLogger, defaultSettings, semanticTokensLegend, TeacssLanguageService } from "../src/index";
+import { type ContextLogger, defaultSettings, type ServerSettings, semanticTokensLegend, TeacssLanguageService } from "../src/index";
 
 function noop() {}
 const logger = { log: noop, warn: noop };
@@ -313,6 +313,32 @@ it("does not render hover or references at a token's exclusive end", async () =>
 
   expect(await service.getHover(doc, doc.positionAt(tokenEnd))).toEqual(null);
   expect(await service.getReferences(doc, doc.positionAt(tokenEnd))).toEqual(null);
+});
+
+it("applies strict annotation matching to references", async () => {
+  const { root, service } = await createWorkspace({ ...defaultSettings, strictAnnotationMatch: true });
+  const code = 'const accidental = p:4;\n<div className="p:4" />;\n';
+  const doc = makeDoc(root, code);
+  const annotatedStart = code.lastIndexOf("p:4");
+
+  const references = await service.getReferences(doc, doc.positionAt(annotatedStart + 1));
+
+  expect(references?.map((reference) => doc.offsetAt(reference.range.start))).toEqual([annotatedStart]);
+});
+
+it("refreshes autocomplete when the live match type changes", async () => {
+  const settings: ServerSettings = { ...defaultSettings, autocompleteMatchType: "prefix" };
+  const { root, service } = await createWorkspace(settings);
+  const code = '<div className="p4" />;\n';
+  const doc = makeDoc(root, code);
+  const position = doc.positionAt(code.indexOf("p4") + 2);
+
+  expect(await service.getCompletions(doc, position)).toEqual(null);
+
+  settings.autocompleteMatchType = "fuzzy";
+  const completions = await service.getCompletions(doc, position);
+
+  expect(completions?.items.some((item) => item.label === "p:4")).toEqual(true);
 });
 
 it("degrades hover and completion failures to logged empty results", async () => {
