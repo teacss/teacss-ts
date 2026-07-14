@@ -1,7 +1,7 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
 import tables from "./tables.generated.json";
-import type { VocabRow } from "./VocabTable";
+import type { VocabRow } from "./types";
 import { directReferenceRows, GeneratedTokenReference, propRender, referenceRowsWithoutDuplicateEscapes } from "./vocabRender";
 
 describe("propRender", () => {

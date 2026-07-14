@@ -6,7 +6,7 @@ import { type RuleReferenceGroup } from "../_shared/RuleTokenGallery";
 import { CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
 import { metadataFor, type VocabPageMetadata } from "./pageMetadata";
 import tables from "./tables.generated.json";
-import type { VocabRow } from "./VocabTable";
+import type { VocabRow } from "./types";
 
 const data = tables as Record<string, Record<string, VocabRow[]>>;
 

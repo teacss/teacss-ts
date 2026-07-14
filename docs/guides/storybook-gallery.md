@@ -13,7 +13,7 @@ stories/
     categories.ts              # authored input: canonical group -> rule page mapping
     tables.generated.json      # generated class→emitted-CSS data (from gen:vocab)
     declsOf.ts                 # shared CSS→declarations reducer used by generation/check scripts
-    VocabTable.tsx             # legacy class→CSS token grid renderer/types
+    types.ts                  # generated vocabulary row metadata shared by renderers
     formatCss.ts               # pretty-prints a row's emitted CSS into a readable rule
     vocabRender.tsx            # propRender(category, property, Demo?) → demo (if any) + reference
   <group>/
