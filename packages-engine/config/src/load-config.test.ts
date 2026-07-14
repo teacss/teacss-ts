@@ -1,9 +1,11 @@
-import { afterEach, expect, it } from "bun:test";
+import { afterEach, expect, it, jest, spyOn } from "bun:test";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { consola } from "consola";
 import { createRecoveryConfigLoader, findEntry, loadConfig } from "./index";
 
 const dirs: string[] = [];
+const ignoreLog = Object.assign((..._arguments: unknown[]) => undefined, { raw: (..._arguments: unknown[]) => undefined });
 
 function tempDir() {
   // Inside the repo tree so the entry's `@preset "@teacss/preset-standard"`
@@ -16,6 +18,7 @@ function tempDir() {
 }
 
 afterEach(() => {
+  jest.restoreAllMocks();
   for (const dir of dirs.splice(0)) rmSync(dir, { recursive: true, force: true });
 });
 
@@ -34,6 +37,7 @@ it("resolves config from the index.css entry and merges defaults", async () => {
 });
 
 it("discovers src/index.css too; no entry → empty config", async () => {
+  const reportWarning = spyOn(consola, "warn").mockImplementation(ignoreLog);
   const withSrc = tempDir();
   writeFileSync(join(withSrc, "package.json"), "{}\n");
   mkdirSync(join(withSrc, "src"));
@@ -42,6 +46,8 @@ it("discovers src/index.css too; no entry → empty config", async () => {
 
   const empty = tempDir();
   expect((await loadConfig(empty, empty)).sources).toEqual([]);
+  expect(reportWarning.mock.calls.length).toEqual(1);
+  expect(String(reportWarning.mock.calls[0]?.[0]).includes("declares no @preset")).toEqual(true);
 });
 
 it("does not discover a convention file with @teacss text only inside CSS content", () => {
@@ -73,12 +79,15 @@ it("discovers CSS entries in fixed convention order when no package override exi
 });
 
 it("uses package.json entry when no convention entry exists", async () => {
+  const reportWarning = spyOn(consola, "warn").mockImplementation(ignoreLog);
   const dir = tempDir();
   writeFileSync(join(dir, "package.json"), JSON.stringify({ teacss: { entry: "custom.css" } }));
   writeFileSync(join(dir, "custom.css"), "@teacss;\n");
 
   expect(findEntry(dir)).toBe(join(dir, "custom.css"));
   expect((await loadConfig(dir, dir)).sources).toEqual([join(dir, "custom.css")]);
+  expect(reportWarning.mock.calls.length).toEqual(1);
+  expect(String(reportWarning.mock.calls[0]?.[0]).includes("declares no @preset")).toEqual(true);
 });
 
 it("resolves a relative config path from the provided cwd", async () => {
@@ -101,6 +110,7 @@ it("does not discover CSS files outside the entry conventions", () => {
 });
 
 it("recovery loader returns the last good config when resolution throws", async () => {
+  const reportError = spyOn(consola, "error").mockImplementation(ignoreLog);
   const dir = tempDir();
   writeFileSync(join(dir, "index.css"), '@preset "@teacss/preset-standard";\n@custom { --color-brand-500: #abcabc }\n@teacss;\n');
 
@@ -113,6 +123,9 @@ it("recovery loader returns the last good config when resolution throws", async 
   writeFileSync(join(dir, "index.css"), '@preset "./missing-preset.ts";\n@teacss;\n');
   const recovered = await load(dir, dir);
   expect((recovered.config as any).theme?.colors?.brand?.["500"]).toBe("#abcabc");
+  expect(reportError.mock.calls.length).toEqual(1);
+  expect(reportError.mock.calls[0]?.[0]).toEqual("[@teacss/config] Error resolving config from the CSS entry:");
+  expect(reportError.mock.calls[0]?.[1] instanceof Error).toEqual(true);
 });
 
 it("recovery loader never returns config from a different root", async () => {
