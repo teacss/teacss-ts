@@ -4471,15 +4471,15 @@ Group order:
 
 | 名称 | 结果 |
 |---|---|
-| `shadow:none` | `--T-shadow:0 0 var(--T-shadow-color, rgb(0 0 0 / 0));box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
-| `shadow:1x` | `--T-shadow:0 1.5px 2px 0 var(--T-shadow-color, rgb(0 0 0 / 0.06));box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
-| `shadow:2x` | `--T-shadow:0 0 0 0.5px var(--T-shadow-color, rgb(0 0 0 / 0.04)),0 1px 1px 0 var(--T-shadow-color, rgb(0 0 0 / 0.06)),0 2px 1px -1px var(--T-shadow-color, rgb(0 0 0 / 0.04)),0 1px 3px 0 var(--T-shadow-color, rgb(0 0 0 / 0.04));box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
-| `shadow:3x` | `--T-shadow:0 2px 3px -2px var(--T-shadow-color, rgb(0 0 0 / 0.06)),0 3px 12px -4px var(--T-shadow-color, rgb(0 0 0 / 0.08)),0 4px 16px -8px var(--T-shadow-color, rgb(0 0 0 / 0.08));box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
-| `shadow:4x` | `--T-shadow:0 8px 40px var(--T-shadow-color, rgb(0 0 0 / 0.04)),0 12px 32px -16px var(--T-shadow-color, rgb(0 0 0 / 0.06));box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
-| `shadow:5x` | `--T-shadow:0 12px 60px var(--T-shadow-color, rgb(0 0 0 / 0.12)),0 12px 32px -16px var(--T-shadow-color, rgb(0 0 0 / 0.2));box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
-| `shadow:6x` | `--T-shadow:0 12px 60px var(--T-shadow-color, rgb(0 0 0 / 0.12)),0 16px 64px var(--T-shadow-color, rgb(0 0 0 / 0.06)),0 16px 36px -20px var(--T-shadow-color, rgb(0 0 0 / 0.28));box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
-| `shadow:px` | `--T-shadow:0 0 0 1px var(--T-shadow-color, rgb(0 0 0 / 0.06));box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
-| `shadow:[0_6px_18px_#0003]` | `--T-shadow:0 6px 18px #0003;box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
+| `shadow:none` | `--T-shadow:0 0 var(--T-shadow-color, rgb(0 0 0 / 0));box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
+| `shadow:1x` | `--T-shadow:0 1.5px 2px 0 var(--T-shadow-color, rgb(0 0 0 / 0.06));box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
+| `shadow:2x` | `--T-shadow:0 0 0 0.5px var(--T-shadow-color, rgb(0 0 0 / 0.04)),0 1px 1px 0 var(--T-shadow-color, rgb(0 0 0 / 0.06)),0 2px 1px -1px var(--T-shadow-color, rgb(0 0 0 / 0.04)),0 1px 3px 0 var(--T-shadow-color, rgb(0 0 0 / 0.04));box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
+| `shadow:3x` | `--T-shadow:0 2px 3px -2px var(--T-shadow-color, rgb(0 0 0 / 0.06)),0 3px 12px -4px var(--T-shadow-color, rgb(0 0 0 / 0.08)),0 4px 16px -8px var(--T-shadow-color, rgb(0 0 0 / 0.08));box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
+| `shadow:4x` | `--T-shadow:0 8px 40px var(--T-shadow-color, rgb(0 0 0 / 0.04)),0 12px 32px -16px var(--T-shadow-color, rgb(0 0 0 / 0.06));box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
+| `shadow:5x` | `--T-shadow:0 12px 60px var(--T-shadow-color, rgb(0 0 0 / 0.12)),0 12px 32px -16px var(--T-shadow-color, rgb(0 0 0 / 0.2));box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
+| `shadow:6x` | `--T-shadow:0 12px 60px var(--T-shadow-color, rgb(0 0 0 / 0.12)),0 16px 64px var(--T-shadow-color, rgb(0 0 0 / 0.06)),0 16px 36px -20px var(--T-shadow-color, rgb(0 0 0 / 0.28));box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
+| `shadow:px` | `--T-shadow:0 0 0 1px var(--T-shadow-color, rgb(0 0 0 / 0.06));box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
+| `shadow:[0_6px_18px_#0003]` | `--T-shadow:0 6px 18px #0003;box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
 | … | Storybook 展示剩余 6 条生成示例 |
 
 ### shadow-color
@@ -4497,55 +4497,55 @@ Group order:
 | `shadow-color:gray-800` | `--T-shadow-color:var(--color-gray-800);` |
 | … | Storybook 展示剩余 376 条生成示例 |
 
-### inset-shadow
+### i-shadow
 
 | 名称 | 结果 |
 |---|---|
-| `inset-shadow:none` | `--T-inset-shadow:inset 0 0 var(--T-inset-shadow-color, rgb(0 0 0 / 0));box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
-| `inset-shadow:px` | `--T-inset-shadow:inset 0 0 0 1px var(--T-inset-shadow-color, rgb(0 0 0 / 0.06));box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
-| `inset-shadow:1x` | `--T-inset-shadow:inset 0 1.5px 2px 0 var(--T-inset-shadow-color, rgb(0 0 0 / 0.06));box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
-| `inset-shadow:2x` | `--T-inset-shadow:inset 0 1px 1px 0 var(--T-inset-shadow-color, rgb(0 0 0 / 0.06)),inset 0 2px 1px -1px var(--T-inset-shadow-color, rgb(0 0 0 / 0.04));box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
-| `inset-shadow:3x` | `--T-inset-shadow:inset 0 2px 3px -2px var(--T-inset-shadow-color, rgb(0 0 0 / 0.06)),inset 0 3px 12px -4px var(--T-inset-shadow-color, rgb(0 0 0 / 0.08));box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
-| `inset-shadow:[inset_0_2px_4px_#0003]` | `--T-inset-shadow:inset 0 2px 4px #0003;box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
-| `inset-shadow:$insetShadow` | `--T-inset-shadow:var(--insetShadow);box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
-| `inset-shadow:inherit` | `box-shadow:inherit;` |
-| `inset-shadow:initial` | `box-shadow:initial;` |
+| `i-shadow:none` | `--T-i-shadow:inset 0 0 var(--T-i-shadow-color, rgb(0 0 0 / 0));box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
+| `i-shadow:px` | `--T-i-shadow:inset 0 0 0 1px var(--T-i-shadow-color, rgb(0 0 0 / 0.06));box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
+| `i-shadow:1x` | `--T-i-shadow:inset 0 1.5px 2px 0 var(--T-i-shadow-color, rgb(0 0 0 / 0.06));box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
+| `i-shadow:2x` | `--T-i-shadow:inset 0 1px 1px 0 var(--T-i-shadow-color, rgb(0 0 0 / 0.06)),inset 0 2px 1px -1px var(--T-i-shadow-color, rgb(0 0 0 / 0.04));box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
+| `i-shadow:3x` | `--T-i-shadow:inset 0 2px 3px -2px var(--T-i-shadow-color, rgb(0 0 0 / 0.06)),inset 0 3px 12px -4px var(--T-i-shadow-color, rgb(0 0 0 / 0.08));box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
+| `i-shadow:[inset_0_2px_4px_#0003]` | `--T-i-shadow:inset 0 2px 4px #0003;box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
+| `i-shadow:$iShadow` | `--T-i-shadow:var(--iShadow);box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
+| `i-shadow:inherit` | `box-shadow:inherit;` |
+| `i-shadow:initial` | `box-shadow:initial;` |
 | … | Storybook 展示剩余 3 条生成示例 |
 
-### inset-shadow-color
+### i-shadow-color
 
 | 名称 | 结果 |
 |---|---|
-| `inset-shadow-color:gray-100` | `--T-inset-shadow-color:var(--color-gray-100);` |
-| `inset-shadow-color:gray-150` | `--T-inset-shadow-color:var(--color-gray-150);` |
-| `inset-shadow-color:gray-200` | `--T-inset-shadow-color:var(--color-gray-200);` |
-| `inset-shadow-color:gray-300` | `--T-inset-shadow-color:var(--color-gray-300);` |
-| `inset-shadow-color:gray-400` | `--T-inset-shadow-color:var(--color-gray-400);` |
-| `inset-shadow-color:gray-500` | `--T-inset-shadow-color:var(--color-gray-500);` |
-| `inset-shadow-color:gray-600` | `--T-inset-shadow-color:var(--color-gray-600);` |
-| `inset-shadow-color:gray-700` | `--T-inset-shadow-color:var(--color-gray-700);` |
-| `inset-shadow-color:gray-800` | `--T-inset-shadow-color:var(--color-gray-800);` |
+| `i-shadow-color:gray-100` | `--T-i-shadow-color:var(--color-gray-100);` |
+| `i-shadow-color:gray-150` | `--T-i-shadow-color:var(--color-gray-150);` |
+| `i-shadow-color:gray-200` | `--T-i-shadow-color:var(--color-gray-200);` |
+| `i-shadow-color:gray-300` | `--T-i-shadow-color:var(--color-gray-300);` |
+| `i-shadow-color:gray-400` | `--T-i-shadow-color:var(--color-gray-400);` |
+| `i-shadow-color:gray-500` | `--T-i-shadow-color:var(--color-gray-500);` |
+| `i-shadow-color:gray-600` | `--T-i-shadow-color:var(--color-gray-600);` |
+| `i-shadow-color:gray-700` | `--T-i-shadow-color:var(--color-gray-700);` |
+| `i-shadow-color:gray-800` | `--T-i-shadow-color:var(--color-gray-800);` |
 | … | Storybook 展示剩余 376 条生成示例 |
 
 ### ring
 
 | 名称 | 结果 |
 |---|---|
-| `ring` | `--T-ring-shadow:0 0 0 var(--T-ring-offset-width, 0px) var(--T-ring-offset-color, #fff), 0 0 0 calc(1px + var(--T-ring-offset-width, 0px)) var(--T-ring-color, currentColor);box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
+| `ring` | `--T-ring-shadow:0 0 0 var(--T-ring-offset-width, 0px) var(--T-ring-offset-color, #fff), 0 0 0 calc(1px + var(--T-ring-offset-width, 0px)) var(--T-ring-color, currentColor);box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
 
 ### ring-width
 
 | 名称 | 结果 |
 |---|---|
-| `ring-width:0` | `--T-ring-shadow:0 0 0 var(--T-ring-offset-width, 0px) var(--T-ring-offset-color, #fff), 0 0 0 calc(0px + var(--T-ring-offset-width, 0px)) var(--T-ring-color, currentColor);box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
-| `ring-width:1` | `--T-ring-shadow:0 0 0 var(--T-ring-offset-width, 0px) var(--T-ring-offset-color, #fff), 0 0 0 calc(1px + var(--T-ring-offset-width, 0px)) var(--T-ring-color, currentColor);box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
-| `ring-width:2` | `--T-ring-shadow:0 0 0 var(--T-ring-offset-width, 0px) var(--T-ring-offset-color, #fff), 0 0 0 calc(2px + var(--T-ring-offset-width, 0px)) var(--T-ring-color, currentColor);box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
-| `ring-width:3` | `--T-ring-shadow:0 0 0 var(--T-ring-offset-width, 0px) var(--T-ring-offset-color, #fff), 0 0 0 calc(3px + var(--T-ring-offset-width, 0px)) var(--T-ring-color, currentColor);box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
-| `ring-width:4` | `--T-ring-shadow:0 0 0 var(--T-ring-offset-width, 0px) var(--T-ring-offset-color, #fff), 0 0 0 calc(4px + var(--T-ring-offset-width, 0px)) var(--T-ring-color, currentColor);box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
-| `ring-width:5` | `--T-ring-shadow:0 0 0 var(--T-ring-offset-width, 0px) var(--T-ring-offset-color, #fff), 0 0 0 calc(5px + var(--T-ring-offset-width, 0px)) var(--T-ring-color, currentColor);box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
-| `ring-width:6` | `--T-ring-shadow:0 0 0 var(--T-ring-offset-width, 0px) var(--T-ring-offset-color, #fff), 0 0 0 calc(6px + var(--T-ring-offset-width, 0px)) var(--T-ring-color, currentColor);box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
-| `ring-width:7` | `--T-ring-shadow:0 0 0 var(--T-ring-offset-width, 0px) var(--T-ring-offset-color, #fff), 0 0 0 calc(7px + var(--T-ring-offset-width, 0px)) var(--T-ring-color, currentColor);box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
-| `ring-width:8` | `--T-ring-shadow:0 0 0 var(--T-ring-offset-width, 0px) var(--T-ring-offset-color, #fff), 0 0 0 calc(8px + var(--T-ring-offset-width, 0px)) var(--T-ring-color, currentColor);box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
+| `ring-width:0` | `--T-ring-shadow:0 0 0 var(--T-ring-offset-width, 0px) var(--T-ring-offset-color, #fff), 0 0 0 calc(0px + var(--T-ring-offset-width, 0px)) var(--T-ring-color, currentColor);box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
+| `ring-width:1` | `--T-ring-shadow:0 0 0 var(--T-ring-offset-width, 0px) var(--T-ring-offset-color, #fff), 0 0 0 calc(1px + var(--T-ring-offset-width, 0px)) var(--T-ring-color, currentColor);box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
+| `ring-width:2` | `--T-ring-shadow:0 0 0 var(--T-ring-offset-width, 0px) var(--T-ring-offset-color, #fff), 0 0 0 calc(2px + var(--T-ring-offset-width, 0px)) var(--T-ring-color, currentColor);box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
+| `ring-width:3` | `--T-ring-shadow:0 0 0 var(--T-ring-offset-width, 0px) var(--T-ring-offset-color, #fff), 0 0 0 calc(3px + var(--T-ring-offset-width, 0px)) var(--T-ring-color, currentColor);box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
+| `ring-width:4` | `--T-ring-shadow:0 0 0 var(--T-ring-offset-width, 0px) var(--T-ring-offset-color, #fff), 0 0 0 calc(4px + var(--T-ring-offset-width, 0px)) var(--T-ring-color, currentColor);box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
+| `ring-width:5` | `--T-ring-shadow:0 0 0 var(--T-ring-offset-width, 0px) var(--T-ring-offset-color, #fff), 0 0 0 calc(5px + var(--T-ring-offset-width, 0px)) var(--T-ring-color, currentColor);box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
+| `ring-width:6` | `--T-ring-shadow:0 0 0 var(--T-ring-offset-width, 0px) var(--T-ring-offset-color, #fff), 0 0 0 calc(6px + var(--T-ring-offset-width, 0px)) var(--T-ring-color, currentColor);box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
+| `ring-width:7` | `--T-ring-shadow:0 0 0 var(--T-ring-offset-width, 0px) var(--T-ring-offset-color, #fff), 0 0 0 calc(7px + var(--T-ring-offset-width, 0px)) var(--T-ring-color, currentColor);box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
+| `ring-width:8` | `--T-ring-shadow:0 0 0 var(--T-ring-offset-width, 0px) var(--T-ring-offset-color, #fff), 0 0 0 calc(8px + var(--T-ring-offset-width, 0px)) var(--T-ring-color, currentColor);box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
 | … | Storybook 展示剩余 1 条生成示例 |
 
 ### ring-color
@@ -4593,40 +4593,40 @@ Group order:
 | `ring-offset-color:gray-800` | `--T-ring-offset-color:var(--color-gray-800);` |
 | … | Storybook 展示剩余 376 条生成示例 |
 
-### inset-ring
+### i-ring
 
 | 名称 | 结果 |
 |---|---|
-| `inset-ring` | `--T-inset-ring-shadow:inset 0 0 0 1px var(--T-inset-ring-color, currentColor);box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
+| `i-ring` | `--T-i-ring-shadow:inset 0 0 0 1px var(--T-i-ring-color, currentColor);box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
 
-### inset-ring-width
+### i-ring-width
 
 | 名称 | 结果 |
 |---|---|
-| `inset-ring-width:0` | `--T-inset-ring-shadow:inset 0 0 0 0px var(--T-inset-ring-color, currentColor);box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
-| `inset-ring-width:1` | `--T-inset-ring-shadow:inset 0 0 0 1px var(--T-inset-ring-color, currentColor);box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
-| `inset-ring-width:2` | `--T-inset-ring-shadow:inset 0 0 0 2px var(--T-inset-ring-color, currentColor);box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
-| `inset-ring-width:3` | `--T-inset-ring-shadow:inset 0 0 0 3px var(--T-inset-ring-color, currentColor);box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
-| `inset-ring-width:4` | `--T-inset-ring-shadow:inset 0 0 0 4px var(--T-inset-ring-color, currentColor);box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
-| `inset-ring-width:5` | `--T-inset-ring-shadow:inset 0 0 0 5px var(--T-inset-ring-color, currentColor);box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
-| `inset-ring-width:6` | `--T-inset-ring-shadow:inset 0 0 0 6px var(--T-inset-ring-color, currentColor);box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
-| `inset-ring-width:7` | `--T-inset-ring-shadow:inset 0 0 0 7px var(--T-inset-ring-color, currentColor);box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
-| `inset-ring-width:8` | `--T-inset-ring-shadow:inset 0 0 0 8px var(--T-inset-ring-color, currentColor);box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
+| `i-ring-width:0` | `--T-i-ring-shadow:inset 0 0 0 0px var(--T-i-ring-color, currentColor);box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
+| `i-ring-width:1` | `--T-i-ring-shadow:inset 0 0 0 1px var(--T-i-ring-color, currentColor);box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
+| `i-ring-width:2` | `--T-i-ring-shadow:inset 0 0 0 2px var(--T-i-ring-color, currentColor);box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
+| `i-ring-width:3` | `--T-i-ring-shadow:inset 0 0 0 3px var(--T-i-ring-color, currentColor);box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
+| `i-ring-width:4` | `--T-i-ring-shadow:inset 0 0 0 4px var(--T-i-ring-color, currentColor);box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
+| `i-ring-width:5` | `--T-i-ring-shadow:inset 0 0 0 5px var(--T-i-ring-color, currentColor);box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
+| `i-ring-width:6` | `--T-i-ring-shadow:inset 0 0 0 6px var(--T-i-ring-color, currentColor);box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
+| `i-ring-width:7` | `--T-i-ring-shadow:inset 0 0 0 7px var(--T-i-ring-color, currentColor);box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
+| `i-ring-width:8` | `--T-i-ring-shadow:inset 0 0 0 8px var(--T-i-ring-color, currentColor);box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
 | … | Storybook 展示剩余 1 条生成示例 |
 
-### inset-ring-color
+### i-ring-color
 
 | 名称 | 结果 |
 |---|---|
-| `inset-ring-color:gray-100` | `--T-inset-ring-color:var(--color-gray-100);` |
-| `inset-ring-color:gray-150` | `--T-inset-ring-color:var(--color-gray-150);` |
-| `inset-ring-color:gray-200` | `--T-inset-ring-color:var(--color-gray-200);` |
-| `inset-ring-color:gray-300` | `--T-inset-ring-color:var(--color-gray-300);` |
-| `inset-ring-color:gray-400` | `--T-inset-ring-color:var(--color-gray-400);` |
-| `inset-ring-color:gray-500` | `--T-inset-ring-color:var(--color-gray-500);` |
-| `inset-ring-color:gray-600` | `--T-inset-ring-color:var(--color-gray-600);` |
-| `inset-ring-color:gray-700` | `--T-inset-ring-color:var(--color-gray-700);` |
-| `inset-ring-color:gray-800` | `--T-inset-ring-color:var(--color-gray-800);` |
+| `i-ring-color:gray-100` | `--T-i-ring-color:var(--color-gray-100);` |
+| `i-ring-color:gray-150` | `--T-i-ring-color:var(--color-gray-150);` |
+| `i-ring-color:gray-200` | `--T-i-ring-color:var(--color-gray-200);` |
+| `i-ring-color:gray-300` | `--T-i-ring-color:var(--color-gray-300);` |
+| `i-ring-color:gray-400` | `--T-i-ring-color:var(--color-gray-400);` |
+| `i-ring-color:gray-500` | `--T-i-ring-color:var(--color-gray-500);` |
+| `i-ring-color:gray-600` | `--T-i-ring-color:var(--color-gray-600);` |
+| `i-ring-color:gray-700` | `--T-i-ring-color:var(--color-gray-700);` |
+| `i-ring-color:gray-800` | `--T-i-ring-color:var(--color-gray-800);` |
 | … | Storybook 展示剩余 376 条生成示例 |
 
 ### text-shadow

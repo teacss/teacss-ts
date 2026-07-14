@@ -42,8 +42,8 @@ describe("gen-vocab script", () => {
 
   it("keeps canonical representatives and omits stale entries for every cleaned non-typography family", () => {
     const tokens = new Set(Object.keys(categories).flatMap(authoredTokens));
-    const staleRepresentatives = ["grid-auto-columns:1c", "grid-auto-rows:1c", "inherit", "blur:7x", "perspective:near", "perspective:-100", "perspective:50%", "transform:gpu", "inset-shadow:4x", "text-shadow:6x", "property:transform"];
-    const canonicalRepresentatives = ["grid-auto-columns:fr", "grid-auto-rows:fr", "relative", "blur:6x", "perspective:800", "transform:none", "inset-shadow:3x", "text-shadow:5x", "transition-property:transform"];
+    const staleRepresentatives = ["grid-auto-columns:1c", "grid-auto-rows:1c", "inherit", "blur:7x", "perspective:near", "perspective:-100", "perspective:50%", "transform:gpu", "inset-shadow:3x", "text-shadow:6x", "property:transform"];
+    const canonicalRepresentatives = ["grid-auto-columns:fr", "grid-auto-rows:fr", "relative", "blur:6x", "perspective:800", "transform:none", "i-shadow:3x", "text-shadow:5x", "transition-property:transform"];
 
     expect(staleRepresentatives.filter((token) => tokens.has(token))).toEqual([]);
     expect(canonicalRepresentatives.filter((token) => !tokens.has(token))).toEqual([]);

@@ -36,11 +36,11 @@ describe("preflightTheme", () => {
       { preflight: true },
       {
         shadow: { "1x": ["0 1px 2px rgb(0 0 0 / 0.1)", "0 2px 4px rgb(0 0 0 / 0.1)"] },
-        insetShadow: { "1x": ["inset 0 1px 2px rgb(0 0 0 / 0.1)"] },
+        iShadow: { "1x": ["inset 0 1px 2px rgb(0 0 0 / 0.1)"] },
         textShadow: { "1x": ["0 1px 0 rgb(0 0 0 / 0.15)"] },
       },
     );
-    expect(css).toEqual(":where(:root){--shadow-1x:0 1px 2px rgb(0 0 0 / 0.1),0 2px 4px rgb(0 0 0 / 0.1);--inset-shadow-1x:inset 0 1px 2px rgb(0 0 0 / 0.1);--text-shadow-1x:0 1px 0 rgb(0 0 0 / 0.15);}");
+    expect(css).toEqual(":where(:root){--shadow-1x:0 1px 2px rgb(0 0 0 / 0.1),0 2px 4px rgb(0 0 0 / 0.1);--i-shadow-1x:inset 0 1px 2px rgb(0 0 0 / 0.1);--text-shadow-1x:0 1px 0 rgb(0 0 0 / 0.15);}");
   });
 
   it("emits the blur scale as --blur-<key> vars", async () => {

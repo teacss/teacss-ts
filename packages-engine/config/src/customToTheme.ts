@@ -31,7 +31,7 @@ export interface Namespace {
   semanticColor?: boolean;
 }
 
-/** Build the var-prefix → theme-key table, longest prefix first (so `inset-shadow` beats `shadow`). */
+/** Build the var-prefix → theme-key table, longest prefix first so nested namespaces stay deterministic. */
 export function buildNamespaces(themeKeys: string[]): Namespace[] {
   return themeKeys
     .map((key) => ({

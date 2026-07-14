@@ -32,3 +32,4 @@ This folder stores durable project notes explicitly requested by the user or dis
 - [Block step uses a bare default](block-step-bare-default.md): bare `block-step` enables a `1lh` rhythm step; bracket/variable forms set the complete shorthand, while four longhands control individual components.
 - [Rule inset component boundary](rule-inset-component-boundary.md): cap/junction shorthands use full names and do not expose start/end subdivisions.
 - [Box-shadow standard spellings are Planned](box-shadow-standard-spellings-planned.md): current outer shadows use `shadow:`; the `box-shadow:` shorthand and five CSS Borders 4 longhands stay together in Planned coverage.
+- [Inset shadow and ring families use `i`](inset-shadow-ring-i-prefix.md): inset shadow and inside ring utilities, internal variables, and theme namespaces use one canonical `i` prefix without full-name aliases.

@@ -5,19 +5,19 @@ import { hasInvalidTextShadowRadius, isRingLengthValue } from "../helpers/shadow
 import type { Theme } from "../types";
 
 /**
- * Shadow & ring utilities: shadow / inset-shadow / text-shadow + ring / inset-ring.
+ * Shadow & ring utilities: shadow / i-shadow / text-shadow + ring / i-ring.
  *
- * shadow / inset-shadow / ring / inset-ring each write an independent layer var
- * (--T-shadow / --T-inset-shadow / --T-ring-shadow / --T-inset-ring-shadow) composed into
+ * shadow / i-shadow / ring / i-ring each write an independent layer var
+ * (--T-shadow / --T-i-shadow / --T-ring-shadow / --T-i-ring-shadow) composed into
  * one box-shadow, so they stack instead of overwriting. A themed key writes its layer list on
  * the element so the matching element-local color variable can recolor it. Scales come from
- * theme.shadow / inset-shadow / text-shadow. text-shadow is its own property (not composed).
+ * theme.shadow / theme.iShadow / theme.textShadow. text-shadow is its own property (not composed).
  */
 
 // Composed box-shadow chain: each utility writes its own layer var.
-const BOX_SHADOW = "var(--T-inset-shadow, 0 0 #0000), var(--T-inset-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000)";
+const BOX_SHADOW = "var(--T-i-shadow, 0 0 #0000), var(--T-i-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000)";
 
-// Color vars (--T-shadow-color / --T-inset-shadow-color / --T-ring-color) are registered as
+// Color vars (--T-shadow-color / --T-i-shadow-color / --T-ring-color) are registered as
 // @property with `inherits: false` (defineProperty's default) and NO initial-value (universal
 // syntax), so they stay guaranteed-invalid until set — the layers' inline fallbacks still apply —
 // but a parent's shadow/ring color no longer bleeds into descendants.
@@ -25,7 +25,7 @@ const BOX_SHADOW = "var(--T-inset-shadow, 0 0 #0000), var(--T-inset-ring-shadow,
 // outer ring: an optional offset gap (ring-offset) then the ring; width extends past the gap.
 const RING_OFFSET_SHADOW = "0 0 0 var(--T-ring-offset-width, 0px) var(--T-ring-offset-color, #fff)";
 const RING_PROPS: CSSValueInput[] = [defineProperty("--T-ring-color"), defineProperty("--T-ring-offset-width", { syntax: "<length>", initialValue: "0px" }), defineProperty("--T-ring-offset-color", { syntax: "<color>", initialValue: "#fff" })];
-const INSET_RING_PROPS: CSSValueInput[] = [defineProperty("--T-inset-ring-color")];
+const I_RING_PROPS: CSSValueInput[] = [defineProperty("--T-i-ring-color")];
 const cssLengthRe = /^([+-]?(?:\d+|\d*\.\d+)(?:e[+-]?\d+)?)(px|pt|pc|q|r?(?:em|ex|lh|cap|ch|ic)|(?:[sld]?v|cq)(?:[whib]|min|max)|in|cm|mm)?$/i;
 
 function cssPx(value: string): string | number | undefined {
@@ -135,8 +135,9 @@ function wrapShadowColor(layer: string, colorVar: string): string {
   return `${trimmed.slice(0, color.start)}var(${colorVar}, ${color.value})${trimmed.slice(color.end)}`;
 }
 
-function themedShadowValue(layers: string[], colorVar: string): string {
-  return layers.map((layer) => wrapShadowColor(layer, colorVar)).join(",");
+function themedShadowValue(layers: string[] | string, colorVar: string): string {
+  const values = typeof layers === "string" ? splitTopLevelCommas(layers) : layers;
+  return values.map((layer) => wrapShadowColor(layer, colorVar)).join(",");
 }
 
 function shadowDeclaration(property: string, layerVar: string | null, value: string | number): CSSObject {
@@ -149,8 +150,8 @@ function outerRingLayer(width: string): CSSValueInput[] {
   return [{ "--T-ring-shadow": `${RING_OFFSET_SHADOW}, 0 0 0 calc(${width} + var(--T-ring-offset-width, 0px)) var(--T-ring-color, currentColor)`, "box-shadow": BOX_SHADOW }, ...RING_PROPS];
 }
 
-function insetRingLayer(width: string): CSSValueInput[] {
-  return [{ "--T-inset-ring-shadow": `inset 0 0 0 ${width} var(--T-inset-ring-color, currentColor)`, "box-shadow": BOX_SHADOW }, ...INSET_RING_PROPS];
+function iRingLayer(width: string): CSSValueInput[] {
+  return [{ "--T-i-ring-shadow": `inset 0 0 0 ${width} var(--T-i-ring-color, currentColor)`, "box-shadow": BOX_SHADOW }, ...I_RING_PROPS];
 }
 
 function ringWidth(layer: RingLayer): DynamicMatcher<Theme> {
@@ -161,18 +162,18 @@ function ringWidth(layer: RingLayer): DynamicMatcher<Theme> {
   };
 }
 
-/** ring / inset-ring (+ their length/color/offset rules) — each writes a layer var into the composed box-shadow. */
+/** ring / i-ring (+ their length/color/offset rules) — each writes a layer var into the composed box-shadow. */
 function ringRules(): Rule<Theme>[] {
-  // Bare `ring` / `inset-ring` → a 1px default ring (value-only keyword, kept). Width goes through the
-  // explicit `ring-width:` / `inset-ring-width:` prefixes — the `ring:`/`inset-ring:` colon form is removed
-  // (v00.01: one prefix per property), color through `ring-color:` / `inset-ring-color:`.
+  // Bare `ring` / `i-ring` → a 1px default ring (value-only keyword, kept). Width goes through the
+  // explicit `ring-width:` / `i-ring-width:` prefixes — the `ring:`/`i-ring:` colon form is removed
+  // (v00.01: one prefix per property), color through `ring-color:` / `i-ring-color:`.
   return [
     ["ring", outerRingLayer("1px")],
     [/^ring-width:(.+)$/, ringWidth(outerRingLayer), { autocomplete: ["ring-width:<num>"] }],
-    ["inset-ring", insetRingLayer("1px")],
-    [/^inset-ring-width:(.+)$/, ringWidth(insetRingLayer), { autocomplete: ["inset-ring-width:<num>"] }],
+    ["i-ring", iRingLayer("1px")],
+    [/^i-ring-width:(.+)$/, ringWidth(iRingLayer), { autocomplete: ["i-ring-width:<num>"] }],
     [/^ring-color:(.+)$/, shadowColorHandler("--T-ring-color"), { autocomplete: "ring-color:$colors" }],
-    [/^inset-ring-color:(.+)$/, shadowColorHandler("--T-inset-ring-color"), { autocomplete: "inset-ring-color:$colors" }],
+    [/^i-ring-color:(.+)$/, shadowColorHandler("--T-i-ring-color"), { autocomplete: "i-ring-color:$colors" }],
     [
       /^ring-offset:(.+)$/,
       (([, d]: string[]) => {
@@ -186,13 +187,13 @@ function ringRules(): Rule<Theme>[] {
   ];
 }
 
-// Value prefix (`shadow:` / `inset-shadow:` / `text-shadow:`) — themed key, arbitrary `[…]`, `$var`,
+// Value prefix (`shadow:` / `i-shadow:` / `text-shadow:`) — themed key, arbitrary `[…]`, `$var`,
 // globals, and the `<key>/NN` opacity modifier. NOT a color: a bare color value returns nothing (v00.01) —
-// use the explicit `shadow-color:` / `inset-shadow-color:` / `text-shadow-color:` prefixes instead.
-function shadowRule(scaleKey: "shadow" | "insetShadow" | "textShadow", property: string, layerVar: string | null, colorVar: string): DynamicMatcher<Theme> {
+// use the explicit `shadow-color:` / `i-shadow-color:` / `text-shadow-color:` prefixes instead.
+function shadowRule(scaleKey: "shadow" | "iShadow" | "textShadow", property: string, layerVar: string | null, colorVar: string): DynamicMatcher<Theme> {
   const colorProperty = defineProperty(colorVar);
   return ([, value], { theme }: RuleContext<Theme>) => {
-    const scale = theme[scaleKey] as Record<string, string[]> | undefined;
+    const scale = theme[scaleKey] as Record<string, string[] | string> | undefined;
     // `shadow:<key>/<NN>` — themed size + opacity modifier: dims the default (black) shadow to NN%.
     const opacity = value.match(/^(.+)\/(\d{1,3})$/);
     if (opacity && scale?.[opacity[1]]) {
@@ -208,21 +209,21 @@ function shadowRule(scaleKey: "shadow" | "insetShadow" | "textShadow", property:
     // a bare color no longer dispatches here (v00.01) — use the explicit *-color: prefix.
     if (arbitrary == null) return;
     if (scaleKey === "textShadow" && hasInvalidTextShadowRadius(arbitrary)) return;
-    // shadow / inset-shadow reference their color var in the layers — register it (inherits: false) so it doesn't bleed to children.
+    // shadow / i-shadow reference their color var in the layers — register it (inherits: false) so it doesn't bleed to children.
     return [shadowDeclaration(property, layerVar, arbitrary), colorProperty];
   };
 }
 
 export const shadows: Rule<Theme>[] = [
-  // ── shadow / inset-shadow (independent layer vars, composed) ──────────────
-  // `shadow:` / `inset-shadow:` take the shadow
-  // value; color goes through the explicit `shadow-color:` / `inset-shadow-color:` prefixes.
+  // ── shadow / i-shadow (independent layer vars, composed) ──────────────────
+  // `shadow:` / `i-shadow:` take the shadow
+  // value; color goes through the explicit `shadow-color:` / `i-shadow-color:` prefixes.
   [/^shadow:(.+)$/, shadowRule("shadow", "box-shadow", "--T-shadow", "--T-shadow-color"), { autocomplete: ["shadow:$shadow", "shadow:[]"] }],
   [/^shadow-color:(.+)$/, shadowColorHandler("--T-shadow-color"), { autocomplete: "shadow-color:$colors" }],
-  [/^inset-shadow:(.+)$/, shadowRule("insetShadow", "box-shadow", "--T-inset-shadow", "--T-inset-shadow-color"), { autocomplete: ["inset-shadow:$inset-shadow", "inset-shadow:[]"] }],
-  [/^inset-shadow-color:(.+)$/, shadowColorHandler("--T-inset-shadow-color"), { autocomplete: "inset-shadow-color:$colors" }],
+  [/^i-shadow:(.+)$/, shadowRule("iShadow", "box-shadow", "--T-i-shadow", "--T-i-shadow-color"), { autocomplete: ["i-shadow:$i-shadow", "i-shadow:[]"] }],
+  [/^i-shadow-color:(.+)$/, shadowColorHandler("--T-i-shadow-color"), { autocomplete: "i-shadow-color:$colors" }],
 
-  // ── ring / inset-ring / ring-offset (box-shadow composition) ───────────────
+  // ── ring / i-ring / ring-offset (box-shadow composition) ─────────────────
   ...ringRules(),
 
   // ── text-shadow (own property, not composed; own --T-text-shadow-color) ────

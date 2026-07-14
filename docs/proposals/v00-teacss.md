@@ -87,6 +87,12 @@ The standard CSS spelling `box-shadow:` is reserved as Planned together with `bo
 
 Current outer shadows use `shadow:`. Theme steps such as `shadow:2x`, complete values such as `shadow:[0_6px_18px_#0003]`, variables such as `shadow:$value`, and CSS-wide keywords emit the composed standard `box-shadow` declaration. `shadow-color:` remains available only for recoloring TeaCSS's generated or themed outer-shadow layer. The former `box-shadow:` TeaCSS spelling has no compatibility alias; migrate it directly to `shadow:`. Reconsider the six Planned standard-property spellings together only when their public grammar and longhand support are predictable enough for the v0 contract.
 
+#### Accepted Name Abbreviation: `i-` for Inset Shadow and Ring Families
+
+The inset shadow and inside ring families use the same `i` mnemonic as TeaCSS inset positioning. Their canonical public spellings are `i-shadow:`, `i-shadow-color:`, bare `i-ring`, `i-ring-width:`, and `i-ring-color:`. The abbreviation is applied to the whole family rather than mixing short roots with full longhands.
+
+The implementation follows the same names through every exposed layer: composition variables use `--T-i-shadow`, `--T-i-shadow-color`, `--T-i-ring-shadow`, and `--T-i-ring-color`; the theme configuration key is `iShadow`; and `@custom` theme steps use the `--i-shadow-*` namespace. The former `inset-shadow*`, `inset-ring*`, `Theme.insetShadow`, and `--inset-shadow-*` spellings are removed without compatibility aliases.
+
 ## Minimal Language Surface
 
 The basic shape of a TeaCSS class is:

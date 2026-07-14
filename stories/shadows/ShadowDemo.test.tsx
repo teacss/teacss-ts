@@ -70,15 +70,15 @@ describe("shadow story presentation", () => {
 
     expect(referenceGroup(boxHtml, "theme-tokens").includes('data-token="shadow:none"')).toEqual(true);
     expect(referenceGroup(boxHtml, "theme-tokens").includes('data-token="shadow:px"')).toEqual(true);
-    expect(referenceGroup(insetHtml, "theme-tokens").includes('data-token="inset-shadow:none"')).toEqual(true);
-    expect(referenceGroup(insetHtml, "theme-tokens").includes('data-token="inset-shadow:px"')).toEqual(true);
-    expect(insetHtml.includes('class="inset-shadow:px ')).toEqual(true);
+    expect(referenceGroup(insetHtml, "theme-tokens").includes('data-token="i-shadow:none"')).toEqual(true);
+    expect(referenceGroup(insetHtml, "theme-tokens").includes('data-token="i-shadow:px"')).toEqual(true);
+    expect(insetHtml.includes('class="i-shadow:px ')).toEqual(true);
     expect(insetHtml.includes("sharp 1px inset perimeter shadow")).toEqual(true);
     expect(boxHtml.includes("sharp 1px perimeter shadow")).toEqual(true);
     expect(boxHtml.includes("shadow: sets TeaCSS&#x27;s outer-shadow layer")).toEqual(true);
     expect(referenceGroup(textHtml, "theme-tokens").includes('data-token="text-shadow:none"')).toEqual(true);
     expect(referenceGroup(boxHtml, "global-keywords").includes('data-token="shadow:inherit"')).toEqual(true);
-    expect(referenceGroup(insetHtml, "global-keywords").includes('data-token="inset-shadow:inherit"')).toEqual(true);
+    expect(referenceGroup(insetHtml, "global-keywords").includes('data-token="i-shadow:inherit"')).toEqual(true);
     expect(referenceGroup(textHtml, "global-keywords").includes('data-token="text-shadow:inherit"')).toEqual(true);
     expect(boxHtml.includes('data-reference-group="css-keywords"')).toEqual(false);
     expect(insetHtml.includes('data-reference-group="css-keywords"')).toEqual(false);
@@ -91,7 +91,7 @@ describe("shadow story presentation", () => {
     const textHtml = referenceGroup(renderToStaticMarkup(<TextShadowDemo />), "theme-tokens");
 
     expect(boxHtml.includes("--T-shadow-color")).toEqual(true);
-    expect(insetHtml.includes("--T-inset-shadow-color")).toEqual(true);
+    expect(insetHtml.includes("--T-i-shadow-color")).toEqual(true);
     expect(textHtml.includes("--T-text-shadow-color")).toEqual(true);
   });
 
@@ -106,10 +106,10 @@ describe("shadow story presentation", () => {
     expect(boxHtml.includes('data-token="shadow:1x/20"')).toEqual(true);
     expect(boxHtml.includes("shadow:$value")).toEqual(false);
     expect(insetHtml.match(/data-token=/g)?.length).toEqual(3);
-    expect(insetHtml.includes('data-token="inset-shadow:[inset_0_2px_4px_#0003]"')).toEqual(true);
-    expect(insetHtml.includes('data-token="inset-shadow:$insetShadow"')).toEqual(true);
-    expect(insetHtml.includes('data-token="inset-shadow:1x/20"')).toEqual(true);
-    expect(insetHtml.includes("inset-shadow:$value")).toEqual(false);
+    expect(insetHtml.includes('data-token="i-shadow:[inset_0_2px_4px_#0003]"')).toEqual(true);
+    expect(insetHtml.includes('data-token="i-shadow:$iShadow"')).toEqual(true);
+    expect(insetHtml.includes('data-token="i-shadow:1x/20"')).toEqual(true);
+    expect(insetHtml.includes("i-shadow:$value")).toEqual(false);
     expect(textHtml.match(/data-token=/g)?.length).toEqual(4);
     expect(textHtml.includes('data-token="text-shadow:[0_1px_2px_#0003]"')).toEqual(true);
     expect(textHtml.includes('data-token="text-shadow:[0_1px_2px_3px_red_inset]"')).toEqual(true);
@@ -128,8 +128,8 @@ describe("shadow story presentation", () => {
     expect(boxHtml.includes("Uses the 1x theme shadow with its default black color reduced to 20% opacity.")).toEqual(true);
     expect(boxHtml.includes("Uses elevation step [0_6px_18px_#0003")).toEqual(false);
     expect(boxHtml.includes("Uses elevation step $shadow")).toEqual(false);
-    expect(insetHtml.includes("Uses a complete arbitrary inset-shadow layer instead of a theme step.")).toEqual(true);
-    expect(insetHtml.includes("Reads a complete inset-shadow layer from a CSS variable instead of a theme step.")).toEqual(true);
+    expect(insetHtml.includes("Uses a complete arbitrary i-shadow layer instead of a theme step.")).toEqual(true);
+    expect(insetHtml.includes("Reads a complete i-shadow layer from a CSS variable instead of a theme step.")).toEqual(true);
     expect(insetHtml.includes("Uses the 1x inset theme shadow with its default black color reduced to 20% opacity.")).toEqual(true);
     expect(textHtml.includes("Uses a complete arbitrary text-shadow layer instead of a theme step.")).toEqual(true);
     expect(textHtml.includes("Reads a complete text-shadow layer from a CSS variable instead of a theme step.")).toEqual(true);

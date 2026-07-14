@@ -32,9 +32,9 @@ export interface Theme {
   lineHeight?: Record<string, string>;
   letterSpacing?: Record<string, string>;
   wordSpacing?: Record<string, string>;
-  /** Shadow scales (#15): each entry is a list of shadow layers, emitted as `--shadow-*` / `--inset-shadow-*` / `--text-shadow-*` vars. */
+  /** Shadow scales (#15): each entry is a list of shadow layers, emitted as `--shadow-*` / `--i-shadow-*` / `--text-shadow-*` vars. */
   shadow?: Record<string, string[]>;
-  insetShadow?: Record<string, string[]>;
+  iShadow?: Record<string, string[]>;
   textShadow?: Record<string, string[]>;
   /** Filter scales (#15). */
   blur?: Record<string, string>;

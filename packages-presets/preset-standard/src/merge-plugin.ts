@@ -15,15 +15,15 @@ const filterAmountPrefixes = new Set(["brightness", "contrast", "grayscale", "in
 const hueRotatePrefixes = new Set(["hue-rotate", "backdrop-hue-rotate"]);
 const shadowCompositionFamilies = new Map([
   ["shadow", "shadow"],
-  ["inset-shadow", "inset-shadow"],
+  ["i-shadow", "i-shadow"],
   ["ring", "ring"],
   ["ring-width", "ring"],
-  ["inset-ring", "inset-ring"],
-  ["inset-ring-width", "inset-ring"],
+  ["i-ring", "i-ring"],
+  ["i-ring-width", "i-ring"],
 ]);
 const globalKeywords = new Set(["inherit", "initial", "revert", "revert-layer", "unset"]);
 const isolationValues = new Set(["auto", "isolate", ...globalKeywords]);
-const shadowColorPrefixes = new Set(["inset-ring-color", "inset-shadow-color", "ring-color", "ring-offset-color", "shadow-color", "text-shadow-color"]);
+const shadowColorPrefixes = new Set(["i-ring-color", "i-shadow-color", "ring-color", "ring-offset-color", "shadow-color", "text-shadow-color"]);
 const placementValues = new Set(["top", "bottom", "left", "right", "center", "top-left", "top-right", "bottom-left", "bottom-right"]);
 const coordinateBoxValues = new Set(["border-box", "padding-box", "content-box", "fill-box", "stroke-box", "view-box"]);
 const blendModeValues = new Set(["normal", "multiply", "screen", "overlay", "darken", "lighten", "color-dodge", "color-burn", "hard-light", "soft-light", "difference", "exclusion", "hue", "saturation", "color", "luminosity", "plus-lighter"]);
@@ -392,8 +392,8 @@ function resolveShadowComposition(earlier: MergerTokenView, later: MergerTokenVi
   const earlierFamily = shadowCompositionFamilies.get(earlier.prefix);
   const laterFamily = shadowCompositionFamilies.get(later.prefix);
   if (earlierFamily == null || laterFamily == null || earlierFamily === laterFamily) return null;
-  const earlierResetsProperty = (earlier.prefix === "shadow" || earlier.prefix === "inset-shadow") && earlier.value != null && globalKeywords.has(earlier.value);
-  const laterResetsProperty = (later.prefix === "shadow" || later.prefix === "inset-shadow") && later.value != null && globalKeywords.has(later.value);
+  const earlierResetsProperty = (earlier.prefix === "shadow" || earlier.prefix === "i-shadow") && earlier.value != null && globalKeywords.has(earlier.value);
+  const laterResetsProperty = (later.prefix === "shadow" || later.prefix === "i-shadow") && later.value != null && globalKeywords.has(later.value);
   if (earlierResetsProperty || laterResetsProperty) return earlier.important && !later.important ? "later" : "earlier";
   return "none";
 }
@@ -1409,14 +1409,14 @@ function isClearlyInvalidShadowToken(token: MergerTokenView): boolean {
     const colors = splitTopLevelCommas(decodeArbitraryValue(color) ?? color);
     return colors.length !== 1 || colors.some((color) => !color || color.toLowerCase() === "none");
   }
-  if (token.prefix === "ring" || token.prefix === "inset-ring") return value != null;
-  if (token.prefix === "ring-width" || token.prefix === "inset-ring-width" || token.prefix === "ring-offset") return value == null || value === "px" || !isRingLengthValue(value);
+  if (token.prefix === "ring" || token.prefix === "i-ring") return value != null;
+  if (token.prefix === "ring-width" || token.prefix === "i-ring-width" || token.prefix === "ring-offset") return value == null || value === "px" || !isRingLengthValue(value);
   if (token.prefix === "text-shadow") {
     if (value == null) return true;
     const arbitrary = decodeArbitraryValue(value);
     return arbitrary != null && hasInvalidTextShadowRadius(arbitrary);
   }
-  return (token.prefix === "shadow" || token.prefix === "inset-shadow") && (value == null || value.length === 0);
+  return (token.prefix === "shadow" || token.prefix === "i-shadow") && (value == null || value.length === 0);
 }
 
 function resolveRawFilter(earlier: MergerTokenView, later: MergerTokenView): ResolveVerdict | null {

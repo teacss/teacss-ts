@@ -2,7 +2,7 @@ import { describe, expect, test } from "bun:test";
 import { customToTheme } from "./customToTheme";
 import type { EntryCustomBlock } from "./parseEntry";
 
-const KEYS = ["colors", "semanticColors", "spacing", "radius", "fontFamily", "shadow", "insetShadow"];
+const KEYS = ["colors", "semanticColors", "spacing", "radius", "fontFamily", "shadow", "iShadow"];
 
 function base(declarations: EntryCustomBlock["declarations"]): EntryCustomBlock[] {
   return [{ mode: undefined, declarations }];
@@ -26,8 +26,8 @@ describe("customToTheme — base namespaces", () => {
   test("multi-word kebab prefix → camelCase key (--font-family-sans)", () => {
     expect(customToTheme(base([{ property: "--font-family-sans", value: "Inter, sans-serif" }]), KEYS).theme).toEqual({ fontFamily: { sans: "Inter, sans-serif" } });
   });
-  test("longest-prefix wins: --inset-shadow-1x → insetShadow, not shadow", () => {
-    expect(customToTheme(base([{ property: "--inset-shadow-1x", value: "inset 0 1px #0001" }]), KEYS).theme).toEqual({ insetShadow: { "1x": "inset 0 1px #0001" } });
+  test("multi-word kebab prefix → camelCase key (--i-shadow-1x)", () => {
+    expect(customToTheme(base([{ property: "--i-shadow-1x", value: "inset 0 1px #0001" }]), KEYS).theme).toEqual({ iShadow: { "1x": "inset 0 1px #0001" } });
   });
 });
 

@@ -3,18 +3,18 @@ import { createGenerator } from "@teacss/core";
 import { assertMerge, assertRule, tester } from "../../tests/testers";
 import { presetStandard } from "../index";
 
-const BOX = "box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);";
+const BOX = "box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);";
 const OFFSET = "0 0 0 var(--T-ring-offset-width, 0px) var(--T-ring-offset-color, #fff)";
 const SHADOW_NONE = "0 0 var(--T-shadow-color, rgb(0 0 0 / 0))";
 const SHADOW_PX = "0 0 0 1px var(--T-shadow-color, rgb(0 0 0 / 0.06))";
 const SHADOW_1X = "0 1.5px 2px 0 var(--T-shadow-color, rgb(0 0 0 / 0.06))";
 const SHADOW_2X = "0 0 0 0.5px var(--T-shadow-color, rgb(0 0 0 / 0.04)),0 1px 1px 0 var(--T-shadow-color, rgb(0 0 0 / 0.06)),0 2px 1px -1px var(--T-shadow-color, rgb(0 0 0 / 0.04)),0 1px 3px 0 var(--T-shadow-color, rgb(0 0 0 / 0.04))";
 const SHADOW_6X = "0 12px 60px var(--T-shadow-color, rgb(0 0 0 / 0.12)),0 16px 64px var(--T-shadow-color, rgb(0 0 0 / 0.06)),0 16px 36px -20px var(--T-shadow-color, rgb(0 0 0 / 0.28))";
-const INSET_NONE = "inset 0 0 var(--T-inset-shadow-color, rgb(0 0 0 / 0))";
-const INSET_PX = "inset 0 0 0 1px var(--T-inset-shadow-color, rgb(0 0 0 / 0.06))";
-const INSET_1X = "inset 0 1.5px 2px 0 var(--T-inset-shadow-color, rgb(0 0 0 / 0.06))";
-const INSET_2X = "inset 0 1px 1px 0 var(--T-inset-shadow-color, rgb(0 0 0 / 0.06)),inset 0 2px 1px -1px var(--T-inset-shadow-color, rgb(0 0 0 / 0.04))";
-const INSET_3X = "inset 0 2px 3px -2px var(--T-inset-shadow-color, rgb(0 0 0 / 0.06)),inset 0 3px 12px -4px var(--T-inset-shadow-color, rgb(0 0 0 / 0.08))";
+const INSET_NONE = "inset 0 0 var(--T-i-shadow-color, rgb(0 0 0 / 0))";
+const INSET_PX = "inset 0 0 0 1px var(--T-i-shadow-color, rgb(0 0 0 / 0.06))";
+const INSET_1X = "inset 0 1.5px 2px 0 var(--T-i-shadow-color, rgb(0 0 0 / 0.06))";
+const INSET_2X = "inset 0 1px 1px 0 var(--T-i-shadow-color, rgb(0 0 0 / 0.06)),inset 0 2px 1px -1px var(--T-i-shadow-color, rgb(0 0 0 / 0.04))";
+const INSET_3X = "inset 0 2px 3px -2px var(--T-i-shadow-color, rgb(0 0 0 / 0.06)),inset 0 3px 12px -4px var(--T-i-shadow-color, rgb(0 0 0 / 0.08))";
 const TEXT_NONE = "0 0 var(--T-text-shadow-color, rgb(0 0 0 / 0))";
 const TEXT_1X = "0 1px 0 var(--T-text-shadow-color, rgb(0 0 0 / 0.15))";
 const TEXT_2X = "0 1px 1px var(--T-text-shadow-color, rgb(0 0 0 / 0.2))";
@@ -99,34 +99,49 @@ describe("planned CSS Borders 4 box-shadow shorthand and longhands", () => {
   assertRule("box-shadow-position:inset", "");
 });
 
-describe("inset-shadow: (value prefix) — themed key resolves locally; color via inset-shadow-color:", () => {
-  assertRule("inset-shadow:none", `.inset-shadow\\:none{--T-inset-shadow:${INSET_NONE};${BOX}}`);
-  assertRule("inset-shadow:px", `.inset-shadow\\:px{--T-inset-shadow:${INSET_PX};${BOX}}`);
-  assertRule("inset-shadow:1x", `.inset-shadow\\:1x{--T-inset-shadow:${INSET_1X};${BOX}}`);
-  assertRule("inset-shadow:2x", `.inset-shadow\\:2x{--T-inset-shadow:${INSET_2X};${BOX}}`);
-  assertRule("inset-shadow:3x", `.inset-shadow\\:3x{--T-inset-shadow:${INSET_3X};${BOX}}`);
-  assertRule("inset-shadow:[inset_0_2px_4px_red]", `.inset-shadow\\:\\[inset_0_2px_4px_red\\]{--T-inset-shadow:inset 0 2px 4px red;${BOX}}`);
-  assertRule("inset-shadow:$x", `.inset-shadow\\:\\$x{--T-inset-shadow:var(--x);${BOX}}`);
-  assertRule("inset-shadow:inherit", ".inset-shadow\\:inherit{box-shadow:inherit;}");
-  assertRule("inset-shadow:1x/20", `.inset-shadow\\:1x\\/20{--T-inset-shadow:${INSET_1X};${BOX}--T-inset-shadow-color:color-mix(in oklab, #000 20%, transparent);}`);
-  assertRule("inset-shadow:red-800", "");
-
-  assertMerge(["inset-shadow:1x", "inset-shadow:2x"], "inset-shadow:2x");
-  assertMerge(["inset-shadow:1x!", "inset-shadow:2x"], "inset-shadow:1x!");
-  assertMerge(["inset-shadow:1x@hover", "inset-shadow:2x@hover"], "inset-shadow:2x@hover");
+describe("removed inset shadow and ring spellings", () => {
+  assertRule("inset-shadow:1x", "");
+  assertRule("inset-shadow-color:red-800", "");
+  assertRule("inset-ring", "");
+  assertRule("inset-ring-width:2", "");
+  assertRule("inset-ring-color:red-800", "");
 });
 
-describe("inset-shadow-color: (new color prefix) → --T-inset-shadow-color", () => {
-  assertRule("inset-shadow-color:red-800", ".inset-shadow-color\\:red-800{--T-inset-shadow-color:var(--color-red-800);}");
-  assertRule("inset-shadow-color:current", ".inset-shadow-color\\:current{--T-inset-shadow-color:currentColor;}");
-  assertRule("inset-shadow-color:$x", ".inset-shadow-color\\:\\$x{--T-inset-shadow-color:var(--x);}");
-  assertRule("inset-shadow-color:red-800/50", ".inset-shadow-color\\:red-800\\/50{--T-inset-shadow-color:color-mix(in oklab, var(--color-red-800) 50%, transparent);}");
-  assertRule("inset-shadow-color:none", "");
-  assertRule("inset-shadow-color:red/nope", "");
-  assertRule("inset-shadow-color:[red,_blue]", "");
+describe("i-shadow: (value prefix) — themed key resolves locally; color via i-shadow-color:", () => {
+  assertRule("i-shadow:none", `.i-shadow\\:none{--T-i-shadow:${INSET_NONE};${BOX}}`);
+  assertRule("i-shadow:px", `.i-shadow\\:px{--T-i-shadow:${INSET_PX};${BOX}}`);
+  assertRule("i-shadow:1x", `.i-shadow\\:1x{--T-i-shadow:${INSET_1X};${BOX}}`);
+  assertRule("i-shadow:2x", `.i-shadow\\:2x{--T-i-shadow:${INSET_2X};${BOX}}`);
+  assertRule("i-shadow:3x", `.i-shadow\\:3x{--T-i-shadow:${INSET_3X};${BOX}}`);
+  assertRule("i-shadow:[inset_0_2px_4px_red]", `.i-shadow\\:\\[inset_0_2px_4px_red\\]{--T-i-shadow:inset 0 2px 4px red;${BOX}}`);
+  assertRule("i-shadow:$x", `.i-shadow\\:\\$x{--T-i-shadow:var(--x);${BOX}}`);
+  assertRule("i-shadow:inherit", ".i-shadow\\:inherit{box-shadow:inherit;}");
+  assertRule("i-shadow:1x/20", `.i-shadow\\:1x\\/20{--T-i-shadow:${INSET_1X};${BOX}--T-i-shadow-color:color-mix(in oklab, #000 20%, transparent);}`);
+  assertRule("i-shadow:red-800", "");
 
-  assertMerge(["inset-shadow-color:red-800", "inset-shadow-color:blue-800"], "inset-shadow-color:blue-800");
-  assertMerge(["inset-shadow:2x", "inset-shadow-color:red-800/50"], "inset-shadow:2x inset-shadow-color:red-800/50");
+  assertMerge(["i-shadow:1x", "i-shadow:2x"], "i-shadow:2x");
+  assertMerge(["i-shadow:1x!", "i-shadow:2x"], "i-shadow:1x!");
+  assertMerge(["i-shadow:1x@hover", "i-shadow:2x@hover"], "i-shadow:2x@hover");
+
+  it("resolves custom values from the iShadow theme namespace", async () => {
+    const generator = await createGenerator({ presets: [presetStandard()], theme: { iShadow: { soft: ["inset 0 2px 4px #0003"] } } });
+    const result = await generator.generate("i-shadow:soft", { minify: true, preflights: false });
+
+    expect(result.getLayer("utilities")).toEqual(`.i-shadow\\:soft{--T-i-shadow:inset 0 2px 4px var(--T-i-shadow-color, #0003);${BOX}}`);
+  });
+});
+
+describe("i-shadow-color: (new color prefix) → --T-i-shadow-color", () => {
+  assertRule("i-shadow-color:red-800", ".i-shadow-color\\:red-800{--T-i-shadow-color:var(--color-red-800);}");
+  assertRule("i-shadow-color:current", ".i-shadow-color\\:current{--T-i-shadow-color:currentColor;}");
+  assertRule("i-shadow-color:$x", ".i-shadow-color\\:\\$x{--T-i-shadow-color:var(--x);}");
+  assertRule("i-shadow-color:red-800/50", ".i-shadow-color\\:red-800\\/50{--T-i-shadow-color:color-mix(in oklab, var(--color-red-800) 50%, transparent);}");
+  assertRule("i-shadow-color:none", "");
+  assertRule("i-shadow-color:red/nope", "");
+  assertRule("i-shadow-color:[red,_blue]", "");
+
+  assertMerge(["i-shadow-color:red-800", "i-shadow-color:blue-800"], "i-shadow-color:blue-800");
+  assertMerge(["i-shadow:2x", "i-shadow-color:red-800/50"], "i-shadow:2x i-shadow-color:red-800/50");
 });
 
 describe("text-shadow: (own property, not composed) — themed key resolves locally; color via text-shadow-color:", () => {
@@ -196,30 +211,30 @@ describe("ring-width (explicit ring width — handles [], $var)", () => {
   assertMerge(["ring-width:1@hover", "ring-width:2@hover"], "ring-width:2@hover");
 });
 
-describe("inset-ring — bare 1px kept; inset-ring: removed (use inset-ring-width:)", () => {
-  assertRule("inset-ring", `.inset-ring{--T-inset-ring-shadow:inset 0 0 0 1px var(--T-inset-ring-color, currentColor);${BOX}}`);
-  assertRule("inset-ring:2", "");
-  assertRule("inset-ring-width:1", `.inset-ring-width\\:1{--T-inset-ring-shadow:inset 0 0 0 1px var(--T-inset-ring-color, currentColor);${BOX}}`);
-  assertRule("inset-ring-width:+2px", `.inset-ring-width\\:\\+2px{--T-inset-ring-shadow:inset 0 0 0 2px var(--T-inset-ring-color, currentColor);${BOX}}`);
-  assertRule("inset-ring-width:1e2px", `.inset-ring-width\\:1e2px{--T-inset-ring-shadow:inset 0 0 0 100px var(--T-inset-ring-color, currentColor);${BOX}}`);
-  assertRule("inset-ring-width:px", "");
-  assertRule("inset-ring-width:[3px]", `.inset-ring-width\\:\\[3px\\]{--T-inset-ring-shadow:inset 0 0 0 3px var(--T-inset-ring-color, currentColor);${BOX}}`);
-  assertRule("inset-ring-width:$x", `.inset-ring-width\\:\\$x{--T-inset-ring-shadow:inset 0 0 0 var(--x) var(--T-inset-ring-color, currentColor);${BOX}}`);
-  assertRule("inset-ring-color:red-800", ".inset-ring-color\\:red-800{--T-inset-ring-color:var(--color-red-800);}");
-  assertRule("inset-ring-color:current", ".inset-ring-color\\:current{--T-inset-ring-color:currentColor;}");
-  assertRule("inset-ring-color:$x", ".inset-ring-color\\:\\$x{--T-inset-ring-color:var(--x);}");
-  assertRule("inset-ring-width:10%", "");
-  assertRule("inset-ring-color:none", "");
-  assertRule("inset-ring-color:red/nope", "");
-  assertRule("inset-ring-color:[red,_blue]", "");
+describe("i-ring — bare 1px kept; i-ring: removed (use i-ring-width:)", () => {
+  assertRule("i-ring", `.i-ring{--T-i-ring-shadow:inset 0 0 0 1px var(--T-i-ring-color, currentColor);${BOX}}`);
+  assertRule("i-ring:2", "");
+  assertRule("i-ring-width:1", `.i-ring-width\\:1{--T-i-ring-shadow:inset 0 0 0 1px var(--T-i-ring-color, currentColor);${BOX}}`);
+  assertRule("i-ring-width:+2px", `.i-ring-width\\:\\+2px{--T-i-ring-shadow:inset 0 0 0 2px var(--T-i-ring-color, currentColor);${BOX}}`);
+  assertRule("i-ring-width:1e2px", `.i-ring-width\\:1e2px{--T-i-ring-shadow:inset 0 0 0 100px var(--T-i-ring-color, currentColor);${BOX}}`);
+  assertRule("i-ring-width:px", "");
+  assertRule("i-ring-width:[3px]", `.i-ring-width\\:\\[3px\\]{--T-i-ring-shadow:inset 0 0 0 3px var(--T-i-ring-color, currentColor);${BOX}}`);
+  assertRule("i-ring-width:$x", `.i-ring-width\\:\\$x{--T-i-ring-shadow:inset 0 0 0 var(--x) var(--T-i-ring-color, currentColor);${BOX}}`);
+  assertRule("i-ring-color:red-800", ".i-ring-color\\:red-800{--T-i-ring-color:var(--color-red-800);}");
+  assertRule("i-ring-color:current", ".i-ring-color\\:current{--T-i-ring-color:currentColor;}");
+  assertRule("i-ring-color:$x", ".i-ring-color\\:\\$x{--T-i-ring-color:var(--x);}");
+  assertRule("i-ring-width:10%", "");
+  assertRule("i-ring-color:none", "");
+  assertRule("i-ring-color:red/nope", "");
+  assertRule("i-ring-color:[red,_blue]", "");
 
-  assertMerge(["inset-ring", "inset-ring-width:[3px]"], "inset-ring-width:[3px]");
-  assertMerge(["inset-ring-width:[3px]", "inset-ring"], "inset-ring");
-  assertMerge(["inset-ring-width:[3px]", "inset-ring-width:$x"], "inset-ring-width:$x");
-  assertMerge(["inset-ring-color:red-800", "inset-ring-color:blue-800"], "inset-ring-color:blue-800");
-  assertMerge(["inset-ring!", "inset-ring-width:[3px]"], "inset-ring!");
-  assertMerge(["inset-ring@hover", "inset-ring-width:[3px]"], "inset-ring@hover inset-ring-width:[3px]");
-  assertMerge(["inset-ring-width:[3px]@hover", "inset-ring@hover"], "inset-ring@hover");
+  assertMerge(["i-ring", "i-ring-width:[3px]"], "i-ring-width:[3px]");
+  assertMerge(["i-ring-width:[3px]", "i-ring"], "i-ring");
+  assertMerge(["i-ring-width:[3px]", "i-ring-width:$x"], "i-ring-width:$x");
+  assertMerge(["i-ring-color:red-800", "i-ring-color:blue-800"], "i-ring-color:blue-800");
+  assertMerge(["i-ring!", "i-ring-width:[3px]"], "i-ring!");
+  assertMerge(["i-ring@hover", "i-ring-width:[3px]"], "i-ring@hover i-ring-width:[3px]");
+  assertMerge(["i-ring-width:[3px]@hover", "i-ring@hover"], "i-ring@hover");
 });
 
 describe("ring-color — full color grammar (--T-ring-color)", () => {
@@ -263,20 +278,20 @@ describe("ring-offset (width) / ring-offset-color", () => {
 });
 
 describe("box-shadow composition — layers stack, no overwrite", () => {
-  assertRule(["shadow:2x", "ring-width:2", "inset-shadow:1x"], `.shadow\\:2x{--T-shadow:${SHADOW_2X};${BOX}}.inset-shadow\\:1x{--T-inset-shadow:${INSET_1X};${BOX}}.ring-width\\:2{--T-ring-shadow:${OFFSET}, 0 0 0 calc(2px + var(--T-ring-offset-width, 0px)) var(--T-ring-color, currentColor);${BOX}}`);
+  assertRule(["shadow:2x", "ring-width:2", "i-shadow:1x"], `.shadow\\:2x{--T-shadow:${SHADOW_2X};${BOX}}.i-shadow\\:1x{--T-i-shadow:${INSET_1X};${BOX}}.ring-width\\:2{--T-ring-shadow:${OFFSET}, 0 0 0 calc(2px + var(--T-ring-offset-width, 0px)) var(--T-ring-color, currentColor);${BOX}}`);
 });
 
 describe("shadow/ring color vars are @property inherits:false (no bleed to children)", () => {
-  it("registers --T-shadow-color / --T-inset-shadow-color / --T-text-shadow-color / --T-ring-color with inherits:false", async () => {
+  it("registers --T-shadow-color / --T-i-shadow-color / --T-text-shadow-color / --T-ring-color with inherits:false", async () => {
     const shadow = (await tester.properties("shadow:2x")) ?? "";
-    const inset = (await tester.properties("inset-shadow:2x")) ?? "";
+    const inset = (await tester.properties("i-shadow:2x")) ?? "";
     const text = (await tester.properties("text-shadow:2x")) ?? "";
     const ring = (await tester.properties("ring-width:2")) ?? "";
-    const insetRing = (await tester.properties("inset-ring")) ?? "";
+    const iRing = (await tester.properties("i-ring")) ?? "";
     expect(shadow).toContain('@property --T-shadow-color{syntax:"*";inherits:false;}');
-    expect(inset).toContain('@property --T-inset-shadow-color{syntax:"*";inherits:false;}');
+    expect(inset).toContain('@property --T-i-shadow-color{syntax:"*";inherits:false;}');
     expect(text).toContain('@property --T-text-shadow-color{syntax:"*";inherits:false;}');
     expect(ring).toContain('@property --T-ring-color{syntax:"*";inherits:false;}');
-    expect(insetRing).toContain('@property --T-inset-ring-color{syntax:"*";inherits:false;}');
+    expect(iRing).toContain('@property --T-i-ring-color{syntax:"*";inherits:false;}');
   });
 });

@@ -34,10 +34,10 @@ type ShadowExampleSample = {
 
 function shadowColorTarget(property: string) {
   if (property === "shadow-color") return "outer box shadow";
-  if (property === "inset-shadow-color") return "inset shadow";
+  if (property === "i-shadow-color") return "inset shadow";
   if (property === "text-shadow-color") return "glyph shadow";
   if (property === "ring-color") return "outside ring";
-  if (property === "inset-ring-color") return "inside ring";
+  if (property === "i-ring-color") return "inside ring";
   if (property === "ring-offset-color") return "ring offset gap";
   return "";
 }
@@ -135,21 +135,21 @@ function ShadowColorTokenReference({ property, rows }: { property: string; rows:
 }
 
 function isThemeShadowRow(property: string, row: GeneratedGuidanceRow) {
-  return (property === "shadow" || property === "inset-shadow" || property === "text-shadow") && /^(?:none|px|[1-9]x)$/.test(row.value);
+  return (property === "shadow" || property === "i-shadow" || property === "text-shadow") && /^(?:none|px|[1-9]x)$/.test(row.value);
 }
 
 function isSupportedShadowValue(row: GeneratedGuidanceRow) {
-  if (row.className === "ring" || row.className === "inset-ring") return true;
+  if (row.className === "ring" || row.className === "i-ring") return true;
   if (row.value === "px") return true;
   if (row.value.startsWith("$") || row.value.startsWith("[")) return true;
   if (/^-?\d/.test(row.value) && !/^\d+x$/.test(row.value)) return true;
   return false;
 }
 
-const composedBoxShadowCss = "box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);";
+const composedBoxShadowCss = "box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);";
 // Theme layers keep their original color as a fallback, but resolve the override on the sample element.
 const outerShadow1xCss = "0 1.5px 2px 0 var(--T-shadow-color, rgb(0 0 0 / 0.06))";
-const insetShadow1xCss = "inset 0 1.5px 2px 0 var(--T-inset-shadow-color, rgb(0 0 0 / 0.06))";
+const iShadow1xCss = "inset 0 1.5px 2px 0 var(--T-i-shadow-color, rgb(0 0 0 / 0.06))";
 const textShadow2xCss = "0 1px 1px var(--T-text-shadow-color, rgb(0 0 0 / 0.2))";
 
 function shadowValueReferenceRow(property: string, value: string, css: string, guidance: ReactNode): GeneratedGuidanceRow {
@@ -166,8 +166,8 @@ function shadowValueAdditionalRows(property: string): GeneratedGuidanceRow[] {
     return [shadowValueReferenceRow(property, "1x/20", `--T-shadow:${outerShadow1xCss};${composedBoxShadowCss}--T-shadow-color:color-mix(in oklab, #000 20%, transparent);`, "Uses the 1x theme shadow with its default black color reduced to 20% opacity.")];
   }
 
-  if (property === "inset-shadow") {
-    return [shadowValueReferenceRow(property, "1x/20", `--T-inset-shadow:${insetShadow1xCss};${composedBoxShadowCss}--T-inset-shadow-color:color-mix(in oklab, #000 20%, transparent);`, "Uses the 1x inset theme shadow with its default black color reduced to 20% opacity.")];
+  if (property === "i-shadow") {
+    return [shadowValueReferenceRow(property, "1x/20", `--T-i-shadow:${iShadow1xCss};${composedBoxShadowCss}--T-i-shadow-color:color-mix(in oklab, #000 20%, transparent);`, "Uses the 1x inset theme shadow with its default black color reduced to 20% opacity.")];
   }
 
   if (property === "text-shadow") {
@@ -251,7 +251,7 @@ function ShadowExamplesSection({ groups }: { groups: readonly CoreExampleGroup<S
 }
 
 function ShadowDemoCanvas({ title, intro, examplesNote, groups }: { title: string; intro: ReactNode; examplesNote: ReactNode; groups: readonly CoreExampleGroup<ShadowExampleSample>[] }) {
-  const isComposedShadowValue = title === "shadow" || title === "inset-shadow" || title === "text-shadow";
+  const isComposedShadowValue = title === "shadow" || title === "i-shadow" || title === "text-shadow";
   const referenceNote = shadowColorTarget(title)
     ? `Theme color tokens, CSS color keywords, TeaCSS-supported color forms, and global keywords for ${title}.`
     : isComposedShadowValue
@@ -281,11 +281,11 @@ function shadowGuidance(property: string, value: string, className: string) {
     if (opacity) return `Uses elevation step ${opacity[1]} with its default black color reduced to ${opacity[2]}% opacity.`;
     return value === "6x" ? "Uses elevation step 6x, the strongest generated outer shadow." : `Uses elevation step ${value} for an outer shadow.`;
   }
-  if (property === "inset-shadow") {
+  if (property === "i-shadow") {
     if (value === "none") return "Uses the theme's transparent none token to clear the inset shadow layer while preserving shadow composition.";
     if (value === "px") return "Uses a sharp 1px inset perimeter shadow to define the inside edge.";
-    if (value.startsWith("[")) return "Uses a complete arbitrary inset-shadow layer instead of a theme step.";
-    if (value.startsWith("$")) return "Reads a complete inset-shadow layer from a CSS variable instead of a theme step.";
+    if (value.startsWith("[")) return "Uses a complete arbitrary i-shadow layer instead of a theme step.";
+    if (value.startsWith("$")) return "Reads a complete i-shadow layer from a CSS variable instead of a theme step.";
     const opacity = value.match(/^([1-9]x)\/(\d{1,3})$/);
     if (opacity) return `Uses inset shadow step ${opacity[1]} with its default black color reduced to ${opacity[2]}% opacity.`;
     return `Uses inset shadow step ${value}, casting shade inside the box edge.`;
@@ -306,9 +306,9 @@ function shadowGuidance(property: string, value: string, className: string) {
     if (value === "0") return "Removes the outside ring width.";
     return `Draws an outside ring ${value}px wide.`;
   }
-  if (property === "inset-ring") return "Bare inset-ring applies the default 1px inside ring. Add inset-ring-color when the inner line needs an explicit color.";
-  if (property === "inset-ring-width") {
-    if (className === "inset-ring") return "Bare inset-ring applies the default 1px inside ring.";
+  if (property === "i-ring") return "Bare i-ring applies the default 1px inside ring. Add i-ring-color when the inner line needs an explicit color.";
+  if (property === "i-ring-width") {
+    if (className === "i-ring") return "Bare i-ring applies the default 1px inside ring.";
     if (value === "px") return "Draws a 1px inside ring.";
     if (value === "0") return "Removes the inside ring width.";
     return `Draws an inside ring ${value}px wide.`;
@@ -327,12 +327,12 @@ function ShadowColorProofNote({ token }: { token: string }) {
 
 const shadowSamples = [{ className: "shadow:none" }, { className: "shadow:1x" }, { className: "shadow:2x" }, { className: "shadow:3x" }, { className: "shadow:4x" }, { className: "shadow:5x" }, { className: "shadow:6x" }] as const;
 
-const insetShadowSamples = [
-  { className: "inset-shadow:none", sampleClassName: "inset-shadow:none" },
-  { className: "inset-shadow:px", sampleClassName: "inset-shadow:px" },
-  { className: "inset-shadow:1x", sampleClassName: "inset-shadow:1x" },
-  { className: "inset-shadow:2x", sampleClassName: "inset-shadow:2x" },
-  { className: "inset-shadow:3x", sampleClassName: "inset-shadow:3x" },
+const iShadowSamples = [
+  { className: "i-shadow:none", sampleClassName: "i-shadow:none" },
+  { className: "i-shadow:px", sampleClassName: "i-shadow:px" },
+  { className: "i-shadow:1x", sampleClassName: "i-shadow:1x" },
+  { className: "i-shadow:2x", sampleClassName: "i-shadow:2x" },
+  { className: "i-shadow:3x", sampleClassName: "i-shadow:3x" },
 ] as const;
 
 const textShadowSamples = [
@@ -359,18 +359,18 @@ const ringWidthSamples = [
   { className: "ring-width:9", sampleClassName: "ring-width:9 ring-color:teal-500" },
 ] as const;
 
-const insetRingWidthSamples = [
-  { className: "inset-ring", sampleClassName: "inset-ring inset-ring-color:pink-500" },
-  { className: "inset-ring-width:0", sampleClassName: "inset-ring-width:0 inset-ring-color:pink-500" },
-  { className: "inset-ring-width:1", sampleClassName: "inset-ring-width:1 inset-ring-color:pink-500" },
-  { className: "inset-ring-width:2", sampleClassName: "inset-ring-width:2 inset-ring-color:pink-500" },
-  { className: "inset-ring-width:3", sampleClassName: "inset-ring-width:3 inset-ring-color:pink-500" },
-  { className: "inset-ring-width:4", sampleClassName: "inset-ring-width:4 inset-ring-color:pink-500" },
-  { className: "inset-ring-width:5", sampleClassName: "inset-ring-width:5 inset-ring-color:pink-500" },
-  { className: "inset-ring-width:6", sampleClassName: "inset-ring-width:6 inset-ring-color:pink-500" },
-  { className: "inset-ring-width:7", sampleClassName: "inset-ring-width:7 inset-ring-color:pink-500" },
-  { className: "inset-ring-width:8", sampleClassName: "inset-ring-width:8 inset-ring-color:pink-500" },
-  { className: "inset-ring-width:9", sampleClassName: "inset-ring-width:9 inset-ring-color:pink-500" },
+const iRingWidthSamples = [
+  { className: "i-ring", sampleClassName: "i-ring i-ring-color:pink-500" },
+  { className: "i-ring-width:0", sampleClassName: "i-ring-width:0 i-ring-color:pink-500" },
+  { className: "i-ring-width:1", sampleClassName: "i-ring-width:1 i-ring-color:pink-500" },
+  { className: "i-ring-width:2", sampleClassName: "i-ring-width:2 i-ring-color:pink-500" },
+  { className: "i-ring-width:3", sampleClassName: "i-ring-width:3 i-ring-color:pink-500" },
+  { className: "i-ring-width:4", sampleClassName: "i-ring-width:4 i-ring-color:pink-500" },
+  { className: "i-ring-width:5", sampleClassName: "i-ring-width:5 i-ring-color:pink-500" },
+  { className: "i-ring-width:6", sampleClassName: "i-ring-width:6 i-ring-color:pink-500" },
+  { className: "i-ring-width:7", sampleClassName: "i-ring-width:7 i-ring-color:pink-500" },
+  { className: "i-ring-width:8", sampleClassName: "i-ring-width:8 i-ring-color:pink-500" },
+  { className: "i-ring-width:9", sampleClassName: "i-ring-width:9 i-ring-color:pink-500" },
 ] as const;
 
 const ringOffsetSamples = [
@@ -416,15 +416,13 @@ export function ShadowDemo() {
 export function InsetShadowDemo() {
   const groups: readonly CoreExampleGroup<ShadowExampleSample>[] = [
     {
-      title: "inset-shadow:",
+      title: "i-shadow:",
       note: "The full generated inset scale is shown here, including the 1px perimeter token and none for clearing the inset layer.",
-      samples: [shadowSamplesNode("inset-shadow-samples", insetShadowSamples, wellBoxClassName)],
+      samples: [shadowSamplesNode("i-shadow-samples", iShadowSamples, wellBoxClassName)],
     },
   ];
 
-  return (
-    <ShadowDemoCanvas title="inset-shadow" intro="Inset shadows are cast inside the box edge. They carve a recessed well and can compose with the outer box-shadow layer on the same element." examplesNote="Examples show the generated inset-shadow scale from none through the strongest inset step." groups={groups} />
-  );
+  return <ShadowDemoCanvas title="i-shadow" intro="Inset shadows are cast inside the box edge. They carve a recessed well and can compose with the outer box-shadow layer on the same element." examplesNote="Examples show the generated i-shadow scale from none through the strongest inset step." groups={groups} />;
 }
 
 export function TextShadowDemo() {
@@ -485,33 +483,31 @@ export function RingWidthDemo() {
 export function InsetRingWidthDemo() {
   const groups: readonly CoreExampleGroup<ShadowExampleSample>[] = [
     {
-      title: "inset-ring / inset-ring-width:",
-      note: "The samples pair each width with inset-ring-color so the inside ring remains visible.",
-      samples: [shadowSamplesNode("inset-ring-width-samples", insetRingWidthSamples, boxClassName)],
+      title: "i-ring / i-ring-width:",
+      note: "The samples pair each width with i-ring-color so the inside ring remains visible.",
+      samples: [shadowSamplesNode("i-ring-width-samples", iRingWidthSamples, boxClassName)],
     },
   ];
 
-  return (
-    <ShadowDemoCanvas title="inset-ring-width" intro="Inset ring is drawn inside the box edge. Bare inset-ring is the 1px default, while inset-ring-width: sets an explicit inner width." examplesNote="Examples compare the inside ring width scale, including the bare 1px form and the zero-width reset." groups={groups} />
-  );
+  return <ShadowDemoCanvas title="i-ring-width" intro="Inset ring is drawn inside the box edge. Bare i-ring is the 1px default, while i-ring-width: sets an explicit inner width." examplesNote="Examples compare the inside ring width scale, including the bare 1px form and the zero-width reset." groups={groups} />;
 }
 
 export function InsetRingDemo() {
   const groups: readonly CoreExampleGroup<ShadowExampleSample>[] = [
     {
-      title: "inset-ring",
-      note: "The bare token writes the default inside ring width; pair it with inset-ring-color for explicit color.",
+      title: "i-ring",
+      note: "The bare token writes the default inside ring width; pair it with i-ring-color for explicit color.",
       samples: [
-        shadowSamplesNode("inset-ring-samples", [
-          { className: "inset-ring", children: "inset" },
-          { className: "inset-ring inset-ring-color:pink-500", children: "color" },
-          { className: "inset-ring inset-ring-width:4 inset-ring-color:pink-500", children: "width" },
+        shadowSamplesNode("i-ring-samples", [
+          { className: "i-ring", children: "inset" },
+          { className: "i-ring i-ring-color:pink-500", children: "color" },
+          { className: "i-ring i-ring-width:4 i-ring-color:pink-500", children: "width" },
         ]),
       ],
     },
   ];
 
-  return <ShadowDemoCanvas title="inset-ring" intro="Bare inset-ring draws the default 1px ring inside the box edge. It is useful when an outside ring would collide with nearby layout." examplesNote="Examples show the bare inset ring alone and composed with color and explicit width tokens." groups={groups} />;
+  return <ShadowDemoCanvas title="i-ring" intro="Bare i-ring draws the default 1px ring inside the box edge. It is useful when an outside ring would collide with nearby layout." examplesNote="Examples show the bare inset ring alone and composed with color and explicit width tokens." groups={groups} />;
 }
 
 export function RingOffsetDemo() {
@@ -569,15 +565,15 @@ export function ShadowColorDemo() {
 export function InsetShadowColorDemo() {
   const groups: readonly CoreExampleGroup<ShadowExampleSample>[] = [
     {
-      title: "inset-shadow-color:",
-      note: "Use inset-shadow-color with an inset-shadow scale token; the color is cast inward from the edge.",
+      title: "i-shadow-color:",
+      note: "Use i-shadow-color with an i-shadow scale token; the color is cast inward from the edge.",
       samples: [
-        { key: "proof", node: <ShadowColorProofNote token="inset-shadow-color:*" /> },
+        { key: "proof", node: <ShadowColorProofNote token="i-shadow-color:*" /> },
         shadowSamplesNode(
-          "inset-shadow-color-samples",
+          "i-shadow-color-samples",
           [
-            { className: "inset-shadow-color:teal-500", sampleClassName: "inset-shadow:3x inset-shadow-color:teal-500", children: "teal" },
-            { className: "inset-shadow-color:pink-500", sampleClassName: "inset-shadow:3x inset-shadow-color:pink-500", children: "pink" },
+            { className: "i-shadow-color:teal-500", sampleClassName: "i-shadow:3x i-shadow-color:teal-500", children: "teal" },
+            { className: "i-shadow-color:pink-500", sampleClassName: "i-shadow:3x i-shadow-color:pink-500", children: "pink" },
           ],
           wellBoxClassName,
         ),
@@ -585,7 +581,7 @@ export function InsetShadowColorDemo() {
     },
   ];
 
-  return <ShadowDemoCanvas title="inset-shadow-color" intro="inset-shadow-color recolors the inward-cast inset shadow layer." examplesNote="Examples show inset shadow color tokens applied to the generated inset-shadow scale." groups={groups} />;
+  return <ShadowDemoCanvas title="i-shadow-color" intro="i-shadow-color recolors the inward-cast inset shadow layer." examplesNote="Examples show inset shadow color tokens applied to the generated i-shadow scale." groups={groups} />;
 }
 
 export function TextShadowColorDemo() {
@@ -613,18 +609,18 @@ export function TextShadowColorDemo() {
 export function InsetRingColorDemo() {
   const groups: readonly CoreExampleGroup<ShadowExampleSample>[] = [
     {
-      title: "inset-ring-color:",
-      note: "Use inset-ring-color to tint the inside ring independently from outside rings and shadows.",
+      title: "i-ring-color:",
+      note: "Use i-ring-color to tint the inside ring independently from outside rings and shadows.",
       samples: [
-        shadowSamplesNode("inset-ring-color-samples", [
-          { className: "inset-ring-color:teal-500", sampleClassName: "inset-ring-width:3 inset-ring-color:teal-500", children: "teal" },
-          { className: "inset-ring-color:jade-500", sampleClassName: "inset-ring-width:3 inset-ring-color:jade-500", children: "jade" },
+        shadowSamplesNode("i-ring-color-samples", [
+          { className: "i-ring-color:teal-500", sampleClassName: "i-ring-width:3 i-ring-color:teal-500", children: "teal" },
+          { className: "i-ring-color:jade-500", sampleClassName: "i-ring-width:3 i-ring-color:jade-500", children: "jade" },
         ]),
       ],
     },
   ];
 
-  return <ShadowDemoCanvas title="inset-ring-color" intro="inset-ring-color tints the inset-ring layer drawn inside the edge." examplesNote="Examples show color tokens applied to the inside ring layer." groups={groups} />;
+  return <ShadowDemoCanvas title="i-ring-color" intro="i-ring-color tints the i-ring layer drawn inside the edge." examplesNote="Examples show color tokens applied to the inside ring layer." groups={groups} />;
 }
 
 export function RingOffsetColorDemo() {

@@ -38,7 +38,7 @@ function semanticColorsToEntries(colors: NonNullable<Theme["semanticColors"]>): 
 function createPreflightBase(theme: Theme): NonNullable<Theme["preflightBase"]> {
   const base: NonNullable<Theme["preflightBase"]> = {};
 
-  for (const themeKey of ["breakpoint", "container", "radius", "spacing", "fontFamily", "fontWeight", "fontSize", "lineHeight", "letterSpacing", "wordSpacing", "shadow", "insetShadow", "textShadow", "blur", "timing"] as const) {
+  for (const themeKey of ["breakpoint", "container", "radius", "spacing", "fontFamily", "fontWeight", "fontSize", "lineHeight", "letterSpacing", "wordSpacing", "shadow", "iShadow", "textShadow", "blur", "timing"] as const) {
     const values = theme[themeKey];
     if (!values) continue;
 

@@ -419,11 +419,11 @@ const overlaps: Overlaps = {
   ...aliases(backdropComponentAtoms["backdrop-sepia"], ["backdrop-sepia"]),
 
   shadow: boxShadowAtoms,
-  "inset-shadow": boxShadowAtoms,
+  "i-shadow": boxShadowAtoms,
   ring: ["ring-width", ...boxShadowAtoms],
   "ring-width": ["ring-width", ...boxShadowAtoms],
-  "inset-ring": ["inset-ring-width", ...boxShadowAtoms],
-  "inset-ring-width": ["inset-ring-width", ...boxShadowAtoms],
+  "i-ring": ["i-ring-width", ...boxShadowAtoms],
+  "i-ring-width": ["i-ring-width", ...boxShadowAtoms],
 
   translate: ["translate-x", "translate-y"],
   "translate-x": ["translate-x"],
@@ -542,7 +542,7 @@ keyword("backdrop-grayscale", backdropComponentAtoms["backdrop-grayscale"]);
 keyword("backdrop-invert", backdropComponentAtoms["backdrop-invert"]);
 keyword("backdrop-sepia", backdropComponentAtoms["backdrop-sepia"]);
 keyword("ring", ["ring-width", ...boxShadowAtoms]);
-keyword("inset-ring", ["inset-ring-width", ...boxShadowAtoms]);
+keyword("i-ring", ["i-ring-width", ...boxShadowAtoms]);
 keyword("transition", transitionAtoms);
 
 export const conflicts: ConflictMeta = { keywords, overlaps };
