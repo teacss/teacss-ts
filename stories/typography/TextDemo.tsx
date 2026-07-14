@@ -276,13 +276,13 @@ export function TextOrientationDemo() {
           縦書きABC123
         </p>
       </DemoSection>
-      <DemoSection label="text-orientation:use-glyph-orientation" note="Uses the legacy SVG glyph-orientation properties where a browser still implements this value.">
-        <SampleSupport property="text-orientation" value="use-glyph-orientation" />
-        <p lang="ja" className={`text-orientation:use-glyph-orientation writing-mode:vertical-rl h:[140px] ${textFrameClassName}`}>
+      <DemoSection label="text-orientation:sideways-right" note="Compatibility alias for sideways where the browser accepts it.">
+        <SampleSupport property="text-orientation" value="sideways-right" />
+        <p lang="ja" className={`text-orientation:sideways-right writing-mode:vertical-rl h:[140px] ${textFrameClassName}`}>
           縦書きABC123
         </p>
       </DemoSection>
-      <BrowserGatedCssNote property="text-orientation" value="use-glyph-orientation" effect="a guaranteed legacy glyph-orientation result" />
+      <BrowserGatedCssNote property="text-orientation" value="sideways-right" effect="a guaranteed compatibility alias for sideways" />
     </TypographyTextCanvas>
   );
 }

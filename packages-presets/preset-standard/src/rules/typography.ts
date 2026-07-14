@@ -56,14 +56,23 @@ function resolveHyphenateLimitChars(value: string): string | undefined {
   if (indirect != null) return indirect;
   const candidate = h.bracket(value) ?? value;
   const components = splitTopLevelWhitespace(candidate);
-  return components.length >= 1 && components.length <= 3 && components.every((component) => component === "auto" || /^[1-9]\d*$/.test(component)) ? candidate : undefined;
+  return components.length >= 1 && components.length <= 3 && components.every((component) => component === "auto" || /^\d+$/.test(component)) ? candidate : undefined;
 }
 
-function resolvePositiveInteger(value: string, keyword?: string): string | undefined {
+function resolveNonNegativeInteger(value: string, keyword?: string): string | undefined {
   const indirect = h.cssvar(value) ?? h.global(value);
   if (indirect != null || value === keyword) return indirect ?? value;
   const candidate = h.bracket(value) ?? value;
-  return /^[1-9]\d*$/.test(candidate) ? candidate : undefined;
+  return /^\d+$/.test(candidate) ? candidate : undefined;
+}
+
+function resolveLinePadding(value: string): string | undefined {
+  const arbitrary = h.bracket(value);
+  if (arbitrary != null) return arbitrary;
+  const indirect = h.cssvar(value) ?? h.global(value);
+  if (indirect != null) return indirect;
+  const candidate = h.px(value);
+  return candidate != null && isCssLengthValue(candidate) ? candidate : undefined;
 }
 
 function resolveTextCombineUpright(value: string): string | undefined {
@@ -72,6 +81,7 @@ function resolveTextCombineUpright(value: string): string | undefined {
   const candidate = h.bracket(value);
   if (candidate == null) return;
   const components = splitTopLevelWhitespace(candidate);
+  if (components.length === 1) return components[0] === "digits" ? candidate : undefined;
   return components.length === 2 && components[0] === "digits" && /^[2-4]$/.test(components[1]) ? candidate : undefined;
 }
 
@@ -127,7 +137,7 @@ export const typography: Rule<Theme>[] = [
   ...makeStaticRules("initial-letter-wrap", constants.initialLetterWrapValues),
   // writing-mode: `writing-mode:` (full name only). W3C `horizontal-tb | vertical-rl | vertical-lr | sideways-rl | sideways-lr`; `[…]`/`$var`/globals via fallback.
   ...makeStaticRules("writing-mode", constants.writingModeValues),
-  // text-combine-upright: `text-combine-upright:` — W3C `none | all | digits <n>`; enum direct; `digits 2` via `[digits_2]`; `$var`/globals.
+  // text-combine-upright: `text-combine-upright:` — W3C `none | all | digits <n>`; `digits` is canonical direct syntax; `digits 2` uses `[digits_2]`; `$var`/globals.
   ...makeStaticRules("text-combine-upright", constants.textCombineUprightValues),
   // direction: W3C `ltr | rtl`; `[…]`/`$var`/globals via fallback.
   ...makeStaticRules("direction", constants.directionValues),
@@ -170,7 +180,7 @@ export const typography: Rule<Theme>[] = [
   // word-spacing: `word-spacing:`. W3C `normal | <length> | <percentage>` + globals; theme key → var; bare number → spacing-scale length; `[…]`/`$var` passthrough.
   [/^word-spacing:(.+)$/, ([, s], { theme }: RuleContext<Theme>) => ({ "word-spacing": s === "normal" ? "normal" : (resolveThemeVariable(theme, "wordSpacing", s) ?? h.bracket.cssvar.spacing.global.rem(s)) }), { autocomplete: "word-spacing:$word-spacing" }],
   // line-padding: CSS Text L4 `<length>` for line start/end padding; bare numbers become px.
-  [/^line-padding:(.+)$/, ([, s]) => ({ "line-padding": h.bracket.cssvar.global.px(s) }), { autocomplete: "line-padding:<num>" }],
+  [/^line-padding:(.+)$/, ([, s]) => ({ "line-padding": resolveLinePadding(s) }), { autocomplete: "line-padding:<num>" }],
   globalValueRule(/^word-break:(.+)$/, "word-break", "word-break:[]"),
   globalValueRule(/^line-break:(.+)$/, "line-break", ["line-break:(auto|loose|normal|strict|anywhere)"]),
   globalValueRule(/^white-space:(.+)$/, "white-space", "white-space:[]"),
@@ -188,16 +198,16 @@ export const typography: Rule<Theme>[] = [
   globalValueRule(/^initial-letter-align:(.+)$/, "initial-letter-align", ["initial-letter-align:(alphabetic|ideographic|hanging|leading|border-box)", "initial-letter-align:[border-box_ideographic]"]),
   [/^initial-letter-wrap:(.+)$/, ([, s]) => ({ "initial-letter-wrap": resolveInitialLetterWrap(s) }), { autocomplete: ["initial-letter-wrap:(none|first|all|grid)", "initial-letter-wrap:[]"] }],
   globalValueRule(/^writing-mode:(.+)$/, "writing-mode", "writing-mode:[]"),
-  [/^text-combine-upright:(.+)$/, ([, s]) => ({ "text-combine-upright": resolveTextCombineUpright(s) }), { autocomplete: ["text-combine-upright:(none|all)", "text-combine-upright:[digits_2]"] }],
+  [/^text-combine-upright:(.+)$/, ([, s]) => ({ "text-combine-upright": resolveTextCombineUpright(s) }), { autocomplete: ["text-combine-upright:(none|all|digits)", "text-combine-upright:[digits_2]"] }],
   globalValueRule(/^direction:(.+)$/, "direction", "direction:[]"),
   globalValueRule(/^unicode-bidi:(.+)$/, "unicode-bidi", ["unicode-bidi:(normal|embed|isolate|bidi-override|isolate-override|plaintext)"]),
   globalValueRule(/^hyphens:(.+)$/, "hyphens", "hyphens:[]"),
   // hyphenate-character: `hyphenate-character:` — W3C `auto | <string>`. `auto` direct; otherwise `[…]`/`$var`/globals. CSS string values need quotes which `[…]` cannot emit (same limit as `font-feature`), so a custom hyphen glyph must come through a `$var`.
   [/^hyphenate-character:(.+)$/, ([, s]) => ({ "hyphenate-character": s === "auto" ? "auto" : h.bracket.cssvar.global(s) }), { autocomplete: ["hyphenate-character:auto"] }],
-  // hyphenate limit properties: zone takes a length-percentage; chars/lines use positive integer grammar.
+  // hyphenate limit properties: zone takes a length-percentage; chars/lines use non-negative integer grammar.
   [/^hyphenate-limit-zone:(.+)$/, ([, s]) => ({ "hyphenate-limit-zone": h.bracket.cssvar.global.px(s) }), { autocomplete: "hyphenate-limit-zone:<num>" }],
   [/^hyphenate-limit-chars:(.+)$/, ([, s]) => ({ "hyphenate-limit-chars": resolveHyphenateLimitChars(s) }), { autocomplete: ["hyphenate-limit-chars:auto", "hyphenate-limit-chars:<num>", "hyphenate-limit-chars:[]"] }],
-  [/^hyphenate-limit-lines:(.+)$/, ([, s]) => ({ "hyphenate-limit-lines": resolvePositiveInteger(s, "no-limit") }), { autocomplete: ["hyphenate-limit-lines:no-limit", "hyphenate-limit-lines:<num>"] }],
+  [/^hyphenate-limit-lines:(.+)$/, ([, s]) => ({ "hyphenate-limit-lines": resolveNonNegativeInteger(s, "no-limit") }), { autocomplete: ["hyphenate-limit-lines:no-limit", "hyphenate-limit-lines:<num>"] }],
   globalValueRule(/^hyphenate-limit-last:(.+)$/, "hyphenate-limit-last", ["hyphenate-limit-last:(none|always|column|page|spread)"]),
   // tab-size: `tab-size:`. W3C `<number> | <length>` + globals; bare number → unitless integer, length passthrough; `[…]`/`$var`/globals.
   [/^tab-size:(.+)$/, ([, s]) => ({ "tab-size": resolveTabSize(s) }), { autocomplete: "tab-size:<num>" }],
@@ -209,5 +219,5 @@ export const typography: Rule<Theme>[] = [
   globalValueRule(/^ruby-position:(.+)$/, "ruby-position", ["ruby-position:(alternate|over|under|inter-character)", "ruby-position:[]"]),
   globalValueRule(/^ruby-merge:(.+)$/, "ruby-merge", ["ruby-merge:(separate|merge|auto)"]),
   globalValueRule(/^ruby-align:(.+)$/, "ruby-align", ["ruby-align:(start|center|space-between|space-around)"]),
-  globalValueRule(/^ruby-overhang:(.+)$/, "ruby-overhang", ["ruby-overhang:(auto|none)"]),
+  globalValueRule(/^ruby-overhang:(.+)$/, "ruby-overhang", ["ruby-overhang:(auto|spaces|none)"]),
 ];

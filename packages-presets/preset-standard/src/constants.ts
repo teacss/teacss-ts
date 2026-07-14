@@ -136,7 +136,7 @@ export const textDecorationSkipSelfValues = ["auto", "skip-all", "skip-underline
 export const textDecorationSkipSpacesValues = ["none", "all", "start", "end", ...globalKeywords] as const;
 export const textEmphasisSkipValues = ["spaces", "punctuation", "symbols", "narrow", ...globalKeywords] as const;
 export const textColorValues = ["transparent", "current", "black", "white"] as const;
-export const textOrientationValues = ["mixed", "upright", "sideways", "sideways-right", "use-glyph-orientation"] as const;
+export const textOrientationValues = ["mixed", "upright", "sideways", "sideways-right"] as const;
 export const textTransformValues = ["none", "uppercase", "lowercase", "capitalize", "normalcase", "full-width", "full-size-kana"] as const;
 export const textOverflowValues = ["clip", "ellipsis"] as const;
 export const textIndentValues = ["px", "2", "8", "16", "50%", "1/2", "[2em]", "[2em_hanging]", "[2em_each-line]", "$indent", ...globalKeywords] as const;
@@ -174,7 +174,7 @@ export const initialLetterAlignValues = ["alphabetic", "ideographic", "hanging",
 export const initialLetterWrapValues = ["none", "first", "all", "grid", ...globalKeywords] as const;
 // W3C `horizontal-tb | vertical-rl | vertical-lr | sideways-rl | sideways-lr`. Globals handled by the dynamic fallback.
 export const writingModeValues = ["horizontal-tb", "vertical-rl", "vertical-lr", "sideways-rl", "sideways-lr"] as const;
-export const textCombineUprightValues = ["none", "all", ...globalKeywords] as const;
+export const textCombineUprightValues = ["none", "all", "digits", ...globalKeywords] as const;
 // W3C `normal | pre | nowrap | pre-wrap | pre-line | break-spaces`. Globals handled by the dynamic fallback.
 export const whiteSpaceValues = ["normal", "nowrap", "pre", "pre-line", "pre-wrap", "break-spaces"] as const;
 export const whiteSpaceCollapseValues = ["collapse", "discard", "preserve", "preserve-breaks", "preserve-spaces", "break-spaces", ...globalKeywords] as const;
@@ -194,7 +194,7 @@ export const unicodeBidiValues = ["normal", "embed", "isolate", "bidi-override",
 export const rubyPositionValues = ["alternate", "over", "under", "inter-character", ...globalKeywords] as const;
 export const rubyMergeValues = ["separate", "merge", "auto", ...globalKeywords] as const;
 export const rubyAlignValues = ["start", "center", "space-between", "space-around", ...globalKeywords] as const;
-export const rubyOverhangValues = ["auto", "none", ...globalKeywords] as const;
+export const rubyOverhangValues = ["auto", "spaces", "none", ...globalKeywords] as const;
 // CSS `content` keywords: W3C `normal | none | open-quote | close-quote | no-open-quote | no-close-quote`. `empty`→`""`, strings/images/counters/attr (`[…]`), `$var` and globals go through the dynamic rule.
 export const contentValues = ["normal", "none", "open-quote", "close-quote", "no-open-quote", "no-close-quote"] as const;
 // `quotes`: W3C `none | auto | [<string> <string>]+`. Custom quote-pair strings need quotes which `[…]` cannot emit, so they must come through a `$var`.

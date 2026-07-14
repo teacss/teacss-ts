@@ -40,6 +40,27 @@ describe("gen-vocab script", () => {
     expect(textIndentClasses.includes("text-indent:16")).toEqual(true);
   });
 
+  it("keeps canonical typography values and excludes the removed orientation value", () => {
+    const typographyTokens = new Set(authoredTokens("typography"));
+
+    expect(typographyTokens.has("text-combine-upright:digits")).toEqual(true);
+    expect(typographyTokens.has("ruby-overhang:spaces")).toEqual(true);
+    expect(typographyTokens.has("hyphenate-limit-chars:0")).toEqual(true);
+    expect(typographyTokens.has("hyphenate-limit-lines:0")).toEqual(true);
+    expect(typographyTokens.has("text-orientation:use-glyph-orientation")).toEqual(false);
+  });
+
+  it("generates the typography scanner source from vocabulary data", () => {
+    const generatedSource = readFileSync("stories/typography/typographyExampleSource.generated.ts", "utf8");
+    const rendererSource = readFileSync("stories/typography/TypographyExamples.tsx", "utf8");
+
+    expect(generatedSource.includes("text-combine-upright:digits")).toEqual(true);
+    expect(generatedSource.includes("ruby-overhang:spaces")).toEqual(true);
+    expect(generatedSource.includes("text-orientation:use-glyph-orientation")).toEqual(false);
+    expect(rendererSource.includes('export { typographyExampleSourceHint } from "./typographyExampleSource.generated";')).toEqual(true);
+    expect(rendererSource.includes('"text-align:left text-align:center')).toEqual(false);
+  });
+
   it("keeps canonical representatives and omits stale entries for every cleaned non-typography family", () => {
     const tokens = new Set(Object.keys(categories).flatMap(authoredTokens));
     const staleRepresentatives = ["grid-auto-columns:1c", "grid-auto-rows:1c", "inherit", "blur:7x", "perspective:near", "perspective:-100", "perspective:50%", "transform:gpu", "i-shadow:3x", "text-shadow:6x", "property:transform"];

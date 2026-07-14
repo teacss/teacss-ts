@@ -21,6 +21,7 @@ import {
   TabSizeDemo,
   TextBoxEdgeDemo,
   TextBoxTrimDemo,
+  TextCombineUprightDemo,
   VerticalAlignDemo,
   WhiteSpaceCollapseDemo,
   WhiteSpaceDemo,
@@ -311,6 +312,13 @@ describe("typography demos", () => {
     expect(rubyAlignHtml.includes("<rt>Tokyo</rt>")).toEqual(false);
   });
 
+  it("teaches the complete text-combine-upright keyword grammar", () => {
+    const html = renderToStaticMarkup(<TextCombineUprightDemo />);
+
+    expect(html.includes('data-typography-core-token="text-combine-upright:digits"')).toEqual(true);
+    expect(html.includes('data-support-property="text-combine-upright" data-support-value="digits"')).toEqual(true);
+  });
+
   it("puts wrap controls on inline targets with surrounding boundary text", () => {
     const beforeHtml = renderToStaticMarkup(<WrapBeforeDemo />);
     const afterHtml = renderToStaticMarkup(<WrapAfterDemo />);
@@ -358,7 +366,9 @@ describe("typography demos", () => {
     expect(mergeHtml.includes('lang="ja"')).toEqual(true);
     expect(mergeHtml.includes("東<rt>とう</rt>京<rt>きょう</rt>")).toEqual(true);
     expect(overhangHtml.includes("前の文字<ruby>漢字<rt>かんじ</rt></ruby>後の文字")).toEqual(true);
-    expect(overhangHtml.includes("prevents annotations from extending into adjacent text")).toEqual(true);
+    expect(overhangHtml.includes("allows overhang only across adjacent spaces")).toEqual(true);
+    expect(overhangHtml.includes('data-typography-core-token="ruby-overhang:spaces"')).toEqual(true);
+    expect(overhangHtml.includes("Legacy alias for spaces")).toEqual(true);
     expect(positionHtml.includes("漢<rt>かん</rt>")).toEqual(true);
     expect(positionHtml.includes("two nested annotation levels")).toEqual(true);
     expect(positionHtml.includes("<ruby><ruby>漢<rt>かん</rt></ruby><rt>文字</rt></ruby>")).toEqual(true);

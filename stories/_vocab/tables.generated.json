@@ -64040,6 +64040,10 @@
         "css": "hyphenate-limit-chars:auto;"
       },
       {
+        "class": "hyphenate-limit-chars:0",
+        "css": "hyphenate-limit-chars:0;"
+      },
+      {
         "class": "hyphenate-limit-chars:2",
         "css": "hyphenate-limit-chars:2;"
       },
@@ -64080,6 +64084,10 @@
       {
         "class": "hyphenate-limit-lines:no-limit",
         "css": "hyphenate-limit-lines:no-limit;"
+      },
+      {
+        "class": "hyphenate-limit-lines:0",
+        "css": "hyphenate-limit-lines:0;"
       },
       {
         "class": "hyphenate-limit-lines:1",
@@ -65142,10 +65150,6 @@
         "css": "text-orientation:sideways-right;"
       },
       {
-        "class": "text-orientation:use-glyph-orientation",
-        "css": "text-orientation:use-glyph-orientation;"
-      },
-      {
         "class": "text-orientation:[upright]",
         "css": "text-orientation:upright;"
       },
@@ -65184,6 +65188,10 @@
         "css": "text-combine-upright:all;"
       },
       {
+        "class": "text-combine-upright:digits",
+        "css": "text-combine-upright:digits;"
+      },
+      {
         "class": "text-combine-upright:inherit",
         "css": "text-combine-upright:inherit;"
       },
@@ -65202,6 +65210,10 @@
       {
         "class": "text-combine-upright:unset",
         "css": "text-combine-upright:unset;"
+      },
+      {
+        "class": "text-combine-upright:[digits]",
+        "css": "text-combine-upright:digits;"
       },
       {
         "class": "text-combine-upright:[digits_2]",
@@ -65350,6 +65362,10 @@
       {
         "class": "ruby-overhang:auto",
         "css": "ruby-overhang:auto;"
+      },
+      {
+        "class": "ruby-overhang:spaces",
+        "css": "ruby-overhang:spaces;"
       },
       {
         "class": "ruby-overhang:none",

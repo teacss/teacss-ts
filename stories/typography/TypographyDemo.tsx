@@ -1314,6 +1314,9 @@ export function TextCombineUprightDemo() {
         <TextSample label="text-combine-upright:all" className="writing-mode:vertical-rl" layoutClassName="h:[140px]" lang="ja">
           令和<span className="text-combine-upright:all">25</span>年
         </TextSample>
+        <TextSample label="text-combine-upright:digits" className="writing-mode:vertical-rl" layoutClassName="h:[140px]" lang="ja">
+          令和<span className="text-combine-upright:digits">25</span>年
+        </TextSample>
       </div>
     </GuidedTypographyDemo>
   );

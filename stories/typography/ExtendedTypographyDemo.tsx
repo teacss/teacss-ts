@@ -183,9 +183,10 @@ export function HyphenateLimitCharsDemo() {
     <SimpleTypographyDemo
       property="hyphenate-limit-chars"
       intro="Controls the minimum word length and before/after fragments allowed for hyphenation."
-      note="Use auto for browser defaults, a single number for minimum word length, or bracket syntax for full before/after control."
+      note="Use auto for browser defaults, 0 to remove a numeric minimum, another integer for minimum word length, or bracket syntax for full before/after control."
       samples={[
         { label: "hyphenate-limit-chars:auto", className: "hyphens:auto hyphenate-limit-chars:auto", children: hyphenationComparisonText, layoutClassName: "w:[150px]", lang: "en" },
+        { label: "hyphenate-limit-chars:0", className: "hyphens:auto hyphenate-limit-chars:0", children: hyphenationComparisonText, layoutClassName: "w:[150px]", lang: "en" },
         { label: "hyphenate-limit-chars:6", className: "hyphens:auto hyphenate-limit-chars:6", children: hyphenationComparisonText, layoutClassName: "w:[150px]", lang: "en" },
         { label: "hyphenate-limit-chars:[auto_3_4]", className: "hyphens:auto hyphenate-limit-chars:[auto_3_4]", children: hyphenationComparisonText, layoutClassName: "w:[150px]", lang: "en" },
       ]}
@@ -198,9 +199,10 @@ export function HyphenateLimitLinesDemo() {
     <SimpleTypographyDemo
       property="hyphenate-limit-lines"
       intro="Limits how many consecutive lines may end with hyphenation."
-      note="Use no-limit when consecutive hyphenation is acceptable, or a small number when the text should avoid a ladder of hyphens."
+      note="Use no-limit when consecutive hyphenation is acceptable, 0 to disallow consecutive hyphenated lines, or another integer to cap the ladder."
       samples={[
         { label: "hyphenate-limit-lines:no-limit", className: "hyphens:auto hyphenate-limit-lines:no-limit", children: hyphenationComparisonText, layoutClassName: "w:[150px]", lang: "en" },
+        { label: "hyphenate-limit-lines:0", className: "hyphens:auto hyphenate-limit-lines:0", children: hyphenationComparisonText, layoutClassName: "w:[150px]", lang: "en" },
         { label: "hyphenate-limit-lines:2", className: "hyphens:auto hyphenate-limit-lines:2", children: hyphenationComparisonText, layoutClassName: "w:[150px]", lang: "en" },
       ]}
       supportNote={{ value: "2", effect: "guaranteed consecutive-line hyphenation limits" }}
@@ -391,11 +393,25 @@ export function RubyOverhangDemo() {
     <SimpleTypographyDemo
       property="ruby-overhang"
       intro="Controls whether ruby annotations may overhang adjacent text."
-      note="Use auto for browser-managed overhang; none prevents annotations from extending into adjacent text."
+      note="Use auto for browser-managed overhang; spaces allows overhang only across adjacent spaces. Legacy alias for spaces: none remains available for compatibility."
       samples={[
         {
           label: "ruby-overhang:auto",
           className: "ruby-overhang:auto",
+          lang: "ja",
+          children: (
+            <>
+              前の文字
+              <ruby>
+                漢字<rt>かんじ</rt>
+              </ruby>
+              後の文字
+            </>
+          ),
+        },
+        {
+          label: "ruby-overhang:spaces",
+          className: "ruby-overhang:spaces",
           lang: "ja",
           children: (
             <>

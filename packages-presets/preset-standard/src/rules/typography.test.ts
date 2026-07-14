@@ -156,7 +156,9 @@ describe("word-spacing (full name only)", () => {
 describe("line-padding", () => {
   assertRule("line-padding:2", ".line-padding\\:2{line-padding:2px;}");
   assertRule("line-padding:0.5em", ".line-padding\\:0\\.5em{line-padding:0.5em;}");
+  assertRule("line-padding:50%", "");
   assertRule("line-padding:[0.5em]", ".line-padding\\:\\[0\\.5em\\]{line-padding:0.5em;}");
+  assertRule("line-padding:[50%]", ".line-padding\\:\\[50\\%\\]{line-padding:50%;}");
   assertRule("line-padding:$x", ".line-padding\\:\\$x{line-padding:var(--x);}");
   assertRule("line-padding:inherit", ".line-padding\\:inherit{line-padding:inherit;}");
 
@@ -420,16 +422,16 @@ describe("v00.52 hyphenate limit controls", () => {
   assertRule("hyphenate-limit-chars:auto", ".hyphenate-limit-chars\\:auto{hyphenate-limit-chars:auto;}");
   assertRule("hyphenate-limit-chars:6", ".hyphenate-limit-chars\\:6{hyphenate-limit-chars:6;}");
   assertRule("hyphenate-limit-chars:[auto_3_4]", ".hyphenate-limit-chars\\:\\[auto_3_4\\]{hyphenate-limit-chars:auto 3 4;}");
-  assertRule("hyphenate-limit-chars:[auto_0_4]", "");
+  assertRule("hyphenate-limit-chars:[auto_0_4]", ".hyphenate-limit-chars\\:\\[auto_0_4\\]{hyphenate-limit-chars:auto 0 4;}");
   assertRule("hyphenate-limit-chars:[auto_3_4_5]", "");
   assertRule("hyphenate-limit-lines:no-limit", ".hyphenate-limit-lines\\:no-limit{hyphenate-limit-lines:no-limit;}");
   assertRule("hyphenate-limit-lines:2", ".hyphenate-limit-lines\\:2{hyphenate-limit-lines:2;}");
-  assertRule("hyphenate-limit-lines:[0]", "");
+  assertRule("hyphenate-limit-lines:[0]", ".hyphenate-limit-lines\\:\\[0\\]{hyphenate-limit-lines:0;}");
   assertRule("hyphenate-limit-lines:[2_3]", "");
   assertRule("hyphenate-limit-last:spread", ".hyphenate-limit-last\\:spread{hyphenate-limit-last:spread;}");
 
-  assertRule("hyphenate-limit-chars:0", "");
-  assertRule("hyphenate-limit-lines:0", "");
+  assertRule("hyphenate-limit-chars:0", ".hyphenate-limit-chars\\:0{hyphenate-limit-chars:0;}");
+  assertRule("hyphenate-limit-lines:0", ".hyphenate-limit-lines\\:0{hyphenate-limit-lines:0;}");
 
   assertMerge(["hyphenate-limit-zone:inherit", "hyphenate-limit-zone:unset"], "hyphenate-limit-zone:unset");
   assertMerge(["hyphenate-limit-chars:inherit", "hyphenate-limit-chars:unset"], "hyphenate-limit-chars:unset");
@@ -440,6 +442,8 @@ describe("v00.52 hyphenate limit controls", () => {
 describe("text-combine-upright", () => {
   assertRule("text-combine-upright:none", ".text-combine-upright\\:none{text-combine-upright:none;}");
   assertRule("text-combine-upright:all", ".text-combine-upright\\:all{text-combine-upright:all;}");
+  assertRule("text-combine-upright:digits", ".text-combine-upright\\:digits{text-combine-upright:digits;}");
+  assertRule("text-combine-upright:[digits]", ".text-combine-upright\\:\\[digits\\]{text-combine-upright:digits;}");
   assertRule("text-combine-upright:[digits_2]", ".text-combine-upright\\:\\[digits_2\\]{text-combine-upright:digits 2;}");
   assertRule("text-combine-upright:[digits_1]", "");
   assertRule("text-combine-upright:[digits_5]", "");
@@ -462,6 +466,7 @@ describe("v00.52 ruby and bidi typography controls", () => {
   assertRule("ruby-position:[alternate_under]", ".ruby-position\\:\\[alternate_under\\]{ruby-position:alternate under;}");
   assertRule("ruby-merge:merge", ".ruby-merge\\:merge{ruby-merge:merge;}");
   assertRule("ruby-align:space-around", ".ruby-align\\:space-around{ruby-align:space-around;}");
+  assertRule("ruby-overhang:spaces", ".ruby-overhang\\:spaces{ruby-overhang:spaces;}");
   assertRule("ruby-overhang:none", ".ruby-overhang\\:none{ruby-overhang:none;}");
 
   assertMerge(["unicode-bidi:inherit", "unicode-bidi:unset"], "unicode-bidi:unset");

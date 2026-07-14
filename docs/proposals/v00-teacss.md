@@ -171,6 +171,16 @@ Equivalent to:
 p:4@hover text-color:white@hover bg-color:red-500@hover
 ```
 
+### Canonical Typography Values
+
+The standard typography vocabulary follows the current property grammar while keeping explicit compatibility spellings visible:
+
+- `line-padding:` accepts direct `<length>` values; bracket syntax remains the arbitrary-value escape hatch.
+- `text-combine-upright:digits` is the canonical one-keyword form, while counts use bracket syntax such as `text-combine-upright:[digits_2]`.
+- `ruby-overhang:spaces` is canonical. `ruby-overhang:none` remains as a documented legacy alias.
+- `text-orientation:sideways-right` remains as a compatibility alias for `sideways`; the obsolete direct `use-glyph-orientation` value is not part of the standard vocabulary.
+- `hyphenate-limit-chars:` and `hyphenate-limit-lines:` accept zero as well as positive integer values.
+
 ## Configuration Boundary
 
 v0 application configuration only comes from the CSS entry. There is no `teacss.config.*`:

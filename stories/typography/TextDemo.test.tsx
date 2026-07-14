@@ -143,10 +143,10 @@ describe("text demos", () => {
     const html = renderToStaticMarkup(<TextOrientationDemo />);
     const justifyHtml = renderToStaticMarkup(<TextJustifyDemo />);
 
-    expect(html.includes("text-orientation:use-glyph-orientation")).toEqual(true);
+    expect(html.includes("text-orientation:use-glyph-orientation")).toEqual(false);
     expect(html.includes('data-support-property="text-orientation" data-support-value="mixed"')).toEqual(true);
     expect(html.includes('data-support-property="text-orientation" data-support-value="upright"')).toEqual(true);
-    expect(html.includes('data-support-property="text-orientation" data-support-value="use-glyph-orientation"')).toEqual(true);
+    expect(html.includes('data-support-property="text-orientation" data-support-value="sideways-right"')).toEqual(true);
     expect(html.includes('lang="ja"')).toEqual(true);
     expect(html.split("縦書きABC123").length - 1).toEqual(3);
     expect(html.includes("mixed 縦書き text")).toEqual(false);

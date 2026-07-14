@@ -3416,6 +3416,7 @@ Group order:
 | 名称 | 结果 |
 |---|---|
 | `hyphenate-limit-chars:auto` | `hyphenate-limit-chars:auto;` |
+| `hyphenate-limit-chars:0` | `hyphenate-limit-chars:0;` |
 | `hyphenate-limit-chars:2` | `hyphenate-limit-chars:2;` |
 | `hyphenate-limit-chars:6` | `hyphenate-limit-chars:6;` |
 | `hyphenate-limit-chars:[auto_3_4]` | `hyphenate-limit-chars:auto 3 4;` |
@@ -3423,14 +3424,14 @@ Group order:
 | `hyphenate-limit-chars:inherit` | `hyphenate-limit-chars:inherit;` |
 | `hyphenate-limit-chars:initial` | `hyphenate-limit-chars:initial;` |
 | `hyphenate-limit-chars:revert` | `hyphenate-limit-chars:revert;` |
-| `hyphenate-limit-chars:revert-layer` | `hyphenate-limit-chars:revert-layer;` |
-| … | Storybook 展示剩余 1 条生成示例 |
+| … | Storybook 展示剩余 2 条生成示例 |
 
 ### hyphenate-limit-lines
 
 | 名称 | 结果 |
 |---|---|
 | `hyphenate-limit-lines:no-limit` | `hyphenate-limit-lines:no-limit;` |
+| `hyphenate-limit-lines:0` | `hyphenate-limit-lines:0;` |
 | `hyphenate-limit-lines:1` | `hyphenate-limit-lines:1;` |
 | `hyphenate-limit-lines:2` | `hyphenate-limit-lines:2;` |
 | `hyphenate-limit-lines:$lines` | `hyphenate-limit-lines:var(--lines);` |
@@ -3438,7 +3439,7 @@ Group order:
 | `hyphenate-limit-lines:initial` | `hyphenate-limit-lines:initial;` |
 | `hyphenate-limit-lines:revert` | `hyphenate-limit-lines:revert;` |
 | `hyphenate-limit-lines:revert-layer` | `hyphenate-limit-lines:revert-layer;` |
-| `hyphenate-limit-lines:unset` | `hyphenate-limit-lines:unset;` |
+| … | Storybook 展示剩余 1 条生成示例 |
 
 ### hyphenate-limit-last
 
@@ -3758,12 +3759,12 @@ Group order:
 | `text-orientation:upright` | `text-orientation:upright;` |
 | `text-orientation:sideways` | `text-orientation:sideways;` |
 | `text-orientation:sideways-right` | `text-orientation:sideways-right;` |
-| `text-orientation:use-glyph-orientation` | `text-orientation:use-glyph-orientation;` |
 | `text-orientation:[upright]` | `text-orientation:upright;` |
 | `text-orientation:$orientation` | `text-orientation:var(--orientation);` |
 | `text-orientation:inherit` | `text-orientation:inherit;` |
 | `text-orientation:initial` | `text-orientation:initial;` |
-| … | Storybook 展示剩余 3 条生成示例 |
+| `text-orientation:revert` | `text-orientation:revert;` |
+| … | Storybook 展示剩余 2 条生成示例 |
 
 ### text-combine-upright
 
@@ -3771,13 +3772,14 @@ Group order:
 |---|---|
 | `text-combine-upright:none` | `text-combine-upright:none;` |
 | `text-combine-upright:all` | `text-combine-upright:all;` |
+| `text-combine-upright:digits` | `text-combine-upright:digits;` |
 | `text-combine-upright:inherit` | `text-combine-upright:inherit;` |
 | `text-combine-upright:initial` | `text-combine-upright:initial;` |
 | `text-combine-upright:revert` | `text-combine-upright:revert;` |
 | `text-combine-upright:revert-layer` | `text-combine-upright:revert-layer;` |
 | `text-combine-upright:unset` | `text-combine-upright:unset;` |
-| `text-combine-upright:[digits_2]` | `text-combine-upright:digits 2;` |
-| `text-combine-upright:$combine` | `text-combine-upright:var(--combine);` |
+| `text-combine-upright:[digits]` | `text-combine-upright:digits;` |
+| … | Storybook 展示剩余 2 条生成示例 |
 
 ### ruby-position
 
@@ -3829,6 +3831,7 @@ Group order:
 | 名称 | 结果 |
 |---|---|
 | `ruby-overhang:auto` | `ruby-overhang:auto;` |
+| `ruby-overhang:spaces` | `ruby-overhang:spaces;` |
 | `ruby-overhang:none` | `ruby-overhang:none;` |
 | `ruby-overhang:inherit` | `ruby-overhang:inherit;` |
 | `ruby-overhang:initial` | `ruby-overhang:initial;` |
@@ -3836,7 +3839,7 @@ Group order:
 | `ruby-overhang:revert-layer` | `ruby-overhang:revert-layer;` |
 | `ruby-overhang:unset` | `ruby-overhang:unset;` |
 | `ruby-overhang:[auto]` | `ruby-overhang:auto;` |
-| `ruby-overhang:$overhang` | `ruby-overhang:var(--overhang);` |
+| … | Storybook 展示剩余 1 条生成示例 |
 
 ## decorations
 
