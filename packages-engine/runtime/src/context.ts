@@ -110,11 +110,20 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
   }
 
   function invalidate() {
-    invalidations.forEach((cb) => cb());
+    [...invalidations].forEach((cb) => cb());
   }
 
   function dispatchReload() {
-    reloadListeners.forEach((cb) => cb());
+    [...reloadListeners].forEach((cb) => cb());
+  }
+
+  function subscribe(listeners: Array<() => void>, fn: () => void) {
+    const listener = () => fn();
+    listeners.push(listener);
+    return () => {
+      const index = listeners.indexOf(listener);
+      if (index >= 0) listeners.splice(index, 1);
+    };
   }
 
   function rebuildTokens() {
@@ -219,12 +228,12 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
     flushTasks,
     invalidate,
     onInvalidate(fn: () => void) {
-      invalidations.push(fn);
+      return subscribe(invalidations, fn);
     },
     filter,
     reloadConfig,
     onReload(fn: () => void) {
-      reloadListeners.push(fn);
+      return subscribe(reloadListeners, fn);
     },
     get generator() {
       if (!generator) throw new Error("Run `await context.ready` before accessing `context.generator`");

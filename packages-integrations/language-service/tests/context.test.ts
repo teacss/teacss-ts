@@ -126,6 +126,56 @@ it("keeps config sources synchronized across multiple roots and unloads", async 
   expect(manager.configSources).toEqual([entryB]);
 });
 
+it("does not restore an initial root replaced while initialization is in flight", async () => {
+  const tempDir = await createTempWorkspace();
+  const workspaceA = path.join(tempDir, "workspace-a");
+  const workspaceB = path.join(tempDir, "workspace-b");
+  const entryA = path.join(workspaceA, "index.css");
+  const entryB = path.join(workspaceB, "index.css");
+
+  await mkdir(workspaceA, { recursive: true });
+  await mkdir(workspaceB, { recursive: true });
+  await writeFile(entryA, "@teacss;\n");
+  await writeFile(entryB, "@teacss;\n");
+
+  const manager = new ContextManager(workspaceA, logger);
+  await manager.setRoots([workspaceB]);
+  await manager.ready;
+
+  expect(Array.from(manager.contextsMap.keys())).toEqual([workspaceB]);
+  expect(manager.configSources).toEqual([entryB]);
+});
+
+it("stops forwarding reloads from an unloaded context", async () => {
+  const workspace = await createTempWorkspace();
+  await writeFile(path.join(workspace, "index.css"), "@teacss;\n");
+
+  const manager = new ContextManager(workspace, logger);
+  await manager.ready;
+  const context = manager.contexts[0];
+  let reloads = 0;
+  manager.events.on("contextReload", () => {
+    reloads++;
+  });
+
+  await manager.unloadContext(workspace);
+  await context.reloadConfig();
+
+  expect(reloads).toEqual(0);
+});
+
+it("does not restore a context unloaded while it is still loading", async () => {
+  const workspace = await createTempWorkspace();
+  await writeFile(path.join(workspace, "index.css"), "@teacss;\n");
+
+  const manager = new ContextManager(workspace, logger);
+  await manager.unloadContext(workspace);
+  await manager.ready;
+
+  expect(manager.contextsMap.has(workspace)).toEqual(false);
+  expect(manager.configSources).toEqual([]);
+});
+
 it("does not add an implicit preset to a CSS entry", async () => {
   const root = await createTempWorkspace();
   await writeFile(path.join(root, "index.css"), "@teacss;\n");

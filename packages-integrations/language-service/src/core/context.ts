@@ -27,9 +27,12 @@ export class ContextManager {
 
   private fileContextCache = new Map<string, UnoContext>();
   private configExistsCache = new Map<string, string | false>();
-  private loadingContexts = new Map<string, Promise<UnoContext>>();
+  private loadingContexts = new Map<string, { lifecycleVersion?: number; loadVersion: number; promise: Promise<UnoContext> }>();
+  private contextLoadVersions = new Map<string, number>();
+  private contextReloadDisposers = new Map<TeacssPluginContext<UserConfig<any>>, () => void>();
   private discoveredConfigs = new Set<string>();
   private yarnPnpSetupFailures = new Set<string>();
+  private lifecycleVersion = 0;
 
   private workspaceRoots: string[];
 
@@ -74,49 +77,63 @@ export class ContextManager {
       return;
     }
 
+    const lifecycleVersion = ++this.lifecycleVersion;
     this.workspaceRoots = nextRoots;
 
-    await Promise.all(currentRoots.filter((root) => !nextRoots.includes(root)).map((root) => this.unloadContext(root)));
+    for (const root of currentRoots) {
+      if (!nextRoots.includes(root)) this.removeContext(root, "contextUnload", true);
+    }
+    if (lifecycleVersion !== this.lifecycleVersion) return;
 
     this.resetCaches();
-    await this.loadRoots(nextRoots.filter((root) => !currentRoots.includes(root)));
+    await this.loadRoots(
+      nextRoots.filter((root) => !currentRoots.includes(root)),
+      lifecycleVersion,
+    );
+    if (lifecycleVersion !== this.lifecycleVersion) return;
 
     this.events.emit("reload");
   }
 
   async reload() {
+    const lifecycleVersion = ++this.lifecycleVersion;
     const dirs = Array.from(this.contextsMap.keys());
     const rootsToLoad = dirs.length ? dirs : this.workspaceRoots;
-    await Promise.all(dirs.map((dir) => this.unloadContext(dir)));
+    for (const dir of dirs) this.removeContext(dir, "contextUnload", false);
+    if (lifecycleVersion !== this.lifecycleVersion) return;
 
     this.resetCaches();
-    await this.loadRoots(rootsToLoad);
+    await this.loadRoots(rootsToLoad, lifecycleVersion);
+    if (lifecycleVersion !== this.lifecycleVersion) return;
 
     this.events.emit("reload");
   }
 
   async unloadContext(configDir: string) {
-    const context = this.contextsMap.get(configDir);
-    if (context === undefined) return;
-
-    this.contextsMap.delete(configDir);
-    this.syncConfigSources();
-    if (!context) return;
-
-    this.clearFileContextCache(context);
-    this.events.emit("contextUnload", context);
-    this.events.emit("reload");
+    this.removeContext(configDir, "contextUnload", true);
   }
 
   async unload(configDir: string) {
+    this.removeContext(configDir, "unload", true);
+  }
+
+  private removeContext(configDir: string, event: "contextUnload" | "unload", cancelPending: boolean) {
+    if (cancelPending) {
+      this.contextLoadVersions.set(configDir, (this.contextLoadVersions.get(configDir) ?? 0) + 1);
+      this.loadingContexts.delete(configDir);
+    }
+
     const context = this.contextsMap.get(configDir);
     if (context === undefined) return;
 
     this.contextsMap.delete(configDir);
     this.syncConfigSources();
     if (!context) return;
+
+    this.disposeContextReload(context);
     this.clearFileContextCache(context);
-    this.events.emit("unload", context);
+    this.events.emit(event, context);
+    if (event === "contextUnload") this.events.emit("reload");
   }
 
   private syncConfigSources() {
@@ -135,12 +152,14 @@ export class ContextManager {
     this.configExistsCache.clear();
   }
 
-  private async loadRoots(roots: string[]) {
+  private async loadRoots(roots: string[], lifecycleVersion: number) {
+    const requests = roots.map((dir) => ({ dir, loadVersion: this.contextLoadVersions.get(dir) ?? 0 }));
     await Promise.all(
-      roots.map(async (dir) => {
+      requests.map(async ({ dir, loadVersion }) => {
         try {
-          await this.loadContextInDirectory(dir);
+          await this.loadContextInDirectoryWithVersion(dir, lifecycleVersion, loadVersion);
         } catch (e: any) {
+          if (lifecycleVersion !== this.lifecycleVersion) return;
           this.warn(`⚠️ Failed to reload context for ${dir}: ${String(e.stack ?? e)}`);
         }
       }),
@@ -148,26 +167,32 @@ export class ContextManager {
   }
 
   async loadContextInDirectory(dir: string): Promise<UnoContext> {
+    return this.loadContextInDirectoryWithVersion(dir, undefined, this.contextLoadVersions.get(dir) ?? 0);
+  }
+
+  private async loadContextInDirectoryWithVersion(dir: string, lifecycleVersion: number | undefined, loadVersion: number): Promise<UnoContext> {
+    if (!this.isLoadCurrent(dir, lifecycleVersion, loadVersion)) return undefined;
+
     // Return cached context
     const cached = this.contextsMap.get(dir);
     if (cached !== undefined) return cached;
 
     // Return existing loading promise to prevent race conditions
     const loading = this.loadingContexts.get(dir);
-    if (loading) return loading;
+    if (loading && loading.lifecycleVersion === lifecycleVersion && loading.loadVersion === loadVersion) return loading.promise;
 
     // Start loading and cache the promise
-    const loadPromise = this.loadContext(dir);
-    this.loadingContexts.set(dir, loadPromise);
+    const loadPromise = this.loadContext(dir, lifecycleVersion, loadVersion);
+    this.loadingContexts.set(dir, { lifecycleVersion, loadVersion, promise: loadPromise });
 
     try {
       return await loadPromise;
     } finally {
-      this.loadingContexts.delete(dir);
+      if (this.loadingContexts.get(dir)?.promise === loadPromise) this.loadingContexts.delete(dir);
     }
   }
 
-  private async loadContext(dir: string): Promise<UnoContext> {
+  private async loadContext(dir: string, lifecycleVersion: number | undefined, loadVersion: number): Promise<UnoContext> {
     // Setup Yarn PnP if present
     this.setupYarnPnp(dir);
 
@@ -181,14 +206,17 @@ export class ContextManager {
     try {
       sources = (await context.updateRoot(dir)).sources;
     } catch (e: any) {
+      if (!this.isLoadCurrent(dir, lifecycleVersion, loadVersion)) return undefined;
       this.warn(`⚠️ Error on loading config. Config directory: ${dir}`);
       this.warn(String(e.stack ?? e));
-      return this.finishLoading(dir, null);
+      return this.finishLoading(dir, null, lifecycleVersion, loadVersion);
     }
+
+    if (!this.isLoadCurrent(dir, lifecycleVersion, loadVersion)) return undefined;
 
     if (!sources.length) {
       this.log(`ℹ️ No config sources found in ${dir}`);
-      return this.finishLoading(dir, null);
+      return this.finishLoading(dir, null, lifecycleVersion, loadVersion);
     }
 
     const baseDir = path.dirname(sources[0]);
@@ -198,11 +226,11 @@ export class ContextManager {
       return null;
     }
 
-    this.setupContextReload(context);
-
     await context.ready;
+    if (!this.isLoadCurrent(dir, lifecycleVersion, loadVersion)) return undefined;
+    this.setupContextReload(context);
     this.logConfigInfo(sources, context.generator);
-    const result = this.finishLoading(dir, context);
+    const result = this.finishLoading(dir, context, lifecycleVersion, loadVersion);
     this.events.emit("contextLoaded", context);
     return result;
   }
@@ -227,7 +255,8 @@ export class ContextManager {
   }
 
   private setupContextReload(context: TeacssPluginContext<UserConfig<any>>) {
-    context.onReload(() => {
+    this.disposeContextReload(context);
+    const dispose = context.onReload(() => {
       // Clear stale file context cache entries
       for (const [path, ctx] of this.fileContextCache) {
         if (ctx === context || !ctx) this.fileContextCache.delete(path);
@@ -236,11 +265,21 @@ export class ContextManager {
       this.syncConfigSources();
       this.events.emit("contextReload", context);
     });
+    this.contextReloadDisposers.set(context, dispose);
 
     // Clean up null entries
     for (const [path, ctx] of this.fileContextCache) {
       if (!ctx) this.fileContextCache.delete(path);
     }
+  }
+
+  private disposeContextReload(context: TeacssPluginContext<UserConfig<any>>) {
+    this.contextReloadDisposers.get(context)?.();
+    this.contextReloadDisposers.delete(context);
+  }
+
+  private isLoadCurrent(dir: string, lifecycleVersion: number | undefined, loadVersion: number) {
+    return (lifecycleVersion === undefined || lifecycleVersion === this.lifecycleVersion) && loadVersion === (this.contextLoadVersions.get(dir) ?? 0);
   }
 
   private logConfigInfo(sources: string[], uno: any) {
@@ -249,7 +288,8 @@ export class ContextManager {
     this.log(`ℹ️ ${uno.config.presets.length} presets, ${uno.config.rulesSize} rules, ${uno.config.shortcuts.length} shortcuts, ${uno.config.variants.length} variants, ${uno.config.transformers?.length || 0} transformers loaded`);
   }
 
-  private finishLoading(dir: string, context: UnoContext) {
+  private finishLoading(dir: string, context: UnoContext, lifecycleVersion: number | undefined, loadVersion: number) {
+    if (!this.isLoadCurrent(dir, lifecycleVersion, loadVersion)) return undefined;
     if (!this.contextsMap.has(dir)) this.contextsMap.set(dir, context);
     this.syncConfigSources();
 

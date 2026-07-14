@@ -155,7 +155,7 @@ it("keeps the newest inspector transform when extraction finishes out of order",
   const oldExtraction = deferred<Set<string>>();
   const newExtraction = deferred<Set<string>>();
   (generator as any).applyExtractors = (code: string) => (code === "old" ? oldExtraction.promise : newExtraction.promise);
-  const ctx = { ...fakeCtx(generator), filter: () => true, onInvalidate() {} } as TeacssPluginContext;
+  const ctx = { ...fakeCtx(generator), filter: () => true, onInvalidate: () => () => {} } as TeacssPluginContext;
   const inspector = await mountInspector(ctx);
 
   const oldTransform = inspector.transform("old", "/a.tsx");
@@ -174,7 +174,7 @@ it("does not restore an unlinked module after an in-flight extraction", async ()
   const generator = await createGenerator({ presets: [presetStandard()] });
   const extraction = deferred<Set<string>>();
   (generator as any).applyExtractors = () => extraction.promise;
-  const ctx = { ...fakeCtx(generator), filter: () => true, onInvalidate() {} } as TeacssPluginContext;
+  const ctx = { ...fakeCtx(generator), filter: () => true, onInvalidate: () => () => {} } as TeacssPluginContext;
   const inspector = await mountInspector(ctx);
 
   const transform = inspector.transform("old", "/a.tsx");
@@ -188,7 +188,7 @@ it("does not restore an unlinked module after an in-flight extraction", async ()
 it("aggregates tokens from query submodules under their source module", async () => {
   const generator = await createGenerator({ presets: [presetStandard()] });
   (generator as any).applyExtractors = (code: string) => Promise.resolve(new Set(code === "template" ? ["p:4"] : ["d:flex"]));
-  const ctx = { ...fakeCtx(generator), filter: () => true, onInvalidate() {} } as TeacssPluginContext;
+  const ctx = { ...fakeCtx(generator), filter: () => true, onInvalidate: () => () => {} } as TeacssPluginContext;
   const inspector = await mountInspector(ctx);
 
   await inspector.transform("template", "/a.vue?vue&type=template");
@@ -202,7 +202,7 @@ it("aggregates tokens from query submodules under their source module", async ()
 it("keeps populated query submodules when another part becomes empty", async () => {
   const generator = await createGenerator({ presets: [presetStandard()] });
   (generator as any).applyExtractors = (code: string) => Promise.resolve(new Set(code === "template" ? ["p:4"] : []));
-  const ctx = { ...fakeCtx(generator), filter: () => true, onInvalidate() {} } as TeacssPluginContext;
+  const ctx = { ...fakeCtx(generator), filter: () => true, onInvalidate: () => () => {} } as TeacssPluginContext;
   const inspector = await mountInspector(ctx);
 
   await inspector.transform("template", "/a.vue?vue&type=template");

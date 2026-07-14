@@ -33,6 +33,70 @@ describe("defaults", () => {
     await reload;
   });
 
+  it("allows lifecycle listeners to unsubscribe", async () => {
+    const ctx = createContext();
+    await ctx.ready;
+    let invalidations = 0;
+    let reloads = 0;
+    const stopInvalidations = ctx.onInvalidate(() => {
+      invalidations++;
+    });
+    const stopReloads = ctx.onReload(() => {
+      reloads++;
+    });
+
+    ctx.invalidate();
+    await ctx.reloadConfig();
+    expect(invalidations).toEqual(2);
+    expect(reloads).toEqual(1);
+
+    stopInvalidations();
+    stopReloads();
+    ctx.invalidate();
+    await ctx.reloadConfig();
+    expect(invalidations).toEqual(2);
+    expect(reloads).toEqual(1);
+  });
+
+  it("keeps dispatching when a listener unsubscribes itself", async () => {
+    const ctx = createContext();
+    await ctx.ready;
+    const calls: string[] = [];
+    let stopFirst = () => {};
+    stopFirst = ctx.onReload(() => {
+      calls.push("first");
+      stopFirst();
+    });
+    ctx.onReload(() => {
+      calls.push("second");
+    });
+
+    await ctx.reloadConfig();
+    await ctx.reloadConfig();
+
+    expect(calls).toEqual(["first", "second", "second"]);
+  });
+
+  it("keeps duplicate subscriptions independently disposable", async () => {
+    const ctx = createContext();
+    await ctx.ready;
+    let calls = 0;
+    const listener = () => {
+      calls++;
+    };
+    const stopFirst = ctx.onInvalidate(listener);
+    const stopSecond = ctx.onInvalidate(listener);
+
+    stopFirst();
+    stopFirst();
+    ctx.invalidate();
+    expect(calls).toEqual(1);
+
+    stopSecond();
+    ctx.invalidate();
+    expect(calls).toEqual(1);
+  });
+
   it("drains settled tasks after a flush failure", async () => {
     const ctx = createContext();
     await ctx.ready;

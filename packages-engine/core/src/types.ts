@@ -792,10 +792,12 @@ export interface TeacssPluginContext<Config extends UserConfig = UserConfig> {
 
   reloadConfig: () => Promise<LoadConfigResult<Config>>;
   getConfig: () => Promise<Config>;
-  onReload: (fn: () => void) => void;
+  /** Subscribe to config reloads. Returns a function that removes the listener. */
+  onReload: (fn: () => void) => () => void;
 
   invalidate: () => void;
-  onInvalidate: (fn: () => void) => void;
+  /** Subscribe to generated-output invalidations. Returns a function that removes the listener. */
+  onInvalidate: (fn: () => void) => () => void;
 
   root: string;
   updateRoot: (root: string) => Promise<LoadConfigResult<Config>>;
