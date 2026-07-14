@@ -1,6 +1,6 @@
 import { expect, it } from "bun:test";
 import { createGenerator } from "@teacss/core";
-import presetIcons, { createCDNFetchLoader } from "./index";
+import presetIcons, { createCDNFetchLoader, createPresetIcons } from "./index";
 
 const SVG = '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M4 4h16v16H4z"/></svg>';
 
@@ -70,4 +70,45 @@ it("retries a CDN collection after a transient fetch failure", async () => {
   const svg = await loader("academicons", "tea", {});
   expect(calls).toEqual(2);
   expect(svg?.includes("<svg")).toEqual(true);
+});
+
+it("initializes one icon loader for concurrent icon rules", async () => {
+  let initializations = 0;
+  const factory = createPresetIcons(async () => {
+    initializations++;
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    return async () => SVG;
+  });
+  const generator = await createGenerator({
+    presets: [factory({ collections: { test: { one: SVG, two: SVG } } })],
+  });
+
+  const { matched } = await generator.generate("i-test-one i-test-two", { preflights: false });
+
+  expect([...matched].sort()).toEqual(["i-test-one", "i-test-two"]);
+  expect(initializations).toEqual(1);
+});
+
+it("retries icon loader initialization after a failure", async () => {
+  let initializations = 0;
+  const factory = createPresetIcons(async () => {
+    initializations++;
+    if (initializations === 1) throw new Error("temporary loader failure");
+    return async () => SVG;
+  });
+  const generator = await createGenerator({
+    presets: [factory({ collections: { test: { one: SVG, two: SVG } } })],
+  });
+
+  let rejected = false;
+  try {
+    await generator.generate("i-test-one", { preflights: false });
+  } catch {
+    rejected = true;
+  }
+  expect(rejected).toEqual(true);
+
+  const { matched } = await generator.generate("i-test-two", { preflights: false });
+  expect([...matched]).toEqual(["i-test-two"]);
+  expect(initializations).toEqual(2);
 });

@@ -52,7 +52,18 @@ export function createPresetIcons(lookupIconLoader: (options: IconsOptions) => P
       },
     };
 
-    let iconLoader: UniversalIconLoader;
+    let loaderPromise: Promise<UniversalIconLoader> | undefined;
+
+    const getIconLoader = () => {
+      if (!loaderPromise) {
+        const request = Promise.resolve().then(() => lookupIconLoader(options));
+        loaderPromise = request;
+        void request.catch(() => {
+          if (loaderPromise === request) loaderPromise = undefined;
+        });
+      }
+      return loaderPromise;
+    };
 
     return {
       name: "@teacss/preset-icons",
@@ -69,7 +80,7 @@ export function createPresetIcons(lookupIconLoader: (options: IconsOptions) => P
           async (matcher) => {
             let [full, body, _mode = mode] = matcher as [string, string, IconsOptions["mode"]];
 
-            iconLoader = iconLoader || (await lookupIconLoader(options));
+            const iconLoader = await getIconLoader();
 
             const usedProps = {};
             const parsed = await parseIconWithLoader(body, iconLoader, { ...loaderOptions, usedProps }, iconifyCollectionsNames);
