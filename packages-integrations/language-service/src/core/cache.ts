@@ -6,6 +6,7 @@ import { setBoundedMapValue } from "../utils/bounded-map";
 
 interface MatchedPositionsCacheEntry {
   code: string;
+  config: TeacssGenerator["config"];
   generator: TeacssGenerator;
   strictAnnotationMatch: boolean;
   result: ReturnType<typeof getMatchedPositionsFromCode>;
@@ -26,7 +27,7 @@ export function getMatchedPositionsFromDoc(uno: TeacssGenerator, code: string, i
   if (force) cache.delete(id);
 
   const cached = cache.get(id);
-  if (cached && cached.code === code && cached.generator === uno && cached.strictAnnotationMatch === strictAnnotationMatch) {
+  if (cached && cached.code === code && cached.config === uno.config && cached.generator === uno && cached.strictAnnotationMatch === strictAnnotationMatch) {
     setBoundedMapValue(cache, id, cached, MATCHED_POSITIONS_CACHE_LIMIT);
     return cached.result;
   }
@@ -39,6 +40,6 @@ export function getMatchedPositionsFromDoc(uno: TeacssGenerator, code: string, i
 
   const result = getMatchedPositionsFromCode(uno, code, id, options);
 
-  setBoundedMapValue(cache, id, { code, generator: uno, strictAnnotationMatch, result }, MATCHED_POSITIONS_CACHE_LIMIT);
+  setBoundedMapValue(cache, id, { code, config: uno.config, generator: uno, strictAnnotationMatch, result }, MATCHED_POSITIONS_CACHE_LIMIT);
   return result;
 }
