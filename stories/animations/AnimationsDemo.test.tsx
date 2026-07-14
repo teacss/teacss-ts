@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { AnimationRangeDemo, AnimationRangeEndDemo, AnimationRangeStartDemo, AnimationTimelineDemo, KeyframesDemo } from "./AnimationAuthoredDemo";
+import { AnimationRangeEndDemo, AnimationRangeStartDemo, AnimationTimelineDemo, KeyframesDemo } from "./AnimationAuthoredDemo";
 import { AnimationCompositionDemo, AnimationDelayDemo, AnimationDemo, AnimationDirectionDemo, AnimationDurationDemo, AnimationFillModeDemo, AnimationIterationCountDemo, AnimationNameDemo, AnimationPlayStateDemo, AnimationTimingFunctionDemo } from "./AnimationsDemo";
 import { animationSampleReplayKey } from "./animationGuidance";
 
@@ -110,13 +110,13 @@ describe("finite animation replay", () => {
       renderToStaticMarkup(<AnimationFillModeDemo />) +
       renderToStaticMarkup(<AnimationTimingFunctionDemo />) +
       renderToStaticMarkup(<AnimationCompositionDemo />);
-    const authoredHtml = renderToStaticMarkup(<KeyframesDemo />) + renderToStaticMarkup(<AnimationTimelineDemo />) + renderToStaticMarkup(<AnimationRangeDemo />) + renderToStaticMarkup(<AnimationRangeStartDemo />) + renderToStaticMarkup(<AnimationRangeEndDemo />);
+    const authoredHtml = renderToStaticMarkup(<KeyframesDemo />) + renderToStaticMarkup(<AnimationTimelineDemo />) + renderToStaticMarkup(<AnimationRangeStartDemo />) + renderToStaticMarkup(<AnimationRangeEndDemo />);
 
     expect(generatedHtml.includes(" style=")).toEqual(false);
     expect(authoredHtml.includes(" style=")).toEqual(false);
     expect(authoredHtml.includes("width:220px")).toEqual(false);
     expect(authoredHtml.includes("background:linear-gradient")).toEqual(false);
-    expect(authoredHtml.match(/data-scroll-animation-target=""/g)?.length).toEqual(29);
+    expect(authoredHtml.match(/data-scroll-animation-target=""/g)?.length).toEqual(21);
     const timelineHtml = renderToStaticMarkup(<AnimationTimelineDemo />);
     expect(timelineHtml.includes("animation-duration:1600 animation-direction:alternate animation-iteration:infinite animation-timeline:auto")).toEqual(true);
     expect(timelineHtml.includes("animation-duration:1600 animation-timeline:none")).toEqual(true);
@@ -127,18 +127,15 @@ describe("finite animation replay", () => {
     expect(authoredHtml.includes("animation-play:paused!@motion-reduce")).toEqual(true);
   });
 
-  it("uses standard named ranges as bare values", () => {
-    const html = renderToStaticMarkup(<AnimationRangeDemo />) + renderToStaticMarkup(<AnimationRangeStartDemo />) + renderToStaticMarkup(<AnimationRangeEndDemo />);
+  it("uses standard named range endpoints as bare values", () => {
+    const html = renderToStaticMarkup(<AnimationRangeStartDemo />) + renderToStaticMarkup(<AnimationRangeEndDemo />);
 
-    expect(html.includes("animation-range:cover")).toEqual(true);
-    expect(html.includes("animation-range:contain")).toEqual(true);
-    expect(html.includes("animation-range:entry-crossing")).toEqual(true);
-    expect(html.includes("animation-range:scroll")).toEqual(true);
+    expect(html.includes("animation-range:cover")).toEqual(false);
     expect(html.includes("animation-range-start:scroll")).toEqual(true);
     expect(html.includes("animation-range-end:scroll")).toEqual(true);
     expect(html.includes("animation-range-start:10%")).toEqual(true);
-    expect(html.includes("full view-progress range, from the subject first entering the visibility range until it fully exits")).toEqual(true);
     expect(html.includes("fully contained by, or fully covers, the view-progress visibility range")).toEqual(true);
-    expect(html.includes("full scroll range of the scroll container underlying the view-progress timeline")).toEqual(true);
+    expect(html.includes("startmost scroll position of the scroll container underlying the view-progress timeline")).toEqual(true);
+    expect(html.includes("endmost scroll position of the scroll container underlying the view-progress timeline")).toEqual(true);
   });
 });

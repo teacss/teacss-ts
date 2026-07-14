@@ -99,21 +99,13 @@ function isAnimationRangeEndpoint(components: string[]): boolean {
   return components.length === 2 && components[0] !== "normal" && (animationRangeNames as readonly string[]).includes(components[0]) && isCssLengthPercentageValue(components[1]);
 }
 
-function isAnimationRangeShorthandItem(value: string): boolean {
-  const components = splitTopLevelWhitespace(value);
-  if (components.length < 1 || components.length > 4) return false;
-  if (isAnimationRangeEndpoint(components)) return true;
-  return components.slice(1).some((_, index) => isAnimationRangeEndpoint(components.slice(0, index + 1)) && isAnimationRangeEndpoint(components.slice(index + 1)));
-}
-
-function resolveAnimationRange(value: string, shorthand = false): string | undefined {
+function resolveAnimationRangeEndpoint(value: string): string | undefined {
   const indirect = h.cssvar(value) ?? h.global(value);
   if (indirect != null) return indirect;
   const arbitrary = h.bracket(value);
   if (arbitrary != null) {
     const items = splitTopLevelCommas(arbitrary);
-    const valid = shorthand ? items.every(isAnimationRangeShorthandItem) : items.every((item) => isAnimationRangeEndpoint(splitTopLevelWhitespace(item)));
-    return items.length > 0 && valid ? arbitrary : undefined;
+    return items.length > 0 && items.every((item) => isAnimationRangeEndpoint(splitTopLevelWhitespace(item))) ? arbitrary : undefined;
   }
   return value === "0" || bareLengthPercentageRE.test(value) || (animationRangeNames as readonly string[]).includes(value) ? value : undefined;
 }
@@ -189,8 +181,7 @@ export const animations: Rule<Theme>[] = [
   [/^animation-composition:(.+)$/, ([, s]) => ({ "animation-composition": resolveKeywordList(s, animationCompositionValues) }), { autocomplete: "animation-composition:[]" }],
   // animation-timeline: `auto | none | <dashed-ident> | scroll()/view()` (functions via `[…]`).
   [/^animation-timeline:(.+)$/, ([, s]) => ({ "animation-timeline": resolveAnimationTimeline(s) }), { autocomplete: ["animation-timeline:auto", "animation-timeline:[]"] }],
-  // animation-range (+ -start / -end): `normal | <length-percentage> | <range-name> <length-percentage>?` (combos via `[…]`).
-  [/^animation-range:(.+)$/, ([, s]) => ({ "animation-range": resolveAnimationRange(s, true) }), { autocomplete: "animation-range:[]" }],
-  [/^animation-range-start:(.+)$/, ([, s]) => ({ "animation-range-start": resolveAnimationRange(s) }), { autocomplete: "animation-range-start:[]" }],
-  [/^animation-range-end:(.+)$/, ([, s]) => ({ "animation-range-end": resolveAnimationRange(s) }), { autocomplete: "animation-range-end:[]" }],
+  // animation-range endpoints: `normal | <length-percentage> | <range-name> <length-percentage>?` (lists via `[…]`).
+  [/^animation-range-start:(.+)$/, ([, s]) => ({ "animation-range-start": resolveAnimationRangeEndpoint(s) }), { autocomplete: "animation-range-start:[]" }],
+  [/^animation-range-end:(.+)$/, ([, s]) => ({ "animation-range-end": resolveAnimationRangeEndpoint(s) }), { autocomplete: "animation-range-end:[]" }],
 ];

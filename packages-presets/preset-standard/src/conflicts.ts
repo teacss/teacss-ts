@@ -462,7 +462,6 @@ const overlaps: Overlaps = {
   "animation-play": ["animation-play-state"],
   "animation-composition": ["animation-composition"],
   "animation-timeline": ["animation-timeline"],
-  "animation-range": ["animation-range-start", "animation-range-end"],
   "animation-range-start": ["animation-range-start"],
   "animation-range-end": ["animation-range-end"],
 

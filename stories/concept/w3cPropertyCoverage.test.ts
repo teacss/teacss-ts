@@ -119,8 +119,12 @@ describe("W3C timeline shorthand coverage", () => {
     expect(row("view-timeline-name")?.syntax).toEqual(["view-timeline-name:"]);
     expect(row("view-timeline-axis")?.syntax).toEqual(["view-timeline-axis:"]);
     expect(row("view-timeline-inset")?.syntax).toEqual(["view-timeline-inset:"]);
-    expect(scrollAnimations?.supported).toEqual(9);
-    expect(scrollAnimations?.unsupported).toEqual(2);
+    expect(row("animation-range")?.teacss).toEqual("unsupported");
+    expect(row("animation-range")?.syntax).toEqual([]);
+    expect(row("animation-range-start")?.syntax).toEqual(["animation-range-start:"]);
+    expect(row("animation-range-end")?.syntax).toEqual(["animation-range-end:"]);
+    expect(scrollAnimations?.supported).toEqual(8);
+    expect(scrollAnimations?.unsupported).toEqual(3);
   });
 });
 
@@ -152,9 +156,9 @@ describe("W3C mask-border coverage", () => {
     expect(masking?.supported).toEqual(12);
     expect(masking?.planned).toEqual(0);
     expect(masking?.unsupported).toEqual(8);
-    expect(w3cPropertyCoverageSummary.supported).toEqual(587);
+    expect(w3cPropertyCoverageSummary.supported).toEqual(586);
     expect(w3cPropertyCoverageSummary.planned).toEqual(0);
-    expect(w3cPropertyCoverageSummary.unsupported).toEqual(136);
+    expect(w3cPropertyCoverageSummary.unsupported).toEqual(137);
   });
 });
 
@@ -286,9 +290,9 @@ describe("W3C coverage statistics", () => {
       groups: 84,
       pending: 0,
       planned: 0,
-      supported: 587,
+      supported: 586,
       total: 723,
-      unsupported: 136,
+      unsupported: 137,
     });
     expect(w3cPropertyCoverageGroups.reduce((sum, group) => sum + group.supported, 0)).toEqual(w3cPropertyCoverageSummary.supported);
     expect(w3cPropertyCoverageGroups.reduce((sum, group) => sum + group.planned, 0)).toEqual(w3cPropertyCoverageSummary.planned);

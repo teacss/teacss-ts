@@ -745,7 +745,6 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "animation-play-state", prefixes: ["animation-play"], values: ["paused", "running", "[running,_paused]", "$playState", ...c.globalKeywords] },
     { property: "animation-composition", prefixes: ["animation-composition"], values: [...c.animationCompositionValues, "[replace,_add]", "$composition"] },
     { property: "animation-timeline", prefixes: ["animation-timeline"], values: ["auto", "none", "--reveal", "[scroll()]", "[view()]", "$timeline", ...c.globalKeywords] },
-    { property: "animation-range", prefixes: ["animation-range"], values: [...animationRangeNames, "10%", "[entry_20%_exit_80%]", "$range", ...c.globalKeywords] },
     { property: "animation-range-start", prefixes: ["animation-range-start"], values: [...animationRangeNames, "10%", "[entry_20%]", "$rangeStart", ...c.globalKeywords] },
     { property: "animation-range-end", prefixes: ["animation-range-end"], values: [...animationRangeNames, "90%", "[exit_80%]", "$rangeEnd", ...c.globalKeywords] },
   ],

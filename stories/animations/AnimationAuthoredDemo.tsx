@@ -66,11 +66,6 @@ const animationTimelineSupportedRows = [
   animationReferenceRow("animation-timeline:[scroll(root)]", "animation-timeline:scroll(root);", "Uses bracket syntax for an explicit scroll() timeline source."),
 ] as const;
 
-const animationRangeSupportedRows = [
-  animationReferenceRow("animation-range:$value", "animation-range:var(--value);", "Reads animation-range from a value-side CSS variable."),
-  animationReferenceRow("animation-range:[entry_20%_exit_80%]", "animation-range:entry 20% exit 80%;", "Uses bracket syntax for a full range with explicit entry and exit offsets."),
-] as const;
-
 const animationRangeStartSupportedRows = [
   animationReferenceRow("animation-range-start:$value", "animation-range-start:var(--value);", "Reads animation-range-start from a value-side CSS variable."),
   animationReferenceRow("animation-range-start:[entry_20%]", "animation-range-start:entry 20%;", "Uses bracket syntax for an explicit entry start offset."),
@@ -167,53 +162,6 @@ export function AnimationTimelineDemo() {
       cssKeywordValues={["auto", "none"]}
       supportedFormRows={animationTimelineSupportedRows}
       globalKeywordRows={animationGlobalKeywordRows("animation-timeline", "animation-timeline")}
-    />
-  );
-}
-
-export function AnimationRangeDemo() {
-  const rows = animationRows("animation-range", [
-    { className: "animation-range:normal", guidance: "Uses the timeline's normal attachment range.", sampleLabel: "normal" },
-    { className: "animation-range:cover", guidance: "Maps playback across the full view-progress range, from the subject first entering the visibility range until it fully exits.", sampleLabel: "cover" },
-    { className: "animation-range:contain", guidance: "Maps playback across the interval where the subject is fully contained by, or fully covers, the view-progress visibility range.", sampleLabel: "contain" },
-    { className: "animation-range:entry", guidance: "Maps playback to the entry phase as the target comes into view.", sampleLabel: "entry" },
-    { className: "animation-range:exit", guidance: "Maps playback to the exit phase as the target leaves view.", sampleLabel: "exit" },
-    { className: "animation-range:entry-crossing", guidance: "Maps playback across the entry-side crossing interval.", sampleLabel: "entry-x" },
-    { className: "animation-range:exit-crossing", guidance: "Maps playback across the exit-side crossing interval.", sampleLabel: "exit-x" },
-    { className: "animation-range:scroll", guidance: "Maps playback to the full scroll range of the scroll container underlying the view-progress timeline.", sampleLabel: "scroll" },
-  ]);
-  const groups: readonly AnimationExampleGroup[] = [
-    {
-      title: "CSS keyword",
-      note: "normal uses the timeline's default attachment range.",
-      samples: [<ScrollDrivenScene key="normal" className="animation-timeline:[view()] animation-range:normal" title="normal range" kind="default attachment" />],
-    },
-    {
-      title: "Supported forms",
-      note: "Standard named ranges use bare values. Use bracket syntax only when adding explicit offsets or complete start/end combinations.",
-      samples: [
-        <ScrollDrivenScene key="cover" className="animation-timeline:[view()] animation-range:cover" title="cover phase" kind="cover" />,
-        <ScrollDrivenScene key="contain" className="animation-timeline:[view()] animation-range:contain" title="contain phase" kind="contain" />,
-        <ScrollDrivenScene key="entry" className="animation-timeline:[view()] animation-range:entry" title="entry phase" kind="entry" />,
-        <ScrollDrivenScene key="exit" className="animation-timeline:[view()] animation-range:exit" title="exit phase" kind="exit" />,
-        <ScrollDrivenScene key="entry-crossing" className="animation-timeline:[view()] animation-range:entry-crossing" title="entry crossing" kind="entry-crossing" />,
-        <ScrollDrivenScene key="exit-crossing" className="animation-timeline:[view()] animation-range:exit-crossing" title="exit crossing" kind="exit-crossing" />,
-        <ScrollDrivenScene key="scroll" className="animation-timeline:[view()] animation-range:scroll" title="scroll-container range" kind="scroll" />,
-      ],
-    },
-  ];
-
-  return (
-    <AnimationStoryCanvas
-      property="animation-range"
-      intro="Sets the start and end range for a scroll-driven or view-driven animation."
-      examplesNote="Core animation-range forms: normal, named range phases, explicit offsets, and value-side variables."
-      referenceNote="CSS keywords, TeaCSS-supported forms, and global keywords for animation-range."
-      rows={rows}
-      groups={groups}
-      cssKeywordValues={["normal"]}
-      supportedFormRows={animationRangeSupportedRows}
-      globalKeywordRows={animationGlobalKeywordRows("animation-range", "animation-range")}
     />
   );
 }

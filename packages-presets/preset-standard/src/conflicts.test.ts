@@ -232,7 +232,6 @@ function overlapProbe(prefix: string): string {
     "animation-fill": "animation-fill:both",
     "animation-play": "animation-play:running",
     "animation-timeline": "animation-timeline:auto",
-    "animation-range": "animation-range:normal",
     "animation-range-start": "animation-range-start:normal",
     "animation-range-end": "animation-range-end:normal",
     "anchor-scope": "anchor-scope:none",
@@ -423,6 +422,7 @@ describe("standard conflict table", () => {
     ]);
     expect(conflicts.overlaps["animation-composition"]).toEqual(["animation-composition"]);
     expect(conflicts.overlaps["animation-timeline"]).toEqual(["animation-timeline"]);
+    expect(conflicts.overlaps["animation-range"]).toBeUndefined();
     expect(conflicts.overlaps.transform).toEqual(["transform", "transform-rotate-x", "transform-rotate-y", "transform-rotate-z", "transform-skew", "transform-skew-x", "transform-skew-y"]);
     expect(conflicts.overlaps["rotate-x"]).toEqual(["transform-rotate-x"]);
     expect(conflicts.overlaps["rotate-y"]).toEqual(["transform-rotate-y"]);
@@ -525,11 +525,11 @@ describe("pre-bound cn (preset-standard/merge)", () => {
     expect(cn("{p:4;m:2}@hover", "p:8@hover")).toBe("m:2@hover p:8@hover");
   });
 
-  it("models the current animation shorthand timeline and range resets", () => {
+  it("models animation shorthand resets for timeline and range longhands", () => {
     expect(cn("animation-timeline:[view()]", "animation:fade-in")).toBe("animation:fade-in");
-    expect(cn("animation-range:[entry]", "animation:fade-in")).toBe("animation:fade-in");
+    expect(cn("animation-range-start:[entry]", "animation:fade-in")).toBe("animation:fade-in");
     expect(cn("animation:fade-in", "animation-timeline:[view()]")).toBe("animation:fade-in animation-timeline:[view()]");
-    expect(cn("animation:fade-in", "animation-range:[entry]")).toBe("animation:fade-in animation-range:[entry]");
+    expect(cn("animation:fade-in", "animation-range-start:[entry]")).toBe("animation:fade-in animation-range-start:[entry]");
   });
 
   it("keeps transform-function components composable while raw transform remains last-token-wins", () => {

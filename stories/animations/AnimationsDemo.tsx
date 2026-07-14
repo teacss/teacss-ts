@@ -3,7 +3,7 @@ import { LabeledSample } from "../_shared/DemoPrimitives";
 import { motionTimingThemeValues } from "../_shared/motionTiming";
 import { type AnimationDemoRow, type AnimationExampleGroup, AnimationReplayGroup, AnimationStoryCanvas, animationGlobalKeywordRows, animationReferenceRow, animationRows, animationSampleReplayKey } from "./animationGuidance";
 
-export { AnimationRangeDemo, AnimationRangeEndDemo, AnimationRangeStartDemo, AnimationTimelineDemo } from "./AnimationAuthoredDemo";
+export { AnimationRangeEndDemo, AnimationRangeStartDemo, AnimationTimelineDemo } from "./AnimationAuthoredDemo";
 
 const animationStageClassName = "d:grid place-items:center min-h:[92px] min-w:[132px] outline outline-width:1 outline-color:[color-mix(in_oklab,currentColor_13%,transparent)] bg-color:[color-mix(in_oklab,currentColor_3%,transparent)] overflow:hidden";
 const animationBoxClassName = "d:grid place-items:center w:[56px] h:[56px] text-color:white bg-color:teal-700 radius:2x font-family:mono font-size:[12px] font-weight:7x animation-play:paused!@motion-reduce";

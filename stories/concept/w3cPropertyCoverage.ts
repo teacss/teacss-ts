@@ -7199,12 +7199,10 @@ const rawW3cPropertyCoverageGroups = [
       {
         "property": "animation-range",
         "url": "https://www.w3.org/TR/scroll-animations-1/#propdef-animation-range",
-        "teacss": "supported",
+        "teacss": "unsupported",
         "w3cStatus": "WD",
-        "syntax": [
-          "animation-range:"
-        ],
-        "note": "Supported because `animation-range` is a focused motion and timeline control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `animation-range:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It belongs to the motion vocabulary authors compose deliberately, where a named atomic class is easier to audit than a bundled animation preset. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "syntax": [],
+        "note": "Not provided because `animation-range` combines independently addressable start and end boundaries. Use `animation-range-start:` and `animation-range-end:` so each token maps predictably to one timeline endpoint without resetting the other."
       },
       {
         "property": "animation-range-end",

@@ -145,8 +145,8 @@ describe("gen-vocab script", () => {
     expect(tables.transitions.transition.map((row) => row.class)).toEqual(["transition", "transition:none", "transition:all", "transition:colors", "transition:opacity", "transition:shadow", "transition:transform"]);
   });
 
-  it("includes current animation range names and dynamic animation forms", () => {
-    expect(tables.animations["animation-range"].some((row) => row.class === "animation-range:scroll")).toEqual(true);
+  it("keeps animation range endpoints and dynamic animation forms", () => {
+    expect(tables.animations["animation-range"]).toEqual(undefined);
     expect(tables.animations["animation-range-start"].some((row) => row.class === "animation-range-start:scroll")).toEqual(true);
     expect(tables.animations["animation-range-end"].some((row) => row.class === "animation-range-end:scroll")).toEqual(true);
     expect(tables.animations["animation-name"].some((row) => row.class === "animation-name:custom-animation")).toEqual(true);

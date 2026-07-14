@@ -79,7 +79,7 @@ The existing `animation:` implementation already provides complete shorthand esc
 
 #### Rejected Whitelist Item: `animation-range:`
 
-`animation-range:` is not retained. Its start and end are independently addressable timeline state, so the public surface keeps `animation-range-start:` and `animation-range-end:` instead of allowing one shorthand token to reset both endpoints. The current shorthand remains implemented only until the shorthand migration is applied repository-wide.
+`animation-range:` is not retained. Its start and end are independently addressable timeline state, so the public surface keeps `animation-range-start:` and `animation-range-end:` instead of allowing one shorthand token to reset both endpoints. The shorthand has been removed from the standard preset, generated vocabulary, and Storybook; existing complete ranges must be split into the two endpoint utilities.
 
 ## Minimal Language Surface
 

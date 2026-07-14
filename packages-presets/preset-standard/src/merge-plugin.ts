@@ -891,19 +891,11 @@ function isAnimationRangeEndpoint(components: string[]): boolean {
   return components.length === 2 && components[0] !== "normal" && animationRangeNames.has(components[0]) && isCssLengthPercentageValue(components[1]);
 }
 
-function isAnimationRangeShorthandItem(value: string): boolean {
-  const components = splitTopLevelWhitespace(value);
-  if (components.length < 1 || components.length > 4) return false;
-  if (isAnimationRangeEndpoint(components)) return true;
-  return components.slice(1).some((_, index) => isAnimationRangeEndpoint(components.slice(0, index + 1)) && isAnimationRangeEndpoint(components.slice(index + 1)));
-}
-
-function isClearlyInvalidAnimationRange(value: string, shorthand: boolean): boolean {
+function isClearlyInvalidAnimationRangeEndpoint(value: string): boolean {
   if (globalKeywords.has(value) || isCssVariableToken(value)) return false;
   const arbitrary = decodeArbitraryValue(value);
   const items = splitTopLevelCommas(arbitrary ?? value);
-  if (items.length === 0) return true;
-  return shorthand ? items.some((item) => !isAnimationRangeShorthandItem(item)) : items.some((item) => !isAnimationRangeEndpoint(splitTopLevelWhitespace(item)));
+  return items.length === 0 || items.some((item) => !isAnimationRangeEndpoint(splitTopLevelWhitespace(item)));
 }
 
 function isValidCustomIdent(value: string): boolean {
@@ -1258,8 +1250,7 @@ function isClearlyInvalidReviewedToken(token: MergerTokenView): boolean {
   if (token.prefix === "animation-play") return isClearlyInvalidKeywordList(value, animationPlayValues);
   if (token.prefix === "animation-composition") return isClearlyInvalidKeywordList(value, animationCompositionValues);
   if (token.prefix === "animation-timeline") return isClearlyInvalidAnimationTimeline(value);
-  if (token.prefix === "animation-range") return isClearlyInvalidAnimationRange(value, true);
-  if (token.prefix === "animation-range-start" || token.prefix === "animation-range-end") return isClearlyInvalidAnimationRange(value, false);
+  if (token.prefix === "animation-range-start" || token.prefix === "animation-range-end") return isClearlyInvalidAnimationRangeEndpoint(value);
   if (token.prefix === "animation-name") return isClearlyInvalidAnimationName(value);
   if (token.prefix === "view-transition-name" || token.prefix === "view-transition-group") return isClearlyInvalidSingleCustomIdent(value);
   if (token.prefix === "view-transition-class") return isClearlyInvalidCustomIdentSequence(value);

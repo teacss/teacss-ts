@@ -6166,21 +6166,6 @@ Group order:
 | `animation-timeline:revert` | `animation-timeline:revert;` |
 | … | Storybook 展示剩余 2 条生成示例 |
 
-### animation-range
-
-| 名称 | 结果 |
-|---|---|
-| `animation-range:normal` | `animation-range:normal;` |
-| `animation-range:cover` | `animation-range:cover;` |
-| `animation-range:contain` | `animation-range:contain;` |
-| `animation-range:entry` | `animation-range:entry;` |
-| `animation-range:exit` | `animation-range:exit;` |
-| `animation-range:entry-crossing` | `animation-range:entry-crossing;` |
-| `animation-range:exit-crossing` | `animation-range:exit-crossing;` |
-| `animation-range:scroll` | `animation-range:scroll;` |
-| `animation-range:10%` | `animation-range:10%;` |
-| … | Storybook 展示剩余 7 条生成示例 |
-
 ### animation-range-start
 
 | 名称 | 结果 |
