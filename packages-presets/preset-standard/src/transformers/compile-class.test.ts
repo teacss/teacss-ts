@@ -9,13 +9,13 @@ const makeGen = () => createGenerator({ presets: [presetStandard()] });
 type Shortcut = [string, string, { layer?: string }?];
 
 /** Run the transformer over `code`; returns the rewritten source + the side effects. */
-async function run(code: string, options?: CompileClassOptions, shared?: { generator: TeacssGenerator; tokens: Set<string> }) {
+async function run(code: string, options?: CompileClassOptions, shared?: { generator: TeacssGenerator; tokens: Set<string>; transformer?: ReturnType<typeof transformerCompileClass>; id?: string }) {
   const generator = shared?.generator ?? (await makeGen());
   const tokens = shared?.tokens ?? new Set<string>();
   const s = new MagicString(code);
   let invalidated = false;
   const ctx = { generator, tokens, invalidate: () => (invalidated = true) } as unknown as TeacssPluginContext;
-  await transformerCompileClass(options).transform(s, "input.tsx", ctx);
+  await (shared?.transformer ?? transformerCompileClass(options)).transform(s, shared?.id ?? "input.tsx", ctx);
   return { out: s.toString(), shortcuts: generator.config.shortcuts as Shortcut[], tokens, invalidated, generator };
 }
 
@@ -164,15 +164,111 @@ describe("transformerCompileClass — variant groups", () => {
   });
 });
 
-describe("transformerCompileClass — shared state across files", () => {
-  it("reuses one transformer's `compiledClass` set; an explicit name re-registered with the same body is fine", async () => {
+describe("transformerCompileClass — module ownership", () => {
+  it("does not append a duplicate shortcut when the same module is transformed again", async () => {
     const generator = await makeGen();
     const tokens = new Set<string>();
-    const a = await run('<div class=":css-card: d:flex p:4">', {}, { generator, tokens });
-    // Same name + same body in a second pass on the same generator/tokens — no throw.
-    const b = await run('<div class=":css-card: d:flex p:4">', {}, { generator, tokens });
-    expect(a.out).toBe('<div class="css-card">');
-    expect(b.out).toBe('<div class="css-card">');
+    const transformer = transformerCompileClass();
+
+    await run('<div class=":css-card: d:flex">', undefined, { generator, tokens, transformer, id: "/src/card.tsx" });
+    const repeated = await run('<div class=":css-card: d:flex">', undefined, { generator, tokens, transformer, id: "/src/card.tsx" });
+
+    expect(repeated.shortcuts.filter(([name]) => name === "css-card")).toEqual([["css-card", "d:flex"]]);
+  });
+
+  it("replaces a named shortcut when its owning module changes the body", async () => {
+    const generator = await makeGen();
+    const tokens = new Set<string>();
+    const transformer = transformerCompileClass();
+
+    await run('<div class=":css-card: d:flex">', undefined, { generator, tokens, transformer, id: "/src/card.tsx" });
+    const updated = await run('<div class=":css-card: d:grid">', undefined, { generator, tokens, transformer, id: "/src/card.tsx" });
+
+    expect(updated.out).toEqual('<div class="css-card">');
+    expect(updated.shortcuts.filter(([name]) => name === "css-card")).toEqual([["css-card", "d:grid"]]);
+  });
+
+  it("removes a shortcut when its owning module no longer compiles the class", async () => {
+    const generator = await makeGen();
+    const tokens = new Set<string>();
+    const transformer = transformerCompileClass();
+
+    await run('<div class=":css-card: d:flex">', undefined, { generator, tokens, transformer, id: "/src/card.tsx" });
+    const updated = await run("<div></div>", undefined, { generator, tokens, transformer, id: "/src/card.tsx" });
+
+    expect(updated.shortcuts.filter(([name]) => name === "css-card")).toEqual([]);
+  });
+
+  it("removes a shortcut when its owning module is deleted", async () => {
+    const generator = await makeGen();
+    const tokens = new Set<string>();
+    const transformer = transformerCompileClass();
+    const ctx = { generator, tokens, invalidate() {} } as unknown as TeacssPluginContext;
+
+    await run('<div class=":css-card: d:flex">', undefined, { generator, tokens, transformer, id: "/src/card.tsx" });
+    await transformer.onModuleRemoved?.("/src/card.tsx", ctx);
+
+    expect((generator.config.shortcuts as Shortcut[]).filter(([name]) => name === "css-card")).toEqual([]);
+  });
+
+  it("does not let a slower stale transform overwrite the latest module body", async () => {
+    let markStarted = () => {};
+    let release = () => {};
+    const started = new Promise<void>((resolve) => {
+      markStarted = resolve;
+    });
+    const pending = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    const generator = await makeGen();
+    const parseToken = generator.parseToken.bind(generator);
+    generator.parseToken = async (raw, alias) => {
+      if (raw === "d:flex") {
+        markStarted();
+        await pending;
+      }
+      return parseToken(raw, alias);
+    };
+    const tokens = new Set<string>();
+    const transformer = transformerCompileClass();
+    const stale = run('<div class=":css-card: d:flex">', undefined, { generator, tokens, transformer, id: "/src/card.tsx" });
+    await started;
+
+    await run('<div class=":css-card: d:grid">', undefined, { generator, tokens, transformer, id: "/src/card.tsx" });
+    release();
+    const completed = await stale;
+
+    expect(completed.shortcuts.filter(([name]) => name === "css-card")).toEqual([["css-card", "d:grid"]]);
+  });
+
+  it("rejects the same named shortcut with different bodies in different modules", async () => {
+    const generator = await makeGen();
+    const tokens = new Set<string>();
+    const transformer = transformerCompileClass();
+
+    await run('<div class=":css-card: d:flex">', undefined, { generator, tokens, transformer, id: "/src/card.tsx" });
+
+    await expect(run('<div class=":css-card: d:grid">', undefined, { generator, tokens, transformer, id: "/src/list.tsx" })).rejects.toThrow(/Duplicated compile class name "css-card"/);
+  });
+
+  it("rejects a compiled name that conflicts with a configured shortcut", async () => {
+    const generator = await createGenerator({ presets: [presetStandard()], shortcuts: [["css-card", "d:block"]] });
+    const tokens = new Set<string>();
+    const transformer = transformerCompileClass();
+
+    await expect(run('<div class=":css-card: d:flex">', undefined, { generator, tokens, transformer, id: "/src/card.tsx" })).rejects.toThrow(/Duplicated compile class name "css-card"/);
+  });
+
+  it("reuses an identical configured shortcut without taking ownership of it", async () => {
+    const generator = await createGenerator({ presets: [presetStandard()], shortcuts: [["css-card", "d:flex"]] });
+    const tokens = new Set<string>();
+    const transformer = transformerCompileClass();
+
+    const compiled = await run('<div class=":css-card: d:flex">', undefined, { generator, tokens, transformer, id: "/src/card.tsx" });
+    await run("<div></div>", undefined, { generator, tokens, transformer, id: "/src/card.tsx" });
+
+    expect(compiled.shortcuts.filter(([name]) => name === "css-card")).toEqual([["css-card", "d:flex"]]);
+    expect((generator.config.shortcuts as Shortcut[]).filter(([name]) => name === "css-card")).toEqual([["css-card", "d:flex"]]);
   });
 });
 

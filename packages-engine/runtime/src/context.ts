@@ -8,6 +8,7 @@ import { defaultPipelineExclude, defaultPipelineInclude } from "./defaults";
 import { deprecationCheck } from "./deprecation";
 
 export function createContext<Config extends UserConfig<any> = UserConfig<any>>(configOrPath?: Config | string, defaults: UserConfigDefaults = {}, extraConfigSources: LoadConfigSource[] = [], resolveConfigResult: (config: LoadConfigResult<Config>) => void = () => {}): TeacssPluginContext<Config> {
+  let context: TeacssPluginContext<Config>;
   let root = process.cwd();
   let rawConfig = {} as Config;
   let configFileList: string[] = [];
@@ -144,6 +145,7 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
           rebuildTokens();
           invalidate();
         }
+        for (const transformer of generator.config.transformers ?? []) await transformer.onModuleRemoved?.(id, context);
         return;
       }
 
@@ -206,7 +208,7 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
     return regexes;
   }
 
-  return {
+  context = {
     get ready() {
       return ready;
     },
@@ -237,4 +239,5 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
     getConfigFileList: () => configFileList,
     getVMPRegexes,
   };
+  return context;
 }

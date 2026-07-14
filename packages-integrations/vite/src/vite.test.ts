@@ -67,18 +67,21 @@ it("removes tokens when a served module no longer contains them", async () => {
 it("removes tokens when a served module is deleted", async () => {
   const plugins = pluginTeacss({ presets: [presetStandard()] });
   const main = plugins[0] as any;
+  const ctx = (plugins[1] as any).api.getContext();
   const id = join(root, "deleted.tsx");
 
   await main.configResolved({ command: "serve", root: root });
 
   const resolved = await main.resolveId("virtual:teacss.css");
-  await main.transform('<div class="p:4"></div>', id);
+  await main.transform('<div class=":css-card: d:flex"></div>', id);
   await main.transform('<div class="m:2"></div>', `${id}?vue&type=template`);
+  expect(ctx.generator.config.shortcuts.some(([name]: [string]) => name === "css-card")).toEqual(true);
   await main.watchChange(id, { event: "delete" });
 
   const css = await main.load(resolved);
-  expect(css.includes(".p\\:4")).toEqual(false);
+  expect(css.includes(".css-card")).toEqual(false);
   expect(css.includes(".m\\:2")).toEqual(false);
+  expect(ctx.generator.config.shortcuts.some(([name]: [string]) => name === "css-card")).toEqual(false);
 });
 
 it("removes tokens when a served module becomes ignored", async () => {

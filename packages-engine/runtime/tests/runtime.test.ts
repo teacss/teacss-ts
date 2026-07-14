@@ -121,6 +121,27 @@ describe("defaults", () => {
     expect(ctx.modules.has("app.tsx")).toEqual(false);
   });
 
+  it("notifies stateful transformers when a tracked module is deleted", async () => {
+    const removed: string[] = [];
+    const ctx = createContext({
+      transformers: [
+        {
+          name: "stateful",
+          transform() {},
+          onModuleRemoved(id) {
+            removed.push(id);
+          },
+        },
+      ],
+    });
+    await ctx.ready;
+    await ctx.extract("old-token", "app.tsx");
+
+    await ctx.extract("", "app.tsx");
+
+    expect(removed).toEqual(["app.tsx"]);
+  });
+
   it("removes tracked modules excluded by a reloaded pipeline filter", async () => {
     const config = { content: { pipeline: { include: [/app\.tsx$/] } } };
     const ctx = createContext(config);

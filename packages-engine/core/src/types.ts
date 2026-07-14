@@ -838,6 +838,10 @@ export interface SourceCodeTransformer {
    * The transform function
    */
   transform: (code: MagicStringLike, id: string, ctx: TeacssPluginContext) => Awaitable<{ highlightAnnotations?: HighlightAnnotation[] } | void>;
+  /**
+   * Release state owned by a module after the integration removes it.
+   */
+  onModuleRemoved?: (id: string, ctx: TeacssPluginContext) => Awaitable<void>;
 }
 
 export interface ContentOptions {
