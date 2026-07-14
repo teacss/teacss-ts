@@ -220,12 +220,12 @@ function shadowRule(scaleKey: "shadow" | "insetShadow" | "textShadow", property:
     // CSS-wide keywords keep one stable meaning even if a custom theme declares a colliding key.
     if (h.global(value) != null) return [{ [property]: value }, ...properties];
     // `shadow:<key>/<NN>` — themed size + opacity modifier: applies TeaCSS opacity mixing to the theme step's default color.
-    const opacity = value.match(/^(.+)\/(.+)$/);
-    if (opacity && !isValidOpacityModifier(opacity[2])) return;
-    if (opacity && scale?.[opacity[1]]) {
-      const layers = scale[opacity[1]];
+    const [shadowKey, opacity] = splitOpacity(value);
+    if (opacity != null && !isValidOpacityModifier(opacity)) return;
+    if (opacity != null && scale?.[shadowKey]) {
+      const layers = scale[shadowKey];
       const themed = themedShadowValue(layers, colorVar);
-      return [{ ...shadowDeclaration(property, layerVar, themed), [colorVar]: themedShadowOpacityColor(layers, opacity[2]) }, ...properties];
+      return [{ ...shadowDeclaration(property, layerVar, themed), [colorVar]: themedShadowOpacityColor(layers, opacity) }, ...properties];
     }
 
     if (scale?.[value]) return [shadowDeclaration(property, layerVar, themedShadowValue(scale[value], colorVar)), ...properties];

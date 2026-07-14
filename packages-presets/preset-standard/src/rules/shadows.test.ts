@@ -29,6 +29,7 @@ describe("shadow: (outer-shadow value prefix) — themed key resolves locally so
   assertRule("shadow:1x/20", `.shadow\\:1x\\/20{--T-shadow:${SHADOW_1X};${BOX}--T-shadow-color:color-mix(in oklab, #000 20%, transparent);}`);
   assertRule("shadow:2x/50", `.shadow\\:2x\\/50{--T-shadow:${SHADOW_2X};${BOX}--T-shadow-color:color-mix(in oklab, #000 50%, transparent);}`);
   assertRule("shadow:[0_1px_2px_red]", `.shadow\\:\\[0_1px_2px_red\\]{--T-shadow:0 1px 2px red;${BOX}}`);
+  assertRule("shadow:[0_8px_18px_rgb(15_23_42_/_0.16)]", `.shadow\\:\\[0_8px_18px_rgb\\(15_23_42_\\/_0\\.16\\)\\]{--T-shadow:0 8px 18px rgb(15 23 42 / 0.16);${BOX}}`);
   assertRule("shadow:[--shadow()]", `.shadow\\:\\[--shadow\\(\\)\\]{--T-shadow:--shadow();${BOX}}`);
   assertRule("shadow:$x", `.shadow\\:\\$x{--T-shadow:var(--x);${BOX}}`);
   assertRule("shadow:inherit", ".shadow\\:inherit{box-shadow:inherit;}");
