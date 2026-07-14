@@ -413,4 +413,29 @@ describe("gen-vocab script", () => {
       rmSync(tempDir, { recursive: true, force: true });
     }
   });
+
+  it("rejects conflicting token-level support metadata", () => {
+    const root = fileURLToPath(new URL("..", import.meta.url));
+    const tempDir = mkdtempSync(join(root, "scripts/.tmp-gen-vocab-"));
+    const tempScript = join(tempDir, "gen-vocab-token-metadata.mjs");
+    const categoriesUrl = pathToFileURL(join(root, "stories/_vocab/categories.ts")).href;
+    const declsUrl = pathToFileURL(join(root, "stories/_vocab/declsOf.ts")).href;
+    const source = readFileSync(join(root, "scripts/gen-vocab.mjs"), "utf8")
+      .replace('from "../stories/_vocab/categories.ts"', `from "${categoriesUrl}"`)
+      .replace('from "../stories/_vocab/declsOf.ts"', `from "${declsUrl}"`)
+      .replace(
+        'const OUT = "stories/_vocab/tables.generated.json";',
+        'for (const category of Object.keys(categories)) delete categories[category];\ncategories.invalid = [\n  { property: "width", prefixes: ["w"], values: ["1/2"], tokenTiers: { "w:1/2": "advanced" } },\n  { property: "width", prefixes: ["w"], values: ["1/2"], tokenTiers: { "w:1/2": "experimental" } },\n];\n\nconst OUT = "stories/_vocab/tables.generated.json";',
+      );
+    writeFileSync(tempScript, source);
+
+    try {
+      const result = spawnSync("bun", [tempScript, "--check"], { cwd: root, encoding: "utf8" });
+
+      expect(result.status).toEqual(1);
+      expect(`${result.stdout}${result.stderr}`.includes("invalid/width declares conflicting tiers for w:1/2: advanced, experimental")).toEqual(true);
+    } finally {
+      rmSync(tempDir, { recursive: true, force: true });
+    }
+  });
 });

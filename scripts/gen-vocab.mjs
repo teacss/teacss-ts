@@ -49,8 +49,16 @@ for (const [category, groups] of Object.entries(categories)) {
     if (group.kind != null) pageState.declaredKinds.add(group.kind);
     if (group.browserGate != null) pageState.browserGates.add(group.browserGate);
     for (const alias of group.aliases ?? []) pageState.aliases.add(alias);
-    for (const [token, tier] of Object.entries(group.tokenTiers ?? {})) pageState.tokenTiers.set(token, tier);
-    for (const [token, browserGate] of Object.entries(group.tokenBrowserGates ?? {})) pageState.tokenBrowserGates.set(token, browserGate);
+    for (const [token, tier] of Object.entries(group.tokenTiers ?? {})) {
+      const previous = pageState.tokenTiers.get(token);
+      if (previous != null && previous !== tier) manifestErrors.push(`${category}/${group.property} declares conflicting tiers for ${token}: ${previous}, ${tier}`);
+      else pageState.tokenTiers.set(token, tier);
+    }
+    for (const [token, browserGate] of Object.entries(group.tokenBrowserGates ?? {})) {
+      const previous = pageState.tokenBrowserGates.get(token);
+      if (previous != null && previous !== browserGate) manifestErrors.push(`${category}/${group.property} declares conflicting browser gates for ${token}`);
+      else pageState.tokenBrowserGates.set(token, browserGate);
+    }
     const aliases = new Set(group.aliases ?? []);
     const prefixes = group.bare ? [""] : group.prefixes;
     for (const prefix of prefixes) {
