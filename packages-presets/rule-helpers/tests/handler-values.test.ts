@@ -21,6 +21,7 @@ describe("value handler", () => {
     expect(h.bracket("[]]")).toEqual(undefined);
     expect(h.bracket("[]][[]]]]")).toEqual(undefined);
     expect(h.bracket("[[][[[]]]]")).toEqual("[][[[]]]");
+    expect(h.bracket('["]"]')).toEqual('"]"');
   });
 
   it("bracket underscore", () => {

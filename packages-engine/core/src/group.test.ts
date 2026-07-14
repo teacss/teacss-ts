@@ -26,6 +26,10 @@ describe("expandGroups (#24)", () => {
     expect(expandGroups("{content:[a;b];c:white}")).toBe("content:[a;b] c:white");
   });
 
+  test("quoted delimiters inside [] do not terminate or split a group", () => {
+    expect(expandGroups('{content:["]};"];p:4}@hover')).toEqual('content:["]};"]@hover p:4@hover');
+  });
+
   test("`}` and `@` inside () do not terminate the group early", () => {
     expect(expandGroups("{w:calc(100%-1rem);p:4}@md")).toBe("w:calc(100%-1rem)@md p:4@md");
   });

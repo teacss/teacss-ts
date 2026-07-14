@@ -28,6 +28,10 @@ describe("expandUnderscores", () => {
     // so keeping `_` literal inside () is consistent and unambiguous.
     expect(expandUnderscores("calc(var(--a_b)_+_1px)")).toBe("calc(var(--a_b)_+_1px)");
   });
+
+  test("parentheses inside quoted strings do not shield underscores", () => {
+    expect(expandUnderscores('"a(_b"')).toEqual('"a( b"');
+  });
 });
 
 describe("spaceCalcOperators", () => {

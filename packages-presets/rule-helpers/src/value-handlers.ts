@@ -201,16 +201,7 @@ function bracketWithType(str: string, requiredType?: string) {
 
     if (isBareDashedIdentifier(base)) base = `var(${base})`;
 
-    let curly = 0;
-    for (const i of base) {
-      if (i === "[") {
-        curly += 1;
-      } else if (i === "]") {
-        curly -= 1;
-        if (curly < 0) return;
-      }
-    }
-    if (curly) return;
+    if (!hasBalancedSquareBrackets(base)) return;
 
     switch (hintedType) {
       case "string":
@@ -239,6 +230,40 @@ function bracketWithType(str: string, requiredType?: string) {
           .replace(/--calc/g, () => vars.shift()!);
       });
   }
+}
+
+function hasBalancedSquareBrackets(value: string): boolean {
+  let depth = 0;
+  let quote: string | undefined;
+  let quoteStart = -1;
+  for (let i = 0; i < value.length; i++) {
+    const ch = value[i];
+    if (quote) {
+      if (ch === "\\") i++;
+      else if (ch === quote) {
+        quote = undefined;
+        quoteStart = -1;
+      }
+      continue;
+    }
+    if (ch === '"' || ch === "'") {
+      quote = ch;
+      quoteStart = i;
+    } else if (ch === "\\") i++;
+    else if (ch === "[") depth++;
+    else if (ch === "]" && --depth < 0) return false;
+  }
+
+  // Preserve the old brackets-only behavior for malformed, unterminated strings:
+  // replay that one trailing region instead of rejecting unrelated `quoted:` data.
+  if (quoteStart >= 0) {
+    for (let i = quoteStart + 1; i < value.length; i++) {
+      if (value[i] === "\\") i++;
+      else if (value[i] === "[") depth++;
+      else if (value[i] === "]" && --depth < 0) return false;
+    }
+  }
+  return depth === 0;
 }
 
 function isBareDashedIdentifier(value: string): boolean {

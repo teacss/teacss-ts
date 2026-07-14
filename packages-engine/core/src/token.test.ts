@@ -48,6 +48,21 @@ describe("parseClassToken — literal regions are not split", () => {
     expect(t.value).toBe('[""]');
     expect(t.conditions).toEqual([">li::after"]);
   });
+
+  test("quoted closing brackets do not expose condition operators", () => {
+    const t = parseClassToken('content:["]@literal"]@hover');
+
+    expect(t.body).toEqual('content:["]@literal"]');
+    expect(t.value).toEqual('["]@literal"]');
+    expect(t.conditions).toEqual(["hover"]);
+  });
+
+  test("escaped closing brackets do not expose condition operators", () => {
+    const t = parseClassToken("content:[a\\]@literal]@hover");
+
+    expect(t.body).toEqual("content:[a\\]@literal]");
+    expect(t.conditions).toEqual(["hover"]);
+  });
 });
 
 describe("parseClassToken — important", () => {

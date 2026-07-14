@@ -40,16 +40,6 @@ export interface ParsedClassToken {
   conditions: string[];
 }
 
-/** A character that opens a literal region (`(` or `[`). */
-function isOpen(ch: string): boolean {
-  return ch === "(" || ch === "[";
-}
-
-/** A character that closes a literal region (`)` or `]`). */
-function isClose(ch: string): boolean {
-  return ch === ")" || ch === "]";
-}
-
 /**
  * Parse a single class token into its structural parts.
  *
@@ -60,18 +50,32 @@ function isClose(ch: string): boolean {
 export function parseClassToken(raw: string): ParsedClassToken {
   // Single left-to-right scan tracking literal-region depth, recording the first
   // depth-0 `:` (declaration split) and every depth-0 `@` (condition boundaries).
-  let depth = 0;
+  const closers: string[] = [];
+  let quote: string | undefined;
   let firstColon = -1;
   let firstAt = -1;
   const atPositions: number[] = [];
 
   for (let i = 0; i < raw.length; i++) {
     const ch = raw[i];
-    if (isOpen(ch)) {
-      depth++;
-    } else if (isClose(ch)) {
-      if (depth > 0) depth--;
-    } else if (depth === 0) {
+    if (quote) {
+      if (ch === "\\") i++;
+      else if (ch === quote) quote = undefined;
+      continue;
+    }
+    if (closers.length > 0 && (ch === '"' || ch === "'")) {
+      quote = ch;
+      continue;
+    }
+    if (closers.length > 0 && ch === "\\") {
+      i++;
+      continue;
+    }
+    if (ch === "(" || ch === "[") {
+      closers.push(ch === "(" ? ")" : "]");
+    } else if (ch === closers.at(-1)) {
+      closers.pop();
+    } else if (closers.length === 0) {
       if (ch === "@") {
         if (firstAt === -1) firstAt = i;
         atPositions.push(i);

@@ -14,21 +14,45 @@
  * verbatim, so this is safe to run over whole source strings.
  */
 
+interface LiteralState {
+  closers: string[];
+  quote?: string;
+}
+
+/** Consume a delimiter/string character that is protected inside `()` / `[]`. */
+function consumeLiteral(code: string, index: number, state: LiteralState): number | undefined {
+  const ch = code[index];
+  if (state.quote) {
+    if (ch === "\\") return index + 1;
+    if (ch === state.quote) state.quote = undefined;
+    return index;
+  }
+  if (state.closers.length > 0 && (ch === '"' || ch === "'")) {
+    state.quote = ch;
+    return index;
+  }
+  if (state.closers.length > 0 && ch === "\\") return index + 1;
+  if (ch === "(" || ch === "[") {
+    state.closers.push(ch === "(" ? ")" : "]");
+    return index;
+  }
+  if (ch === state.closers.at(-1)) {
+    state.closers.pop();
+    return index;
+  }
+}
+
 /** Find the matching `}` for a `{` at `open`, respecting `()`/`[]` literal regions. */
 function findGroupEnd(code: string, open: number): number {
-  let paren = 0;
-  let bracket = 0;
+  const state: LiteralState = { closers: [] };
   for (let i = open + 1; i < code.length; i++) {
     const ch = code[i];
-    if (ch === "(") paren++;
-    else if (ch === ")") {
-      if (paren > 0) paren--;
-    } else if (ch === "[") bracket++;
-    else if (ch === "]") {
-      if (bracket > 0) bracket--;
-    } else if (ch === "}" && paren === 0 && bracket === 0) {
-      return i;
+    const consumed = consumeLiteral(code, i, state);
+    if (consumed !== undefined) {
+      i = consumed;
+      continue;
     }
+    if (ch === "}" && state.closers.length === 0) return i;
   }
   return -1;
 }
@@ -36,20 +60,16 @@ function findGroupEnd(code: string, open: number): number {
 /** Read the `@cond` run that immediately follows the group's `}` (up to whitespace). */
 function readTrailingConditions(code: string, from: number): { conds: string; end: number } {
   if (code[from] !== "@") return { conds: "", end: from };
-  let paren = 0;
-  let bracket = 0;
+  const state: LiteralState = { closers: [] };
   let i = from;
   for (; i < code.length; i++) {
     const ch = code[i];
-    if (ch === "(") paren++;
-    else if (ch === ")") {
-      if (paren > 0) paren--;
-    } else if (ch === "[") bracket++;
-    else if (ch === "]") {
-      if (bracket > 0) bracket--;
-    } else if (/\s/.test(ch) && paren === 0 && bracket === 0) {
-      break;
+    const consumed = consumeLiteral(code, i, state);
+    if (consumed !== undefined) {
+      i = consumed;
+      continue;
     }
+    if (/\s/.test(ch) && state.closers.length === 0) break;
   }
   return { conds: code.slice(from, i), end: i };
 }
@@ -57,18 +77,16 @@ function readTrailingConditions(code: string, from: number): { conds: string; en
 /** Split the group body on depth-0 `;` (literal regions protected). */
 function splitDeclarations(body: string): string[] {
   const out: string[] = [];
-  let paren = 0;
-  let bracket = 0;
+  const state: LiteralState = { closers: [] };
   let start = 0;
   for (let i = 0; i < body.length; i++) {
     const ch = body[i];
-    if (ch === "(") paren++;
-    else if (ch === ")") {
-      if (paren > 0) paren--;
-    } else if (ch === "[") bracket++;
-    else if (ch === "]") {
-      if (bracket > 0) bracket--;
-    } else if (ch === ";" && paren === 0 && bracket === 0) {
+    const consumed = consumeLiteral(body, i, state);
+    if (consumed !== undefined) {
+      i = consumed;
+      continue;
+    }
+    if (ch === ";" && state.closers.length === 0) {
       out.push(body.slice(start, i));
       start = i + 1;
     }

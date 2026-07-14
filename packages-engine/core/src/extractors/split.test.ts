@@ -56,6 +56,10 @@ describe("splitCode — bracket regions survive the split", () => {
     expect(tokens('content:["hi"] p:4')).toEqual(expect.arrayContaining(['content:["hi"]', "p:4"]));
   });
 
+  it("keeps closing brackets and condition operators inside quoted arbitrary strings", () => {
+    expect(tokens('content:["]@literal"]@hover flex')).toEqual(['content:["]@literal"]@hover', "flex"]);
+  });
+
   it("keeps a `_`-spaced value whole", () => {
     expect(tokens("m:[1rem_2rem] flex")).toEqual(expect.arrayContaining(["m:[1rem_2rem]", "flex"]));
   });

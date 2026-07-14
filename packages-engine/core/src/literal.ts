@@ -26,11 +26,26 @@
 export function expandUnderscores(content: string): string {
   let out = "";
   let parenDepth = 0;
+  let quote: string | undefined;
   for (let i = 0; i < content.length; i++) {
     const ch = content[i];
     if (ch === "\\" && content[i + 1] === "_") {
       out += "_"; // escaped underscore → literal
       i++;
+      continue;
+    }
+    if (quote) {
+      if (ch === "\\" && i + 1 < content.length) {
+        out += ch + content[++i];
+      } else {
+        if (ch === quote) quote = undefined;
+        out += ch === "_" && parenDepth === 0 ? " " : ch;
+      }
+      continue;
+    }
+    if (ch === '"' || ch === "'") {
+      quote = ch;
+      out += ch;
       continue;
     }
     if (ch === "(") {
