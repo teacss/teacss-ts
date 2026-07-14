@@ -366,6 +366,8 @@ describe("remaining live layout demos", () => {
     expect(positionHtml.includes(" style=")).toEqual(false);
     expect(positionHtml.includes("object-position:[25%_75%]")).toEqual(true);
     expect(ratioHtml.includes("aspect-ratio:square")).toEqual(true);
+    expect(ratioHtml.includes("aspect-ratio:16/9")).toEqual(true);
+    expect(ratioHtml.includes("160 × 90")).toEqual(true);
     expect(ratioHtml.includes("aspect-ratio:[auto_16/9]")).toEqual(true);
     expect(ratioHtml.includes('data-aspect-ratio-natural-source="240x120"')).toEqual(true);
     expect(ratioHtml.includes(" style=")).toEqual(false);

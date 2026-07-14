@@ -1224,6 +1224,11 @@ export function AspectRatioDemo() {
         <LabeledSample label="aspect-ratio:square">
           <div className={`aspect-ratio:square ${boxClassName} w:[96px] d:grid place-items:center`}>1:1</div>
         </LabeledSample>
+        <LabeledSample label="aspect-ratio:16/9">
+          <div className={`aspect-ratio:16/9 ${boxClassName} box-sizing:border-box w:[160px] max-w:full d:grid place-items:center`} data-aspect-ratio-example="16/9">
+            160 × 90
+          </div>
+        </LabeledSample>
         <LabeledSample label="aspect-ratio:video">
           <div className={`aspect-ratio:video ${boxClassName} w:[128px] d:grid place-items:center`}>16:9</div>
         </LabeledSample>
