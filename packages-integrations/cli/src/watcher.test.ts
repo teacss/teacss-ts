@@ -1,5 +1,5 @@
 import { expect, it, spyOn } from "bun:test";
-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { consola } from "consola";
@@ -95,6 +95,37 @@ it("retransforms the latest source in watch mode", async () => {
       writeFileSync(source, '<div class=":css: m:2"></div>\n');
       await waitFor(() => existsSync(output) && readFileSync(output, "utf8").includes("margin:"));
       expect(readFileSync(output, "utf8")).not.toContain("padding:");
+    } finally {
+      await watcher.close();
+    }
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+it("reloads a CSS configuration entry after it is deleted and recreated", async () => {
+  const base = join(import.meta.dir, ".tmp");
+  mkdirSync(base, { recursive: true });
+  const root = mkdtempSync(join(base, "config-recreate-"));
+  const source = join(root, "index.html");
+  const entry = join(root, "index.css");
+  const output = join(root, "tea.css");
+  writeFileSync(source, '<div class="bg-color:brand-500"></div>\n');
+  writeFileSync(entry, '@preset "@teacss/preset-standard";\n@custom { --color-brand-500: #111111; }\n@teacss;\n');
+
+  try {
+    await build({ cwd: root, patterns: ["index.html"], outFile: output, watch: true });
+    const watcher = await getWatcher();
+    try {
+      await waitFor(() => existsSync(output) && readFileSync(output, "utf8").includes("#111111"));
+
+      rmSync(entry);
+      await waitFor(() => existsSync(output) && !readFileSync(output, "utf8").includes("#111111"));
+
+      writeFileSync(entry, '@preset "@teacss/preset-standard";\n@custom { --color-brand-500: #222222; }\n@teacss;\n');
+      await waitFor(() => existsSync(output) && readFileSync(output, "utf8").includes("#222222"));
+
+      expect(readFileSync(output, "utf8").includes("#111111")).toEqual(false);
     } finally {
       await watcher.close();
     }

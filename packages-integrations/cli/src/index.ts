@@ -168,7 +168,10 @@ export async function build(_options: CliOptions) {
     const { ctx } = options;
     const watcher = await getWatcher(options);
     const sourceFiles = Array.from(fileCache.values()).flatMap((files: FileEntryItem[]) => files.map((f) => f.id));
-    const watchedFiles = resolveWatchFiles(options, sourceFiles, ctx.getConfigFileList());
+    // Retain previously seen config sources so a deleted entry is still
+    // recognized when the watcher reports its recreation.
+    const configSources = new Set(ctx.getConfigFileList().map(normalize));
+    const watchedFiles = resolveWatchFiles(options, sourceFiles, Array.from(configSources));
 
     watcher.add(watchedFiles);
     watcher.on("all", (type, file) => {
@@ -180,18 +183,19 @@ export async function build(_options: CliOptions) {
       if (type === "addDir" || type === "unlinkDir") return;
       if (isOutputFile(options.cwd, fileCache.keys(), absolutePath)) return;
 
-      if (ctx.getConfigFileList().map(normalize).includes(absolutePath)) {
+      if (configSources.has(absolutePath)) {
         await ctx.reloadConfig();
         const newOptions = await resolveOptions(_options, ctx.generator.config);
         Object.assign(options, newOptions);
         await parseEntries(options, fileCache);
 
-        const configSources = ctx.getConfigFileList().map(normalize);
+        const currentConfigSources = ctx.getConfigFileList().map(normalize);
+        for (const source of currentConfigSources) configSources.add(source);
         const sourceFiles = Array.from(fileCache.values()).flatMap((files: FileEntryItem[]) => files.map((f) => f.id));
-        watcher.add(resolveWatchFiles(options, sourceFiles, configSources));
+        watcher.add(resolveWatchFiles(options, sourceFiles, Array.from(configSources)));
 
         if (type === "change") consola.info(`${cyan(basename(file))} changed, setting new config`);
-        consola.info(`Watching for changes in ${[...options.entries.flatMap((i) => i.patterns), ...configSources].map(cyan).join(", ")}`);
+        consola.info(`Watching for changes in ${[...options.entries.flatMap((i) => i.patterns), ...currentConfigSources].map(cyan).join(", ")}`);
       } else {
         if (type === "change") {
           consola.log(`${green(type)} ${dim(file)}`);
