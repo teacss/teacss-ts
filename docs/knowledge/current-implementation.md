@@ -155,4 +155,4 @@ bun run test:rules
 bun run verify
 ```
 
-`bun run verify` 是 release-style 覆盖,包含 lint、typecheck、dependency-ordered build、packaging checks、example builds、`bun test` 和 `test:rules`。
+`bun run verify` 是 release-style 覆盖,包含 lint、typecheck、dependency-ordered build、packaging checks、example builds 和完整的根级测试。根级 Bun 测试发现已经包含 standard preset rules,因此不会再重复运行 `test:rules`。

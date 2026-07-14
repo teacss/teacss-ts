@@ -35,7 +35,7 @@
     "test": "node scripts/check-tests.mjs && bun run check:generated && bun run scripts/check-demo-classes.mjs && bun test",
     "test:rules": "bun test packages-presets/preset-standard",
     "typecheck": "bunx tsc -p tsconfig.json --noEmit",
-    "verify": "bun run lint:check && bun run typecheck && bun run build && bun run check:packaging && bun run check:examples && bun run test && bun run test:rules"
+    "verify": "bun run lint:check && bun run typecheck && bun run build && bun run check:packaging && bun run check:examples && bun run test"
   },
   "devDependencies": {
     "@biomejs/biome": "2.5.2",

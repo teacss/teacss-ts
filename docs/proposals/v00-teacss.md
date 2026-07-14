@@ -228,7 +228,7 @@ v0 is implemented and documented across:
 - Standard preset: canonical rule groups, generated vocabulary, and Storybook reference.
 - Reuse layer: `@apply`, shortcuts, the standard pre-bound `cn`, and standalone generic merging through `@teacss/merge`.
 - Editor intelligence: semantic tokens, hover, completion, document colors, and diagnostics.
-- Verification gate: `bun run verify` covers lint, typecheck, build, packaging, examples, tests, and rules.
+- Verification gate: `bun run verify` covers lint, typecheck, build, packaging, examples, and the full root test suite, including standard-preset rules.
 
 See [`current-implementation.md`](../knowledge/current-implementation.md) for the concrete implementation surface.
 
