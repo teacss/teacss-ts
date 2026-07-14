@@ -25,13 +25,12 @@ const backdropStageClassName = "position:relative w:[180px] h:[92px] overflow:hi
 const backdropPanelClassName = "position:absolute i:[14px] d:grid place-items:center text-color:white bg-color:[rgb(255_255_255_/_20%)] border border-width:1 border-color:[rgb(255_255_255_/_48%)] font-family:mono font-size:[12px] font-weight:6x text-align:center";
 const svgFilterBoxClassName = "d:block bg-color:slate-900";
 const baseFilterSourceHint =
-  "blur:none blur:1x blur:2x blur:3x blur:4x blur:5x blur:6x brightness:0 brightness:5 brightness:10 brightness:20 brightness:25 brightness:30 brightness:40 brightness:50 brightness:60 brightness:70 brightness:75 brightness:80 brightness:90 brightness:95 brightness:100 brightness:125 brightness:150 brightness:200 contrast:0 contrast:5 contrast:10 contrast:20 contrast:25 contrast:30 contrast:40 contrast:50 contrast:60 contrast:70 contrast:75 contrast:80 contrast:90 contrast:95 contrast:100 contrast:125 contrast:150 contrast:200 drop-shadow:none drop-shadow:1x drop-shadow:2x drop-shadow:3x drop-shadow:4x drop-shadow:5x grayscale:0 grayscale:5 grayscale:10 grayscale:20 grayscale:25 grayscale:30 grayscale:40 grayscale:50 grayscale:60 grayscale:70 grayscale:75 grayscale:80 grayscale:90 grayscale:95 grayscale:100 grayscale:125 grayscale:150 grayscale:200 hue-rotate:0 hue-rotate:45 hue-rotate:90 hue-rotate:180 hue-rotate:270 invert:0 invert:5 invert:10 invert:20 invert:25 invert:30 invert:40 invert:50 invert:60 invert:70 invert:75 invert:80 invert:90 invert:95 invert:100 invert:125 invert:150 invert:200 saturate:0 saturate:5 saturate:10 saturate:20 saturate:25 saturate:30 saturate:40 saturate:50 saturate:60 saturate:70 saturate:75 saturate:80 saturate:90 saturate:95 saturate:100 saturate:125 saturate:150 saturate:200 sepia:0 sepia:5 sepia:10 sepia:20 sepia:25 sepia:30 sepia:40 sepia:50 sepia:60 sepia:70 sepia:75 sepia:80 sepia:90 sepia:95 sepia:100 sepia:125 sepia:150 sepia:200 filter:none filter:inherit filter:initial filter:revert filter:revert-layer filter:unset filter backdrop-blur:none backdrop-blur:1x backdrop-blur:2x backdrop-blur:3x backdrop-blur:4x backdrop-blur:5x backdrop-blur:6x backdrop-brightness:0 backdrop-brightness:5 backdrop-brightness:10 backdrop-brightness:20 backdrop-brightness:25 backdrop-brightness:30 backdrop-brightness:40 backdrop-brightness:50 backdrop-brightness:60 backdrop-brightness:70 backdrop-brightness:75 backdrop-brightness:80 backdrop-brightness:90 backdrop-brightness:95 backdrop-brightness:100 backdrop-brightness:125 backdrop-brightness:150 backdrop-brightness:200 backdrop-contrast:0 backdrop-contrast:5 backdrop-contrast:10 backdrop-contrast:20 backdrop-contrast:25 backdrop-contrast:30 backdrop-contrast:40 backdrop-contrast:50 backdrop-contrast:60 backdrop-contrast:70 backdrop-contrast:75 backdrop-contrast:80 backdrop-contrast:90 backdrop-contrast:95 backdrop-contrast:100 backdrop-contrast:125 backdrop-contrast:150 backdrop-contrast:200 backdrop-grayscale:0 backdrop-grayscale:5 backdrop-grayscale:10 backdrop-grayscale:20 backdrop-grayscale:25 backdrop-grayscale:30 backdrop-grayscale:40 backdrop-grayscale:50 backdrop-grayscale:60 backdrop-grayscale:70 backdrop-grayscale:75 backdrop-grayscale:80 backdrop-grayscale:90 backdrop-grayscale:95 backdrop-grayscale:100 backdrop-grayscale:125 backdrop-grayscale:150 backdrop-grayscale:200 backdrop-hue-rotate:0 backdrop-hue-rotate:45 backdrop-hue-rotate:90 backdrop-hue-rotate:180 backdrop-hue-rotate:270 backdrop-invert:0 backdrop-invert:5 backdrop-invert:10 backdrop-invert:20 backdrop-invert:25 backdrop-invert:30 backdrop-invert:40 backdrop-invert:50 backdrop-invert:60 backdrop-invert:70 backdrop-invert:75 backdrop-invert:80 backdrop-invert:90 backdrop-invert:95 backdrop-invert:100 backdrop-invert:125 backdrop-invert:150 backdrop-invert:200 backdrop-opacity:0 backdrop-opacity:5 backdrop-opacity:10 backdrop-opacity:20 backdrop-opacity:25 backdrop-opacity:30 backdrop-opacity:40 backdrop-opacity:50 backdrop-opacity:60 backdrop-opacity:70 backdrop-opacity:75 backdrop-opacity:80 backdrop-opacity:90 backdrop-opacity:95 backdrop-opacity:100 backdrop-opacity:125 backdrop-opacity:150 backdrop-opacity:200 backdrop-saturate:0 backdrop-saturate:5 backdrop-saturate:10 backdrop-saturate:20 backdrop-saturate:25 backdrop-saturate:30 backdrop-saturate:40 backdrop-saturate:50 backdrop-saturate:60 backdrop-saturate:70 backdrop-saturate:75 backdrop-saturate:80 backdrop-saturate:90 backdrop-saturate:95 backdrop-saturate:100 backdrop-saturate:125 backdrop-saturate:150 backdrop-saturate:200 backdrop-sepia:0 backdrop-sepia:5 backdrop-sepia:10 backdrop-sepia:20 backdrop-sepia:25 backdrop-sepia:30 backdrop-sepia:40 backdrop-sepia:50 backdrop-sepia:60 backdrop-sepia:70 backdrop-sepia:75 backdrop-sepia:80 backdrop-sepia:90 backdrop-sepia:95 backdrop-sepia:100 backdrop-sepia:125 backdrop-sepia:150 backdrop-sepia:200 backdrop-filter:none backdrop-filter:inherit backdrop-filter:initial backdrop-filter:revert backdrop-filter:revert-layer backdrop-filter:unset backdrop-filter";
+  "blur:none blur:1x blur:2x blur:3x blur:4x blur:5x blur:6x brightness:0 brightness:5 brightness:10 brightness:20 brightness:25 brightness:30 brightness:40 brightness:50 brightness:60 brightness:70 brightness:75 brightness:80 brightness:90 brightness:95 brightness:100 brightness:125 brightness:150 brightness:200 contrast:0 contrast:5 contrast:10 contrast:20 contrast:25 contrast:30 contrast:40 contrast:50 contrast:60 contrast:70 contrast:75 contrast:80 contrast:90 contrast:95 contrast:100 contrast:125 contrast:150 contrast:200 drop-shadow:none drop-shadow:1x drop-shadow:2x drop-shadow:3x drop-shadow:4x drop-shadow:5x grayscale:0 grayscale:5 grayscale:10 grayscale:20 grayscale:25 grayscale:30 grayscale:40 grayscale:50 grayscale:60 grayscale:70 grayscale:75 grayscale:80 grayscale:90 grayscale:95 grayscale:100 grayscale:125 grayscale:150 grayscale:200 hue-rotate:0 hue-rotate:45 hue-rotate:90 hue-rotate:180 hue-rotate:270 invert:0 invert:5 invert:10 invert:20 invert:25 invert:30 invert:40 invert:50 invert:60 invert:70 invert:75 invert:80 invert:90 invert:95 invert:100 invert:125 invert:150 invert:200 saturate:0 saturate:5 saturate:10 saturate:20 saturate:25 saturate:30 saturate:40 saturate:50 saturate:60 saturate:70 saturate:75 saturate:80 saturate:90 saturate:95 saturate:100 saturate:125 saturate:150 saturate:200 sepia:0 sepia:5 sepia:10 sepia:20 sepia:25 sepia:30 sepia:40 sepia:50 sepia:60 sepia:70 sepia:75 sepia:80 sepia:90 sepia:95 sepia:100 sepia:125 sepia:150 sepia:200 filter:none filter:inherit filter:initial filter:revert filter:revert-layer filter:unset backdrop-blur:none backdrop-blur:1x backdrop-blur:2x backdrop-blur:3x backdrop-blur:4x backdrop-blur:5x backdrop-blur:6x backdrop-brightness:0 backdrop-brightness:5 backdrop-brightness:10 backdrop-brightness:20 backdrop-brightness:25 backdrop-brightness:30 backdrop-brightness:40 backdrop-brightness:50 backdrop-brightness:60 backdrop-brightness:70 backdrop-brightness:75 backdrop-brightness:80 backdrop-brightness:90 backdrop-brightness:95 backdrop-brightness:100 backdrop-brightness:125 backdrop-brightness:150 backdrop-brightness:200 backdrop-contrast:0 backdrop-contrast:5 backdrop-contrast:10 backdrop-contrast:20 backdrop-contrast:25 backdrop-contrast:30 backdrop-contrast:40 backdrop-contrast:50 backdrop-contrast:60 backdrop-contrast:70 backdrop-contrast:75 backdrop-contrast:80 backdrop-contrast:90 backdrop-contrast:95 backdrop-contrast:100 backdrop-contrast:125 backdrop-contrast:150 backdrop-contrast:200 backdrop-grayscale:0 backdrop-grayscale:5 backdrop-grayscale:10 backdrop-grayscale:20 backdrop-grayscale:25 backdrop-grayscale:30 backdrop-grayscale:40 backdrop-grayscale:50 backdrop-grayscale:60 backdrop-grayscale:70 backdrop-grayscale:75 backdrop-grayscale:80 backdrop-grayscale:90 backdrop-grayscale:95 backdrop-grayscale:100 backdrop-grayscale:125 backdrop-grayscale:150 backdrop-grayscale:200 backdrop-hue-rotate:0 backdrop-hue-rotate:45 backdrop-hue-rotate:90 backdrop-hue-rotate:180 backdrop-hue-rotate:270 backdrop-invert:0 backdrop-invert:5 backdrop-invert:10 backdrop-invert:20 backdrop-invert:25 backdrop-invert:30 backdrop-invert:40 backdrop-invert:50 backdrop-invert:60 backdrop-invert:70 backdrop-invert:75 backdrop-invert:80 backdrop-invert:90 backdrop-invert:95 backdrop-invert:100 backdrop-invert:125 backdrop-invert:150 backdrop-invert:200 backdrop-opacity:0 backdrop-opacity:5 backdrop-opacity:10 backdrop-opacity:20 backdrop-opacity:25 backdrop-opacity:30 backdrop-opacity:40 backdrop-opacity:50 backdrop-opacity:60 backdrop-opacity:70 backdrop-opacity:75 backdrop-opacity:80 backdrop-opacity:90 backdrop-opacity:95 backdrop-opacity:100 backdrop-opacity:125 backdrop-opacity:150 backdrop-opacity:200 backdrop-saturate:0 backdrop-saturate:5 backdrop-saturate:10 backdrop-saturate:20 backdrop-saturate:25 backdrop-saturate:30 backdrop-saturate:40 backdrop-saturate:50 backdrop-saturate:60 backdrop-saturate:70 backdrop-saturate:75 backdrop-saturate:80 backdrop-saturate:90 backdrop-saturate:95 backdrop-saturate:100 backdrop-saturate:125 backdrop-saturate:150 backdrop-saturate:200 backdrop-sepia:0 backdrop-sepia:5 backdrop-sepia:10 backdrop-sepia:20 backdrop-sepia:25 backdrop-sepia:30 backdrop-sepia:40 backdrop-sepia:50 backdrop-sepia:60 backdrop-sepia:70 backdrop-sepia:75 backdrop-sepia:80 backdrop-sepia:90 backdrop-sepia:95 backdrop-sepia:100 backdrop-sepia:125 backdrop-sepia:150 backdrop-sepia:200 backdrop-filter:none backdrop-filter:inherit backdrop-filter:initial backdrop-filter:revert backdrop-filter:revert-layer backdrop-filter:unset";
 const filterOpacitySourceHint =
   "filter-opacity:0 filter-opacity:5 filter-opacity:10 filter-opacity:20 filter-opacity:25 filter-opacity:30 filter-opacity:40 filter-opacity:50 filter-opacity:60 filter-opacity:70 filter-opacity:75 filter-opacity:80 filter-opacity:90 filter-opacity:95 filter-opacity:100 filter-opacity:125 filter-opacity:150 filter-opacity:200";
 const filterSourceHint = `${baseFilterSourceHint} ${filterOpacitySourceHint}`;
 
 const labelValue = (value: string) => {
-  if (value === "filter" || value === "backdrop-filter") return "composed";
   if (value.length > 13) return value.replace("revert-layer", "revert layer");
   return value;
 };
@@ -130,13 +129,11 @@ const filterResetGuidance = "In cn(), filter:none removes foreground filter comp
 const backdropFilterResetGuidance = "In cn(), backdrop-filter:none removes backdrop filter components that come before it; a component that comes later starts the composed pipeline again.";
 
 function filterKeywordGuidance(value: string) {
-  if (value === "filter") return "Emits TeaCSS's composed foreground filter pipeline by itself; blur, brightness, contrast, and other sub-filter utilities also emit the pipeline as they add their component.";
   if (value === "none") return filterResetGuidance;
   return cascadeGuidance("filter", value);
 }
 
 function backdropFilterKeywordGuidance(value: string) {
-  if (value === "backdrop-filter") return "Emits TeaCSS's composed backdrop-filter pipeline by itself; backdrop-blur, backdrop-brightness, and sibling utilities also emit the pipeline as they add their component.";
   if (value === "none") return backdropFilterResetGuidance;
   return cascadeGuidance("backdrop-filter", value);
 }
@@ -161,7 +158,6 @@ function FilterTokenReference({
   cssKeywordValues = [],
   rows,
   supportedFormRows = [],
-  supportedFormValues = [],
   themeTokenValues = [],
   title,
 }: {
@@ -169,17 +165,13 @@ function FilterTokenReference({
   cssKeywordValues?: readonly string[];
   rows: readonly FilterDemoRow[];
   supportedFormRows?: readonly FilterDemoRow[];
-  supportedFormValues?: readonly string[];
   themeTokenValues?: readonly string[];
   title?: ReactNode;
 }) {
   const themeTokenRows = rowsByValue(rows, themeTokenValues);
   const cssKeywordRows = rowsByValue(rows, cssKeywordValues);
   const generatedSupportedRows = rows.filter((row) => !themeTokenRows.includes(row) && !cssKeywordRows.includes(row) && !isGlobalKeywordValue(row.value));
-  const supportedRows = withAdditionalRows(
-    generatedSupportedRows.filter((row) => !supportedFormValues.length || supportedFormValues.includes(row.value)),
-    supportedFormRows,
-  );
+  const supportedRows = withAdditionalRows(generatedSupportedRows, supportedFormRows);
   const globalKeywordRows = rows.filter((row) => isGlobalKeywordValue(row.value));
   const groups: RuleReferenceGroup[] = [];
 
@@ -452,14 +444,17 @@ function LightingColorSamples() {
   );
 }
 
-function FilterKeywordSamples({ rows }: { rows: readonly FilterDemoRow[] }) {
+function FilterPipelineSamples({ rows }: { rows: readonly FilterDemoRow[] }) {
   return (
     <div className={demoSampleGridClassName}>
       {rows.map((row) => (
         <LabeledSample key={row.className} label={row.className}>
-          <div className={`${row.value === "filter" ? "filter blur:3x brightness:150 saturate:150" : row.className} ${swatchClassName}`}>{labelValue(row.value)}</div>
+          <div className={`${row.className} ${swatchClassName}`}>{labelValue(row.value)}</div>
         </LabeledSample>
       ))}
+      <LabeledSample label="blur:3x brightness:150 saturate:150">
+        <div className={`blur:3x brightness:150 saturate:150 ${swatchClassName}`}>composed</div>
+      </LabeledSample>
       <LabeledSample label="brightness:150 contrast:200 saturate:150">
         <div className={`brightness:150 contrast:200 saturate:150 ${tonalSwatchClassName}`}>stacked</div>
       </LabeledSample>
@@ -488,16 +483,21 @@ function BackdropSamples({ property, rows }: { property: string; rows: readonly 
   );
 }
 
-function BackdropKeywordSamples({ rows }: { rows: readonly FilterDemoRow[] }) {
+function BackdropFilterPipelineSamples({ rows }: { rows: readonly FilterDemoRow[] }) {
   return (
     <div className={demoSampleGridClassName}>
       {rows.map((row) => (
         <LabeledSample key={row.className} label={row.className}>
           <div className={backdropStageClassName}>
-            <div className={`${row.value === "backdrop-filter" ? "backdrop-filter backdrop-blur:4x backdrop-saturate:150" : row.className} ${backdropPanelClassName}`}>{labelValue(row.value)}</div>
+            <div className={`${row.className} ${backdropPanelClassName}`}>{labelValue(row.value)}</div>
           </div>
         </LabeledSample>
       ))}
+      <LabeledSample label="backdrop-blur:4x backdrop-saturate:150">
+        <div className={backdropStageClassName}>
+          <div className={`backdrop-blur:4x backdrop-saturate:150 ${backdropPanelClassName}`}>composed</div>
+        </div>
+      </LabeledSample>
       <LabeledSample label="backdrop-filter:[blur(4px)]">
         <div className={`${backdropStageClassName} ${ruleFrameClassName}`}>
           <div className={`backdrop-filter:[blur(4px)] ${backdropPanelClassName}`}>arbitrary</div>
@@ -639,11 +639,11 @@ export function FilterDemo() {
     <DemoCanvasWithReference
       title="filter"
       intro="filter controls the final foreground filter pipeline."
-      examplesNote="Sub-filter utilities write CSS variables and emit the composed pipeline; cn() order decides whether filter:none or a later component wins."
-      reference={<FilterTokenReference anchorPrefix="filters-filter" cssKeywordValues={["none"]} rows={rows} supportedFormRows={[filterArbitraryRow("filter"), filterVariableRow("filter")]} supportedFormValues={["filter"]} />}
+      examplesNote="Sub-filter utilities write CSS variables and emit the composed pipeline directly; use filter:none to reset it. The bare filter token is not provided."
+      reference={<FilterTokenReference anchorPrefix="filters-filter" cssKeywordValues={["none"]} rows={rows} supportedFormRows={[filterArbitraryRow("filter"), filterVariableRow("filter")]} />}
       referenceNote={filterReferenceNote}
     >
-      <FilterCoreExamples groups={[{ title: "Pipeline controls", note: filterResetGuidance, samples: [<FilterKeywordSamples key="samples" rows={rowsByValue(rows, ["filter", "none"])} />] }]} />
+      <FilterCoreExamples groups={[{ title: "Reset and composition", note: filterResetGuidance, samples: [<FilterPipelineSamples key="samples" rows={rowsByValue(rows, ["none"])} />] }]} />
     </DemoCanvasWithReference>
   );
 }
@@ -719,11 +719,11 @@ export function BackdropFilterDemo() {
     <DemoCanvasWithReference
       title="backdrop-filter"
       intro="backdrop-filter controls the final pipeline for content behind an element."
-      examplesNote="Backdrop component utilities emit the composed pipeline; cn() order decides whether backdrop-filter:none or a later component wins."
-      reference={<FilterTokenReference anchorPrefix="filters-backdrop-filter" cssKeywordValues={["none"]} rows={rows} supportedFormRows={[filterArbitraryRow("backdrop-filter"), filterVariableRow("backdrop-filter")]} supportedFormValues={["backdrop-filter"]} />}
+      examplesNote="Backdrop component utilities emit the composed pipeline directly; use backdrop-filter:none to reset it. The bare backdrop-filter token is not provided."
+      reference={<FilterTokenReference anchorPrefix="filters-backdrop-filter" cssKeywordValues={["none"]} rows={rows} supportedFormRows={[filterArbitraryRow("backdrop-filter"), filterVariableRow("backdrop-filter")]} />}
       referenceNote={filterReferenceNote}
     >
-      <FilterCoreExamples groups={[{ title: "Pipeline controls", note: backdropFilterResetGuidance, samples: [<BackdropKeywordSamples key="samples" rows={rowsByValue(rows, ["backdrop-filter", "none"])} />] }]} />
+      <FilterCoreExamples groups={[{ title: "Reset and composition", note: backdropFilterResetGuidance, samples: [<BackdropFilterPipelineSamples key="samples" rows={rowsByValue(rows, ["none"])} />] }]} />
     </DemoCanvasWithReference>
   );
 }

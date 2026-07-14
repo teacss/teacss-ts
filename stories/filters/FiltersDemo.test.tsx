@@ -85,6 +85,18 @@ describe("filter story presentation", () => {
     expect(html.includes("In cn(), backdrop-filter:none removes backdrop filter components that come before it; a component that comes later starts the composed pipeline again.")).toEqual(true);
   });
 
+  it("omits the removed bare filter pipeline tokens", () => {
+    const filterHtml = renderToStaticMarkup(<FilterDemo />);
+    const backdropFilterHtml = renderToStaticMarkup(<BackdropFilterDemo />);
+
+    expect(filterHtml.includes('data-token="filter"')).toEqual(false);
+    expect(backdropFilterHtml.includes('data-token="backdrop-filter"')).toEqual(false);
+    expect(filterHtml.includes("Emits TeaCSS&#x27;s composed foreground filter pipeline by itself")).toEqual(false);
+    expect(backdropFilterHtml.includes("Emits TeaCSS&#x27;s composed backdrop-filter pipeline by itself")).toEqual(false);
+    expect(filterHtml.includes("The bare filter token is not provided.")).toEqual(true);
+    expect(backdropFilterHtml.includes("The bare backdrop-filter token is not provided.")).toEqual(true);
+  });
+
   it("teaches percentages above 100 with the correct function-specific behavior", () => {
     const brightnessHtml = renderToStaticMarkup(<BrightnessDemo />);
     const contrastHtml = renderToStaticMarkup(<ContrastDemo />);

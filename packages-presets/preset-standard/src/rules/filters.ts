@@ -8,8 +8,8 @@ import type { Theme } from "../types";
 /**
  * Filter utilities: blur/brightness/contrast/
  * grayscale/hue-rotate/invert/saturate/sepia/drop-shadow and their backdrop-*
- * counterparts. Each sub-filter writes a `--T-<name>` var and the composite
- * `filter` / `backdrop-filter` re-reads all of them, so multiple filters stack.
+ * counterparts. Each component writes a `--T-<name>` var and emits the
+ * composite `filter` / `backdrop-filter` declaration, so multiple filters stack.
  */
 const filterKeys = ["blur", "brightness", "contrast", "grayscale", "hue-rotate", "invert", "opacity", "saturate", "sepia", "drop-shadow"];
 const filterProps = filterKeys.map((i) => defineProperty(`--T-${i}`));
@@ -126,9 +126,7 @@ export const filters: Rule<Theme>[] = [
   ...makeStaticRules("backdrop-filter", constants.filterValues),
   ...makeStaticRules("color-interpolation-filters", constants.colorInterpolationFiltersValues),
 
-  // base composite + reset keywords
-  ["filter", { filter: filterCSS }],
-  ["backdrop-filter", { "-webkit-backdrop-filter": backdropCSS, "backdrop-filter": backdropCSS }],
+  // component utilities emit the composed pipeline; explicit property values reset or replace it.
   [/^(backdrop-)?blur:(.+)$/, filterMatcher("blur", (value, theme) => (value && theme.blur?.[value] != null ? `var(--blur-${value})` : nonnegativeLength(value)), "0"), { autocomplete: ["blur:$blur", "backdrop-blur:$blur"] }],
   [/^(backdrop-)?brightness:(.+)$/, filterMatcher("brightness", filterAmount), { autocomplete: ["brightness:<percent>"] }],
   [/^(backdrop-)?contrast:(.+)$/, filterMatcher("contrast", filterAmount), { autocomplete: ["contrast:<percent>"] }],

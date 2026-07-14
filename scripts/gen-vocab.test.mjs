@@ -145,6 +145,11 @@ describe("gen-vocab script", () => {
     expect(tables.transitions.transition.map((row) => row.class)).toEqual(["transition:full", "transition:none", "transition:all", "transition:colors", "transition:opacity", "transition:shadow", "transition:transform"]);
   });
 
+  it("keeps filter roots limited to explicit value-bearing forms", () => {
+    expect(tables.filters.filter.map((row) => row.class)).toEqual(["filter:none", "filter:inherit", "filter:initial", "filter:revert", "filter:revert-layer", "filter:unset"]);
+    expect(tables.filters["backdrop-filter"].map((row) => row.class)).toEqual(["backdrop-filter:none", "backdrop-filter:inherit", "backdrop-filter:initial", "backdrop-filter:revert", "backdrop-filter:revert-layer", "backdrop-filter:unset"]);
+  });
+
   it("keeps animation range endpoints and dynamic animation forms", () => {
     expect(tables.animations["animation-range"]).toEqual(undefined);
     expect(tables.animations["animation-range-start"].some((row) => row.class === "animation-range-start:scroll")).toEqual(true);

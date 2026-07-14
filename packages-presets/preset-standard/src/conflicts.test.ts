@@ -399,6 +399,8 @@ describe("standard conflict table", () => {
     expect(conflicts.overlaps.ps).toBeUndefined();
     expect(conflicts.overlaps["border-is"]).toBeUndefined();
     expect(conflicts.overlaps.transition).toEqual(["transition-property", "transition-timing-function", "transition-duration"]);
+    expect("filter" in conflicts.keywords).toEqual(false);
+    expect("backdrop-filter" in conflicts.keywords).toEqual(false);
     expect(conflicts.overlaps.animation).toEqual([
       "animation-name",
       "animation-duration",
@@ -579,6 +581,10 @@ describe("pre-bound cn (preset-standard/merge)", () => {
   });
 
   it("does not let clearly invalid component values erase valid reset or longhand tokens", () => {
+    expect(cn("filter", "blur:2x")).toEqual("filter blur:2x");
+    expect(cn("blur:2x", "filter")).toEqual("blur:2x filter");
+    expect(cn("backdrop-filter", "backdrop-blur:2x")).toEqual("backdrop-filter backdrop-blur:2x");
+    expect(cn("backdrop-blur:2x", "backdrop-filter")).toEqual("backdrop-blur:2x backdrop-filter");
     expect(cn("filter:none", "blur:-1")).toEqual("filter:none blur:-1");
     expect(cn("filter:none", "brightness:none")).toEqual("filter:none brightness:none");
     expect(cn("backdrop-filter:none", "backdrop-opacity:none")).toEqual("backdrop-filter:none backdrop-opacity:none");

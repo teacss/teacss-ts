@@ -531,8 +531,6 @@ keyword("border-separate", "border-collapse");
 keyword("divide-x", "divide-x-width");
 keyword("divide-y", "divide-y-width");
 
-keyword("filter", filterComponentAtomList);
-keyword("backdrop-filter", backdropComponentAtomList);
 keyword("grayscale", filterComponentAtoms.grayscale);
 keyword("invert", filterComponentAtoms.invert);
 keyword("sepia", filterComponentAtoms.sepia);

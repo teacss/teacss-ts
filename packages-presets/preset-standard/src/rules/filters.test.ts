@@ -4,9 +4,9 @@ import { assertMerge, assertRule } from "../../tests/testers";
 const F = "var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-opacity,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,)";
 const B = "var(--T-backdrop-blur,) var(--T-backdrop-brightness,) var(--T-backdrop-contrast,) var(--T-backdrop-grayscale,) var(--T-backdrop-hue-rotate,) var(--T-backdrop-invert,) var(--T-backdrop-opacity,) var(--T-backdrop-saturate,) var(--T-backdrop-sepia,)";
 
-describe("filter base + none / globals", () => {
-  assertRule("filter", `.filter{filter:${F};}`);
-  assertRule("backdrop-filter", `.backdrop-filter{-webkit-backdrop-filter:${B};backdrop-filter:${B};}`);
+describe("filter explicit values + globals", () => {
+  assertRule("filter", "");
+  assertRule("backdrop-filter", "");
 
   assertRule("filter:none", ".filter\\:none{filter:none;}");
   assertRule("filter:inherit", ".filter\\:inherit{filter:inherit;}");
@@ -22,27 +22,17 @@ describe("filter base + none / globals", () => {
   assertRule("backdrop-filter:revert-layer", ".backdrop-filter\\:revert-layer{backdrop-filter:revert-layer;}");
   assertRule("backdrop-filter:unset", ".backdrop-filter\\:unset{backdrop-filter:unset;}");
 
-  assertMerge(["filter", "filter:none"], "filter:none");
   assertMerge(["filter:none", "filter:[blur(2px)]"], "filter:[blur(2px)]");
-  assertMerge(["backdrop-filter", "backdrop-filter:none"], "backdrop-filter:none");
   assertMerge(["backdrop-filter:none", "backdrop-filter:[blur(4px)]"], "backdrop-filter:[blur(4px)]");
-  assertMerge(["filter", "backdrop-filter"], "filter backdrop-filter");
-  assertMerge(["filter", "blur:2x"], "blur:2x");
-  assertMerge(["blur:2x", "filter"], "filter");
   assertMerge(["filter:none", "blur:2x"], "blur:2x");
   assertMerge(["blur:2x", "filter:none"], "filter:none");
   assertMerge(["filter:[contrast(2)]", "blur:2x"], "blur:2x");
   assertMerge(["blur:2x", "filter:[contrast(2)]"], "filter:[contrast(2)]");
-  assertMerge(["backdrop-filter", "backdrop-blur:3x"], "backdrop-blur:3x");
   assertMerge(["backdrop-blur:3x", "backdrop-filter:none"], "backdrop-filter:none");
   assertMerge(["filter:none!", "blur:2x"], "filter:none!");
   assertMerge(["blur:2x", "filter:none!"], "filter:none!");
   assertMerge(["filter:none@hover", "blur:2x"], "filter:none@hover blur:2x");
   assertMerge(["filter:none@hover", "blur:2x@hover"], "blur:2x@hover");
-  assertMerge(["filter!", "filter:none"], "filter!");
-  assertMerge(["filter@hover", "filter:none"], "filter@hover filter:none");
-  assertMerge(["filter@hover", "filter:none@hover"], "filter:none@hover");
-
   assertMerge(["filter:none", "brightness:50"], "brightness:50");
   assertMerge(["brightness:50", "filter:none"], "filter:none");
   assertMerge(["filter:none", "contrast:50"], "contrast:50");

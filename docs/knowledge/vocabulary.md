@@ -5141,7 +5141,6 @@ Group order:
 | `filter:revert` | `filter:revert;` |
 | `filter:revert-layer` | `filter:revert-layer;` |
 | `filter:unset` | `filter:unset;` |
-| `filter` | `filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-opacity,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);` |
 
 ### backdrop-blur
 
@@ -5280,7 +5279,6 @@ Group order:
 | `backdrop-filter:revert` | `backdrop-filter:revert;` |
 | `backdrop-filter:revert-layer` | `backdrop-filter:revert-layer;` |
 | `backdrop-filter:unset` | `backdrop-filter:unset;` |
-| `backdrop-filter` | `-webkit-backdrop-filter:var(--T-backdrop-blur,) var(--T-backdrop-brightness,) var(--T-backdrop-contrast,) var(--T-backdrop-grayscale,) var(--T-backdrop-hue-rotate,) var(--T-backdrop-invert,) var(--T-backdrop-opacity,) var(--T-backdrop-saturate,) var(--T-backdrop-sepia,);backdrop-filter:var(--T-backdrop-blur,) var(--T-backdrop-brightness,) var(--T-backdrop-contrast,) var(--T-backdrop-grayscale,) var(--T-backdrop-hue-rotate,) var(--T-backdrop-invert,) var(--T-backdrop-opacity,) var(--T-backdrop-saturate,) var(--T-backdrop-sepia,);` |
 
 ### color-interpolation-filters
 
