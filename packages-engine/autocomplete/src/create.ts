@@ -12,6 +12,7 @@ export function createAutocomplete(generator: TeacssGenerator, options: Autocomp
   const cache = new LRUCache<string, string[]>({ max: 5000 });
   const errorCache = new Map<string, AutocompleteParseError[]>();
 
+  let currentConfig = generator.config;
   let staticUtils: string[] = [];
 
   const templates: (AutoCompleteTemplate | AutoCompleteFunction)[] = [];
@@ -48,6 +49,7 @@ export function createAutocomplete(generator: TeacssGenerator, options: Autocomp
   }
 
   async function suggest(input: string, allowsEmptyInput = false) {
+    ensureCurrentConfig();
     if (!allowsEmptyInput && input.length < 1) return [];
     if (cache.has(input)) return cache.get(input)!;
 
@@ -85,6 +87,7 @@ export function createAutocomplete(generator: TeacssGenerator, options: Autocomp
   }
 
   async function suggestInFile(content: string, cursor: number): Promise<SuggestResult | undefined> {
+    ensureCurrentConfig();
     const isInsideAttrValue = searchAttrKey(content, cursor) !== undefined;
 
     // try resolve by extractors
@@ -149,6 +152,7 @@ export function createAutocomplete(generator: TeacssGenerator, options: Autocomp
   }
 
   function reset() {
+    currentConfig = generator.config;
     templateCache.clear();
     cache.clear();
     errorCache.clear();
@@ -177,6 +181,10 @@ export function createAutocomplete(generator: TeacssGenerator, options: Autocomp
         .join("\n");
       throw new Error(message);
     }
+  }
+
+  function ensureCurrentConfig() {
+    if (currentConfig !== generator.config) reset();
   }
 
   function processSuggestions(suggestions: (string[] | undefined)[], prefix = "", suffix = "") {
