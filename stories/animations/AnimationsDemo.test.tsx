@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { AnimationRangeEndDemo, AnimationRangeStartDemo, AnimationTimelineDemo, KeyframesDemo } from "./AnimationAuthoredDemo";
+import { AnimationRangeEndDemo, AnimationRangeStartDemo, AnimationTimelineDemo } from "./AnimationAuthoredDemo";
 import { AnimationCompositionDemo, AnimationDelayDemo, AnimationDemo, AnimationDirectionDemo, AnimationDurationDemo, AnimationFillModeDemo, AnimationIterationCountDemo, AnimationNameDemo, AnimationPlayStateDemo, AnimationTimingFunctionDemo } from "./AnimationsDemo";
 import { animationSampleReplayKey } from "./animationGuidance";
 
@@ -50,7 +50,7 @@ describe("finite animation replay", () => {
     const html = renderToStaticMarkup(<AnimationTimingFunctionDemo />);
 
     expect(html.includes("animation:bounce")).toEqual(false);
-    expect(html.match(/keyframes:slide-in-up/g)?.length).toEqual(11);
+    expect(html.match(/animation-name:slide-in-up animation-timing:/g)?.length).toEqual(11);
     expect(html.match(/data-animation-replayable=""/g)?.length).toEqual(11);
     expect(html.includes("animation-timing:accelerate")).toEqual(true);
     expect(html.includes("animation-timing:decelerate")).toEqual(true);
@@ -64,9 +64,9 @@ describe("finite animation replay", () => {
     const directionHtml = renderToStaticMarkup(<AnimationDirectionDemo />);
     const playStateHtml = renderToStaticMarkup(<AnimationPlayStateDemo />);
 
-    expect(directionHtml.match(/keyframes:spin animation-name:spin/g)?.length).toEqual(4);
+    expect(directionHtml.match(/animation-name:spin animation-duration:1000/g)?.length).toEqual(4);
     expect(directionHtml.includes("animation:spin animation-duration:1000 animation-direction:")).toEqual(false);
-    expect(playStateHtml.includes("keyframes:spin animation-name:spin")).toEqual(true);
+    expect(playStateHtml.includes("animation-name:spin animation-duration:1000")).toEqual(true);
     expect(playStateHtml.includes('data-animation-replay-controls=""')).toEqual(false);
   });
 
@@ -90,14 +90,6 @@ describe("finite animation replay", () => {
     expect(animationSampleReplayKey("animation-iteration:1", true, 1)).toEqual("animation-iteration:1-1");
   });
 
-  it("shares the replay control with finite authored keyframe examples", () => {
-    const html = renderToStaticMarkup(<KeyframesDemo />);
-
-    expect(html.includes("Replay finite animations")).toEqual(true);
-    expect(html.includes("keyframes:slide-in-up animation-name:slide-in-up animation-duration:700 animation-fill:both animation-play:paused!@motion-reduce")).toEqual(true);
-    expect(html.includes("keyframes:spin animation-name:spin animation-duration:1000 animation-timing:linear animation-iteration:infinite animation-play:paused!@motion-reduce")).toEqual(true);
-  });
-
   it("keeps static animation presentation in classes and inline styles limited to runtime CSS variables", () => {
     const generatedHtml =
       renderToStaticMarkup(<AnimationDemo />) +
@@ -110,7 +102,7 @@ describe("finite animation replay", () => {
       renderToStaticMarkup(<AnimationFillModeDemo />) +
       renderToStaticMarkup(<AnimationTimingFunctionDemo />) +
       renderToStaticMarkup(<AnimationCompositionDemo />);
-    const authoredHtml = renderToStaticMarkup(<KeyframesDemo />) + renderToStaticMarkup(<AnimationTimelineDemo />) + renderToStaticMarkup(<AnimationRangeStartDemo />) + renderToStaticMarkup(<AnimationRangeEndDemo />);
+    const authoredHtml = renderToStaticMarkup(<AnimationTimelineDemo />) + renderToStaticMarkup(<AnimationRangeStartDemo />) + renderToStaticMarkup(<AnimationRangeEndDemo />);
 
     expect(generatedHtml.includes(" style=")).toEqual(false);
     expect(authoredHtml.includes(" style=")).toEqual(false);

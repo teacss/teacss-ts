@@ -2,27 +2,15 @@ import type { ReactNode } from "react";
 import { LabeledSample } from "../_shared/DemoPrimitives";
 import { ruleFrameClassName } from "../_shared/RuleTokenGallery";
 import { BrowserGatedCssNote } from "../_shared/SupportNotes";
-import { type AnimationDemoRow, type AnimationExampleGroup, AnimationReplayGroup, AnimationStoryCanvas, animationGlobalKeywordRows, animationReferenceRow, animationRows, animationSampleReplayKey } from "./animationGuidance";
+import { type AnimationExampleGroup, AnimationStoryCanvas, animationGlobalKeywordRows, animationReferenceRow, animationRows } from "./animationGuidance";
 
 const authoredFrameClassName = `${ruleFrameClassName} box-sizing:border p:[10px]`;
-const motionStageClassName = `${authoredFrameClassName} w:[220px] min-h:[126px] d:grid gap:2x align-content:center justify-items:center overflow:hidden`;
 const motionLabelClassName = "text-color:[color-mix(in_oklab,currentColor_58%,transparent)] font-size:[12px]";
 const motionBoxBaseClassName = "d:grid place-items:center text-color:white bg-color:teal-700 font-family:mono font-size:[12px] font-weight:7x animation-play:paused!@motion-reduce";
 const timelineSceneClassName = `${authoredFrameClassName} w:[300px] d:grid gap:[10px]`;
 const timelineHeaderClassName = "d:flex justify-content:between gap:2x";
 const scrollViewportClassName = "h:[164px] overflow-y:auto overscroll-y:contain d:grid justify-items:center bg-color:[color-mix(in_oklab,#0f766e_8%,transparent)] outline outline-width:1 outline-color:[color-mix(in_oklab,currentColor_13%,transparent)]";
 const scrollSpacerClassName = "h:[112px] w:full d:grid place-items:center text-color:[color-mix(in_oklab,currentColor_48%,transparent)] font-size:[11px]";
-
-function MotionStage({ className, label, children }: { className: string; label: ReactNode; children: ReactNode }) {
-  return (
-    <LabeledSample label={className}>
-      <div className={`${className} ${motionStageClassName}`}>
-        {children}
-        <span className={motionLabelClassName}>{label}</span>
-      </div>
-    </LabeledSample>
-  );
-}
 
 function MotionBox({ children, className = "", compact = false, scrollTarget = false }: { children: ReactNode; className?: string; compact?: boolean; scrollTarget?: boolean }) {
   return (
@@ -46,7 +34,7 @@ function ScrollDrivenScene({ className, title, kind, progressSource = "scroll" }
         {/* biome-ignore lint/a11y/noNoninteractiveTabindex: this overflow region must be keyboard-scrollable. */}
         <section className={scrollViewportClassName} tabIndex={0} aria-label={`${title}; scroll to inspect animation progress`}>
           <span className={scrollSpacerClassName}>scroll down</span>
-          <MotionBox className={`keyframes:fade-in animation-name:fade-in ${durationClassName} ${className} animation-fill:both`} compact scrollTarget>
+          <MotionBox className={`animation-name:fade-in ${durationClassName} ${className} animation-fill:both`} compact scrollTarget>
             fade
           </MotionBox>
           <span className={scrollSpacerClassName}>scroll up</span>
@@ -55,10 +43,6 @@ function ScrollDrivenScene({ className, title, kind, progressSource = "scroll" }
       </div>
     </LabeledSample>
   );
-}
-
-function themeTokenValues(rows: readonly AnimationDemoRow[]) {
-  return rows.map((row) => row.value);
 }
 
 const animationTimelineSupportedRows = [
@@ -75,55 +59,6 @@ const animationRangeEndSupportedRows = [
   animationReferenceRow("animation-range-end:$value", "animation-range-end:var(--value);", "Reads animation-range-end from a value-side CSS variable."),
   animationReferenceRow("animation-range-end:[exit_80%]", "animation-range-end:exit 80%;", "Uses bracket syntax for an explicit exit end offset."),
 ] as const;
-
-export function KeyframesDemo() {
-  const rows = animationRows("keyframes", [
-    { className: "keyframes:spin", guidance: "Defines named keyframes for continuous rotation, then pairs them with animation-name and timing longhands.", sampleLabel: "spin" },
-    { className: "keyframes:pulse", guidance: "Defines opacity keyframes for soft loading and attention states.", sampleLabel: "pulse" },
-    { className: "keyframes:slide-in-up", guidance: "Defines entrance keyframes that can be reused by named animation utilities.", sampleLabel: "slide" },
-    { className: "keyframes:fade-in", guidance: "Defines a simple fade used by view and scroll driven demos.", sampleLabel: "fade" },
-  ]);
-  const groups: readonly AnimationExampleGroup[] = [
-    {
-      title: "Theme keyframes",
-      note: "Use keyframes:<name> to emit a reusable @keyframes block, then pair it with animation-name and timing longhands when you need manual composition.",
-      samples: [
-        <AnimationReplayGroup key="keyframes-replay" replayableCount={2}>
-          {(replayRun, paused) => [
-            <MotionStage key="spin" className="keyframes:spin" label="named keyframes">
-              <MotionBox className={`keyframes:spin animation-name:spin animation-duration:1000 animation-timing:linear animation-iteration:infinite animation-play:paused!@motion-reduce ${paused ? "animation-play:paused!" : ""}`}>spin</MotionBox>
-            </MotionStage>,
-            <MotionStage key="pulse" className="keyframes:pulse" label="opacity pulse">
-              <MotionBox className={`keyframes:pulse animation-name:pulse animation-duration:1000 animation-iteration:infinite animation-play:paused!@motion-reduce ${paused ? "animation-play:paused!" : ""}`}>pulse</MotionBox>
-            </MotionStage>,
-            <MotionStage key="slide" className="keyframes:slide-in-up" label="entrance motion">
-              <MotionBox key={animationSampleReplayKey("keyframes:slide-in-up", true, replayRun)} className={`keyframes:slide-in-up animation-name:slide-in-up animation-duration:700 animation-fill:both animation-play:paused!@motion-reduce ${paused ? "animation-play:paused!" : ""}`}>
-                slide
-              </MotionBox>
-            </MotionStage>,
-            <MotionStage key="fade" className="keyframes:fade-in" label="fade motion">
-              <MotionBox key={animationSampleReplayKey("keyframes:fade-in", true, replayRun)} className={`keyframes:fade-in animation-name:fade-in animation-duration:700 animation-fill:both animation-play:paused!@motion-reduce ${paused ? "animation-play:paused!" : ""}`}>
-                fade
-              </MotionBox>
-            </MotionStage>,
-          ]}
-        </AnimationReplayGroup>,
-      ],
-    },
-  ];
-
-  return (
-    <AnimationStoryCanvas
-      property="keyframes"
-      intro="Exposes named @keyframes blocks that animation-name or animation utilities can play."
-      examplesNote="Core keyframes forms: named theme keyframes used directly with animation longhands."
-      referenceNote="Theme keyframe tokens for the generated @keyframes surface."
-      rows={rows}
-      groups={groups}
-      themeTokenValues={themeTokenValues(rows)}
-    />
-  );
-}
 
 export function AnimationTimelineDemo() {
   const rows = animationRows("animation-timeline", [

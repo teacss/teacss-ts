@@ -47,34 +47,26 @@ describe("animation (named theme animations, on-demand @keyframes)", () => {
   assertMerge(["animation-duration:300@hover", "animation:none@hover"], "animation:none@hover");
 });
 
-describe("keyframes:<name> (standalone @keyframes, on-demand)", () => {
-  assertRule("keyframes:spin", "@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}");
-  assertRule("keyframes:flash", "@keyframes flash{from,50%,to{opacity:1}25%,75%{opacity:0}}");
-  assertRule("keyframes:skeleton", "@keyframes skeleton{from{background-color:var(--color-gray-200)}to{background-color:var(--color-gray-300)}}");
+describe("keyframes:<name> (removed public syntax)", () => {
+  assertRule("keyframes:spin", "");
+  assertRule("keyframes:spin@hover", "");
+  assertRule("keyframes:spin!", "");
   assertRule("keyframes:bogus", "");
-
-  it("accepts a custom keyframe body with surrounding whitespace", async () => {
-    const generator = await createGenerator({
-      presets: [presetStandard({ preflight: false })],
-      theme: { animation: { keyframes: { probe: "  {from{opacity:0}to{opacity:1}}  " } } },
-    });
-    const css = (await generator.generate("keyframes:probe", { minify: true, preflights: false })).css;
-
-    expect(css).toEqual("@keyframes probe{from{opacity:0}to{opacity:1}}");
-  });
 });
 
 describe("animation-name", () => {
-  assertRule("animation-name:spin", ".animation-name\\:spin{animation-name:spin;}");
+  assertRule("animation-name:spin", "@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}.animation-name\\:spin{animation-name:spin;}");
   assertRule("animation-name:none", ".animation-name\\:none{animation-name:none;}");
   assertRule("animation-name:[a,b]", ".animation-name\\:\\[a\\,b\\]{animation-name:a,b;}");
-  assertRule("animation-name:[spin,_pulse]", ".animation-name\\:\\[spin\\,_pulse\\]{animation-name:spin, pulse;}");
+  assertRule("animation-name:[spin,_pulse]", "@keyframes pulse{0%, 100% {opacity:1} 50% {opacity:.5}}@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}.animation-name\\:\\[spin\\,_pulse\\]{animation-name:spin, pulse;}");
   assertRule("animation-name:[spin,_foo()]", "");
   assertRule("animation-name:$x", ".animation-name\\:\\$x{animation-name:var(--x);}");
   assertRule("animation-name:$x|spin", ".animation-name\\:\\$x\\|spin{animation-name:var(--x, spin);}");
   assertRule("animation-name:$x,spin", "");
   assertRule("animation-name:1spin", "");
   assertRule("animation-name:spin/flash", "");
+  assertRule("animation-name:NONE", "");
+  assertRule("animation-name:[NONE]", "");
   assertRule("animation-name:default", "");
   assertRule("animation-name:DEFAULT", "");
 
@@ -83,6 +75,26 @@ describe("animation-name", () => {
   assertMerge(["animation-name:spin@hover", "animation-name:none"], "animation-name:spin@hover animation-name:none");
   assertMerge(["animation-name:spin@hover", "animation-name:none@hover"], "animation-name:none@hover");
   assertMerge(["animation-name:spin", "animation-name:[spin,_foo()]"], "animation-name:spin animation-name:[spin,_foo()]");
+
+  it("emits valid custom theme keyframes on demand and trims a wrapped body", async () => {
+    const generator = await createGenerator({
+      presets: [presetStandard({ preflight: false })],
+      theme: { animation: { keyframes: { probe: "  {from{opacity:0}to{opacity:1}}  " } } },
+    });
+    const css = (await generator.generate("animation-name:probe", { minify: true, preflights: false })).css;
+
+    expect(css).toEqual("@keyframes probe{from{opacity:0}to{opacity:1}}.animation-name\\:probe{animation-name:probe;}");
+  });
+
+  it("does not interpolate an invalid custom theme key into @keyframes", async () => {
+    const generator = await createGenerator({
+      presets: [presetStandard({ preflight: false })],
+      theme: { animation: { keyframes: { "1bad": "from{opacity:0}to{opacity:1}", NONE: "from{opacity:0}to{opacity:1}" } } },
+    });
+    const css = (await generator.generate("animation:1bad animation-name:1bad animation:NONE animation-name:NONE", { minify: true, preflights: false })).css;
+
+    expect(css).toEqual("");
+  });
 });
 
 describe("animation-duration", () => {

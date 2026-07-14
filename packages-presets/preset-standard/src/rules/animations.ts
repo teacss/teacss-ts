@@ -16,7 +16,7 @@ import type { Theme } from "../types";
  */
 /** Resolve a theme animation name → its shorthand, @keyframes block, and extra declarations. */
 function resolveAnimation(animation: Theme["animation"], name: string) {
-  if (animation == null) return undefined;
+  if (animation == null || !isKeyframesName(name)) return undefined;
   const body = animation.keyframes?.[name];
   if (body == null) return undefined;
   const { durations, timingFns, iterations, properties } = animation;
@@ -85,13 +85,23 @@ function isCssString(value: string): boolean {
   return /^(?:"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')$/.test(value);
 }
 
+function isKeyframesName(value: string): boolean {
+  return value.toLowerCase() !== "none" && h.customIdent(value) != null;
+}
+
 function resolveAnimationName(value: string): string | undefined {
   const indirect = h.cssvar(value) ?? h.global(value);
   if (indirect != null) return indirect;
   const arbitrary = h.bracket(value);
-  if (arbitrary == null) return value === "none" || h.customIdent(value) != null ? value : undefined;
+  if (arbitrary == null) return value === "none" || isKeyframesName(value) ? value : undefined;
   const items = splitTopLevelCommas(arbitrary);
-  return items.length > 0 && items.every((item) => item === "none" || isCssString(item) || h.customIdent(item) != null) ? arbitrary : undefined;
+  return items.length > 0 && items.every((item) => item === "none" || isCssString(item) || isKeyframesName(item)) ? arbitrary : undefined;
+}
+
+function staticAnimationNames(value: string): string[] {
+  const arbitrary = h.bracket(value);
+  if (arbitrary == null) return isKeyframesName(value) ? [value] : [];
+  return splitTopLevelCommas(arbitrary).filter(isKeyframesName);
 }
 
 function isAnimationRangeEndpoint(components: string[]): boolean {
@@ -144,20 +154,20 @@ export const animations: Rule<Theme>[] = [
   [/^animation-direction:(.+)$/, ([, v]) => ({ "animation-direction": resolveKeywordList(v, animationDirectionValues) })],
   [/^animation-fill:(.+)$/, ([, v]) => ({ "animation-fill-mode": resolveKeywordList(v, animationFillValues) })],
   [/^animation-play:(.+)$/, ([, v]) => ({ "animation-play-state": resolveKeywordList(v, animationPlayValues) })],
-  // keyframes:<name> — emit ONLY the `@keyframes <name>{…}` block (no animation shorthand),
-  // on-demand from the theme. Pairs with `animation-name:<name>` + the timing longhands when you
-  // want to control the timing yourself but still have the named keyframes generated.
+  // animation-name:<value> — names one or more animations. Statically known theme names load their
+  // matching top-level @keyframes on demand; external names and runtime variables remain property-only.
   [
-    /^keyframes:(.+)$/,
-    ([, name], { symbols, theme }: RuleContext<Theme>): CSSValueInput | undefined => {
-      const body = theme.animation?.keyframes?.[name];
-      return body != null ? keyframesRule(name, body, symbols) : undefined;
+    /^animation-name:(.+)$/,
+    ([, v], { symbols, theme }: RuleContext<Theme>): CSSValueInput[] | CSSObject | undefined => {
+      const name = resolveAnimationName(v);
+      if (name == null) return;
+      const definitions = staticAnimationNames(v).flatMap((animationName) => {
+        const body = theme.animation?.keyframes?.[animationName];
+        return body == null ? [] : [keyframesRule(animationName, body, symbols)];
+      });
+      return definitions.length === 0 ? { "animation-name": name } : [{ "animation-name": name }, ...definitions];
     },
-    { autocomplete: "keyframes:$animation.keyframes" },
   ],
-
-  // animation-name:<value> — the longhand naming which @keyframes to play (any custom-ident; `[…]`/$var).
-  [/^animation-name:(.+)$/, ([, v]) => ({ "animation-name": resolveAnimationName(v) })],
 
   [/^animation-duration:(.+)$/, ([, d]) => ({ "animation-duration": resolveNonnegativeTime(d, ["auto"]) }), { autocomplete: "animation-duration:<time>" }],
   [/^animation-delay:(.+)$/, ([, d]) => ({ "animation-delay": resolveTime(d) }), { autocomplete: "animation-delay:<time>" }],

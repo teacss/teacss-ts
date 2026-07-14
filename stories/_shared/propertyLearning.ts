@@ -251,7 +251,6 @@ const directIntros: Record<string, string> = {
   "view-transition-class": "Assigns one or more classes to generated view-transition pseudo-elements.",
   "view-transition-group": "Controls how an element participates in View Transition grouping.",
   "view-transition-scope": "Limits the scope that contributes to a View Transition.",
-  keyframes: "Lists the named keyframe animations TeaCSS can expose for animation-name utilities.",
   visibility: "Controls whether an element is visible while still keeping or collapsing its layout space.",
   "will-change": "Hints that a property is likely to change soon, letting the browser prepare optimizations carefully.",
   "window-drag": "Controls whether a region can drag the application window in supporting window environments.",

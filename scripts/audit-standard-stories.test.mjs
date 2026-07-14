@@ -247,9 +247,9 @@ describe("audit-standard-stories", () => {
 
     expect(audit.summary).toEqual({
       categories: 37,
-      pages: 463,
-      tokens: 24217,
-      withDemo: 463,
+      pages: 462,
+      tokens: 24114,
+      withDemo: 462,
       withoutDemo: 0,
       missingStories: 0,
       extraStories: 0,
@@ -258,5 +258,7 @@ describe("audit-standard-stories", () => {
     expect(audit.categorySummaries.some((summary) => summary.category === "anchors")).toEqual(false);
     expect(audit.pages.some((page) => page.category === "layouts" && page.property === "anchor-name")).toEqual(true);
     expect(audit.pages.some((page) => page.category === "layouts" && page.property === "position-try")).toEqual(true);
+    expect(audit.pages.some((page) => page.category === "animations" && page.property === "keyframes")).toEqual(false);
+    expect(audit.pages.some((page) => page.category === "animations" && page.property === "animation-name")).toEqual(true);
   });
 });

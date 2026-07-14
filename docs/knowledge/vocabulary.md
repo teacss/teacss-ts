@@ -5916,21 +5916,6 @@ Group order:
 | `animation:rubber-band` | `animation:rubber-band 1s;` |
 | … | Storybook 展示剩余 97 条生成示例 |
 
-### keyframes
-
-| 名称 | 结果 |
-|---|---|
-| `keyframes:pulse` | `@keyframes pulse{0%, 100% {opacity:1} 50% {opacity:.5}}` |
-| `keyframes:bounce` | `@keyframes bounce{0%, 100% {transform:translateY(-25%);animation-timing-function:cubic-bezier(0.8,0,1,1)} 50% {transform:translateY(0);animation-timing-function:cubic-bezier(0,0,0.2,1)}}` |
-| `keyframes:spin` | `@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}` |
-| `keyframes:ping` | `@keyframes ping{0%{transform:scale(1);opacity:1}75%,100%{transform:scale(2);opacity:0}}` |
-| `keyframes:bounce-alt` | `@keyframes bounce-alt{from,20%,53%,80%,to{animation-timing-function:cubic-bezier(0.215,0.61,0.355,1);transform:translate3d(0,0,0)}40%,43%{animation-timing-function:cubic-bezier(0.755,0.05,0.855,0.06);transform:translate3d(0,-30px,0)}70%{animation-timing-function:cubic-bezier(0.755,0.05,0.855,0.06);transform:translate3d(0,-15px,0)}90%{transform:translate3d(0,-4px,0)}}` |
-| `keyframes:flash` | `@keyframes flash{from,50%,to{opacity:1}25%,75%{opacity:0}}` |
-| `keyframes:pulse-alt` | `@keyframes pulse-alt{from{transform:scale3d(1,1,1)}50%{transform:scale3d(1.05,1.05,1.05)}to{transform:scale3d(1,1,1)}}` |
-| `keyframes:rubber-band` | `@keyframes rubber-band{from{transform:scale3d(1,1,1)}30%{transform:scale3d(1.25,0.75,1)}40%{transform:scale3d(0.75,1.25,1)}50%{transform:scale3d(1.15,0.85,1)}65%{transform:scale3d(0.95,1.05,1)}75%{transform:scale3d(1.05,0.95,1)}to{transform:scale3d(1,1,1)}}` |
-| `keyframes:shake-x` | `@keyframes shake-x{from,to{transform:translate3d(0,0,0)}10%,30%,50%,70%,90%{transform:translate3d(-10px,0,0)}20%,40%,60%,80%{transform:translate3d(10px,0,0)}}` |
-| … | Storybook 展示剩余 94 条生成示例 |
-
 ### animation-name
 
 | 名称 | 结果 |

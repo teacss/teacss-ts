@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { standardStory } from "../_vocab/standardStory";
-import { AnimationRangeEndDemo, AnimationRangeStartDemo, AnimationTimelineDemo, KeyframesDemo } from "./AnimationAuthoredDemo";
+import { AnimationRangeEndDemo, AnimationRangeStartDemo, AnimationTimelineDemo } from "./AnimationAuthoredDemo";
 import { AnimationCompositionDemo, AnimationDelayDemo, AnimationDemo, AnimationDirectionDemo, AnimationDurationDemo, AnimationFillModeDemo, AnimationIterationCountDemo, AnimationNameDemo, AnimationPlayStateDemo, AnimationTimingFunctionDemo } from "./AnimationsDemo";
 
 const meta = {
@@ -11,7 +11,6 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Animation: Story = standardStory("animations", "animation", AnimationDemo);
-export const Keyframes: Story = standardStory("animations", "keyframes", KeyframesDemo);
 export const AnimationName: Story = standardStory("animations", "animation-name", AnimationNameDemo);
 export const AnimationDuration: Story = standardStory("animations", "animation-duration", AnimationDurationDemo);
 export const AnimationTimingFunction: Story = standardStory("animations", "animation-timing-function", AnimationTimingFunctionDemo);

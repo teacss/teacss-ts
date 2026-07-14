@@ -722,7 +722,6 @@ export const categories: Record<string, VocabGroup[]> = {
 
   animations: [
     { property: "animation", prefixes: ["animation"], values: [...c.animationValues, ...animationNames, "[fade-in_1s_ease-in]", "$animation"] },
-    { property: "keyframes", prefixes: ["keyframes"], values: animationNames },
     { property: "animation-name", prefixes: ["animation-name"], values: ["none", ...animationNames, "custom-animation", "[slide-in,_fade-out]", "$animationName", ...c.globalKeywords] },
     { property: "animation-duration", prefixes: ["animation-duration"], values: ["auto", "0", "200", "300", "500", "700", "1000", "[2s]", "$duration", ...c.globalKeywords] },
     { property: "animation-timing-function", prefixes: ["animation-timing"], values: timingValues },

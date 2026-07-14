@@ -238,7 +238,7 @@ describe("ScrollTimelineAxisDemo", () => {
     expect(scroller.includes("style=")).toEqual(false);
     expect(content.includes("w:[600px]")).toEqual(true);
     expect(content.includes("style=")).toEqual(false);
-    expect(target.includes("keyframes:spin")).toEqual(true);
+    expect(target.includes("animation-name:spin")).toEqual(true);
     expect(target.includes("animation-name:spin")).toEqual(true);
     expect(target.includes("animation-timeline:--reveal")).toEqual(true);
     expect(target.includes("style=")).toEqual(false);
@@ -257,7 +257,7 @@ describe("ScrollTimelineNameDemo", () => {
     expect(scroller.includes("overflow-y:auto")).toEqual(true);
     expect(scroller.includes('aria-label="Named block-axis scroll timeline"')).toEqual(true);
     expect(scroller.includes("style=")).toEqual(false);
-    expect(target.includes("keyframes:spin")).toEqual(true);
+    expect(target.includes("animation-name:spin")).toEqual(true);
     expect(target.includes("animation-name:spin")).toEqual(true);
     expect(target.includes("animation-duration:1000")).toEqual(true);
     expect(target.includes("animation-timeline:--reveal")).toEqual(true);
@@ -276,7 +276,7 @@ describe("TimelineScopeDemo", () => {
     expect(scope.includes("timeline-scope:--reveal")).toEqual(true);
     expect(scope.includes("style=")).toEqual(false);
     expect(target.includes("animation-timeline:--reveal")).toEqual(true);
-    expect(target.includes("keyframes:spin")).toEqual(true);
+    expect(target.includes("animation-name:spin")).toEqual(true);
     expect(target.includes("style=")).toEqual(false);
     expect(scroller.includes("scroll-timeline-name:--reveal")).toEqual(true);
     expect(scroller.includes("overflow-y:auto")).toEqual(true);
