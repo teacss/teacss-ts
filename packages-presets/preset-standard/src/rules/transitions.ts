@@ -14,6 +14,7 @@ const PROPERTY_MAP: Record<string, string> = {
   transform: "transform, translate, scale, rotate",
 };
 const DEFAULT_TRANSITION = "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, translate, scale, rotate, filter, backdrop-filter";
+const TRANSITION_PRESET_MAP: Record<string, string> = { full: DEFAULT_TRANSITION, ...PROPERTY_MAP };
 const transitionBehaviorValues = new Set(["normal", "allow-discrete"]);
 const viewTransitionScopeValues = new Set(["none", "all"]);
 
@@ -68,21 +69,19 @@ function transitionDeclarations(property: string) {
 }
 
 export const transitions: Rule<Theme>[] = [
-  // bare `transition` → animate the common property set.
-  ["transition", transitionDeclarations(DEFAULT_TRANSITION)],
   // transition-behavior
   ...makeStaticRules("transition-behavior", constants.transitionBehaviorValues),
   ...makeStaticRules("view-transition-group", constants.viewTransitionGroupValues),
   ...makeStaticRules("view-transition-scope", constants.viewTransitionScopeValues),
   [/^transition-behavior:(.+)$/, ([, v]) => ({ "transition-behavior": resolveKeywordList(v, transitionBehaviorValues) })],
-  // transition:<keyword> → property list.
+  // transition:<preset> → property list plus the default timing and duration.
   [
     /^transition:(.+)$/,
     ([, v]) => {
-      const property = PROPERTY_MAP[v];
+      const property = TRANSITION_PRESET_MAP[v];
       if (property != null) return transitionDeclarations(property);
     },
-    { autocomplete: ["transition:(none|all|colors|opacity|shadow|transform)"] },
+    { autocomplete: ["transition:(full|none|all|colors|opacity|shadow|transform)"] },
   ],
   // transition-property (full name only — no `property:` abbrev)
   [/^transition-property:(.+)$/, ([, v]) => ({ "transition-property": resolveTransitionProperty(v) }), { autocomplete: ["transition-property:(none|all|colors|opacity|shadow|transform)"] }],

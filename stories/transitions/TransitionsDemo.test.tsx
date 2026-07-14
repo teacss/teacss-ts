@@ -36,8 +36,10 @@ describe("basic Transition demos", () => {
   it("describes transition as a TeaCSS preset instead of the complete CSS shorthand", () => {
     const html = renderToStaticMarkup(<TransitionDemo />);
 
-    expect(html.includes("TeaCSS transition preset")).toEqual(true);
+    expect(html.includes("transition:full applies TeaCSS&#x27;s complete common-property transition preset.")).toEqual(true);
     expect(html.includes("The transition shorthand")).toEqual(false);
+    expect(html.includes('data-token="transition:full"')).toEqual(true);
+    expect(html.includes('data-token="transition"')).toEqual(false);
   });
 
   it("gives active color states explicit priority over their base color", () => {

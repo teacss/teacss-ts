@@ -189,7 +189,7 @@ export function ConditionsReference(): ReactNode {
         <button
           type="button"
           data-condition-live=""
-          className="bg-color:red-500@hover@md bg-color:red-500@focus-visible@md text-color:white@hover@md text-color:white@focus-visible@md appearance:none box-sizing:border min-h:[48px] p:[14px] border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_12%,transparent)] bg-color:[color-mix(in_oklab,currentColor_3%,transparent)] font-family:mono font-size:[13px] text-align:left cursor:pointer outline-offset:3 transition transition-property:colors"
+          className="bg-color:red-500@hover@md bg-color:red-500@focus-visible@md text-color:white@hover@md text-color:white@focus-visible@md appearance:none box-sizing:border min-h:[48px] p:[14px] border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_12%,transparent)] bg-color:[color-mix(in_oklab,currentColor_3%,transparent)] font-family:mono font-size:[13px] text-align:left cursor:pointer outline-offset:3 transition:full transition-property:colors"
         >
           bg-color:red-500@hover@md
         </button>

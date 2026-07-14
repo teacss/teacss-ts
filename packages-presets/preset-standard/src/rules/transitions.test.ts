@@ -6,7 +6,8 @@ const DEFAULT = `${COMMON}, opacity, box-shadow, transform, translate, scale, ro
 const T = (prop: string) => `transition-property:${prop};transition-timing-function:ease;transition-duration:150ms;`;
 
 describe("transition", () => {
-  assertRule("transition", `.transition{${T(DEFAULT)}}`);
+  assertRule("transition:full", `.transition\\:full{${T(DEFAULT)}}`);
+  assertRule("transition", "");
   assertRule("transition:all", `.transition\\:all{${T("all")}}`);
   assertRule("transition:colors", `.transition\\:colors{${T(COMMON)}}`);
   assertRule("transition:opacity", `.transition\\:opacity{${T("opacity")}}`);
@@ -19,19 +20,19 @@ describe("transition", () => {
   assertRule("transition:inherit", "");
   assertRule("transition:foo", "");
 
-  assertMerge(["transition", "transition-property:opacity"], "transition transition-property:opacity");
-  assertMerge(["transition-property:opacity", "transition"], "transition");
-  assertMerge(["transition", "transition-duration:300"], "transition transition-duration:300");
-  assertMerge(["transition-duration:300", "transition"], "transition");
-  assertMerge(["transition", "transition-timing:linear"], "transition transition-timing:linear");
-  assertMerge(["transition-timing:linear", "transition"], "transition");
+  assertMerge(["transition:full", "transition-property:opacity"], "transition:full transition-property:opacity");
+  assertMerge(["transition-property:opacity", "transition:full"], "transition:full");
+  assertMerge(["transition:full", "transition-duration:300"], "transition:full transition-duration:300");
+  assertMerge(["transition-duration:300", "transition:full"], "transition:full");
+  assertMerge(["transition:full", "transition-timing:linear"], "transition:full transition-timing:linear");
+  assertMerge(["transition-timing:linear", "transition:full"], "transition:full");
   assertMerge(["transition:all", "transition:colors"], "transition:colors");
-  assertMerge(["transition", "transition-delay:100"], "transition transition-delay:100");
-  assertMerge(["transition-delay:100", "transition"], "transition-delay:100 transition");
-  assertMerge(["transition!", "transition-duration:300"], "transition!");
-  assertMerge(["transition-duration:300", "transition!"], "transition!");
-  assertMerge(["transition@hover", "transition-duration:300"], "transition@hover transition-duration:300");
-  assertMerge(["transition-duration:300@hover", "transition@hover"], "transition@hover");
+  assertMerge(["transition:full", "transition-delay:100"], "transition:full transition-delay:100");
+  assertMerge(["transition-delay:100", "transition:full"], "transition-delay:100 transition:full");
+  assertMerge(["transition:full!", "transition-duration:300"], "transition:full!");
+  assertMerge(["transition-duration:300", "transition:full!"], "transition:full!");
+  assertMerge(["transition:full@hover", "transition-duration:300"], "transition:full@hover transition-duration:300");
+  assertMerge(["transition-duration:300@hover", "transition:full@hover"], "transition:full@hover");
 });
 
 describe("transition-behavior", () => {
@@ -57,6 +58,7 @@ describe("transition-property", () => {
   assertRule("transition-property:opacity", ".transition-property\\:opacity{transition-property:opacity;}");
   assertRule("transition-property:shadow", ".transition-property\\:shadow{transition-property:box-shadow;}");
   assertRule("transition-property:transform", ".transition-property\\:transform{transition-property:transform, translate, scale, rotate;}");
+  assertRule("transition-property:full", "");
   assertRule("transition-property:[width,height]", ".transition-property\\:\\[width\\,height\\]{transition-property:width,height;}");
   assertRule("transition-property:[width]", ".transition-property\\:\\[width\\]{transition-property:width;}");
   assertRule("transition-property:[width,_height]", ".transition-property\\:\\[width\\,_height\\]{transition-property:width, height;}");

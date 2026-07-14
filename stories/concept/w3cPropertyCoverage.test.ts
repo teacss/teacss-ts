@@ -135,7 +135,8 @@ describe("W3C transition shorthand coverage", () => {
 
     expect(transition?.teacss).toEqual("unsupported");
     expect(transition?.syntax).toEqual([]);
-    expect(transition?.note.includes("same-named `transition` preset")).toEqual(true);
+    expect(transition?.note.includes("named preset family")).toEqual(true);
+    expect(transition?.note.includes("`transition:full`")).toEqual(true);
     expect(transition?.note.includes("`transition-property`, `transition-timing-function`, and `transition-duration`")).toEqual(true);
     expect(transitions?.supported).toEqual(4);
     expect(transitions?.unsupported).toEqual(1);

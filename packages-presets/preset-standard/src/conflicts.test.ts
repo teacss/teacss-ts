@@ -481,6 +481,7 @@ describe("standard conflict table", () => {
     expect(conflicts.overlaps["block-step-insert"]).toEqual(["block-step-insert"]);
     expect(conflicts.overlaps["block-step-align"]).toEqual(["block-step-align"]);
     expect(conflicts.overlaps["block-step-round"]).toEqual(["block-step-round"]);
+    expect(conflicts.keywords.transition).toBeUndefined();
     expect(conflicts.overlaps.radius).toEqual(["border-top-left-radius", "border-top-right-radius", "border-bottom-right-radius", "border-bottom-left-radius", "border-start-start-radius", "border-start-end-radius", "border-end-start-radius", "border-end-end-radius"]);
     expect(conflicts.overlaps["radius-u"]).toEqual(["border-start-start-radius", "border-start-end-radius"]);
     expect(conflicts.overlaps["radius-n"]).toEqual(["border-end-start-radius", "border-end-end-radius"]);

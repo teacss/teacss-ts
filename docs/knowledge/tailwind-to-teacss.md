@@ -171,7 +171,7 @@ TeaCSS spacing 的 family + edge token 一律带 hyphen:`p-t:`、`p-r:`、`m-b:`
 
 | Tailwind | TeaCSS |
 | --- | --- |
-| `transition` `transition-colors` `transition-none` | 最接近的是 `transition transition-timing:smooth` / `transition:colors transition-timing:smooth` / `transition:none`；前两项的 property 集合仍比 Tailwind v4 少，严格迁移需用如 `transition-property:[color,_background-color]` 的完整列表 |
+| `transition` `transition-colors` `transition-none` | 最接近的是 `transition:full transition-timing:smooth` / `transition:colors transition-timing:smooth` / `transition:none`；前两项的 property 集合仍比 Tailwind v4 少，严格迁移需用如 `transition-property:[color,_background-color]` 的完整列表 |
 | `duration-200` `duration-[120ms]` | `transition-duration:200` `transition-duration:[120ms]` |
 | `ease-in-out` `ease-[cubic-bezier(.2,0,.1,1)]` | `transition-timing:smooth` `transition-timing:[cubic-bezier(.2,0,.1,1)]` |
 | `delay-150` | `transition-delay:150` |

@@ -141,8 +141,8 @@ describe("gen-vocab script", () => {
     expect(functionClasses.includes("spatial-navigation-function:grid")).toEqual(false);
   });
 
-  it("keeps the transition root limited to the default and named presets", () => {
-    expect(tables.transitions.transition.map((row) => row.class)).toEqual(["transition", "transition:none", "transition:all", "transition:colors", "transition:opacity", "transition:shadow", "transition:transform"]);
+  it("keeps the transition root limited to explicit named presets", () => {
+    expect(tables.transitions.transition.map((row) => row.class)).toEqual(["transition:full", "transition:none", "transition:all", "transition:colors", "transition:opacity", "transition:shadow", "transition:transform"]);
   });
 
   it("keeps animation range endpoints and dynamic animation forms", () => {

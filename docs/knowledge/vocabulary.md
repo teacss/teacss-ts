@@ -5759,7 +5759,7 @@ Group order:
 
 | 名称 | 结果 |
 |---|---|
-| `transition` | `transition-property:color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, translate, scale, rotate, filter, backdrop-filter;transition-timing-function:ease;transition-duration:150ms;` |
+| `transition:full` | `transition-property:color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, translate, scale, rotate, filter, backdrop-filter;transition-timing-function:ease;transition-duration:150ms;` |
 | `transition:none` | `transition-property:none;transition-timing-function:ease;transition-duration:150ms;` |
 | `transition:all` | `transition-property:all;transition-timing-function:ease;transition-duration:150ms;` |
 | `transition:colors` | `transition-property:color, background-color, border-color, outline-color, text-decoration-color, fill, stroke;transition-timing-function:ease;transition-duration:150ms;` |

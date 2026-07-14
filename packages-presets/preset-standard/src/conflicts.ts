@@ -539,6 +539,4 @@ keyword("sepia", filterComponentAtoms.sepia);
 keyword("backdrop-grayscale", backdropComponentAtoms["backdrop-grayscale"]);
 keyword("backdrop-invert", backdropComponentAtoms["backdrop-invert"]);
 keyword("backdrop-sepia", backdropComponentAtoms["backdrop-sepia"]);
-keyword("transition", transitionAtoms);
-
 export const conflicts: ConflictMeta = { keywords, overlaps };

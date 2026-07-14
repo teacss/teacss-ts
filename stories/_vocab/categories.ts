@@ -707,8 +707,7 @@ export const categories: Record<string, VocabGroup[]> = {
   ],
 
   transitions: [
-    { property: "transition", bare: true, prefixes: [], values: ["transition"] },
-    { property: "transition", prefixes: ["transition"], values: ["none", "all", "colors", "opacity", "shadow", "transform"] },
+    { property: "transition", prefixes: ["transition"], values: ["full", "none", "all", "colors", "opacity", "shadow", "transform"] },
     { property: "transition-property", prefixes: ["transition-property"], values: [...c.transitionPropertyValues, "[color,_opacity]", "$property"] },
     { property: "transition-duration", prefixes: ["transition-duration"], values: ["0", "75", "100", "150", "200", "300", "500", "700", "1000", "[250ms]", "$duration", ...c.globalKeywords] },
     { property: "transition-timing-function", prefixes: ["transition-timing"], values: timingValues },

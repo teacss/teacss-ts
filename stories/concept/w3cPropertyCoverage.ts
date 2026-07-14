@@ -6242,7 +6242,7 @@ const rawW3cPropertyCoverageGroups = [
         "teacss": "unsupported",
         "w3cStatus": "WD",
         "syntax": [],
-        "note": "Not provided because TeaCSS does not expose the complete CSS `transition` shorthand grammar. TeaCSS has a separate same-named `transition` preset, with bare and named forms such as `transition:colors`; those tokens emit only `transition-property`, `transition-timing-function`, and `transition-duration`, so they must not be counted as shorthand-property coverage. Use the individual transition longhands when exact CSS shorthand control is required."
+        "note": "Not provided because TeaCSS does not expose the complete CSS `transition` shorthand grammar. TeaCSS has a separate named preset family with forms such as `transition:full` and `transition:colors`; those tokens emit only `transition-property`, `transition-timing-function`, and `transition-duration`, so they must not be counted as shorthand-property coverage. Use the individual transition longhands when exact CSS shorthand control is required."
       },
       {
         "property": "transition-delay",
