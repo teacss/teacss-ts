@@ -630,9 +630,9 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "stroke-miterlimit", prefixes: ["stroke-miterlimit"], values: ["1", "2", "4", "10"] },
     { property: "clip-rule", prefixes: ["clip-rule"], values: c.fillRuleValues },
     { property: "paint-order", prefixes: ["paint-order"], values: c.paintOrderValues },
-    { property: "marker-start", prefixes: ["svg-marker-start"], values: [...c.markerValues, "url(#arrow-start)", "[url(#arrow-start)]"] },
-    { property: "marker-mid", prefixes: ["svg-marker-mid"], values: [...c.markerValues, "url(#marker-dot)", "[url(#marker-dot)]"] },
-    { property: "marker-end", prefixes: ["svg-marker-end"], values: [...c.markerValues, "url(#arrow-end)", "[url(#arrow-end)]"] },
+    { property: "marker-start", prefixes: ["marker-start"], values: [...c.markerValues, "url(#arrow-start)", "[url(#arrow-start)]"] },
+    { property: "marker-mid", prefixes: ["marker-mid"], values: [...c.markerValues, "url(#marker-dot)", "[url(#marker-dot)]"] },
+    { property: "marker-end", prefixes: ["marker-end"], values: [...c.markerValues, "url(#arrow-end)", "[url(#arrow-end)]"] },
   ],
 
   filters: [

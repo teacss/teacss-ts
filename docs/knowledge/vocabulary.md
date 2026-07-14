@@ -4956,40 +4956,40 @@ Group order:
 
 | 名称 | 结果 |
 |---|---|
-| `svg-marker-start:none` | `marker-start:none;` |
-| `svg-marker-start:inherit` | `marker-start:inherit;` |
-| `svg-marker-start:initial` | `marker-start:initial;` |
-| `svg-marker-start:revert` | `marker-start:revert;` |
-| `svg-marker-start:revert-layer` | `marker-start:revert-layer;` |
-| `svg-marker-start:unset` | `marker-start:unset;` |
-| `svg-marker-start:url(#arrow-start)` | `marker-start:url(#arrow-start);` |
-| `svg-marker-start:[url(#arrow-start)]` | `marker-start:url(#arrow-start);` |
+| `marker-start:none` | `marker-start:none;` |
+| `marker-start:inherit` | `marker-start:inherit;` |
+| `marker-start:initial` | `marker-start:initial;` |
+| `marker-start:revert` | `marker-start:revert;` |
+| `marker-start:revert-layer` | `marker-start:revert-layer;` |
+| `marker-start:unset` | `marker-start:unset;` |
+| `marker-start:url(#arrow-start)` | `marker-start:url(#arrow-start);` |
+| `marker-start:[url(#arrow-start)]` | `marker-start:url(#arrow-start);` |
 
 ### marker-mid
 
 | 名称 | 结果 |
 |---|---|
-| `svg-marker-mid:none` | `marker-mid:none;` |
-| `svg-marker-mid:inherit` | `marker-mid:inherit;` |
-| `svg-marker-mid:initial` | `marker-mid:initial;` |
-| `svg-marker-mid:revert` | `marker-mid:revert;` |
-| `svg-marker-mid:revert-layer` | `marker-mid:revert-layer;` |
-| `svg-marker-mid:unset` | `marker-mid:unset;` |
-| `svg-marker-mid:url(#marker-dot)` | `marker-mid:url(#marker-dot);` |
-| `svg-marker-mid:[url(#marker-dot)]` | `marker-mid:url(#marker-dot);` |
+| `marker-mid:none` | `marker-mid:none;` |
+| `marker-mid:inherit` | `marker-mid:inherit;` |
+| `marker-mid:initial` | `marker-mid:initial;` |
+| `marker-mid:revert` | `marker-mid:revert;` |
+| `marker-mid:revert-layer` | `marker-mid:revert-layer;` |
+| `marker-mid:unset` | `marker-mid:unset;` |
+| `marker-mid:url(#marker-dot)` | `marker-mid:url(#marker-dot);` |
+| `marker-mid:[url(#marker-dot)]` | `marker-mid:url(#marker-dot);` |
 
 ### marker-end
 
 | 名称 | 结果 |
 |---|---|
-| `svg-marker-end:none` | `marker-end:none;` |
-| `svg-marker-end:inherit` | `marker-end:inherit;` |
-| `svg-marker-end:initial` | `marker-end:initial;` |
-| `svg-marker-end:revert` | `marker-end:revert;` |
-| `svg-marker-end:revert-layer` | `marker-end:revert-layer;` |
-| `svg-marker-end:unset` | `marker-end:unset;` |
-| `svg-marker-end:url(#arrow-end)` | `marker-end:url(#arrow-end);` |
-| `svg-marker-end:[url(#arrow-end)]` | `marker-end:url(#arrow-end);` |
+| `marker-end:none` | `marker-end:none;` |
+| `marker-end:inherit` | `marker-end:inherit;` |
+| `marker-end:initial` | `marker-end:initial;` |
+| `marker-end:revert` | `marker-end:revert;` |
+| `marker-end:revert-layer` | `marker-end:revert-layer;` |
+| `marker-end:unset` | `marker-end:unset;` |
+| `marker-end:url(#arrow-end)` | `marker-end:url(#arrow-end);` |
+| `marker-end:[url(#arrow-end)]` | `marker-end:url(#arrow-end);` |
 
 ## filters
 

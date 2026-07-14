@@ -81,6 +81,10 @@ TeaCSS does not expose a `keyframes:<name>` utility. `@keyframes` is a top-level
 
 The bare `filter` and `backdrop-filter` utilities are removed without compatibility aliases. They only replayed TeaCSS's internal custom-property composition pipelines, produced no filter component by themselves, and exposed implementation details that authors and models should not need to understand. Foreground component utilities such as `blur:2x`, `brightness:150`, and `drop-shadow:2x` emit the composed `filter` pipeline directly; backdrop component utilities do the same for `backdrop-filter`. Use `filter:none` or `backdrop-filter:none` for an explicit reset, and use bracket or variable forms such as `filter:[blur(4px)]`, `filter:$value`, `backdrop-filter:[blur(4px)]`, or `backdrop-filter:$value` when replacing the complete CSS property value.
 
+#### Canonical SVG Marker Longhand Names
+
+The SVG marker presentation utilities use the standard CSS property spellings: `marker-start:`, `marker-mid:`, and `marker-end:`. The former `svg-marker-start:`, `svg-marker-mid:`, and `svg-marker-end:` spellings are removed without compatibility aliases. The three exact property prefixes take precedence over the dash-separated `marker-` pseudo-element variant form, while the existing `marker:…` pseudo-element variant remains available.
+
 #### Accepted Whitelist Items: `white-space:`, `vertical-align:`, and `text-wrap:`
 
 `white-space:`, `vertical-align:`, and `text-wrap:` remain permanent shorthand surfaces rather than temporary compatibility exceptions. Each expresses a conventional whole text-layout intent, maps directly to the same-named CSS declaration, and has a complete value visible in the token. Complete bracket values, full-shorthand variables, and global keywords remain available, while the corresponding focused longhands remain available for independent composition and overrides.

@@ -7307,9 +7307,9 @@ const rawW3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "FPWD",
         "syntax": [
-          "svg-marker-end:"
+          "marker-end:"
         ],
-        "note": "Supported because `marker-end` is a focused paint and visual-rendering control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `svg-marker-end:` because that is the established project vocabulary for this area; the coverage row keeps the W3C property visible so the alias remains auditable. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. The indexed W3C status is early; TeaCSS support here is limited to the documented rule and should not be read as a claim that the whole module is finalized."
+        "note": "Supported because `marker-end` is a focused paint and visual-rendering control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes the standard property spelling as `marker-end:`, so the token and emitted declaration stay directly predictable. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. The indexed W3C status is early; TeaCSS support here is limited to the documented rule and should not be read as a claim that the whole module is finalized."
       },
       {
         "property": "marker-knockout-left",
@@ -7333,9 +7333,9 @@ const rawW3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "FPWD",
         "syntax": [
-          "svg-marker-mid:"
+          "marker-mid:"
         ],
-        "note": "Supported because `marker-mid` is a focused paint and visual-rendering control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `svg-marker-mid:` because that is the established project vocabulary for this area; the coverage row keeps the W3C property visible so the alias remains auditable. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. The indexed W3C status is early; TeaCSS support here is limited to the documented rule and should not be read as a claim that the whole module is finalized."
+        "note": "Supported because `marker-mid` is a focused paint and visual-rendering control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes the standard property spelling as `marker-mid:`, so the token and emitted declaration stay directly predictable. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. The indexed W3C status is early; TeaCSS support here is limited to the documented rule and should not be read as a claim that the whole module is finalized."
       },
       {
         "property": "marker-pattern",
@@ -7359,9 +7359,9 @@ const rawW3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "FPWD",
         "syntax": [
-          "svg-marker-start:"
+          "marker-start:"
         ],
-        "note": "Supported because `marker-start` is a focused paint and visual-rendering control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes it as `svg-marker-start:` because that is the established project vocabulary for this area; the coverage row keeps the W3C property visible so the alias remains auditable. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. The indexed W3C status is early; TeaCSS support here is limited to the documented rule and should not be read as a claim that the whole module is finalized."
+        "note": "Supported because `marker-start` is a focused paint and visual-rendering control with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS exposes the standard property spelling as `marker-start:`, so the token and emitted declaration stay directly predictable. It changes a visible rendering surface, so Storybook can place the token, emitted declaration, and rendered effect next to each other without relying on hidden setup. The indexed W3C status is early; TeaCSS support here is limited to the documented rule and should not be read as a claim that the whole module is finalized."
       }
     ],
   },

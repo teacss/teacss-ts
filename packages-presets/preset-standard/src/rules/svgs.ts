@@ -162,9 +162,9 @@ export const svgs: Rule<Theme>[] = [
   ...makeStaticRules("paint-order", constants.paintOrderValues),
 
   // SVG marker presentation attributes.
-  ...makeStaticRules("svg-marker-start", constants.markerValues, { property: "marker-start" }),
-  ...makeStaticRules("svg-marker-mid", constants.markerValues, { property: "marker-mid" }),
-  ...makeStaticRules("svg-marker-end", constants.markerValues, { property: "marker-end" }),
+  ...makeStaticRules("marker-start", constants.markerValues),
+  ...makeStaticRules("marker-mid", constants.markerValues),
+  ...makeStaticRules("marker-end", constants.markerValues),
 
   // Current Fill and Stroke longhands. `fill-color` accepts one color;
   // `stroke-color` accepts a comma-separated color list. Legacy paint values
@@ -186,7 +186,7 @@ export const svgs: Rule<Theme>[] = [
   globalValueRule(/^fill-rule:(.+)$/, "fill-rule", "fill-rule:[]"),
   globalValueRule(/^clip-rule:(.+)$/, "clip-rule", "clip-rule:[]"),
   globalValueRule(/^paint-order:(.+)$/, "paint-order", "paint-order:[]"),
-  markerRule(/^svg-marker-start:(.+)$/, "marker-start", ["svg-marker-start:none", "svg-marker-start:url(#arrow)", "svg-marker-start:[]"]),
-  markerRule(/^svg-marker-mid:(.+)$/, "marker-mid", ["svg-marker-mid:none", "svg-marker-mid:url(#dot)", "svg-marker-mid:[]"]),
-  markerRule(/^svg-marker-end:(.+)$/, "marker-end", ["svg-marker-end:none", "svg-marker-end:url(#arrow)", "svg-marker-end:[]"]),
+  markerRule(/^marker-start:(.+)$/, "marker-start", ["marker-start:none", "marker-start:url(#arrow)", "marker-start:[]"]),
+  markerRule(/^marker-mid:(.+)$/, "marker-mid", ["marker-mid:none", "marker-mid:url(#dot)", "marker-mid:[]"]),
+  markerRule(/^marker-end:(.+)$/, "marker-end", ["marker-end:none", "marker-end:url(#arrow)", "marker-end:[]"]),
 ];

@@ -482,40 +482,40 @@ const paintOrderWideRows: SvgDemoRow[] = [
 ];
 
 const markerStartRows: SvgDemoRow[] = [
-  { className: "svg-marker-start:none", css: "marker-start:none;", guidance: "Draws no marker at the path's first vertex.", sample: <MarkerPathSample className="svg-marker-start:none svg-marker-mid:url(#start-marker-dot) svg-marker-end:url(#start-arrow-end)" /> },
+  { className: "marker-start:none", css: "marker-start:none;", guidance: "Draws no marker at the path's first vertex.", sample: <MarkerPathSample className="marker-start:none marker-mid:url(#start-marker-dot) marker-end:url(#start-arrow-end)" /> },
   {
-    className: "svg-marker-start:url(#start-arrow-start)",
+    className: "marker-start:url(#start-arrow-start)",
     css: "marker-start:url(#start-arrow-start);",
     guidance: "References an SVG marker for the first vertex of the path.",
-    sample: <MarkerPathSample className="svg-marker-start:url(#start-arrow-start) svg-marker-mid:url(#start-marker-dot) svg-marker-end:url(#start-arrow-end)" />,
+    sample: <MarkerPathSample className="marker-start:url(#start-arrow-start) marker-mid:url(#start-marker-dot) marker-end:url(#start-arrow-end)" />,
   },
   {
-    className: "svg-marker-start:[url(#start-arrow-start)]",
+    className: "marker-start:[url(#start-arrow-start)]",
     css: "marker-start:url(#start-arrow-start);",
     guidance: "Uses bracket syntax for an explicit marker reference value.",
-    sample: <MarkerPathSample className="svg-marker-start:[url(#start-arrow-start)] svg-marker-mid:url(#start-marker-dot) svg-marker-end:url(#start-arrow-end)" />,
+    sample: <MarkerPathSample className="marker-start:[url(#start-arrow-start)] marker-mid:url(#start-marker-dot) marker-end:url(#start-arrow-end)" />,
   },
 ];
 
 const markerMidRows: SvgDemoRow[] = [
-  { className: "svg-marker-mid:none", css: "marker-mid:none;", guidance: "Draws no markers on the path's middle vertices.", sample: <MarkerPathSample className="svg-marker-start:url(#mid-arrow-start) svg-marker-mid:none svg-marker-end:url(#mid-arrow-end)" /> },
-  { className: "svg-marker-mid:url(#mid-marker-dot)", css: "marker-mid:url(#mid-marker-dot);", guidance: "References an SVG marker for every middle vertex.", sample: <MarkerPathSample className="svg-marker-start:url(#mid-arrow-start) svg-marker-mid:url(#mid-marker-dot) svg-marker-end:url(#mid-arrow-end)" /> },
+  { className: "marker-mid:none", css: "marker-mid:none;", guidance: "Draws no markers on the path's middle vertices.", sample: <MarkerPathSample className="marker-start:url(#mid-arrow-start) marker-mid:none marker-end:url(#mid-arrow-end)" /> },
+  { className: "marker-mid:url(#mid-marker-dot)", css: "marker-mid:url(#mid-marker-dot);", guidance: "References an SVG marker for every middle vertex.", sample: <MarkerPathSample className="marker-start:url(#mid-arrow-start) marker-mid:url(#mid-marker-dot) marker-end:url(#mid-arrow-end)" /> },
   {
-    className: "svg-marker-mid:[url(#mid-marker-dot)]",
+    className: "marker-mid:[url(#mid-marker-dot)]",
     css: "marker-mid:url(#mid-marker-dot);",
     guidance: "Uses bracket syntax for an explicit middle-vertex marker reference.",
-    sample: <MarkerPathSample className="svg-marker-start:url(#mid-arrow-start) svg-marker-mid:[url(#mid-marker-dot)] svg-marker-end:url(#mid-arrow-end)" />,
+    sample: <MarkerPathSample className="marker-start:url(#mid-arrow-start) marker-mid:[url(#mid-marker-dot)] marker-end:url(#mid-arrow-end)" />,
   },
 ];
 
 const markerEndRows: SvgDemoRow[] = [
-  { className: "svg-marker-end:none", css: "marker-end:none;", guidance: "Draws no marker at the path's final vertex.", sample: <MarkerPathSample className="svg-marker-start:url(#end-arrow-start) svg-marker-mid:url(#end-marker-dot) svg-marker-end:none" /> },
-  { className: "svg-marker-end:url(#end-arrow-end)", css: "marker-end:url(#end-arrow-end);", guidance: "References an SVG marker for the final vertex of the path.", sample: <MarkerPathSample className="svg-marker-start:url(#end-arrow-start) svg-marker-mid:url(#end-marker-dot) svg-marker-end:url(#end-arrow-end)" /> },
+  { className: "marker-end:none", css: "marker-end:none;", guidance: "Draws no marker at the path's final vertex.", sample: <MarkerPathSample className="marker-start:url(#end-arrow-start) marker-mid:url(#end-marker-dot) marker-end:none" /> },
+  { className: "marker-end:url(#end-arrow-end)", css: "marker-end:url(#end-arrow-end);", guidance: "References an SVG marker for the final vertex of the path.", sample: <MarkerPathSample className="marker-start:url(#end-arrow-start) marker-mid:url(#end-marker-dot) marker-end:url(#end-arrow-end)" /> },
   {
-    className: "svg-marker-end:[url(#end-arrow-end)]",
+    className: "marker-end:[url(#end-arrow-end)]",
     css: "marker-end:url(#end-arrow-end);",
     guidance: "Uses bracket syntax for an explicit final-vertex marker reference.",
-    sample: <MarkerPathSample className="svg-marker-start:url(#end-arrow-start) svg-marker-mid:url(#end-marker-dot) svg-marker-end:[url(#end-arrow-end)]" />,
+    sample: <MarkerPathSample className="marker-start:url(#end-arrow-start) marker-mid:url(#end-marker-dot) marker-end:[url(#end-arrow-end)]" />,
   },
 ];
 
@@ -527,7 +527,7 @@ function markerGuidance(property: string, value: string) {
 }
 
 function MarkerDemo({ property, intro, rows, markerPrefix }: { property: "marker-start" | "marker-mid" | "marker-end"; intro: ReactNode; rows: readonly SvgDemoRow[]; markerPrefix: "start" | "mid" | "end" }) {
-  const classPrefix = `svg-${property}`;
+  const classPrefix = property;
   return (
     <DemoCanvasWithReference
       title={property}

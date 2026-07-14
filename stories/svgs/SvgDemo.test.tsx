@@ -16,7 +16,11 @@ describe("SVG story presentation", () => {
     const paintHtml = renderToStaticMarkup(<PaintOrderDemo />);
 
     expect(markerHtml.includes('<marker id="start-arrow-start"')).toEqual(true);
-    expect(markerHtml.includes("svg-marker-start:url(#start-arrow-start)")).toEqual(true);
+    expect(markerHtml.includes("marker-start:url(#start-arrow-start)")).toEqual(true);
+    expect(markerHtml.includes("marker-mid:url(#start-marker-dot)")).toEqual(true);
+    expect(markerHtml.includes("marker-end:url(#start-arrow-end)")).toEqual(true);
+    expect(markerHtml.includes('data-token="svg-marker-')).toEqual(false);
+    expect(/class="[^"]*svg-marker-/.test(markerHtml)).toEqual(false);
     expect(paintHtml.includes("paint-order:[stroke_fill]")).toEqual(true);
   });
 

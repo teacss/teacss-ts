@@ -263,9 +263,9 @@ function overlapProbe(prefix: string): string {
     "view-transition-class": "view-transition-class:none",
     "view-transition-group": "view-transition-group:normal",
     "view-transition-scope": "view-transition-scope:none",
-    "svg-marker-start": "svg-marker-start:none",
-    "svg-marker-mid": "svg-marker-mid:none",
-    "svg-marker-end": "svg-marker-end:none",
+    "marker-start": "marker-start:none",
+    "marker-mid": "marker-mid:none",
+    "marker-end": "marker-end:none",
     "pause-before": "pause-before:none",
     "pause-after": "pause-after:none",
     "rest-before": "rest-before:none",
@@ -670,9 +670,9 @@ describe("pre-bound cn (preset-standard/merge)", () => {
     expect(cn("fill-rule:nonzero", "fill-rule:auto")).toEqual("fill-rule:nonzero fill-rule:auto");
     expect(cn("clip-rule:evenodd", "clip-rule:auto")).toEqual("clip-rule:evenodd clip-rule:auto");
     expect(cn("paint-order:normal", "paint-order:auto")).toEqual("paint-order:normal paint-order:auto");
-    expect(cn("svg-marker-start:none", "svg-marker-start:arrow")).toEqual("svg-marker-start:none svg-marker-start:arrow");
-    expect(cn("svg-marker-mid:none", "svg-marker-mid:dot")).toEqual("svg-marker-mid:none svg-marker-mid:dot");
-    expect(cn("svg-marker-end:none", "svg-marker-end:arrow")).toEqual("svg-marker-end:none svg-marker-end:arrow");
+    expect(cn("marker-start:none", "marker-start:arrow")).toEqual("marker-start:none marker-start:arrow");
+    expect(cn("marker-mid:none", "marker-mid:dot")).toEqual("marker-mid:none marker-mid:dot");
+    expect(cn("marker-end:none", "marker-end:arrow")).toEqual("marker-end:none marker-end:arrow");
   });
 
   it("preserves clearly invalid graphics values beside valid values", () => {
@@ -711,7 +711,7 @@ describe("pre-bound cn (preset-standard/merge)", () => {
     expect(cn("fill-color:red-800", "fill-color:[#abc]")).toEqual("fill-color:[#abc]");
     expect(cn("fill-color:red-800", "fill-color:[color-layers(red,_blue)]")).toEqual("fill-color:[color-layers(red,_blue)]");
     expect(cn("stroke-color:red-800", "stroke-color:[red,_blue]")).toEqual("stroke-color:[red,_blue]");
-    expect(cn("svg-marker-start:none", "svg-marker-start:url(#arrow)")).toEqual("svg-marker-start:url(#arrow)");
+    expect(cn("marker-start:none", "marker-start:url(#arrow)")).toEqual("marker-start:url(#arrow)");
     expect(cn("aspect-ratio:square", "aspect-ratio:[auto_4/3]")).toEqual("aspect-ratio:[auto_4/3]");
     expect(cn("image-orientation:none", "image-orientation:[hypot(3deg,_4deg)]")).toEqual("image-orientation:[hypot(3deg,_4deg)]");
     expect(cn("stroke-dasharray:4", "stroke-dasharray:[calc(1px_-_2px)_2px]")).toEqual("stroke-dasharray:[calc(1px_-_2px)_2px]");

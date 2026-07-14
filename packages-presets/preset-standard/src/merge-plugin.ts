@@ -1306,7 +1306,7 @@ function isClearlyInvalidReviewedToken(token: MergerTokenView): boolean {
   if (token.prefix === "stroke-linejoin") return isClearlyInvalidEnumValue(value, new Set(["miter", "round", "bevel", "crop", "arcs", "fallback"]));
   if (token.prefix === "fill-rule" || token.prefix === "clip-rule") return isClearlyInvalidEnumValue(value, new Set(["nonzero", "evenodd"]));
   if (token.prefix === "paint-order") return isClearlyInvalidEnumValue(value, new Set(["normal", "fill", "stroke", "markers"]));
-  if (token.prefix === "svg-marker-start" || token.prefix === "svg-marker-mid" || token.prefix === "svg-marker-end") {
+  if (token.prefix === "marker-start" || token.prefix === "marker-mid" || token.prefix === "marker-end") {
     if (value === "none" || isCssVariableToken(value) || globalKeywords.has(value)) return false;
     const candidate = decodeArbitraryValue(value) ?? value;
     return !/^url\(.+\)$/i.test(candidate);
