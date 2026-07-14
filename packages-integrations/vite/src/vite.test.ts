@@ -281,6 +281,76 @@ it("reloads the CSS configuration entry when it changes", async () => {
   expect(css.includes("#111111")).toEqual(false);
 });
 
+it("replays source transformers after the CSS configuration reloads", async () => {
+  const configRoot = configTempDir("config-transform-replay-");
+  const entry = join(configRoot, "index.css");
+  const id = join(configRoot, "app.tsx");
+  writeFileSync(entry, '@preset "@teacss/preset-standard";\n@custom { --color-brand-500: #111111; }\n@teacss;\n');
+  const plugins = pluginTeacss();
+  const main = plugins[0] as any;
+
+  await main.configResolved({ command: "serve", root: configRoot });
+  const resolved = await main.resolveId("virtual:teacss.css");
+  await main.transform('<div class=":css-card: d:flex"></div>', id);
+  expect((await main.load(resolved)).includes("display:flex")).toEqual(true);
+
+  writeFileSync(entry, '@preset "@teacss/preset-standard";\n@custom { --color-brand-500: #222222; }\n@teacss;\n');
+  await main.watchChange.call({ addWatchFile() {} }, entry, { event: "update" });
+
+  const css = await main.load(resolved);
+  expect(css.includes(".css-card")).toEqual(true);
+  expect(css.includes("display:flex")).toEqual(true);
+});
+
+it("finishes in-flight transforms before configuration replay", async () => {
+  const configRoot = configTempDir("config-transform-pending-");
+  const entry = join(configRoot, "index.css");
+  const id = join(configRoot, "app.tsx");
+  writeFileSync(entry, '@preset "@teacss/preset-standard";\n@teacss;\n');
+  let markStarted!: () => void;
+  let release!: () => void;
+  const started = new Promise<void>((resolve) => {
+    markStarted = resolve;
+  });
+  const pending = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  let first = true;
+  const events: string[] = [];
+  const plugins = pluginTeacss(undefined, {
+    transformers: [
+      {
+        name: "stateful-replay-test",
+        idFilter: (moduleId) => moduleId.endsWith(".tsx"),
+        async transform() {
+          if (first) {
+            first = false;
+            markStarted();
+            await pending;
+          }
+          events.push("transform");
+        },
+        onModuleRemoved(moduleId) {
+          if (moduleId === id) events.push("remove");
+        },
+      },
+    ],
+  });
+  const main = plugins[0] as any;
+
+  await main.configResolved({ command: "serve", root: configRoot });
+  const transform = main.transform('<div class="p:4"></div>', id);
+  await started;
+
+  writeFileSync(entry, '@preset "@teacss/preset-standard";\n@custom { --color-brand-500: #222222; }\n@teacss;\n');
+  const reload = main.watchChange.call({ addWatchFile() {} }, entry, { event: "update" });
+  await Promise.resolve();
+  release();
+  await Promise.all([transform, reload]);
+
+  expect(events).toEqual(["transform", "remove", "transform"]);
+});
+
 it("inlines @apply (incl. conditions) in .css via the directives transformer", async () => {
   const plugins = pluginTeacss({ presets: [presetStandard()] });
   const main = plugins[0] as any;

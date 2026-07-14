@@ -51,6 +51,9 @@ export function pluginTeacss<Theme extends object>(configOrPath?: TeacssVitePlug
   // a config reload while Vite is watching.
   const configSources = new Set<string>();
   const latestTransforms = new Map<string, object>();
+  const moduleSources = new Map<string, string>();
+  const pendingTransforms = new Set<Promise<void>>();
+  let configReplay: Promise<void> | undefined;
 
   function recordConfigSources(root?: string) {
     const activeSources = ctx.getConfigFileList().map(normalizePath);
@@ -92,6 +95,68 @@ export function pluginTeacss<Theme extends object>(configOrPath?: TeacssVitePlug
     disposeInvalidation?.();
     disposeInvalidation = undefined;
     server = undefined;
+  }
+
+  async function transformModule(code: string, id: string, recordSource: boolean) {
+    const request = {};
+    latestTransforms.set(id, request);
+    try {
+      const transformed = await applyTransformerPipeline(ctx, code, id);
+      if (latestTransforms.get(id) !== request) return transformed ?? null;
+      if (ctx.filter(code, id)) {
+        if (recordSource) moduleSources.set(id, code);
+        await ctx.extract(transformed?.code ?? code, id);
+      } else {
+        if (recordSource) moduleSources.delete(id);
+        if (ctx.modules.has(id)) await ctx.extract("", id);
+      }
+      return transformed ?? null;
+    } finally {
+      if (latestTransforms.get(id) === request) latestTransforms.delete(id);
+    }
+  }
+
+  async function trackTransform(code: string, id: string) {
+    if (configReplay) await configReplay;
+    const task = transformModule(code, id, true);
+    const settled = task.then(
+      () => {},
+      () => {},
+    );
+    pendingTransforms.add(settled);
+    try {
+      return await task;
+    } finally {
+      pendingTransforms.delete(settled);
+    }
+  }
+
+  async function waitForTransforms() {
+    while (pendingTransforms.size) await Promise.all(pendingTransforms);
+  }
+
+  async function replayModules() {
+    const sources = Array.from(moduleSources);
+    for (const [id] of sources) await ctx.extract("", id);
+    await ctx.reloadConfig();
+    recordConfigSources(ctx.root);
+    await resolveEntryId();
+    for (const [id, code] of sources) await transformModule(code, id, false);
+  }
+
+  async function scheduleConfigReplay() {
+    const previous = configReplay;
+    const replay = (async () => {
+      if (previous) await previous.catch(() => {});
+      await waitForTransforms();
+      await replayModules();
+    })();
+    configReplay = replay;
+    try {
+      await replay;
+    } finally {
+      if (configReplay === replay) configReplay = undefined;
+    }
   }
 
   const main: Plugin = {
@@ -168,42 +233,33 @@ export function pluginTeacss<Theme extends object>(configOrPath?: TeacssVitePlug
 
     async transform(code, id) {
       if (id === resolvedEntry) return null;
-      const request = {};
-      latestTransforms.set(id, request);
       // Run the source transformers in enforce order so `pre` transformers
       // (e.g. `transformerCompileClass`, which rewrites `:css: …` before
       // extraction) and `default` ones (e.g. `@apply` in `.css`) both fire. Each
       // phase threads its output forward; a given file is normally changed by at
       // most one phase, so the last phase's sourcemap maps back to the original.
-      try {
-        const transformed = await applyTransformerPipeline(ctx, code, id);
-        if (latestTransforms.get(id) !== request) return transformed ?? null;
-        if (ctx.filter(code, id)) {
-          await ctx.extract(transformed?.code ?? code, id);
-        } else if (ctx.modules.has(id)) await ctx.extract("", id);
-        return transformed ?? null;
-      } finally {
-        if (latestTransforms.get(id) === request) latestTransforms.delete(id);
-      }
+      return await trackTransform(code, id);
     },
 
     async watchChange(id, change) {
       let changed = false;
+      const configChanged = configSources.has(normalizePath(id));
 
-      if (configSources.has(normalizePath(id))) {
-        await ctx.reloadConfig();
-        recordConfigSources(ctx.root);
+      if (configChanged) {
+        await scheduleConfigReplay();
         for (const file of configSources) this.addWatchFile(file);
-        await resolveEntryId();
         changed = true;
-      }
+      } else if (configReplay) await configReplay;
 
       if (change.event === "delete") {
         const deletedModuleIds = new Set([id]);
-        for (const moduleId of [...ctx.modules.keys(), ...latestTransforms.keys()]) {
+        for (const moduleId of [...ctx.modules.keys(), ...latestTransforms.keys(), ...moduleSources.keys()]) {
           if (moduleId === id || moduleId.startsWith(`${id}?`)) deletedModuleIds.add(moduleId);
         }
-        for (const moduleId of deletedModuleIds) latestTransforms.delete(moduleId);
+        for (const moduleId of deletedModuleIds) {
+          latestTransforms.delete(moduleId);
+          moduleSources.delete(moduleId);
+        }
         await Promise.all(Array.from(deletedModuleIds, (moduleId) => ctx.extract("", moduleId)));
         changed = true;
       }
