@@ -1,4 +1,6 @@
 import { describe, expect, it } from "bun:test";
+import { chmod, mkdtemp, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { presetStandard } from "@teacss/preset-standard";
 import { generate, generateEntryCss, optimize, pluginTeacss, resolveMinify, transformCss } from "./index";
@@ -131,6 +133,25 @@ describe("@teacss/rsbuild generate", () => {
     });
 
     expect(css.includes(".source\\:matched")).toEqual(true);
+  });
+
+  it("reports unreadable scanned files instead of treating them as empty", async () => {
+    const root = await mkdtemp(join(tmpdir(), "teacss-rsbuild-read-"));
+    const source = join(root, "blocked.tea");
+    await writeFile(source, '<div class="p:4" />\n');
+    await chmod(source, 0);
+
+    try {
+      await expect(
+        generate({
+          cwd: root,
+          config: { content: { filesystem: ["blocked.tea"] }, presets: [presetStandard()] },
+        }),
+      ).rejects.toThrow();
+    } finally {
+      await chmod(source, 0o600);
+      await rm(root, { recursive: true, force: true });
+    }
   });
 });
 

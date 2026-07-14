@@ -12,6 +12,15 @@ const CSS_RE = /\.css$/;
 const NAMESPACE = "teacss";
 const DEFAULT_IGNORE = ["**/node_modules/**", "**/dist/**", "**/build/**"];
 
+async function readSourceFile(file: string): Promise<string> {
+  try {
+    return await readFile(file, "utf8");
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === "ENOENT") return "";
+    throw error;
+  }
+}
+
 /**
  * Bun plugin for TeaCSS. Use it with `Bun.build` (or a `bunfig.toml` preload):
  *
@@ -53,7 +62,7 @@ export function pluginTeacss(configOrPath?: UserConfig<object> | string, default
         const files = await glob(globs, { cwd: root, absolute: true, ignore: DEFAULT_IGNORE });
         const extracted = await Promise.all(
           files.map(async (file) => {
-            const source = await readFile(file, "utf8").catch(() => "");
+            const source = await readSourceFile(file);
             return ctx.generator.applyExtractors(source, file, new Set<string>());
           }),
         );

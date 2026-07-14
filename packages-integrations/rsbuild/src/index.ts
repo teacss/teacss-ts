@@ -28,6 +28,15 @@ export const DEFAULT_TARGETS: Targets = { safari: v(14), chrome: v(90), firefox:
 
 const DEFAULT_IGNORE = ["**/node_modules/**", "**/dist/**", "**/build/**", "**/storybook-static/**"];
 
+async function readSourceFile(file: string): Promise<string> {
+  try {
+    return await readFile(file, "utf8");
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === "ENOENT") return "";
+    throw error;
+  }
+}
+
 function matches(pattern: RegExp, value: string): boolean {
   pattern.lastIndex = 0;
   const matched = pattern.test(value);
@@ -70,11 +79,11 @@ export interface TeacssPluginOptions extends TeacssGenerateOptions {
   apply?: boolean | { test?: RegExp };
 }
 
-/** Read the text of every file matched by `globs` (missing/unreadable → ""). */
+/** Read every matched file; tolerate a file deleted between globbing and reading. */
 async function readContent(cwd: string, globs: string[], ignore: string[]): Promise<{ files: string[]; sources: string[] }> {
   const { glob } = await import("tinyglobby");
   const files = await glob(globs, { cwd, absolute: true, ignore });
-  const sources = await Promise.all(files.map((file) => readFile(file, "utf8").catch(() => "")));
+  const sources = await Promise.all(files.map(readSourceFile));
   return { files, sources };
 }
 
@@ -110,7 +119,7 @@ export function makeReadSources(base: string, ignore: string[] = DEFAULT_IGNORE)
   return async (includes: string[], excludes: string[]): Promise<{ files: string[]; sources: string[] }> => {
     const { glob } = await import("tinyglobby");
     const files = await glob(includes, { cwd: base, absolute: true, ignore: [...excludes, ...ignore] });
-    const sources = await Promise.all(files.map((file) => readFile(file, "utf8").catch(() => "")));
+    const sources = await Promise.all(files.map(readSourceFile));
     return { files, sources };
   };
 }

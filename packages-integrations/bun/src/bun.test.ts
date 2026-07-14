@@ -1,5 +1,5 @@
 import { afterAll, describe, expect, it } from "bun:test";
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { chmodSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { presetStandard } from "@teacss/preset-standard";
@@ -64,5 +64,29 @@ describe("@teacss/bun plugin", () => {
 
     const css = await cssFrom(out);
     expect(css.includes(".source\\:matched")).toEqual(true);
+  });
+
+  it("reports unreadable scanned files instead of treating them as empty", async () => {
+    const source = join(root, "blocked.tea");
+    writeFileSync(source, '<div class="p:4" />\n');
+    chmodSync(source, 0);
+
+    try {
+      await expect(
+        Bun.build({
+          entrypoints: [join(root, "entry.ts")],
+          root,
+          plugins: [
+            pluginTeacss({
+              presets: [presetStandard()],
+              content: { filesystem: ["blocked.tea"] },
+            }),
+          ],
+        }),
+      ).rejects.toThrow();
+    } finally {
+      chmodSync(source, 0o600);
+      rmSync(source, { force: true });
+    }
   });
 });
