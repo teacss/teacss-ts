@@ -151,6 +151,7 @@ export function createInspectorApi(ctx: TeacssPluginContext, store: InspectorSto
  */
 export function pluginInspector(): Plugin {
   const modules = new Map<string, ModuleEntry>();
+  const latestModuleTransforms = new Map<string, object>();
   let version = 0;
   const bump = () => {
     version++;
@@ -171,18 +172,29 @@ export function pluginInspector(): Plugin {
 
     async transform(code, id) {
       if (!ctx) return null;
-      if (!ctx.filter(code, id)) return null;
-      await ctx.ready;
-      // Mirror the engine's extraction: strip `@teacss-skip` regions so the
-      // inspector counts the same tokens the real stylesheet contains.
-      const tokens = (await ctx.generator.applyExtractors(code.replace(SKIP_COMMENT_RE, ""), id, new Set<string>())) as Set<string>;
       const key = cleanId(id);
-      // Store under a query-free key (dedupes HMR `?v=` variants); drop the module
-      // when it no longer uses any token so the sidebar/overview don't go stale.
-      if (tokens.size) modules.set(key, { code, tokens });
-      else modules.delete(key);
-      bump();
-      return null;
+      const request = {};
+      latestModuleTransforms.set(key, request);
+      if (!ctx.filter(code, id)) {
+        latestModuleTransforms.delete(key);
+        if (modules.delete(key)) bump();
+        return null;
+      }
+      try {
+        await ctx.ready;
+        // Mirror the engine's extraction: strip `@teacss-skip` regions so the
+        // inspector counts the same tokens the real stylesheet contains.
+        const tokens = (await ctx.generator.applyExtractors(code.replace(SKIP_COMMENT_RE, ""), id, new Set<string>())) as Set<string>;
+        if (latestModuleTransforms.get(key) !== request) return null;
+        // Store under a query-free key (dedupes HMR `?v=` variants); drop the module
+        // when it no longer uses any token so the sidebar/overview don't go stale.
+        if (tokens.size) modules.set(key, { code, tokens });
+        else modules.delete(key);
+        bump();
+        return null;
+      } finally {
+        if (latestModuleTransforms.get(key) === request) latestModuleTransforms.delete(key);
+      }
     },
 
     async configureServer(server) {
@@ -190,7 +202,9 @@ export function pluginInspector(): Plugin {
       await ctx.ready;
       // Evict deleted/renamed files so they leave the sidebar and overview.
       server.watcher.on("unlink", (file) => {
-        if (modules.delete(cleanId(file))) bump();
+        const key = cleanId(file);
+        latestModuleTransforms.delete(key);
+        if (modules.delete(key)) bump();
       });
       const clientDir = fileURLToPath(new URL("./client", import.meta.url));
       server.middlewares.use(`/${CLIENT_BASE}`, sirv(clientDir, { single: true, dev: true }));

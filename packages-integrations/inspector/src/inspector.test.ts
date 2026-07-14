@@ -3,7 +3,7 @@ import type { IncomingMessage, ServerResponse } from "node:http";
 import { createGenerator, type TeacssPluginContext } from "@teacss/core";
 import { presetStandard } from "@teacss/preset-standard";
 import { allTokens, categoryOf, generateDTO } from "./analyzer";
-import { createInspectorApi, pluginInspector } from "./index";
+import { API_BASE, createInspectorApi, pluginInspector } from "./index";
 
 it("generateDTO returns css, layers and matched tokens with module attribution", async () => {
   const generator = await createGenerator({ presets: [presetStandard()] });
@@ -76,6 +76,41 @@ function caller(handler: ReturnType<typeof createInspectorApi>) {
   };
 }
 
+function deferred<T>() {
+  let resolve!: (value: T) => void;
+  const promise = new Promise<T>((done) => {
+    resolve = done;
+  });
+  return { promise, resolve };
+}
+
+async function mountInspector(ctx: TeacssPluginContext) {
+  const plugin = pluginInspector();
+  (plugin.configResolved as any)({ plugins: [{ name: "teacss:api", api: { getContext: () => ctx } }], logger: { warn() {} } });
+
+  let api!: ReturnType<typeof createInspectorApi>;
+  let unlink!: (file: string) => void;
+  await (plugin.configureServer as any)({
+    watcher: {
+      on(event: string, handler: (file: string) => void) {
+        if (event === "unlink") unlink = handler;
+      },
+    },
+    middlewares: {
+      use(route: string, handler: ReturnType<typeof createInspectorApi>) {
+        if (route === `/${API_BASE}`) api = handler;
+      },
+    },
+    config: { server: { port: 5173 }, logger: { info() {} } },
+  });
+
+  return {
+    call: caller(api),
+    transform: (code: string, id: string) => (plugin.transform as any)(code, id),
+    unlink,
+  };
+}
+
 it("createInspectorApi routes /, /overview, /repl, /module; 404 + host/size guards", async () => {
   const generator = await createGenerator({ presets: [presetStandard()] });
   const store = { modules: new Map([["a.tsx", { code: '<div class="p:4" />', tokens: new Set(["p:4"]) }]]), version: () => 1 };
@@ -113,4 +148,39 @@ it("/overview is recomputed only when the store version changes (cache)", async 
   const fresh = await call("/overview");
   expect(fresh.body.matched.some((m: { token: string }) => m.token === "d:flex")).toBe(true);
   expect(fresh.body.matched.some((m: { token: string }) => m.token === "p:4")).toBe(false);
+});
+
+it("keeps the newest inspector transform when extraction finishes out of order", async () => {
+  const generator = await createGenerator({ presets: [presetStandard()] });
+  const oldExtraction = deferred<Set<string>>();
+  const newExtraction = deferred<Set<string>>();
+  (generator as any).applyExtractors = (code: string) => (code === "old" ? oldExtraction.promise : newExtraction.promise);
+  const ctx = { ...fakeCtx(generator), filter: () => true, onInvalidate() {} } as TeacssPluginContext;
+  const inspector = await mountInspector(ctx);
+
+  const oldTransform = inspector.transform("old", "/a.tsx");
+  const newTransform = inspector.transform("new", "/a.tsx");
+  newExtraction.resolve(new Set(["d:flex"]));
+  await newTransform;
+  oldExtraction.resolve(new Set(["p:4"]));
+  await oldTransform;
+
+  const module = await inspector.call(`/module?id=${encodeURIComponent("/a.tsx")}`);
+  expect(module.body.code).toEqual("new");
+  expect(module.body.matched.map((item: { token: string }) => item.token)).toEqual(["d:flex"]);
+});
+
+it("does not restore an unlinked module after an in-flight extraction", async () => {
+  const generator = await createGenerator({ presets: [presetStandard()] });
+  const extraction = deferred<Set<string>>();
+  (generator as any).applyExtractors = () => extraction.promise;
+  const ctx = { ...fakeCtx(generator), filter: () => true, onInvalidate() {} } as TeacssPluginContext;
+  const inspector = await mountInspector(ctx);
+
+  const transform = inspector.transform("old", "/a.tsx");
+  inspector.unlink("/a.tsx");
+  extraction.resolve(new Set(["p:4"]));
+  await transform;
+
+  expect((await inspector.call("/")).body.modules).toEqual([]);
 });
