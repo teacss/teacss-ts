@@ -33,6 +33,14 @@ export function resolveWatchFiles(options: Pick<ResolvedCliOptions, "cwd" | "ent
   return files;
 }
 
+export function isOutputFile(cwd: string, outputFiles: Iterable<string>, file: string) {
+  const absoluteFile = resolve(cwd, file);
+  for (const outputFile of outputFiles) {
+    if (resolve(cwd, outputFile) === absoluteFile) return true;
+  }
+  return false;
+}
+
 export async function getWatcher(options?: ResolvedCliOptions) {
   // test case entry without options
   if (watcher && !options) return watcher;

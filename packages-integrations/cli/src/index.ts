@@ -13,7 +13,7 @@ import { version } from "../package.json";
 import { debugDetailsTable } from "./debug";
 import { handleError, PrettyError } from "./errors";
 import type { CliOptions, FileEntryItem, ResolvedCliOptions } from "./types";
-import { getWatcher, resolveWatchFiles } from "./watcher";
+import { getWatcher, isOutputFile, resolveWatchFiles } from "./watcher";
 
 async function resolveOptions(options: CliOptions, userConfig: ResolvedConfig): Promise<ResolvedCliOptions> {
   const resolvedOptions = {
@@ -174,6 +174,7 @@ export async function build(_options: CliOptions) {
     watcher.on("all", async (type, file) => {
       const absolutePath = resolve(options.cwd, file);
       if (type === "addDir" || type === "unlinkDir") return;
+      if (isOutputFile(options.cwd, fileCache.keys(), absolutePath)) return;
 
       if (ctx.getConfigFileList().map(normalize).includes(absolutePath)) {
         await ctx.reloadConfig();
@@ -191,8 +192,6 @@ export async function build(_options: CliOptions) {
         if (type === "change") {
           consola.log(`${green(type)} ${dim(file)}`);
           const content = await fs.readFile(absolutePath, "utf8");
-          const matchedEntry = Array.from(fileCache.keys()).find((outfile: any) => outfile === absolutePath);
-          if (matchedEntry) return;
 
           for (const [, files] of fileCache.entries()) {
             const fileEntry = files.find((f) => f.id === absolutePath);

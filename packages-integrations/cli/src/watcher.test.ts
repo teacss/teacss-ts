@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { build } from "./index";
 import type { ResolvedCliOptions } from "./types";
-import { getWatcher, resolveWatchFiles, resolveWatchPatterns } from "./watcher";
+import { getWatcher, isOutputFile, resolveWatchFiles, resolveWatchPatterns } from "./watcher";
 
 function options(entries: ResolvedCliOptions["entries"]): Pick<ResolvedCliOptions, "cwd" | "entries"> {
   return {
@@ -64,6 +64,12 @@ it("combines resolved watch roots with current source and config sources", () =>
   );
 
   expect(watched).toEqual(["/repo/src", "/repo/stories", "/repo/src/app.css", "/repo/index.css"]);
+});
+
+it("recognizes relative output keys from absolute watcher event paths", () => {
+  expect(isOutputFile("/repo", ["tea.css", "/repo/generated/docs.css"], "/repo/tea.css")).toEqual(true);
+  expect(isOutputFile("/repo", ["tea.css", "/repo/generated/docs.css"], "/repo/generated/docs.css")).toEqual(true);
+  expect(isOutputFile("/repo", ["tea.css", "/repo/generated/docs.css"], "/repo/src/app.css")).toEqual(false);
 });
 
 async function waitFor(check: () => boolean) {
