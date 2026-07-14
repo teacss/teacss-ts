@@ -16,12 +16,12 @@ const hueRotatePrefixes = new Set(["hue-rotate", "backdrop-hue-rotate"]);
 const shadowCompositionFamilies = new Map([
   ["shadow", "shadow"],
   ["i-shadow", "i-shadow"],
-  ["boxrim-width", "boxrim-width"],
-  ["i-boxrim-width", "i-boxrim-width"],
+  ["shadow-outline-width", "shadow-outline-width"],
+  ["i-shadow-outline-width", "i-shadow-outline-width"],
 ]);
 const globalKeywords = new Set(["inherit", "initial", "revert", "revert-layer", "unset"]);
 const isolationValues = new Set(["auto", "isolate", ...globalKeywords]);
-const shadowColorPrefixes = new Set(["i-boxrim-color", "i-shadow-color", "boxrim-color", "boxrim-offset-color", "shadow-color", "text-shadow-color"]);
+const shadowColorPrefixes = new Set(["i-shadow-outline-color", "i-shadow-color", "shadow-outline-color", "shadow-outline-offset-color", "shadow-color", "text-shadow-color"]);
 const placementValues = new Set(["top", "bottom", "left", "right", "center", "top-left", "top-right", "bottom-left", "bottom-right"]);
 const coordinateBoxValues = new Set(["border-box", "padding-box", "content-box", "fill-box", "stroke-box", "view-box"]);
 const blendModeValues = new Set(["normal", "multiply", "screen", "overlay", "darken", "lighten", "color-dodge", "color-burn", "hard-light", "soft-light", "difference", "exclusion", "hue", "saturation", "color", "luminosity", "plus-lighter"]);
@@ -1396,7 +1396,7 @@ function splitTopLevelCommas(value: string): string[] {
 }
 
 function isClearlyInvalidShadowToken(token: MergerTokenView): boolean {
-  const tracked = shadowCompositionFamilies.has(token.prefix) || shadowColorPrefixes.has(token.prefix) || token.prefix === "boxrim-offset" || token.prefix === "text-shadow";
+  const tracked = shadowCompositionFamilies.has(token.prefix) || shadowColorPrefixes.has(token.prefix) || token.prefix === "shadow-outline-offset" || token.prefix === "text-shadow";
   if (!tracked) return false;
   const value = token.value;
   if (value != null && isClearlyMalformedIndirectValue(value)) return true;
@@ -1407,7 +1407,7 @@ function isClearlyInvalidShadowToken(token: MergerTokenView): boolean {
     const colors = splitTopLevelCommas(decodeArbitraryValue(color) ?? color);
     return colors.length !== 1 || colors.some((color) => !color || color.toLowerCase() === "none");
   }
-  if (token.prefix === "boxrim-width" || token.prefix === "i-boxrim-width" || token.prefix === "boxrim-offset") return value == null || value === "px" || !isNonnegativeLengthValue(value);
+  if (token.prefix === "shadow-outline-width" || token.prefix === "i-shadow-outline-width" || token.prefix === "shadow-outline-offset") return value == null || value === "px" || !isNonnegativeLengthValue(value);
   if (token.prefix === "text-shadow") {
     if (value == null) return true;
     const arbitrary = decodeArbitraryValue(value);

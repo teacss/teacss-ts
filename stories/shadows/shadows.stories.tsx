@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { standardStory } from "../_vocab/standardStory";
-import { BoxrimColorDemo, BoxrimOffsetColorDemo, BoxrimOffsetDemo, BoxrimWidthDemo, InsetBoxrimColorDemo, InsetBoxrimWidthDemo, InsetShadowColorDemo, InsetShadowDemo, ShadowColorDemo, ShadowDemo, TextShadowColorDemo, TextShadowDemo } from "./ShadowDemo";
+import { InsetShadowColorDemo, InsetShadowDemo, InsetShadowOutlineColorDemo, InsetShadowOutlineWidthDemo, ShadowColorDemo, ShadowDemo, ShadowOutlineColorDemo, ShadowOutlineOffsetColorDemo, ShadowOutlineOffsetDemo, ShadowOutlineWidthDemo, TextShadowColorDemo, TextShadowDemo } from "./ShadowDemo";
 
 const meta = {
   title: "standard/shadows",
@@ -13,11 +13,11 @@ export const Shadow: Story = standardStory("shadows", "shadow", ShadowDemo);
 export const ShadowColor: Story = standardStory("shadows", "shadow-color", ShadowColorDemo);
 export const IShadow: Story = standardStory("shadows", "i-shadow", InsetShadowDemo);
 export const IShadowColor: Story = standardStory("shadows", "i-shadow-color", InsetShadowColorDemo);
-export const BoxrimWidth: Story = standardStory("shadows", "boxrim-width", BoxrimWidthDemo);
-export const BoxrimColor: Story = standardStory("shadows", "boxrim-color", BoxrimColorDemo);
-export const BoxrimOffset: Story = standardStory("shadows", "boxrim-offset", BoxrimOffsetDemo);
-export const BoxrimOffsetColor: Story = standardStory("shadows", "boxrim-offset-color", BoxrimOffsetColorDemo);
-export const IBoxrimWidth: Story = standardStory("shadows", "i-boxrim-width", InsetBoxrimWidthDemo);
-export const IBoxrimColor: Story = standardStory("shadows", "i-boxrim-color", InsetBoxrimColorDemo);
+export const ShadowOutlineWidth: Story = standardStory("shadows", "shadow-outline-width", ShadowOutlineWidthDemo);
+export const ShadowOutlineColor: Story = standardStory("shadows", "shadow-outline-color", ShadowOutlineColorDemo);
+export const ShadowOutlineOffset: Story = standardStory("shadows", "shadow-outline-offset", ShadowOutlineOffsetDemo);
+export const ShadowOutlineOffsetColor: Story = standardStory("shadows", "shadow-outline-offset-color", ShadowOutlineOffsetColorDemo);
+export const IShadowOutlineWidth: Story = standardStory("shadows", "i-shadow-outline-width", InsetShadowOutlineWidthDemo);
+export const IShadowOutlineColor: Story = standardStory("shadows", "i-shadow-outline-color", InsetShadowOutlineColorDemo);
 export const TextShadow: Story = standardStory("shadows", "text-shadow", TextShadowDemo);
 export const TextShadowColor: Story = standardStory("shadows", "text-shadow-color", TextShadowColorDemo);

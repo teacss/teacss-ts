@@ -13,8 +13,8 @@ import tables from "../_vocab/tables.generated.json";
 const boxLayoutClassName = "w:[140px] h:[56px] d:grid place-items:center";
 const boxClassName = `${boxLayoutClassName} bg-color:white text-color:zinc-900`;
 const elevatedShadowGridClassName = `${demoSampleGridClassName} gap-column:[72px] gap-row:[64px] p:[32px]`;
-// Boxrims draw outside the box, so give them margin to keep the boxrim off neighbors.
-const boxrimBoxClassName = `${boxClassName} m:[6px]`;
+// Shadow outlines draw outside the box, so give them margin to keep the outline off neighbors.
+const shadowOutlineBoxClassName = `${boxClassName} m:[6px]`;
 // Inset shadows read best on a slightly recessed surface.
 const wellBoxClassName = `${boxLayoutClassName} bg-color:zinc-100 text-color:zinc-900`;
 const textBoxClassName = "min-w:[116px] min-h:[56px] d:grid place-items:center font-size:[28px] font-weight:800 text-color:teal-700";
@@ -36,9 +36,9 @@ function shadowColorTarget(property: string) {
   if (property === "shadow-color") return "outer box shadow";
   if (property === "i-shadow-color") return "inset shadow";
   if (property === "text-shadow-color") return "glyph shadow";
-  if (property === "boxrim-color") return "outside boxrim";
-  if (property === "i-boxrim-color") return "inside boxrim";
-  if (property === "boxrim-offset-color") return "boxrim offset gap";
+  if (property === "shadow-outline-color") return "outside shadow outline";
+  if (property === "i-shadow-outline-color") return "inside shadow outline";
+  if (property === "shadow-outline-offset-color") return "shadow outline offset gap";
   return "";
 }
 
@@ -145,7 +145,7 @@ function isSupportedShadowValue(row: GeneratedGuidanceRow) {
   return false;
 }
 
-const composedBoxShadowCss = "box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-boxrim-shadow, 0 0 #0000), var(--T-boxrim-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);";
+const composedBoxShadowCss = "box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-shadow-outline-shadow, 0 0 #0000), var(--T-shadow-outline-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);";
 // Theme layers keep their original color as a fallback, but resolve the override on the sample element.
 const outerShadow1xCss = "0 1.5px 2px 0 var(--T-shadow-color, rgb(0 0 0 / 0.06))";
 const iShadow1xCss = "inset 0 1.5px 2px 0 var(--T-i-shadow-color, rgb(0 0 0 / 0.06))";
@@ -298,20 +298,20 @@ function shadowGuidance(property: string, value: string) {
     if (opacity) return `Uses text shadow step ${opacity[1]} with its default black color reduced to ${opacity[2]}% opacity.`;
     return `Uses text shadow step ${value}, casting shade behind glyphs.`;
   }
-  if (property === "boxrim-width") {
-    if (value === "px") return "Draws a 1px outside boxrim.";
-    if (value === "0") return "Removes the outside boxrim width.";
-    return `Draws an outside boxrim ${value}px wide.`;
+  if (property === "shadow-outline-width") {
+    if (value === "px") return "Draws a 1px outside shadow outline.";
+    if (value === "0") return "Removes the outside shadow outline width.";
+    return `Draws an outside shadow outline ${value}px wide.`;
   }
-  if (property === "i-boxrim-width") {
-    if (value === "px") return "Draws a 1px inside boxrim.";
-    if (value === "0") return "Removes the inside boxrim width.";
-    return `Draws an inside boxrim ${value}px wide.`;
+  if (property === "i-shadow-outline-width") {
+    if (value === "px") return "Draws a 1px inside shadow outline.";
+    if (value === "0") return "Removes the inside shadow outline width.";
+    return `Draws an inside shadow outline ${value}px wide.`;
   }
-  if (property === "boxrim-offset") {
-    if (value === "px") return "Creates a 1px gap between the box and the boxrim.";
-    if (value === "0") return "Removes the gap between the box and the boxrim.";
-    return `Creates a ${value}px gap between the box and the boxrim.`;
+  if (property === "shadow-outline-offset") {
+    if (value === "px") return "Creates a 1px gap between the box and the shadow outline.";
+    if (value === "0") return "Removes the gap between the box and the shadow outline.";
+    return `Creates a ${value}px gap between the box and the shadow outline.`;
   }
   return `Sets ${property} to ${value}.`;
 }
@@ -340,43 +340,43 @@ const textShadowSamples = [
   { className: "text-shadow:[0_1px_2px_3px_red_inset]", children: "inset" },
 ] as const;
 
-const boxrimWidthSamples = [
-  { className: "boxrim-width:0", sampleClassName: "boxrim-width:0 boxrim-color:teal-500" },
-  { className: "boxrim-width:1", sampleClassName: "boxrim-width:1 boxrim-color:teal-500" },
-  { className: "boxrim-width:2", sampleClassName: "boxrim-width:2 boxrim-color:teal-500" },
-  { className: "boxrim-width:3", sampleClassName: "boxrim-width:3 boxrim-color:teal-500" },
-  { className: "boxrim-width:4", sampleClassName: "boxrim-width:4 boxrim-color:teal-500" },
-  { className: "boxrim-width:5", sampleClassName: "boxrim-width:5 boxrim-color:teal-500" },
-  { className: "boxrim-width:6", sampleClassName: "boxrim-width:6 boxrim-color:teal-500" },
-  { className: "boxrim-width:7", sampleClassName: "boxrim-width:7 boxrim-color:teal-500" },
-  { className: "boxrim-width:8", sampleClassName: "boxrim-width:8 boxrim-color:teal-500" },
-  { className: "boxrim-width:9", sampleClassName: "boxrim-width:9 boxrim-color:teal-500" },
+const shadowOutlineWidthSamples = [
+  { className: "shadow-outline-width:0", sampleClassName: "shadow-outline-width:0 shadow-outline-color:teal-500" },
+  { className: "shadow-outline-width:1", sampleClassName: "shadow-outline-width:1 shadow-outline-color:teal-500" },
+  { className: "shadow-outline-width:2", sampleClassName: "shadow-outline-width:2 shadow-outline-color:teal-500" },
+  { className: "shadow-outline-width:3", sampleClassName: "shadow-outline-width:3 shadow-outline-color:teal-500" },
+  { className: "shadow-outline-width:4", sampleClassName: "shadow-outline-width:4 shadow-outline-color:teal-500" },
+  { className: "shadow-outline-width:5", sampleClassName: "shadow-outline-width:5 shadow-outline-color:teal-500" },
+  { className: "shadow-outline-width:6", sampleClassName: "shadow-outline-width:6 shadow-outline-color:teal-500" },
+  { className: "shadow-outline-width:7", sampleClassName: "shadow-outline-width:7 shadow-outline-color:teal-500" },
+  { className: "shadow-outline-width:8", sampleClassName: "shadow-outline-width:8 shadow-outline-color:teal-500" },
+  { className: "shadow-outline-width:9", sampleClassName: "shadow-outline-width:9 shadow-outline-color:teal-500" },
 ] as const;
 
-const iBoxrimWidthSamples = [
-  { className: "i-boxrim-width:0", sampleClassName: "i-boxrim-width:0 i-boxrim-color:pink-500" },
-  { className: "i-boxrim-width:1", sampleClassName: "i-boxrim-width:1 i-boxrim-color:pink-500" },
-  { className: "i-boxrim-width:2", sampleClassName: "i-boxrim-width:2 i-boxrim-color:pink-500" },
-  { className: "i-boxrim-width:3", sampleClassName: "i-boxrim-width:3 i-boxrim-color:pink-500" },
-  { className: "i-boxrim-width:4", sampleClassName: "i-boxrim-width:4 i-boxrim-color:pink-500" },
-  { className: "i-boxrim-width:5", sampleClassName: "i-boxrim-width:5 i-boxrim-color:pink-500" },
-  { className: "i-boxrim-width:6", sampleClassName: "i-boxrim-width:6 i-boxrim-color:pink-500" },
-  { className: "i-boxrim-width:7", sampleClassName: "i-boxrim-width:7 i-boxrim-color:pink-500" },
-  { className: "i-boxrim-width:8", sampleClassName: "i-boxrim-width:8 i-boxrim-color:pink-500" },
-  { className: "i-boxrim-width:9", sampleClassName: "i-boxrim-width:9 i-boxrim-color:pink-500" },
+const iShadowOutlineWidthSamples = [
+  { className: "i-shadow-outline-width:0", sampleClassName: "i-shadow-outline-width:0 i-shadow-outline-color:pink-500" },
+  { className: "i-shadow-outline-width:1", sampleClassName: "i-shadow-outline-width:1 i-shadow-outline-color:pink-500" },
+  { className: "i-shadow-outline-width:2", sampleClassName: "i-shadow-outline-width:2 i-shadow-outline-color:pink-500" },
+  { className: "i-shadow-outline-width:3", sampleClassName: "i-shadow-outline-width:3 i-shadow-outline-color:pink-500" },
+  { className: "i-shadow-outline-width:4", sampleClassName: "i-shadow-outline-width:4 i-shadow-outline-color:pink-500" },
+  { className: "i-shadow-outline-width:5", sampleClassName: "i-shadow-outline-width:5 i-shadow-outline-color:pink-500" },
+  { className: "i-shadow-outline-width:6", sampleClassName: "i-shadow-outline-width:6 i-shadow-outline-color:pink-500" },
+  { className: "i-shadow-outline-width:7", sampleClassName: "i-shadow-outline-width:7 i-shadow-outline-color:pink-500" },
+  { className: "i-shadow-outline-width:8", sampleClassName: "i-shadow-outline-width:8 i-shadow-outline-color:pink-500" },
+  { className: "i-shadow-outline-width:9", sampleClassName: "i-shadow-outline-width:9 i-shadow-outline-color:pink-500" },
 ] as const;
 
-const boxrimOffsetSamples = [
-  { className: "boxrim-offset:0", sampleClassName: "boxrim-width:2 boxrim-color:jade-500 boxrim-offset:0 boxrim-offset-color:amber-400" },
-  { className: "boxrim-offset:1", sampleClassName: "boxrim-width:2 boxrim-color:jade-500 boxrim-offset:1 boxrim-offset-color:amber-400" },
-  { className: "boxrim-offset:2", sampleClassName: "boxrim-width:2 boxrim-color:jade-500 boxrim-offset:2 boxrim-offset-color:amber-400" },
-  { className: "boxrim-offset:3", sampleClassName: "boxrim-width:2 boxrim-color:jade-500 boxrim-offset:3 boxrim-offset-color:amber-400" },
-  { className: "boxrim-offset:4", sampleClassName: "boxrim-width:2 boxrim-color:jade-500 boxrim-offset:4 boxrim-offset-color:amber-400" },
-  { className: "boxrim-offset:5", sampleClassName: "boxrim-width:2 boxrim-color:jade-500 boxrim-offset:5 boxrim-offset-color:amber-400" },
-  { className: "boxrim-offset:6", sampleClassName: "boxrim-width:2 boxrim-color:jade-500 boxrim-offset:6 boxrim-offset-color:amber-400" },
-  { className: "boxrim-offset:7", sampleClassName: "boxrim-width:2 boxrim-color:jade-500 boxrim-offset:7 boxrim-offset-color:amber-400" },
-  { className: "boxrim-offset:8", sampleClassName: "boxrim-width:2 boxrim-color:jade-500 boxrim-offset:8 boxrim-offset-color:amber-400" },
-  { className: "boxrim-offset:9", sampleClassName: "boxrim-width:2 boxrim-color:jade-500 boxrim-offset:9 boxrim-offset-color:amber-400" },
+const shadowOutlineOffsetSamples = [
+  { className: "shadow-outline-offset:0", sampleClassName: "shadow-outline-width:2 shadow-outline-color:jade-500 shadow-outline-offset:0 shadow-outline-offset-color:amber-400" },
+  { className: "shadow-outline-offset:1", sampleClassName: "shadow-outline-width:2 shadow-outline-color:jade-500 shadow-outline-offset:1 shadow-outline-offset-color:amber-400" },
+  { className: "shadow-outline-offset:2", sampleClassName: "shadow-outline-width:2 shadow-outline-color:jade-500 shadow-outline-offset:2 shadow-outline-offset-color:amber-400" },
+  { className: "shadow-outline-offset:3", sampleClassName: "shadow-outline-width:2 shadow-outline-color:jade-500 shadow-outline-offset:3 shadow-outline-offset-color:amber-400" },
+  { className: "shadow-outline-offset:4", sampleClassName: "shadow-outline-width:2 shadow-outline-color:jade-500 shadow-outline-offset:4 shadow-outline-offset-color:amber-400" },
+  { className: "shadow-outline-offset:5", sampleClassName: "shadow-outline-width:2 shadow-outline-color:jade-500 shadow-outline-offset:5 shadow-outline-offset-color:amber-400" },
+  { className: "shadow-outline-offset:6", sampleClassName: "shadow-outline-width:2 shadow-outline-color:jade-500 shadow-outline-offset:6 shadow-outline-offset-color:amber-400" },
+  { className: "shadow-outline-offset:7", sampleClassName: "shadow-outline-width:2 shadow-outline-color:jade-500 shadow-outline-offset:7 shadow-outline-offset-color:amber-400" },
+  { className: "shadow-outline-offset:8", sampleClassName: "shadow-outline-width:2 shadow-outline-color:jade-500 shadow-outline-offset:8 shadow-outline-offset-color:amber-400" },
+  { className: "shadow-outline-offset:9", sampleClassName: "shadow-outline-width:2 shadow-outline-color:jade-500 shadow-outline-offset:9 shadow-outline-offset-color:amber-400" },
 ] as const;
 
 // Per-property demos: each renders above its property's reference list,
@@ -399,7 +399,7 @@ export function ShadowDemo() {
   return (
     <ShadowDemoCanvas
       title="shadow"
-      intro="shadow: sets TeaCSS's outer-shadow layer and emits it through the composed box-shadow stack. The generated scale runs from none through 1x-6x, and larger steps make the element read as more elevated. It can stack with a boxrim or inset shadow."
+      intro="shadow: sets TeaCSS's outer-shadow layer and emits it through the composed box-shadow stack. The generated scale runs from none through 1x-6x, and larger steps make the element read as more elevated. It can stack with a shadow outline or inset shadow."
       examplesNote="Each row shows the generated elevation scale or a composed color-shadow example."
       groups={groups}
     />
@@ -437,69 +437,73 @@ export function TextShadowDemo() {
   );
 }
 
-export function BoxrimWidthDemo() {
+export function ShadowOutlineWidthDemo() {
   const groups: readonly CoreExampleGroup<ShadowExampleSample>[] = [
     {
-      title: "boxrim-width:",
-      note: "The samples pair each explicit width with boxrim-color so the outside boxrim remains visible, including the zero-width reset.",
-      samples: [shadowSamplesNode("boxrim-width-samples", boxrimWidthSamples, boxrimBoxClassName)],
+      title: "shadow-outline-width:",
+      note: "The samples pair each explicit width with shadow-outline-color so the outside shadow outline remains visible, including the zero-width reset.",
+      samples: [shadowSamplesNode("shadow-outline-width-samples", shadowOutlineWidthSamples, shadowOutlineBoxClassName)],
     },
   ];
 
-  return <ShadowDemoCanvas title="boxrim-width" intro="A boxrim is drawn outside the box through the box-shadow stack. boxrim-width: sets its explicit width." examplesNote="Examples compare the outside boxrim width scale, including the 1px form and the zero-width reset." groups={groups} />;
+  return (
+    <ShadowDemoCanvas title="shadow-outline-width" intro="A shadow outline is drawn outside the box through the box-shadow stack. shadow-outline-width: sets its explicit width." examplesNote="Examples compare the outside shadow outline width scale, including the 1px form and the zero-width reset." groups={groups} />
+  );
 }
 
-export function InsetBoxrimWidthDemo() {
+export function InsetShadowOutlineWidthDemo() {
   const groups: readonly CoreExampleGroup<ShadowExampleSample>[] = [
     {
-      title: "i-boxrim-width:",
-      note: "The samples pair each width with i-boxrim-color so the inside boxrim remains visible.",
-      samples: [shadowSamplesNode("i-boxrim-width-samples", iBoxrimWidthSamples, boxClassName)],
+      title: "i-shadow-outline-width:",
+      note: "The samples pair each width with i-shadow-outline-color so the inside shadow outline remains visible.",
+      samples: [shadowSamplesNode("i-shadow-outline-width-samples", iShadowOutlineWidthSamples, boxClassName)],
     },
   ];
 
-  return <ShadowDemoCanvas title="i-boxrim-width" intro="Inset boxrim is drawn inside the box edge. i-boxrim-width: sets its explicit inner width." examplesNote="Examples compare the inside boxrim width scale, including the 1px form and the zero-width reset." groups={groups} />;
+  return <ShadowDemoCanvas title="i-shadow-outline-width" intro="An inset shadow outline is drawn inside the box edge. i-shadow-outline-width: sets its explicit inner width." examplesNote="Examples compare the inside shadow outline width scale, including the 1px form and the zero-width reset." groups={groups} />;
 }
 
-export function BoxrimOffsetDemo() {
+export function ShadowOutlineOffsetDemo() {
   const groups: readonly CoreExampleGroup<ShadowExampleSample>[] = [
     {
-      title: "boxrim-offset:",
-      note: "Each sample keeps the same boxrim width and color so only the offset gap changes across the generated scale.",
-      samples: [shadowSamplesNode("boxrim-offset-samples", boxrimOffsetSamples, `${boxClassName} m:[14px]`)],
+      title: "shadow-outline-offset:",
+      note: "Each sample keeps the same shadow outline width and color so only the offset gap changes across the generated scale.",
+      samples: [shadowSamplesNode("shadow-outline-offset-samples", shadowOutlineOffsetSamples, `${boxClassName} m:[14px]`)],
     },
   ];
 
   return (
     <ShadowDemoCanvas
-      title="boxrim-offset"
-      intro="Boxrim offset creates a gap between the box and the boxrim. The gap is filled by boxrim-offset-color, while the boxrim itself keeps its own boxrim-color."
-      examplesNote="Examples compare boxrim offset gap widths while keeping boxrim width and color constant."
+      title="shadow-outline-offset"
+      intro="Shadow outline offset creates a gap between the box and the outline. The gap is filled by shadow-outline-offset-color, while the outline itself keeps its own shadow-outline-color."
+      examplesNote="Examples compare shadow outline offset gap widths while keeping its width and color constant."
       groups={groups}
     />
   );
 }
 
-export function BoxrimColorDemo() {
+export function ShadowOutlineColorDemo() {
   const groups: readonly CoreExampleGroup<ShadowExampleSample>[] = [
     {
-      title: "boxrim-color:",
-      note: "Use boxrim-color to tint the outside boxrim independently from the box fill and shadow layers.",
+      title: "shadow-outline-color:",
+      note: "Use shadow-outline-color to tint the outside shadow outline independently from the box fill and shadow layers.",
       samples: [
         shadowSamplesNode(
-          "boxrim-color-samples",
+          "shadow-outline-color-samples",
           [
-            { className: "boxrim-color:teal-500", sampleClassName: "boxrim-width:2 boxrim-color:teal-500", children: "teal" },
-            { className: "boxrim-color:sky-500", sampleClassName: "boxrim-width:2 boxrim-color:sky-500", children: "sky" },
-            { className: "shadow:4x", sampleClassName: "shadow:4x boxrim-width:2 boxrim-color:teal-500", children: "shadow + boxrim", surfaceClassName: `${boxClassName} m:[10px]` },
+            { className: "shadow-outline-color:teal-500", sampleClassName: "shadow-outline-width:2 shadow-outline-color:teal-500", children: "teal" },
+            { className: "shadow-outline-color:sky-500", sampleClassName: "shadow-outline-width:2 shadow-outline-color:sky-500", children: "sky" },
+            { className: "shadow:4x", sampleClassName: "shadow:4x shadow-outline-width:2 shadow-outline-color:teal-500", children: "shadow + outline", surfaceClassName: `${boxClassName} m:[10px]` },
           ],
-          boxrimBoxClassName,
+          shadowOutlineBoxClassName,
         ),
       ],
     },
   ];
 
-  return <ShadowDemoCanvas title="boxrim-color" intro="boxrim-color tints the boxrim layer — and shadow layers compose, so a drop shadow and a colored boxrim can render at once." examplesNote="Examples show outside boxrim colors and composition with a box-shadow layer." groups={groups} />;
+  return (
+    <ShadowDemoCanvas title="shadow-outline-color" intro="shadow-outline-color tints the shadow outline layer — and shadow layers compose, so a drop shadow and a colored outline can render at once." examplesNote="Examples show outside shadow outline colors and composition with a box-shadow layer." groups={groups} />
+  );
 }
 
 export function ShadowColorDemo() {
@@ -564,34 +568,34 @@ export function TextShadowColorDemo() {
   return <ShadowDemoCanvas title="text-shadow-color" intro="text-shadow-color recolors the text-shadow layer on glyphs." examplesNote="Examples show text shadow color tokens applied to the generated glyph shadow scale." groups={groups} />;
 }
 
-export function InsetBoxrimColorDemo() {
+export function InsetShadowOutlineColorDemo() {
   const groups: readonly CoreExampleGroup<ShadowExampleSample>[] = [
     {
-      title: "i-boxrim-color:",
-      note: "Use i-boxrim-color to tint the inside boxrim independently from outside boxrims and shadows.",
+      title: "i-shadow-outline-color:",
+      note: "Use i-shadow-outline-color to tint the inside shadow outline independently from outside outlines and shadows.",
       samples: [
-        shadowSamplesNode("i-boxrim-color-samples", [
-          { className: "i-boxrim-color:teal-500", sampleClassName: "i-boxrim-width:3 i-boxrim-color:teal-500", children: "teal" },
-          { className: "i-boxrim-color:jade-500", sampleClassName: "i-boxrim-width:3 i-boxrim-color:jade-500", children: "jade" },
+        shadowSamplesNode("i-shadow-outline-color-samples", [
+          { className: "i-shadow-outline-color:teal-500", sampleClassName: "i-shadow-outline-width:3 i-shadow-outline-color:teal-500", children: "teal" },
+          { className: "i-shadow-outline-color:jade-500", sampleClassName: "i-shadow-outline-width:3 i-shadow-outline-color:jade-500", children: "jade" },
         ]),
       ],
     },
   ];
 
-  return <ShadowDemoCanvas title="i-boxrim-color" intro="i-boxrim-color tints the i-boxrim layer drawn inside the edge." examplesNote="Examples show color tokens applied to the inside boxrim layer." groups={groups} />;
+  return <ShadowDemoCanvas title="i-shadow-outline-color" intro="i-shadow-outline-color tints the shadow outline layer drawn inside the edge." examplesNote="Examples show color tokens applied to the inside shadow outline layer." groups={groups} />;
 }
 
-export function BoxrimOffsetColorDemo() {
+export function ShadowOutlineOffsetColorDemo() {
   const groups: readonly CoreExampleGroup<ShadowExampleSample>[] = [
     {
-      title: "boxrim-offset-color:",
-      note: "Use boxrim-offset-color with boxrim-offset; it fills only the gap between the box and the outside boxrim.",
+      title: "shadow-outline-offset-color:",
+      note: "Use shadow-outline-offset-color with shadow-outline-offset; it fills only the gap between the box and the outside shadow outline.",
       samples: [
         shadowSamplesNode(
-          "boxrim-offset-color-samples",
+          "shadow-outline-offset-color-samples",
           [
-            { className: "boxrim-offset-color:amber-400", sampleClassName: "boxrim-width:2 boxrim-color:jade-500 boxrim-offset:3 boxrim-offset-color:amber-400", children: "amber gap" },
-            { className: "boxrim-offset-color:sky-300", sampleClassName: "boxrim-width:2 boxrim-color:jade-500 boxrim-offset:3 boxrim-offset-color:sky-300", children: "sky gap" },
+            { className: "shadow-outline-offset-color:amber-400", sampleClassName: "shadow-outline-width:2 shadow-outline-color:jade-500 shadow-outline-offset:3 shadow-outline-offset-color:amber-400", children: "amber gap" },
+            { className: "shadow-outline-offset-color:sky-300", sampleClassName: "shadow-outline-width:2 shadow-outline-color:jade-500 shadow-outline-offset:3 shadow-outline-offset-color:sky-300", children: "sky gap" },
           ],
           `${boxClassName} m:[10px]`,
         ),
@@ -599,5 +603,5 @@ export function BoxrimOffsetColorDemo() {
     },
   ];
 
-  return <ShadowDemoCanvas title="boxrim-offset-color" intro="boxrim-offset-color fills the offset gap between the box and its boxrim." examplesNote="Examples show color tokens applied to the offset gap while boxrim width and boxrim color stay constant." groups={groups} />;
+  return <ShadowDemoCanvas title="shadow-outline-offset-color" intro="shadow-outline-offset-color fills the offset gap between the box and its shadow outline." examplesNote="Examples show color tokens applied to the offset gap while the outline width and color stay constant." groups={groups} />;
 }

@@ -392,7 +392,7 @@ function exampleSceneFor(category: string, property: string, profile: ReferenceP
   if (category === "overflows" || property.includes("ellipsis") || property.includes("truncate") || property === "max-lines" || property === "continue") return "text-flow";
   if (category === "scrolling" && property.includes("group")) return "scroll-flow";
   if (category === "backgrounds" && property.startsWith("background-position")) return "background-position";
-  if (category === "borders" || category === "outlines" || category === "shadows" || property === "border" || property === "outline" || property.includes("boxrim")) return "edge-boundary";
+  if (category === "borders" || category === "outlines" || category === "shadows" || property === "border" || property === "outline" || property.includes("shadow-outline")) return "edge-boundary";
   if (category === "transitions" || category === "animations" || property === "keyframes" || property.startsWith("view-transition")) return "motion-state";
   if (category === "adjustments") return "control-state";
   if (category === "navigations") return "navigation-path";

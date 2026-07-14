@@ -190,7 +190,7 @@ const directIntros: Record<string, string> = {
   "reading-flow": "Controls the order used for speech and sequential navigation in block, flex, or grid containers.",
   "reading-order": "Moves a child within its parent's reading flow without changing visual layout.",
   resize: "Controls whether the user can resize an element and along which axis.",
-  "boxrim-offset": "Adds space between a boxrim effect and the element by setting the boxrim offset width.",
+  "shadow-outline-offset": "Adds space between a shadow outline effect and the element by setting the outline offset width.",
   "ruby-align": "Aligns ruby annotations against their base text.",
   "ruby-merge": "Controls whether adjacent ruby annotations stay separate or merge across bases.",
   "ruby-overhang": "Controls whether ruby annotation text may overhang adjacent base text.",

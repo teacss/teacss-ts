@@ -370,7 +370,7 @@ function compositeExplanationFor({ property, value }: CssLearningDeclaration) {
   }
 
   if (property === "box-shadow" && value.includes("--T-shadow")) {
-    return "Composes inset shadow, boxrim, and shadow variables into one box-shadow stack.";
+    return "Composes inset shadow, shadow outline, and shadow variables into one box-shadow stack.";
   }
 
   if (property === "border-spacing" && value.includes("--T-bsp-x") && value.includes("--T-bsp-y")) {

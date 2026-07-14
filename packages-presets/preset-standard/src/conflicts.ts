@@ -420,8 +420,8 @@ const overlaps: Overlaps = {
 
   shadow: boxShadowAtoms,
   "i-shadow": boxShadowAtoms,
-  "boxrim-width": ["boxrim-width", ...boxShadowAtoms],
-  "i-boxrim-width": ["i-boxrim-width", ...boxShadowAtoms],
+  "shadow-outline-width": ["shadow-outline-width", ...boxShadowAtoms],
+  "i-shadow-outline-width": ["i-shadow-outline-width", ...boxShadowAtoms],
 
   translate: ["translate-x", "translate-y"],
   "translate-x": ["translate-x"],

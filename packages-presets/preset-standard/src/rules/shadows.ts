@@ -5,27 +5,27 @@ import { hasInvalidTextShadowRadius, isNonnegativeLengthValue } from "../helpers
 import type { Theme } from "../types";
 
 /**
- * Shadow & boxrim utilities: shadow / i-shadow / text-shadow + boxrim-width / i-boxrim-width.
+ * Shadow & shadow-outline utilities: shadow / i-shadow / text-shadow + shadow-outline-width / i-shadow-outline-width.
  *
- * shadow / i-shadow / boxrim-width / i-boxrim-width each write an independent layer var
- * (--T-shadow / --T-i-shadow / --T-boxrim-shadow / --T-i-boxrim-shadow) composed into
+ * shadow / i-shadow / shadow-outline-width / i-shadow-outline-width each write an independent layer var
+ * (--T-shadow / --T-i-shadow / --T-shadow-outline-shadow / --T-i-shadow-outline-shadow) composed into
  * one box-shadow, so they stack instead of overwriting. A themed key writes its layer list on
  * the element so the matching element-local color variable can recolor it. Scales come from
  * theme.shadow / theme.iShadow / theme.textShadow. text-shadow is its own property (not composed).
  */
 
 // Composed box-shadow chain: each utility writes its own layer var.
-const BOX_SHADOW = "var(--T-i-shadow, 0 0 #0000), var(--T-i-boxrim-shadow, 0 0 #0000), var(--T-boxrim-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000)";
+const BOX_SHADOW = "var(--T-i-shadow, 0 0 #0000), var(--T-i-shadow-outline-shadow, 0 0 #0000), var(--T-shadow-outline-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000)";
 
-// Color vars (--T-shadow-color / --T-i-shadow-color / --T-boxrim-color) are registered as
+// Color vars (--T-shadow-color / --T-i-shadow-color / --T-shadow-outline-color) are registered as
 // @property with `inherits: false` (defineProperty's default) and NO initial-value (universal
 // syntax), so they stay guaranteed-invalid until set — the layers' inline fallbacks still apply —
-// but a parent's shadow/boxrim color no longer bleeds into descendants.
+// but a parent's shadow/shadow-outline color no longer bleeds into descendants.
 
-// outer boxrim: an optional offset gap (boxrim-offset) then the boxrim; width extends past the gap.
-const BOXRIM_OFFSET_SHADOW = "0 0 0 var(--T-boxrim-offset-width, 0px) var(--T-boxrim-offset-color, #fff)";
-const BOXRIM_PROPS: CSSValueInput[] = [defineProperty("--T-boxrim-color"), defineProperty("--T-boxrim-offset-width", { syntax: "<length>", initialValue: "0px" }), defineProperty("--T-boxrim-offset-color", { syntax: "<color>", initialValue: "#fff" })];
-const I_BOXRIM_PROPS: CSSValueInput[] = [defineProperty("--T-i-boxrim-color")];
+// outer shadow-outline: an optional offset gap (shadow-outline-offset) then the shadow-outline; width extends past the gap.
+const SHADOW_OUTLINE_OFFSET_SHADOW = "0 0 0 var(--T-shadow-outline-offset-width, 0px) var(--T-shadow-outline-offset-color, #fff)";
+const SHADOW_OUTLINE_PROPS: CSSValueInput[] = [defineProperty("--T-shadow-outline-color"), defineProperty("--T-shadow-outline-offset-width", { syntax: "<length>", initialValue: "0px" }), defineProperty("--T-shadow-outline-offset-color", { syntax: "<color>", initialValue: "#fff" })];
+const I_SHADOW_OUTLINE_PROPS: CSSValueInput[] = [defineProperty("--T-i-shadow-outline-color")];
 const cssLengthRe = /^([+-]?(?:\d+|\d*\.\d+)(?:e[+-]?\d+)?)(px|pt|pc|q|r?(?:em|ex|lh|cap|ch|ic)|(?:[sld]?v|cq)(?:[whib]|min|max)|in|cm|mm)?$/i;
 
 function cssPx(value: string): string | number | undefined {
@@ -40,7 +40,7 @@ function cssPx(value: string): string | number | undefined {
   return match[2] ? `${normalized}${match[2]}` : `${normalized}px`;
 }
 
-export function boxrimLength(value: string): string | number | undefined {
+export function shadowOutlineLength(value: string): string | number | undefined {
   if (!isNonnegativeLengthValue(value)) return undefined;
   const escaped = h.bracket.cssvar(value);
   if (escaped != null) return escaped;
@@ -144,43 +144,43 @@ function shadowDeclaration(property: string, layerVar: string | null, value: str
   return layerVar ? { [layerVar]: value, "box-shadow": BOX_SHADOW } : { [property]: value };
 }
 
-type BoxrimLayer = (width: string) => CSSValueInput[];
+type ShadowOutlineLayer = (width: string) => CSSValueInput[];
 
-function outerBoxrimLayer(width: string): CSSValueInput[] {
-  return [{ "--T-boxrim-shadow": `${BOXRIM_OFFSET_SHADOW}, 0 0 0 calc(${width} + var(--T-boxrim-offset-width, 0px)) var(--T-boxrim-color, currentColor)`, "box-shadow": BOX_SHADOW }, ...BOXRIM_PROPS];
+function outerShadowOutlineLayer(width: string): CSSValueInput[] {
+  return [{ "--T-shadow-outline-shadow": `${SHADOW_OUTLINE_OFFSET_SHADOW}, 0 0 0 calc(${width} + var(--T-shadow-outline-offset-width, 0px)) var(--T-shadow-outline-color, currentColor)`, "box-shadow": BOX_SHADOW }, ...SHADOW_OUTLINE_PROPS];
 }
 
-function iBoxrimLayer(width: string): CSSValueInput[] {
-  return [{ "--T-i-boxrim-shadow": `inset 0 0 0 ${width} var(--T-i-boxrim-color, currentColor)`, "box-shadow": BOX_SHADOW }, ...I_BOXRIM_PROPS];
+function iShadowOutlineLayer(width: string): CSSValueInput[] {
+  return [{ "--T-i-shadow-outline-shadow": `inset 0 0 0 ${width} var(--T-i-shadow-outline-color, currentColor)`, "box-shadow": BOX_SHADOW }, ...I_SHADOW_OUTLINE_PROPS];
 }
 
-function boxrimWidth(layer: BoxrimLayer): DynamicMatcher<Theme> {
+function shadowOutlineWidth(layer: ShadowOutlineLayer): DynamicMatcher<Theme> {
   return ([, value]) => {
     if (value === "px") return;
-    const width = boxrimLength(value);
+    const width = shadowOutlineLength(value);
     return width == null ? undefined : layer(String(width));
   };
 }
 
-/** Boxrim width/color/offset rules — each writes a layer var into the composed box-shadow. */
-function boxrimRules(): Rule<Theme>[] {
-  // Width uses the explicit `boxrim-width:` / `i-boxrim-width:` prefixes; color uses
-  // `boxrim-color:` / `i-boxrim-color:`. Bare and value-bearing boxrim shorthands are not exposed.
+/** Shadow outline width/color/offset rules — each writes a layer var into the composed box-shadow. */
+function shadowOutlineRules(): Rule<Theme>[] {
+  // Width uses the explicit `shadow-outline-width:` / `i-shadow-outline-width:` prefixes; color uses
+  // `shadow-outline-color:` / `i-shadow-outline-color:`. Bare and value-bearing shadow-outline shorthands are not exposed.
   return [
-    [/^boxrim-width:(.+)$/, boxrimWidth(outerBoxrimLayer), { autocomplete: ["boxrim-width:<num>"] }],
-    [/^i-boxrim-width:(.+)$/, boxrimWidth(iBoxrimLayer), { autocomplete: ["i-boxrim-width:<num>"] }],
-    [/^boxrim-color:(.+)$/, shadowColorHandler("--T-boxrim-color"), { autocomplete: "boxrim-color:$colors" }],
-    [/^i-boxrim-color:(.+)$/, shadowColorHandler("--T-i-boxrim-color"), { autocomplete: "i-boxrim-color:$colors" }],
+    [/^shadow-outline-width:(.+)$/, shadowOutlineWidth(outerShadowOutlineLayer), { autocomplete: ["shadow-outline-width:<num>"] }],
+    [/^i-shadow-outline-width:(.+)$/, shadowOutlineWidth(iShadowOutlineLayer), { autocomplete: ["i-shadow-outline-width:<num>"] }],
+    [/^shadow-outline-color:(.+)$/, shadowColorHandler("--T-shadow-outline-color"), { autocomplete: "shadow-outline-color:$colors" }],
+    [/^i-shadow-outline-color:(.+)$/, shadowColorHandler("--T-i-shadow-outline-color"), { autocomplete: "i-shadow-outline-color:$colors" }],
     [
-      /^boxrim-offset:(.+)$/,
+      /^shadow-outline-offset:(.+)$/,
       (([, d]: string[]) => {
         if (d === "px") return undefined;
-        const width = boxrimLength(d);
-        return width == null ? undefined : { "--T-boxrim-offset-width": width };
+        const width = shadowOutlineLength(d);
+        return width == null ? undefined : { "--T-shadow-outline-offset-width": width };
       }) as never,
-      { autocomplete: "boxrim-offset:<num>" },
+      { autocomplete: "shadow-outline-offset:<num>" },
     ],
-    [/^boxrim-offset-color:(.+)$/, shadowColorHandler("--T-boxrim-offset-color"), { autocomplete: "boxrim-offset-color:$colors" }],
+    [/^shadow-outline-offset-color:(.+)$/, shadowColorHandler("--T-shadow-outline-offset-color"), { autocomplete: "shadow-outline-offset-color:$colors" }],
   ];
 }
 
@@ -220,8 +220,8 @@ export const shadows: Rule<Theme>[] = [
   [/^i-shadow:(.+)$/, shadowRule("iShadow", "box-shadow", "--T-i-shadow", "--T-i-shadow-color"), { autocomplete: ["i-shadow:$i-shadow", "i-shadow:[]"] }],
   [/^i-shadow-color:(.+)$/, shadowColorHandler("--T-i-shadow-color"), { autocomplete: "i-shadow-color:$colors" }],
 
-  // ── boxrim width/color/offset (box-shadow composition) ────────────────────
-  ...boxrimRules(),
+  // ── shadow-outline width/color/offset (box-shadow composition) ────────────────────
+  ...shadowOutlineRules(),
 
   // ── text-shadow (own property, not composed; own --T-text-shadow-color) ────
   [/^text-shadow:(.+)$/, shadowRule("textShadow", "text-shadow", null, "--T-text-shadow-color"), { autocomplete: ["text-shadow:$text-shadow", "text-shadow:[]"] }],

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
 import { w3cPropertyCoverageGroups } from "../concept/w3cPropertyCoverage";
-import { BoxrimWidthDemo, InsetShadowDemo, ShadowColorDemo, ShadowDemo, TextShadowDemo } from "./ShadowDemo";
+import { InsetShadowDemo, ShadowColorDemo, ShadowDemo, ShadowOutlineWidthDemo, TextShadowDemo } from "./ShadowDemo";
 
 function referenceGroup(html: string, group: string, attribute = "data-reference-group") {
   const start = html.indexOf(`${attribute}="${group}"`);
@@ -12,7 +12,7 @@ function referenceGroup(html: string, group: string, attribute = "data-reference
 
 describe("shadow story presentation", () => {
   it("uses TeaCSS classes for ordinary shadow layout and paint", () => {
-    const html = renderToStaticMarkup(<ShadowDemo />) + renderToStaticMarkup(<BoxrimWidthDemo />) + renderToStaticMarkup(<TextShadowDemo />);
+    const html = renderToStaticMarkup(<ShadowDemo />) + renderToStaticMarkup(<ShadowOutlineWidthDemo />) + renderToStaticMarkup(<TextShadowDemo />);
 
     expect(html.includes(" style=")).toEqual(false);
     expect(html.includes("w:[140px] h:[56px] d:grid place-items:center")).toEqual(true);

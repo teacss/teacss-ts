@@ -4471,15 +4471,15 @@ Group order:
 
 | 名称 | 结果 |
 |---|---|
-| `shadow:none` | `--T-shadow:0 0 var(--T-shadow-color, rgb(0 0 0 / 0));box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-boxrim-shadow, 0 0 #0000), var(--T-boxrim-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
-| `shadow:1x` | `--T-shadow:0 1.5px 2px 0 var(--T-shadow-color, rgb(0 0 0 / 0.06));box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-boxrim-shadow, 0 0 #0000), var(--T-boxrim-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
-| `shadow:2x` | `--T-shadow:0 0 0 0.5px var(--T-shadow-color, rgb(0 0 0 / 0.04)),0 1px 1px 0 var(--T-shadow-color, rgb(0 0 0 / 0.06)),0 2px 1px -1px var(--T-shadow-color, rgb(0 0 0 / 0.04)),0 1px 3px 0 var(--T-shadow-color, rgb(0 0 0 / 0.04));box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-boxrim-shadow, 0 0 #0000), var(--T-boxrim-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
-| `shadow:3x` | `--T-shadow:0 2px 3px -2px var(--T-shadow-color, rgb(0 0 0 / 0.06)),0 3px 12px -4px var(--T-shadow-color, rgb(0 0 0 / 0.08)),0 4px 16px -8px var(--T-shadow-color, rgb(0 0 0 / 0.08));box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-boxrim-shadow, 0 0 #0000), var(--T-boxrim-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
-| `shadow:4x` | `--T-shadow:0 8px 40px var(--T-shadow-color, rgb(0 0 0 / 0.04)),0 12px 32px -16px var(--T-shadow-color, rgb(0 0 0 / 0.06));box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-boxrim-shadow, 0 0 #0000), var(--T-boxrim-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
-| `shadow:5x` | `--T-shadow:0 12px 60px var(--T-shadow-color, rgb(0 0 0 / 0.12)),0 12px 32px -16px var(--T-shadow-color, rgb(0 0 0 / 0.2));box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-boxrim-shadow, 0 0 #0000), var(--T-boxrim-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
-| `shadow:6x` | `--T-shadow:0 12px 60px var(--T-shadow-color, rgb(0 0 0 / 0.12)),0 16px 64px var(--T-shadow-color, rgb(0 0 0 / 0.06)),0 16px 36px -20px var(--T-shadow-color, rgb(0 0 0 / 0.28));box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-boxrim-shadow, 0 0 #0000), var(--T-boxrim-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
-| `shadow:px` | `--T-shadow:0 0 0 1px var(--T-shadow-color, rgb(0 0 0 / 0.06));box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-boxrim-shadow, 0 0 #0000), var(--T-boxrim-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
-| `shadow:[0_6px_18px_#0003]` | `--T-shadow:0 6px 18px #0003;box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-boxrim-shadow, 0 0 #0000), var(--T-boxrim-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
+| `shadow:none` | `--T-shadow:0 0 var(--T-shadow-color, rgb(0 0 0 / 0));box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-shadow-outline-shadow, 0 0 #0000), var(--T-shadow-outline-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
+| `shadow:1x` | `--T-shadow:0 1.5px 2px 0 var(--T-shadow-color, rgb(0 0 0 / 0.06));box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-shadow-outline-shadow, 0 0 #0000), var(--T-shadow-outline-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
+| `shadow:2x` | `--T-shadow:0 0 0 0.5px var(--T-shadow-color, rgb(0 0 0 / 0.04)),0 1px 1px 0 var(--T-shadow-color, rgb(0 0 0 / 0.06)),0 2px 1px -1px var(--T-shadow-color, rgb(0 0 0 / 0.04)),0 1px 3px 0 var(--T-shadow-color, rgb(0 0 0 / 0.04));box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-shadow-outline-shadow, 0 0 #0000), var(--T-shadow-outline-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
+| `shadow:3x` | `--T-shadow:0 2px 3px -2px var(--T-shadow-color, rgb(0 0 0 / 0.06)),0 3px 12px -4px var(--T-shadow-color, rgb(0 0 0 / 0.08)),0 4px 16px -8px var(--T-shadow-color, rgb(0 0 0 / 0.08));box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-shadow-outline-shadow, 0 0 #0000), var(--T-shadow-outline-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
+| `shadow:4x` | `--T-shadow:0 8px 40px var(--T-shadow-color, rgb(0 0 0 / 0.04)),0 12px 32px -16px var(--T-shadow-color, rgb(0 0 0 / 0.06));box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-shadow-outline-shadow, 0 0 #0000), var(--T-shadow-outline-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
+| `shadow:5x` | `--T-shadow:0 12px 60px var(--T-shadow-color, rgb(0 0 0 / 0.12)),0 12px 32px -16px var(--T-shadow-color, rgb(0 0 0 / 0.2));box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-shadow-outline-shadow, 0 0 #0000), var(--T-shadow-outline-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
+| `shadow:6x` | `--T-shadow:0 12px 60px var(--T-shadow-color, rgb(0 0 0 / 0.12)),0 16px 64px var(--T-shadow-color, rgb(0 0 0 / 0.06)),0 16px 36px -20px var(--T-shadow-color, rgb(0 0 0 / 0.28));box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-shadow-outline-shadow, 0 0 #0000), var(--T-shadow-outline-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
+| `shadow:px` | `--T-shadow:0 0 0 1px var(--T-shadow-color, rgb(0 0 0 / 0.06));box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-shadow-outline-shadow, 0 0 #0000), var(--T-shadow-outline-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
+| `shadow:[0_6px_18px_#0003]` | `--T-shadow:0 6px 18px #0003;box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-shadow-outline-shadow, 0 0 #0000), var(--T-shadow-outline-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
 | … | Storybook 展示剩余 6 条生成示例 |
 
 ### shadow-color
@@ -4501,13 +4501,13 @@ Group order:
 
 | 名称 | 结果 |
 |---|---|
-| `i-shadow:none` | `--T-i-shadow:inset 0 0 var(--T-i-shadow-color, rgb(0 0 0 / 0));box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-boxrim-shadow, 0 0 #0000), var(--T-boxrim-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
-| `i-shadow:px` | `--T-i-shadow:inset 0 0 0 1px var(--T-i-shadow-color, rgb(0 0 0 / 0.06));box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-boxrim-shadow, 0 0 #0000), var(--T-boxrim-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
-| `i-shadow:1x` | `--T-i-shadow:inset 0 1.5px 2px 0 var(--T-i-shadow-color, rgb(0 0 0 / 0.06));box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-boxrim-shadow, 0 0 #0000), var(--T-boxrim-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
-| `i-shadow:2x` | `--T-i-shadow:inset 0 1px 1px 0 var(--T-i-shadow-color, rgb(0 0 0 / 0.06)),inset 0 2px 1px -1px var(--T-i-shadow-color, rgb(0 0 0 / 0.04));box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-boxrim-shadow, 0 0 #0000), var(--T-boxrim-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
-| `i-shadow:3x` | `--T-i-shadow:inset 0 2px 3px -2px var(--T-i-shadow-color, rgb(0 0 0 / 0.06)),inset 0 3px 12px -4px var(--T-i-shadow-color, rgb(0 0 0 / 0.08));box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-boxrim-shadow, 0 0 #0000), var(--T-boxrim-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
-| `i-shadow:[inset_0_2px_4px_#0003]` | `--T-i-shadow:inset 0 2px 4px #0003;box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-boxrim-shadow, 0 0 #0000), var(--T-boxrim-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
-| `i-shadow:$iShadow` | `--T-i-shadow:var(--iShadow);box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-boxrim-shadow, 0 0 #0000), var(--T-boxrim-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
+| `i-shadow:none` | `--T-i-shadow:inset 0 0 var(--T-i-shadow-color, rgb(0 0 0 / 0));box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-shadow-outline-shadow, 0 0 #0000), var(--T-shadow-outline-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
+| `i-shadow:px` | `--T-i-shadow:inset 0 0 0 1px var(--T-i-shadow-color, rgb(0 0 0 / 0.06));box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-shadow-outline-shadow, 0 0 #0000), var(--T-shadow-outline-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
+| `i-shadow:1x` | `--T-i-shadow:inset 0 1.5px 2px 0 var(--T-i-shadow-color, rgb(0 0 0 / 0.06));box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-shadow-outline-shadow, 0 0 #0000), var(--T-shadow-outline-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
+| `i-shadow:2x` | `--T-i-shadow:inset 0 1px 1px 0 var(--T-i-shadow-color, rgb(0 0 0 / 0.06)),inset 0 2px 1px -1px var(--T-i-shadow-color, rgb(0 0 0 / 0.04));box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-shadow-outline-shadow, 0 0 #0000), var(--T-shadow-outline-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
+| `i-shadow:3x` | `--T-i-shadow:inset 0 2px 3px -2px var(--T-i-shadow-color, rgb(0 0 0 / 0.06)),inset 0 3px 12px -4px var(--T-i-shadow-color, rgb(0 0 0 / 0.08));box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-shadow-outline-shadow, 0 0 #0000), var(--T-shadow-outline-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
+| `i-shadow:[inset_0_2px_4px_#0003]` | `--T-i-shadow:inset 0 2px 4px #0003;box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-shadow-outline-shadow, 0 0 #0000), var(--T-shadow-outline-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
+| `i-shadow:$iShadow` | `--T-i-shadow:var(--iShadow);box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-shadow-outline-shadow, 0 0 #0000), var(--T-shadow-outline-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
 | `i-shadow:inherit` | `box-shadow:inherit;` |
 | `i-shadow:initial` | `box-shadow:initial;` |
 | … | Storybook 展示剩余 3 条生成示例 |
@@ -4527,94 +4527,94 @@ Group order:
 | `i-shadow-color:gray-800` | `--T-i-shadow-color:var(--color-gray-800);` |
 | … | Storybook 展示剩余 376 条生成示例 |
 
-### boxrim-width
+### shadow-outline-width
 
 | 名称 | 结果 |
 |---|---|
-| `boxrim-width:0` | `--T-boxrim-shadow:0 0 0 var(--T-boxrim-offset-width, 0px) var(--T-boxrim-offset-color, #fff), 0 0 0 calc(0px + var(--T-boxrim-offset-width, 0px)) var(--T-boxrim-color, currentColor);box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-boxrim-shadow, 0 0 #0000), var(--T-boxrim-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
-| `boxrim-width:1` | `--T-boxrim-shadow:0 0 0 var(--T-boxrim-offset-width, 0px) var(--T-boxrim-offset-color, #fff), 0 0 0 calc(1px + var(--T-boxrim-offset-width, 0px)) var(--T-boxrim-color, currentColor);box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-boxrim-shadow, 0 0 #0000), var(--T-boxrim-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
-| `boxrim-width:2` | `--T-boxrim-shadow:0 0 0 var(--T-boxrim-offset-width, 0px) var(--T-boxrim-offset-color, #fff), 0 0 0 calc(2px + var(--T-boxrim-offset-width, 0px)) var(--T-boxrim-color, currentColor);box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-boxrim-shadow, 0 0 #0000), var(--T-boxrim-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
-| `boxrim-width:3` | `--T-boxrim-shadow:0 0 0 var(--T-boxrim-offset-width, 0px) var(--T-boxrim-offset-color, #fff), 0 0 0 calc(3px + var(--T-boxrim-offset-width, 0px)) var(--T-boxrim-color, currentColor);box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-boxrim-shadow, 0 0 #0000), var(--T-boxrim-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
-| `boxrim-width:4` | `--T-boxrim-shadow:0 0 0 var(--T-boxrim-offset-width, 0px) var(--T-boxrim-offset-color, #fff), 0 0 0 calc(4px + var(--T-boxrim-offset-width, 0px)) var(--T-boxrim-color, currentColor);box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-boxrim-shadow, 0 0 #0000), var(--T-boxrim-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
-| `boxrim-width:5` | `--T-boxrim-shadow:0 0 0 var(--T-boxrim-offset-width, 0px) var(--T-boxrim-offset-color, #fff), 0 0 0 calc(5px + var(--T-boxrim-offset-width, 0px)) var(--T-boxrim-color, currentColor);box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-boxrim-shadow, 0 0 #0000), var(--T-boxrim-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
-| `boxrim-width:6` | `--T-boxrim-shadow:0 0 0 var(--T-boxrim-offset-width, 0px) var(--T-boxrim-offset-color, #fff), 0 0 0 calc(6px + var(--T-boxrim-offset-width, 0px)) var(--T-boxrim-color, currentColor);box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-boxrim-shadow, 0 0 #0000), var(--T-boxrim-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
-| `boxrim-width:7` | `--T-boxrim-shadow:0 0 0 var(--T-boxrim-offset-width, 0px) var(--T-boxrim-offset-color, #fff), 0 0 0 calc(7px + var(--T-boxrim-offset-width, 0px)) var(--T-boxrim-color, currentColor);box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-boxrim-shadow, 0 0 #0000), var(--T-boxrim-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
-| `boxrim-width:8` | `--T-boxrim-shadow:0 0 0 var(--T-boxrim-offset-width, 0px) var(--T-boxrim-offset-color, #fff), 0 0 0 calc(8px + var(--T-boxrim-offset-width, 0px)) var(--T-boxrim-color, currentColor);box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-boxrim-shadow, 0 0 #0000), var(--T-boxrim-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
+| `shadow-outline-width:0` | `--T-shadow-outline-shadow:0 0 0 var(--T-shadow-outline-offset-width, 0px) var(--T-shadow-outline-offset-color, #fff), 0 0 0 calc(0px + var(--T-shadow-outline-offset-width, 0px)) var(--T-shadow-outline-color, currentColor);box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-shadow-outline-shadow, 0 0 #0000), var(--T-shadow-outline-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
+| `shadow-outline-width:1` | `--T-shadow-outline-shadow:0 0 0 var(--T-shadow-outline-offset-width, 0px) var(--T-shadow-outline-offset-color, #fff), 0 0 0 calc(1px + var(--T-shadow-outline-offset-width, 0px)) var(--T-shadow-outline-color, currentColor);box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-shadow-outline-shadow, 0 0 #0000), var(--T-shadow-outline-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
+| `shadow-outline-width:2` | `--T-shadow-outline-shadow:0 0 0 var(--T-shadow-outline-offset-width, 0px) var(--T-shadow-outline-offset-color, #fff), 0 0 0 calc(2px + var(--T-shadow-outline-offset-width, 0px)) var(--T-shadow-outline-color, currentColor);box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-shadow-outline-shadow, 0 0 #0000), var(--T-shadow-outline-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
+| `shadow-outline-width:3` | `--T-shadow-outline-shadow:0 0 0 var(--T-shadow-outline-offset-width, 0px) var(--T-shadow-outline-offset-color, #fff), 0 0 0 calc(3px + var(--T-shadow-outline-offset-width, 0px)) var(--T-shadow-outline-color, currentColor);box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-shadow-outline-shadow, 0 0 #0000), var(--T-shadow-outline-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
+| `shadow-outline-width:4` | `--T-shadow-outline-shadow:0 0 0 var(--T-shadow-outline-offset-width, 0px) var(--T-shadow-outline-offset-color, #fff), 0 0 0 calc(4px + var(--T-shadow-outline-offset-width, 0px)) var(--T-shadow-outline-color, currentColor);box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-shadow-outline-shadow, 0 0 #0000), var(--T-shadow-outline-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
+| `shadow-outline-width:5` | `--T-shadow-outline-shadow:0 0 0 var(--T-shadow-outline-offset-width, 0px) var(--T-shadow-outline-offset-color, #fff), 0 0 0 calc(5px + var(--T-shadow-outline-offset-width, 0px)) var(--T-shadow-outline-color, currentColor);box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-shadow-outline-shadow, 0 0 #0000), var(--T-shadow-outline-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
+| `shadow-outline-width:6` | `--T-shadow-outline-shadow:0 0 0 var(--T-shadow-outline-offset-width, 0px) var(--T-shadow-outline-offset-color, #fff), 0 0 0 calc(6px + var(--T-shadow-outline-offset-width, 0px)) var(--T-shadow-outline-color, currentColor);box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-shadow-outline-shadow, 0 0 #0000), var(--T-shadow-outline-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
+| `shadow-outline-width:7` | `--T-shadow-outline-shadow:0 0 0 var(--T-shadow-outline-offset-width, 0px) var(--T-shadow-outline-offset-color, #fff), 0 0 0 calc(7px + var(--T-shadow-outline-offset-width, 0px)) var(--T-shadow-outline-color, currentColor);box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-shadow-outline-shadow, 0 0 #0000), var(--T-shadow-outline-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
+| `shadow-outline-width:8` | `--T-shadow-outline-shadow:0 0 0 var(--T-shadow-outline-offset-width, 0px) var(--T-shadow-outline-offset-color, #fff), 0 0 0 calc(8px + var(--T-shadow-outline-offset-width, 0px)) var(--T-shadow-outline-color, currentColor);box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-shadow-outline-shadow, 0 0 #0000), var(--T-shadow-outline-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
 | … | Storybook 展示剩余 1 条生成示例 |
 
-### boxrim-color
+### shadow-outline-color
 
 | 名称 | 结果 |
 |---|---|
-| `boxrim-color:gray-100` | `--T-boxrim-color:var(--color-gray-100);` |
-| `boxrim-color:gray-150` | `--T-boxrim-color:var(--color-gray-150);` |
-| `boxrim-color:gray-200` | `--T-boxrim-color:var(--color-gray-200);` |
-| `boxrim-color:gray-300` | `--T-boxrim-color:var(--color-gray-300);` |
-| `boxrim-color:gray-400` | `--T-boxrim-color:var(--color-gray-400);` |
-| `boxrim-color:gray-500` | `--T-boxrim-color:var(--color-gray-500);` |
-| `boxrim-color:gray-600` | `--T-boxrim-color:var(--color-gray-600);` |
-| `boxrim-color:gray-700` | `--T-boxrim-color:var(--color-gray-700);` |
-| `boxrim-color:gray-800` | `--T-boxrim-color:var(--color-gray-800);` |
+| `shadow-outline-color:gray-100` | `--T-shadow-outline-color:var(--color-gray-100);` |
+| `shadow-outline-color:gray-150` | `--T-shadow-outline-color:var(--color-gray-150);` |
+| `shadow-outline-color:gray-200` | `--T-shadow-outline-color:var(--color-gray-200);` |
+| `shadow-outline-color:gray-300` | `--T-shadow-outline-color:var(--color-gray-300);` |
+| `shadow-outline-color:gray-400` | `--T-shadow-outline-color:var(--color-gray-400);` |
+| `shadow-outline-color:gray-500` | `--T-shadow-outline-color:var(--color-gray-500);` |
+| `shadow-outline-color:gray-600` | `--T-shadow-outline-color:var(--color-gray-600);` |
+| `shadow-outline-color:gray-700` | `--T-shadow-outline-color:var(--color-gray-700);` |
+| `shadow-outline-color:gray-800` | `--T-shadow-outline-color:var(--color-gray-800);` |
 | … | Storybook 展示剩余 376 条生成示例 |
 
-### boxrim-offset
+### shadow-outline-offset
 
 | 名称 | 结果 |
 |---|---|
-| `boxrim-offset:0` | `--T-boxrim-offset-width:0px;` |
-| `boxrim-offset:1` | `--T-boxrim-offset-width:1px;` |
-| `boxrim-offset:2` | `--T-boxrim-offset-width:2px;` |
-| `boxrim-offset:3` | `--T-boxrim-offset-width:3px;` |
-| `boxrim-offset:4` | `--T-boxrim-offset-width:4px;` |
-| `boxrim-offset:5` | `--T-boxrim-offset-width:5px;` |
-| `boxrim-offset:6` | `--T-boxrim-offset-width:6px;` |
-| `boxrim-offset:7` | `--T-boxrim-offset-width:7px;` |
-| `boxrim-offset:8` | `--T-boxrim-offset-width:8px;` |
+| `shadow-outline-offset:0` | `--T-shadow-outline-offset-width:0px;` |
+| `shadow-outline-offset:1` | `--T-shadow-outline-offset-width:1px;` |
+| `shadow-outline-offset:2` | `--T-shadow-outline-offset-width:2px;` |
+| `shadow-outline-offset:3` | `--T-shadow-outline-offset-width:3px;` |
+| `shadow-outline-offset:4` | `--T-shadow-outline-offset-width:4px;` |
+| `shadow-outline-offset:5` | `--T-shadow-outline-offset-width:5px;` |
+| `shadow-outline-offset:6` | `--T-shadow-outline-offset-width:6px;` |
+| `shadow-outline-offset:7` | `--T-shadow-outline-offset-width:7px;` |
+| `shadow-outline-offset:8` | `--T-shadow-outline-offset-width:8px;` |
 | … | Storybook 展示剩余 1 条生成示例 |
 
-### boxrim-offset-color
+### shadow-outline-offset-color
 
 | 名称 | 结果 |
 |---|---|
-| `boxrim-offset-color:gray-100` | `--T-boxrim-offset-color:var(--color-gray-100);` |
-| `boxrim-offset-color:gray-150` | `--T-boxrim-offset-color:var(--color-gray-150);` |
-| `boxrim-offset-color:gray-200` | `--T-boxrim-offset-color:var(--color-gray-200);` |
-| `boxrim-offset-color:gray-300` | `--T-boxrim-offset-color:var(--color-gray-300);` |
-| `boxrim-offset-color:gray-400` | `--T-boxrim-offset-color:var(--color-gray-400);` |
-| `boxrim-offset-color:gray-500` | `--T-boxrim-offset-color:var(--color-gray-500);` |
-| `boxrim-offset-color:gray-600` | `--T-boxrim-offset-color:var(--color-gray-600);` |
-| `boxrim-offset-color:gray-700` | `--T-boxrim-offset-color:var(--color-gray-700);` |
-| `boxrim-offset-color:gray-800` | `--T-boxrim-offset-color:var(--color-gray-800);` |
+| `shadow-outline-offset-color:gray-100` | `--T-shadow-outline-offset-color:var(--color-gray-100);` |
+| `shadow-outline-offset-color:gray-150` | `--T-shadow-outline-offset-color:var(--color-gray-150);` |
+| `shadow-outline-offset-color:gray-200` | `--T-shadow-outline-offset-color:var(--color-gray-200);` |
+| `shadow-outline-offset-color:gray-300` | `--T-shadow-outline-offset-color:var(--color-gray-300);` |
+| `shadow-outline-offset-color:gray-400` | `--T-shadow-outline-offset-color:var(--color-gray-400);` |
+| `shadow-outline-offset-color:gray-500` | `--T-shadow-outline-offset-color:var(--color-gray-500);` |
+| `shadow-outline-offset-color:gray-600` | `--T-shadow-outline-offset-color:var(--color-gray-600);` |
+| `shadow-outline-offset-color:gray-700` | `--T-shadow-outline-offset-color:var(--color-gray-700);` |
+| `shadow-outline-offset-color:gray-800` | `--T-shadow-outline-offset-color:var(--color-gray-800);` |
 | … | Storybook 展示剩余 376 条生成示例 |
 
-### i-boxrim-width
+### i-shadow-outline-width
 
 | 名称 | 结果 |
 |---|---|
-| `i-boxrim-width:0` | `--T-i-boxrim-shadow:inset 0 0 0 0px var(--T-i-boxrim-color, currentColor);box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-boxrim-shadow, 0 0 #0000), var(--T-boxrim-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
-| `i-boxrim-width:1` | `--T-i-boxrim-shadow:inset 0 0 0 1px var(--T-i-boxrim-color, currentColor);box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-boxrim-shadow, 0 0 #0000), var(--T-boxrim-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
-| `i-boxrim-width:2` | `--T-i-boxrim-shadow:inset 0 0 0 2px var(--T-i-boxrim-color, currentColor);box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-boxrim-shadow, 0 0 #0000), var(--T-boxrim-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
-| `i-boxrim-width:3` | `--T-i-boxrim-shadow:inset 0 0 0 3px var(--T-i-boxrim-color, currentColor);box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-boxrim-shadow, 0 0 #0000), var(--T-boxrim-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
-| `i-boxrim-width:4` | `--T-i-boxrim-shadow:inset 0 0 0 4px var(--T-i-boxrim-color, currentColor);box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-boxrim-shadow, 0 0 #0000), var(--T-boxrim-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
-| `i-boxrim-width:5` | `--T-i-boxrim-shadow:inset 0 0 0 5px var(--T-i-boxrim-color, currentColor);box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-boxrim-shadow, 0 0 #0000), var(--T-boxrim-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
-| `i-boxrim-width:6` | `--T-i-boxrim-shadow:inset 0 0 0 6px var(--T-i-boxrim-color, currentColor);box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-boxrim-shadow, 0 0 #0000), var(--T-boxrim-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
-| `i-boxrim-width:7` | `--T-i-boxrim-shadow:inset 0 0 0 7px var(--T-i-boxrim-color, currentColor);box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-boxrim-shadow, 0 0 #0000), var(--T-boxrim-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
-| `i-boxrim-width:8` | `--T-i-boxrim-shadow:inset 0 0 0 8px var(--T-i-boxrim-color, currentColor);box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-boxrim-shadow, 0 0 #0000), var(--T-boxrim-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
+| `i-shadow-outline-width:0` | `--T-i-shadow-outline-shadow:inset 0 0 0 0px var(--T-i-shadow-outline-color, currentColor);box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-shadow-outline-shadow, 0 0 #0000), var(--T-shadow-outline-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
+| `i-shadow-outline-width:1` | `--T-i-shadow-outline-shadow:inset 0 0 0 1px var(--T-i-shadow-outline-color, currentColor);box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-shadow-outline-shadow, 0 0 #0000), var(--T-shadow-outline-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
+| `i-shadow-outline-width:2` | `--T-i-shadow-outline-shadow:inset 0 0 0 2px var(--T-i-shadow-outline-color, currentColor);box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-shadow-outline-shadow, 0 0 #0000), var(--T-shadow-outline-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
+| `i-shadow-outline-width:3` | `--T-i-shadow-outline-shadow:inset 0 0 0 3px var(--T-i-shadow-outline-color, currentColor);box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-shadow-outline-shadow, 0 0 #0000), var(--T-shadow-outline-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
+| `i-shadow-outline-width:4` | `--T-i-shadow-outline-shadow:inset 0 0 0 4px var(--T-i-shadow-outline-color, currentColor);box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-shadow-outline-shadow, 0 0 #0000), var(--T-shadow-outline-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
+| `i-shadow-outline-width:5` | `--T-i-shadow-outline-shadow:inset 0 0 0 5px var(--T-i-shadow-outline-color, currentColor);box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-shadow-outline-shadow, 0 0 #0000), var(--T-shadow-outline-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
+| `i-shadow-outline-width:6` | `--T-i-shadow-outline-shadow:inset 0 0 0 6px var(--T-i-shadow-outline-color, currentColor);box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-shadow-outline-shadow, 0 0 #0000), var(--T-shadow-outline-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
+| `i-shadow-outline-width:7` | `--T-i-shadow-outline-shadow:inset 0 0 0 7px var(--T-i-shadow-outline-color, currentColor);box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-shadow-outline-shadow, 0 0 #0000), var(--T-shadow-outline-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
+| `i-shadow-outline-width:8` | `--T-i-shadow-outline-shadow:inset 0 0 0 8px var(--T-i-shadow-outline-color, currentColor);box-shadow:var(--T-i-shadow, 0 0 #0000), var(--T-i-shadow-outline-shadow, 0 0 #0000), var(--T-shadow-outline-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);` |
 | … | Storybook 展示剩余 1 条生成示例 |
 
-### i-boxrim-color
+### i-shadow-outline-color
 
 | 名称 | 结果 |
 |---|---|
-| `i-boxrim-color:gray-100` | `--T-i-boxrim-color:var(--color-gray-100);` |
-| `i-boxrim-color:gray-150` | `--T-i-boxrim-color:var(--color-gray-150);` |
-| `i-boxrim-color:gray-200` | `--T-i-boxrim-color:var(--color-gray-200);` |
-| `i-boxrim-color:gray-300` | `--T-i-boxrim-color:var(--color-gray-300);` |
-| `i-boxrim-color:gray-400` | `--T-i-boxrim-color:var(--color-gray-400);` |
-| `i-boxrim-color:gray-500` | `--T-i-boxrim-color:var(--color-gray-500);` |
-| `i-boxrim-color:gray-600` | `--T-i-boxrim-color:var(--color-gray-600);` |
-| `i-boxrim-color:gray-700` | `--T-i-boxrim-color:var(--color-gray-700);` |
-| `i-boxrim-color:gray-800` | `--T-i-boxrim-color:var(--color-gray-800);` |
+| `i-shadow-outline-color:gray-100` | `--T-i-shadow-outline-color:var(--color-gray-100);` |
+| `i-shadow-outline-color:gray-150` | `--T-i-shadow-outline-color:var(--color-gray-150);` |
+| `i-shadow-outline-color:gray-200` | `--T-i-shadow-outline-color:var(--color-gray-200);` |
+| `i-shadow-outline-color:gray-300` | `--T-i-shadow-outline-color:var(--color-gray-300);` |
+| `i-shadow-outline-color:gray-400` | `--T-i-shadow-outline-color:var(--color-gray-400);` |
+| `i-shadow-outline-color:gray-500` | `--T-i-shadow-outline-color:var(--color-gray-500);` |
+| `i-shadow-outline-color:gray-600` | `--T-i-shadow-outline-color:var(--color-gray-600);` |
+| `i-shadow-outline-color:gray-700` | `--T-i-shadow-outline-color:var(--color-gray-700);` |
+| `i-shadow-outline-color:gray-800` | `--T-i-shadow-outline-color:var(--color-gray-800);` |
 | … | Storybook 展示剩余 376 条生成示例 |
 
 ### text-shadow
