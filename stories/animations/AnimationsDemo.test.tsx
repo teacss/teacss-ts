@@ -1,10 +1,26 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
+import { animation } from "../../packages-presets/preset-standard/src/themes/animation";
 import { AnimationRangeEndDemo, AnimationRangeStartDemo, AnimationTimelineDemo } from "./AnimationAuthoredDemo";
 import { AnimationCompositionDemo, AnimationDelayDemo, AnimationDemo, AnimationDirectionDemo, AnimationDurationDemo, AnimationFillModeDemo, AnimationIterationCountDemo, AnimationNameDemo, AnimationPlayStateDemo, AnimationTimingFunctionDemo } from "./AnimationsDemo";
+import { animationThemeSourceTokens } from "./AnimationTheme.source";
 import { animationSampleReplayKey } from "./animationGuidance";
 
 describe("finite animation replay", () => {
+  it("renders every theme animation as a core example", () => {
+    const html = renderToStaticMarkup(<AnimationDemo />);
+    const previewCount = html.match(/data-animation-replay(?:able|-stable)=""/g)?.length ?? 0;
+
+    expect(previewCount).toEqual(Object.keys(animation.keyframes).length + 1);
+    expect(animationThemeSourceTokens.join(" ")).toEqual(
+      Object.keys(animation.keyframes)
+        .map((name) => `animation:${name}`)
+        .join(" "),
+    );
+    expect(html.includes('class="animation:spinner ')).toEqual(true);
+    expect(html.includes('class="animation:skeleton ')).toEqual(true);
+  });
+
   it("gives continuously moving previews one shared pause and resume control", () => {
     const html = renderToStaticMarkup(<AnimationDurationDemo />);
 

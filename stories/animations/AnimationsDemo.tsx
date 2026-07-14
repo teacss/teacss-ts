@@ -1,17 +1,41 @@
 import type { ReactNode } from "react";
+import { animation as animationTheme } from "../../packages-presets/preset-standard/src/themes/animation";
 import { LabeledSample } from "../_shared/DemoPrimitives";
 import { motionTimingThemeValues } from "../_shared/motionTiming";
+import { animationThemeSourceTokens } from "./AnimationTheme.source";
 import { type AnimationDemoRow, type AnimationExampleGroup, AnimationReplayGroup, AnimationStoryCanvas, animationGlobalKeywordRows, animationReferenceRow, animationRows, animationSampleReplayKey } from "./animationGuidance";
 
 export { AnimationRangeEndDemo, AnimationRangeStartDemo, AnimationTimelineDemo } from "./AnimationAuthoredDemo";
 
 const animationStageClassName = "d:grid place-items:center min-h:[92px] min-w:[132px] outline outline-width:1 outline-color:[color-mix(in_oklab,currentColor_13%,transparent)] bg-color:[color-mix(in_oklab,currentColor_3%,transparent)] overflow:hidden";
 const animationBoxClassName = "d:grid place-items:center w:[56px] h:[56px] text-color:white bg-color:teal-700 radius:2x font-family:mono font-size:[12px] font-weight:7x animation-play:paused!@motion-reduce";
+const infiniteThemeAnimationNames = new Set(
+  Object.entries(animationTheme.iterations)
+    .filter(([, iteration]) => String(iteration).includes("infinite"))
+    .map(([name]) => name),
+);
+const featuredAnimationGuidance: Readonly<Record<string, string>> = {
+  spin: "A continuous rotation that emits the spin keyframes only when used.",
+  ping: "Scales outward and fades, useful for attention rings or live indicators.",
+  pulse: "Fades opacity in and out for subtle loading or attention states.",
+  bounce: "Moves up and down repeatedly when motion itself should call attention.",
+  flash: "Flashes opacity on and off once for a stronger attention cue.",
+  "heart-beat": "Uses a custom duration and easing from the theme for a heartbeat effect.",
+};
 
 const sampleText = (className: string) => {
   const colonIndex = className.indexOf(":");
   return colonIndex === -1 ? className : className.slice(colonIndex + 1);
 };
+
+const themeAnimationSampleLabel = (name: string) =>
+  name.length <= 8
+    ? name
+    : name
+        .split("-")
+        .map((part) => part[0])
+        .join("")
+        .slice(0, 5);
 
 const animationSupportedRows = [
   animationReferenceRow("animation:$value", "animation:var(--value);", "Reads the full animation shorthand from a value-side CSS variable."),
@@ -129,25 +153,28 @@ function AnimationGuidedDemo({
 export function AnimationDemo() {
   const rows = animationRows("animation", [
     { className: "animation:none", guidance: "The baseline reset: no keyframes run and any previous animation shorthand is cleared.", sampleLabel: "none" },
-    { className: "animation:spin", guidance: "A named theme animation for continuous rotation; it emits the spin keyframes only when used.", sampleLabel: "spin" },
-    { className: "animation:ping", guidance: "Scales outward and fades, useful for attention rings or live indicators.", sampleLabel: "ping" },
-    { className: "animation:pulse", guidance: "Fades opacity in and out for subtle loading or attention states.", sampleLabel: "pulse" },
-    { className: "animation:bounce", guidance: "Moves up and down repeatedly; useful when the motion itself should call attention.", sampleLabel: "bounce" },
-    { className: "animation:flash", guidance: "Flashes opacity on and off once, a stronger attention-seeking motion.", replayable: true, sampleLabel: "flash" },
-    { className: "animation:heart-beat", guidance: "Uses a named keyframes preset with a custom duration and easing from the theme.", replayable: true, sampleLabel: "heart" },
+    ...animationThemeSourceTokens.map((className) => {
+      const name = className.slice("animation:".length);
+      return {
+        className,
+        guidance: featuredAnimationGuidance[name] ?? `Runs the ${name} theme animation and emits its keyframes on demand.`,
+        replayable: !infiniteThemeAnimationNames.has(name),
+        sampleLabel: themeAnimationSampleLabel(name),
+      };
+    }),
   ]);
   return (
     <AnimationGuidedDemo
       property="animation"
       intro="The animation shorthand chooses a named theme animation or clears animation entirely."
-      examplesNote="Core animation forms: clearing animation, named theme animations, and full shorthand values."
+      examplesNote="Core animation forms: clearing animation, every named theme animation, and full shorthand values."
       referenceNote="Theme animation tokens, CSS keywords, and TeaCSS-supported shorthand forms."
       rows={rows}
       cssKeywordValues={["none"]}
       themeTokenValues={themeTokenValues(rows, ["none"])}
       supportedFormRows={animationSupportedRows}
       groupTitle="Theme animation shorthands"
-      groupNote="Use animation:<name> when the theme already defines the keyframes, duration, timing, and iteration behavior you want."
+      groupNote="Every theme animation is shown here. Use animation:<name> when the theme already defines the keyframes, duration, timing, and iteration behavior you want."
     />
   );
 }
