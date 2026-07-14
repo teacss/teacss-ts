@@ -4,8 +4,11 @@ import { assertMerge, assertPrimitives, assertRule, assertUtilities } from "../.
 describe("gap", () => {
   assertRule("gap:2", ".gap\\:2{gap:calc(var(--spacing) * 2);}");
   assertRule("gap:1x", ".gap\\:1x{gap:var(--spacing-1x);}");
-  assertRule("gap:[2]", ".gap\\:\\[2\\]{gap:2;}");
+  assertRule("gap:[2]", "");
   assertRule("gap:[10px]", ".gap\\:\\[10px\\]{gap:10px;}");
+  assertRule("gap:[10px_5%]", ".gap\\:\\[10px_5\\%\\]{gap:10px 5%;}");
+  assertRule("gap:[-10px]", "");
+  assertRule("gap:[10px_5%_2rem]", "");
   assertRule("gap:normal", ".gap\\:normal{gap:normal;}");
   assertRule("gap:$x", ".gap\\:\\$x{gap:var(--x);}");
   assertRule("gap:inherit", ".gap\\:inherit{gap:inherit;}");
@@ -19,6 +22,7 @@ describe("gap", () => {
   assertMerge(["gap:4", "gap-row:8"], "gap:4 gap-row:8");
   assertMerge(["gap-row:8", "gap:4"], "gap:4");
   assertMerge(["gap:4", "gap:8"], "gap:8");
+  assertMerge(["gap:4", "gap:[2]"], "gap:4 gap:[2]");
   assertMerge(["gap:4!", "gap-column:8"], "gap:4!");
   assertMerge(["gap-column:8", "gap:4!"], "gap:4!");
   assertMerge(["gap:4@hover", "gap-column:8"], "gap:4@hover gap-column:8");
@@ -29,6 +33,7 @@ describe("gap-column", () => {
   assertRule("gap-column:2", ".gap-column\\:2{column-gap:calc(var(--spacing) * 2);}");
   assertRule("gap-column:1x", ".gap-column\\:1x{column-gap:var(--spacing-1x);}");
   assertRule("gap-column:[10px]", ".gap-column\\:\\[10px\\]{column-gap:10px;}");
+  assertRule("gap-column:[10px_20px]", "");
   assertRule("gap-column:normal", ".gap-column\\:normal{column-gap:normal;}");
   assertRule("gap-column:$x", ".gap-column\\:\\$x{column-gap:var(--x);}");
   assertRule("gap-column:inherit", ".gap-column\\:inherit{column-gap:inherit;}");
@@ -46,6 +51,7 @@ describe("gap-row", () => {
   assertRule("gap-row:4", ".gap-row\\:4{row-gap:calc(var(--spacing) * 4);}");
   assertRule("gap-row:1x", ".gap-row\\:1x{row-gap:var(--spacing-1x);}");
   assertRule("gap-row:[10px]", ".gap-row\\:\\[10px\\]{row-gap:10px;}");
+  assertRule("gap-row:[-10px]", "");
   assertRule("gap-row:normal", ".gap-row\\:normal{row-gap:normal;}");
   assertRule("gap-row:$x", ".gap-row\\:\\$x{row-gap:var(--x);}");
   assertRule("gap-row:inherit", ".gap-row\\:inherit{row-gap:inherit;}");

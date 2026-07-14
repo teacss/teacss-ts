@@ -1,11 +1,33 @@
 import { type Rule, type RuleContext } from "@teacss/core";
 import * as constants from "../constants";
 import { colorHandler, h, makeShorthandRules, makeStaticRules, resolveThemeVariable } from "../helpers";
+import { inferNumericFunction, isNegativeNumericLiteral, nonnegativeCssLengthPercentageRe, nonnegativeCssNumberRe, splitTopLevelWhitespace } from "../helpers/css-value-syntax";
 import * as primitives from "../primitives";
 import type { Theme } from "../types";
 
 function spacingScale(theme: Theme, size: string): string | number | undefined {
   return resolveThemeVariable(theme, "spacing", size) ?? h.bracket.cssvar.spacing.global.rem(size);
+}
+
+function isNonnegativeGapComponent(value: string): boolean {
+  if (isNegativeNumericLiteral(value)) return false;
+  if (nonnegativeCssLengthPercentageRe.test(value)) return true;
+  if (nonnegativeCssNumberRe.test(value)) return Number(value) === 0;
+  const type = inferNumericFunction(value, new Set(), false, true);
+  return type === "length" || type === "percentage" || type === "length-percentage" || type === "unknown";
+}
+
+function gapValue(theme: Theme, size: string, maxComponents: number): string | number | undefined {
+  const indirect = h.cssvar(size) ?? h.global(size);
+  if (indirect != null) return indirect;
+  const arbitrary = h.bracket(size);
+  if (arbitrary != null) {
+    if (h.global(arbitrary) != null) return arbitrary;
+    const components = splitTopLevelWhitespace(arbitrary);
+    return components.length >= 1 && components.length <= maxComponents && components.every(isNonnegativeGapComponent) ? arbitrary : undefined;
+  }
+  if (size.startsWith("-") || /rpx$/i.test(size)) return;
+  return spacingScale(theme, size);
 }
 
 function insetEndpointValue(theme: Theme, value: string): string | number | undefined {
@@ -65,9 +87,9 @@ export const gutters: Rule<Theme>[] = [
   ...makeStaticRules("gap-column", ["normal"], { property: "column-gap" }),
   ...makeStaticRules("gap-row", ["normal"], { property: "row-gap" }),
 
-  [/^gap:(.+)$/, (([, v]: string[], { theme }: RuleContext<Theme>) => ({ gap: spacingScale(theme, v) })) as never, { autocomplete: ["gap:$spacing", "gap:<num>"] }],
-  [/^gap-column:(.+)$/, (([, v]: string[], { theme }: RuleContext<Theme>) => ({ "column-gap": spacingScale(theme, v) })) as never, { autocomplete: "gap-column:<num>" }],
-  [/^gap-row:(.+)$/, (([, v]: string[], { theme }: RuleContext<Theme>) => ({ "row-gap": spacingScale(theme, v) })) as never, { autocomplete: "gap-row:<num>" }],
+  [/^gap:(.+)$/, (([, v]: string[], { theme }: RuleContext<Theme>) => ({ gap: gapValue(theme, v, 2) })) as never, { autocomplete: ["gap:$spacing", "gap:<num>"] }],
+  [/^gap-column:(.+)$/, (([, v]: string[], { theme }: RuleContext<Theme>) => ({ "column-gap": gapValue(theme, v, 1) })) as never, { autocomplete: "gap-column:<num>" }],
+  [/^gap-row:(.+)$/, (([, v]: string[], { theme }: RuleContext<Theme>) => ({ "row-gap": gapValue(theme, v, 1) })) as never, { autocomplete: "gap-row:<num>" }],
 
   [/^rule:(.+)$/, ([, v]) => ({ rule: h.bracket.cssvar.global(v) }), { autocomplete: "rule:[]" }],
   [/^rule-column:(.+)$/, ([, v]) => ({ "column-rule": h.bracket.cssvar.global(v) }), { autocomplete: "rule-column:[]" }],

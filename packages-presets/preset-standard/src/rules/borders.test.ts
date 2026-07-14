@@ -89,6 +89,13 @@ describe("border width/style/color explicit escapes — every direction", () => 
   assertRule("border-width:2", ".border-width\\:2{border-width:2px;}");
   assertRule("border-width:1x", ".border-width\\:1x{border-width:var(--spacing-1x);}");
   assertRule("border-width:[3px]", ".border-width\\:\\[3px\\]{border-width:3px;}");
+  assertRule("border-width:[calc(1px_+_2px)]", ".border-width\\:\\[calc\\(1px_\\+_2px\\)\\]{border-width:calc(1px + 2px);}");
+  assertRule("border-width:[-3px]", "");
+  assertRule("border-width:[3px_4px]", "");
+  assertRule("border-width:[10%]", "");
+  assertRule("border-width:[1rpx]", "");
+  assertRule("border-width:-3", "");
+  assertRule("border-width:10%", "");
   assertRule("border-width:$x", ".border-width\\:\\$x{border-width:var(--x);}");
   assertRule("border-width:inherit", ".border-width\\:inherit{border-width:inherit;}");
   assertRule("border-t-width:$x", ".border-t-width\\:\\$x{border-top-width:var(--x);}");
@@ -105,6 +112,7 @@ describe("border width/style/color explicit escapes — every direction", () => 
   assertRule("border-n-width:$x", ".border-n-width\\:\\$x{border-block-end-width:var(--x);}");
   assertRule("border-d-width:$x", "");
   assertRule("border-t-style:dashed", ".border-t-style\\:dashed{border-top-style:dashed;}");
+  assertRule("border-style:[foo]", "");
   assertRule("border-x-style:$x", ".border-x-style\\:\\$x{border-left-style:var(--x);border-right-style:var(--x);}");
   assertRule("border-a-style:$x", ".border-a-style\\:\\$x{border-inline-style:var(--x);}");
   assertRule("border-u-style:dotted", ".border-u-style\\:dotted{border-block-start-style:dotted;}");
@@ -129,6 +137,8 @@ describe("border width/style/color explicit escapes — every direction", () => 
   assertMerge(["border-a-width:1", "border-s-width:2"], "border-a-width:1 border-s-width:2");
   assertMerge(["border-s-width:2", "border-a-width:1"], "border-a-width:1");
   assertMerge(["border-width:1", "border-width:2"], "border-width:2");
+  assertMerge(["border-width:1", "border-width:[calc(1px_+_2px)]"], "border-width:[calc(1px_+_2px)]");
+  assertMerge(["border-width:1", "border-width:[-3px]"], "border-width:1 border-width:[-3px]");
   assertMerge(["border-width:1!", "border-t-width:2"], "border-width:1!");
   assertMerge(["border-t-width:2", "border-width:1!"], "border-width:1!");
   assertMerge(["border-width:1@hover", "border-t-width:2"], "border-width:1@hover border-t-width:2");
@@ -143,6 +153,7 @@ describe("border width/style/color explicit escapes — every direction", () => 
   assertMerge(["border-a-style:solid", "border-e-style:dashed"], "border-a-style:solid border-e-style:dashed");
   assertMerge(["border-e-style:dashed", "border-a-style:solid"], "border-a-style:solid");
   assertMerge(["border-style:solid", "border-style:dashed"], "border-style:dashed");
+  assertMerge(["border-style:solid", "border-style:[foo]"], "border-style:solid border-style:[foo]");
   assertMerge(["border-style:solid!", "border-t-style:dashed"], "border-style:solid!");
   assertMerge(["border-t-style:dashed@hover", "border-style:solid@hover"], "border-style:solid@hover");
 
@@ -191,12 +202,17 @@ describe("border-radius (radius family)", () => {
   assertRule("radius:full", ".radius\\:full{border-radius:calc(infinity * 1px);}");
   assertRule("radius:none", ".radius\\:none{border-radius:0px;}");
   assertRule("radius:[10px]", ".radius\\:\\[10px\\]{border-radius:10px;}");
+  assertRule("radius:[10px_20px_30px_40px]", ".radius\\:\\[10px_20px_30px_40px\\]{border-radius:10px 20px 30px 40px;}");
+  assertRule("radius:[-10px]", "");
+  assertRule("radius:[10px_20px_30px_40px_50px]", "");
+  assertRule("radius:[1rpx]", "");
   assertRule("radius:$x", ".radius\\:\\$x{border-radius:var(--x);}");
   assertRule("radius:1/2", ".radius\\:1\\/2{border-radius:50%;}");
   assertRule("radius:inherit", ".radius\\:inherit{border-radius:inherit;}");
 
   assertRule("radius-t:2x", ".radius-t\\:2x{border-top-left-radius:var(--radius-2x);border-top-right-radius:var(--radius-2x);}");
   assertRule("radius-t:[10px_28px]", ".radius-t\\:\\[10px_28px\\]{border-top-left-radius:10px;border-top-right-radius:28px;}");
+  assertRule("radius-t:[10px_20px_30px]", "");
   assertRule("radius-r:[10px_28px]", ".radius-r\\:\\[10px_28px\\]{border-top-right-radius:10px;border-bottom-right-radius:28px;}");
   assertRule("radius-b:inherit", ".radius-b\\:inherit{border-bottom-right-radius:inherit;border-bottom-left-radius:inherit;}");
   assertRule("radius-l:$edge-radius", ".radius-l\\:\\$edge-radius{border-top-left-radius:var(--edge-radius);border-bottom-left-radius:var(--edge-radius);}");
@@ -230,6 +246,7 @@ describe("border-radius (radius family)", () => {
   assertMerge(["radius-ss:4x", "radius-u:2x"], "radius-u:2x");
   assertMerge(["radius-tl:2x", "radius-ss:4x"], "radius-tl:2x radius-ss:4x");
   assertMerge(["radius:2x", "radius:4x"], "radius:4x");
+  assertMerge(["radius:2x", "radius:[-10px]"], "radius:2x radius:[-10px]");
   assertMerge(["radius:2x!", "radius-t:4x"], "radius:2x!");
   assertMerge(["radius-t:4x", "radius:2x!"], "radius:2x!");
   assertMerge(["radius:2x@hover", "radius-t:4x"], "radius:2x@hover radius-t:4x");
@@ -343,12 +360,24 @@ describe("border-image (source / slice / width / outset / repeat + shorthand)", 
   assertRule("border-image-source:[url(b.png)]", ".border-image-source\\:\\[url\\(b\\.png\\)\\]{border-image-source:url(b.png);}");
   assertRule("border-image-slice:30", ".border-image-slice\\:30{border-image-slice:30;}");
   assertRule("border-image-slice:[30%_fill]", ".border-image-slice\\:\\[30\\%_fill\\]{border-image-slice:30% fill;}");
+  assertRule("border-image-slice:[fill_10_20_30_40]", ".border-image-slice\\:\\[fill_10_20_30_40\\]{border-image-slice:fill 10 20 30 40;}");
+  assertRule("border-image-slice:[-30]", "");
+  assertRule("border-image-slice:[10_20_30_40_50]", "");
+  assertRule("border-image-slice:[fill_fill_30]", "");
   assertRule("border-image-width:3", ".border-image-width\\:3{border-image-width:3;}");
+  assertRule("border-image-width:[10%_auto_2]", ".border-image-width\\:\\[10\\%_auto_2\\]{border-image-width:10% auto 2;}");
+  assertRule("border-image-width:[-1]", "");
+  assertRule("border-image-width:[1_2_3_4_5]", "");
   assertRule("border-image-outset:[2]", ".border-image-outset\\:\\[2\\]{border-image-outset:2;}");
+  assertRule("border-image-outset:[2_4px]", ".border-image-outset\\:\\[2_4px\\]{border-image-outset:2 4px;}");
+  assertRule("border-image-outset:[10%]", "");
+  assertRule("border-image-outset:[-2]", "");
   assertRule("border-repeat:round", ".border-repeat\\:round{border-image-repeat:round;}");
   assertRule("border-repeat:stretch", ".border-repeat\\:stretch{border-image-repeat:stretch;}");
   assertRule("border-repeat:space", ".border-repeat\\:space{border-image-repeat:space;}");
   assertRule("border-repeat:[stretch_round]", ".border-repeat\\:\\[stretch_round\\]{border-image-repeat:stretch round;}");
+  assertRule("border-repeat:[stretch_round_space]", "");
+  assertRule("border-repeat:[stretch_foo]", "");
   assertRule("border-repeat:$x", ".border-repeat\\:\\$x{border-image-repeat:var(--x);}");
   assertRule("border-repeat:inherit", ".border-repeat\\:inherit{border-image-repeat:inherit;}");
   assertRule("border-repeat:foo", "");
@@ -364,6 +393,10 @@ describe("border-image (source / slice / width / outset / repeat + shorthand)", 
   assertMerge(["border-image:[url(a.png)_20]", "border-image:[url(b.png)_30]"], "border-image:[url(b.png)_30]");
   assertMerge(["border-image-source:none", "border-image-source:[url(b.png)]"], "border-image-source:[url(b.png)]");
   assertMerge(["border-repeat:round", "border-repeat:stretch"], "border-repeat:stretch");
+  assertMerge(["border-repeat:round", "border-repeat:[stretch_foo]"], "border-repeat:round border-repeat:[stretch_foo]");
+  assertMerge(["border-image-slice:30", "border-image-slice:[-30]"], "border-image-slice:30 border-image-slice:[-30]");
+  assertMerge(["border-image-width:3", "border-image-width:[-1]"], "border-image-width:3 border-image-width:[-1]");
+  assertMerge(["border-image-outset:2", "border-image-outset:[10%]"], "border-image-outset:2 border-image-outset:[10%]");
   assertMerge(["border-image:[url(border.png)_30]!", "border-repeat:round"], "border-image:[url(border.png)_30]!");
   assertMerge(["border-repeat:round@hover", "border-image:[url(border.png)_30]@hover"], "border-image:[url(border.png)_30]@hover");
 });

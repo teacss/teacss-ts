@@ -4,7 +4,6 @@ import { isValidDropShadowArgument } from "./helpers/filter-syntax";
 import { classifyMaskExplicitStop, classifyMaskInferredStop } from "./helpers/mask-syntax";
 import { decodeArbitraryValue, isCssVariableToken, splitOpacityModifier } from "./helpers/merge-value-syntax";
 import { hasInvalidTextShadowRadius, isBoxShadowLengthValue, isBoxShadowOffsetValue, isBoxShadowPositionValue, isRingLengthValue } from "./helpers/shadow-syntax";
-import { isCssEasingValue, isCssTimeValue } from "./helpers/timing";
 
 const generatedGradientTypes = new Set(["linear", "radial", "conic", "repeating-linear", "repeating-radial", "repeating-conic"]);
 const gradientKinds = new Set(["linear", "radial", "conic"]);
@@ -33,6 +32,8 @@ const objectFitValues = new Set(["contain", "cover", "fill", "none", "scale-down
 const textRenderingValues = new Set(["auto", "optimizeSpeed", "optimizeLegibility", "geometricPrecision"]);
 const imageRenderingValues = new Set(["auto", "crisp-edges", "pixelated", "smooth", "high-quality"]);
 const lineWidthValues = new Set(["thin", "medium", "thick"]);
+const borderStyleValues = new Set(["solid", "dashed", "dotted", "double", "groove", "ridge", "inset", "outset", "hidden", "none"]);
+const borderImageRepeatValues = new Set(["stretch", "repeat", "round", "space"]);
 const overflowClipVisualBoxValues = new Set(["content-box", "padding-box", "border-box"]);
 const scrollbarGutterValues = new Set(["auto", "stable", "stable_both-edges"]);
 const scrollbarWidthValues = new Set(["auto", "thin", "none"]);
@@ -46,6 +47,7 @@ const animationPlayValues = new Set(["paused", "running"]);
 const animationCompositionValues = new Set(["replace", "add", "accumulate"]);
 const animationRangeNames = new Set(["normal", "cover", "contain", "entry", "exit", "entry-crossing", "exit-crossing", "scroll"]);
 const transitionPropertyValues = new Set(["none", "all", "colors", "opacity", "shadow", "transform"]);
+const easingValues = new Set(["linear", "ease", "ease-in", "ease-out", "ease-in-out", "step-start", "step-end"]);
 const viewTransitionScopeValues = new Set(["none", "all"]);
 const appearanceValues = new Set(["none", "auto", "base", "base-select", "textfield", "menulist-button", "button", "searchfield", "textarea", "checkbox", "radio", "menulist", "listbox", "meter", "progress-bar"]);
 const colorSchemeValues = new Set(["normal", "dark", "light", "light-dark", "dark-light", "only-dark", "only-light"]);
@@ -780,6 +782,71 @@ function isNegativeTimeLiteral(value: string): boolean {
   return match != null && Number(match[1]) < 0;
 }
 
+// Keep the lightweight merger browser-safe: importing the runtime timing helper
+// would retain its theme/constants dependencies in the published `./merge` chunk.
+function isCssTimeValue(value: string): boolean {
+  if (/^[+-]?(?:\d+|\d*\.\d+)(?:e[+-]?\d+)?(?:ms|s)$/i.test(value)) return true;
+  const type = inferNumericFunction(value, new Set());
+  return type === "time" || type === "unknown";
+}
+
+function isCssNumberValue(value: string): boolean {
+  if (cssNumberRe.test(value)) return true;
+  const type = inferNumericFunction(value, new Set());
+  return type === "number" || type === "unknown";
+}
+
+function isCssPercentageValue(value: string): boolean {
+  if (cssPercentageRe.test(value)) return true;
+  const type = inferNumericFunction(value, new Set());
+  return type === "percentage" || type === "unknown";
+}
+
+function easingFunctionArguments(value: string, name: string): string | undefined {
+  const prefix = `${name}(`;
+  return value.startsWith(prefix) && value.endsWith(")") ? value.slice(prefix.length, -1) : undefined;
+}
+
+function isCubicBezier(value: string): boolean {
+  const args = easingFunctionArguments(value, "cubic-bezier");
+  if (args == null) return false;
+  const components = splitTopLevelCommas(args);
+  if (components.length !== 4 || components.some((component) => !isCssNumberValue(component))) return false;
+  return [components[0], components[2]].every((component) => !cssNumberRe.test(component) || (Number(component) >= 0 && Number(component) <= 1));
+}
+
+function isStepsEasing(value: string): boolean {
+  const args = easingFunctionArguments(value, "steps");
+  if (args == null) return false;
+  const components = splitTopLevelCommas(args);
+  if (components.length < 1 || components.length > 2) return false;
+  const count = components[0];
+  const position = components[1] ?? "end";
+  const positions = new Set(["jump-start", "jump-end", "jump-none", "jump-both", "start", "end"]);
+  if (!positions.has(position)) return false;
+  if (cssNumberRe.test(count)) return Number.isInteger(Number(count)) && Number(count) >= (position === "jump-none" ? 2 : 1);
+  const type = inferNumericFunction(count, new Set());
+  return type === "number" || type === "unknown";
+}
+
+function isLinearEasing(value: string): boolean {
+  const args = easingFunctionArguments(value, "linear");
+  if (args == null) return false;
+  const stops = splitTopLevelCommas(args);
+  return (
+    stops.length > 0 &&
+    stops.every((stop) => {
+      const components = splitTopLevelWhitespace(stop);
+      return components.length >= 1 && components.length <= 3 && isCssNumberValue(components[0]) && components.slice(1).every(isCssPercentageValue);
+    })
+  );
+}
+
+function isCssEasingValue(value: string): boolean {
+  const items = splitTopLevelCommas(value);
+  return items.length > 0 && items.every((item) => easingValues.has(item) || isCubicBezier(item) || isStepsEasing(item) || isLinearEasing(item) || inferNumericFunction(item, new Set()) === "unknown");
+}
+
 function isClearlyInvalidTimeList(value: string, { allowAuto = false, nonnegative = false } = {}): boolean {
   if (globalKeywords.has(value) || isCssVariableToken(value)) return false;
   const arbitrary = decodeArbitraryValue(value);
@@ -962,12 +1029,127 @@ function isClearlyInvalidNavigationTarget(value: string): boolean {
   return target != null && target !== "current" && target !== "root" && !isCssString(target);
 }
 
+function isValidNonnegativeLengthComponent(value: string): boolean {
+  if (cssNumberRe.test(value)) return Number(value) === 0;
+  if (nonnegativeCssLengthPercentageRe.test(value)) return !value.endsWith("%");
+  const type = inferNumericFunction(value, new Set());
+  return type === "length" || type === "unknown";
+}
+
+function isValidNonnegativeNumberComponent(value: string): boolean {
+  if (nonnegativeCssNumberRe.test(value)) return true;
+  const type = inferNumericFunction(value, new Set());
+  return type === "number" || type === "unknown";
+}
+
+function isValidNonnegativeNumberOrPercentageComponent(value: string): boolean {
+  if (isValidNonnegativeNumberComponent(value)) return true;
+  if (cssPercentageRe.test(value)) return !/^\s*-/.test(value);
+  return inferNumericFunction(value, new Set()) === "percentage";
+}
+
+function splitTopLevelSlash(value: string): [string, string | undefined] {
+  let depth = 0;
+  let quote: string | undefined;
+  for (let index = 0; index < value.length; index++) {
+    const char = value[index];
+    if (quote) {
+      if (char === "\\") index++;
+      else if (char === quote) quote = undefined;
+      continue;
+    }
+    if (char === '"' || char === "'") quote = char;
+    else if (char === "(") depth++;
+    else if (char === ")") depth = Math.max(0, depth - 1);
+    else if (char === "/" && depth === 0) return [value.slice(0, index).trim(), value.slice(index + 1).trim()];
+  }
+  return [value.trim(), undefined];
+}
+
+function isClearlyInvalidBorderWidth(value: string): boolean {
+  if (globalKeywords.has(value) || isCssVariableToken(value)) return false;
+  const arbitrary = decodeArbitraryValue(value);
+  if (arbitrary == null) return value === "px" || value.startsWith("-") || value.endsWith("%") || /rpx$/i.test(value);
+  if (globalKeywords.has(arbitrary)) return false;
+  const components = splitTopLevelWhitespace(arbitrary);
+  return components.length !== 1 || (!lineWidthValues.has(components[0]) && !isValidNonnegativeLengthComponent(components[0]));
+}
+
+function isClearlyInvalidRadius(value: string, maxComponents: number, allowSlash: boolean): boolean {
+  if (globalKeywords.has(value) || isCssVariableToken(value)) return false;
+  const arbitrary = decodeArbitraryValue(value);
+  if (arbitrary == null) return value.startsWith("-") || /rpx$/i.test(value);
+  if (globalKeywords.has(arbitrary)) return false;
+  const [horizontal, vertical] = splitTopLevelSlash(arbitrary);
+  if (vertical != null && (!allowSlash || splitTopLevelSlash(vertical)[1] != null)) return true;
+  const invalidComponents = (part: string) => {
+    const components = splitTopLevelWhitespace(part);
+    return components.length < 1 || components.length > maxComponents || components.some((component) => !isValidLengthPercentageComponent(component));
+  };
+  return invalidComponents(horizontal) || (vertical != null && invalidComponents(vertical));
+}
+
+function isClearlyInvalidBorderImageSlice(value: string): boolean {
+  if (globalKeywords.has(value) || isCssVariableToken(value)) return false;
+  const arbitrary = decodeArbitraryValue(value);
+  if (arbitrary == null) return !nonnegativeCssNumberRe.test(value);
+  if (globalKeywords.has(arbitrary)) return false;
+  const components = splitTopLevelWhitespace(arbitrary);
+  const fillCount = components.filter((component) => component === "fill").length;
+  const slices = components.filter((component) => component !== "fill");
+  return fillCount > 1 || slices.length < 1 || slices.length > 4 || slices.some((slice) => !isValidNonnegativeNumberOrPercentageComponent(slice));
+}
+
+function isClearlyInvalidBorderImageWidth(value: string): boolean {
+  if (globalKeywords.has(value) || isCssVariableToken(value)) return false;
+  const arbitrary = decodeArbitraryValue(value);
+  if (arbitrary == null) return !nonnegativeCssNumberRe.test(value);
+  if (globalKeywords.has(arbitrary)) return false;
+  const components = splitTopLevelWhitespace(arbitrary);
+  return components.length < 1 || components.length > 4 || components.some((component) => component !== "auto" && !isValidNonnegativeNumberComponent(component) && !isValidLengthPercentageComponent(component));
+}
+
+function isClearlyInvalidBorderImageOutset(value: string): boolean {
+  if (globalKeywords.has(value) || isCssVariableToken(value)) return false;
+  const arbitrary = decodeArbitraryValue(value);
+  if (arbitrary == null) return !nonnegativeCssNumberRe.test(value);
+  if (globalKeywords.has(arbitrary)) return false;
+  const components = splitTopLevelWhitespace(arbitrary);
+  return components.length < 1 || components.length > 4 || components.some((component) => !isValidNonnegativeNumberComponent(component) && !isValidNonnegativeLengthComponent(component));
+}
+
+function isClearlyInvalidBorderImageRepeat(value: string): boolean {
+  if (globalKeywords.has(value) || isCssVariableToken(value)) return false;
+  const components = splitTopLevelWhitespace(decodeArbitraryValue(value) ?? value);
+  return components.length < 1 || components.length > 2 || components.some((component) => !borderImageRepeatValues.has(component));
+}
+
+function isClearlyInvalidGap(value: string, maxComponents: number): boolean {
+  if (globalKeywords.has(value) || isCssVariableToken(value)) return false;
+  const arbitrary = decodeArbitraryValue(value);
+  if (arbitrary == null) return value.startsWith("-") || /rpx$/i.test(value);
+  if (globalKeywords.has(arbitrary)) return false;
+  const components = splitTopLevelWhitespace(arbitrary);
+  return components.length < 1 || components.length > maxComponents || components.some((component) => !isValidLengthPercentageComponent(component));
+}
+
 function isClearlyInvalidReviewedToken(token: MergerTokenView): boolean {
   const value = token.value;
   if (value == null) return false;
   if (isClearlyMalformedIndirectValue(value)) return true;
 
   if (/^space-(?:x|y|a|c)$/.test(token.prefix)) return isClearlyInvalidChildSpacingValue(value);
+  if (/^border(?:-(?:x|y|a|c|s|e|u|n|t|r|b|l))?-width$/.test(token.prefix)) return isClearlyInvalidBorderWidth(value);
+  if (/^border(?:-(?:x|y|a|c|s|e|u|n|t|r|b|l))?-style$/.test(token.prefix)) return isClearlyInvalidSingleKeywordValue(value, borderStyleValues);
+  if (token.prefix === "radius") return isClearlyInvalidRadius(value, 4, true);
+  if (/^radius-(?:t|r|b|l|s|e|u|n)$/.test(token.prefix)) return isClearlyInvalidRadius(value, 2, true);
+  if (/^radius-(?:tl|tr|br|bl|ss|se|es|ee)$/.test(token.prefix)) return isClearlyInvalidRadius(value, 2, false);
+  if (token.prefix === "border-image-slice") return isClearlyInvalidBorderImageSlice(value);
+  if (token.prefix === "border-image-width") return isClearlyInvalidBorderImageWidth(value);
+  if (token.prefix === "border-image-outset") return isClearlyInvalidBorderImageOutset(value);
+  if (token.prefix === "border-repeat") return isClearlyInvalidBorderImageRepeat(value);
+  if (token.prefix === "gap") return isClearlyInvalidGap(value, 2);
+  if (token.prefix === "gap-column" || token.prefix === "gap-row") return isClearlyInvalidGap(value, 1);
   if (token.prefix === "outline-width") return value === "px" || (!lineWidthValues.has(value) && !globalKeywords.has(value) && !isValidFilterLengthValue(value));
   if (token.prefix === "divide-x-width" || token.prefix === "divide-y-width") return value === "px" || (!globalKeywords.has(value) && !isValidFilterLengthValue(value));
   if (/^contain-intrinsic-(?:w|h|a-size|c-size)$/.test(token.prefix)) return isClearlyInvalidContainIntrinsicValue(value);

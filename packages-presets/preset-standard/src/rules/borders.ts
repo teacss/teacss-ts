@@ -1,6 +1,7 @@
 import { type CSSObject, LAYER_PRIMITIVES, type Rule, type RuleContext } from "@teacss/core";
 import * as constants from "../constants";
 import { applyColor, cornerMap, type DirectionKey, directionKeys, directionMap, h, isDirectionKey, makeStaticRules, radiusConflictKeys, radiusCornersForConflict, resolveThemeVariable } from "../helpers";
+import { cssPercentageRe, inferNumericFunction, isNegativeNumericLiteral, nonnegativeCssLengthPercentageRe, nonnegativeCssNumberRe, splitTopLevelWhitespace } from "../helpers/css-value-syntax";
 import * as primitives from "../primitives";
 import type { Theme } from "../types";
 
@@ -35,6 +36,9 @@ for (const suffix of radiusConflictKeys) {
   if (propertySuffix != null) CORNER_PROPERTY_BY_KEY[suffix] = `corner${propertySuffix}`;
 }
 const SUPERELLIPSE_FUNCTION_RE = /^superellipse\((?:-?(?:\d+(?:\.\d+)?|\.\d+)|-?infinity)\)$/;
+const borderStyleValues: ReadonlySet<string> = new Set(constants.borderStyleValues);
+const borderImageRepeatValues: ReadonlySet<string> = new Set(constants.borderImageRepeatValues);
+const lineWidthValues = new Set(["thin", "medium", "thick"]);
 
 function borderPropertyPrefixes(direction: DirectionKey): readonly string[] {
   return BORDER_PROPERTIES_BY_DIRECTION[direction].shorthand;
@@ -96,16 +100,70 @@ function borderStaticRules(component: BorderComponent, values: readonly string[]
   return rules;
 }
 
-function radiusValue(value: string, theme: Theme): string | number | undefined {
+function isNonnegativeLengthPercentage(value: string): boolean {
+  if (isNegativeNumericLiteral(value)) return false;
+  if (nonnegativeCssLengthPercentageRe.test(value)) return true;
+  if (nonnegativeCssNumberRe.test(value)) return Number(value) === 0;
+  const type = inferNumericFunction(value, new Set(), false, true);
+  return type === "length" || type === "percentage" || type === "length-percentage" || type === "unknown";
+}
+
+function isNonnegativeLength(value: string): boolean {
+  if (isNegativeNumericLiteral(value)) return false;
+  if (nonnegativeCssNumberRe.test(value)) return Number(value) === 0;
+  if (nonnegativeCssLengthPercentageRe.test(value)) return !value.endsWith("%");
+  const type = inferNumericFunction(value, new Set());
+  return type === "length" || type === "unknown";
+}
+
+function isNonnegativeNumber(value: string): boolean {
+  if (nonnegativeCssNumberRe.test(value)) return true;
+  const type = inferNumericFunction(value, new Set());
+  return type === "number" || type === "unknown";
+}
+
+function isNonnegativeNumberOrPercentage(value: string): boolean {
+  if (isNonnegativeNumber(value)) return true;
+  if (cssPercentageRe.test(value)) return !isNegativeNumericLiteral(value);
+  const type = inferNumericFunction(value, new Set());
+  return type === "percentage";
+}
+
+function isValidRadiusSyntax(value: string, maxComponents: number, allowSlash: boolean): boolean {
+  if (h.global(value) != null) return true;
+  const [horizontal, vertical] = splitTopLevelSlash(value);
+  if (vertical != null && (!allowSlash || splitTopLevelSlash(vertical)[1] != null)) return false;
+  const horizontalComponents = splitTopLevelWhitespace(horizontal);
+  if (horizontalComponents.length < 1 || horizontalComponents.length > maxComponents || !horizontalComponents.every(isNonnegativeLengthPercentage)) return false;
+  if (vertical == null) return true;
+  const verticalComponents = splitTopLevelWhitespace(vertical);
+  return verticalComponents.length >= 1 && verticalComponents.length <= maxComponents && verticalComponents.every(isNonnegativeLengthPercentage);
+}
+
+function resolveRadiusValue(value: string, theme: Theme, maxComponents: number, allowSlash: boolean): string | number | undefined {
   if (value === "full") return "calc(infinity * 1px)";
   if (value === "none") return "0px";
-  return resolveThemeVariable(theme, "radius", value) ?? h.bracket.cssvar.none.global.fraction.rem(value);
+  const themed = resolveThemeVariable(theme, "radius", value);
+  if (themed != null) return themed;
+  const indirect = h.cssvar(value) ?? h.global(value);
+  if (indirect != null) return indirect;
+  const arbitrary = h.bracket(value);
+  if (arbitrary != null) return isValidRadiusSyntax(arbitrary, maxComponents, allowSlash) ? arbitrary : undefined;
+  if (value.startsWith("-") || /rpx$/i.test(value)) return;
+  const resolved = h.fraction(value) ?? h.rem(value);
+  return resolved != null && isValidRadiusSyntax(String(resolved), maxComponents, allowSlash) ? resolved : undefined;
+}
+
+function radiusValue(value: string, theme: Theme): string | number | undefined {
+  return resolveRadiusValue(value, theme, 4, true);
+}
+
+function radiusSideValue(value: string, theme: Theme): string | number | undefined {
+  return resolveRadiusValue(value, theme, 2, true);
 }
 
 function radiusCornerValue(value: string, theme: Theme): string | number | undefined {
-  const radius = radiusValue(value, theme);
-  if (typeof radius === "string" && splitTopLevelSlash(radius)[1] != null) return;
-  return radius;
+  return resolveRadiusValue(value, theme, 2, false);
 }
 
 function splitTopLevelSlash(value: string): [string, string | undefined] {
@@ -117,25 +175,6 @@ function splitTopLevelSlash(value: string): [string, string | undefined] {
     else if (char === "/" && depth === 0) return [value.slice(0, i).trim(), value.slice(i + 1).trim()];
   }
   return [value.trim(), undefined];
-}
-
-function splitTopLevelWhitespace(value: string): string[] {
-  const parts: string[] = [];
-  let depth = 0;
-  let start = 0;
-  for (let i = 0; i < value.length; i++) {
-    const char = value[i];
-    if (char === "(") depth++;
-    else if (char === ")" && depth > 0) depth--;
-    else if (/\s/.test(char) && depth === 0) {
-      const part = value.slice(start, i).trim();
-      if (part) parts.push(part);
-      start = i + 1;
-    }
-  }
-  const tail = value.slice(start).trim();
-  if (tail) parts.push(tail);
-  return parts;
 }
 
 function radiusPairValuesForSide(value: string): [string, string] {
@@ -179,6 +218,69 @@ function cornerShapeValue(value: string): string | undefined {
 
 function cornerValue(value: string, theme: Theme): string | number | undefined {
   return radiusValue(value, theme) ?? cornerShapeValue(value);
+}
+
+function resolveBorderWidth(value: string, theme: Theme): string | number | undefined {
+  const themed = resolveThemeVariable(theme, "spacing", value);
+  if (themed != null) return themed;
+  const indirect = h.cssvar(value) ?? h.global(value);
+  if (indirect != null) return indirect;
+  const arbitrary = h.bracket(value);
+  if (arbitrary != null) {
+    if (h.global(arbitrary) != null) return arbitrary;
+    const components = splitTopLevelWhitespace(arbitrary);
+    return components.length === 1 && (lineWidthValues.has(components[0]) || isNonnegativeLength(components[0])) ? arbitrary : undefined;
+  }
+  if (value === "px" || value.startsWith("-") || value.endsWith("%") || /rpx$/i.test(value)) return;
+  const resolved = h.px(value);
+  return resolved != null && isNonnegativeLength(String(resolved)) ? resolved : undefined;
+}
+
+function resolveBorderStyle(value: string): string | undefined {
+  const indirect = h.cssvar(value) ?? h.global(value);
+  if (indirect != null) return indirect;
+  const candidate = h.bracket(value) ?? value;
+  return borderStyleValues.has(candidate) ? candidate : undefined;
+}
+
+function resolveBorderImageSlice(value: string): string | number | undefined {
+  const indirect = h.cssvar(value) ?? h.global(value);
+  if (indirect != null) return indirect;
+  const arbitrary = h.bracket(value);
+  if (arbitrary == null) return nonnegativeCssNumberRe.test(value) ? h.number(value) : undefined;
+  if (h.global(arbitrary) != null) return arbitrary;
+  const components = splitTopLevelWhitespace(arbitrary);
+  const fillCount = components.filter((component) => component === "fill").length;
+  const slices = components.filter((component) => component !== "fill");
+  return fillCount <= 1 && slices.length >= 1 && slices.length <= 4 && slices.every(isNonnegativeNumberOrPercentage) ? arbitrary : undefined;
+}
+
+function resolveBorderImageWidth(value: string): string | number | undefined {
+  const indirect = h.cssvar(value) ?? h.global(value);
+  if (indirect != null) return indirect;
+  const arbitrary = h.bracket(value);
+  if (arbitrary == null) return nonnegativeCssNumberRe.test(value) ? h.number(value) : undefined;
+  if (h.global(arbitrary) != null) return arbitrary;
+  const components = splitTopLevelWhitespace(arbitrary);
+  return components.length >= 1 && components.length <= 4 && components.every((component) => component === "auto" || isNonnegativeNumber(component) || isNonnegativeLengthPercentage(component)) ? arbitrary : undefined;
+}
+
+function resolveBorderImageOutset(value: string): string | number | undefined {
+  const indirect = h.cssvar(value) ?? h.global(value);
+  if (indirect != null) return indirect;
+  const arbitrary = h.bracket(value);
+  if (arbitrary == null) return nonnegativeCssNumberRe.test(value) ? h.number(value) : undefined;
+  if (h.global(arbitrary) != null) return arbitrary;
+  const components = splitTopLevelWhitespace(arbitrary);
+  return components.length >= 1 && components.length <= 4 && components.every((component) => isNonnegativeNumber(component) || isNonnegativeLength(component)) ? arbitrary : undefined;
+}
+
+function resolveBorderImageRepeat(value: string): string | undefined {
+  const indirect = h.cssvar(value) ?? h.global(value);
+  if (indirect != null) return indirect;
+  const candidate = h.bracket(value) ?? value;
+  const components = splitTopLevelWhitespace(candidate);
+  return components.length >= 1 && components.length <= 2 && components.every((component) => borderImageRepeatValues.has(component)) ? candidate : undefined;
 }
 
 export const borders: Rule<Theme>[] = [
@@ -229,13 +331,17 @@ export const borders: Rule<Theme>[] = [
     (([, direction = "", value]: string[], { theme }: RuleContext<Theme>) => {
       if (!isDirectionKey(direction)) return;
       if (value === "px") return;
-      const width = resolveThemeVariable(theme, "spacing", value) ?? h.bracket.cssvar.global.px(value);
+      const width = resolveBorderWidth(value, theme);
       return width == null ? undefined : borderPropertyDeclaration(direction, "width", width);
     }) as never,
     { autocomplete: ["border-width:<num>", "border-(x|y|a|c|s|e|u|n|t|r|b|l)-width:<num>"] },
   ],
   // `border-style:`/`border-t-style:` etc — enum keyword / arbitrary / $var / global.
-  [/^border(?:-((?:x|y|a|c|s|e|u|n|t|r|b|l)?))?-style:(.+)$/, (([, direction = "", value]: string[]) => (isDirectionKey(direction) ? globalValueDeclarations(borderPropertyNames(direction, "style"), value) : undefined)) as never, { autocomplete: ["border-style:[]", "border-(x|y|a|c|s|e|u|n|t|r|b|l)-style:[]"] }],
+  [
+    /^border(?:-((?:x|y|a|c|s|e|u|n|t|r|b|l)?))?-style:(.+)$/,
+    (([, direction = "", value]: string[]) => (isDirectionKey(direction) ? propertiesDeclaration(borderPropertyNames(direction, "style"), resolveBorderStyle(value)) : undefined)) as never,
+    { autocomplete: ["border-style:[]", "border-(x|y|a|c|s|e|u|n|t|r|b|l)-style:[]"] },
+  ],
   [/^border(?:-((?:x|y|a|c|s|e|u|n|t|r|b|l)?))?-color:(.+)$/, (([, direction = "", value]: string[], ctx: RuleContext<Theme>) => borderColorDeclaration(direction, value, ctx)) as never, { autocomplete: ["border-color:$colors", "border-(x|y|a|c|s|e|u|n|t|r|b|l)-color:$colors"] }],
   // `border:` / `border-<dir>:` raw shorthand escape — only `[…]` / `$var` / globals resolve (single values
   // no longer dispatch; use `border-width:` / `border-style:` / `border-color:`).
@@ -302,7 +408,7 @@ export const borders: Rule<Theme>[] = [
   [
     /^radius-(t|r|b|l|s|e|u|n):(.+)$/,
     (([, side, value]: string[], { theme }: RuleContext<Theme>) => {
-      const radius = radiusValue(value, theme);
+      const radius = radiusSideValue(value, theme);
       return radius == null ? undefined : radiusDeclarationsForSuffix(side, radius);
     }) as never,
     { autocomplete: ["radius-(t|r|b|l|s|e|u|n):$radius", "radius-(t|r|b|l|s|e|u|n):[]"] },
@@ -319,9 +425,9 @@ export const borders: Rule<Theme>[] = [
   // ── border-image (source / slice / width / outset / repeat + shorthand) ──────
   // Mostly arbitrary-value territory: `[…]` (underscores → spaces) carries the multi-value forms.
   [/^border-image-source:(.+)$/, ([, value]) => ({ "border-image-source": h.bracket.cssvar.none.global(value) }), { autocomplete: ["border-image-source:none", "border-image-source:[]"] }],
-  [/^border-image-slice:(.+)$/, ([, value]) => ({ "border-image-slice": h.bracket.cssvar.global.number(value) }), { autocomplete: "border-image-slice:<num>" }],
-  [/^border-image-width:(.+)$/, ([, value]) => ({ "border-image-width": h.bracket.cssvar.global.number(value) }), { autocomplete: "border-image-width:<num>" }],
-  [/^border-image-outset:(.+)$/, ([, value]) => ({ "border-image-outset": h.bracket.cssvar.global.number(value) }), { autocomplete: "border-image-outset:<num>" }],
-  [/^border-repeat:(.+)$/, ([, value]) => ({ "border-image-repeat": h.bracket.cssvar.global(value) }), { autocomplete: "border-repeat:[]" }],
+  [/^border-image-slice:(.+)$/, ([, value]) => ({ "border-image-slice": resolveBorderImageSlice(value) }), { autocomplete: "border-image-slice:<num>" }],
+  [/^border-image-width:(.+)$/, ([, value]) => ({ "border-image-width": resolveBorderImageWidth(value) }), { autocomplete: "border-image-width:<num>" }],
+  [/^border-image-outset:(.+)$/, ([, value]) => ({ "border-image-outset": resolveBorderImageOutset(value) }), { autocomplete: "border-image-outset:<num>" }],
+  [/^border-repeat:(.+)$/, ([, value]) => ({ "border-image-repeat": resolveBorderImageRepeat(value) }), { autocomplete: "border-repeat:[]" }],
   [/^border-image:(.+)$/, ([, value]) => ({ "border-image": h.bracket.cssvar.global(value) }), { autocomplete: "border-image:[]" }],
 ];
