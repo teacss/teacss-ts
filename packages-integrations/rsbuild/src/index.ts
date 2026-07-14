@@ -181,6 +181,13 @@ async function resolveGenerator(options: TeacssGenerateOptions): Promise<TeacssG
   return createGenerator(resolved);
 }
 
+/** Build the generator for an entry from the current transform input, not a possibly stale file on disk. */
+async function resolveEntryGenerator(entryCss: string, base: string): Promise<TeacssGenerator> {
+  const [{ resolveEntryConfig }, { createGenerator }] = await Promise.all([import("@teacss/config"), import("@teacss/core")]);
+  const { config } = await resolveEntryConfig(entryCss, base);
+  return createGenerator(config);
+}
+
 /**
  * Inline `@apply` / `@screen` / `theme()` / `icon()` in one CSS file via the
  * directives transformer. Fast-bails internally when none are present, so the
@@ -239,10 +246,12 @@ export function pluginTeacss(options: TeacssPluginOptions = {}): RsbuildPlugin {
         // Entry = the configured entry file carrying an exact, top-level
         // `@teacss;` placeholder outside comments, strings, and nested CSS.
         const isEntry = entry?.hasTeacss === true;
+        const hasEntryConfig = Boolean(entry && (entry.presets.length > 0 || entry.sources.length > 0 || entry.custom.length > 0));
+        const entryBase = dirname(resourcePath || `${generateOptions.cwd ?? process.cwd()}/index.css`);
         // The entry is (re)processed whenever its config (the entry CSS) changes —
         // drop the memoized @apply generator so this and subsequent non-entry files
         // resolve tokens against the fresh config (avoids stale theme in watch/dev).
-        if (isEntry) applyGenerator = undefined;
+        if (isEntry) applyGenerator = applyEnabled && hasEntryConfig ? resolveEntryGenerator(code, entryBase) : undefined;
 
         // Inline `@apply` (+ `@screen`/`theme()`/`icon()`) — every in-scope file,
         // plus the entry itself before its splice. Fast-bail keeps it cheap.
@@ -260,10 +269,9 @@ export function pluginTeacss(options: TeacssPluginOptions = {}): RsbuildPlugin {
 
         // Inline path when the entry carries config directives (@preset/@source/
         // @custom); otherwise resolve config via @teacss/config entry discovery.
-        if (entry && (entry.presets.length > 0 || entry.sources.length > 0 || entry.custom.length > 0)) {
-          const base = dirname(resourcePath || `${generateOptions.cwd ?? process.cwd()}/index.css`);
-          ({ css: replaced, files, matched: utilities, unknown, hasPreset } = await generateEntryCss(working, { base, readSources: makeReadSources(base, generateOptions.ignore) }));
-          presetDependencies = await presetDependenciesFromEntry(working, base);
+        if (hasEntryConfig) {
+          ({ css: replaced, files, matched: utilities, unknown, hasPreset } = await generateEntryCss(working, { base: entryBase, readSources: makeReadSources(entryBase, generateOptions.ignore) }));
+          presetDependencies = await presetDependenciesFromEntry(working, entryBase);
         } else {
           const out = await generate(generateOptions);
           const { spliceEntry } = await import("@teacss/directives");

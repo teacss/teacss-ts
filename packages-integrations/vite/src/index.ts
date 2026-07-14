@@ -173,9 +173,9 @@ export function pluginTeacss<Theme extends object>(configOrPath?: TeacssVitePlug
       if (isDev) return;
       const css = await generate();
       for (const file of Object.values(bundle)) {
-        if (file.type === "asset" && typeof file.source === "string" && file.source.includes(BUILD_PLACEHOLDER)) {
-          file.source = file.source.replaceAll(BUILD_PLACEHOLDER, css);
-        }
+        if (file.type !== "asset" || !file.fileName.endsWith(".css")) continue;
+        const source = typeof file.source === "string" ? file.source : new TextDecoder().decode(file.source);
+        if (source.includes(BUILD_PLACEHOLDER)) file.source = source.replaceAll(BUILD_PLACEHOLDER, css);
       }
     },
   };

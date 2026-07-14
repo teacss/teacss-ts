@@ -63,6 +63,23 @@ describe("@teacss/rsbuild plugin @apply transform", () => {
 
     expect(dependencies.some((file) => /packages-presets\/preset-standard\/(?:dist\/index\.js|src\/index\.ts)$/.test(file))).toEqual(true);
   });
+
+  it("resolves entry @apply against the current in-memory entry config", async () => {
+    const root = await mkdtemp(join(tmpdir(), "teacss-rsbuild-entry-"));
+    const entry = join(root, "index.css");
+    await writeFile(join(root, "old.mjs"), 'export default { name: "old", rules: [["old-rule", { color: "red" }]] };\n');
+    await writeFile(join(root, "fresh.mjs"), 'export default { name: "fresh", rules: [["fresh-rule", { color: "lime" }]] };\n');
+    await writeFile(entry, '@preset "./old.mjs";\n@teacss;\n');
+
+    try {
+      const run = harness(pluginTeacss({ cwd: root, configPath: entry }));
+      const out = text(await run('@preset "./fresh.mjs";\n.fixture { @apply fresh-rule; }\n@teacss;', entry));
+      expect(out).toContain("color:lime");
+      expect(out).not.toContain("@apply");
+    } finally {
+      await rm(root, { recursive: true, force: true });
+    }
+  });
 });
 
 describe("@teacss/rsbuild transformCss (@apply in .css)", () => {

@@ -1,5 +1,5 @@
 import { afterAll, describe, expect, it } from "bun:test";
-import { chmodSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { chmodSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { presetStandard } from "@teacss/preset-standard";
@@ -11,6 +11,8 @@ const root = mkdtempSync(join(tmpdir(), "teacss-bun-"));
 writeFileSync(join(root, "App.tsx"), `export default () => <div class="p:4 bg-color:red-500" />;`);
 writeFileSync(join(root, "styles.css"), `.btn { @apply p:4 m:2; }`);
 writeFileSync(join(root, "entry.ts"), `import "virtual:teacss.css";\nimport "./styles.css";\n`);
+mkdirSync(join(root, "storybook-static"));
+writeFileSync(join(root, "storybook-static", "stale.tsx"), `<div class="d:grid" />;`);
 
 afterAll(() => rmSync(root, { recursive: true, force: true }));
 
@@ -39,6 +41,16 @@ describe("@teacss/bun plugin", () => {
     const css = await cssFrom(out);
     expect(css).not.toContain("@apply"); // styles.css `.btn { @apply … }` was expanded
     expect(css).toContain(".btn"); // the rule survives, with declarations inlined
+  });
+
+  it("ignores generated Storybook output during the default scan", async () => {
+    const out = await Bun.build({
+      entrypoints: [join(root, "entry.ts")],
+      root,
+      plugins: [pluginTeacss({ presets: [presetStandard()] })],
+    });
+    const css = await cssFrom(out);
+    expect(css).not.toContain(".d\\:grid");
   });
 
   it("passes scanned file ids to custom extractors", async () => {

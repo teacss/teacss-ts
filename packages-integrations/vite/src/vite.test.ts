@@ -211,10 +211,18 @@ it("emits a build placeholder and replaces it in generateBundle", async () => {
 
   // After scanning a utility, generateBundle rewrites the placeholder in CSS assets.
   await main.transform('<div class="p:4"></div>', join(root, "demo.html"));
-  const bundle: Record<string, any> = { "a.css": { type: "asset", source: `.x{}\n${placeholder}\n${placeholder}` } };
+  const binaryAsset = new TextEncoder().encode(placeholder);
+  const bundle: Record<string, any> = {
+    "a.css": { type: "asset", fileName: "a.css", source: `.x{}\n${placeholder}\n${placeholder}` },
+    "b.css": { type: "asset", fileName: "b.css", source: new TextEncoder().encode(placeholder) },
+    "image.bin": { type: "asset", fileName: "image.bin", source: binaryAsset },
+  };
   await main.generateBundle({}, bundle);
 
   expect(bundle["a.css"].source).toContain("padding");
   expect(bundle["a.css"].source).not.toContain("teacss-placeholder");
   expect(bundle["a.css"].source.match(/padding/g)?.length).toEqual(2);
+  expect(bundle["b.css"].source).toContain("padding");
+  expect(bundle["b.css"].source).not.toContain("teacss-placeholder");
+  expect(bundle["image.bin"].source).toEqual(binaryAsset);
 });

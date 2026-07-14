@@ -10,7 +10,7 @@ import { glob } from "tinyglobby";
 const ENTRY_RE = /^(?:virtual:)?teacss\.css$/;
 const CSS_RE = /\.css$/;
 const NAMESPACE = "teacss";
-const DEFAULT_IGNORE = ["**/node_modules/**", "**/dist/**", "**/build/**"];
+const DEFAULT_IGNORE = ["**/node_modules/**", "**/dist/**", "**/build/**", "**/storybook-static/**"];
 
 async function readSourceFile(file: string): Promise<string> {
   try {
