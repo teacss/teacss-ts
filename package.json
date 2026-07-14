@@ -36,7 +36,7 @@
     "test": "node scripts/check-tests.mjs && bun run check:generated && bun run scripts/check-demo-classes.mjs && bun test --only-failures",
     "test:rules": "bun test --only-failures packages-presets/preset-standard",
     "typecheck": "bunx tsc -p tsconfig.json --noEmit",
-    "verify": "bun run lint:check && bun run typecheck && bun run build && bun run check:packaging && bun run check:examples && bun run test"
+    "verify": "bun run audit:dependencies && bun run lint:check && bun run typecheck && bun run build && bun run check:packaging && bun run check:examples && bun run test"
   },
   "overrides": {
     "@storybook/react": "10.5.0",

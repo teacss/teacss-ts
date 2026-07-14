@@ -30,3 +30,7 @@ jobs:
       # `verify` is also the Nx release pre-version gate; keep CI and release in lockstep.
       - name: Verify
         run: bun run verify
+
+      # Cloudflare builds the same artifact, but catch gallery-only failures on the PR.
+      - name: Build docs
+        run: bun run docs:build
