@@ -315,4 +315,12 @@ describe("cache", () => {
     expect(render(false)).toEqual("p:4 flex");
     expect(render(false)).toEqual(renderUncached(false));
   });
+
+  it("keeps tagged-template expression boundaries in the cache key", () => {
+    const merge = createMerger();
+    const render = (first: string, second: string) => merge`${first} x ${second}`;
+
+    expect(render("a", "b")).toEqual("a x b");
+    expect(render("a b", "")).toEqual("a b x");
+  });
 });

@@ -232,18 +232,18 @@ export function createMerger(options: MergerOptions = {}): Merger {
     const first = args[0];
     if (isTemplateStringsArray(first)) {
       const expressions = args.slice(1) as ClassValue[];
+      const input = buildTemplateInput(first, expressions);
       if (callSites) {
-        const expressionKey = toClassString(expressions);
         let site = callSites.get(first);
         if (!site) callSites.set(first, (site = new Map()));
-        const cached = site.get(expressionKey);
+        const cached = site.get(input);
         if (cached !== undefined) return cached;
-        const output = run(buildTemplateInput(first, expressions));
+        const output = run(input);
         if (site.size >= 256) site.clear();
-        site.set(expressionKey, output);
+        site.set(input, output);
         return output;
       }
-      return run(buildTemplateInput(first, expressions));
+      return run(input);
     }
     return run(toClassString(args as ClassValue[]));
   }
