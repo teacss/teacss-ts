@@ -26,10 +26,12 @@ describe("check-demo-classes script", () => {
     expect(source).toContain("tokensMissingGeneratedCss");
   });
 
-  it("skips full token reference rendering in the server-side demo check", () => {
+  it("skips full token reference rendering through an explicit provider", () => {
     const source = readFileSync("scripts/check-demo-classes.mjs", "utf8");
 
-    expect(source).toContain("__TEACSS_CHECK_DEMO_CLASSES_SUPPRESS_TOKEN_REFERENCE__");
+    expect(source).toContain("DemoAuditModeProvider");
+    expect(source).toContain('mode: "suppress-token-reference"');
+    expect(source).not.toContain("__TEACSS_CHECK_DEMO_CLASSES_SUPPRESS_TOKEN_REFERENCE__");
   });
 
   it("keeps generated conic stop registrations in the downstream CSS guard", () => {

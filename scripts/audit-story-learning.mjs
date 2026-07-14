@@ -1,7 +1,9 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
+import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
+import { DemoAuditModeProvider } from "../stories/_shared/DemoCanvas.tsx";
 import { categories } from "../stories/_vocab/categories.ts";
 import { metadataFor } from "../stories/_vocab/pageMetadata.ts";
 import tables from "../stories/_vocab/tables.generated.json" with { type: "json" };
@@ -212,12 +214,7 @@ function isPaletteReference(property, rows) {
 
 function renderStory(story) {
   const args = story.args ?? {};
-  globalThis.__TEACSS_AUDIT_TOKEN_REFERENCE__ = true;
-  try {
-    return renderToStaticMarkup(story.render(args, { args, globals: {}, loaded: {}, parameters: {} }));
-  } finally {
-    delete globalThis.__TEACSS_AUDIT_TOKEN_REFERENCE__;
-  }
+  return renderToStaticMarkup(createElement(DemoAuditModeProvider, { mode: "force-token-reference" }, story.render(args, { args, globals: {}, loaded: {}, parameters: {} })));
 }
 
 export async function createStoryLearningAudit({ root = process.cwd(), categoriesInput = categories, tablesInput = tables } = {}) {

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { DemoCanvas, DemoCanvasWithReference, DemoSection } from "./DemoCanvas";
+import { DemoAuditModeProvider, DemoCanvas, DemoCanvasWithReference, DemoSection } from "./DemoCanvas";
 
 describe("DemoCanvas", () => {
   it("uses TeaCSS utilities for shared layout without injected styles", () => {
@@ -32,5 +32,26 @@ describe("DemoCanvas", () => {
     expect(summaries?.[1]?.includes('role="heading" aria-level="3"')).toEqual(true);
     expect(summaries?.[0]?.includes("Compare the core examples.")).toEqual(true);
     expect(summaries?.[1]?.includes("Look up every token.")).toEqual(true);
+  });
+
+  it("controls Token reference rendering through an explicit audit provider", () => {
+    const reference = <span data-token="p:4">reference</span>;
+    const forced = renderToStaticMarkup(
+      <DemoAuditModeProvider mode="force-token-reference">
+        <DemoCanvasWithReference title="padding" reference={reference}>
+          <DemoSection label="p:4">sample</DemoSection>
+        </DemoCanvasWithReference>
+      </DemoAuditModeProvider>,
+    );
+    const suppressed = renderToStaticMarkup(
+      <DemoAuditModeProvider mode="suppress-token-reference">
+        <DemoCanvasWithReference title="padding" reference={reference}>
+          <DemoSection label="p:4">sample</DemoSection>
+        </DemoCanvasWithReference>
+      </DemoAuditModeProvider>,
+    );
+
+    expect(forced.includes('data-token="p:4"')).toEqual(true);
+    expect(suppressed.includes("data-token-reference")).toEqual(false);
   });
 });

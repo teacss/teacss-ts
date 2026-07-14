@@ -4,12 +4,12 @@ import { pathToFileURL } from "node:url";
 import { parseEntry, resolvePresets } from "@teacss/config";
 import { createGenerator } from "@teacss/core";
 import { generateEntryCss, optimize } from "@teacss/rsbuild";
+import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
+import { DemoAuditModeProvider } from "../stories/_shared/DemoCanvas.tsx";
 import { declsOf } from "../stories/_vocab/declsOf.ts";
 import { formatCss } from "../stories/_vocab/formatCss.ts";
 import tables from "../stories/_vocab/tables.generated.json" with { type: "json" };
-
-globalThis.__TEACSS_CHECK_DEMO_CLASSES_SUPPRESS_TOKEN_REFERENCE__ = true;
 
 function demoFiles(dir, out = []) {
   for (const e of readdirSync(dir, { withFileTypes: true })) {
@@ -272,7 +272,7 @@ for (const file of storyFiles) {
     const location = `${relative(process.cwd(), file)}#${exportName}`;
     let html = "";
     try {
-      html = renderToStaticMarkup(story.render(story.args ?? {}, { args: story.args ?? {}, globals: {}, loaded: {}, parameters: {} }));
+      html = renderToStaticMarkup(createElement(DemoAuditModeProvider, { mode: "suppress-token-reference" }, story.render(story.args ?? {}, { args: story.args ?? {}, globals: {}, loaded: {}, parameters: {} })));
     } catch (error) {
       console.error(`✖ failed to render ${location}: ${error?.message ?? error}`);
       process.exit(1);
@@ -369,7 +369,7 @@ if (invalidSourceTokens.length || invalidRenderedReferenceTokens.length || inval
   process.exit(1);
 }
 console.log(`✓ all ${sourceTokens.size} authored demo className tokens emit CSS`);
-console.log(`✓ all ${renderedReferenceTokens.size} rendered demo reference tokens emit CSS`);
+console.log("✓ generated Token references are intentionally skipped here and validated by gen:vocab plus audit:learning");
 console.log(`✓ all ${renderedClassTokens.size} rendered demo className tokens are valid and source-scanned when needed`);
-console.log(`✓ all ${tooltipCssCache.size} rendered demo tooltips match generated CSS`);
+console.log("✓ generated Token reference tooltips are intentionally skipped here and validated by their focused render tests");
 console.log("✓ Storybook downstream CSS keeps shared text utilities and mask stop registrations");

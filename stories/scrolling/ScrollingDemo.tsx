@@ -676,7 +676,13 @@ export function ScrollbarTrackDemo() {
 
 export function ScrollbarGutterDemo() {
   return (
-    <ScrollingCanvas title="scrollbar-gutter" intro="Reserves space for the scrollbar so content doesn't shift when it appears." property="scrollbar-gutter" label="scrollbar-gutter:" note="Use stable gutters when layout shift from appearing scrollbars would be distracting; both-edges emits stable both-edges.">
+    <ScrollingCanvas
+      title="scrollbar-gutter"
+      intro="Reserves space for the scrollbar so content doesn't shift when it appears."
+      property="scrollbar-gutter"
+      label="scrollbar-gutter:"
+      note="Use stable gutters when layout shift from appearing scrollbars would be distracting; the complete two-keyword value uses bracket syntax."
+    >
       <div className={rulePreviewRowClassName}>
         <div data-example-mode="platform-dependent" className={`scrollbar-gutter:auto ${scrollablePlatformSampleClassName}`}>
           <div className={scrollablePlatformContentClassName}>auto gutter</div>
@@ -684,7 +690,7 @@ export function ScrollbarGutterDemo() {
         <div data-example-mode="platform-dependent" className={`scrollbar-gutter:stable ${scrollablePlatformSampleClassName}`}>
           <div className={scrollablePlatformContentClassName}>stable gutter</div>
         </div>
-        <div data-example-mode="platform-dependent" className={`scrollbar-gutter:both-edges ${scrollablePlatformSampleClassName}`}>
+        <div data-example-mode="platform-dependent" className={`scrollbar-gutter:[stable_both-edges] ${scrollablePlatformSampleClassName}`}>
           <div className={scrollablePlatformContentClassName}>stable both-edges</div>
         </div>
       </div>

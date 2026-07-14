@@ -8,6 +8,8 @@ type RuleReferenceContent = ReactNode | (() => ReactNode);
 
 const RuleReferenceContext = createContext<{ content: RuleReferenceContent; note?: ReactNode } | null>(null);
 const StandardExamplesContext = createContext<{ suppressInlineReferences: boolean } | null>(null);
+export type DemoAuditMode = "default" | "force-token-reference" | "suppress-token-reference";
+const DemoAuditModeContext = createContext<DemoAuditMode>("default");
 
 const canvasClassName = "d:grid gap:5x text-color:$color-foreground font-family:sans font-size:[14px] line-height:[1.5]";
 const headerClassName = "d:grid gap:1x p-b:4x border-b border-b-color:[color-mix(in_oklab,currentColor_10%,transparent)]";
@@ -25,13 +27,9 @@ const collapsibleSummaryClassName = "cursor:pointer text-color:$teacss-accent fo
 const collapsibleTitleClassName = "font-weight:7x";
 const collapsibleNoteClassName = "d:block m-t:1x m-x:0 m-b:0 max-w:[72ch] text-color:[color-mix(in_oklab,var(--color-foreground,#18181b)_55%,transparent)] font-size:[12.5px] font-weight:normal line-height:[1.45]";
 const collapsibleBodyClassName = "p-t:2x";
-function suppressTokenReferenceForDemoCheck() {
-  // The server-side demo checker validates generated references from tables.generated.json.
-  return (globalThis as typeof globalThis & { __TEACSS_CHECK_DEMO_CLASSES_SUPPRESS_TOKEN_REFERENCE__?: boolean }).__TEACSS_CHECK_DEMO_CLASSES_SUPPRESS_TOKEN_REFERENCE__ === true;
-}
 
-function forceTokenReferenceForLearningAudit() {
-  return (globalThis as typeof globalThis & { __TEACSS_AUDIT_TOKEN_REFERENCE__?: boolean }).__TEACSS_AUDIT_TOKEN_REFERENCE__ === true;
+export function DemoAuditModeProvider({ mode, children }: { mode: DemoAuditMode; children: ReactNode }) {
+  return <DemoAuditModeContext.Provider value={mode}>{children}</DemoAuditModeContext.Provider>;
 }
 
 export function PropertyIntro({ title, intro }: { title: ReactNode; intro?: ReactNode }) {
@@ -113,10 +111,11 @@ export function CoreExamplesSection({ note = "Representative authored examples f
 
 export function TokenReferenceSection({ note = "Complete list of theme tokens, CSS keywords, supported forms, and global keywords when generated. Open when you need the generated surface.", children }: { note?: ReactNode; children: RuleReferenceContent }) {
   const examplesContext = useContext(StandardExamplesContext);
+  const auditMode = useContext(DemoAuditModeContext);
   const [expanded, setExpanded] = useState(false);
-  const renderReference = expanded || forceTokenReferenceForLearningAudit();
+  const renderReference = expanded || auditMode === "force-token-reference";
 
-  if (suppressTokenReferenceForDemoCheck()) return null;
+  if (auditMode === "suppress-token-reference") return null;
   if (examplesContext?.suppressInlineReferences) return null;
 
   return (
