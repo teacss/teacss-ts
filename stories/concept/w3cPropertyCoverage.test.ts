@@ -278,6 +278,14 @@ describe("W3C completed planned property coverage", () => {
 });
 
 describe("W3C flexbox coverage", () => {
+  it("records normalized and complete flex shorthand forms", () => {
+    const flex = w3cPropertyCoverageGroups.find((group) => group.module === "css-flexbox-1")?.rows.find((candidate) => candidate.property === "flex");
+
+    expect(flex?.teacss).toEqual("supported");
+    expect(flex?.note.includes("normalized numeric shorthand")).toEqual(true);
+    expect(flex?.note.includes("complete CSS bracket, variable, and global forms")).toEqual(true);
+  });
+
   it("routes the omitted flex-flow shorthand to its two longhands", () => {
     const flexbox = w3cPropertyCoverageGroups.find((group) => group.module === "css-flexbox-1");
     const flexFlow = flexbox?.rows.find((row) => row.property === "flex-flow");

@@ -417,10 +417,11 @@ Group order:
 | `flex:initial` | `flex:0 1 auto;` |
 | `flex:auto` | `flex:1 1 auto;` |
 | `flex:2` | `flex:2 1 0%;` |
+| `flex:[2_2_0%]` | `flex:2 2 0%;` |
+| `flex:$x` | `flex:var(--x);` |
 | `flex:inherit` | `flex:inherit;` |
 | `flex:revert` | `flex:revert;` |
-| `flex:revert-layer` | `flex:revert-layer;` |
-| `flex:unset` | `flex:unset;` |
+| … | Storybook 展示剩余 2 条生成示例 |
 
 ### flex-direction
 

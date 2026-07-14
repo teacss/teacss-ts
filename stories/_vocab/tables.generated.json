@@ -6158,6 +6158,14 @@
         "css": "flex:2 1 0%;"
       },
       {
+        "class": "flex:[2_2_0%]",
+        "css": "flex:2 2 0%;"
+      },
+      {
+        "class": "flex:$x",
+        "css": "flex:var(--x);"
+      },
+      {
         "class": "flex:inherit",
         "css": "flex:inherit;"
       },

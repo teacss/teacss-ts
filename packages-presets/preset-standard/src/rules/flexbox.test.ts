@@ -12,9 +12,9 @@ describe("flex shorthand", () => {
   assertRule("flex:+2", ".flex\\:\\+2{flex:+2 1 0%;}");
   assertRule("flex:1e2", ".flex\\:1e2{flex:1e2 1 0%;}");
 
-  assertRule("flex:[4]", "");
-  assertRule("flex:[2_2_0%]", "");
-  assertRule("flex:$x", "");
+  assertRule("flex:[4]", ".flex\\:\\[4\\]{flex:4;}");
+  assertRule("flex:[2_2_0%]", ".flex\\:\\[2_2_0\\%\\]{flex:2 2 0%;}");
+  assertRule("flex:$x", ".flex\\:\\$x{flex:var(--x);}");
   assertRule("flex:inherit", ".flex\\:inherit{flex:inherit;}");
   assertRule("flex:unset", ".flex\\:unset{flex:unset;}");
   assertRule("flex:-1", "");

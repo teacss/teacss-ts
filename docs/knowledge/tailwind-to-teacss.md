@@ -42,7 +42,7 @@
 | `basis-1/2` / `basis-64` | `flex-basis:1/2` / `flex-basis:64` |
 | `flex-row` `flex-col` `flex-row-reverse` | `flex-direction:row` `flex-direction:column` `flex-direction:row-reverse` |
 | `flex-wrap` / `flex-nowrap` / `flex-wrap-reverse` | `flex-wrap:wrap` / `flex-wrap:nowrap` / `flex-wrap:wrap-reverse` |
-| `flex-1` / `flex-auto` / `flex-none` / `flex-[2_2_0%]` | `flex:1` / `flex:auto` / `flex:none` / `flex-grow:2 flex-shrink:2 flex-basis:[0%]` |
+| `flex-1` / `flex-auto` / `flex-none` / `flex-[2_2_0%]` | `flex:1` / `flex:auto` / `flex:none` / `flex:[2_2_0%]` |
 | `grow` / `grow-0` / `shrink` / `shrink-0` | `flex-grow:1` / `flex-grow:0` / `flex-shrink:1` / `flex-shrink:0` |
 | `order-1` / `order-first` / `order-last` | `order:1` / `order:-9999` / `order:9999` |
 | `grid-cols-3` / `grid-cols-[1fr_2fr]` | `grid-columns:3` / `grid-columns:[1fr_2fr]` |

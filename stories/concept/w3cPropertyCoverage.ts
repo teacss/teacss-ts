@@ -2272,7 +2272,7 @@ const rawW3cPropertyCoverageGroups = [
         "syntax": [
           "flex:"
         ],
-        "note": "Supported because `flex` is a common CSS shorthand that authors use as one coherent layout and positioning control, not as an accidental bundle of unrelated declarations. TeaCSS exposes it as `flex:` only where that authoring intent is clearer than forcing several separate classes; related longhands remain available when order or override control matters. It changes box geometry or placement in a way authors routinely combine with other utilities, so a direct TeaCSS entry keeps cascade and layout intent readable. Its Candidate Recommendation status gives enough stability for default documentation while still leaving room for examples to clarify browser behavior."
+        "note": "Supported as a normalized numeric shorthand and through complete CSS bracket, variable, and global forms. TeaCSS exposes `flex:` when the flex state is authored as one unit; `flex-grow:`, `flex-shrink:`, and `flex-basis:` remain available when components need independent cascade or override control. It changes box geometry or placement in a way authors routinely combine with other utilities, so a direct TeaCSS entry keeps cascade and layout intent readable. Its Candidate Recommendation status gives enough stability for default documentation while still leaving room for examples to clarify browser behavior."
       },
       {
         "property": "flex-basis",

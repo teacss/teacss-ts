@@ -61,11 +61,11 @@ If any of these conditions fail, the focused full-property or longhand utilities
 - `flex:initial` -> `flex: 0 1 auto`
 - `flex:auto` -> `flex: 1 1 auto`
 - `flex:<non-negative-number>` -> `flex: <number> 1 0%`
+- `flex:[…]` -> the complete explicit CSS shorthand value
+- `flex:$value` -> a variable that stores the complete CSS shorthand value
 - Global keywords remain available when intentionally applying one cascade value to the complete flex state.
 
-Arbitrary complete shorthand values such as `flex:[2_2_0%]` and variables that stand for the complete shorthand such as `flex:$value` are not part of the accepted surface. Custom combinations use `flex-grow:`, `flex-shrink:`, and `flex-basis:` so each independently addressable component remains visible.
-
-This is an accepted migration target, not a description of current behavior. The standard preset continues to accept the arbitrary and variable forms until the shorthand whitelist is completed and the migration is implemented across rules, conflict metadata, tests, generated vocabulary, and documentation.
+Complete bracket and variable values are accepted escape forms for cases where the flex state is intentionally authored as one unit. Custom combinations should still use `flex-grow:`, `flex-shrink:`, and `flex-basis:` when each independently addressable component needs visible cascade and override control.
 
 #### Accepted Whitelist Items: `animation:` and `transition:`
 

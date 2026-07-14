@@ -197,21 +197,21 @@ describe("FlexWrapDemo", () => {
 });
 
 describe("FlexDemo", () => {
-  it("keeps shorthand comparisons constrained and teaches normalized numeric values", () => {
+  it("teaches normalized numeric and complete flex shorthand forms", () => {
     const html = renderToStaticMarkup(<FlexDemo />);
 
     expect(html.includes('style="outline')).toEqual(false);
     expect(html.includes('style="background')).toEqual(false);
     expect(html.includes('style="padding')).toEqual(false);
-    expect(html.includes('style="--x:0 0 9rem"')).toEqual(false);
+    expect(html.includes('style="--x:0 0 9rem"')).toEqual(true);
     expect(html.includes("box-sizing:border-box min-w:0 max-w:full overflow:hidden")).toEqual(true);
     expect(html.includes("flex:1")).toEqual(true);
     expect(html.includes("flex:2")).toEqual(true);
-    expect(html.includes("Numeric values normalize to &lt;grow&gt; 1 0%.")).toEqual(true);
+    expect(html.includes("Numeric values normalize to &lt;grow&gt; 1 0%. Brackets and variables carry a complete shorthand")).toEqual(true);
     expect(html.includes("Uses 2 1 0%: grow factor 2, shrink factor 1, and a zero basis.")).toEqual(true);
     expect(html.match(/data-token="flex:initial"/g)?.length).toEqual(1);
-    expect(html.includes("flex:[2_2_0%]")).toEqual(false);
-    expect(html.includes("flex:$x")).toEqual(false);
+    expect(html.includes("flex:[2_2_0%]")).toEqual(true);
+    expect(html.includes("flex:$x")).toEqual(true);
   });
 });
 

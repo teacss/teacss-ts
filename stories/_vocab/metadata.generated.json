@@ -253,8 +253,8 @@
       "kind": "shorthand",
       "aliases": [],
       "forms": {
-        "arbitrary": false,
-        "variable": false,
+        "arbitrary": true,
+        "variable": true,
         "global": true
       }
     },

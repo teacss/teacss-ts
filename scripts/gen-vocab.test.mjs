@@ -186,12 +186,12 @@ describe("gen-vocab script", () => {
     ]);
   });
 
-  it("keeps flex shorthand examples on the normalized public surface", () => {
+  it("keeps normalized and complete flex shorthand forms on the public surface", () => {
     const rows = tables.flexbox.flex;
 
     expect(rows.find((row) => row.class === "flex:2")?.css).toEqual("flex:2 1 0%;");
-    expect(rows.some((row) => row.class.startsWith("flex:["))).toEqual(false);
-    expect(rows.some((row) => row.class.startsWith("flex:$"))).toEqual(false);
+    expect(rows.find((row) => row.class === "flex:[2_2_0%]")?.css).toEqual("flex:2 2 0%;");
+    expect(rows.find((row) => row.class === "flex:$x")?.css).toEqual("flex:var(--x);");
   });
 
   it("includes complete border and outline shorthand escapes", () => {

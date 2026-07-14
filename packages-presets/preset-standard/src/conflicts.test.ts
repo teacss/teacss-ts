@@ -553,7 +553,10 @@ describe("pre-bound cn (preset-standard/merge)", () => {
     expect(cn("flex-grow:2", "flex:1")).toEqual("flex:1");
     expect(cn("flex-shrink:0", "flex:1")).toEqual("flex:1");
     expect(cn("flex-basis:10px", "flex:1")).toEqual("flex:1");
+    expect(cn("flex-grow:2", "flex:[2_2_0%]")).toEqual("flex:[2_2_0%]");
+    expect(cn("flex-shrink:0", "flex:$x")).toEqual("flex:$x");
     expect(cn("flex:1", "flex-grow:2")).toEqual("flex:1 flex-grow:2");
+    expect(cn("flex:$x", "flex-basis:10px")).toEqual("flex:$x flex-basis:10px");
     expect(cn("flex:1", "flex-shrink:0")).toEqual("flex:1 flex-shrink:0");
     expect(cn("flex:1", "flex-basis:10px")).toEqual("flex:1 flex-basis:10px");
   });

@@ -54,6 +54,10 @@ function nonnegativeNumber(value: string): string | number | undefined {
 }
 
 function flexShorthandValue(value: string): string | undefined {
+  const arbitrary = h.bracket(value);
+  if (arbitrary != null) return hasDefiniteNegativeComponent(arbitrary) ? undefined : arbitrary;
+  const variable = h.cssvar(value);
+  if (variable != null) return variable;
   const global = h.global(value);
   if (global != null) return global;
   return nonnegativeCssNumberRe.test(value) ? `${value} 1 0%` : undefined;
@@ -85,8 +89,8 @@ export const flexbox: Rule<Theme>[] = [
   ["order:first", { order: "calc(-infinity)" }],
   ["order:last", { order: "calc(infinity)" }],
   ["order:none", { order: "0" }],
-  // flex:<number> / CSS-wide keyword. Custom component combinations use the longhands.
-  [/^flex:(.+)$/, ([, d]) => ({ flex: flexShorthandValue(d) }), { autocomplete: ["flex:1", "flex:auto", "flex:none", "flex:<num>"] }],
+  // flex:<number> normalizes; brackets and variables carry a complete shorthand.
+  [/^flex:(.+)$/, ([, d]) => ({ flex: flexShorthandValue(d) }), { autocomplete: ["flex:1", "flex:auto", "flex:none", "flex:<num>", "flex:[]"] }],
 
   // ── flex-basis ─────────────────────────────────────────────────────────────
   [/^flex-basis:(.+)$/, ([, value], { theme }) => ({ "flex-basis": resolveFlexBasis(theme, value) }), { autocomplete: ["flex-basis:$container", "flex-basis:<num>", "flex-basis:(auto|full|content|min|max|fit|stretch|contain)"] }],

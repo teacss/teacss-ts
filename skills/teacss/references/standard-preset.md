@@ -68,9 +68,10 @@ directly to `shadow-outline-*` or `inset-shadow-outline-*`.
 | scrolling/scrollbars/tables/adjustments/navigations | `scroll:smooth`, `overscroll:auto`, `scroll-m-s:4`, `scroll-p-s:4`, `scrollbar-width:thin`, `border-collapse`, `cursor:pointer`, `sr:only` |
 
 `flex:<non-negative-number>` is a normalized numeric shorthand: for example,
-`flex:2` emits `flex:2 1 0%`. Custom grow / shrink / basis combinations stay
-explicit through `flex-grow:`, `flex-shrink:`, and `flex-basis:`; `flex:[…]` and
-`flex:$value` are intentionally not utilities.
+`flex:2` emits `flex:2 1 0%`. Use `flex:[2_2_0%]` for a complete explicit
+shorthand or `flex:$value` when a CSS variable stores the complete shorthand.
+Use `flex-grow:`, `flex-shrink:`, and `flex-basis:` when the components need to
+cascade independently.
 
 Named `transition:` values such as `transition:colors` remain TeaCSS presets.
 Use `transition:[opacity_200ms_ease]` or `transition:$value` when the value is a
