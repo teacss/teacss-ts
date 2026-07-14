@@ -3,7 +3,7 @@ import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { TextDocument } from "vscode-languageserver-textdocument";
 import { DiagnosticSeverity } from "vscode-languageserver-types";
-import { defaultSettings, semanticTokensLegend, TeacssLanguageService } from "../src/index";
+import { type ContextLogger, defaultSettings, semanticTokensLegend, TeacssLanguageService } from "../src/index";
 
 function noop() {}
 const logger = { log: noop, warn: noop };
@@ -17,7 +17,7 @@ afterEach(async () => {
 // Build the temp workspace *inside* the repo tree so the generated config can
 // resolve `@teacss/preset-standard` via the hoisted node_modules (paths under
 // node_modules are excluded from extraction, so the workspace can't live there).
-async function createWorkspace(settings = defaultSettings) {
+async function createWorkspace(settings = defaultSettings, workspaceLogger: ContextLogger = logger) {
   const base = path.join(import.meta.dir, ".tmp");
   await mkdir(base, { recursive: true });
   const root = await mkdtemp(path.join(base, "svc-"));
@@ -25,7 +25,7 @@ async function createWorkspace(settings = defaultSettings) {
 
   await writeFile(path.join(root, "index.css"), '@preset "@teacss/preset-standard";\n@teacss;\n');
 
-  const service = new TeacssLanguageService({ rootPath: root, logger, getSettings: () => settings });
+  const service = new TeacssLanguageService({ rootPath: root, logger: workspaceLogger, getSettings: () => settings });
   await service.ready;
   return { root, service };
 }
@@ -335,4 +335,30 @@ it("no diagnostics for valid @custom, or for a non-CSS document", async () => {
   const { root, service } = await createWorkspace();
   expect(await service.getDiagnostics(makeCssDoc(root, "@custom { --color-brand-500: #fff; }\n"))).toEqual([]);
   expect(await service.getDiagnostics(makeDoc(root, '<div class="p:4" />\n'))).toEqual([]);
+});
+
+it("warns once on repeated diagnostic failures and reports them again after recovery", async () => {
+  const warnings: string[] = [];
+  const { root, service } = await createWorkspace(defaultSettings, {
+    log: noop,
+    warn(message) {
+      warnings.push(message);
+    },
+  });
+  const document = makeCssDoc(root, "@custom { --totally-random: 1; }\n");
+  const positionAt = document.positionAt.bind(document);
+  let shouldFail = true;
+  document.positionAt = (offset) => {
+    if (shouldFail) throw new Error("position failed");
+    return positionAt(offset);
+  };
+
+  expect(await service.getDiagnostics(document)).toEqual([]);
+  expect(await service.getDiagnostics(document)).toEqual([]);
+  shouldFail = false;
+  expect((await service.getDiagnostics(document)).length).toEqual(1);
+  shouldFail = true;
+  expect(await service.getDiagnostics(document)).toEqual([]);
+
+  expect(warnings).toEqual([`⚠️ Failed to provide diagnostics for ${document.uri}: position failed`, `⚠️ Failed to provide diagnostics for ${document.uri}: position failed`]);
 });

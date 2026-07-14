@@ -40,6 +40,7 @@ const numericValueRE = /^-?(?:\d+\.?\d*|\.\d+)[a-z%]*$/i;
 // One classifier per generator; rebuilt automatically when the config reloads
 // (a reload produces a fresh generator instance).
 const classifierCache = new WeakMap<TeacssGenerator, SegmentClassifier>();
+const noopLogger: ContextLogger = { log() {}, warn() {} };
 
 async function mapLimit<T, R>(items: readonly T[], limit: number, fn: (item: T, index: number) => Promise<R>): Promise<R[]> {
   const result = new Array<R>(items.length);
@@ -126,7 +127,7 @@ export interface TeacssLanguageServiceOptions {
   rootPath: string;
   /** All workspace folder roots (defaults to `[rootPath]`). */
   folderPaths?: string[];
-  /** Logger sink for config diagnostics (defaults to a no-op). */
+  /** Logger sink for config and editor-feature diagnostics (defaults to a no-op). */
   logger?: ContextLogger;
   /** Live settings accessor (defaults to the shipped defaults). */
   getSettings?: () => ServerSettings;
@@ -144,13 +145,16 @@ export interface TeacssLanguageServiceOptions {
 export class TeacssLanguageService {
   readonly contextManager: ContextManager;
   private readonly getSettings: () => ServerSettings;
+  private readonly logger: ContextLogger;
   private readonly autoCompletes = new Map<TeacssPluginContext, TeacssAutocomplete>();
   private readonly semanticTokensCache = new Map<string, { code: string; generator: TeacssGenerator; strictAnnotationMatch: boolean; result: SemanticTokens }>();
+  private readonly featureFailures = new Map<string, string>();
 
   constructor(options: TeacssLanguageServiceOptions) {
     this.getSettings = options.getSettings ?? (() => defaultSettings);
+    this.logger = options.logger ?? noopLogger;
     const folderPaths = options.folderPaths?.length ? options.folderPaths : [options.rootPath];
-    this.contextManager = new ContextManager(options.rootPath, options.logger, folderPaths);
+    this.contextManager = new ContextManager(options.rootPath, this.logger, folderPaths);
 
     // A reloaded/unloaded context invalidates its cached autocomplete instance.
     this.contextManager.events.on("contextReload", (ctx) => this.resetFeatureCaches(ctx));
@@ -174,6 +178,20 @@ export class TeacssLanguageService {
   private resetFeatureCaches(ctx?: TeacssPluginContext<UserConfig<any>>) {
     this.resetAutoCompleteCache(ctx);
     this.semanticTokensCache.clear();
+    this.featureFailures.clear();
+  }
+
+  private reportFeatureFailure(feature: string, uri: string, error: unknown) {
+    const key = `${feature}\0${uri}`;
+    const message = error instanceof Error ? error.message : String(error);
+    if (this.featureFailures.get(key) === message) return;
+
+    this.featureFailures.set(key, message);
+    this.logger.warn(`⚠️ Failed to provide ${feature} for ${uri}: ${message}`);
+  }
+
+  private clearFeatureFailure(feature: string, uri: string) {
+    this.featureFailures.delete(`${feature}\0${uri}`);
   }
 
   private getAutocomplete(ctx: TeacssPluginContext, matchType: "prefix" | "fuzzy") {
@@ -268,24 +286,34 @@ export class TeacssLanguageService {
    * build. Non-CSS documents yield nothing.
    */
   async getDiagnostics(doc: TextDocument): Promise<Diagnostic[]> {
-    const target = await this.resolveTargetContext(doc);
-    if (!target) return [];
-
-    const { ctx, id, code } = target;
-    if (!isCssId(id)) return [];
-
     try {
+      const target = await this.resolveTargetContext(doc);
+      if (!target) {
+        this.clearFeatureFailure("diagnostics", doc.uri);
+        return [];
+      }
+
+      const { ctx, id, code } = target;
+      if (!isCssId(id)) {
+        this.clearFeatureFailure("diagnostics", doc.uri);
+        return [];
+      }
+
       const theme = (ctx.generator.config?.theme ?? {}) as Record<string, unknown>;
       const themeKeys = Object.keys(theme).filter((k) => k !== "modes" && k !== "defaultMode" && theme[k] != null && typeof theme[k] === "object");
 
-      return diagnoseCustom(code, themeKeys).map((d) => ({
+      const diagnostics = diagnoseCustom(code, themeKeys).map((d) => ({
         range: { start: doc.positionAt(d.start), end: doc.positionAt(d.end) },
         message: d.message,
         severity: DiagnosticSeverity.Warning,
         source: "teacss",
         code: d.reason,
       }));
-    } catch {
+
+      this.clearFeatureFailure("diagnostics", doc.uri);
+      return diagnostics;
+    } catch (error) {
+      this.reportFeatureFailure("diagnostics", doc.uri, error);
       return [];
     }
   }
