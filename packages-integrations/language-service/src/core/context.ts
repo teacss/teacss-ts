@@ -5,6 +5,7 @@ import { findEntry } from "@teacss/config";
 import type { TeacssPluginContext, UserConfig } from "@teacss/core";
 import { createNanoEvents, isCssId, notNull } from "@teacss/core";
 import { createContext } from "@teacss/runtime";
+import { setBoundedMapValue } from "../utils/bounded-map";
 import { isSubdir } from "../utils/position";
 
 /** Transport-agnostic logger so the context manager has no LSP dependency. */
@@ -17,6 +18,7 @@ const noopLogger: ContextLogger = { log() {}, warn() {} };
 
 const frameworkConfigRE = /^(?:vite|svelte|astro|iles)\.config/;
 const excludeFileRE = /[\\/](?:node_modules|dist|\.temp|\.cache)[\\/]/;
+const FILE_CONTEXT_CACHE_LIMIT = 100;
 
 type UnoContext = TeacssPluginContext<UserConfig<any>> | null | undefined;
 
@@ -150,6 +152,11 @@ export class ContextManager {
   private resetCaches() {
     this.fileContextCache.clear();
     this.configExistsCache.clear();
+  }
+
+  /** Release document-owned lookup state when an editor closes a file. */
+  releaseDocument(file: string) {
+    this.fileContextCache.delete(file);
   }
 
   private async loadRoots(roots: string[], lifecycleVersion: number) {
@@ -311,7 +318,11 @@ export class ContextManager {
     if (excludeFileRE.test(file)) return undefined;
 
     // Return cached result
-    if (this.fileContextCache.has(file)) return this.fileContextCache.get(file);
+    if (this.fileContextCache.has(file)) {
+      const context = this.fileContextCache.get(file);
+      setBoundedMapValue(this.fileContextCache, file, context, FILE_CONTEXT_CACHE_LIMIT);
+      return context;
+    }
 
     // Find in already loaded contexts (sorted by depth)
     const entries = Array.from(this.contextsMap.entries()).sort((a, b) => b[0].length - a[0].length);
@@ -321,7 +332,7 @@ export class ContextManager {
       if (!context || !isSubdir(configDir, file)) continue;
 
       if (context.filter(code, file) || isCssId(file)) {
-        this.fileContextCache.set(file, context);
+        setBoundedMapValue(this.fileContextCache, file, context, FILE_CONTEXT_CACHE_LIMIT);
         return context;
       }
     }
@@ -329,7 +340,7 @@ export class ContextManager {
     // Second pass: subdir match only (fallback)
     for (const [configDir, context] of entries) {
       if (context && isSubdir(configDir, file)) {
-        this.fileContextCache.set(file, context);
+        setBoundedMapValue(this.fileContextCache, file, context, FILE_CONTEXT_CACHE_LIMIT);
         return context;
       }
     }
@@ -352,7 +363,7 @@ export class ContextManager {
     await this.loadContextInDirectory(configDir);
 
     const context = this.contextsMap.get(configDir);
-    if (context) this.fileContextCache.set(file, context);
+    if (context) setBoundedMapValue(this.fileContextCache, file, context, FILE_CONTEXT_CACHE_LIMIT);
 
     return context;
   }

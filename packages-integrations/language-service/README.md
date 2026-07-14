@@ -15,6 +15,9 @@ await service.ready;
 
 await service.getHover(document, { line: 0, character: 13 });
 await service.getSemanticTokens(document);
+
+// Hosts should release context lookup state when a document closes.
+service.contextManager.releaseDocument(filePath);
 ```
 
 It powers completion, hover previews, document colors, references, diagnostics,

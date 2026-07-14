@@ -290,7 +290,9 @@ documents.onDidChangeContent((change) => {
 });
 
 documents.onDidClose((event) => {
-  clearDocumentCache(uriToFsPath(event.document.uri));
+  const file = uriToFsPath(event.document.uri);
+  clearDocumentCache(file);
+  service?.contextManager.releaseDocument(file);
   diagnosticPublisher.invalidate(event.document.uri);
   connection.sendDiagnostics({ uri: event.document.uri, diagnostics: [] });
 });

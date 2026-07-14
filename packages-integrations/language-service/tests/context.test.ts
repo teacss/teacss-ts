@@ -176,6 +176,55 @@ it("does not restore a context unloaded while it is still loading", async () => 
   expect(manager.configSources).toEqual([]);
 });
 
+it("bounds resolved document contexts during long-running sessions", async () => {
+  const workspace = await createTempWorkspace();
+  await writeFile(path.join(workspace, "index.css"), "@teacss;\n");
+  const manager = new ContextManager(workspace, logger);
+  await manager.ready;
+  const context = manager.contexts[0];
+  const filter = context.filter;
+  let filterCalls = 0;
+  context.filter = (code, id) => {
+    filterCalls++;
+    return filter(code, id);
+  };
+  const sourceCode = '<div className="p:4" />\n';
+  const oldestFile = path.join(workspace, "src", "oldest.tsx");
+
+  await manager.resolveClosestContext(sourceCode, oldestFile);
+  for (let index = 0; index < 100; index++) {
+    await manager.resolveClosestContext(sourceCode, path.join(workspace, "src", `document-${index}.tsx`));
+  }
+  expect(filterCalls).toEqual(101);
+
+  await manager.resolveClosestContext(sourceCode, oldestFile);
+  expect(filterCalls).toEqual(102);
+});
+
+it("releases the cached context for a closed document", async () => {
+  const workspace = await createTempWorkspace();
+  await writeFile(path.join(workspace, "index.css"), "@teacss;\n");
+  const manager = new ContextManager(workspace, logger);
+  await manager.ready;
+  const context = manager.contexts[0];
+  const filter = context.filter;
+  let filterCalls = 0;
+  context.filter = (code, id) => {
+    filterCalls++;
+    return filter(code, id);
+  };
+  const sourceCode = '<div className="p:4" />\n';
+  const sourceFile = path.join(workspace, "src", "App.tsx");
+
+  await manager.resolveClosestContext(sourceCode, sourceFile);
+  await manager.resolveClosestContext(sourceCode, sourceFile);
+  expect(filterCalls).toEqual(1);
+
+  manager.releaseDocument(sourceFile);
+  await manager.resolveClosestContext(sourceCode, sourceFile);
+  expect(filterCalls).toEqual(2);
+});
+
 it("does not add an implicit preset to a CSS entry", async () => {
   const root = await createTempWorkspace();
   await writeFile(path.join(root, "index.css"), "@teacss;\n");
