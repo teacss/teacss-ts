@@ -1,5 +1,9 @@
 import { expect, it } from "bun:test";
-import { getCSS } from "../src/utils/css";
+import { addRemToPxComment, getCSS } from "../src/utils/css";
+
+it("adds a pixel comment when the rem value starts at index zero", () => {
+  expect(addRemToPxComment("1rem;", 16)).toEqual("1rem; /* 16px */");
+});
 
 it("memoizes generated CSS per generator and utility input", async () => {
   let generateCalls = 0;

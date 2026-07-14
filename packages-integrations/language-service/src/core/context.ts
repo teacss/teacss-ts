@@ -104,6 +104,7 @@ export class ContextManager {
     if (context === undefined) return;
 
     this.contextsMap.delete(configDir);
+    this.syncConfigSources();
     if (!context) return;
 
     this.clearFileContextCache(context);
@@ -113,11 +114,18 @@ export class ContextManager {
 
   async unload(configDir: string) {
     const context = this.contextsMap.get(configDir);
-    if (!context) return;
+    if (context === undefined) return;
 
     this.contextsMap.delete(configDir);
+    this.syncConfigSources();
+    if (!context) return;
     this.clearFileContextCache(context);
     this.events.emit("unload", context);
+  }
+
+  private syncConfigSources() {
+    const sources = Array.from(new Set(this.contexts.flatMap((context) => context.getConfigFileList())));
+    this.configSources.splice(0, this.configSources.length, ...sources);
   }
 
   private clearFileContextCache(context: TeacssPluginContext<UserConfig<any>>) {
@@ -182,8 +190,6 @@ export class ContextManager {
       return this.finishLoading(dir, null);
     }
 
-    this.configSources = sources;
-
     if (!sources.length) {
       this.log(`ℹ️ No config sources found in ${dir}`);
       return this.finishLoading(dir, null);
@@ -192,6 +198,7 @@ export class ContextManager {
     const baseDir = path.dirname(sources[0]);
     if (baseDir !== dir) {
       this.contextsMap.set(dir, null);
+      this.syncConfigSources();
       return null;
     }
 
@@ -230,6 +237,7 @@ export class ContextManager {
         if (ctx === context || !ctx) this.fileContextCache.delete(path);
       }
       this.configExistsCache.clear();
+      this.syncConfigSources();
       this.events.emit("contextReload", context);
     });
 
@@ -247,6 +255,7 @@ export class ContextManager {
 
   private finishLoading(dir: string, context: UnoContext) {
     if (!this.contextsMap.has(dir)) this.contextsMap.set(dir, context);
+    this.syncConfigSources();
 
     this.fileContextCache.clear();
     this.events.emit("reload");

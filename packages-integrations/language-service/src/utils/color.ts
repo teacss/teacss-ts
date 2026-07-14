@@ -1,8 +1,14 @@
-import { colordx } from "@colordx/core";
+import { colordx, extend } from "@colordx/core";
+import lab from "@colordx/core/plugins/lab";
+import lch from "@colordx/core/plugins/lch";
+import names from "@colordx/core/plugins/names";
+import p3 from "@colordx/core/plugins/p3";
 import type { Color } from "vscode-languageserver-types";
 
+extend([lab, lch, names, p3]);
+
 const matchCssVarNameRE = /var\((?<cssVarName>--[^,|)]+)(?:,(?<fallback>[^)]+))?\)/g;
-const cssColorSource = String.raw`(?:#|0x)(?:[a-f0-9]{3}|[a-f0-9]{4}|[a-f0-9]{6}|[a-f0-9]{8})\b|(?:rgb|rgba|hsl|hsla|oklch)\([^)]*\)`;
+const cssColorSource = String.raw`(?:#|0x)(?:[a-f0-9]{3}|[a-f0-9]{4}|[a-f0-9]{6}|[a-f0-9]{8})\b|(?:rgb|rgba|hsl|hsla|oklch|oklab|lab|lch|color)\([^)]*\)`;
 const cssColorRE = new RegExp(cssColorSource, "g");
 const varFnRE = /var\((--[^,|)]+)(?:,([^)]+))?\)/;
 // Matches any CSS property ended with `-color`, includes `color`, `fill`, `stroke`.
@@ -79,7 +85,11 @@ function getColorStringFromValue(value: string, cssVars: Map<string, string>) {
   }
 
   let colorString = resolvedValue.match(cssColorRE)?.[0];
-  if (!colorString) return;
+  if (!colorString) {
+    const candidate = resolvedValue.trim().replace(/\s*!important$/, "");
+    if (colordx(candidate).isValid()) return candidate;
+    return;
+  }
 
   if (/\/\)/.test(colorString)) colorString = colorString.replace(/ \/\)/g, "/ 1)");
 

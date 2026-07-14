@@ -106,6 +106,26 @@ it("discovers nested config inside a secondary workspace folder by default", asy
   await expect(manager.resolveClosestContext(sourceCode, sourceFile)).resolves.toBeTruthy();
 });
 
+it("keeps config sources synchronized across multiple roots and unloads", async () => {
+  const tempDir = await createTempWorkspace();
+  const workspaceA = path.join(tempDir, "workspace-a");
+  const workspaceB = path.join(tempDir, "workspace-b");
+  const entryA = path.join(workspaceA, "index.css");
+  const entryB = path.join(workspaceB, "index.css");
+
+  await mkdir(workspaceA, { recursive: true });
+  await mkdir(workspaceB, { recursive: true });
+  await writeFile(entryA, "@teacss;\n");
+  await writeFile(entryB, "@teacss;\n");
+
+  const manager = new ContextManager(workspaceA, logger, [workspaceA, workspaceB]);
+  await manager.ready;
+
+  expect([...manager.configSources].sort()).toEqual([entryA, entryB].sort());
+  await manager.setRoots([workspaceB]);
+  expect(manager.configSources).toEqual([entryB]);
+});
+
 it("warns once when Yarn PnP setup fails across context reloads", async () => {
   const tempDir = await createTempWorkspace();
   const warnings: string[] = [];

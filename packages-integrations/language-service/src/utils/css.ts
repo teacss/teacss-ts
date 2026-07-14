@@ -25,7 +25,7 @@ export function addRemToPxComment(str?: string, remToPixel = 16) {
 
   while (index < str.length) {
     const rem = str.slice(index).match(remUnitRE);
-    if (!rem?.index) break;
+    if (rem?.index == null) break;
     const px = ` /* ${Number.parseFloat(rem[1]) * remToPixel}px */`;
     const end = index + rem.index + rem[0].length;
 

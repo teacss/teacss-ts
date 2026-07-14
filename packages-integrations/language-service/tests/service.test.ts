@@ -90,6 +90,21 @@ it("emits semantic tokens for confirmed tokens", async () => {
   expect(tokens.data.length % 5).toBe(0);
 });
 
+it("rebuilds semantic token classification after a theme reload", async () => {
+  const { root, service } = await createWorkspace();
+  const entry = path.join(root, "index.css");
+
+  await writeFile(entry, '@preset "@teacss/preset-standard";\n@custom { --color-brand-500: #0f766e; }\n@teacss;\n');
+  await service.contextManager.reload();
+  const brand = await semanticSegments(service, makeDoc(root, '<div class="bg-color:brand-500" />\n'));
+  expect(brand).toContainEqual({ text: "brand-500", type: "enumMember", modifiers: ["teacss"] });
+
+  await writeFile(entry, '@preset "@teacss/preset-standard";\n@custom { --color-accent-500: #2563eb; }\n@teacss;\n');
+  await service.contextManager.contexts[0].reloadConfig();
+  const accent = await semanticSegments(service, makeDoc(root, '<div class="bg-color:accent-500" />\n'));
+  expect(accent).toContainEqual({ text: "accent-500", type: "enumMember", modifiers: ["teacss"] });
+});
+
 it("colors @custom declarations with TeaCSS semantic token roles", async () => {
   const { root, service } = await createWorkspace();
   const doc = makeCssDoc(root, "@custom {\n  --color-brand-500: #0f766e;\n  --spacing: 0.25rem;\n}\n@teacss;\n");
@@ -290,6 +305,16 @@ it("renders hover CSS for the token under the cursor", async () => {
   expect(String((hover?.contents as any).value)).toContain("background");
 });
 
+it("does not render hover or references at a token's exclusive end", async () => {
+  const { root, service } = await createWorkspace();
+  const code = '<div class="p:4 m:2" />\n';
+  const doc = makeDoc(root, code);
+  const tokenEnd = code.indexOf("p:4") + "p:4".length;
+
+  expect(await service.getHover(doc, doc.positionAt(tokenEnd))).toEqual(null);
+  expect(await service.getReferences(doc, doc.positionAt(tokenEnd))).toEqual(null);
+});
+
 it("degrades hover and completion failures to logged empty results", async () => {
   const warnings: string[] = [];
   const { root, service } = await createWorkspace(defaultSettings, {
@@ -333,6 +358,13 @@ it("provides document colors only when color preview is enabled", async () => {
   const onColors = await on.service.getDocumentColors(makeDoc(on.root, code));
   expect(onColors.length).toBeGreaterThan(0);
   expect(onColors[0].color).toHaveProperty("red");
+});
+
+it("preserves alpha in color picker presentations", async () => {
+  const { service } = await createWorkspace();
+
+  expect(service.getColorPresentations({ red: 0.25, green: 0.5, blue: 0.75, alpha: 0.5 })).toEqual([{ label: "rgb(64 128 191 / 0.5)" }]);
+  expect(service.getColorPresentations({ red: 0.25, green: 0.5, blue: 0.75, alpha: 1 })).toEqual([{ label: "rgb(64 128 191)" }]);
 });
 
 it("logs repeated document-color failures once", async () => {

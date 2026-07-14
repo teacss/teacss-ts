@@ -4,7 +4,7 @@ import { diagnoseCustom, type ScannedCustomBlock, scanCustomBlocks } from "@teac
 import type { SuggestResult, TeacssGenerator, TeacssPluginContext, UserConfig } from "@teacss/core";
 import { INCLUDE_COMMENT_IDE, isCssId } from "@teacss/core";
 import type { TextDocument } from "vscode-languageserver-textdocument";
-import type { ColorInformation, ColorPresentation, CompletionItem, CompletionList, Diagnostic, Hover, Location, Position, SemanticTokens, SemanticTokensLegend } from "vscode-languageserver-types";
+import type { Color, ColorInformation, ColorPresentation, CompletionItem, CompletionList, Diagnostic, Hover, Location, Position, SemanticTokens, SemanticTokensLegend } from "vscode-languageserver-types";
 import { CompletionItemKind, DiagnosticSeverity } from "vscode-languageserver-types";
 import { getMatchedPositionsFromDoc } from "./core/cache";
 import type { ContextLogger } from "./core/context";
@@ -38,9 +38,7 @@ const modifierBit = new Map(tokenModifiers.map((modifier, i) => [modifier, 1 << 
 const teacssBit = modifierBit.get(TEACSS_MODIFIER) ?? 0;
 
 const numericValueRE = /^-?(?:\d+\.?\d*|\.\d+)[a-z%]*$/i;
-// One classifier per generator; rebuilt automatically when the config reloads
-// (a reload produces a fresh generator instance).
-const classifierCache = new WeakMap<TeacssGenerator, SegmentClassifier>();
+const classifierCache = new WeakMap<TeacssGenerator, { config: TeacssGenerator["config"]; classifier: SegmentClassifier }>();
 const noopLogger: ContextLogger = { log() {}, warn() {} };
 const DOCUMENT_CACHE_LIMIT = 100;
 const FEATURE_FAILURE_CACHE_LIMIT = 100;
@@ -65,11 +63,11 @@ async function mapLimit<T, R>(items: readonly T[], limit: number, fn: (item: T, 
  */
 function getClassifier(generator: TeacssGenerator): SegmentClassifier {
   const cached = classifierCache.get(generator);
-  if (cached) return cached;
+  if (cached?.config === generator.config) return cached.classifier;
 
   const classifier = createSegmentClassifier((generator.config?.theme ?? {}) as Record<string, unknown>);
 
-  classifierCache.set(generator, classifier);
+  classifierCache.set(generator, { config: generator.config, classifier });
   return classifier;
 }
 
@@ -353,7 +351,7 @@ export class TeacssLanguageService {
       const offset = doc.offsetAt(position);
       const positions = await getMatchedPositionsFromDoc(ctx.generator, code, id, settings.strictAnnotationMatch);
 
-      const matched = positions.find(([start, end]) => offset >= start && offset <= end);
+      const matched = positions.find(([start, end]) => offset >= start && offset < end);
       if (!matched) {
         this.clearFeatureFailure(feature, doc.uri);
         return null;
@@ -421,11 +419,12 @@ export class TeacssLanguageService {
   }
 
   /** Presentation strings for a picked color (color picker commit). */
-  getColorPresentations(color: { red: number; green: number; blue: number }): ColorPresentation[] {
+  getColorPresentations(color: Color): ColorPresentation[] {
     const r = Math.round(color.red * 255);
     const g = Math.round(color.green * 255);
     const b = Math.round(color.blue * 255);
-    return [{ label: `rgb(${r} ${g} ${b})` }];
+    const alpha = Math.min(1, Math.max(0, color.alpha));
+    return [{ label: alpha < 1 ? `rgb(${r} ${g} ${b} / ${Number(alpha.toFixed(3))})` : `rgb(${r} ${g} ${b})` }];
   }
 
   /** Matched TeaCSS token positions (annotations / decorations source). */
@@ -448,7 +447,7 @@ export class TeacssLanguageService {
 
     const positions = await getMatchedPositionsFromDoc(ctx.generator, code, id);
     const offset = doc.offsetAt(position);
-    const matched = positions.find((i) => i[0] <= offset && i[1] >= offset);
+    const matched = positions.find((i) => i[0] <= offset && offset < i[1]);
 
     if (!matched?.[2]) return null;
 
