@@ -97,13 +97,18 @@ export async function loadConfig<U extends UserConfig>(cwd = process.cwd(), conf
  */
 export function createRecoveryConfigLoader<U extends UserConfig>() {
   const lastResolved = new Map<string, LoadConfigResult<U>>();
+  const requestVersions = new Map<string, number>();
   let lastInline: LoadConfigResult<U> | undefined;
+  let inlineRequestVersion = 0;
   return async (cwd = process.cwd(), configOrPath: string | U = cwd, legacySources: LoadConfigSource[] = [], defaults: UserConfigDefaults = {}) => {
     const target = typeof configOrPath === "string" ? resolve(cwd, configOrPath) : undefined;
+    const requestVersion = target ? (requestVersions.get(target) ?? 0) + 1 : inlineRequestVersion + 1;
+    if (target) requestVersions.set(target, requestVersion);
+    else inlineRequestVersion = requestVersion;
     try {
       const result = await loadConfig<U>(cwd, configOrPath, legacySources, defaults);
-      if (target) lastResolved.set(target, result);
-      else lastInline = result;
+      if (target && requestVersions.get(target) === requestVersion) lastResolved.set(target, result);
+      else if (!target && inlineRequestVersion === requestVersion) lastInline = result;
       return result;
     } catch (e) {
       const recovered = target ? lastResolved.get(target) : lastInline;

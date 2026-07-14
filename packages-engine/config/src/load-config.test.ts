@@ -146,3 +146,24 @@ it("recovery loader never returns config from a different root", async () => {
   }
   expect(rejected).toEqual(true);
 });
+
+it("recovery loader keeps the latest successful request for a root", async () => {
+  spyOn(consola, "error").mockImplementation(ignoreLog);
+  const dir = tempDir();
+  writeFileSync(join(dir, "slow.mjs"), 'await new Promise((resolve) => setTimeout(resolve, 50));\nexport default { name: "slow" };\n');
+  writeFileSync(join(dir, "fast.mjs"), 'export default { name: "fast" };\n');
+  writeFileSync(join(dir, "index.css"), '@preset "./slow.mjs";\n@teacss;\n');
+
+  const load = createRecoveryConfigLoader();
+  const slowRequest = load(dir, dir);
+
+  writeFileSync(join(dir, "index.css"), '@preset "./fast.mjs";\n@teacss;\n');
+  const fast = await load(dir, dir);
+  expect((fast.config as any).presets[0].name).toEqual("fast");
+
+  await slowRequest;
+  writeFileSync(join(dir, "index.css"), '@preset "./missing-preset.mjs";\n@teacss;\n');
+
+  const recovered = await load(dir, dir);
+  expect((recovered.config as any).presets[0].name).toEqual("fast");
+});
