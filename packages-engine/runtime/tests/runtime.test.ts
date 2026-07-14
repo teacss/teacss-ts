@@ -33,6 +33,86 @@ describe("defaults", () => {
     expect(RESOLVED_ID_WITH_QUERY_RE.test("/tea+dev.css?inline")).toEqual(true);
     expect(RESOLVED_ID_RE.test("/teaaaaadev.css")).toEqual(false);
   });
+
+  it("keeps the latest tokens when module extractions finish out of order", async () => {
+    let markFirstStarted = () => {};
+    let releaseFirst = () => {};
+    const firstStarted = new Promise<void>((resolve) => {
+      markFirstStarted = resolve;
+    });
+    const firstRelease = new Promise<void>((resolve) => {
+      releaseFirst = resolve;
+    });
+    const ctx = createContext({
+      extractors: [
+        {
+          name: "delayed",
+          async extract({ code }) {
+            if (code === "old-token") {
+              markFirstStarted();
+              await firstRelease;
+            }
+            return [code];
+          },
+        },
+      ],
+    });
+    await ctx.ready;
+
+    const first = ctx.extract("old-token", "app.tsx");
+    await firstStarted;
+    await ctx.extract("new-token", "app.tsx");
+    releaseFirst();
+    await first;
+
+    expect(Array.from(ctx.tokens)).toEqual(["new-token"]);
+  });
+
+  it("does not restore tokens from an extraction that finishes after deletion", async () => {
+    let markStarted = () => {};
+    let release = () => {};
+    const started = new Promise<void>((resolve) => {
+      markStarted = resolve;
+    });
+    const pending = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    const ctx = createContext({
+      extractors: [
+        {
+          name: "delayed",
+          async extract({ code }) {
+            markStarted();
+            await pending;
+            return [code];
+          },
+        },
+      ],
+    });
+    await ctx.ready;
+
+    const extraction = ctx.extract("old-token", "app.tsx");
+    await started;
+    await ctx.extract("", "app.tsx");
+    release();
+    await extraction;
+
+    expect(Array.from(ctx.tokens)).toEqual([]);
+    expect(ctx.modules.has("app.tsx")).toEqual(false);
+  });
+
+  it("removes tracked modules excluded by a reloaded pipeline filter", async () => {
+    const config = { content: { pipeline: { include: [/app\.tsx$/] } } };
+    const ctx = createContext(config);
+    await ctx.ready;
+    await ctx.extract("old-token", "app.tsx");
+
+    config.content.pipeline.include = [/other\.tsx$/];
+    await ctx.reloadConfig();
+
+    expect(Array.from(ctx.tokens)).toEqual([]);
+    expect(ctx.modules.has("app.tsx")).toEqual(false);
+  });
 });
 
 describe("applyTransformers", () => {

@@ -1,11 +1,24 @@
-import { expect, it } from "bun:test";
-import { mkdtempSync } from "node:fs";
+import { afterEach, expect, it } from "bun:test";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { presetStandard } from "@teacss/preset-standard";
 import { pluginTeacss } from "./index";
 
 const root = mkdtempSync(join(tmpdir(), "teacss-vite-"));
+const tempDirs: string[] = [];
+
+function configTempDir(prefix: string) {
+  const base = join(import.meta.dir, ".tmp");
+  mkdirSync(base, { recursive: true });
+  const dir = mkdtempSync(join(base, prefix));
+  tempDirs.push(dir);
+  return dir;
+}
+
+afterEach(() => {
+  for (const dir of tempDirs.splice(0)) rmSync(dir, { recursive: true, force: true });
+});
 
 it("exposes the plugin pair with a global-mode api", () => {
   const plugins = pluginTeacss({ presets: [presetStandard()] });
@@ -49,6 +62,76 @@ it("removes tokens when a served module no longer contains them", async () => {
 
   const after = await main.load(resolved);
   expect(after).not.toContain(".p\\:4");
+});
+
+it("removes tokens when a served module is deleted", async () => {
+  const plugins = pluginTeacss({ presets: [presetStandard()] });
+  const main = plugins[0] as any;
+  const id = join(root, "deleted.tsx");
+
+  await main.configResolved({ command: "serve", root: root });
+
+  const resolved = await main.resolveId("virtual:teacss.css");
+  await main.transform('<div class="p:4"></div>', id);
+  await main.transform('<div class="m:2"></div>', `${id}?vue&type=template`);
+  await main.watchChange(id, { event: "delete" });
+
+  const css = await main.load(resolved);
+  expect(css.includes(".p\\:4")).toEqual(false);
+  expect(css.includes(".m\\:2")).toEqual(false);
+});
+
+it("removes tokens when a served module becomes ignored", async () => {
+  const plugins = pluginTeacss({ presets: [presetStandard()] });
+  const main = plugins[0] as any;
+  const id = join(root, "ignored.tsx");
+
+  await main.configResolved({ command: "serve", root: root });
+
+  const resolved = await main.resolveId("virtual:teacss.css");
+  await main.transform('<div class="p:4"></div>', id);
+  await main.transform('/* @teacss-ignore */\n<div class="p:4"></div>', id);
+
+  const css = await main.load(resolved);
+  expect(css.includes(".p\\:4")).toEqual(false);
+});
+
+it("registers the CSS configuration entry as a watched file", async () => {
+  const configRoot = configTempDir("config-watch-");
+  const entry = join(configRoot, "index.css");
+  writeFileSync(entry, '@preset "@teacss/preset-standard";\n@teacss;\n');
+  const main = pluginTeacss()[0] as any;
+  const watched: string[] = [];
+
+  await main.configResolved({ command: "build", root: configRoot });
+  await main.buildStart.call({
+    addWatchFile(file: string) {
+      watched.push(file);
+    },
+  });
+
+  expect(watched).toEqual([entry]);
+});
+
+it("reloads the CSS configuration entry when it changes", async () => {
+  const configRoot = configTempDir("config-reload-");
+  const entry = join(configRoot, "index.css");
+  writeFileSync(entry, '@preset "@teacss/preset-standard";\n@custom { --color-brand-500: #111111; }\n@teacss;\n');
+  const main = pluginTeacss()[0] as any;
+  const id = join(configRoot, "app.tsx");
+
+  await main.configResolved({ command: "serve", root: configRoot });
+
+  const resolved = await main.resolveId("virtual:teacss.css");
+  await main.transform('<div class="bg-color:brand-500"></div>', id);
+  expect((await main.load(resolved)).includes("#111111")).toEqual(true);
+
+  writeFileSync(entry, '@preset "@teacss/preset-standard";\n@custom { --color-brand-500: #222222; }\n@teacss;\n');
+  await main.watchChange.call({ addWatchFile() {} }, entry, { event: "update" });
+
+  const css = await main.load(resolved);
+  expect(css.includes("#222222")).toEqual(true);
+  expect(css.includes("#111111")).toEqual(false);
 });
 
 it("inlines @apply (incl. conditions) in .css via the directives transformer", async () => {

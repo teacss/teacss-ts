@@ -44,6 +44,13 @@ export function pluginTeacss<Theme extends object>(configOrPath?: TeacssVitePlug
   let resolvedEntry = "/__tea.css";
   let isDev = false;
   let server: ViteDevServer | undefined;
+  // Keep previously seen sources too, so deletion and recreation still trigger
+  // a config reload while Vite is watching.
+  const configSources = new Set<string>();
+
+  function recordConfigSources() {
+    for (const file of ctx.getConfigFileList()) configSources.add(file);
+  }
 
   async function resolveEntryId() {
     const { prefix } = await ctx.getVMPRegexes();
@@ -89,7 +96,13 @@ export function pluginTeacss<Theme extends object>(configOrPath?: TeacssVitePlug
     async configResolved(config) {
       isDev = config.command === "serve";
       await ctx.updateRoot(config.root);
+      recordConfigSources();
       await resolveEntryId();
+    },
+
+    buildStart() {
+      recordConfigSources();
+      for (const file of configSources) this.addWatchFile(file);
     },
 
     configureServer(_server) {
@@ -101,7 +114,8 @@ export function pluginTeacss<Theme extends object>(configOrPath?: TeacssVitePlug
     transformIndexHtml: {
       order: "pre",
       async handler(html, { filename }) {
-        await ctx.extract(html, filename);
+        if (ctx.filter(html, filename)) await ctx.extract(html, filename);
+        else if (ctx.modules.has(filename)) await ctx.extract("", filename);
         invalidateEntry();
       },
     },
@@ -128,8 +142,30 @@ export function pluginTeacss<Theme extends object>(configOrPath?: TeacssVitePlug
       const transformed = await applyTransformerPipeline(ctx, code, id);
       if (ctx.filter(code, id)) {
         await ctx.extract(transformed?.code ?? code, id);
-      }
+      } else if (ctx.modules.has(id)) await ctx.extract("", id);
       return transformed ?? null;
+    },
+
+    async watchChange(id, change) {
+      let changed = false;
+
+      if (configSources.has(id)) {
+        await ctx.reloadConfig();
+        recordConfigSources();
+        for (const file of configSources) this.addWatchFile(file);
+        await resolveEntryId();
+        changed = true;
+      }
+
+      if (change.event === "delete") {
+        const deletedModuleIds = Array.from(ctx.modules.keys()).filter((moduleId) => moduleId === id || moduleId.startsWith(`${id}?`));
+        if (deletedModuleIds.length) {
+          await Promise.all(deletedModuleIds.map((moduleId) => ctx.extract("", moduleId)));
+          changed = true;
+        }
+      }
+
+      if (changed) invalidateEntry();
     },
 
     // Build: replace the marker in any emitted CSS asset with the final CSS.

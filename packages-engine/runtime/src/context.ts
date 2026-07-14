@@ -23,6 +23,9 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
 
   const modules = new BetterMap<string, string>();
   const moduleTokens = new BetterMap<string, Set<string>>();
+  // Request identity prevents slower extraction work from overwriting a newer
+  // update (or restoring a module that has since been removed).
+  const latestModuleExtractions = new Map<string, object>();
   const tokens = new Set<string>();
   const tasks: Promise<void>[] = [];
   const affectedModules = new Set<string>();
@@ -48,13 +51,28 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
     rawConfig = result.config;
     configFileList = result.sources;
     rollupFilter = rawConfig.content?.pipeline === false ? () => false : createFilter(rawConfig.content?.pipeline?.include || defaultPipelineInclude, rawConfig.content?.pipeline?.exclude || defaultPipelineExclude, { resolve: typeof configOrPath === "string" ? configOrPath : requestRoot });
+    const pendingModules: Array<{ code: string; id: string; request: object }> = [];
+    for (const [id, code] of modules) {
+      const request = {};
+      latestModuleExtractions.set(id, request);
+      if (!filter(code, id)) {
+        modules.delete(id);
+        latestModuleExtractions.delete(id);
+        continue;
+      }
+      pendingModules.push({ code, id, request });
+    }
     moduleTokens.clear();
     tokens.clear();
     await Promise.all(
-      modules.map(async (code, id) => {
+      pendingModules.map(async ({ code, id, request }) => {
         const next = new Set<string>();
-        await generator.applyExtractors(code.replace(SKIP_COMMENT_RE, ""), id, next);
-        moduleTokens.set(id, next);
+        try {
+          await generator.applyExtractors(code.replace(SKIP_COMMENT_RE, ""), id, next);
+          if (latestModuleExtractions.get(id) === request) moduleTokens.set(id, next);
+        } finally {
+          if (latestModuleExtractions.get(id) === request) latestModuleExtractions.delete(id);
+        }
       }),
     );
     if (version !== reloadVersion) return result;
@@ -115,13 +133,31 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
     const generator = await _generator;
     const cleaned = code.replace(SKIP_COMMENT_RE, "");
     if (id) {
+      const request = {};
+      latestModuleExtractions.set(id, request);
+
+      if (!code) {
+        modules.delete(id);
+        const changed = moduleTokens.delete(id);
+        latestModuleExtractions.delete(id);
+        if (changed) {
+          rebuildTokens();
+          invalidate();
+        }
+        return;
+      }
+
       modules.set(id, code);
       const next = new Set<string>();
-      await generator.applyExtractors(cleaned, id, next);
-      if (sameSet(moduleTokens.get(id), next)) return;
-      moduleTokens.set(id, next);
-      rebuildTokens();
-      invalidate();
+      try {
+        await generator.applyExtractors(cleaned, id, next);
+        if (latestModuleExtractions.get(id) !== request || sameSet(moduleTokens.get(id), next)) return;
+        moduleTokens.set(id, next);
+        rebuildTokens();
+        invalidate();
+      } finally {
+        if (latestModuleExtractions.get(id) === request) latestModuleExtractions.delete(id);
+      }
       return;
     }
     const before = tokens.size;
