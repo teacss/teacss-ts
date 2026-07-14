@@ -10,6 +10,7 @@ import { getMatchedPositionsFromDoc } from "./core/cache";
 import type { ContextLogger } from "./core/context";
 import { ContextManager } from "./core/context";
 import { defaultSettings, type MatchedPosition, type ServerSettings, type UnoContext } from "./settings";
+import { setBoundedMapValue } from "./utils/bounded-map";
 import { createSegmentClassifier } from "./utils/classifier";
 import { getColorString, parseColorToRGBA } from "./utils/color";
 import { getCSS, getPrettiedCSS, getPrettiedMarkdown } from "./utils/css";
@@ -41,6 +42,8 @@ const numericValueRE = /^-?(?:\d+\.?\d*|\.\d+)[a-z%]*$/i;
 // (a reload produces a fresh generator instance).
 const classifierCache = new WeakMap<TeacssGenerator, SegmentClassifier>();
 const noopLogger: ContextLogger = { log() {}, warn() {} };
+const DOCUMENT_CACHE_LIMIT = 100;
+const FEATURE_FAILURE_CACHE_LIMIT = 100;
 
 async function mapLimit<T, R>(items: readonly T[], limit: number, fn: (item: T, index: number) => Promise<R>): Promise<R[]> {
   const result = new Array<R>(items.length);
@@ -186,7 +189,7 @@ export class TeacssLanguageService {
     const message = error instanceof Error ? error.message : String(error);
     if (this.featureFailures.get(key) === message) return;
 
-    this.featureFailures.set(key, message);
+    setBoundedMapValue(this.featureFailures, key, message, FEATURE_FAILURE_CACHE_LIMIT);
     this.logger.warn(`⚠️ Failed to provide ${feature} for ${uri}: ${message}`);
   }
 
@@ -245,6 +248,7 @@ export class TeacssLanguageService {
       const strictAnnotationMatch = settings.strictAnnotationMatch;
       const cached = this.semanticTokensCache.get(id);
       if (cached && cached.code === code && cached.generator === ctx.generator && cached.strictAnnotationMatch === strictAnnotationMatch) {
+        setBoundedMapValue(this.semanticTokensCache, id, cached, DOCUMENT_CACHE_LIMIT);
         this.clearFeatureFailure(feature, doc.uri);
         return cached.result;
       }
@@ -280,7 +284,7 @@ export class TeacssLanguageService {
       if (customBlocks.length) tokens.push(...getCustomSemanticTokens(doc, classify, customBlocks));
 
       const result = encodeSemanticTokens(tokens);
-      this.semanticTokensCache.set(id, { code, generator: ctx.generator, strictAnnotationMatch, result });
+      setBoundedMapValue(this.semanticTokensCache, id, { code, generator: ctx.generator, strictAnnotationMatch, result }, DOCUMENT_CACHE_LIMIT);
       this.clearFeatureFailure(feature, doc.uri);
       return result;
     } catch (error) {

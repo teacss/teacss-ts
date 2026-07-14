@@ -2,6 +2,7 @@ import type { TeacssGenerator } from "@teacss/core";
 import { defaultIdeMatchExclude, defaultIdeMatchInclude, getIdeCommentRanges } from "../defaults-ide";
 import type { GetMatchedPositionsOptions } from "../match-positions";
 import { getMatchedPositionsFromCode } from "../match-positions";
+import { setBoundedMapValue } from "../utils/bounded-map";
 
 interface MatchedPositionsCacheEntry {
   code: string;
@@ -11,6 +12,7 @@ interface MatchedPositionsCacheEntry {
 }
 
 const cache = new Map<string, MatchedPositionsCacheEntry>();
+const MATCHED_POSITIONS_CACHE_LIMIT = 100;
 
 export function clearDocumentCache(uri: string) {
   cache.delete(uri);
@@ -25,6 +27,7 @@ export function getMatchedPositionsFromDoc(uno: TeacssGenerator, code: string, i
 
   const cached = cache.get(id);
   if (cached && cached.code === code && cached.generator === uno && cached.strictAnnotationMatch === strictAnnotationMatch) {
+    setBoundedMapValue(cache, id, cached, MATCHED_POSITIONS_CACHE_LIMIT);
     return cached.result;
   }
 
@@ -36,6 +39,6 @@ export function getMatchedPositionsFromDoc(uno: TeacssGenerator, code: string, i
 
   const result = getMatchedPositionsFromCode(uno, code, id, options);
 
-  cache.set(id, { code, generator: uno, strictAnnotationMatch, result });
+  setBoundedMapValue(cache, id, { code, generator: uno, strictAnnotationMatch, result }, MATCHED_POSITIONS_CACHE_LIMIT);
   return result;
 }
