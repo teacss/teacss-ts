@@ -1492,7 +1492,7 @@ Group order:
 | `border-color:gray-600` | `border-color:var(--color-gray-600);` |
 | `border-color:gray-700` | `border-color:var(--color-gray-700);` |
 | `border-color:gray-800` | `border-color:var(--color-gray-800);` |
-| … | Storybook 展示剩余 4996 条生成示例 |
+| … | Storybook 展示剩余 544 条生成示例 |
 
 ### border-shape · experimental · direct
 

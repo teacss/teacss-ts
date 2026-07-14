@@ -40,6 +40,7 @@ export type VocabGroup = {
 // Full palette: every family × every step (`red-500`, `blue-800`, …).
 const palette = Object.entries(colors).flatMap(([family, steps]) => Object.keys(steps).map((step) => `${family}-${step}`));
 const colorValues = [...palette, "transparent", "current", "black", "white", "[#abc]", "$color", "$color|white", "red-500/50", ...c.globalKeywords];
+const directionalColorValues = ["red-500", "transparent", "current", "black", "white", "[#abc]", "$color", "$color|white", "red-500/50", ...c.globalKeywords] as const;
 const backgroundColorValues = [...colorValues, "rgb(0,0,0)", "[lab(50%_40_59.5)]", "$color|rgb(0,0,0)", "current/50", "$color/50", "[#abc]/30"] as const;
 
 // 1x…9x. DEFAULT is a theme-internal passthrough key, not a user-facing value.
@@ -342,7 +343,8 @@ export const categories: Record<string, VocabGroup[]> = {
       values: [...c.borderWidthValues, ...spacingValues, "[3px]", "$width", ...c.globalKeywords],
     },
     { property: "border-style", prefixes: ["border-style", "border-t-style", "border-r-style", "border-b-style", "border-l-style", "border-x-style", "border-y-style", "border-a-style", "border-c-style", "border-s-style", "border-e-style", "border-u-style", "border-n-style"], values: c.borderStyleValues },
-    { property: "border-color", prefixes: ["border-color", "border-t-color", "border-r-color", "border-b-color", "border-l-color", "border-x-color", "border-y-color", "border-a-color", "border-c-color", "border-s-color", "border-e-color", "border-u-color", "border-n-color"], values: colorValues },
+    { property: "border-color", prefixes: ["border-color"], values: colorValues },
+    { property: "border-color", prefixes: ["border-t-color", "border-r-color", "border-b-color", "border-l-color", "border-x-color", "border-y-color", "border-a-color", "border-c-color", "border-s-color", "border-e-color", "border-u-color", "border-n-color"], values: directionalColorValues },
     { property: "border-shape", prefixes: ["border-shape"], values: borderShapeValues, ...borderShapeStatus },
     { property: "border-image", prefixes: ["border-image"], values: ["[url(star.png)_30_round]", "[linear-gradient(red,blue)_1]", "$image", ...c.globalKeywords] },
     { property: "border-image-source", prefixes: ["border-image-source"], values: ["none", "[url(star.png)]", "[linear-gradient(red,blue)]", "$source", ...c.globalKeywords] },

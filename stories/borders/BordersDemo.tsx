@@ -731,7 +731,7 @@ const borderColorCssKeywordRows: GeneratedGuidanceRow[] = [
     .map((value) => borderColorInputRow("border-color", "border-color", value, value, `Passes the CSS ${value} color keyword through as the border color.`)),
 ];
 
-const borderColorSupportedClassNames = new Set(["border-color:[#abc]", "border-color:$color", "border-color:$color|white", "border-color:red-500/50", "border-t-color:blue-800", "border-a-color:pink-500", "border-s-color:jade-500", "border-u-color:$color"]);
+const borderColorSupportedClassNames = new Set(["border-color:[#abc]", "border-color:$color", "border-color:$color|white", "border-color:red-500/50", "border-t-color:red-500", "border-t-color:red-500/50", "border-a-color:red-500", "border-s-color:red-500", "border-u-color:red-500", "border-u-color:$color"]);
 const borderColorSupportedFormRows = borderColorGuidanceRows.filter((row) => borderColorSupportedClassNames.has(row.className));
 const borderColorGlobalKeywordRows = borderColorBaseRows.filter((row) => isGlobalKeywordValue(row.value));
 const borderColorDirectionalKeywordRows = borderColorGuidanceRows.filter((row) => !row.className.startsWith("border-color:") && ["transparent", "current", "black", "white"].includes(row.value));

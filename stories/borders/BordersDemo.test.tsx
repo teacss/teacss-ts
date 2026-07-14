@@ -1,4 +1,6 @@
 import { describe, expect, it } from "bun:test";
+import { renderToStaticMarkup } from "react-dom/server";
+import { DemoAuditModeProvider } from "../_shared/DemoCanvas";
 import { renderDemo } from "../_shared/renderDemo.testUtils";
 import {
   BorderColorDemo,
@@ -75,6 +77,18 @@ describe("border story presentation", () => {
     expect(colorHtml.includes("border-color:blue-500/50")).toEqual(true);
     expect(colorHtml.includes("border-t-color:pink-500")).toEqual(true);
     expect(colorHtml.includes("border-a-color:teal-500")).toEqual(true);
+  });
+
+  it("shows canonical directional color forms without repeating the palette", () => {
+    const html = renderToStaticMarkup(
+      <DemoAuditModeProvider mode="force-token-reference">
+        <BorderColorDemo />
+      </DemoAuditModeProvider>,
+    );
+
+    expect(html.includes('data-token="border-t-color:red-500"')).toEqual(true);
+    expect(html.includes('data-token="border-t-color:red-500/50"')).toEqual(true);
+    expect(html.includes('data-token="border-t-color:gray-100"')).toEqual(false);
   });
 
   it("keeps corner shorthand ownership explicit", () => {

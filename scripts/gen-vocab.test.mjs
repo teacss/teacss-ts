@@ -41,6 +41,19 @@ describe("gen-vocab script", () => {
     expect(aggregateImporters).toEqual([]);
   });
 
+  it("keeps the complete border palette once and representative directional color forms", () => {
+    const rows = tables.borders["border-color"];
+    const classes = new Set(rows.map((row) => row.class));
+
+    expect(rows.length < 1_000).toEqual(true);
+    expect(classes.has("border-color:gray-100")).toEqual(true);
+    expect(classes.has("border-t-color:red-500")).toEqual(true);
+    expect(classes.has("border-t-color:red-500/50")).toEqual(true);
+    expect(classes.has("border-t-color:$color")).toEqual(true);
+    expect(classes.has("border-t-color:inherit")).toEqual(true);
+    expect(classes.has("border-t-color:gray-100")).toEqual(false);
+  });
+
   it("keeps per-token generation on the no-preflight path", () => {
     const source = readFileSync("scripts/gen-vocab.mjs", "utf8");
 
