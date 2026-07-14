@@ -36,7 +36,15 @@ export function createPlugin(options: TeacssPostcssPluginOptions) {
   const fileMap = new Map();
   const fileClassMap = new Map();
   const loadConfig = createRecoveryConfigLoader();
-  const config = loadConfig(cwd, configOrPath);
+  let config: ReturnType<typeof loadConfig> | undefined;
+
+  const getConfig = () => {
+    config ??= loadConfig(cwd, configOrPath).catch((error) => {
+      config = undefined;
+      throw error;
+    });
+    return config;
+  };
 
   let generator: TeacssGenerator;
   let last_config_mtime = 0;
@@ -72,20 +80,24 @@ export function createPlugin(options: TeacssPostcssPluginOptions) {
     if (!isTarget) return;
 
     try {
-      const cfg = await config;
+      const cfg = await getConfig();
       if (!generator) {
         generator = await createGenerator(cfg.config);
+        if (cfg.sources.length) last_config_mtime = (await stat(cfg.sources[0])).mtimeMs;
       } else if (cfg.sources.length) {
         const config_mtime = (await stat(cfg.sources[0])).mtimeMs;
         if (config_mtime > last_config_mtime) {
-          generator = await createGenerator((await loadConfig(cwd, configOrPath)).config);
+          const nextConfig = await loadConfig(cwd, configOrPath);
+          config = Promise.resolve(nextConfig);
+          generator = await createGenerator(nextConfig.config);
           fileMap.clear();
           fileClassMap.clear();
           last_config_mtime = config_mtime;
         }
       }
-    } catch (error: any) {
-      throw new Error(`TeaCSS config not found: ${error.message}`);
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      throw new Error(`TeaCSS config not found: ${message}`);
     }
 
     const globs = generator.config.content?.filesystem ?? defaultFilesystemGlobs;

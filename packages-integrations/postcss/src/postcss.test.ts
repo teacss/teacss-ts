@@ -226,6 +226,22 @@ it("reloads changed CSS entry config using the original cwd and config path", as
   expect(second.css).not.toContain("#111111");
 });
 
+it("retries configuration after the initial CSS entry load fails", async () => {
+  const dir = repoTempDir("postcss-initial-recovery-");
+  const entry = join(dir, "index.css");
+  const from = join(dir, "input.css");
+  writeFileSync(entry, '@preset "./missing-preset.ts";\n@teacss;\n');
+  writeFileSync(join(dir, "content.html"), '<div class="p:4"></div>\n');
+
+  const processor = postcss([pluginTeacss({ cwd: dir, configOrPath: dir })]);
+  await expect(processor.process("@teacss;", { from }).async()).rejects.toThrow();
+
+  writeFileSync(entry, '@preset "@teacss/preset-standard";\n@source "./content.html";\n@teacss;\n');
+  const recovered = await processor.process("@teacss;", { from });
+
+  expect(recovered.css).toContain(".p\\:4");
+});
+
 // Conformance: the two parallel `@apply` implementations — `@teacss/directives`
 // (css-tree on a MagicString, used by rsbuild/vite/cli) and this PostCSS plugin
 // — must agree on output so they don't drift. They share `generator.parseToken`,
