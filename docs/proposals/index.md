@@ -12,4 +12,4 @@ This folder records language and package direction.
 
 ## Index
 
-- [TeaCSS v0 - Core Record](v00-teacss.md) - Implemented core / accepted direction: the short v0 record covering the first principle, the pending shorthand-whitelist boundary, minimal token syntax, configuration boundary, architecture boundary, current status, and links into knowledge-base implementation details.
+- [TeaCSS v0 - Core Record](v00-teacss.md) - Implemented core / accepted direction: the short v0 record covering the first principle, the in-progress shorthand whitelist, minimal token syntax, configuration boundary, architecture boundary, current status, and links into knowledge-base implementation details.

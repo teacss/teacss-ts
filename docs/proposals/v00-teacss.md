@@ -1,6 +1,6 @@
 # TeaCSS v0 - Core Record
 
-Status: Implemented core / accepted v0 direction; shorthand whitelist pending.
+Status: Implemented core / accepted v0 direction; shorthand whitelist in progress.
 
 TeaCSS is an **LLM-friendly atomic CSS toolkit**. v0 focuses on one thing: utility classes should read like CSS declarations so they are easy to read, generate, and validate.
 
@@ -52,6 +52,34 @@ A name abbreviation or aggregate shorthand may be retained only on a small, expl
 - Its convenience is substantial enough to justify a permanent language exception.
 
 If any of these conditions fail, the focused full-property or longhand utilities are the public surface. Existing standard-preset shorthands remain current implementation until they are reviewed; their presence is not precedent for adding new shorthands.
+
+#### Accepted Whitelist Item: `flex:`
+
+`flex:` remains as a narrowly bounded aggregate shorthand because its common whole-state forms are frequent and have stable meanings. The accepted forms normalize to a complete declaration:
+
+- `flex:none` -> `flex: 0 0 auto`
+- `flex:initial` -> `flex: 0 1 auto`
+- `flex:auto` -> `flex: 1 1 auto`
+- `flex:<non-negative-number>` -> `flex: <number> 1 0%`
+- Global keywords remain available when intentionally applying one cascade value to the complete flex state.
+
+Arbitrary complete shorthand values such as `flex:[2_2_0%]` and variables that stand for the complete shorthand such as `flex:$value` are not part of the accepted surface. Custom combinations use `flex-grow:`, `flex-shrink:`, and `flex-basis:` so each independently addressable component remains visible.
+
+This is an accepted migration target, not a description of current behavior. The standard preset continues to accept the arbitrary and variable forms until the shorthand whitelist is completed and the migration is implemented across rules, conflict metadata, tests, generated vocabulary, and documentation.
+
+#### Accepted Whitelist Items: `animation:` and `transition:`
+
+`animation:` and `transition:` retain the complete CSS shorthand because each represents a deliberate, coherent motion definition whose components are normally authored and reviewed together. Their accepted surface includes complete bracket values, variables that stand for the complete shorthand, and global keywords; their focused longhands remain available for independent composition and overrides.
+
+The existing `animation:` implementation already provides complete shorthand escape forms alongside named theme animations. The existing `transition:` tokens are TeaCSS presets that emit selected transition longhands rather than the complete CSS shorthand, so complete `transition:` shorthand support is an accepted migration target. The exact relationship between those named presets and the complete shorthand grammar must remain unambiguous in the final vocabulary.
+
+#### Accepted Whitelist Items: `white-space:`, `vertical-align:`, and `text-wrap:`
+
+`white-space:`, `vertical-align:`, and `text-wrap:` remain permanent shorthand surfaces rather than temporary compatibility exceptions. Each expresses a conventional whole text-layout intent, maps directly to the same-named CSS declaration, and has a complete value visible in the token. Complete bracket values, full-shorthand variables, and global keywords remain available, while the corresponding focused longhands remain available for independent composition and overrides.
+
+#### Rejected Whitelist Item: `animation-range:`
+
+`animation-range:` is not retained. Its start and end are independently addressable timeline state, so the public surface keeps `animation-range-start:` and `animation-range-end:` instead of allowing one shorthand token to reset both endpoints. The current shorthand remains implemented only until the shorthand migration is applied repository-wide.
 
 ## Minimal Language Surface
 
