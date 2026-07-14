@@ -68,6 +68,17 @@ it("rewrites @screen from the standard singular theme.breakpoint map", async () 
   expect(result.css).not.toContain("@screen");
 });
 
+it("supports hyphenated @screen names and sorts decimal breakpoint sizes", async () => {
+  const result = await postcss([
+    pluginTeacss({
+      configOrPath: { theme: { breakpoint: { "tablet-wide": "64.5rem", "tablet-narrow": "64.25rem" } }, content: { filesystem: [] } } as any,
+    }),
+  ]).process(".a{ @screen at-tablet-narrow { color: red; } }", { from: "input.css" });
+
+  expect(result.css).toContain("@media (min-width: 64.25rem) and (max-width: calc(64.5rem - 0.1px))");
+  expect(result.css).not.toContain("@screen");
+});
+
 it("resolves theme() fallback arguments in declaration values", async () => {
   const result = await postcss([
     pluginTeacss({

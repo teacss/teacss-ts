@@ -13,7 +13,7 @@ export function handleScreen({ code, generator }: TransformerDirectivesContext, 
 
   if (!breakpointName) return;
 
-  const match = breakpointName.match(/^(?:(lt|at)-)?(\w+)$/);
+  const match = breakpointName.match(/^(?:(lt|at)-)?([\w-]+)$/);
   if (match) {
     prefix = match[1];
     breakpointName = match[2];
@@ -27,7 +27,7 @@ export function handleScreen({ code, generator }: TransformerDirectivesContext, 
 
     return breakpoints
       ? Object.entries(breakpoints)
-          .sort((a, b) => Number.parseInt(a[1].replace(/[a-z]+/gi, ""), 10) - Number.parseInt(b[1].replace(/[a-z]+/gi, ""), 10))
+          .sort((a, b) => Number.parseFloat(a[1]) - Number.parseFloat(b[1]))
           .map(([point, size]) => ({ point, size }))
       : undefined;
   };

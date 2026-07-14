@@ -152,6 +152,17 @@ it("rewrites @screen at-<largest> with only a min-width (no next breakpoint)", a
   expect(out).not.toContain("max-width");
 });
 
+it("supports hyphenated @screen names and sorts decimal breakpoint sizes", async () => {
+  const generator = await createGenerator<object>({ theme: { breakpoint: { "tablet-wide": "64.5rem", "tablet-narrow": "64.25rem" } } });
+  const code = new MagicString(".a{ @screen at-tablet-narrow { color: red; } }");
+
+  await transformDirectives(code, generator, {}, "test.css");
+  const out = code.toString();
+
+  expect(out).toContain("@media (min-width: 64.25rem) and (max-width: calc(64.5rem - 0.1px))");
+  expect(out).not.toContain("@screen");
+});
+
 it("throws on an unknown @screen breakpoint", async () => {
   const generator = await createGenerator({ presets: [presetStandard()] });
   const code = new MagicString(".a{ @screen nope { color: red; } }");

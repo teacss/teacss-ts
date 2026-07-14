@@ -127,6 +127,12 @@ Conditioned tokens become host-scoped sibling rules:
 The directives transformer also handles `@screen`, `theme("...")`, and
 `icon("...")` where supported by the integration.
 
+`@screen` resolves names from `theme.breakpoint`. Custom names may contain
+hyphens, so `@screen tablet-wide`, `@screen lt-tablet-wide`, and
+`@screen at-tablet-wide` are valid. The `at-` form uses the next numerically
+sorted breakpoint as its upper bound; keep breakpoint values in one comparable
+CSS unit.
+
 ## Compile-Class Transformer
 
 The standard preset includes a source transformer that can replace a trigger
