@@ -5975,10 +5975,9 @@ const rawW3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "CRD",
         "syntax": [
-          "text-emphasis",
           "text-emphasis:"
         ],
-        "note": "Supported because `text-emphasis` is a common CSS shorthand that authors use as one coherent typography and writing-system control, not as an accidental bundle of unrelated declarations. TeaCSS exposes a bare `text-emphasis` primitive with the `filled` default, plus bracket and CSS-variable forms for complete shorthand values; related longhands remain available when order or override control matters. It affects real text layout, international writing, or typographic polish, so Storybook can explain the CSS behavior with readable examples instead of hiding it behind a generic text helper. Its Candidate Recommendation status gives enough stability for default documentation while still leaving room for examples to clarify browser behavior."
+        "note": "Supported because `text-emphasis` is a common CSS shorthand that authors use as one coherent typography and writing-system control, not as an accidental bundle of unrelated declarations. TeaCSS requires an explicit value: direct style values pair with `--color-emphasis`, while bracket and CSS-variable forms accept a fully explicit shorthand; related longhands remain available when order or override control matters. It affects real text layout, international writing, or typographic polish, so Storybook can explain the CSS behavior with readable examples instead of hiding it behind a generic text helper. Its Candidate Recommendation status gives enough stability for default documentation while still leaving room for examples to clarify browser behavior."
       },
       {
         "property": "text-emphasis-color",

@@ -3993,14 +3993,16 @@ Group order:
 
 | 名称 | 结果 |
 |---|---|
-| `text-emphasis` | `text-emphasis:filled;` |
-| `text-emphasis:[filled_red]` | `text-emphasis:filled red;` |
-| `text-emphasis:$value` | `text-emphasis:var(--value);` |
+| `text-emphasis:none` | `text-emphasis:none var(--color-emphasis, #D9D9D9);` |
+| `text-emphasis:filled` | `text-emphasis:filled var(--color-emphasis, #D9D9D9);` |
+| `text-emphasis:open` | `text-emphasis:open var(--color-emphasis, #D9D9D9);` |
+| `text-emphasis:dot` | `text-emphasis:dot var(--color-emphasis, #D9D9D9);` |
+| `text-emphasis:circle` | `text-emphasis:circle var(--color-emphasis, #D9D9D9);` |
+| `text-emphasis:double-circle` | `text-emphasis:double-circle var(--color-emphasis, #D9D9D9);` |
+| `text-emphasis:triangle` | `text-emphasis:triangle var(--color-emphasis, #D9D9D9);` |
+| `text-emphasis:sesame` | `text-emphasis:sesame var(--color-emphasis, #D9D9D9);` |
 | `text-emphasis:inherit` | `text-emphasis:inherit;` |
-| `text-emphasis:initial` | `text-emphasis:initial;` |
-| `text-emphasis:revert` | `text-emphasis:revert;` |
-| `text-emphasis:revert-layer` | `text-emphasis:revert-layer;` |
-| `text-emphasis:unset` | `text-emphasis:unset;` |
+| … | Storybook 展示剩余 6 条生成示例 |
 
 ### text-emphasis-style
 
@@ -4065,7 +4067,7 @@ Group order:
 
 | 名称 | 结果 |
 |---|---|
-| `text-stroke` | `-webkit-text-stroke:1px;` |
+| `text-stroke:[1px_currentColor]` | `-webkit-text-stroke:1px currentColor;` |
 | `text-stroke:[2px_red]` | `-webkit-text-stroke:2px red;` |
 | `text-stroke:$value` | `-webkit-text-stroke:var(--value);` |
 | `text-stroke:inherit` | `-webkit-text-stroke:inherit;` |

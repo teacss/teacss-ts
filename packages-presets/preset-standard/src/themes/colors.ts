@@ -459,4 +459,5 @@ export const semanticColors = {
   background: "var(--color-gray-100)",
   foreground: "var(--color-gray-950)",
   border: "var(--color-gray-500)",
+  emphasis: "var(--color-gray-500)",
 } satisfies Theme["semanticColors"];

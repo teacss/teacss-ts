@@ -57,7 +57,7 @@ describe("decoration demos", () => {
     expect(emphasisSkipHtml.includes("text-emphasis-skip:[spaces_punctuation]")).toEqual(true);
   });
 
-  it("uses the bare text-emphasis default, complete shorthand forms, and full longhand prefixes", () => {
+  it("uses complete text-emphasis shorthand forms and full longhand prefixes", () => {
     const emphasisHtml = renderToStaticMarkup(<TextEmphasisDemo />);
     const emphasisExamples = coreExamples(emphasisHtml);
     const styleHtml = renderToStaticMarkup(<TextEmphasisStyleDemo />);
@@ -66,12 +66,13 @@ describe("decoration demos", () => {
     const skipHtml = renderToStaticMarkup(<TextEmphasisSkipDemo />);
     const allHtml = `${emphasisHtml}${styleHtml}${colorHtml}${positionHtml}${skipHtml}`;
 
-    expect(emphasisHtml.includes('lang="ja" class="text-emphasis ')).toEqual(true);
+    expect(emphasisHtml.includes('lang="ja" class="text-emphasis:filled ')).toEqual(true);
+    expect(emphasisHtml.includes('data-decorations-core-token="text-emphasis"')).toEqual(false);
     expect(emphasisExamples.includes("text-emphasis:[filled_red]")).toEqual(true);
     expect(emphasisExamples.includes("text-emphasis:$value")).toEqual(true);
     expect(emphasisHtml.includes("text-emphasis:inherit")).toEqual(true);
-    expect(emphasisHtml.includes("Applies the default filled emphasis marks")).toEqual(true);
-    expect((emphasisHtml.match(/Applies the default filled emphasis marks/g) ?? []).length).toEqual(2);
+    expect(emphasisHtml.includes("Applies the default filled emphasis marks using --color-emphasis")).toEqual(true);
+    expect((emphasisHtml.match(/Applies the default filled emphasis marks using --color-emphasis/g) ?? []).length).toEqual(2);
     expect(styleHtml.includes("text-emphasis-style:filled text-emphasis-color:red-500")).toEqual(true);
     expect(colorHtml.includes("text-emphasis-style:filled text-emphasis-color:red-500")).toEqual(true);
     expect(positionHtml.includes("text-emphasis-style:filled text-emphasis-color:red-500 text-emphasis-position:over")).toEqual(true);
@@ -79,15 +80,16 @@ describe("decoration demos", () => {
     expect(/[>"'\s]emphasis-(?:style|color|position|skip):/.test(allHtml)).toEqual(false);
   });
 
-  it("uses the bare text-stroke default and complete shorthand forms", () => {
+  it("uses only complete text-stroke shorthand forms", () => {
     const html = renderToStaticMarkup(<TextStrokeDemo />);
     const examples = coreExamples(html);
 
-    expect(html.includes('class="text-stroke font-size:[40px]')).toEqual(true);
+    expect(html.includes('class="text-stroke:[1px_currentColor] font-size:[40px]')).toEqual(true);
+    expect(html.includes('data-decorations-core-token="text-stroke"')).toEqual(false);
     expect(examples.includes("text-stroke:[2px_red]")).toEqual(true);
     expect(examples.includes("text-stroke:$value")).toEqual(true);
     expect(html.includes("text-stroke:inherit")).toEqual(true);
-    expect((html.match(/Applies the default 1px glyph outline using the current text color\./g) ?? []).length).toEqual(2);
+    expect((html.match(/Applies an explicit 1px glyph outline using the current text color\./g) ?? []).length).toEqual(1);
   });
 
   it("uses the fonts taxonomy for decorations core examples", () => {
@@ -112,10 +114,11 @@ describe("decoration demos", () => {
     expect(lineHtml.includes("Bare shorthands")).toEqual(false);
     expect(lineHtml.includes("Draws an underline decoration line.")).toEqual(true);
     expect(lineHtml.includes("The deprecated blink value may remain visually static because conforming browsers may ignore the blinking effect.")).toEqual(true);
-    expect(emphasisHtml.includes(">CSS keywords</h4>")).toEqual(false);
+    expect(emphasisHtml.includes(">CSS keywords</h4>")).toEqual(true);
     expect(emphasisHtml.includes(">Supported forms</h4>")).toEqual(true);
-    expect(emphasisHtml.indexOf(">Supported forms</h4>") < emphasisHtml.indexOf('data-decorations-core-token="text-emphasis"')).toEqual(true);
-    expect(strokeHtml.indexOf(">Supported forms</h4>") < strokeHtml.indexOf('data-decorations-core-token="text-stroke"')).toEqual(true);
+    expect(emphasisHtml.indexOf(">CSS keywords</h4>") < emphasisHtml.indexOf('data-decorations-core-token="text-emphasis:filled"')).toEqual(true);
+    expect(emphasisHtml.indexOf('data-decorations-core-token="text-emphasis:filled"') < emphasisHtml.indexOf(">Supported forms</h4>")).toEqual(true);
+    expect(strokeHtml.indexOf(">Supported forms</h4>") < strokeHtml.indexOf('data-decorations-core-token="text-stroke:[1px_currentColor]"')).toEqual(true);
   });
 
   it("keeps every authored decoration measurement in Core examples and Token reference", () => {

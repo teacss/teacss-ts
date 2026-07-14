@@ -12,7 +12,7 @@ const decorationsTable = tables.decorations as GeneratedVocabTable;
 // Generated Core examples apply these classes dynamically. Keep every CSS
 // keyword literal beside the decorations renderer so TeaCSS can discover it.
 const decorationsExampleSourceHint =
-  "decoration-line:underline decoration-line:overline decoration-line:strikeline decoration-line:blink decoration-line:spelling-error decoration-line:grammar-error decoration-line:none decoration-color:transparent decoration-color:current decoration-color:black decoration-color:white decoration-style:solid decoration-style:double decoration-style:dotted decoration-style:dashed decoration-style:wavy decoration-thickness:auto decoration-thickness:from-font decoration-skip-ink:auto decoration-skip-ink:none decoration-skip-ink:all decoration-skip-box:none decoration-skip-box:all decoration-skip-self:auto decoration-skip-self:skip-all decoration-skip-self:skip-underline decoration-skip-self:skip-overline decoration-skip-self:skip-line-through decoration-skip-self:no-skip decoration-skip-spaces:none decoration-skip-spaces:all decoration-skip-spaces:start decoration-skip-spaces:end underline-offset:auto underline-position:auto underline-position:under underline-position:left underline-position:right text-emphasis-style:none text-emphasis-style:filled text-emphasis-style:open text-emphasis-style:dot text-emphasis-style:circle text-emphasis-style:double-circle text-emphasis-style:triangle text-emphasis-style:sesame text-emphasis-color:transparent text-emphasis-color:current text-emphasis-color:black text-emphasis-color:white text-emphasis-position:over text-emphasis-position:under text-emphasis-skip:spaces text-emphasis-skip:punctuation text-emphasis-skip:symbols text-emphasis-skip:narrow text-stroke-width:0 text-stroke-width:1 text-stroke-width:2 text-stroke-width:3 text-stroke-width:4 text-stroke-width:5 text-stroke-width:6 text-stroke-width:7 text-stroke-width:8 text-stroke-width:9 text-stroke-color:transparent text-stroke-color:current text-stroke-color:black text-stroke-color:white";
+  "decoration-line:underline decoration-line:overline decoration-line:strikeline decoration-line:blink decoration-line:spelling-error decoration-line:grammar-error decoration-line:none decoration-color:transparent decoration-color:current decoration-color:black decoration-color:white decoration-style:solid decoration-style:double decoration-style:dotted decoration-style:dashed decoration-style:wavy decoration-thickness:auto decoration-thickness:from-font decoration-skip-ink:auto decoration-skip-ink:none decoration-skip-ink:all decoration-skip-box:none decoration-skip-box:all decoration-skip-self:auto decoration-skip-self:skip-all decoration-skip-self:skip-underline decoration-skip-self:skip-overline decoration-skip-self:skip-line-through decoration-skip-self:no-skip decoration-skip-spaces:none decoration-skip-spaces:all decoration-skip-spaces:start decoration-skip-spaces:end underline-offset:auto underline-position:auto underline-position:under underline-position:left underline-position:right text-emphasis:none text-emphasis:filled text-emphasis:open text-emphasis:dot text-emphasis:circle text-emphasis:double-circle text-emphasis:triangle text-emphasis:sesame text-emphasis-style:none text-emphasis-style:filled text-emphasis-style:open text-emphasis-style:dot text-emphasis-style:circle text-emphasis-style:double-circle text-emphasis-style:triangle text-emphasis-style:sesame text-emphasis-color:transparent text-emphasis-color:current text-emphasis-color:black text-emphasis-color:white text-emphasis-position:over text-emphasis-position:under text-emphasis-skip:spaces text-emphasis-skip:punctuation text-emphasis-skip:symbols text-emphasis-skip:narrow text-stroke-width:0 text-stroke-width:1 text-stroke-width:2 text-stroke-width:3 text-stroke-width:4 text-stroke-width:5 text-stroke-width:6 text-stroke-width:7 text-stroke-width:8 text-stroke-width:9 text-stroke-color:transparent text-stroke-color:current text-stroke-color:black text-stroke-color:white";
 
 function decorationGuidance(property: string, value: string): ReactNode {
   const supportedValue = supportedValueGuidance(property, value);
@@ -71,7 +71,7 @@ function decorationGuidance(property: string, value: string): ReactNode {
   }
   if (property === "text-emphasis-color") return colorGuidance("emphasis marks", value);
   if (property === "text-emphasis") {
-    if (value === "text-emphasis") return "Applies the default filled emphasis marks using the current text color.";
+    if (value === "filled") return "Applies the default filled emphasis marks using --color-emphasis.";
     return supportedValueGuidance("text-emphasis", value);
   }
   if (property === "text-stroke-width") {
@@ -80,7 +80,7 @@ function decorationGuidance(property: string, value: string): ReactNode {
   }
   if (property === "text-stroke-color") return colorGuidance("glyph outline", value);
   if (property === "text-stroke") {
-    if (value === "text-stroke") return "Applies the default 1px glyph outline using the current text color.";
+    if (value === "[1px_currentColor]") return "Applies an explicit 1px glyph outline using the current text color.";
     return supportedValueGuidance("text-stroke", value);
   }
 
@@ -440,13 +440,13 @@ export function TextEmphasisDemo() {
   return (
     <DecorationTextCanvas
       title="text-emphasis"
-      intro="Use the bare class for the project default, or pass a complete text-emphasis shorthand through brackets or a CSS variable."
+      intro="Choose a style value to pair it with the semantic emphasis color, or pass a complete text-emphasis shorthand through brackets or a CSS variable."
       property="text-emphasis"
-      label="text-emphasis"
-      note="Use the bare class for default filled marks, `:[…]` or `:$value` for a complete shorthand, and longhands when one component needs to cascade independently."
+      label="text-emphasis:"
+      note="Style values use `--color-emphasis`; use `:[…]` or `:$value` for a fully explicit shorthand, and longhands when one component needs to cascade independently."
     >
-      <DemoSection label="text-emphasis" note="Applies the default filled emphasis marks using the current text color.">
-        <p lang="ja" className={`text-emphasis ${textFrameClassName}`}>
+      <DemoSection label="text-emphasis:filled" note="Applies the default filled emphasis marks using --color-emphasis.">
+        <p lang="ja" className={`text-emphasis:filled ${textFrameClassName}`}>
           既定の強調表示
         </p>
       </DemoSection>
@@ -509,13 +509,13 @@ export function TextStrokeDemo() {
   return (
     <DecorationTextCanvas
       title="text-stroke"
-      intro="Use the bare class for the project default, or pass a complete text-stroke shorthand through brackets or a CSS variable. This non-standard utility emits the WebKit-prefixed `-webkit-text-stroke` property."
+      intro="Pass a complete text-stroke shorthand through brackets or a CSS variable. This non-standard utility emits the WebKit-prefixed `-webkit-text-stroke` property."
       property="text-stroke"
-      label="text-stroke"
-      note="Use the bare class for the default 1px current-color outline, `:[…]` or `:$value` for a complete shorthand, and longhands when width or color needs to cascade independently."
+      label="text-stroke:"
+      note="Use `:[…]` or `:$value` for a complete shorthand, and longhands when width or color needs to cascade independently."
     >
-      <DemoSection label="text-stroke" note="Applies the default 1px glyph outline using the current text color.">
-        <p className={`text-stroke font-size:[40px] font-weight:[800] ${textFrameClassName}`}>STROKE</p>
+      <DemoSection label="text-stroke:[1px_currentColor]" note="Applies an explicit 1px glyph outline using the current text color.">
+        <p className={`text-stroke:[1px_currentColor] font-size:[40px] font-weight:[800] ${textFrameClassName}`}>STROKE</p>
       </DemoSection>
       <DemoSection label="text-stroke:[2px_red]" note="Sets the complete stroke width and color explicitly in one bracket value.">
         <p className={`text-stroke:[2px_red] font-size:[40px] font-weight:[800] ${textFrameClassName}`}>BRACKET</p>

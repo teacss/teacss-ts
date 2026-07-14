@@ -12,6 +12,15 @@ async function generateOnDemandPreflight(tokens: string, theme?: object): Promis
 }
 
 describe("on-demand theme preflight", () => {
+  it("includes the default text-emphasis semantic color and its palette dependency", async () => {
+    const css = await generateOnDemandPreflight("text-emphasis:filled");
+    const root = css.match(/:where\(:root\)\{([^}]*)\}/)?.[1] ?? "";
+
+    expect(root.includes("--color-emphasis:var(--color-gray-500)")).toEqual(true);
+    expect(root.includes("--color-gray-500:oklch(88.4% 0 0)")).toEqual(true);
+    expect(root.includes("--color-gray-600:")).toEqual(false);
+  });
+
   it("emits only the theme variables referenced by filter and shadow utilities", async () => {
     const css = await generateOnDemandPreflight("blur:2x drop-shadow:2x shadow-color:red-800");
     const root = css.match(/:where\(:root\)\{([^}]*)\}/)?.[1] ?? "";

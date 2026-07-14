@@ -60,7 +60,7 @@ directly to `shadow-outline-*` or `inset-shadow-outline-*`.
 | layouts | `d:flex`, `d:none`, `box-sizing:border`, `float:left`, `z-index:10`, `anchor-name:--menu`, `position-anchor:--menu`, `position-vis:anchor-visible`, `position-try:flip-block` |
 | flexbox/grids/gutters | `flex-direction:row`, `flex:1`, `flex-basis:1/2`, `gap:4`, `gap-column:2`, `gap-row:4`, `rule-inset-junction:2`, `rule-row-inset-junction:[10%]`, `grid-columns:3`, `grid-area:[a]` |
 | alignments | `justify-content:center`, `align-items:center`, `place-self:end` |
-| fonts/typography/decorations/contents | `font-size:2x`, `line-height:2x`, `font-weight:bold`, `text-color:red-800`, `block-step`, `block-step:[24px_padding-box_start_nearest]`, `block-step-size:6`, `decoration-line:underline`, `decoration-line:strikeline`, `decoration-skip-ink:auto`, `underline-position:under`, `text-emphasis`, `text-emphasis:[filled_red]`, `text-emphasis-skip:spaces`, `text-stroke`, `text-stroke:[2px_red]`, `text-stroke-width:2`, `text-stroke-color:red-500`, `content:[attr(data-label)]` |
+| fonts/typography/decorations/contents | `font-size:2x`, `line-height:2x`, `font-weight:bold`, `text-color:red-800`, `block-step`, `block-step:[24px_padding-box_start_nearest]`, `block-step-size:6`, `decoration-line:underline`, `decoration-line:strikeline`, `decoration-skip-ink:auto`, `underline-position:under`, `text-emphasis:filled`, `text-emphasis:[filled_red]`, `text-emphasis-skip:spaces`, `text-stroke:[2px_red]`, `text-stroke-width:2`, `text-stroke-color:red-500`, `content:[attr(data-label)]` |
 | gradients | `bg-g:linear`, `border-g:conic`, `mask-g:radial`, `mask-g-radial`, `g-to:right`, `g-angle:45deg`, `g-pivot:center`, `g-in:oklab`, `g-1-color:teal-500`, `mask-g-linear-to:right`, `mask-g-radial-shape:circle`, `mask-g-conic-from:45deg` |
 | backgrounds/borders | `bg-color:red-500`, `bg-image:[url(/x.png)]`, `radius:2x`, `radius-ss:2x`, `corner-t:[12px_bevel]`, `corner-se:[12px_bevel]`, `border-s-width:2`, `border-color:red-500` |
 | shadows/graphics/svgs/filters/transforms | `shadow:3x`, `inset-shadow:2x`, `inset-shadow-outline-width:2`, `will-change:transform`, `fill-color:red-500`, `blur:2x`, `scale:110` |
@@ -82,13 +82,17 @@ longhands. They accept colors (and comma-separated color lists for
 browser-gated; use `fill-color:transparent` when a transparent color is the
 intended result.
 
-Bare `text-stroke` emits `-webkit-text-stroke: 1px`; its color follows
-`currentColor`. Use `text-stroke:[2px_red]` for a complete explicit shorthand,
-`text-stroke:$value` for a complete value stored in a CSS variable, and
-`text-stroke-width:` or `text-stroke-color:` when one component must cascade
-independently.
+There is no bare `text-stroke` utility. Use `text-stroke:[2px_red]` for a
+complete explicit shorthand, `text-stroke:$value` for a complete value stored
+in a CSS variable, and `text-stroke-width:` or `text-stroke-color:` when one
+component must cascade independently.
 
-Bare `text-emphasis` emits `text-emphasis: filled`. Use
+There is no bare `text-emphasis` utility. A direct style such as
+`text-emphasis:filled` emits
+`text-emphasis: filled var(--color-emphasis, #D9D9D9)`. The default
+`--color-emphasis` semantic role points to `--color-gray-500`; override
+`theme.semanticColors.emphasis` to change it, or set it to `currentColor` to
+retain inherited text color. Use
 `text-emphasis:[filled_red]` for a complete explicit shorthand,
 `text-emphasis:$value` for a complete value stored in a CSS variable, and the
 `text-emphasis-*:` longhands when one component must cascade independently.
@@ -106,7 +110,7 @@ block-step:[24px_padding-box_start_nearest]  -> block-step: 24px padding-box sta
 block-step:$value                            -> block-step: var(--value)
 ```
 
-For all three complete shorthands, direct component values such as
+For text stroke and block step, direct component values such as
 `text-stroke:2px` or `block-step:6` remain intentionally unsupported. Put the
 complete CSS grammar in `[…]` or `$value`, or use the matching longhand.
 
@@ -178,7 +182,7 @@ Edge indexes are only `1` and `9`. Directions are the physical single edges `t/r
   `100`, `150`, `200`, `300`, `400`, `500`, `600`, `700`, `800`, `850`,
   `900`, `950`.
 - `theme.semanticColors` defines role variables such as `--color-background`,
-  `--color-foreground`, and `--color-border`.
+  `--color-foreground`, `--color-border`, and `--color-emphasis`.
 - `@custom --color-brand-500` registers a palette value; `@custom
   --color-border` registers a semantic color role. Avoid semantic roles ending
   in numeric palette steps.

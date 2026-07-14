@@ -203,7 +203,7 @@ describe("W3C completed planned property coverage", () => {
 
   it("records decoration aliases and the full text-emphasis utility family", () => {
     expect(row("css-text-decor-3", "text-underline-position")?.syntax).toEqual(["underline-position:"]);
-    expect(row("css-text-decor-3", "text-emphasis")?.syntax).toEqual(["text-emphasis", "text-emphasis:"]);
+    expect(row("css-text-decor-3", "text-emphasis")?.syntax).toEqual(["text-emphasis:"]);
     expect(row("css-text-decor-3", "text-emphasis-color")?.syntax).toEqual(["text-emphasis-color:"]);
     expect(row("css-text-decor-3", "text-emphasis-position")?.syntax).toEqual(["text-emphasis-position:"]);
     expect(row("css-text-decor-3", "text-emphasis-style")?.syntax).toEqual(["text-emphasis-style:"]);

@@ -85,6 +85,12 @@ The bare `filter` and `backdrop-filter` utilities are removed without compatibil
 
 The SVG marker presentation utilities use the standard CSS property spellings: `marker-start:`, `marker-mid:`, and `marker-end:`. The former `svg-marker-start:`, `svg-marker-mid:`, and `svg-marker-end:` spellings are removed without compatibility aliases. The three exact property prefixes take precedence over the dash-separated `marker-` pseudo-element variant form, while the existing `marker:…` pseudo-element variant remains available.
 
+#### Explicit Text Emphasis and Text Stroke Shorthands
+
+The bare `text-emphasis` and `text-stroke` utilities are removed without compatibility aliases because their omitted value boundary made them less predictable than explicit complete shorthand forms. A direct emphasis style such as `text-emphasis:filled` emits `text-emphasis: filled var(--color-emphasis, #D9D9D9)`: its mark shape remains writing-mode aware, while its color is explicit and themeable through the default `emphasis` semantic color role, which points to `--color-gray-500`. Projects that require inherited text color can set `theme.semanticColors.emphasis` to `currentColor`.
+
+Fully explicit emphasis values continue to use `text-emphasis:[…]` or `text-emphasis:$value`. Complete stroke values continue to use `text-stroke:[…]` or `text-stroke:$value`; direct stroke component values remain unavailable. Focused `text-emphasis-*:` and `text-stroke-*:` longhands remain unchanged.
+
 #### Accepted Whitelist Items: `white-space:`, `vertical-align:`, and `text-wrap:`
 
 `white-space:`, `vertical-align:`, and `text-wrap:` remain permanent shorthand surfaces rather than temporary compatibility exceptions. Each expresses a conventional whole text-layout intent, maps directly to the same-named CSS declaration, and has a complete value visible in the token. Complete bracket values, full-shorthand variables, and global keywords remain available, while the corresponding focused longhands remain available for independent composition and overrides.

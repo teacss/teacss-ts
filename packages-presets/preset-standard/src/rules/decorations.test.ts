@@ -1,5 +1,5 @@
 import { describe } from "bun:test";
-import { assertMerge, assertPrimitives, assertRule, assertUtilities } from "../../tests/testers";
+import { assertMerge, assertPrimitives, assertRule } from "../../tests/testers";
 
 describe("text-align (text-align)", () => {
   assertRule("text-align:left", ".text-align\\:left{text-align:left;}");
@@ -234,9 +234,8 @@ describe("text-underline-offset (text-underline-offset / underline-offset)", () 
   assertRule("text-underline-offset:auto", "");
 });
 
-describe("text-stroke (bare shorthand + -webkit longhands)", () => {
-  assertPrimitives("text-stroke", ".text-stroke{-webkit-text-stroke:1px;}");
-  assertUtilities("text-stroke", "");
+describe("text-stroke (complete shorthand + -webkit longhands)", () => {
+  assertPrimitives("text-stroke", "");
   assertRule("text-stroke:0", "");
   assertRule("text-stroke:2", "");
   assertRule("text-stroke:2px", "");
@@ -257,10 +256,6 @@ describe("text-stroke (bare shorthand + -webkit longhands)", () => {
   assertRule("text-stroke-color:[#abc]", ".text-stroke-color\\:\\[\\#abc\\]{-webkit-text-stroke-color:#abc;}");
   assertRule("text-stroke-color:inherit", ".text-stroke-color\\:inherit{-webkit-text-stroke-color:inherit;}");
 
-  assertMerge(["text-stroke", "text-stroke-width:4"], "text-stroke text-stroke-width:4");
-  assertMerge(["text-stroke-width:4", "text-stroke"], "text-stroke-width:4 text-stroke");
-  assertMerge(["text-stroke", "text-stroke-color:red-800"], "text-stroke text-stroke-color:red-800");
-  assertMerge(["text-stroke-color:red-800", "text-stroke"], "text-stroke-color:red-800 text-stroke");
   assertMerge(["text-stroke:[2px_red]", "text-stroke-width:4"], "text-stroke:[2px_red] text-stroke-width:4");
   assertMerge(["text-stroke-width:4", "text-stroke:[2px_red]"], "text-stroke:[2px_red]");
   assertMerge(["text-stroke:[2px_red]!", "text-stroke-color:red-800"], "text-stroke:[2px_red]!");
@@ -282,9 +277,10 @@ describe("text-align-last", () => {
   assertRule("text-align-last:foo", "");
 });
 
-describe("text-emphasis (bare shorthand + longhands)", () => {
-  assertPrimitives("text-emphasis", ".text-emphasis{text-emphasis:filled;}");
-  assertUtilities("text-emphasis", "");
+describe("text-emphasis (complete shorthand + longhands)", () => {
+  assertPrimitives("text-emphasis", "");
+  assertRule("text-emphasis:filled", ".text-emphasis\\:filled{text-emphasis:filled var(--color-emphasis, #D9D9D9);}");
+  assertRule("text-emphasis:sesame", ".text-emphasis\\:sesame{text-emphasis:sesame var(--color-emphasis, #D9D9D9);}");
   assertRule("text-emphasis-style:filled", ".text-emphasis-style\\:filled{text-emphasis-style:filled;}");
   assertRule("text-emphasis-style:sesame", ".text-emphasis-style\\:sesame{text-emphasis-style:sesame;}");
   assertRule("text-emphasis-style:[filled_dot]", ".text-emphasis-style\\:\\[filled_dot\\]{text-emphasis-style:filled dot;}");
@@ -292,7 +288,7 @@ describe("text-emphasis (bare shorthand + longhands)", () => {
   assertRule("text-emphasis-color:red-500", ".text-emphasis-color\\:red-500{text-emphasis-color:var(--color-red-500);}");
   assertRule("text-emphasis-position:over", ".text-emphasis-position\\:over{text-emphasis-position:over;}");
   assertRule("text-emphasis-position:[over_right]", ".text-emphasis-position\\:\\[over_right\\]{text-emphasis-position:over right;}");
-  assertRule("text-emphasis:none", "");
+  assertRule("text-emphasis:none", ".text-emphasis\\:none{text-emphasis:none var(--color-emphasis, #D9D9D9);}");
   assertRule("text-emphasis:[filled_red]", ".text-emphasis\\:\\[filled_red\\]{text-emphasis:filled red;}");
   assertRule("text-emphasis:$value", ".text-emphasis\\:\\$value{text-emphasis:var(--value);}");
   assertRule("text-emphasis:inherit", ".text-emphasis\\:inherit{text-emphasis:inherit;}");
@@ -301,17 +297,17 @@ describe("text-emphasis (bare shorthand + longhands)", () => {
   assertRule("emphasis-color:red-500", "");
   assertRule("emphasis-position:over", "");
 
-  assertMerge(["text-emphasis", "text-emphasis-style:dot"], "text-emphasis text-emphasis-style:dot");
-  assertMerge(["text-emphasis-style:dot", "text-emphasis"], "text-emphasis-style:dot text-emphasis");
-  assertMerge(["text-emphasis", "text-emphasis-color:red-800"], "text-emphasis text-emphasis-color:red-800");
-  assertMerge(["text-emphasis-color:red-800", "text-emphasis"], "text-emphasis-color:red-800 text-emphasis");
+  assertMerge(["text-emphasis:filled", "text-emphasis-style:dot"], "text-emphasis:filled text-emphasis-style:dot");
+  assertMerge(["text-emphasis-style:dot", "text-emphasis:filled"], "text-emphasis:filled");
+  assertMerge(["text-emphasis:filled", "text-emphasis-color:red-800"], "text-emphasis:filled text-emphasis-color:red-800");
+  assertMerge(["text-emphasis-color:red-800", "text-emphasis:filled"], "text-emphasis:filled");
   assertMerge(["text-emphasis:[filled_red]", "text-emphasis-style:dot"], "text-emphasis:[filled_red] text-emphasis-style:dot");
   assertMerge(["text-emphasis-style:dot", "text-emphasis:[filled_red]"], "text-emphasis:[filled_red]");
   assertMerge(["text-emphasis:[filled_red]!", "text-emphasis-color:red-800"], "text-emphasis:[filled_red]!");
   assertMerge(["text-emphasis-color:red-800@hover", "text-emphasis:[filled_red]@hover"], "text-emphasis:[filled_red]@hover");
   assertMerge(["text-emphasis-style:dot", "text-emphasis-style:sesame"], "text-emphasis-style:sesame");
   assertMerge(["text-emphasis-color:red-500", "text-emphasis-color:blue-800"], "text-emphasis-color:blue-800");
-  assertMerge(["text-emphasis", "text-emphasis-position:over"], "text-emphasis text-emphasis-position:over");
+  assertMerge(["text-emphasis:filled", "text-emphasis-position:over"], "text-emphasis:filled text-emphasis-position:over");
   assertMerge(["text-emphasis-style:dot!", "text-emphasis-style:sesame"], "text-emphasis-style:dot!");
   assertMerge(["text-emphasis-style:dot@hover", "text-emphasis-style:sesame"], "text-emphasis-style:dot@hover text-emphasis-style:sesame");
   assertMerge(["text-emphasis-style:dot@hover", "text-emphasis-style:sesame@hover"], "text-emphasis-style:sesame@hover");

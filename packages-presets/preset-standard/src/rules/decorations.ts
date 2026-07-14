@@ -1,8 +1,7 @@
 import type { DynamicRule, Rule, RuleMeta } from "@teacss/core";
 import * as constants from "../constants";
-import { colorHandler, h, makeShorthandRules, makeStaticRules } from "../helpers";
+import { colorHandler, h, makeStaticRules } from "../helpers";
 import { isCssLengthPercentageValue, isCssLengthValue, isNegativeNumericLiteral, splitTopLevelWhitespace } from "../helpers/css-value-syntax";
-import * as primitives from "../primitives";
 import type { Theme } from "../types";
 
 const textColor = colorHandler("color");
@@ -33,9 +32,6 @@ function globalValueRule(matcher: RegExp, property: string, autocomplete: NonNul
 }
 
 export const decorations: Rule<Theme>[] = [
-  ...makeShorthandRules("text-emphasis", primitives.textEmphasisValue),
-  ...makeShorthandRules("text-stroke", primitives.textStrokeValue, { property: "-webkit-text-stroke" }),
-
   // ── text-* longhands — each maps 1:1 to its property (no `text:` overload, v00.01) ──────────────
   // text-align: `text-align:` (the full prefix takes enums + globals/arbitrary).
   ...makeStaticRules("text-align", constants.textAlignValues),
@@ -75,9 +71,12 @@ export const decorations: Rule<Theme>[] = [
   // text-decoration-skip-ink: `decoration-skip-ink:` — `auto | none | all`; `[…]`/`$var`/globals via fallback.
   ...makeStaticRules("decoration-skip-ink", constants.textDecorationSkipInkValues, { property: "text-decoration-skip-ink" }),
 
-  // ── text-emphasis longhands ───────────────────────────────────────────────────
-  // The bare `text-emphasis` primitive enables the writing-mode-aware default;
-  // focused longhands use their full CSS property names.
+  // ── text-emphasis shorthand values and longhands ───────────────────────────────
+  // Direct style values form a complete shorthand with the theme's semantic
+  // emphasis color. Focused longhands use their full CSS property names.
+  ...makeStaticRules("text-emphasis", constants.textEmphasisStyleValues, {
+    valueMap: (value) => (h.global(value) == null ? `${value} var(--color-emphasis, #D9D9D9)` : value),
+  }),
   // style keywords static; combos (`filled dot`) / strings via `[…]`. color reuses colorHandler.
   ...makeStaticRules("text-emphasis-style", constants.textEmphasisStyleValues),
   // position: `over | under` (combos like `over right` via `[…]`).
@@ -113,8 +112,8 @@ export const decorations: Rule<Theme>[] = [
   globalValueRule(/^decoration-skip-ink:(.+)$/, "text-decoration-skip-ink", ["decoration-skip-ink:(auto|none|all)"]),
 
   // ── text-emphasis shorthand and longhands ────────────────────────────────
-  // Complete shorthand values use `[…]`/`$var`; focused longhands remain available
-  // when one component needs to cascade independently.
+  // Fully explicit shorthand values use `[…]`/`$var`; focused longhands remain
+  // available when one component needs to cascade independently.
   globalValueRule(/^text-emphasis:(.+)$/, "text-emphasis", "text-emphasis:[]"),
   globalValueRule(/^text-emphasis-style:(.+)$/, "text-emphasis-style", "text-emphasis-style:[]"),
   [/^text-emphasis-color:(.+)$/, colorHandler("text-emphasis-color"), { autocomplete: "text-emphasis-color:$colors" }],
@@ -122,8 +121,8 @@ export const decorations: Rule<Theme>[] = [
   globalValueRule(/^text-emphasis-skip:(.+)$/, "text-emphasis-skip", ["text-emphasis-skip:(spaces|punctuation|symbols|narrow)", "text-emphasis-skip:[]"]),
 
   // ── text-stroke shorthand and longhands (non-standard `-webkit-*`) ─────────
-  // The bare `text-stroke` primitive enables a 1px current-color glyph outline;
-  // complete shorthand values use `[…]`/`$var`; focused longhands remain available for width and color overrides.
+  // Complete shorthand values use `[…]`/`$var`; focused longhands remain
+  // available for width and color overrides.
   globalValueRule(/^text-stroke:(.+)$/, "-webkit-text-stroke", "text-stroke:[]"),
   [/^text-stroke-width:(.+)$/, ([, s]) => ({ "-webkit-text-stroke-width": resolveTextStrokeWidth(s) }), { autocomplete: "text-stroke-width:<num>" }],
   [/^text-stroke-color:(.+)$/, colorHandler("-webkit-text-stroke-color"), { autocomplete: "text-stroke-color:$colors" }],
