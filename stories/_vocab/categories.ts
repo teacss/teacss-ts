@@ -757,7 +757,6 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "touch-action", prefixes: ["touch-action"], values: [...c.touchActionValues, "[pan-x_pinch-zoom]", "$touchAction"] },
     { property: "resize", prefixes: ["resize"], values: [...c.resizeValues, "[block]", "$resize"] },
     { property: "interactivity", prefixes: ["interactivity"], values: [...c.interactivityValues, "[inert]", "$interactivity"] },
-    { property: "interest-delay", prefixes: ["interest-delay"], values: ["normal", "100", "200", "[120ms_400ms]", "$interestDelay", ...c.globalKeywords] },
     { property: "interest-delay-start", prefixes: ["interest-delay-start"], values: ["normal", "100", "200", "[0.4s]", "$interestDelayStart", ...c.globalKeywords] },
     { property: "interest-delay-end", prefixes: ["interest-delay-end"], values: ["normal", "100", "200", "[0.4s]", "$interestDelayEnd", ...c.globalKeywords] },
     { property: "window-drag", prefixes: ["window-drag"], values: [...c.windowDragValues, "[move]", "$windowDrag"] },

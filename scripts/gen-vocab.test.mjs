@@ -181,8 +181,9 @@ describe("gen-vocab script", () => {
     expect(tables.transforms.skew.find((row) => row.class === "skew:[12deg_6deg]")?.css).toEqual("--T-skew:skew(12deg, 6deg);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew,) var(--T-skew-x,) var(--T-skew-y,);");
     expect(tables.adjustments.cursor.some((row) => row.class === "cursor:[url(cursor.svg)_4_12,_pointer]")).toEqual(true);
     expect(tables.adjustments.cursor.some((row) => row.class === "cursor:$cursor")).toEqual(true);
-    expect(tables.adjustments["interest-delay"].some((row) => row.class === "interest-delay:$interestDelay")).toEqual(true);
-    expect(tables.adjustments["interest-delay"].some((row) => row.class === "interest-delay:inherit")).toEqual(true);
+    expect(Object.hasOwn(tables.adjustments, "interest-delay")).toEqual(false);
+    expect(tables.adjustments["interest-delay-start"].some((row) => row.class === "interest-delay-start:$interestDelayStart")).toEqual(true);
+    expect(tables.adjustments["interest-delay-end"].some((row) => row.class === "interest-delay-end:inherit")).toEqual(true);
   });
 
   it("distinguishes empty CSS from declarations that exceed the size limit", () => {

@@ -152,9 +152,9 @@ describe("W3C mask-border coverage", () => {
     expect(masking?.supported).toEqual(12);
     expect(masking?.planned).toEqual(0);
     expect(masking?.unsupported).toEqual(8);
-    expect(w3cPropertyCoverageSummary.supported).toEqual(588);
+    expect(w3cPropertyCoverageSummary.supported).toEqual(587);
     expect(w3cPropertyCoverageSummary.planned).toEqual(0);
-    expect(w3cPropertyCoverageSummary.unsupported).toEqual(135);
+    expect(w3cPropertyCoverageSummary.unsupported).toEqual(136);
   });
 });
 
@@ -286,9 +286,9 @@ describe("W3C coverage statistics", () => {
       groups: 84,
       pending: 0,
       planned: 0,
-      supported: 588,
+      supported: 587,
       total: 723,
-      unsupported: 135,
+      unsupported: 136,
     });
     expect(w3cPropertyCoverageGroups.reduce((sum, group) => sum + group.supported, 0)).toEqual(w3cPropertyCoverageSummary.supported);
     expect(w3cPropertyCoverageGroups.reduce((sum, group) => sum + group.planned, 0)).toEqual(w3cPropertyCoverageSummary.planned);
@@ -313,6 +313,7 @@ describe("W3C properties without current Chromium support", () => {
     expect(row("css-fonts-4", "font-synthesis-position")?.teacss).toEqual("unsupported");
     expect(row("css-fonts-4", "font-width")?.teacss).toEqual("unsupported");
     expect(row("css-grid-3", "flow-tolerance")?.teacss).toEqual("unsupported");
+    expect(row("css-ui-4", "interest-delay")?.teacss).toEqual("unsupported");
     expect(row("css-overflow-4", "block-ellipsis")?.teacss).toEqual("unsupported");
     expect(row("css-overflow-4", "continue")?.teacss).toEqual("unsupported");
     expect(row("css-overflow-4", "max-lines")?.teacss).toEqual("unsupported");
@@ -325,6 +326,8 @@ describe("W3C properties without current Chromium support", () => {
     expect(row("css-fonts-4", "font-synthesis-position")?.syntax).toEqual([]);
     expect(row("css-fonts-4", "font-width")?.syntax).toEqual([]);
     expect(row("css-grid-3", "flow-tolerance")?.syntax).toEqual([]);
+    expect(row("css-ui-4", "interest-delay")?.syntax).toEqual([]);
+    expect(row("css-ui-4", "interest-delay")?.note.includes("`interest-delay-start:` and `interest-delay-end:`")).toEqual(true);
     expect(row("css-overflow-4", "block-ellipsis")?.syntax).toEqual([]);
     expect(row("css-overflow-4", "continue")?.syntax).toEqual([]);
     expect(row("css-overflow-4", "max-lines")?.syntax).toEqual([]);

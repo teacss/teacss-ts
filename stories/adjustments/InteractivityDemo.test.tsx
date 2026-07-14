@@ -2,7 +2,7 @@ import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
 import { ForcedColorAdjustDemo } from "../navigations/A11yDemo";
 import * as adjustmentStories from "./adjustments.stories";
-import { AppearanceDemo, CaretAnimationDemo, CaretShapeDemo, CursorDemo, FieldSizingDemo, InteractivityControlDemo, InterestDelayDemo, InterestDelayEndDemo, InterestDelayStartDemo, PointerEventsDemo, PrintColorAdjustDemo, ResizeDemo, TouchActionDemo, UserSelectDemo, WindowDragDemo } from "./InteractivityAuthoredDemo";
+import { AppearanceDemo, CaretAnimationDemo, CaretShapeDemo, CursorDemo, FieldSizingDemo, InteractivityControlDemo, InterestDelayEndDemo, InterestDelayStartDemo, PointerEventsDemo, PrintColorAdjustDemo, ResizeDemo, TouchActionDemo, UserSelectDemo, WindowDragDemo } from "./InteractivityAuthoredDemo";
 import * as interactivityModule from "./InteractivityDemo";
 import { AccentColorDemo, adjustmentsTable, CaretColorDemo, ColorSchemeDemo, interactivityGuidance } from "./InteractivityDemo";
 
@@ -77,16 +77,15 @@ describe("AccentColorDemo", () => {
     expect(colorHtml.includes('data-support="browser-gated"')).toEqual(true);
   });
 
-  it("renders interest delays on actual interest invokers and popovers", () => {
-    const html = renderToStaticMarkup(<InterestDelayDemo />) + renderToStaticMarkup(<InterestDelayStartDemo />) + renderToStaticMarkup(<InterestDelayEndDemo />);
+  it("renders interest-delay longhands on actual interest invokers and popovers", () => {
+    const html = renderToStaticMarkup(<InterestDelayStartDemo />) + renderToStaticMarkup(<InterestDelayEndDemo />);
 
-    expect(html.includes('interestfor="interest-delay-normal-preview"')).toEqual(true);
     expect(html.includes('interestfor="interest-delay-start-quick-preview"')).toEqual(true);
     expect(html.includes('interestfor="interest-delay-end-delayed-preview"')).toEqual(true);
-    expect(html.includes('id="interest-delay-normal-preview"')).toEqual(true);
     expect(html.includes('id="interest-delay-start-quick-preview"')).toEqual(true);
     expect(html.includes('id="interest-delay-end-delayed-preview"')).toEqual(true);
-    expect(html.match(/popover="hint"/g)?.length).toEqual(7);
+    expect(html.match(/popover="hint"/g)?.length).toEqual(4);
+    expect(html.includes("interest-delay:")).toEqual(false);
     expect(html.includes("interestTargetElement")).toEqual(true);
     expect(html.includes('CSS.supports("interest-delay"')).toEqual(false);
   });
@@ -145,7 +144,6 @@ describe("AccentColorDemo", () => {
       renderToStaticMarkup(<TouchActionDemo />) +
       renderToStaticMarkup(<ResizeDemo />) +
       renderToStaticMarkup(<InteractivityControlDemo />) +
-      renderToStaticMarkup(<InterestDelayDemo />) +
       renderToStaticMarkup(<InterestDelayStartDemo />) +
       renderToStaticMarkup(<InterestDelayEndDemo />) +
       renderToStaticMarkup(<WindowDragDemo />) +

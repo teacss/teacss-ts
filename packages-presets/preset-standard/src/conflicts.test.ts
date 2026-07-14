@@ -248,7 +248,6 @@ function overlapProbe(prefix: string): string {
     "view-timeline-axis": "view-timeline-axis:block",
     "caret-animation": "caret-animation:auto",
     interactivity: "interactivity:auto",
-    "interest-delay": "interest-delay:100",
     "interest-delay-start": "interest-delay-start:100",
     "interest-delay-end": "interest-delay-end:100",
     "nav-up": "nav-up:auto",

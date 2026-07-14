@@ -6482,12 +6482,10 @@ const rawW3cPropertyCoverageGroups = [
       {
         "property": "interest-delay",
         "url": "https://www.w3.org/TR/css-ui-4/#propdef-interest-delay",
-        "teacss": "supported",
+        "teacss": "unsupported",
         "w3cStatus": "WD",
-        "syntax": [
-          "interest-delay:"
-        ],
-        "note": "Supported because `interest-delay` is a focused user-interface adjustment with an implemented TeaCSS rule, not just a name copied from the W3C index. TeaCSS keeps the W3C spelling as `interest-delay:`, so the class reads like the emitted declaration and remains easy for both users and models to predict. It affects input, browser chrome, or interaction affordances directly, so a focused token is clearer than burying the behavior inside a component-specific recipe. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "syntax": [],
+        "note": "Not provided because TeaCSS keeps opening and closing timing explicit through `interest-delay-start:` and `interest-delay-end:`. Omitting the shorthand prevents one utility from resetting both timing components and keeps override behavior predictable."
       },
       {
         "property": "interest-delay-end",

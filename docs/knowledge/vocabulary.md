@@ -6302,21 +6302,6 @@ Group order:
 | `interactivity:[inert]` | `interactivity:inert;` |
 | `interactivity:$interactivity` | `interactivity:var(--interactivity);` |
 
-### interest-delay
-
-| 名称 | 结果 |
-|---|---|
-| `interest-delay:normal` | `interest-delay:normal;` |
-| `interest-delay:100` | `interest-delay:100ms;` |
-| `interest-delay:200` | `interest-delay:200ms;` |
-| `interest-delay:[120ms_400ms]` | `interest-delay:120ms 400ms;` |
-| `interest-delay:$interestDelay` | `interest-delay:var(--interestDelay);` |
-| `interest-delay:inherit` | `interest-delay:inherit;` |
-| `interest-delay:initial` | `interest-delay:initial;` |
-| `interest-delay:revert` | `interest-delay:revert;` |
-| `interest-delay:revert-layer` | `interest-delay:revert-layer;` |
-| … | Storybook 展示剩余 1 条生成示例 |
-
 ### interest-delay-start
 
 | 名称 | 结果 |

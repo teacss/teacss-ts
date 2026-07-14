@@ -73,14 +73,13 @@ function resolveTouchAction(value: string): string | undefined {
   return valid ? candidate : undefined;
 }
 
-function resolveInterestDelay(value: string, shorthand: boolean): string | number | undefined {
+function resolveInterestDelay(value: string): string | number | undefined {
   const indirect = h.cssvar(value) ?? h.global(value);
   if (indirect != null) return indirect;
   const arbitrary = h.bracket(value);
   if (arbitrary != null) {
     const components = splitTopLevelWhitespace(arbitrary);
-    const expected = shorthand ? components.length >= 1 && components.length <= 2 : components.length === 1;
-    return expected && components.every((component) => component === "normal" || isCssTimeValue(component)) ? arbitrary : undefined;
+    return components.length === 1 && components.every((component) => component === "normal" || isCssTimeValue(component)) ? arbitrary : undefined;
   }
   return value === "normal" ? value : h.time(value);
 }
@@ -138,9 +137,8 @@ export const adjustments: Rule<Theme>[] = [
   [/^user-select:(.+)$/, ([, v]) => ({ "user-select": resolveKeyword(v, userSelectValues) }), { autocomplete: "user-select:[]" }],
   [/^caret-animation:(.+)$/, ([, v]) => ({ "caret-animation": resolveKeyword(v, caretAnimationValues) }), { autocomplete: "caret-animation:[]" }],
   [/^interactivity:(.+)$/, ([, v]) => ({ interactivity: resolveKeyword(v, interactivityValues) }), { autocomplete: "interactivity:[]" }],
-  [/^interest-delay:(.+)$/, ([, v]) => ({ "interest-delay": resolveInterestDelay(v, true) }), { autocomplete: ["interest-delay:<ms>", "interest-delay:normal", "interest-delay:[]"] }],
-  [/^interest-delay-start:(.+)$/, ([, v]) => ({ "interest-delay-start": resolveInterestDelay(v, false) }), { autocomplete: ["interest-delay-start:<ms>", "interest-delay-start:normal"] }],
-  [/^interest-delay-end:(.+)$/, ([, v]) => ({ "interest-delay-end": resolveInterestDelay(v, false) }), { autocomplete: ["interest-delay-end:<ms>", "interest-delay-end:normal"] }],
+  [/^interest-delay-start:(.+)$/, ([, v]) => ({ "interest-delay-start": resolveInterestDelay(v) }), { autocomplete: ["interest-delay-start:<ms>", "interest-delay-start:normal"] }],
+  [/^interest-delay-end:(.+)$/, ([, v]) => ({ "interest-delay-end": resolveInterestDelay(v) }), { autocomplete: ["interest-delay-end:<ms>", "interest-delay-end:normal"] }],
   [/^window-drag:(.+)$/, ([, v]) => ({ "window-drag": resolveKeyword(v, windowDragValues) }), { autocomplete: "window-drag:[]" }],
   [/^forced-color-adjust:(.+)$/, ([, v]) => ({ "forced-color-adjust": resolveKeyword(v, forcedColorAdjustValues) }), { autocomplete: "forced-color-adjust:[]" }],
   [/^accent-color:([^-].*)$/, validatedColorHandler("accent-color"), { autocomplete: ["accent-color:$colors", "accent-color:auto"] }],

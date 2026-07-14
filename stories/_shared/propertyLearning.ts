@@ -111,7 +111,6 @@ const directIntros: Record<string, string> = {
   "image-resolution": "Overrides the preferred pixel density used to size raster images.",
   interactivity: "Controls whether an element and its subtree participate in user interaction.",
   "interpolate-size": "Controls whether intrinsic size keywords can participate in CSS interpolation and transitions.",
-  "interest-delay": "Sets the delay before showing and hiding interest-triggered UI such as hover-triggered popovers.",
   "interest-delay-start": "Sets the delay before interest-triggered UI opens.",
   "interest-delay-end": "Sets the delay before interest-triggered UI closes.",
   "item-cross": "Draft track-oriented control for whether generic layout items wrap and which cross-axis direction they use.",

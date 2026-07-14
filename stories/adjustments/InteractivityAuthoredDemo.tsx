@@ -317,23 +317,6 @@ export function InteractivityControlDemo() {
   );
 }
 
-export function InterestDelayDemo() {
-  return (
-    <AuthoredInteractivityCanvas title="interest-delay" intro="Sets the delay before interest-triggered UI opens and closes.">
-      <DemoSection label="interest-delay:normal" note="Uses the browser's normal hover or interest timing.">
-        <InterestInvoker className="interest-delay:normal" detail="Default open and close timing." label="normal preview" targetId="interest-delay-normal-preview" />
-      </DemoSection>
-      <DemoSection label="interest-delay:100" note="Uses the same short delay for both showing and hiding interest UI.">
-        <InterestInvoker className="interest-delay:100" detail="100ms open and close delay." label="quick preview" targetId="interest-delay-quick-preview" />
-      </DemoSection>
-      <DemoSection label="interest-delay:[120ms_400ms]" note="Sets asymmetric timing for fast open and calmer close behavior.">
-        <InterestInvoker className="interest-delay:[120ms_400ms]" detail="120ms open and 400ms close delay." label="asymmetric preview" targetId="interest-delay-asymmetric-preview" />
-        <InterestInvokerSupportNote />
-      </DemoSection>
-    </AuthoredInteractivityCanvas>
-  );
-}
-
 export function InterestDelayStartDemo() {
   return (
     <AuthoredInteractivityCanvas title="interest-delay-start" intro="Sets the opening delay for interest-triggered UI.">

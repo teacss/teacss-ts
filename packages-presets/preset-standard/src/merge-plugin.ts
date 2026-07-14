@@ -1010,13 +1010,12 @@ function isClearlyInvalidTouchAction(value: string): boolean {
   return components.length === 0 || components.some((component) => !horizontal.has(component) && !vertical.has(component) && component !== "pinch-zoom") || horizontalCount > 1 || verticalCount > 1 || new Set(components).size !== components.length;
 }
 
-function isClearlyInvalidInterestDelay(value: string, shorthand: boolean): boolean {
+function isClearlyInvalidInterestDelay(value: string): boolean {
   if (globalKeywords.has(value) || isCssVariableToken(value)) return false;
   const arbitrary = decodeArbitraryValue(value);
   if (arbitrary == null) return value !== "normal" && !cssNumberRe.test(value) && !isCssTimeValue(value);
   const components = splitTopLevelWhitespace(arbitrary);
-  const expected = shorthand ? components.length >= 1 && components.length <= 2 : components.length === 1;
-  return !expected || components.some((component) => component !== "normal" && !isCssTimeValue(component));
+  return components.length !== 1 || components.some((component) => component !== "normal" && !isCssTimeValue(component));
 }
 
 function isClearlyInvalidNavigationTarget(value: string): boolean {
@@ -1225,8 +1224,7 @@ function isClearlyInvalidReviewedToken(token: MergerTokenView): boolean {
   if (token.prefix === "user-select") return isClearlyInvalidSingleKeywordValue(value, userSelectValues);
   if (token.prefix === "caret-animation") return isClearlyInvalidSingleKeywordValue(value, caretAnimationValues);
   if (token.prefix === "interactivity") return isClearlyInvalidSingleKeywordValue(value, interactivityValues);
-  if (token.prefix === "interest-delay") return isClearlyInvalidInterestDelay(value, true);
-  if (token.prefix === "interest-delay-start" || token.prefix === "interest-delay-end") return isClearlyInvalidInterestDelay(value, false);
+  if (token.prefix === "interest-delay-start" || token.prefix === "interest-delay-end") return isClearlyInvalidInterestDelay(value);
   if (token.prefix === "window-drag") return isClearlyInvalidSingleKeywordValue(value, windowDragValues);
   if (token.prefix === "forced-color-adjust") return isClearlyInvalidSingleKeywordValue(value, forcedColorAdjustValues);
   if (token.prefix === "caret-shape") return isClearlyInvalidSingleKeywordValue(value, caretShapeValues);

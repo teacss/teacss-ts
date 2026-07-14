@@ -95892,48 +95892,6 @@
         "css": "interactivity:var(--interactivity);"
       }
     ],
-    "interest-delay": [
-      {
-        "class": "interest-delay:normal",
-        "css": "interest-delay:normal;"
-      },
-      {
-        "class": "interest-delay:100",
-        "css": "interest-delay:100ms;"
-      },
-      {
-        "class": "interest-delay:200",
-        "css": "interest-delay:200ms;"
-      },
-      {
-        "class": "interest-delay:[120ms_400ms]",
-        "css": "interest-delay:120ms 400ms;"
-      },
-      {
-        "class": "interest-delay:$interestDelay",
-        "css": "interest-delay:var(--interestDelay);"
-      },
-      {
-        "class": "interest-delay:inherit",
-        "css": "interest-delay:inherit;"
-      },
-      {
-        "class": "interest-delay:initial",
-        "css": "interest-delay:initial;"
-      },
-      {
-        "class": "interest-delay:revert",
-        "css": "interest-delay:revert;"
-      },
-      {
-        "class": "interest-delay:revert-layer",
-        "css": "interest-delay:revert-layer;"
-      },
-      {
-        "class": "interest-delay:unset",
-        "css": "interest-delay:unset;"
-      }
-    ],
     "interest-delay-start": [
       {
         "class": "interest-delay-start:normal",

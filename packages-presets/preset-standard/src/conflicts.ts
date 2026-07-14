@@ -480,7 +480,6 @@ const overlaps: Overlaps = {
   "view-timeline-axis": ["view-timeline-axis"],
   "caret-animation": ["caret-animation"],
   interactivity: ["interactivity"],
-  "interest-delay": ["interest-delay-start", "interest-delay-end"],
   "interest-delay-start": ["interest-delay-start"],
   "interest-delay-end": ["interest-delay-end"],
   "nav-up": ["nav-up"],

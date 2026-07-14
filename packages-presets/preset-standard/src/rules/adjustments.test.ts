@@ -211,15 +211,9 @@ describe("v00.52 UI interaction properties", () => {
   assertRule("interactivity:none", "");
   assertRule("interactivity:[foo]", "");
 
-  assertRule("interest-delay:200", ".interest-delay\\:200{interest-delay:200ms;}");
-  assertRule("interest-delay:normal", ".interest-delay\\:normal{interest-delay:normal;}");
-  assertRule("interest-delay:[120ms_400ms]", ".interest-delay\\:\\[120ms_400ms\\]{interest-delay:120ms 400ms;}");
-  assertRule("interest-delay:$delay", ".interest-delay\\:\\$delay{interest-delay:var(--delay);}");
-  assertRule("interest-delay:inherit", ".interest-delay\\:inherit{interest-delay:inherit;}");
-  assertRule("interest-delay:fast", "");
-  assertRule("interest-delay:[normal_400ms]", ".interest-delay\\:\\[normal_400ms\\]{interest-delay:normal 400ms;}");
-  assertRule("interest-delay:[foo]", "");
-  assertRule("interest-delay:[100ms_200ms_300ms]", "");
+  assertRule("interest-delay:200", "");
+  assertRule("interest-delay:normal", "");
+  assertRule("interest-delay:[120ms_400ms]", "");
 
   assertRule("interest-delay-start:150", ".interest-delay-start\\:150{interest-delay-start:150ms;}");
   assertRule("interest-delay-start:normal", ".interest-delay-start\\:normal{interest-delay-start:normal;}");
@@ -236,7 +230,6 @@ describe("v00.52 UI interaction properties", () => {
   assertRule("window-drag:auto", "");
   assertRule("window-drag:[auto]", "");
 
-  assertMerge(["interest-delay:100", "interest-delay:[foo]"], "interest-delay:100 interest-delay:[foo]");
   assertMerge(["interest-delay-start:100", "interest-delay-start:[100ms_200ms]"], "interest-delay-start:100 interest-delay-start:[100ms_200ms]");
 });
 
@@ -255,13 +248,8 @@ describe("merge behavior", () => {
   assertMerge(["print-color-adjust:exact", "print-color-adjust:economy"], "print-color-adjust:economy");
   assertMerge(["caret-animation:auto", "caret-animation:manual"], "caret-animation:manual");
   assertMerge(["interactivity:auto", "interactivity:inert"], "interactivity:inert");
-  assertMerge(["interest-delay:100", "interest-delay:200"], "interest-delay:200");
   assertMerge(["interest-delay-start:100", "interest-delay-start:200"], "interest-delay-start:200");
   assertMerge(["interest-delay-end:100", "interest-delay-end:200"], "interest-delay-end:200");
-  assertMerge(["interest-delay:100", "interest-delay-start:200"], "interest-delay:100 interest-delay-start:200");
-  assertMerge(["interest-delay-start:200", "interest-delay:100"], "interest-delay:100");
-  assertMerge(["interest-delay:100", "interest-delay-end:200"], "interest-delay:100 interest-delay-end:200");
-  assertMerge(["interest-delay-end:200", "interest-delay:100"], "interest-delay:100");
   assertMerge(["window-drag:none", "window-drag:move"], "window-drag:move");
 
   assertMerge(["cursor:pointer!", "cursor:wait"], "cursor:pointer!");
