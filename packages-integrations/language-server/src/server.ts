@@ -11,6 +11,7 @@ import { registerHover } from "./capabilities/hover";
 import { registerReferences } from "./capabilities/references";
 import { registerSemanticTokens } from "./capabilities/semanticTokens";
 import { createConfigWatcherUpdater } from "./config-watcher";
+import { createDiagnosticPublisher } from "./diagnostic-publisher";
 
 const connection = createConnection(ProposedFeatures.all);
 const documents = new TextDocuments(TextDocument);
@@ -123,6 +124,20 @@ async function updateConfigWatchers(): Promise<void> {
 function reportServerError(action: string, error: unknown) {
   connection.console.error(`[teacss] ${action}: ${error instanceof Error ? error.message : String(error)}`);
 }
+
+const diagnosticPublisher = createDiagnosticPublisher<TextDocument>({
+  async getDiagnostics(document) {
+    return (await service?.getDiagnostics(document)) ?? [];
+  },
+  sendDiagnostics(uri, diagnostics) {
+    // `as never` bridges a vscode-languageserver-types version skew between
+    // language-service (3.18) and the server connection (3.17) — same shape.
+    connection.sendDiagnostics({ uri, diagnostics: diagnostics as never });
+  },
+  reportError(uri, error) {
+    reportServerError(`Failed to publish diagnostics for ${uri}`, error);
+  },
+});
 
 // Don't crash the server.
 process.on("unhandledRejection", (reason) => {
@@ -269,14 +284,7 @@ connection.onRequest("teacss/getMatchedPositions", handleGetMatchedPositions);
 /** Compute + push diagnostics (e.g. unregistered `@custom` vars) for a document. */
 async function publishDiagnostics(doc: TextDocument) {
   if (!service) return;
-  try {
-    const diagnostics = await service.getDiagnostics(doc);
-    // `as never` bridges a vscode-languageserver-types version skew between
-    // language-service (3.18) and the server connection (3.17) — same shape.
-    connection.sendDiagnostics({ uri: doc.uri, diagnostics: diagnostics as never });
-  } catch {
-    // Never let a diagnostics failure break document handling.
-  }
+  await diagnosticPublisher.publish(doc);
 }
 
 documents.onDidChangeContent((change) => {
@@ -286,6 +294,7 @@ documents.onDidChangeContent((change) => {
 
 documents.onDidClose((event) => {
   clearDocumentCache(uriToFsPath(event.document.uri));
+  diagnosticPublisher.invalidate(event.document.uri);
   connection.sendDiagnostics({ uri: event.document.uri, diagnostics: [] });
 });
 
